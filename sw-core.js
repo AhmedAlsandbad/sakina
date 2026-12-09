@@ -1,5 +1,10 @@
 // Sakina Quran service worker: app shell, Web Push and reminder checks.
-const V = "sakina-v115";
+const V = "sakina-v118";
+// Runtime and font caches keep their names across releases so a deploy does not wipe them.
+const RT = "sakina-rt";
+const RT_MAX = 150;
+const FONTS = "sakina-fonts";
+const FONTS_MAX = 40;
 const PREF_CACHE = "sakina-reminders-v1";
 const PREF_URL = "/__sakina/reminder-settings";
 const STATE_URL = "/__sakina/reminder-state";
@@ -44,13 +49,37 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key !== V && key !== PREF_CACHE).map(key => caches.delete(key))))
+      .then(keys => Promise.all(keys.filter(key => ![V, PREF_CACHE, RT, FONTS].includes(key)).map(key => caches.delete(key))))
+      .then(dropStalePages)
       .then(() => self.clients.claim())
   );
 });
 
+// Cached page documents point at the previous release's ?v= assets, so they are dropped on activate.
+const isPageUrl = url => url.pathname.endsWith("/") || url.pathname.endsWith(".html");
+async function dropStalePages() {
+  const cache = await caches.open(RT);
+  const keys = await cache.keys();
+  await Promise.all(keys.filter(req => isPageUrl(new URL(req.url))).map(req => cache.delete(req)));
+}
+
+// Cache.keys() is in insertion order and put() re-appends, so trimming from the front drops the oldest.
+const trimQueue = {};
+function putCapped(name, max, request, response) {
+  trimQueue[name] = (trimQueue[name] || Promise.resolve())
+    .then(() => caches.open(name))
+    .then(async cache => {
+      await cache.put(request, response);
+      const keys = await cache.keys();
+      if (keys.length > max) await Promise.all(keys.slice(0, keys.length - max).map(k => cache.delete(k)));
+    })
+    .catch(() => {});
+  return trimQueue[name];
+}
+
 self.addEventListener("fetch", event => {
   const request = event.request;
+  const keepAlive = promise => { try { event.waitUntil(promise); } catch (e) {} };
   const url = new URL(request.url);
   if (request.method !== "GET") return;
 
@@ -64,7 +93,12 @@ self.addEventListener("fetch", event => {
     event.respondWith(
       fetch(request)
         .then(response => {
-          if (response.ok) caches.open(V).then(cache => cache.put(request, response.clone()));
+          if (response.ok && response.type === "basic") {
+            const copy = response.clone();
+            // The app shell "/" stays in the versioned shell cache; other pages go to the capped runtime cache.
+            if (url.pathname === "/" && !url.search) caches.open(V).then(cache => cache.put(request, copy));
+            else keepAlive(putCapped(RT, RT_MAX, request, copy));
+          }
           return response;
         })
         .catch(async () => {
@@ -77,9 +111,11 @@ self.addEventListener("fetch", event => {
 
   event.respondWith(
     caches.match(request).then(cached => cached || fetch(request).then(response => {
-      if (response.ok || response.type === "opaque") {
-        const copy = response.clone();
-        caches.open(V).then(cache => cache.put(request, copy));
+      if (isFont) {
+        // Google Fonts CSS/woff2 are stable per URL; opaque responses are allowed only here.
+        if (response.ok || response.type === "opaque") keepAlive(putCapped(FONTS, FONTS_MAX, request, response.clone()));
+      } else if (response.ok && response.type === "basic") {
+        keepAlive(putCapped(RT, RT_MAX, request, response.clone()));
       }
       return response;
     }))
