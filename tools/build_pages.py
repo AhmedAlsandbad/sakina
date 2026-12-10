@@ -6,12 +6,24 @@ header, breadcrumbs (+ BreadcrumbList schema), styled players, an open-in-app ca
 shared footer copied from index.html. Safe to re-run: pages already wrapped are rebuilt from
 their original content.
 
-Usage:  python3 tools/build_pages.py --force   (run from the repo root)
+Usage:  python3 tools/build_pages.py --out /tmp/pages   (dry run: write rebuilt pages elsewhere and diff)
+        python3 tools/build_pages.py --force             (rewrite the live pages in place)
 
-WARNING (Nov 2026): the published pages have since been edited by hand (BreadcrumbList inside
-the page @graph, extra audio schema, new reciter pages). Re-running this script would add a
-second BreadcrumbList to every page and break scripts/schema_qa.py. It refuses to run without
---force. Edit pages directly instead, then run the QA scripts in scripts/.
+The shared <head> template matches the live pages (non-blocking fonts, app-feel.css, static
+ui-refresh.css link, ?v= values taken from scripts/version_assets.py so they always equal the
+content hashes / pinned icon versions).
+
+WARNING (Dec 2026): the published pages have since been edited by hand, so a rebuild is NOT
+byte-identical. A --out dry run against the live tree differs on all 114 pages in these ways:
+  - BeautifulSoup re-serialises page-owned tags (attribute order, `/>`, hidden="").
+  - It adds a separate BreadcrumbList (#crumbs-ld) although pages now carry it inside their
+    @graph -> scripts/schema_qa.py fails on the duplicate.
+  - The footer/bottom nav are copied from index.html, which has app-only controls (appearance
+    options, hidden /sources/ link, #hash nav) that the live subpages do not have.
+  - Page-specific head assets (e.g. /reciters/directory.css + directory.js) are dropped.
+  - Pages without the Amiri link / with a different viewport string get the template's version.
+So edit pages directly, run python3 scripts/version_assets.py, then the QA scripts. Use --force
+only after fixing the differences above.
 """
 import json, re, sys
 from pathlib import Path
@@ -19,9 +31,14 @@ from bs4 import BeautifulSoup, NavigableString
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://sakinaquran.net"
-CSS_V = "62"     # styles.css version used by index.html
-SEO_V = "8"
-GA_V = "2"      # bump when analytics.js changes      # bump when seo.css / seo.js change
+sys.path.insert(0, str(ROOT / "scripts"))
+import version_assets  # noqa: E402  (?v= values come from content hashes / pinned icon versions)
+
+def V(path: str) -> str:
+    """Current ?v= for an asset, exactly as scripts/version_assets.py would write it."""
+    f = ROOT / path.lstrip("/")
+    if f.suffix in version_assets.HASHED_EXT: return version_assets.sha8(f.read_bytes())
+    return version_assets.load_pins()[path]["v"]
 
 SECTION = {
     "quran": "القرآن الكريم", "reciters": "القرّاء", "surahs": "السور", "radio": "الإذاعات",
@@ -43,7 +60,7 @@ FOOTER = re.search(r"<footer>.*?</footer>", index_html, re.S).group(0)
 BOTTOM_NAV = re.search(r'<nav class="tabs-bottom".*?</nav>', index_html, re.S).group(0).replace('href="#', 'href="/#')
 
 HEADER = f'''<header class="top"><div class="wrap">
-  <a class="logo" href="/" aria-label="سكينة قرآن، الصفحة الرئيسية"><span>سكينة</span><img src="/icon.svg?v=3" alt="" width="36" height="36"></a>
+  <a class="logo" href="/" aria-label="سكينة قرآن، الصفحة الرئيسية"><span>سكينة</span><img src="/icon.svg?v={V('/icon.svg')}" alt="" width="36" height="36"></a>
   <nav class="tabs-top" aria-label="الأقسام">
     <a href="/#radio">الإذاعات</a><a href="/quran/">المصحف</a><a href="/reciters/">القرّاء</a><a href="/ruqyah/">الرقية</a><a href="/adhkar/">الأذكار</a><a href="/prayer-times/">الصلاة</a>
   </nav>
@@ -54,18 +71,20 @@ HEADER = f'''<header class="top"><div class="wrap">
 </div></header>'''
 
 HEAD_ADD = f'''<meta name="theme-color" content="#071512">
-<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
-<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="icon" href="/favicon.ico?v={V('/favicon.ico')}" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v={V('/favicon.svg')}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v={V('/apple-touch-icon.png')}">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Readex+Pro:wght@400;500&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Readex+Pro:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" media="print" onload="this.media='all'">
-{{quran_font}}<link rel="stylesheet" href="/styles.css?v={CSS_V}">
-<link rel="stylesheet" href="/seo.css?v={SEO_V}">
-<script src="/analytics.js?v={GA_V}" defer></script>
+{{quran_font}}<link rel="stylesheet" href="/styles.css?v={V('/styles.css')}">
+<link rel="stylesheet" href="/seo.css?v={V('/seo.css')}">
+<link rel="stylesheet" href="/app-feel.css?v={V('/app-feel.css')}">
+<link rel="stylesheet" href="/ui-refresh.css?v={V('/ui-refresh.css')}" data-sakina-ui-refresh="1">
+<script src="/analytics.js?v={V('/analytics.js')}" defer></script>
 <script>try{{var t=localStorage.getItem("sakina:theme");if(t)document.documentElement.dataset.theme=JSON.parse(t)}}catch(e){{}}</script>'''
 QURAN_FONT = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap">\n'
 
@@ -125,6 +144,7 @@ def build(path: Path):
     for t in head.find_all("script"):
         if t.get("id") == "crumbs-ld" or (t.get("type") != "application/ld+json"): t.decompose()
     for t in head.find_all("meta", attrs={"charset": True}): t.decompose()
+    for t in head.find_all("noscript"): t.decompose()  # the template re-adds the font <noscript> fallback
 
     # ---- breadcrumbs ----
     crumbs = [("سكينة قرآن", "/")]
@@ -186,15 +206,22 @@ def build(path: Path):
 <div class="dock seo-dock">
 {BOTTOM_NAV}
 </div>
-<script src="/seo.js?v={SEO_V}" defer></script>
+<script src="/seo.js?v={V('/seo.js')}" defer></script>
 </body>
 </html>
 '''
-    path.write_text(out, encoding="utf-8")
+    dest = OUT / path.relative_to(ROOT) if OUT else path
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(out, encoding="utf-8")
     return url
 
+OUT = None
+
 def main():
-    if "--force" not in sys.argv:
+    global OUT
+    if "--out" in sys.argv:  # dry run: write the rebuilt pages under another directory for diffing
+        OUT = Path(sys.argv[sys.argv.index("--out") + 1]).resolve()
+    if "--force" not in sys.argv and OUT is None:
         sys.exit("build_pages.py is outdated (see the warning at the top). Edit pages directly; rerun with --force only if you know why.")
     pages = sorted(p for p in ROOT.rglob("*.html") if p != ROOT / "index.html" and "tools" not in p.parts and ".git" not in p.parts
                    and not re.fullmatch(r"google[0-9a-f]+\.html", p.name))  # Search Console verification file must stay as-is

@@ -1159,7 +1159,7 @@ $("#themeBtn").onclick = () => { const r = document.documentElement;
 let deferred = null;
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; $("#installBtn").hidden = false; });
 $("#installBtn").onclick = async () => { if (!deferred) return; deferred.prompt(); const choice = await deferred.userChoice; track("pwa_install", { outcome: choice && choice.outcome ? choice.outcome : "unknown" }); deferred = null; $("#installBtn").hidden = true; };
-if ("serviceWorker" in navigator && location.protocol === "https:") { let hadController = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController) toast("يتوفر تحديث للموقع، أعد تحميل الصفحة لتطبيقه."); hadController = true; }); addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {})); }
+if ("serviceWorker" in navigator && location.protocol === "https:") { let hadController = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController) toast("يتوفر تحديث للموقع، أعد تحميل الصفحة لتطبيقه."); hadController = true; }); addEventListener("load", () => navigator.serviceWorker.register("sw.js").then(reg => { if (window.sakinaWatchSw) window.sakinaWatchSw(reg); }).catch(e => { if (window.sakinaReportError) window.sakinaReportError("sw_register", e && e.message, "sw.js", 0); })); }
 
 /* Keep the skip link within the current section instead of changing the route. */
 $(".skip-link").addEventListener("click", e => { e.preventDefault(); const main = $("#main"); main.setAttribute("tabindex", "-1"); main.focus(); main.scrollIntoView({ block: "start" }); });

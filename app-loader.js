@@ -66,7 +66,7 @@
     if (!document.getElementById("dock") || document.querySelector('link[data-sakina-player-ui]')) return;
     var l = document.createElement("link");
     l.rel = "stylesheet";
-    l.href = "/player-ui.css?v=1";
+    l.href = "/player-ui.css?v=31ce30e4";
     l.dataset.sakinaPlayerUi = "1";
     document.head.appendChild(l);
   }
@@ -75,7 +75,7 @@
     if (document.querySelector('link[data-sakina-ui-refresh]')) return;
     var l = document.createElement("link");
     l.rel = "stylesheet";
-    l.href = "/ui-refresh.css?v=4";
+    l.href = "/ui-refresh.css?v=22147883";
     l.dataset.sakinaUiRefresh = "1";
     document.head.appendChild(l);
   }
@@ -84,7 +84,7 @@
     if (!document.getElementById("audio") || !("mediaSession" in navigator)) return;
     if (document.querySelector('script[data-sakina-media-session]')) return;
     var m = document.createElement("script");
-    m.src = "/media-session.js?v=3";
+    m.src = "/media-session.js?v=ae6c4777";
     m.defer = true;
     m.dataset.sakinaMediaSession = "1";
     document.head.appendChild(m);
@@ -103,13 +103,13 @@
   }
 
   function loadRuntimeScripts() {
-    queueScript("/push-config.js?v=2");
-    if (!document.querySelector('script[data-sakina-pwa]')) queueScript("/pwa.js?v=5", "sakinaPwa");
-    if (!document.querySelector('script[data-sakina-reminders]')) queueScript("/reminders.js?v=2", "sakinaReminders");
-    if (!document.querySelector('script[data-sakina-ux]')) queueScript("/ux-enhancements.js?v=3", "sakinaUx");
-    if (!document.querySelector('script[data-sakina-ui-refresh]')) queueScript("/ui-refresh.js?v=6", "sakinaUiRefresh");
+    queueScript("/push-config.js?v=15781e39");
+    if (!document.querySelector('script[data-sakina-pwa]')) queueScript("/pwa.js?v=8a726db7", "sakinaPwa");
+    if (!document.querySelector('script[data-sakina-reminders]')) queueScript("/reminders.js?v=5a856119", "sakinaReminders");
+    if (!document.querySelector('script[data-sakina-ux]')) queueScript("/ux-enhancements.js?v=8eebff32", "sakinaUx");
+    if (!document.querySelector('script[data-sakina-ui-refresh]')) queueScript("/ui-refresh.js?v=6a40a2bb", "sakinaUiRefresh");
     if (document.getElementById("audio") && !document.querySelector('script[data-sakina-smart-audio]')) {
-      queueScript("/smart-audio-cache.js?v=1", "sakinaSmartAudio");
+      queueScript("/smart-audio-cache.js?v=4218a866", "sakinaSmartAudio");
     }
   }
 

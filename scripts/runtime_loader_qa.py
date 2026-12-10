@@ -6,6 +6,10 @@ import sys
 ROOT = Path(__file__).resolve().parent.parent
 errors = []
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from version_assets import check as version_check  # noqa: E402
+errors.extend(f"asset versions: {p}" for p in version_check())
+
 def read(path):
     p = ROOT / path
     if not p.exists():
@@ -24,22 +28,22 @@ for token in ("__sakinaPwaLoader", "/pwa.js", "/reminders.js", "/ui-refresh.js",
     if token in analytics:
         errors.append(f"analytics.js still owns critical runtime token: {token}")
 
-for token in ("/app-core.js?v=78", "/app-loader.js?v=10"):
+for token in ("/app-core.js?v=", "/app-loader.js?v="):
     if token not in app_boot:
         errors.append(f"app.js bootstrap missing: {token}")
 
-for token in ("/seo-core.js?v=6", "/app-loader.js?v=10"):
+for token in ("/seo-core.js?v=", "/app-loader.js?v="):
     if token not in seo_boot:
         errors.append(f"seo.js bootstrap missing: {token}")
 
-for token in ("__sakinaPwaLoader", "/pwa.js?v=5", "/reminders.js?v=2", "/ui-refresh.js?v=6", "/push-config.js?v=2", "/media-session.js?v=3"):
+for token in ("__sakinaPwaLoader", "/pwa.js?v=", "/reminders.js?v=", "/ui-refresh.js?v=", "/push-config.js?v=", "/media-session.js?v="):
     if token not in loader:
         errors.append(f"app-loader.js missing: {token}")
 
-if not re.search(r'importScripts\("/sw-core\.js\?v=\d+"\)', sw_boot):
+if not re.search(r'importScripts\("/sw-core\.js\?v=[0-9a-f]+"\)', sw_boot):
     errors.append("sw.js is not using a versioned sw-core bootstrap")
 
-for token in ('const V = "sakina-v120"', '"/app-core.js?v=78"', '"/app-loader.js?v=10"', '"/seo-core.js?v=6"'):
+for token in ('const V = "sakina-', '"/app-core.js?v=', '"/app-loader.js?v=', '"/seo-core.js?v='):
     if token not in sw_core:
         errors.append(f"sw-core.js missing cache/runtime requirement: {token}")
 
@@ -48,7 +52,7 @@ for path in ("app-core.js", "seo-core.js", "sw-core.js", "media-session.js"):
         errors.append(f"missing preserved core/runtime file: {path}")
 
 index = read("index.html")
-if 'app.js?v=82' not in index:
+if 'app.js?v=' not in index:
     errors.append("index.html no longer loads app.js bootstrap")
 
 seo_pages = 0
@@ -66,4 +70,4 @@ if errors:
     for error in errors:
         print(" -", error)
     sys.exit(1)
-print(f"Runtime loader QA passed; {seo_pages} SEO pages use the safe bootstrap and PWA cache v120.")
+print(f"Runtime loader QA passed; {seo_pages} SEO pages use the safe bootstrap and a content-hashed PWA cache.")

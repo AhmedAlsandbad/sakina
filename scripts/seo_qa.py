@@ -31,7 +31,7 @@ HREF_RE = re.compile(r'<a\s+[^>]*href=["\']([^"\']+)["\']', re.I)
 HTML_TAG_RE = re.compile(r"<html\b([^>]*)>", re.I | re.S)
 LD_JSON_RE = re.compile(r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', re.I | re.S)
 AUDIO_TAG_RE = re.compile(r"<audio\b[^>]*>", re.I | re.S)
-ANALYTICS_RE = re.compile(r'<script\b[^>]*src=["\']/analytics\.js\?v=2["\'][^>]*>', re.I | re.S)
+ANALYTICS_RE = re.compile(r'<script\b[^>]*src=["\']/analytics\.js\?v=[0-9A-Za-z]+["\'][^>]*>', re.I | re.S)
 
 
 def first_group(match):
@@ -193,7 +193,7 @@ def main() -> int:
                 errors.append(f"{rel}: expected exactly 1 H1, found {h1_count}")
 
             if not ANALYTICS_RE.search(html):
-                errors.append(f"{rel}: missing /analytics.js?v=2 GA4 loader")
+                errors.append(f"{rel}: missing versioned /analytics.js GA4 loader")
             else:
                 analytics_pages += 1
 
