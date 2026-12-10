@@ -24,4 +24,12 @@ After editing any JS or CSS file (or an icon), run:
 python3 scripts/version_assets.py
 ```
 
+The home page (`index.html`) inlines its above-the-fold CSS and loads `app.bundle.css` (styles, polish, app-feel, player-ui and ui-refresh in that order) after the first paint. After editing any of those five CSS files, or the station list in `data.js`, run these first (the `--critical` step needs `pip install playwright` and Chrome):
+
+```sh
+python3 scripts/build_css.py --critical
+python3 scripts/prerender_stations.py
+python3 scripts/version_assets.py
+```
+
 It rewrites every `?v=` reference to the file's content hash, updates `sw-core.js` (SHELL and the `sakina-…` cache name) and `sw.js`, and keeps icon versions stable unless the image itself changed (`scripts/asset_pins.json`). CI runs `python3 scripts/version_assets.py --check` and fails if anything is stale.

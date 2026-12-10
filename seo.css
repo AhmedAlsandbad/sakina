@@ -22,6 +22,7 @@ body.seo-page{--dock-h:76px}
 .seo-content p:last-child{margin-bottom:0}
 .seo-content a{color:var(--gold);text-decoration:none}
 .seo-content a:hover{text-decoration:underline;text-underline-offset:3px}
+.seo-content p a:not([class]){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px} /* links inside text must not rely on colour alone (a11y link-in-text-block) */
 .seo-content ul{margin:0;padding-inline-start:20px;display:grid;gap:4px}
 .seo-content>section,.seo-content>.box,.seo-content>div:not(.seo-head),.seo-content>p{margin-top:18px}
 .seo-content>section>h2,.seo-content>h2{margin-top:28px}

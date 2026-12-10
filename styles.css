@@ -67,7 +67,7 @@ header .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
 
 /* views */
 main{padding-top:14px;min-height:60vh}
-.view{animation:viewIn .32s var(--ease) both}
+html.views-ready .view{animation:viewIn .32s var(--ease) both}
 @keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
 .sh{display:flex;align-items:center;justify-content:space-between;gap:var(--gap);flex-wrap:wrap;margin:var(--sec) 0 14px}
@@ -627,7 +627,7 @@ body[data-active-view="quran"] footer .foot-sadaqa { display:none; }
 /* Quiet depth behind the original geometric pattern. */
 body{background-image:radial-gradient(ellipse 85% 52% at 50% -8%,color-mix(in srgb,var(--gold) 5%,var(--night)),transparent 72%)}
 body::after{background-size:96px 96px}
-@media(max-width:600px){header.top,.tabs-bottom{backdrop-filter:none;-webkit-backdrop-filter:none} .view{animation-duration:.18s}}
+@media(max-width:600px){header.top,.tabs-bottom{backdrop-filter:none;-webkit-backdrop-filter:none} html.views-ready .view{animation-duration:.18s}}
 
 .fav-row{display:flex;align-items:stretch;min-width:0;gap:8px}
 .fav-row>.item{flex:1;min-width:0}
@@ -739,3 +739,4 @@ footer .appearance-options>summary::-webkit-details-marker{display:none}
 footer .appearance-options>summary::after{content:"⌄";color:var(--gold)}
 footer .appearance-options[open]>summary::after{content:"⌃"}
 footer .appearance-options[open] .appearance-controls{margin-top:10px;text-align:start;border:1px solid var(--rule);border-radius:14px;background:var(--panel);padding:12px 14px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

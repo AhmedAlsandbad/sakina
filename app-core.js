@@ -151,7 +151,7 @@ function paint(st) {
   $("#heroBtn").innerHTML = heroOn ? icon : IC.play;
   $("#heroBtn").setAttribute("aria-label", heroOn && st === "playing" ? "إيقاف الإذاعة" : "تشغيل الإذاعة");
   $("#heroAction").textContent = heroOn && st === "playing" ? "إيقاف الإذاعة" : heroOn && st === "loading" ? "جارٍ الاتصال…" : "تشغيل الإذاعة";
-  $("#heroBtn").setAttribute("aria-busy", String(heroOn && st === "loading"));
+  $("#heroBtn").setAttribute("aria-busy", heroOn && st === "loading" ? "true" : "false");
   $("#hero").classList.toggle("playing", heroOn && st === "playing");
   const hs = $("#heroStatus");
   if (heroOn) {
@@ -451,7 +451,8 @@ function route() {
   store.set("view", v);
   track("view_section", { section: v });
 }
-window.addEventListener("hashchange", route);
+// The first view paints without the entry animation (it delayed LCP); later switches animate.
+window.addEventListener("hashchange", () => { document.documentElement.classList.add("views-ready"); route(); });
 /* SEO nav: header/footer links use real page URLs (/radio/, /quran/, …) so
    Google can follow them, but a plain left-click stays inside the app (no
    reload, the player keeps playing). Modifier keys, middle-click and
@@ -468,7 +469,8 @@ document.addEventListener("click", e => {
   if (location.hash === hash) { window.scrollTo(0, 0); return; }
   location.hash = hash;
 });
-window.addEventListener("load", () => { if (location.hash === "#radio" && window.scrollY > 0 && window.scrollY < 160) requestAnimationFrame(() => window.scrollTo(0, 0)); }, { once: true });
+{ const fixScroll = () => { if (location.hash === "#radio" && window.scrollY > 0 && window.scrollY < 160) requestAnimationFrame(() => window.scrollTo(0, 0)); };
+  if (document.readyState === "complete") fixScroll(); else window.addEventListener("load", fixScroll, { once: true }); }
 window.addEventListener("popstate", e => {
   const st = e.state || {};
   if (!st.sheet && !$("#sheet").hidden) closeSheet(true);
@@ -483,8 +485,8 @@ let RADIOS = [], radShown = 12;
 const INIT = {};
 INIT.radio = () => {
   $("#stations").innerHTML = STATIONS.map(s => `
-    <div class="station-fav"><button class="st" data-key="st:${s.id}" data-st="${s.id}" aria-label="تشغيل ${s.full}">
-      <span class="flag">${s.tag}</span><h3>${s.name}</h3><small>${s.note}</small>
+    <div class="station-fav"><button class="st" data-key="st:${s.id}" data-st="${s.id}">
+      <span class="sr-only">تشغيل </span><span class="flag">${s.tag}</span><h3>${s.name}</h3><small>${s.note}</small>
       <span class="mini pi">${IC.play}</span>
     </button>${favoriteButton("station", s.id, s.full)}</div>`).join("");
   $("#stations").onclick = e => { const f = e.target.closest("[data-fav-kind]"); if (f) { toggleFavorite(f.dataset.favKind, f.dataset.favId); const s = STATIONS.find(x => x.id === f.dataset.favId); if (s) f.outerHTML = favoriteButton("station", s.id, s.full); if (radioFavOnly) renderRadios(); return; } const b = e.target.closest("[data-st]"); if (!b) return;
@@ -1050,7 +1052,12 @@ $("#fridayRead").onclick = async () => {
    PRAYER TIMES
    ========================================================= */
 const tzCity = { "Asia/Dubai": "dubai", "Africa/Cairo": "cairo", "Asia/Riyadh": "riyadh" };
-let city = CITIES.find(c => c.id === store.get("city", tzCity[Intl.DateTimeFormat().resolvedOptions().timeZone] || "dubai")) || CITIES[0];
+// Resolved on first use: the Intl time-zone lookup is slow on low-end phones and only prayer times need it.
+let city = null;
+function ensureCity() {
+  if (!city) { const saved = store.get("city", null); city = CITIES.find(c => c.id === (saved || tzCity[Intl.DateTimeFormat().resolvedOptions().timeZone] || "dubai")) || CITIES[0]; }
+  return city;
+}
 let PT = null, ptTimer = null, prayerRequest = 0;
 const cityTZ = c => c.country === "Egypt" ? "Africa/Cairo" : c.country === "Saudi Arabia" ? "Asia/Riyadh" : "Asia/Dubai";
 const cityDate = c => new Intl.DateTimeFormat("en-CA", {timeZone:cityTZ(c),year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
@@ -1063,12 +1070,12 @@ function nowIn(tz) {
   const g = t => +p.find(x => x.type === t).value; return g("hour") * 3600 + g("minute") * 60 + g("second");
 }
 INIT.prayer = () => {
-  $("#pCity").innerHTML = CITIES.map(c => `<option value="${c.id}"${c.id === city.id ? " selected" : ""}>${c.name}</option>`).join("");
+  $("#pCity").innerHTML = CITIES.map(c => `<option value="${c.id}"${c.id === ensureCity().id ? " selected" : ""}>${c.name}</option>`).join("");
   renderPrayer();
 };
 $("#pCity").onchange = e => { city = CITIES.find(c => c.id === e.target.value); track("prayer_city", { city: city.name }); store.set("city", city.id); PT = null; $("#nextChip").hidden = true; $("#pTimes").textContent = "جارٍ تحميل المواقيت…"; $("#pDate").textContent = city.name; $("#pNext").textContent = "جارٍ التحميل…"; $("#pCount").textContent = ""; $("#pAt").textContent = ""; loadPrayer(true); };
 async function loadPrayer(render) {
-  const selected = city, day = cityDate(selected), request = ++prayerRequest, tomorrow = addDay(day);
+  const selected = ensureCity(), day = cityDate(selected), request = ++prayerRequest, tomorrow = addDay(day);
   const url = date => `https://api.aladhan.com/v1/timingsByCity/${apiDate(date)}?city=${encodeURIComponent(selected.city)}&country=${encodeURIComponent(selected.country)}&method=${selected.method}`;
   try {
     const [today, next] = await Promise.all([getJSON(url(day), "pt:" + selected.id + ":" + day, 48), getJSON(url(tomorrow), "pt:" + selected.id + ":" + tomorrow, 48).catch(() => null)]);
@@ -1117,7 +1124,7 @@ $("#nextChip").onclick = () => { location.hash = "#prayer"; };
 // while the page is hidden; the visibilitychange handler below refreshes on return.
 setInterval(() => { if (!document.hidden && !$("#v-prayer").hidden) tickPrayer(); }, 1000);
 setInterval(() => { if (!document.hidden) tickPrayer(); }, 30000);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) { if (!PT || PT.day !== cityDate(city)) loadPrayer(!$("#v-prayer").hidden); else tickPrayer(); } });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { if (!PT || PT.day !== cityDate(ensureCity())) loadPrayer(!$("#v-prayer").hidden); else tickPrayer(); } });
 
 /* sadaqa: play Al-Fatiha */
 $("#fatihaBtn").onclick = () => {
@@ -1159,7 +1166,7 @@ $("#themeBtn").onclick = () => { const r = document.documentElement;
 let deferred = null;
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; $("#installBtn").hidden = false; });
 $("#installBtn").onclick = async () => { if (!deferred) return; deferred.prompt(); const choice = await deferred.userChoice; track("pwa_install", { outcome: choice && choice.outcome ? choice.outcome : "unknown" }); deferred = null; $("#installBtn").hidden = true; };
-if ("serviceWorker" in navigator && location.protocol === "https:") { let hadController = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController) toast("يتوفر تحديث للموقع، أعد تحميل الصفحة لتطبيقه."); hadController = true; }); addEventListener("load", () => navigator.serviceWorker.register("sw.js").then(reg => { if (window.sakinaWatchSw) window.sakinaWatchSw(reg); }).catch(e => { if (window.sakinaReportError) window.sakinaReportError("sw_register", e && e.message, "sw.js", 0); })); }
+if ("serviceWorker" in navigator && location.protocol === "https:") { let hadController = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController) toast("يتوفر تحديث للموقع، أعد تحميل الصفحة لتطبيقه."); hadController = true; }); const registerSw = () => navigator.serviceWorker.register("sw.js").then(reg => { if (window.sakinaWatchSw) window.sakinaWatchSw(reg); }).catch(e => { if (window.sakinaReportError) window.sakinaReportError("sw_register", e && e.message, "sw.js", 0); }); if (document.readyState === "complete") registerSw(); else addEventListener("load", registerSw, { once: true }); }
 
 /* Keep the skip link within the current section instead of changing the route. */
 $(".skip-link").addEventListener("click", e => { e.preventDefault(); const main = $("#main"); main.setAttribute("tabindex", "-1"); main.focus(); main.scrollIntoView({ block: "start" }); });

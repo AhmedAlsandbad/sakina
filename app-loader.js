@@ -64,6 +64,7 @@
 
   function loadPlayerUi() {
     if (!document.getElementById("dock") || document.querySelector('link[data-sakina-player-ui]')) return;
+    if (document.documentElement.hasAttribute("data-sakina-css-bundle")) return; // index.html loads app.bundle.css itself
     var l = document.createElement("link");
     l.rel = "stylesheet";
     l.href = "/player-ui.css?v=31ce30e4";
@@ -73,9 +74,10 @@
 
   function loadUiRefreshCss() {
     if (document.querySelector('link[data-sakina-ui-refresh]')) return;
+    if (document.documentElement.hasAttribute("data-sakina-css-bundle")) return; // included in app.bundle.css
     var l = document.createElement("link");
     l.rel = "stylesheet";
-    l.href = "/ui-refresh.css?v=22147883";
+    l.href = "/ui-refresh.css?v=12a2eaeb";
     l.dataset.sakinaUiRefresh = "1";
     document.head.appendChild(l);
   }
@@ -105,9 +107,9 @@
   function loadRuntimeScripts() {
     queueScript("/push-config.js?v=15781e39");
     if (!document.querySelector('script[data-sakina-pwa]')) queueScript("/pwa.js?v=8a726db7", "sakinaPwa");
-    if (!document.querySelector('script[data-sakina-reminders]')) queueScript("/reminders.js?v=5a856119", "sakinaReminders");
+    if (!document.querySelector('script[data-sakina-reminders]')) queueScript("/reminders.js?v=64b34176", "sakinaReminders");
     if (!document.querySelector('script[data-sakina-ux]')) queueScript("/ux-enhancements.js?v=8eebff32", "sakinaUx");
-    if (!document.querySelector('script[data-sakina-ui-refresh]')) queueScript("/ui-refresh.js?v=6a40a2bb", "sakinaUiRefresh");
+    if (!document.querySelector('script[data-sakina-ui-refresh]')) queueScript("/ui-refresh.js?v=bb0f7819", "sakinaUiRefresh");
     if (document.getElementById("audio") && !document.querySelector('script[data-sakina-smart-audio]')) {
       queueScript("/smart-audio-cache.js?v=4218a866", "sakinaSmartAudio");
     }

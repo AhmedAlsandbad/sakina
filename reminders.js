@@ -435,10 +435,13 @@
       btn.addEventListener("click", showSettings);
     }
   }
+  // Same answer as getPrefs().enabled (the default is false) without building the defaults, whose
+  // Intl time-zone lookup is expensive on phones; most visitors never turn reminders on.
+  function remindersEnabled() { const s = readJSON(KEY, {}); return !!(s && s.enabled); }
   function init() {
     attachButton();
-    const prefs = getPrefs();
-    if (prefs.enabled) {
+    if (remindersEnabled()) {
+      const prefs = getPrefs();
       syncToWorker(prefs);
       if ("Notification" in window && Notification.permission === "granted") {
         registerPeriodicSync();
@@ -450,10 +453,10 @@
   }
 
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && getPrefs().enabled) scheduleForeground();
+    if (!document.hidden && remindersEnabled()) scheduleForeground();
   });
-  window.addEventListener("focus", () => { if (getPrefs().enabled) scheduleForeground(); });
-  window.addEventListener("storage", e => { if (e.key === KEY && getPrefs().enabled) scheduleForeground(); });
+  window.addEventListener("focus", () => { if (remindersEnabled()) scheduleForeground(); });
+  window.addEventListener("storage", e => { if (e.key === KEY && remindersEnabled()) scheduleForeground(); });
 
   window.SakinaReminders = { showSettings, schedule: scheduleForeground, getPreferences: getPrefs };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });

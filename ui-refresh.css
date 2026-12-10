@@ -205,3 +205,4 @@ footer .wrap{padding-block:26px 22px;max-width:820px}
 .capsule #sleepBtn #sleepTxt:not(:empty){display:inline!important;font-size:.68rem;color:var(--gold);white-space:nowrap}
 .capsule #sleepBtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media(max-width:390px){.capsule #sleepBtn{min-width:67px;padding-inline:6px}.capsule .info{min-width:0}.tabs-bottom a{min-height:48px}}
+html .sakina-home-install[hidden]{display:none!important} /* app-feel.css forces display:flex!important */
