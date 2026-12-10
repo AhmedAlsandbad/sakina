@@ -5,7 +5,6 @@ const PREF_URL = "/__sakina/reminder-settings";
 const STATE_URL = "/__sakina/reminder-state";
 const SHELL = [
   "/",
-  "/index.html",
   "/offline.html",
   "/styles.css?v=62",
   "/polish.css?v=10",
@@ -26,9 +25,8 @@ const SHELL = [
   "/smart-audio-cache.js?v=1",
   "/push-config.js?v=2",
   "/manifest.webmanifest",
-  "/icon.svg",
   "/icon.svg?v=3",
-  "/icon-maskable-512.png",
+  "/icon-maskable-512.png?v=2",
   "/favicon.svg?v=2",
   "/apple-touch-icon.png?v=2",
   "/badge-96.png",
@@ -68,7 +66,8 @@ self.addEventListener("fetch", event => {
           return response;
         })
         .catch(async () => {
-          const cached = await caches.match(request);
+          const cached = await caches.match(request)
+            || (url.pathname === "/index.html" ? await caches.match("/") : undefined);
           return cached || caches.match("/offline.html");
         })
     );
