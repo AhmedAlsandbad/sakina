@@ -273,7 +273,7 @@
     await registerPeriodicSync();
     scheduleForeground(prefs);
     if (status) status.textContent = "تم الحفظ والتفعيل على هذا الجهاز.";
-    toast("تم تفعيل تنبيهات الصلاة والأذكار 🤍");
+    toast("تم تفعيل تنبيهات الصلاة والأذكار");
     track("reminders_enabled", { city: prefs.city, lead_minutes: prefs.leadMinutes });
     setTimeout(closeSettings, 700);
   }

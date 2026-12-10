@@ -96,6 +96,7 @@ async function getJSON(url, cacheKey, maxAgeH) {
 
 const monogram = name => (name.replace(/^(ال)/, "").trim()[0] || "");
 const avatarHue = id => [152, 168, 38, 196, 130, 24, 180, 46][Math.abs(+id || 0) % 8];
+const CHECK_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="اكتمل"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 const IC = {
   play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l11.5-7z"/></svg>',
   pause: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',
@@ -833,7 +834,7 @@ function renderAdhkar() {
       ${d.title ? `<span class="ttl">${d.title}</span>` : ""}
       <p class="${d.q ? "q" : "q naskh"}">${txt}</p>
       <span class="dt"><span class="src">${d.q ? "القرآن الكريم · " + d.src : d.src}${d.c > 1 ? ` · ${ard(d.c)} ${d.c >= 11 ? "مرة" : "مرات"}` : ""}</span>
-      <span class="ring" style="--p:${n / d.c * 100}"><span>${n >= d.c ? "✓" : ard(d.c - n)}</span></span></span></button>`;
+      <span class="ring" style="--p:${n / d.c * 100}"><span>${n >= d.c ? CHECK_ICON : ard(d.c - n)}</span></span></span></button>`;
   }).join("");
   adhProgress(st);
 }
@@ -858,7 +859,7 @@ $("#adhList").onclick = e => {
   st[d.id] = n + 1; store.set(adhKey(), st);
   if (navigator.vibrate) try { navigator.vibrate(n + 1 >= d.c ? [12, 40, 12] : 8); } catch (x) {}
   const left = d.c - n - 1, ring = b.querySelector(".ring");
-  ring.style.setProperty("--p", (n + 1) / d.c * 100); ring.querySelector("span").textContent = left ? ard(left) : "✓";
+  ring.style.setProperty("--p", (n + 1) / d.c * 100); ring.querySelector("span").innerHTML = left ? ard(left) : CHECK_ICON;
   b.classList.add("bump"); setTimeout(() => b.classList.remove("bump"), 120);
   if (!left) {
     b.classList.add("done");

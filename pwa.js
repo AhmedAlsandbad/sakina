@@ -45,6 +45,7 @@
   }
   function hideInstallButton() { const btn = document.getElementById("installBtn"); if (btn) btn.hidden = true; }
   function showInstallButton() { const btn = document.getElementById("installBtn"); if (btn && !isStandalone() && isMobile) btn.hidden = false; }
+  function engagedVisitor() { try { return Number(localStorage.getItem("sakina:page-views") || 0) >= 3; } catch (e) { return false; } }
   function showInstallSheet(force) {
     if (isStandalone() || !isMobile) return;
     if (!force && (document.querySelector(".sakina-home-install") || (document.getElementById("v-radio") && /^(#radio)?$/.test(location.hash)))) { showInstallButton(); return; }
@@ -65,8 +66,8 @@
     const ev = deferredPrompt; deferredPrompt = null;
     try { await ev.prompt(); const choice = ev.userChoice ? await ev.userChoice : null; const outcome = choice && choice.outcome ? choice.outcome : "unknown"; track("pwa_install", { outcome }); closeSheet(installSheet); if (outcome === "accepted") setTimeout(showNotificationOffer, 1200); } catch (e) { closeSheet(installSheet); }
   }
-  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; showInstallButton(); if (isMobile && !isStandalone()) setTimeout(() => showInstallSheet(false), 350); });
-  window.addEventListener("appinstalled", () => { deferredPrompt = null; hideInstallButton(); closeSheet(installSheet); track("pwa_installed", { platform: isIOS ? "ios" : isAndroid ? "android" : "other" }); toast("تم تثبيت سكينة قرآن 🤍"); setTimeout(showNotificationOffer, 1200); });
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; showInstallButton(); if (isMobile && !isStandalone() && engagedVisitor()) setTimeout(() => showInstallSheet(false), 350); });
+  window.addEventListener("appinstalled", () => { deferredPrompt = null; hideInstallButton(); closeSheet(installSheet); track("pwa_installed", { platform: isIOS ? "ios" : isAndroid ? "android" : "other" }); toast("تم تثبيت سكينة قرآن"); setTimeout(showNotificationOffer, 1200); });
   document.addEventListener("click", e => { const btn = e.target && e.target.closest ? e.target.closest("#installBtn") : null; if (!btn) return; e.preventDefault(); e.stopImmediatePropagation(); showInstallSheet(true); }, true);
 
   async function getRegistration() {
@@ -131,7 +132,12 @@
   function initPwaUi() {
     ensureReminderButton();
     showInstallButton();
-    if (!isStandalone() && isMobile) setTimeout(() => showInstallSheet(false), 1500);
+    // The install sheet covers half the screen, so it never opens on its own during the first
+    // two page views (a visitor arriving from Google sees the page, not a pop-up); the header
+    // install button is always there.
+    let views = 0;
+    try { views = Number(localStorage.getItem("sakina:page-views") || 0) + 1; localStorage.setItem("sakina:page-views", String(views)); } catch (e) {}
+    if (!isStandalone() && isMobile && views >= 3) setTimeout(() => showInstallSheet(false), 1500);
     if (isStandalone()) setTimeout(() => showNotificationOffer(false), 1800);
     if ("Notification" in window && Notification.permission === "granted") getRegistration().then(reg => { if (reg) subscribeRemotePush(reg, window.SakinaReminders && window.SakinaReminders.getPreferences ? window.SakinaReminders.getPreferences() : null); });
   }
