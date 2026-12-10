@@ -6,7 +6,7 @@
   function loadRuntime() {
     if (window.__sakinaPwaLoader || document.querySelector('script[data-sakina-runtime-loader]')) return;
     var runtime = document.createElement("script");
-    runtime.src = "/app-loader.js?v=ab872a3e";
+    runtime.src = "/app-loader.js?v=f0d03fa6";
     runtime.async = false;
     runtime.dataset.sakinaRuntimeLoader = "1";
     document.head.appendChild(runtime);

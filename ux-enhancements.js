@@ -143,7 +143,7 @@
     const btn = $("#sakinaWakeBtn");
     if (wakeWanted) { const ok = await requestWakeLock(); if (!ok) wakeWanted = false; }
     else if (wakeLock) { try { await wakeLock.release(); } catch (e) {} wakeLock = null; track("wake_lock", { enabled: false }); }
-    if (btn) { btn.classList.toggle("on", wakeWanted); btn.textContent = wakeWanted ? "الشاشة مفتوحة ✓" : "إبقاء الشاشة مفتوحة"; }
+    if (btn) { btn.classList.toggle("on", wakeWanted); btn.textContent = wakeWanted ? "الشاشة تبقى مفتوحة" : "إبقاء الشاشة مفتوحة"; }
   }
 
   function injectReaderTools() {

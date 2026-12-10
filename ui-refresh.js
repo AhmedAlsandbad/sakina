@@ -29,7 +29,7 @@
     if (!card || !friday) return;
     const label = $("#fridayLabel"), title = $("#fridayTitle"), hint = $("#fridayHint");
     if (label) label.textContent = "رسالة الجمعة";
-    if (title) title.textContent = "جمعة مباركة 🤍";
+    if (title) title.textContent = "جمعة مباركة";
     if (hint) hint.textContent = "لا تنسَ قراءة سورة الكهف والصلاة على النبي ﷺ";
   }
 
@@ -46,7 +46,7 @@
     card.id = "sakinaHomeInstall";
     card.className = "sakina-home-install";
     card.setAttribute("aria-label", "إضافة سكينة إلى الشاشة الرئيسية");
-    if (created) card.innerHTML = '<span class="sakina-home-install-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 4v10"/><path d="m8 10 4 4 4-4"/><rect x="4" y="17" width="16" height="3" rx="1.5"/></svg></span><span class="sakina-home-install-copy"><b>خلّي سكينة على شاشتك الرئيسية</b><small>افتح القرآن والإذاعات والأذكار بسرعة كأنه تطبيق على الموبايل.</small></span><button type="button">إضافة الآن</button>';
+    if (created) card.innerHTML = '<span class="sakina-home-install-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v10"/><path d="m8 10 4 4 4-4"/><rect x="4" y="17" width="16" height="3" rx="1.5"/></svg></span><span class="sakina-home-install-copy"><b>خلّي سكينة على شاشتك الرئيسية</b><small>افتح القرآن والإذاعات والأذكار بسرعة كأنه تطبيق على الموبايل.</small></span><button type="button">إضافة الآن</button>';
     card.querySelector("button").addEventListener("click", () => {
       if (window.sakinaTrack) window.sakinaTrack("home_install_cta", { page_path: location.pathname });
       if (window.SakinaPWA && window.SakinaPWA.showInstallPrompt) window.SakinaPWA.showInstallPrompt();

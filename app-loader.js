@@ -53,7 +53,7 @@
     fallback.type = "button";
     fallback.setAttribute("aria-label", "إضافة سكينة إلى الشاشة الرئيسية");
     fallback.title = "ثبّت سكينة";
-    fallback.textContent = "＋";
+    fallback.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>';
     fallback.addEventListener("click", function () {
       try { if (window.sakinaTrack) window.sakinaTrack("pwa_install_shortcut_click", { page_path: location.pathname }); } catch (e) {}
       if (window.SakinaPWA && window.SakinaPWA.showInstallPrompt) window.SakinaPWA.showInstallPrompt();
@@ -106,10 +106,10 @@
 
   function loadRuntimeScripts() {
     queueScript("/push-config.js?v=15781e39");
-    if (!document.querySelector('script[data-sakina-pwa]')) queueScript("/pwa.js?v=8a726db7", "sakinaPwa");
-    if (!document.querySelector('script[data-sakina-reminders]')) queueScript("/reminders.js?v=64b34176", "sakinaReminders");
-    if (!document.querySelector('script[data-sakina-ux]')) queueScript("/ux-enhancements.js?v=8eebff32", "sakinaUx");
-    if (!document.querySelector('script[data-sakina-ui-refresh]')) queueScript("/ui-refresh.js?v=bb0f7819", "sakinaUiRefresh");
+    if (!document.querySelector('script[data-sakina-pwa]')) queueScript("/pwa.js?v=fcfc1a6d", "sakinaPwa");
+    if (!document.querySelector('script[data-sakina-reminders]')) queueScript("/reminders.js?v=96aa4ab3", "sakinaReminders");
+    if (!document.querySelector('script[data-sakina-ux]')) queueScript("/ux-enhancements.js?v=897e98ad", "sakinaUx");
+    if (!document.querySelector('script[data-sakina-ui-refresh]')) queueScript("/ui-refresh.js?v=6e69e92d", "sakinaUiRefresh");
     if (document.getElementById("audio") && !document.querySelector('script[data-sakina-smart-audio]')) {
       queueScript("/smart-audio-cache.js?v=4218a866", "sakinaSmartAudio");
     }

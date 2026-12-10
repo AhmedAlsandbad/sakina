@@ -1,5 +1,5 @@
 // Sakina Quran service worker: app shell, Web Push and reminder checks.
-const V = "sakina-97054cea";
+const V = "sakina-d1e0d31d";
 // Runtime and font caches keep their names across releases so a deploy does not wipe them.
 const RT = "sakina-rt";
 const RT_MAX = 150;
@@ -11,21 +11,21 @@ const STATE_URL = "/__sakina/reminder-state";
 const SHELL = [
   "/",
   "/offline.html",
-  "/styles.css?v=4dd027e8",
+  "/styles.css?v=a6e7442b",
   "/app-feel.css?v=c39afa0e",
-  "/app.bundle.css?v=b3fedc84",
+  "/app.bundle.css?v=7426b5a7",
   "/ui-refresh.css?v=12a2eaeb",
   "/data.js?v=35634c43",
-  "/app.js?v=fd00e04d",
-  "/app-core.js?v=79c46be3",
-  "/app-loader.js?v=ab872a3e",
-  "/seo.js?v=37186909",
+  "/app.js?v=78df550f",
+  "/app-core.js?v=e8a19d0d",
+  "/app-loader.js?v=f0d03fa6",
+  "/seo.js?v=faa8cf30",
   "/seo-core.js?v=b614979a",
   "/analytics.js?v=91162da8",
-  "/pwa.js?v=8a726db7",
-  "/reminders.js?v=64b34176",
-  "/ux-enhancements.js?v=8eebff32",
-  "/ui-refresh.js?v=bb0f7819",
+  "/pwa.js?v=fcfc1a6d",
+  "/reminders.js?v=96aa4ab3",
+  "/ux-enhancements.js?v=897e98ad",
+  "/ui-refresh.js?v=6e69e92d",
   "/smart-audio-cache.js?v=4218a866",
   "/push-config.js?v=15781e39",
   "/manifest.webmanifest",

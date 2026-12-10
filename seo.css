@@ -14,7 +14,7 @@ body.seo-page{--dock-h:76px}
 .seo-head{position:relative;background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--rule);
   border-radius:var(--r-lg);padding:26px clamp(18px,4vw,34px) 22px;overflow:hidden}
 
-.seo-content h1{font-family:var(--f-display);font-weight:700;font-size:var(--fs-3xl);line-height:1.35;margin:0 0 8px;color:var(--ink);text-wrap:balance}
+.seo-content h1{font-family:var(--f-naskh);font-weight:700;font-size:clamp(1.55rem,4.8vw,2.15rem);line-height:1.55;margin:0 0 8px;color:var(--ink);text-wrap:balance}
 .seo-content h1+p,.seo-head p{color:var(--dim);margin:0;max-width:62ch}
 .seo-content h2{font-size:var(--fs-xl);margin:0 0 10px}
 .seo-content h3{font-size:var(--fs-lg);font-weight:500;margin:0 0 8px;color:var(--gold)}
@@ -87,3 +87,7 @@ body.seo-page{--dock-h:76px}
   .seo-content .quran{font-size:1.3rem}
 }
 @media (max-width:380px){.seo-content .grid{grid-template-columns:1fr}}
+/* surah-to-surah navigation under reciter players: pills on one row, status text on its own line */
+.seo-content .sp-sequence{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.seo-content .sp-sequence .chip{min-height:40px;padding:8px 16px}
+.seo-content .sp-sequence .dim{flex:1 0 100%;font-size:var(--fs-sm);line-height:1.6}
