@@ -90,58 +90,27 @@
     document.head.appendChild(m);
   }
 
-  function loadSmartAudio() {
-    if (!document.getElementById("audio")) return;
-    if (document.querySelector('script[data-sakina-smart-audio]')) return;
-    var a = document.createElement("script");
-    a.src = "/smart-audio-cache.js?v=1";
-    a.defer = true;
-    a.dataset.sakinaSmartAudio = "1";
-    document.head.appendChild(a);
+  // Runtime scripts are injected together with async=false: they download in
+  // parallel but still execute in insertion order. A script that fails to load
+  // fires onerror and does not block the ones after it (same fall-through as the
+  // previous serial onload/onerror chain).
+  function queueScript(src, markerKey) {
+    var s = document.createElement("script");
+    s.src = src;
+    s.async = false;
+    if (markerKey) s.dataset[markerKey] = "1";
+    document.head.appendChild(s);
   }
 
-  function loadUiRefresh() {
-    if (document.querySelector('script[data-sakina-ui-refresh]')) { loadSmartAudio(); return; }
-    var r = document.createElement("script");
-    r.src = "/ui-refresh.js?v=5";
-    r.defer = true;
-    r.dataset.sakinaUiRefresh = "1";
-    r.onload = loadSmartAudio;
-    r.onerror = loadSmartAudio;
-    document.head.appendChild(r);
-  }
-
-  function loadUx() {
-    if (document.querySelector('script[data-sakina-ux]')) { loadUiRefresh(); return; }
-    var u = document.createElement("script");
-    u.src = "/ux-enhancements.js?v=3";
-    u.defer = true;
-    u.dataset.sakinaUx = "1";
-    u.onload = loadUiRefresh;
-    u.onerror = loadUiRefresh;
-    document.head.appendChild(u);
-  }
-
-  function loadReminders() {
-    if (document.querySelector('script[data-sakina-reminders]')) { loadUx(); return; }
-    var r = document.createElement("script");
-    r.src = "/reminders.js?v=2";
-    r.defer = true;
-    r.dataset.sakinaReminders = "1";
-    r.onload = loadUx;
-    r.onerror = loadUx;
-    document.head.appendChild(r);
-  }
-
-  function loadPwa() {
-    if (document.querySelector('script[data-sakina-pwa]')) { loadReminders(); return; }
-    var p = document.createElement("script");
-    p.src = "/pwa.js?v=5";
-    p.defer = true;
-    p.dataset.sakinaPwa = "1";
-    p.onload = loadReminders;
-    p.onerror = loadReminders;
-    document.head.appendChild(p);
+  function loadRuntimeScripts() {
+    queueScript("/push-config.js?v=2");
+    if (!document.querySelector('script[data-sakina-pwa]')) queueScript("/pwa.js?v=5", "sakinaPwa");
+    if (!document.querySelector('script[data-sakina-reminders]')) queueScript("/reminders.js?v=2", "sakinaReminders");
+    if (!document.querySelector('script[data-sakina-ux]')) queueScript("/ux-enhancements.js?v=3", "sakinaUx");
+    if (!document.querySelector('script[data-sakina-ui-refresh]')) queueScript("/ui-refresh.js?v=5", "sakinaUiRefresh");
+    if (document.getElementById("audio") && !document.querySelector('script[data-sakina-smart-audio]')) {
+      queueScript("/smart-audio-cache.js?v=1", "sakinaSmartAudio");
+    }
   }
 
   function initSharedPwa() {
@@ -149,12 +118,7 @@
     loadUiRefreshCss();
     loadMediaSession();
     ensureInstallShortcut();
-    var c = document.createElement("script");
-    c.src = "/push-config.js?v=2";
-    c.defer = true;
-    c.onload = loadPwa;
-    c.onerror = loadPwa;
-    document.head.appendChild(c);
+    loadRuntimeScripts();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initSharedPwa, { once: true });
