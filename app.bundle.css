@@ -1540,3 +1540,54 @@ html body .tabs-bottom a{align-content:start;padding-top:8px}
 html body .tabs-bottom a::before{top:3px;height:31px;width:52px;margin-left:-26px}
 /* Reciter directory arrow pointed away from reading direction (the ‹ glyph is mirrored in RTL) */
 .seo-content .directory-arrow{display:inline-block;transform:scaleX(-1)}
+
+/* ======================================================================
+   Second pass (Dec 2026): lighter inner-page heads, icon cards, wide desktop home
+   ====================================================================== */
+/* inner pages: the title is a heading, not a heavy card, so the player sits higher */
+.seo-content .seo-head{background:none;border:0;border-radius:0;padding:2px 2px 0;overflow:visible}
+.seo-content .seo-head::before{content:"";display:block;width:34px;height:3px;border-radius:3px;background:var(--gold);margin:0 0 12px;opacity:.85}
+.seo-content .seo-head h1{font-size:clamp(1.4rem,4.4vw,2rem);line-height:1.5;margin-bottom:6px}
+.seo-content .seo-head p{font-size:var(--fs-sm);line-height:1.8}
+.seo-content .seo-head .facts{gap:8px;margin-top:12px}
+.seo-content .seo-head .facts span{display:inline-flex;align-items:baseline;gap:6px;min-width:0;padding:5px 13px;border-radius:var(--r-pill);background:color-mix(in srgb,var(--gold) 8%,var(--panel))}
+.seo-content .seo-head .facts br{display:none}
+.seo-content .seo-head .facts b{font-size:var(--fs-md);line-height:1.4}
+/* the main player right under the title reads as "now playing" */
+.seo-content>.seo-head+.box:has(>.sp){border-color:color-mix(in srgb,var(--gold) 45%,var(--rule));background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 11%,var(--panel-2)),var(--panel))}
+.seo-content>.seo-head+.box>.sp{background:color-mix(in srgb,var(--panel) 70%,transparent)}
+.seo-content>.seo-head+.box>.sp .sp-btn{width:58px;height:58px}
+.seo-content>.seo-head+.box>.sp .sp-btn svg{width:24px;height:24px}
+
+/* link cards get a leading icon: play for listening, a clock for prayer times, a crescent for adhkar */
+.seo-content a.card:not(.directory-card){min-height:60px;padding-inline-start:60px}
+.seo-content a.card:not(.directory-card)::before{content:"";position:absolute;inset-inline-start:14px;top:50%;width:32px;height:32px;margin-top:-16px;background:var(--gold);
+  -webkit-mask:var(--card-ic) center/contain no-repeat;mask:var(--card-ic) center/contain no-repeat;
+  --card-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1a11 11 0 1 1 0 22a11 11 0 1 1 0-22zM9.6 7.4v9.2l7.2-4.6z'/%3E%3C/svg%3E")}
+.seo-content a.card[href^="/prayer-times/"]::before{--card-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cmask id='m'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23fff'/%3E%3Cpath d='M12 6.5V12l3.6 2.2' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/mask%3E%3Crect width='24' height='24' mask='url(%23m)'/%3E%3C/svg%3E")}
+.seo-content a.card[href^="/adhkar/"]::before{--card-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cmask id='m'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23fff'/%3E%3Cpath d='M14.6 6.6a5.6 5.6 0 1 0 2.8 9.6a4.6 4.6 0 1 1-2.8-9.6z' fill='%23000'/%3E%3C/mask%3E%3Crect width='24' height='24' mask='url(%23m)'/%3E%3C/svg%3E")}
+.seo-content a.card:not(.directory-card)::after{top:50%;margin-top:-4px}
+.seo-content .grid>a.card{display:flex;flex-direction:column;justify-content:center}
+@media (max-width:600px){
+  .seo-content .grid:has(>a.card small){grid-template-columns:minmax(0,1fr)}
+  .seo-content .grid>a.card:not(:has(small)){padding-inline:50px 12px}
+  .seo-content .grid>a.card:not(:has(small))::before{inset-inline-start:12px;width:28px;height:28px;margin-top:-14px}
+  .seo-content .grid>a.card:not(:has(small))::after{display:none}
+}
+
+/* home on wide screens: player and shortcuts side by side, wider grid below */
+@media (min-width:1180px){
+  html body .wrap{max-width:1200px}
+  html main.wrap>.view:not(#v-radio){max-width:928px;margin-inline:auto}
+  html #v-radio:not([hidden]){display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);column-gap:32px;align-items:start}
+  html #v-radio>*{grid-column:1 / -1;min-width:0}
+  html #v-radio>.radio-basmala{grid-column:1;grid-row:1}
+  html #v-radio>#hero{grid-column:1;grid-row:2 / span 4;width:100%;max-width:none;margin:0 0 16px}
+  html #v-radio>.sakina-home-install,html #v-radio>.discover-search,html #v-radio>.discover-search+.chips,html #v-radio>.discover{grid-column:2}
+  html #v-radio>.sakina-home-install{margin-top:8px!important}
+  html #v-radio>.discover-search{margin-top:14px}
+  html #v-radio #stations{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+  html #v-radio #stations>.station-fav:last-child:nth-child(odd){grid-column:auto}
+  html #v-radio>.sadaqa{grid-column:1;margin-inline:0}
+  html #v-radio>.friday-card{grid-column:2;margin-top:0}
+}

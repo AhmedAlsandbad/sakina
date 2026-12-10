@@ -77,7 +77,7 @@
     if (document.documentElement.hasAttribute("data-sakina-css-bundle")) return; // included in app.bundle.css
     var l = document.createElement("link");
     l.rel = "stylesheet";
-    l.href = "/ui-refresh.css?v=1b68db84";
+    l.href = "/ui-refresh.css?v=7940445f";
     l.dataset.sakinaUiRefresh = "1";
     document.head.appendChild(l);
   }
