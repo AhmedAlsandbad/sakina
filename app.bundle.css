@@ -1525,3 +1525,16 @@ footer .wrap{padding-block:26px 22px;max-width:820px}
 .capsule #sleepBtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media(max-width:390px){.capsule #sleepBtn{min-width:67px;padding-inline:6px}.capsule .info{min-width:0}.tabs-bottom a{min-height:48px}}
 html .sakina-home-install[hidden]{display:none!important} /* app-feel.css forces display:flex!important */
+/* Icons: one line style everywhere (round ends and corners, as in the tab bar set) */
+svg[stroke="currentColor"]{stroke-linecap:round;stroke-linejoin:round}
+/* Breadcrumbs stay on one line; a long current page name ends with "…" instead of wrapping under the bar */
+.seo .crumbs{flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+.seo .crumbs>*{flex:none}
+.seo .crumbs [aria-current]{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+/* Link cards show they open a page */
+.seo-content a.card{position:relative;padding-inline-end:32px}
+.seo-content a.card::after{content:"";position:absolute;inset-inline-end:14px;top:1.45em;width:7px;height:7px;border:solid var(--gold);border-width:0 0 1.8px 1.8px;border-radius:1px;opacity:.75;transform:rotate(45deg)}
+html[dir="ltr"] .seo-content a.card::after{transform:rotate(-135deg)}
+/* Tab bar: the active pill sits centred behind the icon instead of running into the label */
+html body .tabs-bottom a{align-content:start;padding-top:8px}
+html body .tabs-bottom a::before{top:3px;height:31px;width:52px;margin-left:-26px}
