@@ -1532,9 +1532,11 @@ svg[stroke="currentColor"]{stroke-linecap:round;stroke-linejoin:round}
 .seo .crumbs>*{flex:none}
 .seo .crumbs [aria-current]{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
 /* Link cards show they open a page */
-.seo-content a.card{position:relative;padding-inline-end:32px}
-.seo-content a.card::after{content:"";position:absolute;inset-inline-end:14px;top:1.45em;width:7px;height:7px;border:solid var(--gold);border-width:0 0 1.8px 1.8px;border-radius:1px;opacity:.75;transform:rotate(45deg)}
-html[dir="ltr"] .seo-content a.card::after{transform:rotate(-135deg)}
+.seo-content a.card:not(.directory-card){position:relative;padding-inline-end:32px}
+.seo-content a.card:not(.directory-card)::after{content:"";position:absolute;inset-inline-end:14px;top:1.45em;width:7px;height:7px;border:solid var(--gold);border-width:0 0 1.8px 1.8px;border-radius:1px;opacity:.75;transform:rotate(45deg)}
+html[dir="ltr"] .seo-content a.card:not(.directory-card)::after{transform:rotate(-135deg)}
 /* Tab bar: the active pill sits centred behind the icon instead of running into the label */
 html body .tabs-bottom a{align-content:start;padding-top:8px}
 html body .tabs-bottom a::before{top:3px;height:31px;width:52px;margin-left:-26px}
+/* Reciter directory arrow pointed away from reading direction (the ‹ glyph is mirrored in RTL) */
+.seo-content .directory-arrow{display:inline-block;transform:scaleX(-1)}
