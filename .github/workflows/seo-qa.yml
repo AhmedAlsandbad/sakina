@@ -19,6 +19,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Check content-hashed asset versions
+        run: python scripts/version_assets.py --check
       - name: Run static SEO checks
         run: python scripts/seo_qa.py
       - name: Check duplicate structured data
