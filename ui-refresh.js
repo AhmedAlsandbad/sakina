@@ -97,12 +97,14 @@
     if (!sleepDeadline) {
       box.hidden = true;
       if (mini && sleepMode === "off") mini.textContent = "";
+      stopSleepTicker();
       return;
     }
     const left = sleepDeadline - Date.now();
     if (left <= 0) {
       sleepDeadline = 0; sleepMode = "off"; box.hidden = true;
       if (mini) mini.textContent = "";
+      stopSleepTicker();
       return;
     }
     const txt = formatLeft(left);
@@ -111,22 +113,36 @@
     if (mini) mini.textContent = txt;
   }
 
-  function syncSleepFromSelect() {
-    const sel = $("#sleepSel");
-    if (!sel) return;
-    const value = Number(sel.value || 0);
-    if (value === -1) { sleepMode = "end"; sleepDeadline = 0; }
-    else if (value > 0) { sleepMode = "timer"; sleepDeadline = Date.now() + value * 60000; }
+  // app-core.js fires "sakina:sleepchange" from setSleep() (player sheet select, reader/ruqyah
+  // sleep option) and when the timer runs out, with the real deadline it enforces.
+  function onSleepChange(e) {
+    const d = (e && e.detail) || {};
+    if (d.atEnd) { sleepMode = "end"; sleepDeadline = 0; }
+    else if (d.until > Date.now()) { sleepMode = "timer"; sleepDeadline = d.until; }
     else { sleepMode = "off"; sleepDeadline = 0; }
     renderSleepCountdown();
+    startSleepTicker();
+  }
+
+  // The 1s countdown is display-only (app-core.js owns the actual sleep stop), so it
+  // only ticks while a timed sleep is active and the page is visible.
+  function stopSleepTicker() { if (ticker) { clearInterval(ticker); ticker = 0; } }
+  function startSleepTicker() {
+    if (ticker || document.hidden || sleepMode !== "timer" || !sleepDeadline) return;
+    ticker = setInterval(renderSleepCountdown, 1000);
   }
 
   function setupSleepCountdown() {
     const sel = $("#sleepSel"), btn = $("#sleepBtn");
     if (!sel || !btn) return;
     ensureSleepCountdown();
-    sel.addEventListener("change", () => setTimeout(syncSleepFromSelect, 0));
-    clearInterval(ticker); ticker = setInterval(renderSleepCountdown, 1000);
+    document.addEventListener("sakina:sleepchange", onSleepChange);
+    stopSleepTicker();
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) { stopSleepTicker(); return; }
+      renderSleepCountdown();
+      startSleepTicker();
+    });
   }
 
   function makePlayerFriendlier() {
@@ -326,7 +342,8 @@
     setupSleepCountdown();
     makePlayerFriendlier();
     setupLockscreenArtwork();
-    setInterval(syncFriday, 30000);
+    setInterval(() => { if (!document.hidden) syncFriday(); }, 30000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) syncFriday(); });
     setTimeout(installCard, 900);
   }
 

@@ -1,5 +1,5 @@
 // Sakina Quran service worker: app shell, Web Push and reminder checks.
-const V = "sakina-v118";
+const V = "sakina-v120";
 // Runtime and font caches keep their names across releases so a deploy does not wipe them.
 const RT = "sakina-rt";
 const RT_MAX = 150;
@@ -10,7 +10,6 @@ const PREF_URL = "/__sakina/reminder-settings";
 const STATE_URL = "/__sakina/reminder-state";
 const SHELL = [
   "/",
-  "/index.html",
   "/offline.html",
   "/styles.css?v=62",
   "/polish.css?v=10",
@@ -18,22 +17,21 @@ const SHELL = [
   "/player-ui.css?v=1",
   "/ui-refresh.css?v=4",
   "/data.js?v=43",
-  "/app.js?v=79",
-  "/app-core.js?v=76",
-  "/app-loader.js?v=7",
-  "/seo.js?v=8",
-  "/seo-core.js?v=5",
+  "/app.js?v=82",
+  "/app-core.js?v=78",
+  "/app-loader.js?v=10",
+  "/seo.js?v=11",
+  "/seo-core.js?v=6",
   "/analytics.js?v=2",
   "/pwa.js?v=5",
   "/reminders.js?v=2",
   "/ux-enhancements.js?v=3",
-  "/ui-refresh.js?v=4",
+  "/ui-refresh.js?v=6",
   "/smart-audio-cache.js?v=1",
   "/push-config.js?v=2",
   "/manifest.webmanifest",
-  "/icon.svg",
   "/icon.svg?v=3",
-  "/icon-maskable-512.png",
+  "/icon-maskable-512.png?v=2",
   "/favicon.svg?v=2",
   "/apple-touch-icon.png?v=2",
   "/badge-96.png",
@@ -102,7 +100,8 @@ self.addEventListener("fetch", event => {
           return response;
         })
         .catch(async () => {
-          const cached = await caches.match(request);
+          const cached = await caches.match(request)
+            || (url.pathname === "/index.html" ? await caches.match("/") : undefined);
           return cached || caches.match("/offline.html");
         })
     );

@@ -6,9 +6,52 @@ const API = "https://mp3quran.net/api/v3/";
 const track = (n, p) => { if (window.sakinaTrack) window.sakinaTrack(n, p); };
 /* ---------- utils ---------- */
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+/* Per-surah API caches (Quran text, tafsir) are kept as a small LRU so localStorage does not grow
+   without bound; if the quota is still hit, refetchable caches are dropped and the write retried so
+   preferences always save. */
+const LRU_PREFIXES = ["c:qread:", "c:tafsir:"], LRU_MAX = 20;
+const isQuotaError = e => !!e && (e.name === "QuotaExceededError" || e.name === "NS_ERROR_DOM_QUOTA_REACHED" || e.code === 22 || e.code === 1014);
+function lsKeys(prefix) {
+  const out = [];
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith("sakina:" + prefix)) out.push(k.slice(7)); } } catch (e) {}
+  return out;
+}
+function lruIndex(prefix) {
+  const idxKey = "sakina:lru:" + prefix;
+  try { const v = JSON.parse(localStorage.getItem(idxKey)); if (Array.isArray(v)) return v; } catch (e) {}
+  // First run: seed the index from entries already stored, oldest first.
+  return lsKeys(prefix).map(k => { let ts = 0; try { ts = JSON.parse(localStorage.getItem("sakina:" + k)).t || 0; } catch (e) {} return [k, ts]; })
+    .sort((a, b) => a[1] - b[1]).map(x => x[0]);
+}
+function lruTouch(k) {
+  const prefix = LRU_PREFIXES.find(p => k.startsWith(p)); if (!prefix) return;
+  const idx = lruIndex(prefix).filter(x => x !== k); idx.push(k);
+  while (idx.length > LRU_MAX) { const old = idx.shift(); try { localStorage.removeItem("sakina:" + old); } catch (e) {} }
+  try { localStorage.setItem("sakina:lru:" + prefix, JSON.stringify(idx)); } catch (e) {}
+}
+function evictCaches(prefixes) {
+  prefixes.forEach(prefix => { lsKeys(prefix).forEach(k => { try { localStorage.removeItem("sakina:" + k); } catch (e) {} });
+    try { localStorage.removeItem("sakina:lru:" + prefix); } catch (e) {} });
+}
 const store = {
   get(k, d) { try { const v = localStorage.getItem("sakina:" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem("sakina:" + k, JSON.stringify(v)); } catch (e) {} },
+  set(k, v) {
+    let raw; try { raw = JSON.stringify(v); } catch (e) { return; }
+    const put = () => { localStorage.setItem("sakina:" + k, raw); return true; };
+    let ok = false;
+    try { ok = put(); }
+    catch (e) {
+      if (!isQuotaError(e)) return;
+      evictCaches(LRU_PREFIXES);
+      try { ok = put(); }
+      catch (e2) {
+        if (!isQuotaError(e2)) return;
+        evictCaches(["c:", "pt:"]); // everything else that is refetchable from the network
+        try { ok = put(); } catch (e3) { return; }
+      }
+    }
+    if (ok) lruTouch(k);
+  },
   del(k) { try { localStorage.removeItem("sakina:" + k); } catch (e) {} }
 };
 const AR = "٠١٢٣٤٥٦٧٨٩";
@@ -46,7 +89,7 @@ function toggleFavorite(kind, id) {
   store.set("favorites", favs);
 }
 async function getJSON(url, cacheKey, maxAgeH) {
-  if (cacheKey) { const c = store.get(cacheKey, null); if (c && Date.now() - c.t < maxAgeH * 3600e3) return c.d; }
+  if (cacheKey) { const c = store.get(cacheKey, null); if (c && Date.now() - c.t < maxAgeH * 3600e3) { lruTouch(cacheKey); return c.d; } }
   const r = await fetch(url); if (!r.ok) throw new Error(r.status);
   const d = await r.json(); if (cacheKey) store.set(cacheKey, { t: Date.now(), d }); return d;
 }
@@ -305,13 +348,18 @@ document.addEventListener("keydown", e => {
    and when the page becomes visible again. If the page is hidden it stops at once instead of fading. */
 const FADE_MS = 20000;
 let sleepTick = null, sleepV0 = null;
+/* Single source of truth for other scripts (ui-refresh.js countdown): fired whenever the sleep
+   timer is set, cleared or runs out, whichever UI set it. until = epoch ms (0 = none). */
+function emitSleepChange() {
+  try { document.dispatchEvent(new CustomEvent("sakina:sleepchange", { detail: { until: P.sleepEnd || 0, atEnd: !!P.sleepAtEnd } })); } catch (e) {}
+}
 function sleepCheck() {
   if (!P.sleepEnd) return;
   const left = P.sleepEnd - Date.now();
   if (left <= 0) {
     const v0 = sleepV0; P.sleepEnd = 0; clearInterval(sleepTick); sleepTick = null; clearTimeout(P.sleepT);
     stop(); if (v0 !== null) audio.volume = v0; sleepV0 = null;
-    $("#sleepSel").value = "0"; sleepLabel(); toast("انتهى مؤقت النوم"); return;
+    $("#sleepSel").value = "0"; sleepLabel(); emitSleepChange(); toast("انتهى مؤقت النوم"); return;
   }
   if (Date.now() - (P.lblT || 0) > 15000) { P.lblT = Date.now(); sleepLabel(); }
   if (left <= FADE_MS && P.want) {
@@ -332,6 +380,7 @@ function setSleep(min) {
   }
   $("#sleepSel").value = String(min);
   sleepLabel();
+  emitSleepChange();
 }
 audio.addEventListener("timeupdate", sleepCheck);
 document.addEventListener("visibilitychange", sleepCheck);
@@ -343,7 +392,9 @@ function sleepLabel() {
 }
 $("#sleepBtn").onclick = () => { openSheet(true); $("#sleepSel").focus(); };
 $("#sleepSel").onchange = e => setSleep(+e.target.value);
-setInterval(sleepLabel, 20000);
+// Label refresh is display-only; sleepCheck() (timeupdate + its own 1s tick) still enforces the timer while hidden.
+setInterval(() => { if (!document.hidden) sleepLabel(); }, 20000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) sleepLabel(); });
 
 /* sheet */
 let sheetReturnFocus = null;
@@ -980,7 +1031,8 @@ function moveReminder(step) {
 $("#dhikrPrev").onclick = () => moveReminder(-1);
 $("#dhikrNext").onclick = () => moveReminder(1);
 updateFridayReminder();
-setInterval(updateFridayReminder, 60000);
+setInterval(() => { if (!document.hidden) updateFridayReminder(); }, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) updateFridayReminder(); });
 setInterval(() => { if (!document.hidden && !matchMedia("(prefers-reduced-motion: reduce)").matches) moveReminder(1); }, 15000);
 $("#fridayListen").onclick = () => {
   const item = {kind:"file", key:"friday:kahf:husary", title:"سورة الكهف", sub:"محمود خليل الحصري", eyebrow:"زاد الجمعة", url:"https://cdn.mp3quran.net/audio/mahmoud-husary/r1/018.mp3"};
@@ -1057,11 +1109,14 @@ function tickPrayer() {
       el.classList.toggle("past", !tomorrow && mins(PT.t[k]) * 60 <= now); });
   }
   const chip = $("#nextChip"); chip.hidden = false;
-  chip.innerHTML = `<b>${nx.n}</b> ${to12(nextTime)}`;
+  const chipHtml = `<b>${nx.n}</b> ${to12(nextTime)}`;
+  if (chip.innerHTML !== chipHtml) chip.innerHTML = chipHtml;
 }
 $("#nextChip").onclick = () => { location.hash = "#prayer"; };
-setInterval(() => { if (!$("#v-prayer").hidden) tickPrayer(); }, 1000);
-setInterval(tickPrayer, 30000);
+// Prayer UI ticks are display-only (notifications live in reminders.js / the SW), so they pause
+// while the page is hidden; the visibilitychange handler below refreshes on return.
+setInterval(() => { if (!document.hidden && !$("#v-prayer").hidden) tickPrayer(); }, 1000);
+setInterval(() => { if (!document.hidden) tickPrayer(); }, 30000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) { if (!PT || PT.day !== cityDate(city)) loadPrayer(!$("#v-prayer").hidden); else tickPrayer(); } });
 
 /* sadaqa: play Al-Fatiha */
@@ -1093,7 +1148,7 @@ reduceMotion.onchange = () => {
   store.set("reduceMotion", reduceMotion.checked);
   if (reduceMotion.checked) document.documentElement.dataset.motion = "reduce"; else delete document.documentElement.dataset.motion;
 };
-setInterval(updateAutoTheme, 60000);
+setInterval(() => { if (!document.hidden) updateAutoTheme(); }, 60000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) updateAutoTheme(); });
 $("#themeBtn").onclick = () => { const r = document.documentElement;
   const dark = r.dataset.theme ? r.dataset.theme === "dark" : !matchMedia("(prefers-color-scheme: light)").matches;
