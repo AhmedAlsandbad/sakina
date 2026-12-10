@@ -1,5 +1,5 @@
 // Sakina Quran service worker: app shell, Web Push and reminder checks.
-const V = "sakina-v118";
+const V = "sakina-v119";
 const PREF_CACHE = "sakina-reminders-v1";
 const PREF_URL = "/__sakina/reminder-settings";
 const STATE_URL = "/__sakina/reminder-state";
@@ -12,16 +12,16 @@ const SHELL = [
   "/player-ui.css?v=1",
   "/ui-refresh.css?v=4",
   "/data.js?v=43",
-  "/app.js?v=81",
-  "/app-core.js?v=77",
-  "/app-loader.js?v=9",
-  "/seo.js?v=10",
+  "/app.js?v=82",
+  "/app-core.js?v=78",
+  "/app-loader.js?v=10",
+  "/seo.js?v=11",
   "/seo-core.js?v=6",
   "/analytics.js?v=2",
   "/pwa.js?v=5",
   "/reminders.js?v=2",
   "/ux-enhancements.js?v=3",
-  "/ui-refresh.js?v=5",
+  "/ui-refresh.js?v=6",
   "/smart-audio-cache.js?v=1",
   "/push-config.js?v=2",
   "/manifest.webmanifest",

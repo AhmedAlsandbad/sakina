@@ -348,13 +348,18 @@ document.addEventListener("keydown", e => {
    and when the page becomes visible again. If the page is hidden it stops at once instead of fading. */
 const FADE_MS = 20000;
 let sleepTick = null, sleepV0 = null;
+/* Single source of truth for other scripts (ui-refresh.js countdown): fired whenever the sleep
+   timer is set, cleared or runs out, whichever UI set it. until = epoch ms (0 = none). */
+function emitSleepChange() {
+  try { document.dispatchEvent(new CustomEvent("sakina:sleepchange", { detail: { until: P.sleepEnd || 0, atEnd: !!P.sleepAtEnd } })); } catch (e) {}
+}
 function sleepCheck() {
   if (!P.sleepEnd) return;
   const left = P.sleepEnd - Date.now();
   if (left <= 0) {
     const v0 = sleepV0; P.sleepEnd = 0; clearInterval(sleepTick); sleepTick = null; clearTimeout(P.sleepT);
     stop(); if (v0 !== null) audio.volume = v0; sleepV0 = null;
-    $("#sleepSel").value = "0"; sleepLabel(); toast("انتهى مؤقت النوم"); return;
+    $("#sleepSel").value = "0"; sleepLabel(); emitSleepChange(); toast("انتهى مؤقت النوم"); return;
   }
   if (Date.now() - (P.lblT || 0) > 15000) { P.lblT = Date.now(); sleepLabel(); }
   if (left <= FADE_MS && P.want) {
@@ -375,6 +380,7 @@ function setSleep(min) {
   }
   $("#sleepSel").value = String(min);
   sleepLabel();
+  emitSleepChange();
 }
 audio.addEventListener("timeupdate", sleepCheck);
 document.addEventListener("visibilitychange", sleepCheck);
