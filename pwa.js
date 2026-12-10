@@ -71,7 +71,7 @@
 
   async function getRegistration() {
     if (!("serviceWorker" in navigator) || location.protocol !== "https:") return null;
-    if (!registrationPromise) registrationPromise = navigator.serviceWorker.register("/sw.js", { scope: "/" }).then(() => navigator.serviceWorker.ready).catch(() => null);
+    if (!registrationPromise) registrationPromise = navigator.serviceWorker.register("/sw.js", { scope: "/" }).then(reg => { if (window.sakinaWatchSw) window.sakinaWatchSw(reg); return navigator.serviceWorker.ready; }).catch(e => { if (window.sakinaReportError) window.sakinaReportError("sw_register", e && e.message, "sw.js", 0); return null; });
     return registrationPromise;
   }
   function base64ToUint8Array(value) { const padding = "=".repeat((4 - value.length % 4) % 4); const base64 = (value + padding).replace(/-/g, "+").replace(/_/g, "/"); const raw = atob(base64); return Uint8Array.from([...raw].map(c => c.charCodeAt(0))); }

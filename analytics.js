@@ -2,6 +2,51 @@
 (function () {
   var GA_ID = "G-5VX3Y4M3FV";
   window.sakinaTrack = function (name, params) { try { if (window.gtag) window.gtag("event", name, params || {}); } catch (e) {} };
+
+  /* Error telemetry: at most 3 js_error events per page load. Only errors from this site's own
+     scripts are sent (extensions and cross-origin "Script error." are ignored). */
+  var errorsSent = 0, seenErrors = {};
+  function baseName(src) { try { return new URL(src, location.href).pathname.split("/").pop() || "/"; } catch (e) { return ""; } }
+  function ownSource(src) {
+    if (!src) return false;
+    try { return new URL(src, location.href).origin === location.origin; } catch (e) { return false; }
+  }
+  window.sakinaReportError = function (type, message, source, line) {
+    try {
+      var msg = String(message || "").replace(/\s+/g, " ").slice(0, 150);
+      var key = type + "|" + msg + "|" + source + "|" + line;
+      if (errorsSent >= 3 || seenErrors[key]) return;
+      seenErrors[key] = 1; errorsSent++;
+      window.sakinaTrack("js_error", { error_type: type, error_message: msg, error_source: source || "", error_line: line || 0, page_path: location.pathname, non_interaction: true });
+    } catch (e) {}
+  };
+  window.addEventListener("error", function (e) {
+    if (!e || e.target !== window && e.target && e.target.tagName) return; // resource load errors (img/audio) are not JS errors
+    var src = e.filename || "";
+    if (!ownSource(src) || /^Script error\.?$/i.test(e.message || "")) return;
+    window.sakinaReportError("error", e.message, baseName(src), e.lineno);
+  });
+  window.addEventListener("unhandledrejection", function (e) {
+    var r = e && e.reason, stack = r && r.stack ? String(r.stack) : "";
+    if (/(chrome|moz|safari(-web)?)-extension:\/\//.test(stack)) return;
+    var m = stack.match(/(https?:\/\/[^\s)]+?):(\d+):\d+/);
+    if (m && !ownSource(m[1])) return;
+    window.sakinaReportError("unhandledrejection", r && r.message ? r.message : String(r), m ? baseName(m[1]) : "", m ? +m[2] : 0);
+  });
+  /* Service worker: report a failed registration, or an install that ends redundant (e.g. a
+     SHELL entry failing cache.addAll) without a newer worker taking over. */
+  window.sakinaWatchSw = function (reg) {
+    if (!reg || reg.__sakinaWatched) return reg; reg.__sakinaWatched = true;
+    function watch(w) {
+      if (!w) return;
+      w.addEventListener("statechange", function () {
+        if (w.state === "redundant" && !reg.installing && reg.waiting !== w && reg.active !== w) window.sakinaReportError("sw_install", "service worker install failed", "sw.js", 0);
+      });
+    }
+    watch(reg.installing);
+    reg.addEventListener("updatefound", function () { watch(reg.installing); });
+    return reg;
+  };
   if (!/^G-[A-Z0-9]{6,}$/.test(GA_ID) || GA_ID === "G-XXXXXXXXXX") return;
   if (location.hostname !== "sakinaquran.net" && location.hostname !== "www.sakinaquran.net") return;
 

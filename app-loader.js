@@ -104,7 +104,7 @@
 
   function loadRuntimeScripts() {
     queueScript("/push-config.js?v=15781e39");
-    if (!document.querySelector('script[data-sakina-pwa]')) queueScript("/pwa.js?v=0701d14f", "sakinaPwa");
+    if (!document.querySelector('script[data-sakina-pwa]')) queueScript("/pwa.js?v=8a726db7", "sakinaPwa");
     if (!document.querySelector('script[data-sakina-reminders]')) queueScript("/reminders.js?v=5a856119", "sakinaReminders");
     if (!document.querySelector('script[data-sakina-ux]')) queueScript("/ux-enhancements.js?v=8eebff32", "sakinaUx");
     if (!document.querySelector('script[data-sakina-ui-refresh]')) queueScript("/ui-refresh.js?v=6a40a2bb", "sakinaUiRefresh");
