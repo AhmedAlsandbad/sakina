@@ -19,6 +19,10 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Check home CSS bundle and inlined critical CSS
+        run: python scripts/build_css.py --check
+      - name: Check pre-rendered station cards
+        run: python scripts/prerender_stations.py --check
       - name: Check content-hashed asset versions
         run: python scripts/version_assets.py --check
       - name: Run static SEO checks
