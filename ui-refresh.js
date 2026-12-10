@@ -113,12 +113,12 @@
     if (mini) mini.textContent = txt;
   }
 
-  function syncSleepFromSelect() {
-    const sel = $("#sleepSel");
-    if (!sel) return;
-    const value = Number(sel.value || 0);
-    if (value === -1) { sleepMode = "end"; sleepDeadline = 0; }
-    else if (value > 0) { sleepMode = "timer"; sleepDeadline = Date.now() + value * 60000; }
+  // app-core.js fires "sakina:sleepchange" from setSleep() (player sheet select, reader/ruqyah
+  // sleep option) and when the timer runs out, with the real deadline it enforces.
+  function onSleepChange(e) {
+    const d = (e && e.detail) || {};
+    if (d.atEnd) { sleepMode = "end"; sleepDeadline = 0; }
+    else if (d.until > Date.now()) { sleepMode = "timer"; sleepDeadline = d.until; }
     else { sleepMode = "off"; sleepDeadline = 0; }
     renderSleepCountdown();
     startSleepTicker();
@@ -136,7 +136,7 @@
     const sel = $("#sleepSel"), btn = $("#sleepBtn");
     if (!sel || !btn) return;
     ensureSleepCountdown();
-    sel.addEventListener("change", () => setTimeout(syncSleepFromSelect, 0));
+    document.addEventListener("sakina:sleepchange", onSleepChange);
     stopSleepTicker();
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) { stopSleepTicker(); return; }
