@@ -77,7 +77,7 @@
     if (document.documentElement.hasAttribute("data-sakina-css-bundle")) return; // included in app.bundle.css
     var l = document.createElement("link");
     l.rel = "stylesheet";
-    l.href = "/ui-refresh.css?v=12a2eaeb";
+    l.href = "/ui-refresh.css?v=1b68db84";
     l.dataset.sakinaUiRefresh = "1";
     document.head.appendChild(l);
   }
@@ -109,7 +109,7 @@
     if (!document.querySelector('script[data-sakina-pwa]')) queueScript("/pwa.js?v=fcfc1a6d", "sakinaPwa");
     if (!document.querySelector('script[data-sakina-reminders]')) queueScript("/reminders.js?v=96aa4ab3", "sakinaReminders");
     if (!document.querySelector('script[data-sakina-ux]')) queueScript("/ux-enhancements.js?v=897e98ad", "sakinaUx");
-    if (!document.querySelector('script[data-sakina-ui-refresh]')) queueScript("/ui-refresh.js?v=6e69e92d", "sakinaUiRefresh");
+    if (!document.querySelector('script[data-sakina-ui-refresh]')) queueScript("/ui-refresh.js?v=4220865e", "sakinaUiRefresh");
     if (document.getElementById("audio") && !document.querySelector('script[data-sakina-smart-audio]')) {
       queueScript("/smart-audio-cache.js?v=4218a866", "sakinaSmartAudio");
     }
