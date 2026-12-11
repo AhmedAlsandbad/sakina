@@ -65,14 +65,17 @@
     const match = src.match(/^(https:\/\/cdn\.mp3quran\.net\/audio\/[^/]+\/r\d+\/)(\d{3})\.mp3$/i);
     const detailPage = /^\/reciters\/[^/]+\/[^/]+\/$/.test(location.pathname);
     if (match && detailPage) {
-      const base = match[1]; let number = +match[2], list = [], names = {}, reciterName = "", loadingList = null;
+      const base = match[1]; let number = +match[2], list = [], names = {}, reciterName = "", loadingList = null, listFailed = false, advancing = false;
       const seq = document.createElement("div");
       seq.className = "chips sp-sequence";
       seq.setAttribute("role", "group"); seq.setAttribute("aria-label", "الانتقال بين السور");
       const prev = document.createElement("button"), next = document.createElement("button"), label = document.createElement("span");
       prev.type = next.type = "button"; prev.className = next.className = "chip";
       prev.textContent = "السورة السابقة"; next.textContent = "السورة التالية";
-      prev.disabled = next.disabled = true; label.className = "dim"; label.setAttribute("aria-live", "polite"); label.textContent = "جارٍ تجهيز قائمة السور…";
+      // The mp3quran catalogues are not fetched at startup: prev/next stay enabled so a
+      // click (or first play / ended, below) is what triggers prepare(). Until then the
+      // label shows only the surah number already known from the audio URL.
+      label.className = "dim"; label.setAttribute("aria-live", "polite"); label.textContent = "سورة " + ard(number);
       seq.append(prev, next, label); wrap.after(seq);
       function update() {
         const i = list.indexOf(number);
@@ -81,6 +84,9 @@
       }
       function prepare() {
         if (loadingList) return loadingList;
+        listFailed = false;
+        prev.disabled = next.disabled = true; next.textContent = "السورة التالية";
+        label.textContent = "جارٍ تجهيز قائمة السور…";
         loadingList = Promise.all([
           cachedJSON("https://mp3quran.net/api/v3/reciters?language=ar", "c:reciters", 24),
           cachedJSON("https://mp3quran.net/api/v3/suwar?language=ar", "c:suwar", 240)
@@ -92,25 +98,35 @@
           if (!list.includes(number)) throw Error("surah");
           (surahs.suwar || []).forEach(x => { names[x.id] = x.name; });
           reciterName = owner.name.trim(); update(); return true;
-        }).catch(() => { label.textContent = "تعذّر تحميل قائمة السور. اضغط المحاولة مرة أخرى."; next.textContent = "إعادة المحاولة"; next.disabled = false; loadingList = null; return false; });
+        }).catch(() => { label.textContent = "تعذّر تحميل قائمة السور. اضغط المحاولة مرة أخرى."; next.textContent = "إعادة المحاولة"; next.disabled = false; loadingList = null; listFailed = true; return false; });
         return loadingList;
       }
       async function advance(delta) {
-        if (!list.length && !(await prepare())) return;
-        const i = list.indexOf(number), n = list[i + delta];
-        if (!n) return;
-        number = n; src = base + String(n).padStart(3, "0") + ".mp3";
-        title = "سورة " + (names[n] || ard(n)) + (reciterName ? " · " + reciterName : "");
-        next.textContent = "السورة التالية"; retried = false;
-        if (current && current !== a) current.pause(); current = a;
-        a.pause(); a.src = src; a.load(); update(); set("loading");
-        if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title, artist: reciterName, artwork: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
-        a.play().catch(() => retry());
+        // Guard the catalogue-fetch window: a click plus "ended" (or a double click
+        // before the buttons disable) must not advance twice once prepare() resolves.
+        if (advancing) return;
+        advancing = true;
+        try {
+          if (!list.length && !(await prepare())) return;
+          const i = list.indexOf(number), n = list[i + delta];
+          if (!n) return;
+          number = n; src = base + String(n).padStart(3, "0") + ".mp3";
+          title = "سورة " + (names[n] || ard(n)) + (reciterName ? " · " + reciterName : "");
+          next.textContent = "السورة التالية"; retried = false;
+          if (current && current !== a) current.pause(); current = a;
+          a.pause(); a.src = src; a.load(); update(); set("loading");
+          if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title, artist: reciterName, artwork: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
+          a.play().catch(() => retry());
+        } finally { advancing = false; }
       }
       prev.addEventListener("click", () => advance(-1));
-      next.addEventListener("click", () => { if (!list.length) { next.disabled = true; next.textContent = "السورة التالية"; label.textContent = "جارٍ تجهيز قائمة السور…"; prepare(); } else advance(1); });
+      // After a failed load, "next" is the retry button: reload the list only, without
+      // also jumping to (and playing) the next surah. Any other next click advances.
+      next.addEventListener("click", () => { if (listFailed) prepare(); else advance(1); });
       a.addEventListener("ended", () => advance(1));
-      prepare();
+      // First play starts the catalogue fetch in parallel with the audio, so
+      // auto-advance and prev/next are ready long before the surah ends.
+      a.addEventListener("play", () => { if (!list.length) prepare(); });
     }
     a.addEventListener("playing", () => set("playing"));
     a.addEventListener("waiting", () => set("loading"));
