@@ -293,3 +293,36 @@ html .station-card.playing .station-play{background:var(--gold-grad);color:var(-
 html .surah-meta{display:block;color:var(--dim);font-size:var(--t-xs);margin-top:2px}
 /* 10-card surah grid: no orphan last card on wide screens */
 @media (min-width:700px){html .seo-content .grid>a:last-child:nth-child(10){grid-column:span 2}}
+
+/* ===== Radios + reciters: one list system ===== */
+/* sticky search + filters while scrolling either list (solid bg, no blur) */
+html .list-tools{position:sticky;top:calc(68px + env(safe-area-inset-top,0px));z-index:6;
+  background:var(--night);padding:10px 0 2px;margin-bottom:6px}
+@media(max-width:600px){html .list-tools{top:calc(64px + env(safe-area-inset-top,0px))}}
+html .list-tools .search{margin-bottom:10px}
+html .list-tools .rad-filters{margin:0 0 8px}
+html .list-tools #rwChips{margin-bottom:4px}
+html .list-tools .hint{margin:2px 2px 8px}
+html .list-tools #recFavOnly{margin-bottom:10px}
+/* filter chips: same anatomy + counts in both lists, 44px targets */
+html .rad-filters .chip,html #rwChips .chip,html #recFavOnly{min-height:44px;display:inline-flex;align-items:center;gap:7px}
+html .rad-filters .chip small,html #rwChips .chip small,html #recFavOnly small{
+  font-size:.72rem;line-height:1;padding:3px 7px;border-radius:999px;
+  background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--gold);font-variant-numeric:tabular-nums}
+html .rad-filters .chip[aria-pressed="true"] small,html #rwChips .chip[aria-pressed="true"] small,html #recFavOnly[aria-pressed="true"] small{
+  background:color-mix(in srgb,var(--gold-ink) 16%,transparent);color:var(--gold-ink)}
+/* riwaya/style badge + live indicator inside rows */
+html #radList .variant,html #recList .variant{display:inline-block;padding:1px 8px;margin-inline-start:2px;
+  border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:999px;
+  color:var(--gold);font-size:.7rem;line-height:1.6;vertical-align:1px;white-space:nowrap}
+html #radList .live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:var(--live);margin-inline-end:6px;vertical-align:1px}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) #radList .item.on .live-dot{animation:pulse 1.6s ease-in-out infinite}
+}
+/* group headings shared by both lists */
+html #radList .group-h{margin:16px 2px 10px;color:var(--gold);font-size:.84rem;font-weight:500}
+html #radList .group-h:first-child{margin-top:4px}
+/* identical row anatomy: avatar, title, meta, action */
+html #recList .medal.av{width:42px;height:42px;font-size:1.05rem;border-radius:50%}
+html #recList .item small,html #radList .item small{display:flex;align-items:center;flex-wrap:wrap;gap:2px}
