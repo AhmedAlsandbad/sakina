@@ -55,10 +55,24 @@
   window.gtag("js", new Date());
   window.gtag("config", GA_ID);
 
-  var s = document.createElement("script");
-  s.async = true;
-  s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
-  document.head.appendChild(s);
+  /* gtag.js is the largest script on the page and purely observational, so it loads at
+     idle (or first interaction) instead of competing with LCP/first paint. The stub above
+     queues js/config and every sakinaTrack event in dataLayer meanwhile, in order, and
+     gtag.js drains the queue when it arrives. Trade-off: a visit shorter than the idle
+     timeout with no interaction may not register a pageview. */
+  var gtagLoaded = false;
+  function loadGtag() {
+    if (gtagLoaded) return; gtagLoaded = true;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+    document.head.appendChild(s);
+  }
+  if ("requestIdleCallback" in window) requestIdleCallback(loadGtag, { timeout: 3000 });
+  else setTimeout(loadGtag, 3000);
+  ["pointerdown", "keydown"].forEach(function (ev) {
+    addEventListener(ev, loadGtag, { once: true, passive: true });
+  });
 
   var played = typeof WeakSet === "function" ? new WeakSet() : null;
   document.addEventListener("play", function (e) {
