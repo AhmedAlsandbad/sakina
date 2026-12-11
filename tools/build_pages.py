@@ -62,7 +62,7 @@ BOTTOM_NAV = re.search(r'<nav class="tabs-bottom".*?</nav>', index_html, re.S).g
 HEADER = f'''<header class="top"><div class="wrap">
   <a class="logo" href="/" aria-label="سكينة قرآن، الصفحة الرئيسية"><span>سكينة</span><img src="/icon.svg?v={V('/icon.svg')}" alt="" width="36" height="36"></a>
   <nav class="tabs-top" aria-label="الأقسام">
-    <a href="/#radio">الإذاعات</a><a href="/quran/">المصحف</a><a href="/reciters/">القرّاء</a><a href="/ruqyah/">الرقية</a><a href="/adhkar/">الأذكار</a><a href="/prayer-times/">الصلاة</a>
+    <a href="/radio/">الإذاعات</a><a href="/quran/">المصحف</a><a href="/reciters/">القرّاء</a><a href="/surahs/">السور</a><a href="/ruqyah/">الرقية</a><a href="/adhkar/">الأذكار</a><a href="/prayer-times/">الصلاة</a>
   </nav>
   <div class="hd">
     <a class="chip primary" href="/#radio" style="text-decoration:none">افتح سكينة</a>

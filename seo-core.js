@@ -132,6 +132,26 @@
     document.head.appendChild(s);
   }
 
+  // Station cards on /radio/: one shared live-stream player, toggled per card.
+  const stationBtns = document.querySelectorAll("[data-play-stream]");
+  if (stationBtns.length) {
+    const stream = new Audio(); stream.preload = "none";
+    const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+    const PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
+    let current = null;
+    const reset = btn => { btn.innerHTML = PLAY; btn.setAttribute("aria-pressed", "false"); btn.closest(".station-card")?.classList.remove("playing"); };
+    stationBtns.forEach(btn => btn.addEventListener("click", () => {
+      if (current === btn && !stream.paused) { stream.pause(); reset(btn); current = null; return; }
+      if (current && current !== btn) reset(current);
+      if (stream.src !== btn.dataset.playStream) stream.src = btn.dataset.playStream;
+      current = btn;
+      btn.innerHTML = PAUSE; btn.setAttribute("aria-pressed", "true");
+      btn.closest(".station-card")?.classList.add("playing");
+      stream.play().catch(() => { reset(btn); current = null; });
+    }));
+    stream.addEventListener("error", () => { if (current) { reset(current); current = null; } });
+  }
+
   const tb = document.getElementById("themeBtn");
   if (tb) tb.onclick = () => { const r = document.documentElement;
     const dark = r.dataset.theme ? r.dataset.theme === "dark" : !matchMedia("(prefers-color-scheme: light)").matches;

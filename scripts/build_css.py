@@ -65,7 +65,10 @@ def minify_css(css: str) -> str:
     parts = re.split(r'("[^"]*"|\'[^\']*\'|url\([^)]*\))', s)
     for k in range(0, len(parts), 2):
         parts[k] = re.sub(r"\s+", " ", parts[k])
-        parts[k] = re.sub(r"\s*([{}:;,>~])\s*", r"\1", parts[k])
+        parts[k] = re.sub(r"\s*([{};,>~])\s*", r"\1", parts[k])
+        # colon: drop space after it only; a space before it is a descendant
+        # combinator in selectors (html :is(...) must not become html:is(...))
+        parts[k] = re.sub(r":\s+", ":", parts[k])
         parts[k] = re.sub(r"\(\s+", "(", parts[k]); parts[k] = re.sub(r"\s+\)", ")", parts[k])
         parts[k] = parts[k].replace(";}", "}")
     return "".join(parts).strip() + "\n"
