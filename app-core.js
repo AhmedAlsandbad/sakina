@@ -190,7 +190,7 @@ function start(it) {
       : k.startsWith("r:") ? "ruqyah" : k.startsWith("sleep:") ? "sleep" : k.startsWith("fatiha") ? "sadaqa_fatiha" : (it.kind || "other");
     track("play", { content_type: type, item_name: it.title, reciter: it.sub || "", riwaya: it.eyebrow || "" }); }
   playbackEpoch++; clearTimeout(retryTimer); retryPending = false;
-  P.cur = it; P.retries = 0; setMeta(it); store.set("lastItem", it); load(true);
+  P.cur = it; P.retries = 0; P.hostFallbackTried = false; setMeta(it); store.set("lastItem", it); load(true);
   if (it.kind === "file" && P.onTrack) P.onTrack(it);
   if (P.cur.onStart) P.cur.onStart();
 }
@@ -208,6 +208,14 @@ function load(fresh) {
 function fail() {
   clearTimeout(P.stallT);
   if (!P.want || !P.cur || retryPending) return;
+  /* The backup.qurango.net host is flaky under load (audit 2026-12-11:
+     most scan failures were transient 500s): retry once on the primary
+     qurango.net host before the normal retry/error path. */
+  if (!P.hostFallbackTried && P.cur.url && P.cur.url.includes("backup.qurango.net")) {
+    P.hostFallbackTried = true;
+    P.cur.url = P.cur.url.replace("backup.qurango.net", "qurango.net");
+    paint("loading"); load(false); return;
+  }
   if (P.retries < 3) {
     P.retries++;
     if (P.cur.kind === "file") P.pendingSeek = audio.currentTime || P.pendingSeek || 0;
@@ -514,15 +522,42 @@ function changeStation(step) {
 }
 $("#radioPrev").onclick = () => changeStation(-1);
 $("#radioNext").onclick = () => changeStation(1);
+/* Radios hidden by URL slug. Dead streams: full audit 2026-12-11 rechecked
+   every failure on both qurango hosts; these two 404 on both. Duplicate:
+   aldori_an_abi_amr is alive but is the exact same riwaya (الدوري عن أبي
+   عمرو) as the kept aldorai entry. Warsh radios hidden per Mo's choice. */
+const HIDDEN_RADIO_SLUGS = new Set([
+  "muftah_alsaltany", "nourin_siddig", /* dead on both hosts */
+  "muftah_alsaltany_aldori_an_abi_amr", /* duplicate riwaya of aldorai */
+  "abdulbasit_abdulsamad_warsh", "mahmoud_khalil_alhussary_warsh" /* Warsh */
+]);
+/* These two 500 on the backup host but play on the primary (audit
+   2026-12-11), so their URLs are rewritten to qurango.net. */
+const PRIMARY_HOST_SLUGS = new Set(["mohammad_rashad_alshareef", "saheh-muslim"]);
+const radioSlug = url => (url.split("/").filter(Boolean).pop() || "").toLowerCase();
+/* Duplicate-name radios differ by riwaya/style, encoded in the URL slug.
+   Label them meaningfully instead of numbering them. */
+const RADIO_VARIANTS = [
+  [/_aldori_an_abi_amr$/, "الدوري عن أبي عمرو"],
+  [/_ibn_thakwan_an_ibn_amr$/, "ابن ذكوان عن ابن عامر"],
+  [/_mojawwad$/, "مجود"],
+  [/_khalaf$/, "خلف عن حمزة"],
+  [/_assosi$/, "السوسي عن أبي عمرو"],
+  [/_alasbahani$/, "الأصبهاني"],
+  [/_albizi$/, "البزي"],
+  [/_aldorai$/, "الدوري"]
+];
+const VARIANT_RANK = { "مرتل": 0, "مجود": 1 };
 async function loadRadios() {
   try {
     const d = await getJSON(API + "radios?language=ar", "c:radios", 24);
     const featured = new Set(STATIONS.map(s => s.url));
-    RADIOS = d.radios.filter(r => !featured.has(r.url) && !["ترجمة معاني القرآن", "تكبير", "تفسير"].some(term => norm(r.name).includes(norm(term)))).map(r => ({ id: r.id, name: r.name.replace(/\*/g, "").replace(/^[\s\-–—]+|[\s\-–—]+$/g, "").replace(/^أذاعة\s+/, "").replace(/^ابراهيم(?=\s|$)/, "إبراهيم").replace(/\s+/g, " ").trim(), url: r.url }))
-      .sort((a, b) => sortKey(a.name).localeCompare(sortKey(b.name), "ar"));
-    const counts = new Map(), seen = new Map();
+    RADIOS = d.radios.filter(r => !featured.has(r.url) && !HIDDEN_RADIO_SLUGS.has(radioSlug(r.url)) && !["ترجمة معاني القرآن", "تكبير", "تفسير"].some(term => norm(r.name).includes(norm(term)))).map(r => ({ id: r.id, name: r.name.replace(/\*/g, "").replace(/^[\s\-–—]+|[\s\-–—]+$/g, "").replace(/^أذاعة\s+/, "").replace(/^ابراهيم(?=\s|$)/, "إبراهيم").replace(/\s+/g, " ").trim(), url: PRIMARY_HOST_SLUGS.has(radioSlug(r.url)) ? r.url.replace("backup.qurango.net", "qurango.net") : r.url, variant: (RADIO_VARIANTS.find(([re]) => re.test(radioSlug(r.url))) || [])[1] || "" }));
+    const counts = new Map();
     RADIOS.forEach(r => counts.set(norm(r.name), (counts.get(norm(r.name)) || 0) + 1));
-    RADIOS.forEach(r => { const key = norm(r.name); if (counts.get(key) > 1) { const n = (seen.get(key) || 0) + 1; seen.set(key, n); r.name += ` · إذاعة ${ard(n)}`; } });
+    /* A duplicate with no slug suffix is the murattal recording. */
+    RADIOS.forEach(r => { if (!r.variant && counts.get(norm(r.name)) > 1) r.variant = "مرتل"; r.search = r.variant ? r.name + " " + r.variant : r.name; });
+    RADIOS.sort((a, b) => sortKey(a.name).localeCompare(sortKey(b.name), "ar") || ((VARIANT_RANK[a.variant] ?? 2) - (VARIANT_RANK[b.variant] ?? 2)) || a.variant.localeCompare(b.variant, "ar"));
     $("#radCount").textContent = ard(RADIOS.length) + " إذاعة";
     renderRadios();
   } catch (e) { $("#radList").innerHTML = `<div class="empty">تعذّر تحميل الإذاعات. <button class="link-btn" id="radRetry">إعادة المحاولة</button></div>`; $("#radRetry").onclick = loadRadios; }
@@ -541,18 +576,41 @@ function renderRadios() {
   const qt = q.replace(/\s+/g, "");
   const cat = $("#radCategory").value;
   document.querySelectorAll(".rad-cats [data-cat]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cat === cat)));
-  let list = RADIOS.filter(r => (!radioFavOnly || isFavorite("radio", r.id)) && (cat === "all" || radioCategory(r.name) === cat) && matches(q, r.name));
+  const catCounts = { all: RADIOS.length, reciters: 0, surahs: 0, other: 0 };
+  RADIOS.forEach(r => catCounts[radioCategory(r.name)]++);
+  document.querySelectorAll(".rad-cats [data-cat]").forEach(b => {
+    let small = b.querySelector("small");
+    if (!small) { small = document.createElement("small"); b.appendChild(small); }
+    small.textContent = ard(catCounts[b.dataset.cat] || 0);
+  });
+  const favChip = $("#radFavOnly");
+  let favSmall = favChip.querySelector("small");
+  if (!favSmall) { favSmall = document.createElement("small"); favChip.appendChild(favSmall); }
+  favSmall.textContent = ard(RADIOS.filter(r => isFavorite("radio", r.id)).length + STATIONS.filter(x => isFavorite("station", x.id)).length);
+  let list = RADIOS.filter(r => (!radioFavOnly || isFavorite("radio", r.id)) && (cat === "all" || radioCategory(r.name) === cat) && matches(q, r.search || r.name));
   if (q) list.sort((a,b) => (tight(b.name).startsWith(qt)-tight(a.name).startsWith(qt)) || sortKey(a.name).localeCompare(sortKey(b.name),"ar"));
   else if ($("#radSort").value === "za") list.reverse();
+  /* Favourites surface first in the plain list (stable: alphabetical inside
+     each group), so a saved radio is one glance away without a filter tap. */
+  const favFirst = !q && !radioFavOnly && list.some(r => isFavorite("radio", r.id));
+  if (favFirst) list = [...list.filter(r => isFavorite("radio", r.id)), ...list.filter(r => !isFavorite("radio", r.id))];
   const favoriteStations = (q || radioFavOnly) ? STATIONS.filter(s => (!radioFavOnly || isFavorite("station", s.id)) && matches(q, `${s.full} ${s.name} ${s.tag} ${s.note}`) && (cat === "all" || radioCategory(s.full) === cat)) : [];
   $("#radCount").textContent = ard(list.length + favoriteStations.length) + " إذاعة";
   const shown = list.slice(0, radShown);
-  const stationRows = favoriteStations.map(s => `<div class="fav-row"><button class="item" data-fav-station="${esc(s.id)}"><span class="t"><b>${esc(s.full)}</b><small>${esc(s.tag)}</small></span><span class="ic">${IC.play}</span></button>${favoriteButton("station", s.id, s.full)}</div>`).join("");
-  $("#radList").innerHTML = (shown.length || stationRows) ? `<div class="rows">` + stationRows + shown.map(r => `
-    <div class="fav-row"><button class="item" data-key="rad:${r.id}" data-rad="${r.id}" aria-label="تشغيل إذاعة ${esc(r.name)}">
+  const stationRows = favoriteStations.map(s => `<div class="fav-row"><button class="item" data-fav-station="${esc(s.id)}"><span class="t"><b>${esc(s.full)}</b><small><span class="live-dot" aria-hidden="true"></span>${esc(s.tag)} · بث مباشر</small></span><span class="ic">${IC.play}</span></button>${favoriteButton("station", s.id, s.full)}</div>`).join("");
+  const radioRow = r => `
+    <div class="fav-row"><button class="item" data-key="rad:${r.id}" data-rad="${r.id}" aria-label="تشغيل إذاعة ${esc(r.search || r.name)}">
       <span class="medal av" style="--h:${avatarHue(r.id)}">${esc(monogram(r.name.replace(/^(إذاعة|اذاعة)\s+/, "")))}</span>
-      <span class="t"><b>${esc(r.name)}</b><small>إذاعة متواصلة</small></span><span class="ic pi">${IC.play}</span>
-    </button>${favoriteButton("radio", r.id, r.name)}</div>`).join("") + `</div>` : `<div class="empty">${radioFavOnly ? "لا توجد إذاعات مفضلة مطابقة." : "لا توجد إذاعة بهذا الاسم"}</div>`;
+      <span class="t"><b>${esc(r.name)}</b><small><span class="live-dot" aria-hidden="true"></span>إذاعة متواصلة${r.variant ? ` <span class="variant">${esc(r.variant)}</span>` : ""}</small></span><span class="ic pi">${IC.play}</span>
+    </button>${favoriteButton("radio", r.id, r.search || r.name)}</div>`;
+  let rowsHtml = "";
+  if (favFirst) {
+    const favShown = shown.filter(r => isFavorite("radio", r.id));
+    const restShown = shown.filter(r => !isFavorite("radio", r.id));
+    if (favShown.length) rowsHtml += `<div class="group-h">المفضلة</div><div class="rows">` + favShown.map(radioRow).join("") + `</div>`;
+    if (restShown.length) rowsHtml += `<div class="group-h">كل الإذاعات</div><div class="rows">` + restShown.map(radioRow).join("") + `</div>`;
+  } else rowsHtml = `<div class="rows">` + stationRows + shown.map(radioRow).join("") + `</div>`;
+  $("#radList").innerHTML = (shown.length || stationRows) ? rowsHtml : `<div class="empty">${radioFavOnly ? "لا توجد إذاعات مفضلة مطابقة." : "لا توجد إذاعة بهذا الاسم"}</div>`;
   $("#radMore").hidden = list.length <= radShown;
   paint(P.state);
 }
@@ -610,7 +668,7 @@ $("#recFavOnly").onclick = e => { recFavOnly = !recFavOnly; e.currentTarget.setA
 $("#radList").onclick = e => { const f = e.target.closest("[data-fav-kind]"); if (f) { toggleFavorite(f.dataset.favKind, f.dataset.favId); if (f.dataset.favKind === "station") { const tile = $("#stations").querySelector(`[data-fav-kind="station"][data-fav-id="${CSS.escape(f.dataset.favId)}"]`); const s = STATIONS.find(x => x.id === f.dataset.favId); if (tile && s) tile.outerHTML = favoriteButton("station", s.id, s.full); } renderRadios(); return; } const st = e.target.closest("[data-fav-station]"); if (st) { const s = STATIONS.find(x => x.id === st.dataset.favStation); if (s) { store.set("lastStation", s.id); if (P.cur && P.cur.key === "st:" + s.id) toggle(); else play(stationItem(s)); } return; } const b = e.target.closest("[data-rad]"); if (!b) return;
   const r = RADIOS.find(x => String(x.id) === b.dataset.rad);
   if (P.cur && P.cur.key === "rad:" + r.id) { toggle(); return; }
-  play({ kind: "live", key: "rad:" + r.id, title: "إذاعة " + r.name, sub: "إذاعة متواصلة", eyebrow: "الإذاعات والقرّاء", url: r.url }); };
+  play({ kind: "live", key: "rad:" + r.id, title: "إذاعة " + r.name, sub: r.variant ? "إذاعة متواصلة · " + r.variant : "إذاعة متواصلة", eyebrow: "الإذاعات والقرّاء", url: r.url }); };
 
 /* =========================================================
    QURAN
@@ -621,7 +679,9 @@ const FAMOUS = [["عبدالباسط"], ["الحصري"], ["المنشاوي"], 
   .map(a => a.map(w => w.replace(/[أإآ]/g, "ا").replace(/ى/g, "ي")));
 /* tidy a few source names (mp3quran) for display and search */
 const NAME_FIX = { "القارئ ياسين": "ياسين الجزائري", "شيخ أبو بكر الشاطري": "أبو بكر الشاطري", "بندر بليله": "بندر بليلة" };
-const rwGroup = rw => rw.startsWith("حفص عن عاصم") ? "حفص عن عاصم" : rw.startsWith("ورش عن نافع") ? "ورش عن نافع" : "";
+/* Warsh moshafs are hidden per Mo's product choice: only Hafs is offered.
+   A reciter whose only moshaf is Warsh disappears from the list entirely. */
+const rwGroup = rw => rw.includes("ورش") ? "" : rw.startsWith("حفص عن عاصم") ? "حفص عن عاصم" : "";
 let RECITERS = [], SUWAR = {}, RW = [], rwSel = store.get("rw", "حفص عن عاصم"), recShown = 25, curRec = null, curMoshaf = null;
 const rwKey = name => name.split(" - ")[0].replace(/^برواية\s+/, "").replace(/\s+/g, " ").replace(/\s*-[^-]*-\s*$/, "").trim();
 const mType = name => (name.split(" - ")[1] || "").trim();
@@ -653,7 +713,8 @@ INIT.quran = async () => {
 function renderRw() {
   const total = RECITERS.length;
   $("#rwChips").innerHTML = `<button class="chip" data-rw="all" aria-pressed="${rwSel === "all"}">كل القرّاء<small>${ard(total)}</small></button>` + RW.map(([k, c]) => `<button class="chip" data-rw="${esc(k)}" aria-pressed="${rwSel === k}">${esc(k.replace(" عن ", " · "))}<small>${ard(c)}</small></button>`).join("");
-  $("#rwHint").textContent = rwSel === "all" ? "كل القرّاء في روايتي حفص وورش" : `رواية ${rwSel}`;
+  $("#rwHint").textContent = RW.length > 1 ? (rwSel === "all" ? "كل القرّاء في كل الروايات المتاحة" : `رواية ${rwSel}`) : "رواية حفص عن عاصم";
+  $("#rwChips").hidden = RW.length <= 1;
 }
 $("#rwChips").onclick = e => { const b = e.target.closest("[data-rw]"); if (!b) return; rwSel = b.dataset.rw; track("riwaya_select", { riwaya: rwSel }); store.set("rw", rwSel); recShown = 25; renderRw(); renderRecs(); };
 function renderRecs() {
@@ -666,18 +727,18 @@ function renderRecs() {
   const shown = list.slice(0, recShown);
   const row = r => {
     const ms = rwSel === "all" ? r.moshaf : r.moshaf.filter(m => rwGroup(m.rw) === rwSel);
-    const types = [...new Set(ms.map(m => m.type).filter(Boolean))].join(" · ");
-    const rws = rwSel === "all" ? [...new Set(r.moshaf.map(m => m.rw))].length : 0;
-    return `<div class="fav-row"><button class="item" data-rec="${r.id}">
+    const types = [...new Set(ms.map(m => m.type).filter(Boolean))];
+    const surahs = Math.max(...ms.map(m => m.list.length));
+    return `<div class="fav-row"><button class="item" data-rec="${r.id}" aria-label="فتح مصحف ${esc(r.name)}">
       <span class="medal av" style="--h:${avatarHue(r.id)}">${esc(monogram(r.name))}</span>
-      <span class="t"><b>${esc(r.name)}</b><small>${esc(types || "تلاوة")}${rws > 1 ? ` · ${ard(rws)} روايات` : ""}</small></span>${IC.arrow}</button>${favoriteButton("reciter", r.id, r.name)}</div>`;
+      <span class="t"><b>${esc(r.name)}</b><small>حفص عن عاصم · ${ard(surahs)} سورة${types.map(t => ` <span class="variant">${esc(t)}</span>`).join("")}</small></span>${IC.arrow}</button>${favoriteButton("reciter", r.id, r.name)}</div>`;
   };
   let html = "";
   if (fam.length) html += `<div class="group-h">الأشهر</div><div class="rec-rail" role="list">` + fam.map(r => `<button class="rail-item" role="listitem" data-rec="${r.id}" style="--h:${avatarHue(r.id)}"><span class="av">${esc(monogram(r.name))}</span><b>${esc(r.name)}</b></button>`).join("") + `</div><div class="group-h">كل القرّاء أبجديًا</div>`;
   const groups = [];
   shown.forEach(r => { const key = q ? "" : r.letter; if (!groups.length || groups[groups.length - 1].k !== key) groups.push({ k: key, rows: [] }); groups[groups.length - 1].rows.push(r); });
   html += groups.map(g => `<section class="rgroup">${g.k ? `<div class="letter">${esc(g.k)}</div>` : ""}<div class="rows">${g.rows.map(row).join("")}</div></section>`).join("");
-  $("#recList").innerHTML = (fam.length || shown.length) ? html : `<div class="empty">${recFavOnly ? "لا يوجد قراء مفضلون مطابقون." : "لا يوجد قارئ بهذا الاسم"}${rwSel !== "all" ? ` في رواية ${esc(rwSel)}. <button class="link-btn" data-rw="all">ابحث في كل الروايات</button>` : ""}</div>`;
+  $("#recList").innerHTML = (fam.length || shown.length) ? html : `<div class="empty">${recFavOnly ? "لا يوجد قراء مفضلون مطابقون." : "لا يوجد قارئ بهذا الاسم"}${rwSel !== "all" && RW.length > 1 ? ` في رواية ${esc(rwSel)}. <button class="link-btn" data-rw="all">ابحث في كل الروايات</button>` : ""}</div>`;
   $("#recMore").hidden = list.length <= recShown;
 }
 $("#recSearch").addEventListener("input", debounce(() => { recShown = 25; renderRecs(); }, 150));
