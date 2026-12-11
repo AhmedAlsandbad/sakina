@@ -77,8 +77,8 @@ HEAD_ADD = f'''<meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg?v={V('/favicon.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v={V('/apple-touch-icon.png')}">
 <link rel="manifest" href="/manifest.webmanifest">
-{{preconnect}}<link rel="preload" href="/fonts/readex-pro-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/aref-ruqaa-700-arabic-subset.woff2" as="font" type="font/woff2" crossorigin>
+{{preconnect}}<link rel="preload" href="/fonts/readex-pro-400-arabic.woff2?v={V('/fonts/readex-pro-400-arabic.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/aref-ruqaa-700-arabic-subset.woff2?v={V('/fonts/aref-ruqaa-700-arabic-subset.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts.css?v={V('/fonts.css')}" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="/fonts.css?v={V('/fonts.css')}"></noscript>
 {{quran_font}}<link rel="stylesheet" href="/styles.css?v={V('/styles.css')}">
