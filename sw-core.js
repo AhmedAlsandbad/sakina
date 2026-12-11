@@ -1,5 +1,5 @@
 // Sakina Quran service worker: app shell, Web Push and reminder checks.
-const V = "sakina-e445c6cb";
+const V = "sakina-b42c2c5d";
 // Runtime and font caches keep their names across releases so a deploy does not wipe them.
 const RT = "sakina-rt";
 const RT_MAX = 150;
@@ -28,22 +28,65 @@ const SHELL = [
   "/ui-refresh.js?v=6e69e92d",
   "/smart-audio-cache.js?v=4218a866",
   "/push-config.js?v=15781e39",
-  "/fonts.css?v=eac765cc",
+  "/fonts.css?v=fb9509a5",
   "/fonts/readex-pro-400-arabic.woff2",
-  "/fonts/aref-ruqaa-700-arabic.woff2",
+  "/fonts/aref-ruqaa-700-arabic-subset.woff2",
   "/manifest.webmanifest",
   "/icon.svg?v=4",
-  "/icon-maskable-512.png?v=3",
   "/favicon.svg?v=2",
-  "/apple-touch-icon.png?v=3",
   "/badge-96.png",
-  "/icon-192.png",
-  "/icon-512.png"
+  "/icon-192.png?v=4"
 ];
 
+// Install-time icons (icon-512, maskable, apple-touch) are deliberately not precached:
+// the browser fetches them from the manifest / link tags when installing, so precaching
+// them only taxed every deploy. icon-192 stays for push notifications, at the same
+// versioned URL the manifest uses so both share one cache entry.
+
+// Entries without which the offline shell is incoherent (documents, the CSS every page
+// needs, and the boot-chain JS). If one of these cannot be precached, install fails and
+// the previous worker keeps serving its coherent shell. Everything else in SHELL
+// (fonts, icons, analytics, reminders, enhancements) degrades gracefully: a failure is
+// logged, install still succeeds, and the runtime cache fills the gap on next use.
+const CRITICAL_PATHS = new Set([
+  "/", "/offline.html",
+  "/styles.css", "/app-feel.css", "/app.bundle.css", "/ui-refresh.css",
+  "/data.js", "/app.js", "/app-core.js", "/app-loader.js",
+  "/seo.js", "/seo-core.js"
+]);
+
+async function precacheShell() {
+  const cache = await caches.open(V);
+  const results = await Promise.allSettled(SHELL.map(async url => {
+    // Copy-forward: a ?v= URL is content-addressed (JS/CSS hashes, pinned images), so an
+    // exact-URL hit in any existing cache is byte-identical and needs no network. This is
+    // what makes a typical deploy download only the entries that actually changed.
+    // Unversioned URLs (/, offline.html, manifest, fonts, badge) can change under the
+    // same URL, so they are always refetched — copying / forward would pin the old
+    // homepage. cache:"reload" bypasses GitHub Pages' 600s HTTP cache for fetched
+    // entries so a deploy cannot precache stale bytes.
+    if (url.includes("?v=")) {
+      const cached = await caches.match(url);
+      if (cached && cached.ok) return cache.put(url, cached);
+    }
+    const response = await fetch(url, { cache: "reload" });
+    if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
+    return cache.put(url, response);
+  }));
+  const failedCritical = [];
+  results.forEach((result, i) => {
+    if (result.status !== "rejected") return;
+    const url = SHELL[i];
+    if (CRITICAL_PATHS.has(url.split("?")[0])) failedCritical.push(url);
+    else console.warn(`[sw] precache skipped ${url}:`, result.reason);
+  });
+  if (failedCritical.length) throw new Error(`precache failed for critical shell entries: ${failedCritical.join(", ")}`);
+}
+
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(V).then(cache => cache.addAll(SHELL)));
-  self.skipWaiting();
+  // skipWaiting only after precaching settles, inside waitUntil: activating earlier let
+  // the activate handler delete the old cache while the new one was still filling.
+  event.waitUntil(precacheShell().then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", event => {
