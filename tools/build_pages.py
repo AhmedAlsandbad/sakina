@@ -81,10 +81,7 @@ HEAD_ADD = f'''<meta name="color-scheme" content="light dark">
 <link rel="preload" href="/fonts/aref-ruqaa-700-arabic-subset.woff2?v={V('/fonts/aref-ruqaa-700-arabic-subset.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts.css?v={V('/fonts.css')}" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="/fonts.css?v={V('/fonts.css')}"></noscript>
-{{quran_font}}<link rel="stylesheet" href="/styles.css?v={V('/styles.css')}">
-<link rel="stylesheet" href="/seo.css?v={V('/seo.css')}">
-<link rel="stylesheet" href="/app-feel.css?v={V('/app-feel.css')}">
-<link rel="stylesheet" href="/ui-refresh.css?v={V('/ui-refresh.css')}" data-sakina-ui-refresh="1">
+{{quran_font}}<link rel="stylesheet" href="/seo.bundle.css?v={V('/seo.bundle.css')}" data-sakina-ui-refresh="1">
 <script src="/analytics.js?v={V('/analytics.js')}" defer></script>
 <script>try{{var t=localStorage.getItem("sakina:theme");if(t)document.documentElement.dataset.theme=JSON.parse(t)}}catch(e){{}}</script>'''
 QURAN_FONT = ''  # Amiri Quran is defined in /fonts.css
