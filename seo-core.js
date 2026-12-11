@@ -135,5 +135,6 @@
   const tb = document.getElementById("themeBtn");
   if (tb) tb.onclick = () => { const r = document.documentElement;
     const dark = r.dataset.theme ? r.dataset.theme === "dark" : !matchMedia("(prefers-color-scheme: light)").matches;
+    r.classList.add("theme-anim"); setTimeout(() => r.classList.remove("theme-anim"), 450);
     r.dataset.theme = dark ? "light" : "dark"; try { localStorage.setItem("sakina:theme", JSON.stringify(r.dataset.theme)); } catch (e) {} };
 })();

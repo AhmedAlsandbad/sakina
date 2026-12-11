@@ -51,7 +51,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Readex+Pro:wght@400;500&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Readex+Pro:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" media="print" onload="this.media='all'">
-<style id="sakina-critical">/* critical css for app.bundle.css@7c46d1be */
+<style id="sakina-critical">/* critical css for app.bundle.css@754360c3 */
 :root { --night: #071512; --panel: #0f2823; --panel-2: #15332d; --rule: #244a40; --ink: #f2ead8; --dim: #a3b4aa; --gold: #e0b45e; --gold-2: #f6d896; --gold-ink: #1f1608; --live: #ff6b57; --ok: #7fc8a0; --pat: .06; --shadow: 0 18px 44px -18px rgba(0,0,0,.65); --f-display: "Aref Ruqaa","Amiri",serif; --f-body: "Readex Pro",Tahoma,"Segoe UI",sans-serif; --f-quran: "Amiri Quran","Amiri","Traditional Arabic",serif; --f-naskh: "Amiri","Traditional Arabic",serif; --fs-xs: .78rem; --fs-sm: .875rem; --fs-md: 1rem; --fs-lg: 1.125rem; --fs-xl: 1.35rem; --fs-2xl: 1.65rem; --fs-3xl: clamp(1.9rem,5.6vw,2.6rem); --r-sm: 10px; --r-md: 14px; --r-lg: 20px; --r-pill: 999px; --gap: 12px; --sec: 36px; --ease: cubic-bezier(.2,.8,.2,1); --dock-h: 132px; color-scheme: dark; }
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]) { --night: #f5efe0; --panel: #fffaf0; --panel-2: #f1e7cf; --rule: #ddcfac; --ink: #1c2a24; --dim: #5d6b63; --gold: #865a0d; --gold-2: #b27e16; --gold-ink: #fffaf0; --live: #b3321e; --ok: #2f7d55; --pat: .08; --shadow: 0 18px 44px -20px rgba(60,40,0,.35); color-scheme: light; }}
 :root[data-theme="light"] { --night: #f5efe0; --panel: #fffaf0; --panel-2: #f1e7cf; --rule: #ddcfac; --ink: #1c2a24; --dim: #5d6b63; --gold: #865a0d; --gold-2: #b27e16; --gold-ink: #fffaf0; --live: #b3321e; --ok: #2f7d55; --pat: .08; --shadow: 0 18px 44px -20px rgba(60,40,0,.35); color-scheme: light; }
@@ -482,6 +482,11 @@ html .st, html .panel, html .sadaqa, html .friday-card, html .adh-disclosure, ht
   0% { opacity: 0; transform: translateY(16px); }
   100% { opacity: 1; transform: none; }
 }
+@supports (animation-timeline:view()){@media (prefers-reduced-motion: no-preference){html:not([data-motion="reduce"]) :is(.stations .station-fav, .discover-card, .sadaqa, .friday-card, .time, .seo-content .box, .seo-content .grid > a) { animation-duration: auto; animation-timing-function: linear; animation-delay: 0s; animation-iteration-count: 1; animation-direction: normal; animation-fill-mode: both; animation-play-state: running; animation-name: reveal-in; animation-timeline: view(); animation-range: entry entry 55%; }}}
+@keyframes reveal-in { 
+  0% { opacity: 0; transform: translateY(14px); }
+  100% { opacity: 1; transform: none; }
+}
 .capsule { min-height: 64px; padding: 8px 10px; gap: 9px; border-radius: 22px; overflow: visible; }
 .capsule .info { min-height: 46px; display: flex; flex-direction: column; justify-content: center; padding: 3px 2px; border-radius: 12px; }
 .capsule .info:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
@@ -562,8 +567,8 @@ header.top .wrap { min-height: 68px; padding-block: 9px; gap: 10px; }
 @media (max-width: 390px){.capsule #sleepBtn { min-width: 67px; padding-inline: 6px; }.capsule .info { min-width: 0px; }.tabs-bottom a { min-height: 48px; }}
 html .sakina-home-install[hidden] { display: none !important; }
 </style>
-<script>/* Full stylesheet (scripts/build_css.py bundle) is applied after the first paint; the inlined critical CSS above styles the first screen (the radio view). Deep links/saved views other than radio load it render-blocking as before. */(function(){var d=document,done=0;d.documentElement.setAttribute("data-sakina-css-bundle","1");var view=location.hash.slice(1);try{if(!view)view=JSON.parse(localStorage.getItem("sakina:view")||"\"radio\"")}catch(e){}if(/^(quran|ruqyah|adhkar|prayer)$/.test(view)){done=1;d.write('<link rel="stylesheet" href="/app.bundle.css?v=7c46d1be" data-sakina-player-ui="1" data-sakina-ui-refresh="1">');return}function run(){if(done)return;done=1;var l=d.createElement("link");l.rel="stylesheet";l.href="/app.bundle.css?v=7c46d1be";l.setAttribute("data-sakina-player-ui","1");l.setAttribute("data-sakina-ui-refresh","1");d.head.appendChild(l)}try{if(d.visibilityState==="hidden"||performance.getEntriesByName("first-contentful-paint").length)run();else new PerformanceObserver(function(x,o){if(x.getEntriesByName("first-contentful-paint").length){o.disconnect();run()}}).observe({type:"paint",buffered:true})}catch(e){run()}setTimeout(run,1500)})()</script>
-<noscript><link rel="stylesheet" href="/app.bundle.css?v=7c46d1be"></noscript>
+<script>/* Full stylesheet (scripts/build_css.py bundle) is applied after the first paint; the inlined critical CSS above styles the first screen (the radio view). Deep links/saved views other than radio load it render-blocking as before. */(function(){var d=document,done=0;d.documentElement.setAttribute("data-sakina-css-bundle","1");var view=location.hash.slice(1);try{if(!view)view=JSON.parse(localStorage.getItem("sakina:view")||"\"radio\"")}catch(e){}if(/^(quran|ruqyah|adhkar|prayer)$/.test(view)){done=1;d.write('<link rel="stylesheet" href="/app.bundle.css?v=754360c3" data-sakina-player-ui="1" data-sakina-ui-refresh="1">');return}function run(){if(done)return;done=1;var l=d.createElement("link");l.rel="stylesheet";l.href="/app.bundle.css?v=754360c3";l.setAttribute("data-sakina-player-ui","1");l.setAttribute("data-sakina-ui-refresh","1");d.head.appendChild(l)}try{if(d.visibilityState==="hidden"||performance.getEntriesByName("first-contentful-paint").length)run();else new PerformanceObserver(function(x,o){if(x.getEntriesByName("first-contentful-paint").length){o.disconnect();run()}}).observe({type:"paint",buffered:true})}catch(e){run()}setTimeout(run,1500)})()</script>
+<noscript><link rel="stylesheet" href="/app.bundle.css?v=754360c3"></noscript>
 <script src="/analytics.js?v=91162da8" defer></script>
 <script>try{var t=localStorage.getItem("sakina:theme"),mode=JSON.parse(localStorage.getItem("sakina:themeMode")||"\"manual\"");if(mode==="time"){var hr=new Date().getHours();document.documentElement.dataset.theme=(hr>=6&&hr<18)?"light":"dark"}else if(t)document.documentElement.dataset.theme=JSON.parse(t);if(JSON.parse(localStorage.getItem("sakina:reduceMotion")||"false"))document.documentElement.dataset.motion="reduce"}catch(e){}</script>
 </head>
@@ -864,6 +869,6 @@ html .sakina-home-install[hidden] { display: none !important; }
 <audio id="audio" preload="none" playsinline></audio>
 
 <script src="data.js?v=35634c43" defer></script>
-<script src="app.js?v=d92b7cbb" defer></script>
+<script src="app.js?v=fa4426e4" defer></script>
 </body>
 </html>
