@@ -22,7 +22,7 @@
   function loadRuntime() {
     if (window.__sakinaPwaLoader || document.querySelector('script[data-sakina-runtime-loader]')) return;
     var s = document.createElement("script");
-    s.src = "/app-loader.js?v=f0d03fa6";
+    s.src = "/app-loader.js?v=cfa4ccce";
     s.async = false;
     s.dataset.sakinaRuntimeLoader = "1";
     document.head.appendChild(s);
@@ -44,5 +44,5 @@
     setTimeout(run, 1500);
   }
 
-  afterFirstPaint(function () { appendScript("/app-core.js?v=e8a19d0d", "app-core", loadRuntime); });
+  afterFirstPaint(function () { appendScript("/app-core.js?v=6f65d486", "app-core", loadRuntime); });
 })();

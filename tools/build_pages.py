@@ -70,23 +70,23 @@ HEADER = f'''<header class="top"><div class="wrap">
   </div>
 </div></header>'''
 
-HEAD_ADD = f'''<meta name="theme-color" content="#071512">
+HEAD_ADD = f'''<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5efe0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071512">
 <link rel="icon" href="/favicon.ico?v={V('/favicon.ico')}" sizes="48x48">
 <link rel="icon" href="/favicon.svg?v={V('/favicon.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v={V('/apple-touch-icon.png')}">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Readex+Pro:wght@400;500&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Readex+Pro:wght@400;500&display=swap"></noscript>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" media="print" onload="this.media='all'">
+<link rel="preload" href="/fonts/readex-pro-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts.css?v={V('/fonts.css')}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/fonts.css?v={V('/fonts.css')}"></noscript>
 {{quran_font}}<link rel="stylesheet" href="/styles.css?v={V('/styles.css')}">
 <link rel="stylesheet" href="/seo.css?v={V('/seo.css')}">
 <link rel="stylesheet" href="/app-feel.css?v={V('/app-feel.css')}">
 <link rel="stylesheet" href="/ui-refresh.css?v={V('/ui-refresh.css')}" data-sakina-ui-refresh="1">
 <script src="/analytics.js?v={V('/analytics.js')}" defer></script>
 <script>try{{var t=localStorage.getItem("sakina:theme");if(t)document.documentElement.dataset.theme=JSON.parse(t)}}catch(e){{}}</script>'''
-QURAN_FONT = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap">\n'
+QURAN_FONT = ''  # Amiri Quran is defined in /fonts.css
 
 def url_of(path: Path) -> str:
     rel = path.relative_to(ROOT).as_posix()

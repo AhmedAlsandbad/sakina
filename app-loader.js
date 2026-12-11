@@ -105,14 +105,26 @@
   }
 
   function loadRuntimeScripts() {
-    queueScript("/push-config.js?v=15781e39");
-    if (!document.querySelector('script[data-sakina-pwa]')) queueScript("/pwa.js?v=fcfc1a6d", "sakinaPwa");
-    if (!document.querySelector('script[data-sakina-reminders]')) queueScript("/reminders.js?v=96aa4ab3", "sakinaReminders");
-    if (!document.querySelector('script[data-sakina-ux]')) queueScript("/ux-enhancements.js?v=897e98ad", "sakinaUx");
+    if (!document.querySelector('script[data-sakina-pwa]')) queueScript("/pwa.js?v=217bb17a", "sakinaPwa");
     if (!document.querySelector('script[data-sakina-ui-refresh]')) queueScript("/ui-refresh.js?v=6e69e92d", "sakinaUiRefresh");
-    if (document.getElementById("audio") && !document.querySelector('script[data-sakina-smart-audio]')) {
-      queueScript("/smart-audio-cache.js?v=4218a866", "sakinaSmartAudio");
+    // Non-critical modules (reminders, UX extras, smart audio cache) wait for
+    // idle time or first interaction so they never compete with first paint
+    // or with the audio stream on slow connections.
+    var deferred = false;
+    function loadDeferred() {
+      if (deferred) return; deferred = true;
+      queueScript("/push-config.js?v=15781e39");
+      if (!document.querySelector('script[data-sakina-reminders]')) queueScript("/reminders.js?v=0121249d", "sakinaReminders");
+      if (!document.querySelector('script[data-sakina-ux]')) queueScript("/ux-enhancements.js?v=897e98ad", "sakinaUx");
+      if (document.getElementById("audio") && !document.querySelector('script[data-sakina-smart-audio]')) {
+        queueScript("/smart-audio-cache.js?v=4218a866", "sakinaSmartAudio");
+      }
     }
+    if ("requestIdleCallback" in window) requestIdleCallback(loadDeferred, { timeout: 3000 });
+    else setTimeout(loadDeferred, 2500);
+    ["pointerdown", "keydown"].forEach(function (ev) {
+      addEventListener(ev, loadDeferred, { once: true, passive: true });
+    });
   }
 
   function initSharedPwa() {

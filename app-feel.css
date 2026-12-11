@@ -219,3 +219,61 @@ html #rTracks .medal{border-radius:50%}
 }
 @keyframes capIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes chipOn{0%{transform:scale(.92)}100%{transform:scale(1)}}
+
+/* ===== Motion system (calm/premium): page transitions, scroll reveal, theme fade ===== */
+/* Cross-page transitions (MPA View Transitions; progressive enhancement) */
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"])::view-transition-old(root){animation:vt-out .18s ease-in both}
+  html:not([data-motion="reduce"])::view-transition-new(root){animation:vt-in .34s var(--ease-out) both}
+}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none!important}}
+
+/* Scroll reveal: cards rise gently as they enter (scroll-driven, no JS) */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    html:not([data-motion="reduce"]) :is(.stations .station-fav,.discover-card,.sadaqa,.friday-card,.time,.seo-content .box,.seo-content .grid>a){
+      animation:reveal-in linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+  }
+}
+@keyframes reveal-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* Section switch: slightly deeper, calmer entrance */
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]).views-ready .view{animation:viewIn .38s var(--ease-out) both}
+}
+
+/* Theme toggle: colours cross-fade instead of snapping (class added by JS for 450ms) */
+@media (prefers-reduced-motion:no-preference){
+  html.theme-anim,html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{
+    transition:background-color .38s ease,color .38s ease,border-color .38s ease,fill .38s ease,stroke .38s ease!important}
+}
+
+/* ===== Design identity: mihrab motif, geometric pattern, unified icons ===== */
+:root{--gold-grad:linear-gradient(160deg,var(--gold-2,#e7c98a),var(--gold));--pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23c9a45c' stroke-width='1'%3E%3Cpath d='M28 6l5.5 16.5L50 28l-16.5 5.5L28 50l-5.5-16.5L6 28l16.5-5.5z'/%3E%3Ccircle cx='28' cy='28' r='4'/%3E%3C/g%3E%3C/svg%3E")}
+/* subtle geometric pattern on feature surfaces */
+html :is(.sadaqa,.friday-card,.seo-head){position:relative;overflow:hidden}
+html :is(.sadaqa,.friday-card,.seo-head)::before{content:"";position:absolute;inset:0;background-image:var(--pattern);background-size:56px;opacity:.07;pointer-events:none}
+html[data-theme="light"] :is(.sadaqa,.friday-card,.seo-head)::before{opacity:.1}
+html :is(.sadaqa,.friday-card,.seo-head)>*{position:relative;z-index:1}
+/* section titles: small mihrab arch + star ornament */
+html .sh h2{display:inline-flex;align-items:center;gap:9px}
+html .sh h2::before{content:"";flex:none;width:15px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 40'%3E%3Cpath d='M4 38V20C4 11 9 7 15 3c6 4 11 8 11 17v18' fill='none' stroke='%23c9a45c' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='15' cy='20' r='3' fill='%23c9a45c'/%3E%3C/svg%3E") center/contain no-repeat}
+/* station cards: arch glow at the top, like light in a niche */
+html .stations .st{overflow:hidden}
+html .stations .st::before{content:"";position:absolute;inset:0 0 auto;height:54%;background:radial-gradient(70% 100% at 50% 0,color-mix(in srgb,var(--gold) 14%,transparent),transparent 70%);pointer-events:none}
+html .stations .st>*{position:relative;z-index:1}
+/* discover/quick-access icon tiles: gold-tinted gradient, one radius */
+html .discover-card>span{background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 22%,transparent),color-mix(in srgb,var(--gold) 8%,transparent));border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);border-radius:15px}
+/* tab bar: active icon reads filled, label gold */
+html .tabs-bottom a[aria-current="page"] svg .fi{fill-opacity:.38}
+html .tabs-bottom a[aria-current="page"]{color:var(--gold)}
+/* primary actions: gold gradient */
+html .chip.primary,html .btn.primary{background:var(--gold-grad);border-color:transparent;box-shadow:0 8px 20px -10px var(--gold)}
+/* content cards: one radius + soft depth, gold edge on hover */
+html .seo-content .box,html .seo-content .grid>a,html .seo-content a.card{border-radius:var(--r-card);box-shadow:0 10px 26px -22px #000}
+@media (hover:hover){html .seo-content .grid>a:hover,html .seo-content a.card:hover{border-color:color-mix(in srgb,var(--gold) 55%,var(--rule))}}
+/* empty states: dashed mihrab frame */
+html .empty{border:1.5px dashed color-mix(in srgb,var(--gold) 35%,var(--rule));border-radius:999px 999px var(--r-card) var(--r-card);padding:34px 18px 26px;margin:10px 0}
