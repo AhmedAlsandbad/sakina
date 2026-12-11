@@ -10,7 +10,13 @@
     sharjah: { name: "الشارقة", city: "Sharjah", country: "United Arab Emirates", method: 16, tz: "Asia/Dubai" },
     riyadh:  { name: "الرياض", city: "Riyadh", country: "Saudi Arabia", method: 4, tz: "Asia/Riyadh" },
     makkah:  { name: "مكة المكرمة", city: "Makkah", country: "Saudi Arabia", method: 4, tz: "Asia/Riyadh" },
-    madinah: { name: "المدينة المنورة", city: "Medina", country: "Saudi Arabia", method: 4, tz: "Asia/Riyadh" }
+    madinah: { name: "المدينة المنورة", city: "Medina", country: "Saudi Arabia", method: 4, tz: "Asia/Riyadh" },
+    jeddah: { name: "جدة", city: "Jeddah", country: "Saudi Arabia", method: 4, tz: "Asia/Riyadh" },
+    "abu-dhabi": { name: "أبوظبي", city: "Abu Dhabi", country: "United Arab Emirates", method: 16, tz: "Asia/Dubai" },
+    doha: { name: "الدوحة", city: "Doha", country: "Qatar", method: 10, tz: "Asia/Qatar" },
+    "kuwait-city": { name: "مدينة الكويت", city: "Kuwait City", country: "Kuwait", method: 9, tz: "Asia/Kuwait" },
+    amman: { name: "عمّان", city: "Amman", country: "Jordan", method: 23, tz: "Asia/Amman" },
+    alexandria: { name: "الإسكندرية", city: "Alexandria", country: "Egypt", method: 5, tz: "Africa/Cairo" }
   };
 
   const parts = location.pathname.split("/").filter(Boolean);
@@ -24,7 +30,7 @@
     ["Fajr", "الفجر"], ["Dhuhr", "الظهر"], ["Asr", "العصر"],
     ["Maghrib", "المغرب"], ["Isha", "العشاء"]
   ];
-  const methodName = { 16: "دبي", 5: "الهيئة المصرية العامة للمساحة", 4: "أم القرى" };
+  const methodName = { 16: "دبي", 5: "الهيئة المصرية العامة للمساحة", 4: "أم القرى", 10: "قطر", 9: "الكويت", 23: "وزارة الأوقاف الأردنية" };
 
   const cityDate = () => {
     const p = new Intl.DateTimeFormat("en-GB", { timeZone: cfg.tz, day: "2-digit", month: "2-digit", year: "numeric" })
