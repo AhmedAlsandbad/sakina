@@ -7,8 +7,13 @@ Run after editing any JS/CSS (or a pinned image):
     python3 scripts/version_assets.py --check  # exit 1 if anything is stale (used by CI)
 
 Rules
-- JS/CSS referenced with ?v= get ?v=<first 8 hex of sha256(file)>. Because files such as app.js
-  or sw-core.js contain ?v= references themselves, rewriting repeats until nothing changes.
+- JS/CSS/fonts referenced with ?v= get ?v=<first 8 hex of sha256(file)>. Because files such as
+  app.js or sw-core.js contain ?v= references themselves, rewriting repeats until nothing changes.
+  Font URLs are versioned everywhere they appear (fonts.css @font-face src, HTML preload links,
+  sw-core.js SHELL) so a changed font can never be served stale by the SW's cache-first handler,
+  and unchanged fonts are copy-forward eligible at SW install. The preload href and the
+  @font-face src for a font must stay byte-identical (query included) or browsers download twice;
+  both are rewritten from the same content hash here, so they cannot drift.
 - Images (png/svg/ico) keep their existing integer ?v= so manifest icon URLs stay stable
   (changing them can make installed apps prompt for an icon update). Their content hash is
   pinned in scripts/asset_pins.json; if the bytes change, write mode bumps the integer once.
@@ -26,13 +31,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PINS_FILE = ROOT / "scripts" / "asset_pins.json"
-HASHED_EXT = {".js", ".css"}
+HASHED_EXT = {".js", ".css", ".woff2"}
 PINNED_EXT = {".png", ".svg", ".ico"}
 SCAN_EXT = {".html", ".js", ".css", ".webmanifest"}
 SKIP_DIRS = {".git", "scripts", "tools", "supabase", "node_modules"}
 
 REF_RE = re.compile(
-    r'(?<=["\'(=\s])(?P<path>(?:\.{0,2}/)?[A-Za-z0-9_][A-Za-z0-9_./-]*\.(?:js|css|png|svg|ico|webmanifest))\?v=(?P<v>[0-9A-Za-z]+)'
+    r'(?<=["\'(=\s])(?P<path>(?:\.{0,2}/)?[A-Za-z0-9_][A-Za-z0-9_./-]*\.(?:js|css|png|svg|ico|webmanifest|woff2))\?v=(?P<v>[0-9A-Za-z]+)'
 )
 SW_NAME_RE = re.compile(r'const V = "sakina-[0-9A-Za-z]+";')
 SHELL_RE = re.compile(r"const SHELL = \[(.*?)\];", re.S)
