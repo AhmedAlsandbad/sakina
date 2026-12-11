@@ -1143,7 +1143,6 @@ function updateAutoTheme() {
   if (store.get("themeMode", "manual") !== "time") return;
   const hour = new Date().getHours(), theme = hour >= 6 && hour < 18 ? "light" : "dark";
   document.documentElement.dataset.theme = theme;
-  document.querySelector('meta[name="theme-color"]').content = theme === "light" ? "#f5efe0" : "#071512";
 }
 themeSchedule.value = store.get("themeMode", "manual") === "time" ? "time" : "manual";
 reduceMotion.checked = !!store.get("reduceMotion", false);
@@ -1162,7 +1161,7 @@ $("#themeBtn").onclick = () => { const r = document.documentElement;
   const dark = r.dataset.theme ? r.dataset.theme === "dark" : !matchMedia("(prefers-color-scheme: light)").matches;
   r.dataset.theme = dark ? "light" : "dark"; store.set("theme", r.dataset.theme);
   store.set("themeMode", "manual"); themeSchedule.value = "manual";
-  document.querySelector('meta[name="theme-color"]').content = dark ? "#f5efe0" : "#071512"; };
+};
 
 let deferred = null;
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; $("#installBtn").hidden = false; });

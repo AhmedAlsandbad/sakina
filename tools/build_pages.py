@@ -70,7 +70,9 @@ HEADER = f'''<header class="top"><div class="wrap">
   </div>
 </div></header>'''
 
-HEAD_ADD = f'''<meta name="theme-color" content="#071512">
+HEAD_ADD = f'''<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5efe0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071512">
 <link rel="icon" href="/favicon.ico?v={V('/favicon.ico')}" sizes="48x48">
 <link rel="icon" href="/favicon.svg?v={V('/favicon.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v={V('/apple-touch-icon.png')}">

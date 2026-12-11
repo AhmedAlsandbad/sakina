@@ -294,7 +294,7 @@ footer p{margin:0 0 6px}
 .scrim.show{opacity:1}
 .sheet{position:fixed;z-index:51;inset:auto 0 0 0;margin:0 auto;max-width:560px;background:var(--panel);border:1px solid var(--rule);border-bottom:0;
   border-radius:28px 28px 0 0;padding:8px max(20px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));
-  text-align:center;transform:translateY(100%);transition:transform .38s var(--ease);box-shadow:var(--shadow);max-height:92vh;overflow:auto}
+  text-align:center;transform:translateY(100%);transition:transform .38s var(--ease);box-shadow:var(--shadow);max-height:92vh;max-height:92dvh;overflow:auto}
 .sheet.show{transform:none}
 .grab{display:block;width:100%;padding:8px 0 12px}
 .grab span{display:block;width:44px;height:5px;border-radius:9px;background:var(--rule);margin:0 auto}
@@ -411,7 +411,7 @@ footer p{margin:0 0 6px}
 /* Reader controls */
 #qListen[aria-pressed="true"],#qRead[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink);font-weight:700}
 .tafsir-close{display:none}
-@media(max-width:700px){.tafsir-panel.tafsir-open{position:fixed;z-index:60;bottom:0;left:0;right:0;max-height:65vh;overflow:auto;border-radius:22px 22px 0 0;box-shadow:0 -10px 40px #0008;padding:18px 20px max(20px,env(safe-area-inset-bottom))}.tafsir-panel.tafsir-open .tafsir-close{display:block;float:left}.tafsir-panel:not(.tafsir-open){display:none}}
+@media(max-width:700px){.tafsir-panel.tafsir-open{position:fixed;z-index:60;bottom:0;left:0;right:0;max-height:65vh;max-height:65dvh;overflow:auto;border-radius:22px 22px 0 0;box-shadow:0 -10px 40px #0008;padding:18px 20px max(20px,env(safe-area-inset-bottom))}.tafsir-panel.tafsir-open .tafsir-close{display:block;float:left}.tafsir-panel:not(.tafsir-open){display:none}}
 
 .dock-toggle{display:block;pointer-events:auto;margin:0 auto 4px;padding:2px 14px;min-height:28px;border:1px solid var(--rule);border-radius:999px;background:var(--panel);color:var(--ink);line-height:1}
 .dock.compact .capsule{display:none}
