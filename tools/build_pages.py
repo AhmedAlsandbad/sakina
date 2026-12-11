@@ -77,7 +77,7 @@ HEAD_ADD = f'''<meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg?v={V('/favicon.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v={V('/apple-touch-icon.png')}">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="preload" href="/fonts/readex-pro-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+{{preconnect}}<link rel="preload" href="/fonts/readex-pro-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/aref-ruqaa-700-arabic-subset.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts.css?v={V('/fonts.css')}" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="/fonts.css?v={V('/fonts.css')}"></noscript>
@@ -183,6 +183,15 @@ def build(path: Path):
         related = '<nav class="related" aria-label="صفحات ذات صلة"><h2>صفحات ذات صلة</h2><div class="seo-content"><div class="links">' + \
             "".join(f'<a href="{h}">{n}</a>' for h, n in links.items()) + "</div></div></nav>"
 
+    # Connection hints: preconnect only origins this page actually uses —
+    # the audio element's host (media fetch, no crossorigin), and the prayer
+    # API on city pages (fetch, crossorigin). Never blanket-hint.
+    hints = [f'<link rel="preconnect" href="https://{h}">'
+             for h in sorted(set(re.findall(r'<audio[^>]*\bsrc="https://([^/"]+)', article)))]
+    if sec == "prayer-times" and len(segs) > 1:
+        hints.append('<link rel="preconnect" href="https://api.aladhan.com" crossorigin>')
+    preconnect = "".join(h + "\n" for h in hints)
+
     head_inner = "".join(str(c) for c in head.contents if not (isinstance(c, NavigableString) and not c.strip()))
     out = f'''<!doctype html>
 <html lang="ar" dir="rtl">
@@ -191,7 +200,7 @@ def build(path: Path):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {head_inner}
 <script type="application/ld+json" id="crumbs-ld">{json.dumps(crumbs_ld, ensure_ascii=False)}</script>
-{HEAD_ADD.replace("{quran_font}", QURAN_FONT if has_quran else "")}
+{HEAD_ADD.replace("{quran_font}", QURAN_FONT if has_quran else "").replace("{preconnect}", preconnect)}
 </head>
 <body class="seo-page">
 {HEADER}
