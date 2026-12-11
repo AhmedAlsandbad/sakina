@@ -91,3 +91,4 @@ body.seo-page{--dock-h:76px}
 .seo-content .sp-sequence{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
 .seo-content .sp-sequence .chip{min-height:40px;padding:8px 16px}
 .seo-content .sp-sequence .dim{flex:1 0 100%;font-size:var(--fs-sm);line-height:1.6}
+.seo-content .dhikr{font-family:var(--f-naskh);font-size:1.3rem;line-height:2.1;margin:0}
