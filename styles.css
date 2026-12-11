@@ -137,7 +137,7 @@ select.chip{appearance:none;-webkit-appearance:none;padding-inline-end:32px;
 /* lists */
 .list{display:grid;gap:8px}
 .item{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:var(--panel);border:1px solid var(--rule);
-  border-radius:var(--r-md);padding:12px 14px;min-height:64px;transition:border-color .2s,background .2s;content-visibility:auto;contain-intrinsic-size:auto 64px}
+  border-radius:var(--r-md);padding:12px 14px;min-height:64px;transition:border-color .2s,background .2s;content-visibility:auto;contain-intrinsic-size:auto 72px}
 @media (hover:hover){.item:hover{border-color:color-mix(in srgb,var(--gold) 45%,var(--rule))}}
 .item.on{border-color:var(--gold);background:var(--panel-2)}
 .medal{width:38px;height:38px;flex:none;display:grid;place-items:center;color:var(--gold);font-size:.9rem;background:var(--panel-2);font-variant-numeric:tabular-nums;
@@ -166,7 +166,7 @@ select.chip{appearance:none;-webkit-appearance:none;padding-inline-end:32px;
 .rec-head h3{margin:0;font-family:var(--f-display);font-size:var(--fs-2xl);line-height:1.35;font-weight:700}
 .suras{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
 .sura{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:8px 10px;text-align:start;
-  content-visibility:auto;contain-intrinsic-size:auto 52px;transition:border-color .2s,background .2s}
+  content-visibility:auto;contain-intrinsic-size:auto 54px;transition:border-color .2s,background .2s}
 .sura .medal{width:32px;height:32px;font-size:.78rem}
 .sura b{font-weight:500;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sura.on{border-color:var(--gold);background:var(--panel-2)}
@@ -272,7 +272,8 @@ footer p{margin:0 0 6px}
   background:color-mix(in srgb,var(--panel-2) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   border:1px solid var(--rule);border-radius:999px;box-shadow:var(--shadow);overflow:hidden}
 .cap-prog{position:absolute;inset:auto 18px 0 18px;height:2px;background:transparent}
-.cap-prog i{display:block;height:100%;width:0;background:var(--gold);border-radius:2px;transition:width .5s linear}
+/* scaleX (compositor) instead of width (layout+paint); origin right = RTL fill start */
+.cap-prog i{display:block;height:100%;width:100%;background:var(--gold);border-radius:2px;transform:scaleX(0);transform-origin:right center;transition:transform .5s linear}
 .pb{width:44px;height:44px;flex:none;border-radius:50%;background:var(--gold);color:var(--gold-ink);display:grid;place-items:center;transition:transform .15s var(--ease)}
 .pb svg{width:19px;height:19px}
 .capsule .info{flex:1;min-width:0;line-height:1.35;text-align:start;padding-block:2px}
@@ -627,7 +628,7 @@ body[data-active-view="quran"] footer .foot-sadaqa { display:none; }
 /* Quiet depth behind the original geometric pattern. */
 body{background-image:radial-gradient(ellipse 85% 52% at 50% -8%,color-mix(in srgb,var(--gold) 5%,var(--night)),transparent 72%)}
 body::after{background-size:96px 96px}
-@media(max-width:600px){header.top,.tabs-bottom{backdrop-filter:none;-webkit-backdrop-filter:none} html.views-ready .view{animation-duration:.18s}}
+@media(max-width:600px){header.top,.tabs-bottom,.capsule,.dock-toggle{backdrop-filter:none;-webkit-backdrop-filter:none} html.views-ready .view{animation-duration:.18s}}
 
 .fav-row{display:flex;align-items:stretch;min-width:0;gap:8px}
 .fav-row>.item{flex:1;min-width:0}

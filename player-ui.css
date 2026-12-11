@@ -115,3 +115,9 @@
   .capsule{max-width:680px}
   .sheet{max-width:590px}
 }
+
+/* Mobile compositing: no backdrop blur over scrolling content (see styles.css
+   max-width:600px rule; repeated here because this file loads after it). */
+@media(max-width:600px){
+  .dock-toggle{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in srgb,var(--panel) 97%,transparent)}
+}

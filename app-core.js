@@ -266,18 +266,25 @@ audio.addEventListener("ended", () => {
   if (!next()) { P.want = false; paint("idle"); if (P.onEnd) P.onEnd(); }
 });
 let lastSave = 0;
+const capProg = $("#capProg"), seekBar = $("#seekBar"), tCur = $("#tCur"), tDur = $("#tDur");
+let lastCurSec = -1, lastDurSec = -1;
 audio.addEventListener("timeupdate", () => {
-  const it = P.cur; if (!it || it.kind !== "file") { $("#capProg").style.width = "0"; return; }
+  const it = P.cur; if (!it || it.kind !== "file") { capProg.style.transform = "scaleX(0)"; return; }
   const d = audio.duration || 0, t = audio.currentTime;
-  if (!seeking) { $("#seekBar").value = d ? t / d * 1000 : 0; $("#tCur").textContent = fmt(t); $("#tDur").textContent = fmt(d); }
-  $("#capProg").style.width = d ? (t / d * 100) + "%" : "0";
+  if (!seeking) {
+    seekBar.value = d ? t / d * 1000 : 0;
+    const cs = Math.floor(t), ds = Math.floor(d);
+    if (cs !== lastCurSec) { lastCurSec = cs; tCur.textContent = fmt(t); }
+    if (ds !== lastDurSec) { lastDurSec = ds; tDur.textContent = fmt(d); }
+  }
+  capProg.style.transform = "scaleX(" + (d ? Math.min(1, t / d) : 0) + ")";
   if (d > 240 && Date.now() - lastSave > 5000) { lastSave = Date.now(); store.set("pos:" + it.url, t); }
   if (d && "mediaSession" in navigator && navigator.mediaSession.setPositionState && Date.now() - (P.posT || 0) > 2000) {
     P.posT = Date.now(); try { navigator.mediaSession.setPositionState({ duration: d, position: Math.min(t, d), playbackRate: audio.playbackRate || 1 }); } catch (e) {} }
 });
 let seeking = false;
-$("#seekBar").addEventListener("input", e => { seeking = true; $("#tCur").textContent = fmt(e.target.value / 1000 * (audio.duration || 0)); });
-$("#seekBar").addEventListener("change", e => { const d = audio.duration || 0; if (d) audio.currentTime = e.target.value / 1000 * d; seeking = false; });
+seekBar.addEventListener("input", e => { seeking = true; lastCurSec = -1; tCur.textContent = fmt(e.target.value / 1000 * (audio.duration || 0)); });
+seekBar.addEventListener("change", e => { const d = audio.duration || 0; if (d) audio.currentTime = e.target.value / 1000 * d; seeking = false; });
 window.addEventListener("online", () => { if (P.state === "error" && P.cur) { P.retries = 0; load(false); } });
 
 /* controls */
