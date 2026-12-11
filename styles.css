@@ -287,7 +287,7 @@ footer p{margin:0 0 6px}
 .tabs-bottom svg{width:22px;height:22px;transition:transform .2s var(--ease)}
 .tabs-bottom a[aria-current="page"]{color:var(--gold)}
 .tabs-bottom a[aria-current="page"] svg{transform:translateY(-2px)}
-@media (min-width:860px){.tabs-bottom{display:none} :root{--dock-h:84px}}
+@media (min-width:860px){.tabs-bottom{display:none} :root{--dock-h:126px}}
 
 /* sheet */
 .scrim{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);opacity:0;transition:opacity .3s}
