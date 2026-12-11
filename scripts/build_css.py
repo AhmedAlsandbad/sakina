@@ -21,9 +21,15 @@ player-ui.css, ui-refresh.css or seo.css: run `python3 scripts/build_css.py --cr
 How the critical CSS is chosen: index.html is loaded in Chrome at several phone/desktop sizes,
 with and without the light theme, reduced motion and the idle player. A rule is kept when its
 selector (ignoring :hover/:focus/::before-style parts) matches an element that is on the first
-screen, or a hidden element inside a container that is on the first screen. @media/@supports
-wrappers, @font-face and @keyframes are kept around the kept rules. The full bundle is applied as
-one stylesheet, so there is never a half-loaded cascade.
+screen, or a hidden element inside a container that is on the first screen. The fold is capped
+at 932px (the largest phone viewport): on taller viewports (tablets) the
+sadaqa section starts below that line and is styled when the bundle lands right after first paint instead of being inlined. Within a kept rule, only
+selector-list parts that matched (plus state/pseudo parts that could match before the bundle
+arrives) are inlined. Finally, declarations that a later rule with the identical selector and
+media context overrides are dropped (the five source sheets layer redesigns over each other, so
+much of the old critical CSS never won the cascade). @media/@supports wrappers, @font-face and
+@keyframes are kept around the kept rules. The full bundle is applied as one stylesheet, so
+there is never a half-loaded cascade. --check also enforces CRITICAL_BUDGET_BYTES.
 """
 from __future__ import annotations
 
@@ -45,6 +51,10 @@ SEO_SOURCES = ["styles.css", "seo.css", "app-feel.css", "ui-refresh.css"]
 SEO_RUNTIME_JS = ["seo.js", "seo-core.js", "prayer-page.js", "pwa.js", "reminders.js",
                   "app-loader.js", "analytics.js", "push-config.js", "media-session.js",
                   "smart-audio-cache.js", "reciters/directory.js"]
+# Inline critical CSS budget (bytes inside the <style> block). Wave-3 trim landed
+# 46.2KB (from 69.1KB); headroom is small on purpose so regrowth is a
+# deliberate decision.
+CRITICAL_BUDGET_BYTES = 47500
 CRIT_RE = re.compile(r'<style id="sakina-critical">/\* critical css for (?P<name>[\w.-]+)@(?P<h>[0-9a-f]{8}) \*/.*?</style>', re.S)
 
 
@@ -52,7 +62,7 @@ def sha8(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()[:8]
 
 
-def minify_css(css: str) -> str:
+def minify_css(css: str, aggressive: bool = False) -> str:
     """Conservative CSS minifier: strips comments and collapsible whitespace
     outside strings/url(). Keeps spaces calc() and media queries need."""
     out, i, n = [], 0, len(css)
@@ -83,6 +93,18 @@ def minify_css(css: str) -> str:
         parts[k] = re.sub(r":\s+", ":", parts[k])
         parts[k] = re.sub(r"\(\s+", "(", parts[k]); parts[k] = re.sub(r"\s+\)", ")", parts[k])
         parts[k] = parts[k].replace(";}", "}")
+        if aggressive:
+            # CSSOM-serialized critical CSS expands values (0px, rgb(), 0.5);
+            # shrink the safe ones. Length units only: 0% / 0s / 0deg can be
+            # load-bearing (color-mix, transitions, gradients), so they stay.
+            # Only for the inline critical block: the bundles are author-
+            # compact already and churning their hashes site-wide for a few
+            # bytes is not worth it.
+            parts[k] = re.sub(r"(?<![\w.])0(?:px|em|rem|vh|vw|dvh|svh|lvh|vmin|vmax|cm|mm|in|pt|pc|ch|ex)\b", "0", parts[k])
+            parts[k] = re.sub(r"(?<![\w.])0\.(\d)", r".\1", parts[k])
+            parts[k] = re.sub(r"rgb\((\d+),\s*(\d+),\s*(\d+)\)",
+                              lambda m: "#%02x%02x%02x" % tuple(int(v) for v in m.groups()), parts[k])
+            parts[k] = re.sub(r",\s+", ",", parts[k])
     return "".join(parts).strip() + "\n"
 
 
@@ -371,7 +393,11 @@ def seo_bundle_text() -> str:
 EXTRACT_JS = r"""
 (() => {
   const FOLD_PAD = 120;
-  const fold = innerHeight + FOLD_PAD;
+  // Cap the fold: without it, tall viewports (820x1180 tablet) pull the whole
+  // sadaqa/friday sections (~10KB) into the inline CSS even though they sit
+  // below the first screen on every phone and on desktop. On a tablet that
+  // section is styled when the bundle applies right after first paint.
+  const fold = Math.min(innerHeight + FOLD_PAD, 932);
   const relevant = new Set([document.documentElement, document.body]);
   const visibleBox = el => { const r = el.getBoundingClientRect(); return r.width > 0 || r.height > 0 ? r : null; };
   for (const el of document.body.querySelectorAll("*")) {
@@ -396,16 +422,49 @@ EXTRACT_JS = r"""
   });
   const STRIP = /::?(?:before|after|placeholder|selection|marker|backdrop|-webkit-[\w-]+|-moz-[\w-]+|hover|focus-visible|focus-within|focus|active|visited|focus-ring|target|checked|disabled|enabled|invalid|valid|placeholder-shown|autofill)(?:\([^)]*\))?/g;
   const splitSel = s => { const out = []; let depth = 0, cur = ""; for (const ch of s) { if (ch === "(" ) depth++; if (ch === ")") depth--; if (ch === "," && !depth) { out.push(cur); cur = ""; } else cur += ch; } out.push(cur); return out.map(x => x.trim()).filter(Boolean); };
-  const matchAny = sel => {
-    for (const part of splitSel(sel)) {
+  // Selector-list parts that describe a state an element could enter before
+  // the bundle lands (focus, playing, aria toggles, [hidden]) are
+  // kept even when nothing matches them during extraction.
+  const STATE_PART = /:(?:focus|focus-visible|focus-within|checked|disabled|target|placeholder-shown)|\.(?:playing|on|show|open|active|live|ready|visible|expanded|selected|current|paused|loading|error|warn|fav|favorite|player-idle|theme-anim|views-ready)\b|\[(?:aria-|hidden)/;
+  // Hover/active styles are not first-paint critical: the bundle lands right
+  // after FCP, before any realistic hover/press. Dropping them saves ~2KB.
+  const HOVER_PART = /:(?:hover|active)\b/;
+  const matchParts = sel => {
+    const out = [];
+    splitSel(sel).forEach((part, idx) => {
       let base = part.replace(STRIP, "").replace(/:is\(\s*\)|:where\(\s*\)/g, "").trim();
       base = base.replace(/([>+~])\s*$/, "").trim();
       if (!base || /^[>+~]/.test(base)) base = "*";
       const pool = /hidden/.test(base) ? rel.concat(hiddenRel) : rel;
-      try { if (pool.some(el => el.matches(base))) return true; }
-      catch (e) { return true; } // unknown syntax: keep the rule
-    }
-    return false;
+      if (HOVER_PART.test(part) && !/:focus/.test(part)) return;
+      let hit = false;
+      try { hit = pool.some(el => el.matches(base)); }
+      catch (e) { hit = true; } // unknown syntax: keep the part
+      if (!hit && !STATE_PART.test(part)) return;
+      // Prune inside :is()/:where(): keep only inner selectors that match a
+      // relevant element (with the part's prefix) or describe a state.
+      const isMatch = part.match(/^(.*?):(is|where)\((.*)\)(.*)$/s);
+      if (isMatch && !isMatch[4].trim()) {
+        const inner = splitSel(isMatch[3]);
+        if (inner.length > 1) {
+          const keptInner = [];
+          inner.forEach((sel, j) => {
+            if (HOVER_PART.test(sel)) return;
+            let b = (isMatch[1] + " " + sel).replace(STRIP, "").trim();
+            let ok = STATE_PART.test(sel);
+            if (!ok) { try { ok = pool.some(el => el.matches(b)); } catch (e) { ok = true; } }
+            if (ok) keptInner.push(j);
+          });
+          if (keptInner.length && keptInner.length < inner.length) {
+            out.push(idx + ":" + keptInner.join("."));
+            return;
+          }
+          if (!keptInner.length) return;
+        }
+      }
+      out.push(idx);
+    });
+    return out;
   };
   const sheet = [...document.styleSheets].find(s => s.href && s.href.includes("/app.bundle.css"));
   if (!sheet) return { error: "bundle stylesheet not loaded" };
@@ -413,7 +472,7 @@ EXTRACT_JS = r"""
   const walk = (rules, path) => {
     [...rules].forEach((r, i) => {
       const p = path.concat(i);
-      if (r.type === CSSRule.STYLE_RULE) { if (matchAny(r.selectorText)) keep.push(p.join(".")); }
+      if (r.type === CSSRule.STYLE_RULE) { const mp = matchParts(r.selectorText); if (mp.length) keep.push(p.join(".") + "|" + mp.join(",")); }
       else if (r.cssRules) walk(r.cssRules, p);
     });
   };
@@ -424,7 +483,23 @@ EXTRACT_JS = r"""
 
 SERIALIZE_JS = r"""
 (keepList) => {
-  const keep = new Set(keepList);
+  const keep = new Map();
+  for (const entry of keepList) {
+    const [path, idx] = entry.split("|");
+    const set = keep.get(path) || new Map();
+    (idx ? idx.split(",") : []).forEach(tok => {
+      const [i, inner] = tok.split(":");
+      const prev = set.get(Number(i));
+      if (inner === undefined) set.set(Number(i), null); // whole part
+      else if (prev !== null) {
+        const merged = prev || new Set();
+        inner.split(".").forEach(j => merged.add(Number(j)));
+        set.set(Number(i), merged);
+      }
+    });
+    keep.set(path, set);
+  }
+  const splitSel = s => { const out = []; let depth = 0, cur = ""; for (const ch of s) { if (ch === "(") depth++; if (ch === ")") depth--; if (ch === "," && !depth) { out.push(cur); cur = ""; } else cur += ch; } out.push(cur); return out.map(x => x.trim()).filter(Boolean); };
   const sheet = [...document.styleSheets].find(s => s.href && s.href.includes("/app.bundle.css"));
   const used = new Set();
   const out = [];
@@ -433,7 +508,19 @@ SERIALIZE_JS = r"""
     [...rules].forEach((r, i) => {
       const p = path.concat(i), key = p.join(".");
       if (r.type === CSSRule.STYLE_RULE) {
-        if (keep.has(key)) { parts.push(r.cssText); const m = r.style.animationName || r.style.animation; if (m) m.split(/[\s,]+/).forEach(n => used.add(n)); }
+        if (keep.has(key)) {
+          const idx = keep.get(key);
+          const sels = splitSel(r.selectorText);
+          const sel = sels.map((part, j) => [part, idx.get(j)]).filter((_, j) => idx.has(j)).map(([part, inner]) => {
+            if (!inner) return part;
+            const m = part.match(/^(.*?):(is|where)\((.*)\)(.*)$/s);
+            if (!m) return part;
+            const kept = splitSel(m[3]).filter((_, k) => inner.has(k));
+            return kept.length ? m[1] + ":" + m[2] + "(" + kept.join(",") + ")" + m[4] : part;
+          }).join(",");
+          parts.push(sel + "{" + r.style.cssText + "}");
+          const m = r.style.animationName || r.style.animation; if (m) m.split(/[\s,]+/).forEach(n => used.add(n));
+        }
       } else if (r.type === CSSRule.FONT_FACE_RULE) parts.push(r.cssText);
       else if (r.type === CSSRule.KEYFRAMES_RULE) parts.push({ kf: r.name, css: r.cssText });
       else if (r.cssRules) {
@@ -451,6 +538,117 @@ SERIALIZE_JS = r"""
   return top.map(x => typeof x === "string" ? x : (used.has(x.kf) ? x.css : "")).filter(Boolean).join("\n");
 }
 """
+
+# ---------------------------------------------------------------------------
+# Critical-CSS declaration dedupe.
+#
+# The five bundle sources layer redesigns over each other, so the extracted
+# critical CSS contains many declarations that never win: a later rule with
+# the identical selector in the identical media context redeclares the same
+# property. Dropping the earlier declaration cannot change rendering (same
+# specificity, later wins) — with two guards:
+#   * !important anywhere in the group: keep everything (order vs importance
+#     is not a plain last-wins).
+#   * the winning value uses a newer feature (color-mix, dvh, var(), env(),
+#     oklch...) that the earlier value does not: the earlier declaration is a
+#     fallback for browsers that drop the newer value, so keep it.
+# Shorthand/longhand interactions are untouched: only exact property names
+# are deduped, so e.g. an earlier `background` overridden by a later
+# `background-color` stays (and vice versa).
+# ---------------------------------------------------------------------------
+
+_MODERN_VALUE = re.compile(r"color-mix\(|oklch\(|oklab\(|\blab\(|\blch\(|dvh|svh|lvh|dvw|svw|lvw|var\(|env\(|:has\(")
+
+
+def _split_decls(body: str) -> list[str]:
+    out, depth, cur, i = [], 0, "", 0
+    while i < len(body):
+        c = body[i]
+        if c in "\"'":
+            j = i + 1
+            while j < len(body) and body[j] != c:
+                j += 2 if body[j] == "\\" else 1
+            cur += body[i:j + 1]; i = j + 1; continue
+        if c == "(":
+            depth += 1
+        elif c == ")":
+            depth -= 1
+        if c == ";" and depth == 0:
+            out.append(cur); cur = ""
+        else:
+            cur += c
+        i += 1
+    if cur.strip():
+        out.append(cur)
+    return [d.strip() for d in out if d.strip()]
+
+def dedupe_declarations(css: str) -> str:
+    items: list[list] = []  # [media_tuple, selector, [decl, ...]]
+
+    def walk(text: str, media: tuple) -> list:
+        out = []
+        for prelude, body in _parse_rules(_strip_comments(text)):
+            if body is None:
+                out.append(("raw", prelude))
+                continue
+            low = prelude.lower()
+            if low.startswith(("@media", "@supports", "@layer", "@container", "@scope")):
+                out.append(("group", prelude, walk(body, media + (prelude,))))
+            elif low.startswith("@"):
+                out.append(("raw", prelude + "{" + body + "}"))
+            else:
+                decls = _split_decls(body)
+                items.append([media, prelude, decls])
+                out.append(("rule", len(items) - 1))
+        return out
+
+    tree = walk(css, ())
+    # Transitions are not first-paint critical (the bundle lands right after
+    # FCP); dropping them saves ~1.7KB. Animations stay: entrance/reveal
+    # animations must not restart when the bundle applies.
+    for _media, _sel, decls in items:
+        decls[:] = [d for d in decls if not d.startswith(("transition:", "transition-property:",
+                    "transition-duration:", "transition-timing-function:", "transition-delay:"))]
+    from collections import defaultdict
+    groups: dict = defaultdict(list)
+    for i, (media, sel, _decls) in enumerate(items):
+        groups[(media, sel)].append(i)
+    for idxs in groups.values():
+        if len(idxs) < 2:
+            continue
+        by_prop: dict = defaultdict(list)
+        for i in idxs:
+            for decl in items[i][2]:
+                if ":" in decl:
+                    by_prop[decl.split(":", 1)[0].strip()].append((i, decl))
+        for occ in by_prop.values():
+            if len(occ) < 2:
+                continue
+            if any("!important" in decl for _i, decl in occ):
+                continue
+            winner = occ[-1][1]
+            for i, decl in occ[:-1]:
+                if _MODERN_VALUE.search(winner) and not _MODERN_VALUE.search(decl):
+                    continue  # earlier value is the fallback; keep it
+                items[i][2].remove(decl)
+
+    def render(nodes: list) -> str:
+        parts = []
+        for node in nodes:
+            if node[0] == "raw":
+                parts.append(node[1])
+            elif node[0] == "group":
+                inner = render(node[2])
+                if inner:
+                    parts.append(node[1] + "{" + inner + "}")
+            else:
+                _media, sel, decls = items[node[1]]
+                if decls:
+                    parts.append(sel + "{" + ";".join(decls) + "}")
+        return "".join(parts)
+
+    return render(tree)
+
 
 VARIANTS = [
     # (width, height, dpr, mobile)
@@ -525,7 +723,9 @@ def extract_critical() -> str:
 
 def critical_block(css: str) -> str:
     h = sha8((ROOT / BUNDLE).read_bytes())
-    return f'<style id="sakina-critical">/* critical css for {BUNDLE}@{h} */\n{minify_css(css)}</style>'
+    block_css = minify_css(dedupe_declarations(css), aggressive=True)
+    block_css = "\n".join(line.rstrip() for line in block_css.split("\n"))
+    return f'<style id="sakina-critical">/* critical css for {BUNDLE}@{h} */\n{block_css}</style>'
 
 
 def main() -> int:
@@ -546,6 +746,11 @@ def main() -> int:
             problems.append("index.html has no <style id=\"sakina-critical\"> block")
         elif m.group("h") != sha8(want.encode("utf-8")):
             problems.append("index.html critical CSS was extracted from an older bundle")
+        if m:
+            size = len(m.group(0).encode("utf-8"))
+            if size > CRITICAL_BUDGET_BYTES:
+                problems.append(f"index.html critical CSS is {size} bytes, over the "
+                                f"{CRITICAL_BUDGET_BYTES}-byte budget (CRITICAL_BUDGET_BYTES)")
         if problems:
             print("CSS build is stale. Run: python3 scripts/build_css.py --critical && python3 scripts/version_assets.py")
             for p in problems:
@@ -567,7 +772,7 @@ def main() -> int:
             print("index.html has no critical block to replace")
             return 1
         index.write_text(CRIT_RE.sub(lambda m: block, text, count=1), encoding="utf-8")
-        print(f"critical CSS: {len(css.encode('utf-8'))} bytes inlined into index.html")
+        print(f"critical CSS: {len(block.encode('utf-8'))} bytes inlined into index.html (budget {CRITICAL_BUDGET_BYTES})")
     return 0
 
 
