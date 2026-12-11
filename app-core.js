@@ -677,7 +677,7 @@ $("#radList").onclick = e => { const f = e.target.closest("[data-fav-kind]"); if
    ========================================================= */
 /* best-known reciters shown first, in this order (matched on name words) */
 const FAMOUS = [["عبدالباسط"], ["الحصري"], ["المنشاوي"], ["مصطفي", "اسماعيل"], ["محمد", "رفعت"], ["البنا"], ["الطبلاوي"], ["العفاسي"], ["المعيقلي"], ["السديس"], ["الشريم"],
-  ["سعد", "الغامدي"], ["ياسر", "الدوسري"], ["العجمي"], ["فارس", "عباد"], ["القطامي"], ["الشاطري"], ["علي", "الحذيفي"], ["محمد", "ايوب"], ["خالد", "الجليل"], ["محمد", "جبريل"], ["البلوشي"], ["ادريس", "ابكر"], ["اسلام", "صبحي"], ["علي", "جابر"], ["محمد", "اللحيدان"], ["بندر", "بليله"], ["عبدالله", "الجهني"], ["احمد", "نعينع"], ["صلاح", "البدير"], ["عمر", "القزابري"], ["ياسين", "الجزائري"]]
+  ["سعد", "الغامدي"], ["ياسر", "الدوسري"], ["العجمي"], ["فارس", "عباد"], ["القطامي"], ["الشاطري"], ["علي", "الحذيفي"], ["محمد", "ايوب"], ["خالد", "الجليل"], ["عمر", "ضياء"], ["عبدالرحمن", "مسعد"], ["محمد", "جبريل"], ["البلوشي"], ["ادريس", "ابكر"], ["اسلام", "صبحي"], ["علي", "جابر"], ["محمد", "اللحيدان"], ["بندر", "بليله"], ["عبدالله", "الجهني"], ["احمد", "نعينع"], ["صلاح", "البدير"], ["عمر", "القزابري"], ["ياسين", "الجزائري"]]
   .map(a => a.map(w => w.replace(/[أإآ]/g, "ا").replace(/ى/g, "ي")));
 /* tidy a few source names (mp3quran) for display and search */
 const NAME_FIX = { "القارئ ياسين": "ياسين الجزائري", "شيخ أبو بكر الشاطري": "أبو بكر الشاطري", "بندر بليله": "بندر بليلة" };
@@ -688,7 +688,37 @@ const NAME_FIX = { "القارئ ياسين": "ياسين الجزائري", "ش
    Hafs moshaf disappears from the list entirely. */
 const isHafsMoshaf = name => name.includes("حفص");
 const rwGroup = rw => rw.includes("حفص") ? "حفص عن عاصم" : "";
-let RECITERS = [], SUWAR = {}, RW = [], rwSel = store.get("rw", "حفص عن عاصم"), recShown = 25, curRec = null, curMoshaf = null;
+/* Reciters Mo asked for who are not in the mp3quran catalogue. Audio is hosted
+   on archive.org (third-party uploads); only the surahs listed exist there, so
+   each moshaf lists exactly those. Negative ids cannot collide with mp3quran. */
+const CUSTOM_RECITERS = [
+  { id: -101, name: "عمر بن ضياء الدين", moshaf: [{ id: -1011, rw: "حفص عن عاصم", type: "مرتل",
+    server: "https://archive.org/download/omar-ben-diya-al-din/",
+    list: [2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 17, 18, 19, 20, 23, 24, 25, 29, 31, 32, 33, 34, 35, 40, 44, 47, 49, 50, 53, 55, 56, 57, 58, 59, 60, 62, 63, 64, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78] }] },
+  { id: -102, name: "عبد الرحمن مسعد", moshaf: [{ id: -1021, rw: "حفص عن عاصم", type: "تلاوات مختارة",
+    server: "https://archive.org/download/010_20221110/",
+    list: [10, 19, 23, 29, 32, 49, 73, 78, 87, 88, 100, 107] }] }
+];
+/* «أصوات هادية تستحق الاكتشاف» discovery shelf, in Mo's order. Members are
+   matched against the loaded catalogue (custom reciters included) by
+   normalized name; counts shown are the actual Hafs moshaf sizes. */
+const CALM = ["عمر بن ضياء الدين", "عبد الرحمن مسعد", "منصور السالمي", "أنس العمادي", "حسن صالح",
+  "عبدالله الخلف", "هيثم الجدعاني", "بدر التركي", "ماجد الزامل", "صالح الهبدان", "عمر الدريويز", "فهد الكندري",
+  "عبدالرحمن الماجد", "ناصر العصفور", "عبدالله الموسى", "أحمد ديبان", "رامي الدعيس", "عبدالرحمن العوسي"];
+let calmIds = new Set();let RECITERS = [], SUWAR = {}, RW = [], rwSel = store.get("rw", "حفص عن عاصم"), recShown = 25, curRec = null, curMoshaf = null;
+function renderShelf() {
+  calmIds = new Set();
+  const cards = CALM.map(name => {
+    const r = RECITERS.find(x => tight(x.name) === tight(name));
+    if (!r) { console.warn("calm shelf: reciter not in catalogue:", name); return ""; }
+    calmIds.add(r.id);
+    const surahs = Math.max(...r.moshaf.map(m => m.list.length));
+    const picked = r.moshaf.some(m => m.type === "تلاوات مختارة");
+    return `<button class="calm-card" role="listitem" data-rec="${r.id}" style="--h:${avatarHue(r.id)}" aria-label="فتح مصحف ${esc(r.name)}"><span class="av">${esc(monogram(r.name))}</span><b>${esc(r.name)}</b><small>${ard(surahs)} سورة${picked ? " · مختارة" : ""}</small></button>`;
+  }).join("");
+  $("#calmRail").innerHTML = cards;
+  $("#calmShelf").hidden = !cards || !!norm($("#recSearch").value) || recFavOnly;
+}
 const rwKey = name => name.split(" - ")[0].replace(/^برواية\s+/, "").replace(/\s+/g, " ").replace(/\s*-[^-]*-\s*$/, "").trim();
 const mType = name => (name.split(" - ")[1] || "").trim();
 INIT.quran = async () => {
@@ -704,14 +734,15 @@ INIT.quran = async () => {
     s.suwar.forEach(x => SUWAR[x.id] = x.name);
     RECITERS = r.reciters.map(x => ({ id: x.id, name: x.name.trim(), n: norm(x.name),
       moshaf: x.moshaf.filter(m => isHafsMoshaf(m.name)).map(m => ({ id: m.id, rw: rwKey(m.name), type: mType(m.name), server: m.server, list: m.surah_list.split(",").map(Number) })) }))
-      .filter(x => x.moshaf.length).sort((a, b) => sortKey(a.name).localeCompare(sortKey(b.name), "ar"));
+      .filter(x => x.moshaf.length).concat(CUSTOM_RECITERS.map(x => ({ ...x, n: norm(x.name) })))
+      .sort((a, b) => sortKey(a.name).localeCompare(sortKey(b.name), "ar"));
     RECITERS.forEach(r => { r.name = (NAME_FIX[r.name.replace(/\s+/g, " ").trim()] || r.name).replace(/\s+/g, " "); const t = tight(r.name); r.fam = FAMOUS.findIndex(f => f.every(w => norm(r.name).split(" ").includes(norm(w)))); r.letter = sortKey(r.name)[0] || ""; });
     const cnt = {}; RECITERS.forEach(x => new Set(x.moshaf.map(m => rwGroup(m.rw))).forEach(k => cnt[k] = (cnt[k] || 0) + 1));
     RW = Object.entries(cnt).sort((a, b) => b[1] - a[1]);
     if (rwSel !== "all" && !cnt[rwSel]) rwSel = "حفص عن عاصم";
     $("#recCount").textContent = ard(RECITERS.length) + " قارئ";
     $("#recSearch").placeholder = "ابحث عن قارئ (مثال: عبدالباسط، المنشاوي)";
-    renderRw(); renderRecs();
+    renderRw(); renderShelf(); renderRecs();
     const last = store.get("lastRec", null);
     if (location.hash === "#quran" && last && store.get("quranOpen", false)) openReciter(last.rec, last.moshaf);
   } catch (e) { $("#recList").innerHTML = `<div class="empty">تعذّر تحميل القرّاء. <button class="link-btn" id="recRetry">إعادة المحاولة</button></div>`; $("#recRetry").onclick = () => { inited.quran = false; INIT.quran(); }; }
@@ -725,8 +756,12 @@ function renderRw() {
 $("#rwChips").onclick = e => { const b = e.target.closest("[data-rw]"); if (!b) return; rwSel = b.dataset.rw; track("riwaya_select", { riwaya: rwSel }); store.set("rw", rwSel); recShown = 25; renderRw(); renderRecs(); };
 function renderRecs() {
   const q = norm($("#recSearch").value);
+  $("#calmShelf").hidden = !!q || recFavOnly || !$("#calmRail").children.length;
   let list = RECITERS.filter(r => (!recFavOnly || isFavorite("reciter", r.id)) && (rwSel === "all" || r.moshaf.some(m => rwGroup(m.rw) === rwSel)) && matches(q, r.name));
   $("#recCount").textContent = ard(list.length) + " قارئ";
+  /* shelf members live on the shelf in the default view (no visible
+     duplication); search and favorites still find them in the list */
+  if (!q && !recFavOnly) list = list.filter(r => !calmIds.has(r.id));
   let fam = [];
   if (q) list.sort((a, b) => (tight(b.name).startsWith(q.replace(/\s+/g, "")) - tight(a.name).startsWith(q.replace(/\s+/g, ""))) || ((a.fam < 0 ? 99 : a.fam) - (b.fam < 0 ? 99 : b.fam)));
   else { fam = list.filter(r => r.fam >= 0).sort((a, b) => a.fam - b.fam).slice(0, 12); const featured = new Set(fam.map(r => r.id)); list = list.filter(r => !featured.has(r.id)); }
@@ -754,6 +789,8 @@ $("#recList").onclick = e => {
   const f = e.target.closest("[data-fav-kind]"); if (f) { toggleFavorite(f.dataset.favKind, f.dataset.favId); renderRecs(); return; }
   const a = e.target.closest("[data-rw]"); if (a) { rwSel = "all"; store.set("rw", rwSel); renderRw(); renderRecs(); return; }
   const b = e.target.closest("[data-rec]"); if (b) { const r = RECITERS.find(x => x.id === +b.dataset.rec); if (r) track("reciter_select", { reciter: r.name, riwaya: rwSel }); openReciter(+b.dataset.rec); } };
+$("#calmRail").onclick = e => { const b = e.target.closest("[data-rec]"); if (!b) return;
+  const r = RECITERS.find(x => x.id === +b.dataset.rec); if (r) track("reciter_select", { reciter: r.name, riwaya: rwSel, source: "calm_shelf" }); openReciter(+b.dataset.rec); };
 function openReciter(id, moshafId) {
   const r = RECITERS.find(x => x.id === id); if (!r) return;
   curRec = r;
@@ -772,6 +809,7 @@ function openReciter(id, moshafId) {
 function renderSuras() {
   const m = curMoshaf, q = norm($("#suraSearch").value);
   $("#recMeta").textContent = `${m.rw}${m.type ? " · " + m.type : ""} · ${ard(m.list.length)} سورة`;
+  $("#playFrom1").textContent = m.list[0] === 1 ? "تشغيل من الفاتحة" : "تشغيل من سورة " + (SUWAR[m.list[0]] || ard(m.list[0]));
   const list = m.list.filter(n => !q || norm(SUWAR[n]).includes(q) || String(n) === q.replace(/[٠-٩]/g, d => AR.indexOf(d)));
   $("#suraList").innerHTML = list.map(n => `<button class="sura" data-key="q:${m.id}:${n}" data-sura="${n}"><span class="medal">${ard(n)}</span><b>${esc(SUWAR[n] || "سورة " + n)}</b><span class="ic pi" style="width:18px;height:18px">${IC.play}</span></button>`).join("") || `<div class="empty">لا توجد سورة بهذا الاسم</div>`;
   const last = store.get("lastQ:" + m.id, null);
