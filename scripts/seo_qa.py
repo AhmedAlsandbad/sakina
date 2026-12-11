@@ -27,11 +27,14 @@ CANON_RE = re.compile(r'<link\s+[^>]*rel=["\']canonical["\'][^>]*href=["\']([^"\
 ROBOTS_RE = re.compile(r'<meta\s+[^>]*name=["\']robots["\'][^>]*content=["\']([^"\']*)["\']|<meta\s+[^>]*content=["\']([^"\']*)["\'][^>]*name=["\']robots["\']', re.I | re.S)
 OG_URL_RE = re.compile(r'<meta\s+[^>]*property=["\']og:url["\'][^>]*content=["\']([^"\']+)["\']|<meta\s+[^>]*content=["\']([^"\']+)["\'][^>]*property=["\']og:url["\']', re.I | re.S)
 H1_RE = re.compile(r"<h1\b", re.I)
+OG_IMAGE_RE = re.compile(r'<meta\s+[^>]*property=["\']og:image["\'][^>]*content=["\']([^"\']+)["\']|<meta\s+[^>]*content=["\']([^"\']+)["\'][^>]*property=["\']og:image["\']', re.I | re.S)
+TWITTER_CARD_RE = re.compile(r'<meta\s+[^>]*name=["\']twitter:card["\']', re.I)
+FOREIGN_HOST_RE = re.compile(r'ahmedalsandbad\.github\.io|http://sakinaquran\.net', re.I)
 HREF_RE = re.compile(r'<a\s+[^>]*href=["\']([^"\']+)["\']', re.I)
 HTML_TAG_RE = re.compile(r"<html\b([^>]*)>", re.I | re.S)
 LD_JSON_RE = re.compile(r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', re.I | re.S)
 AUDIO_TAG_RE = re.compile(r"<audio\b[^>]*>", re.I | re.S)
-ANALYTICS_RE = re.compile(r'<script\b[^>]*src=["\']/analytics\.js\?v=2["\'][^>]*>', re.I | re.S)
+ANALYTICS_RE = re.compile(r'<script\b[^>]*src=["\']/analytics\.js\?v=[0-9A-Za-z]+["\'][^>]*>', re.I | re.S)
 
 
 def first_group(match):
@@ -153,10 +156,12 @@ def main() -> int:
             if direction != "rtl":
                 errors.append(f"{rel}: expected html dir=\"rtl\", found {direction!r}")
 
+        if FOREIGN_HOST_RE.search(html):
+            errors.append(f"{rel}: references github.io or plain-http sakinaquran.net (splits indexing signals)")
         if not title:
             errors.append(f"{rel}: missing <title>")
-        elif len(title) > 70:
-            warnings.append(f"{rel}: title is long ({len(title)} chars)")
+        elif len(title) > 60:
+            warnings.append(f"{rel}: title is long ({len(title)} chars; Google shows about 60)")
         elif title in titles:
             errors.append(f"{rel}: duplicate title with {titles[title]}: {title}")
         else:
@@ -165,8 +170,13 @@ def main() -> int:
         if rel not in NOINDEX_OK:
             if not desc:
                 errors.append(f"{rel}: missing meta description")
-            elif len(desc) > 170:
+            elif len(desc) > 160:
                 warnings.append(f"{rel}: description is long ({len(desc)} chars)")
+            og_image = first_group(OG_IMAGE_RE.search(html))
+            if not og_image or not og_image.startswith(DOMAIN + "/"):
+                errors.append(f"{rel}: missing absolute og:image on {DOMAIN}")
+            if not TWITTER_CARD_RE.search(html):
+                errors.append(f"{rel}: missing twitter:card")
 
             if not canonical:
                 errors.append(f"{rel}: missing canonical")
@@ -193,7 +203,7 @@ def main() -> int:
                 errors.append(f"{rel}: expected exactly 1 H1, found {h1_count}")
 
             if not ANALYTICS_RE.search(html):
-                errors.append(f"{rel}: missing /analytics.js?v=2 GA4 loader")
+                errors.append(f"{rel}: missing versioned /analytics.js GA4 loader")
             else:
                 analytics_pages += 1
 

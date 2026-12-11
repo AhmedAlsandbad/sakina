@@ -9,6 +9,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 errors: list[str] = []
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from version_assets import check as version_check  # noqa: E402
+errors.extend(f"asset versions: {p}" for p in version_check())
+
 def text(path: str) -> str:
     p = ROOT / path
     if not p.exists():
@@ -54,9 +58,9 @@ require(index, "apple-touch-icon", "index.html")
 
 loader = text("app-loader.js")
 for needle in (
-    "/push-config.js?v=2", "/pwa.js?v=5", "/reminders.js?v=2",
-    "/smart-audio-cache.js?v=1", "/player-ui.css?v=1", "/ui-refresh.js?v=4",
-    "/media-session.js?v=3", "loadMediaSession", "ensureInstallShortcut", "ثبّت سكينة"
+    "/push-config.js?v=", "/pwa.js?v=", "/reminders.js?v=",
+    "/smart-audio-cache.js?v=", "/player-ui.css?v=", "/ui-refresh.js?v=",
+    "/media-session.js?v=", "loadMediaSession", "ensureInstallShortcut", "ثبّت سكينة"
 ):
     require(loader, needle, "app-loader.js")
 
@@ -84,15 +88,15 @@ for forbidden in ('action("play"', 'action("pause"', 'action("nexttrack"', 'acti
         errors.append(f"media-session.js must not override player-owned transport action: {forbidden}")
 
 sw_boot = text("sw.js")
-if not re.search(r'importScripts\("/sw-core\.js\?v=\d+"\)', sw_boot):
-    errors.append('sw.js: missing versioned importScripts("/sw-core.js?v=<number>")')
+if not re.search(r'importScripts\("/sw-core\.js\?v=[0-9a-f]+"\)', sw_boot):
+    errors.append('sw.js: missing versioned importScripts("/sw-core.js?v=<hash>")')
 
 sw = text("sw-core.js")
 for needle in (
-    'const V = "sakina-v115"', 'addEventListener("push"', 'addEventListener("notificationclick"',
-    'addEventListener("periodicsync"', "REMINDER_PREFS", "/pwa.js?v=5", "/reminders.js?v=2",
-    '"/app.js?v=79"', '"/app-core.js?v=76"', '"/app-loader.js?v=7"',
-    '"/seo.js?v=8"', '"/seo-core.js?v=5"', "/offline.html"
+    'const V = "sakina-', 'addEventListener("push"', 'addEventListener("notificationclick"',
+    'addEventListener("periodicsync"', "REMINDER_PREFS", "/pwa.js?v=", "/reminders.js?v=",
+    '"/app.js?v=', '"/app-core.js?v=', '"/app-loader.js?v=',
+    '"/seo.js?v=', '"/seo-core.js?v=', "/offline.html"
 ):
     require(sw, needle, "sw-core.js")
 
@@ -100,7 +104,7 @@ push_config = text("push-config.js")
 require(push_config, "vapidPublicKey", "push-config.js")
 require(push_config, "subscribeEndpoint", "push-config.js")
 
-print("PWA QA checked manifest, screenshots, safe loader bootstrap, cache v115, service worker, Media Session, Web Push, reminders and smart audio replay")
+print("PWA QA checked manifest, screenshots, safe loader bootstrap, content-hashed cache, service worker, Media Session, Web Push, reminders and smart audio replay")
 if errors:
     for error in errors: print(f"ERROR: {error}")
     print(f"PWA QA failed: {len(errors)} error(s)")

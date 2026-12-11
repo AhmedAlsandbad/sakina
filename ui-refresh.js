@@ -29,20 +29,24 @@
     if (!card || !friday) return;
     const label = $("#fridayLabel"), title = $("#fridayTitle"), hint = $("#fridayHint");
     if (label) label.textContent = "رسالة الجمعة";
-    if (title) title.textContent = "جمعة مباركة 🤍";
+    if (title) title.textContent = "جمعة مباركة";
     if (hint) hint.textContent = "لا تنسَ قراءة سورة الكهف والصلاة على النبي ﷺ";
   }
 
   function installCard() {
-    if (!isMobile || isStandalone() || $("#sakinaHomeInstall")) return;
+    if (!isMobile || isStandalone()) return;
     const home = $("#v-radio");
     const hero = $("#hero");
     if (!home || !hero) return;
-    const card = document.createElement("section");
+    // index.html ships the card (shown pre-paint by an inline script); only create it if missing.
+    let card = $("#sakinaHomeInstall");
+    if (card && card.dataset.wired) return;
+    const created = !card;
+    if (created) card = document.createElement("section");
     card.id = "sakinaHomeInstall";
     card.className = "sakina-home-install";
     card.setAttribute("aria-label", "إضافة سكينة إلى الشاشة الرئيسية");
-    card.innerHTML = '<span class="sakina-home-install-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 4v10"/><path d="m8 10 4 4 4-4"/><rect x="4" y="17" width="16" height="3" rx="1.5"/></svg></span><span class="sakina-home-install-copy"><b>خلّي سكينة على شاشتك الرئيسية</b><small>افتح القرآن والإذاعات والأذكار بسرعة كأنه تطبيق على الموبايل.</small></span><button type="button">إضافة الآن</button>';
+    if (created) card.innerHTML = '<span class="sakina-home-install-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v10"/><path d="m8 10 4 4 4-4"/><rect x="4" y="17" width="16" height="3" rx="1.5"/></svg></span><span class="sakina-home-install-copy"><b>خلّي سكينة على شاشتك الرئيسية</b><small>افتح القرآن والإذاعات والأذكار بسرعة كأنه تطبيق على الموبايل.</small></span><button type="button">إضافة الآن</button>';
     card.querySelector("button").addEventListener("click", () => {
       if (window.sakinaTrack) window.sakinaTrack("home_install_cta", { page_path: location.pathname });
       if (window.SakinaPWA && window.SakinaPWA.showInstallPrompt) window.SakinaPWA.showInstallPrompt();
@@ -52,7 +56,9 @@
         else setTimeout(() => window.SakinaPWA && window.SakinaPWA.showInstallPrompt && window.SakinaPWA.showInstallPrompt(), 500);
       }
     });
-    hero.insertAdjacentElement("afterend", card);
+    if (created) hero.insertAdjacentElement("afterend", card);
+    card.hidden = false;
+    card.dataset.wired = "1";
     addEventListener("appinstalled", () => card.remove(), { once:true });
   }
 
@@ -97,12 +103,14 @@
     if (!sleepDeadline) {
       box.hidden = true;
       if (mini && sleepMode === "off") mini.textContent = "";
+      stopSleepTicker();
       return;
     }
     const left = sleepDeadline - Date.now();
     if (left <= 0) {
       sleepDeadline = 0; sleepMode = "off"; box.hidden = true;
       if (mini) mini.textContent = "";
+      stopSleepTicker();
       return;
     }
     const txt = formatLeft(left);
@@ -111,22 +119,36 @@
     if (mini) mini.textContent = txt;
   }
 
-  function syncSleepFromSelect() {
-    const sel = $("#sleepSel");
-    if (!sel) return;
-    const value = Number(sel.value || 0);
-    if (value === -1) { sleepMode = "end"; sleepDeadline = 0; }
-    else if (value > 0) { sleepMode = "timer"; sleepDeadline = Date.now() + value * 60000; }
+  // app-core.js fires "sakina:sleepchange" from setSleep() (player sheet select, reader/ruqyah
+  // sleep option) and when the timer runs out, with the real deadline it enforces.
+  function onSleepChange(e) {
+    const d = (e && e.detail) || {};
+    if (d.atEnd) { sleepMode = "end"; sleepDeadline = 0; }
+    else if (d.until > Date.now()) { sleepMode = "timer"; sleepDeadline = d.until; }
     else { sleepMode = "off"; sleepDeadline = 0; }
     renderSleepCountdown();
+    startSleepTicker();
+  }
+
+  // The 1s countdown is display-only (app-core.js owns the actual sleep stop), so it
+  // only ticks while a timed sleep is active and the page is visible.
+  function stopSleepTicker() { if (ticker) { clearInterval(ticker); ticker = 0; } }
+  function startSleepTicker() {
+    if (ticker || document.hidden || sleepMode !== "timer" || !sleepDeadline) return;
+    ticker = setInterval(renderSleepCountdown, 1000);
   }
 
   function setupSleepCountdown() {
     const sel = $("#sleepSel"), btn = $("#sleepBtn");
     if (!sel || !btn) return;
     ensureSleepCountdown();
-    sel.addEventListener("change", () => setTimeout(syncSleepFromSelect, 0));
-    clearInterval(ticker); ticker = setInterval(renderSleepCountdown, 1000);
+    document.addEventListener("sakina:sleepchange", onSleepChange);
+    stopSleepTicker();
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) { stopSleepTicker(); return; }
+      renderSleepCountdown();
+      startSleepTicker();
+    });
   }
 
   function makePlayerFriendlier() {
@@ -326,7 +348,8 @@
     setupSleepCountdown();
     makePlayerFriendlier();
     setupLockscreenArtwork();
-    setInterval(syncFriday, 30000);
+    setInterval(() => { if (!document.hidden) syncFriday(); }, 30000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) syncFriday(); });
     setTimeout(installCard, 900);
   }
 

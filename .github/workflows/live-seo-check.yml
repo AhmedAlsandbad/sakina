@@ -1,0 +1,56 @@
+name: Live SEO check
+
+# Fetches the deployed site the way a crawler would and fails on problems that
+# block indexing. Runs on demand, weekly, and when this file changes.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * 1"
+  pull_request:
+    paths:
+      - '.github/workflows/live-seo-check.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch key URLs
+        shell: bash
+        run: |
+          set -uo pipefail
+          fail=0
+          UA="Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
+          check() { # url expected_final_status
+            local out code final
+            out=$(curl -sS -A "$UA" -o /tmp/body -D /tmp/headers -L --max-redirs 5 -w '%{http_code} %{url_effective} %{num_redirects}' "$1") || { echo "FAIL $1 (no response)"; fail=1; return; }
+            read -r code final redirects <<<"$out"
+            echo "$1 -> $code $final (redirects: $redirects)"
+            if [ "$code" != "$2" ]; then echo "  FAIL expected $2"; fail=1; fi
+            if grep -qi '^x-robots-tag:.*noindex' /tmp/headers; then echo "  FAIL X-Robots-Tag noindex"; fail=1; fi
+          }
+          check https://sakinaquran.net/ 200
+          check https://sakinaquran.net/radio/ 200
+          check https://sakinaquran.net/ruqyah/ 200
+          check https://sakinaquran.net/robots.txt 200
+          check https://sakinaquran.net/sitemap.xml 200
+          check https://sakinaquran.net/google7b5b4fd30874b7a4.html 200
+          check https://sakinaquran.net/this-page-does-not-exist/ 404
+          echo "--- http and www must end on https://sakinaquran.net/"
+          for u in http://sakinaquran.net/ https://www.sakinaquran.net/ http://www.sakinaquran.net/; do
+            final=$(curl -sS -A "$UA" -o /dev/null -L --max-redirs 5 -w '%{url_effective} %{http_code}' "$u" || echo "error")
+            echo "$u -> $final"
+            case "$final" in "https://sakinaquran.net/ 200") ;; *) echo "  WARN not redirected to https://sakinaquran.net/";; esac
+          done
+          echo "--- old GitHub Pages URL"
+          curl -sS -o /dev/null -L --max-redirs 5 -w 'https://ahmedalsandbad.github.io/sakina/ -> %{url_effective} %{http_code}\n' https://ahmedalsandbad.github.io/sakina/ || true
+          echo "--- home page head as served"
+          curl -sS -A "$UA" https://sakinaquran.net/ -o /tmp/home.html
+          grep -o '<title>[^<]*</title>' /tmp/home.html || { echo "FAIL no <title>"; fail=1; }
+          grep -o '<link rel="canonical"[^>]*>' /tmp/home.html || { echo "FAIL no canonical"; fail=1; }
+          if grep -qi '<meta name="robots"[^>]*noindex' /tmp/home.html; then echo "FAIL home is noindex"; fail=1; fi
+          grep -q 'Sitemap: https://sakinaquran.net/sitemap.xml' <(curl -sS https://sakinaquran.net/robots.txt) || { echo "FAIL robots.txt has no Sitemap line"; fail=1; }
+          echo "sitemap URLs: $(curl -sS https://sakinaquran.net/sitemap.xml | grep -c '<loc>')"
+          exit $fail

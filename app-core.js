@@ -6,9 +6,52 @@ const API = "https://mp3quran.net/api/v3/";
 const track = (n, p) => { if (window.sakinaTrack) window.sakinaTrack(n, p); };
 /* ---------- utils ---------- */
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+/* Per-surah API caches (Quran text, tafsir) are kept as a small LRU so localStorage does not grow
+   without bound; if the quota is still hit, refetchable caches are dropped and the write retried so
+   preferences always save. */
+const LRU_PREFIXES = ["c:qread:", "c:tafsir:"], LRU_MAX = 20;
+const isQuotaError = e => !!e && (e.name === "QuotaExceededError" || e.name === "NS_ERROR_DOM_QUOTA_REACHED" || e.code === 22 || e.code === 1014);
+function lsKeys(prefix) {
+  const out = [];
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith("sakina:" + prefix)) out.push(k.slice(7)); } } catch (e) {}
+  return out;
+}
+function lruIndex(prefix) {
+  const idxKey = "sakina:lru:" + prefix;
+  try { const v = JSON.parse(localStorage.getItem(idxKey)); if (Array.isArray(v)) return v; } catch (e) {}
+  // First run: seed the index from entries already stored, oldest first.
+  return lsKeys(prefix).map(k => { let ts = 0; try { ts = JSON.parse(localStorage.getItem("sakina:" + k)).t || 0; } catch (e) {} return [k, ts]; })
+    .sort((a, b) => a[1] - b[1]).map(x => x[0]);
+}
+function lruTouch(k) {
+  const prefix = LRU_PREFIXES.find(p => k.startsWith(p)); if (!prefix) return;
+  const idx = lruIndex(prefix).filter(x => x !== k); idx.push(k);
+  while (idx.length > LRU_MAX) { const old = idx.shift(); try { localStorage.removeItem("sakina:" + old); } catch (e) {} }
+  try { localStorage.setItem("sakina:lru:" + prefix, JSON.stringify(idx)); } catch (e) {}
+}
+function evictCaches(prefixes) {
+  prefixes.forEach(prefix => { lsKeys(prefix).forEach(k => { try { localStorage.removeItem("sakina:" + k); } catch (e) {} });
+    try { localStorage.removeItem("sakina:lru:" + prefix); } catch (e) {} });
+}
 const store = {
   get(k, d) { try { const v = localStorage.getItem("sakina:" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem("sakina:" + k, JSON.stringify(v)); } catch (e) {} },
+  set(k, v) {
+    let raw; try { raw = JSON.stringify(v); } catch (e) { return; }
+    const put = () => { localStorage.setItem("sakina:" + k, raw); return true; };
+    let ok = false;
+    try { ok = put(); }
+    catch (e) {
+      if (!isQuotaError(e)) return;
+      evictCaches(LRU_PREFIXES);
+      try { ok = put(); }
+      catch (e2) {
+        if (!isQuotaError(e2)) return;
+        evictCaches(["c:", "pt:"]); // everything else that is refetchable from the network
+        try { ok = put(); } catch (e3) { return; }
+      }
+    }
+    if (ok) lruTouch(k);
+  },
   del(k) { try { localStorage.removeItem("sakina:" + k); } catch (e) {} }
 };
 const AR = "٠١٢٣٤٥٦٧٨٩";
@@ -46,13 +89,14 @@ function toggleFavorite(kind, id) {
   store.set("favorites", favs);
 }
 async function getJSON(url, cacheKey, maxAgeH) {
-  if (cacheKey) { const c = store.get(cacheKey, null); if (c && Date.now() - c.t < maxAgeH * 3600e3) return c.d; }
+  if (cacheKey) { const c = store.get(cacheKey, null); if (c && Date.now() - c.t < maxAgeH * 3600e3) { lruTouch(cacheKey); return c.d; } }
   const r = await fetch(url); if (!r.ok) throw new Error(r.status);
   const d = await r.json(); if (cacheKey) store.set(cacheKey, { t: Date.now(), d }); return d;
 }
 
 const monogram = name => (name.replace(/^(ال)/, "").trim()[0] || "");
 const avatarHue = id => [152, 168, 38, 196, 130, 24, 180, 46][Math.abs(+id || 0) % 8];
+const CHECK_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="اكتمل"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 const IC = {
   play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l11.5-7z"/></svg>',
   pause: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',
@@ -108,7 +152,7 @@ function paint(st) {
   $("#heroBtn").innerHTML = heroOn ? icon : IC.play;
   $("#heroBtn").setAttribute("aria-label", heroOn && st === "playing" ? "إيقاف الإذاعة" : "تشغيل الإذاعة");
   $("#heroAction").textContent = heroOn && st === "playing" ? "إيقاف الإذاعة" : heroOn && st === "loading" ? "جارٍ الاتصال…" : "تشغيل الإذاعة";
-  $("#heroBtn").setAttribute("aria-busy", String(heroOn && st === "loading"));
+  $("#heroBtn").setAttribute("aria-busy", heroOn && st === "loading" ? "true" : "false");
   $("#hero").classList.toggle("playing", heroOn && st === "playing");
   const hs = $("#heroStatus");
   if (heroOn) {
@@ -305,13 +349,18 @@ document.addEventListener("keydown", e => {
    and when the page becomes visible again. If the page is hidden it stops at once instead of fading. */
 const FADE_MS = 20000;
 let sleepTick = null, sleepV0 = null;
+/* Single source of truth for other scripts (ui-refresh.js countdown): fired whenever the sleep
+   timer is set, cleared or runs out, whichever UI set it. until = epoch ms (0 = none). */
+function emitSleepChange() {
+  try { document.dispatchEvent(new CustomEvent("sakina:sleepchange", { detail: { until: P.sleepEnd || 0, atEnd: !!P.sleepAtEnd } })); } catch (e) {}
+}
 function sleepCheck() {
   if (!P.sleepEnd) return;
   const left = P.sleepEnd - Date.now();
   if (left <= 0) {
     const v0 = sleepV0; P.sleepEnd = 0; clearInterval(sleepTick); sleepTick = null; clearTimeout(P.sleepT);
     stop(); if (v0 !== null) audio.volume = v0; sleepV0 = null;
-    $("#sleepSel").value = "0"; sleepLabel(); toast("انتهى مؤقت النوم"); return;
+    $("#sleepSel").value = "0"; sleepLabel(); emitSleepChange(); toast("انتهى مؤقت النوم"); return;
   }
   if (Date.now() - (P.lblT || 0) > 15000) { P.lblT = Date.now(); sleepLabel(); }
   if (left <= FADE_MS && P.want) {
@@ -332,6 +381,7 @@ function setSleep(min) {
   }
   $("#sleepSel").value = String(min);
   sleepLabel();
+  emitSleepChange();
 }
 audio.addEventListener("timeupdate", sleepCheck);
 document.addEventListener("visibilitychange", sleepCheck);
@@ -343,7 +393,9 @@ function sleepLabel() {
 }
 $("#sleepBtn").onclick = () => { openSheet(true); $("#sleepSel").focus(); };
 $("#sleepSel").onchange = e => setSleep(+e.target.value);
-setInterval(sleepLabel, 20000);
+// Label refresh is display-only; sleepCheck() (timeupdate + its own 1s tick) still enforces the timer while hidden.
+setInterval(() => { if (!document.hidden) sleepLabel(); }, 20000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) sleepLabel(); });
 
 /* sheet */
 let sheetReturnFocus = null;
@@ -400,7 +452,8 @@ function route() {
   store.set("view", v);
   track("view_section", { section: v });
 }
-window.addEventListener("hashchange", route);
+// The first view paints without the entry animation (it delayed LCP); later switches animate.
+window.addEventListener("hashchange", () => { document.documentElement.classList.add("views-ready"); route(); });
 /* SEO nav: header/footer links use real page URLs (/radio/, /quran/, …) so
    Google can follow them, but a plain left-click stays inside the app (no
    reload, the player keeps playing). Modifier keys, middle-click and
@@ -417,7 +470,8 @@ document.addEventListener("click", e => {
   if (location.hash === hash) { window.scrollTo(0, 0); return; }
   location.hash = hash;
 });
-window.addEventListener("load", () => { if (location.hash === "#radio" && window.scrollY > 0 && window.scrollY < 160) requestAnimationFrame(() => window.scrollTo(0, 0)); }, { once: true });
+{ const fixScroll = () => { if (location.hash === "#radio" && window.scrollY > 0 && window.scrollY < 160) requestAnimationFrame(() => window.scrollTo(0, 0)); };
+  if (document.readyState === "complete") fixScroll(); else window.addEventListener("load", fixScroll, { once: true }); }
 window.addEventListener("popstate", e => {
   const st = e.state || {};
   if (!st.sheet && !$("#sheet").hidden) closeSheet(true);
@@ -432,8 +486,8 @@ let RADIOS = [], radShown = 12;
 const INIT = {};
 INIT.radio = () => {
   $("#stations").innerHTML = STATIONS.map(s => `
-    <div class="station-fav"><button class="st" data-key="st:${s.id}" data-st="${s.id}" aria-label="تشغيل ${s.full}">
-      <span class="flag">${s.tag}</span><h3>${s.name}</h3><small>${s.note}</small>
+    <div class="station-fav"><button class="st" data-key="st:${s.id}" data-st="${s.id}">
+      <span class="sr-only">تشغيل </span><span class="flag">${s.tag}</span><h3>${s.name}</h3><small>${s.note}</small>
       <span class="mini pi">${IC.play}</span>
     </button>${favoriteButton("station", s.id, s.full)}</div>`).join("");
   $("#stations").onclick = e => { const f = e.target.closest("[data-fav-kind]"); if (f) { toggleFavorite(f.dataset.favKind, f.dataset.favId); const s = STATIONS.find(x => x.id === f.dataset.favId); if (s) f.outerHTML = favoriteButton("station", s.id, s.full); if (radioFavOnly) renderRadios(); return; } const b = e.target.closest("[data-st]"); if (!b) return;
@@ -780,7 +834,7 @@ function renderAdhkar() {
       ${d.title ? `<span class="ttl">${d.title}</span>` : ""}
       <p class="${d.q ? "q" : "q naskh"}">${txt}</p>
       <span class="dt"><span class="src">${d.q ? "القرآن الكريم · " + d.src : d.src}${d.c > 1 ? ` · ${ard(d.c)} ${d.c >= 11 ? "مرة" : "مرات"}` : ""}</span>
-      <span class="ring" style="--p:${n / d.c * 100}"><span>${n >= d.c ? "✓" : ard(d.c - n)}</span></span></span></button>`;
+      <span class="ring" style="--p:${n / d.c * 100}"><span>${n >= d.c ? CHECK_ICON : ard(d.c - n)}</span></span></span></button>`;
   }).join("");
   adhProgress(st);
 }
@@ -805,7 +859,7 @@ $("#adhList").onclick = e => {
   st[d.id] = n + 1; store.set(adhKey(), st);
   if (navigator.vibrate) try { navigator.vibrate(n + 1 >= d.c ? [12, 40, 12] : 8); } catch (x) {}
   const left = d.c - n - 1, ring = b.querySelector(".ring");
-  ring.style.setProperty("--p", (n + 1) / d.c * 100); ring.querySelector("span").textContent = left ? ard(left) : "✓";
+  ring.style.setProperty("--p", (n + 1) / d.c * 100); ring.querySelector("span").innerHTML = left ? ard(left) : CHECK_ICON;
   b.classList.add("bump"); setTimeout(() => b.classList.remove("bump"), 120);
   if (!left) {
     b.classList.add("done");
@@ -980,7 +1034,8 @@ function moveReminder(step) {
 $("#dhikrPrev").onclick = () => moveReminder(-1);
 $("#dhikrNext").onclick = () => moveReminder(1);
 updateFridayReminder();
-setInterval(updateFridayReminder, 60000);
+setInterval(() => { if (!document.hidden) updateFridayReminder(); }, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) updateFridayReminder(); });
 setInterval(() => { if (!document.hidden && !matchMedia("(prefers-reduced-motion: reduce)").matches) moveReminder(1); }, 15000);
 $("#fridayListen").onclick = () => {
   const item = {kind:"file", key:"friday:kahf:husary", title:"سورة الكهف", sub:"محمود خليل الحصري", eyebrow:"زاد الجمعة", url:"https://cdn.mp3quran.net/audio/mahmoud-husary/r1/018.mp3"};
@@ -998,7 +1053,12 @@ $("#fridayRead").onclick = async () => {
    PRAYER TIMES
    ========================================================= */
 const tzCity = { "Asia/Dubai": "dubai", "Africa/Cairo": "cairo", "Asia/Riyadh": "riyadh" };
-let city = CITIES.find(c => c.id === store.get("city", tzCity[Intl.DateTimeFormat().resolvedOptions().timeZone] || "dubai")) || CITIES[0];
+// Resolved on first use: the Intl time-zone lookup is slow on low-end phones and only prayer times need it.
+let city = null;
+function ensureCity() {
+  if (!city) { const saved = store.get("city", null); city = CITIES.find(c => c.id === (saved || tzCity[Intl.DateTimeFormat().resolvedOptions().timeZone] || "dubai")) || CITIES[0]; }
+  return city;
+}
 let PT = null, ptTimer = null, prayerRequest = 0;
 const cityTZ = c => c.country === "Egypt" ? "Africa/Cairo" : c.country === "Saudi Arabia" ? "Asia/Riyadh" : "Asia/Dubai";
 const cityDate = c => new Intl.DateTimeFormat("en-CA", {timeZone:cityTZ(c),year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
@@ -1011,12 +1071,12 @@ function nowIn(tz) {
   const g = t => +p.find(x => x.type === t).value; return g("hour") * 3600 + g("minute") * 60 + g("second");
 }
 INIT.prayer = () => {
-  $("#pCity").innerHTML = CITIES.map(c => `<option value="${c.id}"${c.id === city.id ? " selected" : ""}>${c.name}</option>`).join("");
+  $("#pCity").innerHTML = CITIES.map(c => `<option value="${c.id}"${c.id === ensureCity().id ? " selected" : ""}>${c.name}</option>`).join("");
   renderPrayer();
 };
 $("#pCity").onchange = e => { city = CITIES.find(c => c.id === e.target.value); track("prayer_city", { city: city.name }); store.set("city", city.id); PT = null; $("#nextChip").hidden = true; $("#pTimes").textContent = "جارٍ تحميل المواقيت…"; $("#pDate").textContent = city.name; $("#pNext").textContent = "جارٍ التحميل…"; $("#pCount").textContent = ""; $("#pAt").textContent = ""; loadPrayer(true); };
 async function loadPrayer(render) {
-  const selected = city, day = cityDate(selected), request = ++prayerRequest, tomorrow = addDay(day);
+  const selected = ensureCity(), day = cityDate(selected), request = ++prayerRequest, tomorrow = addDay(day);
   const url = date => `https://api.aladhan.com/v1/timingsByCity/${apiDate(date)}?city=${encodeURIComponent(selected.city)}&country=${encodeURIComponent(selected.country)}&method=${selected.method}`;
   try {
     const [today, next] = await Promise.all([getJSON(url(day), "pt:" + selected.id + ":" + day, 48), getJSON(url(tomorrow), "pt:" + selected.id + ":" + tomorrow, 48).catch(() => null)]);
@@ -1057,12 +1117,15 @@ function tickPrayer() {
       el.classList.toggle("past", !tomorrow && mins(PT.t[k]) * 60 <= now); });
   }
   const chip = $("#nextChip"); chip.hidden = false;
-  chip.innerHTML = `<b>${nx.n}</b> ${to12(nextTime)}`;
+  const chipHtml = `<b>${nx.n}</b> ${to12(nextTime)}`;
+  if (chip.innerHTML !== chipHtml) chip.innerHTML = chipHtml;
 }
 $("#nextChip").onclick = () => { location.hash = "#prayer"; };
-setInterval(() => { if (!$("#v-prayer").hidden) tickPrayer(); }, 1000);
-setInterval(tickPrayer, 30000);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) { if (!PT || PT.day !== cityDate(city)) loadPrayer(!$("#v-prayer").hidden); else tickPrayer(); } });
+// Prayer UI ticks are display-only (notifications live in reminders.js / the SW), so they pause
+// while the page is hidden; the visibilitychange handler below refreshes on return.
+setInterval(() => { if (!document.hidden && !$("#v-prayer").hidden) tickPrayer(); }, 1000);
+setInterval(() => { if (!document.hidden) tickPrayer(); }, 30000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { if (!PT || PT.day !== cityDate(ensureCity())) loadPrayer(!$("#v-prayer").hidden); else tickPrayer(); } });
 
 /* sadaqa: play Al-Fatiha */
 $("#fatihaBtn").onclick = () => {
@@ -1093,7 +1156,7 @@ reduceMotion.onchange = () => {
   store.set("reduceMotion", reduceMotion.checked);
   if (reduceMotion.checked) document.documentElement.dataset.motion = "reduce"; else delete document.documentElement.dataset.motion;
 };
-setInterval(updateAutoTheme, 60000);
+setInterval(() => { if (!document.hidden) updateAutoTheme(); }, 60000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) updateAutoTheme(); });
 $("#themeBtn").onclick = () => { const r = document.documentElement;
   const dark = r.dataset.theme ? r.dataset.theme === "dark" : !matchMedia("(prefers-color-scheme: light)").matches;
@@ -1104,7 +1167,7 @@ $("#themeBtn").onclick = () => { const r = document.documentElement;
 let deferred = null;
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; $("#installBtn").hidden = false; });
 $("#installBtn").onclick = async () => { if (!deferred) return; deferred.prompt(); const choice = await deferred.userChoice; track("pwa_install", { outcome: choice && choice.outcome ? choice.outcome : "unknown" }); deferred = null; $("#installBtn").hidden = true; };
-if ("serviceWorker" in navigator && location.protocol === "https:") { let hadController = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController) toast("يتوفر تحديث للموقع، أعد تحميل الصفحة لتطبيقه."); hadController = true; }); addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {})); }
+if ("serviceWorker" in navigator && location.protocol === "https:") { let hadController = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController) toast("يتوفر تحديث للموقع، أعد تحميل الصفحة لتطبيقه."); hadController = true; }); const registerSw = () => navigator.serviceWorker.register("sw.js").then(reg => { if (window.sakinaWatchSw) window.sakinaWatchSw(reg); }).catch(e => { if (window.sakinaReportError) window.sakinaReportError("sw_register", e && e.message, "sw.js", 0); }); if (document.readyState === "complete") registerSw(); else addEventListener("load", registerSw, { once: true }); }
 
 /* Keep the skip link within the current section instead of changing the route. */
 $(".skip-link").addEventListener("click", e => { e.preventDefault(); const main = $("#main"); main.setAttribute("tabindex", "-1"); main.focus(); main.scrollIntoView({ block: "start" }); });

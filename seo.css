@@ -14,7 +14,7 @@ body.seo-page{--dock-h:76px}
 .seo-head{position:relative;background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--rule);
   border-radius:var(--r-lg);padding:26px clamp(18px,4vw,34px) 22px;overflow:hidden}
 
-.seo-content h1{font-family:var(--f-display);font-weight:700;font-size:var(--fs-3xl);line-height:1.35;margin:0 0 8px;color:var(--ink);text-wrap:balance}
+.seo-content h1{font-family:var(--f-naskh);font-weight:700;font-size:clamp(1.55rem,4.8vw,2.15rem);line-height:1.55;margin:0 0 8px;color:var(--ink);text-wrap:balance}
 .seo-content h1+p,.seo-head p{color:var(--dim);margin:0;max-width:62ch}
 .seo-content h2{font-size:var(--fs-xl);margin:0 0 10px}
 .seo-content h3{font-size:var(--fs-lg);font-weight:500;margin:0 0 8px;color:var(--gold)}
@@ -22,6 +22,7 @@ body.seo-page{--dock-h:76px}
 .seo-content p:last-child{margin-bottom:0}
 .seo-content a{color:var(--gold);text-decoration:none}
 .seo-content a:hover{text-decoration:underline;text-underline-offset:3px}
+.seo-content p a:not([class]){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px} /* links inside text must not rely on colour alone (a11y link-in-text-block) */
 .seo-content ul{margin:0;padding-inline-start:20px;display:grid;gap:4px}
 .seo-content>section,.seo-content>.box,.seo-content>div:not(.seo-head),.seo-content>p{margin-top:18px}
 .seo-content>section>h2,.seo-content>h2{margin-top:28px}
@@ -86,3 +87,8 @@ body.seo-page{--dock-h:76px}
   .seo-content .quran{font-size:1.3rem}
 }
 @media (max-width:380px){.seo-content .grid{grid-template-columns:1fr}}
+/* surah-to-surah navigation under reciter players: pills on one row, status text on its own line */
+.seo-content .sp-sequence{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.seo-content .sp-sequence .chip{min-height:40px;padding:8px 16px}
+.seo-content .sp-sequence .dim{flex:1 0 100%;font-size:var(--fs-sm);line-height:1.6}
+.seo-content .dhikr{font-family:var(--f-naskh);font-size:1.3rem;line-height:2.1;margin:0}

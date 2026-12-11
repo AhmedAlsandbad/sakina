@@ -2,6 +2,14 @@
 "use strict";
 (() => {
   const AR = "٠١٢٣٤٥٦٧٨٩", ard = s => String(s).replace(/\d/g, d => AR[d]);
+  // Same localStorage cache as app-core.js getJSON ("sakina:" + key -> {t, d}), so subpages and the app share it.
+  const cachedJSON = (url, key, maxAgeH) => {
+    try { const c = JSON.parse(localStorage.getItem("sakina:" + key)); if (c && Date.now() - c.t < maxAgeH * 3600e3) return Promise.resolve(c.d); } catch (e) {}
+    return fetch(url).then(r => { if (!r.ok) throw Error(key); return r.json(); }).then(d => {
+      try { localStorage.setItem("sakina:" + key, JSON.stringify({ t: Date.now(), d })); } catch (e) {}
+      return d;
+    });
+  };
   const fmt = s => { if (!isFinite(s) || s < 0) s = 0; s = Math.floor(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
     return ard((h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(x).padStart(2, "0")); };
   const IC = {
@@ -74,8 +82,8 @@
       function prepare() {
         if (loadingList) return loadingList;
         loadingList = Promise.all([
-          fetch("https://mp3quran.net/api/v3/reciters?language=ar").then(r => { if (!r.ok) throw Error("reciters"); return r.json(); }),
-          fetch("https://mp3quran.net/api/v3/suwar?language=ar").then(r => { if (!r.ok) throw Error("suwar"); return r.json(); })
+          cachedJSON("https://mp3quran.net/api/v3/reciters?language=ar", "c:reciters", 24),
+          cachedJSON("https://mp3quran.net/api/v3/suwar?language=ar", "c:suwar", 240)
         ]).then(([data, surahs]) => {
           let owner, moshaf;
           for (const r of data.reciters || []) { const m = (r.moshaf || []).find(x => x.server === base); if (m) { owner = r; moshaf = m; break; } }
@@ -119,7 +127,7 @@
 
   if (location.pathname.startsWith("/prayer-times/") && document.getElementById("status") && document.getElementById("times")) {
     const s = document.createElement("script");
-    s.src = "/prayer-page.js?v=1";
+    s.src = "/prayer-page.js?v=ff7a69ae";
     s.defer = true;
     document.head.appendChild(s);
   }
