@@ -523,29 +523,31 @@ function changeStation(step) {
 $("#radioPrev").onclick = () => changeStation(-1);
 $("#radioNext").onclick = () => changeStation(1);
 /* Radios hidden by URL slug. Dead streams: full audit 2026-12-11 rechecked
-   every failure on both qurango hosts; these two 404 on both. Duplicate:
-   aldori_an_abi_amr is alive but is the exact same riwaya (الدوري عن أبي
-   عمرو) as the kept aldorai entry. Warsh radios hidden per Mo's choice. */
+   every failure on both qurango hosts; these two 404 on both.
+   Mo's product rule: ONLY riwaya Hafs (حفص عن عاصم) is offered site-wide,
+   so every non-Hafs variant radio is hidden too (Warsh, Qalun, Duri,
+   Khalaf, Susi, Bazi, Ibn Dhakwan, Asbahani). A reciter left with no Hafs
+   radio (عبدالرشيد صوفي، محمد عبدالحكيم العبدالله، مفتاح السلطني)
+   disappears from the radio list entirely. */
 const HIDDEN_RADIO_SLUGS = new Set([
   "muftah_alsaltany", "nourin_siddig", /* dead on both hosts */
-  "muftah_alsaltany_aldori_an_abi_amr", /* duplicate riwaya of aldorai */
-  "abdulbasit_abdulsamad_warsh", "mahmoud_khalil_alhussary_warsh" /* Warsh */
+  "abdulbasit_abdulsamad_warsh", "mahmoud_khalil_alhussary_warsh", /* Warsh */
+  "ali_alhuthaifi_qalon", /* Qalun */
+  "abdulrasheed_soufi_khalaf", "abdulrasheed_soufi_assosi", /* Khalaf / Susi */
+  "mohammad_abdullkarem_alasbahani", /* Asbahani; his murattal stays */
+  "mohammad_alabdullah_albizi", "mohammad_alabdullah_aldorai", /* Bazi / Duri */
+  "muftah_alsaltany_aldori_an_abi_amr", "muftah_alsaltany_aldorai", /* Duri */
+  "muftah_alsaltany_ibn_thakwan_an_ibn_amr" /* Ibn Dhakwan */
 ]);
 /* These two 500 on the backup host but play on the primary (audit
    2026-12-11), so their URLs are rewritten to qurango.net. */
 const PRIMARY_HOST_SLUGS = new Set(["mohammad_rashad_alshareef", "saheh-muslim"]);
 const radioSlug = url => (url.split("/").filter(Boolean).pop() || "").toLowerCase();
-/* Duplicate-name radios differ by riwaya/style, encoded in the URL slug.
+/* Duplicate-name radios differ by style, encoded in the URL slug (the
+   non-Hafs riwaya variants are hidden above, per Mo's Hafs-only rule).
    Label them meaningfully instead of numbering them. */
 const RADIO_VARIANTS = [
-  [/_aldori_an_abi_amr$/, "الدوري عن أبي عمرو"],
-  [/_ibn_thakwan_an_ibn_amr$/, "ابن ذكوان عن ابن عامر"],
-  [/_mojawwad$/, "مجود"],
-  [/_khalaf$/, "خلف عن حمزة"],
-  [/_assosi$/, "السوسي عن أبي عمرو"],
-  [/_alasbahani$/, "الأصبهاني"],
-  [/_albizi$/, "البزي"],
-  [/_aldorai$/, "الدوري"]
+  [/_mojawwad$/, "مجود"]
 ];
 const VARIANT_RANK = { "مرتل": 0, "مجود": 1 };
 async function loadRadios() {
@@ -679,9 +681,13 @@ const FAMOUS = [["عبدالباسط"], ["الحصري"], ["المنشاوي"], 
   .map(a => a.map(w => w.replace(/[أإآ]/g, "ا").replace(/ى/g, "ي")));
 /* tidy a few source names (mp3quran) for display and search */
 const NAME_FIX = { "القارئ ياسين": "ياسين الجزائري", "شيخ أبو بكر الشاطري": "أبو بكر الشاطري", "بندر بليله": "بندر بليلة" };
-/* Warsh moshafs are hidden per Mo's product choice: only Hafs is offered.
-   A reciter whose only moshaf is Warsh disappears from the list entirely. */
-const rwGroup = rw => rw.includes("ورش") ? "" : rw.startsWith("حفص عن عاصم") ? "حفص عن عاصم" : "";
+/* Mo's product rule: ONLY riwaya Hafs (حفص عن عاصم) is offered site-wide.
+   A moshaf is kept only if its name contains حفص (مرتل/مجود/معلم/مميزة
+   styles all fine); every other riwaya (ورش، قالون، الدوري، شعبة، خلف،
+   السوسي، البزي، ابن ذكوان، يعقوب…) is hidden, and a reciter with no
+   Hafs moshaf disappears from the list entirely. */
+const isHafsMoshaf = name => name.includes("حفص");
+const rwGroup = rw => rw.includes("حفص") ? "حفص عن عاصم" : "";
 let RECITERS = [], SUWAR = {}, RW = [], rwSel = store.get("rw", "حفص عن عاصم"), recShown = 25, curRec = null, curMoshaf = null;
 const rwKey = name => name.split(" - ")[0].replace(/^برواية\s+/, "").replace(/\s+/g, " ").replace(/\s*-[^-]*-\s*$/, "").trim();
 const mType = name => (name.split(" - ")[1] || "").trim();
@@ -697,7 +703,7 @@ INIT.quran = async () => {
     const [r, s] = await Promise.all([getJSON(API + "reciters?language=ar", "c:reciters", 24), getJSON(API + "suwar?language=ar", "c:suwar", 240)]);
     s.suwar.forEach(x => SUWAR[x.id] = x.name);
     RECITERS = r.reciters.map(x => ({ id: x.id, name: x.name.trim(), n: norm(x.name),
-      moshaf: x.moshaf.map(m => ({ id: m.id, rw: rwKey(m.name), type: mType(m.name), server: m.server, list: m.surah_list.split(",").map(Number) })).filter(m => rwGroup(m.rw)) }))
+      moshaf: x.moshaf.filter(m => isHafsMoshaf(m.name)).map(m => ({ id: m.id, rw: rwKey(m.name), type: mType(m.name), server: m.server, list: m.surah_list.split(",").map(Number) })) }))
       .filter(x => x.moshaf.length).sort((a, b) => sortKey(a.name).localeCompare(sortKey(b.name), "ar"));
     RECITERS.forEach(r => { r.name = (NAME_FIX[r.name.replace(/\s+/g, " ").trim()] || r.name).replace(/\s+/g, " "); const t = tight(r.name); r.fam = FAMOUS.findIndex(f => f.every(w => norm(r.name).split(" ").includes(norm(w)))); r.letter = sortKey(r.name)[0] || ""; });
     const cnt = {}; RECITERS.forEach(x => new Set(x.moshaf.map(m => rwGroup(m.rw))).forEach(k => cnt[k] = (cnt[k] || 0) + 1));
