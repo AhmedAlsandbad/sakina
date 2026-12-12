@@ -12,7 +12,7 @@ button,a,input,select{touch-action:manipulation}
 
 /* Header */
 header.top{
-  background:color-mix(in srgb,var(--night) 94%,transparent);
+  background:var(--night); /* opaque: content must not ghost under the sticky header */
   border-bottom:1px solid color-mix(in srgb,var(--rule) 72%,transparent);
   box-shadow:0 8px 28px -26px rgba(0,0,0,.9);
 }

@@ -110,7 +110,7 @@ function toggleFavorite(kind, id) {
 }
 async function getJSON(url, cacheKey, maxAgeH) {
   if (cacheKey) { const c = store.get(cacheKey, null); if (c && Date.now() - c.t < maxAgeH * 3600e3) { lruTouch(cacheKey); return c.d; } }
-  const r = await fetch(url); if (!r.ok) throw new Error(r.status);
+  const r = await fetch(url, { signal: AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined }); if (!r.ok) throw new Error(r.status);
   const d = await r.json(); if (cacheKey) store.set(cacheKey, { t: Date.now(), d }); return d;
 }
 
@@ -348,7 +348,7 @@ $("#shPlay").onclick = toggle;
 $("#heroBtn").onclick = () => { if (P.cur && P.cur.kind === "live") toggle(); else play(stationItem(STATIONS.find(s => s.id === store.get("lastStation", "cairo")) || STATIONS[0])); };
 $("#retryBtn").onclick = () => { P.retries = 0; load(false); };
 $("#shNext").onclick = () => next();
-$("#shRepeat").onclick = () => {
+const shRepeatBtn = $("#shRepeat"); if (shRepeatBtn) shRepeatBtn.onclick = () => {
   repeatOne = !repeatOne; store.set("repeatOne", repeatOne); paintRepeat();
   track("repeat_one_toggle", { enabled: repeatOne });
   toast(repeatOne ? "سيُكرَّر ما يُشغَّل الآن" : "أُوقف تكرار السورة");
@@ -1262,7 +1262,9 @@ const tzCity = { "Asia/Dubai": "dubai", "Africa/Cairo": "cairo", "Asia/Riyadh": 
 // Resolved on first use: the Intl time-zone lookup is slow on low-end phones and only prayer times need it.
 let city = null;
 function ensureCity() {
-  if (!city) { const saved = store.get("city", null); city = CITIES.find(c => c.id === (saved || tzCity[Intl.DateTimeFormat().resolvedOptions().timeZone] || "dubai")) || CITIES[0]; }
+  if (!city) { const saved = store.get("city", null), geo = store.get("geo", null);
+    if (saved === "geo" && geo) city = { id: "geo", name: "موقعك الحالي", country: "", method: 4, lat: geo.lat, lng: geo.lng };
+    else city = CITIES.find(c => c.id === (saved || tzCity[Intl.DateTimeFormat().resolvedOptions().timeZone] || "dubai")) || CITIES[0]; }
   return city;
 }
 let PT = null, ptTimer = null, prayerRequest = 0;
@@ -1277,13 +1279,25 @@ function nowIn(tz) {
   const g = t => +p.find(x => x.type === t).value; return g("hour") * 3600 + g("minute") * 60 + g("second");
 }
 INIT.prayer = () => {
-  $("#pCity").innerHTML = CITIES.map(c => `<option value="${c.id}"${c.id === ensureCity().id ? " selected" : ""}>${c.name}</option>`).join("");
+  $("#pCity").innerHTML = (ensureCity().id === "geo" ? `<option value="geo" selected>موقعك الحالي</option>` : "") + CITIES.map(c => `<option value="${c.id}"${c.id === ensureCity().id ? " selected" : ""}>${c.name}</option>`).join("");
   renderPrayer();
+};
+$("#pGeo").onclick = () => {
+  if (!navigator.geolocation) { toast("المتصفح لا يدعم تحديد الموقع"); return; }
+  toast("جارٍ تحديد موقعك…");
+  navigator.geolocation.getCurrentPosition(pos => {
+    const geo = { lat: +pos.coords.latitude.toFixed(4), lng: +pos.coords.longitude.toFixed(4) };
+    store.set("geo", geo); store.set("city", "geo");
+    city = { id: "geo", name: "موقعك الحالي", country: "", method: 4, lat: geo.lat, lng: geo.lng };
+    PT = null; INIT.prayer(); track("prayer_geolocation", {});
+  }, () => toast("تعذّر تحديد الموقع. اختر المدينة يدويًا"), { timeout: 10000 });
 };
 $("#pCity").onchange = e => { city = CITIES.find(c => c.id === e.target.value); track("prayer_city", { city: city.name }); store.set("city", city.id); PT = null; $("#nextChip").hidden = true; $("#pTimes").textContent = "جارٍ تحميل المواقيت…"; $("#pDate").textContent = city.name; $("#pNext").textContent = "جارٍ التحميل…"; $("#pCount").textContent = ""; $("#pAt").textContent = ""; loadPrayer(true); };
 async function loadPrayer(render) {
   const selected = ensureCity(), day = cityDate(selected), request = ++prayerRequest, tomorrow = addDay(day);
-  const url = date => `https://api.aladhan.com/v1/timingsByCity/${apiDate(date)}?city=${encodeURIComponent(selected.city)}&country=${encodeURIComponent(selected.country)}&method=${selected.method}`;
+  const url = date => selected.id === "geo"
+    ? `https://api.aladhan.com/v1/timings/${apiDate(date)}?latitude=${selected.lat}&longitude=${selected.lng}&method=${selected.method}`
+    : `https://api.aladhan.com/v1/timingsByCity/${apiDate(date)}?city=${encodeURIComponent(selected.city)}&country=${encodeURIComponent(selected.country)}&method=${selected.method}`;
   try {
     const [today, next] = await Promise.all([getJSON(url(day), "pt:" + selected.id + ":" + day, 48), getJSON(url(tomorrow), "pt:" + selected.id + ":" + tomorrow, 48).catch(() => null)]);
     if (request !== prayerRequest || selected.id !== city.id) return;

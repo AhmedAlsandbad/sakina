@@ -231,3 +231,8 @@ body #v-radio .discover-card b{font-size:.86rem}
 @media(max-width:600px){body #v-radio .discover-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){body #v-radio .discover-card:hover{transform:none}}
 html[data-motion="reduce"] body #v-radio .discover-card:hover{transform:none}
+
+/* Sadaqa names: label above name so long names never collide across columns */
+body #v-radio .dedication-names li,body #v-radio .dedication-names li:nth-child(n){display:flex;flex-direction:column;align-items:center;gap:0;text-align:center;min-width:0}
+body #v-radio .dedication-names small{display:block;font-size:.68rem;line-height:1.6;color:var(--gold)}
+body #v-radio .dedication-names li span{display:block;font-size:clamp(.95rem,4vw,1.08rem);line-height:1.6;white-space:normal;overflow-wrap:break-word}

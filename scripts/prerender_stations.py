@@ -38,7 +38,8 @@ def stations() -> list[dict]:
 def render() -> str:
     cards = "".join(
         '<div class="station-fav"><button class="st" data-key="st:{id}" data-st="{id}"><span class="sr-only">تشغيل </span>'
-        '<span class="flag">{tag}</span><h3>{name}</h3><small>{note}</small><span class="mini pi"></span></button></div>'.format(
+        '<span class="flag">{tag}</span><h3>{name}</h3><small>{note}</small><span class="mini pi">'
+        '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l11.5-7z"/></svg></span></button></div>'.format(
             **{k: html.escape(s.get(k, "")) for k in ("id", "tag", "name", "note")})
         for s in stations()
     )
