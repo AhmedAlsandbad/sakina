@@ -4,7 +4,7 @@
   --night:#071512; --panel:#0f2823; --panel-2:#15332d; --rule:#244a40;
   --ink:#f2ead8; --dim:#a3b4aa; --gold:#e0b45e; --gold-2:#f6d896; --gold-ink:#1f1608; --live:#ff6b57; --ok:#7fc8a0;
   --pat:.06; --shadow:0 18px 44px -18px rgba(0,0,0,.65);
-  --f-display:"Aref Ruqaa","Amiri",serif;
+  --f-display:"Amiri","Traditional Arabic",serif; /* headings unified to Amiri: Ruqaa subset stacks glyphs; logo keeps Ruqaa explicitly */
   --f-body:"Readex Pro",Tahoma,"Segoe UI",sans-serif;
   --f-quran:"Amiri Quran","Amiri","Traditional Arabic",serif;
   --f-naskh:"Amiri","Traditional Arabic",serif;
@@ -72,7 +72,7 @@ html.views-ready .view{animation:viewIn .32s var(--ease) both}
 
 .sh{display:flex;align-items:center;justify-content:space-between;gap:var(--gap);flex-wrap:wrap;margin:var(--sec) 0 14px}
 .view>.sh:first-child{margin-top:8px}
-h2{font-family:var(--f-display);font-weight:700;font-size:var(--fs-2xl);margin:0;color:var(--gold);line-height:1.35}
+h2{font-family:var(--f-display);font-weight:700;font-size:var(--fs-2xl);margin:0;color:var(--gold);line-height:1.6}
 .sh p{margin:0;color:var(--dim);font-size:var(--fs-sm)}
 .count{font-size:.85rem;color:var(--dim);font-variant-numeric:tabular-nums}
 
@@ -83,7 +83,7 @@ h2{font-family:var(--f-display);font-weight:700;font-size:var(--fs-2xl);margin:0
 .niche.small{padding:44px 20px 22px}
 @media (min-width:860px){#hero,.niche.small{max-width:720px;margin-inline:auto}}
 .eyebrow{font-size:var(--fs-xs);letter-spacing:.04em;color:var(--dim);font-weight:500}
-.now-title{font-family:var(--f-display);font-weight:700;font-size:var(--fs-3xl);line-height:1.35;margin:6px 0 2px;text-wrap:balance}
+.now-title{font-family:var(--f-display);font-weight:700;font-size:var(--fs-3xl);line-height:1.6;margin:6px 0 2px;text-wrap:balance}
 .now-sub{color:var(--dim);min-height:1.75em}
 .big{width:84px;height:84px;border-radius:50%;margin:18px auto 8px;display:grid;place-items:center;
   background:radial-gradient(circle at 35% 30%,var(--gold-2),var(--gold));color:var(--gold-ink);
@@ -163,7 +163,7 @@ select.chip{appearance:none;-webkit-appearance:none;padding-inline-end:32px;
 .rec-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
 .avatar{width:58px;height:58px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--panel-2);border:1px solid var(--gold);
   font-family:var(--f-display);font-size:1.6rem;color:var(--gold)}
-.rec-head h3{margin:0;font-family:var(--f-display);font-size:var(--fs-2xl);line-height:1.35;font-weight:700}
+.rec-head h3{margin:0;font-family:var(--f-display);font-size:var(--fs-2xl);line-height:1.6;font-weight:700}
 .suras{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
 .sura{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:8px 10px;text-align:start;
   content-visibility:auto;contain-intrinsic-size:auto 54px;transition:border-color .2s,background .2s}
@@ -303,7 +303,7 @@ footer p{margin:0 0 6px}
 .sheet-art img{width:84px;height:84px}
 .sheet.playing .sheet-art img{animation:breathe 4s ease-in-out infinite}
 @keyframes breathe{50%{transform:scale(1.06)}}
-.sheet-title{font-family:var(--f-display);font-weight:700;font-size:var(--fs-2xl);margin:4px 0 0;color:var(--ink);line-height:1.35;text-wrap:balance}
+.sheet-title{font-family:var(--f-display);font-weight:700;font-size:var(--fs-2xl);margin:4px 0 0;color:var(--ink);line-height:1.6;text-wrap:balance}
 .seek{display:flex;align-items:center;gap:10px;margin:16px 0 4px;font-size:.8rem;color:var(--dim);font-variant-numeric:tabular-nums}
 .seek input{flex:1;accent-color:var(--gold)}
 .live-badge{display:inline-block;margin:16px 0 4px;color:var(--live);border:1px solid var(--live);border-radius:999px;padding:0 12px;font-size:.82rem}
@@ -342,7 +342,7 @@ footer p{margin:0 0 6px}
 .sadaqa{margin-top:24px}
 .sadaqa summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:center;gap:8px 16px;flex-wrap:wrap;padding:18px 20px;text-align:center}
 .sadaqa summary::-webkit-details-marker,.adh-disclosure summary::-webkit-details-marker{display:none}
-.sadaqa-summary-title{font-family:var(--f-display);font-size:1.4rem;color:var(--gold);font-weight:700}
+.sadaqa-summary-title{font-family:var(--f-display);font-size:1.4rem;color:var(--gold);font-weight:700;line-height:1.6}
 .sadaqa-summary-sub{color:var(--dim);font-size:.9rem}
 .sadaqa-summary-more{color:var(--gold);font-size:.8rem}
 .adh-disclosure{border:1px solid var(--rule);border-radius:18px;background:var(--panel);padding:16px}
