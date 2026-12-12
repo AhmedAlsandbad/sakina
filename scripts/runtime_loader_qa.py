@@ -52,6 +52,16 @@ for path in ("app-core.js", "seo-core.js", "sw-core.js", "media-session.js"):
         errors.append(f"missing preserved core/runtime file: {path}")
 
 index = read("index.html")
+# Regression guard (2026-12-13): PR #39 referenced #shRepeat in app-core.js
+# without the element in index.html; the null .onclick crashed the whole app
+# boot (empty play icons, stuck skeletons, dead tabs/notifications/prayer).
+# Every static $("#id") app-core touches must exist in index.html, except
+# retry buttons it injects itself.
+import re as _re
+_dynamic = {"ptRetry", "radRetry", "recRetry"}
+for _id in sorted(set(_re.findall(r'\$\("#([\w-]+)"\)', read("app-core.js"))) - _dynamic):
+    if f'id="{_id}"' not in index:
+        errors.append(f"app-core.js references #{_id} but index.html has no such element (boot crash risk)")
 if 'app.js?v=' not in index:
     errors.append("index.html no longer loads app.js bootstrap")
 
