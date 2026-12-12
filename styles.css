@@ -246,7 +246,7 @@ footer p{margin:0 0 6px}
 .social{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .social a{text-decoration:none;color:var(--ink);border:1px solid var(--rule);background:var(--panel);border-radius:var(--r-pill);padding:5px 14px;font-size:var(--fs-sm);transition:border-color .2s,color .2s}
 .social a:hover{border-color:var(--gold);color:var(--gold)}
-.foot-sadaqa{font-family:var(--f-naskh);font-size:var(--fs-sm);color:var(--gold)}
+.foot-sadaqa{font-family:var(--f-body);font-size:var(--fs-sm);color:var(--gold)} /* footer links use the body font: never download Amiri 400 (86.5KB) for the footer; headings keep Amiri 700 */
 
 /* sadaqa jariya dedication */
 .sadaqa{margin-top:var(--sec);position:relative;border-radius:var(--r-lg);padding:10px;

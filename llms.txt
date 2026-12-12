@@ -61,6 +61,8 @@ Alternate brand names: سكينة, Sakina Quran, SakinaQuran
 - [المصادر والمنهجية](https://sakinaquran.net/sources/): مصادر التلاوات ومواقيت الصلاة وكيفية تحديث البيانات المتغيرة.
 - [سياسة المحتوى والتحرير](https://sakinaquran.net/editorial-policy/): مبادئ مراجعة المحتوى والمصادر.
 - [سياسة الخصوصية](https://sakinaquran.net/privacy/): معلومات الخصوصية.
+- [تواصل معنا](https://sakinaquran.net/contact/): قنوات التواصل وطلبات الحقوق والإزالة.
+- [شروط الاستخدام](https://sakinaquran.net/terms/): طبيعة الخدمة المجانية ومصادر التلاوات وحقوق أصحابها.
 - [دليل الموقع](https://sakinaquran.net/sitemap/): روابط الأقسام والصفحات المهمة.
 - [XML Sitemap](https://sakinaquran.net/sitemap.xml): خريطة الموقع لمحركات البحث.
 
