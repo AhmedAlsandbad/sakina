@@ -61,33 +61,48 @@
     return null;
   }
 
-  function resumeItem(item) {
+  function resumeItem(item, source) {
+    /* Preferred path: app-core plays the stored item directly (queue + saved
+       position restored). The old DOM-click path dead-ended whenever the
+       surah row was not rendered (reciter list closed) and the item was not
+       the most recent one. */
+    if (window.sakinaResume && window.sakinaResume(item)) {
+      track("resume_listening", { item_name: item.title || "", source: source || "history" });
+      return true;
+    }
     const el = findPlayable(item);
-    if (el) { el.click(); track("resume_listening", { item_name: item.title || "", source: "history" }); return true; }
+    if (el) { el.click(); track("resume_listening", { item_name: item.title || "", source: source || "history" }); return true; }
     const last = read("lastItem", null);
     if (last && item && (last.key || last.url) === (item.key || item.url)) {
       const cap = $("#capBtn");
       if (cap) { cap.click(); return true; }
     }
-    toast("افتح القسم الخاص بالتلاوة أولًا ثم اختر استكمال الاستماع");
+    toast("تعذّر استكمال هذه التلاوة الآن");
     return false;
   }
 
   function renderContinue() {
     const main = $("#main");
-    if (!main || $("#sakinaContinue")) return;
+    if (!main) return;
     const item = read("lastItem", null);
-    if (!item || item.kind !== "file" || !item.url) return;
-    const pos = Number(read("pos:" + item.url, 0) || 0);
-    if (pos < 20) return;
+    const pos = item && item.url ? Number(read("pos:" + item.url, 0) || 0) : 0;
+    /* Re-render in place instead of bailing when a card exists: the old card
+       kept pointing at whatever was last when it first appeared, so after
+       playing something else "متابعة" resumed (or paused) the wrong item. */
+    let card = $("#sakinaContinue");
+    if (!item || item.kind !== "file" || !item.url || pos <= 5) { if (card) card.remove(); return; }
     addStyles();
-    const card = document.createElement("div");
-    card.id = "sakinaContinue"; card.className = "sakina-continue";
-    card.innerHTML = `<div class="sakina-continue-copy"><small>استكمل الاستماع</small><b></b><span></span></div><button class="sakina-ux-action primary" type="button">متابعة</button>`;
+    if (!card) {
+      card = document.createElement("div");
+      card.id = "sakinaContinue"; card.className = "sakina-continue";
+      card.innerHTML = `<div class="sakina-continue-copy"><small>استكمل الاستماع</small><b></b><span></span></div><button class="sakina-ux-action primary" type="button">متابعة</button>`;
+      /* Read lastItem fresh on tap, never the render-time closure. */
+      card.querySelector("button").addEventListener("click", () => resumeItem(read("lastItem", null), "continue_card"));
+      const warn = $("#warn"); if (warn && warn.parentNode === main) warn.insertAdjacentElement("afterend", card); else main.prepend(card);
+    }
     card.querySelector("b").textContent = item.title || "التلاوة الأخيرة";
-    card.querySelector("span").textContent = item.sub || "";
-    card.querySelector("button").addEventListener("click", () => resumeItem(item));
-    const warn = $("#warn"); if (warn && warn.parentNode === main) warn.insertAdjacentElement("afterend", card); else main.prepend(card);
+    const mins = Math.floor(pos / 60), secs = Math.floor(pos % 60);
+    card.querySelector("span").textContent = (item.sub || "") + " · توقفت عند " + mins + ":" + String(secs).padStart(2, "0");
   }
 
   function renderHistory() {

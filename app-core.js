@@ -4,6 +4,26 @@ const { STATIONS, RUQYAH_RECITERS, RUQYAH_SURAS, RUQYAH_TEXT, ADHKAR, CITIES, PR
 const API = "https://mp3quran.net/api/v3/";
 
 const track = (n, p) => { if (window.sakinaTrack) window.sakinaTrack(n, p); };
+/* Zero-result searches: send area + term length only, never the raw query.
+   Reciter/surah names are not personal data, but a search box can receive
+   anything (a pasted phone number, a name), so the conservative choice is to
+   not send text at all. Trade-off: we learn that an area fails and roughly how
+   long the terms are, but not which name is missing/misspelled — fixing a
+   specific gap needs on-site reproduction instead of the event payload.
+   Debounced 1.2s and deduped per area+query (query kept locally only, for the
+   dedupe key) so typing through a transient zero state does not fire. */
+const failedSearchSeen = new Set(), failedSearchTimers = {};
+function noteSearchResults(area, query, count) {
+  const q = (query || "").trim();
+  clearTimeout(failedSearchTimers[area]);
+  if (q.length < 2 || count > 0) return;
+  failedSearchTimers[area] = setTimeout(() => {
+    const key = area + "|" + q.toLowerCase();
+    if (failedSearchSeen.has(key)) return;
+    failedSearchSeen.add(key);
+    track("search_no_results", { area, term_length: q.length });
+  }, 1200);
+}
 /* ---------- utils ---------- */
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 /* Per-surah API caches (Quran text, tafsir) are kept as a small LRU so localStorage does not grow
@@ -120,6 +140,14 @@ const IC = {
    ========================================================= */
 const audio = $("#audio");
 const P = { cur: null, queue: [], qi: 0, loop: false, want: false, retries: 0, stallT: null, state: "idle", onEnd: null, sleepEnd: 0, sleepT: null, sleepAtEnd: false };
+/* Repeat-one-surah: persisted preference, file playback only (never live radio).
+   Shared key with the SEO page player (seo-core.js) so the choice follows the user. */
+let repeatOne = store.get("repeatOne", false) === true;
+function paintRepeat() {
+  const b = $("#shRepeat"); if (!b) return;
+  b.hidden = !P.cur || P.cur.kind !== "file";
+  b.setAttribute("aria-pressed", String(repeatOne));
+}
 
 function setMeta(it) {
   if (it.key && it.key.startsWith("rad:")) { it.title = (it.title || "").replace(/\*/g, "").replace(/\s+/g, " ").trim(); it.eyebrow = "الإذاعات والقرّاء"; }
@@ -173,6 +201,7 @@ function paint(st) {
   $("#shPrev").disabled = !(P.qi > 0 && P.queue.length > 1);
   $("#shNext").disabled = !(P.qi < P.queue.length - 1 || P.loop);
   $("#shBack").hidden = $("#shFwd").hidden = live || !cur;
+  paintRepeat();
   $("#shQueue").textContent = P.queue.length > 1 ? `${ard(P.qi + 1)} من ${ard(P.queue.length)} في القائمة` : "";
   if (cur && cur.key.startsWith("r:")) {
     $("#rStatus").textContent = {loading:"جارٍ تحميل التلاوة…", playing:"التلاوة تعمل الآن", idle:"التلاوة متوقفة", error:"تعذّر تشغيل التلاوة. تحقق من الإنترنت أو اختر قارئًا آخر."}[st] || "";
@@ -271,8 +300,26 @@ audio.addEventListener("error", () => { if (audio.getAttribute("src")) fail(); }
 audio.addEventListener("ended", () => {
   if (P.cur && P.cur.kind === "file") store.del("pos:" + P.cur.url);
   if (P.sleepAtEnd) { P.sleepAtEnd = false; setSleep(0); P.want = false; paint("idle"); toast("انتهى مؤقت النوم"); return; }
+  /* Repeat-one: restart the same file instead of advancing the queue. start()
+     keeps queue/qi untouched and the saved position was just deleted above,
+     so playback restarts from 0. Live streams never reach "ended" here and
+     the toggle is hidden for them. */
+  if (repeatOne && P.cur && P.cur.kind === "file") { start(P.cur); return; }
   if (!next()) { P.want = false; paint("idle"); if (P.onEnd) P.onEnd(); }
 });
+/* Save the resume position whenever playback stops being observable (pause,
+   tab hidden, page going away), not only on the 5s timeupdate tick: otherwise
+   closing the app right after pausing loses the place. Any file length counts
+   here; the periodic tick below keeps its long-file gate to limit writes. */
+function savePos() {
+  const it = P.cur;
+  if (!it || it.kind !== "file") return;
+  const t = audio.currentTime, d = audio.duration;
+  if (t > 5 && (!isFinite(d) || !d || t < d - 5)) store.set("pos:" + it.url, t);
+}
+audio.addEventListener("pause", savePos);
+document.addEventListener("visibilitychange", () => { if (document.hidden) savePos(); });
+window.addEventListener("pagehide", savePos);
 let lastSave = 0;
 const capProg = $("#capProg"), seekBar = $("#seekBar"), tCur = $("#tCur"), tDur = $("#tDur");
 let lastCurSec = -1, lastDurSec = -1;
@@ -301,6 +348,35 @@ $("#shPlay").onclick = toggle;
 $("#heroBtn").onclick = () => { if (P.cur && P.cur.kind === "live") toggle(); else play(stationItem(STATIONS.find(s => s.id === store.get("lastStation", "cairo")) || STATIONS[0])); };
 $("#retryBtn").onclick = () => { P.retries = 0; load(false); };
 $("#shNext").onclick = () => next();
+$("#shRepeat").onclick = () => {
+  repeatOne = !repeatOne; store.set("repeatOne", repeatOne); paintRepeat();
+  track("repeat_one_toggle", { enabled: repeatOne });
+  toast(repeatOne ? "سيُكرَّر ما يُشغَّل الآن" : "أُوقف تكرار السورة");
+};
+/* Resume bridge for ux-enhancements.js (continue card + history list).
+   The old flow only clicked a matching [data-key] row in the DOM, which exists
+   for a surah only while that reciter's list is open — from the radio view or
+   for any history item that was not the very last one it dead-ended in a toast.
+   This plays the stored item directly: queue rebuilt from lastQueue when the
+   moshaf matches (so next/prev keep working), position restored by load()
+   from pos:<url>. Returns false only for items that cannot be played. */
+window.sakinaResume = item => {
+  if (!item || typeof item.url !== "string" || !/^https:\/\//.test(item.url)) return false;
+  const it = { kind: item.kind === "live" ? "live" : "file", key: String(item.key || ""), title: item.title || "تلاوة",
+    sub: item.sub || "", eyebrow: item.eyebrow || "", url: item.url, rec: item.rec, moshaf: item.moshaf, n: item.n };
+  if (P.cur && P.cur.key && P.cur.key === it.key) {
+    if (P.want) return true; // already playing this: resume is a no-op, not a pause
+    toggle(); return true;   // paused in place: keep currentTime, do not reload
+  }
+  const lq = store.get("lastQueue", null);
+  if (it.kind === "file" && it.moshaf && lq && lq.moshaf === it.moshaf && Array.isArray(lq.list) && lq.list.includes(it.n)) {
+    const q = lq.list.map(n => ({ kind: "file", key: `q:${lq.moshaf}:${n}`, title: "سورة " + (lq.names[n] || n), sub: lq.recName,
+      eyebrow: it.eyebrow, url: lq.server + String(n).padStart(3, "0") + ".mp3", rec: lq.rec, moshaf: lq.moshaf, n }));
+    const i = lq.list.indexOf(it.n);
+    play(q[i], q, i); return true;
+  }
+  play(it); return true;
+};
 $("#shPrev").onclick = prev;
 $("#shFwd").onclick = () => { audio.currentTime = Math.min((audio.duration || 0) - 1, audio.currentTime + 15); };
 $("#shBack").onclick = () => { audio.currentTime = Math.max(0, audio.currentTime - 15); };
@@ -463,6 +539,7 @@ function route() {
   swap();
   { const h = document.documentElement; h.style.scrollBehavior = "auto"; window.scrollTo(0, 0); h.style.scrollBehavior = ""; }
   if (!inited[v]) { inited[v] = true; INIT[v](); }
+  else if (v === "adhkar") applyAdhkarAuto();
   if (v === "prayer") tickPrayer();
   store.set("view", v);
   track("view_section", { section: v });
@@ -614,6 +691,7 @@ function renderRadios() {
   } else rowsHtml = `<div class="rows">` + stationRows + shown.map(radioRow).join("") + `</div>`;
   $("#radList").innerHTML = (shown.length || stationRows) ? rowsHtml : `<div class="empty">${radioFavOnly ? "لا توجد إذاعات مفضلة مطابقة." : "لا توجد إذاعة بهذا الاسم"}</div>`;
   $("#radMore").hidden = list.length <= radShown;
+  noteSearchResults("radio", $("#radSearch").value, list.length + favoriteStations.length);
   paint(P.state);
 }
 function showRadioSection(target) { const el = $(target); el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }
@@ -781,6 +859,7 @@ function renderRecs() {
   html += groups.map(g => `<section class="rgroup">${g.k ? `<div class="letter">${esc(g.k)}</div>` : ""}<div class="rows">${g.rows.map(row).join("")}</div></section>`).join("");
   $("#recList").innerHTML = (fam.length || shown.length) ? html : `<div class="empty">${recFavOnly ? "لا يوجد قراء مفضلون مطابقون." : "لا يوجد قارئ بهذا الاسم"}${rwSel !== "all" && RW.length > 1 ? ` في رواية ${esc(rwSel)}. <button class="link-btn" data-rw="all">ابحث في كل الروايات</button>` : ""}</div>`;
   $("#recMore").hidden = list.length <= recShown;
+  noteSearchResults("reciters", q, fam.length + shown.length);
 }
 $("#recSearch").addEventListener("input", debounce(() => { recShown = 25; renderRecs(); }, 150));
 $("#recSearch").addEventListener("input", debounce(e => { const q = e.target.value.trim(); if (q.length > 1) track("search", { area: "reciters" }); }, 1500));
@@ -815,6 +894,7 @@ function renderSuras() {
   const last = store.get("lastQ:" + m.id, null);
   const rb = $("#resumeBtn");
   if (last && SUWAR[last]) { rb.hidden = false; rb.textContent = "تابع من سورة " + SUWAR[last]; rb.dataset.sura = last; } else rb.hidden = true;
+  noteSearchResults("surahs", $("#suraSearch").value, list.length);
   paint(P.state);
 }
 $("#suraSearch").addEventListener("input", debounce(renderSuras, 120));
@@ -906,8 +986,22 @@ document.addEventListener("click", e => { if (e.target.closest(".fsUp")) setQs(q
 /* =========================================================
    ADHKAR
    ========================================================= */
-let period = (() => { const h = new Date().getHours(); return h >= 3 && h < 15 ? "m" : "e"; })();
-INIT.adhkar = () => { loadQuranFont(); if (!$("#adhContent").hidden) setPeriod(period); else { $("#adhTitle").textContent = "الأذكار"; $$("#v-adhkar .seg button").forEach(b => b.setAttribute("aria-selected", "false")); } };
+/* Adhkar auto-open: opening the view goes straight to the current period
+   instead of a chooser with nothing selected. Windows are local-clock
+   approximations (no prayer-time lookup on this path): 03:00-14:59 morning
+   (from around Fajr through midday/early afternoon), 15:00-02:59 evening
+   (from around Asr through the night). Recomputed on every entry to the view
+   so crossing a boundary while the app stays open is honoured — unless the
+   user picked a category manually this session, which always wins. */
+const adhkarAutoPeriod = (d = new Date()) => { const h = d.getHours(); return h >= 3 && h < 15 ? "m" : "e"; };
+let period = adhkarAutoPeriod();
+let adhManual = false;
+function applyAdhkarAuto() {
+  if (adhManual) return;
+  $("#adhContent").hidden = false;
+  setPeriod(adhkarAutoPeriod());
+}
+INIT.adhkar = () => { loadQuranFont(); applyAdhkarAuto(); };
 const adhKey = () => "adh:" + todayKey() + ":" + period;
 const EXTRA_ADHKAR = {
   sleep: [{ id: "sleep-name", c: 1, src: "صحيح البخاري", m: "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا" }],
@@ -981,7 +1075,7 @@ $("#adhList").onclick = e => {
   }
   adhProgress(st);
 };
-$$("#v-adhkar .seg button").forEach(b => b.onclick = () => { track("adhkar_period_select", { period: b.dataset.period }); $("#adhContent").hidden = false; setPeriod(b.dataset.period); });
+$$("#v-adhkar .seg button").forEach(b => b.onclick = () => { adhManual = true; track("adhkar_period_select", { period: b.dataset.period }); $("#adhContent").hidden = false; setPeriod(b.dataset.period); });
 $("#sleepReader").innerHTML = RUQYAH_RECITERS.map(r => `<option value="${esc(r.id)}">${esc(r.name)}</option>`).join("");
 $("#adhAudioPlay").onclick = () => {
   const morning = period === "m";

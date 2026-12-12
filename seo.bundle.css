@@ -193,6 +193,10 @@ body.seo-page{--dock-h:76px}
 .sp-live{color:var(--live);font-weight:500;display:inline-flex;align-items:center;gap:6px}
 .sp.playing .sp-live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--live);animation:pulse 1.4s infinite}
 .sp-state{color:var(--dim);font-size:var(--fs-xs)}
+.sp-repeat{width:44px;height:44px;min-width:44px;min-height:44px;flex:none;border-radius:50%;display:grid;place-items:center;color:var(--dim);border:1px solid var(--rule);background:var(--panel-2);cursor:pointer}
+.sp-repeat svg{width:20px;height:20px}
+.sp-repeat[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink);border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 55%,transparent)}
+.sp-repeat:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .box>.sp{margin-top:6px;background:var(--panel-2);border:1px solid var(--rule);border-radius:var(--r-md);padding:12px}
 .card .sp{width:auto;flex:none}
 .card .sp .sp-btn{width:40px;height:40px}

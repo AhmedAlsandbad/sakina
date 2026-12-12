@@ -62,6 +62,11 @@
 .seek input[type="range"]{min-height:32px;cursor:pointer}
 .ctrl{gap:12px;margin:12px 0 18px}
 .c-sm{width:50px;height:50px;background:color-mix(in srgb,var(--panel-2) 72%,transparent)}
+/* Repeat-one toggle: 44px target at every width; gold fill + ring when on so the
+   state reads in both themes (gold/ink tokens flip with the theme). */
+.c-sm.repeat-one{min-width:44px;min-height:44px;color:var(--dim)}
+.c-sm.repeat-one[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 55%,transparent),0 6px 18px color-mix(in srgb,var(--gold) 30%,transparent)}
+.c-sm.repeat-one:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .c-sm:not(:disabled):active{background:var(--panel-2)}
 .pb.big2{width:76px;height:76px;box-shadow:0 10px 30px color-mix(in srgb,var(--gold) 24%,transparent)}
 .sheet-row{gap:9px}

@@ -47,6 +47,118 @@
     reg.addEventListener("updatefound", function () { watch(reg.installing); });
     return reg;
   };
+  /* ---- audio engagement events (all pages, incl. the app player) ----
+     audio_play: first play per element (app player excluded: app-core sends
+       play/play_started for it).
+     audio_listen: how long a segment was actually listened to + how far into
+       the file playback got, sent on pause (only if >=10s listened and >=30s
+       since the last send for that element) and on ended (>=5s or >=90%
+       complete). Seconds and completion are bucketed, never exact.
+     audio_error: source HOST + MediaError code only (no path/query, which can
+       carry tokens), deduped per host+code for 60s, max 5 per page load —
+       the players retry, so one outage must not flood events. */
+  function contentType(a) {
+    var p = location.pathname;
+    if (a.id === "audio") {
+      try {
+        var last = JSON.parse(localStorage.getItem("sakina:lastItem") || "null"), k = last && last.key || "";
+        if (k.indexOf("q:") === 0) return "surah";
+        if (k.indexOf("r:") === 0) return "ruqyah";
+        if (k.indexOf("st:") === 0 || k.indexOf("rad:") === 0) return "radio";
+        if (last && last.kind) return last.kind === "live" ? "radio" : "audio";
+      } catch (e) {}
+      return "audio";
+    }
+    return p.indexOf("/radio/") === 0 ? "radio"
+      : p.indexOf("/surahs/") === 0 ? "surah"
+      : p.indexOf("/reciters/") === 0 ? "reciter_surah"
+      : p.indexOf("/ruqyah/") === 0 ? "ruqyah"
+      : "audio";
+  }
+  function itemLabel(a) {
+    if (a.id === "audio") {
+      var t = document.getElementById("shTitle");
+      if (t && t.textContent.trim()) return t.textContent.trim();
+      try { var last = JSON.parse(localStorage.getItem("sakina:lastItem") || "null"); if (last && last.title) return last.title; } catch (e) {}
+    }
+    var card = a.closest ? a.closest(".card") : null;
+    var label = card && card.querySelector("b") ? card.querySelector("b").textContent.trim() : "";
+    if (!label) { var h1 = document.querySelector("h1"); label = h1 ? h1.textContent.trim() : document.title; }
+    return label;
+  }
+  var played = typeof WeakSet === "function" ? new WeakSet() : null;
+  document.addEventListener("play", function (e) {
+    var a = e.target;
+    if (!a || a.tagName !== "AUDIO" || a.id === "audio") return;
+    if (played && played.has(a)) return;
+    if (played) played.add(a);
+    window.sakinaTrack("audio_play", { content_type: contentType(a), item_name: itemLabel(a), page_path: location.pathname });
+  }, true);
+
+  var listenState = typeof WeakMap === "function" ? new WeakMap() : null;
+  function bucketSeconds(sec) {
+    return sec < 10 ? "0-9" : sec < 30 ? "10-29" : sec < 60 ? "30-59" : sec < 180 ? "60-179" : sec < 600 ? "180-599" : "600+";
+  }
+  function bucketCompletion(pct) {
+    return pct == null ? "live_or_unknown" : pct < 25 ? "0-24" : pct < 50 ? "25-49" : pct < 75 ? "50-74" : pct < 90 ? "75-89" : "90-100";
+  }
+  function stateFor(a) {
+    var st = listenState && listenState.get(a);
+    if (!st) { st = { listened: 0, lastT: null, maxPos: 0, lastSent: 0, src: "" }; if (listenState) listenState.set(a, st); }
+    var src = a.currentSrc || a.src || "";
+    if (src !== st.src) { st.src = src; st.listened = 0; st.lastT = null; st.maxPos = 0; }
+    return st;
+  }
+  function sendListen(a, ended) {
+    if (!listenState) return;
+    var st = stateFor(a);
+    var d = a.duration, pct = isFinite(d) && d > 0 ? Math.min(100, Math.max(st.maxPos, a.currentTime || 0) / d * 100) : null;
+    var now = Date.now();
+    var worth = ended ? (st.listened >= 5 || (pct != null && pct >= 90)) : (st.listened >= 10 && now - st.lastSent >= 30000);
+    if (!worth) { if (ended) { st.listened = 0; st.maxPos = 0; st.lastT = null; } return; }
+    st.lastSent = now;
+    window.sakinaTrack("audio_listen", {
+      content_type: contentType(a), item_name: itemLabel(a), page_path: location.pathname,
+      listened_bucket: bucketSeconds(st.listened), completion_bucket: bucketCompletion(pct),
+      ended: !!ended, non_interaction: true
+    });
+    st.listened = 0; st.maxPos = 0; st.lastT = null;
+  }
+  document.addEventListener("timeupdate", function (e) {
+    var a = e.target;
+    if (!a || a.tagName !== "AUDIO" || !listenState) return;
+    var st = stateFor(a), t = a.currentTime || 0;
+    /* Only forward playback counts: seeks (big jumps either way) are ignored. */
+    if (st.lastT != null && !a.paused) { var delta = t - st.lastT; if (delta > 0 && delta < 2) st.listened += delta; }
+    st.lastT = t;
+    if (t > st.maxPos) st.maxPos = t;
+  }, true);
+  document.addEventListener("pause", function (e) {
+    var a = e.target;
+    if (a && a.tagName === "AUDIO" && !a.ended) sendListen(a, false);
+  }, true);
+  document.addEventListener("ended", function (e) {
+    var a = e.target;
+    if (a && a.tagName === "AUDIO") sendListen(a, true);
+  }, true);
+
+  var audioErrorsSent = 0, audioErrorSeen = {};
+  document.addEventListener("error", function (e) {
+    var a = e.target;
+    if (!a || a.tagName !== "AUDIO") return;
+    var src = a.currentSrc || a.src || "";
+    if (!src || audioErrorsSent >= 5) return;
+    var host = "";
+    try { host = new URL(src, location.href).hostname; } catch (err) { return; }
+    var code = a.error && a.error.code ? a.error.code : 0;
+    var key = host + "|" + code, now = Date.now();
+    if (audioErrorSeen[key] && now - audioErrorSeen[key] < 60000) return;
+    audioErrorSeen[key] = now; audioErrorsSent++;
+    window.sakinaTrack("audio_error", {
+      content_type: contentType(a), source_host: host, error_code: code,
+      page_path: location.pathname, non_interaction: true
+    });
+  }, true);
   if (!/^G-[A-Z0-9]{6,}$/.test(GA_ID) || GA_ID === "G-XXXXXXXXXX") return;
   if (location.hostname !== "sakinaquran.net" && location.hostname !== "www.sakinaquran.net") return;
 
@@ -74,21 +186,4 @@
     addEventListener(ev, loadGtag, { once: true, passive: true });
   });
 
-  var played = typeof WeakSet === "function" ? new WeakSet() : null;
-  document.addEventListener("play", function (e) {
-    var a = e.target;
-    if (!a || a.tagName !== "AUDIO" || a.id === "audio") return;
-    if (played && played.has(a)) return;
-    if (played) played.add(a);
-    var p = location.pathname;
-    var type = p.indexOf("/radio/") === 0 ? "radio"
-      : p.indexOf("/surahs/") === 0 ? "surah"
-      : p.indexOf("/reciters/") === 0 ? "reciter_surah"
-      : p.indexOf("/ruqyah/") === 0 ? "ruqyah"
-      : "audio";
-    var card = a.closest ? a.closest(".card") : null;
-    var label = card && card.querySelector("b") ? card.querySelector("b").textContent.trim() : "";
-    if (!label) { var h1 = document.querySelector("h1"); label = h1 ? h1.textContent.trim() : document.title; }
-    window.sakinaTrack("audio_play", { content_type: type, item_name: label, page_path: p });
-  }, true);
 })();
