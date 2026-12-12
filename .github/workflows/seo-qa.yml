@@ -25,6 +25,8 @@ jobs:
         run: python scripts/prerender_stations.py --check
       - name: Check content-hashed asset versions
         run: python scripts/version_assets.py --check
+      - name: Check generated pages match structured data
+        run: python scripts/generate_pages.py --check
       - name: Run static SEO checks
         run: python scripts/seo_qa.py
       - name: Check duplicate structured data

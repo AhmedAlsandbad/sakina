@@ -110,6 +110,16 @@ def linked_page_url(href: str, source: Path) -> str | None:
 def main() -> int:
     errors: list[str] = []
     warnings: list[str] = []
+
+    # Generated pages must match their structured data (scripts/data/).
+    import subprocess
+    gen = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "generate_pages.py"), "--check"],
+        capture_output=True, text=True)
+    print(gen.stdout.strip())
+    if gen.returncode != 0:
+        errors.append("generated pages differ from scripts/data/ "
+                      "(run python3 scripts/generate_pages.py)")
     titles: dict[str, str] = {}
     canonicals: dict[str, str] = {}
     indexable_urls: set[str] = set()
