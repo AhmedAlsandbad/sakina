@@ -24,6 +24,13 @@
     const h1 = document.querySelector("h1"); return h1 ? h1.textContent.trim() : document.title;
   };
   let current = null;
+  /* Repeat-one-surah, shared persisted preference with the app player
+     (app-core.js "sakina:repeatOne"). File playback only: live streams get
+     no button. All repeat buttons on the page stay in sync. */
+  const REPEAT_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2.5 3.5 3.5L17 9.5"/><path d="M20.5 6H8a4 4 0 0 0-4 4v1"/><path d="m7 21.5-3.5-3.5L7 14.5"/><path d="M3.5 18H16a4 4 0 0 0 4-4v-1"/><text x="12" y="15" font-size="7" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none">1</text></svg>';
+  let repeatOne = false;
+  try { repeatOne = JSON.parse(localStorage.getItem("sakina:repeatOne")) === true; } catch (e) {}
+  const paintRepeatButtons = () => document.querySelectorAll(".sp-repeat").forEach(b => b.setAttribute("aria-pressed", String(repeatOne)));
 
   document.querySelectorAll(".seo-content audio").forEach(a => {
     let src = a.getAttribute("src") || (a.querySelector("source") || {}).src || "";
@@ -36,6 +43,24 @@
     a.replaceWith(wrap); wrap.appendChild(a);
     const btn = wrap.querySelector(".sp-btn"), state = wrap.querySelector(".sp-state"), bar = wrap.querySelector("input"),
       cur = wrap.querySelector(".t-cur"), dur = wrap.querySelector(".t-dur"), card = wrap.closest(".card");
+    if (!live && !card) {
+      const rb = document.createElement("button");
+      rb.type = "button"; rb.className = "sp-repeat"; rb.innerHTML = REPEAT_ICON;
+      rb.setAttribute("aria-pressed", String(repeatOne));
+      rb.setAttribute("aria-label", "تكرار السورة الحالية"); rb.title = "تكرار السورة الحالية";
+      rb.addEventListener("click", () => {
+        repeatOne = !repeatOne;
+        try { localStorage.setItem("sakina:repeatOne", JSON.stringify(repeatOne)); } catch (e) {}
+        paintRepeatButtons();
+        if (window.sakinaTrack) window.sakinaTrack("repeat_one_toggle", { enabled: repeatOne, page_path: location.pathname });
+      });
+      wrap.appendChild(rb);
+    }
+    const restartIfRepeat = () => {
+      if (!repeatOne || live) return false;
+      a.currentTime = 0; set("loading"); a.play().catch(() => retry());
+      return true;
+    };
     const set = st => {
       btn.innerHTML = st === "playing" ? IC.pause : st === "loading" ? IC.load : IC.play;
       btn.setAttribute("aria-label", (st === "playing" ? "إيقاف " : "تشغيل ") + title);
@@ -65,6 +90,7 @@
     const match = src.match(/^(https:\/\/cdn\.mp3quran\.net\/audio\/[^/]+\/r\d+\/)(\d{3})\.mp3$/i);
     const detailPage = /^\/reciters\/[^/]+\/[^/]+\/$/.test(location.pathname);
     if (match && detailPage) {
+      a.dataset.sequenced = "1";
       const base = match[1]; let number = +match[2], list = [], names = {}, reciterName = "", loadingList = null, listFailed = false, advancing = false;
       const seq = document.createElement("div");
       seq.className = "chips sp-sequence";
@@ -123,11 +149,14 @@
       // After a failed load, "next" is the retry button: reload the list only, without
       // also jumping to (and playing) the next surah. Any other next click advances.
       next.addEventListener("click", () => { if (listFailed) prepare(); else advance(1); });
-      a.addEventListener("ended", () => advance(1));
+      a.addEventListener("ended", () => { if (!restartIfRepeat()) advance(1); });
       // First play starts the catalogue fetch in parallel with the audio, so
       // auto-advance and prev/next are ready long before the surah ends.
       a.addEventListener("play", () => { if (!list.length) prepare(); });
     }
+    /* Non-detail file players have no advance handler; repeat restarts here.
+       Detail players set a.dataset.sequenced below and handle ended there. */
+    if (!live) a.addEventListener("ended", () => { if (!a.dataset.sequenced && repeatOne) restartIfRepeat(); });
     a.addEventListener("playing", () => set("playing"));
     a.addEventListener("waiting", () => set("loading"));
     a.addEventListener("pause", () => set("idle"));
