@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+"""Data-driven generator for Sakina's 268 SEO pages + sitemap.xml.
+
+Source of truth (edit these, not the HTML):
+  scripts/data/pages.json       per-page SEO fields, JSON-LD, shell variant,
+                                <main> content, sitemap entry
+  scripts/data/shell.json       header/footer/dock templates
+  scripts/data/registries.json  reciters/surahs/prayer/adhkar/radio
+                                (surah text/fadl/tafsir slots are null
+                                until that content phase; no text yet)
+
+    python3 scripts/generate_pages.py           # rewrite pages + sitemap
+    python3 scripts/generate_pages.py --check   # fail if generated != committed
+                                                # (wired into seo_qa.py + CI)
+
+The homepage (index.html, the app) is not generated; only its sitemap entry
+is. Asset ?v= values are filled from current content hashes / pinned icon
+versions exactly as scripts/version_assets.py writes them, so a hash bump
+never makes --check stale. The head is emitted in one normalized form
+(attribute order); title/description/robots/canonical/OG/Twitter/JSON-LD
+values come from the data verbatim. Hafs-only is enforced: any riwaya
+mention in page content must be حفص.
+"""
+from __future__ import annotations
+
+import html
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "scripts" / "data"
+SITE = "https://sakinaquran.net"
+sys.path.insert(0, str(ROOT / "scripts"))
+import version_assets  # noqa: E402
+
+
+def asset_v(path: str) -> str:
+    f = ROOT / path.lstrip("/")
+    if f.suffix in version_assets.HASHED_EXT:
+        return version_assets.sha8(f.read_bytes())
+    return version_assets.load_pins()[path]["v"]
+
+
+def fill(text: str) -> str:
+    return re.sub(r"\{\{v:([^}]+)\}\}", lambda m: asset_v(m.group(1)), text)
+
+
+def esc(value: str) -> str:
+    return html.escape(value, quote=True)
+
+
+HEAD_ASSETS = """<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5efe0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071512">
+<link rel="icon" href="/favicon.ico?v={{v:/favicon.ico}}" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v={{v:/favicon.svg}}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v={{v:/apple-touch-icon.png}}">
+<link rel="manifest" href="/manifest.webmanifest">
+{preconnect}<link rel="preload" href="/fonts/readex-pro-400-arabic.woff2?v={{v:/fonts/readex-pro-400-arabic.woff2}}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/aref-ruqaa-700-arabic-subset.woff2?v={{v:/fonts/aref-ruqaa-700-arabic-subset.woff2}}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts.css?v={{v:/fonts.css}}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/fonts.css?v={{v:/fonts.css}}"></noscript>
+<link rel="stylesheet" href="/seo.bundle.css?v={{v:/seo.bundle.css}}" data-sakina-ui-refresh="1">
+<script src="/analytics.js?v={{v:/analytics.js}}" defer></script>
+<script>try{var t=localStorage.getItem("sakina:theme");if(t)document.documentElement.dataset.theme=JSON.parse(t)}catch(e){}</script>
+"""
+
+
+def render_page(page: dict, shell: dict) -> str:
+    og, tw = page["og"], page["twitter"]
+    head = [
+        "<!doctype html>",
+        '<html lang="ar" dir="rtl">',
+        "<head>",
+        '<meta charset="utf-8">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
+        f"<title>{esc(page['title'])}</title>",
+        f'<meta name="description" content="{esc(page["description"])}">',
+        f'<meta name="robots" content="{esc(page["robots"])}">',
+        f'<link rel="canonical" href="{esc(page["canonical"])}">',
+    ]
+    if og["type"]:
+        head.append(f'<meta property="og:type" content="{esc(og["type"])}">')
+    if og["title"]:
+        head.append(f'<meta property="og:title" content="{esc(og["title"])}">')
+    head += [
+        f'<meta property="og:description" content="{esc(og["description"])}">',
+        f'<meta property="og:url" content="{esc(og["url"])}">',
+        f'<meta property="og:image" content="{esc(og["image"])}">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        '<meta property="og:image:alt" content="سكينة قرآن: إذاعة القرآن الكريم بث مباشر والرقية الشرعية والأذكار">',
+        '<meta property="og:site_name" content="سكينة قرآن">',
+        '<meta property="og:locale" content="ar_AR">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        f'<meta name="twitter:title" content="{esc(tw["title"])}">',
+        f'<meta name="twitter:description" content="{esc(tw["description"])}">',
+        f'<meta name="twitter:image" content="{esc(tw["image"])}">',
+        '<script type="application/ld+json">'
+        + json.dumps(page["schema"], ensure_ascii=False, separators=(",", ":"))
+        + "</script>",
+    ]
+    preconnect = "".join(
+        f'<link rel="preconnect" href="{href}"{" crossorigin" if cors else ""}>\n'
+        for href, cors in page["preconnect"])
+    assets = fill(HEAD_ASSETS.replace("{preconnect}", preconnect))
+    extra = "".join(fill(line) + "\n" for line in page["head_extra"])
+    header = fill(shell["headers"][page["shell"]["header"]])
+    footer = fill(shell["footers"][page["shell"]["footer"]])
+    dock = fill(shell["dock"]) if page["shell"]["dock"] else ""
+    seo_js = f'<script src="/seo.js?v={asset_v("/seo.js")}" defer></script>\n'
+    tail = ("\n" + dock + seo_js) if dock else ("\n" + seo_js)
+    return ("\n".join(head) + "\n" + assets + extra + "</head>\n"
+            '<body class="seo-page">\n' + header + page["main_html"]
+            + footer + tail + "</body>\n</html>\n")
+
+
+def render_sitemap(data: dict) -> str:
+    entries = [(data["home_sitemap"], SITE + "/")]
+    entries += [(p["sitemap"], SITE + "/" + p["path"] + "/") for p in data["pages"]]
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+             "<!-- IndexNow enabled for changed URL discovery. -->",
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for entry, url in sorted(entries, key=lambda e: e[0]["order"]):
+        priority = (f"<priority>{entry['priority']}</priority>"
+                    if entry["priority"] else "")
+        lines.append(f"<url><loc>{url}</loc><lastmod>{entry['lastmod']}</lastmod>"
+                     f"{priority}</url>")
+    lines.append("</urlset>")
+    return "\n".join(lines) + "\n"
+
+
+def validate(data: dict, registries: dict) -> list[str]:
+    errors = []
+    pages = {p["path"]: p for p in data["pages"]}
+    if len(pages) != len(data["pages"]):
+        errors.append("duplicate page paths in pages.json")
+    for p in data["pages"]:
+        if p["canonical"] != f"{SITE}/{p['path']}/":
+            errors.append(f"{p['path']}: canonical {p['canonical']}")
+        for riwaya in re.findall(r"رواية\s+([؀-ۿ]+)", p["main_html"]):
+            if riwaya not in ("حفص", "المعتمدة"):
+                errors.append(f"{p['path']}: non-Hafs riwaya mention {riwaya!r}")
+    for r in registries["reciters"]:
+        if f"reciters/{r['slug']}" not in pages:
+            errors.append(f"reciter {r['slug']}: hub page missing")
+        for s in r["surah_pages"]:
+            detail = pages.get(f"reciters/{r['slug']}/{s}")
+            if not detail:
+                errors.append(f"reciter {r['slug']}/{s}: detail page missing")
+            elif r["audio"].get(s) not in detail["main_html"]:
+                errors.append(f"reciter {r['slug']}/{s}: registry audio not in page")
+    for s in registries["surahs"]:
+        for slot in ("text", "fadl", "tafsir"):
+            if slot not in s or not (s[slot] is None or isinstance(s[slot], str)):
+                errors.append(f"surah {s['slug']}: {slot} slot missing/not null-or-text")
+        if s["stated_reciter_count"] != len(s["reciters"]):
+            errors.append(f"surah {s['slug']}: stated count "
+                          f"{s['stated_reciter_count']} != {len(s['reciters'])} reciters")
+        if f"surahs/{s['slug']}" not in pages:
+            errors.append(f"surah {s['slug']}: hub page missing")
+    return errors
+
+
+def main() -> int:
+    check = "--check" in sys.argv
+    data = json.loads((DATA / "pages.json").read_text(encoding="utf-8"))
+    shell = json.loads((DATA / "shell.json").read_text(encoding="utf-8"))
+    registries = json.loads((DATA / "registries.json").read_text(encoding="utf-8"))
+
+    errors = validate(data, registries)
+    outputs = {f"{p['path']}/index.html": render_page(p, shell) for p in data["pages"]}
+    outputs["sitemap.xml"] = render_sitemap(data)
+
+    changed = []
+    for rel, text in sorted(outputs.items()):
+        target = ROOT / rel
+        current = target.read_text(encoding="utf-8") if target.exists() else None
+        if current != text:
+            changed.append(rel)
+            if not check:
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(text, encoding="utf-8")
+
+    for e in errors:
+        print(f"ERROR: {e}")
+    if check:
+        if changed:
+            print(f"generate_pages --check: {len(changed)} file(s) differ from data:")
+            for rel in changed[:20]:
+                print(f"  {rel}")
+            print("Run: python3 scripts/generate_pages.py")
+        else:
+            print(f"generate_pages --check: {len(outputs)} generated files match committed")
+        return 1 if (changed or errors) else 0
+    print(f"generate_pages: wrote {len(changed)} changed file(s) "
+          f"of {len(outputs)} generated")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
