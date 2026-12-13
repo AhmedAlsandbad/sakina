@@ -1,10 +1,13 @@
 // Sakina Quran service worker: app shell, Web Push and reminder checks.
-const V = "sakina-f6abd261";
+const V = "sakina-25bea5d5";
 // Runtime and font caches keep their names across releases so a deploy does not wipe them.
 const RT = "sakina-rt";
 const RT_MAX = 150;
 const FONTS = "sakina-fonts";
 const FONTS_MAX = 40;
+// Mushaf page images: never precached (604 pages); runtime cache-first, capped.
+const MUSHAF = "sakina-mushaf";
+const MUSHAF_MAX = 60;
 const PREF_CACHE = "sakina-reminders-v1";
 const PREF_URL = "/__sakina/reminder-settings";
 const STATE_URL = "/__sakina/reminder-state";
@@ -90,7 +93,7 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(key => ![V, PREF_CACHE, RT, FONTS].includes(key)).map(key => caches.delete(key))))
+      .then(keys => Promise.all(keys.filter(key => ![V, PREF_CACHE, RT, FONTS, MUSHAF].includes(key)).map(key => caches.delete(key))))
       .then(dropStalePages)
       .then(() => self.clients.claim())
   );
@@ -151,8 +154,13 @@ self.addEventListener("fetch", event => {
     return;
   }
 
+  const isMushafPage = url.pathname.startsWith("/mushaf/pages/");
   event.respondWith(
     caches.match(request).then(cached => cached || fetch(request).then(response => {
+      if (isMushafPage && response.ok && response.type === "basic") {
+        keepAlive(putCapped(MUSHAF, MUSHAF_MAX, request, response.clone()));
+        return response;
+      }
       if (isFont) {
         // Google Fonts CSS/woff2 are stable per URL; opaque responses are allowed only here.
         if (response.ok || response.type === "opaque") keepAlive(putCapped(FONTS, FONTS_MAX, request, response.clone()));

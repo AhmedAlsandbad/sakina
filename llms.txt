@@ -11,6 +11,7 @@ Alternate brand names: سكينة, Sakina Quran, SakinaQuran
 
 - [الصفحة الرئيسية](https://sakinaquran.net/): إذاعة القرآن الكريم والوصول إلى أقسام سكينة الرئيسية.
 - [القرآن الكريم](https://sakinaquran.net/quran/): المصحف والاستماع والوصول إلى القراء والسور.
+- [المصحف المدني](https://sakinaquran.net/mushaf/): قراءة المصحف المدني بصفحاته الـ604 مع فهرس السور والأجزاء وشرائط القراءة.
 - [قراء القرآن](https://sakinaquran.net/reciters/): صفحات القراء والتلاوات المرتبطة بهم.
 - [سور القرآن](https://sakinaquran.net/surahs/): صفحات السور الـ114: نص كامل بالتشكيل واستماع وفضل حيث ثبت.
 - [إذاعات القرآن](https://sakinaquran.net/radio/): دليل إذاعات القرآن المباشرة.

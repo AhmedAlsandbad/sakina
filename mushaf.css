@@ -1,0 +1,39 @@
+/* Madina mushaf reader (/mushaf/) — Phase E. Page image stays on cream in
+   both themes; the frame/furniture follow the site theme. */
+.mr{max-width:640px;margin:0 auto}
+.mr-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.mr-bar button,.mr-nav button{font-family:var(--f-body);font-size:.92rem;padding:9px 16px;border-radius:999px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer;min-height:44px}
+.mr-bar button[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink);border-color:var(--gold);font-weight:700}
+.mr-bar button:focus-visible,.mr-nav button:focus-visible,.mr-index button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.mr-frame{position:relative;background:#f8f2df;border:2px solid #b08d3e;border-radius:10px;box-shadow:0 0 0 5px #f8f2df,0 0 0 7px #b08d3e,0 14px 34px rgba(0,0,0,.28);padding:10px 12px 12px;color:#2b2110}
+html[data-theme="dark"] .mr-frame{box-shadow:0 0 0 5px #efe6cd,0 0 0 7px #8a6d2f,0 14px 34px rgba(0,0,0,.6)}
+.mr-head{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #c9ab63;padding:2px 4px 8px;font-size:.86rem;color:#5c4a1e}
+.mr-head b{font-family:var(--f-naskh);font-size:1rem;color:#2b2110}
+.mr-head .mr-pageno{background:#14532d;color:#f8f2df;border-radius:999px;padding:1px 12px;font-weight:700}
+.mr-stage{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.mr-stage img{display:block;width:100%;height:auto;aspect-ratio:900/1456;background:#f8f2df;mix-blend-mode:multiply}
+.mr-ribbon{position:absolute;top:0;inset-inline-start:22px;width:26px;height:64px;background:#b91c1c;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);display:none;z-index:2}
+.mr-frame.bookmarked .mr-ribbon{display:block}
+.mr-loading{position:absolute;inset:0;display:grid;place-items:center;color:#5c4a1e;font-size:.95rem}
+.mr-loading[hidden]{display:none}
+.mr-foot{text-align:center;border-top:1px solid #c9ab63;padding-top:7px;font-size:.82rem;color:#5c4a1e}
+.mr-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0 6px}
+.mr-nav button{flex:1}
+.mr-nav button:disabled{opacity:.4;cursor:default}
+.mr-juz{display:flex;align-items:center;gap:10px;margin:10px 2px;font-size:.9rem;color:var(--dim)}
+.mr-juz input[type=range]{flex:1;accent-color:var(--gold);min-height:44px}
+.mr-panel{border:1px solid var(--rule);border-radius:14px;background:var(--panel);padding:14px;margin:12px 0}
+.mr-panel[hidden]{display:none}
+.mr-panel h2{margin:0 0 10px;font-size:1.05rem}
+.mr-index{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;max-height:52vh;overflow:auto}
+.mr-index button{display:flex;justify-content:space-between;gap:6px;font-family:var(--f-body);font-size:.9rem;padding:9px 10px;border:1px solid var(--rule);border-radius:10px;background:transparent;color:var(--ink);cursor:pointer;min-height:44px;text-align:start}
+.mr-index button small{color:var(--dim)}
+.mr-index button.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.mr-marks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.mr-marks li{display:flex;gap:6px}
+.mr-marks button{flex:1;font-family:var(--f-body);font-size:.92rem;padding:10px;border:1px solid var(--rule);border-radius:10px;background:transparent;color:var(--ink);cursor:pointer;min-height:44px;text-align:start}
+.mr-marks .mr-del{flex:0 0 48px;text-align:center;color:#b91c1c}
+.mr-empty{color:var(--dim);font-size:.92rem}
+.mr-credit{font-size:.82rem;color:var(--dim);text-align:center;margin:16px auto 4px;max-width:560px;line-height:1.9}
+.mr-listen-state{font-size:.85rem;color:var(--dim);text-align:center;min-height:1.2em}
+@media (prefers-reduced-motion:reduce){.mr *{transition:none!important}}
