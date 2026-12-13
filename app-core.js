@@ -337,7 +337,10 @@ function savePos() {
   const it = P.cur;
   if (!it || it.kind !== "file") return;
   const t = audio.currentTime, d = audio.duration;
-  if (t > 5 && (!isFinite(d) || !d || t < d - 5)) store.set("pos:" + it.url, t);
+  if (t > 5 && (!isFinite(d) || !d || t < d - 5)) {
+    store.set("pos:" + it.url, t);
+    if (isFinite(d) && d > 0) store.set("dur:" + it.url, d); // continue card remaining time
+  }
 }
 audio.addEventListener("pause", savePos);
 document.addEventListener("visibilitychange", () => { if (document.hidden) savePos(); });
@@ -355,7 +358,7 @@ audio.addEventListener("timeupdate", () => {
     if (ds !== lastDurSec) { lastDurSec = ds; tDur.textContent = fmt(d); }
   }
   capProg.style.transform = "scaleX(" + (d ? Math.min(1, t / d) : 0) + ")";
-  if (d > 240 && Date.now() - lastSave > 5000) { lastSave = Date.now(); store.set("pos:" + it.url, t); }
+  if (d > 240 && Date.now() - lastSave > 5000) { lastSave = Date.now(); store.set("pos:" + it.url, t); store.set("dur:" + it.url, d); }
   if (d && "mediaSession" in navigator && navigator.mediaSession.setPositionState && Date.now() - (P.posT || 0) > 2000) {
     P.posT = Date.now(); try { navigator.mediaSession.setPositionState({ duration: d, position: Math.min(t, d), playbackRate: audio.playbackRate || 1 }); } catch (e) {} }
 });
@@ -583,6 +586,7 @@ function route() {
   { const h = document.documentElement; h.style.scrollBehavior = "auto"; window.scrollTo(0, 0); h.style.scrollBehavior = ""; }
   if (!inited[v]) { inited[v] = true; INIT[v](); }
   else if (v === "adhkar") applyAdhkarAuto();
+  else if (v === "quran") refreshShelves();
   if (v === "prayer") tickPrayer();
   store.set("view", v);
   track("view_section", { section: v });
@@ -833,18 +837,122 @@ const CALM = ["عمر بن ضياء الدين", "عبد الرحمن مسعد",
   "عبدالله الخلف", "هيثم الجدعاني", "بدر التركي", "ماجد الزامل", "صالح الهبدان", "عمر الدريويز", "فهد الكندري",
   "عبدالرحمن الماجد", "ناصر العصفور", "عبدالله الموسى", "أحمد ديبان", "رامي الدعيس", "عبدالرحمن العوسي"];
 let calmIds = new Set();let RECITERS = [], SUWAR = {}, RW = [], rwSel = store.get("rw", "حفص عن عاصم"), recShown = 25, curRec = null, curMoshaf = null;
+/* Phase F reciter shelves. Members are catalogue ids (mp3quran), every one
+   verified to carry a Hafs moshaf, so the Hafs-only catalogue filter above
+   is the gate: an id that ever loses its Hafs moshaf simply drops off its
+   shelf instead of showing a dead card. No reciter appears twice in the
+   default view: shelf members (curated + calm + picks) are excluded from
+   the «الأشهر» rail and the alphabetical list, while search and the
+   favorites filter still find them there. */
+const REC_PHOTOS = { 54: "abdulrahman-al-sudais", 31: "saud-al-shuraim", 102: "maher-al-muaiqly",
+  92: "yasser-al-dosari", 86: "nasser-al-qatami", 74: "ali-al-hudhaifi", 62: "abdullah-al-juhani",
+  217: "bandar-balila", 221: "raad-al-kurdi", 253: "islam-sobhi", 51: "abdulbasit-abdulsamad" };
+/* Photo cards use ONLY the verified Wikimedia Commons photos credited in
+   /sources/#reciter-photos. Everyone else gets the typographic card in the
+   same frame, so the mix reads as one design, not missing images. */
+const SHELVES = [
+  { key: "greats", rail: "#greatsRail", shelf: "#greatsShelf",
+    ids: [54, 31, 102, 123, 92, 30, 4, 86, 74, 62, 217, 43, 21, 17, 221, 253] },
+  { key: "pioneers", rail: "#pioneersRail", shelf: "#pioneersShelf",
+    ids: [241, 51, 118, 112, 125, 121, 106, 109, 76, 111] }
+];
+let shelfIds = new Set(), picksIds = new Set();
+function recCard(r, sub) {
+  const slug = REC_PHOTOS[r.id];
+  const art = slug
+    ? `<span class="rec-art"><img src="/reciters/photos/${slug}.webp" alt="صورة القارئ ${esc(r.name)}" width="320" height="400" loading="lazy" decoding="async"></span>`
+    : `<span class="rec-art typo" aria-hidden="true"><span class="typo-mono">${esc(monogram(r.name))}</span><span class="typo-rule"></span><span class="typo-name">${esc(r.name)}</span></span>`;
+  return `<button class="rec-card" role="listitem" data-rec="${r.id}" style="--h:${avatarHue(r.id)}" aria-label="فتح مصحف ${esc(r.name)}">${art}<b>${esc(r.name)}</b><small>${sub}</small></button>`;
+}
+const surahSub = r => {
+  const surahs = Math.max(...r.moshaf.map(m => m.list.length));
+  return `${ard(surahs)} سورة${r.moshaf.some(m => m.type === "تلاوات مختارة") ? " · مختارة" : ""}`;
+};
+/* Shelves hide while searching or filtering favorites, exactly like the
+   calm-voices shelf always has: search results are the whole catalogue. */
+function updateShelfVisibility() {
+  const searching = !!norm($("#recSearch").value) || recFavOnly;
+  SHELVES.forEach(s => { $(s.shelf).hidden = searching || !$(s.rail).children.length; });
+  $("#picksShelf").hidden = searching || !$("#picksRail").children.length;
+  $("#calmShelf").hidden = searching || !$("#calmRail").children.length;
+  const cc = $("#continueCard");
+  cc.hidden = searching || !cc.dataset.ready;
+  $("#shelfCredits").hidden = searching || (!$("#greatsRail").children.length && !$("#pioneersRail").children.length);
+}
+function renderPicks() {
+  /* «مختارات لك» is built only from this device: recent listening first,
+     then favorite reciters. Anyone already on a curated/calm shelf is
+     skipped (no duplicates), and the shelf hides when nothing is left. */
+  const seen = new Set([...shelfIds, ...calmIds]), picks = [];
+  const add = (id, why) => {
+    id = +id; if (!id || seen.has(id)) return;
+    const r = RECITERS.find(x => x.id === id); if (!r) return;
+    seen.add(id); picks.push({ r, why });
+  };
+  (store.get("history", []) || []).forEach(it => { if (it && it.rec) add(it.rec, "من استماعك الأخير"); });
+  (favs.reciter || []).forEach(id => add(id, "من قرّائك المفضلين"));
+  const last = store.get("lastRec", null); if (last) add(last.rec, "آخر قارئ استمعت إليه");
+  const shown = picks.slice(0, 12);
+  picksIds = new Set(shown.map(({ r }) => r.id));
+  $("#picksRail").innerHTML = shown.map(({ r, why }) => recCard(r, why)).join("");
+}
+let continueProbeUrl = "";
+function renderContinueCard() {
+  const card = $("#continueCard"), item = store.get("lastItem", null);
+  const pos = item && item.url ? +store.get("pos:" + item.url, 0) || 0 : 0;
+  if (!item || item.kind !== "file" || !item.url || pos <= 5) {
+    card.dataset.ready = ""; card.innerHTML = ""; card.hidden = true; return;
+  }
+  const dur = +store.get("dur:" + item.url, 0) || 0;
+  const remain = dur > pos ? dur - pos : 0;
+  const pct = dur ? Math.min(100, Math.round(pos / dur * 100)) : 0;
+  card.dataset.ready = "1";
+  card.innerHTML = `<button class="continue-btn" type="button" aria-label="استكمل الاستماع إلى ${esc(item.title || "التلاوة الأخيرة")} بصوت ${esc(item.sub || "")}">
+    <span class="continue-play" aria-hidden="true">${IC.play}</span>
+    <span class="continue-copy"><small>استكمل الاستماع</small><b>${esc(item.title || "التلاوة الأخيرة")}</b><span>${esc(item.sub || "")}${remain ? ` · تبقّى ${fmt(remain)}` : ` · توقفت عند ${fmt(pos)}`}</span>${dur ? `<span class="continue-bar" aria-hidden="true"><i style="width:${pct}%"></i></span>` : ""}</span></button>`;
+  /* Duration is stored whenever a position is saved (dur:<url>); for a
+     position saved before that existed, probe the file metadata once so
+     the remaining time is real, never estimated. */
+  if (!dur && continueProbeUrl !== item.url) {
+    continueProbeUrl = item.url;
+    const a = new Audio(); a.preload = "metadata";
+    a.onloadedmetadata = () => {
+      if (isFinite(a.duration) && a.duration > 0) {
+        store.set("dur:" + item.url, a.duration);
+        if ($("#continueCard").dataset.ready) { renderContinueCard(); updateShelfVisibility(); }
+      }
+      a.removeAttribute("src");
+    };
+    a.onerror = () => {};
+    a.src = item.url;
+  }
+}
 function renderShelf() {
   calmIds = new Set();
-  const cards = CALM.map(name => {
+  $("#calmRail").innerHTML = CALM.map(name => {
     const r = RECITERS.find(x => tight(x.name) === tight(name));
     if (!r) { console.warn("calm shelf: reciter not in catalogue:", name); return ""; }
     calmIds.add(r.id);
-    const surahs = Math.max(...r.moshaf.map(m => m.list.length));
-    const picked = r.moshaf.some(m => m.type === "تلاوات مختارة");
-    return `<button class="calm-card" role="listitem" data-rec="${r.id}" style="--h:${avatarHue(r.id)}" aria-label="فتح مصحف ${esc(r.name)}"><span class="av">${esc(monogram(r.name))}</span><b>${esc(r.name)}</b><small>${ard(surahs)} سورة${picked ? " · مختارة" : ""}</small></button>`;
+    return recCard(r, surahSub(r));
   }).join("");
-  $("#calmRail").innerHTML = cards;
-  $("#calmShelf").hidden = !cards || !!norm($("#recSearch").value) || recFavOnly;
+  shelfIds = new Set();
+  SHELVES.forEach(s => {
+    $(s.rail).innerHTML = s.ids.map(id => {
+      const r = RECITERS.find(x => x.id === id);
+      if (!r) { console.warn("reciter shelf: id not in Hafs catalogue:", s.key, id); return ""; }
+      shelfIds.add(r.id);
+      return recCard(r, surahSub(r));
+    }).join("");
+  });
+  renderPicks();
+  renderContinueCard();
+  updateShelfVisibility();
+}
+/* Picks/continue follow local state (favorites toggled, listening done),
+   so they re-render whenever the picker is shown again. */
+function refreshShelves() {
+  if (!RECITERS.length) return;
+  renderPicks(); renderContinueCard(); renderRecs();
 }
 const rwKey = name => name.split(" - ")[0].replace(/^برواية\s+/, "").replace(/\s+/g, " ").replace(/\s*-[^-]*-\s*$/, "").trim();
 const mType = name => (name.split(" - ")[1] || "").trim();
@@ -893,12 +1001,13 @@ function renderRw() {
 $("#rwChips").onclick = e => { const b = e.target.closest("[data-rw]"); if (!b) return; rwSel = b.dataset.rw; track("riwaya_select", { riwaya: rwSel }); store.set("rw", rwSel); recShown = 25; renderRw(); renderRecs(); };
 function renderRecs() {
   const q = norm($("#recSearch").value);
-  $("#calmShelf").hidden = !!q || recFavOnly || !$("#calmRail").children.length;
+  updateShelfVisibility();
   let list = RECITERS.filter(r => (!recFavOnly || isFavorite("reciter", r.id)) && (rwSel === "all" || r.moshaf.some(m => rwGroup(m.rw) === rwSel)) && matches(q, r.name));
   $("#recCount").textContent = ard(list.length) + " قارئ";
-  /* shelf members live on the shelf in the default view (no visible
-     duplication); search and favorites still find them in the list */
-  if (!q && !recFavOnly) list = list.filter(r => !calmIds.has(r.id));
+  /* shelf members live on their shelf in the default view (no visible
+     duplication in the rail or the list); search and favorites still
+     find them in the list */
+  if (!q && !recFavOnly) list = list.filter(r => !calmIds.has(r.id) && !shelfIds.has(r.id) && !picksIds.has(r.id));
   let fam = [];
   if (q) list.sort((a, b) => (tight(b.name).startsWith(q.replace(/\s+/g, "")) - tight(a.name).startsWith(q.replace(/\s+/g, ""))) || ((a.fam < 0 ? 99 : a.fam) - (b.fam < 0 ? 99 : b.fam)));
   else { fam = list.filter(r => r.fam >= 0).sort((a, b) => a.fam - b.fam).slice(0, 12); const featured = new Set(fam.map(r => r.id)); list = list.filter(r => !featured.has(r.id)); }
@@ -924,11 +1033,23 @@ $("#recSearch").addEventListener("input", debounce(() => { recShown = 25; render
 $("#recSearch").addEventListener("input", debounce(e => { const q = e.target.value.trim(); if (q.length > 1) track("search", { area: "reciters" }); }, 1500));
 $("#recMore").onclick = () => { recShown += 60; renderRecs(); };
 $("#recList").onclick = e => {
-  const f = e.target.closest("[data-fav-kind]"); if (f) { toggleFavorite(f.dataset.favKind, f.dataset.favId); renderRecs(); return; }
+  const f = e.target.closest("[data-fav-kind]"); if (f) { toggleFavorite(f.dataset.favKind, f.dataset.favId); refreshShelves(); return; }
   const a = e.target.closest("[data-rw]"); if (a) { rwSel = "all"; store.set("rw", rwSel); renderRw(); renderRecs(); return; }
   const b = e.target.closest("[data-rec]"); if (b) { const r = RECITERS.find(x => x.id === +b.dataset.rec); if (r) track("reciter_select", { reciter: r.name, riwaya: rwSel }); openReciter(+b.dataset.rec); } };
 $("#calmRail").onclick = e => { const b = e.target.closest("[data-rec]"); if (!b) return;
   const r = RECITERS.find(x => x.id === +b.dataset.rec); if (r) track("reciter_select", { reciter: r.name, riwaya: rwSel, source: "calm_shelf" }); openReciter(+b.dataset.rec); };
+$("#recShelves").onclick = e => {
+  if (e.target.closest(".continue-btn")) {
+    const item = store.get("lastItem", null);
+    if (item && window.sakinaResume && window.sakinaResume(item)) track("resume_listening", { item_name: item.title || "", source: "continue_card" });
+    return;
+  }
+  const b = e.target.closest("[data-rec]"); if (!b) return;
+  const r = RECITERS.find(x => x.id === +b.dataset.rec);
+  const shelf = b.closest("#greatsShelf") ? "greats_shelf" : b.closest("#pioneersShelf") ? "pioneers_shelf" : "picks_shelf";
+  if (r) track("reciter_select", { reciter: r.name, riwaya: rwSel, source: shelf });
+  openReciter(+b.dataset.rec);
+};
 function openReciter(id, moshafId) {
   const r = RECITERS.find(x => x.id === id); if (!r) return;
   curRec = r;
@@ -960,7 +1081,7 @@ $("#suraSearch").addEventListener("input", debounce(renderSuras, 120));
 $("#moshafChips").onclick = e => { const b = e.target.closest("[data-ms]"); if (!b) return; curMoshaf = curRec.moshaf.find(m => m.id === +b.dataset.ms);
   if (curMoshaf) track("moshaf_select", { reciter: curRec.name, riwaya: curMoshaf.rw, moshaf_type: curMoshaf.type || "" });
   $$("#moshafChips .chip").forEach(c => c.setAttribute("aria-pressed", c === b)); renderSuras(); };
-function closeReciter() { $("#qReciter").hidden = true; $("#qPick").hidden = false; store.set("quranOpen", false); $("#suraSearch").value = ""; }
+function closeReciter() { $("#qReciter").hidden = true; $("#qPick").hidden = false; store.set("quranOpen", false); $("#suraSearch").value = ""; refreshShelves(); }
 $("#qBack").onclick = () => { if (history.state && history.state.rec) history.back(); else closeReciter(); };
 function suraItem(m, rec, n) {
   return { kind: "file", key: `q:${m.id}:${n}`, title: "سورة " + (SUWAR[n] || n), sub: rec.name, eyebrow: m.rw + (m.type ? " · " + m.type : ""),

@@ -37,18 +37,47 @@ html #recList .rail-item b{font-size:.78rem;font-weight:500;line-height:1.4;disp
 html #recList .group-h{margin:16px 2px 10px;color:var(--gold);font-size:.84rem;font-weight:500}
 html #recList .group-h:first-child{margin-top:4px}
 
-/* calm-voices discovery shelf */
-html #calmShelf .group-h{margin:16px 2px 10px;color:var(--gold);font-size:.84rem;font-weight:500}
-html #calmShelf[hidden]{display:none}
-html .calm-rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin:0 -14px;padding-inline:14px;scrollbar-width:none;overscroll-behavior-x:contain}
-html .calm-rail::-webkit-scrollbar{display:none}
-html .calm-card{flex:0 0 104px;min-height:44px;scroll-snap-align:start;display:grid;justify-items:center;align-content:start;gap:6px;padding:14px 8px 12px;border:1px solid var(--rule);border-radius:18px;background:var(--panel);color:var(--ink);text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
-html .calm-card .av{width:52px;height:52px;font-size:1.3rem}
-html .calm-card b{font-size:.8rem;font-weight:500;line-height:1.45;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.9em}
-html .calm-card small{font-size:.72rem;color:var(--dim);line-height:1.4}
+/* reciter shelves (Phase F): كبار القرّاء / قرّاء الرعيل الأول / مختارات لك,
+   plus the calm-voices shelf in the same card design. Photo cards and
+   typographic cards share one 4:5 portrait frame so the mix is intentional. */
+html .rec-shelf .group-h,html #calmShelf .group-h{margin:16px 2px 10px;color:var(--gold);font-size:.84rem;font-weight:500}
+#recShelves [hidden],#calmShelf[hidden]{display:none}
+html .rec-rail-cards,html .calm-rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin:0 -14px;padding-inline:14px;scrollbar-width:none;overscroll-behavior-x:contain}
+html .rec-rail-cards::-webkit-scrollbar,html .calm-rail::-webkit-scrollbar{display:none}
+html .rec-card{flex:0 0 118px;min-height:44px;scroll-snap-align:start;display:grid;justify-items:stretch;align-content:start;gap:7px;padding:8px 8px 11px;border:1px solid var(--rule);border-radius:18px;background:var(--panel);color:var(--ink);text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;font:inherit}
+html .rec-art{display:block;aspect-ratio:4/5;border-radius:13px;overflow:hidden;background:color-mix(in srgb,var(--gold) 10%,var(--panel))}
+html .rec-art img{width:100%;height:100%;object-fit:cover;display:block}
+html .rec-art.typo{position:relative;display:grid;justify-items:center;align-content:center;gap:7px;padding:10px 8px;
+  background:
+    radial-gradient(circle at 50% 32%,hsl(var(--h,152) 42% 34% / .85),transparent 72%),
+    repeating-linear-gradient(45deg,hsl(var(--h,152) 40% 46% / .07) 0 2px,transparent 2px 14px),
+    repeating-linear-gradient(-45deg,hsl(var(--h,152) 40% 46% / .07) 0 2px,transparent 2px 14px),
+    linear-gradient(165deg,hsl(var(--h,152) 46% 20%),hsl(var(--h,152) 55% 11%));
+  box-shadow:inset 0 0 0 1px hsl(var(--h,152) 45% 55% / .35)}
+html .typo-mono{font:700 2.6rem/1.15 var(--f-display);color:#f6e7c1;text-shadow:0 2px 14px hsl(var(--h,152) 60% 8% / .6)}
+html .typo-rule{width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+html .typo-name{font:500 .72rem/1.5 var(--f-display);color:#e9dcc0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+html .rec-card b{font-size:.8rem;font-weight:500;line-height:1.45;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.9em}
+html .rec-card small{font-size:.72rem;color:var(--dim);line-height:1.4}
+html .shelf-credits{margin:2px 2px 0;font-size:.72rem}
+html .shelf-credits a{color:var(--dim);text-decoration:underline;text-underline-offset:3px}
+/* continue-listening card with remaining time */
+html #continueCard{margin:6px 0 4px}
+html .continue-btn{width:100%;min-height:64px;display:flex;align-items:center;gap:13px;padding:13px 15px;border:1px solid color-mix(in srgb,var(--gold) 42%,var(--rule));border-radius:18px;background:color-mix(in srgb,var(--gold) 8%,var(--panel));color:var(--ink);text-align:start;cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent}
+.rec-card:focus-visible,.continue-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+html .continue-play{flex:0 0 46px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--gold-ink)}
+html .continue-play svg{width:20px;height:20px;margin-inline-start:2px}
+html .continue-copy{flex:1;min-width:0;display:grid;gap:1px}
+html .continue-copy small{color:var(--gold);font-size:.72rem;font-weight:500}
+html .continue-copy b{font-size:.98rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html .continue-copy>span{font-size:.78rem;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html .continue-bar{display:block;height:4px;border-radius:99px;background:color-mix(in srgb,var(--gold) 18%,transparent);margin-top:7px;overflow:hidden}
+html .continue-bar i{display:block;height:100%;border-radius:99px;background:var(--gold)}
+/* the global continue card (ux-enhancements) yields to the in-picker one */
+html body[data-active-view="quran"] #sakinaContinue{display:none}
 @media (prefers-reduced-motion:no-preference){
-  html:not([data-motion="reduce"]) .calm-card{transition:transform var(--dur-press,.16s) var(--ease-out)}
-  html:not([data-motion="reduce"]) .calm-card:active{transform:var(--press,scale(.97))}
+  html:not([data-motion="reduce"]) .rec-card,html:not([data-motion="reduce"]) .continue-btn{transition:transform var(--dur-press,.16s) var(--ease-out)}
+  html:not([data-motion="reduce"]) .rec-card:active,html:not([data-motion="reduce"]) .continue-btn:active{transform:var(--press,scale(.97))}
 }
 
 /* ---------- featured stations: compact tiles ---------- */
