@@ -1,13 +1,21 @@
 #!/usr/bin/env python3
-"""Data-driven generator for Sakina's 268 SEO pages + sitemap.xml.
+"""Data-driven generator for Sakina's SEO pages + sitemap.xml.
 
 Source of truth (edit these, not the HTML):
   scripts/data/pages.json       per-page SEO fields, JSON-LD, shell variant,
                                 <main> content, sitemap entry
   scripts/data/shell.json       header/footer/dock templates
   scripts/data/registries.json  reciters/surahs/prayer/adhkar/radio
-                                (surah text/fadl/tafsir slots are null
-                                until that content phase; no text yet)
+  scripts/data/quran-text-uthmani.json  Tanzil Uthmani v1.1 verbatim text
+                                (CC BY 3.0 + Tanzil terms; see _meta)
+  scripts/data/fadl.json        sourced fadl entries only (null = publish
+                                no fadl section; never invent a virtue)
+  scripts/data/adhkar-hisn.json Hisn al-Muslim categories (MIT transcription)
+
+Phase B placeholders in main_html, expanded here from the data files:
+  {{surah_text:N}} {{surah_fadl:slug}} {{adhkar_texts:slug}}
+Bismillah: Tanzil prefixes it inline to ayah 1 (except 1 and 9); it is
+rendered verbatim inline, never split or stripped (verbatim term).
 
     python3 scripts/generate_pages.py           # rewrite pages + sitemap
     python3 scripts/generate_pages.py --check   # fail if generated != committed
@@ -74,7 +82,98 @@ HEAD_ASSETS = """<meta name="color-scheme" content="light dark">
 """
 
 
-def render_page(page: dict, shell: dict) -> str:
+AR_DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+
+
+def ar_num(n) -> str:
+    return str(n).translate(AR_DIGITS)
+
+
+def load_content() -> dict:
+    quran = json.loads((DATA / "quran-text-uthmani.json").read_text(encoding="utf-8"))
+    fadl = json.loads((DATA / "fadl.json").read_text(encoding="utf-8"))
+    adhkar = json.loads((DATA / "adhkar-hisn.json").read_text(encoding="utf-8"))
+    return {
+        "surahs": {s["number"]: s for s in quran["surahs"]},
+        "fadl": {e["slug"]: e for e in fadl["entries"]},
+        "adhkar": {c["slug"]: c for c in adhkar["categories"]},
+    }
+
+
+FADL_TYPE_AR = {
+    "virtue": "فضل ثابت",
+    "prophetic-practice": "من هدي النبي ﷺ",
+    "companions-practice": "من عمل الصحابة",
+    "status": "منزلة السورة في السنة",
+}
+
+
+def render_surah_text(content: dict, number: int) -> str:
+    s = content["surahs"][number]
+    ayahs = " ".join(
+        f'<span class="ayah" id="ayah-{a["n"]}">{esc(a["text"])} '
+        f'<span class="ayah-num" aria-label="الآية {a["n"]}">﴿{ar_num(a["n"])}﴾</span></span>'
+        for a in s["ayahs"])
+    open_attr = " open" if s["ayah_count"] <= 40 else ""
+    return (
+        f'<section class="box surah-text-box" id="text"><h2>نص سورة {esc(s["name_ar"])} '
+        f'كاملة بالتشكيل</h2>'
+        f'<details class="surah-text-details"{open_attr}>'
+        f'<summary>اقرأ نص السورة كاملًا ({ar_num(s["ayah_count"])} آية)</summary>'
+        f'<p class="quran surah-text" lang="ar">{ayahs}</p></details>'
+        '<p class="muted">النص القرآني بالرسم العثماني برواية حفص عن عاصم، '
+        'مصدره <a href="https://tanzil.net/" target="_blank" rel="noopener noreferrer">'
+        'مشروع تنزيل (Tanzil Project)</a>، منشور برخصة المشاع الإبداعي '
+        'CC BY 3.0 دون تغيير في النص.</p></section>')
+
+
+def render_surah_fadl(content: dict, slug: str) -> str:
+    e = content["fadl"].get(slug)
+    if not e or not e.get("fadl_ar"):
+        return ""
+    src = e["source"]
+    return (
+        f'<section class="box" id="fadl"><h2>فضل سورة {esc(e["name_ar"])}</h2>'
+        f'<p class="muted">{esc(FADL_TYPE_AR.get(e["type"], ""))}</p>'
+        f'<p>{esc(e["fadl_ar"])}</p>'
+        f'<blockquote class="hadith">«{esc(e["hadith_text_ar"])}»</blockquote>'
+        f'<p class="muted">المصدر: {esc(src["collection"])} {esc(str(src["number"]))}'
+        f' — {esc(src["grading"])}.</p></section>')
+
+
+COUNT_AR = {1: "مرة واحدة", 2: "مرتان", 3: "٣ مرات", 4: "٤ مرات", 5: "٥ مرات",
+            7: "٧ مرات", 10: "١٠ مرات", 33: "٣٣ مرة", 100: "١٠٠ مرة"}
+
+
+def render_adhkar_texts(content: dict, slug: str) -> str:
+    cat = content["adhkar"][slug]
+    out = []
+    for i, t in enumerate(cat["texts"], 1):
+        count = COUNT_AR.get(t["count"], f'{ar_num(t["count"])} مرات')
+        out.append(
+            f'<section class="box" id="dhikr-{i}"><h2>{esc(cat["name_ar"])} '
+            f'({ar_num(i)})</h2><p class="count">{count}</p>'
+            f'<p class="dhikr">{esc(t["text_ar"])}</p>'
+            f'<p class="muted">المصدر: {esc(t["reference_ar"])}</p></section>')
+    out.append(
+        '<p class="muted">النصوص من كتاب «حصن المسلم من أذكار الكتاب والسنة» '
+        'للدكتور سعيد بن علي بن وهف القحطاني، بمراجعها كما وردت فيه؛ '
+        'النسخ الرقمي من مشروع HisnElMuslim برخصة MIT. '
+        'راجع <a href="/terms/">شروط الاستخدام</a> و<a href="/sources/">المصادر</a>.</p>')
+    return "".join(out)
+
+
+def expand_content(main_html: str, content: dict) -> str:
+    main_html = re.sub(r"\{\{surah_text:(\d+)\}\}",
+                       lambda m: render_surah_text(content, int(m.group(1))), main_html)
+    main_html = re.sub(r"\{\{surah_fadl:([a-z0-9-]+)\}\}",
+                       lambda m: render_surah_fadl(content, m.group(1)), main_html)
+    main_html = re.sub(r"\{\{adhkar_texts:([a-z0-9-]+)\}\}",
+                       lambda m: render_adhkar_texts(content, m.group(1)), main_html)
+    return main_html
+
+
+def render_page(page: dict, shell: dict, content: dict) -> str:
     og, tw = page["og"], page["twitter"]
     head = [
         "<!doctype html>",
@@ -120,7 +219,7 @@ def render_page(page: dict, shell: dict) -> str:
     seo_js = f'<script src="/seo.js?v={asset_v("/seo.js")}" defer></script>\n'
     tail = ("\n" + dock + seo_js) if dock else ("\n" + seo_js)
     return ("\n".join(head) + "\n" + assets + extra + "</head>\n"
-            '<body class="seo-page">\n' + header + page["main_html"]
+            '<body class="seo-page">\n' + header + expand_content(page["main_html"], content)
             + footer + tail + "</body>\n</html>\n")
 
 
@@ -152,6 +251,7 @@ def validate(data: dict, registries: dict) -> list[str]:
         if p["og"]["url"] != p["canonical"]:
             errors.append(f"{p['path']}: og:url {p['og']['url']} != canonical")
         for riwaya in re.findall(r"رواية\s+([؀-ۿ]+)", p["main_html"]):
+            riwaya = riwaya.strip("،.")
             if riwaya not in ("حفص", "المعتمدة"):
                 errors.append(f"{p['path']}: non-Hafs riwaya mention {riwaya!r}")
     for r in registries["reciters"]:
@@ -172,6 +272,16 @@ def validate(data: dict, registries: dict) -> list[str]:
                           f"{s['stated_reciter_count']} != {len(s['reciters'])} reciters")
         if f"surahs/{s['slug']}" not in pages:
             errors.append(f"surah {s['slug']}: hub page missing")
+        elif s.get("number") and f"{{{{surah_text:{s['number']}}}}}" not in pages[f"surahs/{s['slug']}"]["main_html"]:
+            errors.append(f"surah {s['slug']}: text placeholder missing")
+    if len(registries["surahs"]) != 114:
+        errors.append(f"surah registry has {len(registries['surahs'])}, expected 114")
+    for a in registries["adhkar"]:
+        if f"adhkar/{a['slug']}" not in pages:
+            errors.append(f"adhkar {a['slug']}: page missing")
+    for c in registries["prayer_cities"]:
+        if f"prayer-times/{c['slug']}" not in pages:
+            errors.append(f"prayer {c['slug']}: page missing")
     return errors
 
 
@@ -182,7 +292,8 @@ def main() -> int:
     registries = json.loads((DATA / "registries.json").read_text(encoding="utf-8"))
 
     errors = validate(data, registries)
-    outputs = {f"{p['path']}/index.html": render_page(p, shell) for p in data["pages"]}
+    content = load_content()
+    outputs = {f"{p['path']}/index.html": render_page(p, shell, content) for p in data["pages"]}
     outputs["sitemap.xml"] = render_sitemap(data)
 
     changed = []

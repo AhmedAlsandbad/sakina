@@ -1,0 +1,592 @@
+{
+ "_meta": {
+  "existing_source": "sakina sitemap.xml + prayer-page.js config (read-only check 2026-12-13)",
+  "methods_source": "GET https://api.aladhan.com/v1/methods (live, 2026-12-13) — IDs/params below copied from response; docs: https://aladhan.com/calculation-methods",
+  "recommendation": "For new cities call timings by coordinates (not timingsByCity): Jerusalem by-city geocoding returned wrong timezone in test; coordinates endpoint avoids name ambiguity. Asr school: Aladhan default standard (Shafi'i) — Sakina pages currently don't set school; keep consistent or decide explicitly for Hanafi-majority cities (none proposed are).",
+  "counts": {
+   "existing": 12,
+   "proposed": 12
+  }
+ },
+ "existing": [
+  {
+   "slug": "cairo",
+   "name_ar": "القاهرة",
+   "city_en": "Cairo",
+   "country_en": "Egypt",
+   "aladhan_method": {
+    "id": 5,
+    "key": "EGYPT",
+    "name_en": "Egyptian General Authority of Survey",
+    "params": {
+     "Fajr": 19.5,
+     "Isha": 17.5
+    }
+   },
+   "timezone": "Africa/Cairo",
+   "latitude": 30.0443879,
+   "longitude": 31.2357257,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL), retrieved 2026-12-13",
+   "method_confidence": "existing"
+  },
+  {
+   "slug": "alexandria",
+   "name_ar": "الإسكندرية",
+   "city_en": "Alexandria",
+   "country_en": "Egypt",
+   "aladhan_method": {
+    "id": 5,
+    "key": "EGYPT",
+    "name_en": "Egyptian General Authority of Survey",
+    "params": {
+     "Fajr": 19.5,
+     "Isha": 17.5
+    }
+   },
+   "timezone": "Africa/Cairo",
+   "latitude": 31.1991806,
+   "longitude": 29.8951716,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL), retrieved 2026-12-13",
+   "method_confidence": "existing"
+  },
+  {
+   "slug": "dubai",
+   "name_ar": "دبي",
+   "city_en": "Dubai",
+   "country_en": "United Arab Emirates",
+   "aladhan_method": {
+    "id": 16,
+    "key": "DUBAI",
+    "name_en": "Dubai (experimental)",
+    "params": {
+     "Fajr": 18.2,
+     "Isha": 18.2
+    }
+   },
+   "timezone": "Asia/Dubai",
+   "latitude": 25.0742823,
+   "longitude": 55.1885624,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL), retrieved 2026-12-13",
+   "method_confidence": "existing"
+  },
+  {
+   "slug": "sharjah",
+   "name_ar": "الشارقة",
+   "city_en": "Sharjah",
+   "country_en": "United Arab Emirates",
+   "aladhan_method": {
+    "id": 16,
+    "key": "DUBAI",
+    "name_en": "Dubai (experimental)",
+    "params": {
+     "Fajr": 18.2,
+     "Isha": 18.2
+    }
+   },
+   "timezone": "Asia/Dubai",
+   "latitude": 25.2691848,
+   "longitude": 55.6934811,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL), retrieved 2026-12-13",
+   "method_confidence": "existing"
+  },
+  {
+   "slug": "abu-dhabi",
+   "name_ar": "أبوظبي",
+   "city_en": "Abu Dhabi",
+   "country_en": "United Arab Emirates",
+   "aladhan_method": {
+    "id": 16,
+    "key": "DUBAI",
+    "name_en": "Dubai (experimental)",
+    "params": {
+     "Fajr": 18.2,
+     "Isha": 18.2
+    }
+   },
+   "timezone": "Asia/Dubai",
+   "latitude": 24.4538352,
+   "longitude": 54.3774014,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL), retrieved 2026-12-13",
+   "method_confidence": "existing"
+  },
+  {
+   "slug": "riyadh",
+   "name_ar": "الرياض",
+   "city_en": "Riyadh",
+   "country_en": "Saudi Arabia",
+   "aladhan_method": {
+    "id": 4,
+    "key": "MAKKAH",
+    "name_en": "Umm Al-Qura University, Makkah",
+    "params": {
+     "Fajr": 18.5,
+     "Isha": "90 min"
+    }
+   },
+   "timezone": "Asia/Riyadh",
+   "latitude": 24.638916,
+   "longitude": 46.7160104,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL), retrieved 2026-12-13",
+   "method_confidence": "existing"
+  },
+  {
+   "slug": "makkah",
+   "name_ar": "مكة المكرمة",
+   "city_en": "Makkah",
+   "country_en": "Saudi Arabia",
+   "aladhan_method": {
+    "id": 4,
+    "key": "MAKKAH",
+    "name_en": "Umm Al-Qura University, Makkah",
+    "params": {
+     "Fajr": 18.5,
+     "Isha": "90 min"
+    }
+   },
+   "timezone": "Asia/Riyadh",
+   "latitude": 21.420847,
+   "longitude": 39.826869,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL), retrieved 2026-12-13",
+   "method_confidence": "existing"
+  },
+  {
+   "slug": "madinah",
+   "name_ar": "المدينة المنورة",
+   "city_en": "Medina",
+   "country_en": "Saudi Arabia",
+   "aladhan_method": {
+    "id": 4,
+    "key": "MAKKAH",
+    "name_en": "Umm Al-Qura University, Makkah",
+    "params": {
+     "Fajr": 18.5,
+     "Isha": "90 min"
+    }
+   },
+   "timezone": "Asia/Riyadh",
+   "latitude": 24.471153,
+   "longitude": 39.6111216,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL), retrieved 2026-12-13",
+   "method_confidence": "existing"
+  },
+  {
+   "slug": "jeddah",
+   "name_ar": "جدة",
+   "city_en": "Jeddah",
+   "country_en": "Saudi Arabia",
+   "aladhan_method": {
+    "id": 4,
+    "key": "MAKKAH",
+    "name_en": "Umm Al-Qura University, Makkah",
+    "params": {
+     "Fajr": 18.5,
+     "Isha": "90 min"
+    }
+   },
+   "timezone": "Asia/Riyadh",
+   "latitude": 21.5504432,
+   "longitude": 39.1742363,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL), retrieved 2026-12-13",
+   "method_confidence": "existing"
+  },
+  {
+   "slug": "doha",
+   "name_ar": "الدوحة",
+   "city_en": "Doha",
+   "country_en": "Qatar",
+   "aladhan_method": {
+    "id": 10,
+    "key": "QATAR",
+    "name_en": "Qatar",
+    "params": {
+     "Fajr": 18,
+     "Isha": "90 min"
+    }
+   },
+   "timezone": "Asia/Qatar",
+   "latitude": 25.3108807,
+   "longitude": 51.5081812,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL), retrieved 2026-12-13",
+   "method_confidence": "existing"
+  },
+  {
+   "slug": "kuwait-city",
+   "name_ar": "مدينة الكويت",
+   "city_en": "Kuwait City",
+   "country_en": "Kuwait",
+   "aladhan_method": {
+    "id": 9,
+    "key": "KUWAIT",
+    "name_en": "Kuwait",
+    "params": {
+     "Fajr": 18,
+     "Isha": 17.5
+    }
+   },
+   "timezone": "Asia/Kuwait",
+   "latitude": 29.3796532,
+   "longitude": 47.9734174,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL), retrieved 2026-12-13",
+   "method_confidence": "existing"
+  },
+  {
+   "slug": "amman",
+   "name_ar": "عمّان",
+   "city_en": "Amman",
+   "country_en": "Jordan",
+   "aladhan_method": {
+    "id": 23,
+    "key": "JORDAN",
+    "name_en": "Ministry of Awqaf, Islamic Affairs and Holy Places, Jordan",
+    "params": {
+     "Fajr": 18,
+     "Maghrib": "5 min",
+     "Isha": 18
+    }
+   },
+   "timezone": "Asia/Amman",
+   "latitude": 31.9515694,
+   "longitude": 35.9239625,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL), retrieved 2026-12-13",
+   "method_confidence": "existing"
+  }
+ ],
+ "proposed": [
+  {
+   "slug": "giza",
+   "name_ar": "الجيزة",
+   "city_en": "Giza",
+   "country_en": "Egypt",
+   "aladhan_method": {
+    "id": 5,
+    "key": "EGYPT",
+    "name_en": "Egyptian General Authority of Survey",
+    "params": {
+     "Fajr": 19.5,
+     "Isha": 17.5
+    }
+   },
+   "timezone": "Africa/Cairo",
+   "latitude": 29.9870753,
+   "longitude": 31.2118063,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL — attribution required), city-level point, retrieved 2026-12-13",
+   "method_confidence": "high",
+   "rationale_ar": "طريقة مصر الرسمية في Aladhan (5)؛ مدينة مصرية كبرى ملاصقة للقاهرة",
+   "api_test_2026_12_13": {
+    "endpoint": "timingsByCity",
+    "http_code": 200,
+    "returned_timezone": "Africa/Cairo",
+    "fajr_sample": "05:09",
+    "note": "Aladhan meta latitude/longitude returned placeholder 8.8888888/7.7777777 for all cities — do not use meta coords; use coordinates above with /v1/timings/{date}?latitude=&longitude=&method="
+   }
+  },
+  {
+   "slug": "mansoura",
+   "name_ar": "المنصورة",
+   "city_en": "Mansoura",
+   "country_en": "Egypt",
+   "aladhan_method": {
+    "id": 5,
+    "key": "EGYPT",
+    "name_en": "Egyptian General Authority of Survey",
+    "params": {
+     "Fajr": 19.5,
+     "Isha": 17.5
+    }
+   },
+   "timezone": "Africa/Cairo",
+   "latitude": 31.0407773,
+   "longitude": 31.3581295,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL — attribution required), city-level point, retrieved 2026-12-13",
+   "method_confidence": "high",
+   "rationale_ar": "طريقة مصر (5)؛ طلب مصري خارج القاهرة/الإسكندرية",
+   "api_test_2026_12_13": {
+    "endpoint": "timingsByCity",
+    "http_code": 200,
+    "returned_timezone": "Africa/Cairo",
+    "fajr_sample": "05:10",
+    "note": "Aladhan meta latitude/longitude returned placeholder 8.8888888/7.7777777 for all cities — do not use meta coords; use coordinates above with /v1/timings/{date}?latitude=&longitude=&method="
+   }
+  },
+  {
+   "slug": "dammam",
+   "name_ar": "الدمام",
+   "city_en": "Dammam",
+   "country_en": "Saudi Arabia",
+   "aladhan_method": {
+    "id": 4,
+    "key": "MAKKAH",
+    "name_en": "Umm Al-Qura University, Makkah",
+    "params": {
+     "Fajr": 18.5,
+     "Isha": "90 min"
+    }
+   },
+   "timezone": "Asia/Riyadh",
+   "latitude": 26.4367824,
+   "longitude": 50.1039991,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL — attribution required), city-level point, retrieved 2026-12-13",
+   "method_confidence": "high",
+   "rationale_ar": "أم القرى (4)؛ المنطقة الشرقية السعودية",
+   "api_test_2026_12_13": {
+    "endpoint": "timingsByCity",
+    "http_code": 200,
+    "returned_timezone": "Asia/Riyadh",
+    "fajr_sample": "04:54",
+    "note": "Aladhan meta latitude/longitude returned placeholder 8.8888888/7.7777777 for all cities — do not use meta coords; use coordinates above with /v1/timings/{date}?latitude=&longitude=&method="
+   }
+  },
+  {
+   "slug": "muscat",
+   "name_ar": "مسقط",
+   "city_en": "Muscat",
+   "country_en": "Oman",
+   "aladhan_method": {
+    "id": 8,
+    "key": "GULF",
+    "name_en": "Gulf Region",
+    "params": {
+     "Fajr": 19.5,
+     "Isha": "90 min"
+    }
+   },
+   "timezone": "Asia/Muscat",
+   "latitude": 23.6123628,
+   "longitude": 58.5938134,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL — attribution required), city-level point, retrieved 2026-12-13",
+   "method_confidence": "medium",
+   "rationale_ar": "لا طريقة عُمانية مخصصة في Aladhan؛ طريقة الخليج (8: فجر 19.5، عشاء 90 دقيقة) أقرب المتاح — تحقق من التقويم العُماني الرسمي قبل النشر",
+   "api_test_2026_12_13": {
+    "endpoint": "timingsByCity",
+    "http_code": 200,
+    "returned_timezone": "Asia/Muscat",
+    "fajr_sample": "05:11",
+    "note": "Aladhan meta latitude/longitude returned placeholder 8.8888888/7.7777777 for all cities — do not use meta coords; use coordinates above with /v1/timings/{date}?latitude=&longitude=&method="
+   }
+  },
+  {
+   "slug": "manama",
+   "name_ar": "المنامة",
+   "city_en": "Manama",
+   "country_en": "Bahrain",
+   "aladhan_method": {
+    "id": 8,
+    "key": "GULF",
+    "name_en": "Gulf Region",
+    "params": {
+     "Fajr": 19.5,
+     "Isha": "90 min"
+    }
+   },
+   "timezone": "Asia/Bahrain",
+   "latitude": 26.2235041,
+   "longitude": 50.5822436,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL — attribution required), city-level point, retrieved 2026-12-13",
+   "method_confidence": "medium",
+   "rationale_ar": "لا طريقة بحرينية مخصصة في Aladhan؛ طريقة الخليج (8) — تحقق من التقويم الرسمي قبل النشر",
+   "api_test_2026_12_13": {
+    "endpoint": "timingsByCity",
+    "http_code": 200,
+    "returned_timezone": "Asia/Bahrain",
+    "fajr_sample": "04:47",
+    "note": "Aladhan meta latitude/longitude returned placeholder 8.8888888/7.7777777 for all cities — do not use meta coords; use coordinates above with /v1/timings/{date}?latitude=&longitude=&method="
+   }
+  },
+  {
+   "slug": "beirut",
+   "name_ar": "بيروت",
+   "city_en": "Beirut",
+   "country_en": "Lebanon",
+   "aladhan_method": {
+    "id": 5,
+    "key": "EGYPT",
+    "name_en": "Egyptian General Authority of Survey",
+    "params": {
+     "Fajr": 19.5,
+     "Isha": 17.5
+    }
+   },
+   "timezone": "Asia/Beirut",
+   "latitude": 33.8892265,
+   "longitude": 35.5025585,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL — attribution required), city-level point, retrieved 2026-12-13",
+   "method_confidence": "low-medium",
+   "rationale_ar": "لا طريقة لبنانية في Aladhan؛ زوايا الطريقة المصرية (19.5/17.5) شائعة الاستخدام في الشام — تحقق من دار الفتوى/التقويم المحلي قبل النشر",
+   "api_test_2026_12_13": {
+    "endpoint": "timingsByCity",
+    "http_code": 200,
+    "returned_timezone": "Asia/Beirut",
+    "fajr_sample": "04:57",
+    "note": "Aladhan meta latitude/longitude returned placeholder 8.8888888/7.7777777 for all cities — do not use meta coords; use coordinates above with /v1/timings/{date}?latitude=&longitude=&method="
+   }
+  },
+  {
+   "slug": "damascus",
+   "name_ar": "دمشق",
+   "city_en": "Damascus",
+   "country_en": "Syria",
+   "aladhan_method": {
+    "id": 5,
+    "key": "EGYPT",
+    "name_en": "Egyptian General Authority of Survey",
+    "params": {
+     "Fajr": 19.5,
+     "Isha": 17.5
+    }
+   },
+   "timezone": "Asia/Damascus",
+   "latitude": 33.5130695,
+   "longitude": 36.3095814,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL — attribution required), city-level point, retrieved 2026-12-13",
+   "method_confidence": "low-medium",
+   "rationale_ar": "لا طريقة سورية في Aladhan؛ الطريقة المصرية تقريب شائع — تحقق محليًا قبل النشر",
+   "api_test_2026_12_13": {
+    "endpoint": "timingsByCity",
+    "http_code": 200,
+    "returned_timezone": "Asia/Damascus",
+    "fajr_sample": "05:54",
+    "note": "Aladhan meta latitude/longitude returned placeholder 8.8888888/7.7777777 for all cities — do not use meta coords; use coordinates above with /v1/timings/{date}?latitude=&longitude=&method="
+   }
+  },
+  {
+   "slug": "baghdad",
+   "name_ar": "بغداد",
+   "city_en": "Baghdad",
+   "country_en": "Iraq",
+   "aladhan_method": {
+    "id": 5,
+    "key": "EGYPT",
+    "name_en": "Egyptian General Authority of Survey",
+    "params": {
+     "Fajr": 19.5,
+     "Isha": 17.5
+    }
+   },
+   "timezone": "Asia/Baghdad",
+   "latitude": 33.3061701,
+   "longitude": 44.3872213,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL — attribution required), city-level point, retrieved 2026-12-13",
+   "method_confidence": "low-medium",
+   "rationale_ar": "لا طريقة عراقية في Aladhan؛ الطريقة المصرية تقريب — العراق له تقويم رسمي خاص، التحقق المحلي ضروري قبل النشر",
+   "api_test_2026_12_13": {
+    "endpoint": "timingsByCity",
+    "http_code": 200,
+    "returned_timezone": "Asia/Baghdad",
+    "fajr_sample": "05:21",
+    "note": "Aladhan meta latitude/longitude returned placeholder 8.8888888/7.7777777 for all cities — do not use meta coords; use coordinates above with /v1/timings/{date}?latitude=&longitude=&method="
+   }
+  },
+  {
+   "slug": "jerusalem",
+   "name_ar": "القدس",
+   "city_en": "Jerusalem",
+   "country_en": "Palestine",
+   "aladhan_method": {
+    "id": 5,
+    "key": "EGYPT",
+    "name_en": "Egyptian General Authority of Survey",
+    "params": {
+     "Fajr": 19.5,
+     "Isha": 17.5
+    }
+   },
+   "timezone": "Asia/Jerusalem",
+   "latitude": 31.7788472,
+   "longitude": 35.2257856,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL — attribution required), city-level point, retrieved 2026-12-13",
+   "method_confidence": "low-medium",
+   "rationale_ar": "لا طريقة فلسطينية في Aladhan؛ الطريقة المصرية تقريب شائع في بلاد الشام — تحقق محليًا. تنبيه: timingsByCity أعاد timezone خاطئًا (America/Mexico_City) في اختبار 2026-12-13، استخدم إحداثيات timings لا اسم المدينة",
+   "api_test_2026_12_13": {
+    "endpoint": "timingsByCity",
+    "http_code": 200,
+    "returned_timezone": "America/Mexico_City",
+    "fajr_sample": "05:10",
+    "note": "Aladhan meta latitude/longitude returned placeholder 8.8888888/7.7777777 for all cities — do not use meta coords; use coordinates above with /v1/timings/{date}?latitude=&longitude=&method="
+   }
+  },
+  {
+   "slug": "casablanca",
+   "name_ar": "الدار البيضاء",
+   "city_en": "Casablanca",
+   "country_en": "Morocco",
+   "aladhan_method": {
+    "id": 21,
+    "key": "MOROCCO",
+    "name_en": "Morocco",
+    "params": {
+     "Fajr": 19,
+     "Isha": 17
+    }
+   },
+   "timezone": "Africa/Casablanca",
+   "latitude": 33.5945144,
+   "longitude": -7.6200284,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL — attribution required), city-level point, retrieved 2026-12-13",
+   "method_confidence": "high",
+   "rationale_ar": "طريقة المغرب المخصصة في Aladhan (21)",
+   "api_test_2026_12_13": {
+    "endpoint": "timingsByCity",
+    "http_code": 200,
+    "returned_timezone": "Africa/Casablanca",
+    "fajr_sample": "05:52",
+    "note": "Aladhan meta latitude/longitude returned placeholder 8.8888888/7.7777777 for all cities — do not use meta coords; use coordinates above with /v1/timings/{date}?latitude=&longitude=&method="
+   }
+  },
+  {
+   "slug": "algiers",
+   "name_ar": "الجزائر",
+   "city_en": "Algiers",
+   "country_en": "Algeria",
+   "aladhan_method": {
+    "id": 19,
+    "key": "ALGERIA",
+    "name_en": "Algeria",
+    "params": {
+     "Fajr": 18,
+     "Isha": 17
+    }
+   },
+   "timezone": "Africa/Algiers",
+   "latitude": 36.7729333,
+   "longitude": 3.0588445,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL — attribution required), city-level point, retrieved 2026-12-13",
+   "method_confidence": "high",
+   "rationale_ar": "طريقة الجزائر المخصصة في Aladhan (19)",
+   "api_test_2026_12_13": {
+    "endpoint": "timingsByCity",
+    "http_code": 200,
+    "returned_timezone": "Africa/Algiers",
+    "fajr_sample": "06:19",
+    "note": "Aladhan meta latitude/longitude returned placeholder 8.8888888/7.7777777 for all cities — do not use meta coords; use coordinates above with /v1/timings/{date}?latitude=&longitude=&method="
+   }
+  },
+  {
+   "slug": "tunis",
+   "name_ar": "تونس",
+   "city_en": "Tunis",
+   "country_en": "Tunisia",
+   "aladhan_method": {
+    "id": 18,
+    "key": "TUNISIA",
+    "name_en": "Tunisia",
+    "params": {
+     "Fajr": 18,
+     "Isha": 18
+    }
+   },
+   "timezone": "Africa/Tunis",
+   "latitude": 36.8002068,
+   "longitude": 10.1857757,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL — attribution required), city-level point, retrieved 2026-12-13",
+   "method_confidence": "high",
+   "rationale_ar": "طريقة تونس المخصصة في Aladhan (18)",
+   "api_test_2026_12_13": {
+    "endpoint": "timingsByCity",
+    "http_code": 200,
+    "returned_timezone": "Africa/Tunis",
+    "fajr_sample": "05:50",
+    "note": "Aladhan meta latitude/longitude returned placeholder 8.8888888/7.7777777 for all cities — do not use meta coords; use coordinates above with /v1/timings/{date}?latitude=&longitude=&method="
+   }
+  }
+ ]
+}
