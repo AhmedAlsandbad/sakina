@@ -763,8 +763,8 @@ $(".discover-grid").addEventListener("click", e => {
 function openReciterList(query, favoritesOnly) {
   closeReciter(); $("#qListen").click();
   recFavOnly = favoritesOnly; $("#recFavOnly").setAttribute("aria-pressed", String(recFavOnly));
-  $("#recSearch").value = query; rwSel = "all"; recShown = 25;
-  if (RECITERS.length) { renderRw(); renderRecs(); }
+  $("#recSearch").value = query; recShown = 25;
+  if (RECITERS.length) { renderRecs(); }
   location.hash = "#quran";
 }
 $("#favoriteRadios").onclick = () => {
@@ -797,7 +797,7 @@ $("#radSearch").addEventListener("input", debounce(() => { radShown = 12; render
 $("#radSearch").addEventListener("input", debounce(e => { const q = e.target.value.trim(); if (q.length > 1) track("search", { area: "radio" }); }, 1500));
 $("#radMore").onclick = () => { radShown += 60; renderRadios(); };
 $("#radFavOnly").onclick = e => { radioFavOnly = !radioFavOnly; e.currentTarget.setAttribute("aria-pressed", radioFavOnly); radShown = 12; renderRadios(); };
-$("#recFavOnly").onclick = e => { recFavOnly = !recFavOnly; e.currentTarget.setAttribute("aria-pressed", recFavOnly); if (recFavOnly) { rwSel = "all"; store.set("rw", rwSel); renderRw(); } recShown = 25; renderRecs(); };
+$("#recFavOnly").onclick = e => { recFavOnly = !recFavOnly; e.currentTarget.setAttribute("aria-pressed", recFavOnly); recShown = 25; renderRecs(); };
 $("#radList").onclick = e => { const f = e.target.closest("[data-fav-kind]"); if (f) { toggleFavorite(f.dataset.favKind, f.dataset.favId); if (f.dataset.favKind === "station") { const tile = $("#stations").querySelector(`[data-fav-kind="station"][data-fav-id="${CSS.escape(f.dataset.favId)}"]`); const s = STATIONS.find(x => x.id === f.dataset.favId); if (tile && s) tile.outerHTML = favoriteButton("station", s.id, s.full); } renderRadios(); return; } const st = e.target.closest("[data-fav-station]"); if (st) { const s = STATIONS.find(x => x.id === st.dataset.favStation); if (s) { store.set("lastStation", s.id); if (P.cur && P.cur.key === "st:" + s.id) toggle(); else play(stationItem(s)); } return; } const b = e.target.closest("[data-rad]"); if (!b) return;
   const r = RADIOS.find(x => String(x.id) === b.dataset.rad);
   if (P.cur && P.cur.key === "rad:" + r.id) { toggle(); return; }
@@ -811,24 +811,36 @@ const FAMOUS = [["عبدالباسط"], ["الحصري"], ["المنشاوي"], 
   ["سعد", "الغامدي"], ["ياسر", "الدوسري"], ["العجمي"], ["فارس", "عباد"], ["القطامي"], ["الشاطري"], ["علي", "الحذيفي"], ["محمد", "ايوب"], ["خالد", "الجليل"], ["عمر", "ضياء"], ["عبدالرحمن", "مسعد"], ["محمد", "جبريل"], ["البلوشي"], ["ادريس", "ابكر"], ["اسلام", "صبحي"], ["علي", "جابر"], ["محمد", "اللحيدان"], ["بندر", "بليله"], ["عبدالله", "الجهني"], ["احمد", "نعينع"], ["صلاح", "البدير"], ["عمر", "القزابري"], ["ياسين", "الجزائري"]]
   .map(a => a.map(w => w.replace(/[أإآ]/g, "ا").replace(/ى/g, "ي")));
 /* tidy a few source names (mp3quran) for display and search */
-const NAME_FIX = { "القارئ ياسين": "ياسين الجزائري", "شيخ أبو بكر الشاطري": "أبو بكر الشاطري", "بندر بليله": "بندر بليلة" };
+const NAME_FIX = { "القارئ ياسين": "ياسين الجزائري", "شيخ أبو بكر الشاطري": "أبو بكر الشاطري", "بندر بليله": "بندر بليلة", "اسلام صبحي": "إسلام صبحي", "تلاوات إسلام صبحي": "إسلام صبحي" };
 /* Mo's product rule: ONLY riwaya Hafs (حفص عن عاصم) is offered site-wide.
-   A moshaf is kept only if its name contains حفص (مرتل/مجود/معلم/مميزة
-   styles all fine); every other riwaya (ورش، قالون، الدوري، شعبة، خلف،
-   السوسي، البزي، ابن ذكوان، يعقوب…) is hidden, and a reciter with no
-   Hafs moshaf disappears from the list entirely. */
-const isHafsMoshaf = name => name.includes("حفص");
-const rwGroup = rw => rw.includes("حفص") ? "حفص عن عاصم" : "";
+   A moshaf is kept only if the API marks it rewaya_id 1 (Hafs) — never by
+   matching حفص in its display name, which a rename could break or a
+   non-Hafs title could spoof. Every other riwaya is hidden, and a reciter
+   with no Hafs moshaf disappears from the list entirely. */
+const isHafsMoshaf = m => m.rewaya_id === 1;
 /* Reciters Mo asked for who are not in the mp3quran catalogue. Audio is hosted
    on archive.org (third-party uploads); only the surahs listed exist there, so
    each moshaf lists exactly those. Negative ids cannot collide with mp3quran. */
 const CUSTOM_RECITERS = [
-  { id: -101, name: "عمر بن ضياء الدين", moshaf: [{ id: -1011, rw: "حفص عن عاصم", type: "مرتل",
+  { id: -101, name: "عمر بن ضياء الدين", moshaf: [{ id: -1011, rewaya_id: 1, rw: "حفص عن عاصم", type: "مرتل",
     server: "https://archive.org/download/omar-ben-diya-al-din/",
     list: [2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 17, 18, 19, 20, 23, 24, 25, 29, 31, 32, 33, 34, 35, 40, 44, 47, 49, 50, 53, 55, 56, 57, 58, 59, 60, 62, 63, 64, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78] }] },
-  { id: -102, name: "عبد الرحمن مسعد", moshaf: [{ id: -1021, rw: "حفص عن عاصم", type: "تلاوات مختارة",
+  { id: -102, name: "عبد الرحمن مسعد", moshaf: [{ id: -1021, rewaya_id: 1, rw: "حفص عن عاصم", type: "تلاوات مختارة",
     server: "https://archive.org/download/010_20221110/",
-    list: [10, 19, 23, 29, 32, 49, 73, 78, 87, 88, 100, 107] }] }
+    list: [10, 19, 23, 29, 32, 49, 73, 78, 87, 88, 100, 107] }] },
+  /* Added 2026-12-13 after sequential verification of all 114 files each
+     (range request per surah, 114/114 audio) on archive.org. Rights caveat:
+     third-party uploads with no license stated by the uploader — flagged
+     on /sources/; remove on any rights-holder request. */
+  { id: -103, name: "الشحات محمد أنور", moshaf: [{ id: -1031, rewaya_id: 1, rw: "حفص عن عاصم", type: "مرتل",
+    server: "https://archive.org/download/al-shahat-muhammad-anwar/",
+    list: Array.from({ length: 114 }, (_, i) => i + 1) }] },
+  { id: -104, name: "محمود الخشت", moshaf: [{ id: -1041, rewaya_id: 1, rw: "حفص عن عاصم", type: "مرتل",
+    server: "https://archive.org/download/mahmoud-elkhosht/",
+    list: Array.from({ length: 114 }, (_, i) => i + 1) }] },
+  { id: -105, name: "حجاج الهنداوي", moshaf: [{ id: -1051, rewaya_id: 1, rw: "حفص عن عاصم", type: "مرتل",
+    server: "https://archive.org/download/hajjaj-alhindawi/",
+    list: Array.from({ length: 114 }, (_, i) => i + 1) }] }
 ];
 /* «أصوات هادية تستحق الاكتشاف» discovery shelf, in Mo's order. Members are
    matched against the loaded catalogue (custom reciters included) by
@@ -836,7 +848,7 @@ const CUSTOM_RECITERS = [
 const CALM = ["عمر بن ضياء الدين", "عبد الرحمن مسعد", "منصور السالمي", "أنس العمادي", "حسن صالح",
   "عبدالله الخلف", "هيثم الجدعاني", "بدر التركي", "ماجد الزامل", "صالح الهبدان", "عمر الدريويز", "فهد الكندري",
   "عبدالرحمن الماجد", "ناصر العصفور", "عبدالله الموسى", "أحمد ديبان", "رامي الدعيس", "عبدالرحمن العوسي"];
-let calmIds = new Set();let RECITERS = [], SUWAR = {}, RW = [], rwSel = store.get("rw", "حفص عن عاصم"), recShown = 25, curRec = null, curMoshaf = null;
+let calmIds = new Set();let RECITERS = [], SUWAR = {}, recShown = 25, curRec = null, curMoshaf = null;
 /* Phase F reciter shelves. Members are catalogue ids (mp3quran), every one
    verified to carry a Hafs moshaf, so the Hafs-only catalogue filter above
    is the gate: an id that ever loses its Hafs moshaf simply drops off its
@@ -852,9 +864,9 @@ const REC_PHOTOS = { 54: "abdulrahman-al-sudais", 31: "saud-al-shuraim", 102: "m
    same frame, so the mix reads as one design, not missing images. */
 const SHELVES = [
   { key: "greats", rail: "#greatsRail", shelf: "#greatsShelf",
-    ids: [54, 31, 102, 123, 92, 30, 4, 86, 74, 62, 217, 43, 21, 17, 221, 253] },
+    ids: [54, 31, 102, 123, 92, 30, 4, 86, 74, 62, 217, 43, 21, 17, 221, 253, 61, 60, 160, 108, 49, 162] },
   { key: "pioneers", rail: "#pioneersRail", shelf: "#pioneersShelf",
-    ids: [241, 51, 118, 112, 125, 121, 106, 109, 76, 111] }
+    ids: [241, 51, 118, 112, 125, 121, 106, 109, 76, 111, 37, 9, 77, 278, -103, -104, -105] }
 ];
 let shelfIds = new Set(), picksIds = new Set();
 function recCard(r, sub) {
@@ -955,7 +967,9 @@ function refreshShelves() {
   renderPicks(); renderContinueCard(); renderRecs();
 }
 const rwKey = name => name.split(" - ")[0].replace(/^برواية\s+/, "").replace(/\s+/g, " ").replace(/\s*-[^-]*-\s*$/, "").trim();
-const mType = name => (name.split(" - ")[1] || "").trim();
+/* Type is everything after the first " - " (e.g. "القصر - المصحف المعلم",
+   "تسجيل عام 1387 هـ - 1967م"); taking only segment [1] truncated those. */
+const mType = name => name.split(" - ").slice(1).join(" - ").trim();
 INIT.quran = async () => {
   const url = new URL(location.href);
   const openReading = url.searchParams.get("quran") === "read";
@@ -968,16 +982,13 @@ INIT.quran = async () => {
     const [r, s] = await Promise.all([getJSON(API + "reciters?language=ar", "c:reciters", 24), getJSON(API + "suwar?language=ar", "c:suwar", 240)]);
     s.suwar.forEach(x => SUWAR[x.id] = x.name);
     RECITERS = r.reciters.map(x => ({ id: x.id, name: x.name.trim(), n: norm(x.name),
-      moshaf: x.moshaf.filter(m => isHafsMoshaf(m.name)).map(m => ({ id: m.id, rw: rwKey(m.name), type: mType(m.name), server: m.server, list: m.surah_list.split(",").map(Number) })) }))
-      .filter(x => x.moshaf.length).concat(CUSTOM_RECITERS.map(x => ({ ...x, n: norm(x.name) })))
+      moshaf: x.moshaf.filter(isHafsMoshaf).map(m => ({ id: m.id, rewaya_id: m.rewaya_id, rw: rwKey(m.name), type: mType(m.name), server: m.server, list: m.surah_list.split(",").map(Number) })) }))
+      .filter(x => x.moshaf.length).concat(CUSTOM_RECITERS.filter(x => x.moshaf.every(isHafsMoshaf)).map(x => ({ ...x, n: norm(x.name) })))
       .sort((a, b) => sortKey(a.name).localeCompare(sortKey(b.name), "ar"));
     RECITERS.forEach(r => { r.name = (NAME_FIX[r.name.replace(/\s+/g, " ").trim()] || r.name).replace(/\s+/g, " "); const t = tight(r.name); r.fam = FAMOUS.findIndex(f => f.every(w => norm(r.name).split(" ").includes(norm(w)))); r.letter = sortKey(r.name)[0] || ""; });
-    const cnt = {}; RECITERS.forEach(x => new Set(x.moshaf.map(m => rwGroup(m.rw))).forEach(k => cnt[k] = (cnt[k] || 0) + 1));
-    RW = Object.entries(cnt).sort((a, b) => b[1] - a[1]);
-    if (rwSel !== "all" && !cnt[rwSel]) rwSel = "حفص عن عاصم";
     $("#recCount").textContent = ard(RECITERS.length) + " قارئ";
     $("#recSearch").placeholder = "ابحث عن قارئ (مثال: عبدالباسط، المنشاوي)";
-    renderRw(); renderShelf(); renderRecs();
+    renderShelf(); renderRecs();
     const last = store.get("lastRec", null);
     if (deepLink.reciter && RECITERS.some(x => x.id === deepLink.reciter)) {
       openReciter(deepLink.reciter, deepLink.moshaf || undefined);
@@ -992,17 +1003,10 @@ INIT.quran = async () => {
     } else if (location.hash === "#quran" && last && store.get("quranOpen", false)) openReciter(last.rec, last.moshaf);
   } catch (e) { $("#recList").innerHTML = `<div class="empty">تعذّر تحميل القرّاء. <button class="link-btn" id="recRetry">إعادة المحاولة</button></div>`; $("#recRetry").onclick = () => { inited.quran = false; INIT.quran(); }; }
 };
-function renderRw() {
-  const total = RECITERS.length;
-  $("#rwChips").innerHTML = `<button class="chip" data-rw="all" aria-pressed="${rwSel === "all"}">كل القرّاء<small>${ard(total)}</small></button>` + RW.map(([k, c]) => `<button class="chip" data-rw="${esc(k)}" aria-pressed="${rwSel === k}">${esc(k.replace(" عن ", " · "))}<small>${ard(c)}</small></button>`).join("");
-  $("#rwHint").textContent = RW.length > 1 ? (rwSel === "all" ? "كل القرّاء في كل الروايات المتاحة" : `رواية ${rwSel}`) : "رواية حفص عن عاصم";
-  $("#rwChips").hidden = RW.length <= 1;
-}
-$("#rwChips").onclick = e => { const b = e.target.closest("[data-rw]"); if (!b) return; rwSel = b.dataset.rw; track("riwaya_select", { riwaya: rwSel }); store.set("rw", rwSel); recShown = 25; renderRw(); renderRecs(); };
 function renderRecs() {
   const q = norm($("#recSearch").value);
   updateShelfVisibility();
-  let list = RECITERS.filter(r => (!recFavOnly || isFavorite("reciter", r.id)) && (rwSel === "all" || r.moshaf.some(m => rwGroup(m.rw) === rwSel)) && matches(q, r.name));
+  let list = RECITERS.filter(r => (!recFavOnly || isFavorite("reciter", r.id)) && matches(q, r.name));
   $("#recCount").textContent = ard(list.length) + " قارئ";
   /* shelf members live on their shelf in the default view (no visible
      duplication in the rail or the list); search and favorites still
@@ -1013,7 +1017,7 @@ function renderRecs() {
   else { fam = list.filter(r => r.fam >= 0).sort((a, b) => a.fam - b.fam).slice(0, 12); const featured = new Set(fam.map(r => r.id)); list = list.filter(r => !featured.has(r.id)); }
   const shown = list.slice(0, recShown);
   const row = r => {
-    const ms = rwSel === "all" ? r.moshaf : r.moshaf.filter(m => rwGroup(m.rw) === rwSel);
+    const ms = r.moshaf;
     const types = [...new Set(ms.map(m => m.type).filter(Boolean))];
     const surahs = Math.max(...ms.map(m => m.list.length));
     return `<div class="fav-row"><button class="item" data-rec="${r.id}" aria-label="فتح مصحف ${esc(r.name)}">
@@ -1025,7 +1029,7 @@ function renderRecs() {
   const groups = [];
   shown.forEach(r => { const key = q ? "" : r.letter; if (!groups.length || groups[groups.length - 1].k !== key) groups.push({ k: key, rows: [] }); groups[groups.length - 1].rows.push(r); });
   html += groups.map(g => `<section class="rgroup">${g.k ? `<div class="letter">${esc(g.k)}</div>` : ""}<div class="rows">${g.rows.map(row).join("")}</div></section>`).join("");
-  $("#recList").innerHTML = (fam.length || shown.length) ? html : `<div class="empty">${recFavOnly ? "لا يوجد قراء مفضلون مطابقون." : "لا يوجد قارئ بهذا الاسم"}${rwSel !== "all" && RW.length > 1 ? ` في رواية ${esc(rwSel)}. <button class="link-btn" data-rw="all">ابحث في كل الروايات</button>` : ""}</div>`;
+  $("#recList").innerHTML = (fam.length || shown.length) ? html : `<div class="empty">${recFavOnly ? "لا يوجد قراء مفضلون مطابقون." : "لا يوجد قارئ بهذا الاسم"}</div>`;
   $("#recMore").hidden = list.length <= recShown;
   noteSearchResults("reciters", q, fam.length + shown.length);
 }
@@ -1034,10 +1038,9 @@ $("#recSearch").addEventListener("input", debounce(e => { const q = e.target.val
 $("#recMore").onclick = () => { recShown += 60; renderRecs(); };
 $("#recList").onclick = e => {
   const f = e.target.closest("[data-fav-kind]"); if (f) { toggleFavorite(f.dataset.favKind, f.dataset.favId); refreshShelves(); return; }
-  const a = e.target.closest("[data-rw]"); if (a) { rwSel = "all"; store.set("rw", rwSel); renderRw(); renderRecs(); return; }
-  const b = e.target.closest("[data-rec]"); if (b) { const r = RECITERS.find(x => x.id === +b.dataset.rec); if (r) track("reciter_select", { reciter: r.name, riwaya: rwSel }); openReciter(+b.dataset.rec); } };
+  const b = e.target.closest("[data-rec]"); if (b) { const r = RECITERS.find(x => x.id === +b.dataset.rec); if (r) track("reciter_select", { reciter: r.name, riwaya: "حفص عن عاصم" }); openReciter(+b.dataset.rec); } };
 $("#calmRail").onclick = e => { const b = e.target.closest("[data-rec]"); if (!b) return;
-  const r = RECITERS.find(x => x.id === +b.dataset.rec); if (r) track("reciter_select", { reciter: r.name, riwaya: rwSel, source: "calm_shelf" }); openReciter(+b.dataset.rec); };
+  const r = RECITERS.find(x => x.id === +b.dataset.rec); if (r) track("reciter_select", { reciter: r.name, riwaya: "حفص عن عاصم", source: "calm_shelf" }); openReciter(+b.dataset.rec); };
 $("#recShelves").onclick = e => {
   if (e.target.closest(".continue-btn")) {
     const item = store.get("lastItem", null);
@@ -1047,20 +1050,26 @@ $("#recShelves").onclick = e => {
   const b = e.target.closest("[data-rec]"); if (!b) return;
   const r = RECITERS.find(x => x.id === +b.dataset.rec);
   const shelf = b.closest("#greatsShelf") ? "greats_shelf" : b.closest("#pioneersShelf") ? "pioneers_shelf" : "picks_shelf";
-  if (r) track("reciter_select", { reciter: r.name, riwaya: rwSel, source: shelf });
+  if (r) track("reciter_select", { reciter: r.name, riwaya: "حفص عن عاصم", source: shelf });
   openReciter(+b.dataset.rec);
 };
 function openReciter(id, moshafId) {
   const r = RECITERS.find(x => x.id === id); if (!r) return;
   curRec = r;
-  const ms = rwSel === "all" ? r.moshaf : r.moshaf.filter(m => rwGroup(m.rw) === rwSel);
-  const pool = (ms.length ? ms : r.moshaf).slice().sort((a, b) => (b.list.length - a.list.length) || ((b.type === "مرتل") - (a.type === "مرتل")));
+  const pool = r.moshaf.slice().sort((a, b) => (b.list.length - a.list.length) || ((b.type === "مرتل") - (a.type === "مرتل")));
   curMoshaf = pool.find(m => m.id === moshafId) || pool[0];
   $("#qPick").hidden = true; $("#qReciter").hidden = false; store.set("quranOpen", true);
   if (!(history.state && history.state.rec)) history.pushState({ rec: id }, "", "#quran");
   $("#recAvatar").textContent = monogram(r.name); $("#recAvatar").style.setProperty("--h", avatarHue(r.id));
   $("#recName").textContent = r.name;
-  $("#moshafChips").innerHTML = r.moshaf.map(m => `<button class="chip" data-ms="${m.id}" aria-pressed="${m.id === curMoshaf.id}">${esc(m.rw)}${m.type ? " · " + esc(m.type) : ""}<small>${ard(m.list.length)}</small></button>`).join("");
+  /* Identical labels (صابر عبدالحكم has two distinct حفص · مرتل recordings)
+     get an ordinal so no two chips read the same. */
+  const labelCounts = {};
+  r.moshaf.forEach(m => { const k = m.rw + " · " + m.type; labelCounts[k] = (labelCounts[k] || 0) + 1; });
+  const labelSeen = {};
+  $("#moshafChips").innerHTML = r.moshaf.map(m => { const k = m.rw + " · " + m.type; labelSeen[k] = (labelSeen[k] || 0) + 1;
+    const dup = labelCounts[k] > 1 ? " " + ard(labelSeen[k]) : "";
+    return `<button class="chip" data-ms="${m.id}" aria-pressed="${m.id === curMoshaf.id}">${esc(m.rw)}${m.type ? " · " + esc(m.type) : ""}${dup}<small>${ard(m.list.length)}</small></button>`; }).join("");
   $("#moshafChips").hidden = r.moshaf.length < 2;
   renderSuras();
   window.scrollTo({ top: 0, behavior: "smooth" });
