@@ -325,12 +325,23 @@
     if (!audio.dataset.loading) listenState.textContent = rec.name ? "بصوت " + rec.name : "";
   }
   listenBtn.onclick = function () {
+    /* The label names the PLAYING surah («إيقاف سورة الكهف») even after
+       paging to another surah, so a tap while playing must pause — it
+       used to start the new page's surah instead. Paused on the same
+       surah, resume in place instead of reloading from zero. */
+    if (!audio.paused) { audio.pause(); updateListenLabel(); return; }
     var s = intent, rec = reciter();
     if (rec.list && rec.list.indexOf(s) === -1) {
       rec = { server: "https://cdn.mp3quran.net/audio/mahmoud-husary/r1/", name: "محمود خليل الحصري" };
     }
     var url = rec.server.replace(/\/?$/, "/") + String(s).padStart(3, "0") + ".mp3";
-    if (!audio.paused && audio.dataset.url === url) { audio.pause(); updateListenLabel(); return; }
+    if (audio.dataset.url === url && audio.getAttribute("src") && audio.currentTime > 0) {
+      playingSurah = s;
+      audio.play().then(function () { updateListenLabel(); }).catch(function () {
+        listenState.textContent = "تعذّر التشغيل، حاول مرة أخرى.";
+      });
+      return;
+    }
     audio.dataset.url = url; audio.dataset.loading = "1"; audio.src = url;
     playingSurah = s;
     listenState.textContent = "جارٍ التحميل… بصوت " + (rec.name || "");

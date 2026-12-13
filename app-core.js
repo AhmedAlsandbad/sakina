@@ -204,7 +204,24 @@ function paint(st) {
   $("#sheet").classList.toggle("playing", st === "playing");
   // highlight rows
   $$("[data-key].on").forEach(e => { e.classList.remove("on"); const i = e.querySelector(".pi"); if (i) i.innerHTML = IC.play; });
-  if (cur) $$(`[data-key="${CSS.escape(cur.key)}"]`).forEach(e => { e.classList.add("on"); const i = e.querySelector(".pi"); if (i) i.innerHTML = icon; });
+  /* Every toggle surface mirrors the player, not just its icon: pressed
+     state for assistive tech and a play/pause verb in the accessible name.
+     The base label is stashed once (data-play-label) so تشغيل↔إيقاف swaps
+     never accumulate. Station tiles carry the verb in an .sr-only span. */
+  $$("[data-key][aria-pressed]").forEach(e => {
+    e.setAttribute("aria-pressed", "false");
+    if (e.dataset.playLabel) e.setAttribute("aria-label", e.dataset.playLabel);
+    const sr = e.querySelector(".sr-only"); if (sr && /^(تشغيل|إيقاف) /.test(sr.textContent)) sr.textContent = "تشغيل ";
+  });
+  if (cur) $$(`[data-key="${CSS.escape(cur.key)}"]`).forEach(e => {
+    e.classList.add("on"); const i = e.querySelector(".pi"); if (i) i.innerHTML = icon;
+    e.setAttribute("aria-pressed", String(st === "playing" || st === "loading"));
+    const base = e.dataset.playLabel || e.getAttribute("aria-label");
+    if (base) { e.dataset.playLabel = base.replace(/^إيقاف /, "تشغيل ");
+      e.setAttribute("aria-label", st === "playing" ? e.dataset.playLabel.replace(/^تشغيل /, "إيقاف ") : e.dataset.playLabel); }
+    const sr = e.querySelector(".sr-only");
+    if (sr && /^(تشغيل|إيقاف) /.test(sr.textContent)) sr.textContent = st === "playing" ? "إيقاف " : "تشغيل ";
+  });
   // sheet controls
   $("#seek").hidden = live || !cur; $("#liveBadge").hidden = !live;
   $("#shPrev").hidden = $("#shNext").hidden = live || !cur;
@@ -217,19 +234,69 @@ function paint(st) {
   paintRepeat();
   const textBtn = $("#shTextBtn"); if (textBtn) textBtn.hidden = !surahNumOf(cur);
   $("#shQueue").textContent = P.queue.length > 1 ? `${ard(P.qi + 1)} من ${ard(P.queue.length)} في القائمة` : "";
+  /* Ruqyah status must not stay «التلاوة تعمل الآن» after switching to
+     radio/another surah: it describes the ruqyah queue only. */
   if (cur && cur.key.startsWith("r:")) {
     $("#rStatus").textContent = {loading:"جارٍ تحميل التلاوة…", playing:"التلاوة تعمل الآن", idle:"التلاوة متوقفة", error:"تعذّر تشغيل التلاوة. تحقق من الإنترنت أو اختر قارئًا آخر."}[st] || "";
-  }
+  } else $("#rStatus").textContent = "";
+  if (!cur || !cur.ctx) $("#rProg").hidden = true;
+  paintPlayButtons(st);
   if (st === "error" && !live && cur) toast("تعذّر تشغيل التلاوة. تحقق من الإنترنت");
   paintContinue(st);
 }
 /* Continue-listening card mirrors the player when it is the same item:
    pause icon + «يُشغَّل الآن» + equalizer while playing, live progress via
    timeupdate. Tapping it while playing pauses (see #recShelves handler). */
+/* Named play buttons outside the dock/sheet (ruqyah, adhkar audio, sleep
+   surahs, sadaqa Fatiha, Friday Kahf, play-from-first, resume-surah) used
+   to keep their «تشغيل…» label while playing — and two of them restarted
+   from zero on the second tap instead of pausing. They all mirror paint()
+   now: pause verb + aria-pressed while their item is the player's. */
+function paintPlayButtons(st) {
+  const cur = P.cur, playing = st === "playing" || st === "loading";
+  const set = (sel, mine, idleLabel, playLabel) => {
+    const b = $(sel); if (!b) return;
+    b.setAttribute("aria-pressed", String(!!(mine && playing)));
+    b.textContent = mine && playing ? playLabel : mine && st === "idle" && cur ? idleLabel.replace(/^تشغيل|^استمع/, "استكمل") : idleLabel;
+  };
+  set("#rPlay", !!(cur && cur.ctx), "تشغيل الرقية", "إيقاف الرقية");
+  set("#sleepPlay", !!(cur && String(cur.key).startsWith("sleep:")), "تشغيل السور", "إيقاف السور");
+  set("#fatihaBtn", !!(cur && cur.key === "fatiha:sadaqa"), "استمع إلى الفاتحة", "إيقاف الفاتحة");
+  set("#fridayListen", !!(cur && cur.key === "friday:kahf:husary"), "استمع للكهف · الحصري", "إيقاف الكهف");
+  const adh = $("#adhAudioPlay");
+  if (adh) {
+    const mine = !!(cur && String(cur.key).startsWith("adhkar:"));
+    adh.setAttribute("aria-pressed", String(mine && playing));
+    adh.innerHTML = (mine && playing ? IC.pause : IC.play) + " " +
+      (mine && playing ? "إيقاف" : mine && st === "idle" ? "استكمل الاستماع" : "استمع الآن");
+    const svg = adh.querySelector("svg"); if (svg) { svg.setAttribute("width", "14"); svg.setAttribute("height", "14"); }
+  }
+  /* play-from-first / resume-surah toggle the surah they name (playSura),
+     so their label follows that surah, not just any playback. */
+  const from1 = $("#playFrom1");
+  if (from1 && curMoshaf) {
+    const mine = !!(cur && cur.key === `q:${curMoshaf.id}:${curMoshaf.list[0]}`);
+    from1.setAttribute("aria-pressed", String(mine && playing));
+    if (mine && playing) from1.textContent = "إيقاف " + (SUWAR[curMoshaf.list[0]] || "");
+    else if (from1.dataset.idleLabel) from1.textContent = from1.dataset.idleLabel;
+  }
+  const rb = $("#resumeBtn");
+  if (rb && curMoshaf && rb.dataset.sura) {
+    const mine = !!(cur && cur.key === `q:${curMoshaf.id}:${rb.dataset.sura}`);
+    rb.setAttribute("aria-pressed", String(mine && playing));
+    rb.textContent = (mine && playing ? "إيقاف سورة " : "تابع من سورة ") + (SUWAR[rb.dataset.sura] || "");
+  }
+}
 function paintContinue(st) {
   const card = $("#continueCard"); if (!card || !card.dataset.ready) return;
   const item = store.get("lastItem", null);
-  const mine = !!(P.cur && item && P.cur.key && P.cur.key === item.key);
+  /* Compare against the item the CARD shows (dataset.key), not lastItem:
+     start() overwrites lastItem before paint(), so the old comparison was
+     always true and the card kept the previous surah's title while
+     claiming «يُشغَّل الآن» for the new one (and its aria-label named the
+     new surah). The tap handler reads lastItem fresh, so tapping the
+     stale card played a different surah than the one printed on it. */
+  const mine = !!(P.cur && P.cur.key && P.cur.key === card.dataset.key);
   const playing = mine && st === "playing", loading = mine && st === "loading";
   const btn = card.querySelector(".continue-btn"); if (!btn) return;
   btn.classList.toggle("playing", playing);
@@ -239,7 +306,7 @@ function paintContinue(st) {
   if (play) play.innerHTML = playing ? IC.pause : loading ? IC.load : IC.play;
   const state = card.querySelector(".continue-state");
   if (state) state.textContent = playing ? "يُشغَّل الآن" : loading ? "جارٍ التحميل…" : "استكمل الاستماع";
-  if (item) btn.setAttribute("aria-label", (playing ? "إيقاف " : "استكمل الاستماع إلى ") +
+  if (item && item.key === card.dataset.key) btn.setAttribute("aria-label", (playing ? "إيقاف " : "استكمل الاستماع إلى ") +
     (item.title || "التلاوة الأخيرة") + " بصوت " + (item.sub || ""));
 }
 
@@ -253,7 +320,9 @@ function start(it) {
       : k.startsWith("r:") ? "ruqyah" : k.startsWith("sleep:") ? "sleep" : k.startsWith("fatiha") ? "sadaqa_fatiha" : (it.kind || "other");
     track("play", { content_type: type, item_name: it.title, reciter: it.sub || "", riwaya: it.eyebrow || "" }); }
   playbackEpoch++; clearTimeout(retryTimer); retryPending = false;
-  P.cur = it; P.retries = 0; P.hostFallbackTried = false; setMeta(it); store.set("lastItem", it); load(true);
+  P.cur = it; P.retries = 0; P.hostFallbackTried = false; setMeta(it); store.set("lastItem", it);
+  if (typeof inited !== "undefined" && inited.quran) { renderContinueCard(); updateShelfVisibility(); }
+  load(true);
   try { document.dispatchEvent(new CustomEvent("sakina:trackchange")); } catch (e) {}
   if (it.kind === "file" && P.onTrack) P.onTrack(it);
   if (P.cur.onStart) P.cur.onStart();
@@ -363,6 +432,7 @@ function savePos() {
   }
 }
 audio.addEventListener("pause", savePos);
+audio.addEventListener("pause", () => { if (typeof inited !== "undefined" && inited.quran && P.cur && P.cur.kind === "file") setTimeout(() => { renderContinueCard(); updateShelfVisibility(); }, 60); });
 document.addEventListener("visibilitychange", () => { if (document.hidden) savePos(); });
 window.addEventListener("pagehide", savePos);
 let lastSave = 0;
@@ -543,11 +613,11 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) slee
 /* sheet */
 let sheetReturnFocus = null;
 let sheetBackground = [], sheetOverflow = "";
-function openSheet(allowEmpty) { const s = $("#sheet"), c = $("#scrim"); if (!s.hidden) return; sheetReturnFocus = document.activeElement;
+function openSheet(allowEmpty, fromPop) { const s = $("#sheet"), c = $("#scrim"); if (!s.hidden) return; sheetReturnFocus = document.activeElement;
   sheetBackground = [...document.body.children].filter(el => el !== s && el !== c && !["SCRIPT", "AUDIO"].includes(el.tagName)).map(el => ({ el, inert: el.inert }));
   sheetBackground.forEach(x => { x.el.inert = true; }); sheetOverflow = document.body.style.overflow; document.body.style.overflow = "hidden";
   s.hidden = c.hidden = false; $("#sheetClose").focus();
-  history.pushState({ sheet: 1 }, "", location.hash || "#radio"); void s.offsetHeight; s.classList.add("show"); c.classList.add("show"); paint(P.state);
+  if (!fromPop) history.pushState({ sheet: 1 }, "", location.hash || "#radio"); void s.offsetHeight; s.classList.add("show"); c.classList.add("show"); paint(P.state);
   try { document.dispatchEvent(new CustomEvent("sakina:sheetopen")); } catch (e) {} }
 function closeSheet(fromPop) { const s = $("#sheet"), c = $("#scrim"); if (s.hidden) return;
   if (fromPop !== true && history.state && history.state.sheet) { history.back(); return; } s.classList.remove("show"); c.classList.remove("show"); setTimeout(() => { s.hidden = c.hidden = true; sheetBackground.forEach(x => { x.el.inert = x.inert; }); document.body.style.overflow = sheetOverflow; if (sheetReturnFocus && sheetReturnFocus.isConnected) sheetReturnFocus.focus(); }, 380); }
@@ -642,6 +712,10 @@ window.addEventListener("popstate", e => {
   const st = e.state || {};
   if (!st.sheet && !$("#sheet").hidden) closeSheet(true);
   if (!st.rec && !$("#qReciter").hidden) closeReciter();
+  /* Forward navigation: the history entry says reciter/sheet, so reopen
+     them instead of leaving the picker under a {rec} state. */
+  if (st.rec && $("#qReciter").hidden && RECITERS.length) openReciter(st.rec, undefined, true);
+  if (st.sheet && $("#sheet").hidden) openSheet(true, true);
 });
 
 /* =========================================================
@@ -756,7 +830,7 @@ function renderRadios() {
   const favoriteStations = (q || radioFavOnly) ? STATIONS.filter(s => (!radioFavOnly || isFavorite("station", s.id)) && matches(q, `${s.full} ${s.name} ${s.tag} ${s.note}`) && (cat === "all" || radioCategory(s.full) === cat)) : [];
   $("#radCount").textContent = ard(list.length + favoriteStations.length) + " إذاعة";
   const shown = list.slice(0, radShown);
-  const stationRows = favoriteStations.map(s => `<div class="fav-row"><button class="item" data-fav-station="${esc(s.id)}"><span class="t"><b>${esc(s.full)}</b><small><span class="live-dot" aria-hidden="true"></span>${esc(s.tag)} · بث مباشر</small></span><span class="ic">${IC.play}</span></button>${favoriteButton("station", s.id, s.full)}</div>`).join("");
+  const stationRows = favoriteStations.map(s => `<div class="fav-row"><button class="item" data-key="st:${esc(s.id)}" data-fav-station="${esc(s.id)}" aria-label="تشغيل ${esc(s.full)}"><span class="t"><b>${esc(s.full)}</b><small><span class="live-dot" aria-hidden="true"></span>${esc(s.tag)} · بث مباشر</small></span><span class="ic pi">${IC.play}</span></button>${favoriteButton("station", s.id, s.full)}</div>`).join("");
   const radioRow = r => `
     <div class="fav-row"><button class="item" data-key="rad:${r.id}" data-rad="${r.id}" aria-label="تشغيل إذاعة ${esc(r.search || r.name)}">
       <span class="medal av" style="--h:${avatarHue(r.id)}">${esc(monogram(r.name.replace(/^(إذاعة|اذاعة)\s+/, "")))}</span>
@@ -1082,13 +1156,13 @@ $("#recShelves").onclick = e => {
   if (r) track("reciter_select", { reciter: r.name, riwaya: "حفص عن عاصم", source: shelf });
   openReciter(+b.dataset.rec);
 };
-function openReciter(id, moshafId) {
+function openReciter(id, moshafId, fromPop) {
   const r = RECITERS.find(x => x.id === id); if (!r) return;
   curRec = r;
   const pool = r.moshaf.slice().sort((a, b) => (b.list.length - a.list.length) || ((b.type === "مرتل") - (a.type === "مرتل")));
   curMoshaf = pool.find(m => m.id === moshafId) || pool[0];
   $("#qPick").hidden = true; $("#qReciter").hidden = false; store.set("quranOpen", true);
-  if (!(history.state && history.state.rec)) history.pushState({ rec: id }, "", "#quran");
+  if (!fromPop && !(history.state && history.state.rec)) history.pushState({ rec: id }, "", "#quran");
   $("#recAvatar").textContent = monogram(r.name); $("#recAvatar").style.setProperty("--h", avatarHue(r.id));
   $("#recName").textContent = r.name;
   /* Identical labels (صابر عبدالحكم has two distinct حفص · مرتل recordings)
@@ -1106,7 +1180,8 @@ function openReciter(id, moshafId) {
 function renderSuras() {
   const m = curMoshaf, q = norm($("#suraSearch").value);
   $("#recMeta").textContent = `${m.rw}${m.type ? " · " + m.type : ""} · ${ard(m.list.length)} سورة`;
-  $("#playFrom1").textContent = m.list[0] === 1 ? "تشغيل من الفاتحة" : "تشغيل من سورة " + (SUWAR[m.list[0]] || ard(m.list[0]));
+  $("#playFrom1").dataset.idleLabel = m.list[0] === 1 ? "تشغيل من الفاتحة" : "تشغيل من سورة " + (SUWAR[m.list[0]] || ard(m.list[0]));
+  $("#playFrom1").textContent = $("#playFrom1").dataset.idleLabel;
   const list = m.list.filter(n => !q || norm(SUWAR[n]).includes(q) || String(n) === q.replace(/[٠-٩]/g, d => AR.indexOf(d)));
   $("#suraList").innerHTML = list.map(n => `<button class="sura" data-key="q:${m.id}:${n}" data-sura="${n}"><span class="medal">${ard(n)}</span><b>${esc(SUWAR[n] || "سورة " + n)}</b><span class="ic pi" style="width:18px;height:18px">${IC.play}</span></button>`).join("") || `<div class="empty">لا توجد سورة بهذا الاسم</div>`;
   const last = store.get("lastQ:" + m.id, null);
@@ -1181,7 +1256,12 @@ function rProgress() {
   $("#shQueue").textContent = el.textContent;
 }
 audio.addEventListener("playing", rProgress);
-$("#rPlay").onclick = () => { const { q, loop } = buildRuqyah(); track("ruqyah_start", { reciter: rRec.name, repeat: $("#rTimes").value, items: q.length }); play(q[0], q, 0, { loop, onEnd: () => { $("#rProg").textContent = "انتهت الرقية، تقبّل الله"; } }); };
+$("#rPlay").onclick = () => {
+  /* Second tap pauses/resumes the running ruqyah queue; it used to rebuild
+     and restart from Al-Fatiha, losing the listener's place. */
+  if (P.cur && P.cur.ctx) { toggle(); return; }
+  const { q, loop } = buildRuqyah(); track("ruqyah_start", { reciter: rRec.name, repeat: $("#rTimes").value, items: q.length }); play(q[0], q, 0, { loop, onEnd: () => { $("#rProg").hidden = false; $("#rProg").textContent = "انتهت الرقية، تقبّل الله"; } });
+};
 $("#rTracks").onclick = e => { const b = e.target.closest("[data-r]"); if (!b) return; const s = RUQYAH_SURAS[+b.dataset.r];
   if (P.cur && P.cur.key === "r:" + s.n && !P.cur.ctx) { toggle(); return; } play(rItem(s)); };
 $("#rRec").onchange = e => { rRec = RUQYAH_RECITERS.find(r => r.id === e.target.value); track("ruqyah_reciter_select", { reciter: rRec.name }); store.set("rRec", rRec.id); renderRTracks(); };
@@ -1303,6 +1383,7 @@ $("#adhAudioPlay").onclick = () => {
   play({kind:"file", key, title:adhLabels[period], sub:"مشاري العفاسي", eyebrow:"أذكار مسموعة · دار الإسلام", url:"https://d1.islamhouse.com/data/ar/ih_sounds/chain_01/Mishari_Raashid/Azkar_AlSba7_w_AlMsa/" + (morning ? "ar_1419_Azkar_AlSba7.mp3" : "ar_1419_Azkar_AlMsa.mp3")});
 };
 $("#sleepPlay").onclick = () => {
+  if (P.cur && String(P.cur.key).startsWith("sleep:")) { toggle(); return; }
   const r = RUQYAH_RECITERS.find(x => x.id === $("#sleepReader").value); if (!r) return;
   const q = [112,113,114].map((n,i) => ({kind:"file", key:"sleep:"+n, title:["سورة الإخلاص","سورة الفلق","سورة الناس"][i], sub:r.name, eyebrow:"قبل النوم", url:r.base + String(n).padStart(3,"0") + ".mp3"}));
   play(q[0], q, 0); const mins = +$("#sleepTimer").value; setSleep(mins);
@@ -1386,8 +1467,16 @@ async function mountMushafPage(host, number, request) {
     } catch (_) {} });
   } catch(e) { if (request === readingRequest) host.innerHTML = '<p>تعذّر تحميل الصفحة. تحقق من الاتصال.</p><button class="chip mushaf-retry" data-page-retry>إعادة المحاولة</button>'; }
 }
+const SURAH_START_PAGE = [1,2,50,77,106,128,151,177,187,208,221,235,249,255,262,267,282,293,305,312,322,332,342,350,359,367,377,385,396,404,411,415,418,428,434,440,446,453,458,467,477,483,489,496,499,502,507,511,515,518,520,523,526,528,531,534,537,542,545,549,551,553,554,556,558,560,562,564,566,568,570,572,574,575,577,578,580,582,583,585,586,587,587,589,590,591,591,592,593,594,595,595,596,596,597,597,598,598,599,599,600,600,601,601,601,602,602,602,603,603,603,604,604,604];
 function renderMushaf() {
   ++tafsirRequest;
+  /* The surah select must name the surah on the shown page: resuming at
+     page 293 (Al-Kahf) used to leave the select on Al-Fatiha, and paging
+     forward never updated it. */
+  if (readingSelect.options.length) {
+    let s = 1; SURAH_START_PAGE.forEach((p, i) => { if (currentPage >= p) s = i + 1; });
+    if (+readingSelect.value !== s) { readingSelect.value = String(s); store.set("readingSurah", s); }
+  }
   const request = ++readingRequest;
   const spread = wideReader.matches && currentPage < 604;
   const pages = spread ? [currentPage, currentPage + 1] : [currentPage];
@@ -1606,7 +1695,7 @@ $("#themeBtn").onclick = () => { const r = document.documentElement;
 let deferred = null;
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; $("#installBtn").hidden = false; });
 $("#installBtn").onclick = async () => { if (!deferred) return; deferred.prompt(); const choice = await deferred.userChoice; track("pwa_install", { outcome: choice && choice.outcome ? choice.outcome : "unknown" }); deferred = null; $("#installBtn").hidden = true; };
-if ("serviceWorker" in navigator && location.protocol === "https:") { let hadController = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController) toast("يتوفر تحديث للموقع، أعد تحميل الصفحة لتطبيقه."); hadController = true; }); const registerSw = () => navigator.serviceWorker.register("sw.js").then(reg => { if (window.sakinaWatchSw) window.sakinaWatchSw(reg); }).catch(e => { if (window.sakinaReportError) window.sakinaReportError("sw_register", e && e.message, "sw.js", 0); }); if (document.readyState === "complete") registerSw(); else addEventListener("load", registerSw, { once: true }); }
+if ("serviceWorker" in navigator && (location.protocol === "https:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) { let hadController = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController) toast("يتوفر تحديث للموقع، أعد تحميل الصفحة لتطبيقه."); hadController = true; }); const registerSw = () => navigator.serviceWorker.register("sw.js").then(reg => { if (window.sakinaWatchSw) window.sakinaWatchSw(reg); }).catch(e => { if (window.sakinaReportError) window.sakinaReportError("sw_register", e && e.message, "sw.js", 0); }); if (document.readyState === "complete") registerSw(); else addEventListener("load", registerSw, { once: true }); }
 
 /* Keep the skip link within the current section instead of changing the route. */
 $(".skip-link").addEventListener("click", e => { e.preventDefault(); const main = $("#main"); main.setAttribute("tabindex", "-1"); main.focus(); main.scrollIntoView({ block: "start" }); });

@@ -184,17 +184,22 @@
     const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
     const PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
     let current = null;
-    const reset = btn => { btn.innerHTML = PLAY; btn.setAttribute("aria-pressed", "false"); btn.closest(".station-card")?.classList.remove("playing"); };
+    const reset = btn => { btn.innerHTML = PLAY; btn.setAttribute("aria-pressed", "false");
+      if (btn.dataset.playLabel) btn.setAttribute("aria-label", btn.dataset.playLabel);
+      btn.closest(".station-card")?.classList.remove("playing"); };
     stationBtns.forEach(btn => btn.addEventListener("click", () => {
       if (current === btn && !stream.paused) { stream.pause(); reset(btn); current = null; return; }
       if (current && current !== btn) reset(current);
       if (stream.src !== btn.dataset.playStream) stream.src = btn.dataset.playStream;
       current = btn;
+      if (!btn.dataset.playLabel) btn.dataset.playLabel = btn.getAttribute("aria-label") || "";
       btn.innerHTML = PAUSE; btn.setAttribute("aria-pressed", "true");
+      if (btn.dataset.playLabel) btn.setAttribute("aria-label", btn.dataset.playLabel.replace(/^تشغيل /, "إيقاف "));
       btn.closest(".station-card")?.classList.add("playing");
       stream.play().catch(() => { reset(btn); current = null; });
     }));
     stream.addEventListener("error", () => { if (current) { reset(current); current = null; } });
+    stream.addEventListener("pause", () => { if (current && stream.paused) { const b = current; current = null; reset(b); } });
   }
 
   /* Phase C share: the button row under the h1 (generator template) shares

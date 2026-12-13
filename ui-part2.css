@@ -60,3 +60,16 @@ html[data-motion="reduce"] .continue-eq i{animation:none!important}
 html:not([data-motion="reduce"]) .chip:active,html:not([data-motion="reduce"]) .mushaf-entry:active{transform:scale(.98)}
 .chip,.mushaf-entry{transition:transform var(--dur-press,.16s) var(--ease-out,ease-out),border-color .2s}}
 @media(prefers-reduced-motion:reduce){.chip{transition:none!important}}
+
+/* Part 3 bug-hunt: 44px tap targets (station favourite was 36px, chips/
+   seg 40px, dhikr prev/next 40px, footer links ~15px tall) and chip-count
+   contrast (gold on gold tint measured 3.47:1 at 12px in light theme). */
+html #stations .station-fav>.fav-btn{width:44px;min-width:44px;min-height:44px;height:44px}
+.chip{min-height:44px}
+.seg button{min-height:44px}
+.dhikr-controls button{min-width:44px;min-height:44px}
+.footer-links-list a,.footer a{display:inline-flex;align-items:center;min-height:44px;padding-block:6px}
+.social a{min-width:44px;min-height:44px}
+.logo{min-height:44px}
+html .rad-filters .chip small,html #recFavOnly small,.chip small{color:var(--dim)}
+#nextChip{min-height:44px}
