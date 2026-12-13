@@ -304,7 +304,82 @@ def validate(data: dict, registries: dict) -> list[str]:
                 errors.append(f"reciter {r['slug']}/{s}: detail page missing")
             elif r["audio"].get(s) not in detail["main_html"]:
                 errors.append(f"reciter {r['slug']}/{s}: registry audio not in page")
+    # --- Audit guards (2026-12-13): attribution must come from the actual
+    # player audio on the page, never from a stale template. ---
+    card_re = re.compile(
+        r'<div class="card"><a href="/reciters/([^/"]+)/?(?:[^"]*)?">'
+        r'<b>([^<]+)</b>(?:<small[^>]*>[^<]*</small>)?</a>'
+        r'<audio[^>]*src="([^"]+)"')
+    banned_hamza = ("ابراهيم", "سبإ", "الانسان", "النبإ", "الإنفطار", "الإنشقاق")
+    for p in data["pages"]:
+        blob = p["title"] + p["description"] + p["main_html"]
+        for bad in banned_hamza:
+            if bad in blob:
+                errors.append(f"{p['path']}: non-canonical hamza form {bad!r}")
+        if "قراءة يوم الجمعة" in p["title"] and p["path"] != "surahs/al-kahf":
+            errors.append(f"{p['path']}: Friday-reading title suffix outside al-kahf")
+    for slug in ("ar-rad", "al-hajj", "al-insan", "al-bayyinah", "az-zalzalah"):
+        hub = pages.get(f"surahs/{slug}")
+        if hub and "بحسب مصحف المدينة" not in hub["main_html"]:
+            errors.append(f"surahs/{slug}: revelation qualifier missing")
+    directory = pages.get("reciters")
+    if directory:
+        cards = re.findall(r'directory-card" href="/reciters/([^/]+)/">'
+                           r'<b>([^<]+)</b>', directory["main_html"])
+        item_lists = [o for o in directory["schema"].get("@graph", [])
+                      if o.get("@type") == "ItemList"]
+        if len(cards) != len(registries["reciters"]):
+            errors.append(f"reciters directory: {len(cards)} cards != "
+                          f"{len(registries['reciters'])} registry reciters")
+        for il in item_lists:
+            if il.get("numberOfItems") != len(cards) or \
+                    len(il.get("itemListElement", [])) != len(cards):
+                errors.append("reciters directory: JSON-LD ItemList count "
+                              f"{il.get('numberOfItems')} != {len(cards)} cards")
     for s in registries["surahs"]:
+        hub = pages.get(f"surahs/{s['slug']}")
+        if hub:
+            cards = [(slug, re.sub(r"^سورة .+? بصوت ", "", name), url)
+                     for slug, name, url in card_re.findall(hub["main_html"])]
+            audios = re.findall(r'<audio[^>]*src="([^"]+)"', hub["main_html"])
+            schema_audios = [o for o in hub["schema"].get("@graph", [])
+                             if o.get("@type") == "AudioObject"]
+            if [c[2] for c in cards] != audios:
+                errors.append(f"surah {s['slug']}: player cards != audio tags")
+            if [o.get("creator", {}).get("name") for o in schema_audios] != \
+                    [c[1] for c in cards]:
+                errors.append(f"surah {s['slug']}: schema creator attribution "
+                              "does not match player audio")
+            if [o.get("contentUrl") for o in schema_audios] != audios:
+                errors.append(f"surah {s['slug']}: schema contentUrl != player audio")
+            for (slug, _name, _url), obj in zip(cards, schema_audios):
+                if not obj.get("@id", "").endswith(f"#audio-{slug}"):
+                    errors.append(f"surah {s['slug']}: schema @id slug mismatch "
+                                  f"for {slug}")
+            m = re.search(r"بصوت (.+?) وغيرهم", hub["description"])
+            if m:
+                named = [x.strip() for x in m.group(1).split("،")]
+                if named != [c[1] for c in cards[:len(named)]]:
+                    errors.append(f"surah {s['slug']}: description reciters "
+                                  f"{named} != player {[c[1] for c in cards]}")
+            player = len(audios)
+            m = re.search(r"بصوت (\d+) من أشهر القراء في صفحة واحدة",
+                          hub["main_html"])
+            if m and int(m.group(1)) > player:
+                errors.append(f"surah {s['slug']}: intro claims بصوت "
+                              f"{m.group(1)} on page but player has {player}")
+            m = re.search(r"بصوت (\d+) من أشهر القراء في هذه الصفحة، "
+                          r"وروابط لتلاوات (\d+) قارئًا", hub["main_html"])
+            if m and (int(m.group(1)) != player or
+                      int(m.group(2)) != len(s["reciters"])):
+                errors.append(f"surah {s['slug']}: honest-count wording "
+                              f"{m.groups()} != player {player}/"
+                              f"total {len(s['reciters'])}")
+            m = re.search(r"<b>(\d+)</b><small>ترتيب السورة</small>",
+                          hub["main_html"])
+            if m and int(m.group(1)) != s["number"]:
+                errors.append(f"surah {s['slug']}: order chip {m.group(1)} "
+                              f"!= {s['number']}")
         for slot in ("text", "fadl", "tafsir"):
             if slot not in s or not (s[slot] is None or isinstance(s[slot], str)):
                 errors.append(f"surah {s['slug']}: {slot} slot missing/not null-or-text")

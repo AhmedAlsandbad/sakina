@@ -1,10 +1,10 @@
 {
  "_meta": {
-  "scope": "36 existing surah hubs from sakina sitemap.xml (/surahs/<slug>/)",
+  "scope": "Surah hubs with a sourced fadl entry or an explicit null (no authentic specific virtue found); all other surah hubs publish no fadl section.",
   "policy": "Only hadith with sahih/hasan grading included as fadl. type distinguishes virtue (promised reward/status) vs prophetic-practice vs companions-practice vs status (mention without reading-reward). fadl_ar=null means NO authentic specific virtue found in this pass — publish nothing / general Quran virtue only; note_ar explains popular weak claims where relevant. Grading disputes noted where known. Scholar review recommended before publishing religious claims.",
   "counts": {
-   "hubs": 36,
-   "with_sourced_entry": 17,
+   "entries": 38,
+   "with_sourced_entry": 19,
    "null": 19
   },
   "phase_b_extension": "2026-12-13: added al-Jumuah + al-Munafiqun (Sahih Muslim 877, prophetic-practice, verified via sunnah.com). Al-Kafirun/Az-Zalzalah quarter/half reports omitted: grading disputed (Tirmidhi 2893 daif per Darussalam). Other new hubs: no fadl section until sourced."

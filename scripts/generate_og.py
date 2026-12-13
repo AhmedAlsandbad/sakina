@@ -10,7 +10,7 @@ raqm support (features.check('raqm')).
     python3 scripts/generate_og.py           # render og/*.webp + wire pages.json
     python3 scripts/generate_og.py --check   # every wired og:image exists, 1200x630
 
-Coverage: 114 surah hubs, 35 reciter hubs, every reciter/surah detail page,
+Coverage: 114 surah hubs, 49 reciter hubs, every reciter/surah detail page,
 24 adhkar + 24 prayer-city pages, 5 radio stations and the section hubs.
 Static pages (about/contact/privacy/…) keep the generic /og-image.jpg.
 The image path is derived from the page path (og/<path with '-' for '/'>.webp)
@@ -63,6 +63,8 @@ HUB_CARDS = {
               "مصر والسعودية والإمارات على مدار الساعة", "۞"),
     "quran": ("المصحف الإلكتروني", "المصحف الإلكتروني",
               "اقرأ القرآن الكريم واستمع إلى تلاوته", "۞"),
+    "mushaf": ("المصحف المدني", "المصحف المدني",
+               "٦٠٤ صفحات · فهرس السور والأجزاء · إشارات مرجعية", "۞"),
     "ruqyah": ("الرقية الشرعية", "الرقية الشرعية كاملة",
                "مكتوبة ومسموعة من القرآن والسنة", "۞"),
 }

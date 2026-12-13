@@ -206,7 +206,7 @@
   },
   {
    "slug": "islam-sobhi",
-   "name": "تلاوات إسلام صبحي",
+   "name": "إسلام صبحي",
    "surah_pages": [
     "al-baqarah",
     "al-kahf",
@@ -603,6 +603,230 @@
     "maryam": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/019.mp3",
     "ya-sin": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/036.mp3"
    }
+  },
+  {
+   "slug": "ali-jaber",
+   "name": "علي جابر",
+   "surah_pages": [
+    "al-baqarah",
+    "al-kahf",
+    "al-mulk",
+    "ya-sin"
+   ],
+   "audio": {
+    "al-baqarah": "https://cdn.mp3quran.net/audio/ali-jaber/r1/002.mp3",
+    "al-kahf": "https://cdn.mp3quran.net/audio/ali-jaber/r1/018.mp3",
+    "al-mulk": "https://cdn.mp3quran.net/audio/ali-jaber/r1/067.mp3",
+    "ya-sin": "https://cdn.mp3quran.net/audio/ali-jaber/r1/036.mp3"
+   }
+  },
+  {
+   "slug": "shaban-al-sayyad",
+   "name": "شعبان الصياد",
+   "surah_pages": [
+    "al-baqarah",
+    "maryam",
+    "al-mulk",
+    "ya-sin"
+   ],
+   "audio": {
+    "al-baqarah": "https://cdn.mp3quran.net/audio/shaban-sayyad/r1/002.mp3",
+    "maryam": "https://cdn.mp3quran.net/audio/shaban-sayyad/r1/019.mp3",
+    "al-mulk": "https://cdn.mp3quran.net/audio/shaban-sayyad/r1/067.mp3",
+    "ya-sin": "https://cdn.mp3quran.net/audio/shaban-sayyad/r1/036.mp3"
+   }
+  },
+  {
+   "slug": "ahmad-naina",
+   "name": "أحمد نعينع",
+   "surah_pages": [
+    "al-baqarah",
+    "al-kahf",
+    "al-mulk",
+    "ya-sin"
+   ],
+   "audio": {
+    "al-baqarah": "https://cdn.mp3quran.net/audio/ahmad-naina/r1/002.mp3",
+    "al-kahf": "https://cdn.mp3quran.net/audio/ahmad-naina/r1/018.mp3",
+    "al-mulk": "https://cdn.mp3quran.net/audio/ahmad-naina/r1/067.mp3",
+    "ya-sin": "https://cdn.mp3quran.net/audio/ahmad-naina/r1/036.mp3"
+   }
+  },
+  {
+   "slug": "ali-hajjaj-al-souissi",
+   "name": "علي حجاج السويسي",
+   "surah_pages": [
+    "al-baqarah",
+    "al-kahf",
+    "al-mulk",
+    "ya-sin"
+   ],
+   "audio": {
+    "al-baqarah": "https://cdn.mp3quran.net/audio/ali-souissi/r1/002.mp3",
+    "al-kahf": "https://cdn.mp3quran.net/audio/ali-souissi/r1/018.mp3",
+    "al-mulk": "https://cdn.mp3quran.net/audio/ali-souissi/r1/067.mp3",
+    "ya-sin": "https://cdn.mp3quran.net/audio/ali-souissi/r1/036.mp3"
+   }
+  },
+  {
+   "slug": "ahmad-al-masarawi",
+   "name": "أحمد عيسى المعصراوي",
+   "surah_pages": [
+    "al-baqarah",
+    "al-kahf",
+    "al-mulk",
+    "ya-sin"
+   ],
+   "audio": {
+    "al-baqarah": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/002.mp3",
+    "al-kahf": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/018.mp3",
+    "al-mulk": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/067.mp3",
+    "ya-sin": "https://cdn.mp3quran.net/audio/ahmad-masarawi/r1/036.mp3"
+   }
+  },
+  {
+   "slug": "abdullah-khayyat",
+   "name": "عبدالله خياط",
+   "surah_pages": [
+    "al-baqarah",
+    "al-kahf",
+    "al-mulk",
+    "ya-sin"
+   ],
+   "audio": {
+    "al-baqarah": "https://cdn.mp3quran.net/audio/abdullah-khayyat/r1/002.mp3",
+    "al-kahf": "https://cdn.mp3quran.net/audio/abdullah-khayyat/r1/018.mp3",
+    "al-mulk": "https://cdn.mp3quran.net/audio/abdullah-khayyat/r1/067.mp3",
+    "ya-sin": "https://cdn.mp3quran.net/audio/abdullah-khayyat/r1/036.mp3"
+   }
+  },
+  {
+   "slug": "abdullah-basfar",
+   "name": "عبدالله بصفر",
+   "surah_pages": [
+    "al-baqarah",
+    "al-kahf",
+    "al-mulk",
+    "ya-sin"
+   ],
+   "audio": {
+    "al-baqarah": "https://cdn.mp3quran.net/audio/abdullah-basfar/r1/002.mp3",
+    "al-kahf": "https://cdn.mp3quran.net/audio/abdullah-basfar/r1/018.mp3",
+    "al-mulk": "https://cdn.mp3quran.net/audio/abdullah-basfar/r1/067.mp3",
+    "ya-sin": "https://cdn.mp3quran.net/audio/abdullah-basfar/r1/036.mp3"
+   }
+  },
+  {
+   "slug": "adel-al-kalbani",
+   "name": "عادل الكلباني",
+   "surah_pages": [
+    "al-baqarah",
+    "al-kahf",
+    "al-mulk",
+    "ya-sin"
+   ],
+   "audio": {
+    "al-baqarah": "https://cdn.mp3quran.net/audio/adel-kalbani/r1/002.mp3",
+    "al-kahf": "https://cdn.mp3quran.net/audio/adel-kalbani/r1/018.mp3",
+    "al-mulk": "https://cdn.mp3quran.net/audio/adel-kalbani/r1/067.mp3",
+    "ya-sin": "https://cdn.mp3quran.net/audio/adel-kalbani/r1/036.mp3"
+   }
+  },
+  {
+   "slug": "muhammad-al-muhaisni",
+   "name": "محمد المحيسني",
+   "surah_pages": [
+    "al-baqarah",
+    "al-kahf",
+    "al-mulk",
+    "ya-sin"
+   ],
+   "audio": {
+    "al-baqarah": "https://cdn.mp3quran.net/audio/muhammad-muhaisni/r1/002.mp3",
+    "al-kahf": "https://cdn.mp3quran.net/audio/muhammad-muhaisni/r1/018.mp3",
+    "al-mulk": "https://cdn.mp3quran.net/audio/muhammad-muhaisni/r1/067.mp3",
+    "ya-sin": "https://cdn.mp3quran.net/audio/muhammad-muhaisni/r1/036.mp3"
+   }
+  },
+  {
+   "slug": "abdulbari-al-thubaiti",
+   "name": "عبدالبارئ الثبيتي",
+   "surah_pages": [
+    "al-baqarah",
+    "al-kahf",
+    "al-mulk",
+    "ya-sin"
+   ],
+   "audio": {
+    "al-baqarah": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/002.mp3",
+    "al-kahf": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/018.mp3",
+    "al-mulk": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/067.mp3",
+    "ya-sin": "https://cdn.mp3quran.net/audio/abdulbari-thubaiti/r1/036.mp3"
+   }
+  },
+  {
+   "slug": "hussain-al-sheikh",
+   "name": "حسين آل الشيخ",
+   "surah_pages": [
+    "al-baqarah",
+    "maryam",
+    "al-mulk",
+    "ya-sin"
+   ],
+   "audio": {
+    "al-baqarah": "https://cdn.mp3quran.net/audio/hussain-sheikh/r1/002.mp3",
+    "maryam": "https://cdn.mp3quran.net/audio/hussain-sheikh/r1/019.mp3",
+    "al-mulk": "https://cdn.mp3quran.net/audio/hussain-sheikh/r1/067.mp3",
+    "ya-sin": "https://cdn.mp3quran.net/audio/hussain-sheikh/r1/036.mp3"
+   }
+  },
+  {
+   "slug": "al-shahat-muhammad-anwar",
+   "name": "الشحات محمد أنور",
+   "surah_pages": [
+    "al-baqarah",
+    "al-kahf",
+    "al-mulk",
+    "ya-sin"
+   ],
+   "audio": {
+    "al-baqarah": "https://archive.org/download/al-shahat-muhammad-anwar/002.mp3",
+    "al-kahf": "https://archive.org/download/al-shahat-muhammad-anwar/018.mp3",
+    "al-mulk": "https://archive.org/download/al-shahat-muhammad-anwar/067.mp3",
+    "ya-sin": "https://archive.org/download/al-shahat-muhammad-anwar/036.mp3"
+   }
+  },
+  {
+   "slug": "mahmoud-al-khesht",
+   "name": "محمود الخشت",
+   "surah_pages": [
+    "al-baqarah",
+    "al-kahf",
+    "al-mulk",
+    "ya-sin"
+   ],
+   "audio": {
+    "al-baqarah": "https://archive.org/download/mahmoud-elkhosht/002.mp3",
+    "al-kahf": "https://archive.org/download/mahmoud-elkhosht/018.mp3",
+    "al-mulk": "https://archive.org/download/mahmoud-elkhosht/067.mp3",
+    "ya-sin": "https://archive.org/download/mahmoud-elkhosht/036.mp3"
+   }
+  },
+  {
+   "slug": "hajjaj-al-hindawi",
+   "name": "حجاج الهنداوي",
+   "surah_pages": [
+    "al-baqarah",
+    "al-kahf",
+    "al-mulk",
+    "ya-sin"
+   ],
+   "audio": {
+    "al-baqarah": "https://archive.org/download/hajjaj-alhindawi/002.mp3",
+    "al-kahf": "https://archive.org/download/hajjaj-alhindawi/018.mp3",
+    "al-mulk": "https://archive.org/download/hajjaj-alhindawi/067.mp3",
+    "ya-sin": "https://archive.org/download/hajjaj-alhindawi/036.mp3"
+   }
   }
  ],
  "surahs": [
@@ -658,9 +882,23 @@
     "saad-al-ghamdi",
     "salah-al-budair",
     "saud-al-shuraim",
-    "tawfeeq-al-sayegh"
+    "tawfeeq-al-sayegh",
+    "ali-jaber",
+    "shaban-al-sayyad",
+    "ahmad-naina",
+    "ali-hajjaj-al-souissi",
+    "ahmad-al-masarawi",
+    "abdullah-khayyat",
+    "abdullah-basfar",
+    "adel-al-kalbani",
+    "muhammad-al-muhaisni",
+    "abdulbari-al-thubaiti",
+    "hussain-al-sheikh",
+    "al-shahat-muhammad-anwar",
+    "mahmoud-al-khesht",
+    "hajjaj-al-hindawi"
    ],
-   "stated_reciter_count": 28,
+   "stated_reciter_count": 42,
    "text": "tanzil-uthmani-v1.1",
    "fadl": "virtue",
    "tafsir": null
@@ -867,7 +1105,7 @@
   },
   {
    "slug": "ibrahim",
-   "name": "ابراهيم",
+   "name": "إبراهيم",
    "number": 14,
    "verses": 52,
    "revelation": "مكية",
@@ -973,9 +1211,21 @@
     "salah-al-budair",
     "saud-al-shuraim",
     "tawfeeq-al-sayegh",
-    "yasser-al-dosari"
+    "yasser-al-dosari",
+    "ali-jaber",
+    "ahmad-naina",
+    "ali-hajjaj-al-souissi",
+    "ahmad-al-masarawi",
+    "abdullah-khayyat",
+    "abdullah-basfar",
+    "adel-al-kalbani",
+    "muhammad-al-muhaisni",
+    "abdulbari-al-thubaiti",
+    "al-shahat-muhammad-anwar",
+    "mahmoud-al-khesht",
+    "hajjaj-al-hindawi"
    ],
-   "stated_reciter_count": 30,
+   "stated_reciter_count": 42,
    "text": "tanzil-uthmani-v1.1",
    "fadl": "virtue",
    "tafsir": null
@@ -995,9 +1245,11 @@
     "muhammad-ayyub",
     "muhammad-refaat",
     "muhammad-siddiq-al-minshawi",
-    "yasser-al-dosari"
+    "yasser-al-dosari",
+    "shaban-al-sayyad",
+    "hussain-al-sheikh"
    ],
-   "stated_reciter_count": 9,
+   "stated_reciter_count": 11,
    "text": "tanzil-uthmani-v1.1",
    "fadl": null,
    "tafsir": null
@@ -1258,7 +1510,7 @@
   },
   {
    "slug": "saba",
-   "name": "سبإ",
+   "name": "سبأ",
    "number": 34,
    "verses": 54,
    "revelation": "مكية",
@@ -1327,9 +1579,23 @@
     "salah-al-budair",
     "saud-al-shuraim",
     "tawfeeq-al-sayegh",
-    "yasser-al-dosari"
+    "yasser-al-dosari",
+    "ali-jaber",
+    "shaban-al-sayyad",
+    "ahmad-naina",
+    "ali-hajjaj-al-souissi",
+    "ahmad-al-masarawi",
+    "abdullah-khayyat",
+    "abdullah-basfar",
+    "adel-al-kalbani",
+    "muhammad-al-muhaisni",
+    "abdulbari-al-thubaiti",
+    "hussain-al-sheikh",
+    "al-shahat-muhammad-anwar",
+    "mahmoud-al-khesht",
+    "hajjaj-al-hindawi"
    ],
-   "stated_reciter_count": 29,
+   "stated_reciter_count": 43,
    "text": "tanzil-uthmani-v1.1",
    "fadl": null,
    "tafsir": null
@@ -1915,9 +2181,23 @@
     "saad-al-ghamdi",
     "saud-al-shuraim",
     "tawfeeq-al-sayegh",
-    "yasser-al-dosari"
+    "yasser-al-dosari",
+    "ali-jaber",
+    "shaban-al-sayyad",
+    "ahmad-naina",
+    "ali-hajjaj-al-souissi",
+    "ahmad-al-masarawi",
+    "abdullah-khayyat",
+    "abdullah-basfar",
+    "adel-al-kalbani",
+    "muhammad-al-muhaisni",
+    "abdulbari-al-thubaiti",
+    "hussain-al-sheikh",
+    "al-shahat-muhammad-anwar",
+    "mahmoud-al-khesht",
+    "hajjaj-al-hindawi"
    ],
-   "stated_reciter_count": 25,
+   "stated_reciter_count": 39,
    "text": "tanzil-uthmani-v1.1",
    "fadl": "virtue",
    "tafsir": null
@@ -2068,7 +2348,7 @@
   },
   {
    "slug": "al-insan",
-   "name": "الانسان",
+   "name": "الإنسان",
    "number": 76,
    "verses": 31,
    "revelation": "مدنية",
@@ -2104,7 +2384,7 @@
   },
   {
    "slug": "an-naba",
-   "name": "النبإ",
+   "name": "النبأ",
    "number": 78,
    "verses": 40,
    "revelation": "مكية",
@@ -2177,7 +2457,7 @@
   },
   {
    "slug": "al-infitar",
-   "name": "الإنفطار",
+   "name": "الانفطار",
    "number": 82,
    "verses": 19,
    "revelation": "مكية",
@@ -2213,7 +2493,7 @@
   },
   {
    "slug": "al-inshiqaq",
-   "name": "الإنشقاق",
+   "name": "الانشقاق",
    "number": 84,
    "verses": 25,
    "revelation": "مكية",
