@@ -20,6 +20,10 @@
       .sakina-ux-update{position:relative;width:calc(100% - 28px);max-width:520px;margin:10px auto;box-sizing:border-box;background:#0c211c;color:#fff;border:1px solid rgba(226,184,92,.38);border-radius:18px;padding:14px 15px;box-shadow:0 18px 48px rgba(0,0,0,.34);font:13px "Readex Pro",system-ui,sans-serif;direction:rtl}.sakina-ux-update b{display:block;font-size:15px;margin-bottom:4px}.sakina-ux-update p{margin:0;color:#cfdbd7;line-height:1.65}.sakina-ux-update-actions{display:flex;gap:8px;margin-top:11px}.sakina-ux-update button,.sakina-ux-action{border:0;border-radius:11px;padding:9px 12px;font:inherit;cursor:pointer}.sakina-ux-update .primary,.sakina-ux-action.primary{background:#e2b85c;color:#12251f;font-weight:700}.sakina-ux-update .secondary,.sakina-ux-action.secondary{background:rgba(255,255,255,.09);color:#fff;border:1px solid rgba(255,255,255,.12)}
       .sakina-continue{margin:10px 0 18px;border:1px solid rgba(226,184,92,.2);background:rgba(226,184,92,.06);border-radius:16px;padding:13px 14px;display:flex;align-items:center;gap:12px;direction:rtl}.sakina-continue-copy{flex:1;min-width:0}.sakina-continue small{display:block;opacity:.7;margin-bottom:3px}.sakina-continue b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sakina-continue span{display:block;font-size:12px;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sakina-continue button{flex:0 0 auto}
       .sakina-player-tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}.sakina-player-tools button,.sakina-reader-tools button{border:1px solid rgba(226,184,92,.25);background:rgba(255,255,255,.05);color:inherit;border-radius:11px;padding:9px 12px;font:inherit;cursor:pointer}.sakina-reader-tools{display:flex;justify-content:flex-start;gap:8px;flex-wrap:wrap;margin:10px 0 16px}.sakina-reader-tools button.on{background:#e2b85c;color:#12251f;border-color:#e2b85c}
+      body[data-active-view="quran"] #sakinaContinue{display:none!important}
+      .sakina-continue.playing{border-color:rgba(226,184,92,.55);background:rgba(226,184,92,.12)}
+      .sakina-continue.playing small{color:#7fc8a0;opacity:1;font-weight:700}
+      .sakina-history-item[aria-pressed="true"]{border-color:rgba(226,184,92,.55);background:rgba(226,184,92,.1)}
       .sakina-history{margin-top:14px;border-top:1px solid rgba(255,255,255,.08);padding-top:12px}.sakina-history summary{cursor:pointer;font-size:13px;opacity:.85}.sakina-history-list{display:grid;gap:7px;margin-top:9px}.sakina-history-item{width:100%;text-align:right;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.035);color:inherit;border-radius:10px;padding:8px 10px;font:inherit;cursor:pointer}.sakina-history-item b,.sakina-history-item small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sakina-history-item small{opacity:.65;margin-top:2px}
     `;
     document.head.appendChild(s);
@@ -81,11 +85,20 @@
     return false;
   }
 
+  function playerNow() {
+    const audio = $("#audio");
+    const state = window.sakinaPlayerState ? window.sakinaPlayerState() : null;
+    return { audio, item: state && state.current ? state.item : null,
+      playing: !!(audio && !audio.paused), time: audio ? audio.currentTime : 0 };
+  }
   function renderContinue() {
     const main = $("#main");
     if (!main) return;
     const item = read("lastItem", null);
-    const pos = item && item.url ? Number(read("pos:" + item.url, 0) || 0) : 0;
+    const now = playerNow();
+    const mine = !!(item && now.item && item.key && now.item.key === item.key);
+    const pos = mine && now.time > 5 ? now.time
+      : item && item.url ? Number(read("pos:" + item.url, 0) || 0) : 0;
     /* Re-render in place instead of bailing when a card exists: the old card
        kept pointing at whatever was last when it first appeared, so after
        playing something else "متابعة" resumed (or paused) the wrong item. */
@@ -96,13 +109,30 @@
       card = document.createElement("div");
       card.id = "sakinaContinue"; card.className = "sakina-continue";
       card.innerHTML = `<div class="sakina-continue-copy"><small>استكمل الاستماع</small><b></b><span></span></div><button class="sakina-ux-action primary" type="button">متابعة</button>`;
-      /* Read lastItem fresh on tap, never the render-time closure. */
-      card.querySelector("button").addEventListener("click", () => resumeItem(read("lastItem", null), "continue_card"));
+      /* Read lastItem fresh on tap, never the render-time closure. While
+         this item is playing the tap pauses it — sakinaResume() alone is
+         a deliberate no-op for the playing item, which made this card
+         look dead («متابعة» that does nothing) in every view. */
+      card.querySelector("button").addEventListener("click", () => {
+        const fresh = read("lastItem", null), n = playerNow();
+        if (fresh && n.playing && n.item && n.item.key === fresh.key) {
+          const cap = $("#capBtn"); if (cap) cap.click(); return;
+        }
+        resumeItem(fresh, "continue_card");
+      });
       const warn = $("#warn"); if (warn && warn.parentNode === main) warn.insertAdjacentElement("afterend", card); else main.prepend(card);
     }
     card.querySelector("b").textContent = item.title || "التلاوة الأخيرة";
     const mins = Math.floor(pos / 60), secs = Math.floor(pos % 60);
-    card.querySelector("span").textContent = (item.sub || "") + " · توقفت عند " + mins + ":" + String(secs).padStart(2, "0");
+    const playing = mine && now.playing;
+    card.classList.toggle("playing", playing);
+    card.querySelector("small").textContent = playing ? "يُشغَّل الآن" : "استكمل الاستماع";
+    card.querySelector("span").textContent = (item.sub || "") +
+      (playing ? " · وصلت إلى " : " · توقفت عند ") + mins + ":" + String(secs).padStart(2, "0");
+    const btn = card.querySelector("button");
+    btn.textContent = playing ? "إيقاف" : "متابعة";
+    btn.setAttribute("aria-pressed", String(playing));
+    btn.setAttribute("aria-label", (playing ? "إيقاف " : "استكمل الاستماع إلى ") + (item.title || "التلاوة الأخيرة"));
   }
 
   function renderHistory() {
@@ -116,11 +146,24 @@
     }
     const list = read("history", []);
     const body = box.querySelector(".sakina-history-list"); body.textContent = "";
+    const now = playerNow();
     list.slice(0, 5).forEach(item => {
       const b = document.createElement("button"); b.type = "button"; b.className = "sakina-history-item";
+      const mine = !!(now.item && item.key && now.item.key === item.key);
+      const playing = mine && now.playing;
+      b.setAttribute("aria-pressed", String(playing));
       const title = document.createElement("b"); title.textContent = item.title || "تلاوة";
-      const sub = document.createElement("small"); sub.textContent = item.sub || "";
-      b.append(title, sub); b.addEventListener("click", () => resumeItem(item)); body.appendChild(b);
+      const sub = document.createElement("small");
+      sub.textContent = playing ? "يُشغَّل الآن · " + (item.sub || "") : (item.sub || "");
+      b.append(title, sub);
+      b.addEventListener("click", () => {
+        const n = playerNow();
+        if (n.playing && n.item && item.key && n.item.key === item.key) {
+          const cap = $("#capBtn"); if (cap) cap.click(); return;
+        }
+        resumeItem(item);
+      });
+      body.appendChild(b);
     });
     box.hidden = list.length === 0;
   }
@@ -243,8 +286,10 @@
 
   function setupMediaSession() {
     const audio = $("#audio"); if (!audio) return;
-    audio.addEventListener("play", () => { try { if (navigator.mediaSession) navigator.mediaSession.playbackState = "playing"; } catch (e) {} addHistory(); updateMediaPosition(); });
-    audio.addEventListener("pause", () => { try { if (navigator.mediaSession) navigator.mediaSession.playbackState = "paused"; } catch (e) {} });
+    audio.addEventListener("play", () => { try { if (navigator.mediaSession) navigator.mediaSession.playbackState = "playing"; } catch (e) {} addHistory(); renderContinue(); updateMediaPosition(); });
+    audio.addEventListener("pause", () => { try { if (navigator.mediaSession) navigator.mediaSession.playbackState = "paused"; } catch (e) {} setTimeout(() => { renderContinue(); renderHistory(); }, 80); });
+    audio.addEventListener("ended", () => setTimeout(() => { renderContinue(); renderHistory(); }, 80));
+    document.addEventListener("sakina:trackchange", () => setTimeout(() => { renderContinue(); renderHistory(); }, 30));
     audio.addEventListener("timeupdate", updateMediaPosition);
     audio.addEventListener("durationchange", updateMediaPosition);
     audio.addEventListener("ratechange", updateMediaPosition);

@@ -71,7 +71,7 @@
   document.addEventListener("click", e => { const btn = e.target && e.target.closest ? e.target.closest("#installBtn") : null; if (!btn) return; e.preventDefault(); e.stopImmediatePropagation(); showInstallSheet(true); }, true);
 
   async function getRegistration() {
-    if (!("serviceWorker" in navigator) || location.protocol !== "https:") return null;
+    if (!("serviceWorker" in navigator) || !(location.protocol === "https:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) return null;
     if (!registrationPromise) registrationPromise = navigator.serviceWorker.register("/sw.js", { scope: "/" }).then(reg => { if (window.sakinaWatchSw) window.sakinaWatchSw(reg); return navigator.serviceWorker.ready; }).catch(e => { if (window.sakinaReportError) window.sakinaReportError("sw_register", e && e.message, "sw.js", 0); return null; });
     return registrationPromise;
   }
