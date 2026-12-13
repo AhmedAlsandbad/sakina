@@ -607,113 +607,21 @@
  ],
  "surahs": [
   {
-   "slug": "ad-duha",
-   "name": "الضحى",
-   "number": 93,
-   "verses": 11,
+   "slug": "al-fatiha",
+   "name": "الفاتحة",
+   "number": 1,
+   "verses": 7,
    "revelation": "مكية",
    "reciters": [
-    "khalid-al-jalil",
+    "abdulbasit-abdulsamad",
     "maher-al-muaiqly",
     "mahmoud-khalil-al-husary",
     "mishary-rashid-alafasy",
-    "saad-al-ghamdi",
-    "yasser-al-dosari"
-   ],
-   "stated_reciter_count": 6,
-   "text": null,
-   "fadl": null,
-   "tafsir": null
-  },
-  {
-   "slug": "al-ahzab",
-   "name": "الأحزاب",
-   "number": 33,
-   "verses": 73,
-   "revelation": "مدنية",
-   "reciters": [
-    "maher-al-muaiqly",
-    "mahmoud-khalil-al-husary",
-    "mishary-rashid-alafasy",
-    "saad-al-ghamdi",
-    "yasser-al-dosari"
+    "muhammad-siddiq-al-minshawi"
    ],
    "stated_reciter_count": 5,
-   "text": null,
-   "fadl": null,
-   "tafsir": null
-  },
-  {
-   "slug": "al-ala",
-   "name": "الأعلى",
-   "number": 87,
-   "verses": 19,
-   "revelation": "مكية",
-   "reciters": [
-    "abdulrahman-mossad",
-    "maher-al-muaiqly",
-    "mahmoud-khalil-al-husary",
-    "mishary-rashid-alafasy",
-    "saad-al-ghamdi",
-    "yasser-al-dosari"
-   ],
-   "stated_reciter_count": 6,
-   "text": null,
-   "fadl": null,
-   "tafsir": null
-  },
-  {
-   "slug": "al-anam",
-   "name": "الأنعام",
-   "number": 6,
-   "verses": 165,
-   "revelation": "مكية",
-   "reciters": [
-    "maher-al-muaiqly",
-    "mahmoud-khalil-al-husary",
-    "mishary-rashid-alafasy",
-    "saad-al-ghamdi",
-    "yasser-al-dosari"
-   ],
-   "stated_reciter_count": 5,
-   "text": null,
-   "fadl": null,
-   "tafsir": null
-  },
-  {
-   "slug": "al-araf",
-   "name": "الأعراف",
-   "number": 7,
-   "verses": 206,
-   "revelation": "مكية",
-   "reciters": [
-    "maher-al-muaiqly",
-    "mahmoud-khalil-al-husary",
-    "mishary-rashid-alafasy",
-    "saad-al-ghamdi",
-    "yasser-al-dosari"
-   ],
-   "stated_reciter_count": 5,
-   "text": null,
-   "fadl": null,
-   "tafsir": null
-  },
-  {
-   "slug": "al-asr",
-   "name": "العصر",
-   "number": 103,
-   "verses": 3,
-   "revelation": "مكية",
-   "reciters": [
-    "maher-al-muaiqly",
-    "mahmoud-khalil-al-husary",
-    "mishary-rashid-alafasy",
-    "saad-al-ghamdi",
-    "yasser-al-dosari"
-   ],
-   "stated_reciter_count": 5,
-   "text": null,
-   "fadl": null,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": "virtue",
    "tafsir": null
   },
   {
@@ -753,15 +661,69 @@
     "tawfeeq-al-sayegh"
    ],
    "stated_reciter_count": 28,
-   "text": null,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": "virtue",
+   "tafsir": null
+  },
+  {
+   "slug": "aal-e-imran",
+   "name": "آل عمران",
+   "number": 3,
+   "verses": 200,
+   "revelation": "مدنية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
    "fadl": null,
    "tafsir": null
   },
   {
-   "slug": "al-fajr",
-   "name": "الفجر",
-   "number": 89,
-   "verses": 30,
+   "slug": "an-nisa",
+   "name": "النساء",
+   "number": 4,
+   "verses": 176,
+   "revelation": "مدنية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-maidah",
+   "name": "المائدة",
+   "number": 5,
+   "verses": 120,
+   "revelation": "مدنية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-anam",
+   "name": "الأنعام",
+   "number": 6,
+   "verses": 165,
    "revelation": "مكية",
    "reciters": [
     "maher-al-muaiqly",
@@ -771,109 +733,145 @@
     "yasser-al-dosari"
    ],
    "stated_reciter_count": 5,
-   "text": null,
+   "text": "tanzil-uthmani-v1.1",
    "fadl": null,
    "tafsir": null
   },
   {
-   "slug": "al-falaq",
-   "name": "الفلق",
-   "number": 113,
-   "verses": 5,
+   "slug": "al-araf",
+   "name": "الأعراف",
+   "number": 7,
+   "verses": 206,
    "revelation": "مكية",
    "reciters": [
-    "khalid-al-jalil",
     "maher-al-muaiqly",
     "mahmoud-khalil-al-husary",
     "mishary-rashid-alafasy",
     "saad-al-ghamdi",
     "yasser-al-dosari"
    ],
-   "stated_reciter_count": 6,
-   "text": null,
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
    "fadl": null,
    "tafsir": null
   },
   {
-   "slug": "al-fatiha",
-   "name": "الفاتحة",
-   "number": null,
-   "verses": null,
+   "slug": "al-anfal",
+   "name": "الأنفال",
+   "number": 8,
+   "verses": 75,
+   "revelation": "مدنية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "at-tawba",
+   "name": "التوبة",
+   "number": 9,
+   "verses": 129,
+   "revelation": "مدنية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "yunus",
+   "name": "يونس",
+   "number": 10,
+   "verses": 109,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "hud",
+   "name": "هود",
+   "number": 11,
+   "verses": 123,
+   "revelation": "مكية",
+   "reciters": [
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "mishary-rashid-alafasy",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": "status",
+   "tafsir": null
+  },
+  {
+   "slug": "yusuf",
+   "name": "يوسف",
+   "number": 12,
+   "verses": 111,
    "revelation": "مكية",
    "reciters": [
     "abdulbasit-abdulsamad",
+    "fares-abbad",
     "maher-al-muaiqly",
     "mahmoud-khalil-al-husary",
     "mishary-rashid-alafasy",
+    "muhammad-ayyub",
     "muhammad-siddiq-al-minshawi"
    ],
-   "stated_reciter_count": 5,
-   "text": null,
+   "stated_reciter_count": 7,
+   "text": "tanzil-uthmani-v1.1",
    "fadl": null,
    "tafsir": null
   },
   {
-   "slug": "al-fil",
-   "name": "الفيل",
-   "number": 105,
-   "verses": 5,
-   "revelation": "مكية",
-   "reciters": [
-    "maher-al-muaiqly",
-    "mahmoud-khalil-al-husary",
-    "mishary-rashid-alafasy",
-    "saad-al-ghamdi",
-    "yasser-al-dosari"
-   ],
-   "stated_reciter_count": 5,
-   "text": null,
-   "fadl": null,
-   "tafsir": null
-  },
-  {
-   "slug": "al-ghashiyah",
-   "name": "الغاشية",
-   "number": 88,
-   "verses": 26,
-   "revelation": "مكية",
-   "reciters": [
-    "maher-al-muaiqly",
-    "mahmoud-khalil-al-husary",
-    "mishary-rashid-alafasy",
-    "saad-al-ghamdi",
-    "yasser-al-dosari"
-   ],
-   "stated_reciter_count": 5,
-   "text": null,
-   "fadl": null,
-   "tafsir": null
-  },
-  {
-   "slug": "al-ikhlas",
-   "name": "الإخلاص",
-   "number": 112,
-   "verses": 4,
-   "revelation": "مكية",
-   "reciters": [
-    "khalid-al-jalil",
-    "maher-al-muaiqly",
-    "mahmoud-khalil-al-husary",
-    "mishary-rashid-alafasy",
-    "saad-al-ghamdi",
-    "yasser-al-dosari"
-   ],
-   "stated_reciter_count": 6,
-   "text": null,
-   "fadl": null,
-   "tafsir": null
-  },
-  {
-   "slug": "al-insan",
-   "name": "الإنسان",
-   "number": 76,
-   "verses": 31,
+   "slug": "ar-rad",
+   "name": "الرعد",
+   "number": 13,
+   "verses": 43,
    "revelation": "مدنية",
    "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "ibrahim",
+   "name": "ابراهيم",
+   "number": 14,
+   "verses": 52,
+   "revelation": "مكية",
+   "reciters": [
     "maher-al-muaiqly",
     "mahmoud-khalil-al-husary",
     "mishary-rashid-alafasy",
@@ -881,7 +879,43 @@
     "yasser-al-dosari"
    ],
    "stated_reciter_count": 5,
-   "text": null,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-hijr",
+   "name": "الحجر",
+   "number": 15,
+   "verses": 99,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "an-nahl",
+   "name": "النحل",
+   "number": 16,
+   "verses": 128,
+   "revelation": "مكية",
+   "reciters": [
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "mishary-rashid-alafasy",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
    "fadl": null,
    "tafsir": null
   },
@@ -899,26 +933,8 @@
     "yasser-al-dosari"
    ],
    "stated_reciter_count": 5,
-   "text": null,
-   "fadl": null,
-   "tafsir": null
-  },
-  {
-   "slug": "al-jinn",
-   "name": "الجن",
-   "number": 72,
-   "verses": 28,
-   "revelation": "مكية",
-   "reciters": [
-    "maher-al-muaiqly",
-    "mahmoud-khalil-al-husary",
-    "mishary-rashid-alafasy",
-    "saad-al-ghamdi",
-    "yasser-al-dosari"
-   ],
-   "stated_reciter_count": 5,
-   "text": null,
-   "fadl": null,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": "prophetic-practice",
    "tafsir": null
   },
   {
@@ -960,82 +976,175 @@
     "yasser-al-dosari"
    ],
    "stated_reciter_count": 30,
-   "text": null,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": "virtue",
+   "tafsir": null
+  },
+  {
+   "slug": "maryam",
+   "name": "مريم",
+   "number": 19,
+   "verses": 98,
+   "revelation": "مكية",
+   "reciters": [
+    "abdulbasit-abdulsamad",
+    "fares-abbad",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "mishary-rashid-alafasy",
+    "muhammad-ayyub",
+    "muhammad-refaat",
+    "muhammad-siddiq-al-minshawi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 9,
+   "text": "tanzil-uthmani-v1.1",
    "fadl": null,
    "tafsir": null
   },
   {
-   "slug": "al-kawthar",
-   "name": "الكوثر",
-   "number": 108,
-   "verses": 3,
+   "slug": "taha",
+   "name": "طه",
+   "number": 20,
+   "verses": 135,
    "revelation": "مكية",
    "reciters": [
+    "abdulbasit-abdulsamad",
     "maher-al-muaiqly",
     "mahmoud-khalil-al-husary",
     "mishary-rashid-alafasy",
+    "muhammad-ayyub",
+    "muhammad-refaat",
+    "muhammad-siddiq-al-minshawi"
+   ],
+   "stated_reciter_count": 7,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-anbiya",
+   "name": "الأنبياء",
+   "number": 21,
+   "verses": 112,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
     "saad-al-ghamdi",
     "yasser-al-dosari"
    ],
    "stated_reciter_count": 5,
-   "text": null,
+   "text": "tanzil-uthmani-v1.1",
    "fadl": null,
    "tafsir": null
   },
   {
-   "slug": "al-mulk",
-   "name": "الملك",
-   "number": 67,
-   "verses": 30,
-   "revelation": "مكية",
+   "slug": "al-hajj",
+   "name": "الحج",
+   "number": 22,
+   "verses": 78,
+   "revelation": "مدنية",
    "reciters": [
-    "abdulbasit-abdulsamad",
-    "abdullah-al-juhani",
-    "abdullah-kamel",
-    "abu-bakr-al-shatri",
-    "ahmad-al-ajmi",
-    "ahmad-al-nufais",
-    "ali-al-hudhaifi",
-    "fares-abbad",
-    "hazza-al-balushi",
-    "idrees-abkar",
-    "khalid-al-jalil",
-    "khalid-al-qahtani",
+    "mishary-rashid-alafasy",
     "maher-al-muaiqly",
     "mahmoud-khalil-al-husary",
-    "mishary-rashid-alafasy",
-    "muhammad-al-luhaidan",
-    "muhammad-jibreel",
-    "muhammad-siddiq-al-minshawi",
-    "nasser-al-qatami",
-    "omar-bin-diaa-al-din",
-    "raad-al-kurdi",
     "saad-al-ghamdi",
-    "saud-al-shuraim",
-    "tawfeeq-al-sayegh",
     "yasser-al-dosari"
    ],
-   "stated_reciter_count": 25,
-   "text": null,
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
    "fadl": null,
    "tafsir": null
   },
   {
-   "slug": "al-qadr",
-   "name": "القدر",
-   "number": 97,
-   "verses": 5,
+   "slug": "al-muminun",
+   "name": "المؤمنون",
+   "number": 23,
+   "verses": 118,
    "revelation": "مكية",
    "reciters": [
-    "khalid-al-jalil",
+    "mishary-rashid-alafasy",
     "maher-al-muaiqly",
     "mahmoud-khalil-al-husary",
-    "mishary-rashid-alafasy",
     "saad-al-ghamdi",
     "yasser-al-dosari"
    ],
-   "stated_reciter_count": 6,
-   "text": null,
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "an-nur",
+   "name": "النور",
+   "number": 24,
+   "verses": 64,
+   "revelation": "مدنية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-furqan",
+   "name": "الفرقان",
+   "number": 25,
+   "verses": 77,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "ash-shuara",
+   "name": "الشعراء",
+   "number": 26,
+   "verses": 227,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "an-naml",
+   "name": "النمل",
+   "number": 27,
+   "verses": 93,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
    "fadl": null,
    "tafsir": null
   },
@@ -1053,200 +1162,43 @@
     "yasser-al-dosari"
    ],
    "stated_reciter_count": 5,
-   "text": null,
+   "text": "tanzil-uthmani-v1.1",
    "fadl": null,
    "tafsir": null
   },
   {
-   "slug": "al-waqiah",
-   "name": "الواقعة",
-   "number": null,
-   "verses": null,
+   "slug": "al-ankabut",
+   "name": "العنكبوت",
+   "number": 29,
+   "verses": 69,
    "revelation": "مكية",
    "reciters": [
-    "abdulbasit-abdulsamad",
+    "mishary-rashid-alafasy",
     "maher-al-muaiqly",
     "mahmoud-khalil-al-husary",
-    "mishary-rashid-alafasy",
-    "muhammad-siddiq-al-minshawi",
-    "salah-al-budair"
-   ],
-   "stated_reciter_count": 6,
-   "text": null,
-   "fadl": null,
-   "tafsir": null
-  },
-  {
-   "slug": "an-naba",
-   "name": "النبأ",
-   "number": 78,
-   "verses": 40,
-   "revelation": "مكية",
-   "reciters": [
-    "abdulrahman-mossad",
-    "maher-al-muaiqly",
-    "mahmoud-khalil-al-husary",
-    "mishary-rashid-alafasy",
-    "saad-al-ghamdi",
-    "yasser-al-dosari"
-   ],
-   "stated_reciter_count": 6,
-   "text": null,
-   "fadl": null,
-   "tafsir": null
-  },
-  {
-   "slug": "an-nahl",
-   "name": "النحل",
-   "number": 16,
-   "verses": 128,
-   "revelation": "مكية",
-   "reciters": [
-    "maher-al-muaiqly",
-    "mahmoud-khalil-al-husary",
-    "mishary-rashid-alafasy",
     "saad-al-ghamdi",
     "yasser-al-dosari"
    ],
    "stated_reciter_count": 5,
-   "text": null,
+   "text": "tanzil-uthmani-v1.1",
    "fadl": null,
    "tafsir": null
   },
   {
-   "slug": "an-nas",
-   "name": "الناس",
-   "number": 114,
-   "verses": 6,
+   "slug": "ar-rum",
+   "name": "الروم",
+   "number": 30,
+   "verses": 60,
    "revelation": "مكية",
    "reciters": [
-    "khalid-al-jalil",
+    "mishary-rashid-alafasy",
     "maher-al-muaiqly",
     "mahmoud-khalil-al-husary",
-    "mishary-rashid-alafasy",
-    "saad-al-ghamdi",
-    "yasser-al-dosari"
-   ],
-   "stated_reciter_count": 6,
-   "text": null,
-   "fadl": null,
-   "tafsir": null
-  },
-  {
-   "slug": "an-nasr",
-   "name": "النصر",
-   "number": 3,
-   "verses": 3,
-   "revelation": "مدنية",
-   "reciters": [
-    "maher-al-muaiqly",
-    "mahmoud-khalil-al-husary",
-    "mishary-rashid-alafasy",
     "saad-al-ghamdi",
     "yasser-al-dosari"
    ],
    "stated_reciter_count": 5,
-   "text": null,
-   "fadl": null,
-   "tafsir": null
-  },
-  {
-   "slug": "ar-rahman",
-   "name": "الرحمن",
-   "number": 55,
-   "verses": 78,
-   "revelation": "مدنية",
-   "reciters": [
-    "abdulbasit-abdulsamad",
-    "abdulrahman-al-sudais",
-    "bandar-balila",
-    "fares-abbad",
-    "islam-sobhi",
-    "maher-al-muaiqly",
-    "mahmoud-ali-al-banna",
-    "mahmoud-khalil-al-husary",
-    "mishary-rashid-alafasy",
-    "mostafa-ismail",
-    "muhammad-ayyub",
-    "muhammad-refaat",
-    "muhammad-siddiq-al-minshawi",
-    "saad-al-ghamdi"
-   ],
-   "stated_reciter_count": 14,
-   "text": null,
-   "fadl": null,
-   "tafsir": null
-  },
-  {
-   "slug": "as-saffat",
-   "name": "الصافات",
-   "number": 37,
-   "verses": 182,
-   "revelation": "مكية",
-   "reciters": [
-    "maher-al-muaiqly",
-    "mahmoud-khalil-al-husary",
-    "mishary-rashid-alafasy",
-    "saad-al-ghamdi",
-    "yasser-al-dosari"
-   ],
-   "stated_reciter_count": 5,
-   "text": null,
-   "fadl": null,
-   "tafsir": null
-  },
-  {
-   "slug": "ash-sharh",
-   "name": "الشرح",
-   "number": 94,
-   "verses": 8,
-   "revelation": "مكية",
-   "reciters": [
-    "khalid-al-jalil",
-    "maher-al-muaiqly",
-    "mahmoud-khalil-al-husary",
-    "mishary-rashid-alafasy",
-    "saad-al-ghamdi",
-    "yasser-al-dosari"
-   ],
-   "stated_reciter_count": 6,
-   "text": null,
-   "fadl": null,
-   "tafsir": null
-  },
-  {
-   "slug": "hud",
-   "name": "هود",
-   "number": 11,
-   "verses": 123,
-   "revelation": "مكية",
-   "reciters": [
-    "maher-al-muaiqly",
-    "mahmoud-khalil-al-husary",
-    "mishary-rashid-alafasy",
-    "saad-al-ghamdi",
-    "yasser-al-dosari"
-   ],
-   "stated_reciter_count": 5,
-   "text": null,
-   "fadl": null,
-   "tafsir": null
-  },
-  {
-   "slug": "ibrahim",
-   "name": "إبراهيم",
-   "number": 14,
-   "verses": 52,
-   "revelation": "مكية",
-   "reciters": [
-    "maher-al-muaiqly",
-    "mahmoud-khalil-al-husary",
-    "mishary-rashid-alafasy",
-    "saad-al-ghamdi",
-    "yasser-al-dosari"
-   ],
-   "stated_reciter_count": 5,
-   "text": null,
+   "text": "tanzil-uthmani-v1.1",
    "fadl": null,
    "tafsir": null
   },
@@ -1264,49 +1216,79 @@
     "yasser-al-dosari"
    ],
    "stated_reciter_count": 5,
-   "text": null,
+   "text": "tanzil-uthmani-v1.1",
    "fadl": null,
    "tafsir": null
   },
   {
-   "slug": "maryam",
-   "name": "مريم",
-   "number": null,
-   "verses": null,
+   "slug": "as-sajdah",
+   "name": "السجدة",
+   "number": 32,
+   "verses": 30,
    "revelation": "مكية",
    "reciters": [
-    "abdulbasit-abdulsamad",
-    "fares-abbad",
+    "mishary-rashid-alafasy",
     "maher-al-muaiqly",
     "mahmoud-khalil-al-husary",
-    "mishary-rashid-alafasy",
-    "muhammad-ayyub",
-    "muhammad-refaat",
-    "muhammad-siddiq-al-minshawi",
+    "saad-al-ghamdi",
     "yasser-al-dosari"
    ],
-   "stated_reciter_count": 9,
-   "text": null,
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
    "fadl": null,
    "tafsir": null
   },
   {
-   "slug": "taha",
-   "name": "طه",
-   "number": null,
-   "verses": null,
-   "revelation": "مكية",
+   "slug": "al-ahzab",
+   "name": "الأحزاب",
+   "number": 33,
+   "verses": 73,
+   "revelation": "مدنية",
    "reciters": [
-    "abdulbasit-abdulsamad",
     "maher-al-muaiqly",
     "mahmoud-khalil-al-husary",
     "mishary-rashid-alafasy",
-    "muhammad-ayyub",
-    "muhammad-refaat",
-    "muhammad-siddiq-al-minshawi"
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
    ],
-   "stated_reciter_count": 7,
-   "text": null,
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "saba",
+   "name": "سبإ",
+   "number": 34,
+   "verses": 54,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "fatir",
+   "name": "فاطر",
+   "number": 35,
+   "verses": 45,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
    "fadl": null,
    "tafsir": null
   },
@@ -1348,79 +1330,1549 @@
     "yasser-al-dosari"
    ],
    "stated_reciter_count": 29,
-   "text": null,
+   "text": "tanzil-uthmani-v1.1",
    "fadl": null,
    "tafsir": null
   },
   {
-   "slug": "yusuf",
-   "name": "يوسف",
-   "number": null,
-   "verses": null,
+   "slug": "as-saffat",
+   "name": "الصافات",
+   "number": 37,
+   "verses": 182,
    "revelation": "مكية",
    "reciters": [
-    "abdulbasit-abdulsamad",
-    "fares-abbad",
     "maher-al-muaiqly",
     "mahmoud-khalil-al-husary",
     "mishary-rashid-alafasy",
-    "muhammad-ayyub",
-    "muhammad-siddiq-al-minshawi"
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
    ],
-   "stated_reciter_count": 7,
-   "text": null,
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
    "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "sad",
+   "name": "ص",
+   "number": 38,
+   "verses": 88,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "az-zumar",
+   "name": "الزمر",
+   "number": 39,
+   "verses": 75,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "ghafir",
+   "name": "غافر",
+   "number": 40,
+   "verses": 85,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "fussilat",
+   "name": "فصلت",
+   "number": 41,
+   "verses": 54,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "ash-shura",
+   "name": "الشورى",
+   "number": 42,
+   "verses": 53,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "az-zukhruf",
+   "name": "الزخرف",
+   "number": 43,
+   "verses": 89,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "ad-dukhan",
+   "name": "الدخان",
+   "number": 44,
+   "verses": 59,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-jathiyah",
+   "name": "الجاثية",
+   "number": 45,
+   "verses": 37,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-ahqaf",
+   "name": "الأحقاف",
+   "number": 46,
+   "verses": 35,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "muhammad",
+   "name": "محمد",
+   "number": 47,
+   "verses": 38,
+   "revelation": "مدنية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-fath",
+   "name": "الفتح",
+   "number": 48,
+   "verses": 29,
+   "revelation": "مدنية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-hujurat",
+   "name": "الحجرات",
+   "number": 49,
+   "verses": 18,
+   "revelation": "مدنية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "qaf",
+   "name": "ق",
+   "number": 50,
+   "verses": 45,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "adh-dhariyat",
+   "name": "الذاريات",
+   "number": 51,
+   "verses": 60,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "at-tur",
+   "name": "الطور",
+   "number": 52,
+   "verses": 49,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "an-najm",
+   "name": "النجم",
+   "number": 53,
+   "verses": 62,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-qamar",
+   "name": "القمر",
+   "number": 54,
+   "verses": 55,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "ar-rahman",
+   "name": "الرحمن",
+   "number": 55,
+   "verses": 78,
+   "revelation": "مدنية",
+   "reciters": [
+    "abdulbasit-abdulsamad",
+    "abdulrahman-al-sudais",
+    "bandar-balila",
+    "fares-abbad",
+    "islam-sobhi",
+    "maher-al-muaiqly",
+    "mahmoud-ali-al-banna",
+    "mahmoud-khalil-al-husary",
+    "mishary-rashid-alafasy",
+    "mostafa-ismail",
+    "muhammad-ayyub",
+    "muhammad-refaat",
+    "muhammad-siddiq-al-minshawi",
+    "saad-al-ghamdi"
+   ],
+   "stated_reciter_count": 14,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-waqiah",
+   "name": "الواقعة",
+   "number": 56,
+   "verses": 96,
+   "revelation": "مكية",
+   "reciters": [
+    "abdulbasit-abdulsamad",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "mishary-rashid-alafasy",
+    "muhammad-siddiq-al-minshawi",
+    "salah-al-budair"
+   ],
+   "stated_reciter_count": 6,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": "status",
+   "tafsir": null
+  },
+  {
+   "slug": "al-hadid",
+   "name": "الحديد",
+   "number": 57,
+   "verses": 29,
+   "revelation": "مدنية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-mujadila",
+   "name": "المجادلة",
+   "number": 58,
+   "verses": 22,
+   "revelation": "مدنية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-hashr",
+   "name": "الحشر",
+   "number": 59,
+   "verses": 24,
+   "revelation": "مدنية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-mumtahanah",
+   "name": "الممتحنة",
+   "number": 60,
+   "verses": 13,
+   "revelation": "مدنية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "as-saff",
+   "name": "الصف",
+   "number": 61,
+   "verses": 14,
+   "revelation": "مدنية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-jumuah",
+   "name": "الجمعة",
+   "number": 62,
+   "verses": 11,
+   "revelation": "مدنية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": "prophetic-practice",
+   "tafsir": null
+  },
+  {
+   "slug": "al-munafiqun",
+   "name": "المنافقون",
+   "number": 63,
+   "verses": 11,
+   "revelation": "مدنية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": "prophetic-practice",
+   "tafsir": null
+  },
+  {
+   "slug": "at-taghabun",
+   "name": "التغابن",
+   "number": 64,
+   "verses": 18,
+   "revelation": "مدنية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "at-talaq",
+   "name": "الطلاق",
+   "number": 65,
+   "verses": 12,
+   "revelation": "مدنية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "at-tahrim",
+   "name": "التحريم",
+   "number": 66,
+   "verses": 12,
+   "revelation": "مدنية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-mulk",
+   "name": "الملك",
+   "number": 67,
+   "verses": 30,
+   "revelation": "مكية",
+   "reciters": [
+    "abdulbasit-abdulsamad",
+    "abdullah-al-juhani",
+    "abdullah-kamel",
+    "abu-bakr-al-shatri",
+    "ahmad-al-ajmi",
+    "ahmad-al-nufais",
+    "ali-al-hudhaifi",
+    "fares-abbad",
+    "hazza-al-balushi",
+    "idrees-abkar",
+    "khalid-al-jalil",
+    "khalid-al-qahtani",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "mishary-rashid-alafasy",
+    "muhammad-al-luhaidan",
+    "muhammad-jibreel",
+    "muhammad-siddiq-al-minshawi",
+    "nasser-al-qatami",
+    "omar-bin-diaa-al-din",
+    "raad-al-kurdi",
+    "saad-al-ghamdi",
+    "saud-al-shuraim",
+    "tawfeeq-al-sayegh",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 25,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": "virtue",
+   "tafsir": null
+  },
+  {
+   "slug": "al-qalam",
+   "name": "القلم",
+   "number": 68,
+   "verses": 52,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-haqqah",
+   "name": "الحاقة",
+   "number": 69,
+   "verses": 52,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-maarij",
+   "name": "المعارج",
+   "number": 70,
+   "verses": 44,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "nuh",
+   "name": "نوح",
+   "number": 71,
+   "verses": 28,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-jinn",
+   "name": "الجن",
+   "number": 72,
+   "verses": 28,
+   "revelation": "مكية",
+   "reciters": [
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "mishary-rashid-alafasy",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-muzzammil",
+   "name": "المزمل",
+   "number": 73,
+   "verses": 20,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-muddaththir",
+   "name": "المدثر",
+   "number": 74,
+   "verses": 56,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-qiyamah",
+   "name": "القيامة",
+   "number": 75,
+   "verses": 40,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-insan",
+   "name": "الانسان",
+   "number": 76,
+   "verses": 31,
+   "revelation": "مدنية",
+   "reciters": [
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "mishary-rashid-alafasy",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": "prophetic-practice",
+   "tafsir": null
+  },
+  {
+   "slug": "al-mursalat",
+   "name": "المرسلات",
+   "number": 77,
+   "verses": 50,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "an-naba",
+   "name": "النبإ",
+   "number": 78,
+   "verses": 40,
+   "revelation": "مكية",
+   "reciters": [
+    "abdulrahman-mossad",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "mishary-rashid-alafasy",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 6,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": "status",
+   "tafsir": null
+  },
+  {
+   "slug": "an-naziat",
+   "name": "النازعات",
+   "number": 79,
+   "verses": 46,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "abasa",
+   "name": "عبس",
+   "number": 80,
+   "verses": 42,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "at-takwir",
+   "name": "التكوير",
+   "number": 81,
+   "verses": 29,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-infitar",
+   "name": "الإنفطار",
+   "number": 82,
+   "verses": 19,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-mutaffifin",
+   "name": "المطففين",
+   "number": 83,
+   "verses": 36,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-inshiqaq",
+   "name": "الإنشقاق",
+   "number": 84,
+   "verses": 25,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-buruj",
+   "name": "البروج",
+   "number": 85,
+   "verses": 22,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "at-tariq",
+   "name": "الطارق",
+   "number": 86,
+   "verses": 17,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-ala",
+   "name": "الأعلى",
+   "number": 87,
+   "verses": 19,
+   "revelation": "مكية",
+   "reciters": [
+    "abdulrahman-mossad",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "mishary-rashid-alafasy",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 6,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": "prophetic-practice",
+   "tafsir": null
+  },
+  {
+   "slug": "al-ghashiyah",
+   "name": "الغاشية",
+   "number": 88,
+   "verses": 26,
+   "revelation": "مكية",
+   "reciters": [
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "mishary-rashid-alafasy",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": "prophetic-practice",
+   "tafsir": null
+  },
+  {
+   "slug": "al-fajr",
+   "name": "الفجر",
+   "number": 89,
+   "verses": 30,
+   "revelation": "مكية",
+   "reciters": [
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "mishary-rashid-alafasy",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-balad",
+   "name": "البلد",
+   "number": 90,
+   "verses": 20,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "ash-shams",
+   "name": "الشمس",
+   "number": 91,
+   "verses": 15,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-layl",
+   "name": "الليل",
+   "number": 92,
+   "verses": 21,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "ad-duha",
+   "name": "الضحى",
+   "number": 93,
+   "verses": 11,
+   "revelation": "مكية",
+   "reciters": [
+    "khalid-al-jalil",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "mishary-rashid-alafasy",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 6,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "ash-sharh",
+   "name": "الشرح",
+   "number": 94,
+   "verses": 8,
+   "revelation": "مكية",
+   "reciters": [
+    "khalid-al-jalil",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "mishary-rashid-alafasy",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 6,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "at-tin",
+   "name": "التين",
+   "number": 95,
+   "verses": 8,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-alaq",
+   "name": "العلق",
+   "number": 96,
+   "verses": 19,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-qadr",
+   "name": "القدر",
+   "number": 97,
+   "verses": 5,
+   "revelation": "مكية",
+   "reciters": [
+    "khalid-al-jalil",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "mishary-rashid-alafasy",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 6,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-bayyinah",
+   "name": "البينة",
+   "number": 98,
+   "verses": 8,
+   "revelation": "مدنية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "az-zalzalah",
+   "name": "الزلزلة",
+   "number": 99,
+   "verses": 8,
+   "revelation": "مدنية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-adiyat",
+   "name": "العاديات",
+   "number": 100,
+   "verses": 11,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-qariah",
+   "name": "القارعة",
+   "number": 101,
+   "verses": 11,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "at-takathur",
+   "name": "التكاثر",
+   "number": 102,
+   "verses": 8,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-asr",
+   "name": "العصر",
+   "number": 103,
+   "verses": 3,
+   "revelation": "مكية",
+   "reciters": [
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "mishary-rashid-alafasy",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": "companions-practice",
+   "tafsir": null
+  },
+  {
+   "slug": "al-humazah",
+   "name": "الهمزة",
+   "number": 104,
+   "verses": 9,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-fil",
+   "name": "الفيل",
+   "number": 105,
+   "verses": 5,
+   "revelation": "مكية",
+   "reciters": [
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "mishary-rashid-alafasy",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "quraysh",
+   "name": "قريش",
+   "number": 106,
+   "verses": 4,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-maun",
+   "name": "الماعون",
+   "number": 107,
+   "verses": 7,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-kawthar",
+   "name": "الكوثر",
+   "number": 108,
+   "verses": 3,
+   "revelation": "مكية",
+   "reciters": [
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "mishary-rashid-alafasy",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": "status",
+   "tafsir": null
+  },
+  {
+   "slug": "al-kafirun",
+   "name": "الكافرون",
+   "number": 109,
+   "verses": 6,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "an-nasr",
+   "name": "النصر",
+   "number": 110,
+   "verses": 3,
+   "revelation": "مدنية",
+   "reciters": [
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "mishary-rashid-alafasy",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": "status",
+   "tafsir": null
+  },
+  {
+   "slug": "al-masad",
+   "name": "المسد",
+   "number": 111,
+   "verses": 5,
+   "revelation": "مكية",
+   "reciters": [
+    "mishary-rashid-alafasy",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 5,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": null,
+   "tafsir": null
+  },
+  {
+   "slug": "al-ikhlas",
+   "name": "الإخلاص",
+   "number": 112,
+   "verses": 4,
+   "revelation": "مكية",
+   "reciters": [
+    "khalid-al-jalil",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "mishary-rashid-alafasy",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 6,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": "virtue",
+   "tafsir": null
+  },
+  {
+   "slug": "al-falaq",
+   "name": "الفلق",
+   "number": 113,
+   "verses": 5,
+   "revelation": "مكية",
+   "reciters": [
+    "khalid-al-jalil",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "mishary-rashid-alafasy",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 6,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": "virtue",
+   "tafsir": null
+  },
+  {
+   "slug": "an-nas",
+   "name": "الناس",
+   "number": 114,
+   "verses": 6,
+   "revelation": "مكية",
+   "reciters": [
+    "khalid-al-jalil",
+    "maher-al-muaiqly",
+    "mahmoud-khalil-al-husary",
+    "mishary-rashid-alafasy",
+    "saad-al-ghamdi",
+    "yasser-al-dosari"
+   ],
+   "stated_reciter_count": 6,
+   "text": "tanzil-uthmani-v1.1",
+   "fadl": "virtue",
    "tafsir": null
   }
  ],
  "prayer_cities": [
   {
-   "slug": "abu-dhabi",
-   "name": "مواقيت الصلاة اليوم في أبوظبي"
+   "slug": "cairo",
+   "name": "مواقيت الصلاة اليوم في القاهرة"
   },
   {
    "slug": "alexandria",
    "name": "مواقيت الصلاة اليوم في الإسكندرية"
   },
   {
-   "slug": "amman",
-   "name": "مواقيت الصلاة اليوم في عمّان"
-  },
-  {
-   "slug": "cairo",
-   "name": "مواقيت الصلاة اليوم في القاهرة"
-  },
-  {
-   "slug": "doha",
-   "name": "مواقيت الصلاة اليوم في الدوحة"
-  },
-  {
    "slug": "dubai",
    "name": "مواقيت الصلاة اليوم في دبي"
   },
   {
-   "slug": "jeddah",
-   "name": "مواقيت الصلاة اليوم في جدة"
+   "slug": "sharjah",
+   "name": "مواقيت الصلاة اليوم في الشارقة"
   },
   {
-   "slug": "kuwait-city",
-   "name": "مواقيت الصلاة اليوم في مدينة الكويت"
-  },
-  {
-   "slug": "madinah",
-   "name": "مواقيت الصلاة اليوم في المدينة المنورة"
-  },
-  {
-   "slug": "makkah",
-   "name": "مواقيت الصلاة اليوم في مكة المكرمة"
+   "slug": "abu-dhabi",
+   "name": "مواقيت الصلاة اليوم في أبوظبي"
   },
   {
    "slug": "riyadh",
    "name": "مواقيت الصلاة اليوم في الرياض"
   },
   {
-   "slug": "sharjah",
-   "name": "مواقيت الصلاة اليوم في الشارقة"
+   "slug": "makkah",
+   "name": "مواقيت الصلاة اليوم في مكة المكرمة"
+  },
+  {
+   "slug": "madinah",
+   "name": "مواقيت الصلاة اليوم في المدينة المنورة"
+  },
+  {
+   "slug": "jeddah",
+   "name": "مواقيت الصلاة اليوم في جدة"
+  },
+  {
+   "slug": "doha",
+   "name": "مواقيت الصلاة اليوم في الدوحة"
+  },
+  {
+   "slug": "kuwait-city",
+   "name": "مواقيت الصلاة اليوم في مدينة الكويت"
+  },
+  {
+   "slug": "amman",
+   "name": "مواقيت الصلاة اليوم في عمّان"
+  },
+  {
+   "slug": "giza",
+   "name": "مواقيت الصلاة اليوم في الجيزة"
+  },
+  {
+   "slug": "mansoura",
+   "name": "مواقيت الصلاة اليوم في المنصورة"
+  },
+  {
+   "slug": "dammam",
+   "name": "مواقيت الصلاة اليوم في الدمام"
+  },
+  {
+   "slug": "muscat",
+   "name": "مواقيت الصلاة اليوم في مسقط"
+  },
+  {
+   "slug": "manama",
+   "name": "مواقيت الصلاة اليوم في المنامة"
+  },
+  {
+   "slug": "beirut",
+   "name": "مواقيت الصلاة اليوم في بيروت"
+  },
+  {
+   "slug": "damascus",
+   "name": "مواقيت الصلاة اليوم في دمشق"
+  },
+  {
+   "slug": "baghdad",
+   "name": "مواقيت الصلاة اليوم في بغداد"
+  },
+  {
+   "slug": "jerusalem",
+   "name": "مواقيت الصلاة اليوم في القدس"
+  },
+  {
+   "slug": "casablanca",
+   "name": "مواقيت الصلاة اليوم في الدار البيضاء"
+  },
+  {
+   "slug": "algiers",
+   "name": "مواقيت الصلاة اليوم في الجزائر"
+  },
+  {
+   "slug": "tunis",
+   "name": "مواقيت الصلاة اليوم في تونس"
   }
  ],
  "adhkar": [
@@ -1439,6 +2891,86 @@
   {
    "slug": "sleep",
    "name": "أذكار النوم مكتوبة كاملة"
+  },
+  {
+   "slug": "waking-up",
+   "name": "أذكار الاستيقاظ من النوم"
+  },
+  {
+   "slug": "wudu",
+   "name": "أذكار الوضوء"
+  },
+  {
+   "slug": "home",
+   "name": "أذكار دخول المنزل والخروج منه"
+  },
+  {
+   "slug": "mosque",
+   "name": "أدعية الذهاب إلى المسجد ودخوله والخروج منه"
+  },
+  {
+   "slug": "adhan",
+   "name": "أذكار الأذان"
+  },
+  {
+   "slug": "istikhara",
+   "name": "دعاء صلاة الاستخارة"
+  },
+  {
+   "slug": "anxiety-sorrow",
+   "name": "دعاء الهم والحزن"
+  },
+  {
+   "slug": "distress",
+   "name": "دعاء الكرب"
+  },
+  {
+   "slug": "debt",
+   "name": "دعاء قضاء الدين"
+  },
+  {
+   "slug": "food",
+   "name": "أدعية الطعام"
+  },
+  {
+   "slug": "travel",
+   "name": "أدعية السفر والركوب والرجوع"
+  },
+  {
+   "slug": "entering-market",
+   "name": "دعاء دخول السوق"
+  },
+  {
+   "slug": "rain",
+   "name": "أدعية نزول المطر وبعده"
+  },
+  {
+   "slug": "visiting-sick",
+   "name": "الدعاء للمريض في عيادته"
+  },
+  {
+   "slug": "condolence",
+   "name": "دعاء التعزية"
+  },
+  {
+   "slug": "anger",
+   "name": "دعاء الغضب"
+  },
+  {
+   "slug": "dreams",
+   "name": "ما يفعل من رأى الرؤيا أو الحلم"
+  },
+  {
+   "slug": "qunut-witr",
+   "name": "دعاء قنوت الوتر"
+  },
+  {
+   "slug": "salawat",
+   "name": "فضل الصلاة على النبي ﷺ"
+  },
+  {
+   "slug": "istighfar",
+   "name": "الاستغفار والتوبة"
   }
  ],
  "radio": [

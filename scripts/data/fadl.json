@@ -1,0 +1,470 @@
+{
+ "_meta": {
+  "scope": "36 existing surah hubs from sakina sitemap.xml (/surahs/<slug>/)",
+  "policy": "Only hadith with sahih/hasan grading included as fadl. type distinguishes virtue (promised reward/status) vs prophetic-practice vs companions-practice vs status (mention without reading-reward). fadl_ar=null means NO authentic specific virtue found in this pass — publish nothing / general Quran virtue only; note_ar explains popular weak claims where relevant. Grading disputes noted where known. Scholar review recommended before publishing religious claims.",
+  "counts": {
+   "hubs": 36,
+   "with_sourced_entry": 17,
+   "null": 19
+  },
+  "phase_b_extension": "2026-12-13: added al-Jumuah + al-Munafiqun (Sahih Muslim 877, prophetic-practice, verified via sunnah.com). Al-Kafirun/Az-Zalzalah quarter/half reports omitted: grading disputed (Tirmidhi 2893 daif per Darussalam). Other new hubs: no fadl section until sourced."
+ },
+ "entries": [
+  {
+   "slug": "al-fatiha",
+   "surah_number": 1,
+   "name_ar": "الفاتحة",
+   "fadl_ar": "هي أعظم سورة في القرآن، وهي السبع المثاني والقرآن العظيم، ولا تصح الصلاة إلا بقراءتها.",
+   "hadith_text_ar": "ألا أعلمك أعظم سورة في القرآن؟ … الحمد لله رب العالمين، هي السبع المثاني والقرآن العظيم الذي أوتيته",
+   "source": {
+    "collection": "صحيح البخاري",
+    "number": "4474",
+    "grading": "صحيح (متفق على أصله)"
+   },
+   "type": "virtue",
+   "note_ar": null
+  },
+  {
+   "slug": "al-baqarah",
+   "surah_number": 2,
+   "name_ar": "البقرة",
+   "fadl_ar": "أخذها بركة وتركها حسرة، والشيطان ينفر من البيت الذي تُقرأ فيه، وفيها آية الكرسي أعظم آية في كتاب الله، ومن قرأ الآيتين من آخرها في ليلة كفتاه.",
+   "hadith_text_ar": "اقرؤوا سورة البقرة، فإن أخذها بركة، وتركها حسرة، ولا تستطيعها البطلة",
+   "source": {
+    "collection": "صحيح مسلم",
+    "number": "804 (وأيضًا 780 في نفرة الشيطان، و810 في آية الكرسي؛ والآيتان الأخيرتان: البخاري 5009 ومسلم 807)",
+    "grading": "صحيح"
+   },
+   "type": "virtue",
+   "note_ar": null
+  },
+  {
+   "slug": "al-anam",
+   "surah_number": 6,
+   "name_ar": "الأنعام",
+   "fadl_ar": null,
+   "hadith_text_ar": null,
+   "source": null,
+   "type": null,
+   "note_ar": "لم يثبت في فضلها الخاص حديث صحيح أو حسن فيما تحققنا منه؛ أحاديث تشييع سبعين ألف ملك لها عند نزولها ضعيفة/منكرة الأسانيد المرفوعة. لا تُنشر كفضل ثابت."
+  },
+  {
+   "slug": "al-araf",
+   "surah_number": 7,
+   "name_ar": "الأعراف",
+   "fadl_ar": null,
+   "hadith_text_ar": null,
+   "source": null,
+   "type": null,
+   "note_ar": "لا نعلم حديثًا ثابتًا في فضل خاص لسورة الأعراف؛ فضلها داخل في فضل القرآن عمومًا."
+  },
+  {
+   "slug": "hud",
+   "surah_number": 11,
+   "name_ar": "هود",
+   "fadl_ar": "من السور التي ذكر النبي ﷺ أنها شيّبته لما فيها من أهوال القيامة وأخبار الأمم، فهي من أعظم سور التذكير والخشية. (ليس هذا وعدًا بثواب مخصوص لقراءتها.)",
+   "hadith_text_ar": "شيبتني هود، والواقعة، والمرسلات، وعم يتساءلون، وإذا الشمس كورت",
+   "source": {
+    "collection": "سنن الترمذي",
+    "number": "3297",
+    "grading": "حسن غريب عند الترمذي، وصححه الألباني"
+   },
+   "type": "status",
+   "note_ar": null
+  },
+  {
+   "slug": "yusuf",
+   "surah_number": 12,
+   "name_ar": "يوسف",
+   "fadl_ar": null,
+   "hadith_text_ar": null,
+   "source": null,
+   "type": null,
+   "note_ar": "لا يثبت حديث في فضل خاص لقراءتها؛ وصفها في القرآن نفسه بأنها أحسن القصص (يوسف: 3) وهو وصف قرآني لا حديث فضل."
+  },
+  {
+   "slug": "ibrahim",
+   "surah_number": 14,
+   "name_ar": "إبراهيم",
+   "fadl_ar": null,
+   "hadith_text_ar": null,
+   "source": null,
+   "type": null,
+   "note_ar": "لا نعلم حديثًا ثابتًا في فضل خاص لسورة إبراهيم."
+  },
+  {
+   "slug": "an-nahl",
+   "surah_number": 16,
+   "name_ar": "النحل",
+   "fadl_ar": null,
+   "hadith_text_ar": null,
+   "source": null,
+   "type": null,
+   "note_ar": "لا نعلم حديثًا ثابتًا في فضل خاص لسورة النحل."
+  },
+  {
+   "slug": "al-isra",
+   "surah_number": 17,
+   "name_ar": "الإسراء",
+   "fadl_ar": "كان النبي ﷺ لا ينام حتى يقرأ سورة بني إسرائيل (الإسراء) وسورة الزمر، فقراءتها ليلًا من هديه ﷺ.",
+   "hadith_text_ar": "كان النبي ﷺ لا ينام حتى يقرأ بني إسرائيل والزمر",
+   "source": {
+    "collection": "سنن الترمذي",
+    "number": "2920 (وأيضًا 3405؛ والنسائي في الكبرى 10548؛ وأحمد 24388)",
+    "grading": "حسن غريب عند الترمذي، وصححه الألباني"
+   },
+   "type": "prophetic-practice",
+   "note_ar": null
+  },
+  {
+   "slug": "al-kahf",
+   "surah_number": 18,
+   "name_ar": "الكهف",
+   "fadl_ar": "من حفظ عشر آيات من أولها عُصم من الدجال، ومن قرأها يوم الجمعة أضاء له من النور ما بين الجمعتين.",
+   "hadith_text_ar": "من حفظ عشر آيات من أول سورة الكهف عُصم من الدجال",
+   "source": {
+    "collection": "صحيح مسلم",
+    "number": "809 (وحديث نور الجمعة: الحاكم 3392 والبيهقي، وصححه الألباني)",
+    "grading": "صحيح"
+   },
+   "type": "virtue",
+   "note_ar": null
+  },
+  {
+   "slug": "maryam",
+   "surah_number": 19,
+   "name_ar": "مريم",
+   "fadl_ar": null,
+   "hadith_text_ar": null,
+   "source": null,
+   "type": null,
+   "note_ar": "لا نعلم حديثًا ثابتًا في فضل خاص لسورة مريم."
+  },
+  {
+   "slug": "taha",
+   "surah_number": 20,
+   "name_ar": "طه",
+   "fadl_ar": null,
+   "hadith_text_ar": null,
+   "source": null,
+   "type": null,
+   "note_ar": "لا يثبت حديث في فضل خاص لسورة طه؛ ما يُروى في فضلها مع يس قبل خلق السماوات والأرض منكر عند الألباني."
+  },
+  {
+   "slug": "al-qasas",
+   "surah_number": 28,
+   "name_ar": "القصص",
+   "fadl_ar": null,
+   "hadith_text_ar": null,
+   "source": null,
+   "type": null,
+   "note_ar": "لا نعلم حديثًا ثابتًا في فضل خاص لسورة القصص."
+  },
+  {
+   "slug": "luqman",
+   "surah_number": 31,
+   "name_ar": "لقمان",
+   "fadl_ar": null,
+   "hadith_text_ar": null,
+   "source": null,
+   "type": null,
+   "note_ar": "لا نعلم حديثًا ثابتًا في فضل خاص لسورة لقمان."
+  },
+  {
+   "slug": "al-ahzab",
+   "surah_number": 33,
+   "name_ar": "الأحزاب",
+   "fadl_ar": null,
+   "hadith_text_ar": null,
+   "source": null,
+   "type": null,
+   "note_ar": "لا نعلم حديثًا ثابتًا في فضل خاص لسورة الأحزاب."
+  },
+  {
+   "slug": "ya-sin",
+   "surah_number": 36,
+   "name_ar": "يس",
+   "fadl_ar": null,
+   "hadith_text_ar": null,
+   "source": null,
+   "type": null,
+   "note_ar": "لم يصح في تخصيص سورة يس بفضل حديث؛ أحاديث «قلب القرآن» و«قراءتها تعدل عشر مرات» و«من قرأها في ليلة غُفر له» ضعيفة عند الترمذي والألباني وغيرهما. لا تُنشر كفضائل ثابتة، وفضلها في عموم فضل القرآن."
+  },
+  {
+   "slug": "as-saffat",
+   "surah_number": 37,
+   "name_ar": "الصافات",
+   "fadl_ar": null,
+   "hadith_text_ar": null,
+   "source": null,
+   "type": null,
+   "note_ar": "لا نعلم حديثًا ثابتًا في فضل خاص لسورة الصافات."
+  },
+  {
+   "slug": "ar-rahman",
+   "surah_number": 55,
+   "name_ar": "الرحمن",
+   "fadl_ar": null,
+   "hadith_text_ar": null,
+   "source": null,
+   "type": null,
+   "note_ar": "لم يصح حديث في فضل خاص لسورة الرحمن؛ حديث «عروس القرآن» لا يثبت. لا يُنشر كفضل ثابت."
+  },
+  {
+   "slug": "al-waqiah",
+   "surah_number": 56,
+   "name_ar": "الواقعة",
+   "fadl_ar": "من السور التي ذكر النبي ﷺ أنها شيّبته لما فيها من أهوال القيامة. أما أن قراءتها كل ليلة تمنع الفقر فحديثه ضعيف لا يثبت.",
+   "hadith_text_ar": "شيبتني هود، والواقعة، والمرسلات، وعم يتساءلون، وإذا الشمس كورت",
+   "source": {
+    "collection": "سنن الترمذي",
+    "number": "3297",
+    "grading": "حسن غريب عند الترمذي، وصححه الألباني؛ وحديث منع الفاقة ضعيف (ضعفه الألباني في ضعيف الجامع والسلسلة الضعيفة 289)"
+   },
+   "type": "status",
+   "note_ar": null
+  },
+  {
+   "slug": "al-mulk",
+   "surah_number": 67,
+   "name_ar": "الملك",
+   "fadl_ar": "سورة من القرآن ثلاثون آية شفعت لرجل حتى غُفر له، وهي تبارك الذي بيده الملك.",
+   "hadith_text_ar": "إن سورة من القرآن ثلاثون آية شفعت لرجل حتى غُفر له، وهي تبارك الذي بيده الملك",
+   "source": {
+    "collection": "سنن الترمذي",
+    "number": "2891 (وأبو داود 1400 وابن ماجه 3786)",
+    "grading": "حسن عند الترمذي"
+   },
+   "type": "virtue",
+   "note_ar": null
+  },
+  {
+   "slug": "al-jinn",
+   "surah_number": 72,
+   "name_ar": "الجن",
+   "fadl_ar": null,
+   "hadith_text_ar": null,
+   "source": null,
+   "type": null,
+   "note_ar": "لا نعلم حديثًا ثابتًا في فضل خاص لسورة الجن."
+  },
+  {
+   "slug": "al-insan",
+   "surah_number": 76,
+   "name_ar": "الإنسان",
+   "fadl_ar": "كان النبي ﷺ يقرأ بها في الركعة الثانية من صلاة فجر يوم الجمعة بعد سورة السجدة.",
+   "hadith_text_ar": "كان النبي ﷺ يقرأ في صلاة الفجر يوم الجمعة: الم تنزيل السجدة، وهل أتى على الإنسان",
+   "source": {
+    "collection": "صحيح البخاري",
+    "number": "891 (ومسلم 880)",
+    "grading": "صحيح"
+   },
+   "type": "prophetic-practice",
+   "note_ar": null
+  },
+  {
+   "slug": "an-naba",
+   "surah_number": 78,
+   "name_ar": "النبأ",
+   "fadl_ar": "من السور التي ذكر النبي ﷺ أنها شيّبته (عم يتساءلون) لما فيها من أهوال البعث والقيامة. (لا يثبت لها ثواب مخصوص لقراءتها.)",
+   "hadith_text_ar": "شيبتني هود، والواقعة، والمرسلات، وعم يتساءلون، وإذا الشمس كورت",
+   "source": {
+    "collection": "سنن الترمذي",
+    "number": "3297",
+    "grading": "حسن غريب عند الترمذي، وصححه الألباني"
+   },
+   "type": "status",
+   "note_ar": null
+  },
+  {
+   "slug": "al-ala",
+   "surah_number": 87,
+   "name_ar": "الأعلى",
+   "fadl_ar": "كان النبي ﷺ يقرأ بها في صلاة العيدين وصلاة الجمعة مع سورة الغاشية.",
+   "hadith_text_ar": "كان رسول الله ﷺ يقرأ في العيدين وفي الجمعة بسبح اسم ربك الأعلى، وهل أتاك حديث الغاشية",
+   "source": {
+    "collection": "صحيح مسلم",
+    "number": "878",
+    "grading": "صحيح"
+   },
+   "type": "prophetic-practice",
+   "note_ar": null
+  },
+  {
+   "slug": "al-ghashiyah",
+   "surah_number": 88,
+   "name_ar": "الغاشية",
+   "fadl_ar": "كان النبي ﷺ يقرأ بها في صلاة العيدين وصلاة الجمعة مع سورة الأعلى.",
+   "hadith_text_ar": "كان رسول الله ﷺ يقرأ في العيدين وفي الجمعة بسبح اسم ربك الأعلى، وهل أتاك حديث الغاشية",
+   "source": {
+    "collection": "صحيح مسلم",
+    "number": "878",
+    "grading": "صحيح"
+   },
+   "type": "prophetic-practice",
+   "note_ar": null
+  },
+  {
+   "slug": "al-fajr",
+   "surah_number": 89,
+   "name_ar": "الفجر",
+   "fadl_ar": null,
+   "hadith_text_ar": null,
+   "source": null,
+   "type": null,
+   "note_ar": "لا نعلم حديثًا ثابتًا في فضل خاص لسورة الفجر؛ الليالي العشر المذكورة في أولها فضلها ثابت بنصوص أخرى لا بفضل قراءة السورة."
+  },
+  {
+   "slug": "ad-duha",
+   "surah_number": 93,
+   "name_ar": "الضحى",
+   "fadl_ar": null,
+   "hadith_text_ar": null,
+   "source": null,
+   "type": null,
+   "note_ar": "لا يثبت حديث صحيح أو حسن في فضل سورة الضحى (إسلام ويب، فتوى 25648)؛ أحاديث فضل صلاة الضحى لا تتعلق بقراءة السورة."
+  },
+  {
+   "slug": "ash-sharh",
+   "surah_number": 94,
+   "name_ar": "الشرح",
+   "fadl_ar": null,
+   "hadith_text_ar": null,
+   "source": null,
+   "type": null,
+   "note_ar": "لا نعلم حديثًا ثابتًا في فضل خاص لسورة الشرح."
+  },
+  {
+   "slug": "al-qadr",
+   "surah_number": 97,
+   "name_ar": "القدر",
+   "fadl_ar": null,
+   "hadith_text_ar": null,
+   "source": null,
+   "type": null,
+   "note_ar": "لا يثبت حديث في فضل خاص لقراءة سورة القدر؛ فضل ليلة القدر نفسها ثابت في القرآن والسنة (تحرّوها في العشر الأواخر: البخاري 2017) وهو فضل الليلة لا فضل قراءة السورة."
+  },
+  {
+   "slug": "al-asr",
+   "surah_number": 103,
+   "name_ar": "العصر",
+   "fadl_ar": "كان الرجلان من أصحاب النبي ﷺ إذا التقيا لم يفترقا حتى يقرأ أحدهما على الآخر سورة العصر ثم يسلّم أحدهما على الآخر. (أثر عن الصحابة، لا حديث مرفوع بوعد ثواب.)",
+   "hadith_text_ar": "كان الرجلان من أصحاب النبي ﷺ إذا التقيا لم يفترقا حتى يقرأ أحدهما على الآخر: والعصر إن الإنسان لفي خسر، ثم يسلم أحدهما على الآخر",
+   "source": {
+    "collection": "الطبراني في المعجم الأوسط",
+    "number": "5124 (وأبو داود في الزهد 417؛ والبيهقي في الشعب 8639)",
+    "grading": "إسناده صحيح عند الألباني (السلسلة الصحيحة 6/307)؛ ونبّه الذهبي إلى غرابة متنه"
+   },
+   "type": "companions-practice",
+   "note_ar": null
+  },
+  {
+   "slug": "al-fil",
+   "surah_number": 105,
+   "name_ar": "الفيل",
+   "fadl_ar": null,
+   "hadith_text_ar": null,
+   "source": null,
+   "type": null,
+   "note_ar": "لا نعلم حديثًا ثابتًا في فضل خاص لسورة الفيل."
+  },
+  {
+   "slug": "al-kawthar",
+   "surah_number": 108,
+   "name_ar": "الكوثر",
+   "fadl_ar": "سورة بشّر الله فيها نبيه ﷺ بالكوثر، وقرأها النبي ﷺ على أصحابه حين أُنزلت عليه. (لم يصح حديث في فضل خاص لقراءتها، كمنع الخصومة.)",
+   "hadith_text_ar": "أُنزلت عليّ آنفًا سورة، فقرأ: بسم الله الرحمن الرحيم، إنا أعطيناك الكوثر…",
+   "source": {
+    "collection": "صحيح مسلم",
+    "number": "400",
+    "grading": "صحيح"
+   },
+   "type": "status",
+   "note_ar": null
+  },
+  {
+   "slug": "an-nasr",
+   "surah_number": 110,
+   "name_ar": "النصر",
+   "fadl_ar": "آخر سورة نزلت من القرآن جملة واحدة عند ابن عباس، وفيها إشارة إلى قرب أجل النبي ﷺ وأمره بالتسبيح والاستغفار. (لا يثبت لها فضل مخصوص لقراءتها.)",
+   "hadith_text_ar": "تعلم آخر سورة نزلت من القرآن نزلت جميعًا؟ … إذا جاء نصر الله والفتح — قال: صدقت",
+   "source": {
+    "collection": "صحيح مسلم",
+    "number": "3024 (وتفسير ابن عباس لها بنعي النبي ﷺ: البخاري 4970)",
+    "grading": "صحيح"
+   },
+   "type": "status",
+   "note_ar": null
+  },
+  {
+   "slug": "al-ikhlas",
+   "surah_number": 112,
+   "name_ar": "الإخلاص",
+   "fadl_ar": "تعدل ثلث القرآن، ومن قرأها مع المعوذتين ثلاث مرات صباحًا ومساءً كفته من كل شيء.",
+   "hadith_text_ar": "قل هو الله أحد تعدل ثلث القرآن",
+   "source": {
+    "collection": "صحيح البخاري",
+    "number": "5013 (ومسلم 812؛ وحديث الكفاية صباحًا ومساءً: أبو داود 5082 والترمذي 3575)",
+    "grading": "صحيح؛ وحديث الكفاية حسن صحيح عند الترمذي"
+   },
+   "type": "virtue",
+   "note_ar": "ترقيم الأحاديث يختلف قليلًا باختلاف طبعات الصحيحين."
+  },
+  {
+   "slug": "al-falaq",
+   "surah_number": 113,
+   "name_ar": "الفلق",
+   "fadl_ar": "من المعوذتين اللتين لم يُرَ مثلهما، ومن قرأها مع الإخلاص والناس ثلاث مرات صباحًا ومساءً كفته من كل شيء.",
+   "hadith_text_ar": "أُنزلت عليّ آيات لم يُرَ مثلهن قط: قل أعوذ برب الفلق، وقل أعوذ برب الناس",
+   "source": {
+    "collection": "صحيح مسلم",
+    "number": "814 (وحديث الكفاية: أبو داود 5082 والترمذي 3575)",
+    "grading": "صحيح؛ وحديث الكفاية حسن صحيح عند الترمذي"
+   },
+   "type": "virtue",
+   "note_ar": null
+  },
+  {
+   "slug": "an-nas",
+   "surah_number": 114,
+   "name_ar": "الناس",
+   "fadl_ar": "من المعوذتين اللتين لم يُرَ مثلهما، ومن قرأها مع الإخلاص والفلق ثلاث مرات صباحًا ومساءً كفته من كل شيء.",
+   "hadith_text_ar": "أُنزلت عليّ آيات لم يُرَ مثلهن قط: قل أعوذ برب الفلق، وقل أعوذ برب الناس",
+   "source": {
+    "collection": "صحيح مسلم",
+    "number": "814 (وحديث الكفاية: أبو داود 5082 والترمذي 3575)",
+    "grading": "صحيح؛ وحديث الكفاية حسن صحيح عند الترمذي"
+   },
+   "type": "virtue",
+   "note_ar": null
+  },
+  {
+   "slug": "al-jumuah",
+   "surah_number": 62,
+   "name_ar": "الجمعة",
+   "fadl_ar": "كان النبي ﷺ يقرأ بسورة الجمعة وسورة المنافقون في صلاة الجمعة. (هذا من هديه ﷺ في صلاة الجمعة، وليس وعدًا بثواب مخصوص لقراءتها منفردة.)",
+   "hadith_text_ar": "سمعت رسول الله ﷺ يقرأ بهما يوم الجمعة (سورة الجمعة و«إذا جاءك المنافقون»)",
+   "source": {
+    "collection": "صحيح مسلم",
+    "number": "877",
+    "grading": "صحيح"
+   },
+   "type": "prophetic-practice",
+   "note_ar": null
+  },
+  {
+   "slug": "al-munafiqun",
+   "surah_number": 63,
+   "name_ar": "المنافقون",
+   "fadl_ar": "كان النبي ﷺ يقرأ بسورة الجمعة وسورة المنافقون في صلاة الجمعة. (هذا من هديه ﷺ في صلاة الجمعة، وليس وعدًا بثواب مخصوص لقراءتها منفردة.)",
+   "hadith_text_ar": "سمعت رسول الله ﷺ يقرأ بهما يوم الجمعة (سورة الجمعة و«إذا جاءك المنافقون»)",
+   "source": {
+    "collection": "صحيح مسلم",
+    "number": "877",
+    "grading": "صحيح"
+   },
+   "type": "prophetic-practice",
+   "note_ar": null
+  }
+ ]
+}

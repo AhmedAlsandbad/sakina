@@ -36,10 +36,15 @@ It rewrites every `?v=` reference to the file's content hash, updates `sw-core.j
 
 ## SEO page generator
 
-The 268 SEO pages and `sitemap.xml` are generated from structured data in
-`scripts/data/` (`pages.json`, `shell.json`, `registries.json` — reciters,
-surahs with empty `text`/`fadl`/`tafsir` slots, prayer cities, adhkar,
-radio). Edit the data, then regenerate:
+The 378 SEO pages and `sitemap.xml` (379 URLs with the homepage) are
+generated from structured data in `scripts/data/` (`pages.json`,
+`shell.json`, `registries.json`, plus Phase B content data:
+`quran-text-uthmani.json` — Tanzil Uthmani v1.1 verbatim, CC BY 3.0;
+`fadl.json` — sourced entries only, null means no fadl section;
+`adhkar-hisn.json`; `prayer-cities.json`). Surah text/fadl and adhkar
+texts enter pages via `{{surah_text:N}}` / `{{surah_fadl:slug}}` /
+`{{adhkar_texts:slug}}` placeholders expanded by the generator.
+Edit the data, then regenerate:
 
 ```sh
 python3 scripts/generate_pages.py           # rewrite pages + sitemap

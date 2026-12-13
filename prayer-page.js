@@ -4,19 +4,35 @@
   const times = document.getElementById("times");
   if (!status || !times) return;
 
+  // Coordinates endpoint (not timingsByCity): name geocoding returned a
+  // wrong timezone for Jerusalem in testing. City points: OpenStreetMap
+  // Nominatim (ODbL). Methods: AlAdhan IDs; Levant/Gulf approximations are
+  // flagged on their pages. Source data: scripts/data/prayer-cities.json
   const cfgs = {
-    cairo:   { name: "القاهرة", city: "Cairo", country: "Egypt", method: 5,  tz: "Africa/Cairo" },
-    dubai:   { name: "دبي", city: "Dubai", country: "United Arab Emirates", method: 16, tz: "Asia/Dubai" },
-    sharjah: { name: "الشارقة", city: "Sharjah", country: "United Arab Emirates", method: 16, tz: "Asia/Dubai" },
-    riyadh:  { name: "الرياض", city: "Riyadh", country: "Saudi Arabia", method: 4, tz: "Asia/Riyadh" },
-    makkah:  { name: "مكة المكرمة", city: "Makkah", country: "Saudi Arabia", method: 4, tz: "Asia/Riyadh" },
-    madinah: { name: "المدينة المنورة", city: "Medina", country: "Saudi Arabia", method: 4, tz: "Asia/Riyadh" },
-    jeddah: { name: "جدة", city: "Jeddah", country: "Saudi Arabia", method: 4, tz: "Asia/Riyadh" },
-    "abu-dhabi": { name: "أبوظبي", city: "Abu Dhabi", country: "United Arab Emirates", method: 16, tz: "Asia/Dubai" },
-    doha: { name: "الدوحة", city: "Doha", country: "Qatar", method: 10, tz: "Asia/Qatar" },
-    "kuwait-city": { name: "مدينة الكويت", city: "Kuwait City", country: "Kuwait", method: 9, tz: "Asia/Kuwait" },
-    amman: { name: "عمّان", city: "Amman", country: "Jordan", method: 23, tz: "Asia/Amman" },
-    alexandria: { name: "الإسكندرية", city: "Alexandria", country: "Egypt", method: 5, tz: "Africa/Cairo" }
+    "cairo": { name: "القاهرة", lat: 30.0443879, lng: 31.2357257, method: 5, tz: "Africa/Cairo" },
+    "alexandria": { name: "الإسكندرية", lat: 31.1991806, lng: 29.8951716, method: 5, tz: "Africa/Cairo" },
+    "dubai": { name: "دبي", lat: 25.0742823, lng: 55.1885624, method: 16, tz: "Asia/Dubai" },
+    "sharjah": { name: "الشارقة", lat: 25.2691848, lng: 55.6934811, method: 16, tz: "Asia/Dubai" },
+    "abu-dhabi": { name: "أبوظبي", lat: 24.4538352, lng: 54.3774014, method: 16, tz: "Asia/Dubai" },
+    "riyadh": { name: "الرياض", lat: 24.638916, lng: 46.7160104, method: 4, tz: "Asia/Riyadh" },
+    "makkah": { name: "مكة المكرمة", lat: 21.420847, lng: 39.826869, method: 4, tz: "Asia/Riyadh" },
+    "madinah": { name: "المدينة المنورة", lat: 24.471153, lng: 39.6111216, method: 4, tz: "Asia/Riyadh" },
+    "jeddah": { name: "جدة", lat: 21.5504432, lng: 39.1742363, method: 4, tz: "Asia/Riyadh" },
+    "doha": { name: "الدوحة", lat: 25.3108807, lng: 51.5081812, method: 10, tz: "Asia/Qatar" },
+    "kuwait-city": { name: "مدينة الكويت", lat: 29.3796532, lng: 47.9734174, method: 9, tz: "Asia/Kuwait" },
+    "amman": { name: "عمّان", lat: 31.9515694, lng: 35.9239625, method: 23, tz: "Asia/Amman" },
+    "giza": { name: "الجيزة", lat: 29.9870753, lng: 31.2118063, method: 5, tz: "Africa/Cairo" },
+    "mansoura": { name: "المنصورة", lat: 31.0407773, lng: 31.3581295, method: 5, tz: "Africa/Cairo" },
+    "dammam": { name: "الدمام", lat: 26.4367824, lng: 50.1039991, method: 4, tz: "Asia/Riyadh" },
+    "muscat": { name: "مسقط", lat: 23.6123628, lng: 58.5938134, method: 8, tz: "Asia/Muscat" },
+    "manama": { name: "المنامة", lat: 26.2235041, lng: 50.5822436, method: 8, tz: "Asia/Bahrain" },
+    "beirut": { name: "بيروت", lat: 33.8892265, lng: 35.5025585, method: 5, tz: "Asia/Beirut" },
+    "damascus": { name: "دمشق", lat: 33.5130695, lng: 36.3095814, method: 5, tz: "Asia/Damascus" },
+    "baghdad": { name: "بغداد", lat: 33.3061701, lng: 44.3872213, method: 5, tz: "Asia/Baghdad" },
+    "jerusalem": { name: "القدس", lat: 31.7788472, lng: 35.2257856, method: 5, tz: "Asia/Jerusalem" },
+    "casablanca": { name: "الدار البيضاء", lat: 33.5945144, lng: -7.6200284, method: 21, tz: "Africa/Casablanca" },
+    "algiers": { name: "الجزائر", lat: 36.7729333, lng: 3.0588445, method: 19, tz: "Africa/Algiers" },
+    "tunis": { name: "تونس", lat: 36.8002068, lng: 10.1857757, method: 18, tz: "Africa/Tunis" },
   };
 
   const parts = location.pathname.split("/").filter(Boolean);
@@ -30,7 +46,7 @@
     ["Fajr", "الفجر"], ["Dhuhr", "الظهر"], ["Asr", "العصر"],
     ["Maghrib", "المغرب"], ["Isha", "العشاء"]
   ];
-  const methodName = { 16: "دبي", 5: "الهيئة المصرية العامة للمساحة", 4: "أم القرى", 10: "قطر", 9: "الكويت", 23: "وزارة الأوقاف الأردنية" };
+  const methodName = { 16: "دبي", 5: "الهيئة المصرية العامة للمساحة", 4: "أم القرى", 10: "قطر", 9: "الكويت", 23: "وزارة الأوقاف الأردنية", 8: "منطقة الخليج", 21: "المغرب", 19: "الجزائر", 18: "تونس" };
 
   const cityDate = () => {
     const p = new Intl.DateTimeFormat("en-GB", { timeZone: cfg.tz, day: "2-digit", month: "2-digit", year: "numeric" })
@@ -50,7 +66,7 @@
     status.textContent = "جارٍ تحميل المواقيت…";
     times.innerHTML = "";
     try {
-      const url = `https://api.aladhan.com/v1/timingsByCity/${cityDate()}?city=${encodeURIComponent(cfg.city)}&country=${encodeURIComponent(cfg.country)}&method=${cfg.method}`;
+      const url = `https://api.aladhan.com/v1/timings/${cityDate()}?latitude=${cfg.lat}&longitude=${cfg.lng}&method=${cfg.method}`;
       const r = await fetch(url, { headers: { Accept: "application/json" } });
       if (!r.ok) throw new Error(String(r.status));
       const j = await r.json();
@@ -72,6 +88,36 @@
       if (b) b.onclick = load;
     }
   }
+
+  // Monthly shell: static <details> in the page, filled lazily on first open
+  // from the AlAdhan calendar endpoint (coordinates), never a stale table.
+  const monthlyBox = document.getElementById("monthlyTimes");
+  const monthlyDetails = monthlyBox && monthlyBox.closest("details");
+  let monthlyLoaded = false;
+  async function loadMonthly() {
+    if (monthlyLoaded || !monthlyBox) return;
+    monthlyLoaded = true;
+    try {
+      const now = new Date();
+      const url = `https://api.aladhan.com/v1/calendar/${now.getFullYear()}/${now.getMonth() + 1}?latitude=${cfg.lat}&longitude=${cfg.lng}&method=${cfg.method}`;
+      const r = await fetch(url, { headers: { Accept: "application/json" } });
+      if (!r.ok) throw new Error(String(r.status));
+      const j = await r.json();
+      const days = (j && j.data) || [];
+      if (!days.length) throw new Error("empty");
+      const head = "<tr><th>اليوم</th><th>هجري</th>" + prayers.map(([, n]) => `<th>${n}</th>`).join("") + "</tr>";
+      const rows = days.map(d => {
+        const g = d.date && d.date.gregorian, h = d.date && d.date.hijri;
+        const cells = prayers.map(([k]) => `<td>${to12(d.timings[k])}</td>`).join("");
+        return `<tr><td>${ard(g ? g.day : "")}</td><td>${ard(h ? h.day : "")} ${h && h.month ? h.month.ar : ""}</td>${cells}</tr>`;
+      }).join("");
+      monthlyBox.innerHTML = `<div class="monthly-wrap"><table class="monthly"><thead>${head}</thead><tbody>${rows}</tbody></table></div><p class="muted">طريقة الحساب: ${methodName[cfg.method]}. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي المحلي.</p>`;
+    } catch (e) {
+      monthlyLoaded = false;
+      monthlyBox.innerHTML = '<p class="muted">تعذّر تحميل جدول الشهر الآن. أغلق القسم وافتحه للمحاولة مرة أخرى.</p>';
+    }
+  }
+  if (monthlyDetails) monthlyDetails.addEventListener("toggle", () => { if (monthlyDetails.open) loadMonthly(); });
 
   load();
 })();

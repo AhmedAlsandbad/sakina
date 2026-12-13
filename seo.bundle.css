@@ -217,6 +217,13 @@ body.seo-page{--dock-h:76px}
 .seo-content .sp-sequence .chip{min-height:40px;padding:8px 16px}
 .seo-content .sp-sequence .dim{flex:1 0 100%;font-size:var(--fs-sm);line-height:1.6}
 .seo-content .dhikr{font-family:var(--f-naskh);font-size:1.3rem;line-height:2.1;margin:0}
+.surah-text-details>summary{cursor:pointer;font-weight:700;padding:.4rem 0}
+.surah-text{margin-top:.6rem}
+.surah-text .ayah-num{color:var(--muted,#8a7f63);font-size:.85em;white-space:nowrap}
+blockquote.hadith{margin:.6rem 0;padding:.6rem .9rem;border-inline-start:3px solid var(--accent,#b98a2f);background:var(--surface-2,rgba(0,0,0,.04));border-radius:.4rem}
+.monthly-wrap{overflow-x:auto}
+table.monthly{border-collapse:collapse;width:100%;font-size:.9rem}
+table.monthly th,table.monthly td{padding:.35rem .45rem;text-align:center;border-bottom:1px solid var(--border,rgba(0,0,0,.12));white-space:nowrap}
 :root{--spring:cubic-bezier(.22,1.2,.36,1);--ease-out:cubic-bezier(.16,1,.3,1);--press:scale(.97)}
 html .tabs-bottom a{position:relative;transition:color .2s ease}
 html .tabs-bottom a[aria-current="page"]{background:none!important}
