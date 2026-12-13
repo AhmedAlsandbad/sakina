@@ -44,5 +44,5 @@
     setTimeout(run, 1500);
   }
 
-  afterFirstPaint(function () { appendScript("/app-core.js?v=5c195a66", "app-core", loadRuntime); });
+  afterFirstPaint(function () { appendScript("/app-core.js?v=e46d8ced", "app-core", loadRuntime); });
 })();
