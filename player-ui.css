@@ -126,3 +126,8 @@
 @media(max-width:600px){
   .dock-toggle{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in srgb,var(--panel) 97%,transparent)}
 }
+
+/* Surah text toggle (Phase D): panel + button styling live in the lazily
+   loaded player-text.css; only the hidden guard must be here, because the
+   coarse-pointer .chip display rule would otherwise override [hidden]. */
+#shTextBtn[hidden]{display:none}

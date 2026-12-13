@@ -148,6 +148,19 @@ function paintRepeat() {
   b.hidden = !P.cur || P.cur.kind !== "file";
   b.setAttribute("aria-pressed", String(repeatOne));
 }
+/* Surah number for file items that are a single surah (quran queue, ruqyah,
+   before-sleep, sadaqa Fatiha); 0 for live radio and adhkar audio. Gates the
+   player-sheet «نص السورة» button (Phase D, player-text.js). */
+function surahNumOf(it) {
+  if (!it || it.kind !== "file") return 0;
+  let n = Number(it.n) || 0;
+  if (!(n >= 1 && n <= 114)) {
+    const m = String(it.key || "").match(/^(?:q:[^:]+|r|sleep):(\d{1,3})$/);
+    if (m) n = Number(m[1]);
+    else if (it.key === "fatiha:sadaqa") n = 1;
+  }
+  return n >= 1 && n <= 114 ? n : 0;
+}
 
 function setMeta(it) {
   if (it.key && it.key.startsWith("rad:")) { it.title = (it.title || "").replace(/\*/g, "").replace(/\s+/g, " ").trim(); it.eyebrow = "الإذاعات والقرّاء"; }
@@ -202,6 +215,7 @@ function paint(st) {
   $("#shNext").disabled = !(P.qi < P.queue.length - 1 || P.loop);
   $("#shBack").hidden = $("#shFwd").hidden = live || !cur;
   paintRepeat();
+  const textBtn = $("#shTextBtn"); if (textBtn) textBtn.hidden = !surahNumOf(cur);
   $("#shQueue").textContent = P.queue.length > 1 ? `${ard(P.qi + 1)} من ${ard(P.queue.length)} في القائمة` : "";
   if (cur && cur.key.startsWith("r:")) {
     $("#rStatus").textContent = {loading:"جارٍ تحميل التلاوة…", playing:"التلاوة تعمل الآن", idle:"التلاوة متوقفة", error:"تعذّر تشغيل التلاوة. تحقق من الإنترنت أو اختر قارئًا آخر."}[st] || "";
@@ -220,6 +234,7 @@ function start(it) {
     track("play", { content_type: type, item_name: it.title, reciter: it.sub || "", riwaya: it.eyebrow || "" }); }
   playbackEpoch++; clearTimeout(retryTimer); retryPending = false;
   P.cur = it; P.retries = 0; P.hostFallbackTried = false; setMeta(it); store.set("lastItem", it); load(true);
+  try { document.dispatchEvent(new CustomEvent("sakina:trackchange")); } catch (e) {}
   if (it.kind === "file" && P.onTrack) P.onTrack(it);
   if (P.cur.onStart) P.cur.onStart();
 }
@@ -502,7 +517,8 @@ function openSheet(allowEmpty) { const s = $("#sheet"), c = $("#scrim"); if (!s.
   sheetBackground = [...document.body.children].filter(el => el !== s && el !== c && !["SCRIPT", "AUDIO"].includes(el.tagName)).map(el => ({ el, inert: el.inert }));
   sheetBackground.forEach(x => { x.el.inert = true; }); sheetOverflow = document.body.style.overflow; document.body.style.overflow = "hidden";
   s.hidden = c.hidden = false; $("#sheetClose").focus();
-  history.pushState({ sheet: 1 }, "", location.hash || "#radio"); void s.offsetHeight; s.classList.add("show"); c.classList.add("show"); paint(P.state); }
+  history.pushState({ sheet: 1 }, "", location.hash || "#radio"); void s.offsetHeight; s.classList.add("show"); c.classList.add("show"); paint(P.state);
+  try { document.dispatchEvent(new CustomEvent("sakina:sheetopen")); } catch (e) {} }
 function closeSheet(fromPop) { const s = $("#sheet"), c = $("#scrim"); if (s.hidden) return;
   if (fromPop !== true && history.state && history.state.sheet) { history.back(); return; } s.classList.remove("show"); c.classList.remove("show"); setTimeout(() => { s.hidden = c.hidden = true; sheetBackground.forEach(x => { x.el.inert = x.inert; }); document.body.style.overflow = sheetOverflow; if (sheetReturnFocus && sheetReturnFocus.isConnected) sheetReturnFocus.focus(); }, 380); }
 $("#sheet").addEventListener("keydown", e => {
@@ -514,6 +530,26 @@ $("#sheet").addEventListener("keydown", e => {
   else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 });
 $("#capOpen").onclick = openSheet; $("#sheetClose").onclick = () => closeSheet(); $("#scrim").onclick = () => closeSheet();
+/* Surah text in the player sheet (Phase D): the module + its CSS load only on
+   the first «نص السورة» tap, so the initial load carries just this stub. */
+let playerTextLoading = null;
+$("#shTextBtn").onclick = () => {
+  if (window.sakinaPlayerText) { window.sakinaPlayerText.toggle(); return; }
+  if (!playerTextLoading) {
+    if (!document.querySelector('link[data-sakina-player-text]')) {
+      const l = document.createElement("link");
+      l.rel = "stylesheet"; l.href = "/player-text.css?v=f9fd2486"; l.dataset.sakinaPlayerText = "1";
+      document.head.appendChild(l);
+    }
+    playerTextLoading = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "/player-text.js?v=d1eed394"; s.dataset.sakinaPlayerText = "1";
+      s.onload = resolve; s.onerror = reject;
+      document.head.appendChild(s);
+    }).catch(() => { playerTextLoading = null; toast("تعذّر تحميل نص السورة"); });
+  }
+  playerTextLoading.then(() => { if (window.sakinaPlayerText) window.sakinaPlayerText.toggle(); });
+};
 (() => { let y0 = null; const s = $("#sheet");
   s.addEventListener("touchstart", e => { if (s.scrollTop <= 0) y0 = e.touches[0].clientY; }, { passive: true });
   s.addEventListener("touchmove", e => { if (y0 === null) return; const dy = e.touches[0].clientY - y0; if (dy > 0) { s.style.transition = "none"; s.style.transform = `translateY(${dy}px)`; } }, { passive: true });
@@ -1446,6 +1482,7 @@ const deepLink = (() => {
 })();
 function cueDeepLink(it, queue, qi) {
   P.cur = it; P.queue = queue || [it]; P.qi = qi || 0; P.want = false;
+  try { document.dispatchEvent(new CustomEvent("sakina:trackchange")); } catch (e) {}
   store.set("lastItem", it);
   setMeta(it);
   $("#capSub").textContent = "اضغط للتشغيل · " + it.sub;
@@ -1458,6 +1495,7 @@ function cueDeepLink(it, queue, qi) {
    not whatever localStorage last held. */
 window.sakinaPlayerState = () => ({
   item: P.cur || store.get("lastItem", null),
+  current: !!P.cur,
   time: P.cur && P.cur.kind === "file" ? audio.currentTime : 0
 });
 

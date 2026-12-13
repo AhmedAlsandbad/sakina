@@ -53,3 +53,23 @@ python3 scripts/generate_pages.py --check   # CI/seo_qa: generated == committed
 
 The homepage app (`index.html`) is not generated. `scripts/extract_pages_data.py`
 re-extracts the data from the pages after deliberate hand edits only.
+
+## Player surah text + ayah tracking (Phase D)
+
+The player sheet's «نص السورة» button lazily loads `player-text.js` +
+`player-text.css` (not in the initial load) and fetches only the played
+surah's text from `quran-text/NNN.json`. Those 114 files are split from
+`scripts/data/quran-text-uthmani.json` (Tanzil Uthmani v1.1, Hafs, CC BY 3.0
+verbatim; full notice in `quran-text/LICENSE-TANZIL.txt`) by:
+
+```sh
+python3 scripts/build_surah_text.py           # rewrite quran-text/*.json
+python3 scripts/build_surah_text.py --check   # CI: split == source
+```
+
+Ayah highlight/autoscroll/tap-to-seek use mp3quran v4 ayah-timings keyed by
+the recitation code in the audio URL (`cdn.mp3quran.net/audio/{code}/…`), so
+timings match the exact file played. When timings are unavailable (untimed
+moshafs, archive.org reciters, API failure) the sheet shows plain scrollable
+text with no highlight. Timings are auto-produced and may not be perfectly
+accurate; the sheet and `/sources/` say so and credit mp3quran.net.
