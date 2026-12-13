@@ -51,6 +51,11 @@ def esc(value: str) -> str:
     return html.escape(value, quote=True)
 
 
+# Amiri 700 arabic (86,916 B) is the h1/heading font on every SEO page; it
+# was not preloaded, so headings swapped late after the async fonts.css.
+# Preloading adds no bytes (the font already downloads for the h1) and
+# starts it in parallel with the CSS. Switching the heading font itself is
+# a pending design decision, deliberately not done here.
 HEAD_ASSETS = """<meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5efe0">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071512">
@@ -60,6 +65,7 @@ HEAD_ASSETS = """<meta name="color-scheme" content="light dark">
 <link rel="manifest" href="/manifest.webmanifest">
 {preconnect}<link rel="preload" href="/fonts/readex-pro-400-arabic.woff2?v={{v:/fonts/readex-pro-400-arabic.woff2}}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/aref-ruqaa-700-arabic-subset.woff2?v={{v:/fonts/aref-ruqaa-700-arabic-subset.woff2}}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/amiri-700-arabic.woff2?v={{v:/fonts/amiri-700-arabic.woff2}}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts.css?v={{v:/fonts.css}}" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="/fonts.css?v={{v:/fonts.css}}"></noscript>
 <link rel="stylesheet" href="/seo.bundle.css?v={{v:/seo.bundle.css}}" data-sakina-ui-refresh="1">
@@ -81,10 +87,11 @@ def render_page(page: dict, shell: dict) -> str:
         f'<meta name="robots" content="{esc(page["robots"])}">',
         f'<link rel="canonical" href="{esc(page["canonical"])}">',
     ]
-    if og["type"]:
-        head.append(f'<meta property="og:type" content="{esc(og["type"])}">')
-    if og["title"]:
-        head.append(f'<meta property="og:title" content="{esc(og["title"])}">')
+    # og:type/og:title are required by the Open Graph protocol; fall back to
+    # website/<title> rather than omitting them (66 pages shipped without
+    # og:type and 40 without og:title before the Phase A sweep).
+    head.append(f'<meta property="og:type" content="{esc(og["type"] or "website")}">')
+    head.append(f'<meta property="og:title" content="{esc(og["title"] or page["title"])}">')
     head += [
         f'<meta property="og:description" content="{esc(og["description"])}">',
         f'<meta property="og:url" content="{esc(og["url"])}">',
@@ -140,6 +147,10 @@ def validate(data: dict, registries: dict) -> list[str]:
     for p in data["pages"]:
         if p["canonical"] != f"{SITE}/{p['path']}/":
             errors.append(f"{p['path']}: canonical {p['canonical']}")
+        if not p["og"]["type"] or not p["og"]["title"]:
+            errors.append(f"{p['path']}: og:type/og:title missing in data")
+        if p["og"]["url"] != p["canonical"]:
+            errors.append(f"{p['path']}: og:url {p['og']['url']} != canonical")
         for riwaya in re.findall(r"رواية\s+([؀-ۿ]+)", p["main_html"]):
             if riwaya not in ("حفص", "المعتمدة"):
                 errors.append(f"{p['path']}: non-Hafs riwaya mention {riwaya!r}")
