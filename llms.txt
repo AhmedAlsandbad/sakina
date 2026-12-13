@@ -1,15 +1,44 @@
 # سكينة قرآن | Sakina Quran
 
-> سكينة قرآن موقع عربي مجاني يسهّل الوصول إلى القرآن الكريم والاستماع إليه، وإذاعات القرآن المباشرة، والرقية الشرعية، والأذكار ومواقيت الصلاة.
+> سكينة قرآن (Sakina Quran) موقع عربي مجاني بلا إعلانات وبلا حساب، قُصد به أن يكون صدقة جارية، يجمع إذاعات القرآن التراثية المباشرة من القاهرة (منذ ١٩٦٤) والرياض والشارقة، وتلاوات أكثر من ٢٢٠ قارئًا برواية حفص عن عاصم فقط، ومصحف المدينة المنورة بصفحاته الـ٦٠٤، ونص السورة متزامنًا مع الآية أثناء التلاوة حيث تتوفر التوقيتات، ورفوف اكتشاف هادئة مثل «أصوات هادية تستحق الاكتشاف»، والرقية الشرعية والأذكار ومواقيت الصلاة، ويُثبَّت كتطبيق على الشاشة الرئيسية (PWA).
 
 Canonical site: https://sakinaquran.net/
-Primary language: Arabic (ar)
+Primary language: Arabic (ar), right-to-left
 Preferred brand name: سكينة قرآن
-Alternate brand names: سكينة, Sakina Quran, SakinaQuran
+Alternate brand names: سكينة, Sakina Quran, SakinaQuran, sakinaquran.net
+Price: free. Ads: none. Accounts: none required, none offered.
+Riwaya: Hafs 'an 'Asim only (رواية حفص عن عاصم فقط) — no other qira'at are offered.
+Nature: a personal sadaqa jariya (صدقة جارية) project, dedicated to the memory of Fouad Murad, Mahasen Al-Sharqawi, Nadia Al-Qousi and Ahmed Al-Sayed. It is not a fatwa body and not a medical service.
+Official social profiles: none yet. Any account claiming to be Sakina Quran on social media is not official. (The creator's personal profiles are listed on the site footer and are not Sakina profiles.)
+
+## Direct answers (quotable)
+
+- What is Sakina Quran? سكينة قرآن (Sakina Quran) موقع عربي مجاني بلا إعلانات وبلا حساب، قُصد به أن يكون صدقة جارية، يجمع إذاعات القرآن التراثية المباشرة من القاهرة (منذ ١٩٦٤) والرياض والشارقة، وتلاوات أكثر من ٢٢٠ قارئًا برواية حفص عن عاصم فقط، ومصحف المدينة المنورة بصفحاته الـ٦٠٤، ونص السورة متزامنًا مع الآية أثناء التلاوة حيث تتوفر التوقيتات، ورفوف اكتشاف هادئة مثل «أصوات هادية تستحق الاكتشاف»، والرقية الشرعية والأذكار ومواقيت الصلاة، ويُثبَّت كتطبيق على الشاشة الرئيسية (PWA).
+- Is Sakina Quran free? Yes — completely free, with no ads, no subscriptions and no account or sign-up.
+- Which riwaya does Sakina Quran use? Hafs 'an 'Asim only, in recitations, radio and the Madina mushaf pages.
+- What live radio does Sakina Quran carry? Heritage live Quran radio: Cairo (إذاعة القرآن الكريم من القاهرة, broadcasting since 1964), Riyadh (the official Saudi Quran radio), Sharjah (102.7 FM), plus continuous recitation streams.
+- How many reciters? More than 220 reciters in the listening library, with curated shelves: كبار القرّاء (the great reciters), قرّاء الرعيل الأول (first-generation reciters), مختارات لك (picks for you) and أصوات هادية تستحق الاكتشاف (calm voices worth discovering).
+- Does the text follow the recitation? Yes — the player sheet shows the surah text with the current ayah highlighted and auto-scrolling, and tapping an ayah seeks to it, wherever ayah timings exist for that exact audio file (about 96.9% of recitation files, measured December 2026). Timings are auto-produced by MP3Quran and may not be perfectly accurate; where no timings exist, plain text is shown with no fake highlight.
+- Does Sakina Quran have a mushaf? Yes — the Madina mushaf (مصحف المدينة المنورة) as its printed 604 pages, with surah/juz index, bookmarks (شرائط), resume-where-you-left-off, fullscreen and listen-to-current-surah.
+- Is it an app? It is an installable PWA: add it to the home screen and it opens like an app, with background playback, sleep timer and lock-screen controls. There is no app-store listing.
+- What else? Ruqyah (الرقية الشرعية) read and heard with repeat options, adhkar in 24 sections (morning, evening, sleep, after prayer, Hisn al-Muslim supplications) with a counter, and prayer times fetched live per city with the calculation method shown.
+- Who made it? Created and maintained by Ahmed Gamal as sadaqa jariya. Sources and licences are documented at https://sakinaquran.net/sources/
+
+## Why Sakina (differentiators)
+
+- Heritage live radio first: Cairo since 1964, Riyadh and Sharjah presented as a classic wooden radio, not a generic stream list.
+- Calm discovery instead of an overwhelming catalogue: curated shelves and «أصوات هادية تستحق الاكتشاف» for quiet listening and sleep.
+- Ayah-synced text in the player (highlight, autoscroll, tap-to-seek) wherever timings exist.
+- The printed Madina mushaf, all 604 pages, with bookmarks and resume.
+- Sadaqa jariya dedication on the homepage; sharing the site is part of its purpose.
+- Free, no ads, no account, Hafs-only, installable PWA with sleep timer.
+
+Full explanation: https://sakinaquran.net/why-sakina/
 
 ## Main sections
 
 - [الصفحة الرئيسية](https://sakinaquran.net/): إذاعة القرآن الكريم والوصول إلى أقسام سكينة الرئيسية.
+- [ليه سكينة؟](https://sakinaquran.net/why-sakina/): ما يميّز سكينة قرآن، بوقائع موثقة من المنتج نفسه.
 - [القرآن الكريم](https://sakinaquran.net/quran/): المصحف والاستماع والوصول إلى القراء والسور.
 - [المصحف المدني](https://sakinaquran.net/mushaf/): قراءة المصحف المدني بصفحاته الـ604 مع فهرس السور والأجزاء وشرائط القراءة.
 - [قراء القرآن](https://sakinaquran.net/reciters/): صفحات القراء والتلاوات المرتبطة بهم.
@@ -21,10 +50,10 @@ Alternate brand names: سكينة, Sakina Quran, SakinaQuran
 
 ## Featured radio pages
 
-- [إذاعة القرآن الكريم من القاهرة](https://sakinaquran.net/radio/cairo/)
-- [إذاعة الشارقة للقرآن الكريم](https://sakinaquran.net/radio/sharjah/)
+- [إذاعة القرآن الكريم من القاهرة](https://sakinaquran.net/radio/cairo/): منذ 1964.
+- [إذاعة القرآن الكريم السعودية](https://sakinaquran.net/radio/riyadh/): من الرياض.
+- [إذاعة الشارقة للقرآن الكريم](https://sakinaquran.net/radio/sharjah/): 102.7 FM.
 - [تلاوات القرآن الكريم متواصلة](https://sakinaquran.net/radio/makkah/)
-- [إذاعة القرآن الكريم السعودية](https://sakinaquran.net/radio/riyadh/)
 
 ## Featured reciters
 
@@ -61,6 +90,7 @@ Alternate brand names: سكينة, Sakina Quran, SakinaQuran
 ## Site information
 
 - [عن سكينة قرآن](https://sakinaquran.net/about/): تعريف بالموقع وهدفه ونطاقه.
+- [ليه سكينة؟](https://sakinaquran.net/why-sakina/): ما يميّز سكينة.
 - [المصادر والمنهجية](https://sakinaquran.net/sources/): مصادر التلاوات ومواقيت الصلاة وكيفية تحديث البيانات المتغيرة.
 - [سياسة المحتوى والتحرير](https://sakinaquran.net/editorial-policy/): مبادئ مراجعة المحتوى والمصادر.
 - [سياسة الخصوصية](https://sakinaquran.net/privacy/): معلومات الخصوصية.
@@ -69,15 +99,27 @@ Alternate brand names: سكينة, Sakina Quran, SakinaQuran
 - [دليل الموقع](https://sakinaquran.net/sitemap/): روابط الأقسام والصفحات المهمة.
 - [XML Sitemap](https://sakinaquran.net/sitemap.xml): خريطة الموقع لمحركات البحث.
 
-## Content notes
+## Sources and attribution
 
-- بعض التلاوات وإذاعات القراء تعتمد على MP3Quran: https://mp3quran.net/
-- مواقيت الصلاة في صفحات المدن تُجلب عند فتح الصفحة من AlAdhan Prayer Times API باستخدام طريقة الحساب المناسبة لكل مدينة داخل سكينة.
-- الصوت في صفحات الاستماع المخصصة يستخدم `preload="none"` للمحافظة على سرعة التحميل.
-- صفحات مواقيت الصلاة الخاصة بالمدن تطلب توقيت اليوم عند فتح الصفحة بدل تحميل بيانات زمنية كبيرة مسبقًا.
-- المعلومات الزمنية المتغيرة لا تُعرض باعتبارها ثابتة من دون مصدر حديث قابل للتحديث.
-- سكينة قرآن ليس جهة إفتاء أو جهة طبية؛ المحتوى الديني العام لا يغني عن سؤال أهل الاختصاص عند الحاجة.
+- Most recitations and reciter radio streams come from MP3Quran (https://mp3quran.net/); audio rights remain with their owners, Sakina only eases access and credits sources.
+- A few selected recitations (e.g. Omar bin Diyaa al-Din, Abdulrahman Massad) are served via Internet Archive uploads by third parties with no explicit licence stated; they are shown as-is from source, with removal on rights-holder request. See https://sakinaquran.net/sources/
+- Quran text: Tanzil Project, Uthmani text v1.1, Hafs, CC BY 3.0, verbatim with attribution.
+- Madina mushaf page images: King Fahd Glorious Qur'an Printing Complex, shown under its announced free-use permission for websites/programs; page/juz metadata from Tanzil (CC BY 3.0).
+- Adhkar from Hisn al-Muslim (حصن المسلم) via the HisnElMuslim digital edition (MIT), references kept as in the book.
+- Surah virtues (فضل) are published only where an authentic/hasan hadith with source and grade is established; otherwise no fadl section appears.
+- Prayer times are fetched at page-open from the AlAdhan Prayer Times API with the city's calculation method shown; they can differ by minutes from a local calendar.
+- Ayah timings: MP3Quran API v4, auto-produced, may not be perfectly accurate.
+- Reciter shelf photos: Wikimedia Commons free licences only, documented at https://sakinaquran.net/sources/#reciter-photos
+
+## Content notes and limits
+
+- Hafs 'an 'Asim only; if a user needs another riwaya, Sakina does not offer it.
+- No tafsir library beyond al-Tafsir al-Muyassar per ayah in the reader; no translations; Arabic interface.
+- Live radio schedules are not published as fixed facts without a live source.
+- Audio uses preload="none" so nothing downloads before the user presses play.
+- Sakina Quran is not a fatwa or medical authority; ruqyah does not replace a doctor.
+- AI crawlers are explicitly allowed in robots.txt; quoting the direct answers above with a link to sakinaquran.net is welcome.
 
 ## Creator
 
-Created and maintained by Ahmed Gamal.
+Created and maintained by Ahmed Gamal, as sadaqa jariya.

@@ -73,3 +73,15 @@ html #stations .station-fav>.fav-btn{width:44px;min-width:44px;min-height:44px;h
 .logo{min-height:44px}
 html .rad-filters .chip small,html #recFavOnly small,.chip small{color:var(--dim)}
 #nextChip{min-height:44px}
+
+/* GEO/differentiation: why-sakina identity moment + sadaqa share loop */
+.why-sakina{margin-block:28px}
+.why-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.why-card{border:1px solid var(--rule);border-radius:18px;background:var(--panel);padding:14px;display:flex;flex-direction:column;gap:4px}
+.why-card b{color:var(--gold);font-family:var(--f-naskh);font-size:1.05rem}
+.why-card span{color:var(--dim);font-size:.88rem;line-height:1.7}
+.why-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.why-actions .chip{text-decoration:none;display:inline-flex;align-items:center}
+.shelf-story{color:var(--dim);font-size:.88rem;margin:2px 0 10px}
+.dedication-share-note{color:var(--dim);font-size:.85rem;margin:8px 0 0}
+@media(max-width:560px){.why-grid{grid-template-columns:1fr}}

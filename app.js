@@ -46,3 +46,11 @@
 
   afterFirstPaint(function () { appendScript("/app-core.js?v=1176533b", "app-core", loadRuntime); });
 })();
+
+/* Sadaqa share loop: share Sakina as sadaqa jariya (native share, clipboard fallback). */
+(function(){var btns=document.querySelectorAll("[data-share-sadaqa]");if(!btns.length)return;
+var data={title:"سكينة قرآن",text:"سكينة قرآن — إذاعات القرآن التراثية وتلاوات هادية ومصحف المدينة، مجانًا بلا إعلانات وبلا حساب. شاركه صدقةً جارية.",url:"https://sakinaquran.net/"};
+btns.forEach(function(b){b.addEventListener("click",function(){
+if(navigator.share){navigator.share(data).catch(function(){});return;}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(data.text+" "+data.url).then(function(){var t=document.getElementById("toast");if(t){t.textContent="اتنسخ رابط سكينة — الصقه وشاركه صدقةً جارية";t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2600);}}).catch(function(){});}
+});});})();
