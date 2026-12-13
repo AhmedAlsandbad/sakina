@@ -228,7 +228,14 @@ function load(fresh) {
   const it = P.cur, epoch = playbackEpoch;
   audio.src = it.kind === "live" ? it.url + (it.url.includes("?") ? "&" : "?") + "t=" + Date.now() : it.url;
   audio.playbackRate = it.kind === "live" ? 1 : +($("#rate").value || 1);
-  if (fresh && it.kind === "file") { const pos = store.get("pos:" + it.url, 0); P.pendingSeek = pos > 5 ? pos : 0; }
+  if (fresh && it.kind === "file") {
+    /* A shared ?t=<seconds> deep link (item.seekAt) wins over the saved
+       resume position, and is consumed so replaying the queue item later
+       does not jump back to the shared timestamp. */
+    const pos = it.seekAt > 0 ? it.seekAt : store.get("pos:" + it.url, 0);
+    it.seekAt = 0;
+    P.pendingSeek = pos > 0 ? pos : 0;
+  }
   paint("loading");
   const p = audio.play();
   if (p) p.catch(err => { if (epoch !== playbackEpoch) return; if (err && err.name === "NotAllowedError") { P.want = false; paint("idle"); } else fail(); });
@@ -259,7 +266,7 @@ function toggle() {
     const saved = store.get("lastItem", null), it = saved && saved.key === "st:roqiah" ? stationItem(STATIONS.find(s => s.id === "roqiah")) : (saved || stationItem(STATIONS[0])), lq = store.get("lastQueue", null);
     if (it.moshaf && lq && lq.moshaf === it.moshaf) {
       const q = lq.list.map(n => ({ kind: "file", key: `q:${lq.moshaf}:${n}`, title: "سورة " + (lq.names[n] || n), sub: lq.recName, eyebrow: it.eyebrow,
-        url: lq.server + String(n).padStart(3, "0") + ".mp3", rec: lq.rec, moshaf: lq.moshaf, n }));
+        url: lq.server + String(n).padStart(3, "0") + ".mp3", rec: lq.rec, moshaf: lq.moshaf, n, seekAt: n === it.n ? it.seekAt : 0 }));
       const i = Math.max(0, lq.list.indexOf(it.n)); play(q[i], q, i); return;
     }
     play(it); return;
@@ -363,7 +370,7 @@ const shRepeatBtn = $("#shRepeat"); if (shRepeatBtn) shRepeatBtn.onclick = () =>
 window.sakinaResume = item => {
   if (!item || typeof item.url !== "string" || !/^https:\/\//.test(item.url)) return false;
   const it = { kind: item.kind === "live" ? "live" : "file", key: String(item.key || ""), title: item.title || "تلاوة",
-    sub: item.sub || "", eyebrow: item.eyebrow || "", url: item.url, rec: item.rec, moshaf: item.moshaf, n: item.n };
+    sub: item.sub || "", eyebrow: item.eyebrow || "", url: item.url, rec: item.rec, moshaf: item.moshaf, n: item.n, seekAt: item.seekAt || 0 };
   if (P.cur && P.cur.key && P.cur.key === it.key) {
     if (P.want) return true; // already playing this: resume is a no-op, not a pause
     toggle(); return true;   // paused in place: keep currentTime, do not reload
@@ -371,7 +378,7 @@ window.sakinaResume = item => {
   const lq = store.get("lastQueue", null);
   if (it.kind === "file" && it.moshaf && lq && lq.moshaf === it.moshaf && Array.isArray(lq.list) && lq.list.includes(it.n)) {
     const q = lq.list.map(n => ({ kind: "file", key: `q:${lq.moshaf}:${n}`, title: "سورة " + (lq.names[n] || n), sub: lq.recName,
-      eyebrow: it.eyebrow, url: lq.server + String(n).padStart(3, "0") + ".mp3", rec: lq.rec, moshaf: lq.moshaf, n }));
+      eyebrow: it.eyebrow, url: lq.server + String(n).padStart(3, "0") + ".mp3", rec: lq.rec, moshaf: lq.moshaf, n, seekAt: n === it.n ? it.seekAt : 0 }));
     const i = lq.list.indexOf(it.n);
     play(q[i], q, i); return true;
   }
@@ -639,6 +646,12 @@ async function loadRadios() {
     RADIOS.sort((a, b) => sortKey(a.name).localeCompare(sortKey(b.name), "ar") || ((VARIANT_RANK[a.variant] ?? 2) - (VARIANT_RANK[b.variant] ?? 2)) || a.variant.localeCompare(b.variant, "ar"));
     $("#radCount").textContent = ard(RADIOS.length) + " إذاعة";
     renderRadios();
+    if (deepLink.radio) {
+      const r = RADIOS.find(x => String(x.id) === deepLink.radio);
+      if (r) cueDeepLink({ kind: "live", key: "rad:" + r.id, title: "إذاعة " + r.name,
+        sub: r.variant ? "إذاعة متواصلة · " + r.variant : "إذاعة متواصلة",
+        eyebrow: "الإذاعات والقرّاء", url: r.url });
+    }
   } catch (e) { $("#radList").innerHTML = `<div class="empty">تعذّر تحميل الإذاعات. <button class="link-btn" id="radRetry">إعادة المحاولة</button></div>`; $("#radRetry").onclick = loadRadios; }
 }
 function radioCategory(name) {
@@ -822,7 +835,17 @@ INIT.quran = async () => {
     $("#recSearch").placeholder = "ابحث عن قارئ (مثال: عبدالباسط، المنشاوي)";
     renderRw(); renderShelf(); renderRecs();
     const last = store.get("lastRec", null);
-    if (location.hash === "#quran" && last && store.get("quranOpen", false)) openReciter(last.rec, last.moshaf);
+    if (deepLink.reciter && RECITERS.some(x => x.id === deepLink.reciter)) {
+      openReciter(deepLink.reciter, deepLink.moshaf || undefined);
+      if (deepLink.surah && curMoshaf && curMoshaf.list.includes(deepLink.surah)) {
+        const queue = curMoshaf.list.map(x => suraItem(curMoshaf, curRec, x));
+        const names = {}; curMoshaf.list.forEach(x => names[x] = SUWAR[x]);
+        store.set("lastQueue", { moshaf: curMoshaf.id, rec: curRec.id, recName: curRec.name, server: curMoshaf.server, list: curMoshaf.list, names });
+        const it = queue[curMoshaf.list.indexOf(deepLink.surah)];
+        it.seekAt = deepLink.t;
+        cueDeepLink(it, queue, curMoshaf.list.indexOf(deepLink.surah));
+      }
+    } else if (location.hash === "#quran" && last && store.get("quranOpen", false)) openReciter(last.rec, last.moshaf);
   } catch (e) { $("#recList").innerHTML = `<div class="empty">تعذّر تحميل القرّاء. <button class="link-btn" id="recRetry">إعادة المحاولة</button></div>`; $("#recRetry").onclick = () => { inited.quran = false; INIT.quran(); }; }
 };
 function renderRw() {
@@ -1393,6 +1416,51 @@ if ("serviceWorker" in navigator && location.protocol === "https:") { let hadCon
 /* Keep the skip link within the current section instead of changing the route. */
 $(".skip-link").addEventListener("click", e => { e.preventDefault(); const main = $("#main"); main.setAttribute("tabindex", "-1"); main.focus(); main.scrollIntoView({ block: "start" }); });
 
+/* Phase C deep links: a shared URL restores what was shared on open.
+     /?station=cairo#radio            live station (cairo/riyadh/makkah/sharjah/roqiah)
+     /?radio=<id>#radio               reciter radio stream (mp3quran radios id)
+     /?reciter=<id>&moshaf=<id>&surah=<1-114>&t=<seconds>#quran
+   The item is cued in the player (meta + capsule + highlighted row) but not
+   autoplayed — browsers block that without a gesture, and loading a long
+   surah file unasked wastes data. Pressing play starts it, seeking to t.
+   Unknown ids are ignored and the app boots normally. */
+const deepLink = (() => {
+  const q = new URLSearchParams(location.search);
+  const t = Number(q.get("t"));
+  const link = {
+    station: q.get("station") || "",
+    radio: q.get("radio") || "",
+    reciter: Number(q.get("reciter")) || 0,
+    moshaf: Number(q.get("moshaf")) || 0,
+    surah: Number(q.get("surah")) || 0,
+    t: isFinite(t) && t > 0 && t <= 86400 ? Math.floor(t) : 0
+  };
+  link.view = link.reciter || link.surah ? "quran"
+    : link.station || link.radio ? "radio" : "";
+  if (link.view) {
+    const url = new URL(location.href);
+    url.hash = link.view;
+    history.replaceState(history.state, "", url);
+  }
+  return link;
+})();
+function cueDeepLink(it, queue, qi) {
+  P.cur = it; P.queue = queue || [it]; P.qi = qi || 0; P.want = false;
+  store.set("lastItem", it);
+  setMeta(it);
+  $("#capSub").textContent = "اضغط للتشغيل · " + it.sub;
+  paint("idle");
+  toast("تم تجهيز «" + it.title + "»" +
+    (it.seekAt ? " من " + fmt(it.seekAt) : "") + " — اضغط تشغيل");
+  track("deep_link_open", { item_name: it.title, has_timestamp: !!it.seekAt });
+}
+/* Share bridge for ux-enhancements.js: the actual current item + position,
+   not whatever localStorage last held. */
+window.sakinaPlayerState = () => ({
+  item: P.cur || store.get("lastItem", null),
+  time: P.cur && P.cur.kind === "file" ? audio.currentTime : 0
+});
+
 /* boot */
 /* Don't force "#radio" into a clean URL: radio is the default view, so a
    fresh visit to https://sakinaquran.net/ stays clean. Only restore a
@@ -1406,6 +1474,10 @@ else document.body.classList.add("player-idle");
 if (!last || last.kind !== "live") { const s = STATIONS.find(x => x.id === store.get("lastStation", "cairo")) || STATIONS[0];
   $("#heroEyebrow").textContent = "بث مباشر · " + s.tag; $("#heroTitle").textContent = s.full; $("#heroSub").textContent = s.note; }
 paint("idle");
+if (deepLink.station) {
+  const s = STATIONS.find(x => x.id === deepLink.station);
+  if (s) { store.set("lastStation", s.id); cueDeepLink(stationItem(s)); }
+}
 idle(() => { loadPrayer(false); });
 })();
 

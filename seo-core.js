@@ -197,6 +197,69 @@
     stream.addEventListener("error", () => { if (current) { reset(current); current = null; } });
   }
 
+  /* Phase C share: the button row under the h1 (generator template) shares
+     this page's canonical URL. On single-player pages (reciter/surah detail)
+     a playback position >= 5s rides along as ?t=<seconds>, and opening such
+     a link seeks the player to that point (below) without autoplaying. */
+  const fileAudios = [...document.querySelectorAll(".seo-content audio")]
+    .filter(a => !isLive(a.getAttribute("src") || ""));
+  const shareUrl = () => {
+    const canonical = document.querySelector('link[rel="canonical"]');
+    const url = new URL(canonical ? canonical.href : location.pathname, location.origin);
+    if (fileAudios.length === 1 && fileAudios[0].currentTime >= 5) {
+      url.searchParams.set("t", String(Math.floor(fileAudios[0].currentTime)));
+    }
+    return url.href;
+  };
+  const copyText = async text => {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand("copy"); ta.remove(); return ok;
+    } catch (e) { return false; }
+  };
+  const flashDone = (btn, label) => {
+    const span = btn.querySelector("span"); if (!span) return;
+    const old = span.textContent;
+    span.textContent = label; btn.classList.add("done");
+    setTimeout(() => { span.textContent = old; btn.classList.remove("done"); }, 2400);
+  };
+  document.querySelectorAll("[data-share], [data-copy-link]").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const url = shareUrl();
+      const title = (document.querySelector("h1") || {}).textContent?.trim() || document.title;
+      const text = title + " — سكينة قرآن";
+      if (btn.hasAttribute("data-share") && navigator.share) {
+        try {
+          await navigator.share({ title, text, url });
+          if (window.sakinaTrack) window.sakinaTrack("share", { method: "native", item_name: title, page_path: location.pathname });
+          return;
+        } catch (e) { if (e && e.name === "AbortError") return; }
+      }
+      const ok = await copyText(text + "\n" + url);
+      flashDone(btn, ok ? "تم نسخ الرابط" : "تعذّر النسخ");
+      if (ok && window.sakinaTrack) window.sakinaTrack("share", { method: "clipboard", item_name: title, page_path: location.pathname });
+    });
+  });
+  /* ?t=<seconds> deep link: cue the single file player at that position. */
+  const tParam = Number(new URLSearchParams(location.search).get("t"));
+  if (fileAudios.length === 1 && isFinite(tParam) && tParam > 0 && tParam <= 86400) {
+    const a = fileAudios[0];
+    a.preload = "metadata";
+    const applySeek = () => {
+      const target = isFinite(a.duration) && a.duration > 0
+        ? Math.min(tParam, Math.max(0, a.duration - 5)) : tParam;
+      try { a.currentTime = target; } catch (e) {}
+      const state = a.closest(".sp")?.querySelector(".sp-state");
+      if (state && a.paused) state.textContent = "يبدأ من " + fmt(target) + " · اضغط للاستماع";
+    };
+    if (a.readyState >= 1) applySeek();
+    else { a.addEventListener("loadedmetadata", applySeek, { once: true }); a.load(); }
+  }
+
   const tb = document.getElementById("themeBtn");
   if (tb) tb.onclick = () => { const r = document.documentElement;
     const dark = r.dataset.theme ? r.dataset.theme === "dark" : !matchMedia("(prefers-color-scheme: light)").matches;

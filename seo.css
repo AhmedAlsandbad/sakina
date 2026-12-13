@@ -105,3 +105,13 @@ blockquote.hadith{margin:.6rem 0;padding:.6rem .9rem;border-inline-start:3px sol
 .monthly-wrap{overflow-x:auto}
 table.monthly{border-collapse:collapse;width:100%;font-size:.9rem}
 table.monthly th,table.monthly td{padding:.35rem .45rem;text-align:center;border-bottom:1px solid var(--border,rgba(0,0,0,.12));white-space:nowrap}
+
+/* Phase C: share row under the h1 (Web Share + copy link, seo-core.js) */
+.seo-share{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 10px}
+.seo-share-btn{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 16px;
+  border-radius:var(--r-pill);border:1px solid var(--rule);background:var(--panel-2);
+  color:var(--ink);font:inherit;font-size:var(--fs-sm);cursor:pointer}
+.seo-share-btn svg{width:17px;height:17px;color:var(--gold);flex:none}
+.seo-share-btn:hover{border-color:var(--gold);color:var(--gold)}
+.seo-share-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.seo-share-btn.done{border-color:var(--gold);color:var(--gold)}

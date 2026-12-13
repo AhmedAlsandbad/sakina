@@ -39,6 +39,7 @@ select.chip{appearance:none;-webkit-appearance:none;padding-inline-end:32px;
 .note{color:var(--dim);font-size:var(--fs-sm);text-align:center;margin-top:16px}
 .dhikr{position:relative;display:block;width:100%;text-align:start;background:var(--panel);border:1px solid var(--rule);border-radius:18px;padding:16px 18px 14px;
   transition:border-color .25s,opacity .35s,transform .15s var(--ease);user-select:none;-webkit-user-select:none}
+.dhikr.done{opacity:.55;border-color:var(--ok)}
 .times{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
 @media (max-width:520px){.times{grid-template-columns:repeat(2,1fr)}}
 .time{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:14px;display:grid;gap:2px;text-align:center}
@@ -129,6 +130,7 @@ body{background-image:radial-gradient(ellipse 85% 52% at 50% -8%,color-mix(in sr
 body::after{background-size:96px 96px}
 @media(max-width:600px){header.top,.tabs-bottom,.capsule,.dock-toggle{backdrop-filter:none;-webkit-backdrop-filter:none}}
 .dhikr{border-radius:16px}
+.dhikr.done{opacity:.72}
 .logo{display:flex;align-items:center;gap:8px;color:var(--gold);text-decoration:none;min-width:max-content}
 .logo span{display:inline;font-family:'Aref Ruqaa',serif;font-weight:700;font-size:1.6rem;line-height:1.2;color:var(--gold);text-shadow:none}
 .logo img{display:block;width:38px;height:38px;border-radius:11px;background:none;opacity:1;object-fit:contain;box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 28%,transparent)}
@@ -224,6 +226,14 @@ blockquote.hadith{margin:.6rem 0;padding:.6rem .9rem;border-inline-start:3px sol
 .monthly-wrap{overflow-x:auto}
 table.monthly{border-collapse:collapse;width:100%;font-size:.9rem}
 table.monthly th,table.monthly td{padding:.35rem .45rem;text-align:center;border-bottom:1px solid var(--border,rgba(0,0,0,.12));white-space:nowrap}
+.seo-share{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 10px}
+.seo-share-btn{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 16px;
+  border-radius:var(--r-pill);border:1px solid var(--rule);background:var(--panel-2);
+  color:var(--ink);font:inherit;font-size:var(--fs-sm);cursor:pointer}
+.seo-share-btn svg{width:17px;height:17px;color:var(--gold);flex:none}
+.seo-share-btn:hover{border-color:var(--gold);color:var(--gold)}
+.seo-share-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.seo-share-btn.done{border-color:var(--gold);color:var(--gold)}
 :root{--spring:cubic-bezier(.22,1.2,.36,1);--ease-out:cubic-bezier(.16,1,.3,1);--press:scale(.97)}
 html .tabs-bottom a{position:relative;transition:color .2s ease}
 html .tabs-bottom a[aria-current="page"]{background:none!important}
