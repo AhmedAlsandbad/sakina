@@ -172,7 +172,7 @@
 
   if (location.pathname.startsWith("/prayer-times/") && document.getElementById("status") && document.getElementById("times")) {
     const s = document.createElement("script");
-    s.src = "/prayer-page.js?v=14993c0f";
+    s.src = "/prayer-page.js?v=7f52a052";
     s.defer = true;
     document.head.appendChild(s);
   }
