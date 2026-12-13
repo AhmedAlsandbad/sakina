@@ -37,16 +37,17 @@
 <link rel="stylesheet" href="/fonts.css?v=dbe1abb8" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="/fonts.css?v=dbe1abb8"></noscript>
 <link rel="stylesheet" href="/seo.bundle.css?v=269be8fe" data-sakina-ui-refresh="1">
+<link rel="stylesheet" href="/ui-part2.css?v=59eecfec">
 <script src="/analytics.js?v=11a73d1b" defer></script>
 <script>try{var t=localStorage.getItem("sakina:theme");if(t)document.documentElement.dataset.theme=JSON.parse(t)}catch(e){}</script>
-<link rel="stylesheet" href="/mushaf.css?v=27094a8c">
+<link rel="stylesheet" href="/mushaf.css?v=eab82901">
 <script src="/mushaf-data.js?v=2fce67a1" defer></script>
-<script src="/mushaf.js?v=cedae965" defer></script>
+<script src="/mushaf.js?v=f272c886" defer></script>
 </head>
 <body class="seo-page">
 <header class="top"><div class="wrap">
   <a class="logo" href="/" aria-label="سكينة قرآن، الصفحة الرئيسية"><span>سكينة</span><img src="/icon.svg?v=4" alt="" width="36" height="36"></a>
-  <nav class="tabs-top" aria-label="الأقسام"><a href="/radio/">الإذاعات</a><a href="/quran/">المصحف</a><a href="/reciters/">القرّاء</a><a href="/surahs/">السور</a><a href="/ruqyah/">الرقية</a><a href="/adhkar/">الأذكار</a><a href="/prayer-times/">الصلاة</a></nav>
+  <nav class="tabs-top" aria-label="الأقسام"><a href="/radio/">الإذاعات</a><a href="/quran/">المصحف</a><a href="/reciters/">القرّاء</a><a href="/surahs/">السور</a><a href="/ruqyah/" aria-label="الرقية الشرعية">الرقية</a><a href="/adhkar/" aria-label="الأذكار اليومية">الأذكار</a><a href="/prayer-times/" aria-label="مواقيت الصلاة">الصلاة</a></nav>
   <div class="hd">
     <a class="chip primary" href="/#radio" style="text-decoration:none">افتح سكينة</a>
     <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الليلي والنهاري"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
@@ -57,14 +58,17 @@
 <article class="seo-content">
 <div class="seo-head"><h1>المصحف المدني كاملًا — قراءة ٦٠٤ صفحات</h1><div class="seo-share"><button type="button" class="seo-share-btn" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="17.5" cy="5.5" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/><path d="m8.2 10.8 7-4M8.2 13.2l7 4"/></svg><span>مشاركة</span></button><button type="button" class="seo-share-btn" data-copy-link><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>نسخ الرابط</span></button></div><p>اقرأ القرآن الكريم بصفحات مصحف المدينة المنورة كما في المصحف المطبوع: ٦٠٤ صفحات برواية حفص عن عاصم، مع فهرس السور والأجزاء وشرائط لحفظ موضعك، ويُستكمل من آخر صفحة قرأتها تلقائيًا.</p></div>
 <section class="mr" id="mushafReader" aria-label="قارئ المصحف المدني">
+<p class="mr-resume" id="mrResume" hidden></p>
 <div class="mr-bar" role="group" aria-label="أدوات المصحف">
-<button type="button" id="mrIndexBtn" aria-expanded="false">فهرس السور</button>
-<button type="button" id="mrMarksBtn" aria-expanded="false">الشرائط</button>
-<button type="button" id="mrBookmark" aria-pressed="false">ضع شريطًا</button>
-<button type="button" id="mrListen">استمع للسورة</button>
+<button type="button" id="mrIndexBtn" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg>فهرس السور</button>
+<button type="button" id="mrMarksBtn" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg>الشرائط<span class="mr-count" id="mrMarksCount" hidden></span></button>
+<button type="button" id="mrBookmark" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span id="mrBookmarkLabel">ضع شريطًا</span></button>
+<button type="button" id="mrListen"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l11.5-7z"/></svg><span id="mrListenLabel">استمع للسورة</span></button>
+<button type="button" id="mrZoom" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg><span>تكبير</span></button>
+<button type="button" id="mrFull" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span id="mrFullLabel">ملء الشاشة</span></button>
 </div>
 <p class="mr-listen-state" id="mrListenState" aria-live="polite"></p>
-<div class="mr-panel" id="mrIndexPanel" hidden><h2>فهرس السور</h2><div class="mr-index" id="mrIndex"></div></div>
+<div class="mr-panel" id="mrIndexPanel" hidden><h2>فهرس السور</h2><div class="mr-index-search"><input type="search" id="mrIndexSearch" placeholder="ابحث عن سورة" aria-label="بحث في فهرس السور" autocomplete="off"></div><div class="mr-index" id="mrIndex"></div><p class="mr-empty" id="mrIndexEmpty" hidden>لا توجد سورة بهذا الاسم.</p></div>
 <div class="mr-panel" id="mrMarksPanel" hidden><h2>شرائط القراءة</h2><p class="mr-empty" id="mrMarksEmpty">لا شرائط بعد. افتح صفحة واضغط «ضع شريطًا» لحفظ موضعك.</p><ul class="mr-marks" id="mrMarks"></ul></div>
 <div class="mr-frame" id="mrFrame">
 <div class="mr-ribbon" aria-hidden="true"></div>
@@ -76,10 +80,10 @@
 <div class="mr-foot" id="mrRange">الفاتحة ١ – ٧</div>
 </div>
 <div class="mr-nav"><button type="button" id="mrNext">الصفحة التالية ‹</button><button type="button" id="mrPrev">› الصفحة السابقة</button></div>
-<div class="mr-juz"><label for="mrJuzSlider" id="mrJuzLabel">الجزء ١</label><input type="range" id="mrJuzSlider" min="1" max="30" step="1" value="1" aria-label="الانتقال إلى جزء"></div>
+<div class="mr-juz"><span class="mr-juz-end" aria-hidden="true">الجزء ١</span><input type="range" id="mrJuzSlider" min="1" max="30" step="1" value="1" aria-label="الانتقال إلى جزء"><span class="mr-juz-end" aria-hidden="true">الجزء ٣٠</span><label for="mrJuzSlider" id="mrJuzLabel">الجزء ١</label></div><div class="mr-pagejump"><label for="mrPageInput">الانتقال إلى صفحة</label><input type="number" id="mrPageInput" min="1" max="604" inputmode="numeric" placeholder="١–٦٠٤"><button type="button" id="mrPageGo">اذهب</button></div>
 <p class="mr-credit">صفحات المصحف من <a href="https://qurancomplex.gov.sa/mushaf-printing" target="_blank" rel="noopener noreferrer">مجمع الملك فهد لطباعة المصحف الشريف</a>، وتُعرض بإذنه المعلن للاستخدام المجاني في مواقع الإنترنت والبرامج. بيانات الصفحات والأجزاء من <a href="https://tanzil.net/docs/quran_metadata" target="_blank" rel="noopener noreferrer">مشروع تنزيل</a> برخصة CC BY 3.0. التفاصيل في <a href="/sources/">المصادر</a> و<a href="/terms/">شروط الاستخدام</a>.</p>
 </section>
-<section class="box"><h2>كيف تقرأ في المصحف المدني؟</h2><p>مرّر الصفحة يمينًا للانتقال إلى الصفحة التالية ويسارًا للرجوع، أو المس طرفي الصفحة، أو استخدم الأزرار أسفلها. يفتح «فهرس السور» قائمة السور الأربع عشرة بعد المئة مع رقم صفحة كل سورة، ويقلك منزلق الأجزاء إلى بداية أي جزء من الأجزاء الثلاثين. ضع «شريطًا» على أي صفحة لتعود إليها لاحقًا، وسيتذكر المتصفح آخر صفحة وصلت إليها ويفتحها عند عودتك. وزر الاستماع يشغّل السورة الحالية بصوت القارئ الذي اخترته في سكينة.</p></section>
+<section class="box"><h2>كيف تقرأ في المصحف المدني؟</h2><p>مرّر الصفحة يمينًا للانتقال إلى الصفحة التالية ويسارًا للرجوع، أو المس طرفي الصفحة، أو استخدم الأزرار أسفلها. يفتح «فهرس السور» قائمة السور الأربع عشرة بعد المئة مع رقم صفحة كل سورة، ويقلك منزلق الأجزاء إلى بداية أي جزء من الأجزاء الثلاثين. ضع «شريطًا» على أي صفحة لتعود إليها لاحقًا، وسيتذكر المتصفح آخر صفحة وصلت إليها ويفتحها عند عودتك. وزر الاستماع يشغّل السورة الحالية بصوت القارئ الذي اخترته في سكينة، وزر «ملء الشاشة» يعرض الصفحة وحدها للقراءة المركّزة، و«تكبير» يكبّر الصفحة للقراءة عن قرب.</p></section>
 <section><h2>أجزاء المصحف الثلاثون</h2><div class="links"><a href="/mushaf/?page=1">الجزء ١</a><a href="/mushaf/?page=22">الجزء ٢</a><a href="/mushaf/?page=42">الجزء ٣</a><a href="/mushaf/?page=63">الجزء ٤</a><a href="/mushaf/?page=82">الجزء ٥</a><a href="/mushaf/?page=102">الجزء ٦</a><a href="/mushaf/?page=122">الجزء ٧</a><a href="/mushaf/?page=142">الجزء ٨</a><a href="/mushaf/?page=162">الجزء ٩</a><a href="/mushaf/?page=182">الجزء ١٠</a><a href="/mushaf/?page=202">الجزء ١١</a><a href="/mushaf/?page=222">الجزء ١٢</a><a href="/mushaf/?page=242">الجزء ١٣</a><a href="/mushaf/?page=262">الجزء ١٤</a><a href="/mushaf/?page=282">الجزء ١٥</a><a href="/mushaf/?page=302">الجزء ١٦</a><a href="/mushaf/?page=322">الجزء ١٧</a><a href="/mushaf/?page=342">الجزء ١٨</a><a href="/mushaf/?page=362">الجزء ١٩</a><a href="/mushaf/?page=382">الجزء ٢٠</a><a href="/mushaf/?page=402">الجزء ٢١</a><a href="/mushaf/?page=422">الجزء ٢٢</a><a href="/mushaf/?page=442">الجزء ٢٣</a><a href="/mushaf/?page=462">الجزء ٢٤</a><a href="/mushaf/?page=482">الجزء ٢٥</a><a href="/mushaf/?page=503">الجزء ٢٦</a><a href="/mushaf/?page=522">الجزء ٢٧</a><a href="/mushaf/?page=542">الجزء ٢٨</a><a href="/mushaf/?page=562">الجزء ٢٩</a><a href="/mushaf/?page=582">الجزء ٣٠</a></div></section>
 <section><h2>سور يقرأها الناس كثيرًا</h2><div class="links"><a href="/mushaf/?page=1">سورة الفاتحة — صفحة ١</a><a href="/mushaf/?page=2">سورة البقرة — صفحة ٢</a><a href="/mushaf/?page=293">سورة الكهف — صفحة ٢٩٣</a><a href="/mushaf/?page=440">سورة يس — صفحة ٤٤٠</a><a href="/mushaf/?page=531">سورة الرحمن — صفحة ٥٣١</a><a href="/mushaf/?page=534">سورة الواقعة — صفحة ٥٣٤</a><a href="/mushaf/?page=562">سورة الملك — صفحة ٥٦٢</a><a href="/mushaf/?page=582">سورة النبأ — صفحة ٥٨٢</a><a href="/mushaf/?page=604">سورة الإخلاص — صفحة ٦٠٤</a><a href="/mushaf/?page=604">سورة الفلق — صفحة ٦٠٤</a><a href="/mushaf/?page=604">سورة الناس — صفحة ٦٠٤</a></div><p><a href="/surahs/">كل صفحات السور ←</a> · <a href="/quran/">المصحف الإلكتروني للاستماع والتفسير</a></p></section>
 </article>
@@ -88,15 +92,16 @@
   <details class="foot-sadaqa footer-links"><summary>روابط الموقع</summary>
   <nav class="footer-links-list" aria-label="روابط سكينة قرآن">
     <a href="/quran/">القرآن الكريم</a>
+    <a href="/mushaf/">المصحف المدني</a>
     <a href="/reciters/">قراء القرآن</a>
     <a href="/surahs/">سور القرآن</a>
     <a href="/radio/">إذاعات القرآن</a>
     <a href="/radio/cairo/">إذاعة القرآن الكريم مصر</a>
     <a href="/radio/sharjah/">إذاعة الشارقة للقرآن الكريم</a>
     <a href="/radio/riyadh/">إذاعة القرآن الكريم السعودية</a>
-    <a href="/ruqyah/">الرقية الشرعية</a>
-    <a href="/adhkar/">الأذكار</a>
-    <a href="/prayer-times/">مواقيت الصلاة</a>
+    <a href="/ruqyah/" aria-label="الرقية الشرعية">الرقية الشرعية</a>
+    <a href="/adhkar/" aria-label="الأذكار اليومية">الأذكار اليومية</a>
+    <a href="/prayer-times/" aria-label="مواقيت الصلاة">مواقيت الصلاة</a>
     <a href="/about/">عن سكينة</a>
     <a href="/sitemap/">دليل الموقع</a>
       <a href="/privacy/">سياسة الخصوصية</a>
@@ -124,6 +129,6 @@
     <a href="/#prayer" data-nav="prayer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="fi" d="M5 21v-7.5a7 7 0 0 1 14 0V21z"/><path d="M12 2.5v4M3 21h18M10 21v-3.5a2 2 0 0 1 4 0V21"/></svg>الصلاة</a>
   </nav>
 </div>
-<script src="/seo.js?v=694cfcf6" defer></script>
+<script src="/seo.js?v=1162c765" defer></script>
 </body>
 </html>

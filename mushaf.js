@@ -1,7 +1,11 @@
-/* Madina mushaf reader (/mushaf/) — Phase E.
-   604 KFGQPC old-Madani pages; lazy-loads current ±1 only, no precache
+/* Madina mushaf reader (/mushaf/) — Phase E + part-2 polish.
+   604 KFGQPC old-Madani pages; lazy-loads current ±2 only, no precache
    (the service worker runtime-caches visited pages under its cap).
-   Metadata: Tanzil CC BY 3.0 (mushaf-data.js). */
+   Metadata: Tanzil CC BY 3.0 (mushaf-data.js).
+   Listen/index/bookmarks follow the surah the reader came for (intent),
+   not merely the first surah printed on the page: on the 51 pages where a
+   new surah starts mid-page (e.g. p293 الإسراء→الكهف) the button offers
+   الكهف, and keeps offering it while flipping through its pages. */
 "use strict";
 (function () {
   var root = document.getElementById("mushafReader");
@@ -10,6 +14,10 @@
   var $ = function (s) { return root.querySelector(s); };
   var img = $("#mrImg"), loading = $("#mrLoading"), frame = $("#mrFrame");
   var ar = function (n) { return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); };
+  var norm = function (s) {
+    return String(s || "").replace(/[ً-ٰٟـ]/g, "").replace(/[أإآٱ]/g, "ا")
+      .replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, " ").trim().toLowerCase();
+  };
   var store = {
     get: function (k, d) { try { var v = localStorage.getItem("sakina:" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
     set: function (k, v) { try { localStorage.setItem("sakina:" + k, JSON.stringify(v)); } catch (e) {} }
@@ -23,23 +31,38 @@
     r[6].forEach(function (s) { if (!(s in surahPage)) surahPage[s] = i + 1; });
     if (!(r[4] in juzPage)) juzPage[r[4]] = i + 1;
   });
+  function meta(n) { return PAGES[n - 1]; }
+  function surahName(s) { return NAMES[s - 1]; }
+  function pageSurahs(n) { return meta(n)[6]; }
 
-  function initialPage() {
-    var q = new URLSearchParams(location.search).get("page");
-    if (q && +q >= 1 && +q <= 604) return +q;
+  var params = new URLSearchParams(location.search);
+  var savedPage = clamp(store.get("mushafPage", 1) || 1);
+  var resumed = false, intent = 0, cur;
+  (function init() {
+    var s = +params.get("surah");
+    if (s >= 1 && s <= 114 && surahPage[s]) { cur = surahPage[s]; intent = s; return; }
+    var q = +params.get("page");
+    if (q >= 1 && q <= 604) { cur = q; return; }
     var m = location.hash.match(/^#mushaf\/(\d{1,3})$/);
-    if (m && +m[1] >= 1 && +m[1] <= 604) return +m[1];
-    var s = new URLSearchParams(location.search).get("surah");
-    if (s && surahPage[+s]) return surahPage[+s];
-    return clamp(store.get("mushafPage", 1) || 1);
-  }
-
-  var cur = initialPage();
+    if (m && +m[1] >= 1 && +m[1] <= 604) { cur = +m[1]; return; }
+    cur = savedPage; resumed = savedPage > 1;
+  })();
+  if (!intent) { var ps = pageSurahs(cur); intent = ps[ps.length - 1]; }
   var bookmarks = store.get("mushafBookmarks", []);
   if (!Array.isArray(bookmarks)) bookmarks = [];
 
-  function meta(n) { return PAGES[n - 1]; }
-  function surahName(s) { return NAMES[s - 1]; }
+  var statusEl = $("#mrResume");
+  function setStatus(html) {
+    if (!statusEl) return;
+    if (!html) { statusEl.hidden = true; statusEl.innerHTML = ""; return; }
+    statusEl.innerHTML = html; statusEl.hidden = false;
+  }
+  if (resumed) {
+    setStatus("أكملت من صفحة " + ar(cur) + " · سورة " + surahName(intent) +
+      ' <button type="button" id="mrRestart">البدء من الفاتحة</button>');
+    var rb = $("#mrRestart");
+    if (rb) rb.onclick = function () { setStatus(""); go(1, 1); };
+  }
 
   function render() {
     var r = meta(cur);
@@ -48,14 +71,14 @@
     $("#mrPageNo").textContent = ar(cur);
     $("#mrRange").textContent = surahName(r[0]) + " " + ar(r[1]) + " – " +
       (r[2] === r[0] ? ar(r[3]) : surahName(r[2]) + " " + ar(r[3]));
-    img.alt = "صفحة " + cur + " من المصحف المدني: " + $("#mrRange").textContent;
+    img.alt = "صفحة " + ar(cur) + " من المصحف المدني: " + $("#mrRange").textContent;
+    loading.textContent = "جارٍ تحميل الصفحة…";
     loading.hidden = false;
     img.onload = function () { loading.hidden = true; };
     img.onerror = function () { loading.textContent = "تعذّر تحميل الصفحة، تحقق من الاتصال ثم حدّث."; loading.hidden = false; };
     if (img.dataset.page !== String(cur)) { img.dataset.page = cur; img.src = pageUrl(cur); }
     else if (img.complete && img.naturalWidth) loading.hidden = true;
-    /* lazy-load neighbours only (current ±1) */
-    [cur - 1, cur + 1].forEach(function (n) {
+    [cur - 2, cur - 1, cur + 1, cur + 2].forEach(function (n) {
       if (n >= 1 && n <= 604) { var pre = new Image(); pre.src = pageUrl(n); }
     });
     $("#mrPrev").disabled = cur <= 1;
@@ -67,15 +90,27 @@
     frame.classList.toggle("bookmarked", marked);
     var bm = $("#mrBookmark");
     bm.setAttribute("aria-pressed", String(marked));
-    bm.textContent = marked ? "الشريط هنا" : "ضع شريطًا";
+    var bmLabel = $("#mrBookmarkLabel");
+    if (bmLabel) bmLabel.textContent = marked ? "الشريط هنا" : "ضع شريطًا";
+    var count = $("#mrMarksCount");
+    if (count) { count.hidden = !bookmarks.length; count.textContent = ar(bookmarks.length); }
     store.set("mushafPage", cur);
     try { history.replaceState(null, "", "/mushaf/?page=" + cur); } catch (e) {}
     root.querySelectorAll(".mr-index button").forEach(function (b) {
-      b.classList.toggle("on", +b.dataset.surah === r[0]);
+      b.classList.toggle("on", +b.dataset.surah === intent);
     });
     updateListenLabel();
   }
-  function go(n) { cur = clamp(n); render(); }
+  function go(n, newIntent) {
+    var prev = cur;
+    cur = clamp(n);
+    if (newIntent) intent = newIntent;
+    else if (pageSurahs(cur).indexOf(intent) === -1) {
+      var ps = pageSurahs(cur);
+      intent = cur >= prev ? ps[0] : ps[ps.length - 1];
+    }
+    render();
+  }
 
   $("#mrNext").onclick = function () { go(cur + 1); };
   $("#mrPrev").onclick = function () { go(cur - 1); };
@@ -83,9 +118,10 @@
     if (e.target.matches("input,select,textarea")) return;
     if (e.key === "ArrowLeft") go(cur + 1);       /* RTL: forward is left */
     else if (e.key === "ArrowRight") go(cur - 1);
+    else if (e.key === "Escape" && immersive && !document.fullscreenElement) setImmersive(false);
   });
 
-  /* swipe + tap zones on the page */
+  /* swipe + tap zones on the page (disabled while zoomed: pan instead) */
   var stage = $("#mrStage"), tx = null, ty = null, moved = false;
   stage.addEventListener("touchstart", function (e) {
     tx = e.touches[0].clientX; ty = e.touches[0].clientY; moved = false;
@@ -97,22 +133,37 @@
     if (tx === null) return;
     var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
     tx = null;
-    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+    if (!root.classList.contains("mr-zoomed") &&
+        Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
       go(cur + (dx > 0 ? 1 : -1)); /* swipe right = next (RTL book) */
     }
   }, { passive: true });
   stage.addEventListener("click", function (e) {
     if (moved) { moved = false; return; }
+    if (root.classList.contains("mr-zoomed")) return;
     var rect = stage.getBoundingClientRect(), x = (e.clientX - rect.left) / rect.width;
     if (x < 0.28) go(cur + 1);        /* tap left third: next */
     else if (x > 0.72) go(cur - 1);   /* tap right third: previous */
+    else if (immersive) toggleChrome();
   });
 
-  /* juz slider */
+  /* juz slider: live preview of the destination page, jump on release */
   $("#mrJuzSlider").addEventListener("input", function (e) {
-    $("#mrJuzLabel").textContent = "الجزء " + ar(+e.target.value);
+    var j = +e.target.value;
+    $("#mrJuzLabel").textContent = "الجزء " + ar(j) + " · صفحة " + ar(juzPage[j]);
   });
   $("#mrJuzSlider").addEventListener("change", function (e) { go(juzPage[+e.target.value]); });
+
+  /* direct page jump */
+  var pageInput = $("#mrPageInput");
+  function jumpToPage() {
+    var n = parseInt(String(pageInput.value).replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }), 10);
+    if (n >= 1 && n <= 604) { go(n); frame.scrollIntoView({ block: "start", behavior: "smooth" }); }
+  }
+  if (pageInput) {
+    $("#mrPageGo").onclick = jumpToPage;
+    pageInput.addEventListener("keydown", function (e) { if (e.key === "Enter") jumpToPage(); });
+  }
 
   /* panels: فهرس السور / الشرائط */
   function togglePanel(id, btn) {
@@ -121,7 +172,13 @@
     ["#mrIndexBtn", "#mrMarksBtn"].forEach(function (s) { $(s).setAttribute("aria-expanded", "false"); });
     p.hidden = !open;
     btn.setAttribute("aria-expanded", String(open));
-    if (open) p.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    if (open) {
+      p.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      if (id === "#mrIndexPanel") {
+        var on = p.querySelector(".mr-index button.on");
+        if (on) setTimeout(function () { on.scrollIntoView({ block: "center" }); }, 60);
+      }
+    }
   }
   $("#mrIndexBtn").onclick = function () { togglePanel("#mrIndexPanel", this); };
   $("#mrMarksBtn").onclick = function () { renderMarks(); togglePanel("#mrMarksPanel", this); };
@@ -129,10 +186,23 @@
   var indexBox = $("#mrIndex");
   NAMES.forEach(function (name, i) {
     var b = document.createElement("button");
-    b.type = "button"; b.dataset.surah = i + 1;
+    b.type = "button"; b.dataset.surah = i + 1; b.dataset.name = norm(name);
     b.innerHTML = "<span>" + ar(i + 1) + ". " + name + "</span><small>ص " + ar(surahPage[i + 1]) + "</small>";
-    b.onclick = function () { go(surahPage[i + 1]); togglePanel("#mrIndexPanel", $("#mrIndexBtn")); frame.scrollIntoView({ block: "start", behavior: "smooth" }); };
+    b.onclick = function () {
+      go(surahPage[i + 1], i + 1);
+      togglePanel("#mrIndexPanel", $("#mrIndexBtn"));
+      frame.scrollIntoView({ block: "start", behavior: "smooth" });
+    };
     indexBox.appendChild(b);
+  });
+  var indexSearch = $("#mrIndexSearch");
+  if (indexSearch) indexSearch.addEventListener("input", function () {
+    var q = norm(indexSearch.value), shown = 0;
+    indexBox.querySelectorAll("button").forEach(function (b) {
+      var hit = !q || b.dataset.name.indexOf(q) !== -1 || b.dataset.surah === q;
+      b.hidden = !hit; if (hit) shown++;
+    });
+    var empty = $("#mrIndexEmpty"); if (empty) empty.hidden = shown > 0;
   });
 
   function renderMarks() {
@@ -140,11 +210,12 @@
     $("#mrMarksEmpty").hidden = bookmarks.length > 0;
     bookmarks.slice().sort(function (a, b) { return a.page - b.page; }).forEach(function (bm) {
       var r = meta(bm.page), li = document.createElement("li");
+      var s = bm.surah && pageSurahs(bm.page).indexOf(bm.surah) !== -1 ? bm.surah : pageSurahs(bm.page).slice(-1)[0];
       var goB = document.createElement("button"); goB.type = "button";
-      goB.textContent = "صفحة " + ar(bm.page) + " · سورة " + surahName(r[0]) + " · الجزء " + ar(r[4]);
-      goB.onclick = function () { go(bm.page); togglePanel("#mrMarksPanel", $("#mrMarksBtn")); };
+      goB.textContent = "صفحة " + ar(bm.page) + " · سورة " + surahName(s) + " · الجزء " + ar(r[4]);
+      goB.onclick = function () { go(bm.page, s); togglePanel("#mrMarksPanel", $("#mrMarksBtn")); };
       var del = document.createElement("button"); del.type = "button"; del.className = "mr-del";
-      del.textContent = "✕"; del.setAttribute("aria-label", "حذف شريط صفحة " + bm.page);
+      del.textContent = "✕"; del.setAttribute("aria-label", "حذف شريط صفحة " + ar(bm.page));
       del.onclick = function () {
         bookmarks = bookmarks.filter(function (b) { return b.page !== bm.page; });
         store.set("mushafBookmarks", bookmarks); renderMarks(); render();
@@ -156,13 +227,87 @@
     if (bookmarks.some(function (b) { return b.page === cur; })) {
       bookmarks = bookmarks.filter(function (b) { return b.page !== cur; });
     } else {
-      bookmarks.push({ page: cur, ts: Date.now() });
+      bookmarks.push({ page: cur, surah: intent, ts: Date.now() });
     }
     store.set("mushafBookmarks", bookmarks); render();
   };
 
-  /* listen: current surah via selected reciter (app lastQueue) or default */
+  /* zoom: enlarge the page and pan (older readers); tap zones off */
+  var zoomBtn = $("#mrZoom");
+  if (zoomBtn) zoomBtn.onclick = function () {
+    var on = root.classList.toggle("mr-zoomed");
+    zoomBtn.setAttribute("aria-pressed", String(on));
+    zoomBtn.querySelector("span").textContent = on ? "تصغير" : "تكبير";
+    if (on) frame.scrollIntoView({ block: "start", behavior: "smooth" });
+  };
+
+  /* Fullscreen (Tier 1) + immersive fallback (Tier 2, iPhone Safari has no
+     element Fullscreen API — only <video>). One layout class drives both;
+     the exit button stays visible and Esc/swipe-down restore the page. */
+  var immersive = false, wakeLock = null, chromeTimer = null, scrollBefore = 0;
+  var fullBtn = $("#mrFull"), fullLabel = $("#mrFullLabel");
+  function toggleChrome(force) {
+    var hide = typeof force === "boolean" ? force : !root.classList.contains("mr-chrome-hidden");
+    root.classList.toggle("mr-chrome-hidden", hide);
+    clearTimeout(chromeTimer);
+    if (immersive && !hide) chromeTimer = setTimeout(function () { toggleChrome(true); }, 3500);
+  }
+  function setImmersive(on) {
+    immersive = on;
+    document.body.classList.toggle("mr-immersive", on);
+    if (fullBtn) fullBtn.setAttribute("aria-pressed", String(on));
+    if (fullLabel) fullLabel.textContent = on ? "خروج" : "ملء الشاشة";
+    if (on) {
+      scrollBefore = window.scrollY;
+      toggleChrome(false);
+      if (navigator.wakeLock) navigator.wakeLock.request("screen")
+        .then(function (w) { wakeLock = w; }).catch(function () {});
+    } else {
+      root.classList.remove("mr-chrome-hidden");
+      clearTimeout(chromeTimer);
+      if (wakeLock) { wakeLock.release().catch(function () {}); wakeLock = null; }
+      window.scrollTo(0, scrollBefore);
+    }
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (immersive && !document.hidden && navigator.wakeLock && !wakeLock)
+      navigator.wakeLock.request("screen").then(function (w) { wakeLock = w; }).catch(function () {});
+  });
+  ["fullscreenchange", "webkitfullscreenchange"].forEach(function (ev) {
+    document.addEventListener(ev, function () {
+      var fs = document.fullscreenElement || document.webkitFullscreenElement;
+      if (fs && !immersive) setImmersive(true);
+      else if (!fs && immersive) setImmersive(false);
+    });
+  });
+  if (fullBtn) fullBtn.onclick = function () {
+    if (immersive) {
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      } else setImmersive(false);
+      return;
+    }
+    var req = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (req) {
+      try {
+        var p = req.call(root, { navigationUI: "hide" });
+        if (p && p.catch) p.catch(function () { setImmersive(true); });
+        /* Safari may not fire fullscreenchange for the prefixed call */
+        setTimeout(function () {
+          if ((document.fullscreenElement || document.webkitFullscreenElement) && !immersive) setImmersive(true);
+        }, 300);
+      } catch (e) { setImmersive(true); }
+    } else {
+      /* iPhone: immersive fixed layout; Safari chrome remains (honest limit) */
+      setImmersive(true);
+      setStatus("وضع القراءة المركّزة — المس وسط الصفحة لإخفاء الأدوات، و«خروج» للعودة.");
+    }
+  };
+
+  /* listen: the intent surah via selected reciter (app lastQueue) or default.
+     While audio plays, the label names the playing surah, not the page's. */
   var audio = new Audio(), listenBtn = $("#mrListen"), listenState = $("#mrListenState");
+  var playingSurah = 0;
   function reciter() {
     var q = store.get("lastQueue", null);
     if (q && q.server && /^https:\/\//.test(q.server)) {
@@ -171,29 +316,41 @@
     }
     return { server: "https://cdn.mp3quran.net/audio/mahmoud-husary/r1/", name: "محمود خليل الحصري", list: null };
   }
-  function currentSurah() { return meta(cur)[0]; }
   function updateListenLabel() {
-    var rec = reciter();
-    listenBtn.textContent = (audio.paused ? "استمع لسورة " : "إيقاف سورة ") + surahName(currentSurah());
-    listenState.textContent = rec.name ? "بصوت " + rec.name : "";
+    var rec = reciter(), label = $("#mrListenLabel");
+    var shown = !audio.paused && playingSurah ? playingSurah : intent;
+    var text = (audio.paused ? "استمع لسورة " : "إيقاف سورة ") + surahName(shown);
+    if (label) label.textContent = text; else listenBtn.textContent = text;
+    listenBtn.setAttribute("aria-pressed", String(!audio.paused));
+    if (!audio.dataset.loading) listenState.textContent = rec.name ? "بصوت " + rec.name : "";
   }
   listenBtn.onclick = function () {
-    var s = currentSurah(), rec = reciter();
+    var s = intent, rec = reciter();
     if (rec.list && rec.list.indexOf(s) === -1) {
       rec = { server: "https://cdn.mp3quran.net/audio/mahmoud-husary/r1/", name: "محمود خليل الحصري" };
     }
     var url = rec.server.replace(/\/?$/, "/") + String(s).padStart(3, "0") + ".mp3";
     if (!audio.paused && audio.dataset.url === url) { audio.pause(); updateListenLabel(); return; }
-    audio.dataset.url = url; audio.src = url;
+    audio.dataset.url = url; audio.dataset.loading = "1"; audio.src = url;
+    playingSurah = s;
     listenState.textContent = "جارٍ التحميل… بصوت " + (rec.name || "");
-    audio.play().then(updateListenLabel).catch(function () {
-      listenState.textContent = "تعذّر التشغيل، حاول مرة أخرى.";
-    });
+    audio.play().then(function () { delete audio.dataset.loading; updateListenLabel(); })
+      .catch(function () {
+        delete audio.dataset.loading;
+        listenState.textContent = "تعذّر التشغيل، حاول مرة أخرى.";
+      });
     if (window.sakinaTrack) window.sakinaTrack("play", { content_type: "mushaf_surah", item_name: surahName(s), reciter: rec.name || "" });
   };
   audio.addEventListener("pause", updateListenLabel);
-  audio.addEventListener("playing", updateListenLabel);
+  audio.addEventListener("playing", function () { delete audio.dataset.loading; updateListenLabel(); });
   audio.addEventListener("ended", updateListenLabel);
 
   render();
+  /* Returning/deep-linked readers land on the page itself, not under the
+     SEO hero; first-time visitors (page 1, no params) keep the intro. */
+  if (resumed || params.get("page") || params.get("surah")) {
+    requestAnimationFrame(function () {
+      $(".mr-bar").scrollIntoView({ block: "start", behavior: "auto" });
+    });
+  }
 })();
