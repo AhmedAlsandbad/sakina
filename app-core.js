@@ -221,6 +221,26 @@ function paint(st) {
     $("#rStatus").textContent = {loading:"جارٍ تحميل التلاوة…", playing:"التلاوة تعمل الآن", idle:"التلاوة متوقفة", error:"تعذّر تشغيل التلاوة. تحقق من الإنترنت أو اختر قارئًا آخر."}[st] || "";
   }
   if (st === "error" && !live && cur) toast("تعذّر تشغيل التلاوة. تحقق من الإنترنت");
+  paintContinue(st);
+}
+/* Continue-listening card mirrors the player when it is the same item:
+   pause icon + «يُشغَّل الآن» + equalizer while playing, live progress via
+   timeupdate. Tapping it while playing pauses (see #recShelves handler). */
+function paintContinue(st) {
+  const card = $("#continueCard"); if (!card || !card.dataset.ready) return;
+  const item = store.get("lastItem", null);
+  const mine = !!(P.cur && item && P.cur.key && P.cur.key === item.key);
+  const playing = mine && st === "playing", loading = mine && st === "loading";
+  const btn = card.querySelector(".continue-btn"); if (!btn) return;
+  btn.classList.toggle("playing", playing);
+  btn.classList.toggle("loading", loading);
+  btn.setAttribute("aria-pressed", String(playing));
+  const play = card.querySelector(".continue-play");
+  if (play) play.innerHTML = playing ? IC.pause : loading ? IC.load : IC.play;
+  const state = card.querySelector(".continue-state");
+  if (state) state.textContent = playing ? "يُشغَّل الآن" : loading ? "جارٍ التحميل…" : "استكمل الاستماع";
+  if (item) btn.setAttribute("aria-label", (playing ? "إيقاف " : "استكمل الاستماع إلى ") +
+    (item.title || "التلاوة الأخيرة") + " بصوت " + (item.sub || ""));
 }
 
 function play(it, queue, qi, opts) {
@@ -351,13 +371,20 @@ let lastCurSec = -1, lastDurSec = -1;
 audio.addEventListener("timeupdate", () => {
   const it = P.cur; if (!it || it.kind !== "file") { capProg.style.transform = "scaleX(0)"; return; }
   const d = audio.duration || 0, t = audio.currentTime;
+  const cs = Math.floor(t), ds = Math.floor(d);
   if (!seeking) {
     seekBar.value = d ? t / d * 1000 : 0;
-    const cs = Math.floor(t), ds = Math.floor(d);
     if (cs !== lastCurSec) { lastCurSec = cs; tCur.textContent = fmt(t); }
     if (ds !== lastDurSec) { lastDurSec = ds; tDur.textContent = fmt(d); }
   }
   capProg.style.transform = "scaleX(" + (d ? Math.min(1, t / d) : 0) + ")";
+  const cc = $("#continueCard");
+  if (cc && cc.dataset.ready && P.cur && cc.dataset.key === P.cur.key && d) {
+    const bar = cc.querySelector(".continue-bar i");
+    if (bar) bar.style.width = Math.min(100, t / d * 100) + "%";
+    const meta = cc.querySelector(".continue-meta");
+    if (meta && cs !== lastCurSec) meta.textContent = (P.cur.sub || "") + " · تبقّى " + fmt(Math.max(0, d - t));
+  }
   if (d > 240 && Date.now() - lastSave > 5000) { lastSave = Date.now(); store.set("pos:" + it.url, t); store.set("dur:" + it.url, d); }
   if (d && "mediaSession" in navigator && navigator.mediaSession.setPositionState && Date.now() - (P.posT || 0) > 2000) {
     P.posT = Date.now(); try { navigator.mediaSession.setPositionState({ duration: d, position: Math.min(t, d), playbackRate: audio.playbackRate || 1 }); } catch (e) {} }
@@ -872,8 +899,8 @@ let shelfIds = new Set(), picksIds = new Set();
 function recCard(r, sub) {
   const slug = REC_PHOTOS[r.id];
   const art = slug
-    ? `<span class="rec-art"><img src="/reciters/photos/${slug}.webp" alt="صورة القارئ ${esc(r.name)}" width="320" height="400" loading="lazy" decoding="async"></span>`
-    : `<span class="rec-art typo" aria-hidden="true"><span class="typo-mono">${esc(monogram(r.name))}</span><span class="typo-rule"></span><span class="typo-name">${esc(r.name)}</span></span>`;
+    ? `<span class="rec-art" data-photo="${slug}"><img src="/reciters/photos/${slug}.webp" alt="صورة القارئ ${esc(r.name)}" width="320" height="400" loading="lazy" decoding="async"></span>`
+    : `<span class="rec-art typo" aria-hidden="true"><span class="typo-arch"></span><span class="typo-mono">${esc(monogram(r.name))}</span><span class="typo-rule"></span></span>`;
   return `<button class="rec-card" role="listitem" data-rec="${r.id}" style="--h:${avatarHue(r.id)}" aria-label="فتح مصحف ${esc(r.name)}">${art}<b>${esc(r.name)}</b><small>${sub}</small></button>`;
 }
 const surahSub = r => {
@@ -918,10 +945,11 @@ function renderContinueCard() {
   const dur = +store.get("dur:" + item.url, 0) || 0;
   const remain = dur > pos ? dur - pos : 0;
   const pct = dur ? Math.min(100, Math.round(pos / dur * 100)) : 0;
-  card.dataset.ready = "1";
+  card.dataset.ready = "1"; card.dataset.key = item.key || "";
   card.innerHTML = `<button class="continue-btn" type="button" aria-label="استكمل الاستماع إلى ${esc(item.title || "التلاوة الأخيرة")} بصوت ${esc(item.sub || "")}">
     <span class="continue-play" aria-hidden="true">${IC.play}</span>
-    <span class="continue-copy"><small>استكمل الاستماع</small><b>${esc(item.title || "التلاوة الأخيرة")}</b><span>${esc(item.sub || "")}${remain ? ` · تبقّى ${fmt(remain)}` : ` · توقفت عند ${fmt(pos)}`}</span>${dur ? `<span class="continue-bar" aria-hidden="true"><i style="width:${pct}%"></i></span>` : ""}</span></button>`;
+    <span class="continue-copy"><small class="continue-state">استكمل الاستماع</small><b>${esc(item.title || "التلاوة الأخيرة")}</b><span class="continue-meta">${esc(item.sub || "")}${remain ? ` · تبقّى ${fmt(remain)}` : ` · توقفت عند ${fmt(pos)}`}</span>${dur ? `<span class="continue-bar" aria-hidden="true"><i style="width:${pct}%"></i></span>` : ""}</span><span class="continue-eq" aria-hidden="true"><i></i><i></i><i></i></span></button>`;
+  paintContinue(P.state);
   /* Duration is stored whenever a position is saved (dur:<url>); for a
      position saved before that existed, probe the file metadata once so
      the remaining time is real, never estimated. */
@@ -987,7 +1015,7 @@ INIT.quran = async () => {
       .sort((a, b) => sortKey(a.name).localeCompare(sortKey(b.name), "ar"));
     RECITERS.forEach(r => { r.name = (NAME_FIX[r.name.replace(/\s+/g, " ").trim()] || r.name).replace(/\s+/g, " "); const t = tight(r.name); r.fam = FAMOUS.findIndex(f => f.every(w => norm(r.name).split(" ").includes(norm(w)))); r.letter = sortKey(r.name)[0] || ""; });
     $("#recCount").textContent = ard(RECITERS.length) + " قارئ";
-    $("#recSearch").placeholder = "ابحث عن قارئ (مثال: عبدالباسط، المنشاوي)";
+    $("#recSearch").placeholder = "ابحث عن قارئ…";
     renderShelf(); renderRecs();
     const last = store.get("lastRec", null);
     if (deepLink.reciter && RECITERS.some(x => x.id === deepLink.reciter)) {
@@ -1044,6 +1072,7 @@ $("#calmRail").onclick = e => { const b = e.target.closest("[data-rec]"); if (!b
 $("#recShelves").onclick = e => {
   if (e.target.closest(".continue-btn")) {
     const item = store.get("lastItem", null);
+    if (item && P.cur && P.cur.key === item.key && P.want) { toggle(); return; }
     if (item && window.sakinaResume && window.sakinaResume(item)) track("resume_listening", { item_name: item.title || "", source: "continue_card" });
     return;
   }
@@ -1637,7 +1666,7 @@ if (!location.hash) { const v = store.get("view", "radio"); if (v && v !== "radi
 route();
 const savedLast = store.get("lastItem", null);
 const last = savedLast && savedLast.key === "st:roqiah" ? stationItem(STATIONS.find(s => s.id === "roqiah")) : savedLast;
-if (last) { P.cur = null; setMeta(last); $("#capSub").textContent = "اضغط للمتابعة · " + last.sub; }
+if (last) { P.cur = null; setMeta(last); $("#capSub").textContent = last.sub; }
 else document.body.classList.add("player-idle");
 if (!last || last.kind !== "live") { const s = STATIONS.find(x => x.id === store.get("lastStation", "cairo")) || STATIONS[0];
   $("#heroEyebrow").textContent = "بث مباشر · " + s.tag; $("#heroTitle").textContent = s.full; $("#heroSub").textContent = s.note; }
