@@ -27,6 +27,8 @@ CANON_RE = re.compile(r'<link\s+[^>]*rel=["\']canonical["\'][^>]*href=["\']([^"\
 ROBOTS_RE = re.compile(r'<meta\s+[^>]*name=["\']robots["\'][^>]*content=["\']([^"\']*)["\']|<meta\s+[^>]*content=["\']([^"\']*)["\'][^>]*name=["\']robots["\']', re.I | re.S)
 OG_URL_RE = re.compile(r'<meta\s+[^>]*property=["\']og:url["\'][^>]*content=["\']([^"\']+)["\']|<meta\s+[^>]*content=["\']([^"\']+)["\'][^>]*property=["\']og:url["\']', re.I | re.S)
 H1_RE = re.compile(r"<h1\b", re.I)
+OG_TYPE_RE = re.compile(r'<meta\s+[^>]*property=["\']og:type["\'][^>]*content=["\']([^"\']+)["\']|<meta\s+[^>]*content=["\']([^"\']+)["\'][^>]*property=["\']og:type["\']', re.I | re.S)
+OG_TITLE_RE = re.compile(r'<meta\s+[^>]*property=["\']og:title["\'][^>]*content=["\']([^"\']+)["\']|<meta\s+[^>]*content=["\']([^"\']+)["\'][^>]*property=["\']og:title["\']', re.I | re.S)
 OG_IMAGE_RE = re.compile(r'<meta\s+[^>]*property=["\']og:image["\'][^>]*content=["\']([^"\']+)["\']|<meta\s+[^>]*content=["\']([^"\']+)["\'][^>]*property=["\']og:image["\']', re.I | re.S)
 TWITTER_CARD_RE = re.compile(r'<meta\s+[^>]*name=["\']twitter:card["\']', re.I)
 FOREIGN_HOST_RE = re.compile(r'ahmedalsandbad\.github\.io|http://sakinaquran\.net', re.I)
@@ -172,9 +174,9 @@ def main() -> int:
             errors.append(f"{rel}: missing <title>")
         elif len(title) > 60:
             warnings.append(f"{rel}: title is long ({len(title)} chars; Google shows about 60)")
-        elif title in titles:
+        if title and title in titles:
             errors.append(f"{rel}: duplicate title with {titles[title]}: {title}")
-        else:
+        elif title:
             titles[title] = rel
 
         if rel not in NOINDEX_OK:
@@ -202,6 +204,10 @@ def main() -> int:
                 else:
                     canonicals[canonical] = rel
 
+            if not first_group(OG_TYPE_RE.search(html)):
+                errors.append(f"{rel}: missing og:type")
+            if not first_group(OG_TITLE_RE.search(html)):
+                errors.append(f"{rel}: missing og:title")
             if og_url and canonical and og_url != canonical:
                 errors.append(f"{rel}: og:url does not match canonical ({og_url} != {canonical})")
             elif not og_url:
