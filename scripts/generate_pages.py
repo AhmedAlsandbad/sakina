@@ -173,6 +173,27 @@ def expand_content(main_html: str, content: dict) -> str:
     return main_html
 
 
+SHARE_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+              'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" '
+              'aria-hidden="true"><circle cx="6" cy="12" r="2.5"/>'
+              '<circle cx="17.5" cy="5.5" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/>'
+              '<path d="m8.2 10.8 7-4M8.2 13.2l7 4"/></svg>')
+LINK_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+             'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" '
+             'aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/>'
+             '<path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>')
+# Share row injected under the <h1> of every generated page (Phase C).
+# Behaviour lives in seo-core.js: Web Share API with copy-link fallback;
+# on single-player pages the URL carries ?t=<seconds> for the current
+# playback position, and opening such a URL seeks the player on load.
+SHARE_ROW = (
+    '<div class="seo-share">'
+    f'<button type="button" class="seo-share-btn" data-share>{SHARE_ICON}'
+    '<span>مشاركة</span></button>'
+    f'<button type="button" class="seo-share-btn" data-copy-link>{LINK_ICON}'
+    '<span>نسخ الرابط</span></button></div>')
+
+
 def render_page(page: dict, shell: dict, content: dict) -> str:
     og, tw = page["og"], page["twitter"]
     head = [
@@ -195,15 +216,20 @@ def render_page(page: dict, shell: dict, content: dict) -> str:
         f'<meta property="og:description" content="{esc(og["description"])}">',
         f'<meta property="og:url" content="{esc(og["url"])}">',
         f'<meta property="og:image" content="{esc(og["image"])}">',
+        # Per-page cards are WebP (scripts/generate_og.py); the generic
+        # fallback stays JPEG. Type is derived so data cannot drift.
+        f'<meta property="og:image:type" content="image/'
+        f'{"webp" if og["image"].endswith(".webp") else "jpeg"}">',
         '<meta property="og:image:width" content="1200">',
         '<meta property="og:image:height" content="630">',
-        '<meta property="og:image:alt" content="سكينة قرآن: إذاعة القرآن الكريم بث مباشر والرقية الشرعية والأذكار">',
+        f'<meta property="og:image:alt" content="{esc(og["title"] or page["title"])}">',
         '<meta property="og:site_name" content="سكينة قرآن">',
         '<meta property="og:locale" content="ar_AR">',
         '<meta name="twitter:card" content="summary_large_image">',
         f'<meta name="twitter:title" content="{esc(tw["title"])}">',
         f'<meta name="twitter:description" content="{esc(tw["description"])}">',
         f'<meta name="twitter:image" content="{esc(tw["image"])}">',
+        f'<meta name="twitter:image:alt" content="{esc(tw["title"])}">',
         '<script type="application/ld+json">'
         + json.dumps(page["schema"], ensure_ascii=False, separators=(",", ":"))
         + "</script>",
@@ -218,8 +244,11 @@ def render_page(page: dict, shell: dict, content: dict) -> str:
     dock = fill(shell["dock"]) if page["shell"]["dock"] else ""
     seo_js = f'<script src="/seo.js?v={asset_v("/seo.js")}" defer></script>\n'
     tail = ("\n" + dock + seo_js) if dock else ("\n" + seo_js)
+    main_html = expand_content(page["main_html"], content)
+    if main_html.count("</h1>") == 1:
+        main_html = main_html.replace("</h1>", "</h1>" + SHARE_ROW, 1)
     return ("\n".join(head) + "\n" + assets + extra + "</head>\n"
-            '<body class="seo-page">\n' + header + expand_content(page["main_html"], content)
+            '<body class="seo-page">\n' + header + main_html
             + footer + tail + "</body>\n</html>\n")
 
 
@@ -250,6 +279,18 @@ def validate(data: dict, registries: dict) -> list[str]:
             errors.append(f"{p['path']}: og:type/og:title missing in data")
         if p["og"]["url"] != p["canonical"]:
             errors.append(f"{p['path']}: og:url {p['og']['url']} != canonical")
+        # Per-page OG cards (scripts/generate_og.py): the wired image must
+        # exist in the repo, and twitter:image must match og:image.
+        if p["twitter"]["image"] != p["og"]["image"]:
+            errors.append(f"{p['path']}: twitter:image != og:image")
+        if p["og"]["image"].startswith(SITE + "/"):
+            rel = p["og"]["image"][len(SITE) + 1:]
+            if not (ROOT / rel).exists():
+                errors.append(f"{p['path']}: og:image file missing: {rel}")
+        else:
+            errors.append(f"{p['path']}: og:image not on site: {p['og']['image']}")
+        if p["main_html"].count("</h1>") != 1:
+            errors.append(f"{p['path']}: expected exactly one </h1> for share row")
         for riwaya in re.findall(r"رواية\s+([؀-ۿ]+)", p["main_html"]):
             riwaya = riwaya.strip("،.")
             if riwaya not in ("حفص", "المعتمدة"):
