@@ -1599,7 +1599,7 @@ $("#pGeo").onclick = () => {
     PT = null; INIT.prayer(); track("prayer_geolocation", {});
   }, () => toast("تعذّر تحديد الموقع. اختر المدينة يدويًا"), { timeout: 10000 });
 };
-$("#pCity").onchange = e => { city = CITIES.find(c => c.id === e.target.value); track("prayer_city", { city: city.name }); store.set("city", city.id); PT = null; $("#nextChip").hidden = true; $("#pTimes").textContent = "جارٍ تحميل المواقيت…"; $("#pDate").textContent = city.name; $("#pNext").textContent = "جارٍ التحميل…"; $("#pCount").textContent = ""; $("#pAt").textContent = ""; loadPrayer(true); };
+$("#pCity").onchange = e => { city = CITIES.find(c => c.id === e.target.value); track("prayer_city", { city: city.name }); store.set("city", city.id); PT = null; $("#nextChip").hidden = true; if ($("#prayerBarText")) $("#prayerBarText").textContent = "مواقيت الصلاة"; $("#pTimes").textContent = "جارٍ تحميل المواقيت…"; $("#pDate").textContent = city.name; $("#pNext").textContent = "جارٍ التحميل…"; $("#pCount").textContent = ""; $("#pAt").textContent = ""; loadPrayer(true); };
 async function loadPrayer(render) {
   const selected = ensureCity(), day = cityDate(selected), request = ++prayerRequest, tomorrow = addDay(day);
   const url = date => selected.id === "geo"
@@ -1642,6 +1642,23 @@ function tickPrayer() {
     $("#pAt").textContent = (tomorrow ? "غدًا " : "") + "الساعة " + to12(nextTime);
     $$("#pTimes .time").forEach(el => { const k = el.dataset.p; el.classList.toggle("next", k === nx.k && !tomorrow || (tomorrow && k === "Fajr"));
       el.classList.toggle("past", !tomorrow && mins(PT.t[k]) * 60 <= now); });
+  }
+  const bar = $("#prayerBarText");
+  if (bar) {
+    const left = Math.max(1, Math.ceil(diff / 60)), lh = Math.floor(left / 60), lm = left % 60;
+    const inText = lh ? (lm ? `بعد ${ard(lh)} س و${ard(lm)} د` : `بعد ${ard(lh)} س`) : `بعد ${ard(lm)} د`;
+    const barHtml = `<b>${nx.n}</b> ${inText} <span class="at">· ${tomorrow ? "غدًا " : ""}${to12(nextTime)}</span>`;
+    if (bar.innerHTML !== barHtml) bar.innerHTML = barHtml;
+    const pbar = $("#prayerBar");
+    if (!pbar.dataset.live) {
+      pbar.dataset.live = "1";
+      // A soft breathing dot (set from JS so it stays out of the inlined critical CSS).
+      const dot = pbar.querySelector(".dot");
+      if (dot && dot.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        dot.animate([{ opacity: .9, transform: "scale(1)" }, { opacity: .35, transform: "scale(.7)" }, { opacity: .9, transform: "scale(1)" }], { duration: 2400, iterations: Infinity, easing: "ease-in-out" });
+      }
+    }
+    pbar.setAttribute("aria-label", `صلاة ${nx.n} ${inText}، الساعة ${to12(nextTime)}`);
   }
   const chip = $("#nextChip"); chip.hidden = false;
   const chipHtml = `<b>${nx.n}</b> ${to12(nextTime)}`;

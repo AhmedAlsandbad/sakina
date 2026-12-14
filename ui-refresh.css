@@ -207,3 +207,12 @@ footer .wrap{padding-block:26px 22px;max-width:820px}
 @media(max-width:390px){.capsule #sleepBtn{min-width:67px;padding-inline:6px}.capsule .info{min-width:0}.tabs-bottom a{min-height:48px}}
 html .sakina-home-install[hidden]{display:none!important} /* app-feel.css forces display:flex!important */
 
+
+/* Next-prayer bar (Dec 2026): a small calm capsule at the top of the app counting down to the next prayer.
+   Its height is reserved from first paint (placeholder text), so filling it in causes no layout shift. */
+.prayer-bar{display:flex;align-items:center;gap:8px;width:fit-content;height:34px;margin:12px auto 0;padding:0 15px;border-radius:99px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);font-size:.82rem;text-decoration:none;white-space:nowrap;overflow:hidden}
+.prayer-bar b{color:var(--gold);font-weight:600}
+.prayer-bar .at{color:var(--dim)}
+.prayer-bar .dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+#nextChip{display:none!important}
+.prayer-bar:hover{border-color:var(--gold)}
