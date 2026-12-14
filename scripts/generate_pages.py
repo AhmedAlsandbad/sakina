@@ -195,6 +195,27 @@ SHARE_ROW = (
     '<span>نسخ الرابط</span></button></div>')
 
 
+# Which bottom tab / top link is "current" for a page, by its first path
+# segment. Pages outside these sections (about, sources, sitemap...) mark none.
+DOCK_SECTION = {"radio": "radio", "quran": "quran", "mushaf": "quran",
+                "surahs": "quran", "reciters": "quran", "ruqyah": "ruqyah",
+                "adhkar": "adhkar", "prayer-times": "prayer"}
+TOP_SECTION = {"mushaf": "quran"}
+
+
+def mark_current(html: str, path: str) -> str:
+    seg = path.split("/", 1)[0]
+    nav = DOCK_SECTION.get(seg)
+    if nav:
+        html = html.replace(f'data-nav="{nav}">',
+                            f'data-nav="{nav}" aria-current="page">', 1)
+    top = TOP_SECTION.get(seg, seg) if seg in DOCK_SECTION else None
+    if top:
+        html = re.sub(r'(<nav class="tabs-top"[^>]*>.*?<a href="/' + re.escape(top)
+                      + r'/")', r'\1 aria-current="page"', html, count=1, flags=re.S)
+    return html
+
+
 def render_page(page: dict, shell: dict, content: dict) -> str:
     og, tw = page["og"], page["twitter"]
     head = [
@@ -240,9 +261,9 @@ def render_page(page: dict, shell: dict, content: dict) -> str:
         for href, cors in page["preconnect"])
     assets = fill(HEAD_ASSETS.replace("{preconnect}", preconnect))
     extra = "".join(fill(line) + "\n" for line in page["head_extra"])
-    header = fill(shell["headers"][page["shell"]["header"]])
+    header = mark_current(fill(shell["headers"][page["shell"]["header"]]), page["path"])
     footer = fill(shell["footers"][page["shell"]["footer"]])
-    dock = fill(shell["dock"]) if page["shell"]["dock"] else ""
+    dock = mark_current(fill(shell["dock"]), page["path"]) if page["shell"]["dock"] else ""
     seo_js = f'<script src="/seo.js?v={asset_v("/seo.js")}" defer></script>\n'
     tail = ("\n" + dock + seo_js) if dock else ("\n" + seo_js)
     main_html = expand_content(page["main_html"], content)
