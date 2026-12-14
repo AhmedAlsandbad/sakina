@@ -138,7 +138,7 @@ def render_surah_fadl(content: dict, slug: str) -> str:
         f'<p class="muted">{esc(FADL_TYPE_AR.get(e["type"], ""))}</p>'
         f'<p>{esc(e["fadl_ar"])}</p>'
         f'<blockquote class="hadith">«{esc(e["hadith_text_ar"])}»</blockquote>'
-        f'<p class="muted">المصدر: {esc(src["collection"])} {esc(str(src["number"]))}'
+        f'<p class="muted">المصدر: {esc(src["collection"])} {esc(str(src["number"]).translate(AR_DIGITS))}'
         f' — {esc(src["grading"])}.</p></section>')
 
 
@@ -150,12 +150,12 @@ def render_adhkar_texts(content: dict, slug: str) -> str:
     cat = content["adhkar"][slug]
     out = []
     for i, t in enumerate(cat["texts"], 1):
-        count = COUNT_AR.get(t["count"], f'{ar_num(t["count"])} مرات')
+        count = COUNT_AR.get(t["count"], f'{ar_num(t["count"])} {"مرات" if 3 <= t["count"] <= 10 else "مرة"}')
         out.append(
             f'<section class="box" id="dhikr-{i}"><h2>{esc(cat["name_ar"])} '
             f'({ar_num(i)})</h2><p class="count">{count}</p>'
             f'<p class="dhikr">{esc(t["text_ar"])}</p>'
-            f'<p class="muted">المصدر: {esc(t["reference_ar"])}</p></section>')
+            f'<p class="muted">المصدر: {esc(t["reference_ar"].translate(AR_DIGITS))}</p></section>')
     out.append(
         '<p class="muted">النصوص من كتاب «حصن المسلم من أذكار الكتاب والسنة» '
         'للدكتور سعيد بن علي بن وهف القحطاني، بمراجعها كما وردت فيه؛ '

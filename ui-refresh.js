@@ -71,7 +71,8 @@
     const h = Math.floor(sec / 3600);
     const m = Math.floor((sec % 3600) / 60);
     const s = sec % 60;
-    return h ? `${h}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}` : `${m}:${String(s).padStart(2,"0")}`;
+    const t = h ? `${h}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}` : `${m}:${String(s).padStart(2,"0")}`;
+    return t.replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
   }
 
   function ensureSleepCountdown() {
@@ -341,6 +342,152 @@
     scheduleLockscreenArtwork();
   }
 
+  /* ---- Living radio, vintage player card, sleep chips/ring/screen, light touch feedback ---- */
+  const calm = () => document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const AR = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+
+  function setupLivingRadio() {
+    const hero = $("#hero"), title = $("#heroTitle");
+    if (!hero || !title) return;
+    let last = title.textContent, t = 0;
+    new MutationObserver(() => {
+      const now = title.textContent;
+      if (now === last) return;
+      last = now;
+      if (calm()) return;
+      hero.classList.remove("tuning"); void hero.offsetWidth; hero.classList.add("tuning");
+      clearTimeout(t); t = setTimeout(() => hero.classList.remove("tuning"), 720);
+    }).observe(title, { childList:true, characterData:true, subtree:true });
+  }
+
+  function nameLetter(name) {
+    const clean = String(name || "").replace(/^(الشيخ|القارئ|الإمام|إذاعة|اذاعة|سورة)\s+/, "").trim();
+    const m = clean.match(/[ء-ي]/);
+    return m ? m[0].replace(/[أإآ]/, "ا") : "س";
+  }
+  function nameHue(name) {
+    let h = 0; for (const c of String(name || "")) h = (h * 31 + c.charCodeAt(0)) % 360;
+    return 120 + (h % 110); /* greens, teals and blues that sit well with the gold frame */
+  }
+
+  function setupSheetArt() {
+    const sheet = $("#sheet"), art = sheet && sheet.querySelector(".sheet-art");
+    if (!art) return;
+    art.classList.add("has-radio");
+    art.innerHTML = '<div class="art-radio" aria-hidden="true"><i class="art-light"></i><div class="art-letter"></div><div class="art-grille"></div></div>';
+    const card = art.firstChild, letter = card.querySelector(".art-letter");
+    const sub = $("#shSub"), ttl = $("#shTitle"), eb = $("#shEyebrow");
+    let key = "";
+    const paint = () => {
+      const live = /بث مباشر|إذاعة/.test((eb && eb.textContent) || "");
+      const who = live ? (ttl && ttl.textContent) : ((sub && sub.textContent) || (ttl && ttl.textContent));
+      const name = who || "سكينة";
+      if (name === key) return;
+      const first = !key; key = name;
+      letter.textContent = who ? nameLetter(who) : "س";
+      card.style.setProperty("--h", who ? nameHue(who) : 152);
+      if (!first && !calm()) { card.classList.remove("swap"); void card.offsetWidth; card.classList.add("swap"); }
+    };
+    [sub, ttl].filter(Boolean).forEach(el => new MutationObserver(paint).observe(el, { childList:true, characterData:true, subtree:true }));
+    paint();
+    const badge = $("#liveBadge");
+    if (badge && !badge.querySelector(".live-wave")) badge.insertAdjacentHTML("beforeend", '<span class="live-wave" aria-hidden="true"><i></i><i></i><i></i></span>');
+  }
+
+  let sleepUntil = 0, sleepTotal = 0, sleepAtEnd = false, ringTimer = 0;
+
+  function setupSleepExtras() {
+    const sel = $("#sleepSel"), row = $("#sheet .sheet-row"), play = $("#shPlay");
+    if (!sel || !row || !play) return;
+    const opts = [["15","١٥ د"],["30","٣٠ د"],["45","٤٥ د"],["60","ساعة"],["-1","آخر السورة"]];
+    const box = document.createElement("div");
+    box.className = "sleep-quick"; box.setAttribute("role", "group"); box.setAttribute("aria-label", "مؤقت النوم السريع");
+    box.innerHTML = opts.map(([v, l]) => `<button type="button" class="chip" data-sleep="${v}" aria-pressed="false">${l}</button>`).join("")
+      + '<button type="button" class="chip sleep-screen-btn" data-sleep-screen>شاشة النوم</button>';
+    row.parentNode.insertBefore(box, row);
+    box.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.hasAttribute("data-sleep-screen")) { openSleepScreen(); return; }
+      const v = b.getAttribute("aria-pressed") === "true" ? "0" : b.dataset.sleep;
+      sel.value = v; sel.dispatchEvent(new Event("change", { bubbles:true }));
+    });
+    /* The ring is drawn by CSS on the button itself: app-core rewrites the button's icon on every play/pause. */
+    document.addEventListener("sakina:sleepchange", e => {
+      const d = (e && e.detail) || {};
+      sleepUntil = d.until || 0; sleepAtEnd = !!d.atEnd;
+      sleepTotal = sleepUntil ? Math.max(1, sleepUntil - Date.now()) : 0;
+      document.querySelectorAll(".sleep-quick [data-sleep]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.sleep === sel.value && sel.value !== "0")));
+      drawRing();
+      if (!sleepUntil && !sleepAtEnd) closeSleepScreen();
+    });
+    clearInterval(ringTimer);
+    ringTimer = setInterval(() => { if (!document.hidden) drawRing(); }, 1000);
+  }
+
+  function leftText() {
+    if (sleepAtEnd) return "حتى آخر السورة";
+    if (!sleepUntil) return "";
+    const s = Math.max(0, Math.round((sleepUntil - Date.now()) / 1000));
+    return AR(Math.floor(s / 60)) + ":" + AR(String(s % 60).padStart(2, "0"));
+  }
+
+  function drawRing() {
+    const btn = $("#shPlay");
+    if (btn) {
+      btn.classList.toggle("sleeping", !!sleepUntil);
+      if (sleepUntil) btn.style.setProperty("--sleep-p", (Math.max(0, sleepUntil - Date.now()) / sleepTotal).toFixed(4));
+    }
+    const ss = $("#sleepScreen");
+    if (ss && !ss.hidden) ss.querySelector(".ss-left").textContent = leftText() || "بدون مؤقت";
+  }
+
+  function openSleepScreen() {
+    let ss = $("#sleepScreen");
+    if (!ss) {
+      ss = document.createElement("div");
+      ss.id = "sleepScreen"; ss.className = "sleep-screen"; ss.hidden = true;
+      ss.setAttribute("role", "dialog"); ss.setAttribute("aria-modal", "true"); ss.setAttribute("aria-label", "شاشة النوم");
+      ss.innerHTML = '<div class="ss-stars"></div><div><div class="ss-moon"></div><p class="ss-title"></p><p class="ss-sub"></p><p class="ss-left"></p>'
+        + '<div class="ss-actions"><button type="button" class="ss-stop">إيقاف التلاوة</button><button type="button" class="ss-back">رجوع</button></div>'
+        + '<p class="ss-hint">اضغط في أي مكان للرجوع</p></div>';
+      document.body.appendChild(ss);
+      ss.addEventListener("click", e => {
+        if (e.target.closest(".ss-stop")) {
+          const sh = $("#sheet"); if (sh && sh.classList.contains("playing")) $("#shPlay").click();
+          const sel = $("#sleepSel"); if (sel && sel.value !== "0") { sel.value = "0"; sel.dispatchEvent(new Event("change", { bubbles:true })); }
+        }
+        closeSleepScreen();
+      });
+      document.addEventListener("keydown", e => { if (e.key === "Escape") closeSleepScreen(); });
+    }
+    ss.querySelector(".ss-title").textContent = ($("#shTitle") && $("#shTitle").textContent) || "سكينة";
+    ss.querySelector(".ss-sub").textContent = ($("#shSub") && $("#shSub").textContent) || "";
+    ss.hidden = false; drawRing();
+    try { ss.querySelector(".ss-back").focus({ preventScroll:true }); } catch (_) {}
+  }
+  function closeSleepScreen() {
+    const ss = $("#sleepScreen");
+    if (!ss || ss.hidden) return;
+    ss.hidden = true;
+    const p = $("#shPlay"), sh = $("#sheet");
+    if (p && sh && !sh.hidden) try { p.focus({ preventScroll:true }); } catch (_) {}
+  }
+
+  function setupTouchFeedback() {
+    document.addEventListener("click", e => {
+      const b = e.target.closest && e.target.closest("#heroBtn,#shPlay,#capBtn,.station-play,.sleep-quick .chip");
+      if (!b || calm()) return;
+      try { if (navigator.vibrate) navigator.vibrate(8); } catch (_) {}
+      b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
+      setTimeout(() => b.classList.remove("pop"), 360);
+    }, { passive:true });
+  }
+
+  function setDaypart() {
+    const d = new Date(), h = d.getHours() + d.getMinutes() / 60;
+    document.documentElement.dataset.daypart = h >= 4 && h < 6.5 ? "fajr" : h < 16.5 && h >= 6.5 ? "morning" : h >= 16.5 && h < 19 ? "maghrib" : "night";
+  }
+
   function init() {
     modernizeDiscoverIcons();
     syncFriday();
@@ -348,6 +495,12 @@
     setupSleepCountdown();
     makePlayerFriendlier();
     setupLockscreenArtwork();
+    setupLivingRadio();
+    setupSheetArt();
+    setupSleepExtras();
+    setupTouchFeedback();
+    setDaypart();
+    setInterval(() => { if (!document.hidden) setDaypart(); }, 300000);
     setInterval(() => { if (!document.hidden) syncFriday(); }, 30000);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) syncFriday(); });
     setTimeout(installCard, 900);

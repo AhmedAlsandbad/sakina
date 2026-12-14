@@ -795,6 +795,7 @@ async function loadRadios() {
     }
   } catch (e) { $("#radList").innerHTML = `<div class="empty">تعذّر تحميل الإذاعات. <button class="link-btn" id="radRetry">إعادة المحاولة</button></div>`; $("#radRetry").onclick = loadRadios; }
 }
+const RAD_KIND = { reciters: "تلاوات القارئ متواصلة", surahs: "سور وتلاوات مختارة", other: "أذكار ودروس وسيرة" };
 function radioCategory(name) {
   const n = norm(name);
   if (/(اذكار|قصص|صحابه|السيره|الشمائل|صحيح|رياض الصالحين|فتاو|كتاب|رمضان)/.test(n)) return "other";
@@ -834,7 +835,7 @@ function renderRadios() {
   const radioRow = r => `
     <div class="fav-row"><button class="item" data-key="rad:${r.id}" data-rad="${r.id}" aria-label="تشغيل إذاعة ${esc(r.search || r.name)}">
       <span class="medal av" style="--h:${avatarHue(r.id)}">${esc(monogram(r.name.replace(/^(إذاعة|اذاعة)\s+/, "")))}</span>
-      <span class="t"><b>${esc(r.name)}</b><small><span class="live-dot" aria-hidden="true"></span>إذاعة متواصلة${r.variant ? ` <span class="variant">${esc(r.variant)}</span>` : ""}</small></span><span class="ic pi">${IC.play}</span>
+      <span class="t"><b>${esc(r.name)}</b><small><span class="live-dot" aria-hidden="true"></span>${RAD_KIND[radioCategory(r.name)]}${r.variant ? ` <span class="variant">${esc(r.variant)}</span>` : ""}</small></span><span class="ic pi">${IC.play}</span>
     </button>${favoriteButton("radio", r.id, r.search || r.name)}</div>`;
   let rowsHtml = "";
   if (favFirst) {
@@ -1609,6 +1610,7 @@ async function loadPrayer(render) {
     const [today, next] = await Promise.all([getJSON(url(day), "pt:" + selected.id + ":" + day, 48), getJSON(url(tomorrow), "pt:" + selected.id + ":" + tomorrow, 48).catch(() => null)]);
     if (request !== prayerRequest || selected.id !== city.id) return;
     PT = { t: today.data.timings, next: next?.data?.timings || null, tz: today.data.meta.timezone, hijri: today.data.date.hijri, greg: today.data.date.readable, day };
+    try { const tm = k => { const [h, m] = String(today.data.timings[k] || "").split(":").map(Number); return h * 60 + m; }; const a = tm("Sunrise"), b = tm("Isha"); if (a > 0 && b > a) { store.set("dayWindow", { a, b }); updateAutoTheme(); } } catch (e) {}
     if (render || !$("#v-prayer").hidden) renderPrayer(); else tickPrayer();
   } catch(e) {
     if (request !== prayerRequest) return;
@@ -1685,7 +1687,9 @@ $("#fatihaBtn").onclick = () => {
 const themeSchedule = $("#themeSchedule"), reduceMotion = $("#reduceMotion");
 function updateAutoTheme() {
   if (store.get("themeMode", "manual") !== "time") return;
-  const hour = new Date().getHours(), theme = hour >= 6 && hour < 18 ? "light" : "dark";
+  /* Day = sunrise to Isha for the chosen city (saved when prayer times load); 6 AM to 6 PM until then. */
+  const d = new Date(), n = d.getHours() * 60 + d.getMinutes(), w = store.get("dayWindow", null) || { a: 360, b: 1080 };
+  const theme = n >= w.a && n < w.b ? "light" : "dark";
   if (document.documentElement.dataset.theme !== theme) { document.documentElement.classList.add("theme-anim"); setTimeout(() => document.documentElement.classList.remove("theme-anim"), 450); }
   document.documentElement.dataset.theme = theme;
 }
