@@ -435,6 +435,12 @@ audio.addEventListener("pause", savePos);
 audio.addEventListener("pause", () => { if (typeof inited !== "undefined" && inited.quran && P.cur && P.cur.kind === "file") setTimeout(() => { renderContinueCard(); updateShelfVisibility(); }, 60); });
 document.addEventListener("visibilitychange", () => { if (document.hidden) savePos(); });
 window.addEventListener("pagehide", savePos);
+/* Listening hand-off to the content pages (seo-core.js reads the same
+   record): what is playing when the page goes away, kept for a minute. */
+window.addEventListener("pagehide", () => {
+  const it = P.cur; if (!it || audio.paused || !it.url) return;
+  try { sessionStorage.setItem("sakina:handoff", JSON.stringify({ src: it.url, t: it.kind === "file" ? audio.currentTime : 0, live: it.kind === "live", title: it.title || "", sub: it.sub || "", from: location.pathname + location.hash, at: Date.now() })); } catch (e) {}
+});
 let lastSave = 0;
 const capProg = $("#capProg"), seekBar = $("#seekBar"), tCur = $("#tCur"), tDur = $("#tDur");
 let lastCurSec = -1, lastDurSec = -1;
@@ -989,6 +995,7 @@ function updateShelfVisibility() {
   SHELVES.forEach(s => { $(s.shelf).hidden = searching || !$(s.rail).children.length; });
   $("#picksShelf").hidden = searching || !$("#picksRail").children.length;
   $("#calmShelf").hidden = searching || !$("#calmRail").children.length;
+  if ($("#surahShelf")) $("#surahShelf").hidden = searching || !$("#surahRail").children.length;
   const cc = $("#continueCard");
   cc.hidden = searching || !cc.dataset.ready;
   $("#shelfCredits").hidden = searching || (!$("#greatsRail").children.length && !$("#pioneersRail").children.length);
@@ -1065,9 +1072,47 @@ function renderShelf() {
 }
 /* Picks/continue follow local state (favorites toggled, listening done),
    so they re-render whenever the picker is shown again. */
+/* «رفوف السور»: short ready-made sets that play in one voice. The voice is
+   the last reciter listened to when their recording has every surah of the
+   set, otherwise the first of the best-known reciters that does. */
+const SURAH_SHELVES = [
+  { key: "night", title: "قبل النوم", note: "السجدة والملك والإخلاص والمعوذتان", list: [32, 67, 112, 113, 114] },
+  { key: "friday", title: "يوم الجمعة", note: "الكهف، وسور فجر الجمعة وصلاتها", list: [18, 32, 76, 62, 63] },
+  { key: "stories", title: "قصص القرآن", note: "يوسف والكهف ومريم وطه والقصص", list: [12, 18, 19, 20, 28] },
+  { key: "short", title: "قصار السور", note: "من الضحى إلى الناس", list: [93, 94, 97, 103, 108, 109, 110, 112, 113, 114] }
+];
+function shelfVoice(list) {
+  const fits = r => { const m = r.moshaf.slice().sort((a, b) => b.list.length - a.list.length).find(m => list.every(n => m.list.includes(n))); return m ? { r, m } : null; };
+  const last = store.get("lastRec", null);
+  if (last) { const r = RECITERS.find(x => x.id === last.rec); const m = r && r.moshaf.find(x => x.id === last.moshaf);
+    if (m && list.every(n => m.list.includes(n))) return { r, m }; }
+  for (const r of RECITERS.filter(x => x.fam >= 0).sort((a, b) => a.fam - b.fam)) { const v = fits(r); if (v) return v; }
+  return null;
+}
+function renderSurahShelf() {
+  const rail = $("#surahRail"); if (!rail) return;
+  const all = [...new Set(SURAH_SHELVES.flatMap(s => s.list))];
+  const v = shelfVoice(all);
+  if (!v) { rail.innerHTML = ""; $("#surahShelf").hidden = true; return; }
+  $("#surahShelfVoice").textContent = "بصوت " + v.r.name;
+  rail.innerHTML = SURAH_SHELVES.map(s => `<button class="surah-set" role="listitem" data-set="${s.key}" aria-label="تشغيل رف ${esc(s.title)}">
+    <span class="surah-set-play" aria-hidden="true">${IC.play}</span><b>${esc(s.title)}</b><small>${esc(s.note)}</small><span class="surah-set-n">${ard(s.list.length)} سور</span></button>`).join("");
+  rail.dataset.rec = v.r.id; rail.dataset.moshaf = v.m.id;
+  updateShelfVisibility();
+}
+$("#surahRail").onclick = e => {
+  const b = e.target.closest("[data-set]"); if (!b) return;
+  const set = SURAH_SHELVES.find(s => s.key === b.dataset.set); if (!set) return;
+  const r = RECITERS.find(x => x.id === +$("#surahRail").dataset.rec); const m = r && r.moshaf.find(x => x.id === +$("#surahRail").dataset.moshaf);
+  if (!m) return;
+  const queue = set.list.map(n => ({ ...suraItem(m, r, n), eyebrow: "رف " + set.title }));
+  if (P.cur && P.queue && P.queue.length === queue.length && P.queue.every((x, i) => x.key === queue[i].key)) { toggle(); return; }
+  track("surah_shelf_play", { shelf: set.title, reciter: r.name });
+  play(queue[0], queue, 0);
+};
 function refreshShelves() {
   if (!RECITERS.length) return;
-  renderPicks(); renderContinueCard(); renderRecs();
+  renderPicks(); renderContinueCard(); renderSurahShelf(); renderRecs();
 }
 const rwKey = name => name.split(" - ")[0].replace(/^برواية\s+/, "").replace(/\s+/g, " ").replace(/\s*-[^-]*-\s*$/, "").trim();
 /* Type is everything after the first " - " (e.g. "القصر - المصحف المعلم",
@@ -1091,7 +1136,7 @@ INIT.quran = async () => {
     RECITERS.forEach(r => { r.name = (NAME_FIX[r.name.replace(/\s+/g, " ").trim()] || r.name).replace(/\s+/g, " "); const t = tight(r.name); r.fam = FAMOUS.findIndex(f => f.every(w => norm(r.name).split(" ").includes(norm(w)))); r.letter = sortKey(r.name)[0] || ""; });
     $("#recCount").textContent = ard(RECITERS.length) + " قارئ";
     $("#recSearch").placeholder = "ابحث عن قارئ…";
-    renderShelf(); renderRecs();
+    renderShelf(); renderSurahShelf(); renderRecs();
     const last = store.get("lastRec", null);
     if (deepLink.reciter && RECITERS.some(x => x.id === deepLink.reciter)) {
       openReciter(deepLink.reciter, deepLink.moshaf || undefined);
@@ -1383,11 +1428,33 @@ $("#adhAudioPlay").onclick = () => {
   if (P.cur && P.cur.key === key) { toggle(); return; }
   play({kind:"file", key, title:adhLabels[period], sub:"مشاري العفاسي", eyebrow:"أذكار مسموعة · دار الإسلام", url:"https://d1.islamhouse.com/data/ar/ih_sounds/chain_01/Mishari_Raashid/Azkar_AlSba7_w_AlMsa/" + (morning ? "ar_1419_Azkar_AlSba7.mp3" : "ar_1419_Azkar_AlMsa.mp3")});
 };
+/* Bedtime routine: Al-Mulk, the last two verses of Al-Baqarah, then the
+   three Quls, in one voice. Whole surahs come from the reciter's mp3quran
+   folder; the two verses come per-ayah from alquran.cloud (the reading view
+   already uses that API). Playback starts on the tap with Al-Mulk, and the
+   verses are slotted in after it once their addresses arrive; if that
+   lookup fails the routine simply goes on to the Quls. */
+const SLEEP_EDITION = { husary: "ar.husary", minshawi: "ar.minshawi", basit: "ar.abdulbasitmurattal", afasy: "ar.alafasy", maher: "ar.mahermuaiqly" };
+const SLEEP_SURAS = [[67, "سورة الملك"], [112, "سورة الإخلاص"], [113, "سورة الفلق"], [114, "سورة الناس"]];
+async function sleepVerses(r) {
+  const tryEd = async ed => Promise.all([285, 286].map(v => getJSON("https://api.alquran.cloud/v1/ayah/2:" + v + "/" + ed, "c:ayah:2:" + v + ":" + ed, 720)
+    .then(d => { const u = d && d.data && d.data.audio; if (!/^https:\/\//.test(u || "")) throw new Error("no audio"); return u; })));
+  const own = SLEEP_EDITION[r.id] || "ar.alafasy";
+  try { return { urls: await tryEd(own), sub: r.name }; }
+  catch (e) { if (own === "ar.alafasy") throw e; return { urls: await tryEd("ar.alafasy"), sub: "مشاري العفاسي" }; }
+}
 $("#sleepPlay").onclick = () => {
   if (P.cur && String(P.cur.key).startsWith("sleep:")) { toggle(); return; }
   const r = RUQYAH_RECITERS.find(x => x.id === $("#sleepReader").value); if (!r) return;
-  const q = [112,113,114].map((n,i) => ({kind:"file", key:"sleep:"+n, title:["سورة الإخلاص","سورة الفلق","سورة الناس"][i], sub:r.name, eyebrow:"قبل النوم", url:r.base + String(n).padStart(3,"0") + ".mp3"}));
+  const q = SLEEP_SURAS.map(([n, title]) => ({kind:"file", key:"sleep:"+n, title, sub:r.name, eyebrow:"ورد ما قبل النوم", url:r.base + String(n).padStart(3,"0") + ".mp3"}));
   play(q[0], q, 0); const mins = +$("#sleepTimer").value; setSleep(mins);
+  track("sleep_routine_start", { reciter: r.name, timer: mins });
+  sleepVerses(r).then(({ urls, sub }) => {
+    if (P.queue !== q) return;
+    const verses = urls.map((url, i) => ({kind:"file", key:"sleep:2:" + (285 + i), title: i ? "سورة البقرة · الآية ٢٨٦" : "سورة البقرة · الآية ٢٨٥", sub, eyebrow:"ورد ما قبل النوم", url}));
+    q.splice(1, 0, ...verses);
+    if (P.qi > 0) P.qi += verses.length;
+  }).catch(() => {});
 };
 $("#adhReset").onclick = () => { store.del(adhKey()); renderAdhkar(); toast("تم تصفير العدّاد"); };
 
@@ -1749,6 +1816,18 @@ const deepLink = (() => {
   }
   return link;
 })();
+/* Coming back from a content page while something was playing there: the
+   same item resumes in the app player (one tap where autoplay is blocked). */
+function takeHandoff() {
+  let h = null;
+  try { h = JSON.parse(sessionStorage.getItem("sakina:handoff")); sessionStorage.removeItem("sakina:handoff"); } catch (e) {}
+  if (!h || !/^https:\/\//.test(h.src || "") || Date.now() - (+h.at || 0) > 90e3 || P.cur) return;
+  if (String(h.from || "").split("#")[0] === location.pathname) return;
+  const it = { kind: h.live ? "live" : "file", key: "handoff:" + h.src, title: h.title || "التلاوة", sub: h.sub || "سكينة قرآن", eyebrow: "تابع الاستماع", url: h.src, seekAt: h.live ? 0 : +h.t || 0 };
+  play(it, [it], 0);
+  setTimeout(() => { if (P.cur === it && !P.want) toast("اضغط تشغيل لتكمل «" + it.title + "»"); }, 900);
+  track("listening_handoff", { from: h.from, page: location.pathname, live: !!h.live });
+}
 function cueDeepLink(it, queue, qi) {
   P.cur = it; P.queue = queue || [it]; P.qi = qi || 0; P.want = false;
   try { document.dispatchEvent(new CustomEvent("sakina:trackchange")); } catch (e) {}
@@ -1784,7 +1863,7 @@ paint("idle");
 if (deepLink.station) {
   const s = STATIONS.find(x => x.id === deepLink.station);
   if (s) { store.set("lastStation", s.id); cueDeepLink(stationItem(s)); }
-}
+} else if (!deepLink.reciter) takeHandoff();
 idle(() => { loadPrayer(false); });
 })();
 

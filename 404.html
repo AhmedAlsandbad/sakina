@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="/fonts.css?v=dbe1abb8" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="/fonts.css?v=dbe1abb8"></noscript>
 <link rel="stylesheet" href="/seo.bundle.css?v=73d37aa5" data-sakina-ui-refresh="1">
-<link rel="stylesheet" href="/ui-part2.css?v=bf0824c8">
+<link rel="stylesheet" href="/ui-part2.css?v=1f6fa0d3">
 <script src="/analytics.js?v=11a73d1b" defer></script>
 <script>try{var t=localStorage.getItem("sakina:theme");if(t)document.documentElement.dataset.theme=JSON.parse(t)}catch(e){}</script>
 </head>
@@ -84,6 +84,6 @@ function norm(t){return String(t||"").replace(/[ً-ٰٟـ]/g,"").replace(/[أإ�
 function load(){if(idx)return Promise.resolve(idx);return Promise.all(pages.map(function(u){return fetch(u).then(function(r){return r.ok?r.text():""}).catch(function(){return""})})).then(function(htmls){var seen={},list=[];htmls.forEach(function(h){var d=new DOMParser().parseFromString(h,"text/html");d.querySelectorAll("main a[href^='/']").forEach(function(a){var href=a.getAttribute("href").split("#")[0],t=(a.querySelector("b,strong,h2,h3")||a).textContent.replace(/\s+/g," ").trim();if(!t||seen[href]||href==="/")return;seen[href]=1;list.push({h:href,t:t,n:norm(t)})})});idx=list;return list})}
 f.addEventListener("submit",function(e){e.preventDefault();var w=norm(q.value).split(" ").filter(Boolean);if(!w.length){q.focus();return}out.textContent="جارٍ البحث…";load().then(function(list){var hits=list.filter(function(x){return w.every(function(k){return (x.n+" "+x.h.toLowerCase()).indexOf(k.toLowerCase())>-1})}).slice(0,12);out.innerHTML="";if(!hits.length){out.textContent="لم أجد نتيجة، جرّب كلمة أخرى أو تصفّح الأقسام بالأسفل.";return}hits.forEach(function(x){var a=document.createElement("a");a.href=x.h;a.textContent=x.t;out.appendChild(a)})})});
 try{var m=location.pathname.split("/").filter(Boolean).pop();if(m&&!/\.html?$/i.test(m))q.value=decodeURIComponent(m).replace(/[-_]+/g," ")}catch(e){}})()</script>
-<script src="/seo.js?v=969a2ccc" defer></script>
+<script src="/seo.js?v=cdf36f73" defer></script>
 </body>
 </html>

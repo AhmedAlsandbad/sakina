@@ -266,6 +266,62 @@
   }
 
   /* Adhkar pages: count each dhikr on the page itself; progress is kept for today only. */
+  /* Listening carries over when you open another page. A full page load
+     stops any audio, so on the way out the playing item and its position are
+     kept for a minute in sessionStorage, and the next page picks it up in a
+     small bar above the tab bar: it resumes by itself where the browser
+     allows it, otherwise one tap resumes from the same second. The home app
+     reads and writes the same record (app-core.js). */
+  (function handoff() {
+    const KEY = "sakina:handoff";
+    let ho = null, hoInfo = null;
+    const playing = () => [...document.querySelectorAll("audio")].concat(ho ? [ho] : []).find(a => !a.paused && !a.ended && (a.currentSrc || a.src));
+    addEventListener("pagehide", () => {
+      const a = playing(); if (!a) return;
+      const src = a.currentSrc || a.src, live = isLive(src);
+      const info = a === ho ? hoInfo : { title: titleFor(a), sub: (document.querySelector("h1") || {}).textContent || "" };
+      try { sessionStorage.setItem(KEY, JSON.stringify({ src: live ? src.replace(/([?&])t=\d+&?/, "$1").replace(/[?&]$/, "") : src, t: live ? 0 : a.currentTime, live, title: info.title, sub: (info.sub || "").trim().slice(0, 80), from: location.pathname, at: Date.now() })); } catch (e) {}
+    });
+    let h = null;
+    try { h = JSON.parse(sessionStorage.getItem(KEY)); sessionStorage.removeItem(KEY); } catch (e) {}
+    if (!h || !/^https:\/\//.test(h.src || "") || Date.now() - (+h.at || 0) > 90e3 || h.from === location.pathname) return;
+    hoInfo = h;
+    ho = new Audio(); ho.preload = "auto";
+    const bar = document.createElement("div");
+    bar.className = "handoff"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "متابعة الاستماع");
+    bar.innerHTML = `<button class="ho-btn" type="button">${IC.play}</button><span class="ho-copy"><small>تابع الاستماع</small><b></b></span><a class="ho-back" href="">الصفحة</a><button class="ho-x" type="button" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
+    bar.querySelector("b").textContent = h.title || "التلاوة";
+    const back = bar.querySelector(".ho-back"); back.href = h.from || "/"; back.setAttribute("aria-label", "العودة إلى صفحة " + (h.title || "التلاوة"));
+    const btn = bar.querySelector(".ho-btn"), small = bar.querySelector("small");
+    const paint = st => { btn.innerHTML = st === "playing" ? IC.pause : st === "loading" ? IC.load : IC.play;
+      btn.setAttribute("aria-label", (st === "playing" ? "إيقاف " : "تشغيل ") + (h.title || "التلاوة"));
+      small.textContent = st === "playing" ? "يتم التشغيل" : st === "loading" ? "جارٍ التحميل…" : (h.live || !h.t ? "اضغط لتكمل الاستماع" : "اضغط لتكمل من " + fmt(h.t));
+      bar.classList.toggle("playing", st === "playing"); };
+    let seeked = false;
+    const go = () => {
+      if (!ho.src) ho.src = h.live ? h.src + (h.src.includes("?") ? "&" : "?") + "t=" + Date.now() : h.src;
+      if (!h.live && !seeked && h.t > 0) { const seek = () => { if (!seeked) { seeked = true; try { ho.currentTime = h.t; } catch (e) {} } };
+        if (ho.readyState >= 1) seek(); else ho.addEventListener("loadedmetadata", seek, { once: true }); }
+      paint("loading");
+      if (current && current !== ho) current.pause();
+      current = ho;
+      return ho.play();
+    };
+    ho.addEventListener("playing", () => paint("playing"));
+    ho.addEventListener("pause", () => paint("idle"));
+    ho.addEventListener("ended", () => bar.remove());
+    ho.addEventListener("error", () => { small.textContent = "تعذّر التشغيل، حاول مرة أخرى"; btn.innerHTML = IC.play; });
+    btn.addEventListener("click", () => { if (!ho.paused) { ho.pause(); return; } go().catch(() => paint("idle")); });
+    bar.querySelector(".ho-x").addEventListener("click", () => { ho.pause(); ho.removeAttribute("src"); bar.remove(); });
+    document.addEventListener("play", e => { if (e.target !== ho && !ho.paused) ho.pause(); }, true);
+    document.body.appendChild(bar);
+    requestAnimationFrame(() => bar.classList.add("in"));
+    paint("idle");
+    if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title: h.title || "سكينة قرآن", artist: "سكينة قرآن", artwork: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
+    go().catch(() => paint("idle"));
+    if (window.sakinaTrack) window.sakinaTrack("listening_handoff", { from: h.from, page: location.pathname, live: !!h.live });
+  })();
+
   (function adhkarCounter() {
     const boxes = [...document.querySelectorAll(".seo-content .box")].filter(b => b.querySelector(":scope > .count"));
     if (boxes.length < 2) return;
