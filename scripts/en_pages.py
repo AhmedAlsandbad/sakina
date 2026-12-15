@@ -1,0 +1,856 @@
+"""English pages for Sakina (/en/...), built from the same structured data.
+
+Imported by generate_pages.py; every English page is a page dict in the
+same shape as scripts/data/pages.json entries, plus:
+  lang      "en"
+  alt       path of the Arabic page it pairs with ("" = the home page)
+  body_attrs  extra attributes for <body> (data-reciter for the player)
+
+Content rules:
+- Names (surahs, reciters, stations, adhkar, cities) come from
+  scripts/data/en.json; facts (verse counts, order, Makki/Madani, audio and
+  stream URLs, Mushaf pages, juz) come from registries.json, the Tanzil
+  metadata and the Arabic page data, so the two languages never disagree.
+- The Quran text and the adhkar are shown in Arabic only (lang="ar"
+  dir="rtl"); nothing religious is machine-translated. Fadl hadith texts
+  stay on the Arabic pages.
+"""
+from __future__ import annotations
+
+import html
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "scripts" / "data"
+SITE = "https://sakinaquran.net"
+LASTMOD = "2026-12-15"
+AR_DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+
+
+def esc(value) -> str:
+    return html.escape(str(value), quote=True)
+
+
+def ar_num(n) -> str:
+    return str(n).translate(AR_DIGITS)
+
+
+# --------------------------------------------------------------------------
+# Shell (header / footer / dock) in English, derived from the Arabic shell so
+# icons and structure stay identical.
+# --------------------------------------------------------------------------
+NAV = [("radio", "Radio", "Live Quran radio"), ("quran", "Quran", "Read and listen to the Quran"),
+       ("reciters", "Reciters", None), ("surahs", "Surahs", None),
+       ("ruqyah", "Ruqyah", "Ruqyah from the Quran"), ("adhkar", "Adhkar", "Daily adhkar"),
+       ("prayer-times", "Prayer", "Prayer times")]
+
+
+def en_header(shell: dict) -> str:
+    links = "".join(
+        f'<a href="/en/{seg}/"' + (f' aria-label="{esc(label)}"' if label else "") + f">{name}</a>"
+        for seg, name, label in NAV)
+    return ('<header class="top"><div class="wrap">\n'
+            '  <a class="logo" href="/en/" aria-label="Sakina Quran, home"><span>Sakina</span>'
+            '<img src="/icon.svg?v={{v:/icon.svg}}" alt="" width="36" height="36"></a>\n'
+            f'  <nav class="tabs-top" aria-label="Sections">{links}</nav>\n'
+            '  <div class="hd">\n'
+            '    <a class="chip primary" href="/#radio" style="text-decoration:none" lang="en">Open player</a>\n'
+            '    <button class="icon-btn" id="themeBtn" aria-label="Switch dark and light mode"><svg viewBox="0 0 24 24" '
+            'fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>'
+            '</svg></button>\n'
+            '  </div>\n'
+            '</div></header>\n')
+
+
+def en_footer(shell: dict) -> str:
+    social = re.search(r'<nav class="social".*?</nav>', shell["footers"]["full"], re.S).group(0)
+    for ar, en in (("حسابات Ahmed Gamal", "Ahmed Gamal on social media"), ("فيسبوك", "Facebook"),
+                   ("إنستجرام", "Instagram"), ("لينكدإن", "LinkedIn"), ("إكس", "X"), ("تيك توك", "TikTok")):
+        social = social.replace(f'aria-label="{ar}"', f'aria-label="{en}"')
+    links = [("/en/quran/", "The Holy Quran"), ("/en/reciters/", "Quran reciters"), ("/en/surahs/", "Surahs of the Quran"),
+             ("/en/radio/", "Live Quran radio"), ("/en/radio/cairo/", "Holy Quran Radio Cairo"),
+             ("/en/radio/sharjah/", "Sharjah Holy Quran Radio"), ("/en/radio/riyadh/", "Saudi Holy Quran Radio"),
+             ("/en/ruqyah/", "Ruqyah"), ("/en/adhkar/", "Daily adhkar"), ("/en/prayer-times/", "Prayer times"),
+             ("/en/about/", "About Sakina")]
+    ar_only = [("/mushaf/", "Madinah Mushaf"), ("/privacy/", "Privacy policy"), ("/contact/", "Contact us"),
+               ("/terms/", "Terms of use")]
+    items = "".join(f'\n    <a href="{h}">{t}</a>' for h, t in links)
+    items += "".join(f'\n    <a href="{h}" hreflang="ar">{t} (Arabic)</a>' for h, t in ar_only)
+    return ('<footer><div class="wrap">\n'
+            '  <details class="foot-sadaqa footer-links"><summary>Site links</summary>\n'
+            f'  <nav class="footer-links-list" aria-label="Sakina Quran links">{items}\n  </nav>\n'
+            '  </details>\n'
+            '  <div class="credit">\n'
+            '    <span class="by">Made and designed by <b dir="ltr">Ahmed Gamal</b></span>\n'
+            f'    {social}\n'
+            '  </div>\n'
+            '</div></footer>\n')
+
+
+def en_dock(shell: dict) -> str:
+    dock = shell["dock"]
+    for nav, href, ar, en in (("radio", "/en/radio/", "الإذاعات", "Radio"), ("quran", "/en/quran/", "المصحف", "Quran"),
+                              ("ruqyah", "/en/ruqyah/", "الرقية", "Ruqyah"), ("adhkar", "/en/adhkar/", "الأذكار", "Adhkar"),
+                              ("prayer", "/en/prayer-times/", "الصلاة", "Prayer")):
+        dock, n = re.subn(r'<a href="[^"]*"(?: aria-label="[^"]*")? data-nav="' + nav + r'">(<svg.*?</svg>)'
+                          + re.escape(ar) + "</a>",
+                          lambda m: f'<a href="{href}" data-nav="{nav}">{m.group(1)}{en}</a>', dock, count=1,
+                          flags=re.S)
+        assert n == 1, nav
+    return dock.replace('aria-label="الأقسام"', 'aria-label="Sections"')
+
+
+SHARE_ROW_EN = None  # filled by generate_pages (needs its icon constants)
+
+
+# --------------------------------------------------------------------------
+# Data
+# --------------------------------------------------------------------------
+class Ctx:
+    def __init__(self, data: dict, registries: dict):
+        self.en = json.loads((DATA / "en.json").read_text(encoding="utf-8"))
+        self.reg = registries
+        self.pages = {p["path"]: p for p in data["pages"]}
+        quran = json.loads((DATA / "quran-text-uthmani.json").read_text(encoding="utf-8"))
+        self.quran = {s["number"]: s for s in quran["surahs"]}
+        self.surahs = {s["slug"]: s for s in registries["surahs"]}
+        self.by_number = {s["number"]: s for s in registries["surahs"]}
+        self.reciters = {r["slug"]: r for r in registries["reciters"]}
+        mushaf = json.loads((DATA / "mushaf-pages.json").read_text(encoding="utf-8"))["pages"]
+        self.mushaf_page, self.juz = {}, {}
+        for pg in mushaf:
+            for s in pg["surahs"]:
+                self.juz.setdefault(s, set()).add(pg["juz"])
+            for s in pg["starts"]:
+                self.mushaf_page.setdefault(s, pg["p"])
+        # The juz of the page holding a surah's first ayah counts even when the
+        # page started in the previous surah: use first/last ayah ranges.
+        self.adhkar = {c["slug"]: c for c in json.loads(
+            (DATA / "adhkar-hisn.json").read_text(encoding="utf-8"))["categories"]}
+
+    def sname(self, slug):
+        return self.en["surahs"][slug]["name"]
+
+    def smeaning(self, slug):
+        return self.en["surahs"][slug]["meaning"]
+
+    def rname(self, slug):
+        return self.en["reciters"][slug]
+
+    def revelation(self, slug) -> str:
+        s = self.surahs[slug]
+        base = "Makki" if s["revelation"] == "مكية" else "Madani"
+        hub = self.pages.get(f"surahs/{slug}")
+        if hub and "بحسب مصحف المدينة" in hub["main_html"]:
+            return base + " (according to the Madinah Mushaf)"
+        return base
+
+    def juz_text(self, number: int) -> str:
+        js = sorted(self.juz.get(number, []))
+        if not js:
+            return ""
+        if len(js) == 1:
+            return f"juz {js[0]}"
+        if len(js) == 2:
+            return f"juz {js[0]} and {js[1]}"
+        return f"juz {js[0]} to {js[-1]}"
+
+    def surah_cards(self, slug):
+        """(reciter slug, audio url, Arabic link target) for the hub's players."""
+        hub = self.pages[f"surahs/{slug}"]["main_html"]
+        return re.findall(r'<div class="card"><a href="/reciters/([^/"]+)/?(?:[^"]*)?">'
+                          r'<b>[^<]+</b>(?:<small[^>]*>[^<]*</small>)?</a>'
+                          r'<audio[^>]*src="([^"]+)"', hub)
+
+    def reciter_cards(self, slug):
+        """(surah slug, audio url) for the reciter hub's players, one per surah."""
+        hub = self.pages[f"reciters/{slug}"]["main_html"]
+        out, seen = [], set()
+        for audio_src in re.findall(r'<audio[^>]*src="([^"]+)"', hub):
+            n = re.search(r"/(\d{3})\.mp3$", audio_src)
+            if not n or int(n.group(1)) not in self.by_number:
+                continue
+            sslug = self.by_number[int(n.group(1))]["slug"]
+            if sslug not in seen:
+                seen.add(sslug)
+                out.append((sslug, audio_src))
+        return out
+
+    def detail_exists(self, reciter, surah) -> bool:
+        return surah in self.reciters[reciter]["surah_pages"]
+
+
+# --------------------------------------------------------------------------
+# Page assembly helpers
+# --------------------------------------------------------------------------
+def crumbs(items) -> str:
+    out = []
+    for i, (href, label) in enumerate(items):
+        if i:
+            out.append('<span class="sep" aria-hidden="true">›</span>')
+        out.append(f'<span aria-current="page">{esc(label)}</span>' if href is None
+                   else f'<a href="{href}">{esc(label)}</a>')
+    return '<nav class="crumbs" aria-label="Breadcrumb">' + "".join(out) + "</nav>"
+
+
+def breadcrumb_schema(items) -> dict:
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": label, "item": SITE + href}
+        for i, (href, label) in enumerate(items)]}
+
+
+CTA = ('<div class="cta"><div><b>Listen in the Sakina player</b><span>{text}</span></div>'
+       '<a class="chip primary" href="{href}">Open Sakina</a></div>')
+
+
+def related(links) -> str:
+    return ('<nav class="related" aria-label="Related pages"><h2>Related pages</h2><div class="seo-content">'
+            '<div class="links">' + "".join(f'<a href="{h}">{esc(t)}</a>' for h, t in links) + "</div></div></nav>")
+
+
+def audio(src: str) -> str:
+    return f'<audio controls="" preload="none" src="{esc(src)}"></audio>'
+
+
+def fit(options, limit: int) -> str:
+    """First option within Google's display limit (titles 60, descriptions 160), else the last."""
+    if isinstance(options, str):
+        return options
+    for o in options:
+        if len(esc(o)) <= limit:  # measured as written in the HTML
+            return o
+    return options[-1]
+
+
+def make_page(ctx: Ctx, *, path: str, alt: str, title: str, description: str, h1: str, intro: str,
+              body: str, trail, schema_extra=(), page_type="WebPage", cta=None, links=(),
+              preconnect=(), image=None, sitemap=None, body_attrs="", audio_ids=None) -> dict:
+    title, description = fit(title, 60), fit(description, 160)
+    url = f"{SITE}/{path}/"
+    ar_page = ctx.pages.get(alt)
+    if image is None:
+        image = ar_page["og"]["image"] if ar_page else f"{SITE}/og-image.jpg"
+    webpage = {"@type": page_type, "@id": url + "#webpage", "name": h1, "url": url, "inLanguage": "en",
+               "description": description,
+               "isPartOf": {"@type": "WebSite", "name": "Sakina Quran", "url": SITE + "/en/"}}
+    if page_type != "WebPage":
+        webpage["@type"] = [page_type, "WebPage"] if page_type not in ("WebPage",) else "WebPage"
+    if audio_ids:
+        webpage["audio"] = [{"@id": i} for i in audio_ids] if len(audio_ids) > 1 else {"@id": audio_ids[0]}
+    graph = [webpage, breadcrumb_schema([(h if h else "/" + path + "/", t) for h, t in
+                                         [(h if h is not None else None, t) for h, t in trail]])]
+    graph += list(schema_extra)
+    main = ('\n<main class="wrap seo" id="main">\n'
+            + crumbs(trail) + '\n<article class="seo-content">\n'
+            f'<div class="seo-head"><h1>{esc(h1)}</h1>{intro}</div>{body}\n</article>\n'
+            + (cta or "") + ("\n" + related(links) if links else "") + "\n</main>\n")
+    sm = sitemap or {"lastmod": LASTMOD, "priority": None}
+    return {
+        "path": path, "lang": "en", "alt": alt, "body_attrs": body_attrs,
+        "title": title, "description": description, "robots": "index, follow, max-image-preview:large",
+        "canonical": url,
+        "og": {"type": "website", "title": h1, "description": description, "url": url, "image": image},
+        "twitter": {"title": h1, "description": description, "image": image},
+        "schema": {"@context": "https://schema.org", "@graph": graph},
+        "preconnect": [list(p) for p in preconnect], "head_extra": [],
+        "shell": {"header": "en", "footer": "en", "dock": True},
+        "main_html": main,
+        "sitemap": {"lastmod": sm["lastmod"], "priority": sm.get("priority"), "order": 0},
+    }
+
+
+def ar_sitemap(ctx: Ctx, alt: str) -> dict:
+    p = ctx.pages.get(alt)
+    return {"lastmod": LASTMOD, "priority": p["sitemap"]["priority"] if p else None}
+
+
+def audio_object(url: str, key: str, name: str, src: str, creator: str | None) -> dict:
+    o = {"@type": "AudioObject", "@id": f"{url}#{key}", "name": name, "inLanguage": "ar",
+         "contentUrl": src, "encodingFormat": "audio/mpeg", "isPartOf": {"@id": url + "#webpage"}}
+    if creator:
+        o["creator"] = {"@type": "Person", "name": creator}
+    return o
+
+
+# --------------------------------------------------------------------------
+# Sections
+# --------------------------------------------------------------------------
+HOME_TRAIL = ("/en/", "Sakina Quran")
+POPULAR_SURAHS = ["al-fatiha", "al-baqarah", "al-kahf", "ya-sin", "ar-rahman", "al-waqiah", "al-mulk",
+                  "yusuf", "maryam", "al-ikhlas", "al-falaq", "an-nas"]
+
+
+def surah_text_box(ctx: Ctx, number: int, sname: str) -> str:
+    s = ctx.quran[number]
+    ayahs = " ".join(
+        f'<span class="ayah" id="ayah-{a["n"]}">{esc(a["text"])} '
+        f'<span class="ayah-num" aria-label="Verse {a["n"]}">﴿{ar_num(a["n"])}﴾</span></span>'
+        for a in s["ayahs"])
+    open_attr = " open" if s["ayah_count"] <= 40 else ""
+    return (f'<section class="box surah-text-box" id="text"><h2>Full Arabic text of Surah {esc(sname)}</h2>'
+            f'<details class="surah-text-details"{open_attr}>'
+            f'<summary>Read the whole surah in Arabic ({s["ayah_count"]} verses)</summary>'
+            f'<p class="quran surah-text" lang="ar" dir="rtl">{ayahs}</p></details>'
+            '<p class="muted">The Quran text is in the Uthmani script, Hafs narration from Asim, from the '
+            '<a href="https://tanzil.net/" target="_blank" rel="noopener noreferrer">Tanzil Project</a>, '
+            'published under the Creative Commons CC BY 3.0 license with no change to the text. '
+            'Sakina does not show a translation of the Quran.</p></section>')
+
+
+def build_surahs(ctx: Ctx) -> list[dict]:
+    pages = []
+    cards = []
+    for s in ctx.reg["surahs"]:
+        slug, n = s["slug"], s["number"]
+        cards.append(f'<a class="card" href="/en/surahs/{slug}/"><b>{n}. Surah {esc(ctx.sname(slug))}</b>'
+                     f'<small>{esc(ctx.smeaning(slug))} · {s["verses"]} verses</small></a>')
+    trail = [HOME_TRAIL, (None, "Surahs")]
+    pages.append(make_page(
+        ctx, path="en/surahs", alt="surahs", page_type="CollectionPage",
+        title="All 114 Surahs of the Quran: Listen MP3 and Read | Sakina",
+        description="All 114 surahs of the Holy Quran in one list. Open any surah to listen to it in MP3 "
+                    "by well-known reciters and read its full Arabic text. Free, with no ads.",
+        h1="The 114 Surahs of the Holy Quran",
+        intro="<p>Pick a surah to listen to it by well-known reciters, in the Hafs narration, and to read its "
+              "full Arabic text in the Uthmani script. Audio only loads when you press play.</p>",
+        body='<div class="grid">' + "".join(cards) + "</div>",
+        trail=trail, cta=CTA.format(text="Choose any reciter and listen with continuous play and a sleep timer",
+                                    href="/#quran"),
+        links=[("/en/", "Sakina Quran"), ("/en/reciters/", "Reciters"), ("/en/quran/", "The Holy Quran")],
+        sitemap=ar_sitemap(ctx, "surahs")))
+
+    for s in ctx.reg["surahs"]:
+        slug, n = s["slug"], s["number"]
+        name, meaning = ctx.sname(slug), ctx.smeaning(slug)
+        path, url = f"en/surahs/{slug}", f"{SITE}/en/surahs/{slug}/"
+        rev = ctx.revelation(slug)
+        rev_short = rev.split(" ")[0]
+        juz = ctx.juz_text(n)
+        page_no = ctx.mushaf_page.get(n)
+        card_html, objs, ids, named = [], [], [], []
+        for rslug, src, in ((c[0], c[1]) for c in ctx.surah_cards(slug)):
+            rn = ctx.rname(rslug)
+            href = f"/en/reciters/{rslug}/{slug}/" if ctx.detail_exists(rslug, slug) else f"/en/reciters/{rslug}/"
+            card_html.append(f'<div class="card"><a href="{href}"><b>{esc(rn)}</b></a>{audio(src)}</div>')
+            key = f"audio-{rslug}"
+            objs.append(audio_object(url, key, f"Surah {name} recited by {rn}", src, rn))
+            ids.append(f"{url}#{key}")
+            named.append(rn)
+        details = [r["slug"] for r in ctx.reg["reciters"] if slug in r["surah_pages"]]
+        by = ", ".join(named[:2]) + (" and others" if len(named) > 2 else "")
+        facts = (f'<div class="facts"><span>Surah {n}</span><span>{s["verses"]} verses</span>'
+                 f'<span>{esc(rev_short)}</span></div>')
+        mushaf = (f'<p><a class="chip" href="/mushaf/?surah={n}" hreflang="ar">Read it in the Madinah Mushaf, '
+                  f'page {page_no}</a></p>') if page_no else ""
+        intro = (f'<p>Listen to Surah {esc(name)} ({esc(meaning)}) in full by {len(named)} well-known reciters on '
+                 f'one page, and read its complete Arabic text. Surah {esc(name)} is a {esc(rev)} surah, number {n} '
+                 f'in the Quran, with {s["verses"]} verses' + (f", in {juz}" if juz else "") + ".</p>"
+                 + facts + mushaf)
+        body = (f'<section class="box"><h2>Surah {esc(name)} recited by well-known reciters</h2>'
+                + "".join(card_html) + "</section>"
+                + surah_text_box(ctx, n, name)
+                + f'<section class="box"><h2>Questions about Surah {esc(name)}</h2>'
+                f'<h3>How many verses are in Surah {esc(name)}?</h3><p>{s["verses"]} verses.</p>'
+                f'<h3>Where is Surah {esc(name)} in the Quran?</h3><p>It is surah number {n}'
+                + (f", in {juz}" if juz else "") + ".</p>"
+                f'<h3>Is Surah {esc(name)} Makki or Madani?</h3><p>{esc(rev)}.</p></section>')
+        if details:
+            body += ('<p class="muted" data-reciter-pages>Listen to Surah ' + esc(name) + " by: "
+                     + " · ".join(f'<a href="/en/reciters/{r}/{slug}/">{esc(ctx.rname(r))}</a>' for r in details)
+                     + "</p>")
+        pre = sorted({re.match(r"https://[^/]+", src).group(0) for _, src in ctx.surah_cards(slug)})
+        pages.append(make_page(
+            ctx, path=path, alt=f"surahs/{slug}",
+            title=(f"Surah {name} MP3: Listen and Read the Full Text | Sakina",
+                   f"Surah {name} MP3: Listen and Read | Sakina", f"Surah {name} MP3 | Sakina"),
+            description=(f"Listen to Surah {name} ({meaning}) in full MP3 by {by}, and read its Arabic text "
+                         f"({s['verses']} verses). Choose a reciter and play instantly, with no ads.",
+                         f"Listen to Surah {name} ({meaning}) in MP3 by {by} and read its Arabic text "
+                         f"({s['verses']} verses). No ads.",
+                         f"Listen to Surah {name} in MP3 by {len(named)} reciters and read its full Arabic text "
+                         f"({s['verses']} verses). No ads."),
+            h1=f"Surah {name} ({meaning}): Listen and Read",
+            intro=intro, body=body,
+            trail=[HOME_TRAIL, ("/en/surahs/", "Surahs"), (None, f"Surah {name}")],
+            schema_extra=objs, audio_ids=ids,
+            cta=CTA.format(text="Choose any reciter and listen with continuous play and a sleep timer", href="/#quran"),
+            links=[("/en/", "Sakina Quran"), ("/en/surahs/", "Surahs"), ("/en/reciters/", "Reciters")],
+            preconnect=[(p, False) for p in pre], sitemap=ar_sitemap(ctx, f"surahs/{slug}")))
+    return pages
+
+
+def build_reciters(ctx: Ctx) -> list[dict]:
+    pages = []
+    directory = ctx.pages["reciters"]["main_html"]
+    order = re.findall(r'directory-card" href="/reciters/([^/]+)/">', directory)
+    cards = "".join(f'<a class="card" href="/en/reciters/{r}/"><b>{esc(ctx.rname(r))}</b>'
+                    f'<small>{len(ctx.reciters[r]["surah_pages"])} dedicated surah pages</small></a>' for r in order)
+    pages.append(make_page(
+        ctx, path="en/reciters", alt="reciters", page_type="CollectionPage",
+        title="Quran Reciters: Listen to Quran Recitations MP3 | Sakina",
+        description="Listen to the Holy Quran by famous reciters such as Abdul Basit, Al-Husary, Al-Minshawi "
+                    "and Mishary Alafasy. Free MP3 recitations in the Hafs narration.",
+        h1="Quran Reciters",
+        intro="<p>Choose a reciter to listen to their recitations of the Holy Quran in the Hafs narration. "
+              "Each reciter has a page with well-known surahs, and the Sakina player has the full Quran by "
+              "more than 220 reciters.</p>",
+        body='<div class="grid">' + cards + "</div>",
+        trail=[HOME_TRAIL, (None, "Reciters")],
+        cta=CTA.format(text="Every reciter and every surah, with continuous play and a sleep timer", href="/#quran"),
+        links=[("/en/", "Sakina Quran"), ("/en/surahs/", "Surahs"), ("/en/quran/", "The Holy Quran")],
+        sitemap=ar_sitemap(ctx, "reciters")))
+
+    for r in ctx.reg["reciters"]:
+        rslug, rn = r["slug"], ctx.rname(r["slug"])
+        path, url = f"en/reciters/{rslug}", f"{SITE}/en/reciters/{rslug}/"
+        cards = []
+        for sslug, src in ctx.reciter_cards(rslug):
+            s = ctx.surahs[sslug]
+            href = f"/en/reciters/{rslug}/{sslug}/" if ctx.detail_exists(rslug, sslug) else f"/en/surahs/{sslug}/"
+            cards.append(f'<div class="card"><a href="{href}"><b>Surah {esc(ctx.sname(sslug))} by {esc(rn)}</b>'
+                         f'<small class="surah-meta">Surah {s["number"]}, {s["verses"]} verses</small></a>'
+                         f'{audio(src)}</div>')
+        shown = {c for c, _ in ctx.reciter_cards(rslug)}
+        extra = [s for s in r["surah_pages"] if s not in shown]
+        more = "".join(f'<a href="/en/reciters/{rslug}/{s}/">Surah {esc(ctx.sname(s))} by {esc(rn)}</a>'
+                       for s in extra) + '<a href="/en/surahs/">All surahs of the Quran</a>'
+        body = ((f'<section class="box"><h2>Well-known surahs by {esc(rn)}</h2>' + "".join(cards) + "</section>"
+                 if cards else "")
+                + f'<section class="box"><h2>More recitations</h2><div class="links">{more}</div></section>'
+                + '<section class="box"><h2>Questions</h2><h3>Does the audio play by itself?</h3>'
+                '<p>No. A recitation only starts loading when you press play.</p>'
+                f'<h3>Where can I hear the full Quran by {esc(rn)}?</h3><p>In the Sakina player, which has every '
+                'surah available for this reciter, with continuous play and a sleep timer.</p></section>')
+        pre = sorted({re.match(r"https://[^/]+", src).group(0) for _, src in ctx.reciter_cards(rslug)}) or \
+            ["https://cdn.mp3quran.net"]
+        person = {"@type": "Person", "@id": url + "#person", "name": rn, "alternateName": [r["name"]]}
+        pages.append(make_page(
+            ctx, path=path, alt=f"reciters/{rslug}", page_type="ProfilePage",
+            title=(f"{rn}: Quran Recitation MP3 | Sakina", f"{rn} Quran MP3 | Sakina", f"{rn} | Sakina"),
+            description=(f"Listen to the Holy Quran recited by Sheikh {rn} on Sakina Quran: well-known surahs "
+                         "in MP3, free and with no ads, with continuous play in the Sakina player.",
+                         f"Listen to the Holy Quran recited by Sheikh {rn}: well-known surahs in MP3, "
+                         "free and with no ads.",
+                         f"The Holy Quran recited by {rn}: well-known surahs in MP3, free, with no ads."),
+            h1=f"The Holy Quran recited by {rn}",
+            intro=(f"<p>Listen to recitations of the Holy Quran by Sheikh {esc(rn)}. The audio files only load "
+                   "when you press play, so the page stays fast.</p>"),
+            body=body, trail=[HOME_TRAIL, ("/en/reciters/", "Reciters"), (None, rn)],
+            schema_extra=[person],
+            cta=CTA.format(text="Every surah by this reciter, with continuous play and a sleep timer", href="/#quran"),
+            links=[("/en/", "Sakina Quran"), ("/en/quran/", "The Holy Quran"), ("/en/reciters/", "Reciters"),
+                   ("/en/surahs/", "Surahs")],
+            preconnect=[(p, False) for p in pre], sitemap=ar_sitemap(ctx, f"reciters/{rslug}")))
+
+        for sslug in r["surah_pages"]:
+            s, sn = ctx.surahs[sslug], ctx.sname(sslug)
+            src = r["audio"][sslug]
+            dpath, durl = f"en/reciters/{rslug}/{sslug}", f"{SITE}/en/reciters/{rslug}/{sslug}/"
+            others = [x["slug"] for x in ctx.reg["reciters"] if sslug in x["surah_pages"] and x["slug"] != rslug]
+            juz = ctx.juz_text(s["number"])
+            rev = ctx.revelation(sslug)
+            other_links = " · ".join(f'<a href="/en/reciters/{o}/{sslug}/">Surah {esc(sn)} by {esc(ctx.rname(o))}</a>'
+                                     for o in others[:4])
+            other_links = (other_links + " · " if other_links else "") + \
+                f'<a href="/en/surahs/{sslug}/">Surah {esc(sn)} by all reciters</a>'
+            same = " · ".join(f'<a href="/en/reciters/{rslug}/{x}/">Surah {esc(ctx.sname(x))} by {esc(rn)}</a>'
+                              for x in r["surah_pages"] if x != sslug)
+            same = (same + " · " if same else "") + f'<a href="/en/reciters/{rslug}/">All recitations by {esc(rn)}</a>'
+            body = (f'<div class="box">{audio(src)}</div>'
+                    f'<section class="box" data-related="surah"><h2>Surah {esc(sn)} by other reciters</h2>'
+                    f'<p>{other_links}</p></section>'
+                    f'<section class="box" data-related="reciter"><h2>The Holy Quran recited by {esc(rn)}</h2>'
+                    f'<p>{same}</p></section>')
+            obj = audio_object(durl, "audio", f"Surah {sn} recited by {rn}", src, rn)
+            pages.append(make_page(
+                ctx, path=dpath, alt=f"reciters/{rslug}/{sslug}",
+                title=(f"Surah {sn} by {rn} MP3 | Sakina", f"Surah {sn} by {rn} | Sakina",
+                       f"{sn} by {rn} | Sakina"),
+                description=(f"Listen to Surah {sn} in full, recited by Sheikh {rn}, in high-quality MP3 with no "
+                             f"ads ({s['verses']} verses, {rev.split(' ')[0]}). Keeps playing with the screen locked.",
+                             f"Surah {sn} recited by Sheikh {rn}: the full surah in MP3 with no ads "
+                             f"({s['verses']} verses). Keeps playing with the screen locked.",
+                             f"Surah {sn} recited by {rn}: the full surah in MP3 with no ads, "
+                             f"{s['verses']} verses."),
+                h1=f"Surah {sn} recited by Sheikh {rn}",
+                intro=(f"<p>Listen to Surah {esc(sn)} ({esc(ctx.smeaning(sslug))}) in full, recited by Sheikh "
+                       f"{esc(rn)}, with no ads. The recitation keeps playing in the background and with the screen "
+                       f"locked. Surah {esc(sn)} is a {esc(rev)} surah, number {s['number']} in the Quran, with "
+                       f"{s['verses']} verses" + (f", in {juz}" if juz else "") + ".</p>"),
+                body=body,
+                trail=[HOME_TRAIL, ("/en/reciters/", "Reciters"), (f"/en/reciters/{rslug}/", rn),
+                       (None, f"Surah {sn}")],
+                schema_extra=[obj], audio_ids=[obj["@id"]],
+                cta=CTA.format(text="Every surah by this reciter, with continuous play and a sleep timer",
+                               href="/#quran"),
+                links=[("/en/", "Sakina Quran"), (f"/en/surahs/{sslug}/", f"Surah {sn}"),
+                       (f"/en/reciters/{rslug}/", rn)],
+                preconnect=[(re.match(r"https://[^/]+", src).group(0), False)],
+                sitemap=ar_sitemap(ctx, f"reciters/{rslug}/{sslug}"),
+                body_attrs=f' data-reciter="{esc(rn)}"'))
+    return pages
+
+
+PLAY_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>'
+RADIO_ORDER = ["cairo", "makkah", "sharjah", "riyadh", "ruqyah"]
+
+
+def station_stream(ctx: Ctx, slug: str) -> str:
+    return re.search(r'<audio[^>]*src="([^"]+)"', ctx.pages[f"radio/{slug}"]["main_html"]).group(1)
+
+
+def station_cards(ctx: Ctx) -> str:
+    out = []
+    for slug in RADIO_ORDER:
+        st = ctx.en["radio"][slug]
+        out.append(f'<div class="card station-card"><a href="/en/radio/{slug}/"><b>{esc(st["name"])}</b>'
+                   f'<small>{esc(st["summary"])}</small></a><button class="station-play" type="button" '
+                   f'data-play-stream="{esc(station_stream(ctx, slug))}" aria-pressed="false" '
+                   f'aria-label="Play {esc(st["name"])}">{PLAY_SVG}</button></div>')
+    return '<div class="grid">' + "".join(out) + "</div>"
+
+
+def build_radio(ctx: Ctx) -> list[dict]:
+    pages = [make_page(
+        ctx, path="en/radio", alt="radio", page_type="CollectionPage",
+        title="Live Quran Radio Stations | Sakina",
+        description="Listen live to Holy Quran Radio from Cairo, Riyadh and Sharjah, continuous Quran "
+                    "recitations and Ruqyah Radio. Free live streams with no ads.",
+        h1="Live Quran Radio Stations",
+        intro="<p>Pick a station to listen live to Holy Quran Radio from Cairo, Riyadh or Sharjah, or open "
+              "the Ruqyah Radio. The stream only connects when you press play.</p>",
+        body=station_cards(ctx), trail=[HOME_TRAIL, (None, "Radio")],
+        cta=CTA.format(text="All the stations in one place, with a sleep timer and lock-screen controls",
+                       href="/#radio"),
+        links=[("/en/", "Sakina Quran"), ("/en/radio/cairo/", "Holy Quran Radio Cairo"),
+               ("/en/ruqyah/", "Ruqyah")],
+        sitemap=ar_sitemap(ctx, "radio"))]
+    for slug in RADIO_ORDER:
+        st = ctx.en["radio"][slug]
+        src = station_stream(ctx, slug)
+        fm = ""
+        if st.get("fm"):
+            fm = (f'<section class="box"><h2>{esc(st["name"])} frequency</h2><p>In {esc(st["fm_area"])} you can '
+                  f'tune in on <b dir="ltr">{esc(st["fm"])}</b>. To listen online, use the live player at the top '
+                  'of this page, no radio needed.</p></section>')
+        body = (f'<div class="box"><h2>Listen live</h2>{audio(src)}<p class="note">If the stream stops for a '
+                'moment, press play again after a few seconds: it is a live source.</p></div>' + fm
+                + f'<section class="box"><h2>What you hear</h2><p>{esc(st["about"])}</p></section>'
+                '<section class="box"><h2>Questions</h2><h3>Is it a live broadcast?</h3><p>Yes, the player on '
+                'this page uses the station\'s live stream link.</p><h3>Is there a fixed daily schedule?</h3>'
+                '<p>The programme changes from day to day, so this page does not show fixed times.</p>'
+                '<h3>Does the radio slow down the page?</h3><p>No. Nothing is loaded in advance; the stream only '
+                'connects when you press play.</p></section>')
+        others = [(f"/en/radio/{o}/", ctx.en["radio"][o]["short"]) for o in RADIO_ORDER if o != slug][:3]
+        pages.append(make_page(
+            ctx, path=f"en/radio/{slug}", alt=f"radio/{slug}",
+            title=f"{st['name']} Live Stream | Sakina",
+            description=f"Listen to {st['name']} live, free and with no ads. {st['summary']}"[:160].rstrip(),
+            h1=f"{st['name']}: Live Stream",
+            intro=f"<p>{esc(st['summary'])} The stream only starts loading when you press play.</p>",
+            body=body, trail=[HOME_TRAIL, ("/en/radio/", "Radio"), (None, st["name"])],
+            cta=CTA.format(text="All the stations in one place, with a sleep timer and lock-screen controls",
+                           href="/#radio"),
+            links=[("/en/", "Sakina Quran"), ("/en/radio/", "Live Quran radio")] + others,
+            preconnect=[(re.match(r"https://[^/]+", src).group(0), False)],
+            sitemap=ar_sitemap(ctx, f"radio/{slug}")))
+    return pages
+
+
+def count_en(n: int) -> str:
+    return {1: "Once", 2: "Twice"}.get(n, f"{n} times")
+
+
+ADHKAR_MAIN = ["morning", "evening", "sleep", "after-prayer"]
+
+
+AR_COUNT_WORDS = {"مرة واحدة": 1, "مرتان": 2}
+
+
+def parse_ar_count(text: str) -> int:
+    text = text.strip()
+    if text in AR_COUNT_WORDS:
+        return AR_COUNT_WORDS[text]
+    digits = re.sub(r"\D", "", text.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")))
+    return int(digits) if digits else 1
+
+
+def handwritten_adhkar(ctx: Ctx, slug: str) -> tuple[list[dict], str]:
+    """Sections of the four hand-written Arabic pages (morning, evening...)."""
+    main = ctx.pages[f"adhkar/{slug}"]["main_html"]
+    items = []
+    for m in re.finditer(r'<section class="box" id="([^"]+)"><h2>([^<]+)</h2><p class="count">([^<]+)</p>'
+                         r'<p class="(quran|dhikr)">(.*?)</p><p class="muted">المصدر: ([^<]+)</p></section>', main, re.S):
+        items.append({"id": m.group(1), "title_ar": m.group(2), "count": parse_ar_count(m.group(3)),
+                      "cls": m.group(4), "text_ar": m.group(5), "reference_ar": m.group(6)})
+    audio_m = re.search(r'<audio[^>]*src="([^"]+)"', main)
+    return items, (audio_m.group(1) if audio_m else "")
+
+
+def build_adhkar(ctx: Ctx) -> list[dict]:
+    names = ctx.en["adhkar"]
+    for slug in ADHKAR_MAIN:
+        items, _ = handwritten_adhkar(ctx, slug)
+        ctx.adhkar[slug] = {"texts": items}
+    main = "".join(f'<a class="card" href="/en/adhkar/{s}/"><b>{esc(names[s])}</b>'
+                   f'<small>{len(ctx.adhkar[s]["texts"])} adhkar in Arabic, each with its count and source.</small></a>'
+                   for s in ADHKAR_MAIN)
+    rest = "".join(f'<a class="card" href="/en/adhkar/{a["slug"]}/"><b>{esc(names[a["slug"]])}</b>'
+                   '<small>In Arabic, with the source and how many times to say it.</small></a>'
+                   for a in ctx.reg["adhkar"] if a["slug"] not in ADHKAR_MAIN)
+    pages = [make_page(
+        ctx, path="en/adhkar", alt="adhkar", page_type="CollectionPage",
+        title="Daily Adhkar: Morning, Evening and Sleep | Sakina",
+        description="Read the daily adhkar in Arabic: morning, evening, before sleep and after prayer, plus duas "
+                    "from Hisn al-Muslim, with a counter for the day.",
+        h1="Daily Adhkar: Morning, Evening and Sleep",
+        intro="<p>Read the daily adhkar with a counter that helps you keep track of how many times you have "
+              "said each one, and saves your progress for today. The adhkar are shown in their original Arabic.</p>",
+        body=f'<div class="grid">{main}</div><h2>Adhkar and duas from Hisn al-Muslim</h2><div class="grid">{rest}</div>',
+        trail=[HOME_TRAIL, (None, "Adhkar")],
+        cta=CTA.format(text="The adhkar with a counter and daily reminders", href="/#adhkar"),
+        links=[("/en/", "Sakina Quran"), ("/en/ruqyah/", "Ruqyah"), ("/en/prayer-times/", "Prayer times")],
+        sitemap=ar_sitemap(ctx, "adhkar"))]
+    for a in ctx.reg["adhkar"]:
+        slug, name = a["slug"], names[a["slug"]]
+        cat = ctx.adhkar[slug]
+        boxes = []
+        main_cat = slug in ADHKAR_MAIN
+        if main_cat:
+            _, aud = handwritten_adhkar(ctx, slug)
+            if aud:
+                boxes.append(f'<div class="box"><h2>Listen to the {esc(name.lower())}, recited by Mishary Alafasy</h2>'
+                             f'{audio(aud)}<p class="muted">Recording by Sheikh Mishary Alafasy from IslamHouse. '
+                             'Nothing loads until you press play.</p></div>')
+        for i, t in enumerate(cat["texts"], 1):
+            sid = t.get("id", f"dhikr-{i}")
+            title = (f'<span lang="ar" dir="rtl">{esc(t["title_ar"])}</span>' if t.get("title_ar")
+                     else f"{esc(name)} ({i})")
+            text = t["text_ar"] if t.get("cls") else esc(t["text_ar"])  # hand-written text is already HTML
+            boxes.append(f'<section class="box" id="{esc(sid)}"><h2>{title}</h2>'
+                         f'<p class="count">{count_en(t["count"])}</p>'
+                         f'<p class="{t.get("cls", "dhikr")}" lang="ar" dir="rtl">{text}</p>'
+                         f'<p class="muted">Source: <span lang="ar" dir="rtl">{esc(t["reference_ar"])}</span></p></section>')
+        if main_cat:
+            boxes.append('<p class="muted">The adhkar are shown in their original Arabic, with how many times to say '
+                         'each one and its source in the books of hadith, without translation.</p>')
+        else:
+            boxes.append('<p class="muted">The texts are from the book Hisn al-Muslim (Fortress of the Muslim) by '
+                         'Dr. Said bin Ali bin Wahf Al-Qahtani, with its references as given in the book; the digital '
+                         'transcription is from the HisnElMuslim project under the MIT license. They are shown in '
+                         'Arabic without translation.</p>')
+        others = [(f"/en/adhkar/{o}/", names[o]) for o in ADHKAR_MAIN if o != slug][:3]
+        n = len(cat["texts"])
+        pages.append(make_page(
+            ctx, path=f"en/adhkar/{slug}", alt=f"adhkar/{slug}",
+            title=(f"{name} in Arabic, with Count and Source | Sakina", f"{name} in Arabic | Sakina",
+                   f"{name} | Sakina"),
+            description=(f"{name}: {n} {'dhikr' if n == 1 else 'adhkar'} in full Arabic text{' from Hisn al-Muslim' if not main_cat else ''}, "
+                         "each with how many times to say it, its source, and a counter for today.",
+                         f"{name}: {n} {'dhikr' if n == 1 else 'adhkar'} in full Arabic text, each with how many "
+                         "times to say it and its source."),
+            h1=name,
+            intro=(f"<p>{n} {'dhikr' if n == 1 else 'adhkar'} {'from Hisn al-Muslim ' if not main_cat else ''}in their original Arabic, each with "
+                   "how many times to say it and its source. Tap the counter under each one; your progress is "
+                   "kept for today.</p>"),
+            body="".join(boxes), trail=[HOME_TRAIL, ("/en/adhkar/", "Adhkar"), (None, name)],
+            cta=CTA.format(text="The adhkar with a counter and daily reminders", href="/#adhkar"),
+            links=[("/en/", "Sakina Quran"), ("/en/adhkar/", "Daily adhkar")] + others,
+            sitemap=ar_sitemap(ctx, f"adhkar/{slug}")))
+    return pages
+
+
+def build_prayer(ctx: Ctx) -> list[dict]:
+    cities = ctx.en["prayer_cities"]
+    cards = "".join(f'<a class="card" href="/en/prayer-times/{c["slug"]}/"><b>Prayer times in '
+                    f'{esc(cities[c["slug"]]["name"])}</b><small>{esc(cities[c["slug"]]["country"])}</small></a>'
+                    for c in ctx.reg["prayer_cities"])
+    pages = [make_page(
+        ctx, path="en/prayer-times", alt="prayer-times", page_type="CollectionPage",
+        title="Prayer Times Today by City | Sakina",
+        description="Today's prayer times for Fajr, Dhuhr, Asr, Maghrib and Isha in Cairo, Dubai, Riyadh, Makkah "
+                    "and more cities, updated each time you open the page.",
+        h1="Prayer Times Today by City",
+        intro="<p>Choose a city to see today's times for Fajr, Dhuhr, Asr, Maghrib and Isha on its own page. "
+              "The times are fetched fresh each time you open it.</p>",
+        body=f'<section><h2>All cities</h2><div class="grid">{cards}</div></section>',
+        trail=[HOME_TRAIL, (None, "Prayer times")],
+        cta=CTA.format(text="Prayer times with adhan alerts in the Sakina app", href="/#prayer"),
+        links=[("/en/", "Sakina Quran"), ("/en/adhkar/", "Daily adhkar")],
+        sitemap=ar_sitemap(ctx, "prayer-times"))]
+    for c in ctx.reg["prayer_cities"]:
+        slug = c["slug"]
+        city, country = cities[slug]["name"], cities[slug]["country"]
+        ar = ctx.pages[f"prayer-times/{slug}"]["main_html"]
+        near = [h for h in re.findall(r'<a href="/prayer-times/([^/"]+)/">', ar) if h in cities and h != slug][:6]
+        near_links = "".join(f'<a href="/en/prayer-times/{h}/">{esc(cities[h]["name"])}</a>' for h in near)
+        body = (f'<section class="box"><h2>Today\'s prayer times</h2><div class="muted" id="status" '
+                f'data-city="{esc(city)}">Loading prayer times…</div><div class="times" id="times"></div>'
+                f'<p class="muted">The times are calculated with the method Sakina uses for {esc(city)}, so they '
+                'may differ slightly from the local calendar or the adhan of a nearby mosque.</p></section>'
+                f'<section class="box"><h2>About prayer times in {esc(city)}</h2><p>This page shows today\'s five '
+                f'daily prayer times in {esc(city)}, {esc(country)}: Fajr, Dhuhr, Asr, Maghrib and Isha, in local '
+                'time. They are loaded when you open the page from the AlAdhan service using the city\'s '
+                'coordinates, together with today\'s Hijri date, so there is no fixed table that can go out of '
+                f'date.</p><details class="monthly-shell"><summary>Prayer times in {esc(city)} this month</summary>'
+                '<div id="monthlyTimes"><p class="muted">Preparing this month\'s table…</p></div></details></section>'
+                f'<section class="box"><h2>Questions</h2><h3>Do the prayer times in {esc(city)} change every day?</h3>'
+                '<p>Yes. Today\'s data is loaded each time you open the page.</p><h3>Which prayers are shown?</h3>'
+                '<p>Fajr, Dhuhr, Asr, Maghrib and Isha.</p></section>'
+                + (f'<section class="box"><h2>Other cities</h2><div class="links">{near_links}</div></section>'
+                   if near_links else ""))
+        pages.append(make_page(
+            ctx, path=f"en/prayer-times/{slug}", alt=f"prayer-times/{slug}",
+            title=f"Prayer Times Today in {city} | Sakina",
+            description=(f"Today's prayer times in {city}, {country}: Fajr, Dhuhr, Asr, Maghrib and Isha, with the "
+                         "Hijri date and this month's table, updated when you open the page.",
+                         f"Today's prayer times in {city}, {country}: Fajr, Dhuhr, Asr, Maghrib and Isha, with "
+                         "the Hijri date and this month's table."),
+            h1=f"Prayer Times Today in {city}",
+            intro=f"<p>This page shows the current prayer times in {esc(city)} when you open it: Fajr, Dhuhr, "
+                  "Asr, Maghrib and Isha.</p>",
+            body=body, trail=[HOME_TRAIL, ("/en/prayer-times/", "Prayer times"), (None, city)],
+            cta=CTA.format(text="Prayer times with adhan alerts in the Sakina app", href="/#prayer"),
+            links=[("/en/", "Sakina Quran"), ("/en/prayer-times/", "Prayer times"), ("/en/adhkar/", "Daily adhkar")],
+            preconnect=[("https://api.aladhan.com", False)],
+            sitemap=ar_sitemap(ctx, f"prayer-times/{slug}")))
+    return pages
+
+
+RUQYAH = [  # (title, reference, surah, first ayah, last ayah)
+    ("Surah Al-Fatiha", "Al-Fatiha 1–7", 1, 1, 7),
+    ("Ayat al-Kursi", "Al-Baqarah 255", 2, 255, 255),
+    ("The last two verses of Surah Al-Baqarah", "Al-Baqarah 285–286", 2, 285, 286),
+    ("Surah Al-Ikhlas", "Al-Ikhlas 1–4", 112, 1, 4),
+    ("Surah Al-Falaq", "Al-Falaq 1–5", 113, 1, 5),
+    ("Surah An-Nas", "An-Nas 1–6", 114, 1, 6),
+]
+
+
+def build_misc(ctx: Ctx) -> list[dict]:
+    pages = []
+    # Ruqyah
+    parts = []
+    for title, ref, s, a1, a2 in RUQYAH:
+        ayahs = " ".join(f'{esc(a["text"])} ﴿{ar_num(a["n"])}﴾' for a in ctx.quran[s]["ayahs"] if a1 <= a["n"] <= a2)
+        parts.append(f'<h3>{esc(title)} <small class="muted">({esc(ref)})</small></h3>'
+                     f'<p class="quran" lang="ar" dir="rtl">{ayahs}</p>')
+    body = ('<section class="box"><h2>Verses and surahs of the ruqyah</h2><ul>'
+            + "".join(f"<li>{esc(t)}</li>" for t, *_ in RUQYAH)
+            + '</ul><p><a href="/#ruqyah">Start the ruqyah in the Sakina player →</a></p></section>'
+            '<section class="box"><h2>The ruqyah from the Quran, in Arabic</h2><p>The verses are read in this '
+            'order, and the last three surahs (Al-Ikhlas, Al-Falaq and An-Nas) are repeated three times.</p>'
+            + "".join(parts)
+            + '<p class="muted">Quran text: Uthmani script, Hafs narration, from the '
+            '<a href="https://tanzil.net/" target="_blank" rel="noopener noreferrer">Tanzil Project</a> '
+            '(CC BY 3.0), unchanged.</p></section>'
+            '<section class="box"><h2>Listen to the ruqyah</h2><p>You can also listen to a continuous ruqyah '
+            'stream on <a href="/en/radio/ruqyah/">Ruqyah Radio</a>.</p></section>')
+    pages.append(make_page(
+        ctx, path="en/ruqyah", alt="ruqyah",
+        title="Ruqyah from the Quran: Read and Listen | Sakina",
+        description="The ruqyah from the Holy Quran: Al-Fatiha, Ayat al-Kursi, the end of Al-Baqarah and the last "
+                    "three surahs, in Arabic, with a player to listen and repeat.",
+        h1="Ruqyah from the Quran: Read and Listen",
+        intro="<p>Sakina has a ruqyah section that brings reading and listening together, with a choice of reciter "
+              "and repeat options, all on one page.</p>",
+        body=body, trail=[HOME_TRAIL, (None, "Ruqyah")],
+        cta=CTA.format(text="The ruqyah with a reciter of your choice and repeat", href="/#ruqyah"),
+        links=[("/en/", "Sakina Quran"), ("/en/radio/ruqyah/", "Ruqyah Radio"), ("/en/adhkar/", "Daily adhkar")],
+        sitemap=ar_sitemap(ctx, "ruqyah")))
+
+    # Quran
+    qmain = ctx.pages["quran"]["main_html"]
+    popular_r = [r for r in re.findall(r'<a href="/reciters/([^/"]+)/">', qmain) if r in ctx.reciters][:16]
+    rlinks = "".join(f'<a href="/en/reciters/{r}/">{esc(ctx.rname(r))}</a>' for r in dict.fromkeys(popular_r))
+    slinks = "".join(f'<a href="/en/surahs/{s}/">Surah {esc(ctx.sname(s))}</a>' for s in POPULAR_SURAHS)
+    pages.append(make_page(
+        ctx, path="en/quran", alt="quran",
+        title="Read and Listen to the Holy Quran Online | Sakina",
+        description="Read the Holy Quran in the Madinah Mushaf and listen to every surah by well-known reciters "
+                    "in the Hafs narration. Free, with no ads and no account.",
+        h1="Read and Listen to the Holy Quran",
+        intro=('<p>Read the Holy Quran in the electronic Mushaf, or choose a surah and a reciter to listen from the '
+               'pages below.</p><p class="quran-entries"><a class="chip primary" href="/?quran=read#quran">Open the '
+               'e-Mushaf</a> <a class="chip" href="/mushaf/" hreflang="ar">Madinah Mushaf, all 604 pages</a></p>'),
+        body=(f'<section><h2>Well-known reciters</h2><div class="links">{rlinks}</div>'
+              '<p><a href="/en/reciters/">All reciters →</a></p></section>'
+              f'<section><h2>Popular surahs</h2><div class="links">{slinks}</div>'
+              '<p><a href="/en/surahs/">All 114 surahs →</a></p></section>'),
+        trail=[HOME_TRAIL, (None, "The Holy Quran")],
+        cta=CTA.format(text="The whole Quran by more than 220 reciters, with continuous play", href="/#quran"),
+        links=[("/en/", "Sakina Quran"), ("/en/surahs/", "Surahs"), ("/en/reciters/", "Reciters")],
+        sitemap=ar_sitemap(ctx, "quran")))
+
+    # About
+    pages.append(make_page(
+        ctx, path="en/about", alt="about", page_type="AboutPage",
+        title="About Sakina Quran: a Free Quran Website with No Ads",
+        description="Sakina Quran is a free Quran website with no ads and no account: live Quran radio, recitations "
+                    "by more than 220 reciters, ruqyah, adhkar and prayer times.",
+        h1="About Sakina Quran",
+        intro="<p>Sakina Quran is a free website that makes it easy to listen to and read the Holy Quran, live "
+              "Quran radio, the ruqyah, the daily adhkar and prayer times, through a simple and fast interface.</p>",
+        body=('<section class="box"><h2>What is Sakina Quran?</h2><p>A free website with no ads and no account, '
+              'made as an ongoing charity (sadaqa jariya). It brings together the heritage live Quran radio stations '
+              'of Cairo (on air since 1964), Riyadh and Sharjah; recitations by more than 220 reciters in the Hafs '
+              'narration from Asim only; the Madinah Mushaf with all 604 pages; the surah text in sync with the verse '
+              'being recited where timings are available; and the ruqyah, adhkar and prayer times. It can be '
+              'installed as an app on your home screen (PWA).</p></section>'
+              '<section class="box"><h2>What Sakina offers</h2><ul><li>Listening to the Holy Quran by many '
+              'reciters.</li><li>Dedicated pages for reciters, surahs and popular recitations.</li><li>Holy Quran '
+              'Radio from Cairo, Sharjah and Riyadh.</li><li>The ruqyah, to read and to listen.</li><li>Morning, '
+              'evening, sleep and after-prayer adhkar.</li><li>Prayer times for a number of cities.</li></ul></section>'
+              '<section class="box"><h2>Sources</h2><p>Recitations and reciter radios come from '
+              '<a href="https://mp3quran.net/" target="_blank" rel="noopener noreferrer">MP3Quran</a>; the Quran '
+              'text from the <a href="https://tanzil.net/" target="_blank" rel="noopener noreferrer">Tanzil '
+              'Project</a>; the adhkar from Hisn al-Muslim; prayer times from the AlAdhan service. See the full '
+              '<a href="/sources/" hreflang="ar">sources page (Arabic)</a>.</p></section>'
+              '<section class="box"><h2>Languages</h2><p>Sakina is an Arabic website first. These English pages '
+              'cover the radio, surahs, reciters, ruqyah, adhkar and prayer times; the Sakina player itself is in '
+              'Arabic for now.</p></section>'),
+        trail=[HOME_TRAIL, (None, "About")],
+        links=[("/en/", "Sakina Quran"), ("/en/quran/", "The Holy Quran"), ("/en/radio/", "Live Quran radio")],
+        sitemap=ar_sitemap(ctx, "about")))
+
+    # Home
+    sections = [("/en/surahs/", "Surahs", "All 114 surahs, to listen to and read."),
+                ("/en/reciters/", "Reciters", "Recitations by famous reciters."),
+                ("/en/radio/", "Live radio", "Quran radio from Cairo, Riyadh and Sharjah."),
+                ("/en/ruqyah/", "Ruqyah", "The ruqyah verses, to read and to listen."),
+                ("/en/adhkar/", "Adhkar", "Morning, evening and sleep adhkar with a counter."),
+                ("/en/prayer-times/", "Prayer times", "Today's prayer times by city.")]
+    home_body = ('<section class="box"><h2>Live Quran radio</h2>' + station_cards(ctx) + "</section>"
+                 '<section class="box"><h2>Explore Sakina</h2><div class="grid">'
+                 + "".join(f'<a class="card" href="{h}"><b>{esc(t)}</b><small>{esc(d)}</small></a>'
+                           for h, t, d in sections) + "</div></section>"
+                 f'<section class="box"><h2>Popular surahs</h2><div class="links">{slinks}</div></section>'
+                 f'<section class="box"><h2>Well-known reciters</h2><div class="links">{rlinks}</div></section>'
+                 '<section class="box"><h2>The Sakina player</h2><p>The full Sakina player has every surah by more '
+                 'than 220 reciters, continuous play, a sleep timer and lock-screen controls. Its interface is in '
+                 'Arabic for now.</p><p><a class="chip primary" href="/#radio">Open the Sakina player</a></p></section>')
+    pages.append(make_page(
+        ctx, path="en", alt="",
+        title="Sakina Quran: Listen to the Quran and Live Quran Radio",
+        description="Free Quran website with no ads: live Quran radio from Cairo, Riyadh and Sharjah, surahs in MP3 "
+                    "by famous reciters, ruqyah, adhkar and prayer times.",
+        h1="Sakina Quran: Listen to the Holy Quran",
+        intro="<p>A free Quran website with no ads and no account, made as an ongoing charity. Listen to live Quran "
+              "radio, recitations by well-known reciters in the Hafs narration, the ruqyah and the daily adhkar, "
+              "and check today's prayer times.</p>",
+        body=home_body, trail=[(None, "Sakina Quran")],
+        links=[("/en/surahs/", "Surahs"), ("/en/reciters/", "Reciters"), ("/en/about/", "About Sakina")],
+        preconnect=[("https://stream.radiojar.com", False)],
+        sitemap={"lastmod": LASTMOD, "priority": "1.0"}))
+    return pages
+
+
+def build(data: dict, registries: dict) -> list[dict]:
+    ctx = Ctx(data, registries)
+    pages = (build_misc(ctx) + build_surahs(ctx) + build_reciters(ctx) + build_radio(ctx)
+             + build_adhkar(ctx) + build_prayer(ctx))
+    for i, p in enumerate(pages):
+        p["sitemap"]["order"] = 100000 + i
+    return pages

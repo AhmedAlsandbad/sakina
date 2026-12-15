@@ -163,10 +163,12 @@ def main() -> int:
             attrs = html_tag.group(1)
             lang = attr_value(attrs, "lang")
             direction = attr_value(attrs, "dir")
-            if lang != "ar":
-                errors.append(f"{rel}: expected html lang=\"ar\", found {lang!r}")
-            if direction != "rtl":
-                errors.append(f"{rel}: expected html dir=\"rtl\", found {direction!r}")
+            # Arabic is the default; English pages live under /en/ (LTR).
+            want_lang, want_dir = ("en", "ltr") if rel.startswith("/en/") else ("ar", "rtl")
+            if lang != want_lang:
+                errors.append(f"{rel}: expected html lang=\"{want_lang}\", found {lang!r}")
+            if direction != want_dir:
+                errors.append(f"{rel}: expected html dir=\"{want_dir}\", found {direction!r}")
 
         if FOREIGN_HOST_RE.search(html):
             errors.append(f"{rel}: references github.io or plain-http sakinaquran.net (splits indexing signals)")

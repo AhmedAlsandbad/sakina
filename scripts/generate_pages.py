@@ -42,6 +42,7 @@ DATA = ROOT / "scripts" / "data"
 SITE = "https://sakinaquran.net"
 sys.path.insert(0, str(ROOT / "scripts"))
 import version_assets  # noqa: E402
+import en_pages  # noqa: E402
 
 
 def asset_v(path: str) -> str:
@@ -214,6 +215,34 @@ SHARE_ROW = (
     '<span>مشاركة</span></button>'
     f'<button type="button" class="seo-share-btn" data-copy-link>{LINK_ICON}'
     '<span>نسخ الرابط</span></button></div>')
+SHARE_ROW_EN = (
+    '<div class="seo-share">'
+    f'<button type="button" class="seo-share-btn" data-share>{SHARE_ICON}'
+    '<span>Share</span></button>'
+    f'<button type="button" class="seo-share-btn" data-copy-link>{LINK_ICON}'
+    '<span>Copy link</span></button></div>')
+
+# Language switch (EN / ع) added to every page's header, just before the
+# header closes. Arabic is the default; an Arabic page with an English twin
+# links to it, otherwise to the English home. Inline style keeps it out of
+# the CSS budgets.
+SWITCH_STYLE = "font:600 13px system-ui,sans-serif;text-decoration:none"
+HEADER_END_RE = re.compile(r"(\s*</div>\s*</div></header>)\s*$")
+
+
+def lang_switch(href: str, to_en: bool) -> str:
+    if to_en:
+        return (f'<a class="icon-btn lang-switch" href="{href}" hreflang="en" lang="en" '
+                f'aria-label="English version" title="English" style="{SWITCH_STYLE}">EN</a>')
+    return (f'<a class="icon-btn lang-switch" href="{href}" hreflang="ar" lang="ar" '
+            f'aria-label="النسخة العربية" title="العربية" style="{SWITCH_STYLE}">ع</a>')
+
+
+def add_switch(header: str, switch: str) -> str:
+    out, n = HEADER_END_RE.subn(lambda m: switch + m.group(1), header.rstrip("\n"), count=1)
+    if n != 1:
+        raise ValueError("header has no closing </div></div></header> for the language switch")
+    return out + "\n"
 
 
 # Which bottom tab / top link is "current" for a page, by its first path
@@ -225,6 +254,9 @@ TOP_SECTION = {"mushaf": "quran"}
 
 
 def mark_current(html: str, path: str) -> str:
+    prefix = ""
+    if path == "en" or path.startswith("en/"):
+        path, prefix = path[3:], "en/"
     seg = path.split("/", 1)[0]
     nav = DOCK_SECTION.get(seg)
     if nav:
@@ -232,16 +264,25 @@ def mark_current(html: str, path: str) -> str:
                             f'data-nav="{nav}" aria-current="page">', 1)
     top = TOP_SECTION.get(seg, seg) if seg in DOCK_SECTION else None
     if top:
-        html = re.sub(r'(<nav class="tabs-top"[^>]*>.*?<a href="/' + re.escape(top)
+        html = re.sub(r'(<nav class="tabs-top"[^>]*>.*?<a href="/' + prefix + re.escape(top)
                       + r'/")', r'\1 aria-current="page"', html, count=1, flags=re.S)
     return html
 
 
-def render_page(page: dict, shell: dict, content: dict) -> str:
+def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = frozenset()) -> str:
     og, tw = page["og"], page["twitter"]
+    en = page.get("lang") == "en"
+    if en:
+        ar_url = SITE + "/" + (page["alt"] + "/" if page["alt"] else "")
+        en_url = page["canonical"]
+        switch = lang_switch("/" + (page["alt"] + "/" if page["alt"] else ""), to_en=False)
+    else:
+        ar_url = page["canonical"]
+        en_url = SITE + "/en/" + page["path"] + "/" if page["path"] in en_twins else None
+        switch = lang_switch(en_url[len(SITE):] if en_url else "/en/", to_en=True)
     head = [
         "<!doctype html>",
-        '<html lang="ar" dir="rtl">',
+        '<html lang="en" dir="ltr">' if en else '<html lang="ar" dir="rtl">',
         "<head>",
         '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
@@ -250,6 +291,10 @@ def render_page(page: dict, shell: dict, content: dict) -> str:
         f'<meta name="robots" content="{esc(page["robots"])}">',
         f'<link rel="canonical" href="{esc(page["canonical"])}">',
     ]
+    if en_url:
+        head += [f'<link rel="alternate" hreflang="ar" href="{esc(ar_url)}">',
+                 f'<link rel="alternate" hreflang="en" href="{esc(en_url)}">',
+                 f'<link rel="alternate" hreflang="x-default" href="{esc(ar_url)}">']
     # og:type/og:title are required by the Open Graph protocol; fall back to
     # website/<title> rather than omitting them (66 pages shipped without
     # og:type and 40 without og:title before the Phase A sweep).
@@ -266,8 +311,9 @@ def render_page(page: dict, shell: dict, content: dict) -> str:
         '<meta property="og:image:width" content="1200">',
         '<meta property="og:image:height" content="630">',
         f'<meta property="og:image:alt" content="{esc(og["title"] or page["title"])}">',
-        '<meta property="og:site_name" content="سكينة قرآن">',
-        '<meta property="og:locale" content="ar_AR">',
+        '<meta property="og:site_name" content="Sakina Quran">' if en
+        else '<meta property="og:site_name" content="سكينة قرآن">',
+        '<meta property="og:locale" content="en_US">' if en else '<meta property="og:locale" content="ar_AR">',
         '<meta name="twitter:card" content="summary_large_image">',
         f'<meta name="twitter:title" content="{esc(tw["title"])}">',
         f'<meta name="twitter:description" content="{esc(tw["description"])}">',
@@ -282,22 +328,23 @@ def render_page(page: dict, shell: dict, content: dict) -> str:
         for href, cors in page["preconnect"])
     assets = fill(HEAD_ASSETS.replace("{preconnect}", preconnect)).replace("{fonts}", fonts_inline())
     extra = "".join(fill(line) + "\n" for line in page["head_extra"])
-    header = mark_current(fill(shell["headers"][page["shell"]["header"]]), page["path"])
+    header = add_switch(mark_current(fill(shell["headers"][page["shell"]["header"]]), page["path"]), switch)
     footer = fill(shell["footers"][page["shell"]["footer"]])
-    dock = mark_current(fill(shell["dock"]), page["path"]) if page["shell"]["dock"] else ""
+    dock_html = shell["dock_en"] if en else shell["dock"]
+    dock = mark_current(fill(dock_html), page["path"]) if page["shell"]["dock"] else ""
     seo_js = f'<script src="/seo.js?v={asset_v("/seo.js")}" defer></script>\n'
     tail = ("\n" + dock + seo_js) if dock else ("\n" + seo_js)
     main_html = expand_content(page["main_html"], content)
     if main_html.count("</h1>") == 1:
-        main_html = main_html.replace("</h1>", "</h1>" + SHARE_ROW, 1)
+        main_html = main_html.replace("</h1>", "</h1>" + (SHARE_ROW_EN if en else SHARE_ROW), 1)
     return ("\n".join(head) + "\n" + assets + extra + "</head>\n"
-            '<body class="seo-page">\n' + header + main_html
+            f'<body class="seo-page"{page.get("body_attrs", "")}>\n' + header + main_html
             + footer + tail + "</body>\n</html>\n")
 
 
-def render_sitemap(data: dict) -> str:
+def render_sitemap(data: dict, en: list[dict] = ()) -> str:
     entries = [(data["home_sitemap"], SITE + "/")]
-    entries += [(p["sitemap"], SITE + "/" + p["path"] + "/") for p in data["pages"]]
+    entries += [(p["sitemap"], SITE + "/" + p["path"] + "/") for p in list(data["pages"]) + list(en)]
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              "<!-- IndexNow enabled for changed URL discovery. -->",
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -444,6 +491,25 @@ def validate(data: dict, registries: dict) -> list[str]:
     return errors
 
 
+def validate_en(en: list[dict], data: dict) -> list[str]:
+    errors, seen_titles = [], {}
+    ar_paths = {p["path"] for p in data["pages"]}
+    for p in en:
+        where = p["path"]
+        if p["alt"] and p["alt"] not in ar_paths:
+            errors.append(f"{where}: Arabic twin {p['alt']} missing")
+        if p["canonical"] != f"{SITE}/{where}/" or p["og"]["url"] != p["canonical"]:
+            errors.append(f"{where}: canonical/og:url mismatch")
+        if p["main_html"].count("</h1>") != 1:
+            errors.append(f"{where}: expected exactly one </h1>")
+        if re.search(r'href="/(?!en/|#|\?|mushaf/|privacy/|contact/|terms/|sources/)[a-z]', p["main_html"]):
+            errors.append(f"{where}: links to an Arabic page without hreflang")
+        if p["title"] in seen_titles:
+            errors.append(f"{where}: duplicate title with {seen_titles[p['title']]}")
+        seen_titles[p["title"]] = where
+    return errors
+
+
 def main() -> int:
     check = "--check" in sys.argv
     data = json.loads((DATA / "pages.json").read_text(encoding="utf-8"))
@@ -452,8 +518,15 @@ def main() -> int:
 
     errors = validate(data, registries)
     content = load_content()
-    outputs = {f"{p['path']}/index.html": render_page(p, shell, content) for p in data["pages"]}
-    outputs["sitemap.xml"] = render_sitemap(data)
+    en = en_pages.build(data, registries)
+    shell["headers"]["en"] = en_pages.en_header(shell)
+    shell["footers"]["en"] = en_pages.en_footer(shell)
+    shell["dock_en"] = en_pages.en_dock(shell)
+    twins = {p["alt"] for p in en}
+    errors += validate_en(en, data)
+    outputs = {f"{p['path']}/index.html": render_page(p, shell, content, twins) for p in data["pages"]}
+    outputs.update({f"{p['path']}/index.html": render_page(p, shell, content) for p in en})
+    outputs["sitemap.xml"] = render_sitemap(data, en)
     for rel in ("index.html", "404.html"):
         outputs[rel] = sync_fonts(rel)
 

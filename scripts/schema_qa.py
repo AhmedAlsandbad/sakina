@@ -51,13 +51,19 @@ def ref_ids(value) -> set[str]:
     return out
 
 
-def is_surah_detail(path: Path) -> bool:
+def page_parts(path: Path) -> tuple:
+    """Path parts with the /en/ language prefix removed (same rules for both)."""
     parts = path.relative_to(ROOT).parts
+    return parts[1:] if parts and parts[0] == "en" else parts
+
+
+def is_surah_detail(path: Path) -> bool:
+    parts = page_parts(path)
     return len(parts) == 3 and parts[0] == "surahs" and parts[2] == "index.html"
 
 
 def is_reciter_surah_detail(path: Path) -> bool:
-    parts = path.relative_to(ROOT).parts
+    parts = page_parts(path)
     return len(parts) == 4 and parts[0] == "reciters" and parts[3] == "index.html"
 
 

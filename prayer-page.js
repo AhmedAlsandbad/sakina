@@ -36,16 +36,19 @@
   };
 
   const parts = location.pathname.split("/").filter(Boolean);
-  const key = parts[1] || "";
+  const key = parts[parts.indexOf("prayer-times") + 1] || "";
+  // English pages (/en/prayer-times/...) reuse this script with English labels.
+  const EN = document.documentElement.lang === "en";
   const cfg = cfgs[key];
   if (!cfg) return;
 
   const AR = "٠١٢٣٤٥٦٧٨٩";
-  const ard = s => String(s).replace(/\d/g, d => AR[d]);
+  const ard = s => EN ? String(s) : String(s).replace(/\d/g, d => AR[d]);
   const prayers = [
     ["Fajr", "الفجر"], ["Dhuhr", "الظهر"], ["Asr", "العصر"],
     ["Maghrib", "المغرب"], ["Isha", "العشاء"]
-  ];
+  ].map(([k, n]) => [k, EN ? k : n]);
+  const methodNameEn = { 16: "Dubai", 5: "Egyptian General Authority of Survey", 4: "Umm al-Qura", 10: "Qatar", 9: "Kuwait", 23: "Jordan Ministry of Awqaf", 8: "Gulf Region", 21: "Morocco", 19: "Algeria", 18: "Tunisia" };
   const methodName = { 16: "دبي", 5: "الهيئة المصرية العامة للمساحة", 4: "أم القرى", 10: "قطر", 9: "الكويت", 23: "وزارة الأوقاف الأردنية", 8: "منطقة الخليج", 21: "المغرب", 19: "الجزائر", 18: "تونس" };
 
   const cityDate = () => {
@@ -57,12 +60,15 @@
     const clean = String(value || "").replace(/\s*\(.+\)\s*$/, "").trim();
     const [hh, mm] = clean.split(":").map(Number);
     if (!Number.isFinite(hh) || !Number.isFinite(mm)) return clean;
-    const period = hh >= 12 ? "م" : "ص";
+    const period = EN ? (hh >= 12 ? "PM" : "AM") : (hh >= 12 ? "م" : "ص");
     const h = ((hh + 11) % 12) + 1;
     return `${ard(h)}:${ard(String(mm).padStart(2, "0"))} ${period}`;
   };
 
   const GREG_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+  const GREG_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const method = () => (EN ? methodNameEn : methodName)[cfg.method];
+  const cityName = EN ? (status.dataset.city || cfg.name) : cfg.name;
   let timings = null, nextTimer = 0;
   const minsOf = v => { const [hh, mm] = String(v || "").replace(/\s*\(.+\)\s*$/, "").split(":").map(Number); return hh * 60 + mm; };
   const nowMinsInCity = () => {
@@ -85,14 +91,14 @@
       if (!isNext) { left.textContent = ""; return; }
       let diff = Math.round(minsOf(timings[k]) - now); if (diff < 0) diff += 1440;
       const hh = Math.floor(diff / 60), mm = diff % 60;
-      left.textContent = "بعد " + (hh ? ard(hh) + " س و" : "") + ard(mm) + " د";
+      left.textContent = EN ? "in " + (hh ? hh + " h " : "") + mm + " min" : "بعد " + (hh ? ard(hh) + " س و" : "") + ard(mm) + " د";
     });
     nextTimer = setTimeout(markNext, 30000);
   }
   document.addEventListener("visibilitychange", () => { if (!document.hidden) markNext(); });
 
   async function load() {
-    status.textContent = "جارٍ تحميل المواقيت…";
+    status.textContent = EN ? "Loading prayer times…" : "جارٍ تحميل المواقيت…";
     times.innerHTML = "";
     try {
       const url = `https://api.aladhan.com/v1/timings/${cityDate()}?latitude=${cfg.lat}&longitude=${cfg.lng}&method=${cfg.method}`;
@@ -104,17 +110,25 @@
       const h = d.date && d.date.hijri;
       const g = d.date && d.date.gregorian;
       const dateBits = [];
-      if (h) dateBits.push(`${ard(h.day)} ${h.month && h.month.ar ? h.month.ar : ""} ${ard(h.year)} هـ`);
-      if (g) dateBits.push(`${ard(g.day)} ${GREG_AR[(+(g.month && g.month.number) || 0) - 1] || ""} ${ard(g.year)} م`.replace(/\s+/g, " "));
-      status.textContent = dateBits.join("، الموافق ") || `مواقيت اليوم في ${cfg.name}`;
+      if (EN) {
+        if (g) dateBits.push(`${g.day} ${GREG_EN[(+(g.month && g.month.number) || 0) - 1] || ""} ${g.year}`.replace(/\s+/g, " "));
+        if (h) dateBits.push(`${h.day} ${h.month && h.month.en ? h.month.en : ""} ${h.year} AH`.replace(/\s+/g, " "));
+        status.textContent = dateBits.join(" · ") || `Today's prayer times in ${cityName}`;
+      } else {
+        if (h) dateBits.push(`${ard(h.day)} ${h.month && h.month.ar ? h.month.ar : ""} ${ard(h.year)} هـ`);
+        if (g) dateBits.push(`${ard(g.day)} ${GREG_AR[(+(g.month && g.month.number) || 0) - 1] || ""} ${ard(g.year)} م`.replace(/\s+/g, " "));
+        status.textContent = dateBits.join("، الموافق ") || `مواقيت اليوم في ${cfg.name}`;
+      }
       times.innerHTML = prayers.map(([k, n]) => `<div class="time" data-p="${k}"><b>${n}</b><span>${to12(d.timings[k])}</span><small class="left" aria-live="off"></small></div>`).join("");
       timings = d.timings;
       markNext();
       const note = document.querySelector(".seo-content .box .muted:last-child");
-      if (note && /تُحسب|تحسب|طريقة/.test(note.textContent)) note.textContent = `طريقة الحساب: ${methodName[cfg.method]}. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي أو أذان المسجد القريب.`;
+      if (note && EN && /calculated|method/i.test(note.textContent)) note.textContent = `Calculation method: ${method()}. Times may differ by a minute or two from the official calendar or your local mosque's adhan.`;
+      else if (note && /تُحسب|تحسب|طريقة/.test(note.textContent)) note.textContent = `طريقة الحساب: ${methodName[cfg.method]}. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي أو أذان المسجد القريب.`;
     } catch (e) {
-      status.textContent = "تعذّر تحميل المواقيت الآن.";
-      times.innerHTML = '<div class="empty">تحقق من الاتصال ثم <button class="link-btn" id="prayerRetry" type="button">أعد المحاولة</button></div>';
+      status.textContent = EN ? "Couldn't load the prayer times right now." : "تعذّر تحميل المواقيت الآن.";
+      times.innerHTML = EN ? '<div class="empty">Check your connection, then <button class="link-btn" id="prayerRetry" type="button">try again</button></div>'
+        : '<div class="empty">تحقق من الاتصال ثم <button class="link-btn" id="prayerRetry" type="button">أعد المحاولة</button></div>';
       const b = document.getElementById("prayerRetry");
       if (b) b.onclick = load;
     }
@@ -136,16 +150,17 @@
       const j = await r.json();
       const days = (j && j.data) || [];
       if (!days.length) throw new Error("empty");
-      const head = "<tr><th>اليوم</th><th>هجري</th>" + prayers.map(([, n]) => `<th>${n}</th>`).join("") + "</tr>";
+      const head = (EN ? "<tr><th>Day</th><th>Hijri</th>" : "<tr><th>اليوم</th><th>هجري</th>") + prayers.map(([, n]) => `<th>${n}</th>`).join("") + "</tr>";
       const rows = days.map(d => {
         const g = d.date && d.date.gregorian, h = d.date && d.date.hijri;
         const cells = prayers.map(([k]) => `<td>${to12(d.timings[k])}</td>`).join("");
-        return `<tr><td>${ard(g ? g.day : "")}</td><td>${ard(h ? h.day : "")} ${h && h.month ? h.month.ar : ""}</td>${cells}</tr>`;
+        return `<tr><td>${ard(g ? g.day : "")}</td><td>${ard(h ? h.day : "")} ${h && h.month ? (EN ? h.month.en : h.month.ar) : ""}</td>${cells}</tr>`;
       }).join("");
-      monthlyBox.innerHTML = `<div class="monthly-wrap"><table class="monthly"><thead>${head}</thead><tbody>${rows}</tbody></table></div><p class="muted">طريقة الحساب: ${methodName[cfg.method]}. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي المحلي.</p>`;
+      monthlyBox.innerHTML = `<div class="monthly-wrap"><table class="monthly"><thead>${head}</thead><tbody>${rows}</tbody></table></div><p class="muted">${EN ? `Calculation method: ${method()}. Times may differ by a minute or two from the official local calendar.` : `طريقة الحساب: ${methodName[cfg.method]}. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي المحلي.`}</p>`;
     } catch (e) {
       monthlyLoaded = false;
-      monthlyBox.innerHTML = '<p class="muted">تعذّر تحميل جدول الشهر الآن. أغلق القسم وافتحه للمحاولة مرة أخرى.</p>';
+      monthlyBox.innerHTML = EN ? '<p class="muted">Couldn\'t load this month\'s table right now. Close the section and open it again to retry.</p>'
+        : '<p class="muted">تعذّر تحميل جدول الشهر الآن. أغلق القسم وافتحه للمحاولة مرة أخرى.</p>';
     }
   }
   if (monthlyDetails) monthlyDetails.addEventListener("toggle", () => { if (monthlyDetails.open) loadMonthly(); });
