@@ -1,7 +1,10 @@
 /* Content pages: styled audio players (progressive enhancement over <audio controls>) + theme toggle */
 "use strict";
 (() => {
-  const AR = "٠١٢٣٤٥٦٧٨٩", ard = s => String(s).replace(/\d/g, d => AR[d]);
+  // English pages (<html lang="en">, under /en/) use the same runtime with English labels and Latin digits.
+  const EN = document.documentElement.lang === "en", L = (ar, en) => EN ? en : ar;
+  const SITE_NAME = L("سكينة قرآن", "Sakina Quran");
+  const AR = "٠١٢٣٤٥٦٧٨٩", ard = s => EN ? String(s) : String(s).replace(/\d/g, d => AR[d]);
   // Same localStorage cache as app-core.js getJSON ("sakina:" + key -> {t, d}), so subpages and the app share it.
   const cachedJSON = (url, key, maxAgeH) => {
     try { const c = JSON.parse(localStorage.getItem("sakina:" + key)); if (c && Date.now() - c.t < maxAgeH * 3600e3) return Promise.resolve(c.d); } catch (e) {}
@@ -37,9 +40,9 @@
     const live = isLive(src); let title = titleFor(a);
     a.removeAttribute("controls"); a.preload = "none";
     const wrap = document.createElement("div"); wrap.className = "sp";
-    wrap.innerHTML = `<button class="sp-btn" type="button" aria-label="تشغيل ${title}">${IC.play}</button>
-      <div class="sp-body">${live ? '<div class="sp-row"><span class="sp-live">بث مباشر</span><span class="sp-state">اضغط للاستماع</span></div>'
-        : '<div class="sp-row"><span class="t-cur">٠:٠٠</span><input type="range" min="0" max="1000" value="0" aria-label="موضع التلاوة"><span class="t-dur">--:--</span></div><span class="sp-state">اضغط للاستماع</span>'}</div>`;
+    wrap.innerHTML = `<button class="sp-btn" type="button" aria-label="${L("تشغيل ", "Play ")}${title}">${IC.play}</button>
+      <div class="sp-body">${live ? `<div class="sp-row"><span class="sp-live">${L("بث مباشر", "Live")}</span><span class="sp-state">${L("اضغط للاستماع", "Tap to listen")}</span></div>`
+        : `<div class="sp-row"><span class="t-cur">${ard("0:00")}</span><input type="range" min="0" max="1000" value="0" aria-label="${L("موضع التلاوة", "Recitation position")}"><span class="t-dur">--:--</span></div><span class="sp-state">${L("اضغط للاستماع", "Tap to listen")}</span>`}</div>`;
     a.replaceWith(wrap); wrap.appendChild(a);
     const btn = wrap.querySelector(".sp-btn"), state = wrap.querySelector(".sp-state"), bar = wrap.querySelector("input"),
       cur = wrap.querySelector(".t-cur"), dur = wrap.querySelector(".t-dur"), card = wrap.closest(".card");
@@ -47,7 +50,7 @@
       const rb = document.createElement("button");
       rb.type = "button"; rb.className = "sp-repeat"; rb.innerHTML = REPEAT_ICON;
       rb.setAttribute("aria-pressed", String(repeatOne));
-      rb.setAttribute("aria-label", "تكرار السورة الحالية"); rb.title = "تكرار السورة الحالية";
+      rb.setAttribute("aria-label", L("تكرار السورة الحالية", "Repeat this surah")); rb.title = rb.getAttribute("aria-label");
       rb.addEventListener("click", () => {
         repeatOne = !repeatOne;
         try { localStorage.setItem("sakina:repeatOne", JSON.stringify(repeatOne)); } catch (e) {}
@@ -63,9 +66,10 @@
     };
     const set = st => {
       btn.innerHTML = st === "playing" ? IC.pause : st === "loading" ? IC.load : IC.play;
-      btn.setAttribute("aria-label", (st === "playing" ? "إيقاف " : "تشغيل ") + title);
+      btn.setAttribute("aria-label", (st === "playing" ? L("إيقاف ", "Pause ") : L("تشغيل ", "Play ")) + title);
       wrap.classList.toggle("playing", st === "playing"); if (card) card.classList.toggle("on", st !== "idle");
-      if (state) state.textContent = { idle: "اضغط للاستماع", loading: "جارٍ التحميل…", playing: live ? "على الهواء الآن" : "يتم التشغيل", error: "تعذّر التشغيل، حاول مرة أخرى" }[st];
+      if (state) state.textContent = EN ? { idle: "Tap to listen", loading: "Loading…", playing: live ? "On air now" : "Playing", error: "Couldn't play, please try again" }[st]
+        : { idle: "اضغط للاستماع", loading: "جارٍ التحميل…", playing: live ? "على الهواء الآن" : "يتم التشغيل", error: "تعذّر التشغيل، حاول مرة أخرى" }[st];
     };
     let retried = false;
     const retry = () => {
@@ -82,40 +86,41 @@
       else if (a.error || a.networkState === 3 || !a.currentTime) { a.src = src; a.load(); }
       set("loading"); a.play().catch(() => retry());
       if (window.sakinaTrack) window.sakinaTrack("play", { content_type: live ? "station_page" : "surah_page", item_name: title, page: location.pathname });
-      if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title, artist: "سكينة قرآن", artwork: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
+      if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title, artist: SITE_NAME, artwork: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
     });
 
     /* On an individual reciter/surah page, use the provider's actual surah list.
        Keep the original page and reciter while advancing audio in place. */
     const match = src.match(/^(https:\/\/cdn\.mp3quran\.net\/audio\/[^/]+\/r\d+\/)(\d{3})\.mp3$/i);
-    const detailPage = /^\/reciters\/[^/]+\/[^/]+\/$/.test(location.pathname);
+    const detailPage = /^\/(en\/)?reciters\/[^/]+\/[^/]+\/$/.test(location.pathname);
     if (match && detailPage) {
       a.dataset.sequenced = "1";
       const base = match[1]; let number = +match[2], list = [], names = {}, reciterName = "", loadingList = null, listFailed = false, advancing = false;
       const seq = document.createElement("div");
       seq.className = "chips sp-sequence";
-      seq.setAttribute("role", "group"); seq.setAttribute("aria-label", "الانتقال بين السور");
+      seq.setAttribute("role", "group"); seq.setAttribute("aria-label", L("الانتقال بين السور", "Move between surahs"));
       const prev = document.createElement("button"), next = document.createElement("button"), label = document.createElement("span");
       prev.type = next.type = "button"; prev.className = next.className = "chip";
-      prev.textContent = "السورة السابقة"; next.textContent = "السورة التالية";
+      const NEXT = L("السورة التالية", "Next surah"), SURAH = L("سورة ", "Surah "), BY = L(" بصوت ", " by ");
+      prev.textContent = L("السورة السابقة", "Previous surah"); next.textContent = NEXT;
       // The mp3quran catalogues are not fetched at startup: prev/next stay enabled so a
       // click (or first play / ended, below) is what triggers prepare(). Until then the
       // label shows only the surah number already known from the audio URL.
-      label.className = "dim"; label.setAttribute("aria-live", "polite"); label.textContent = "سورة " + ard(number);
+      label.className = "dim"; label.setAttribute("aria-live", "polite"); label.textContent = SURAH + ard(number);
       seq.append(prev, next, label); wrap.after(seq);
       function update() {
         const i = list.indexOf(number);
         prev.disabled = i <= 0; next.disabled = i < 0 || i >= list.length - 1;
-        label.textContent = "سورة " + (names[number] || ard(number)) + (reciterName ? " بصوت " + reciterName : "");
+        label.textContent = SURAH + (names[number] || ard(number)) + (reciterName ? BY + reciterName : "");
       }
       function prepare() {
         if (loadingList) return loadingList;
         listFailed = false;
-        prev.disabled = next.disabled = true; next.textContent = "السورة التالية";
-        label.textContent = "جارٍ تجهيز قائمة السور…";
+        prev.disabled = next.disabled = true; next.textContent = NEXT;
+        label.textContent = L("جارٍ تجهيز قائمة السور…", "Preparing the surah list…");
         loadingList = Promise.all([
-          cachedJSON("https://mp3quran.net/api/v3/reciters?language=ar", "c:reciters", 24),
-          cachedJSON("https://mp3quran.net/api/v3/suwar?language=ar", "c:suwar", 240)
+          cachedJSON("https://mp3quran.net/api/v3/reciters?language=" + L("ar", "eng"), L("c:reciters", "c:reciters:en"), 24),
+          cachedJSON("https://mp3quran.net/api/v3/suwar?language=" + L("ar", "eng"), L("c:suwar", "c:suwar:en"), 240)
         ]).then(([data, surahs]) => {
           let owner, moshaf;
           for (const r of data.reciters || []) { const m = (r.moshaf || []).find(x => x.server === base); if (m) { owner = r; moshaf = m; break; } }
@@ -123,8 +128,8 @@
           list = String(moshaf.surah_list).split(",").map(Number).filter(n => n >= 1 && n <= 114);
           if (!list.includes(number)) throw Error("surah");
           (surahs.suwar || []).forEach(x => { names[x.id] = x.name; });
-          reciterName = owner.name.trim(); update(); return true;
-        }).catch(() => { label.textContent = "تعذّر تحميل قائمة السور. اضغط المحاولة مرة أخرى."; next.textContent = "إعادة المحاولة"; next.disabled = false; loadingList = null; listFailed = true; return false; });
+          reciterName = (EN && document.body.dataset.reciter) || owner.name.trim(); update(); return true;
+        }).catch(() => { label.textContent = L("تعذّر تحميل قائمة السور. اضغط المحاولة مرة أخرى.", "Couldn't load the surah list. Tap try again."); next.textContent = L("إعادة المحاولة", "Try again"); next.disabled = false; loadingList = null; listFailed = true; return false; });
         return loadingList;
       }
       async function advance(delta) {
@@ -137,8 +142,8 @@
           const i = list.indexOf(number), n = list[i + delta];
           if (!n) return;
           number = n; src = base + String(n).padStart(3, "0") + ".mp3";
-          title = "سورة " + (names[n] || ard(n)) + (reciterName ? " بصوت " + reciterName : "");
-          next.textContent = "السورة التالية"; retried = false;
+          title = SURAH + (names[n] || ard(n)) + (reciterName ? BY + reciterName : "");
+          next.textContent = NEXT; retried = false;
           if (current && current !== a) current.pause(); current = a;
           a.pause(); a.src = src; a.load(); update(); set("loading");
           if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title, artist: reciterName, artwork: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
@@ -170,9 +175,9 @@
     }
   });
 
-  if (location.pathname.startsWith("/prayer-times/") && document.getElementById("status") && document.getElementById("times")) {
+  if (/^\/(en\/)?prayer-times\//.test(location.pathname) && document.getElementById("status") && document.getElementById("times")) {
     const s = document.createElement("script");
-    s.src = "/prayer-page.js?v=05156f1c";
+    s.src = "/prayer-page.js?v=0ec5bc28";
     s.defer = true;
     document.head.appendChild(s);
   }
@@ -194,7 +199,7 @@
       current = btn;
       if (!btn.dataset.playLabel) btn.dataset.playLabel = btn.getAttribute("aria-label") || "";
       btn.innerHTML = PAUSE; btn.setAttribute("aria-pressed", "true");
-      if (btn.dataset.playLabel) btn.setAttribute("aria-label", btn.dataset.playLabel.replace(/^تشغيل /, "إيقاف "));
+      if (btn.dataset.playLabel) btn.setAttribute("aria-label", btn.dataset.playLabel.replace(/^تشغيل /, "إيقاف ").replace(/^Play /, "Pause "));
       btn.closest(".station-card")?.classList.add("playing");
       stream.play().catch(() => { reset(btn); current = null; });
     }));
@@ -236,7 +241,7 @@
     btn.addEventListener("click", async () => {
       const url = shareUrl();
       const title = (document.querySelector("h1") || {}).textContent?.trim() || document.title;
-      const text = title + " — سكينة قرآن";
+      const text = title + " — " + SITE_NAME;
       if (btn.hasAttribute("data-share") && navigator.share) {
         try {
           await navigator.share({ title, text, url });
@@ -245,7 +250,7 @@
         } catch (e) { if (e && e.name === "AbortError") return; }
       }
       const ok = await copyText(text + "\n" + url);
-      flashDone(btn, ok ? "تم نسخ الرابط" : "تعذّر النسخ");
+      flashDone(btn, ok ? L("تم نسخ الرابط", "Link copied") : L("تعذّر النسخ", "Couldn't copy"));
       if (ok && window.sakinaTrack) window.sakinaTrack("share", { method: "clipboard", item_name: title, page_path: location.pathname });
     });
   });
@@ -259,7 +264,7 @@
         ? Math.min(tParam, Math.max(0, a.duration - 5)) : tParam;
       try { a.currentTime = target; } catch (e) {}
       const state = a.closest(".sp")?.querySelector(".sp-state");
-      if (state && a.paused) state.textContent = "يبدأ من " + fmt(target) + " · اضغط للاستماع";
+      if (state && a.paused) state.textContent = L("يبدأ من ", "Starts at ") + fmt(target) + L(" · اضغط للاستماع", " · Tap to listen");
     };
     if (a.readyState >= 1) applySeek();
     else { a.addEventListener("loadedmetadata", applySeek, { once: true }); a.load(); }
@@ -288,14 +293,15 @@
     hoInfo = h;
     ho = new Audio(); ho.preload = "auto";
     const bar = document.createElement("div");
-    bar.className = "handoff"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "متابعة الاستماع");
-    bar.innerHTML = `<button class="ho-btn" type="button">${IC.play}</button><span class="ho-copy"><small>تابع الاستماع</small><b></b></span><a class="ho-back" href="">الصفحة</a><button class="ho-x" type="button" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
-    bar.querySelector("b").textContent = h.title || "التلاوة";
-    const back = bar.querySelector(".ho-back"); back.href = h.from || "/"; back.setAttribute("aria-label", "العودة إلى صفحة " + (h.title || "التلاوة"));
+    bar.className = "handoff"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", L("متابعة الاستماع", "Continue listening"));
+    bar.innerHTML = `<button class="ho-btn" type="button">${IC.play}</button><span class="ho-copy"><small>${L("تابع الاستماع", "Continue listening")}</small><b></b></span><a class="ho-back" href="">${L("الصفحة", "Page")}</a><button class="ho-x" type="button" aria-label="${L("إغلاق", "Close")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
+    const REC = L("التلاوة", "Recitation");
+    bar.querySelector("b").textContent = h.title || REC;
+    const back = bar.querySelector(".ho-back"); back.href = h.from || "/"; back.setAttribute("aria-label", L("العودة إلى صفحة ", "Back to the page of ") + (h.title || REC));
     const btn = bar.querySelector(".ho-btn"), small = bar.querySelector("small");
     const paint = st => { btn.innerHTML = st === "playing" ? IC.pause : st === "loading" ? IC.load : IC.play;
-      btn.setAttribute("aria-label", (st === "playing" ? "إيقاف " : "تشغيل ") + (h.title || "التلاوة"));
-      small.textContent = st === "playing" ? "يتم التشغيل" : st === "loading" ? "جارٍ التحميل…" : (h.live || !h.t ? "اضغط لتكمل الاستماع" : "اضغط لتكمل من " + fmt(h.t));
+      btn.setAttribute("aria-label", (st === "playing" ? L("إيقاف ", "Pause ") : L("تشغيل ", "Play ")) + (h.title || REC));
+      small.textContent = st === "playing" ? L("يتم التشغيل", "Playing") : st === "loading" ? L("جارٍ التحميل…", "Loading…") : (h.live || !h.t ? L("اضغط لتكمل الاستماع", "Tap to keep listening") : L("اضغط لتكمل من ", "Tap to resume from ") + fmt(h.t));
       bar.classList.toggle("playing", st === "playing"); };
     let seeked = false;
     const go = () => {
@@ -310,14 +316,14 @@
     ho.addEventListener("playing", () => paint("playing"));
     ho.addEventListener("pause", () => paint("idle"));
     ho.addEventListener("ended", () => bar.remove());
-    ho.addEventListener("error", () => { small.textContent = "تعذّر التشغيل، حاول مرة أخرى"; btn.innerHTML = IC.play; });
+    ho.addEventListener("error", () => { small.textContent = L("تعذّر التشغيل، حاول مرة أخرى", "Couldn't play, please try again"); btn.innerHTML = IC.play; });
     btn.addEventListener("click", () => { if (!ho.paused) { ho.pause(); return; } go().catch(() => paint("idle")); });
     bar.querySelector(".ho-x").addEventListener("click", () => { ho.pause(); ho.removeAttribute("src"); bar.remove(); });
     document.addEventListener("play", e => { if (e.target !== ho && !ho.paused) ho.pause(); }, true);
     document.body.appendChild(bar);
     requestAnimationFrame(() => bar.classList.add("in"));
     paint("idle");
-    if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title: h.title || "سكينة قرآن", artist: "سكينة قرآن", artwork: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
+    if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title: h.title || SITE_NAME, artist: SITE_NAME, artwork: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
     go().catch(() => paint("idle"));
     if (window.sakinaTrack) window.sakinaTrack("listening_handoff", { from: h.from, page: location.pathname, live: !!h.live });
   })();
@@ -325,11 +331,11 @@
   (function adhkarCounter() {
     const boxes = [...document.querySelectorAll(".seo-content .box")].filter(b => b.querySelector(":scope > .count"));
     if (boxes.length < 2) return;
-    const AR = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+    const AR = n => ard(n);
     const toNum = t => {
       const w = String(t).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
       const m = w.match(/\d+/); if (m) return Math.max(1, +m[0]);
-      return /مرتان|مرتين/.test(w) ? 2 : 1;
+      return /مرتان|مرتين|twice/i.test(w) ? 2 : 1;
     };
     const day = new Date().toISOString().slice(0, 10);
     const key = "sakina:seoAdhkar:" + location.pathname;
@@ -342,7 +348,7 @@
     boxes[0].before(top);
     const paintTop = () => {
       const done = boxes.filter(b => b.classList.contains("done")).length;
-      top.querySelector(".txt").textContent = done === boxes.length ? "أتممتها كلها، تقبّل الله" : "أتممت " + AR(done) + " من " + AR(boxes.length);
+      top.querySelector(".txt").textContent = done === boxes.length ? L("أتممتها كلها، تقبّل الله", "All done. May Allah accept it") : L("أتممت ", "Done ") + AR(done) + L(" من ", " of ") + AR(boxes.length);
       top.querySelector("i").style.width = (100 * done / boxes.length) + "%";
     };
     boxes.forEach((box, i) => {
@@ -356,9 +362,9 @@
       const paint = () => {
         const n = Math.min(goal, saved[id] || 0), finished = n >= goal;
         box.classList.toggle("done", finished);
-        btn.textContent = finished ? "تمّ" : (n ? "اضغط للعدّ" : "ابدأ العدّ");
-        btn.setAttribute("aria-label", finished ? "تمّ هذا الذكر، اضغط للإعادة" : "عدّ مرة، " + AR(n) + " من " + AR(goal));
-        lbl.textContent = AR(n) + " من " + AR(goal);
+        btn.textContent = finished ? L("تمّ", "Done") : (n ? L("اضغط للعدّ", "Tap to count") : L("ابدأ العدّ", "Start counting"));
+        btn.setAttribute("aria-label", finished ? L("تمّ هذا الذكر، اضغط للإعادة", "This dhikr is done, tap to reset") : L("عدّ مرة، ", "Count once, ") + AR(n) + L(" من ", " of ") + AR(goal));
+        lbl.textContent = AR(n) + L(" من ", " of ") + AR(goal);
         bar.style.width = (100 * n / goal) + "%";
       };
       btn.addEventListener("click", () => {

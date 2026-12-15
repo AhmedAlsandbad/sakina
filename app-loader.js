@@ -8,6 +8,10 @@
     return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
   }
 
+  var EN = document.documentElement.lang === "en";
+  var INSTALL_LABEL = EN ? "Add Sakina to your home screen" : "إضافة سكينة إلى الشاشة الرئيسية";
+  var INSTALL_TITLE = EN ? "Install Sakina" : "ثبّت سكينة";
+
   function ensureInstallShortcut() {
     if (isStandalone()) return;
     var ua = navigator.userAgent || "";
@@ -17,8 +21,8 @@
     var btn = document.getElementById("installBtn");
     if (btn) {
       btn.hidden = false;
-      btn.setAttribute("aria-label", "إضافة سكينة إلى الشاشة الرئيسية");
-      btn.title = "ثبّت سكينة";
+      btn.setAttribute("aria-label", INSTALL_LABEL);
+      btn.title = INSTALL_TITLE;
       return;
     }
 
@@ -29,8 +33,8 @@
       hb.id = "sakinaInstallShortcut";
       hb.className = "icon-btn";
       hb.type = "button";
-      hb.setAttribute("aria-label", "إضافة سكينة إلى الشاشة الرئيسية");
-      hb.title = "ثبّت سكينة";
+      hb.setAttribute("aria-label", INSTALL_LABEL);
+      hb.title = INSTALL_TITLE;
       hb.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>';
       hb.addEventListener("click", function () {
         try { if (window.sakinaTrack) window.sakinaTrack("pwa_install_shortcut_click", { page_path: location.pathname }); } catch (e) {}
@@ -51,8 +55,8 @@
     fallback.id = "sakinaInstallShortcut";
     fallback.className = "sakina-install-shortcut";
     fallback.type = "button";
-    fallback.setAttribute("aria-label", "إضافة سكينة إلى الشاشة الرئيسية");
-    fallback.title = "ثبّت سكينة";
+    fallback.setAttribute("aria-label", INSTALL_LABEL);
+    fallback.title = INSTALL_TITLE;
     fallback.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>';
     fallback.addEventListener("click", function () {
       try { if (window.sakinaTrack) window.sakinaTrack("pwa_install_shortcut_click", { page_path: location.pathname }); } catch (e) {}

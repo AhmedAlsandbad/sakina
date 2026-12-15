@@ -1,0 +1,675 @@
+{
+ "_meta": {
+  "note": "English names for the /en/ pages. Surah meanings follow Tanzil metadata (name_en) with a few clearer renderings; Quran and adhkar texts are never translated here, they are shown in Arabic.",
+  "surah_meaning_source": "Tanzil quran-data (name_en), CC BY 3.0"
+ },
+ "surahs": {
+  "al-fatiha": {
+   "name": "Al-Fatiha",
+   "meaning": "The Opening"
+  },
+  "al-baqarah": {
+   "name": "Al-Baqarah",
+   "meaning": "The Cow"
+  },
+  "aal-e-imran": {
+   "name": "Aal Imran",
+   "meaning": "The Family of Imraan"
+  },
+  "an-nisa": {
+   "name": "An-Nisa",
+   "meaning": "The Women"
+  },
+  "al-maidah": {
+   "name": "Al-Ma'idah",
+   "meaning": "The Table"
+  },
+  "al-anam": {
+   "name": "Al-An'am",
+   "meaning": "The Cattle"
+  },
+  "al-araf": {
+   "name": "Al-A'raf",
+   "meaning": "The Heights"
+  },
+  "al-anfal": {
+   "name": "Al-Anfal",
+   "meaning": "The Spoils of War"
+  },
+  "at-tawba": {
+   "name": "At-Tawbah",
+   "meaning": "The Repentance"
+  },
+  "yunus": {
+   "name": "Yunus",
+   "meaning": "Jonah"
+  },
+  "hud": {
+   "name": "Hud",
+   "meaning": "Hud"
+  },
+  "yusuf": {
+   "name": "Yusuf",
+   "meaning": "Joseph"
+  },
+  "ar-rad": {
+   "name": "Ar-Ra'd",
+   "meaning": "The Thunder"
+  },
+  "ibrahim": {
+   "name": "Ibrahim",
+   "meaning": "Abraham"
+  },
+  "al-hijr": {
+   "name": "Al-Hijr",
+   "meaning": "The Rock"
+  },
+  "an-nahl": {
+   "name": "An-Nahl",
+   "meaning": "The Bee"
+  },
+  "al-isra": {
+   "name": "Al-Isra",
+   "meaning": "The Night Journey"
+  },
+  "al-kahf": {
+   "name": "Al-Kahf",
+   "meaning": "The Cave"
+  },
+  "maryam": {
+   "name": "Maryam",
+   "meaning": "Mary"
+  },
+  "taha": {
+   "name": "Ta-Ha",
+   "meaning": "Ta-Ha"
+  },
+  "al-anbiya": {
+   "name": "Al-Anbiya",
+   "meaning": "The Prophets"
+  },
+  "al-hajj": {
+   "name": "Al-Hajj",
+   "meaning": "The Pilgrimage"
+  },
+  "al-muminun": {
+   "name": "Al-Mu'minun",
+   "meaning": "The Believers"
+  },
+  "an-nur": {
+   "name": "An-Nur",
+   "meaning": "The Light"
+  },
+  "al-furqan": {
+   "name": "Al-Furqan",
+   "meaning": "The Criterion"
+  },
+  "ash-shuara": {
+   "name": "Ash-Shu'ara",
+   "meaning": "The Poets"
+  },
+  "an-naml": {
+   "name": "An-Naml",
+   "meaning": "The Ant"
+  },
+  "al-qasas": {
+   "name": "Al-Qasas",
+   "meaning": "The Stories"
+  },
+  "al-ankabut": {
+   "name": "Al-Ankabut",
+   "meaning": "The Spider"
+  },
+  "ar-rum": {
+   "name": "Ar-Rum",
+   "meaning": "The Romans"
+  },
+  "luqman": {
+   "name": "Luqman",
+   "meaning": "Luqman"
+  },
+  "as-sajdah": {
+   "name": "As-Sajdah",
+   "meaning": "The Prostration"
+  },
+  "al-ahzab": {
+   "name": "Al-Ahzab",
+   "meaning": "The Clans"
+  },
+  "saba": {
+   "name": "Saba",
+   "meaning": "Sheba"
+  },
+  "fatir": {
+   "name": "Fatir",
+   "meaning": "The Originator"
+  },
+  "ya-sin": {
+   "name": "Ya-Sin",
+   "meaning": "Ya-Sin"
+  },
+  "as-saffat": {
+   "name": "As-Saffat",
+   "meaning": "Those Ranged in Ranks"
+  },
+  "sad": {
+   "name": "Sad",
+   "meaning": "The Letter Sad"
+  },
+  "az-zumar": {
+   "name": "Az-Zumar",
+   "meaning": "The Groups"
+  },
+  "ghafir": {
+   "name": "Ghafir",
+   "meaning": "The Forgiver"
+  },
+  "fussilat": {
+   "name": "Fussilat",
+   "meaning": "Explained in Detail"
+  },
+  "ash-shura": {
+   "name": "Ash-Shura",
+   "meaning": "Consultation"
+  },
+  "az-zukhruf": {
+   "name": "Az-Zukhruf",
+   "meaning": "Ornaments of Gold"
+  },
+  "ad-dukhan": {
+   "name": "Ad-Dukhan",
+   "meaning": "The Smoke"
+  },
+  "al-jathiyah": {
+   "name": "Al-Jathiyah",
+   "meaning": "The Kneeling"
+  },
+  "al-ahqaf": {
+   "name": "Al-Ahqaf",
+   "meaning": "The Dunes"
+  },
+  "muhammad": {
+   "name": "Muhammad",
+   "meaning": "Muhammad"
+  },
+  "al-fath": {
+   "name": "Al-Fath",
+   "meaning": "The Victory"
+  },
+  "al-hujurat": {
+   "name": "Al-Hujurat",
+   "meaning": "The Inner Apartments"
+  },
+  "qaf": {
+   "name": "Qaf",
+   "meaning": "The Letter Qaf"
+  },
+  "adh-dhariyat": {
+   "name": "Adh-Dhariyat",
+   "meaning": "The Winnowing Winds"
+  },
+  "at-tur": {
+   "name": "At-Tur",
+   "meaning": "The Mount"
+  },
+  "an-najm": {
+   "name": "An-Najm",
+   "meaning": "The Star"
+  },
+  "al-qamar": {
+   "name": "Al-Qamar",
+   "meaning": "The Moon"
+  },
+  "ar-rahman": {
+   "name": "Ar-Rahman",
+   "meaning": "The Beneficent"
+  },
+  "al-waqiah": {
+   "name": "Al-Waqi'ah",
+   "meaning": "The Inevitable"
+  },
+  "al-hadid": {
+   "name": "Al-Hadid",
+   "meaning": "The Iron"
+  },
+  "al-mujadila": {
+   "name": "Al-Mujadilah",
+   "meaning": "The Pleading Woman"
+  },
+  "al-hashr": {
+   "name": "Al-Hashr",
+   "meaning": "The Exile"
+  },
+  "al-mumtahanah": {
+   "name": "Al-Mumtahanah",
+   "meaning": "The Woman Examined"
+  },
+  "as-saff": {
+   "name": "As-Saff",
+   "meaning": "The Ranks"
+  },
+  "al-jumuah": {
+   "name": "Al-Jumu'ah",
+   "meaning": "Friday"
+  },
+  "al-munafiqun": {
+   "name": "Al-Munafiqun",
+   "meaning": "The Hypocrites"
+  },
+  "at-taghabun": {
+   "name": "At-Taghabun",
+   "meaning": "Mutual Disillusion"
+  },
+  "at-talaq": {
+   "name": "At-Talaq",
+   "meaning": "Divorce"
+  },
+  "at-tahrim": {
+   "name": "At-Tahrim",
+   "meaning": "The Prohibition"
+  },
+  "al-mulk": {
+   "name": "Al-Mulk",
+   "meaning": "The Sovereignty"
+  },
+  "al-qalam": {
+   "name": "Al-Qalam",
+   "meaning": "The Pen"
+  },
+  "al-haqqah": {
+   "name": "Al-Haqqah",
+   "meaning": "The Reality"
+  },
+  "al-maarij": {
+   "name": "Al-Ma'arij",
+   "meaning": "The Ascending Stairways"
+  },
+  "nuh": {
+   "name": "Nuh",
+   "meaning": "Noah"
+  },
+  "al-jinn": {
+   "name": "Al-Jinn",
+   "meaning": "The Jinn"
+  },
+  "al-muzzammil": {
+   "name": "Al-Muzzammil",
+   "meaning": "The Enshrouded One"
+  },
+  "al-muddaththir": {
+   "name": "Al-Muddaththir",
+   "meaning": "The Cloaked One"
+  },
+  "al-qiyamah": {
+   "name": "Al-Qiyamah",
+   "meaning": "The Resurrection"
+  },
+  "al-insan": {
+   "name": "Al-Insan",
+   "meaning": "Man"
+  },
+  "al-mursalat": {
+   "name": "Al-Mursalat",
+   "meaning": "The Emissaries"
+  },
+  "an-naba": {
+   "name": "An-Naba",
+   "meaning": "The Announcement"
+  },
+  "an-naziat": {
+   "name": "An-Nazi'at",
+   "meaning": "Those Who Pull Out"
+  },
+  "abasa": {
+   "name": "Abasa",
+   "meaning": "He Frowned"
+  },
+  "at-takwir": {
+   "name": "At-Takwir",
+   "meaning": "The Overthrowing"
+  },
+  "al-infitar": {
+   "name": "Al-Infitar",
+   "meaning": "The Cleaving"
+  },
+  "al-mutaffifin": {
+   "name": "Al-Mutaffifin",
+   "meaning": "Defrauding"
+  },
+  "al-inshiqaq": {
+   "name": "Al-Inshiqaq",
+   "meaning": "The Splitting Open"
+  },
+  "al-buruj": {
+   "name": "Al-Buruj",
+   "meaning": "The Constellations"
+  },
+  "at-tariq": {
+   "name": "At-Tariq",
+   "meaning": "The Morning Star"
+  },
+  "al-ala": {
+   "name": "Al-A'la",
+   "meaning": "The Most High"
+  },
+  "al-ghashiyah": {
+   "name": "Al-Ghashiyah",
+   "meaning": "The Overwhelming"
+  },
+  "al-fajr": {
+   "name": "Al-Fajr",
+   "meaning": "The Dawn"
+  },
+  "al-balad": {
+   "name": "Al-Balad",
+   "meaning": "The City"
+  },
+  "ash-shams": {
+   "name": "Ash-Shams",
+   "meaning": "The Sun"
+  },
+  "al-layl": {
+   "name": "Al-Layl",
+   "meaning": "The Night"
+  },
+  "ad-duha": {
+   "name": "Ad-Duha",
+   "meaning": "The Morning Hours"
+  },
+  "ash-sharh": {
+   "name": "Ash-Sharh",
+   "meaning": "The Relief"
+  },
+  "at-tin": {
+   "name": "At-Tin",
+   "meaning": "The Fig"
+  },
+  "al-alaq": {
+   "name": "Al-Alaq",
+   "meaning": "The Clot"
+  },
+  "al-qadr": {
+   "name": "Al-Qadr",
+   "meaning": "The Night of Power"
+  },
+  "al-bayyinah": {
+   "name": "Al-Bayyinah",
+   "meaning": "The Evidence"
+  },
+  "az-zalzalah": {
+   "name": "Az-Zalzalah",
+   "meaning": "The Earthquake"
+  },
+  "al-adiyat": {
+   "name": "Al-Adiyat",
+   "meaning": "The Chargers"
+  },
+  "al-qariah": {
+   "name": "Al-Qari'ah",
+   "meaning": "The Calamity"
+  },
+  "at-takathur": {
+   "name": "At-Takathur",
+   "meaning": "Competition"
+  },
+  "al-asr": {
+   "name": "Al-Asr",
+   "meaning": "The Time"
+  },
+  "al-humazah": {
+   "name": "Al-Humazah",
+   "meaning": "The Traducer"
+  },
+  "al-fil": {
+   "name": "Al-Fil",
+   "meaning": "The Elephant"
+  },
+  "quraysh": {
+   "name": "Quraysh",
+   "meaning": "Quraysh"
+  },
+  "al-maun": {
+   "name": "Al-Ma'un",
+   "meaning": "Small Kindnesses"
+  },
+  "al-kawthar": {
+   "name": "Al-Kawthar",
+   "meaning": "Abundance"
+  },
+  "al-kafirun": {
+   "name": "Al-Kafirun",
+   "meaning": "The Disbelievers"
+  },
+  "an-nasr": {
+   "name": "An-Nasr",
+   "meaning": "Divine Support"
+  },
+  "al-masad": {
+   "name": "Al-Masad",
+   "meaning": "The Palm Fibre"
+  },
+  "al-ikhlas": {
+   "name": "Al-Ikhlas",
+   "meaning": "Sincerity"
+  },
+  "al-falaq": {
+   "name": "Al-Falaq",
+   "meaning": "The Dawn"
+  },
+  "an-nas": {
+   "name": "An-Nas",
+   "meaning": "Mankind"
+  }
+ },
+ "reciters": {
+  "abdulbasit-abdulsamad": "Abdul Basit Abdul Samad",
+  "abdullah-al-juhani": "Abdullah Awad Al-Juhani",
+  "abdullah-kamel": "Abdullah Kamel",
+  "abdulrahman-al-sudais": "Abdul Rahman Al-Sudais",
+  "abdulrahman-mossad": "Abdul Rahman Mossad",
+  "abu-bakr-al-shatri": "Abu Bakr Al-Shatri",
+  "ahmad-al-ajmi": "Ahmad bin Ali Al-Ajmi",
+  "ahmad-al-nufais": "Ahmad Al-Nufais",
+  "ali-al-hudhaifi": "Ali bin Abdul Rahman Al-Hudhaifi",
+  "bandar-balila": "Bandar Baleela",
+  "fares-abbad": "Fares Abbad",
+  "hazza-al-balushi": "Hazza Al-Balushi",
+  "idrees-abkar": "Idrees Abkar",
+  "islam-sobhi": "Islam Sobhi",
+  "khalid-al-jalil": "Khalid Al-Jalil",
+  "khalid-al-qahtani": "Khalid Al-Qahtani",
+  "maher-al-muaiqly": "Maher Al-Muaiqly",
+  "mahmoud-ali-al-banna": "Mahmoud Ali Al-Banna",
+  "mahmoud-khalil-al-husary": "Mahmoud Khalil Al-Husary",
+  "mishary-rashid-alafasy": "Mishary Rashid Alafasy",
+  "mohamed-mahmoud-al-tablawi": "Mohamed Mahmoud Al-Tablawi",
+  "mostafa-ismail": "Mostafa Ismail",
+  "muhammad-al-luhaidan": "Muhammad Al-Luhaidan",
+  "muhammad-ayyub": "Muhammad Ayyub",
+  "muhammad-jibreel": "Muhammad Jibreel",
+  "muhammad-refaat": "Muhammad Refaat",
+  "muhammad-siddiq-al-minshawi": "Muhammad Siddiq Al-Minshawi",
+  "nasser-al-qatami": "Nasser Al-Qatami",
+  "omar-bin-diaa-al-din": "Omar bin Diaa Al-Din",
+  "raad-al-kurdi": "Raad Muhammad Al-Kurdi",
+  "saad-al-ghamdi": "Saad Al-Ghamdi",
+  "salah-al-budair": "Salah Al-Budair",
+  "saud-al-shuraim": "Saud Al-Shuraim",
+  "tawfeeq-al-sayegh": "Tawfeeq Al-Sayegh",
+  "yasser-al-dosari": "Yasser Al-Dosari",
+  "ali-jaber": "Ali Jaber",
+  "shaban-al-sayyad": "Shaaban Al-Sayyad",
+  "ahmad-naina": "Ahmad Naina",
+  "ali-hajjaj-al-souissi": "Ali Hajjaj Al-Souissi",
+  "ahmad-al-masarawi": "Ahmad Issa Al-Masarawi",
+  "abdullah-khayyat": "Abdullah Khayyat",
+  "abdullah-basfar": "Abdullah Basfar",
+  "adel-al-kalbani": "Adel Al-Kalbani",
+  "muhammad-al-muhaisni": "Muhammad Al-Muhaisni",
+  "abdulbari-al-thubaiti": "Abdul Bari Al-Thubaiti",
+  "hussain-al-sheikh": "Hussain Al Al-Sheikh",
+  "al-shahat-muhammad-anwar": "Al-Shahat Muhammad Anwar",
+  "mahmoud-al-khesht": "Mahmoud Al-Khesht",
+  "hajjaj-al-hindawi": "Hajjaj Al-Hindawi"
+ },
+ "radio": {
+  "cairo": {
+   "name": "Holy Quran Radio Cairo",
+   "short": "Quran Radio Cairo",
+   "summary": "The live Egyptian Quran radio from Cairo, on air since 1964. 98.2 FM in Greater Cairo.",
+   "fm": "98.2 FM",
+   "fm_area": "Greater Cairo",
+   "about": "The station carries murattal and mujawwad recitations by the great Egyptian reciters, along with Quran programmes and classic religious content."
+  },
+  "makkah": {
+   "name": "Continuous Quran Recitations",
+   "short": "Continuous Recitations",
+   "summary": "Quran recitations around the clock.",
+   "about": "A continuous stream of Quran recitations, day and night."
+  },
+  "riyadh": {
+   "name": "Saudi Holy Quran Radio, Riyadh",
+   "short": "Saudi Quran Radio",
+   "summary": "The Saudi Quran radio broadcast from Riyadh, with recitations and programmes around the clock.",
+   "about": "The Saudi Holy Quran Radio broadcasts recitations by well-known reciters along with Quran programmes."
+  },
+  "ruqyah": {
+   "name": "Ruqyah Radio",
+   "short": "Ruqyah Radio",
+   "summary": "A continuous stream of ruqyah recitation.",
+   "about": "A continuous stream of ruqyah: the Quran verses and surahs read for healing and protection."
+  },
+  "sharjah": {
+   "name": "Sharjah Holy Quran Radio",
+   "short": "Sharjah Quran Radio",
+   "summary": "Live broadcast from Sharjah, with recitations and programmes on the Quran sciences.",
+   "fm": "102.7 FM",
+   "fm_area": "Sharjah",
+   "about": "Sharjah Holy Quran Radio broadcasts recitations along with programmes on Quran recitation and the Quran sciences."
+  }
+ },
+ "adhkar": {
+  "after-prayer": "Adhkar After Prayer",
+  "evening": "Evening Adhkar",
+  "morning": "Morning Adhkar",
+  "sleep": "Adhkar Before Sleep",
+  "waking-up": "Adhkar on Waking Up",
+  "wudu": "Adhkar of Wudu (Ablution)",
+  "home": "Entering and Leaving the Home",
+  "mosque": "Going to, Entering and Leaving the Mosque",
+  "adhan": "Adhkar of the Adhan (Call to Prayer)",
+  "istikhara": "Dua of the Istikhara Prayer",
+  "anxiety-sorrow": "Dua for Anxiety and Sorrow",
+  "distress": "Dua in Times of Distress",
+  "debt": "Dua for Paying Off Debt",
+  "food": "Duas for Eating",
+  "travel": "Duas for Travel and Returning",
+  "entering-market": "Dua on Entering the Market",
+  "rain": "Duas When It Rains and After",
+  "visiting-sick": "Dua When Visiting the Sick",
+  "condolence": "Words of Condolence",
+  "anger": "Dua When Angry",
+  "dreams": "What to Do After a Dream",
+  "qunut-witr": "Dua of Qunut in Witr",
+  "salawat": "Sending Blessings on the Prophet ﷺ",
+  "istighfar": "Istighfar and Repentance"
+ },
+ "prayer_cities": {
+  "cairo": {
+   "name": "Cairo",
+   "country": "Egypt"
+  },
+  "alexandria": {
+   "name": "Alexandria",
+   "country": "Egypt"
+  },
+  "dubai": {
+   "name": "Dubai",
+   "country": "UAE"
+  },
+  "sharjah": {
+   "name": "Sharjah",
+   "country": "UAE"
+  },
+  "abu-dhabi": {
+   "name": "Abu Dhabi",
+   "country": "UAE"
+  },
+  "riyadh": {
+   "name": "Riyadh",
+   "country": "Saudi Arabia"
+  },
+  "makkah": {
+   "name": "Makkah",
+   "country": "Saudi Arabia"
+  },
+  "madinah": {
+   "name": "Madinah",
+   "country": "Saudi Arabia"
+  },
+  "jeddah": {
+   "name": "Jeddah",
+   "country": "Saudi Arabia"
+  },
+  "doha": {
+   "name": "Doha",
+   "country": "Qatar"
+  },
+  "kuwait-city": {
+   "name": "Kuwait City",
+   "country": "Kuwait"
+  },
+  "amman": {
+   "name": "Amman",
+   "country": "Jordan"
+  },
+  "giza": {
+   "name": "Giza",
+   "country": "Egypt"
+  },
+  "mansoura": {
+   "name": "Mansoura",
+   "country": "Egypt"
+  },
+  "dammam": {
+   "name": "Dammam",
+   "country": "Saudi Arabia"
+  },
+  "muscat": {
+   "name": "Muscat",
+   "country": "Oman"
+  },
+  "manama": {
+   "name": "Manama",
+   "country": "Bahrain"
+  },
+  "beirut": {
+   "name": "Beirut",
+   "country": "Lebanon"
+  },
+  "damascus": {
+   "name": "Damascus",
+   "country": "Syria"
+  },
+  "baghdad": {
+   "name": "Baghdad",
+   "country": "Iraq"
+  },
+  "jerusalem": {
+   "name": "Jerusalem (Al-Quds)",
+   "country": "Palestine"
+  },
+  "casablanca": {
+   "name": "Casablanca",
+   "country": "Morocco"
+  },
+  "algiers": {
+   "name": "Algiers",
+   "country": "Algeria"
+  },
+  "tunis": {
+   "name": "Tunis",
+   "country": "Tunisia"
+  }
+ }
+}
