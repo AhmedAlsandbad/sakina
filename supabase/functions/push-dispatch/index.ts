@@ -58,6 +58,20 @@ function dueEvents(row: any, city: typeof CITIES[string], day: string, t: any, n
     const at = zonedEpoch(day, hm, city.tz); const delta = now - at;
     if (delta >= lower && delta < upper) events.push({ key: `adhkar:${kind}:${day}`, title, body, url: "/#adhkar", tag: `sakina-adhkar-${kind}-${day}`, timestamp: at });
   }
+  // Friday: Surat Al-Kahf in the morning, and again when the person tapped "read later" (before Maghrib).
+  if (new Date(`${day}T00:00:00Z`).getUTCDay() === 5) {
+    const kahf = prefs.kahf || {}; const data = { kind: "kahf", day };
+    const actions = [{ action: "open", title: "افتحها الآن" }, { action: "later", title: "اقرأها بعدين" }];
+    if (kahf.enabled !== false) {
+      const hm = /^\d{2}:\d{2}$/.test(kahf.time || "") ? kahf.time : "09:00"; const at = zonedEpoch(day, hm, city.tz); const delta = now - at;
+      if (delta >= lower && delta < upper) events.push({ key: `kahf:${day}`, title: "سكينة قرآن · سورة الكهف", body: "جمعة مباركة. افتح سورة الكهف واقرأها أو استمع لها.", url: "/surahs/al-kahf/", tag: `sakina-kahf-${day}`, timestamp: at, actions, data });
+    }
+    const laterAt = Number(prefs.kahfLaterAt); const maghrib = cleanTime(t.Maghrib); const maghribAt = maghrib ? zonedEpoch(day, maghrib, city.tz) : 0;
+    if (Number.isFinite(laterAt) && dateKey(new Date(laterAt), city.tz) === day && (!maghribAt || laterAt < maghribAt)) {
+      const delta = now - laterAt;
+      if (delta >= lower && delta < upper) events.push({ key: `kahf-later:${day}:${laterAt}`, title: "سكينة قرآن · تذكير بسورة الكهف", body: "ما زال هناك وقت لقراءة سورة الكهف قبل المغرب.", url: "/surahs/al-kahf/", tag: `sakina-kahf-${day}`, timestamp: laterAt, actions: actions.slice(0, 1), data });
+    }
+  }
   return events;
 }
 
@@ -82,7 +96,7 @@ Deno.serve(async (req: Request) => {
     for (const event of events) {
       const { error: reserveErr } = await db.from("push_reminder_deliveries").insert({ subscription_id: sub.id, reminder_key: event.key, status: "reserved" });
       if (reserveErr) { if (reserveErr.code === "23505") continue; console.error("reserve", reserveErr.code, reserveErr.message); continue; }
-      const payload = JSON.stringify({ title: event.title, body: event.body, url: event.url, tag: event.tag, timestamp: event.timestamp, icon: "/icon-192.png", badge: "/icon-192.png" });
+      const payload = JSON.stringify({ title: event.title, body: event.body, url: event.url, tag: event.tag, timestamp: event.timestamp, icon: "/icon-192.png", badge: "/icon-192.png", ...(event.actions ? { actions: event.actions } : {}), ...(event.data ? { data: event.data } : {}) });
       try {
         await webpush.sendNotification({ endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } }, payload, { TTL: 300, urgency: "normal" });
         await db.from("push_reminder_deliveries").update({ status: "sent", sent_at: new Date().toISOString(), error_text: null }).eq("subscription_id", sub.id).eq("reminder_key", event.key);

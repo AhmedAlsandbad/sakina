@@ -54,7 +54,8 @@ SEO_RUNTIME_JS = ["seo.js", "seo-core.js", "prayer-page.js", "pwa.js", "reminder
 # Inline critical CSS budget (bytes inside the <style> block). Wave-3 trim landed
 # 46.2KB (from 69.1KB); headroom is small on purpose so regrowth is a
 # deliberate decision.
-CRITICAL_BUDGET_BYTES = 47500
+# +400 (Dec 2026) for the next-prayer bar, which is above the fold on every view.
+CRITICAL_BUDGET_BYTES = 47900
 CRIT_RE = re.compile(r'<style id="sakina-critical">/\* critical css for (?P<name>[\w.-]+)@(?P<h>[0-9a-f]{8}) \*/.*?</style>', re.S)
 
 

@@ -25,7 +25,22 @@ function validPreferences(p: unknown) {
     leadMinutes: [0, 5, 10, 15].includes(Number(x.leadMinutes)) ? Number(x.leadMinutes) : 0,
     prayers: typeof x.prayers === "object" && x.prayers ? x.prayers : {},
     adhkar: typeof x.adhkar === "object" && x.adhkar ? x.adhkar : {},
+    kahf: validKahf(x.kahf),
+    ...validKahfLater(x.kahfLaterAt),
   };
+}
+
+// Friday Surat Al-Kahf reminder; rows saved before it existed are treated as on at 09:00.
+function validKahf(k: unknown) {
+  const x = (k && typeof k === "object" ? k : {}) as Record<string, unknown>;
+  const time = typeof x.time === "string" && /^\d{2}:\d{2}$/.test(x.time) ? x.time : "09:00";
+  return { enabled: x.enabled !== false, time };
+}
+// "Read later" from the Kahf notification: accepted only for the next 12 hours.
+function validKahfLater(v: unknown) {
+  const at = Number(v);
+  const now = Date.now();
+  return Number.isFinite(at) && at > now && at < now + 12 * 3600000 ? { kahfLaterAt: Math.round(at) } : {};
 }
 
 Deno.serve(async (req: Request) => {

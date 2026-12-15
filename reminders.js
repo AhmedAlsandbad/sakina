@@ -67,7 +67,8 @@
       adhkar: {
         morning: { enabled: true, time: "07:00" },
         evening: { enabled: true, time: "18:00" }
-      }
+      },
+      kahf: { enabled: true, time: "09:00" }
     };
   }
   function getPrefs() {
@@ -80,7 +81,8 @@
       adhkar: {
         morning: { ...base.adhkar.morning, ...((saved.adhkar && saved.adhkar.morning) || {}) },
         evening: { ...base.adhkar.evening, ...((saved.adhkar && saved.adhkar.evening) || {}) }
-      }
+      },
+      kahf: { ...base.kahf, ...(saved.kahf || {}) }
     };
   }
   function savePrefs(prefs) {
@@ -149,10 +151,10 @@
       .sakina-reminder-card{width:min(620px,100%);max-height:min(86vh,820px);overflow:auto;background:#0c211c;color:#fff;border:1px solid rgba(224,184,92,.34);border-radius:24px;box-shadow:0 24px 80px rgba(0,0,0,.45);padding:20px}
       .sakina-reminder-head{display:flex;align-items:flex-start;gap:12px}.sakina-reminder-head img{width:48px;height:48px;border-radius:14px;background:#fff;padding:4px}.sakina-reminder-title{flex:1}.sakina-reminder-title h2{margin:0 0 4px;font-size:20px}.sakina-reminder-title p{margin:0;color:#c4d4cf;font-size:13px;line-height:1.7}.sakina-reminder-close{border:0;background:transparent;color:#d7e2de;font-size:26px;cursor:pointer}
       .sakina-reminder-section{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.10)}.sakina-reminder-section h3{font-size:15px;margin:0 0 10px;color:#f2d487}.sakina-reminder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sakina-reminder-field{display:flex;flex-direction:column;gap:6px;font-size:12px;color:#c4d4cf}.sakina-reminder-field select,.sakina-reminder-field input[type=time]{width:100%;box-sizing:border-box;border:1px solid rgba(255,255,255,.14);border-radius:11px;background:#102a23;color:#fff;padding:10px;font:inherit;font-size:13px}
-      .sakina-reminder-checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sakina-reminder-check{display:flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.045);border-radius:12px;padding:10px;font-size:13px;cursor:pointer}.sakina-reminder-check input{accent-color:#e2b85c}.sakina-reminder-adhkar{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin-top:9px}.sakina-reminder-adhkar label{display:flex;align-items:center;gap:8px;font-size:13px}.sakina-reminder-adhkar input[type=checkbox]{accent-color:#e2b85c}.sakina-reminder-adhkar input[type=time]{border:1px solid rgba(255,255,255,.14);border-radius:10px;background:#102a23;color:#fff;padding:8px;font:inherit}
+      .sakina-reminder-checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sakina-reminder-check{display:flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.045);border-radius:12px;padding:10px;font-size:13px;cursor:pointer}.sakina-reminder-check input{accent-color:#e2b85c}.sakina-reminder-adhkar{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin-top:9px}.sakina-reminder-adhkar label{display:flex;align-items:center;gap:8px;font-size:13px}.sakina-reminder-adhkar input[type=checkbox]{accent-color:#e2b85c}.sakina-reminder-note{margin:10px 0 0;font-size:12px;line-height:1.75;color:#c4d4cf}.sakina-reminder-adhkar input[type=time]{border:1px solid rgba(255,255,255,.14);border-radius:10px;background:#102a23;color:#fff;padding:8px;font:inherit}
       .sakina-reminder-status{margin-top:14px;border-radius:13px;padding:11px 12px;background:rgba(226,184,92,.10);border:1px solid rgba(226,184,92,.22);font-size:12px;line-height:1.75;color:#e7efec}.sakina-reminder-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.sakina-reminder-btn{border:0;border-radius:12px;padding:11px 15px;font:inherit;font-size:13px;cursor:pointer}.sakina-reminder-btn.primary{background:#e2b85c;color:#10251f;font-weight:700}.sakina-reminder-btn.secondary{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.12)}
       @media(max-width:520px){.sakina-reminder-grid{grid-template-columns:1fr}.sakina-reminder-checks{grid-template-columns:repeat(2,minmax(0,1fr))}.sakina-reminder-card{padding:17px;border-radius:21px}.sakina-reminder-backdrop{padding:10px 8px calc(10px + env(safe-area-inset-bottom))}}
-      html[data-theme="light"] .sakina-reminder-card{background:#fffaf0;color:#17332a;border-color:#d9c18a}html[data-theme="light"] .sakina-reminder-title p,html[data-theme="light"] .sakina-reminder-field{color:#576c64}html[data-theme="light"] .sakina-reminder-field select,html[data-theme="light"] .sakina-reminder-field input[type=time],html[data-theme="light"] .sakina-reminder-adhkar input[type=time]{background:#fff;color:#17332a;border-color:#ddd1b8}html[data-theme="light"] .sakina-reminder-check{background:#f5efe2;border-color:#e0d5bd}html[data-theme="light"] .sakina-reminder-btn.secondary{background:#f1eadc;color:#17332a;border-color:#ded3bc}html[data-theme="light"] .sakina-reminder-status{color:#42574f}
+      html[data-theme="light"] .sakina-reminder-card{background:#fffaf0;color:#17332a;border-color:#d9c18a}html[data-theme="light"] .sakina-reminder-title p,html[data-theme="light"] .sakina-reminder-note,html[data-theme="light"] .sakina-reminder-field{color:#576c64}html[data-theme="light"] .sakina-reminder-field select,html[data-theme="light"] .sakina-reminder-field input[type=time],html[data-theme="light"] .sakina-reminder-adhkar input[type=time]{background:#fff;color:#17332a;border-color:#ddd1b8}html[data-theme="light"] .sakina-reminder-check{background:#f5efe2;border-color:#e0d5bd}html[data-theme="light"] .sakina-reminder-btn.secondary{background:#f1eadc;color:#17332a;border-color:#ded3bc}html[data-theme="light"] .sakina-reminder-status{color:#42574f}
     `;
     document.head.appendChild(style);
   }
@@ -209,6 +211,11 @@
           <div class="sakina-reminder-adhkar"><label><input type="checkbox" data-adhkar="morning"${prefs.adhkar.morning.enabled ? " checked" : ""}> أذكار الصباح</label><input type="time" data-adhkar-time="morning" value="${prefs.adhkar.morning.time}"></div>
           <div class="sakina-reminder-adhkar"><label><input type="checkbox" data-adhkar="evening"${prefs.adhkar.evening.enabled ? " checked" : ""}> أذكار المساء</label><input type="time" data-adhkar-time="evening" value="${prefs.adhkar.evening.time}"></div>
         </section>
+        <section class="sakina-reminder-section">
+          <h3>يوم الجمعة</h3>
+          <div class="sakina-reminder-adhkar"><label><input type="checkbox" data-kahf${prefs.kahf.enabled ? " checked" : ""}> تذكير بسورة الكهف</label><input type="time" data-kahf-time value="${prefs.kahf.time}"></div>
+          <p class="sakina-reminder-note">التنبيهات هادئة: تنبيه واحد في كل مرة، وإذا أغلقت تنبيهًا ينتظر الذكر التالي ١٥ دقيقة. تنبيه الصلاة لا يتأخر.</p>
+        </section>
         <div class="sakina-reminder-actions">
           <button type="button" class="sakina-reminder-btn primary" data-save>حفظ وتفعيل</button>
           <button type="button" class="sakina-reminder-btn secondary" data-test>اختبار إشعار</button>
@@ -235,6 +242,7 @@
       prefs.adhkar[kind].enabled = el.querySelector(`[data-adhkar="${kind}"]`).checked;
       prefs.adhkar[kind].time = el.querySelector(`[data-adhkar-time="${kind}"]`).value || (kind === "morning" ? "07:00" : "18:00");
     });
+    prefs.kahf = { enabled: el.querySelector("[data-kahf]").checked, time: el.querySelector("[data-kahf-time]").value || "09:00" };
     return prefs;
   }
 
@@ -314,7 +322,8 @@
   async function syncToWorker(prefs) {
     const reg = await getRegistration();
     const worker = reg && (reg.active || reg.waiting || reg.installing);
-    if (worker) worker.postMessage({ type: "REMINDER_PREFS", prefs });
+    const cfg = window.SAKINA_PUSH_CONFIG || {};
+    if (worker) worker.postMessage({ type: "REMINDER_PREFS", prefs, subscribeEndpoint: cfg.subscribeEndpoint || "" });
   }
   async function syncRemote(prefs) {
     if (window.SakinaPWA && typeof window.SakinaPWA.syncPushPreferences === "function") {
@@ -334,6 +343,18 @@
     }
   }
 
+  const KAHF_ACTIONS = [{ action: "open", title: "افتحها الآن" }, { action: "later", title: "اقرأها بعدين" }];
+  const isFriday = day => new Date(`${day}T00:00:00Z`).getUTCDay() === 5;
+  // The service worker keeps the "read later" time and the calm state in this cache entry.
+  async function readWorkerState() {
+    try {
+      if (!("caches" in window)) return {};
+      const cache = await caches.open("sakina-reminders-v1");
+      const res = await cache.match("/__sakina/reminder-state");
+      return res ? await res.json() : {};
+    } catch (e) { return {}; }
+  }
+
   async function fetchDay(city, day) {
     const url = `https://api.aladhan.com/v1/timingsByCity/${apiDate(day)}?city=${encodeURIComponent(city.city)}&country=${encodeURIComponent(city.country)}&method=${city.method}`;
     const res = await fetch(url);
@@ -349,6 +370,7 @@
     const today = dateKeyInZone(new Date(), tz);
     const days = [today, addDay(today, 1)];
     const timings = await Promise.all(days.map(day => fetchDay(city, day)));
+    const later = (await readWorkerState()).kahfLater || null;
     const events = [];
     days.forEach((day, dayIndex) => {
       PRAYERS.forEach(prayer => {
@@ -364,7 +386,8 @@
           title: `سكينة قرآن · صلاة ${prayer.n}`,
           body: lead ? `متبقي ${ard(lead)} دقائق على صلاة ${prayer.n} في ${city.name}.` : `حان الآن وقت صلاة ${prayer.n} في ${city.name}.`,
           url: "/#prayer",
-          tag: `sakina-prayer-${prayer.k}-${day}`
+          tag: `sakina-prayer-${prayer.k}-${day}`,
+          kind: "urgent"
         });
       });
       if (prefs.adhkar.morning.enabled) {
@@ -372,6 +395,16 @@
       }
       if (prefs.adhkar.evening.enabled) {
         events.push({ id: `adhkar:evening:${day}`, at: zonedTimeToEpoch(day, prefs.adhkar.evening.time, tz), title: "سكينة قرآن · أذكار المساء", body: "حان وقت أذكار المساء. افتح سكينة وأكمل أذكارك.", url: "/#adhkar", tag: `sakina-adhkar-evening-${day}` });
+      }
+      if (isFriday(day)) {
+        const maghrib = cleanTime(timings[dayIndex].Maghrib);
+        const maghribAt = maghrib ? zonedTimeToEpoch(day, maghrib, tz) : 0;
+        if (prefs.kahf.enabled) {
+          events.push({ id: `kahf:${day}`, at: zonedTimeToEpoch(day, cleanTime(prefs.kahf.time) || "09:00", tz), title: "سكينة قرآن · سورة الكهف", body: "جمعة مباركة. افتح سورة الكهف واقرأها أو استمع لها.", url: "/surahs/al-kahf/", tag: `sakina-kahf-${day}`, actions: KAHF_ACTIONS, data: { kind: "kahf", day } });
+        }
+        if (later && later.day === day && (!maghribAt || later.at < maghribAt)) {
+          events.push({ id: `kahf-later:${day}:${later.at}`, at: later.at, title: "سكينة قرآن · تذكير بسورة الكهف", body: "ما زال هناك وقت لقراءة سورة الكهف قبل المغرب.", url: "/surahs/al-kahf/", tag: `sakina-kahf-${day}`, actions: KAHF_ACTIONS.slice(0, 1), data: { kind: "kahf", day } });
+        }
       }
     });
     return events.sort((a, b) => a.at - b.at);
@@ -394,19 +427,34 @@
     if (!prefs.enabled || !("Notification" in window) || Notification.permission !== "granted") return;
     const reg = await getRegistration();
     if (!reg) return;
+    const result = await showThroughWorker(reg, event);
+    if (result && result.deferredUntil) {
+      // Quiet period after a dismissal: try again when it ends.
+      timers.push(setTimeout(() => fireEvent(event), Math.max(1000, result.deferredUntil - Date.now() + 500)));
+      return;
+    }
     markFired(event.id);
-    await reg.showNotification(event.title, {
-      body: event.body,
-      icon: "/icon-192.png",
-      badge: "/badge-96.png",
-      tag: event.tag,
-      renotify: false,
-      dir: "rtl",
-      lang: "ar",
-      timestamp: event.at,
-      data: { url: event.url }
-    });
+    if (!result || !result.shown) return;
     track("reminder_fired", { reminder_id: event.id.split(":").slice(0, 2).join(":"), foreground_scheduler: true });
+  }
+  // The worker applies the calm rules (one notification at a time, 15 quiet minutes after
+  // a dismissal). Without a reachable worker, show the notification directly.
+  function showThroughWorker(reg, event) {
+    const direct = () => reg.showNotification(event.title, {
+      body: event.body, icon: "/icon-192.png", badge: "/badge-96.png", tag: event.tag, renotify: false,
+      dir: "rtl", lang: "ar", timestamp: event.at, data: { url: event.url, ...(event.data || {}) },
+      actions: event.actions || []
+    }).then(() => ({ shown: true }), () => null);
+    const worker = reg.active;
+    if (worker && typeof MessageChannel === "function") {
+      return new Promise(resolve => {
+        const channel = new MessageChannel();
+        const fallback = setTimeout(() => resolve(direct()), 4000);
+        channel.port1.onmessage = e => { clearTimeout(fallback); resolve(e.data || null); };
+        worker.postMessage({ type: "SHOW_REMINDER", event }, [channel.port2]);
+      });
+    }
+    return direct();
   }
   async function scheduleForeground(prefsArg) {
     const prefs = prefsArg || getPrefs();
@@ -417,7 +465,7 @@
       const now = Date.now();
       events.forEach(event => {
         const delay = event.at - now;
-        if (delay >= -10 * 60 * 1000 && delay <= 28 * 60 * 60 * 1000 && !alreadyFired(event.id)) {
+        if (delay >= (event.kind === "urgent" ? -10 : -25) * 60 * 1000 && delay <= 28 * 60 * 60 * 1000 && !alreadyFired(event.id)) {
           const timer = setTimeout(() => fireEvent(event), Math.max(250, delay));
           timers.push(timer);
         }
@@ -457,6 +505,9 @@
   });
   window.addEventListener("focus", () => { if (remindersEnabled()) scheduleForeground(); });
   window.addEventListener("storage", e => { if (e.key === KEY && remindersEnabled()) scheduleForeground(); });
+  if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", e => {
+    if (e.data && e.data.type === "REMINDERS_CHANGED" && remindersEnabled()) scheduleForeground();
+  });
 
   window.SakinaReminders = { showSettings, schedule: scheduleForeground, getPreferences: getPrefs };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });

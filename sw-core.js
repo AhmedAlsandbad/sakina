@@ -1,5 +1,5 @@
 // Sakina Quran service worker: app shell, Web Push and reminder checks.
-const V = "sakina-9e3593d8";
+const V = "sakina-9c231e85";
 // Runtime and font caches keep their names across releases so a deploy does not wipe them.
 const RT = "sakina-rt";
 const RT_MAX = 150;
@@ -14,18 +14,18 @@ const STATE_URL = "/__sakina/reminder-state";
 const SHELL = [
   "/",
   "/offline.html",
-  "/app.bundle.css?v=bf56aca3",
+  "/app.bundle.css?v=6031fb11",
   "/seo.bundle.css?v=269be8fe",
   "/ui-part2.css?v=1cfc1483",
   "/data.js?v=35634c43",
-  "/app.js?v=b8e69309",
-  "/app-core.js?v=1176533b",
-  "/app-loader.js?v=7a6e3185",
-  "/seo.js?v=629f8f4a",
+  "/app.js?v=c6274bfd",
+  "/app-core.js?v=039a1a4c",
+  "/app-loader.js?v=f34632aa",
+  "/seo.js?v=3dc08df9",
   "/seo-core.js?v=b23bda7b",
   "/analytics.js?v=11a73d1b",
   "/pwa.js?v=d709dae1",
-  "/reminders.js?v=0121249d",
+  "/reminders.js?v=030812b8",
   "/ux-enhancements.js?v=e813db0b",
   "/ui-refresh.js?v=6e69e92d",
   "/smart-audio-cache.js?v=4218a866",
@@ -198,12 +198,18 @@ self.addEventListener("push", event => {
     data: { url: data.url || "/", ...(data.data || {}) },
     actions: Array.isArray(data.actions) ? data.actions.slice(0, 2) : []
   };
-  event.waitUntil(self.registration.showNotification(title, options));
+  // A push must always show something, so it is never held back; during the quiet
+  // period it shows silently instead.
+  event.waitUntil(calmShow(title, options, "push"));
 });
 
 self.addEventListener("notificationclick", event => {
   event.notification.close();
   if (event.action === "dismiss") return;
+  if (event.action === "later") {
+    event.waitUntil(snoozeKahf(event.notification.data || {}));
+    return;
+  }
   const raw = event.notification && event.notification.data && event.notification.data.url || "/";
   const target = new URL(raw, self.location.origin).href;
   event.waitUntil(
@@ -231,6 +237,75 @@ async function getJson(path, fallback) {
     const response = await cache.match(path);
     return response ? await response.json() : fallback;
   } catch (e) { return fallback; }
+}
+
+// Calm notifications: only one Sakina notification on screen at a time, and after the
+// person dismisses one, soft reminders (adhkar, Surat Al-Kahf) wait 15 minutes. Prayer
+// alerts are never delayed; inside the quiet period they show without sound.
+const CALM_GAP = 15 * 60 * 1000;
+const KAHF_LATER_MS = 3 * 60 * 60 * 1000;
+async function calmShow(title, options, kind) {
+  const state = await reminderState();
+  const now = Date.now();
+  const quietUntil = Number(state.dismissedAt || 0) + CALM_GAP;
+  const quiet = now < quietUntil;
+  if (quiet && kind === "soft") return { deferredUntil: quietUntil };
+  let open = [];
+  try { open = await self.registration.getNotifications(); } catch (e) {}
+  if (open.length) {
+    state.replacedAt = now;
+    await putJson(STATE_URL, state);
+    open.forEach(n => n.close());
+  }
+  await self.registration.showNotification(title, { ...options, silent: quiet || !!options.silent });
+  return { shown: true };
+}
+
+self.addEventListener("notificationclose", event => {
+  event.waitUntil((async () => {
+    const state = await reminderState();
+    // Closing an old notification to make room for a new one is not a dismissal.
+    if (Date.now() - Number(state.replacedAt || 0) < 3000) return;
+    state.dismissedAt = Date.now();
+    await putJson(STATE_URL, state);
+  })());
+});
+
+async function snoozeKahf(data) {
+  const state = await reminderState();
+  const at = Date.now() + KAHF_LATER_MS;
+  state.kahfLater = { day: String(data.day || ""), at };
+  await putJson(STATE_URL, state);
+  const list = await clients.matchAll({ type: "window", includeUncontrolled: true });
+  list.forEach(client => client.postMessage({ type: "REMINDERS_CHANGED" }));
+  // Tell the push server too, so the later reminder arrives even when the app is closed.
+  try {
+    const prefs = await getJson(PREF_URL, null);
+    const endpoint = prefs && prefs._subscribeEndpoint;
+    const sub = await self.registration.pushManager.getSubscription();
+    if (!endpoint || !sub || !prefs.enabled) return;
+    const { _subscribeEndpoint, ...preferences } = prefs;
+    await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ subscription: sub.toJSON(), preferences: { ...preferences, kahfLaterAt: at }, timezone: (REMINDER_CITIES.find(c => c.id === prefs.city) || REMINDER_CITIES[0]).tz, locale: "ar" })
+    });
+  } catch (e) {}
+}
+const isFriday = day => new Date(`${day}T00:00:00Z`).getUTCDay() === 5;
+const KAHF_ACTIONS = [{ action: "open", title: "افتحها الآن" }, { action: "later", title: "اقرأها بعدين" }];
+function kahfEvents(prefs, day, tz, maghribAt, state) {
+  const out = [];
+  if (!isFriday(day)) return out;
+  const kahf = prefs.kahf || { enabled: true, time: "09:00" };
+  if (kahf.enabled !== false) {
+    out.push({ id: `kahf:${day}`, kind: "soft", at: zonedEpoch(day, cleanTime(kahf.time) || "09:00", tz), title: "سكينة قرآن · سورة الكهف", body: "جمعة مباركة. افتح سورة الكهف واقرأها أو استمع لها.", url: "/surahs/al-kahf/", tag: `sakina-kahf-${day}`, actions: KAHF_ACTIONS, data: { kind: "kahf", day } });
+  }
+  const later = state && state.kahfLater;
+  if (later && later.day === day && (!maghribAt || later.at < maghribAt)) {
+    out.push({ id: `kahf-later:${day}:${later.at}`, kind: "soft", at: later.at, title: "سكينة قرآن · تذكير بسورة الكهف", body: "ما زال هناك وقت لقراءة سورة الكهف قبل المغرب.", url: "/surahs/al-kahf/", tag: `sakina-kahf-${day}`, actions: KAHF_ACTIONS.slice(0, 1), data: { kind: "kahf", day } });
+  }
+  return out;
 }
 
 const REMINDER_CITIES = [
@@ -293,9 +368,10 @@ async function markReminderFired(id, state) {
   Object.keys(state.fired).forEach(key => { if (state.fired[key] < cutoff) delete state.fired[key]; });
   await putJson(STATE_URL, state);
 }
-async function showReminder(event, state) {
-  if (state.fired[event.id]) return;
-  await self.registration.showNotification(event.title, {
+async function showReminder(event) {
+  const state = await reminderState();
+  if (state.fired[event.id]) return { shown: false };
+  const result = await calmShow(event.title, {
     body: event.body,
     icon: "/icon-192.png",
     badge: "/badge-96.png",
@@ -304,9 +380,12 @@ async function showReminder(event, state) {
     dir: "rtl",
     lang: "ar",
     timestamp: event.at,
-    data: { url: event.url }
-  });
-  await markReminderFired(event.id, state);
+    data: { url: event.url, ...(event.data || {}) },
+    actions: Array.isArray(event.actions) ? event.actions.slice(0, 2) : []
+  }, event.kind || "soft");
+  // A held-back reminder is not marked as fired, so the next check can still show it.
+  if (result.shown) await markReminderFired(event.id, await reminderState());
+  return result;
 }
 async function checkRemindersNow() {
   const prefs = await getJson(PREF_URL, null);
@@ -316,7 +395,8 @@ async function checkRemindersNow() {
   const timings = await fetchTimings(city, day);
   if (!timings) return;
   const now = Date.now();
-  const grace = 20 * 60 * 1000;
+  // Wide enough that a soft reminder held back by the 15-minute quiet period is still due.
+  const grace = 40 * 60 * 1000;
   const state = await reminderState();
   const events = [];
   REMINDER_PRAYERS.forEach(prayer => {
@@ -325,13 +405,15 @@ async function checkRemindersNow() {
     if (!hhmm) return;
     const lead = Number(prefs.leadMinutes || 0);
     const at = zonedEpoch(day, hhmm, city.tz) - lead * 60000;
-    events.push({ id: `prayer:${prayer.k}:${day}:${lead}`, at, title: `سكينة قرآن · صلاة ${prayer.n}`, body: lead ? `متبقي ${ard(lead)} دقائق على صلاة ${prayer.n} في ${city.name}.` : `حان الآن وقت صلاة ${prayer.n} في ${city.name}.`, url: "/#prayer", tag: `sakina-prayer-${prayer.k}-${day}` });
+    events.push({ kind: "urgent", id: `prayer:${prayer.k}:${day}:${lead}`, at, title: `سكينة قرآن · صلاة ${prayer.n}`, body: lead ? `متبقي ${ard(lead)} دقائق على صلاة ${prayer.n} في ${city.name}.` : `حان الآن وقت صلاة ${prayer.n} في ${city.name}.`, url: "/#prayer", tag: `sakina-prayer-${prayer.k}-${day}` });
   });
   const adhkar = prefs.adhkar || {};
   if (adhkar.morning && adhkar.morning.enabled) events.push({ id: `adhkar:morning:${day}`, at: zonedEpoch(day, adhkar.morning.time || "07:00", city.tz), title: "سكينة قرآن · أذكار الصباح", body: "حان وقت أذكار الصباح. ابدأ يومك بذكر الله.", url: "/#adhkar", tag: `sakina-adhkar-morning-${day}` });
   if (adhkar.evening && adhkar.evening.enabled) events.push({ id: `adhkar:evening:${day}`, at: zonedEpoch(day, adhkar.evening.time || "18:00", city.tz), title: "سكينة قرآن · أذكار المساء", body: "حان وقت أذكار المساء. افتح سكينة وأكمل أذكارك.", url: "/#adhkar", tag: `sakina-adhkar-evening-${day}` });
+  const maghrib = cleanTime(timings.Maghrib);
+  events.push(...kahfEvents(prefs, day, city.tz, maghrib ? zonedEpoch(day, maghrib, city.tz) : 0, state));
   for (const reminder of events) {
-    if (now >= reminder.at && now - reminder.at <= grace) await showReminder(reminder, state);
+    if (now >= reminder.at && now - reminder.at <= grace) await showReminder(reminder);
   }
 }
 
@@ -345,7 +427,14 @@ self.addEventListener("sync", event => {
 self.addEventListener("message", event => {
   const data = event.data || {};
   if (data.type === "SKIP_WAITING") self.skipWaiting();
-  if (data.type === "REMINDER_PREFS") event.waitUntil(putJson(PREF_URL, data.prefs || {}));
+  if (data.type === "REMINDER_PREFS") event.waitUntil(putJson(PREF_URL, { ...(data.prefs || {}), _subscribeEndpoint: typeof data.subscribeEndpoint === "string" ? data.subscribeEndpoint : "" }));
+  if (data.type === "SHOW_REMINDER" && data.event) {
+    const port = event.ports && event.ports[0];
+    event.waitUntil(showReminder(data.event).then(
+      result => { if (port) port.postMessage(result); },
+      () => { if (port) port.postMessage({ shown: false, error: true }); }
+    ));
+  }
   if (data.type === "CHECK_REMINDERS_NOW") event.waitUntil(checkRemindersNow());
   if (data.type === "SHOW_NOTIFICATION") {
     const p = data.payload || {};
