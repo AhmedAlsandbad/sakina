@@ -106,7 +106,7 @@
       function update() {
         const i = list.indexOf(number);
         prev.disabled = i <= 0; next.disabled = i < 0 || i >= list.length - 1;
-        label.textContent = "سورة " + (names[number] || ard(number)) + (reciterName ? " · " + reciterName : "");
+        label.textContent = "سورة " + (names[number] || ard(number)) + (reciterName ? " بصوت " + reciterName : "");
       }
       function prepare() {
         if (loadingList) return loadingList;
@@ -137,7 +137,7 @@
           const i = list.indexOf(number), n = list[i + delta];
           if (!n) return;
           number = n; src = base + String(n).padStart(3, "0") + ".mp3";
-          title = "سورة " + (names[n] || ard(n)) + (reciterName ? " · " + reciterName : "");
+          title = "سورة " + (names[n] || ard(n)) + (reciterName ? " بصوت " + reciterName : "");
           next.textContent = "السورة التالية"; retried = false;
           if (current && current !== a) current.pause(); current = a;
           a.pause(); a.src = src; a.load(); update(); set("loading");
@@ -172,7 +172,7 @@
 
   if (location.pathname.startsWith("/prayer-times/") && document.getElementById("status") && document.getElementById("times")) {
     const s = document.createElement("script");
-    s.src = "/prayer-page.js?v=7f52a052";
+    s.src = "/prayer-page.js?v=05156f1c";
     s.defer = true;
     document.head.appendChild(s);
   }
@@ -264,6 +264,79 @@
     if (a.readyState >= 1) applySeek();
     else { a.addEventListener("loadedmetadata", applySeek, { once: true }); a.load(); }
   }
+
+  /* Adhkar pages: count each dhikr on the page itself; progress is kept for today only. */
+  (function adhkarCounter() {
+    const boxes = [...document.querySelectorAll(".seo-content .box")].filter(b => b.querySelector(":scope > .count"));
+    if (boxes.length < 2) return;
+    const AR = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+    const toNum = t => {
+      const w = String(t).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+      const m = w.match(/\d+/); if (m) return Math.max(1, +m[0]);
+      return /مرتان|مرتين/.test(w) ? 2 : 1;
+    };
+    const day = new Date().toISOString().slice(0, 10);
+    const key = "sakina:seoAdhkar:" + location.pathname;
+    let saved = {};
+    try { const v = JSON.parse(localStorage.getItem(key) || "{}"); if (v.day === day) saved = v.c || {}; } catch (e) {}
+    const save = () => { try { localStorage.setItem(key, JSON.stringify({ day, c: saved })); } catch (e) {} };
+    const top = document.createElement("div");
+    top.className = "adhkar-progress"; top.setAttribute("aria-live", "polite");
+    top.innerHTML = '<span class="txt"></span><span class="bar"><i></i></span>';
+    boxes[0].before(top);
+    const paintTop = () => {
+      const done = boxes.filter(b => b.classList.contains("done")).length;
+      top.querySelector(".txt").textContent = done === boxes.length ? "أتممتها كلها، تقبّل الله" : "أتممت " + AR(done) + " من " + AR(boxes.length);
+      top.querySelector("i").style.width = (100 * done / boxes.length) + "%";
+    };
+    boxes.forEach((box, i) => {
+      const goal = toNum(box.querySelector(":scope > .count").textContent);
+      const id = box.id || String(i);
+      const tap = document.createElement("div");
+      tap.className = "dhikr-tap";
+      tap.innerHTML = '<button type="button" class="count-btn"></button><span class="bar"><i></i></span><small></small>';
+      box.appendChild(tap);
+      const btn = tap.querySelector("button"), bar = tap.querySelector("i"), lbl = tap.querySelector("small");
+      const paint = () => {
+        const n = Math.min(goal, saved[id] || 0), finished = n >= goal;
+        box.classList.toggle("done", finished);
+        btn.textContent = finished ? "تمّ" : (n ? "اضغط للعدّ" : "ابدأ العدّ");
+        btn.setAttribute("aria-label", finished ? "تمّ هذا الذكر، اضغط للإعادة" : "عدّ مرة، " + AR(n) + " من " + AR(goal));
+        lbl.textContent = AR(n) + " من " + AR(goal);
+        bar.style.width = (100 * n / goal) + "%";
+      };
+      btn.addEventListener("click", () => {
+        const n = saved[id] || 0;
+        saved[id] = n >= goal ? 0 : n + 1; save(); paint(); paintTop();
+        const reduce = document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!reduce) {
+          try { if (navigator.vibrate) navigator.vibrate(saved[id] >= goal ? [10, 40, 10] : 8); } catch (e) {}
+          btn.classList.remove("bump"); void btn.offsetWidth; btn.classList.add("bump");
+        }
+        if (saved[id] >= goal) {
+          const next = boxes.find(b => !b.classList.contains("done"));
+          if (next) setTimeout(() => next.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }), 260);
+        }
+      });
+      paint();
+    });
+    paintTop();
+  })();
+
+  /* Faint sky tint by time of day, the same rule as the home page. */
+  (function daypart() {
+    const set = () => { const d = new Date(), h = d.getHours() + d.getMinutes() / 60;
+      document.documentElement.dataset.daypart = h >= 4 && h < 6.5 ? "fajr" : h < 16.5 && h >= 6.5 ? "morning" : h >= 16.5 && h < 19 ? "maghrib" : "night"; };
+    set(); setInterval(() => { if (!document.hidden) set(); }, 300000);
+  })();
+
+  /* Light touch feedback on play buttons. */
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest(".sp-btn,.station-play");
+    if (!b || document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    try { if (navigator.vibrate) navigator.vibrate(8); } catch (_) {}
+    b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); setTimeout(() => b.classList.remove("pop"), 360);
+  }, { passive: true });
 
   const tb = document.getElementById("themeBtn");
   if (tb) tb.onclick = () => { const r = document.documentElement;

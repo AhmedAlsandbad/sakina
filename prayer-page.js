@@ -62,6 +62,35 @@
     return `${ard(h)}:${ard(String(mm).padStart(2, "0"))} ${period}`;
   };
 
+  const GREG_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+  let timings = null, nextTimer = 0;
+  const minsOf = v => { const [hh, mm] = String(v || "").replace(/\s*\(.+\)\s*$/, "").split(":").map(Number); return hh * 60 + mm; };
+  const nowMinsInCity = () => {
+    const p = new Intl.DateTimeFormat("en-GB", { timeZone: cfg.tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" })
+      .formatToParts(new Date()).reduce((o, x) => (o[x.type] = x.value, o), {});
+    return (+p.hour) * 60 + (+p.minute) + (+p.second) / 60;
+  };
+  /* Next prayer glows with a countdown; earlier ones fade (same look as the app's prayer view). */
+  function markNext() {
+    clearTimeout(nextTimer);
+    if (!timings) return;
+    const now = nowMinsInCity();
+    const next = prayers.find(([k]) => minsOf(timings[k]) > now);
+    times.querySelectorAll(".time").forEach(el => {
+      const k = el.dataset.p, isNext = next ? k === next[0] : k === "Fajr";
+      el.classList.toggle("next", isNext);
+      el.classList.toggle("past", !!next && minsOf(timings[k]) <= now);
+      const left = el.querySelector(".left");
+      if (!left) return;
+      if (!isNext) { left.textContent = ""; return; }
+      let diff = Math.round(minsOf(timings[k]) - now); if (diff < 0) diff += 1440;
+      const hh = Math.floor(diff / 60), mm = diff % 60;
+      left.textContent = "بعد " + (hh ? ard(hh) + " س و" : "") + ard(mm) + " د";
+    });
+    nextTimer = setTimeout(markNext, 30000);
+  }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) markNext(); });
+
   async function load() {
     status.textContent = "جارٍ تحميل المواقيت…";
     times.innerHTML = "";
@@ -75,10 +104,12 @@
       const h = d.date && d.date.hijri;
       const g = d.date && d.date.gregorian;
       const dateBits = [];
-      if (g) dateBits.push(`${ard(g.day)} ${g.month && g.month.en ? g.month.en : ""} ${ard(g.year)}`);
       if (h) dateBits.push(`${ard(h.day)} ${h.month && h.month.ar ? h.month.ar : ""} ${ard(h.year)} هـ`);
-      status.textContent = dateBits.join(" · ") || `مواقيت اليوم في ${cfg.name}`;
-      times.innerHTML = prayers.map(([k, n]) => `<div class="time" data-p="${k}"><b>${n}</b><span>${to12(d.timings[k])}</span></div>`).join("");
+      if (g) dateBits.push(`${ard(g.day)} ${GREG_AR[(+(g.month && g.month.number) || 0) - 1] || ""} ${ard(g.year)} م`.replace(/\s+/g, " "));
+      status.textContent = dateBits.join("، الموافق ") || `مواقيت اليوم في ${cfg.name}`;
+      times.innerHTML = prayers.map(([k, n]) => `<div class="time" data-p="${k}"><b>${n}</b><span>${to12(d.timings[k])}</span><small class="left" aria-live="off"></small></div>`).join("");
+      timings = d.timings;
+      markNext();
       const note = document.querySelector(".seo-content .box .muted:last-child");
       if (note && /تُحسب|تحسب|طريقة/.test(note.textContent)) note.textContent = `طريقة الحساب: ${methodName[cfg.method]}. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي أو أذان المسجد القريب.`;
     } catch (e) {

@@ -100,3 +100,11 @@ body.mr-immersive .mr-credit{display:none}
   .mr-loading::before{animation:none}
   .mr-ribbon,.mr-bar,.mr-nav,.mr-juz{transition:none!important}
 }
+
+/* Toolbar stays on one line on phones and scrolls sideways instead of wrapping onto three rows. */
+@media(max-width:620px){.mr-bar{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:2px 4px 6px;margin-inline:-4px;scroll-snap-type:x proximity;-webkit-mask:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+  .mr-bar::-webkit-scrollbar{display:none}.mr-bar button{flex:none;scroll-snap-align:start;white-space:nowrap;padding:8px 14px}}
+/* Night reading: warm, slightly dimmed paper so the page doesn't glare in a dark room. */
+html[data-theme="dark"] .mr-frame{background:#e9dcbc;box-shadow:0 0 0 5px #e4d5b1,0 0 0 7px #8a6d2f,0 14px 34px rgba(0,0,0,.6)}
+html[data-theme="dark"] .mr-stage img{background:#e9dcbc;filter:brightness(.9) sepia(.14)}
+@media(prefers-color-scheme:dark){html:not([data-theme]) .mr-frame{background:#e9dcbc}html:not([data-theme]) .mr-stage img{background:#e9dcbc;filter:brightness(.9) sepia(.14)}}
