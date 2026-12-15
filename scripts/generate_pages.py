@@ -74,13 +74,34 @@ HEAD_ASSETS = """<meta name="color-scheme" content="light dark">
 {preconnect}<link rel="preload" href="/fonts/readex-pro-400-arabic.woff2?v={{v:/fonts/readex-pro-400-arabic.woff2}}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/aref-ruqaa-700-arabic-subset.woff2?v={{v:/fonts/aref-ruqaa-700-arabic-subset.woff2}}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/amiri-700-arabic.woff2?v={{v:/fonts/amiri-700-arabic.woff2}}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/fonts.css?v={{v:/fonts.css}}" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="/fonts.css?v={{v:/fonts.css}}"></noscript>
+{fonts}
 <link rel="stylesheet" href="/seo.bundle.css?v={{v:/seo.bundle.css}}" data-sakina-ui-refresh="1">
 <link rel="stylesheet" href="/ui-part2.css?v={{v:/ui-part2.css}}">
 <script src="/analytics.js?v={{v:/analytics.js}}" defer></script>
 <script>try{var t=localStorage.getItem("sakina:theme");if(t)document.documentElement.dataset.theme=JSON.parse(t)}catch(e){}</script>
 """
+
+
+# The @font-face rules are inlined (about 900 bytes gzipped) instead of loading
+# fonts.css asynchronously: the browser can match every font on first layout and
+# fonts no longer wait for a second request (PageSpeed "network dependency tree").
+# fonts.css stays the single source; index.html and 404.html are kept in sync too.
+FONTS_BLOCK_RE = re.compile(
+    r'<link rel="stylesheet" href="/fonts\.css\?v=[^"]*" media="print" onload="this\.media=\'all\'">\n'
+    r'<noscript><link rel="stylesheet" href="/fonts\.css\?v=[^"]*"></noscript>'
+    r'|<style id="sakina-fonts">.*?</style>', re.S)
+
+
+def fonts_inline() -> str:
+    css = (ROOT / "fonts.css").read_text(encoding="utf-8")
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S).strip()
+    return f'<style id="sakina-fonts">{css}</style>'
+
+
+def sync_fonts(rel: str) -> str:
+    text = (ROOT / rel).read_text(encoding="utf-8")
+    new, n = FONTS_BLOCK_RE.subn(lambda m: fonts_inline(), text, count=1)
+    return new
 
 
 AR_DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
@@ -259,7 +280,7 @@ def render_page(page: dict, shell: dict, content: dict) -> str:
     preconnect = "".join(
         f'<link rel="preconnect" href="{href}"{" crossorigin" if cors else ""}>\n'
         for href, cors in page["preconnect"])
-    assets = fill(HEAD_ASSETS.replace("{preconnect}", preconnect))
+    assets = fill(HEAD_ASSETS.replace("{preconnect}", preconnect)).replace("{fonts}", fonts_inline())
     extra = "".join(fill(line) + "\n" for line in page["head_extra"])
     header = mark_current(fill(shell["headers"][page["shell"]["header"]]), page["path"])
     footer = fill(shell["footers"][page["shell"]["footer"]])
@@ -433,6 +454,8 @@ def main() -> int:
     content = load_content()
     outputs = {f"{p['path']}/index.html": render_page(p, shell, content) for p in data["pages"]}
     outputs["sitemap.xml"] = render_sitemap(data)
+    for rel in ("index.html", "404.html"):
+        outputs[rel] = sync_fonts(rel)
 
     changed = []
     for rel, text in sorted(outputs.items()):
