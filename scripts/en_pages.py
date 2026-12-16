@@ -237,7 +237,8 @@ def fit(options, limit: int) -> str:
 
 def make_page(ctx: Ctx, *, path: str, alt: str, title: str, description: str, h1: str, intro: str,
               body: str, trail, schema_extra=(), page_type="WebPage", cta=None, links=(),
-              preconnect=(), image=None, sitemap=None, body_attrs="", audio_ids=None) -> dict:
+              preconnect=(), image=None, sitemap=None, body_attrs="", audio_ids=None,
+              lead="", styles_extra=(), head_extra=()) -> dict:
     title, description = fit(title, 60), fit(description, 160)
     url = f"{SITE}/{path}/"
     ar_page = ctx.pages.get(alt)
@@ -253,7 +254,7 @@ def make_page(ctx: Ctx, *, path: str, alt: str, title: str, description: str, h1
     graph = [webpage, breadcrumb_schema([(h if h else "/" + path + "/", t) for h, t in
                                          [(h if h is not None else None, t) for h, t in trail]])]
     graph += list(schema_extra)
-    main = ('\n<main class="wrap seo" id="main">\n'
+    main = ('\n<main class="wrap seo" id="main">\n' + lead
             + crumbs(trail) + '\n<article class="seo-content">\n'
             f'<div class="seo-head"><h1>{esc(h1)}</h1>{intro}</div>{body}\n</article>\n'
             + (cta or "") + ("\n" + related(links) if links else "") + "\n</main>\n")
@@ -265,7 +266,8 @@ def make_page(ctx: Ctx, *, path: str, alt: str, title: str, description: str, h1
         "og": {"type": "website", "title": h1, "description": description, "url": url, "image": image},
         "twitter": {"title": h1, "description": description, "image": image},
         "schema": {"@context": "https://schema.org", "@graph": graph},
-        "preconnect": [list(p) for p in preconnect], "head_extra": [],
+        "preconnect": [list(p) for p in preconnect], "head_extra": list(head_extra),
+        "styles_extra": list(styles_extra),
         "shell": {"header": "en", "footer": "en", "dock": True},
         "main_html": main,
         "sitemap": {"lastmod": sm["lastmod"], "priority": sm.get("priority"), "order": 0},
@@ -523,6 +525,112 @@ def station_cards(ctx: Ctx) -> str:
     return '<div class="grid">' + "".join(out) + "</div>"
 
 
+# The English home carries the same vintage radio as the Arabic home (index.html
+# #v-radio): same DOM and classes, English labels, LTR. Its styles come from
+# en-radio.css (built by build_css.py from the app CSS for exactly this markup)
+# and en-radio.js drives it. The markers keep it out of the seo.bundle.css corpus.
+HERO_STATIONS = [  # (slug, eyebrow tag, card title, card note, device title)
+    ("cairo", "Egypt", "Cairo", "Since 1964", "Quran Radio Cairo"),
+    ("riyadh", "Saudi Arabia", "Riyadh", "The official station", "Quran Radio Riyadh"),
+    ("makkah", "24/7", "Recitations", "Recitations around the clock", "Quran Recitations"),
+    ("sharjah", "UAE", "Sharjah", "102.7 FM", "Quran Radio Sharjah"),
+    ("ruqyah", "24/7", "Ruqyah", "Recited by Mishary Alafasy", "Ruqyah Radio"),
+]
+SVG_A = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+DISCOVER = [
+    ("/en/radio/", "Radio", '<rect x="3" y="8" width="18" height="12" rx="3"/><path d="m7 8 9-4.5"/><circle cx="8.5" cy="14" r="2.5"/><path d="M14 12.5h3.5M14 15.5h3.5"/>'),
+    ("/en/reciters/", "Reciters", '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/>'),
+    ("/en/surahs/", "Surahs", '<path d="M12 7.5C10.2 5.8 7.6 5 4 5v13.5c3.6 0 6.2.8 8 2.5 1.8-1.7 4.4-2.5 8-2.5V5c-3.6 0-6.2.8-8 2.5z"/><path d="M12 7.5V21"/>'),
+    ("/en/adhkar/", "Adhkar", '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path d="M17 3.5v3M15.5 5h3"/>'),
+]
+
+DEDICATION_NAMES = [("The late", "فؤاد مراد"), ("The late", "محاسن الشرقاوي"), ("The late", "نادية القوصي"), ("The late", "أحمد السيد")]
+CHEV_DOWN = ('<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
+             'stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="m6 9 6 6 6-6"/></svg>')
+
+
+def home_extras() -> str:
+    """The Arabic home's ongoing-charity dedication and dhikr break, in English."""
+    names = "".join(f'<li><small>{esc(t)}</small><span lang="ar">{esc(n)}</span></li>' for t, n in DEDICATION_NAMES)
+    arrow = lambda d: (f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
+                       f'stroke-linejoin="round" aria-hidden="true" width="18" height="18"><path d="{d}"/></svg>')
+    star = ('<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2.5l2.2 4.4 4.6-1.6-1.6 4.6 '
+            '4.3 2.1-4.3 2.1 1.6 4.6-4.6-1.6L12 21.5l-2.2-4.4-4.6 1.6 1.6-4.6-4.3-2.1 4.3-2.1-1.6-4.6 4.6 1.6z"/></svg>')
+    return (
+        '<section class="sadaqa dedication" aria-labelledby="sadaqaTitle"><div class="dedication-frame">'
+        '<p class="dedication-eyebrow"><span aria-hidden="true"></span>This website is<span aria-hidden="true"></span></p>'
+        '<h2 id="sadaqaTitle">A sadaqah jariyah</h2><p class="dedication-sub">An ongoing charity for the souls of our loved ones</p>'
+        f'<div class="dedication-divider" aria-hidden="true"></div><ul class="dedication-names">{names}</ul>'
+        '<p class="dedication-prayer">O Allah, forgive them and all Muslims who have passed away, have mercy on them, '
+        'and make the Quran a light for them.</p>'
+        f'<details class="dedication-details"><summary>Make dua for them {CHEV_DOWN}</summary>'
+        '<p class="dua" lang="ar" dir="rtl">اللَّهُمَّ اغْفِرْ لَهُمْ وَلِمَوْتَى الْمُسْلِمِينَ وَارْحَمْهُمْ، وَعَافِهِمْ وَاعْفُ عَنْهُمْ، '
+        'وَأَكْرِمْ نُزُلَهُمْ، وَوَسِّعْ مُدْخَلَهُمْ، وَاجْعَلْ كُلَّ آيَةٍ تُسْمَعُ هُنَا فِي مِيزَانِ حَسَنَاتِهِمْ</p>'
+        '<p class="dua-meaning">O Allah, forgive them and all Muslims who have passed away, have mercy on them, grant them '
+        'wellbeing and pardon them, make their resting place honourable and their graves spacious, and count every '
+        'verse heard here among their good deeds.</p>'
+        '<a class="chip primary" href="/en/surahs/al-fatiha/">Listen to Al-Fatiha</a> '
+        '<button class="chip" type="button" data-share-sadaqa>Share Sakina as sadaqah for them</button>'
+        '<p class="dedication-share-note">Each time someone hears a verse because you shared it, you and our loved ones '
+        'share in its reward, God willing.</p></details></div></section>\n'
+        '<section class="friday-card" aria-labelledby="fridayTitle"><div class="friday-head"><div>'
+        '<span class="friday-label" id="fridayLabel">Remembrance and calm</span><h2 id="fridayTitle">A dhikr break</h2>'
+        f'<p id="fridayHint">Moments to remember Allah</p></div><span class="friday-mark" aria-hidden="true">{star}</span></div>'
+        '<div class="daily-dhikr"><div class="dhikr-text"><p id="dailyDhikr" lang="ar" dir="rtl">أستغفر الله وأتوب إليه</p>'
+        '<p class="dhikr-meaning" id="dailyDhikrEn">I ask Allah for forgiveness and turn to Him in repentance.</p></div>'
+        '<div class="dhikr-controls" role="group" aria-label="Browse the adhkar">'
+        f'<button type="button" id="dhikrPrev" aria-label="Previous dhikr">{arrow("m15 6-6 6 6 6")}</button>'
+        f'<button type="button" id="dhikrNext" aria-label="Next dhikr">{arrow("m9 6 6 6-6 6")}</button></div></div>'
+        '<div class="friday-actions" id="fridayActions" hidden><a class="chip primary" href="/en/surahs/al-kahf/">'
+        'Read and listen to Surah Al-Kahf</a></div>'
+        f'<details class="friday-details" id="fridayDetails" hidden><summary>Friday sunnahs and etiquette {CHEV_DOWN}</summary>'
+        '<ul><li>Reading Surah Al-Kahf on Friday.</li><li>Sending plenty of blessings upon the Prophet ﷺ.</li>'
+        '<li>Bathing, wearing perfume and going early to the Friday prayer, and listening quietly to the sermon.</li>'
+        '<li>Making plenty of dua and seeking the hour when prayers are answered.</li></ul></details></section>\n')
+
+
+def radio_device(ctx: Ctx) -> str:
+    first = HERO_STATIONS[0]
+    chev = lambda d: (f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+                      f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{d}"/></svg>')
+    cards = "".join(
+        f'<div class="station-fav"><button class="st" type="button" data-st="{slug}" aria-pressed="false" '
+        f'data-stream="{esc(station_stream(ctx, slug))}" data-eyebrow="Live · {esc(tag)}" '
+        f'data-title="{esc(full)}" data-sub="{esc(note)}"><span class="sr-only">Play </span>'
+        f'<span class="flag">{esc(tag)}</span><h3>{esc(name)}</h3><small>{esc(note)}</small>'
+        f'<span class="mini pi">{PLAY_SVG}</span></button></div>'
+        for slug, tag, name, note, full in HERO_STATIONS)
+    tiles = "".join(f'<a class="discover-card" href="{h}"><span aria-hidden="true">{SVG_A}{icon}</svg></span>'
+                    f'<b>{esc(t)}</b></a>' for h, t, icon in DISCOVER)
+    return (
+        '<!--en-radio-->\n<section class="view" id="v-radio" aria-label="Live Quran radio">\n'
+        '<p class="radio-basmala" lang="ar" aria-label="In the name of Allah, the Most Gracious, the Most Merciful">﷽</p>\n'
+        '<div class="niche" id="hero"><div class="radio-front"><div class="radio-display">'
+        f'<div class="eyebrow" id="heroEyebrow">Live · {esc(first[1])}</div>'
+        f'<div class="now-title" id="heroTitle">{esc(first[4])}</div>'
+        f'<div class="now-sub" id="heroSub">{esc(first[3])}</div>'
+        '<div class="radio-station-controls" role="group" aria-label="Change station">'
+        f'<button type="button" id="radioPrev" aria-label="Previous station">{chev("m14 6-6 6 6 6")}</button>'
+        '<span>Change station</span>'
+        f'<button type="button" id="radioNext" aria-label="Next station">{chev("m10 6 6 6-6 6")}</button></div>'
+        '</div><div class="radio-speaker" aria-hidden="true"><span></span></div></div>'
+        '<div class="radio-console">'
+        f'<button class="big" id="heroBtn" type="button" aria-label="Play the radio" aria-describedby="heroTitle">{PLAY_SVG}</button>'
+        '<div class="radio-console-copy"><span class="radio-brand" lang="ar">سَكِينَة</span><span class="radio-status">'
+        '<span class="radio-live-light" aria-hidden="true"></span><span class="status" id="heroStatus">Ready</span></span></div>'
+        '<span class="hero-action" id="heroAction">Play the radio</span>'
+        '<button type="button" class="radio-knob" id="radioVolumeBtn" role="slider" aria-label="Volume, turn the knob" '
+        'aria-valuemin="0" aria-valuemax="100" aria-valuenow="90" title="Turn the knob to change the volume"></button></div>'
+        '<div class="radio-volume-panel" id="radioVolumePanel" hidden><p id="radioVolumeHint">Use the volume buttons '
+        'on your iPhone to change the volume.</p></div>'
+        '<button class="link-btn" id="retryBtn" type="button" hidden>Try again</button></div>\n'
+        '<section class="discover" aria-labelledby="discoverTitle"><div class="discover-heading">'
+        f'<h2 id="discoverTitle">Quick access</h2></div><div class="discover-grid">{tiles}</div></section>\n'
+        '<div class="sh" id="stationsHeading"><h2>Holy Quran radio stations</h2><p>Live day and night from Cairo, Riyadh '
+        'and Sharjah, with Cairo on air since 1964</p></div>\n'
+        f'<div class="stations" id="stations">{cards}</div>\n' + home_extras() + '</section>\n<!--/en-radio-->\n')
+
+
 def build_radio(ctx: Ctx) -> list[dict]:
     pages = [make_page(
         ctx, path="en/radio", alt="radio", page_type="CollectionPage",
@@ -546,7 +654,7 @@ def build_radio(ctx: Ctx) -> list[dict]:
             fm = (f'<section class="box"><h2>{esc(st["name"])} frequency</h2><p>In {esc(st["fm_area"])} you can '
                   f'tune in on <b dir="ltr">{esc(st["fm"])}</b>. To listen online, use the live player at the top '
                   'of this page, no radio needed.</p></section>')
-        body = (f'<div class="box"><h2>Listen live</h2>{audio(src)}<p class="note">If the stream stops for a '
+        body = (f'<div class="box"><h2>Listen live to {esc(st["name"])}</h2>{audio(src)}<p class="note">If the stream stops for a '
                 'moment, press play again after a few seconds: it is a live source.</p></div>' + fm
                 + f'<section class="box"><h2>What you hear</h2><p>{esc(st["about"])}</p></section>'
                 '<section class="box"><h2>Questions</h2><h3>Is it a live broadcast?</h3><p>Yes, the player on '
@@ -906,7 +1014,10 @@ def build_misc(ctx: Ctx) -> list[dict]:
                 ("/en/adhkar/", "Adhkar", "Morning, evening and sleep adhkar with a counter."),
                 ("/en/quran-before-sleep/", "Quran before sleep", "Surahs from the Sunnah, with a sleep timer."),
                 ("/en/prayer-times/", "Prayer times", "Today's prayer times by city.")]
-    home_body = ('<section class="box"><h2>Live Quran radio</h2>' + station_cards(ctx) + "</section>"
+    live = ctx.en["radio"]["cairo"]
+    station_links = "".join(f'<a href="/en/radio/{slug}/">{esc(ctx.en["radio"][slug]["name"])}</a>'
+                            for slug in RADIO_ORDER)
+    home_body = (f'<section class="box"><h2>Live Quran radio stations</h2><div class="links">{station_links}</div></section>'
                  '<section class="box"><h2>Explore Sakina</h2><div class="grid">'
                  + "".join(f'<a class="card" href="{h}"><b>{esc(t)}</b><small>{esc(d)}</small></a>'
                            for h, t, d in sections) + "</div></section>"
@@ -927,6 +1038,8 @@ def build_misc(ctx: Ctx) -> list[dict]:
         body=home_body, trail=[(None, "Sakina Quran")],
         links=[("/en/surahs/", "Surahs"), ("/en/reciters/", "Reciters"), ("/en/about/", "About Sakina")],
         preconnect=[("https://stream.radiojar.com", False)],
+        lead=radio_device(ctx), styles_extra=['<link rel="stylesheet" href="/en-radio.css?v={{v:/en-radio.css}}">'],
+        head_extra=['<script src="/en-radio.js?v={{v:/en-radio.js}}" defer></script>'],
         sitemap={"lastmod": LASTMOD, "priority": "1.0"}))
     return pages
 

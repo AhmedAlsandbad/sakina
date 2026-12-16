@@ -39,6 +39,37 @@
   const ua = navigator.userAgent || "";
   const isIOS = /iPad|iPhone|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const ard = value => String(value).replace(/\d/g, d => AR[d]);
+  // Pages under /en/ are English (html lang="en"); everything else stays Arabic.
+  const EN = document.documentElement.lang === "en";
+  const T = (ar, en) => (EN ? en : ar);
+  const PAGE_LANG = EN ? "en" : "ar";
+
+  // Notification copy in Arabic or English. The language is the one the person saved the
+  // settings in (prefs.lang), so a reminder reads like the pages they use.
+  const PRAYER_EN = { Fajr: "Fajr", Dhuhr: "Dhuhr", Asr: "Asr", Maghrib: "Maghrib", Isha: "Isha" };
+  function reminderCopy(lang, kind, o) {
+    const en = lang === "en";
+    o = o || {};
+    if (kind === "prayer") return en
+      ? { title: `Sakina · ${PRAYER_EN[o.k] || o.k} prayer`, body: o.lead ? `${o.lead} minutes left until ${PRAYER_EN[o.k] || o.k} in ${o.cityEn}.` : `It's time for ${PRAYER_EN[o.k] || o.k} prayer in ${o.cityEn}.`, url: "/en/prayer-times/" }
+      : { title: `سكينة قرآن · صلاة ${o.n}`, body: o.lead ? `متبقي ${ard(o.lead)} دقائق على صلاة ${o.n} في ${o.city}.` : `حان الآن وقت صلاة ${o.n} في ${o.city}.`, url: "/#prayer" };
+    if (kind === "morning") return en
+      ? { title: "Sakina · Morning adhkar", body: "It's time for the morning adhkar. Start your day remembering Allah.", url: "/en/adhkar/morning/" }
+      : { title: "سكينة قرآن · أذكار الصباح", body: "حان وقت أذكار الصباح. ابدأ يومك بذكر الله.", url: "/#adhkar" };
+    if (kind === "evening") return en
+      ? { title: "Sakina · Evening adhkar", body: "It's time for the evening adhkar. Open Sakina and finish your adhkar.", url: "/en/adhkar/evening/" }
+      : { title: "سكينة قرآن · أذكار المساء", body: "حان وقت أذكار المساء. افتح سكينة وأكمل أذكارك.", url: "/#adhkar" };
+    if (kind === "kahf") return en
+      ? { title: "Sakina · Surah Al-Kahf", body: "Jumu'ah Mubarak. Open Surah Al-Kahf to read it or listen to it.", url: "/en/surahs/al-kahf/" }
+      : { title: "سكينة قرآن · سورة الكهف", body: "جمعة مباركة. افتح سورة الكهف واقرأها أو استمع لها.", url: "/surahs/al-kahf/" };
+    if (kind === "kahfLater") return en
+      ? { title: "Sakina · Surah Al-Kahf reminder", body: "There is still time to read Surah Al-Kahf before Maghrib.", url: "/en/surahs/al-kahf/" }
+      : { title: "سكينة قرآن · تذكير بسورة الكهف", body: "ما زال هناك وقت لقراءة سورة الكهف قبل المغرب.", url: "/surahs/al-kahf/" };
+    return {};
+  }
+  const kahfActions = lang => lang === "en"
+    ? [{ action: "open", title: "Open now" }, { action: "later", title: "Read later" }]
+    : [{ action: "open", title: "افتحها الآن" }, { action: "later", title: "اقرأها بعدين" }];
 
   function readJSON(key, fallback) {
     try {
@@ -147,7 +178,7 @@
     const style = document.createElement("style");
     style.id = "sakinaReminderStyles";
     style.textContent = `
-      .sakina-reminder-backdrop{position:fixed;z-index:100002;inset:0;background:rgba(2,11,9,.72);backdrop-filter:blur(5px);display:flex;align-items:flex-end;justify-content:center;padding:18px 12px calc(18px + env(safe-area-inset-bottom));direction:rtl;font-family:"Readex Pro",system-ui,sans-serif}
+      .sakina-reminder-backdrop{position:fixed;z-index:100002;inset:0;background:rgba(2,11,9,.72);backdrop-filter:blur(5px);display:flex;align-items:flex-end;justify-content:center;padding:18px 12px calc(18px + env(safe-area-inset-bottom));font-family:"Readex Pro",system-ui,sans-serif}
       .sakina-reminder-card{width:min(620px,100%);max-height:min(86vh,820px);overflow:auto;background:#0c211c;color:#fff;border:1px solid rgba(224,184,92,.34);border-radius:24px;box-shadow:0 24px 80px rgba(0,0,0,.45);padding:20px}
       .sakina-reminder-head{display:flex;align-items:flex-start;gap:12px}.sakina-reminder-head img{width:48px;height:48px;border-radius:14px;background:#fff;padding:4px}.sakina-reminder-title{flex:1}.sakina-reminder-title h2{margin:0 0 4px;font-size:20px}.sakina-reminder-title p{margin:0;color:#c4d4cf;font-size:13px;line-height:1.7}.sakina-reminder-close{border:0;background:transparent;color:#d7e2de;font-size:26px;cursor:pointer}
       .sakina-reminder-section{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.10)}.sakina-reminder-section h3{font-size:15px;margin:0 0 10px;color:#f2d487}.sakina-reminder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sakina-reminder-field{display:flex;flex-direction:column;gap:6px;font-size:12px;color:#c4d4cf}.sakina-reminder-field select,.sakina-reminder-field input[type=time]{width:100%;box-sizing:border-box;border:1px solid rgba(255,255,255,.14);border-radius:11px;background:#102a23;color:#fff;padding:10px;font:inherit;font-size:13px}
@@ -160,10 +191,10 @@
   }
 
   function permissionText() {
-    if (!("Notification" in window)) return isIOS && !isStandalone() ? "على الآيفون: ثبّت سكينة على الشاشة الرئيسية أولًا لتفعيل الإشعارات." : "المتصفح الحالي لا يتيح إشعارات الويب هنا.";
-    if (Notification.permission === "granted") return "الإشعارات مسموحة على هذا الجهاز. التنبيهات أثناء فتح التطبيق تعمل الآن، وسيتم استخدام Web Push عند ربط خادم الإرسال.";
-    if (Notification.permission === "denied") return "الإشعارات محظورة من إعدادات المتصفح/النظام. غيّر الإذن يدويًا ثم جرّب مرة أخرى.";
-    return "اضغط «حفظ وتفعيل» ليظهر طلب الإذن من النظام.";
+    if (!("Notification" in window)) return isIOS && !isStandalone() ? T("على الآيفون: ثبّت سكينة على الشاشة الرئيسية أولًا لتفعيل الإشعارات.", "On iPhone: add Sakina to your Home Screen first to turn on notifications.") : T("المتصفح الحالي لا يتيح إشعارات الويب هنا.", "This browser does not support web notifications here.");
+    if (Notification.permission === "granted") return T("الإشعارات مسموحة على هذا الجهاز. التنبيهات أثناء فتح التطبيق تعمل الآن، وسيتم استخدام Web Push عند ربط خادم الإرسال.", "Notifications are allowed on this device. Reminders work while Sakina is open, and will also arrive when it is closed once background delivery is connected.");
+    if (Notification.permission === "denied") return T("الإشعارات محظورة من إعدادات المتصفح/النظام. غيّر الإذن يدويًا ثم جرّب مرة أخرى.", "Notifications are blocked in your browser or system settings. Allow them there, then try again.");
+    return T("اضغط «حفظ وتفعيل» ليظهر طلب الإذن من النظام.", "Press “Save and turn on” to see the permission prompt.");
   }
 
   function closeSettings() {
@@ -179,47 +210,49 @@
     el.className = "sakina-reminder-backdrop";
     el.setAttribute("role", "dialog");
     el.setAttribute("aria-modal", "true");
-    el.setAttribute("aria-label", "إعدادات تنبيهات الصلاة والأذكار");
-    const cityOptions = CITIES.map(c => `<option value="${c.id}"${c.id === prefs.city ? " selected" : ""}>${c.name}</option>`).join("");
-    const prayerChecks = PRAYERS.map(p => `<label class="sakina-reminder-check"><input type="checkbox" data-prayer="${p.k}"${prefs.prayers[p.k] ? " checked" : ""}><span>${p.n}</span></label>`).join("");
+    el.setAttribute("aria-label", T("إعدادات تنبيهات الصلاة والأذكار", "Prayer and adhkar reminder settings"));
+    el.setAttribute("dir", EN ? "ltr" : "rtl");
+    el.setAttribute("lang", PAGE_LANG);
+    const cityOptions = CITIES.map(c => `<option value="${c.id}"${c.id === prefs.city ? " selected" : ""}>${EN ? (c.city || c.name) : c.name}</option>`).join("");
+    const prayerChecks = PRAYERS.map(p => `<label class="sakina-reminder-check"><input type="checkbox" data-prayer="${p.k}"${prefs.prayers[p.k] ? " checked" : ""}><span>${EN ? PRAYER_EN[p.k] : p.n}</span></label>`).join("");
     el.innerHTML = `
       <div class="sakina-reminder-card">
         <div class="sakina-reminder-head">
           <img src="/icon.svg?v=4" width="48" height="48" alt="">
-          <div class="sakina-reminder-title"><h2>تنبيهات الصلاة والأذكار</h2><p>اختر ما تريد أن يذكّرك به سكينة على هذا الجهاز.</p></div>
-          <button type="button" class="sakina-reminder-close" aria-label="إغلاق">×</button>
+          <div class="sakina-reminder-title"><h2>${T("تنبيهات الصلاة والأذكار", "Prayer and adhkar reminders")}</h2><p>${T("اختر ما تريد أن يذكّرك به سكينة على هذا الجهاز.", "Choose what Sakina reminds you about on this device.")}</p></div>
+          <button type="button" class="sakina-reminder-close" aria-label="${T("إغلاق", "Close")}">×</button>
         </div>
         <div class="sakina-reminder-status" data-status>${permissionText()}</div>
         <section class="sakina-reminder-section">
-          <h3>الموقع والتوقيت</h3>
+          <h3>${T("الموقع والتوقيت", "Location and timing")}</h3>
           <div class="sakina-reminder-grid">
-            <label class="sakina-reminder-field">المدينة<select data-city>${cityOptions}</select></label>
-            <label class="sakina-reminder-field">موعد تنبيه الصلاة<select data-lead>
-              <option value="0"${Number(prefs.leadMinutes) === 0 ? " selected" : ""}>عند دخول الوقت</option>
-              <option value="5"${Number(prefs.leadMinutes) === 5 ? " selected" : ""}>قبلها بـ ٥ دقائق</option>
-              <option value="10"${Number(prefs.leadMinutes) === 10 ? " selected" : ""}>قبلها بـ ١٠ دقائق</option>
-              <option value="15"${Number(prefs.leadMinutes) === 15 ? " selected" : ""}>قبلها بـ ١٥ دقيقة</option>
+            <label class="sakina-reminder-field">${T("المدينة", "City")}<select data-city>${cityOptions}</select></label>
+            <label class="sakina-reminder-field">${T("موعد تنبيه الصلاة", "Prayer reminder")}<select data-lead>
+              <option value="0"${Number(prefs.leadMinutes) === 0 ? " selected" : ""}>${T("عند دخول الوقت", "At prayer time")}</option>
+              <option value="5"${Number(prefs.leadMinutes) === 5 ? " selected" : ""}>${T("قبلها بـ ٥ دقائق", "5 minutes before")}</option>
+              <option value="10"${Number(prefs.leadMinutes) === 10 ? " selected" : ""}>${T("قبلها بـ ١٠ دقائق", "10 minutes before")}</option>
+              <option value="15"${Number(prefs.leadMinutes) === 15 ? " selected" : ""}>${T("قبلها بـ ١٥ دقيقة", "15 minutes before")}</option>
             </select></label>
           </div>
         </section>
         <section class="sakina-reminder-section">
-          <h3>الصلوات</h3>
+          <h3>${T("الصلوات", "Prayers")}</h3>
           <div class="sakina-reminder-checks">${prayerChecks}</div>
         </section>
         <section class="sakina-reminder-section">
-          <h3>الأذكار</h3>
-          <div class="sakina-reminder-adhkar"><label><input type="checkbox" data-adhkar="morning"${prefs.adhkar.morning.enabled ? " checked" : ""}> أذكار الصباح</label><input type="time" data-adhkar-time="morning" value="${prefs.adhkar.morning.time}"></div>
-          <div class="sakina-reminder-adhkar"><label><input type="checkbox" data-adhkar="evening"${prefs.adhkar.evening.enabled ? " checked" : ""}> أذكار المساء</label><input type="time" data-adhkar-time="evening" value="${prefs.adhkar.evening.time}"></div>
+          <h3>${T("الأذكار", "Adhkar")}</h3>
+          <div class="sakina-reminder-adhkar"><label><input type="checkbox" data-adhkar="morning"${prefs.adhkar.morning.enabled ? " checked" : ""}> ${T("أذكار الصباح", "Morning adhkar")}</label><input type="time" data-adhkar-time="morning" value="${prefs.adhkar.morning.time}"></div>
+          <div class="sakina-reminder-adhkar"><label><input type="checkbox" data-adhkar="evening"${prefs.adhkar.evening.enabled ? " checked" : ""}> ${T("أذكار المساء", "Evening adhkar")}</label><input type="time" data-adhkar-time="evening" value="${prefs.adhkar.evening.time}"></div>
         </section>
         <section class="sakina-reminder-section">
-          <h3>يوم الجمعة</h3>
-          <div class="sakina-reminder-adhkar"><label><input type="checkbox" data-kahf${prefs.kahf.enabled ? " checked" : ""}> تذكير بسورة الكهف</label><input type="time" data-kahf-time value="${prefs.kahf.time}"></div>
-          <p class="sakina-reminder-note">التنبيهات هادئة: تنبيه واحد في كل مرة، وإذا أغلقت تنبيهًا ينتظر الذكر التالي ١٥ دقيقة. تنبيه الصلاة لا يتأخر.</p>
+          <h3>${T("يوم الجمعة", "Friday")}</h3>
+          <div class="sakina-reminder-adhkar"><label><input type="checkbox" data-kahf${prefs.kahf.enabled ? " checked" : ""}> ${T("تذكير بسورة الكهف", "Surah Al-Kahf reminder")}</label><input type="time" data-kahf-time value="${prefs.kahf.time}"></div>
+          <p class="sakina-reminder-note">${T("التنبيهات هادئة: تنبيه واحد في كل مرة، وإذا أغلقت تنبيهًا ينتظر الذكر التالي ١٥ دقيقة. تنبيه الصلاة لا يتأخر.", "Reminders stay calm: one at a time, and after you dismiss one the next adhkar reminder waits 15 minutes. Prayer reminders are never delayed.")}</p>
         </section>
         <div class="sakina-reminder-actions">
-          <button type="button" class="sakina-reminder-btn primary" data-save>حفظ وتفعيل</button>
-          <button type="button" class="sakina-reminder-btn secondary" data-test>اختبار إشعار</button>
-          <button type="button" class="sakina-reminder-btn secondary" data-disable>إيقاف التنبيهات</button>
+          <button type="button" class="sakina-reminder-btn primary" data-save>${T("حفظ وتفعيل", "Save and turn on")}</button>
+          <button type="button" class="sakina-reminder-btn secondary" data-test>${T("اختبار إشعار", "Test notification")}</button>
+          <button type="button" class="sakina-reminder-btn secondary" data-disable>${T("إيقاف التنبيهات", "Turn off reminders")}</button>
         </div>
       </div>`;
     document.body.appendChild(el);
@@ -243,23 +276,24 @@
       prefs.adhkar[kind].time = el.querySelector(`[data-adhkar-time="${kind}"]`).value || (kind === "morning" ? "07:00" : "18:00");
     });
     prefs.kahf = { enabled: el.querySelector("[data-kahf]").checked, time: el.querySelector("[data-kahf-time]").value || "09:00" };
+    prefs.lang = PAGE_LANG;
     return prefs;
   }
 
   async function requestPermissionFromGesture() {
     if (!("Notification" in window)) {
       if (isIOS && !isStandalone() && window.SakinaPWA) window.SakinaPWA.showInstallPrompt();
-      toast(isIOS && !isStandalone() ? "ثبّت سكينة على الشاشة الرئيسية أولًا، ثم افتحه من الأيقونة لتفعيل الإشعارات." : "الإشعارات غير مدعومة في هذا المتصفح.");
+      toast(isIOS && !isStandalone() ? T("ثبّت سكينة على الشاشة الرئيسية أولًا، ثم افتحه من الأيقونة لتفعيل الإشعارات.", "Add Sakina to your Home Screen first, then open it from the icon to turn on notifications.") : T("الإشعارات غير مدعومة في هذا المتصفح.", "Notifications are not supported in this browser."));
       return false;
     }
     if (isIOS && !isStandalone()) {
       if (window.SakinaPWA) window.SakinaPWA.showInstallPrompt();
-      toast("على الآيفون يجب فتح سكينة من الشاشة الرئيسية قبل تفعيل الإشعارات.");
+      toast(T("على الآيفون يجب فتح سكينة من الشاشة الرئيسية قبل تفعيل الإشعارات.", "On iPhone, open Sakina from your Home Screen before turning on notifications."));
       return false;
     }
     if (Notification.permission === "granted") return true;
     if (Notification.permission === "denied") {
-      toast("الإشعارات محظورة. فعّلها من إعدادات المتصفح أو النظام.");
+      toast(T("الإشعارات محظورة. فعّلها من إعدادات المتصفح أو النظام.", "Notifications are blocked. Allow them in your browser or system settings."));
       return false;
     }
     const permission = await Notification.requestPermission();
@@ -280,8 +314,8 @@
     await syncRemote(prefs);
     await registerPeriodicSync();
     scheduleForeground(prefs);
-    if (status) status.textContent = "تم الحفظ والتفعيل على هذا الجهاز.";
-    toast("تم تفعيل تنبيهات الصلاة والأذكار");
+    if (status) status.textContent = T("تم الحفظ والتفعيل على هذا الجهاز.", "Saved and turned on for this device.");
+    toast(T("تم تفعيل تنبيهات الصلاة والأذكار", "Prayer and adhkar reminders are on"));
     track("reminders_enabled", { city: prefs.city, lead_minutes: prefs.leadMinutes });
     setTimeout(closeSettings, 700);
   }
@@ -297,7 +331,7 @@
     if (reg && "periodicSync" in reg) {
       try { await reg.periodicSync.unregister("sakina-reminders"); } catch (e) {}
     }
-    toast("تم إيقاف تنبيهات الصلاة والأذكار");
+    toast(T("تم إيقاف تنبيهات الصلاة والأذكار", "Prayer and adhkar reminders are off"));
     track("reminders_disabled");
     closeSettings();
   }
@@ -306,15 +340,15 @@
     const allowed = await requestPermissionFromGesture();
     if (!allowed) return;
     const reg = await getRegistration();
-    if (!reg) return toast("تعذّر الوصول إلى خدمة الإشعارات الآن.");
-    await reg.showNotification("سكينة قرآن · اختبار التنبيهات", {
-      body: "الإشعارات تعمل على هذا الجهاز. يمكنك الآن حفظ مواعيد الصلاة والأذكار.",
+    if (!reg) return toast(T("تعذّر الوصول إلى خدمة الإشعارات الآن.", "Could not reach the notification service right now."));
+    await reg.showNotification(T("سكينة قرآن · اختبار التنبيهات", "Sakina · Test reminder"), {
+      body: T("الإشعارات تعمل على هذا الجهاز. يمكنك الآن حفظ مواعيد الصلاة والأذكار.", "Notifications work on this device. You can now save your prayer and adhkar times."),
       icon: "/icon-192.png",
       badge: "/badge-96.png",
       tag: "sakina-reminder-test",
-      dir: "rtl",
-      lang: "ar",
-      data: { url: "/#prayer" }
+      dir: EN ? "ltr" : "rtl",
+      lang: PAGE_LANG,
+      data: { url: EN ? "/en/prayer-times/" : "/#prayer" }
     });
     track("reminder_test");
   }
@@ -343,7 +377,6 @@
     }
   }
 
-  const KAHF_ACTIONS = [{ action: "open", title: "افتحها الآن" }, { action: "later", title: "اقرأها بعدين" }];
   const isFriday = day => new Date(`${day}T00:00:00Z`).getUTCDay() === 5;
   // The service worker keeps the "read later" time and the calm state in this cache entry.
   async function readWorkerState() {
@@ -372,6 +405,8 @@
     const timings = await Promise.all(days.map(day => fetchDay(city, day)));
     const later = (await readWorkerState()).kahfLater || null;
     const events = [];
+    const lang = prefs.lang === "en" ? "en" : "ar";
+    const KAHF_ACTIONS = kahfActions(lang);
     days.forEach((day, dayIndex) => {
       PRAYERS.forEach(prayer => {
         if (!prefs.prayers[prayer.k]) return;
@@ -383,27 +418,26 @@
         events.push({
           id: `prayer:${prayer.k}:${day}:${lead}`,
           at,
-          title: `سكينة قرآن · صلاة ${prayer.n}`,
-          body: lead ? `متبقي ${ard(lead)} دقائق على صلاة ${prayer.n} في ${city.name}.` : `حان الآن وقت صلاة ${prayer.n} في ${city.name}.`,
-          url: "/#prayer",
+          ...reminderCopy(lang, "prayer", { k: prayer.k, n: prayer.n, lead, city: city.name, cityEn: city.city || city.name }),
+          lang,
           tag: `sakina-prayer-${prayer.k}-${day}`,
           kind: "urgent"
         });
       });
       if (prefs.adhkar.morning.enabled) {
-        events.push({ id: `adhkar:morning:${day}`, at: zonedTimeToEpoch(day, prefs.adhkar.morning.time, tz), title: "سكينة قرآن · أذكار الصباح", body: "حان وقت أذكار الصباح. ابدأ يومك بذكر الله.", url: "/#adhkar", tag: `sakina-adhkar-morning-${day}` });
+        events.push({ id: `adhkar:morning:${day}`, at: zonedTimeToEpoch(day, prefs.adhkar.morning.time, tz), ...reminderCopy(lang, "morning"), lang, tag: `sakina-adhkar-morning-${day}` });
       }
       if (prefs.adhkar.evening.enabled) {
-        events.push({ id: `adhkar:evening:${day}`, at: zonedTimeToEpoch(day, prefs.adhkar.evening.time, tz), title: "سكينة قرآن · أذكار المساء", body: "حان وقت أذكار المساء. افتح سكينة وأكمل أذكارك.", url: "/#adhkar", tag: `sakina-adhkar-evening-${day}` });
+        events.push({ id: `adhkar:evening:${day}`, at: zonedTimeToEpoch(day, prefs.adhkar.evening.time, tz), ...reminderCopy(lang, "evening"), lang, tag: `sakina-adhkar-evening-${day}` });
       }
       if (isFriday(day)) {
         const maghrib = cleanTime(timings[dayIndex].Maghrib);
         const maghribAt = maghrib ? zonedTimeToEpoch(day, maghrib, tz) : 0;
         if (prefs.kahf.enabled) {
-          events.push({ id: `kahf:${day}`, at: zonedTimeToEpoch(day, cleanTime(prefs.kahf.time) || "09:00", tz), title: "سكينة قرآن · سورة الكهف", body: "جمعة مباركة. افتح سورة الكهف واقرأها أو استمع لها.", url: "/surahs/al-kahf/", tag: `sakina-kahf-${day}`, actions: KAHF_ACTIONS, data: { kind: "kahf", day } });
+          events.push({ id: `kahf:${day}`, at: zonedTimeToEpoch(day, cleanTime(prefs.kahf.time) || "09:00", tz), ...reminderCopy(lang, "kahf"), lang, tag: `sakina-kahf-${day}`, actions: KAHF_ACTIONS, data: { kind: "kahf", day } });
         }
         if (later && later.day === day && (!maghribAt || later.at < maghribAt)) {
-          events.push({ id: `kahf-later:${day}:${later.at}`, at: later.at, title: "سكينة قرآن · تذكير بسورة الكهف", body: "ما زال هناك وقت لقراءة سورة الكهف قبل المغرب.", url: "/surahs/al-kahf/", tag: `sakina-kahf-${day}`, actions: KAHF_ACTIONS.slice(0, 1), data: { kind: "kahf", day } });
+          events.push({ id: `kahf-later:${day}:${later.at}`, at: later.at, ...reminderCopy(lang, "kahfLater"), lang, tag: `sakina-kahf-${day}`, actions: KAHF_ACTIONS.slice(0, 1), data: { kind: "kahf", day } });
         }
       }
     });
@@ -442,7 +476,7 @@
   function showThroughWorker(reg, event) {
     const direct = () => reg.showNotification(event.title, {
       body: event.body, icon: "/icon-192.png", badge: "/badge-96.png", tag: event.tag, renotify: false,
-      dir: "rtl", lang: "ar", timestamp: event.at, data: { url: event.url, ...(event.data || {}) },
+      dir: event.lang === "en" ? "ltr" : "rtl", lang: event.lang === "en" ? "en" : "ar", timestamp: event.at, data: { url: event.url, ...(event.data || {}) },
       actions: event.actions || []
     }).then(() => ({ shown: true }), () => null);
     const worker = reg.active;
