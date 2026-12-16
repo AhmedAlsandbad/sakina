@@ -205,6 +205,17 @@ CTA = ('<div class="cta"><div><b>Listen in the Sakina player</b><span>{text}</sp
        '<a class="chip primary" hreflang="ar" href="{href}">Open Sakina</a></div>')
 
 
+# Calm night sky shown at the top of the Quran-before-sleep pages (Arabic page
+# carries the same markup and CSS in pages.json). Pure CSS, decorative only,
+# and still for people who ask for reduced motion.
+SLEEP_CSS = '<style id="sleep-sky">.sleep-sky{position:relative;height:170px;margin:0 0 18px;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#0a1230 0%,#142451 55%,#1f3a63 100%);box-shadow:inset 0 -30px 60px rgba(7,21,18,.35)}.sleep-sky i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff7dc;opacity:.25;animation:sleep-tw 5s ease-in-out infinite}.sleep-sky i:nth-child(3n){width:2px;height:2px}.sleep-moon{position:absolute;top:30px;inset-inline-end:46px;width:58px;height:58px;border-radius:50%;box-shadow:-13px 7px 0 0 #f4e6bd;filter:drop-shadow(0 0 14px rgba(244,230,189,.55));animation:sleep-float 10s ease-in-out infinite}.sleep-halo{position:absolute;top:6px;inset-inline-end:14px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(244,230,189,.22),rgba(244,230,189,0) 70%);animation:sleep-breathe 8s ease-in-out infinite}.sleep-cloud{position:absolute;height:26px;border-radius:26px;background:rgba(214,226,255,.10);filter:blur(2px)}.sleep-cloud.c1{width:180px;bottom:28px;left:-200px;animation:sleep-drift 60s linear infinite}.sleep-cloud.c2{width:120px;bottom:58px;left:-140px;animation:sleep-drift 85s linear infinite 20s}@keyframes sleep-tw{0%,100%{opacity:.2}50%{opacity:.95}}@keyframes sleep-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes sleep-breathe{0%,100%{transform:scale(.92);opacity:.7}50%{transform:scale(1.08);opacity:1}}@keyframes sleep-drift{to{transform:translateX(calc(100vw + 400px))}}.sleep-list li{margin:0 0 14px;line-height:1.9}@media (prefers-reduced-motion:reduce){.sleep-sky *{animation:none!important}.sleep-sky i{opacity:.6}}</style>'
+SLEEP_STARS = [(12, 8, 0), (22, 20, 1.6), (9, 33, 3.1), (30, 41, .8), (15, 55, 2.4), (36, 63, 4), (8, 72, 1.2),
+               (26, 84, 3.4), (44, 12, 2.8), (50, 30, .4), (48, 52, 3.7), (56, 74, 1.9), (40, 92, .6), (62, 44, 2.2)]
+SLEEP_SKY = ('<div class="sleep-sky" aria-hidden="true"><span class="sleep-halo"></span><span class="sleep-moon"></span>'
+             + "".join(f'<i style="top:{t}%;left:{l}%;animation-delay:{d}s"></i>' for t, l, d in SLEEP_STARS)
+             + '<span class="sleep-cloud c1"></span><span class="sleep-cloud c2"></span></div>')
+
+
 def related(links) -> str:
     return ('<nav class="related" aria-label="Related pages"><h2>Related pages</h2><div class="seo-content">'
             '<div class="links">' + "".join(f'<a href="{h}">{esc(t)}</a>' for h, t in links) + "</div></div></nav>")
@@ -716,7 +727,9 @@ def build_adhkar(ctx: Ctx) -> list[dict]:
         h1="Daily Adhkar: Morning, Evening and Sleep",
         intro="<p>Read the daily adhkar with a counter that helps you keep track of how many times you have "
               "said each one, and saves your progress for today. The adhkar are shown in their original Arabic.</p>",
-        body=f'<div class="grid">{main}</div><h2>Adhkar and duas from Hisn al-Muslim</h2><div class="grid">{rest}</div>',
+        body=(f'<div class="grid">{main}<a class="card" href="/en/quran-before-sleep/"><b>Quran before sleep</b>'
+              '<small>Surahs and verses from the Sunnah, with audio and a sleep timer.</small></a></div>'
+              f'<h2>Adhkar and duas from Hisn al-Muslim</h2><div class="grid">{rest}</div>'),
         trail=[HOME_TRAIL, (None, "Adhkar")],
         cta=CTA.format(text="The adhkar with a counter and daily reminders", href="/#adhkar"),
         links=[("/en/", "Sakina Quran"), ("/en/ruqyah/", "Ruqyah"), ("/en/prayer-times/", "Prayer times")],
@@ -892,6 +905,76 @@ def build_misc(ctx: Ctx) -> list[dict]:
         links=[("/en/", "Sakina Quran"), ("/en/surahs/", "Surahs"), ("/en/reciters/", "Reciters")],
         sitemap=ar_sitemap(ctx, "quran")))
 
+    # Quran before sleep
+    sleep_items = [
+        ("/en/surahs/al-mulk/", "Surah Al-Mulk and Surah As-Sajdah",
+         "The Prophet ﷺ would not sleep until he had recited Alif Lam Mim Tanzil (As-Sajdah) and Tabarak "
+         "(Al-Mulk).", "Jami at-Tirmidhi 2892, graded sahih by Al-Albani; some scholars question its chain."),
+        ("/en/surahs/al-isra/", "Surah Al-Isra and Surah Az-Zumar",
+         "The Prophet ﷺ would not sleep until he had recited Bani Isra'il (Al-Isra) and Az-Zumar.",
+         "Jami at-Tirmidhi 2920, graded hasan by At-Tirmidhi and sahih by Al-Albani."),
+        ("/en/surahs/al-kafirun/", "Surah Al-Kafirun",
+         "The Prophet ﷺ said: recite Al-Kafirun, then sleep at its end, for it is a declaration of freedom "
+         "from shirk.", "Sunan Abi Dawud 5055, graded sahih by Al-Albani."),
+    ]
+    verse_items = [
+        ("/en/adhkar/sleep/", "Ayat al-Kursi",
+         "Whoever recites it on going to bed has a guardian from Allah, and no devil comes near him until morning.",
+         "Sahih al-Bukhari 5010."),
+        ("/en/surahs/al-baqarah/", "The last two verses of Surah Al-Baqarah",
+         "Whoever recites the last two verses of Surah Al-Baqarah at night, they will suffice him.",
+         "Sahih al-Bukhari 5009 and Sahih Muslim 807."),
+        ("/en/adhkar/sleep/", "Al-Ikhlas, Al-Falaq and An-Nas",
+         "On going to bed, the Prophet ﷺ would cup his hands, blow into them and recite these three surahs, then "
+         "wipe as much of his body as he could, three times.", "Sahih al-Bukhari 5017."),
+    ]
+
+    def sleep_list(items):
+        return '<ul class="sleep-list">' + "".join(
+            f'<li><a href="{h}"><b>{esc(t)}</b></a><br>{esc(x)}<br><small class="muted">Source: {esc(s)}</small></li>'
+            for h, t, x, s in items) + "</ul>"
+    sleep_page = make_page(
+        ctx, path="en/quran-before-sleep", alt="quran-before-sleep",
+        title="Quran Before Sleep: Surahs from the Sunnah | Sakina",
+        description="Quran to recite before sleep from the Sunnah: Al-Mulk, As-Sajdah, Ayat al-Kursi, the end of "
+                    "Al-Baqarah and the last three surahs, with a sleep timer.",
+        h1="Quran Before Sleep",
+        intro=(SLEEP_SKY + "<p>Surahs and verses the Prophet ﷺ recited or recommended before sleep, each with its "
+               "source in the books of hadith, and links to listen to them by well-known reciters with a timer "
+               "that stops the recitation after you fall asleep.</p>"),
+        body=('<section class="box"><h2>Surahs to recite before sleep</h2>' + sleep_list(sleep_items)
+              + '<p class="muted">Quick links: <a href="/en/surahs/as-sajdah/">Surah As-Sajdah</a> · '
+              '<a href="/en/surahs/az-zumar/">Surah Az-Zumar</a></p></section>'
+              '<section class="box"><h2>Verses and adhkar before sleep</h2>' + sleep_list(verse_items)
+              + '<p><a href="/en/adhkar/sleep/">The sleep adhkar in full Arabic text →</a></p></section>'
+              '<section class="box"><h2>Listen to the Quran before sleep</h2><p>Pick a surah and a reciter whose '
+              'voice you find calming, start the recitation and set the sleep timer in the Sakina player so the '
+              'sound stops by itself after the time you choose. Playback keeps going with the screen locked.</p>'
+              '<p><a href="/en/reciters/maher-al-muaiqly/al-mulk/">Surah Al-Mulk by Maher Al-Muaiqly</a> · '
+              '<a href="/en/reciters/mishary-rashid-alafasy/al-mulk/">Surah Al-Mulk by Mishary Alafasy</a> · '
+              '<a href="/en/radio/makkah/">Continuous recitation, around the clock</a></p></section>'
+              '<section class="box"><h2>Popular narrations that are not authentic</h2><p>The hadith about reading '
+              'Surah Al-Waqiah every night to keep poverty away is weak, and so are the narrations that give Surah '
+              'Ya-Sin a special virtue at night. Reciting them at night is still good, as part of the general '
+              'virtue of reading the Quran.</p><p class="muted">Source: Al-Albani graded the Al-Waqiah hadith weak '
+              'in Silsilat al-Ahadith ad-Da\'ifa 289.</p></section>'),
+        trail=[HOME_TRAIL, (None, "Quran before sleep")],
+        schema_extra=[{"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": "Which surahs are recited before sleep?",
+             "acceptedAnswer": {"@type": "Answer", "text": "The Sunnah mentions Al-Mulk and As-Sajdah, Al-Isra and "
+                                "Az-Zumar, and Al-Kafirun, together with Ayat al-Kursi, the last two verses of "
+                                "Al-Baqarah and the last three surahs."}},
+            {"@type": "Question", "name": "Can I play the Quran until I fall asleep?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Yes. In the Sakina player you pick a surah and a "
+                                "reciter and set the sleep timer, and the sound stops by itself after the time "
+                                "you choose."}}]}],
+        cta=CTA.format(text="Every surah by more than 220 reciters, with a sleep timer", href="/#quran"),
+        links=[("/en/adhkar/sleep/", "Sleep adhkar"), ("/en/surahs/al-mulk/", "Surah Al-Mulk"),
+               ("/en/ruqyah/", "Ruqyah"), ("/en/surahs/", "Surahs")],
+        sitemap=ar_sitemap(ctx, "quran-before-sleep"))
+    sleep_page["head_extra"] = [SLEEP_CSS]
+    pages.append(sleep_page)
+
     # About
     pages.append(make_page(
         ctx, path="en/about", alt="about", page_type="AboutPage",
@@ -929,6 +1012,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
                 ("/en/radio/", "Live radio", "Quran radio from Cairo, Riyadh and Sharjah."),
                 ("/en/ruqyah/", "Ruqyah", "The ruqyah verses, to read and to listen."),
                 ("/en/adhkar/", "Adhkar", "Morning, evening and sleep adhkar with a counter."),
+                ("/en/quran-before-sleep/", "Quran before sleep", "Surahs from the Sunnah, with a sleep timer."),
                 ("/en/prayer-times/", "Prayer times", "Today's prayer times by city.")]
     live = ctx.en["radio"]["cairo"]
     station_links = "".join(f'<a href="/en/radio/{slug}/">{esc(ctx.en["radio"][slug]["name"])}</a>'

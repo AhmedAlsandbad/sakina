@@ -192,7 +192,7 @@
 
   function permissionText() {
     if (!("Notification" in window)) return isIOS && !isStandalone() ? T("على الآيفون: ثبّت سكينة على الشاشة الرئيسية أولًا لتفعيل الإشعارات.", "On iPhone: add Sakina to your Home Screen first to turn on notifications.") : T("المتصفح الحالي لا يتيح إشعارات الويب هنا.", "This browser does not support web notifications here.");
-    if (Notification.permission === "granted") return T("الإشعارات مسموحة على هذا الجهاز. التنبيهات أثناء فتح التطبيق تعمل الآن، وسيتم استخدام Web Push عند ربط خادم الإرسال.", "Notifications are allowed on this device. Reminders reach you while Sakina is open, and also when it is closed.");
+    if (Notification.permission === "granted") return T("الإشعارات مسموحة على هذا الجهاز. التنبيهات أثناء فتح التطبيق تعمل الآن، وسيتم استخدام Web Push عند ربط خادم الإرسال.", "Notifications are allowed on this device. Reminders work while Sakina is open, and will also arrive when it is closed once background delivery is connected.");
     if (Notification.permission === "denied") return T("الإشعارات محظورة من إعدادات المتصفح/النظام. غيّر الإذن يدويًا ثم جرّب مرة أخرى.", "Notifications are blocked in your browser or system settings. Allow them there, then try again.");
     return T("اضغط «حفظ وتفعيل» ليظهر طلب الإذن من النظام.", "Press “Save and turn on” to see the permission prompt.");
   }
