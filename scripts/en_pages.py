@@ -74,10 +74,9 @@ def en_footer(shell: dict) -> str:
              ("/en/radio/sharjah/", "Sharjah Holy Quran Radio"), ("/en/radio/riyadh/", "Saudi Holy Quran Radio"),
              ("/en/ruqyah/", "Ruqyah"), ("/en/adhkar/", "Daily adhkar"), ("/en/prayer-times/", "Prayer times"),
              ("/en/about/", "About Sakina")]
-    ar_only = [("/mushaf/", "Madinah Mushaf"), ("/privacy/", "Privacy policy"), ("/contact/", "Contact us"),
-               ("/terms/", "Terms of use")]
+    links += [("/en/mushaf/", "Madinah Mushaf"), ("/en/privacy/", "Privacy policy"), ("/en/contact/", "Contact us"),
+              ("/en/terms/", "Terms of use"), ("/en/sitemap/", "Site guide")]
     items = "".join(f'\n    <a href="{h}">{t}</a>' for h, t in links)
-    items += "".join(f'\n    <a href="{h}" hreflang="ar">{t} (Arabic)</a>' for h, t in ar_only)
     return ('<footer><div class="wrap">\n'
             '  <details class="foot-sadaqa footer-links"><summary>Site links</summary>\n'
             f'  <nav class="footer-links-list" aria-label="Sakina Quran links">{items}\n  </nav>\n'
@@ -355,7 +354,7 @@ def build_surahs(ctx: Ctx) -> list[dict]:
         by = ", ".join(named[:2]) + (" and others" if len(named) > 2 else "")
         facts = (f'<div class="facts"><span>Surah {n}</span><span>{s["verses"]} verses</span>'
                  f'<span>{esc(rev_short)}</span></div>')
-        mushaf = (f'<p><a class="chip" href="/mushaf/?surah={n}" hreflang="ar">Read it in the Madinah Mushaf, '
+        mushaf = (f'<p><a class="chip" href="/en/mushaf/?surah={n}">Read it in the Madinah Mushaf, '
                   f'page {page_no}</a></p>') if page_no else ""
         intro = (f'<p>Listen to Surah {esc(name)} ({esc(meaning)}) in full by {len(named)} well-known reciters on '
                  f'one page, and read its complete Arabic text. Surah {esc(name)} is a {esc(rev)} surah, number {n} '
@@ -895,7 +894,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
         h1="Read and Listen to the Holy Quran",
         intro=('<p>Read the Holy Quran in the electronic Mushaf, or choose a surah and a reciter to listen from the '
                'pages below.</p><p class="quran-entries"><a class="chip primary" href="/?quran=read#quran">Open the '
-               'e-Mushaf</a> <a class="chip" href="/mushaf/" hreflang="ar">Madinah Mushaf, all 604 pages</a></p>'),
+               'e-Mushaf</a> <a class="chip" href="/en/mushaf/">Madinah Mushaf, all 604 pages</a></p>'),
         body=(f'<section><h2>Well-known reciters</h2><div class="links">{rlinks}</div>'
               '<p><a href="/en/reciters/">All reciters →</a></p></section>'
               f'<section><h2>Popular surahs</h2><div class="links">{slinks}</div>'
@@ -998,10 +997,13 @@ def build_misc(ctx: Ctx) -> list[dict]:
               '<a href="https://mp3quran.net/" target="_blank" rel="noopener noreferrer">MP3Quran</a>; the Quran '
               'text from the <a href="https://tanzil.net/" target="_blank" rel="noopener noreferrer">Tanzil '
               'Project</a>; the adhkar from Hisn al-Muslim; prayer times from the AlAdhan service. See the full '
-              '<a href="/sources/" hreflang="ar">sources page (Arabic)</a>.</p></section>'
+              '<a href="/en/sources/">sources page</a>.</p></section>'
               '<section class="box"><h2>Languages</h2><p>Sakina is an Arabic website first. These English pages '
-              'cover the radio, surahs, reciters, ruqyah, adhkar and prayer times; the Sakina player itself is in '
-              'Arabic for now.</p></section>'),
+              'cover the radio, surahs, reciters, the Madinah Mushaf, ruqyah, adhkar and prayer times; the Sakina '
+              'player itself is in Arabic for now.</p></section>'
+              '<p><a href="/en/why-sakina/">Why Sakina?</a> · <a href="/en/editorial-policy/">Editorial policy</a> · '
+              '<a href="/en/privacy/">Privacy policy</a> · <a href="/en/terms/">Terms of use</a> · '
+              '<a href="/en/contact/">Contact us</a></p>'),
         trail=[HOME_TRAIL, (None, "About")],
         links=[("/en/", "Sakina Quran"), ("/en/quran/", "The Holy Quran"), ("/en/radio/", "Live Quran radio")],
         sitemap=ar_sitemap(ctx, "about")))
@@ -1046,8 +1048,10 @@ def build_misc(ctx: Ctx) -> list[dict]:
 
 def build(data: dict, registries: dict) -> list[dict]:
     ctx = Ctx(data, registries)
-    pages = (build_misc(ctx) + build_surahs(ctx) + build_reciters(ctx) + build_radio(ctx)
-             + build_adhkar(ctx) + build_prayer(ctx))
+    import en_info
+    pages = (build_misc(ctx) + en_info.build_info(ctx) + build_surahs(ctx) + build_reciters(ctx)
+             + build_radio(ctx) + build_adhkar(ctx) + build_prayer(ctx))
+    pages.append(en_info.sitemap_page(ctx, pages))
     for i, p in enumerate(pages):
         p["sitemap"]["order"] = 100000 + i
     return pages
