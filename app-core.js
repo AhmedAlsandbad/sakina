@@ -370,7 +370,7 @@ function toggle() {
     const saved = store.get("lastItem", null), it = saved && saved.key === "st:roqiah" ? stationItem(STATIONS.find(s => s.id === "roqiah")) : (saved || stationItem(STATIONS[0])), lq = store.get("lastQueue", null);
     if (it.moshaf && lq && lq.moshaf === it.moshaf) {
       const q = lq.list.map(n => ({ kind: "file", key: `q:${lq.moshaf}:${n}`, title: "سورة " + (lq.names[n] || n), sub: lq.recName, eyebrow: it.eyebrow,
-        url: lq.server + String(n).padStart(3, "0") + ".mp3", rec: lq.rec, moshaf: lq.moshaf, n, seekAt: n === it.n ? it.seekAt : 0 }));
+        url: surahUrl(lq.server, lq.files, n), rec: lq.rec, moshaf: lq.moshaf, n, seekAt: n === it.n ? it.seekAt : 0 }));
       const i = Math.max(0, lq.list.indexOf(it.n)); play(q[i], q, i); return;
     }
     play(it); return;
@@ -499,7 +499,7 @@ window.sakinaResume = item => {
   const lq = store.get("lastQueue", null);
   if (it.kind === "file" && it.moshaf && lq && lq.moshaf === it.moshaf && Array.isArray(lq.list) && lq.list.includes(it.n)) {
     const q = lq.list.map(n => ({ kind: "file", key: `q:${lq.moshaf}:${n}`, title: "سورة " + (lq.names[n] || n), sub: lq.recName,
-      eyebrow: it.eyebrow, url: lq.server + String(n).padStart(3, "0") + ".mp3", rec: lq.rec, moshaf: lq.moshaf, n, seekAt: n === it.n ? it.seekAt : 0 }));
+      eyebrow: it.eyebrow, url: surahUrl(lq.server, lq.files, n), rec: lq.rec, moshaf: lq.moshaf, n, seekAt: n === it.n ? it.seekAt : 0 }));
     const i = lq.list.indexOf(it.n);
     play(q[i], q, i); return true;
   }
@@ -955,8 +955,28 @@ const CUSTOM_RECITERS = [
      left out so a surah never stops midway. Flagged on /sources/. */
   { id: -106, name: "محمد أحمد حسن", moshaf: [{ id: -1061, rewaya_id: 1, rw: "حفص عن عاصم", type: "تلاوات مختارة",
     server: "https://archive.org/download/muhammad-ahmad-hassan/",
-    list: [1, 36, 47, 48, 49, 55, 56, 58, 67, 69, 75, 87, 89, 92] }] }
+    list: [1, 36, 47, 48, 49, 55, 56, 58, 67, 69, 75, 87, 89, 92] }] },
+  /* Added 2026-12-16 at Mo's request (pioneers shelf). Both are third-party
+     archive.org uploads with no license stated; flagged on /sources/.
+     Al-Ruzaiqi: all 114 files checked against each surah's length, full mushaf.
+     Hassan: the item holds 113 files; 004/006/007/083 are short excerpts and
+     070 is missing, so those five are left out. Most files carry a suffix
+     (002_3.mp3, 046_2.mp3), so the moshaf maps those surahs in `files`. */
+  { id: -107, name: "أحمد الرزيقي", moshaf: [{ id: -1071, rewaya_id: 1, rw: "حفص عن عاصم", type: "مرتل",
+    server: "https://archive.org/download/ahmed-al-ruzaiqi/",
+    list: Array.from({ length: 114 }, (_, i) => i + 1) }] },
+  { id: -108, name: "محمد عبد العزيز حصان", moshaf: [{ id: -1081, rewaya_id: 1, rw: "حفص عن عاصم", type: "مرتل",
+    server: "https://archive.org/download/mohammad-abd-alazez-hassan-113sora-nquran.com/",
+    list: Array.from({ length: 114 }, (_, i) => i + 1).filter(n => ![4, 6, 7, 70, 83].includes(n)),
+    files: Object.fromEntries(Array.from({ length: 114 }, (_, i) => i + 1)
+      .filter(n => n === 2 || (n >= 8 && n <= 11) || n >= 46)
+      .map(n => [n, String(n).padStart(3, "0") + (n === 2 ? "_3" : "_2") + ".mp3"])) }] }
 ];
+/* A moshaf's audio file for surah n: NNN.mp3 under its server, unless the
+   moshaf maps that surah to another file name in `files`. */
+function surahUrl(server, files, n) {
+  return server + ((files && files[n]) || String(n).padStart(3, "0") + ".mp3");
+}
 /* «أصوات هادية تستحق الاكتشاف» discovery shelf, in Mo's order. Members are
    matched against the loaded catalogue (custom reciters included) by
    normalized name; counts shown are the actual Hafs moshaf sizes. */
@@ -981,7 +1001,7 @@ const SHELVES = [
   { key: "greats", rail: "#greatsRail", shelf: "#greatsShelf",
     ids: [54, 31, 102, 123, 92, 30, 4, 86, 74, 62, 217, 43, 21, 17, 221, 253, 61, 60, 160, 108, 49, 162] },
   { key: "pioneers", rail: "#pioneersRail", shelf: "#pioneersShelf",
-    ids: [241, 51, 118, 112, 125, 121, 106, 109, 76, 111, 37, 9, 77, 278, -103, -104, -105] }
+    ids: [241, 51, 118, 112, 125, 121, 106, 109, 76, 111, 37, 9, 77, 278, -103, -104, -105, -107, -108] }
 ];
 let shelfIds = new Set(), picksIds = new Set();
 function recCard(r, sub) {
@@ -1150,7 +1170,7 @@ INIT.quran = async () => {
       if (deepLink.surah && curMoshaf && curMoshaf.list.includes(deepLink.surah)) {
         const queue = curMoshaf.list.map(x => suraItem(curMoshaf, curRec, x));
         const names = {}; curMoshaf.list.forEach(x => names[x] = SUWAR[x]);
-        store.set("lastQueue", { moshaf: curMoshaf.id, rec: curRec.id, recName: curRec.name, server: curMoshaf.server, list: curMoshaf.list, names });
+        store.set("lastQueue", { moshaf: curMoshaf.id, rec: curRec.id, recName: curRec.name, server: curMoshaf.server, files: curMoshaf.files, list: curMoshaf.list, names });
         const it = queue[curMoshaf.list.indexOf(deepLink.surah)];
         it.seekAt = deepLink.t;
         cueDeepLink(it, queue, curMoshaf.list.indexOf(deepLink.surah));
@@ -1251,7 +1271,7 @@ function closeReciter() { $("#qReciter").hidden = true; $("#qPick").hidden = fal
 $("#qBack").onclick = () => { if (history.state && history.state.rec) history.back(); else closeReciter(); };
 function suraItem(m, rec, n) {
   return { kind: "file", key: `q:${m.id}:${n}`, title: "سورة " + (SUWAR[n] || n), sub: rec.name, eyebrow: m.rw + (m.type ? " · " + m.type : ""),
-    url: m.server + String(n).padStart(3, "0") + ".mp3", rec: rec.id, moshaf: m.id, n };
+    url: surahUrl(m.server, m.files, n), rec: rec.id, moshaf: m.id, n };
 }
 function playSura(n) {
   const m = curMoshaf, rec = curRec;
@@ -1259,7 +1279,7 @@ function playSura(n) {
   if (P.cur && P.cur.key === key) { toggle(); return; }
   const queue = m.list.map(x => suraItem(m, rec, x));
   const names = {}; m.list.forEach(x => names[x] = SUWAR[x]);
-  store.set("lastQueue", { moshaf: m.id, rec: rec.id, recName: rec.name, server: m.server, list: m.list, names });
+  store.set("lastQueue", { moshaf: m.id, rec: rec.id, recName: rec.name, server: m.server, files: m.files, list: m.list, names });
   play(queue[m.list.indexOf(n)], queue, m.list.indexOf(n));
 }
 P.onTrack = it => { if (it.moshaf) { store.set("lastQ:" + it.moshaf, it.n); store.set("lastRec", { rec: it.rec, moshaf: it.moshaf }); } };
