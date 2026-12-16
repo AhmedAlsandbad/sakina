@@ -174,17 +174,17 @@
 
   // Dhikr break (same rotation as the Arabic home): Arabic words with their meaning; on Friday, Friday reminders.
   const everyday = [
-    ["أستغفر الله وأتوب إليه", "I seek the forgiveness of Allah and turn to Him in repentance."],
+    ["أستغفر الله وأتوب إليه", "I ask Allah for forgiveness and turn to Him in repentance."],
     ["اللهم صلِّ وسلم على نبينا محمد", "O Allah, send blessings and peace upon our Prophet Muhammad."],
-    ["سبحان الله وبحمده، سبحان الله العظيم", "Glory be to Allah and praise be to Him; glory be to Allah, the Almighty."],
-    ["لا إله إلا الله وحده لا شريك له", "There is no god but Allah alone, with no partner."],
-    ["الحمد لله على كل حال", "Praise be to Allah in every situation."]
+    ["سبحان الله وبحمده، سبحان الله العظيم", "Glory and praise be to Allah; glory be to Allah, the Magnificent."],
+    ["لا إله إلا الله وحده لا شريك له", "There is no god but Allah alone; He has no partner."],
+    ["الحمد لله على كل حال", "Praise be to Allah in all circumstances."]
   ];
   const friday = [
     ["", "Send plenty of blessings and peace upon the Prophet ﷺ."],
-    ["", "A reminder to read Surah Al-Kahf on Friday."],
-    ["", "Make plenty of dua on Friday, and seek the hour when prayers are answered."],
-    ["", "If you go to the Friday prayer: bathe, go early and listen quietly to the sermon."]
+    ["", "Don't forget to read Surah Al-Kahf today."],
+    ["", "Make plenty of dua today, and look for the hour when prayers are answered."],
+    ["", "If you're going to Jumuah, bathe, go early and listen quietly to the khutbah."]
   ];
   const dAr = $("#dailyDhikr"), dEn = $("#dailyDhikrEn");
   if (dAr && dEn) {
@@ -210,10 +210,10 @@
 
   // "Share Sakina as a charity for them"
   document.querySelectorAll("[data-share-sadaqa]").forEach(b => b.addEventListener("click", () => {
-    const data = { title: "Sakina Quran", text: "Sakina Quran: live Quran radio, beautiful recitations and the daily adhkar, free with no ads and no account. Share it as an ongoing charity.", url: "https://sakinaquran.net/en/" };
+    const data = { title: "Sakina Quran", text: "Sakina Quran: live Quran radio, beautiful recitations and the daily adhkar, free with no ads and no account. Share it as sadaqah jariyah, an ongoing charity.", url: "https://sakinaquran.net/en/" };
     if (navigator.share) { navigator.share(data).catch(() => {}); return; }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(data.text + " " + data.url).then(() => {
-      const label = b.textContent; b.textContent = "Link copied, share it as a charity";
+      const label = b.textContent; b.textContent = "Link copied. Share it as sadaqah";
       setTimeout(() => { b.textContent = label; }, 2600);
     }).catch(() => {});
   }));

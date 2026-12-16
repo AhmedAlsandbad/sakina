@@ -520,10 +520,10 @@ def station_cards(ctx: Ctx) -> str:
 # and en-radio.js drives it. The markers keep it out of the seo.bundle.css corpus.
 HERO_STATIONS = [  # (slug, eyebrow tag, card title, card note, device title)
     ("cairo", "Egypt", "Cairo", "Since 1964", "Quran Radio Cairo"),
-    ("riyadh", "Saudi Arabia", "Riyadh", "Official station", "Quran Radio Riyadh"),
-    ("makkah", "Non-stop", "Recitations", "Recitations around the clock", "Quran Recitations"),
+    ("riyadh", "Saudi Arabia", "Riyadh", "The official station", "Quran Radio Riyadh"),
+    ("makkah", "24/7", "Recitations", "Recitations around the clock", "Quran Recitations"),
     ("sharjah", "UAE", "Sharjah", "102.7 FM", "Quran Radio Sharjah"),
-    ("ruqyah", "Non-stop", "Ruqyah", "Recited by Mishary Alafasy", "Ruqyah Radio"),
+    ("ruqyah", "24/7", "Ruqyah", "Recited by Mishary Alafasy", "Ruqyah Radio"),
 ]
 SVG_A = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
 DISCOVER = [
@@ -547,26 +547,26 @@ def home_extras() -> str:
             '4.3 2.1-4.3 2.1 1.6 4.6-4.6-1.6L12 21.5l-2.2-4.4-4.6 1.6 1.6-4.6-4.3-2.1 4.3-2.1-1.6-4.6 4.6 1.6z"/></svg>')
     return (
         '<section class="sadaqa dedication" aria-labelledby="sadaqaTitle"><div class="dedication-frame">'
-        '<p class="dedication-eyebrow"><span aria-hidden="true"></span>This website<span aria-hidden="true"></span></p>'
-        '<h2 id="sadaqaTitle">An ongoing charity</h2><p class="dedication-sub">For the souls of those we love</p>'
+        '<p class="dedication-eyebrow"><span aria-hidden="true"></span>This website is<span aria-hidden="true"></span></p>'
+        '<h2 id="sadaqaTitle">A sadaqah jariyah</h2><p class="dedication-sub">An ongoing charity for the souls of our loved ones</p>'
         f'<div class="dedication-divider" aria-hidden="true"></div><ul class="dedication-names">{names}</ul>'
-        '<p class="dedication-prayer">O Allah, forgive them and all the Muslims who have passed away, have mercy on them, '
+        '<p class="dedication-prayer">O Allah, forgive them and all Muslims who have passed away, have mercy on them, '
         'and make the Quran a light for them.</p>'
-        f'<details class="dedication-details"><summary>Pray for them {CHEV_DOWN}</summary>'
+        f'<details class="dedication-details"><summary>Make dua for them {CHEV_DOWN}</summary>'
         '<p class="dua" lang="ar" dir="rtl">اللَّهُمَّ اغْفِرْ لَهُمْ وَلِمَوْتَى الْمُسْلِمِينَ وَارْحَمْهُمْ، وَعَافِهِمْ وَاعْفُ عَنْهُمْ، '
         'وَأَكْرِمْ نُزُلَهُمْ، وَوَسِّعْ مُدْخَلَهُمْ، وَاجْعَلْ كُلَّ آيَةٍ تُسْمَعُ هُنَا فِي مِيزَانِ حَسَنَاتِهِمْ</p>'
-        '<p class="dua-meaning">O Allah, forgive them and all the Muslims who have passed away, have mercy on them, pardon '
-        'them, honour their resting place, make their entrance wide, and place every verse heard here in the scale of '
-        'their good deeds.</p>'
+        '<p class="dua-meaning">O Allah, forgive them and all Muslims who have passed away, have mercy on them, grant them '
+        'wellbeing and pardon them, make their resting place honourable and their graves spacious, and count every '
+        'verse heard here among their good deeds.</p>'
         '<a class="chip primary" href="/en/surahs/al-fatiha/">Listen to Al-Fatiha</a> '
-        '<button class="chip" type="button" data-share-sadaqa>Share Sakina as a charity for them</button>'
-        '<p class="dedication-share-note">Everyone who hears a verse through you brings you and them the same reward, '
-        'God willing.</p></details></div></section>\n'
+        '<button class="chip" type="button" data-share-sadaqa>Share Sakina as sadaqah for them</button>'
+        '<p class="dedication-share-note">Each time someone hears a verse because you shared it, you and our loved ones '
+        'share in its reward, God willing.</p></details></div></section>\n'
         '<section class="friday-card" aria-labelledby="fridayTitle"><div class="friday-head"><div>'
         '<span class="friday-label" id="fridayLabel">Remembrance and calm</span><h2 id="fridayTitle">A dhikr break</h2>'
         f'<p id="fridayHint">Moments to remember Allah</p></div><span class="friday-mark" aria-hidden="true">{star}</span></div>'
         '<div class="daily-dhikr"><div class="dhikr-text"><p id="dailyDhikr" lang="ar" dir="rtl">أستغفر الله وأتوب إليه</p>'
-        '<p class="dhikr-meaning" id="dailyDhikrEn">I seek the forgiveness of Allah and turn to Him in repentance.</p></div>'
+        '<p class="dhikr-meaning" id="dailyDhikrEn">I ask Allah for forgiveness and turn to Him in repentance.</p></div>'
         '<div class="dhikr-controls" role="group" aria-label="Browse the adhkar">'
         f'<button type="button" id="dhikrPrev" aria-label="Previous dhikr">{arrow("m15 6-6 6 6 6")}</button>'
         f'<button type="button" id="dhikrNext" aria-label="Next dhikr">{arrow("m9 6 6 6-6 6")}</button></div></div>'
@@ -615,8 +615,8 @@ def radio_device(ctx: Ctx) -> str:
         '<button class="link-btn" id="retryBtn" type="button" hidden>Try again</button></div>\n'
         '<section class="discover" aria-labelledby="discoverTitle"><div class="discover-heading">'
         f'<h2 id="discoverTitle">Quick access</h2></div><div class="discover-grid">{tiles}</div></section>\n'
-        '<div class="sh" id="stationsHeading"><h2>Holy Quran radio stations</h2><p>Home radio since 1964: Cairo, '
-        'Riyadh and Sharjah, live around the clock</p></div>\n'
+        '<div class="sh" id="stationsHeading"><h2>Holy Quran radio stations</h2><p>Live day and night from Cairo, Riyadh '
+        'and Sharjah, with Cairo on air since 1964</p></div>\n'
         f'<div class="stations" id="stations">{cards}</div>\n' + home_extras() + '</section>\n<!--/en-radio-->\n')
 
 
