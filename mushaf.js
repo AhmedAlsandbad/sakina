@@ -37,7 +37,7 @@
     set: function (k, v) { try { localStorage.setItem("sakina:" + k, JSON.stringify(v)); } catch (e) {} }
   };
   var clamp = function (n) { return Math.min(604, Math.max(1, n | 0)); };
-  var pageUrl = function (n) { return "/mushaf/pages/p" + String(n).padStart(3, "0") + ".webp"; };
+  var pageUrl = function (n) { return "../../mushaf/pages/p" + String(n).padStart(3, "0") + ".webp"; };
 
   /* first page of each surah / juz, derived from metadata */
   var surahPage = {}, juzPage = {};
