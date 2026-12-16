@@ -121,7 +121,3 @@ html[lang="en"] .seo-content .card b{line-height:1.35}
 html[lang="en"] .seo-content .card small{display:block;line-height:1.45;margin-top:3px}
 html[lang="en"] .station-card>a small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
 html[lang="en"] .box>.sp .sp-state,html[lang="en"] .box>.sp .sp-live{line-height:1.3}
-/* English home: the live player at the top, like the hero player on the Arabic home. */
-.en-live-now{border-color:color-mix(in srgb,var(--gold) 40%,var(--rule))}
-.en-live-now h2{margin-bottom:4px}
-.en-live-now .note{margin:8px 0 0;color:var(--dim);font-size:var(--fs-sm)}

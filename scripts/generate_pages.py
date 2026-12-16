@@ -77,7 +77,7 @@ HEAD_ASSETS = """<meta name="color-scheme" content="light dark">
 <link rel="preload" href="/fonts/amiri-700-arabic.woff2?v={{v:/fonts/amiri-700-arabic.woff2}}" as="font" type="font/woff2" crossorigin>
 {fonts}
 <link rel="stylesheet" href="/seo.bundle.css?v={{v:/seo.bundle.css}}" data-sakina-ui-refresh="1">
-<link rel="stylesheet" href="/ui-part2.css?v={{v:/ui-part2.css}}">
+{styles_extra}<link rel="stylesheet" href="/ui-part2.css?v={{v:/ui-part2.css}}">
 <script src="/analytics.js?v={{v:/analytics.js}}" defer></script>
 <script>try{var t=localStorage.getItem("sakina:theme");if(t)document.documentElement.dataset.theme=JSON.parse(t)}catch(e){}</script>
 {lang_js}
@@ -350,7 +350,8 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
     preconnect = "".join(
         f'<link rel="preconnect" href="{href}"{" crossorigin" if cors else ""}>\n'
         for href, cors in page["preconnect"])
-    assets = fill(HEAD_ASSETS.replace("{preconnect}", preconnect)).replace("{fonts}", fonts_inline()).replace("{lang_js}", LANG_JS)
+    styles_extra = "".join(line + "\n" for line in page.get("styles_extra", ()))
+    assets = fill(HEAD_ASSETS.replace("{preconnect}", preconnect).replace("{styles_extra}", styles_extra)).replace("{fonts}", fonts_inline()).replace("{lang_js}", LANG_JS)
     extra = "".join(fill(line) + "\n" for line in page["head_extra"])
     header = add_switch(mark_current(fill(shell["headers"][page["shell"]["header"]]), page["path"]), switch)
     footer = fill(shell["footers"][page["shell"]["footer"]])

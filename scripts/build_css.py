@@ -164,7 +164,7 @@ def _corpus() -> dict[str, set[str]]:
             continue  # home page DOM is not part of the sub-page corpus
         if page.name.startswith("google") and len(rel.parts) == 1:
             continue  # Search Console verification file, not a page
-        text = page.read_text(encoding="utf-8", errors="ignore")
+        text = EN_RADIO_RE.sub(" ", page.read_text(encoding="utf-8", errors="ignore"))
         for m in re.finditer(r'class\s*=\s*"([^"]*)"|class\s*=\s*\'([^\']*)\'', text):
             add_class_attr(m.group(1) or m.group(2) or "")
         ids.update(re.findall(r'id\s*=\s*"([\w-]+)"', text))
@@ -388,6 +388,87 @@ def seo_bundle_text() -> str:
             if not re.search(r"\{[^{}]*[a-zA-Z-]+\s*:", text):
                 continue
         parts.append(text)
+    return minify_css("\n".join(parts))
+
+
+# ---------------------------------------------------------------------------
+# en-radio.css: the vintage radio of the Arabic home (index.html #v-radio) for
+# the English home, which carries the same DOM between <!--en-radio--> markers
+# (scripts/en_pages.py radio_device). The device is kept out of the seo.bundle
+# corpus so the other sub-pages do not grow; instead this file takes, from the
+# app SOURCES in app order, every rule whose selector names something in the
+# device and needs nothing outside it (plus html/body and runtime state).
+# en-radio.js adds no classes beyond EN_RADIO_STATE.
+# ---------------------------------------------------------------------------
+EN_RADIO = "en-radio.css"
+EN_RADIO_PAGE = "en/index.html"
+EN_RADIO_RE = re.compile(r"<!--en-radio-->.*?<!--/en-radio-->", re.S)
+EN_RADIO_STATE = {"playing", "tuning", "on", "live", "err"}
+
+
+def en_radio_text() -> str:
+    page = (ROOT / EN_RADIO_PAGE).read_text(encoding="utf-8")
+    m = EN_RADIO_RE.search(page)
+    if not m:
+        return ""
+    dom = m.group(0)
+    classes = set(EN_RADIO_STATE)
+    for v in re.findall(r'class="([^"]*)"', dom):
+        classes.update(v.split())
+    ids = set(re.findall(r'id="([\w-]+)"', dom))
+    tags = {t.lower() for t in re.findall(r"<([a-zA-Z][\w-]*)", dom)} | {"html", "body"}
+    attrs = {a.lower() for t in re.findall(r"<[a-zA-Z][\w-]*([^>]*)>", dom)
+             for a in re.findall(r"\s([a-zA-Z][\w-]*)=", t)} | {"lang", "dir", "class", "id"}
+    corpus = {"classes": classes, "ids": ids, "tags": tags, "attrs": attrs}
+    own_classes = classes - {"sr-only"}
+
+    def names_device(sel: str) -> bool:
+        return (any(c in own_classes for c in re.findall(r"\.(" + _IDENT + r")", sel))
+                or any(i in ids for i in re.findall(r"#([\w-]+)", sel)))
+
+    def strict_match(sel: str) -> bool:
+        # _selector_can_match, but against the device alone and without the
+        # seo safelists (state classes are in the corpus already).
+        saved = SEO_SAFELIST_CLASSES.copy()
+        try:
+            SEO_SAFELIST_CLASSES.clear()
+            return _selector_can_match(sel, corpus) and not re.search(
+                r"\.(?:sp|sakina)-", re.sub(r":(?:not|is|where|has)\([^)]*\)", "", sel))
+        finally:
+            SEO_SAFELIST_CLASSES.update(saved)
+
+    used: set[str] = set()
+
+    def pick(css: str) -> list[tuple[str, str]]:
+        out: list[tuple[str, str]] = []
+        for prelude, body in _parse_rules(_strip_comments(css)):
+            if body is None:
+                continue
+            low = prelude.lower()
+            if low.startswith(("@media", "@supports", "@container", "@layer")):
+                inner = pick(body)
+                if inner:
+                    out.append(("group", prelude + "{" + "".join(t for _, t in inner) + "}"))
+                continue
+            if low.startswith(("@keyframes", "@-webkit-keyframes")):
+                out.append(("keyframes:" + prelude.split(None, 1)[1].strip(), prelude + "{" + body + "}"))
+                continue
+            if low.startswith("@"):
+                continue  # fonts, view transitions: already on every page
+            keep = [sel for sel in _split_selector_list(prelude) if names_device(sel) and strict_match(sel)]
+            if keep:
+                out.append(("rule", ",".join(keep) + "{" + body + "}"))
+                for a in re.finditer(r"animation(?:-name)?\s*:\s*([^;}]+)", body):
+                    used.update(re.findall(r"[a-zA-Z_][\w-]*", a.group(1)))
+        return out
+
+    kept: list[tuple[str, str]] = []
+    for name in SOURCES:
+        kept.extend(pick((ROOT / name).read_text(encoding="utf-8")))
+    parts = [t for k, t in kept if not k.startswith("keyframes:") or k.split(":", 1)[1] in used]
+    # nested keyframes inside groups
+    parts = [re.sub(r"@(?:-webkit-)?keyframes\s+([\w-]+)\{(?:[^{}]|\{[^{}]*\})*\}",
+                    lambda m: m.group(0) if m.group(1) in used else "", t) for t in parts]
     return minify_css("\n".join(parts))
 
 
@@ -735,8 +816,12 @@ def main() -> int:
     seo_path = ROOT / SEO_BUNDLE
     seo_want = seo_bundle_text()
     index = ROOT / "index.html"
+    en_radio_path = ROOT / EN_RADIO
+    en_radio_want = en_radio_text()
     if "--check" in sys.argv:
         problems = []
+        if not en_radio_path.exists() or en_radio_path.read_text(encoding="utf-8") != en_radio_want:
+            problems.append(f"{EN_RADIO} is out of date with {', '.join(SOURCES)} or the {EN_RADIO_PAGE} radio")
         if not bundle_path.exists() or bundle_path.read_text(encoding="utf-8") != want:
             problems.append(f"{BUNDLE} is out of date with {', '.join(SOURCES)}")
         if not seo_path.exists() or seo_path.read_text(encoding="utf-8") != seo_want:
@@ -765,6 +850,9 @@ def main() -> int:
     if not seo_path.exists() or seo_path.read_text(encoding="utf-8") != seo_want:
         seo_path.write_text(seo_want, encoding="utf-8")
         print(f"{SEO_BUNDLE} rebuilt ({len(seo_want.encode('utf-8'))} bytes).")
+    if not en_radio_path.exists() or en_radio_path.read_text(encoding="utf-8") != en_radio_want:
+        en_radio_path.write_text(en_radio_want, encoding="utf-8")
+        print(f"{EN_RADIO} rebuilt ({len(en_radio_want.encode('utf-8'))} bytes).")
     if "--critical" in sys.argv:
         css = extract_critical()
         text = index.read_text(encoding="utf-8")
