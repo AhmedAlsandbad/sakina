@@ -5,8 +5,16 @@
    needed, player-text.js (whose api it reuses) and mushaf-data.js (page
    layout for «صفحة المصحف»). Nothing here is in the initial load.
 
+   The look follows the dark «now playing» card that Quran clips on TikTok
+   use: a round surah disc with the surah and reciter beside it, the verse in
+   a dark rounded card, a thick progress bar, and round play controls.
+
    Two display modes:
-   - «آية واحدة»: the recited ayah alone, large, fading to the next one.
+   - «آية واحدة»: the recited ayah, large. «جمل» (default) shows a long ayah
+     phrase by phrase, split at its waqf marks and timed in proportion to the
+     phrase length inside the ayah's own start..end (mp3quran gives ayah
+     timings only, so the phrase timing is an estimate); «الآية كاملة» shows
+     the whole ayah and glides a long one upward.
    - «صفحة المصحف»: the Madina-mushaf page that holds the recited ayah (page
      boundaries, juz and page number from Tanzil quran-data, CC BY 3.0, as in
      /mushaf/), set as text on a paper card with the recited ayah highlighted;
@@ -17,9 +25,10 @@
    valid timings nothing is ever guessed: «آية واحدة» shows the surah card and
    says sync is unavailable, and «صفحة المصحف» turns pages by hand only.
 
-   «إخفاء الأزرار» hides every control (and tries full screen + a screen wake
-   lock) so the frame stays clean while recording; a tap anywhere brings the
-   controls back. Look settings persist in localStorage (sakina:stage). */
+   «إخفاء الأزرار» hides the settings buttons (and tries full screen + a
+   screen wake lock) so the frame stays clean while recording, keeping the
+   player look (progress, times, play controls); a tap elsewhere brings them
+   back. Look settings persist in localStorage (sakina:stage). */
 (function () {
   if (window.sakinaStage) return;
   var audio = document.getElementById("audio");
@@ -40,11 +49,11 @@
     { id: "naskh", label: "نسخ", family: "Noto Naskh Arabic", css: '"Noto Naskh Arabic","Amiri Quran",serif', g: "Noto+Naskh+Arabic:wght@400;600" }
   ];
   var THEMES = [
-    { id: "emerald", label: "زمرّدي", sw: "#0f2a24" },
-    { id: "night", label: "أسود", sw: "#050505" },
-    { id: "mahogany", label: "عنّابي", sw: "#2b1712" },
-    { id: "indigo", label: "نيلي", sw: "#13203f" },
-    { id: "sand", label: "ورقي", sw: "#ece2cc" }
+    { id: "rose", label: "وردي نحاسي", sw: "#d4a090" },
+    { id: "gold", label: "ذهبي", sw: "#d9b45a" },
+    { id: "emerald", label: "أخضر سكينة", sw: "#5fc79a" },
+    { id: "silver", label: "فضي", sw: "#c3c9d2" },
+    { id: "sand", label: "ورقي فاتح", sw: "#e9dcc2" }
   ];
   var INKS = [
     { id: "auto", label: "لون الخلفية الافتراضي" },
@@ -63,7 +72,7 @@
     { id: "#a3413a", label: "أحمر" },
     { id: "#6b4aa0", label: "بنفسجي" }
   ];
-  var DEF = { mode: "verse", font: "amiri-quran", scale: 100, theme: "emerald", ink: "auto", hl: "auto", bar: true };
+  var DEF = { mode: "verse", flow: "phrase", font: "amiri-quran", scale: 100, theme: "rose", ink: "auto", hl: "auto", bar: true };
   var KEY = "sakina:stage";
   var cfg = (function () {
     var c = {};
@@ -75,6 +84,7 @@
     if (!INKS.some(function (t) { return t.id === out.ink; })) out.ink = DEF.ink;
     if (!HLS.some(function (t) { return t.id === out.hl; })) out.hl = DEF.hl;
     if (out.mode !== "page") out.mode = "verse";
+    if (out.flow !== "ayah") out.flow = "phrase";
     out.scale = Math.min(130, Math.max(80, Number(out.scale) || 100));
     out.bar = out.bar !== false;
     return out;
@@ -90,8 +100,11 @@
     palette: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1"/><circle cx="10" cy="7.5" r="1.1"/><circle cx="14.5" cy="7.5" r="1.1"/><circle cx="17" cy="11.2" r="1.1"/></svg>',
     play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l11.5-7z"/></svg>',
     pause: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>',
-    back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 4h4v4M19 8a8 8 0 1 0 1 6"/><text x="11" y="15.5" font-size="6.5" text-anchor="middle" fill="currentColor" stroke="none">15</text></svg>',
-    fwd: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 4H5v4M5 8a8 8 0 1 1-1 6"/><text x="13" y="15.5" font-size="6.5" text-anchor="middle" fill="currentColor" stroke="none">15</text></svg>',
+    /* the bar and these controls run left to right, like the clips */
+    back: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.5 6.6v10.8L3.4 12zM20.4 6.6v10.8L12.3 12z"/></svg>',
+    fwd: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.5 6.6v10.8L20.6 12zM3.6 6.6v10.8L11.7 12z"/></svg>',
+    sliders: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>',
+    eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12C4 8.5 7.6 5.5 12 5.5s8 3 9.5 6.5c-1.5 3.5-5.1 6.5-9.5 6.5S4 15.5 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>',
     eyeOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c5 0 8.5 4.5 9.5 7-.4 1-1.2 2.3-2.3 3.5M6.4 6.5C4.4 7.9 3 10 2.5 12c1 2.5 4.5 7 9.5 7 1.7 0 3.2-.5 4.5-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>',
     book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7.5C10.2 5.8 7.6 5 4 5v13.5c3.6 0 6.2.8 8 2.5 1.8-1.7 4.4-2.5 8-2.5V5c-3.6 0-6.2.8-8 2.5z"/><path d="M12 7.5V21"/></svg>',
     verse: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="17" height="10" rx="3"/><path d="M8 12h8"/></svg>',
@@ -112,30 +125,44 @@
     return b;
   }
 
-  var stage, frame, surahEl, recEl, vWrap, vCard, vText, vMeta, pWrap, paper, pJuz, pSurah, pBox, pText, pNo,
+  var stage, frame, surahEl, recEl, discNo, vWrap, vCard, vText, vMeta, pWrap, paper, pJuz, pSurah, pBox, pText, pNo,
     pPrev, pNext, noteEl, progI, tCur, tDur, playBtn, modeBtn, panel, hintEl;
 
   function build() {
     stage = el("div", "stg", { id: "stage", role: "dialog", "aria-modal": "true", "aria-label": "وضع العرض", dir: "rtl" });
     stage.hidden = true;
     frame = el("div", "stg-frame");
-    frame.appendChild(el("div", "stg-deco", { "aria-hidden": "true" }));
 
     var top = el("header", "stg-top");
-    top.appendChild(iconBtn("stg-ic stg-ui", "إغلاق وضع العرض", SVG.down, "close"));
+    /* the surah disc: «سورة» over its number, inside a ring that turns
+       slowly while the recitation plays */
+    var disc = el("div", "stg-disc", { "aria-hidden": "true" });
+    disc.appendChild(el("i", "stg-ring"));
+    var dIn = el("span", "stg-dcore");
+    var dLab = el("small");
+    dLab.textContent = "سورة";
+    discNo = el("b");
+    dIn.appendChild(dLab);
+    dIn.appendChild(discNo);
+    disc.appendChild(dIn);
+    top.appendChild(disc);
     var id = el("div", "stg-id");
     surahEl = el("b", "stg-surah");
     recEl = el("span", "stg-rec");
     id.appendChild(surahEl);
     id.appendChild(recEl);
     top.appendChild(id);
-    top.appendChild(iconBtn("stg-ic stg-ui", "تخصيص الشكل", SVG.palette, "custom"));
+    top.appendChild(iconBtn("stg-ic stg-close stg-ui", "إغلاق وضع العرض", SVG.down, "close"));
     frame.appendChild(top);
+    var tools = el("div", "stg-tools stg-ui");
+    var cleanBtn = el("button", "stg-pill", { type: "button", "data-act": "clean" });
+    cleanBtn.innerHTML = SVG.eye + "<span>إخفاء الأزرار</span>";
+    tools.appendChild(cleanBtn);
+    frame.appendChild(tools);
 
     var body = el("main", "stg-body");
     vWrap = el("section", "stg-verse", { "aria-live": "polite" });
     vCard = el("div", "stg-vcard");
-    ["tr", "tl", "br", "bl"].forEach(function (c) { vCard.appendChild(el("i", "stg-corner stg-" + c, { "aria-hidden": "true" })); });
     vText = el("div", "stg-vtext", { lang: "ar" });
     vCard.appendChild(vText);
     vMeta = el("div", "stg-vmeta");
@@ -175,30 +202,30 @@
     var prog = el("div", "stg-prog", { "aria-hidden": "true" });
     progI = el("i");
     prog.appendChild(progI);
-    var times = el("div", "stg-times stg-ui");
+    var times = el("div", "stg-times", { dir: "ltr" });
     tCur = el("span");
     tDur = el("span");
     times.appendChild(tCur);
     times.appendChild(tDur);
-    var ctrl = el("div", "stg-ctrl stg-ui");
-    modeBtn = iconBtn("stg-ic stg-mode", "", "", "mode");
+    var ctrl = el("div", "stg-ctrl");
+    modeBtn = iconBtn("stg-ic stg-sm stg-mode stg-ui", "", "", "mode");
     ctrl.appendChild(modeBtn);
-    ctrl.appendChild(iconBtn("stg-ic", "رجوع ١٥ ثانية", SVG.back, "back"));
+    ctrl.appendChild(iconBtn("stg-ic stg-skip", "رجوع ١٥ ثانية", SVG.back, "back"));
     playBtn = iconBtn("stg-play", "تشغيل", SVG.play, "play");
     ctrl.appendChild(playBtn);
-    ctrl.appendChild(iconBtn("stg-ic", "تقديم ١٥ ثانية", SVG.fwd, "fwd"));
-    ctrl.appendChild(iconBtn("stg-ic", "إخفاء الأزرار للتصوير", SVG.eyeOff, "clean"));
+    ctrl.appendChild(iconBtn("stg-ic stg-skip", "تقديم ١٥ ثانية", SVG.fwd, "fwd"));
+    ctrl.appendChild(iconBtn("stg-ic stg-sm stg-ui", "تخصيص الشكل", SVG.sliders, "custom"));
     var brand = el("div", "stg-brand");
     var logo = el("img", "", { src: "/sakina-logo.svg", alt: "", width: "22", height: "22" });
     var bt = el("span");
-    bt.innerHTML = "<b>سكينة قرآن</b> · sakinaquran.net";
+    bt.innerHTML = "<b>سكينة قرآن</b> · <span dir=\"ltr\">sakinaquran.net</span>";
     brand.appendChild(logo);
     brand.appendChild(bt);
     foot.appendChild(prog);
     foot.appendChild(times);
     foot.appendChild(ctrl);
-    foot.appendChild(brand);
     frame.appendChild(foot);
+    frame.appendChild(brand);
     stage.appendChild(frame);
 
     hintEl = el("div", "stg-hint", { role: "status" });
@@ -274,11 +301,14 @@
     inner.appendChild(prow("طريقة العرض", seg("طريقة العرض",
       [{ id: "verse", label: "آية واحدة" }, { id: "page", label: "صفحة المصحف" }], cfg.mode,
       function (v) { setMode(v); })));
+    inner.appendChild(prow("عرض الآية الطويلة", seg("عرض الآية الطويلة",
+      [{ id: "phrase", label: "جملة جملة" }, { id: "ayah", label: "الآية كاملة" }], cfg.flow,
+      function (v) { cfg.flow = v; save(); activeIdx = -2; tick(true); })));
     inner.appendChild(prow("الخط", seg("الخط", FONTS, cfg.font, function (v) { cfg.font = v; save(); applyLook(); })));
     var size = el("input", "stg-range", { type: "range", min: "80", max: "130", step: "5", value: String(cfg.scale), "aria-label": "حجم الخط" });
     size.addEventListener("input", function () { cfg.scale = Number(size.value); save(); refit(); });
     inner.appendChild(prow("حجم الخط", size));
-    inner.appendChild(prow("الخلفية", seg("الخلفية", THEMES, cfg.theme, function (v) { cfg.theme = v; save(); applyLook(); }, true)));
+    inner.appendChild(prow("الألوان", seg("الألوان", THEMES, cfg.theme, function (v) { cfg.theme = v; save(); applyLook(); }, true)));
     inner.appendChild(prow("لون الآية", seg("لون الآية", INKS, cfg.ink, function (v) { cfg.ink = v; save(); applyLook(); }, true)));
     inner.appendChild(prow("تظليل الآية في المصحف", seg("تظليل الآية في المصحف", HLS, cfg.hl, function (v) { cfg.hl = v; save(); applyLook(); }, true)));
     var sw = el("label", "stg-switch");
@@ -373,6 +403,7 @@
     manualUntil = 0;
     pageCur = 0;
     surahEl.textContent = it.title || "";
+    discNo.textContent = ard(n);
     stage.dataset.timed = "pending";
     stage.dataset.state = "loading";
     vMessage("جارٍ تحميل نص السورة…");
@@ -382,6 +413,7 @@
       cur.data = data;
       pageTexts[n] = data;
       surahEl.textContent = "سورة " + data.name;
+      discNo.textContent = ard(n);
       return PT.fetchTimings(code, n, data.ayah_count);
     }).then(function (valid) {
       if (seq !== reqSeq || valid === undefined) return;
@@ -435,7 +467,67 @@
     m.textContent = ard(n);
     return m;
   }
-  function showVerse(ayah, idx) {
+  /* Split an ayah into phrases for «جملة جملة»: break after a waqf mark,
+     then cut any phrase still longer than MAXW words into even pieces and
+     fold one-word leftovers into their neighbour. Weights are letter counts
+     (diacritics stripped), used to spread the ayah's time over its phrases. */
+  var WAQF = /^[\u06D6-\u06DC]$/;
+  var MAXW = 7;
+  var phraseCache = {};
+  function letters(w) { return w.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, "").length; }
+  function tight(t) { return t.replace(/ ([\u06D6-\u06DC])(?= |$)/g, "$1"); }
+  function phrasesOf(key, text) {
+    if (phraseCache[key]) return phraseCache[key];
+    var toks = text.split(/\s+/).filter(Boolean), out = [], curP = [];
+    var words = function (arr) { return arr.filter(function (t) { return !WAQF.test(t); }).length; };
+    toks.forEach(function (t) {
+      curP.push(t);
+      if (WAQF.test(t) && words(curP) >= 2) { out.push(curP); curP = []; }
+    });
+    if (curP.length) {
+      if (out.length && words(curP) < 2) out[out.length - 1] = out[out.length - 1].concat(curP);
+      else out.push(curP);
+    }
+    var split = [];
+    out.forEach(function (ph) {
+      var n = words(ph);
+      if (n <= MAXW) { split.push(ph); return; }
+      var parts = Math.ceil(n / MAXW), per = Math.ceil(n / parts), piece = [], c = 0;
+      ph.forEach(function (t) {
+        piece.push(t);
+        if (!WAQF.test(t)) c++;
+        if (c >= per && split.length < 999) { split.push(piece); piece = []; c = 0; }
+      });
+      if (piece.length) {
+        if (words(piece) < 2 && split.length) split[split.length - 1] = split[split.length - 1].concat(piece);
+        else split.push(piece);
+      }
+    });
+    var res = split.map(function (ph) {
+      var w = 0;
+      ph.forEach(function (t) { if (!WAQF.test(t)) w += letters(t) + 1; });
+      return { text: tight(ph.join(" ")), w: w };
+    });
+    var tot = res.reduce(function (a, r) { return a + r.w; }, 0) || 1, acc = 0;
+    res.forEach(function (r) { r.from = acc / tot; acc += r.w; r.to = acc / tot; });
+    phraseCache[key] = res;
+    return res;
+  }
+  /* which phrase of entry idx is being recited at tMs (-1: not phrase mode) */
+  function phraseAt(idx, tMs) {
+    if (cfg.flow !== "phrase" || idx < 0 || !cur.entries || !cur.data) return -1;
+    var e = cur.entries[idx], a = e[0];
+    if (a < 1) return -1;
+    var ph = phrasesOf(cur.n + ":" + a, ayahBody(cur.data, a));
+    if (ph.length < 2) return -1;
+    var span = e[2] - e[1];
+    if (!(span > 0)) return 0;
+    var f = Math.max(0, Math.min(0.9999, (tMs - e[1]) / span));
+    for (var i = 0; i < ph.length; i++) if (f < ph[i].to) return i;
+    return ph.length - 1;
+  }
+  var activePhrase = -1;
+  function showVerse(ayah, idx, phrase) {
     var d = cur.data;
     if (!d) return;
     vScroll = null;
@@ -469,10 +561,17 @@
         p.textContent = basmalahOf(d) || "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ";
         vMeta.textContent = "البسملة";
       } else {
-        p.appendChild(document.createTextNode(ayahBody(d, ayah) + " "));
-        p.appendChild(medal(ayah));
-        vMeta.textContent = "سورة " + d.name + " · الآية " + ard(ayah) + " من " + ard(d.ayah_count);
-        if (idx >= 0 && cur.entries) vScroll = { start: cur.entries[idx][1], end: cur.entries[idx][2] };
+        var ph = phrase >= 0 ? phrasesOf(cur.n + ":" + ayah, ayahBody(d, ayah)) : null;
+        if (ph) {
+          p.appendChild(document.createTextNode(ph[phrase].text));
+          if (phrase === ph.length - 1) { p.appendChild(document.createTextNode(" ")); p.appendChild(medal(ayah)); }
+          vMeta.textContent = "الآية " + ard(ayah) + " من " + ard(d.ayah_count);
+        } else {
+          p.appendChild(document.createTextNode(tight(ayahBody(d, ayah)) + " "));
+          p.appendChild(medal(ayah));
+          vMeta.textContent = "الآية " + ard(ayah) + " من " + ard(d.ayah_count);
+          if (idx >= 0 && cur.entries) vScroll = { start: cur.entries[idx][1], end: cur.entries[idx][2] };
+        }
       }
       vText.appendChild(p);
     }
@@ -485,11 +584,17 @@
   }
   function baseVersePx() {
     var w = frame.clientWidth || 380;
-    return Math.min(w * 0.082, 46) * (cfg.scale / 100);
+    return Math.min(w * 0.092, 46) * (cfg.scale / 100);
+  }
+  /* the card grows with its text, up to the space the verse area leaves */
+  function verseRoom() {
+    var cs = getComputedStyle(vCard), pad = parseFloat(cs.paddingTop || 0) + parseFloat(cs.paddingBottom || 0);
+    var gap = parseFloat(getComputedStyle(vWrap).rowGap || 0) || 0;
+    return vWrap.clientHeight - vMeta.offsetHeight - gap - pad - 2;
   }
   function fitVerse() {
     if (cfg.mode !== "verse" || !open) return;
-    var avail = vCard.clientHeight - 2 * parseFloat(getComputedStyle(vCard).paddingTop || 0);
+    var avail = verseRoom();
     if (!(avail > 40)) return;
     var max = baseVersePx(), min = Math.max(17, max * 0.5);
     var lo = min, hi = max, best = min;
@@ -506,7 +611,7 @@
      the pace of its own timing (start..end), so the whole ayah is seen. */
   function verseGlide(tMs) {
     if (!vScroll || !vText.dataset.over) return;
-    var avail = vCard.clientHeight - 2 * parseFloat(getComputedStyle(vCard).paddingTop || 0);
+    var avail = verseRoom();
     var extra = vText.scrollHeight - avail;
     if (extra <= 0) return;
     var span = vScroll.end - vScroll.start;
@@ -569,7 +674,7 @@
         var flow = el("p", "stg-pflow");
         for (var a = from; a <= to; a++) {
           var span = el("span", "stg-pa", { "data-k": s + ":" + a });
-          span.appendChild(document.createTextNode(ayahBody(d, a) + " "));
+          span.appendChild(document.createTextNode(tight(ayahBody(d, a)) + " "));
           span.appendChild(medal(a));
           flow.appendChild(span);
           flow.appendChild(document.createTextNode(" "));
@@ -637,12 +742,14 @@
     if (!cur.data) return;
     var idx = cur.entries ? currentEntryIdx(t) : -1;
     var ayah = idx < 0 ? null : cur.entries[idx][0];
+    var phrase = cfg.mode === "verse" ? phraseAt(idx, t) : -1;
     var changed = idx !== activeIdx || ayah !== activeAyah;
-    if (changed || force) {
+    if (changed || force || phrase !== activePhrase) {
       activeIdx = idx;
       activeAyah = ayah;
+      activePhrase = phrase;
       stage.dataset.ayah = ayah === null ? "" : String(ayah);
-      if (cfg.mode === "verse") showVerse(ayah, idx);
+      if (cfg.mode === "verse") showVerse(ayah, idx, phrase);
       else {
         var want = pageFor(ayah);
         var follow = cur.entries && Date.now() >= manualUntil;
@@ -665,6 +772,7 @@
     playBtn.innerHTML = playing ? SVG.pause : SVG.play;
     playBtn.setAttribute("aria-label", playing ? "إيقاف مؤقت" : "تشغيل");
     stage.classList.toggle("stg-playing", playing);
+    stage.classList.toggle("stg-paused", !playing);
   }
 
   function refit() {
@@ -749,12 +857,15 @@
     if (b && !b.hidden && !b.disabled) b.click();
   }
   function onClick(e) {
-    if (clean) {
-      e.preventDefault();
-      setClean(false);
-      return;
-    }
     var b = e.target.closest ? e.target.closest("[data-act]") : null;
+    if (clean) {
+      var keep = b && /^(play|back|fwd)$/.test(b.getAttribute("data-act"));
+      if (!keep) {
+        e.preventDefault();
+        setClean(false);
+        return;
+      }
+    }
     if (!b || !stage.contains(b)) {
       if (!panel.hidden && !panel.contains(e.target)) togglePanel(false);
       return;
