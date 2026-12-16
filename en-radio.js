@@ -171,4 +171,50 @@
 
   show(idx, false);
   paint("idle");
+
+  // Dhikr break (same rotation as the Arabic home): Arabic words with their meaning; on Friday, Friday reminders.
+  const everyday = [
+    ["أستغفر الله وأتوب إليه", "I seek the forgiveness of Allah and turn to Him in repentance."],
+    ["اللهم صلِّ وسلم على نبينا محمد", "O Allah, send blessings and peace upon our Prophet Muhammad."],
+    ["سبحان الله وبحمده، سبحان الله العظيم", "Glory be to Allah and praise be to Him; glory be to Allah, the Almighty."],
+    ["لا إله إلا الله وحده لا شريك له", "There is no god but Allah alone, with no partner."],
+    ["الحمد لله على كل حال", "Praise be to Allah in every situation."]
+  ];
+  const friday = [
+    ["", "Send plenty of blessings and peace upon the Prophet ﷺ."],
+    ["", "A reminder to read Surah Al-Kahf on Friday."],
+    ["", "Make plenty of dua on Friday, and seek the hour when prayers are answered."],
+    ["", "If you go to the Friday prayer: bathe, go early and listen quietly to the sermon."]
+  ];
+  const dAr = $("#dailyDhikr"), dEn = $("#dailyDhikrEn");
+  if (dAr && dEn) {
+    let di = 0, isFri = null;
+    const list = () => isFri ? friday : everyday;
+    const put = () => { const [ar, en] = list()[di % list().length]; dAr.textContent = ar; dAr.hidden = !ar; dEn.textContent = en; };
+    const refresh = () => {
+      const f = new Date().getDay() === 5;
+      if (f !== isFri) { isFri = f; di = 0; }
+      $("#fridayLabel").textContent = f ? "Today is Friday" : "Remembrance and calm";
+      $("#fridayTitle").textContent = f ? "Jumuah Mubarak" : "A dhikr break";
+      $("#fridayHint").textContent = f ? "Surah Al-Kahf, Friday etiquette and dua" : "Moments to remember Allah";
+      $("#fridayActions").hidden = !f; $("#fridayDetails").hidden = !f;
+      put();
+    };
+    const move = step => { di = (di + step + list().length) % list().length; put(); };
+    $("#dhikrPrev").addEventListener("click", () => move(-1));
+    $("#dhikrNext").addEventListener("click", () => move(1));
+    refresh();
+    setInterval(() => { if (!document.hidden) refresh(); }, 60000);
+    setInterval(() => { if (!document.hidden && !calm()) move(1); }, 15000);
+  }
+
+  // "Share Sakina as a charity for them"
+  document.querySelectorAll("[data-share-sadaqa]").forEach(b => b.addEventListener("click", () => {
+    const data = { title: "Sakina Quran", text: "Sakina Quran: live Quran radio, beautiful recitations and the daily adhkar, free with no ads and no account. Share it as an ongoing charity.", url: "https://sakinaquran.net/en/" };
+    if (navigator.share) { navigator.share(data).catch(() => {}); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(data.text + " " + data.url).then(() => {
+      const label = b.textContent; b.textContent = "Link copied, share it as a charity";
+      setTimeout(() => { b.textContent = label; }, 2600);
+    }).catch(() => {});
+  }));
 })();

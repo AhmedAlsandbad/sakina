@@ -404,6 +404,14 @@ EN_RADIO = "en-radio.css"
 EN_RADIO_PAGE = "en/index.html"
 EN_RADIO_RE = re.compile(r"<!--en-radio-->.*?<!--/en-radio-->", re.S)
 EN_RADIO_STATE = {"playing", "tuning", "on", "live", "err"}
+# Small additions the English markup needs (links in place of buttons, meanings under the Arabic dhikr).
+EN_RADIO_EXTRA = """
+#v-radio a.discover-card{text-decoration:none}
+.daily-dhikr .dhikr-text{flex:1;min-width:0}
+.daily-dhikr .dhikr-meaning{margin:4px 0 0;color:var(--dim);font-size:var(--fs-sm);line-height:1.55}
+.dedication .dua-meaning{color:var(--dim);font-size:var(--fs-sm);line-height:1.6}
+.dedication-names span[lang="ar"],.daily-dhikr [lang="ar"]{font-family:var(--f-naskh)}
+"""
 
 
 def en_radio_text() -> str:
@@ -469,7 +477,7 @@ def en_radio_text() -> str:
     # nested keyframes inside groups
     parts = [re.sub(r"@(?:-webkit-)?keyframes\s+([\w-]+)\{(?:[^{}]|\{[^{}]*\})*\}",
                     lambda m: m.group(0) if m.group(1) in used else "", t) for t in parts]
-    return minify_css("\n".join(parts))
+    return minify_css("\n".join(parts) + EN_RADIO_EXTRA)
 
 
 EXTRACT_JS = r"""

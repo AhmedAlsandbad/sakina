@@ -519,10 +519,10 @@ def station_cards(ctx: Ctx) -> str:
 # en-radio.css (built by build_css.py from the app CSS for exactly this markup)
 # and en-radio.js drives it. The markers keep it out of the seo.bundle.css corpus.
 HERO_STATIONS = [  # (slug, eyebrow tag, card title, card note, device title)
-    ("cairo", "Egypt", "Cairo", "Since 1964", "Holy Quran Radio Cairo"),
-    ("riyadh", "Saudi Arabia", "Riyadh", "Official station", "Holy Quran Radio Riyadh"),
-    ("makkah", "Non-stop", "Recitations", "Recitations around the clock", "Continuous Quran Recitations"),
-    ("sharjah", "UAE", "Sharjah", "102.7 FM", "Holy Quran Radio Sharjah"),
+    ("cairo", "Egypt", "Cairo", "Since 1964", "Quran Radio Cairo"),
+    ("riyadh", "Saudi Arabia", "Riyadh", "Official station", "Quran Radio Riyadh"),
+    ("makkah", "Non-stop", "Recitations", "Recitations around the clock", "Quran Recitations"),
+    ("sharjah", "UAE", "Sharjah", "102.7 FM", "Quran Radio Sharjah"),
     ("ruqyah", "Non-stop", "Ruqyah", "Recited by Mishary Alafasy", "Ruqyah Radio"),
 ]
 SVG_A = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
@@ -532,6 +532,50 @@ DISCOVER = [
     ("/en/surahs/", "Surahs", '<path d="M12 7.5C10.2 5.8 7.6 5 4 5v13.5c3.6 0 6.2.8 8 2.5 1.8-1.7 4.4-2.5 8-2.5V5c-3.6 0-6.2.8-8 2.5z"/><path d="M12 7.5V21"/>'),
     ("/en/adhkar/", "Adhkar", '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path d="M17 3.5v3M15.5 5h3"/>'),
 ]
+
+DEDICATION_NAMES = [("The late", "فؤاد مراد"), ("The late", "محاسن الشرقاوي"), ("The late", "نادية القوصي"), ("The late", "أحمد السيد")]
+CHEV_DOWN = ('<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
+             'stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="m6 9 6 6 6-6"/></svg>')
+
+
+def home_extras() -> str:
+    """The Arabic home's ongoing-charity dedication and dhikr break, in English."""
+    names = "".join(f'<li><small>{esc(t)}</small><span lang="ar">{esc(n)}</span></li>' for t, n in DEDICATION_NAMES)
+    arrow = lambda d: (f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
+                       f'stroke-linejoin="round" aria-hidden="true" width="18" height="18"><path d="{d}"/></svg>')
+    star = ('<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2.5l2.2 4.4 4.6-1.6-1.6 4.6 '
+            '4.3 2.1-4.3 2.1 1.6 4.6-4.6-1.6L12 21.5l-2.2-4.4-4.6 1.6 1.6-4.6-4.3-2.1 4.3-2.1-1.6-4.6 4.6 1.6z"/></svg>')
+    return (
+        '<section class="sadaqa dedication" aria-labelledby="sadaqaTitle"><div class="dedication-frame">'
+        '<p class="dedication-eyebrow"><span aria-hidden="true"></span>This website<span aria-hidden="true"></span></p>'
+        '<h2 id="sadaqaTitle">An ongoing charity</h2><p class="dedication-sub">For the souls of those we love</p>'
+        f'<div class="dedication-divider" aria-hidden="true"></div><ul class="dedication-names">{names}</ul>'
+        '<p class="dedication-prayer">O Allah, forgive them and all the Muslims who have passed away, have mercy on them, '
+        'and make the Quran a light for them.</p>'
+        f'<details class="dedication-details"><summary>Pray for them {CHEV_DOWN}</summary>'
+        '<p class="dua" lang="ar" dir="rtl">اللَّهُمَّ اغْفِرْ لَهُمْ وَلِمَوْتَى الْمُسْلِمِينَ وَارْحَمْهُمْ، وَعَافِهِمْ وَاعْفُ عَنْهُمْ، '
+        'وَأَكْرِمْ نُزُلَهُمْ، وَوَسِّعْ مُدْخَلَهُمْ، وَاجْعَلْ كُلَّ آيَةٍ تُسْمَعُ هُنَا فِي مِيزَانِ حَسَنَاتِهِمْ</p>'
+        '<p class="dua-meaning">O Allah, forgive them and all the Muslims who have passed away, have mercy on them, pardon '
+        'them, honour their resting place, make their entrance wide, and place every verse heard here in the scale of '
+        'their good deeds.</p>'
+        '<a class="chip primary" href="/en/surahs/al-fatiha/">Listen to Al-Fatiha</a> '
+        '<button class="chip" type="button" data-share-sadaqa>Share Sakina as a charity for them</button>'
+        '<p class="dedication-share-note">Everyone who hears a verse through you brings you and them the same reward, '
+        'God willing.</p></details></div></section>\n'
+        '<section class="friday-card" aria-labelledby="fridayTitle"><div class="friday-head"><div>'
+        '<span class="friday-label" id="fridayLabel">Remembrance and calm</span><h2 id="fridayTitle">A dhikr break</h2>'
+        f'<p id="fridayHint">Moments to remember Allah</p></div><span class="friday-mark" aria-hidden="true">{star}</span></div>'
+        '<div class="daily-dhikr"><div class="dhikr-text"><p id="dailyDhikr" lang="ar" dir="rtl">أستغفر الله وأتوب إليه</p>'
+        '<p class="dhikr-meaning" id="dailyDhikrEn">I seek the forgiveness of Allah and turn to Him in repentance.</p></div>'
+        '<div class="dhikr-controls" role="group" aria-label="Browse the adhkar">'
+        f'<button type="button" id="dhikrPrev" aria-label="Previous dhikr">{arrow("m15 6-6 6 6 6")}</button>'
+        f'<button type="button" id="dhikrNext" aria-label="Next dhikr">{arrow("m9 6 6 6-6 6")}</button></div></div>'
+        '<div class="friday-actions" id="fridayActions" hidden><a class="chip primary" href="/en/surahs/al-kahf/">'
+        'Read and listen to Surah Al-Kahf</a></div>'
+        f'<details class="friday-details" id="fridayDetails" hidden><summary>Friday sunnahs and etiquette {CHEV_DOWN}</summary>'
+        '<ul><li>Reading Surah Al-Kahf on Friday.</li><li>Sending plenty of blessings upon the Prophet ﷺ.</li>'
+        '<li>Bathing, wearing perfume and going early to the Friday prayer, and listening quietly to the sermon.</li>'
+        '<li>Making plenty of dua and seeking the hour when prayers are answered.</li></ul></details></section>\n')
 
 
 def radio_device(ctx: Ctx) -> str:
@@ -573,7 +617,7 @@ def radio_device(ctx: Ctx) -> str:
         f'<h2 id="discoverTitle">Quick access</h2></div><div class="discover-grid">{tiles}</div></section>\n'
         '<div class="sh" id="stationsHeading"><h2>Holy Quran radio stations</h2><p>Home radio since 1964: Cairo, '
         'Riyadh and Sharjah, live around the clock</p></div>\n'
-        f'<div class="stations" id="stations">{cards}</div>\n</section>\n<!--/en-radio-->\n')
+        f'<div class="stations" id="stations">{cards}</div>\n' + home_extras() + '</section>\n<!--/en-radio-->\n')
 
 
 def build_radio(ctx: Ctx) -> list[dict]:
