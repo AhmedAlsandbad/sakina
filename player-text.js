@@ -422,6 +422,15 @@
   window.sakinaPlayerText = {
     toggle: function () { if (open) close(); else openPanel(); },
     close: close,
-    isOpen: function () { return open; }
+    isOpen: function () { return open; },
+    /* Shared with player-stage.js (وضع العرض) so both views read the same
+       verbatim text, the same validated timings and the same caches. */
+    api: {
+      surahOf: surahOf,
+      codeOf: codeOf,
+      currentItem: currentItem,
+      fetchText: fetchText,
+      fetchTimings: fetchTimings
+    }
   };
 })();
