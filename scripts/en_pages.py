@@ -56,7 +56,7 @@ def en_header(shell: dict) -> str:
             '<img src="/icon.svg?v={{v:/icon.svg}}" alt="" width="36" height="36"></a>\n'
             f'  <nav class="tabs-top" aria-label="Sections">{links}</nav>\n'
             '  <div class="hd">\n'
-            '    <a class="chip primary" href="/#radio" style="text-decoration:none" lang="en">Open player</a>\n'
+            '    <a class="chip primary" hreflang="ar" href="/#radio" style="text-decoration:none" lang="en">Open player</a>\n'
             '    <button class="icon-btn" id="themeBtn" aria-label="Switch dark and light mode"><svg viewBox="0 0 24 24" '
             'fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>'
             '</svg></button>\n'
@@ -202,7 +202,7 @@ def breadcrumb_schema(items) -> dict:
 
 
 CTA = ('<div class="cta"><div><b>Listen in the Sakina player</b><span>{text}</span></div>'
-       '<a class="chip primary" href="{href}">Open Sakina</a></div>')
+       '<a class="chip primary" hreflang="ar" href="{href}">Open Sakina</a></div>')
 
 
 def related(links) -> str:
@@ -234,7 +234,7 @@ def make_page(ctx: Ctx, *, path: str, alt: str, title: str, description: str, h1
         image = ar_page["og"]["image"] if ar_page else f"{SITE}/og-image.jpg"
     webpage = {"@type": page_type, "@id": url + "#webpage", "name": h1, "url": url, "inLanguage": "en",
                "description": description,
-               "isPartOf": {"@type": "WebSite", "name": "Sakina Quran", "url": SITE + "/en/"}}
+               "isPartOf": {"@type": "WebSite", "@id": SITE + "/#website", "name": "Sakina Quran", "url": SITE + "/"}}
     if page_type != "WebPage":
         webpage["@type"] = [page_type, "WebPage"] if page_type not in ("WebPage",) else "WebPage"
     if audio_ids:
@@ -739,7 +739,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
                      f'<p class="quran" lang="ar" dir="rtl">{ayahs}</p>')
     body = ('<section class="box"><h2>Verses and surahs of the ruqyah</h2><ul>'
             + "".join(f"<li>{esc(t)}</li>" for t, *_ in RUQYAH)
-            + '</ul><p><a href="/#ruqyah">Start the ruqyah in the Sakina player →</a></p></section>'
+            + '</ul><p><a hreflang="ar" href="/#ruqyah">Start the ruqyah in the Sakina player →</a></p></section>'
             '<section class="box"><h2>The ruqyah from the Quran, in Arabic</h2><p>The verses are read in this '
             'order, and the last three surahs (Al-Ikhlas, Al-Falaq and An-Nas) are repeated three times.</p>'
             + "".join(parts)
@@ -830,12 +830,12 @@ def build_misc(ctx: Ctx) -> list[dict]:
                  f'<section class="box"><h2>Well-known reciters</h2><div class="links">{rlinks}</div></section>'
                  '<section class="box"><h2>The Sakina player</h2><p>The full Sakina player has every surah by more '
                  'than 220 reciters, continuous play, a sleep timer and lock-screen controls. Its interface is in '
-                 'Arabic for now.</p><p><a class="chip primary" href="/#radio">Open the Sakina player</a></p></section>')
+                 'Arabic for now.</p><p><a class="chip primary" hreflang="ar" href="/#radio">Open the Sakina player</a></p></section>')
     pages.append(make_page(
         ctx, path="en", alt="",
         title="Sakina Quran: Listen to the Quran and Live Quran Radio",
-        description="Free Quran website with no ads: live Quran radio from Cairo, Riyadh and Sharjah, surahs in MP3 "
-                    "by famous reciters, ruqyah, adhkar and prayer times.",
+        description="Listen to the Quran free with no ads: live Quran radio from Cairo, Riyadh and Sharjah, MP3 "
+                    "surahs by 220+ reciters, ruqyah, adhkar and prayer times.",
         h1="Sakina Quran: Listen to the Holy Quran",
         intro="<p>A free Quran website with no ads and no account, made as an ongoing charity. Listen to live Quran "
               "radio, recitations by well-known reciters in the Hafs narration, the ruqyah and the daily adhkar, "
