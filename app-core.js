@@ -948,7 +948,14 @@ const CUSTOM_RECITERS = [
     list: Array.from({ length: 114 }, (_, i) => i + 1) }] },
   { id: -105, name: "حجاج الهنداوي", moshaf: [{ id: -1051, rewaya_id: 1, rw: "حفص عن عاصم", type: "مرتل",
     server: "https://archive.org/download/hajjaj-alhindawi/",
-    list: Array.from({ length: 114 }, (_, i) => i + 1) }] }
+    list: Array.from({ length: 114 }, (_, i) => i + 1) }] },
+  /* Added 2026-12-16 at Mo's request. The archive.org item (third-party
+     upload, no license stated) holds 20 Hafs files; only the 14 complete
+     surahs are listed. 009/017/019/020/034/035 are partial excerpts and are
+     left out so a surah never stops midway. Flagged on /sources/. */
+  { id: -106, name: "محمد أحمد حسن", moshaf: [{ id: -1061, rewaya_id: 1, rw: "حفص عن عاصم", type: "تلاوات مختارة",
+    server: "https://archive.org/download/muhammad-ahmad-hassan/",
+    list: [1, 36, 47, 48, 49, 55, 56, 58, 67, 69, 75, 87, 89, 92] }] }
 ];
 /* «أصوات هادية تستحق الاكتشاف» discovery shelf, in Mo's order. Members are
    matched against the loaded catalogue (custom reciters included) by
