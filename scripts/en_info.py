@@ -336,7 +336,7 @@ def sources(ctx: Ctx) -> dict:
             '<p>Audio on the listening pages uses <code>preload="none"</code>, so no audio downloads until you ask '
             'to play it.</p>'
             '<p>The recitations by Omar bin Diaaeddin, Abdulrahman Mosad, Al-Shahat Muhammad Anwar, Mahmoud '
-            f'Al-Khasht and Hajjaj Al-Hindawi are served from {a("https://archive.org/", "the Internet Archive")}, '
+            f'Al-Khasht, Hajjaj Al-Hindawi, Mohamed Ahmed Hassan, Ahmed Al-Ruzaiqi and Mohamed Abdel Aziz Hassan are served from {a("https://archive.org/", "the Internet Archive")}, '
             'uploaded by third parties. The uploaders did not state an explicit licence for these files, so they '
             'are shown as they are from the source, without any claim of ownership, and we remove any file at once '
             'if its rights holder asks.</p>'

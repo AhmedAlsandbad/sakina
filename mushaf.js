@@ -330,7 +330,7 @@
     var q = store.get("lastQueue", null);
     if (q && q.server && /^https:\/\//.test(q.server)) {
       var list = String(q.list || "").split(",").map(Number);
-      return { server: q.server, name: q.recName || "", list: list.length > 1 ? list : null };
+      return { server: q.server, files: q.files || null, name: q.recName || "", list: list.length > 1 ? list : null };
     }
     return { server: "https://cdn.mp3quran.net/audio/mahmoud-husary/r1/", name: HUSARY, list: null };
   }
@@ -352,7 +352,7 @@
     if (rec.list && rec.list.indexOf(s) === -1) {
       rec = { server: "https://cdn.mp3quran.net/audio/mahmoud-husary/r1/", name: HUSARY };
     }
-    var url = rec.server.replace(/\/?$/, "/") + String(s).padStart(3, "0") + ".mp3";
+    var url = rec.server.replace(/\/?$/, "/") + ((rec.files && rec.files[s]) || String(s).padStart(3, "0") + ".mp3");
     if (audio.dataset.url === url && audio.getAttribute("src") && audio.currentTime > 0) {
       playingSurah = s;
       audio.play().then(function () { updateListenLabel(); }).catch(function () {
