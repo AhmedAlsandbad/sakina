@@ -1,5 +1,5 @@
 // Sakina Quran service worker: app shell, Web Push and reminder checks.
-const V = "sakina-8ecab723";
+const V = "sakina-eb10dbf8";
 // Runtime and font caches keep their names across releases so a deploy does not wipe them.
 const RT = "sakina-rt";
 const RT_MAX = 150;
@@ -15,17 +15,17 @@ const SHELL = [
   "/",
   "/offline.html",
   "/app.bundle.css?v=37dcc7d2",
-  "/seo.bundle.css?v=ae294393",
+  "/seo.bundle.css?v=d23ce266",
   "/ui-part2.css?v=9b57ec0c",
   "/data.js?v=35634c43",
-  "/app.js?v=91e9d62a",
+  "/app.js?v=85a72f21",
   "/app-core.js?v=e6e6405a",
-  "/app-loader.js?v=43aa4d68",
-  "/seo.js?v=a9d316e3",
-  "/seo-core.js?v=60a6ea23",
+  "/app-loader.js?v=1f954921",
+  "/seo.js?v=1546af11",
+  "/seo-core.js?v=40318f96",
   "/analytics.js?v=11a73d1b",
-  "/pwa.js?v=fb9f218c",
-  "/reminders.js?v=c2eb6ff3",
+  "/pwa.js?v=d709dae1",
+  "/reminders.js?v=030812b8",
   "/ux-enhancements.js?v=e813db0b",
   "/ui-refresh.js?v=65874d59",
   "/smart-audio-cache.js?v=4218a866",
@@ -184,17 +184,16 @@ function notificationPayload(event) {
 
 self.addEventListener("push", event => {
   const data = notificationPayload(event);
-  const en = data.lang === "en";
-  const title = data.title || (en ? "Sakina" : "سكينة قرآن");
+  const title = data.title || "سكينة قرآن";
   const options = {
-    body: data.body || (en ? "You have a new reminder from Sakina." : "لديك تذكير جديد من سكينة قرآن."),
+    body: data.body || "لديك تذكير جديد من سكينة قرآن.",
     icon: data.icon || "/icon-192.png",
     badge: data.badge || "/badge-96.png",
     image: data.image || undefined,
     tag: data.tag || "sakina-quran",
     renotify: !!data.renotify,
-    dir: en ? "ltr" : "rtl",
-    lang: en ? "en" : "ar",
+    dir: "rtl",
+    lang: "ar",
     timestamp: data.timestamp || Date.now(),
     data: { url: data.url || "/", ...(data.data || {}) },
     actions: Array.isArray(data.actions) ? data.actions.slice(0, 2) : []
@@ -289,23 +288,22 @@ async function snoozeKahf(data) {
     await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ subscription: sub.toJSON(), preferences: { ...preferences, kahfLaterAt: at }, timezone: (REMINDER_CITIES.find(c => c.id === prefs.city) || REMINDER_CITIES[0]).tz, locale: prefs.lang === "en" ? "en" : "ar" })
+      body: JSON.stringify({ subscription: sub.toJSON(), preferences: { ...preferences, kahfLaterAt: at }, timezone: (REMINDER_CITIES.find(c => c.id === prefs.city) || REMINDER_CITIES[0]).tz, locale: "ar" })
     });
   } catch (e) {}
 }
 const isFriday = day => new Date(`${day}T00:00:00Z`).getUTCDay() === 5;
+const KAHF_ACTIONS = [{ action: "open", title: "افتحها الآن" }, { action: "later", title: "اقرأها بعدين" }];
 function kahfEvents(prefs, day, tz, maghribAt, state) {
   const out = [];
   if (!isFriday(day)) return out;
   const kahf = prefs.kahf || { enabled: true, time: "09:00" };
-  const lang = prefs.lang === "en" ? "en" : "ar";
-  const KAHF_ACTIONS = kahfActions(lang);
   if (kahf.enabled !== false) {
-    out.push({ id: `kahf:${day}`, kind: "soft", at: zonedEpoch(day, cleanTime(kahf.time) || "09:00", tz), ...reminderCopy(lang, "kahf"), lang, tag: `sakina-kahf-${day}`, actions: KAHF_ACTIONS, data: { kind: "kahf", day } });
+    out.push({ id: `kahf:${day}`, kind: "soft", at: zonedEpoch(day, cleanTime(kahf.time) || "09:00", tz), title: "سكينة قرآن · سورة الكهف", body: "جمعة مباركة. افتح سورة الكهف واقرأها أو استمع لها.", url: "/surahs/al-kahf/", tag: `sakina-kahf-${day}`, actions: KAHF_ACTIONS, data: { kind: "kahf", day } });
   }
   const later = state && state.kahfLater;
   if (later && later.day === day && (!maghribAt || later.at < maghribAt)) {
-    out.push({ id: `kahf-later:${day}:${later.at}`, kind: "soft", at: later.at, ...reminderCopy(lang, "kahfLater"), lang, tag: `sakina-kahf-${day}`, actions: KAHF_ACTIONS.slice(0, 1), data: { kind: "kahf", day } });
+    out.push({ id: `kahf-later:${day}:${later.at}`, kind: "soft", at: later.at, title: "سكينة قرآن · تذكير بسورة الكهف", body: "ما زال هناك وقت لقراءة سورة الكهف قبل المغرب.", url: "/surahs/al-kahf/", tag: `sakina-kahf-${day}`, actions: KAHF_ACTIONS.slice(0, 1), data: { kind: "kahf", day } });
   }
   return out;
 }
@@ -327,33 +325,6 @@ const REMINDER_PRAYERS = [
 ];
 const AR = "٠١٢٣٤٥٦٧٨٩";
 const ard = value => String(value).replace(/\d/g, d => AR[d]);
-
-// Notification copy in Arabic or English. The language is the one the person saved the
-// settings in (prefs.lang), so a reminder reads like the pages they use.
-const PRAYER_EN = { Fajr: "Fajr", Dhuhr: "Dhuhr", Asr: "Asr", Maghrib: "Maghrib", Isha: "Isha" };
-function reminderCopy(lang, kind, o) {
-  const en = lang === "en";
-  o = o || {};
-  if (kind === "prayer") return en
-    ? { title: `Sakina · ${PRAYER_EN[o.k] || o.k} prayer`, body: o.lead ? `${o.lead} minutes left until ${PRAYER_EN[o.k] || o.k} in ${o.cityEn}.` : `It's time for ${PRAYER_EN[o.k] || o.k} prayer in ${o.cityEn}.`, url: "/en/prayer-times/" }
-    : { title: `سكينة قرآن · صلاة ${o.n}`, body: o.lead ? `متبقي ${ard(o.lead)} دقائق على صلاة ${o.n} في ${o.city}.` : `حان الآن وقت صلاة ${o.n} في ${o.city}.`, url: "/#prayer" };
-  if (kind === "morning") return en
-    ? { title: "Sakina · Morning adhkar", body: "It's time for the morning adhkar. Start your day remembering Allah.", url: "/en/adhkar/morning/" }
-    : { title: "سكينة قرآن · أذكار الصباح", body: "حان وقت أذكار الصباح. ابدأ يومك بذكر الله.", url: "/#adhkar" };
-  if (kind === "evening") return en
-    ? { title: "Sakina · Evening adhkar", body: "It's time for the evening adhkar. Open Sakina and finish your adhkar.", url: "/en/adhkar/evening/" }
-    : { title: "سكينة قرآن · أذكار المساء", body: "حان وقت أذكار المساء. افتح سكينة وأكمل أذكارك.", url: "/#adhkar" };
-  if (kind === "kahf") return en
-    ? { title: "Sakina · Surah Al-Kahf", body: "Jumu'ah Mubarak. Open Surah Al-Kahf to read it or listen to it.", url: "/en/surahs/al-kahf/" }
-    : { title: "سكينة قرآن · سورة الكهف", body: "جمعة مباركة. افتح سورة الكهف واقرأها أو استمع لها.", url: "/surahs/al-kahf/" };
-  if (kind === "kahfLater") return en
-    ? { title: "Sakina · Surah Al-Kahf reminder", body: "There is still time to read Surah Al-Kahf before Maghrib.", url: "/en/surahs/al-kahf/" }
-    : { title: "سكينة قرآن · تذكير بسورة الكهف", body: "ما زال هناك وقت لقراءة سورة الكهف قبل المغرب.", url: "/surahs/al-kahf/" };
-  return {};
-}
-const kahfActions = lang => lang === "en"
-  ? [{ action: "open", title: "Open now" }, { action: "later", title: "Read later" }]
-  : [{ action: "open", title: "افتحها الآن" }, { action: "later", title: "اقرأها بعدين" }];
 
 function zoneParts(date, timeZone) {
   const out = {};
@@ -406,8 +377,8 @@ async function showReminder(event) {
     badge: "/badge-96.png",
     tag: event.tag,
     renotify: false,
-    dir: event.lang === "en" ? "ltr" : "rtl",
-    lang: event.lang === "en" ? "en" : "ar",
+    dir: "rtl",
+    lang: "ar",
     timestamp: event.at,
     data: { url: event.url, ...(event.data || {}) },
     actions: Array.isArray(event.actions) ? event.actions.slice(0, 2) : []
@@ -428,18 +399,17 @@ async function checkRemindersNow() {
   const grace = 40 * 60 * 1000;
   const state = await reminderState();
   const events = [];
-  const lang = prefs.lang === "en" ? "en" : "ar";
   REMINDER_PRAYERS.forEach(prayer => {
     if (!prefs.prayers || !prefs.prayers[prayer.k]) return;
     const hhmm = cleanTime(timings[prayer.k]);
     if (!hhmm) return;
     const lead = Number(prefs.leadMinutes || 0);
     const at = zonedEpoch(day, hhmm, city.tz) - lead * 60000;
-    events.push({ kind: "urgent", id: `prayer:${prayer.k}:${day}:${lead}`, at, ...reminderCopy(lang, "prayer", { k: prayer.k, n: prayer.n, lead, city: city.name, cityEn: city.city }), lang, tag: `sakina-prayer-${prayer.k}-${day}` });
+    events.push({ kind: "urgent", id: `prayer:${prayer.k}:${day}:${lead}`, at, title: `سكينة قرآن · صلاة ${prayer.n}`, body: lead ? `متبقي ${ard(lead)} دقائق على صلاة ${prayer.n} في ${city.name}.` : `حان الآن وقت صلاة ${prayer.n} في ${city.name}.`, url: "/#prayer", tag: `sakina-prayer-${prayer.k}-${day}` });
   });
   const adhkar = prefs.adhkar || {};
-  if (adhkar.morning && adhkar.morning.enabled) events.push({ id: `adhkar:morning:${day}`, at: zonedEpoch(day, adhkar.morning.time || "07:00", city.tz), ...reminderCopy(lang, "morning"), lang, tag: `sakina-adhkar-morning-${day}` });
-  if (adhkar.evening && adhkar.evening.enabled) events.push({ id: `adhkar:evening:${day}`, at: zonedEpoch(day, adhkar.evening.time || "18:00", city.tz), ...reminderCopy(lang, "evening"), lang, tag: `sakina-adhkar-evening-${day}` });
+  if (adhkar.morning && adhkar.morning.enabled) events.push({ id: `adhkar:morning:${day}`, at: zonedEpoch(day, adhkar.morning.time || "07:00", city.tz), title: "سكينة قرآن · أذكار الصباح", body: "حان وقت أذكار الصباح. ابدأ يومك بذكر الله.", url: "/#adhkar", tag: `sakina-adhkar-morning-${day}` });
+  if (adhkar.evening && adhkar.evening.enabled) events.push({ id: `adhkar:evening:${day}`, at: zonedEpoch(day, adhkar.evening.time || "18:00", city.tz), title: "سكينة قرآن · أذكار المساء", body: "حان وقت أذكار المساء. افتح سكينة وأكمل أذكارك.", url: "/#adhkar", tag: `sakina-adhkar-evening-${day}` });
   const maghrib = cleanTime(timings.Maghrib);
   events.push(...kahfEvents(prefs, day, city.tz, maghrib ? zonedEpoch(day, maghrib, city.tz) : 0, state));
   for (const reminder of events) {
@@ -469,7 +439,7 @@ self.addEventListener("message", event => {
   if (data.type === "SHOW_NOTIFICATION") {
     const p = data.payload || {};
     event.waitUntil(self.registration.showNotification(p.title || "سكينة قرآن", {
-      body: p.body || "", icon: p.icon || "/icon-192.png", badge: p.badge || "/badge-96.png", tag: p.tag || "sakina-local", dir: p.lang === "en" ? "ltr" : "rtl", lang: p.lang === "en" ? "en" : "ar", data: { url: p.url || "/" }
+      body: p.body || "", icon: p.icon || "/icon-192.png", badge: p.badge || "/badge-96.png", tag: p.tag || "sakina-local", dir: "rtl", lang: "ar", data: { url: p.url || "/" }
     }));
   }
 });

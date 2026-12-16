@@ -80,6 +80,7 @@ HEAD_ASSETS = """<meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="/ui-part2.css?v={{v:/ui-part2.css}}">
 <script src="/analytics.js?v={{v:/analytics.js}}" defer></script>
 <script>try{var t=localStorage.getItem("sakina:theme");if(t)document.documentElement.dataset.theme=JSON.parse(t)}catch(e){}</script>
+{lang_js}
 """
 
 
@@ -222,6 +223,24 @@ SHARE_ROW_EN = (
     f'<button type="button" class="seo-share-btn" data-copy-link>{LINK_ICON}'
     '<span>Copy link</span></button></div>')
 
+# Remembers the language picked with the EN / ع switch (sakina:lang) so the
+# whole site follows it: an Arabic page with an English twin opens the twin,
+# and the other way round. Only a click on the switch sets it, so search
+# engines (no stored value) always get the page they asked for. A link that
+# deliberately opens the other language (the Arabic player from an English
+# page) is let through once. index.html carries the same script by hand.
+LANG_JS = (
+    '<script>try{(function(){var d=document,s=sessionStorage,h=d.documentElement.lang,'
+    'L=localStorage.getItem("sakina:lang");if(s.getItem("sakina:langOnce")===h){s.removeItem("sakina:langOnce")}'
+    'else if(L&&L!==h){var a=d.querySelector(\'link[rel="alternate"][hreflang="\'+L+\'"]\'),u=a&&a.href,'
+    'm={"#radio":"radio/","#quran":"quran/","#ruqyah":"ruqyah/","#adhkar":"adhkar/","#prayer":"prayer-times/"};'
+    'if(u&&L==="en"&&/\\/en\\/$/.test(u)&&m[location.hash])u+=m[location.hash];'
+    'if(u&&u!==location.href.split(/[?#]/)[0])location.replace(u)}'
+    'd.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[hreflang]");if(!a)return;'
+    'try{if(a.classList.contains("lang-switch"))localStorage.setItem("sakina:lang",a.hreflang);'
+    'else if(a.hreflang!==h)s.setItem("sakina:langOnce",a.hreflang)}catch(x){}})})()}catch(e){}</script>')
+
+
 # Language switch (EN / ع) added to every page's header, just before the
 # header closes. Arabic is the default; an Arabic page with an English twin
 # links to it, otherwise to the English home. Inline style keeps it out of
@@ -314,6 +333,11 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
         '<meta property="og:site_name" content="Sakina Quran">' if en
         else '<meta property="og:site_name" content="سكينة قرآن">',
         '<meta property="og:locale" content="en_US">' if en else '<meta property="og:locale" content="ar_AR">',
+    ]
+    if en_url:
+        head.append('<meta property="og:locale:alternate" content="ar_AR">' if en
+                    else '<meta property="og:locale:alternate" content="en_US">')
+    head += [
         '<meta name="twitter:card" content="summary_large_image">',
         f'<meta name="twitter:title" content="{esc(tw["title"])}">',
         f'<meta name="twitter:description" content="{esc(tw["description"])}">',
@@ -326,7 +350,7 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
     preconnect = "".join(
         f'<link rel="preconnect" href="{href}"{" crossorigin" if cors else ""}>\n'
         for href, cors in page["preconnect"])
-    assets = fill(HEAD_ASSETS.replace("{preconnect}", preconnect)).replace("{fonts}", fonts_inline())
+    assets = fill(HEAD_ASSETS.replace("{preconnect}", preconnect)).replace("{fonts}", fonts_inline()).replace("{lang_js}", LANG_JS)
     extra = "".join(fill(line) + "\n" for line in page["head_extra"])
     header = add_switch(mark_current(fill(shell["headers"][page["shell"]["header"]]), page["path"]), switch)
     footer = fill(shell["footers"][page["shell"]["footer"]])
@@ -345,14 +369,27 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
 def render_sitemap(data: dict, en: list[dict] = ()) -> str:
     entries = [(data["home_sitemap"], SITE + "/")]
     entries += [(p["sitemap"], SITE + "/" + p["path"] + "/") for p in list(data["pages"]) + list(en)]
+    # Arabic and English twins list each other (and x-default = Arabic), the
+    # same pairs as the hreflang links in each page's head.
+    pairs = {}
+    for p in en:
+        ar = SITE + "/" + (p["alt"] + "/" if p["alt"] else "")
+        pairs[ar] = pairs[p["canonical"]] = (ar, p["canonical"])
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              "<!-- IndexNow enabled for changed URL discovery. -->",
-             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+             'xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for entry, url in sorted(entries, key=lambda e: e[0]["order"]):
         priority = (f"<priority>{entry['priority']}</priority>"
                     if entry["priority"] else "")
+        alts = ""
+        if url in pairs:
+            ar, en_url = pairs[url]
+            alts = (f'<xhtml:link rel="alternate" hreflang="ar" href="{ar}"/>'
+                    f'<xhtml:link rel="alternate" hreflang="en" href="{en_url}"/>'
+                    f'<xhtml:link rel="alternate" hreflang="x-default" href="{ar}"/>')
         lines.append(f"<url><loc>{url}</loc><lastmod>{entry['lastmod']}</lastmod>"
-                     f"{priority}</url>")
+                     f"{priority}{alts}</url>")
     lines.append("</urlset>")
     return "\n".join(lines) + "\n"
 
@@ -524,6 +561,8 @@ def main() -> int:
     shell["dock_en"] = en_pages.en_dock(shell)
     twins = {p["alt"] for p in en}
     errors += validate_en(en, data)
+    if LANG_JS not in (ROOT / "index.html").read_text(encoding="utf-8"):
+        errors.append("index.html: language-memory script differs from LANG_JS in generate_pages.py")
     outputs = {f"{p['path']}/index.html": render_page(p, shell, content, twins) for p in data["pages"]}
     outputs.update({f"{p['path']}/index.html": render_page(p, shell, content) for p in en})
     outputs["sitemap.xml"] = render_sitemap(data, en)
