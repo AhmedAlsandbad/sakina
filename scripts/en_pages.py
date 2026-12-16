@@ -535,7 +535,7 @@ def build_radio(ctx: Ctx) -> list[dict]:
             fm = (f'<section class="box"><h2>{esc(st["name"])} frequency</h2><p>In {esc(st["fm_area"])} you can '
                   f'tune in on <b dir="ltr">{esc(st["fm"])}</b>. To listen online, use the live player at the top '
                   'of this page, no radio needed.</p></section>')
-        body = (f'<div class="box"><h2>Listen live</h2>{audio(src)}<p class="note">If the stream stops for a '
+        body = (f'<div class="box"><h2>Listen live to {esc(st["name"])}</h2>{audio(src)}<p class="note">If the stream stops for a '
                 'moment, press play again after a few seconds: it is a live source.</p></div>' + fm
                 + f'<section class="box"><h2>What you hear</h2><p>{esc(st["about"])}</p></section>'
                 '<section class="box"><h2>Questions</h2><h3>Is it a live broadcast?</h3><p>Yes, the player on '
@@ -822,7 +822,10 @@ def build_misc(ctx: Ctx) -> list[dict]:
                 ("/en/ruqyah/", "Ruqyah", "The ruqyah verses, to read and to listen."),
                 ("/en/adhkar/", "Adhkar", "Morning, evening and sleep adhkar with a counter."),
                 ("/en/prayer-times/", "Prayer times", "Today's prayer times by city.")]
-    home_body = ('<section class="box"><h2>Live Quran radio</h2>' + station_cards(ctx) + "</section>"
+    live = ctx.en["radio"]["cairo"]
+    home_body = (f'<section class="box en-live-now"><h2>{esc(live["name"])}</h2>{audio(station_stream(ctx, "cairo"))}'
+                 '<p class="note">On air now. Press play to listen live; nothing loads until you do.</p></section>'
+                 '<section class="box"><h2>Live Quran radio</h2>' + station_cards(ctx) + "</section>"
                  '<section class="box"><h2>Explore Sakina</h2><div class="grid">'
                  + "".join(f'<a class="card" href="{h}"><b>{esc(t)}</b><small>{esc(d)}</small></a>'
                            for h, t, d in sections) + "</div></section>"

@@ -19,6 +19,26 @@ const PRAYERS = [
 ];
 const AR = "٠١٢٣٤٥٦٧٨٩";
 const ard = (value: number | string) => String(value).replace(/\d/g, d => AR[Number(d)]);
+const PRAYER_EN: Record<string, string> = { Fajr: "Fajr", Dhuhr: "Dhuhr", Asr: "Asr", Maghrib: "Maghrib", Isha: "Isha" };
+// Reminder texts in the language the person saved their settings in (preferences.lang).
+function copy(lang: string, kind: string, o: any = {}) {
+  const en = lang === "en";
+  if (kind === "prayer") { const p = PRAYER_EN[o.k] || o.k; return en
+    ? { title: `Sakina · ${p} prayer`, body: o.lead ? `${o.lead} minutes left until ${p} in ${o.cityEn}.` : `It's time for ${p} prayer in ${o.cityEn}.`, url: "/en/prayer-times/" }
+    : { title: `سكينة قرآن · صلاة ${o.n}`, body: o.lead ? `متبقي ${ard(o.lead)} دقائق على صلاة ${o.n} في ${o.city}.` : `حان الآن وقت صلاة ${o.n} في ${o.city}.`, url: "/#prayer" }; }
+  if (kind === "morning") return en
+    ? { title: "Sakina · Morning adhkar", body: "It's time for the morning adhkar. Start your day remembering Allah.", url: "/en/adhkar/morning/" }
+    : { title: "سكينة قرآن · أذكار الصباح", body: "حان وقت أذكار الصباح. ابدأ يومك بذكر الله.", url: "/#adhkar" };
+  if (kind === "evening") return en
+    ? { title: "Sakina · Evening adhkar", body: "It's time for the evening adhkar. Open Sakina and finish your adhkar.", url: "/en/adhkar/evening/" }
+    : { title: "سكينة قرآن · أذكار المساء", body: "حان وقت أذكار المساء. افتح سكينة وأكمل أذكارك.", url: "/#adhkar" };
+  if (kind === "kahf") return en
+    ? { title: "Sakina · Surah Al-Kahf", body: "Jumu'ah Mubarak. Open Surah Al-Kahf to read it or listen to it.", url: "/en/surahs/al-kahf/" }
+    : { title: "سكينة قرآن · سورة الكهف", body: "جمعة مباركة. افتح سورة الكهف واقرأها أو استمع لها.", url: "/surahs/al-kahf/" };
+  return en
+    ? { title: "Sakina · Surah Al-Kahf reminder", body: "There is still time to read Surah Al-Kahf before Maghrib.", url: "/en/surahs/al-kahf/" }
+    : { title: "سكينة قرآن · تذكير بسورة الكهف", body: "ما زال هناك وقت لقراءة سورة الكهف قبل المغرب.", url: "/surahs/al-kahf/" };
+}
 const cleanTime = (value: unknown) => { const m = String(value || "").match(/(\d{1,2}):(\d{2})/); return m ? `${String(m[1]).padStart(2, "0")}:${m[2]}` : null; };
 
 function zoneParts(date: Date, timeZone: string) {
@@ -42,34 +62,31 @@ async function timings(city: typeof CITIES[string], day: string, cache: Map<stri
   const json = await res.json(); const t = json?.data?.timings; if (!t) throw new Error("aladhan_data"); cache.set(key, t); return t;
 }
 function dueEvents(row: any, city: typeof CITIES[string], day: string, t: any, now: number) {
-  const prefs = row.preferences || {}; const events: any[] = []; const lead = [0,5,10,15].includes(Number(prefs.leadMinutes)) ? Number(prefs.leadMinutes) : 0;
+  const prefs = row.preferences || {}; const lang = prefs.lang === "en" ? "en" : "ar"; const events: any[] = []; const lead = [0,5,10,15].includes(Number(prefs.leadMinutes)) ? Number(prefs.leadMinutes) : 0;
   const lower = 0; const upper = 150000;
   for (const prayer of PRAYERS) {
     if (!prefs.prayers?.[prayer.k]) continue; const hm = cleanTime(t[prayer.k]); if (!hm) continue;
     const at = zonedEpoch(day, hm, city.tz) - lead * 60000; const delta = now - at;
-    if (delta >= lower && delta < upper) events.push({ key: `prayer:${prayer.k}:${day}:${lead}`, title: `سكينة قرآن · صلاة ${prayer.n}`, body: lead ? `متبقي ${ard(lead)} دقائق على صلاة ${prayer.n} في ${city.name}.` : `حان الآن وقت صلاة ${prayer.n} في ${city.name}.`, url: "/#prayer", tag: `sakina-prayer-${prayer.k}-${day}`, timestamp: at });
+    if (delta >= lower && delta < upper) events.push({ key: `prayer:${prayer.k}:${day}:${lead}`, ...copy(lang, "prayer", { k: prayer.k, n: prayer.n, lead, city: city.name, cityEn: city.city }), lang, tag: `sakina-prayer-${prayer.k}-${day}`, timestamp: at });
   }
   const adhkar = prefs.adhkar || {};
-  for (const [kind, title, body, fallback] of [
-    ["morning", "سكينة قرآن · أذكار الصباح", "حان وقت أذكار الصباح. ابدأ يومك بذكر الله.", "07:00"],
-    ["evening", "سكينة قرآن · أذكار المساء", "حان وقت أذكار المساء. افتح سكينة وأكمل أذكارك.", "18:00"],
-  ] as const) {
+  for (const [kind, fallback] of [["morning", "07:00"], ["evening", "18:00"]] as const) {
     if (!adhkar[kind]?.enabled) continue; const hm = /^\d{2}:\d{2}$/.test(adhkar[kind]?.time || "") ? adhkar[kind].time : fallback;
     const at = zonedEpoch(day, hm, city.tz); const delta = now - at;
-    if (delta >= lower && delta < upper) events.push({ key: `adhkar:${kind}:${day}`, title, body, url: "/#adhkar", tag: `sakina-adhkar-${kind}-${day}`, timestamp: at });
+    if (delta >= lower && delta < upper) events.push({ key: `adhkar:${kind}:${day}`, ...copy(lang, kind), lang, tag: `sakina-adhkar-${kind}-${day}`, timestamp: at });
   }
   // Friday: Surat Al-Kahf in the morning, and again when the person tapped "read later" (before Maghrib).
   if (new Date(`${day}T00:00:00Z`).getUTCDay() === 5) {
     const kahf = prefs.kahf || {}; const data = { kind: "kahf", day };
-    const actions = [{ action: "open", title: "افتحها الآن" }, { action: "later", title: "اقرأها بعدين" }];
+    const actions = lang === "en" ? [{ action: "open", title: "Open now" }, { action: "later", title: "Read later" }] : [{ action: "open", title: "افتحها الآن" }, { action: "later", title: "اقرأها بعدين" }];
     if (kahf.enabled !== false) {
       const hm = /^\d{2}:\d{2}$/.test(kahf.time || "") ? kahf.time : "09:00"; const at = zonedEpoch(day, hm, city.tz); const delta = now - at;
-      if (delta >= lower && delta < upper) events.push({ key: `kahf:${day}`, title: "سكينة قرآن · سورة الكهف", body: "جمعة مباركة. افتح سورة الكهف واقرأها أو استمع لها.", url: "/surahs/al-kahf/", tag: `sakina-kahf-${day}`, timestamp: at, actions, data });
+      if (delta >= lower && delta < upper) events.push({ key: `kahf:${day}`, ...copy(lang, "kahf"), lang, tag: `sakina-kahf-${day}`, timestamp: at, actions, data });
     }
     const laterAt = Number(prefs.kahfLaterAt); const maghrib = cleanTime(t.Maghrib); const maghribAt = maghrib ? zonedEpoch(day, maghrib, city.tz) : 0;
     if (Number.isFinite(laterAt) && dateKey(new Date(laterAt), city.tz) === day && (!maghribAt || laterAt < maghribAt)) {
       const delta = now - laterAt;
-      if (delta >= lower && delta < upper) events.push({ key: `kahf-later:${day}:${laterAt}`, title: "سكينة قرآن · تذكير بسورة الكهف", body: "ما زال هناك وقت لقراءة سورة الكهف قبل المغرب.", url: "/surahs/al-kahf/", tag: `sakina-kahf-${day}`, timestamp: laterAt, actions: actions.slice(0, 1), data });
+      if (delta >= lower && delta < upper) events.push({ key: `kahf-later:${day}:${laterAt}`, ...copy(lang, "kahfLater"), lang, tag: `sakina-kahf-${day}`, timestamp: laterAt, actions: actions.slice(0, 1), data });
     }
   }
   return events;
@@ -96,7 +113,7 @@ Deno.serve(async (req: Request) => {
     for (const event of events) {
       const { error: reserveErr } = await db.from("push_reminder_deliveries").insert({ subscription_id: sub.id, reminder_key: event.key, status: "reserved" });
       if (reserveErr) { if (reserveErr.code === "23505") continue; console.error("reserve", reserveErr.code, reserveErr.message); continue; }
-      const payload = JSON.stringify({ title: event.title, body: event.body, url: event.url, tag: event.tag, timestamp: event.timestamp, icon: "/icon-192.png", badge: "/icon-192.png", ...(event.actions ? { actions: event.actions } : {}), ...(event.data ? { data: event.data } : {}) });
+      const payload = JSON.stringify({ title: event.title, body: event.body, url: event.url, tag: event.tag, lang: event.lang, timestamp: event.timestamp, icon: "/icon-192.png", badge: "/icon-192.png", ...(event.actions ? { actions: event.actions } : {}), ...(event.data ? { data: event.data } : {}) });
       try {
         await webpush.sendNotification({ endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } }, payload, { TTL: 300, urgency: "normal" });
         await db.from("push_reminder_deliveries").update({ status: "sent", sent_at: new Date().toISOString(), error_text: null }).eq("subscription_id", sub.id).eq("reminder_key", event.key);

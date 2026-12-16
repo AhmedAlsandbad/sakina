@@ -26,6 +26,8 @@ function validPreferences(p: unknown) {
     prayers: typeof x.prayers === "object" && x.prayers ? x.prayers : {},
     adhkar: typeof x.adhkar === "object" && x.adhkar ? x.adhkar : {},
     kahf: validKahf(x.kahf),
+    // Language of the reminder texts: the language of the pages the person saved them on.
+    lang: x.lang === "en" ? "en" : "ar",
     ...validKahfLater(x.kahfLaterAt),
   };
 }

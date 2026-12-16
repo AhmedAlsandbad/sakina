@@ -50,7 +50,7 @@
       const rb = document.createElement("button");
       rb.type = "button"; rb.className = "sp-repeat"; rb.innerHTML = REPEAT_ICON;
       rb.setAttribute("aria-pressed", String(repeatOne));
-      rb.setAttribute("aria-label", L("تكرار السورة الحالية", "Repeat this surah")); rb.title = rb.getAttribute("aria-label");
+      rb.setAttribute("aria-label", L("تكرار السورة الحالية", "Repeat this recitation")); rb.title = rb.getAttribute("aria-label");
       rb.addEventListener("click", () => {
         repeatOne = !repeatOne;
         try { localStorage.setItem("sakina:repeatOne", JSON.stringify(repeatOne)); } catch (e) {}
