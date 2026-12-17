@@ -51,20 +51,20 @@
     const en = lang === "en";
     o = o || {};
     if (kind === "prayer") return en
-      ? { title: `Sakina · ${PRAYER_EN[o.k] || o.k} prayer`, body: o.lead ? `${o.lead} minutes left until ${PRAYER_EN[o.k] || o.k} in ${o.cityEn}.` : `It's time for ${PRAYER_EN[o.k] || o.k} prayer in ${o.cityEn}.`, url: "/en/prayer-times/" }
+      ? { title: `Sakina · ${PRAYER_EN[o.k] || o.k} prayer`, body: o.lead ? `${o.lead} minutes left until ${PRAYER_EN[o.k] || o.k} in ${o.cityEn}.` : `It's time for ${PRAYER_EN[o.k] || o.k} prayer in ${o.cityEn}.`, url: "https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-2/en/prayer-times/" }
       : { title: `سكينة قرآن · صلاة ${o.n}`, body: o.lead ? `متبقي ${ard(o.lead)} دقائق على صلاة ${o.n} في ${o.city}.` : `حان الآن وقت صلاة ${o.n} في ${o.city}.`, url: "/#prayer" };
     if (kind === "morning") return en
-      ? { title: "Sakina · Morning adhkar", body: "It's time for the morning adhkar. Start your day remembering Allah.", url: "/en/adhkar/morning/" }
+      ? { title: "Sakina · Morning adhkar", body: "It's time for the morning adhkar. Start your day remembering Allah.", url: "https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-2/en/adhkar/morning/" }
       : { title: "سكينة قرآن · أذكار الصباح", body: "حان وقت أذكار الصباح. ابدأ يومك بذكر الله.", url: "/#adhkar" };
     if (kind === "evening") return en
-      ? { title: "Sakina · Evening adhkar", body: "It's time for the evening adhkar. Open Sakina and finish your adhkar.", url: "/en/adhkar/evening/" }
+      ? { title: "Sakina · Evening adhkar", body: "It's time for the evening adhkar. Open Sakina and finish your adhkar.", url: "https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-2/en/adhkar/evening/" }
       : { title: "سكينة قرآن · أذكار المساء", body: "حان وقت أذكار المساء. افتح سكينة وأكمل أذكارك.", url: "/#adhkar" };
     if (kind === "kahf") return en
-      ? { title: "Sakina · Surah Al-Kahf", body: "Jumu'ah Mubarak. Open Surah Al-Kahf to read it or listen to it.", url: "/en/surahs/al-kahf/" }
-      : { title: "سكينة قرآن · سورة الكهف", body: "جمعة مباركة. افتح سورة الكهف واقرأها أو استمع لها.", url: "/surahs/al-kahf/" };
+      ? { title: "Sakina · Surah Al-Kahf", body: "Jumu'ah Mubarak. Open Surah Al-Kahf to read it or listen to it.", url: "https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-2/en/surahs/al-kahf/" }
+      : { title: "سكينة قرآن · سورة الكهف", body: "جمعة مباركة. افتح سورة الكهف واقرأها أو استمع لها.", url: "https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-2/surahs/al-kahf/" };
     if (kind === "kahfLater") return en
-      ? { title: "Sakina · Surah Al-Kahf reminder", body: "There is still time to read Surah Al-Kahf before Maghrib.", url: "/en/surahs/al-kahf/" }
-      : { title: "سكينة قرآن · تذكير بسورة الكهف", body: "ما زال هناك وقت لقراءة سورة الكهف قبل المغرب.", url: "/surahs/al-kahf/" };
+      ? { title: "Sakina · Surah Al-Kahf reminder", body: "There is still time to read Surah Al-Kahf before Maghrib.", url: "https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-2/en/surahs/al-kahf/" }
+      : { title: "سكينة قرآن · تذكير بسورة الكهف", body: "ما زال هناك وقت لقراءة سورة الكهف قبل المغرب.", url: "https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-2/surahs/al-kahf/" };
     return {};
   }
   const kahfActions = lang => lang === "en"
@@ -218,7 +218,7 @@
     el.innerHTML = `
       <div class="sakina-reminder-card">
         <div class="sakina-reminder-head">
-          <img src="/icon.svg?v=4" width="48" height="48" alt="">
+          <img src="https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-2/icon.svg?v=4" width="48" height="48" alt="">
           <div class="sakina-reminder-title"><h2>${T("تنبيهات الصلاة والأذكار", "Prayer and adhkar reminders")}</h2><p>${T("اختر ما تريد أن يذكّرك به سكينة على هذا الجهاز.", "Choose what Sakina reminds you about on this device.")}</p></div>
           <button type="button" class="sakina-reminder-close" aria-label="${T("إغلاق", "Close")}">×</button>
         </div>
@@ -343,12 +343,12 @@
     if (!reg) return toast(T("تعذّر الوصول إلى خدمة الإشعارات الآن.", "Could not reach the notification service right now."));
     await reg.showNotification(T("سكينة قرآن · اختبار التنبيهات", "Sakina · Test reminder"), {
       body: T("الإشعارات تعمل على هذا الجهاز. يمكنك الآن حفظ مواعيد الصلاة والأذكار.", "Notifications work on this device. You can now save your prayer and adhkar times."),
-      icon: "/icon-192.png",
-      badge: "/badge-96.png",
+      icon: "https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-2/icon-192.png",
+      badge: "https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-2/badge-96.png",
       tag: "sakina-reminder-test",
       dir: EN ? "ltr" : "rtl",
       lang: PAGE_LANG,
-      data: { url: EN ? "/en/prayer-times/" : "/#prayer" }
+      data: { url: EN ? "https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-2/en/prayer-times/" : "/#prayer" }
     });
     track("reminder_test");
   }
@@ -383,7 +383,7 @@
     try {
       if (!("caches" in window)) return {};
       const cache = await caches.open("sakina-reminders-v1");
-      const res = await cache.match("/__sakina/reminder-state");
+      const res = await cache.match("https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-2/__sakina/reminder-state");
       return res ? await res.json() : {};
     } catch (e) { return {}; }
   }
@@ -475,7 +475,7 @@
   // a dismissal). Without a reachable worker, show the notification directly.
   function showThroughWorker(reg, event) {
     const direct = () => reg.showNotification(event.title, {
-      body: event.body, icon: "/icon-192.png", badge: "/badge-96.png", tag: event.tag, renotify: false,
+      body: event.body, icon: "https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-2/icon-192.png", badge: "https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-2/badge-96.png", tag: event.tag, renotify: false,
       dir: event.lang === "en" ? "ltr" : "rtl", lang: event.lang === "en" ? "en" : "ar", timestamp: event.at, data: { url: event.url, ...(event.data || {}) },
       actions: event.actions || []
     }).then(() => ({ shown: true }), () => null);

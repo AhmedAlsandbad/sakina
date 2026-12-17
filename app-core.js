@@ -169,7 +169,7 @@ function setMeta(it) {
      the titles change so their observers see the new photo. REC_PHOTOS is declared further
      down; a deep link that plays during start-up must not trip on it. */
   let photo = "";
-  try { const slug = it.rec != null && REC_PHOTOS[it.rec]; if (slug) photo = "/reciters/photos/" + slug + ".webp"; } catch (e) {}
+  try { const slug = it.rec != null && REC_PHOTOS[it.rec]; if (slug) photo = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-2/reciters/photos/" + slug + ".webp"; } catch (e) {}
   const sh = $("#sheet"); if (photo) sh.dataset.photo = photo; else delete sh.dataset.photo;
   $("#capTitle").textContent = it.title;
   $("#capSub").textContent = it.sub;
@@ -657,12 +657,12 @@ const loadPlayerText = () => {
   if (!playerTextLoading) {
     if (!document.querySelector('link[data-sakina-player-text]')) {
       const l = document.createElement("link");
-      l.rel = "stylesheet"; l.href = "/player-text.css?v=f9fd2486"; l.dataset.sakinaPlayerText = "1";
+      l.rel = "stylesheet"; l.href = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-2/player-text.css?v=f9fd2486"; l.dataset.sakinaPlayerText = "1";
       document.head.appendChild(l);
     }
     playerTextLoading = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-text.js?v=c9ef6b0e"; s.dataset.sakinaPlayerText = "1";
+      s.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-2/player-text.js?v=c9ef6b0e"; s.dataset.sakinaPlayerText = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     }).catch(e => { playerTextLoading = null; throw e; });
@@ -683,12 +683,12 @@ $("#shStageBtn").onclick = () => {
   if (!playerStageLoading) {
     if (!document.querySelector('link[data-sakina-player-stage]')) {
       const l = document.createElement("link");
-      l.rel = "stylesheet"; l.href = "/player-stage.css?v=e12ae5fb"; l.dataset.sakinaPlayerStage = "1";
+      l.rel = "stylesheet"; l.href = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-2/player-stage.css?v=e12ae5fb"; l.dataset.sakinaPlayerStage = "1";
       document.head.appendChild(l);
     }
     playerStageLoading = loadPlayerText().then(() => new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-stage.js?v=327d01cc"; s.dataset.sakinaPlayerStage = "1";
+      s.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-2/player-stage.js?v=327d01cc"; s.dataset.sakinaPlayerStage = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     })).catch(() => { playerStageLoading = null; toast("تعذّر فتح وضع العرض"); });
@@ -747,7 +747,7 @@ window.addEventListener("hashchange", () => { document.documentElement.classList
    reload, the player keeps playing). Modifier keys, middle-click and
    right-click still open the real page; links inside .brand-intro keep
    their own handler. */
-const SECTION_URLS = { "/": "radio", "/radio/": "radio", "/quran/": "quran", "/ruqyah/": "ruqyah", "/adhkar/": "adhkar", "/prayer-times/": "prayer" };
+const SECTION_URLS = { "/": "radio", "https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-2/radio/": "radio", "https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-2/quran/": "quran", "https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-2/ruqyah/": "ruqyah", "https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-2/adhkar/": "adhkar", "https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-2/prayer-times/": "prayer" };
 document.addEventListener("click", e => {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const link = e.target.closest("a"); if (!link) return;
@@ -907,7 +907,7 @@ $(".discover-grid").addEventListener("click", e => {
   const type = b.dataset.discover;
   if (type === "stations") { showRadioSection("#stationsHeading"); return; }
   if (type === "reciters") { openReciterList("", false); return; }
-  if (type === "surahs") { location.href = "/surahs/"; return; }
+  if (type === "surahs") { location.href = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-2/surahs/"; return; }
   if (type === "favorites") { const panel = $("#favoriteChoices"); panel.hidden = !panel.hidden; b.setAttribute("aria-expanded", String(!panel.hidden)); return; }
   radioFavOnly = type === "favorites"; $("#radFavOnly").setAttribute("aria-pressed", String(radioFavOnly));
   $("#radCategory").value = type === "reciters" || type === "surahs" ? type : "all";
@@ -941,10 +941,10 @@ $("#quickRadioSearch").addEventListener("keydown", e => {
 $(".brand-intro").addEventListener("click", e => {
   const link = e.target.closest("a"); if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const dest = link.getAttribute("href");
-  if (dest === "/quran/") { e.preventDefault(); location.hash = "#quran"; }
-  else if (dest === "/reciters/") { e.preventDefault(); openReciterList("", false); }
-  else if (dest === "/radio/") { e.preventDefault(); showRadioSection("#stationsHeading"); }
-  else if (dest === "/adhkar/") { e.preventDefault(); location.hash = "#adhkar"; }
+  if (dest === "https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-2/quran/") { e.preventDefault(); location.hash = "#quran"; }
+  else if (dest === "https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-2/reciters/") { e.preventDefault(); openReciterList("", false); }
+  else if (dest === "https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-2/radio/") { e.preventDefault(); showRadioSection("#stationsHeading"); }
+  else if (dest === "https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-2/adhkar/") { e.preventDefault(); location.hash = "#adhkar"; }
 });
 $("#radSearch").addEventListener("input", e => { $("#quickRadioSearch").value = e.target.value; });
 $("#radSearch").addEventListener("input", debounce(() => { radShown = 12; renderRadios(); }, 150));
@@ -1085,7 +1085,7 @@ let shelfIds = new Set(), picksIds = new Set();
 function recCard(r, sub) {
   const slug = REC_PHOTOS[r.id];
   const art = slug
-    ? `<span class="rec-art" data-photo="${slug}"><img src="/reciters/photos/${slug}.webp" alt="صورة القارئ ${esc(r.name)}" width="320" height="400" loading="lazy" decoding="async"></span>`
+    ? `<span class="rec-art" data-photo="${slug}"><img src="https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-2/reciters/photos/${slug}.webp" alt="صورة القارئ ${esc(r.name)}" width="320" height="400" loading="lazy" decoding="async"></span>`
     : `<span class="rec-art typo" aria-hidden="true"><span class="typo-arch"></span><span class="typo-mono">${esc(monogram(r.name))}</span><span class="typo-rule"></span></span>`;
   return `<button class="rec-card" role="listitem" data-rec="${r.id}" style="--h:${avatarHue(r.id)}" aria-label="فتح مصحف ${esc(r.name)}">${art}<b>${esc(r.name)}</b><small>${sub}</small></button>`;
 }
@@ -1591,7 +1591,7 @@ async function loadReading() {
   store.set("readingSurah", n);
   pageHost.textContent = "جارٍ تحديد صفحة السورة…";
   try {
-    const q = await getJSON("https://api.alquran.cloud/v1/surah/" + n + "/quran-uthmani", "c:qread:" + n, 720);
+    const q = await getJSON("https://api.alquran.cloud/v1/surah/" + n + "https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-2/quran-uthmani", "c:qread:" + n, 720);
     if (request !== readingRequest) return;
     if (!q.data?.ayahs?.[0]?.page) throw Error("missing page");
     currentPage = q.data.ayahs[0].page;
@@ -1677,7 +1677,7 @@ async function showTafsir(surah, ayah, shape) {
   shape.setAttribute("fill", "#7d9768"); shape.setAttribute("fill-opacity", ".3");
   panel.classList.add("tafsir-open"); $("#tafsirText").textContent = "جارٍ تحميل التفسير…";
   try {
-    const data = await getJSON("https://api.alquran.cloud/v1/surah/" + surah + "/ar.muyassar", "c:tafsir:" + surah, 720);
+    const data = await getJSON("https://api.alquran.cloud/v1/surah/" + surah + "https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-2/ar.muyassar", "c:tafsir:" + surah, 720);
     if (request !== tafsirRequest) return;
     const a = data.data.ayahs.find(x => x.numberInSurah === ayah);
     $("#tafsirText").textContent = a ? "سورة " + surah + " · الآية " + ard(ayah) + " · " + a.text : "التفسير غير متاح لهذه الآية.";
@@ -1976,7 +1976,7 @@ $("#themeBtn").onclick = () => { const r = document.documentElement;
 let deferred = null;
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; $("#installBtn").hidden = false; });
 $("#installBtn").onclick = async () => { if (!deferred) return; deferred.prompt(); const choice = await deferred.userChoice; track("pwa_install", { outcome: choice && choice.outcome ? choice.outcome : "unknown" }); deferred = null; $("#installBtn").hidden = true; };
-if ("serviceWorker" in navigator && (location.protocol === "https:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) { let hadController = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController) toast("يتوفر تحديث للموقع، أعد تحميل الصفحة لتطبيقه."); hadController = true; }); const registerSw = () => navigator.serviceWorker.register("sw.js").then(reg => { if (window.sakinaWatchSw) window.sakinaWatchSw(reg); }).catch(e => { if (window.sakinaReportError) window.sakinaReportError("sw_register", e && e.message, "sw.js", 0); }); if (document.readyState === "complete") registerSw(); else addEventListener("load", registerSw, { once: true }); }
+if ("serviceWorker" in navigator && (location.protocol === "https:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) { let hadController = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController) toast("يتوفر تحديث للموقع، أعد تحميل الصفحة لتطبيقه."); hadController = true; }); const registerSw = () => Promise.reject("sw.js").then(reg => { if (window.sakinaWatchSw) window.sakinaWatchSw(reg); }).catch(e => { if (window.sakinaReportError) window.sakinaReportError("sw_register", e && e.message, "sw.js", 0); }); if (document.readyState === "complete") registerSw(); else addEventListener("load", registerSw, { once: true }); }
 
 /* Keep the skip link within the current section instead of changing the route. */
 $(".skip-link").addEventListener("click", e => { e.preventDefault(); const main = $("#main"); main.setAttribute("tabindex", "-1"); main.focus(); main.scrollIntoView({ block: "start" }); });
