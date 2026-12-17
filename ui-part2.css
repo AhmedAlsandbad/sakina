@@ -395,6 +395,8 @@ html body #sheet.sk2.playing .sheet-art.sk-art::before{opacity:.5}
   text-shadow:0 2px 0 rgba(0,0,0,.25),0 0 30px rgba(255,214,140,.28)}
 html body #sheet .sheet-art img.sk-photo{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;border:0;border-radius:0;box-shadow:none;animation:none;object-fit:cover;object-position:50% 18%;opacity:0;transition:opacity .45s ease}
 html body #sheet .sk-arch.has-photo img.sk-photo{opacity:1}
+#sheet .sk-mono .sk-live-ic{display:block;width:clamp(64px,22vw,86px);height:auto;margin-top:-.12em}
+html body #capsule .cap-art b .sk-live-ic{display:block;width:24px;height:24px}
 #sheet .sk-arch.has-photo .sk-mono{visibility:hidden}
 #sheet .sk-shine{position:absolute;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(180deg,rgba(255,240,200,.16),transparent 38%,transparent 70%,rgba(0,0,0,.28))}

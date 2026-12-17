@@ -469,6 +469,7 @@
   function setupSheetArt() {
     const sheet = $("#sheet"), art = sheet && sheet.querySelector(".sheet-art");
     if (!art) return;
+    const LIVE_GLYPH = '<svg class="sk-live-ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="4.2" fill="currentColor" stroke="none"/><path d="M16.2 16.2a11 11 0 0 0 0 15.6M31.8 16.2a11 11 0 0 1 0 15.6"/><path d="M10.5 10.5a19 19 0 0 0 0 27M37.5 10.5a19 19 0 0 1 0 27" opacity=".55"/></svg>';
     art.className = "sheet-art sk-art";
     art.innerHTML = '<div class="sk-arch" aria-hidden="true"><span class="sk-mono"></span><img class="sk-photo" alt="" width="320" height="400" decoding="async" hidden><i class="sk-shine"></i></div>';
     const card = art.firstChild, mono = card.querySelector(".sk-mono"), img = card.querySelector(".sk-photo");
@@ -483,7 +484,9 @@
       const name = (who || "سكينة") + "|" + photo;
       if (name === key) return;
       const first = !key; key = name;
-      mono.textContent = who ? nameLetter(who) : "س";
+      /* a live station has no reciter, so it gets a broadcast mark instead of a stray letter */
+      if (live) mono.innerHTML = LIVE_GLYPH;
+      else mono.textContent = who ? nameLetter(who) : "س";
       card.style.setProperty("--h", who ? nameHue(who) : 152);
       card.classList.toggle("is-live", live);
       if (photo) {
@@ -509,7 +512,7 @@
     const paintMini = () => {
       if (!mini) return;
       mini.style.setProperty("--h", card.style.getPropertyValue("--h") || 152);
-      mini.firstChild.textContent = mono.textContent;
+      mini.firstChild.innerHTML = mono.innerHTML;
       const im = mini.querySelector("img"), photo = sheet.dataset.photo || "";
       if (photo) { if (im.getAttribute("src") !== photo) im.src = photo; im.hidden = false; }
       else { im.hidden = true; im.removeAttribute("src"); }
