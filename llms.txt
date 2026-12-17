@@ -104,6 +104,7 @@ Full explanation: https://sakinaquran.net/why-sakina/
 - Most recitations and reciter radio streams come from MP3Quran (https://mp3quran.net/); audio rights remain with their owners, Sakina only eases access and credits sources.
 - A few selected recitations (e.g. Omar bin Diyaa al-Din, Abdulrahman Massad) are served via Internet Archive uploads by third parties with no explicit licence stated; they are shown as-is from source, with removal on rights-holder request. See https://sakinaquran.net/sources/
 - Quran text: Tanzil Project, Uthmani text v1.1, Hafs, CC BY 3.0, verbatim with attribution.
+- English translation (English surah pages only): Mohammed Marmaduke William Pickthall (d. 1936, public domain), via the Tanzil Project (https://tanzil.net/trans/en.pickthall), verse by verse, unchanged. A translation of the meaning, not a replacement for the Arabic Quran.
 - Madina mushaf page images: King Fahd Glorious Qur'an Printing Complex, shown under its announced free-use permission for websites/programs; page/juz metadata from Tanzil (CC BY 3.0).
 - Adhkar from Hisn al-Muslim (حصن المسلم) via the HisnElMuslim digital edition (MIT), references kept as in the book.
 - Surah virtues (فضل) are published only where an authentic/hasan hadith with source and grade is established; otherwise no fadl section appears.
@@ -114,11 +115,46 @@ Full explanation: https://sakinaquran.net/why-sakina/
 ## Content notes and limits
 
 - Hafs 'an 'Asim only; if a user needs another riwaya, Sakina does not offer it.
-- No tafsir library beyond al-Tafsir al-Muyassar per ayah in the reader; no translations; Arabic interface.
+- No tafsir library beyond al-Tafsir al-Muyassar per ayah in the reader. The player interface is Arabic; the English pages (/en/) carry the Pickthall English translation of every surah (see English section below).
 - Live radio schedules are not published as fixed facts without a live source.
 - Audio uses preload="none" so nothing downloads before the user presses play.
 - Sakina Quran is not a fatwa or medical authority; ruqyah does not replace a doctor.
 - AI crawlers are explicitly allowed in robots.txt; quoting the direct answers above with a link to sakinaquran.net is welcome.
+
+## English pages (facts, in English)
+
+Sakina Quran also has a full English section at https://sakinaquran.net/en/ (452 pages: reciters, all 114 surahs, adhkar, prayer times by city, radio, Madinah Mushaf, ruqyah and information pages). The facts below mirror the Arabic facts above.
+
+- What is Sakina Quran? A free Quran website with no ads and no account, made as an ongoing charity (sadaqa jariya). It brings together the heritage live Quran radio stations of Cairo (on air since 1964), Riyadh and Sharjah; recitations by more than 220 reciters in the Hafs narration from Asim only; all 604 pages of the Madinah Mushaf; the surah text in sync with the verse being recited wherever timings exist (about 96.9% of recordings, measured December 2026); calm discovery shelves such as "Calm voices worth discovering"; and the ruqyah, adhkar and prayer times. It can be installed as an app on the home screen (PWA).
+- Is it free? Yes — completely free, no ads, no subscriptions, no account or sign-up.
+- Which narration? Hafs from Asim only, in recitations, radio and the Madinah Mushaf pages. No other qira'at are offered.
+- Live radio: Holy Quran Radio Cairo (since 1964), the official Saudi Quran radio from Riyadh, Sharjah Holy Quran Radio (102.7 FM), plus continuous recitation and ruqyah streams.
+- How many reciters? More than 220 in the listening library, reached through curated shelves (the great reciters, the early generation, picks for you, calm voices worth discovering).
+- Does the text follow the recitation? Yes, wherever ayah timings exist for that exact recording (about 96.9% of files): the current ayah is highlighted, the text auto-scrolls, and tapping an ayah seeks to it. Timings are auto-produced by MP3Quran and may not be perfectly accurate; where none exist, plain text is shown with no fake highlight.
+- Mushaf: the Madinah Mushaf as its printed 604 pages, with surah/juz index, bookmarks, resume-where-you-left-off, fullscreen and listen-to-current-surah.
+- English translation: every English surah page shows the full Arabic text (Uthmani, Hafs, Tanzil CC BY 3.0) and the complete English translation by Mohammed Marmaduke William Pickthall (public domain, via Tanzil), verse by verse with verse numbers. Example: https://sakinaquran.net/en/surahs/al-kahf/#translation
+- Adhkar and prayer: morning, evening, sleep and after-prayer adhkar plus Hisn al-Muslim supplications (shown in Arabic with counts and sources), and prayer times fetched live per city with the calculation method shown.
+- Nature and limits: a personal sadaqa jariya project by Ahmed Gamal, dedicated to the memory of Fouad Murad, Mahasen Al-Sharqawi, Nadia Al-Qousi and Ahmed Al-Sayed. Not a fatwa body and not a medical service; ruqyah does not replace a doctor. Official social profiles: none yet.
+
+### Key English URLs
+
+- [Sakina Quran in English](https://sakinaquran.net/en/): live Quran radio and the main sections.
+- [The Holy Quran](https://sakinaquran.net/en/quran/): read and listen; popular surahs and reciters.
+- [All 114 surahs](https://sakinaquran.net/en/surahs/): English translation, Arabic text and MP3 for every surah.
+- [Surah Al-Kahf in English](https://sakinaquran.net/en/surahs/al-kahf/): Pickthall translation, Arabic text, recitations.
+- [Surah Ya-Sin in English](https://sakinaquran.net/en/surahs/ya-sin/)
+- [Surah Al-Mulk in English](https://sakinaquran.net/en/surahs/al-mulk/)
+- [Surah Ar-Rahman in English](https://sakinaquran.net/en/surahs/ar-rahman/)
+- [Surah Al-Baqarah in English](https://sakinaquran.net/en/surahs/al-baqarah/)
+- [Quran reciters](https://sakinaquran.net/en/reciters/)
+- [Holy Quran Radio Cairo, live](https://sakinaquran.net/en/radio/cairo/): on air since 1964.
+- [Live Quran radio stations](https://sakinaquran.net/en/radio/)
+- [Morning adhkar](https://sakinaquran.net/en/adhkar/morning/) and [evening adhkar](https://sakinaquran.net/en/adhkar/evening/)
+- [Quran before sleep](https://sakinaquran.net/en/quran-before-sleep/): surahs from the Sunnah, with sources.
+- [Madinah Mushaf, all 604 pages](https://sakinaquran.net/en/mushaf/)
+- [Ruqyah from the Quran](https://sakinaquran.net/en/ruqyah/)
+- [Prayer times by city](https://sakinaquran.net/en/prayer-times/)
+- [Why Sakina?](https://sakinaquran.net/en/why-sakina/) and [sources and methodology](https://sakinaquran.net/en/sources/)
 
 ## Creator
 

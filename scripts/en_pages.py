@@ -11,9 +11,11 @@ Content rules:
   scripts/data/en.json; facts (verse counts, order, Makki/Madani, audio and
   stream URLs, Mushaf pages, juz) come from registries.json, the Tanzil
   metadata and the Arabic page data, so the two languages never disagree.
-- The Quran text and the adhkar are shown in Arabic only (lang="ar"
-  dir="rtl"); nothing religious is machine-translated. Fadl hadith texts
-  stay on the Arabic pages.
+- The Quran text and the adhkar are shown in Arabic (lang="ar" dir="rtl");
+  nothing religious is machine-translated. The one English translation is
+  Pickthall's (public domain, via Tanzil, scripts/data/
+  quran-translation-pickthall.json), shown verse by verse on the surah
+  pages. Fadl hadith texts stay on the Arabic pages.
 """
 from __future__ import annotations
 
@@ -26,6 +28,9 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "scripts" / "data"
 SITE = "https://sakinaquran.net"
 LASTMOD = "2026-12-15"
+# Pages changed by the English-translation wave carry their own lastmod;
+# untouched English pages keep LASTMOD so the sitemap stays truthful.
+WAVE_LASTMOD = "2026-12-17"
 AR_DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
 
 
@@ -114,6 +119,12 @@ class Ctx:
         self.pages = {p["path"]: p for p in data["pages"]}
         quran = json.loads((DATA / "quran-text-uthmani.json").read_text(encoding="utf-8"))
         self.quran = {s["number"]: s for s in quran["surahs"]}
+        trans = json.loads((DATA / "quran-translation-pickthall.json").read_text(encoding="utf-8"))
+        self.translation = {s["number"]: s for s in trans["surahs"]}
+        assert sum(s["ayah_count"] for s in trans["surahs"]) == 6236
+        for n, s in self.translation.items():
+            assert s["ayah_count"] == self.quran[n]["ayah_count"], n
+            assert [a["n"] for a in s["ayahs"]] == list(range(1, s["ayah_count"] + 1)), n
         self.surahs = {s["slug"]: s for s in registries["surahs"]}
         self.by_number = {s["number"]: s for s in registries["surahs"]}
         self.reciters = {r["slug"]: r for r in registries["reciters"]}
@@ -237,7 +248,7 @@ def fit(options, limit: int) -> str:
 def make_page(ctx: Ctx, *, path: str, alt: str, title: str, description: str, h1: str, intro: str,
               body: str, trail, schema_extra=(), page_type="WebPage", cta=None, links=(),
               preconnect=(), image=None, sitemap=None, body_attrs="", audio_ids=None,
-              lead="", styles_extra=(), head_extra=()) -> dict:
+              lead="", styles_extra=(), head_extra=(), main_entity=None) -> dict:
     title, description = fit(title, 60), fit(description, 160)
     url = f"{SITE}/{path}/"
     ar_page = ctx.pages.get(alt)
@@ -248,6 +259,8 @@ def make_page(ctx: Ctx, *, path: str, alt: str, title: str, description: str, h1
                "isPartOf": {"@type": "WebSite", "@id": SITE + "/#website", "name": "Sakina Quran", "url": SITE + "/"}}
     if page_type != "WebPage":
         webpage["@type"] = [page_type, "WebPage"] if page_type not in ("WebPage",) else "WebPage"
+    if main_entity:
+        webpage["mainEntity"] = main_entity
     if audio_ids:
         webpage["audio"] = [{"@id": i} for i in audio_ids] if len(audio_ids) > 1 else {"@id": audio_ids[0]}
     graph = [webpage, breadcrumb_schema([(h if h else "/" + path + "/", t) for h, t in
@@ -276,6 +289,13 @@ def make_page(ctx: Ctx, *, path: str, alt: str, title: str, description: str, h1
 def ar_sitemap(ctx: Ctx, alt: str) -> dict:
     p = ctx.pages.get(alt)
     return {"lastmod": LASTMOD, "priority": p["sitemap"]["priority"] if p else None}
+
+
+def wave_sitemap(ctx: Ctx, alt: str) -> dict:
+    """Sitemap entry for a page changed by the translation wave."""
+    sm = ar_sitemap(ctx, alt)
+    sm["lastmod"] = WAVE_LASTMOD
+    return sm
 
 
 def audio_object(url: str, key: str, name: str, src: str, creator: str | None) -> dict:
@@ -308,7 +328,26 @@ def surah_text_box(ctx: Ctx, number: int, sname: str) -> str:
             '<p class="muted">The Quran text is in the Uthmani script, Hafs narration from Asim, from the '
             '<a href="https://tanzil.net/" target="_blank" rel="noopener noreferrer">Tanzil Project</a>, '
             'published under the Creative Commons CC BY 3.0 license with no change to the text. '
-            'Sakina does not show a translation of the Quran.</p></section>')
+            f'The English meaning is in the <a href="#translation">Pickthall translation of Surah {esc(sname)} '
+            'below</a>.</p></section>')
+
+
+def translation_box(ctx: Ctx, number: int, sname: str) -> str:
+    s = ctx.translation[number]
+    ayahs = " ".join(
+        f'<span class="ayah-en" id="en-ayah-{a["n"]}"><sup class="ayah-en-num">{a["n"]}</sup> {esc(a["text"])}</span>'
+        for a in s["ayahs"])
+    open_attr = " open" if s["ayah_count"] <= 40 else ""
+    return (f'<section class="box surah-translation-box" id="translation">'
+            f'<h2>Surah {esc(sname)} in English (Pickthall translation)</h2>'
+            f'<details class="surah-text-details"{open_attr}>'
+            f'<summary>Read the whole surah in English ({s["ayah_count"]} verses)</summary>'
+            f'<p class="surah-translation">{ayahs}</p></details>'
+            '<p class="muted">English translation by Mohammed Marmaduke William Pickthall (1875–1936), '
+            'from the <a href="https://tanzil.net/trans/en.pickthall" target="_blank" '
+            'rel="noopener noreferrer">Tanzil Project</a>, shown verse by verse with no change to the wording. '
+            'A translation gives the meaning in English; it is not a replacement for the Arabic Quran above. '
+            'Details on the <a href="/en/sources/">sources page</a>.</p></section>')
 
 
 def build_surahs(ctx: Ctx) -> list[dict]:
@@ -321,17 +360,18 @@ def build_surahs(ctx: Ctx) -> list[dict]:
     trail = [HOME_TRAIL, (None, "Surahs")]
     pages.append(make_page(
         ctx, path="en/surahs", alt="surahs", page_type="CollectionPage",
-        title="All 114 Surahs of the Quran: Listen MP3 and Read | Sakina",
-        description="All 114 surahs of the Holy Quran in one list. Open any surah to listen to it in MP3 "
-                    "by well-known reciters and read its full Arabic text. Free, with no ads.",
+        title="All 114 Surahs: English Translation, MP3 and Arabic | Sakina",
+        description="All 114 surahs of the Holy Quran in one list. Open any surah to read its English "
+                    "translation and Arabic text and listen in MP3. Free, with no ads.",
         h1="The 114 Surahs of the Holy Quran",
-        intro="<p>Pick a surah to listen to it by well-known reciters, in the Hafs narration, and to read its "
-              "full Arabic text in the Uthmani script. Audio only loads when you press play.</p>",
+        intro="<p>Pick a surah to listen to it by well-known reciters, in the Hafs narration, to read its "
+              "full Arabic text in the Uthmani script, and to read its meaning in English in the Pickthall "
+              "translation, verse by verse. Audio only loads when you press play.</p>",
         body='<div class="grid">' + "".join(cards) + "</div>",
         trail=trail, cta=CTA.format(text="Choose any reciter and listen with continuous play and a sleep timer",
                                     href="/#quran"),
         links=[("/en/", "Sakina Quran"), ("/en/reciters/", "Reciters"), ("/en/quran/", "The Holy Quran")],
-        sitemap=ar_sitemap(ctx, "surahs")))
+        sitemap=wave_sitemap(ctx, "surahs")))
 
     for s in ctx.reg["surahs"]:
         slug, n = s["slug"], s["number"]
@@ -357,39 +397,52 @@ def build_surahs(ctx: Ctx) -> list[dict]:
         mushaf = (f'<p><a class="chip" href="/en/mushaf/?surah={n}">Read it in the Madinah Mushaf, '
                   f'page {page_no}</a></p>') if page_no else ""
         intro = (f'<p>Listen to Surah {esc(name)} ({esc(meaning)}) in full by {len(named)} well-known reciters on '
-                 f'one page, and read its complete Arabic text. Surah {esc(name)} is a {esc(rev)} surah, number {n} '
+                 f'one page, read its complete Arabic text, and read its meaning in English in the Pickthall '
+                 f'translation. Surah {esc(name)} is a {esc(rev)} surah, number {n} '
                  f'in the Quran, with {s["verses"]} verses' + (f", in {juz}" if juz else "") + ".</p>"
                  + facts + mushaf)
         body = (f'<section class="box"><h2>Surah {esc(name)} recited by well-known reciters</h2>'
                 + "".join(card_html) + "</section>"
                 + surah_text_box(ctx, n, name)
+                + translation_box(ctx, n, name)
                 + f'<section class="box"><h2>Questions about Surah {esc(name)}</h2>'
                 f'<h3>How many verses are in Surah {esc(name)}?</h3><p>{s["verses"]} verses.</p>'
                 f'<h3>Where is Surah {esc(name)} in the Quran?</h3><p>It is surah number {n}'
                 + (f", in {juz}" if juz else "") + ".</p>"
-                f'<h3>Is Surah {esc(name)} Makki or Madani?</h3><p>{esc(rev)}.</p></section>')
+                f'<h3>Is Surah {esc(name)} Makki or Madani?</h3><p>{esc(rev)}.</p>'
+                f'<h3>What does Surah {esc(name)} mean in English?</h3><p>{esc(meaning)}. The full English '
+                f'translation of Surah {esc(name)} by Mohammed Marmaduke William Pickthall is '
+                f'<a href="#translation">on this page</a>, verse by verse.</p></section>')
         if details:
             body += ('<p class="muted" data-reciter-pages>Listen to Surah ' + esc(name) + " by: "
                      + " · ".join(f'<a href="/en/reciters/{r}/{slug}/">{esc(ctx.rname(r))}</a>' for r in details)
                      + "</p>")
         pre = sorted({re.match(r"https://[^/]+", src).group(0) for _, src in ctx.surah_cards(slug)})
+        neighbours = []
+        if n > 1:
+            pslug = ctx.by_number[n - 1]["slug"]
+            neighbours.append((f"/en/surahs/{pslug}/", f"Previous surah: Surah {ctx.sname(pslug)}"))
+        if n < 114:
+            nslug = ctx.by_number[n + 1]["slug"]
+            neighbours.append((f"/en/surahs/{nslug}/", f"Next surah: Surah {ctx.sname(nslug)}"))
         pages.append(make_page(
             ctx, path=path, alt=f"surahs/{slug}",
-            title=(f"Surah {name} MP3: Listen and Read the Full Text | Sakina",
-                   f"Surah {name} MP3: Listen and Read | Sakina", f"Surah {name} MP3 | Sakina"),
-            description=(f"Listen to Surah {name} ({meaning}) in full MP3 by {by}, and read its Arabic text "
-                         f"({s['verses']} verses). Choose a reciter and play instantly, with no ads.",
-                         f"Listen to Surah {name} ({meaning}) in MP3 by {by} and read its Arabic text "
-                         f"({s['verses']} verses). No ads.",
-                         f"Listen to Surah {name} in MP3 by {len(named)} reciters and read its full Arabic text "
-                         f"({s['verses']} verses). No ads."),
-            h1=f"Surah {name} ({meaning}): Listen and Read",
+            title=(f"Surah {name} English Translation, MP3 and Arabic Text | Sakina",
+                   f"Surah {name}: English Translation and MP3 | Sakina",
+                   f"Surah {name} English Translation | Sakina"),
+            description=(f"Surah {name} ({meaning}) in English: the full Pickthall translation and Arabic text "
+                         f"({s['verses']} verses), and MP3 recitations by {by}. No ads.",
+                         f"Surah {name} ({meaning}) in English: Pickthall translation, Arabic text "
+                         f"({s['verses']} verses) and MP3 by {by}. No ads.",
+                         f"Surah {name} in English: the full Pickthall translation and Arabic text, "
+                         f"{s['verses']} verses, with MP3 recitations. No ads."),
+            h1=f"Surah {name} ({meaning}): English Translation, Listen and Read",
             intro=intro, body=body,
             trail=[HOME_TRAIL, ("/en/surahs/", "Surahs"), (None, f"Surah {name}")],
             schema_extra=objs, audio_ids=ids,
             cta=CTA.format(text="Choose any reciter and listen with continuous play and a sleep timer", href="/#quran"),
-            links=[("/en/", "Sakina Quran"), ("/en/surahs/", "Surahs"), ("/en/reciters/", "Reciters")],
-            preconnect=[(p, False) for p in pre], sitemap=ar_sitemap(ctx, f"surahs/{slug}")))
+            links=neighbours + [("/en/surahs/", "All 114 surahs"), ("/en/reciters/", "Reciters")],
+            preconnect=[(p, False) for p in pre], sitemap=wave_sitemap(ctx, f"surahs/{slug}")))
     return pages
 
 
@@ -450,7 +503,7 @@ def build_reciters(ctx: Ctx) -> list[dict]:
             intro=(f"<p>Listen to recitations of the Holy Quran by Sheikh {esc(rn)}. The audio files only load "
                    "when you press play, so the page stays fast.</p>"),
             body=body, trail=[HOME_TRAIL, ("/en/reciters/", "Reciters"), (None, rn)],
-            schema_extra=[person],
+            main_entity=person,
             cta=CTA.format(text="Every surah by this reciter, with continuous play and a sleep timer", href="/#quran"),
             links=[("/en/", "Sakina Quran"), ("/en/quran/", "The Holy Quran"), ("/en/reciters/", "Reciters"),
                    ("/en/surahs/", "Surahs")],
@@ -898,11 +951,21 @@ def build_misc(ctx: Ctx) -> list[dict]:
         body=(f'<section><h2>Well-known reciters</h2><div class="links">{rlinks}</div>'
               '<p><a href="/en/reciters/">All reciters →</a></p></section>'
               f'<section><h2>Popular surahs</h2><div class="links">{slinks}</div>'
-              '<p><a href="/en/surahs/">All 114 surahs →</a></p></section>'),
+              '<p><a href="/en/surahs/">All 114 surahs →</a></p></section>'
+              '<section><h2>Surahs in English translation</h2><p>Every surah page carries the full English '
+              'translation by Pickthall, verse by verse, next to the Arabic text:</p><div class="links">'
+              + "".join(f'<a href="/en/surahs/{s}/#translation">Surah {esc(ctx.sname(s))} in English</a>'
+                        for s in ("al-kahf", "ya-sin", "al-mulk", "ar-rahman", "al-baqarah", "al-fatiha"))
+              + '</div></section>'
+              '<section><h2>Daily adhkar, sleep and radio</h2><div class="links">'
+              '<a href="/en/adhkar/morning/">Morning adhkar</a>'
+              '<a href="/en/adhkar/evening/">Evening adhkar</a>'
+              '<a href="/en/quran-before-sleep/">Quran before sleep</a>'
+              '<a href="/en/radio/cairo/">Holy Quran Radio Cairo, live</a></div></section>'),
         trail=[HOME_TRAIL, (None, "The Holy Quran")],
         cta=CTA.format(text="The whole Quran by more than 220 reciters, with continuous play", href="/#quran"),
         links=[("/en/", "Sakina Quran"), ("/en/surahs/", "Surahs"), ("/en/reciters/", "Reciters")],
-        sitemap=ar_sitemap(ctx, "quran")))
+        sitemap=wave_sitemap(ctx, "quran")))
 
     # Quran before sleep
     sleep_items = [
@@ -999,14 +1062,15 @@ def build_misc(ctx: Ctx) -> list[dict]:
               'Project</a>; the adhkar from Hisn al-Muslim; prayer times from the AlAdhan service. See the full '
               '<a href="/en/sources/">sources page</a>.</p></section>'
               '<section class="box"><h2>Languages</h2><p>Sakina is an Arabic website first. These English pages '
-              'cover the radio, surahs, reciters, the Madinah Mushaf, ruqyah, adhkar and prayer times; the Sakina '
+              'cover the radio, surahs, reciters, the Madinah Mushaf, ruqyah, adhkar and prayer times, and every '
+              'surah page carries the English translation by Pickthall next to the Arabic text; the Sakina '
               'player itself is in Arabic for now.</p></section>'
               '<p><a href="/en/why-sakina/">Why Sakina?</a> · <a href="/en/editorial-policy/">Editorial policy</a> · '
               '<a href="/en/privacy/">Privacy policy</a> · <a href="/en/terms/">Terms of use</a> · '
               '<a href="/en/contact/">Contact us</a></p>'),
         trail=[HOME_TRAIL, (None, "About")],
         links=[("/en/", "Sakina Quran"), ("/en/quran/", "The Holy Quran"), ("/en/radio/", "Live Quran radio")],
-        sitemap=ar_sitemap(ctx, "about")))
+        sitemap=wave_sitemap(ctx, "about")))
 
     # Home
     sections = [("/en/surahs/", "Surahs", "All 114 surahs, to listen to and read."),
@@ -1023,7 +1087,15 @@ def build_misc(ctx: Ctx) -> list[dict]:
                  '<section class="box"><h2>Explore Sakina</h2><div class="grid">'
                  + "".join(f'<a class="card" href="{h}"><b>{esc(t)}</b><small>{esc(d)}</small></a>'
                            for h, t, d in sections) + "</div></section>"
-                 f'<section class="box"><h2>Popular surahs</h2><div class="links">{slinks}</div></section>'
+                 f'<section class="box"><h2>Popular surahs</h2><div class="links">{slinks}</div>'
+                 '<p>Each surah page has the Arabic text, MP3 recitations and the full English translation '
+                 'by Pickthall.</p></section>'
+                 '<section class="box"><h2>Daily adhkar</h2><div class="links">'
+                 '<a href="/en/adhkar/morning/">Morning adhkar</a>'
+                 '<a href="/en/adhkar/evening/">Evening adhkar</a>'
+                 '<a href="/en/adhkar/sleep/">Sleep adhkar</a>'
+                 '<a href="/en/adhkar/after-prayer/">Adhkar after prayer</a>'
+                 '<a href="/en/quran-before-sleep/">Quran before sleep</a></div></section>'
                  f'<section class="box"><h2>Well-known reciters</h2><div class="links">{rlinks}</div></section>'
                  '<section class="box"><h2>The Sakina player</h2><p>The full Sakina player has every surah by more '
                  'than 220 reciters, continuous play, a sleep timer and lock-screen controls. Its interface is in '
@@ -1042,7 +1114,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
         preconnect=[("https://stream.radiojar.com", False)],
         lead=radio_device(ctx), styles_extra=['<link rel="stylesheet" href="/en-radio.css?v={{v:/en-radio.css}}">'],
         head_extra=['<script src="/en-radio.js?v={{v:/en-radio.js}}" defer></script>'],
-        sitemap={"lastmod": LASTMOD, "priority": "1.0"}))
+        sitemap={"lastmod": WAVE_LASTMOD, "priority": "1.0"}))
     return pages
 
 
