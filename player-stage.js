@@ -5,9 +5,11 @@
    needed, player-text.js (whose api it reuses) and mushaf-data.js (page
    layout for «صفحة المصحف»). Nothing here is in the initial load.
 
-   The look follows the dark «now playing» card that Quran clips on TikTok
-   use: a round surah disc with the surah and reciter beside it, the verse in
-   a dark rounded card, a thick progress bar, and round play controls.
+   Sakina's own look: the surah name in an ornamental mushaf-style frame, the
+   verse set large and free over a living background, and quiet controls
+   under it. Backgrounds (light, geometric ornament, starry sky, domes at
+   dawn, plain) and colour sets are picked in the customise panel; all are
+   drawn in CSS, so nothing heavy is downloaded.
 
    Two display modes:
    - «آية واحدة»: the recited ayah, large. «جمل» (default) shows a long ayah
@@ -49,11 +51,18 @@
     { id: "naskh", label: "نسخ", family: "Noto Naskh Arabic", css: '"Noto Naskh Arabic","Amiri Quran",serif', g: "Noto+Naskh+Arabic:wght@400;600" }
   ];
   var THEMES = [
-    { id: "rose", label: "وردي نحاسي", sw: "#d4a090" },
-    { id: "gold", label: "ذهبي", sw: "#d9b45a" },
-    { id: "emerald", label: "أخضر سكينة", sw: "#5fc79a" },
-    { id: "silver", label: "فضي", sw: "#c3c9d2" },
-    { id: "sand", label: "ورقي فاتح", sw: "#e9dcc2" }
+    { id: "emerald", label: "زمرّدي وذهبي", sw: "linear-gradient(135deg,#0d3b2e 50%,#e2b866 50%)" },
+    { id: "night", label: "كحلي وذهبي", sw: "linear-gradient(135deg,#0d1a3a 50%,#e2c27a 50%)" },
+    { id: "dawn", label: "فجر", sw: "linear-gradient(135deg,#3a1c4a 50%,#f2b89a 50%)" },
+    { id: "amber", label: "عنبري", sw: "linear-gradient(135deg,#3a2212 50%,#efc27a 50%)" },
+    { id: "sand", label: "ورقي فاتح", sw: "linear-gradient(135deg,#f3ead6 50%,#9a6a2a 50%)" }
+  ];
+  var BGS = [
+    { id: "noor", label: "نور" },
+    { id: "zakhrafa", label: "زخرفة" },
+    { id: "nujoom", label: "نجوم" },
+    { id: "qibab", label: "قباب" },
+    { id: "plain", label: "سادة" }
   ];
   var INKS = [
     { id: "auto", label: "لون الخلفية الافتراضي" },
@@ -72,7 +81,7 @@
     { id: "#a3413a", label: "أحمر" },
     { id: "#6b4aa0", label: "بنفسجي" }
   ];
-  var DEF = { mode: "verse", flow: "phrase", font: "amiri-quran", scale: 100, theme: "rose", ink: "auto", hl: "auto", bar: true };
+  var DEF = { mode: "verse", flow: "phrase", font: "amiri-quran", scale: 100, theme: "emerald", bg: "noor", ink: "auto", hl: "auto", bar: true };
   var KEY = "sakina:stage";
   var cfg = (function () {
     var c = {};
@@ -81,6 +90,7 @@
     Object.keys(DEF).forEach(function (k) { out[k] = c[k] === undefined ? DEF[k] : c[k]; });
     if (!FONTS.some(function (f) { return f.id === out.font; })) out.font = DEF.font;
     if (!THEMES.some(function (t) { return t.id === out.theme; })) out.theme = DEF.theme;
+    if (!BGS.some(function (t) { return t.id === out.bg; })) out.bg = DEF.bg;
     if (!INKS.some(function (t) { return t.id === out.ink; })) out.ink = DEF.ink;
     if (!HLS.some(function (t) { return t.id === out.hl; })) out.hl = DEF.hl;
     if (out.mode !== "page") out.mode = "verse";
@@ -125,7 +135,7 @@
     return b;
   }
 
-  var stage, frame, surahEl, recEl, discNo, vWrap, vCard, vText, vMeta, pWrap, paper, pJuz, pSurah, pBox, pText, pNo,
+  var stage, frame, surahEl, recEl, vWrap, vCard, vText, vMeta, pWrap, paper, pJuz, pSurah, pBox, pText, pNo,
     pPrev, pNext, noteEl, progI, tCur, tDur, playBtn, modeBtn, panel, hintEl;
 
   function build() {
@@ -133,32 +143,30 @@
     stage.hidden = true;
     frame = el("div", "stg-frame");
 
+    /* living background: one layer per look, switched by data-bg */
+    var bg = el("div", "stg-bg", { "aria-hidden": "true" });
+    ["stg-l1", "stg-l2", "stg-l3"].forEach(function (c) { bg.appendChild(el("i", c)); });
+    frame.appendChild(bg);
+
+    var bar = el("div", "stg-bar stg-ui");
+    bar.appendChild(iconBtn("stg-ic", "إغلاق وضع العرض", SVG.down, "close"));
+    var barEnd = el("div", "stg-bar-end");
+    modeBtn = iconBtn("stg-ic stg-mode", "", "", "mode");
+    barEnd.appendChild(modeBtn);
+    barEnd.appendChild(iconBtn("stg-ic", "إخفاء الأزرار للتصوير", SVG.eye, "clean"));
+    barEnd.appendChild(iconBtn("stg-ic", "تخصيص الشكل", SVG.sliders, "custom"));
+    bar.appendChild(barEnd);
+    frame.appendChild(bar);
+
+    /* the surah name in a mushaf-style frame, the reciter under it */
     var top = el("header", "stg-top");
-    /* the surah disc: «سورة» over its number, inside a ring that turns
-       slowly while the recitation plays */
-    var disc = el("div", "stg-disc", { "aria-hidden": "true" });
-    disc.appendChild(el("i", "stg-ring"));
-    var dIn = el("span", "stg-dcore");
-    var dLab = el("small");
-    dLab.textContent = "سورة";
-    discNo = el("b");
-    dIn.appendChild(dLab);
-    dIn.appendChild(discNo);
-    disc.appendChild(dIn);
-    top.appendChild(disc);
-    var id = el("div", "stg-id");
+    var cart = el("div", "stg-cart");
     surahEl = el("b", "stg-surah");
+    cart.appendChild(surahEl);
+    top.appendChild(cart);
     recEl = el("span", "stg-rec");
-    id.appendChild(surahEl);
-    id.appendChild(recEl);
-    top.appendChild(id);
-    top.appendChild(iconBtn("stg-ic stg-close stg-ui", "إغلاق وضع العرض", SVG.down, "close"));
+    top.appendChild(recEl);
     frame.appendChild(top);
-    var tools = el("div", "stg-tools stg-ui");
-    var cleanBtn = el("button", "stg-pill", { type: "button", "data-act": "clean" });
-    cleanBtn.innerHTML = SVG.eye + "<span>إخفاء الأزرار</span>";
-    tools.appendChild(cleanBtn);
-    frame.appendChild(tools);
 
     var body = el("main", "stg-body");
     vWrap = el("section", "stg-verse", { "aria-live": "polite" });
@@ -208,13 +216,10 @@
     times.appendChild(tCur);
     times.appendChild(tDur);
     var ctrl = el("div", "stg-ctrl");
-    modeBtn = iconBtn("stg-ic stg-sm stg-mode stg-ui", "", "", "mode");
-    ctrl.appendChild(modeBtn);
     ctrl.appendChild(iconBtn("stg-ic stg-skip", "رجوع ١٥ ثانية", SVG.back, "back"));
     playBtn = iconBtn("stg-play", "تشغيل", SVG.play, "play");
     ctrl.appendChild(playBtn);
     ctrl.appendChild(iconBtn("stg-ic stg-skip", "تقديم ١٥ ثانية", SVG.fwd, "fwd"));
-    ctrl.appendChild(iconBtn("stg-ic stg-sm stg-ui", "تخصيص الشكل", SVG.sliders, "custom"));
     var brand = el("div", "stg-brand");
     var logo = el("img", "", { src: "/sakina-logo.svg", alt: "", width: "22", height: "22" });
     var bt = el("span");
@@ -308,6 +313,7 @@
     var size = el("input", "stg-range", { type: "range", min: "80", max: "130", step: "5", value: String(cfg.scale), "aria-label": "حجم الخط" });
     size.addEventListener("input", function () { cfg.scale = Number(size.value); save(); refit(); });
     inner.appendChild(prow("حجم الخط", size));
+    inner.appendChild(prow("الخلفية", seg("الخلفية", BGS, cfg.bg, function (v) { cfg.bg = v; save(); applyLook(); })));
     inner.appendChild(prow("الألوان", seg("الألوان", THEMES, cfg.theme, function (v) { cfg.theme = v; save(); applyLook(); }, true)));
     inner.appendChild(prow("لون الآية", seg("لون الآية", INKS, cfg.ink, function (v) { cfg.ink = v; save(); applyLook(); }, true)));
     inner.appendChild(prow("تظليل الآية في المصحف", seg("تظليل الآية في المصحف", HLS, cfg.hl, function (v) { cfg.hl = v; save(); applyLook(); }, true)));
@@ -340,6 +346,7 @@
     var f = FONTS.filter(function (x) { return x.id === cfg.font; })[0] || FONTS[0];
     loadFont(f);
     stage.dataset.theme = cfg.theme;
+    stage.dataset.bg = cfg.bg;
     stage.dataset.mode = cfg.mode;
     stage.classList.toggle("stg-nobar", !cfg.bar);
     stage.style.setProperty("--stg-qf", f.css);
@@ -403,7 +410,6 @@
     manualUntil = 0;
     pageCur = 0;
     surahEl.textContent = it.title || "";
-    discNo.textContent = ard(n);
     stage.dataset.timed = "pending";
     stage.dataset.state = "loading";
     vMessage("جارٍ تحميل نص السورة…");
@@ -413,8 +419,7 @@
       cur.data = data;
       pageTexts[n] = data;
       surahEl.textContent = "سورة " + data.name;
-      discNo.textContent = ard(n);
-      return PT.fetchTimings(code, n, data.ayah_count);
+        return PT.fetchTimings(code, n, data.ayah_count);
     }).then(function (valid) {
       if (seq !== reqSeq || valid === undefined) return;
       cur.entries = valid;
