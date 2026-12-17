@@ -165,6 +165,14 @@ def main() -> int:
                         f"{rel}: ProfilePage mainEntity must be an inline "
                         "Person/Organization with a name (bare @id is flagged by GSC)"
                     )
+        # Reciter hub pages (ar+en) must be ProfilePage with inline
+        # Person mainEntity, or GSC flags them / they lose rich results.
+        rel_parts = path.relative_to(ROOT).parts
+        if (len(rel_parts) == 3 and rel_parts[0] == "reciters") or (
+            len(rel_parts) == 4 and rel_parts[:2] == ("en", "reciters")
+        ):
+            if counts["ProfilePage"] != 1:
+                errors.append(f"{rel}: reciter hub must have exactly one ProfilePage schema")
         for schema_type in sorted(SINGLETON_TYPES):
             if counts[schema_type] > 1:
                 errors.append(f"{rel}: duplicate {schema_type} schema ({counts[schema_type]} instances)")
