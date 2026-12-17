@@ -353,7 +353,7 @@ html[data-motion="reduce"] .handoff{transition:none}
    gold on night-green, one row of transport buttons and one row of pills.
    Everything here is scoped to #sheet.sk2, which the script adds.
    =================================================================== */
-html body #sheet.sk2{--sk-art-w:min(212px,52vw);padding-top:0;text-align:center;
+html body #sheet.sk2{--sk-art-w:min(212px,52vw);padding-top:0;text-align:center;overflow-x:hidden;
   background:
     radial-gradient(120% 60% at 50% -8%,color-mix(in srgb,var(--gold) 16%,transparent),transparent 62%),
     linear-gradient(180deg,var(--panel-2),var(--panel) 46%,var(--panel));
@@ -393,8 +393,8 @@ html body #sheet.sk2.playing .sheet-art.sk-art::before{opacity:.5}
   border:1px solid color-mix(in srgb,var(--gold) 34%,transparent)}
 #sheet .sk-mono{font:700 clamp(4rem,19vw,5.4rem)/1 "Aref Ruqaa",var(--f-display);color:#f6e7c1;padding-top:.12em;
   text-shadow:0 2px 0 rgba(0,0,0,.25),0 0 30px rgba(255,214,140,.28)}
-#sheet .sk-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;opacity:0;transition:opacity .45s ease}
-#sheet .sk-arch.has-photo .sk-photo{opacity:1}
+html body #sheet .sheet-art img.sk-photo{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;border:0;border-radius:0;box-shadow:none;animation:none;object-fit:cover;object-position:50% 18%;opacity:0;transition:opacity .45s ease}
+html body #sheet .sk-arch.has-photo img.sk-photo{opacity:1}
 #sheet .sk-arch.has-photo .sk-mono{visibility:hidden}
 #sheet .sk-shine{position:absolute;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(180deg,rgba(255,240,200,.16),transparent 38%,transparent 70%,rgba(0,0,0,.28))}
