@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import json
 
-from en_pages import CTA, HOME_TRAIL, Ctx, ar_sitemap, esc, make_page
+from en_pages import CTA, HOME_TRAIL, Ctx, ar_sitemap, esc, make_page, wave_sitemap
 
 EXT = 'target="_blank" rel="noopener noreferrer"'
 
@@ -166,7 +166,9 @@ def editorial(ctx: Ctx) -> dict:
         + box("The Quran, adhkar and ruqyah",
               "<p>The texts and recitations are offered as general religious content to read, listen to and use, "
               "with care to keep the names of surahs and reciters, and the number of repetitions in the tools, "
-              "clear.</p>")
+              "clear. The English translation on the surah pages is Pickthall's published translation, shown "
+              "unchanged with its source; Sakina does not machine-translate religious texts, and no translation "
+              "replaces the Arabic Quran.</p>")
         + box("Specialist medical and religious questions",
               "<p>The ruqyah is not offered as a substitute for medical treatment, and Sakina is not a fatwa "
               "authority. If you need a medical diagnosis or a personal religious ruling, please ask a qualified "
@@ -178,14 +180,14 @@ def editorial(ctx: Ctx) -> dict:
     return make_page(
         ctx, path="en/editorial-policy", alt="editorial-policy",
         title="Content and Editorial Policy | Sakina Quran",
-        description="Sakina Quran's content and editorial policy: accuracy, keeping changing information current, "
-                    "clear content, and the line between general religious content and specialist advice.",
+        description="Sakina Quran content and editorial policy: accuracy, keeping changing information current, "
+                    "clear content, and when to ask a specialist.",
         h1="Content and editorial policy",
         intro=("<p>Sakina aims to offer clear, accurate and easy-to-reach content, to review information that "
                "changes, and never to show old data as if it were current.</p>"),
         body=body, trail=[HOME_TRAIL, (None, "Editorial policy")],
         links=[("/en/", "Sakina Quran"), ("/en/about/", "About Sakina"), ("/en/sitemap/", "Site guide")],
-        sitemap=ar_sitemap(ctx, "editorial-policy"))
+        sitemap=wave_sitemap(ctx, "editorial-policy"))
 
 
 # --------------------------------------------------------------------------
@@ -248,6 +250,10 @@ def terms(ctx: Ctx) -> dict:
               f'<ul><li>The Quran text on the surah pages: the {a("https://tanzil.net/", "Tanzil Project")}, '
               'Uthmani text version 1.1 in the Hafs narration, under the Creative Commons CC BY 3.0 licence, '
               'published exactly as it is, with no changes and with credit to the source.</li>'
+              f'<li>The English translation on the surah pages: Mohammed Marmaduke William Pickthall (died 1936), '
+              f'public domain, via the {a("https://tanzil.net/trans/en.pickthall", "Tanzil Project")}, shown '
+              'verse by verse with no change to the wording. It is a translation of the meaning, not a '
+              'replacement for the Arabic Quran.</li>'
               '<li>Hisn al-Muslim adhkar and duas: from the book "Hisn al-Muslim min Adhkar al-Kitab wa al-Sunnah" '
               '(Fortress of the Muslim) by Dr Said bin Ali bin Wahf Al-Qahtani, in the digital edition of the '
               'HisnElMuslim project under the MIT licence, with each text\'s references kept as they appear in the '
@@ -280,8 +286,8 @@ def terms(ctx: Ctx) -> dict:
     return make_page(
         ctx, path="en/terms", alt="terms",
         title="Terms of Use | Sakina Quran",
-        description="Sakina Quran's terms of use: a free site run as an ongoing charity, recitation sources and "
-                    "their owners' rights, the Hafs narration only, and how to request removal.",
+        description="Sakina Quran terms of use: a free site run as an ongoing charity, recitation sources and "
+                    "rights, the Hafs narration only, and removal requests.",
         h1="Terms of use",
         intro=("<p>Sakina Quran is a free website made as an ongoing charity. It makes it easy to listen to the Holy "
                "Quran and its radio stations, the adhkar, the ruqyah and prayer times, with no accounts or "
@@ -289,7 +295,7 @@ def terms(ctx: Ctx) -> dict:
         body=body, trail=[HOME_TRAIL, (None, "Terms of use")],
         links=[("/en/", "Sakina Quran"), ("/en/about/", "About Sakina"), ("/en/privacy/", "Privacy policy"),
                ("/en/contact/", "Contact us"), ("/en/sitemap/", "Site guide")],
-        sitemap=ar_sitemap(ctx, "terms"))
+        sitemap=wave_sitemap(ctx, "terms"))
 
 
 # --------------------------------------------------------------------------
@@ -356,6 +362,12 @@ def sources(ctx: Ctx) -> dict:
               'verbatim copies only, with no changes, crediting the source with a link to tanzil.net. The basmala at '
               'the start of each surah (except Al-Fatiha and At-Tawbah) is part of the source text as it '
               'appears.</p>'
+              '<p>The English translation on the surah pages is by Mohammed Marmaduke William Pickthall '
+              '(1875–1936), first published in 1930 and now in the public domain, taken verse by verse from the '
+              f'{a("https://tanzil.net/trans/en.pickthall", "Tanzil Project")} with no change to the wording. '
+              'Tanzil provides its translations for non-commercial use, and Sakina is free with no ads. A '
+              'translation gives the meaning in English; no translation replaces the Arabic Quran, and Sakina '
+              'shows the Arabic text first on every surah page.</p>'
               '<p>The adhkar pages come from the book "Hisn al-Muslim" by Dr Said bin Ali bin Wahf Al-Qahtani, '
               'through the HisnElMuslim digital edition under the MIT licence, and each dhikr shows its references as '
               'in the book. The virtues of a surah are only published where an authentic (sahih) or good (hasan) '
@@ -409,15 +421,15 @@ def sources(ctx: Ctx) -> dict:
     return make_page(
         ctx, path="en/sources", alt="sources",
         title="Sakina Quran Sources and Data Methodology",
-        description="Where Sakina Quran's recitations, Quran text, adhkar, Mushaf pages and prayer times come "
-                    "from, how the data is kept current, and the limits of time-sensitive content.",
+        description="Where Sakina Quran recitations, Quran text, English translation, adhkar, Mushaf pages and "
+                    "prayer times come from, and how the data is kept current.",
         h1="Sakina Quran sources and data methodology",
         intro=("<p>This page lists the main sources Sakina Quran relies on for its recitations and time-based data, "
                "and explains how we handle information that changes over time.</p>"),
         body=body, trail=[HOME_TRAIL, (None, "Sources and methodology")],
         links=[("/en/quran/", "The Holy Quran"), ("/en/reciters/", "Reciters"), ("/en/prayer-times/", "Prayer times"),
                ("/en/sitemap/", "Site guide")],
-        sitemap=ar_sitemap(ctx, "sources"))
+        sitemap=wave_sitemap(ctx, "sources"))
 
 
 # --------------------------------------------------------------------------
@@ -501,8 +513,8 @@ def mushaf(ctx: Ctx) -> dict:
     return make_page(
         ctx, path="en/mushaf", alt="mushaf", page_type="CollectionPage",
         title="Madinah Mushaf Online: Read All 604 Pages | Sakina",
-        description="Read the complete Madinah Mushaf online, all 604 pages as in the printed copy, with a surah "
-                    "and juz index, bookmarks, resume from your last page, and listen to the current surah.",
+        description="Read the complete Madinah Mushaf online, all 604 pages as printed, with a surah and juz "
+                    "index, bookmarks, resume, and listen to the current surah.",
         h1="The complete Madinah Mushaf: read all 604 pages",
         intro=("<p>Read the Holy Quran on the pages of the Madinah Mushaf, exactly as in the printed copy: 604 pages "
                "in the Hafs narration from Asim, with a surah and juz index, bookmarks to keep your place, and an "
@@ -511,7 +523,7 @@ def mushaf(ctx: Ctx) -> dict:
         head_extra=['<link rel="stylesheet" href="/mushaf.css?v={{v:/mushaf.css}}">',
                     '<script src="/mushaf-data.js?v={{v:/mushaf-data.js}}" defer></script>',
                     '<script src="/mushaf.js?v={{v:/mushaf.js}}" defer></script>'],
-        sitemap=ar_sitemap(ctx, "mushaf"))
+        sitemap=wave_sitemap(ctx, "mushaf"))
 
 
 def build_info(ctx: Ctx) -> list[dict]:

@@ -101,6 +101,8 @@ body.seo-page{--dock-h:76px}
 .surah-text-details>summary{cursor:pointer;font-weight:700;padding:.4rem 0}
 .surah-text{margin-top:.6rem}
 .surah-text .ayah-num{color:var(--gold);font-size:.85em;white-space:nowrap}
+.surah-translation{margin-top:.6rem;line-height:1.9}
+.surah-translation .ayah-en-num{color:var(--gold);font-size:.78em;font-weight:700}
 blockquote.hadith{margin:.6rem 0;padding:.6rem .9rem;border-inline-start:3px solid var(--accent,#b98a2f);background:var(--surface-2,rgba(0,0,0,.04));border-radius:.4rem}
 .monthly-wrap{overflow-x:auto}
 table.monthly{border-collapse:collapse;width:100%;font-size:.9rem}
