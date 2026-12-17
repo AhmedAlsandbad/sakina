@@ -16,9 +16,9 @@ html.stg-open,html.stg-open body{overflow:hidden}
 .stg[data-theme="night"]{--stg-bg1:#142652;--stg-bg2:#050a1d;--stg-acc:#e2c27a;--stg-acc2:#f7e2ad;--stg-acc-soft:rgba(226,194,122,.14);--stg-acc-line:rgba(226,194,122,.42);--stg-glow1:rgba(70,115,230,.42);--stg-glow2:rgba(226,194,122,.22);--stg-sil:#020614;--stg-hl-auto:#2b5ea8}
 .stg[data-theme="dawn"]{--stg-bg1:#4d2459;--stg-bg2:#170a21;--stg-ink:#fff5f0;--stg-dim:rgba(255,245,240,.62);--stg-acc:#f2b89a;--stg-acc2:#ffdac6;--stg-acc-ink:#2a120a;--stg-acc-soft:rgba(242,184,154,.15);--stg-acc-line:rgba(242,184,154,.44);--stg-glow1:rgba(232,104,150,.4);--stg-glow2:rgba(255,188,140,.32);--stg-sil:#10051a;--stg-hl-auto:#a3413a}
 .stg[data-theme="amber"]{--stg-bg1:#46290f;--stg-bg2:#140a04;--stg-acc:#efc27a;--stg-acc2:#ffe1a8;--stg-acc-soft:rgba(239,194,122,.14);--stg-acc-line:rgba(239,194,122,.42);--stg-glow1:rgba(222,128,48,.4);--stg-glow2:rgba(255,210,140,.24);--stg-sil:#0c0502;--stg-hl-auto:#9a6f12}
-.stg[data-theme="sand"]{--stg-bg1:#fcf7ec;--stg-bg2:#e9dbbd;--stg-ink:#2a2219;--stg-dim:rgba(42,34,25,.6);--stg-acc:#94631f;--stg-acc2:#7a4e14;--stg-acc-ink:#fffaf0;--stg-acc-soft:rgba(148,99,31,.1);--stg-acc-line:rgba(148,99,31,.38);
+.stg[data-theme="sand"]{--stg-card:rgba(255,255,255,.58);--stg-card-line:rgba(70,48,14,.16);--stg-bg1:#fcf7ec;--stg-bg2:#e9dbbd;--stg-ink:#2a2219;--stg-dim:rgba(42,34,25,.6);--stg-acc:#94631f;--stg-acc2:#7a4e14;--stg-acc-ink:#fffaf0;--stg-acc-soft:rgba(148,99,31,.1);--stg-acc-line:rgba(148,99,31,.38);
   --stg-glow1:rgba(46,150,105,.16);--stg-glow2:rgba(214,160,72,.28);--stg-sil:#d6c19a;--stg-star:#b48a45;--stg-halo:rgba(255,252,244,.55);--stg-btn:rgba(0,0,0,.04);--stg-btnline:rgba(0,0,0,.12);--stg-track:rgba(0,0,0,.1);--stg-paper:#fffbf2}
-.stg{--stg-v:var(--stg-vink,var(--stg-ink));--stg-h:var(--stg-hl,var(--stg-hl-auto))}
+.stg{--stg-v:var(--stg-vink,var(--stg-ink));--stg-h:var(--stg-hl,var(--stg-hl-auto));--stg-card:rgba(8,10,10,.38);--stg-card-line:rgba(255,255,255,.09)}
 
 .stg-frame{position:relative;display:flex;flex-direction:column;width:min(100vw,calc(100dvh * 9 / 16));height:100dvh;overflow:hidden;
   padding:max(12px,env(safe-area-inset-top)) 20px max(12px,env(safe-area-inset-bottom));background:linear-gradient(180deg,var(--stg-bg1),var(--stg-bg2))}
@@ -59,15 +59,22 @@ html.stg-open,html.stg-open body{overflow:hidden}
 .stg-bar-end{display:flex;gap:8px}
 .stg-ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--stg-btnline);background:var(--stg-btn);color:var(--stg-ink);cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .stg-ic svg{width:20px;height:20px}
+.stg-ic[hidden]{display:none}
 .stg-ic:focus-visible,.stg-play:focus-visible,.stg-pnav:focus-visible,.stg-chip:focus-visible,.stg-sw:focus-visible,.stg-done:focus-visible,.stg-reset:focus-visible{outline:2px solid var(--stg-acc);outline-offset:2px}
 
-/* surah frame */
-.stg-top{display:grid;justify-items:center;gap:8px;padding:10px 0 2px;text-align:center}
-.stg-cart{position:relative;max-width:calc(100% - 40px);padding:4px 34px;border-block:1px solid var(--stg-acc-line);background:linear-gradient(90deg,transparent,var(--stg-acc-soft) 25%,var(--stg-acc-soft) 75%,transparent)}
-.stg-cart::before,.stg-cart::after{content:"";position:absolute;top:50%;width:11px;height:11px;border:1px solid var(--stg-acc);background:var(--stg-bg1);transform:translateY(-50%) rotate(45deg)}
-.stg-cart::before{right:-6px}.stg-cart::after{left:-6px}
-.stg-surah{display:block;font-family:var(--f-display);font-weight:700;font-size:clamp(1.6rem,7.6vw,2.1rem);line-height:1.6;color:var(--stg-acc2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stg-rec{font-size:.95rem;color:var(--stg-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+/* now playing: star disc + surah name + reciter (spacing scale 4·8·12·16·24) */
+.stg-top{display:flex;align-items:center;gap:12px;padding:16px 0 8px;text-align:start;min-width:0}
+.stg-disc{position:relative;flex:none;width:58px;height:58px;display:grid;place-items:center}
+.stg-disc::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--stg-acc2),var(--stg-acc));opacity:.95;
+  clip-path:polygon(50% 0%,65.3% 13%,85.4% 14.6%,87% 34.7%,100% 50%,87% 65.3%,85.4% 85.4%,65.3% 87%,50% 100%,34.7% 87%,14.6% 85.4%,13% 65.3%,0% 50%,13% 34.7%,14.6% 14.6%,34.7% 13%);
+  filter:drop-shadow(0 6px 14px var(--stg-acc-line));transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.stg-playing .stg-disc::before{animation:stgSpin 30s linear infinite}
+@keyframes stgSpin{to{transform:rotate(360deg)}}
+.stg-disc b{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--stg-bg1);color:var(--stg-acc2);
+  font:600 .95rem/1 var(--f-body);font-variant-numeric:tabular-nums;box-shadow:inset 0 0 0 1px var(--stg-acc-line)}
+.stg-ttl{display:grid;gap:2px;min-width:0}
+.stg-surah{display:block;font-family:var(--f-display);font-weight:700;font-size:1.5rem;line-height:1.5;color:var(--stg-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stg-rec{font-size:.92rem;line-height:1.5;color:var(--stg-acc2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 
 /* body */
 .stg-body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:10px 0 6px}
@@ -77,26 +84,31 @@ html.stg-open,html.stg-open body{overflow:hidden}
 .stg-note{margin:10px 6px 0;text-align:center;font-size:.8rem;line-height:1.8;color:var(--stg-dim)}
 .stg-note[hidden],.stg-note:empty{display:none}
 
-/* «آية واحدة»: the verse floats between two ornaments */
-.stg-vcard{position:relative;align-self:stretch;flex:0 1 auto;min-height:min(42%,260px);max-height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:34px 4px;
-  background:radial-gradient(closest-side,var(--stg-halo),transparent)}
-.stg-vcard::before,.stg-vcard::after{content:"";position:absolute;left:50%;width:150px;height:15px;margin-left:-75px;background:var(--stg-acc);opacity:.8;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='16' viewBox='0 0 160 16'%3E%3Cg fill='%23000'%3E%3Cpath d='M80 1L87 8L80 15L73 8Z'/%3E%3Ccircle cx='64' cy='8' r='1.8'/%3E%3Ccircle cx='96' cy='8' r='1.8'/%3E%3Cpath d='M4 7.4H58V8.6H4ZM102 7.4H156V8.6H102Z' opacity='.7'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='16' viewBox='0 0 160 16'%3E%3Cg fill='%23000'%3E%3Cpath d='M80 1L87 8L80 15L73 8Z'/%3E%3Ccircle cx='64' cy='8' r='1.8'/%3E%3Ccircle cx='96' cy='8' r='1.8'/%3E%3Cpath d='M4 7.4H58V8.6H4ZM102 7.4H156V8.6H102Z' opacity='.7'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
-.stg-vcard::before{top:6px}.stg-vcard::after{bottom:6px}
-.stg-vtext{width:100%;max-height:100%;text-align:center;color:var(--stg-v);font-family:var(--stg-qf);line-height:2.1;will-change:transform}
+/* «آية واحدة»: a compact glass card that grows with the phrase */
+.stg[data-mode="verse"] .stg-verse{gap:12px}
+.stg-words{align-self:flex-end;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 12px;border-radius:999px;border:1px solid var(--stg-btnline);
+  background:var(--stg-btn);color:var(--stg-dim);font:500 .8rem/1 var(--f-body);cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  transition:color .2s ease,border-color .2s ease}
+.stg-words svg{width:16px;height:16px}
+.stg-words:active{transform:scale(.97)}
+.stg-words:focus-visible{outline:2px solid var(--stg-acc);outline-offset:2px}
+.stg-nowords .stg-words{color:var(--stg-acc2);border-color:var(--stg-acc-line)}
+.stg-vcard{position:relative;align-self:stretch;flex:0 1 auto;min-height:104px;max-height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  padding:16px 18px;border-radius:22px;background:var(--stg-card);border:1px solid var(--stg-card-line);
+  box-shadow:0 18px 40px -24px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);
+  transition:opacity .35s ease,transform .45s cubic-bezier(.22,1,.36,1)}
+.stg-vcard.stg-grow{transition:height .38s cubic-bezier(.22,1,.36,1),opacity .35s ease,transform .45s cubic-bezier(.22,1,.36,1)}
+.stg-empty .stg-vcard,.stg-nowords .stg-vcard{opacity:0;transform:translateY(8px) scale(.98);pointer-events:none}
+.stg-vtext{width:100%;max-height:100%;text-align:center;color:var(--stg-v);font-family:var(--stg-qf);line-height:1.95;will-change:transform}
 .stg-vtext[data-over="1"]{align-self:flex-start}
-.stg-vq{margin:0;text-wrap:balance;text-shadow:0 2px 22px var(--stg-halo)}
-.stg-vmsg{margin:0;font-family:var(--f-body);font-size:.95rem;line-height:1.9;color:var(--stg-dim)}
-.stg-vtitle{display:grid;justify-items:center;gap:6px;margin:0 auto 6px}
-.stg-vtitle-name{display:inline-block;padding:.1em 1.1em;font-family:var(--f-display);font-weight:700;font-size:1.05em;line-height:1.7;color:var(--stg-acc2);border-block:1px solid var(--stg-acc-line)}
-.stg-vtitle-sub{font-family:var(--f-body);font-size:.42em;color:var(--stg-dim)}
-.stg-vbas{margin:.35em 0 0;font-size:.95em;color:var(--stg-v)}
-.stg-vmeta{text-align:center;font-size:.78rem;color:var(--stg-dim);min-height:1.6em;padding:1px 14px;border-radius:999px;border:1px solid var(--stg-acc-line);background:var(--stg-acc-soft)}
-.stg-vmeta:empty{visibility:hidden}
+.stg-vq{margin:0;text-wrap:balance}
+.stg-vmsg{margin:0;font-family:var(--f-body);font-size:.9rem;line-height:1.9;color:var(--stg-dim)}
+.stg-vmeta{display:none}
 /* ayah-end mark: a double gold ring with the number */
 .stg-num{display:inline-grid;place-items:center;min-width:1.6em;height:1.6em;padding:0 .15em;margin-inline:.12em;border-radius:50%;vertical-align:.1em;
   font-family:var(--f-body);font-size:.46em;line-height:1;font-weight:600;color:var(--stg-acc2);border:1.5px solid var(--stg-acc);box-shadow:0 0 0 2px var(--stg-bg2),0 0 0 3px var(--stg-acc-line);user-select:none}
-.stg-in{animation:stgIn .6s cubic-bezier(.16,1,.3,1) both}
-@keyframes stgIn{from{opacity:0;transform:translateY(10px) scale(.985);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.stg-in{animation:stgIn .45s cubic-bezier(.22,1,.36,1) both}
+@keyframes stgIn{from{opacity:0;transform:translateY(8px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
 
 /* «صفحة المصحف» */
 .stg-paper{display:flex;flex-direction:column;flex:1;min-height:0;max-height:100%;background:var(--stg-paper);color:var(--stg-paper-ink);border-radius:22px;overflow:hidden;
@@ -181,13 +193,15 @@ html.stg-open,html.stg-open body{overflow:hidden}
 .stg-custom .stg-body{padding-bottom:0}
 
 @media (max-height:640px){
-  .stg-surah{font-size:1.45rem}
+  .stg-surah{font-size:1.3rem}
+  .stg-disc{width:50px;height:50px}.stg-disc b{width:34px;height:34px;font-size:.85rem}
+  .stg-top{padding-top:8px}
   .stg-play{width:58px;height:58px}
   .stg-ctrl{gap:22px}
   .stg-brand{min-height:22px;margin-top:2px}
 }
 @media (prefers-reduced-motion:reduce){
-  .stg-in,.stg-turn-l,.stg-turn-r,.stg-pinner,.stg-hint,.stg-bg i{animation:none}
-  .stg-pa,.stg-ui{transition:none}
+  .stg-in,.stg-turn-l,.stg-turn-r,.stg-pinner,.stg-hint,.stg-bg i,.stg-playing .stg-disc::before{animation:none}
+  .stg-pa,.stg-ui,.stg-vcard{transition:none}
 }
 html[data-motion="reduce"] .stg-bg i,html[data-motion="reduce"] .stg-in,html[data-motion="reduce"] .stg-turn-l,html[data-motion="reduce"] .stg-turn-r{animation:none}

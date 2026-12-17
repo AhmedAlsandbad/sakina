@@ -5,9 +5,9 @@
    needed, player-text.js (whose api it reuses) and mushaf-data.js (page
    layout for «صفحة المصحف»). Nothing here is in the initial load.
 
-   Sakina's own look: the surah name in an ornamental mushaf-style frame, the
-   verse set large and free over a living background, and quiet controls
-   under it. Backgrounds (light, geometric ornament, starry sky, domes at
+   Sakina's own look: a now-playing header (the surah number in an
+   eight-point star, the surah name and the reciter), the verse in a compact
+   glass card over a living background, and quiet controls under it. Backgrounds (light, geometric ornament, starry sky, domes at
    dawn, plain) and colour sets are picked in the customise panel; all are
    drawn in CSS, so nothing heavy is downloaded.
 
@@ -24,13 +24,14 @@
 
    Text and timings come from player-text.js (Tanzil Uthmani verbatim; mp3quran
    v4 ayah-timings keyed by the recitation code in the audio URL). With no
-   valid timings nothing is ever guessed: «آية واحدة» shows the surah card and
+   valid timings nothing is ever guessed: «آية واحدة» folds the card away and
    says sync is unavailable, and «صفحة المصحف» turns pages by hand only.
 
-   «إخفاء الأزرار» hides the settings buttons (and tries full screen + a
-   screen wake lock) so the frame stays clean while recording, keeping the
-   player look (progress, times, play controls); a tap elsewhere brings them
-   back. Look settings persist in localStorage (sakina:stage). */
+   «إخفاء الكلمات» folds the ayah card away and keeps the player, as in the
+   recitation clips people share. The card also stays folded during the
+   isti'adha and basmalah. In «صفحة المصحف», «المصحف بالشاشة كلها» lays the
+   page itself over the whole screen (and tries full screen + a screen wake
+   lock); a swipe turns the page and a tap brings the controls back. Look settings persist in localStorage (sakina:stage). */
 (function () {
   if (window.sakinaStage) return;
   var audio = document.getElementById("audio");
@@ -41,7 +42,6 @@
   var ard = function (s) { return String(s).replace(/\d/g, function (d) { return AR[d]; }); };
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   var reduce = function () { return reducedMotion.matches || document.documentElement.dataset.motion === "reduce"; };
-  var ISTIADHA = "أَعُوذُ بِٱللَّهِ مِنَ ٱلشَّيْطَٰنِ ٱلرَّجِيمِ";
   var MANUAL_PAGE_MS = 12000;
 
   var FONTS = [
@@ -81,7 +81,7 @@
     { id: "#a3413a", label: "أحمر" },
     { id: "#6b4aa0", label: "بنفسجي" }
   ];
-  var DEF = { mode: "verse", flow: "phrase", font: "amiri-quran", scale: 100, theme: "emerald", bg: "noor", ink: "auto", hl: "auto", bar: true };
+  var DEF = { mode: "verse", flow: "phrase", font: "amiri-quran", scale: 100, theme: "emerald", bg: "noor", ink: "auto", hl: "auto", bar: true, words: true };
   var KEY = "sakina:stage";
   var cfg = (function () {
     var c = {};
@@ -97,6 +97,7 @@
     if (out.flow !== "ayah") out.flow = "phrase";
     out.scale = Math.min(130, Math.max(80, Number(out.scale) || 100));
     out.bar = out.bar !== false;
+    out.words = out.words !== false;
     return out;
   })();
   function save() { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {} }
@@ -136,7 +137,7 @@
     return b;
   }
 
-  var stage, frame, surahEl, recEl, vWrap, vCard, vText, vMeta, pWrap, paper, pJuz, pSurah, pBox, pText, pNo,
+  var stage, frame, surahEl, recEl, discNo, wordsBtn, vWrap, vCard, vText, vMeta, pWrap, paper, pJuz, pSurah, pBox, pText, pNo,
     pPrev, pNext, noteEl, progI, tCur, tDur, playBtn, modeBtn, cleanBtn, panel, hintEl;
 
   function build() {
@@ -160,18 +161,26 @@
     bar.appendChild(barEnd);
     frame.appendChild(bar);
 
-    /* the surah name in a mushaf-style frame, the reciter under it */
+    /* now playing: the surah number in an eight-point star, then the
+       surah name and the reciter, read from the right like a page */
     var top = el("header", "stg-top");
-    var cart = el("div", "stg-cart");
+    var disc = el("div", "stg-disc", { "aria-hidden": "true" });
+    discNo = el("b");
+    disc.appendChild(discNo);
+    top.appendChild(disc);
+    var ttl = el("div", "stg-ttl");
     surahEl = el("b", "stg-surah");
-    cart.appendChild(surahEl);
-    top.appendChild(cart);
     recEl = el("span", "stg-rec");
-    top.appendChild(recEl);
+    ttl.appendChild(surahEl);
+    ttl.appendChild(recEl);
+    top.appendChild(ttl);
     frame.appendChild(top);
 
     var body = el("main", "stg-body");
     vWrap = el("section", "stg-verse", { "aria-live": "polite" });
+    /* «إخفاء الكلمات»: hides the ayah card and keeps the player */
+    wordsBtn = el("button", "stg-words", { type: "button", "data-act": "words" });
+    vWrap.appendChild(wordsBtn);
     vCard = el("div", "stg-vcard");
     vText = el("div", "stg-vtext", { lang: "ar" });
     vCard.appendChild(vText);
@@ -359,6 +368,10 @@
     /* in page mode the same button opens the mushaf page on the whole screen */
     cleanBtn.innerHTML = cfg.mode === "page" ? SVG.expand : SVG.eye;
     cleanBtn.setAttribute("aria-label", cfg.mode === "page" ? "المصحف بالشاشة كلها" : "إخفاء الأزرار للتصوير");
+    cleanBtn.hidden = cfg.mode !== "page";
+    stage.classList.toggle("stg-nowords", !cfg.words);
+    wordsBtn.innerHTML = (cfg.words ? SVG.eyeOff : SVG.eye) + "<span>" + (cfg.words ? "إخفاء الكلمات" : "إظهار الكلمات") + "</span>";
+    wordsBtn.setAttribute("aria-pressed", cfg.words ? "false" : "true");
     if (document.fonts && document.fonts.load) {
       document.fonts.load('32px "' + f.family + '"', "بسم").then(function () { if (open) refit(); }, function () {});
     }
@@ -415,6 +428,7 @@
     manualUntil = 0;
     pageCur = 0;
     surahEl.textContent = it.title || "";
+    discNo.textContent = ard(n);
     stage.dataset.timed = "pending";
     stage.dataset.state = "loading";
     vMessage("جارٍ تحميل نص السورة…");
@@ -449,6 +463,7 @@
   /* ---------- «آية واحدة» ---------- */
   function vMessage(text) {
     vScroll = null;
+    vWrap.classList.remove("stg-empty");
     vText.textContent = "";
     var p = el("p", "stg-vmsg");
     p.textContent = text;
@@ -544,63 +559,57 @@
     vText.textContent = "";
     vText.style.transform = "";
     vMeta.textContent = "";
-    var p;
-    if (ayah === null || ayah === undefined) {
-      /* before the first timed ayah (or untimed): the surah card */
-      vWrap.classList.add("stg-cardmode");
-      p = el("div", "stg-vtitle");
-      var s = el("span", "stg-vtitle-name");
-      s.textContent = "سورة " + d.name;
-      p.appendChild(s);
-      var sub = el("span", "stg-vtitle-sub");
-      sub.textContent = ard(d.ayah_count) + " آية";
-      p.appendChild(sub);
-      vText.appendChild(p);
-      if (d.surah !== 1 && d.surah !== 9) {
-        var b = el("p", "stg-vbas");
-        b.textContent = basmalahOf(d);
-        if (b.textContent) vText.appendChild(b);
-      }
-    } else {
-      vWrap.classList.remove("stg-cardmode");
-      p = el("p", "stg-vq");
-      if (ayah === -1) {
-        p.textContent = ISTIADHA;
-        vMeta.textContent = "الاستعاذة";
-      } else if (ayah === 0) {
-        p.textContent = basmalahOf(d) || "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ";
-        vMeta.textContent = "البسملة";
-      } else {
-        var ph = phrase >= 0 ? phrasesOf(cur.n + ":" + ayah, ayahBody(d, ayah)) : null;
-        if (ph) {
-          p.appendChild(document.createTextNode(ph[phrase].text));
-          if (phrase === ph.length - 1) { p.appendChild(document.createTextNode(" ")); p.appendChild(medal(ayah)); }
-          vMeta.textContent = "الآية " + ard(ayah) + " من " + ard(d.ayah_count);
-        } else {
-          p.appendChild(document.createTextNode(tight(ayahBody(d, ayah)) + " "));
-          p.appendChild(medal(ayah));
-          vMeta.textContent = "الآية " + ard(ayah) + " من " + ard(d.ayah_count);
-          if (idx >= 0 && cur.entries) vScroll = { start: cur.entries[idx][1], end: cur.entries[idx][2] };
-        }
-      }
-      vText.appendChild(p);
+    var h0 = vCard.offsetHeight;
+    if (ayah === null || ayah === undefined || ayah <= 0) {
+      /* before the first ayah, and during the isti'adha and basmalah, the
+         card stays folded away: the header already names the surah */
+      vWrap.classList.add("stg-empty");
+      fitVerse();
+      return;
     }
+    vWrap.classList.remove("stg-empty");
+    var p = el("p", "stg-vq");
+    var ph = phrase >= 0 ? phrasesOf(cur.n + ":" + ayah, ayahBody(d, ayah)) : null;
+    if (ph) {
+      p.appendChild(document.createTextNode(ph[phrase].text));
+      /* a no-break space keeps the ayah mark on the line of its last word */
+      if (phrase === ph.length - 1) { p.appendChild(document.createTextNode("\u00a0")); p.appendChild(medal(ayah)); }
+    } else {
+      p.appendChild(document.createTextNode(tight(ayahBody(d, ayah)) + "\u00a0"));
+      p.appendChild(medal(ayah));
+      if (idx >= 0 && cur.entries) vScroll = { start: cur.entries[idx][1], end: cur.entries[idx][2] };
+    }
+    vMeta.textContent = "الآية " + ard(ayah) + " من " + ard(d.ayah_count);
+    vText.appendChild(p);
     if (!reduce()) {
       vText.classList.remove("stg-in");
       void vText.offsetWidth;
       vText.classList.add("stg-in");
     }
     fitVerse();
+    glideHeight(h0);
+  }
+  /* the card eases from its old height to the new one instead of jumping */
+  function glideHeight(h0) {
+    if (reduce() || !h0 || stage.classList.contains("stg-nowords")) return;
+    var h1 = vCard.offsetHeight;
+    if (Math.abs(h1 - h0) < 2) return;
+    vCard.style.height = h0 + "px";
+    void vCard.offsetHeight;
+    vCard.classList.add("stg-grow");
+    vCard.style.height = h1 + "px";
+    clearTimeout(glideHeight.t);
+    glideHeight.t = setTimeout(function () { vCard.classList.remove("stg-grow"); vCard.style.height = ""; }, 420);
   }
   function baseVersePx() {
     var w = frame.clientWidth || 380;
-    return Math.min(w * 0.092, 46) * (cfg.scale / 100);
+    return Math.min(w * 0.082, 36) * (cfg.scale / 100);
   }
   /* the card grows with its text, up to the space the verse area leaves */
   function verseRoom() {
     var cs = getComputedStyle(vCard), pad = parseFloat(cs.paddingTop || 0) + parseFloat(cs.paddingBottom || 0);
     var gap = parseFloat(getComputedStyle(vWrap).rowGap || 0) || 0;
-    return vWrap.clientHeight - vMeta.offsetHeight - gap - pad - 2;
+    return vWrap.clientHeight - wordsBtn.offsetHeight - vMeta.offsetHeight - gap * 2 - pad - 2;
   }
   function fitVerse() {
     if (cfg.mode !== "verse" || !open) return;
@@ -889,6 +898,7 @@
     else if (act === "fwd") clickSheet("shFwd");
     else if (act === "mode") setMode(cfg.mode === "page" ? "verse" : "page");
     else if (act === "clean") setClean(true);
+    else if (act === "words") { cfg.words = !cfg.words; save(); applyLook(); }
     else if (act === "pprev") flip(-1);
     else if (act === "pnext") flip(1);
     else if (act === "reset") {
