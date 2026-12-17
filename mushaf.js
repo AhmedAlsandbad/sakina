@@ -269,9 +269,22 @@
     clearTimeout(chromeTimer);
     if (immersive && !hide) chromeTimer = setTimeout(function () { toggleChrome(true); }, 3500);
   }
+  /* While the page fills the screen, the browser/status bar takes the
+     paper colour so the page reads as one sheet from edge to edge. */
+  var themeMetas = Array.prototype.slice.call(document.querySelectorAll('meta[name="theme-color"]'));
+  function paintBars(on) {
+    var dark = document.documentElement.dataset.theme === "dark" ||
+      (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+    themeMetas.forEach(function (m) {
+      if (!m.dataset.base) m.dataset.base = m.getAttribute("content");
+      m.setAttribute("content", on ? (dark ? "#e9dcbc" : "#f8f2df") : m.dataset.base);
+    });
+  }
   function setImmersive(on) {
     immersive = on;
     document.body.classList.toggle("mr-immersive", on);
+    paintBars(on);
+    if (!on) setStatus("");
     if (fullBtn) fullBtn.setAttribute("aria-pressed", String(on));
     if (fullLabel) fullLabel.textContent = on ? T("خروج", "Exit") : T("ملء الشاشة", "Full screen");
     if (on) {
@@ -315,10 +328,19 @@
         }, 300);
       } catch (e) { setImmersive(true); }
     } else {
-      /* iPhone: immersive fixed layout; Safari chrome remains (honest limit) */
+      /* iPhone Safari has no element Fullscreen API, so the page fills the
+         whole viewport instead. Only the home-screen app can hide Safari's
+         own bars; say so once, plainly. */
       setImmersive(true);
-      setStatus(T("وضع القراءة المركّزة — المس وسط الصفحة لإخفاء الأدوات، و«خروج» للعودة.",
-        "Focused reading: tap the middle of the page to hide the tools, and press Exit to go back."));
+      var standalone = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
+      var tipSeen = store.get("mushafFullTip", false);
+      if (standalone || tipSeen) setStatus(T("المس وسط الصفحة لإظهار الأدوات، واسحب لتقليب الصفحات.",
+        "Tap the middle of the page for the tools, and swipe to turn pages."));
+      else {
+        store.set("mushafFullTip", true);
+        setStatus(T("المس وسط الصفحة لإظهار الأدوات. ولإخفاء شريط سفاري كمان: أضف سكينة للشاشة الرئيسية وافتح المصحف منها.",
+          "Tap the middle of the page for the tools. To hide Safari's bars too, add Sakina to your Home Screen and open the Mushaf from there."));
+      }
     }
   };
 

@@ -1697,32 +1697,120 @@ pageHost.onclick = e => {
 pageHost.onkeydown = e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("ayahPolygon")) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent("click", {bubbles:true})); } };
 wideReader.addEventListener("change", () => { if (!$("#qReading").hidden) renderMushaf(); });
 
-/* Short reminders use the visitor's local date and do not send notifications. */
-const everydayReminders = ["أستغفر الله وأتوب إليه", "اللهم صلِّ وسلم على نبينا محمد", "سبحان الله وبحمده، سبحان الله العظيم", "لا إله إلا الله وحده لا شريك له", "الحمد لله على كل حال"];
+/* «ركن الذكر»: short, well-known adhkar that keep turning on their own.
+   Each visit starts at a different one, each stays long enough to say
+   it slowly (time grows with its length), a thin line shows when the next
+   one comes, and it waits while the card is off screen, the tab is hidden,
+   or the visitor's finger/pointer/focus is on it. Arrows and a tap on the
+   text move by hand and restart the wait. Reduced motion keeps the
+   turning but drops the fade and the line. No notifications are sent. */
+const everydayReminders = [
+  "سبحان الله وبحمده، سبحان الله العظيم",
+  "أستغفر الله وأتوب إليه",
+  "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير",
+  "اللهم صلِّ وسلم على نبينا محمد",
+  "لا حول ولا قوة إلا بالله",
+  "سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر",
+  "الحمد لله على كل حال",
+  "حسبي الله لا إله إلا هو، عليه توكلت وهو رب العرش العظيم",
+  "رضيت بالله ربًّا، وبالإسلام دينًا، وبمحمد ﷺ نبيًّا",
+  "اللهم أعني على ذكرك وشكرك وحسن عبادتك",
+  "لا إله إلا أنت سبحانك إني كنت من الظالمين",
+  "ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار",
+  "يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله",
+  "سبحان الله وبحمده، عدد خلقه ورضا نفسه وزنة عرشه ومداد كلماته",
+  "اللهم إنك عفو تحب العفو فاعف عني",
+  "يا مقلب القلوب ثبت قلبي على دينك",
+  "أستغفر الله العظيم الذي لا إله إلا هو الحي القيوم وأتوب إليه",
+  "اللهم إني أسألك الهدى والتقى والعفاف والغنى",
+  "بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم",
+  "رب اغفر لي وتب عليّ إنك أنت التواب الرحيم"
+];
 const fridayReminders = ["أكثر من الصلاة والسلام على النبي ﷺ", "تذكير بقراءة سورة الكهف يوم الجمعة", "أكثر من الدعاء يوم الجمعة، وتحَرَّ ساعة الإجابة", "لمن يذهب للجمعة: الاغتسال والتبكير والإنصات"];
-let reminderIndex = 0, reminderFriday = null;
+let reminderIndex = Math.floor(Math.random() * everydayReminders.length), reminderFriday = null;
+const dhikrEl = $("#dailyDhikr"), dhikrBox = dhikrEl.closest(".daily-dhikr");
+const dhikrCalm = () => matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.motion === "reduce";
+const reminderList = () => reminderFriday ? fridayReminders.concat(everydayReminders) : everydayReminders;
+const dhikrLine = document.createElement("span");
+dhikrLine.className = "dhikr-line";
+dhikrLine.setAttribute("aria-hidden", "true");
+dhikrBox.appendChild(dhikrLine);
+let dhikrTimer = 0, dhikrDue = 0, dhikrLeft = 0, dhikrSeen = false, dhikrHeld = false;
+const dhikrStay = text => Math.min(16000, 7000 + text.length * 90);
+function dhikrPaused() { return document.hidden || !dhikrSeen || dhikrHeld; }
+function dhikrSchedule(ms) {
+  clearTimeout(dhikrTimer); dhikrTimer = 0;
+  dhikrLeft = ms;
+  dhikrLine.style.animation = "none";
+  void dhikrLine.offsetWidth;
+  dhikrLine.style.animation = dhikrCalm() ? "none" : `dhikr-line ${ms}ms linear forwards`;
+  dhikrLine.style.animationPlayState = "paused";
+  dhikrResume();
+}
+function dhikrResume() {
+  if (dhikrTimer || dhikrPaused() || !dhikrLeft) return;
+  dhikrDue = Date.now() + dhikrLeft;
+  dhikrLine.style.animationPlayState = "running";
+  dhikrTimer = setTimeout(() => { dhikrTimer = 0; dhikrLeft = 0; moveReminder(1, true); }, dhikrLeft);
+}
+function dhikrPause() {
+  if (!dhikrTimer) return;
+  clearTimeout(dhikrTimer); dhikrTimer = 0;
+  dhikrLeft = Math.max(400, dhikrDue - Date.now());
+  dhikrLine.style.animationPlayState = "paused";
+}
+function showReminder(text, dir) {
+  const swap = () => { dhikrEl.textContent = text; };
+  if (dhikrCalm() || !dhikrEl.animate || !showReminder.ready) { swap(); showReminder.ready = true; }
+  else {
+    const dy = dir < 0 ? 8 : -8;
+    dhikrEl.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translateY(${dy}px)` }], { duration: 180, easing: "ease-in" })
+      .finished.then(() => {
+        swap();
+        dhikrEl.animate([{ opacity: 0, transform: `translateY(${-dy}px)` }, { opacity: 1, transform: "none" }], { duration: 320, easing: "cubic-bezier(.2,.8,.2,1)" });
+      }, swap);
+  }
+  dhikrSchedule(dhikrStay(text));
+}
 function updateFridayReminder() {
   const friday = new Date().getDay() === 5;
-  if (friday !== reminderFriday) { reminderFriday = friday; reminderIndex = 0; }
-  const messages = friday ? fridayReminders : everydayReminders;
+  const changed = friday !== reminderFriday;
+  if (changed) { reminderFriday = friday; reminderIndex = friday ? 0 : reminderIndex % everydayReminders.length; }
   $("#fridayLabel").textContent = friday ? "اليوم الجمعة" : "ذكر وطمأنينة";
   $("#fridayTitle").textContent = friday ? "جمعة مباركة" : "استراحة ذكر";
   $("#fridayHint").textContent = friday ? "سورة الكهف وآداب الجمعة والدعاء" : "لحظات تذكر فيها الله";
-  $("#dailyDhikr").textContent = messages[reminderIndex % messages.length];
   $("#fridayActions").hidden = !friday;
   $("#fridayDetails").hidden = !friday;
+  if (changed) showReminder(reminderList()[reminderIndex % reminderList().length], 1);
 }
-function moveReminder(step) {
-  const messages = reminderFriday ? fridayReminders : everydayReminders;
+function moveReminder(step, auto) {
+  const messages = reminderList();
   reminderIndex = (reminderIndex + step + messages.length) % messages.length;
-  $("#dailyDhikr").textContent = messages[reminderIndex];
+  showReminder(messages[reminderIndex], step);
+  if (!auto) track("dhikr_corner_move", { dir: step > 0 ? "next" : "prev" });
 }
 $("#dhikrPrev").onclick = () => moveReminder(-1);
 $("#dhikrNext").onclick = () => moveReminder(1);
+dhikrEl.addEventListener("click", () => moveReminder(1));
+dhikrEl.style.cursor = "pointer";
+dhikrEl.title = "اضغط للذكر التالي";
+const dhikrHold = on => { dhikrHeld = on; if (on) dhikrPause(); else dhikrResume(); };
+dhikrBox.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") dhikrHold(true); });
+dhikrBox.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") dhikrHold(false); });
+dhikrBox.addEventListener("focusin", () => dhikrHold(true));
+dhikrBox.addEventListener("focusout", () => dhikrHold(false));
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(entries => {
+    dhikrSeen = entries.some(e => e.isIntersecting);
+    if (dhikrSeen) dhikrResume(); else dhikrPause();
+  }, { threshold: 0.4 }).observe(dhikrBox);
+} else dhikrSeen = true;
 updateFridayReminder();
 setInterval(() => { if (!document.hidden) updateFridayReminder(); }, 60000);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) updateFridayReminder(); });
-setInterval(() => { if (!document.hidden && !matchMedia("(prefers-reduced-motion: reduce)").matches) moveReminder(1); }, 15000);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) dhikrPause();
+  else { updateFridayReminder(); dhikrResume(); }
+});
 $("#fridayListen").onclick = () => {
   const item = {kind:"file", key:"friday:kahf:husary", title:"سورة الكهف", sub:"محمود خليل الحصري", eyebrow:"زاد الجمعة", url:"https://cdn.mp3quran.net/audio/mahmoud-husary/r1/018.mp3"};
   if (P.cur && P.cur.key === item.key) toggle(); else play(item);

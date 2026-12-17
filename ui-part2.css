@@ -509,3 +509,72 @@ html body #capsule .cap-art b{font:inherit;padding-top:.15em}
 html body #capsule .cap-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
 html body.player-idle #capsule .cap-art{display:none}
 html body #sheet.sk2::-webkit-scrollbar{display:none}
+/* «ركن الذكر»: the line under the dhikr fills until the next one turns in */
+.daily-dhikr{position:relative;overflow:hidden}
+.daily-dhikr #dailyDhikr{min-height:3.6em;display:flex;align-items:center;will-change:opacity,transform;-webkit-tap-highlight-color:transparent}
+.dhikr-line{position:absolute;inset-inline:14px;bottom:0;height:2px;border-radius:2px;background:var(--gold);opacity:.55;transform:scaleX(0);transform-origin:100% 50%;pointer-events:none}
+[dir="ltr"] .dhikr-line{transform-origin:0 50%}
+@keyframes dhikr-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.dhikr-line{display:none}}
+html[data-motion="reduce"] .dhikr-line{display:none}
+
+/* ===================================================================
+   Full player, round 3: the top buttons sit inside the sheet (the share
+   button was cut by the corner and the handle crossed the close button),
+   a soft blur of the reciter's photo behind the art, the options as one
+   even row of tiles instead of wrapping pills, and a full-height player
+   on phones.
+   =================================================================== */
+html body #sheet.sk2 .grab{align-items:flex-start;height:64px;margin:0 -6px;padding-top:14px}
+html body #sheet.sk2 .grab>span{top:6px}
+html body #sheet.sk2 .sk-share{top:14px;inset-inline-end:14px}
+html body #sheet.sk2 .grab>svg,html body #sheet.sk2 .sk-share{width:40px;height:40px;
+  background:color-mix(in srgb,var(--panel) 62%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 8%,transparent)}
+
+/* backdrop: the reciter's photo, blurred, fading into the sheet */
+html body #sheet.sk2>.sk-backdrop{position:absolute;inset:0 0 auto;height:min(520px,70dvh);z-index:0;pointer-events:none;overflow:hidden;
+  -webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent)}
+#sheet .sk-backdrop::before{content:"";position:absolute;inset:-60px;background:var(--sk-bg,none) 50% 20%/cover no-repeat;
+  filter:blur(42px) saturate(1.25);opacity:0;transform:scale(1.1);transition:opacity .8s ease}
+#sheet .sk-backdrop::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(90% 70% at 50% 18%,hsl(var(--sk-h,152) 45% 40% / .28),transparent 72%)}
+#sheet.sk-has-bg .sk-backdrop::before{opacity:.38}
+:root[data-theme="dark"] #sheet.sk-has-bg .sk-backdrop::before{opacity:.5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #sheet.sk-has-bg .sk-backdrop::before{opacity:.5}}
+html body #sheet.sk2>:where(:not(.sk-backdrop)){z-index:1}
+
+/* options: one even row of tiles, icon over a short label */
+html body #sheet.sk2 .sk-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,82px));justify-content:center;gap:6px;max-width:440px;margin:2px auto 14px}
+html body #sheet.sk2 .sk-pill{flex-direction:column;justify-content:center;gap:5px;min-width:0;min-height:64px;padding:9px 4px 8px;border-radius:18px;
+  border:1px solid transparent;background:color-mix(in srgb,var(--ink) 5%,transparent);font-size:.72rem;line-height:1.2;color:var(--dim)}
+html body #sheet.sk2 .sk-pill svg{width:22px;height:22px;color:var(--ink);opacity:.85}
+html body #sheet.sk2 .sk-pill .sk-pill-t{max-width:100%;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+html body #sheet.sk2 .sk-pill:is(.on,[aria-pressed="true"],[aria-expanded="true"]){color:var(--ink);font-weight:600;
+  background:color-mix(in srgb,var(--gold) 18%,transparent);border-color:color-mix(in srgb,var(--gold) 50%,transparent)}
+html body #sheet.sk2 .sk-pill:is(.on,[aria-pressed="true"],[aria-expanded="true"]) svg{color:var(--gold);opacity:1}
+@media (max-width:360px){html body #sheet.sk2 .sk-actions{grid-template-columns:repeat(auto-fit,minmax(50px,1fr));gap:4px}
+  html body #sheet.sk2 .sk-pill{font-size:.68rem;min-height:60px}}
+
+/* phones: the player takes the whole screen, and the art grows into the room */
+@media (max-width:600px){
+  html body #sheet.sk2{top:0;height:100dvh;max-height:none;border-radius:0;border:0;
+    padding-top:env(safe-area-inset-top,0px);
+    --sk-art-w:clamp(150px,calc((100dvh - 560px) * .8),min(270px,64vw))}
+  html body #sheet.sk2 .seek{margin-top:20px}
+}
+
+/* motion: the tiles answer a tap, the active icon turns, and the big button breathes while playing */
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) #sheet.sk2 .sk-pill{transition:transform .18s var(--ease-out),background-color .25s ease,border-color .25s ease,color .25s ease}
+  html:not([data-motion="reduce"]) #sheet.sk2 .sk-pill svg{transition:transform .45s var(--spring,cubic-bezier(.34,1.56,.64,1)),color .25s ease}
+  html:not([data-motion="reduce"]) #sheet.sk2 .sk-pill:is(.on,[aria-pressed="true"],[aria-expanded="true"]) svg{transform:scale(1.12)}
+  html:not([data-motion="reduce"]) #sheet.sk2 #shRepeat[aria-pressed="true"] svg{transform:rotate(180deg) scale(1.08)}
+  html:not([data-motion="reduce"]) #sheet.sk2 .sk-pill.bump .sk-pill-t{animation:skBump .32s var(--spring,ease-out)}
+  html:not([data-motion="reduce"]) #sheet.sk2.playing #shPlay:not(.sleeping)::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+    box-shadow:0 0 0 0 color-mix(in srgb,var(--gold) 45%,transparent);animation:skPulse 2.6s ease-out infinite}
+  html:not([data-motion="reduce"]) #sheet.sk2.show .sk-backdrop{animation:skFade .9s ease both}
+}
+@keyframes skBump{0%{transform:translateY(6px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes skPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--gold) 42%,transparent)}70%,100%{box-shadow:0 0 0 18px color-mix(in srgb,var(--gold) 0%,transparent)}}
+@keyframes skFade{from{opacity:0}to{opacity:1}}
