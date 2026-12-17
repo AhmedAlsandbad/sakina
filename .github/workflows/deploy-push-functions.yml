@@ -59,5 +59,5 @@ jobs:
       - name: Deploy push-subscribe and push-dispatch
         if: steps.token.outputs.present == 'true'
         run: |
-          supabase functions deploy push-subscribe --project-ref "$SUPABASE_PROJECT_REF" --no-verify-jwt
-          supabase functions deploy push-dispatch --project-ref "$SUPABASE_PROJECT_REF" --no-verify-jwt
+          supabase functions deploy push-subscribe --project-ref "$SUPABASE_PROJECT_REF" --no-verify-jwt --yes
+          supabase functions deploy push-dispatch --project-ref "$SUPABASE_PROJECT_REF" --no-verify-jwt --yes
