@@ -233,6 +233,7 @@ function paint(st) {
   $("#shBack").hidden = $("#shFwd").hidden = live || !cur;
   paintRepeat();
   const textBtn = $("#shTextBtn"); if (textBtn) textBtn.hidden = !surahNumOf(cur);
+  const stageBtn = $("#shStageBtn"); if (stageBtn) stageBtn.hidden = !surahNumOf(cur);
   $("#shQueue").textContent = P.queue.length > 1 ? `${ard(P.qi + 1)} من ${ard(P.queue.length)} في القائمة` : "";
   /* Ruqyah status must not stay «التلاوة تعمل الآن» after switching to
      radio/another surah: it describes the ruqyah queue only. */
@@ -639,8 +640,8 @@ $("#capOpen").onclick = openSheet; $("#sheetClose").onclick = () => closeSheet()
 /* Surah text in the player sheet (Phase D): the module + its CSS load only on
    the first «نص السورة» tap, so the initial load carries just this stub. */
 let playerTextLoading = null;
-$("#shTextBtn").onclick = () => {
-  if (window.sakinaPlayerText) { window.sakinaPlayerText.toggle(); return; }
+const loadPlayerText = () => {
+  if (window.sakinaPlayerText) return Promise.resolve();
   if (!playerTextLoading) {
     if (!document.querySelector('link[data-sakina-player-text]')) {
       const l = document.createElement("link");
@@ -649,12 +650,38 @@ $("#shTextBtn").onclick = () => {
     }
     playerTextLoading = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-text.js?v=d1eed394"; s.dataset.sakinaPlayerText = "1";
+      s.src = "/player-text.js?v=c9ef6b0e"; s.dataset.sakinaPlayerText = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
-    }).catch(() => { playerTextLoading = null; toast("تعذّر تحميل نص السورة"); });
+    }).catch(e => { playerTextLoading = null; throw e; });
   }
-  playerTextLoading.then(() => { if (window.sakinaPlayerText) window.sakinaPlayerText.toggle(); });
+  return playerTextLoading;
+};
+$("#shTextBtn").onclick = () => {
+  if (window.sakinaPlayerText) { window.sakinaPlayerText.toggle(); return; }
+  loadPlayerText().then(() => { if (window.sakinaPlayerText) window.sakinaPlayerText.toggle(); },
+    () => toast("تعذّر تحميل نص السورة"));
+};
+/* «وضع العرض» (player-stage.js): full-screen vertical view for recording
+   clips. It reuses player-text.js's text + timing api, so that loads first;
+   mushaf-data.js loads only when «صفحة المصحف» is picked. */
+let playerStageLoading = null;
+$("#shStageBtn").onclick = () => {
+  if (window.sakinaStage) { window.sakinaStage.open(); return; }
+  if (!playerStageLoading) {
+    if (!document.querySelector('link[data-sakina-player-stage]')) {
+      const l = document.createElement("link");
+      l.rel = "stylesheet"; l.href = "/player-stage.css?v=e12ae5fb"; l.dataset.sakinaPlayerStage = "1";
+      document.head.appendChild(l);
+    }
+    playerStageLoading = loadPlayerText().then(() => new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "/player-stage.js?v=327d01cc"; s.dataset.sakinaPlayerStage = "1";
+      s.onload = resolve; s.onerror = reject;
+      document.head.appendChild(s);
+    })).catch(() => { playerStageLoading = null; toast("تعذّر فتح وضع العرض"); });
+  }
+  playerStageLoading.then(() => { if (window.sakinaStage) window.sakinaStage.open(); });
 };
 (() => { let y0 = null; const s = $("#sheet");
   s.addEventListener("touchstart", e => { if (s.scrollTop <= 0) y0 = e.touches[0].clientY; }, { passive: true });
