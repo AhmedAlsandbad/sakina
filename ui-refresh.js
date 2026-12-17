@@ -296,7 +296,7 @@
     const canvas = document.createElement("canvas");
     canvas.width = canvas.height = 512;
     const ctx = canvas.getContext("2d");
-    if (!ctx) return "/icon-512.png";
+    if (!ctx) return "https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-3/icon-512.png";
     ctx.direction = "rtl";
 
     const bg = ctx.createLinearGradient(0, 0, 512, 512);
@@ -366,7 +366,7 @@
     ctx.fillText("استمع بهدوء", 256, 462);
 
     try { return canvas.toDataURL("image/png"); }
-    catch (_) { return "/icon-512.png"; }
+    catch (_) { return "https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-3/icon-512.png"; }
   }
 
   function lockAlbum(title, eyebrow) {
@@ -387,8 +387,8 @@
     if (key === lockArtKey) return;
     lockArtKey = key;
     const icons = [
-      { src: new URL("/icon-512.png", location.origin).href, sizes: "512x512", type: "image/png" },
-      { src: new URL("/icon-192.png", location.origin).href, sizes: "192x192", type: "image/png" }
+      { src: new URL("https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-3/icon-512.png", location.origin).href, sizes: "512x512", type: "image/png" },
+      { src: new URL("https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-3/icon-192.png", location.origin).href, sizes: "192x192", type: "image/png" }
     ];
     const write = art => {
       if (key !== lockArtKey) return; /* a newer track won the race */
