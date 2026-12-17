@@ -296,7 +296,7 @@
     const canvas = document.createElement("canvas");
     canvas.width = canvas.height = 512;
     const ctx = canvas.getContext("2d");
-    if (!ctx) return "./icon-512.png";
+    if (!ctx) return "/icon-512.png";
     ctx.direction = "rtl";
 
     const bg = ctx.createLinearGradient(0, 0, 512, 512);
@@ -366,7 +366,7 @@
     ctx.fillText("استمع بهدوء", 256, 462);
 
     try { return canvas.toDataURL("image/png"); }
-    catch (_) { return "./icon-512.png"; }
+    catch (_) { return "/icon-512.png"; }
   }
 
   function lockAlbum(title, eyebrow) {
@@ -387,8 +387,8 @@
     if (key === lockArtKey) return;
     lockArtKey = key;
     const icons = [
-      { src: new URL("./icon-512.png", location.origin).href, sizes: "512x512", type: "image/png" },
-      { src: new URL("./icon-192.png", location.origin).href, sizes: "192x192", type: "image/png" }
+      { src: new URL("/icon-512.png", location.origin).href, sizes: "512x512", type: "image/png" },
+      { src: new URL("/icon-192.png", location.origin).href, sizes: "192x192", type: "image/png" }
     ];
     const write = art => {
       if (key !== lockArtKey) return; /* a newer track won the race */
@@ -557,7 +557,11 @@
     });
     if (close) close.insertAdjacentElement("afterend", share);
 
-    [["#shPrev", "prev"], ["#shNext", "next"], ["#shBack", "back"], ["#shFwd", "fwd"]].forEach(([id, k]) => { const b = $(id); if (b) b.innerHTML = SK_IC[k]; });
+    /* In Arabic the seek bar runs right to left, so "earlier" points right and "later" points
+       left. The arrows follow the same direction so the row reads as one timeline. */
+    const rtl = (document.documentElement.getAttribute("dir") || "rtl") !== "ltr";
+    const glyph = rtl ? { prev: "next", next: "prev", back: "fwd", fwd: "back" } : { prev: "prev", next: "next", back: "back", fwd: "fwd" };
+    [["#shPrev", "prev"], ["#shNext", "next"], ["#shBack", "back"], ["#shFwd", "fwd"]].forEach(([id, k]) => { const b = $(id); if (b) b.innerHTML = SK_IC[glyph[k]]; });
 
     const bar = document.createElement("div");
     bar.className = "sk-actions"; bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "خيارات التشغيل");
@@ -627,7 +631,21 @@
 
     ctrl.insertAdjacentElement("afterend", bar);
     const quick = sheet.querySelector(".sleep-quick");
-    if (quick) bar.insertAdjacentElement("afterend", quick);
+    if (quick) {
+      bar.insertAdjacentElement("afterend", quick);
+      if (!quick.id) quick.id = "skSleepPanel";
+      const sl = bar.querySelector(".sk-sleep");
+      if (sl) {
+        sl.setAttribute("aria-controls", quick.id);
+        /* Escape closes the sleep choices first, before it closes the whole player */
+        sheet.addEventListener("keydown", e => {
+          if (e.key === "Escape" && sheet.classList.contains("sk-sleep-open")) {
+            e.stopPropagation(); e.preventDefault();
+            sheet.classList.remove("sk-sleep-open"); sl.setAttribute("aria-expanded", "false"); sl.focus();
+          }
+        }, true);
+      }
+    }
 
     /* Seek bar: a filled gold track drawn from --p, kept in step with the audio */
     const seek = $("#seekBar"), audio = $("#audio");
