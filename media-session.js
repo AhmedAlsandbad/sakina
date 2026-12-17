@@ -98,6 +98,9 @@
   function refreshMetadata() {
     try {
       configureSeekActions();
+      /* ui-refresh.js draws the cover (reciter photo or Sakina artwork) and writes the
+         metadata itself; this plain version is only the fallback when it is not there. */
+      if (window.__sakinaLockArt) return;
       var info = classify();
       var signature = [info.title, info.artist, info.album, isLive() ? "live" : "file"].join("|");
       if (signature === lastMeta) return;
