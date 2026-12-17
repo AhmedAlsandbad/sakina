@@ -146,6 +146,19 @@ def main() -> int:
             counts.update(type_names(entity))
 
         rel = "/" + path.relative_to(ROOT).as_posix()
+        for entity in entities:
+            if entity_has_type(entity, "ProfilePage"):
+                # GSC flags ProfilePage when mainEntity is a bare @id
+                # reference; Google requires an inline Person/Organization
+                # with a name.
+                main_entity = entity.get("mainEntity")
+                if not isinstance(main_entity, dict) or not (
+                    {"Person", "Organization"} & set(type_names(main_entity))
+                ) or not main_entity.get("name"):
+                    errors.append(
+                        f"{rel}: ProfilePage mainEntity must be an inline "
+                        "Person/Organization with a name (bare @id is flagged by GSC)"
+                    )
         for schema_type in sorted(SINGLETON_TYPES):
             if counts[schema_type] > 1:
                 errors.append(f"{rel}: duplicate {schema_type} schema ({counts[schema_type]} instances)")

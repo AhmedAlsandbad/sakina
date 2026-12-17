@@ -3520,22 +3520,19 @@
       "url": "https://sakinaquran.net/reciters/abdulbasit-abdulsamad/",
       "inLanguage": "ar",
       "mainEntity": {
-       "@id": "https://sakinaquran.net/reciters/abdulbasit-abdulsamad/#person"
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/abdulbasit-abdulsamad/#person",
+       "name": "عبد الباسط عبد الصمد",
+       "alternateName": [
+        "عبدالباسط عبدالصمد",
+        "الشيخ عبد الباسط عبد الصمد"
+       ]
       },
       "isPartOf": {
        "@type": "WebSite",
        "name": "سكينة قرآن",
        "url": "https://sakinaquran.net/"
       }
-     },
-     {
-      "@type": "Person",
-      "@id": "https://sakinaquran.net/reciters/abdulbasit-abdulsamad/#person",
-      "name": "عبد الباسط عبد الصمد",
-      "alternateName": [
-       "عبدالباسط عبدالصمد",
-       "الشيخ عبد الباسط عبد الصمد"
-      ]
      },
      {
       "@type": "BreadcrumbList",
@@ -5501,22 +5498,19 @@
       "url": "https://sakinaquran.net/reciters/abdulrahman-al-sudais/",
       "inLanguage": "ar",
       "mainEntity": {
-       "@id": "https://sakinaquran.net/reciters/abdulrahman-al-sudais/#person"
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/abdulrahman-al-sudais/#person",
+       "name": "عبدالرحمن السديس",
+       "alternateName": [
+        "عبد الرحمن السديس",
+        "الشيخ عبدالرحمن السديس"
+       ]
       },
       "isPartOf": {
        "@type": "WebSite",
        "name": "سكينة قرآن",
        "url": "https://sakinaquran.net/"
       }
-     },
-     {
-      "@type": "Person",
-      "@id": "https://sakinaquran.net/reciters/abdulrahman-al-sudais/#person",
-      "name": "عبدالرحمن السديس",
-      "alternateName": [
-       "عبد الرحمن السديس",
-       "الشيخ عبدالرحمن السديس"
-      ]
      },
      {
       "@type": "BreadcrumbList",
@@ -7135,22 +7129,19 @@
       "url": "https://sakinaquran.net/reciters/ahmad-al-ajmi/",
       "inLanguage": "ar",
       "mainEntity": {
-       "@id": "https://sakinaquran.net/reciters/ahmad-al-ajmi/#person"
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/ahmad-al-ajmi/#person",
+       "name": "أحمد بن علي العجمي",
+       "alternateName": [
+        "احمد العجمي",
+        "الشيخ أحمد بن علي العجمي"
+       ]
       },
       "isPartOf": {
        "@type": "WebSite",
        "name": "سكينة قرآن",
        "url": "https://sakinaquran.net/"
       }
-     },
-     {
-      "@type": "Person",
-      "@id": "https://sakinaquran.net/reciters/ahmad-al-ajmi/#person",
-      "name": "أحمد بن علي العجمي",
-      "alternateName": [
-       "احمد العجمي",
-       "الشيخ أحمد بن علي العجمي"
-      ]
      },
      {
       "@type": "BreadcrumbList",
@@ -8418,22 +8409,19 @@
       "url": "https://sakinaquran.net/reciters/ali-al-hudhaifi/",
       "inLanguage": "ar",
       "mainEntity": {
-       "@id": "https://sakinaquran.net/reciters/ali-al-hudhaifi/#person"
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/ali-al-hudhaifi/#person",
+       "name": "علي بن عبدالرحمن الحذيفي",
+       "alternateName": [
+        "علي الحذيفي",
+        "الشيخ علي بن عبدالرحمن الحذيفي"
+       ]
       },
       "isPartOf": {
        "@type": "WebSite",
        "name": "سكينة قرآن",
        "url": "https://sakinaquran.net/"
       }
-     },
-     {
-      "@type": "Person",
-      "@id": "https://sakinaquran.net/reciters/ali-al-hudhaifi/#person",
-      "name": "علي بن عبدالرحمن الحذيفي",
-      "alternateName": [
-       "علي الحذيفي",
-       "الشيخ علي بن عبدالرحمن الحذيفي"
-      ]
      },
      {
       "@type": "BreadcrumbList",
@@ -9076,22 +9064,19 @@
       "url": "https://sakinaquran.net/reciters/bandar-balila/",
       "inLanguage": "ar",
       "mainEntity": {
-       "@id": "https://sakinaquran.net/reciters/bandar-balila/#person"
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/bandar-balila/#person",
+       "name": "بندر بليلة",
+       "alternateName": [
+        "بندر بليله",
+        "الشيخ بندر بليلة"
+       ]
       },
       "isPartOf": {
        "@type": "WebSite",
        "name": "سكينة قرآن",
        "url": "https://sakinaquran.net/"
       }
-     },
-     {
-      "@type": "Person",
-      "@id": "https://sakinaquran.net/reciters/bandar-balila/#person",
-      "name": "بندر بليلة",
-      "alternateName": [
-       "بندر بليله",
-       "الشيخ بندر بليلة"
-      ]
      },
      {
       "@type": "BreadcrumbList",
@@ -15619,22 +15604,19 @@
       "url": "https://sakinaquran.net/reciters/maher-al-muaiqly/",
       "inLanguage": "ar",
       "mainEntity": {
-       "@id": "https://sakinaquran.net/reciters/maher-al-muaiqly/#person"
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/maher-al-muaiqly/#person",
+       "name": "ماهر المعيقلي",
+       "alternateName": [
+        "ماهر المعيقلى",
+        "الشيخ ماهر المعيقلي"
+       ]
       },
       "isPartOf": {
        "@type": "WebSite",
        "name": "سكينة قرآن",
        "url": "https://sakinaquran.net/"
       }
-     },
-     {
-      "@type": "Person",
-      "@id": "https://sakinaquran.net/reciters/maher-al-muaiqly/#person",
-      "name": "ماهر المعيقلي",
-      "alternateName": [
-       "ماهر المعيقلى",
-       "الشيخ ماهر المعيقلي"
-      ]
      },
      {
       "@type": "BreadcrumbList",
@@ -16097,22 +16079,19 @@
       "url": "https://sakinaquran.net/reciters/mahmoud-ali-al-banna/",
       "inLanguage": "ar",
       "mainEntity": {
-       "@id": "https://sakinaquran.net/reciters/mahmoud-ali-al-banna/#person"
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/mahmoud-ali-al-banna/#person",
+       "name": "محمود علي البنا",
+       "alternateName": [
+        "محمود على البنا",
+        "الشيخ محمود علي البنا"
+       ]
       },
       "isPartOf": {
        "@type": "WebSite",
        "name": "سكينة قرآن",
        "url": "https://sakinaquran.net/"
       }
-     },
-     {
-      "@type": "Person",
-      "@id": "https://sakinaquran.net/reciters/mahmoud-ali-al-banna/#person",
-      "name": "محمود علي البنا",
-      "alternateName": [
-       "محمود على البنا",
-       "الشيخ محمود علي البنا"
-      ]
      },
      {
       "@type": "BreadcrumbList",
@@ -16460,22 +16439,19 @@
       "url": "https://sakinaquran.net/reciters/mahmoud-khalil-al-husary/",
       "inLanguage": "ar",
       "mainEntity": {
-       "@id": "https://sakinaquran.net/reciters/mahmoud-khalil-al-husary/#person"
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/mahmoud-khalil-al-husary/#person",
+       "name": "محمود خليل الحصري",
+       "alternateName": [
+        "الشيخ الحصري",
+        "محمود الحصري"
+       ]
       },
       "isPartOf": {
        "@type": "WebSite",
        "name": "سكينة قرآن",
        "url": "https://sakinaquran.net/"
       }
-     },
-     {
-      "@type": "Person",
-      "@id": "https://sakinaquran.net/reciters/mahmoud-khalil-al-husary/#person",
-      "name": "محمود خليل الحصري",
-      "alternateName": [
-       "الشيخ الحصري",
-       "محمود الحصري"
-      ]
      },
      {
       "@type": "BreadcrumbList",
@@ -17898,23 +17874,20 @@
       "url": "https://sakinaquran.net/reciters/mishary-rashid-alafasy/",
       "inLanguage": "ar",
       "mainEntity": {
-       "@id": "https://sakinaquran.net/reciters/mishary-rashid-alafasy/#person"
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/mishary-rashid-alafasy/#person",
+       "name": "مشاري راشد العفاسي",
+       "alternateName": [
+        "مشاري العفاسي",
+        "مشارى راشد العفاسى",
+        "الشيخ مشاري العفاسي"
+       ]
       },
       "isPartOf": {
        "@type": "WebSite",
        "name": "سكينة قرآن",
        "url": "https://sakinaquran.net/"
       }
-     },
-     {
-      "@type": "Person",
-      "@id": "https://sakinaquran.net/reciters/mishary-rashid-alafasy/#person",
-      "name": "مشاري راشد العفاسي",
-      "alternateName": [
-       "مشاري العفاسي",
-       "مشارى راشد العفاسى",
-       "الشيخ مشاري العفاسي"
-      ]
      },
      {
       "@type": "BreadcrumbList",
@@ -18146,22 +18119,19 @@
       "url": "https://sakinaquran.net/reciters/mohamed-mahmoud-al-tablawi/",
       "inLanguage": "ar",
       "mainEntity": {
-       "@id": "https://sakinaquran.net/reciters/mohamed-mahmoud-al-tablawi/#person"
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/mohamed-mahmoud-al-tablawi/#person",
+       "name": "محمد محمود الطبلاوي",
+       "alternateName": [
+        "محمد الطبلاوي",
+        "الشيخ الطبلاوي"
+       ]
       },
       "isPartOf": {
        "@type": "WebSite",
        "name": "سكينة قرآن",
        "url": "https://sakinaquran.net/"
       }
-     },
-     {
-      "@type": "Person",
-      "@id": "https://sakinaquran.net/reciters/mohamed-mahmoud-al-tablawi/#person",
-      "name": "محمد محمود الطبلاوي",
-      "alternateName": [
-       "محمد الطبلاوي",
-       "الشيخ الطبلاوي"
-      ]
      },
      {
       "@type": "BreadcrumbList",
@@ -18782,22 +18752,19 @@
       "url": "https://sakinaquran.net/reciters/mostafa-ismail/",
       "inLanguage": "ar",
       "mainEntity": {
-       "@id": "https://sakinaquran.net/reciters/mostafa-ismail/#person"
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/mostafa-ismail/#person",
+       "name": "مصطفى إسماعيل",
+       "alternateName": [
+        "مصطفى اسماعيل",
+        "الشيخ مصطفى إسماعيل"
+       ]
       },
       "isPartOf": {
        "@type": "WebSite",
        "name": "سكينة قرآن",
        "url": "https://sakinaquran.net/"
       }
-     },
-     {
-      "@type": "Person",
-      "@id": "https://sakinaquran.net/reciters/mostafa-ismail/#person",
-      "name": "مصطفى إسماعيل",
-      "alternateName": [
-       "مصطفى اسماعيل",
-       "الشيخ مصطفى إسماعيل"
-      ]
      },
      {
       "@type": "BreadcrumbList",
@@ -19791,22 +19758,19 @@
       "url": "https://sakinaquran.net/reciters/muhammad-ayyub/",
       "inLanguage": "ar",
       "mainEntity": {
-       "@id": "https://sakinaquran.net/reciters/muhammad-ayyub/#person"
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/muhammad-ayyub/#person",
+       "name": "محمد أيوب",
+       "alternateName": [
+        "محمد ايوب",
+        "الشيخ محمد أيوب"
+       ]
       },
       "isPartOf": {
        "@type": "WebSite",
        "name": "سكينة قرآن",
        "url": "https://sakinaquran.net/"
       }
-     },
-     {
-      "@type": "Person",
-      "@id": "https://sakinaquran.net/reciters/muhammad-ayyub/#person",
-      "name": "محمد أيوب",
-      "alternateName": [
-       "محمد ايوب",
-       "الشيخ محمد أيوب"
-      ]
      },
      {
       "@type": "BreadcrumbList",
@@ -21211,22 +21175,19 @@
       "url": "https://sakinaquran.net/reciters/muhammad-refaat/",
       "inLanguage": "ar",
       "mainEntity": {
-       "@id": "https://sakinaquran.net/reciters/muhammad-refaat/#person"
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/muhammad-refaat/#person",
+       "name": "محمد رفعت",
+       "alternateName": [
+        "محمد رفعت",
+        "الشيخ محمد رفعت"
+       ]
       },
       "isPartOf": {
        "@type": "WebSite",
        "name": "سكينة قرآن",
        "url": "https://sakinaquran.net/"
       }
-     },
-     {
-      "@type": "Person",
-      "@id": "https://sakinaquran.net/reciters/muhammad-refaat/#person",
-      "name": "محمد رفعت",
-      "alternateName": [
-       "محمد رفعت",
-       "الشيخ محمد رفعت"
-      ]
      },
      {
       "@type": "BreadcrumbList",
@@ -21732,23 +21693,20 @@
       "url": "https://sakinaquran.net/reciters/muhammad-siddiq-al-minshawi/",
       "inLanguage": "ar",
       "mainEntity": {
-       "@id": "https://sakinaquran.net/reciters/muhammad-siddiq-al-minshawi/#person"
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/muhammad-siddiq-al-minshawi/#person",
+       "name": "محمد صديق المنشاوي",
+       "alternateName": [
+        "محمد صديق المنشاوى",
+        "الشيخ المنشاوي",
+        "المنشاوي"
+       ]
       },
       "isPartOf": {
        "@type": "WebSite",
        "name": "سكينة قرآن",
        "url": "https://sakinaquran.net/"
       }
-     },
-     {
-      "@type": "Person",
-      "@id": "https://sakinaquran.net/reciters/muhammad-siddiq-al-minshawi/#person",
-      "name": "محمد صديق المنشاوي",
-      "alternateName": [
-       "محمد صديق المنشاوى",
-       "الشيخ المنشاوي",
-       "المنشاوي"
-      ]
      },
      {
       "@type": "BreadcrumbList",
@@ -22507,22 +22465,19 @@
       "url": "https://sakinaquran.net/reciters/nasser-al-qatami/",
       "inLanguage": "ar",
       "mainEntity": {
-       "@id": "https://sakinaquran.net/reciters/nasser-al-qatami/#person"
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/nasser-al-qatami/#person",
+       "name": "ناصر القطامي",
+       "alternateName": [
+        "ناصر القطامى",
+        "الشيخ ناصر القطامي"
+       ]
       },
       "isPartOf": {
        "@type": "WebSite",
        "name": "سكينة قرآن",
        "url": "https://sakinaquran.net/"
       }
-     },
-     {
-      "@type": "Person",
-      "@id": "https://sakinaquran.net/reciters/nasser-al-qatami/#person",
-      "name": "ناصر القطامي",
-      "alternateName": [
-       "ناصر القطامى",
-       "الشيخ ناصر القطامي"
-      ]
      },
      {
       "@type": "BreadcrumbList",
@@ -25840,22 +25795,19 @@
       "url": "https://sakinaquran.net/reciters/salah-al-budair/",
       "inLanguage": "ar",
       "mainEntity": {
-       "@id": "https://sakinaquran.net/reciters/salah-al-budair/#person"
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/salah-al-budair/#person",
+       "name": "صلاح البدير",
+       "alternateName": [
+        "صلاح البدير",
+        "الشيخ صلاح البدير"
+       ]
       },
       "isPartOf": {
        "@type": "WebSite",
        "name": "سكينة قرآن",
        "url": "https://sakinaquran.net/"
       }
-     },
-     {
-      "@type": "Person",
-      "@id": "https://sakinaquran.net/reciters/salah-al-budair/#person",
-      "name": "صلاح البدير",
-      "alternateName": [
-       "صلاح البدير",
-       "الشيخ صلاح البدير"
-      ]
      },
      {
       "@type": "BreadcrumbList",
@@ -26476,22 +26428,19 @@
       "url": "https://sakinaquran.net/reciters/saud-al-shuraim/",
       "inLanguage": "ar",
       "mainEntity": {
-       "@id": "https://sakinaquran.net/reciters/saud-al-shuraim/#person"
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/saud-al-shuraim/#person",
+       "name": "سعود الشريم",
+       "alternateName": [
+        "سعود بن إبراهيم الشريم",
+        "الشيخ سعود الشريم"
+       ]
       },
       "isPartOf": {
        "@type": "WebSite",
        "name": "سكينة قرآن",
        "url": "https://sakinaquran.net/"
       }
-     },
-     {
-      "@type": "Person",
-      "@id": "https://sakinaquran.net/reciters/saud-al-shuraim/#person",
-      "name": "سعود الشريم",
-      "alternateName": [
-       "سعود بن إبراهيم الشريم",
-       "الشيخ سعود الشريم"
-      ]
      },
      {
       "@type": "BreadcrumbList",
@@ -51740,22 +51689,19 @@
       "url": "https://sakinaquran.net/reciters/ali-jaber/",
       "inLanguage": "ar",
       "mainEntity": {
-       "@id": "https://sakinaquran.net/reciters/ali-jaber/#person"
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/ali-jaber/#person",
+       "name": "علي جابر",
+       "alternateName": [
+        "علي جابر",
+        "الشيخ علي جابر"
+       ]
       },
       "isPartOf": {
        "@type": "WebSite",
        "name": "سكينة قرآن",
        "url": "https://sakinaquran.net/"
       }
-     },
-     {
-      "@type": "Person",
-      "@id": "https://sakinaquran.net/reciters/ali-jaber/#person",
-      "name": "علي جابر",
-      "alternateName": [
-       "علي جابر",
-       "الشيخ علي جابر"
-      ]
      },
      {
       "@type": "BreadcrumbList",
@@ -52314,22 +52260,19 @@
       "url": "https://sakinaquran.net/reciters/shaban-al-sayyad/",
       "inLanguage": "ar",
       "mainEntity": {
-       "@id": "https://sakinaquran.net/reciters/shaban-al-sayyad/#person"
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/shaban-al-sayyad/#person",
+       "name": "شعبان الصياد",
+       "alternateName": [
+        "شعبان الصياد",
+        "الشيخ شعبان الصياد"
+       ]
       },
       "isPartOf": {
        "@type": "WebSite",
        "name": "سكينة قرآن",
        "url": "https://sakinaquran.net/"
       }
-     },
-     {
-      "@type": "Person",
-      "@id": "https://sakinaquran.net/reciters/shaban-al-sayyad/#person",
-      "name": "شعبان الصياد",
-      "alternateName": [
-       "شعبان الصياد",
-       "الشيخ شعبان الصياد"
-      ]
      },
      {
       "@type": "BreadcrumbList",
@@ -52888,22 +52831,19 @@
       "url": "https://sakinaquran.net/reciters/ahmad-naina/",
       "inLanguage": "ar",
       "mainEntity": {
-       "@id": "https://sakinaquran.net/reciters/ahmad-naina/#person"
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/ahmad-naina/#person",
+       "name": "أحمد نعينع",
+       "alternateName": [
+        "أحمد نعينع",
+        "الشيخ أحمد نعينع"
+       ]
       },
       "isPartOf": {
        "@type": "WebSite",
        "name": "سكينة قرآن",
        "url": "https://sakinaquran.net/"
       }
-     },
-     {
-      "@type": "Person",
-      "@id": "https://sakinaquran.net/reciters/ahmad-naina/#person",
-      "name": "أحمد نعينع",
-      "alternateName": [
-       "أحمد نعينع",
-       "الشيخ أحمد نعينع"
-      ]
      },
      {
       "@type": "BreadcrumbList",
@@ -53462,22 +53402,19 @@
       "url": "https://sakinaquran.net/reciters/ali-hajjaj-al-souissi/",
       "inLanguage": "ar",
       "mainEntity": {
-       "@id": "https://sakinaquran.net/reciters/ali-hajjaj-al-souissi/#person"
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/ali-hajjaj-al-souissi/#person",
+       "name": "علي حجاج السويسي",
+       "alternateName": [
+        "علي حجاج السويسي",
+        "الشيخ علي حجاج السويسي"
+       ]
       },
       "isPartOf": {
        "@type": "WebSite",
        "name": "سكينة قرآن",
        "url": "https://sakinaquran.net/"
       }
-     },
-     {
-      "@type": "Person",
-      "@id": "https://sakinaquran.net/reciters/ali-hajjaj-al-souissi/#person",
-      "name": "علي حجاج السويسي",
-      "alternateName": [
-       "علي حجاج السويسي",
-       "الشيخ علي حجاج السويسي"
-      ]
      },
      {
       "@type": "BreadcrumbList",
@@ -54036,22 +53973,19 @@
       "url": "https://sakinaquran.net/reciters/ahmad-al-masarawi/",
       "inLanguage": "ar",
       "mainEntity": {
-       "@id": "https://sakinaquran.net/reciters/ahmad-al-masarawi/#person"
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/ahmad-al-masarawi/#person",
+       "name": "أحمد عيسى المعصراوي",
+       "alternateName": [
+        "المعصراوي",
+        "الشيخ أحمد عيسى المعصراوي"
+       ]
       },
       "isPartOf": {
        "@type": "WebSite",
        "name": "سكينة قرآن",
        "url": "https://sakinaquran.net/"
       }
-     },
-     {
-      "@type": "Person",
-      "@id": "https://sakinaquran.net/reciters/ahmad-al-masarawi/#person",
-      "name": "أحمد عيسى المعصراوي",
-      "alternateName": [
-       "المعصراوي",
-       "الشيخ أحمد عيسى المعصراوي"
-      ]
      },
      {
       "@type": "BreadcrumbList",
@@ -54610,22 +54544,19 @@
       "url": "https://sakinaquran.net/reciters/abdullah-khayyat/",
       "inLanguage": "ar",
       "mainEntity": {
-       "@id": "https://sakinaquran.net/reciters/abdullah-khayyat/#person"
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/abdullah-khayyat/#person",
+       "name": "عبدالله خياط",
+       "alternateName": [
+        "عبدالله خياط",
+        "الشيخ عبدالله خياط"
+       ]
       },
       "isPartOf": {
        "@type": "WebSite",
        "name": "سكينة قرآن",
        "url": "https://sakinaquran.net/"
       }
-     },
-     {
-      "@type": "Person",
-      "@id": "https://sakinaquran.net/reciters/abdullah-khayyat/#person",
-      "name": "عبدالله خياط",
-      "alternateName": [
-       "عبدالله خياط",
-       "الشيخ عبدالله خياط"
-      ]
      },
      {
       "@type": "BreadcrumbList",
@@ -55184,22 +55115,19 @@
       "url": "https://sakinaquran.net/reciters/abdullah-basfar/",
       "inLanguage": "ar",
       "mainEntity": {
-       "@id": "https://sakinaquran.net/reciters/abdullah-basfar/#person"
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/abdullah-basfar/#person",
+       "name": "عبدالله بصفر",
+       "alternateName": [
+        "عبدالله بصفر",
+        "الشيخ عبدالله بصفر"
+       ]
       },
       "isPartOf": {
        "@type": "WebSite",
        "name": "سكينة قرآن",
        "url": "https://sakinaquran.net/"
       }
-     },
-     {
-      "@type": "Person",
-      "@id": "https://sakinaquran.net/reciters/abdullah-basfar/#person",
-      "name": "عبدالله بصفر",
-      "alternateName": [
-       "عبدالله بصفر",
-       "الشيخ عبدالله بصفر"
-      ]
      },
      {
       "@type": "BreadcrumbList",
@@ -55758,22 +55686,19 @@
       "url": "https://sakinaquran.net/reciters/adel-al-kalbani/",
       "inLanguage": "ar",
       "mainEntity": {
-       "@id": "https://sakinaquran.net/reciters/adel-al-kalbani/#person"
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/adel-al-kalbani/#person",
+       "name": "عادل الكلباني",
+       "alternateName": [
+        "عادل الكلباني",
+        "الشيخ عادل الكلباني"
+       ]
       },
       "isPartOf": {
        "@type": "WebSite",
        "name": "سكينة قرآن",
        "url": "https://sakinaquran.net/"
       }
-     },
-     {
-      "@type": "Person",
-      "@id": "https://sakinaquran.net/reciters/adel-al-kalbani/#person",
-      "name": "عادل الكلباني",
-      "alternateName": [
-       "عادل الكلباني",
-       "الشيخ عادل الكلباني"
-      ]
      },
      {
       "@type": "BreadcrumbList",
@@ -56332,22 +56257,19 @@
       "url": "https://sakinaquran.net/reciters/muhammad-al-muhaisni/",
       "inLanguage": "ar",
       "mainEntity": {
-       "@id": "https://sakinaquran.net/reciters/muhammad-al-muhaisni/#person"
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/muhammad-al-muhaisni/#person",
+       "name": "محمد المحيسني",
+       "alternateName": [
+        "محمد المحيسني",
+        "الشيخ محمد المحيسني"
+       ]
       },
       "isPartOf": {
        "@type": "WebSite",
        "name": "سكينة قرآن",
        "url": "https://sakinaquran.net/"
       }
-     },
-     {
-      "@type": "Person",
-      "@id": "https://sakinaquran.net/reciters/muhammad-al-muhaisni/#person",
-      "name": "محمد المحيسني",
-      "alternateName": [
-       "محمد المحيسني",
-       "الشيخ محمد المحيسني"
-      ]
      },
      {
       "@type": "BreadcrumbList",
@@ -56906,22 +56828,19 @@
       "url": "https://sakinaquran.net/reciters/abdulbari-al-thubaiti/",
       "inLanguage": "ar",
       "mainEntity": {
-       "@id": "https://sakinaquran.net/reciters/abdulbari-al-thubaiti/#person"
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/abdulbari-al-thubaiti/#person",
+       "name": "عبدالبارئ الثبيتي",
+       "alternateName": [
+        "عبدالبارئ الثبيتي",
+        "الشيخ عبدالبارئ الثبيتي"
+       ]
       },
       "isPartOf": {
        "@type": "WebSite",
        "name": "سكينة قرآن",
        "url": "https://sakinaquran.net/"
       }
-     },
-     {
-      "@type": "Person",
-      "@id": "https://sakinaquran.net/reciters/abdulbari-al-thubaiti/#person",
-      "name": "عبدالبارئ الثبيتي",
-      "alternateName": [
-       "عبدالبارئ الثبيتي",
-       "الشيخ عبدالبارئ الثبيتي"
-      ]
      },
      {
       "@type": "BreadcrumbList",
@@ -57480,22 +57399,19 @@
       "url": "https://sakinaquran.net/reciters/hussain-al-sheikh/",
       "inLanguage": "ar",
       "mainEntity": {
-       "@id": "https://sakinaquran.net/reciters/hussain-al-sheikh/#person"
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/hussain-al-sheikh/#person",
+       "name": "حسين آل الشيخ",
+       "alternateName": [
+        "حسين آل الشيخ",
+        "الشيخ حسين آل الشيخ"
+       ]
       },
       "isPartOf": {
        "@type": "WebSite",
        "name": "سكينة قرآن",
        "url": "https://sakinaquran.net/"
       }
-     },
-     {
-      "@type": "Person",
-      "@id": "https://sakinaquran.net/reciters/hussain-al-sheikh/#person",
-      "name": "حسين آل الشيخ",
-      "alternateName": [
-       "حسين آل الشيخ",
-       "الشيخ حسين آل الشيخ"
-      ]
      },
      {
       "@type": "BreadcrumbList",
@@ -58054,22 +57970,19 @@
       "url": "https://sakinaquran.net/reciters/al-shahat-muhammad-anwar/",
       "inLanguage": "ar",
       "mainEntity": {
-       "@id": "https://sakinaquran.net/reciters/al-shahat-muhammad-anwar/#person"
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/al-shahat-muhammad-anwar/#person",
+       "name": "الشحات محمد أنور",
+       "alternateName": [
+        "الشحات محمد أنور",
+        "الشيخ الشحات محمد أنور"
+       ]
       },
       "isPartOf": {
        "@type": "WebSite",
        "name": "سكينة قرآن",
        "url": "https://sakinaquran.net/"
       }
-     },
-     {
-      "@type": "Person",
-      "@id": "https://sakinaquran.net/reciters/al-shahat-muhammad-anwar/#person",
-      "name": "الشحات محمد أنور",
-      "alternateName": [
-       "الشحات محمد أنور",
-       "الشيخ الشحات محمد أنور"
-      ]
      },
      {
       "@type": "BreadcrumbList",
@@ -58628,22 +58541,19 @@
       "url": "https://sakinaquran.net/reciters/mahmoud-al-khesht/",
       "inLanguage": "ar",
       "mainEntity": {
-       "@id": "https://sakinaquran.net/reciters/mahmoud-al-khesht/#person"
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/mahmoud-al-khesht/#person",
+       "name": "محمود الخشت",
+       "alternateName": [
+        "محمود الخشت",
+        "الشيخ محمود الخشت"
+       ]
       },
       "isPartOf": {
        "@type": "WebSite",
        "name": "سكينة قرآن",
        "url": "https://sakinaquran.net/"
       }
-     },
-     {
-      "@type": "Person",
-      "@id": "https://sakinaquran.net/reciters/mahmoud-al-khesht/#person",
-      "name": "محمود الخشت",
-      "alternateName": [
-       "محمود الخشت",
-       "الشيخ محمود الخشت"
-      ]
      },
      {
       "@type": "BreadcrumbList",
@@ -59202,22 +59112,19 @@
       "url": "https://sakinaquran.net/reciters/hajjaj-al-hindawi/",
       "inLanguage": "ar",
       "mainEntity": {
-       "@id": "https://sakinaquran.net/reciters/hajjaj-al-hindawi/#person"
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/hajjaj-al-hindawi/#person",
+       "name": "حجاج الهنداوي",
+       "alternateName": [
+        "حجاج الهنداوي",
+        "الشيخ حجاج الهنداوي"
+       ]
       },
       "isPartOf": {
        "@type": "WebSite",
        "name": "سكينة قرآن",
        "url": "https://sakinaquran.net/"
       }
-     },
-     {
-      "@type": "Person",
-      "@id": "https://sakinaquran.net/reciters/hajjaj-al-hindawi/#person",
-      "name": "حجاج الهنداوي",
-      "alternateName": [
-       "حجاج الهنداوي",
-       "الشيخ حجاج الهنداوي"
-      ]
      },
      {
       "@type": "BreadcrumbList",
