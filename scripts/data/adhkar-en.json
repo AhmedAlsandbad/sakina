@@ -1,0 +1,602 @@
+{
+ "_meta": {
+  "source": "OpenDua dataset v0.0.5 (https://opendua.org), by Ihsan Labs at the Human Development Fund. Based on Hisn al-Muslim by Sa'id ibn Ali ibn Wahf al-Qahtani. OpenDua editorial text and dataset structure are licensed CC BY 4.0. OpenDua makes no ownership claim over the underlying religious texts.",
+  "method": "Each English translation/transliteration matched to the Arabic text already on Sakina by normalized-text similarity >=0.80, or manually verified as the same Hisn al-Muslim chapter entry (istikhara, food, dreams). Unmatched fragments carry no translation rather than a guessed one. Quranic surahs 112-114 use Pickthall via Tanzil, as on the surah pages.",
+  "fetched": "2026-12-17"
+ },
+ "categories": {
+  "waking-up": [
+   {
+    "translation": "All praise is for Allah who gave us life after having taken it from us and unto Him is the resurrection.",
+    "transliteration": "Al-ḥamdu li-llāhi alladhī aḥyānā baʿda mā amātanā, wa ilayhi an-nushūr",
+    "entry": "entry-000001"
+   },
+   {
+    "translation": "All praise is for Allah who restored to me my health and returned my soul and has allowed me to remember Him.",
+    "transliteration": "Al-ḥamdu li-llāhi alladhī ʿāfānī fī jasadī, waradda ʿalayya rūḥī, wa adhina ly bi-dhikrih",
+    "entry": "entry-000003"
+   },
+   {
+    "translation": "None has the right to be worshipped except Allah, alone without associate, to Him belongs sovereignty and praise and He is over all things wholly capable. How perfect Allah is, and all praise is for Allah, and none has the right to be worshipped except Allah, Allah is the greatest and there is no power nor might except with Allah, The Most High, The Supreme. O my Lord forgive me",
+    "transliteration": "Lā ilāha illā llāhu waḥdahu lā sharyka lahu, lahu l-mulku walahu l-ḥamdu, wahuwa ʿalā kulli shayʾin qadīrun, subḥāna llāhi, wa-l-ḥamdu li-llāhi, walā ilāha illā llāhu, wa-llāhu akbaru, walā ḥawla walā quwwata illā bi-llāhi l-ʿaliyyi l-ʿaẓīmi, rabbi ighfr lī",
+    "entry": "entry-000002"
+   },
+   {
+    "translation": "190 In the creation of the heavens and the earth, and in the alternation of night and day, are signs for people of understanding. 191 They remember Allah while standing, sitting, and lying on their sides, and they reflect on the creation of the heavens and the earth: “Our Lord, You did not create this without purpose. Glory be to You; protect us from the punishment of the Fire.” 192 “Our Lord, anyone You admit to the Fire is truly disgraced, and the wrongdoers will have no helpers.” 193 “Our Lord, we heard a caller inviting people to faith: ‘Believe in your Lord,’ and we believed. Our Lord, forgive our sins, erase our misdeeds, and let us die among the righteous.” 194 “Our Lord, grant us what You promised through Your messengers, and do not disgrace us on the Day of Resurrection. You never break Your promise.” 195 Their Lord answered them: “I will never let the work of any of you be lost, whether male or female; you are from one another. I will erase the misdeeds of those who emigrated, were driven from their homes, were harmed in My cause, fought, or were killed, and I will admit them to gardens beneath which rivers flow—a reward from Allah. With Allah is the finest reward.” 196 Do not be deceived by the freedom with which the disbelievers move through the land. 197 It is only a brief enjoyment; then Hell will be their home—and what a miserable resting place. 198 But those who are mindful of their Lord will have gardens beneath which rivers flow, where they will remain: a welcome from Allah. What is with Allah is better for the righteous. 199 Among the People of the Scripture are those who believe in Allah, in what was revealed to you, and in what was revealed to them. They humble themselves before Allah and do not trade Allah’s revelations for a small price. Their reward is with their Lord; Allah is swift in reckoning. 200 Believers, be steadfast, outdo one another in steadfastness, remain ready, and be mindful of Allah so that you may succeed.",
+    "transliteration": "Inna fī khalqi as-samawāti wa-l-ʾarḍi wa ikhtilāfi l-layli wa an-nahāri lāyātin lʾūlī l-ʾlbābi alladhīna yadhkurūna llāha qiyāman wa quʿūdan wa ʿalaya junūbihim wa yatafakkarūna fī khalqi as-samawāti wa-l-ʾarḍi rabbanā mā khalaqta hādhā bāṭilan subḥānaka fa qinā ʿadhāba an-nāri rabbanā innaka man tudkhili an-nāra faqad akhzaytahu wamā li-lẓẓālimīna min anṣārin rrabbanā innanā samiʿnā munādīan yunādī li-lʾīmāni an āminū bi-rabbikum fa āmannā rabbanā fa ighfir lanā dhunūbanā wa kaffir ʿannā sayyiʾātinā wa tawaffanā maʿa l-ʾbrāri rabbanā wa ātinā mā wa ʿadttanā ʿalā rusulika walā tukhzinā yawma l-qiyāmati innaka lā tukhlifu l-mīʿāda fa istajāba lahum rabbuhum annī lā uḍīʿu ʿamala ʿāmilin mminkum mmin dhakarin aw unthā baʿḍukum mmin baʿḍin fa alladhīna hājarū wa ukhrijū min diyārihim wa ūdhū fī sabīlī wa qātalū wa qutilū lʾukaffiranna ʿanhum sayyiʾātihim wa lʾudkhilannahum jannātin tajrī min taḥtihā l-ʾanhāru thawāban mmin ʿindi llāhi wa-llāhu ʿindahu ḥusnu ath-thawābi lā yaghurrannaka taqallubu alladhīna ka-fa rū fī l-bilādi matāʿun qalīlun thumma maʾwāhum jahannamu wa biʾsa l-mihādu lākini alladhīna ttaqaw rabbahum lahum jannātun tajrī min taḥtihā l-ʾanhāru khālidīna fīhā nuzulan mmin ʿindi llāhi wamā ʿinda llāhi khayrun llilʾabrāri waʾinna min ahli l-kitābi laman yuʾminu bi-llāhi wamā unzila ilaykum wamā unzila ilayhim khāshiʿīna li-llāhi lā yashtarūna bi-āyāti llāhi thamanan qalīlan ūlaʾika lahum ajruhum ʿinda rabbihim inna llāha sarīʿu l-ḥisābi yā ayyuhā alladhīna āmanū iṣbirū wa ṣābirū wa rābiṭū wāttaqū llāha laʿallakum tufliḥūn",
+    "entry": "entry-000004"
+   }
+  ],
+  "wudu": [
+   {
+    "translation": "In the name of Allah.",
+    "transliteration": "Bismi llāh",
+    "entry": "entry-000012"
+   },
+   {
+    "translation": "I bear witness that none has the right to be worshipped except Allah, alone without partner, and I bear witness that Muhammad is His slave and Messenger.",
+    "transliteration": "Ashhadu an lā ilāha illā llāhu waḥdahu lā sharīka lahu wa ashhadu anna muḥammadan ʿabduhu wa rasūluh..",
+    "entry": "entry-000013"
+   },
+   {
+    "translation": "O Allah, make me of those who return to You often in repentance and make me of those who remain clean and pure.",
+    "transliteration": "Allāhumma ijʿalnī mina at-tawwābīna wa ijʿalnī mina l-mutaṭahhirīn",
+    "entry": "entry-000014"
+   },
+   {
+    "translation": "How perfect You are O Allah, and I praise You, I bear witness that none has the right to be worshipped except You, I seek Your forgiveness and turn in repentance to You.",
+    "transliteration": "Subḥnaka llāhumma wa bi-ḥamdika, ashhadu an lā ilāha illā anta, astaghfiruka wa atwbu ilayk",
+    "entry": "entry-000015"
+   }
+  ],
+  "home": [
+   {
+    "translation": "O Allah, I take refuge with You lest I should stray or be led astray, or slip or be tripped, or oppress or be oppressed, or behave foolishly or be treated foolishly.",
+    "transliteration": "Allāhumma innī aʿūdhu bika an aḍilla, aw uḍalla, aw azilla, aw uzalla, aw aẓlima, aw uẓlama, aw ajhala, aw yujhala ʿalayya",
+    "entry": "entry-000017"
+   },
+   {
+    "translation": "In the name of Allah, I place my trust in Allah, and there is no might nor power except with Allah.",
+    "transliteration": "Bismi llāhi, tawakkaltu ʿalā llāhi, walā ḥawla walā quwwata illā bi-llāh",
+    "entry": "entry-000016"
+   },
+   {
+    "translation": "In the name of Allah we enter and in the name of Allah we leave, and upon our Lord we place our trust.",
+    "transliteration": "Bismi llāhi wa lajnā, wa bismi llāhi kharajnā, wa ʿalā llāhi rabbinā tawakkalnā, thumma li-yusallim ʿalā ahlih",
+    "entry": "entry-000018"
+   }
+  ],
+  "mosque": [
+   {
+    "translation": "‘O Allaah, place within my heart light; and upon my tongue light; and within my ears light; and within my eyes light; and place above me light; and beneath me light; and on my right light; and on my left light; and in front of me light; and behind me light; and place light within my soul; and augment light for me; and greaten light for me; and grant me light and make me light. O Allaah, bestow upon me light; and place light in my tendons; and light in my flesh; and light in my blood; and in light in my hair and light in my skin.’ [O Allaah, place light for me in my grave and light in my bones]. [And increase me with light and increase me with light and increase me with light]. [And grant me light upon light.]’",
+    "transliteration": "Allāhumma ijʿal fī qalbī nūran, wa fī li-sānī nūran, wa fī samʿī nūran, wa fī baṣarī nūran, wamin fawqī nūran, wamin taḥtī nūran, waʿan yamīnī nūran, waʿan shimālī nūran, wamin amāmī nūran, wamin khalfī nūran, wa ijʿal fī nafsī nūran, wa aʿẓim lī nūran, wa ʿaẓẓim lī nūran, wa ijʿal lī nūran, wa ijʿalnī nūran, allāhumma aʿṭinī nūran, wa ijʿal fī ʿaṣabī nūran, wa fī laḥmī nūran, wa fī damī nūran, wa fī shaʿrī nūran, wa fī basharī nūran allāhumma ijʿal lī nūran fī qabrī... wa nūran fī ʿiẓāmī wa zidnī nūran, wa zidnī nūran, wa zidnī nūran wahab lī nūran ʿalā nūr",
+    "entry": "entry-000019"
+   },
+   {
+    "translation": null,
+    "transliteration": null,
+    "entry": null
+   },
+   {
+    "translation": null,
+    "transliteration": null,
+    "entry": null
+   },
+   {
+    "translation": null,
+    "transliteration": null,
+    "entry": null
+   },
+   {
+    "translation": null,
+    "transliteration": null,
+    "entry": null
+   },
+   {
+    "translation": null,
+    "transliteration": null,
+    "entry": null
+   },
+   {
+    "translation": "In the name of Allah, and prayers and peace be upon the Messenger of Allah. O Allah, I ask You from Your favour. O Allah, guard me from the accursed devil.",
+    "transliteration": "Bismi llāhi wa aṣ-ṣlātu wa as-salāmu ʿalā rasūli llāhi, allāhumma innī asʾaluka min faḍlik, allāhumma iʿṣimnī mina ash-shayṭāni ar-rajīm",
+    "entry": "entry-000021"
+   }
+  ],
+  "adhan": [
+   {
+    "translation": "‘One repeats just as the mu-aththin one who calls to prayer says, except when he says: Hayya ʿAlas-salah or hayya ʿAlal-falah ‘come to prayer, come to success’ instead, one should say: ‘There is no might nor power except with Allah.’",
+    "transliteration": "Lā ḥawla walā quwwata illā bi-llāh",
+    "entry": "entry-000022"
+   },
+   {
+    "translation": "‘And I too bear witness that none has the right to be worshipped except Allah, alone, without partner, and that Muhammad is His salve and Messenger. I am pleased with Allah as a Lord, and Muhammad as a Messenger and Islam as a religion.’",
+    "transliteration": "Wa anā ashhadu an lā ilāha illā llāhu waḥdahu lā sharīka lahu waʾanna muḥammadan ʿabduhu wa rasūluhu, raḍītu bi-llāhi rabbā, wa bi-muḥammadin rasūlan, wa bi-l-ʾislāmi dīnā",
+    "entry": "entry-000023"
+   },
+   {
+    "translation": "‘One should then send prayers on the Prophet sal-Allaahu'alayhe wa sallam after answering the call of the mu. adhdhin’.",
+    "transliteration": null,
+    "entry": "entry-000024"
+   },
+   {
+    "translation": "‘O Allah, Owner of this perfect call and Owner of this prayer to be performed, bestow upon Muhammad al-waseelah and al-fadeelah and send him upon a praised platform which You have promised him. Verily, You never fail in Your promise.’",
+    "transliteration": "Allāhumma rabba hādhihi ad-daʿwati at-tāmmati, wa aṣ-ṣalāti l-qāʾimati, āti muḥammadan al-wasīlata wa-l-faḍīlata, wa ibʿathhu maqāmā maḥmūdan alladhī wa ʿadtahu, innaka lā tukhlifu l-mīʿād",
+    "entry": "entry-000025"
+   },
+   {
+    "translation": "One should also supplicate for himself during the time between the athan and the iqamah as supplication at such time is not rejected.",
+    "transliteration": null,
+    "entry": "entry-000026"
+   }
+  ],
+  "istikhara": [
+   {
+    "translation": "On the authority of Jabir Ibn ʿAbdullah, he said:’The Prophet would instruct us to pray for guidance in all of our concerns, just as he would teach us a chapter from the Quran. He would say’ If any of you intends to undertake a matter then let him pray two supererogatory units two rakʿah nafilah of prayer and after which he should supplicate: ‘O Allah, I seek Your counsel by Your knowledge and by Your power I seek strength and I ask You from Your immense favour, for verily You are able while I am not and verily You know while I do not and You are the Knower of the unseen. O Allah, if You know this affair {{need}} to be good for me in relation to my religion, my life, and end, then decree and facilitate it for me, and bless me with it, and if You know this affair to be ill for me towards my religion, my life, and end, then remove it from me and remove me from it, and decree for me what is good wherever it be and make me satisfied with such.",
+    "transliteration": "Allāhumma innī astakhīruka bi-ʿilmika, wa astaqdiruka bi-qudratika, wa asʾaluka min faḍlika l-ʿaẓīmi; fa innaka taqdiru walā aqdiru, wa taʿlamu walā aʿlamu, wa anta ʿallāmu l-ghuyūbi, allāhumma in kunta taʿlamu anna hādhā l-ʾmra {{need}} khayrun lī fī dīnī wa maʿāshī wa ʿāqibati amrī fa iqdurhu lī wa yassirhu lī thmma bārik lī fīhi, waʾin kunta taʿlamu anna hādhā l-ʾamra sharrun lī fī dīnī wa maʿāshī wa ʿāqibati amrī fa iṣrifhu ʿannī wa iṣrifnī ʿanhu wa iqdur liya l-khayra ḥaythu kāna, thumma arḍinī bih",
+    "entry": "entry-000074"
+   }
+  ],
+  "anxiety-sorrow": [
+   {
+    "translation": "O Allah, I am Your servant, son of Your servant, son of Your maidservant, my forelock is in Your hand i.e. You have total mastery over, Your command over me is forever executed and Your decree over me is just. I ask You by every name belonging to You which You named Yourself with, or revealed in Your Book, or You taught to any of Your creation, or You have preserved in the knowledge of the unseen with You, that You make the Quran the life of my heart and the light of my breast, and a departure for my sorrow and a release for my anxiety.",
+    "transliteration": "Allāhumma innī ʿabduka, ibnu ʿabdika, ibnu amatika, nāṣiyatī bi-yadika, māḍin fīa ḥukmuka, ʿadlun fīa qaḍāʾuka, asʾaluka bikulli ismin huwa laka, sammayta bihi nafsaka, aw anzaltahu fī kitābika, aw ʿallamtahu aḥadan min khalqika, awi istaʾtharta bihi fī ʿilmi l-ghaybi ʿindaka, an tajʿala l-qurʾāna rabīʿa qalbī, wa nūra ṣadrī, wa jalāʾa ḥuznī, wa dhahāba hammī",
+    "entry": "entry-000120"
+   },
+   {
+    "translation": "O Allah, I take refuge in You from anxiety and sorrow, weakness and laziness, miserliness and cowardice, the burden of debts and from being over powered by men.",
+    "transliteration": "Allāhumma innī aʿūdhu bika mina l-hammi wa-l-ḥazani, wa-l-ʿajzi wa-l-kasali, wa-l-bukhli wa-l-jubni, wa ḍalaʿi ad-dayni wa ghalabati ar-rijāl",
+    "entry": "entry-000137"
+   }
+  ],
+  "distress": [
+   {
+    "translation": "None has the right to be worshipped except Allah Forbearing. None has the right to be worshipped except Allah, Lord of the magnificent throne. None has the right to be worshipped except Allah, Lord of the heavens, Lord of the Earth and Lord of the noble throne.",
+    "transliteration": "Lā ilāha illā llāhu l-ʿaẓīmu l-ḥalīmu, lā ilāha illā llāhu rabbu l-ʿarshi l-ʿaẓīmi, lā ilāha illā llāhu rabbu as-samawāti warabbu l-ʾarḍi warabbu l-ʿarshi l-karīm",
+    "entry": "entry-000122"
+   },
+   {
+    "translation": "O Allah, it is Your mercy that I hope for, so do not leave me in charge of my affairs even for a blink of an eye and rectify for me all of my affairs. None has the right to be worshipped except You.",
+    "transliteration": "Allāhumma raḥmataka arjū, falā takilnī ilā nafsī ṭarfata ʿaynin, wa aṣliḥ lī shaʾnī kullahu, lā ilāha illā ant",
+    "entry": "entry-000123"
+   },
+   {
+    "translation": "None has the right to be worshipped except You. How perfect You are, verily I was among the wrong-doers.",
+    "transliteration": "Lā ilāha illā anta subḥānaka innī kuntu mina aẓ-ẓlimīn",
+    "entry": "entry-000124"
+   },
+   {
+    "translation": "Allah, Allah is my Lord, I do not associate anything with Him.",
+    "transliteration": "Allāhu llāhu rabbī lā ushriku bihi shayʾā",
+    "entry": "entry-000125"
+   }
+  ],
+  "debt": [
+   {
+    "translation": "O Allah, make what is lawful enough for me, as opposed to what is unlawful, and spare me by Your grace, of need of others.",
+    "transliteration": "Allāhumma ikfinī bi-ḥalālika ʿan ḥarāmika, wa aghninī bi-faḍliki ʿamman siwāk",
+    "entry": "entry-000136"
+   },
+   {
+    "translation": "O Allah, I take refuge in You from anxiety and sorrow, weakness and laziness, miserliness and cowardice, the burden of debts and from being over powered by men.",
+    "transliteration": "Allāhumma innī aʿūdhu bika mina l-hammi wa-l-ḥazani, wa-l-ʿajzi wa-l-kasali, wa-l-bukhli wa-l-jubni, wa ḍalaʿi ad-dayni wa ghalabati ar-rijāl",
+    "entry": "entry-000137"
+   }
+  ],
+  "food": [
+   {
+    "translation": "Before eating, say: In the name of Allah.",
+    "transliteration": "Bismi llāh",
+    "entry": "entry-000178"
+   },
+   {
+    "translation": "When Allah provides you with food, say: O Allah, bless it for us and provide us with food better than it.",
+    "transliteration": "Allāhumma bārik lanā fīhi wa aṭʿimnā khayran minh",
+    "entry": "entry-000179"
+   },
+   {
+    "translation": "All praise is for Allah who fed me this and provided it for me without any might nor power from myself.",
+    "transliteration": "Al-ḥamdu li-llāhi alladhī aṭʿamanī hādhā, wa razaqanīhi, min ghayri ḥawlin minnī walā quwwah",
+    "entry": "entry-000180"
+   },
+   {
+    "translation": "Allah be praised with an abundant beautiful blessed praise, a never-ending praise, a praise which we will never bid farewell to and an indispensable praise, He is our Lord. There are other views as regards to the understanding of this supplication, from them: Allah be praised with an abundant beautiful blessed praise. He is The One Who is sufficient, feeds and is not fed. The One Who is longed for, along with that which is with Him and The One Who is needed, He is our Lord.",
+    "transliteration": "Al-ḥamdu li-llāhi ḥamdan ka-thīran ṭayyiban mubārakan fīhi, ghayra makfiyyin walā muwaddaʿin, walā mustaghnayan ʿanhu rabbanā",
+    "entry": "entry-000181"
+   }
+  ],
+  "travel": [
+   {
+    "translation": "In the name of Allah and all praise is for Allah. How perfect He is, the One Who has placed this transport at our service and we ourselves would not have been capable of that, and to our Lord is our final destiny. All praise is for Allah, All praise is for Allah, All praise is for Allah, Allah is the greatest, Allah is the greatest, Allah is the greatest. How perfect You are, O Allah, verily I have wronged my soul, so forgive me, for surely none can forgive sins except You.",
+    "transliteration": "Bismi llāhi, wa-l-ḥamdu li-llāhi subḥāna alladhī sakhkhara lanā hādhā wamā kunnā lahu muqrinīna, wa innā ilā rabbinā lamunqalibūna l-ḥamdu li-llāhi, al-ḥamdu li-llāhi, al-ḥamdu li-llāhi, allāhu akbaru, allāhu akbaru, allāhu akbaru, subḥānaka llāhumma innī ẓalamtu nafsī fa ighfir lī; fa innahu lā yaghfiru adh-dhunūba illā ant",
+    "entry": "entry-000206"
+   },
+   {
+    "translation": "Allah is the Greatest, Allah is the Greatest, Allah is the Greatest. Glory be to the One who has subjected this to us, though we could never have managed it ourselves. Surely, to our Lord we will return. O Allah, we ask You on this journey of ours for righteousness and piety, and for deeds that please You. O Allah, make this journey easy for us and shorten its distance. O Allah, You are the Companion on the journey and the One who watches over the family. O Allah, I seek refuge in You from the hardship of travel, from distressing sights, and from returning to find harm in our wealth or family. When returning, recite the travel supplication again and add: We return, repent, worship, and praise our Lord.",
+    "transliteration": null,
+    "entry": "entry-000207"
+   },
+   {
+    "translation": "Ibn ʿUmar reported that the Messenger of Allah on return from a battle or from performing the pilgrimage would say at every high point: Allah is the greatest, Allah is the greatest, Allah is the greatest. and then he would say: None has the right to be worshipped except Allah, alone, without partner. To Him belongs all sovereignty and praise, and He is over all things omnipotent. We return, repent, worship and praise our Lord. Allah fulfilled His promise, aided His Servant, and single-handedly defeated the allies.",
+    "transliteration": "Lā ilāha illā llāhu waḥdahu lā sharīka lahu, lahu l-mulku, walahu l-ḥamdu, wahuwa ʿalā kulli shayʾin qadīrun, āyibūna, tāʾibūna, ʿābidūna, li-rabbin ḥāmidūna, ṣadaqa llāhu waʿdahu, wa naṣara ʿabdahu, wa hazama l-ʾaḥzba waḥdah",
+    "entry": "entry-000217"
+   }
+  ],
+  "entering-market": [
+   {
+    "translation": "None has the right to be worshipped except Allah, alone, without partner, to Him belongs all sovereignty and praise. He gives life and causes death, and He is living and does not die. In His hand is all good and He is over all things, omnipotent.",
+    "transliteration": "Lā ilāha illā llāhu waḥdahu lā sharīka lahu, lahu l-mulku, walahu l-ḥamdu, yuḥyī wa yumītu, wahuwa ḥayyun lʾi yamūtu, bi-yadihi l-khayru, wahuwa ʿalā kulli shayʾin qadīr",
+    "entry": "entry-000209"
+   }
+  ],
+  "rain": [
+   {
+    "translation": "O Allah, may it be a beneficial rain cloud.",
+    "transliteration": "Allāhumma ṣayyiban nāfiʿā",
+    "entry": "entry-000172"
+   },
+   {
+    "translation": "We have been given rain by the grace and mercy of Allah.",
+    "transliteration": "Muṭirnā bi-faḍli llāhi wa raḥmatih",
+    "entry": "entry-000173"
+   }
+  ],
+  "visiting-sick": [
+   {
+    "translation": "Never mind, may it the sickness be a purification, if Allah wills.",
+    "transliteration": "Lā bʾsa ṭahūrun in shāʾa llāh",
+    "entry": "entry-000147"
+   },
+   {
+    "translation": "I ask Allah The Supreme, Lord of the magnificent throne to cure you’. 7times he the sick person will be cured.",
+    "transliteration": "Asʾalu llāha l-ʿaẓyma rabba l-ʿarshi l-ʿaẓīmi an yashfyak",
+    "entry": "entry-000148"
+   }
+  ],
+  "condolence": [
+   {
+    "translation": "Indeed, to Allah belongs what He has taken, and to Him belongs what He has given. Everything with Him has an appointed term. So let her be patient and seek Allah’s reward. The final two Arabic verbs address a woman. Adjust their forms for the person being addressed.",
+    "transliteration": "Inna li-llāhi mā akhadha, walahu mā aʿṭā, wakullu shayʾin ʿindahu bi-ajalin musammā... faltaṣbir waltaḥtasib",
+    "entry": "entry-000162"
+   },
+   {
+    "translation": "Or say: May Allah increase your reward, comfort you in your bereavement, and forgive your deceased. This is also good.",
+    "transliteration": "Aʿẓama llāhu ajraka, wa aḥsana ʿazāʾaka, wa ghafara li-mayyitik",
+    "entry": "entry-000162"
+   }
+  ],
+  "anger": [
+   {
+    "translation": "I take refuge with Allah from the accursed devil.",
+    "transliteration": "Aʿūdhu bi-llāhi mina ash-shayṭāni ar-rajīm",
+    "entry": "entry-000193"
+   }
+  ],
+  "dreams": [
+   {
+    "translation": "[ Spit on your left three times Spit: A form of spitting comprising mainly of air with little spittle - Seek refuge in Allah from shaytan and the evil of what you saw Three Times - Do not relate it to anyone - Turn and sleep on the opposite side to which you were sleeping on previously. - Get up and pray if you so desire. ]",
+    "transliteration": null,
+    "entry": "entry-000114"
+   },
+   {
+    "translation": null,
+    "transliteration": null,
+    "entry": null
+   },
+   {
+    "translation": null,
+    "transliteration": null,
+    "entry": null
+   },
+   {
+    "translation": null,
+    "transliteration": null,
+    "entry": null
+   },
+   {
+    "translation": "Get up and pray if you so desire.",
+    "transliteration": null,
+    "entry": "entry-000115"
+   }
+  ],
+  "qunut-witr": [
+   {
+    "translation": "O Allah, guide me along with those whom You have guided, pardon me along with those whom You have pardoned, be an ally to me along with those whom You are an ally to and bless for me that which You have bestowed. Protect me from the evil You have decreed for verily You decree and none can decree over You. For surety, he whom you show allegiance to is never abased and he whom You take as an enemy is never honoured and mighty. O our Lord, Blessed and Exalted are You.",
+    "transliteration": "Allāhumma ihdinī fīman hadayta, wa ʿāfinī fīman ʿāfayta, wa tawallanī fīman tawallayta, wa bārik lī fīmā aʿṭayta, wa qinī sharra mā qaḍayta; fa innaka taqḍī walā yuqḍā ʿalayka, innahu lā yadhillu man wa-l-yta, walā yaʿizzu man ʿādayta tabrakta rabban wa taʿālayt",
+    "entry": "entry-000116"
+   },
+   {
+    "translation": "O Allah, I take refuge within Your pleasure from Your displeasure and within Your pardon from Your punishment, and I take refuge in You from You. I cannot enumerate Your praise. You are as You have praised Yourself.",
+    "transliteration": "Allāhumma innī aʿūdhu bi-riḍāka min sakhaṭika, wa bi-muʿāfātika min ʿuqūbatika, wa aʿūdhu bika minka, lā uḥṣī thanāʾan ʿalayka, anta kamā athnayta ʿalā nafsik",
+    "entry": "entry-000117"
+   },
+   {
+    "translation": "O Allah, it is You we worship, and unto You we pray and prostrate, and towards You we hasten and You we serve. We hope for Your mercy and fear Your punishment, verily Your punishment will fall upon the disbelievers. O Allah, we seek Your aid and ask Your pardon, we praise You with all good and do not disbelieve in You. We believe in You and submit unto You, and we disown and reject those who disbelieve in You.",
+    "transliteration": "Allāhumma iyyāka nʿbudu, walaka nuṣallī wa nasjudu, wa ilayka nasʿā wa naḥfidu, narjū raḥmataka, wa nakhshā ʿadhābaka, inna ʿadhābaka bi-l-kāfirīna mulḥaq. allāhumma innā nastaʿynuka, wa nastaghfiruka, wa nuthnī ʿalayka l-khayra, walā nakfuruka, wa nuʾminu bika, wa nakhḍaʿu laka, wa nakhlaʿu man yakfruk",
+    "entry": "entry-000118"
+   }
+  ],
+  "salawat": [
+   {
+    "translation": "The Prophet PBUH said: ‘Whoever sends a prayer upon me, Allah sends ten upon him.",
+    "transliteration": null,
+    "entry": "entry-000219"
+   },
+   {
+    "translation": "He PBUH also said: ‘Do not take my grave as a place of habitual ceremony. Send prayers upon me, for verily your prayers reach me wherever you are.",
+    "transliteration": null,
+    "entry": "entry-000220"
+   },
+   {
+    "translation": "He PBUH also said: ‘A miser is one whom when I am mentioned to him, fails to send prayers upon me.",
+    "transliteration": null,
+    "entry": "entry-000221"
+   },
+   {
+    "translation": "The Prophet [PBUH] said: 'Indeed Allah has angels who roam the earth and they convey to me the greetings or prayers of peace of my'Ummah nation.",
+    "transliteration": null,
+    "entry": "entry-000222"
+   },
+   {
+    "translation": "The Prophet [PBUH] said: 'No one sends greetings or prayers of peace upon me but Allah returns my soul to me so that I may return his greetings",
+    "transliteration": null,
+    "entry": "entry-000223"
+   }
+  ],
+  "istighfar": [
+   {
+    "translation": "The Messenger of Allah said: ‘By Allah, I seek forgiveness and repent to Allah, more than seventy times a day.",
+    "transliteration": null,
+    "entry": "entry-000248"
+   },
+   {
+    "translation": "He also said: ‘O People, Repent! Verily I repent to Allah, a hundred times a day.",
+    "transliteration": null,
+    "entry": "entry-000249"
+   },
+   {
+    "translation": "He also said: ‘Whoever says: I seek Allah’s forgiveness, besides whom, none has the right to be worshipped except He, The Ever Living, The Self-Subsisting and Supporter of all, and I turn to Him in repentance. Allah would forgive him even if he was one who fled during the advance of an army.",
+    "transliteration": "Astaghfiru llāha l-ʿaẓyma alladhī lā ilāha illā huwa l-ḥayyu l-qayywumu wa atūbu ilayh",
+    "entry": "entry-000250"
+   },
+   {
+    "translation": "He said: ‘The nearest the Lord comes to His servant is in the middle of the night, so if you are able to be of those who remember Allah at that time, then be so.",
+    "transliteration": null,
+    "entry": "entry-000251"
+   },
+   {
+    "translation": "He also said: ‘The nearest a servant is to his Lord is when he is prostrating, so supplicate much therein.",
+    "transliteration": null,
+    "entry": "entry-000252"
+   },
+   {
+    "translation": "He also said: ‘verily my heart becomes preoccupied, and verily I seek Allah’s forgiveness a hundred times a day.",
+    "transliteration": null,
+    "entry": "entry-000253"
+   }
+  ],
+  "morning": [
+   {
+    "translation": "Allah—there is no deity except Him, the Ever-Living, the Sustainer of all. Neither drowsiness nor sleep overtakes Him. Everything in the heavens and on the earth belongs to Him. Who can intercede with Him except by His permission? He knows what lies before people and what lies beyond them, while they grasp nothing of His knowledge except what He wills. His Kursi extends over the heavens and the earth, and preserving them does not tire Him. He is the Most High, the Magnificent.",
+    "transliteration": "Allāhu lā ilāha illā huwa l-ḥayyu l-qayyūmu lā taʾkhudhuhu sinatun walā nawmun llahu mā fī as-samawāti wamā fī l-ʾarḍi man dhā alladhī yashfaʿu ʿindahu illā bi-idhnihi yaʿlamu mā bayna aydīhim wamā khalfahum walā yuḥīṭūna bi-shayʾin mmin ʿilmihi illā bimā shāʾ wasiʿa kursiyyuhu as-samawāti wa-l-ʾarḍa walā yaʾūduhu ḥifẓuhumā wahuwa l-ʿaliyyu l-ʿaẓīm",
+    "entry": "entry-000100"
+   },
+   {
+    "translation": "Say: He is Allah, the One! Allah, the eternally Besought of all! He begetteth not nor was begotten. And there is none comparable unto Him.",
+    "transliteration": null,
+    "entry": "pickthall-112"
+   },
+   {
+    "translation": "Say: I seek refuge in the Lord of the Daybreak From the evil of that which He created; From the evil of the darkness when it is intense, And from the evil of malignant witchcraft, And from the evil of the envier when he envieth.",
+    "transliteration": null,
+    "entry": "pickthall-113"
+   },
+   {
+    "translation": "Say: I seek refuge in the Lord of mankind, The King of mankind, The god of mankind, From the evil of the sneaking whisperer, Who whispereth in the hearts of mankind, Of the jinn and of mankind.",
+    "transliteration": null,
+    "entry": "pickthall-114"
+   },
+   {
+    "translation": "We have entered the morning, and all sovereignty belongs to Allah. All praise is for Allah. None has the right to be worshipped except Allah alone, without partner. To Him belong all sovereignty and praise, and He has power over all things. My Lord, I ask You for the good of this day and what follows it. I seek refuge in You from the evil of this day and what follows it. My Lord, I seek refuge in You from laziness and the evils of old age. My Lord, I seek refuge in You from punishment in the Fire and punishment in the grave.",
+    "transliteration": "Aṣbaḥnā wa aṣbaḥa l-mulku li-llāhi wa-l-ḥamdu li-llāhi, lā ilāha illā llāhu waḥdahu lā sharīka lahu, lahu l-mulku walahu l-ḥamdu wahuwa ʿalā kulli shayʾin qadīrun, rabbi asʾaluka khayra mā fī hādhā l-yawmi wa khayra mā baʿdahu wa aʿūdhu bika min sharri mā fī hādhā l-yawmi washarri mā baʿdahu, rabbi aʿūdhu bika mina l-kasali wa sūʾi l-kibari, rabbi aʿūdhu bika min ʿadhābin fī an-nāri wa ʿadhābin fī l-qabr",
+    "entry": "entry-000077"
+   },
+   {
+    "translation": "O Allah, by You we enter the morning, and by You we enter the evening. By You we live and by You we die, and to You is the resurrection.",
+    "transliteration": "Allāhumma bika aṣbaḥnā, wabika amsaynā, wabika naḥyā, wabika namūtu, wa ilayka an-nushūr",
+    "entry": "entry-000078"
+   },
+   {
+    "translation": "O Allah, You are my Lord, none has the right to be worshipped except You, You created me and I am Your servant and I abide to Your covenant and promise as best I can, I take refuge in You from the evil of which I have committed. I acknowledge Your favour upon me and I acknowledge my sin, so forgive me, for verily none can forgive sin except You.",
+    "transliteration": "Allāhumma anta rabbī lā ilāha illā anta, khalaqtanī wa anā ʿabduka, wa anā ʿalā ʿahdika wa waʿdika mā istaṭaʿtu, aʿūdhu bika min sharri mā ṣanaʿtu, abūʾu laka bi-niʿmatika ʿalayya, wa abūʾu bi-dhanbī fa ighfir lī fa innahu lā yaghfiru adh-dhunwba illā ant",
+    "entry": "entry-000079"
+   },
+   {
+    "translation": "O Allah, grant my body health, O Allah, grant my hearing health, O Allah, grant my sight health. None has the right to be worshipped except You. O Allah, I take refuge with You from disbelief and poverty, and I take refuge with You from the punishment of the grave. None has the right to be worshipped except You.",
+    "transliteration": "Allāhumma ʿāfinī fī badanī, allāhumma ʿāfinī fī samʿī, allāhumma ʿāfinī fī baṣarī, lā ilāha illā ant. allāhumma innī aʿūdhu bika mina l-kufri, wa-l-faqri, wa aʿūdhu bika min ʿadhābi l-qabri, lā ilāha illā ant",
+    "entry": "entry-000082"
+   },
+   {
+    "translation": "O Allah, I ask You for pardon and well-being in this life and the next. O Allah, I ask You for pardon and well-being in my religious and worldly affairs, and my family and my wealth. O Allah, veil my weaknesses and set at ease my dismay. O Allah, preserve me from the front and from behind and on my right and on my left and from above, and I take refuge with You lest I be swallowed up by the earth.",
+    "transliteration": "Allāhumma innī asʾaluka l-ʿafwa wa-l-ʿāfiyata fī ad-dunyā wa-l-ʾākhirati, allāhumma innī asʾaluka l-ʿafwa wa-l-ʿāfiyata: fī dīnī wa dunyāya wa ahlī, wa mālī, allāhumma istur ʿawrātī, wa āmin rawʿātī, allāhumma iḥfaẓnī min bayni yadayya, wamin khalfī, waʿan yamīnī, waʿan shimālī, wamin fawqī, wa aʿūdhu bi-ʿaẓamatika an ughtāla min taḥtī",
+    "entry": "entry-000084"
+   },
+   {
+    "translation": "In the name of Allah with whose name nothing is harmed on earth nor in the heavens, and He is the All-Hearing, the All-Knowing.",
+    "transliteration": "Bismi llāhi alladhī lā yaḍurru maʿa ismihi shayʾun fī l-ʾarḍi walā fī as-smāʾi wahuwa as-samīʿu l-ʿalīm",
+    "entry": "entry-000086"
+   },
+   {
+    "translation": "I am pleased with Allah as Lord, with Islam as religion, and with Muhammad as Prophet.",
+    "transliteration": "Raḍītu bi-llāhi rabbā, wa bi-l-ʾislāmi dīnan, wa bi-muḥammadin ṣallā llāh ʿalayhi wa sallam nabīā",
+    "entry": "entry-000087"
+   },
+   {
+    "translation": "O Ever Living, O Self-Subsisting and Supporter of all, by Your mercy I seek assistance, rectify for me all of my affairs and do not leave me to myself, even for the blink of an eye.",
+    "transliteration": "Yā ḥayyu yā qayyūmu bi-raḥmatika astaghythu aṣliḥ lī shaʾniya kullahu walā takilnī ilā nafsī ṭarfata ʿayn",
+    "entry": "entry-000088"
+   },
+   {
+    "translation": "How perfect Allah is and I praise Him by the number of His creation and His pleasure, and by the weight of His throne, and the ink of His words.",
+    "transliteration": "Subḥāna llāhi wa bi-ḥamdihi: ʿadada khalqihi, wa riḍā nafsihi, wa zinata ʿarshihi, wa midāda ka-li-mātih",
+    "entry": "entry-000094"
+   },
+   {
+    "translation": "How perfect Allah is and I praise Him.",
+    "transliteration": "Subḥāna llāhi wa bi-ḥamdih",
+    "entry": "entry-000091"
+   },
+   {
+    "translation": "None has the right to be worshipped except Allah, alone, without partner, to Him belongs all sovereignty and praise, and He is over all things omnipotent.",
+    "transliteration": "Lā ilāha illā llāhu, waḥdahu lā sharīka lahu, lahu l-mulku walahu l-ḥamdu wahuwa ʿalā kulli shayʾin qadīr",
+    "entry": "entry-000093"
+   },
+   {
+    "translation": "‘I seek Allaah’s forgiveness and I turn to Him in repentance.’",
+    "transliteration": "Astaghfiru llāha wa atūbu ilayh",
+    "entry": "entry-000096"
+   }
+  ],
+  "evening": [
+   {
+    "translation": "Allah—there is no deity except Him, the Ever-Living, the Sustainer of all. Neither drowsiness nor sleep overtakes Him. Everything in the heavens and on the earth belongs to Him. Who can intercede with Him except by His permission? He knows what lies before people and what lies beyond them, while they grasp nothing of His knowledge except what He wills. His Kursi extends over the heavens and the earth, and preserving them does not tire Him. He is the Most High, the Magnificent.",
+    "transliteration": "Allāhu lā ilāha illā huwa l-ḥayyu l-qayyūmu lā taʾkhudhuhu sinatun walā nawmun llahu mā fī as-samawāti wamā fī l-ʾarḍi man dhā alladhī yashfaʿu ʿindahu illā bi-idhnihi yaʿlamu mā bayna aydīhim wamā khalfahum walā yuḥīṭūna bi-shayʾin mmin ʿilmihi illā bimā shāʾ wasiʿa kursiyyuhu as-samawāti wa-l-ʾarḍa walā yaʾūduhu ḥifẓuhumā wahuwa l-ʿaliyyu l-ʿaẓīm",
+    "entry": "entry-000100"
+   },
+   {
+    "translation": "Say: He is Allah, the One! Allah, the eternally Besought of all! He begetteth not nor was begotten. And there is none comparable unto Him.",
+    "transliteration": null,
+    "entry": "pickthall-112"
+   },
+   {
+    "translation": "Say: I seek refuge in the Lord of the Daybreak From the evil of that which He created; From the evil of the darkness when it is intense, And from the evil of malignant witchcraft, And from the evil of the envier when he envieth.",
+    "transliteration": null,
+    "entry": "pickthall-113"
+   },
+   {
+    "translation": "Say: I seek refuge in the Lord of mankind, The King of mankind, The god of mankind, From the evil of the sneaking whisperer, Who whispereth in the hearts of mankind, Of the jinn and of mankind.",
+    "transliteration": null,
+    "entry": "pickthall-114"
+   },
+   {
+    "translation": "We have entered the evening, and all sovereignty belongs to Allah. All praise is for Allah. None has the right to be worshipped except Allah alone, without partner. To Him belong all sovereignty and praise, and He has power over all things. My Lord, I ask You for the good of this night and what follows it. I seek refuge in You from the evil of this night and what follows it. My Lord, I seek refuge in You from laziness and the evils of old age. My Lord, I seek refuge in You from punishment in the Fire and punishment in the grave.",
+    "transliteration": "Amsaynā wa amsā l-mulku li-llāhi wa-l-ḥamdu li-llāhi, lā ilāha illā llāhu waḥdahu lā sharīka lahu, lahu l-mulku walahu l-ḥamdu wahuwa ʿalā kulli shayʾin qadīrun, rabbi asʾaluka khayra mā fī hādhihi l-laylati wa khayra mā baʿdahā, wa aʿūdhu bika min sharri mā fī hādhihi l-laylati washarri mā baʿdahā, rabbi aʿūdhu bika mina l-kasali wa sūʾi l-kibari, rabbi aʿūdhu bika min ʿadhābin fī an-nāri wa ʿadhābin fī l-qabr",
+    "entry": "entry-000077"
+   },
+   {
+    "translation": "O Allah, by You we enter the evening, and by You we enter the morning. By You we live and by You we die, and to You is our return.",
+    "transliteration": "Allāhumma bika amsaynā, wabika aṣbaḥnā, wabika naḥyā, wabika namūtu, wa ilayka l-maṣīr",
+    "entry": "entry-000078"
+   },
+   {
+    "translation": "O Allah, You are my Lord, none has the right to be worshipped except You, You created me and I am Your servant and I abide to Your covenant and promise as best I can, I take refuge in You from the evil of which I have committed. I acknowledge Your favour upon me and I acknowledge my sin, so forgive me, for verily none can forgive sin except You.",
+    "transliteration": "Allāhumma anta rabbī lā ilāha illā anta, khalaqtanī wa anā ʿabduka, wa anā ʿalā ʿahdika wa waʿdika mā istaṭaʿtu, aʿūdhu bika min sharri mā ṣanaʿtu, abūʾu laka bi-niʿmatika ʿalayya, wa abūʾu bi-dhanbī fa ighfir lī fa innahu lā yaghfiru adh-dhunwba illā ant",
+    "entry": "entry-000079"
+   },
+   {
+    "translation": "O Allah, grant my body health, O Allah, grant my hearing health, O Allah, grant my sight health. None has the right to be worshipped except You. O Allah, I take refuge with You from disbelief and poverty, and I take refuge with You from the punishment of the grave. None has the right to be worshipped except You.",
+    "transliteration": "Allāhumma ʿāfinī fī badanī, allāhumma ʿāfinī fī samʿī, allāhumma ʿāfinī fī baṣarī, lā ilāha illā ant. allāhumma innī aʿūdhu bika mina l-kufri, wa-l-faqri, wa aʿūdhu bika min ʿadhābi l-qabri, lā ilāha illā ant",
+    "entry": "entry-000082"
+   },
+   {
+    "translation": "O Allah, I ask You for pardon and well-being in this life and the next. O Allah, I ask You for pardon and well-being in my religious and worldly affairs, and my family and my wealth. O Allah, veil my weaknesses and set at ease my dismay. O Allah, preserve me from the front and from behind and on my right and on my left and from above, and I take refuge with You lest I be swallowed up by the earth.",
+    "transliteration": "Allāhumma innī asʾaluka l-ʿafwa wa-l-ʿāfiyata fī ad-dunyā wa-l-ʾākhirati, allāhumma innī asʾaluka l-ʿafwa wa-l-ʿāfiyata: fī dīnī wa dunyāya wa ahlī, wa mālī, allāhumma istur ʿawrātī, wa āmin rawʿātī, allāhumma iḥfaẓnī min bayni yadayya, wamin khalfī, waʿan yamīnī, waʿan shimālī, wamin fawqī, wa aʿūdhu bi-ʿaẓamatika an ughtāla min taḥtī",
+    "entry": "entry-000084"
+   },
+   {
+    "translation": "In the name of Allah with whose name nothing is harmed on earth nor in the heavens, and He is the All-Hearing, the All-Knowing.",
+    "transliteration": "Bismi llāhi alladhī lā yaḍurru maʿa ismihi shayʾun fī l-ʾarḍi walā fī as-smāʾi wahuwa as-samīʿu l-ʿalīm",
+    "entry": "entry-000086"
+   },
+   {
+    "translation": "I am pleased with Allah as Lord, with Islam as religion, and with Muhammad as Prophet.",
+    "transliteration": "Raḍītu bi-llāhi rabbā, wa bi-l-ʾislāmi dīnan, wa bi-muḥammadin ṣallā llāh ʿalayhi wa sallam nabīā",
+    "entry": "entry-000087"
+   },
+   {
+    "translation": "O Ever Living, O Self-Subsisting and Supporter of all, by Your mercy I seek assistance, rectify for me all of my affairs and do not leave me to myself, even for the blink of an eye.",
+    "transliteration": "Yā ḥayyu yā qayyūmu bi-raḥmatika astaghythu aṣliḥ lī shaʾniya kullahu walā takilnī ilā nafsī ṭarfata ʿayn",
+    "entry": "entry-000088"
+   },
+   {
+    "translation": "I take refuge in Allah’s perfect words from the evil He has created.",
+    "transliteration": "Aʿūdhu bi-ka-li-māti llāhi at-tāmmāti min sharri mā khalaq",
+    "entry": "entry-000097"
+   },
+   {
+    "translation": "How perfect Allah is and I praise Him.",
+    "transliteration": "Subḥāna llāhi wa bi-ḥamdih",
+    "entry": "entry-000091"
+   }
+  ],
+  "sleep": [
+   {
+    "translation": "Allah—there is no deity except Him, the Ever-Living, the Sustainer of all. Neither drowsiness nor sleep overtakes Him. Everything in the heavens and on the earth belongs to Him. Who can intercede with Him except by His permission? He knows what lies before people and what lies beyond them, while they grasp nothing of His knowledge except what He wills. His Kursi extends over the heavens and the earth, and preserving them does not tire Him. He is the Most High, the Magnificent.",
+    "transliteration": "Allāhu lā ilāha illā huwa l-ḥayyu l-qayyūmu lā taʾkhudhuhu sinatun walā nawmun llahu mā fī as-samawāti wamā fī l-ʾarḍi man dhā alladhī yashfaʿu ʿindahu illā bi-idhnihi yaʿlamu mā bayna aydīhim wamā khalfahum walā yuḥīṭūna bi-shayʾin mmin ʿilmihi illā bimā shāʾ wasiʿa kursiyyuhu as-samawāti wa-l-ʾarḍa walā yaʾūduhu ḥifẓuhumā wahuwa l-ʿaliyyu l-ʿaẓīm",
+    "entry": "entry-000100"
+   },
+   {
+    "translation": "285 The Messenger believes in what was revealed to him from his Lord, as do the believers. Each believes in Allah, His angels, His scriptures, and His messengers. “We make no distinction between any of His messengers.” They say, “We hear and obey. Our Lord, we seek Your forgiveness, and to You is the final return.” 286 Allah does not burden a soul beyond its capacity. It receives the good it earns and bears the evil it commits. “Our Lord, do not hold us to account if we forget or make a mistake. Our Lord, do not place upon us a burden like the one You placed upon those before us. Our Lord, do not burden us with what we cannot bear. Pardon us, forgive us, and have mercy on us. You are our Protector, so grant us victory over the disbelieving people.”",
+    "transliteration": "Āmana ar-rasūlu bimā unzila ilayhi min rrabbihi wa-l-muʾminūna kullun āmana bi-llāhi wa malʾāʾikatihi wa kutubihi wa rusulihi lā nufarriqu bayna aḥadin mmin rrusulihi wa qālū samiʿnā wa aṭaʿnā ghufrānaka rabbanā wa ilayka l-maṣīru lā yukallifu llāhu nafsan illā wusʿahā lahā mā ka-sabat wa ʿalayhā mā iktasabat rabbanā lā tuʾākhidhnā in nnasīnā aw akhṭaʾnā rabbanā walā taḥmil ʿalaynā iṣran kamā ḥamaltahu ʿalā alladhīna min qablinā rabbanā walā tuḥammilnā mā lā ṭāqata lanā bihi wa iʿfu ʿannā wa ighfir lanā wa irḥamnā anta mawlānā fānṣurnā ʿalā l-qawmi l-kāfirīn",
+    "entry": "entry-000101"
+   },
+   {
+    "translation": "Say: He is Allah, the One! Allah, the eternally Besought of all! He begetteth not nor was begotten. And there is none comparable unto Him.",
+    "transliteration": null,
+    "entry": "pickthall-112"
+   },
+   {
+    "translation": "Say: I seek refuge in the Lord of the Daybreak From the evil of that which He created; From the evil of the darkness when it is intense, And from the evil of malignant witchcraft, And from the evil of the envier when he envieth.",
+    "transliteration": null,
+    "entry": "pickthall-113"
+   },
+   {
+    "translation": "Say: I seek refuge in the Lord of mankind, The King of mankind, The god of mankind, From the evil of the sneaking whisperer, Who whispereth in the hearts of mankind, Of the jinn and of mankind.",
+    "transliteration": null,
+    "entry": "pickthall-114"
+   },
+   {
+    "translation": "In Your name O Allah, I live and die.",
+    "transliteration": "Bi-ismika llāhumma amūtu wa aḥyā",
+    "entry": "entry-000105"
+   },
+   {
+    "translation": "O Allah, I submit my soul unto You, and I entrust my affair unto You, and I turn my face towards You, and I totally rely on You, in hope and fear of You. Verily there is no refuge nor safe haven from You except with You. I believe in Your Book which You have revealed and in Your Prophet whom You have sent.",
+    "transliteration": "Allāhumma aslamtu nafsī ilayka, wa fawwaḍtu amrī ilayka, wa wajjahtu wajhī ilayka, wa aljaʾtu ẓahrī ilayka, raghbatan wa rahbatan ilayka, lā maljaʾa walā manjā minka illā ilayka, āmantu bi-kitābika alladhī anzalta, wa bi-nabiyyika alladhī arsalt",
+    "entry": "entry-000111"
+   }
+  ],
+  "after-prayer": [
+   {
+    "translation": "I ask Allah for forgiveness.",
+    "transliteration": "Astaghfiru llāh",
+    "entry": "entry-000066"
+   },
+   {
+    "translation": "O Allah, You are As-Salam and from You is all peace, blessed are You, O Possessor of majesty and honour.",
+    "transliteration": "Allāhumma anta as-salāmu, wa minka as-salāmu, tabārakta yā dhā l-jalāli wa-l-ʾikrām",
+    "entry": "entry-000066"
+   },
+   {
+    "translation": "Glory be to Allah.",
+    "transliteration": "Subḥāna llāh",
+    "entry": "entry-000106"
+   },
+   {
+    "translation": "All praise is for Allah.",
+    "transliteration": "Al-ḥamdu li-llāh",
+    "entry": "entry-000106"
+   },
+   {
+    "translation": "Allah is the Greatest.",
+    "transliteration": "Allāhu akbar",
+    "entry": "entry-000106"
+   },
+   {
+    "translation": "None has the right to be worshipped except Allah, alone, without partner, to Him belongs all sovereignty and praise, and He is over all things omnipotent.",
+    "transliteration": "Lā ilāha illā llāhu, waḥdahu lā sharīka lahu, lahu l-mulku walahu l-ḥamdu wahuwa ʿalā kulli shayʾin qadīr",
+    "entry": "entry-000093"
+   }
+  ]
+ }
+}

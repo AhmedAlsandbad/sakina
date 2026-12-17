@@ -137,7 +137,7 @@ Sakina Quran also has a full English section at https://sakinaquran.net/en/ (452
 - Does the text follow the recitation? Yes, wherever ayah timings exist for that exact recording (about 96.9% of files): the current ayah is highlighted, the text auto-scrolls, and tapping an ayah seeks to it. Timings are auto-produced by MP3Quran and may not be perfectly accurate; where none exist, plain text is shown with no fake highlight.
 - Mushaf: the Madinah Mushaf as its printed 604 pages, with surah/juz index, bookmarks, resume-where-you-left-off, fullscreen and listen-to-current-surah.
 - English translation: every English surah page shows the full Arabic text (Uthmani, Hafs, Tanzil CC BY 3.0) and the complete English translation by Mohammed Marmaduke William Pickthall (public domain, via Tanzil), verse by verse with verse numbers. Example: https://sakinaquran.net/en/surahs/al-kahf/#translation
-- Adhkar and prayer: morning, evening, sleep and after-prayer adhkar plus Hisn al-Muslim supplications (shown in Arabic with counts and sources), and prayer times fetched live per city with the calculation method shown.
+- Adhkar and prayer: morning, evening, sleep and after-prayer adhkar plus Hisn al-Muslim supplications (Arabic with English translation and transliteration, counts and sources), and prayer times fetched live per city with the calculation method shown.
 - Nature and limits: a personal sadaqa jariya project by Ahmed Gamal, dedicated to the memory of Fouad Murad, Mahasen Al-Sharqawi, Nadia Al-Qousi and Ahmed Al-Sayed. Not a fatwa body and not a medical service; ruqyah does not replace a doctor. Official social profiles: none yet.
 
 ### Key English URLs

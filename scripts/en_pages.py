@@ -12,10 +12,11 @@ Content rules:
   stream URLs, Mushaf pages, juz) come from registries.json, the Tanzil
   metadata and the Arabic page data, so the two languages never disagree.
 - The Quran text and the adhkar are shown in Arabic (lang="ar" dir="rtl");
-  nothing religious is machine-translated. The one English translation is
-  Pickthall's (public domain, via Tanzil, scripts/data/
-  quran-translation-pickthall.json), shown verse by verse on the surah
-  pages. Fadl hadith texts stay on the Arabic pages.
+  nothing religious is machine-translated. English translations are
+  Pickthall's Quran (public domain, via Tanzil) on the surah pages and
+  OpenDua's Hisn al-Muslim translation/transliteration (CC BY 4.0,
+  scripts/data/adhkar-en.json, matched text-by-text to the Arabic) on the
+  adhkar pages. Fadl hadith texts stay on the Arabic pages.
 """
 from __future__ import annotations
 
@@ -139,6 +140,8 @@ class Ctx:
         # page started in the previous surah: use first/last ayah ranges.
         self.adhkar = {c["slug"]: c for c in json.loads(
             (DATA / "adhkar-hisn.json").read_text(encoding="utf-8"))["categories"]}
+        self.adhkar_en = json.loads(
+            (DATA / "adhkar-en.json").read_text(encoding="utf-8"))["categories"]
 
     def sname(self, slug):
         return self.en["surahs"][slug]["name"]
@@ -766,19 +769,20 @@ def build_adhkar(ctx: Ctx) -> list[dict]:
         items, _ = handwritten_adhkar(ctx, slug)
         ctx.adhkar[slug] = {"texts": items}
     main = "".join(f'<a class="card" href="/en/adhkar/{s}/"><b>{esc(names[s])}</b>'
-                   f'<small>{len(ctx.adhkar[s]["texts"])} adhkar in Arabic, each with its count and source.</small></a>'
+                   f'<small>{len(ctx.adhkar[s]["texts"])} adhkar in Arabic with English translation, count and source.</small></a>'
                    for s in ADHKAR_MAIN)
     rest = "".join(f'<a class="card" href="/en/adhkar/{a["slug"]}/"><b>{esc(names[a["slug"]])}</b>'
-                   '<small>In Arabic, with the source and how many times to say it.</small></a>'
+                   '<small>In Arabic with English translation, source and count.</small></a>'
                    for a in ctx.reg["adhkar"] if a["slug"] not in ADHKAR_MAIN)
     pages = [make_page(
         ctx, path="en/adhkar", alt="adhkar", page_type="CollectionPage",
         title="Daily Adhkar: Morning, Evening and Sleep | Sakina",
-        description="Read the daily adhkar in Arabic: morning, evening, before sleep and after prayer, plus duas "
-                    "from Hisn al-Muslim, with a counter for the day.",
+        description="Read the daily adhkar in Arabic with English translation and transliteration: morning, evening, "
+                    "before sleep and after prayer, plus duas from Hisn al-Muslim, with a counter for the day.",
         h1="Daily Adhkar: Morning, Evening and Sleep",
         intro="<p>Read the daily adhkar with a counter that helps you keep track of how many times you have "
-              "said each one, and saves your progress for today. The adhkar are shown in their original Arabic.</p>",
+              "said each one, and saves your progress for today. Each dhikr is shown in its original Arabic "
+              "with an English translation and transliteration.</p>",
         body=(f'<div class="grid">{main}<a class="card" href="/en/quran-before-sleep/"><b>Quran before sleep</b>'
               '<small>Surahs and verses from the Sunnah, with audio and a sleep timer.</small></a></div>'
               f'<h2>Adhkar and duas from Hisn al-Muslim</h2><div class="grid">{rest}</div>'),
@@ -797,37 +801,53 @@ def build_adhkar(ctx: Ctx) -> list[dict]:
                 boxes.append(f'<div class="box"><h2>Listen to the {esc(name.lower())}, recited by Mishary Alafasy</h2>'
                              f'{audio(aud)}<p class="muted">Recording by Sheikh Mishary Alafasy from IslamHouse. '
                              'Nothing loads until you press play.</p></div>')
+        en_items = ctx.adhkar_en.get(slug, [])
+        assert len(en_items) == len(cat["texts"]), f"adhkar-en misaligned: {slug}"
         for i, t in enumerate(cat["texts"], 1):
             sid = t.get("id", f"dhikr-{i}")
             title = (f'<span lang="ar" dir="rtl">{esc(t["title_ar"])}</span>' if t.get("title_ar")
                      else f"{esc(name)} ({i})")
             text = t["text_ar"] if t.get("cls") else esc(t["text_ar"])  # hand-written text is already HTML
+            en = en_items[i - 1]
+            extra = ""
+            if en.get("transliteration"):
+                extra += f'<p class="muted"><i>{esc(en["transliteration"])}</i></p>'
+            if en.get("translation"):
+                extra += f'<p>{esc(en["translation"])}</p>'
             boxes.append(f'<section class="box" id="{esc(sid)}"><h2>{title}</h2>'
                          f'<p class="count">{count_en(t["count"])}</p>'
-                         f'<p class="{t.get("cls", "dhikr")}" lang="ar" dir="rtl">{text}</p>'
+                         f'<p class="{t.get("cls", "dhikr")}" lang="ar" dir="rtl">{text}</p>{extra}'
                          f'<p class="muted">Source: <span lang="ar" dir="rtl">{esc(t["reference_ar"])}</span></p></section>')
-        if main_cat:
-            boxes.append('<p class="muted">The adhkar are shown in their original Arabic, with how many times to say '
-                         'each one and its source in the books of hadith, without translation.</p>')
-        else:
-            boxes.append('<p class="muted">The texts are from the book Hisn al-Muslim (Fortress of the Muslim) by '
-                         'Dr. Said bin Ali bin Wahf Al-Qahtani, with its references as given in the book; the digital '
-                         'transcription is from the HisnElMuslim project under the MIT license. They are shown in '
-                         'Arabic without translation.</p>')
-        others = [(f"/en/adhkar/{o}/", names[o]) for o in ADHKAR_MAIN if o != slug][:3]
+        boxes.append('<p class="muted">Arabic texts are from Hisn al-Muslim (Fortress of the Muslim) by '
+                     'Dr. Said bin Ali bin Wahf Al-Qahtani, with references as given in the book. English '
+                     'translation and transliteration: OpenDua dataset v0.0.5 (opendua.org) by Ihsan Labs at '
+                     'the Human Development Fund, CC BY 4.0; Quranic surahs use Pickthall\'s translation.</p>')
+        related = {"morning": ["evening", "waking-up", "after-prayer"], "evening": ["morning", "sleep", "istighfar"],
+                   "sleep": ["evening", "dreams", "waking-up"], "after-prayer": ["morning", "evening", "istighfar"],
+                   "anxiety-sorrow": ["distress", "istighfar", "sleep"], "distress": ["anxiety-sorrow", "debt", "istighfar"],
+                   "debt": ["distress", "anxiety-sorrow", "istighfar"], "istighfar": ["salawat", "morning", "evening"],
+                   "salawat": ["istighfar", "adhan", "after-prayer"], "waking-up": ["morning", "sleep", "wudu"],
+                   "wudu": ["mosque", "adhan", "after-prayer"], "mosque": ["adhan", "wudu", "home"],
+                   "adhan": ["mosque", "after-prayer", "salawat"], "home": ["travel", "mosque", "entering-market"],
+                   "travel": ["home", "entering-market", "rain"], "food": ["home", "travel", "istighfar"],
+                   "rain": ["travel", "istighfar", "morning"], "visiting-sick": ["condolence", "distress", "istighfar"],
+                   "condolence": ["visiting-sick", "distress", "istighfar"], "anger": ["istighfar", "anxiety-sorrow", "salawat"],
+                   "dreams": ["sleep", "evening", "istighfar"], "qunut-witr": ["sleep", "istighfar", "after-prayer"],
+                   "istikhara": ["distress", "anxiety-sorrow", "istighfar"], "entering-market": ["travel", "home", "debt"]}
+        others = [(f"/en/adhkar/{o}/", names[o]) for o in related.get(slug, ADHKAR_MAIN) if o != slug][:3]
         n = len(cat["texts"])
         pages.append(make_page(
             ctx, path=f"en/adhkar/{slug}", alt=f"adhkar/{slug}",
-            title=(f"{name} in Arabic, with Count and Source | Sakina", f"{name} in Arabic | Sakina",
+            title=(f"{name} in Arabic with English Translation | Sakina", f"{name} with English Translation | Sakina",
                    f"{name} | Sakina"),
-            description=(f"{name}: {n} {'dhikr' if n == 1 else 'adhkar'} in full Arabic text{' from Hisn al-Muslim' if not main_cat else ''}, "
-                         "each with how many times to say it, its source, and a counter for today.",
-                         f"{name}: {n} {'dhikr' if n == 1 else 'adhkar'} in full Arabic text, each with how many "
-                         "times to say it and its source."),
+            description=(f"{name}: {n} {'dhikr' if n == 1 else 'adhkar'} in Arabic with English translation and "
+                         "transliteration, each with how many times to say it, its source, and a counter for today.",
+                         f"{name}: {n} {'dhikr' if n == 1 else 'adhkar'} in Arabic with English translation, "
+                         "count and source."),
             h1=name,
-            intro=(f"<p>{n} {'dhikr' if n == 1 else 'adhkar'} {'from Hisn al-Muslim ' if not main_cat else ''}in their original Arabic, each with "
-                   "how many times to say it and its source. Tap the counter under each one; your progress is "
-                   "kept for today.</p>"),
+            intro=(f"<p>{n} {'dhikr' if n == 1 else 'adhkar'} {'from Hisn al-Muslim ' if not main_cat else ''}in their original Arabic with English "
+                   "translation and transliteration, each with how many times to say it and its source. Tap the "
+                   "counter under each one; your progress is kept for today.</p>"),
             body="".join(boxes), trail=[HOME_TRAIL, ("/en/adhkar/", "Adhkar"), (None, name)],
             cta=CTA.format(text="The adhkar with a counter and daily reminders", href="/#adhkar"),
             links=[("/en/", "Sakina Quran"), ("/en/adhkar/", "Daily adhkar")] + others,

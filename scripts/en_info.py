@@ -257,7 +257,8 @@ def terms(ctx: Ctx) -> dict:
               '<li>Hisn al-Muslim adhkar and duas: from the book "Hisn al-Muslim min Adhkar al-Kitab wa al-Sunnah" '
               '(Fortress of the Muslim) by Dr Said bin Ali bin Wahf Al-Qahtani, in the digital edition of the '
               'HisnElMuslim project under the MIT licence, with each text\'s references kept as they appear in the '
-              'book.</li>'
+              'book. English translation and transliteration on the adhkar pages: OpenDua dataset v0.0.5 '
+              '(opendua.org) by Ihsan Labs at the Human Development Fund, CC BY 4.0.</li>'
               f'<li>Audio recitations: links from the {mp3} catalogue and other sources listed on the '
               '<a href="/en/sources/">sources page</a>; their rights belong to their owners.</li>'
               '<li>The <a href="/en/mushaf/">Madinah Mushaf</a> pages: from the King Fahd Complex for the Printing of '
@@ -370,7 +371,9 @@ def sources(ctx: Ctx) -> dict:
               'shows the Arabic text first on every surah page.</p>'
               '<p>The adhkar pages come from the book "Hisn al-Muslim" by Dr Said bin Ali bin Wahf Al-Qahtani, '
               'through the HisnElMuslim digital edition under the MIT licence, and each dhikr shows its references as '
-              'in the book. The virtues of a surah are only published where an authentic (sahih) or good (hasan) '
+              'in the book. The English translation and transliteration shown with the adhkar are from the '
+              'OpenDua dataset v0.0.5 (opendua.org) by Ihsan Labs at the Human Development Fund, licensed '
+              'CC BY 4.0, matched text by text to the Arabic; Quranic surahs use Pickthall\'s translation. The virtues of a surah are only published where an authentic (sahih) or good (hasan) '
               'hadith supports them, with its source and grading; where no specific virtue is established, we '
               'publish no virtues section.</p>')
         + box("Prayer times",
