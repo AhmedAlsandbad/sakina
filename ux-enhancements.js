@@ -202,7 +202,7 @@
         url = `${origin}/?reciter=${item.rec}&moshaf=${item.moshaf}&surah=${item.n}` + (t ? `&t=${t}` : "") + "#quran";
       }
     } else if (key.startsWith("r:")) {
-      url = origin + "/ruqyah/";
+      url = origin + "https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-4/ruqyah/";
     } else if (key.startsWith("fatiha")) {
       url = origin + "/";
     }

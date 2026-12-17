@@ -72,7 +72,7 @@
     if (!("mediaSession" in navigator)) return;
     try {
       navigator.mediaSession.metadata = new MediaMetadata({ title: cards[idx].dataset.title, artist: "Sakina Quran",
-        artwork: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "/icon-512.png", sizes: "512x512", type: "image/png" }] });
+        artwork: [{ src: "https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-4/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "https://raw.githack.com/AhmedAlsandbad/sakina/preview-fs-dhikr-4/icon-512.png", sizes: "512x512", type: "image/png" }] });
     } catch (e) {}
   }
 
