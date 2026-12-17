@@ -114,6 +114,7 @@
     back: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.5 6.6v10.8L3.4 12zM20.4 6.6v10.8L12.3 12z"/></svg>',
     fwd: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.5 6.6v10.8L20.6 12zM3.6 6.6v10.8L11.7 12z"/></svg>',
     sliders: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>',
+    expand: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
     eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12C4 8.5 7.6 5.5 12 5.5s8 3 9.5 6.5c-1.5 3.5-5.1 6.5-9.5 6.5S4 15.5 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>',
     eyeOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c5 0 8.5 4.5 9.5 7-.4 1-1.2 2.3-2.3 3.5M6.4 6.5C4.4 7.9 3 10 2.5 12c1 2.5 4.5 7 9.5 7 1.7 0 3.2-.5 4.5-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>',
     book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7.5C10.2 5.8 7.6 5 4 5v13.5c3.6 0 6.2.8 8 2.5 1.8-1.7 4.4-2.5 8-2.5V5c-3.6 0-6.2.8-8 2.5z"/><path d="M12 7.5V21"/></svg>',
@@ -136,7 +137,7 @@
   }
 
   var stage, frame, surahEl, recEl, vWrap, vCard, vText, vMeta, pWrap, paper, pJuz, pSurah, pBox, pText, pNo,
-    pPrev, pNext, noteEl, progI, tCur, tDur, playBtn, modeBtn, panel, hintEl;
+    pPrev, pNext, noteEl, progI, tCur, tDur, playBtn, modeBtn, cleanBtn, panel, hintEl;
 
   function build() {
     stage = el("div", "stg", { id: "stage", role: "dialog", "aria-modal": "true", "aria-label": "وضع العرض", dir: "rtl" });
@@ -153,7 +154,8 @@
     var barEnd = el("div", "stg-bar-end");
     modeBtn = iconBtn("stg-ic stg-mode", "", "", "mode");
     barEnd.appendChild(modeBtn);
-    barEnd.appendChild(iconBtn("stg-ic", "إخفاء الأزرار للتصوير", SVG.eye, "clean"));
+    cleanBtn = iconBtn("stg-ic", "", "", "clean");
+    barEnd.appendChild(cleanBtn);
     barEnd.appendChild(iconBtn("stg-ic", "تخصيص الشكل", SVG.sliders, "custom"));
     bar.appendChild(barEnd);
     frame.appendChild(bar);
@@ -354,6 +356,9 @@
     if (cfg.hl === "auto") stage.style.removeProperty("--stg-hl"); else stage.style.setProperty("--stg-hl", cfg.hl);
     modeBtn.innerHTML = cfg.mode === "page" ? SVG.verse : SVG.book;
     modeBtn.setAttribute("aria-label", cfg.mode === "page" ? "عرض آية واحدة" : "عرض صفحة المصحف");
+    /* in page mode the same button opens the mushaf page on the whole screen */
+    cleanBtn.innerHTML = cfg.mode === "page" ? SVG.expand : SVG.eye;
+    cleanBtn.setAttribute("aria-label", cfg.mode === "page" ? "المصحف بالشاشة كلها" : "إخفاء الأزرار للتصوير");
     if (document.fonts && document.fonts.load) {
       document.fonts.load('32px "' + f.family + '"', "بسم").then(function () { if (open) refit(); }, function () {});
     }
@@ -719,7 +724,7 @@
     var avail = pBox.clientHeight;
     if (!(avail > 60)) return;
     var w = pBox.clientWidth || 340;
-    var max = Math.min(w * 0.075, 34) * (cfg.scale / 100), min = 11;
+    var max = (clean ? Math.min(w * 0.085, 42) : Math.min(w * 0.075, 34)) * (cfg.scale / 100), min = 11;
     var lo = min, hi = max, best = min;
     for (var i = 0; i < 9; i++) {
       var mid = (lo + hi) / 2;
@@ -824,7 +829,7 @@
     panel.hidden = true;
     stage.classList.remove("stg-custom");
     if (clean) {
-      hintEl.textContent = "اضغط على الشاشة لإظهار الأزرار";
+      hintEl.textContent = cfg.mode === "page" ? "اسحب لتقليب الصفحة، واضغط للرجوع" : "اضغط على الشاشة لإظهار الأزرار";
       hintEl.hidden = false;
       clearTimeout(hintTimer);
       hintTimer = setTimeout(function () { hintEl.hidden = true; }, 1600);

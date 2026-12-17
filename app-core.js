@@ -671,12 +671,12 @@ $("#shStageBtn").onclick = () => {
   if (!playerStageLoading) {
     if (!document.querySelector('link[data-sakina-player-stage]')) {
       const l = document.createElement("link");
-      l.rel = "stylesheet"; l.href = "/player-stage.css?v=6c54ccd8"; l.dataset.sakinaPlayerStage = "1";
+      l.rel = "stylesheet"; l.href = "/player-stage.css?v=55a78a6c"; l.dataset.sakinaPlayerStage = "1";
       document.head.appendChild(l);
     }
     playerStageLoading = loadPlayerText().then(() => new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-stage.js?v=ffa6f08a"; s.dataset.sakinaPlayerStage = "1";
+      s.src = "/player-stage.js?v=f85367a9"; s.dataset.sakinaPlayerStage = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     })).catch(() => { playerStageLoading = null; toast("تعذّر فتح وضع العرض"); });

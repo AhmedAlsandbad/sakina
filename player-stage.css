@@ -144,6 +144,14 @@ html.stg-open,html.stg-open body{overflow:hidden}
 .stg-clean .stg-pfoot{justify-content:center}
 .stg-clean.stg-nobar .stg-prog,.stg-clean.stg-nobar .stg-times{visibility:hidden}
 .stg-clean{cursor:none}
+/* page mode + hide: the mushaf page itself fills the whole screen, edge to edge */
+.stg[data-mode="page"].stg-clean .stg-frame{width:100vw;padding:0}
+.stg[data-mode="page"].stg-clean .stg-bg,.stg[data-mode="page"].stg-clean .stg-top,.stg[data-mode="page"].stg-clean .stg-foot,.stg[data-mode="page"].stg-clean .stg-brand,.stg[data-mode="page"].stg-clean .stg-note{display:none}
+.stg[data-mode="page"].stg-clean .stg-bar{position:absolute}
+.stg[data-mode="page"].stg-clean .stg-body{padding:0}
+.stg[data-mode="page"].stg-clean .stg-paper{border-radius:0;box-shadow:none;max-height:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.stg[data-mode="page"].stg-clean .stg-pbox{padding:12px max(18px,4vw) 6px}
+.stg[data-mode="page"].stg-clean .stg-ptext{max-width:42rem;margin:0 auto}
 .stg-hint{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:3;padding:10px 18px;border-radius:999px;background:rgba(0,0,0,.75);color:#fff;font-size:.88rem;white-space:nowrap;pointer-events:none;animation:stgIn .3s ease both}
 .stg-hint[hidden]{display:none}
 
