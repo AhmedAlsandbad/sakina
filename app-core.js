@@ -970,8 +970,40 @@ const CUSTOM_RECITERS = [
     list: Array.from({ length: 114 }, (_, i) => i + 1).filter(n => ![4, 6, 7, 70, 83].includes(n)),
     files: Object.fromEntries(Array.from({ length: 114 }, (_, i) => i + 1)
       .filter(n => n === 2 || (n >= 8 && n <= 11) || n >= 46)
-      .map(n => [n, String(n).padStart(3, "0") + (n === 2 ? "_3" : "_2") + ".mp3"])) }] }
+      .map(n => [n, String(n).padStart(3, "0") + (n === 2 ? "_3" : "_2") + ".mp3"])) }] },
+  /* Added 2026-12-17 at Mo's request, as selected clips: no complete surah
+     set exists for these three, so each listed surah plays one radio
+     recitation (a passage, not the whole surah), and the reciter card says
+     «مختارة». Only files whose names state the surah and ayat are used.
+     Al-Bahtimi and Shu'aisha: «التلاوات الإذاعية … الجزء الثالث» on
+     archive.org, CC BY-NC-ND 4.0. Ghalwash: the «eza3a» radio collection,
+     no license stated. All flagged on /sources/. */
+  { id: -109, name: "كامل يوسف البهتيمي", moshaf: [{ id: -1091, rewaya_id: 1, rw: "حفص عن عاصم", type: "تلاوات مختارة",
+    server: "https://archive.org/download/Tilawat-Sheikh-Kamel-Youssef-Al-Bahtimi-From-Egypt-Radio-Studio-Part3/",
+    ...clipSet({ 2: "البقرة 142-160", 3: "آل عمران 33-54", 4: "النساء 24-41", 5: "المائدة 67-85",
+      6: "الأنعام 13-36", 7: "الأعراف 65-89", 8: "الأنفال 22-44", 9: "التوبة 1-22", 13: "الرعد 19-38",
+      15: "الحجر 1-48 الثالثة", 16: "النحل 75-94", 17: "الإسراء 1-24", 21: "الأنبياء 29-61",
+      28: "القصص 12-28", 33: "الأحزاب 18-36", 39: "الزمر 53-75", 42: "الشورى 27-53 ",
+      46: "الأحقاف 1-21", 56: "الواقعة 1-91" }) }] },
+  { id: -110, name: "راغب مصطفى غلوش", moshaf: [{ id: -1101, rewaya_id: 1, rw: "حفص عن عاصم", type: "تلاوات مختارة",
+    server: "https://archive.org/download/GhalwashQuranEza3aCollection/",
+    ...clipSet({ 2: "RaghibAlbaqarah233-249Eza3a", 4: "RaghibAlnesaa88-101Eza3a", 6: "RaghibAlan3aam95-122Eza3a",
+      8: "RaghibAlanfal22-47Eza3a", 13: "RaghibAlra3dEza3a", 24: "RaghibAlnor35-57Eza3a",
+      56: "RaghibAlwaqe3a1-62Eza3a" }) }] },
+  { id: -111, name: "أبو العينين شعيشع", moshaf: [{ id: -1111, rewaya_id: 1, rw: "حفص عن عاصم", type: "تلاوات مختارة",
+    server: "https://archive.org/download/Tilawat-Sheikh-Abu-Al-Anin-Shaisha-From--Egypt-Radio-Studio-Part3/",
+    ...clipSet({ 2: "البقرة 124-141", 3: "آل عمران 93-110", 4: "النساء 1-12", 5: "المائدة 109-120",
+      6: "الأنعام 36-54", 10: "يونس 47-70", 12: "يوسف 53-70", 15: "الحجر 49-91", 16: "النحل 12-26",
+      17: "الإسراء 23-49", 19: "مريم 1-29", 25: "الفرقان 21-43 نسخة أفضل", 26: "الشعراء 121-180",
+      28: "القصص 1-22", 30: "الروم 1-27 نسخة أفضل", 33: "الأحزاب 1-19", 38: "ص 21-43",
+      47: "محمد 1-24 نسخة أخرى", 54: "القمر 1-40", 60: "الممتحنة 1-12 نسخة كاملة" }) }] }
 ];
+/* A clip moshaf from { surah: file name without .mp3 }: the sorted surah
+   list plus the URL-encoded file for each surah. */
+function clipSet(names) {
+  const list = Object.keys(names).map(Number).sort((a, b) => a - b);
+  return { list, files: Object.fromEntries(list.map(n => [n, encodeURIComponent(names[n] + ".mp3")])) };
+}
 /* A moshaf's audio file for surah n: NNN.mp3 under its server, unless the
    moshaf maps that surah to another file name in `files`. */
 function surahUrl(server, files, n) {
@@ -1001,7 +1033,7 @@ const SHELVES = [
   { key: "greats", rail: "#greatsRail", shelf: "#greatsShelf",
     ids: [54, 31, 102, 123, 92, 30, 4, 86, 74, 62, 217, 43, 21, 17, 221, 253, 61, 60, 160, 108, 49, 162] },
   { key: "pioneers", rail: "#pioneersRail", shelf: "#pioneersShelf",
-    ids: [241, 51, 118, 112, 125, 121, 106, 109, 76, 111, 37, 9, 77, 278, -103, -104, -105, -107, -108] }
+    ids: [241, 51, 118, 112, 125, 121, 106, 109, 76, 111, 37, 9, 77, 278, -103, -104, -105, -107, -108, -109, -110, -111] }
 ];
 let shelfIds = new Set(), picksIds = new Set();
 function recCard(r, sub) {
