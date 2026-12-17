@@ -4363,7 +4363,7 @@
     "@context": "https://schema.org",
     "@graph": [
      {
-      "@type": "WebPage",
+      "@type": "ProfilePage",
       "@id": "https://sakinaquran.net/reciters/abdullah-al-juhani/#webpage",
       "url": "https://sakinaquran.net/reciters/abdullah-al-juhani/",
       "name": "القرآن الكريم بصوت عبدالله عواد الجهني",
@@ -4371,6 +4371,15 @@
       "description": "استمع إلى تلاوات عبدالله عواد الجهني برواية حفص عن عاصم على سكينة قرآن، ومنها سور الكهف ويس والرحمن.",
       "isPartOf": {
        "@id": "https://sakinaquran.net/#website"
+      },
+      "mainEntity": {
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/abdullah-al-juhani/#person",
+       "name": "عبدالله عواد الجهني",
+       "alternateName": [
+        "عبدالله عواد الجهني",
+        "الشيخ عبدالله عواد الجهني"
+       ]
       }
      },
      {
@@ -4988,7 +4997,7 @@
     "@context": "https://schema.org",
     "@graph": [
      {
-      "@type": "WebPage",
+      "@type": "ProfilePage",
       "@id": "https://sakinaquran.net/reciters/abdullah-kamel/#webpage",
       "url": "https://sakinaquran.net/reciters/abdullah-kamel/",
       "name": "القرآن الكريم بصوت عبدالله كامل",
@@ -4996,6 +5005,15 @@
       "description": "استمع إلى تلاوات عبدالله كامل برواية حفص عن عاصم على سكينة قرآن، ومنها سور الكهف ويس والرحمن.",
       "isPartOf": {
        "@id": "https://sakinaquran.net/#website"
+      },
+      "mainEntity": {
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/abdullah-kamel/#person",
+       "name": "عبدالله كامل",
+       "alternateName": [
+        "عبدالله كامل",
+        "الشيخ عبدالله كامل"
+       ]
       }
      },
      {
@@ -6109,7 +6127,7 @@
     "@context": "https://schema.org",
     "@graph": [
      {
-      "@type": "WebPage",
+      "@type": "ProfilePage",
       "@id": "https://sakinaquran.net/reciters/abdulrahman-mossad/#webpage",
       "url": "https://sakinaquran.net/reciters/abdulrahman-mossad/",
       "name": "القرآن الكريم بصوت عبد الرحمن مسعد",
@@ -6117,6 +6135,15 @@
       "description": "استمع إلى تلاوات مختارة بصوت عبد الرحمن مسعد برواية حفص عن عاصم على سكينة قرآن، ١٢ سورة منها النبأ والأعلى.",
       "isPartOf": {
        "@id": "https://sakinaquran.net/#website"
+      },
+      "mainEntity": {
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/abdulrahman-mossad/#person",
+       "name": "عبد الرحمن مسعد",
+       "alternateName": [
+        "عبد الرحمن مسعد",
+        "الشيخ عبد الرحمن مسعد"
+       ]
       }
      },
      {
@@ -6597,7 +6624,7 @@
     "@context": "https://schema.org",
     "@graph": [
      {
-      "@type": "WebPage",
+      "@type": "ProfilePage",
       "@id": "https://sakinaquran.net/reciters/abu-bakr-al-shatri/#webpage",
       "url": "https://sakinaquran.net/reciters/abu-bakr-al-shatri/",
       "name": "القرآن الكريم بصوت أبو بكر الشاطري",
@@ -6605,6 +6632,15 @@
       "description": "استمع إلى تلاوات أبو بكر الشاطري برواية حفص عن عاصم على سكينة قرآن، ومنها سور الكهف ويس والرحمن.",
       "isPartOf": {
        "@id": "https://sakinaquran.net/#website"
+      },
+      "mainEntity": {
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/abu-bakr-al-shatri/#person",
+       "name": "أبو بكر الشاطري",
+       "alternateName": [
+        "أبو بكر الشاطري",
+        "الشيخ أبو بكر الشاطري"
+       ]
       }
      },
      {
@@ -7877,7 +7913,7 @@
     "@context": "https://schema.org",
     "@graph": [
      {
-      "@type": "WebPage",
+      "@type": "ProfilePage",
       "@id": "https://sakinaquran.net/reciters/ahmad-al-nufais/#webpage",
       "url": "https://sakinaquran.net/reciters/ahmad-al-nufais/",
       "name": "القرآن الكريم بصوت أحمد النفيس",
@@ -7885,6 +7921,15 @@
       "description": "استمع إلى تلاوات أحمد النفيس برواية حفص عن عاصم على سكينة قرآن، ومنها سور الكهف ومريم ويس.",
       "isPartOf": {
        "@id": "https://sakinaquran.net/#website"
+      },
+      "mainEntity": {
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/ahmad-al-nufais/#person",
+       "name": "أحمد النفيس",
+       "alternateName": [
+        "أحمد النفيس",
+        "الشيخ أحمد النفيس"
+       ]
       }
      },
      {
@@ -9675,7 +9720,7 @@
     "@context": "https://schema.org",
     "@graph": [
      {
-      "@type": "WebPage",
+      "@type": "ProfilePage",
       "@id": "https://sakinaquran.net/reciters/fares-abbad/#webpage",
       "url": "https://sakinaquran.net/reciters/fares-abbad/",
       "name": "القرآن الكريم بصوت فارس عباد",
@@ -9683,6 +9728,15 @@
       "description": "استمع إلى تلاوات فارس عباد برواية حفص عن عاصم على سكينة قرآن، ومنها سور يوسف ومريم والرحمن.",
       "isPartOf": {
        "@id": "https://sakinaquran.net/#website"
+      },
+      "mainEntity": {
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/fares-abbad/#person",
+       "name": "فارس عباد",
+       "alternateName": [
+        "فارس عباد",
+        "الشيخ فارس عباد"
+       ]
       }
      },
      {
@@ -10437,7 +10491,7 @@
     "@context": "https://schema.org",
     "@graph": [
      {
-      "@type": "WebPage",
+      "@type": "ProfilePage",
       "@id": "https://sakinaquran.net/reciters/hazza-al-balushi/#webpage",
       "url": "https://sakinaquran.net/reciters/hazza-al-balushi/",
       "name": "القرآن الكريم بصوت هزاع البلوشي",
@@ -10445,6 +10499,15 @@
       "description": "استمع إلى تلاوات هزاع البلوشي برواية حفص عن عاصم على سكينة قرآن، ومنها سور الكهف ومريم والرحمن.",
       "isPartOf": {
        "@id": "https://sakinaquran.net/#website"
+      },
+      "mainEntity": {
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/hazza-al-balushi/#person",
+       "name": "هزاع البلوشي",
+       "alternateName": [
+        "هزاع البلوشي",
+        "الشيخ هزاع البلوشي"
+       ]
       }
      },
      {
@@ -11062,7 +11125,7 @@
     "@context": "https://schema.org",
     "@graph": [
      {
-      "@type": "WebPage",
+      "@type": "ProfilePage",
       "@id": "https://sakinaquran.net/reciters/idrees-abkar/#webpage",
       "url": "https://sakinaquran.net/reciters/idrees-abkar/",
       "name": "القرآن الكريم بصوت إدريس أبكر",
@@ -11070,6 +11133,15 @@
       "description": "استمع إلى تلاوات إدريس أبكر برواية حفص عن عاصم على سكينة قرآن، ومنها سور يوسف والكهف ويس.",
       "isPartOf": {
        "@id": "https://sakinaquran.net/#website"
+      },
+      "mainEntity": {
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/idrees-abkar/#person",
+       "name": "إدريس أبكر",
+       "alternateName": [
+        "إدريس أبكر",
+        "الشيخ إدريس أبكر"
+       ]
       }
      },
      {
@@ -12063,13 +12135,22 @@
     "@context": "https://schema.org",
     "@graph": [
      {
-      "@type": "WebPage",
+      "@type": "ProfilePage",
       "@id": "https://sakinaquran.net/reciters/islam-sobhi/#webpage",
       "url": "https://sakinaquran.net/reciters/islam-sobhi/",
       "name": "إسلام صبحي - تلاوات القرآن الكريم",
       "inLanguage": "ar",
       "isPartOf": {
        "@id": "https://sakinaquran.net/#website"
+      },
+      "mainEntity": {
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/islam-sobhi/#person",
+       "name": "القرآن الكريم بصوت إسلام صبحي",
+       "alternateName": [
+        "القرآن الكريم بصوت إسلام صبحي",
+        "الشيخ القرآن الكريم بصوت إسلام صبحي"
+       ]
       }
      },
      {
@@ -13509,7 +13590,7 @@
     "@context": "https://schema.org",
     "@graph": [
      {
-      "@type": "WebPage",
+      "@type": "ProfilePage",
       "@id": "https://sakinaquran.net/reciters/khalid-al-jalil/#webpage",
       "url": "https://sakinaquran.net/reciters/khalid-al-jalil/",
       "name": "القرآن الكريم بصوت خالد الجليل",
@@ -13517,6 +13598,15 @@
       "description": "استمع إلى تلاوات خالد الجليل برواية حفص عن عاصم على سكينة قرآن، ومنها سور الكهف ويس والرحمن.",
       "isPartOf": {
        "@id": "https://sakinaquran.net/#website"
+      },
+      "mainEntity": {
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/khalid-al-jalil/#person",
+       "name": "خالد الجليل",
+       "alternateName": [
+        "خالد الجليل",
+        "الشيخ خالد الجليل"
+       ]
       }
      },
      {
@@ -14134,7 +14224,7 @@
     "@context": "https://schema.org",
     "@graph": [
      {
-      "@type": "WebPage",
+      "@type": "ProfilePage",
       "@id": "https://sakinaquran.net/reciters/khalid-al-qahtani/#webpage",
       "url": "https://sakinaquran.net/reciters/khalid-al-qahtani/",
       "name": "القرآن الكريم بصوت خالد القحطاني",
@@ -14142,6 +14232,15 @@
       "description": "استمع إلى تلاوات خالد القحطاني برواية حفص عن عاصم على سكينة قرآن، ومنها سور الكهف ويس والرحمن.",
       "isPartOf": {
        "@id": "https://sakinaquran.net/#website"
+      },
+      "mainEntity": {
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/khalid-al-qahtani/#person",
+       "name": "خالد القحطاني",
+       "alternateName": [
+        "خالد القحطاني",
+        "الشيخ خالد القحطاني"
+       ]
       }
      },
      {
@@ -19500,7 +19599,7 @@
     "@context": "https://schema.org",
     "@graph": [
      {
-      "@type": "WebPage",
+      "@type": "ProfilePage",
       "@id": "https://sakinaquran.net/reciters/muhammad-al-luhaidan/#webpage",
       "url": "https://sakinaquran.net/reciters/muhammad-al-luhaidan/",
       "name": "القرآن الكريم بصوت محمد اللحيدان",
@@ -19508,6 +19607,15 @@
       "description": "استمع إلى تلاوات محمد اللحيدان برواية حفص عن عاصم على سكينة قرآن، ومنها سور يوسف ويس والواقعة.",
       "isPartOf": {
        "@id": "https://sakinaquran.net/#website"
+      },
+      "mainEntity": {
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/muhammad-al-luhaidan/#person",
+       "name": "محمد اللحيدان",
+       "alternateName": [
+        "محمد اللحيدان",
+        "الشيخ محمد اللحيدان"
+       ]
       }
      },
      {
@@ -20780,7 +20888,7 @@
     "@context": "https://schema.org",
     "@graph": [
      {
-      "@type": "WebPage",
+      "@type": "ProfilePage",
       "@id": "https://sakinaquran.net/reciters/muhammad-jibreel/#webpage",
       "url": "https://sakinaquran.net/reciters/muhammad-jibreel/",
       "name": "القرآن الكريم بصوت محمد جبريل",
@@ -20788,6 +20896,15 @@
       "description": "استمع إلى تلاوات محمد جبريل برواية حفص عن عاصم على سكينة قرآن، ومنها سور الكهف ويس والرحمن.",
       "isPartOf": {
        "@id": "https://sakinaquran.net/#website"
+      },
+      "mainEntity": {
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/muhammad-jibreel/#person",
+       "name": "محمد جبريل",
+       "alternateName": [
+        "محمد جبريل",
+        "الشيخ محمد جبريل"
+       ]
       }
      },
      {
@@ -23191,7 +23308,7 @@
     "@context": "https://schema.org",
     "@graph": [
      {
-      "@type": "WebPage",
+      "@type": "ProfilePage",
       "@id": "https://sakinaquran.net/reciters/omar-bin-diaa-al-din/#webpage",
       "url": "https://sakinaquran.net/reciters/omar-bin-diaa-al-din/",
       "name": "القرآن الكريم بصوت عمر بن ضياء الدين",
@@ -23199,6 +23316,15 @@
       "description": "استمع إلى تلاوات عمر بن ضياء الدين المرتلة برواية حفص عن عاصم على سكينة قرآن، ٥١ سورة منها البقرة والكهف والملك.",
       "isPartOf": {
        "@id": "https://sakinaquran.net/#website"
+      },
+      "mainEntity": {
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/omar-bin-diaa-al-din/#person",
+       "name": "عمر بن ضياء الدين",
+       "alternateName": [
+        "عمر بن ضياء الدين",
+        "الشيخ عمر بن ضياء الدين"
+       ]
       }
      },
      {
@@ -23679,7 +23805,7 @@
     "@context": "https://schema.org",
     "@graph": [
      {
-      "@type": "WebPage",
+      "@type": "ProfilePage",
       "@id": "https://sakinaquran.net/reciters/raad-al-kurdi/#webpage",
       "url": "https://sakinaquran.net/reciters/raad-al-kurdi/",
       "name": "القرآن الكريم بصوت رعد محمد الكردي",
@@ -23687,6 +23813,15 @@
       "description": "استمع إلى تلاوات رعد محمد الكردي برواية حفص عن عاصم على سكينة قرآن، ومنها سور الكهف ويس والرحمن.",
       "isPartOf": {
        "@id": "https://sakinaquran.net/#website"
+      },
+      "mainEntity": {
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/raad-al-kurdi/#person",
+       "name": "رعد محمد الكردي",
+       "alternateName": [
+        "رعد محمد الكردي",
+        "الشيخ رعد محمد الكردي"
+       ]
       }
      },
      {
@@ -25263,7 +25398,7 @@
     "@context": "https://schema.org",
     "@graph": [
      {
-      "@type": "WebPage",
+      "@type": "ProfilePage",
       "@id": "https://sakinaquran.net/reciters/saad-al-ghamdi/#webpage",
       "url": "https://sakinaquran.net/reciters/saad-al-ghamdi/",
       "name": "القرآن الكريم بصوت سعد الغامدي",
@@ -25271,6 +25406,15 @@
       "description": "استمع إلى تلاوات سعد الغامدي برواية حفص عن عاصم على سكينة قرآن، ومنها سور الكهف ويس والرحمن.",
       "isPartOf": {
        "@id": "https://sakinaquran.net/#website"
+      },
+      "mainEntity": {
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/saad-al-ghamdi/#person",
+       "name": "سعد الغامدي",
+       "alternateName": [
+        "سعد الغامدي",
+        "الشيخ سعد الغامدي"
+       ]
       }
      },
      {
@@ -27176,7 +27320,7 @@
     "@context": "https://schema.org",
     "@graph": [
      {
-      "@type": "WebPage",
+      "@type": "ProfilePage",
       "@id": "https://sakinaquran.net/reciters/tawfeeq-al-sayegh/#webpage",
       "url": "https://sakinaquran.net/reciters/tawfeeq-al-sayegh/",
       "name": "القرآن الكريم بصوت توفيق الصايغ",
@@ -27184,6 +27328,15 @@
       "description": "استمع إلى تلاوات توفيق الصايغ برواية حفص عن عاصم على سكينة قرآن، ومنها سور الكهف ويس والرحمن.",
       "isPartOf": {
        "@id": "https://sakinaquran.net/#website"
+      },
+      "mainEntity": {
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/tawfeeq-al-sayegh/#person",
+       "name": "توفيق الصايغ",
+       "alternateName": [
+        "توفيق الصايغ",
+        "الشيخ توفيق الصايغ"
+       ]
       }
      },
      {
@@ -28486,7 +28639,7 @@
     "@context": "https://schema.org",
     "@graph": [
      {
-      "@type": "WebPage",
+      "@type": "ProfilePage",
       "@id": "https://sakinaquran.net/reciters/yasser-al-dosari/#webpage",
       "url": "https://sakinaquran.net/reciters/yasser-al-dosari/",
       "name": "القرآن الكريم بصوت ياسر الدوسري",
@@ -28494,6 +28647,15 @@
       "description": "استمع إلى تلاوات ياسر الدوسري برواية حفص عن عاصم على سكينة قرآن، ومنها سور الكهف ومريم ويس.",
       "isPartOf": {
        "@id": "https://sakinaquran.net/#website"
+      },
+      "mainEntity": {
+       "@type": "Person",
+       "@id": "https://sakinaquran.net/reciters/yasser-al-dosari/#person",
+       "name": "ياسر الدوسري",
+       "alternateName": [
+        "ياسر الدوسري",
+        "الشيخ ياسر الدوسري"
+       ]
       }
      },
      {
