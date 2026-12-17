@@ -488,6 +488,9 @@
       if (live) mono.innerHTML = LIVE_GLYPH;
       else mono.textContent = who ? nameLetter(who) : "س";
       card.style.setProperty("--h", who ? nameHue(who) : 152);
+      sheet.style.setProperty("--sk-h", who ? nameHue(who) : 152);
+      sheet.style.setProperty("--sk-bg", photo ? 'url("' + photo.replace(/["\\\n]/g, "") + '")' : "none");
+      sheet.classList.toggle("sk-has-bg", !!photo);
       card.classList.toggle("is-live", live);
       if (photo) {
         if (img.getAttribute("src") !== photo) { card.classList.remove("has-photo"); img.src = photo; }
@@ -546,6 +549,9 @@
     const sheet = $("#sheet"), ctrl = sheet && sheet.querySelector(".ctrl"), row = sheet && sheet.querySelector(".sheet-row");
     if (!sheet || !ctrl || !row || sheet.classList.contains("sk2")) return;
     sheet.classList.add("sk2");
+    const backdrop = document.createElement("div");
+    backdrop.className = "sk-backdrop"; backdrop.setAttribute("aria-hidden", "true");
+    sheet.insertBefore(backdrop, sheet.firstChild);
 
     const close = $("#sheetClose");
     if (close) close.innerHTML = '<span aria-hidden="true"></span>' + SK_IC.close;
@@ -592,7 +598,7 @@
       const sp = pill("sk-speed", SK_IC.speed, "");
       const paintRate = () => {
         const o = rate.options[rate.selectedIndex];
-        sp.querySelector(".sk-pill-t").textContent = "السرعة " + (o ? o.textContent.trim() : "١×");
+        sp.querySelector(".sk-pill-t").textContent = o ? o.textContent.trim() : "١×";
         sp.setAttribute("aria-label", "سرعة التلاوة " + (o ? o.textContent.trim() : "") + "، اضغط للتغيير");
         sp.classList.toggle("on", rate.value !== "1");
         sp.hidden = !!(rateField && rateField.hidden);
@@ -601,6 +607,7 @@
         rate.selectedIndex = (rate.selectedIndex + 1) % rate.options.length;
         rate.dispatchEvent(new Event("change", { bubbles:true }));
         paintRate();
+        if (!calm()) { sp.classList.remove("bump"); void sp.offsetWidth; sp.classList.add("bump"); }
       });
       rate.addEventListener("change", paintRate);
       if (rateField) new MutationObserver(paintRate).observe(rateField, { attributes:true, attributeFilter:["hidden"] });
@@ -610,12 +617,13 @@
 
     const sel = $("#sleepSel");
     if (sel) {
-      const sl = pill("sk-sleep", SK_IC.moon, "مؤقت النوم");
+      const sl = pill("sk-sleep", SK_IC.moon, "المؤقت");
+      sl.setAttribute("aria-label", "مؤقت النوم");
       sl.setAttribute("aria-expanded", "false");
       const paintSleep = () => {
         const left = leftText();
         sl.classList.toggle("on", !!left);
-        sl.querySelector(".sk-pill-t").textContent = left ? "النوم " + left : "مؤقت النوم";
+        sl.querySelector(".sk-pill-t").textContent = left || "المؤقت";
       };
       sl.addEventListener("click", () => {
         const open = !sheet.classList.contains("sk-sleep-open");
