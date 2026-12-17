@@ -525,7 +525,7 @@ html[data-motion="reduce"] .dhikr-line{display:none}
    even row of tiles instead of wrapping pills, and a full-height player
    on phones.
    =================================================================== */
-html body #sheet.sk2 .grab{align-items:flex-start;height:64px;margin:0 -6px;padding-top:14px}
+html body #sheet.sk2 .grab{align-items:flex-start;width:calc(100% + 12px);height:64px;margin:0 -6px;padding-top:14px}
 html body #sheet.sk2 .grab>span{top:6px}
 html body #sheet.sk2 .sk-share{top:14px;inset-inline-end:14px}
 html body #sheet.sk2 .grab>svg,html body #sheet.sk2 .sk-share{width:40px;height:40px;

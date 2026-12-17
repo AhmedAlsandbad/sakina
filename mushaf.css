@@ -113,6 +113,11 @@ body.mr-immersive .mr-bar::-webkit-scrollbar{display:none}
 body.mr-immersive .mr-bar button{flex:none;white-space:nowrap;background:rgba(255,255,255,.08);color:#f6efdc;border-color:rgba(255,255,255,.14)}
 body.mr-immersive .mr-bar button[aria-pressed="true"]{background:#d8b56a;color:#1d160a;border-color:#d8b56a}
 body.mr-immersive #mrFull{order:-1}
+/* on the paper the tools are icons only, so all of them fit in one row without scrolling */
+body.mr-immersive .mr-bar{justify-content:center;gap:6px;width:max-content;max-width:calc(100% - 20px);inset-inline:0}
+body.mr-immersive .mr-bar button{width:46px;min-width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;font-size:0;gap:0;max-width:none;flex:none}
+body.mr-immersive .mr-bar button svg{width:21px;height:21px}
+body.mr-immersive .handoff{display:none}
 body.mr-immersive .mr-nav,body.mr-immersive .mr-juz,body.mr-immersive .mr-pagejump,
 body.mr-immersive .mr-credit,body.mr-immersive .mr-listen-state{display:none}
 body.mr-immersive .mr-resume{position:absolute;z-index:3;inset-inline:16px;top:calc(56px + env(safe-area-inset-top,0px));margin:0 auto;max-width:520px;
