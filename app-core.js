@@ -165,6 +165,12 @@ function surahNumOf(it) {
 function setMeta(it) {
   if (it.key && it.key.startsWith("rad:")) { it.title = (it.title || "").replace(/\*/g, "").replace(/\s+/g, " ").trim(); it.eyebrow = "الإذاعات والقرّاء"; }
   document.body.classList.remove("player-idle");
+  /* Reciter photo for the sheet art and the lock-screen cover (ui-refresh.js). Set before
+     the titles change so their observers see the new photo. REC_PHOTOS is declared further
+     down; a deep link that plays during start-up must not trip on it. */
+  let photo = "";
+  try { const slug = it.rec != null && REC_PHOTOS[it.rec]; if (slug) photo = "/reciters/photos/" + slug + ".webp"; } catch (e) {}
+  const sh = $("#sheet"); if (photo) sh.dataset.photo = photo; else delete sh.dataset.photo;
   $("#capTitle").textContent = it.title;
   $("#capSub").textContent = it.sub;
   $("#shEyebrow").textContent = it.eyebrow || "";
@@ -176,7 +182,7 @@ function setMeta(it) {
     $("#heroSub").textContent = it.sub;
   }
   document.title = it.title + " | سكينة";
-  if ("mediaSession" in navigator) try {
+  if ("mediaSession" in navigator && !window.__sakinaLockArt) try {
     navigator.mediaSession.metadata = new MediaMetadata({ title: it.title, artist: it.sub, album: "سكينة",
       artwork: [{ src: "icon-192.png", sizes: "192x192", type: "image/png" }, { src: "icon-512.png", sizes: "512x512", type: "image/png" }] });
   } catch (e) {}
@@ -231,6 +237,12 @@ function paint(st) {
   $("#shPrev").disabled = !(P.qi > 0 && P.queue.length > 1);
   $("#shNext").disabled = !(P.qi < P.queue.length - 1 || P.loop);
   $("#shBack").hidden = $("#shFwd").hidden = live || !cur;
+  /* Lock screen / notification: offer previous and next only when they do something, so
+     live radio shows play/pause alone and the first surah has no dead «previous». */
+  if ("mediaSession" in navigator) try {
+    navigator.mediaSession.setActionHandler("nexttrack", cur && !live && !$("#shNext").disabled ? () => next() : null);
+    navigator.mediaSession.setActionHandler("previoustrack", cur && !live && !$("#shPrev").disabled ? prev : null);
+  } catch (e) {}
   paintRepeat();
   const textBtn = $("#shTextBtn"); if (textBtn) textBtn.hidden = !surahNumOf(cur);
   const stageBtn = $("#shStageBtn"); if (stageBtn) stageBtn.hidden = !surahNumOf(cur);
@@ -440,7 +452,7 @@ window.addEventListener("pagehide", savePos);
    record): what is playing when the page goes away, kept for a minute. */
 window.addEventListener("pagehide", () => {
   const it = P.cur; if (!it || audio.paused || !it.url) return;
-  try { sessionStorage.setItem("sakina:handoff", JSON.stringify({ src: it.url, t: it.kind === "file" ? audio.currentTime : 0, live: it.kind === "live", title: it.title || "", sub: it.sub || "", from: location.pathname + location.hash, at: Date.now() })); } catch (e) {}
+  try { sessionStorage.setItem("sakina:handoff", JSON.stringify({ src: it.url, t: it.kind === "file" ? audio.currentTime : 0, live: it.kind === "live", title: it.title || "", sub: it.sub || "", rec: it.rec, from: location.pathname + location.hash, at: Date.now() })); } catch (e) {}
 });
 let lastSave = 0;
 const capProg = $("#capProg"), seekBar = $("#seekBar"), tCur = $("#tCur"), tDur = $("#tDur");
@@ -683,10 +695,17 @@ $("#shStageBtn").onclick = () => {
   }
   playerStageLoading.then(() => { if (window.sakinaStage) window.sakinaStage.open(); });
 };
-(() => { let y0 = null; const s = $("#sheet");
-  s.addEventListener("touchstart", e => { if (s.scrollTop <= 0) y0 = e.touches[0].clientY; }, { passive: true });
-  s.addEventListener("touchmove", e => { if (y0 === null) return; const dy = e.touches[0].clientY - y0; if (dy > 0) { s.style.transition = "none"; s.style.transform = `translateY(${dy}px)`; } }, { passive: true });
-  s.addEventListener("touchend", e => { if (y0 === null) return; const dy = e.changedTouches[0].clientY - y0; s.style.transition = ""; s.style.transform = ""; y0 = null; if (dy > 110) closeSheet(); });
+/* Swipe down to close: the sheet follows the finger (with a little resistance), the scrim
+   fades with it, and a quick flick closes it even when it moved less than 110px. */
+(() => { let y0 = null, t0 = 0, dy = 0; const s = $("#sheet"), scrim = $("#scrim");
+  const reset = () => { s.style.transition = ""; s.style.transform = ""; scrim.style.transition = ""; scrim.style.opacity = ""; };
+  s.addEventListener("touchstart", e => { if (s.scrollTop <= 0 && !e.target.closest("input[type=range],select")) { y0 = e.touches[0].clientY; t0 = Date.now(); dy = 0; } }, { passive: true });
+  s.addEventListener("touchmove", e => { if (y0 === null) return; dy = e.touches[0].clientY - y0;
+    if (dy > 0) { const d = dy < 160 ? dy : 160 + (dy - 160) * .45; s.style.transition = "none"; s.style.transform = `translateY(${d}px)`;
+      scrim.style.transition = "none"; scrim.style.opacity = String(Math.max(.15, 1 - d / 420)); } }, { passive: true });
+  s.addEventListener("touchend", e => { if (y0 === null) return; dy = e.changedTouches[0].clientY - y0; const fast = dy > 40 && dy / Math.max(1, Date.now() - t0) > .55;
+    y0 = null; reset(); if (dy > 110 || fast) closeSheet(); });
+  s.addEventListener("touchcancel", () => { y0 = null; reset(); }, { passive: true });
 })();
 
 /* lock screen */
@@ -1910,6 +1929,7 @@ function takeHandoff() {
   if (!h || !/^https:\/\//.test(h.src || "") || Date.now() - (+h.at || 0) > 90e3 || P.cur) return;
   if (String(h.from || "").split("#")[0] === location.pathname) return;
   const it = { kind: h.live ? "live" : "file", key: "handoff:" + h.src, title: h.title || "التلاوة", sub: h.sub || "سكينة قرآن", eyebrow: "تابع الاستماع", url: h.src, seekAt: h.live ? 0 : +h.t || 0 };
+  if (Number.isFinite(+h.rec) && h.rec !== null && h.rec !== "") it.rec = +h.rec;
   play(it, [it], 0);
   setTimeout(() => { if (P.cur === it && !P.want) toast("اضغط تشغيل لتكمل «" + it.title + "»"); }, 900);
   track("listening_handoff", { from: h.from, page: location.pathname, live: !!h.live });

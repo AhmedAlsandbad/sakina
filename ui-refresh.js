@@ -215,6 +215,83 @@
     return lines.slice(0, maxLines);
   }
 
+  function archPath(ctx, x, y, w, h, r) {
+    const rr = w / 2, br = Math.min(r || 18, w / 4);
+    ctx.beginPath();
+    ctx.moveTo(x, y + rr);
+    ctx.arc(x + rr, y + rr, rr, Math.PI, 0);
+    ctx.lineTo(x + w, y + h - br);
+    ctx.arcTo(x + w, y + h, x + w - br, y + h, br);
+    ctx.lineTo(x + br, y + h);
+    ctx.arcTo(x, y + h, x, y + h - br, br);
+    ctx.closePath();
+  }
+
+  const lockImgs = new Map();
+  function loadLockImage(src) {
+    if (!src) return Promise.resolve(null);
+    if (lockImgs.has(src)) return lockImgs.get(src);
+    const p = new Promise(res => {
+      const img = new Image();
+      img.decoding = "async";
+      img.onload = () => res(img);
+      img.onerror = () => res(null);
+      img.src = src;
+    });
+    lockImgs.set(src, p);
+    return p;
+  }
+
+  /* Reciter photo cover: the photo sits in Sakina's arch (the mihrab of the logo) over the
+     night-green background, with the surah and reciter under it, so a lock screen or a
+     notification shows who is reciting and not only the app icon. */
+  function createPhotoArtwork(title, artist, img) {
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 512;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return "";
+    ctx.direction = "rtl";
+    const bg = ctx.createLinearGradient(0, 0, 0, 512);
+    bg.addColorStop(0, "#15362e"); bg.addColorStop(1, "#06120f");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, 512, 512);
+    const glow = ctx.createRadialGradient(256, 150, 30, 256, 150, 260);
+    glow.addColorStop(0, "rgba(224,180,94,.26)"); glow.addColorStop(1, "rgba(224,180,94,0)");
+    ctx.fillStyle = glow; ctx.fillRect(0, 0, 512, 512);
+
+    const x = 151, y = 34, w = 210, h = 268;
+    ctx.save();
+    archPath(ctx, x, y, w, h, 22); ctx.clip();
+    const s = Math.max(w / img.width, h / img.height);
+    const iw = img.width * s, ih = img.height * s;
+    ctx.drawImage(img, x + (w - iw) / 2, y + (h - ih) / 2.6, iw, ih);
+    const shade = ctx.createLinearGradient(0, y + h * .6, 0, y + h);
+    shade.addColorStop(0, "rgba(6,18,15,0)"); shade.addColorStop(1, "rgba(6,18,15,.45)");
+    ctx.fillStyle = shade; ctx.fillRect(x, y, w, h);
+    ctx.restore();
+    archPath(ctx, x, y, w, h, 22);
+    ctx.strokeStyle = "#e0b45e"; ctx.lineWidth = 3; ctx.stroke();
+    archPath(ctx, x - 10, y - 10, w + 20, h + 20, 28);
+    ctx.strokeStyle = "rgba(224,180,94,.28)"; ctx.lineWidth = 1.5; ctx.stroke();
+
+    ctx.textAlign = "center";
+    const titleText = String(title || "سكينة قرآن").trim();
+    const size = fitFont(ctx, titleText, 440, 46, 28);
+    ctx.font = `700 ${size}px "Readex Pro", Arial, sans-serif`;
+    ctx.fillStyle = "#fff8e8";
+    ctx.fillText(titleText, 256, 372);
+    const artistText = String(artist || "").replace(/^اضغط للمتابعة\s*·\s*/, "").trim();
+    ctx.font = '500 26px "Readex Pro", Arial, sans-serif';
+    let line = artistText;
+    while (line.length > 3 && ctx.measureText(line).width > 420) line = line.slice(0, -1);
+    if (line !== artistText) line = line.trim() + "…";
+    ctx.fillStyle = "#c9d8cf";
+    ctx.fillText(line, 256, 420);
+    ctx.fillStyle = "#e0b45e";
+    ctx.font = '700 24px "Aref Ruqaa", "Readex Pro", Arial, sans-serif';
+    ctx.fillText("سكينة قرآن", 256, 478);
+    try { return canvas.toDataURL("image/png"); } catch (_) { return ""; }
+  }
+
   function createLockArtwork(title, artist, eyebrow) {
     const canvas = document.createElement("canvas");
     canvas.width = canvas.height = 512;
@@ -292,30 +369,41 @@
     catch (_) { return "/icon-512.png"; }
   }
 
+  function lockAlbum(title, eyebrow) {
+    const type = lockContentType(title, eyebrow);
+    return type.live ? "بث مباشر · سكينة قرآن" : type.label + " · سكينة قرآن";
+  }
+
   function syncLockscreenArtwork() {
     if (!("mediaSession" in navigator) || typeof MediaMetadata !== "function") return;
     const titleEl = $("#capTitle"), subEl = $("#capSub");
     if (!titleEl || !subEl) return;
     const title = (titleEl.textContent || "").trim();
     if (!title || title === "لم يبدأ التشغيل") return;
-    const artist = (subEl.textContent || "سكينة قرآن").trim();
+    const artist = (subEl.textContent || "سكينة قرآن").trim().replace(/^اضغط للمتابعة\s*·\s*/, "");
     const eyebrow = ($("#shEyebrow")?.textContent || "").trim();
-    const key = title + "|" + artist + "|" + eyebrow;
+    const photo = ($("#sheet") && $("#sheet").dataset.photo) || "";
+    const key = title + "|" + artist + "|" + eyebrow + "|" + photo;
     if (key === lockArtKey) return;
     lockArtKey = key;
-    const art = createLockArtwork(title, artist, eyebrow);
-    try {
-      navigator.mediaSession.metadata = new MediaMetadata({
-        title,
-        artist: artist.replace(/^اضغط للمتابعة\s*·\s*/, ""),
-        album: "سكينة قرآن",
-        artwork: [
-          { src: art, sizes: "512x512", type: "image/png" },
-          { src: new URL("/icon-512.png", location.origin).href, sizes: "512x512", type: "image/png" },
-          { src: new URL("/icon-192.png", location.origin).href, sizes: "192x192", type: "image/png" }
-        ]
-      });
-    } catch (_) {}
+    const icons = [
+      { src: new URL("/icon-512.png", location.origin).href, sizes: "512x512", type: "image/png" },
+      { src: new URL("/icon-192.png", location.origin).href, sizes: "192x192", type: "image/png" }
+    ];
+    const write = art => {
+      if (key !== lockArtKey) return; /* a newer track won the race */
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title, artist, album: lockAlbum(title, eyebrow),
+          artwork: [{ src: art, sizes: "512x512", type: "image/png" }].concat(icons)
+        });
+      } catch (_) {}
+    };
+    write(createLockArtwork(title, artist, eyebrow));
+    if (photo) loadLockImage(new URL(photo, location.origin).href).then(img => {
+      const art = img && createPhotoArtwork(title, artist, img);
+      if (art) write(art);
+    });
   }
 
   function scheduleLockscreenArtwork() {
@@ -327,8 +415,13 @@
     if (!("mediaSession" in navigator) || typeof MediaMetadata !== "function") return;
     const title = $("#capTitle"), sub = $("#capSub"), eyebrow = $("#shEyebrow"), audio = $("#audio");
     if (!title || !sub) return;
+    /* This is the one writer of the lock-screen metadata; app-core.js and media-session.js
+       only write their plain fallback when this flag is missing. */
+    window.__sakinaLockArt = true;
     const observer = new MutationObserver(scheduleLockscreenArtwork);
     [title, sub, eyebrow].filter(Boolean).forEach(el => observer.observe(el, { childList:true, subtree:true, characterData:true }));
+    const sheet = $("#sheet");
+    if (sheet) observer.observe(sheet, { attributes:true, attributeFilter:["data-photo"] });
     if (audio) {
       audio.addEventListener("playing", () => {
         try { navigator.mediaSession.playbackState = "playing"; } catch (_) {}
@@ -370,28 +463,201 @@
     return 120 + (h % 110); /* greens, teals and blues that sit well with the gold frame */
   }
 
+  /* Full player art: Sakina's arch (the mihrab of the logo). It shows the reciter's photo
+     when we have a credited one (app-core.js sets #sheet[data-photo]) and otherwise a
+     calligraphic letter on a colour taken from the name, so every voice gets its own cover. */
   function setupSheetArt() {
     const sheet = $("#sheet"), art = sheet && sheet.querySelector(".sheet-art");
     if (!art) return;
-    art.classList.add("has-radio");
-    art.innerHTML = '<div class="art-radio" aria-hidden="true"><i class="art-light"></i><div class="art-letter"></div><div class="art-grille"></div></div>';
-    const card = art.firstChild, letter = card.querySelector(".art-letter");
+    const LIVE_GLYPH = '<svg class="sk-live-ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="4.2" fill="currentColor" stroke="none"/><path d="M16.2 16.2a11 11 0 0 0 0 15.6M31.8 16.2a11 11 0 0 1 0 15.6"/><path d="M10.5 10.5a19 19 0 0 0 0 27M37.5 10.5a19 19 0 0 1 0 27" opacity=".55"/></svg>';
+    art.className = "sheet-art sk-art";
+    art.innerHTML = '<div class="sk-arch" aria-hidden="true"><span class="sk-mono"></span><img class="sk-photo" alt="" width="320" height="400" decoding="async" hidden><i class="sk-shine"></i></div>';
+    const card = art.firstChild, mono = card.querySelector(".sk-mono"), img = card.querySelector(".sk-photo");
+    img.addEventListener("load", () => { card.classList.add("has-photo"); });
+    img.addEventListener("error", () => { img.hidden = true; card.classList.remove("has-photo"); });
     const sub = $("#shSub"), ttl = $("#shTitle"), eb = $("#shEyebrow");
     let key = "";
     const paint = () => {
-      const live = /بث مباشر|إذاعة/.test((eb && eb.textContent) || "");
+      const live = /بث مباشر|إذاعة/.test(((eb && eb.textContent) || "") + " " + ((ttl && ttl.textContent) || ""));
       const who = live ? (ttl && ttl.textContent) : ((sub && sub.textContent) || (ttl && ttl.textContent));
-      const name = who || "سكينة";
+      const photo = sheet.dataset.photo || "";
+      const name = (who || "سكينة") + "|" + photo;
       if (name === key) return;
       const first = !key; key = name;
-      letter.textContent = who ? nameLetter(who) : "س";
+      /* a live station has no reciter, so it gets a broadcast mark instead of a stray letter */
+      if (live) mono.innerHTML = LIVE_GLYPH;
+      else mono.textContent = who ? nameLetter(who) : "س";
       card.style.setProperty("--h", who ? nameHue(who) : 152);
+      card.classList.toggle("is-live", live);
+      if (photo) {
+        if (img.getAttribute("src") !== photo) { card.classList.remove("has-photo"); img.src = photo; }
+        img.hidden = false;
+        if (img.complete && img.naturalWidth) card.classList.add("has-photo");
+      } else { img.hidden = true; card.classList.remove("has-photo"); img.removeAttribute("src"); }
       if (!first && !calm()) { card.classList.remove("swap"); void card.offsetWidth; card.classList.add("swap"); }
     };
-    [sub, ttl].filter(Boolean).forEach(el => new MutationObserver(paint).observe(el, { childList:true, characterData:true, subtree:true }));
-    paint();
+    const mo = new MutationObserver(paint);
+    [sub, ttl].filter(Boolean).forEach(el => mo.observe(el, { childList:true, characterData:true, subtree:true }));
+    mo.observe(sheet, { attributes:true, attributeFilter:["data-photo"] });
+
+    /* the mini player gets the same cover, small */
+    const cap = $("#capOpen");
+    let mini = null;
+    if (cap && !$("#capArt")) {
+      mini = document.createElement("span");
+      mini.id = "capArt"; mini.className = "cap-art"; mini.setAttribute("aria-hidden", "true");
+      mini.innerHTML = '<b></b><img alt="" width="64" height="80" decoding="async" hidden>';
+      cap.insertAdjacentElement("beforebegin", mini);
+    }
+    const paintMini = () => {
+      if (!mini) return;
+      mini.style.setProperty("--h", card.style.getPropertyValue("--h") || 152);
+      mini.firstChild.innerHTML = mono.innerHTML;
+      const im = mini.querySelector("img"), photo = sheet.dataset.photo || "";
+      if (photo) { if (im.getAttribute("src") !== photo) im.src = photo; im.hidden = false; }
+      else { im.hidden = true; im.removeAttribute("src"); }
+    };
+    const moMini = new MutationObserver(paintMini);
+    moMini.observe(mono, { childList:true, characterData:true, subtree:true });
+    moMini.observe(card, { attributes:true, attributeFilter:["style"] });
+    moMini.observe(sheet, { attributes:true, attributeFilter:["data-photo"] });
+    paint(); paintMini();
     const badge = $("#liveBadge");
     if (badge && !badge.querySelector(".live-wave")) badge.insertAdjacentHTML("beforeend", '<span class="live-wave" aria-hidden="true"><i></i><i></i><i></i></span>');
+  }
+
+  /* One set of line icons for the player, drawn on the same 24px grid and stroke. */
+  const SK_IC = {
+    prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 6.2v11.6a.8.8 0 0 1-1.25.66L8.6 13.1a1.3 1.3 0 0 1 0-2.2l7.65-5.36a.8.8 0 0 1 1.25.66z" fill="currentColor"/><rect x="5.5" y="5.5" width="2.2" height="13" rx="1.1" fill="currentColor"/></svg>',
+    next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.2v11.6a.8.8 0 0 0 1.25.66l7.65-5.36a1.3 1.3 0 0 0 0-2.2L7.75 5.54a.8.8 0 0 0-1.25.66z" fill="currentColor"/><rect x="16.3" y="5.5" width="2.2" height="13" rx="1.1" fill="currentColor"/></svg>',
+    back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.2 3.8v3.4h3.4"/><text x="12.2" y="15.4" font-size="7" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none" font-family="Readex Pro,Arial,sans-serif">15</text></svg>',
+    fwd: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.8 3.8v3.4h-3.4"/><text x="11.8" y="15.4" font-size="7" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none" font-family="Readex Pro,Arial,sans-serif">15</text></svg>',
+    close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg>',
+    share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11"/><path d="m7.5 7.5 4.5-4 4.5 4"/><path d="M5.5 12.5v5.2a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-5.2"/></svg>',
+    speed: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16a7.5 7.5 0 1 1 15 0"/><path d="m12 16 3.5-4.5"/><path d="M4.5 19.5h15"/></svg>',
+    moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"/></svg>'
+  };
+
+  /* Calmer full-player layout: a close chevron and a share icon at the top, one row of
+     transport buttons, and the extras (repeat, surah text, display mode, speed, sleep)
+     as one row of small pills. The sleep choices open under their pill; the old speed and
+     sleep selects stay in the page (hidden) because app-core.js still reads them. */
+  function setupPlayerLayout() {
+    const sheet = $("#sheet"), ctrl = sheet && sheet.querySelector(".ctrl"), row = sheet && sheet.querySelector(".sheet-row");
+    if (!sheet || !ctrl || !row || sheet.classList.contains("sk2")) return;
+    sheet.classList.add("sk2");
+
+    const close = $("#sheetClose");
+    if (close) close.innerHTML = '<span aria-hidden="true"></span>' + SK_IC.close;
+    const share = document.createElement("button");
+    share.type = "button"; share.className = "sk-share"; share.setAttribute("aria-label", "مشاركة ما يُشغَّل الآن");
+    share.innerHTML = SK_IC.share;
+    share.addEventListener("click", () => {
+      const b = $("#sakinaPlayerTools button");
+      if (b) { b.click(); return; }
+      const title = ($("#shTitle") && $("#shTitle").textContent) || "سكينة قرآن";
+      if (navigator.share) navigator.share({ title, url: location.href }).catch(() => {});
+    });
+    if (close) close.insertAdjacentElement("afterend", share);
+
+    /* In Arabic the seek bar runs right to left, so "earlier" points right and "later" points
+       left. The arrows follow the same direction so the row reads as one timeline. */
+    const rtl = (document.documentElement.getAttribute("dir") || "rtl") !== "ltr";
+    const glyph = rtl ? { prev: "next", next: "prev", back: "fwd", fwd: "back" } : { prev: "prev", next: "next", back: "back", fwd: "fwd" };
+    [["#shPrev", "prev"], ["#shNext", "next"], ["#shBack", "back"], ["#shFwd", "fwd"]].forEach(([id, k]) => { const b = $(id); if (b) b.innerHTML = SK_IC[glyph[k]]; });
+
+    const bar = document.createElement("div");
+    bar.className = "sk-actions"; bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "خيارات التشغيل");
+    const pill = (cls, icon, label) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "sk-pill " + cls;
+      b.innerHTML = icon + '<span class="sk-pill-t"></span>';
+      b.querySelector(".sk-pill-t").textContent = label;
+      return b;
+    };
+
+    const rep = $("#shRepeat");
+    if (rep) { rep.classList.add("sk-pill"); if (!rep.querySelector(".sk-pill-t")) rep.insertAdjacentHTML("beforeend", '<span class="sk-pill-t">تكرار</span>'); bar.appendChild(rep); }
+    ["#shTextBtn", "#shStageBtn"].forEach(id => {
+      const b = $(id); if (!b) return;
+      b.removeAttribute("style"); b.classList.remove("chip"); b.classList.add("sk-pill");
+      const svg = b.querySelector("svg"), label = b.textContent.trim();
+      b.textContent = ""; if (svg) b.appendChild(svg);
+      b.insertAdjacentHTML("beforeend", '<span class="sk-pill-t"></span>'); b.querySelector(".sk-pill-t").textContent = label;
+      bar.appendChild(b);
+    });
+
+    const rate = $("#rate"), rateField = rate && rate.closest(".field");
+    if (rate) {
+      const sp = pill("sk-speed", SK_IC.speed, "");
+      const paintRate = () => {
+        const o = rate.options[rate.selectedIndex];
+        sp.querySelector(".sk-pill-t").textContent = "السرعة " + (o ? o.textContent.trim() : "١×");
+        sp.setAttribute("aria-label", "سرعة التلاوة " + (o ? o.textContent.trim() : "") + "، اضغط للتغيير");
+        sp.classList.toggle("on", rate.value !== "1");
+        sp.hidden = !!(rateField && rateField.hidden);
+      };
+      sp.addEventListener("click", () => {
+        rate.selectedIndex = (rate.selectedIndex + 1) % rate.options.length;
+        rate.dispatchEvent(new Event("change", { bubbles:true }));
+        paintRate();
+      });
+      rate.addEventListener("change", paintRate);
+      if (rateField) new MutationObserver(paintRate).observe(rateField, { attributes:true, attributeFilter:["hidden"] });
+      paintRate();
+      bar.appendChild(sp);
+    }
+
+    const sel = $("#sleepSel");
+    if (sel) {
+      const sl = pill("sk-sleep", SK_IC.moon, "مؤقت النوم");
+      sl.setAttribute("aria-expanded", "false");
+      const paintSleep = () => {
+        const left = leftText();
+        sl.classList.toggle("on", !!left);
+        sl.querySelector(".sk-pill-t").textContent = left ? "النوم " + left : "مؤقت النوم";
+      };
+      sl.addEventListener("click", () => {
+        const open = !sheet.classList.contains("sk-sleep-open");
+        sheet.classList.toggle("sk-sleep-open", open);
+        sl.setAttribute("aria-expanded", String(open));
+      });
+      document.addEventListener("sakina:sleepchange", () => setTimeout(paintSleep, 0));
+      setInterval(() => { if (!document.hidden && !sheet.hidden) paintSleep(); }, 1000);
+      paintSleep();
+      bar.appendChild(sl);
+      /* choosing a duration closes the panel again */
+      sheet.addEventListener("click", e => {
+        if (e.target.closest(".sleep-quick [data-sleep]")) setTimeout(() => { sheet.classList.remove("sk-sleep-open"); sl.setAttribute("aria-expanded", "false"); paintSleep(); }, 220);
+      });
+    }
+
+    ctrl.insertAdjacentElement("afterend", bar);
+    const quick = sheet.querySelector(".sleep-quick");
+    if (quick) {
+      bar.insertAdjacentElement("afterend", quick);
+      if (!quick.id) quick.id = "skSleepPanel";
+      const sl = bar.querySelector(".sk-sleep");
+      if (sl) {
+        sl.setAttribute("aria-controls", quick.id);
+        /* Escape closes the sleep choices first, before it closes the whole player */
+        sheet.addEventListener("keydown", e => {
+          if (e.key === "Escape" && sheet.classList.contains("sk-sleep-open")) {
+            e.stopPropagation(); e.preventDefault();
+            sheet.classList.remove("sk-sleep-open"); sl.setAttribute("aria-expanded", "false"); sl.focus();
+          }
+        }, true);
+      }
+    }
+
+    /* Seek bar: a filled gold track drawn from --p, kept in step with the audio */
+    const seek = $("#seekBar"), audio = $("#audio");
+    if (seek) {
+      const fill = () => seek.style.setProperty("--p", (Math.max(0, Math.min(1000, +seek.value || 0)) / 10) + "%");
+      seek.addEventListener("input", fill);
+      if (audio) ["timeupdate", "loadedmetadata", "emptied", "seeked"].forEach(ev => audio.addEventListener(ev, () => requestAnimationFrame(fill)));
+      fill();
+    }
   }
 
   let sleepUntil = 0, sleepTotal = 0, sleepAtEnd = false, ringTimer = 0;
@@ -498,6 +764,7 @@
     setupLivingRadio();
     setupSheetArt();
     setupSleepExtras();
+    setupPlayerLayout();
     setupTouchFeedback();
     setDaypart();
     setInterval(() => { if (!document.hidden) setDaypart(); }, 300000);
