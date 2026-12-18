@@ -71,7 +71,7 @@
     if (document.documentElement.hasAttribute("data-sakina-css-bundle")) return; // index.html loads app.bundle.css itself
     var l = document.createElement("link");
     l.rel = "stylesheet";
-    l.href = "/player-ui.css?v=f188f896";
+    l.href = "/AhmedAlsandbad/sakina/preview-mushaf-turn-1/player-ui.css?v=f188f896";
     l.dataset.sakinaPlayerUi = "1";
     document.head.appendChild(l);
   }
@@ -81,7 +81,7 @@
     if (document.documentElement.hasAttribute("data-sakina-css-bundle")) return; // included in app.bundle.css
     var l = document.createElement("link");
     l.rel = "stylesheet";
-    l.href = "/ui-refresh.css?v=08dbc9d4";
+    l.href = "/AhmedAlsandbad/sakina/preview-mushaf-turn-1/ui-refresh.css?v=08dbc9d4";
     l.dataset.sakinaUiRefresh = "1";
     document.head.appendChild(l);
   }
@@ -90,7 +90,7 @@
     if (!document.getElementById("audio") || !("mediaSession" in navigator)) return;
     if (document.querySelector('script[data-sakina-media-session]')) return;
     var m = document.createElement("script");
-    m.src = "/media-session.js?v=a767f0ba";
+    m.src = "/AhmedAlsandbad/sakina/preview-mushaf-turn-1/media-session.js?v=a767f0ba";
     m.defer = true;
     m.dataset.sakinaMediaSession = "1";
     document.head.appendChild(m);
@@ -114,19 +114,19 @@
     // code depends on, so SEO pages skip both (~31KB). #sheet exists only in index.html,
     // same gating pattern as smart-audio (#audio) and media-session above.
     var isHome = !!document.getElementById("sheet");
-    if (!document.querySelector('script[data-sakina-pwa]')) queueScript("/pwa.js?v=4e78c38a", "sakinaPwa");
-    if (isHome && !document.querySelector('script[data-sakina-ui-refresh]')) queueScript("/ui-refresh.js?v=cb0ca1ff", "sakinaUiRefresh");
+    if (!document.querySelector('script[data-sakina-pwa]')) queueScript("/AhmedAlsandbad/sakina/preview-mushaf-turn-1/pwa.js?v=4e78c38a", "sakinaPwa");
+    if (isHome && !document.querySelector('script[data-sakina-ui-refresh]')) queueScript("/AhmedAlsandbad/sakina/preview-mushaf-turn-1/ui-refresh.js?v=cb0ca1ff", "sakinaUiRefresh");
     // Non-critical modules (reminders, UX extras, smart audio cache) wait for
     // idle time or first interaction so they never compete with first paint
     // or with the audio stream on slow connections.
     var deferred = false;
     function loadDeferred() {
       if (deferred) return; deferred = true;
-      queueScript("/push-config.js?v=15781e39");
-      if (!document.querySelector('script[data-sakina-reminders]')) queueScript("/reminders.js?v=60a269d9", "sakinaReminders");
-      if (isHome && !document.querySelector('script[data-sakina-ux]')) queueScript("/ux-enhancements.js?v=e813db0b", "sakinaUx");
+      queueScript("/AhmedAlsandbad/sakina/preview-mushaf-turn-1/push-config.js?v=15781e39");
+      if (!document.querySelector('script[data-sakina-reminders]')) queueScript("/AhmedAlsandbad/sakina/preview-mushaf-turn-1/reminders.js?v=60a269d9", "sakinaReminders");
+      if (isHome && !document.querySelector('script[data-sakina-ux]')) queueScript("/AhmedAlsandbad/sakina/preview-mushaf-turn-1/ux-enhancements.js?v=e813db0b", "sakinaUx");
       if (document.getElementById("audio") && !document.querySelector('script[data-sakina-smart-audio]')) {
-        queueScript("/smart-audio-cache.js?v=4218a866", "sakinaSmartAudio");
+        queueScript("/AhmedAlsandbad/sakina/preview-mushaf-turn-1/smart-audio-cache.js?v=4218a866", "sakinaSmartAudio");
       }
     }
     if ("requestIdleCallback" in window) requestIdleCallback(loadDeferred, { timeout: 3000 });
