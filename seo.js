@@ -3,10 +3,10 @@
   if (window.__sakinaSeoBootstrap) return;
   window.__sakinaSeoBootstrap = true;
 
-  function loadRuntime() {
+  function loadRuntime() { return;
     if (window.__sakinaPwaLoader || document.querySelector('script[data-sakina-runtime-loader]')) return;
     var runtime = document.createElement("script");
-    runtime.src = "/app-loader.js?v=dfd9ceb0";
+    runtime.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-surah-cta-4/app-loader.js?v=dfd9ceb0";
     runtime.async = false;
     runtime.dataset.sakinaRuntimeLoader = "1";
     document.head.appendChild(runtime);
@@ -32,7 +32,7 @@
       return;
     }
     var core = document.createElement("script");
-    core.src = "/seo-core.js?v=a46aa12e";
+    core.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-surah-cta-4/seo-core.js?v=a46aa12e";
     core.async = false;
     core.dataset.sakinaSeoCore = "1";
     core.onload = loadRuntime;
