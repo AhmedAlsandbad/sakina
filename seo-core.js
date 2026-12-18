@@ -1,7 +1,7 @@
 /* Content pages: styled audio players (progressive enhancement over <audio controls>) + theme toggle */
 "use strict";
 (() => {
-  // English pages (<html lang="en">, under /en/) use the same runtime with English labels and Latin digits.
+  // English pages (<html lang="en">, under /AhmedAlsandbad/sakina/preview-six-1/en/) use the same runtime with English labels and Latin digits.
   const EN = document.documentElement.lang === "en", L = (ar, en) => EN ? en : ar;
   const SITE_NAME = L("سكينة قرآن", "Sakina Quran");
   const AR = "٠١٢٣٤٥٦٧٨٩", ard = s => EN ? String(s) : String(s).replace(/\d/g, d => AR[d]);
@@ -86,7 +86,7 @@
       else if (a.error || a.networkState === 3 || !a.currentTime) { a.src = src; a.load(); }
       set("loading"); a.play().catch(() => retry());
       if (window.sakinaTrack) window.sakinaTrack("play", { content_type: live ? "station_page" : "surah_page", item_name: title, page: location.pathname });
-      if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title, artist: SITE_NAME, artwork: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
+      if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title, artist: SITE_NAME, artwork: [{ src: "/AhmedAlsandbad/sakina/preview-six-1/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
     });
 
     /* On an individual reciter/surah page, use the provider's actual surah list.
@@ -146,7 +146,7 @@
           next.textContent = NEXT; retried = false;
           if (current && current !== a) current.pause(); current = a;
           a.pause(); a.src = src; a.load(); update(); set("loading");
-          if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title, artist: reciterName, artwork: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
+          if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title, artist: reciterName, artwork: [{ src: "/AhmedAlsandbad/sakina/preview-six-1/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
           a.play().catch(() => retry());
         } finally { advancing = false; }
       }
@@ -177,12 +177,12 @@
 
   if (/^\/(en\/)?prayer-times\//.test(location.pathname) && document.getElementById("status") && document.getElementById("times")) {
     const s = document.createElement("script");
-    s.src = "/prayer-page.js?v=0ec5bc28";
+    s.src = "/AhmedAlsandbad/sakina/preview-six-1/prayer-page.js?v=0ec5bc28";
     s.defer = true;
     document.head.appendChild(s);
   }
 
-  // Station cards on /radio/: one shared live-stream player, toggled per card.
+  // Station cards on /AhmedAlsandbad/sakina/preview-six-1/radio/: one shared live-stream player, toggled per card.
   const stationBtns = document.querySelectorAll("[data-play-stream]");
   if (stationBtns.length) {
     const stream = new Audio(); stream.preload = "none";
@@ -323,7 +323,7 @@
     document.body.appendChild(bar);
     requestAnimationFrame(() => bar.classList.add("in"));
     paint("idle");
-    if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title: h.title || SITE_NAME, artist: SITE_NAME, artwork: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
+    if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title: h.title || SITE_NAME, artist: SITE_NAME, artwork: [{ src: "/AhmedAlsandbad/sakina/preview-six-1/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
     go().catch(() => paint("idle"));
     if (window.sakinaTrack) window.sakinaTrack("listening_handoff", { from: h.from, page: location.pathname, live: !!h.live });
   })();

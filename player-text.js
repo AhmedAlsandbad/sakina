@@ -3,7 +3,7 @@
    Loaded lazily by app-core.js the first time the user taps «نص السورة» in the
    player sheet, together with player-text.css — neither is in the initial load.
 
-   Text: one JSON per surah from /quran-text/NNN.json (Tanzil Uthmani v1.1,
+   Text: one JSON per surah from /AhmedAlsandbad/sakina/preview-six-1/quran-text/NNN.json (Tanzil Uthmani v1.1,
    Hafs, CC BY 3.0 verbatim; split by scripts/build_surah_text.py). Only the
    surah being played is fetched; the service worker runtime cache and the
    in-memory map below serve repeats.
@@ -214,7 +214,7 @@
 
   function fetchText(n) {
     if (textCache.has(n)) return Promise.resolve(textCache.get(n));
-    var url = "/quran-text/" + String(n).padStart(3, "0") + ".json?v=1";
+    var url = "/AhmedAlsandbad/sakina/preview-six-1/quran-text/" + String(n).padStart(3, "0") + ".json?v=1";
     return fetch(url, { signal: AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) {
@@ -263,7 +263,7 @@
     } catch (e) {}
     var url = "https://api.mp3quran.net/v4/recitations/" +
       code.split("/").map(encodeURIComponent).join("/") +
-      "/surahs/" + n + "/ayah-timings";
+      "/AhmedAlsandbad/sakina/preview-six-1/surahs/" + n + "/ayah-timings";
     return fetch(url, { signal: AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (payload) {
