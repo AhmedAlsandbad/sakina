@@ -363,13 +363,18 @@
   async function saveFromModal(el) {
     const btn = el.querySelector("[data-save]");
     const label = btn.textContent;
-    btn.disabled = true;
-    btn.textContent = T("جارٍ الحفظ…", "Saving…");
     try {
       // The settings are saved first, whatever happens next with the device.
       const prefs = collectFromModal(el);
       savePrefs(prefs);
+      if (permission() === "default") {
+        // The system permission prompt can sit unanswered, so the button stays usable meanwhile.
+        setStatus(el, "info", T("الإعدادات اتحفظت.", "Settings saved."), T("وافق على رسالة الإشعارات اللي ظهرت عشان التنبيهات تتفعّل على الجهاز.", "Allow the notification prompt so reminders can be turned on for this device."));
+        setNext(el, "");
+      }
       const allowed = await requestPermissionFromGesture();
+      btn.disabled = true;
+      btn.textContent = T("جارٍ التفعيل…", "Turning on…");
       if (!allowed) {
         showDeviceState(el);
         track("reminders_saved", { device: "not_allowed", permission: permission() });
