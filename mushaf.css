@@ -145,3 +145,13 @@ body.mr-immersive .mr-chrome-hidden .mr-bar{transform:translateY(18px)}
 html[data-theme="dark"] .mr-frame{background:#e9dcbc;box-shadow:0 0 0 5px #e4d5b1,0 0 0 7px #8a6d2f,0 14px 34px rgba(0,0,0,.6)}
 html[data-theme="dark"] .mr-stage img{background:#e9dcbc;filter:brightness(.9) sepia(.14)}
 @media(prefers-color-scheme:dark){html:not([data-theme]) .mr-frame{background:#e9dcbc}html:not([data-theme]) .mr-stage img{background:#e9dcbc;filter:brightness(.9) sepia(.14)}}
+/* Embedded in the home app's mushaf overlay (sakina-tools.js, ?embed=1):
+   only the reader shows; the home page keeps its own header and player. */
+html.mr-embed body>:not(main){display:none!important}
+html.mr-embed main>:not(article),html.mr-embed .seo-content>:not(#mushafReader),html.mr-embed .mr-credit{display:none!important}
+html.mr-embed body{padding:0!important;min-height:0}
+html.mr-embed main.wrap{padding-top:6px;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+html.mr-embed .mr-bar{margin-top:4px}
+html.mr-embed .mr-listen-state:empty{display:none}
+.mr-wird{margin:4px auto 10px;max-width:520px;padding:8px 12px;border-radius:12px;font-size:.86rem;text-align:center;color:var(--ink,inherit);background:color-mix(in srgb,var(--gold,#c9a45c) 14%,transparent);border:1px solid color-mix(in srgb,var(--gold,#c9a45c) 35%,transparent)}
+.mr-wird[hidden],body.mr-immersive .mr-wird{display:none}
