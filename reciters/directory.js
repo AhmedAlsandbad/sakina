@@ -25,7 +25,7 @@
     const raw = input.value.trim().slice(0, 60);
     more.hidden = !query;
     if (query) {
-      more.href = "/?find=" + encodeURIComponent(raw) + "#quran";
+      more.href = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-reciter-find-1/index.html?find=" + encodeURIComponent(raw) + "#quran";
       more.textContent = `ابحث عن «${raw}» في كل القرّاء داخل المشغّل`;
       more.classList.toggle("is-main", !visible);
     }
