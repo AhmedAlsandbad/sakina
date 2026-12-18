@@ -392,6 +392,12 @@
   (function surahCta() {
     const box = document.getElementById("text"), details = box && box.querySelector("details.surah-text-details");
     const listen = document.getElementById("listen");
+    // The Quran font is only needed once the text opens, so the browser would wait
+    // until then to download it. Fetch it now (after first paint) so the text shows
+    // in its own font at once.
+    if (details && document.fonts && document.fonts.load) {
+      try { document.fonts.load('400 1em "Amiri Quran"', "\u0628\u0633\u0645").catch(() => {}); } catch (e) {}
+    }
     const smooth = () => document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
     const track = action => { if (window.sakinaTrack) window.sakinaTrack("surah_cta", { action, page_path: location.pathname }); };
     const openTo = (target, behavior) => {

@@ -246,6 +246,42 @@ def surah_cta(en: bool) -> str:
             '</div>')
 
 
+_SURAH_NAV = None
+
+
+def surah_nav_data():
+    """Surah order and names (Arabic from the registry, English from en.json)."""
+    global _SURAH_NAV
+    if _SURAH_NAV is None:
+        reg = json.loads((DATA / "registries.json").read_text(encoding="utf-8"))
+        en = json.loads((DATA / "en.json").read_text(encoding="utf-8"))["surahs"]
+        _SURAH_NAV = ({s["slug"]: s for s in reg["surahs"]},
+                      {s["number"]: s for s in reg["surahs"]},
+                      {k: v["name"] for k, v in en.items()})
+    return _SURAH_NAV
+
+
+def surah_pager(slug: str, en: bool) -> str:
+    """Previous / next surah links under the surah text, so a reader can go on
+    without going back to the index. They open the next page at its text."""
+    by_slug, by_number, en_names = surah_nav_data()
+    s = by_slug.get(slug)
+    if not s:
+        return ""
+    n, base = s["number"], "/en/surahs/" if en else "/surahs/"
+    links = []
+    for num, cls, rel, label in ((n - 1, "prev", "prev", "Previous surah" if en else "السورة السابقة"),
+                                 (n + 1, "next", "next", "Next surah" if en else "السورة التالية")):
+        o = by_number.get(num)
+        if not o:
+            continue
+        name = f"Surah {esc(en_names[o['slug']])}" if en else f"سورة {esc(o['name'])}"
+        links.append(f'<a class="surah-pager-link {cls}" href="{base}{o["slug"]}/#text" rel="{rel}">'
+                     f'<small>{label}</small><b>{name}</b></a>')
+    aria = "Previous and next surah" if en else "السورة السابقة والتالية"
+    return f'<nav class="surah-pager" aria-label="{aria}">{"".join(links)}</nav>'
+
+
 def add_surah_cta(main_html: str, path: str, en: bool) -> str:
     """Insert the read/listen row on surah hubs; tag the first audio section #listen."""
     if not SURAH_HUB_RE.fullmatch(path) or 'id="text"' not in main_html:
@@ -262,6 +298,11 @@ def add_surah_cta(main_html: str, path: str, en: bool) -> str:
     if start < 0:
         return main_html
     main_html = main_html[:start] + tag[:-1] + ' id="listen">' + main_html[start + len(tag):]
+    text_at = main_html.find('id="text"')
+    end = main_html.find("</details>", text_at)
+    if end > 0:
+        end += len("</details>")
+        main_html = main_html[:end] + surah_pager(path.rsplit("/", 1)[-1], en) + main_html[end:]
     return main_html.replace("</h1>", "</h1>" + surah_cta(en), 1)
 
 

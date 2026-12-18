@@ -252,6 +252,13 @@ table.monthly th,table.monthly td{padding:.35rem .45rem;text-align:center;border
 .surah-cta-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @media (hover:hover){.surah-cta-btn.listen:hover{border-color:var(--gold);color:var(--gold)}.surah-cta-btn.read:hover{filter:brightness(1.06)}}
 @media (max-width:340px){.surah-cta{grid-template-columns:1fr}}
+.surah-pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 4px}
+.surah-pager-link{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--rule);border-radius:var(--r-md);text-decoration:none;color:var(--ink);background:var(--panel)}
+.surah-pager-link small{color:var(--dim);font-size:var(--fs-xs)}
+.surah-pager-link b{color:var(--gold);font-weight:700}
+.surah-pager-link.next{grid-column:2;text-align:end}
+.surah-pager-link:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (hover:hover){.surah-pager-link:hover{border-color:var(--gold)}}
 .seo-content #text,.seo-content #listen{scroll-margin-top:84px}
 html[lang="en"] .seo-content .card b{line-height:1.35}
 html[lang="en"] .seo-content .card small{display:block;line-height:1.45;margin-top:3px}
