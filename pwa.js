@@ -13,7 +13,7 @@
   let installSheet = null;
   let notifySheet = null;
   let registrationPromise = null;
-  // Pages under /en/ are English; everything else stays Arabic.
+  // Pages under /AhmedAlsandbad/sakina/preview-six-3/en/ are English; everything else stays Arabic.
   const EN = document.documentElement.lang === "en";
   const T = (ar, en) => (EN ? en : ar);
 
@@ -40,7 +40,7 @@
     addStyles();
     const old = kind === "install" ? installSheet : notifySheet; if (old) closeSheet(old);
     const el = document.createElement("section"); el.className = "sakina-pwa-sheet"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", title); el.setAttribute("dir", EN ? "ltr" : "rtl"); el.setAttribute("lang", EN ? "en" : "ar");
-    el.innerHTML = `<div class="sakina-pwa-head"><img class="sakina-pwa-icon" src="/icon.svg?v=4" width="52" height="52" alt=""><div class="sakina-pwa-copy"><h2>${title}</h2><p>${body}</p>${steps ? `<ol class="sakina-pwa-steps">${steps.map(s => `<li>${s}</li>`).join("")}</ol>` : ""}</div><button class="sakina-pwa-close" type="button" aria-label="${T("إغلاق", "Close")}">×</button></div><div class="sakina-pwa-actions"></div>`;
+    el.innerHTML = `<div class="sakina-pwa-head"><img class="sakina-pwa-icon" src="/AhmedAlsandbad/sakina/preview-six-3/icon.svg?v=4" width="52" height="52" alt=""><div class="sakina-pwa-copy"><h2>${title}</h2><p>${body}</p>${steps ? `<ol class="sakina-pwa-steps">${steps.map(s => `<li>${s}</li>`).join("")}</ol>` : ""}</div><button class="sakina-pwa-close" type="button" aria-label="${T("إغلاق", "Close")}">×</button></div><div class="sakina-pwa-actions"></div>`;
     el.querySelector(".sakina-pwa-close").addEventListener("click", () => closeSheet(el));
     const box = el.querySelector(".sakina-pwa-actions");
     actions.forEach(a => { const b = document.createElement("button"); b.type = "button"; b.className = "sakina-pwa-btn " + (a.primary ? "primary" : "secondary"); b.textContent = a.label; b.addEventListener("click", a.onClick); box.appendChild(b); });
@@ -74,8 +74,8 @@
   document.addEventListener("click", e => { const btn = e.target && e.target.closest ? e.target.closest("#installBtn") : null; if (!btn) return; e.preventDefault(); e.stopImmediatePropagation(); showInstallSheet(true); }, true);
 
   async function getRegistration() {
-    if (!("serviceWorker" in navigator) || !(location.protocol === "https:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) return null;
-    if (!registrationPromise) registrationPromise = navigator.serviceWorker.register("/sw.js", { scope: "/" }).then(reg => { if (window.sakinaWatchSw) window.sakinaWatchSw(reg); return navigator.serviceWorker.ready; }).catch(e => { if (window.sakinaReportError) window.sakinaReportError("sw_register", e && e.message, "sw.js", 0); return null; });
+    if (!("serviceWorker" in navigator) || !(false || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) return null;
+    if (!registrationPromise) registrationPromise = navigator.serviceWorker.register("/AhmedAlsandbad/sakina/preview-six-3/sw.js", { scope: "/" }).then(reg => { if (window.sakinaWatchSw) window.sakinaWatchSw(reg); return navigator.serviceWorker.ready; }).catch(e => { if (window.sakinaReportError) window.sakinaReportError("sw_register", e && e.message, "sw.js", 0); return null; });
     return registrationPromise;
   }
   function base64ToUint8Array(value) { const padding = "=".repeat((4 - value.length % 4) % 4); const base64 = (value + padding).replace(/-/g, "+").replace(/_/g, "/"); const raw = atob(base64); return Uint8Array.from([...raw].map(c => c.charCodeAt(0))); }
@@ -97,7 +97,7 @@
       const permission = await Notification.requestPermission(); track("notification_permission", { permission });
       if (permission !== "granted") { closeSheet(notifySheet); toast(T("لم يتم تفعيل الإشعارات", "Notifications were not turned on")); return; }
       const reg = await getRegistration();
-      if (reg) { await subscribeRemotePush(reg, window.SakinaReminders && window.SakinaReminders.getPreferences ? window.SakinaReminders.getPreferences() : null); await reg.showNotification(T("سكينة قرآن", "Sakina"), { body: T("تم تفعيل الإشعارات. اختر الآن تنبيهات الصلاة والأذكار.", "Notifications are on. Now choose your prayer and adhkar reminders."), icon: "/icon-192.png", badge: "/icon-192.png", tag: "sakina-notifications-enabled", dir: EN ? "ltr" : "rtl", lang: EN ? "en" : "ar", data: { url: EN ? "/en/?reminders=1" : "/?reminders=1" } }); }
+      if (reg) { await subscribeRemotePush(reg, window.SakinaReminders && window.SakinaReminders.getPreferences ? window.SakinaReminders.getPreferences() : null); await reg.showNotification(T("سكينة قرآن", "Sakina"), { body: T("تم تفعيل الإشعارات. اختر الآن تنبيهات الصلاة والأذكار.", "Notifications are on. Now choose your prayer and adhkar reminders."), icon: "/AhmedAlsandbad/sakina/preview-six-3/icon-192.png", badge: "/AhmedAlsandbad/sakina/preview-six-3/icon-192.png", tag: "sakina-notifications-enabled", dir: EN ? "ltr" : "rtl", lang: EN ? "en" : "ar", data: { url: EN ? "/AhmedAlsandbad/sakina/preview-six-3/en/?reminders=1" : "/?reminders=1" } }); }
       closeSheet(notifySheet); setTimeout(() => { if (window.SakinaReminders) window.SakinaReminders.showSettings(); }, 500);
     } catch (e) { closeSheet(notifySheet); toast(T("تعذّر تفعيل الإشعارات الآن", "Could not turn on notifications right now")); }
   }
