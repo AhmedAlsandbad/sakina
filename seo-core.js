@@ -424,8 +424,24 @@
     const fromHash = () => {
       let id = ""; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
       const t = id && document.getElementById(id);
-      if (t && details && (t === box || details.contains(t))) openTo(t, "auto");
+      if (t && details && (t === box || details.contains(t))) { openTo(t, "auto"); mark(t); }
     };
+    // Tap a verse to mark it (gold tint) and put its link in the address bar,
+    // ready to share or to come back to; tap it again to clear. A tap that ends
+    // a text selection is left alone.
+    const mark = el => {
+      document.querySelectorAll(".surah-text .ayah.is-on").forEach(a => { if (a !== el) a.classList.remove("is-on"); });
+      if (el && el.classList.contains("ayah")) el.classList.add("is-on");
+    };
+    if (details) details.addEventListener("click", e => {
+      const a = e.target.closest && e.target.closest(".surah-text .ayah");
+      const sel = getSelection && getSelection();
+      if (!a || (sel && !sel.isCollapsed)) return;
+      const on = !a.classList.contains("is-on");
+      mark(on ? a : null);
+      if (!on) a.classList.remove("is-on");
+      try { history.replaceState(null, "", on ? "#" + a.id : "#text"); } catch (err) {}
+    });
     fromHash();
     addEventListener("hashchange", fromHash);
   })();

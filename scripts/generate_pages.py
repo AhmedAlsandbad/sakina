@@ -15,7 +15,8 @@ Source of truth (edit these, not the HTML):
 Phase B placeholders in main_html, expanded here from the data files:
   {{surah_text:N}} {{surah_fadl:slug}} {{adhkar_texts:slug}}
 Bismillah: Tanzil prefixes it inline to ayah 1 (except 1 and 9); it is
-rendered verbatim inline, never split or stripped (verbatim term).
+rendered verbatim inline, never split or stripped (verbatim term). Surah
+hubs only wrap it in a span to show it on its own line (style_surah_text).
 
     python3 scripts/generate_pages.py           # rewrite pages + sitemap
     python3 scripts/generate_pages.py --check   # fail if generated != committed
@@ -303,7 +304,40 @@ def add_surah_cta(main_html: str, path: str, en: bool) -> str:
     if end > 0:
         end += len("</details>")
         main_html = main_html[:end] + surah_pager(path.rsplit("/", 1)[-1], en) + main_html[end:]
+    main_html = style_surah_text(main_html, path.rsplit("/", 1)[-1])
     return main_html.replace("</h1>", "</h1>" + surah_cta(en), 1)
+
+
+BASMALA_RE = re.compile(r'(<span class="ayah" id="ayah-1">)(\S+ \S+ \S+ \S+) ')
+BASMALA_BARE = "بسم ٱلله ٱلرحمن ٱلرحيم"
+HARAKAT_RE = re.compile("[\u064b-\u0652\u0670]")
+AYAH_NUM_RE = re.compile(r'(<span class="ayah-num" aria-label="[^"]+">)﴿([٠-٩]+)﴾</span>')
+
+
+def style_surah_text(main_html: str, slug: str) -> str:
+    """Dress the surah text as a page of its own: a framed panel with the
+    surah's name at the top, the basmala on a line of its own, and each verse
+    number in a gold medallion. The Tanzil text stays verbatim and in place:
+    the basmala is only wrapped (still inside verse 1), and the ﴿﴾ around
+    each number stay in the text for copying, hidden from view."""
+    by_slug, _, _ = surah_nav_data()
+    s = by_slug.get(slug)
+    start = main_html.find('<p class="quran surah-text"')
+    if not s or start < 0:
+        return main_html
+    end = main_html.find("</p>", start)
+    body = main_html[start:end]
+    if s["number"] not in (1, 9):
+        m = BASMALA_RE.search(body)
+        if m and HARAKAT_RE.sub("", m.group(2)) == BASMALA_BARE:
+            body = (body[:m.start()] + m.group(1) + '<span class="basmala">' + m.group(2)
+                    + "</span> " + body[m.end():])
+    body = AYAH_NUM_RE.sub(r'\1<span class="an-b">﴿</span>\2<span class="an-b">﴾</span></span>', body)
+    body = body.replace("۞", '<span class="hizb">۞</span>')
+    banner = (f'<div class="surah-banner" aria-hidden="true"><b>سورة {esc(s["name"])}</b>'
+              f'<small>{ar_num(s["verses"])} آية · {esc(s["revelation"])}</small></div>')
+    return (main_html[:start] + '<div class="surah-page">' + banner + body
+            + "</p></div>" + main_html[end + len("</p>"):])
 
 
 # Remembers the language picked with the EN / ع switch (sakina:lang) so the
