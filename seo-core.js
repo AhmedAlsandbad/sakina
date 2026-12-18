@@ -385,6 +385,45 @@
     paintTop();
   })();
 
+  /* Surah hubs: the read/listen row under the h1 (generator template).
+     «اقرأ السورة» opens the collapsed text and scrolls to it; «استمع للسورة»
+     scrolls to the first recitation and plays it (unless something already
+     plays). A #text or #ayah-N link opens the text too. */
+  (function surahCta() {
+    const box = document.getElementById("text"), details = box && box.querySelector("details.surah-text-details");
+    const listen = document.getElementById("listen");
+    const smooth = () => document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    const track = action => { if (window.sakinaTrack) window.sakinaTrack("surah_cta", { action, page_path: location.pathname }); };
+    const openTo = (target, behavior) => {
+      if (!details) return;
+      details.open = true;
+      requestAnimationFrame(() => target.scrollIntoView({ behavior, block: target === box ? "start" : "center" }));
+    };
+    document.querySelectorAll("[data-cta-read]").forEach(a => a.addEventListener("click", e => {
+      if (!details) return;
+      e.preventDefault();
+      openTo(box, smooth());
+      try { history.replaceState(null, "", "#text"); } catch (err) {}
+      track("read");
+    }));
+    document.querySelectorAll("[data-cta-listen]").forEach(a => a.addEventListener("click", e => {
+      if (!listen) return;
+      e.preventDefault();
+      listen.scrollIntoView({ behavior: smooth(), block: "start" });
+      const busy = [...document.querySelectorAll("audio")].some(x => !x.paused && !x.ended);
+      const btn = listen.querySelector(".sp-btn");
+      if (btn && !busy) btn.click();
+      track("listen");
+    }));
+    const fromHash = () => {
+      let id = ""; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+      const t = id && document.getElementById(id);
+      if (t && details && (t === box || details.contains(t))) openTo(t, "auto");
+    };
+    fromHash();
+    addEventListener("hashchange", fromHash);
+  })();
+
   /* Faint sky tint by time of day, the same rule as the home page. */
   (function daypart() {
     const set = () => { const d = new Date(), h = d.getHours() + d.getMinutes() / 60;

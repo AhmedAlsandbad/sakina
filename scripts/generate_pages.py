@@ -223,6 +223,48 @@ SHARE_ROW_EN = (
     f'<button type="button" class="seo-share-btn" data-copy-link>{LINK_ICON}'
     '<span>Copy link</span></button></div>')
 
+# Surah hub pages (/surahs/<slug>/ and /en/surahs/<slug>/): two buttons right
+# under the <h1> so a visitor from search reaches the text or the audio in one
+# tap. «اقرأ السورة» -> #text (seo-core.js opens the collapsed text and scrolls
+# to it); «استمع للسورة» -> #listen, the section holding the first recitation
+# (seo-core.js scrolls there and plays it). Without JS both are plain anchors.
+BOOK_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+             'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" '
+             'aria-hidden="true"><path d="M12 6.5C10.4 5.2 8.2 4.5 4 4.5v13c4.2 0 6.4.7 8 2 1.6-1.3 3.8-2 8-2v-13c-4.2 0-6.4.7-8 2z"/>'
+             '<path d="M12 6.5v13"/></svg>')
+PLAY_ICON = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
+             '<path d="M8 5.5v13l10.5-6.5z"/></svg>')
+SURAH_HUB_RE = re.compile(r"(?:en/)?surahs/[a-z0-9-]+")
+
+
+def surah_cta(en: bool) -> str:
+    read, listen, label = (("Read the surah", "Listen to the surah", "Read or listen") if en
+                           else ("اقرأ السورة", "استمع للسورة", "اقرأ أو استمع"))
+    return (f'<div class="surah-cta" role="group" aria-label="{label}">'
+            f'<a class="surah-cta-btn read" href="#text" data-cta-read>{BOOK_ICON}<span>{read}</span></a>'
+            f'<a class="surah-cta-btn listen" href="#listen" data-cta-listen>{PLAY_ICON}<span>{listen}</span></a>'
+            '</div>')
+
+
+def add_surah_cta(main_html: str, path: str, en: bool) -> str:
+    """Insert the read/listen row on surah hubs; tag the first audio section #listen."""
+    if not SURAH_HUB_RE.fullmatch(path) or 'id="text"' not in main_html:
+        return main_html
+    first = main_html.find("<audio")
+    if first < 0 or 'id="listen"' in main_html:
+        return main_html
+    # The section that holds the first player; on pages whose player cards sit
+    # directly in the article (al-Fatiha), the first card itself.
+    start = main_html.rfind('<section class="box">', 0, first)
+    tag = '<section class="box">'
+    if start < 0 or "</section>" in main_html[start:first]:
+        start, tag = main_html.rfind('<div class="card">', 0, first), '<div class="card">'
+    if start < 0:
+        return main_html
+    main_html = main_html[:start] + tag[:-1] + ' id="listen">' + main_html[start + len(tag):]
+    return main_html.replace("</h1>", "</h1>" + surah_cta(en), 1)
+
+
 # Remembers the language picked with the EN / ع switch (sakina:lang) so the
 # whole site follows it: an Arabic page with an English twin opens the twin,
 # and the other way round. Only a click on the switch sets it, so search
@@ -362,6 +404,7 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
     main_html = expand_content(page["main_html"], content)
     if main_html.count("</h1>") == 1:
         main_html = main_html.replace("</h1>", "</h1>" + (SHARE_ROW_EN if en else SHARE_ROW), 1)
+        main_html = add_surah_cta(main_html, page["path"], en)
     return ("\n".join(head) + "\n" + assets + extra + "</head>\n"
             f'<body class="seo-page"{page.get("body_attrs", "")}>\n' + header + main_html
             + footer + tail + "</body>\n</html>\n")
