@@ -135,3 +135,23 @@ body.mushaf-open .toast{z-index:60}
 
 /* tafsir panel actions */
 .st-tafsir-acts{margin:10px 0 4px}
+
+/* Reciter header: show the same photo as the player. */
+html #recAvatar.has-photo{padding:0;overflow:hidden;background:var(--panel)}
+html #recAvatar.has-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:50%;display:block}
+
+/* Offline surahs */
+html #sheet .sh-off{margin:0 4px 14px;min-height:44px;padding:8px 16px;display:inline-flex;align-items:center;gap:6px}
+html #sheet .sh-off.on{border-color:var(--gold);color:var(--gold)}
+.off-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.off-top b{font-family:var(--f-display);font-size:1.08rem;color:var(--gold)}
+.off-top small{font-size:.78rem}
+.off-list{display:grid;gap:6px}
+.off-row{display:flex;align-items:center;gap:6px;border:1px solid var(--rule);border-radius:14px;background:color-mix(in srgb,var(--ink) 3%,transparent)}
+.off-row.on{border-color:color-mix(in srgb,var(--gold) 55%,var(--rule))}
+.off-play{flex:1;min-width:0;min-height:52px;display:grid;gap:1px;padding:8px 12px;border:0;background:none;color:var(--ink);text-align:start;font:inherit;cursor:pointer}
+.off-play b{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.off-play small{font-size:.74rem;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.off-del{flex:0 0 44px;width:44px;height:44px;margin-inline-end:4px;border:0;border-radius:12px;background:none;color:var(--dim);display:grid;place-items:center;cursor:pointer}
+.off-del:hover{color:#e0697a}
+#offlineCard[hidden]{display:none}

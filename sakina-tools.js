@@ -29,7 +29,18 @@
     if (!quranP) {
       quranP = fetch("/quran-text/all.json?v=1")
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-        .then(function (d) { if (!d || !Array.isArray(d.ayahs) || d.ayahs.length !== 114 || !Array.isArray(d.names)) throw new Error("bad"); return d; })
+        .then(function (d) {
+          if (!d || !Array.isArray(d.ayahs) || d.ayahs.length !== 114 || !Array.isArray(d.names)) throw new Error("bad");
+          /* Tanzil prefixes the basmalah to ayah 1 of every surah except
+             al-Fatiha (where it is ayah 1) and at-Tawba. It is not part of
+             that ayah, so drop it for search results, previews and images. */
+          d.ayahs.forEach(function (list, i) {
+            if (i === 0 || i === 8 || !list[0]) return;
+            var toks = list[0].split(" ");
+            if (toks.length > 4) list[0] = toks.slice(4).join(" ");
+          });
+          return d;
+        })
         .catch(function (e) { quranP = null; throw e; });
     }
     return quranP;
@@ -64,9 +75,15 @@
       try { if (m.ret && m.ret.isConnected) m.ret.focus({ preventScroll: true }); } catch (e) {}
     };
     root.addEventListener("click", function (e) { if (e.target.closest("[data-close]")) m.close(); });
-    root.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); m.close(); } });
     return m;
   }
+  /* Escape closes the top modal even when focus has fallen back to <body>
+     (e.g. after the button that had focus was re-rendered). */
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape" || e.defaultPrevented || !openModals.length) return;
+    e.preventDefault(); e.stopPropagation();
+    openModals[openModals.length - 1].close();
+  }, true);
   window.addEventListener("popstate", function (e) {
     var st = e.state || {};
     openModals.slice().forEach(function (m) { if (st.tool !== m.root.id) m.close(true); });
@@ -87,7 +104,9 @@
       $(".mo-back", ov).onclick = function () { close(); };
       ov.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
       var dock = $("#dock");
-      var fit = function () { ov.style.bottom = (dock && getComputedStyle(dock).display !== "none" ? dock.offsetHeight : 0) + "px"; };
+      /* The overlay runs to the bottom edge (so nothing shows through the dock's
+         transparent strip) and pads its content clear of the dock. */
+      var fit = function () { ov.style.paddingBottom = (dock && getComputedStyle(dock).display !== "none" ? dock.offsetHeight : 0) + "px"; };
       if (dock && window.ResizeObserver) { ro = new ResizeObserver(fit); ro.observe(dock); }
       window.addEventListener("resize", fit); fit();
     }
@@ -877,7 +896,157 @@
     bar.dataset.s = d.surah; bar.dataset.a = d.ayah;
   });
 
+  /* =========================================================
+     Offline surahs: the listener saves a surah on purpose and it plays
+     from this device with no connection. Files live in IndexedDB
+     (sakina-offline-v1), apart from the silent two-item cache in
+     smart-audio-cache.js, and are never evicted by it. app-core.js asks
+     localSrc(url) before using the network, so a saved surah plays from
+     the device online and offline alike.
+     ========================================================= */
+  var Offline = (function () {
+    var DB = "sakina-offline-v1", ST = "files", MAX_FILE = 400 * 1024 * 1024;
+    var dbp = null, urls = {}, jobs = {}, chip = null, card = null;
+    var idx = function () { var l = store.get("offlineSaved", []); return Array.isArray(l) ? l.filter(function (x) { return x && x.url; }) : []; };
+    var setIdx = function (l) { store.set("offlineSaved", l); };
+    var isSaved = function (url) { return idx().some(function (x) { return x.url === url; }); };
+    function db() {
+      if (dbp) return dbp;
+      dbp = new Promise(function (res, rej) {
+        if (!("indexedDB" in window)) return rej(new Error("no_idb"));
+        var r = indexedDB.open(DB, 1);
+        r.onupgradeneeded = function () { r.result.createObjectStore(ST, { keyPath: "url" }); };
+        r.onsuccess = function () { res(r.result); };
+        r.onerror = function () { rej(r.error); };
+      });
+      return dbp;
+    }
+    function tx(mode, fn) {
+      return db().then(function (d) {
+        return new Promise(function (res, rej) {
+          var t = d.transaction(ST, mode), out = fn(t.objectStore(ST));
+          t.oncomplete = function () { res(out && out.result); };
+          t.onerror = t.onabort = function () { rej(t.error || new Error("idb")); };
+        });
+      });
+    }
+    /* Object URLs for every saved file, made once so app-core can swap the
+       source synchronously inside the user's tap (iOS needs that). */
+    function prime() {
+      var l = idx(); if (!l.length) return;
+      tx("readonly", function (s) { return s.getAll(); }).then(function (rows) {
+        var have = {};
+        (rows || []).forEach(function (r) { if (r && r.blob && r.blob.size) { have[r.url] = 1; if (!urls[r.url]) urls[r.url] = URL.createObjectURL(r.blob); } });
+        var kept = idx().filter(function (x) { return have[x.url]; });
+        if (kept.length !== idx().length) { setIdx(kept); paintAll(); }
+      }).catch(function () {});
+    }
+    var mb = function (b) { return ard(Math.max(1, Math.round(b / 1048576))) + " م.ب"; };
+    function save(it) {
+      if (!it || it.kind !== "file" || !/^https:\/\//.test(it.url || "")) return;
+      if (isSaved(it.url) || jobs[it.url]) return;
+      if (!navigator.onLine) { toast("الحفظ يحتاج اتصالًا بالإنترنت"); return; }
+      var job = jobs[it.url] = { got: 0, total: 0, ctl: "AbortController" in window ? new AbortController() : null };
+      paintAll();
+      try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+      fetch(it.url, { mode: "cors", credentials: "omit", signal: job.ctl ? job.ctl.signal : undefined }).then(function (r) {
+        if (!r.ok || r.type === "opaque") throw new Error("http");
+        job.total = +r.headers.get("content-length") || 0;
+        if (job.total > MAX_FILE) throw new Error("big");
+        var room = navigator.storage && navigator.storage.estimate ? navigator.storage.estimate() : Promise.resolve(null);
+        return room.then(function (e) {
+          if (e && e.quota && job.total && e.quota - e.usage < job.total * 1.2) throw new Error("room");
+          if (!r.body || !r.body.getReader) return r.blob();
+          var rd = r.body.getReader(), parts = [];
+          var pump = function () {
+            return rd.read().then(function (x) {
+              if (x.done) return new Blob(parts, { type: r.headers.get("content-type") || "audio/mpeg" });
+              parts.push(x.value); job.got += x.value.length; paintAll(); return pump();
+            });
+          };
+          return pump();
+        });
+      }).then(function (blob) {
+        if (!blob || blob.size < 1024) throw new Error("empty");
+        return tx("readwrite", function (s) { return s.put({ url: it.url, blob: blob }); }).then(function () {
+          urls[it.url] = URL.createObjectURL(blob);
+          var keep = { kind: "file", url: it.url, key: it.key || "", title: it.title || "تلاوة", sub: it.sub || "", eyebrow: it.eyebrow || "",
+            rec: it.rec, moshaf: it.moshaf, n: it.n, size: blob.size, at: Date.now() };
+          setIdx(idx().filter(function (x) { return x.url !== it.url; }).concat([keep]));
+          toast("حُفظت " + (it.title || "التلاوة") + "، وتعمل الآن بدون إنترنت");
+          track("offline_save", { item_name: it.title || "", reciter: it.sub || "", size_mb: Math.round(blob.size / 1048576) });
+        });
+      }).catch(function (e) {
+        var m = e && e.message;
+        if (e && e.name === "AbortError") toast("أُلغي الحفظ");
+        else if (m === "room") toast("لا توجد مساحة كافية على الجهاز");
+        else if (m === "big") toast("الملف كبير جدًا للحفظ");
+        else toast("تعذّر حفظ هذه التلاوة، جرّب قارئًا آخر أو حاول لاحقًا");
+        track("offline_save_failed", { reason: m || (e && e.name) || "failed" });
+      }).then(function () { delete jobs[it.url]; paintAll(); });
+    }
+    function remove(url) {
+      if (jobs[url] && jobs[url].ctl) { jobs[url].ctl.abort(); return; }
+      setIdx(idx().filter(function (x) { return x.url !== url; }));
+      /* Keep the object URL alive if it is playing now; the file goes from storage. */
+      if (urls[url] && app.audio.getAttribute("src") !== urls[url]) { URL.revokeObjectURL(urls[url]); delete urls[url]; }
+      tx("readwrite", function (s) { return s.delete(url); }).catch(function () {});
+      toast("حُذفت من المحفوظة"); paintAll();
+    }
+    function cur() { var i = app.info(); return i.item && i.item.kind === "file" && i.n ? i.item : null; }
+    function paintChip() {
+      if (!chip) return;
+      var it = cur(); chip.hidden = !it; if (!it) return;
+      var j = jobs[it.url], s = isSaved(it.url), t = chip.querySelector("span");
+      t.textContent = j ? (j.total ? "جارٍ الحفظ " + ard(Math.min(99, Math.floor(j.got * 100 / j.total))) + "٪" : "جارٍ الحفظ…") : s ? "محفوظة بدون نت" : "حفظ بدون نت";
+      chip.classList.toggle("on", s);
+      chip.setAttribute("aria-label", j ? "إلغاء الحفظ" : s ? "حذف من المحفوظة للاستماع بدون نت" : "حفظ للاستماع بدون إنترنت");
+    }
+    function paintCard() {
+      if (!card) return;
+      var l = idx(); card.hidden = !l.length && !Object.keys(jobs).length; if (card.hidden) return;
+      var total = l.reduce(function (a, x) { return a + (+x.size || 0); }, 0), playing = app.info().item;
+      card.innerHTML = '<div class="off-top"><b>محفوظة للاستماع بدون نت</b><small class="dim">' + ard(l.length) + (l.length === 1 ? " تلاوة" : " تلاوات") + " · " + mb(total) + '</small></div>' +
+        '<div class="off-list">' + l.map(function (x, i) {
+          var on = playing && playing.url === x.url;
+          return '<div class="off-row' + (on ? " on" : "") + '"><button type="button" class="off-play" data-play="' + i + '"><b>' + esc(x.title) + '</b><small>' + esc(x.sub || "") + " · " + mb(x.size) + '</small></button>' +
+            '<button type="button" class="off-del" data-del="' + i + '" aria-label="حذف ' + esc(x.title) + '"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>';
+        }).join("") + "</div>";
+    }
+    function paintAll() { paintChip(); paintCard(); }
+    function mount() {
+      var ref = $("#shMemoBtn") || $("#shStageBtn") || $("#shTextBtn");
+      if (ref && !$("#shOfflineBtn")) {
+        chip = html("button", "chip sh-off", '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> <span>حفظ بدون نت</span>');
+        chip.type = "button"; chip.id = "shOfflineBtn"; chip.hidden = true;
+        ref.parentNode.insertBefore(chip, ref.nextSibling);
+        chip.onclick = function () { var it = cur(); if (!it) return; if (jobs[it.url] || isSaved(it.url)) remove(it.url); else save(it); };
+      }
+      var view = $("#v-quran"), after = view && ($("#khatmaCard", view) || $(".mushaf-entry", view));
+      if (after && !$("#offlineCard")) {
+        card = html("section", "st-card off"); card.id = "offlineCard"; card.setAttribute("aria-label", "التلاوات المحفوظة للاستماع بدون إنترنت");
+        after.parentNode.insertBefore(card, after.nextSibling);
+        card.addEventListener("click", function (e) {
+          var l = idx(), p = e.target.closest("[data-play]"), d = e.target.closest("[data-del]");
+          if (p) { var i = +p.dataset.play; app.playItems(l.map(function (x) { return Object.assign({}, x); }), i); }
+          else if (d) { var x = l[+d.dataset.del]; if (x) remove(x.url); }
+        });
+      }
+      paintAll(); prime();
+    }
+    app.onChange(paintAll);
+    document.addEventListener("sakina:sheetopen", paintChip);
+    return {
+      mount: mount,
+      /* Sync: the saved copy's object URL, or "" to use the network. */
+      localSrc: function (url) { return (url && urls[url] && isSaved(url)) ? urls[url] : ""; },
+      drop: function (url) { if (urls[url]) { try { URL.revokeObjectURL(urls[url]); } catch (e) {} delete urls[url]; } }
+    };
+  })();
+  tools.offlineSrc = Offline.localSrc;
+  tools.offlineDrop = Offline.drop;
+
   /* ---------- mount ---------- */
-  function mountAll() { Search.mount(); Khatma.mount(); Memo.mountSheet(); Tasbih.mount(); Qibla.mount(); }
+  function mountAll() { Search.mount(); Khatma.mount(); Memo.mountSheet(); Offline.mount(); Tasbih.mount(); Qibla.mount(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountAll); else mountAll();
 })();
