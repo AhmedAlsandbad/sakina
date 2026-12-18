@@ -117,6 +117,21 @@ table.monthly th,table.monthly td{padding:.35rem .45rem;text-align:center;border
 .seo-share-btn:hover{border-color:var(--gold);color:var(--gold)}
 .seo-share-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .seo-share-btn.done{border-color:var(--gold);color:var(--gold)}
+/* Surah hubs: read / listen buttons under the h1 (generator template, seo-core.js) */
+.surah-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 12px}
+.surah-cta-btn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:10px 14px;
+  border-radius:var(--r-md);border:1px solid var(--gold);font-weight:700;font-size:var(--fs-md);
+  line-height:1.3;text-align:center;text-decoration:none;-webkit-tap-highlight-color:transparent;
+  transition:transform .15s,background .2s,color .2s}
+.surah-cta-btn svg{width:21px;height:21px;flex:none}
+.surah-cta-btn.read{background:var(--gold);color:var(--gold-ink)}
+.surah-cta-btn.listen{background:color-mix(in srgb,var(--gold) 12%,var(--panel));color:var(--ink)}
+.surah-cta-btn.listen svg{color:var(--gold)}
+.surah-cta-btn:active{transform:scale(.97)}
+.surah-cta-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (hover:hover){.surah-cta-btn.listen:hover{border-color:var(--gold);color:var(--gold)}.surah-cta-btn.read:hover{filter:brightness(1.06)}}
+@media (max-width:340px){.surah-cta{grid-template-columns:1fr}}
+.seo-content #text,.seo-content #listen{scroll-margin-top:84px}
 /* English pages: Latin text with the Arabic line height (1.7) runs tall and makes the
    station and explore cards uneven. Tighter lines, and two lines at most per station card. */
 html[lang="en"] .seo-content .card b{line-height:1.35}
