@@ -385,6 +385,38 @@
     paintTop();
   })();
 
+  /* Surah index: filter the grid by name (Arabic or English, with or without
+     «سورة»/«ال», hamza and harakat ignored) or by number (Arabic or Western digits). */
+  (function surahFind() {
+    const input = document.getElementById("surahFind"), grid = document.getElementById("surahGrid");
+    if (!input || !grid) return;
+    const none = input.parentNode.querySelector(".surah-find-none");
+    const norm = s => String(s).toLowerCase()
+      .replace(/[\u0660-\u0669]/g, d => d.charCodeAt(0) - 0x660)
+      .replace(/[\u064b-\u0652\u0670\u0640]/g, "").replace(/[\u0671\u0623\u0625\u0622]/g, "\u0627")
+      .replace(/\u0649/g, "\u064a").replace(/\u0629/g, "\u0647")
+      .replace(/\u0633\u0648\u0631\u0647|surah|sura/g, " ").replace(/['\u2019`\-.]/g, "").replace(/\s+/g, " ").trim();
+    const cards = Array.from(grid.querySelectorAll("a.card")).map(a => {
+      const t = norm(a.textContent), m = t.match(/^(\d+)/);
+      const slug = (a.getAttribute("href") || "").split("/").filter(Boolean).pop() || "";
+      return { a, n: m ? +m[1] : 0, k: t.replace(/\s/g, "") + " " + slug.replace(/-/g, "") };
+    });
+    const run = () => {
+      const q = norm(input.value);
+      let shown = 0;
+      cards.forEach(c => {
+        let ok = !q;
+        if (q && /^\d+$/.test(q)) ok = c.n === +q;
+        else if (q) ok = q.split(" ").every(w => { w = w.replace(/^\u0627\u0644(?=..)/, "").replace(/^al(?=...)/, "");
+          return c.k.includes(w); });
+        c.a.hidden = !ok; if (ok) shown++;
+      });
+      if (none) none.hidden = shown > 0;
+    };
+    input.addEventListener("input", run);
+    if (input.value) run();
+  })();
+
   /* Surah hubs: the read/listen row under the h1 (generator template).
      «اقرأ السورة» opens the collapsed text and scrolls to it; «استمع للسورة»
      scrolls to the first recitation and plays it (unless something already

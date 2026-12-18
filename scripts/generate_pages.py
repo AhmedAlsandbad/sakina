@@ -283,6 +283,28 @@ def surah_pager(slug: str, en: bool) -> str:
     return f'<nav class="surah-pager" aria-label="{aria}">{"".join(links)}</nav>'
 
 
+# Arabic pages write numbers in Arabic-Indic digits; a few fact boxes in
+# pages.json had Western digits (e.g. Al-Kahf: "110" next to "صفحة ٢٩٣").
+FACTS_RE = re.compile(r'<div class="facts">.*?</div>', re.S)
+
+
+SURAH_FIND = {
+    False: ('<div class="surah-find"><input type="search" id="surahFind" inputmode="search" autocomplete="off" '
+            'placeholder="ابحث باسم السورة أو رقمها" aria-label="ابحث باسم السورة أو رقمها" aria-controls="surahGrid">'
+            '<p class="surah-find-none" hidden>لا توجد سورة بهذا الاسم أو الرقم.</p></div>'),
+    True: ('<div class="surah-find"><input type="search" id="surahFind" inputmode="search" autocomplete="off" '
+           'placeholder="Search by surah name or number" aria-label="Search by surah name or number" aria-controls="surahGrid">'
+           '<p class="surah-find-none" hidden>No surah matches that name or number.</p></div>'),
+}
+
+
+def add_surah_find(main_html: str, path: str, en: bool) -> str:
+    """Search box above the surah index grid (filtered in seo-core.js)."""
+    if path not in ("surahs", "en/surahs") or '<div class="grid">' not in main_html:
+        return main_html
+    return main_html.replace('<div class="grid">', SURAH_FIND[en] + '<div class="grid" id="surahGrid">', 1)
+
+
 def add_surah_cta(main_html: str, path: str, en: bool) -> str:
     """Insert the read/listen row on surah hubs; tag the first audio section #listen."""
     if not SURAH_HUB_RE.fullmatch(path) or 'id="text"' not in main_html:
@@ -358,7 +380,7 @@ LANG_JS = (
     'else if(a.hreflang!==h)s.setItem("sakina:langOnce",a.hreflang)}catch(x){}})})()}catch(e){}</script>')
 
 
-# Language switch (EN / ع) added to every page's header, just before the
+# Language switch (EN / العربية) added to every page's header, just before the
 # header closes. Arabic is the default; an Arabic page with an English twin
 # links to it, otherwise to the English home. Inline style keeps it out of
 # the CSS budgets.
@@ -371,7 +393,7 @@ def lang_switch(href: str, to_en: bool) -> str:
         return (f'<a class="icon-btn lang-switch" href="{href}" hreflang="en" lang="en" '
                 f'aria-label="English version" title="English" style="{SWITCH_STYLE}">EN</a>')
     return (f'<a class="icon-btn lang-switch" href="{href}" hreflang="ar" lang="ar" '
-            f'aria-label="النسخة العربية" title="العربية" style="{SWITCH_STYLE}">ع</a>')
+            f'aria-label="النسخة العربية" title="العربية" style="{SWITCH_STYLE};width:auto;padding:0 12px">العربية</a>')
 
 
 def add_switch(header: str, switch: str) -> str:
@@ -477,9 +499,12 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
     seo_js = f'<script src="/seo.js?v={asset_v("/seo.js")}" defer></script>\n'
     tail = ("\n" + dock + seo_js) if dock else ("\n" + seo_js)
     main_html = expand_content(page["main_html"], content)
+    if not en:
+        main_html = FACTS_RE.sub(lambda m: m.group(0).translate(AR_DIGITS), main_html)
     if main_html.count("</h1>") == 1:
         main_html = main_html.replace("</h1>", "</h1>" + (SHARE_ROW_EN if en else SHARE_ROW), 1)
         main_html = add_surah_cta(main_html, page["path"], en)
+        main_html = add_surah_find(main_html, page["path"], en)
     return ("\n".join(head) + "\n" + assets + extra + "</head>\n"
             f'<body class="seo-page"{page.get("body_attrs", "")}>\n' + header + main_html
             + footer + tail + "</body>\n</html>\n")
