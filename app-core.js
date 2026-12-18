@@ -1257,7 +1257,8 @@ INIT.quran = async () => {
         it.seekAt = deepLink.t;
         cueDeepLink(it, queue, curMoshaf.list.indexOf(deepLink.surah));
       }
-    } else if (location.hash === "#quran" && last && store.get("quranOpen", false)) openReciter(last.rec, last.moshaf);
+    } else if (deepLink.find) openReciterList(deepLink.find, false);
+    else if (location.hash === "#quran" && last && store.get("quranOpen", false)) openReciter(last.rec, last.moshaf);
   } catch (e) { $("#recList").innerHTML = `<div class="empty">تعذّر تحميل القرّاء. <button class="link-btn" id="recRetry">إعادة المحاولة</button></div>`; $("#recRetry").onclick = () => { inited.quran = false; INIT.quran(); }; }
 };
 function renderRecs() {
@@ -2000,15 +2001,19 @@ const deepLink = (() => {
     station: q.get("station") || "",
     radio: q.get("radio") || "",
     reciter: Number(q.get("reciter")) || 0,
+    /* ?find=name comes from the reciters directory when the name has no page
+       there: open the full reciter list in the player with that search. */
+    find: (q.get("find") || "").trim().slice(0, 60),
     moshaf: Number(q.get("moshaf")) || 0,
     surah: Number(q.get("surah")) || 0,
     t: isFinite(t) && t > 0 && t <= 86400 ? Math.floor(t) : 0
   };
-  link.view = link.reciter || link.surah ? "quran"
+  link.view = link.reciter || link.surah || link.find ? "quran"
     : link.station || link.radio ? "radio" : "";
   if (link.view) {
     const url = new URL(location.href);
     url.hash = link.view;
+    url.searchParams.delete("find");
     history.replaceState(history.state, "", url);
   }
   return link;

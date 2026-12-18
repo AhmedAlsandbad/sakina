@@ -11,3 +11,7 @@
 @media(max-width:540px){.directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.seo-content a.directory-card{font-size:.88rem}}
 @media(prefers-reduced-motion:reduce){.seo-content a.directory-card:hover{transform:none}}
 html[data-motion="reduce"] .seo-content a.directory-card:hover{transform:none}
+.directory-more{display:inline-flex;align-items:center;min-height:44px;margin-block:0 14px;padding:8px 14px;color:var(--ink);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:999px;font-weight:600;text-decoration:none}
+.directory-more[hidden]{display:none}
+.directory-more.is-main{color:var(--gold-ink);background:var(--gold);border-color:var(--gold)}
+.directory-more:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
