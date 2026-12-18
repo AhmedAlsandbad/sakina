@@ -78,6 +78,66 @@
     if (rb) rb.onclick = function () { setStatus(""); go(1, 1); };
   }
 
+  /* Page turn: the current page stays on screen until the next one has loaded and decoded, then
+     the new page slides in briefly from the side the reader is turning towards. With reduced
+     motion (system setting or Sakina's own) the page is swapped with no movement. The loading
+     note only shows when a page takes a while, so a quick turn does not flash it. */
+  var turnToken = 0, shownPage = 0;
+  function calmMotion() {
+    return document.documentElement.dataset.motion === "reduce" ||
+      (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+  function showPage(n) {
+    if (img.dataset.page === String(n)) {
+      if (img.complete && img.naturalWidth) loading.hidden = true;
+      return;
+    }
+    var token = ++turnToken, from = shownPage, src = pageUrl(n);
+    var failed = function () {
+      loading.textContent = T("تعذّر تحميل الصفحة، تحقق من الاتصال ثم حدّث.", "Couldn't load the page. Check your connection, then refresh.");
+      loading.hidden = false;
+    };
+    if (!from) {
+      /* first page of the visit: load straight into the page image (it has fetchpriority=high) */
+      loading.textContent = T("جارٍ تحميل الصفحة…", "Loading the page…");
+      loading.hidden = false;
+      img.onload = function () { if (token === turnToken) loading.hidden = true; };
+      img.onerror = function () { if (token === turnToken) failed(); };
+      img.dataset.page = n; img.src = src; shownPage = n;
+      return;
+    }
+    img.onload = img.onerror = null;
+    var slow = setTimeout(function () {
+      if (token !== turnToken) return;
+      loading.textContent = T("جارٍ تحميل الصفحة…", "Loading the page…");
+      loading.hidden = false;
+    }, 350);
+    var next = new Image();
+    var done = function (ok) {
+      clearTimeout(slow);
+      if (token !== turnToken) return;
+      if (!ok) { failed(); return; }
+      img.dataset.page = n;
+      img.src = src;
+      shownPage = n;
+      loading.hidden = true;
+      if (img.animate && !calmMotion() && !root.classList.contains("mr-zoomed")) {
+        /* The mushaf reads right to left: a later page comes in from the left, an earlier one from the right */
+        var dx = (n > from ? -1 : 1) * 28;
+        img.animate([
+          { transform: "translateX(" + dx + "px)", opacity: 0.4 },
+          { transform: "none", opacity: 1 }
+        ], { duration: 220, easing: "cubic-bezier(.2,.7,.2,1)" });
+      }
+    };
+    next.onload = function () {
+      if (next.decode) next.decode().then(function () { done(true); }, function () { done(true); });
+      else done(true);
+    };
+    next.onerror = function () { done(false); };
+    next.src = src;
+  }
+
   function render() {
     var r = meta(cur);
     $("#mrSurah").textContent = T("سورة ", "Surah ") + r[6].map(surahName).join(" · ");
@@ -87,12 +147,7 @@
     $("#mrRange").textContent = surahName(r[0]) + " " + ar(r[1]) + dash +
       (r[2] === r[0] ? ar(r[3]) : surahName(r[2]) + " " + ar(r[3]));
     img.alt = T("صفحة ", "Page ") + ar(cur) + T(" من المصحف المدني: ", " of the Madinah Mushaf: ") + $("#mrRange").textContent;
-    loading.textContent = T("جارٍ تحميل الصفحة…", "Loading the page…");
-    loading.hidden = false;
-    img.onload = function () { loading.hidden = true; };
-    img.onerror = function () { loading.textContent = T("تعذّر تحميل الصفحة، تحقق من الاتصال ثم حدّث.", "Couldn't load the page. Check your connection, then refresh."); loading.hidden = false; };
-    if (img.dataset.page !== String(cur)) { img.dataset.page = cur; img.src = pageUrl(cur); }
-    else if (img.complete && img.naturalWidth) loading.hidden = true;
+    showPage(cur);
     [cur - 2, cur - 1, cur + 1, cur + 2].forEach(function (n) {
       if (n >= 1 && n <= 604) { var pre = new Image(); pre.src = pageUrl(n); }
     });

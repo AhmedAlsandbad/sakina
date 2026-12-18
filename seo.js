@@ -32,7 +32,7 @@
       return;
     }
     var core = document.createElement("script");
-    core.src = "/seo-core.js?v=a45b6e5b";
+    core.src = "/seo-core.js?v=1e6b11c2";
     core.async = false;
     core.dataset.sakinaSeoCore = "1";
     core.onload = loadRuntime;
