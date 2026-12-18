@@ -244,7 +244,7 @@
     const s = deviceState();
     if (s === "on") { setStatus(el, "ok", T("التنبيهات مفعّلة على هذا الجهاز.", "Reminders are on for this device."), T("هتوصلك حتى لو سكينة مقفول.", "They arrive even when Sakina is closed.")); setNext(el, "test"); }
     else if (s === "partial") { setStatus(el, "warn", T("الإعدادات محفوظة، والتنبيهات شغالة وسكينة مفتوح بس.", "Settings are saved, but reminders only work while Sakina is open."), T("تسجيل الجهاز للتنبيهات وهو مقفول ما نجحش. اضغط «حاول تاني».", "This device could not be registered for reminders while Sakina is closed. Press “Try again”.")); setNext(el, "retry"); }
-    else if (s === "saved") { setStatus(el, "warn", T("الإعدادات محفوظة، لكن التنبيهات مش مفعّلة على الجهاز.", "Settings are saved, but reminders are not on for this device."), permissionText()); setNext(el, "retry"); }
+    else if (s === "saved") { setStatus(el, "warn", T("الإعدادات محفوظة، لكن التنبيهات مش مفعّلة على الجهاز.", "Settings are saved, but reminders are not on for this device."), permissionText()); setNext(el, ""); }
     else { setStatus(el, "info", "", permissionText()); setNext(el, permission() === "granted" ? "test" : ""); }
   }
 
