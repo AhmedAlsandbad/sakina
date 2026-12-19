@@ -50,11 +50,31 @@
   function pageSurahs(n) { return meta(n)[6]; }
 
   var params = new URLSearchParams(location.search);
+  /* Embedded in the home app (sakina-tools.js opens /mushaf/?embed=1 in a
+     full-screen frame), so the home player keeps playing while reading:
+     the page drops its site chrome, and «استمع» drives the home player
+     instead of a second audio element here. */
+  var HOST = null;
+  if (params.get("embed") === "1" && window.parent !== window) {
+    try { if (window.parent.sakinaApp && window.parent.location.origin === location.origin) HOST = window.parent.sakinaApp; } catch (e) {}
+  }
+  if (HOST) document.documentElement.classList.add("mr-embed");
   var savedPage = clamp(store.get("mushafPage", 1) || 1);
   var resumed = false, intent = 0, cur;
   (function init() {
     var s = +params.get("surah");
-    if (s >= 1 && s <= 114 && surahPage[s]) { cur = surahPage[s]; intent = s; return; }
+    if (s >= 1 && s <= 114 && surahPage[s]) {
+      cur = surahPage[s]; intent = s;
+      var a = +params.get("ayah");
+      if (a > 1) {
+        for (var i = surahPage[s] - 1; i < PAGES.length; i++) {
+          var r = PAGES[i], after = r[0] < s || (r[0] === s && r[1] <= a), before = r[2] > s || (r[2] === s && r[3] >= a);
+          if (after && before) { cur = i + 1; break; }
+          if (r[0] > s) break;
+        }
+      }
+      return;
+    }
     var q = +params.get("page");
     if (q >= 1 && q <= 604) { cur = q; return; }
     var m = location.hash.match(/^#mushaf\/(\d{1,3})$/);
@@ -110,7 +130,8 @@
     var count = $("#mrMarksCount");
     if (count) { count.hidden = !bookmarks.length; count.textContent = ar(bookmarks.length); }
     store.set("mushafPage", cur);
-    try { history.replaceState(null, "", BASE + "?page=" + cur); } catch (e) {}
+    try { history.replaceState(null, "", BASE + (HOST ? "?embed=1&page=" : "?page=") + cur); } catch (e) {}
+    trackWird();
     root.querySelectorAll(".mr-index button").forEach(function (b) {
       b.classList.toggle("on", +b.dataset.surah === intent);
     });
@@ -360,6 +381,7 @@
     return { server: "https://cdn.mp3quran.net/audio/mahmoud-husary/r1/", name: HUSARY, list: null };
   }
   function updateListenLabel() {
+    if (HOST) { paintHostListen(); return; }
     var rec = reciter(), label = $("#mrListenLabel");
     var shown = !audio.paused && playingSurah ? playingSurah : intent;
     var text = (audio.paused ? T("استمع لسورة ", "Listen to Surah ") : T("إيقاف سورة ", "Stop Surah ")) + surahName(shown);
@@ -395,14 +417,66 @@
       });
     if (window.sakinaTrack) window.sakinaTrack("play", { content_type: "mushaf_surah", item_name: surahName(s), reciter: rec.name || "" });
   };
+  /* Embedded: the home player plays; this button only names and toggles it. */
+  function hostInfo() { try { return HOST.info(); } catch (e) { return { n: 0, playing: false, recName: "" }; } }
+  function paintHostListen() {
+    var st = hostInfo(), label = $("#mrListenLabel");
+    var on = st.playing && st.n >= 1;
+    var text = (on ? T("إيقاف سورة ", "Stop Surah ") : T("استمع لسورة ", "Listen to Surah ")) + surahName(on ? st.n : intent);
+    if (label) label.textContent = text; else listenBtn.textContent = text;
+    listenBtn.setAttribute("aria-pressed", String(on));
+    listenState.textContent = on && st.recName ? T("بصوت ", "Recited by ") + st.recName + T(" · يستمر الصوت أثناء التقليب", "") : "";
+  }
+  if (HOST) {
+    listenBtn.onclick = function () {
+      var st = hostInfo();
+      if (st.playing && st.n >= 1) { HOST.toggle(); return; }
+      HOST.playSurah(intent, { names: NAMES_AR });
+      if (window.sakinaTrack) window.sakinaTrack("play", { content_type: "mushaf_surah", item_name: surahName(intent), embedded: true });
+    };
+    try { HOST.onChange(paintHostListen); } catch (e) {}
+  }
   audio.addEventListener("pause", updateListenLabel);
   audio.addEventListener("playing", function () { delete audio.dataset.loading; updateListenLabel(); });
   audio.addEventListener("ended", updateListenLabel);
 
+  /* Daily wird / khatma plan (set up on the home page, sakina-tools.js):
+     reading on counts the page as read when it follows the last one read
+     (one skipped page allowed), so a quick look elsewhere does not. */
+  function wirdState() {
+    var k = store.get("khatma", null);
+    if (!k || !(k.start >= 1) || !(k.days >= 1) || !k.from) return null;
+    var p = String(k.from).split("-").map(Number), d0 = Date.UTC(p[0], p[1] - 1, p[2]);
+    var n = new Date(), d1 = Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
+    var day = Math.max(0, Math.min(k.days - 1, Math.floor((d1 - d0) / 864e5)));
+    var per = Math.ceil((605 - k.start) / k.days);
+    return { k: k, target: Math.min(604, k.start - 1 + per * (day + 1)) };
+  }
+  var wirdEl = null;
+  function trackWird() {
+    var w = wirdState();
+    if (!w) { if (wirdEl) wirdEl.hidden = true; return; }
+    var k = w.k, done = +k.done || k.start - 1;
+    if (cur > done && cur <= done + 2 && cur >= k.start) { k.done = cur; done = cur; store.set("khatma", k); }
+    if (EN) return;
+    if (!wirdEl) {
+      wirdEl = document.createElement("p");
+      wirdEl.className = "mr-wird";
+      wirdEl.setAttribute("aria-live", "polite");
+      listenState.parentNode.insertBefore(wirdEl, listenState.nextSibling);
+    }
+    wirdEl.hidden = false;
+    if (done >= 604) wirdEl.textContent = "أتممتَ ختمة القرآن، تقبّل الله منك.";
+    else if (done >= w.target) wirdEl.textContent = "أتممتَ ورد اليوم، تقبّل الله. ورد الغد يبدأ من صفحة " + ar(done + 1) + ".";
+    else wirdEl.textContent = "ورد اليوم: بقيت " + ar(w.target - done) + " صفحة، حتى صفحة " + ar(w.target) + ".";
+  }
+  window.sakinaMushafGo = function (n) { if (n >= 1 && n <= 604) go(n); };
+
   render();
   /* Returning/deep-linked readers land on the page itself, not under the
      SEO hero; first-time visitors (page 1, no params) keep the intro. */
-  if (resumed || params.get("page") || params.get("surah")) {
+  if (HOST) window.scrollTo(0, 0);
+  else if (resumed || params.get("page") || params.get("surah")) {
     requestAnimationFrame(function () {
       $(".mr-bar").scrollIntoView({ block: "start", behavior: "auto" });
     });

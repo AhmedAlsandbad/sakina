@@ -4,7 +4,8 @@
 Source of truth: scripts/data/quran-text-uthmani.json (Tanzil Uthmani v1.1,
 Hafs, CC BY 3.0, verbatim — see its _meta.copyright_notice). The player sheet
 (player-text.js) fetches only the surah being played from quran-text/NNN.json
-instead of shipping the full 1.6MB text in the initial load.
+instead of shipping the full 1.6MB text in the initial load. quran-text/all.json
+holds every ayah in one file for the in-app text search, loaded on demand.
 
     python3 scripts/build_surah_text.py           # rewrite quran-text/*.json
     python3 scripts/build_surah_text.py --check   # CI: split files == source
@@ -46,6 +47,20 @@ def expected_files() -> dict[str, bytes]:
         ).encode("utf-8")
     assert len(files) == 114, len(files)
     assert total_ayahs == 6236, total_ayahs
+    # One-file copy for the in-app Quran text search (sakina-tools.js): it is
+    # fetched only when someone searches, and gzips to about 270KB.
+    files["all.json"] = (
+        json.dumps(
+            {
+                "source": ATTRIBUTION,
+                "names": [s["name_ar"] for s in data["surahs"]],
+                "ayahs": [[a["text"] for a in s["ayahs"]] for s in data["surahs"]],
+            },
+            ensure_ascii=False,
+            separators=(",", ":"),
+        )
+        + "\n"
+    ).encode("utf-8")
     files["LICENSE-TANZIL.txt"] = (data["_meta"]["copyright_notice"].strip() + "\n").encode("utf-8")
     return files
 
