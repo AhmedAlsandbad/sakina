@@ -49,3 +49,12 @@
 @media (prefers-reduced-motion:reduce){
   .quiz-bar i,.quiz-chip,.quiz-start,.quiz-option{transition:none}
 }
+.quiz-due-list{margin:.2rem 0 .4rem;padding-inline-start:1.2rem;color:var(--ink)}
+.quiz-due-list small{color:var(--dim)}
+.quiz-select{min-height:48px;width:100%;padding:.55rem 1rem;border-radius:var(--r-md);
+  border:1px solid var(--rule);background:transparent;color:var(--ink);font:inherit}
+.quiz-review-tag{color:var(--gold);font-weight:700;font-size:var(--fs-sm)}
+.quiz-card-preview{display:block;width:min(280px,80vw);height:auto;margin:1rem auto;
+  border-radius:var(--r-lg);border:1px solid var(--rule)}
+.quiz-wa{display:inline-flex;align-items:center;text-decoration:none}
+.quiz-actions{flex-wrap:wrap}

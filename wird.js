@@ -30,7 +30,13 @@
     week: "Your week", counter: "Repetition counter", reset: "Reset",
     streak: "day streak", newWeek: "Start a new week", change: "Change plan",
     ofWeek: "of the week done", dayNames: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
-    planLabel: "Plan", fromPage: "from page"
+    planLabel: "Plan", fromPage: "from page",
+    share: "Share wird card", whatsapp: "WhatsApp",
+    cardTitle: "Weekly Quran Wird",
+    cardText: function (done, pct) { return "My weekly wird: " + done + "/7 days done (" + pct + "%) with Sakina Quran"; },
+    streakLine: function (n) { return n + "-day streak"; },
+    doneLine: function (done) { return done + " of 7 days done"; },
+    shared: "Shared.", downloaded: "Card downloaded as a PNG — send it anywhere, including WhatsApp."
   } : {
     pick: "اختر وردك الأسبوعي", startJuz: "ابدأ من الجزء", create: "ابدأ هذا الأسبوع",
     today: "ورد اليوم", pages: "صفحات المصحف", open: "افتح في المصحف المدني",
@@ -38,7 +44,13 @@
     week: "أسبوعك", counter: "عدّاد التكرار", reset: "تصفير",
     streak: "أيام متتالية", newWeek: "ابدأ أسبوعًا جديدًا", change: "غيّر الخطة",
     ofWeek: "من الأسبوع أُنجز", dayNames: ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"],
-    planLabel: "الخطة", fromPage: "من صفحة"
+    planLabel: "الخطة", fromPage: "من صفحة",
+    share: "شارك بطاقة الورد", whatsapp: "واتساب",
+    cardTitle: "الورد الأسبوعي للقرآن الكريم",
+    cardText: function (done, pct) { return "وردي الأسبوعي: أنجزت " + done + " من ٧ أيام (" + pct + "٪) مع سكينة قرآن"; },
+    streakLine: function (n) { return "سلسلة " + n + " يوم"; },
+    doneLine: function (done) { return "أنجزت " + done + " من ٧ أيام"; },
+    shared: "تمت المشاركة.", downloaded: "نُزّلت البطاقة صورة PNG — أرسلها أينما شئت، ومنها واتساب."
   };
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) {
@@ -93,6 +105,28 @@
       }
     }
     return out;
+  }
+
+  function cardText(doneCount, pct) {
+    var url = "sakinaquran.net" + (EN ? "/en/weekly-wird/" : "/weekly-wird/");
+    return T.cardText(doneCount, pct) + " — https://" + url;
+  }
+  function cardOpts(doneCount, pct, todayP) {
+    var url = "sakinaquran.net" + (EN ? "/en/weekly-wird/" : "/weekly-wird/");
+    var portion = todayP.surah ? (EN ? todayP.surah[2] : todayP.surah[1])
+      : T.pages + " " + todayP.from + "–" + todayP.to;
+    return {
+      brand: EN ? "Sakina Quran" : "سكينة قرآن",
+      title: T.cardTitle,
+      big: pct + "%",
+      sub: T.today + ": " + portion,
+      lines: [planLabel(wird.kind), T.doneLine(doneCount), T.streakLine(streakNow())],
+      pct: pct,
+      url: url,
+      text: cardText(doneCount, pct),
+      filename: "sakina-wird.png",
+      rtl: !EN
+    };
   }
 
   function renderSetup() {
@@ -169,7 +203,13 @@
       '<button type="button" class="quiz-repeat" id="wirdReset">' + T.reset + "</button></div>" +
       '<div class="quiz-actions"><button type="button" class="quiz-repeat" id="wirdNew">' +
       T.newWeek + '</button><button type="button" class="quiz-repeat" id="wirdChange">' +
-      T.change + "</button></div></div>";
+      T.change + "</button></div>" +
+      '<img class="quiz-card-preview" id="wirdCardPreview" alt="' + esc(T.share) + '" hidden>' +
+      '<div class="quiz-actions"><button type="button" class="quiz-repeat" id="wirdShare">' +
+      T.share + '</button><a class="quiz-repeat quiz-wa" id="wirdWhatsApp" href="' +
+      "https://wa.me/?text=" + encodeURIComponent(cardText(doneCount, pct)) +
+      '" target="_blank" rel="noopener noreferrer">' + T.whatsapp + "</a></div>" +
+      '<p class="quiz-ref" id="wirdShareStatus" aria-live="polite"></p></div>';
 
     function toggle(date) {
       if (wird.done[date]) delete wird.done[date];
@@ -196,6 +236,24 @@
       save(wird); renderWeek();
     });
     document.getElementById("wirdChange").addEventListener("click", renderSetup);
+    document.getElementById("wirdShare").addEventListener("click", function () {
+      var opts = cardOpts(doneCount, pct, todayP);
+      var status = document.getElementById("wirdShareStatus");
+      if (window.SakinaShareCard) {
+        window.SakinaShareCard.render(opts).then(function (blob) {
+          var img = document.getElementById("wirdCardPreview");
+          if (img) { img.src = URL.createObjectURL(blob); img.hidden = false; }
+        }).catch(function () {});
+        window.SakinaShareCard.share(opts).then(function (how) {
+          if (status) status.textContent =
+            how === "shared" ? T.shared : how === "downloaded" ? T.downloaded : "";
+        });
+      } else if (navigator.share) {
+        navigator.share({ text: opts.text }).catch(function () {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(opts.text);
+      }
+    });
   }
 
   if (wird && wird.kind) renderWeek(); else renderSetup();
