@@ -223,13 +223,16 @@ html body #shPlay.sleeping::before{content:"";position:absolute;inset:-8px;borde
 .dhikr-tap small{color:var(--dim);font-size:.82rem;font-variant-numeric:tabular-nums;white-space:nowrap}
 .seo-content .box.done{border-color:color-mix(in srgb,var(--ok,#3c9) 60%,var(--rule))}
 .seo-content .box.done .dhikr-tap .count-btn{background:transparent;color:var(--ok,#3c9);border-color:currentColor}
+.dhikr-tap .count-btn .dhikr-check{width:18px;height:18px;vertical-align:-4px;margin-inline-end:6px}
 .adhkar-progress{position:sticky;top:calc(70px + env(safe-area-inset-top));z-index:3;display:flex;align-items:center;gap:10px;margin:10px 0;padding:8px 14px;border-radius:999px;
   background:color-mix(in srgb,var(--panel-2) 92%,transparent);border:1px solid var(--rule);font-size:.86rem;backdrop-filter:blur(8px)}
 .adhkar-progress .bar{flex:1;height:6px;border-radius:99px;background:var(--rule);overflow:hidden}
 .adhkar-progress .bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s var(--ease-out)}
 @media(prefers-reduced-motion:no-preference){
   html:not([data-motion="reduce"]) .dhikr-tap .count-btn.bump{animation:iconPop .3s var(--spring)}
+  html:not([data-motion="reduce"]) .dhikr-tap .count-btn.just-done .dhikr-check path{stroke-dasharray:24;stroke-dashoffset:24;animation:dhikrCheck .38s .05s ease-out forwards}
 }
+@keyframes dhikrCheck{to{stroke-dashoffset:0}}
 
 /* ---------- Layout fixes from the review ---------- */
 /* reciter/surah page: the surah label under prev/next was clipped on desktop */
