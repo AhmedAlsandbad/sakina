@@ -114,7 +114,7 @@
     // code depends on, so SEO pages skip both (~31KB). #sheet exists only in index.html,
     // same gating pattern as smart-audio (#audio) and media-session above.
     var isHome = !!document.getElementById("sheet");
-    if (!document.querySelector('script[data-sakina-pwa]')) queueScript("/pwa.js?v=fb9f218c", "sakinaPwa");
+    if (!document.querySelector('script[data-sakina-pwa]')) queueScript("/pwa.js?v=4e78c38a", "sakinaPwa");
     if (isHome && !document.querySelector('script[data-sakina-ui-refresh]')) queueScript("/ui-refresh.js?v=cb0ca1ff", "sakinaUiRefresh");
     // Non-critical modules (reminders, UX extras, smart audio cache) wait for
     // idle time or first interaction so they never compete with first paint
@@ -123,7 +123,7 @@
     function loadDeferred() {
       if (deferred) return; deferred = true;
       queueScript("/push-config.js?v=15781e39");
-      if (!document.querySelector('script[data-sakina-reminders]')) queueScript("/reminders.js?v=f6d5c147", "sakinaReminders");
+      if (!document.querySelector('script[data-sakina-reminders]')) queueScript("/reminders.js?v=60a269d9", "sakinaReminders");
       if (isHome && !document.querySelector('script[data-sakina-ux]')) queueScript("/ux-enhancements.js?v=e813db0b", "sakinaUx");
       if (document.getElementById("audio") && !document.querySelector('script[data-sakina-smart-audio]')) {
         queueScript("/smart-audio-cache.js?v=4218a866", "sakinaSmartAudio");
