@@ -362,7 +362,8 @@
       const paint = () => {
         const n = Math.min(goal, saved[id] || 0), finished = n >= goal;
         box.classList.toggle("done", finished);
-        btn.textContent = finished ? L("تمّ", "Done") : (n ? L("اضغط للعدّ", "Tap to count") : L("ابدأ العدّ", "Start counting"));
+        if (finished) btn.innerHTML = '<svg class="dhikr-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>' + L("تمّ", "Done");
+        else btn.textContent = n ? L("اضغط للعدّ", "Tap to count") : L("ابدأ العدّ", "Start counting");
         btn.setAttribute("aria-label", finished ? L("تمّ هذا الذكر، اضغط للإعادة", "This dhikr is done, tap to reset") : L("عدّ مرة، ", "Count once, ") + AR(n) + L(" من ", " of ") + AR(goal));
         lbl.textContent = AR(n) + L(" من ", " of ") + AR(goal);
         bar.style.width = (100 * n / goal) + "%";
@@ -375,6 +376,8 @@
           try { if (navigator.vibrate) navigator.vibrate(saved[id] >= goal ? [10, 40, 10] : 8); } catch (e) {}
           btn.classList.remove("bump"); void btn.offsetWidth; btn.classList.add("bump");
         }
+        /* the check mark draws once, at the moment the count is reached; nothing keeps moving */
+        btn.classList.toggle("just-done", saved[id] >= goal);
         if (saved[id] >= goal) {
           const next = boxes.find(b => !b.classList.contains("done"));
           if (next) setTimeout(() => next.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }), 260);
