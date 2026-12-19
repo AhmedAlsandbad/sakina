@@ -60,6 +60,13 @@ body.mushaf-open .toast{z-index:60}
 .mz-preview{margin:0;padding:10px 12px;border-radius:14px;background:var(--panel);font-family:var(--f-quran);font-size:1.3rem;line-height:2.1;max-height:220px;overflow:auto}
 .mz-preview:empty{display:none}
 .mz-n{color:var(--gold);font-family:var(--f-body);font-size:.8rem}
+.mz-hide-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.mz-hide-row [data-hide][aria-pressed="true"]{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+.mz-preview.mz-masked{cursor:pointer;-webkit-user-select:none;user-select:none}
+.mz-preview.mz-masked .mz-t{filter:blur(8px);transition:filter .2s ease}
+.mz-preview.mz-masked.mz-peek .mz-t{filter:none}
+@media(prefers-reduced-motion:reduce){.mz-preview.mz-masked .mz-t{transition:none}}
+html[data-motion="reduce"] .mz-preview.mz-masked .mz-t{transition:none}
 .mz-reciter{margin:-4px 2px 0;font-size:.85rem}
 .mz-note{padding:10px 12px;border:1px solid color-mix(in srgb,var(--live) 50%,var(--rule));border-radius:14px}
 .mz-note p{margin:0 0 8px;font-size:.88rem}
