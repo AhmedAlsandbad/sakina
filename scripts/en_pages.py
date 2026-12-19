@@ -449,6 +449,41 @@ def build_surahs(ctx: Ctx) -> list[dict]:
     return pages
 
 
+BIOS_EN = json.loads((DATA / "reciter-bios-en.json").read_text(encoding="utf-8"))
+PLAY_ALL_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l11.5-7z"/></svg>'
+
+
+def full_quran_box(ctx: Ctx, r: dict, rn: str) -> str:
+    """All 114 surahs for the reciter, played one after another (seo-core.js recAll)."""
+    base = sorted(r["audio"].values())[0].rsplit("/", 1)[0] + "/"
+    items = "".join(f'<li><button type="button" data-n="{s["number"]}"><span class="rec-n">{s["number"]}</span>'
+                    f'{esc(ctx.sname(s["slug"]))}</button></li>'
+                    for s in sorted(ctx.reg["surahs"], key=lambda x: x["number"]))
+    return (f'<section class="box rec-all" data-server="{esc(base)}" data-reciter="{esc(rn)}"><div class="rec-all-head">'
+            f'<h2>The whole Quran recited by {esc(rn)}</h2><button type="button" class="chip primary rec-play-all">'
+            f'{PLAY_ALL_SVG}<span>Play from Al-Fatiha</span></button></div><p class="rec-now" hidden></p>'
+            f'<ol class="rec-surahs">{items}</ol><p class="rec-all-note">Tap any surah to listen, and playback moves on '
+            "to the next surah by itself. Surahs this reciter has not recorded are skipped.</p></section>")
+
+
+def reciter_hero(main_html: str, slug: str, rn: str) -> str:
+    """Photo or monogram beside the title, with a short bio where Wikipedia has one."""
+    art = (f'<span class="rec-hero-art"><img src="/reciters/photos/{slug}.webp" alt="Photo of {esc(rn)}" width="320" '
+           f'height="400" decoding="async"></span>' if reciter_photo(slug)
+           else f'<span class="rec-hero-art rec-hero-mono" aria-hidden="true">{esc(en_initial(rn))}</span>')
+    bio = ""
+    if slug in BIOS_EN:
+        title, text = BIOS_EN[slug]
+        url = "https://en.wikipedia.org/wiki/" + title.replace(" ", "_")
+        bio = (f'<p class="rec-bio">{esc(text)}</p><p class="rec-bio-src">Adapted from <a href="{esc(url)}" '
+               'rel="noopener">Wikipedia</a>, CC BY-SA 4.0</p>')
+    m = re.search(r'<div class="seo-head">(<h1>.*?</h1>)(.*?)</div>', main_html, re.S)
+    assert m, slug
+    return (main_html[:m.start()] + f'<div class="rec-hero">{art}<div class="seo-head">{m.group(1)}{bio}{m.group(2)}'
+            '</div></div>' + main_html[m.end():])
+
+
+
 def build_reciters(ctx: Ctx) -> list[dict]:
     pages = []
     directory = ctx.pages["reciters"]["main_html"]
@@ -486,6 +521,7 @@ def build_reciters(ctx: Ctx) -> list[dict]:
                        for s in extra) + '<a href="/en/surahs/">All surahs of the Quran</a>'
         body = ((f'<section class="box"><h2>Well-known surahs by {esc(rn)}</h2>' + "".join(cards) + "</section>"
                  if cards else "")
+                + full_quran_box(ctx, r, rn)
                 + f'<section class="box"><h2>More recitations</h2><div class="links">{more}</div></section>'
                 + '<section class="box"><h2>Questions</h2><h3>Does the audio play by itself?</h3>'
                 '<p>No. A recitation only starts loading when you press play.</p>'
@@ -511,6 +547,7 @@ def build_reciters(ctx: Ctx) -> list[dict]:
             links=[("/en/", "Sakina Quran"), ("/en/quran/", "The Holy Quran"), ("/en/reciters/", "Reciters"),
                    ("/en/surahs/", "Surahs")],
             preconnect=[(p, False) for p in pre], sitemap=ar_sitemap(ctx, f"reciters/{rslug}")))
+        pages[-1]["main_html"] = reciter_hero(pages[-1]["main_html"], rslug, rn)
 
         for sslug in r["surah_pages"]:
             s, sn = ctx.surahs[sslug], ctx.sname(sslug)
@@ -577,6 +614,12 @@ def station_cards(ctx: Ctx) -> str:
                    f'<small>{esc(st["summary"])}</small></a><button class="station-play" type="button" '
                    f'data-play-stream="{esc(station_stream(ctx, slug))}" aria-pressed="false" '
                    f'aria-label="Play {esc(st["name"])}">{PLAY_SVG}</button></div>')
+    streams = data_streams()
+    for sid, name, summary in EXTRA_STATIONS:
+        out.append(f'<div class="card station-card"><a hreflang="ar" href="/?station={sid}#radio"><b>{esc(name)}</b>'
+                   f'<small>{esc(summary)}</small></a><button class="station-play" type="button" '
+                   f'data-play-stream="{esc(streams[sid])}" aria-pressed="false" '
+                   f'aria-label="Play {esc(name)}">{PLAY_SVG}</button></div>')
     return '<div class="grid">' + "".join(out) + "</div>"
 
 
@@ -584,13 +627,34 @@ def station_cards(ctx: Ctx) -> str:
 # #v-radio): same DOM and classes, English labels, LTR. Its styles come from
 # en-radio.css (built by build_css.py from the app CSS for exactly this markup)
 # and en-radio.js drives it. The markers keep it out of the seo.bundle.css corpus.
-HERO_STATIONS = [  # (slug, eyebrow tag, card title, card note, device title)
-    ("cairo", "Egypt", "Cairo", "Since 1964", "Quran Radio Cairo"),
-    ("riyadh", "Saudi Arabia", "Riyadh", "The official station", "Quran Radio Riyadh"),
-    ("makkah", "24/7", "Recitations", "Recitations around the clock", "Quran Recitations"),
-    ("sharjah", "UAE", "Sharjah", "102.7 FM", "Quran Radio Sharjah"),
-    ("ruqyah", "24/7", "Ruqyah", "Recited by Mishary Alafasy", "Ruqyah Radio"),
+HERO_STATIONS = [  # (station id as in data.js, English radio page or None, eyebrow tag, card title, card note, device title)
+    ("cairo", "cairo", "Egypt", "Cairo", "Since 1964", "Quran Radio Cairo"),
+    ("riyadh", "riyadh", "Saudi Arabia", "Riyadh", "The official station", "Quran Radio Riyadh"),
+    ("abudhabi", None, "UAE", "Abu Dhabi", "98.1 FM · Dubai 88.2", "Quran Radio Abu Dhabi"),
+    ("sharjah", "sharjah", "UAE", "Sharjah", "102.7 FM", "Quran Radio Sharjah"),
+    ("mecca", None, "Saudi Arabia", "Makkah", "Live", "Quran Radio Makkah"),
+    ("makkah", "makkah", "24/7", "Recitations", "Recitations around the clock", "Quran Recitations"),
+    ("oman", None, "Oman", "Muscat", "Live", "Quran Radio Oman"),
+    ("zitouna", None, "Tunisia", "Zitouna", "From Tunis", "Zitouna Quran Radio"),
+    ("roqiah", "ruqyah", "24/7", "Ruqyah", "Ruqyah around the clock", "Ruqyah Radio"),
 ]
+# Stations with no English page of their own (the Arabic player has them all).
+EXTRA_STATIONS = [  # (station id, name, summary)
+    ("abudhabi", "Holy Quran Radio Abu Dhabi", "Live from Abu Dhabi on 98.1 FM, and on 88.2 FM in Dubai."),
+    ("mecca", "Holy Quran Radio Makkah", "Live from Makkah."),
+    ("oman", "Holy Quran Radio Oman", "Live from Muscat."),
+    ("zitouna", "Zitouna Quran Radio", "Live from Tunis."),
+]
+
+
+def data_streams() -> dict:
+    """Station id -> live stream, from data.js (the same list the Arabic player uses)."""
+    js = (ROOT / "data.js").read_text(encoding="utf-8")
+    block = js[js.index("STATIONS = ["):]
+    block = block[:block.index("];")]
+    return dict(re.findall(r'\{ id: "([a-z]+)",.*?url: "([^"]+)" \}', block))
+
+
 SVG_A = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
 DISCOVER = [
     ("/en/radio/", "Radio", '<rect x="3" y="8" width="18" height="12" rx="3"/><path d="m7 8 9-4.5"/><circle cx="8.5" cy="14" r="2.5"/><path d="M14 12.5h3.5M14 15.5h3.5"/>'),
@@ -644,22 +708,106 @@ def home_extras() -> str:
         '<li>Making plenty of dua and seeking the hour when prayers are answered.</li></ul></details></section>\n')
 
 
+CAL_SVG = ('<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" '
+           'stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/>'
+           '<path d="M4 10h16M9 3v4M15 3v4"/></svg>')
+HUB_HELLO = ('<section class="hub" aria-label="Welcome to Sakina"><div class="hub-hello"><div class="hub-greet-wrap">'
+             '<h2 class="hub-greet">Assalamu alaikum</h2>'
+             f'<p class="hub-date">{CAL_SVG}<span id="hubDate">&#8203;</span></p></div></div></section>\n')
+# Same lists as the Arabic home (index.html rail, home-hub.js AYAT and CLIPS).
+HUB_RECITERS = ["mahmoud-khalil-al-husary", "muhammad-siddiq-al-minshawi", "abdulbasit-abdulsamad",
+                "mishary-rashid-alafasy", "abdulrahman-al-sudais", "saud-al-shuraim", "maher-al-muaiqly",
+                "yasser-al-dosari", "mostafa-ismail", "muhammad-refaat", "nasser-al-qatami", "abdullah-al-juhani",
+                "bandar-balila", "ali-al-hudhaifi", "islam-sobhi", "raad-al-kurdi"]
+HUB_AYAT = [(2, 255), (2, 152), (2, 186), (2, 286), (3, 8), (3, 139), (3, 190), (9, 51), (10, 62), (13, 28), (14, 7),
+            (16, 97), (17, 80), (18, 10), (18, 46), (20, 25), (20, 114), (21, 87), (24, 35), (25, 74), (29, 69),
+            (33, 41), (39, 53), (40, 60), (48, 4), (51, 56), (55, 13), (57, 4), (59, 22), (93, 5), (94, 5), (2, 45),
+            (2, 153), (2, 201), (3, 26), (3, 200), (11, 115), (15, 99), (23, 118), (26, 80), (27, 62), (35, 15),
+            (50, 16), (14, 40), (17, 24), (21, 107), (25, 63), (65, 3)]
+HUB_CLIPS = [("kursi", "Ayat al-Kursi", 2, 255, 255), ("baqarah-end", "The last verses of Al-Baqarah", 2, 285, 286),
+             ("kahf-start", "The opening of Al-Kahf", 18, 1, 10), ("imran-end", "The last verses of Al Imran", 3, 190, 200),
+             ("nur", "The Verse of Light", 24, 35, 35), ("rahman-servants", "The servants of the Most Merciful", 25, 63, 77),
+             ("luqman", "Luqman's advice to his son", 31, 12, 19), ("hashr-end", "The end of Al-Hashr", 59, 21, 24),
+             ("tawbah-end", "The end of At-Tawbah", 9, 128, 129), ("musa-dua", "The dua of Musa", 20, 25, 35)]
+HUB_VOICES = [("ar.alafasy", "Mishary Rashid Alafasy", "Alafasy"), ("ar.husary", "Mahmoud Khalil Al-Husary", "Al-Husary"),
+              ("ar.minshawi", "Muhammad Siddiq Al-Minshawi", "Al-Minshawi"),
+              ("ar.abdulbasitmurattal", "Abdul Basit Abdul Samad", "Abdul Basit")]
+BASMALA = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
+
+
+def reciter_photo(slug: str) -> bool:
+    return (ROOT / "reciters" / "photos" / f"{slug}.webp").exists()
+
+
+def en_initial(name: str) -> str:
+    return re.sub(r"^(Al-|El-)", "", name)[:1].upper()
+
+
+def verses(n: int) -> str:
+    return "1 verse" if n == 1 else f"{n} verses"
+
+
+def hub_blocks(ctx: Ctx) -> str:
+    rail = "".join(
+        f'<a class="hub-rec" role="listitem" href="/en/reciters/{r}/"><span class="hub-ring">'
+        + (f'<img src="/reciters/photos/{r}.webp" alt="" width="72" height="72" loading="lazy" decoding="async">'
+           if reciter_photo(r) else f'<span class="hub-mono">{esc(en_initial(ctx.rname(r)))}</span>')
+        + f'</span><span>{esc(ctx.rname(r))}</span></a>' for r in HUB_RECITERS)
+    ayat = []
+    for s, a in HUB_AYAT:
+        text = ctx.quran[s]["ayahs"][a - 1]["text"]
+        if a == 1 and s != 1:
+            text = text.replace(BASMALA, "", 1).strip()
+        slug = ctx.by_number[s]["slug"]
+        ayat.append({"s": s, "a": a, "ar": text, "en": ctx.translation[s]["ayahs"][a - 1]["text"],
+                     "name": ctx.sname(slug), "slug": slug})
+    data = json.dumps({"ayat": ayat, "clips": [list(c) + [ctx.sname(ctx.by_number[c[2]]["slug"])] for c in HUB_CLIPS],
+                       "voices": [list(v) for v in HUB_VOICES]}, ensure_ascii=False, separators=(",", ":"))
+    data = data.replace("</", "<\\/")
+    return (
+        '<section class="hub-block" aria-labelledby="hubRecTitle"><div class="hub-head"><h2 id="hubRecTitle">'
+        'Featured reciters</h2><a href="/en/reciters/">All reciters <span aria-hidden="true">›</span></a></div>'
+        f'<div class="hub-rail" role="list">{rail}</div></section>\n'
+        '<section class="hub-block ayah-day" id="ayahDay" aria-labelledby="ayahDayTitle"><div class="hub-head">'
+        '<h2 id="ayahDayTitle">Ayah of the day</h2><span class="hub-head-note" id="ayahDayRef"></span></div>'
+        '<div class="ayah-day-card"><p class="ayah-day-text" id="ayahDayText" lang="ar" dir="rtl">&#8203;</p>'
+        '<p class="ayah-day-tafsir" id="ayahDayTafsir"></p><div class="ayah-day-acts">'
+        '<button type="button" class="chip primary" id="ayahDayPlay" disabled>Listen to the ayah</button>'
+        '<a class="chip" id="ayahDayRead" href="/en/surahs/">Read the surah</a></div>'
+        '<p class="ayah-day-src">Translation: Pickthall · Text: Madinah Mushaf (Tanzil)</p></div></section>\n'
+        '<section class="hub-block" id="hubClips" aria-labelledby="hubClipsTitle"><div class="hub-head">'
+        '<h2 id="hubClipsTitle">Short clips</h2><div class="chips hub-clip-voices" role="group" '
+        'aria-label="Choose the reciter for the clips" id="clipVoices"></div></div>'
+        '<div class="hub-clips" id="clipList" role="list"></div></section>\n'
+        f'<script type="application/json" id="hubData">{data}</script>\n')
+
+
+def en_hub_css() -> str:
+    """The Arabic home's hub styles (index.html #hubCss), inline on the English home too."""
+    page = (ROOT / "index.html").read_text(encoding="utf-8")
+    m = re.search(r'<style id="hubCss">(.*?)</style>', page, re.S)
+    return '<style id="hubCss">' + (m.group(1) if m else "") + "</style>"
+
+
 def radio_device(ctx: Ctx) -> str:
-    first = HERO_STATIONS[0]
+    first = HERO_STATIONS[0][1:]
     chev = lambda d: (f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
                       f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{d}"/></svg>')
+    streams = data_streams()
     cards = "".join(
-        f'<div class="station-fav"><button class="st" type="button" data-st="{slug}" aria-pressed="false" '
-        f'data-stream="{esc(station_stream(ctx, slug))}" data-eyebrow="Live · {esc(tag)}" '
+        f'<div class="station-fav"><button class="st" type="button" data-st="{sid}" aria-pressed="false" '
+        f'data-stream="{esc(streams[sid])}" data-eyebrow="Live · {esc(tag)}" '
         f'data-title="{esc(full)}" data-sub="{esc(note)}"><span class="sr-only">Play </span>'
+        f'<span class="st-emblem" aria-hidden="true">{esc(name[:1])}</span>'
         f'<span class="flag">{esc(tag)}</span><h3>{esc(name)}</h3><small>{esc(note)}</small>'
         f'<span class="mini pi">{PLAY_SVG}</span></button></div>'
-        for slug, tag, name, note, full in HERO_STATIONS)
+        for sid, _page, tag, name, note, full in HERO_STATIONS)
     tiles = "".join(f'<a class="discover-card" href="{h}"><span aria-hidden="true">{SVG_A}{icon}</svg></span>'
                     f'<b>{esc(t)}</b></a>' for h, t, icon in DISCOVER)
     return (
         '<!--en-radio-->\n<section class="view" id="v-radio" aria-label="Live Quran radio">\n'
         '<p class="radio-basmala" lang="ar" aria-label="In the name of Allah, the Most Gracious, the Most Merciful">﷽</p>\n'
+        + HUB_HELLO +
         '<div class="niche" id="hero"><div class="radio-front"><div class="radio-display">'
         f'<div class="eyebrow" id="heroEyebrow">Live · {esc(first[1])}</div>'
         f'<div class="now-title" id="heroTitle">{esc(first[4])}</div>'
@@ -681,8 +829,9 @@ def radio_device(ctx: Ctx) -> str:
         '<button class="link-btn" id="retryBtn" type="button" hidden>Try again</button></div>\n'
         '<section class="discover" aria-labelledby="discoverTitle"><div class="discover-heading">'
         f'<h2 id="discoverTitle">Quick access</h2></div><div class="discover-grid">{tiles}</div></section>\n'
-        '<div class="sh" id="stationsHeading"><h2>Holy Quran radio stations</h2><p>Live day and night from Cairo, Riyadh '
-        'and Sharjah, with Cairo on air since 1964</p></div>\n'
+        + hub_blocks(ctx) +
+        '<div class="sh" id="stationsHeading"><h2>Holy Quran radio stations</h2><p>Live day and night from Cairo, Riyadh, '
+        'Abu Dhabi, Sharjah, Makkah, Muscat and Tunis <span class="st-total" id="stTotal" hidden></span></p></div>\n'
         f'<div class="stations" id="stations">{cards}</div>\n' + home_extras() + '</section>\n<!--/en-radio-->\n')
 
 
@@ -690,11 +839,11 @@ def build_radio(ctx: Ctx) -> list[dict]:
     pages = [make_page(
         ctx, path="en/radio", alt="radio", page_type="CollectionPage",
         title="Live Quran Radio Stations | Sakina",
-        description="Listen live to Holy Quran Radio from Cairo, Riyadh and Sharjah, continuous Quran "
-                    "recitations and Ruqyah Radio. Free live streams with no ads.",
+        description="Listen live to Holy Quran Radio from Cairo, Riyadh, Abu Dhabi, Sharjah, Makkah, Muscat and "
+                    "Tunis, continuous recitations and Ruqyah Radio. Free, with no ads.",
         h1="Live Quran Radio Stations",
-        intro="<p>Pick a station to listen live to Holy Quran Radio from Cairo, Riyadh or Sharjah, or open "
-              "the Ruqyah Radio. The stream only connects when you press play.</p>",
+        intro="<p>Pick a station to listen live to Holy Quran Radio from Cairo, Riyadh, Abu Dhabi, Sharjah, Makkah, "
+              "Muscat or Tunis, or open the Ruqyah Radio. The stream only connects when you press play.</p>",
         body=station_cards(ctx), trail=[HOME_TRAIL, (None, "Radio")],
         cta=CTA.format(text="All the stations in one place, with a sleep timer and lock-screen controls",
                        href="/#radio"),
@@ -1132,7 +1281,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
         body=home_body, trail=[(None, "Sakina Quran")],
         links=[("/en/surahs/", "Surahs"), ("/en/reciters/", "Reciters"), ("/en/about/", "About Sakina")],
         preconnect=[("https://stream.radiojar.com", False)],
-        lead=radio_device(ctx), styles_extra=['<link rel="stylesheet" href="/en-radio.css?v={{v:/en-radio.css}}">'],
+        lead=radio_device(ctx), styles_extra=['<link rel="stylesheet" href="/en-radio.css?v={{v:/en-radio.css}}">', en_hub_css()],
         head_extra=['<script src="/en-radio.js?v={{v:/en-radio.js}}" defer></script>'],
         sitemap={"lastmod": WAVE_LASTMOD, "priority": "1.0"}))
     return pages

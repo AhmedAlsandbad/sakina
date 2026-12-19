@@ -80,15 +80,43 @@
     clearTimeout(retryTimer);
     wanted = true; started = true;
     // Live streams: always reconnect to the live edge instead of resuming old buffer.
-    audio.src = cards[idx].dataset.stream;
+    const url = cards[idx].dataset.stream;
+    hlsDetach();
     paint("loading"); meta();
     document.querySelectorAll("audio,video").forEach(m => { if (m !== audio && !m.paused) m.pause(); });
+    if (/\.m3u8(\?|$)/.test(url) && !audio.canPlayType("application/vnd.apple.mpegurl")) { hlsAttach(url); return; }
+    audio.src = url;
     const p = audio.play();
     if (p && p.catch) p.catch(e => { if (e && e.name === "NotAllowedError") { wanted = false; paint("idle"); } });
   }
 
+  // Abu Dhabi and Muscat only stream as HLS (.m3u8). Safari, iOS and Android play it natively;
+  // elsewhere hls.js (light build) loads on first use only, as on the Arabic home.
+  let hls = null, hlsLib = null, hlsTry = 0;
+  function hlsDetach() { hlsTry++; if (hls) { try { hls.destroy(); } catch (e) {} hls = null; } }
+  function hlsAttach(url) {
+    const t = hlsTry;
+    const go = () => {
+      if (t !== hlsTry || !wanted) return;
+      if (!window.Hls || !window.Hls.isSupported()) { wanted = false; paint("error"); return; }
+      hls = new window.Hls({ lowLatencyMode: false });
+      hls.on(window.Hls.Events.ERROR, (_, d) => { if (d && d.fatal && t === hlsTry) { wanted = false; paint("error"); } });
+      hls.loadSource(url); hls.attachMedia(audio);
+      const p = audio.play();
+      if (p && p.catch) p.catch(e => { if (e && e.name === "NotAllowedError") { wanted = false; paint("idle"); } });
+    };
+    if (window.Hls) { go(); return; }
+    if (!hlsLib) hlsLib = new Promise((res, rej) => {
+      const sc = document.createElement("script");
+      sc.src = "https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.light.min.js";
+      sc.crossOrigin = "anonymous"; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc);
+    });
+    hlsLib.then(go, () => { hlsLib = null; if (t === hlsTry) { wanted = false; paint("error"); } });
+  }
+
   function stop() {
     wanted = false; clearTimeout(retryTimer); retries = 0;
+    hlsDetach();
     audio.pause(); audio.removeAttribute("src"); audio.load();
     paint("idle");
   }
@@ -113,7 +141,7 @@
     if (!wanted || !audio.getAttribute("src")) return;
     if (retries < 3) {
       retries++; paint("loading");
-      retryTimer = setTimeout(() => { if (wanted) { audio.src = cards[idx].dataset.stream; audio.play().catch(() => {}); } }, 1500 * retries);
+      retryTimer = setTimeout(() => { if (wanted) play(); }, 1500 * retries);
     } else { wanted = false; paint("error"); }
   });
   // Another player on the page started: the radio steps back.
@@ -171,6 +199,9 @@
 
   show(idx, false);
   paint("idle");
+  window.sakinaEnRadio = { station: () => (state === "playing" ? cards[idx].dataset.st : "") };
+  audio.addEventListener("playing", () => document.dispatchEvent(new CustomEvent("sakina:enradio")));
+  audio.addEventListener("pause", () => document.dispatchEvent(new CustomEvent("sakina:enradio")));
 
   // Dhikr break (same rotation as the Arabic home): Arabic words with their meaning; on Friday, Friday reminders.
   const everyday = [
@@ -217,4 +248,129 @@
       setTimeout(() => { b.textContent = label; }, 2600);
     }).catch(() => {});
   }));
+})();
+
+/* English home hub (same blocks as the Arabic home, home-hub.js): the Hijri date,
+   ayah of the day with Pickthall's translation, short clips and the "listening now"
+   counts on the stations. Data for the ayat and clips is in #hubData, built by
+   scripts/en_pages.py; clip audio comes from alquran.cloud per ayah. */
+(() => {
+  const $ = s => document.querySelector(s);
+  let data = null;
+  try { data = JSON.parse(($("#hubData") || {}).textContent || "null"); } catch (e) {}
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem("sakina:" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem("sakina:" + k, JSON.stringify(v)); } catch (e) {} }
+  };
+  const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l11.5-7z"/></svg>';
+  const PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+
+  // 1. Date: Hijri (Umm al-Qura) and Gregorian.
+  const dateEl = $("#hubDate");
+  if (dateEl) try {
+    const now = new Date();
+    const hijri = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { day: "numeric", month: "long", year: "numeric" }).format(now);
+    const greg = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long" }).format(now);
+    dateEl.textContent = hijri.replace(/\s*AH$/, "") + " AH · " + greg;
+  } catch (e) { dateEl.textContent = ""; }
+
+  // One player for the ayah and the clips; the radio steps back when it starts (en-radio's "play" listener).
+  const audio = document.createElement("audio");
+  audio.preload = "none"; audio.hidden = true; document.body.appendChild(audio);
+  let queue = [], qi = 0, owner = null, onState = null;
+  const setState = st => { if (onState) onState(st); };
+  function playList(urls, who, cb) {
+    if (onState && owner !== who) onState("idle");
+    queue = urls; qi = 0; owner = who; onState = cb;
+    audio.src = queue[0]; setState("playing");
+    audio.play().catch(() => setState("idle"));
+  }
+  audio.addEventListener("ended", () => { if (++qi < queue.length) { audio.src = queue[qi]; audio.play().catch(() => {}); } else { setState("idle"); owner = null; } });
+  audio.addEventListener("pause", () => { if (!audio.ended) setState("paused"); });
+  audio.addEventListener("play", () => setState("playing"));
+  document.addEventListener("play", e => { if (e.target !== audio && !audio.paused) audio.pause(); }, true);
+  const toggleOwn = who => { if (owner !== who) return false; audio.paused ? audio.play().catch(() => {}) : audio.pause(); return true; };
+  const getJSON = url => fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+
+  // 2. Ayah of the day: the same fixed list as the Arabic home, one per day.
+  if (data && $("#ayahDay")) {
+    const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60e3) / 864e5);
+    const ay = data.ayat[day % data.ayat.length];
+    $("#ayahDayRef").textContent = "Surah " + ay.name + " · ayah " + ay.a;
+    $("#ayahDayText").textContent = ay.ar + " ﴿" + String(ay.a).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]) + "﴾";
+    $("#ayahDayTafsir").textContent = ay.en;
+    $("#ayahDayRead").href = "/en/surahs/" + ay.slug + "/#ayah-" + ay.a;
+    const btn = $("#ayahDayPlay"); btn.disabled = false;
+    const label = st => { btn.textContent = st === "playing" ? "Pause" : "Listen to the ayah"; btn.setAttribute("aria-pressed", String(st === "playing")); };
+    btn.addEventListener("click", () => {
+      if (toggleOwn("ayah")) return;
+      btn.disabled = true;
+      getJSON("https://api.alquran.cloud/v1/ayah/" + ay.s + ":" + ay.a + "/ar.alafasy")
+        .then(d => { btn.disabled = false; playList([d.data.audio], "ayah", label); })
+        .catch(() => { btn.disabled = false; btn.textContent = "Couldn't load it, try again"; });
+    });
+  }
+
+  // 3. Short clips with a choice of four voices.
+  const vbox = $("#clipVoices"), list = $("#clipList");
+  if (data && vbox && list) {
+    let voice = store.get("clipVoice", "ar.alafasy");
+    if (!data.voices.some(v => v[0] === voice)) voice = "ar.alafasy";
+    const paintVoices = () => { vbox.innerHTML = data.voices.map(v => `<button type="button" class="chip" data-voice="${v[0]}" aria-pressed="${v[0] === voice}">${v[2]}</button>`).join(""); };
+    const count = c => { const n = c[4] - c[3] + 1; return n === 1 ? "1 ayah" : n + " ayat"; };
+    list.innerHTML = data.clips.map(c => `<button type="button" class="hub-clip" role="listitem" data-clip="${c[0]}"><span class="hub-clip-play">${PLAY}</span><span class="hub-clip-tx"><b>${c[1]}</b><small>Surah ${c[5]} · ${count(c)}</small></span></button>`).join("");
+    paintVoices();
+    const mark = (id, st) => list.querySelectorAll(".hub-clip").forEach(b => {
+      const on = b.dataset.clip === id && st === "playing";
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on));
+      b.querySelector(".hub-clip-play").innerHTML = on ? PAUSE : PLAY;
+    });
+    vbox.addEventListener("click", e => {
+      const b = e.target.closest("[data-voice]"); if (!b) return;
+      voice = b.dataset.voice; store.set("clipVoice", voice); paintVoices();
+    });
+    list.addEventListener("click", e => {
+      const b = e.target.closest("[data-clip]"); if (!b) return;
+      const id = b.dataset.clip, key = "clip:" + id + ":" + voice;
+      if (toggleOwn(key)) return;
+      const c = data.clips.find(x => x[0] === id);
+      b.disabled = true;
+      getJSON("https://api.alquran.cloud/v1/surah/" + c[2] + "/" + voice + "?offset=" + (c[3] - 1) + "&limit=" + (c[4] - c[3] + 1))
+        .then(d => { b.disabled = false; playList(d.data.ayahs.map(x => x.audio), key, st => mark(id, st)); })
+        .catch(() => { b.disabled = false; });
+    });
+  }
+
+  // 4. "Listening now" on the stations, about once a minute while the page is visible.
+  const cards = document.querySelectorAll("#stations [data-st]");
+  if (cards.length) {
+    const FN = "https://jwkqgjhvblgocgqisdsi.supabase.co/functions/v1/listeners";
+    let sid = store.get("listenSid", "");
+    if (!/^[a-z0-9]{12,40}$/.test(sid)) { sid = (Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)).replace(/[^a-z0-9]/g, "").slice(0, 20); store.set("listenSid", sid); }
+    let timer = 0, fails = 0, last = "";
+    const cur = () => (window.sakinaEnRadio ? window.sakinaEnRadio.station() : "");
+    const word = n => n + " listening now";
+    function paint(counts, total) {
+      cards.forEach(b => {
+        let sp = b.querySelector(".st-count");
+        if (!sp) { sp = document.createElement("span"); sp.className = "st-count"; const sm = b.querySelector("small"); if (sm) sm.after(sp); else b.appendChild(sp); }
+        const n = counts && counts[b.dataset.st] || 0;
+        sp.hidden = !n; sp.textContent = n ? word(n) : "";
+      });
+      const t = $("#stTotal"); if (t) { t.hidden = !total; t.textContent = total ? "· " + word(total) : ""; }
+    }
+    function ping() {
+      clearTimeout(timer);
+      if (document.visibilityState === "hidden") return;
+      const st = cur(); last = st;
+      fetch(FN, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(st ? { sid, st } : { sid }), keepalive: true })
+        .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(d => { fails = 0; paint(d.counts || {}, d.total || 0); })
+        .catch(() => { fails++; paint(null, 0); })
+        .then(() => { timer = setTimeout(ping, fails ? Math.min(600e3, 60e3 * Math.pow(2, fails)) : 60e3); });
+    }
+    document.addEventListener("sakina:enradio", () => { if (cur() !== last) ping(); });
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") ping(); });
+    setTimeout(ping, 1500);
+  }
 })();

@@ -446,7 +446,7 @@
     const playAll = box.querySelector(".rec-play-all"); let cur = 0, skips = 0;
     const nm = n => btns[n - 1].textContent.replace(/^[\d\u0660-\u0669]+/, "");
     const mark = () => btns.forEach(b => { const on = +b.dataset.n === cur; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on && !a.paused)); });
-    const paintNow = () => { if (!cur) { now.hidden = true; return; } now.hidden = false; now.textContent = (a.paused ? "متوقف: سورة " : "يُتلى الآن: سورة ") + nm(cur) + " · " + who; playAll.lastElementChild.textContent = a.paused ? "متابعة" : "إيقاف مؤقت"; const ic = playAll.querySelector("svg"); if (ic) ic.innerHTML = a.paused ? '<path d="M7 5v14l11.5-7z"/>' : '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>'; };
+    const paintNow = () => { if (!cur) { now.hidden = true; return; } now.hidden = false; now.textContent = (a.paused ? L("متوقف: سورة ", "Paused: Surah ") : L("يُتلى الآن: سورة ", "Now playing: Surah ")) + nm(cur) + " · " + who; playAll.lastElementChild.textContent = a.paused ? L("متابعة", "Resume") : L("إيقاف مؤقت", "Pause"); const ic = playAll.querySelector("svg"); if (ic) ic.innerHTML = a.paused ? '<path d="M7 5v14l11.5-7z"/>' : '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>'; };
     const start = n => {
       if (n > 114) { cur = 0; mark(); paintNow(); return; }
       cur = n; a.src = base + ("00" + n).slice(-3) + ".mp3";
@@ -460,7 +460,7 @@
       if (e.target.closest(".rec-play-all")) { if (!cur) { skips = 0; start(1); } else a.paused ? a.play().catch(() => {}) : a.pause(); }
     });
     a.addEventListener("ended", () => { skips = 0; start(cur + 1); });
-    a.addEventListener("error", () => { if (!cur) return; const b = btns[cur - 1]; b.classList.add("na"); b.disabled = true; b.title = "غير متاحة بصوت هذا القارئ"; if (++skips <= 6) start(cur + 1); else { cur = 0; mark(); paintNow(); } });
+    a.addEventListener("error", () => { if (!cur) return; const b = btns[cur - 1]; b.classList.add("na"); b.disabled = true; b.title = L("غير متاحة بصوت هذا القارئ", "Not recorded by this reciter"); if (++skips <= 6) start(cur + 1); else { cur = 0; mark(); paintNow(); } });
     ["play", "pause"].forEach(ev => a.addEventListener(ev, () => { mark(); paintNow(); }));
   })();
 
