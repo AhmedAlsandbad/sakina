@@ -1264,8 +1264,7 @@ INIT.quran = async () => {
         it.seekAt = deepLink.t;
         cueDeepLink(it, queue, curMoshaf.list.indexOf(deepLink.surah));
       }
-    } else if (deepLink.find) openReciterList(deepLink.find, false);
-    else if (location.hash === "#quran" && last && store.get("quranOpen", false)) openReciter(last.rec, last.moshaf);
+    } else if (location.hash === "#quran" && last && store.get("quranOpen", false)) openReciter(last.rec, last.moshaf);
   } catch (e) { $("#recList").innerHTML = `<div class="empty">تعذّر تحميل القرّاء. <button class="link-btn" id="recRetry">إعادة المحاولة</button></div>`; $("#recRetry").onclick = () => { inited.quran = false; INIT.quran(); }; }
 };
 function renderRecs() {
@@ -1753,7 +1752,7 @@ dhikrLine.className = "dhikr-line";
 dhikrLine.setAttribute("aria-hidden", "true");
 dhikrBox.appendChild(dhikrLine);
 let dhikrTimer = 0, dhikrDue = 0, dhikrLeft = 0, dhikrSeen = false, dhikrHeld = false;
-const dhikrStay = text => Math.min(16000, 7000 + text.length * 90);
+const dhikrStay = text => Math.min(9000, 4500 + text.length * 45);
 function dhikrPaused() { return document.hidden || !dhikrSeen || dhikrHeld; }
 function dhikrSchedule(ms) {
   clearTimeout(dhikrTimer); dhikrTimer = 0;
@@ -2014,19 +2013,15 @@ const deepLink = (() => {
     station: q.get("station") || "",
     radio: q.get("radio") || "",
     reciter: Number(q.get("reciter")) || 0,
-    /* ?find=name comes from the reciters directory when the name has no page
-       there: open the full reciter list in the player with that search. */
-    find: (q.get("find") || "").trim().slice(0, 60),
     moshaf: Number(q.get("moshaf")) || 0,
     surah: Number(q.get("surah")) || 0,
     t: isFinite(t) && t > 0 && t <= 86400 ? Math.floor(t) : 0
   };
-  link.view = link.reciter || link.surah || link.find ? "quran"
+  link.view = link.reciter || link.surah ? "quran"
     : link.station || link.radio ? "radio" : "";
   if (link.view) {
     const url = new URL(location.href);
     url.hash = link.view;
-    url.searchParams.delete("find");
     history.replaceState(history.state, "", url);
   }
   return link;
@@ -2112,7 +2107,7 @@ window.sakinaApp = {
   openSheet: () => openSheet(true),
   surahStartPage: SURAH_START_PAGE
 };
-{ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=35b86ac9"; document.head.appendChild(l);
+{ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=dbbe77e6"; document.head.appendChild(l);
   const t = document.createElement("script"); t.src = "/sakina-tools.js?v=4babd782"; t.async = true; document.head.appendChild(t); }
 
 /* boot */
