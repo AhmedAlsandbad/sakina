@@ -343,7 +343,9 @@ function start(it) {
 function load(fresh) {
   clearTimeout(P.stallT); P.want = true;
   const it = P.cur, epoch = playbackEpoch;
-  audio.src = it.kind === "live" ? it.url + (it.url.includes("?") ? "&" : "?") + "t=" + Date.now() : it.url;
+  /* A surah the listener saved for offline plays from the device (sakina-tools.js). */
+  const local = it.kind === "file" && window.sakinaTools && window.sakinaTools.offlineSrc ? window.sakinaTools.offlineSrc(it.url) : "";
+  audio.src = it.kind === "live" ? it.url + (it.url.includes("?") ? "&" : "?") + "t=" + Date.now() : local || it.url;
   audio.playbackRate = it.kind === "live" ? 1 : +($("#rate").value || 1);
   if (fresh && it.kind === "file") {
     /* A shared ?t=<seconds> deep link (item.seekAt) wins over the saved
@@ -361,6 +363,11 @@ function load(fresh) {
 function fail() {
   clearTimeout(P.stallT);
   if (!P.want || !P.cur || retryPending) return;
+  /* A saved copy that will not play: forget it for this visit and use the network. */
+  if (String(audio.getAttribute("src") || "").startsWith("blob:") && window.sakinaTools && window.sakinaTools.offlineDrop) {
+    window.sakinaTools.offlineDrop(P.cur.url); if (P.cur.kind === "file") P.pendingSeek = audio.currentTime || P.pendingSeek || 0;
+    paint("loading"); load(false); return;
+  }
   /* The backup.qurango.net host is flaky under load (audit 2026-12-11:
      most scan failures were transient 500s): retry once on the primary
      qurango.net host before the normal retry/error path. */
@@ -492,7 +499,7 @@ $("#shNext").onclick = () => next();
 const shRepeatBtn = $("#shRepeat"); if (shRepeatBtn) shRepeatBtn.onclick = () => {
   repeatOne = !repeatOne; store.set("repeatOne", repeatOne); paintRepeat();
   track("repeat_one_toggle", { enabled: repeatOne });
-  toast(repeatOne ? "سيُكرَّر ما يُشغَّل الآن" : "أُوقف تكرار السورة");
+  toast(repeatOne ? "سيُكرَّر ما يُشغَّل الآن" : "أُوقف التكرار");
 };
 /* Resume bridge for ux-enhancements.js (continue card + history list).
    The old flow only clicked a matching [data-key] row in the DOM, which exists
@@ -1318,7 +1325,11 @@ function openReciter(id, moshafId, fromPop) {
   curMoshaf = pool.find(m => m.id === moshafId) || pool[0];
   $("#qPick").hidden = true; $("#qReciter").hidden = false; store.set("quranOpen", true);
   if (!fromPop && !(history.state && history.state.rec)) history.pushState({ rec: id }, "", "#quran");
-  $("#recAvatar").textContent = monogram(r.name); $("#recAvatar").style.setProperty("--h", avatarHue(r.id));
+  /* Same verified photo the player uses (REC_PHOTOS); letter monogram otherwise. */
+  const av = $("#recAvatar"), avSlug = REC_PHOTOS[r.id];
+  av.style.setProperty("--h", avatarHue(r.id)); av.classList.toggle("has-photo", !!avSlug);
+  if (avSlug) av.innerHTML = `<img src="/reciters/photos/${avSlug}.webp" alt="صورة القارئ ${esc(r.name)}" width="96" height="96" decoding="async">`;
+  else av.textContent = monogram(r.name);
   $("#recName").textContent = r.name;
   /* Identical labels (صابر عبدالحكم has two distinct حفص · مرتل recordings)
      get an ordinal so no two chips read the same. */
@@ -1676,6 +1687,7 @@ function renderMushaf() {
 async function showTafsir(surah, ayah, shape) {
   if (!(surah >= 1 && surah <= 114 && ayah >= 1 && ayah <= 286)) return;
   track("tafsir_open", { surah: surah, ayah: ayah });
+  try { document.dispatchEvent(new CustomEvent("sakina:ayahselect", { detail: { surah, ayah } })); } catch (e) {}
   const request = ++tafsirRequest, panel = $("#tafsirPanel");
   $$(".ayahPolygon").forEach(p => p.setAttribute("fill-opacity", "0"));
   shape.setAttribute("fill", "#7d9768"); shape.setAttribute("fill-opacity", ".3");
@@ -1874,6 +1886,7 @@ async function loadPrayer(render) {
     const [today, next] = await Promise.all([getJSON(url(day), "pt:" + selected.id + ":" + day, 48), getJSON(url(tomorrow), "pt:" + selected.id + ":" + tomorrow, 48).catch(() => null)]);
     if (request !== prayerRequest || selected.id !== city.id) return;
     PT = { t: today.data.timings, next: next?.data?.timings || null, tz: today.data.meta.timezone, hijri: today.data.date.hijri, greg: today.data.date.readable, day };
+    try { const m = today.data.meta; if (isFinite(+m.latitude) && isFinite(+m.longitude)) store.set("prayerCoord", { id: selected.id, name: selected.name, lat: +m.latitude, lng: +m.longitude }); } catch (e) {}
     try { const tm = k => { const [h, m] = String(today.data.timings[k] || "").split(":").map(Number); return h * 60 + m; }; const a = tm("Sunrise"), b = tm("Isha"); if (a > 0 && b > a) { store.set("dayWindow", { a, b }); updateAutoTheme(); } } catch (e) {}
     if (render || !$("#v-prayer").hidden) renderPrayer(); else tickPrayer();
   } catch(e) {
@@ -2044,6 +2057,58 @@ window.sakinaPlayerState = () => ({
   current: !!P.cur,
   time: P.cur && P.cur.kind === "file" ? audio.currentTime : 0
 });
+
+/* Bridge for sakina-tools.js (mushaf overlay, ayah search, memorising
+   repeat, daily wird, tasbih, qibla, ayah images). The tools reuse this one
+   player, so whatever they start shows in the mini player and the sheet. */
+const HUSARY_SERVER = "https://cdn.mp3quran.net/audio/mahmoud-husary/r1/";
+function surahQueue(n, opts) {
+  opts = opts || {}; n = +n;
+  if (!(n >= 1 && n <= 114)) return null;
+  let q = opts.husary ? null : store.get("lastQueue", null);
+  const ok = !!(q && /^https:\/\//.test(q.server || "") && Array.isArray(q.list) && q.list.includes(n));
+  if (!ok) q = { moshaf: 0, rec: null, recName: "محمود خليل الحصري", server: HUSARY_SERVER, files: null, list: Array.from({ length: 114 }, (_, i) => i + 1), names: {} };
+  const lastIt = store.get("lastItem", null);
+  const eyebrow = ok && lastIt && lastIt.moshaf === q.moshaf ? lastIt.eyebrow || "" : "حفص عن عاصم";
+  const name = x => SUWAR[x] || (q.names && q.names[x]) || (opts.names && opts.names[x - 1]) || ard(x);
+  const mk = x => ({ kind: "file", key: "q:" + (q.moshaf || "husary") + ":" + x, title: "سورة " + name(x), sub: q.recName, eyebrow,
+    url: surahUrl(q.server, q.files, x), rec: q.rec, moshaf: q.moshaf || undefined, n: x });
+  /* Already playing this surah (from any reciter list): reuse that item. */
+  if (!opts.husary && P.cur && P.cur.kind === "file" && surahNumOf(P.cur) === n && audio.getAttribute("src")) return { item: P.cur, current: true };
+  const i = q.list.indexOf(n);
+  return { item: mk(n), queue: q.list.map(mk), i };
+}
+function playSurahN(n, opts) {
+  opts = opts || {};
+  const s = surahQueue(n, opts); if (!s) return;
+  if (s.current || (P.cur && P.cur.key === s.item.key && audio.getAttribute("src"))) {
+    if (opts.atMs != null) { try { audio.currentTime = Math.max(0, opts.atMs / 1000); } catch (e) {} if (!P.want) toggle(); return; }
+    toggle(); return;
+  }
+  if (opts.atMs != null) s.queue[s.i].seekAt = Math.max(0.01, opts.atMs / 1000);
+  play(s.queue[s.i], s.queue, s.i);
+}
+const toolWatchers = new Set();
+const notifyTools = () => toolWatchers.forEach(f => { try { f(); } catch (e) { toolWatchers.delete(f); } });
+["play", "playing", "pause", "ended", "waiting", "error"].forEach(ev => audio.addEventListener(ev, notifyTools));
+document.addEventListener("sakina:trackchange", notifyTools);
+window.sakinaApp = {
+  store, toast, ard, esc, track,
+  audio,
+  playSurah: playSurahN,
+  playItems: (list, i) => { if (list && list[i]) play(list[i], list, i); },
+  surahItem: (n, opts) => { const s = surahQueue(n, opts); return s ? s.item : null; },
+  toggle,
+  pause: () => { if (P.want) stop(); },
+  resume: () => { if (!P.want && P.cur) toggle(); },
+  info: () => { const it = P.cur; return { item: it, n: surahNumOf(it), playing: !!(it && P.want), state: P.state, recName: it ? it.sub || "" : "" }; },
+  onChange: f => { toolWatchers.add(f); return () => toolWatchers.delete(f); },
+  loadPlayerText, loadQuranFont,
+  openSheet: () => openSheet(true),
+  surahStartPage: SURAH_START_PAGE
+};
+{ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=701611a1"; document.head.appendChild(l);
+  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=82dc3f0e"; t.async = true; document.head.appendChild(t); }
 
 /* boot */
 /* Don't force "#radio" into a clean URL: radio is the default view, so a
