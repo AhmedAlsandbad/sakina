@@ -97,7 +97,7 @@
       const permission = await Notification.requestPermission(); track("notification_permission", { permission });
       if (permission !== "granted") { closeSheet(notifySheet); toast(T("لم يتم تفعيل الإشعارات", "Notifications were not turned on")); return; }
       const reg = await getRegistration();
-      if (reg) { await subscribeRemotePush(reg, window.SakinaReminders && window.SakinaReminders.getPreferences ? window.SakinaReminders.getPreferences() : null); await reg.showNotification(T("سكينة قرآن", "Sakina"), { body: T("تم تفعيل الإشعارات. اختر الآن تنبيهات الصلاة والأذكار.", "Notifications are on. Now choose your prayer and adhkar reminders."), icon: "/icon-192.png", badge: "/icon-192.png", tag: "sakina-notifications-enabled", dir: EN ? "ltr" : "rtl", lang: EN ? "en" : "ar", data: { url: EN ? "/en/?reminders=1" : "/?reminders=1" } }); }
+      if (reg) { const pushed = await subscribeRemotePush(reg, window.SakinaReminders && window.SakinaReminders.getPreferences ? window.SakinaReminders.getPreferences() : null); try { localStorage.setItem("sakina:push-state", JSON.stringify(pushed ? "ok" : "failed")); } catch (e) {} await reg.showNotification(T("سكينة قرآن", "Sakina"), { body: T("الإشعارات مسموحة. اختر الآن تنبيهات الصلاة والأذكار واحفظها.", "Notifications are allowed. Now choose and save your prayer and adhkar reminders."), icon: "/icon-192.png", badge: "/icon-192.png", tag: "sakina-notifications-enabled", dir: EN ? "ltr" : "rtl", lang: EN ? "en" : "ar", data: { url: EN ? "/en/?reminders=1" : "/?reminders=1" } }); }
       closeSheet(notifySheet); setTimeout(() => { if (window.SakinaReminders) window.SakinaReminders.showSettings(); }, 500);
     } catch (e) { closeSheet(notifySheet); toast(T("تعذّر تفعيل الإشعارات الآن", "Could not turn on notifications right now")); }
   }
@@ -131,6 +131,7 @@
       btn.className = "sakina-reminder-fab";
       document.body.appendChild(btn);
     }
+    if (window.SakinaReminders && typeof window.SakinaReminders.refreshBell === "function") window.SakinaReminders.refreshBell();
   }
   function initPwaUi() {
     ensureReminderButton();
