@@ -113,6 +113,11 @@ def ar_num(n) -> str:
     return str(n).translate(AR_DIGITS)
 
 
+def ayah_word(n: int) -> str:
+    """Arabic counted noun: 3-10 (and 103-110, ...) take the plural."""
+    return "آيات" if 3 <= n % 100 <= 10 else "آية"
+
+
 def load_content() -> dict:
     quran = json.loads((DATA / "quran-text-uthmani.json").read_text(encoding="utf-8"))
     fadl = json.loads((DATA / "fadl.json").read_text(encoding="utf-8"))
@@ -143,7 +148,7 @@ def render_surah_text(content: dict, number: int) -> str:
         f'<section class="box surah-text-box" id="text"><h2>نص سورة {esc(s["name_ar"])} '
         f'كاملة بالتشكيل</h2>'
         f'<details class="surah-text-details"{open_attr}>'
-        f'<summary>اقرأ نص السورة كاملًا ({ar_num(s["ayah_count"])} آية)</summary>'
+        f'<summary>اقرأ نص السورة كاملًا ({ar_num(s["ayah_count"])} {ayah_word(s["ayah_count"])})</summary>'
         f'<p class="quran surah-text" lang="ar">{ayahs}</p></details>'
         '<p class="muted">النص القرآني بالرسم العثماني برواية حفص عن عاصم، '
         'مصدره <a href="https://tanzil.net/" target="_blank" rel="noopener noreferrer">'
