@@ -162,3 +162,17 @@ html #sheet .sh-off.on{border-color:var(--gold);color:var(--gold)}
 .off-del{flex:0 0 44px;width:44px;height:44px;margin-inline-end:4px;border:0;border-radius:12px;background:none;color:var(--dim);display:grid;place-items:center;cursor:pointer}
 .off-del:hover{color:#e0697a}
 #offlineCard[hidden]{display:none}
+
+/* Home radio on phones: same width as the cards below it, bigger text and buttons */
+@media (max-width:600px){
+  html body #v-radio #hero{width:auto;max-width:none;margin-inline:0;padding:14px 13px 12px}
+  html body #hero .radio-front{grid-template-columns:minmax(0,1fr) minmax(78px,27%);gap:10px}
+  html body #hero .radio-display{min-height:126px;padding:12px 10px}
+  html body #hero #heroEyebrow{font-size:.8rem}
+  html body #hero #heroTitle{font-size:1.28rem;line-height:1.55}
+  html body #hero #heroSub{font-size:.88rem}
+  html body #hero .radio-speaker span{width:76%}
+  html body #hero #heroBtn{width:54px;height:54px}
+  html body #hero .radio-brand{font-size:1.2rem}
+  html body #hero #heroStatus{font-size:.82rem}
+}
