@@ -446,7 +446,7 @@
     const playAll = box.querySelector(".rec-play-all"); let cur = 0, skips = 0;
     const nm = n => btns[n - 1].textContent.replace(/^[\d\u0660-\u0669]+/, "");
     const mark = () => btns.forEach(b => { const on = +b.dataset.n === cur; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on && !a.paused)); });
-    const paintNow = () => { if (!cur) { now.hidden = true; return; } now.hidden = false; now.textContent = (a.paused ? "متوقف: سورة " : "يُتلى الآن: سورة ") + nm(cur) + " · " + who; playAll.lastElementChild.textContent = a.paused ? "متابعة" : "إيقاف مؤقت"; };
+    const paintNow = () => { if (!cur) { now.hidden = true; return; } now.hidden = false; now.textContent = (a.paused ? "متوقف: سورة " : "يُتلى الآن: سورة ") + nm(cur) + " · " + who; playAll.lastElementChild.textContent = a.paused ? "متابعة" : "إيقاف مؤقت"; const ic = playAll.querySelector("svg"); if (ic) ic.innerHTML = a.paused ? '<path d="M7 5v14l11.5-7z"/>' : '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>'; };
     const start = n => {
       if (n > 114) { cur = 0; mark(); paintNow(); return; }
       cur = n; a.src = base + ("00" + n).slice(-3) + ".mp3";
@@ -466,12 +466,12 @@
 
   /* Surah index: order tabs (mushaf order / by juz / revelation order), like the
      big Quran sites. Revelation order: Tanzil/quran.com data; juz starts:
-     Tanzil page metadata (mushaf-data.js), grouped at surah level. */
+     Tanzil quran-data juz starts, grouped at surah level. */
   (function surahTabs() {
     const grid = document.getElementById("surahGrid"), find = document.getElementById("surahFind");
     if (!grid) return;
     const EN = document.documentElement.lang === "en";
-    const REV = [5,87,89,92,112,55,39,88,113,51,52,53,96,72,54,70,50,69,44,45,73,103,74,102,42,47,48,49,85,84,57,75,90,58,43,41,56,38,59,60,61,62,63,64,65,66,95,111,106,34,67,76,23,37,97,46,94,105,101,91,109,110,104,108,99,107,77,2,78,79,71,40,3,4,31,98,33,80,81,24,7,82,86,83,27,36,8,68,10,35,26,9,11,12,28,1,25,100,93,14,30,16,13,32,19,29,17,15,18,114,6,22,20,21], PLACE = "mddddmmddmmmdmmmmmmmmdmdmmmmmmmmdmmmmmmmmmmmmmdddmmmmmdmddddddddddmmmmmmmmmdmmmmmmmmmmmmmmmmmmmmmddmmmmmmmmmmdmmmm", JUZ = [[1,1],[2,142],[2,253],[3,101],[4,24],[4,148],[5,83],[6,111],[7,88],[8,41],[9,94],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,6],[51,31],[58,1],[67,1],[78,1]];
+    const REV = [5,87,89,92,112,55,39,88,113,51,52,53,96,72,54,70,50,69,44,45,73,103,74,102,42,47,48,49,85,84,57,75,90,58,43,41,56,38,59,60,61,62,63,64,65,66,95,111,106,34,67,76,23,37,97,46,94,105,101,91,109,110,104,108,99,107,77,2,78,79,71,40,3,4,31,98,33,80,81,24,7,82,86,83,27,36,8,68,10,35,26,9,11,12,28,1,25,100,93,14,30,16,13,32,19,29,17,15,18,114,6,22,20,21], PLACE = "mddddmmddmmmdmmmmmmmmdmdmmmmmmmmdmmmmmmmmmmmmmdddmmmmmdmddddddddddmmmmmmmmmdmmmmmmmmmmmmmmmmmmmmmddmmmmmmmmmmdmmmm", JUZ = [[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
     const num = n => EN ? String(n) : String(n).replace(/\d/g, d => "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[d]);
     const cards = Array.from(grid.querySelectorAll("a.card"));
     if (cards.length !== 114) return;
