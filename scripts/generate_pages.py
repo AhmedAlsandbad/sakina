@@ -15,7 +15,8 @@ Source of truth (edit these, not the HTML):
 Phase B placeholders in main_html, expanded here from the data files:
   {{surah_text:N}} {{surah_fadl:slug}} {{adhkar_texts:slug}}
 Bismillah: Tanzil prefixes it inline to ayah 1 (except 1 and 9); it is
-rendered verbatim inline, never split or stripped (verbatim term).
+rendered verbatim inline, never split or stripped (verbatim term). Surah
+hubs only wrap it in a span to show it on its own line (style_surah_text).
 
     python3 scripts/generate_pages.py           # rewrite pages + sitemap
     python3 scripts/generate_pages.py --check   # fail if generated != committed
@@ -229,6 +230,122 @@ SHARE_ROW_EN = (
     f'<button type="button" class="seo-share-btn" data-copy-link>{LINK_ICON}'
     '<span>Copy link</span></button></div>')
 
+# Surah hub pages (/surahs/<slug>/ and /en/surahs/<slug>/): two buttons right
+# under the <h1> so a visitor from search reaches the text or the audio in one
+# tap. «اقرأ السورة» -> #text (seo-core.js opens the collapsed text and scrolls
+# to it); «استمع للسورة» -> #listen, the section holding the first recitation
+# (seo-core.js scrolls there and plays it). Without JS both are plain anchors.
+BOOK_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+             'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" '
+             'aria-hidden="true"><path d="M12 6.5C10.4 5.2 8.2 4.5 4 4.5v13c4.2 0 6.4.7 8 2 1.6-1.3 3.8-2 8-2v-13c-4.2 0-6.4.7-8 2z"/>'
+             '<path d="M12 6.5v13"/></svg>')
+PLAY_ICON = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
+             '<path d="M8 5.5v13l10.5-6.5z"/></svg>')
+SURAH_HUB_RE = re.compile(r"(?:en/)?surahs/[a-z0-9-]+")
+
+
+def surah_cta(en: bool) -> str:
+    read, listen, label = (("Read the surah", "Listen to the surah", "Read or listen") if en
+                           else ("اقرأ السورة", "استمع للسورة", "اقرأ أو استمع"))
+    return (f'<div class="surah-cta" role="group" aria-label="{label}">'
+            f'<a class="surah-cta-btn read" href="#text" data-cta-read>{BOOK_ICON}<span>{read}</span></a>'
+            f'<a class="surah-cta-btn listen" href="#listen" data-cta-listen>{PLAY_ICON}<span>{listen}</span></a>'
+            '</div>')
+
+
+_SURAH_NAV = None
+
+
+def surah_nav_data():
+    """Surah order and names (Arabic from the registry, English from en.json)."""
+    global _SURAH_NAV
+    if _SURAH_NAV is None:
+        reg = json.loads((DATA / "registries.json").read_text(encoding="utf-8"))
+        en = json.loads((DATA / "en.json").read_text(encoding="utf-8"))["surahs"]
+        _SURAH_NAV = ({s["slug"]: s for s in reg["surahs"]},
+                      {s["number"]: s for s in reg["surahs"]},
+                      {k: v["name"] for k, v in en.items()})
+    return _SURAH_NAV
+
+
+def surah_pager(slug: str, en: bool) -> str:
+    """Previous / next surah links under the surah text, so a reader can go on
+    without going back to the index. They open the next page at its text."""
+    by_slug, by_number, en_names = surah_nav_data()
+    s = by_slug.get(slug)
+    if not s:
+        return ""
+    n, base = s["number"], "/en/surahs/" if en else "/surahs/"
+    links = []
+    for num, cls, rel, label in ((n - 1, "prev", "prev", "Previous surah" if en else "السورة السابقة"),
+                                 (n + 1, "next", "next", "Next surah" if en else "السورة التالية")):
+        o = by_number.get(num)
+        if not o:
+            continue
+        name = f"Surah {esc(en_names[o['slug']])}" if en else f"سورة {esc(o['name'])}"
+        links.append(f'<a class="surah-pager-link {cls}" href="{base}{o["slug"]}/#text" rel="{rel}">'
+                     f'<small>{label}</small><b>{name}</b></a>')
+    aria = "Previous and next surah" if en else "السورة السابقة والتالية"
+    return f'<nav class="surah-pager" aria-label="{aria}">{"".join(links)}</nav>'
+
+
+def add_surah_cta(main_html: str, path: str, en: bool) -> str:
+    """Insert the read/listen row on surah hubs; tag the first audio section #listen."""
+    if not SURAH_HUB_RE.fullmatch(path) or 'id="text"' not in main_html:
+        return main_html
+    first = main_html.find("<audio")
+    if first < 0 or 'id="listen"' in main_html:
+        return main_html
+    # The section that holds the first player; on pages whose player cards sit
+    # directly in the article (al-Fatiha), the first card itself.
+    start = main_html.rfind('<section class="box">', 0, first)
+    tag = '<section class="box">'
+    if start < 0 or "</section>" in main_html[start:first]:
+        start, tag = main_html.rfind('<div class="card">', 0, first), '<div class="card">'
+    if start < 0:
+        return main_html
+    main_html = main_html[:start] + tag[:-1] + ' id="listen">' + main_html[start + len(tag):]
+    text_at = main_html.find('id="text"')
+    end = main_html.find("</details>", text_at)
+    if end > 0:
+        end += len("</details>")
+        main_html = main_html[:end] + surah_pager(path.rsplit("/", 1)[-1], en) + main_html[end:]
+    main_html = style_surah_text(main_html, path.rsplit("/", 1)[-1])
+    return main_html.replace("</h1>", "</h1>" + surah_cta(en), 1)
+
+
+BASMALA_RE = re.compile(r'(<span class="ayah" id="ayah-1">)(\S+ \S+ \S+ \S+) ')
+BASMALA_BARE = "بسم ٱلله ٱلرحمن ٱلرحيم"
+HARAKAT_RE = re.compile("[\u064b-\u0652\u0670]")
+AYAH_NUM_RE = re.compile(r'(<span class="ayah-num" aria-label="[^"]+">)﴿([٠-٩]+)﴾</span>')
+
+
+def style_surah_text(main_html: str, slug: str) -> str:
+    """Dress the surah text as a page of its own: a framed panel with the
+    surah's name at the top, the basmala on a line of its own, and each verse
+    number in a gold medallion. The Tanzil text stays verbatim and in place:
+    the basmala is only wrapped (still inside verse 1), and the ﴿﴾ around
+    each number stay in the text for copying, hidden from view."""
+    by_slug, _, _ = surah_nav_data()
+    s = by_slug.get(slug)
+    start = main_html.find('<p class="quran surah-text"')
+    if not s or start < 0:
+        return main_html
+    end = main_html.find("</p>", start)
+    body = main_html[start:end]
+    if s["number"] not in (1, 9):
+        m = BASMALA_RE.search(body)
+        if m and HARAKAT_RE.sub("", m.group(2)) == BASMALA_BARE:
+            body = (body[:m.start()] + m.group(1) + '<span class="basmala">' + m.group(2)
+                    + "</span> " + body[m.end():])
+    body = AYAH_NUM_RE.sub(r'\1<span class="an-b">﴿</span>\2<span class="an-b">﴾</span></span>', body)
+    body = body.replace("۞", '<span class="hizb">۞</span>')
+    banner = (f'<div class="surah-banner" aria-hidden="true"><b>سورة {esc(s["name"])}</b>'
+              f'<small>{ar_num(s["verses"])} آية · {esc(s["revelation"])}</small></div>')
+    return (main_html[:start] + '<div class="surah-page">' + banner + body
+            + "</p></div>" + main_html[end + len("</p>"):])
+
+
 # Remembers the language picked with the EN / ع switch (sakina:lang) so the
 # whole site follows it: an Arabic page with an English twin opens the twin,
 # and the other way round. Only a click on the switch sets it, so search
@@ -368,6 +485,7 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
     main_html = expand_content(page["main_html"], content)
     if main_html.count("</h1>") == 1:
         main_html = main_html.replace("</h1>", "</h1>" + (SHARE_ROW_EN if en else SHARE_ROW), 1)
+        main_html = add_surah_cta(main_html, page["path"], en)
     return ("\n".join(head) + "\n" + assets + extra + "</head>\n"
             f'<body class="seo-page"{page.get("body_attrs", "")}>\n' + header + main_html
             + footer + tail + "</body>\n</html>\n")

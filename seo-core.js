@@ -385,6 +385,67 @@
     paintTop();
   })();
 
+  /* Surah hubs: the read/listen row under the h1 (generator template).
+     «اقرأ السورة» opens the collapsed text and scrolls to it; «استمع للسورة»
+     scrolls to the first recitation and plays it (unless something already
+     plays). A #text or #ayah-N link opens the text too. */
+  (function surahCta() {
+    const box = document.getElementById("text"), details = box && box.querySelector("details.surah-text-details");
+    const listen = document.getElementById("listen");
+    // The Quran font is only needed once the text opens, so the browser would wait
+    // until then to download it. Fetch it now (after first paint) so the text shows
+    // in its own font at once.
+    if (details && document.fonts && document.fonts.load) {
+      try { document.fonts.load('400 1em "Amiri Quran"', "\u0628\u0633\u0645").catch(() => {}); } catch (e) {}
+    }
+    const smooth = () => document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    const track = action => { if (window.sakinaTrack) window.sakinaTrack("surah_cta", { action, page_path: location.pathname }); };
+    const openTo = (target, behavior) => {
+      if (!details) return;
+      details.open = true;
+      requestAnimationFrame(() => target.scrollIntoView({ behavior, block: target === box ? "start" : "center" }));
+    };
+    document.querySelectorAll("[data-cta-read]").forEach(a => a.addEventListener("click", e => {
+      if (!details) return;
+      e.preventDefault();
+      openTo(box, smooth());
+      try { history.replaceState(null, "", "#text"); } catch (err) {}
+      track("read");
+    }));
+    document.querySelectorAll("[data-cta-listen]").forEach(a => a.addEventListener("click", e => {
+      if (!listen) return;
+      e.preventDefault();
+      listen.scrollIntoView({ behavior: smooth(), block: "start" });
+      const busy = [...document.querySelectorAll("audio")].some(x => !x.paused && !x.ended);
+      const btn = listen.querySelector(".sp-btn");
+      if (btn && !busy) btn.click();
+      track("listen");
+    }));
+    const fromHash = () => {
+      let id = ""; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+      const t = id && document.getElementById(id);
+      if (t && details && (t === box || details.contains(t))) { openTo(t, "auto"); mark(t); }
+    };
+    // Tap a verse to mark it (gold tint) and put its link in the address bar,
+    // ready to share or to come back to; tap it again to clear. A tap that ends
+    // a text selection is left alone.
+    const mark = el => {
+      document.querySelectorAll(".surah-text .ayah.is-on").forEach(a => { if (a !== el) a.classList.remove("is-on"); });
+      if (el && el.classList.contains("ayah")) el.classList.add("is-on");
+    };
+    if (details) details.addEventListener("click", e => {
+      const a = e.target.closest && e.target.closest(".surah-text .ayah");
+      const sel = getSelection && getSelection();
+      if (!a || (sel && !sel.isCollapsed)) return;
+      const on = !a.classList.contains("is-on");
+      mark(on ? a : null);
+      if (!on) a.classList.remove("is-on");
+      try { history.replaceState(null, "", on ? "#" + a.id : "#text"); } catch (err) {}
+    });
+    fromHash();
+    addEventListener("hashchange", fromHash);
+  })();
+
   /* Faint sky tint by time of day, the same rule as the home page. */
   (function daypart() {
     const set = () => { const d = new Date(), h = d.getHours() + d.getMinutes() / 60;
