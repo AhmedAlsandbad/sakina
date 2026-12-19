@@ -28,4 +28,16 @@ document.getElementById('test').onclick=()=>{
   a.src=u;a.play().catch(e=>fin(false,'PLAYERR '+e.name));
  });
 };
+</script>
+<button id=wiki>wiki</button> <button id=rev>rev</button><pre id=o2></pre>
+<script>
+const RECS=[["abdulbasit-abdulsamad", "عبد الباسط عبد الصمد"], ["abdullah-al-juhani", "عبدالله عواد الجهني"], ["abdullah-kamel", "عبدالله كامل"], ["abdulrahman-al-sudais", "عبدالرحمن السديس"], ["abdulrahman-mossad", "عبد الرحمن مسعد"], ["abu-bakr-al-shatri", "أبو بكر الشاطري"], ["ahmad-al-ajmi", "أحمد بن علي العجمي"], ["ahmad-al-nufais", "أحمد النفيس"], ["ali-al-hudhaifi", "علي بن عبدالرحمن الحذيفي"], ["bandar-balila", "بندر بليلة"], ["fares-abbad", "فارس عباد"], ["hazza-al-balushi", "هزاع البلوشي"], ["idrees-abkar", "إدريس أبكر"], ["islam-sobhi", "إسلام صبحي"], ["khalid-al-jalil", "خالد الجليل"], ["khalid-al-qahtani", "خالد القحطاني"], ["maher-al-muaiqly", "ماهر المعيقلي"], ["mahmoud-ali-al-banna", "محمود علي البنا"], ["mahmoud-khalil-al-husary", "محمود خليل الحصري"], ["mishary-rashid-alafasy", "مشاري راشد العفاسي"], ["mohamed-mahmoud-al-tablawi", "محمد محمود الطبلاوي"], ["mostafa-ismail", "مصطفى إسماعيل"], ["muhammad-al-luhaidan", "محمد اللحيدان"], ["muhammad-ayyub", "محمد أيوب"], ["muhammad-jibreel", "محمد جبريل"], ["muhammad-refaat", "محمد رفعت"], ["muhammad-siddiq-al-minshawi", "محمد صديق المنشاوي"], ["nasser-al-qatami", "ناصر القطامي"], ["omar-bin-diaa-al-din", "عمر بن ضياء الدين"], ["raad-al-kurdi", "رعد محمد الكردي"], ["saad-al-ghamdi", "سعد الغامدي"], ["salah-al-budair", "صلاح البدير"], ["saud-al-shuraim", "سعود الشريم"], ["tawfeeq-al-sayegh", "توفيق الصايغ"], ["yasser-al-dosari", "ياسر الدوسري"], ["ali-jaber", "علي جابر"], ["shaban-al-sayyad", "شعبان الصياد"], ["ahmad-naina", "أحمد نعينع"], ["ali-hajjaj-al-souissi", "علي حجاج السويسي"], ["ahmad-al-masarawi", "أحمد عيسى المعصراوي"], ["abdullah-khayyat", "عبدالله خياط"], ["abdullah-basfar", "عبدالله بصفر"], ["adel-al-kalbani", "عادل الكلباني"], ["muhammad-al-muhaisni", "محمد المحيسني"], ["abdulbari-al-thubaiti", "عبدالبارئ الثبيتي"], ["hussain-al-sheikh", "حسين آل الشيخ"], ["al-shahat-muhammad-anwar", "الشحات محمد أنور"], ["mahmoud-al-khesht", "محمود الخشت"], ["hajjaj-al-hindawi", "حجاج الهنداوي"]];
+const o2=document.getElementById('o2');
+document.getElementById('rev').onclick=async()=>{try{const r=await fetch('https://api.quran.com/api/v4/chapters?language=ar');const j=await r.json();o2.textContent='REV '+j.chapters.map(c=>c.revelation_order).join(',')+'\nPLACE '+j.chapters.map(c=>c.revelation_place[0]).join('');}catch(e){o2.textContent='ERR '+e}};
+document.getElementById('wiki').onclick=async()=>{let out=[];for(const [slug,name] of RECS){try{
+ const s=await (await fetch('https://ar.wikipedia.org/w/api.php?action=query&list=search&format=json&origin=*&srlimit=1&srsearch='+encodeURIComponent(name+' قارئ'))).json();
+ const t=s.query.search[0]&&s.query.search[0].title; if(!t){out.push(slug+'|-|');continue;}
+ const m=await (await fetch('https://ar.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t))).json();
+ out.push(slug+'|'+t+'|'+(m.extract||'').replace(/\s+/g,' ').slice(0,420));}catch(e){out.push(slug+'|ERR '+e)} o2.textContent=out.join('\n');}
+ o2.textContent=out.join('\n')+'\nDONE';};
 </script></html>
