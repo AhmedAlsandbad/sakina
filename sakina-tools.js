@@ -367,6 +367,7 @@
         '<div class="mz-row"><label class="mz-f">عدد مرات التكرار<select name="times"><option value="3">٣ مرات</option><option value="5" selected>٥ مرات</option><option value="7">٧ مرات</option><option value="10">١٠ مرات</option><option value="20">٢٠ مرة</option><option value="0">بلا توقف</option></select></label>' +
         '<label class="mz-f">مهلة بعد كل مرة<select name="gap"><option value="0">بلا مهلة</option><option value="3" selected>٣ ثوانٍ</option><option value="5">٥ ثوانٍ</option><option value="10">١٠ ثوانٍ</option></select></label></div>' +
         '<p class="mz-preview" aria-label="نص الآيات المختارة"></p>' +
+        '<div class="mz-hide-row"><button type="button" class="chip" data-hide aria-pressed="false">إخفاء النص للتسميع</button><small class="dim" data-hide-tip hidden>اضغط على الآية لتظهر لحظات</small></div>' +
         '<p class="mz-reciter dim"></p>' +
         '<div class="mz-note" hidden><p></p><button type="button" class="chip" data-husary>ابدأ بصوت الحصري</button></div>' +
         '<div class="mz-acts"><button type="submit" class="chip primary">ابدأ التكرار</button><button type="button" class="chip" data-stop hidden>إيقاف التكرار</button><button type="button" class="chip" data-share>صورة للآية</button></div>' +
@@ -384,6 +385,25 @@
       $("[data-husary]", form).onclick = function () { start(true); };
       $("[data-stop]", form).onclick = function () { stop(true); };
       $("[data-share]", form).onclick = function () { clamp(); AyahImage.open(+form.s.value, +form.from.value); };
+      /* Hide the text to recite from memory; ayah numbers stay visible.
+         A tap on the text shows it for a few seconds. */
+      $("[data-hide]", form).onclick = function () { hideOn = !hideOn; store.set("memoHide", hideOn); paintHide(); track("memorize_hide", { on: hideOn }); };
+      $(".mz-preview", form).addEventListener("click", function () {
+        if (!hideOn) return;
+        var pv = this; pv.classList.add("mz-peek"); clearTimeout(peekT);
+        peekT = setTimeout(function () { pv.classList.remove("mz-peek"); }, 3000);
+      });
+      paintHide();
+    }
+    var hideOn = !!store.get("memoHide", false), peekT = 0;
+    function paintHide() {
+      if (!form) return;
+      var b = $("[data-hide]", form), pv = $(".mz-preview", form);
+      pv.classList.toggle("mz-masked", hideOn); pv.classList.remove("mz-peek");
+      pv.setAttribute("aria-label", hideOn ? "نص الآيات مخفي للتسميع، اضغط لإظهاره لحظات" : "نص الآيات المختارة");
+      b.setAttribute("aria-pressed", String(hideOn));
+      b.textContent = hideOn ? "إظهار النص" : "إخفاء النص للتسميع";
+      $("[data-hide-tip]", form).hidden = !hideOn;
     }
     function count() { var d = quranCache; var s = +form.s.value || 1; return d ? d.ayahs[s - 1].length : 286; }
     function clamp() {
@@ -393,7 +413,7 @@
     function preview() {
       var p = $(".mz-preview", form), d = quranCache; if (!d) return;
       var s = +form.s.value || 1, c = d.ayahs[s - 1].length, f = Math.max(1, Math.min(c, +form.from.value || 1)), t = Math.max(f, Math.min(c, +form.to.value || f));
-      var txt = d.ayahs[s - 1].slice(f - 1, Math.min(t, f + 4)).map(function (x, i) { return esc(x) + ' <span class="mz-n">' + ard(f + i) + '</span>'; }).join(" ");
+      var txt = d.ayahs[s - 1].slice(f - 1, Math.min(t, f + 4)).map(function (x, i) { return '<span class="mz-t">' + esc(x) + '</span> <span class="mz-n">' + ard(f + i) + '</span>'; }).join(" ");
       p.innerHTML = txt + (t > f + 4 ? " …" : "");
       var it = app.surahItem(s); $(".mz-reciter", form).textContent = it ? "بصوت " + it.sub : "";
     }
