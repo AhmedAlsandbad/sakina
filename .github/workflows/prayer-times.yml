@@ -1,0 +1,80 @@
+name: Prayer times
+
+# Writes today's prayer times and the month table into the 24 Arabic city pages.
+# Each run refetches only the cities whose local day has started since the last run:
+# 20:10 UTC covers UTC+4 (UAE, Oman), 21:10 UTC+3 (Saudi, Gulf, Iraq, Levant in winter),
+# 22:10 UTC+2 (Egypt, Levant), 23:10 UTC+1 (Maghreb); 00:10 catches any late or UTC+0 city.
+on:
+  schedule:
+    - cron: '10 20-23 * * *'
+    - cron: '10 0 * * *'
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/prayer_today.py'
+      - 'scripts/prayer_render.py'
+      - 'scripts/data/prayer-cities.json'
+      - 'prayer-page.js'
+      - '.github/workflows/prayer-times.yml'
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: prayer-times
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch prayer times
+        # On a pull request fetch every city once to prove the API and the pages still work.
+        run: python scripts/prayer_today.py ${{ github.event_name == 'pull_request' && '--all' || '' }}
+      - name: Write them into the pages
+        run: |
+          python scripts/generate_pages.py
+          python scripts/version_assets.py
+      - name: Check the site
+        run: |
+          python scripts/prayer_today.py --check
+          python scripts/generate_pages.py --check
+          python scripts/version_assets.py --check
+          python scripts/seo_qa.py
+          python scripts/schema_qa.py
+      - name: Show Dubai's title and description
+        run: |
+          {
+            echo '### Dubai page'
+            grep -o '<title>[^<]*</title>' prayer-times/dubai/index.html
+            grep -o '<meta name="description" content="[^"]*"' prayer-times/dubai/index.html
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit and publish
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then
+            echo 'No city started a new day since the last run.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A scripts/data/prayer-times.json prayer-times sitemap.xml
+          git commit -m "Prayer times for $(date -u +%F)"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && break
+            sleep 5
+          done
+          # Pushes made with this token don't start a Pages build, so ask for one.
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo 'Pages build request failed; the next push will publish.'

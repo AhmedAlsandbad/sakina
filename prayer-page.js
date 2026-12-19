@@ -97,6 +97,18 @@
   }
   document.addEventListener("visibilitychange", () => { if (!document.hidden) markNext(); });
 
+  // Arabic pages ship today's times in the HTML (scripts/prayer_render.py, refreshed daily).
+  // When they are for today's date in the city, use them as they are: no request, no flash.
+  const summary = document.getElementById("prayerSummary");
+  function usePrerendered() {
+    const cards = times.querySelectorAll(".time[data-t]");
+    if (EN || times.dataset.date !== cityDate() || cards.length !== prayers.length) return false;
+    timings = {};
+    cards.forEach(el => { timings[el.dataset.p] = el.dataset.t; });
+    markNext();
+    return true;
+  }
+
   async function load() {
     status.textContent = EN ? "Loading prayer times…" : "جارٍ تحميل المواقيت…";
     times.innerHTML = "";
@@ -122,10 +134,13 @@
       times.innerHTML = prayers.map(([k, n]) => `<div class="time" data-p="${k}"><b>${n}</b><span>${to12(d.timings[k])}</span><small class="left" aria-live="off"></small></div>`).join("");
       timings = d.timings;
       markNext();
+      if (summary && !EN) summary.textContent = `مواقيت الصلاة في ${cfg.name} اليوم${g ? `، ${ard(g.day)} ${GREG_AR[(+(g.month && g.month.number) || 0) - 1] || ""} ${ard(g.year)} م` : ""}: `
+        + prayers.map(([k, n]) => `${n} ${to12(d.timings[k])}`).join("، و") + `، بطريقة حساب ${methodName[cfg.method]}.`;
       const note = document.querySelector(".seo-content .box .muted:last-child");
       if (note && EN && /calculated|method/i.test(note.textContent)) note.textContent = `Calculation method: ${method()}. Times may differ by a minute or two from the official calendar or your local mosque's adhan.`;
       else if (note && /تُحسب|تحسب|طريقة/.test(note.textContent)) note.textContent = `طريقة الحساب: ${methodName[cfg.method]}. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي أو أذان المسجد القريب.`;
     } catch (e) {
+      if (summary) summary.hidden = true;  // yesterday's line would be wrong now
       status.textContent = EN ? "Couldn't load the prayer times right now." : "تعذّر تحميل المواقيت الآن.";
       times.innerHTML = EN ? '<div class="empty">Check your connection, then <button class="link-btn" id="prayerRetry" type="button">try again</button></div>'
         : '<div class="empty">تحقق من الاتصال ثم <button class="link-btn" id="prayerRetry" type="button">أعد المحاولة</button></div>';
@@ -138,13 +153,14 @@
   // from the AlAdhan calendar endpoint (coordinates), never a stale table.
   const monthlyBox = document.getElementById("monthlyTimes");
   const monthlyDetails = monthlyBox && monthlyBox.closest("details");
-  let monthlyLoaded = false;
+  // Already in the HTML for this month (data-month is MM-YYYY in the city's time zone).
+  let monthlyLoaded = !!monthlyBox && monthlyBox.dataset.month === cityDate().slice(3);
   async function loadMonthly() {
     if (monthlyLoaded || !monthlyBox) return;
     monthlyLoaded = true;
     try {
-      const now = new Date();
-      const url = `https://api.aladhan.com/v1/calendar/${now.getFullYear()}/${now.getMonth() + 1}?latitude=${cfg.lat}&longitude=${cfg.lng}&method=${cfg.method}`;
+      const [, mm, yy] = cityDate().split("-");
+      const url = `https://api.aladhan.com/v1/calendar/${yy}/${+mm}?latitude=${cfg.lat}&longitude=${cfg.lng}&method=${cfg.method}`;
       const r = await fetch(url, { headers: { Accept: "application/json" } });
       if (!r.ok) throw new Error(String(r.status));
       const j = await r.json();
@@ -165,5 +181,5 @@
   }
   if (monthlyDetails) monthlyDetails.addEventListener("toggle", () => { if (monthlyDetails.open) loadMonthly(); });
 
-  load();
+  if (!usePrerendered()) load();
 })();

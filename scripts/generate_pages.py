@@ -43,6 +43,7 @@ SITE = "https://sakinaquran.net"
 sys.path.insert(0, str(ROOT / "scripts"))
 import version_assets  # noqa: E402
 import en_pages  # noqa: E402
+import prayer_render  # noqa: E402
 
 
 def asset_v(path: str) -> str:
@@ -559,7 +560,8 @@ def main() -> int:
     shell = json.loads((DATA / "shell.json").read_text(encoding="utf-8"))
     registries = json.loads((DATA / "registries.json").read_text(encoding="utf-8"))
 
-    errors = validate(data, registries)
+    errors = prayer_render.apply(data)  # today's stored prayer times into the city pages
+    errors += validate(data, registries)
     content = load_content()
     en = en_pages.build(data, registries)
     shell["headers"]["en"] = en_pages.en_header(shell)
