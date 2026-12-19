@@ -1,0 +1,31 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>stream check</title>
+<style>body{font:12px monospace;margin:8px}td{border-bottom:1px solid #ccc;padding:2px 4px;word-break:break-all}.ok{background:#cfc}.bad{background:#fcc}</style>
+<button id=find>find</button> <button id=test>test</button> <input id=q style="width:60%" placeholder="extra queries, comma">
+<div id=out></div><table id=t></table>
+<script>
+const Q=["dubai quran","noor dubai","abu dhabi quran","quran kareem","القرآن الكريم","haram","makkah","mecca","madinah","medina","nablus","jordan quran","tunisie","zitouna","coran algerie","bahrain quran","kuwait quran","oman quran","qatar quran","egypt quran","sudan quran","libya quran","morocco coran","mohammed vi","palestine quran","sharjah quran"];
+const CAND=(location.hash.slice(1)||"").split("|").filter(Boolean).map(decodeURIComponent);
+const out=document.getElementById('out'),t=document.getElementById('t');
+document.getElementById('find').onclick=async()=>{
+ const extra=document.getElementById('q').value.split(',').map(s=>s.trim()).filter(Boolean);
+ const seen=new Set();let rows=[];
+ for(const q of extra.length?extra:Q){
+  try{const r=await fetch('https://de1.api.radio-browser.info/json/stations/search?hidebroken=true&limit=40&name='+encodeURIComponent(q));
+   for(const s of await r.json()){const u=s.url_resolved||s.url;if(seen.has(u))continue;seen.add(u);
+    if(!/^https:/.test(u))continue;rows.push([q,s.name,s.countrycode,s.codec,s.hls,s.votes,u]);}}catch(e){rows.push([q,'ERR '+e])}
+ }
+ out.innerHTML='<pre>'+rows.map(r=>r.join(' | ')).join('\n').replace(/</g,'&lt;')+'</pre>';
+};
+document.getElementById('test').onclick=()=>{
+ t.innerHTML='';
+ CAND.forEach((u,i)=>{const tr=t.insertRow();tr.insertCell().textContent=i;const c=tr.insertCell();c.textContent='...';tr.insertCell().textContent=u;
+  const a=new Audio();a.muted=true;a.preload='auto';let done=false;
+  const fin=(ok,m)=>{if(done)return;done=true;c.textContent=m;tr.className=ok?'ok':'bad';try{a.pause();a.src='';}catch(e){}};
+  a.addEventListener('timeupdate',()=>{if(a.currentTime>1.5)fin(true,'OK t='+a.currentTime.toFixed(1))});
+  a.addEventListener('error',()=>fin(false,'ERR '+(a.error&&a.error.code)));
+  setTimeout(()=>fin(false,'TIMEOUT rs='+a.readyState+' t='+a.currentTime.toFixed(1)),20000);
+  a.src=u;a.play().catch(e=>fin(false,'PLAYERR '+e.name));
+ });
+};
+</script></html>
