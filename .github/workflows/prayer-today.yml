@@ -1,0 +1,51 @@
+name: Refresh today's prayer times on city pages
+
+# Writes today's times into the 24 city pages (Arabic and English) so they show
+# before JavaScript runs. Each city uses its own local date, so it runs twice:
+# 21:15 UTC turns the day over for the Gulf and Levant cities, 00:15 UTC for the rest.
+# Pages still load live times in the browser and replace this snapshot.
+on:
+  schedule:
+    - cron: '15 21 * * *'
+    - cron: '15 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prayer-today
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch today's times
+        run: python scripts/update_prayer_today.py
+      - name: Write them into the city pages
+        run: python scripts/generate_pages.py
+      - name: Check pages still pass
+        run: |
+          python scripts/generate_pages.py --check
+          python scripts/seo_qa.py
+          python scripts/schema_qa.py
+      - name: Commit changes
+        shell: bash
+        run: |
+          if git diff --quiet; then
+            echo 'No changes needed.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add scripts/data/prayer-today.json prayer-times en/prayer-times
+          git commit -m "Refresh today's prayer times on city pages"
+          git pull --rebase --autostash
+          git push

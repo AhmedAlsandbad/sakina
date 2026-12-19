@@ -288,7 +288,54 @@ def mark_current(html: str, path: str) -> str:
     return html
 
 
-def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = frozenset()) -> str:
+PRAYER_TODAY_FILE = DATA / "prayer-today.json"
+PRAYER_SLOT_RE = re.compile(r'(<div class="muted" id="status"[^>]*>)[^<]*</div><div class="times" id="times"></div>')
+PRAYER_NAMES = (("Fajr", "الفجر"), ("Dhuhr", "الظهر"), ("Asr", "العصر"), ("Maghrib", "المغرب"), ("Isha", "العشاء"))
+GREG_AR = ("يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر")
+GREG_EN = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
+
+
+def load_prayer_today() -> dict:
+    """Daily snapshot written by scripts/update_prayer_today.py (GitHub Action).
+    Missing file means pages keep the plain loading line, as before."""
+    if not PRAYER_TODAY_FILE.exists():
+        return {}
+    return json.loads(PRAYER_TODAY_FILE.read_text(encoding="utf-8")).get("cities", {})
+
+
+def prayer_today_html(main_html: str, path: str, en: bool, today: dict) -> str:
+    """Write today's times and date into a city page, in the same markup
+    prayer-page.js builds, so they show before JavaScript runs. data-day lets
+    the script tell a fresh snapshot from yesterday's."""
+    parts = path.split("/")
+    if "prayer-times" not in parts or parts[-1] == "prayer-times":
+        return main_html
+    snap = today.get(parts[-1])
+    if not snap:
+        return main_html
+    ard = (lambda s: str(s)) if en else (lambda s: str(s).translate(AR_DIGITS))
+    h, g = snap["hijri"], snap["greg"]
+    if en:
+        status = f'{g["day"]} {GREG_EN[g["month"] - 1]} {g["year"]} · {h["day"]} {h["month_en"]} {h["year"]} AH'
+    else:
+        status = (f'{ard(h["day"])} {h["month_ar"]} {ard(h["year"])} هـ، الموافق '
+                  f'{ard(g["day"])} {GREG_AR[g["month"] - 1]} {ard(g["year"])} م')
+
+    def to12(v: str) -> str:
+        hh, mm = (int(x) for x in v.split(":"))
+        period = ("PM" if hh >= 12 else "AM") if en else ("م" if hh >= 12 else "ص")
+        return f"{ard((hh + 11) % 12 + 1)}:{ard(f'{mm:02d}')} {period}"
+
+    rows = "".join(
+        f'<div class="time" data-p="{k}" data-t="{snap["timings"][k]}"><b>{k if en else n}</b>'
+        f'<span>{to12(snap["timings"][k])}</span><small class="left" aria-live="off"></small></div>'
+        for k, n in PRAYER_NAMES)
+    return PRAYER_SLOT_RE.sub(
+        lambda m: m.group(1) + esc(status) + f'</div><div class="times" id="times" data-day="{snap["day"]}">' + rows + "</div>",
+        main_html, count=1)
+
+
+def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = frozenset(), today: dict | None = None) -> str:
     og, tw = page["og"], page["twitter"]
     en = page.get("lang") == "en"
     if en:
@@ -360,6 +407,8 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
     seo_js = f'<script src="/seo.js?v={asset_v("/seo.js")}" defer></script>\n'
     tail = ("\n" + dock + seo_js) if dock else ("\n" + seo_js)
     main_html = expand_content(page["main_html"], content)
+    if today:
+        main_html = prayer_today_html(main_html, page["path"], en, today)
     if main_html.count("</h1>") == 1:
         main_html = main_html.replace("</h1>", "</h1>" + (SHARE_ROW_EN if en else SHARE_ROW), 1)
     return ("\n".join(head) + "\n" + assets + extra + "</head>\n"
@@ -564,8 +613,9 @@ def main() -> int:
     errors += validate_en(en, data)
     if LANG_JS not in (ROOT / "index.html").read_text(encoding="utf-8"):
         errors.append("index.html: language-memory script differs from LANG_JS in generate_pages.py")
-    outputs = {f"{p['path']}/index.html": render_page(p, shell, content, twins) for p in data["pages"]}
-    outputs.update({f"{p['path']}/index.html": render_page(p, shell, content) for p in en})
+    today = load_prayer_today()
+    outputs = {f"{p['path']}/index.html": render_page(p, shell, content, twins, today) for p in data["pages"]}
+    outputs.update({f"{p['path']}/index.html": render_page(p, shell, content, today=today) for p in en})
     outputs["sitemap.xml"] = render_sitemap(data, en)
     for rel in ("index.html", "404.html"):
         outputs[rel] = sync_fonts(rel)

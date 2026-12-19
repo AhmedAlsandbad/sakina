@@ -97,9 +97,22 @@
   }
   document.addEventListener("visibilitychange", () => { if (!document.hidden) markNext(); });
 
+  /* The page may already hold today's times, written by the daily build
+     (scripts/update_prayer_today.py). Show them at once and refresh quietly;
+     an older day's snapshot is treated as nothing. */
+  const snapshotFresh = () => times.dataset.day === cityDate() && times.querySelector(".time[data-t]");
+  if (snapshotFresh()) {
+    timings = {};
+    times.querySelectorAll(".time[data-t]").forEach(el => { timings[el.dataset.p] = el.dataset.t; });
+    markNext();
+  }
+
   async function load() {
-    status.textContent = EN ? "Loading prayer times…" : "جارٍ تحميل المواقيت…";
-    times.innerHTML = "";
+    const quiet = snapshotFresh();
+    if (!quiet) {
+      status.textContent = EN ? "Loading prayer times…" : "جارٍ تحميل المواقيت…";
+      times.innerHTML = "";
+    }
     try {
       const url = `https://api.aladhan.com/v1/timings/${cityDate()}?latitude=${cfg.lat}&longitude=${cfg.lng}&method=${cfg.method}`;
       const r = await fetch(url, { headers: { Accept: "application/json" } });
@@ -119,13 +132,15 @@
         if (g) dateBits.push(`${ard(g.day)} ${GREG_AR[(+(g.month && g.month.number) || 0) - 1] || ""} ${ard(g.year)} م`.replace(/\s+/g, " "));
         status.textContent = dateBits.join("، الموافق ") || `مواقيت اليوم في ${cfg.name}`;
       }
-      times.innerHTML = prayers.map(([k, n]) => `<div class="time" data-p="${k}"><b>${n}</b><span>${to12(d.timings[k])}</span><small class="left" aria-live="off"></small></div>`).join("");
+      times.dataset.day = cityDate();
+      times.innerHTML = prayers.map(([k, n]) => `<div class="time" data-p="${k}" data-t="${String(d.timings[k]).replace(/\s*\(.+\)\s*$/, "").trim()}"><b>${n}</b><span>${to12(d.timings[k])}</span><small class="left" aria-live="off"></small></div>`).join("");
       timings = d.timings;
       markNext();
       const note = document.querySelector(".seo-content .box .muted:last-child");
       if (note && EN && /calculated|method/i.test(note.textContent)) note.textContent = `Calculation method: ${method()}. Times may differ by a minute or two from the official calendar or your local mosque's adhan.`;
       else if (note && /تُحسب|تحسب|طريقة/.test(note.textContent)) note.textContent = `طريقة الحساب: ${methodName[cfg.method]}. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي أو أذان المسجد القريب.`;
     } catch (e) {
+      if (quiet) return; // today's times are already on the page
       status.textContent = EN ? "Couldn't load the prayer times right now." : "تعذّر تحميل المواقيت الآن.";
       times.innerHTML = EN ? '<div class="empty">Check your connection, then <button class="link-btn" id="prayerRetry" type="button">try again</button></div>'
         : '<div class="empty">تحقق من الاتصال ثم <button class="link-btn" id="prayerRetry" type="button">أعد المحاولة</button></div>';
