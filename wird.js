@@ -32,6 +32,7 @@
     ofWeek: "of the week done", dayNames: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
     planLabel: "Plan", fromPage: "from page",
     share: "Share wird card", whatsapp: "WhatsApp",
+    reminder: "Daily wird reminder", progress: "My progress",
     cardTitle: "Weekly Quran Wird",
     cardText: function (done, pct) { return "My weekly wird: " + done + "/7 days done (" + pct + "%) with Sakina Quran"; },
     streakLine: function (n) { return n + "-day streak"; },
@@ -46,6 +47,7 @@
     ofWeek: "من الأسبوع أُنجز", dayNames: ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"],
     planLabel: "الخطة", fromPage: "من صفحة",
     share: "شارك بطاقة الورد", whatsapp: "واتساب",
+    reminder: "تذكير الورد اليومي", progress: "تقدمي",
     cardTitle: "الورد الأسبوعي للقرآن الكريم",
     cardText: function (done, pct) { return "وردي الأسبوعي: أنجزت " + done + " من ٧ أيام (" + pct + "٪) مع سكينة قرآن"; },
     streakLine: function (n) { return "سلسلة " + n + " يوم"; },
@@ -129,6 +131,23 @@
     };
   }
 
+  function reminderHtml() {
+    return '<div class="quiz-actions"><button type="button" class="quiz-repeat" id="wirdReminder">' +
+      T.reminder + '</button><a class="quiz-repeat quiz-wa" href="' +
+      (EN ? "/en/progress/" : "/progress/") + '">' + T.progress + "</a></div>";
+  }
+  function bindReminder() {
+    var b = document.getElementById("wirdReminder");
+    if (!b) return;
+    b.addEventListener("click", function () {
+      if (window.SakinaReminders && window.SakinaReminders.showSettings) {
+        window.SakinaReminders.showSettings();
+      } else {
+        location.href = (EN ? "/en/" : "/") + "?reminders=1";
+      }
+    });
+  }
+
   function renderSetup() {
     var juzOpts = "";
     for (var j = 1; j <= 30; j++)
@@ -142,7 +161,8 @@
       }).join("") + "</div>" +
       '<p class="quiz-label"><label for="wirdJuz">' + T.startJuz + '</label></p>' +
       '<select id="wirdJuz" class="wird-select">' + juzOpts + "</select>" +
-      '<button type="button" class="quiz-start" id="wirdCreate">' + T.create + "</button></div>";
+      '<button type="button" class="quiz-start" id="wirdCreate">' + T.create + "</button>" +
+      reminderHtml() + "</div>";
     root.querySelectorAll("[data-plan]").forEach(function (b) {
       b.addEventListener("click", function () {
         root.querySelectorAll("[data-plan]").forEach(function (x) {
@@ -150,6 +170,7 @@
         });
       });
     });
+    bindReminder();
     document.getElementById("wirdCreate").addEventListener("click", function () {
       var kind = root.querySelector('[data-plan][aria-checked="true"]').dataset.plan;
       var juz = +document.getElementById("wirdJuz").value;
@@ -209,8 +230,9 @@
       T.share + '</button><a class="quiz-repeat quiz-wa" id="wirdWhatsApp" href="' +
       "https://wa.me/?text=" + encodeURIComponent(cardText(doneCount, pct)) +
       '" target="_blank" rel="noopener noreferrer">' + T.whatsapp + "</a></div>" +
-      '<p class="quiz-ref" id="wirdShareStatus" aria-live="polite"></p></div>';
+      '<p class="quiz-ref" id="wirdShareStatus" aria-live="polite"></p>' + reminderHtml() + "</div>";
 
+    bindReminder();
     function toggle(date) {
       if (wird.done[date]) delete wird.done[date];
       else { wird.done[date] = 1; if (date === today) touchStreak(); }

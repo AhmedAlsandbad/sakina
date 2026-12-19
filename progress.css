@@ -1,0 +1,23 @@
+/* Sakina unified progress dashboard — site design tokens, calm cards. */
+.prog-card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-lg);
+  padding:1.1rem;margin:1rem 0;box-shadow:var(--shadow)}
+.prog-card h2{margin:0 0 .6rem;font-size:var(--fs-lg);color:var(--gold)}
+.prog-card p{margin:.35rem 0;color:var(--dim)}
+.prog-card strong{color:var(--ink)}
+.prog-hero{background:linear-gradient(160deg,var(--panel),transparent 130%)}
+.prog-stats{display:flex;gap:1.6rem;flex-wrap:wrap}
+.prog-stats div{display:flex;flex-direction:column;gap:.15rem}
+.prog-stats strong{font-size:var(--fs-xl);color:var(--ink)}
+.prog-stats span{color:var(--dim);font-size:var(--fs-sm)}
+.prog-big{font-size:var(--fs-lg);color:var(--ink)!important}
+.prog-list{list-style:none;margin:.6rem 0;padding:0;display:grid;gap:.45rem}
+.prog-list li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+  border:1px solid var(--rule);border-radius:var(--r-md);padding:.6rem .8rem;color:var(--ink)}
+.prog-list li small{display:block;color:var(--dim)}
+.prog-list a{color:var(--ink)}
+.prog-link{margin-top:.7rem}
+.prog-link a{color:var(--gold);font-weight:600}
+.prog-btn{min-height:44px;padding:.55rem 1.1rem;border-radius:var(--r-pill);cursor:pointer;
+  border:1px solid var(--gold);background:transparent;color:var(--gold);font:inherit;font-weight:700}
+.prog-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.prog-note{color:var(--dim);font-size:var(--fs-sm);margin:1rem 0}

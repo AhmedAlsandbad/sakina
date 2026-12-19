@@ -165,3 +165,18 @@ body.mr-immersive .mr.mr-night,.mr.mr-night:fullscreen{--mr-paper:#b7a88b}
 body.mr-immersive.mr-night-body{background:#b7a88b}
 .mr.mr-night:fullscreen::backdrop{background:#b7a88b}
 body.mr-immersive .mr.mr-night .mr-stage img{background:#f8f2df}
+
+/* Hide-ayah review mode (#mrHide): page image blurs, ayahs list blurred
+   until tapped. The blur is a recall aid, not a security feature. */
+.mr-hide-mode .mr-stage img{filter:blur(16px) brightness(.96)}
+.mr-hide-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+.mr-hide-tools button{font-family:var(--f-body);font-size:.9rem;padding:8px 14px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer;min-height:44px}
+.mr-hide-tools button:focus-visible,.mr-ayah:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.mr-hide-count{color:var(--dim);font-size:.88rem}
+.mr-hide-list{display:grid;gap:8px}
+.mr-ayah{display:block;width:100%;text-align:start;font-family:var(--f-body);padding:10px 14px;border:1px solid var(--rule);border-radius:12px;background:transparent;color:var(--ink);cursor:pointer;min-height:44px}
+.mr-ayah small{display:block;color:var(--gold);font-size:.8rem;margin-bottom:4px}
+.mr-ayah span{display:block;font-family:var(--f-quran,var(--f-naskh));font-size:1.35rem;line-height:2;text-align:right;filter:blur(9px);opacity:.55;user-select:none;-webkit-user-select:none;transition:filter .25s ease,opacity .25s ease}
+.mr-ayah.is-shown{border-color:color-mix(in srgb,var(--gold) 55%,var(--rule))}
+.mr-ayah.is-shown span{filter:none;opacity:1;user-select:text;-webkit-user-select:text}
+@media (prefers-reduced-motion:reduce){.mr-ayah span{transition:none}}

@@ -967,7 +967,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
         h1="Read and Listen to the Holy Quran",
         intro=('<p>Read the Holy Quran in the electronic Mushaf, or choose a surah and a reciter to listen from the '
                'pages below.</p><p class="quran-entries"><a class="chip primary" href="/?quran=read#quran">Open the '
-               'e-Mushaf</a> <a class="chip" href="/en/mushaf/">Madinah Mushaf, all 604 pages</a> <a class="chip" href="/en/memorization-quiz/">Memorization quiz</a> <a class="chip" href="/en/weekly-wird/">Weekly wird</a></p>'),
+               'e-Mushaf</a> <a class="chip" href="/en/mushaf/">Madinah Mushaf, all 604 pages</a> <a class="chip" href="/en/memorization-quiz/">Memorization quiz</a> <a class="chip" href="/en/weekly-wird/">Weekly wird</a> <a class="chip" href="/en/progress/">My progress</a></p>'),
         body=(f'<section><h2>Well-known reciters</h2><div class="links">{rlinks}</div>'
               '<p><a href="/en/reciters/">All reciters →</a></p></section>'
               f'<section><h2>Popular surahs</h2><div class="links">{slinks}</div>'
@@ -1112,7 +1112,8 @@ def build_misc(ctx: Ctx) -> list[dict]:
               '<p>Spaced repetition: each mistake returns after 1 day; answer correctly and it advances to 3, 7, 14 then 30 days, answer wrongly and it resets to tomorrow. Ayahs due today are listed at the top with their own review session, and at the end of a session a result card image is generated in your browser to share or download.</p>'
               '<p>Mutashabihat are derived from the Tanzil text itself: ayahs identical in wording in two or more surahs (65 groups); you are asked for the other surah, and every occurrence is shown after you answer.</p>'
               '<p>Fix it with the <a href="/en/weekly-wird/">weekly wird</a>, revise from the <a href="/en/mushaf/">Madinah Mushaf</a>, listen on the '
-              '<a href="/en/surahs/">surah pages</a>, then come back and test yourself.</p>'
+              '<a href="/en/surahs/">surah pages</a>, then come back and test yourself, and track it all on '
+              '<a href="/en/progress/">your progress page</a>.</p>'
               '<p class="muted">Quran text: Uthmani script, Hafs narration, from the '
               '<a href="https://tanzil.net/" target="_blank" rel="noopener noreferrer">Tanzil Project</a> '
               '(CC BY 3.0), unchanged.</p></section>'),
@@ -1127,14 +1128,13 @@ def build_misc(ctx: Ctx) -> list[dict]:
     pages.append(make_page(
         ctx, path="en/weekly-wird", alt="weekly-wird",
         title="Weekly Quran Wird: Reading & Hifz Plan | Sakina",
-        description="A weekly Quran wird in the Hafs narration: one, three or seven juz a week, "
-                    "five pages a day, or a surah a day — daily portion in Madinah Mushaf pages, "
-                    "progress ring, repetition counter and day streak. Free, no account.",
+        description="A weekly Quran wird (Hafs): one, three or seven juz a week, five pages a day, or a "
+                    "surah a day, with a daily reminder. Free, no account.",
         h1="Weekly Quran Wird",
         intro="<p>A simple weekly wird plan in the Hafs narration: choose one, three or seven juz "
               "a week, five pages a day, or a surah a day. You get today's portion in Madinah "
               "Mushaf pages, tick off finished days in the week view, and track a progress ring, "
-              "a repetition counter, a day streak shared with the memorization quiz, and a shareable image card of your progress. No account, "
+              "a repetition counter, a day streak shared with the memorization quiz, a shareable image card of your progress, and a daily wird reminder at a time you choose. No account, "
               "no ads; your plan stays on your device.</p>",
         body=('<div id="wirdApp"><p>Preparing your wird…</p></div>'
               '<section class="box"><h2>How the weekly wird works</h2><p>Pick the weekly amount and '
@@ -1143,8 +1143,12 @@ def build_misc(ctx: Ctx) -> list[dict]:
               'progress ring fills; use the repetition counter to fix what you memorized. A new week '
               'continues from where you stopped, through the khatma and back to the start.</p>'
               '<p>Test what you read in the <a href="/en/memorization-quiz/">memorization quiz</a>, '
-              'listen on the <a href="/en/surahs/">surah pages</a>, or read in the '
-              '<a href="/en/mushaf/">Madinah Mushaf</a>.</p>'
+              'listen on the <a href="/en/surahs/">surah pages</a>, read in the '
+              '<a href="/en/mushaf/">Madinah Mushaf</a>, and track everything on '
+              '<a href="/en/progress/">your progress page</a>.</p>'
+              '<p>Daily wird reminder: from the reminders button, choose a time that suits you and a reminder '
+              'will open this page. It works while Sakina is open once notifications are allowed; delivery while '
+              'Sakina is closed depends on this device\'s browser push registration.</p>'
               '<p class="muted">Quran text: Uthmani script, Hafs narration, from the '
               '<a href="https://tanzil.net/" target="_blank" rel="noopener noreferrer">Tanzil Project</a> '
               '(CC BY 3.0), unchanged.</p></section>'),
@@ -1157,6 +1161,37 @@ def build_misc(ctx: Ctx) -> list[dict]:
                     '<script src="/wird.js?v={{v:/wird.js}}" defer></script>'],
         sitemap={"lastmod": "2026-12-19", "priority": "0.8"}))
 
+    # Unified progress dashboard (read-only over on-device state)
+    pages.append(make_page(
+        ctx, path="en/progress", alt="progress",
+        title="My Quran Progress: Wird, Quiz, Adhkar | Sakina",
+        description="Your Quran progress in one place, on your device only: weekly wird, quiz spaced review, "
+                    "today's adhkar counters and recent listening. No account.",
+        h1="My Quran Progress",
+        intro=("<p>All your progress in one place, from this device only and with no account: your "
+               '<a href="/en/weekly-wird/">weekly wird</a> and its daily reminder time, the '
+               '<a href="/en/memorization-quiz/">memorization quiz</a> with the spaced review due today, '
+               'today\'s <a href="/en/adhkar/">adhkar</a> counters, your recent listening, and the last page '
+               'you reached in the <a href="/en/mushaf/">Madinah Mushaf</a>.</p>'),
+        body=('<div id="progressApp"><p>Gathering your progress from this device…</p></div>'
+              '<section class="box"><h2>How this page is built</h2><p>No account and no server: the page reads '
+              'what your browser already saved — your wird plan, finished days and repetition counter; your quiz '
+              'day streak, today\'s goal and your mistakes with their review dates (after 1, then 3, 7, 14 and '
+              '30 days); today\'s morning, evening and other adhkar counters and the tasbih counter; your recent '
+              'listening and your last Mushaf page. Open Sakina on another device and this device\'s progress '
+              'will not be there, and clearing the browser data clears it.</p>'
+              '<p>Start or continue: <a href="/en/weekly-wird/">weekly wird</a> · '
+              '<a href="/en/memorization-quiz/">memorization quiz</a> · '
+              '<a href="/en/mushaf/">Madinah Mushaf with hide-ayah review</a> · '
+              '<a href="/en/adhkar/morning/">morning adhkar</a> · '
+              '<a href="/en/adhkar/evening/">evening adhkar</a></p></section>'),
+        trail=[HOME_TRAIL, (None, "My progress")],
+        links=[("/en/weekly-wird/", "Weekly wird"), ("/en/memorization-quiz/", "Memorization quiz"),
+               ("/en/mushaf/", "Madinah Mushaf"), ("/en/adhkar/", "Daily adhkar")],
+        head_extra=['<link rel="stylesheet" href="/progress.css?v={{v:/progress.css}}">',
+                    '<script src="/progress.js?v={{v:/progress.js}}" defer></script>'],
+        sitemap={"lastmod": "2026-12-19", "priority": "0.8"}))
+
     # Home
     sections = [("/en/surahs/", "Surahs", "All 114 surahs, to listen to and read."),
                 ("/en/reciters/", "Reciters", "Recitations by famous reciters."),
@@ -1166,7 +1201,8 @@ def build_misc(ctx: Ctx) -> list[dict]:
                 ("/en/quran-before-sleep/", "Quran before sleep", "Surahs from the Sunnah, with a sleep timer."),
                 ("/en/prayer-times/", "Prayer times", "Today's prayer times by city."),
                 ("/en/memorization-quiz/", "Memorization quiz", "Test your hifz: complete the ayah, next ayah, which surah, mutashabihat."),
-                ("/en/weekly-wird/", "Weekly wird", "A weekly Quran reading plan with a daily portion and progress ring.")]
+                ("/en/weekly-wird/", "Weekly wird", "A weekly Quran reading plan with a daily portion and progress ring."),
+                ("/en/progress/", "My progress", "Wird, quiz review, adhkar counters and recent listening in one place.")]
     live = ctx.en["radio"]["cairo"]
     station_links = "".join(f'<a href="/en/radio/{slug}/">{esc(ctx.en["radio"][slug]["name"])}</a>'
                             for slug in RADIO_ORDER)

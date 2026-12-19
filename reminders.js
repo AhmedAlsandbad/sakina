@@ -62,6 +62,9 @@
     if (kind === "kahf") return en
       ? { title: "Sakina · Surah Al-Kahf", body: "Jumu'ah Mubarak. Open Surah Al-Kahf to read it or listen to it.", url: "/en/surahs/al-kahf/" }
       : { title: "سكينة قرآن · سورة الكهف", body: "جمعة مباركة. افتح سورة الكهف واقرأها أو استمع لها.", url: "/surahs/al-kahf/" };
+    if (kind === "wird") return en
+      ? { title: "Sakina · Your daily wird", body: "It's time for today's Quran wird. Open your weekly plan and read today's portion.", url: "/en/weekly-wird/" }
+      : { title: "سكينة قرآن · وردك اليومي", body: "حان وقت وردك اليومي من القرآن. افتح خطتك الأسبوعية واقرأ ورد اليوم.", url: "/weekly-wird/" };
     if (kind === "kahfLater") return en
       ? { title: "Sakina · Surah Al-Kahf reminder", body: "There is still time to read Surah Al-Kahf before Maghrib.", url: "/en/surahs/al-kahf/" }
       : { title: "سكينة قرآن · تذكير بسورة الكهف", body: "ما زال هناك وقت لقراءة سورة الكهف قبل المغرب.", url: "/surahs/al-kahf/" };
@@ -99,7 +102,8 @@
         morning: { enabled: true, time: "07:00" },
         evening: { enabled: true, time: "18:00" }
       },
-      kahf: { enabled: true, time: "09:00" }
+      kahf: { enabled: true, time: "09:00" },
+      wird: { enabled: false, time: "08:00" }
     };
   }
   function getPrefs() {
@@ -113,7 +117,8 @@
         morning: { ...base.adhkar.morning, ...((saved.adhkar && saved.adhkar.morning) || {}) },
         evening: { ...base.adhkar.evening, ...((saved.adhkar && saved.adhkar.evening) || {}) }
       },
-      kahf: { ...base.kahf, ...(saved.kahf || {}) }
+      kahf: { ...base.kahf, ...(saved.kahf || {}) },
+      wird: { ...base.wird, ...(saved.wird || {}) }
     };
   }
   function savePrefs(prefs) {
@@ -242,7 +247,7 @@
   }
   function showDeviceState(el) {
     const s = deviceState();
-    if (s === "on") { setStatus(el, "ok", T("التنبيهات مفعّلة على هذا الجهاز.", "Reminders are on for this device."), T("هتوصلك حتى لو سكينة مقفول.", "They arrive even when Sakina is closed.")); setNext(el, "test"); }
+    if (s === "on") { setStatus(el, "ok", T("التنبيهات مفعّلة على هذا الجهاز.", "Reminders are on for this device."), T("جهازك مسجّل لتنبيهات وسكينة مقفول، وتعمل دائمًا وسكينة مفتوح. لو لم يصلك تنبيه في موعده فافتح سكينة مرة وتحقق من إذن الإشعارات.", "This device is registered for reminders while Sakina is closed, and they always work while Sakina is open. If one does not arrive on time, open Sakina once and check the notification permission.")); setNext(el, "test"); }
     else if (s === "partial") { setStatus(el, "warn", T("الإعدادات محفوظة، والتنبيهات شغالة وسكينة مفتوح بس.", "Settings are saved, but reminders only work while Sakina is open."), T("تسجيل الجهاز للتنبيهات وهو مقفول ما نجحش. اضغط «حاول تاني».", "This device could not be registered for reminders while Sakina is closed. Press “Try again”.")); setNext(el, "retry"); }
     else if (s === "saved") { setStatus(el, "warn", T("الإعدادات محفوظة، لكن التنبيهات مش مفعّلة على الجهاز.", "Settings are saved, but reminders are not on for this device."), permissionText()); setNext(el, ""); }
     else { setStatus(el, "info", "", permissionText()); setNext(el, permission() === "granted" ? "test" : ""); }
@@ -303,6 +308,11 @@
           <div class="sakina-reminder-adhkar"><label><input type="checkbox" data-adhkar="evening"${prefs.adhkar.evening.enabled ? " checked" : ""}><span class="sakina-reminder-ic">${IC.moon}</span>${T("أذكار المساء", "Evening adhkar")}</label><input type="time" data-adhkar-time="evening" value="${prefs.adhkar.evening.time}"></div>
         </section>
         <section class="sakina-reminder-section">
+          <h3>${T("الورد اليومي", "Daily wird")}</h3>
+          <div class="sakina-reminder-adhkar"><label><input type="checkbox" data-wird${prefs.wird.enabled ? " checked" : ""}><span class="sakina-reminder-ic">${IC.book}</span>${T("تذكير بالورد اليومي", "Daily wird reminder")}</label><input type="time" data-wird-time value="${prefs.wird.time}" aria-label="${T("موعد تذكير الورد اليومي", "Daily wird reminder time")}"></div>
+          <p class="sakina-reminder-note">${T("اختر الموعد الذي يناسبك (بتوقيت المدينة المختارة أعلاه)، وسيفتح التنبيه صفحة الورد الأسبوعي. يعمل التنبيه وسكينة مفتوح بعد السماح بالإشعارات؛ ووصوله وسكينة مقفول يعتمد على تسجيل جهازك لخدمة إشعارات المتصفح، فلا تعتبره مضمونًا حتى يصلك أول تنبيه فعلي في موعده.", "Choose the time that suits you (in the timezone of the city selected above); the reminder opens your weekly wird page. It works while Sakina is open once notifications are allowed; delivery while Sakina is closed depends on this device's browser push registration, so treat it as unproven until a first reminder actually arrives on time.")}</p>
+        </section>
+        <section class="sakina-reminder-section">
           <h3>${T("يوم الجمعة", "Friday")}</h3>
           <div class="sakina-reminder-adhkar"><label><input type="checkbox" data-kahf${prefs.kahf.enabled ? " checked" : ""}><span class="sakina-reminder-ic">${IC.book}</span>${T("تذكير بسورة الكهف", "Surah Al-Kahf reminder")}</label><input type="time" data-kahf-time value="${prefs.kahf.time}"></div>
           <p class="sakina-reminder-note">${T("التنبيهات هادئة: تنبيه واحد في كل مرة، وإذا أغلقت تنبيهًا ينتظر الذكر التالي ١٥ دقيقة. تنبيه الصلاة لا يتأخر.", "Reminders stay calm: one at a time, and after you dismiss one the next adhkar reminder waits 15 minutes. Prayer reminders are never delayed.")}</p>
@@ -335,6 +345,7 @@
       prefs.adhkar[kind].time = el.querySelector(`[data-adhkar-time="${kind}"]`).value || (kind === "morning" ? "07:00" : "18:00");
     });
     prefs.kahf = { enabled: el.querySelector("[data-kahf]").checked, time: el.querySelector("[data-kahf-time]").value || "09:00" };
+    prefs.wird = { enabled: el.querySelector("[data-wird]").checked, time: el.querySelector("[data-wird-time]").value || "08:00" };
     prefs.lang = PAGE_LANG;
     return prefs;
   }
@@ -479,7 +490,9 @@
     const tz = cityTZ(city);
     const today = dateKeyInZone(new Date(), tz);
     const days = [today, addDay(today, 1)];
-    const timings = await Promise.all(days.map(day => fetchDay(city, day)));
+    // Prayer events need the timings API; wird/adhkar/Kahf do not, so a
+    // timings outage must not take their reminders down with it.
+    const timings = await Promise.all(days.map(day => fetchDay(city, day).catch(() => null)));
     const later = (await readWorkerState()).kahfLater || null;
     const events = [];
     const lang = prefs.lang === "en" ? "en" : "ar";
@@ -487,7 +500,7 @@
     days.forEach((day, dayIndex) => {
       PRAYERS.forEach(prayer => {
         if (!prefs.prayers[prayer.k]) return;
-        const hhmm = cleanTime(timings[dayIndex][prayer.k]);
+        const hhmm = cleanTime(timings[dayIndex] && timings[dayIndex][prayer.k]);
         if (!hhmm) return;
         const prayerEpoch = zonedTimeToEpoch(day, hhmm, tz);
         const at = prayerEpoch - Number(prefs.leadMinutes || 0) * 60000;
@@ -507,8 +520,11 @@
       if (prefs.adhkar.evening.enabled) {
         events.push({ id: `adhkar:evening:${day}`, at: zonedTimeToEpoch(day, prefs.adhkar.evening.time, tz), ...reminderCopy(lang, "evening"), lang, tag: `sakina-adhkar-evening-${day}` });
       }
+      if (prefs.wird && prefs.wird.enabled) {
+        events.push({ id: `wird:${day}`, at: zonedTimeToEpoch(day, cleanTime(prefs.wird.time) || "08:00", tz), ...reminderCopy(lang, "wird"), lang, tag: `sakina-wird-${day}` });
+      }
       if (isFriday(day)) {
-        const maghrib = cleanTime(timings[dayIndex].Maghrib);
+        const maghrib = cleanTime(timings[dayIndex] && timings[dayIndex].Maghrib);
         const maghribAt = maghrib ? zonedTimeToEpoch(day, maghrib, tz) : 0;
         if (prefs.kahf.enabled) {
           events.push({ id: `kahf:${day}`, at: zonedTimeToEpoch(day, cleanTime(prefs.kahf.time) || "09:00", tz), ...reminderCopy(lang, "kahf"), lang, tag: `sakina-kahf-${day}`, actions: KAHF_ACTIONS, data: { kind: "kahf", day } });

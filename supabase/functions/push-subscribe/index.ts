@@ -26,6 +26,7 @@ function validPreferences(p: unknown) {
     prayers: typeof x.prayers === "object" && x.prayers ? x.prayers : {},
     adhkar: typeof x.adhkar === "object" && x.adhkar ? x.adhkar : {},
     kahf: validKahf(x.kahf),
+    wird: validWird(x.wird),
     // Language of the reminder texts: the language of the pages the person saved them on.
     lang: x.lang === "en" ? "en" : "ar",
     ...validKahfLater(x.kahfLaterAt),
@@ -37,6 +38,13 @@ function validKahf(k: unknown) {
   const x = (k && typeof k === "object" ? k : {}) as Record<string, unknown>;
   const time = typeof x.time === "string" && /^\d{2}:\d{2}$/.test(x.time) ? x.time : "09:00";
   return { enabled: x.enabled !== false, time };
+}
+// Daily wird reminder at a user-chosen time; opt-in, so rows/clients that
+// predate it (no wird field) stay off until the person turns it on.
+function validWird(w: unknown) {
+  const x = (w && typeof w === "object" ? w : {}) as Record<string, unknown>;
+  const time = typeof x.time === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(x.time) ? x.time : "08:00";
+  return { enabled: x.enabled === true, time };
 }
 // "Read later" from the Kahf notification: accepted only for the next 12 hours.
 function validKahfLater(v: unknown) {
