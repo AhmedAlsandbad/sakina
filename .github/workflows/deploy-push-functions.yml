@@ -1,7 +1,7 @@
 name: Deploy push notification functions
 
-# Deploys the two Supabase Edge Functions behind Sakina's notifications
-# (push-subscribe and push-dispatch) whenever they change on main, and on demand
+# Deploys the Supabase Edge Functions behind Sakina's notifications
+# (push-subscribe, push-dispatch) and the radio listener count (listeners) whenever they change on main, and on demand
 # from the Actions tab ("Run workflow").
 #
 # Needs one repository secret: SUPABASE_ACCESS_TOKEN, a personal access token from
@@ -61,3 +61,4 @@ jobs:
         run: |
           supabase functions deploy push-subscribe --project-ref "$SUPABASE_PROJECT_REF" --no-verify-jwt --yes
           supabase functions deploy push-dispatch --project-ref "$SUPABASE_PROJECT_REF" --no-verify-jwt --yes
+          supabase functions deploy listeners --project-ref "$SUPABASE_PROJECT_REF" --no-verify-jwt --yes

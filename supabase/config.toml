@@ -5,3 +5,6 @@ verify_jwt = false
 
 [functions.push-dispatch]
 verify_jwt = false
+
+[functions.listeners]
+verify_jwt = false

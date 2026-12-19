@@ -1,0 +1,171 @@
+/* Home hub (scripts nothing at build time; markup and styles are inline in index.html):
+   greeting with the Hijri date, the search card, ayah of the day with the Muyassar
+   tafsir, short curated clips (per-ayah audio from alquran.cloud), and the
+   «يستمعون الآن» counts on the live stations (supabase/functions/listeners).
+   Loaded by app-core.js after window.sakinaApp exists. */
+"use strict";
+(function () {
+  var app = window.sakinaApp;
+  if (!app || window.__sakinaHub) return;
+  window.__sakinaHub = true;
+  var $ = function (s) { return document.querySelector(s); };
+  var ard = app.ard, esc = app.esc, store = app.store;
+  var SLUGS = ["al-fatiha", "al-baqarah", "aal-e-imran", "an-nisa", "al-maidah", "al-anam", "al-araf", "al-anfal", "at-tawba", "yunus", "hud", "yusuf", "ar-rad", "ibrahim", "al-hijr", "an-nahl", "al-isra", "al-kahf", "maryam", "taha", "al-anbiya", "al-hajj", "al-muminun", "an-nur", "al-furqan", "ash-shuara", "an-naml", "al-qasas", "al-ankabut", "ar-rum", "luqman", "as-sajdah", "al-ahzab", "saba", "fatir", "ya-sin", "as-saffat", "sad", "az-zumar", "ghafir", "fussilat", "ash-shura", "az-zukhruf", "ad-dukhan", "al-jathiyah", "al-ahqaf", "muhammad", "al-fath", "al-hujurat", "qaf", "adh-dhariyat", "at-tur", "an-najm", "al-qamar", "ar-rahman", "al-waqiah", "al-hadid", "al-mujadila", "al-hashr", "al-mumtahanah", "as-saff", "al-jumuah", "al-munafiqun", "at-taghabun", "at-talaq", "at-tahrim", "al-mulk", "al-qalam", "al-haqqah", "al-maarij", "nuh", "al-jinn", "al-muzzammil", "al-muddaththir", "al-qiyamah", "al-insan", "al-mursalat", "an-naba", "an-naziat", "abasa", "at-takwir", "al-infitar", "al-mutaffifin", "al-inshiqaq", "al-buruj", "at-tariq", "al-ala", "al-ghashiyah", "al-fajr", "al-balad", "ash-shams", "al-layl", "ad-duha", "ash-sharh", "at-tin", "al-alaq", "al-qadr", "al-bayyinah", "az-zalzalah", "al-adiyat", "al-qariah", "at-takathur", "al-asr", "al-humazah", "al-fil", "quraysh", "al-maun", "al-kawthar", "al-kafirun", "an-nasr", "al-masad", "al-ikhlas", "al-falaq", "an-nas"];
+  var NAMES = ["الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "إبراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبأ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الإنسان", "المرسلات", "النبأ", "النازعات", "عبس", "التكوير", "الانفطار", "المطففين", "الانشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"];
+  var pad = function (n) { return ("00" + n).slice(-3); };
+  var PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l11.5-7z"/></svg>';
+  var PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
+  function getJSON(url, key, hours) {
+    try {
+      var c = JSON.parse(localStorage.getItem("sakina:hub:" + key) || "null");
+      if (c && Date.now() - c.t < hours * 3600e3) return Promise.resolve(c.d);
+    } catch (e) {}
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+      try { localStorage.setItem("sakina:hub:" + key, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {}
+      return d;
+    });
+  }
+
+  /* 1. Greeting + Hijri date (Umm al-Qura calendar, as the browser computes it). */
+  (function () {
+    var d = new Date(), out = "";
+    try { out = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-arab", { day: "numeric", month: "long", year: "numeric" }).format(d); } catch (e) {}
+    var g = "";
+    try { g = new Intl.DateTimeFormat("ar-EG-u-nu-arab", { weekday: "long", day: "numeric", month: "long" }).format(d); } catch (e) {}
+    var el = $("#hubDate"); if (el) el.textContent = [out, g].filter(Boolean).join(" · ");
+  })();
+
+  /* 2. Search card and section cards. */
+  var hs = $("#hubSearch");
+  if (hs) hs.onclick = function () {
+    app.track && app.track("hub_search");
+    if (location.hash !== "#quran") location.hash = "#quran";
+    var tries = 0;
+    (function focus() {
+      var i = $("#recSearch"), v = $("#v-quran");
+      if (i && v && !v.hidden) { i.focus(); try { i.scrollIntoView({ block: "center" }); } catch (e) {} return; }
+      if (++tries < 30) setTimeout(focus, 100);
+    })();
+  };
+  document.querySelectorAll("[data-hub-scroll]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var t = document.getElementById(a.dataset.hubScroll); if (!t) return;
+      e.preventDefault(); t.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  /* 3. Ayah of the day: a fixed list of short, self-contained ayat, one per day. */
+  var AYAT = [[2,255],[2,152],[2,186],[2,286],[3,8],[3,139],[3,190],[9,51],[10,62],[13,28],[14,7],[16,97],[17,80],[18,10],[18,46],[20,25],[20,114],[21,87],[24,35],[25,74],[29,69],[33,41],[39,53],[40,60],[48,4],[51,56],[55,13],[57,4],[59,22],[93,5],[94,5],[2,45],[2,153],[2,201],[3,26],[3,200],[11,115],[15,99],[23,118],[26,80],[27,62],[35,15],[50,16],[14,40],[17,24],[21,107],[25,63],[65,3]];
+  (function () {
+    var card = $("#ayahDay"); if (!card) return;
+    var day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60e3) / 864e5);
+    var ref = AYAT[day % AYAT.length], s = ref[0], a = ref[1], name = NAMES[s - 1];
+    $("#ayahDayRef").textContent = "سورة " + name + " · الآية " + ard(a);
+    var read = $("#ayahDayRead"); read.href = "/surahs/" + SLUGS[s - 1] + "/#ayah-" + a;
+    getJSON("/quran-text/" + pad(s) + ".json", "qt" + s, 720).then(function (d) {
+      var t = d.ayahs[a - 1] || "";
+      if (a === 1 && s !== 1) t = t.replace(/^بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\s*/, "");
+      $("#ayahDayText").textContent = t + " ﴿" + ard(a) + "﴾";
+      $("#ayahDayPlay").disabled = false;
+    }).catch(function () { $("#ayahDayText").textContent = "تعذّر تحميل الآية الآن."; });
+    getJSON("https://api.alquran.cloud/v1/ayah/" + s + ":" + a + "/ar.muyassar", "tf" + s + ":" + a, 720).then(function (d) {
+      var t = d && d.data && d.data.text; if (!t) return;
+      var el = $("#ayahDayTafsir"); el.textContent = t; el.hidden = false;
+    }).catch(function () {});
+    $("#ayahDayPlay").onclick = function () {
+      var b = this; b.disabled = true;
+      getJSON("https://api.alquran.cloud/v1/ayah/" + s + ":" + a + "/ar.alafasy", "au" + s + ":" + a, 720).then(function (d) {
+        b.disabled = false;
+        var url = d && d.data && d.data.audio; if (!url) throw new Error("no audio");
+        app.playItems([{ kind: "file", key: "ayahday:" + s + ":" + a, title: "سورة " + name + " · الآية " + ard(a), sub: "مشاري العفاسي", eyebrow: "آية اليوم", url: url }], 0);
+        app.track && app.track("ayah_of_day_play");
+      }).catch(function () { b.disabled = false; app.toast && app.toast("تعذّر تشغيل الآية الآن"); });
+    };
+    var img = $("#ayahDayImg");
+    (function waitTools(n) {
+      if (window.sakinaTools && window.sakinaTools.ayahImage) { img.disabled = false; img.onclick = function () { window.sakinaTools.ayahImage(s, a); }; return; }
+      if (n < 40) setTimeout(function () { waitTools(n + 1); }, 250); else img.hidden = true;
+    })(0);
+  })();
+
+  /* 4. Short clips: famous passages, played ayah by ayah in the chosen voice. */
+  var VOICES = [["ar.alafasy", "مشاري العفاسي", "العفاسي"], ["ar.husary", "محمود خليل الحصري", "الحصري"], ["ar.minshawi", "محمد صديق المنشاوي", "المنشاوي"], ["ar.abdulbasitmurattal", "عبد الباسط عبد الصمد", "عبد الباسط"]];
+  var CLIPS = [
+    ["kursi", "آية الكرسي", 2, 255, 255], ["baqarah-end", "خواتيم سورة البقرة", 2, 285, 286], ["kahf-start", "أول سورة الكهف", 18, 1, 10],
+    ["imran-end", "خواتيم آل عمران", 3, 190, 200], ["nur", "آية النور", 24, 35, 35], ["rahman-servants", "صفات عباد الرحمن", 25, 63, 77],
+    ["luqman", "وصايا لقمان لابنه", 31, 12, 19], ["hashr-end", "آخر سورة الحشر", 59, 21, 24], ["tawbah-end", "آخر سورة التوبة", 9, 128, 129], ["musa-dua", "دعاء موسى عليه السلام", 20, 25, 35]
+  ];
+  (function () {
+    var list = $("#clipList"), vbox = $("#clipVoices"); if (!list || !vbox) return;
+    var voice = store.get("clipVoice", "ar.alafasy");
+    if (!VOICES.some(function (v) { return v[0] === voice; })) voice = "ar.alafasy";
+    function paintVoices() {
+      vbox.innerHTML = VOICES.map(function (v) { return '<button type="button" class="chip" data-voice="' + v[0] + '" aria-pressed="' + (v[0] === voice) + '">' + v[2] + '</button>'; }).join("");
+    }
+    paintVoices();
+    vbox.onclick = function (e) { var b = e.target.closest("[data-voice]"); if (!b) return; voice = b.dataset.voice; store.set("clipVoice", voice); paintVoices(); };
+    list.innerHTML = CLIPS.map(function (c) {
+      var n = c[4] - c[3] + 1;
+      return '<button type="button" class="hub-clip" role="listitem" data-clip="' + c[0] + '"><span class="hub-clip-play">' + PLAY + '</span><span class="hub-clip-tx"><b>' + esc(c[1]) + '</b><small>سورة ' + NAMES[c[2] - 1] + ' · ' + (n === 1 ? "آية واحدة" : n === 2 ? "آيتان" : ard(n) + (n <= 10 ? " آيات" : " آية")) + '</small></span></button>';
+    }).join("");
+    function curClip() { var i = app.info(); var k = i.item && i.item.key || ""; return k.indexOf("clip:") === 0 ? { id: k.split(":")[1], playing: i.playing } : null; }
+    function paintOn() {
+      var c = curClip();
+      list.querySelectorAll(".hub-clip").forEach(function (b) {
+        var on = !!(c && c.id === b.dataset.clip);
+        b.classList.toggle("on", on);
+        b.querySelector(".hub-clip-play").innerHTML = on && c.playing ? PAUSE : PLAY;
+      });
+    }
+    app.onChange(paintOn);
+    list.onclick = function (e) {
+      var b = e.target.closest("[data-clip]"); if (!b) return;
+      var c = curClip(); if (c && c.id === b.dataset.clip) { app.toggle(); return; }
+      var clip = CLIPS.filter(function (x) { return x[0] === b.dataset.clip; })[0], v = VOICES.filter(function (x) { return x[0] === voice; })[0];
+      var n = clip[4] - clip[3] + 1;
+      b.disabled = true;
+      getJSON("https://api.alquran.cloud/v1/surah/" + clip[2] + "/" + v[0] + "?offset=" + (clip[3] - 1) + "&limit=" + n, "cl:" + clip[0] + ":" + v[0], 720).then(function (d) {
+        b.disabled = false;
+        var ay = (d && d.data && d.data.ayahs) || []; if (!ay.length) throw new Error("empty");
+        var items = ay.map(function (x, i) {
+          return { kind: "file", key: "clip:" + clip[0] + ":" + v[0] + ":" + i, title: clip[1] + " · الآية " + ard(x.numberInSurah), sub: v[1], eyebrow: "مقاطع مختارة · سورة " + NAMES[clip[2] - 1], url: x.audio };
+        });
+        app.playItems(items, 0);
+        app.track && app.track("clip_play", { item_name: clip[1], reciter: v[1] });
+      }).catch(function () { b.disabled = false; app.toast && app.toast("تعذّر تشغيل المقطع الآن"); });
+    };
+  })();
+
+  /* 5. «يستمعون الآن»: about once a minute while the page is visible. */
+  (function () {
+    var FN = "https://jwkqgjhvblgocgqisdsi.supabase.co/functions/v1/listeners";
+    var sid = store.get("listenSid", "");
+    if (!/^[a-z0-9]{12,40}$/.test(sid)) { sid = (Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)).replace(/[^a-z0-9]/g, "").slice(0, 20); store.set("listenSid", sid); }
+    var counts = null, total = 0, fails = 0, timer = 0, lastSt = "";
+    var word = function (n) { return n === 1 ? "يستمع الآن" : n === 2 ? "يستمعان الآن" : "يستمعون الآن"; };
+    function curStation() { var i = app.info(); var k = i.item && i.item.key || ""; return k.indexOf("st:") === 0 && i.playing ? k.slice(3) : ""; }
+    function paint() {
+      document.querySelectorAll("#stations [data-st]").forEach(function (b) {
+        var sp = b.querySelector(".st-count");
+        if (!sp) { sp = document.createElement("span"); sp.className = "st-count"; var sm = b.querySelector("small"); if (sm) sm.after(sp); else b.appendChild(sp); }
+        var n = counts && counts[b.dataset.st] || 0;
+        sp.hidden = !n; sp.textContent = n ? ard(n) + " " + word(n) : "";
+      });
+      var t = $("#stTotal"); if (t) { t.hidden = !total; t.textContent = total ? "· " + ard(total) + " " + word(total) : ""; }
+    }
+    function ping() {
+      clearTimeout(timer);
+      if (document.visibilityState === "hidden") return;
+      var st = curStation(); lastSt = st;
+      fetch(FN, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(st ? { sid: sid, st: st } : { sid: sid }), keepalive: true })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (d) { fails = 0; counts = d.counts || {}; total = d.total || 0; paint(); })
+        .catch(function () { fails++; counts = null; total = 0; paint(); })
+        .then(function () { timer = setTimeout(ping, fails ? Math.min(600e3, 60e3 * Math.pow(2, fails)) : 60e3); });
+    }
+    app.onChange(function () { var st = curStation(); if (st !== lastSt) ping(); else paint(); });
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") ping(); });
+    var stations = $("#stations"); if (stations && window.MutationObserver) new MutationObserver(function () { if (counts) paint(); }).observe(stations, { childList: true });
+    setTimeout(ping, 1500);
+  })();
+})();

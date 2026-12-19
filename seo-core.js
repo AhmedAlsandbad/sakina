@@ -50,7 +50,7 @@
       const rb = document.createElement("button");
       rb.type = "button"; rb.className = "sp-repeat"; rb.innerHTML = REPEAT_ICON;
       rb.setAttribute("aria-pressed", String(repeatOne));
-      rb.setAttribute("aria-label", L("تكرار السورة الحالية", "Repeat this recitation")); rb.title = rb.getAttribute("aria-label");
+      rb.setAttribute("aria-label", /\/adhkar\//.test(location.pathname) ? L("تكرار الأذكار", "Repeat these adhkar") : L("تكرار السورة الحالية", "Repeat this recitation")); rb.title = rb.getAttribute("aria-label");
       rb.addEventListener("click", () => {
         repeatOne = !repeatOne;
         try { localStorage.setItem("sakina:repeatOne", JSON.stringify(repeatOne)); } catch (e) {}
@@ -177,7 +177,14 @@
 
   if (/^\/(en\/)?prayer-times\//.test(location.pathname) && document.getElementById("status") && document.getElementById("times")) {
     const s = document.createElement("script");
-    s.src = "/prayer-page.js?v=0ec5bc28";
+    s.src = "/prayer-page.js?v=ea5fab21";
+    s.defer = true;
+    document.head.appendChild(s);
+  }
+
+  if (/^\/ramadan\/?$/.test(location.pathname) && document.getElementById("ramadanApp")) {
+    const s = document.createElement("script");
+    s.src = "/ramadan.js?v=174fc01a";
     s.defer = true;
     document.head.appendChild(s);
   }
@@ -188,20 +195,28 @@
     const stream = new Audio(); stream.preload = "none";
     const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
     const PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
-    let current = null;
+    let current = null, hls = null, hlsLib = null;
+    const loadHls = () => hlsLib || (hlsLib = window.Hls ? Promise.resolve() : new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.light.min.js"; sc.crossOrigin = "anonymous"; sc.onload = res; sc.onerror = () => { hlsLib = null; rej(); }; document.head.appendChild(sc); }));
     const reset = btn => { btn.innerHTML = PLAY; btn.setAttribute("aria-pressed", "false");
       if (btn.dataset.playLabel) btn.setAttribute("aria-label", btn.dataset.playLabel);
       btn.closest(".station-card")?.classList.remove("playing"); };
     stationBtns.forEach(btn => btn.addEventListener("click", () => {
       if (current === btn && !stream.paused) { stream.pause(); reset(btn); current = null; return; }
       if (current && current !== btn) reset(current);
-      if (stream.src !== btn.dataset.playStream) stream.src = btn.dataset.playStream;
+      if (!/\.m3u8(\?|$)/.test(btn.dataset.playStream) && stream.src !== btn.dataset.playStream) stream.src = btn.dataset.playStream;
       current = btn;
       if (!btn.dataset.playLabel) btn.dataset.playLabel = btn.getAttribute("aria-label") || "";
       btn.innerHTML = PAUSE; btn.setAttribute("aria-pressed", "true");
       if (btn.dataset.playLabel) btn.setAttribute("aria-label", btn.dataset.playLabel.replace(/^تشغيل /, "إيقاف ").replace(/^Play /, "Pause "));
       btn.closest(".station-card")?.classList.add("playing");
-      stream.play().catch(() => { reset(btn); current = null; });
+      const go = () => stream.play().catch(() => { reset(btn); current = null; });
+      /* HLS stations (Abu Dhabi, Oman): native in Safari/iOS/Android; hls.js elsewhere, loaded on first use. */
+      if (/\.m3u8(\?|$)/.test(btn.dataset.playStream) && !stream.canPlayType("application/vnd.apple.mpegurl")) {
+        loadHls().then(() => { if (current !== btn) return; if (hls) hls.destroy(); hls = new window.Hls(); hls.loadSource(btn.dataset.playStream); hls.attachMedia(stream); go(); }, () => { reset(btn); current = null; });
+        return;
+      }
+      if (hls) { hls.destroy(); hls = null; stream.src = btn.dataset.playStream; }
+      go();
     }));
     stream.addEventListener("error", () => { if (current) { reset(current); current = null; } });
     stream.addEventListener("pause", () => { if (current && stream.paused) { const b = current; current = null; reset(b); } });
@@ -362,7 +377,8 @@
       const paint = () => {
         const n = Math.min(goal, saved[id] || 0), finished = n >= goal;
         box.classList.toggle("done", finished);
-        btn.textContent = finished ? L("تمّ", "Done") : (n ? L("اضغط للعدّ", "Tap to count") : L("ابدأ العدّ", "Start counting"));
+        if (finished) btn.innerHTML = '<svg class="dhikr-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>' + L("تمّ", "Done");
+        else btn.textContent = n ? L("اضغط للعدّ", "Tap to count") : L("ابدأ العدّ", "Start counting");
         btn.setAttribute("aria-label", finished ? L("تمّ هذا الذكر، اضغط للإعادة", "This dhikr is done, tap to reset") : L("عدّ مرة، ", "Count once, ") + AR(n) + L(" من ", " of ") + AR(goal));
         lbl.textContent = AR(n) + L(" من ", " of ") + AR(goal);
         bar.style.width = (100 * n / goal) + "%";
@@ -375,6 +391,8 @@
           try { if (navigator.vibrate) navigator.vibrate(saved[id] >= goal ? [10, 40, 10] : 8); } catch (e) {}
           btn.classList.remove("bump"); void btn.offsetWidth; btn.classList.add("bump");
         }
+        /* the check mark draws once, at the moment the count is reached; nothing keeps moving */
+        btn.classList.toggle("just-done", saved[id] >= goal);
         if (saved[id] >= goal) {
           const next = boxes.find(b => !b.classList.contains("done"));
           if (next) setTimeout(() => next.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }), 260);
@@ -383,6 +401,194 @@
       paint();
     });
     paintTop();
+  })();
+
+  /* Surah index: filter the grid by name (Arabic or English, with or without
+     «سورة»/«ال», hamza and harakat ignored) or by number (Arabic or Western digits). */
+  (function surahFind() {
+    const input = document.getElementById("surahFind"), grid = document.getElementById("surahGrid");
+    if (!input || !grid) return;
+    const none = input.parentNode.querySelector(".surah-find-none");
+    const norm = s => String(s).toLowerCase()
+      .replace(/[\u0660-\u0669]/g, d => d.charCodeAt(0) - 0x660)
+      .replace(/[\u064b-\u0652\u0670\u0640]/g, "").replace(/[\u0671\u0623\u0625\u0622]/g, "\u0627")
+      .replace(/\u0649/g, "\u064a").replace(/\u0629/g, "\u0647")
+      .replace(/\u0633\u0648\u0631\u0647|surah|sura/g, " ").replace(/['\u2019`\-.]/g, "").replace(/\s+/g, " ").trim();
+    const cards = Array.from(grid.querySelectorAll("a.card")).map(a => {
+      const t = norm(a.textContent), m = t.match(/^(\d+)/);
+      const slug = (a.getAttribute("href") || "").split("/").filter(Boolean).pop() || "";
+      return { a, n: m ? +m[1] : 0, k: t.replace(/\s/g, "") + " " + slug.replace(/-/g, "") };
+    });
+    const run = () => {
+      const q = norm(input.value);
+      let shown = 0;
+      cards.forEach(c => {
+        let ok = !q;
+        if (q && /^\d+$/.test(q)) ok = c.n === +q;
+        else if (q) ok = q.split(" ").every(w => { w = w.replace(/^\u0627\u0644(?=..)/, "").replace(/^al(?=...)/, "");
+          return c.k.includes(w); });
+        c.a.hidden = !ok; if (ok) shown++;
+      });
+      if (none) none.hidden = shown > 0;
+    };
+    input.addEventListener("input", run);
+    if (input.value) run();
+  })();
+
+  /* Reciter pages: the whole mushaf in that reciter's voice, one shared player.
+     Plays on to the next surah; a surah the server lacks is marked and skipped. */
+  (function recAll() {
+    const box = document.querySelector(".rec-all"); if (!box) return;
+    const base = box.dataset.server || "", who = box.dataset.reciter || "";
+    if (!/^https:\/\//.test(base)) return;
+    const a = new Audio(); a.preload = "none";
+    const now = box.querySelector(".rec-now"), btns = Array.from(box.querySelectorAll(".rec-surahs [data-n]"));
+    const playAll = box.querySelector(".rec-play-all"); let cur = 0, skips = 0;
+    const nm = n => btns[n - 1].textContent.replace(/^[\d\u0660-\u0669]+/, "");
+    const mark = () => btns.forEach(b => { const on = +b.dataset.n === cur; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on && !a.paused)); });
+    const paintNow = () => { if (!cur) { now.hidden = true; return; } now.hidden = false; now.textContent = (a.paused ? "متوقف: سورة " : "يُتلى الآن: سورة ") + nm(cur) + " · " + who; playAll.lastElementChild.textContent = a.paused ? "متابعة" : "إيقاف مؤقت"; const ic = playAll.querySelector("svg"); if (ic) ic.innerHTML = a.paused ? '<path d="M7 5v14l11.5-7z"/>' : '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>'; };
+    const start = n => {
+      if (n > 114) { cur = 0; mark(); paintNow(); return; }
+      cur = n; a.src = base + ("00" + n).slice(-3) + ".mp3";
+      document.querySelectorAll("audio").forEach(x => { if (x !== a && !x.paused) x.pause(); });
+      a.play().catch(() => {}); mark(); paintNow();
+      btns[n - 1].scrollIntoView({ block: "nearest", behavior: "smooth" });
+    };
+    box.addEventListener("click", e => {
+      const b = e.target.closest(".rec-surahs [data-n]");
+      if (b) { const n = +b.dataset.n; if (n === cur) { a.paused ? a.play().catch(() => {}) : a.pause(); } else { skips = 0; start(n); } return; }
+      if (e.target.closest(".rec-play-all")) { if (!cur) { skips = 0; start(1); } else a.paused ? a.play().catch(() => {}) : a.pause(); }
+    });
+    a.addEventListener("ended", () => { skips = 0; start(cur + 1); });
+    a.addEventListener("error", () => { if (!cur) return; const b = btns[cur - 1]; b.classList.add("na"); b.disabled = true; b.title = "غير متاحة بصوت هذا القارئ"; if (++skips <= 6) start(cur + 1); else { cur = 0; mark(); paintNow(); } });
+    ["play", "pause"].forEach(ev => a.addEventListener(ev, () => { mark(); paintNow(); }));
+  })();
+
+  /* Surah index: order tabs (mushaf order / by juz / revelation order), like the
+     big Quran sites. Revelation order: Tanzil/quran.com data; juz starts:
+     Tanzil quran-data juz starts, grouped at surah level. */
+  (function surahTabs() {
+    const grid = document.getElementById("surahGrid"), find = document.getElementById("surahFind");
+    if (!grid) return;
+    const EN = document.documentElement.lang === "en";
+    const REV = [5,87,89,92,112,55,39,88,113,51,52,53,96,72,54,70,50,69,44,45,73,103,74,102,42,47,48,49,85,84,57,75,90,58,43,41,56,38,59,60,61,62,63,64,65,66,95,111,106,34,67,76,23,37,97,46,94,105,101,91,109,110,104,108,99,107,77,2,78,79,71,40,3,4,31,98,33,80,81,24,7,82,86,83,27,36,8,68,10,35,26,9,11,12,28,1,25,100,93,14,30,16,13,32,19,29,17,15,18,114,6,22,20,21], PLACE = "mddddmmddmmmdmmmmmmmmdmdmmmmmmmmdmmmmmmmmmmmmmdddmmmmmdmddddddddddmmmmmmmmmdmmmmmmmmmmmmmmmmmmmmmddmmmmmmmmmmdmmmm", JUZ = [[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
+    const num = n => EN ? String(n) : String(n).replace(/\d/g, d => "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[d]);
+    const cards = Array.from(grid.querySelectorAll("a.card"));
+    if (cards.length !== 114) return;
+    const name = i => cards[i].textContent.replace(/^[\d\u0660-\u0669]+\.\s*/, "");
+    const tabs = document.createElement("div");
+    tabs.className = "chips surah-tabs"; tabs.setAttribute("role", "group"); tabs.setAttribute("aria-label", EN ? "Order the surahs" : "ترتيب السور");
+    const L = EN ? ["Mushaf order", "By juz", "Revelation order"] : ["ترتيب المصحف", "حسب الأجزاء", "ترتيب النزول"];
+    tabs.innerHTML = L.map((t, i) => `<button type="button" class="chip" data-order="${i}" aria-pressed="${i === 0}">${t}</button>`).join("");
+    grid.parentNode.insertBefore(tabs, grid.previousElementSibling && grid.previousElementSibling.classList.contains("surah-find") ? grid.previousElementSibling : grid);
+    const juzBox = document.createElement("div"); juzBox.className = "juz-list"; juzBox.hidden = true;
+    juzBox.innerHTML = JUZ.map((j, k) => {
+      const next = JUZ[k + 1], from = j[0], to = next ? (next[1] > 1 ? next[0] : next[0] - 1) : 114;
+      const list = []; for (let i = from; i <= to; i++) list.push(`<a href="${cards[i - 1].getAttribute("href")}">${name(i - 1)}</a>`);
+      return `<section class="juz-item"><h2>${EN ? "Juz " : "الجزء "}${num(k + 1)}</h2><p>${EN ? "Starts at " : "يبدأ من "}${name(from - 1)}${j[1] > 1 ? (EN ? ", ayah " : "، الآية ") + num(j[1]) : ""}</p><div class="links">${list.join("")}</div></section>`;
+    }).join("");
+    grid.after(juzBox);
+    const label = (a, txt) => { let s = a.querySelector(".rev-n"); if (!txt) { if (s) s.remove(); return; } if (!s) { s = document.createElement("small"); s.className = "rev-n"; a.appendChild(s); } s.textContent = txt; };
+    tabs.addEventListener("click", e => {
+      const b = e.target.closest("[data-order]"); if (!b) return;
+      const o = +b.dataset.order;
+      tabs.querySelectorAll("[data-order]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      grid.hidden = o === 1; juzBox.hidden = o !== 1;
+      if (find) { find.closest(".surah-find").hidden = o === 1; }
+      const order = cards.map((a, i) => i);
+      if (o === 2) order.sort((x, y) => REV[x] - REV[y]);
+      order.forEach(i => grid.appendChild(cards[i]));
+      cards.forEach((a, i) => label(a, o === 2 ? (EN ? `Revealed #${REV[i]} · ${PLACE[i] === "m" ? "Meccan" : "Medinan"}` : `نزلت ${num(REV[i])} · ${PLACE[i] === "m" ? "مكية" : "مدنية"}`) : ""));
+    });
+  })();
+
+  /* Surah hubs: the read/listen row under the h1 (generator template).
+     «اقرأ السورة» opens the collapsed text and scrolls to it; «استمع للسورة»
+     scrolls to the first recitation and plays it (unless something already
+     plays). A #text or #ayah-N link opens the text too. */
+  (function surahCta() {
+    const box = document.getElementById("text"), details = box && box.querySelector("details.surah-text-details");
+    const listen = document.getElementById("listen");
+    // The Quran font is only needed once the text opens, so the browser would wait
+    // until then to download it. Fetch it now (after first paint) so the text shows
+    // in its own font at once.
+    if (details && document.fonts && document.fonts.load) {
+      try { document.fonts.load('400 1em "Amiri Quran"', "\u0628\u0633\u0645").catch(() => {}); } catch (e) {}
+    }
+    const smooth = () => document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    const track = action => { if (window.sakinaTrack) window.sakinaTrack("surah_cta", { action, page_path: location.pathname }); };
+    const openTo = (target, behavior) => {
+      if (!details) return;
+      details.open = true;
+      requestAnimationFrame(() => target.scrollIntoView({ behavior, block: target === box ? "start" : "center" }));
+    };
+    document.querySelectorAll("[data-cta-read]").forEach(a => a.addEventListener("click", e => {
+      if (!details) return;
+      e.preventDefault();
+      openTo(box, smooth());
+      try { history.replaceState(null, "", "#text"); } catch (err) {}
+      track("read");
+    }));
+    document.querySelectorAll("[data-cta-listen]").forEach(a => a.addEventListener("click", e => {
+      if (!listen) return;
+      e.preventDefault();
+      listen.scrollIntoView({ behavior: smooth(), block: "start" });
+      const busy = [...document.querySelectorAll("audio")].some(x => !x.paused && !x.ended);
+      const btn = listen.querySelector(".sp-btn");
+      if (btn && !busy) btn.click();
+      track("listen");
+    }));
+    const fromHash = () => {
+      let id = ""; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+      const t = id && document.getElementById(id);
+      if (t && details && (t === box || details.contains(t))) { openTo(t, "auto"); mark(t); }
+    };
+    // Tap a verse to mark it (gold tint) and put its link in the address bar,
+    // ready to share or to come back to; tap it again to clear. A tap that ends
+    // a text selection is left alone.
+    const mark = el => {
+      document.querySelectorAll(".surah-text .ayah.is-on").forEach(a => { if (a !== el) a.classList.remove("is-on"); });
+      if (el && el.classList.contains("ayah")) el.classList.add("is-on");
+    };
+    if (details) details.addEventListener("click", e => {
+      const a = e.target.closest && e.target.closest(".surah-text .ayah");
+      const sel = getSelection && getSelection();
+      if (!a || (sel && !sel.isCollapsed)) return;
+      const on = !a.classList.contains("is-on");
+      mark(on ? a : null);
+      if (!on) a.classList.remove("is-on");
+      try { history.replaceState(null, "", on ? "#" + a.id : "#text"); } catch (err) {}
+    });
+    fromHash();
+    addEventListener("hashchange", fromHash);
+  })();
+
+  /* Font size for the surah text: A− / A+ in five steps, remembered on the
+     device (sakina:surahScale) for every surah page. */
+  (function surahSize() {
+    const page = document.querySelector(".surah-page");
+    if (!page) return;
+    const STEPS = [0.9, 1, 1.15, 1.3, 1.5];
+    let i = 1;
+    try { const v = +JSON.parse(localStorage.getItem("sakina:surahScale") || "1"); const k = STEPS.indexOf(v); if (k >= 0) i = k; } catch (e) {}
+    const bar = document.createElement("div");
+    bar.className = "surah-size"; bar.setAttribute("role", "group"); bar.setAttribute("aria-label", L("حجم خط الآيات", "Verse text size"));
+    bar.innerHTML = '<span>' + L("حجم الخط", "Text size") + '</span><button type="button" data-size="-1" aria-label="' + L("تصغير الخط", "Smaller text") + '">' + L("أ−", "A−") + '</button><button type="button" data-size="1" aria-label="' + L("تكبير الخط", "Larger text") + '">' + L("أ+", "A+") + '</button>';
+    page.before(bar);
+    const paint = () => {
+      page.style.setProperty("--surah-scale", STEPS[i]);
+      bar.querySelector('[data-size="-1"]').disabled = i === 0;
+      bar.querySelector('[data-size="1"]').disabled = i === STEPS.length - 1;
+    };
+    bar.addEventListener("click", e => {
+      const b = e.target.closest && e.target.closest("button[data-size]");
+      if (!b) return;
+      i = Math.max(0, Math.min(STEPS.length - 1, i + +b.dataset.size));
+      try { localStorage.setItem("sakina:surahScale", JSON.stringify(STEPS[i])); } catch (err) {}
+      paint();
+      if (window.sakinaTrack) window.sakinaTrack("surah_text_size", { scale: STEPS[i] });
+    });
+    paint();
   })();
 
   /* Faint sky tint by time of day, the same rule as the home page. */

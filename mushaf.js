@@ -50,11 +50,31 @@
   function pageSurahs(n) { return meta(n)[6]; }
 
   var params = new URLSearchParams(location.search);
+  /* Embedded in the home app (sakina-tools.js opens /mushaf/?embed=1 in a
+     full-screen frame), so the home player keeps playing while reading:
+     the page drops its site chrome, and «استمع» drives the home player
+     instead of a second audio element here. */
+  var HOST = null;
+  if (params.get("embed") === "1" && window.parent !== window) {
+    try { if (window.parent.sakinaApp && window.parent.location.origin === location.origin) HOST = window.parent.sakinaApp; } catch (e) {}
+  }
+  if (HOST) document.documentElement.classList.add("mr-embed");
   var savedPage = clamp(store.get("mushafPage", 1) || 1);
   var resumed = false, intent = 0, cur;
   (function init() {
     var s = +params.get("surah");
-    if (s >= 1 && s <= 114 && surahPage[s]) { cur = surahPage[s]; intent = s; return; }
+    if (s >= 1 && s <= 114 && surahPage[s]) {
+      cur = surahPage[s]; intent = s;
+      var a = +params.get("ayah");
+      if (a > 1) {
+        for (var i = surahPage[s] - 1; i < PAGES.length; i++) {
+          var r = PAGES[i], after = r[0] < s || (r[0] === s && r[1] <= a), before = r[2] > s || (r[2] === s && r[3] >= a);
+          if (after && before) { cur = i + 1; break; }
+          if (r[0] > s) break;
+        }
+      }
+      return;
+    }
     var q = +params.get("page");
     if (q >= 1 && q <= 604) { cur = q; return; }
     var m = location.hash.match(/^#mushaf\/(\d{1,3})$/);
@@ -78,6 +98,66 @@
     if (rb) rb.onclick = function () { setStatus(""); go(1, 1); };
   }
 
+  /* Page turn: the current page stays on screen until the next one has loaded and decoded, then
+     the new page slides in briefly from the side the reader is turning towards. With reduced
+     motion (system setting or Sakina's own) the page is swapped with no movement. The loading
+     note only shows when a page takes a while, so a quick turn does not flash it. */
+  var turnToken = 0, shownPage = 0;
+  function calmMotion() {
+    return document.documentElement.dataset.motion === "reduce" ||
+      (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+  function showPage(n) {
+    if (img.dataset.page === String(n)) {
+      if (img.complete && img.naturalWidth) loading.hidden = true;
+      return;
+    }
+    var token = ++turnToken, from = shownPage, src = pageUrl(n);
+    var failed = function () {
+      loading.textContent = T("تعذّر تحميل الصفحة، تحقق من الاتصال ثم حدّث.", "Couldn't load the page. Check your connection, then refresh.");
+      loading.hidden = false;
+    };
+    if (!from) {
+      /* first page of the visit: load straight into the page image (it has fetchpriority=high) */
+      loading.textContent = T("جارٍ تحميل الصفحة…", "Loading the page…");
+      loading.hidden = false;
+      img.onload = function () { if (token === turnToken) loading.hidden = true; };
+      img.onerror = function () { if (token === turnToken) failed(); };
+      img.dataset.page = n; img.src = src; shownPage = n;
+      return;
+    }
+    img.onload = img.onerror = null;
+    var slow = setTimeout(function () {
+      if (token !== turnToken) return;
+      loading.textContent = T("جارٍ تحميل الصفحة…", "Loading the page…");
+      loading.hidden = false;
+    }, 350);
+    var next = new Image();
+    var done = function (ok) {
+      clearTimeout(slow);
+      if (token !== turnToken) return;
+      if (!ok) { failed(); return; }
+      img.dataset.page = n;
+      img.src = src;
+      shownPage = n;
+      loading.hidden = true;
+      if (img.animate && !calmMotion() && !root.classList.contains("mr-zoomed")) {
+        /* The mushaf reads right to left: a later page comes in from the left, an earlier one from the right */
+        var dx = (n > from ? -1 : 1) * 28;
+        img.animate([
+          { transform: "translateX(" + dx + "px)", opacity: 0.4 },
+          { transform: "none", opacity: 1 }
+        ], { duration: 220, easing: "cubic-bezier(.2,.7,.2,1)" });
+      }
+    };
+    next.onload = function () {
+      if (next.decode) next.decode().then(function () { done(true); }, function () { done(true); });
+      else done(true);
+    };
+    next.onerror = function () { done(false); };
+    next.src = src;
+  }
+
   function render() {
     var r = meta(cur);
     $("#mrSurah").textContent = T("سورة ", "Surah ") + r[6].map(surahName).join(" · ");
@@ -87,12 +167,7 @@
     $("#mrRange").textContent = surahName(r[0]) + " " + ar(r[1]) + dash +
       (r[2] === r[0] ? ar(r[3]) : surahName(r[2]) + " " + ar(r[3]));
     img.alt = T("صفحة ", "Page ") + ar(cur) + T(" من المصحف المدني: ", " of the Madinah Mushaf: ") + $("#mrRange").textContent;
-    loading.textContent = T("جارٍ تحميل الصفحة…", "Loading the page…");
-    loading.hidden = false;
-    img.onload = function () { loading.hidden = true; };
-    img.onerror = function () { loading.textContent = T("تعذّر تحميل الصفحة، تحقق من الاتصال ثم حدّث.", "Couldn't load the page. Check your connection, then refresh."); loading.hidden = false; };
-    if (img.dataset.page !== String(cur)) { img.dataset.page = cur; img.src = pageUrl(cur); }
-    else if (img.complete && img.naturalWidth) loading.hidden = true;
+    showPage(cur);
     [cur - 2, cur - 1, cur + 1, cur + 2].forEach(function (n) {
       if (n >= 1 && n <= 604) { var pre = new Image(); pre.src = pageUrl(n); }
     });
@@ -110,7 +185,8 @@
     var count = $("#mrMarksCount");
     if (count) { count.hidden = !bookmarks.length; count.textContent = ar(bookmarks.length); }
     store.set("mushafPage", cur);
-    try { history.replaceState(null, "", BASE + "?page=" + cur); } catch (e) {}
+    try { history.replaceState(null, "", BASE + (HOST ? "?embed=1&page=" : "?page=") + cur); } catch (e) {}
+    trackWird();
     root.querySelectorAll(".mr-index button").forEach(function (b) {
       b.classList.toggle("on", +b.dataset.surah === intent);
     });
@@ -258,6 +334,26 @@
     if (on) frame.scrollIntoView({ block: "start", behavior: "smooth" });
   };
 
+  /* Night reading: a dimmer, warmer page for a dark room. The page image
+     keeps its own text and colours (no inversion); only the paper dims. */
+  var nightOn = !!store.get("mushafNight", false);
+  var nightBtn = null;
+  function paintNight() {
+    root.classList.toggle("mr-night", nightOn);
+    document.body.classList.toggle("mr-night-body", nightOn);
+    if (!nightBtn) return;
+    nightBtn.setAttribute("aria-pressed", String(nightOn));
+    nightBtn.querySelector("span").textContent = T("قراءة ليلية", "Night reading");
+  }
+  if (zoomBtn && zoomBtn.parentNode) {
+    nightBtn = document.createElement("button");
+    nightBtn.type = "button"; nightBtn.id = "mrNight";
+    nightBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span></span>';
+    zoomBtn.parentNode.insertBefore(nightBtn, zoomBtn.nextSibling);
+    nightBtn.onclick = function () { nightOn = !nightOn; store.set("mushafNight", nightOn); paintNight(); };
+  }
+  paintNight();
+
   /* Fullscreen (Tier 1) + immersive fallback (Tier 2, iPhone Safari has no
      element Fullscreen API — only <video>). One layout class drives both;
      the exit button stays visible and Esc/swipe-down restore the page. */
@@ -360,6 +456,7 @@
     return { server: "https://cdn.mp3quran.net/audio/mahmoud-husary/r1/", name: HUSARY, list: null };
   }
   function updateListenLabel() {
+    if (HOST) { paintHostListen(); return; }
     var rec = reciter(), label = $("#mrListenLabel");
     var shown = !audio.paused && playingSurah ? playingSurah : intent;
     var text = (audio.paused ? T("استمع لسورة ", "Listen to Surah ") : T("إيقاف سورة ", "Stop Surah ")) + surahName(shown);
@@ -395,14 +492,66 @@
       });
     if (window.sakinaTrack) window.sakinaTrack("play", { content_type: "mushaf_surah", item_name: surahName(s), reciter: rec.name || "" });
   };
+  /* Embedded: the home player plays; this button only names and toggles it. */
+  function hostInfo() { try { return HOST.info(); } catch (e) { return { n: 0, playing: false, recName: "" }; } }
+  function paintHostListen() {
+    var st = hostInfo(), label = $("#mrListenLabel");
+    var on = st.playing && st.n >= 1;
+    var text = (on ? T("إيقاف سورة ", "Stop Surah ") : T("استمع لسورة ", "Listen to Surah ")) + surahName(on ? st.n : intent);
+    if (label) label.textContent = text; else listenBtn.textContent = text;
+    listenBtn.setAttribute("aria-pressed", String(on));
+    listenState.textContent = on && st.recName ? T("بصوت ", "Recited by ") + st.recName + T(" · يستمر الصوت أثناء التقليب", "") : "";
+  }
+  if (HOST) {
+    listenBtn.onclick = function () {
+      var st = hostInfo();
+      if (st.playing && st.n >= 1) { HOST.toggle(); return; }
+      HOST.playSurah(intent, { names: NAMES_AR });
+      if (window.sakinaTrack) window.sakinaTrack("play", { content_type: "mushaf_surah", item_name: surahName(intent), embedded: true });
+    };
+    try { HOST.onChange(paintHostListen); } catch (e) {}
+  }
   audio.addEventListener("pause", updateListenLabel);
   audio.addEventListener("playing", function () { delete audio.dataset.loading; updateListenLabel(); });
   audio.addEventListener("ended", updateListenLabel);
 
+  /* Daily wird / khatma plan (set up on the home page, sakina-tools.js):
+     reading on counts the page as read when it follows the last one read
+     (one skipped page allowed), so a quick look elsewhere does not. */
+  function wirdState() {
+    var k = store.get("khatma", null);
+    if (!k || !(k.start >= 1) || !(k.days >= 1) || !k.from) return null;
+    var p = String(k.from).split("-").map(Number), d0 = Date.UTC(p[0], p[1] - 1, p[2]);
+    var n = new Date(), d1 = Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
+    var day = Math.max(0, Math.min(k.days - 1, Math.floor((d1 - d0) / 864e5)));
+    var per = Math.ceil((605 - k.start) / k.days);
+    return { k: k, target: Math.min(604, k.start - 1 + per * (day + 1)) };
+  }
+  var wirdEl = null;
+  function trackWird() {
+    var w = wirdState();
+    if (!w) { if (wirdEl) wirdEl.hidden = true; return; }
+    var k = w.k, done = +k.done || k.start - 1;
+    if (cur > done && cur <= done + 2 && cur >= k.start) { k.done = cur; done = cur; store.set("khatma", k); }
+    if (EN) return;
+    if (!wirdEl) {
+      wirdEl = document.createElement("p");
+      wirdEl.className = "mr-wird";
+      wirdEl.setAttribute("aria-live", "polite");
+      listenState.parentNode.insertBefore(wirdEl, listenState.nextSibling);
+    }
+    wirdEl.hidden = false;
+    if (done >= 604) wirdEl.textContent = "أتممتَ ختمة القرآن، تقبّل الله منك.";
+    else if (done >= w.target) wirdEl.textContent = "أتممتَ ورد اليوم، تقبّل الله. ورد الغد يبدأ من صفحة " + ar(done + 1) + ".";
+    else wirdEl.textContent = "ورد اليوم: بقيت " + ar(w.target - done) + " صفحة، حتى صفحة " + ar(w.target) + ".";
+  }
+  window.sakinaMushafGo = function (n) { if (n >= 1 && n <= 604) go(n); };
+
   render();
   /* Returning/deep-linked readers land on the page itself, not under the
      SEO hero; first-time visitors (page 1, no params) keep the intro. */
-  if (resumed || params.get("page") || params.get("surah")) {
+  if (HOST) window.scrollTo(0, 0);
+  else if (resumed || params.get("page") || params.get("surah")) {
     requestAnimationFrame(function () {
       $(".mr-bar").scrollIntoView({ block: "start", behavior: "auto" });
     });
