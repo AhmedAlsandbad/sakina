@@ -179,20 +179,78 @@
     style.id = "sakinaReminderStyles";
     style.textContent = `
       .sakina-reminder-backdrop{position:fixed;z-index:100002;inset:0;background:rgba(2,11,9,.72);backdrop-filter:blur(5px);display:flex;align-items:flex-end;justify-content:center;padding:18px 12px calc(18px + env(safe-area-inset-bottom));font-family:"Readex Pro",system-ui,sans-serif}
-      .sakina-reminder-card{width:min(620px,100%);max-height:min(86vh,820px);overflow:auto;background:#0c211c;color:#fff;border:1px solid rgba(224,184,92,.34);border-radius:24px;box-shadow:0 24px 80px rgba(0,0,0,.45);padding:20px}
-      .sakina-reminder-head{display:flex;align-items:flex-start;gap:12px}.sakina-reminder-head img{width:48px;height:48px;border-radius:14px;background:#fff;padding:4px}.sakina-reminder-title{flex:1}.sakina-reminder-title h2{margin:0 0 4px;font-size:20px}.sakina-reminder-title p{margin:0;color:#c4d4cf;font-size:13px;line-height:1.7}.sakina-reminder-close{border:0;background:transparent;color:#d7e2de;font-size:26px;cursor:pointer}
-      .sakina-reminder-section{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.10)}.sakina-reminder-section h3{font-size:15px;margin:0 0 10px;color:#f2d487}.sakina-reminder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sakina-reminder-field{display:flex;flex-direction:column;gap:6px;font-size:12px;color:#c4d4cf}.sakina-reminder-field select,.sakina-reminder-field input[type=time]{width:100%;box-sizing:border-box;border:1px solid rgba(255,255,255,.14);border-radius:11px;background:#102a23;color:#fff;padding:10px;font:inherit;font-size:13px}
-      .sakina-reminder-checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sakina-reminder-check{display:flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.045);border-radius:12px;padding:10px;font-size:13px;cursor:pointer}.sakina-reminder-check input{accent-color:#e2b85c}.sakina-reminder-adhkar{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin-top:9px}.sakina-reminder-adhkar label{display:flex;align-items:center;gap:8px;font-size:13px}.sakina-reminder-adhkar input[type=checkbox]{accent-color:#e2b85c}.sakina-reminder-note{margin:10px 0 0;font-size:12px;line-height:1.75;color:#c4d4cf}.sakina-reminder-adhkar input[type=time]{border:1px solid rgba(255,255,255,.14);border-radius:10px;background:#102a23;color:#fff;padding:8px;font:inherit}
-      .sakina-reminder-status{margin-top:14px;border-radius:13px;padding:11px 12px;background:rgba(226,184,92,.10);border:1px solid rgba(226,184,92,.22);font-size:12px;line-height:1.75;color:#e7efec}.sakina-reminder-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.sakina-reminder-btn{border:0;border-radius:12px;padding:11px 15px;font:inherit;font-size:13px;cursor:pointer}.sakina-reminder-btn.primary{background:#e2b85c;color:#10251f;font-weight:700}.sakina-reminder-btn.secondary{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.12)}
-      @media(max-width:520px){.sakina-reminder-grid{grid-template-columns:1fr}.sakina-reminder-checks{grid-template-columns:repeat(2,minmax(0,1fr))}.sakina-reminder-card{padding:17px;border-radius:21px}.sakina-reminder-backdrop{padding:10px 8px calc(10px + env(safe-area-inset-bottom))}}
-      html[data-theme="light"] .sakina-reminder-card{background:#fffaf0;color:#17332a;border-color:#d9c18a}html[data-theme="light"] .sakina-reminder-title p,html[data-theme="light"] .sakina-reminder-note,html[data-theme="light"] .sakina-reminder-field{color:#576c64}html[data-theme="light"] .sakina-reminder-field select,html[data-theme="light"] .sakina-reminder-field input[type=time],html[data-theme="light"] .sakina-reminder-adhkar input[type=time]{background:#fff;color:#17332a;border-color:#ddd1b8}html[data-theme="light"] .sakina-reminder-check{background:#f5efe2;border-color:#e0d5bd}html[data-theme="light"] .sakina-reminder-btn.secondary{background:#f1eadc;color:#17332a;border-color:#ded3bc}html[data-theme="light"] .sakina-reminder-status{color:#42574f}
+      .sakina-reminder-card{--rm-line:color-mix(in srgb,var(--ink,#f2ead8) 30%,transparent);width:min(620px,100%);max-height:min(86vh,820px);overflow:auto;overscroll-behavior:contain;background:var(--panel,#0f2823);color:var(--ink,#f2ead8);border:1px solid color-mix(in srgb,var(--gold,#e0b45e) 45%,transparent);border-radius:24px;box-shadow:0 24px 80px rgba(0,0,0,.45);padding:20px 20px 0}
+      .sakina-reminder-head{display:flex;align-items:flex-start;gap:12px}.sakina-reminder-head img{width:48px;height:48px;border-radius:14px;background:#fff;padding:4px}.sakina-reminder-title{flex:1}.sakina-reminder-title h2{margin:0 0 4px;font-size:20px;color:var(--ink,#f2ead8)}.sakina-reminder-title p{margin:0;color:var(--dim,#a3b4aa);font-size:13px;line-height:1.7}
+      .sakina-reminder-close{flex:none;width:40px;height:40px;display:grid;place-items:center;padding:0;border:1.5px solid var(--rm-line);border-radius:50%;background:var(--panel-2,#15332d);color:var(--ink,#f2ead8);cursor:pointer}.sakina-reminder-close svg{width:18px;height:18px}.sakina-reminder-close:hover{border-color:var(--gold,#e0b45e)}
+      .sakina-reminder-card :focus-visible{outline:2px solid var(--gold,#e0b45e);outline-offset:2px}
+      .sakina-reminder-section{margin-top:18px;padding-top:16px;border-top:1px solid var(--rule,#244a40)}.sakina-reminder-section h3{font-size:15px;margin:0 0 10px;color:var(--gold,#e0b45e)}
+      .sakina-reminder-ic{display:inline-grid;place-items:center;width:22px;height:22px;color:var(--gold,#e0b45e);flex:none}.sakina-reminder-ic svg{width:20px;height:20px}
+      .sakina-reminder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sakina-reminder-field{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--dim,#a3b4aa)}
+      .sakina-reminder-field select,.sakina-reminder-field input[type=time],.sakina-reminder-adhkar input[type=time]{width:100%;box-sizing:border-box;min-height:44px;border:1.5px solid var(--rm-line);border-radius:11px;background:var(--night,#071512);color:var(--ink,#f2ead8);padding:9px 10px;font:inherit;font-size:13px}.sakina-reminder-adhkar input[type=time]{width:auto}
+      .sakina-reminder-field select:focus,.sakina-reminder-card input[type=time]:focus{border-color:var(--gold,#e0b45e)}
+      .sakina-reminder-checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sakina-reminder-check{display:flex;align-items:center;gap:7px;min-height:44px;box-sizing:border-box;border:1.5px solid var(--rm-line);background:var(--panel-2,#15332d);border-radius:12px;padding:8px 10px;font-size:13px;cursor:pointer}.sakina-reminder-check:has(input:checked){border-color:var(--gold,#e0b45e)}
+      .sakina-reminder-card input[type=checkbox]{accent-color:var(--gold,#e0b45e);width:18px;height:18px}
+      .sakina-reminder-adhkar{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin-top:9px}.sakina-reminder-adhkar label{display:flex;align-items:center;gap:8px;font-size:13px}
+      .sakina-reminder-note{margin:10px 0 0;font-size:12px;line-height:1.75;color:var(--dim,#a3b4aa)}
+      .sakina-reminder-status{display:flex;gap:10px;align-items:flex-start;margin-top:14px;border-radius:13px;padding:11px 12px;background:color-mix(in srgb,var(--gold,#e0b45e) 10%,transparent);border:1.5px solid color-mix(in srgb,var(--gold,#e0b45e) 35%,transparent);font-size:12.5px;line-height:1.75;color:var(--ink,#f2ead8)}.sakina-reminder-status p{margin:0}.sakina-reminder-status b{display:block;font-size:13.5px}
+      .sakina-reminder-status[data-state=ok]{background:color-mix(in srgb,var(--ok,#7fc8a0) 12%,transparent);border-color:var(--ok,#7fc8a0)}.sakina-reminder-status[data-state=ok] .sakina-reminder-ic{color:var(--ok,#7fc8a0)}
+      .sakina-reminder-status[data-state=warn]{background:color-mix(in srgb,var(--live,#ff6b57) 10%,transparent);border-color:var(--live,#ff6b57)}.sakina-reminder-status[data-state=warn] .sakina-reminder-ic{color:var(--live,#ff6b57)}
+      .sakina-reminder-actions{position:sticky;bottom:0;z-index:1;display:flex;flex-wrap:wrap;gap:9px;margin:18px -20px 0;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:var(--panel,#0f2823);border-top:1px solid var(--rule,#244a40);box-shadow:0 -10px 24px -14px rgba(0,0,0,.5)}
+      .sakina-reminder-btn{min-height:44px;border:0;border-radius:12px;padding:10px 15px;font:inherit;font-size:13px;cursor:pointer}.sakina-reminder-btn[hidden]{display:none}.sakina-reminder-btn:disabled{opacity:.6;cursor:progress}
+      .sakina-reminder-btn.primary{flex:1 1 160px;background:var(--gold,#e0b45e);color:var(--gold-ink,#1f1608);font-weight:700}.sakina-reminder-btn.secondary{background:transparent;color:var(--ink,#f2ead8);border:1.5px solid var(--rm-line)}
+      @media(max-width:520px){.sakina-reminder-grid{grid-template-columns:1fr}.sakina-reminder-checks{grid-template-columns:repeat(2,minmax(0,1fr))}.sakina-reminder-card{padding:17px 17px 0;border-radius:21px}.sakina-reminder-actions{margin-inline:-17px;padding-inline:17px}.sakina-reminder-backdrop{padding:10px 8px calc(10px + env(safe-area-inset-bottom))}}
     `;
     document.head.appendChild(style);
   }
 
+  const SVG = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const IC = {
+    sun: SVG('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>'),
+    moon: SVG('<path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"/>'),
+    book: SVG('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>'),
+    mosque: SVG('<path d="M12 3c-3 2-5 3.8-5 6.5V21h10V9.5C17 6.8 15 5 12 3z"/><path d="M3 21V11M21 21V11M2 21h20M10 21v-4a2 2 0 0 1 4 0v4"/>'),
+    pin: SVG('<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+    ok: SVG('<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16 9.8"/>'),
+    warn: SVG('<path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.5h.01"/>'),
+    info: SVG('<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8h.01"/>'),
+    close: SVG('<path d="M6 6l12 12M18 6 6 18"/>')
+  };
+  // What the device itself has: notification permission plus whether the push service accepted
+  // this device (so reminders also arrive while Sakina is closed). Saving settings is a separate fact.
+  const PUSH_STATE = "sakina:push-state";
+  function permission() { return "Notification" in window ? Notification.permission : "unsupported"; }
+  function deviceState() {
+    if (!remindersEnabled()) return "off";
+    if (permission() !== "granted") return "saved";
+    return readJSON(PUSH_STATE, "") === "ok" ? "on" : "partial";
+  }
+  function setStatus(el, state, title, text) {
+    const box = el.querySelector("[data-status]");
+    if (!box) return;
+    const kind = state === "ok" ? "ok" : state === "warn" ? "warn" : "info";
+    box.dataset.state = kind;
+    box.innerHTML = `<span class="sakina-reminder-ic">${IC[kind]}</span><p>${title ? `<b>${title}</b>` : ""}${text || ""}</p>`;
+  }
+  // One follow-up button whose job depends on the state: test when the device is set up,
+  // retry when saving worked but turning reminders on for the device did not.
+  function setNext(el, mode) {
+    const btn = el.querySelector("[data-next]");
+    if (!btn) return;
+    btn.hidden = !mode;
+    btn.dataset.mode = mode || "";
+    btn.textContent = mode === "retry" ? T("حاول تاني", "Try again") : T("جرّب إشعار", "Send a test");
+  }
+  function showDeviceState(el) {
+    const s = deviceState();
+    if (s === "on") { setStatus(el, "ok", T("التنبيهات مفعّلة على هذا الجهاز.", "Reminders are on for this device."), T("هتوصلك حتى لو سكينة مقفول.", "They arrive even when Sakina is closed.")); setNext(el, "test"); }
+    else if (s === "partial") { setStatus(el, "warn", T("الإعدادات محفوظة، والتنبيهات شغالة وسكينة مفتوح بس.", "Settings are saved, but reminders only work while Sakina is open."), T("تسجيل الجهاز للتنبيهات وهو مقفول ما نجحش. اضغط «حاول تاني».", "This device could not be registered for reminders while Sakina is closed. Press “Try again”.")); setNext(el, "retry"); }
+    else if (s === "saved") { setStatus(el, "warn", T("الإعدادات محفوظة، لكن التنبيهات مش مفعّلة على الجهاز.", "Settings are saved, but reminders are not on for this device."), permissionText()); setNext(el, ""); }
+    else { setStatus(el, "info", "", permissionText()); setNext(el, permission() === "granted" ? "test" : ""); }
+  }
+
   function permissionText() {
     if (!("Notification" in window)) return isIOS && !isStandalone() ? T("على الآيفون: ثبّت سكينة على الشاشة الرئيسية أولًا لتفعيل الإشعارات.", "On iPhone: add Sakina to your Home Screen first to turn on notifications.") : T("المتصفح الحالي لا يتيح إشعارات الويب هنا.", "This browser does not support web notifications here.");
-    if (Notification.permission === "granted") return T("الإشعارات مسموحة على هذا الجهاز. التنبيهات أثناء فتح التطبيق تعمل الآن، وسيتم استخدام Web Push عند ربط خادم الإرسال.", "Notifications are allowed on this device. Reminders work while Sakina is open, and will also arrive when it is closed once background delivery is connected.");
+    if (Notification.permission === "granted") return T("الإشعارات مسموحة على هذا الجهاز. اختر مواعيدك ثم اضغط «حفظ وتفعيل».", "Notifications are allowed on this device. Choose your times, then press “Save and turn on”.");
     if (Notification.permission === "denied") return T("الإشعارات محظورة من إعدادات المتصفح/النظام. غيّر الإذن يدويًا ثم جرّب مرة أخرى.", "Notifications are blocked in your browser or system settings. Allow them there, then try again.");
     return T("اضغط «حفظ وتفعيل» ليظهر طلب الإذن من النظام.", "Press “Save and turn on” to see the permission prompt.");
   }
@@ -220,9 +278,9 @@
         <div class="sakina-reminder-head">
           <img src="/icon.svg?v=4" width="48" height="48" alt="">
           <div class="sakina-reminder-title"><h2>${T("تنبيهات الصلاة والأذكار", "Prayer and adhkar reminders")}</h2><p>${T("اختر ما تريد أن يذكّرك به سكينة على هذا الجهاز.", "Choose what Sakina reminds you about on this device.")}</p></div>
-          <button type="button" class="sakina-reminder-close" aria-label="${T("إغلاق", "Close")}">×</button>
+          <button type="button" class="sakina-reminder-close" aria-label="${T("إغلاق", "Close")}">${IC.close}</button>
         </div>
-        <div class="sakina-reminder-status" data-status>${permissionText()}</div>
+        <div class="sakina-reminder-status" data-status role="status" aria-live="polite"></div>
         <section class="sakina-reminder-section">
           <h3>${T("الموقع والتوقيت", "Location and timing")}</h3>
           <div class="sakina-reminder-grid">
@@ -241,17 +299,17 @@
         </section>
         <section class="sakina-reminder-section">
           <h3>${T("الأذكار", "Adhkar")}</h3>
-          <div class="sakina-reminder-adhkar"><label><input type="checkbox" data-adhkar="morning"${prefs.adhkar.morning.enabled ? " checked" : ""}> ${T("أذكار الصباح", "Morning adhkar")}</label><input type="time" data-adhkar-time="morning" value="${prefs.adhkar.morning.time}"></div>
-          <div class="sakina-reminder-adhkar"><label><input type="checkbox" data-adhkar="evening"${prefs.adhkar.evening.enabled ? " checked" : ""}> ${T("أذكار المساء", "Evening adhkar")}</label><input type="time" data-adhkar-time="evening" value="${prefs.adhkar.evening.time}"></div>
+          <div class="sakina-reminder-adhkar"><label><input type="checkbox" data-adhkar="morning"${prefs.adhkar.morning.enabled ? " checked" : ""}><span class="sakina-reminder-ic">${IC.sun}</span>${T("أذكار الصباح", "Morning adhkar")}</label><input type="time" data-adhkar-time="morning" value="${prefs.adhkar.morning.time}"></div>
+          <div class="sakina-reminder-adhkar"><label><input type="checkbox" data-adhkar="evening"${prefs.adhkar.evening.enabled ? " checked" : ""}><span class="sakina-reminder-ic">${IC.moon}</span>${T("أذكار المساء", "Evening adhkar")}</label><input type="time" data-adhkar-time="evening" value="${prefs.adhkar.evening.time}"></div>
         </section>
         <section class="sakina-reminder-section">
           <h3>${T("يوم الجمعة", "Friday")}</h3>
-          <div class="sakina-reminder-adhkar"><label><input type="checkbox" data-kahf${prefs.kahf.enabled ? " checked" : ""}> ${T("تذكير بسورة الكهف", "Surah Al-Kahf reminder")}</label><input type="time" data-kahf-time value="${prefs.kahf.time}"></div>
+          <div class="sakina-reminder-adhkar"><label><input type="checkbox" data-kahf${prefs.kahf.enabled ? " checked" : ""}><span class="sakina-reminder-ic">${IC.book}</span>${T("تذكير بسورة الكهف", "Surah Al-Kahf reminder")}</label><input type="time" data-kahf-time value="${prefs.kahf.time}"></div>
           <p class="sakina-reminder-note">${T("التنبيهات هادئة: تنبيه واحد في كل مرة، وإذا أغلقت تنبيهًا ينتظر الذكر التالي ١٥ دقيقة. تنبيه الصلاة لا يتأخر.", "Reminders stay calm: one at a time, and after you dismiss one the next adhkar reminder waits 15 minutes. Prayer reminders are never delayed.")}</p>
         </section>
         <div class="sakina-reminder-actions">
           <button type="button" class="sakina-reminder-btn primary" data-save>${T("حفظ وتفعيل", "Save and turn on")}</button>
-          <button type="button" class="sakina-reminder-btn secondary" data-test>${T("اختبار إشعار", "Test notification")}</button>
+          <button type="button" class="sakina-reminder-btn secondary" data-next hidden></button>
           <button type="button" class="sakina-reminder-btn secondary" data-disable>${T("إيقاف التنبيهات", "Turn off reminders")}</button>
         </div>
       </div>`;
@@ -260,7 +318,8 @@
     el.querySelector(".sakina-reminder-close").addEventListener("click", closeSettings);
     el.addEventListener("click", e => { if (e.target === el) closeSettings(); });
     el.querySelector("[data-save]").addEventListener("click", () => saveFromModal(el));
-    el.querySelector("[data-test]").addEventListener("click", testNotification);
+    el.querySelector("[data-next]").addEventListener("click", e => { if (e.currentTarget.dataset.mode === "retry") saveFromModal(el); else testNotification(); });
+    showDeviceState(el);
     el.querySelector("[data-disable]").addEventListener("click", disableReminders);
     track("reminder_settings_open", { permission: ("Notification" in window) ? Notification.permission : "unsupported" });
   }
@@ -302,22 +361,38 @@
   }
 
   async function saveFromModal(el) {
-    const allowed = await requestPermissionFromGesture();
-    const status = el.querySelector("[data-status]");
-    if (!allowed) {
-      if (status) status.textContent = permissionText();
-      return;
+    const btn = el.querySelector("[data-save]");
+    const label = btn.textContent;
+    try {
+      // The settings are saved first, whatever happens next with the device.
+      const prefs = collectFromModal(el);
+      savePrefs(prefs);
+      if (permission() === "default") {
+        // The system permission prompt can sit unanswered, so the button stays usable meanwhile.
+        setStatus(el, "info", T("الإعدادات اتحفظت.", "Settings saved."), T("وافق على رسالة الإشعارات اللي ظهرت عشان التنبيهات تتفعّل على الجهاز.", "Allow the notification prompt so reminders can be turned on for this device."));
+        setNext(el, "");
+      }
+      const allowed = await requestPermissionFromGesture();
+      btn.disabled = true;
+      btn.textContent = T("جارٍ التفعيل…", "Turning on…");
+      if (!allowed) {
+        showDeviceState(el);
+        track("reminders_saved", { device: "not_allowed", permission: permission() });
+        return;
+      }
+      await syncToWorker(prefs);
+      const remote = await syncRemote(prefs);
+      writeJSON(PUSH_STATE, remote ? "ok" : "failed");
+      await registerPeriodicSync();
+      scheduleForeground(prefs);
+      showDeviceState(el);
+      toast(remote ? T("التنبيهات اتفعّلت على هذا الجهاز", "Reminders are on for this device") : T("الإعدادات اتحفظت، وتفعيل الجهاز محتاج محاولة تانية", "Settings saved; turning on this device needs another try"));
+      track("reminders_enabled", { city: prefs.city, lead_minutes: prefs.leadMinutes, device: remote ? "push" : "foreground_only" });
+    } finally {
+      btn.disabled = false;
+      btn.textContent = label;
+      refreshBell();
     }
-    const prefs = collectFromModal(el);
-    savePrefs(prefs);
-    await syncToWorker(prefs);
-    await syncRemote(prefs);
-    await registerPeriodicSync();
-    scheduleForeground(prefs);
-    if (status) status.textContent = T("تم الحفظ والتفعيل على هذا الجهاز.", "Saved and turned on for this device.");
-    toast(T("تم تفعيل تنبيهات الصلاة والأذكار", "Prayer and adhkar reminders are on"));
-    track("reminders_enabled", { city: prefs.city, lead_minutes: prefs.leadMinutes });
-    setTimeout(closeSettings, 700);
   }
 
   async function disableReminders() {
@@ -331,6 +406,7 @@
     if (reg && "periodicSync" in reg) {
       try { await reg.periodicSync.unregister("sakina-reminders"); } catch (e) {}
     }
+    refreshBell();
     toast(T("تم إيقاف تنبيهات الصلاة والأذكار", "Prayer and adhkar reminders are off"));
     track("reminders_disabled");
     closeSettings();
@@ -361,8 +437,9 @@
   }
   async function syncRemote(prefs) {
     if (window.SakinaPWA && typeof window.SakinaPWA.syncPushPreferences === "function") {
-      try { await window.SakinaPWA.syncPushPreferences(prefs); } catch (e) {}
+      try { return (await window.SakinaPWA.syncPushPreferences(prefs)) === true; } catch (e) {}
     }
+    return false;
   }
   async function registerPeriodicSync() {
     const reg = await getRegistration();
@@ -516,6 +593,33 @@
       btn.dataset.sakinaBound = "1";
       btn.addEventListener("click", showSettings);
     }
+    refreshBell();
+  }
+  // The bell shows its state by shape too, not colour alone: a check badge when reminders are on
+  // for this device, an exclamation badge when they only work while Sakina is open or are not
+  // allowed yet, and no badge when they are off. The label says the same for screen readers.
+  function refreshBell() {
+    const btn = document.getElementById("remindersBtn") || document.getElementById("sakinaReminderFab");
+    if (!btn) return;
+    if (!document.getElementById("sakinaBellStyles")) {
+      const s = document.createElement("style");
+      s.id = "sakinaBellStyles";
+      s.textContent = '#remindersBtn,#sakinaReminderFab{position:relative}.sakina-bell-badge{position:absolute;top:3px;inset-inline-end:3px;width:15px;height:15px;border-radius:50%;display:grid;place-items:center;font:700 10px/1 system-ui,sans-serif;pointer-events:none;box-shadow:0 0 0 2px var(--panel,#0f2823)}.sakina-bell-badge svg{width:11px;height:11px}.sakina-bell-badge[data-state=on]{background:var(--ok,#7fc8a0);color:var(--night,#071512)}.sakina-bell-badge[data-state=warn]{background:var(--gold,#e0b45e);color:var(--gold-ink,#1f1608)}';
+      document.head.appendChild(s);
+    }
+    const s = deviceState();
+    const state = s === "on" ? "on" : s === "off" ? "" : "warn";
+    let badge = btn.querySelector(".sakina-bell-badge");
+    if (!state) { if (badge) badge.remove(); }
+    else {
+      if (!badge) { badge = document.createElement("span"); badge.className = "sakina-bell-badge"; badge.setAttribute("aria-hidden", "true"); btn.appendChild(badge); }
+      badge.dataset.state = state;
+      badge.innerHTML = state === "on" ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>' : "!";
+    }
+    const base = T("إعدادات تنبيهات الصلاة والأذكار", "Prayer and adhkar reminder settings");
+    const word = s === "on" ? T("مفعّلة", "on") : s === "off" ? T("متوقفة", "off") : T("محتاجة تفعيل", "need attention");
+    btn.setAttribute("aria-label", `${base}: ${word}`);
+    btn.title = `${T("تنبيهات الصلاة والأذكار", "Prayer and adhkar reminders")}: ${word}`;
   }
   // Same answer as getPrefs().enabled (the default is false) without building the defaults, whose
   // Intl time-zone lookup is expensive on phones; most visitors never turn reminders on.
@@ -527,7 +631,7 @@
       syncToWorker(prefs);
       if ("Notification" in window && Notification.permission === "granted") {
         registerPeriodicSync();
-        syncRemote(prefs);
+        syncRemote(prefs).then(ok => { writeJSON(PUSH_STATE, ok ? "ok" : "failed"); refreshBell(); });
         scheduleForeground(prefs);
       }
     }
@@ -543,7 +647,7 @@
     if (e.data && e.data.type === "REMINDERS_CHANGED" && remindersEnabled()) scheduleForeground();
   });
 
-  window.SakinaReminders = { showSettings, schedule: scheduleForeground, getPreferences: getPrefs };
+  window.SakinaReminders = { showSettings, schedule: scheduleForeground, getPreferences: getPrefs, refreshBell };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();
 })();

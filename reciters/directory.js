@@ -6,6 +6,12 @@
   const number = new Intl.NumberFormat("ar-EG");
   const normalize = value => value.normalize("NFKD").replace(/\p{M}/gu, "")
     .replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[\sـ]/g, "").toLowerCase();
+  /* The directory lists the reciters with their own pages; the player has the
+     full list (200+), so every search also offers to continue there. */
+  const more = document.createElement("a");
+  more.className = "directory-more";
+  more.hidden = true;
+  status.after(more);
   const entries = cards.map(card => ({ card, name: normalize(card.querySelector("b").textContent) }));
   function filter() {
     const query = normalize(input.value);
@@ -15,7 +21,14 @@
       if (!card.hidden) visible++;
     }
     status.hidden = !query;
-    status.textContent = visible ? `${number.format(visible)} نتيجة` : "مفيش قارئ بالاسم ده في الدليل. جرّب جزءًا من الاسم أو ابحث في المصحف.";
+    status.textContent = visible ? `${number.format(visible)} نتيجة` : "القارئ ده مش في الدليل، بس ممكن يكون في المشغّل.";
+    const raw = input.value.trim().slice(0, 60);
+    more.hidden = !query;
+    if (query) {
+      more.href = "/?find=" + encodeURIComponent(raw) + "#quran";
+      more.textContent = `ابحث عن «${raw}» في كل القرّاء داخل المشغّل`;
+      more.classList.toggle("is-main", !visible);
+    }
   }
   input.closest(".directory-search").hidden = false;
   input.addEventListener("input", filter);

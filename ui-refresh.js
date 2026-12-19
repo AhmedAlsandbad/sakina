@@ -33,8 +33,13 @@
     if (hint) hint.textContent = "لا تنسَ قراءة سورة الكهف والصلاة على النبي ﷺ";
   }
 
+  /* Install card: only after a first recitation has played (a new visitor
+     sees the radio first), and not for 30 days after it was closed. */
+  const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
   function installCard() {
     if (!isMobile || isStandalone()) return;
+    if (!lsGet("sakina:firstPlay") || Date.now() - Number(lsGet("sakina:installClosed") || 0) < 30 * 864e5) return;
     const home = $("#v-radio");
     const hero = $("#hero");
     if (!home || !hero) return;
@@ -55,6 +60,17 @@
         if (btn) btn.click();
         else setTimeout(() => window.SakinaPWA && window.SakinaPWA.showInstallPrompt && window.SakinaPWA.showInstallPrompt(), 500);
       }
+    });
+    let close = card.querySelector(".sakina-home-install-close");
+    if (!close) {
+      close = document.createElement("button"); close.type = "button"; close.className = "sakina-home-install-close";
+      close.setAttribute("aria-label", "إخفاء اقتراح الإضافة للشاشة الرئيسية");
+      close.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+      card.appendChild(close);
+    }
+    close.addEventListener("click", () => {
+      lsSet("sakina:installClosed", String(Date.now())); card.hidden = true;
+      if (window.sakinaTrack) window.sakinaTrack("home_install_close", { page_path: location.pathname });
     });
     if (created) hero.insertAdjacentElement("afterend", card);
     card.hidden = false;
@@ -533,8 +549,8 @@
   const SK_IC = {
     prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 6.2v11.6a.8.8 0 0 1-1.25.66L8.6 13.1a1.3 1.3 0 0 1 0-2.2l7.65-5.36a.8.8 0 0 1 1.25.66z" fill="currentColor"/><rect x="5.5" y="5.5" width="2.2" height="13" rx="1.1" fill="currentColor"/></svg>',
     next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.2v11.6a.8.8 0 0 0 1.25.66l7.65-5.36a1.3 1.3 0 0 0 0-2.2L7.75 5.54a.8.8 0 0 0-1.25.66z" fill="currentColor"/><rect x="16.3" y="5.5" width="2.2" height="13" rx="1.1" fill="currentColor"/></svg>',
-    back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.2 3.8v3.4h3.4"/><text x="12.2" y="15.4" font-size="7" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none" font-family="Readex Pro,Arial,sans-serif">15</text></svg>',
-    fwd: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.8 3.8v3.4h-3.4"/><text x="11.8" y="15.4" font-size="7" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none" font-family="Readex Pro,Arial,sans-serif">15</text></svg>',
+    back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.2 3.8v3.4h3.4"/><text x="12.2" y="15.4" font-size="7" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none" font-family="Readex Pro,Arial,sans-serif">١٥</text></svg>',
+    fwd: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.8 3.8v3.4h-3.4"/><text x="11.8" y="15.4" font-size="7" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none" font-family="Readex Pro,Arial,sans-serif">١٥</text></svg>',
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg>',
     share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11"/><path d="m7.5 7.5 4.5-4 4.5 4"/><path d="M5.5 12.5v5.2a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-5.2"/></svg>',
     speed: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16a7.5 7.5 0 1 1 15 0"/><path d="m12 16 3.5-4.5"/><path d="M4.5 19.5h15"/></svg>',
@@ -766,6 +782,10 @@
     modernizeDiscoverIcons();
     syncFriday();
     installCard();
+    if (!lsGet("sakina:firstPlay")) {
+      const first = () => { document.removeEventListener("playing", first, true); lsSet("sakina:firstPlay", String(Date.now())); installCard(); };
+      document.addEventListener("playing", first, true);
+    }
     setupSleepCountdown();
     makePlayerFriendlier();
     setupLockscreenArtwork();

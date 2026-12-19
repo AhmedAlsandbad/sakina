@@ -1,0 +1,157 @@
+/* sakina-tools.js: mushaf overlay, ayah search, memorising repeat, khatma
+   card, tasbih, qibla, ayah images. Loaded after first paint. */
+
+/* ---- shared card ---- */
+.st-card{display:block;margin:0 0 16px;padding:14px 16px;border:1px solid var(--rule);border-radius:18px;background:var(--panel);color:var(--ink)}
+.st-card h3{margin:0 0 8px;font-family:var(--f-display);font-size:1.12rem;color:var(--gold)}
+.st-launch{display:flex;align-items:center;gap:12px;width:100%;text-align:start;min-height:64px;border-color:color-mix(in srgb,var(--gold) 40%,var(--rule));background:color-mix(in srgb,var(--gold) 6%,var(--panel))}
+.st-launch:hover{border-color:var(--gold)}
+.st-launch-ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--panel-2);color:var(--gold);border:1px solid var(--rule)}
+.st-launch-copy{flex:1;min-width:0;display:grid}
+.st-launch-copy b{font-family:var(--f-display);font-size:1.12rem;line-height:1.5;color:var(--gold)}
+.st-launch-copy small{color:var(--dim);font-size:.82rem}
+.st-launch-go{font-size:1.5rem;color:var(--dim)}
+
+/* ---- modal ---- */
+.st-modal{position:fixed;inset:0;z-index:55;display:flex;align-items:flex-end;justify-content:center}
+.st-modal-scrim{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;transition:opacity .2s}
+.st-modal-box{position:relative;width:100%;max-width:560px;max-height:calc(100dvh - 40px);overflow:auto;overscroll-behavior:contain;background:var(--night);border:1px solid var(--rule);border-bottom:0;border-radius:22px 22px 0 0;padding:6px 18px calc(20px + env(safe-area-inset-bottom,0px));transform:translateY(24px);opacity:0;transition:transform .25s var(--ease,ease),opacity .2s}
+.st-modal.show .st-modal-scrim{opacity:1}
+.st-modal.show .st-modal-box{transform:none;opacity:1}
+.st-modal-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0 8px;background:var(--night)}
+.st-modal-head h2{margin:0;font-family:var(--f-display);font-size:1.3rem;color:var(--gold)}
+.st-x{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);font-size:1.5rem;line-height:1;color:var(--ink)}
+@media (min-width:700px){.st-modal{align-items:center}.st-modal-box{border-radius:22px;border-bottom:1px solid var(--rule)}}
+
+/* ---- 1. mushaf overlay ---- */
+.mo{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;background:var(--night)}
+.mo-bar{flex:none;display:flex;align-items:center;gap:12px;padding:calc(6px + env(safe-area-inset-top,0px)) 12px 6px;border-bottom:1px solid var(--rule);background:var(--night)}
+.mo-bar b{font-family:var(--f-display);font-size:1.15rem;color:var(--gold)}
+.mo-back{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 14px 0 10px;border:1px solid var(--rule);border-radius:999px;color:var(--ink);font-size:.92rem}
+.mo-note{margin-inline-start:auto;color:var(--dim);font-size:.78rem}
+.mo-body{position:relative;flex:1;min-height:0}
+.mo-body iframe{display:block;width:100%;height:100%;border:0;background:var(--night);opacity:0;transition:opacity .2s}
+.mo.ready .mo-body iframe{opacity:1}
+.mo-load{position:absolute;inset:40% 0 auto;text-align:center;color:var(--dim);margin:0}
+.mo.ready .mo-load{display:none}
+body.mushaf-open{overflow:hidden}
+body.mushaf-open #dock{z-index:46}
+body.mushaf-open .toast{z-index:60}
+
+/* ---- 2. ayah search ---- */
+.qs{padding:12px 14px 6px}
+.qs .search{margin-bottom:6px}
+.qs-status{margin:0 2px 6px;color:var(--dim);font-size:.85rem;min-height:0}
+.qs-status:empty{display:none}
+.qs-list{list-style:none;margin:0;padding:0}
+.qs-item{padding:12px 2px;border-top:1px solid var(--rule)}
+.qs-ref{color:var(--gold);font-size:.82rem;margin-bottom:4px}
+.qs-text{margin:0 0 8px;font-family:var(--f-quran);font-size:1.4rem;line-height:2.1;color:var(--ink)}
+.qs-text mark{background:color-mix(in srgb,var(--gold) 28%,transparent);color:inherit;border-radius:4px;padding:0 1px}
+.qs-acts{display:flex;flex-wrap:wrap;gap:6px}
+.qs-acts .chip{padding:5px 12px;font-size:.8rem}
+.qs-more{margin:10px auto 8px}
+
+/* ---- 3. memorising repeat ---- */
+.mz{display:grid;gap:12px}
+.mz-f{display:grid;gap:4px;color:var(--dim);font-size:.85rem}
+.mz-f select,.mz-f input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--rule);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;font-size:1rem}
+.mz-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mz-preview{margin:0;padding:10px 12px;border-radius:14px;background:var(--panel);font-family:var(--f-quran);font-size:1.3rem;line-height:2.1;max-height:220px;overflow:auto}
+.mz-preview:empty{display:none}
+.mz-n{color:var(--gold);font-family:var(--f-body);font-size:.8rem}
+.mz-reciter{margin:-4px 2px 0;font-size:.85rem}
+.mz-note{padding:10px 12px;border:1px solid color-mix(in srgb,var(--live) 50%,var(--rule));border-radius:14px}
+.mz-note p{margin:0 0 8px;font-size:.88rem}
+.mz-acts{display:flex;flex-wrap:wrap;gap:8px}
+.mz-status{margin:0;color:var(--gold);font-size:.9rem}
+.mz-status:empty{display:none}
+#sheet .sh-memo{margin:0 4px 14px;min-height:44px;padding:8px 18px;display:inline-flex;align-items:center;gap:6px}
+#sheet .sh-memo.on{border-color:var(--gold);color:var(--gold);background:var(--panel-2)}
+
+/* ---- 4. khatma ---- */
+.kh-intro{display:flex;align-items:center;gap:12px}
+.kh-intro>div{flex:1;min-width:0;display:grid}
+.kh-intro b,.kh-top b,.kh-h{font-family:var(--f-display);font-size:1.12rem;color:var(--gold)}
+.kh-intro small{color:var(--dim);font-size:.82rem}
+.kh-h{display:block;margin-bottom:8px}
+.kh-calc{margin:0 0 8px;font-size:.85rem}
+.kh-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.kh-top .dim{font-size:.8rem}
+.kh-bar{display:block;width:100%;margin-bottom:10px}
+.kh-msg,.kh-done{margin:0 0 10px;font-size:.92rem}
+.kh-msg.ok,.kh-done{color:var(--ok)}
+.kh-msg.late{color:var(--ink)}
+.kh-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.kh-acts .link-btn{margin-inline-start:auto}
+
+/* ---- 5a. tasbih ---- */
+.tb-presets{flex-wrap:wrap;overflow:visible}
+.tb-btn{position:relative;display:grid;place-items:center;align-content:center;gap:2px;width:min(260px,70vw);aspect-ratio:1;margin:10px auto 4px;border-radius:50%;background:radial-gradient(circle at 50% 35%,var(--panel-2),var(--panel));border:1px solid var(--rule);color:var(--ink);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.tb-btn:active{transform:scale(.98)}
+.tb-dhikr{max-width:78%;font-family:var(--f-display);font-size:1.15rem;line-height:1.5;color:var(--gold);text-align:center}
+.tb-n{font-size:3.2rem;line-height:1.1;font-weight:500}
+.tb-n.pop{animation:tbPop .18s ease-out}
+@keyframes tbPop{from{transform:scale(1.12)}to{transform:none}}
+.tb-goal{color:var(--dim);font-size:.85rem;min-height:1.2em}
+.tb-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none}
+.tb-ring circle{fill:none;stroke:var(--rule);stroke-width:3}
+.tb-ring .tb-arc{stroke:var(--gold);stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray .2s}
+.tb-hint{text-align:center;margin:0 0 10px;font-size:.82rem}
+.tb-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.tb-row .chips{margin:0;padding:0}
+.tb-row .link-btn{margin-inline-start:auto}
+.tb-seq{white-space:normal;text-align:start;height:auto;line-height:1.5;padding:8px 14px}
+.tb-total{margin:10px 0 0;font-size:.85rem}
+
+/* ---- 5b. qibla ---- */
+.qb-body{display:flex;align-items:center;gap:16px}
+.qb-dial{flex:none;width:150px;height:150px}
+.qb-dial svg{width:100%;height:100%;overflow:visible}
+.qb-ring{fill:var(--panel-2);stroke:var(--rule);stroke-width:2}
+.qb-rose line{stroke:var(--dim);stroke-width:2}
+.qb-rose text{fill:var(--dim);font:500 15px var(--f-body)}
+.qb-rose text:first-of-type{fill:var(--live)}
+.qb-rose,.qb-needle{transition:transform .25s linear}
+.qb-needle path{fill:var(--gold)}
+.qb-needle rect{fill:var(--ink);stroke:var(--gold);stroke-width:2}
+.qb-hub{fill:var(--gold)}
+.qb.aligned .qb-ring{stroke:var(--ok);stroke-width:4}
+.qb-info{flex:1;min-width:0}
+.qb-main{margin:0 0 4px}
+.qb-main b{color:var(--gold)}
+.qb-sub{margin:0 0 10px;font-size:.85rem}
+.qb-acts{display:flex;flex-wrap:wrap;gap:8px}
+.qb-note{margin:8px 0 0;font-size:.82rem}
+.qb-note:empty{display:none}
+.qb.aligned .qb-note{color:var(--ok)}
+@media (max-width:480px){.qb-body{flex-direction:column;align-items:stretch}.qb-dial{margin:0 auto}}
+
+/* ---- 6. ayah image ---- */
+.ai-frame{display:grid;place-items:center;min-height:200px;border-radius:16px;background:var(--panel);overflow:hidden;margin-bottom:12px}
+.ai-frame img{display:block;width:100%;height:auto;max-height:62dvh;object-fit:contain}
+.ai-wait{color:var(--dim);margin:0}
+.ai-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+
+/* tafsir panel actions */
+.st-tafsir-acts{margin:10px 0 4px}
+
+/* Reciter header: show the same photo as the player. */
+html #recAvatar.has-photo{padding:0;overflow:hidden;background:var(--panel)}
+html #recAvatar.has-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:50%;display:block}
+
+/* Offline surahs */
+html #sheet .sh-off{margin:0 4px 14px;min-height:44px;padding:8px 16px;display:inline-flex;align-items:center;gap:6px}
+html #sheet .sh-off.on{border-color:var(--gold);color:var(--gold)}
+.off-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.off-top b{font-family:var(--f-display);font-size:1.08rem;color:var(--gold)}
+.off-top small{font-size:.78rem}
+.off-list{display:grid;gap:6px}
+.off-row{display:flex;align-items:center;gap:6px;border:1px solid var(--rule);border-radius:14px;background:color-mix(in srgb,var(--ink) 3%,transparent)}
+.off-row.on{border-color:color-mix(in srgb,var(--gold) 55%,var(--rule))}
+.off-play{flex:1;min-width:0;min-height:52px;display:grid;gap:1px;padding:8px 12px;border:0;background:none;color:var(--ink);text-align:start;font:inherit;cursor:pointer}
+.off-play b{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.off-play small{font-size:.74rem;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.off-del{flex:0 0 44px;width:44px;height:44px;margin-inline-end:4px;border:0;border-radius:12px;background:none;color:var(--dim);display:grid;place-items:center;cursor:pointer}
+.off-del:hover{color:#e0697a}
+#offlineCard[hidden]{display:none}
