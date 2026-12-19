@@ -61,20 +61,20 @@
     var day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60e3) / 864e5);
     var ref = AYAT[day % AYAT.length], s = ref[0], a = ref[1], name = NAMES[s - 1];
     $("#ayahDayRef").textContent = "سورة " + name + " · الآية " + ard(a);
-    var read = $("#ayahDayRead"); read.href = "/surahs/" + SLUGS[s - 1] + "/#ayah-" + a;
-    getJSON("/quran-text/" + pad(s) + ".json", "qt" + s, 720).then(function (d) {
+    var read = $("#ayahDayRead"); read.href = "/AhmedAlsandbad/sakina/preview-tilawah-2/surahs/" + SLUGS[s - 1] + "/#ayah-" + a;
+    getJSON("/AhmedAlsandbad/sakina/preview-tilawah-2/quran-text/" + pad(s) + ".json", "qt" + s, 720).then(function (d) {
       var t = d.ayahs[a - 1] || "";
       if (a === 1 && s !== 1) t = t.replace(/^بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\s*/, "");
       $("#ayahDayText").textContent = t + " ﴿" + ard(a) + "﴾";
       $("#ayahDayPlay").disabled = false;
     }).catch(function () { $("#ayahDayText").textContent = "تعذّر تحميل الآية الآن."; });
-    getJSON("https://api.alquran.cloud/v1/ayah/" + s + ":" + a + "/ar.muyassar", "tf" + s + ":" + a, 720).then(function (d) {
+    getJSON("https://api.alquran.cloud/v1/ayah/" + s + ":" + a + "/AhmedAlsandbad/sakina/preview-tilawah-2/ar.muyassar", "tf" + s + ":" + a, 720).then(function (d) {
       var t = d && d.data && d.data.text; if (!t) return;
       var el = $("#ayahDayTafsir"); el.textContent = t; el.hidden = false;
     }).catch(function () {});
     $("#ayahDayPlay").onclick = function () {
       var b = this; b.disabled = true;
-      getJSON("https://api.alquran.cloud/v1/ayah/" + s + ":" + a + "/ar.alafasy", "au" + s + ":" + a, 720).then(function (d) {
+      getJSON("https://api.alquran.cloud/v1/ayah/" + s + ":" + a + "/AhmedAlsandbad/sakina/preview-tilawah-2/ar.alafasy", "au" + s + ":" + a, 720).then(function (d) {
         b.disabled = false;
         var url = d && d.data && d.data.audio; if (!url) throw new Error("no audio");
         app.playItems([{ kind: "file", key: "ayahday:" + s + ":" + a, title: "سورة " + name + " · الآية " + ard(a), sub: "مشاري العفاسي", eyebrow: "آية اليوم", url: url }], 0);

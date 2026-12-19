@@ -53,7 +53,7 @@
     return n >= 1 && n <= 114 ? n : 0;
   }
   function codeOf(it) {
-    var m = String((it && it.url) || "").match(/cdn\.mp3quran\.net\/audio\/(.+?)\/\d{3}\.mp3(?:[?#]|$)/);
+    var m = String((it && it.url) || "").match(/AhmedAlsandbad/sakina/preview-tilawah-2/cdn\.mp3quran\.net\/audio\/(.+?)\/\d{3}\.mp3(?:[?#]|$)/);
     return m ? m[1] : "";
   }
   function currentItem() {
@@ -109,7 +109,7 @@
       scrollEl.addEventListener(ev, onManualScroll, { passive: true });
     });
     scrollEl.addEventListener("keydown", function (e) {
-      if (/Arrow|Page|Home|End| /.test(e.key)) onManualScroll();
+      if (/AhmedAlsandbad/sakina/preview-tilawah-2/Arrow|Page|Home|End| /.test(e.key)) onManualScroll();
     });
   }
 
@@ -214,7 +214,7 @@
 
   function fetchText(n) {
     if (textCache.has(n)) return Promise.resolve(textCache.get(n));
-    var url = "/quran-text/" + String(n).padStart(3, "0") + ".json?v=1";
+    var url = "/AhmedAlsandbad/sakina/preview-tilawah-2/quran-text/" + String(n).padStart(3, "0") + ".json?v=1";
     return fetch(url, { signal: AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) {
@@ -263,7 +263,7 @@
     } catch (e) {}
     var url = "https://api.mp3quran.net/v4/recitations/" +
       code.split("/").map(encodeURIComponent).join("/") +
-      "/surahs/" + n + "/ayah-timings";
+      "/AhmedAlsandbad/sakina/preview-tilawah-2/surahs/" + n + "/AhmedAlsandbad/sakina/preview-tilawah-2/ayah-timings";
     return fetch(url, { signal: AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (payload) {
