@@ -202,3 +202,26 @@ html[lang="en"] .box>.sp .sp-state,html[lang="en"] .box>.sp .sp-live{line-height
 .surah-find input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .surah-find-none{margin:.6rem 0 0;color:var(--dim)}
 #surahGrid .card[hidden]{display:none}
+
+/* Reciter pages: hero with the reciter's photo (or a gold monogram) and a short bio,
+   then the whole mushaf in their voice (seo-core.js recAll). */
+.rec-hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin-bottom:6px}
+.rec-hero-art{width:112px;height:112px;border-radius:50%;padding:4px;background:conic-gradient(from 210deg,var(--gold),color-mix(in srgb,var(--gold) 35%,transparent),var(--gold));display:block;flex:none}
+.rec-hero-art img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 22%;border:3px solid var(--panel);display:block}
+.rec-hero-mono{display:grid;place-items:center;font-family:var(--f-display);font-size:2.6rem;color:var(--gold)}
+.rec-hero .seo-head{margin:0}.rec-bio{color:var(--ink);line-height:1.9}.rec-bio-src{font-size:.75rem;color:var(--dim)}.rec-bio-src a{color:var(--gold)}
+@media(max-width:560px){.rec-hero{grid-template-columns:1fr;justify-items:center;text-align:center}.rec-hero-art{width:104px;height:104px}}
+.rec-all-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}.rec-all-head h2{margin:0}
+.rec-play-all{display:inline-flex;align-items:center;gap:6px}.rec-play-all svg{width:14px;height:14px}
+.rec-now{margin:10px 0 0;color:var(--gold);font-weight:600}
+.rec-surahs{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;max-height:420px;overflow:auto;padding-inline-end:4px}
+.rec-surahs button{width:100%;display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 10px;border:1px solid var(--rule);border-radius:14px;background:var(--panel);color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.rec-surahs button:hover,.rec-surahs button.on{border-color:var(--gold)}.rec-surahs button.on{background:color-mix(in srgb,var(--gold) 14%,var(--panel))}
+.rec-surahs button.na{opacity:.45;cursor:not-allowed;text-decoration:line-through}
+.rec-n{min-width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--gold) 12%,var(--panel));color:var(--gold);font-size:.75rem}
+.rec-all-note{margin:10px 0 0;font-size:.78rem;color:var(--dim)}
+/* Surah index order tabs (seo-core.js surahTabs) */
+.surah-tabs{margin:14px 0 10px}.surah-tabs .chip[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+.juz-list{display:grid;gap:12px;margin-top:6px}.juz-item{padding:14px;border:1px solid var(--rule);border-radius:18px;background:var(--panel)}.juz-item h2{margin:0;font-size:1.1rem}.juz-item p{margin:4px 0 8px;color:var(--dim);font-size:.82rem}
+.juz-item .links{display:flex;flex-wrap:wrap;gap:6px}.juz-item .links a{padding:4px 12px;border:1px solid var(--rule);border-radius:999px;color:var(--ink);text-decoration:none;font-size:.85rem}.juz-item .links a:hover{border-color:var(--gold)}
+#surahGrid .rev-n{display:block;font-size:.72rem;color:var(--gold);margin-top:2px}

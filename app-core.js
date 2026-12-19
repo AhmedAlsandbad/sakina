@@ -340,11 +340,30 @@ function start(it) {
   if (it.kind === "file" && P.onTrack) P.onTrack(it);
   if (P.cur.onStart) P.cur.onStart();
 }
+/* A few live stations (Abu Dhabi, Oman) only stream as HLS (.m3u8). Safari, iOS and
+   Android Chrome play that natively; elsewhere hls.js loads on first use only. */
+let hlsInst = null, hlsLib = null;
+function hlsDetach() { if (hlsInst) { try { hlsInst.destroy(); } catch (e) {} hlsInst = null; } }
+function hlsAttach(url, epoch) {
+  const go = () => {
+    if (epoch !== playbackEpoch) return;
+    if (!window.Hls || !window.Hls.isSupported()) { fail(); return; }
+    hlsInst = new window.Hls({ lowLatencyMode: false });
+    hlsInst.on(window.Hls.Events.ERROR, (_, d) => { if (d && d.fatal && epoch === playbackEpoch) fail(); });
+    hlsInst.loadSource(url); hlsInst.attachMedia(audio);
+    const p = audio.play(); if (p) p.catch(err => { if (epoch !== playbackEpoch) return; if (err && err.name === "NotAllowedError") { P.want = false; paint("idle"); } });
+  };
+  if (window.Hls) { go(); return; }
+  if (!hlsLib) hlsLib = new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.light.min.js"; sc.crossOrigin = "anonymous"; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
+  hlsLib.then(go, () => { hlsLib = null; if (epoch === playbackEpoch) fail(); });
+}
 function load(fresh) {
   clearTimeout(P.stallT); P.want = true;
   const it = P.cur, epoch = playbackEpoch;
   /* A surah the listener saved for offline plays from the device (sakina-tools.js). */
   const local = it.kind === "file" && window.sakinaTools && window.sakinaTools.offlineSrc ? window.sakinaTools.offlineSrc(it.url) : "";
+  hlsDetach();
+  if (it.kind === "live" && /\.m3u8(\?|$)/.test(it.url) && !audio.canPlayType("application/vnd.apple.mpegurl")) { hlsAttach(it.url, epoch); paint("loading"); return; }
   audio.src = it.kind === "live" ? it.url + (it.url.includes("?") ? "&" : "?") + "t=" + Date.now() : local || it.url;
   audio.playbackRate = it.kind === "live" ? 1 : +($("#rate").value || 1);
   if (fresh && it.kind === "file") {
@@ -780,13 +799,16 @@ window.addEventListener("popstate", e => {
 /* =========================================================
    RADIO
    ========================================================= */
+/* Station emblem: the city's first letter (without «ال») in the gold seal on each card;
+   scripts/prerender_stations.py applies the same rule to the pre-rendered cards. */
+const stEmblem = n => (n.startsWith("ال") && n.length > 3 ? n.slice(2) : n).slice(0, 1);
 const stationItem = s => ({ kind: "live", key: "st:" + s.id, title: s.full, sub: s.note, eyebrow: "بث مباشر · " + s.tag, url: s.url });
 let RADIOS = [], radShown = 12;
 const INIT = {};
 INIT.radio = () => {
   $("#stations").innerHTML = STATIONS.map(s => `
     <div class="station-fav"><button class="st" data-key="st:${s.id}" data-st="${s.id}">
-      <span class="sr-only">تشغيل </span><span class="flag">${s.tag}</span><h3>${s.name}</h3><small>${s.note}</small>
+      <span class="sr-only">تشغيل </span><span class="st-emblem" aria-hidden="true">${stEmblem(s.name)}</span><span class="flag">${s.tag}</span><h3>${s.name}</h3><small>${s.note}</small>
       <span class="mini pi">${IC.play}</span>
     </button>${favoriteButton("station", s.id, s.full)}</div>`).join("");
   $("#stations").onclick = e => { const f = e.target.closest("[data-fav-kind]"); if (f) { toggleFavorite(f.dataset.favKind, f.dataset.favId); const s = STATIONS.find(x => x.id === f.dataset.favId); if (s) f.outerHTML = favoriteButton("station", s.id, s.full); if (radioFavOnly) renderRadios(); return; } const b = e.target.closest("[data-st]"); if (!b) return;
@@ -2109,6 +2131,8 @@ window.sakinaApp = {
 };
 { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=dbbe77e6"; document.head.appendChild(l);
   const t = document.createElement("script"); t.src = "/sakina-tools.js?v=4babd782"; t.async = true; document.head.appendChild(t); }
+/* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=c62644c7"; h.async = true; document.head.appendChild(h); }
 
 /* boot */
 /* Don't force "#radio" into a clean URL: radio is the default view, so a
