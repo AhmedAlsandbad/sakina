@@ -35,11 +35,18 @@ def stations() -> list[dict]:
     return out
 
 
+def emblem(name: str) -> str:
+    """First letter of the city name (without «ال»), the same rule app-core.js uses."""
+    n = name[2:] if name.startswith("ال") and len(name) > 3 else name
+    return n[:1]
+
+
 def render() -> str:
     cards = "".join(
         '<div class="station-fav"><button class="st" data-key="st:{id}" data-st="{id}"><span class="sr-only">تشغيل </span>'
-        '<span class="flag">{tag}</span><h3>{name}</h3><small>{note}</small><span class="mini pi">'
+        '<span class="st-emblem" aria-hidden="true">{initial}</span><span class="flag">{tag}</span><h3>{name}</h3><small>{note}</small><span class="mini pi">'
         '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l11.5-7z"/></svg></span></button></div>'.format(
+            initial=html.escape(emblem(s.get("name", ""))),
             **{k: html.escape(s.get(k, "")) for k in ("id", "tag", "name", "note")})
         for s in stations()
     )
