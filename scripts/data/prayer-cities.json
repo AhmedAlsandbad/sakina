@@ -5,8 +5,11 @@
   "recommendation": "For new cities call timings by coordinates (not timingsByCity): Jerusalem by-city geocoding returned wrong timezone in test; coordinates endpoint avoids name ambiguity. Asr school: Aladhan default standard (Shafi'i) — Sakina pages currently don't set school; keep consistent or decide explicitly for Hanafi-majority cities (none proposed are).",
   "counts": {
    "existing": 12,
-   "proposed": 12
-  }
+   "proposed": 12,
+   "added_2026_12_20": 12,
+   "total": 36
+  },
+  "expansion_2026_12_20": "12 cities added (24 -> 36). school: AlAdhan Asr school (0 standard, 1 Hanafi); London and Istanbul use Hanafi Asr and say so on their pages. All other cities keep the standard school used by the existing 24."
  },
  "existing": [
   {
@@ -587,6 +590,271 @@
     "fajr_sample": "05:50",
     "note": "Aladhan meta latitude/longitude returned placeholder 8.8888888/7.7777777 for all cities — do not use meta coords; use coordinates above with /v1/timings/{date}?latitude=&longitude=&method="
    }
+  }
+ ],
+ "added_2026_12_20": [
+  {
+   "slug": "london",
+   "name_ar": "لندن",
+   "city_en": "London",
+   "country_en": "United Kingdom",
+   "aladhan_method": {
+    "id": 15,
+    "key": "MOONSIGHTING",
+    "name_en": "Moonsighting Committee Worldwide (Moonsighting.com)",
+    "params": {
+     "shafaq": "general"
+    }
+   },
+   "school": 1,
+   "timezone": "Europe/London",
+   "latitude": 51.5074456,
+   "longitude": -0.1277653,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL), retrieved 2026-12-20",
+   "method_confidence": "verified 2026-12-20: method id/params from GET https://api.aladhan.com/v1/methods; timezone confirmed in AlAdhan timings meta for these coordinates",
+   "method_rationale": "Moonsighting Committee is the UK convention (seasonal Fajr/Isha limits suit high latitude); Hanafi Asr as in most London mosques. London Unified Timetable is observational and not an AlAdhan method, so times may differ from it."
+  },
+  {
+   "slug": "new-york",
+   "name_ar": "نيويورك",
+   "city_en": "New York",
+   "country_en": "United States",
+   "aladhan_method": {
+    "id": 2,
+    "key": "ISNA",
+    "name_en": "Islamic Society of North America (ISNA)",
+    "params": {
+     "Fajr": 15,
+     "Isha": 15
+    }
+   },
+   "school": 0,
+   "timezone": "America/New_York",
+   "latitude": 40.7127281,
+   "longitude": -74.0060152,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL), retrieved 2026-12-20",
+   "method_confidence": "verified 2026-12-20: method id/params from GET https://api.aladhan.com/v1/methods; timezone confirmed in AlAdhan timings meta for these coordinates",
+   "method_rationale": "ISNA is the North America method."
+  },
+  {
+   "slug": "toronto",
+   "name_ar": "تورونتو",
+   "city_en": "Toronto",
+   "country_en": "Canada",
+   "aladhan_method": {
+    "id": 2,
+    "key": "ISNA",
+    "name_en": "Islamic Society of North America (ISNA)",
+    "params": {
+     "Fajr": 15,
+     "Isha": 15
+    }
+   },
+   "school": 0,
+   "timezone": "America/Toronto",
+   "latitude": 43.6534817,
+   "longitude": -79.3839347,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL), retrieved 2026-12-20",
+   "method_confidence": "verified 2026-12-20: method id/params from GET https://api.aladhan.com/v1/methods; timezone confirmed in AlAdhan timings meta for these coordinates",
+   "method_rationale": "ISNA is the North America method."
+  },
+  {
+   "slug": "paris",
+   "name_ar": "باريس",
+   "city_en": "Paris",
+   "country_en": "France",
+   "aladhan_method": {
+    "id": 12,
+    "key": "FRANCE",
+    "name_en": "Union Organization Islamic de France",
+    "params": {
+     "Fajr": 12,
+     "Isha": 12
+    }
+   },
+   "school": 0,
+   "timezone": "Europe/Paris",
+   "latitude": 48.8534951,
+   "longitude": 2.3483915,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL), retrieved 2026-12-20",
+   "method_confidence": "verified 2026-12-20: method id/params from GET https://api.aladhan.com/v1/methods; timezone confirmed in AlAdhan timings meta for these coordinates",
+   "method_rationale": "Union Organization Islamic de France method for France."
+  },
+  {
+   "slug": "istanbul",
+   "name_ar": "إسطنبول",
+   "city_en": "Istanbul",
+   "country_en": "Türkiye",
+   "aladhan_method": {
+    "id": 13,
+    "key": "TURKEY",
+    "name_en": "Diyanet İşleri Başkanlığı, Turkey (experimental)",
+    "params": {
+     "Fajr": 18,
+     "Isha": 17
+    }
+   },
+   "school": 1,
+   "timezone": "Europe/Istanbul",
+   "latitude": 41.006381,
+   "longitude": 28.9758715,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL), retrieved 2026-12-20",
+   "method_confidence": "verified 2026-12-20: method id/params from GET https://api.aladhan.com/v1/methods; timezone confirmed in AlAdhan timings meta for these coordinates",
+   "method_rationale": "Diyanet method for Türkiye; Hanafi Asr."
+  },
+  {
+   "slug": "kuala-lumpur",
+   "name_ar": "كوالالمبور",
+   "city_en": "Kuala Lumpur",
+   "country_en": "Malaysia",
+   "aladhan_method": {
+    "id": 17,
+    "key": "JAKIM",
+    "name_en": "Jabatan Kemajuan Islam Malaysia (JAKIM)",
+    "params": {
+     "Fajr": 20,
+     "Isha": 18
+    }
+   },
+   "school": 0,
+   "timezone": "Asia/Kuala_Lumpur",
+   "latitude": 3.1516964,
+   "longitude": 101.6942371,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL), retrieved 2026-12-20",
+   "method_confidence": "verified 2026-12-20: method id/params from GET https://api.aladhan.com/v1/methods; timezone confirmed in AlAdhan timings meta for these coordinates",
+   "method_rationale": "JAKIM method for Malaysia."
+  },
+  {
+   "slug": "rabat",
+   "name_ar": "الرباط",
+   "city_en": "Rabat",
+   "country_en": "Morocco",
+   "aladhan_method": {
+    "id": 21,
+    "key": "MOROCCO",
+    "name_en": "Morocco",
+    "params": {
+     "Fajr": 19,
+     "Isha": 17
+    }
+   },
+   "school": 0,
+   "timezone": "Africa/Casablanca",
+   "latitude": 34.0218454,
+   "longitude": -6.8408929,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL), retrieved 2026-12-20",
+   "method_confidence": "verified 2026-12-20: method id/params from GET https://api.aladhan.com/v1/methods; timezone confirmed in AlAdhan timings meta for these coordinates",
+   "method_rationale": "Morocco method, as Casablanca."
+  },
+  {
+   "slug": "oran",
+   "name_ar": "وهران",
+   "city_en": "Oran",
+   "country_en": "Algeria",
+   "aladhan_method": {
+    "id": 19,
+    "key": "ALGERIA",
+    "name_en": "Algeria",
+    "params": {
+     "Fajr": 18,
+     "Isha": 17
+    }
+   },
+   "school": 0,
+   "timezone": "Africa/Algiers",
+   "latitude": 35.7044415,
+   "longitude": -0.6502981,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL), retrieved 2026-12-20",
+   "method_confidence": "verified 2026-12-20: method id/params from GET https://api.aladhan.com/v1/methods; timezone confirmed in AlAdhan timings meta for these coordinates",
+   "method_rationale": "Algeria method, as Algiers."
+  },
+  {
+   "slug": "khartoum",
+   "name_ar": "الخرطوم",
+   "city_en": "Khartoum",
+   "country_en": "Sudan",
+   "aladhan_method": {
+    "id": 5,
+    "key": "EGYPT",
+    "name_en": "Egyptian General Authority of Survey",
+    "params": {
+     "Fajr": 19.5,
+     "Isha": 17.5
+    }
+   },
+   "school": 0,
+   "timezone": "Africa/Khartoum",
+   "latitude": 15.5635972,
+   "longitude": 32.5349123,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL), retrieved 2026-12-20",
+   "method_confidence": "verified 2026-12-20: method id/params from GET https://api.aladhan.com/v1/methods; timezone confirmed in AlAdhan timings meta for these coordinates",
+   "method_rationale": "Egyptian General Authority method is the convention listed for Sudan in method-by-country tables."
+  },
+  {
+   "slug": "gaza",
+   "name_ar": "غزة",
+   "city_en": "Gaza",
+   "country_en": "Palestine",
+   "aladhan_method": {
+    "id": 5,
+    "key": "EGYPT",
+    "name_en": "Egyptian General Authority of Survey",
+    "params": {
+     "Fajr": 19.5,
+     "Isha": 17.5
+    }
+   },
+   "school": 0,
+   "timezone": "Asia/Gaza",
+   "latitude": 31.5220547,
+   "longitude": 34.451318,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL), retrieved 2026-12-20",
+   "method_confidence": "verified 2026-12-20: method id/params from GET https://api.aladhan.com/v1/methods; timezone confirmed in AlAdhan timings meta for these coordinates",
+   "method_rationale": "Same Egyptian method as the existing Jerusalem page, for consistency across Palestine pages."
+  },
+  {
+   "slug": "tanta",
+   "name_ar": "طنطا",
+   "city_en": "Tanta",
+   "country_en": "Egypt",
+   "aladhan_method": {
+    "id": 5,
+    "key": "EGYPT",
+    "name_en": "Egyptian General Authority of Survey",
+    "params": {
+     "Fajr": 19.5,
+     "Isha": 17.5
+    }
+   },
+   "school": 0,
+   "timezone": "Africa/Cairo",
+   "latitude": 30.7833666,
+   "longitude": 30.9982536,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL), retrieved 2026-12-20",
+   "method_confidence": "verified 2026-12-20: method id/params from GET https://api.aladhan.com/v1/methods; timezone confirmed in AlAdhan timings meta for these coordinates",
+   "method_rationale": "Egyptian General Authority method, as other Egyptian cities."
+  },
+  {
+   "slug": "al-ain",
+   "name_ar": "العين",
+   "city_en": "Al Ain",
+   "country_en": "United Arab Emirates",
+   "aladhan_method": {
+    "id": 16,
+    "key": "DUBAI",
+    "name_en": "Dubai (experimental)",
+    "params": {
+     "Fajr": 18.2,
+     "Isha": 18.2
+    }
+   },
+   "school": 0,
+   "timezone": "Asia/Dubai",
+   "latitude": 24.2248697,
+   "longitude": 55.7452211,
+   "coordinates_source": "OpenStreetMap Nominatim (ODbL), retrieved 2026-12-20",
+   "method_confidence": "verified 2026-12-20: method id/params from GET https://api.aladhan.com/v1/methods; timezone confirmed in AlAdhan timings meta for these coordinates",
+   "method_rationale": "Dubai method, as other UAE cities."
   }
  ]
 }

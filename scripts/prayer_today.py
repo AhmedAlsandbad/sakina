@@ -31,12 +31,13 @@ DATA = ROOT / "scripts" / "data"
 OUT = DATA / "prayer-times.json"
 PRAYERS = ("Fajr", "Dhuhr", "Asr", "Maghrib", "Isha")
 HHMM = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
-API = "https://api.aladhan.com/v1/calendar/{y}/{m}?latitude={lat}&longitude={lng}&method={method}"
+API = ("https://api.aladhan.com/v1/calendar/{y}/{m}?latitude={lat}&longitude={lng}"
+       "&method={method}&school={school}")
 
 
 def cities() -> list[dict]:
     raw = json.loads((DATA / "prayer-cities.json").read_text(encoding="utf-8"))
-    return raw["existing"] + raw["proposed"]
+    return raw["existing"] + raw["proposed"] + raw.get("added_2026_12_20", [])
 
 
 def local_date(tz: str, now: datetime) -> str:
@@ -129,9 +130,11 @@ def main() -> int:
         if old and old.get("date") == today and "--all" not in sys.argv:
             continue
         y, m = int(today[:4]), int(today[5:7])
-        url = API.format(y=y, m=m, lat=c["latitude"], lng=c["longitude"], method=c["aladhan_method"]["id"])
+        url = API.format(y=y, m=m, lat=c["latitude"], lng=c["longitude"],
+                         method=c["aladhan_method"]["id"], school=c.get("school", 0))
         try:
             entry = {"date": today, "method": c["aladhan_method"]["id"],
+                     "school": c.get("school", 0),
                      "days": parse_month(fetch_json(url), y, m)}
             errs = check_city(slug, entry)
             if errs:

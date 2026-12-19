@@ -3153,6 +3153,54 @@
   {
    "slug": "tunis",
    "name": "مواقيت الصلاة اليوم في تونس"
+  },
+  {
+   "slug": "london",
+   "name": "مواقيت الصلاة اليوم في لندن"
+  },
+  {
+   "slug": "new-york",
+   "name": "مواقيت الصلاة اليوم في نيويورك"
+  },
+  {
+   "slug": "toronto",
+   "name": "مواقيت الصلاة اليوم في تورونتو"
+  },
+  {
+   "slug": "paris",
+   "name": "مواقيت الصلاة اليوم في باريس"
+  },
+  {
+   "slug": "istanbul",
+   "name": "مواقيت الصلاة اليوم في إسطنبول"
+  },
+  {
+   "slug": "kuala-lumpur",
+   "name": "مواقيت الصلاة اليوم في كوالالمبور"
+  },
+  {
+   "slug": "rabat",
+   "name": "مواقيت الصلاة اليوم في الرباط"
+  },
+  {
+   "slug": "oran",
+   "name": "مواقيت الصلاة اليوم في وهران"
+  },
+  {
+   "slug": "khartoum",
+   "name": "مواقيت الصلاة اليوم في الخرطوم"
+  },
+  {
+   "slug": "gaza",
+   "name": "مواقيت الصلاة اليوم في غزة"
+  },
+  {
+   "slug": "tanta",
+   "name": "مواقيت الصلاة اليوم في طنطا"
+  },
+  {
+   "slug": "al-ain",
+   "name": "مواقيت الصلاة اليوم في العين"
   }
  ],
  "adhkar": [
@@ -3251,6 +3299,62 @@
   {
    "slug": "istighfar",
    "name": "الاستغفار والتوبة"
+  },
+  {
+   "slug": "opening-dua",
+   "name": "دعاء الاستفتاح"
+  },
+  {
+   "slug": "dua-in-sujud",
+   "name": "دعاء السجود"
+  },
+  {
+   "slug": "dua-after-tashahhud",
+   "name": "الدعاء بعد التشهد الأخير وقبل السلام"
+  },
+  {
+   "slug": "dua-for-newborn-children",
+   "name": "الدعاء للمولود وتحصين الأولاد"
+  },
+  {
+   "slug": "dua-for-marriage",
+   "name": "الدعاء للمتزوج"
+  },
+  {
+   "slug": "dua-for-deceased",
+   "name": "الدعاء للميت في الصلاة عليه"
+  },
+  {
+   "slug": "dua-breaking-fast",
+   "name": "دعاء الإفطار"
+  },
+  {
+   "slug": "dua-for-rain-seeking",
+   "name": "أدعية الاستسقاء"
+  },
+  {
+   "slug": "virtues-of-tasbih",
+   "name": "فضل التسبيح والتحميد والتهليل والتكبير"
+  },
+  {
+   "slug": "hajj-umrah-duas",
+   "name": "أدعية الحج والعمرة"
+  },
+  {
+   "slug": "dua-when-difficult",
+   "name": "دعاء من استصعب عليه أمر"
+  },
+  {
+   "slug": "kaffarat-al-majlis",
+   "name": "كفارة المجلس"
+  },
+  {
+   "slug": "dua-for-parents",
+   "name": "الدعاء للوالدين من القرآن"
+  },
+  {
+   "slug": "dua-for-rizq",
+   "name": "دعاء الرزق من القرآن"
   }
  ],
  "radio": [

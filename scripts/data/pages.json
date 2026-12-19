@@ -625,10 +625,10 @@
     "footer": "full",
     "dock": true
    },
-   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">الأذكار</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>الأذكار اليومية: الصباح والمساء والنوم</h1><p>اقرأ الأذكار اليومية داخل سكينة مع عداد يساعدك على متابعة عدد مرات الذكر وحفظ تقدمك خلال اليوم.</p></div><div class=\"grid\"><a class=\"card\" href=\"/adhkar/morning/\"><b>أذكار الصباح</b><small>اقرأ أذكار الصباح مع عدد مرات تكرار كل ذكر.</small></a><a class=\"card\" href=\"/adhkar/evening/\"><b>أذكار المساء مكتوبة</b><small>آية الكرسي والمعوذات وسيد الاستغفار، مع عدد مرات التكرار.</small></a><a class=\"card\" href=\"/adhkar/sleep/\"><b>أذكار النوم</b><small>أذكار قبل النوم مع الاستماع للسور المتاحة.</small></a><a class=\"card\" href=\"/quran-before-sleep/\"><b>القرآن قبل النوم</b><small>سور وآيات من السنة مع الاستماع ومؤقت للنوم.</small></a><a class=\"card\" href=\"/adhkar/after-prayer/\"><b>أذكار بعد الصلاة</b><small>اقرأ الأذكار المخصصة لما بعد الصلاة.</small></a></div><h2>أذكار وأدعية من حصن المسلم</h2><div class=\"grid\"><a class=\"card\" href=\"/adhkar/waking-up/\"><b>أذكار الاستيقاظ من النوم</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/wudu/\"><b>أذكار الوضوء</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/home/\"><b>أذكار دخول المنزل والخروج منه</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/mosque/\"><b>أدعية الذهاب إلى المسجد ودخوله والخروج منه</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/adhan/\"><b>أذكار الأذان</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/istikhara/\"><b>دعاء صلاة الاستخارة</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/anxiety-sorrow/\"><b>دعاء الهم والحزن</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/distress/\"><b>دعاء الكرب</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/debt/\"><b>دعاء قضاء الدين</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/food/\"><b>أدعية الطعام</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/travel/\"><b>أدعية السفر والركوب والرجوع</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/entering-market/\"><b>دعاء دخول السوق</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/rain/\"><b>أدعية نزول المطر وبعده</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/visiting-sick/\"><b>الدعاء للمريض في عيادته</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/condolence/\"><b>دعاء التعزية</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/anger/\"><b>دعاء الغضب</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dreams/\"><b>ما يفعل من رأى الرؤيا أو الحلم</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/qunut-witr/\"><b>دعاء قنوت الوتر</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/salawat/\"><b>فضل الصلاة على النبي ﷺ</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/istighfar/\"><b>الاستغفار والتوبة</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a></div><p><a href=\"/#adhkar\">افتح قسم الأذكار الكامل داخل سكينة ←</a></p>\n<section class=\"box\"><h2>أسئلة شائعة</h2>\n<h3>هل الأذكار اليومية مكتوبة كاملة على سكينة قرآن؟</h3>\n<p>نعم، صفحات أذكار الصباح والمساء والنوم وما بعد الصلاة تعرض الأذكار مكتوبة مع عدد مرات تكرار كل ذكر.</p><h3>كيف يعمل عداد الأذكار؟</h3>\n<p>يوجد عداد لكل ذكر يساعدك على متابعة عدد مرات التكرار، ويحفظ تقدمك خلال اليوم.</p><h3>هل أحتاج إلى إنشاء حساب لقراءة الأذكار؟</h3>\n<p>لا، الأذكار متاحة مجانًا من المتصفح مباشرة دون حساب.</p></section>\n</article>\n<div class=\"cta\"><div><b>استمع في مشغل سكينة</b><span>عدّاد لكل ذكر يحفظ تقدمك طوال اليوم</span></div><a class=\"chip primary\" href=\"/#adhkar\">افتح سكينة</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/quran/\">القرآن</a><a href=\"/radio/\">الإذاعات</a><a href=\"/ruqyah/\">الرقية</a><a href=\"/ramadan/\">رمضان</a></div></div></nav>\n</main>\n",
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">الأذكار</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>الأذكار اليومية: الصباح والمساء والنوم</h1><p>اقرأ الأذكار اليومية داخل سكينة مع عداد يساعدك على متابعة عدد مرات الذكر وحفظ تقدمك خلال اليوم.</p></div><div class=\"grid\"><a class=\"card\" href=\"/adhkar/morning/\"><b>أذكار الصباح</b><small>اقرأ أذكار الصباح مع عدد مرات تكرار كل ذكر.</small></a><a class=\"card\" href=\"/adhkar/evening/\"><b>أذكار المساء مكتوبة</b><small>آية الكرسي والمعوذات وسيد الاستغفار، مع عدد مرات التكرار.</small></a><a class=\"card\" href=\"/adhkar/sleep/\"><b>أذكار النوم</b><small>أذكار قبل النوم مع الاستماع للسور المتاحة.</small></a><a class=\"card\" href=\"/quran-before-sleep/\"><b>القرآن قبل النوم</b><small>سور وآيات من السنة مع الاستماع ومؤقت للنوم.</small></a><a class=\"card\" href=\"/adhkar/after-prayer/\"><b>أذكار بعد الصلاة</b><small>اقرأ الأذكار المخصصة لما بعد الصلاة.</small></a></div><h2>أذكار وأدعية من حصن المسلم</h2><div class=\"grid\"><a class=\"card\" href=\"/adhkar/waking-up/\"><b>أذكار الاستيقاظ من النوم</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/wudu/\"><b>أذكار الوضوء</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/home/\"><b>أذكار دخول المنزل والخروج منه</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/mosque/\"><b>أدعية الذهاب إلى المسجد ودخوله والخروج منه</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/adhan/\"><b>أذكار الأذان</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/istikhara/\"><b>دعاء صلاة الاستخارة</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/anxiety-sorrow/\"><b>دعاء الهم والحزن</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/distress/\"><b>دعاء الكرب</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/debt/\"><b>دعاء قضاء الدين</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/food/\"><b>أدعية الطعام</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/travel/\"><b>أدعية السفر والركوب والرجوع</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/entering-market/\"><b>دعاء دخول السوق</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/rain/\"><b>أدعية نزول المطر وبعده</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/visiting-sick/\"><b>الدعاء للمريض في عيادته</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/condolence/\"><b>دعاء التعزية</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/anger/\"><b>دعاء الغضب</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dreams/\"><b>ما يفعل من رأى الرؤيا أو الحلم</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/qunut-witr/\"><b>دعاء قنوت الوتر</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/salawat/\"><b>فضل الصلاة على النبي ﷺ</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/istighfar/\"><b>الاستغفار والتوبة</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/opening-dua/\"><b>دعاء الاستفتاح</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-in-sujud/\"><b>دعاء السجود</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-after-tashahhud/\"><b>الدعاء بعد التشهد الأخير وقبل السلام</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-for-newborn-children/\"><b>الدعاء للمولود وتحصين الأولاد</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-for-marriage/\"><b>الدعاء للمتزوج</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-for-deceased/\"><b>الدعاء للميت في الصلاة عليه</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-breaking-fast/\"><b>دعاء الإفطار</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-for-rain-seeking/\"><b>أدعية الاستسقاء</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/virtues-of-tasbih/\"><b>فضل التسبيح والتحميد والتهليل والتكبير</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/hajj-umrah-duas/\"><b>أدعية الحج والعمرة</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-when-difficult/\"><b>دعاء من استصعب عليه أمر</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/kaffarat-al-majlis/\"><b>كفارة المجلس</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a></div><h2>أدعية من القرآن الكريم</h2><div class=\"grid\"><a class=\"card\" href=\"/adhkar/dua-for-parents/\"><b>الدعاء للوالدين من القرآن</b><small>آيات كاملة بالنص العثماني مع السورة ورقم الآية.</small></a><a class=\"card\" href=\"/adhkar/dua-for-rizq/\"><b>دعاء الرزق من القرآن</b><small>آيات كاملة بالنص العثماني مع السورة ورقم الآية.</small></a></div><p><a href=\"/#adhkar\">افتح قسم الأذكار الكامل داخل سكينة ←</a></p>\n<section class=\"box\"><h2>أسئلة شائعة</h2>\n<h3>هل الأذكار اليومية مكتوبة كاملة على سكينة قرآن؟</h3>\n<p>نعم، صفحات أذكار الصباح والمساء والنوم وما بعد الصلاة تعرض الأذكار مكتوبة مع عدد مرات تكرار كل ذكر.</p><h3>كيف يعمل عداد الأذكار؟</h3>\n<p>يوجد عداد لكل ذكر يساعدك على متابعة عدد مرات التكرار، ويحفظ تقدمك خلال اليوم.</p><h3>هل أحتاج إلى إنشاء حساب لقراءة الأذكار؟</h3>\n<p>لا، الأذكار متاحة مجانًا من المتصفح مباشرة دون حساب.</p></section>\n</article>\n<div class=\"cta\"><div><b>استمع في مشغل سكينة</b><span>عدّاد لكل ذكر يحفظ تقدمك طوال اليوم</span></div><a class=\"chip primary\" href=\"/#adhkar\">افتح سكينة</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/quran/\">القرآن</a><a href=\"/radio/\">الإذاعات</a><a href=\"/ruqyah/\">الرقية</a><a href=\"/ramadan/\">رمضان</a></div></div></nav>\n</main>\n",
    "sitemap": {
     "order": 62,
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-20",
     "priority": "0.8"
    }
   },
@@ -1934,10 +1934,10 @@
     "footer": "footer-3",
     "dock": true
    },
-   "main_html": "\n<main class=\"wrap seo\" id=\"main\"><nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\">‹</span><span aria-current=\"page\">مواقيت الصلاة</span></nav><article class=\"seo-content\"><div class=\"seo-head\"><h1>مواقيت الصلاة اليوم حسب المدينة</h1><p>اختر المدينة لعرض مواقيت الفجر والظهر والعصر والمغرب والعشاء في صفحة مستقلة تُحدّث بياناتها عند فتحها.</p></div><section><h2>كل المدن</h2><div class=\"grid\"><a class=\"card\" href=\"/prayer-times/cairo/\"><b>مواقيت الصلاة في القاهرة</b></a><a class=\"card\" href=\"/prayer-times/alexandria/\"><b>مواقيت الصلاة في الإسكندرية</b></a><a class=\"card\" href=\"/prayer-times/dubai/\"><b>مواقيت الصلاة في دبي</b></a><a class=\"card\" href=\"/prayer-times/sharjah/\"><b>مواقيت الصلاة في الشارقة</b></a><a class=\"card\" href=\"/prayer-times/abu-dhabi/\"><b>مواقيت الصلاة في أبوظبي</b></a><a class=\"card\" href=\"/prayer-times/riyadh/\"><b>مواقيت الصلاة في الرياض</b></a><a class=\"card\" href=\"/prayer-times/makkah/\"><b>مواقيت الصلاة في مكة المكرمة</b></a><a class=\"card\" href=\"/prayer-times/madinah/\"><b>مواقيت الصلاة في المدينة المنورة</b></a><a class=\"card\" href=\"/prayer-times/jeddah/\"><b>مواقيت الصلاة في جدة</b></a><a class=\"card\" href=\"/prayer-times/doha/\"><b>مواقيت الصلاة في الدوحة</b></a><a class=\"card\" href=\"/prayer-times/kuwait-city/\"><b>مواقيت الصلاة في مدينة الكويت</b></a><a class=\"card\" href=\"/prayer-times/amman/\"><b>مواقيت الصلاة في عمّان</b></a><a class=\"card\" href=\"/prayer-times/giza/\"><b>مواقيت الصلاة في الجيزة</b></a><a class=\"card\" href=\"/prayer-times/mansoura/\"><b>مواقيت الصلاة في المنصورة</b></a><a class=\"card\" href=\"/prayer-times/dammam/\"><b>مواقيت الصلاة في الدمام</b></a><a class=\"card\" href=\"/prayer-times/muscat/\"><b>مواقيت الصلاة في مسقط</b></a><a class=\"card\" href=\"/prayer-times/manama/\"><b>مواقيت الصلاة في المنامة</b></a><a class=\"card\" href=\"/prayer-times/beirut/\"><b>مواقيت الصلاة في بيروت</b></a><a class=\"card\" href=\"/prayer-times/damascus/\"><b>مواقيت الصلاة في دمشق</b></a><a class=\"card\" href=\"/prayer-times/baghdad/\"><b>مواقيت الصلاة في بغداد</b></a><a class=\"card\" href=\"/prayer-times/jerusalem/\"><b>مواقيت الصلاة في القدس</b></a><a class=\"card\" href=\"/prayer-times/casablanca/\"><b>مواقيت الصلاة في الدار البيضاء</b></a><a class=\"card\" href=\"/prayer-times/algiers/\"><b>مواقيت الصلاة في الجزائر</b></a><a class=\"card\" href=\"/prayer-times/tunis/\"><b>مواقيت الصلاة في تونس</b></a></div></section><section class=\"box\"><h2>استخدم مواقيت الصلاة داخل سكينة</h2><p>يعرض قسم الصلاة داخل التطبيق الصلاة القادمة والوقت المتبقي لها إلى جانب جدول اليوم.</p><p><a href=\"/#prayer\">افتح مواقيت الصلاة داخل سكينة ←</a></p></section><section class=\"box\"><h2>القرآن والأذكار</h2><p><a href=\"/quran/\">القرآن الكريم</a> · <a href=\"/adhkar/\">الأذكار اليومية</a> · <a href=\"/ramadan/\">مواعيد السحور والإفطار في رمضان</a> · <a href=\"/radio/riyadh/\">إذاعة القرآن الكريم السعودية</a></p></section><section class=\"box\"><h2>أسئلة شائعة</h2>\n<h3>كيف تُحسب مواقيت الصلاة على سكينة قرآن؟</h3>\n<p>تُحسب مواقيت مكة المكرمة والمدينة المنورة والرياض بطريقة أم القرى، ومواقيت القاهرة بطريقة الهيئة المصرية العامة للمساحة، ومواقيت دبي والشارقة بطريقة الحساب الخاصة بدبي.</p><h3>هل مواقيت الصلاة محدثة يوميًا؟</h3>\n<p>نعم، تُطلب بيانات اليوم عند فتح الصفحة بدل الاعتماد على جدول ثابت قد يصبح قديمًا.</p><h3>هل يعرض سكينة عدًا تنازليًا للصلاة القادمة؟</h3>\n<p>نعم، يعرض قسم الصلاة داخل التطبيق الصلاة القادمة والوقت المتبقي لها إلى جانب جدول اليوم.</p></section>\n</article></main>\n",
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\"><nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\">‹</span><span aria-current=\"page\">مواقيت الصلاة</span></nav><article class=\"seo-content\"><div class=\"seo-head\"><h1>مواقيت الصلاة اليوم حسب المدينة</h1><p>اختر المدينة لعرض مواقيت الفجر والظهر والعصر والمغرب والعشاء في صفحة مستقلة تُحدّث بياناتها عند فتحها.</p></div><section><h2>كل المدن</h2><div class=\"grid\"><a class=\"card\" href=\"/prayer-times/cairo/\"><b>مواقيت الصلاة في القاهرة</b></a><a class=\"card\" href=\"/prayer-times/alexandria/\"><b>مواقيت الصلاة في الإسكندرية</b></a><a class=\"card\" href=\"/prayer-times/dubai/\"><b>مواقيت الصلاة في دبي</b></a><a class=\"card\" href=\"/prayer-times/sharjah/\"><b>مواقيت الصلاة في الشارقة</b></a><a class=\"card\" href=\"/prayer-times/abu-dhabi/\"><b>مواقيت الصلاة في أبوظبي</b></a><a class=\"card\" href=\"/prayer-times/riyadh/\"><b>مواقيت الصلاة في الرياض</b></a><a class=\"card\" href=\"/prayer-times/makkah/\"><b>مواقيت الصلاة في مكة المكرمة</b></a><a class=\"card\" href=\"/prayer-times/madinah/\"><b>مواقيت الصلاة في المدينة المنورة</b></a><a class=\"card\" href=\"/prayer-times/jeddah/\"><b>مواقيت الصلاة في جدة</b></a><a class=\"card\" href=\"/prayer-times/doha/\"><b>مواقيت الصلاة في الدوحة</b></a><a class=\"card\" href=\"/prayer-times/kuwait-city/\"><b>مواقيت الصلاة في مدينة الكويت</b></a><a class=\"card\" href=\"/prayer-times/amman/\"><b>مواقيت الصلاة في عمّان</b></a><a class=\"card\" href=\"/prayer-times/giza/\"><b>مواقيت الصلاة في الجيزة</b></a><a class=\"card\" href=\"/prayer-times/mansoura/\"><b>مواقيت الصلاة في المنصورة</b></a><a class=\"card\" href=\"/prayer-times/dammam/\"><b>مواقيت الصلاة في الدمام</b></a><a class=\"card\" href=\"/prayer-times/muscat/\"><b>مواقيت الصلاة في مسقط</b></a><a class=\"card\" href=\"/prayer-times/manama/\"><b>مواقيت الصلاة في المنامة</b></a><a class=\"card\" href=\"/prayer-times/beirut/\"><b>مواقيت الصلاة في بيروت</b></a><a class=\"card\" href=\"/prayer-times/damascus/\"><b>مواقيت الصلاة في دمشق</b></a><a class=\"card\" href=\"/prayer-times/baghdad/\"><b>مواقيت الصلاة في بغداد</b></a><a class=\"card\" href=\"/prayer-times/jerusalem/\"><b>مواقيت الصلاة في القدس</b></a><a class=\"card\" href=\"/prayer-times/casablanca/\"><b>مواقيت الصلاة في الدار البيضاء</b></a><a class=\"card\" href=\"/prayer-times/algiers/\"><b>مواقيت الصلاة في الجزائر</b></a><a class=\"card\" href=\"/prayer-times/tunis/\"><b>مواقيت الصلاة في تونس</b></a><a class=\"card\" href=\"/prayer-times/london/\"><b>مواقيت الصلاة في لندن</b></a><a class=\"card\" href=\"/prayer-times/new-york/\"><b>مواقيت الصلاة في نيويورك</b></a><a class=\"card\" href=\"/prayer-times/toronto/\"><b>مواقيت الصلاة في تورونتو</b></a><a class=\"card\" href=\"/prayer-times/paris/\"><b>مواقيت الصلاة في باريس</b></a><a class=\"card\" href=\"/prayer-times/istanbul/\"><b>مواقيت الصلاة في إسطنبول</b></a><a class=\"card\" href=\"/prayer-times/kuala-lumpur/\"><b>مواقيت الصلاة في كوالالمبور</b></a><a class=\"card\" href=\"/prayer-times/rabat/\"><b>مواقيت الصلاة في الرباط</b></a><a class=\"card\" href=\"/prayer-times/oran/\"><b>مواقيت الصلاة في وهران</b></a><a class=\"card\" href=\"/prayer-times/khartoum/\"><b>مواقيت الصلاة في الخرطوم</b></a><a class=\"card\" href=\"/prayer-times/gaza/\"><b>مواقيت الصلاة في غزة</b></a><a class=\"card\" href=\"/prayer-times/tanta/\"><b>مواقيت الصلاة في طنطا</b></a><a class=\"card\" href=\"/prayer-times/al-ain/\"><b>مواقيت الصلاة في العين</b></a></div></section><section class=\"box\"><h2>استخدم مواقيت الصلاة داخل سكينة</h2><p>يعرض قسم الصلاة داخل التطبيق الصلاة القادمة والوقت المتبقي لها إلى جانب جدول اليوم.</p><p><a href=\"/#prayer\">افتح مواقيت الصلاة داخل سكينة ←</a></p></section><section class=\"box\"><h2>القرآن والأذكار</h2><p><a href=\"/quran/\">القرآن الكريم</a> · <a href=\"/adhkar/\">الأذكار اليومية</a> · <a href=\"/ramadan/\">مواعيد السحور والإفطار في رمضان</a> · <a href=\"/radio/riyadh/\">إذاعة القرآن الكريم السعودية</a></p></section><section class=\"box\"><h2>أسئلة شائعة</h2>\n<h3>كيف تُحسب مواقيت الصلاة على سكينة قرآن؟</h3>\n<p>تُحسب مواقيت مكة المكرمة والمدينة المنورة والرياض بطريقة أم القرى، ومواقيت القاهرة بطريقة الهيئة المصرية العامة للمساحة، ومواقيت دبي والشارقة بطريقة الحساب الخاصة بدبي.</p><h3>هل مواقيت الصلاة محدثة يوميًا؟</h3>\n<p>نعم، تُطلب بيانات اليوم عند فتح الصفحة بدل الاعتماد على جدول ثابت قد يصبح قديمًا.</p><h3>هل يعرض سكينة عدًا تنازليًا للصلاة القادمة؟</h3>\n<p>نعم، يعرض قسم الصلاة داخل التطبيق الصلاة القادمة والوقت المتبقي لها إلى جانب جدول اليوم.</p></section>\n</article></main>\n",
    "sitemap": {
     "order": 67,
-    "lastmod": "2026-12-13",
+    "lastmod": "2026-12-20",
     "priority": "0.8"
    }
   },
@@ -29309,10 +29309,10 @@
     "footer": "footer-9",
     "dock": true
    },
-   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\">‹</span><span aria-current=\"page\">المصادر والمنهجية</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>مصادر سكينة قرآن ومنهجية البيانات</h1><p>تعرض هذه الصفحة المصادر الأساسية التي يعتمد عليها سكينة قرآن في التلاوات والبيانات الزمنية، وطريقة التعامل مع المعلومات التي تتغير مع الوقت.</p></div>\n<section class=\"box\"><h2>التلاوات والقرّاء</h2><p>تعتمد مجموعة من التلاوات وبيانات القرّاء داخل سكينة قرآن على <a href=\"https://mp3quran.net/\" target=\"_blank\" rel=\"noopener noreferrer\">MP3Quran</a>. لا يتم اختلاق روابط صوتية غير متحققة؛ تُستخدم الروابط التي تم التحقق من بنيتها أو التي توفرها الخدمة مباشرة.</p><p>ملفات الصوت في صفحات الاستماع تستخدم <code>preload=\"none\"</code> حتى لا يبدأ تنزيل الصوت قبل أن يطلب المستخدم التشغيل.</p><p>تلاوات عمر بن ضياء الدين وعبد الرحمن مسعد والشحات محمد أنور ومحمود الخشت وحجاج الهنداوي ومحمد أحمد حسن وأحمد الرزيقي ومحمد عبد العزيز حصان مقدمة عبر <a href=\"https://archive.org/\" rel=\"noopener noreferrer\">Internet Archive</a> من رفع طرف ثالث؛ لم يذكر الرافعون ترخيصًا صريحًا لهذه الملفات، فتُعرض كما هي من المصدر دون ادعاء ملكية، ونزيل أي ملف فورًا عند طلب صاحب الحق.</p><p>تلاوات كامل يوسف البهتيمي وأبو العينين شعيشع مأخوذة من مجموعتي «التلاوات الإذاعية» على Internet Archive برخصة <a href=\"https://creativecommons.org/licenses/by-nc-nd/4.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-NC-ND 4.0</a>، وتلاوات راغب مصطفى غلوش من مجموعة تسجيلات إذاعية على Internet Archive لم يذكر رافعها ترخيصًا. هذه الثلاثة مقاطع مختارة: كل ملف جزء من السورة وليس السورة كاملة، وتُعرض كما هي دون تعديل مع نسبتها لمصدرها، ونزيل أي ملف فورًا عند طلب صاحب الحق.</p><p>تتبّع الآيات داخل المشغّل (تمييز الآية الحالية أثناء التلاوة) يعتمد على توقيتات الآيات من واجهة MP3Quran البرمجية، وهي توقيتات تلقائية قد لا تكون دقيقة تمامًا؛ ولا يُعرض التتبّع إلا للتلاوات التي تتوفر لها توقيتات من نفس مصدر الملف الصوتي.</p></section>\n<section class=\"box\"><h2>النص القرآني والأذكار</h2><p>نص السور مأخوذ حرفيًا من <a href=\"https://tanzil.net/\" target=\"_blank\" rel=\"noopener noreferrer\">مشروع تنزيل (Tanzil Project)</a> — النص العثماني الإصدار ١٫١ برواية حفص عن عاصم، برخصة CC BY 3.0 مع شروط تنزيل: نسخ حرفية فقط دون تغيير، ونسبة المصدر مع رابط إلى tanzil.net. البسملة في أول كل سورة (عدا الفاتحة والتوبة) جزء من نص المصدر كما وردت.</p><p>صفحات الأذكار المضافة من كتاب «حصن المسلم» للدكتور سعيد بن علي بن وهف القحطاني، عبر النسخ الرقمي HisnElMuslim برخصة MIT، وتُعرض مراجع كل ذكر كما في الكتاب. فضل السور لا يُنشر إلا حيث ثبت حديث صحيح أو حسن مع مصدره ودرجته؛ وحيث لم يثبت فضل خاص لا ننشر قسم فضل.</p></section><section class=\"box\"><h2>مواقيت الصلاة</h2><p>تطلب صفحات مواقيت الصلاة بيانات اليوم عند فتح الصفحة من <a href=\"https://aladhan.com/prayer-times-api\" target=\"_blank\" rel=\"noopener noreferrer\">AlAdhan Prayer Times API</a> بدل الاعتماد على جدول ثابت قد يصبح قديمًا.</p><ul><li>مكة المكرمة والمدينة المنورة والرياض: طريقة أم القرى.</li><li>القاهرة: طريقة الهيئة المصرية العامة للمساحة.</li><li>دبي والشارقة: طريقة الحساب الخاصة بدبي المستخدمة داخل سكينة.</li></ul><p>قد يوجد فرق بسيط عن التقويم المحلي أو أذان المسجد القريب؛ لذلك تُعرض طريقة الحساب للمستخدم داخل صفحات المدن.</p></section>\n<section class=\"box\"><h2>البيانات المتغيرة زمنيًا</h2><p>لا يعرض سكينة قرآن جداول متغيرة مثل مواقيت الصلاة أو برامج الإذاعات باعتبارها حقائق ثابتة إذا لم توجد بيانات حديثة قابلة للتحديث. عندما لا يتوفر مصدر موثوق ومحدث، يفضَّل عدم عرض معلومة زمنية بدل نشر معلومة قديمة.</p></section>\n<section class=\"box\"><h2>مصادر تذكير الجمعة</h2><p><a href=\"https://dorar.net/h/Z3G0JpMU\" target=\"_blank\" rel=\"noopener noreferrer\">فضل قراءة سورة الكهف يوم الجمعة</a> · <a href=\"https://sunnah.com/abudawud:1047\" target=\"_blank\" rel=\"noopener noreferrer\">الصلاة على النبي ﷺ</a> · <a href=\"https://sunnah.com/bukhari:883\" target=\"_blank\" rel=\"noopener noreferrer\">آداب الجمعة</a> · <a href=\"https://sunnah.com/bukhari:935\" target=\"_blank\" rel=\"noopener noreferrer\">ساعة الإجابة</a>.</p></section>\n<section class=\"box\"><h2>مصدر صفحات المصحف المدني</h2><p>صور صفحات <a href=\"/mushaf/\">المصحف المدني</a> (٦٠٤ صفحات، رواية حفص عن عاصم، ترقيم مصحف المدينة القديم) من <a href=\"https://qurancomplex.gov.sa/mushaf-printing\" target=\"_blank\" rel=\"noopener noreferrer\">مجمع الملك فهد لطباعة المصحف الشريف</a>، الذي يعلن على موقعه إتاحة النسخة الرقمية للاستخدام المجاني في مواقع الإنترنت والبرامج الحاسوبية داخل المملكة وخارجها، مع حصر المنع في طباعة المصاحف تجاريًا داخل المملكة واستيرادها للبيع. نعرض الصفحات كما هي دون تعديل في النص (تصغير الحجم وتحويل الصيغة فقط)، وننسب الفضل للمجمع في القارئ وهذه الصفحة وشروط الاستخدام.</p><p>بيانات بداية كل صفحة ونهايتها وأرقام الأجزاء والأحزاب من <a href=\"https://tanzil.net/docs/quran_metadata\" target=\"_blank\" rel=\"noopener noreferrer\">بيانات مشروع تنزيل (Tanzil)</a> برخصة CC BY 3.0، وهي مطابقة لترقيم هذه الصفحات (تحققنا من صفحات منها ١ و١٢١ و٢٩٣ و٦٠٤).</p></section>\n<section class=\"box\" id=\"reciter-photos\"><h2>صور القرّاء في رفوف المصحف</h2><p>صور بطاقات القرّاء («كبار القرّاء» و«قرّاء الرعيل الأول») مأخوذة فقط من <a href=\"https://commons.wikimedia.org/\" target=\"_blank\" rel=\"noopener noreferrer\">ويكيميديا كومنز</a> بتراخيص حرة موثقة، ولا نستخدم صورًا من مواقع منافسة أو محركات بحث. كل صورة قُصّت وصُغّرت وحُوّلت إلى WebP لتناسب البطاقة (هذا هو التعديل الوحيد)، والنسخ المقصوصة برخص CC BY-SA متاحة بالرخصة نفسها. صورة عبدالرحمن السديس منشورة برخصة الحكومة الهندية المفتوحة (GODL-India) مع نسبة المصدر أعلاه، ولا يعني استخدامها أي تأييد رسمي. القرّاء الذين لا تتوفر لهم صورة موثقة الترخيص تظهر بطاقاتهم بتصميم خطي زخرفي بدل الصورة.</p><ul><li>ماهر المعيقلي: تصوير وليد أيوب، برخصة <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-SA 3.0</a>، عبر <a href=\"https://commons.wikimedia.org/wiki/File:Maher_Al_Mueaqly.png\" target=\"_blank\" rel=\"noopener noreferrer\">ويكيميديا كومنز</a>.</li><li>عبدالرحمن السديس: تصوير Prime Minister's Office (حكومة الهند)، برخصة <a href=\"https://data.gov.in/government-open-data-license-india\" target=\"_blank\" rel=\"noopener noreferrer\">GODL-India</a>، عبر <a href=\"https://commons.wikimedia.org/wiki/File:Abdul-Rahman_Al-Sudais_(Cropped,_2011).jpg\" target=\"_blank\" rel=\"noopener noreferrer\">ويكيميديا كومنز</a>.</li><li>سعود الشريم: تصوير Sobi2203، برخصة <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-SA 4.0</a>، عبر <a href=\"https://commons.wikimedia.org/wiki/File:Saud_Shuraim_doing_the_Khutbah.png\" target=\"_blank\" rel=\"noopener noreferrer\">ويكيميديا كومنز</a>.</li><li>عبدالباسط عبدالصمد: تصوير مصور غير معروف (Muslim News، ١٩٦٦)، برخصة ملكية عامة (Public domain)، عبر <a href=\"https://commons.wikimedia.org/wiki/File:Abdul_Basit_Abd_us-Samad_in_South_Africa_in_1966_(3)_(cropped).jpg\" target=\"_blank\" rel=\"noopener noreferrer\">ويكيميديا كومنز</a>.</li><li>ياسر الدوسري: تصوير MAL MALDIVE، برخصة <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-SA 4.0</a>، عبر <a href=\"https://commons.wikimedia.org/wiki/File:Yasser_Al-Dosari.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">ويكيميديا كومنز</a>.</li><li>ناصر القطامي: تصوير Ayman dhū alghiná، برخصة <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-SA 4.0</a>، عبر <a href=\"https://commons.wikimedia.org/wiki/File:%D8%B5%D9%88%D8%B1%D8%A9_%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9_%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D9%86%D8%A7%D8%B5%D8%B1_%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D9%85%D9%8A.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">ويكيميديا كومنز</a>.</li><li>عبدالله عواد الجهني: تصوير الشيخ هيثم الدخين، برخصة <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-SA 4.0</a>، عبر <a href=\"https://commons.wikimedia.org/wiki/File:Abdullah_Al_Juhany_(Cropped).png\" target=\"_blank\" rel=\"noopener noreferrer\">ويكيميديا كومنز</a>.</li><li>بندر بليلة: تصوير محبين يحيى الزعبي، برخصة <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-SA 3.0</a>، عبر <a href=\"https://commons.wikimedia.org/wiki/File:Bandar_Baleela.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">ويكيميديا كومنز</a>.</li><li>رعد محمد الكردي: تصوير David Crétois، برخصة <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-SA 4.0</a>، عبر <a href=\"https://commons.wikimedia.org/wiki/File:Raad_al_Kourdi.png\" target=\"_blank\" rel=\"noopener noreferrer\">ويكيميديا كومنز</a>.</li><li>إسلام صبحي: تصوير Moaz600، برخصة <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-SA 4.0</a>، عبر <a href=\"https://commons.wikimedia.org/wiki/File:Islam_Sobhi.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">ويكيميديا كومنز</a>.</li><li>علي بن عبدالرحمن الحذيفي: تصوير آيات، برخصة <a href=\"https://creativecommons.org/licenses/by/3.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY 3.0</a>، عبر <a href=\"https://commons.wikimedia.org/wiki/File:Ali_al-Hudhayfi.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">ويكيميديا كومنز</a>.</li></ul></section><section class=\"box\"><h2>المراجعة والشفافية</h2><p>تُراجع صفحات سكينة للتأكد من أن العنوان والوصف والبيانات المنظمة والروابط تتطابق مع المحتوى الظاهر للمستخدم. للمزيد راجع <a href=\"/editorial-policy/\">سياسة المحتوى والتحرير</a> و<a href=\"/about/\">عن سكينة قرآن</a>.</p></section>\n<p class=\"muted\">سكينة قرآن ليس جهة إفتاء أو جهة طبية، والمحتوى الديني العام لا يغني عن سؤال أهل الاختصاص عند الحاجة.</p>\n</article>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/quran/\">القرآن الكريم</a><a href=\"/reciters/\">القرّاء</a><a href=\"/prayer-times/\">مواقيت الصلاة</a><a href=\"/sitemap/\">دليل الموقع</a></div></div></nav>\n</main>\n",
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\">‹</span><span aria-current=\"page\">المصادر والمنهجية</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>مصادر سكينة قرآن ومنهجية البيانات</h1><p>تعرض هذه الصفحة المصادر الأساسية التي يعتمد عليها سكينة قرآن في التلاوات والبيانات الزمنية، وطريقة التعامل مع المعلومات التي تتغير مع الوقت.</p></div>\n<section class=\"box\"><h2>التلاوات والقرّاء</h2><p>تعتمد مجموعة من التلاوات وبيانات القرّاء داخل سكينة قرآن على <a href=\"https://mp3quran.net/\" target=\"_blank\" rel=\"noopener noreferrer\">MP3Quran</a>. لا يتم اختلاق روابط صوتية غير متحققة؛ تُستخدم الروابط التي تم التحقق من بنيتها أو التي توفرها الخدمة مباشرة.</p><p>ملفات الصوت في صفحات الاستماع تستخدم <code>preload=\"none\"</code> حتى لا يبدأ تنزيل الصوت قبل أن يطلب المستخدم التشغيل.</p><p>تلاوات عمر بن ضياء الدين وعبد الرحمن مسعد والشحات محمد أنور ومحمود الخشت وحجاج الهنداوي ومحمد أحمد حسن وأحمد الرزيقي ومحمد عبد العزيز حصان مقدمة عبر <a href=\"https://archive.org/\" rel=\"noopener noreferrer\">Internet Archive</a> من رفع طرف ثالث؛ لم يذكر الرافعون ترخيصًا صريحًا لهذه الملفات، فتُعرض كما هي من المصدر دون ادعاء ملكية، ونزيل أي ملف فورًا عند طلب صاحب الحق.</p><p>تلاوات كامل يوسف البهتيمي وأبو العينين شعيشع مأخوذة من مجموعتي «التلاوات الإذاعية» على Internet Archive برخصة <a href=\"https://creativecommons.org/licenses/by-nc-nd/4.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-NC-ND 4.0</a>، وتلاوات راغب مصطفى غلوش من مجموعة تسجيلات إذاعية على Internet Archive لم يذكر رافعها ترخيصًا. هذه الثلاثة مقاطع مختارة: كل ملف جزء من السورة وليس السورة كاملة، وتُعرض كما هي دون تعديل مع نسبتها لمصدرها، ونزيل أي ملف فورًا عند طلب صاحب الحق.</p><p>تتبّع الآيات داخل المشغّل (تمييز الآية الحالية أثناء التلاوة) يعتمد على توقيتات الآيات من واجهة MP3Quran البرمجية، وهي توقيتات تلقائية قد لا تكون دقيقة تمامًا؛ ولا يُعرض التتبّع إلا للتلاوات التي تتوفر لها توقيتات من نفس مصدر الملف الصوتي.</p></section>\n<section class=\"box\"><h2>النص القرآني والأذكار</h2><p>نص السور مأخوذ حرفيًا من <a href=\"https://tanzil.net/\" target=\"_blank\" rel=\"noopener noreferrer\">مشروع تنزيل (Tanzil Project)</a> — النص العثماني الإصدار ١٫١ برواية حفص عن عاصم، برخصة CC BY 3.0 مع شروط تنزيل: نسخ حرفية فقط دون تغيير، ونسبة المصدر مع رابط إلى tanzil.net. البسملة في أول كل سورة (عدا الفاتحة والتوبة) جزء من نص المصدر كما وردت.</p><p>صفحات الأذكار المضافة من كتاب «حصن المسلم» للدكتور سعيد بن علي بن وهف القحطاني، عبر النسخ الرقمي HisnElMuslim برخصة MIT، وتُعرض مراجع كل ذكر كما في الكتاب. صفحتا الدعاء للوالدين ودعاء الرزق آيات كاملة من النص القرآني نفسه (تنزيل) مع السورة ورقم الآية. فضل السور لا يُنشر إلا حيث ثبت حديث صحيح أو حسن مع مصدره ودرجته؛ وحيث لم يثبت فضل خاص لا ننشر قسم فضل.</p></section><section class=\"box\"><h2>مواقيت الصلاة</h2><p>تطلب صفحات مواقيت الصلاة بيانات اليوم عند فتح الصفحة من <a href=\"https://aladhan.com/prayer-times-api\" target=\"_blank\" rel=\"noopener noreferrer\">AlAdhan Prayer Times API</a> بدل الاعتماد على جدول ثابت قد يصبح قديمًا.</p><ul><li>مكة المكرمة والمدينة المنورة والرياض: طريقة أم القرى.</li><li>القاهرة: طريقة الهيئة المصرية العامة للمساحة.</li><li>دبي والشارقة والعين: طريقة الحساب الخاصة بدبي المستخدمة داخل سكينة.</li><li>لندن: لجنة رؤية الهلال العالمية مع عصر حنفي، وإسطنبول: طريقة ديانت التركية مع عصر حنفي، ونيويورك وتورونتو: ISNA، وباريس: اتحاد المنظمات الإسلامية في فرنسا، وكوالالمبور: JAKIM الماليزية، والرباط ووهران والخرطوم وغزة وطنطا بطرق بلدانها المذكورة في صفحاتها.</li></ul><p>قد يوجد فرق بسيط عن التقويم المحلي أو أذان المسجد القريب؛ لذلك تُعرض طريقة الحساب للمستخدم داخل صفحات المدن.</p></section>\n<section class=\"box\"><h2>البيانات المتغيرة زمنيًا</h2><p>لا يعرض سكينة قرآن جداول متغيرة مثل مواقيت الصلاة أو برامج الإذاعات باعتبارها حقائق ثابتة إذا لم توجد بيانات حديثة قابلة للتحديث. عندما لا يتوفر مصدر موثوق ومحدث، يفضَّل عدم عرض معلومة زمنية بدل نشر معلومة قديمة.</p></section>\n<section class=\"box\"><h2>مصادر تذكير الجمعة</h2><p><a href=\"https://dorar.net/h/Z3G0JpMU\" target=\"_blank\" rel=\"noopener noreferrer\">فضل قراءة سورة الكهف يوم الجمعة</a> · <a href=\"https://sunnah.com/abudawud:1047\" target=\"_blank\" rel=\"noopener noreferrer\">الصلاة على النبي ﷺ</a> · <a href=\"https://sunnah.com/bukhari:883\" target=\"_blank\" rel=\"noopener noreferrer\">آداب الجمعة</a> · <a href=\"https://sunnah.com/bukhari:935\" target=\"_blank\" rel=\"noopener noreferrer\">ساعة الإجابة</a>.</p></section>\n<section class=\"box\"><h2>مصدر صفحات المصحف المدني</h2><p>صور صفحات <a href=\"/mushaf/\">المصحف المدني</a> (٦٠٤ صفحات، رواية حفص عن عاصم، ترقيم مصحف المدينة القديم) من <a href=\"https://qurancomplex.gov.sa/mushaf-printing\" target=\"_blank\" rel=\"noopener noreferrer\">مجمع الملك فهد لطباعة المصحف الشريف</a>، الذي يعلن على موقعه إتاحة النسخة الرقمية للاستخدام المجاني في مواقع الإنترنت والبرامج الحاسوبية داخل المملكة وخارجها، مع حصر المنع في طباعة المصاحف تجاريًا داخل المملكة واستيرادها للبيع. نعرض الصفحات كما هي دون تعديل في النص (تصغير الحجم وتحويل الصيغة فقط)، وننسب الفضل للمجمع في القارئ وهذه الصفحة وشروط الاستخدام.</p><p>بيانات بداية كل صفحة ونهايتها وأرقام الأجزاء والأحزاب من <a href=\"https://tanzil.net/docs/quran_metadata\" target=\"_blank\" rel=\"noopener noreferrer\">بيانات مشروع تنزيل (Tanzil)</a> برخصة CC BY 3.0، وهي مطابقة لترقيم هذه الصفحات (تحققنا من صفحات منها ١ و١٢١ و٢٩٣ و٦٠٤).</p></section>\n<section class=\"box\" id=\"reciter-photos\"><h2>صور القرّاء في رفوف المصحف</h2><p>صور بطاقات القرّاء («كبار القرّاء» و«قرّاء الرعيل الأول») مأخوذة فقط من <a href=\"https://commons.wikimedia.org/\" target=\"_blank\" rel=\"noopener noreferrer\">ويكيميديا كومنز</a> بتراخيص حرة موثقة، ولا نستخدم صورًا من مواقع منافسة أو محركات بحث. كل صورة قُصّت وصُغّرت وحُوّلت إلى WebP لتناسب البطاقة (هذا هو التعديل الوحيد)، والنسخ المقصوصة برخص CC BY-SA متاحة بالرخصة نفسها. صورة عبدالرحمن السديس منشورة برخصة الحكومة الهندية المفتوحة (GODL-India) مع نسبة المصدر أعلاه، ولا يعني استخدامها أي تأييد رسمي. القرّاء الذين لا تتوفر لهم صورة موثقة الترخيص تظهر بطاقاتهم بتصميم خطي زخرفي بدل الصورة.</p><ul><li>ماهر المعيقلي: تصوير وليد أيوب، برخصة <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-SA 3.0</a>، عبر <a href=\"https://commons.wikimedia.org/wiki/File:Maher_Al_Mueaqly.png\" target=\"_blank\" rel=\"noopener noreferrer\">ويكيميديا كومنز</a>.</li><li>عبدالرحمن السديس: تصوير Prime Minister's Office (حكومة الهند)، برخصة <a href=\"https://data.gov.in/government-open-data-license-india\" target=\"_blank\" rel=\"noopener noreferrer\">GODL-India</a>، عبر <a href=\"https://commons.wikimedia.org/wiki/File:Abdul-Rahman_Al-Sudais_(Cropped,_2011).jpg\" target=\"_blank\" rel=\"noopener noreferrer\">ويكيميديا كومنز</a>.</li><li>سعود الشريم: تصوير Sobi2203، برخصة <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-SA 4.0</a>، عبر <a href=\"https://commons.wikimedia.org/wiki/File:Saud_Shuraim_doing_the_Khutbah.png\" target=\"_blank\" rel=\"noopener noreferrer\">ويكيميديا كومنز</a>.</li><li>عبدالباسط عبدالصمد: تصوير مصور غير معروف (Muslim News، ١٩٦٦)، برخصة ملكية عامة (Public domain)، عبر <a href=\"https://commons.wikimedia.org/wiki/File:Abdul_Basit_Abd_us-Samad_in_South_Africa_in_1966_(3)_(cropped).jpg\" target=\"_blank\" rel=\"noopener noreferrer\">ويكيميديا كومنز</a>.</li><li>ياسر الدوسري: تصوير MAL MALDIVE، برخصة <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-SA 4.0</a>، عبر <a href=\"https://commons.wikimedia.org/wiki/File:Yasser_Al-Dosari.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">ويكيميديا كومنز</a>.</li><li>ناصر القطامي: تصوير Ayman dhū alghiná، برخصة <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-SA 4.0</a>، عبر <a href=\"https://commons.wikimedia.org/wiki/File:%D8%B5%D9%88%D8%B1%D8%A9_%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9_%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D9%86%D8%A7%D8%B5%D8%B1_%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D9%85%D9%8A.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">ويكيميديا كومنز</a>.</li><li>عبدالله عواد الجهني: تصوير الشيخ هيثم الدخين، برخصة <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-SA 4.0</a>، عبر <a href=\"https://commons.wikimedia.org/wiki/File:Abdullah_Al_Juhany_(Cropped).png\" target=\"_blank\" rel=\"noopener noreferrer\">ويكيميديا كومنز</a>.</li><li>بندر بليلة: تصوير محبين يحيى الزعبي، برخصة <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-SA 3.0</a>، عبر <a href=\"https://commons.wikimedia.org/wiki/File:Bandar_Baleela.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">ويكيميديا كومنز</a>.</li><li>رعد محمد الكردي: تصوير David Crétois، برخصة <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-SA 4.0</a>، عبر <a href=\"https://commons.wikimedia.org/wiki/File:Raad_al_Kourdi.png\" target=\"_blank\" rel=\"noopener noreferrer\">ويكيميديا كومنز</a>.</li><li>إسلام صبحي: تصوير Moaz600، برخصة <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-SA 4.0</a>، عبر <a href=\"https://commons.wikimedia.org/wiki/File:Islam_Sobhi.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">ويكيميديا كومنز</a>.</li><li>علي بن عبدالرحمن الحذيفي: تصوير آيات، برخصة <a href=\"https://creativecommons.org/licenses/by/3.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY 3.0</a>، عبر <a href=\"https://commons.wikimedia.org/wiki/File:Ali_al-Hudhayfi.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">ويكيميديا كومنز</a>.</li></ul></section><section class=\"box\"><h2>المراجعة والشفافية</h2><p>تُراجع صفحات سكينة للتأكد من أن العنوان والوصف والبيانات المنظمة والروابط تتطابق مع المحتوى الظاهر للمستخدم. للمزيد راجع <a href=\"/editorial-policy/\">سياسة المحتوى والتحرير</a> و<a href=\"/about/\">عن سكينة قرآن</a>.</p></section>\n<p class=\"muted\">سكينة قرآن ليس جهة إفتاء أو جهة طبية، والمحتوى الديني العام لا يغني عن سؤال أهل الاختصاص عند الحاجة.</p>\n</article>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/quran/\">القرآن الكريم</a><a href=\"/reciters/\">القرّاء</a><a href=\"/prayer-times/\">مواقيت الصلاة</a><a href=\"/sitemap/\">دليل الموقع</a></div></div></nav>\n</main>\n",
    "sitemap": {
     "order": 3,
-    "lastmod": "2026-12-13",
+    "lastmod": "2026-12-20",
     "priority": null
    }
   },
@@ -60433,6 +60433,2334 @@
     "order": 449,
     "lastmod": "2026-12-19",
     "priority": "0.8"
+   }
+  },
+  {
+   "path": "adhkar/opening-dua",
+   "type": "adhkar-category",
+   "title": "دعاء الاستفتاح مكتوبة كاملة بالتشكيل | سكينة قرآن",
+   "description": "دعاء الاستفتاح مكتوبة كاملة بالتشكيل (6 نصوص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/adhkar/opening-dua/",
+   "og": {
+    "type": "website",
+    "title": "دعاء الاستفتاح مكتوبة كاملة بالتشكيل | سكينة قرآن",
+    "description": "دعاء الاستفتاح مكتوبة كاملة بالتشكيل (6 نصوص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+    "url": "https://sakinaquran.net/adhkar/opening-dua/",
+    "image": "https://sakinaquran.net/og/adhkar-opening-dua.webp"
+   },
+   "twitter": {
+    "title": "دعاء الاستفتاح مكتوبة كاملة بالتشكيل | سكينة قرآن",
+    "description": "دعاء الاستفتاح مكتوبة كاملة بالتشكيل (6 نصوص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+    "image": "https://sakinaquran.net/og/adhkar-opening-dua.webp"
+   },
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "دعاء الاستفتاح مكتوبة كاملة بالتشكيل | سكينة قرآن",
+      "url": "https://sakinaquran.net/adhkar/opening-dua/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      }
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "سكينة قرآن",
+        "item": "https://sakinaquran.net/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "الأذكار",
+        "item": "https://sakinaquran.net/adhkar/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "دعاء الاستفتاح",
+        "item": "https://sakinaquran.net/adhkar/opening-dua/"
+       }
+      ]
+     }
+    ]
+   },
+   "preconnect": [],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">دعاء الاستفتاح</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>دعاء الاستفتاح مكتوبة كاملة</h1><p>دعاء الاستفتاح كما وردت في كتاب حصن المسلم، مكتوبة بالتشكيل مع عدد مرات تكرار كل نص ومصدره، لتقرأها من الهاتف مباشرة دون حساب.</p></div>{{adhkar_texts:opening-dua}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n<div class=\"cta\"><div><b>استمع في مشغل سكينة</b><span>عدّاد لكل ذكر يحفظ تقدمك طوال اليوم</span></div><a class=\"chip primary\" href=\"/#adhkar\">افتح سكينة</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/adhkar/\">الأذكار</a><a href=\"/adhkar/dua-in-sujud/\">دعاء السجود</a><a href=\"/adhkar/dua-after-tashahhud/\">الدعاء بعد التشهد الأخير وقبل السلام</a><a href=\"/adhkar/adhan/\">أذكار الأذان</a><a href=\"/prayer-times/\">مواقيت الصلاة</a></div></div></nav>\n</main>\n",
+   "sitemap": {
+    "order": 450,
+    "lastmod": "2026-12-20",
+    "priority": null
+   }
+  },
+  {
+   "path": "adhkar/dua-in-sujud",
+   "type": "adhkar-category",
+   "title": "دعاء السجود مكتوبة كاملة بالتشكيل | سكينة قرآن",
+   "description": "دعاء السجود مكتوبة كاملة بالتشكيل (7 نصوص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/adhkar/dua-in-sujud/",
+   "og": {
+    "type": "website",
+    "title": "دعاء السجود مكتوبة كاملة بالتشكيل | سكينة قرآن",
+    "description": "دعاء السجود مكتوبة كاملة بالتشكيل (7 نصوص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+    "url": "https://sakinaquran.net/adhkar/dua-in-sujud/",
+    "image": "https://sakinaquran.net/og/adhkar-dua-in-sujud.webp"
+   },
+   "twitter": {
+    "title": "دعاء السجود مكتوبة كاملة بالتشكيل | سكينة قرآن",
+    "description": "دعاء السجود مكتوبة كاملة بالتشكيل (7 نصوص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+    "image": "https://sakinaquran.net/og/adhkar-dua-in-sujud.webp"
+   },
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "دعاء السجود مكتوبة كاملة بالتشكيل | سكينة قرآن",
+      "url": "https://sakinaquran.net/adhkar/dua-in-sujud/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      }
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "سكينة قرآن",
+        "item": "https://sakinaquran.net/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "الأذكار",
+        "item": "https://sakinaquran.net/adhkar/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "دعاء السجود",
+        "item": "https://sakinaquran.net/adhkar/dua-in-sujud/"
+       }
+      ]
+     }
+    ]
+   },
+   "preconnect": [],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">دعاء السجود</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>دعاء السجود مكتوبة كاملة</h1><p>دعاء السجود كما وردت في كتاب حصن المسلم، مكتوبة بالتشكيل مع عدد مرات تكرار كل نص ومصدره، لتقرأها من الهاتف مباشرة دون حساب.</p></div>{{adhkar_texts:dua-in-sujud}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n<div class=\"cta\"><div><b>استمع في مشغل سكينة</b><span>عدّاد لكل ذكر يحفظ تقدمك طوال اليوم</span></div><a class=\"chip primary\" href=\"/#adhkar\">افتح سكينة</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/adhkar/\">الأذكار</a><a href=\"/adhkar/opening-dua/\">دعاء الاستفتاح</a><a href=\"/adhkar/dua-after-tashahhud/\">الدعاء بعد التشهد الأخير وقبل السلام</a><a href=\"/adhkar/qunut-witr/\">دعاء قنوت الوتر</a><a href=\"/prayer-times/\">مواقيت الصلاة</a></div></div></nav>\n</main>\n",
+   "sitemap": {
+    "order": 451,
+    "lastmod": "2026-12-20",
+    "priority": null
+   }
+  },
+  {
+   "path": "adhkar/dua-after-tashahhud",
+   "type": "adhkar-category",
+   "title": "الدعاء بعد التشهد الأخير مكتوبة بالتشكيل | سكينة قرآن",
+   "description": "الدعاء بعد التشهد الأخير وقبل السلام مكتوبة كاملة بالتشكيل (11 نصوص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/adhkar/dua-after-tashahhud/",
+   "og": {
+    "type": "website",
+    "title": "الدعاء بعد التشهد الأخير مكتوبة بالتشكيل | سكينة قرآن",
+    "description": "الدعاء بعد التشهد الأخير وقبل السلام مكتوبة كاملة بالتشكيل (11 نصوص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+    "url": "https://sakinaquran.net/adhkar/dua-after-tashahhud/",
+    "image": "https://sakinaquran.net/og/adhkar-dua-after-tashahhud.webp"
+   },
+   "twitter": {
+    "title": "الدعاء بعد التشهد الأخير مكتوبة بالتشكيل | سكينة قرآن",
+    "description": "الدعاء بعد التشهد الأخير وقبل السلام مكتوبة كاملة بالتشكيل (11 نصوص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+    "image": "https://sakinaquran.net/og/adhkar-dua-after-tashahhud.webp"
+   },
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "الدعاء بعد التشهد الأخير مكتوبة بالتشكيل | سكينة قرآن",
+      "url": "https://sakinaquran.net/adhkar/dua-after-tashahhud/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      }
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "سكينة قرآن",
+        "item": "https://sakinaquran.net/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "الأذكار",
+        "item": "https://sakinaquran.net/adhkar/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "الدعاء بعد التشهد الأخير وقبل السلام",
+        "item": "https://sakinaquran.net/adhkar/dua-after-tashahhud/"
+       }
+      ]
+     }
+    ]
+   },
+   "preconnect": [],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">الدعاء بعد التشهد الأخير وقبل السلام</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>الدعاء بعد التشهد الأخير وقبل السلام مكتوبة كاملة</h1><p>الدعاء بعد التشهد الأخير وقبل السلام كما وردت في كتاب حصن المسلم، مكتوبة بالتشكيل مع عدد مرات تكرار كل نص ومصدره، لتقرأها من الهاتف مباشرة دون حساب.</p></div>{{adhkar_texts:dua-after-tashahhud}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n<div class=\"cta\"><div><b>استمع في مشغل سكينة</b><span>عدّاد لكل ذكر يحفظ تقدمك طوال اليوم</span></div><a class=\"chip primary\" href=\"/#adhkar\">افتح سكينة</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/adhkar/\">الأذكار</a><a href=\"/adhkar/dua-in-sujud/\">دعاء السجود</a><a href=\"/adhkar/istighfar/\">الاستغفار والتوبة</a><a href=\"/adhkar/after-prayer/\">أذكار بعد الصلاة مكتوبة كاملة</a><a href=\"/prayer-times/\">مواقيت الصلاة</a></div></div></nav>\n</main>\n",
+   "sitemap": {
+    "order": 452,
+    "lastmod": "2026-12-20",
+    "priority": null
+   }
+  },
+  {
+   "path": "adhkar/dua-for-newborn-children",
+   "type": "adhkar-category",
+   "title": "الدعاء للمولود وتحصين الأولاد مكتوبة | سكينة قرآن",
+   "description": "الدعاء للمولود وتحصين الأولاد مكتوبة كاملة بالتشكيل (نصان) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/adhkar/dua-for-newborn-children/",
+   "og": {
+    "type": "website",
+    "title": "الدعاء للمولود وتحصين الأولاد مكتوبة | سكينة قرآن",
+    "description": "الدعاء للمولود وتحصين الأولاد مكتوبة كاملة بالتشكيل (نصان) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+    "url": "https://sakinaquran.net/adhkar/dua-for-newborn-children/",
+    "image": "https://sakinaquran.net/og/adhkar-dua-for-newborn-children.webp"
+   },
+   "twitter": {
+    "title": "الدعاء للمولود وتحصين الأولاد مكتوبة | سكينة قرآن",
+    "description": "الدعاء للمولود وتحصين الأولاد مكتوبة كاملة بالتشكيل (نصان) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+    "image": "https://sakinaquran.net/og/adhkar-dua-for-newborn-children.webp"
+   },
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "الدعاء للمولود وتحصين الأولاد مكتوبة | سكينة قرآن",
+      "url": "https://sakinaquran.net/adhkar/dua-for-newborn-children/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      }
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "سكينة قرآن",
+        "item": "https://sakinaquran.net/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "الأذكار",
+        "item": "https://sakinaquran.net/adhkar/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "الدعاء للمولود وتحصين الأولاد",
+        "item": "https://sakinaquran.net/adhkar/dua-for-newborn-children/"
+       }
+      ]
+     }
+    ]
+   },
+   "preconnect": [],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">الدعاء للمولود وتحصين الأولاد</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>الدعاء للمولود وتحصين الأولاد مكتوبة كاملة</h1><p>الدعاء للمولود وتحصين الأولاد كما وردت في كتاب حصن المسلم، مكتوبة بالتشكيل مع عدد مرات تكرار كل نص ومصدره، لتقرأها من الهاتف مباشرة دون حساب.</p></div>{{adhkar_texts:dua-for-newborn-children}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n<div class=\"cta\"><div><b>استمع في مشغل سكينة</b><span>عدّاد لكل ذكر يحفظ تقدمك طوال اليوم</span></div><a class=\"chip primary\" href=\"/#adhkar\">افتح سكينة</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/adhkar/\">الأذكار</a><a href=\"/adhkar/dua-for-parents/\">الدعاء للوالدين من القرآن</a><a href=\"/adhkar/dua-for-marriage/\">الدعاء للمتزوج</a><a href=\"/adhkar/morning/\">أذكار الصباح مكتوبة كاملة</a><a href=\"/prayer-times/\">مواقيت الصلاة</a></div></div></nav>\n</main>\n",
+   "sitemap": {
+    "order": 453,
+    "lastmod": "2026-12-20",
+    "priority": null
+   }
+  },
+  {
+   "path": "adhkar/dua-for-marriage",
+   "type": "adhkar-category",
+   "title": "الدعاء للمتزوج مكتوبة كاملة بالتشكيل | سكينة قرآن",
+   "description": "الدعاء للمتزوج مكتوبة كاملة بالتشكيل (نصان) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/adhkar/dua-for-marriage/",
+   "og": {
+    "type": "website",
+    "title": "الدعاء للمتزوج مكتوبة كاملة بالتشكيل | سكينة قرآن",
+    "description": "الدعاء للمتزوج مكتوبة كاملة بالتشكيل (نصان) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+    "url": "https://sakinaquran.net/adhkar/dua-for-marriage/",
+    "image": "https://sakinaquran.net/og/adhkar-dua-for-marriage.webp"
+   },
+   "twitter": {
+    "title": "الدعاء للمتزوج مكتوبة كاملة بالتشكيل | سكينة قرآن",
+    "description": "الدعاء للمتزوج مكتوبة كاملة بالتشكيل (نصان) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+    "image": "https://sakinaquran.net/og/adhkar-dua-for-marriage.webp"
+   },
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "الدعاء للمتزوج مكتوبة كاملة بالتشكيل | سكينة قرآن",
+      "url": "https://sakinaquran.net/adhkar/dua-for-marriage/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      }
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "سكينة قرآن",
+        "item": "https://sakinaquran.net/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "الأذكار",
+        "item": "https://sakinaquran.net/adhkar/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "الدعاء للمتزوج",
+        "item": "https://sakinaquran.net/adhkar/dua-for-marriage/"
+       }
+      ]
+     }
+    ]
+   },
+   "preconnect": [],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">الدعاء للمتزوج</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>الدعاء للمتزوج مكتوبة كاملة</h1><p>الدعاء للمتزوج كما وردت في كتاب حصن المسلم، مكتوبة بالتشكيل مع عدد مرات تكرار كل نص ومصدره، لتقرأها من الهاتف مباشرة دون حساب.</p></div>{{adhkar_texts:dua-for-marriage}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n<div class=\"cta\"><div><b>استمع في مشغل سكينة</b><span>عدّاد لكل ذكر يحفظ تقدمك طوال اليوم</span></div><a class=\"chip primary\" href=\"/#adhkar\">افتح سكينة</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/adhkar/\">الأذكار</a><a href=\"/adhkar/dua-for-newborn-children/\">الدعاء للمولود وتحصين الأولاد</a><a href=\"/adhkar/dua-for-parents/\">الدعاء للوالدين من القرآن</a><a href=\"/adhkar/istikhara/\">دعاء صلاة الاستخارة</a><a href=\"/prayer-times/\">مواقيت الصلاة</a></div></div></nav>\n</main>\n",
+   "sitemap": {
+    "order": 454,
+    "lastmod": "2026-12-20",
+    "priority": null
+   }
+  },
+  {
+   "path": "adhkar/dua-for-deceased",
+   "type": "adhkar-category",
+   "title": "الدعاء للميت في الصلاة عليه مكتوبة | سكينة قرآن",
+   "description": "الدعاء للميت في الصلاة عليه مكتوبة كاملة بالتشكيل (7 نصوص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/adhkar/dua-for-deceased/",
+   "og": {
+    "type": "website",
+    "title": "الدعاء للميت في الصلاة عليه مكتوبة | سكينة قرآن",
+    "description": "الدعاء للميت في الصلاة عليه مكتوبة كاملة بالتشكيل (7 نصوص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+    "url": "https://sakinaquran.net/adhkar/dua-for-deceased/",
+    "image": "https://sakinaquran.net/og/adhkar-dua-for-deceased.webp"
+   },
+   "twitter": {
+    "title": "الدعاء للميت في الصلاة عليه مكتوبة | سكينة قرآن",
+    "description": "الدعاء للميت في الصلاة عليه مكتوبة كاملة بالتشكيل (7 نصوص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+    "image": "https://sakinaquran.net/og/adhkar-dua-for-deceased.webp"
+   },
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "الدعاء للميت في الصلاة عليه مكتوبة | سكينة قرآن",
+      "url": "https://sakinaquran.net/adhkar/dua-for-deceased/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      }
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "سكينة قرآن",
+        "item": "https://sakinaquran.net/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "الأذكار",
+        "item": "https://sakinaquran.net/adhkar/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "الدعاء للميت في الصلاة عليه",
+        "item": "https://sakinaquran.net/adhkar/dua-for-deceased/"
+       }
+      ]
+     }
+    ]
+   },
+   "preconnect": [],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">الدعاء للميت في الصلاة عليه</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>الدعاء للميت في الصلاة عليه مكتوبة كاملة</h1><p>الدعاء للميت في الصلاة عليه كما وردت في كتاب حصن المسلم، مكتوبة بالتشكيل مع عدد مرات تكرار كل نص ومصدره، لتقرأها من الهاتف مباشرة دون حساب.</p></div>{{adhkar_texts:dua-for-deceased}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n<div class=\"cta\"><div><b>استمع في مشغل سكينة</b><span>عدّاد لكل ذكر يحفظ تقدمك طوال اليوم</span></div><a class=\"chip primary\" href=\"/#adhkar\">افتح سكينة</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/adhkar/\">الأذكار</a><a href=\"/adhkar/condolence/\">دعاء التعزية</a><a href=\"/adhkar/dua-for-parents/\">الدعاء للوالدين من القرآن</a><a href=\"/adhkar/istighfar/\">الاستغفار والتوبة</a><a href=\"/prayer-times/\">مواقيت الصلاة</a></div></div></nav>\n</main>\n",
+   "sitemap": {
+    "order": 455,
+    "lastmod": "2026-12-20",
+    "priority": null
+   }
+  },
+  {
+   "path": "adhkar/dua-breaking-fast",
+   "type": "adhkar-category",
+   "title": "دعاء الإفطار مكتوبة كاملة بالتشكيل | سكينة قرآن",
+   "description": "دعاء الإفطار مكتوبة كاملة بالتشكيل (3 نصوص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/adhkar/dua-breaking-fast/",
+   "og": {
+    "type": "website",
+    "title": "دعاء الإفطار مكتوبة كاملة بالتشكيل | سكينة قرآن",
+    "description": "دعاء الإفطار مكتوبة كاملة بالتشكيل (3 نصوص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+    "url": "https://sakinaquran.net/adhkar/dua-breaking-fast/",
+    "image": "https://sakinaquran.net/og/adhkar-dua-breaking-fast.webp"
+   },
+   "twitter": {
+    "title": "دعاء الإفطار مكتوبة كاملة بالتشكيل | سكينة قرآن",
+    "description": "دعاء الإفطار مكتوبة كاملة بالتشكيل (3 نصوص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+    "image": "https://sakinaquran.net/og/adhkar-dua-breaking-fast.webp"
+   },
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "دعاء الإفطار مكتوبة كاملة بالتشكيل | سكينة قرآن",
+      "url": "https://sakinaquran.net/adhkar/dua-breaking-fast/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      }
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "سكينة قرآن",
+        "item": "https://sakinaquran.net/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "الأذكار",
+        "item": "https://sakinaquran.net/adhkar/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "دعاء الإفطار",
+        "item": "https://sakinaquran.net/adhkar/dua-breaking-fast/"
+       }
+      ]
+     }
+    ]
+   },
+   "preconnect": [],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">دعاء الإفطار</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>دعاء الإفطار مكتوبة كاملة</h1><p>دعاء الإفطار كما وردت في كتاب حصن المسلم، مكتوبة بالتشكيل مع عدد مرات تكرار كل نص ومصدره، لتقرأها من الهاتف مباشرة دون حساب.</p></div>{{adhkar_texts:dua-breaking-fast}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n<div class=\"cta\"><div><b>استمع في مشغل سكينة</b><span>عدّاد لكل ذكر يحفظ تقدمك طوال اليوم</span></div><a class=\"chip primary\" href=\"/#adhkar\">افتح سكينة</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/adhkar/\">الأذكار</a><a href=\"/adhkar/food/\">أدعية الطعام</a><a href=\"/adhkar/rain/\">أدعية نزول المطر وبعده</a><a href=\"/adhkar/morning/\">أذكار الصباح مكتوبة كاملة</a><a href=\"/prayer-times/\">مواقيت الصلاة</a></div></div></nav>\n</main>\n",
+   "sitemap": {
+    "order": 456,
+    "lastmod": "2026-12-20",
+    "priority": null
+   }
+  },
+  {
+   "path": "adhkar/dua-for-rain-seeking",
+   "type": "adhkar-category",
+   "title": "أدعية الاستسقاء مكتوبة كاملة بالتشكيل | سكينة قرآن",
+   "description": "أدعية الاستسقاء مكتوبة كاملة بالتشكيل (3 نصوص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/adhkar/dua-for-rain-seeking/",
+   "og": {
+    "type": "website",
+    "title": "أدعية الاستسقاء مكتوبة كاملة بالتشكيل | سكينة قرآن",
+    "description": "أدعية الاستسقاء مكتوبة كاملة بالتشكيل (3 نصوص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+    "url": "https://sakinaquran.net/adhkar/dua-for-rain-seeking/",
+    "image": "https://sakinaquran.net/og/adhkar-dua-for-rain-seeking.webp"
+   },
+   "twitter": {
+    "title": "أدعية الاستسقاء مكتوبة كاملة بالتشكيل | سكينة قرآن",
+    "description": "أدعية الاستسقاء مكتوبة كاملة بالتشكيل (3 نصوص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+    "image": "https://sakinaquran.net/og/adhkar-dua-for-rain-seeking.webp"
+   },
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "أدعية الاستسقاء مكتوبة كاملة بالتشكيل | سكينة قرآن",
+      "url": "https://sakinaquran.net/adhkar/dua-for-rain-seeking/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      }
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "سكينة قرآن",
+        "item": "https://sakinaquran.net/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "الأذكار",
+        "item": "https://sakinaquran.net/adhkar/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "أدعية الاستسقاء",
+        "item": "https://sakinaquran.net/adhkar/dua-for-rain-seeking/"
+       }
+      ]
+     }
+    ]
+   },
+   "preconnect": [],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">أدعية الاستسقاء</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>أدعية الاستسقاء مكتوبة كاملة</h1><p>أدعية الاستسقاء كما وردت في كتاب حصن المسلم، مكتوبة بالتشكيل مع عدد مرات تكرار كل نص ومصدره، لتقرأها من الهاتف مباشرة دون حساب.</p></div>{{adhkar_texts:dua-for-rain-seeking}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n<div class=\"cta\"><div><b>استمع في مشغل سكينة</b><span>عدّاد لكل ذكر يحفظ تقدمك طوال اليوم</span></div><a class=\"chip primary\" href=\"/#adhkar\">افتح سكينة</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/adhkar/\">الأذكار</a><a href=\"/adhkar/rain/\">أدعية نزول المطر وبعده</a><a href=\"/adhkar/istighfar/\">الاستغفار والتوبة</a><a href=\"/adhkar/distress/\">دعاء الكرب</a><a href=\"/prayer-times/\">مواقيت الصلاة</a></div></div></nav>\n</main>\n",
+   "sitemap": {
+    "order": 457,
+    "lastmod": "2026-12-20",
+    "priority": null
+   }
+  },
+  {
+   "path": "adhkar/virtues-of-tasbih",
+   "type": "adhkar-category",
+   "title": "فضل التسبيح والتحميد والتهليل والتكبير | سكينة قرآن",
+   "description": "فضل التسبيح والتحميد والتهليل والتكبير مكتوبة كاملة بالتشكيل (12 نصوص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/adhkar/virtues-of-tasbih/",
+   "og": {
+    "type": "website",
+    "title": "فضل التسبيح والتحميد والتهليل والتكبير | سكينة قرآن",
+    "description": "فضل التسبيح والتحميد والتهليل والتكبير مكتوبة كاملة بالتشكيل (12 نصوص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+    "url": "https://sakinaquran.net/adhkar/virtues-of-tasbih/",
+    "image": "https://sakinaquran.net/og/adhkar-virtues-of-tasbih.webp"
+   },
+   "twitter": {
+    "title": "فضل التسبيح والتحميد والتهليل والتكبير | سكينة قرآن",
+    "description": "فضل التسبيح والتحميد والتهليل والتكبير مكتوبة كاملة بالتشكيل (12 نصوص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+    "image": "https://sakinaquran.net/og/adhkar-virtues-of-tasbih.webp"
+   },
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "فضل التسبيح والتحميد والتهليل والتكبير | سكينة قرآن",
+      "url": "https://sakinaquran.net/adhkar/virtues-of-tasbih/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      }
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "سكينة قرآن",
+        "item": "https://sakinaquran.net/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "الأذكار",
+        "item": "https://sakinaquran.net/adhkar/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "فضل التسبيح والتحميد والتهليل والتكبير",
+        "item": "https://sakinaquran.net/adhkar/virtues-of-tasbih/"
+       }
+      ]
+     }
+    ]
+   },
+   "preconnect": [],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">فضل التسبيح والتحميد والتهليل والتكبير</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>فضل التسبيح والتحميد والتهليل والتكبير مكتوبة كاملة</h1><p>فضل التسبيح والتحميد والتهليل والتكبير كما وردت في كتاب حصن المسلم، مكتوبة بالتشكيل مع عدد مرات تكرار كل نص ومصدره، لتقرأها من الهاتف مباشرة دون حساب.</p></div>{{adhkar_texts:virtues-of-tasbih}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n<div class=\"cta\"><div><b>استمع في مشغل سكينة</b><span>عدّاد لكل ذكر يحفظ تقدمك طوال اليوم</span></div><a class=\"chip primary\" href=\"/#adhkar\">افتح سكينة</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/adhkar/\">الأذكار</a><a href=\"/adhkar/salawat/\">فضل الصلاة على النبي ﷺ</a><a href=\"/adhkar/istighfar/\">الاستغفار والتوبة</a><a href=\"/adhkar/morning/\">أذكار الصباح مكتوبة كاملة</a><a href=\"/prayer-times/\">مواقيت الصلاة</a></div></div></nav>\n</main>\n",
+   "sitemap": {
+    "order": 458,
+    "lastmod": "2026-12-20",
+    "priority": null
+   }
+  },
+  {
+   "path": "adhkar/hajj-umrah-duas",
+   "type": "adhkar-category",
+   "title": "أدعية الحج والعمرة مكتوبة كاملة بالتشكيل | سكينة قرآن",
+   "description": "أدعية الحج والعمرة مكتوبة كاملة بالتشكيل (5 نصوص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/adhkar/hajj-umrah-duas/",
+   "og": {
+    "type": "website",
+    "title": "أدعية الحج والعمرة مكتوبة كاملة بالتشكيل | سكينة قرآن",
+    "description": "أدعية الحج والعمرة مكتوبة كاملة بالتشكيل (5 نصوص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+    "url": "https://sakinaquran.net/adhkar/hajj-umrah-duas/",
+    "image": "https://sakinaquran.net/og/adhkar-hajj-umrah-duas.webp"
+   },
+   "twitter": {
+    "title": "أدعية الحج والعمرة مكتوبة كاملة بالتشكيل | سكينة قرآن",
+    "description": "أدعية الحج والعمرة مكتوبة كاملة بالتشكيل (5 نصوص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+    "image": "https://sakinaquran.net/og/adhkar-hajj-umrah-duas.webp"
+   },
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "أدعية الحج والعمرة مكتوبة كاملة بالتشكيل | سكينة قرآن",
+      "url": "https://sakinaquran.net/adhkar/hajj-umrah-duas/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      }
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "سكينة قرآن",
+        "item": "https://sakinaquran.net/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "الأذكار",
+        "item": "https://sakinaquran.net/adhkar/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "أدعية الحج والعمرة",
+        "item": "https://sakinaquran.net/adhkar/hajj-umrah-duas/"
+       }
+      ]
+     }
+    ]
+   },
+   "preconnect": [],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">أدعية الحج والعمرة</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>أدعية الحج والعمرة مكتوبة كاملة</h1><p>أدعية الحج والعمرة كما وردت في كتاب حصن المسلم، مكتوبة بالتشكيل مع عدد مرات تكرار كل نص ومصدره، لتقرأها من الهاتف مباشرة دون حساب.</p></div>{{adhkar_texts:hajj-umrah-duas}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n<div class=\"cta\"><div><b>استمع في مشغل سكينة</b><span>عدّاد لكل ذكر يحفظ تقدمك طوال اليوم</span></div><a class=\"chip primary\" href=\"/#adhkar\">افتح سكينة</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/adhkar/\">الأذكار</a><a href=\"/adhkar/travel/\">أدعية السفر والركوب والرجوع</a><a href=\"/adhkar/dua-for-parents/\">الدعاء للوالدين من القرآن</a><a href=\"/adhkar/istighfar/\">الاستغفار والتوبة</a><a href=\"/prayer-times/\">مواقيت الصلاة</a></div></div></nav>\n</main>\n",
+   "sitemap": {
+    "order": 459,
+    "lastmod": "2026-12-20",
+    "priority": null
+   }
+  },
+  {
+   "path": "adhkar/dua-when-difficult",
+   "type": "adhkar-category",
+   "title": "دعاء من استصعب عليه أمر مكتوبة كاملة بالتشكيل | سكينة قرآن",
+   "description": "دعاء من استصعب عليه أمر مكتوبة كاملة بالتشكيل (نصان) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/adhkar/dua-when-difficult/",
+   "og": {
+    "type": "website",
+    "title": "دعاء من استصعب عليه أمر مكتوبة كاملة بالتشكيل | سكينة قرآن",
+    "description": "دعاء من استصعب عليه أمر مكتوبة كاملة بالتشكيل (نصان) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+    "url": "https://sakinaquran.net/adhkar/dua-when-difficult/",
+    "image": "https://sakinaquran.net/og/adhkar-dua-when-difficult.webp"
+   },
+   "twitter": {
+    "title": "دعاء من استصعب عليه أمر مكتوبة كاملة بالتشكيل | سكينة قرآن",
+    "description": "دعاء من استصعب عليه أمر مكتوبة كاملة بالتشكيل (نصان) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+    "image": "https://sakinaquran.net/og/adhkar-dua-when-difficult.webp"
+   },
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "دعاء من استصعب عليه أمر مكتوبة كاملة بالتشكيل | سكينة قرآن",
+      "url": "https://sakinaquran.net/adhkar/dua-when-difficult/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      }
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "سكينة قرآن",
+        "item": "https://sakinaquran.net/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "الأذكار",
+        "item": "https://sakinaquran.net/adhkar/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "دعاء من استصعب عليه أمر",
+        "item": "https://sakinaquran.net/adhkar/dua-when-difficult/"
+       }
+      ]
+     }
+    ]
+   },
+   "preconnect": [],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">دعاء من استصعب عليه أمر</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>دعاء من استصعب عليه أمر مكتوبة كاملة</h1><p>دعاء من استصعب عليه أمر كما وردت في كتاب حصن المسلم، مكتوبة بالتشكيل مع عدد مرات تكرار كل نص ومصدره، لتقرأها من الهاتف مباشرة دون حساب.</p></div>{{adhkar_texts:dua-when-difficult}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n<div class=\"cta\"><div><b>استمع في مشغل سكينة</b><span>عدّاد لكل ذكر يحفظ تقدمك طوال اليوم</span></div><a class=\"chip primary\" href=\"/#adhkar\">افتح سكينة</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/adhkar/\">الأذكار</a><a href=\"/adhkar/distress/\">دعاء الكرب</a><a href=\"/adhkar/anxiety-sorrow/\">دعاء الهم والحزن</a><a href=\"/adhkar/istikhara/\">دعاء صلاة الاستخارة</a><a href=\"/prayer-times/\">مواقيت الصلاة</a></div></div></nav>\n</main>\n",
+   "sitemap": {
+    "order": 460,
+    "lastmod": "2026-12-20",
+    "priority": null
+   }
+  },
+  {
+   "path": "adhkar/kaffarat-al-majlis",
+   "type": "adhkar-category",
+   "title": "كفارة المجلس مكتوبة كاملة بالتشكيل | سكينة قرآن",
+   "description": "كفارة المجلس مكتوبة كاملة بالتشكيل (نصان) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/adhkar/kaffarat-al-majlis/",
+   "og": {
+    "type": "website",
+    "title": "كفارة المجلس مكتوبة كاملة بالتشكيل | سكينة قرآن",
+    "description": "كفارة المجلس مكتوبة كاملة بالتشكيل (نصان) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+    "url": "https://sakinaquran.net/adhkar/kaffarat-al-majlis/",
+    "image": "https://sakinaquran.net/og/adhkar-kaffarat-al-majlis.webp"
+   },
+   "twitter": {
+    "title": "كفارة المجلس مكتوبة كاملة بالتشكيل | سكينة قرآن",
+    "description": "كفارة المجلس مكتوبة كاملة بالتشكيل (نصان) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم.",
+    "image": "https://sakinaquran.net/og/adhkar-kaffarat-al-majlis.webp"
+   },
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "كفارة المجلس مكتوبة كاملة بالتشكيل | سكينة قرآن",
+      "url": "https://sakinaquran.net/adhkar/kaffarat-al-majlis/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      }
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "سكينة قرآن",
+        "item": "https://sakinaquran.net/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "الأذكار",
+        "item": "https://sakinaquran.net/adhkar/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "كفارة المجلس",
+        "item": "https://sakinaquran.net/adhkar/kaffarat-al-majlis/"
+       }
+      ]
+     }
+    ]
+   },
+   "preconnect": [],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">كفارة المجلس</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>كفارة المجلس مكتوبة كاملة</h1><p>كفارة المجلس كما وردت في كتاب حصن المسلم، مكتوبة بالتشكيل مع عدد مرات تكرار كل نص ومصدره، لتقرأها من الهاتف مباشرة دون حساب.</p></div>{{adhkar_texts:kaffarat-al-majlis}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n<div class=\"cta\"><div><b>استمع في مشغل سكينة</b><span>عدّاد لكل ذكر يحفظ تقدمك طوال اليوم</span></div><a class=\"chip primary\" href=\"/#adhkar\">افتح سكينة</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/adhkar/\">الأذكار</a><a href=\"/adhkar/istighfar/\">الاستغفار والتوبة</a><a href=\"/adhkar/salawat/\">فضل الصلاة على النبي ﷺ</a><a href=\"/adhkar/anger/\">دعاء الغضب</a><a href=\"/prayer-times/\">مواقيت الصلاة</a></div></div></nav>\n</main>\n",
+   "sitemap": {
+    "order": 461,
+    "lastmod": "2026-12-20",
+    "priority": null
+   }
+  },
+  {
+   "path": "adhkar/dua-for-parents",
+   "type": "adhkar-category",
+   "title": "الدعاء للوالدين من القرآن مكتوبة كاملة بالتشكيل | سكينة قرآن",
+   "description": "الدعاء للوالدين من القرآن: 4 نصوص من آيات القرآن الكريم بالنص العثماني برواية حفص، مع ذكر السورة ورقم الآية لكل نص، لتقرأها وتدعو بها من الهاتف مباشرة.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/adhkar/dua-for-parents/",
+   "og": {
+    "type": "website",
+    "title": "الدعاء للوالدين من القرآن مكتوبة كاملة بالتشكيل | سكينة قرآن",
+    "description": "الدعاء للوالدين من القرآن: 4 نصوص من آيات القرآن الكريم بالنص العثماني برواية حفص، مع ذكر السورة ورقم الآية لكل نص، لتقرأها وتدعو بها من الهاتف مباشرة.",
+    "url": "https://sakinaquran.net/adhkar/dua-for-parents/",
+    "image": "https://sakinaquran.net/og/adhkar-dua-for-parents.webp"
+   },
+   "twitter": {
+    "title": "الدعاء للوالدين من القرآن مكتوبة كاملة بالتشكيل | سكينة قرآن",
+    "description": "الدعاء للوالدين من القرآن: 4 نصوص من آيات القرآن الكريم بالنص العثماني برواية حفص، مع ذكر السورة ورقم الآية لكل نص، لتقرأها وتدعو بها من الهاتف مباشرة.",
+    "image": "https://sakinaquran.net/og/adhkar-dua-for-parents.webp"
+   },
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "الدعاء للوالدين من القرآن مكتوبة كاملة بالتشكيل | سكينة قرآن",
+      "url": "https://sakinaquran.net/adhkar/dua-for-parents/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      }
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "سكينة قرآن",
+        "item": "https://sakinaquran.net/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "الأذكار",
+        "item": "https://sakinaquran.net/adhkar/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "الدعاء للوالدين من القرآن",
+        "item": "https://sakinaquran.net/adhkar/dua-for-parents/"
+       }
+      ]
+     }
+    ]
+   },
+   "preconnect": [],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">الدعاء للوالدين من القرآن</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>الدعاء للوالدين من القرآن مكتوبة كاملة</h1><p>الدعاء للوالدين من القرآن، آيات كاملة من القرآن الكريم بالنص العثماني برواية حفص عن عاصم، مع ذكر السورة ورقم الآية لكل نص، لتقرأها وتدعو بها دون حساب.</p></div>{{adhkar_texts:dua-for-parents}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n<div class=\"cta\"><div><b>استمع في مشغل سكينة</b><span>عدّاد لكل ذكر يحفظ تقدمك طوال اليوم</span></div><a class=\"chip primary\" href=\"/#adhkar\">افتح سكينة</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/adhkar/\">الأذكار</a><a href=\"/adhkar/dua-for-newborn-children/\">الدعاء للمولود وتحصين الأولاد</a><a href=\"/adhkar/dua-for-deceased/\">الدعاء للميت في الصلاة عليه</a><a href=\"/adhkar/dua-for-rizq/\">دعاء الرزق من القرآن</a><a href=\"/prayer-times/\">مواقيت الصلاة</a></div></div></nav>\n</main>\n",
+   "sitemap": {
+    "order": 462,
+    "lastmod": "2026-12-20",
+    "priority": null
+   }
+  },
+  {
+   "path": "adhkar/dua-for-rizq",
+   "type": "adhkar-category",
+   "title": "دعاء الرزق من القرآن مكتوبة كاملة بالتشكيل | سكينة قرآن",
+   "description": "دعاء الرزق من القرآن: 3 نصوص من آيات القرآن الكريم بالنص العثماني برواية حفص، مع ذكر السورة ورقم الآية لكل نص، لتقرأها وتدعو بها من الهاتف مباشرة.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/adhkar/dua-for-rizq/",
+   "og": {
+    "type": "website",
+    "title": "دعاء الرزق من القرآن مكتوبة كاملة بالتشكيل | سكينة قرآن",
+    "description": "دعاء الرزق من القرآن: 3 نصوص من آيات القرآن الكريم بالنص العثماني برواية حفص، مع ذكر السورة ورقم الآية لكل نص، لتقرأها وتدعو بها من الهاتف مباشرة.",
+    "url": "https://sakinaquran.net/adhkar/dua-for-rizq/",
+    "image": "https://sakinaquran.net/og/adhkar-dua-for-rizq.webp"
+   },
+   "twitter": {
+    "title": "دعاء الرزق من القرآن مكتوبة كاملة بالتشكيل | سكينة قرآن",
+    "description": "دعاء الرزق من القرآن: 3 نصوص من آيات القرآن الكريم بالنص العثماني برواية حفص، مع ذكر السورة ورقم الآية لكل نص، لتقرأها وتدعو بها من الهاتف مباشرة.",
+    "image": "https://sakinaquran.net/og/adhkar-dua-for-rizq.webp"
+   },
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "دعاء الرزق من القرآن مكتوبة كاملة بالتشكيل | سكينة قرآن",
+      "url": "https://sakinaquran.net/adhkar/dua-for-rizq/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      }
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "سكينة قرآن",
+        "item": "https://sakinaquran.net/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "الأذكار",
+        "item": "https://sakinaquran.net/adhkar/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "دعاء الرزق من القرآن",
+        "item": "https://sakinaquran.net/adhkar/dua-for-rizq/"
+       }
+      ]
+     }
+    ]
+   },
+   "preconnect": [],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">دعاء الرزق من القرآن</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>دعاء الرزق من القرآن مكتوبة كاملة</h1><p>دعاء الرزق من القرآن، آيات كاملة من القرآن الكريم بالنص العثماني برواية حفص عن عاصم، مع ذكر السورة ورقم الآية لكل نص، لتقرأها وتدعو بها دون حساب.</p></div>{{adhkar_texts:dua-for-rizq}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n<div class=\"cta\"><div><b>استمع في مشغل سكينة</b><span>عدّاد لكل ذكر يحفظ تقدمك طوال اليوم</span></div><a class=\"chip primary\" href=\"/#adhkar\">افتح سكينة</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/adhkar/\">الأذكار</a><a href=\"/adhkar/debt/\">دعاء قضاء الدين</a><a href=\"/adhkar/dua-for-parents/\">الدعاء للوالدين من القرآن</a><a href=\"/adhkar/entering-market/\">دعاء دخول السوق</a><a href=\"/prayer-times/\">مواقيت الصلاة</a></div></div></nav>\n</main>\n",
+   "sitemap": {
+    "order": 463,
+    "lastmod": "2026-12-20",
+    "priority": null
+   }
+  },
+  {
+   "path": "prayer-times/london",
+   "type": "prayer-city",
+   "title": "مواقيت الصلاة اليوم في لندن | سكينة قرآن",
+   "description": "مواقيت الصلاة اليوم في لندن: الفجر والظهر والعصر والمغرب والعشاء بتوقيت لندن، تُحدَّث يوميًا بطريقة حساب لجنة رؤية الهلال العالمية، وتُحسب صلاة العصر بالمذهب الحنفي، مع التاريخ الهجري وجدول الشهر.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/prayer-times/london/",
+   "og": {
+    "type": "website",
+    "title": "مواقيت الصلاة اليوم في لندن | سكينة قرآن",
+    "description": "مواقيت الصلاة اليوم في لندن: الفجر والظهر والعصر والمغرب والعشاء بتوقيت لندن، تُحدَّث يوميًا بطريقة حساب لجنة رؤية الهلال العالمية، وتُحسب صلاة العصر بالمذهب الحنفي، مع التاريخ الهجري وجدول الشهر.",
+    "url": "https://sakinaquran.net/prayer-times/london/",
+    "image": "https://sakinaquran.net/og/prayer-times-london.webp"
+   },
+   "twitter": {
+    "title": "مواقيت الصلاة اليوم في لندن | سكينة قرآن",
+    "description": "مواقيت الصلاة اليوم في لندن: الفجر والظهر والعصر والمغرب والعشاء بتوقيت لندن، تُحدَّث يوميًا بطريقة حساب لجنة رؤية الهلال العالمية، وتُحسب صلاة العصر بالمذهب الحنفي، مع التاريخ الهجري وجدول الشهر.",
+    "image": "https://sakinaquran.net/og/prayer-times-london.webp"
+   },
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "مواقيت الصلاة اليوم في لندن",
+      "url": "https://sakinaquran.net/prayer-times/london/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      },
+      "about": {
+       "@type": "City",
+       "name": "لندن",
+       "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 51.5074456,
+        "longitude": -0.1277653
+       }
+      }
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "سكينة قرآن",
+        "item": "https://sakinaquran.net/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "مواقيت الصلاة",
+        "item": "https://sakinaquran.net/prayer-times/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "لندن",
+        "item": "https://sakinaquran.net/prayer-times/london/"
+       }
+      ]
+     },
+     {
+      "@type": "FAQPage",
+      "mainEntity": [
+       {
+        "@type": "Question",
+        "name": "هل تتغير مواقيت الصلاة في لندن يوميًا؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "نعم، يتم تحميل بيانات اليوم عند فتح الصفحة ولا نعتمد على أوقات ثابتة."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "ما الصلوات المعروضة؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "الفجر والظهر والعصر والمغرب والعشاء."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "ما طريقة حساب مواقيت الصلاة في لندن؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "طريقة حساب لجنة رؤية الهلال العالمية (Moonsighting Committee)، وتُحسب صلاة العصر بالمذهب الحنفي، وقد تختلف دقيقة أو دقيقتين عن التقويم المحلي."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "preconnect": [],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/prayer-times/\">مواقيت الصلاة</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">مواقيت الصلاة اليوم في لندن</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>مواقيت الصلاة اليوم في لندن</h1><p>تعرض الصفحة مواقيت الصلاة الحالية في لندن عند فتحها، وتشمل الفجر والظهر والعصر والمغرب والعشاء.</p></div><section class=\"box\"><h2>مواقيت اليوم</h2><div class=\"muted\" id=\"status\">جارٍ تحميل المواقيت…</div><div class=\"times\" id=\"times\"></div><p class=\"muted\">طريقة الحساب: لجنة رؤية الهلال العالمية (Moonsighting Committee)، وتُحسب صلاة العصر بالمذهب الحنفي. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي أو أذان المسجد القريب.</p></section><section class=\"box\"><h2>عن مواقيت الصلاة في لندن</h2><p>تعرض هذه الصفحة مواقيت الصلوات الخمس اليوم في لندن — الفجر والظهر والعصر والمغرب والعشاء — بتوقيت لندن، وتُحدَّث عند فتح الصفحة من خدمة AlAdhan بإحداثيات المدينة وطريقة حساب لجنة رؤية الهلال العالمية (Moonsighting Committee)، وتُحسب صلاة العصر بالمذهب الحنفي، مع التاريخ الهجري لليوم. لا تعتمد الصفحة على جدول ثابت قد يصبح قديمًا.</p><details class=\"monthly-shell\"><summary>مواقيت الصلاة في لندن لهذا الشهر</summary><div id=\"monthlyTimes\"><p class=\"muted\">جارٍ تجهيز جدول الشهر…</p></div></details></section><section class=\"box\"><h2>أسئلة شائعة</h2><h3>هل تتغير مواقيت الصلاة في لندن يوميًا؟</h3><p>نعم، يتم تحميل بيانات اليوم عند فتح الصفحة ولا نعتمد على أوقات ثابتة.</p><h3>ما الصلوات المعروضة؟</h3><p>الفجر والظهر والعصر والمغرب والعشاء.</p><h3>ما طريقة حساب مواقيت الصلاة في لندن؟</h3><p>طريقة حساب لجنة رؤية الهلال العالمية (Moonsighting Committee)، وتُحسب صلاة العصر بالمذهب الحنفي، وقد تختلف دقيقة أو دقيقتين عن التقويم المحلي.</p></section><section class=\"box\"><h2>مدن أخرى</h2><div class=\"links\"><a href=\"/prayer-times/paris/\">باريس</a><a href=\"/prayer-times/cairo/\">القاهرة</a><a href=\"/prayer-times/makkah/\">مكة المكرمة</a><a href=\"/prayer-times/dubai/\">دبي</a><a href=\"/prayer-times/\">كل المدن</a></div></section><section class=\"box\"><h2>القرآن والأذكار</h2><p><a href=\"/quran/\">القرآن الكريم</a> · <a href=\"/adhkar/\">الأذكار اليومية</a></p></section>\n</article>\n<div class=\"cta\"><div><b>استمع في مشغل سكينة</b><span>عدّ تنازلي للصلاة القادمة في مدينتك</span></div><a class=\"chip primary\" href=\"/#prayer\">افتح سكينة</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/prayer-times/\">مواقيت الصلاة</a><a href=\"/quran/\">القرآن</a></div></div></nav>\n</main>\n",
+   "sitemap": {
+    "order": 464,
+    "lastmod": "2026-12-20",
+    "priority": null
+   }
+  },
+  {
+   "path": "prayer-times/new-york",
+   "type": "prayer-city",
+   "title": "مواقيت الصلاة اليوم في نيويورك | سكينة قرآن",
+   "description": "مواقيت الصلاة اليوم في نيويورك: الفجر والظهر والعصر والمغرب والعشاء بتوقيت نيويورك، تُحدَّث يوميًا بطريقة حساب ISNA، مع التاريخ الهجري وجدول الشهر.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/prayer-times/new-york/",
+   "og": {
+    "type": "website",
+    "title": "مواقيت الصلاة اليوم في نيويورك | سكينة قرآن",
+    "description": "مواقيت الصلاة اليوم في نيويورك: الفجر والظهر والعصر والمغرب والعشاء بتوقيت نيويورك، تُحدَّث يوميًا بطريقة حساب ISNA، مع التاريخ الهجري وجدول الشهر.",
+    "url": "https://sakinaquran.net/prayer-times/new-york/",
+    "image": "https://sakinaquran.net/og/prayer-times-new-york.webp"
+   },
+   "twitter": {
+    "title": "مواقيت الصلاة اليوم في نيويورك | سكينة قرآن",
+    "description": "مواقيت الصلاة اليوم في نيويورك: الفجر والظهر والعصر والمغرب والعشاء بتوقيت نيويورك، تُحدَّث يوميًا بطريقة حساب ISNA، مع التاريخ الهجري وجدول الشهر.",
+    "image": "https://sakinaquran.net/og/prayer-times-new-york.webp"
+   },
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "مواقيت الصلاة اليوم في نيويورك",
+      "url": "https://sakinaquran.net/prayer-times/new-york/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      },
+      "about": {
+       "@type": "City",
+       "name": "نيويورك",
+       "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 40.7127281,
+        "longitude": -74.0060152
+       }
+      }
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "سكينة قرآن",
+        "item": "https://sakinaquran.net/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "مواقيت الصلاة",
+        "item": "https://sakinaquran.net/prayer-times/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "نيويورك",
+        "item": "https://sakinaquran.net/prayer-times/new-york/"
+       }
+      ]
+     },
+     {
+      "@type": "FAQPage",
+      "mainEntity": [
+       {
+        "@type": "Question",
+        "name": "هل تتغير مواقيت الصلاة في نيويورك يوميًا؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "نعم، يتم تحميل بيانات اليوم عند فتح الصفحة ولا نعتمد على أوقات ثابتة."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "ما الصلوات المعروضة؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "الفجر والظهر والعصر والمغرب والعشاء."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "ما طريقة حساب مواقيت الصلاة في نيويورك؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "طريقة حساب الجمعية الإسلامية لأمريكا الشمالية (ISNA)، وقد تختلف دقيقة أو دقيقتين عن التقويم المحلي."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "preconnect": [],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/prayer-times/\">مواقيت الصلاة</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">مواقيت الصلاة اليوم في نيويورك</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>مواقيت الصلاة اليوم في نيويورك</h1><p>تعرض الصفحة مواقيت الصلاة الحالية في نيويورك عند فتحها، وتشمل الفجر والظهر والعصر والمغرب والعشاء.</p></div><section class=\"box\"><h2>مواقيت اليوم</h2><div class=\"muted\" id=\"status\">جارٍ تحميل المواقيت…</div><div class=\"times\" id=\"times\"></div><p class=\"muted\">طريقة الحساب: الجمعية الإسلامية لأمريكا الشمالية (ISNA). قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي أو أذان المسجد القريب.</p></section><section class=\"box\"><h2>عن مواقيت الصلاة في نيويورك</h2><p>تعرض هذه الصفحة مواقيت الصلوات الخمس اليوم في نيويورك — الفجر والظهر والعصر والمغرب والعشاء — بتوقيت نيويورك، وتُحدَّث عند فتح الصفحة من خدمة AlAdhan بإحداثيات المدينة وطريقة حساب الجمعية الإسلامية لأمريكا الشمالية (ISNA)، مع التاريخ الهجري لليوم. لا تعتمد الصفحة على جدول ثابت قد يصبح قديمًا.</p><details class=\"monthly-shell\"><summary>مواقيت الصلاة في نيويورك لهذا الشهر</summary><div id=\"monthlyTimes\"><p class=\"muted\">جارٍ تجهيز جدول الشهر…</p></div></details></section><section class=\"box\"><h2>أسئلة شائعة</h2><h3>هل تتغير مواقيت الصلاة في نيويورك يوميًا؟</h3><p>نعم، يتم تحميل بيانات اليوم عند فتح الصفحة ولا نعتمد على أوقات ثابتة.</p><h3>ما الصلوات المعروضة؟</h3><p>الفجر والظهر والعصر والمغرب والعشاء.</p><h3>ما طريقة حساب مواقيت الصلاة في نيويورك؟</h3><p>طريقة حساب الجمعية الإسلامية لأمريكا الشمالية (ISNA)، وقد تختلف دقيقة أو دقيقتين عن التقويم المحلي.</p></section><section class=\"box\"><h2>مدن أخرى</h2><div class=\"links\"><a href=\"/prayer-times/toronto/\">تورونتو</a><a href=\"/prayer-times/london/\">لندن</a><a href=\"/prayer-times/cairo/\">القاهرة</a><a href=\"/prayer-times/makkah/\">مكة المكرمة</a><a href=\"/prayer-times/\">كل المدن</a></div></section><section class=\"box\"><h2>القرآن والأذكار</h2><p><a href=\"/quran/\">القرآن الكريم</a> · <a href=\"/adhkar/\">الأذكار اليومية</a></p></section>\n</article>\n<div class=\"cta\"><div><b>استمع في مشغل سكينة</b><span>عدّ تنازلي للصلاة القادمة في مدينتك</span></div><a class=\"chip primary\" href=\"/#prayer\">افتح سكينة</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/prayer-times/\">مواقيت الصلاة</a><a href=\"/quran/\">القرآن</a></div></div></nav>\n</main>\n",
+   "sitemap": {
+    "order": 465,
+    "lastmod": "2026-12-20",
+    "priority": null
+   }
+  },
+  {
+   "path": "prayer-times/toronto",
+   "type": "prayer-city",
+   "title": "مواقيت الصلاة اليوم في تورونتو | سكينة قرآن",
+   "description": "مواقيت الصلاة اليوم في تورونتو: الفجر والظهر والعصر والمغرب والعشاء بتوقيت تورونتو، تُحدَّث يوميًا بطريقة حساب ISNA، مع التاريخ الهجري وجدول الشهر.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/prayer-times/toronto/",
+   "og": {
+    "type": "website",
+    "title": "مواقيت الصلاة اليوم في تورونتو | سكينة قرآن",
+    "description": "مواقيت الصلاة اليوم في تورونتو: الفجر والظهر والعصر والمغرب والعشاء بتوقيت تورونتو، تُحدَّث يوميًا بطريقة حساب ISNA، مع التاريخ الهجري وجدول الشهر.",
+    "url": "https://sakinaquran.net/prayer-times/toronto/",
+    "image": "https://sakinaquran.net/og/prayer-times-toronto.webp"
+   },
+   "twitter": {
+    "title": "مواقيت الصلاة اليوم في تورونتو | سكينة قرآن",
+    "description": "مواقيت الصلاة اليوم في تورونتو: الفجر والظهر والعصر والمغرب والعشاء بتوقيت تورونتو، تُحدَّث يوميًا بطريقة حساب ISNA، مع التاريخ الهجري وجدول الشهر.",
+    "image": "https://sakinaquran.net/og/prayer-times-toronto.webp"
+   },
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "مواقيت الصلاة اليوم في تورونتو",
+      "url": "https://sakinaquran.net/prayer-times/toronto/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      },
+      "about": {
+       "@type": "City",
+       "name": "تورونتو",
+       "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 43.6534817,
+        "longitude": -79.3839347
+       }
+      }
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "سكينة قرآن",
+        "item": "https://sakinaquran.net/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "مواقيت الصلاة",
+        "item": "https://sakinaquran.net/prayer-times/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "تورونتو",
+        "item": "https://sakinaquran.net/prayer-times/toronto/"
+       }
+      ]
+     },
+     {
+      "@type": "FAQPage",
+      "mainEntity": [
+       {
+        "@type": "Question",
+        "name": "هل تتغير مواقيت الصلاة في تورونتو يوميًا؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "نعم، يتم تحميل بيانات اليوم عند فتح الصفحة ولا نعتمد على أوقات ثابتة."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "ما الصلوات المعروضة؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "الفجر والظهر والعصر والمغرب والعشاء."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "ما طريقة حساب مواقيت الصلاة في تورونتو؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "طريقة حساب الجمعية الإسلامية لأمريكا الشمالية (ISNA)، وقد تختلف دقيقة أو دقيقتين عن التقويم المحلي."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "preconnect": [],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/prayer-times/\">مواقيت الصلاة</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">مواقيت الصلاة اليوم في تورونتو</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>مواقيت الصلاة اليوم في تورونتو</h1><p>تعرض الصفحة مواقيت الصلاة الحالية في تورونتو عند فتحها، وتشمل الفجر والظهر والعصر والمغرب والعشاء.</p></div><section class=\"box\"><h2>مواقيت اليوم</h2><div class=\"muted\" id=\"status\">جارٍ تحميل المواقيت…</div><div class=\"times\" id=\"times\"></div><p class=\"muted\">طريقة الحساب: الجمعية الإسلامية لأمريكا الشمالية (ISNA). قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي أو أذان المسجد القريب.</p></section><section class=\"box\"><h2>عن مواقيت الصلاة في تورونتو</h2><p>تعرض هذه الصفحة مواقيت الصلوات الخمس اليوم في تورونتو — الفجر والظهر والعصر والمغرب والعشاء — بتوقيت تورونتو، وتُحدَّث عند فتح الصفحة من خدمة AlAdhan بإحداثيات المدينة وطريقة حساب الجمعية الإسلامية لأمريكا الشمالية (ISNA)، مع التاريخ الهجري لليوم. لا تعتمد الصفحة على جدول ثابت قد يصبح قديمًا.</p><details class=\"monthly-shell\"><summary>مواقيت الصلاة في تورونتو لهذا الشهر</summary><div id=\"monthlyTimes\"><p class=\"muted\">جارٍ تجهيز جدول الشهر…</p></div></details></section><section class=\"box\"><h2>أسئلة شائعة</h2><h3>هل تتغير مواقيت الصلاة في تورونتو يوميًا؟</h3><p>نعم، يتم تحميل بيانات اليوم عند فتح الصفحة ولا نعتمد على أوقات ثابتة.</p><h3>ما الصلوات المعروضة؟</h3><p>الفجر والظهر والعصر والمغرب والعشاء.</p><h3>ما طريقة حساب مواقيت الصلاة في تورونتو؟</h3><p>طريقة حساب الجمعية الإسلامية لأمريكا الشمالية (ISNA)، وقد تختلف دقيقة أو دقيقتين عن التقويم المحلي.</p></section><section class=\"box\"><h2>مدن أخرى</h2><div class=\"links\"><a href=\"/prayer-times/new-york/\">نيويورك</a><a href=\"/prayer-times/london/\">لندن</a><a href=\"/prayer-times/cairo/\">القاهرة</a><a href=\"/prayer-times/dubai/\">دبي</a><a href=\"/prayer-times/\">كل المدن</a></div></section><section class=\"box\"><h2>القرآن والأذكار</h2><p><a href=\"/quran/\">القرآن الكريم</a> · <a href=\"/adhkar/\">الأذكار اليومية</a></p></section>\n</article>\n<div class=\"cta\"><div><b>استمع في مشغل سكينة</b><span>عدّ تنازلي للصلاة القادمة في مدينتك</span></div><a class=\"chip primary\" href=\"/#prayer\">افتح سكينة</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/prayer-times/\">مواقيت الصلاة</a><a href=\"/quran/\">القرآن</a></div></div></nav>\n</main>\n",
+   "sitemap": {
+    "order": 466,
+    "lastmod": "2026-12-20",
+    "priority": null
+   }
+  },
+  {
+   "path": "prayer-times/paris",
+   "type": "prayer-city",
+   "title": "مواقيت الصلاة اليوم في باريس | سكينة قرآن",
+   "description": "مواقيت الصلاة اليوم في باريس: الفجر والظهر والعصر والمغرب والعشاء بتوقيت باريس، تُحدَّث يوميًا بطريقة حساب فرنسا، مع التاريخ الهجري وجدول الشهر.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/prayer-times/paris/",
+   "og": {
+    "type": "website",
+    "title": "مواقيت الصلاة اليوم في باريس | سكينة قرآن",
+    "description": "مواقيت الصلاة اليوم في باريس: الفجر والظهر والعصر والمغرب والعشاء بتوقيت باريس، تُحدَّث يوميًا بطريقة حساب فرنسا، مع التاريخ الهجري وجدول الشهر.",
+    "url": "https://sakinaquran.net/prayer-times/paris/",
+    "image": "https://sakinaquran.net/og/prayer-times-paris.webp"
+   },
+   "twitter": {
+    "title": "مواقيت الصلاة اليوم في باريس | سكينة قرآن",
+    "description": "مواقيت الصلاة اليوم في باريس: الفجر والظهر والعصر والمغرب والعشاء بتوقيت باريس، تُحدَّث يوميًا بطريقة حساب فرنسا، مع التاريخ الهجري وجدول الشهر.",
+    "image": "https://sakinaquran.net/og/prayer-times-paris.webp"
+   },
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "مواقيت الصلاة اليوم في باريس",
+      "url": "https://sakinaquran.net/prayer-times/paris/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      },
+      "about": {
+       "@type": "City",
+       "name": "باريس",
+       "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 48.8534951,
+        "longitude": 2.3483915
+       }
+      }
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "سكينة قرآن",
+        "item": "https://sakinaquran.net/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "مواقيت الصلاة",
+        "item": "https://sakinaquran.net/prayer-times/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "باريس",
+        "item": "https://sakinaquran.net/prayer-times/paris/"
+       }
+      ]
+     },
+     {
+      "@type": "FAQPage",
+      "mainEntity": [
+       {
+        "@type": "Question",
+        "name": "هل تتغير مواقيت الصلاة في باريس يوميًا؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "نعم، يتم تحميل بيانات اليوم عند فتح الصفحة ولا نعتمد على أوقات ثابتة."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "ما الصلوات المعروضة؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "الفجر والظهر والعصر والمغرب والعشاء."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "ما طريقة حساب مواقيت الصلاة في باريس؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "طريقة حساب اتحاد المنظمات الإسلامية في فرنسا، وقد تختلف دقيقة أو دقيقتين عن التقويم المحلي."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "preconnect": [],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/prayer-times/\">مواقيت الصلاة</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">مواقيت الصلاة اليوم في باريس</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>مواقيت الصلاة اليوم في باريس</h1><p>تعرض الصفحة مواقيت الصلاة الحالية في باريس عند فتحها، وتشمل الفجر والظهر والعصر والمغرب والعشاء.</p></div><section class=\"box\"><h2>مواقيت اليوم</h2><div class=\"muted\" id=\"status\">جارٍ تحميل المواقيت…</div><div class=\"times\" id=\"times\"></div><p class=\"muted\">طريقة الحساب: اتحاد المنظمات الإسلامية في فرنسا. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي أو أذان المسجد القريب.</p></section><section class=\"box\"><h2>عن مواقيت الصلاة في باريس</h2><p>تعرض هذه الصفحة مواقيت الصلوات الخمس اليوم في باريس — الفجر والظهر والعصر والمغرب والعشاء — بتوقيت باريس، وتُحدَّث عند فتح الصفحة من خدمة AlAdhan بإحداثيات المدينة وطريقة حساب اتحاد المنظمات الإسلامية في فرنسا، مع التاريخ الهجري لليوم. لا تعتمد الصفحة على جدول ثابت قد يصبح قديمًا.</p><details class=\"monthly-shell\"><summary>مواقيت الصلاة في باريس لهذا الشهر</summary><div id=\"monthlyTimes\"><p class=\"muted\">جارٍ تجهيز جدول الشهر…</p></div></details></section><section class=\"box\"><h2>أسئلة شائعة</h2><h3>هل تتغير مواقيت الصلاة في باريس يوميًا؟</h3><p>نعم، يتم تحميل بيانات اليوم عند فتح الصفحة ولا نعتمد على أوقات ثابتة.</p><h3>ما الصلوات المعروضة؟</h3><p>الفجر والظهر والعصر والمغرب والعشاء.</p><h3>ما طريقة حساب مواقيت الصلاة في باريس؟</h3><p>طريقة حساب اتحاد المنظمات الإسلامية في فرنسا، وقد تختلف دقيقة أو دقيقتين عن التقويم المحلي.</p></section><section class=\"box\"><h2>مدن أخرى</h2><div class=\"links\"><a href=\"/prayer-times/london/\">لندن</a><a href=\"/prayer-times/algiers/\">الجزائر</a><a href=\"/prayer-times/casablanca/\">الدار البيضاء</a><a href=\"/prayer-times/tunis/\">تونس</a><a href=\"/prayer-times/\">كل المدن</a></div></section><section class=\"box\"><h2>القرآن والأذكار</h2><p><a href=\"/quran/\">القرآن الكريم</a> · <a href=\"/adhkar/\">الأذكار اليومية</a></p></section>\n</article>\n<div class=\"cta\"><div><b>استمع في مشغل سكينة</b><span>عدّ تنازلي للصلاة القادمة في مدينتك</span></div><a class=\"chip primary\" href=\"/#prayer\">افتح سكينة</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/prayer-times/\">مواقيت الصلاة</a><a href=\"/quran/\">القرآن</a></div></div></nav>\n</main>\n",
+   "sitemap": {
+    "order": 467,
+    "lastmod": "2026-12-20",
+    "priority": null
+   }
+  },
+  {
+   "path": "prayer-times/istanbul",
+   "type": "prayer-city",
+   "title": "مواقيت الصلاة اليوم في إسطنبول | سكينة قرآن",
+   "description": "مواقيت الصلاة اليوم في إسطنبول: الفجر والظهر والعصر والمغرب والعشاء بتوقيت إسطنبول، تُحدَّث يوميًا بطريقة حساب ديانت تركيا، وتُحسب صلاة العصر بالمذهب الحنفي، مع التاريخ الهجري وجدول الشهر.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/prayer-times/istanbul/",
+   "og": {
+    "type": "website",
+    "title": "مواقيت الصلاة اليوم في إسطنبول | سكينة قرآن",
+    "description": "مواقيت الصلاة اليوم في إسطنبول: الفجر والظهر والعصر والمغرب والعشاء بتوقيت إسطنبول، تُحدَّث يوميًا بطريقة حساب ديانت تركيا، وتُحسب صلاة العصر بالمذهب الحنفي، مع التاريخ الهجري وجدول الشهر.",
+    "url": "https://sakinaquran.net/prayer-times/istanbul/",
+    "image": "https://sakinaquran.net/og/prayer-times-istanbul.webp"
+   },
+   "twitter": {
+    "title": "مواقيت الصلاة اليوم في إسطنبول | سكينة قرآن",
+    "description": "مواقيت الصلاة اليوم في إسطنبول: الفجر والظهر والعصر والمغرب والعشاء بتوقيت إسطنبول، تُحدَّث يوميًا بطريقة حساب ديانت تركيا، وتُحسب صلاة العصر بالمذهب الحنفي، مع التاريخ الهجري وجدول الشهر.",
+    "image": "https://sakinaquran.net/og/prayer-times-istanbul.webp"
+   },
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "مواقيت الصلاة اليوم في إسطنبول",
+      "url": "https://sakinaquran.net/prayer-times/istanbul/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      },
+      "about": {
+       "@type": "City",
+       "name": "إسطنبول",
+       "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 41.006381,
+        "longitude": 28.9758715
+       }
+      }
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "سكينة قرآن",
+        "item": "https://sakinaquran.net/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "مواقيت الصلاة",
+        "item": "https://sakinaquran.net/prayer-times/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "إسطنبول",
+        "item": "https://sakinaquran.net/prayer-times/istanbul/"
+       }
+      ]
+     },
+     {
+      "@type": "FAQPage",
+      "mainEntity": [
+       {
+        "@type": "Question",
+        "name": "هل تتغير مواقيت الصلاة في إسطنبول يوميًا؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "نعم، يتم تحميل بيانات اليوم عند فتح الصفحة ولا نعتمد على أوقات ثابتة."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "ما الصلوات المعروضة؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "الفجر والظهر والعصر والمغرب والعشاء."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "ما طريقة حساب مواقيت الصلاة في إسطنبول؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "طريقة حساب رئاسة الشؤون الدينية التركية (ديانت)، وتُحسب صلاة العصر بالمذهب الحنفي، وقد تختلف دقيقة أو دقيقتين عن التقويم المحلي."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "preconnect": [],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/prayer-times/\">مواقيت الصلاة</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">مواقيت الصلاة اليوم في إسطنبول</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>مواقيت الصلاة اليوم في إسطنبول</h1><p>تعرض الصفحة مواقيت الصلاة الحالية في إسطنبول عند فتحها، وتشمل الفجر والظهر والعصر والمغرب والعشاء.</p></div><section class=\"box\"><h2>مواقيت اليوم</h2><div class=\"muted\" id=\"status\">جارٍ تحميل المواقيت…</div><div class=\"times\" id=\"times\"></div><p class=\"muted\">طريقة الحساب: رئاسة الشؤون الدينية التركية (ديانت)، وتُحسب صلاة العصر بالمذهب الحنفي. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي أو أذان المسجد القريب.</p></section><section class=\"box\"><h2>عن مواقيت الصلاة في إسطنبول</h2><p>تعرض هذه الصفحة مواقيت الصلوات الخمس اليوم في إسطنبول — الفجر والظهر والعصر والمغرب والعشاء — بتوقيت إسطنبول، وتُحدَّث عند فتح الصفحة من خدمة AlAdhan بإحداثيات المدينة وطريقة حساب رئاسة الشؤون الدينية التركية (ديانت)، وتُحسب صلاة العصر بالمذهب الحنفي، مع التاريخ الهجري لليوم. لا تعتمد الصفحة على جدول ثابت قد يصبح قديمًا.</p><details class=\"monthly-shell\"><summary>مواقيت الصلاة في إسطنبول لهذا الشهر</summary><div id=\"monthlyTimes\"><p class=\"muted\">جارٍ تجهيز جدول الشهر…</p></div></details></section><section class=\"box\"><h2>أسئلة شائعة</h2><h3>هل تتغير مواقيت الصلاة في إسطنبول يوميًا؟</h3><p>نعم، يتم تحميل بيانات اليوم عند فتح الصفحة ولا نعتمد على أوقات ثابتة.</p><h3>ما الصلوات المعروضة؟</h3><p>الفجر والظهر والعصر والمغرب والعشاء.</p><h3>ما طريقة حساب مواقيت الصلاة في إسطنبول؟</h3><p>طريقة حساب رئاسة الشؤون الدينية التركية (ديانت)، وتُحسب صلاة العصر بالمذهب الحنفي، وقد تختلف دقيقة أو دقيقتين عن التقويم المحلي.</p></section><section class=\"box\"><h2>مدن أخرى</h2><div class=\"links\"><a href=\"/prayer-times/cairo/\">القاهرة</a><a href=\"/prayer-times/amman/\">عمّان</a><a href=\"/prayer-times/beirut/\">بيروت</a><a href=\"/prayer-times/dubai/\">دبي</a><a href=\"/prayer-times/\">كل المدن</a></div></section><section class=\"box\"><h2>القرآن والأذكار</h2><p><a href=\"/quran/\">القرآن الكريم</a> · <a href=\"/adhkar/\">الأذكار اليومية</a></p></section>\n</article>\n<div class=\"cta\"><div><b>استمع في مشغل سكينة</b><span>عدّ تنازلي للصلاة القادمة في مدينتك</span></div><a class=\"chip primary\" href=\"/#prayer\">افتح سكينة</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/prayer-times/\">مواقيت الصلاة</a><a href=\"/quran/\">القرآن</a></div></div></nav>\n</main>\n",
+   "sitemap": {
+    "order": 468,
+    "lastmod": "2026-12-20",
+    "priority": null
+   }
+  },
+  {
+   "path": "prayer-times/kuala-lumpur",
+   "type": "prayer-city",
+   "title": "مواقيت الصلاة اليوم في كوالالمبور | سكينة قرآن",
+   "description": "مواقيت الصلاة اليوم في كوالالمبور: الفجر والظهر والعصر والمغرب والعشاء بتوقيت كوالالمبور، تُحدَّث يوميًا بطريقة حساب JAKIM ماليزيا، مع التاريخ الهجري وجدول الشهر.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/prayer-times/kuala-lumpur/",
+   "og": {
+    "type": "website",
+    "title": "مواقيت الصلاة اليوم في كوالالمبور | سكينة قرآن",
+    "description": "مواقيت الصلاة اليوم في كوالالمبور: الفجر والظهر والعصر والمغرب والعشاء بتوقيت كوالالمبور، تُحدَّث يوميًا بطريقة حساب JAKIM ماليزيا، مع التاريخ الهجري وجدول الشهر.",
+    "url": "https://sakinaquran.net/prayer-times/kuala-lumpur/",
+    "image": "https://sakinaquran.net/og/prayer-times-kuala-lumpur.webp"
+   },
+   "twitter": {
+    "title": "مواقيت الصلاة اليوم في كوالالمبور | سكينة قرآن",
+    "description": "مواقيت الصلاة اليوم في كوالالمبور: الفجر والظهر والعصر والمغرب والعشاء بتوقيت كوالالمبور، تُحدَّث يوميًا بطريقة حساب JAKIM ماليزيا، مع التاريخ الهجري وجدول الشهر.",
+    "image": "https://sakinaquran.net/og/prayer-times-kuala-lumpur.webp"
+   },
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "مواقيت الصلاة اليوم في كوالالمبور",
+      "url": "https://sakinaquran.net/prayer-times/kuala-lumpur/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      },
+      "about": {
+       "@type": "City",
+       "name": "كوالالمبور",
+       "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 3.1516964,
+        "longitude": 101.6942371
+       }
+      }
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "سكينة قرآن",
+        "item": "https://sakinaquran.net/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "مواقيت الصلاة",
+        "item": "https://sakinaquran.net/prayer-times/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "كوالالمبور",
+        "item": "https://sakinaquran.net/prayer-times/kuala-lumpur/"
+       }
+      ]
+     },
+     {
+      "@type": "FAQPage",
+      "mainEntity": [
+       {
+        "@type": "Question",
+        "name": "هل تتغير مواقيت الصلاة في كوالالمبور يوميًا؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "نعم، يتم تحميل بيانات اليوم عند فتح الصفحة ولا نعتمد على أوقات ثابتة."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "ما الصلوات المعروضة؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "الفجر والظهر والعصر والمغرب والعشاء."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "ما طريقة حساب مواقيت الصلاة في كوالالمبور؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "طريقة حساب إدارة التنمية الإسلامية الماليزية (JAKIM)، وقد تختلف دقيقة أو دقيقتين عن التقويم المحلي."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "preconnect": [],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/prayer-times/\">مواقيت الصلاة</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">مواقيت الصلاة اليوم في كوالالمبور</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>مواقيت الصلاة اليوم في كوالالمبور</h1><p>تعرض الصفحة مواقيت الصلاة الحالية في كوالالمبور عند فتحها، وتشمل الفجر والظهر والعصر والمغرب والعشاء.</p></div><section class=\"box\"><h2>مواقيت اليوم</h2><div class=\"muted\" id=\"status\">جارٍ تحميل المواقيت…</div><div class=\"times\" id=\"times\"></div><p class=\"muted\">طريقة الحساب: إدارة التنمية الإسلامية الماليزية (JAKIM). قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي أو أذان المسجد القريب.</p></section><section class=\"box\"><h2>عن مواقيت الصلاة في كوالالمبور</h2><p>تعرض هذه الصفحة مواقيت الصلوات الخمس اليوم في كوالالمبور — الفجر والظهر والعصر والمغرب والعشاء — بتوقيت كوالالمبور، وتُحدَّث عند فتح الصفحة من خدمة AlAdhan بإحداثيات المدينة وطريقة حساب إدارة التنمية الإسلامية الماليزية (JAKIM)، مع التاريخ الهجري لليوم. لا تعتمد الصفحة على جدول ثابت قد يصبح قديمًا.</p><details class=\"monthly-shell\"><summary>مواقيت الصلاة في كوالالمبور لهذا الشهر</summary><div id=\"monthlyTimes\"><p class=\"muted\">جارٍ تجهيز جدول الشهر…</p></div></details></section><section class=\"box\"><h2>أسئلة شائعة</h2><h3>هل تتغير مواقيت الصلاة في كوالالمبور يوميًا؟</h3><p>نعم، يتم تحميل بيانات اليوم عند فتح الصفحة ولا نعتمد على أوقات ثابتة.</p><h3>ما الصلوات المعروضة؟</h3><p>الفجر والظهر والعصر والمغرب والعشاء.</p><h3>ما طريقة حساب مواقيت الصلاة في كوالالمبور؟</h3><p>طريقة حساب إدارة التنمية الإسلامية الماليزية (JAKIM)، وقد تختلف دقيقة أو دقيقتين عن التقويم المحلي.</p></section><section class=\"box\"><h2>مدن أخرى</h2><div class=\"links\"><a href=\"/prayer-times/dubai/\">دبي</a><a href=\"/prayer-times/makkah/\">مكة المكرمة</a><a href=\"/prayer-times/madinah/\">المدينة المنورة</a><a href=\"/prayer-times/doha/\">الدوحة</a><a href=\"/prayer-times/\">كل المدن</a></div></section><section class=\"box\"><h2>القرآن والأذكار</h2><p><a href=\"/quran/\">القرآن الكريم</a> · <a href=\"/adhkar/\">الأذكار اليومية</a></p></section>\n</article>\n<div class=\"cta\"><div><b>استمع في مشغل سكينة</b><span>عدّ تنازلي للصلاة القادمة في مدينتك</span></div><a class=\"chip primary\" href=\"/#prayer\">افتح سكينة</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/prayer-times/\">مواقيت الصلاة</a><a href=\"/quran/\">القرآن</a></div></div></nav>\n</main>\n",
+   "sitemap": {
+    "order": 469,
+    "lastmod": "2026-12-20",
+    "priority": null
+   }
+  },
+  {
+   "path": "prayer-times/rabat",
+   "type": "prayer-city",
+   "title": "مواقيت الصلاة اليوم في الرباط | سكينة قرآن",
+   "description": "مواقيت الصلاة اليوم في الرباط: الفجر والظهر والعصر والمغرب والعشاء بتوقيت الرباط، تُحدَّث يوميًا بطريقة حساب المغرب، مع التاريخ الهجري وجدول الشهر.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/prayer-times/rabat/",
+   "og": {
+    "type": "website",
+    "title": "مواقيت الصلاة اليوم في الرباط | سكينة قرآن",
+    "description": "مواقيت الصلاة اليوم في الرباط: الفجر والظهر والعصر والمغرب والعشاء بتوقيت الرباط، تُحدَّث يوميًا بطريقة حساب المغرب، مع التاريخ الهجري وجدول الشهر.",
+    "url": "https://sakinaquran.net/prayer-times/rabat/",
+    "image": "https://sakinaquran.net/og/prayer-times-rabat.webp"
+   },
+   "twitter": {
+    "title": "مواقيت الصلاة اليوم في الرباط | سكينة قرآن",
+    "description": "مواقيت الصلاة اليوم في الرباط: الفجر والظهر والعصر والمغرب والعشاء بتوقيت الرباط، تُحدَّث يوميًا بطريقة حساب المغرب، مع التاريخ الهجري وجدول الشهر.",
+    "image": "https://sakinaquran.net/og/prayer-times-rabat.webp"
+   },
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "مواقيت الصلاة اليوم في الرباط",
+      "url": "https://sakinaquran.net/prayer-times/rabat/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      },
+      "about": {
+       "@type": "City",
+       "name": "الرباط",
+       "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 34.0218454,
+        "longitude": -6.8408929
+       }
+      }
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "سكينة قرآن",
+        "item": "https://sakinaquran.net/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "مواقيت الصلاة",
+        "item": "https://sakinaquran.net/prayer-times/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "الرباط",
+        "item": "https://sakinaquran.net/prayer-times/rabat/"
+       }
+      ]
+     },
+     {
+      "@type": "FAQPage",
+      "mainEntity": [
+       {
+        "@type": "Question",
+        "name": "هل تتغير مواقيت الصلاة في الرباط يوميًا؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "نعم، يتم تحميل بيانات اليوم عند فتح الصفحة ولا نعتمد على أوقات ثابتة."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "ما الصلوات المعروضة؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "الفجر والظهر والعصر والمغرب والعشاء."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "ما طريقة حساب مواقيت الصلاة في الرباط؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "طريقة حساب المغرب، وقد تختلف دقيقة أو دقيقتين عن التقويم المحلي."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "preconnect": [],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/prayer-times/\">مواقيت الصلاة</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">مواقيت الصلاة اليوم في الرباط</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>مواقيت الصلاة اليوم في الرباط</h1><p>تعرض الصفحة مواقيت الصلاة الحالية في الرباط عند فتحها، وتشمل الفجر والظهر والعصر والمغرب والعشاء.</p></div><section class=\"box\"><h2>مواقيت اليوم</h2><div class=\"muted\" id=\"status\">جارٍ تحميل المواقيت…</div><div class=\"times\" id=\"times\"></div><p class=\"muted\">طريقة الحساب: المغرب. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي أو أذان المسجد القريب.</p></section><section class=\"box\"><h2>عن مواقيت الصلاة في الرباط</h2><p>تعرض هذه الصفحة مواقيت الصلوات الخمس اليوم في الرباط — الفجر والظهر والعصر والمغرب والعشاء — بتوقيت الرباط، وتُحدَّث عند فتح الصفحة من خدمة AlAdhan بإحداثيات المدينة وطريقة حساب المغرب، مع التاريخ الهجري لليوم. لا تعتمد الصفحة على جدول ثابت قد يصبح قديمًا.</p><details class=\"monthly-shell\"><summary>مواقيت الصلاة في الرباط لهذا الشهر</summary><div id=\"monthlyTimes\"><p class=\"muted\">جارٍ تجهيز جدول الشهر…</p></div></details></section><section class=\"box\"><h2>أسئلة شائعة</h2><h3>هل تتغير مواقيت الصلاة في الرباط يوميًا؟</h3><p>نعم، يتم تحميل بيانات اليوم عند فتح الصفحة ولا نعتمد على أوقات ثابتة.</p><h3>ما الصلوات المعروضة؟</h3><p>الفجر والظهر والعصر والمغرب والعشاء.</p><h3>ما طريقة حساب مواقيت الصلاة في الرباط؟</h3><p>طريقة حساب المغرب، وقد تختلف دقيقة أو دقيقتين عن التقويم المحلي.</p></section><section class=\"box\"><h2>مدن أخرى</h2><div class=\"links\"><a href=\"/prayer-times/casablanca/\">الدار البيضاء</a><a href=\"/prayer-times/algiers/\">الجزائر</a><a href=\"/prayer-times/tunis/\">تونس</a><a href=\"/prayer-times/oran/\">وهران</a><a href=\"/prayer-times/\">كل المدن</a></div></section><section class=\"box\"><h2>القرآن والأذكار</h2><p><a href=\"/quran/\">القرآن الكريم</a> · <a href=\"/adhkar/\">الأذكار اليومية</a></p></section>\n</article>\n<div class=\"cta\"><div><b>استمع في مشغل سكينة</b><span>عدّ تنازلي للصلاة القادمة في مدينتك</span></div><a class=\"chip primary\" href=\"/#prayer\">افتح سكينة</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/prayer-times/\">مواقيت الصلاة</a><a href=\"/quran/\">القرآن</a></div></div></nav>\n</main>\n",
+   "sitemap": {
+    "order": 470,
+    "lastmod": "2026-12-20",
+    "priority": null
+   }
+  },
+  {
+   "path": "prayer-times/oran",
+   "type": "prayer-city",
+   "title": "مواقيت الصلاة اليوم في وهران | سكينة قرآن",
+   "description": "مواقيت الصلاة اليوم في وهران: الفجر والظهر والعصر والمغرب والعشاء بتوقيت وهران، تُحدَّث يوميًا بطريقة حساب الجزائر، مع التاريخ الهجري وجدول الشهر.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/prayer-times/oran/",
+   "og": {
+    "type": "website",
+    "title": "مواقيت الصلاة اليوم في وهران | سكينة قرآن",
+    "description": "مواقيت الصلاة اليوم في وهران: الفجر والظهر والعصر والمغرب والعشاء بتوقيت وهران، تُحدَّث يوميًا بطريقة حساب الجزائر، مع التاريخ الهجري وجدول الشهر.",
+    "url": "https://sakinaquran.net/prayer-times/oran/",
+    "image": "https://sakinaquran.net/og/prayer-times-oran.webp"
+   },
+   "twitter": {
+    "title": "مواقيت الصلاة اليوم في وهران | سكينة قرآن",
+    "description": "مواقيت الصلاة اليوم في وهران: الفجر والظهر والعصر والمغرب والعشاء بتوقيت وهران، تُحدَّث يوميًا بطريقة حساب الجزائر، مع التاريخ الهجري وجدول الشهر.",
+    "image": "https://sakinaquran.net/og/prayer-times-oran.webp"
+   },
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "مواقيت الصلاة اليوم في وهران",
+      "url": "https://sakinaquran.net/prayer-times/oran/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      },
+      "about": {
+       "@type": "City",
+       "name": "وهران",
+       "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 35.7044415,
+        "longitude": -0.6502981
+       }
+      }
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "سكينة قرآن",
+        "item": "https://sakinaquran.net/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "مواقيت الصلاة",
+        "item": "https://sakinaquran.net/prayer-times/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "وهران",
+        "item": "https://sakinaquran.net/prayer-times/oran/"
+       }
+      ]
+     },
+     {
+      "@type": "FAQPage",
+      "mainEntity": [
+       {
+        "@type": "Question",
+        "name": "هل تتغير مواقيت الصلاة في وهران يوميًا؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "نعم، يتم تحميل بيانات اليوم عند فتح الصفحة ولا نعتمد على أوقات ثابتة."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "ما الصلوات المعروضة؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "الفجر والظهر والعصر والمغرب والعشاء."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "ما طريقة حساب مواقيت الصلاة في وهران؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "طريقة حساب الجزائر، وقد تختلف دقيقة أو دقيقتين عن التقويم المحلي."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "preconnect": [],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/prayer-times/\">مواقيت الصلاة</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">مواقيت الصلاة اليوم في وهران</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>مواقيت الصلاة اليوم في وهران</h1><p>تعرض الصفحة مواقيت الصلاة الحالية في وهران عند فتحها، وتشمل الفجر والظهر والعصر والمغرب والعشاء.</p></div><section class=\"box\"><h2>مواقيت اليوم</h2><div class=\"muted\" id=\"status\">جارٍ تحميل المواقيت…</div><div class=\"times\" id=\"times\"></div><p class=\"muted\">طريقة الحساب: الجزائر. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي أو أذان المسجد القريب.</p></section><section class=\"box\"><h2>عن مواقيت الصلاة في وهران</h2><p>تعرض هذه الصفحة مواقيت الصلوات الخمس اليوم في وهران — الفجر والظهر والعصر والمغرب والعشاء — بتوقيت وهران، وتُحدَّث عند فتح الصفحة من خدمة AlAdhan بإحداثيات المدينة وطريقة حساب الجزائر، مع التاريخ الهجري لليوم. لا تعتمد الصفحة على جدول ثابت قد يصبح قديمًا.</p><details class=\"monthly-shell\"><summary>مواقيت الصلاة في وهران لهذا الشهر</summary><div id=\"monthlyTimes\"><p class=\"muted\">جارٍ تجهيز جدول الشهر…</p></div></details></section><section class=\"box\"><h2>أسئلة شائعة</h2><h3>هل تتغير مواقيت الصلاة في وهران يوميًا؟</h3><p>نعم، يتم تحميل بيانات اليوم عند فتح الصفحة ولا نعتمد على أوقات ثابتة.</p><h3>ما الصلوات المعروضة؟</h3><p>الفجر والظهر والعصر والمغرب والعشاء.</p><h3>ما طريقة حساب مواقيت الصلاة في وهران؟</h3><p>طريقة حساب الجزائر، وقد تختلف دقيقة أو دقيقتين عن التقويم المحلي.</p></section><section class=\"box\"><h2>مدن أخرى</h2><div class=\"links\"><a href=\"/prayer-times/algiers/\">الجزائر</a><a href=\"/prayer-times/tunis/\">تونس</a><a href=\"/prayer-times/rabat/\">الرباط</a><a href=\"/prayer-times/casablanca/\">الدار البيضاء</a><a href=\"/prayer-times/\">كل المدن</a></div></section><section class=\"box\"><h2>القرآن والأذكار</h2><p><a href=\"/quran/\">القرآن الكريم</a> · <a href=\"/adhkar/\">الأذكار اليومية</a></p></section>\n</article>\n<div class=\"cta\"><div><b>استمع في مشغل سكينة</b><span>عدّ تنازلي للصلاة القادمة في مدينتك</span></div><a class=\"chip primary\" href=\"/#prayer\">افتح سكينة</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/prayer-times/\">مواقيت الصلاة</a><a href=\"/quran/\">القرآن</a></div></div></nav>\n</main>\n",
+   "sitemap": {
+    "order": 471,
+    "lastmod": "2026-12-20",
+    "priority": null
+   }
+  },
+  {
+   "path": "prayer-times/khartoum",
+   "type": "prayer-city",
+   "title": "مواقيت الصلاة اليوم في الخرطوم | سكينة قرآن",
+   "description": "مواقيت الصلاة اليوم في الخرطوم: الفجر والظهر والعصر والمغرب والعشاء بتوقيت الخرطوم، تُحدَّث يوميًا بطريقة حساب الهيئة المصرية العامة للمساحة، مع التاريخ الهجري وجدول الشهر.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/prayer-times/khartoum/",
+   "og": {
+    "type": "website",
+    "title": "مواقيت الصلاة اليوم في الخرطوم | سكينة قرآن",
+    "description": "مواقيت الصلاة اليوم في الخرطوم: الفجر والظهر والعصر والمغرب والعشاء بتوقيت الخرطوم، تُحدَّث يوميًا بطريقة حساب الهيئة المصرية العامة للمساحة، مع التاريخ الهجري وجدول الشهر.",
+    "url": "https://sakinaquran.net/prayer-times/khartoum/",
+    "image": "https://sakinaquran.net/og/prayer-times-khartoum.webp"
+   },
+   "twitter": {
+    "title": "مواقيت الصلاة اليوم في الخرطوم | سكينة قرآن",
+    "description": "مواقيت الصلاة اليوم في الخرطوم: الفجر والظهر والعصر والمغرب والعشاء بتوقيت الخرطوم، تُحدَّث يوميًا بطريقة حساب الهيئة المصرية العامة للمساحة، مع التاريخ الهجري وجدول الشهر.",
+    "image": "https://sakinaquran.net/og/prayer-times-khartoum.webp"
+   },
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "مواقيت الصلاة اليوم في الخرطوم",
+      "url": "https://sakinaquran.net/prayer-times/khartoum/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      },
+      "about": {
+       "@type": "City",
+       "name": "الخرطوم",
+       "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 15.5635972,
+        "longitude": 32.5349123
+       }
+      }
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "سكينة قرآن",
+        "item": "https://sakinaquran.net/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "مواقيت الصلاة",
+        "item": "https://sakinaquran.net/prayer-times/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "الخرطوم",
+        "item": "https://sakinaquran.net/prayer-times/khartoum/"
+       }
+      ]
+     },
+     {
+      "@type": "FAQPage",
+      "mainEntity": [
+       {
+        "@type": "Question",
+        "name": "هل تتغير مواقيت الصلاة في الخرطوم يوميًا؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "نعم، يتم تحميل بيانات اليوم عند فتح الصفحة ولا نعتمد على أوقات ثابتة."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "ما الصلوات المعروضة؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "الفجر والظهر والعصر والمغرب والعشاء."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "ما طريقة حساب مواقيت الصلاة في الخرطوم؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "طريقة حساب الهيئة المصرية العامة للمساحة، وقد تختلف دقيقة أو دقيقتين عن التقويم المحلي."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "preconnect": [],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/prayer-times/\">مواقيت الصلاة</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">مواقيت الصلاة اليوم في الخرطوم</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>مواقيت الصلاة اليوم في الخرطوم</h1><p>تعرض الصفحة مواقيت الصلاة الحالية في الخرطوم عند فتحها، وتشمل الفجر والظهر والعصر والمغرب والعشاء.</p></div><section class=\"box\"><h2>مواقيت اليوم</h2><div class=\"muted\" id=\"status\">جارٍ تحميل المواقيت…</div><div class=\"times\" id=\"times\"></div><p class=\"muted\">طريقة الحساب: الهيئة المصرية العامة للمساحة. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي أو أذان المسجد القريب.</p></section><section class=\"box\"><h2>عن مواقيت الصلاة في الخرطوم</h2><p>تعرض هذه الصفحة مواقيت الصلوات الخمس اليوم في الخرطوم — الفجر والظهر والعصر والمغرب والعشاء — بتوقيت الخرطوم، وتُحدَّث عند فتح الصفحة من خدمة AlAdhan بإحداثيات المدينة وطريقة حساب الهيئة المصرية العامة للمساحة، مع التاريخ الهجري لليوم. لا تعتمد الصفحة على جدول ثابت قد يصبح قديمًا.</p><details class=\"monthly-shell\"><summary>مواقيت الصلاة في الخرطوم لهذا الشهر</summary><div id=\"monthlyTimes\"><p class=\"muted\">جارٍ تجهيز جدول الشهر…</p></div></details></section><section class=\"box\"><h2>أسئلة شائعة</h2><h3>هل تتغير مواقيت الصلاة في الخرطوم يوميًا؟</h3><p>نعم، يتم تحميل بيانات اليوم عند فتح الصفحة ولا نعتمد على أوقات ثابتة.</p><h3>ما الصلوات المعروضة؟</h3><p>الفجر والظهر والعصر والمغرب والعشاء.</p><h3>ما طريقة حساب مواقيت الصلاة في الخرطوم؟</h3><p>طريقة حساب الهيئة المصرية العامة للمساحة، وقد تختلف دقيقة أو دقيقتين عن التقويم المحلي.</p></section><section class=\"box\"><h2>مدن أخرى</h2><div class=\"links\"><a href=\"/prayer-times/cairo/\">القاهرة</a><a href=\"/prayer-times/giza/\">الجيزة</a><a href=\"/prayer-times/riyadh/\">الرياض</a><a href=\"/prayer-times/jeddah/\">جدة</a><a href=\"/prayer-times/\">كل المدن</a></div></section><section class=\"box\"><h2>القرآن والأذكار</h2><p><a href=\"/quran/\">القرآن الكريم</a> · <a href=\"/adhkar/\">الأذكار اليومية</a></p></section>\n</article>\n<div class=\"cta\"><div><b>استمع في مشغل سكينة</b><span>عدّ تنازلي للصلاة القادمة في مدينتك</span></div><a class=\"chip primary\" href=\"/#prayer\">افتح سكينة</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/prayer-times/\">مواقيت الصلاة</a><a href=\"/quran/\">القرآن</a></div></div></nav>\n</main>\n",
+   "sitemap": {
+    "order": 472,
+    "lastmod": "2026-12-20",
+    "priority": null
+   }
+  },
+  {
+   "path": "prayer-times/gaza",
+   "type": "prayer-city",
+   "title": "مواقيت الصلاة اليوم في غزة | سكينة قرآن",
+   "description": "مواقيت الصلاة اليوم في غزة: الفجر والظهر والعصر والمغرب والعشاء بتوقيت غزة، تُحدَّث يوميًا بطريقة حساب الهيئة المصرية العامة للمساحة، مع التاريخ الهجري وجدول الشهر.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/prayer-times/gaza/",
+   "og": {
+    "type": "website",
+    "title": "مواقيت الصلاة اليوم في غزة | سكينة قرآن",
+    "description": "مواقيت الصلاة اليوم في غزة: الفجر والظهر والعصر والمغرب والعشاء بتوقيت غزة، تُحدَّث يوميًا بطريقة حساب الهيئة المصرية العامة للمساحة، مع التاريخ الهجري وجدول الشهر.",
+    "url": "https://sakinaquran.net/prayer-times/gaza/",
+    "image": "https://sakinaquran.net/og/prayer-times-gaza.webp"
+   },
+   "twitter": {
+    "title": "مواقيت الصلاة اليوم في غزة | سكينة قرآن",
+    "description": "مواقيت الصلاة اليوم في غزة: الفجر والظهر والعصر والمغرب والعشاء بتوقيت غزة، تُحدَّث يوميًا بطريقة حساب الهيئة المصرية العامة للمساحة، مع التاريخ الهجري وجدول الشهر.",
+    "image": "https://sakinaquran.net/og/prayer-times-gaza.webp"
+   },
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "مواقيت الصلاة اليوم في غزة",
+      "url": "https://sakinaquran.net/prayer-times/gaza/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      },
+      "about": {
+       "@type": "City",
+       "name": "غزة",
+       "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 31.5220547,
+        "longitude": 34.451318
+       }
+      }
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "سكينة قرآن",
+        "item": "https://sakinaquran.net/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "مواقيت الصلاة",
+        "item": "https://sakinaquran.net/prayer-times/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "غزة",
+        "item": "https://sakinaquran.net/prayer-times/gaza/"
+       }
+      ]
+     },
+     {
+      "@type": "FAQPage",
+      "mainEntity": [
+       {
+        "@type": "Question",
+        "name": "هل تتغير مواقيت الصلاة في غزة يوميًا؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "نعم، يتم تحميل بيانات اليوم عند فتح الصفحة ولا نعتمد على أوقات ثابتة."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "ما الصلوات المعروضة؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "الفجر والظهر والعصر والمغرب والعشاء."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "ما طريقة حساب مواقيت الصلاة في غزة؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "طريقة حساب الهيئة المصرية العامة للمساحة، وقد تختلف دقيقة أو دقيقتين عن التقويم المحلي."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "preconnect": [],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/prayer-times/\">مواقيت الصلاة</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">مواقيت الصلاة اليوم في غزة</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>مواقيت الصلاة اليوم في غزة</h1><p>تعرض الصفحة مواقيت الصلاة الحالية في غزة عند فتحها، وتشمل الفجر والظهر والعصر والمغرب والعشاء.</p></div><section class=\"box\"><h2>مواقيت اليوم</h2><div class=\"muted\" id=\"status\">جارٍ تحميل المواقيت…</div><div class=\"times\" id=\"times\"></div><p class=\"muted\">طريقة الحساب: الهيئة المصرية العامة للمساحة. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي أو أذان المسجد القريب.</p></section><section class=\"box\"><h2>عن مواقيت الصلاة في غزة</h2><p>تعرض هذه الصفحة مواقيت الصلوات الخمس اليوم في غزة — الفجر والظهر والعصر والمغرب والعشاء — بتوقيت غزة، وتُحدَّث عند فتح الصفحة من خدمة AlAdhan بإحداثيات المدينة وطريقة حساب الهيئة المصرية العامة للمساحة، مع التاريخ الهجري لليوم. لا تعتمد الصفحة على جدول ثابت قد يصبح قديمًا.</p><details class=\"monthly-shell\"><summary>مواقيت الصلاة في غزة لهذا الشهر</summary><div id=\"monthlyTimes\"><p class=\"muted\">جارٍ تجهيز جدول الشهر…</p></div></details></section><section class=\"box\"><h2>أسئلة شائعة</h2><h3>هل تتغير مواقيت الصلاة في غزة يوميًا؟</h3><p>نعم، يتم تحميل بيانات اليوم عند فتح الصفحة ولا نعتمد على أوقات ثابتة.</p><h3>ما الصلوات المعروضة؟</h3><p>الفجر والظهر والعصر والمغرب والعشاء.</p><h3>ما طريقة حساب مواقيت الصلاة في غزة؟</h3><p>طريقة حساب الهيئة المصرية العامة للمساحة، وقد تختلف دقيقة أو دقيقتين عن التقويم المحلي.</p></section><section class=\"box\"><h2>مدن أخرى</h2><div class=\"links\"><a href=\"/prayer-times/jerusalem/\">القدس</a><a href=\"/prayer-times/amman/\">عمّان</a><a href=\"/prayer-times/cairo/\">القاهرة</a><a href=\"/prayer-times/beirut/\">بيروت</a><a href=\"/prayer-times/\">كل المدن</a></div></section><section class=\"box\"><h2>القرآن والأذكار</h2><p><a href=\"/quran/\">القرآن الكريم</a> · <a href=\"/adhkar/\">الأذكار اليومية</a></p></section>\n</article>\n<div class=\"cta\"><div><b>استمع في مشغل سكينة</b><span>عدّ تنازلي للصلاة القادمة في مدينتك</span></div><a class=\"chip primary\" href=\"/#prayer\">افتح سكينة</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/prayer-times/\">مواقيت الصلاة</a><a href=\"/quran/\">القرآن</a></div></div></nav>\n</main>\n",
+   "sitemap": {
+    "order": 473,
+    "lastmod": "2026-12-20",
+    "priority": null
+   }
+  },
+  {
+   "path": "prayer-times/tanta",
+   "type": "prayer-city",
+   "title": "مواقيت الصلاة اليوم في طنطا | سكينة قرآن",
+   "description": "مواقيت الصلاة اليوم في طنطا: الفجر والظهر والعصر والمغرب والعشاء بتوقيت طنطا، تُحدَّث يوميًا بطريقة حساب الهيئة المصرية العامة للمساحة، مع التاريخ الهجري وجدول الشهر.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/prayer-times/tanta/",
+   "og": {
+    "type": "website",
+    "title": "مواقيت الصلاة اليوم في طنطا | سكينة قرآن",
+    "description": "مواقيت الصلاة اليوم في طنطا: الفجر والظهر والعصر والمغرب والعشاء بتوقيت طنطا، تُحدَّث يوميًا بطريقة حساب الهيئة المصرية العامة للمساحة، مع التاريخ الهجري وجدول الشهر.",
+    "url": "https://sakinaquran.net/prayer-times/tanta/",
+    "image": "https://sakinaquran.net/og/prayer-times-tanta.webp"
+   },
+   "twitter": {
+    "title": "مواقيت الصلاة اليوم في طنطا | سكينة قرآن",
+    "description": "مواقيت الصلاة اليوم في طنطا: الفجر والظهر والعصر والمغرب والعشاء بتوقيت طنطا، تُحدَّث يوميًا بطريقة حساب الهيئة المصرية العامة للمساحة، مع التاريخ الهجري وجدول الشهر.",
+    "image": "https://sakinaquran.net/og/prayer-times-tanta.webp"
+   },
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "مواقيت الصلاة اليوم في طنطا",
+      "url": "https://sakinaquran.net/prayer-times/tanta/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      },
+      "about": {
+       "@type": "City",
+       "name": "طنطا",
+       "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 30.7833666,
+        "longitude": 30.9982536
+       }
+      }
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "سكينة قرآن",
+        "item": "https://sakinaquran.net/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "مواقيت الصلاة",
+        "item": "https://sakinaquran.net/prayer-times/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "طنطا",
+        "item": "https://sakinaquran.net/prayer-times/tanta/"
+       }
+      ]
+     },
+     {
+      "@type": "FAQPage",
+      "mainEntity": [
+       {
+        "@type": "Question",
+        "name": "هل تتغير مواقيت الصلاة في طنطا يوميًا؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "نعم، يتم تحميل بيانات اليوم عند فتح الصفحة ولا نعتمد على أوقات ثابتة."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "ما الصلوات المعروضة؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "الفجر والظهر والعصر والمغرب والعشاء."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "ما طريقة حساب مواقيت الصلاة في طنطا؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "طريقة حساب الهيئة المصرية العامة للمساحة، وقد تختلف دقيقة أو دقيقتين عن التقويم المحلي."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "preconnect": [],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/prayer-times/\">مواقيت الصلاة</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">مواقيت الصلاة اليوم في طنطا</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>مواقيت الصلاة اليوم في طنطا</h1><p>تعرض الصفحة مواقيت الصلاة الحالية في طنطا عند فتحها، وتشمل الفجر والظهر والعصر والمغرب والعشاء.</p></div><section class=\"box\"><h2>مواقيت اليوم</h2><div class=\"muted\" id=\"status\">جارٍ تحميل المواقيت…</div><div class=\"times\" id=\"times\"></div><p class=\"muted\">طريقة الحساب: الهيئة المصرية العامة للمساحة. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي أو أذان المسجد القريب.</p></section><section class=\"box\"><h2>عن مواقيت الصلاة في طنطا</h2><p>تعرض هذه الصفحة مواقيت الصلوات الخمس اليوم في طنطا — الفجر والظهر والعصر والمغرب والعشاء — بتوقيت طنطا، وتُحدَّث عند فتح الصفحة من خدمة AlAdhan بإحداثيات المدينة وطريقة حساب الهيئة المصرية العامة للمساحة، مع التاريخ الهجري لليوم. لا تعتمد الصفحة على جدول ثابت قد يصبح قديمًا.</p><details class=\"monthly-shell\"><summary>مواقيت الصلاة في طنطا لهذا الشهر</summary><div id=\"monthlyTimes\"><p class=\"muted\">جارٍ تجهيز جدول الشهر…</p></div></details></section><section class=\"box\"><h2>أسئلة شائعة</h2><h3>هل تتغير مواقيت الصلاة في طنطا يوميًا؟</h3><p>نعم، يتم تحميل بيانات اليوم عند فتح الصفحة ولا نعتمد على أوقات ثابتة.</p><h3>ما الصلوات المعروضة؟</h3><p>الفجر والظهر والعصر والمغرب والعشاء.</p><h3>ما طريقة حساب مواقيت الصلاة في طنطا؟</h3><p>طريقة حساب الهيئة المصرية العامة للمساحة، وقد تختلف دقيقة أو دقيقتين عن التقويم المحلي.</p></section><section class=\"box\"><h2>مدن أخرى</h2><div class=\"links\"><a href=\"/prayer-times/cairo/\">القاهرة</a><a href=\"/prayer-times/alexandria/\">الإسكندرية</a><a href=\"/prayer-times/mansoura/\">المنصورة</a><a href=\"/prayer-times/giza/\">الجيزة</a><a href=\"/prayer-times/\">كل المدن</a></div></section><section class=\"box\"><h2>القرآن والأذكار</h2><p><a href=\"/quran/\">القرآن الكريم</a> · <a href=\"/adhkar/\">الأذكار اليومية</a></p></section>\n</article>\n<div class=\"cta\"><div><b>استمع في مشغل سكينة</b><span>عدّ تنازلي للصلاة القادمة في مدينتك</span></div><a class=\"chip primary\" href=\"/#prayer\">افتح سكينة</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/prayer-times/\">مواقيت الصلاة</a><a href=\"/quran/\">القرآن</a></div></div></nav>\n</main>\n",
+   "sitemap": {
+    "order": 474,
+    "lastmod": "2026-12-20",
+    "priority": null
+   }
+  },
+  {
+   "path": "prayer-times/al-ain",
+   "type": "prayer-city",
+   "title": "مواقيت الصلاة اليوم في العين | سكينة قرآن",
+   "description": "مواقيت الصلاة اليوم في العين: الفجر والظهر والعصر والمغرب والعشاء بتوقيت العين، تُحدَّث يوميًا بطريقة حساب دبي، مع التاريخ الهجري وجدول الشهر.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/prayer-times/al-ain/",
+   "og": {
+    "type": "website",
+    "title": "مواقيت الصلاة اليوم في العين | سكينة قرآن",
+    "description": "مواقيت الصلاة اليوم في العين: الفجر والظهر والعصر والمغرب والعشاء بتوقيت العين، تُحدَّث يوميًا بطريقة حساب دبي، مع التاريخ الهجري وجدول الشهر.",
+    "url": "https://sakinaquran.net/prayer-times/al-ain/",
+    "image": "https://sakinaquran.net/og/prayer-times-al-ain.webp"
+   },
+   "twitter": {
+    "title": "مواقيت الصلاة اليوم في العين | سكينة قرآن",
+    "description": "مواقيت الصلاة اليوم في العين: الفجر والظهر والعصر والمغرب والعشاء بتوقيت العين، تُحدَّث يوميًا بطريقة حساب دبي، مع التاريخ الهجري وجدول الشهر.",
+    "image": "https://sakinaquran.net/og/prayer-times-al-ain.webp"
+   },
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "مواقيت الصلاة اليوم في العين",
+      "url": "https://sakinaquran.net/prayer-times/al-ain/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      },
+      "about": {
+       "@type": "City",
+       "name": "العين",
+       "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 24.2248697,
+        "longitude": 55.7452211
+       }
+      }
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "سكينة قرآن",
+        "item": "https://sakinaquran.net/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "مواقيت الصلاة",
+        "item": "https://sakinaquran.net/prayer-times/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "العين",
+        "item": "https://sakinaquran.net/prayer-times/al-ain/"
+       }
+      ]
+     },
+     {
+      "@type": "FAQPage",
+      "mainEntity": [
+       {
+        "@type": "Question",
+        "name": "هل تتغير مواقيت الصلاة في العين يوميًا؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "نعم، يتم تحميل بيانات اليوم عند فتح الصفحة ولا نعتمد على أوقات ثابتة."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "ما الصلوات المعروضة؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "الفجر والظهر والعصر والمغرب والعشاء."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "ما طريقة حساب مواقيت الصلاة في العين؟",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "طريقة حساب دبي، وقد تختلف دقيقة أو دقيقتين عن التقويم المحلي."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "preconnect": [],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/prayer-times/\">مواقيت الصلاة</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">مواقيت الصلاة اليوم في العين</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>مواقيت الصلاة اليوم في العين</h1><p>تعرض الصفحة مواقيت الصلاة الحالية في العين عند فتحها، وتشمل الفجر والظهر والعصر والمغرب والعشاء.</p></div><section class=\"box\"><h2>مواقيت اليوم</h2><div class=\"muted\" id=\"status\">جارٍ تحميل المواقيت…</div><div class=\"times\" id=\"times\"></div><p class=\"muted\">طريقة الحساب: دبي. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي أو أذان المسجد القريب.</p></section><section class=\"box\"><h2>عن مواقيت الصلاة في العين</h2><p>تعرض هذه الصفحة مواقيت الصلوات الخمس اليوم في العين — الفجر والظهر والعصر والمغرب والعشاء — بتوقيت العين، وتُحدَّث عند فتح الصفحة من خدمة AlAdhan بإحداثيات المدينة وطريقة حساب دبي، مع التاريخ الهجري لليوم. لا تعتمد الصفحة على جدول ثابت قد يصبح قديمًا.</p><details class=\"monthly-shell\"><summary>مواقيت الصلاة في العين لهذا الشهر</summary><div id=\"monthlyTimes\"><p class=\"muted\">جارٍ تجهيز جدول الشهر…</p></div></details></section><section class=\"box\"><h2>أسئلة شائعة</h2><h3>هل تتغير مواقيت الصلاة في العين يوميًا؟</h3><p>نعم، يتم تحميل بيانات اليوم عند فتح الصفحة ولا نعتمد على أوقات ثابتة.</p><h3>ما الصلوات المعروضة؟</h3><p>الفجر والظهر والعصر والمغرب والعشاء.</p><h3>ما طريقة حساب مواقيت الصلاة في العين؟</h3><p>طريقة حساب دبي، وقد تختلف دقيقة أو دقيقتين عن التقويم المحلي.</p></section><section class=\"box\"><h2>مدن أخرى</h2><div class=\"links\"><a href=\"/prayer-times/abu-dhabi/\">أبوظبي</a><a href=\"/prayer-times/dubai/\">دبي</a><a href=\"/prayer-times/sharjah/\">الشارقة</a><a href=\"/prayer-times/muscat/\">مسقط</a><a href=\"/prayer-times/\">كل المدن</a></div></section><section class=\"box\"><h2>القرآن والأذكار</h2><p><a href=\"/quran/\">القرآن الكريم</a> · <a href=\"/adhkar/\">الأذكار اليومية</a></p></section>\n</article>\n<div class=\"cta\"><div><b>استمع في مشغل سكينة</b><span>عدّ تنازلي للصلاة القادمة في مدينتك</span></div><a class=\"chip primary\" href=\"/#prayer\">افتح سكينة</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/prayer-times/\">مواقيت الصلاة</a><a href=\"/quran/\">القرآن</a></div></div></nav>\n</main>\n",
+   "sitemap": {
+    "order": 475,
+    "lastmod": "2026-12-20",
+    "priority": null
    }
   }
  ]

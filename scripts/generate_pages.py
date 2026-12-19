@@ -181,16 +181,24 @@ def render_adhkar_texts(content: dict, slug: str) -> str:
     out = []
     for i, t in enumerate(cat["texts"], 1):
         count = COUNT_AR.get(t["count"], f'{ar_num(t["count"])} {"مرات" if 3 <= t["count"] <= 10 else "مرة"}')
+        heading = t.get("title_ar") or cat["name_ar"]
         out.append(
-            f'<section class="box" id="dhikr-{i}"><h2>{esc(cat["name_ar"])} '
+            f'<section class="box" id="dhikr-{i}"><h2>{esc(heading)} '
             f'({ar_num(i)})</h2><p class="count">{count}</p>'
             f'<p class="dhikr">{esc(t["text_ar"])}</p>'
             f'<p class="muted">المصدر: {esc(t["reference_ar"].translate(AR_DIGITS))}</p></section>')
-    out.append(
-        '<p class="muted">النصوص من كتاب «حصن المسلم من أذكار الكتاب والسنة» '
-        'للدكتور سعيد بن علي بن وهف القحطاني، بمراجعها كما وردت فيه؛ '
-        'النسخ الرقمي من مشروع HisnElMuslim برخصة MIT. '
-        'راجع <a href="/terms/">شروط الاستخدام</a> و<a href="/sources/">المصادر</a>.</p>')
+    if cat.get("source_kind") == "quran":
+        out.append(
+            '<p class="muted">الآيات كاملة بالنص العثماني برواية حفص عن عاصم، مصدرها '
+            '<a href="https://tanzil.net/" target="_blank" rel="noopener noreferrer">'
+            'مشروع تنزيل (Tanzil Project)</a> برخصة المشاع الإبداعي CC BY 3.0 دون تغيير. '
+            'راجع <a href="/terms/">شروط الاستخدام</a> و<a href="/sources/">المصادر</a>.</p>')
+    else:
+        out.append(
+            '<p class="muted">النصوص من كتاب «حصن المسلم من أذكار الكتاب والسنة» '
+            'للدكتور سعيد بن علي بن وهف القحطاني، بمراجعها كما وردت فيه؛ '
+            'النسخ الرقمي من مشروع HisnElMuslim برخصة MIT. '
+            'راجع <a href="/terms/">شروط الاستخدام</a> و<a href="/sources/">المصادر</a>.</p>')
     return "".join(out)
 
 

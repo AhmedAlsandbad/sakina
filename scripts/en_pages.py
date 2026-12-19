@@ -32,6 +32,14 @@ LASTMOD = "2026-12-15"
 # Pages changed by the English-translation wave carry their own lastmod;
 # untouched English pages keep LASTMOD so the sitemap stays truthful.
 WAVE_LASTMOD = "2026-12-17"
+# Item 7 expansion (2026-12-20): new dua categories and prayer cities.
+NEW_LASTMOD = "2026-12-20"
+NEW_ADHKAR = {"opening-dua", "dua-in-sujud", "dua-after-tashahhud", "dua-for-newborn-children",
+              "dua-for-marriage", "dua-for-deceased", "dua-breaking-fast", "dua-for-rain-seeking",
+              "virtues-of-tasbih", "hajj-umrah-duas", "dua-when-difficult", "kaffarat-al-majlis",
+              "dua-for-parents", "dua-for-rizq"}
+NEW_CITIES = {"london", "new-york", "toronto", "paris", "istanbul", "kuala-lumpur",
+              "rabat", "oran", "khartoum", "gaza", "tanta", "al-ain"}
 AR_DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
 
 
@@ -771,9 +779,16 @@ def build_adhkar(ctx: Ctx) -> list[dict]:
     main = "".join(f'<a class="card" href="/en/adhkar/{s}/"><b>{esc(names[s])}</b>'
                    f'<small>{len(ctx.adhkar[s]["texts"])} adhkar in Arabic with English translation, count and source.</small></a>'
                    for s in ADHKAR_MAIN)
-    rest = "".join(f'<a class="card" href="/en/adhkar/{a["slug"]}/"><b>{esc(names[a["slug"]])}</b>'
-                   '<small>In Arabic with English translation, source and count.</small></a>'
-                   for a in ctx.reg["adhkar"] if a["slug"] not in ADHKAR_MAIN)
+    def adhkar_card(a, note):
+        return (f'<a class="card" href="/en/adhkar/{a["slug"]}/"><b>{esc(names[a["slug"]])}</b>'
+                f'<small>{note}</small></a>')
+    rest = "".join(adhkar_card(a, "In Arabic with English translation, source and count.")
+                   for a in ctx.reg["adhkar"]
+                   if a["slug"] not in ADHKAR_MAIN
+                   and ctx.adhkar[a["slug"]].get("source_kind") != "quran")
+    quran_cards = "".join(adhkar_card(a, "Complete verses in Arabic with Pickthall translation, surah and verse number.")
+                          for a in ctx.reg["adhkar"]
+                          if ctx.adhkar[a["slug"]].get("source_kind") == "quran")
     pages = [make_page(
         ctx, path="en/adhkar", alt="adhkar", page_type="CollectionPage",
         title="Daily Adhkar: Morning, Evening and Sleep | Sakina",
@@ -785,11 +800,12 @@ def build_adhkar(ctx: Ctx) -> list[dict]:
               "with an English translation and transliteration.</p>",
         body=(f'<div class="grid">{main}<a class="card" href="/en/quran-before-sleep/"><b>Quran before sleep</b>'
               '<small>Surahs and verses from the Sunnah, with audio and a sleep timer.</small></a></div>'
-              f'<h2>Adhkar and duas from Hisn al-Muslim</h2><div class="grid">{rest}</div>'),
+              f'<h2>Adhkar and duas from Hisn al-Muslim</h2><div class="grid">{rest}</div>'
+              f'<h2>Duas from the Quran</h2><div class="grid">{quran_cards}</div>'),
         trail=[HOME_TRAIL, (None, "Adhkar")],
         cta=CTA.format(text="The adhkar with a counter and daily reminders", href="/#adhkar"),
         links=[("/en/", "Sakina Quran"), ("/en/ruqyah/", "Ruqyah"), ("/en/prayer-times/", "Prayer times")],
-        sitemap=ar_sitemap(ctx, "adhkar"))]
+        sitemap={"lastmod": NEW_LASTMOD, "priority": "0.8"})]
     for a in ctx.reg["adhkar"]:
         slug, name = a["slug"], names[a["slug"]]
         cat = ctx.adhkar[slug]
@@ -805,7 +821,9 @@ def build_adhkar(ctx: Ctx) -> list[dict]:
         assert len(en_items) == len(cat["texts"]), f"adhkar-en misaligned: {slug}"
         for i, t in enumerate(cat["texts"], 1):
             sid = t.get("id", f"dhikr-{i}")
-            title = (f'<span lang="ar" dir="rtl">{esc(t["title_ar"])}</span>' if t.get("title_ar")
+            en_title = en_items[i - 1].get("title_en") if i - 1 < len(en_items) else None
+            title = (esc(en_title) if en_title
+                     else f'<span lang="ar" dir="rtl">{esc(t["title_ar"])}</span>' if t.get("title_ar")
                      else f"{esc(name)} ({i})")
             text = t["text_ar"] if t.get("cls") else esc(t["text_ar"])  # hand-written text is already HTML
             en = en_items[i - 1]
@@ -818,10 +836,17 @@ def build_adhkar(ctx: Ctx) -> list[dict]:
                          f'<p class="count">{count_en(t["count"])}</p>'
                          f'<p class="{t.get("cls", "dhikr")}" lang="ar" dir="rtl">{text}</p>{extra}'
                          f'<p class="muted">Source: <span lang="ar" dir="rtl">{esc(t["reference_ar"])}</span></p></section>')
-        boxes.append('<p class="muted">Arabic texts are from Hisn al-Muslim (Fortress of the Muslim) by '
-                     'Dr. Said bin Ali bin Wahf Al-Qahtani, with references as given in the book. English '
-                     'translation and transliteration: OpenDua dataset v0.0.5 (opendua.org) by Ihsan Labs at '
-                     'the Human Development Fund, CC BY 4.0; Quranic surahs use Pickthall\'s translation.</p>')
+        if cat.get("source_kind") == "quran":
+            boxes.append('<p class="muted">The verses are complete ayahs in the Uthmani script, Hafs narration '
+                         'from Asim, from the <a href="https://tanzil.net/" target="_blank" '
+                         'rel="noopener noreferrer">Tanzil Project</a> (CC BY 3.0, unchanged). English translation '
+                         'by Mohammed Marmaduke William Pickthall, via Tanzil. A translation gives the meaning; '
+                         'it is not a replacement for the Arabic Quran above.</p>')
+        else:
+            boxes.append('<p class="muted">Arabic texts are from Hisn al-Muslim (Fortress of the Muslim) by '
+                         'Dr. Said bin Ali bin Wahf Al-Qahtani, with references as given in the book. English '
+                         'translation and transliteration: OpenDua dataset v0.0.5 (opendua.org) by Ihsan Labs at '
+                         'the Human Development Fund, CC BY 4.0; Quranic surahs use Pickthall\'s translation.</p>')
         related = {"morning": ["evening", "waking-up", "after-prayer"], "evening": ["morning", "sleep", "istighfar"],
                    "sleep": ["evening", "dreams", "waking-up"], "after-prayer": ["morning", "evening", "istighfar"],
                    "anxiety-sorrow": ["distress", "istighfar", "sleep"], "distress": ["anxiety-sorrow", "debt", "istighfar"],
@@ -833,30 +858,55 @@ def build_adhkar(ctx: Ctx) -> list[dict]:
                    "rain": ["travel", "istighfar", "morning"], "visiting-sick": ["condolence", "distress", "istighfar"],
                    "condolence": ["visiting-sick", "distress", "istighfar"], "anger": ["istighfar", "anxiety-sorrow", "salawat"],
                    "dreams": ["sleep", "evening", "istighfar"], "qunut-witr": ["sleep", "istighfar", "after-prayer"],
-                   "istikhara": ["distress", "anxiety-sorrow", "istighfar"], "entering-market": ["travel", "home", "debt"]}
+                   "istikhara": ["distress", "anxiety-sorrow", "istighfar"], "entering-market": ["travel", "home", "debt"],
+                   "opening-dua": ["dua-in-sujud", "dua-after-tashahhud", "adhan"],
+                   "dua-in-sujud": ["opening-dua", "dua-after-tashahhud", "qunut-witr"],
+                   "dua-after-tashahhud": ["dua-in-sujud", "istighfar", "after-prayer"],
+                   "dua-for-newborn-children": ["dua-for-parents", "dua-for-marriage", "morning"],
+                   "dua-for-marriage": ["dua-for-newborn-children", "dua-for-parents", "istikhara"],
+                   "dua-for-deceased": ["condolence", "dua-for-parents", "istighfar"],
+                   "dua-breaking-fast": ["food", "rain", "morning"],
+                   "dua-for-rain-seeking": ["rain", "istighfar", "distress"],
+                   "virtues-of-tasbih": ["salawat", "istighfar", "morning"],
+                   "hajj-umrah-duas": ["travel", "dua-for-parents", "istighfar"],
+                   "dua-when-difficult": ["distress", "anxiety-sorrow", "istikhara"],
+                   "kaffarat-al-majlis": ["istighfar", "salawat", "anger"],
+                   "dua-for-parents": ["dua-for-newborn-children", "dua-for-deceased", "dua-for-rizq"],
+                   "dua-for-rizq": ["debt", "dua-for-parents", "entering-market"]}
         others = [(f"/en/adhkar/{o}/", names[o]) for o in related.get(slug, ADHKAR_MAIN) if o != slug][:3]
         n = len(cat["texts"])
         pages.append(make_page(
             ctx, path=f"en/adhkar/{slug}", alt=f"adhkar/{slug}",
             title=(f"{name} in Arabic with English Translation | Sakina", f"{name} with English Translation | Sakina",
                    f"{name} | Sakina"),
-            description=(f"{name}: {n} {'dhikr' if n == 1 else 'adhkar'} in Arabic with English translation and "
-                         "transliteration, each with how many times to say it, its source, and a counter for today.",
-                         f"{name}: {n} {'dhikr' if n == 1 else 'adhkar'} in Arabic with English translation, "
-                         "count and source."),
+            description=((f"{name}: {n} complete verses of the Quran in Arabic with Pickthall's English "
+                          "translation, each with its surah and verse number. Free, with no ads.",
+                          f"{name}: {n} complete Quranic verses in Arabic with Pickthall's English translation.")
+                         if cat.get("source_kind") == "quran" else
+                         (f"{name}: {n} {'dhikr' if n == 1 else 'adhkar'} in Arabic with English translation and "
+                          "transliteration, each with how many times to say it, its source, and a counter for today.",
+                          f"{name}: {n} {'dhikr' if n == 1 else 'adhkar'} in Arabic with English translation, "
+                          "count and source.")),
             h1=name,
-            intro=(f"<p>{n} {'dhikr' if n == 1 else 'adhkar'} {'from Hisn al-Muslim ' if not main_cat else ''}in their original Arabic with English "
+            intro=(f"<p>{n} complete verses of the Quran in their original Arabic with Pickthall's English "
+                   "translation, each with its surah and verse number, to read and make dua with.</p>"
+                   if cat.get("source_kind") == "quran" else
+                   f"<p>{n} {'dhikr' if n == 1 else 'adhkar'} {'from Hisn al-Muslim ' if not main_cat else ''}in their original Arabic with English "
                    "translation and transliteration, each with how many times to say it and its source. Tap the "
                    "counter under each one; your progress is kept for today.</p>"),
             body="".join(boxes), trail=[HOME_TRAIL, ("/en/adhkar/", "Adhkar"), (None, name)],
             cta=CTA.format(text="The adhkar with a counter and daily reminders", href="/#adhkar"),
             links=[("/en/", "Sakina Quran"), ("/en/adhkar/", "Daily adhkar")] + others,
-            sitemap=ar_sitemap(ctx, f"adhkar/{slug}")))
+            sitemap=({"lastmod": NEW_LASTMOD, "priority": None} if slug in NEW_ADHKAR
+                     else ar_sitemap(ctx, f"adhkar/{slug}"))))
     return pages
 
 
 def build_prayer(ctx: Ctx) -> list[dict]:
     cities = ctx.en["prayer_cities"]
+    raw_cities = json.loads((DATA / "prayer-cities.json").read_text(encoding="utf-8"))
+    city_cfg = {c["slug"]: c for group in ("existing", "proposed", "added_2026_12_20")
+                for c in raw_cities.get(group, [])}
     cards = "".join(f'<a class="card" href="/en/prayer-times/{c["slug"]}/"><b>Prayer times in '
                     f'{esc(cities[c["slug"]]["name"])}</b><small>{esc(cities[c["slug"]]["country"])}</small></a>'
                     for c in ctx.reg["prayer_cities"])
@@ -872,17 +922,23 @@ def build_prayer(ctx: Ctx) -> list[dict]:
         trail=[HOME_TRAIL, (None, "Prayer times")],
         cta=CTA.format(text="Prayer times with adhan alerts in the Sakina app", href="/#prayer"),
         links=[("/en/", "Sakina Quran"), ("/en/adhkar/", "Daily adhkar")],
-        sitemap=ar_sitemap(ctx, "prayer-times"))]
+        sitemap={"lastmod": NEW_LASTMOD, "priority": "0.8"})]
     for c in ctx.reg["prayer_cities"]:
         slug = c["slug"]
         city, country = cities[slug]["name"], cities[slug]["country"]
         ar = ctx.pages[f"prayer-times/{slug}"]["main_html"]
         near = [h for h in re.findall(r'<a href="/prayer-times/([^/"]+)/">', ar) if h in cities and h != slug][:6]
         near_links = "".join(f'<a href="/en/prayer-times/{h}/">{esc(cities[h]["name"])}</a>' for h in near)
+        cfg = city_cfg.get(slug, {})
+        method_en = cfg.get("aladhan_method", {}).get("name_en", "")
+        school_en = ", with Asr calculated by the Hanafi school" if cfg.get("school") == 1 else ""
+        method_note = (f"Calculation method: {esc(method_en)}{school_en}. Times may differ by a minute or two "
+                       "from the official calendar or your local mosque's adhan." if method_en else
+                       f"The times are calculated with the method Sakina uses for {esc(city)}, so they "
+                       "may differ slightly from the local calendar or the adhan of a nearby mosque.")
         body = (f'<section class="box"><h2>Today\'s prayer times</h2><div class="muted" id="status" '
                 f'data-city="{esc(city)}">Loading prayer times…</div><div class="times" id="times"></div>'
-                f'<p class="muted">The times are calculated with the method Sakina uses for {esc(city)}, so they '
-                'may differ slightly from the local calendar or the adhan of a nearby mosque.</p></section>'
+                f'<p class="muted">{method_note}</p></section>'
                 f'<section class="box"><h2>About prayer times in {esc(city)}</h2><p>This page shows today\'s five '
                 f'daily prayer times in {esc(city)}, {esc(country)}: Fajr, Dhuhr, Asr, Maghrib and Isha, in local '
                 'time. They are loaded when you open the page from the AlAdhan service using the city\'s '
@@ -891,7 +947,9 @@ def build_prayer(ctx: Ctx) -> list[dict]:
                 '<div id="monthlyTimes"><p class="muted">Preparing this month\'s table…</p></div></details></section>'
                 f'<section class="box"><h2>Questions</h2><h3>Do the prayer times in {esc(city)} change every day?</h3>'
                 '<p>Yes. Today\'s data is loaded each time you open the page.</p><h3>Which prayers are shown?</h3>'
-                '<p>Fajr, Dhuhr, Asr, Maghrib and Isha.</p></section>'
+                '<p>Fajr, Dhuhr, Asr, Maghrib and Isha.</p>'
+                + (f'<h3>Which calculation method is used for {esc(city)}?</h3><p>{esc(method_en)}{school_en}.</p>'
+                   if method_en else "") + '</section>'
                 + (f'<section class="box"><h2>Other cities</h2><div class="links">{near_links}</div></section>'
                    if near_links else ""))
         pages.append(make_page(
@@ -908,7 +966,8 @@ def build_prayer(ctx: Ctx) -> list[dict]:
             cta=CTA.format(text="Prayer times with adhan alerts in the Sakina app", href="/#prayer"),
             links=[("/en/", "Sakina Quran"), ("/en/prayer-times/", "Prayer times"), ("/en/adhkar/", "Daily adhkar")],
             preconnect=[("https://api.aladhan.com", False)],
-            sitemap=ar_sitemap(ctx, f"prayer-times/{slug}")))
+            sitemap=({"lastmod": NEW_LASTMOD, "priority": None} if slug in NEW_CITIES
+                     else ar_sitemap(ctx, f"prayer-times/{slug}"))))
     return pages
 
 

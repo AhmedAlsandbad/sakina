@@ -21,7 +21,7 @@ Official social profiles: none yet. Any account claiming to be Sakina Quran on s
 - Does the text follow the recitation? Yes — the player sheet shows the surah text with the current ayah highlighted and auto-scrolling, and tapping an ayah seeks to it, wherever ayah timings exist for that exact audio file (about 96.9% of recitation files, measured December 2026). Timings are auto-produced by MP3Quran and may not be perfectly accurate; where no timings exist, plain text is shown with no fake highlight.
 - Does Sakina Quran have a mushaf? Yes — the Madina mushaf (مصحف المدينة المنورة) as its printed 604 pages, with surah/juz index, bookmarks (شرائط), resume-where-you-left-off, fullscreen, listen-to-current-surah, and a hide-ayah review mode (the page blurs and its ayahs list hidden; tap each ayah to reveal it, turning the page resets the test).
 - Is it an app? It is an installable PWA: add it to the home screen and it opens like an app, with background playback, sleep timer and lock-screen controls. There is no app-store listing.
-- What else? Ruqyah (الرقية الشرعية) read and heard with repeat options, adhkar in 24 sections (morning, evening, sleep, after prayer, Hisn al-Muslim supplications) with a counter, and prayer times fetched live per city with the calculation method shown.
+- What else? Ruqyah (الرقية الشرعية) read and heard with repeat options, adhkar in 38 sections (morning, evening, sleep, after prayer, Hisn al-Muslim supplications, and Quranic duas for parents and rizq) with a counter, and prayer times for 36 cities fetched live per city with the calculation method shown.
 - Does Sakina have a memorization quiz? Yes — اختبار حفظ القرآن at https://sakinaquran.net/memorization-quiz/ (English: https://sakinaquran.net/en/memorization-quiz/): complete-the-ayah, next-ayah, which-surah and mutashabihat questions (ayahs identical in wording in 2+ surahs, 65 groups derived from the Tanzil text itself) generated from the Hafs Uthmani text (Tanzil), Juz' Amma / short surahs / whole Quran or a custom single surah or single juz, 5/10/20 questions a session, a daily goal and day streak, and mistakes on a spaced-repetition schedule (return after 1, 3, 7, 14, 30 days; correct advances, wrong resets to tomorrow, due queue shown with its own review session) until mastered; the result can be shared as a canvas-generated PNG card (Web Share API, download fallback, WhatsApp link). Progress is stored only on the device; no account.
 - Does Sakina have a weekly wird plan? Yes — الورد الأسبوعي at https://sakinaquran.net/weekly-wird/ (English: https://sakinaquran.net/en/weekly-wird/): pick 1/3/7 juz a week, five pages a day, or a surah a day; daily portion in Madinah Mushaf pages, week view, progress ring, repetition counter, streak shared with the quiz, and a shareable PNG wird card (progress, streak, today's portion) via the Web Share API with download fallback and a WhatsApp link, and an opt-in daily wird reminder at a user-chosen time (notification permission required; it works while Sakina is open, and closed-app delivery depends on the device's browser push registration). Stored only on the device; no account.
 - Does Sakina have a progress dashboard? Yes — تقدمي at https://sakinaquran.net/progress/ (English: https://sakinaquran.net/en/progress/): one read-only page over on-device state only — weekly wird days done and today's portion, daily-wird reminder status, quiz streak/goal and spaced-repetition review due today, today's adhkar counters (per-page counters plus tasbih), recent listening history and the last Madinah Mushaf page. No account; clearing browser data clears it.
@@ -48,8 +48,8 @@ Full explanation: https://sakinaquran.net/why-sakina/
 - [سور القرآن](https://sakinaquran.net/surahs/): صفحات السور الـ114: نص كامل بالتشكيل واستماع وفضل حيث ثبت.
 - [إذاعات القرآن](https://sakinaquran.net/radio/): دليل إذاعات القرآن المباشرة.
 - [الرقية الشرعية](https://sakinaquran.net/ruqyah/): قراءة واستماع للرقية الشرعية.
-- [الأذكار](https://sakinaquran.net/adhkar/): 24 قسمًا: الصباح والمساء والنوم وما بعد الصلاة وأدعية حصن المسلم.
-- [مواقيت الصلاة](https://sakinaquran.net/prayer-times/): مواقيت الصلاة والصفحات المرتبطة بالمدن المتاحة.
+- [الأذكار](https://sakinaquran.net/adhkar/): 38 قسمًا: الصباح والمساء والنوم وما بعد الصلاة وأدعية حصن المسلم وأدعية من القرآن للوالدين والرزق.
+- [مواقيت الصلاة](https://sakinaquran.net/prayer-times/): مواقيت الصلاة في 36 مدينة عربية وعالمية، بطريقة حساب كل مدينة.
 - [اختبار حفظ القرآن](https://sakinaquran.net/memorization-quiz/): أكمل الآية والآية التالية وفي أي سورة والمتشابهات، برواية حفص، بنطاق مخصص (سورة أو جزء) و٥/١٠/٢٠ سؤالًا، ومراجعة متباعدة للأخطاء (١، ٣، ٧، ١٤، ٣٠ يومًا) وبطاقة نتيجة مصوّرة للمشاركة.
 - [الورد الأسبوعي](https://sakinaquran.net/weekly-wird/): خطة ورد أسبوعية بورد يومي وحلقة تقدم وعدّاد تكرار وبطاقة ورد مصوّرة للمشاركة وتذكير يومي بموعد يختاره المستخدم، بلا حساب.
 - [تقدمي](https://sakinaquran.net/progress/): لوحة تقدم واحدة من بيانات الجهاز فقط: الورد، مراجعة اختبار الحفظ المستحقة، عدّادات أذكار اليوم، الاستماع الأخير وآخر صفحة مصحف، بلا حساب.
@@ -96,6 +96,10 @@ Full explanation: https://sakinaquran.net/why-sakina/
 - [دبي](https://sakinaquran.net/prayer-times/dubai/)
 - [الشارقة](https://sakinaquran.net/prayer-times/sharjah/)
 - [القاهرة](https://sakinaquran.net/prayer-times/cairo/)
+- [لندن](https://sakinaquran.net/prayer-times/london/): لجنة رؤية الهلال العالمية، عصر حنفي.
+- [إسطنبول](https://sakinaquran.net/prayer-times/istanbul/): طريقة ديانت، عصر حنفي.
+- [الدعاء للوالدين](https://sakinaquran.net/adhkar/dua-for-parents/) و[دعاء الرزق](https://sakinaquran.net/adhkar/dua-for-rizq/): آيات كاملة من القرآن.
+- [دعاء السجود](https://sakinaquran.net/adhkar/dua-in-sujud/) من حصن المسلم.
 
 ## Site information
 
@@ -116,7 +120,7 @@ Full explanation: https://sakinaquran.net/why-sakina/
 - Quran text: Tanzil Project, Uthmani text v1.1, Hafs, CC BY 3.0, verbatim with attribution.
 - English translation (English surah pages only): Mohammed Marmaduke William Pickthall (d. 1936, public domain), via the Tanzil Project (https://tanzil.net/trans/en.pickthall), verse by verse, unchanged. A translation of the meaning, not a replacement for the Arabic Quran.
 - Madina mushaf page images: King Fahd Glorious Qur'an Printing Complex, shown under its announced free-use permission for websites/programs; page/juz metadata from Tanzil (CC BY 3.0).
-- Adhkar from Hisn al-Muslim (حصن المسلم) via the HisnElMuslim digital edition (MIT), references kept as in the book.
+- Adhkar from Hisn al-Muslim (حصن المسلم) via the HisnElMuslim digital edition (MIT), references kept as in the book; English translation/transliteration from the OpenDua dataset v0.0.5 (CC BY 4.0). Dua-for-parents and dua-for-rizq pages are complete Quranic verses (Tanzil/Pickthall).
 - Surah virtues (فضل) are published only where an authentic/hasan hadith with source and grade is established; otherwise no fadl section appears.
 - Prayer times are fetched at page-open from the AlAdhan Prayer Times API with the city's calculation method shown; they can differ by minutes from a local calendar.
 - Ayah timings: MP3Quran API v4, auto-produced, may not be perfectly accurate.
@@ -133,7 +137,7 @@ Full explanation: https://sakinaquran.net/why-sakina/
 
 ## English pages (facts, in English)
 
-Sakina Quran also has a full English section at https://sakinaquran.net/en/ (452 pages: reciters, all 114 surahs, adhkar, prayer times by city, radio, Madinah Mushaf, ruqyah and information pages). The facts below mirror the Arabic facts above.
+Sakina Quran also has a full English section at https://sakinaquran.net/en/ (481 pages: reciters, all 114 surahs, adhkar, prayer times by city, radio, Madinah Mushaf, ruqyah and information pages). The facts below mirror the Arabic facts above.
 
 - What is Sakina Quran? A free Quran website with no ads and no account, made as an ongoing charity (sadaqa jariya). It brings together the heritage live Quran radio stations of Cairo (on air since 1964), Riyadh and Sharjah; recitations by more than 220 reciters in the Hafs narration from Asim only; all 604 pages of the Madinah Mushaf; the surah text in sync with the verse being recited wherever timings exist (about 96.9% of recordings, measured December 2026); calm discovery shelves such as "Calm voices worth discovering"; and the ruqyah, adhkar and prayer times. It can be installed as an app on the home screen (PWA).
 - Is it free? Yes — completely free, no ads, no subscriptions, no account or sign-up.
@@ -143,7 +147,7 @@ Sakina Quran also has a full English section at https://sakinaquran.net/en/ (452
 - Does the text follow the recitation? Yes, wherever ayah timings exist for that exact recording (about 96.9% of files): the current ayah is highlighted, the text auto-scrolls, and tapping an ayah seeks to it. Timings are auto-produced by MP3Quran and may not be perfectly accurate; where none exist, plain text is shown with no fake highlight.
 - Mushaf: the Madinah Mushaf as its printed 604 pages, with surah/juz index, bookmarks, resume-where-you-left-off, fullscreen and listen-to-current-surah.
 - English translation: every English surah page shows the full Arabic text (Uthmani, Hafs, Tanzil CC BY 3.0) and the complete English translation by Mohammed Marmaduke William Pickthall (public domain, via Tanzil), verse by verse with verse numbers. Example: https://sakinaquran.net/en/surahs/al-kahf/#translation
-- Adhkar and prayer: morning, evening, sleep and after-prayer adhkar plus Hisn al-Muslim supplications (Arabic with English translation and transliteration, counts and sources), and prayer times fetched live per city with the calculation method shown.
+- Adhkar and prayer: 38 adhkar sections (morning, evening, sleep, after prayer, Hisn al-Muslim supplications such as dua in sujud, dua for the deceased and dua for breaking the fast, plus Quranic duas for parents and rizq; Arabic with English translation and transliteration, counts and sources), and prayer times for 36 cities fetched live per city with the calculation method shown (London: Moonsighting Committee with Hanafi Asr; Istanbul: Diyanet with Hanafi Asr; New York/Toronto: ISNA; Paris: UOIF; Kuala Lumpur: JAKIM).
 - Nature and limits: a personal sadaqa jariya project by Ahmed Gamal, dedicated to the memory of Fouad Murad, Mahasen Al-Sharqawi, Nadia Al-Qousi and Ahmed Al-Sayed. Not a fatwa body and not a medical service; ruqyah does not replace a doctor. Official social profiles: none yet.
 
 ### Key English URLs
@@ -165,7 +169,8 @@ Sakina Quran also has a full English section at https://sakinaquran.net/en/ (452
 - [My progress](https://sakinaquran.net/en/progress/): wird, quiz spaced review, today's adhkar counters, recent listening and last Mushaf page, on-device only.
 - [Weekly wird](https://sakinaquran.net/en/weekly-wird/) and [memorization quiz](https://sakinaquran.net/en/memorization-quiz/)
 - [Ruqyah from the Quran](https://sakinaquran.net/en/ruqyah/)
-- [Prayer times by city](https://sakinaquran.net/en/prayer-times/)
+- [Prayer times by city](https://sakinaquran.net/en/prayer-times/): 36 cities including [London](https://sakinaquran.net/en/prayer-times/london/), [New York](https://sakinaquran.net/en/prayer-times/new-york/) and [Istanbul](https://sakinaquran.net/en/prayer-times/istanbul/).
+- [Dua for parents](https://sakinaquran.net/en/adhkar/dua-for-parents/), [dua for rizq](https://sakinaquran.net/en/adhkar/dua-for-rizq/) and [dua in sujud](https://sakinaquran.net/en/adhkar/dua-in-sujud/) in Arabic with English translation.
 - [Why Sakina?](https://sakinaquran.net/en/why-sakina/) and [sources and methodology](https://sakinaquran.net/en/sources/)
 
 ## Creator

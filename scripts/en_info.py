@@ -373,7 +373,9 @@ def sources(ctx: Ctx) -> dict:
               'through the HisnElMuslim digital edition under the MIT licence, and each dhikr shows its references as '
               'in the book. The English translation and transliteration shown with the adhkar are from the '
               'OpenDua dataset v0.0.5 (opendua.org) by Ihsan Labs at the Human Development Fund, licensed '
-              'CC BY 4.0, matched text by text to the Arabic; Quranic surahs use Pickthall\'s translation. The virtues of a surah are only published where an authentic (sahih) or good (hasan) '
+              'CC BY 4.0, matched text by text to the Arabic; Quranic surahs use Pickthall\'s translation. '
+              'The dua-for-parents and dua-for-rizq pages are complete verses of the Quran itself (Tanzil text, '
+              'Pickthall translation), each with its surah and verse number. The virtues of a surah are only published where an authentic (sahih) or good (hasan) '
               'hadith supports them, with its source and grading; where no specific virtue is established, we '
               'publish no virtues section.</p>')
         + box("Prayer times",
@@ -381,8 +383,11 @@ def sources(ctx: Ctx) -> dict:
               f'{a("https://aladhan.com/prayer-times-api", "AlAdhan Prayer Times API")} when the page opens, rather '
               'than relying on a fixed table that would go out of date.</p>'
               '<ul><li>Makkah, Madinah and Riyadh: the Umm al-Qura method.</li><li>Cairo: the Egyptian General '
-              'Authority of Survey method.</li><li>Dubai and Sharjah: the Dubai calculation method used in '
-              'Sakina.</li></ul>'
+              'Authority of Survey method.</li><li>Dubai, Sharjah and Al Ain: the Dubai calculation method used in '
+              'Sakina.</li><li>London: the Moonsighting Committee method with Hanafi Asr; Istanbul: the Turkish '
+              'Diyanet method with Hanafi Asr; New York and Toronto: ISNA; Paris: the Union of Islamic '
+              'Organizations of France; Kuala Lumpur: JAKIM; Rabat, Oran, Khartoum, Gaza and Tanta use the '
+              'methods named on their pages.</li></ul>'
               '<p>There may be a small difference from your local calendar or the adhan of your nearby mosque, which '
               'is why each city page shows its calculation method.</p>')
         + box("Information that changes over time",

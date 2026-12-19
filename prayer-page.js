@@ -33,6 +33,18 @@
     "casablanca": { name: "الدار البيضاء", lat: 33.5945144, lng: -7.6200284, method: 21, tz: "Africa/Casablanca" },
     "algiers": { name: "الجزائر", lat: 36.7729333, lng: 3.0588445, method: 19, tz: "Africa/Algiers" },
     "tunis": { name: "تونس", lat: 36.8002068, lng: 10.1857757, method: 18, tz: "Africa/Tunis" },
+    "london": { name: "لندن", lat: 51.5074456, lng: -0.1277653, method: 15, tz: "Europe/London", school: 1 },
+    "new-york": { name: "نيويورك", lat: 40.7127281, lng: -74.0060152, method: 2, tz: "America/New_York" },
+    "toronto": { name: "تورونتو", lat: 43.6534817, lng: -79.3839347, method: 2, tz: "America/Toronto" },
+    "paris": { name: "باريس", lat: 48.8534951, lng: 2.3483915, method: 12, tz: "Europe/Paris" },
+    "istanbul": { name: "إسطنبول", lat: 41.006381, lng: 28.9758715, method: 13, tz: "Europe/Istanbul", school: 1 },
+    "kuala-lumpur": { name: "كوالالمبور", lat: 3.1516964, lng: 101.6942371, method: 17, tz: "Asia/Kuala_Lumpur" },
+    "rabat": { name: "الرباط", lat: 34.0218454, lng: -6.8408929, method: 21, tz: "Africa/Casablanca" },
+    "oran": { name: "وهران", lat: 35.7044415, lng: -0.6502981, method: 19, tz: "Africa/Algiers" },
+    "khartoum": { name: "الخرطوم", lat: 15.5635972, lng: 32.5349123, method: 5, tz: "Africa/Khartoum" },
+    "gaza": { name: "غزة", lat: 31.5220547, lng: 34.451318, method: 5, tz: "Asia/Gaza" },
+    "tanta": { name: "طنطا", lat: 30.7833666, lng: 30.9982536, method: 5, tz: "Africa/Cairo" },
+    "al-ain": { name: "العين", lat: 24.2248697, lng: 55.7452211, method: 16, tz: "Asia/Dubai" },
   };
 
   const parts = location.pathname.split("/").filter(Boolean);
@@ -48,8 +60,8 @@
     ["Fajr", "الفجر"], ["Dhuhr", "الظهر"], ["Asr", "العصر"],
     ["Maghrib", "المغرب"], ["Isha", "العشاء"]
   ].map(([k, n]) => [k, EN ? k : n]);
-  const methodNameEn = { 16: "Dubai", 5: "Egyptian General Authority of Survey", 4: "Umm al-Qura", 10: "Qatar", 9: "Kuwait", 23: "Jordan Ministry of Awqaf", 8: "Gulf Region", 21: "Morocco", 19: "Algeria", 18: "Tunisia" };
-  const methodName = { 16: "دبي", 5: "الهيئة المصرية العامة للمساحة", 4: "أم القرى", 10: "قطر", 9: "الكويت", 23: "وزارة الأوقاف الأردنية", 8: "منطقة الخليج", 21: "المغرب", 19: "الجزائر", 18: "تونس" };
+  const methodNameEn = { 16: "Dubai", 5: "Egyptian General Authority of Survey", 4: "Umm al-Qura", 10: "Qatar", 9: "Kuwait", 23: "Jordan Ministry of Awqaf", 8: "Gulf Region", 21: "Morocco", 19: "Algeria", 18: "Tunisia", 15: "Moonsighting Committee Worldwide", 2: "Islamic Society of North America (ISNA)", 12: "Union Organization Islamic de France", 13: "Diyanet, Turkey", 17: "JAKIM, Malaysia" };
+  const methodName = { 16: "دبي", 5: "الهيئة المصرية العامة للمساحة", 4: "أم القرى", 10: "قطر", 9: "الكويت", 23: "وزارة الأوقاف الأردنية", 8: "منطقة الخليج", 21: "المغرب", 19: "الجزائر", 18: "تونس", 15: "لجنة رؤية الهلال العالمية", 2: "ISNA", 12: "فرنسا", 13: "ديانت تركيا", 17: "JAKIM ماليزيا" };
 
   const cityDate = () => {
     const p = new Intl.DateTimeFormat("en-GB", { timeZone: cfg.tz, day: "2-digit", month: "2-digit", year: "numeric" })
@@ -113,7 +125,7 @@
     status.textContent = EN ? "Loading prayer times…" : "جارٍ تحميل المواقيت…";
     times.innerHTML = "";
     try {
-      const url = `https://api.aladhan.com/v1/timings/${cityDate()}?latitude=${cfg.lat}&longitude=${cfg.lng}&method=${cfg.method}`;
+      const url = `https://api.aladhan.com/v1/timings/${cityDate()}?latitude=${cfg.lat}&longitude=${cfg.lng}&method=${cfg.method}&school=${cfg.school || 0}`;
       const r = await fetch(url, { headers: { Accept: "application/json" } });
       if (!r.ok) throw new Error(String(r.status));
       const j = await r.json();
@@ -137,8 +149,8 @@
       if (summary && !EN) summary.textContent = `مواقيت الصلاة في ${cfg.name} اليوم${g ? `، ${ard(g.day)} ${GREG_AR[(+(g.month && g.month.number) || 0) - 1] || ""} ${ard(g.year)} م` : ""}: `
         + prayers.map(([k, n]) => `${n} ${to12(d.timings[k])}`).join("، و") + `، بطريقة حساب ${methodName[cfg.method]}.`;
       const note = document.querySelector(".seo-content .box .muted:last-child");
-      if (note && EN && /calculated|method/i.test(note.textContent)) note.textContent = `Calculation method: ${method()}. Times may differ by a minute or two from the official calendar or your local mosque's adhan.`;
-      else if (note && /تُحسب|تحسب|طريقة/.test(note.textContent)) note.textContent = `طريقة الحساب: ${methodName[cfg.method]}. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي أو أذان المسجد القريب.`;
+      if (note && EN && /calculated|method/i.test(note.textContent)) note.textContent = `Calculation method: ${method()}${cfg.school === 1 ? ", with Asr calculated by the Hanafi school" : ""}. Times may differ by a minute or two from the official calendar or your local mosque's adhan.`;
+      else if (note && /تُحسب|تحسب|طريقة/.test(note.textContent)) note.textContent = `طريقة الحساب: ${methodName[cfg.method]}${cfg.school === 1 ? "، وتُحسب صلاة العصر بالمذهب الحنفي" : ""}. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي أو أذان المسجد القريب.`;
     } catch (e) {
       if (summary) summary.hidden = true;  // yesterday's line would be wrong now
       status.textContent = EN ? "Couldn't load the prayer times right now." : "تعذّر تحميل المواقيت الآن.";
@@ -160,7 +172,7 @@
     monthlyLoaded = true;
     try {
       const [, mm, yy] = cityDate().split("-");
-      const url = `https://api.aladhan.com/v1/calendar/${yy}/${+mm}?latitude=${cfg.lat}&longitude=${cfg.lng}&method=${cfg.method}`;
+      const url = `https://api.aladhan.com/v1/calendar/${yy}/${+mm}?latitude=${cfg.lat}&longitude=${cfg.lng}&method=${cfg.method}&school=${cfg.school || 0}`;
       const r = await fetch(url, { headers: { Accept: "application/json" } });
       if (!r.ok) throw new Error(String(r.status));
       const j = await r.json();
@@ -172,7 +184,7 @@
         const cells = prayers.map(([k]) => `<td>${to12(d.timings[k])}</td>`).join("");
         return `<tr><td>${ard(g ? g.day : "")}</td><td>${ard(h ? h.day : "")} ${h && h.month ? (EN ? h.month.en : h.month.ar) : ""}</td>${cells}</tr>`;
       }).join("");
-      monthlyBox.innerHTML = `<div class="monthly-wrap"><table class="monthly"><thead>${head}</thead><tbody>${rows}</tbody></table></div><p class="muted">${EN ? `Calculation method: ${method()}. Times may differ by a minute or two from the official local calendar.` : `طريقة الحساب: ${methodName[cfg.method]}. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي المحلي.`}</p>`;
+      monthlyBox.innerHTML = `<div class="monthly-wrap"><table class="monthly"><thead>${head}</thead><tbody>${rows}</tbody></table></div><p class="muted">${EN ? `Calculation method: ${method()}${cfg.school === 1 ? ", with Asr calculated by the Hanafi school" : ""}. Times may differ by a minute or two from the official local calendar.` : `طريقة الحساب: ${methodName[cfg.method]}${cfg.school === 1 ? "، وتُحسب صلاة العصر بالمذهب الحنفي" : ""}. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي المحلي.`}</p>`;
     } catch (e) {
       monthlyLoaded = false;
       monthlyBox.innerHTML = EN ? '<p class="muted">Couldn\'t load this month\'s table right now. Close the section and open it again to retry.</p>'
