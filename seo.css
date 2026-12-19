@@ -122,6 +122,13 @@ body.seo-page{--dock-h:76px}
 .surah-text .ayah.is-on{background:color-mix(in srgb,var(--gold) 16%,transparent)}
 .surah-text .ayah[id]{scroll-margin-top:96px}
 @media (max-width:560px){.surah-page{padding:14px 12px 12px}.surah-banner b{font-size:1.35rem}}
+/* Font size (A− / A+ above the text): the reader's own scale, saved on the device. */
+.seo-content .surah-page .quran{font-size:calc(var(--q-base,1.45rem) * var(--surah-scale,1))}
+@media (max-width:560px){.seo-content .surah-page{--q-base:1.3rem}}
+.surah-size{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:.6rem 0 -.2rem;font-size:var(--fs-xs);color:var(--dim)}
+.surah-size button{min-width:44px;min-height:40px;padding:0 10px;border-radius:999px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);font:700 .95rem/1 var(--f-body);cursor:pointer}
+.surah-size button:disabled{opacity:.45;cursor:default}
+.surah-size button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .surah-translation{margin-top:.6rem;line-height:1.9}
 .surah-translation .ayah-en-num{color:var(--gold);font-size:.78em;font-weight:700}
 blockquote.hadith{margin:.6rem 0;padding:.6rem .9rem;border-inline-start:3px solid var(--accent,#b98a2f);background:var(--surface-2,rgba(0,0,0,.04));border-radius:.4rem}

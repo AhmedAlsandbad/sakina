@@ -481,6 +481,34 @@
     addEventListener("hashchange", fromHash);
   })();
 
+  /* Font size for the surah text: A− / A+ in five steps, remembered on the
+     device (sakina:surahScale) for every surah page. */
+  (function surahSize() {
+    const page = document.querySelector(".surah-page");
+    if (!page) return;
+    const STEPS = [0.9, 1, 1.15, 1.3, 1.5];
+    let i = 1;
+    try { const v = +JSON.parse(localStorage.getItem("sakina:surahScale") || "1"); const k = STEPS.indexOf(v); if (k >= 0) i = k; } catch (e) {}
+    const bar = document.createElement("div");
+    bar.className = "surah-size"; bar.setAttribute("role", "group"); bar.setAttribute("aria-label", L("حجم خط الآيات", "Verse text size"));
+    bar.innerHTML = '<span>' + L("حجم الخط", "Text size") + '</span><button type="button" data-size="-1" aria-label="' + L("تصغير الخط", "Smaller text") + '">' + L("أ−", "A−") + '</button><button type="button" data-size="1" aria-label="' + L("تكبير الخط", "Larger text") + '">' + L("أ+", "A+") + '</button>';
+    page.before(bar);
+    const paint = () => {
+      page.style.setProperty("--surah-scale", STEPS[i]);
+      bar.querySelector('[data-size="-1"]').disabled = i === 0;
+      bar.querySelector('[data-size="1"]').disabled = i === STEPS.length - 1;
+    };
+    bar.addEventListener("click", e => {
+      const b = e.target.closest && e.target.closest("button[data-size]");
+      if (!b) return;
+      i = Math.max(0, Math.min(STEPS.length - 1, i + +b.dataset.size));
+      try { localStorage.setItem("sakina:surahScale", JSON.stringify(STEPS[i])); } catch (err) {}
+      paint();
+      if (window.sakinaTrack) window.sakinaTrack("surah_text_size", { scale: STEPS[i] });
+    });
+    paint();
+  })();
+
   /* Faint sky tint by time of day, the same rule as the home page. */
   (function daypart() {
     const set = () => { const d = new Date(), h = d.getHours() + d.getMinutes() / 60;
