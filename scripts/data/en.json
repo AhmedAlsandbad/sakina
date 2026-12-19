@@ -572,7 +572,21 @@
   "dreams": "What to Do After a Dream",
   "qunut-witr": "Dua of Qunut in Witr",
   "salawat": "Sending Blessings on the Prophet ﷺ",
-  "istighfar": "Istighfar and Repentance"
+  "istighfar": "Istighfar and Repentance",
+  "opening-dua": "Opening Dua of the Prayer (Dua al-Istiftah)",
+  "dua-in-sujud": "Dua in Sujud (Prostration)",
+  "dua-after-tashahhud": "Dua After the Final Tashahhud",
+  "dua-for-newborn-children": "Dua for a Newborn and Protection for Children",
+  "dua-for-marriage": "Dua for the Married Couple",
+  "dua-for-deceased": "Dua for the Deceased in the Funeral Prayer",
+  "dua-breaking-fast": "Dua for Breaking the Fast (Iftar)",
+  "dua-for-rain-seeking": "Dua for Rain (Istisqa)",
+  "virtues-of-tasbih": "Virtues of Tasbih, Tahmid, Tahlil and Takbir",
+  "hajj-umrah-duas": "Duas for Hajj and Umrah",
+  "dua-when-difficult": "Dua When Something Is Difficult",
+  "kaffarat-al-majlis": "Kaffarat al-Majlis (Expiation of the Gathering)",
+  "dua-for-parents": "Dua for Parents from the Quran",
+  "dua-for-rizq": "Dua for Rizq (Provision) from the Quran"
  },
  "prayer_cities": {
   "cairo": {
@@ -670,6 +684,54 @@
   "tunis": {
    "name": "Tunis",
    "country": "Tunisia"
+  },
+  "london": {
+   "name": "London",
+   "country": "United Kingdom"
+  },
+  "new-york": {
+   "name": "New York",
+   "country": "United States"
+  },
+  "toronto": {
+   "name": "Toronto",
+   "country": "Canada"
+  },
+  "paris": {
+   "name": "Paris",
+   "country": "France"
+  },
+  "istanbul": {
+   "name": "Istanbul",
+   "country": "Türkiye"
+  },
+  "kuala-lumpur": {
+   "name": "Kuala Lumpur",
+   "country": "Malaysia"
+  },
+  "rabat": {
+   "name": "Rabat",
+   "country": "Morocco"
+  },
+  "oran": {
+   "name": "Oran",
+   "country": "Algeria"
+  },
+  "khartoum": {
+   "name": "Khartoum",
+   "country": "Sudan"
+  },
+  "gaza": {
+   "name": "Gaza",
+   "country": "Palestine"
+  },
+  "tanta": {
+   "name": "Tanta",
+   "country": "Egypt"
+  },
+  "al-ain": {
+   "name": "Al Ain",
+   "country": "United Arab Emirates"
   }
  }
 }

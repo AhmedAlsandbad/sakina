@@ -20,7 +20,9 @@ PRAYERS = (("Fajr", "الفجر"), ("Dhuhr", "الظهر"), ("Asr", "العصر"
 GREG_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
 WEEKDAY_AR = ["الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد"]
 METHOD_AR = {16: "دبي", 5: "الهيئة المصرية العامة للمساحة", 4: "أم القرى", 10: "قطر", 9: "الكويت",
-             23: "وزارة الأوقاف الأردنية", 8: "منطقة الخليج", 21: "المغرب", 19: "الجزائر", 18: "تونس"}
+             23: "وزارة الأوقاف الأردنية", 8: "منطقة الخليج", 21: "المغرب", 19: "الجزائر", 18: "تونس",
+             15: "لجنة رؤية الهلال العالمية", 2: "ISNA", 12: "فرنسا", 13: "ديانت تركيا",
+             17: "JAKIM ماليزيا"}
 BRAND = " | سكينة قرآن"
 
 # The placeholders every Arabic city page carries (see prayer-page.js).
@@ -86,7 +88,7 @@ def cards(p: dict) -> str:
                    for k, n in PRAYERS)
 
 
-def month_table(entry: dict, method: str) -> str:
+def month_table(entry: dict, method: str, school: int = 0) -> str:
     head = "<tr><th>اليوم</th><th>هجري</th>" + "".join(f"<th>{n}</th>" for _, n in PRAYERS) + "</tr>"
     rows = []
     for d in entry["days"]:
@@ -94,8 +96,9 @@ def month_table(entry: dict, method: str) -> str:
         cells = "".join(f"<td>{to12(d['timings'][k])}</td>" for k, _ in PRAYERS)
         rows.append(f"<tr{cur}><td>{ard(int(d['date'][8:]))}</td>"
                     f"<td>{ard(d['hijri']['day'])} {html.escape(d['hijri']['month_ar'])}</td>{cells}</tr>")
+    school_note = "، وتُحسب صلاة العصر بالمذهب الحنفي" if school == 1 else ""
     return (f'<div class="monthly-wrap"><table class="monthly"><thead>{head}</thead><tbody>{"".join(rows)}'
-            f'</tbody></table></div><p class="muted">طريقة الحساب: {method}. قد تختلف المواعيد دقيقة أو دقيقتين '
+            f'</tbody></table></div><p class="muted">طريقة الحساب: {method}{school_note}. قد تختلف المواعيد دقيقة أو دقيقتين '
             f'عن التقويم الرسمي المحلي.</p>')
 
 
@@ -105,7 +108,8 @@ def apply(data: dict) -> list[str]:
     if not stored:
         return []
     raw = json.loads((DATA / "prayer-cities.json").read_text(encoding="utf-8"))
-    names = {c["slug"]: c["name_ar"] for c in raw["existing"] + raw["proposed"]}
+    names = {c["slug"]: c["name_ar"]
+             for c in raw["existing"] + raw["proposed"] + raw.get("added_2026_12_20", [])}
     pages = {p["path"]: p for p in data["pages"]}
     errors = []
     for slug, entry in stored.items():
@@ -124,12 +128,13 @@ def apply(data: dict) -> list[str]:
                   f'<div class="times" id="times" data-date="{dd}">{cards(p)}</div>')
         summary = (f'<p id="prayerSummary">مواقيت الصلاة في {p["city"]} اليوم، {p["wd"]} {p["dmy"]} م: '
                    f'{p["list_and"]}، بطريقة حساب {p["method"]}.</p>')
-        method_note = (f'<p class="muted">طريقة الحساب: {p["method"]}. قد تختلف المواعيد دقيقة أو دقيقتين '
+        school_note = "، وتُحسب صلاة العصر بالمذهب الحنفي" if entry.get("school") == 1 else ""
+        method_note = (f'<p class="muted">طريقة الحساب: {p["method"]}{school_note}. قد تختلف المواعيد دقيقة أو دقيقتين '
                        f'عن التقويم الرسمي أو أذان المسجد القريب.</p>')
         body = body[:note.start()] + summary + status + method_note + body[note.end():]
         if MONTH_PH in body:  # Makkah and Madinah have no month section
             body = body.replace(MONTH_PH, f'<div id="monthlyTimes" data-month="{dd[3:]}">'
-                                          f'{month_table(entry, p["method"])}</div>', 1)
+                                          f'{month_table(entry, p["method"], entry.get("school", 0))}</div>', 1)
         page["main_html"] = body
         t, d = title(p), description(p)
         page["title"] = page["og"]["title"] = page["twitter"]["title"] = t

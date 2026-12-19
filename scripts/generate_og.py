@@ -11,7 +11,7 @@ raqm support (features.check('raqm')).
     python3 scripts/generate_og.py --check   # every wired og:image exists, 1200x630
 
 Coverage: 114 surah hubs, 49 reciter hubs, every reciter/surah detail page,
-24 adhkar + 24 prayer-city pages, 5 radio stations and the section hubs.
+38 adhkar + 36 prayer-city pages, 5 radio stations and the section hubs.
 Static pages (about/contact/privacy/…) keep the generic /og-image.jpg.
 The image path is derived from the page path (og/<path with '-' for '/'>.webp)
 so generate_pages.py can validate existence without a manifest. Wiring writes
@@ -48,7 +48,8 @@ ar_num = lambda n: str(n).translate(AR_DIGITS)  # noqa: E731
 
 # Pages that keep the generic og-image.jpg (no per-page card).
 GENERIC = {"about", "contact", "editorial-policy", "privacy", "sitemap",
-           "sources", "terms"}
+           "sources", "terms", "why-sakina", "memorization-quiz",
+           "weekly-wird", "progress"}
 
 HUB_CARDS = {
     "surahs": ("سور القرآن الكريم", "سور القرآن الكريم",
@@ -117,8 +118,10 @@ def cards(registries: dict) -> dict[str, tuple[str, str, str, str]]:
             )
     for a in registries["adhkar"]:
         title = clean_adhkar(a["name"])
+        eyebrow = ("أدعية من القرآن الكريم" if a["slug"] in ("dua-for-parents", "dua-for-rizq")
+                   else "أذكار من حصن المسلم")
         out[f"adhkar/{a['slug']}"] = (
-            "أذكار من حصن المسلم", title,
+            eyebrow, title,
             "مكتوبة كاملة بالتشكيل مع عدد مرات التكرار", badge_letter(title),
         )
     for c in registries["prayer_cities"]:
