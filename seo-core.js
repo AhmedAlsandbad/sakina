@@ -182,9 +182,9 @@
     document.head.appendChild(s);
   }
 
-  if (/^\/ramadan\/?$/.test(location.pathname) && document.getElementById("ramadanApp")) {
+  if (/\/ramadan\//.test(location.pathname) && document.getElementById("ramadanApp")) {
     const s = document.createElement("script");
-    s.src = "/ramadan.js?v=174fc01a";
+    s.src = "/AhmedAlsandbad/sakina/preview-ramadan-1/ramadan.js?v=174fc01a";
     s.defer = true;
     document.head.appendChild(s);
   }
