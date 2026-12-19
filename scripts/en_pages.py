@@ -967,7 +967,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
         h1="Read and Listen to the Holy Quran",
         intro=('<p>Read the Holy Quran in the electronic Mushaf, or choose a surah and a reciter to listen from the '
                'pages below.</p><p class="quran-entries"><a class="chip primary" href="/?quran=read#quran">Open the '
-               'e-Mushaf</a> <a class="chip" href="/en/mushaf/">Madinah Mushaf, all 604 pages</a></p>'),
+               'e-Mushaf</a> <a class="chip" href="/en/mushaf/">Madinah Mushaf, all 604 pages</a> <a class="chip" href="/en/memorization-quiz/">Memorization quiz</a></p>'),
         body=(f'<section><h2>Well-known reciters</h2><div class="links">{rlinks}</div>'
               '<p><a href="/en/reciters/">All reciters →</a></p></section>'
               f'<section><h2>Popular surahs</h2><div class="links">{slinks}</div>'
@@ -1092,6 +1092,35 @@ def build_misc(ctx: Ctx) -> list[dict]:
         links=[("/en/", "Sakina Quran"), ("/en/quran/", "The Holy Quran"), ("/en/radio/", "Live Quran radio")],
         sitemap=wave_sitemap(ctx, "about")))
 
+    # Memorization quiz (Hafs text only; original Sakina implementation)
+    pages.append(make_page(
+        ctx, path="en/memorization-quiz", alt="memorization-quiz",
+        title="Quran Memorization Quiz: Complete the Ayah | Sakina",
+        description="Test your Quran memorization (hifz) in the Hafs narration: complete the ayah, "
+                    "the next ayah, and which surah? Juz' Amma or the whole Quran. Free, no account.",
+        h1="Quran Memorization Quiz",
+        intro="<p>Test your hifz in the Hafs narration: complete the ayah, what is the next ayah, "
+              "and in which surah is this ayah? Choose Juz' Amma, the short surahs or the whole Quran — "
+              "ten questions a session, a daily goal and a day streak, and your mistakes return in "
+              "your next session until you master them. No account, no ads; your progress stays on "
+              "your device.</p>",
+        body=('<div id="quizApp"><p>Preparing the quiz…</p></div>'
+              '<section class="box"><h2>How the quiz works</h2><p>Questions are generated from the '
+              'Uthmani-script Quran text in the Hafs narration, from the Tanzil Project. '
+              '"Next ayah" tests the sequence of your memorization, "complete the ayah" hides its last '
+              'words, and "which surah?" tests placing the ayah. A repeat counter after each question '
+              'helps you fix the ayah by repetition before moving on.</p>'
+              '<p>Revise from the <a href="/en/mushaf/">Madinah Mushaf</a>, listen on the '
+              '<a href="/en/surahs/">surah pages</a>, then come back and test yourself.</p>'
+              '<p class="muted">Quran text: Uthmani script, Hafs narration, from the '
+              '<a href="https://tanzil.net/" target="_blank" rel="noopener noreferrer">Tanzil Project</a> '
+              '(CC BY 3.0), unchanged.</p></section>'),
+        trail=[HOME_TRAIL, (None, "Memorization quiz")],
+        links=[("/en/quran/", "The Holy Quran"), ("/en/surahs/", "Surahs"), ("/en/mushaf/", "Madinah Mushaf")],
+        head_extra=['<link rel="stylesheet" href="/quiz.css?v={{v:/quiz.css}}">',
+                    '<script src="/quiz.js?v={{v:/quiz.js}}" defer></script>'],
+        sitemap={"lastmod": "2026-12-19", "priority": "0.8"}))
+
     # Home
     sections = [("/en/surahs/", "Surahs", "All 114 surahs, to listen to and read."),
                 ("/en/reciters/", "Reciters", "Recitations by famous reciters."),
@@ -1099,7 +1128,8 @@ def build_misc(ctx: Ctx) -> list[dict]:
                 ("/en/ruqyah/", "Ruqyah", "The ruqyah verses, to read and to listen."),
                 ("/en/adhkar/", "Adhkar", "Morning, evening and sleep adhkar with a counter."),
                 ("/en/quran-before-sleep/", "Quran before sleep", "Surahs from the Sunnah, with a sleep timer."),
-                ("/en/prayer-times/", "Prayer times", "Today's prayer times by city.")]
+                ("/en/prayer-times/", "Prayer times", "Today's prayer times by city."),
+                ("/en/memorization-quiz/", "Memorization quiz", "Test your hifz: complete the ayah, next ayah, which surah?")]
     live = ctx.en["radio"]["cairo"]
     station_links = "".join(f'<a href="/en/radio/{slug}/">{esc(ctx.en["radio"][slug]["name"])}</a>'
                             for slug in RADIO_ORDER)
