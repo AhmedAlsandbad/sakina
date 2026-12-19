@@ -27,7 +27,7 @@
   var quranP = null;
   function quran() {
     if (!quranP) {
-      quranP = fetch("/quran-text/all.json?v=1")
+      quranP = fetch("/AhmedAlsandbad/sakina/preview-memo-hide-1/quran-text/all.json?v=1")
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then(function (d) {
           if (!d || !Array.isArray(d.ayahs) || d.ayahs.length !== 114 || !Array.isArray(d.names)) throw new Error("bad");

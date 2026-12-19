@@ -664,12 +664,12 @@ const loadPlayerText = () => {
   if (!playerTextLoading) {
     if (!document.querySelector('link[data-sakina-player-text]')) {
       const l = document.createElement("link");
-      l.rel = "stylesheet"; l.href = "/player-text.css?v=f9fd2486"; l.dataset.sakinaPlayerText = "1";
+      l.rel = "stylesheet"; l.href = "/AhmedAlsandbad/sakina/preview-memo-hide-1/player-text.css?v=f9fd2486"; l.dataset.sakinaPlayerText = "1";
       document.head.appendChild(l);
     }
     playerTextLoading = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-text.js?v=c9ef6b0e"; s.dataset.sakinaPlayerText = "1";
+      s.src = "/AhmedAlsandbad/sakina/preview-memo-hide-1/player-text.js?v=c9ef6b0e"; s.dataset.sakinaPlayerText = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     }).catch(e => { playerTextLoading = null; throw e; });
@@ -690,12 +690,12 @@ $("#shStageBtn").onclick = () => {
   if (!playerStageLoading) {
     if (!document.querySelector('link[data-sakina-player-stage]')) {
       const l = document.createElement("link");
-      l.rel = "stylesheet"; l.href = "/player-stage.css?v=e12ae5fb"; l.dataset.sakinaPlayerStage = "1";
+      l.rel = "stylesheet"; l.href = "/AhmedAlsandbad/sakina/preview-memo-hide-1/player-stage.css?v=e12ae5fb"; l.dataset.sakinaPlayerStage = "1";
       document.head.appendChild(l);
     }
     playerStageLoading = loadPlayerText().then(() => new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-stage.js?v=327d01cc"; s.dataset.sakinaPlayerStage = "1";
+      s.src = "/AhmedAlsandbad/sakina/preview-memo-hide-1/player-stage.js?v=327d01cc"; s.dataset.sakinaPlayerStage = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     })).catch(() => { playerStageLoading = null; toast("تعذّر فتح وضع العرض"); });
@@ -2107,8 +2107,8 @@ window.sakinaApp = {
   openSheet: () => openSheet(true),
   surahStartPage: SURAH_START_PAGE
 };
-{ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=35b86ac9"; document.head.appendChild(l);
-  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=4babd782"; t.async = true; document.head.appendChild(t); }
+{ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/AhmedAlsandbad/sakina/preview-memo-hide-1/sakina-tools.css?v=35b86ac9"; document.head.appendChild(l);
+  const t = document.createElement("script"); t.src = "/AhmedAlsandbad/sakina/preview-memo-hide-1/sakina-tools.js?v=4babd782"; t.async = true; document.head.appendChild(t); }
 
 /* boot */
 /* Don't force "#radio" into a clean URL: radio is the default view, so a
