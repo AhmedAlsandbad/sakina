@@ -19,7 +19,7 @@
      the whole ayah and glides a long one upward.
    - «صفحة المصحف»: the Madina-mushaf page that holds the recited ayah (page
      boundaries, juz and page number from Tanzil quran-data, CC BY 3.0, as in
-     /mushaf/), set as text on a paper card with the recited ayah highlighted;
+     /AhmedAlsandbad/sakina/preview-radio-3/mushaf/), set as text on a paper card with the recited ayah highlighted;
      the page turns by itself when the recitation moves to the next page.
 
    Text and timings come from player-text.js (Tanzil Uthmani verbatim; mp3quran
@@ -232,7 +232,7 @@
     ctrl.appendChild(playBtn);
     ctrl.appendChild(iconBtn("stg-ic stg-skip", "تقديم ١٥ ثانية", SVG.fwd, "fwd"));
     var brand = el("div", "stg-brand");
-    var logo = el("img", "", { src: "/sakina-logo.svg", alt: "", width: "22", height: "22" });
+    var logo = el("img", "", { src: "/AhmedAlsandbad/sakina/preview-radio-3/sakina-logo.svg", alt: "", width: "22", height: "22" });
     var bt = el("span");
     bt.innerHTML = "<b>سكينة قرآن</b> · <span dir=\"ltr\">sakinaquran.net</span>";
     brand.appendChild(logo);
@@ -821,7 +821,7 @@
     if (!mushafLoading) {
       mushafLoading = new Promise(function (resolve, reject) {
         var s = document.createElement("script");
-        s.src = "/mushaf-data.js?v=2fce67a1";
+        s.src = "/AhmedAlsandbad/sakina/preview-radio-3/mushaf-data.js?v=2fce67a1";
         s.onload = resolve;
         s.onerror = function () { mushafLoading = null; reject(new Error("mushaf-data")); };
         document.head.appendChild(s);

@@ -169,7 +169,7 @@ function setMeta(it) {
      the titles change so their observers see the new photo. REC_PHOTOS is declared further
      down; a deep link that plays during start-up must not trip on it. */
   let photo = "";
-  try { const slug = it.rec != null && REC_PHOTOS[it.rec]; if (slug) photo = "/reciters/photos/" + slug + ".webp"; } catch (e) {}
+  try { const slug = it.rec != null && REC_PHOTOS[it.rec]; if (slug) photo = "/AhmedAlsandbad/sakina/preview-radio-3/reciters/photos/" + slug + ".webp"; } catch (e) {}
   const sh = $("#sheet"); if (photo) sh.dataset.photo = photo; else delete sh.dataset.photo;
   $("#capTitle").textContent = it.title;
   $("#capSub").textContent = it.sub;
@@ -664,12 +664,12 @@ const loadPlayerText = () => {
   if (!playerTextLoading) {
     if (!document.querySelector('link[data-sakina-player-text]')) {
       const l = document.createElement("link");
-      l.rel = "stylesheet"; l.href = "/player-text.css?v=f9fd2486"; l.dataset.sakinaPlayerText = "1";
+      l.rel = "stylesheet"; l.href = "/AhmedAlsandbad/sakina/preview-radio-3/player-text.css?v=f9fd2486"; l.dataset.sakinaPlayerText = "1";
       document.head.appendChild(l);
     }
     playerTextLoading = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-text.js?v=c9ef6b0e"; s.dataset.sakinaPlayerText = "1";
+      s.src = "/AhmedAlsandbad/sakina/preview-radio-3/player-text.js?v=c9ef6b0e"; s.dataset.sakinaPlayerText = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     }).catch(e => { playerTextLoading = null; throw e; });
@@ -690,12 +690,12 @@ $("#shStageBtn").onclick = () => {
   if (!playerStageLoading) {
     if (!document.querySelector('link[data-sakina-player-stage]')) {
       const l = document.createElement("link");
-      l.rel = "stylesheet"; l.href = "/player-stage.css?v=e12ae5fb"; l.dataset.sakinaPlayerStage = "1";
+      l.rel = "stylesheet"; l.href = "/AhmedAlsandbad/sakina/preview-radio-3/player-stage.css?v=e12ae5fb"; l.dataset.sakinaPlayerStage = "1";
       document.head.appendChild(l);
     }
     playerStageLoading = loadPlayerText().then(() => new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-stage.js?v=327d01cc"; s.dataset.sakinaPlayerStage = "1";
+      s.src = "/AhmedAlsandbad/sakina/preview-radio-3/player-stage.js?v=327d01cc"; s.dataset.sakinaPlayerStage = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     })).catch(() => { playerStageLoading = null; toast("تعذّر فتح وضع العرض"); });
@@ -749,12 +749,12 @@ function route() {
 }
 // The first view paints without the entry animation (it delayed LCP); later switches animate.
 window.addEventListener("hashchange", () => { document.documentElement.classList.add("views-ready"); route(); });
-/* SEO nav: header/footer links use real page URLs (/radio/, /quran/, …) so
+/* SEO nav: header/footer links use real page URLs (/AhmedAlsandbad/sakina/preview-radio-3/radio/, /AhmedAlsandbad/sakina/preview-radio-3/quran/, …) so
    Google can follow them, but a plain left-click stays inside the app (no
    reload, the player keeps playing). Modifier keys, middle-click and
    right-click still open the real page; links inside .brand-intro keep
    their own handler. */
-const SECTION_URLS = { "/": "radio", "/radio/": "radio", "/quran/": "quran", "/ruqyah/": "ruqyah", "/adhkar/": "adhkar", "/prayer-times/": "prayer" };
+const SECTION_URLS = { "/": "radio", "/AhmedAlsandbad/sakina/preview-radio-3/radio/": "radio", "/AhmedAlsandbad/sakina/preview-radio-3/quran/": "quran", "/AhmedAlsandbad/sakina/preview-radio-3/ruqyah/": "ruqyah", "/AhmedAlsandbad/sakina/preview-radio-3/adhkar/": "adhkar", "/AhmedAlsandbad/sakina/preview-radio-3/prayer-times/": "prayer" };
 document.addEventListener("click", e => {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const link = e.target.closest("a"); if (!link) return;
@@ -914,7 +914,7 @@ $(".discover-grid").addEventListener("click", e => {
   const type = b.dataset.discover;
   if (type === "stations") { showRadioSection("#stationsHeading"); return; }
   if (type === "reciters") { openReciterList("", false); return; }
-  if (type === "surahs") { location.href = "/surahs/"; return; }
+  if (type === "surahs") { location.href = "/AhmedAlsandbad/sakina/preview-radio-3/surahs/"; return; }
   if (type === "favorites") { const panel = $("#favoriteChoices"); panel.hidden = !panel.hidden; b.setAttribute("aria-expanded", String(!panel.hidden)); return; }
   radioFavOnly = type === "favorites"; $("#radFavOnly").setAttribute("aria-pressed", String(radioFavOnly));
   $("#radCategory").value = type === "reciters" || type === "surahs" ? type : "all";
@@ -948,10 +948,10 @@ $("#quickRadioSearch").addEventListener("keydown", e => {
 $(".brand-intro").addEventListener("click", e => {
   const link = e.target.closest("a"); if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const dest = link.getAttribute("href");
-  if (dest === "/quran/") { e.preventDefault(); location.hash = "#quran"; }
-  else if (dest === "/reciters/") { e.preventDefault(); openReciterList("", false); }
-  else if (dest === "/radio/") { e.preventDefault(); showRadioSection("#stationsHeading"); }
-  else if (dest === "/adhkar/") { e.preventDefault(); location.hash = "#adhkar"; }
+  if (dest === "/AhmedAlsandbad/sakina/preview-radio-3/quran/") { e.preventDefault(); location.hash = "#quran"; }
+  else if (dest === "/AhmedAlsandbad/sakina/preview-radio-3/reciters/") { e.preventDefault(); openReciterList("", false); }
+  else if (dest === "/AhmedAlsandbad/sakina/preview-radio-3/radio/") { e.preventDefault(); showRadioSection("#stationsHeading"); }
+  else if (dest === "/AhmedAlsandbad/sakina/preview-radio-3/adhkar/") { e.preventDefault(); location.hash = "#adhkar"; }
 });
 $("#radSearch").addEventListener("input", e => { $("#quickRadioSearch").value = e.target.value; });
 $("#radSearch").addEventListener("input", debounce(() => { radShown = 12; renderRadios(); }, 150));
@@ -968,7 +968,7 @@ $("#radList").onclick = e => { const f = e.target.closest("[data-fav-kind]"); if
    QURAN
    ========================================================= */
 /* best-known reciters shown first, in this order (matched on name words).
-   Same order as the /reciters/ directory page, so the site reads as one. */
+   Same order as the /AhmedAlsandbad/sakina/preview-radio-3/reciters/ directory page, so the site reads as one. */
 const FAMOUS = [["العفاسي"], ["عبدالباسط"], ["المنشاوي"], ["الحصري"], ["السديس"], ["المعيقلي"], ["سعد", "الغامدي"], ["ياسر", "الدوسري"], ["الشريم"], ["الشاطري"], ["القطامي"],
   ["العجمي"], ["فارس", "عباد"], ["الطبلاوي"], ["مصطفي", "اسماعيل"], ["محمد", "رفعت"], ["البنا"], ["علي", "الحذيفي"], ["محمد", "ايوب"], ["علي", "جابر"], ["صلاح", "البدير"], ["ادريس", "ابكر"], ["محمد", "جبريل"], ["اسلام", "صبحي"], ["عبدالله", "الجهني"], ["رعد", "الكردي"], ["بندر", "بليله"], ["خالد", "الجليل"], ["عمر", "ضياء"], ["عبدالرحمن", "مسعد"], ["البلوشي"], ["محمد", "اللحيدان"], ["احمد", "نعينع"], ["عمر", "القزابري"], ["ياسين", "الجزائري"]]
   .map(a => a.map(w => w.replace(/[أإآ]/g, "ا").replace(/ى/g, "ي")));
@@ -993,7 +993,7 @@ const CUSTOM_RECITERS = [
   /* Added 2026-12-13 after sequential verification of all 114 files each
      (range request per surah, 114/114 audio) on archive.org. Rights caveat:
      third-party uploads with no license stated by the uploader — flagged
-     on /sources/; remove on any rights-holder request. */
+     on /AhmedAlsandbad/sakina/preview-radio-3/sources/; remove on any rights-holder request. */
   { id: -103, name: "الشحات محمد أنور", moshaf: [{ id: -1031, rewaya_id: 1, rw: "حفص عن عاصم", type: "مرتل",
     server: "https://archive.org/download/al-shahat-muhammad-anwar/",
     list: Array.from({ length: 114 }, (_, i) => i + 1) }] },
@@ -1006,12 +1006,12 @@ const CUSTOM_RECITERS = [
   /* Added 2026-12-16 at Mo's request. The archive.org item (third-party
      upload, no license stated) holds 20 Hafs files; only the 14 complete
      surahs are listed. 009/017/019/020/034/035 are partial excerpts and are
-     left out so a surah never stops midway. Flagged on /sources/. */
+     left out so a surah never stops midway. Flagged on /AhmedAlsandbad/sakina/preview-radio-3/sources/. */
   { id: -106, name: "محمد أحمد حسن", moshaf: [{ id: -1061, rewaya_id: 1, rw: "حفص عن عاصم", type: "تلاوات مختارة",
     server: "https://archive.org/download/muhammad-ahmad-hassan/",
     list: [1, 36, 47, 48, 49, 55, 56, 58, 67, 69, 75, 87, 89, 92] }] },
   /* Added 2026-12-16 at Mo's request (pioneers shelf). Both are third-party
-     archive.org uploads with no license stated; flagged on /sources/.
+     archive.org uploads with no license stated; flagged on /AhmedAlsandbad/sakina/preview-radio-3/sources/.
      Al-Ruzaiqi: all 114 files checked against each surah's length, full mushaf.
      Hassan: the item holds 113 files; 004/006/007/083 are short excerpts and
      070 is missing, so those five are left out. Most files carry a suffix
@@ -1031,7 +1031,7 @@ const CUSTOM_RECITERS = [
      «مختارة». Only files whose names state the surah and ayat are used.
      Al-Bahtimi and Shu'aisha: «التلاوات الإذاعية … الجزء الثالث» on
      archive.org, CC BY-NC-ND 4.0. Ghalwash: the «eza3a» radio collection,
-     no license stated. All flagged on /sources/. */
+     no license stated. All flagged on /AhmedAlsandbad/sakina/preview-radio-3/sources/. */
   { id: -109, name: "كامل يوسف البهتيمي", moshaf: [{ id: -1091, rewaya_id: 1, rw: "حفص عن عاصم", type: "تلاوات مختارة",
     server: "https://archive.org/download/Tilawat-Sheikh-Kamel-Youssef-Al-Bahtimi-From-Egypt-Radio-Studio-Part3/",
     ...clipSet({ 2: "البقرة 142-160", 3: "آل عمران 33-54", 4: "النساء 24-41", 5: "المائدة 67-85",
@@ -1081,7 +1081,7 @@ const REC_PHOTOS = { 54: "abdulrahman-al-sudais", 31: "saud-al-shuraim", 102: "m
   92: "yasser-al-dosari", 86: "nasser-al-qatami", 74: "ali-al-hudhaifi", 62: "abdullah-al-juhani",
   217: "bandar-balila", 221: "raad-al-kurdi", 253: "islam-sobhi", 51: "abdulbasit-abdulsamad" };
 /* Photo cards use ONLY the verified Wikimedia Commons photos credited in
-   /sources/#reciter-photos. Everyone else gets the typographic card in the
+   /AhmedAlsandbad/sakina/preview-radio-3/sources/#reciter-photos. Everyone else gets the typographic card in the
    same frame, so the mix reads as one design, not missing images. */
 const SHELVES = [
   { key: "greats", rail: "#greatsRail", shelf: "#greatsShelf",
@@ -1093,7 +1093,7 @@ let shelfIds = new Set(), picksIds = new Set();
 function recCard(r, sub) {
   const slug = REC_PHOTOS[r.id];
   const art = slug
-    ? `<span class="rec-art" data-photo="${slug}"><img src="/reciters/photos/${slug}.webp" alt="صورة القارئ ${esc(r.name)}" width="320" height="400" loading="lazy" decoding="async"></span>`
+    ? `<span class="rec-art" data-photo="${slug}"><img src="/AhmedAlsandbad/sakina/preview-radio-3/reciters/photos/${slug}.webp" alt="صورة القارئ ${esc(r.name)}" width="320" height="400" loading="lazy" decoding="async"></span>`
     : `<span class="rec-art typo" aria-hidden="true"><span class="typo-arch"></span><span class="typo-mono">${esc(monogram(r.name))}</span><span class="typo-rule"></span></span>`;
   return `<button class="rec-card" role="listitem" data-rec="${r.id}" style="--h:${avatarHue(r.id)}" aria-label="فتح مصحف ${esc(r.name)}">${art}<b>${esc(r.name)}</b><small>${sub}</small></button>`;
 }
@@ -1328,7 +1328,7 @@ function openReciter(id, moshafId, fromPop) {
   /* Same verified photo the player uses (REC_PHOTOS); letter monogram otherwise. */
   const av = $("#recAvatar"), avSlug = REC_PHOTOS[r.id];
   av.style.setProperty("--h", avatarHue(r.id)); av.classList.toggle("has-photo", !!avSlug);
-  if (avSlug) av.innerHTML = `<img src="/reciters/photos/${avSlug}.webp" alt="صورة القارئ ${esc(r.name)}" width="96" height="96" decoding="async">`;
+  if (avSlug) av.innerHTML = `<img src="/AhmedAlsandbad/sakina/preview-radio-3/reciters/photos/${avSlug}.webp" alt="صورة القارئ ${esc(r.name)}" width="96" height="96" decoding="async">`;
   else av.textContent = monogram(r.name);
   $("#recName").textContent = r.name;
   /* Identical labels (صابر عبدالحكم has two distinct حفص · مرتل recordings)
@@ -1993,7 +1993,7 @@ $("#themeBtn").onclick = () => { const r = document.documentElement;
 let deferred = null;
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; $("#installBtn").hidden = false; });
 $("#installBtn").onclick = async () => { if (!deferred) return; deferred.prompt(); const choice = await deferred.userChoice; track("pwa_install", { outcome: choice && choice.outcome ? choice.outcome : "unknown" }); deferred = null; $("#installBtn").hidden = true; };
-if ("serviceWorker" in navigator && (location.protocol === "https:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) { let hadController = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController) toast("يتوفر تحديث للموقع، أعد تحميل الصفحة لتطبيقه."); hadController = true; }); const registerSw = () => navigator.serviceWorker.register("sw.js").then(reg => { if (window.sakinaWatchSw) window.sakinaWatchSw(reg); }).catch(e => { if (window.sakinaReportError) window.sakinaReportError("sw_register", e && e.message, "sw.js", 0); }); if (document.readyState === "complete") registerSw(); else addEventListener("load", registerSw, { once: true }); }
+if ("serviceWorker" in navigator && (false || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) { let hadController = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController) toast("يتوفر تحديث للموقع، أعد تحميل الصفحة لتطبيقه."); hadController = true; }); const registerSw = () => navigator.serviceWorker.register("sw.js").then(reg => { if (window.sakinaWatchSw) window.sakinaWatchSw(reg); }).catch(e => { if (window.sakinaReportError) window.sakinaReportError("sw_register", e && e.message, "sw.js", 0); }); if (document.readyState === "complete") registerSw(); else addEventListener("load", registerSw, { once: true }); }
 
 /* Keep the skip link within the current section instead of changing the route. */
 $(".skip-link").addEventListener("click", e => { e.preventDefault(); const main = $("#main"); main.setAttribute("tabindex", "-1"); main.focus(); main.scrollIntoView({ block: "start" }); });
@@ -2107,8 +2107,8 @@ window.sakinaApp = {
   openSheet: () => openSheet(true),
   surahStartPage: SURAH_START_PAGE
 };
-{ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=dbc8686d"; document.head.appendChild(l);
-  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=82dc3f0e"; t.async = true; document.head.appendChild(t); }
+{ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/AhmedAlsandbad/sakina/preview-radio-3/sakina-tools.css?v=dbc8686d"; document.head.appendChild(l);
+  const t = document.createElement("script"); t.src = "/AhmedAlsandbad/sakina/preview-radio-3/sakina-tools.js?v=82dc3f0e"; t.async = true; document.head.appendChild(t); }
 
 /* boot */
 /* Don't force "#radio" into a clean URL: radio is the default view, so a
