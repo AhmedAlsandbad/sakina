@@ -1752,7 +1752,7 @@ dhikrLine.className = "dhikr-line";
 dhikrLine.setAttribute("aria-hidden", "true");
 dhikrBox.appendChild(dhikrLine);
 let dhikrTimer = 0, dhikrDue = 0, dhikrLeft = 0, dhikrSeen = false, dhikrHeld = false;
-const dhikrStay = text => Math.min(16000, 7000 + text.length * 90);
+const dhikrStay = text => Math.min(9000, 4500 + text.length * 45);
 function dhikrPaused() { return document.hidden || !dhikrSeen || dhikrHeld; }
 function dhikrSchedule(ms) {
   clearTimeout(dhikrTimer); dhikrTimer = 0;
@@ -2107,7 +2107,7 @@ window.sakinaApp = {
   openSheet: () => openSheet(true),
   surahStartPage: SURAH_START_PAGE
 };
-{ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=701611a1"; document.head.appendChild(l);
+{ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=dbc8686d"; document.head.appendChild(l);
   const t = document.createElement("script"); t.src = "/sakina-tools.js?v=82dc3f0e"; t.async = true; document.head.appendChild(t); }
 
 /* boot */
