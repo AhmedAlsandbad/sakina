@@ -8,14 +8,15 @@
   if (!root) return;
   var EN = document.documentElement.lang === "en";
   var SURAH_EN = ["Al-Fatiha", "Al-Baqarah", "Aal Imran", "An-Nisa", "Al-Ma'idah", "Al-An'am", "Al-A'raf", "Al-Anfal", "At-Tawbah", "Yunus", "Hud", "Yusuf", "Ar-Ra'd", "Ibrahim", "Al-Hijr", "An-Nahl", "Al-Isra", "Al-Kahf", "Maryam", "Ta-Ha", "Al-Anbiya", "Al-Hajj", "Al-Mu'minun", "An-Nur", "Al-Furqan", "Ash-Shu'ara", "An-Naml", "Al-Qasas", "Al-Ankabut", "Ar-Rum", "Luqman", "As-Sajdah", "Al-Ahzab", "Saba", "Fatir", "Ya-Sin", "As-Saffat", "Sad", "Az-Zumar", "Ghafir", "Fussilat", "Ash-Shura", "Az-Zukhruf", "Ad-Dukhan", "Al-Jathiyah", "Al-Ahqaf", "Muhammad", "Al-Fath", "Al-Hujurat", "Qaf", "Adh-Dhariyat", "At-Tur", "An-Najm", "Al-Qamar", "Ar-Rahman", "Al-Waqi'ah", "Al-Hadid", "Al-Mujadilah", "Al-Hashr", "Al-Mumtahanah", "As-Saff", "Al-Jumu'ah", "Al-Munafiqun", "At-Taghabun", "At-Talaq", "At-Tahrim", "Al-Mulk", "Al-Qalam", "Al-Haqqah", "Al-Ma'arij", "Nuh", "Al-Jinn", "Al-Muzzammil", "Al-Muddaththir", "Al-Qiyamah", "Al-Insan", "Al-Mursalat", "An-Naba", "An-Nazi'at", "Abasa", "At-Takwir", "Al-Infitar", "Al-Mutaffifin", "Al-Inshiqaq", "Al-Buruj", "At-Tariq", "Al-A'la", "Al-Ghashiyah", "Al-Fajr", "Al-Balad", "Ash-Shams", "Al-Layl", "Ad-Duha", "Ash-Sharh", "At-Tin", "Al-Alaq", "Al-Qadr", "Al-Bayyinah", "Az-Zalzalah", "Al-Adiyat", "Al-Qari'ah", "At-Takathur", "Al-Asr", "Al-Humazah", "Al-Fil", "Quraysh", "Al-Ma'un", "Al-Kawthar", "Al-Kafirun", "An-Nasr", "Al-Masad", "Al-Ikhlas", "Al-Falaq", "An-Nas"];
+  var SURAH_AR = ['الفاتحة','البقرة','آل عمران','النساء','المائدة','الأنعام','الأعراف','الأنفال','التوبة','يونس','هود','يوسف','الرعد','إبراهيم','الحجر','النحل','الإسراء','الكهف','مريم','طه','الأنبياء','الحج','المؤمنون','النور','الفرقان','الشعراء','النمل','القصص','العنكبوت','الروم','لقمان','السجدة','الأحزاب','سبأ','فاطر','يس','الصافات','ص','الزمر','غافر','فصلت','الشورى','الزخرف','الدخان','الجاثية','الأحقاف','محمد','الفتح','الحجرات','ق','الذاريات','الطور','النجم','القمر','الرحمن','الواقعة','الحديد','المجادلة','الحشر','الممتحنة','الصف','الجمعة','المنافقون','التغابن','الطلاق','التحريم','الملك','القلم','الحاقة','المعارج','نوح','الجن','المزمل','المدثر','القيامة','الإنسان','المرسلات','النبأ','النازعات','عبس','التكوير','الانفطار','المطففين','الانشقاق','البروج','الطارق','الأعلى','الغاشية','الفجر','البلد','الشمس','الليل','الضحى','الشرح','التين','العلق','القدر','البينة','الزلزلة','العاديات','القارعة','التكاثر','العصر','الهمزة','الفيل','قريش','الماعون','الكوثر','الكافرون','النصر','المسد','الإخلاص','الفلق','الناس'];
   var T = EN ? {
     welcome: "Welcome back", goal: "Today's goal", questions: "questions",
     streak: "day streak", best: "best", start: "Start the quiz",
     scope: "Scope", mode: "Question type",
     scopes: [["amma", "Juz' Amma (78–114)"], ["short", "Short surahs (93–114)"], ["all", "Whole Quran"]],
-    modes: [["mixed", "Mixed"], ["next", "Next ayah"], ["complete", "Complete the ayah"], ["which", "Which surah?"]],
+    modes: [["mixed", "Mixed"], ["next", "Next ayah"], ["complete", "Complete the ayah"], ["which", "Which surah?"], ["mutashabihat", "Mutashabihat (identical ayahs)"]],
     nextQ: "What is the next ayah?", completeQ: "Complete the ayah",
-    whichQ: "In which surah is this ayah?",
+    whichQ: "In which surah is this ayah?", mutaQ: function (s, a) { return "This ayah is in Surah " + s + ", ayah " + a + ", with exactly the same wording. In which other surah does it also appear?"; },
     correct: "Correct — well done", wrong: "Not quite. The correct answer:",
     next: "Next question", finish: "See result", again: "Play again",
     score: "Your score", review: "Mistakes return in your next session until you master them.",
@@ -26,9 +27,9 @@
     streak: "أيام متتالية", best: "الأفضل", start: "ابدأ الاختبار",
     scope: "النطاق", mode: "نوع الأسئلة",
     scopes: [["amma", "جزء عمّ (٧٨–١١٤)"], ["short", "قصار السور (٩٣–١١٤)"], ["all", "القرآن كله"]],
-    modes: [["mixed", "متنوع"], ["next", "الآية التالية"], ["complete", "أكمل الآية"], ["which", "في أي سورة؟"]],
+    modes: [["mixed", "متنوع"], ["next", "الآية التالية"], ["complete", "أكمل الآية"], ["which", "في أي سورة؟"], ["mutashabihat", "المتشابهات"]],
     nextQ: "ما الآية التالية؟", completeQ: "أكمل الآية",
-    whichQ: "في أي سورة هذه الآية؟",
+    whichQ: "في أي سورة هذه الآية؟", mutaQ: function (s, a) { return "هذه الآية في سورة " + s + "، الآية " + a + "، بنفس الألفاظ تمامًا. وفي أي سورة أخرى وردت أيضًا؟"; },
     correct: "أحسنت — إجابة صحيحة", wrong: "ليست الصواب. الإجابة الصحيحة:",
     next: "السؤال التالي", finish: "النتيجة", again: "العب مرة أخرى",
     score: "نتيجتك", review: "أخطاؤك تعود في جلستك القادمة حتى تتقنها.",
@@ -81,12 +82,48 @@
   }
   function surahName(n, data) { return EN ? SURAH_EN[n - 1] : (data ? data.name : ""); }
 
+  var mutaCache = null;
+  function makeMutashabihat(forced) {
+    var load = mutaCache ? Promise.resolve(mutaCache)
+      : fetch("/mutashabihat.json").then(function (r) {
+          if (!r.ok) throw new Error(r.status); return r.json();
+        }).then(function (d) { mutaCache = d.groups; return mutaCache; });
+    return load.then(function (groups) {
+      var g = null, promptOcc = null;
+      if (forced) {
+        for (var i = 0; i < groups.length; i++) {
+          var hit = groups[i].occ.filter(function (o) { return o[0] === forced.s && o[1] === forced.a + 1; });
+          if (hit.length) { g = groups[i]; promptOcc = hit[0]; break; }
+        }
+      }
+      if (!g) { g = pick(groups); promptOcc = pick(g.occ); }
+      var others = g.occ.filter(function (o) { return o[0] !== promptOcc[0]; });
+      var correct = pick(others);
+      var inGroup = {}; g.occ.forEach(function (o) { inGroup[o[0]] = 1; });
+      var distract = [];
+      while (distract.length < 3) {
+        var n = 1 + Math.floor(Math.random() * 114);
+        if (!inGroup[n] && distract.indexOf(n) < 0) distract.push(n);
+      }
+      var name = function (n) { return EN ? SURAH_EN[n - 1] : SURAH_AR[n - 1]; };
+      var answer = name(correct[0]);
+      var occList = g.occ.map(function (o) { return name(o[0]) + " " + o[1]; }).join(EN ? ", " : "، ");
+      return { q: T.mutaQ(name(promptOcc[0]), promptOcc[1]), prompt: g.text, answer: answer,
+               options: shuffle(distract.map(name).concat([answer])),
+               meta: { s: promptOcc[0], a: promptOcc[1] - 1, mode: "mutashabihat" },
+               data: { name: SURAH_AR[promptOcc[0] - 1] }, occList: occList };
+    });
+  }
+
   function makeQuestion(scope, mode, forced) {
+    if (mode === "mutashabihat" || (forced && forced.mode === "mutashabihat"))
+      return makeMutashabihat(forced && forced.mode === "mutashabihat" ? forced : null);
     var r = range(scope);
     var n = forced ? forced.s : r[0] + Math.floor(Math.random() * (r[1] - r[0] + 1));
     return fetchSurah(n).then(function (d) {
       var ayahs = d.ayahs;
-      var m = mode === "mixed" ? pick(["next", "complete", "which"]) : mode;
+      var m = mode === "mixed" ? pick(["next", "complete", "which", "mutashabihat"]) : mode;
+      if (m === "mutashabihat") return makeMutashabihat(null);
       if (forced && forced.mode) m = forced.mode;
       // Avoid ayah 1 (bismillah is prefixed inline in the Tanzil text),
       // except where it is the only sensible choice.
@@ -237,7 +274,8 @@
     state.dayCount++;
     save();
     var fb = root.querySelector(".quiz-feedback");
-    var ref = T.surah + " " + surahName(q.meta.s, q.data) + " · " + T.ayah + " " + (q.meta.a + 1);
+    var ref = q.occList ? (EN ? "Appears in: " : "وردت في: ") + q.occList
+      : T.surah + " " + surahName(q.meta.s, q.data) + " · " + T.ayah + " " + (q.meta.a + 1);
     fb.innerHTML = '<p class="' + (ok ? "quiz-ok" : "quiz-no") + '">' +
       (ok ? T.correct : T.wrong + ' <span lang="ar" dir="rtl">' + esc(q.answer) + "</span>") +
       '</p><p class="quiz-ref">' + esc(ref) + "</p>" +
