@@ -175,7 +175,7 @@
     }
   });
 
-  if (/^\/(en\/)?prayer-times\//.test(location.pathname) && document.getElementById("status") && document.getElementById("times")) {
+  if (/\/(en\/)?prayer-times\//.test(location.pathname) && document.getElementById("status") && document.getElementById("times")) {
     const s = document.createElement("script");
     s.src = "/AhmedAlsandbad/sakina/preview-prayer-today-1/prayer-page.js?v=54be36f8";
     s.defer = true;
