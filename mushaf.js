@@ -334,6 +334,26 @@
     if (on) frame.scrollIntoView({ block: "start", behavior: "smooth" });
   };
 
+  /* Night reading: a dimmer, warmer page for a dark room. The page image
+     keeps its own text and colours (no inversion); only the paper dims. */
+  var nightOn = !!store.get("mushafNight", false);
+  var nightBtn = null;
+  function paintNight() {
+    root.classList.toggle("mr-night", nightOn);
+    document.body.classList.toggle("mr-night-body", nightOn);
+    if (!nightBtn) return;
+    nightBtn.setAttribute("aria-pressed", String(nightOn));
+    nightBtn.querySelector("span").textContent = T("قراءة ليلية", "Night reading");
+  }
+  if (zoomBtn && zoomBtn.parentNode) {
+    nightBtn = document.createElement("button");
+    nightBtn.type = "button"; nightBtn.id = "mrNight";
+    nightBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span></span>';
+    zoomBtn.parentNode.insertBefore(nightBtn, zoomBtn.nextSibling);
+    nightBtn.onclick = function () { nightOn = !nightOn; store.set("mushafNight", nightOn); paintNight(); };
+  }
+  paintNight();
+
   /* Fullscreen (Tier 1) + immersive fallback (Tier 2, iPhone Safari has no
      element Fullscreen API — only <video>). One layout class drives both;
      the exit button stays visible and Esc/swipe-down restore the page. */
