@@ -3,11 +3,15 @@
 window.SAKINA = {};
 
 SAKINA.STATIONS = [
-  { id: "cairo",   name: "القاهرة", full: "إذاعة القرآن الكريم من القاهرة", tag: "مصر",      note: "منذ ١٩٦٤",       url: "https://stream.radiojar.com/8s5u5tpdtwzuv" },
-  { id: "riyadh",  name: "الرياض",  full: "إذاعة القرآن الكريم من الرياض",  tag: "السعودية", note: "الإذاعة الرسمية", url: "https://stream.radiojar.com/0tpy1h0kxtzuv" },
-  { id: "makkah",  name: "تلاوات",  full: "تلاوات القرآن الكريم المتواصلة", tag: "متواصلة", note: "تلاوات على مدار الساعة", url: "https://edge.mixlr.com/channel/rwumx" },
-  { id: "sharjah", name: "الشارقة", full: "إذاعة القرآن الكريم من الشارقة", tag: "الإمارات", note: "102.7 FM",       url: "https://l3.itworkscdn.net/smcquranlive/quranradiolive/icecast.audio" },
-  { id: "roqiah",  name: "الرقية",  full: "إذاعة الرقية الشرعية",           tag: "متواصلة",  note: "بصوت مشاري العفاسي", url: "https://serverkw.quran-uni.com:8028/stream?type=http" }
+  { id: "cairo",    name: "القاهرة",  full: "إذاعة القرآن الكريم من القاهرة", tag: "مصر",      note: "منذ ١٩٦٤",       url: "https://stream.radiojar.com/8s5u5tpdtwzuv" },
+  { id: "riyadh",   name: "الرياض",   full: "إذاعة القرآن الكريم من الرياض",  tag: "السعودية", note: "الإذاعة الرسمية", url: "https://stream.radiojar.com/0tpy1h0kxtzuv" },
+  { id: "abudhabi", name: "أبوظبي",   full: "إذاعة القرآن الكريم من أبوظبي",  tag: "الإمارات", note: "98.1 FM · دبي 88.2", url: "https://admn-radio-cdn-lb.starzplayarabia.com/out/v1/admn_radio_enc/quran/quran_hls_nd/index.m3u8" },
+  { id: "sharjah",  name: "الشارقة",  full: "إذاعة القرآن الكريم من الشارقة", tag: "الإمارات", note: "102.7 FM",       url: "https://l3.itworkscdn.net/smcquranlive/quranradiolive/icecast.audio" },
+  { id: "mecca",    name: "مكة المكرمة", full: "إذاعة القرآن الكريم من مكة المكرمة", tag: "السعودية", note: "بث مباشر", url: "https://stream.radiojar.com/4wqre23fytzuv" },
+  { id: "makkah",   name: "تلاوات",   full: "تلاوات القرآن الكريم المتواصلة", tag: "متواصلة", note: "تلاوات على مدار الساعة", url: "https://edge.mixlr.com/channel/rwumx" },
+  { id: "oman",     name: "مسقط",     full: "إذاعة القرآن الكريم من سلطنة عُمان", tag: "عُمان", note: "بث مباشر", url: "https://partwota.cdn.mgmlcdn.com/quranrdoorg/quranrdo.stream_aac/chunklist.m3u8" },
+  { id: "zitouna",  name: "الزيتونة", full: "إذاعة الزيتونة للقرآن الكريم",    tag: "تونس",    note: "من تونس",        url: "https://radio.radiotunisienne.tn/radiozaitouna" },
+  { id: "roqiah",   name: "الرقية",   full: "إذاعة الرقية الشرعية",           tag: "متواصلة",  note: "رقية شرعية على مدار الساعة", url: "https://backup.qurango.net/radio/roqiah" }
 ];
 
 SAKINA.RUQYAH_RECITERS = [
