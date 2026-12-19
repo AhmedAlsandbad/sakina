@@ -509,15 +509,16 @@ def mushaf(ctx: Ctx) -> dict:
               "the 30 juz. Add a bookmark to any page to come back to it later, and your browser remembers the last "
               "page you reached and opens it when you return. The listen button plays the current surah in the "
               "voice of the reciter you chose in Sakina; full screen shows the page on its own for focused reading, "
-              "and zoom enlarges it for reading up close.</p>")
+              "and zoom enlarges it for reading up close. Hide-ayah review blurs the page and lists its ayahs "
+              "hidden, so you can recite each one from memory and tap it to reveal and check.</p>")
         + f'<section><h2>The 30 juz of the Mushaf</h2><div class="links">{juz}</div></section>'
         + f'<section><h2>Surahs people read often</h2><div class="links">{pop}</div>'
           '<p><a href="/en/surahs/">All surah pages →</a> · <a href="/en/quran/">Listen to the Quran</a></p></section>')
     return make_page(
         ctx, path="en/mushaf", alt="mushaf", page_type="CollectionPage",
         title="Madinah Mushaf Online: Read All 604 Pages | Sakina",
-        description="Read the complete Madinah Mushaf online, all 604 pages as printed, with a surah and juz "
-                    "index, bookmarks, resume, and listen to the current surah.",
+        description="Read the complete Madinah Mushaf online, all 604 pages as printed, with surah and juz index, "
+                    "bookmarks and hide-ayah review.",
         h1="The complete Madinah Mushaf: read all 604 pages",
         intro=("<p>Read the Holy Quran on the pages of the Madinah Mushaf, exactly as in the printed copy: 604 pages "
                "in the Hafs narration from Asim, with a surah and juz index, bookmarks to keep your place, and an "

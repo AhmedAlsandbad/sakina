@@ -32,6 +32,9 @@ function copy(lang: string, kind: string, o: any = {}) {
   if (kind === "evening") return en
     ? { title: "Sakina · Evening adhkar", body: "It's time for the evening adhkar. Open Sakina and finish your adhkar.", url: "/en/adhkar/evening/" }
     : { title: "سكينة قرآن · أذكار المساء", body: "حان وقت أذكار المساء. افتح سكينة وأكمل أذكارك.", url: "/#adhkar" };
+  if (kind === "wird") return en
+    ? { title: "Sakina · Your daily wird", body: "It's time for today's Quran wird. Open your weekly plan and read today's portion.", url: "/en/weekly-wird/" }
+    : { title: "سكينة قرآن · وردك اليومي", body: "حان وقت وردك اليومي من القرآن. افتح خطتك الأسبوعية واقرأ ورد اليوم.", url: "/weekly-wird/" };
   if (kind === "kahf") return en
     ? { title: "Sakina · Surah Al-Kahf", body: "Jumu'ah Mubarak. Open Surah Al-Kahf to read it or listen to it.", url: "/en/surahs/al-kahf/" }
     : { title: "سكينة قرآن · سورة الكهف", body: "جمعة مباركة. افتح سورة الكهف واقرأها أو استمع لها.", url: "/surahs/al-kahf/" };
@@ -65,7 +68,7 @@ function dueEvents(row: any, city: typeof CITIES[string], day: string, t: any, n
   const prefs = row.preferences || {}; const lang = prefs.lang === "en" ? "en" : "ar"; const events: any[] = []; const lead = [0,5,10,15].includes(Number(prefs.leadMinutes)) ? Number(prefs.leadMinutes) : 0;
   const lower = 0; const upper = 150000;
   for (const prayer of PRAYERS) {
-    if (!prefs.prayers?.[prayer.k]) continue; const hm = cleanTime(t[prayer.k]); if (!hm) continue;
+    if (!prefs.prayers?.[prayer.k]) continue; const hm = cleanTime(t?.[prayer.k]); if (!hm) continue;
     const at = zonedEpoch(day, hm, city.tz) - lead * 60000; const delta = now - at;
     if (delta >= lower && delta < upper) events.push({ key: `prayer:${prayer.k}:${day}:${lead}`, ...copy(lang, "prayer", { k: prayer.k, n: prayer.n, lead, city: city.name, cityEn: city.city }), lang, tag: `sakina-prayer-${prayer.k}-${day}`, timestamp: at });
   }
@@ -75,6 +78,12 @@ function dueEvents(row: any, city: typeof CITIES[string], day: string, t: any, n
     const at = zonedEpoch(day, hm, city.tz); const delta = now - at;
     if (delta >= lower && delta < upper) events.push({ key: `adhkar:${kind}:${day}`, ...copy(lang, kind), lang, tag: `sakina-adhkar-${kind}-${day}`, timestamp: at });
   }
+  // Daily wird at the user-chosen time (city timezone, like adhkar).
+  if (prefs.wird?.enabled) {
+    const hm = /^\d{2}:\d{2}$/.test(prefs.wird.time || "") ? prefs.wird.time : "08:00";
+    const at = zonedEpoch(day, hm, city.tz); const delta = now - at;
+    if (delta >= lower && delta < upper) events.push({ key: `wird:${day}`, ...copy(lang, "wird"), lang, tag: `sakina-wird-${day}`, timestamp: at });
+  }
   // Friday: Surat Al-Kahf in the morning, and again when the person tapped "read later" (before Maghrib).
   if (new Date(`${day}T00:00:00Z`).getUTCDay() === 5) {
     const kahf = prefs.kahf || {}; const data = { kind: "kahf", day };
@@ -83,7 +92,7 @@ function dueEvents(row: any, city: typeof CITIES[string], day: string, t: any, n
       const hm = /^\d{2}:\d{2}$/.test(kahf.time || "") ? kahf.time : "09:00"; const at = zonedEpoch(day, hm, city.tz); const delta = now - at;
       if (delta >= lower && delta < upper) events.push({ key: `kahf:${day}`, ...copy(lang, "kahf"), lang, tag: `sakina-kahf-${day}`, timestamp: at, actions, data });
     }
-    const laterAt = Number(prefs.kahfLaterAt); const maghrib = cleanTime(t.Maghrib); const maghribAt = maghrib ? zonedEpoch(day, maghrib, city.tz) : 0;
+    const laterAt = Number(prefs.kahfLaterAt); const maghrib = cleanTime(t?.Maghrib); const maghribAt = maghrib ? zonedEpoch(day, maghrib, city.tz) : 0;
     if (Number.isFinite(laterAt) && dateKey(new Date(laterAt), city.tz) === day && (!maghribAt || laterAt < maghribAt)) {
       const delta = now - laterAt;
       if (delta >= lower && delta < upper) events.push({ key: `kahf-later:${day}:${laterAt}`, ...copy(lang, "kahfLater"), lang, tag: `sakina-kahf-${day}`, timestamp: laterAt, actions: actions.slice(0, 1), data });
@@ -108,7 +117,8 @@ Deno.serve(async (req: Request) => {
 
   for (const sub of subs || []) {
     const city = CITIES[sub.preferences?.city] || CITIES.dubai; const day = dateKey(new Date(now), city.tz); let t: any;
-    try { t = await timings(city, day, cache); } catch (e) { console.error("timings", city.city, String(e)); continue; }
+    // A timings outage must not block wird/adhkar/Kahf, which need no API.
+    try { t = await timings(city, day, cache); } catch (e) { console.error("timings", city.city, String(e)); t = null; }
     const events = dueEvents(sub, city, day, t, now); due += events.length;
     for (const event of events) {
       const { error: reserveErr } = await db.from("push_reminder_deliveries").insert({ subscription_id: sub.id, reminder_key: event.key, status: "reserved" });

@@ -191,6 +191,7 @@
       b.classList.toggle("on", +b.dataset.surah === intent);
     });
     updateListenLabel();
+    paintHide();
   }
   function go(n, newIntent) {
     var prev = cur;
@@ -353,6 +354,105 @@
     nightBtn.onclick = function () { nightOn = !nightOn; store.set("mushafNight", nightOn); paintNight(); };
   }
   paintNight();
+
+  /* Hide-ayah review mode: the printed page is an image, so per-ayah hiding
+     cannot mask glyphs on it. Instead the page image blurs and the page's
+     ayahs (Tanzil Hafs text, /quran-text/) list below it, each blurred
+     until tapped. Revealed state resets on every page turn, so navigating
+     always starts a fresh recall test. */
+  var hideOn = !!store.get("mushafHideAyah", false);
+  var hideBtn = null, hidePanel = null, hideToken = 0, hideCache = {}, hidePage = 0;
+  function fetchSurahText(n) {
+    if (hideCache[n]) return Promise.resolve(hideCache[n]);
+    return fetch("/quran-text/" + String(n).padStart(3, "0") + ".json")
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { hideCache[n] = d.ayahs; return d.ayahs; });
+  }
+  function paintHideCount() {
+    if (!hidePanel) return;
+    var all = hidePanel.querySelectorAll(".mr-ayah"), shown = hidePanel.querySelectorAll(".mr-ayah.is-shown");
+    var el = hidePanel.querySelector(".mr-hide-count");
+    if (el) el.textContent = all.length ? ar(shown.length) + T(" من ", " of ") + ar(all.length) + T(" آية ظاهرة", " ayahs revealed") : "";
+  }
+  function paintHide() {
+    root.classList.toggle("mr-hide-mode", hideOn);
+    if (hideBtn) {
+      hideBtn.setAttribute("aria-pressed", String(hideOn));
+      hideBtn.querySelector("span").textContent = hideOn ? T("إظهار الصفحة", "Show page") : T("إخفاء الآيات", "Hide ayahs");
+    }
+    if (!hidePanel) return;
+    hidePanel.hidden = !hideOn;
+    if (!hideOn) return;
+    if (hidePage === cur && hidePanel.querySelector(".mr-ayah")) { paintHideCount(); return; }
+    hidePage = cur;
+    var token = ++hideToken, r = meta(cur), list = hidePanel.querySelector(".mr-hide-list");
+    list.innerHTML = '<p class="mr-empty">' + T("جارٍ تجهيز آيات الصفحة…", "Preparing this page's ayahs…") + "</p>";
+    paintHideCount();
+    var surahs = [];
+    for (var sn = r[0]; sn <= r[2]; sn++) surahs.push(sn);
+    Promise.all(surahs.map(fetchSurahText)).then(function (texts) {
+      if (token !== hideToken || !hideOn) return;
+      list.innerHTML = "";
+      surahs.forEach(function (sn, i) {
+        var ayahs = texts[i], from = sn === r[0] ? r[1] : 1, to = sn === r[2] ? r[3] : ayahs.length;
+        for (var a = from; a <= to; a++) {
+          (function (sn2, a2, text) {
+            var b = document.createElement("button");
+            b.type = "button"; b.className = "mr-ayah"; b.setAttribute("aria-pressed", "false");
+            b.dataset.surah = sn2; b.dataset.ayah = a2;
+            b.setAttribute("aria-label", T("سورة ", "Surah ") + surahName(sn2) + T("، الآية ", ", ayah ") + ar(a2) +
+              T("، مخفية. اضغط لإظهارها", ", hidden. Tap to reveal it"));
+            b.innerHTML = '<small>' + surahName(sn2) + " " + ar(a2) + '</small><span dir="rtl" lang="ar" aria-hidden="true"></span>';
+            b.querySelector("span").textContent = text;
+            b.onclick = function () {
+              var shown = b.classList.toggle("is-shown");
+              b.setAttribute("aria-pressed", String(shown));
+              b.querySelector("span").setAttribute("aria-hidden", String(!shown));
+              b.setAttribute("aria-label", T("سورة ", "Surah ") + surahName(sn2) + T("، الآية ", ", ayah ") + ar(a2) +
+                (shown ? T("، ظاهرة. اضغط لإخفائها", ", revealed. Tap to hide it")
+                       : T("، مخفية. اضغط لإظهارها", ", hidden. Tap to reveal it")));
+              paintHideCount();
+            };
+            list.appendChild(b);
+          })(sn, a, ayahs[a - 1]);
+        }
+      });
+      paintHideCount();
+    }).catch(function () {
+      if (token !== hideToken) return;
+      hidePage = 0;
+      list.innerHTML = '<p class="mr-empty">' + T("تعذّر تحميل نص الآيات، تحقق من الاتصال.", "Couldn't load the ayah text. Check your connection.") +
+        ' <button type="button" class="mr-hide-retry">' + T("حاول مجددًا", "Try again") + "</button></p>";
+      var rb = list.querySelector(".mr-hide-retry");
+      if (rb) rb.onclick = paintHide;
+    });
+  }
+  if (zoomBtn && zoomBtn.parentNode) {
+    hideBtn = document.createElement("button");
+    hideBtn.type = "button"; hideBtn.id = "mrHide";
+    hideBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.2A9.8 9.8 0 0 1 12 5c5 0 8.5 4.5 9.5 7a13.4 13.4 0 0 1-2.7 3.6M6.6 6.9A13.2 13.2 0 0 0 2.5 12c1 2.5 4.5 7 9.5 7 1.4 0 2.7-.4 3.9-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg><span></span>';
+    zoomBtn.parentNode.insertBefore(hideBtn, (nightBtn || zoomBtn).nextSibling);
+    hidePanel = document.createElement("div");
+    hidePanel.className = "mr-panel mr-hide-panel"; hidePanel.id = "mrHidePanel"; hidePanel.hidden = true;
+    hidePanel.innerHTML = "<h2>" + T("مراجعة بإخفاء الآيات", "Hide-ayah review") + "</h2>" +
+      '<p class="mr-empty">' + T("الصفحة مخفية. سمّع الآية من حفظك ثم اضغطها لتظهر وتتحقق، واضغطها مجددًا لتختفي. تقليب الصفحة يبدأ اختبارًا جديدًا.",
+        "The page is hidden. Recite each ayah from memory, then tap it to reveal and check; tap again to hide it. Turning the page starts a fresh test.") + "</p>" +
+      '<div class="mr-hide-tools"><button type="button" class="mr-hide-all">' + T("إظهار الكل", "Reveal all") +
+      '</button><button type="button" class="mr-hide-none">' + T("إخفاء الكل", "Hide all") +
+      '</button><span class="mr-hide-count" aria-live="polite"></span></div><div class="mr-hide-list"></div>';
+    var nav = root.querySelector(".mr-nav");
+    nav.parentNode.insertBefore(hidePanel, nav);
+    hidePanel.querySelector(".mr-hide-all").onclick = function () {
+      hidePanel.querySelectorAll(".mr-ayah:not(.is-shown)").forEach(function (b) { b.click(); });
+    };
+    hidePanel.querySelector(".mr-hide-none").onclick = function () {
+      hidePanel.querySelectorAll(".mr-ayah.is-shown").forEach(function (b) { b.click(); });
+    };
+    hideBtn.onclick = function () {
+      hideOn = !hideOn; store.set("mushafHideAyah", hideOn); hidePage = 0; paintHide();
+      if (hideOn) hidePanel.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    };
+  }
 
   /* Fullscreen (Tier 1) + immersive fallback (Tier 2, iPhone Safari has no
      element Fullscreen API — only <video>). One layout class drives both;
