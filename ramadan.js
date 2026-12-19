@@ -1,0 +1,191 @@
+"use strict";
+/* /ramadan/: today's suhoor and iftar times for a chosen city, and a 30-juz
+   khatma plan whose progress stays on this device (no account). */
+(() => {
+  const root = document.getElementById("ramadanApp");
+  if (!root) return;
+
+  const AR = "٠١٢٣٤٥٦٧٨٩";
+  const ar = s => String(s).replace(/\d/g, d => AR[d]);
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem("sakina:" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem("sakina:" + k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
+  };
+  const track = (name, params) => { try { if (window.gtag) window.gtag("event", name, params || {}); } catch (e) { /* ignore */ } };
+
+  /* ---------- Times ---------- */
+  // Same city points and methods as prayer-page.js (scripts/data/prayer-cities.json).
+  const CITIES = {
+    "dubai": { name: "دبي", lat: 25.0742823, lng: 55.1885624, method: 16, tz: "Asia/Dubai" },
+    "sharjah": { name: "الشارقة", lat: 25.2691848, lng: 55.6934811, method: 16, tz: "Asia/Dubai" },
+    "abu-dhabi": { name: "أبوظبي", lat: 24.4538352, lng: 54.3774014, method: 16, tz: "Asia/Dubai" },
+    "cairo": { name: "القاهرة", lat: 30.0443879, lng: 31.2357257, method: 5, tz: "Africa/Cairo" },
+    "alexandria": { name: "الإسكندرية", lat: 31.1991806, lng: 29.8951716, method: 5, tz: "Africa/Cairo" },
+    "riyadh": { name: "الرياض", lat: 24.638916, lng: 46.7160104, method: 4, tz: "Asia/Riyadh" },
+    "makkah": { name: "مكة المكرمة", lat: 21.420847, lng: 39.826869, method: 4, tz: "Asia/Riyadh" },
+    "madinah": { name: "المدينة المنورة", lat: 24.471153, lng: 39.6111216, method: 4, tz: "Asia/Riyadh" },
+    "jeddah": { name: "جدة", lat: 21.5504432, lng: 39.1742363, method: 4, tz: "Asia/Riyadh" },
+    "doha": { name: "الدوحة", lat: 25.3108807, lng: 51.5081812, method: 10, tz: "Asia/Qatar" },
+    "kuwait-city": { name: "مدينة الكويت", lat: 29.3796532, lng: 47.9734174, method: 9, tz: "Asia/Kuwait" }
+  };
+  const SLOTS = [["Imsak", "الإمساك"], ["Fajr", "الفجر"], ["Maghrib", "الإفطار (المغرب)"], ["Isha", "العشاء"]];
+
+  const status = document.getElementById("rmStatus");
+  const times = document.getElementById("rmTimes");
+  const picker = document.getElementById("rmCity");
+  const cityLink = document.getElementById("rmCityLink");
+  let key = store.get("ramadanCity", "dubai");
+  if (!CITIES[key]) key = "dubai";
+  let timings = null, timer = 0, hijri = null;
+
+  if (picker) {
+    picker.innerHTML = Object.keys(CITIES).map(k => `<option value="${k}">${CITIES[k].name}</option>`).join("");
+    picker.value = key;
+    picker.addEventListener("change", () => {
+      key = picker.value; store.set("ramadanCity", key);
+      track("ramadan_city", { city: key });
+      loadTimes();
+    });
+  }
+
+  const cityParts = cfg => new Intl.DateTimeFormat("en-GB", { timeZone: cfg.tz, day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" })
+    .formatToParts(new Date()).reduce((o, x) => (o[x.type] = x.value, o), {});
+  const minsOf = v => { const [h, m] = String(v || "").replace(/\s*\(.+\)\s*$/, "").split(":").map(Number); return h * 60 + m; };
+  const to12 = v => {
+    const [h, m] = String(v || "").replace(/\s*\(.+\)\s*$/, "").split(":").map(Number);
+    if (!Number.isFinite(h)) return String(v || "");
+    return `${ar(((h + 11) % 12) + 1)}:${ar(String(m).padStart(2, "0"))} ${h >= 12 ? "م" : "ص"}`;
+  };
+
+  function markNext() {
+    clearTimeout(timer);
+    if (!timings) return;
+    const p = cityParts(CITIES[key]);
+    const now = (+p.hour) * 60 + (+p.minute) + (+p.second) / 60;
+    const next = SLOTS.find(([k]) => minsOf(timings[k]) > now);
+    times.querySelectorAll(".time").forEach(el => {
+      const k = el.dataset.p, isNext = next ? k === next[0] : k === "Imsak";
+      el.classList.toggle("next", isNext);
+      el.classList.toggle("past", !!next && minsOf(timings[k]) <= now);
+      const left = el.querySelector(".left");
+      if (!isNext) { left.textContent = ""; return; }
+      let diff = Math.round(minsOf(timings[k]) - now); if (diff < 0) diff += 1440;
+      const hh = Math.floor(diff / 60), mm = diff % 60;
+      left.textContent = "بعد " + (hh ? ar(hh) + " س و" : "") + ar(mm) + " د";
+    });
+    timer = setTimeout(markNext, 30000);
+  }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) markNext(); });
+
+  async function loadTimes() {
+    const cfg = CITIES[key];
+    if (cityLink) { cityLink.href = "/prayer-times/" + key + "/"; cityLink.textContent = "مواقيت الصلاة كاملة في " + cfg.name; }
+    status.textContent = "جارٍ تحميل مواعيد اليوم…";
+    times.innerHTML = "";
+    timings = null;
+    try {
+      const p = cityParts(cfg);
+      const url = `https://api.aladhan.com/v1/timings/${p.day}-${p.month}-${p.year}?latitude=${cfg.lat}&longitude=${cfg.lng}&method=${cfg.method}`;
+      const r = await fetch(url, { headers: { Accept: "application/json" } });
+      if (!r.ok) throw new Error(String(r.status));
+      const j = await r.json();
+      const d = j && j.data;
+      if (!d || !d.timings) throw new Error("invalid-response");
+      hijri = d.date && d.date.hijri;
+      const hText = hijri ? `${ar(hijri.day)} ${hijri.month && hijri.month.ar ? hijri.month.ar : ""} ${ar(hijri.year)} هـ` : "";
+      status.textContent = (hText ? hText + " · " : "") + "مواعيد اليوم في " + cfg.name;
+      times.innerHTML = SLOTS.map(([k, n]) => `<div class="time" data-p="${k}"><b>${n}</b><span>${to12(d.timings[k])}</span><small class="left" aria-live="off"></small></div>`).join("");
+      timings = d.timings;
+      markNext();
+      renderToday();
+    } catch (e) {
+      status.textContent = "تعذّر تحميل المواعيد الآن.";
+      times.innerHTML = '<div class="empty">تحقق من الاتصال ثم <button class="link-btn" id="rmRetry" type="button">أعد المحاولة</button></div>';
+      const b = document.getElementById("rmRetry");
+      if (b) b.onclick = loadTimes;
+    }
+  }
+
+  /* ---------- Khatma ---------- */
+  // First mushaf page of each juz, from mushaf-data.js (Tanzil metadata).
+  const JUZ_PAGE = [1, 22, 42, 63, 82, 102, 122, 142, 162, 182, 202, 222, 242, 262, 282, 302, 322, 342, 362, 382, 402, 422, 442, 462, 482, 503, 522, 542, 562, 582];
+  const grid = document.getElementById("rmJuz");
+  const bar = document.getElementById("rmBar");
+  const sum = document.getElementById("rmSum");
+  const today = document.getElementById("rmToday");
+  const planBtns = root.querySelectorAll("[data-plan]");
+  const reset = document.getElementById("rmReset");
+  const fresh = () => ({ plan: 1, round: 0, done: [] });
+  let st = store.get("ramadanKhatma", null);
+  if (!st || !Array.isArray(st.done)) st = fresh();
+  st.plan = st.plan === 2 ? 2 : 1;
+  st.done = st.done.filter(n => n >= 1 && n <= 30);
+  const save = () => store.set("ramadanKhatma", st);
+
+  if (grid) {
+    grid.innerHTML = JUZ_PAGE.map((pg, i) => {
+      const n = i + 1;
+      return `<li><button type="button" class="rm-juz" data-juz="${n}" aria-pressed="false"><span class="rm-n">${ar(n)}</span><span class="rm-l">الجزء</span></button><a class="rm-open" href="/mushaf/?page=${pg}" aria-label="افتح الجزء ${ar(n)} في المصحف">افتح</a></li>`;
+    }).join("");
+    grid.addEventListener("click", e => {
+      const b = e.target.closest(".rm-juz");
+      if (!b) return;
+      const n = +b.dataset.juz;
+      const i = st.done.indexOf(n);
+      if (i >= 0) st.done.splice(i, 1); else st.done.push(n);
+      let finished = false;
+      if (st.done.length === 30) { st.round += 1; st.done = []; finished = true; }
+      save();
+      track("ramadan_juz", { juz: n, done: i < 0 });
+      render(finished);
+    });
+  }
+  planBtns.forEach(b => b.addEventListener("click", () => {
+    st.plan = +b.dataset.plan === 2 ? 2 : 1; save();
+    track("ramadan_plan", { plan: st.plan });
+    render(false);
+  }));
+  if (reset) reset.addEventListener("click", () => {
+    if (!st.done.length && !st.round) return;
+    if (!window.confirm("تمسح تقدّم الختمة من هذا الجهاز؟")) return;
+    st = Object.assign(fresh(), { plan: st.plan }); save();
+    render(false);
+  });
+
+  function renderToday() {
+    if (!today) return;
+    const inRamadan = hijri && hijri.month && +hijri.month.number === 9;
+    if (!inRamadan) {
+      today.textContent = st.plan === 2 ? "الخطة: جزءان كل يوم، فتختم مرتين في الشهر." : "الخطة: جزء كل يوم، فتختم مرة في الشهر.";
+      return;
+    }
+    const day = Math.min(30, Math.max(1, +hijri.day || 1));
+    const juz = st.plan === 2 ? [((2 * day - 2) % 30) + 1, ((2 * day - 1) % 30) + 1] : [day];
+    today.textContent = `اليوم ${ar(day)} رمضان: وِردك ${juz.length > 1 ? "الجزءان " + juz.map(ar).join(" و") : "الجزء " + ar(juz[0])}.`;
+    grid && grid.querySelectorAll(".rm-juz").forEach(b => b.classList.toggle("rm-due", juz.includes(+b.dataset.juz)));
+  }
+
+  function render(finished) {
+    planBtns.forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.plan === st.plan)));
+    if (grid) grid.querySelectorAll(".rm-juz").forEach(b => {
+      const on = st.done.includes(+b.dataset.juz);
+      b.setAttribute("aria-pressed", String(on));
+      b.classList.toggle("on", on);
+    });
+    const total = 30 * st.plan;
+    const read = Math.min(total, st.round * 30 + st.done.length);
+    if (bar) { bar.max = total; bar.value = read; }
+    if (sum) {
+      const doneRounds = Math.min(st.round, st.plan);
+      let t = `قرأت ${ar(read)} من ${ar(total)} جزءًا`;
+      if (doneRounds) t += ` · أتممت ${doneRounds === 1 ? "ختمة" : "ختمتين"}`;
+      if (finished) t = (st.round >= st.plan ? "تقبّل الله، أتممت خطتك. " : "تقبّل الله، تمّت ختمة. ") + t;
+      sum.textContent = t;
+    }
+    if (reset) reset.hidden = !st.done.length && !st.round;
+    renderToday();
+  }
+
+  render(false);
+  loadTimes();
+})();

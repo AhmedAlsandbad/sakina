@@ -182,6 +182,13 @@
     document.head.appendChild(s);
   }
 
+  if (/^\/ramadan\/?$/.test(location.pathname) && document.getElementById("ramadanApp")) {
+    const s = document.createElement("script");
+    s.src = "/ramadan.js?v=174fc01a";
+    s.defer = true;
+    document.head.appendChild(s);
+  }
+
   // Station cards on /radio/: one shared live-stream player, toggled per card.
   const stationBtns = document.querySelectorAll("[data-play-stream]");
   if (stationBtns.length) {

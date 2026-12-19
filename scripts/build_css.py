@@ -48,7 +48,7 @@ SEO_SOURCES = ["styles.css", "seo.css", "app-feel.css", "ui-refresh.css"]
 # JS that can run on sub-pages and inject/toggle DOM at runtime; its class/id/tag
 # vocabulary is part of the used-selector corpus for pruning. (ui-refresh.js and
 # ux-enhancements.js are home-only since perf PR #25 and deliberately excluded.)
-SEO_RUNTIME_JS = ["seo.js", "seo-core.js", "prayer-page.js", "pwa.js", "reminders.js",
+SEO_RUNTIME_JS = ["seo.js", "seo-core.js", "prayer-page.js", "ramadan.js", "pwa.js", "reminders.js",
                   "app-loader.js", "analytics.js", "push-config.js", "media-session.js",
                   "smart-audio-cache.js", "reciters/directory.js"]
 # Inline critical CSS budget (bytes inside the <style> block). Wave-3 trim landed
