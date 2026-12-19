@@ -1096,13 +1096,12 @@ def build_misc(ctx: Ctx) -> list[dict]:
     pages.append(make_page(
         ctx, path="en/memorization-quiz", alt="memorization-quiz",
         title="Quran Memorization Quiz: Complete the Ayah | Sakina",
-        description="Test your Quran memorization (hifz) in the Hafs narration: complete the ayah, "
-                    "the next ayah, which surah, and mutashabihat (identical ayahs). Juz' Amma or the whole Quran. Free, no account.",
+        description="Quran memorization quiz (Hafs): complete the ayah, next ayah, mutashabihat. "
+                    "One surah or juz, 5/10/20 questions, spaced review. Free, no account.",
         h1="Quran Memorization Quiz",
         intro="<p>Test your hifz in the Hafs narration: complete the ayah, what is the next ayah, "
-              "in which surah is this ayah, and mutashabihat: ayahs with identical wording in different surahs. Choose Juz' Amma, the short surahs or the whole Quran — "
-              "ten questions a session, a daily goal and a day streak, and your mistakes return in "
-              "your next session until you master them. No account, no ads; your progress stays on "
+              "in which surah is this ayah, and mutashabihat: ayahs with identical wording in different surahs. Choose Juz' Amma, the short surahs, the whole Quran, or one surah or one juz of your choice — "
+              "5, 10 or 20 questions a session, a daily goal and a day streak. Your mistakes return on a spaced-repetition schedule until you master them, and you can share your result as an image card. No account, no ads; your progress stays on "
               "your device.</p>",
         body=('<div id="quizApp"><p>Preparing the quiz…</p></div>'
               '<section class="box"><h2>How the quiz works</h2><p>Questions are generated from the '
@@ -1110,6 +1109,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
               '"Next ayah" tests the sequence of your memorization, "complete the ayah" hides its last '
               'words, and "which surah?" tests placing the ayah. A repeat counter after each question '
               'helps you fix the ayah by repetition before moving on.</p>'
+              '<p>Spaced repetition: each mistake returns after 1 day; answer correctly and it advances to 3, 7, 14 then 30 days, answer wrongly and it resets to tomorrow. Ayahs due today are listed at the top with their own review session, and at the end of a session a result card image is generated in your browser to share or download.</p>'
               '<p>Mutashabihat are derived from the Tanzil text itself: ayahs identical in wording in two or more surahs (65 groups); you are asked for the other surah, and every occurrence is shown after you answer.</p>'
               '<p>Fix it with the <a href="/en/weekly-wird/">weekly wird</a>, revise from the <a href="/en/mushaf/">Madinah Mushaf</a>, listen on the '
               '<a href="/en/surahs/">surah pages</a>, then come back and test yourself.</p>'
@@ -1119,6 +1119,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
         trail=[HOME_TRAIL, (None, "Memorization quiz")],
         links=[("/en/quran/", "The Holy Quran"), ("/en/surahs/", "Surahs"), ("/en/mushaf/", "Madinah Mushaf")],
         head_extra=['<link rel="stylesheet" href="/quiz.css?v={{v:/quiz.css}}">',
+                    '<script src="/share-card.js?v={{v:/share-card.js}}" defer></script>',
                     '<script src="/quiz.js?v={{v:/quiz.js}}" defer></script>'],
         sitemap={"lastmod": "2026-12-19", "priority": "0.8"}))
 
@@ -1133,7 +1134,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
         intro="<p>A simple weekly wird plan in the Hafs narration: choose one, three or seven juz "
               "a week, five pages a day, or a surah a day. You get today's portion in Madinah "
               "Mushaf pages, tick off finished days in the week view, and track a progress ring, "
-              "a repetition counter and a day streak shared with the memorization quiz. No account, "
+              "a repetition counter, a day streak shared with the memorization quiz, and a shareable image card of your progress. No account, "
               "no ads; your plan stays on your device.</p>",
         body=('<div id="wirdApp"><p>Preparing your wird…</p></div>'
               '<section class="box"><h2>How the weekly wird works</h2><p>Pick the weekly amount and '
@@ -1152,6 +1153,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
                ("/en/mushaf/", "Madinah Mushaf")],
         head_extra=['<link rel="stylesheet" href="/quiz.css?v={{v:/quiz.css}}">',
                     '<link rel="stylesheet" href="/wird.css?v={{v:/wird.css}}">',
+                    '<script src="/share-card.js?v={{v:/share-card.js}}" defer></script>',
                     '<script src="/wird.js?v={{v:/wird.js}}" defer></script>'],
         sitemap={"lastmod": "2026-12-19", "priority": "0.8"}))
 

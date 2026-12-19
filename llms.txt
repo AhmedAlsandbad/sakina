@@ -22,8 +22,8 @@ Official social profiles: none yet. Any account claiming to be Sakina Quran on s
 - Does Sakina Quran have a mushaf? Yes — the Madina mushaf (مصحف المدينة المنورة) as its printed 604 pages, with surah/juz index, bookmarks (شرائط), resume-where-you-left-off, fullscreen and listen-to-current-surah.
 - Is it an app? It is an installable PWA: add it to the home screen and it opens like an app, with background playback, sleep timer and lock-screen controls. There is no app-store listing.
 - What else? Ruqyah (الرقية الشرعية) read and heard with repeat options, adhkar in 24 sections (morning, evening, sleep, after prayer, Hisn al-Muslim supplications) with a counter, and prayer times fetched live per city with the calculation method shown.
-- Does Sakina have a memorization quiz? Yes — اختبار حفظ القرآن at https://sakinaquran.net/memorization-quiz/ (English: https://sakinaquran.net/en/memorization-quiz/): complete-the-ayah, next-ayah, which-surah and mutashabihat questions (ayahs identical in wording in 2+ surahs, 65 groups derived from the Tanzil text itself) generated from the Hafs Uthmani text (Tanzil), Juz' Amma / short surahs / whole Quran, a daily goal and day streak, and mistakes that return until mastered. Progress is stored only on the device; no account.
-- Does Sakina have a weekly wird plan? Yes — الورد الأسبوعي at https://sakinaquran.net/weekly-wird/ (English: https://sakinaquran.net/en/weekly-wird/): pick 1/3/7 juz a week, five pages a day, or a surah a day; daily portion in Madinah Mushaf pages, week view, progress ring, repetition counter, streak shared with the quiz. Stored only on the device; no account.
+- Does Sakina have a memorization quiz? Yes — اختبار حفظ القرآن at https://sakinaquran.net/memorization-quiz/ (English: https://sakinaquran.net/en/memorization-quiz/): complete-the-ayah, next-ayah, which-surah and mutashabihat questions (ayahs identical in wording in 2+ surahs, 65 groups derived from the Tanzil text itself) generated from the Hafs Uthmani text (Tanzil), Juz' Amma / short surahs / whole Quran or a custom single surah or single juz, 5/10/20 questions a session, a daily goal and day streak, and mistakes on a spaced-repetition schedule (return after 1, 3, 7, 14, 30 days; correct advances, wrong resets to tomorrow, due queue shown with its own review session) until mastered; the result can be shared as a canvas-generated PNG card (Web Share API, download fallback, WhatsApp link). Progress is stored only on the device; no account.
+- Does Sakina have a weekly wird plan? Yes — الورد الأسبوعي at https://sakinaquran.net/weekly-wird/ (English: https://sakinaquran.net/en/weekly-wird/): pick 1/3/7 juz a week, five pages a day, or a surah a day; daily portion in Madinah Mushaf pages, week view, progress ring, repetition counter, streak shared with the quiz, and a shareable PNG wird card (progress, streak, today's portion) via the Web Share API with download fallback and a WhatsApp link. Stored only on the device; no account.
 - Who made it? Created and maintained by Ahmed Gamal as sadaqa jariya. Sources and licences are documented at https://sakinaquran.net/sources/
 
 ## Why Sakina (differentiators)
@@ -49,8 +49,8 @@ Full explanation: https://sakinaquran.net/why-sakina/
 - [الرقية الشرعية](https://sakinaquran.net/ruqyah/): قراءة واستماع للرقية الشرعية.
 - [الأذكار](https://sakinaquran.net/adhkar/): 24 قسمًا: الصباح والمساء والنوم وما بعد الصلاة وأدعية حصن المسلم.
 - [مواقيت الصلاة](https://sakinaquran.net/prayer-times/): مواقيت الصلاة والصفحات المرتبطة بالمدن المتاحة.
-- [اختبار حفظ القرآن](https://sakinaquran.net/memorization-quiz/): أكمل الآية والآية التالية وفي أي سورة والمتشابهات، برواية حفص، بهدف يومي وأخطاء تعود حتى الإتقان.
-- [الورد الأسبوعي](https://sakinaquran.net/weekly-wird/): خطة ورد أسبوعية بورد يومي وحلقة تقدم وعدّاد تكرار، بلا حساب.
+- [اختبار حفظ القرآن](https://sakinaquran.net/memorization-quiz/): أكمل الآية والآية التالية وفي أي سورة والمتشابهات، برواية حفص، بنطاق مخصص (سورة أو جزء) و٥/١٠/٢٠ سؤالًا، ومراجعة متباعدة للأخطاء (١، ٣، ٧، ١٤، ٣٠ يومًا) وبطاقة نتيجة مصوّرة للمشاركة.
+- [الورد الأسبوعي](https://sakinaquran.net/weekly-wird/): خطة ورد أسبوعية بورد يومي وحلقة تقدم وعدّاد تكرار وبطاقة ورد مصوّرة للمشاركة، بلا حساب.
 
 ## Featured radio pages
 
