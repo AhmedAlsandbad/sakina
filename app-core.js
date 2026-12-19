@@ -1752,7 +1752,7 @@ dhikrLine.className = "dhikr-line";
 dhikrLine.setAttribute("aria-hidden", "true");
 dhikrBox.appendChild(dhikrLine);
 let dhikrTimer = 0, dhikrDue = 0, dhikrLeft = 0, dhikrSeen = false, dhikrHeld = false;
-const dhikrStay = text => Math.min(16000, 7000 + text.length * 90);
+const dhikrStay = text => Math.min(9000, 4500 + text.length * 45);
 function dhikrPaused() { return document.hidden || !dhikrSeen || dhikrHeld; }
 function dhikrSchedule(ms) {
   clearTimeout(dhikrTimer); dhikrTimer = 0;
