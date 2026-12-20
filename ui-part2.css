@@ -620,6 +620,10 @@ body #rReader .rq-num{display:grid;place-items:center;flex:none;width:30px;heigh
 body #rReader .rq-t{flex:1;min-width:0}
 body #rReader .rq-head .rq-s{display:inline;margin:0;font:400 .76rem/1.4 var(--f-body);color:var(--dim)}
 body #rReader .rq-x{flex:none;padding:2px 9px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);font:500 .8rem/1.5 var(--f-body)}
+body #rReader .part h3.rq-head span.rq-num{display:grid}
+body #rReader .part h3.rq-head span.rq-t{display:block}
+body #rReader .part h3.rq-head span.rq-s{display:inline;flex:none}
+body #rReader .part h3.rq-head span.rq-x{display:inline-block}
 body #rReader .rq-part .q{margin:0;padding:4px 4px 14px;border-bottom:1px dashed color-mix(in srgb,var(--gold) 30%,var(--rule));text-align:justify;text-align-last:center}
 body #rReader .rq-part:last-child .q{border-bottom:0}
 
@@ -632,10 +636,8 @@ body #v-adhkar .adh-disclosure .seg button .period-name{font-size:.92rem;font-we
 body #v-adhkar .adh-disclosure .seg button .period-hint{display:none}
 body #v-adhkar .adh-disclosure .seg button[aria-selected="true"]{background:var(--gold)!important}
 body #v-adhkar .adh-disclosure .seg button[aria-selected="true"] .period-name{color:var(--gold-ink)}
-body #v-adhkar .adh-audio{grid-template-columns:auto 1fr;padding:10px 12px;margin:10px 0;border-radius:14px}
-body #v-adhkar .adh-audio>div{order:2}
-body #v-adhkar .adh-audio>button{order:1;min-height:44px;width:44px;padding:0;border-radius:50%;font-size:0;gap:0}
-body #v-adhkar .adh-audio>button svg{width:18px;height:18px}
+body #v-adhkar .adh-audio{grid-template-columns:minmax(0,1fr) auto;padding:10px 12px;margin:10px 0;border-radius:14px}
+body #v-adhkar .adh-audio>div:first-child{min-width:0}
 body #v-adhkar .adh-audio strong{font-size:.92rem}
 body #v-adhkar .adh-audio p{font-size:.74rem;margin-top:0}
 body #v-adhkar .progress-row{position:sticky;top:calc(var(--header-h,64px) + 2px);z-index:3;margin:0 -6px 10px;padding:8px 6px;background:color-mix(in srgb,var(--bg,var(--panel)) 90%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
@@ -665,3 +667,15 @@ html body #sheet.sk2.playing #shPlay{box-shadow:0 0 0 8px color-mix(in srgb,var(
 html body #sheet.sk2 .ctrl .c-sm{transition:transform .12s,opacity .2s}
 html body #sheet.sk2 .ctrl .c-sm:active{transform:scale(.88)}
 @media (prefers-reduced-motion:reduce){#sheet.playing .sk-arch.is-live::after,#sheet.playing .sk-arch.is-live .sk-live-ic path{animation:none}}
+
+/* Quran view: the reciters come straight after the mushaf card, so it is clear at a
+   glance that this tab is for listening to 220+ voices as well as reading */
+body #v-quran:not([hidden]){display:flex;flex-direction:column}
+body #v-quran>*{order:7}
+body #v-quran>.sh{order:0}
+body #v-quran>.q-intro{order:1}
+body #v-quran>.mushaf-entry{order:2}
+body #v-quran>#khatmaCard{order:3}
+body #v-quran>#qAudio,body #v-quran>#qReading{order:4}
+body #v-quran>#ayahSearch{order:5;margin-top:18px}
+body #v-quran>#offlineCard{order:6}
