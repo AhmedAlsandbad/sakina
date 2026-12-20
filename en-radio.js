@@ -72,7 +72,7 @@
     if (!("mediaSession" in navigator)) return;
     try {
       navigator.mediaSession.metadata = new MediaMetadata({ title: cards[idx].dataset.title, artist: "Sakina Quran",
-        artwork: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "/icon-512.png", sizes: "512x512", type: "image/png" }] });
+        artwork: [{ src: "/AhmedAlsandbad/sakina/preview-en-4/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "/AhmedAlsandbad/sakina/preview-en-4/icon-512.png", sizes: "512x512", type: "image/png" }] });
     } catch (e) {}
   }
 
@@ -299,7 +299,7 @@
     $("#ayahDayRef").textContent = "Surah " + ay.name + " · ayah " + ay.a;
     $("#ayahDayText").textContent = ay.ar + " ﴿" + String(ay.a).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]) + "﴾";
     $("#ayahDayTafsir").textContent = ay.en;
-    $("#ayahDayRead").href = "/en/surahs/" + ay.slug + "/#ayah-" + ay.a;
+    $("#ayahDayRead").href = "/AhmedAlsandbad/sakina/preview-en-4/en/surahs/" + ay.slug + "/#ayah-" + ay.a;
     const btn = $("#ayahDayPlay"); btn.disabled = false;
     const label = st => { btn.textContent = st === "playing" ? "Pause" : "Listen to the ayah"; btn.setAttribute("aria-pressed", String(st === "playing")); };
     btn.addEventListener("click", () => {

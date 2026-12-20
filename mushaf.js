@@ -1,4 +1,4 @@
-/* Madina mushaf reader (/mushaf/) — Phase E + part-2 polish.
+/* Madina mushaf reader (/AhmedAlsandbad/sakina/preview-en-4/mushaf/) — Phase E + part-2 polish.
    604 KFGQPC old-Madani pages; lazy-loads current ±2 only, no precache
    (the service worker runtime-caches visited pages under its cap).
    Metadata: Tanzil CC BY 3.0 (mushaf-data.js).
@@ -11,12 +11,12 @@
   var root = document.getElementById("mushafReader");
   if (!root || !window.SAKINA_MUSHAF) return;
   var NAMES = window.SAKINA_MUSHAF.names, PAGES = window.SAKINA_MUSHAF.pages, NAMES_AR = NAMES;
-  /* English page (/en/mushaf/): same reader, English labels, Western digits,
+  /* English page (/AhmedAlsandbad/sakina/preview-en-4/en/mushaf/): same reader, English labels, Western digits,
      English surah names from the page's #mrNamesEn JSON. The pages stay
      a right-to-left printed Mushaf, so swipe and tap directions are kept. */
   var EN = /^en/i.test(document.documentElement.lang || "");
   var T = function (arText, enText) { return EN ? enText : arText; };
-  var BASE = EN ? "/en/mushaf/" : "/mushaf/";
+  var BASE = EN ? "/AhmedAlsandbad/sakina/preview-en-4/en/mushaf/" : "/AhmedAlsandbad/sakina/preview-en-4/mushaf/";
   if (EN) {
     try {
       var enNames = JSON.parse(document.getElementById("mrNamesEn").textContent);
@@ -37,7 +37,7 @@
     set: function (k, v) { try { localStorage.setItem("sakina:" + k, JSON.stringify(v)); } catch (e) {} }
   };
   var clamp = function (n) { return Math.min(604, Math.max(1, n | 0)); };
-  var pageUrl = function (n) { return "/mushaf/pages/p" + String(n).padStart(3, "0") + ".webp"; };
+  var pageUrl = function (n) { return "/AhmedAlsandbad/sakina/preview-en-4/mushaf/pages/p" + String(n).padStart(3, "0") + ".webp"; };
 
   /* first page of each surah / juz, derived from metadata */
   var surahPage = {}, juzPage = {};
