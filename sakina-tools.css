@@ -138,7 +138,7 @@ html[data-motion="reduce"] .mz-preview.mz-masked .mz-t{transition:none}
 .ai-frame{display:grid;place-items:center;min-height:200px;border-radius:16px;background:var(--panel);overflow:hidden;margin-bottom:12px}
 .ai-frame img{display:block;width:100%;height:auto;max-height:62dvh;object-fit:contain}
 .ai-wait{color:var(--dim);margin:0}
-.ai-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.ai-opts{display:grid;gap:2px;justify-items:center;margin-bottom:6px}.ai-pick{justify-content:center;max-width:100%;margin:0}.ai-pick .chip{min-height:36px;padding:5px 14px}.ai-frame img{transition:opacity .2s}.ai-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 
 /* tafsir panel actions */
 .st-tafsir-acts{margin:10px 0 4px}

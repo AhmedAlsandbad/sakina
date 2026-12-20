@@ -803,14 +803,40 @@
      6. AYAH AS AN IMAGE
      ========================================================= */
   var AyahImage = (function () {
-    var m = null, blob = null, url = "", cur = null;
+    /* The share image is drawn like a page of the mushaf: paper, an ornamental
+       border band with eight-point stars, corner rosettes, a surah cartouche on
+       top and the ayah number in its ornate brackets. Three looks and two sizes
+       (post 4:5, story 9:16); the choice is remembered. */
+    var m = null, blob = null, url = "", cur = null, busy = 0;
+    var LOOKS = {
+      mushaf: { name: "مصحف", p1: "#fbf4e1", p2: "#ecdcb5", edge: "rgba(120,84,30,.22)", ink: "#21180c", band: "#1d5a45", band2: "#16463a", gold: "#c39645", goldL: "#e9cd8d", head: "#1d5a45", headInk: "#f4e0a8", sub: "#6e5630", dots: "rgba(110,80,30,.05)" },
+      emerald: { name: "زمرّدي", p1: "#164536", p2: "#07201a", edge: "rgba(0,0,0,.35)", ink: "#f8f1df", band: "#0b2b22", band2: "#082019", gold: "#d9ad58", goldL: "#f1d491", head: "#0b2b22", headInk: "#f1d491", sub: "rgba(241,212,145,.8)", dots: "rgba(241,212,145,.035)" },
+      night: { name: "ليلي", p1: "#1d2a4d", p2: "#0a1024", edge: "rgba(0,0,0,.4)", ink: "#f4efe2", band: "#111a36", band2: "#0b1229", gold: "#d6b064", goldL: "#efd59a", head: "#111a36", headInk: "#efd59a", sub: "rgba(239,213,154,.8)", dots: "rgba(239,213,154,.035)" }
+    };
+    var SIZES = { post: { name: "منشور", w: 1080, h: 1350 }, story: { name: "ستوري", w: 1080, h: 1920 } };
+    var pref = { look: "mushaf", size: "post" };
+    try { var sv = JSON.parse(localStorage.getItem("sakinaAyahImg") || "{}"); if (LOOKS[sv.look]) pref.look = sv.look; if (SIZES[sv.size]) pref.size = sv.size; } catch (e) {}
+    function chips(kind, map) {
+      return '<div class="chips ai-pick" role="group" aria-label="' + (kind === "look" ? "شكل الصورة" : "مقاس الصورة") + '">' + Object.keys(map).map(function (k) {
+        return '<button type="button" class="chip" data-' + kind + '="' + k + '" aria-pressed="' + (pref[kind] === k) + '">' + map[k].name + '</button>';
+      }).join("") + '</div>';
+    }
     function build() {
       m = makeModal("ayahImage", "صورة الآية");
-      m.body.innerHTML = '<div class="ai-frame"><p class="ai-wait">جارٍ تجهيز الصورة…</p><img alt="" hidden></div><div class="ai-acts"><button type="button" class="chip primary" data-share hidden>مشاركة</button><button type="button" class="chip" data-save data-autofocus>حفظ الصورة</button><button type="button" class="chip" data-copy>نسخ نص الآية</button></div>';
+      m.body.innerHTML = '<div class="ai-frame"><p class="ai-wait">جارٍ تجهيز الصورة…</p><img alt="" hidden></div><div class="ai-opts">' + chips("look", LOOKS) + chips("size", SIZES) + '</div><div class="ai-acts"><button type="button" class="chip primary" data-share hidden>مشاركة</button><button type="button" class="chip" data-save data-autofocus>حفظ الصورة</button><button type="button" class="chip" data-copy>نسخ نص الآية</button></div>';
       m.onclose = function () { if (url) URL.revokeObjectURL(url); url = ""; blob = null; };
       $("[data-save]", m.body).onclick = save;
       $("[data-share]", m.body).onclick = share;
       $("[data-copy]", m.body).onclick = copy;
+      m.body.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-look],[data-size]"); if (!b) return;
+        var kind = b.hasAttribute("data-look") ? "look" : "size", v = b.getAttribute("data-" + kind);
+        if (pref[kind] === v) return;
+        pref[kind] = v;
+        try { localStorage.setItem("sakinaAyahImg", JSON.stringify(pref)); } catch (err) {}
+        m.body.querySelectorAll("[data-" + kind + "]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        if (cur) render();
+      });
     }
     function wrap(ctx, words, maxW) {
       var lines = [], line = "";
@@ -821,44 +847,96 @@
       if (line) lines.push(line);
       return lines;
     }
-    function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+    function star(ctx, x, y, r, fill, stroke, lw) {
+      /* eight-point star: two squares, one turned 45 degrees */
+      ctx.beginPath();
+      for (var i = 0; i < 16; i++) {
+        var ang = Math.PI / 8 * i - Math.PI / 2, rr = i % 2 ? r * .62 : r;
+        ctx[i ? "lineTo" : "moveTo"](x + Math.cos(ang) * rr, y + Math.sin(ang) * rr);
+      }
+      ctx.closePath();
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 2; ctx.stroke(); }
+    }
+    function cartouche(ctx, cx, cy, w, h) {
+      /* a long panel with pointed, rounded ends, like the surah headers in the mushaf */
+      var x0 = cx - w / 2, x1 = cx + w / 2, r = h / 2, tip = h * .55;
+      ctx.beginPath();
+      ctx.moveTo(x0 + r, cy - r);
+      ctx.lineTo(x1 - r, cy - r);
+      ctx.quadraticCurveTo(x1 - r + tip, cy - r, x1 + tip * .35, cy);
+      ctx.quadraticCurveTo(x1 - r + tip, cy + r, x1 - r, cy + r);
+      ctx.lineTo(x0 + r, cy + r);
+      ctx.quadraticCurveTo(x0 + r - tip, cy + r, x0 - tip * .35, cy);
+      ctx.quadraticCurveTo(x0 + r - tip, cy - r, x0 + r, cy - r);
+      ctx.closePath();
+    }
     function draw(text, sName, a) {
+      var L = LOOKS[pref.look], S = SIZES[pref.size];
       var QF = '"Amiri Quran","Amiri",serif', HF = '"Amiri","Traditional Arabic",serif';
       var cv = document.createElement("canvas"), ctx = cv.getContext("2d");
-      var W = 1080, H = 1350, words = text.split(/\s+/), fs, lines, top = 270, bottom = 250;
-      var fit = function (h) {
-        for (fs = 66; fs >= 30; fs -= 2) {
-          ctx.font = fs + "px " + QF;
-          lines = wrap(ctx, words, W - 220);
-          if (lines.length * fs * 1.9 <= h - top - bottom) return true;
-        }
-        return false;
-      };
+      var W = S.w, H = S.h, i;
       cv.width = W; cv.height = H; ctx.direction = "rtl";
-      if (!fit(H)) { H = 1920; cv.height = H; ctx.direction = "rtl"; fit(H); }
-      var g = ctx.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, "#123a30"); g.addColorStop(.55, "#0b2620"); g.addColorStop(1, "#061411");
+      /* paper */
+      var g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, L.p1); g.addColorStop(1, L.p2);
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-      var rg = ctx.createRadialGradient(W / 2, 0, 40, W / 2, 0, W * .9);
-      rg.addColorStop(0, "rgba(224,180,94,.16)"); rg.addColorStop(1, "rgba(224,180,94,0)");
-      ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = "rgba(224,180,94,.85)"; ctx.lineWidth = 3; roundRect(ctx, 44, 44, W - 88, H - 88, 28); ctx.stroke();
-      ctx.strokeStyle = "rgba(224,180,94,.35)"; ctx.lineWidth = 1.5; roundRect(ctx, 60, 60, W - 120, H - 120, 20); ctx.stroke();
+      var seed = 7; var rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+      ctx.fillStyle = L.dots;
+      for (i = 0; i < 2600; i++) ctx.fillRect(rnd() * W, rnd() * H, 2, 2);
+      var vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .35, W / 2, H / 2, Math.max(W, H) * .75);
+      vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, L.edge);
+      ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+      /* border band */
+      var o = 38, bw = 50, c = o + bw / 2;
+      ctx.fillStyle = L.band; ctx.fillRect(o, o, W - 2 * o, bw); ctx.fillRect(o, H - o - bw, W - 2 * o, bw);
+      ctx.fillRect(o, o, bw, H - 2 * o); ctx.fillRect(W - o - bw, o, bw, H - 2 * o);
+      ctx.strokeStyle = L.gold; ctx.lineWidth = 3; ctx.strokeRect(o, o, W - 2 * o, H - 2 * o); ctx.strokeRect(o + bw, o + bw, W - 2 * (o + bw), H - 2 * (o + bw));
+      ctx.lineWidth = 1.2; ctx.strokeStyle = L.goldL; ctx.strokeRect(o + 7, o + 7, W - 2 * (o + 7), H - 2 * (o + 7)); ctx.strokeRect(o + bw - 7, o + bw - 7, W - 2 * (o + bw - 7), H - 2 * (o + bw - 7));
+      var stepX = (W - 2 * c) / Math.max(1, Math.round((W - 2 * c) / 62)), stepY = (H - 2 * c) / Math.max(1, Math.round((H - 2 * c) / 62));
+      for (var x = c + stepX; x < W - c - 1; x += stepX) { star(ctx, x, c, 11, L.gold); star(ctx, x, H - c, 11, L.gold); }
+      for (var y = c + stepY; y < H - c - 1; y += stepY) { star(ctx, c, y, 11, L.gold); star(ctx, W - c, y, 11, L.gold); }
+      [[c, c], [W - c, c], [c, H - c], [W - c, H - c]].forEach(function (p) {
+        ctx.beginPath(); ctx.arc(p[0], p[1], 36, 0, Math.PI * 2); ctx.fillStyle = L.band2; ctx.fill(); ctx.strokeStyle = L.gold; ctx.lineWidth = 3; ctx.stroke();
+        star(ctx, p[0], p[1], 26, L.gold); star(ctx, p[0], p[1], 12, L.band2);
+      });
+      /* inner rule */
+      var inX = o + bw + 22;
+      ctx.strokeStyle = L.gold; ctx.globalAlpha = .55; ctx.lineWidth = 1.5; ctx.strokeRect(inX, inX, W - 2 * inX, H - 2 * inX); ctx.globalAlpha = 1;
+      /* surah cartouche */
+      var hy = inX + 92;
+      cartouche(ctx, W / 2, hy, 470, 96); ctx.fillStyle = L.head; ctx.fill(); ctx.strokeStyle = L.gold; ctx.lineWidth = 4; ctx.stroke();
+      cartouche(ctx, W / 2, hy, 440, 74); ctx.strokeStyle = L.goldL; ctx.lineWidth = 1.5; ctx.stroke();
+      star(ctx, W / 2 - 300, hy, 15, L.gold); star(ctx, W / 2 + 300, hy, 15, L.gold);
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillStyle = "#e0b45e"; ctx.font = "700 50px " + HF; ctx.fillText("سورة " + sName, W / 2, 150);
-      var orn = function (y) {
-        ctx.strokeStyle = "rgba(224,180,94,.6)"; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(W / 2 - 160, y); ctx.lineTo(W / 2 - 18, y); ctx.moveTo(W / 2 + 18, y); ctx.lineTo(W / 2 + 160, y); ctx.stroke();
-        ctx.fillStyle = "#e0b45e"; ctx.beginPath(); ctx.moveTo(W / 2, y - 10); ctx.lineTo(W / 2 + 10, y); ctx.lineTo(W / 2, y + 10); ctx.lineTo(W / 2 - 10, y); ctx.closePath(); ctx.fill();
-      };
-      orn(205);
-      ctx.fillStyle = "#f6efdd"; ctx.font = fs + "px " + QF;
-      var lh = fs * 1.9, blockH = lines.length * lh, y0 = top + (H - top - bottom - blockH) / 2 + lh / 2;
-      lines.forEach(function (l, i) { ctx.fillText(l, W / 2, y0 + i * lh); });
-      orn(H - 205);
-      ctx.fillStyle = "#e0b45e"; ctx.font = "700 40px " + HF; ctx.fillText(sName + " · الآية " + ard(a), W / 2, H - 150);
-      ctx.fillStyle = "rgba(242,234,216,.72)"; ctx.font = "30px " + HF; ctx.fillText("سكينة · sakinaquran.net", W / 2, H - 98);
+      ctx.fillStyle = L.headInk; ctx.font = "700 52px " + HF; ctx.fillText("سورة " + sName, W / 2, hy + 4);
+      /* ayah text, with its number in the ornate brackets */
+      var words = (text + " \uFD3F" + ard(a) + "\uFD3E").split(/\s+/), fs, lines, top = hy + 110, bottom = 250, maxW = W - 2 * (inX + 50);
+      for (fs = 72; fs >= 30; fs -= 2) {
+        ctx.font = fs + "px " + QF;
+        lines = wrap(ctx, words, maxW);
+        if (lines.length * fs * 2 <= H - top - bottom) break;
+      }
+      ctx.fillStyle = L.ink; ctx.font = fs + "px " + QF;
+      var lh = fs * 2, blockH = lines.length * lh, y0 = top + (H - top - bottom - blockH) / 2 + lh / 2;
+      lines.forEach(function (l, k) { ctx.fillText(l, W / 2, y0 + k * lh); });
+      /* footer */
+      var fy = H - inX - 118;
+      ctx.strokeStyle = L.gold; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(W / 2 - 200, fy - 46); ctx.lineTo(W / 2 - 24, fy - 46); ctx.moveTo(W / 2 + 24, fy - 46); ctx.lineTo(W / 2 + 200, fy - 46); ctx.stroke();
+      star(ctx, W / 2, fy - 46, 13, L.gold);
+      ctx.fillStyle = L.sub; ctx.font = "700 40px " + HF; ctx.fillText(sName + " · الآية " + ard(a), W / 2, fy + 6);
+      ctx.globalAlpha = .85; ctx.font = "30px " + HF; ctx.fillText("سكينة · sakinaquran.net", W / 2, fy + 58); ctx.globalAlpha = 1;
       return cv;
+    }
+    function render() {
+      var img = $("img", m.body), wait = $(".ai-wait", m.body), my = ++busy;
+      var cv = draw(cur.text, cur.name, cur.a);
+      return new Promise(function (res, rej) { cv.toBlob(function (b) { if (b) res(b); else rej(new Error("blob")); }, "image/png"); }).then(function (b) {
+        if (!m.isOpen || my !== busy) return;
+        blob = b; if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(b);
+        img.src = url; img.alt = "صورة الآية " + cur.a + " من سورة " + cur.name; img.hidden = false; wait.hidden = true;
+        var f = file(); $("[data-share]", m.body).hidden = !(f && navigator.canShare && navigator.canShare({ files: [f] }));
+      });
     }
     function open(s, a) {
       if (!m) build();
@@ -872,15 +950,8 @@
         cur = { s: s, a: a, text: text, name: surahName(d, s) };
         var fontsReady = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('48px "Amiri Quran"', text), document.fonts.load('700 40px "Amiri"', "سورة")]) : Promise.resolve();
         return Promise.race([fontsReady, new Promise(function (r) { setTimeout(r, 4000); })]);
-      }).then(function () {
-        var cv = draw(cur.text, cur.name, cur.a);
-        return new Promise(function (res, rej) { cv.toBlob(function (b) { if (b) res(b); else rej(new Error("blob")); }, "image/png"); });
-      }).then(function (b) {
-        if (!m.isOpen) return;
-        blob = b; if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(b);
-        img.src = url; img.alt = "صورة الآية " + cur.a + " من سورة " + cur.name; img.hidden = false; wait.hidden = true;
-        var f = file(); $("[data-share]", m.body).hidden = !(f && navigator.canShare && navigator.canShare({ files: [f] }));
-        track("ayah_image", { surah: s, ayah: a });
+      }).then(render).then(function () {
+        track("ayah_image", { surah: s, ayah: a, look: pref.look, size: pref.size });
       }).catch(function () { wait.textContent = "تعذّر تجهيز الصورة. حاول مرة أخرى."; });
     }
     function file() { try { return blob ? new File([blob], "sakina-" + cur.s + "-" + cur.a + ".png", { type: "image/png" }) : null; } catch (e) { return null; } }

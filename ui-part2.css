@@ -581,3 +581,27 @@ html body #sheet.sk2 .sk-pill:is(.on,[aria-pressed="true"],[aria-expanded="true"
 @keyframes skBump{0%{transform:translateY(6px);opacity:0}100%{transform:none;opacity:1}}
 @keyframes skPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--gold) 42%,transparent)}70%,100%{box-shadow:0 0 0 18px color-mix(in srgb,var(--gold) 0%,transparent)}}
 @keyframes skFade{from{opacity:0}to{opacity:1}}
+
+/* ===== 2026-12-19: floating dhikr, dhikr card ===== */
+.dz{position:fixed;z-index:60;inset-inline:12px;top:calc(env(safe-area-inset-top,0px) + 76px);margin-inline:auto;max-width:520px;display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:10px;padding:10px 10px 12px 12px;border-radius:20px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--rule));background:color-mix(in srgb,var(--panel) 88%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 18px 40px -14px #0006,inset 0 1px 0 color-mix(in srgb,#fff 18%,transparent);overflow:hidden;transform:translateY(calc(-100% - 110px)) scale(.96);opacity:0;transition:transform .5s cubic-bezier(.2,1.3,.35,1),opacity .3s ease;touch-action:pan-x}
+.dz.in{transform:none;opacity:1}
+.dz[hidden]{display:none}
+.dz-ic{display:grid;place-items:center;width:40px;height:40px;border-radius:14px;background:linear-gradient(145deg,color-mix(in srgb,var(--gold) 26%,var(--panel-2)),var(--panel-2));color:var(--gold)}
+.dz-ic svg{width:22px;height:22px}
+.dz-body{min-width:0}
+.dz-body small{display:block;color:var(--gold);font-size:.68rem;line-height:1.3;letter-spacing:.02em}
+.dz-tx{margin:0;color:var(--ink);font:600 1.02rem/1.6 var(--f-naskh,serif);cursor:pointer;text-wrap:balance}
+.dz-next,.dz-x{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;border:1px solid var(--rule);background:var(--panel);color:var(--gold);cursor:pointer}
+.dz-x{color:var(--dim)}
+.dz-next:active,.dz-x:active{transform:scale(.92)}
+.dz-bar{position:absolute;inset-inline:16px;bottom:5px;height:2px;border-radius:2px;background:color-mix(in srgb,var(--gold) 70%,transparent);transform-origin:100% 50%;transform:scaleX(0)}
+@media (min-width:860px){.dz{top:auto;bottom:24px;inset-inline:auto 24px;margin:0;width:400px;transform:translateY(calc(100% + 40px)) scale(.96)}}
+@media (prefers-reduced-motion:reduce){.dz{transition:opacity .2s;transform:none}}
+html[data-motion="reduce"] .dz{transition:opacity .2s;transform:none}
+body #v-radio .friday-card .daily-dhikr{position:relative;flex-direction:column;align-items:stretch;gap:10px;padding:18px 16px 16px;border-radius:18px;text-align:center;border:1px solid color-mix(in srgb,var(--gold) 30%,var(--rule));background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--gold) 12%,transparent),transparent 70%),var(--panel)}
+body #v-radio .friday-card .daily-dhikr::before{content:"";display:block;width:56px;height:10px;margin:0 auto 2px;background:radial-gradient(circle,var(--gold) 0 2px,transparent 2.5px) center/14px 10px repeat-x;opacity:.7}
+body #v-radio .friday-card .daily-dhikr p{font:600 clamp(1.15rem,4.6vw,1.4rem)/1.75 var(--f-naskh,serif);color:var(--ink);min-height:2.4em;display:grid;place-items:center}
+body #v-radio .friday-card .dhikr-controls{justify-content:center;gap:10px}
+body #v-radio .friday-card .dhikr-controls button{width:44px;height:44px;border-radius:50%}
+.dz-toggle{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 0;color:var(--dim);font-size:.82rem;cursor:pointer}
+.dz-toggle input{width:18px;height:18px;accent-color:var(--gold)}

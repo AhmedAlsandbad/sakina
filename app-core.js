@@ -108,11 +108,36 @@ function toggleFavorite(kind, id) {
   favs[kind] = items.includes(String(id)) ? items.filter(x => x !== String(id)) : [...items, String(id)];
   store.set("favorites", favs);
 }
-async function getJSON(url, cacheKey, maxAgeH) {
-  if (cacheKey) { const c = store.get(cacheKey, null); if (c && Date.now() - c.t < maxAgeH * 3600e3) { lruTouch(cacheKey); return c.d; } }
-  const r = await fetch(url, { signal: AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined }); if (!r.ok) throw new Error(r.status);
-  const d = await r.json(); if (cacheKey) store.set(cacheKey, { t: Date.now(), d }); return d;
+/* Cached JSON. A stale copy is returned at once and refreshed in the
+   background for next time, so the reciters and radios lists open instantly
+   on every visit after the first (only the very first visit waits). */
+const jsonInflight = {};
+function fetchJSON(url, cacheKey) {
+  if (jsonInflight[url]) return jsonInflight[url];
+  return jsonInflight[url] = fetch(url, { signal: AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(d => { if (cacheKey) store.set(cacheKey, { t: Date.now(), d }); return d; })
+    .finally(() => { delete jsonInflight[url]; });
 }
+async function getJSON(url, cacheKey, maxAgeH) {
+  if (cacheKey) {
+    const c = store.get(cacheKey, null);
+    if (c && c.d) {
+      lruTouch(cacheKey);
+      if (Date.now() - c.t >= maxAgeH * 3600e3) fetchJSON(url, cacheKey).catch(() => {});
+      return c.d;
+    }
+  }
+  return fetchJSON(url, cacheKey);
+}
+/* Warm the reciters and radios lists while the home page is idle, so the
+   Quran tab and the radios list open without waiting on the network. */
+(window.requestIdleCallback || (f => setTimeout(f, 2500)))(() => {
+  if (!navigator.onLine || (navigator.connection && navigator.connection.saveData)) return;
+  [["reciters?language=ar", "c:reciters"], ["suwar?language=ar", "c:suwar"], ["radios?language=ar", "c:radios"]].forEach(([q, k]) => {
+    if (!store.get(k, null)) fetchJSON(API + q, k).catch(() => {});
+  });
+}, { timeout: 6000 });
 
 const monogram = name => (name.replace(/^(ال)/, "").trim()[0] || "");
 const avatarHue = id => [152, 168, 38, 196, 130, 24, 180, 46][Math.abs(+id || 0) % 8];
@@ -1053,7 +1078,9 @@ const CUSTOM_RECITERS = [
      «مختارة». Only files whose names state the surah and ayat are used.
      Al-Bahtimi and Shu'aisha: «التلاوات الإذاعية … الجزء الثالث» on
      archive.org, CC BY-NC-ND 4.0. Ghalwash: the «eza3a» radio collection,
-     no license stated. All flagged on /sources/. */
+     no license stated. All flagged on /sources/. Ghalwash plays the archive's
+     _64kb.mp3 copies: two of the original 2008 uploads (Al-Baqarah, Al-Waqi'ah)
+     do not decode in Chrome (audio check 2026-12-19). */
   { id: -109, name: "كامل يوسف البهتيمي", moshaf: [{ id: -1091, rewaya_id: 1, rw: "حفص عن عاصم", type: "تلاوات مختارة",
     server: "https://archive.org/download/Tilawat-Sheikh-Kamel-Youssef-Al-Bahtimi-From-Egypt-Radio-Studio-Part3/",
     ...clipSet({ 2: "البقرة 142-160", 3: "آل عمران 33-54", 4: "النساء 24-41", 5: "المائدة 67-85",
@@ -1063,9 +1090,9 @@ const CUSTOM_RECITERS = [
       46: "الأحقاف 1-21", 56: "الواقعة 1-91" }) }] },
   { id: -110, name: "راغب مصطفى غلوش", moshaf: [{ id: -1101, rewaya_id: 1, rw: "حفص عن عاصم", type: "تلاوات مختارة",
     server: "https://archive.org/download/GhalwashQuranEza3aCollection/",
-    ...clipSet({ 2: "RaghibAlbaqarah233-249Eza3a", 4: "RaghibAlnesaa88-101Eza3a", 6: "RaghibAlan3aam95-122Eza3a",
-      8: "RaghibAlanfal22-47Eza3a", 13: "RaghibAlra3dEza3a", 24: "RaghibAlnor35-57Eza3a",
-      56: "RaghibAlwaqe3a1-62Eza3a" }) }] },
+    ...clipSet({ 2: "RaghibAlbaqarah233-249Eza3a_64kb", 4: "RaghibAlnesaa88-101Eza3a_64kb", 6: "RaghibAlan3aam95-122Eza3a_64kb",
+      8: "RaghibAlanfal22-47Eza3a_64kb", 13: "RaghibAlra3dEza3a_64kb", 24: "RaghibAlnor35-57Eza3a_64kb",
+      56: "RaghibAlwaqe3a1-62Eza3a_64kb" }) }] },
   { id: -111, name: "أبو العينين شعيشع", moshaf: [{ id: -1111, rewaya_id: 1, rw: "حفص عن عاصم", type: "تلاوات مختارة",
     server: "https://archive.org/download/Tilawat-Sheikh-Abu-Al-Anin-Shaisha-From--Egypt-Radio-Studio-Part3/",
     ...clipSet({ 2: "البقرة 124-141", 3: "آل عمران 93-110", 4: "النساء 1-12", 5: "المائدة 109-120",
@@ -1849,6 +1876,63 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden) dhikrPause();
   else { updateFridayReminder(); dhikrResume(); }
 });
+/* Floating dhikr: a small card that slides in from the top every few
+   minutes, like a notification, so the reminder reaches people on any tab
+   (Ahmed asked for it on 2026-12-19). Switched off from the home dhikr card;
+   it never shows over the full player, a dialog, the mushaf or while typing. */
+(() => {
+  const KEY = "dhikrFloat", FIRST = 45000, EVERY = 5 * 60000;
+  let on = store.get(KEY, true), timer = 0, hideT = 0, el = null, txt = null, bar = null;
+  let idx = Math.floor(Math.random() * everydayReminders.length);
+  const stay = t => Math.min(12000, 6500 + t.length * 55);
+  const toggle = $("#dhikrFloatToggle");
+  if (toggle) {
+    toggle.checked = on;
+    toggle.addEventListener("change", () => { on = toggle.checked; store.set(KEY, on); if (on) schedule(8000); else { clearTimeout(timer); hide(); } track("dhikr_float", { on }); });
+  }
+  function build() {
+    el = document.createElement("div");
+    el.className = "dz"; el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite"); el.hidden = true;
+    el.innerHTML = '<span class="dz-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="4.5" r="1.6"/><circle cx="17.3" cy="6.7" r="1.6"/><circle cx="19.5" cy="12" r="1.6"/><circle cx="17.3" cy="17.3" r="1.6"/><circle cx="6.7" cy="6.7" r="1.6"/><circle cx="4.5" cy="12" r="1.6"/><circle cx="6.7" cy="17.3" r="1.6"/><path d="M12 19v3"/><circle cx="12" cy="18" r="1.1"/></svg></span><div class="dz-body"><small>ذكر</small><p class="dz-tx"></p></div><button type="button" class="dz-next" aria-label="الذكر التالي"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" class="dz-x" aria-label="إخفاء الذكر"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="dz-bar" aria-hidden="true"></span>';
+    document.body.appendChild(el);
+    txt = el.querySelector(".dz-tx"); bar = el.querySelector(".dz-bar");
+    el.querySelector(".dz-x").onclick = () => { hide(); track("dhikr_float_close"); };
+    el.querySelector(".dz-next").onclick = () => { next(); track("dhikr_float_next"); };
+    txt.onclick = () => next();
+    let y0 = null;
+    el.addEventListener("pointerdown", e => { y0 = e.clientY; });
+    el.addEventListener("pointerup", e => { if (y0 != null && e.clientY - y0 < -24) hide(); y0 = null; });
+    el.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { clearTimeout(hideT); bar.style.animationPlayState = "paused"; } });
+    el.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && !el.hidden) { hideT = setTimeout(hide, 2500); } });
+  }
+  function busy() {
+    const a = document.activeElement;
+    return document.hidden || !$("#sheet").hidden || document.querySelector(".st-modal.show") || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== "checkbox");
+  }
+  function fill(t) {
+    txt.textContent = t;
+    bar.style.animation = "none"; void bar.offsetWidth;
+    bar.style.animation = dhikrCalm() ? "none" : `dhikr-line ${stay(t)}ms linear forwards`;
+    clearTimeout(hideT); hideT = setTimeout(hide, stay(t));
+  }
+  function show() {
+    if (!el) build();
+    const list = reminderList(); idx = (idx + 1) % list.length;
+    fill(list[idx]);
+    el.hidden = false; void el.offsetWidth; el.classList.add("in");
+  }
+  function next() { const list = reminderList(); idx = (idx + 1) % list.length; fill(list[idx]); }
+  function hide() {
+    clearTimeout(hideT);
+    if (!el || el.hidden) return;
+    el.classList.remove("in");
+    setTimeout(() => { if (!el.classList.contains("in")) el.hidden = true; }, dhikrCalm() ? 0 : 420);
+  }
+  function schedule(ms) { clearTimeout(timer); if (on) timer = setTimeout(tick, ms); }
+  function tick() { if (busy()) return schedule(30000); show(); schedule(EVERY); }
+  document.addEventListener("visibilitychange", () => { if (document.hidden) hide(); });
+  schedule(FIRST);
+})();
 $("#fridayListen").onclick = () => {
   const item = {kind:"file", key:"friday:kahf:husary", title:"سورة الكهف", sub:"محمود خليل الحصري", eyebrow:"زاد الجمعة", url:"https://cdn.mp3quran.net/audio/mahmoud-husary/r1/018.mp3"};
   if (P.cur && P.cur.key === item.key) toggle(); else play(item);
