@@ -632,14 +632,16 @@
       if (S.target == null) S.target = 33;
     }
     function save() { store.set("tasbih", S); }
+    var beadsN = 0;
     function build() {
       m = makeModal("tasbihTool", "السبحة");
       m.body.innerHTML =
         '<div class="tb-presets chips" role="group" aria-label="الذكر">' + PRESETS.map(function (p, i) { return '<button type="button" class="chip" data-p="' + i + '">' + p + '</button>'; }).join("") + '</div>' +
-        '<button type="button" class="tb-btn" data-autofocus><span class="tb-dhikr"></span><b class="tb-n">٠</b><small class="tb-goal"></small><svg class="tb-ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle class="tb-arc" cx="60" cy="60" r="54" pathLength="100"/></svg></button>' +
-        '<p class="tb-hint dim">اضغط الدائرة مع كل ذكر.</p>' +
-        '<div class="tb-row"><span class="dim">العدد</span><div class="chips" role="group" aria-label="العدد المستهدف"><button type="button" class="chip" data-t="33">٣٣</button><button type="button" class="chip" data-t="100">١٠٠</button><button type="button" class="chip" data-t="0">بلا حد</button></div><button type="button" class="link-btn" data-reset>تصفير</button></div>' +
-        '<button type="button" class="chip tb-seq" data-seq>تسبيح ما بعد الصلاة: ٣٣ تسبيحة و٣٣ تحميدة و٣٣ تكبيرة وتمام المئة</button>' +
+        '<ol class="tb-steps" aria-label="تسبيح ما بعد الصلاة" hidden>' + SEQ.map(function (x, i) { return '<li data-s="' + i + '"><i></i><span>' + (i < 3 ? x[0] : "تمام المئة") + '</span><small>' + ard(x[1]) + '</small></li>'; }).join("") + '</ol>' +
+        '<button type="button" class="tb-btn" data-autofocus><svg class="tb-beads" viewBox="0 0 200 200" aria-hidden="true"></svg><span class="tb-core"><span class="tb-dhikr"></span><b class="tb-n">٠</b><small class="tb-goal"></small></span></button>' +
+        '<p class="tb-hint dim">اضغط في أي مكان على الدائرة مع كل ذكر</p>' +
+        '<div class="tb-row"><div class="chips" role="group" aria-label="العدد المستهدف"><button type="button" class="chip" data-t="33">٣٣</button><button type="button" class="chip" data-t="100">١٠٠</button><button type="button" class="chip" data-t="0">بلا حد</button></div><button type="button" class="link-btn" data-reset>تصفير</button></div>' +
+        '<button type="button" class="tb-seq" data-seq><span class="tb-seq-ic" aria-hidden="true">' + IC.beads + '</span><span><b>تسبيح ما بعد الصلاة</b><small>٣٣ تسبيحة، ثم ٣٣ تحميدة، ثم ٣٣ تكبيرة، وتمام المئة. ينتقل وحده.</small></span></button>' +
         '<p class="tb-total dim" aria-live="polite"></p>';
       var btn = $(".tb-btn", m.body);
       btn.addEventListener("click", tap);
@@ -653,33 +655,54 @@
         save(); paint();
       });
     }
+    /* One bead per count, up to 100; "no limit" cycles a 33-bead string. */
+    function beads(n) {
+      if (n === beadsN) return;
+      beadsN = n;
+      var r = n > 40 ? 2.6 : 5.4, out = "";
+      for (var i = 0; i < n; i++) {
+        var a = (i / n) * Math.PI * 2 - Math.PI / 2;
+        out += '<circle cx="' + (100 + 88 * Math.cos(a)).toFixed(2) + '" cy="' + (100 + 88 * Math.sin(a)).toFixed(2) + '" r="' + r + '"/>';
+      }
+      $(".tb-beads", m.body).innerHTML = '<circle class="tb-track" cx="100" cy="100" r="88"/>' + out;
+    }
     function cur() { if (S.seq != null && SEQ[S.seq]) return { d: SEQ[S.seq][0], t: SEQ[S.seq][1] }; return { d: S.dhikr, t: S.target }; }
+    function flash(cls) { var b = $(".tb-btn", m.body); b.classList.remove(cls); void b.offsetWidth; b.classList.add(cls); }
     function tap() {
       if (S.date !== todayKey()) load();
-      var c = cur();
+      var c = cur(), done = false;
       S.count++; S.total = (S.total || 0) + 1;
       if (c.t && S.count >= c.t) {
-        vibrate([40, 60, 120]);
+        vibrate([40, 60, 120]); done = true;
         if (S.seq != null) {
           if (S.seq < SEQ.length - 1) { S.seq++; S.count = 0; }
           else { S.seq = null; S.count = 0; toast("أتممتَ تسبيح ما بعد الصلاة، تقبّل الله"); }
         } else { toast("أتممتَ " + ard(c.t) + "، بارك الله فيك"); S.count = 0; }
-      } else vibrate(12);
+      } else if (!c.t && S.count % 33 === 0) { vibrate([20, 40, 20]); done = true; }
+      else vibrate(10);
       save(); paint(true);
+      if (done) flash("tb-done");
     }
     function paint(fromTap) {
       if (!m) return;
-      var c = cur(), b = m.body;
+      var c = cur(), b = m.body, n = c.t && c.t <= 100 ? c.t : 33;
+      if (c.t === 1) n = 1;
+      beads(n === 1 ? 33 : n);
+      var lit = c.t === 1 ? (S.count ? 33 : 0) : (c.t ? S.count : S.count % 33);
+      var cs = b.querySelectorAll(".tb-beads circle:not(.tb-track)");
+      for (var i = 0; i < cs.length; i++) { cs[i].classList.toggle("on", i < lit); cs[i].classList.toggle("now", i === lit - 1); }
       $(".tb-dhikr", b).textContent = c.d;
+      $(".tb-dhikr", b).classList.toggle("long", c.d.length > 30);
       $(".tb-n", b).textContent = ard(S.count);
-      $(".tb-goal", b).textContent = c.t ? "من " + ard(c.t) : "";
-      $(".tb-arc", b).style.strokeDasharray = (c.t ? Math.min(100, S.count / c.t * 100) : 0) + " 100";
+      $(".tb-goal", b).textContent = c.t ? "من " + ard(c.t) : "بلا حد";
       $(".tb-btn", b).setAttribute("aria-label", c.d + "، العدد " + S.count + (c.t ? " من " + c.t : ""));
       b.querySelectorAll("[data-p]").forEach(function (x) { x.setAttribute("aria-pressed", String(S.seq == null && PRESETS[+x.dataset.p] === S.dhikr)); });
       b.querySelectorAll("[data-t]").forEach(function (x) { x.setAttribute("aria-pressed", String(S.seq == null && +x.dataset.t === S.target)); });
       $("[data-seq]", b).setAttribute("aria-pressed", String(S.seq != null));
+      var steps = $(".tb-steps", b); steps.hidden = S.seq == null;
+      steps.querySelectorAll("li").forEach(function (li) { var k = +li.dataset.s; li.className = S.seq == null ? "" : k < S.seq ? "done" : k === S.seq ? "cur" : ""; });
       if (!fromTap || S.total % 10 === 0) $(".tb-total", b).textContent = "مجموع أذكارك في السبحة اليوم: " + ard(S.total || 0);
-      if (fromTap) { var n = $(".tb-n", b); n.classList.remove("pop"); void n.offsetWidth; n.classList.add("pop"); }
+      if (fromTap) { var nn = $(".tb-n", b); nn.classList.remove("pop"); void nn.offsetWidth; nn.classList.add("pop"); }
     }
     function open() { load(); if (!m) build(); paint(); m.open(); track("tasbih_open"); }
     function mount() {

@@ -255,18 +255,23 @@ function paint(st) {
   });
   // sheet controls
   $("#seek").hidden = live || !cur; $("#liveBadge").hidden = !live;
-  $("#shPrev").hidden = $("#shNext").hidden = live || !cur;
+  /* a main station can step to the previous or next station from the player */
+  const onStation = !!(live && cur && /^st:/.test(cur.key));
+  $("#shPrev").hidden = $("#shNext").hidden = (live && !onStation) || !cur;
   $("#rate").closest(".field").hidden = live || !cur;
   $("#sleepSel option[value=\"-1\"]").disabled = live || !cur;
   if (live && $("#sleepSel").value === "-1") $("#sleepSel").value = "0";
   $("#shPrev").disabled = !(P.qi > 0 && P.queue.length > 1);
   $("#shNext").disabled = !(P.qi < P.queue.length - 1 || P.loop);
+  if (onStation) { $("#shPrev").disabled = $("#shNext").disabled = false; $("#shPrev").setAttribute("aria-label", "الإذاعة السابقة"); $("#shNext").setAttribute("aria-label", "الإذاعة التالية"); }
+  else { $("#shPrev").setAttribute("aria-label", "السابق"); $("#shNext").setAttribute("aria-label", "التالي"); }
+  $("#sheet").classList.toggle("on-station", onStation);
   $("#shBack").hidden = $("#shFwd").hidden = live || !cur;
   /* Lock screen / notification: offer previous and next only when they do something, so
      live radio shows play/pause alone and the first surah has no dead «previous». */
   if ("mediaSession" in navigator) try {
-    navigator.mediaSession.setActionHandler("nexttrack", cur && !live && !$("#shNext").disabled ? () => next() : null);
-    navigator.mediaSession.setActionHandler("previoustrack", cur && !live && !$("#shPrev").disabled ? prev : null);
+    navigator.mediaSession.setActionHandler("nexttrack", onStation ? () => stStep(1) : cur && !live && !$("#shNext").disabled ? () => next() : null);
+    navigator.mediaSession.setActionHandler("previoustrack", onStation ? () => stStep(-1) : cur && !live && !$("#shPrev").disabled ? prev : null);
   } catch (e) {}
   paintRepeat();
   const textBtn = $("#shTextBtn"); if (textBtn) textBtn.hidden = !surahNumOf(cur);
@@ -539,7 +544,16 @@ $("#capBtn").onclick = toggle;
 $("#shPlay").onclick = toggle;
 $("#heroBtn").onclick = () => { if (P.cur && P.cur.kind === "live") toggle(); else play(stationItem(STATIONS.find(s => s.id === store.get("lastStation", "cairo")) || STATIONS[0])); };
 $("#retryBtn").onclick = () => { P.retries = 0; load(false); };
-$("#shNext").onclick = () => next();
+/* step through the main stations from the player (and the lock screen) */
+function stStep(d) {
+  const i = STATIONS.findIndex(s => P.cur && "st:" + s.id === P.cur.key);
+  if (i < 0) return;
+  const s = STATIONS[(i + d + STATIONS.length) % STATIONS.length];
+  store.set("lastStation", s.id);
+  track("station_step", { station: s.id });
+  play(stationItem(s));
+}
+$("#shNext").onclick = () => { if (P.cur && P.cur.kind === "live" && /^st:/.test(P.cur.key)) stStep(1); else next(); };
 const shRepeatBtn = $("#shRepeat"); if (shRepeatBtn) shRepeatBtn.onclick = () => {
   repeatOne = !repeatOne; store.set("repeatOne", repeatOne); paintRepeat();
   track("repeat_one_toggle", { enabled: repeatOne });
@@ -569,7 +583,7 @@ window.sakinaResume = item => {
   }
   play(it); return true;
 };
-$("#shPrev").onclick = prev;
+$("#shPrev").onclick = () => { if (P.cur && P.cur.kind === "live" && /^st:/.test(P.cur.key)) stStep(-1); else prev(); };
 $("#shFwd").onclick = () => { audio.currentTime = Math.min((audio.duration || 0) - 1, audio.currentTime + 15); };
 $("#shBack").onclick = () => { audio.currentTime = Math.max(0, audio.currentTime - 15); };
 const rate = $("#rate"); rate.value = String(store.get("rate", 1));
@@ -1451,7 +1465,14 @@ INIT.ruqyah = () => {
   $("#rTimes").value = String(store.get("rTimes", 1));
   $("#rTriple").checked = store.get("rTriple", true);
   $("#rBaqara").checked = store.get("rBaqara", false);
-  $("#rReader").innerHTML = RUQYAH_TEXT.map(v => `<div class="part"><h3>${v.h}<span>${v.s}</span></h3><p class="q">${v.q}</p></div>`).join("");
+  /* Written ruqyah: a jump bar, then each part under its own ornamental
+     heading; the three Quls carry a ×3 badge because they are read thrice. */
+  let duaN = 0;
+  const rqLabel = v => v.h === "من السنة" ? "دعاء " + ard(++duaN) : v.h.replace(/^سورة /, "");
+  const labels = RUQYAH_TEXT.map(rqLabel);
+  $("#rReader").innerHTML = `<div class="rq-jump" role="group" aria-label="أقسام الرقية">${labels.map((l, i) => `<button type="button" class="chip" data-rq="${i}">${l}</button>`).join("")}</div>` +
+    RUQYAH_TEXT.map((v, i) => `<section class="part rq-part" id="rq-${i}"><h3 class="rq-head"><span class="rq-num">${ard(i + 1)}</span><span class="rq-t">${v.h === "من السنة" ? "من الأدعية النبوية" : v.h}</span><span class="rq-s">${v.s}</span>${/ثلاث/.test(v.s) ? '<span class="rq-x" aria-label="ثلاث مرات">×٣</span>' : ""}</h3><p class="q">${v.q}</p></section>`).join("");
+  $("#rReader .rq-jump").onclick = e => { const b = e.target.closest("[data-rq]"); if (b) $("#rq-" + b.dataset.rq).scrollIntoView({ behavior: "smooth", block: "start" }); };
   renderRTracks();
 };
 function renderRTracks() {
@@ -1561,7 +1582,7 @@ function renderAdhkar() {
   $("#adhList").innerHTML = adhItems().map((d, index) => {
     const n = Math.min(st[d.id] || 0, d.c), txt = period === "e" && d.e ? d.e : d.m;
     return `<button class="dhikr${n >= d.c ? " done" : ""}" data-dh="${d.id}">
-      <span class="dhikr-heading"><span>الذكر ${ard(index + 1)} من ${ard(adhItems().length)}</span><span>التكرار ${ard(d.c)} ${d.c === 1 ? "مرة" : "مرات"}</span></span>
+      <span class="dhikr-heading"><span>الذكر ${ard(index + 1)} من ${ard(adhItems().length)}</span><span>${d.c === 1 ? "مرة واحدة" : d.c === 2 ? "مرتان" : ard(d.c) + (d.c >= 11 ? " مرة" : " مرات")}</span></span>
       ${d.title ? `<span class="ttl">${d.title}</span>` : ""}
       <p class="${d.q ? "q" : "q naskh"}">${txt}</p>
       <span class="dt"><span class="src">${d.q ? "القرآن الكريم · " + d.src : d.src}${d.c > 1 ? ` · ${ard(d.c)} ${d.c >= 11 ? "مرة" : "مرات"}` : ""}</span>
@@ -2225,8 +2246,8 @@ window.sakinaApp = {
   openSheet: () => openSheet(true),
   surahStartPage: SURAH_START_PAGE
 };
-{ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=dbbe77e6"; document.head.appendChild(l);
-  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=4babd782"; t.async = true; document.head.appendChild(t); }
+{ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=ef671170"; document.head.appendChild(l);
+  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=3babafc2"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
 if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=c62644c7"; h.async = true; document.head.appendChild(h); }
 
