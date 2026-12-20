@@ -187,3 +187,4 @@ body.mr-immersive .mr .mr-frame{border-width:10px;border-radius:0;box-shadow:non
 body.mr-immersive .mr-resume:not([hidden]){position:fixed;z-index:95;inset-inline:16px;top:auto;bottom:calc(92px + env(safe-area-inset-bottom,0px));margin:0 auto;max-width:440px;padding:10px 14px;border-radius:14px;background:rgba(20,28,24,.88);color:#f6efdc;font-size:.85rem;line-height:1.6;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:mrTipIn .35s ease both}
 @keyframes mrTipIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){body.mr-immersive .mr-resume:not([hidden]){animation:none}}
+html body.mr-immersive .mr .mr-bar,body.mr-immersive .mr-bar{margin-inline:auto!important;max-width:calc(100vw - 20px)!important;overflow-x:auto}
