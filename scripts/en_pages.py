@@ -829,10 +829,10 @@ def radio_device(ctx: Ctx) -> str:
         '<button class="link-btn" id="retryBtn" type="button" hidden>Try again</button></div>\n'
         '<section class="discover" aria-labelledby="discoverTitle"><div class="discover-heading">'
         f'<h2 id="discoverTitle">Quick access</h2></div><div class="discover-grid">{tiles}</div></section>\n'
-        + hub_blocks(ctx) +
         '<div class="sh" id="stationsHeading"><h2>Holy Quran radio stations</h2><p>Live day and night from Cairo, Riyadh, '
         'Abu Dhabi, Sharjah, Makkah, Muscat and Tunis <span class="st-total" id="stTotal" hidden></span></p></div>\n'
-        f'<div class="stations" id="stations">{cards}</div>\n' + home_extras() + '</section>\n<!--/en-radio-->\n')
+        f'<div class="stations" id="stations">{cards}</div>\n'
+        + hub_blocks(ctx) + home_extras() + '</section>\n<!--/en-radio-->\n')
 
 
 def build_radio(ctx: Ctx) -> list[dict]:
@@ -1244,7 +1244,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
     # Home
     sections = [("/en/surahs/", "Surahs", "All 114 surahs, to listen to and read."),
                 ("/en/reciters/", "Reciters", "Recitations by famous reciters."),
-                ("/en/radio/", "Live radio", "Quran radio from Cairo, Riyadh and Sharjah."),
+                ("/en/radio/", "Live radio", "Quran radio from Cairo, Riyadh, Abu Dhabi, Makkah and more."),
                 ("/en/ruqyah/", "Ruqyah", "The ruqyah verses, to read and to listen."),
                 ("/en/adhkar/", "Adhkar", "Morning, evening and sleep adhkar with a counter."),
                 ("/en/quran-before-sleep/", "Quran before sleep", "Surahs from the Sunnah, with a sleep timer."),
@@ -1272,7 +1272,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
     pages.append(make_page(
         ctx, path="en", alt="",
         title="Sakina Quran: Listen to the Quran and Live Quran Radio",
-        description="Listen to the Quran free with no ads: live Quran radio from Cairo, Riyadh and Sharjah, MP3 "
+        description="Listen to the Quran free with no ads: live Quran radio from Cairo, Riyadh, Abu Dhabi and more, MP3 "
                     "surahs by 220+ reciters, ruqyah, adhkar and prayer times.",
         h1="Sakina Quran: Listen to the Holy Quran",
         intro="<p>A free Quran website with no ads and no account, made as an ongoing charity. Listen to live Quran "

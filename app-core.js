@@ -1129,6 +1129,17 @@ let calmIds = new Set();let RECITERS = [], SUWAR = {}, recShown = 25, curRec = n
 const REC_PHOTOS = { 54: "abdulrahman-al-sudais", 31: "saud-al-shuraim", 102: "maher-al-muaiqly",
   92: "yasser-al-dosari", 86: "nasser-al-qatami", 74: "ali-al-hudhaifi", 62: "abdullah-al-juhani",
   217: "bandar-balila", 221: "raad-al-kurdi", 253: "islam-sobhi", 51: "abdulbasit-abdulsamad" };
+/* Photos added 2026-12-19 (same rule: Wikimedia Commons, credited on
+   /sources/#reciter-photos), matched by the reciter's audio folder so no
+   catalogue id has to be looked up. Filled into REC_PHOTOS when the
+   catalogue loads. */
+const PHOTO_BY_FOLDER = { "mahmoud-husary": "mahmoud-khalil-al-husary", "muhammad-minshawi": "muhammad-siddiq-al-minshawi",
+  "mustafa-ismail": "mostafa-ismail", "mishary-alafasy": "mishary-rashid-alafasy", "ahmad-ajmi": "ahmad-al-ajmi",
+  "ahmad-naina": "ahmad-naina", "hazza-balushi": "hazza-al-balushi", "saad-ghamdi": "saad-al-ghamdi",
+  "adel-kalbani": "adel-al-kalbani", "bna": "mahmoud-ali-al-banna", "muhammad-jibreel": "muhammad-jibreel" };
+function photoFolder(server) {
+  try { const seg = new URL(server).pathname.split("/").filter(Boolean); return seg[0] === "audio" ? seg[1] : seg[0]; } catch (e) { return ""; }
+}
 /* Photo cards use ONLY the verified Wikimedia Commons photos credited in
    /sources/#reciter-photos. Everyone else gets the typographic card in the
    same frame, so the mix reads as one design, not missing images. */
@@ -1298,7 +1309,8 @@ INIT.quran = async () => {
       moshaf: x.moshaf.filter(isHafsMoshaf).map(m => ({ id: m.id, rewaya_id: m.rewaya_id, rw: rwKey(m.name), type: mType(m.name), server: m.server, list: m.surah_list.split(",").map(Number) })) }))
       .filter(x => x.moshaf.length).concat(CUSTOM_RECITERS.filter(x => x.moshaf.every(isHafsMoshaf)).map(x => ({ ...x, n: norm(x.name) })))
       .sort((a, b) => sortKey(a.name).localeCompare(sortKey(b.name), "ar"));
-    RECITERS.forEach(r => { r.name = (NAME_FIX[r.name.replace(/\s+/g, " ").trim()] || r.name).replace(/\s+/g, " "); const t = tight(r.name); r.fam = FAMOUS.findIndex(f => f.every(w => norm(r.name).split(" ").includes(norm(w)))); r.letter = sortKey(r.name)[0] || ""; });
+    RECITERS.forEach(r => { if (!REC_PHOTOS[r.id]) for (const m of r.moshaf) { const f = PHOTO_BY_FOLDER[photoFolder(m.server)]; if (f) { REC_PHOTOS[r.id] = f; break; } }
+      r.name = (NAME_FIX[r.name.replace(/\s+/g, " ").trim()] || r.name).replace(/\s+/g, " "); const t = tight(r.name); r.fam = FAMOUS.findIndex(f => f.every(w => norm(r.name).split(" ").includes(norm(w)))); r.letter = sortKey(r.name)[0] || ""; });
     $("#recCount").textContent = ard(RECITERS.length) + " قارئ";
     $("#recSearch").placeholder = "ابحث عن قارئ…";
     renderShelf(); renderSurahShelf(); renderRecs();
