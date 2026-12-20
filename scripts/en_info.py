@@ -395,7 +395,9 @@ def sources(ctx: Ctx) -> dict:
               'through the HisnElMuslim digital edition under the MIT licence, and each dhikr shows its references as '
               'in the book. The English translation and transliteration shown with the adhkar are from the '
               'OpenDua dataset v0.0.5 (opendua.org) by Ihsan Labs at the Human Development Fund, licensed '
-              'CC BY 4.0, matched text by text to the Arabic; Quranic surahs use Pickthall\'s translation. The virtues of a surah are only published where an authentic (sahih) or good (hasan) '
+              'CC BY 4.0, matched text by text to the Arabic; Quranic surahs use Pickthall\'s translation. '
+              'The dua-for-parents and dua-for-rizq pages are complete verses of the Quran itself (Tanzil text, '
+              'Pickthall translation), each with its surah and verse number. The virtues of a surah are only published where an authentic (sahih) or good (hasan) '
               'hadith supports them, with its source and grading; where no specific virtue is established, we '
               'publish no virtues section.</p>')
         + box("Prayer times",
@@ -403,8 +405,11 @@ def sources(ctx: Ctx) -> dict:
               f'{a("https://aladhan.com/prayer-times-api", "AlAdhan Prayer Times API")} when the page opens, rather '
               'than relying on a fixed table that would go out of date.</p>'
               '<ul><li>Makkah, Madinah and Riyadh: the Umm al-Qura method.</li><li>Cairo: the Egyptian General '
-              'Authority of Survey method.</li><li>Dubai and Sharjah: the Dubai calculation method used in '
-              'Sakina.</li></ul>'
+              'Authority of Survey method.</li><li>Dubai, Sharjah and Al Ain: the Dubai calculation method used in '
+              'Sakina.</li><li>London: the Moonsighting Committee method with Hanafi Asr; Istanbul: the Turkish '
+              'Diyanet method with Hanafi Asr; New York and Toronto: ISNA; Paris: the Union of Islamic '
+              'Organizations of France; Kuala Lumpur: JAKIM; Rabat, Oran, Khartoum, Gaza and Tanta use the '
+              'methods named on their pages.</li></ul>'
               '<p>There may be a small difference from your local calendar or the adhan of your nearby mosque, which '
               'is why each city page shows its calculation method.</p>')
         + box("Information that changes over time",
@@ -531,15 +536,16 @@ def mushaf(ctx: Ctx) -> dict:
               "the 30 juz. Add a bookmark to any page to come back to it later, and your browser remembers the last "
               "page you reached and opens it when you return. The listen button plays the current surah in the "
               "voice of the reciter you chose in Sakina; full screen shows the page on its own for focused reading, "
-              "and zoom enlarges it for reading up close.</p>")
+              "and zoom enlarges it for reading up close. Hide-ayah review blurs the page and lists its ayahs "
+              "hidden, so you can recite each one from memory and tap it to reveal and check.</p>")
         + f'<section><h2>The 30 juz of the Mushaf</h2><div class="links">{juz}</div></section>'
         + f'<section><h2>Surahs people read often</h2><div class="links">{pop}</div>'
           '<p><a href="/en/surahs/">All surah pages →</a> · <a href="/en/quran/">Listen to the Quran</a></p></section>')
     return make_page(
         ctx, path="en/mushaf", alt="mushaf", page_type="CollectionPage",
         title="Madinah Mushaf Online: Read All 604 Pages | Sakina",
-        description="Read the complete Madinah Mushaf online, all 604 pages as printed, with a surah and juz "
-                    "index, bookmarks, resume, and listen to the current surah.",
+        description="Read the complete Madinah Mushaf online, all 604 pages as printed, with surah and juz index, "
+                    "bookmarks and hide-ayah review.",
         h1="The complete Madinah Mushaf: read all 604 pages",
         intro=("<p>Read the Holy Quran on the pages of the Madinah Mushaf, exactly as in the printed copy: 604 pages "
                "in the Hafs narration from Asim, with a surah and juz index, bookmarks to keep your place, and an "

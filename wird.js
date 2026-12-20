@@ -1,0 +1,282 @@
+/* Sakina weekly wird (ورد أسبوعي) — original implementation.
+   Local-only plan: pick a weekly amount (juz/pages/surahs), get a daily
+   portion, tick days off, repetition counter, streak shared with the
+   memorization quiz (sakina:quiz). No account. Hafs/Madinah mushaf pages. */
+(function () {
+  "use strict";
+  var root = document.getElementById("wirdApp");
+  if (!root) return;
+  var EN = document.documentElement.lang === "en";
+  var JUZ_PAGE = [1, 22, 42, 63, 82, 102, 122, 142, 162, 182, 202, 222, 242,
+    262, 282, 302, 322, 342, 362, 382, 402, 422, 442, 462, 482, 503, 522, 542, 562, 582];
+  var SURAHS = [
+    ["al-kahf", "الكهف", "Al-Kahf"], ["maryam", "مريم", "Maryam"],
+    ["ya-sin", "يس", "Ya-Sin"], ["ar-rahman", "الرحمن", "Ar-Rahman"],
+    ["al-waqiah", "الواقعة", "Al-Waqi'ah"], ["al-mulk", "الملك", "Al-Mulk"],
+    ["al-ikhlas", "الإخلاص والمعوذتان", "Al-Ikhlas & Al-Mu'awwidhat"]];
+  var PLANS = EN ? [
+    ["juz1", "1 juz a week", 20], ["juz3", "3 juz a week", 60],
+    ["juz7", "7 juz a week (khatma in ~a month)", 140],
+    ["pages", "5 pages a day", 35], ["surahs", "A surah a day", 0]
+  ] : [
+    ["juz1", "جزء في الأسبوع", 20], ["juz3", "٣ أجزاء في الأسبوع", 60],
+    ["juz7", "٧ أجزاء في الأسبوع (ختمة في شهر تقريبًا)", 140],
+    ["pages", "٥ صفحات يوميًا", 35], ["surahs", "سورة كل يوم", 0]
+  ];
+  var T = EN ? {
+    pick: "Choose your weekly wird", startJuz: "Start from juz", create: "Start this week",
+    today: "Today's portion", pages: "Mushaf pages", open: "Open in the Madinah Mushaf",
+    readSurah: "Read the surah", done: "Done for today", undone: "Mark not done",
+    week: "Your week", counter: "Repetition counter", reset: "Reset",
+    streak: "day streak", newWeek: "Start a new week", change: "Change plan",
+    ofWeek: "of the week done", dayNames: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    planLabel: "Plan", fromPage: "from page",
+    share: "Share wird card", whatsapp: "WhatsApp",
+    reminder: "Daily wird reminder", progress: "My progress",
+    cardTitle: "Weekly Quran Wird",
+    cardText: function (done, pct) { return "My weekly wird: " + done + "/7 days done (" + pct + "%) with Sakina Quran"; },
+    streakLine: function (n) { return n + "-day streak"; },
+    doneLine: function (done) { return done + " of 7 days done"; },
+    shared: "Shared.", downloaded: "Card downloaded as a PNG — send it anywhere, including WhatsApp."
+  } : {
+    pick: "اختر وردك الأسبوعي", startJuz: "ابدأ من الجزء", create: "ابدأ هذا الأسبوع",
+    today: "ورد اليوم", pages: "صفحات المصحف", open: "افتح في المصحف المدني",
+    readSurah: "اقرأ السورة", done: "أنجزت ورد اليوم", undone: "إلغاء الإنجاز",
+    week: "أسبوعك", counter: "عدّاد التكرار", reset: "تصفير",
+    streak: "أيام متتالية", newWeek: "ابدأ أسبوعًا جديدًا", change: "غيّر الخطة",
+    ofWeek: "من الأسبوع أُنجز", dayNames: ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"],
+    planLabel: "الخطة", fromPage: "من صفحة",
+    share: "شارك بطاقة الورد", whatsapp: "واتساب",
+    reminder: "تذكير الورد اليومي", progress: "تقدمي",
+    cardTitle: "الورد الأسبوعي للقرآن الكريم",
+    cardText: function (done, pct) { return "وردي الأسبوعي: أنجزت " + done + " من ٧ أيام (" + pct + "٪) مع سكينة قرآن"; },
+    streakLine: function (n) { return "سلسلة " + n + " يوم"; },
+    doneLine: function (done) { return "أنجزت " + done + " من ٧ أيام"; },
+    shared: "تمت المشاركة.", downloaded: "نُزّلت البطاقة صورة PNG — أرسلها أينما شئت، ومنها واتساب."
+  };
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function dstr(d) { return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+  function load() {
+    try { return JSON.parse(localStorage.getItem("sakina:wird") || "null"); }
+    catch (e) { return null; }
+  }
+  function save(w) { try { localStorage.setItem("sakina:wird", JSON.stringify(w)); } catch (e) {} }
+  var wird = load();
+
+  function touchStreak() {
+    try {
+      var s = JSON.parse(localStorage.getItem("sakina:quiz") || "{}");
+      var t = dstr(new Date());
+      if (s.lastDay !== t) {
+        var y = new Date(); y.setDate(y.getDate() - 1);
+        s.streak = s.lastDay === dstr(y) ? (s.streak || 0) + 1 : 1;
+        s.best = Math.max(s.best || 0, s.streak);
+        s.lastDay = t;
+        localStorage.setItem("sakina:quiz", JSON.stringify(s));
+      }
+      return s.streak || 0;
+    } catch (e) { return 0; }
+  }
+  function streakNow() {
+    try { return JSON.parse(localStorage.getItem("sakina:quiz") || "{}").streak || 0; }
+    catch (e) { return 0; }
+  }
+
+  function planPages(kind) {
+    for (var i = 0; i < PLANS.length; i++) if (PLANS[i][0] === kind) return PLANS[i][2];
+    return 20;
+  }
+  function planLabel(kind) {
+    for (var i = 0; i < PLANS.length; i++) if (PLANS[i][0] === kind) return PLANS[i][1];
+    return kind;
+  }
+  // 7 daily portions starting at wird.weekStart (a date string)
+  function portions() {
+    var out = [], start = new Date(wird.weekStart + "T00:00:00");
+    var total = planPages(wird.kind), per = Math.ceil(total / 7);
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(start); d.setDate(d.getDate() + i);
+      if (wird.kind === "surahs") {
+        out.push({ date: dstr(d), day: d.getDay(), surah: SURAHS[i] });
+      } else {
+        var from = ((wird.startPage - 1 + i * per) % 604) + 1;
+        var to = ((wird.startPage - 1 + Math.min(total, (i + 1) * per) - 1) % 604) + 1;
+        out.push({ date: dstr(d), day: d.getDay(), from: from, to: to });
+      }
+    }
+    return out;
+  }
+
+  function cardText(doneCount, pct) {
+    var url = "sakinaquran.net" + (EN ? "/en/weekly-wird/" : "/weekly-wird/");
+    return T.cardText(doneCount, pct) + " — https://" + url;
+  }
+  function cardOpts(doneCount, pct, todayP) {
+    var url = "sakinaquran.net" + (EN ? "/en/weekly-wird/" : "/weekly-wird/");
+    var portion = todayP.surah ? (EN ? todayP.surah[2] : todayP.surah[1])
+      : T.pages + " " + todayP.from + "–" + todayP.to;
+    return {
+      brand: EN ? "Sakina Quran" : "سكينة قرآن",
+      title: T.cardTitle,
+      big: pct + "%",
+      sub: T.today + ": " + portion,
+      lines: [planLabel(wird.kind), T.doneLine(doneCount), T.streakLine(streakNow())],
+      pct: pct,
+      url: url,
+      text: cardText(doneCount, pct),
+      filename: "sakina-wird.png",
+      rtl: !EN
+    };
+  }
+
+  function reminderHtml() {
+    return '<div class="quiz-actions"><button type="button" class="quiz-repeat" id="wirdReminder">' +
+      T.reminder + '</button><a class="quiz-repeat quiz-wa" href="' +
+      (EN ? "/en/progress/" : "/progress/") + '">' + T.progress + "</a></div>";
+  }
+  function bindReminder() {
+    var b = document.getElementById("wirdReminder");
+    if (!b) return;
+    b.addEventListener("click", function () {
+      if (window.SakinaReminders && window.SakinaReminders.showSettings) {
+        window.SakinaReminders.showSettings();
+      } else {
+        location.href = (EN ? "/en/" : "/") + "?reminders=1";
+      }
+    });
+  }
+
+  function renderSetup() {
+    var juzOpts = "";
+    for (var j = 1; j <= 30; j++)
+      juzOpts += '<option value="' + j + '"' + (j === 1 ? " selected" : "") + ">" + j + "</option>";
+    root.innerHTML =
+      '<div class="quiz-card"><p class="quiz-label">' + T.pick + "</p>" +
+      '<div class="quiz-chips" role="radiogroup" aria-label="' + esc(T.pick) + '">' +
+      PLANS.map(function (p, i) {
+        return '<button type="button" class="quiz-chip" data-plan="' + p[0] +
+          '" role="radio" aria-checked="' + (i === 0) + '">' + esc(p[1]) + "</button>";
+      }).join("") + "</div>" +
+      '<p class="quiz-label"><label for="wirdJuz">' + T.startJuz + '</label></p>' +
+      '<select id="wirdJuz" class="wird-select">' + juzOpts + "</select>" +
+      '<button type="button" class="quiz-start" id="wirdCreate">' + T.create + "</button>" +
+      reminderHtml() + "</div>";
+    root.querySelectorAll("[data-plan]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        root.querySelectorAll("[data-plan]").forEach(function (x) {
+          x.setAttribute("aria-checked", x === b ? "true" : "false");
+        });
+      });
+    });
+    bindReminder();
+    document.getElementById("wirdCreate").addEventListener("click", function () {
+      var kind = root.querySelector('[data-plan][aria-checked="true"]').dataset.plan;
+      var juz = +document.getElementById("wirdJuz").value;
+      wird = { kind: kind, startPage: JUZ_PAGE[juz - 1], weekStart: dstr(new Date()),
+               done: {}, counter: {} };
+      save(wird); renderWeek();
+    });
+  }
+
+  function portionHtml(p) {
+    if (p.surah) {
+      var href = (EN ? "/en/surahs/" : "/surahs/") + p.surah[0] + "/";
+      return "<strong>" + esc(EN ? p.surah[2] : p.surah[1]) + '</strong> · <a href="' +
+        href + '">' + T.readSurah + "</a>";
+    }
+    return "<strong>" + T.pages + " " + p.from + "–" + p.to + '</strong> · <a href="' +
+      (EN ? "/en/mushaf/" : "/mushaf/") + "?page=" + p.from + '">' + T.open + "</a>";
+  }
+
+  function renderWeek() {
+    var ps = portions(), today = dstr(new Date());
+    var doneCount = ps.filter(function (p) { return wird.done[p.date]; }).length;
+    var pct = Math.round(doneCount / 7 * 100);
+    var circ = 2 * Math.PI * 34;
+    var todayP = ps.filter(function (p) { return p.date === today; })[0] || ps[6];
+    var counter = wird.counter[today] || 0;
+    root.innerHTML =
+      '<div class="quiz-card quiz-welcome wird-head"><div class="wird-ring" role="img" aria-label="' +
+      pct + '% ' + esc(T.ofWeek) + '"><svg viewBox="0 0 80 80" width="80" height="80">' +
+      '<circle cx="40" cy="40" r="34" class="wird-ring-bg"/>' +
+      '<circle cx="40" cy="40" r="34" class="wird-ring-fg" stroke-dasharray="' + circ +
+      '" stroke-dashoffset="' + (circ * (1 - pct / 100)) + '"/></svg>' +
+      "<strong>" + pct + "%</strong></div><div>" +
+      '<p class="quiz-hello">' + T.today + "</p><p>" + portionHtml(todayP) + "</p>" +
+      '<p class="quiz-ref">' + T.planLabel + ": " + esc(planLabel(wird.kind)) +
+      (wird.kind === "surahs" ? "" : " · " + T.fromPage + " " + wird.startPage) +
+      " · <strong>" + streakNow() + "</strong> " + T.streak + "</p></div></div>" +
+      '<div class="quiz-card"><p class="quiz-label">' + T.week + '</p><div class="wird-week">' +
+      ps.map(function (p) {
+        var isToday = p.date === today, isDone = !!wird.done[p.date];
+        return '<button type="button" class="wird-day' + (isDone ? " is-done" : "") +
+          (isToday ? " is-today" : "") + '" data-date="' + p.date + '" aria-pressed="' + isDone +
+          '"><span>' + T.dayNames[p.day] + "</span><small>" +
+          (p.surah ? esc(EN ? p.surah[2] : p.surah[1]) : p.from + "–" + p.to) +
+          "</small><b>" + (isDone ? "✓" : "") + "</b></button>";
+      }).join("") + "</div>" +
+      '<button type="button" class="quiz-start" id="wirdDone">' +
+      (wird.done[today] ? T.undone : T.done) + "</button>" +
+      '<div class="quiz-actions"><button type="button" class="quiz-repeat" id="wirdCounter">' +
+      T.counter + ': <strong id="wirdCounterN">' + counter + "</strong></button>" +
+      '<button type="button" class="quiz-repeat" id="wirdReset">' + T.reset + "</button></div>" +
+      '<div class="quiz-actions"><button type="button" class="quiz-repeat" id="wirdNew">' +
+      T.newWeek + '</button><button type="button" class="quiz-repeat" id="wirdChange">' +
+      T.change + "</button></div>" +
+      '<img class="quiz-card-preview" id="wirdCardPreview" alt="' + esc(T.share) + '" hidden>' +
+      '<div class="quiz-actions"><button type="button" class="quiz-repeat" id="wirdShare">' +
+      T.share + '</button><a class="quiz-repeat quiz-wa" id="wirdWhatsApp" href="' +
+      "https://wa.me/?text=" + encodeURIComponent(cardText(doneCount, pct)) +
+      '" target="_blank" rel="noopener noreferrer">' + T.whatsapp + "</a></div>" +
+      '<p class="quiz-ref" id="wirdShareStatus" aria-live="polite"></p>' + reminderHtml() + "</div>";
+
+    bindReminder();
+    function toggle(date) {
+      if (wird.done[date]) delete wird.done[date];
+      else { wird.done[date] = 1; if (date === today) touchStreak(); }
+      save(wird); renderWeek();
+    }
+    root.querySelectorAll(".wird-day").forEach(function (b) {
+      b.addEventListener("click", function () { toggle(b.dataset.date); });
+    });
+    document.getElementById("wirdDone").addEventListener("click", function () { toggle(today); });
+    document.getElementById("wirdCounter").addEventListener("click", function () {
+      wird.counter[today] = (wird.counter[today] || 0) + 1;
+      save(wird);
+      document.getElementById("wirdCounterN").textContent = wird.counter[today];
+    });
+    document.getElementById("wirdReset").addEventListener("click", function () {
+      wird.counter[today] = 0; save(wird);
+      document.getElementById("wirdCounterN").textContent = "0";
+    });
+    document.getElementById("wirdNew").addEventListener("click", function () {
+      var total = planPages(wird.kind);
+      if (total) wird.startPage = ((wird.startPage - 1 + total) % 604) + 1;
+      wird.weekStart = today; wird.done = {};
+      save(wird); renderWeek();
+    });
+    document.getElementById("wirdChange").addEventListener("click", renderSetup);
+    document.getElementById("wirdShare").addEventListener("click", function () {
+      var opts = cardOpts(doneCount, pct, todayP);
+      var status = document.getElementById("wirdShareStatus");
+      if (window.SakinaShareCard) {
+        window.SakinaShareCard.render(opts).then(function (blob) {
+          var img = document.getElementById("wirdCardPreview");
+          if (img) { img.src = URL.createObjectURL(blob); img.hidden = false; }
+        }).catch(function () {});
+        window.SakinaShareCard.share(opts).then(function (how) {
+          if (status) status.textContent =
+            how === "shared" ? T.shared : how === "downloaded" ? T.downloaded : "";
+        });
+      } else if (navigator.share) {
+        navigator.share({ text: opts.text }).catch(function () {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(opts.text);
+      }
+    });
+  }
+
+  if (wird && wird.kind) renderWeek(); else renderSetup();
+})();

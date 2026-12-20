@@ -1,5 +1,5 @@
 // Sakina Quran service worker: app shell, Web Push and reminder checks.
-const V = "sakina-ae8042b0";
+const V = "sakina-d9f39c41";
 // Runtime and font caches keep their names across releases so a deploy does not wipe them.
 const RT = "sakina-rt";
 const RT_MAX = 150;
@@ -18,14 +18,14 @@ const SHELL = [
   "/seo.bundle.css?v=44fa9dc9",
   "/ui-part2.css?v=c205aa96",
   "/data.js?v=57ad56ee",
-  "/app.js?v=4f3afb2f",
+  "/app.js?v=e453045c",
   "/app-core.js?v=f14ffe60",
-  "/app-loader.js?v=7d1301f1",
-  "/seo.js?v=9c1b8016",
-  "/seo-core.js?v=409e98c7",
+  "/app-loader.js?v=92111285",
+  "/seo.js?v=dd4c7432",
+  "/seo-core.js?v=34f493d3",
   "/analytics.js?v=11a73d1b",
   "/pwa.js?v=4e78c38a",
-  "/reminders.js?v=60a269d9",
+  "/reminders.js?v=5222d147",
   "/ux-enhancements.js?v=e813db0b",
   "/ui-refresh.js?v=5d09658c",
   "/smart-audio-cache.js?v=4218a866",
@@ -192,8 +192,8 @@ self.addEventListener("push", event => {
     image: data.image || undefined,
     tag: data.tag || "sakina-quran",
     renotify: !!data.renotify,
-    dir: "rtl",
-    lang: "ar",
+    dir: data.lang === "en" ? "ltr" : "rtl",
+    lang: data.lang === "en" ? "en" : "ar",
     timestamp: data.timestamp || Date.now(),
     data: { url: data.url || "/", ...(data.data || {}) },
     actions: Array.isArray(data.actions) ? data.actions.slice(0, 2) : []
@@ -377,8 +377,8 @@ async function showReminder(event) {
     badge: "/badge-96.png",
     tag: event.tag,
     renotify: false,
-    dir: "rtl",
-    lang: "ar",
+    dir: event.lang === "en" ? "ltr" : "rtl",
+    lang: event.lang === "en" ? "en" : "ar",
     timestamp: event.at,
     data: { url: event.url, ...(event.data || {}) },
     actions: Array.isArray(event.actions) ? event.actions.slice(0, 2) : []
@@ -392,7 +392,8 @@ async function checkRemindersNow() {
   if (!prefs || !prefs.enabled) return;
   const city = REMINDER_CITIES.find(c => c.id === prefs.city) || REMINDER_CITIES[0];
   const day = dateKey(new Date(), city.tz);
-  const timings = await fetchTimings(city, day);
+  let timings = null;
+  try { timings = await fetchTimings(city, day); } catch (e) { /* wird/adhkar still due */ }
   if (!timings) return;
   const now = Date.now();
   // Wide enough that a soft reminder held back by the 15-minute quiet period is still due.
@@ -401,7 +402,7 @@ async function checkRemindersNow() {
   const events = [];
   REMINDER_PRAYERS.forEach(prayer => {
     if (!prefs.prayers || !prefs.prayers[prayer.k]) return;
-    const hhmm = cleanTime(timings[prayer.k]);
+    const hhmm = cleanTime(timings && timings[prayer.k]);
     if (!hhmm) return;
     const lead = Number(prefs.leadMinutes || 0);
     const at = zonedEpoch(day, hhmm, city.tz) - lead * 60000;
@@ -410,8 +411,16 @@ async function checkRemindersNow() {
   const adhkar = prefs.adhkar || {};
   if (adhkar.morning && adhkar.morning.enabled) events.push({ id: `adhkar:morning:${day}`, at: zonedEpoch(day, adhkar.morning.time || "07:00", city.tz), title: "سكينة قرآن · أذكار الصباح", body: "حان وقت أذكار الصباح. ابدأ يومك بذكر الله.", url: "/#adhkar", tag: `sakina-adhkar-morning-${day}` });
   if (adhkar.evening && adhkar.evening.enabled) events.push({ id: `adhkar:evening:${day}`, at: zonedEpoch(day, adhkar.evening.time || "18:00", city.tz), title: "سكينة قرآن · أذكار المساء", body: "حان وقت أذكار المساء. افتح سكينة وأكمل أذكارك.", url: "/#adhkar", tag: `sakina-adhkar-evening-${day}` });
-  const maghrib = cleanTime(timings.Maghrib);
+  const maghrib = cleanTime(timings && timings.Maghrib);
   events.push(...kahfEvents(prefs, day, city.tz, maghrib ? zonedEpoch(day, maghrib, city.tz) : 0, state));
+  if (prefs.wird && prefs.wird.enabled) {
+    const en = prefs.lang === "en";
+    events.push({ kind: "soft", id: `wird:${day}`, at: zonedEpoch(day, cleanTime(prefs.wird.time) || "08:00", city.tz),
+      title: en ? "Sakina · Your daily wird" : "سكينة قرآن · وردك اليومي",
+      body: en ? "It's time for today's Quran wird. Open your weekly plan and read today's portion."
+               : "حان وقت وردك اليومي من القرآن. افتح خطتك الأسبوعية واقرأ ورد اليوم.",
+      url: en ? "/en/weekly-wird/" : "/weekly-wird/", tag: `sakina-wird-${day}`, lang: en ? "en" : "ar" });
+  }
   for (const reminder of events) {
     if (now >= reminder.at && now - reminder.at <= grace) await showReminder(reminder);
   }

@@ -17,6 +17,8 @@ subscribe = read("supabase/functions/push-subscribe/index.ts")
 dispatch = read("supabase/functions/push-dispatch/index.ts")
 config = read("supabase/config.toml")
 client = read("push-config.js")
+reminders = read("reminders.js")
+sw = read("sw-core.js")
 
 checks = {
     "push-subscribe/index.ts": [
@@ -26,6 +28,8 @@ checks = {
         'origin_not_allowed',
         'push_subscriptions',
         'failure_count',
+        'validWird',
+        'wird: validWird(x.wird)',
     ],
     "push-dispatch/index.ts": [
         'npm:@supabase/supabase-js@2.118.0',
@@ -34,6 +38,8 @@ checks = {
         'x-cron-secret',
         'push_subscriptions',
         'push_reminder_deliveries',
+        'prefs.wird?.enabled',
+        'wird:${day}',
     ],
     "supabase/config.toml": [
         '[functions.push-subscribe]',
@@ -60,6 +66,14 @@ for label, needles in checks.items():
 for forbidden in ('x-sakina-cron-secret', 'Deno.env.get("CRON_SECRET")', 'push_delivery_log'):
     if forbidden in dispatch:
         errors.append(f"push-dispatch/index.ts: stale deployment contract token {forbidden!r}")
+
+for label, text, needles in (
+    ("reminders.js", reminders, ["data-wird", "data-wird-time", "`wird:${day}`"]),
+    ("sw-core.js", sw, ["prefs.wird.enabled", "`wird:${day}`"]),
+):
+    for needle in needles:
+        if needle not in text:
+            errors.append(f"{label}: missing daily-wird token {needle!r}")
 
 if errors:
     print("Push QA failed:")

@@ -2,7 +2,8 @@
  "_meta": {
   "source": "OpenDua dataset v0.0.5 (https://opendua.org), by Ihsan Labs at the Human Development Fund. Based on Hisn al-Muslim by Sa'id ibn Ali ibn Wahf al-Qahtani. OpenDua editorial text and dataset structure are licensed CC BY 4.0. OpenDua makes no ownership claim over the underlying religious texts.",
   "method": "Each English translation/transliteration matched to the Arabic text already on Sakina by normalized-text similarity >=0.80, or manually verified as the same Hisn al-Muslim chapter entry (istikhara, food, dreams). Unmatched fragments carry no translation rather than a guessed one. Quranic surahs 112-114 use Pickthall via Tanzil, as on the surah pages.",
-  "fetched": "2026-12-17"
+  "fetched": "2026-12-17",
+  "expansion_2026_12_20": "English for the 12 new Hisn categories from OpenDua catalogue v0.0.5 (https://opendua.org/v0.0.5/catalogue.json, fetched 2026-12-20), matched by chapter+order; translation joins narration/instruction text with dua translations in step order; transliteration only for pure-recitation entries. dua-for-deceased text 6 has no OpenDua entry and carries no translation. Quranic categories use Pickthall verbatim from this repo, no transliteration."
  },
  "categories": {
   "waking-up": [
@@ -596,6 +597,448 @@
     "translation": "None has the right to be worshipped except Allah, alone, without partner, to Him belongs all sovereignty and praise, and He is over all things omnipotent.",
     "transliteration": "Lā ilāha illā llāhu, waḥdahu lā sharīka lahu, lahu l-mulku walahu l-ḥamdu wahuwa ʿalā kulli shayʾin qadīr",
     "entry": "entry-000093"
+   }
+  ],
+  "opening-dua": [
+   {
+    "translation": "O Allah, distance me from my sins just as You have distanced The East from The West, O Allah, purify me of my sins as a white robe is purified of filth, O Allah, cleanse me of my sins with snow, water, and ice.",
+    "transliteration": "Allāhumma bāʿid baynī wa bayna khaṭāyāya kamā bāʿadta bayna l-mashriqi wa-l-maghribi, allāhumma naqqinī min khaṭāyāya kamā yunaqqā ath-thawbu l-ʾabyaḍu mina ad-danasi, allāhumma ighsilny min khaṭāyāya, bi-ath-thalji wa-l-mʾi wa-l-barad",
+    "entry": "entry-000027",
+    "title_en": "Invocations for the beginning of the prayer"
+   },
+   {
+    "translation": "How perfect You are O Allah, and I praise You. Blessed be Your name, and lofty is Your position and none has the right to be worshipped except You.",
+    "transliteration": "Subḥnaka llāhumma wa bi-ḥamdika, wa tabraka ismuka, wa taʿālā jadduka, walā ilāha ghayruk",
+    "entry": "entry-000028",
+    "title_en": "Invocations for the beginning of the prayer"
+   },
+   {
+    "translation": "I have turned my face sincerely towards He who has brought forth the heavens and the Earth and I am not of those who associate others with Allah. Indeed my prayer, my sacrifice, my life and my death are for Allah, Lord of the worlds, no partner has He, with this I am commanded and I am of the Muslims. O Allah, You are the Sovereign, none has the right to be worshipped except You. You are my Lord and I am Your servant, I have wronged my own soul and have acknowledged my sin, so forgive me all my sins for no one forgives sins except You. Guide me to the best of characters for none can guide to it other than You, and deliver me from the worst of characters for none can deliver me from it other than You. Here I am, in answer to Your call, happy to serve you. All good is within Your hands and evil does not stem from You. I exist by your will and will return to you. Blessed and High are You, I seek Your forgiveness and repent unto You.",
+    "transliteration": "Wajjahtu wajhiya lilladhī faṭara as-samawāti wa-l-ʾarḍa ḥanīfā wamā anā mina l-mushrikīna, inna ṣalātī, wa nusukī, wa maḥyāya, wa mamātī li-llāhi rabbi l-ʿālamīna, lā sharīka lahu wa bi-dhālika umirtu wa anā mina l-muslimīn. allāhumma anta l-maliku lā ilāha illā anta, anta rabbī wa anā ʿabduka, ẓalamtu nafsī wa iʿtaraftu bi-dhanbī fa ighfir lī dhunūby jamīʿā innahu lā yaghfiru adh-dhunwba illā ant. wa ihdinī li-aḥsani l-ʾakhlqi lā yahdī li-aḥsanih illā anta, wa iṣrif ʿannī sayyiʾahā, lā yaṣrifu ʿannī sayyiʾahā illā anta, labbayka wa saʿdayka, wa-l-khayru kulluhu bi-yadayka, wa ash-sharru laysa ilayka, anā bika wa ilayka, tabrakta wa taʿālayta, astaghfiruka wa atwbu ilayk",
+    "entry": "entry-000029",
+    "title_en": "Invocations for the beginning of the prayer"
+   },
+   {
+    "translation": "O Allah, Lord of Jibra-eel, Meeka-eel and Israfeel great angles, Creator of the heavens and the Earth, Knower of the seen and the unseen. You are the arbitrator between Your servants in that which they have disputed. Guide me to the truth by Your leave, in that which they have differed, for verily You guide whom You will to a straight path.",
+    "transliteration": "Allāhumma rabba jibrāʾīla, wa mīkāʾīla, wa isrāfīla, fāṭira as-samawāti wa-l-ʾarḍi, ʿālima l-ghaybi wa ash-shahādati anta taḥkumu bayna ʿibādika fīmā kānū fīhi yakhtalifūn. ihdinī limā ikhtulifa fīhi mina l-ḥaqqi bi-idhnika innaka tahdī man tashāʾu ilā ṣirāṭin mustaqym",
+    "entry": "entry-000030",
+    "title_en": "Invocations for the beginning of the prayer"
+   },
+   {
+    "translation": "Allah is Most Great. Much praise is for Allah. I declare the perfection of Allah in the early morning and in the late afternoon. I take refuge with Allah from the devil, from his pride, his poetry and his madness.",
+    "transliteration": "Allāhu akbaru ka-bi-yrā Wa-l-ḥamdu li-llāhi ka-thīrā Wa subḥāna llāhi bukratan wa aṣīlā Aʿūdhu bi-llāhi mina ash-shayṭāni: min nafkhihi, wa nafthihi, wa hamzih",
+    "entry": "entry-000031",
+    "title_en": "Invocations for the beginning of the prayer"
+   },
+   {
+    "translation": "O Allah, to You belongs all praise, You are the Light of the heavens and the Earth and all that is within them. To You belongs all praise, You are the Sustainer of the heavens and the Earth and all that is within them. To You belongs all praise. You are Lord of the heavens and the Earth and all that is within them. To You belongs all praise and the kingdom of the heavens and the Earth and all that is within them. To You belongs all praise, You are the King of the heavens and the Earth and to You belongs all praise. You are The Truth, Your promise is true, your Word is true, and the Day in which we will encounter You is true, the Garden of Paradise is true and the Fire is true, and the Prophets are true, Muhammad is true and the Final Hour is true. O Allah, unto You I have submitted, and upon You I have relied, and in You I have believed, and to You I have turned in repentance, and over You I have disputed, and to You I have turned for judgment. So forgive me for what has come to pass of my sins and what will come to pass, and what I have hidden and what I have made public. You are Al-Muqaddim and Al-Mu-akhkhir. None has the right to be worshipped except You, You are my Deity, none has the right to be worshipped except You.",
+    "transliteration": "Allāhumma laka l-ḥamdu, anta nūru as-samawāti wa-l-ʾarḍi waman fīhinna, walaka l-ḥamdu anta qayyimu as-samawāti wa-l-ʾarḍi waman fīhinna, walaka l-ḥamdu anta rabbu as-samawti wa-l-ʾarḍi waman fīhinna walaka l-ḥamdu laka mulku as-samawāti wa-l-ʾarḍi waman fīhinna walaka l-ḥamdu anta maliku as-samawāti wa-l-ʾarḍi walaka l-ḥamdu anta l-ḥaqqu, wa waʿduka l-ḥaqqu, wa qawluka l-ḥaqqu, wa li-qʾuka l-ḥaqqu, wa-l-jannatu ḥaqqun, wa an-nāru ḥaqqun, wa an-nabiyyūna ḥaqqun, wa mḥammadun ṣallā llāh ʿalayhi wa sallam ḥaqqun, wa as-sʿatu ḥaqqun allāhumma laka aslamtu, wa ʿalayka tawakkaltu, wabika āmantu, wa ilayka anabtu, wabika khṣamtu, wa ilayka ḥkamt. fa ighfir lī mā qaddamtu, wamā akhkhartu, wamā asrartu, wamā aʿlantu anta l-muqaddimu, wa anta l-muʾakhkhiru lā ilāha illā anta anta ilahī lā ilāha illā ant",
+    "entry": "entry-000032",
+    "title_en": "Invocations for the beginning of the prayer"
+   }
+  ],
+  "dua-in-sujud": [
+   {
+    "translation": "How perfect my Lord is, The Most High.’",
+    "transliteration": "Subḥāna rabbiya l-ʾaʿlā",
+    "entry": "entry-000041",
+    "title_en": "Invocations during Sujood"
+   },
+   {
+    "translation": "How perfect You are O Allah, our Lord, and I praise You. O Allah, forgive me.",
+    "transliteration": "Subḥānaka llāhumma rabbanā wa bi-ḥamdika, allāhumma ighfir lī",
+    "entry": "entry-000042",
+    "title_en": "Invocations during Sujood"
+   },
+   {
+    "translation": "Perfect and Holy He is, Lord of the angles and the Rooh i.e. Jibra-eel.",
+    "transliteration": "Subwḥun, quddūsun, rabbu l-malāʾikati wa ar-rūḥ",
+    "entry": "entry-000043",
+    "title_en": "Invocations during Sujood"
+   },
+   {
+    "translation": "O Allah, unto You I have prostrated and in You I have believed, and unto You I have submitted. My face has prostrated before He Who created it and fashioned it, and brought forth its faculties of hearing and seeing. Blessed is Allah, the Best of creators.",
+    "transliteration": "Allāhumma laka sajadtu wabika āmantu, walaka aslamtu, sajada wajhiya lilladhī khalaqahu, wa ṣawwarahu, washaqqa samʿahu wa baṣarahu, tabāraka llāhu aḥsnu l-khāliqyn",
+    "entry": "entry-000044",
+    "title_en": "Invocations during Sujood"
+   },
+   {
+    "translation": "How perfect He is, The Possessor of total power, sovereignty, magnificence and grandeur.",
+    "transliteration": "Subḥāna dhī l-jabarūti, wa-l-malakūti, wa-l-kibriyāʾi, wa-l-ʿaẓamah",
+    "entry": "entry-000045",
+    "title_en": "Invocations during Sujood"
+   },
+   {
+    "translation": "O Allah, forgive me all of my sins, the small and great of them, the first and last of them, and the seen and hidden of them.",
+    "transliteration": "Allāhumma ighfir lī dhanbī kullahu: diqqahu wa jillahu, wa awwalahu wa ākhirahu, wa ʿalāniyyatahu wa sirrah",
+    "entry": "entry-000046",
+    "title_en": "Invocations during Sujood"
+   },
+   {
+    "translation": "O Allah, I take refuge within Your pleasure from Your displeasure and within Your pardon from Your punishment, and I take refuge in You from You. I cannot enumerate Your praise, You are as You have praised Yourself.",
+    "transliteration": "Allāhumma innī aʿūdhu bi-riḍāka min sakhaṭika, wa bi-muʿāfātika min ʿuqwbatika, wa aʿūdhu bika minka, lā uḥṣī thanāʾan ʿalayka, anta kamā athnayta ʿalā nafsik",
+    "entry": "entry-000047",
+    "title_en": "Invocations during Sujood"
+   }
+  ],
+  "dua-after-tashahhud": [
+   {
+    "translation": "O Allah, I take refuge in You from the punishment of the grave, from the torment of the Fire, from the trials and tribulations of life and death and from the evil affliction of Al-Maseeh Ad-Dajjal.",
+    "transliteration": "Allāhumma innī aʿūdhu bika min ʿadhābi l-qabri, wamin ʿadhābi jahannama, wamin fitnati l-maḥyā wa-l-mamāti, wamin sharri fitnati l-masīḥi ad-dajjāl",
+    "entry": "entry-000055",
+    "title_en": "Invocations after the final Tash-ahhud and before ending the prayer"
+   },
+   {
+    "translation": "O Allah, I take refuge in You from the punishment of the grave, and I take refuge in You from the temptation and trial of Al-Maseeh Ad-Dajjal, and I take refuge in You from the trials and tribulations of life and death. O Allah, I take refuge in You from sin and debt.",
+    "transliteration": "Allāhumma innī aʿwdhu bika min ʿadhābi l-qabri, wa aʿwdhu bika min fitnati l-masīḥi ad-dajjāli, wa aʿwdhu bika min fitnati l-maḥyā wa-l-mamāt. allāhumma innī aʿwdhu bika mina l-maʾthami wa-l-maghram",
+    "entry": "entry-000056",
+    "title_en": "Invocations after the final Tash-ahhud and before ending the prayer"
+   },
+   {
+    "translation": "O Allah, I have indeed oppressed my soul excessively and none can forgive sin except You, so forgive me a forgiveness from Yourself and have mercy upon me. Surely, You are The Most-Forgiving, The Most-Merciful.",
+    "transliteration": "Allāhumma innī ẓalamtu nafsī ẓulman ka-thīran, walā yaghfiru adh-dhunwba illā anta, fa ighfir lī maghfiratan min ʿindika wa irḥamnī, innaka anta l-ghafwru ar-raḥīm",
+    "entry": "entry-000057",
+    "title_en": "Invocations after the final Tash-ahhud and before ending the prayer"
+   },
+   {
+    "translation": "O Allah, forgive me for those sins which have come to pass as well as those which shall come to pass, and those I have committed in secret as well as those I have made public, and where I have exceeded all bounds as well as those things about which You are more knowledgeable. You are Al-Muqaddim and Al-Mu-akhkhir. None has the right to be worshipped except You.",
+    "transliteration": "Allāhumma ighfir lī mā qaddamtu, wamā akhkhartu, wamā asrartu, wamā aʿlantu, wamā asraftu, wamā anta aʿlamu bihi minnī. anta l-muqaddimu, wa anta l-muʾakhkhiru lā ilāha illā ant",
+    "entry": "entry-000058",
+    "title_en": "Invocations after the final Tash-ahhud and before ending the prayer"
+   },
+   {
+    "translation": "O Allah, help me to remember You, to thank You, and to worship You in the best of manners.",
+    "transliteration": "Allāhumma aʿinnī ʿalā dhikrika, wa shukrika, wa ḥusni ʿibdatik",
+    "entry": "entry-000059",
+    "title_en": "Invocations after the final Tash-ahhud and before ending the prayer"
+   },
+   {
+    "translation": "O Allah, I take refuge in You from miserliness and cowardice, I take refuge in You lest I be returned to the worst of lives “i.e. old age, being weak, incapable and in a state of fear”, and I take refuge in You from the trials and tribulations of this life and the punishment of the grave.",
+    "transliteration": "Allāhumma innī aʿūdhu bika mina l-bukhli, wa aʿwdhu bika mina l-jubni, wa aʿūdhu bika min an uradda ilā ardhali l-ʿumuri, wa aʿūdhu bika min fitnati ad-dunyā wa ʿadhābi l-qabr",
+    "entry": "entry-000060",
+    "title_en": "Invocations after the final Tash-ahhud and before ending the prayer"
+   },
+   {
+    "translation": "O Allah, I ask You to grant me Paradise and I take refuge in You from the Fire.",
+    "transliteration": "Allāhumma innī asʾaluka l-jannata wa aʿūdhu bika mina an-nār",
+    "entry": "entry-000061",
+    "title_en": "Invocations after the final Tash-ahhud and before ending the prayer"
+   },
+   {
+    "translation": "O Allah, by Your knowledge of the unseen and Your power over creation, keep me alive so long as You know such life to be good for me and take me if You know death to be better for me. O Allah, make me fearful of You whether in secret or in public and I ask You to make me true in speech, in times of pleasure and anger. I ask you to make me moderate in times of wealth and poverty and I ask You for everlasting bliss and joy which will never cease. I ask You to make me pleased with what You have decreed and for an easy life after death. I ask You for the sweetness of looking upon Your Face and a longing to encounter You in a manner which does not entail a calamity which will bring about harm nor a trial which will cause deviation. O Allah, beautify us with the adornment of faith and make us of those who guide and are rightly guided.",
+    "transliteration": "Allāhumma bi-ʿilmika l-ghayba wa qudratika ʿalā l-khalqi aḥyinī mā ʿalimta l-ḥayāta khayran lī, wa tawaffanī idhā ʿalimta l-wafāta khayran lī, allāhumma innī asʾaluka khashyataka fī l-ghaybi wa ash-shahādati, wa asʾaluka ka-limata l-ḥaqqi fī ar-riḍā wa-l-ghaḍabi, wa asʾaluka l-qaṣda fī l-ghinā wa-l-faqri, wa asʾaluka naʿīman lā yanfadu, wa asʾaluka qurrata ʿaynin lā tanqaṭiʿu, wa asʾaluka ar-riḍā baʿda l-qaḍāʾi, wa asʾaluka barda l-ʿayshi baʿda l-mawti, wa asʾaluka ladhdhata an-naẓari ilā wajhika, wa ash-shawqa ilā li-qʾika fī ghayri ḍarrāʾa muḍirratin, walā fitnatin muḍillatin, allāhumma zayyinā bi-zīnati l-ʾīmāni, wa ijʿalnā hudātan muhtadīn",
+    "entry": "entry-000062",
+    "title_en": "Invocations after the final Tash-ahhud and before ending the prayer"
+   },
+   {
+    "translation": "O Allah, I ask You O Allah, as You are The One, The Only, AS-Samad, The One who begets not, nor was He begotten and there is none like unto Him that You forgive me my sins for verily You are The Oft-Forgiving, Most-Merciful.",
+    "transliteration": "Allāhumma innī asʾaluka yā llāhu bi-annaka l-wāḥidu l-ʾaḥadu aṣ-ṣamadu alladhī lam yalid walam ywlad, walam yakn lahu kufūan aḥadun, an taghfira lī dhunūbī innaka anta l-ghafūru ar-raḥīm",
+    "entry": "entry-000063",
+    "title_en": "Invocations after the final Tash-ahhud and before ending the prayer"
+   },
+   {
+    "translation": "O Allah, I ask You as unto You is all praise, none has the right to be worshipped except You, alone, without partner. You are the Benefactor. O Originator of the heavens and the Earth, O Possessor of majesty and honour, O Ever Living, O Self-Subsisting and Supporter of all, verily I ask You for Paradise and I take refuge with You from the Fire.",
+    "transliteration": "Allāhumma innī asʾaluka biʾanna laka l-ḥamda lā ilāha illā anta waḥdaka lā sharīka laka, al-mannānu, yā badīʿa as-samawāti wa-l-ʾarḍi yā dhā l-jalāli wa-l-ʾikrāmi, yā ḥayyu yā qayyūmu innī asʾaluka l-jannata wa aʿūdhu bika mina an-nār",
+    "entry": "entry-000064",
+    "title_en": "Invocations after the final Tash-ahhud and before ending the prayer"
+   },
+   {
+    "translation": "O Allah, I ask You, as I bear witness that You are Allah, none has the right to be worshipped except You, The One, AS-Samad Who begets not nor was He begotten and there is none like unto Him.",
+    "transliteration": "Allāhumma innī asʾaluka bi-annay ashhadu annaka anta llāhu lā ilāha illā anta l-ʾaḥadu aṣ-ṣamadu alladhī lam yalid walam yūlad walam yakun lahu kufūan aḥad",
+    "entry": "entry-000065",
+    "title_en": "Invocations after the final Tash-ahhud and before ending the prayer"
+   }
+  ],
+  "dua-for-newborn-children": [
+   {
+    "translation": "May Allah bless the child granted to you, enable you to thank the Giver, allow the child to reach maturity, and bless you with the child’s dutifulness. The parent replies: May Allah bless you and shower His blessings upon you, reward you with goodness, grant you a similar blessing, and make your reward abundant.",
+    "transliteration": null,
+    "entry": "entry-000145",
+    "title_en": "Congratulations for new parents and how they should respond"
+   },
+   {
+    "translation": "Ibn ʿAbbas related that the Messenger of Allah used to commend Al-Hasan and Al-Husayn to Allah’s protection, saying: I commend you two to the protection of Allah’s perfect words from every devil, vermin, and every evil eye.",
+    "transliteration": null,
+    "entry": "entry-000146",
+    "title_en": "How to seek Allah's protection for children"
+   }
+  ],
+  "dua-for-marriage": [
+   {
+    "translation": "May Allah bless for you your spouse and bless you, and may He unite both of you in goodness.",
+    "transliteration": "Bāraka llāhu laka, wa bāraka ʿalayka, wa jamaʿa baynakumā fī khayr",
+    "entry": "entry-000190",
+    "title_en": "Invocation for the groom"
+   },
+   {
+    "translation": "when you marry a woman or buy a maidservant, you should say: O Allah, I ask You for the goodness within her and the goodness that you have made her inclined towards, and I take refuge with You from the evil within her and the evil that you have made her inclined towards. and if you buy a camel, then you should take hold of it’s hump and say likewise.",
+    "transliteration": null,
+    "entry": "entry-000191",
+    "title_en": "The groom’s supplication on the wedding night or when buying an animal"
+   }
+  ],
+  "dua-for-deceased": [
+   {
+    "translation": "O Allah, forgive and have mercy upon him, excuse him and pardon him, and make honourable his reception. Expand his entry, and cleanse him with water, snow, and ice, and purify him of sin as a white robe is purified of filth. Exchange his home for a better home, and his family for a better family, and his spouse for a better spouse. Admit him into the Garden, protect him from the punishment of the grave and the torment of the Fire.",
+    "transliteration": "Allāhumma ighfir lahu wa irḥamhu, wa ʿāfihi, wa iʿfu ʿanhu, wa akrim nuzulahu, wa wassiʿ mudkhalahu, wa ighsilhu bi-l-māʾi wa ath-thalji wa-l-baradi, wa naqqihi mina l-khaṭāyā kamā naqqayta ath-thawba l-ʾabyaḍa mina ad-danasi, wa abdilhu dāran khayran min dārihi, wa ahlan khayran min ahlihi, wa zawjā khayran min zawjihi, wa adkhilhu l-jannata, wa aʿidhhu min ʿadhābi l-qabri wa ʿadhābi an-nār",
+    "entry": "entry-000156",
+    "title_en": "Invocations for the dead in the Funeral prayer"
+   },
+   {
+    "translation": "O Allah, forgive our living and our dead, those present and those absent, our young and our old, our males and our females. O Allah, whom amongst us You keep alive, then let such a life be upon Islam, and whom amongst us You take unto Yourself, then let such a death be upon faith. O Allah, do not deprive us of his reward and do not let us stray after him.",
+    "transliteration": "Allāhumma ighfir li-ḥayyinā wa mayyitinā, wa shāhidinā wa ghāʾibinā, wa ṣaghīrinā wa ka-byrinā, wa dhakarinā wa unthānā. allāhumma man aḥyaytahu minnā fa aḥyihi ʿalā l-ʾislāmi, waman tawaffaytahu minnā fa tawaffahu ʿalā l-ʾīmāni, allāhumma lā taḥrimnā ajrahu, walā tuḍillanā baʿdah",
+    "entry": "entry-000157",
+    "title_en": "Invocations for the dead in the Funeral prayer"
+   },
+   {
+    "translation": "O Allah, so-and-so is under Your care and protection so protect him from the trial of the grave and torment of the Fire. Indeed You are faithful and truthful. Forgive and have mercy upon him, surely You are The Oft-Forgiving, The Most-Merciful.",
+    "transliteration": "Allāhumma inna fulāna bna fulānin fī dhimmatika, wa ḥabli jiwārika, faqihi min fitnati l-qabri, wa ʿadhābi an-nāri, wa anta ahlu l-wafāʾi wa-l-ḥaqqi, fa ighfir lahu wa irḥamhu innaka anta l-ghafūru ar-raḥīm",
+    "entry": "entry-000158",
+    "title_en": "Invocations for the dead in the Funeral prayer"
+   },
+   {
+    "translation": "O Allah, Your servant and the son of Your maidservant is in need of Your mercy and You are without need of his punishment. If he was righteous then increase his reward and if he was wicked then look over his sins.",
+    "transliteration": "Allāhumma ʿabduka wa ibnu amatika iḥtāja ilā raḥmatika, wa anta ghaniyyun ʿan ʿadhābihi, in kāna muḥsinan fazid fī ḥasanātihi, waʾin kāna musīʾan fa tajāwaz ʿanh",
+    "entry": "entry-000159",
+    "title_en": "Invocations for the dead in the Funeral prayer"
+   },
+   {
+    "translation": "O Allah, protect him from the punishment of the grave.",
+    "transliteration": "Allāhumma aʿidhhu min ʿadhābi l-qabr",
+    "entry": "entry-000160",
+    "title_en": "Invocations for a child in the Funeral prayer"
+   },
+   {
+    "translation": null,
+    "transliteration": null,
+    "entry": null,
+    "title_en": "Invocations for a child in the Funeral prayer"
+   },
+   {
+    "translation": "O Allah, make him for us a precursor,a forerunner and a cause of reward",
+    "transliteration": "Allāhumma ijʿalhu lanā fa raṭan, wa salafan, wa ajrā",
+    "entry": "entry-000161",
+    "title_en": "Invocations for a child in the Funeral prayer"
+   }
+  ],
+  "dua-breaking-fast": [
+   {
+    "translation": "The thirst has gone and the veins are quenched, and reward is confirmed, if Allah wills.",
+    "transliteration": "Dhahaba aẓ-ẓamaʾu wa ibtallati l-ʿurūqu, wa thabata l-ʾajru in shāʾa llāh",
+    "entry": "entry-000176",
+    "title_en": "Invocations for breaking the fast"
+   },
+   {
+    "translation": "O Allah, I ask You by Your mercy which envelopes all things, that You forgive me.",
+    "transliteration": "Allāhumma innī asʾaluka bi-raḥmatika allatī wa siʿat kulla shayʾin an taghfira lī",
+    "entry": "entry-000177",
+    "title_en": "Invocations for breaking the fast"
+   },
+   {
+    "translation": "May the fasting break their fast in your home, and may the dutiful and pious eat your food, and may the angles send prayers upon you.",
+    "transliteration": "Afṭara ʿindakumu aṣ-ṣāʾimūna, wa akala ṭaʿāmakumu l-ʾabrāru, wa ṣallat ʿalaykumu l-malāʾikah",
+    "entry": "entry-000184",
+    "title_en": "Invocation for a family who invites you to break your fast with them"
+   }
+  ],
+  "dua-for-rain-seeking": [
+   {
+    "translation": "O Allah, send upon us helpful, wholesome and healthy rain, beneficial not harmful rain, now, not later.",
+    "transliteration": "Allāhumma isqinā ghaythan mughīthan marīʾan marīʿan, nāfiʿan ghayra ḍārrin, ʿājilan ghayra ājil",
+    "entry": "entry-000169",
+    "title_en": "Some invocations for rain"
+   },
+   {
+    "translation": "O Allah, relieve us, O Allah, relieve us, O Allah, relieve us.",
+    "transliteration": "Allāhumma aghithnā, allāhumma aghithnā, allāhumma aghithnā",
+    "entry": "entry-000170",
+    "title_en": "Some invocations for rain"
+   },
+   {
+    "translation": "O Allah, provide water for Your servants and Your cattle, spread out Your mercy and resurrect Your dead land.",
+    "transliteration": "Allāhumma isqi ʿibādaka, wa bahāʾimaka, wa inshur raḥmataka, wa aḥyī baladaka l-mayyit",
+    "entry": "entry-000171",
+    "title_en": "Some invocations for rain"
+   }
+  ],
+  "virtues-of-tasbih": [
+   {
+    "translation": "Whoever says: How perfect Allah is and I praise Him. a hundred times during the day, his sins are wiped away, even if they are like the foam of the sea.",
+    "transliteration": null,
+    "entry": "entry-000254",
+    "title_en": "The excellence of remembering Allah"
+   },
+   {
+    "translation": "Abu Hurayrah reported that the Messenger of Allah said: ‘Whoever says: None has the right to be worshipped except Allah, alone, without partner. To Him belongs all sovereignty and praise and He is over all things omnipotent. Ten times; this is like freeing four persons from the descendants of Ishmael.",
+    "transliteration": null,
+    "entry": "entry-000255",
+    "title_en": "The excellence of remembering Allah"
+   },
+   {
+    "translation": "Aboo Hurayrah reported that the Messenger of Allah said:’ There are Two words, which are light on the tongue, heavy on the Scale and beloved to The Most Gracious: How perfect Allah is and I praise Him. How perfect Allah is, The Supreme.",
+    "transliteration": null,
+    "entry": "entry-000256",
+    "title_en": "The excellence of remembering Allah"
+   },
+   {
+    "translation": "Aboo Hurayrah reported that the Messenger of Allah said: ‘Saying: How perfect Allah is, and all praise is for Allah. None has the right to be worshipped except Allah, and Allah is the greatest. is more beloved to me than everything the sun has risen over.",
+    "transliteration": null,
+    "entry": "entry-000257",
+    "title_en": "The excellence of remembering Allah"
+   },
+   {
+    "translation": "Sa’d said: ‘We were sitting with the Messenger of Allah, and he said: ‘Are any of you unable to gain a thousand good deeds each day?’ Somebody then asked him: How does one achieve a thousand good deeds? He replied: ‘He should say: How perfect Allah is. one hundred times, for a thousand good deeds are recorded for him or a thousand bad deeds are wiped away.",
+    "transliteration": null,
+    "entry": "entry-000258",
+    "title_en": "The excellence of remembering Allah"
+   },
+   {
+    "translation": "Jabbir related that the Prophet said: ‘Whoever says: How perfect Allah is. The Supreme, and I praise Him. a palm tree is planted for him in paradise.",
+    "transliteration": null,
+    "entry": "entry-000259",
+    "title_en": "The excellence of remembering Allah"
+   },
+   {
+    "translation": "ʿAbdullah Ibn Qays related that the Prophet said to him: ‘ O ‘ʿAbdullah Ibn Qays, shall I not inform you of a treasure from the treasures of paradise?’ He then said: ‘Say: There is no might nor power except with Allah.",
+    "transliteration": null,
+    "entry": "entry-000260",
+    "title_en": "The excellence of remembering Allah"
+   },
+   {
+    "translation": "the most beloved words to Allah are four: How perfect Allah is, all praise is for Allah. None has the right to be worshipped except Allah and Allah is the greatest. it does not matter which of them you start with.",
+    "transliteration": null,
+    "entry": "entry-000261",
+    "title_en": "The excellence of remembering Allah"
+   },
+   {
+    "translation": "A Bedouin came to the Messenger of Allah and said, ‘Teach me words to say.’ He replied: There is no deity worthy of worship except Allah alone, without partner. Allah is the Greatest—supremely great. Abundant praise belongs to Allah. Glory be to Allah, Lord of the worlds. There is no power and no strength except through Allah, the Almighty, the All-Wise. The man then said, ‘These are for my Lord, but what is for me?’ He replied: O Allah, forgive me, have mercy on me, guide me, and provide for me.",
+    "transliteration": null,
+    "entry": "entry-000262",
+    "title_en": "The excellence of remembering Allah"
+   },
+   {
+    "translation": "Tariq Al-Ashjaʿee said: ‘When someone would embrace Islam, the Prophet would teach him how to perform prayer and then order him to supplicate with the following words: O Allah, forgive me, have mercy upon me, guide me, give me health and grant me sustenance.",
+    "transliteration": null,
+    "entry": "entry-000263",
+    "title_en": "The excellence of remembering Allah"
+   },
+   {
+    "translation": "The best supplication is: All praise is for Allah. And the best remembrance is: There is no deity worthy of worship except Allah.",
+    "transliteration": null,
+    "entry": "entry-000264",
+    "title_en": "The excellence of remembering Allah"
+   },
+   {
+    "translation": "The good deeds which endure are 'Glorified is Allah', and'The praise is for Allah', and'but There is none worthy of worship Allah', and'Allah is the Most Great', and'There is no power and no might except by Allah'",
+    "transliteration": null,
+    "entry": "entry-000265",
+    "title_en": "The excellence of remembering Allah"
+   }
+  ],
+  "hajj-umrah-duas": [
+   {
+    "translation": "Here I am O Allah, in response to Your call, here I am. Here I am, You have no partner, here I am. Verily all praise, grace and sovereignty belong to You. You have no partner.",
+    "transliteration": "Labbayka llāhumma labbayka, labbayka lā sharīka laka labbayka, inna l-ḥamda, wa an-niʿmata, laka wa-l-mulka, lā sharīka lak",
+    "entry": "entry-000233",
+    "title_en": "The pilgrim's announcement of his arrival for Hajj or Umrah"
+   },
+   {
+    "translation": "The Prophet PBUH used to say between the Yemeni corner and the black stone: Our Lord, give us what is good in this world and what is good in the Hereafter, and protect us from the punishment of the Fire.",
+    "transliteration": null,
+    "entry": "entry-000235",
+    "title_en": "Invocation to be recited between the Yemenite Corner and the Black Stone"
+   },
+   {
+    "translation": "When the Prophet approached Ṣafā, he recited: Indeed, Ṣafā and Marwah are among the symbols of Allah. I begin with what Allah began with. He climbed Ṣafā until he could see the Kaʿbah, faced the qiblah, and proclaimed Allah’s oneness and greatness: There is no deity worthy of worship except Allah. Allah is the Greatest. He made a personal supplication between repetitions and repeated the remembrance three times. At Marwah, he repeated the same sequence of remembrance and personal supplication.",
+    "transliteration": null,
+    "entry": "entry-000236",
+    "title_en": "Invocation to be recited while standing at Safa and Marwah"
+   },
+   {
+    "translation": "The best of supplications is the supplication on the day of ʿArafah and the best which I and the Prophets before me have said is: None has the right to be worshipped except Allah, alone, without partner. To Him belongs all praise and sovereignty and He is over all things omnipotent.",
+    "transliteration": null,
+    "entry": "entry-000237",
+    "title_en": "Invocation to be recited on the Day of Arafat"
+   },
+   {
+    "translation": "The Prophet rode his camel, Al-Qaswa, until he reached the sacred area Al-Mash aril Haraam. Then he faced the Qiblah and invoked Allah, and repeatedly said the words: Allaahu Akbar Allah is the Most Great, Allaahu Ahad Allah is One and Laa ilaaha illallaah There is none worthy of worship but Allah. He remained stationary until the sky became yellow with the dawn, and then pressed on before sunrise.",
+    "transliteration": null,
+    "entry": "entry-000238",
+    "title_en": "Supplication to be recited at the sacred area of Muzdalifah"
+   }
+  ],
+  "dua-when-difficult": [
+   {
+    "translation": "O Allah, there is no ease except in that which You have made easy, and You make the difficulty, if You wish, easy.",
+    "transliteration": "Allāhumma lā sahla illā mā jaʿaltahu sahlan, wa anta tajʿalu l-ḥazna idhā shiʾta sahlā",
+    "entry": "entry-000139",
+    "title_en": "Invocation for when you find something becoming difficult for you"
+   },
+   {
+    "translation": "Allah has decreed and what He wills, He does.",
+    "transliteration": "Qadaru llāhu wamā shāʾa faʿal",
+    "entry": "entry-000144",
+    "title_en": "Invocation for when something you dislike happens, or for when you fail to achieve what you attempt to do"
+   }
+  ],
+  "kaffarat-al-majlis": [
+   {
+    "translation": "Ibn ʿUmar said: It would be counted that the Messenger of Allah would say one hundred times at any one sitting before getting up: O my Lord, forgive me and turn towards me to accept my repentance. Verily You are The Oft-Returning. The Oft-Forgiving.",
+    "transliteration": null,
+    "entry": "entry-000195",
+    "title_en": "What to say while sitting in an assembly"
+   },
+   {
+    "translation": "How perfect You are O Allah, and I praise You. I bear witness that None has the right to be worshipped except You. I seek Your forgiveness and turn to You in repentance.",
+    "transliteration": "Subḥānaka llāhumma wa bi-ḥamdika, ashhadu an lā ilāha illā anta, astaghfiruka wa atūbu ilayk",
+    "entry": "entry-000196",
+    "title_en": "The Expiation of Assembly - Kaffaratul-Majlis"
+   }
+  ],
+  "dua-for-parents": [
+   {
+    "translation": "And lower unto them the wing of submission through mercy, and say: My Lord! Have mercy on them both as they did care for me when I was little.",
+    "transliteration": null,
+    "entry": "quran-17-24",
+    "title_en": "Surah Al-Isra 17:24"
+   },
+   {
+    "translation": "Our Lord! Forgive me and my parents and believers on the day when the account is cast.",
+    "transliteration": null,
+    "entry": "quran-14-41",
+    "title_en": "Surah Ibrahim 14:41"
+   },
+   {
+    "translation": "My Lord! Forgive me and my parents and him who entereth my house believing, and believing men and believing women, and increase not the wrong-doers in aught save ruin.",
+    "transliteration": null,
+    "entry": "quran-71-28",
+    "title_en": "Surah Nuh 71:28"
+   },
+   {
+    "translation": "And We have commended unto man kindness toward parents. His mother beareth him with reluctance, and bringeth him forth with reluctance, and the bearing of him and the weaning of him is thirty months, till, when he attaineth full strength and reacheth forty years, he saith: My Lord! Arouse me that I may give thanks for the favour wherewith Thou hast favoured me and my parents, and that I may do right acceptable unto Thee. And be gracious unto me in the matter of my seed. Lo! I have turned unto Thee repentant, and lo! I am of those who surrender (unto Thee).",
+    "transliteration": null,
+    "entry": "quran-46-15",
+    "title_en": "Surah Al-Ahqaf 46:15"
+   }
+  ],
+  "dua-for-rizq": [
+   {
+    "translation": "So he watered (their flock) for them. Then he turned aside into the shade, and said: My Lord! I am needy of whatever good Thou sendest down for me.",
+    "transliteration": null,
+    "entry": "quran-28-24",
+    "title_en": "Surah Al-Qasas 28:24"
+   },
+   {
+    "translation": "Jesus, son of Mary, said: O Allah, Lord of us! Send down for us a table spread with food from heaven, that it may be a feast for us, for the first of us and for the last of us, and a sign from Thee. Give us sustenance, for Thou art the Best of Sustainers.",
+    "transliteration": null,
+    "entry": "quran-5-114",
+    "title_en": "Surah Al-Ma'idah 5:114"
+   },
+   {
+    "translation": "And of them (also) is he who saith: \"Our Lord! Give unto us in the world that which is good and in the Hereafter that which is good, and guard us from the doom of Fire.\"",
+    "transliteration": null,
+    "entry": "quran-2-201",
+    "title_en": "Surah Al-Baqarah 2:201"
    }
   ]
  }
