@@ -94,7 +94,7 @@
     ctx.lineWidth = Math.max(1.5, r * .07); ctx.strokeStyle = L.gold; ctx.stroke();
     ctx.beginPath(); ctx.arc(x, y, r * .7, 0, Math.PI * 2); ctx.lineWidth = 1; ctx.globalAlpha = .6; ctx.stroke(); ctx.globalAlpha = 1;
     ctx.save(); ctx.direction = "rtl"; ctx.textAlign = "center"; ctx.fillStyle = L.ink;
-    ctx.font = "700 " + Math.round(r * (n.length > 2 ? .62 : .78)) + "px " + NF; ctx.fillText(n, x, y + r * .08); ctx.restore();
+    ctx.font = "700 " + Math.round(r * (n.length > 2 ? .7 : .9)) + "px " + NF; ctx.fillText(n, x, y + r * .08); ctx.restore();
   }
   function rrect(ctx, x, y, w, h, r) {
     ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
@@ -187,7 +187,7 @@
     var fs, lines, lh, mr = 0, nfs = 0, nlines = [], nlh = 0, total = 0;
     var meas = ctx.measureText.bind(ctx);
     ctx.measureText = function (t) { if (t.indexOf(NUM) < 0) return meas(t); var m = meas(t.replace(NUM, "")); return { width: m.width + mr * 2.4 }; };
-    for (fs = 72; fs >= 26; fs -= 2) {
+    for (fs = 92; fs >= 26; fs -= 2) {
       mr = fs * .5;
       ctx.direction = "rtl"; ctx.font = fs + "px " + font;
       lines = balanced(ctx, arWords, maxW); lh = fs * ratio;
