@@ -624,7 +624,7 @@ def station_cards(ctx: Ctx) -> str:
                    f'aria-label="Play {esc(st["name"])}">{PLAY_SVG}</button></div>')
     streams = data_streams()
     for sid, name, summary in EXTRA_STATIONS:
-        out.append(f'<div class="card station-card"><a hreflang="ar" href="/?station={sid}#radio"><b>{esc(name)}</b>'
+        out.append(f'<div class="card station-card"><a href="/en/?station={sid}#hero"><b>{esc(name)}</b>'
                    f'<small>{esc(summary)}</small></a><button class="station-play" type="button" '
                    f'data-play-stream="{esc(streams[sid])}" aria-pressed="false" '
                    f'aria-label="Play {esc(name)}">{PLAY_SVG}</button></div>')

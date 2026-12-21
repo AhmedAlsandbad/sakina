@@ -712,11 +712,9 @@ body:has(.vc-ov) .dz{visibility:hidden}
 html body .friday-card[hidden]{display:none!important}
 html body .friday-card .daily-dhikr{display:none}
 
-/* ===== 2026-12-21: two player looks for Ahmed to pick (data-pv on <html>) =====
-   a: "immersive" — a deep backdrop in the reciter's colour, a large cover, white
-      controls and a big white play button, like the music apps people know.
-   b: "Sakina sky" — the calm night sky of the share cards: stars, a crescent and
-      hills behind the cover, gold controls on the dark ground below. */
+/* ===== 2026-12-21: full-player look "b", picked by Ahmed (data-pv on <html>) =====
+   "Sakina sky": the calm night sky of the share cards, stars and hills behind
+   the cover, gold controls on the dark ground below. */
 html[data-pv] body #sheet.sk2{color:#fff;--ink:#fff;--dim:rgba(255,255,255,.66);--rule:rgba(255,255,255,.14)}
 html[data-pv] body #sheet.sk2 .sheet-title{color:#fff;font-size:1.5rem}
 html[data-pv] body #sheet.sk2 #shSub{color:rgba(255,255,255,.7)}
@@ -729,14 +727,7 @@ html[data-pv] body #sheet.sk2 .seek input[type=range]::-webkit-slider-runnable-t
 html[data-pv] body #sheet.sk2 .sakina-history summary{color:rgba(255,255,255,.66)}
 html[data-pv] body #sheet.sk2 input[type=range]{accent-color:#fff}
 
-html[data-pv="a"] body #sheet.sk2{background:linear-gradient(180deg,hsl(var(--sk-h,152) 42% 26%) 0%,hsl(var(--sk-h,152) 40% 12%) 52%,#06080a 100%);
   --sk-art-w:min(300px,70vw)}
-@media (max-width:600px){html[data-pv="a"] body #sheet.sk2{--sk-art-w:clamp(190px,calc((100dvh - 470px) * .82),min(330px,74vw))}}
-html[data-pv="a"] body #sheet.sk2 .sk-arch{border-radius:28px;box-shadow:0 28px 60px -22px rgba(0,0,0,.75)}
-html[data-pv="a"] body #sheet.sk2 .sheet-art.sk-art::before{opacity:0}
-html[data-pv="a"] body #sheet.sk2 #shPlay{width:84px;height:84px;background:#fff;color:#111;box-shadow:0 14px 34px -12px rgba(0,0,0,.6)}
-html[data-pv="a"] body #sheet.sk2 #shPlay svg{width:34px;height:34px}
-html[data-pv="a"] body #sheet.sk2 .eyebrow{color:rgba(255,255,255,.75)}
 
 html[data-pv="b"] body #sheet.sk2{--sk-art-w:min(250px,60vw);
   background:

@@ -1151,6 +1151,11 @@ const PHOTO_BY_FOLDER = { "mahmoud-husary": "mahmoud-khalil-al-husary", "muhamma
   "mustafa-ismail": "mostafa-ismail", "mishary-alafasy": "mishary-rashid-alafasy", "ahmad-ajmi": "ahmad-al-ajmi",
   "ahmad-naina": "ahmad-naina", "hazza-balushi": "hazza-al-balushi", "saad-ghamdi": "saad-al-ghamdi",
   "adel-kalbani": "adel-al-kalbani", "bna": "mahmoud-ali-al-banna", "muhammad-jibreel": "muhammad-jibreel" };
+/* Fallback by name, for a reciter whose audio sits in another folder than
+   the one above (e.g. a second mp3quran id for the same voice). */
+const PHOTO_BY_NAME_LIST = [["محمود علي البنا", "mahmoud-ali-al-banna"], ["محمود خليل الحصري", "mahmoud-khalil-al-husary"],
+  ["محمد صديق المنشاوي", "muhammad-siddiq-al-minshawi"], ["مصطفى إسماعيل", "mostafa-ismail"], ["أحمد نعينع", "ahmad-naina"]];
+let PHOTO_BY_NAME = null;
 function photoFolder(server) {
   try { const seg = new URL(server).pathname.split("/").filter(Boolean); return seg[0] === "audio" ? seg[1] : seg[0]; } catch (e) { return ""; }
 }
@@ -1330,8 +1335,9 @@ INIT.quran = async () => {
       moshaf: x.moshaf.filter(isHafsMoshaf).map(m => ({ id: m.id, rewaya_id: m.rewaya_id, rw: rwKey(m.name), type: mType(m.name), server: m.server, list: m.surah_list.split(",").map(Number) })) }))
       .filter(x => x.moshaf.length).concat(CUSTOM_RECITERS.filter(x => x.moshaf.every(isHafsMoshaf)).map(x => ({ ...x, n: norm(x.name) })))
       .sort((a, b) => sortKey(a.name).localeCompare(sortKey(b.name), "ar"));
+    if (!PHOTO_BY_NAME) PHOTO_BY_NAME = Object.fromEntries(PHOTO_BY_NAME_LIST.map(([n, f]) => [tight(n), f]));
     RECITERS.forEach(r => { if (!REC_PHOTOS[r.id]) for (const m of r.moshaf) { const f = PHOTO_BY_FOLDER[photoFolder(m.server)]; if (f) { REC_PHOTOS[r.id] = f; break; } }
-      r.name = (NAME_FIX[r.name.replace(/\s+/g, " ").trim()] || r.name).replace(/\s+/g, " "); const t = tight(r.name); r.fam = FAMOUS.findIndex(f => f.every(w => norm(r.name).split(" ").includes(norm(w)))); r.letter = sortKey(r.name)[0] || ""; });
+      r.name = (NAME_FIX[r.name.replace(/\s+/g, " ").trim()] || r.name).replace(/\s+/g, " "); const t = tight(r.name); if (!REC_PHOTOS[r.id] && PHOTO_BY_NAME[t]) REC_PHOTOS[r.id] = PHOTO_BY_NAME[t]; r.fam = FAMOUS.findIndex(f => f.every(w => norm(r.name).split(" ").includes(norm(w)))); r.letter = sortKey(r.name)[0] || ""; });
     $("#recCount").textContent = ard(RECITERS.length) + " قارئ";
     $("#recSearch").placeholder = "ابحث عن قارئ…";
     renderShelf(); renderSurahShelf(); renderRecs();

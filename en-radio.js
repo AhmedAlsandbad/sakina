@@ -25,7 +25,9 @@
   audio.preload = "none"; audio.hidden = true;
   document.body.appendChild(audio);
 
-  let idx = Math.max(0, cards.findIndex(c => c.dataset.st === store.get("enRadio", "cairo")));
+  /* /en/?station=abudhabi (from the English radio page) picks that station. */
+  const asked = new URLSearchParams(location.search).get("station");
+  let idx = Math.max(0, cards.findIndex(c => c.dataset.st === (asked && cards.some(k => k.dataset.st === asked) ? asked : store.get("enRadio", "cairo"))));
   let state = "idle", started = false, retries = 0, retryTimer = 0, tuneTimer = 0, wanted = false;
 
   function tune() {
