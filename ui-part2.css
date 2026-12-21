@@ -760,7 +760,8 @@ html[data-pv="b"] body #sheet.sk2 .sk-pill svg{color:#f2d595}
 html[data-pv="b"] body #sheet.sk2 .seek input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(to left,#f2d595 var(--p),rgba(255,255,255,.18) var(--p))}
 /* Reciters with no freely licensed photo: their name in the ring instead of one letter */
 .hub-mono.is-name{font-size:1rem;line-height:1.15;padding:6px;text-align:center;letter-spacing:0}
-html .rec-art.typo .typo-mono.is-name{font-size:1.5rem;line-height:1.2;padding-inline:6px;text-align:center;margin-top:30px}
+html .rec-art.typo:has(.is-name) :is(.typo-arch,.typo-rule){display:none}
+html .rec-art.typo .typo-mono.is-name{font-size:1.15rem;line-height:1.2;margin:0;max-width:84%;text-align:center;overflow-wrap:normal;word-break:keep-all}
 /* English pages: the full station list (en-stations.js) */
 .enx{margin-block:18px}
 .enx-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
