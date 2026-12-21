@@ -1979,7 +1979,46 @@ const everydayReminders = [
   "أستغفر الله العظيم الذي لا إله إلا هو الحي القيوم وأتوب إليه",
   "اللهم إني أسألك الهدى والتقى والعفاف والغنى",
   "بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم",
-  "رب اغفر لي وتب عليّ إنك أنت التواب الرحيم"
+  "رب اغفر لي وتب عليّ إنك أنت التواب الرحيم",
+  /* Dec 21: a much larger pool for the floating dhikr (Mo: not the same two or three) */
+  "لا إله إلا الله",
+  "سبحان الله وبحمده",
+  "الحمد لله رب العالمين",
+  "الله أكبر كبيرًا، والحمد لله كثيرًا، وسبحان الله بكرةً وأصيلًا",
+  "سبحان الله العظيم وبحمده",
+  "اللهم إني أسألك علمًا نافعًا، ورزقًا طيبًا، وعملًا متقبلًا",
+  "اللهم آتِ نفسي تقواها، وزكّها أنت خير من زكّاها، أنت وليّها ومولاها",
+  "اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل",
+  "ربنا اغفر لي ولوالديّ وللمؤمنين يوم يقوم الحساب",
+  "رب اشرح لي صدري ويسّر لي أمري",
+  "رب زدني علمًا",
+  "ربنا لا تزغ قلوبنا بعد إذ هديتنا وهب لنا من لدنك رحمة إنك أنت الوهاب",
+  "رب ارحمهما كما ربياني صغيرًا",
+  "حسبنا الله ونعم الوكيل",
+  "لا إله إلا الله العظيم الحليم، لا إله إلا الله رب العرش العظيم",
+  "اللهم رحمتك أرجو فلا تكلني إلى نفسي طرفة عين، وأصلح لي شأني كله",
+  "اللهم إني أسألك العفو والعافية في الدنيا والآخرة",
+  "اللهم اهدني وسدّدني",
+  "اللهم إني أسألك الجنة وأعوذ بك من النار",
+  "سبحانك اللهم وبحمدك، أشهد أن لا إله إلا أنت، أستغفرك وأتوب إليك",
+  "اللهم صلِّ على محمد وعلى آل محمد كما صليت على إبراهيم وعلى آل إبراهيم إنك حميد مجيد",
+  "ربنا تقبّل منا إنك أنت السميع العليم",
+  "ربنا ظلمنا أنفسنا وإن لم تغفر لنا وترحمنا لنكونن من الخاسرين",
+  "ربنا هب لنا من أزواجنا وذرياتنا قرة أعين واجعلنا للمتقين إمامًا",
+  "رب اجعلني مقيم الصلاة ومن ذريتي، ربنا وتقبّل دعاء",
+  "اللهم إني أعوذ بك من زوال نعمتك، وتحوّل عافيتك، وفجاءة نقمتك، وجميع سخطك",
+  "اللهم أصلح لي ديني الذي هو عصمة أمري",
+  "اللهم إني ظلمت نفسي ظلمًا كثيرًا ولا يغفر الذنوب إلا أنت، فاغفر لي مغفرةً من عندك وارحمني إنك أنت الغفور الرحيم",
+  "اللهم اكفني بحلالك عن حرامك، وأغنني بفضلك عمّن سواك",
+  "اللهم إني أعوذ بك من علم لا ينفع، ومن قلب لا يخشع",
+  "رب إني لما أنزلت إليّ من خير فقير",
+  "وأفوّض أمري إلى الله إن الله بصير بالعباد",
+  "ربنا آتنا من لدنك رحمة وهيّئ لنا من أمرنا رشدًا",
+  "اللهم إني أسألك حبك، وحب من يحبك، والعمل الذي يبلغني حبك",
+  "اللهم إني أعوذ بك من البخل والجبن",
+  "سبحان الله، والحمد لله، والله أكبر",
+  "اللهم بارك لنا فيما رزقتنا",
+  "يا ذا الجلال والإكرام"
 ];
 const fridayReminders = ["أكثر من الصلاة والسلام على النبي ﷺ", "تذكير بقراءة سورة الكهف يوم الجمعة", "أكثر من الدعاء يوم الجمعة، وتحَرَّ ساعة الإجابة", "لمن يذهب للجمعة: الاغتسال والتبكير والإنصات"];
 let reminderIndex = Math.floor(Math.random() * everydayReminders.length), reminderFriday = null;
@@ -2075,9 +2114,23 @@ document.addEventListener("visibilitychange", () => {
    dhikr box and comes sooner). Switched off from the card or the adhkar tab;
    it never shows over the full player, a dialog, the mushaf or while typing. */
 (() => {
-  const KEY = "dhikrFloat", FIRST = 10000, EVERY = 3 * 60000;
+  /* Dec 21 (Mo): spaced out so it never feels repetitive: first after
+     ~45 s, then every 4 to 9 minutes at random, and drawn from a shuffled
+     bag that only repeats once every dhikr has shown (kept across visits). */
+  const KEY = "dhikrFloat", FIRST = 45000, gap = () => (4 + Math.random() * 5) * 60000;
   let on = store.get(KEY, true), timer = 0, hideT = 0, el = null, txt = null, bar = null;
-  let idx = Math.floor(Math.random() * everydayReminders.length);
+  let idx = 0;
+  function draw() {
+    const list = reminderList();
+    let seen = store.get("dzSeen", []); if (!Array.isArray(seen)) seen = [];
+    let pool = list.filter(t => !seen.includes(t));
+    if (!pool.length) { seen = []; pool = list.slice(); }
+    const last = seen[seen.length - 1];
+    if (pool.length > 1) pool = pool.filter(t => t !== last);
+    const t = pool[Math.floor(Math.random() * pool.length)];
+    seen.push(t); store.set("dzSeen", seen.slice(-200));
+    return t;
+  }
   const stay = t => Math.min(12000, 6500 + t.length * 55);
   const toggle = $("#dhikrFloatToggle");
   function setOn(v) { on = v; store.set(KEY, on); if (toggle) toggle.checked = on; if (on) schedule(6000); else { clearTimeout(timer); hide(); } }
@@ -2113,11 +2166,10 @@ document.addEventListener("visibilitychange", () => {
   }
   function show() {
     if (!el) build();
-    const list = reminderList(); idx = (idx + 1) % list.length;
-    fill(list[idx]);
+    fill(draw());
     el.hidden = false; void el.offsetWidth; el.classList.add("in");
   }
-  function next() { const list = reminderList(); idx = (idx + 1) % list.length; fill(list[idx]); }
+  function next() { fill(draw()); }
   function hide() {
     clearTimeout(hideT);
     if (!el || el.hidden) return;
@@ -2125,7 +2177,7 @@ document.addEventListener("visibilitychange", () => {
     setTimeout(() => { if (!el.classList.contains("in")) el.hidden = true; }, dhikrCalm() ? 0 : 420);
   }
   function schedule(ms) { clearTimeout(timer); if (on) timer = setTimeout(tick, ms); }
-  function tick() { if (busy()) return schedule(30000); show(); schedule(EVERY); }
+  function tick() { if (busy()) return schedule(30000); show(); schedule(gap()); }
   document.addEventListener("visibilitychange", () => { if (document.hidden) hide(); });
   schedule(FIRST);
 })();
@@ -2411,9 +2463,9 @@ window.sakinaApp = {
   suwar: () => SUWAR
 };
 { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=ef671170"; document.head.appendChild(l);
-  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=45064a1f"; t.async = true; document.head.appendChild(t); }
+  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=869b1f28"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=5a83ccc0"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=2908307c"; h.async = true; document.head.appendChild(h); }
 
 /* boot */
 /* Don't force "#radio" into a clean URL: radio is the default view, so a
