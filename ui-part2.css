@@ -706,3 +706,8 @@ html body #v-radio .friday-card .daily-dhikr{display:none}
 @media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .dz.in .dz-ic{animation:dzRing .9s .25s cubic-bezier(.3,1.6,.5,1) both}}
 @keyframes dzRing{0%{transform:rotate(0)}25%{transform:rotate(-12deg)}50%{transform:rotate(9deg)}75%{transform:rotate(-4deg)}100%{transform:none}}
 body:has(.vc-ov) .dz{visibility:hidden}
+/* the English home's floating dhikr: Arabic with its meaning under it */
+.dz-en .dz-tx{text-align:right}
+.dz-mean{margin:2px 0 0;color:var(--dim);font-size:.8rem;line-height:1.45}
+html body .friday-card[hidden]{display:none!important}
+html body .friday-card .daily-dhikr{display:none}
