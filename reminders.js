@@ -229,6 +229,21 @@
     if (permission() !== "granted") return "saved";
     return readJSON(PUSH_STATE, "") === "ok" ? "on" : "partial";
   }
+  // Why registering this device for closed-app reminders failed, in plain words, with a short
+  // code the person can send us. The stage comes from pwa.js (SakinaPWA.lastPushError).
+  function pushFailText() {
+    const err = window.SakinaPWA && window.SakinaPWA.lastPushError ? window.SakinaPWA.lastPushError() : null;
+    const stage = err && err.stage, detail = err && err.detail ? String(err.detail) : "";
+    let why;
+    if (stage === "subscribe") why = isIOS
+      ? T("الآيفون ما سمحش بتسجيل الجهاز. اضغط «حاول تاني»، ولو فضلت كده افتح الإعدادات ثم الإشعارات ثم سكينة، واتأكد إن «السماح بالإشعارات» شغال.", "Your iPhone did not let Sakina register this device. Press “Try again”. If it still fails, open Settings, then Notifications, then Sakina, and check that Allow Notifications is on.")
+      : T("المتصفح ما سمحش بتسجيل الجهاز. اضغط «حاول تاني»، ولو فضلت كده اتأكد إن الإشعارات مسموحة لسكينة في إعدادات المتصفح.", "Your browser did not let Sakina register this device. Press “Try again”. If it still fails, check that notifications are allowed for Sakina in your browser settings.");
+    else if (stage === "no_sw") why = T("خدمة التنبيهات في الجهاز ما اشتغلتش. اقفل سكينة خالص وافتحه تاني من الأيقونة، وبعدين اضغط «حاول تاني».", "The device's reminder service did not start. Close Sakina completely, open it again from its icon, then press “Try again”.");
+    else if (stage === "network") why = T("ماقدرناش نوصل لسيرفر التنبيهات. اتأكد من النت واضغط «حاول تاني».", "Could not reach the reminder server. Check your connection and press “Try again”.");
+    else if (stage === "server") why = T("سيرفر التنبيهات رد بخطأ، والمشكلة عندنا مش في جهازك. ابعتلنا الكود اللي تحت.", "The reminder server returned an error. The problem is on our side, not your device. Please send us the code below.");
+    else why = T("تسجيل الجهاز للتنبيهات وهو مقفول ما نجحش. اضغط «حاول تاني».", "This device could not be registered for reminders while Sakina is closed. Press “Try again”.");
+    return stage ? why + " " + T("الكود: ", "Code: ") + stage + (detail ? " · " + detail : "") : why;
+  }
   function setStatus(el, state, title, text) {
     const box = el.querySelector("[data-status]");
     if (!box) return;
@@ -248,7 +263,7 @@
   function showDeviceState(el) {
     const s = deviceState();
     if (s === "on") { setStatus(el, "ok", T("التنبيهات مفعّلة على هذا الجهاز.", "Reminders are on for this device."), T("جهازك مسجّل لتنبيهات وسكينة مقفول، وتعمل دائمًا وسكينة مفتوح. لو لم يصلك تنبيه في موعده فافتح سكينة مرة وتحقق من إذن الإشعارات.", "This device is registered for reminders while Sakina is closed, and they always work while Sakina is open. If one does not arrive on time, open Sakina once and check the notification permission.")); setNext(el, "test"); }
-    else if (s === "partial") { setStatus(el, "warn", T("الإعدادات محفوظة، والتنبيهات شغالة وسكينة مفتوح بس.", "Settings are saved, but reminders only work while Sakina is open."), T("تسجيل الجهاز للتنبيهات وهو مقفول ما نجحش. اضغط «حاول تاني».", "This device could not be registered for reminders while Sakina is closed. Press “Try again”.")); setNext(el, "retry"); }
+    else if (s === "partial") { setStatus(el, "warn", T("الإعدادات محفوظة، والتنبيهات شغالة وسكينة مفتوح بس.", "Settings are saved, but reminders only work while Sakina is open."), pushFailText()); setNext(el, "retry"); }
     else if (s === "saved") { setStatus(el, "warn", T("الإعدادات محفوظة، لكن التنبيهات مش مفعّلة على الجهاز.", "Settings are saved, but reminders are not on for this device."), permissionText()); setNext(el, ""); }
     else { setStatus(el, "info", "", permissionText()); setNext(el, permission() === "granted" ? "test" : ""); }
   }
@@ -374,6 +389,10 @@
   async function saveFromModal(el) {
     const btn = el.querySelector("[data-save]");
     const label = btn.textContent;
+    // iPhone and Safari only create a push subscription inside the tap itself, so it starts here,
+    // before anything is awaited.
+    const PWA = window.SakinaPWA;
+    let pending = permission() === "granted" && PWA && PWA.startPushSubscribe ? PWA.startPushSubscribe() : null;
     try {
       // The settings are saved first, whatever happens next with the device.
       const prefs = collectFromModal(el);
@@ -391,8 +410,9 @@
         track("reminders_saved", { device: "not_allowed", permission: permission() });
         return;
       }
+      if (!pending && PWA && PWA.startPushSubscribe) pending = PWA.startPushSubscribe();
+      const remote = await syncRemote(prefs, pending);
       await syncToWorker(prefs);
-      const remote = await syncRemote(prefs);
       writeJSON(PUSH_STATE, remote ? "ok" : "failed");
       await registerPeriodicSync();
       scheduleForeground(prefs);
@@ -412,7 +432,7 @@
     savePrefs(prefs);
     clearTimers();
     await syncToWorker(prefs);
-    await syncRemote(prefs);
+    await syncRemote(prefs, null, true);
     const reg = await getRegistration();
     if (reg && "periodicSync" in reg) {
       try { await reg.periodicSync.unregister("sakina-reminders"); } catch (e) {}
@@ -446,9 +466,9 @@
     const cfg = window.SAKINA_PUSH_CONFIG || {};
     if (worker) worker.postMessage({ type: "REMINDER_PREFS", prefs, subscribeEndpoint: cfg.subscribeEndpoint || "" });
   }
-  async function syncRemote(prefs) {
+  async function syncRemote(prefs, pending, onlyExisting) {
     if (window.SakinaPWA && typeof window.SakinaPWA.syncPushPreferences === "function") {
-      try { return (await window.SakinaPWA.syncPushPreferences(prefs)) === true; } catch (e) {}
+      try { return (await window.SakinaPWA.syncPushPreferences(prefs, pending, onlyExisting)) === true; } catch (e) {}
     }
     return false;
   }
@@ -647,7 +667,7 @@
       syncToWorker(prefs);
       if ("Notification" in window && Notification.permission === "granted") {
         registerPeriodicSync();
-        syncRemote(prefs).then(ok => { writeJSON(PUSH_STATE, ok ? "ok" : "failed"); refreshBell(); });
+        syncRemote(prefs, null, true).then(ok => { writeJSON(PUSH_STATE, ok ? "ok" : "failed"); refreshBell(); });
         scheduleForeground(prefs);
       }
     }

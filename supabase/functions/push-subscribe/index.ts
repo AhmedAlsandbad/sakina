@@ -59,6 +59,9 @@ Deno.serve(async (req: Request) => {
     if (origin && !ALLOWED.has(origin)) return new Response(null, { status: 403 });
     return new Response(null, { status: 204, headers: cors(origin) });
   }
+  // GET ?health=1: a read-only check of the push setup (tables and server keys present, the
+  // public key in use, when a reminder was last sent). It returns no subscription data.
+  if (req.method === "GET" && new URL(req.url).searchParams.get("health") === "1") return health(origin);
   if (req.method !== "POST") return new Response(JSON.stringify({ error: "method_not_allowed" }), { status: 405, headers: cors(origin) });
   if (!origin || !ALLOWED.has(origin)) return new Response(JSON.stringify({ error: "origin_not_allowed" }), { status: 403, headers: cors(origin) });
 
@@ -96,7 +99,32 @@ Deno.serve(async (req: Request) => {
   const { error } = await db.from("push_subscriptions").upsert(row, { onConflict: "endpoint" });
   if (error) {
     console.error("push-subscribe db error", error.code, error.message);
-    return new Response(JSON.stringify({ error: "database_error" }), { status: 500, headers: cors(origin) });
+    // The Postgres error code (for example 42703, a missing column) lets the site show the cause.
+    return new Response(JSON.stringify({ error: "database_error", code: error.code || "" }), { status: 500, headers: cors(origin) });
   }
   return new Response(JSON.stringify({ ok: true, enabled: row.enabled }), { status: 200, headers: cors(origin) });
 });
+
+async function health(origin: string | null) {
+  const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!supabaseUrl || !serviceKey) return new Response(JSON.stringify({ ok: false, error: "server_config" }), { status: 500, headers: cors(origin) });
+  const db = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
+  const subs = await db.from("push_subscriptions").select("endpoint,p256dh,auth,expiration_time,preferences,timezone,locale,enabled,failure_count,updated_at,last_seen_at").limit(0);
+  const cfg = await db.from("push_server_config").select("vapid_public_key,vapid_private_key,vapid_subject,cron_secret").eq("id", "primary").maybeSingle();
+  const last = await db.from("push_reminder_deliveries").select("sent_at").eq("status", "sent").order("sent_at", { ascending: false }).limit(1).maybeSingle();
+  const c = cfg.data as Record<string, string> | null;
+  const subject = c && typeof c.vapid_subject === "string" ? c.vapid_subject : "";
+  const out = {
+    ok: !subs.error && !cfg.error && !!c && !!c.vapid_public_key && !!c.vapid_private_key && !!c.cron_secret,
+    subscriptions_table: subs.error ? `error ${subs.error.code || ""} ${subs.error.message || ""}`.trim().slice(0, 160) : "ok",
+    server_config: cfg.error ? `error ${cfg.error.code || ""}` : c ? "ok" : "missing",
+    vapid_public_key: c ? c.vapid_public_key || "" : "",
+    vapid_private_key: !!(c && c.vapid_private_key),
+    vapid_subject_kind: subject.startsWith("mailto:") ? "mailto" : subject.startsWith("https://") ? "https" : subject ? "other" : "missing",
+    cron_secret: !!(c && c.cron_secret),
+    deliveries_table: last.error ? `error ${last.error.code || ""}` : "ok",
+    last_sent_at: last.data ? (last.data as Record<string, string>).sent_at || null : null,
+  };
+  return new Response(JSON.stringify(out), { status: 200, headers: cors(origin) });
+}
