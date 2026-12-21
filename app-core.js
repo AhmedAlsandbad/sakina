@@ -1979,7 +1979,7 @@ document.addEventListener("visibilitychange", () => {
   }
   function busy() {
     const a = document.activeElement;
-    return document.hidden || !$("#sheet").hidden || document.querySelector(".st-modal.show") || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== "checkbox");
+    return document.hidden || !$("#sheet").hidden || document.querySelector(".st-modal.show, .vc-ov") || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== "checkbox");
   }
   function fill(t) {
     txt.textContent = t;

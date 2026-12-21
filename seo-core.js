@@ -407,7 +407,7 @@
      the first tap), and on the morning/evening pages share a link to the
      full recording's page on IslamHouse (Ahmed's pick, 2026-12-21). */
   (function adhkarShare() {
-    if (!/^\/(en\/)?adhkar\//.test(location.pathname)) return;
+    if (!/\/adhkar\/./.test(location.pathname)) return;
     const SHARE_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
     const LINK_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
     let cardP = null;
@@ -441,7 +441,7 @@
       });
     });
     const REC = { morning: "https://islamhouse.com/ar/audios/92368/", evening: "https://islamhouse.com/ar/audios/327603/" };
-    const which = (location.pathname.match(/\/adhkar\/(morning|evening)\/?$/) || [])[1];
+    const which = (location.pathname.match(/\/adhkar\/(morning|evening)\/?(?:index\.html)?$/) || [])[1];
     const audioBox = which && [...document.querySelectorAll(".seo-content .box")].find(b => b.querySelector("audio[src*='islamhouse']"));
     if (audioBox) {
       const b = document.createElement("button");
