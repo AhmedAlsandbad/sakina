@@ -2299,9 +2299,9 @@ window.sakinaApp = {
   surahStartPage: SURAH_START_PAGE
 };
 { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=ef671170"; document.head.appendChild(l);
-  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=c2530bf4"; t.async = true; document.head.appendChild(t); }
+  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=45064a1f"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=c62644c7"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=5a83ccc0"; h.async = true; document.head.appendChild(h); }
 
 /* boot */
 /* Don't force "#radio" into a clean URL: radio is the default view, so a

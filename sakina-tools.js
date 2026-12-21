@@ -841,14 +841,15 @@
       return fetch("https://api.alquran.cloud/v1/ayah/" + s + ":" + a + "/ar.muyassar").then(function (r) { return r.ok ? r.json() : null; })
         .then(function (d) { return d && d.data && d.data.text || ""; }).catch(function () { return ""; });
     }
-    function open(s, a) {
+    function open(s, a, o) {
+      o = o || {};
       try { app.loadQuranFont(); } catch (e) {}
       Promise.all([quran(), loadCard(), tafsir(s, a)]).then(function (r) {
         var d = r[0], card = r[1], text = d.ayahs[s - 1] && d.ayahs[s - 1][a - 1]; if (!text) throw new Error("no ayah");
         if (a === 1 && s !== 1 && s !== 9) text = text.replace(/^بِسْمِ [^ ]+ [^ ]+ [^ ]+\s*/, "");
         var name = surahName(d, s);
-        card.open({ kind: "ayah", lang: "ar", title: "سورة " + name, text: text, num: a, ref: name + " · الآية " + ard(a), quran: true,
-          note: r[2] || "", noteLabel: "مع التفسير الميسر", file: "sakina-" + s + "-" + a,
+        card.open({ kind: "ayah", lang: "ar", title: (o.daily ? "آية اليوم · " : "") + "سورة " + name, text: text, num: a, ref: name + " · الآية " + ard(a), quran: true,
+          note: r[2] || "", noteLabel: "مع التفسير الميسر", file: (o.daily ? "sakina-ayah-of-the-day-" : "sakina-") + s + "-" + a,
           track: function (n, p) { track(n.replace(/^ayah_image/, "ayah_image"), Object.assign({ surah: s, ayah: a }, p || {})); } });
       }).catch(function () { toast("تعذّر تجهيز الصورة الآن"); });
     }
