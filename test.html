@@ -1,0 +1,23 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&display=swap">
+<style>body{margin:0;background:#333;padding:8px;font-family:sans-serif}img{width:100%;display:block;margin:0 0 10px}</style></head><body>
+<div id="out"></div>
+<script src="verse-card.js"></script>
+<script>
+const q=new URLSearchParams(location.search);
+const cases={
+ ayah:{kind:"ayah",lang:"ar",title:"سورة الفتح",text:"هُوَ ٱلَّذِىٓ أَنزَلَ ٱلسَّكِينَةَ فِى قُلُوبِ ٱلْمُؤْمِنِينَ لِيَزْدَادُوٓا۟ إِيمَٰنًا مَّعَ إِيمَٰنِهِمْ ۗ وَلِلَّهِ جُنُودُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ ۚ وَكَانَ ٱللَّهُ عَلِيمًا حَكِيمًا",num:4,ref:"الفتح · الآية ٤",quran:true,note:"هو الله الذي أنزل الطمأنينة في قلوب المؤمنين بالله ورسوله يوم الحديبية فسكنت، ورسخ اليقين فيها؛ ليزدادوا تصديقًا لله واتباعًا لرسوله مع تصديقهم واتباعهم."},
+ dhikr:{kind:"dhikr",lang:"ar",title:"سيد الاستغفار",text:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",count:"مرة واحدة",ref:"صحيح البخاري · أذكار الصباح"},
+ short:{kind:"dhikr",lang:"ar",title:"سبحان الله وبحمده",text:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",count:"١٠٠ مرة",ref:"صحيح مسلم · أذكار الصباح"},
+ en:{kind:"ayah",lang:"en",title:"Surah Al-Fath",text:"هُوَ ٱلَّذِىٓ أَنزَلَ ٱلسَّكِينَةَ فِى قُلُوبِ ٱلْمُؤْمِنِينَ لِيَزْدَادُوٓا۟ إِيمَٰنًا مَّعَ إِيمَٰنِهِمْ",num:4,ref:"Surah Al-Fath · ayah 4",quran:true,note:"He it is Who sent down peace of reassurance into the hearts of the believers that they might add faith unto their faith."}
+};
+document.fonts.load('48px "Amiri Quran"',"بسم").then(()=>document.fonts.load('700 40px "Amiri"',"بسم")).then(()=>document.fonts.load('40px "Amiri"',"بسم")).then(()=>{
+ const looks=(q.get("looks")||"mushaf,emerald,night").split(","), keys=(q.get("c")||"ayah,dhikr,short,en").split(","), sz=q.get("size")||"post";
+ keys.forEach(k=>looks.forEach(l=>{localStorage.setItem("sakinaVerseCard",JSON.stringify({look:l,size:sz,note:q.get("note")==="1"}));}));
+ const out=document.getElementById("out");
+ keys.forEach(k=>looks.forEach(l=>{ window.__pref&&0; localStorage.setItem("sakinaVerseCard",JSON.stringify({look:l,size:sz,note:q.get("note")==="1"})); }));
+ window.render=(k,l)=>{};
+ // draw uses internal pref: re-load module per look via setPref hook
+ keys.forEach(k=>looks.forEach(l=>{ sakinaVerseCard._pref(l,sz,q.get("note")==="1"); const im=new Image(); im.src=sakinaVerseCard.draw(cases[k]).toDataURL("image/jpeg",.85); out.appendChild(im); }));
+});
+</script></body></html>
