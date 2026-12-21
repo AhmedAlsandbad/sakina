@@ -341,7 +341,7 @@
       img.addEventListener("click", () => {
         img.disabled = true;
         const go = () => window.sakinaVerseCard.open({ kind: "ayah", lang: "en", title: "Surah " + ay.name, text: ay.ar, num: ay.a, quran: true,
-          ref: "Surah " + ay.name + " · ayah " + ay.a, note: ay.en, file: "sakina-" + ay.s + "-" + ay.a,
+          ref: "Surah " + ay.name + " · ayah " + ay.a, note: String(ay.en).replace(/[\s,;:-]+$/, ""), file: "sakina-" + ay.s + "-" + ay.a,
           track: (n, p) => { if (window.sakinaTrack) window.sakinaTrack(n, Object.assign({ surah: ay.s, ayah: ay.a, lang: "en" }, p || {})); } });
         const done = () => { img.disabled = false; };
         if (window.sakinaVerseCard) { go(); done(); return; }
