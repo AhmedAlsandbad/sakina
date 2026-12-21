@@ -863,12 +863,62 @@
     var bar = $(".st-tafsir-acts", panel);
     if (!bar) {
       bar = html("div", "st-tafsir-acts qs-acts");
-      bar.innerHTML = '<button type="button" class="chip" data-act="listen">استمع من هنا</button><button type="button" class="chip" data-act="memo">كرّر للحفظ</button><button type="button" class="chip" data-act="share">صورة للمشاركة</button>';
+      bar.innerHTML = '<button type="button" class="chip" data-act="words" aria-expanded="false">كلمة بكلمة</button><button type="button" class="chip" data-act="listen">استمع من هنا</button><button type="button" class="chip" data-act="memo">كرّر للحفظ</button><button type="button" class="chip" data-act="share">صورة للمشاركة</button>';
       var txt = $("#tafsirText", panel); panel.insertBefore(bar, txt ? txt.nextSibling : null);
-      bar.addEventListener("click", function (ev) { var b = ev.target.closest("[data-act]"); if (b) ayahAction(b.dataset.act, +bar.dataset.s, +bar.dataset.a); });
+      bar.addEventListener("click", function (ev) {
+        var b = ev.target.closest("[data-act]"); if (!b) return;
+        if (b.dataset.act === "words") { Words.toggle(panel, b, +bar.dataset.s, +bar.dataset.a); return; }
+        ayahAction(b.dataset.act, +bar.dataset.s, +bar.dataset.a);
+      });
     }
     bar.dataset.s = d.surah; bar.dataset.a = d.ayah;
+    Words.close(panel);
   });
+
+  /* Word by word (Quran.com API): tap a word to hear it (audio.qurancdn.com)
+     and see how it is read in Latin letters and its meaning in English.
+     Quran.com has no Arabic word meanings, so the English stays labelled. */
+  var Words = (function () {
+    var cache = {}, audio = null;
+    function close(panel) {
+      var box = $(".wbw", panel); if (box) box.remove();
+      var b = $('[data-act="words"]', panel); if (b) b.setAttribute("aria-expanded", "false");
+    }
+    function toggle(panel, btn, s, a) {
+      if ($(".wbw", panel)) { close(panel); return; }
+      btn.setAttribute("aria-expanded", "true");
+      var box = html("div", "wbw", '<p class="wbw-note dim">جارٍ تحميل الكلمات…</p>');
+      btn.parentNode.after(box);
+      var key = s + ":" + a;
+      (cache[key] ? Promise.resolve(cache[key]) :
+        fetch("https://api.quran.com/api/v4/verses/by_key/" + key + "?words=true&word_fields=text_uthmani")
+          .then(function (r) { if (!r.ok) throw Error("wbw"); return r.json(); })
+          .then(function (d) { cache[key] = (d.verse && d.verse.words || []).filter(function (w) { return w.char_type_name === "word"; }); return cache[key]; }))
+        .then(function (words) {
+          if (!box.isConnected) return;
+          box.innerHTML = '<div class="wbw-words" role="list">' + words.map(function (w, i) {
+            return '<button type="button" class="wbw-w" role="listitem" data-i="' + i + '" lang="ar">' + esc(w.text_uthmani || w.text || "") + "</button>";
+          }).join("") + '</div><p class="wbw-out" aria-live="polite"><span class="dim">اضغط أي كلمة تسمع نطقها وتشوف معناها.</span></p><small class="dim wbw-src">الكلمات ونطقها: Quran.com</small>';
+          box.querySelector(".wbw-words").addEventListener("click", function (ev) {
+            var b = ev.target.closest(".wbw-w"); if (!b) return;
+            var w = words[+b.dataset.i]; if (!w) return;
+            box.querySelectorAll(".wbw-w").forEach(function (x) { x.classList.toggle("on", x === b); });
+            var tr = w.transliteration && w.transliteration.text, mean = w.translation && w.translation.text;
+            box.querySelector(".wbw-out").innerHTML = '<b lang="ar">' + esc(w.text_uthmani || "") + "</b>" +
+              (tr ? ' <span class="wbw-tr" lang="en" dir="ltr">' + esc(tr) + "</span>" : "") +
+              (mean ? '<span class="wbw-mean">المعنى بالإنجليزية: <span lang="en" dir="ltr">' + esc(mean) + "</span></span>" : "");
+            if (w.audio_url) {
+              if (!audio) audio = new Audio();
+              audio.src = "https://audio.qurancdn.com/" + w.audio_url;
+              audio.play().catch(function () {});
+            }
+            track("word_by_word", { surah: s, ayah: a });
+          });
+        })
+        .catch(function () { if (box.isConnected) box.innerHTML = '<p class="wbw-note dim">تعذّر تحميل الكلمات الآن. تحقق من الاتصال وجرّب تاني.</p>'; });
+    }
+    return { toggle: toggle, close: close };
+  })();
 
   /* =========================================================
      Offline surahs: the listener saves a surah on purpose and it plays

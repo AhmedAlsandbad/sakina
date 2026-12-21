@@ -1113,7 +1113,13 @@ const CUSTOM_RECITERS = [
       6: "الأنعام 36-54", 10: "يونس 47-70", 12: "يوسف 53-70", 15: "الحجر 49-91", 16: "النحل 12-26",
       17: "الإسراء 23-49", 19: "مريم 1-29", 25: "الفرقان 21-43 نسخة أفضل", 26: "الشعراء 121-180",
       28: "القصص 1-22", 30: "الروم 1-27 نسخة أفضل", 33: "الأحزاب 1-19", 38: "ص 21-43",
-      47: "محمد 1-24 نسخة أخرى", 54: "القمر 1-40", 60: "الممتحنة 1-12 نسخة كاملة" }) }] }
+      47: "محمد 1-24 نسخة أخرى", 54: "القمر 1-40", 60: "الممتحنة 1-12 نسخة كاملة" }) }] },
+  /* Added 2026-12-21 at Mo's request. archive.org item "hamza-moaz":
+     114 files 001-114.mp3, Hafs murattal, third-party upload with no
+     license stated; flagged on /sources/, removed on any rights request. */
+  { id: -112, name: "حمزة معاذ", moshaf: [{ id: -1121, rewaya_id: 1, rw: "حفص عن عاصم", type: "مرتل",
+    server: "https://archive.org/download/hamza-moaz/",
+    list: Array.from({ length: 114 }, (_, i) => i + 1) }] }
 ];
 /* A clip moshaf from { surah: file name without .mp3 }: the sorted surah
    list plus the URL-encoded file for each surah. */
@@ -1812,20 +1818,72 @@ function renderMushaf() {
   });
   pageHost.append(list);
 }
+/* Tafsir books: the Muyassar (Al Quran Cloud, cached per surah) plus five
+   classical books from the Quran.com API, fetched per ayah. The choice is
+   kept (sakina:tafsirBook). Quran.com text carries a few <span> marks for
+   quoted ayahs; it is parsed as inert HTML and only its text is shown. */
+const TAFSIR_BOOKS = [
+  { id: "muyassar", name: "الميسر", title: "التفسير الميسّر", src: "مجمع الملك فهد عبر Al Quran Cloud" },
+  { id: "saadi", name: "السعدي", title: "تفسير السعدي", qc: 91 },
+  { id: "ibnkathir", name: "ابن كثير", title: "تفسير ابن كثير", qc: 14 },
+  { id: "tabari", name: "الطبري", title: "تفسير الطبري", qc: 15 },
+  { id: "qurtubi", name: "القرطبي", title: "تفسير القرطبي", qc: 90 },
+  { id: "baghawi", name: "البغوي", title: "تفسير البغوي", qc: 94 }
+];
+let tafsirBook = TAFSIR_BOOKS.some(b => b.id === store.get("tafsirBook", "muyassar")) ? store.get("tafsirBook", "muyassar") : "muyassar";
+let tafsirAt = null;
+const tafsirMem = new Map();
+function tafsirBooksBar() {
+  const panel = $("#tafsirPanel"); let bar = panel.querySelector(".tafsir-books");
+  if (!bar) {
+    bar = document.createElement("div"); bar.className = "tafsir-books"; bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "اختيار التفسير");
+    bar.innerHTML = TAFSIR_BOOKS.map(b => `<button type="button" class="chip" data-book="${b.id}">${b.name}</button>`).join("");
+    panel.querySelector("h3").after(bar);
+    bar.addEventListener("click", e => {
+      const b = e.target.closest("[data-book]"); if (!b || b.dataset.book === tafsirBook) return;
+      tafsirBook = b.dataset.book; store.set("tafsirBook", tafsirBook); track("tafsir_book", { book: tafsirBook });
+      if (tafsirAt) loadTafsirText(tafsirAt.surah, tafsirAt.ayah);
+    });
+  }
+  bar.querySelectorAll("[data-book]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.book === tafsirBook)));
+  const book = TAFSIR_BOOKS.find(b => b.id === tafsirBook);
+  panel.querySelector("h3").textContent = book.title;
+  const src = panel.querySelector("small");
+  if (src) { src.hidden = false; src.textContent = "المصدر: " + (book.src || "Quran.com"); }
+}
+async function loadTafsirText(surah, ayah) {
+  const request = ++tafsirRequest, out = $("#tafsirText"), book = TAFSIR_BOOKS.find(b => b.id === tafsirBook);
+  tafsirBooksBar();
+  out.textContent = "جارٍ تحميل " + book.title + "…";
+  const head = "سورة " + surah + " · الآية " + ard(ayah) + " · ";
+  try {
+    let text = "";
+    if (!book.qc) {
+      const data = await getJSON("https://api.alquran.cloud/v1/surah/" + surah + "/ar.muyassar", "c:tafsir:" + surah, 720);
+      const a = data.data.ayahs.find(x => x.numberInSurah === ayah); text = a ? a.text : "";
+    } else {
+      /* Long books (Ibn Kathir, Tabari) stay in memory only, so they never fill localStorage. */
+      const key = book.qc + ":" + surah + ":" + ayah;
+      let d = tafsirMem.get(key);
+      if (!d) { const r = await fetch("https://api.quran.com/api/v4/tafsirs/" + book.qc + "/by_ayah/" + surah + ":" + ayah); if (!r.ok) throw Error("tafsir"); d = await r.json(); tafsirMem.set(key, d); if (tafsirMem.size > 40) tafsirMem.delete(tafsirMem.keys().next().value); }
+      const doc = new DOMParser().parseFromString("<div>" + String(d && d.tafsir && d.tafsir.text || "") + "</div>", "text/html");
+      text = (doc.body.textContent || "").replace(/\s+\n/g, "\n").trim();
+    }
+    if (request !== tafsirRequest) return;
+    out.textContent = text ? head + text : "هذا التفسير ليس فيه كلام عن هذه الآية بمفردها، جرّب الآية اللي قبلها أو تفسيرًا آخر.";
+  } catch (_) { if (request === tafsirRequest) out.textContent = "تعذّر تحميل التفسير. تحقق من الاتصال وجرّب مرة أخرى."; }
+}
 async function showTafsir(surah, ayah, shape) {
   if (!(surah >= 1 && surah <= 114 && ayah >= 1 && ayah <= 286)) return;
-  track("tafsir_open", { surah: surah, ayah: ayah });
+  track("tafsir_open", { surah: surah, ayah: ayah, book: tafsirBook });
   try { document.dispatchEvent(new CustomEvent("sakina:ayahselect", { detail: { surah, ayah } })); } catch (e) {}
-  const request = ++tafsirRequest, panel = $("#tafsirPanel");
+  try { window.sakinaMarkDay && window.sakinaMarkDay(); } catch (e) {}
+  const panel = $("#tafsirPanel");
   $$(".ayahPolygon").forEach(p => p.setAttribute("fill-opacity", "0"));
   shape.setAttribute("fill", "#7d9768"); shape.setAttribute("fill-opacity", ".3");
-  panel.classList.add("tafsir-open"); $("#tafsirText").textContent = "جارٍ تحميل التفسير…";
-  try {
-    const data = await getJSON("https://api.alquran.cloud/v1/surah/" + surah + "/ar.muyassar", "c:tafsir:" + surah, 720);
-    if (request !== tafsirRequest) return;
-    const a = data.data.ayahs.find(x => x.numberInSurah === ayah);
-    $("#tafsirText").textContent = a ? "سورة " + surah + " · الآية " + ard(ayah) + " · " + a.text : "التفسير غير متاح لهذه الآية.";
-  } catch (_) { if (request === tafsirRequest) $("#tafsirText").textContent = "تعذّر تحميل التفسير. تحقق من الاتصال واضغط الآية مجددًا."; }
+  panel.classList.add("tafsir-open");
+  tafsirAt = { surah, ayah };
+  loadTafsirText(surah, ayah);
 }
 $("#pagePrev").onclick = () => { currentPage = Math.max(1, currentPage - (wideReader.matches ? 2 : 1)); renderMushaf(); };
 $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wideReader.matches ? 2 : 1)); renderMushaf(); };
