@@ -202,7 +202,7 @@
         url = `${origin}/?reciter=${item.rec}&moshaf=${item.moshaf}&surah=${item.n}` + (t ? `&t=${t}` : "") + "#quran";
       }
     } else if (key.startsWith("r:")) {
-      url = origin + "/ruqyah/";
+      url = origin + "/AhmedAlsandbad/sakina/preview-share-1/ruqyah/";
     } else if (key.startsWith("fatiha")) {
       url = origin + "/";
     }
