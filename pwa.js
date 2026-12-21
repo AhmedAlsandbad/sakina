@@ -75,20 +75,61 @@
 
   async function getRegistration() {
     if (!("serviceWorker" in navigator) || !(location.protocol === "https:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) return null;
-    if (!registrationPromise) registrationPromise = navigator.serviceWorker.register("/sw.js", { scope: "/" }).then(reg => { if (window.sakinaWatchSw) window.sakinaWatchSw(reg); return navigator.serviceWorker.ready; }).catch(e => { if (window.sakinaReportError) window.sakinaReportError("sw_register", e && e.message, "sw.js", 0); return null; });
+    if (!registrationPromise) registrationPromise = navigator.serviceWorker.register("/sw.js", { scope: "/" }).then(reg => { if (window.sakinaWatchSw) window.sakinaWatchSw(reg); return withTimeout(navigator.serviceWorker.ready, 10000); }).then(reg => { readyReg = reg || null; return readyReg; }).catch(e => { pushError("no_sw", e && (e.name || e.message)); if (window.sakinaReportError) window.sakinaReportError("sw_register", e && e.message, "sw.js", 0); registrationPromise = null; return null; });
     return registrationPromise;
   }
-  function base64ToUint8Array(value) { const padding = "=".repeat((4 - value.length % 4) % 4); const base64 = (value + padding).replace(/-/g, "+").replace(/_/g, "/"); const raw = atob(base64); return Uint8Array.from([...raw].map(c => c.charCodeAt(0))); }
-  async function subscribeRemotePush(reg, preferences) {
+  // iPhone and Safari only create a push subscription inside a tap. The registration is kept
+  // ready from page load, so a tap can call subscribe() before anything else is awaited.
+  let readyReg = null;
+  function withTimeout(promise, ms) { return Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), ms))]); }
+  const PUSH_ERROR = "sakina:push-error";
+  function pushError(stage, detail) {
+    try { if (stage) localStorage.setItem(PUSH_ERROR, JSON.stringify({ stage, detail: String(detail || "").slice(0, 80), at: Date.now() })); else localStorage.removeItem(PUSH_ERROR); } catch (e) {}
+  }
+  function lastPushError() { try { return JSON.parse(localStorage.getItem(PUSH_ERROR) || "null"); } catch (e) { return null; } }
+  function startPushSubscribe() {
     const cfg = window.SAKINA_PUSH_CONFIG || {};
-    if (!cfg.vapidPublicKey || !cfg.subscribeEndpoint || !reg || !("pushManager" in reg) || !("Notification" in window) || Notification.permission !== "granted") return false;
+    if (!readyReg || !("pushManager" in readyReg) || !cfg.vapidPublicKey || !("Notification" in window) || Notification.permission !== "granted") return null;
+    let p;
+    try { p = readyReg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: base64ToUint8Array(cfg.vapidPublicKey) }); } catch (e) { p = Promise.reject(e); }
+    p.catch(() => {});
+    return p;
+  }
+  function base64ToUint8Array(value) { const padding = "=".repeat((4 - value.length % 4) % 4); const base64 = (value + padding).replace(/-/g, "+").replace(/_/g, "/"); const raw = atob(base64); return Uint8Array.from([...raw].map(c => c.charCodeAt(0))); }
+  async function subscribeRemotePush(reg, preferences, pending, onlyExisting) {
+    const cfg = window.SAKINA_PUSH_CONFIG || {};
+    if (!cfg.vapidPublicKey || !cfg.subscribeEndpoint) { pushError("config", "missing"); return false; }
+    if (!("Notification" in window) || Notification.permission !== "granted") { pushError("permission", "Notification" in window ? Notification.permission : "unsupported"); return false; }
+    if (!reg || !("pushManager" in reg)) { pushError("no_sw", reg ? "no_push_manager" : "no_registration"); return false; }
+    const key = base64ToUint8Array(cfg.vapidPublicKey);
+    let sub = null;
     try {
-      let sub = await reg.pushManager.getSubscription();
-      if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: base64ToUint8Array(cfg.vapidPublicKey) });
-      const payload = { subscription: sub.toJSON ? sub.toJSON() : sub, preferences: preferences || null, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone, locale: navigator.language || "ar" };
-      const res = await fetch(cfg.subscribeEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-      if (!res.ok) throw new Error(String(res.status)); track("push_subscribed", { status: "success" }); return true;
-    } catch (e) { track("push_subscribed", { status: "failed" }); return false; }
+      sub = pending ? await pending : await reg.pushManager.getSubscription();
+      // Outside a tap (page load, worker message) only an existing subscription is refreshed.
+      if (!sub && onlyExisting) return false;
+      if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+    } catch (e) {
+      // A subscription made with an older server key blocks a new one: drop it and subscribe again.
+      if (e && e.name === "InvalidStateError") {
+        try { const old = await reg.pushManager.getSubscription(); if (old) await old.unsubscribe(); sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key }); } catch (e2) { e = e2; sub = null; }
+      }
+      if (!sub) { pushError("subscribe", e && (e.name || e.message)); track("push_subscribed", { status: "failed", stage: "subscribe", error: String(e && (e.name || e.message) || "").slice(0, 60) }); return false; }
+    }
+    const payload = { subscription: sub.toJSON ? sub.toJSON() : sub, preferences: preferences || null, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone, locale: navigator.language || "ar" };
+    let stage = "", detail = "";
+    for (let attempt = 0; attempt < 2; attempt++) {
+      if (attempt) await new Promise(r => setTimeout(r, 1500));
+      try {
+        const res = await fetch(cfg.subscribeEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+        if (res.ok) { pushError(""); try { localStorage.setItem("sakina:push-state", JSON.stringify("ok")); } catch (e) {} track("push_subscribed", { status: "success" }); return true; }
+        let body = null; try { body = await res.json(); } catch (e) {}
+        stage = "server"; detail = res.status + (body && body.error ? " " + body.error : "") + (body && body.code ? " " + body.code : "");
+        if (res.status < 500) break;
+      } catch (e) { stage = "network"; detail = e && (e.name || e.message); }
+    }
+    pushError(stage, detail);
+    track("push_subscribed", { status: "failed", stage, error: String(detail || "").slice(0, 60) });
+    return false;
   }
   async function enableNotifications() {
     if (!("Notification" in window)) { if (isIOS && !isStandalone()) showInstallSheet(true); else toast(T("الإشعارات غير مدعومة في هذا المتصفح", "Notifications are not supported in this browser")); return; }
@@ -96,8 +137,9 @@
     try {
       const permission = await Notification.requestPermission(); track("notification_permission", { permission });
       if (permission !== "granted") { closeSheet(notifySheet); toast(T("لم يتم تفعيل الإشعارات", "Notifications were not turned on")); return; }
+      const pending = startPushSubscribe();
       const reg = await getRegistration();
-      if (reg) { const pushed = await subscribeRemotePush(reg, window.SakinaReminders && window.SakinaReminders.getPreferences ? window.SakinaReminders.getPreferences() : null); try { localStorage.setItem("sakina:push-state", JSON.stringify(pushed ? "ok" : "failed")); } catch (e) {} await reg.showNotification(T("سكينة قرآن", "Sakina"), { body: T("الإشعارات مسموحة. اختر الآن تنبيهات الصلاة والأذكار واحفظها.", "Notifications are allowed. Now choose and save your prayer and adhkar reminders."), icon: "/icon-192.png", badge: "/icon-192.png", tag: "sakina-notifications-enabled", dir: EN ? "ltr" : "rtl", lang: EN ? "en" : "ar", data: { url: EN ? "/en/?reminders=1" : "/?reminders=1" } }); }
+      if (reg) { const pushed = await subscribeRemotePush(reg, window.SakinaReminders && window.SakinaReminders.getPreferences ? window.SakinaReminders.getPreferences() : null, pending); try { localStorage.setItem("sakina:push-state", JSON.stringify(pushed ? "ok" : "failed")); } catch (e) {} await reg.showNotification(T("سكينة قرآن", "Sakina"), { body: T("الإشعارات مسموحة. اختر الآن تنبيهات الصلاة والأذكار واحفظها.", "Notifications are allowed. Now choose and save your prayer and adhkar reminders."), icon: "/icon-192.png", badge: "/icon-192.png", tag: "sakina-notifications-enabled", dir: EN ? "ltr" : "rtl", lang: EN ? "en" : "ar", data: { url: EN ? "/en/?reminders=1" : "/?reminders=1" } }); }
       closeSheet(notifySheet); setTimeout(() => { if (window.SakinaReminders) window.SakinaReminders.showSettings(); }, 500);
     } catch (e) { closeSheet(notifySheet); toast(T("تعذّر تفعيل الإشعارات الآن", "Could not turn on notifications right now")); }
   }
@@ -143,16 +185,18 @@
     try { views = Number(localStorage.getItem("sakina:page-views") || 0) + 1; localStorage.setItem("sakina:page-views", String(views)); } catch (e) {}
     if (!isStandalone() && isMobile && views >= 3) setTimeout(() => showInstallSheet(false), 1500);
     if (isStandalone()) setTimeout(() => showNotificationOffer(false), 1800);
-    if ("Notification" in window && Notification.permission === "granted") getRegistration().then(reg => { if (reg) subscribeRemotePush(reg, window.SakinaReminders && window.SakinaReminders.getPreferences ? window.SakinaReminders.getPreferences() : null); });
+    if ("Notification" in window && Notification.permission === "granted") getRegistration().then(reg => { if (reg) subscribeRemotePush(reg, window.SakinaReminders && window.SakinaReminders.getPreferences ? window.SakinaReminders.getPreferences() : null, null, true); });
   }
-  if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", event => { if (event.data && event.data.type === "PUSH_SUBSCRIPTION_CHANGED") getRegistration().then(reg => { if (reg) subscribeRemotePush(reg, window.SakinaReminders && window.SakinaReminders.getPreferences ? window.SakinaReminders.getPreferences() : null); }); });
+  if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", event => { if (event.data && event.data.type === "PUSH_SUBSCRIPTION_CHANGED") getRegistration().then(reg => { if (reg) subscribeRemotePush(reg, window.SakinaReminders && window.SakinaReminders.getPreferences ? window.SakinaReminders.getPreferences() : null, null, true); }); });
 
   window.SakinaPWA = {
     showInstallPrompt: () => showInstallSheet(true),
     showNotificationPrompt: () => showNotificationOffer(true),
     enableNotifications,
     getRegistration,
-    syncPushPreferences: async prefs => subscribeRemotePush(await getRegistration(), prefs),
+    syncPushPreferences: async (prefs, pending, onlyExisting) => subscribeRemotePush(await getRegistration(), prefs, pending, onlyExisting),
+    startPushSubscribe,
+    lastPushError,
     isInstalled: isStandalone,
     toast
   };
