@@ -1,4 +1,4 @@
-/* Sakina unified progress dashboard (/progress/, /en/progress/).
+/* Sakina unified progress dashboard (/AhmedAlsandbad/sakina/preview-scene-4/progress/, /en/progress/).
    Read-only view over what already lives on this device — weekly wird
    (sakina:wird), memorization quiz + SRS (sakina:quiz), adhkar counters
    (sakina:seoAdhkar:<path> per page, sakina:tasbih), listening history
@@ -46,7 +46,7 @@
     plans: { juz1: "جزء في الأسبوع", juz3: "٣ أجزاء في الأسبوع", juz7: "٧ أجزاء في الأسبوع", pages: "٥ صفحات يوميًا", surahs: "سورة كل يوم" },
     adhkarPages: { morning: "أذكار الصباح", evening: "أذكار المساء", sleep: "أذكار النوم", "after-prayer": "أذكار بعد الصلاة" }
   };
-  var base = EN ? "/en" : "";
+  var base = EN ? "/AhmedAlsandbad/sakina/preview-scene-4/en" : "";
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>\"]/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
@@ -139,9 +139,9 @@
       '<p class="prog-big">' + num(doneCount) + " " + esc(T.weekDone) + "</p>" +
       "<p>" + esc(T.plans[wird.kind] || wird.kind) + " · " + esc(todayDone ? T.todayDone : T.todayTodo) + "</p>" +
       (counter ? "<p>" + esc(T.counter) + ": <strong>" + num(counter) + "</strong></p>" : "") +
-      link(base + "/weekly-wird/", T.openWird));
+      link(base + "/AhmedAlsandbad/sakina/preview-scene-4/weekly-wird/", T.openWird));
   } else {
-    html += card(T.wird, "<p>" + esc(T.wirdNone) + "</p>" + link(base + "/weekly-wird/", T.wirdStart));
+    html += card(T.wird, "<p>" + esc(T.wirdNone) + "</p>" + link(base + "/AhmedAlsandbad/sakina/preview-scene-4/weekly-wird/", T.wirdStart));
   }
 
   // Daily wird reminder status (setting lives in the reminders modal).
@@ -161,9 +161,9 @@
           esc(num(upcoming[0].due)) + "</p>"
         : "") +
       "<p>" + esc(T.goal) + ": <strong>" + num(dayCount) + "/" + num(10) + "</strong> " + esc(T.questions) + "</p>" +
-      link(base + "/memorization-quiz/", T.startQuiz));
+      link(base + "/AhmedAlsandbad/sakina/preview-scene-4/memorization-quiz/", T.startQuiz));
   } else {
-    html += card(T.quiz, "<p>" + esc(T.quizNone) + "</p>" + link(base + "/memorization-quiz/", T.startQuiz));
+    html += card(T.quiz, "<p>" + esc(T.quizNone) + "</p>" + link(base + "/AhmedAlsandbad/sakina/preview-scene-4/memorization-quiz/", T.startQuiz));
   }
 
   // Adhkar counters.
@@ -176,9 +176,9 @@
           }).join("") + "</ul>"
         : "") +
       (tasbihToday ? "<p>" + esc(T.tasbih) + ": <strong>" + num(tasbihToday) + "</strong></p>" : "") +
-      link(base + "/adhkar/", T.openAdhkar));
+      link(base + "/AhmedAlsandbad/sakina/preview-scene-4/adhkar/", T.openAdhkar));
   } else {
-    html += card(T.adhkar, "<p>" + esc(T.adhkarNone) + "</p>" + link(base + "/adhkar/", T.openAdhkar));
+    html += card(T.adhkar, "<p>" + esc(T.adhkarNone) + "</p>" + link(base + "/AhmedAlsandbad/sakina/preview-scene-4/adhkar/", T.openAdhkar));
   }
 
   // Listening history + mushaf page.
@@ -191,8 +191,8 @@
       : "<p>" + esc(T.listeningNone) + "</p>") +
     (mushafPage > 1
       ? "<p>" + esc(T.mushaf) + " · " + esc(T.mushafPage) + ": <strong>" + num(mushafPage) + "</strong></p>" +
-        link(base + "/mushaf/?page=" + mushafPage, T.openMushaf)
-      : link(base + "/mushaf/", T.openMushaf)));
+        link(base + "/AhmedAlsandbad/sakina/preview-scene-4/mushaf/?page=" + mushafPage, T.openMushaf)
+      : link(base + "/AhmedAlsandbad/sakina/preview-scene-4/mushaf/", T.openMushaf)));
 
   html += '<p class="prog-note">' + esc(T.note) + "</p>";
   root.innerHTML = html;
@@ -203,7 +203,7 @@
       window.SakinaReminders.showSettings();
     } else {
       // Reminders module loads lazily; the home page opens the same modal.
-      location.href = (EN ? "/en/" : "/") + "?reminders=1";
+      location.href = (EN ? "/AhmedAlsandbad/sakina/preview-scene-4/en/" : "/") + "?reminders=1";
     }
   });
 })();
