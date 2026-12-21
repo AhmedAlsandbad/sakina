@@ -723,7 +723,8 @@ html[data-pv] body #sheet.sk2 #shSub{color:rgba(255,255,255,.7)}
 html[data-pv] body #sheet.sk2 .ctrl .c-sm{color:#fff}
 html[data-pv] body #sheet.sk2 .sk-pill{background:rgba(255,255,255,.08);color:rgba(255,255,255,.75);border-color:rgba(255,255,255,.08)}
 html[data-pv] body #sheet.sk2 .sk-pill svg{color:#fff}
-html[data-pv] body #sheet.sk2 :is(.grab,.sk-share){color:#fff;background:rgba(255,255,255,.12);border-color:transparent}
+html[data-pv] body #sheet.sk2 .sk-share{color:#fff;background:rgba(255,255,255,.12);border-color:transparent}
+html[data-pv] body #sheet.sk2 .grab>svg{color:#fff;background:rgba(255,255,255,.12)}
 html[data-pv] body #sheet.sk2 .seek input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(to left,#fff var(--p),rgba(255,255,255,.22) var(--p))}
 html[data-pv] body #sheet.sk2 .sakina-history summary{color:rgba(255,255,255,.66)}
 html[data-pv] body #sheet.sk2 input[type=range]{accent-color:#fff}
@@ -744,10 +745,10 @@ html[data-pv="b"] body #sheet.sk2{--sk-art-w:min(250px,60vw);
     radial-gradient(1.3px 1.3px at 84% 26%,#fffc 50%,transparent 51%),radial-gradient(1px 1px at 92% 8%,#fff8 50%,transparent 51%),
     radial-gradient(1.2px 1.2px at 6% 30%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 37% 34%,#fff7 50%,transparent 51%),
     radial-gradient(120px 120px at 80% 9%,rgba(255,240,200,.16),transparent 70%),
-    linear-gradient(180deg,#050a1c 0%,#0e1b3f 36%,#1c3061 52%,#0a1124 60%,#070b18 100%)}
-html[data-pv="b"] body #sheet.sk2>.sk-backdrop{height:min(470px,62dvh);-webkit-mask-image:none;mask-image:none}
-html[data-pv="b"] body #sheet.sk2 .sk-backdrop::after{inset:auto 0 0;height:150px;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 150' preserveAspectRatio='none'%3E%3Cpath d='M0 70 C80 40 160 60 250 48 S420 30 500 56 V150 H0Z' fill='%23233a6b'/%3E%3Cpath d='M0 100 C90 78 190 96 280 84 S430 70 500 92 V150 H0Z' fill='%2314224a'/%3E%3Cpath d='M0 124 C120 112 230 128 330 118 S450 110 500 120 V150 H0Z' fill='%230a1124'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+    linear-gradient(180deg,#050a1c 0,#0e1b3f 170px,#1c3061 330px,#070b18 calc(var(--sk-art-w) * 1.27 + 96px),#070b18 100%)}
+html[data-pv="b"] body #sheet.sk2>.sk-backdrop{height:calc(var(--sk-art-w) * 1.27 + 96px);-webkit-mask-image:none;mask-image:none}
+html[data-pv="b"] body #sheet.sk2 .sk-backdrop::after{inset:auto 0 0;height:120px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 150' preserveAspectRatio='none'%3E%3Cpath d='M0 70 C80 40 160 60 250 48 S420 30 500 56 V150 H0Z' fill='%23233a6b'/%3E%3Cpath d='M0 100 C90 78 190 96 280 84 S430 70 500 92 V150 H0Z' fill='%2314224a'/%3E%3Cpath d='M0 124 C120 112 230 128 330 118 S450 110 500 120 V150 H0Z' fill='%23070b18'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
 html[data-pv="b"] body #sheet.sk2 .sk-backdrop::before{opacity:0!important}
 html[data-pv="b"] body #sheet.sk2 .sk-arch{box-shadow:0 0 0 2px rgba(242,213,149,.55),0 0 60px 4px rgba(242,213,149,.18),0 30px 60px -20px #000}
 html[data-pv="b"] body #sheet.sk2 .eyebrow{color:#f2d595}
