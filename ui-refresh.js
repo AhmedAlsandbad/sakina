@@ -567,6 +567,13 @@
      transport buttons, and the extras (repeat, surah text, display mode, speed, sleep)
      as one row of small pills. The sleep choices open under their pill; the old speed and
      sleep selects stay in the page (hidden) because app-core.js still reads them. */
+  /* Player look: ?player=a or ?player=b on the address picks one of the two
+     proposals (see ui-part2.css) and remembers it; ?player=0 goes back. */
+  try {
+    const q = new URLSearchParams(location.search).get("player");
+    if (q === "a" || q === "b") localStorage.setItem("sakina:pv", q); else if (q === "0") localStorage.removeItem("sakina:pv");
+    const pv = localStorage.getItem("sakina:pv"); if (pv === "a" || pv === "b") document.documentElement.dataset.pv = pv;
+  } catch (e) {}
   function setupPlayerLayout() {
     const sheet = $("#sheet"), ctrl = sheet && sheet.querySelector(".ctrl"), row = sheet && sheet.querySelector(".sheet-row");
     if (!sheet || !ctrl || !row || sheet.classList.contains("sk2")) return;

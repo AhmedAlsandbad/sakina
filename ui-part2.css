@@ -711,3 +711,49 @@ body:has(.vc-ov) .dz{visibility:hidden}
 .dz-mean{margin:2px 0 0;color:var(--dim);font-size:.8rem;line-height:1.45}
 html body .friday-card[hidden]{display:none!important}
 html body .friday-card .daily-dhikr{display:none}
+
+/* ===== 2026-12-21: two player looks for Ahmed to pick (data-pv on <html>) =====
+   a: "immersive" — a deep backdrop in the reciter's colour, a large cover, white
+      controls and a big white play button, like the music apps people know.
+   b: "Sakina sky" — the calm night sky of the share cards: stars, a crescent and
+      hills behind the cover, gold controls on the dark ground below. */
+html[data-pv] body #sheet.sk2{color:#fff;--ink:#fff;--dim:rgba(255,255,255,.66);--rule:rgba(255,255,255,.14)}
+html[data-pv] body #sheet.sk2 .sheet-title{color:#fff;font-size:1.5rem}
+html[data-pv] body #sheet.sk2 #shSub{color:rgba(255,255,255,.7)}
+html[data-pv] body #sheet.sk2 .ctrl .c-sm{color:#fff}
+html[data-pv] body #sheet.sk2 .sk-pill{background:rgba(255,255,255,.08);color:rgba(255,255,255,.75);border-color:rgba(255,255,255,.08)}
+html[data-pv] body #sheet.sk2 .sk-pill svg{color:#fff}
+html[data-pv] body #sheet.sk2 :is(.grab,.sk-share){color:#fff;background:rgba(255,255,255,.12);border-color:transparent}
+html[data-pv] body #sheet.sk2 .seek input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(to left,#fff var(--p),rgba(255,255,255,.22) var(--p))}
+html[data-pv] body #sheet.sk2 .sakina-history summary{color:rgba(255,255,255,.66)}
+html[data-pv] body #sheet.sk2 input[type=range]{accent-color:#fff}
+
+html[data-pv="a"] body #sheet.sk2{background:linear-gradient(180deg,hsl(var(--sk-h,152) 42% 26%) 0%,hsl(var(--sk-h,152) 40% 12%) 52%,#06080a 100%);
+  --sk-art-w:min(300px,70vw)}
+@media (max-width:600px){html[data-pv="a"] body #sheet.sk2{--sk-art-w:clamp(190px,calc((100dvh - 470px) * .82),min(330px,74vw))}}
+html[data-pv="a"] body #sheet.sk2 .sk-arch{border-radius:28px;box-shadow:0 28px 60px -22px rgba(0,0,0,.75)}
+html[data-pv="a"] body #sheet.sk2 .sheet-art.sk-art::before{opacity:0}
+html[data-pv="a"] body #sheet.sk2 #shPlay{width:84px;height:84px;background:#fff;color:#111;box-shadow:0 14px 34px -12px rgba(0,0,0,.6)}
+html[data-pv="a"] body #sheet.sk2 #shPlay svg{width:34px;height:34px}
+html[data-pv="a"] body #sheet.sk2 .eyebrow{color:rgba(255,255,255,.75)}
+
+html[data-pv="b"] body #sheet.sk2{--sk-art-w:min(250px,60vw);
+  background:
+    radial-gradient(1.4px 1.4px at 12% 9%,#fff 50%,transparent 51%),radial-gradient(1.1px 1.1px at 28% 22%,#fffb 50%,transparent 51%),
+    radial-gradient(1.6px 1.6px at 46% 6%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 63% 17%,#fff9 50%,transparent 51%),
+    radial-gradient(1.3px 1.3px at 84% 26%,#fffc 50%,transparent 51%),radial-gradient(1px 1px at 92% 8%,#fff8 50%,transparent 51%),
+    radial-gradient(1.2px 1.2px at 6% 30%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 37% 34%,#fff7 50%,transparent 51%),
+    radial-gradient(120px 120px at 80% 9%,rgba(255,240,200,.16),transparent 70%),
+    linear-gradient(180deg,#050a1c 0%,#0e1b3f 36%,#1c3061 52%,#0a1124 60%,#070b18 100%)}
+html[data-pv="b"] body #sheet.sk2>.sk-backdrop{height:min(470px,62dvh);-webkit-mask-image:none;mask-image:none}
+html[data-pv="b"] body #sheet.sk2 .sk-backdrop::after{inset:auto 0 0;height:150px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 150' preserveAspectRatio='none'%3E%3Cpath d='M0 70 C80 40 160 60 250 48 S420 30 500 56 V150 H0Z' fill='%23233a6b'/%3E%3Cpath d='M0 100 C90 78 190 96 280 84 S430 70 500 92 V150 H0Z' fill='%2314224a'/%3E%3Cpath d='M0 124 C120 112 230 128 330 118 S450 110 500 120 V150 H0Z' fill='%230a1124'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+html[data-pv="b"] body #sheet.sk2 .sk-backdrop::before{opacity:0!important}
+html[data-pv="b"] body #sheet.sk2 .sk-arch{box-shadow:0 0 0 2px rgba(242,213,149,.55),0 0 60px 4px rgba(242,213,149,.18),0 30px 60px -20px #000}
+html[data-pv="b"] body #sheet.sk2 .eyebrow{color:#f2d595}
+html[data-pv="b"] body #sheet.sk2 #shPlay{width:80px;height:80px;background:linear-gradient(160deg,#f6dc9c,#c99a45);color:#1b1407;box-shadow:0 0 0 8px rgba(242,213,149,.12),0 14px 34px -12px #000}
+html[data-pv="b"] body #sheet.sk2 #shPlay svg{width:32px;height:32px}
+html[data-pv="b"] body #sheet.sk2 .ctrl .c-sm{color:#f2d595}
+html[data-pv="b"] body #sheet.sk2 .sk-pill{background:rgba(255,255,255,.05);border-color:rgba(242,213,149,.18)}
+html[data-pv="b"] body #sheet.sk2 .sk-pill svg{color:#f2d595}
+html[data-pv="b"] body #sheet.sk2 .seek input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(to left,#f2d595 var(--p),rgba(255,255,255,.18) var(--p))}
