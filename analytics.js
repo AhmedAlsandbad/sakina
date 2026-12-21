@@ -69,10 +69,10 @@
       } catch (e) {}
       return "audio";
     }
-    return p.indexOf("/radio/") === 0 ? "radio"
-      : p.indexOf("/surahs/") === 0 ? "surah"
-      : p.indexOf("/reciters/") === 0 ? "reciter_surah"
-      : p.indexOf("/ruqyah/") === 0 ? "ruqyah"
+    return p.indexOf("/AhmedAlsandbad/sakina/preview-share-4/radio/") === 0 ? "radio"
+      : p.indexOf("/AhmedAlsandbad/sakina/preview-share-4/surahs/") === 0 ? "surah"
+      : p.indexOf("/AhmedAlsandbad/sakina/preview-share-4/reciters/") === 0 ? "reciter_surah"
+      : p.indexOf("/AhmedAlsandbad/sakina/preview-share-4/ruqyah/") === 0 ? "ruqyah"
       : "audio";
   }
   function itemLabel(a) {

@@ -79,7 +79,7 @@
 
   async function loadTimes() {
     const cfg = CITIES[key];
-    if (cityLink) { cityLink.href = "/prayer-times/" + key + "/"; cityLink.textContent = "مواقيت الصلاة كاملة في " + cfg.name; }
+    if (cityLink) { cityLink.href = "/AhmedAlsandbad/sakina/preview-share-4/prayer-times/" + key + "/"; cityLink.textContent = "مواقيت الصلاة كاملة في " + cfg.name; }
     status.textContent = "جارٍ تحميل مواعيد اليوم…";
     times.innerHTML = "";
     timings = null;
@@ -125,7 +125,7 @@
   if (grid) {
     grid.innerHTML = JUZ_PAGE.map((pg, i) => {
       const n = i + 1;
-      return `<li><button type="button" class="rm-juz" data-juz="${n}" aria-pressed="false"><span class="rm-n">${ar(n)}</span><span class="rm-l">الجزء</span></button><a class="rm-open" href="/mushaf/?page=${pg}" aria-label="افتح الجزء ${ar(n)} في المصحف">افتح</a></li>`;
+      return `<li><button type="button" class="rm-juz" data-juz="${n}" aria-pressed="false"><span class="rm-n">${ar(n)}</span><span class="rm-l">الجزء</span></button><a class="rm-open" href="/AhmedAlsandbad/sakina/preview-share-4/mushaf/?page=${pg}" aria-label="افتح الجزء ${ar(n)} في المصحف">افتح</a></li>`;
     }).join("");
     grid.addEventListener("click", e => {
       const b = e.target.closest(".rm-juz");

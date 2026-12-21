@@ -72,7 +72,7 @@
     if (!("mediaSession" in navigator)) return;
     try {
       navigator.mediaSession.metadata = new MediaMetadata({ title: cards[idx].dataset.title, artist: "Sakina Quran",
-        artwork: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "/icon-512.png", sizes: "512x512", type: "image/png" }] });
+        artwork: [{ src: "/AhmedAlsandbad/sakina/preview-share-4/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "/AhmedAlsandbad/sakina/preview-share-4/icon-512.png", sizes: "512x512", type: "image/png" }] });
     } catch (e) {}
   }
 
@@ -299,7 +299,7 @@
     $("#ayahDayRef").textContent = "Surah " + ay.name + " · ayah " + ay.a;
     $("#ayahDayText").textContent = ay.ar + " ﴿" + String(ay.a).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]) + "﴾";
     $("#ayahDayTafsir").textContent = ay.en;
-    $("#ayahDayRead").href = "/en/surahs/" + ay.slug + "/#ayah-" + ay.a;
+    $("#ayahDayRead").href = "/AhmedAlsandbad/sakina/preview-share-4/en/surahs/" + ay.slug + "/#ayah-" + ay.a;
     const img = $("#ayahDayImg");
     if (img) {
       img.disabled = false;
@@ -310,7 +310,7 @@
           track: (n, p) => { if (window.sakinaTrack) window.sakinaTrack(n, Object.assign({ surah: ay.s, ayah: ay.a, lang: "en" }, p || {})); } });
         const done = () => { img.disabled = false; };
         if (window.sakinaVerseCard) { go(); done(); return; }
-        const t = document.createElement("script"); t.src = "/verse-card.js?v=c3ea334e"; t.async = true;
+        const t = document.createElement("script"); t.src = "/AhmedAlsandbad/sakina/preview-share-4/verse-card.js?v=c3ea334e"; t.async = true;
         t.onload = () => { done(); if (window.sakinaVerseCard) go(); };
         t.onerror = () => { done(); img.textContent = "Couldn't load it, try again"; };
         document.head.appendChild(t);
