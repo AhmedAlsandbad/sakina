@@ -160,7 +160,7 @@
   function fetchSurah(n) {
     if (cache[n]) return Promise.resolve(cache[n]);
     var p = ("00" + n).slice(-3);
-    return fetch("/quran-text/" + p + ".json").then(function (r) {
+    return fetch("/AhmedAlsandbad/sakina/preview-compete-2/quran-text/" + p + ".json").then(function (r) {
       if (!r.ok) throw new Error(r.status);
       return r.json();
     }).then(function (d) { cache[n] = d; return d; });
@@ -219,7 +219,7 @@
   var mutaCache = null;
   function makeMutashabihat(forced, bounds) {
     var load = mutaCache ? Promise.resolve(mutaCache)
-      : fetch("/mutashabihat.json").then(function (r) {
+      : fetch("/AhmedAlsandbad/sakina/preview-compete-2/mutashabihat.json").then(function (r) {
           if (!r.ok) throw new Error(r.status); return r.json();
         }).then(function (d) { mutaCache = d.groups; return mutaCache; });
     return load.then(function (groups) {
@@ -569,7 +569,7 @@
   }
   function cardOpts() {
     var due = dueMistakes().length;
-    var url = "sakinaquran.net" + (EN ? "/en/memorization-quiz/" : "/memorization-quiz/");
+    var url = "sakinaquran.net" + (EN ? "/AhmedAlsandbad/sakina/preview-compete-2/en/memorization-quiz/" : "/AhmedAlsandbad/sakina/preview-compete-2/memorization-quiz/");
     return {
       brand: EN ? "Sakina Quran" : "سكينة قرآن",
       title: T.cardTitle,
