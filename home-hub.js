@@ -83,7 +83,7 @@
     };
     var img = $("#ayahDayImg");
     (function waitTools(n) {
-      if (window.sakinaTools && window.sakinaTools.ayahImage) { img.disabled = false; img.onclick = function () { window.sakinaTools.ayahImage(s, a); }; return; }
+      if (window.sakinaTools && window.sakinaTools.ayahImage) { img.disabled = false; img.onclick = function () { window.sakinaTools.ayahImage(s, a, { daily: true }); }; return; }
       if (n < 40) setTimeout(function () { waitTools(n + 1); }, 250); else img.hidden = true;
     })(0);
   })();
