@@ -416,7 +416,7 @@
       t.onload = () => window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(); t.onerror = () => { cardP = null; rej(); };
       document.head.appendChild(t);
     }));
-    const pageTitle = ((document.querySelector("h1") || {}).textContent || "").trim();
+    const pageTitle = ((document.querySelector("h1") || {}).textContent || "").replace(/\s+مكتوب[ةه]?(\s+كامل[ةه]?)?\s*$/, "").trim();
     const clean = el => el ? el.textContent.replace(/\s+/g, " ").trim() : "";
     document.querySelectorAll(".seo-content .box").forEach(box => {
       const tx = box.querySelector(":scope > p.dhikr, :scope > p.quran");
