@@ -90,6 +90,9 @@
     if (!statusEl) return;
     if (!html) { statusEl.hidden = true; statusEl.innerHTML = ""; return; }
     statusEl.innerHTML = html; statusEl.hidden = false;
+    /* in full screen the tip floats over the page, so it leaves on its own */
+    clearTimeout(setStatus.t);
+    if (document.body.classList.contains("mr-immersive")) setStatus.t = setTimeout(function () { setStatus(""); }, 4500);
   }
   if (resumed) {
     setStatus(T("أكملت من صفحة ", "Picking up from page ") + ar(cur) + T(" · سورة ", " · Surah ") + surahName(intent) +

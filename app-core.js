@@ -108,11 +108,36 @@ function toggleFavorite(kind, id) {
   favs[kind] = items.includes(String(id)) ? items.filter(x => x !== String(id)) : [...items, String(id)];
   store.set("favorites", favs);
 }
-async function getJSON(url, cacheKey, maxAgeH) {
-  if (cacheKey) { const c = store.get(cacheKey, null); if (c && Date.now() - c.t < maxAgeH * 3600e3) { lruTouch(cacheKey); return c.d; } }
-  const r = await fetch(url, { signal: AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined }); if (!r.ok) throw new Error(r.status);
-  const d = await r.json(); if (cacheKey) store.set(cacheKey, { t: Date.now(), d }); return d;
+/* Cached JSON. A stale copy is returned at once and refreshed in the
+   background for next time, so the reciters and radios lists open instantly
+   on every visit after the first (only the very first visit waits). */
+const jsonInflight = {};
+function fetchJSON(url, cacheKey) {
+  if (jsonInflight[url]) return jsonInflight[url];
+  return jsonInflight[url] = fetch(url, { signal: AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(d => { if (cacheKey) store.set(cacheKey, { t: Date.now(), d }); return d; })
+    .finally(() => { delete jsonInflight[url]; });
 }
+async function getJSON(url, cacheKey, maxAgeH) {
+  if (cacheKey) {
+    const c = store.get(cacheKey, null);
+    if (c && c.d) {
+      lruTouch(cacheKey);
+      if (Date.now() - c.t >= maxAgeH * 3600e3) fetchJSON(url, cacheKey).catch(() => {});
+      return c.d;
+    }
+  }
+  return fetchJSON(url, cacheKey);
+}
+/* Warm the reciters and radios lists while the home page is idle, so the
+   Quran tab and the radios list open without waiting on the network. */
+(window.requestIdleCallback || (f => setTimeout(f, 2500)))(() => {
+  if (!navigator.onLine || (navigator.connection && navigator.connection.saveData)) return;
+  [["reciters?language=ar", "c:reciters"], ["suwar?language=ar", "c:suwar"], ["radios?language=ar", "c:radios"]].forEach(([q, k]) => {
+    if (!store.get(k, null)) fetchJSON(API + q, k).catch(() => {});
+  });
+}, { timeout: 6000 });
 
 const monogram = name => (name.replace(/^(ال)/, "").trim()[0] || "");
 const avatarHue = id => [152, 168, 38, 196, 130, 24, 180, 46][Math.abs(+id || 0) % 8];
@@ -230,18 +255,23 @@ function paint(st) {
   });
   // sheet controls
   $("#seek").hidden = live || !cur; $("#liveBadge").hidden = !live;
-  $("#shPrev").hidden = $("#shNext").hidden = live || !cur;
+  /* a main station can step to the previous or next station from the player */
+  const onStation = !!(live && cur && /^st:/.test(cur.key));
+  $("#shPrev").hidden = $("#shNext").hidden = (live && !onStation) || !cur;
   $("#rate").closest(".field").hidden = live || !cur;
   $("#sleepSel option[value=\"-1\"]").disabled = live || !cur;
   if (live && $("#sleepSel").value === "-1") $("#sleepSel").value = "0";
   $("#shPrev").disabled = !(P.qi > 0 && P.queue.length > 1);
   $("#shNext").disabled = !(P.qi < P.queue.length - 1 || P.loop);
+  if (onStation) { $("#shPrev").disabled = $("#shNext").disabled = false; $("#shPrev").setAttribute("aria-label", "الإذاعة السابقة"); $("#shNext").setAttribute("aria-label", "الإذاعة التالية"); }
+  else { $("#shPrev").setAttribute("aria-label", "السابق"); $("#shNext").setAttribute("aria-label", "التالي"); }
+  $("#sheet").classList.toggle("on-station", onStation);
   $("#shBack").hidden = $("#shFwd").hidden = live || !cur;
   /* Lock screen / notification: offer previous and next only when they do something, so
      live radio shows play/pause alone and the first surah has no dead «previous». */
   if ("mediaSession" in navigator) try {
-    navigator.mediaSession.setActionHandler("nexttrack", cur && !live && !$("#shNext").disabled ? () => next() : null);
-    navigator.mediaSession.setActionHandler("previoustrack", cur && !live && !$("#shPrev").disabled ? prev : null);
+    navigator.mediaSession.setActionHandler("nexttrack", onStation ? () => stStep(1) : cur && !live && !$("#shNext").disabled ? () => next() : null);
+    navigator.mediaSession.setActionHandler("previoustrack", onStation ? () => stStep(-1) : cur && !live && !$("#shPrev").disabled ? prev : null);
   } catch (e) {}
   paintRepeat();
   const textBtn = $("#shTextBtn"); if (textBtn) textBtn.hidden = !surahNumOf(cur);
@@ -514,7 +544,16 @@ $("#capBtn").onclick = toggle;
 $("#shPlay").onclick = toggle;
 $("#heroBtn").onclick = () => { if (P.cur && P.cur.kind === "live") toggle(); else play(stationItem(STATIONS.find(s => s.id === store.get("lastStation", "cairo")) || STATIONS[0])); };
 $("#retryBtn").onclick = () => { P.retries = 0; load(false); };
-$("#shNext").onclick = () => next();
+/* step through the main stations from the player (and the lock screen) */
+function stStep(d) {
+  const i = STATIONS.findIndex(s => P.cur && "st:" + s.id === P.cur.key);
+  if (i < 0) return;
+  const s = STATIONS[(i + d + STATIONS.length) % STATIONS.length];
+  store.set("lastStation", s.id);
+  track("station_step", { station: s.id });
+  play(stationItem(s));
+}
+$("#shNext").onclick = () => { if (P.cur && P.cur.kind === "live" && /^st:/.test(P.cur.key)) stStep(1); else next(); };
 const shRepeatBtn = $("#shRepeat"); if (shRepeatBtn) shRepeatBtn.onclick = () => {
   repeatOne = !repeatOne; store.set("repeatOne", repeatOne); paintRepeat();
   track("repeat_one_toggle", { enabled: repeatOne });
@@ -544,7 +583,7 @@ window.sakinaResume = item => {
   }
   play(it); return true;
 };
-$("#shPrev").onclick = prev;
+$("#shPrev").onclick = () => { if (P.cur && P.cur.kind === "live" && /^st:/.test(P.cur.key)) stStep(-1); else prev(); };
 $("#shFwd").onclick = () => { audio.currentTime = Math.min((audio.duration || 0) - 1, audio.currentTime + 15); };
 $("#shBack").onclick = () => { audio.currentTime = Math.max(0, audio.currentTime - 15); };
 const rate = $("#rate"); rate.value = String(store.get("rate", 1));
@@ -1053,7 +1092,9 @@ const CUSTOM_RECITERS = [
      «مختارة». Only files whose names state the surah and ayat are used.
      Al-Bahtimi and Shu'aisha: «التلاوات الإذاعية … الجزء الثالث» on
      archive.org, CC BY-NC-ND 4.0. Ghalwash: the «eza3a» radio collection,
-     no license stated. All flagged on /sources/. */
+     no license stated. All flagged on /sources/. Ghalwash plays the archive's
+     _64kb.mp3 copies: two of the original 2008 uploads (Al-Baqarah, Al-Waqi'ah)
+     do not decode in Chrome (audio check 2026-12-19). */
   { id: -109, name: "كامل يوسف البهتيمي", moshaf: [{ id: -1091, rewaya_id: 1, rw: "حفص عن عاصم", type: "تلاوات مختارة",
     server: "https://archive.org/download/Tilawat-Sheikh-Kamel-Youssef-Al-Bahtimi-From-Egypt-Radio-Studio-Part3/",
     ...clipSet({ 2: "البقرة 142-160", 3: "آل عمران 33-54", 4: "النساء 24-41", 5: "المائدة 67-85",
@@ -1063,9 +1104,9 @@ const CUSTOM_RECITERS = [
       46: "الأحقاف 1-21", 56: "الواقعة 1-91" }) }] },
   { id: -110, name: "راغب مصطفى غلوش", moshaf: [{ id: -1101, rewaya_id: 1, rw: "حفص عن عاصم", type: "تلاوات مختارة",
     server: "https://archive.org/download/GhalwashQuranEza3aCollection/",
-    ...clipSet({ 2: "RaghibAlbaqarah233-249Eza3a", 4: "RaghibAlnesaa88-101Eza3a", 6: "RaghibAlan3aam95-122Eza3a",
-      8: "RaghibAlanfal22-47Eza3a", 13: "RaghibAlra3dEza3a", 24: "RaghibAlnor35-57Eza3a",
-      56: "RaghibAlwaqe3a1-62Eza3a" }) }] },
+    ...clipSet({ 2: "RaghibAlbaqarah233-249Eza3a_64kb", 4: "RaghibAlnesaa88-101Eza3a_64kb", 6: "RaghibAlan3aam95-122Eza3a_64kb",
+      8: "RaghibAlanfal22-47Eza3a_64kb", 13: "RaghibAlra3dEza3a_64kb", 24: "RaghibAlnor35-57Eza3a_64kb",
+      56: "RaghibAlwaqe3a1-62Eza3a_64kb" }) }] },
   { id: -111, name: "أبو العينين شعيشع", moshaf: [{ id: -1111, rewaya_id: 1, rw: "حفص عن عاصم", type: "تلاوات مختارة",
     server: "https://archive.org/download/Tilawat-Sheikh-Abu-Al-Anin-Shaisha-From--Egypt-Radio-Studio-Part3/",
     ...clipSet({ 2: "البقرة 124-141", 3: "آل عمران 93-110", 4: "النساء 1-12", 5: "المائدة 109-120",
@@ -1102,6 +1143,17 @@ let calmIds = new Set();let RECITERS = [], SUWAR = {}, recShown = 25, curRec = n
 const REC_PHOTOS = { 54: "abdulrahman-al-sudais", 31: "saud-al-shuraim", 102: "maher-al-muaiqly",
   92: "yasser-al-dosari", 86: "nasser-al-qatami", 74: "ali-al-hudhaifi", 62: "abdullah-al-juhani",
   217: "bandar-balila", 221: "raad-al-kurdi", 253: "islam-sobhi", 51: "abdulbasit-abdulsamad" };
+/* Photos added 2026-12-19 (same rule: Wikimedia Commons, credited on
+   /sources/#reciter-photos), matched by the reciter's audio folder so no
+   catalogue id has to be looked up. Filled into REC_PHOTOS when the
+   catalogue loads. */
+const PHOTO_BY_FOLDER = { "mahmoud-husary": "mahmoud-khalil-al-husary", "muhammad-minshawi": "muhammad-siddiq-al-minshawi",
+  "mustafa-ismail": "mostafa-ismail", "mishary-alafasy": "mishary-rashid-alafasy", "ahmad-ajmi": "ahmad-al-ajmi",
+  "ahmad-naina": "ahmad-naina", "hazza-balushi": "hazza-al-balushi", "saad-ghamdi": "saad-al-ghamdi",
+  "adel-kalbani": "adel-al-kalbani", "bna": "mahmoud-ali-al-banna", "muhammad-jibreel": "muhammad-jibreel" };
+function photoFolder(server) {
+  try { const seg = new URL(server).pathname.split("/").filter(Boolean); return seg[0] === "audio" ? seg[1] : seg[0]; } catch (e) { return ""; }
+}
 /* Photo cards use ONLY the verified Wikimedia Commons photos credited in
    /sources/#reciter-photos. Everyone else gets the typographic card in the
    same frame, so the mix reads as one design, not missing images. */
@@ -1271,7 +1323,8 @@ INIT.quran = async () => {
       moshaf: x.moshaf.filter(isHafsMoshaf).map(m => ({ id: m.id, rewaya_id: m.rewaya_id, rw: rwKey(m.name), type: mType(m.name), server: m.server, list: m.surah_list.split(",").map(Number) })) }))
       .filter(x => x.moshaf.length).concat(CUSTOM_RECITERS.filter(x => x.moshaf.every(isHafsMoshaf)).map(x => ({ ...x, n: norm(x.name) })))
       .sort((a, b) => sortKey(a.name).localeCompare(sortKey(b.name), "ar"));
-    RECITERS.forEach(r => { r.name = (NAME_FIX[r.name.replace(/\s+/g, " ").trim()] || r.name).replace(/\s+/g, " "); const t = tight(r.name); r.fam = FAMOUS.findIndex(f => f.every(w => norm(r.name).split(" ").includes(norm(w)))); r.letter = sortKey(r.name)[0] || ""; });
+    RECITERS.forEach(r => { if (!REC_PHOTOS[r.id]) for (const m of r.moshaf) { const f = PHOTO_BY_FOLDER[photoFolder(m.server)]; if (f) { REC_PHOTOS[r.id] = f; break; } }
+      r.name = (NAME_FIX[r.name.replace(/\s+/g, " ").trim()] || r.name).replace(/\s+/g, " "); const t = tight(r.name); r.fam = FAMOUS.findIndex(f => f.every(w => norm(r.name).split(" ").includes(norm(w)))); r.letter = sortKey(r.name)[0] || ""; });
     $("#recCount").textContent = ard(RECITERS.length) + " قارئ";
     $("#recSearch").placeholder = "ابحث عن قارئ…";
     renderShelf(); renderSurahShelf(); renderRecs();
@@ -1412,7 +1465,14 @@ INIT.ruqyah = () => {
   $("#rTimes").value = String(store.get("rTimes", 1));
   $("#rTriple").checked = store.get("rTriple", true);
   $("#rBaqara").checked = store.get("rBaqara", false);
-  $("#rReader").innerHTML = RUQYAH_TEXT.map(v => `<div class="part"><h3>${v.h}<span>${v.s}</span></h3><p class="q">${v.q}</p></div>`).join("");
+  /* Written ruqyah: a jump bar, then each part under its own ornamental
+     heading; the three Quls carry a ×3 badge because they are read thrice. */
+  let duaN = 0;
+  const rqLabel = v => v.h === "من السنة" ? "دعاء " + ard(++duaN) : v.h.replace(/^سورة /, "");
+  const labels = RUQYAH_TEXT.map(rqLabel);
+  $("#rReader").innerHTML = `<div class="rq-jump" role="group" aria-label="أقسام الرقية">${labels.map((l, i) => `<button type="button" class="chip" data-rq="${i}">${l}</button>`).join("")}</div>` +
+    RUQYAH_TEXT.map((v, i) => `<section class="part rq-part" id="rq-${i}"><h3 class="rq-head"><span class="rq-num">${ard(i + 1)}</span><span class="rq-t">${v.h === "من السنة" ? "من الأدعية النبوية" : v.h}</span>${/ثلاث/.test(v.s) ? "" : `<span class="rq-s">${v.s}</span>`}${/ثلاث/.test(v.s) ? '<span class="rq-x" aria-label="ثلاث مرات">×٣</span>' : ""}</h3><p class="q">${v.q}</p></section>`).join("");
+  $("#rReader .rq-jump").onclick = e => { const b = e.target.closest("[data-rq]"); if (b) $("#rq-" + b.dataset.rq).scrollIntoView({ behavior: "smooth", block: "start" }); };
   renderRTracks();
 };
 function renderRTracks() {
@@ -1522,7 +1582,7 @@ function renderAdhkar() {
   $("#adhList").innerHTML = adhItems().map((d, index) => {
     const n = Math.min(st[d.id] || 0, d.c), txt = period === "e" && d.e ? d.e : d.m;
     return `<button class="dhikr${n >= d.c ? " done" : ""}" data-dh="${d.id}">
-      <span class="dhikr-heading"><span>الذكر ${ard(index + 1)} من ${ard(adhItems().length)}</span><span>التكرار ${ard(d.c)} ${d.c === 1 ? "مرة" : "مرات"}</span></span>
+      <span class="dhikr-heading"><span>الذكر ${ard(index + 1)} من ${ard(adhItems().length)}</span><span>${d.c === 1 ? "مرة واحدة" : d.c === 2 ? "مرتان" : ard(d.c) + (d.c >= 11 ? " مرة" : " مرات")}</span></span>
       ${d.title ? `<span class="ttl">${d.title}</span>` : ""}
       <p class="${d.q ? "q" : "q naskh"}">${txt}</p>
       <span class="dt"><span class="src">${d.q ? "القرآن الكريم · " + d.src : d.src}${d.c > 1 ? ` · ${ard(d.c)} ${d.c >= 11 ? "مرة" : "مرات"}` : ""}</span>
@@ -1849,6 +1909,63 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden) dhikrPause();
   else { updateFridayReminder(); dhikrResume(); }
 });
+/* Floating dhikr: a small card that slides in from the top every few
+   minutes, like a notification, so the reminder reaches people on any tab
+   (Ahmed asked for it on 2026-12-19). Switched off from the home dhikr card;
+   it never shows over the full player, a dialog, the mushaf or while typing. */
+(() => {
+  const KEY = "dhikrFloat", FIRST = 45000, EVERY = 5 * 60000;
+  let on = store.get(KEY, true), timer = 0, hideT = 0, el = null, txt = null, bar = null;
+  let idx = Math.floor(Math.random() * everydayReminders.length);
+  const stay = t => Math.min(12000, 6500 + t.length * 55);
+  const toggle = $("#dhikrFloatToggle");
+  if (toggle) {
+    toggle.checked = on;
+    toggle.addEventListener("change", () => { on = toggle.checked; store.set(KEY, on); if (on) schedule(8000); else { clearTimeout(timer); hide(); } track("dhikr_float", { on }); });
+  }
+  function build() {
+    el = document.createElement("div");
+    el.className = "dz"; el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite"); el.hidden = true;
+    el.innerHTML = '<span class="dz-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="4.5" r="1.6"/><circle cx="17.3" cy="6.7" r="1.6"/><circle cx="19.5" cy="12" r="1.6"/><circle cx="17.3" cy="17.3" r="1.6"/><circle cx="6.7" cy="6.7" r="1.6"/><circle cx="4.5" cy="12" r="1.6"/><circle cx="6.7" cy="17.3" r="1.6"/><path d="M12 19v3"/><circle cx="12" cy="18" r="1.1"/></svg></span><div class="dz-body"><small>ذكر</small><p class="dz-tx"></p></div><button type="button" class="dz-next" aria-label="الذكر التالي"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" class="dz-x" aria-label="إخفاء الذكر"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="dz-bar" aria-hidden="true"></span>';
+    document.body.appendChild(el);
+    txt = el.querySelector(".dz-tx"); bar = el.querySelector(".dz-bar");
+    el.querySelector(".dz-x").onclick = () => { hide(); track("dhikr_float_close"); };
+    el.querySelector(".dz-next").onclick = () => { next(); track("dhikr_float_next"); };
+    txt.onclick = () => next();
+    let y0 = null;
+    el.addEventListener("pointerdown", e => { y0 = e.clientY; });
+    el.addEventListener("pointerup", e => { if (y0 != null && e.clientY - y0 < -24) hide(); y0 = null; });
+    el.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { clearTimeout(hideT); bar.style.animationPlayState = "paused"; } });
+    el.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && !el.hidden) { hideT = setTimeout(hide, 2500); } });
+  }
+  function busy() {
+    const a = document.activeElement;
+    return document.hidden || !$("#sheet").hidden || document.querySelector(".st-modal.show") || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== "checkbox");
+  }
+  function fill(t) {
+    txt.textContent = t;
+    bar.style.animation = "none"; void bar.offsetWidth;
+    bar.style.animation = dhikrCalm() ? "none" : `dhikr-line ${stay(t)}ms linear forwards`;
+    clearTimeout(hideT); hideT = setTimeout(hide, stay(t));
+  }
+  function show() {
+    if (!el) build();
+    const list = reminderList(); idx = (idx + 1) % list.length;
+    fill(list[idx]);
+    el.hidden = false; void el.offsetWidth; el.classList.add("in");
+  }
+  function next() { const list = reminderList(); idx = (idx + 1) % list.length; fill(list[idx]); }
+  function hide() {
+    clearTimeout(hideT);
+    if (!el || el.hidden) return;
+    el.classList.remove("in");
+    setTimeout(() => { if (!el.classList.contains("in")) el.hidden = true; }, dhikrCalm() ? 0 : 420);
+  }
+  function schedule(ms) { clearTimeout(timer); if (on) timer = setTimeout(tick, ms); }
+  function tick() { if (busy()) return schedule(30000); show(); schedule(EVERY); }
+  document.addEventListener("visibilitychange", () => { if (document.hidden) hide(); });
+  schedule(FIRST);
+})();
 $("#fridayListen").onclick = () => {
   const item = {kind:"file", key:"friday:kahf:husary", title:"سورة الكهف", sub:"محمود خليل الحصري", eyebrow:"زاد الجمعة", url:"https://cdn.mp3quran.net/audio/mahmoud-husary/r1/018.mp3"};
   if (P.cur && P.cur.key === item.key) toggle(); else play(item);
@@ -2129,8 +2246,8 @@ window.sakinaApp = {
   openSheet: () => openSheet(true),
   surahStartPage: SURAH_START_PAGE
 };
-{ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=dbbe77e6"; document.head.appendChild(l);
-  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=4babd782"; t.async = true; document.head.appendChild(t); }
+{ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=ef671170"; document.head.appendChild(l);
+  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=3babafc2"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
 if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=c62644c7"; h.async = true; document.head.appendChild(h); }
 

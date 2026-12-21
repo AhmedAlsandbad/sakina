@@ -501,7 +501,13 @@
       if (name === key) return;
       const first = !key; key = name;
       /* a live station has no reciter, so it gets a broadcast mark instead of a stray letter */
-      if (live) mono.innerHTML = LIVE_GLYPH;
+      if (live) {
+        /* the station's city, set large in the arch, so each station has its own cover */
+        const t = (ttl && ttl.textContent || "").trim(), m = t.match(/ من (.+)$/);
+        const city = (m ? m[1] : t.replace(/^(إذاعة|اذاعة)\s+/, "")).trim();
+        mono.innerHTML = LIVE_GLYPH + (city && city.length <= 22 ? '<span class="sk-city"></span>' : "");
+        const c = mono.querySelector(".sk-city"); if (c) { c.textContent = city; c.classList.toggle("long", city.length > 9); }
+      }
       else mono.textContent = who ? nameLetter(who) : "س";
       card.style.setProperty("--h", who ? nameHue(who) : 152);
       sheet.style.setProperty("--sk-h", who ? nameHue(who) : 152);
