@@ -42,7 +42,7 @@
     if (location.hash !== "#quran") location.hash = "#quran";
     var tries = 0;
     (function focus() {
-      var i = $("#recSearch"), v = $("#v-quran");
+      var i = $("#ayahQ") || $("#recSearch"), v = $("#v-quran");
       if (i && v && !v.hidden) { i.focus(); try { i.scrollIntoView({ block: "center" }); } catch (e) {} return; }
       if (++tries < 30) setTimeout(focus, 100);
     })();
@@ -53,6 +53,26 @@
       e.preventDefault(); t.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
+
+  /* «كمّل من آخر آية» (Mo, Dec 21): for someone coming back, one tap to the
+     last ayah they opened (tafsir / reading view) or the last mushaf page. */
+  document.addEventListener("sakina:ayahselect", function (e) {
+    var d = e.detail || {}; if (!d.surah || !d.ayah) return;
+    store.set("lastRead", { s: +d.surah, a: +d.ayah, t: Date.now() });
+  });
+  (function resumeRead() {
+    var hello = document.querySelector(".hub-hello"); if (!hello) return;
+    var last = store.get("lastRead", null);
+    if (!last || (!last.page && !last.s)) { var pg = +store.get("mushafPage", 0); if (pg > 1) last = { page: pg }; else return; }
+    var href, title;
+    if (last.s && last.a) { href = "/mushaf/?surah=" + last.s + "&ayah=" + last.a; title = "سورة " + NAMES[last.s - 1] + " · الآية " + ard(last.a); }
+    else { href = "/mushaf/?page=" + last.page; title = "صفحة " + ard(last.page) + " من المصحف"; }
+    var a = document.createElement("a");
+    a.className = "hub-resume"; a.id = "hubResume"; a.href = href;
+    a.innerHTML = '<span class="hub-resume-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7.5C10.2 5.8 7.6 5 4 5v13.5c3.6 0 6.2.8 8 2.5 1.8-1.7 4.4-2.5 8-2.5V5c-3.6 0-6.2.8-8 2.5z"/><path d="M12 7.5V21"/></svg></span><span class="hub-resume-copy"><b>كمّل من آخر آية</b><small>' + esc(title) + '</small></span><span class="hub-resume-go" aria-hidden="true">‹</span>';
+    a.addEventListener("click", function () { app.track && app.track("resume_reading", { from: "home" }); });
+    hello.parentNode.insertBefore(a, hello.nextSibling);
+  })();
 
   /* 3. Ayah of the day: a fixed list of short, self-contained ayat, one per day. */
   var AYAT = [[2,255],[2,152],[2,186],[2,286],[3,8],[3,139],[3,190],[9,51],[10,62],[13,28],[14,7],[16,97],[17,80],[18,10],[18,46],[20,25],[20,114],[21,87],[24,35],[25,74],[29,69],[33,41],[39,53],[40,60],[48,4],[51,56],[55,13],[57,4],[59,22],[93,5],[94,5],[2,45],[2,153],[2,201],[3,26],[3,200],[11,115],[15,99],[23,118],[26,80],[27,62],[35,15],[50,16],[14,40],[17,24],[21,107],[25,63],[65,3]];

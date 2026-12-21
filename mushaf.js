@@ -188,6 +188,7 @@
     var count = $("#mrMarksCount");
     if (count) { count.hidden = !bookmarks.length; count.textContent = ar(bookmarks.length); }
     store.set("mushafPage", cur);
+    store.set("lastRead", { page: cur, t: Date.now() }); /* home «كمّل من آخر آية» */
     try { history.replaceState(null, "", BASE + (HOST ? "?embed=1&page=" : "?page=") + cur); } catch (e) {}
     trackWird();
     root.querySelectorAll(".mr-index button").forEach(function (b) {

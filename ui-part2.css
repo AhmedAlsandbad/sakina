@@ -958,3 +958,11 @@ body #v-quran.q-searching>:is(.mushaf-entry,#khatmaCard,#offlineCard){display:no
 @media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .qs-surah{animation:qsIn .22s var(--ease-out,ease-out) both}}
 @keyframes qsIn{from{transform:translateY(4px);opacity:.6}to{transform:none;opacity:1}}
 #ayahSearch.qs-top{padding:0}
+/* home: resume reading */
+.hub-resume{display:flex;align-items:center;gap:12px;min-height:60px;margin:12px 0 4px;padding:10px 14px;border:1px solid color-mix(in srgb,var(--gold) 40%,var(--rule));border-radius:18px;background:color-mix(in srgb,var(--gold) 8%,var(--card,transparent));color:var(--ink);text-decoration:none;transition:transform .16s var(--ease-out,ease-out),border-color .2s}
+.hub-resume:active{transform:scale(.98)}
+.hub-resume-ic{width:40px;height:40px;flex:0 0 40px;border-radius:12px;display:grid;place-items:center;color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.hub-resume-copy{display:grid;gap:2px;flex:1 1 auto;min-width:0}
+.hub-resume-copy small{color:var(--dim);font-size:.82rem}
+.hub-resume-go{color:var(--gold);font-size:1.4rem}
+@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .hub-resume{animation:qsIn .32s var(--ease-out,ease-out) both}}

@@ -1127,7 +1127,24 @@ const CUSTOM_RECITERS = [
      license stated; flagged on /sources/, removed on any rights request. */
   { id: -112, name: "حمزة معاذ", moshaf: [{ id: -1121, rewaya_id: 1, rw: "حفص عن عاصم", type: "مرتل",
     server: "https://archive.org/download/hamza-moaz/",
-    list: Array.from({ length: 114 }, (_, i) => i + 1) }] }
+    list: Array.from({ length: 114 }, (_, i) => i + 1) }] },
+  /* Added 2026-12-21 on Mo's «ضيف المختارة»: selected surahs only, as on
+     archive.org (third-party uploads). Fatih Seferagic: item marked Public
+     Domain Mark by its uploader; some files are passages (002 = al-Baqarah
+     94-105, 024 = short an-Nur passage), so the card says «مختارة».
+     Muhammad al-Naqib (26 surahs) and Muhammad al-Ghazali (13): no license
+     stated; flagged on /sources/. */
+  { id: -113, name: "فاتح سفرجيك", moshaf: [{ id: -1131, rewaya_id: 1, rw: "حفص عن عاصم", type: "تلاوات مختارة",
+    server: "https://archive.org/download/20240427_20240427_1544/",
+    list: [2, 4, 18, 19, 24, 25, 29, 30, 32, 34, 35, 36, 38],
+    files: {"2": "002%20%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%81%D8%A7%D8%AA%D8%AD%20%D8%B3%D9%81%D8%B1%D8%AC%D9%8A%D9%83%20-%20%D8%AA%D9%84%D8%A7%D9%88%D8%A9%20%D9%84%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A8%D9%82%D8%B1%D8%A9%20%2094%20-%20105.mp3", "4": "004%20%20SURAT%20NISA%2004%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%86%D8%B3%D8%A7%D8%A1%20%20%20%D8%A7%D9%84%D9%82%D8%A7%D8%B1%D8%A6%20%D9%81%D8%A7%D8%AA%D8%AD%20%D8%B3%D9%81%D8%B1%D8%AC%D9%8A%D9%83.mp3", "18": "018%20%20%D9%81%D8%A7%D8%AA%D8%AC%20%D8%B3%D9%81%D8%B1%D8%AC%D9%8A%D9%83%20II%20%D8%AA%D9%84%D8%A7%D9%88%D9%87%20%D9%85%D8%A4%D8%AB%D8%B1%D9%87%20%D8%AC%D8%AF%D8%A7%20II%20%D8%B3%D9%88%D8%B1%D9%87%20%D8%A7%D9%84%D9%83%D9%87%D9%81.mp3", "19": "019%20%20SURAT%20MARYAM%2019%20%D8%B3%D9%88%D8%B1%D8%A9%20%D9%85%D8%B1%D9%8A%D9%85%20%20%20%20%D8%A7%D9%84%D9%82%D8%A7%D8%B1%D8%A6%20%D9%81%D8%A7%D8%AA%D8%AD%20%D8%B3%D9%81%D8%B1%D8%AC%D9%8A%D9%83.mp3", "24": "024%20%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%86%D9%88%D8%B1%20%20%D9%81%D8%A7%D8%AA%D8%AD%20%D8%B3%D9%81%D8%B1%D8%AC%D9%8A%D9%83.mp3", "25": "025%20%20SURAH%20FURQAN%2025%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%81%D8%B1%D9%82%D8%A7%D9%86%20%20Fatih%20Seferagic%20%20%20%D8%A7%D9%84%D9%82%D8%A7%D8%B1%D8%A6%20%D9%81%D8%A7%D8%AA%D8%AD%20%D8%B3%D9%81%D8%B1%D8%AC%D9%8A%D9%83.mp3", "29": "029%20%20SURAT%20ANKABUT%2029%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B9%D9%86%D9%83%D8%A8%D9%88%D8%AA%20%20%20%20%D8%A7%D9%84%D9%82%D8%A7%D8%B1%D8%A6%20%D9%81%D8%A7%D8%AA%D8%AD%20%D8%B3%D9%81%D8%B1%D8%AC%D9%8A%D9%83.mp3", "30": "030%20%20SURAT%20RUM%2030%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B1%D9%88%D9%85%20%20%20%20%D8%A7%D9%84%D9%82%D8%A7%D8%B1%D8%A6%20%D9%81%D8%A7%D8%AA%D8%AD%20%D8%B3%D9%81%D8%B1%D8%AC%D9%8A%D9%83.mp3", "32": "032%20%20SURAT%20SAJDAH%2032%20%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B3%D8%AC%D8%AF%D8%A9%20%20%20%D8%A7%D9%84%D9%82%D8%A7%D8%B1%D8%A6%20%D9%81%D8%A7%D8%AA%D8%AD%20%D8%B3%D9%81%D8%B1%D8%AC%D9%8A%D9%83.mp3", "34": "034%20%20SURAT%20SABA%2034%20%20%D8%B3%D9%8F%D9%91%D9%88%D8%B1%D8%A9%20%D8%B3%D9%8E%D8%A8%D9%8E%D8%A3%20%20%20%20%20%D8%A7%D9%84%D9%82%D8%A7%D8%B1%D8%A6%20%D9%81%D8%A7%D8%AA%D8%AD%20%D8%B3%D9%81%D8%B1%D8%AC%D9%8A%D9%83.mp3", "35": "035%20%20SURAT%20FATIR%2035%20%20%D8%B3%D9%88%D8%B1%D8%A9%20%D9%81%D8%A7%D8%B7%D8%B1%20%20%20%20%20%D8%A7%D9%84%D9%82%D8%A7%D8%B1%D8%A6%20%D9%81%D8%A7%D8%AA%D8%AD%20%D8%B3%D9%81%D8%B1%D8%AC%D9%8A%D9%83.mp3", "36": "036%20%20SURAT%20YASEEN%2036%20%20%D8%B3%D9%88%D8%B1%D8%A9%20%D9%8A%D8%B3%20%20%20%20%D8%A7%D9%84%D9%82%D8%A7%D8%B1%D8%A6%20%D9%81%D8%A7%D8%AA%D8%AD%20%D8%B3%D9%81%D8%B1%D8%AC%D9%8A%D9%83.mp3", "38": "038%20%20SURAT%20SAAD%2038%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%B5%20%20%20%20%D8%A7%D9%84%D9%82%D8%A7%D8%B1%D8%A6%20%D9%81%D8%A7%D8%AA%D8%AD%20%D8%B3%D9%81%D8%B1%D8%AC%D9%8A%D9%83.mp3"} }] },
+  { id: -114, name: "محمد النقيب", moshaf: [{ id: -1141, rewaya_id: 1, rw: "حفص عن عاصم", type: "تلاوات مختارة",
+    server: "https://archive.org/download/333333333333333334444rdwsiy1433_gma3/",
+    list: [1, 2, 12, 18, 31, 36, 50, 55, 56, 66, 67, 75, 76, 78, 79, 82, 85, 87, 88, 89, 91, 92, 93, 103, 108, 114] }] },
+  { id: -115, name: "محمد الغزالي", moshaf: [{ id: -1151, rewaya_id: 1, rw: "حفص عن عاصم", type: "تلاوات مختارة",
+    server: "https://archive.org/download/4679799776469994433_gmail_115_201705/",
+    list: [2, 12, 18, 23, 30, 31, 32, 46, 47, 48, 49, 50, 79],
+    files: { 79: "079%20-%201435H.mp3" } }] }
 ];
 /* A clip moshaf from { surah: file name without .mp3 }: the sorted surah
    list plus the URL-encoded file for each surah. */
@@ -1143,7 +1160,7 @@ function surahUrl(server, files, n) {
 /* «أصوات هادية تستحق الاكتشاف» discovery shelf, in Mo's order. Members are
    matched against the loaded catalogue (custom reciters included) by
    normalized name; counts shown are the actual Hafs moshaf sizes. */
-const CALM = ["عمر بن ضياء الدين", "عبد الرحمن مسعد", "منصور السالمي", "أنس العمادي", "حسن صالح",
+const CALM = ["عمر بن ضياء الدين", "حمزة معاذ", "فاتح سفرجيك", "عبد الرحمن مسعد", "منصور السالمي", "أنس العمادي", "حسن صالح",
   "عبدالله الخلف", "هيثم الجدعاني", "بدر التركي", "ماجد الزامل", "صالح الهبدان", "عمر الدريويز", "فهد الكندري",
   "عبدالرحمن الماجد", "ناصر العصفور", "عبدالله الموسى", "أحمد ديبان", "رامي الدعيس", "عبدالرحمن العوسي"];
 let calmIds = new Set();let RECITERS = [], SUWAR = {}, recShown = 25, curRec = null, curMoshaf = null;
