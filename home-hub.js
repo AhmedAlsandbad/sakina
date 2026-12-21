@@ -65,8 +65,8 @@
     var last = store.get("lastRead", null);
     if (!last || (!last.page && !last.s)) { var pg = +store.get("mushafPage", 0); if (pg > 1) last = { page: pg }; else return; }
     var href, title;
-    if (last.s && last.a) { href = "/mushaf/?surah=" + last.s + "&ayah=" + last.a; title = "سورة " + NAMES[last.s - 1] + " · الآية " + ard(last.a); }
-    else { href = "/mushaf/?page=" + last.page; title = "صفحة " + ard(last.page) + " من المصحف"; }
+    if (last.s && last.a) { href = "/AhmedAlsandbad/sakina/preview-compete-1/mushaf/?surah=" + last.s + "&ayah=" + last.a; title = "سورة " + NAMES[last.s - 1] + " · الآية " + ard(last.a); }
+    else { href = "/AhmedAlsandbad/sakina/preview-compete-1/mushaf/?page=" + last.page; title = "صفحة " + ard(last.page) + " من المصحف"; }
     var a = document.createElement("a");
     a.className = "hub-resume"; a.id = "hubResume"; a.href = href;
     a.innerHTML = '<span class="hub-resume-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7.5C10.2 5.8 7.6 5 4 5v13.5c3.6 0 6.2.8 8 2.5 1.8-1.7 4.4-2.5 8-2.5V5c-3.6 0-6.2.8-8 2.5z"/><path d="M12 7.5V21"/></svg></span><span class="hub-resume-copy"><b>كمّل من آخر آية</b><small>' + esc(title) + '</small></span><span class="hub-resume-go" aria-hidden="true">‹</span>';
@@ -81,8 +81,8 @@
     var day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60e3) / 864e5);
     var ref = AYAT[day % AYAT.length], s = ref[0], a = ref[1], name = NAMES[s - 1];
     $("#ayahDayRef").textContent = "سورة " + name + " · الآية " + ard(a);
-    var read = $("#ayahDayRead"); read.href = "/surahs/" + SLUGS[s - 1] + "/#ayah-" + a;
-    getJSON("/quran-text/" + pad(s) + ".json", "qt" + s, 720).then(function (d) {
+    var read = $("#ayahDayRead"); read.href = "/AhmedAlsandbad/sakina/preview-compete-1/surahs/" + SLUGS[s - 1] + "/#ayah-" + a;
+    getJSON("/AhmedAlsandbad/sakina/preview-compete-1/quran-text/" + pad(s) + ".json", "qt" + s, 720).then(function (d) {
       var t = d.ayahs[a - 1] || "";
       if (a === 1 && s !== 1) t = t.replace(/^بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\s*/, "");
       $("#ayahDayText").textContent = t + " ﴿" + ard(a) + "﴾";
