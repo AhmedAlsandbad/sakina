@@ -758,3 +758,24 @@ html[data-pv="b"] body #sheet.sk2 .ctrl .c-sm{color:#f2d595}
 html[data-pv="b"] body #sheet.sk2 .sk-pill{background:rgba(255,255,255,.05);border-color:rgba(242,213,149,.18)}
 html[data-pv="b"] body #sheet.sk2 .sk-pill svg{color:#f2d595}
 html[data-pv="b"] body #sheet.sk2 .seek input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(to left,#f2d595 var(--p),rgba(255,255,255,.18) var(--p))}
+/* Reciters with no freely licensed photo: their name in the ring instead of one letter */
+.hub-mono.is-name{font-size:1rem;line-height:1.15;padding:6px;text-align:center;letter-spacing:0}
+html .rec-art.typo .typo-mono.is-name{font-size:1.5rem;line-height:1.2;padding-inline:6px;text-align:center;margin-top:30px}
+/* English pages: the full station list (en-stations.js) */
+.enx{margin-block:18px}
+.enx-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.enx-head h2{margin:0}
+.enx-count{font-size:.85rem;color:var(--dim)}
+.enx-sub{margin:.3em 0 .8em;color:var(--dim);font-size:.92rem}
+.enx-q{width:100%;box-sizing:border-box;padding:11px 14px;border-radius:14px;border:1px solid var(--rule);background:var(--panel-2,transparent);color:var(--ink);font:inherit;margin-bottom:10px}
+.enx-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.enx-row{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:14px;border:1px solid var(--rule);background:color-mix(in srgb,var(--panel-2,var(--panel)) 70%,transparent)}
+.enx-row.is-on{border-color:color-mix(in srgb,var(--gold) 70%,transparent)}
+.enx-play{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;background:var(--gold);color:#1b1407}
+.enx-play svg{width:18px;height:18px}
+.enx-txt{display:grid;min-width:0}
+.enx-txt b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.enx-state{font-size:.8rem;color:var(--gold)}
+.enx-state:empty{display:none}
+.enx-more{margin-top:10px;width:100%;padding:11px;border-radius:14px;border:1px solid var(--rule);background:none;color:var(--ink);font:inherit;cursor:pointer}
+.enx-empty,.enx-note{color:var(--dim)}

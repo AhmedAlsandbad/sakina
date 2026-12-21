@@ -1164,11 +1164,18 @@ const SHELVES = [
     ids: [241, 51, 118, 112, 125, 121, 106, 109, 76, 111, 37, 9, 77, 278, -103, -104, -105, -107, -108, -109, -110, -111] }
 ];
 let shelfIds = new Set(), picksIds = new Set();
+/* Typographic cover: the name people call the reciter by (last word, or the
+   last two after آل / بن / عبد / ضياء / أبو), not a single letter. */
+function shortName(n) {
+  const w = String(n || "").trim().split(/\s+/);
+  if (w.length < 2) return w[0] || "";
+  return /^(آل|بن|ابن|عبد|ضياء|أبو|ابو)$/.test(w[w.length - 2]) ? w.slice(-2).join(" ") : w[w.length - 1];
+}
 function recCard(r, sub) {
   const slug = REC_PHOTOS[r.id];
   const art = slug
     ? `<span class="rec-art" data-photo="${slug}"><img src="/reciters/photos/${slug}.webp" alt="صورة القارئ ${esc(r.name)}" width="320" height="400" loading="lazy" decoding="async"></span>`
-    : `<span class="rec-art typo" aria-hidden="true"><span class="typo-arch"></span><span class="typo-mono">${esc(monogram(r.name))}</span><span class="typo-rule"></span></span>`;
+    : `<span class="rec-art typo" aria-hidden="true"><span class="typo-arch"></span><span class="typo-mono is-name">${esc(shortName(r.name))}</span><span class="typo-rule"></span></span>`;
   return `<button class="rec-card" role="listitem" data-rec="${r.id}" style="--h:${avatarHue(r.id)}" aria-label="فتح مصحف ${esc(r.name)}">${art}<b>${esc(r.name)}</b><small>${sub}</small></button>`;
 }
 const surahSub = r => {

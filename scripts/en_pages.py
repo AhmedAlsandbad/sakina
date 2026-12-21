@@ -759,7 +759,7 @@ def hub_blocks(ctx: Ctx) -> str:
     rail = "".join(
         f'<a class="hub-rec" role="listitem" href="/en/reciters/{r}/"><span class="hub-ring">'
         + (f'<img src="/reciters/photos/{r}.webp" alt="" width="72" height="72" loading="lazy" decoding="async">'
-           if reciter_photo(r) else f'<span class="hub-mono">{esc(en_initial(ctx.rname(r)))}</span>')
+           if reciter_photo(r) else f'<span class="hub-mono is-name">{esc(ctx.rname(r).split()[-1])}</span>')
         + f'</span><span>{esc(ctx.rname(r))}</span></a>' for r in HUB_RECITERS)
     ayat = []
     for s, a in HUB_AYAT:
@@ -796,6 +796,16 @@ def en_hub_css() -> str:
     m = re.search(r'<style id="hubCss">(.*?)</style>', page, re.S)
     return '<style id="hubCss">' + (m.group(1) if m else "") + "</style>"
 
+
+
+# The full station list (reciter radios and more), filled at runtime by en-stations.js.
+ALL_STATIONS = ('<section class="box enx" id="enAllStations" aria-labelledby="enxTitle"><div class="enx-head">'
+                '<h2 id="enxTitle">All Quran stations</h2><span class="enx-count"></span></div>'
+                '<p class="enx-sub">Reciter radios that play around the clock, Hafs narration only.</p>'
+                '<input class="enx-q" type="search" placeholder="Search a reciter or station" aria-label="Search the stations">'
+                '<p class="enx-note">Loading the stations…</p><ul class="enx-list"></ul>'
+                '<button type="button" class="enx-more" hidden>Show more stations</button></section>\n')
+ENX_JS = '<script src="/en-stations.js?v={{v:/en-stations.js}}" defer></script>'
 
 def radio_device(ctx: Ctx) -> str:
     first = HERO_STATIONS[0][1:]
@@ -839,7 +849,7 @@ def radio_device(ctx: Ctx) -> str:
         f'<h2 id="discoverTitle">Quick access</h2></div><div class="discover-grid">{tiles}</div></section>\n'
         '<div class="sh" id="stationsHeading"><h2>Holy Quran radio stations</h2><p>Live day and night from Cairo, Riyadh, '
         'Abu Dhabi, Sharjah, Makkah, Muscat and Tunis <span class="st-total" id="stTotal" hidden></span></p></div>\n'
-        f'<div class="stations" id="stations">{cards}</div>\n'
+        f'<div class="stations" id="stations">{cards}</div>\n' + ALL_STATIONS
         + hub_blocks(ctx) + home_extras() + '</section>\n<!--/en-radio-->\n')
 
 
@@ -852,7 +862,7 @@ def build_radio(ctx: Ctx) -> list[dict]:
         h1="Live Quran Radio Stations",
         intro="<p>Pick a station to listen live to Holy Quran Radio from Cairo, Riyadh, Abu Dhabi, Sharjah, Makkah, "
               "Muscat or Tunis, or open the Ruqyah Radio. The stream only connects when you press play.</p>",
-        body=station_cards(ctx), trail=[HOME_TRAIL, (None, "Radio")],
+        body=station_cards(ctx) + ALL_STATIONS, head_extra=[ENX_JS], trail=[HOME_TRAIL, (None, "Radio")],
         cta=CTA.format(text="All the stations in one place, with a sleep timer and lock-screen controls",
                        href="/#radio"),
         links=[("/en/", "Sakina Quran"), ("/en/radio/cairo/", "Holy Quran Radio Cairo"),
@@ -1444,7 +1454,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
         links=[("/en/surahs/", "Surahs"), ("/en/reciters/", "Reciters"), ("/en/about/", "About Sakina")],
         preconnect=[("https://stream.radiojar.com", False)],
         lead=radio_device(ctx), styles_extra=['<link rel="stylesheet" href="/en-radio.css?v={{v:/en-radio.css}}">', en_hub_css()],
-        head_extra=['<script src="/en-radio.js?v={{v:/en-radio.js}}" defer></script>'],
+        head_extra=['<script src="/en-radio.js?v={{v:/en-radio.js}}" defer></script>', ENX_JS],
         sitemap={"lastmod": WAVE_LASTMOD, "priority": "1.0"}))
     return pages
 
