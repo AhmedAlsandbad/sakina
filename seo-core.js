@@ -86,7 +86,7 @@
       else if (a.error || a.networkState === 3 || !a.currentTime) { a.src = src; a.load(); }
       set("loading"); a.play().catch(() => retry());
       if (window.sakinaTrack) window.sakinaTrack("play", { content_type: live ? "station_page" : "surah_page", item_name: title, page: location.pathname });
-      if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title, artist: SITE_NAME, artwork: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
+      if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title, artist: SITE_NAME, artwork: [{ src: "/AhmedAlsandbad/sakina/preview-share-6/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
     });
 
     /* On an individual reciter/surah page, use the provider's actual surah list.
@@ -146,7 +146,7 @@
           next.textContent = NEXT; retried = false;
           if (current && current !== a) current.pause(); current = a;
           a.pause(); a.src = src; a.load(); update(); set("loading");
-          if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title, artist: reciterName, artwork: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
+          if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title, artist: reciterName, artwork: [{ src: "/AhmedAlsandbad/sakina/preview-share-6/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
           a.play().catch(() => retry());
         } finally { advancing = false; }
       }
@@ -177,14 +177,14 @@
 
   if (/^\/(en\/)?prayer-times\//.test(location.pathname) && document.getElementById("status") && document.getElementById("times")) {
     const s = document.createElement("script");
-    s.src = "/prayer-page.js?v=fee19798";
+    s.src = "/AhmedAlsandbad/sakina/preview-share-6/prayer-page.js?v=fee19798";
     s.defer = true;
     document.head.appendChild(s);
   }
 
   if (/^\/ramadan\/?$/.test(location.pathname) && document.getElementById("ramadanApp")) {
     const s = document.createElement("script");
-    s.src = "/ramadan.js?v=174fc01a";
+    s.src = "/AhmedAlsandbad/sakina/preview-share-6/ramadan.js?v=174fc01a";
     s.defer = true;
     document.head.appendChild(s);
   }
@@ -338,7 +338,7 @@
     document.body.appendChild(bar);
     requestAnimationFrame(() => bar.classList.add("in"));
     paint("idle");
-    if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title: h.title || SITE_NAME, artist: SITE_NAME, artwork: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
+    if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title: h.title || SITE_NAME, artist: SITE_NAME, artwork: [{ src: "/AhmedAlsandbad/sakina/preview-share-6/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
     go().catch(() => paint("idle"));
     if (window.sakinaTrack) window.sakinaTrack("listening_handoff", { from: h.from, page: location.pathname, live: !!h.live });
   })();
@@ -412,7 +412,7 @@
     const LINK_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
     let cardP = null;
     const card = () => window.sakinaVerseCard ? Promise.resolve(window.sakinaVerseCard) : cardP || (cardP = new Promise((res, rej) => {
-      const t = document.createElement("script"); t.src = "/verse-card.js?v=c3ea334e"; t.async = true;
+      const t = document.createElement("script"); t.src = "/AhmedAlsandbad/sakina/preview-share-6/verse-card.js?v=c3ea334e"; t.async = true;
       t.onload = () => window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(); t.onerror = () => { cardP = null; rej(); };
       document.head.appendChild(t);
     }));
