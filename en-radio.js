@@ -229,6 +229,8 @@
       $("#fridayTitle").textContent = f ? "Jumuah Mubarak" : "A dhikr break";
       $("#fridayHint").textContent = f ? "Surah Al-Kahf, Friday etiquette and dua" : "Moments to remember Allah";
       $("#fridayActions").hidden = !f; $("#fridayDetails").hidden = !f;
+      /* off Fridays the card held only the rotating dhikr, which now floats in instead */
+      const card = document.querySelector(".friday-card"); if (card) card.hidden = !f;
       put();
     };
     const move = step => { di = (di + step + list().length) % list().length; put(); };
@@ -237,6 +239,39 @@
     refresh();
     setInterval(() => { if (!document.hidden) refresh(); }, 60000);
     setInterval(() => { if (!document.hidden && !calm()) move(1); }, 15000);
+
+    /* Floating dhikr, as on the Arabic home: a small card slides in every few
+       minutes like a notification, with the meaning under the Arabic. */
+    (() => {
+      const KEY = "dhikrFloatEn", FIRST = 10000, EVERY = 3 * 60000;
+      let on = store.get(KEY, true), timer = 0, hideT = 0, el = null, k = Math.floor(Math.random() * 99);
+      if (!on) return;
+      const X = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+      const NEXT = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+      const BEADS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.6"/><circle cx="17.3" cy="6.7" r="1.6"/><circle cx="19.5" cy="12" r="1.6"/><circle cx="17.3" cy="17.3" r="1.6"/><circle cx="6.7" cy="6.7" r="1.6"/><circle cx="4.5" cy="12" r="1.6"/><circle cx="6.7" cy="17.3" r="1.6"/><path d="M12 19v3"/><circle cx="12" cy="18" r="1.1"/></svg>';
+      const stay = () => 11000;
+      const build = () => {
+        el = document.createElement("div"); el.className = "dz dz-en"; el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite"); el.hidden = true;
+        el.innerHTML = '<span class="dz-ic" aria-hidden="true">' + BEADS + '</span><div class="dz-body"><span class="dz-meta"><small>Dhikr</small><button type="button" class="dz-off">Stop these reminders</button></span><p class="dz-tx" lang="ar" dir="rtl"></p><p class="dz-mean"></p></div><button type="button" class="dz-next" aria-label="Next dhikr">' + NEXT + '</button><button type="button" class="dz-x" aria-label="Hide the dhikr">' + X + '</button><span class="dz-bar" aria-hidden="true"></span>';
+        document.body.appendChild(el);
+        el.querySelector(".dz-x").onclick = hide;
+        el.querySelector(".dz-next").onclick = () => fill();
+        el.querySelector(".dz-off").onclick = () => { on = false; store.set(KEY, false); clearTimeout(timer); hide(); };
+      };
+      const busy = () => { const a = document.activeElement; return document.hidden || document.querySelector(".vc-ov") || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)); };
+      function fill() {
+        const [ar, en] = everyday[k++ % everyday.length];
+        el.querySelector(".dz-tx").textContent = ar; el.querySelector(".dz-mean").textContent = en;
+        const bar = el.querySelector(".dz-bar"); bar.style.animation = "none"; void bar.offsetWidth;
+        bar.style.animation = calm() ? "none" : "dhikr-line " + stay() + "ms linear forwards";
+        clearTimeout(hideT); hideT = setTimeout(hide, stay());
+      }
+      function show() { if (!el) build(); fill(); el.hidden = false; void el.offsetWidth; el.classList.add("in"); }
+      function hide() { clearTimeout(hideT); if (!el || el.hidden) return; el.classList.remove("in"); setTimeout(() => { if (!el.classList.contains("in")) el.hidden = true; }, calm() ? 0 : 420); }
+      const tick = () => { if (!on) return; if (busy()) { timer = setTimeout(tick, 30000); return; } show(); timer = setTimeout(tick, EVERY); };
+      document.addEventListener("visibilitychange", () => { if (document.hidden) hide(); });
+      timer = setTimeout(tick, FIRST);
+    })();
   }
 
   // "Share Sakina as a charity for them"
@@ -300,6 +335,22 @@
     $("#ayahDayText").textContent = ay.ar + " ﴿" + String(ay.a).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]) + "﴾";
     $("#ayahDayTafsir").textContent = ay.en;
     $("#ayahDayRead").href = "/en/surahs/" + ay.slug + "/#ayah-" + ay.a;
+    const img = $("#ayahDayImg");
+    if (img) {
+      img.disabled = false;
+      img.addEventListener("click", () => {
+        img.disabled = true;
+        const go = () => window.sakinaVerseCard.open({ kind: "ayah", lang: "en", title: "Surah " + ay.name, text: ay.ar, num: ay.a, quran: true,
+          ref: "Surah " + ay.name + " · ayah " + ay.a, note: String(ay.en).replace(/[\s,;:-]+$/, ""), file: "sakina-" + ay.s + "-" + ay.a,
+          track: (n, p) => { if (window.sakinaTrack) window.sakinaTrack(n, Object.assign({ surah: ay.s, ayah: ay.a, lang: "en" }, p || {})); } });
+        const done = () => { img.disabled = false; };
+        if (window.sakinaVerseCard) { go(); done(); return; }
+        const t = document.createElement("script"); t.src = "/verse-card.js?v=c3ea334e"; t.async = true;
+        t.onload = () => { done(); if (window.sakinaVerseCard) go(); };
+        t.onerror = () => { done(); img.textContent = "Couldn't load it, try again"; };
+        document.head.appendChild(t);
+      });
+    }
     const btn = $("#ayahDayPlay"); btn.disabled = false;
     const label = st => { btn.textContent = st === "playing" ? "Pause" : "Listen to the ayah"; btn.setAttribute("aria-pressed", String(st === "playing")); };
     btn.addEventListener("click", () => {

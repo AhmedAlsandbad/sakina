@@ -403,6 +403,62 @@
     paintTop();
   })();
 
+  /* Adhkar pages: share each dhikr as an image (verse-card.js, loaded on
+     the first tap), and on the morning/evening pages share a link to the
+     full recording's page on IslamHouse (Ahmed's pick, 2026-12-21). */
+  (function adhkarShare() {
+    if (!/\/adhkar\/./.test(location.pathname)) return;
+    const SHARE_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
+    const LINK_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
+    let cardP = null;
+    const card = () => window.sakinaVerseCard ? Promise.resolve(window.sakinaVerseCard) : cardP || (cardP = new Promise((res, rej) => {
+      const t = document.createElement("script"); t.src = "/verse-card.js?v=c3ea334e"; t.async = true;
+      t.onload = () => window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(); t.onerror = () => { cardP = null; rej(); };
+      document.head.appendChild(t);
+    }));
+    const pageTitle = ((document.querySelector("h1") || {}).textContent || "").replace(/\s+مكتوب[ةه]?(\s+كامل[ةه]?)?\s*$/, "").trim();
+    const clean = el => el ? el.textContent.replace(/\s+/g, " ").trim() : "";
+    document.querySelectorAll(".seo-content .box").forEach(box => {
+      const tx = box.querySelector(":scope > p.dhikr, :scope > p.quran");
+      if (!tx) return;
+      const btn = document.createElement("button");
+      btn.type = "button"; btn.className = "dhikr-share-btn";
+      btn.innerHTML = SHARE_IC + "<span>" + L("مشاركة صورة", "Share as image") + "</span>";
+      btn.setAttribute("aria-label", L("مشاركة الذكر صورة", "Share this dhikr as an image"));
+      (box.querySelector(":scope > .dhikr-tap") || box).appendChild(btn);
+      btn.addEventListener("click", () => {
+        const h2 = clean(box.querySelector(":scope > h2")), count = clean(box.querySelector(":scope > .count"));
+        const srcP = [...box.querySelectorAll(":scope > p.muted")].find(p => /^(المصدر|Source)/.test(clean(p)));
+        const src = srcP ? clean(srcP).replace(/^(المصدر|Source)\s*:\s*/, "") : "";
+        const enP = EN ? [...box.querySelectorAll(":scope > p")].find(p => !p.className && !p.querySelector("a")) : null;
+        const quran = tx.classList.contains("quran");
+        btn.disabled = true;
+        card().then(c => c.open({ kind: "dhikr", lang: EN ? "en" : "ar", title: h2 || pageTitle, text: clean(tx), quran,
+          count: count && !/^(مرة واحدة|Once)$/i.test(count) ? count : "", note: enP ? clean(enP) : "",
+          ref: [src, pageTitle].filter(Boolean).join(" · "), file: "sakina-" + (box.id || "dhikr"),
+          track: (n, p) => { if (window.sakinaTrack) window.sakinaTrack(n, Object.assign({ page_path: location.pathname, dhikr: box.id || h2 }, p || {})); } }))
+          .catch(() => {}).finally(() => { btn.disabled = false; });
+      });
+    });
+    const REC = { morning: "https://islamhouse.com/ar/audios/92368/", evening: "https://islamhouse.com/ar/audios/327603/" };
+    const which = (location.pathname.match(/\/adhkar\/(morning|evening)\/?(?:index\.html)?$/) || [])[1];
+    const audioBox = which && [...document.querySelectorAll(".seo-content .box")].find(b => b.querySelector("audio[src*='islamhouse']"));
+    if (audioBox) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "seo-share-btn rec-share-btn";
+      b.innerHTML = LINK_IC + "<span>" + L("مشاركة رابط التسجيل", "Share the recording link") + "</span>";
+      audioBox.appendChild(b);
+      b.addEventListener("click", async () => {
+        const name = which === "morning" ? L("أذكار الصباح", "the morning adhkar") : L("أذكار المساء", "the evening adhkar");
+        const title = L("", "Listen to ") + (EN ? name : "استمع إلى " + name) + L(" بصوت مشاري العفاسي", ", recited by Mishary Alafasy"), url = REC[which];
+        if (window.sakinaTrack) window.sakinaTrack("adhkar_recording_share", { page_path: location.pathname });
+        if (navigator.share) { try { await navigator.share({ title, text: title, url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+        const ok = await copyText(title + "\n" + url);
+        flashDone(b, ok ? L("تم نسخ الرابط", "Link copied") : L("تعذّر النسخ", "Couldn't copy"));
+      });
+    }
+  })();
+
   /* Surah index: filter the grid by name (Arabic or English, with or without
      «سورة»/«ال», hamza and harakat ignored) or by number (Arabic or Western digits). */
   (function surahFind() {

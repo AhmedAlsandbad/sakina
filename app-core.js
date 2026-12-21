@@ -1581,12 +1581,12 @@ function renderAdhkar() {
   const st = store.get(adhKey(), {});
   $("#adhList").innerHTML = adhItems().map((d, index) => {
     const n = Math.min(st[d.id] || 0, d.c), txt = period === "e" && d.e ? d.e : d.m;
-    return `<button class="dhikr${n >= d.c ? " done" : ""}" data-dh="${d.id}">
+    return `<div class="dhikr-cell"><button class="dhikr${n >= d.c ? " done" : ""}" data-dh="${d.id}">
       <span class="dhikr-heading"><span>الذكر ${ard(index + 1)} من ${ard(adhItems().length)}</span><span>${d.c === 1 ? "مرة واحدة" : d.c === 2 ? "مرتان" : ard(d.c) + (d.c >= 11 ? " مرة" : " مرات")}</span></span>
       ${d.title ? `<span class="ttl">${d.title}</span>` : ""}
       <p class="${d.q ? "q" : "q naskh"}">${txt}</p>
       <span class="dt"><span class="src">${d.q ? "القرآن الكريم · " + d.src : d.src}${d.c > 1 ? ` · ${ard(d.c)} ${d.c >= 11 ? "مرة" : "مرات"}` : ""}</span>
-      <span class="ring" style="--p:${n / d.c * 100}"><span>${n >= d.c ? CHECK_ICON : ard(d.c - n)}</span></span></span></button>`;
+      <span class="ring" style="--p:${n / d.c * 100}"><span>${n >= d.c ? CHECK_ICON : ard(d.c - n)}</span></span></span></button><button type="button" class="dh-share" data-dshare="${d.id}" aria-label="مشاركة الذكر صورة"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>مشاركة</span></button></div>`;
   }).join("");
   adhProgress(st);
 }
@@ -1603,7 +1603,40 @@ $("#adhResume").onclick = () => {
   next.scrollIntoView({ block: "start", behavior: "instant" });
   next.focus({ preventScroll: true });
 };
+/* Share one dhikr as an image (verse-card.js, loaded on first use). */
+let verseCardP = null;
+function verseCard() {
+  if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
+  return verseCardP || (verseCardP = new Promise((res, rej) => {
+    const t = document.createElement("script"); t.src = "/verse-card.js?v=c3ea334e"; t.async = true;
+    t.onload = () => window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card"));
+    t.onerror = () => { verseCardP = null; rej(new Error("card")); };
+    document.head.appendChild(t);
+  }));
+}
+function shareDhikr(id) {
+  const d = adhItems().find(x => x.id === id); if (!d) return;
+  const txt = period === "e" && d.e ? d.e : d.m;
+  if (d.q) { try { loadQuranFont(); } catch (e) {} }
+  verseCard().then(card => card.open({ kind: "dhikr", lang: "ar", title: d.title || adhLabels[period], text: txt, quran: !!d.q,
+    count: d.c > 1 ? (d.c >= 11 ? ard(d.c) + " مرة" : ard(d.c) + " مرات") : "", ref: (d.q ? "القرآن الكريم · " : "") + d.src + " · " + adhLabels[period],
+    file: "sakina-" + d.id, track: (n, p) => track(n, Object.assign({ dhikr: d.id, period: adhLabels[period] }, p || {})) }))
+    .catch(() => toast("تعذّر تجهيز الصورة الآن"));
+  track("dhikr_share_open", { dhikr: d.id });
+}
+/* Share the full morning/evening recording as a link to its page on
+   IslamHouse (Ahmed chose a link over a file on 2026-12-21). */
+const ADH_REC = { m: "https://islamhouse.com/ar/audios/92368/", e: "https://islamhouse.com/ar/audios/327603/" };
+async function shareAdhRecording() {
+  const url = ADH_REC[period]; if (!url) return;
+  const title = adhLabels[period] + " · مشاري العفاسي", text = "استمع إلى " + adhLabels[period] + " بصوت مشاري العفاسي";
+  track("adhkar_recording_share", { period: adhLabels[period] });
+  if (navigator.share) { try { await navigator.share({ title, text, url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+  try { await navigator.clipboard.writeText(text + "\n" + url); toast("نسخت رابط التسجيل"); } catch (e) { prompt("انسخ رابط التسجيل", url); }
+}
+if ($("#adhRecShare")) $("#adhRecShare").onclick = shareAdhRecording;
 $("#adhList").onclick = e => {
+  const sh = e.target.closest("[data-dshare]"); if (sh) { shareDhikr(sh.dataset.dshare); return; }
   const b = e.target.closest("[data-dh]"); if (!b) return;
   const d = adhItems().find(x => x.id === b.dataset.dh), st = store.get(adhKey(), {});
   const n = (st[d.id] || 0);
@@ -1877,6 +1910,9 @@ function updateFridayReminder() {
   $("#fridayLabel").textContent = friday ? "اليوم الجمعة" : "ذكر وطمأنينة";
   $("#fridayTitle").textContent = friday ? "جمعة مباركة" : "استراحة ذكر";
   $("#fridayHint").textContent = friday ? "سورة الكهف وآداب الجمعة والدعاء" : "لحظات تذكر فيها الله";
+  /* Off Fridays the card held only the rotating dhikr; that now floats in as
+     a notification instead, so the card shows on Fridays alone. */
+  const fc = document.querySelector(".friday-card"); if (fc) fc.hidden = !friday;
   $("#fridayActions").hidden = !friday;
   $("#fridayDetails").hidden = !friday;
   if (changed) showReminder(reminderList()[reminderIndex % reminderList().length], 1);
@@ -1911,25 +1947,28 @@ document.addEventListener("visibilitychange", () => {
 });
 /* Floating dhikr: a small card that slides in from the top every few
    minutes, like a notification, so the reminder reaches people on any tab
-   (Ahmed asked for it on 2026-12-19). Switched off from the home dhikr card;
+   (Ahmed asked for it on 2026-12-19; on 12-21 it replaced the fixed home
+   dhikr box and comes sooner). Switched off from the card or the adhkar tab;
    it never shows over the full player, a dialog, the mushaf or while typing. */
 (() => {
-  const KEY = "dhikrFloat", FIRST = 45000, EVERY = 5 * 60000;
+  const KEY = "dhikrFloat", FIRST = 10000, EVERY = 3 * 60000;
   let on = store.get(KEY, true), timer = 0, hideT = 0, el = null, txt = null, bar = null;
   let idx = Math.floor(Math.random() * everydayReminders.length);
   const stay = t => Math.min(12000, 6500 + t.length * 55);
   const toggle = $("#dhikrFloatToggle");
+  function setOn(v) { on = v; store.set(KEY, on); if (toggle) toggle.checked = on; if (on) schedule(6000); else { clearTimeout(timer); hide(); } }
   if (toggle) {
     toggle.checked = on;
-    toggle.addEventListener("change", () => { on = toggle.checked; store.set(KEY, on); if (on) schedule(8000); else { clearTimeout(timer); hide(); } track("dhikr_float", { on }); });
+    toggle.addEventListener("change", () => { setOn(toggle.checked); track("dhikr_float", { on }); });
   }
   function build() {
     el = document.createElement("div");
     el.className = "dz"; el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite"); el.hidden = true;
-    el.innerHTML = '<span class="dz-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="4.5" r="1.6"/><circle cx="17.3" cy="6.7" r="1.6"/><circle cx="19.5" cy="12" r="1.6"/><circle cx="17.3" cy="17.3" r="1.6"/><circle cx="6.7" cy="6.7" r="1.6"/><circle cx="4.5" cy="12" r="1.6"/><circle cx="6.7" cy="17.3" r="1.6"/><path d="M12 19v3"/><circle cx="12" cy="18" r="1.1"/></svg></span><div class="dz-body"><small>ذكر</small><p class="dz-tx"></p></div><button type="button" class="dz-next" aria-label="الذكر التالي"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" class="dz-x" aria-label="إخفاء الذكر"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="dz-bar" aria-hidden="true"></span>';
+    el.innerHTML = '<span class="dz-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="4.5" r="1.6"/><circle cx="17.3" cy="6.7" r="1.6"/><circle cx="19.5" cy="12" r="1.6"/><circle cx="17.3" cy="17.3" r="1.6"/><circle cx="6.7" cy="6.7" r="1.6"/><circle cx="4.5" cy="12" r="1.6"/><circle cx="6.7" cy="17.3" r="1.6"/><path d="M12 19v3"/><circle cx="12" cy="18" r="1.1"/></svg></span><div class="dz-body"><span class="dz-meta"><small>ذكر</small><button type="button" class="dz-off">إيقاف التذكير</button></span><p class="dz-tx"></p></div><button type="button" class="dz-next" aria-label="الذكر التالي"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" class="dz-x" aria-label="إخفاء الذكر"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="dz-bar" aria-hidden="true"></span>';
     document.body.appendChild(el);
     txt = el.querySelector(".dz-tx"); bar = el.querySelector(".dz-bar");
     el.querySelector(".dz-x").onclick = () => { hide(); track("dhikr_float_close"); };
+    el.querySelector(".dz-off").onclick = () => { setOn(false); toast("أوقفت الذكر الطائر. ترجّعه من قسم الأذكار"); track("dhikr_float", { on: false, from: "card" }); };
     el.querySelector(".dz-next").onclick = () => { next(); track("dhikr_float_next"); };
     txt.onclick = () => next();
     let y0 = null;
@@ -1940,7 +1979,7 @@ document.addEventListener("visibilitychange", () => {
   }
   function busy() {
     const a = document.activeElement;
-    return document.hidden || !$("#sheet").hidden || document.querySelector(".st-modal.show") || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== "checkbox");
+    return document.hidden || !$("#sheet").hidden || document.querySelector(".st-modal.show, .vc-ov") || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== "checkbox");
   }
   function fill(t) {
     txt.textContent = t;
@@ -2247,7 +2286,7 @@ window.sakinaApp = {
   surahStartPage: SURAH_START_PAGE
 };
 { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=ef671170"; document.head.appendChild(l);
-  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=3babafc2"; t.async = true; document.head.appendChild(t); }
+  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=54db9e40"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
 if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=c62644c7"; h.async = true; document.head.appendChild(h); }
 
