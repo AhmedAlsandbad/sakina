@@ -581,8 +581,8 @@
     document.querySelectorAll("[data-cta-read]").forEach(a => a.addEventListener("click", e => {
       if (!details) return;
       e.preventDefault();
-      openTo(box, smooth());
-      try { history.replaceState(null, "", "#text"); } catch (err) {}
+      openTo(document.getElementById("ayah-1") || box, smooth());
+      try { history.replaceState(null, "", "#ayah-1"); } catch (err) {}
       track("read");
     }));
     document.querySelectorAll("[data-cta-listen]").forEach(a => a.addEventListener("click", e => {

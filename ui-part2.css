@@ -779,3 +779,13 @@ html .seo-content .enx-row::before,html .seo-content .enx-row::marker{content:no
 html #recList .rail-item .av-photo{padding:0;overflow:hidden}
 html #recList .rail-item .av-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;border-radius:50%;display:block}
 html #recList .rail-item .av-name{font-size:.95rem;line-height:1.15;text-align:center;padding:6px}
+/* 2026-12-21 mobile fixes (Ahmed's test at 390px).
+   1. The Quran header row (title, count, «استماع / قراءة وتفسير») was wider than
+      the screen and pushed the page to 462px, hiding the «الصلاة» tab. On narrow
+      screens the switch gets its own full-width line. Nothing may widen the page. */
+html,body{overflow-x:clip}
+@media (max-width:560px){
+  #v-quran .sh{flex-wrap:wrap;row-gap:10px}
+  #v-quran .sh .seg{order:3;flex:1 1 100%;display:flex;min-width:0}
+  #v-quran .sh .seg button{flex:1 1 0;min-width:0;padding-inline:10px;white-space:nowrap}
+}

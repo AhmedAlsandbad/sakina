@@ -256,7 +256,7 @@ def surah_cta(en: bool) -> str:
     read, listen, label = (("Read the surah", "Listen to the surah", "Read or listen") if en
                            else ("اقرأ السورة", "استمع للسورة", "اقرأ أو استمع"))
     return (f'<div class="surah-cta" role="group" aria-label="{label}">'
-            f'<a class="surah-cta-btn read" href="#text" data-cta-read>{BOOK_ICON}<span>{read}</span></a>'
+            f'<a class="surah-cta-btn read" href="#ayah-1" data-cta-read>{BOOK_ICON}<span>{read}</span></a>'
             f'<a class="surah-cta-btn listen" href="#listen" data-cta-listen>{PLAY_ICON}<span>{listen}</span></a>'
             '</div>')
 
