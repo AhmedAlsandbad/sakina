@@ -61,17 +61,16 @@
     store.set("lastRead", { s: +d.surah, a: +d.ayah, t: Date.now() });
   });
   (function resumeRead() {
-    var hello = document.querySelector(".hub-hello"); if (!hello) return;
-    var last = store.get("lastRead", null);
-    if (!last || (!last.page && !last.s)) { var pg = +store.get("mushafPage", 0); if (pg > 1) last = { page: pg }; else return; }
-    var href, title;
-    if (last.s && last.a) { href = "/mushaf/?surah=" + last.s + "&ayah=" + last.a; title = "سورة " + NAMES[last.s - 1] + " · الآية " + ard(last.a); }
-    else { href = "/mushaf/?page=" + last.page; title = "صفحة " + ard(last.page) + " من المصحف"; }
-    var a = document.createElement("a");
-    a.className = "hub-resume"; a.id = "hubResume"; a.href = href;
-    a.innerHTML = '<span class="hub-resume-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7.5C10.2 5.8 7.6 5 4 5v13.5c3.6 0 6.2.8 8 2.5 1.8-1.7 4.4-2.5 8-2.5V5c-3.6 0-6.2.8-8 2.5z"/><path d="M12 7.5V21"/></svg></span><span class="hub-resume-copy"><b>كمّل من آخر آية</b><small>' + esc(title) + '</small></span><span class="hub-resume-go" aria-hidden="true">‹</span>';
-    a.addEventListener("click", function () { app.track && app.track("resume_reading", { from: "home" }); });
-    hello.parentNode.insertBefore(a, hello.nextSibling);
+    /* index.html already shows «كمّل القراءة من صفحة N» before first paint;
+       when the last thing read was a specific ayah (tafsir or reading view),
+       point the same link at that ayah instead. */
+    var rr = document.getElementById("resumeRead"), last = store.get("lastRead", null);
+    if (!rr || !last || !last.s || !last.a || !NAMES[last.s - 1]) return;
+    rr.href = "/mushaf/?surah=" + last.s + "&ayah=" + last.a;
+    var copy = rr.querySelector("span:last-child");
+    if (copy) copy.innerHTML = 'كمّل من آخر آية: <b>سورة ' + esc(NAMES[last.s - 1]) + ' · ' + ard(last.a) + '</b>';
+    rr.hidden = false;
+    rr.addEventListener("click", function () { app.track && app.track("resume_reading", { from: "home" }); });
   })();
 
   /* 3. Ayah of the day: a fixed list of short, self-contained ayat, one per day. */
