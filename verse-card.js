@@ -185,7 +185,10 @@
       var mx = W * .78, my = H * (story ? .1 : .12), mr = 44;
       var mg = ctx.createRadialGradient(mx, my, mr * .5, mx, my, mr * 5); mg.addColorStop(0, "rgba(255,240,200,.28)"); mg.addColorStop(1, "rgba(255,240,200,0)");
       ctx.fillStyle = mg; ctx.fillRect(mx - mr * 5, my - mr * 5, mr * 10, mr * 10);
-      ctx.save(); ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.arc(mx + mr * .42, my - mr * .22, mr * .9, 0, Math.PI * 2, true); ctx.fillStyle = "#fff4d6"; ctx.fill("evenodd"); ctx.restore();
+      var mc = document.createElement("canvas"), m2 = mc.getContext("2d"); mc.width = mc.height = mr * 2 + 4;
+      m2.fillStyle = "#fff4d6"; m2.beginPath(); m2.arc(mr + 2, mr + 2, mr, 0, Math.PI * 2); m2.fill();
+      m2.globalCompositeOperation = "destination-out"; m2.beginPath(); m2.arc(mr + 2 + mr * .45, mr + 2 - mr * .2, mr * .86, 0, Math.PI * 2); m2.fill();
+      ctx.drawImage(mc, mx - mr - 2, my - mr - 2);
     } else {
       var sun = ctx.createRadialGradient(W * L.sunX, hz, 10, W * L.sunX, hz, W * .75);
       sun.addColorStop(0, L.sun); sun.addColorStop(.18, L.sunMid); sun.addColorStop(1, "rgba(255,200,150,0)");
@@ -226,7 +229,7 @@
     var font = c.quran ? QF : NF, ratio = c.quran ? 2.05 : 1.85;
     var fs, lines, lh, mr = 0, nfs = 0, nlines = [], nlh = 0, total = 0;
     ctx.measureText = function (t) { if (t.indexOf(NUM) < 0) return meas(t); var m = meas(t.replace(NUM, "")); return { width: m.width + mr * 2.4 }; };
-    for (fs = 100; fs >= 26; fs -= 2) {
+    for (fs = 124; fs >= 26; fs -= 2) {
       mr = fs * .46;
       ctx.direction = "rtl"; ctx.font = fs + "px " + font;
       lines = balanced(ctx, arWords, maxW); lh = fs * ratio;
@@ -239,7 +242,7 @@
       if (total <= bottom - top) break;
     }
     ctx.measureText = meas;
-    var y0 = top + Math.max(0, (bottom - top - total) * .45);
+    var y0 = top + Math.max(0, (bottom - top - total) * .5);
     ctx.save(); ctx.shadowColor = "rgba(0,0,0,.45)"; ctx.shadowBlur = 22; ctx.shadowOffsetY = 3;
     ctx.direction = "rtl"; ctx.fillStyle = L.ink; ctx.font = fs + "px " + font;
     lines.forEach(function (l, k) {
