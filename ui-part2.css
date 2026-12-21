@@ -679,3 +679,31 @@ body #v-quran>#khatmaCard{order:3}
 body #v-quran>#qAudio,body #v-quran>#qReading{order:4}
 body #v-quran>#ayahSearch{order:5;margin-top:18px}
 body #v-quran>#offlineCard{order:6}
+
+/* ===== 2026-12-21: share a dhikr as an image, share the recording link ===== */
+#adhList .dhikr-cell{position:relative}
+#adhList .dhikr-cell>.dhikr{padding-bottom:60px}
+body #v-adhkar #adhList .dhikr-cell>.dhikr{padding-bottom:60px}
+#adhList .dh-share{position:absolute;inset-block-end:14px;inset-inline-start:14px;z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 40%,var(--rule));background:color-mix(in srgb,var(--gold) 8%,var(--panel));color:var(--gold);font:inherit;font-size:.84rem;font-weight:500;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#adhList .dh-share svg{flex:none}
+#adhList .dh-share:focus-visible,.dhikr-share-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#adhList .dhikr-cell .dhikr .dt{min-height:40px}
+.adh-audio .adh-rec-share{grid-column:1 / -1;justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:40px}
+body #v-adhkar .adh-audio .adh-rec-share{grid-column:1 / -1}
+.dhikr-tap .dhikr-share-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;padding:8px 12px;color:var(--gold);background:color-mix(in srgb,var(--gold) 8%,var(--panel))}
+.dhikr-tap .dhikr-share-btn svg,.box>.dhikr-share-btn svg,.rec-share-btn svg{width:17px;height:17px;flex:none}
+@media (max-width:440px){.dhikr-tap .dhikr-share-btn{padding:8px;width:44px}.dhikr-tap .dhikr-share-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+.box>.dhikr-share-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:10px;padding:8px 16px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--rule));background:color-mix(in srgb,var(--gold) 8%,var(--panel));color:var(--gold);font:inherit;cursor:pointer}
+.box>.rec-share-btn{margin-top:12px}
+.dhikr-share-btn[disabled]{opacity:.6}
+@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) :is(#adhList .dh-share,.dhikr-share-btn):active{transform:scale(.94)}html:not([data-motion="reduce"]) :is(#adhList .dh-share,.dhikr-share-btn){transition:transform .16s var(--ease-out,ease)}}
+/* the fixed home dhikr box gave way to the floating one (Ahmed, 2026-12-21) */
+html body #v-radio .friday-card[hidden]{display:none!important}
+html body #v-radio .friday-card .daily-dhikr{display:none}
+.dz-meta{display:flex;align-items:center;gap:8px;min-height:20px}
+.dz-off{padding:0;border:0;background:none;color:var(--dim);font:inherit;font-size:.68rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:24px}
+.dz-off:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:4px}
+.dz-switch{justify-content:flex-start;margin:4px 2px 0;font-size:.8rem}
+.dz{box-shadow:0 18px 40px -18px rgb(0 0 0 / .55),0 0 0 1px color-mix(in srgb,var(--gold) 18%,transparent)}
+@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .dz.in .dz-ic{animation:dzRing .9s .25s cubic-bezier(.3,1.6,.5,1) both}}
+@keyframes dzRing{0%{transform:rotate(0)}25%{transform:rotate(-12deg)}50%{transform:rotate(9deg)}75%{transform:rotate(-4deg)}100%{transform:none}}

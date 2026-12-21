@@ -780,7 +780,7 @@ def hub_blocks(ctx: Ctx) -> str:
         '<h2 id="ayahDayTitle">Ayah of the day</h2><span class="hub-head-note" id="ayahDayRef"></span></div>'
         '<div class="ayah-day-card"><p class="ayah-day-text" id="ayahDayText" lang="ar" dir="rtl">&#8203;</p>'
         '<p class="ayah-day-tafsir" id="ayahDayTafsir"></p><div class="ayah-day-acts">'
-        '<button type="button" class="chip primary" id="ayahDayPlay" disabled>Listen to the ayah</button>'
+        '<button type="button" class="chip primary" id="ayahDayPlay" disabled>Listen to the ayah</button><button type="button" class="chip" id="ayahDayImg" disabled>Share as image</button>'
         '<a class="chip" id="ayahDayRead" href="/en/surahs/">Read the surah</a></div>'
         '<p class="ayah-day-src">Translation: Pickthall · Text: Madinah Mushaf (Tanzil)</p></div></section>\n'
         '<section class="hub-block" id="hubClips" aria-labelledby="hubClipsTitle"><div class="hub-head">'

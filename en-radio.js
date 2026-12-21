@@ -300,6 +300,22 @@
     $("#ayahDayText").textContent = ay.ar + " ﴿" + String(ay.a).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]) + "﴾";
     $("#ayahDayTafsir").textContent = ay.en;
     $("#ayahDayRead").href = "/en/surahs/" + ay.slug + "/#ayah-" + ay.a;
+    const img = $("#ayahDayImg");
+    if (img) {
+      img.disabled = false;
+      img.addEventListener("click", () => {
+        img.disabled = true;
+        const go = () => window.sakinaVerseCard.open({ kind: "ayah", lang: "en", title: "Surah " + ay.name, text: ay.ar, num: ay.a, quran: true,
+          ref: "Surah " + ay.name + " · ayah " + ay.a, note: ay.en, file: "sakina-" + ay.s + "-" + ay.a,
+          track: (n, p) => { if (window.sakinaTrack) window.sakinaTrack(n, Object.assign({ surah: ay.s, ayah: ay.a, lang: "en" }, p || {})); } });
+        const done = () => { img.disabled = false; };
+        if (window.sakinaVerseCard) { go(); done(); return; }
+        const t = document.createElement("script"); t.src = "/verse-card.js?v=82aa844f"; t.async = true;
+        t.onload = () => { done(); if (window.sakinaVerseCard) go(); };
+        t.onerror = () => { done(); img.textContent = "Couldn't load it, try again"; };
+        document.head.appendChild(t);
+      });
+    }
     const btn = $("#ayahDayPlay"); btn.disabled = false;
     const label = st => { btn.textContent = st === "playing" ? "Pause" : "Listen to the ayah"; btn.setAttribute("aria-pressed", String(st === "playing")); };
     btn.addEventListener("click", () => {
