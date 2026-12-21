@@ -412,7 +412,7 @@
     const LINK_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
     let cardP = null;
     const card = () => window.sakinaVerseCard ? Promise.resolve(window.sakinaVerseCard) : cardP || (cardP = new Promise((res, rej) => {
-      const t = document.createElement("script"); t.src = "/verse-card.js?v=82aa844f"; t.async = true;
+      const t = document.createElement("script"); t.src = "/verse-card.js?v=c3ea334e"; t.async = true;
       t.onload = () => window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(); t.onerror = () => { cardP = null; rej(); };
       document.head.appendChild(t);
     }));

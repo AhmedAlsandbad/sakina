@@ -30,9 +30,9 @@
   var AR = "٠١٢٣٤٥٦٧٨٩";
   var ard = function (s) { return String(s).replace(/\d/g, function (d) { return AR[d]; }); };
   var LOOKS = {
-    mushaf: { ar: "مصحف", en: "Mushaf", p1: "#fbf5e4", p2: "#efe1bf", edge: "rgba(120,84,30,.18)", ink: "#1f170b", note: "#4a3b22", band: "#1d5a45", band2: "#14443a", gold: "#c39645", goldL: "#e6c987", head: "#1d5a45", headInk: "#f4e0a8", sub: "#6e5630", dots: "rgba(110,80,30,.045)", pill: "rgba(29,90,69,.1)" },
-    emerald: { ar: "زمرّدي", en: "Emerald", p1: "#174a3a", p2: "#06201a", edge: "rgba(0,0,0,.32)", ink: "#faf3e2", note: "rgba(250,243,226,.82)", band: "#0b2b22", band2: "#082019", gold: "#d9ad58", goldL: "#f1d491", head: "#0b2b22", headInk: "#f1d491", sub: "rgba(241,212,145,.85)", dots: "rgba(241,212,145,.03)", pill: "rgba(241,212,145,.12)" },
-    night: { ar: "ليلي", en: "Night", p1: "#1e2b4f", p2: "#0a1024", edge: "rgba(0,0,0,.38)", ink: "#f5f0e3", note: "rgba(245,240,227,.8)", band: "#111a36", band2: "#0b1229", gold: "#d6b064", goldL: "#efd59a", head: "#111a36", headInk: "#efd59a", sub: "rgba(239,213,154,.85)", dots: "rgba(239,213,154,.03)", pill: "rgba(239,213,154,.12)" }
+    mushaf: { ar: "مصحف", en: "Mushaf", p1: "#fbf5e4", p2: "#efe1bf", edge: "rgba(120,84,30,.18)", ink: "#1f170b", note: "#4a3b22", band: "#1d5a45", band2: "#14443a", gold: "#c39645", goldL: "#e6c987", head: "#1d5a45", headInk: "#f4e0a8", sub: "#6e5630", dots: "rgba(110,80,30,.045)", pill: "rgba(29,90,69,.08)", medal: "#fbf5e4", glow: "rgba(255,252,240,.7)", lattice: "rgba(160,120,50,.09)", cart: "#174a3a" },
+    emerald: { ar: "زمرّدي", en: "Emerald", p1: "#174a3a", p2: "#06201a", edge: "rgba(0,0,0,.32)", ink: "#faf3e2", note: "rgba(250,243,226,.82)", band: "#0b2b22", band2: "#082019", gold: "#d9ad58", goldL: "#f1d491", head: "#0b2b22", headInk: "#f1d491", sub: "rgba(241,212,145,.88)", dots: "rgba(241,212,145,.03)", pill: "rgba(241,212,145,.09)", medal: "#0f3a2e", glow: "rgba(60,150,115,.28)", lattice: "rgba(241,212,145,.07)", cart: "#14443a" },
+    night: { ar: "ليلي", en: "Night", p1: "#1e2b4f", p2: "#0a1024", edge: "rgba(0,0,0,.38)", ink: "#f5f0e3", note: "rgba(245,240,227,.8)", band: "#111a36", band2: "#0b1229", gold: "#d6b064", goldL: "#efd59a", head: "#111a36", headInk: "#efd59a", sub: "rgba(239,213,154,.88)", dots: "rgba(239,213,154,.03)", pill: "rgba(239,213,154,.09)", medal: "#18234a", glow: "rgba(90,120,200,.25)", lattice: "rgba(239,213,154,.065)", cart: "#1a2550" }
   };
   var SIZES = { post: { ar: "منشور", en: "Post", w: 1080, h: 1350 }, story: { ar: "ستوري", en: "Story", w: 1080, h: 1920 } };
   var pref = { look: "mushaf", size: "post", note: false };
@@ -86,85 +86,162 @@
     for (var k = 0; k < 14; k++) { var mid = (lo + hi) / 2; if (wrap(ctx, list, mid).length > n) lo = mid; else hi = mid; }
     return wrap(ctx, list, hi);
   }
+  /* An ayah-number rosette, as in the printed mushaf: a gold sixteen-point
+     star behind a paper disc ringed in gold, the number set inside. */
+  function medallion(ctx, x, y, r, L, n, NF) {
+    star(ctx, x, y, r * 1.18, L.gold);
+    ctx.beginPath(); ctx.arc(x, y, r * .86, 0, Math.PI * 2); ctx.fillStyle = L.medal; ctx.fill();
+    ctx.lineWidth = Math.max(1.5, r * .07); ctx.strokeStyle = L.gold; ctx.stroke();
+    ctx.beginPath(); ctx.arc(x, y, r * .7, 0, Math.PI * 2); ctx.lineWidth = 1; ctx.globalAlpha = .6; ctx.stroke(); ctx.globalAlpha = 1;
+    ctx.save(); ctx.direction = "rtl"; ctx.textAlign = "center"; ctx.fillStyle = L.ink;
+    ctx.font = "700 " + Math.round(r * (n.length > 2 ? .7 : .9)) + "px " + NF; ctx.fillText(n, x, y + r * .08); ctx.restore();
+  }
+  function rrect(ctx, x, y, w, h, r) {
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+  function lozenge(ctx, x, y, a, b) { ctx.beginPath(); ctx.moveTo(x, y - b); ctx.lineTo(x + a, y); ctx.lineTo(x, y + b); ctx.lineTo(x - a, y); ctx.closePath(); }
+  /* the illuminated band of a mushaf page: lozenges and dots in gold */
+  function bandRun(ctx, x0, y0, x1, y1, L) {
+    var len = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.round(len / 46)), dx = (x1 - x0) / n, dy = (y1 - y0) / n, vert = Math.abs(dy) > Math.abs(dx);
+    for (var k = 0; k < n; k++) {
+      var cx = x0 + dx * (k + .5), cy = y0 + dy * (k + .5);
+      lozenge(ctx, cx, cy, vert ? 9 : 13, vert ? 13 : 9); ctx.fillStyle = L.gold; ctx.fill();
+      lozenge(ctx, cx, cy, vert ? 4 : 6, vert ? 6 : 4); ctx.fillStyle = L.band2; ctx.fill();
+      if (k) { ctx.beginPath(); ctx.arc(x0 + dx * k, y0 + dy * k, 3.2, 0, Math.PI * 2); ctx.fillStyle = L.goldL; ctx.fill(); }
+    }
+  }
+  /* a faint lattice of eight-point stars behind the text, so the page is
+     never a flat fill with words on it */
+  function lattice(ctx, x, y, w, h, L) {
+    ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+    ctx.strokeStyle = L.lattice; ctx.lineWidth = 1.4; var s = 96;
+    for (var yy = y - s / 2; yy < y + h + s; yy += s) for (var xx = x - s / 2 + ((Math.round((yy - y) / s) % 2) ? s / 2 : 0); xx < x + w + s; xx += s) {
+      ctx.beginPath();
+      for (var i = 0; i < 16; i++) { var ang = Math.PI / 8 * i, rr = i % 2 ? 15 : 30; ctx[i ? "lineTo" : "moveTo"](xx + Math.cos(ang) * rr, yy + Math.sin(ang) * rr); }
+      ctx.closePath(); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  /* Sakina's own mark: the mihrab arch with its lamp */
+  function arch(ctx, x, y, h, col) {
+    var w = h * .75; ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = Math.max(2, h * .09); ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(x - w / 2, y + h / 2); ctx.lineTo(x - w / 2, y);
+    ctx.bezierCurveTo(x - w / 2, y - h * .3, x - w * .2, y - h * .38, x, y - h / 2);
+    ctx.bezierCurveTo(x + w * .2, y - h * .38, x + w / 2, y - h * .3, x + w / 2, y); ctx.lineTo(x + w / 2, y + h / 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(x, y, h * .09, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
   function draw(c) {
     var L = LOOKS[pref.look], S = SIZES[pref.size], en = c.lang === "en";
     var QF = '"Amiri Quran","Amiri",serif', NF = '"Amiri","Traditional Arabic",serif', EF = 'Georgia,"Times New Roman",serif';
     var cv = document.createElement("canvas"), ctx = cv.getContext("2d"), W = S.w, H = S.h, i;
     cv.width = W; cv.height = H;
-    /* paper */
-    var g = ctx.createLinearGradient(0, 0, W * .3, H); g.addColorStop(0, L.p1); g.addColorStop(1, L.p2);
+    /* paper, with a lighter heart where the text sits */
+    var g = ctx.createLinearGradient(0, 0, W * .35, H); g.addColorStop(0, L.p1); g.addColorStop(1, L.p2);
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     var seed = 7, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-    ctx.fillStyle = L.dots; for (i = 0; i < 2400; i++) ctx.fillRect(rnd() * W, rnd() * H, 2, 2);
-    var vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .4, W / 2, H / 2, Math.max(W, H) * .78);
+    ctx.fillStyle = L.dots; for (i = 0; i < 2600; i++) ctx.fillRect(rnd() * W, rnd() * H, 2, 2);
+    var o = 34, bw = 42, inX = o + bw + 14;
+    lattice(ctx, inX, inX, W - 2 * inX, H - 2 * inX, L);
+    var glow = ctx.createRadialGradient(W / 2, H * .5, 40, W / 2, H * .5, Math.max(W, H) * .55);
+    glow.addColorStop(0, L.glow); glow.addColorStop(1, "rgba(0,0,0,0)"); ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+    var vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .42, W / 2, H / 2, Math.max(W, H) * .8);
     vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, L.edge); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
-    /* border band: thinner than the old card, so the text has the room */
-    var o = 30, bw = 34, cc = o + bw / 2;
+    /* the illuminated frame */
     ctx.fillStyle = L.band;
     ctx.fillRect(o, o, W - 2 * o, bw); ctx.fillRect(o, H - o - bw, W - 2 * o, bw); ctx.fillRect(o, o, bw, H - 2 * o); ctx.fillRect(W - o - bw, o, bw, H - 2 * o);
-    ctx.strokeStyle = L.gold; ctx.lineWidth = 2.5; ctx.strokeRect(o, o, W - 2 * o, H - 2 * o); ctx.strokeRect(o + bw, o + bw, W - 2 * (o + bw), H - 2 * (o + bw));
-    var sx = (W - 2 * cc) / Math.max(1, Math.round((W - 2 * cc) / 54)), sy = (H - 2 * cc) / Math.max(1, Math.round((H - 2 * cc) / 54));
-    for (var x = cc + sx; x < W - cc - 1; x += sx) { star(ctx, x, cc, 8, L.gold); star(ctx, x, H - cc, 8, L.gold); }
-    for (var y = cc + sy; y < H - cc - 1; y += sy) { star(ctx, cc, y, 8, L.gold); star(ctx, W - cc, y, 8, L.gold); }
+    var cc = o + bw / 2;
+    bandRun(ctx, o + bw, cc, W - o - bw, cc, L); bandRun(ctx, o + bw, H - cc, W - o - bw, H - cc, L);
+    bandRun(ctx, cc, o + bw, cc, H - o - bw, L); bandRun(ctx, W - cc, o + bw, W - cc, H - o - bw, L);
+    ctx.strokeStyle = L.gold; ctx.lineWidth = 3; ctx.strokeRect(o, o, W - 2 * o, H - 2 * o);
+    ctx.lineWidth = 2; ctx.strokeRect(o + bw, o + bw, W - 2 * (o + bw), H - 2 * (o + bw));
+    ctx.globalAlpha = .55; ctx.lineWidth = 1.2; ctx.strokeRect(o - 9, o - 9, W - 2 * (o - 9), H - 2 * (o - 9)); ctx.strokeRect(inX, inX, W - 2 * inX, H - 2 * inX); ctx.globalAlpha = 1;
     [[cc, cc], [W - cc, cc], [cc, H - cc], [W - cc, H - cc]].forEach(function (p) {
-      ctx.beginPath(); ctx.arc(p[0], p[1], 28, 0, Math.PI * 2); ctx.fillStyle = L.band2; ctx.fill(); ctx.strokeStyle = L.gold; ctx.lineWidth = 2.5; ctx.stroke();
-      star(ctx, p[0], p[1], 20, L.gold); star(ctx, p[0], p[1], 8, L.band2);
+      ctx.fillStyle = L.band2; ctx.fillRect(p[0] - bw / 2, p[1] - bw / 2, bw, bw);
+      ctx.strokeStyle = L.gold; ctx.lineWidth = 2; ctx.strokeRect(p[0] - bw / 2, p[1] - bw / 2, bw, bw);
+      star(ctx, p[0], p[1], 17, L.gold); star(ctx, p[0], p[1], 7, L.band2);
     });
-    var inX = o + bw + 18;
-    ctx.globalAlpha = .5; ctx.strokeStyle = L.gold; ctx.lineWidth = 1.2; ctx.strokeRect(inX, inX, W - 2 * inX, H - 2 * inX); ctx.globalAlpha = 1;
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    /* title cartouche, sized to its title */
+    /* the heading panel, as a surah opens in the mushaf */
+    var px = inX + 26, pw = W - 2 * px, ph = 104, py = inX + 26, hy = py + ph / 2;
+    rrect(ctx, px, py, pw, ph, 18); ctx.fillStyle = L.head; ctx.fill(); ctx.strokeStyle = L.gold; ctx.lineWidth = 3; ctx.stroke();
+    rrect(ctx, px + 9, py + 9, pw - 18, ph - 18, 12); ctx.strokeStyle = L.goldL; ctx.lineWidth = 1.2; ctx.globalAlpha = .7; ctx.stroke(); ctx.globalAlpha = 1;
     ctx.direction = "rtl"; ctx.font = "700 46px " + NF;
-    var tw = Math.min(W - 2 * inX - 180, Math.max(360, ctx.measureText(c.title).width + 120)), hy = inX + 78;
-    cartouche(ctx, W / 2, hy, tw, 84); ctx.fillStyle = L.head; ctx.fill(); ctx.strokeStyle = L.gold; ctx.lineWidth = 3; ctx.stroke();
-    cartouche(ctx, W / 2, hy, tw - 26, 64); ctx.strokeStyle = L.goldL; ctx.lineWidth = 1.2; ctx.stroke();
-    star(ctx, W / 2 - tw / 2 - 52, hy, 12, L.gold); star(ctx, W / 2 + tw / 2 + 52, hy, 12, L.gold);
-    ctx.fillStyle = L.headInk; ctx.fillText(c.title, W / 2, hy + 3);
-    /* the space between the cartouche and the footer holds the text blocks */
-    var footH = 150, fy = H - inX - footH, top = hy + 76, bottom = fy - 26, maxW = W - 2 * (inX + 58);
-    var arWords = words(c.text + (c.num ? " \uFD3F" + ard(c.num) + "\uFD3E" : ""));
+    var tw = Math.min(pw - 200, Math.max(300, ctx.measureText(c.title).width + 110));
+    ctx.save(); ctx.globalAlpha = .75;
+    for (var side = -1; side <= 1; side += 2) {
+      var a0 = W / 2 + side * (tw / 2 + 40), a1 = W / 2 + side * (pw / 2 - 34);
+      for (var xx = a0; side > 0 ? xx < a1 : xx > a1; xx += side * 34) { lozenge(ctx, xx, hy, 10, 14); ctx.fillStyle = L.gold; ctx.fill(); lozenge(ctx, xx, hy, 4, 6); ctx.fillStyle = L.head; ctx.fill(); }
+    }
+    ctx.restore();
+    cartouche(ctx, W / 2, hy, tw, 72); ctx.fillStyle = L.cart; ctx.fill(); ctx.strokeStyle = L.gold; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.fillStyle = L.headInk; ctx.direction = "rtl"; ctx.font = "700 44px " + NF; ctx.fillText(c.title, W / 2, hy + 4);
+    /* the text, then its count or note, between the heading and the footer */
+    var footH = 168, fy = H - inX - footH, top = py + ph + 34, bottom = fy - 20, maxW = W - 2 * (inX + 64);
+    var NUM = "\u2063#", num = c.num ? ard(c.num) : "";
+    var arWords = words(c.text); if (num) arWords[arWords.length - 1] += "\u00A0" + NUM;
     var showNote = !!(c.note && (en || pref.note));
     var noteWords = showNote ? String(c.note).trim().split(/\s+/) : [];
-    var pillH = c.count ? 76 : 0, gap = showNote ? 50 : 0;
-    var font = c.quran ? QF : NF, ratio = c.quran ? 2.15 : 1.95;
-    var fs, lines, lh, nfs = 0, nlines = [], nlh = 0, total = 0;
-    for (fs = 70; fs >= 26; fs -= 2) {
+    var pillH = c.count ? 84 : 0, gap = showNote ? 46 : 0, pad = 26;
+    var font = c.quran ? QF : NF, ratio = c.quran ? 2.1 : 1.9;
+    var fs, lines, lh, mr = 0, nfs = 0, nlines = [], nlh = 0, total = 0;
+    var meas = ctx.measureText.bind(ctx);
+    ctx.measureText = function (t) { if (t.indexOf(NUM) < 0) return meas(t); var m = meas(t.replace(NUM, "")); return { width: m.width + mr * 2.4 }; };
+    for (fs = 92; fs >= 26; fs -= 2) {
+      mr = fs * .5;
       ctx.direction = "rtl"; ctx.font = fs + "px " + font;
       lines = balanced(ctx, arWords, maxW); lh = fs * ratio;
       if (showNote) {
         nfs = Math.max(22, Math.round(fs * (en ? .5 : .54)));
         ctx.direction = en ? "ltr" : "rtl"; ctx.font = (en ? "italic " : "") + nfs + "px " + (en ? EF : NF);
-        nlines = balanced(ctx, noteWords, maxW - 30); nlh = nfs * (en ? 1.45 : 1.8);
+        nlines = balanced(ctx, noteWords, maxW - 2 * pad - 10); nlh = nfs * (en ? 1.45 : 1.8);
       }
-      total = lines.length * lh + pillH + (showNote ? gap + nlines.length * nlh : 0);
+      total = lines.length * lh + pillH + (showNote ? gap + nlines.length * nlh + 2 * pad : 0);
       if (total <= bottom - top) break;
     }
+    ctx.measureText = meas;
     var y0 = top + Math.max(0, (bottom - top - total) / 2);
     ctx.direction = "rtl"; ctx.fillStyle = L.ink; ctx.font = fs + "px " + font;
-    lines.forEach(function (l, k) { ctx.fillText(l, W / 2, y0 + lh * (k + .5)); });
+    lines.forEach(function (l, k) {
+      var ly = y0 + lh * (k + .5);
+      if (l.indexOf(NUM) < 0) { ctx.fillText(l, W / 2, ly); return; }
+      var t = l.replace(/\u00A0?\u2063#/, ""), lw = meas(t).width, full = lw + mr * 2.4;
+      ctx.textAlign = "right"; ctx.fillText(t, W / 2 + full / 2, ly); ctx.textAlign = "center";
+      medallion(ctx, W / 2 - full / 2 + mr, ly + fs * .02, mr, L, num, NF);
+      ctx.direction = "rtl"; ctx.fillStyle = L.ink; ctx.font = fs + "px " + font;
+    });
     var yy = y0 + lines.length * lh;
     if (c.count) {
-      ctx.font = "700 32px " + NF; var pw = ctx.measureText(c.count).width + 64, py = yy + pillH / 2;
-      ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(W / 2 - pw / 2, py - 25, pw, 50, 25); else ctx.rect(W / 2 - pw / 2, py - 25, pw, 50);
-      ctx.fillStyle = L.pill; ctx.fill(); ctx.strokeStyle = L.gold; ctx.lineWidth = 1.5; ctx.stroke();
-      ctx.fillStyle = L.sub; ctx.fillText(c.count, W / 2, py + 2);
+      ctx.font = "700 34px " + NF; var cw = meas(c.count).width + 92, cy = yy + pillH / 2 + 6;
+      rrect(ctx, W / 2 - cw / 2, cy - 28, cw, 56, 28); ctx.fillStyle = L.pill; ctx.fill(); ctx.strokeStyle = L.gold; ctx.lineWidth = 2; ctx.stroke();
+      star(ctx, W / 2 + cw / 2 - 26, cy, 8, L.gold); star(ctx, W / 2 - cw / 2 + 26, cy, 8, L.gold);
+      ctx.fillStyle = L.sub; ctx.fillText(c.count, W / 2, cy + 2);
       yy += pillH;
     }
     if (showNote) {
       yy += gap;
-      ctx.strokeStyle = L.gold; ctx.lineWidth = 1.5; ctx.globalAlpha = .7;
-      ctx.beginPath(); ctx.moveTo(W / 2 - 120, yy - gap / 2); ctx.lineTo(W / 2 - 16, yy - gap / 2); ctx.moveTo(W / 2 + 16, yy - gap / 2); ctx.lineTo(W / 2 + 120, yy - gap / 2); ctx.stroke(); ctx.globalAlpha = 1;
-      star(ctx, W / 2, yy - gap / 2, 7, L.gold);
+      var nh = nlines.length * nlh + 2 * pad, nw = maxW;
+      rrect(ctx, W / 2 - nw / 2, yy, nw, nh, 22); ctx.fillStyle = L.pill; ctx.fill(); ctx.strokeStyle = L.gold; ctx.lineWidth = 1.2; ctx.globalAlpha = .6; ctx.stroke(); ctx.globalAlpha = 1;
+      ctx.fillStyle = L.band; ctx.beginPath(); ctx.arc(W / 2, yy, 15, 0, Math.PI * 2); ctx.fill(); star(ctx, W / 2, yy, 11, L.gold);
       ctx.direction = en ? "ltr" : "rtl"; ctx.fillStyle = L.note; ctx.font = (en ? "italic " : "") + nfs + "px " + (en ? EF : NF);
-      nlines.forEach(function (l, k) { ctx.fillText(l, W / 2, yy + nlh * (k + .5)); });
+      nlines.forEach(function (l, k) { ctx.fillText(l, W / 2, yy + pad + nlh * (k + .5)); });
     }
-    /* footer: ornament, reference, brand */
+    /* footer: ornament, reference, Sakina's mark */
     ctx.strokeStyle = L.gold; ctx.lineWidth = 1.8;
-    ctx.beginPath(); ctx.moveTo(W / 2 - 180, fy + 8); ctx.lineTo(W / 2 - 20, fy + 8); ctx.moveTo(W / 2 + 20, fy + 8); ctx.lineTo(W / 2 + 180, fy + 8); ctx.stroke();
-    star(ctx, W / 2, fy + 8, 10, L.gold);
+    ctx.beginPath(); ctx.moveTo(W / 2 - 200, fy + 10); ctx.lineTo(W / 2 - 24, fy + 10); ctx.moveTo(W / 2 + 24, fy + 10); ctx.lineTo(W / 2 + 200, fy + 10); ctx.stroke();
+    lozenge(ctx, W / 2, fy + 10, 12, 16); ctx.fillStyle = L.gold; ctx.fill(); lozenge(ctx, W / 2, fy + 10, 5, 7); ctx.fillStyle = L.medal; ctx.fill();
     ctx.fillStyle = L.sub;
-    if (c.ref) { var ltr = /^[\x00-\x7f]/.test(c.ref); ctx.direction = ltr ? "ltr" : "rtl"; ctx.font = "700 36px " + (ltr ? EF : NF); ctx.fillText(c.ref, W / 2, fy + 62); }
-    ctx.direction = "ltr"; ctx.globalAlpha = .85; ctx.font = "28px " + NF; ctx.fillText("sakinaquran.net · سكينة", W / 2, fy + 112); ctx.globalAlpha = 1;
+    if (c.ref) {
+      var ltr = /^[\x00-\x7f]/.test(c.ref), rs = 36; ctx.direction = ltr ? "ltr" : "rtl";
+      do { ctx.font = "700 " + rs + "px " + (ltr ? EF : NF); rs -= 2; } while (meas(c.ref).width > maxW && rs > 22);
+      ctx.fillText(c.ref, W / 2, fy + 66);
+    }
+    ctx.direction = "rtl"; ctx.font = "700 30px " + NF; var bt = "سكينة", bww = meas(bt).width;
+    ctx.globalAlpha = .9; ctx.font = "26px " + EF; var ut = "sakinaquran.net", uw = meas(ut).width, gapB = 18, rowW = 30 + gapB + bww + gapB + uw, bx = W / 2 + rowW / 2, by = fy + 122;
+    arch(ctx, bx - 15, by - 2, 34, L.gold);
+    ctx.textAlign = "right"; ctx.direction = "rtl"; ctx.font = "700 30px " + NF; ctx.fillStyle = L.sub; ctx.fillText(bt, bx - 30 - gapB, by);
+    ctx.direction = "ltr"; ctx.font = "26px " + EF; ctx.fillText(ut, bx - 30 - gapB - bww - gapB, by);
+    ctx.textAlign = "center"; ctx.globalAlpha = 1;
     return cv;
   }
 
