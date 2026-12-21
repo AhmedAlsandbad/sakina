@@ -650,6 +650,43 @@
   }
   window.sakinaMushafGo = function (n) { if (n >= 1 && n <= 604) go(n); };
 
+  /* Tools row: index, zoom and night reading stay in view, the rest open
+     under «المزيد», so no tool sits off screen on a phone (Ahmed, Dec 21).
+     Full screen keeps a visible exit while the page is immersive. */
+  (function () {
+    var bar = $(".mr-bar"); if (!bar) return;
+    var keep = ["mrIndexBtn", "mrZoom", "mrNight"];
+    var rest = [].slice.call(bar.children).filter(function (b) { return b.tagName === "BUTTON" && keep.indexOf(b.id) < 0; });
+    if (rest.length < 2) return;
+    var more = document.createElement("button");
+    more.type = "button"; more.id = "mrMore";
+    more.setAttribute("aria-expanded", "false"); more.setAttribute("aria-controls", "mrMoreMenu");
+    more.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18.5" cy="12" r="1.8"/></svg><span>' + T("المزيد", "More") + "</span>";
+    var menu = document.createElement("div");
+    menu.className = "mr-more"; menu.id = "mrMoreMenu"; menu.hidden = true;
+    menu.setAttribute("role", "group"); menu.setAttribute("aria-label", T("أدوات أخرى", "More tools"));
+    rest.forEach(function (b) { menu.appendChild(b); });
+    bar.appendChild(more);
+    if (fullBtn) {
+      var exit = document.createElement("button");
+      exit.type = "button"; exit.id = "mrExit";
+      exit.setAttribute("aria-label", T("الخروج من ملء الشاشة", "Exit full screen"));
+      exit.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span>' + T("خروج", "Exit") + "</span>";
+      exit.onclick = function () { fullBtn.click(); };
+      bar.insertBefore(exit, bar.firstChild);
+    }
+    bar.parentNode.insertBefore(menu, bar.nextSibling);
+    function setOpen(on) {
+      menu.hidden = !on; more.setAttribute("aria-expanded", String(on));
+      menu.classList.toggle("in", false);
+      if (on) requestAnimationFrame(function () { menu.classList.add("in"); });
+    }
+    more.onclick = function () { setOpen(menu.hidden); };
+    menu.addEventListener("click", function (e) { if (e.target.closest("button")) setTimeout(function () { setOpen(false); }, 0); });
+    document.addEventListener("click", function (e) { if (!menu.hidden && !e.target.closest("#mrMoreMenu,#mrMore")) setOpen(false); }, true);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { setOpen(false); more.focus(); } });
+  })();
+
   render();
   /* Returning/deep-linked readers land on the page itself, not under the
      SEO hero; first-time visitors (page 1, no params) keep the intro. */

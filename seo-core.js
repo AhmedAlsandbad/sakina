@@ -15,6 +15,15 @@
   };
   const fmt = s => { if (!isFinite(s) || s < 0) s = 0; s = Math.floor(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
     return ard((h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(x).padStart(2, "0")); };
+  /* Resume where you stopped: last position per recitation file (sakina:spPos). */
+  const posAll = () => { try { return JSON.parse(localStorage.getItem("sakina:spPos")) || {}; } catch (e) { return {}; } };
+  const posGet = src => { const p = posAll()[src]; return p && p.t > 15 ? p.t : 0; };
+  const posSet = (src, t) => {
+    const all = posAll();
+    if (t > 15) all[src] = { t: Math.floor(t), at: Date.now() }; else delete all[src];
+    const keys = Object.keys(all).sort((x, y) => all[y].at - all[x].at); keys.slice(30).forEach(k => delete all[k]);
+    try { localStorage.setItem("sakina:spPos", JSON.stringify(all)); } catch (e) {}
+  };
   const IC = {
     play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l11.5-7z"/></svg>',
     pause: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',
@@ -65,9 +74,12 @@
       return true;
     };
     const set = st => {
+      a.dataset.spTitle = title;
       btn.innerHTML = st === "playing" ? IC.pause : st === "loading" ? IC.load : IC.play;
       btn.setAttribute("aria-label", (st === "playing" ? L("إيقاف ", "Pause ") : L("تشغيل ", "Play ")) + title);
       wrap.classList.toggle("playing", st === "playing"); if (card) card.classList.toggle("on", st !== "idle");
+      const resumeAt = !live && st === "idle" && !a.currentTime ? posGet(src) : 0;
+      if (state && resumeAt) { state.textContent = L("كمّل من ", "Resume from ") + fmt(resumeAt); return; }
       if (state) state.textContent = EN ? { idle: "Tap to listen", loading: "Loading…", playing: live ? "On air now" : "Playing", error: "Couldn't play, please try again" }[st]
         : { idle: "اضغط للاستماع", loading: "جارٍ التحميل…", playing: live ? "على الهواء الآن" : "يتم التشغيل", error: "تعذّر التشغيل، حاول مرة أخرى" }[st];
     };
@@ -83,7 +95,11 @@
       current = a;
       retried = false;
       if (live) a.src = src + (src.includes("?") ? "&" : "?") + "t=" + Date.now();
-      else if (a.error || a.networkState === 3 || !a.currentTime) { a.src = src; a.load(); }
+      else if (a.error || a.networkState === 3 || !a.currentTime) {
+        a.src = src; a.load();
+        const at = posGet(src);
+        if (at) a.addEventListener("loadedmetadata", () => { if (a.duration > at + 10 && !a.currentTime) a.currentTime = at; }, { once: true });
+      }
       set("loading"); a.play().catch(() => retry());
       if (window.sakinaTrack) window.sakinaTrack("play", { content_type: live ? "station_page" : "surah_page", item_name: title, page: location.pathname });
       if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title, artist: SITE_NAME, artwork: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
@@ -162,6 +178,13 @@
     /* Non-detail file players have no advance handler; repeat restarts here.
        Detail players set a.dataset.sequenced below and handle ended there. */
     if (!live) a.addEventListener("ended", () => { if (!a.dataset.sequenced && repeatOne) restartIfRepeat(); });
+    if (!live) {
+      let lastSave = 0;
+      a.addEventListener("timeupdate", () => { const now = Date.now(); if (now - lastSave > 5000 && a.currentTime > 0) { lastSave = now; posSet(src, a.currentTime); } });
+      a.addEventListener("pause", () => { if (a.currentTime > 0 && !a.ended) posSet(src, a.currentTime); });
+      a.addEventListener("ended", () => posSet(src, 0));
+      if (posGet(src)) set("idle");
+    }
     a.addEventListener("playing", () => set("playing"));
     a.addEventListener("waiting", () => set("loading"));
     a.addEventListener("pause", () => set("idle"));
@@ -174,6 +197,94 @@
       bar.addEventListener("change", () => { const d = a.duration || 0; if (d) a.currentTime = bar.value / 1000 * d; drag = false; });
     }
   });
+
+  /* Sticky recitation player above the bottom tabs (like the app's radio bar):
+     once a recitation starts, its name, play/pause and progress stay at hand
+     while you scroll. Hidden while the source player itself is on screen;
+     the name scrolls back to it; × pauses and hides until the next play. */
+  (() => {
+    const dock = document.querySelector(".seo-dock");
+    if (!dock || !document.querySelector(".seo-content .sp audio")) return;
+    const surahName = (document.querySelector(".surah-banner b") || {}).textContent || "";
+    const mini = document.createElement("div");
+    mini.className = "sp-mini"; mini.hidden = true;
+    mini.setAttribute("role", "region"); mini.setAttribute("aria-label", L("مشغّل التلاوة", "Recitation player"));
+    mini.innerHTML = `<button class="sp-mini-pb" type="button">${IC.play}</button>
+      <button class="sp-mini-info" type="button" aria-label="${L("الرجوع لمكان المشغّل", "Back to the player")}"><b></b><small></small></button>
+      <span class="sp-mini-t" aria-hidden="true"></span>
+      <button class="sp-mini-x" type="button" aria-label="${L("إيقاف وإخفاء المشغّل", "Stop and hide the player")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <span class="sp-mini-prog" aria-hidden="true"><i></i></span>`;
+    dock.prepend(mini);
+    const pb = mini.querySelector(".sp-mini-pb"), nameEl = mini.querySelector("b"), subEl = mini.querySelector("small"),
+      tEl = mini.querySelector(".sp-mini-t"), prog = mini.querySelector(".sp-mini-prog i");
+    let active = null, dismissed = false, srcVisible = false;
+    const io = "IntersectionObserver" in window ? new IntersectionObserver(es => { es.forEach(e => { if (active && e.target === active.closest(".sp")) { srcVisible = e.isIntersecting; paint(); } }); }, { rootMargin: "0px 0px -90px 0px" }) : null;
+    function paint() {
+      const show = !!active && !dismissed && !srcVisible;
+      if (show === !mini.hidden) return;
+      if (show) { mini.hidden = false; requestAnimationFrame(() => mini.classList.add("in")); }
+      else { mini.classList.remove("in"); setTimeout(() => { if (!mini.classList.contains("in")) mini.hidden = true; }, 220); }
+      document.body.classList.toggle("sp-mini-on", show);
+    }
+    function paintState() {
+      if (!active) return;
+      const playing = !active.paused;
+      pb.innerHTML = playing ? IC.pause : IC.play;
+      pb.setAttribute("aria-label", (playing ? L("إيقاف ", "Pause ") : L("تشغيل ", "Play ")) + (active.dataset.spTitle || ""));
+      mini.classList.toggle("playing", playing);
+    }
+    function paintTime() {
+      if (!active) return;
+      const d = active.duration, live = !isFinite(d) || !d;
+      prog.style.transform = "scaleX(" + (live ? 0 : Math.min(1, active.currentTime / d)) + ")";
+      tEl.textContent = live ? "" : fmt(active.currentTime);
+    }
+    const isFile = a => !isLive(a.currentSrc || a.getAttribute("src") || "");
+    document.addEventListener("play", e => {
+      const a = e.target; if (!(a instanceof HTMLMediaElement) || !a.closest(".seo-content .sp")) return;
+      if (active !== a) { if (io && active) io.unobserve(active.closest(".sp")); active = a; srcVisible = false; if (io) io.observe(a.closest(".sp")); }
+      dismissed = false;
+      const title = a.dataset.spTitle || "";
+      nameEl.textContent = title;
+      subEl.textContent = surahName && !title.includes(surahName) ? surahName : (isFile(a) ? SITE_NAME : L("بث مباشر", "Live"));
+      paintState(); paintTime(); paint();
+    }, true);
+    ["pause", "playing", "waiting"].forEach(ev => document.addEventListener(ev, e => { if (e.target === active) paintState(); }, true));
+    document.addEventListener("timeupdate", e => { if (e.target === active && !mini.hidden) paintTime(); }, true);
+    pb.addEventListener("click", () => { if (!active) return; const b = active.closest(".sp").querySelector(".sp-btn"); if (b) b.click(); });
+    mini.querySelector(".sp-mini-info").addEventListener("click", () => {
+      const w = active && active.closest(".card, .sp");
+      if (w) w.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+    });
+    mini.querySelector(".sp-mini-x").addEventListener("click", () => { if (active && !active.paused) active.pause(); dismissed = true; paint(); });
+  })();
+
+  /* Text size (Ahmed, Dec 21): one header button cycles normal, large and
+     larger for the whole page. Saved as sakina:textSize and applied in <head>
+     before first paint; sizes live in ui-part2.css (html[data-text]). */
+  (function () {
+    const theme = document.getElementById("themeBtn");
+    if (!theme || document.getElementById("textSizeBtn")) return;
+    const en = document.documentElement.lang === "en";
+    const SIZES = ["", "lg", "xl"], NAMES = en ? ["normal", "large", "larger"] : ["عادي", "كبير", "أكبر"];
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "icon-btn ts-btn"; b.id = "textSizeBtn";
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M3.5 6.5h10M8.5 6.5v12M14 11.5h7M17.5 11.5v7"/></svg>';
+    const paint = () => {
+      const i = Math.max(0, SIZES.indexOf(document.documentElement.dataset.text || ""));
+      b.setAttribute("aria-label", (en ? "Text size: " : "حجم النص: ") + NAMES[i] + (en ? ". Tap to change" : ". اضغط للتغيير"));
+      b.title = b.getAttribute("aria-label");
+      b.dataset.size = SIZES[i];
+    };
+    b.addEventListener("click", () => {
+      const r = document.documentElement, i = (Math.max(0, SIZES.indexOf(r.dataset.text || "")) + 1) % SIZES.length;
+      if (SIZES[i]) r.dataset.text = SIZES[i]; else delete r.dataset.text;
+      try { localStorage.setItem("sakina:textSize", JSON.stringify(SIZES[i] || null)); } catch (e) {}
+      paint();
+    });
+    theme.parentNode.insertBefore(b, theme);
+    paint();
+  })();
 
   if (/^\/(en\/)?prayer-times\//.test(location.pathname) && document.getElementById("status") && document.getElementById("times")) {
     const s = document.createElement("script");
@@ -412,7 +523,7 @@
     const LINK_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
     let cardP = null;
     const card = () => window.sakinaVerseCard ? Promise.resolve(window.sakinaVerseCard) : cardP || (cardP = new Promise((res, rej) => {
-      const t = document.createElement("script"); t.src = "/verse-card.js?v=c3ea334e"; t.async = true;
+      const t = document.createElement("script"); t.src = "/verse-card.js?v=001de1e6"; t.async = true;
       t.onload = () => window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(); t.onerror = () => { cardP = null; rej(); };
       document.head.appendChild(t);
     }));
@@ -581,8 +692,8 @@
     document.querySelectorAll("[data-cta-read]").forEach(a => a.addEventListener("click", e => {
       if (!details) return;
       e.preventDefault();
-      openTo(box, smooth());
-      try { history.replaceState(null, "", "#text"); } catch (err) {}
+      openTo(document.getElementById("ayah-1") || box, smooth());
+      try { history.replaceState(null, "", "#ayah-1"); } catch (err) {}
       track("read");
     }));
     document.querySelectorAll("[data-cta-listen]").forEach(a => a.addEventListener("click", e => {

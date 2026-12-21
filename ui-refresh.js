@@ -567,6 +567,10 @@
      transport buttons, and the extras (repeat, surah text, display mode, speed, sleep)
      as one row of small pills. The sleep choices open under their pill; the old speed and
      sleep selects stay in the page (hidden) because app-core.js still reads them. */
+  /* Full-player look: the night sky with hills and gold controls (Ahmed's
+     pick, Dec 21). Styled in ui-part2.css under html[data-pv="b"]. */
+  document.documentElement.dataset.pv = "b";
+  try { localStorage.removeItem("sakina:pv"); } catch (e) {}
   function setupPlayerLayout() {
     const sheet = $("#sheet"), ctrl = sheet && sheet.querySelector(".ctrl"), row = sheet && sheet.querySelector(".sheet-row");
     if (!sheet || !ctrl || !row || sheet.classList.contains("sk2")) return;
@@ -784,8 +788,58 @@
     document.documentElement.dataset.daypart = h >= 4 && h < 6.5 ? "fajr" : h < 16.5 && h >= 6.5 ? "morning" : h >= 16.5 && h < 19 ? "maghrib" : "night";
   }
 
+  function setupTextSize() {
+  /* Text size (Ahmed, Dec 21): one header button cycles normal, large and
+     larger for the whole page. Saved as sakina:textSize and applied in <head>
+     before first paint; sizes live in ui-part2.css (html[data-text]). */
+    const theme = document.getElementById("themeBtn");
+    if (!theme || document.getElementById("textSizeBtn")) return;
+    const en = document.documentElement.lang === "en";
+    const SIZES = ["", "lg", "xl"], NAMES = en ? ["normal", "large", "larger"] : ["عادي", "كبير", "أكبر"];
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "icon-btn ts-btn"; b.id = "textSizeBtn";
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M3.5 6.5h10M8.5 6.5v12M14 11.5h7M17.5 11.5v7"/></svg>';
+    const paint = () => {
+      const i = Math.max(0, SIZES.indexOf(document.documentElement.dataset.text || ""));
+      b.setAttribute("aria-label", (en ? "Text size: " : "حجم النص: ") + NAMES[i] + (en ? ". Tap to change" : ". اضغط للتغيير"));
+      b.title = b.getAttribute("aria-label");
+      b.dataset.size = SIZES[i];
+    };
+    b.addEventListener("click", () => {
+      const r = document.documentElement, i = (Math.max(0, SIZES.indexOf(r.dataset.text || "")) + 1) % SIZES.length;
+      if (SIZES[i]) r.dataset.text = SIZES[i]; else delete r.dataset.text;
+      try { localStorage.setItem("sakina:textSize", JSON.stringify(SIZES[i] || null)); } catch (e) {}
+      paint();
+    });
+    theme.parentNode.insertBefore(b, theme);
+    paint();
+  }
+
+  /* First visit only: three short tips above the bottom bar, shown once. */
+  function setupFirstTips() {
+    if (lsGet("sakina:tipsSeen") || !document.querySelector(".tabs-bottom")) return;
+    const en = document.documentElement.lang === "en";
+    setTimeout(() => {
+      if (lsGet("sakina:tipsSeen") || document.querySelector("#sheet.show")) return;
+      lsSet("sakina:tipsSeen", String(Date.now()));
+      const t = document.createElement("div");
+      t.className = "first-tips"; t.setAttribute("role", "dialog"); t.setAttribute("aria-label", en ? "Quick tips" : "نصايح سريعة");
+      const items = en
+        ? ["Press play for live Quran radio, any time.", "The bottom bar has the Quran, ruqyah, adhkar and prayer times.", "The text-size button at the top makes everything bigger."]
+        : ["اضغط تشغيل وتسمع إذاعة القرآن في أي وقت.", "الشريط اللي تحت فيه القرآن والرقية والأذكار ومواقيت الصلاة.", "زر حجم النص فوق بيكبّر الكلام كله."];
+      t.innerHTML = `<b>${en ? "Welcome to Sakina" : "أهلًا بيك في سكينة"}</b><ul>${items.map(x => `<li>${x}</li>`).join("")}</ul><button type="button">${en ? "Got it" : "تمام"}</button>`;
+      const close = () => { t.classList.remove("in"); setTimeout(() => t.remove(), 260); document.removeEventListener("playing", close, true); };
+      t.querySelector("button").addEventListener("click", close);
+      document.addEventListener("playing", close, true);
+      document.body.appendChild(t);
+      requestAnimationFrame(() => t.classList.add("in"));
+    }, 2200);
+  }
+
   function init() {
     modernizeDiscoverIcons();
+    setupTextSize();
+    setupFirstTips();
     syncFriday();
     installCard();
     if (!lsGet("sakina:firstPlay")) {

@@ -81,7 +81,7 @@ HEAD_ASSETS = """<meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="/seo.bundle.css?v={{v:/seo.bundle.css}}" data-sakina-ui-refresh="1">
 {styles_extra}<link rel="stylesheet" href="/ui-part2.css?v={{v:/ui-part2.css}}">
 <script src="/analytics.js?v={{v:/analytics.js}}" defer></script>
-<script>try{var t=localStorage.getItem("sakina:theme");if(t)document.documentElement.dataset.theme=JSON.parse(t)}catch(e){}</script>
+<script>try{var t=localStorage.getItem("sakina:theme");if(t)document.documentElement.dataset.theme=JSON.parse(t);var z=JSON.parse(localStorage.getItem("sakina:textSize")||"null");if(z==="lg"||z==="xl")document.documentElement.dataset.text=z}catch(e){}</script>
 {lang_js}
 """
 
@@ -256,7 +256,7 @@ def surah_cta(en: bool) -> str:
     read, listen, label = (("Read the surah", "Listen to the surah", "Read or listen") if en
                            else ("اقرأ السورة", "استمع للسورة", "اقرأ أو استمع"))
     return (f'<div class="surah-cta" role="group" aria-label="{label}">'
-            f'<a class="surah-cta-btn read" href="#text" data-cta-read>{BOOK_ICON}<span>{read}</span></a>'
+            f'<a class="surah-cta-btn read" href="#ayah-1" data-cta-read>{BOOK_ICON}<span>{read}</span></a>'
             f'<a class="surah-cta-btn listen" href="#listen" data-cta-listen>{PLAY_ICON}<span>{listen}</span></a>'
             '</div>')
 

@@ -30,14 +30,15 @@
   var AR = "٠١٢٣٤٥٦٧٨٩";
   var ard = function (s) { return String(s).replace(/\d/g, function (d) { return AR[d]; }); };
   var LOOKS = {
+    dawn: { ar: "فجر", en: "Dawn", scene: true, sky: [[0, "#16244a"], [.42, "#40558f"], [.7, "#c98d8e"], [.86, "#f2bf8c"], [1, "#f8dcac"]], stars: 40, sunX: .62, sun: "rgba(255,236,190,.95)", sunMid: "rgba(255,200,150,.45)", sunR: 58, disc: "#fff1cf", haze: "rgba(255,226,196,.45)", hills: ["#7b6f97", "#4f4a77", "#26284a"], ink: "#fffdf6", accent: "#ffe3ae" },
+    night: { ar: "ليل", en: "Night", scene: true, moon: true, sky: [[0, "#040816"], [.45, "#0c1838"], [.8, "#1d3264"], [1, "#2c4678"]], stars: 320, haze: "rgba(120,150,210,.28)", hills: ["#1c2c55", "#121f42", "#080f26"], ink: "#fffdf6", accent: "#f2d595" },
+    dusk: { ar: "غروب", en: "Dusk", scene: true, sky: [[0, "#24183f"], [.38, "#5e3468"], [.64, "#bb5a5c"], [.8, "#ec8d56"], [1, "#f6bd73"]], stars: 25, sunX: .38, sun: "rgba(255,220,160,.95)", sunMid: "rgba(255,150,100,.45)", sunR: 80, disc: "#ffd89a", haze: "rgba(255,180,140,.4)", hills: ["#80425f", "#532a4b", "#2a1530"], ink: "#fffdf6", accent: "#ffd79c" },
     mushaf: { ar: "مصحف", en: "Mushaf", p1: "#fbf5e4", p2: "#efe1bf", edge: "rgba(120,84,30,.18)", ink: "#1f170b", note: "#4a3b22", band: "#1d5a45", band2: "#14443a", gold: "#c39645", goldL: "#e6c987", head: "#1d5a45", headInk: "#f4e0a8", sub: "#6e5630", dots: "rgba(110,80,30,.045)", pill: "rgba(29,90,69,.08)", medal: "#fbf5e4", glow: "rgba(255,252,240,.7)", lattice: "rgba(160,120,50,.09)", cart: "#174a3a" },
-    emerald: { ar: "زمرّدي", en: "Emerald", p1: "#174a3a", p2: "#06201a", edge: "rgba(0,0,0,.32)", ink: "#faf3e2", note: "rgba(250,243,226,.82)", band: "#0b2b22", band2: "#082019", gold: "#d9ad58", goldL: "#f1d491", head: "#0b2b22", headInk: "#f1d491", sub: "rgba(241,212,145,.88)", dots: "rgba(241,212,145,.03)", pill: "rgba(241,212,145,.09)", medal: "#0f3a2e", glow: "rgba(60,150,115,.28)", lattice: "rgba(241,212,145,.07)", cart: "#14443a" },
-    night: { ar: "ليلي", en: "Night", p1: "#1e2b4f", p2: "#0a1024", edge: "rgba(0,0,0,.38)", ink: "#f5f0e3", note: "rgba(245,240,227,.8)", band: "#111a36", band2: "#0b1229", gold: "#d6b064", goldL: "#efd59a", head: "#111a36", headInk: "#efd59a", sub: "rgba(239,213,154,.88)", dots: "rgba(239,213,154,.03)", pill: "rgba(239,213,154,.09)", medal: "#18234a", glow: "rgba(90,120,200,.25)", lattice: "rgba(239,213,154,.065)", cart: "#1a2550" }
   };
   var SIZES = { post: { ar: "منشور", en: "Post", w: 1080, h: 1350 }, story: { ar: "ستوري", en: "Story", w: 1080, h: 1920 } };
-  var pref = { look: "mushaf", size: "post", note: false };
-  try { var sv = JSON.parse(localStorage.getItem("sakinaVerseCard") || localStorage.getItem("sakinaAyahImg") || "{}"); if (LOOKS[sv.look]) pref.look = sv.look; if (SIZES[sv.size]) pref.size = sv.size; pref.note = !!sv.note; } catch (e) {}
-  function savePref() { try { localStorage.setItem("sakinaVerseCard", JSON.stringify(pref)); } catch (e) {} }
+  var pref = { look: "dawn", size: "post", note: false };
+  try { var sv = JSON.parse(localStorage.getItem("sakinaVerseCard2") || "{}"); if (LOOKS[sv.look]) pref.look = sv.look; if (SIZES[sv.size]) pref.size = sv.size; pref.note = !!sv.note; } catch (e) {}
+  function savePref() { try { localStorage.setItem("sakinaVerseCard2", JSON.stringify(pref)); } catch (e) {} }
 
   var T = {
     ar: { titleAyah: "صورة الآية", titleDhikr: "صورة الذكر", wait: "جارٍ تجهيز الصورة…", fail: "تعذّر تجهيز الصورة. حاول مرة أخرى.", share: "مشاركة", save: "حفظ الصورة", copy: "نسخ النص", copied: "نُسخ النص", copyFail: "تعذّر النسخ", look: "شكل الصورة", size: "مقاس الصورة", close: "إغلاق", hint: "الصورة بتتعمل على جهازك، ومفيش حاجة بتترفع." },
@@ -131,8 +132,163 @@
     ctx.bezierCurveTo(x + w * .2, y - h * .38, x + w / 2, y - h * .3, x + w / 2, y); ctx.lineTo(x + w / 2, y + h / 2); ctx.stroke();
     ctx.beginPath(); ctx.arc(x, y, h * .09, 0, Math.PI * 2); ctx.fill(); ctx.restore();
   }
+  /* ---------- calm scenery (Ahmed's pick, 2026-12-21) ----------
+     A sky drawn in code (dawn, night or dusk), soft hills and a small mosque
+     on the horizon, the text large and white above it. Nothing is fetched:
+     every shape is drawn here, so the card works offline and owes no one a
+     licence. */
+  function hillPath(ctx, W, H, base, amp, f1, f2, ph) {
+    ctx.beginPath(); ctx.moveTo(0, H);
+    for (var x = 0; x <= W; x += 12) ctx.lineTo(x, base - amp * (Math.sin(x / W * Math.PI * f1 + ph) * .6 + Math.sin(x / W * Math.PI * f2 + ph * 1.7) * .4));
+    ctx.lineTo(W, H); ctx.closePath();
+  }
+  function mosque(ctx, x, base, s, col) {
+    ctx.save(); ctx.fillStyle = col;
+    var dw = 120 * s, dh = 70 * s;
+    ctx.fillRect(x - dw / 2, base - dh, dw, dh + 4);
+    ctx.beginPath(); ctx.moveTo(x - dw * .42, base - dh);
+    ctx.bezierCurveTo(x - dw * .42, base - dh - 62 * s, x - 8 * s, base - dh - 74 * s, x, base - dh - 96 * s);
+    ctx.bezierCurveTo(x + 8 * s, base - dh - 74 * s, x + dw * .42, base - dh - 62 * s, x + dw * .42, base - dh); ctx.fill();
+    ctx.fillRect(x - 1.5 * s, base - dh - 122 * s, 3 * s, 28 * s);
+    ctx.beginPath(); ctx.arc(x, base - dh - 126 * s, 6 * s, Math.PI * .25, Math.PI * 1.75, false); ctx.lineWidth = 2.4 * s; ctx.strokeStyle = col; ctx.stroke();
+    [-1, 1].forEach(function (side) {
+      var mx = x + side * (dw / 2 + 34 * s), mh = 190 * s, mw = 15 * s;
+      ctx.fillRect(mx - mw / 2, base - mh, mw, mh + 4);
+      ctx.fillRect(mx - mw * .85, base - mh * .72, mw * 1.7, 6 * s);
+      ctx.fillRect(mx - mw * .75, base - mh * .98, mw * 1.5, 5 * s);
+      ctx.beginPath(); ctx.moveTo(mx - mw / 2, base - mh); ctx.lineTo(mx, base - mh - 34 * s); ctx.lineTo(mx + mw / 2, base - mh); ctx.fill();
+    });
+    ctx.restore();
+  }
+  function drawScene(c, L, S) {
+    var en = c.lang === "en", W = S.w, H = S.h, story = H > W * 1.5;
+    var QF = '"Amiri Quran","Amiri",serif', NF = '"Amiri","Traditional Arabic",serif', EF = 'Georgia,"Times New Roman",serif';
+    var cv = document.createElement("canvas"), ctx = cv.getContext("2d"), i;
+    cv.width = W; cv.height = H;
+    var meas = ctx.measureText.bind(ctx);
+    var seed = 11, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    var hz = Math.round(H * (story ? .76 : .72));
+    /* sky */
+    var g = ctx.createLinearGradient(0, 0, 0, hz + 40);
+    L.sky.forEach(function (s) { g.addColorStop(s[0], s[1]); });
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    /* stars */
+    for (i = 0; i < L.stars; i++) {
+      var sx = rnd() * W, sy = rnd() * hz * (L.stars > 100 ? .9 : .45), r = rnd() * 1.6 + .5;
+      ctx.globalAlpha = (rnd() * .6 + .3) * (1 - sy / hz);
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2); ctx.fill();
+      if (r > 1.9) { ctx.globalAlpha *= .5; ctx.fillRect(sx - r * 4, sy - .5, r * 8, 1); ctx.fillRect(sx - .5, sy - r * 4, 1, r * 8); }
+    }
+    ctx.globalAlpha = 1;
+    /* the light: a crescent by night, the sun at the horizon by dawn or dusk */
+    if (L.moon) {
+      var mx = W * .78, my = H * (story ? .1 : .12), mr = 44;
+      var mg = ctx.createRadialGradient(mx, my, mr * .5, mx, my, mr * 5); mg.addColorStop(0, "rgba(255,240,200,.28)"); mg.addColorStop(1, "rgba(255,240,200,0)");
+      ctx.fillStyle = mg; ctx.fillRect(mx - mr * 5, my - mr * 5, mr * 10, mr * 10);
+      var mc = document.createElement("canvas"), m2 = mc.getContext("2d"); mc.width = mc.height = mr * 2 + 4;
+      m2.fillStyle = "#fff4d6"; m2.beginPath(); m2.arc(mr + 2, mr + 2, mr, 0, Math.PI * 2); m2.fill();
+      m2.globalCompositeOperation = "destination-out"; m2.beginPath(); m2.arc(mr + 2 + mr * .45, mr + 2 - mr * .2, mr * .86, 0, Math.PI * 2); m2.fill();
+      ctx.drawImage(mc, mx - mr - 2, my - mr - 2);
+    } else {
+      var sun = ctx.createRadialGradient(W * L.sunX, hz, 10, W * L.sunX, hz, W * .75);
+      sun.addColorStop(0, L.sun); sun.addColorStop(.18, L.sunMid); sun.addColorStop(1, "rgba(255,200,150,0)");
+      ctx.fillStyle = sun; ctx.fillRect(0, 0, W, hz + 60);
+      ctx.beginPath(); ctx.arc(W * L.sunX, hz + 6, L.sunR, Math.PI, 0); ctx.fillStyle = L.disc; ctx.fill();
+    }
+    /* haze over the horizon, then three ridges and the mosque on the nearest */
+    var hzG = ctx.createLinearGradient(0, hz - 140, 0, hz + 20); hzG.addColorStop(0, "rgba(255,255,255,0)"); hzG.addColorStop(1, L.haze);
+    ctx.fillStyle = hzG; ctx.fillRect(0, hz - 140, W, 160);
+    hillPath(ctx, W, H, hz + 10, 34, 2.2, 5.1, .4); ctx.fillStyle = L.hills[0]; ctx.fill();
+    hillPath(ctx, W, H, hz + 58, 26, 1.6, 3.7, 2.1); ctx.fillStyle = L.hills[1]; ctx.fill();
+    var near = hz + 118;
+    mosque(ctx, W * .24, near + 6, story ? 1.05 : .9, L.hills[2]);
+    hillPath(ctx, W, H, near, 18, 1.2, 2.9, 4.2); ctx.fillStyle = L.hills[2]; ctx.fill();
+    /* grain and a gentle vignette */
+    ctx.fillStyle = "rgba(255,255,255,.025)"; for (i = 0; i < 2200; i++) ctx.fillRect(rnd() * W, rnd() * H, 2, 2);
+    var vg = ctx.createRadialGradient(W / 2, H * .42, Math.min(W, H) * .35, W / 2, H * .45, Math.max(W, H) * .85);
+    vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.35)"); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+    /* a fine frame */
+    rrect(ctx, 30, 30, W - 60, H - 60, 34); ctx.strokeStyle = "rgba(255,255,255,.28)"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    /* title, small and spaced, between two short rules */
+    var ty = story ? 190 : 120;
+    ctx.direction = en && /^[\x00-\x7f]/.test(c.title) ? "ltr" : "rtl";
+    ctx.font = "700 40px " + (ctx.direction === "ltr" ? EF : NF); ctx.fillStyle = L.accent;
+    var tw = meas(c.title).width;
+    ctx.fillText(c.title, W / 2, ty);
+    ctx.strokeStyle = L.accent; ctx.globalAlpha = .7; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(W / 2 - tw / 2 - 30, ty); ctx.lineTo(W / 2 - tw / 2 - 110, ty); ctx.moveTo(W / 2 + tw / 2 + 30, ty); ctx.lineTo(W / 2 + tw / 2 + 110, ty); ctx.stroke(); ctx.globalAlpha = 1;
+    star(ctx, W / 2 - tw / 2 - 120, ty, 7, L.accent); star(ctx, W / 2 + tw / 2 + 120, ty, 7, L.accent);
+    /* the text block, above the hills */
+    var top = ty + 70, bottom = hz - 36, maxW = W - 2 * 96;
+    var NUM = "\u2063#", num = c.num ? ard(c.num) : "";
+    var arWords = words(c.text); if (num) arWords[arWords.length - 1] += "\u00A0" + NUM;
+    var showNote = !!(c.note && (en || pref.note));
+    var noteWords = showNote ? String(c.note).trim().split(/\s+/) : [];
+    var pillH = c.count ? 86 : 0, gap = showNote ? 34 : 0, pad = 24;
+    var font = c.quran ? QF : NF, ratio = c.quran ? 2.05 : 1.85;
+    var fs, lines, lh, mr = 0, nfs = 0, nlines = [], nlh = 0, total = 0;
+    ctx.measureText = function (t) { if (t.indexOf(NUM) < 0) return meas(t); var m = meas(t.replace(NUM, "")); return { width: m.width + mr * 2.4 }; };
+    for (fs = 124; fs >= 26; fs -= 2) {
+      mr = fs * .46;
+      ctx.direction = "rtl"; ctx.font = fs + "px " + font;
+      lines = balanced(ctx, arWords, maxW); lh = fs * ratio;
+      if (showNote) {
+        nfs = Math.max(22, Math.min(36, Math.round(fs * (en ? .48 : .5))));
+        ctx.direction = en ? "ltr" : "rtl"; ctx.font = (en ? "italic " : "") + nfs + "px " + (en ? EF : NF);
+        nlines = balanced(ctx, noteWords, maxW - 2 * pad); nlh = nfs * (en ? 1.45 : 1.75);
+      }
+      total = lines.length * lh + pillH + (showNote ? gap + nlines.length * nlh + 2 * pad : 0);
+      if (total <= bottom - top) break;
+    }
+    ctx.measureText = meas;
+    var y0 = top + Math.max(0, (bottom - top - total) * .5);
+    ctx.save(); ctx.shadowColor = "rgba(0,0,0,.45)"; ctx.shadowBlur = 22; ctx.shadowOffsetY = 3;
+    ctx.direction = "rtl"; ctx.fillStyle = L.ink; ctx.font = fs + "px " + font;
+    lines.forEach(function (l, k) {
+      var ly = y0 + lh * (k + .5);
+      if (l.indexOf(NUM) < 0) { ctx.fillText(l, W / 2, ly); return; }
+      var t = l.replace(/\u00A0?\u2063#/, ""), lw = meas(t).width, full = lw + mr * 2.4, cx = W / 2 - full / 2 + mr;
+      ctx.textAlign = "right"; ctx.fillText(t, W / 2 + full / 2, ly); ctx.textAlign = "center";
+      ctx.beginPath(); ctx.arc(cx, ly, mr * .8, 0, Math.PI * 2); ctx.strokeStyle = L.accent; ctx.lineWidth = Math.max(2, mr * .07); ctx.stroke();
+      for (var p = 0; p < 8; p++) { var a = Math.PI / 4 * p; ctx.beginPath(); ctx.arc(cx + Math.cos(a) * mr * .98, ly + Math.sin(a) * mr * .98, mr * .07, 0, Math.PI * 2); ctx.fillStyle = L.accent; ctx.fill(); }
+      ctx.fillStyle = L.ink; ctx.font = "700 " + Math.round(mr * (num.length > 2 ? .62 : .8)) + "px " + NF; ctx.fillText(num, cx, ly + mr * .06);
+      ctx.font = fs + "px " + font;
+    });
+    ctx.restore();
+    var yy = y0 + lines.length * lh;
+    if (c.count) {
+      ctx.direction = "rtl"; ctx.font = "700 34px " + NF; var cw = meas(c.count).width + 80, cy = yy + pillH / 2 + 4;
+      rrect(ctx, W / 2 - cw / 2, cy - 28, cw, 56, 28); ctx.fillStyle = "rgba(255,255,255,.14)"; ctx.fill(); ctx.strokeStyle = "rgba(255,255,255,.45)"; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = L.ink; ctx.fillText(c.count, W / 2, cy + 2);
+      yy += pillH;
+    }
+    if (showNote) {
+      yy += gap;
+      var nh = nlines.length * nlh + 2 * pad;
+      rrect(ctx, 96 - 8, yy, W - 2 * 88, nh, 26); ctx.fillStyle = "rgba(0,0,0,.24)"; ctx.fill(); ctx.strokeStyle = "rgba(255,255,255,.18)"; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.direction = en ? "ltr" : "rtl"; ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.font = (en ? "italic " : "") + nfs + "px " + (en ? EF : NF);
+      nlines.forEach(function (l, k) { ctx.fillText(l, W / 2, yy + pad + nlh * (k + .5)); });
+    }
+    /* footer on the dark ridge: reference, then Sakina's mark */
+    var fy = H - (story ? 170 : 128);
+    ctx.fillStyle = "rgba(255,255,255,.92)";
+    if (c.ref) {
+      var ltr = /^[\x00-\x7f]/.test(c.ref), rs = 34; ctx.direction = ltr ? "ltr" : "rtl";
+      do { ctx.font = "700 " + rs + "px " + (ltr ? EF : NF); rs -= 2; } while (meas(c.ref).width > maxW && rs > 22);
+      ctx.fillText(c.ref, W / 2, fy);
+    }
+    ctx.direction = "rtl"; ctx.font = "700 30px " + NF; var bt = "سكينة", bww = meas(bt).width;
+    ctx.font = "26px " + EF; var ut = "sakinaquran.net", uw = meas(ut).width, gp = 16, rowW = 30 + gp + bww + gp + uw, bx = W / 2 + rowW / 2, by = fy + 52;
+    ctx.globalAlpha = .82; arch(ctx, bx - 15, by - 2, 32, L.accent);
+    ctx.textAlign = "right"; ctx.direction = "rtl"; ctx.font = "700 30px " + NF; ctx.fillStyle = "#fff"; ctx.fillText(bt, bx - 30 - gp, by);
+    ctx.direction = "ltr"; ctx.font = "26px " + EF; ctx.fillText(ut, bx - 30 - gp - bww - gp, by);
+    ctx.textAlign = "center"; ctx.globalAlpha = 1;
+    return cv;
+  }
   function draw(c) {
     var L = LOOKS[pref.look], S = SIZES[pref.size], en = c.lang === "en";
+    if (L.scene) return drawScene(c, L, S);
     var QF = '"Amiri Quran","Amiri",serif', NF = '"Amiri","Traditional Arabic",serif', EF = 'Georgia,"Times New Roman",serif';
     var cv = document.createElement("canvas"), ctx = cv.getContext("2d"), W = S.w, H = S.h, i;
     cv.width = W; cv.height = H;
