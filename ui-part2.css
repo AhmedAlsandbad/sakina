@@ -789,3 +789,102 @@ html,body{overflow-x:clip}
   #v-quran .sh .seg{order:3;flex:1 1 100%;display:flex;min-width:0}
   #v-quran .sh .seg button{flex:1 1 0;min-width:0;padding-inline:10px;white-space:nowrap}
 }
+
+/* Sticky recitation player on content pages (seo-core.js): sits above the bottom tabs like the app's radio bar. */
+.sp-mini{position:relative;display:flex;align-items:center;gap:8px;margin:0 auto 8px;width:calc(100% - 16px);max-width:640px;min-height:62px;padding:8px 10px;border-radius:20px;background:color-mix(in srgb,var(--panel-2) 96%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid color-mix(in srgb,var(--gold) 20%,var(--rule));box-shadow:0 16px 40px -22px rgba(0,0,0,.9);overflow:hidden;opacity:0;transform:translateY(14px);transition:opacity .22s ease,transform .26s cubic-bezier(.2,.8,.2,1)}
+.sp-mini[hidden]{display:none}
+.sp-mini.in{opacity:1;transform:none}
+.sp-mini-pb{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;color:var(--gold-ink);background:radial-gradient(circle at 35% 30%,var(--gold-2),var(--gold));box-shadow:0 8px 20px -10px var(--gold);transition:transform .15s ease}
+.sp-mini-pb:active{transform:scale(.92)}
+.sp-mini-pb svg{width:20px;height:20px}
+.sp-mini-info{flex:1;min-width:0;display:block;text-align:start;background:none;border:0;padding:2px 4px;color:var(--ink);line-height:1.35;min-height:44px}
+.sp-mini-info b{display:block;font-weight:600;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-mini-info small{display:block;color:var(--dim);font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-mini-t{flex:none;color:var(--dim);font-size:.76rem;font-variant-numeric:tabular-nums}
+.sp-mini-x{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;color:var(--dim);background:none;border:0}
+.sp-mini-x svg{width:18px;height:18px}
+.sp-mini :is(button):focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.sp-mini-prog{position:absolute;inset:auto 18px 0 18px;height:3px;border-radius:3px;background:color-mix(in srgb,var(--gold) 16%,transparent)}
+.sp-mini-prog i{display:block;height:100%;width:100%;background:var(--gold);border-radius:3px;transform:scaleX(0);transform-origin:right center;transition:transform .4s linear}
+html[dir="ltr"] .sp-mini-prog i,html[lang="en"] .sp-mini-prog i{transform-origin:left center}
+body.seo-page.sp-mini-on{--dock-h:146px}
+@media (min-width:860px){body.seo-page.sp-mini-on{--dock-h:78px}}
+@media (prefers-reduced-motion:reduce){.sp-mini,.sp-mini-prog i{transition:none}}
+
+/* Mushaf tools: index, zoom and night in view; the rest under «المزيد» (mushaf.js). */
+#mrExit{display:none}
+.mr-bar{flex-wrap:nowrap;gap:8px}
+.mr-bar>button{flex:1 1 0;min-width:0;max-width:170px}
+@media (max-width:560px){
+  .mr-bar>button{flex-direction:column;gap:3px;padding:7px 4px;min-height:58px;font-size:.78rem;border-radius:16px}
+  .mr-bar>button svg{width:20px;height:20px}
+}
+.mr-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:-4px auto 14px;max-width:560px;padding:10px;border-radius:18px;background:var(--panel);border:1px solid color-mix(in srgb,var(--gold) 18%,var(--rule));box-shadow:0 14px 34px -22px rgba(0,0,0,.8);opacity:0;transform:translateY(-6px);transition:opacity .18s ease,transform .22s cubic-bezier(.2,.8,.2,1)}
+.mr-more[hidden]{display:none}
+.mr-more.in{opacity:1;transform:none}
+.mr-more button{display:flex;align-items:center;justify-content:flex-start;gap:8px;min-height:48px;padding:8px 12px;border-radius:14px;border:1px solid var(--rule);background:var(--panel-2);color:var(--ink);font-family:var(--f-body);font-size:.88rem;text-align:start;cursor:pointer}
+.mr-more button svg{width:19px;height:19px;flex:none}
+.mr-more button[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink);border-color:var(--gold);font-weight:700}
+.mr-more button:focus-visible,#mrMore:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#mrMore[aria-expanded="true"]{border-color:var(--gold);color:var(--gold)}
+.mr-more #mrListen{grid-column:1/-1}
+body.mr-immersive #mrExit{display:inline-flex}
+body.mr-immersive .mr-bar{overflow:visible}
+body.mr-immersive .mr-bar>button{flex:none;max-width:none;min-height:46px}
+body.mr-immersive .mr-more{position:absolute;z-index:4;inset-inline:10px;bottom:calc(76px + env(safe-area-inset-bottom,0px));margin:0 auto;background:rgba(20,26,22,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:rgba(255,255,255,.14)}
+body.mr-immersive .mr-more button{background:rgba(255,255,255,.08);color:#f6efdc;border-color:rgba(255,255,255,.14)}
+body.mr-immersive .mr-more button[aria-pressed="true"]{background:#d8b56a;color:#1d160a;border-color:#d8b56a}
+.mr-chrome-hidden .mr-more{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.mr-more{transition:none}}
+
+/* Larger text (header button, sakina:textSize). The site sizes in rem, so the root scale carries everything. */
+html[data-text="lg"]{font-size:108%}
+html[data-text="xl"]{font-size:117%}
+.ts-btn{position:relative}
+.ts-btn svg{width:20px;height:20px}
+.ts-btn[data-size="lg"]::after,.ts-btn[data-size="xl"]::after{content:"+";position:absolute;top:3px;inset-inline-end:4px;font-size:.7rem;font-weight:800;line-height:1;color:var(--gold)}
+.ts-btn[data-size="xl"]::after{content:"++"}
+@media (max-width:380px){.hd{gap:5px}}
+
+/* First visit tips (ui-refresh.js), shown once above the bottom bar. */
+.first-tips{position:fixed;z-index:55;inset-inline:12px;bottom:calc(var(--dock-h,96px) + 14px + env(safe-area-inset-bottom,0px));margin:0 auto;max-width:460px;padding:16px 18px 14px;border-radius:20px;background:var(--panel-2);border:1px solid color-mix(in srgb,var(--gold) 30%,var(--rule));box-shadow:0 22px 50px -20px rgba(0,0,0,.85);color:var(--ink);opacity:0;transform:translateY(16px);transition:opacity .24s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+.first-tips.in{opacity:1;transform:none}
+.first-tips b{display:block;font-family:var(--f-display,inherit);color:var(--gold);font-size:1.05rem;margin-bottom:6px}
+.first-tips ul{margin:0 0 12px;padding-inline-start:18px;display:grid;gap:5px;font-size:.9rem;line-height:1.6}
+.first-tips button{min-height:44px;padding:8px 26px;border-radius:999px;border:0;background:var(--gold);color:var(--gold-ink);font-weight:700;font-family:var(--f-body)}
+
+/* EN station list: shimmer rows while it loads. */
+.enx-list .enx-sk{height:58px;border-radius:14px;background:var(--panel-2);position:relative;overflow:hidden;margin-bottom:8px;list-style:none}
+.enx-list .enx-sk::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--gold) 10%,transparent),transparent);transform:translateX(-100%);animation:enxSh 1.2s linear infinite}
+@keyframes enxSh{to{transform:translateX(100%)}}
+.enx:has(.enx-list[aria-busy="true"]) .enx-note{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Motion pass (Dec 21): calmer, shorter, one easing.
+   - The page-scroll fade is gentler and never touches the long surah text.
+   - The player cover rises softly instead of flipping in 3D.
+   - Moving between pages cross-fades where the browser supports it; the bottom bar stays put. */
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) :is(.seo-content .box,.seo-content .grid>a,.discover-card,.station-fav){animation-name:reveal-soft;animation-range:entry 0% entry 40%}
+  html:not([data-motion="reduce"]) .seo-content .box:has(.surah-text,.surah-text-details,.quran){animation:none;opacity:1;transform:none}
+}}
+@keyframes reveal-soft{from{opacity:.001;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) #sheet.show .art-radio{animation:artRise .5s cubic-bezier(.2,.8,.2,1) both}
+  html:not([data-motion="reduce"]) #sheet.show .art-radio.swap{animation:artFade .35s ease both}
+  html:not([data-motion="reduce"]) :is(#heroBtn,#shPlay,#capBtn,.station-play,.sp-btn).pop svg{animation:iconPopSoft .24s cubic-bezier(.2,.8,.2,1)}
+}
+@keyframes artRise{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes artFade{from{opacity:.3;transform:scale(.97)}to{opacity:1;transform:none}}
+@keyframes iconPopSoft{from{transform:scale(.8);opacity:.5}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+.seo-dock{view-transition-name:sk-dock}
+html[data-motion="reduce"] .seo-dock{view-transition-name:none}
+
+/* Bigger tap targets on phones: at least 44px for icons, hearts and pills. */
+@media (pointer:coarse){
+  html .hd .icon-btn{width:44px;height:44px}
+  html .station-fav .fav-btn{width:44px;min-height:44px;height:44px;inset-block-start:4px;inset-inline-end:4px}
+  html .chip,html .seo-content .chip{min-height:44px}
+  html .surah-text-details :is(button){min-width:44px;min-height:44px}
+}

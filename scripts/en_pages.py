@@ -803,7 +803,7 @@ ALL_STATIONS = ('<section class="box enx" id="enAllStations" aria-labelledby="en
                 '<h2 id="enxTitle">All Quran stations</h2><span class="enx-count"></span></div>'
                 '<p class="enx-sub">Reciter radios that play around the clock, Hafs narration only.</p>'
                 '<input class="enx-q" type="search" placeholder="Search a reciter or station" aria-label="Search the stations">'
-                '<p class="enx-note">Loading the stations…</p><ul class="enx-list"></ul>'
+                '<p class="enx-note">Loading the stations…</p><ul class="enx-list" aria-busy="true">' + '<li class="enx-sk" aria-hidden="true"></li>' * 6 + '</ul>'
                 '<button type="button" class="enx-more" hidden>Show more stations</button></section>\n')
 ENX_JS = '<script src="/en-stations.js?v={{v:/en-stations.js}}" defer></script>'
 

@@ -82,7 +82,7 @@
       })
       .filter(r => { const k = r.name.toLowerCase(); if (seen.has(k)) return false; seen.set(k, 1); return true; })
       .sort((a, b) => a.name.localeCompare(b.name, "en"));
-    note.hidden = true;
+    note.hidden = true; list.removeAttribute("aria-busy");
     render();
-  }).catch(() => { note.textContent = "The station list could not load. Check your connection and refresh the page."; });
+  }).catch(() => { list.innerHTML = ""; list.removeAttribute("aria-busy"); note.textContent = "The station list could not load. Check your connection and refresh the page."; });
 })();
