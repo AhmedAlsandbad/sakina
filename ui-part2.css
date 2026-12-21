@@ -921,3 +921,40 @@ html[data-motion="reduce"] .seo-dock{view-transition-name:none}
 .wbw-tr{color:var(--dim);margin-inline-start:6px;font-style:italic}
 .wbw-mean{display:block;font-size:.9rem}
 .wbw-src{display:block;margin-top:4px}
+/* ---- Dec 21: reciter cards play on tap, arrow opens the page ---- */
+html .rec-rail-cards>.rec-cell,html .calm-rail>.rec-cell{flex:0 0 118px;position:relative;scroll-snap-align:start;display:flex}
+html .rec-cell>.rec-card{flex:1 1 auto;width:100%;position:relative;cursor:pointer}
+.rec-play-badge{position:absolute;top:92px;inset-inline-start:13px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--gold,#b58c4b);color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.18);transition:transform .18s var(--ease-out,ease-out)}
+.rec-play-badge svg{width:16px;height:16px}
+.rec-card:active .rec-play-badge{transform:scale(.88)}
+.rec-card.is-playing{border-color:var(--gold)}
+.rec-card.is-playing .rec-play-badge{box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 30%,transparent)}
+.rec-open{position:absolute;top:12px;inset-inline-end:12px;width:32px;height:32px;min-height:32px;border-radius:50%;border:0;display:grid;place-items:center;background:color-mix(in srgb,var(--bg,#fff) 82%,transparent);color:var(--ink,#2b2418);box-shadow:0 2px 8px rgba(0,0,0,.14);cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.rec-open::after{content:"";position:absolute;inset:-6px}
+.rec-open svg{width:16px;height:16px}
+.rec-open:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.rec-open:active{transform:scale(.9)}
+/* lighter Quran screen: the rest of the catalogue waits behind «كل القرّاء» */
+#qPick:not(.q-all):not(.q-searching) :is(#pioneersShelf,#picksShelf,#calmShelf,#recList,#recMore,#shelfCredits){display:none!important}
+.all-recs{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;margin:6px 0 14px;padding:12px 16px;border:1px solid var(--rule);border-radius:16px;background:var(--card,transparent);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;transition:border-color .2s,transform .16s var(--ease-out,ease-out)}
+.all-recs small{color:var(--dim);font-weight:400}
+.all-recs:active{transform:scale(.98)}
+.all-recs[hidden]{display:none}
+/* ---- Dec 21: one search at the top of the Quran screen ---- */
+body #v-quran>#ayahSearch{order:1;margin:0 0 14px}
+body #v-quran>.q-intro{display:none}
+body #v-quran>#ayahHits{order:5;margin-top:10px}
+#ayahSearch .search{margin:0}
+#ayahSearch .search input{min-height:52px;font-size:1rem}
+#qPick>.list-tools>.search{display:none}
+#qPick>.list-tools{justify-content:flex-start}
+body #v-quran.q-searching>:is(.mushaf-entry,#khatmaCard,#offlineCard){display:none}
+.qs-surahs{display:grid;gap:6px;margin-top:12px}
+.qs-surahs[hidden],#ayahHits[hidden]{display:none}
+.qs-surah{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border:1px solid var(--rule);border-radius:14px;background:var(--card,transparent)}
+.qs-surah b{flex:1 1 auto;font-weight:600}
+.qs-surah .qs-num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+.qs-surah .chip{min-height:38px}
+@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .qs-surah{animation:qsIn .22s var(--ease-out,ease-out) both}}
+@keyframes qsIn{from{transform:translateY(4px);opacity:.6}to{transform:none;opacity:1}}
+#ayahSearch.qs-top{padding:0}
