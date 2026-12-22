@@ -49,6 +49,7 @@ select.chip{appearance:none;-webkit-appearance:none;padding-inline-end:32px;
 .time.next{border-color:var(--gold);background:var(--panel-2)}
 .time.next b{color:var(--gold)}
 .time.past{opacity:.72}
+.time.minor span{font-size:1.1rem;color:var(--dim)}
 footer .wrap{color:var(--dim);font-size:var(--fs-xs);padding-block:32px 8px;text-align:center}
 footer p{margin:0 0 6px}
 .credit{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--rule)}
@@ -131,6 +132,13 @@ body[data-active-view="quran"] footer .foot-sadaqa{ display:none; }
 body{background-image:radial-gradient(ellipse 85% 52% at 50% -8%,color-mix(in srgb,var(--gold) 5%,var(--night)),transparent 72%)}
 body::after{background-size:96px 96px}
 @media(max-width:600px){header.top,.tabs-bottom,.capsule,.dock-toggle{backdrop-filter:none;-webkit-backdrop-filter:none}}
+.fav-btn,.fav-filter{border:1px solid var(--rule);background:var(--panel);color:var(--dim);border-radius:14px}
+.fav-btn{flex:0 0 48px;min-height:48px;font-size:1.45rem;line-height:1}
+.fav-btn[aria-pressed="true"],.fav-filter[aria-pressed="true"]{color:var(--gold);border-color:var(--gold);background:var(--panel-2)}
+.fav-filter{min-height:44px;padding:8px 16px;margin:8px 0 14px;font-size:.88rem}
+@media(hover:hover){.fav-btn:hover,.fav-filter:hover{border-color:var(--gold);color:var(--gold)}}
+@media(prefers-reduced-motion:no-preference){.fav-btn,.fav-filter,.st,.fav-row>.item{transition:transform .18s ease,background-color .18s ease,border-color .18s ease,color .18s ease}.fav-btn:active{transform:scale(.9)}}
+@media(prefers-reduced-motion:reduce){.fav-btn,.fav-filter,.st,.fav-row>.item{transition:none!important}}
 .dhikr{border-radius:16px}
 .dhikr.done{opacity:.72}
 .logo{display:flex;align-items:center;gap:8px;color:var(--gold);text-decoration:none;min-width:max-content}
@@ -348,6 +356,18 @@ html[lang="en"] .box>.sp .sp-state,html[lang="en"] .box>.sp .sp-live{line-height
 .juz-item .links a{padding:4px 12px;border:1px solid var(--rule);border-radius:999px;color:var(--ink);text-decoration:none;font-size:.85rem}
 .juz-item .links a:hover{border-color:var(--gold)}
 #surahGrid .rev-n{display:block;font-size:.72rem;color:var(--gold);margin-top:2px}
+.prayer-hero{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1rem;margin:12px 0 4px;padding:14px 16px;border:1px solid color-mix(in srgb,var(--gold) 55%,var(--rule));border-radius:16px;background:var(--panel-2)}
+.prayer-hero .ph-label{color:var(--dim);font-size:var(--fs-sm)}
+.prayer-hero .ph-name{font-family:var(--f-display);font-size:1.5rem;color:var(--gold)}
+.prayer-hero .ph-time{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.prayer-hero .ph-left{color:var(--dim);font-variant-numeric:tabular-nums}
+.prayer-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.prayer-tools .pt-btn{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.prayer-tools .pt-btn:hover{border-color:var(--gold)}
+.prayer-tools .pt-info{color:var(--dim);font-size:.88rem}
+.prayer-tools .pt-dial{width:44px;height:44px;flex:none}
+.prayer-tools .pt-dial .pt-needle{transform-origin:50% 50%;transition:transform .3s var(--ease-out)}
+@media (prefers-reduced-motion:reduce){.prayer-tools .pt-dial .pt-needle{transition:none}}
 :root{--spring:cubic-bezier(.22,1.2,.36,1);--ease-out:cubic-bezier(.16,1,.3,1);--press:scale(.97)}
 html .tabs-bottom a{position:relative;transition:color .2s ease}
 html .tabs-bottom a[aria-current="page"]{background:none!important}
@@ -360,7 +380,8 @@ html .tabs-bottom a svg .fi{fill:currentColor;fill-opacity:0;transition:fill-opa
 html .tabs-bottom a[aria-current="page"] svg .fi{fill-opacity:.22}
 html .tabs-bottom a[aria-current="page"] svg{transform:translateY(-1px)}
 @media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) :is(.item,.st,.rail-item,.chip,.discover-card,.sura,.time,.seg button,.icon-btn,.pb,.tabs-bottom a,.fav-btn,.cta .chip,.btn){
-    transition:transform .18s var(--ease-out),background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease}html:not([data-motion="reduce"]) :is(.item,.st,.rail-item,.chip,.discover-card,.sura,.seg button,.icon-btn,.btn):active{transform:var(--press)}html:not([data-motion="reduce"]) .tabs-bottom a:active svg{transform:scale(.86)}}
+    transition:transform .18s var(--ease-out),background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease}html:not([data-motion="reduce"]) :is(.item,.st,.rail-item,.chip,.discover-card,.sura,.seg button,.icon-btn,.btn):active{transform:var(--press)}html:not([data-motion="reduce"]) .tabs-bottom a:active svg{transform:scale(.86)}html:not([data-motion="reduce"]) .pb:active,html:not([data-motion="reduce"]) .fav-btn:active{transform:scale(.88)}html:not([data-motion="reduce"]) .fav-btn[aria-pressed="true"] svg{animation:heartPop .45s var(--spring)}}
+@keyframes heartPop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
 html .item,html .st,html .rail-item,html .tabs-bottom a,html .chip{-webkit-tap-highlight-color:transparent}
 html .sakina-home-install{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:12px;padding:12px 14px!important;border-radius:18px}
 html .sakina-home-install-icon{width:40px!important;height:40px!important;border-radius:12px!important}
@@ -452,6 +473,7 @@ header.top .wrap{min-height:68px;padding-block:9px;gap:10px}
 .niche,#hero,.sadaqa,.friday-card,.discover-card,.panel,.dhikr,.time,.item,.sura,.adh-disclosure,.sleep-listen{
   box-shadow:var(--soft-shadow);
 }
+.fav-btn{flex-basis:50px;min-height:50px;border-radius:16px;font-size:1.3rem}
 .chip{min-height:42px;padding:8px 15px}
 .sakina-home-install{
   margin:18px 0 24px;padding:15px 16px;border:1px solid color-mix(in srgb,var(--gold) 30%,var(--rule));

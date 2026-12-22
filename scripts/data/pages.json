@@ -625,7 +625,7 @@
     "footer": "full",
     "dock": true
    },
-   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">الأذكار</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>الأذكار اليومية: الصباح والمساء والنوم</h1><p>اقرأ الأذكار اليومية داخل سكينة مع عداد يساعدك على متابعة عدد مرات الذكر وحفظ تقدمك خلال اليوم.</p></div><div class=\"grid\"><a class=\"card\" href=\"/adhkar/morning/\"><b>أذكار الصباح</b><small>اقرأ أذكار الصباح مع عدد مرات تكرار كل ذكر.</small></a><a class=\"card\" href=\"/adhkar/evening/\"><b>أذكار المساء مكتوبة</b><small>آية الكرسي والمعوذات وسيد الاستغفار، مع عدد مرات التكرار.</small></a><a class=\"card\" href=\"/adhkar/sleep/\"><b>أذكار النوم</b><small>أذكار قبل النوم مع الاستماع للسور المتاحة.</small></a><a class=\"card\" href=\"/quran-before-sleep/\"><b>القرآن قبل النوم</b><small>سور وآيات من السنة مع الاستماع ومؤقت للنوم.</small></a><a class=\"card\" href=\"/adhkar/after-prayer/\"><b>أذكار بعد الصلاة</b><small>اقرأ الأذكار المخصصة لما بعد الصلاة.</small></a></div><h2>أذكار وأدعية من حصن المسلم</h2><div class=\"grid\"><a class=\"card\" href=\"/adhkar/waking-up/\"><b>أذكار الاستيقاظ من النوم</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/wudu/\"><b>أذكار الوضوء</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/home/\"><b>أذكار دخول المنزل والخروج منه</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/mosque/\"><b>أدعية الذهاب إلى المسجد ودخوله والخروج منه</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/adhan/\"><b>أذكار الأذان</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/istikhara/\"><b>دعاء صلاة الاستخارة</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/anxiety-sorrow/\"><b>دعاء الهم والحزن</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/distress/\"><b>دعاء الكرب</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/debt/\"><b>دعاء قضاء الدين</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/food/\"><b>أدعية الطعام</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/travel/\"><b>أدعية السفر والركوب والرجوع</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/entering-market/\"><b>دعاء دخول السوق</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/rain/\"><b>أدعية نزول المطر وبعده</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/visiting-sick/\"><b>الدعاء للمريض في عيادته</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/condolence/\"><b>دعاء التعزية</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/anger/\"><b>دعاء الغضب</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dreams/\"><b>ما يفعل من رأى الرؤيا أو الحلم</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/qunut-witr/\"><b>دعاء قنوت الوتر</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/salawat/\"><b>فضل الصلاة على النبي ﷺ</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/istighfar/\"><b>الاستغفار والتوبة</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/opening-dua/\"><b>دعاء الاستفتاح</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-in-sujud/\"><b>دعاء السجود</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-after-tashahhud/\"><b>الدعاء بعد التشهد الأخير وقبل السلام</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-for-newborn-children/\"><b>الدعاء للمولود وتحصين الأولاد</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-for-marriage/\"><b>الدعاء للمتزوج</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-for-deceased/\"><b>الدعاء للميت في الصلاة عليه</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-breaking-fast/\"><b>دعاء الإفطار</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-for-rain-seeking/\"><b>أدعية الاستسقاء</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/virtues-of-tasbih/\"><b>فضل التسبيح والتحميد والتهليل والتكبير</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/hajj-umrah-duas/\"><b>أدعية الحج والعمرة</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-when-difficult/\"><b>دعاء من استصعب عليه أمر</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/kaffarat-al-majlis/\"><b>كفارة المجلس</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a></div><h2>أدعية من القرآن الكريم</h2><div class=\"grid\"><a class=\"card\" href=\"/adhkar/dua-for-parents/\"><b>الدعاء للوالدين من القرآن</b><small>آيات كاملة بالنص العثماني مع السورة ورقم الآية.</small></a><a class=\"card\" href=\"/adhkar/dua-for-rizq/\"><b>دعاء الرزق من القرآن</b><small>آيات كاملة بالنص العثماني مع السورة ورقم الآية.</small></a></div><p><a href=\"/#adhkar\">افتح قسم الأذكار الكامل داخل سكينة ←</a></p>\n<section class=\"box\"><h2>أسئلة شائعة</h2>\n<h3>هل الأذكار اليومية مكتوبة كاملة على سكينة قرآن؟</h3>\n<p>نعم، صفحات أذكار الصباح والمساء والنوم وما بعد الصلاة تعرض الأذكار مكتوبة مع عدد مرات تكرار كل ذكر.</p><h3>كيف يعمل عداد الأذكار؟</h3>\n<p>يوجد عداد لكل ذكر يساعدك على متابعة عدد مرات التكرار، ويحفظ تقدمك خلال اليوم.</p><h3>هل أحتاج إلى إنشاء حساب لقراءة الأذكار؟</h3>\n<p>لا، الأذكار متاحة مجانًا من المتصفح مباشرة دون حساب.</p></section>\n</article>\n<div class=\"cta\"><div><b>استمع في مشغل سكينة</b><span>عدّاد لكل ذكر يحفظ تقدمك طوال اليوم</span></div><a class=\"chip primary\" href=\"/#adhkar\">افتح سكينة</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/quran/\">القرآن</a><a href=\"/radio/\">الإذاعات</a><a href=\"/ruqyah/\">الرقية</a><a href=\"/ramadan/\">رمضان</a></div></div></nav>\n</main>\n",
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">الأذكار</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>الأذكار اليومية: الصباح والمساء والنوم</h1><p>اقرأ الأذكار اليومية داخل سكينة مع عداد يساعدك على متابعة عدد مرات الذكر وحفظ تقدمك خلال اليوم.</p></div><div class=\"grid\"><a class=\"card\" href=\"/adhkar/morning/\"><b>أذكار الصباح</b><small>اقرأ أذكار الصباح مع عدد مرات تكرار كل ذكر.</small></a><a class=\"card\" href=\"/adhkar/evening/\"><b>أذكار المساء مكتوبة</b><small>آية الكرسي والمعوذات وسيد الاستغفار، مع عدد مرات التكرار.</small></a><a class=\"card\" href=\"/adhkar/sleep/\"><b>أذكار النوم</b><small>أذكار قبل النوم مع الاستماع للسور المتاحة.</small></a><a class=\"card\" href=\"/quran-before-sleep/\"><b>القرآن قبل النوم</b><small>سور وآيات من السنة مع الاستماع ومؤقت للنوم.</small></a><a class=\"card\" href=\"/tasbih/\"><b>السبحة الإلكترونية</b><small>عدّاد تسبيح واستغفار بهدف واهتزاز، ومجموع يومك محفوظ.</small></a><a class=\"card\" href=\"/adhkar/after-prayer/\"><b>أذكار بعد الصلاة</b><small>اقرأ الأذكار المخصصة لما بعد الصلاة.</small></a></div><h2>أذكار وأدعية من حصن المسلم</h2><div class=\"grid\"><a class=\"card\" href=\"/adhkar/waking-up/\"><b>أذكار الاستيقاظ من النوم</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/wudu/\"><b>أذكار الوضوء</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/home/\"><b>أذكار دخول المنزل والخروج منه</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/mosque/\"><b>أدعية الذهاب إلى المسجد ودخوله والخروج منه</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/adhan/\"><b>أذكار الأذان</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/istikhara/\"><b>دعاء صلاة الاستخارة</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/anxiety-sorrow/\"><b>دعاء الهم والحزن</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/distress/\"><b>دعاء الكرب</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/debt/\"><b>دعاء قضاء الدين</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/food/\"><b>أدعية الطعام</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/travel/\"><b>أدعية السفر والركوب والرجوع</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/entering-market/\"><b>دعاء دخول السوق</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/rain/\"><b>أدعية نزول المطر وبعده</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/visiting-sick/\"><b>الدعاء للمريض في عيادته</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/condolence/\"><b>دعاء التعزية</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/anger/\"><b>دعاء الغضب</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dreams/\"><b>ما يفعل من رأى الرؤيا أو الحلم</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/qunut-witr/\"><b>دعاء قنوت الوتر</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/salawat/\"><b>فضل الصلاة على النبي ﷺ</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/istighfar/\"><b>الاستغفار والتوبة</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/opening-dua/\"><b>دعاء الاستفتاح</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-in-sujud/\"><b>دعاء السجود</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-after-tashahhud/\"><b>الدعاء بعد التشهد الأخير وقبل السلام</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-for-newborn-children/\"><b>الدعاء للمولود وتحصين الأولاد</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-for-marriage/\"><b>الدعاء للمتزوج</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-for-deceased/\"><b>الدعاء للميت في الصلاة عليه</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-breaking-fast/\"><b>دعاء الإفطار</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-for-rain-seeking/\"><b>أدعية الاستسقاء</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/virtues-of-tasbih/\"><b>فضل التسبيح والتحميد والتهليل والتكبير</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/hajj-umrah-duas/\"><b>أدعية الحج والعمرة</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-when-difficult/\"><b>دعاء من استصعب عليه أمر</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/kaffarat-al-majlis/\"><b>كفارة المجلس</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a></div><h2>أدعية من القرآن الكريم</h2><div class=\"grid\"><a class=\"card\" href=\"/adhkar/dua-for-parents/\"><b>الدعاء للوالدين من القرآن</b><small>آيات كاملة بالنص العثماني مع السورة ورقم الآية.</small></a><a class=\"card\" href=\"/adhkar/dua-for-rizq/\"><b>دعاء الرزق من القرآن</b><small>آيات كاملة بالنص العثماني مع السورة ورقم الآية.</small></a></div><p><a href=\"/#adhkar\">افتح قسم الأذكار الكامل داخل سكينة ←</a></p>\n<section class=\"box\"><h2>أسئلة شائعة</h2>\n<h3>هل الأذكار اليومية مكتوبة كاملة على سكينة قرآن؟</h3>\n<p>نعم، صفحات أذكار الصباح والمساء والنوم وما بعد الصلاة تعرض الأذكار مكتوبة مع عدد مرات تكرار كل ذكر.</p><h3>كيف يعمل عداد الأذكار؟</h3>\n<p>يوجد عداد لكل ذكر يساعدك على متابعة عدد مرات التكرار، ويحفظ تقدمك خلال اليوم.</p><h3>هل أحتاج إلى إنشاء حساب لقراءة الأذكار؟</h3>\n<p>لا، الأذكار متاحة مجانًا من المتصفح مباشرة دون حساب.</p></section>\n</article>\n<div class=\"cta\"><div><b>استمع في مشغل سكينة</b><span>عدّاد لكل ذكر يحفظ تقدمك طوال اليوم</span></div><a class=\"chip primary\" href=\"/#adhkar\">افتح سكينة</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/quran/\">القرآن</a><a href=\"/radio/\">الإذاعات</a><a href=\"/ruqyah/\">الرقية</a><a href=\"/tasbih/\">السبحة الإلكترونية</a><a href=\"/ramadan/\">رمضان</a></div></div></nav>\n</main>\n",
    "sitemap": {
     "order": 62,
     "lastmod": "2026-12-22",
@@ -62761,6 +62761,156 @@
     "order": 475,
     "lastmod": "2026-12-22",
     "priority": null
+   }
+  },
+  {
+   "path": "tasbih",
+   "type": "section",
+   "title": "سبحة إلكترونية: عدّاد تسبيح أون لاين | سكينة قرآن",
+   "description": "سبحة إلكترونية مجانية بلا حساب: عدّاد تسبيح واستغفار بهدف ٣٣ أو ٩٩ أو ١٠٠ أو ١٠٠٠، تسبيح ما بعد الصلاة ٣٣·٣٣·٣٣، اهتزاز، ومجموع يومك محفوظ على جهازك.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/tasbih/",
+   "og": {
+    "type": "website",
+    "title": "سبحة إلكترونية: عدّاد تسبيح أون لاين | سكينة قرآن",
+    "description": "سبحة إلكترونية مجانية بلا حساب: عدّاد تسبيح واستغفار بهدف ٣٣ أو ٩٩ أو ١٠٠ أو ١٠٠٠، تسبيح ما بعد الصلاة ٣٣·٣٣·٣٣، اهتزاز، ومجموع يومك محفوظ على جهازك.",
+    "url": "https://sakinaquran.net/tasbih/",
+    "image": "https://sakinaquran.net/og/tasbih.webp"
+   },
+   "twitter": {
+    "title": "سبحة إلكترونية: عدّاد تسبيح أون لاين | سكينة قرآن",
+    "description": "سبحة إلكترونية مجانية بلا حساب: عدّاد تسبيح واستغفار بهدف ٣٣ أو ٩٩ أو ١٠٠ أو ١٠٠٠، تسبيح ما بعد الصلاة ٣٣·٣٣·٣٣، اهتزاز، ومجموع يومك محفوظ على جهازك.",
+    "image": "https://sakinaquran.net/og/tasbih.webp"
+   },
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebSite",
+      "@id": "https://sakinaquran.net/#website",
+      "url": "https://sakinaquran.net/",
+      "name": "سكينة قرآن",
+      "alternateName": [
+       "سكينة",
+       "Sakina Quran",
+       "SakinaQuran",
+       "sakinaquran.net"
+      ],
+      "inLanguage": "ar",
+      "description": "موقع عربي مجاني للاستماع إلى القرآن الكريم وإذاعات القرآن والمصحف والرقية الشرعية والأذكار ومواقيت الصلاة.",
+      "image": {
+       "@id": "https://sakinaquran.net/#logo"
+      },
+      "creator": {
+       "@id": "https://sakinaquran.net/#creator"
+      },
+      "publisher": {
+       "@id": "https://sakinaquran.net/#creator"
+      },
+      "about": [
+       {
+        "@type": "Thing",
+        "name": "القرآن الكريم"
+       },
+       {
+        "@type": "Thing",
+        "name": "إذاعة القرآن الكريم"
+       },
+       {
+        "@type": "Thing",
+        "name": "الرقية الشرعية"
+       },
+       {
+        "@type": "Thing",
+        "name": "الأذكار"
+       },
+       {
+        "@type": "Thing",
+        "name": "مواقيت الصلاة"
+       }
+      ]
+     },
+     {
+      "@type": "ImageObject",
+      "@id": "https://sakinaquran.net/#logo",
+      "url": "https://sakinaquran.net/icon-512.png",
+      "contentUrl": "https://sakinaquran.net/icon-512.png"
+     },
+     {
+      "@type": "Person",
+      "@id": "https://sakinaquran.net/#creator",
+      "name": "Ahmed Gamal",
+      "url": "https://www.linkedin.com/in/ahmeddakhly/",
+      "sameAs": [
+       "https://www.facebook.com/Ahmed.Alsandbad7",
+       "https://www.instagram.com/ahmedalsandbad",
+       "https://www.linkedin.com/in/ahmeddakhly/",
+       "https://twitter.com/AhmedAlsandbad",
+       "https://www.tiktok.com/@ahmed.alsandbad7"
+      ]
+     },
+     {
+      "@type": [
+       "WebApplication",
+       "WebPage"
+      ],
+      "@id": "https://sakinaquran.net/tasbih/#webpage",
+      "url": "https://sakinaquran.net/tasbih/",
+      "name": "سبحة إلكترونية — عدّاد تسبيح أون لاين | سكينة",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@id": "https://sakinaquran.net/#website"
+      },
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "USD"
+      },
+      "description": "سبحة إلكترونية مجانية بلا حساب: عدّاد تسبيح واستغفار بأهداف ٣٣ و٩٩ و١٠٠ و١٠٠٠، وتسبيح ما بعد الصلاة، واهتزاز، ومجموع اليوم والمجموع الكلي وسلسلة الأيام على الجهاز."
+     },
+     {
+      "@type": "BreadcrumbList",
+      "@id": "https://sakinaquran.net/tasbih/#breadcrumb",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "سكينة قرآن",
+        "item": "https://sakinaquran.net/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "الأذكار",
+        "item": "https://sakinaquran.net/adhkar/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "السبحة الإلكترونية",
+        "item": "https://sakinaquran.net/tasbih/"
+       }
+      ]
+     }
+    ]
+   },
+   "preconnect": [],
+   "head_extra": [
+    "<link rel=\"stylesheet\" href=\"/tasbih.css?v={{v:/tasbih.css}}\">",
+    "<script src=\"/tasbih.js?v={{v:/tasbih.js}}\" defer></script>"
+   ],
+   "shell": {
+    "header": "full",
+    "footer": "footer-1",
+    "dock": true
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">السبحة الإلكترونية</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>سبحة إلكترونية: عدّاد تسبيح أون لاين</h1><p>عدّاد تسبيح مجاني يعمل من المتصفح مباشرة بلا حساب وبلا إعلانات: اختر الذكر والهدف ٣٣ أو ٩٩ أو ١٠٠ أو ١٠٠٠ أو بلا حد، واضغط الدائرة أو مسافة لوحة المفاتيح مع كل ذكر. فيه تسبيح ما بعد الصلاة ٣٣·٣٣·٣٣ وتمام المئة ينتقل وحده، واهتزاز عند بلوغ الهدف، ومجموع يومك والمجموع الكلي وسلسلة أيامك محفوظة على جهازك وتظهر في <a href=\"/progress/\">صفحة تقدمك</a>.</p></div>\n<div id=\"tasbihApp\"><p>جارٍ تجهيز السبحة…</p></div>\n<section class=\"box\"><h2>كيف تستخدم السبحة الإلكترونية؟</h2><p>اختر ذكرًا جاهزًا — سبحان الله، الحمد لله، الله أكبر، لا إله إلا الله، أستغفر الله، سبحان الله وبحمده، الصلاة على النبي ﷺ — أو اكتب ذكرك الخاص، ثم حدّد الهدف واضغط الدائرة مع كل مرة. الحلقة حول العدد تمتلئ كلما اقتربت من الهدف، وعند بلوغه يهتز الهاتف إن فعّلت الاهتزاز. زر التراجع يصحح ضغطة خاطئة، والتصفير يبدأ الجولة من جديد من غير أن يمس مجموع يومك.</p>\n<p>تسبيح ما بعد الصلاة: قال رسول الله ﷺ: «من سبَّح الله في دبر كل صلاة ثلاثًا وثلاثين، وحمد الله ثلاثًا وثلاثين، وكبَّر الله ثلاثًا وثلاثين، فتلك تسعة وتسعون، وقال تمام المئة: لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، غُفرت خطاياه وإن كانت مثل زبد البحر» رواه مسلم. زر «تسبيح ما بعد الصلاة» يمشي بك في هذا التسلسل وينتقل وحده بين الأذكار.</p>\n<p>أكمل وردك مع <a href=\"/adhkar/morning/\">أذكار الصباح</a> و<a href=\"/adhkar/evening/\">أذكار المساء</a> و<a href=\"/adhkar/after-prayer/\">أذكار بعد الصلاة</a>، واقرأ <a href=\"/adhkar/virtues-of-tasbih/\">فضل التسبيح</a>، وتابع <a href=\"/prayer-times/\">مواقيت الصلاة</a> و<a href=\"/weekly-wird/\">الورد الأسبوعي</a>.</p></section>\n<section class=\"box\"><h2>أسئلة شائعة</h2><h3>هل السبحة الإلكترونية مجانية؟</h3><p>نعم، مجانية بالكامل وبلا حساب وبلا إعلانات، وتعمل من المتصفح على الهاتف والحاسوب.</p><h3>هل يُحفظ عدّي إذا أغلقت الصفحة؟</h3><p>نعم، يُحفظ العدد والهدف ومجموع اليوم والمجموع الكلي وسلسلة الأيام على جهازك، وترجع تجدها كما تركتها. مسح بيانات المتصفح يمسحها، ولا تُرسل إلى أي خادم.</p><h3>كم مرة أسبّح بعد الصلاة؟</h3><p>ثلاثًا وثلاثين تسبيحة وثلاثًا وثلاثين تحميدة وثلاثًا وثلاثين تكبيرة، وتمام المئة «لا إله إلا الله وحده لا شريك له…» كما في حديث مسلم أعلاه.</p></section>\n</article>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/adhkar/\">الأذكار اليومية</a><a href=\"/adhkar/after-prayer/\">أذكار بعد الصلاة</a><a href=\"/adhkar/virtues-of-tasbih/\">فضل التسبيح</a><a href=\"/prayer-times/\">مواقيت الصلاة</a><a href=\"/progress/\">تقدمي</a></div></div></nav>\n</main>\n",
+   "sitemap": {
+    "order": 77,
+    "lastmod": "2026-12-22",
+    "priority": "0.8"
    }
   }
  ]
