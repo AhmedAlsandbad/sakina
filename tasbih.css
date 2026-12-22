@@ -46,3 +46,4 @@
   .tb-chip,.tb-prog,.tb-core{transition:none}
   .tb-n.pop,.tb-big.tb-done-flash .tb-core{animation:none}
 }
+.tb-share .tb-wa{display:inline-flex;align-items:center;text-decoration:none}

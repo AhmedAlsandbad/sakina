@@ -60,7 +60,7 @@ def ar_num(n) -> str:
 NAV = [("radio", "Radio", "Live Quran radio"), ("quran", "Quran", "Read and listen to the Quran"),
        ("reciters", "Reciters", None), ("surahs", "Surahs", None),
        ("ruqyah", "Ruqyah", "Ruqyah from the Quran"), ("adhkar", "Adhkar", "Daily adhkar"),
-       ("prayer-times", "Prayer", "Prayer times")]
+       ("tasbih", "Tasbih", "Digital tasbih counter"), ("prayer-times", "Prayer", "Prayer times")]
 
 
 def en_header(shell: dict) -> str:
@@ -88,7 +88,8 @@ def en_footer(shell: dict) -> str:
     links = [("/en/quran/", "The Holy Quran"), ("/en/reciters/", "Quran reciters"), ("/en/surahs/", "Surahs of the Quran"),
              ("/en/radio/", "Live Quran radio"), ("/en/radio/cairo/", "Holy Quran Radio Cairo"),
              ("/en/radio/sharjah/", "Sharjah Holy Quran Radio"), ("/en/radio/riyadh/", "Saudi Holy Quran Radio"),
-             ("/en/ruqyah/", "Ruqyah"), ("/en/adhkar/", "Daily adhkar"), ("/en/prayer-times/", "Prayer times"),
+             ("/en/ruqyah/", "Ruqyah"), ("/en/adhkar/", "Daily adhkar"),
+             ("/en/tasbih/", "Digital tasbih counter"), ("/en/prayer-times/", "Prayer times"),
              ("/en/about/", "About Sakina")]
     links += [("/en/mushaf/", "Madinah Mushaf"), ("/en/privacy/", "Privacy policy"), ("/en/contact/", "Contact us"),
               ("/en/terms/", "Terms of use"), ("/en/sitemap/", "Site guide")]
@@ -955,8 +956,8 @@ def build_adhkar(ctx: Ctx) -> list[dict]:
                           if ctx.adhkar[a["slug"]].get("source_kind") == "quran")
     pages = [make_page(
         ctx, path="en/adhkar", alt="adhkar", page_type="CollectionPage",
-        title="Daily Adhkar: Morning, Evening and Sleep | Sakina",
-        description="Daily adhkar in Arabic with English translation: morning, evening, before sleep and after prayer, plus Hisn al-Muslim duas, with a counter.",
+        title="Morning & Evening Adhkar with Counter | Sakina",
+        description="Morning, evening, sleep and after-prayer adhkar in Arabic with English translation and transliteration, a counter and favourites for each dhikr. Free, no ads.",
         h1="Daily Adhkar: Morning, Evening and Sleep",
         intro="<p>Read the daily adhkar with a counter that helps you keep track of how many times you have "
               "said each one, and saves your progress for today. Each dhikr is shown in its original Arabic "
@@ -1042,14 +1043,15 @@ def build_adhkar(ctx: Ctx) -> list[dict]:
         n = len(cat["texts"])
         pages.append(make_page(
             ctx, path=f"en/adhkar/{slug}", alt=f"adhkar/{slug}",
-            title=(f"{name} in Arabic with English Translation | Sakina", f"{name} with English Translation | Sakina",
-                   f"{name} | Sakina"),
+            title=(f"{name} with Counter and Translation | Sakina",
+                   f"{name} in Arabic with English Translation | Sakina",
+                   f"{name} with English Translation | Sakina", f"{name} | Sakina"),
             description=((f"{name}: {n} complete verses of the Quran in Arabic with Pickthall's English "
                           "translation, each with its surah and verse number. Free, with no ads.",
                           f"{name}: {n} complete Quranic verses in Arabic with Pickthall's English translation.")
                          if cat.get("source_kind") == "quran" else
                          (f"{name}: {n} {'dhikr' if n == 1 else 'adhkar'} in Arabic with English translation and "
-                          "transliteration, each with how many times to say it, its source, and a counter for today.",
+                          "transliteration, each with count, source, a counter and favourites. Free, no ads.",
                           f"{name}: {n} {'dhikr' if n == 1 else 'adhkar'} in Arabic with English translation, "
                           "count and source.")),
             h1=name,
@@ -1102,23 +1104,30 @@ def prayer_prerender(slug: str, city: str):
     title = fit((f"Prayer Times in {city} Today, {wd} {dmy} | Sakina",
                  f"Prayer Times in {city} Today, {dmy} | Sakina",
                  f"Prayer Times in {city} Today, {dm} | Sakina"), 60)
-    desc = fit((f"Prayer times in {city} today, {wd} {dmy}: {listing}, with this month's table.",
-                f"Prayer times in {city} today, {dmy}: {listing}.",
+    desc = fit((f"Prayer times in {city} today, {wd} {dmy}: {listing}, with sunrise, qibla and this month's table.",
+                f"Prayer times in {city} today, {dmy}: {listing}, with sunrise and qibla direction.",
                 f"Prayer times in {city} today: {listing}."), 160)
     h = today["hijri"]
     status = f"{h['day']} {h['month_en']} {h['year']} AH · {dmy}"
     dd = f"{g.day:02d}-{g.month:02d}-{g.year}"
-    cards = "".join(
-        f'<div class="time" data-p="{k}" data-t="{today["timings"][k]}"><b>{k}</b>'
-        f'<span>{times[k]}</span><small class="left" aria-live="off"></small></div>'
-        for k in PRAYER_EN)
+    card_list = []
+    for i, k in enumerate(PRAYER_EN):
+        card_list.append(f'<div class="time" data-p="{k}" data-t="{today["timings"][k]}"><b>{k}</b>'
+                         f'<span>{times[k]}</span><small class="left" aria-live="off"></small></div>')
+        sunrise = today["timings"].get("Sunrise")
+        if i == 0 and sunrise:
+            card_list.append(f'<div class="time minor" data-p="Sunrise" data-t="{sunrise}"><b>Sunrise</b>'
+                             f'<span>{_to12_en(sunrise)}</span><small class="left" aria-live="off"></small></div>')
+    cards = "".join(card_list)
     summary = (f'<p id="prayerSummary">Prayer times in {esc(city)} today, {wd} {dmy}: '
                f'{esc(listing)}.</p>')
-    head = "<tr><th>Day</th><th>Hijri</th>" + "".join(f"<th>{k}</th>" for k in PRAYER_EN) + "</tr>"
+    cols = [PRAYER_EN[0], "Sunrise", *PRAYER_EN[1:]] if any(
+        "Sunrise" in d["timings"] for d in entry["days"]) else list(PRAYER_EN)
+    head = "<tr><th>Day</th><th>Hijri</th>" + "".join(f"<th>{k}</th>" for k in cols) + "</tr>"
     rows = []
     for d in entry["days"]:
         cur = ' aria-current="date"' if d["date"] == entry["date"] else ""
-        cells = "".join(f"<td>{_to12_en(d['timings'][k])}</td>" for k in PRAYER_EN)
+        cells = "".join(f"<td>{_to12_en(d['timings'][k]) if k in d['timings'] else '—'}</td>" for k in cols)
         rows.append(f"<tr{cur}><td>{int(d['date'][8:])}</td>"
                     f"<td>{d['hijri']['day']} {esc(d['hijri']['month_en'])}</td>{cells}</tr>")
     month = (f'<div id="monthlyTimes" data-month="{dd[3:]}"><div class="monthly-wrap">'
@@ -1139,9 +1148,8 @@ def build_prayer(ctx: Ctx) -> list[dict]:
                     for c in ctx.reg["prayer_cities"])
     pages = [make_page(
         ctx, path="en/prayer-times", alt="prayer-times", page_type="CollectionPage",
-        title="Prayer Times Today by City | Sakina",
-        description="Today's prayer times for Fajr, Dhuhr, Asr, Maghrib and Isha in Cairo, Dubai, Riyadh, Makkah "
-                    "and more cities, updated each time you open the page.",
+        title="Prayer Times Today, Sunrise & Qibla | Sakina",
+        description="Today's prayer times and sunrise in Cairo, Dubai, Riyadh, Makkah and more cities, with a next-prayer countdown and qibla direction.",
         h1="Prayer Times Today by City",
         intro="<p>Choose a city to see today's times for Fajr, Dhuhr, Asr, Maghrib and Isha on its own page. "
               "The times are fetched fresh each time you open it.</p>",
@@ -1192,8 +1200,7 @@ def build_prayer(ctx: Ctx) -> list[dict]:
             ctx, path=f"en/prayer-times/{slug}", alt=f"prayer-times/{slug}",
             title=pre["title"] if pre else f"Prayer Times Today in {city} | Sakina",
             description=pre["desc"] if pre else (
-                f"Today's prayer times in {city}, {country}: Fajr, Dhuhr, Asr, Maghrib and Isha, with the "
-                "Hijri date and this month's table."),
+                f"Today's prayer times in {city}: Fajr, sunrise, Dhuhr, Asr, Maghrib and Isha, with countdown, qibla direction and this month's table."),
             h1=f"Prayer Times Today in {city}",
             intro=f"<p>This page shows the current prayer times in {esc(city)} when you open it: Fajr, Dhuhr, "
                   "Asr, Maghrib and Isha.</p>",
@@ -1363,7 +1370,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
               'made as an ongoing charity (sadaqa jariya). It brings together the heritage live Quran radio stations '
               'of Cairo (on air since 1964), Riyadh and Sharjah; recitations by more than 220 reciters in the Hafs '
               'narration from Asim only; the Madinah Mushaf with all 604 pages; the surah text in sync with the verse '
-              'being recited where timings are available; and the ruqyah, adhkar and prayer times. It can be '
+              'being recited where timings are available; and the ruqyah, adhkar with a counter and favourites, a digital tasbih counter, and prayer times with sunrise and qibla direction. It can be '
               'installed as an app on your home screen (PWA).</p></section>'
               '<section class="box"><h2>What Sakina offers</h2><ul><li>Listening to the Holy Quran by many '
               'reciters.</li><li>Dedicated pages for reciters, surahs and popular recitations.</li><li>Holy Quran '
@@ -1489,7 +1496,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
     # Digital tasbih counter (shares the app modal's on-device state)
     pages.append(make_page(
         ctx, path="en/tasbih", alt="tasbih",
-        title="Digital Tasbih Counter Online: Dhikr Counter | Sakina",
+        title="Free Digital Tasbih Counter Online | Sakina",
         description="Free digital tasbih counter, no account: Subhan Allah, istighfar and salawat with "
                     "33/99/100/1000 targets, after-prayer sequence and vibration. Counts saved on your device.",
         h1="Digital Tasbih Counter Online",

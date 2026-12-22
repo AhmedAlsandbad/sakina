@@ -95,6 +95,10 @@
         '<button type="button" class="tb-chip" id="tbReset">' + L("تصفير", "Reset") + "</button>" +
         '<button type="button" class="tb-chip" id="tbVib" aria-pressed="true">' + L("الاهتزاز", "Vibration") + "</button>" +
       "</div>" +
+      '<div class="tb-row tb-share">' +
+        '<button type="button" class="tb-chip" id="tbShare">' + L("شارك السبحة صدقة جارية", "Share the tasbih as sadaqa") + "</button>" +
+        '<a class="tb-chip tb-wa" id="tbWa" target="_blank" rel="noopener noreferrer" href="#">' + L("مشاركة واتساب", "Share on WhatsApp") + "</a>" +
+      "</div>" +
     "</section>";
 
   const $ = s => root.querySelector(s);
@@ -133,6 +137,7 @@
     root.querySelector('[data-st="today"]').textContent = num(S.total || 0);
     root.querySelector('[data-st="life"]').textContent = num(S.lifetime || 0);
     root.querySelector('[data-st="streak"]').textContent = num(S.streak || 0);
+    if (typeof paintShare === "function") paintShare();
   }
 
   function markDay() {
@@ -202,6 +207,26 @@
     else return;
     save(); paint();
   });
+
+  const shareText = () => L(
+    "سبحة إلكترونية مجانية بلا إعلانات من سكينة قرآن: عدّاد تسبيح واستغفار وتسبيح ما بعد الصلاة. مجموعي اليوم " + num(S.total || 0) + " ذكرًا، تقبّل الله منا ومنكم.",
+    "Free digital tasbih counter with no ads from Sakina Quran: dhikr counter with the after-prayer sequence. My total today is " + (S.total || 0) + ". May Allah accept it from us and you.");
+  const paintShare = () => {
+    const url = location.href.split("?")[0];
+    $("#tbWa").href = "https://wa.me/?text=" + encodeURIComponent(shareText() + "\n" + url);
+  };
+  $("#tbShare").addEventListener("click", async () => {
+    const url = location.href.split("?")[0];
+    try {
+      if (navigator.share) await navigator.share({ title: document.title, text: shareText(), url });
+      else {
+        await navigator.clipboard.writeText(shareText() + "\n" + url);
+        doneEl.textContent = L("تم نسخ رابط السبحة", "Tasbih link copied");
+      }
+    } catch (e) { /* share sheet dismissed */ }
+    track("tasbih_share");
+  });
+  $("#tbWa").addEventListener("click", () => track("tasbih_share_whatsapp"));
 
   $("#tbCustom").addEventListener("submit", e => {
     e.preventDefault();
