@@ -1804,16 +1804,20 @@ function setPeriod(p) {
   if (p === "m" || p === "e") { $("#adhAudioTitle").textContent = "استمع إلى " + adhLabels[p]; $("#adhAudioSource").href = p === "m" ? "https://islamhouse.com/ar/audios/92368/" : "https://islamhouse.com/ar/audios/327603/"; }
   renderAdhkar();
 }
+let adhFavOnly = false;
+const adhFavs = () => store.get("adhFav", []);
 function renderAdhkar() {
-  const st = store.get(adhKey(), {});
-  $("#adhList").innerHTML = adhItems().map((d, index) => {
+  const st = store.get(adhKey(), {}), favs = adhFavs();
+  const items = adhItems().filter(d => !adhFavOnly || favs.includes(d.id));
+  if (!items.length) { $("#adhList").innerHTML = `<div class="adh-empty">لا أذكار مفضلة في هذا الوقت بعد — اضغط النجمة على أي ذكر لحفظه هنا.</div>`; adhProgress(st); return; }
+  $("#adhList").innerHTML = items.map((d, index) => {
     const n = Math.min(st[d.id] || 0, d.c), txt = period === "e" && d.e ? d.e : d.m;
     return `<div class="dhikr-cell"><button class="dhikr${n >= d.c ? " done" : ""}" data-dh="${d.id}">
       <span class="dhikr-heading"><span>الذكر ${ard(index + 1)} من ${ard(adhItems().length)}</span><span>${d.c === 1 ? "مرة واحدة" : d.c === 2 ? "مرتان" : ard(d.c) + (d.c >= 11 ? " مرة" : " مرات")}</span></span>
       ${d.title ? `<span class="ttl">${d.title}</span>` : ""}
       <p class="${d.q ? "q" : "q naskh"}">${txt}</p>
       <span class="dt"><span class="src">${d.q ? "القرآن الكريم · " + d.src : d.src}${d.c > 1 ? ` · ${ard(d.c)} ${d.c >= 11 ? "مرة" : "مرات"}` : ""}</span>
-      <span class="ring" style="--p:${n / d.c * 100}"><span>${n >= d.c ? CHECK_ICON : ard(d.c - n)}</span></span></span></button><button type="button" class="dh-share" data-dshare="${d.id}" aria-label="مشاركة الذكر صورة"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>مشاركة</span></button></div>`;
+      <span class="ring" style="--p:${n / d.c * 100}"><span>${n >= d.c ? CHECK_ICON : ard(d.c - n)}</span></span></span></button><button type="button" class="dh-fav" data-dfav="${d.id}" aria-pressed="${favs.includes(d.id)}" aria-label="حفظ الذكر في المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button><button type="button" class="dh-share" data-dshare="${d.id}" aria-label="مشاركة الذكر صورة"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>مشاركة</span></button></div>`;
   }).join("");
   adhProgress(st);
 }
@@ -1863,6 +1867,12 @@ async function shareAdhRecording() {
 }
 if ($("#adhRecShare")) $("#adhRecShare").onclick = shareAdhRecording;
 $("#adhList").onclick = e => {
+  const fv = e.target.closest("[data-dfav]");
+  if (fv) { const favs = adhFavs(), i = favs.indexOf(fv.dataset.dfav);
+    if (i >= 0) favs.splice(i, 1); else favs.push(fv.dataset.dfav);
+    store.set("adhFav", favs); track("adhkar_fav_toggle", { on: i < 0 });
+    if (adhFavOnly) renderAdhkar(); else fv.setAttribute("aria-pressed", i < 0);
+    return; }
   const sh = e.target.closest("[data-dshare]"); if (sh) { shareDhikr(sh.dataset.dshare); return; }
   const b = e.target.closest("[data-dh]"); if (!b) return;
   const d = adhItems().find(x => x.id === b.dataset.dh), st = store.get(adhKey(), {});
@@ -1881,6 +1891,11 @@ $("#adhList").onclick = e => {
   }
   adhProgress(st);
 };
+(() => { const row = $("#v-adhkar .progress-row"); if (!row || $("#adhFavOnly")) return;
+  const b = document.createElement("button"); b.type = "button"; b.id = "adhFavOnly";
+  b.setAttribute("aria-pressed", "false"); b.textContent = "المفضلة ★";
+  b.onclick = () => { adhFavOnly = !adhFavOnly; b.setAttribute("aria-pressed", adhFavOnly); renderAdhkar(); };
+  row.appendChild(b); })();
 $$("#v-adhkar .seg button").forEach(b => b.onclick = () => { adhManual = true; track("adhkar_period_select", { period: b.dataset.period }); $("#adhContent").hidden = false; setPeriod(b.dataset.period); });
 $("#sleepReader").innerHTML = RUQYAH_RECITERS.map(r => `<option value="${esc(r.id)}">${esc(r.name)}</option>`).join("");
 $("#adhAudioPlay").onclick = () => {
