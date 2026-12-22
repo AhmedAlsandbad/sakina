@@ -260,7 +260,7 @@
         el.querySelector(".dz-next").onclick = () => fill();
         el.querySelector(".dz-off").onclick = () => { on = false; store.set(KEY, false); clearTimeout(timer); hide(); };
       };
-      const busy = () => { const a = document.activeElement; return document.hidden || document.querySelector(".vc-ov") || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)); };
+      const busy = () => { const a = document.activeElement; return document.hidden || document.querySelector(".vc-ov, .first-tips.in, .sakina-pwa-sheet, #sakinaUpdatePrompt") || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)); };
       function fill() {
         const [ar, en] = everyday[k++ % everyday.length];
         el.querySelector(".dz-tx").textContent = ar; el.querySelector(".dz-mean").textContent = en;
