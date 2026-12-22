@@ -593,6 +593,61 @@ def add_cluster_content(main_html: str, page: dict, en: bool, content: dict) -> 
                  '<a href="/quran-before-sleep/">قرآن قبل النوم</a>'
                  '<a href="/surahs/al-baqarah/#text">آية الكرسي في سورة البقرة مكتوبة</a>'
                  '<a href="/surahs/al-ikhlas/#text">سورة الإخلاص مكتوبة</a></div></section>')
+    elif seg.startswith("adhkar/") and not en and seg not in ("adhkar/morning", "adhkar/evening"):
+        # Arabic adhkar detail pages had indegree 2 (hub + language twin)
+        # while English twins carry curated related links (en_pages.py).
+        # Mirror that map with Arabic anchors from the registry names.
+        related = {"sleep": ["evening", "dreams", "waking-up"], "after-prayer": ["morning", "evening", "kaffarat-al-majlis"],
+                   "anxiety-sorrow": ["distress", "istighfar", "sleep"], "distress": ["anxiety-sorrow", "debt", "dua-when-difficult"],
+                   "debt": ["distress", "anxiety-sorrow", "istighfar"], "istighfar": ["salawat", "morning", "evening"],
+                   "salawat": ["istighfar", "adhan", "after-prayer"], "waking-up": ["morning", "sleep", "wudu"],
+                   "wudu": ["mosque", "adhan", "after-prayer"], "mosque": ["adhan", "wudu", "home"],
+                   "adhan": ["mosque", "after-prayer", "salawat"], "home": ["travel", "mosque", "entering-market"],
+                   "travel": ["home", "hajj-umrah-duas", "rain"], "food": ["home", "travel", "dua-breaking-fast"],
+                   "rain": ["travel", "dua-for-rain-seeking", "morning"], "visiting-sick": ["condolence", "distress", "istighfar"],
+                   "condolence": ["visiting-sick", "distress", "istighfar"], "anger": ["istighfar", "anxiety-sorrow", "salawat"],
+                   "dreams": ["sleep", "evening", "istighfar"], "qunut-witr": ["sleep", "istighfar", "after-prayer"],
+                   "istikhara": ["distress", "anxiety-sorrow", "istighfar"], "entering-market": ["travel", "home", "debt"],
+                   "opening-dua": ["dua-in-sujud", "dua-after-tashahhud", "adhan"],
+                   "dua-in-sujud": ["opening-dua", "dua-after-tashahhud", "qunut-witr"],
+                   "dua-after-tashahhud": ["dua-in-sujud", "istighfar", "after-prayer"],
+                   "dua-for-newborn-children": ["dua-for-parents", "dua-for-marriage", "morning"],
+                   "dua-for-marriage": ["dua-for-newborn-children", "dua-for-parents", "istikhara"],
+                   "dua-for-deceased": ["condolence", "dua-for-parents", "istighfar"],
+                   "dua-breaking-fast": ["food", "rain", "morning"],
+                   "dua-for-rain-seeking": ["rain", "istighfar", "distress"],
+                   "virtues-of-tasbih": ["salawat", "istighfar", "morning"],
+                   "hajj-umrah-duas": ["travel", "dua-for-parents", "istighfar"],
+                   "dua-when-difficult": ["distress", "anxiety-sorrow", "istikhara"],
+                   "kaffarat-al-majlis": ["istighfar", "salawat", "anger"],
+                   "dua-for-parents": ["dua-for-newborn-children", "dua-for-deceased", "dua-for-rizq"],
+                   "dua-for-rizq": ["debt", "dua-for-parents", "entering-market"]}
+        slug = seg.split("/", 1)[1]
+        names = {a["slug"]: a["name"] for a in
+                 json.loads((DATA / "registries.json").read_text(encoding="utf-8"))["adhkar"]}
+        links = [f'<a href="/adhkar/{o}/">{esc(names[o])}</a>'
+                 for o in related.get(slug, []) if o in names and o != slug]
+        links.append('<a href="/tasbih/">سبحة إلكترونية وعدّاد تسبيح</a>')
+        block = ('<section class="box cluster-links"><h2>أذكار وأدعية ذات صلة</h2><div class="links">'
+                 + "".join(links) + "</div></section>")
+    elif seg.startswith("prayer-times/"):
+        # Ring-link each city to the next three in registry order so no
+        # city page sits at indegree 2 (hub + language twin only).
+        cities = json.loads((DATA / "registries.json").read_text(encoding="utf-8"))["prayer_cities"]
+        slugs = [c["slug"] for c in cities]
+        slug = seg.split("/", 1)[1]
+        if slug in slugs:
+            i = slugs.index(slug)
+            nxt = [cities[(i + k) % len(cities)] for k in (1, 2, 3)]
+            if en:
+                links = [f'<a href="/en/prayer-times/{c["slug"]}/">Prayer times in '
+                         f'{esc(c["slug"].replace("-", " ").title())} today</a>' for c in nxt]
+                block = ('<section class="box cluster-links"><h2>More cities</h2><div class="links">'
+                         + "".join(links) + "</div></section>")
+            else:
+                links = [f'<a href="/prayer-times/{c["slug"]}/">{esc(c["name"])}</a>' for c in nxt]
+                block = ('<section class="box cluster-links"><h2>مواقيت الصلاة في مدن أخرى</h2><div class="links">'
+                         + "".join(links) + "</div></section>")
     elif seg == "radio/cairo":
         if en:
             block = ('<section class="box cluster-links"><h2>More on Sakina</h2><div class="links">'
