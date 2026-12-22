@@ -45,6 +45,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import version_assets  # noqa: E402
 import en_pages  # noqa: E402
 import prayer_render  # noqa: E402
+import ramadan_render  # noqa: E402
 
 
 def asset_v(path: str) -> str:
@@ -944,6 +945,7 @@ def main() -> int:
     errors += validate(data, registries)
     content = load_content()
     en = en_pages.build(data, registries)
+    errors += ramadan_render.apply(data, en)  # static Dubai/Cairo/Riyadh cards
     shell["headers"]["en"] = en_pages.en_header(shell)
     shell["footers"]["en"] = en_pages.en_footer(shell)
     shell["dock_en"] = en_pages.en_dock(shell)
