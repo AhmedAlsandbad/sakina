@@ -468,6 +468,43 @@ def add_visible_faq(main_html: str, page: dict, en: bool) -> str:
     return main_html + sec
 
 
+DAILY_LINK_TYPES = {"reciter-surah", "surah-hub", "reciter-hub", "radio-station"}
+
+
+def add_daily_links(main_html: str, page: dict, en: bool) -> str:
+    """Contextual internal links from the high-impression listening pages
+    (reciter/surah/radio) to the daily-intent pages (adhkar, tasbih,
+    prayer) whose queries we are trying to rank for. One compact block
+    before the related nav; nav/footer links alone carry little context."""
+    path = page["path"]
+    if en:
+        seg = path[3:] if path.startswith("en/") else path
+        if not seg.startswith(("reciters/", "surahs/", "radio/")):
+            return main_html
+        block = ('<section class="box daily-links"><h2>Complete your day on Sakina</h2>'
+                 '<div class="links">'
+                 '<a href="/en/adhkar/morning/">Morning adhkar with counter</a>'
+                 '<a href="/en/adhkar/evening/">Evening adhkar with counter</a>'
+                 '<a href="/en/tasbih/">Digital tasbih counter</a>'
+                 '<a href="/en/prayer-times/">Prayer times today</a>'
+                 "</div></section>")
+    else:
+        if page.get("type") not in DAILY_LINK_TYPES:
+            return main_html
+        block = ('<section class="box daily-links"><h2>أكمل يومك في سكينة</h2>'
+                 '<div class="links">'
+                 '<a href="/adhkar/morning/">أذكار الصباح مكتوبة بعدّاد</a>'
+                 '<a href="/adhkar/evening/">أذكار المساء مكتوبة بعدّاد</a>'
+                 '<a href="/tasbih/">سبحة إلكترونية وعدّاد تسبيح</a>'
+                 '<a href="/prayer-times/">مواقيت الصلاة اليوم</a>'
+                 "</div></section>")
+    if 'class="related"' in main_html:
+        return main_html.replace('<nav class="related"', block + '<nav class="related"', 1)
+    if "</article>" in main_html:
+        return main_html.replace("</article>", block + "</article>", 1)
+    return main_html
+
+
 def preloads_for(page: dict, en: bool) -> str:
     """Preload only fonts the first screen uses: English pages get the Latin
     subsets (not the 87KB Arabic Amiri), app-style Arabic pages
@@ -556,7 +593,7 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
     dock = mark_current(fill(dock_html), page["path"]) if page["shell"]["dock"] else ""
     seo_js = f'<script src="/seo.js?v={asset_v("/seo.js")}" defer></script>\n'
     tail = ("\n" + dock + seo_js) if dock else ("\n" + seo_js)
-    main_html = add_visible_faq(expand_content(page["main_html"], content), page, en)
+    main_html = add_daily_links(add_visible_faq(expand_content(page["main_html"], content), page, en), page, en)
     if not en:
         main_html = FACTS_RE.sub(lambda m: m.group(0).translate(AR_DIGITS), main_html)
     if main_html.count("</h1>") == 1:
