@@ -131,3 +131,13 @@
    loaded player-text.css; only the hidden guard must be here, because the
    coarse-pointer .chip display rule would otherwise override [hidden]. */
 #shTextBtn[hidden]{display:none}
+
+/* Seek buffered range + remaining-time toggle */
+.seek-wrap{position:relative;flex:1;display:flex;align-items:center}
+.seek-wrap input{flex:1;position:relative;z-index:1;background:transparent}
+#seekBuf{position:absolute;inset-inline:0;top:50%;height:5px;margin-top:-2.5px;border-radius:99px;background:color-mix(in srgb,var(--gold) 32%,transparent);transform:scaleX(0);transform-origin:right;pointer-events:none}
+[dir="ltr"] #seekBuf{transform-origin:left}
+.t-dur{background:none;border:0;color:inherit;font:inherit;cursor:pointer;min-width:44px;min-height:32px;padding:0 2px;font-variant-numeric:tabular-nums}
+.t-dur:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:8px}
+#shQueue{line-height:1.7}
+@media (prefers-reduced-motion:reduce){#seekBuf{transition:none}}
