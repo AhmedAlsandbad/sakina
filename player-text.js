@@ -132,7 +132,7 @@
   function loadCard() {
     if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
     return cardP || (cardP = new Promise(function (res, rej) {
-      var t = document.createElement("script"); t.src = "/verse-card.js?v=8be435e3"; t.async = true;
+      var t = document.createElement("script"); t.src = "/verse-card.js?v=c62047f5"; t.async = true;
       t.onload = function () { window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card")); };
       t.onerror = function () { cardP = null; rej(new Error("card")); };
       document.head.appendChild(t);
@@ -148,8 +148,10 @@
     if (a === 1 && n !== 1 && n !== 9) text = text.replace(/^بِسْمِ [^ ]+ [^ ]+ [^ ]+\s*/, "");
     shareBtn.disabled = true;
     loadCard().then(function (card) {
+      var it = currentItem();
       card.open({ kind: "ayah", lang: "ar", surah: n, ayah: a, title: "سورة " + curData.name,
         text: text, num: a, quran: true, ref: curData.name + " · الآية " + ard(a),
+        reciter: it && it.sub ? it.sub : "",
         file: "sakina-" + n + "-" + a,
         track: function (name, p) { track(name, Object.assign({ surah: n, ayah: a, source: "player" }, p || {})); } });
     }).catch(function () {}).finally(function () { shareBtn.disabled = false; });
