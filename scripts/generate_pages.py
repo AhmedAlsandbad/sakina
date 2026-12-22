@@ -227,13 +227,17 @@ SHARE_ROW = (
     f'<button type="button" class="seo-share-btn" data-share>{SHARE_ICON}'
     '<span>مشاركة</span></button>'
     f'<button type="button" class="seo-share-btn" data-copy-link>{LINK_ICON}'
-    '<span>نسخ الرابط</span></button></div>')
+    '<span>نسخ الرابط</span></button>'
+    f'<button type="button" class="seo-share-btn" data-share-whatsapp>{SHARE_ICON}'
+    '<span>واتساب</span></button></div>')
 SHARE_ROW_EN = (
     '<div class="seo-share">'
     f'<button type="button" class="seo-share-btn" data-share>{SHARE_ICON}'
     '<span>Share</span></button>'
     f'<button type="button" class="seo-share-btn" data-copy-link>{LINK_ICON}'
-    '<span>Copy link</span></button></div>')
+    '<span>Copy link</span></button>'
+    f'<button type="button" class="seo-share-btn" data-share-whatsapp>{SHARE_ICON}'
+    '<span>WhatsApp</span></button></div>')
 
 # Surah hub pages (/surahs/<slug>/ and /en/surahs/<slug>/): two buttons right
 # under the <h1> so a visitor from search reaches the text or the audio in one
@@ -459,16 +463,94 @@ def add_visible_faq(main_html: str, page: dict, en: bool) -> str:
     missing = [(q, a) for q, a in pairs if re.sub(r"\s+", " ", q) not in text]
     if not missing:
         return main_html
+    items = "".join(f"<h3>{esc(q)}</h3><p>{esc(a)}</p>" for q, a in missing)
+    # A visible FAQ section with differently-worded questions already exists on
+    # many pages; merge the schema pairs into it instead of a second heading.
+    m = re.search(r"<h2>(?:أسئلة شائعة|Common questions|Questions)</h2>", main_html)
+    if m:
+        end = main_html.find("</section>", m.end())
+        if end > 0:
+            return main_html[:end] + items + main_html[end:]
     heading = "Common questions" if en else "أسئلة شائعة"
-    sec = (f'<section class="box faq-visible"><h2>{heading}</h2>'
-           + "".join(f"<h3>{esc(q)}</h3><p>{esc(a)}</p>" for q, a in missing)
-           + "</section>")
+    sec = f'<section class="box faq-visible"><h2>{heading}</h2>{items}</section>'
     if "</article>" in main_html:
         return main_html.replace("</article>", sec + "</article>", 1)
     return main_html + sec
 
 
 DAILY_LINK_TYPES = {"reciter-surah", "surah-hub", "reciter-hub", "radio-station"}
+
+
+def add_cluster_content(main_html: str, page: dict, en: bool, content: dict) -> str:
+    """Topical-cluster depth on proven-impression pages (seo_audit
+    rankings-push: positions 8-20, add the missing section + contextual
+    links, smallest change). Sourced fadl only (fadl.json); Ya-Sin has
+    none by policy. English gets extractable FAQ + read/translation links
+    (ai_seo), no machine-rendered fadl claims."""
+    path = page["path"]
+    seg = path[3:] if path.startswith("en/") else path
+    by_slug, _, en_names = surah_nav_data()
+    block = ""
+    m = re.fullmatch(r"reciters/[a-z0-9-]+/([a-z0-9-]+)", seg)
+    if m and m.group(1) in by_slug:
+        slug = m.group(1); surah = by_slug[slug]
+        if en:
+            sn = en_names[slug]
+            block = ('<section class="box faq-visible"><h2>Common questions</h2>'
+                     f'<h3>How many verses does Surah {esc(sn)} have?</h3>'
+                     f'<p>Surah {esc(sn)} has {surah["verses"]} verses and is surah '
+                     f'number {surah["number"]} in the Quran.</p>'
+                     f'<h3>Where can I read Surah {esc(sn)} with English translation?</h3>'
+                     f'<p>Read the full Arabic text with the Pickthall English translation on the '
+                     f'<a href="/en/surahs/{slug}/">Surah {esc(sn)} page</a>, or open it in the '
+                     f'<a href="/mushaf/?surah={surah["number"]}">Madina mushaf</a>.</p></section>')
+        else:
+            fadl = render_surah_fadl(content, slug) if 'id="fadl"' not in main_html else ""
+            links = [f'<a href="/surahs/{slug}/#text">سورة {esc(surah["name"])} مكتوبة كاملة بالتشكيل</a>',
+                     f'<a href="/mushaf/?surah={surah["number"]}">اقرأها في المصحف المدني</a>']
+            if fadl:
+                links.append(f'<a href="/surahs/{slug}/#fadl">فضل سورة {esc(surah["name"])}</a>')
+            if slug == "al-mulk":
+                links += ['<a href="/quran-before-sleep/">قرآن قبل النوم</a>',
+                          '<a href="/adhkar/sleep/">أذكار النوم مكتوبة</a>']
+            if slug == "al-baqarah":
+                links += ['<a href="/ruqyah/">الرقية الشرعية وخواتيم البقرة</a>',
+                          '<a href="/adhkar/sleep/">أذكار النوم وآخر آيتين من البقرة</a>']
+            block = fadl + ('<section class="box cluster-links"><h2>اقرأ وتدبر</h2><div class="links">'
+                            + "".join(links) + "</div></section>")
+    elif seg in ("adhkar/evening", "adhkar/morning") and not en:
+        when = "المساء" if seg.endswith("evening") else "الصباح"
+        block = ('<section class="box faq-visible"><h2>أسئلة شائعة</h2>'
+                 f'<h3>هل أذكار {when} مكتوبة كاملة بالتشكيل؟</h3>'
+                 f'<p>نعم، أذكار {when} في هذه الصفحة مكتوبة كاملة بالتشكيل مع عدد مرات كل ذكر '
+                 'ومصدره، وبعدّاد يساعدك على إتمام التكرار دون إعلانات.</p>'
+                 f'<h3>هل توجد أذكار {when} مسموعة؟</h3>'
+                 '<p>نعم، يوجد تسجيل صوتي أعلى الصفحة لا يبدأ تحميله إلا عند الضغط على تشغيل.</p>'
+                 '<div class="links"><a href="/prayer-times/">مواقيت الصلاة اليوم</a>'
+                 '<a href="/tasbih/">سبحة إلكترونية وعدّاد تسبيح</a>'
+                 '<a href="/quran-before-sleep/">قرآن قبل النوم</a>'
+                 '<a href="/surahs/al-baqarah/#text">آية الكرسي في سورة البقرة مكتوبة</a>'
+                 '<a href="/surahs/al-ikhlas/#text">سورة الإخلاص مكتوبة</a></div></section>')
+    elif seg == "radio/cairo":
+        if en:
+            block = ('<section class="box cluster-links"><h2>More on Sakina</h2><div class="links">'
+                     '<a href="/en/prayer-times/cairo/">Prayer times in Cairo today</a>'
+                     '<a href="/en/radio/makkah/">Makkah Quran radio live</a>'
+                     '<a href="/en/radio/ruqyah/">Ruqyah radio live</a></div></section>')
+        else:
+            block = ('<section class="box cluster-links"><h2>روابط ذات صلة</h2><div class="links">'
+                     '<a href="/prayer-times/cairo/">مواقيت الصلاة في القاهرة اليوم</a>'
+                     '<a href="/radio/makkah/">إذاعة القرآن الكريم من مكة مباشر</a>'
+                     '<a href="/radio/ruqyah/">إذاعة الرقية الشرعية مباشر</a></div></section>')
+    if not block:
+        return main_html
+    if 'class="daily-links"' in main_html:
+        return main_html.replace('<section class="box daily-links"', block + '<section class="box daily-links"', 1)
+    if 'class="related"' in main_html:
+        return main_html.replace('<nav class="related"', block + '<nav class="related"', 1)
+    if "</article>" in main_html:
+        return main_html.replace("</article>", block + "</article>", 1)
+    return main_html + block
 
 
 def add_daily_links(main_html: str, page: dict, en: bool) -> str:
@@ -593,7 +675,7 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
     dock = mark_current(fill(dock_html), page["path"]) if page["shell"]["dock"] else ""
     seo_js = f'<script src="/seo.js?v={asset_v("/seo.js")}" defer></script>\n'
     tail = ("\n" + dock + seo_js) if dock else ("\n" + seo_js)
-    main_html = add_daily_links(add_visible_faq(expand_content(page["main_html"], content), page, en), page, en)
+    main_html = add_cluster_content(add_daily_links(add_visible_faq(expand_content(page["main_html"], content), page, en), page, en), page, en, content)
     if not en:
         main_html = FACTS_RE.sub(lambda m: m.group(0).translate(AR_DIGITS), main_html)
     if main_html.count("</h1>") == 1:

@@ -571,7 +571,7 @@ def build_reciters(ctx: Ctx) -> list[dict]:
             juz = ctx.juz_text(s["number"])
             rev = ctx.revelation(sslug)
             other_links = " · ".join(f'<a href="/en/reciters/{o}/{sslug}/">Surah {esc(sn)} by {esc(ctx.rname(o))}</a>'
-                                     for o in others[:4])
+                                     for o in others)
             other_links = (other_links + " · " if other_links else "") + \
                 f'<a href="/en/surahs/{sslug}/">Surah {esc(sn)} by all reciters</a>'
             same = " · ".join(f'<a href="/en/reciters/{rslug}/{x}/">Surah {esc(ctx.sname(x))} by {esc(rn)}</a>'
@@ -601,7 +601,12 @@ def build_reciters(ctx: Ctx) -> list[dict]:
                 body=body,
                 trail=[HOME_TRAIL, ("/en/reciters/", "Reciters"), (f"/en/reciters/{rslug}/", rn),
                        (None, f"Surah {sn}")],
-                schema_extra=[obj], audio_ids=[obj["@id"]],
+                schema_extra=[obj, {"@type": "FAQPage", "mainEntity": [
+                    {"@type": "Question", "name": f"How many verses does Surah {sn} have?",
+                     "acceptedAnswer": {"@type": "Answer", "text": f"Surah {sn} has {s['verses']} verses and is surah number {s['number']} in the Quran."}},
+                    {"@type": "Question", "name": f"Where can I read Surah {sn} with English translation?",
+                     "acceptedAnswer": {"@type": "Answer", "text": f"Read the full Arabic text with the Pickthall English translation on the Surah {sn} page, or open it in the Madina mushaf."}}]}],
+                audio_ids=[obj["@id"]],
                 cta=CTA.format(text="Every surah by this reciter, with continuous play and a sleep timer",
                                href="/#quran"),
                 links=[("/en/", "Sakina Quran"), (f"/en/surahs/{sslug}/", f"Surah {sn}"),

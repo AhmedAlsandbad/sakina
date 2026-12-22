@@ -363,11 +363,17 @@
     span.textContent = label; btn.classList.add("done");
     setTimeout(() => { span.textContent = old; btn.classList.remove("done"); }, 2400);
   };
-  document.querySelectorAll("[data-share], [data-copy-link]").forEach(btn => {
+  document.querySelectorAll("[data-share], [data-copy-link], [data-share-whatsapp]").forEach(btn => {
     btn.addEventListener("click", async () => {
       const url = shareUrl();
       const title = (document.querySelector("h1") || {}).textContent?.trim() || document.title;
       const text = title + " — " + SITE_NAME;
+      if (btn.hasAttribute("data-share-whatsapp")) {
+        const msg = text + "\n" + url;
+        window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
+        if (window.sakinaTrack) window.sakinaTrack("share", { method: "whatsapp", item_name: title, page_path: location.pathname });
+        return;
+      }
       if (btn.hasAttribute("data-share") && navigator.share) {
         try {
           await navigator.share({ title, text, url });
