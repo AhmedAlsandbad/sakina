@@ -276,7 +276,8 @@ function paint(st) {
   paintRepeat();
   const textBtn = $("#shTextBtn"); if (textBtn) textBtn.hidden = !surahNumOf(cur);
   const stageBtn = $("#shStageBtn"); if (stageBtn) stageBtn.hidden = !surahNumOf(cur);
-  $("#shQueue").textContent = P.queue.length > 1 ? `${ard(P.qi + 1)} من ${ard(P.queue.length)} في القائمة` : "";
+  const nextIt = P.queue[P.qi + 1] || (P.loop && P.queue.length > 1 ? P.queue[0] : null);
+  $("#shQueue").textContent = P.queue.length > 1 ? `${ard(P.qi + 1)} من ${ard(P.queue.length)} في القائمة` + (nextIt && nextIt !== cur ? ` · التالي: ${nextIt.title}` : "") : "";
   /* Ruqyah status must not stay «التلاوة تعمل الآن» after switching to
      radio/another surah: it describes the ruqyah queue only. */
   if (cur && cur.key.startsWith("r:")) {
@@ -512,7 +513,16 @@ window.addEventListener("pagehide", () => {
 });
 let lastSave = 0;
 const capProg = $("#capProg"), seekBar = $("#seekBar"), tCur = $("#tCur"), tDur = $("#tDur");
-let lastCurSec = -1, lastDurSec = -1;
+let lastCurSec = -1, lastDurSec = -1, showRemaining = store.get("showRemaining", false) === true;
+function paintBuffered() {
+  const bar = $("#seekBuf"); if (!bar) return;
+  const d = audio.duration || 0; let end = 0;
+  try { if (audio.buffered.length) end = audio.buffered.end(audio.buffered.length - 1); } catch (e) {}
+  bar.style.transform = "scaleX(" + (d ? Math.min(1, end / d) : 0) + ")";
+}
+audio.addEventListener("progress", paintBuffered);
+audio.addEventListener("loadedmetadata", paintBuffered);
+$("#tDur").onclick = () => { showRemaining = !showRemaining; store.set("showRemaining", showRemaining); lastDurSec = -1; audio.dispatchEvent(new Event("timeupdate")); };
 audio.addEventListener("timeupdate", () => {
   const it = P.cur; if (!it || it.kind !== "file") { capProg.style.transform = "scaleX(0)"; return; }
   const d = audio.duration || 0, t = audio.currentTime;
@@ -520,7 +530,7 @@ audio.addEventListener("timeupdate", () => {
   if (!seeking) {
     seekBar.value = d ? t / d * 1000 : 0;
     if (cs !== lastCurSec) { lastCurSec = cs; tCur.textContent = fmt(t); }
-    if (ds !== lastDurSec) { lastDurSec = ds; tDur.textContent = fmt(d); }
+    if (ds !== lastDurSec || showRemaining) { lastDurSec = ds; tDur.textContent = showRemaining && d ? "-" + fmt(Math.max(0, d - t)) : fmt(d); }
   }
   capProg.style.transform = "scaleX(" + (d ? Math.min(1, t / d) : 0) + ")";
   const cc = $("#continueCard");
@@ -636,8 +646,15 @@ if (iPhoneVolume) {
 }
 
 document.addEventListener("keydown", e => {
-  if (e.code === "Space" && !/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)) { e.preventDefault(); toggle(); }
-  if (e.key === "Escape") closeSheet();
+  if (e.code === "Space" && !/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)) { e.preventDefault(); toggle(); return; }
+  if (e.key === "Escape") { closeSheet(); return; }
+  if (!P.cur || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
+  const file = P.cur.kind === "file";
+  if (file && (e.key === "ArrowRight" || e.key.toLowerCase() === "l")) { e.preventDefault(); audio.currentTime = Math.min((audio.duration || 0) - 1, audio.currentTime + 15); }
+  else if (file && (e.key === "ArrowLeft" || e.key.toLowerCase() === "j")) { e.preventDefault(); audio.currentTime = Math.max(0, audio.currentTime - 15); }
+  else if (e.key.toLowerCase() === "m") { audio.muted = !audio.muted; toast(audio.muted ? "كُتم الصوت" : "عاد الصوت"); }
+  else if (e.key.toLowerCase() === "n" && !$("#shNext").disabled && !$("#shNext").hidden) $("#shNext").click();
+  else if (e.key.toLowerCase() === "p" && !$("#shPrev").disabled && !$("#shPrev").hidden) $("#shPrev").click();
 });
 
 /* sleep timer */
