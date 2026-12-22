@@ -287,6 +287,8 @@ function paint(st) {
   paintPlayButtons(st);
   if (st === "error" && !live && cur) toast("تعذّر تشغيل التلاوة. تحقق من الإنترنت");
   paintContinue(st);
+  renderQueue();
+  Wave.sync();
 }
 /* Continue-listening card mirrors the player when it is the same item:
    pause icon + «يُشغَّل الآن» + equalizer while playing, live progress via
@@ -353,6 +355,112 @@ function paintContinue(st) {
   if (item && item.key === card.dataset.key) btn.setAttribute("aria-label", (playing ? "إيقاف " : "استكمل الاستماع إلى ") +
     (item.title || "التلاوة الأخيرة") + " بصوت " + (item.sub || ""));
 }
+
+/* Visible queue: jump to any item, drop upcoming items, save a surah offline
+   straight from the list. Re-rendered from paint() so it always mirrors P. */
+let queueOpen = false;
+function renderQueue() {
+  const btn = $("#shQueueBtn"), list = $("#shQueueList");
+  if (!btn || !list) return;
+  const show = P.queue.length > 1;
+  btn.hidden = !show;
+  if (!show) { list.hidden = true; queueOpen = false; btn.setAttribute("aria-expanded", "false"); return; }
+  btn.textContent = "قائمة التشغيل (" + ard(P.queue.length) + ")";
+  btn.setAttribute("aria-expanded", String(queueOpen));
+  list.hidden = !queueOpen;
+  if (!queueOpen) return;
+  const tools = window.sakinaTools;
+  list.innerHTML = P.queue.map((it, i) => {
+    const on = i === P.qi;
+    const saved = tools && tools.offlineSaved && it.kind === "file" && tools.offlineSaved(it.url);
+    return `<li class="${on ? "on" : ""}"${on ? ' aria-current="true"' : ""}>` +
+      `<span class="q-num">${on ? "▶" : ard(i + 1)}</span>` +
+      `<button type="button" class="q-jump" data-qjump="${i}" aria-label="تشغيل ${esc(it.title || "")}"><b>${esc(it.title || "")}</b><small>${esc(it.sub || "")}</small></button>` +
+      (it.kind === "file" ? `<button type="button" class="q-act${saved ? " on" : ""}" data-qsave="${i}" aria-label="${saved ? "محفوظة بدون نت، حذف" : "حفظ بدون نت"} ${esc(it.title || "")}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button>` : "") +
+      (on ? "" : `<button type="button" class="q-act" data-qdel="${i}" aria-label="إزالة ${esc(it.title || "")} من القائمة"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`) +
+      "</li>";
+  }).join("");
+}
+document.addEventListener("click", e => {
+  const t = e.target;
+  if (t.closest && t.closest("#shQueueBtn")) {
+    queueOpen = !queueOpen; renderQueue();
+    if (queueOpen) { const cur = $("#shQueueList li.on"); if (cur) cur.scrollIntoView({ block: "center" }); }
+    return;
+  }
+  const jump = t.closest && t.closest("[data-qjump]");
+  if (jump) { const i = +jump.dataset.qjump; if (P.queue[i]) { if (i === P.qi) toggle(); else { P.qi = i; start(P.queue[i]); } } return; }
+  const del = t.closest && t.closest("[data-qdel]");
+  if (del) { const i = +del.dataset.qdel; if (i !== P.qi && P.queue[i]) { P.queue.splice(i, 1); if (i < P.qi) P.qi--; paint(P.state); } return; }
+  const save = t.closest && t.closest("[data-qsave]");
+  if (save) { const it = P.queue[+save.dataset.qsave], tools = window.sakinaTools;
+    if (it && tools && tools.offlineSave) { if (tools.offlineSaved && tools.offlineSaved(it.url)) tools.offlineRemove(it.url); else tools.offlineSave(it); setTimeout(renderQueue, 600); } }
+});
+
+/* Live waveform for radio. The main <audio> is NEVER routed through WebAudio:
+   createMediaElementSource would silence every later non-CORS source. Instead a
+   second, muted clone of the same broadcast feeds an analyser, only while the
+   sheet is open and playing; if the station sends no CORS headers the clone
+   simply fails and the canvas hides — main playback is untouched either way.
+   Cost: a second stream while the sheet is open, so it stops on close/pause,
+   respects reduced-motion and Save-Data. */
+const Wave = (() => {
+  let ctx = null, analyser = null, clone = null, raf = 0, url = "", failed = "";
+  const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    document.documentElement.dataset.motion === "reduce" ||
+    (navigator.connection && navigator.connection.saveData);
+  function stop() {
+    cancelAnimationFrame(raf); raf = 0;
+    if (clone) { try { clone.pause(); clone.removeAttribute("src"); clone.load(); } catch (e) {} clone = null; }
+    url = "";
+    const c = $("#shWave"); if (c) c.hidden = true;
+  }
+  function draw() {
+    raf = requestAnimationFrame(draw);
+    const c = $("#shWave"); if (!c || !analyser) return;
+    const g = c.getContext("2d"), W = c.width, H = c.height;
+    const data = new Uint8Array(analyser.fftSize);
+    analyser.getByteTimeDomainData(data);
+    g.clearRect(0, 0, W, H);
+    const gold = getComputedStyle(document.documentElement).getPropertyValue("--gold").trim() || "#c9a227";
+    g.fillStyle = gold;
+    const bars = 36, bw = W / bars, seg = Math.floor(data.length / bars);
+    for (let i = 0; i < bars; i++) {
+      let peak = 0;
+      for (let j = i * seg; j < (i + 1) * seg; j++) peak = Math.max(peak, Math.abs(data[j] - 128) / 128);
+      const v = Math.min(1, peak * 6);
+      const h = Math.max(6, v * (H - 6));
+      g.globalAlpha = 0.55 + v * 0.45;
+      g.beginPath(); g.roundRect(i * bw + bw * 0.22, (H - h) / 2, bw * 0.56, h, 3); g.fill();
+    }
+    g.globalAlpha = 1;
+  }
+  function sync() {
+    const sheetOpen = !$("#sheet").hidden;
+    const want = sheetOpen && P.cur && P.cur.kind === "live" && P.state === "playing" && !reduced() && failed !== (P.cur && P.cur.url);
+    if (!want) { if (clone) stop(); return; }
+    if (clone && url === P.cur.url) return;
+    stop();
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === "suspended") ctx.resume();
+      clone = new Audio();
+      /* Not muted: Chrome feeds a muted element's graph silence. A zero-gain
+         node after the analyser keeps it inaudible while data still flows. */
+      clone.crossOrigin = "anonymous"; clone.preload = "auto";
+      url = P.cur.url;
+      clone.src = url + (url.includes("?") ? "&" : "?") + "wave=1";
+      const src = ctx.createMediaElementSource(clone);
+      analyser = ctx.createAnalyser(); analyser.fftSize = 1024; analyser.smoothingTimeConstant = 0.82;
+      const mute = ctx.createGain(); mute.gain.value = 0;
+      src.connect(analyser); analyser.connect(mute); mute.connect(ctx.destination);
+      clone.addEventListener("error", () => { failed = url; stop(); }, { once: true });
+      clone.play().then(() => { const c = $("#shWave"); if (c) c.hidden = false; if (!raf) draw(); })
+        .catch(() => { failed = url; stop(); });
+    } catch (e) { failed = P.cur.url; stop(); }
+  }
+  return { sync, stop };
+})();
 
 function play(it, queue, qi, opts) {
   P.queue = queue || [it]; P.qi = qi || 0; P.loop = !!(opts && opts.loop); P.onEnd = opts && opts.onEnd || null;
@@ -720,7 +828,7 @@ function openSheet(allowEmpty, fromPop) { const s = $("#sheet"), c = $("#scrim")
   s.hidden = c.hidden = false; $("#sheetClose").focus();
   if (!fromPop) history.pushState({ sheet: 1 }, "", location.hash || "#radio"); void s.offsetHeight; s.classList.add("show"); c.classList.add("show"); paint(P.state);
   try { document.dispatchEvent(new CustomEvent("sakina:sheetopen")); } catch (e) {} }
-function closeSheet(fromPop) { const s = $("#sheet"), c = $("#scrim"); if (s.hidden) return;
+function closeSheet(fromPop) { const s = $("#sheet"), c = $("#scrim"); if (s.hidden) return; Wave.stop();
   if (fromPop !== true && history.state && history.state.sheet) { history.back(); return; } s.classList.remove("show"); c.classList.remove("show"); setTimeout(() => { s.hidden = c.hidden = true; sheetBackground.forEach(x => { x.el.inert = x.inert; }); document.body.style.overflow = sheetOverflow; if (sheetReturnFocus && sheetReturnFocus.isConnected) sheetReturnFocus.focus(); }, 380); }
 $("#sheet").addEventListener("keydown", e => {
   if (e.key !== "Tab") return;
@@ -788,6 +896,33 @@ $("#shStageBtn").onclick = () => {
   s.addEventListener("touchend", e => { if (y0 === null) return; dy = e.changedTouches[0].clientY - y0; const fast = dy > 40 && dy / Math.max(1, Date.now() - t0) > .55;
     y0 = null; reset(); if (dy > 110 || fast) closeSheet(); });
   s.addEventListener("touchcancel", () => { y0 = null; reset(); }, { passive: true });
+  /* Mouse/pen drag from the grab handle and header art (touch keeps the
+     whole-sheet gesture above). A real drag suppresses the click that
+     follows it, so releasing over the handle does not also toggle close. */
+  let py = null, pt = 0, pdy = 0, dragged = false;
+  s.addEventListener("pointerdown", e => {
+    if (e.pointerType === "touch" || e.button !== 0) return;
+    if (!e.target.closest(".grab,.sheet-art,.sheet-title,#shEyebrow")) return;
+    py = e.clientY; pt = Date.now(); pdy = 0; dragged = false;
+  });
+  s.addEventListener("pointermove", e => {
+    if (py === null) return;
+    pdy = e.clientY - py;
+    if (pdy > 6) dragged = true;
+    if (pdy > 0) { const d = pdy < 160 ? pdy : 160 + (pdy - 160) * .45;
+      s.style.transition = "none"; s.style.transform = `translateY(${d}px)`;
+      scrim.style.transition = "none"; scrim.style.opacity = String(Math.max(.15, 1 - d / 420)); }
+  });
+  const pend = () => {
+    if (py === null) return;
+    const fast = pdy > 40 && pdy / Math.max(1, Date.now() - pt) > .55;
+    py = null; reset();
+    if (pdy > 110 || fast) closeSheet();
+    pdy = 0;
+  };
+  s.addEventListener("pointerup", pend);
+  s.addEventListener("pointercancel", () => { py = null; pdy = 0; reset(); });
+  s.addEventListener("click", e => { if (dragged) { dragged = false; e.preventDefault(); e.stopPropagation(); } }, true);
 })();
 
 /* lock screen */
@@ -2377,8 +2512,8 @@ window.sakinaApp = {
   openSheet: () => openSheet(true),
   surahStartPage: SURAH_START_PAGE
 };
-{ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=ef671170"; document.head.appendChild(l);
-  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=45064a1f"; t.async = true; document.head.appendChild(t); }
+{ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=f2da287a"; document.head.appendChild(l);
+  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=fcccb36b"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
 if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=5a83ccc0"; h.async = true; document.head.appendChild(h); }
 

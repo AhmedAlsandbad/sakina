@@ -195,3 +195,6 @@ html #sheet .sh-off.on{border-color:var(--gold);color:var(--gold)}
   html body #hero .radio-brand{font-size:1.2rem}
   html body #hero #heroStatus{font-size:.82rem}
 }
+.off-foot{display:grid;gap:4px;margin-top:10px}
+.off-clear{justify-self:start;min-height:44px;padding:6px 14px;border:1px solid var(--rule);border-radius:12px;background:none;color:#e0697a;font:inherit;cursor:pointer}
+.off-clear:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
