@@ -730,10 +730,17 @@
     }
     var DIRS = ["الشمال", "الشمال الشرقي", "الشرق", "الجنوب الشرقي", "الجنوب", "الجنوب الغربي", "الغرب", "الشمال الغربي"];
     function coord() {
+      var ok = function (v) { return v && isFinite(v.lat) && isFinite(v.lng) && Math.abs(+v.lat) <= 90 && Math.abs(+v.lng) <= 180; };
       var c = store.get("prayerCoord", null);
-      if (c && isFinite(c.lat) && isFinite(c.lng)) return { lat: +c.lat, lng: +c.lng, name: c.name || "" };
+      /* Placeholder meta coordinates an older build stored from
+         timingsByCity (8.8888888/7.7777777): never a real city point here. */
+      if (c && Math.abs(+c.lat - 8.8888888) < 0.0001 && Math.abs(+c.lng - 7.7777777) < 0.0001) {
+        if (store.del) store.del("prayerCoord");
+        c = null;
+      }
+      if (ok(c)) return { lat: +c.lat, lng: +c.lng, name: c.name || "" };
       var g = store.get("geo", null);
-      if (g && isFinite(g.lat) && isFinite(g.lng)) return { lat: +g.lat, lng: +g.lng, name: "موقعك الحالي" };
+      if (ok(g)) return { lat: +g.lat, lng: +g.lng, name: "موقعك الحالي" };
       return null;
     }
     function mount() {

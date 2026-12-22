@@ -12,7 +12,7 @@
     "cairo": { name: "القاهرة", lat: 30.0443879, lng: 31.2357257, method: 5, tz: "Africa/Cairo" },
     "alexandria": { name: "الإسكندرية", lat: 31.1991806, lng: 29.8951716, method: 5, tz: "Africa/Cairo" },
     "dubai": { name: "دبي", lat: 25.0742823, lng: 55.1885624, method: 16, tz: "Asia/Dubai" },
-    "sharjah": { name: "الشارقة", lat: 25.2691848, lng: 55.6934811, method: 16, tz: "Asia/Dubai" },
+    "sharjah": { name: "الشارقة", lat: 25.3463, lng: 55.4209, method: 16, tz: "Asia/Dubai" },
     "abu-dhabi": { name: "أبوظبي", lat: 24.4538352, lng: 54.3774014, method: 16, tz: "Asia/Dubai" },
     "riyadh": { name: "الرياض", lat: 24.638916, lng: 46.7160104, method: 4, tz: "Asia/Riyadh" },
     "makkah": { name: "مكة المكرمة", lat: 21.420847, lng: 39.826869, method: 4, tz: "Asia/Riyadh" },
@@ -24,8 +24,8 @@
     "giza": { name: "الجيزة", lat: 29.9870753, lng: 31.2118063, method: 5, tz: "Africa/Cairo" },
     "mansoura": { name: "المنصورة", lat: 31.0407773, lng: 31.3581295, method: 5, tz: "Africa/Cairo" },
     "dammam": { name: "الدمام", lat: 26.4367824, lng: 50.1039991, method: 4, tz: "Asia/Riyadh" },
-    "muscat": { name: "مسقط", lat: 23.6123628, lng: 58.5938134, method: 8, tz: "Asia/Muscat" },
-    "manama": { name: "المنامة", lat: 26.2235041, lng: 50.5822436, method: 8, tz: "Asia/Bahrain" },
+    "muscat": { name: "مسقط", lat: 23.6123628, lng: 58.5938134, method: 3, tz: "Asia/Muscat" },
+    "manama": { name: "المنامة", lat: 26.2235041, lng: 50.5822436, method: 3, tz: "Asia/Bahrain" },
     "beirut": { name: "بيروت", lat: 33.8892265, lng: 35.5025585, method: 5, tz: "Asia/Beirut" },
     "damascus": { name: "دمشق", lat: 33.5130695, lng: 36.3095814, method: 5, tz: "Asia/Damascus" },
     "baghdad": { name: "بغداد", lat: 33.3061701, lng: 44.3872213, method: 5, tz: "Asia/Baghdad" },
@@ -60,8 +60,8 @@
     ["Fajr", "الفجر"], ["Dhuhr", "الظهر"], ["Asr", "العصر"],
     ["Maghrib", "المغرب"], ["Isha", "العشاء"]
   ].map(([k, n]) => [k, EN ? k : n]);
-  const methodNameEn = { 16: "Dubai", 5: "Egyptian General Authority of Survey", 4: "Umm al-Qura", 10: "Qatar", 9: "Kuwait", 23: "Jordan Ministry of Awqaf", 8: "Gulf Region", 21: "Morocco", 19: "Algeria", 18: "Tunisia", 15: "Moonsighting Committee Worldwide", 2: "Islamic Society of North America (ISNA)", 12: "Union Organization Islamic de France", 13: "Diyanet, Turkey", 17: "JAKIM, Malaysia" };
-  const methodName = { 16: "دبي", 5: "الهيئة المصرية العامة للمساحة", 4: "أم القرى", 10: "قطر", 9: "الكويت", 23: "وزارة الأوقاف الأردنية", 8: "منطقة الخليج", 21: "المغرب", 19: "الجزائر", 18: "تونس", 15: "لجنة رؤية الهلال العالمية", 2: "ISNA", 12: "فرنسا", 13: "ديانت تركيا", 17: "JAKIM ماليزيا" };
+  const methodNameEn = { 16: "Dubai", 5: "Egyptian General Authority of Survey", 4: "Umm al-Qura", 10: "Qatar", 9: "Kuwait", 23: "Jordan Ministry of Awqaf", 3: "Muslim World League", 21: "Morocco", 19: "Algeria", 18: "Tunisia", 15: "Moonsighting Committee Worldwide", 2: "Islamic Society of North America (ISNA)", 12: "Union Organization Islamic de France", 13: "Diyanet, Turkey", 17: "JAKIM, Malaysia" };
+  const methodName = { 16: "دبي", 5: "الهيئة المصرية العامة للمساحة", 4: "أم القرى", 10: "قطر", 9: "الكويت", 23: "وزارة الأوقاف الأردنية", 3: "رابطة العالم الإسلامي", 21: "المغرب", 19: "الجزائر", 18: "تونس", 15: "لجنة رؤية الهلال العالمية", 2: "ISNA", 12: "فرنسا", 13: "ديانت تركيا", 17: "JAKIM ماليزيا" };
 
   const cityDate = () => {
     const p = new Intl.DateTimeFormat("en-GB", { timeZone: cfg.tz, day: "2-digit", month: "2-digit", year: "numeric" })
@@ -81,46 +81,74 @@
   const GREG_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const method = () => (EN ? methodNameEn : methodName)[cfg.method];
   const cityName = EN ? (status.dataset.city || cfg.name) : cfg.name;
-  let timings = null, nextTimer = 0;
+  let timings = null, nextTimer = 0, loadedDate = "", loading = false;
+  let tomorrowFajr = null, tomorrowFor = "", tomorrowTryAt = 0;
+  const nextDayStr = s => { const [d, m, y] = s.split("-").map(Number);
+    const t = new Date(Date.UTC(y, m - 1, d + 1));
+    return `${String(t.getUTCDate()).padStart(2, "0")}-${String(t.getUTCMonth() + 1).padStart(2, "0")}-${t.getUTCFullYear()}`; };
+  const timingsUrl = date => `https://api.aladhan.com/v1/timings/${date}?latitude=${cfg.lat}&longitude=${cfg.lng}&method=${cfg.method}&school=${cfg.school || 0}`;
+  /* After Isha the next prayer is tomorrow's Fajr, which drifts a minute a
+     day from today's: fetch it once (retry at most every 5 minutes on
+     failure, when today's Fajr stands in as the estimate). */
+  function fetchTomorrowFajr() {
+    if (!loadedDate || (tomorrowFor === loadedDate && (tomorrowFajr || Date.now() - tomorrowTryAt < 300000))) return;
+    tomorrowFor = loadedDate; tomorrowTryAt = Date.now();
+    const forDate = loadedDate;
+    fetch(timingsUrl(nextDayStr(forDate)), { headers: { Accept: "application/json" } })
+      .then(r => r.ok ? r.json() : null)
+      .then(j => { if (j && j.data && j.data.timings && forDate === loadedDate) { tomorrowFajr = j.data.timings.Fajr; markNext(); } })
+      .catch(() => {});
+  }
   const minsOf = v => { const [hh, mm] = String(v || "").replace(/\s*\(.+\)\s*$/, "").split(":").map(Number); return hh * 60 + mm; };
   const nowMinsInCity = () => {
     const p = new Intl.DateTimeFormat("en-GB", { timeZone: cfg.tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" })
       .formatToParts(new Date()).reduce((o, x) => (o[x.type] = x.value, o), {});
     return (+p.hour) * 60 + (+p.minute) + (+p.second) / 60;
   };
-  /* Next prayer glows with a countdown; earlier ones fade (same look as the app's prayer view). */
+  /* Next prayer glows with a countdown; earlier ones fade (same look as the
+     app's prayer view). Countdowns ceil to whole minutes, so "0 min" never
+     shows before the adhan; during the prayer minute itself the state is
+     "حان الآن / now". At city midnight the page reloads the new day. */
   function markNext() {
     clearTimeout(nextTimer);
     if (!timings) return;
+    if (loadedDate && loadedDate !== cityDate()) { load(); return; }
     const now = nowMinsInCity();
-    const next = prayers.find(([k]) => minsOf(timings[k]) > now);
+    const current = prayers.find(([k]) => { const d = now - minsOf(timings[k]); return d >= 0 && d < 1; });
+    const upcoming = current || prayers.find(([k]) => minsOf(timings[k]) > now);
+    const afterIsha = !upcoming;
+    if (afterIsha) fetchTomorrowFajr();
+    const nk = upcoming ? upcoming[0] : "Fajr";
+    const target = afterIsha && tomorrowFajr ? tomorrowFajr : timings[nk];
+    let diff = Math.ceil(minsOf(target) - now); if (diff < 0) diff += 1440;
+    const hh = Math.floor(diff / 60), mm = diff % 60;
+    const leftShort = current ? (EN ? "now" : "حان الآن")
+      : EN ? "in " + (hh ? hh + " h " : "") + mm + " min"
+      : "بعد " + (hh ? ard(hh) + " س و" : "") + ard(mm) + " د";
+    const leftLong = current ? (EN ? "now" : "حان الآن")
+      : (afterIsha ? (EN ? "tomorrow · " : "غدًا · ") : "") + (EN ? leftShort
+      : "بعد " + (hh ? ard(hh) + " ساعة و" : "") + ard(mm) + " دقيقة");
     times.querySelectorAll(".time").forEach(el => {
-      const k = el.dataset.p, isNext = next ? k === next[0] : k === "Fajr";
+      const k = el.dataset.p, isNext = k === nk;
       el.classList.toggle("next", isNext);
-      el.classList.toggle("past", !!next && minsOf(timings[k]) <= now);
+      el.classList.toggle("past", !isNext && (afterIsha || minsOf(timings[k]) <= now));
       const left = el.querySelector(".left");
-      if (!left) return;
-      if (!isNext) { left.textContent = ""; return; }
-      let diff = Math.round(minsOf(timings[k]) - now); if (diff < 0) diff += 1440;
-      const hh = Math.floor(diff / 60), mm = diff % 60;
-      left.textContent = EN ? "in " + (hh ? hh + " h " : "") + mm + " min" : "بعد " + (hh ? ard(hh) + " س و" : "") + ard(mm) + " د";
+      if (left) left.textContent = isNext ? leftShort : "";
     });
     const heroEl = document.querySelector(".prayer-hero");
     if (heroEl) {
-      const nk = next ? next[0] : "Fajr";
       const nName = (prayers.find(([k]) => k === nk) || [])[1] || nk;
-      let diff = Math.round(minsOf(timings[nk]) - now); if (diff < 0) diff += 1440;
-      const hh = Math.floor(diff / 60), mm = diff % 60;
       heroEl.hidden = false;
       heroEl.querySelector(".ph-name").textContent = nName;
-      heroEl.querySelector(".ph-time").textContent = to12(timings[nk]);
-      heroEl.querySelector(".ph-left").textContent = EN
-        ? "in " + (hh ? hh + " h " : "") + mm + " min"
-        : "بعد " + (hh ? ard(hh) + " ساعة و" : "") + ard(mm) + " دقيقة";
+      heroEl.querySelector(".ph-time").textContent = to12(target);
+      heroEl.querySelector(".ph-left").textContent = leftLong;
     }
-    nextTimer = setTimeout(markNext, 30000);
+    nextTimer = setTimeout(markNext, current || diff <= 2 ? 10000 : 30000);
   }
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) markNext(); });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) return;
+    if (!timings || (loadedDate && loadedDate !== cityDate())) load(); else markNext();
+  });
 
   // Arabic pages ship today's times in the HTML (scripts/prayer_render.py, refreshed daily).
   // When they are for today's date in the city, use them as they are: no request, no flash.
@@ -210,15 +238,19 @@
     if (times.dataset.date !== cityDate() || cards.length !== prayers.length) return false;
     timings = {};
     cards.forEach(el => { timings[el.dataset.p] = el.dataset.t; });
+    loadedDate = times.dataset.date; tomorrowFajr = null; tomorrowFor = "";
     markNext();
     return true;
   }
 
   async function load() {
+    if (loading) return;
+    loading = true;
+    const forDate = cityDate();
     status.textContent = EN ? "Loading prayer times…" : "جارٍ تحميل المواقيت…";
     times.innerHTML = "";
     try {
-      const url = `https://api.aladhan.com/v1/timings/${cityDate()}?latitude=${cfg.lat}&longitude=${cfg.lng}&method=${cfg.method}&school=${cfg.school || 0}`;
+      const url = timingsUrl(forDate);
       const r = await fetch(url, { headers: { Accept: "application/json" } });
       if (!r.ok) throw new Error(String(r.status));
       const j = await r.json();
@@ -241,6 +273,7 @@
       times.innerHTML = prayers.map(([k, n], i) =>
         `<div class="time" data-p="${k}"><b>${n}</b><span>${to12(d.timings[k])}</span><small class="left" aria-live="off"></small></div>` + (i === 0 ? sunrise : "")).join("");
       timings = d.timings;
+      loadedDate = forDate; tomorrowFajr = null; tomorrowFor = "";
       markNext();
       if (summary) summary.textContent = EN
         ? `Prayer times in ${cityName} today${g ? `, ${g.day} ${GREG_EN[(+(g.month && g.month.number) || 0) - 1] || ""} ${g.year}` : ""}: `
@@ -251,12 +284,15 @@
       if (note && EN && /calculated|method/i.test(note.textContent)) note.textContent = `Calculation method: ${method()}${cfg.school === 1 ? ", with Asr calculated by the Hanafi school" : ""}. Times may differ by a minute or two from the official calendar or your local mosque's adhan.`;
       else if (note && /تُحسب|تحسب|طريقة/.test(note.textContent)) note.textContent = `طريقة الحساب: ${methodName[cfg.method]}${cfg.school === 1 ? "، وتُحسب صلاة العصر بالمذهب الحنفي" : ""}. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي أو أذان المسجد القريب.`;
     } catch (e) {
+      timings = null; hero.hidden = true;
       if (summary) summary.hidden = true;  // yesterday's line would be wrong now
       status.textContent = EN ? "Couldn't load the prayer times right now." : "تعذّر تحميل المواقيت الآن.";
       times.innerHTML = EN ? '<div class="empty">Check your connection, then <button class="link-btn" id="prayerRetry" type="button">try again</button></div>'
         : '<div class="empty">تحقق من الاتصال ثم <button class="link-btn" id="prayerRetry" type="button">أعد المحاولة</button></div>';
       const b = document.getElementById("prayerRetry");
       if (b) b.onclick = load;
+    } finally {
+      loading = false;
     }
   }
 

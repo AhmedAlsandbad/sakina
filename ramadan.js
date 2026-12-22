@@ -19,7 +19,7 @@
   // Same city points and methods as prayer-page.js (scripts/data/prayer-cities.json).
   const CITIES = {
     "dubai": { name: "دبي", nameEn: "Dubai", lat: 25.0742823, lng: 55.1885624, method: 16, tz: "Asia/Dubai" },
-    "sharjah": { name: "الشارقة", nameEn: "Sharjah", lat: 25.2691848, lng: 55.6934811, method: 16, tz: "Asia/Dubai" },
+    "sharjah": { name: "الشارقة", nameEn: "Sharjah", lat: 25.3463, lng: 55.4209, method: 16, tz: "Asia/Dubai" },
     "abu-dhabi": { name: "أبوظبي", nameEn: "Abu Dhabi", lat: 24.4538352, lng: 54.3774014, method: 16, tz: "Asia/Dubai" },
     "cairo": { name: "القاهرة", nameEn: "Cairo", lat: 30.0443879, lng: 31.2357257, method: 5, tz: "Africa/Cairo" },
     "alexandria": { name: "الإسكندرية", nameEn: "Alexandria", lat: 31.1991806, lng: 29.8951716, method: 5, tz: "Africa/Cairo" },

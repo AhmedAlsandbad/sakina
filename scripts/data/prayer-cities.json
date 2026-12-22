@@ -87,8 +87,8 @@
     }
    },
    "timezone": "Asia/Dubai",
-   "latitude": 25.2691848,
-   "longitude": 55.6934811,
+   "latitude": 25.3463,
+   "longitude": 55.4209,
    "coordinates_source": "OpenStreetMap Nominatim (ODbL), retrieved 2026-12-13",
    "method_confidence": "existing"
   },
@@ -345,12 +345,12 @@
    "city_en": "Muscat",
    "country_en": "Oman",
    "aladhan_method": {
-    "id": 8,
-    "key": "GULF",
-    "name_en": "Gulf Region",
+    "id": 3,
+    "key": "MWL",
+    "name_en": "Muslim World League",
     "params": {
-     "Fajr": 19.5,
-     "Isha": "90 min"
+     "Fajr": 18,
+     "Isha": 17
     }
    },
    "timezone": "Asia/Muscat",
@@ -358,7 +358,7 @@
    "longitude": 58.5938134,
    "coordinates_source": "OpenStreetMap Nominatim (ODbL — attribution required), city-level point, retrieved 2026-12-13",
    "method_confidence": "medium",
-   "rationale_ar": "لا طريقة عُمانية مخصصة في Aladhan؛ طريقة الخليج (8: فجر 19.5، عشاء 90 دقيقة) أقرب المتاح — تحقق من التقويم العُماني الرسمي قبل النشر",
+   "rationale_ar": "لا طريقة عُمانية مخصصة في Aladhan؛ طريقة رابطة العالم الإسلامي (3: فجر 18، عشاء 17) تقريب — تحقق من التقويم العُماني الرسمي",
    "api_test_2026_12_13": {
     "endpoint": "timingsByCity",
     "http_code": 200,
@@ -373,12 +373,12 @@
    "city_en": "Manama",
    "country_en": "Bahrain",
    "aladhan_method": {
-    "id": 8,
-    "key": "GULF",
-    "name_en": "Gulf Region",
+    "id": 3,
+    "key": "MWL",
+    "name_en": "Muslim World League",
     "params": {
-     "Fajr": 19.5,
-     "Isha": "90 min"
+     "Fajr": 18,
+     "Isha": 17
     }
    },
    "timezone": "Asia/Bahrain",
@@ -386,7 +386,7 @@
    "longitude": 50.5822436,
    "coordinates_source": "OpenStreetMap Nominatim (ODbL — attribution required), city-level point, retrieved 2026-12-13",
    "method_confidence": "medium",
-   "rationale_ar": "لا طريقة بحرينية مخصصة في Aladhan؛ طريقة الخليج (8) — تحقق من التقويم الرسمي قبل النشر",
+   "rationale_ar": "لا طريقة بحرينية مخصصة في Aladhan؛ طريقة رابطة العالم الإسلامي (3) تقريب — تحقق من التقويم الرسمي",
    "api_test_2026_12_13": {
     "endpoint": "timingsByCity",
     "http_code": 200,

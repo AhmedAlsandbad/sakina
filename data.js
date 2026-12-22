@@ -87,18 +87,22 @@ SAKINA.ADHKAR = [
     m: "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ" }
 ];
 
-/* aladhan.com method ids: 16 Dubai, 5 Egyptian authority, 4 Umm al-Qura */
+/* aladhan.com method ids: 16 Dubai, 5 Egyptian authority, 4 Umm al-Qura.
+   City points from scripts/data/prayer-cities.json (OpenStreetMap Nominatim,
+   ODbL; Sharjah corrected to the city centre). Times are fetched by these
+   coordinates, never by city name: timingsByCity returns placeholder
+   meta coordinates (8.8888888/7.7777777), which poisoned the qibla bearing. */
 SAKINA.CITIES = [
-  { id: "dubai",   name: "دبي",              city: "Dubai",       country: "United Arab Emirates", method: 16 },
-  { id: "abudhabi",name: "أبوظبي",           city: "Abu Dhabi",   country: "United Arab Emirates", method: 16 },
-  { id: "sharjah", name: "الشارقة",          city: "Sharjah",     country: "United Arab Emirates", method: 16 },
-  { id: "alain",   name: "العين",            city: "Al Ain",      country: "United Arab Emirates", method: 16 },
-  { id: "cairo",   name: "القاهرة",          city: "Cairo",       country: "Egypt",                method: 5 },
-  { id: "alex",    name: "الإسكندرية",       city: "Alexandria",  country: "Egypt",                method: 5 },
-  { id: "makkah",  name: "مكة المكرمة",      city: "Makkah",      country: "Saudi Arabia",         method: 4 },
-  { id: "madinah", name: "المدينة المنورة",  city: "Medina",      country: "Saudi Arabia",         method: 4 },
-  { id: "riyadh",  name: "الرياض",           city: "Riyadh",      country: "Saudi Arabia",         method: 4 },
-  { id: "jeddah",  name: "جدة",              city: "Jeddah",      country: "Saudi Arabia",         method: 4 }
+  { id: "dubai",   name: "دبي",              city: "Dubai",       country: "United Arab Emirates", method: 16, lat: 25.0742823, lng: 55.1885624, tz: "Asia/Dubai" },
+  { id: "abudhabi",name: "أبوظبي",           city: "Abu Dhabi",   country: "United Arab Emirates", method: 16, lat: 24.4538352, lng: 54.3774014, tz: "Asia/Dubai" },
+  { id: "sharjah", name: "الشارقة",          city: "Sharjah",     country: "United Arab Emirates", method: 16, lat: 25.3463,    lng: 55.4209,    tz: "Asia/Dubai" },
+  { id: "alain",   name: "العين",            city: "Al Ain",      country: "United Arab Emirates", method: 16, lat: 24.2248697, lng: 55.7452211, tz: "Asia/Dubai" },
+  { id: "cairo",   name: "القاهرة",          city: "Cairo",       country: "Egypt",                method: 5,  lat: 30.0443879, lng: 31.2357257, tz: "Africa/Cairo" },
+  { id: "alex",    name: "الإسكندرية",       city: "Alexandria",  country: "Egypt",                method: 5,  lat: 31.1991806, lng: 29.8951716, tz: "Africa/Cairo" },
+  { id: "makkah",  name: "مكة المكرمة",      city: "Makkah",      country: "Saudi Arabia",         method: 4,  lat: 21.420847,  lng: 39.826869,  tz: "Asia/Riyadh" },
+  { id: "madinah", name: "المدينة المنورة",  city: "Medina",      country: "Saudi Arabia",         method: 4,  lat: 24.471153,  lng: 39.6111216, tz: "Asia/Riyadh" },
+  { id: "riyadh",  name: "الرياض",           city: "Riyadh",      country: "Saudi Arabia",         method: 4,  lat: 24.638916,  lng: 46.7160104, tz: "Asia/Riyadh" },
+  { id: "jeddah",  name: "جدة",              city: "Jeddah",      country: "Saudi Arabia",         method: 4,  lat: 21.5504432, lng: 39.1742363, tz: "Asia/Riyadh" }
 ];
 SAKINA.PRAYERS = [
   { k: "Fajr", n: "الفجر" }, { k: "Sunrise", n: "الشروق", minor: true }, { k: "Dhuhr", n: "الظهر" },

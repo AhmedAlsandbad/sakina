@@ -1176,6 +1176,15 @@ def build_prayer(ctx: Ctx) -> list[dict]:
                        "from the official calendar or your local mosque's adhan." if method_en else
                        f"The times are calculated with the method Sakina uses for {esc(city)}, so they "
                        "may differ slightly from the local calendar or the adhan of a nearby mosque.")
+        # Medium/low-medium confidence in prayer-cities.json = no dedicated
+        # AlAdhan method for this city; the Arabic pages already carry this
+        # approximation note, the English twins now say it too.
+        approx_note = ""
+        if "medium" in str(cfg.get("method_confidence", "")):
+            approx_note = (f'<p class="muted">Note: AlAdhan has no dedicated calculation method for '
+                           f'{esc(city)}, so the closest available method is used as an approximation; '
+                           'times may differ from the official local calendar, so check your local '
+                           "calendar or your nearby mosque's adhan.</p>")
         pre = prayer_prerender(slug, city)
         if pre:
             times_box = (pre["summary"]
@@ -1192,7 +1201,7 @@ def build_prayer(ctx: Ctx) -> list[dict]:
                 f'daily prayer times in {esc(city)}, {esc(country)}: Fajr, Dhuhr, Asr, Maghrib and Isha, in local '
                 'time. They are loaded when you open the page from the AlAdhan service using the city\'s '
                 'coordinates, together with today\'s Hijri date, so there is no fixed table that can go out of '
-                f'date.</p><details class="monthly-shell"><summary>Prayer times in {esc(city)} this month</summary>'
+                f'date.</p>{approx_note}<details class="monthly-shell"><summary>Prayer times in {esc(city)} this month</summary>'
                 + month_box + '</details></section>'
                 f'<section class="box"><h2>Questions</h2><h3>Do the prayer times in {esc(city)} change every day?</h3>'
                 '<p>Yes. Today\'s data is loaded each time you open the page.</p><h3>Which prayers are shown?</h3>'
