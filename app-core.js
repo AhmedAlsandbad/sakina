@@ -1891,11 +1891,8 @@ $("#adhList").onclick = e => {
   }
   adhProgress(st);
 };
-(() => { const row = $("#v-adhkar .progress-row"); if (!row || $("#adhFavOnly")) return;
-  const b = document.createElement("button"); b.type = "button"; b.id = "adhFavOnly";
-  b.setAttribute("aria-pressed", "false"); b.textContent = "المفضلة ★";
-  b.onclick = () => { adhFavOnly = !adhFavOnly; b.setAttribute("aria-pressed", adhFavOnly); renderAdhkar(); };
-  row.appendChild(b); })();
+(() => { const b = $("#adhFavOnly"); if (!b) return;
+  b.onclick = () => { adhFavOnly = !adhFavOnly; b.setAttribute("aria-pressed", adhFavOnly); renderAdhkar(); }; })();
 $$("#v-adhkar .seg button").forEach(b => b.onclick = () => { adhManual = true; track("adhkar_period_select", { period: b.dataset.period }); $("#adhContent").hidden = false; setPeriod(b.dataset.period); });
 $("#sleepReader").innerHTML = RUQYAH_RECITERS.map(r => `<option value="${esc(r.id)}">${esc(r.name)}</option>`).join("");
 $("#adhAudioPlay").onclick = () => {
