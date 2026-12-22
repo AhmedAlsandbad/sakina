@@ -821,16 +821,20 @@
     const en = document.documentElement.lang === "en";
     setTimeout(() => {
       if (lsGet("sakina:tipsSeen") || document.querySelector("#sheet.show")) return;
-      lsSet("sakina:tipsSeen", String(Date.now()));
       const t = document.createElement("div");
       t.className = "first-tips"; t.setAttribute("role", "dialog"); t.setAttribute("aria-label", en ? "Quick tips" : "نصايح سريعة");
       const items = en
         ? ["Press play for live Quran radio, any time.", "The bottom bar has the Quran, ruqyah, adhkar and prayer times.", "The text-size button at the top makes everything bigger."]
         : ["اضغط تشغيل وتسمع إذاعة القرآن في أي وقت.", "الشريط اللي تحت فيه القرآن والرقية والأذكار ومواقيت الصلاة.", "زر حجم النص فوق بيكبّر الكلام كله."];
-      t.innerHTML = `<b>${en ? "Welcome to Sakina" : "أهلًا بيك في سكينة"}</b><ul>${items.map(x => `<li>${x}</li>`).join("")}</ul><button type="button">${en ? "Got it" : "تمام"}</button>`;
-      const close = () => { t.classList.remove("in"); setTimeout(() => t.remove(), 260); document.removeEventListener("playing", close, true); };
-      t.querySelector("button").addEventListener("click", close);
+      t.innerHTML = `<button type="button" class="ft-close" aria-label="${en ? "Close tips" : "إغلاق النصايح"}">✕</button><b>${en ? "Welcome to Sakina" : "أهلًا بيك في سكينة"}</b><ul>${items.map(x => `<li>${x}</li>`).join("")}</ul><button type="button">${en ? "Got it" : "تمام"}</button>`;
+      /* Seen is recorded on close, not on show, and navigating with the dock
+         dismisses it — it used to sit over the adhkar counter/search results
+         with no way out except the one button. */
+      const close = () => { lsSet("sakina:tipsSeen", String(Date.now())); t.classList.remove("in"); setTimeout(() => t.remove(), 260); document.removeEventListener("playing", close, true); document.removeEventListener("click", navClose, true); };
+      const navClose = e => { if (e.target.closest(".tabs-bottom,.dock,header.top a")) close(); };
+      t.querySelectorAll("button").forEach(b => b.addEventListener("click", close));
       document.addEventListener("playing", close, true);
+      document.addEventListener("click", navClose, true);
       document.body.appendChild(t);
       requestAnimationFrame(() => t.classList.add("in"));
     }, 2200);

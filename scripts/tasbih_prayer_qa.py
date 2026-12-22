@@ -126,7 +126,8 @@ def main() -> None:
             assert page.locator('.time[data-p="Sunrise"]').count() == 1
             assert "الشروق" in page.locator('.time[data-p="Sunrise"]').inner_text()
             hero = page.locator(".prayer-hero").inner_text()
-            assert "الصلاة التالية" in hero and "بعد" in hero, hero
+            # "بعد …" normally, "حان الآن" during the prayer minute itself.
+            assert "الصلاة التالية" in hero and ("بعد" in hero or "حان الآن" in hero), hero
             tools = page.locator(".prayer-tools").inner_text()
             assert "اتجاه القبلة من القاهرة" in tools and "°" in tools and "كم إلى الكعبة" in tools, tools
             assert page.locator("#shareTimes").count() == 1

@@ -2248,16 +2248,27 @@ $("#fridayRead").onclick = async () => {
    PRAYER TIMES
    ========================================================= */
 const tzCity = { "Asia/Dubai": "dubai", "Africa/Cairo": "cairo", "Asia/Riyadh": "riyadh" };
+const deviceTZ = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { return ""; } };
+/* Geolocated times: the device time zone is the country proxy we have without
+   a reverse-geocode call, so it picks both the clock and the calculation
+   method (Egypt 5, UAE 16, Saudi 4, Muslim World League 3 elsewhere). */
+const geoMethod = tz => tz === "Africa/Cairo" ? 5 : tz === "Asia/Dubai" ? 16 : tz === "Asia/Riyadh" ? 4 : 3;
+const geoCity = geo => { const tz = deviceTZ(); return { id: "geo", name: "موقعك الحالي", country: "", method: geoMethod(tz), lat: geo.lat, lng: geo.lng, tz: tz || undefined }; };
+/* timingsByCity meta carried placeholder coordinates (8.8888888/7.7777777)
+   for every city and an older build stored them as prayerCoord, pointing the
+   qibla at Nigeria. Drop that stored value wherever it is read. */
+const isPlaceholderCoord = c => !!c && Math.abs(+c.lat - 8.8888888) < 0.0001 && Math.abs(+c.lng - 7.7777777) < 0.0001;
+function dropPlaceholderCoord() { if (isPlaceholderCoord(store.get("prayerCoord", null))) store.del("prayerCoord"); }
 // Resolved on first use: the Intl time-zone lookup is slow on low-end phones and only prayer times need it.
 let city = null;
 function ensureCity() {
   if (!city) { const saved = store.get("city", null), geo = store.get("geo", null);
-    if (saved === "geo" && geo) city = { id: "geo", name: "موقعك الحالي", country: "", method: 4, lat: geo.lat, lng: geo.lng };
-    else city = CITIES.find(c => c.id === (saved || tzCity[Intl.DateTimeFormat().resolvedOptions().timeZone] || "dubai")) || CITIES[0]; }
+    if (saved === "geo" && geo) city = geoCity(geo);
+    else city = CITIES.find(c => c.id === (saved || tzCity[deviceTZ()] || "dubai")) || CITIES[0]; }
   return city;
 }
 let PT = null, ptTimer = null, prayerRequest = 0;
-const cityTZ = c => c.country === "Egypt" ? "Africa/Cairo" : c.country === "Saudi Arabia" ? "Asia/Riyadh" : "Asia/Dubai";
+const cityTZ = c => c.tz || (c.country === "Egypt" ? "Africa/Cairo" : c.country === "Saudi Arabia" ? "Asia/Riyadh" : "Asia/Dubai");
 const cityDate = c => new Intl.DateTimeFormat("en-CA", {timeZone:cityTZ(c),year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 const addDay = day => { const [y,m,d] = day.split("-").map(Number); return new Date(Date.UTC(y,m-1,d+1)).toISOString().slice(0,10); };
 const apiDate = day => day.split("-").reverse().join("-");
@@ -2277,21 +2288,31 @@ $("#pGeo").onclick = () => {
   navigator.geolocation.getCurrentPosition(pos => {
     const geo = { lat: +pos.coords.latitude.toFixed(4), lng: +pos.coords.longitude.toFixed(4) };
     store.set("geo", geo); store.set("city", "geo");
-    city = { id: "geo", name: "موقعك الحالي", country: "", method: 4, lat: geo.lat, lng: geo.lng };
+    store.set("prayerCoord", { id: "geo", name: "موقعك الحالي", lat: geo.lat, lng: geo.lng });
+    city = geoCity(geo);
     PT = null; INIT.prayer(); track("prayer_geolocation", {});
   }, () => toast("تعذّر تحديد الموقع. اختر المدينة يدويًا"), { timeout: 10000 });
 };
 $("#pCity").onchange = e => { city = CITIES.find(c => c.id === e.target.value); track("prayer_city", { city: city.name }); store.set("city", city.id); PT = null; $("#nextChip").hidden = true; if ($("#prayerBarText")) $("#prayerBarText").textContent = "مواقيت الصلاة"; $("#pTimes").textContent = "جارٍ تحميل المواقيت…"; $("#pDate").textContent = city.name; $("#pNext").textContent = "جارٍ التحميل…"; $("#pCount").textContent = ""; $("#pAt").textContent = ""; loadPrayer(true); };
 async function loadPrayer(render) {
+  dropPlaceholderCoord();
   const selected = ensureCity(), day = cityDate(selected), request = ++prayerRequest, tomorrow = addDay(day);
-  const url = date => selected.id === "geo"
-    ? `https://api.aladhan.com/v1/timings/${apiDate(date)}?latitude=${selected.lat}&longitude=${selected.lng}&method=${selected.method}`
-    : `https://api.aladhan.com/v1/timingsByCity/${apiDate(date)}?city=${encodeURIComponent(selected.city)}&country=${encodeURIComponent(selected.country)}&method=${selected.method}`;
+  /* Coordinates endpoint for every city (data.js carries real points): the
+     by-city endpoint's meta coordinates are placeholders, and its name
+     geocoding has returned a wrong time zone before. */
+  const url = date => `https://api.aladhan.com/v1/timings/${apiDate(date)}?latitude=${selected.lat}&longitude=${selected.lng}&method=${selected.method}`;
+  /* Rounded point + method in the key: moving (or a method change) must not
+     serve another place's cached day. */
+  const cacheKey = date => `pt:${selected.id}:${date}:${(+selected.lat).toFixed(2)},${(+selected.lng).toFixed(2)}:m${selected.method}`;
   try {
-    const [today, next] = await Promise.all([getJSON(url(day), "pt:" + selected.id + ":" + day, 48), getJSON(url(tomorrow), "pt:" + selected.id + ":" + tomorrow, 48).catch(() => null)]);
+    const [today, next] = await Promise.all([getJSON(url(day), cacheKey(day), 48), getJSON(url(tomorrow), cacheKey(tomorrow), 48).catch(() => null)]);
     if (request !== prayerRequest || selected.id !== city.id) return;
-    PT = { t: today.data.timings, next: next?.data?.timings || null, tz: today.data.meta.timezone, hijri: today.data.date.hijri, greg: today.data.date.readable, day };
-    try { const m = today.data.meta; if (isFinite(+m.latitude) && isFinite(+m.longitude)) store.set("prayerCoord", { id: selected.id, name: selected.name, lat: +m.latitude, lng: +m.longitude }); } catch (e) {}
+    PT = { t: today.data.timings, next: next?.data?.timings || null,
+      tz: (selected.id === "geo" && selected.tz) || today.data.meta.timezone || cityTZ(selected),
+      hijri: today.data.date.hijri, greg: today.data.date.readable, day };
+    /* The qibla point is the city/device point we asked about, never the
+       response meta (placeholder coordinates on the by-city endpoint). */
+    if (isFinite(+selected.lat) && isFinite(+selected.lng)) store.set("prayerCoord", { id: selected.id, name: selected.name, lat: +selected.lat, lng: +selected.lng });
     try { const tm = k => { const [h, m] = String(today.data.timings[k] || "").split(":").map(Number); return h * 60 + m; }; const a = tm("Sunrise"), b = tm("Isha"); if (a > 0 && b > a) { store.set("dayWindow", { a, b }); updateAutoTheme(); } } catch (e) {}
     if (render || !$("#v-prayer").hidden) renderPrayer(); else tickPrayer();
   } catch(e) {
@@ -2305,7 +2326,7 @@ function renderPrayer() {
   const h = PT.hijri;
   $("#pDate").textContent = `${ard(h.day)} ${h.month.ar} ${ard(h.year)} هـ · ${city.name}`;
   $("#pTimes").innerHTML = PRAYERS.map(p => `<div class="time${p.minor ? " minor" : ""}" data-p="${p.k}"><b>${p.n}</b><span>${to12(PT.t[p.k])}</span></div>`).join("");
-  $("#pNote").textContent = `طريقة الحساب: ${{ 16: "دبي", 5: "الهيئة المصرية العامة للمساحة", 4: "أم القرى" }[city.method]}. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي.`;
+  $("#pNote").textContent = `طريقة الحساب: ${{ 16: "دبي", 5: "الهيئة المصرية العامة للمساحة", 4: "أم القرى", 3: "رابطة العالم الإسلامي" }[city.method] || ""}. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي.`;
   tickPrayer();
 }
 function tickPrayer() {
@@ -2513,7 +2534,7 @@ window.sakinaApp = {
   surahStartPage: SURAH_START_PAGE
 };
 { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=f2da287a"; document.head.appendChild(l);
-  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=fcccb36b"; t.async = true; document.head.appendChild(t); }
+  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=0a456f30"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
 if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=5a83ccc0"; h.async = true; document.head.appendChild(h); }
 

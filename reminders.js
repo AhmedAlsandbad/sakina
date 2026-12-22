@@ -5,17 +5,17 @@
 
   const CITIES = (window.SAKINA && Array.isArray(window.SAKINA.CITIES) && window.SAKINA.CITIES.length)
     ? window.SAKINA.CITIES
-    : [
-      { id: "dubai", name: "دبي", city: "Dubai", country: "United Arab Emirates", method: 16 },
-      { id: "abudhabi", name: "أبوظبي", city: "Abu Dhabi", country: "United Arab Emirates", method: 16 },
-      { id: "sharjah", name: "الشارقة", city: "Sharjah", country: "United Arab Emirates", method: 16 },
-      { id: "alain", name: "العين", city: "Al Ain", country: "United Arab Emirates", method: 16 },
-      { id: "cairo", name: "القاهرة", city: "Cairo", country: "Egypt", method: 5 },
-      { id: "alex", name: "الإسكندرية", city: "Alexandria", country: "Egypt", method: 5 },
-      { id: "makkah", name: "مكة المكرمة", city: "Makkah", country: "Saudi Arabia", method: 4 },
-      { id: "madinah", name: "المدينة المنورة", city: "Medina", country: "Saudi Arabia", method: 4 },
-      { id: "riyadh", name: "الرياض", city: "Riyadh", country: "Saudi Arabia", method: 4 },
-      { id: "jeddah", name: "جدة", city: "Jeddah", country: "Saudi Arabia", method: 4 }
+    : [ /* same city points as data.js (scripts/data/prayer-cities.json) */
+      { id: "dubai", name: "دبي", city: "Dubai", country: "United Arab Emirates", method: 16, lat: 25.0742823, lng: 55.1885624, tz: "Asia/Dubai" },
+      { id: "abudhabi", name: "أبوظبي", city: "Abu Dhabi", country: "United Arab Emirates", method: 16, lat: 24.4538352, lng: 54.3774014, tz: "Asia/Dubai" },
+      { id: "sharjah", name: "الشارقة", city: "Sharjah", country: "United Arab Emirates", method: 16, lat: 25.3463, lng: 55.4209, tz: "Asia/Dubai" },
+      { id: "alain", name: "العين", city: "Al Ain", country: "United Arab Emirates", method: 16, lat: 24.2248697, lng: 55.7452211, tz: "Asia/Dubai" },
+      { id: "cairo", name: "القاهرة", city: "Cairo", country: "Egypt", method: 5, lat: 30.0443879, lng: 31.2357257, tz: "Africa/Cairo" },
+      { id: "alex", name: "الإسكندرية", city: "Alexandria", country: "Egypt", method: 5, lat: 31.1991806, lng: 29.8951716, tz: "Africa/Cairo" },
+      { id: "makkah", name: "مكة المكرمة", city: "Makkah", country: "Saudi Arabia", method: 4, lat: 21.420847, lng: 39.826869, tz: "Asia/Riyadh" },
+      { id: "madinah", name: "المدينة المنورة", city: "Medina", country: "Saudi Arabia", method: 4, lat: 24.471153, lng: 39.6111216, tz: "Asia/Riyadh" },
+      { id: "riyadh", name: "الرياض", city: "Riyadh", country: "Saudi Arabia", method: 4, lat: 24.638916, lng: 46.7160104, tz: "Asia/Riyadh" },
+      { id: "jeddah", name: "جدة", city: "Jeddah", country: "Saudi Arabia", method: 4, lat: 21.5504432, lng: 39.1742363, tz: "Asia/Riyadh" }
     ];
 
   const PRAYERS = [
@@ -126,7 +126,7 @@
     writeJSON("sakina:city", prefs.city);
   }
   function cityTZ(city) {
-    return city.country === "Egypt" ? "Africa/Cairo" : city.country === "Saudi Arabia" ? "Asia/Riyadh" : "Asia/Dubai";
+    return city.tz || (city.country === "Egypt" ? "Africa/Cairo" : city.country === "Saudi Arabia" ? "Asia/Riyadh" : "Asia/Dubai");
   }
   function partsInZone(date, timeZone) {
     const out = {};
@@ -497,7 +497,9 @@
   }
 
   async function fetchDay(city, day) {
-    const url = `https://api.aladhan.com/v1/timingsByCity/${apiDate(day)}?city=${encodeURIComponent(city.city)}&country=${encodeURIComponent(city.country)}&method=${city.method}`;
+    /* Coordinates endpoint, not timingsByCity (placeholder meta coords,
+       name geocoding can return a wrong time zone). */
+    const url = `https://api.aladhan.com/v1/timings/${apiDate(day)}?latitude=${city.lat}&longitude=${city.lng}&method=${city.method}`;
     const res = await fetch(url);
     if (!res.ok) throw new Error(String(res.status));
     const json = await res.json();

@@ -1,5 +1,5 @@
 // Sakina Quran service worker: app shell, Web Push and reminder checks.
-const V = "sakina-e3c2b2a0";
+const V = "sakina-f7418a4f";
 // Runtime and font caches keep their names across releases so a deploy does not wipe them.
 const RT = "sakina-rt";
 const RT_MAX = 150;
@@ -14,18 +14,18 @@ const STATE_URL = "/__sakina/reminder-state";
 const SHELL = [
   "/",
   "/offline.html",
-  "/app.bundle.css?v=cd240037",
-  "/seo.bundle.css?v=334659c0",
-  "/ui-part2.css?v=96705d2f",
-  "/data.js?v=57ad56ee",
-  "/app.js?v=d14f6009",
-  "/app-core.js?v=bb2bac8f",
-  "/app-loader.js?v=c1ba8eb1",
-  "/seo.js?v=e67cecd2",
-  "/seo-core.js?v=b82962be",
+  "/app.bundle.css?v=6311c8d9",
+  "/seo.bundle.css?v=73000aea",
+  "/ui-part2.css?v=2f439616",
+  "/data.js?v=98e4a5ee",
+  "/app.js?v=011289ac",
+  "/app-core.js?v=efa02175",
+  "/app-loader.js?v=d1064951",
+  "/seo.js?v=c1404c79",
+  "/seo-core.js?v=5549d315",
   "/analytics.js?v=11a73d1b",
   "/pwa.js?v=4d0d49d5",
-  "/reminders.js?v=48f2c9f6",
+  "/reminders.js?v=6d0e725f",
   "/push-config.js?v=15781e39",
   "/fonts/readex-pro-400-arabic.woff2?v=60d93182",
   "/fonts/aref-ruqaa-700-arabic-subset.woff2?v=c608881c",
@@ -304,17 +304,18 @@ function kahfEvents(prefs, day, tz, maghribAt, state) {
   return out;
 }
 
+/* City points mirror data.js (scripts/data/prayer-cities.json). */
 const REMINDER_CITIES = [
-  { id: "dubai", city: "Dubai", name: "دبي", country: "United Arab Emirates", method: 16, tz: "Asia/Dubai" },
-  { id: "abudhabi", city: "Abu Dhabi", name: "أبوظبي", country: "United Arab Emirates", method: 16, tz: "Asia/Dubai" },
-  { id: "sharjah", city: "Sharjah", name: "الشارقة", country: "United Arab Emirates", method: 16, tz: "Asia/Dubai" },
-  { id: "alain", city: "Al Ain", name: "العين", country: "United Arab Emirates", method: 16, tz: "Asia/Dubai" },
-  { id: "cairo", city: "Cairo", name: "القاهرة", country: "Egypt", method: 5, tz: "Africa/Cairo" },
-  { id: "alex", city: "Alexandria", name: "الإسكندرية", country: "Egypt", method: 5, tz: "Africa/Cairo" },
-  { id: "makkah", city: "Makkah", name: "مكة المكرمة", country: "Saudi Arabia", method: 4, tz: "Asia/Riyadh" },
-  { id: "madinah", city: "Medina", name: "المدينة المنورة", country: "Saudi Arabia", method: 4, tz: "Asia/Riyadh" },
-  { id: "riyadh", city: "Riyadh", name: "الرياض", country: "Saudi Arabia", method: 4, tz: "Asia/Riyadh" },
-  { id: "jeddah", city: "Jeddah", name: "جدة", country: "Saudi Arabia", method: 4, tz: "Asia/Riyadh" }
+  { id: "dubai", city: "Dubai", name: "دبي", country: "United Arab Emirates", method: 16, tz: "Asia/Dubai", lat: 25.0742823, lng: 55.1885624 },
+  { id: "abudhabi", city: "Abu Dhabi", name: "أبوظبي", country: "United Arab Emirates", method: 16, tz: "Asia/Dubai", lat: 24.4538352, lng: 54.3774014 },
+  { id: "sharjah", city: "Sharjah", name: "الشارقة", country: "United Arab Emirates", method: 16, tz: "Asia/Dubai", lat: 25.3463, lng: 55.4209 },
+  { id: "alain", city: "Al Ain", name: "العين", country: "United Arab Emirates", method: 16, tz: "Asia/Dubai", lat: 24.2248697, lng: 55.7452211 },
+  { id: "cairo", city: "Cairo", name: "القاهرة", country: "Egypt", method: 5, tz: "Africa/Cairo", lat: 30.0443879, lng: 31.2357257 },
+  { id: "alex", city: "Alexandria", name: "الإسكندرية", country: "Egypt", method: 5, tz: "Africa/Cairo", lat: 31.1991806, lng: 29.8951716 },
+  { id: "makkah", city: "Makkah", name: "مكة المكرمة", country: "Saudi Arabia", method: 4, tz: "Asia/Riyadh", lat: 21.420847, lng: 39.826869 },
+  { id: "madinah", city: "Medina", name: "المدينة المنورة", country: "Saudi Arabia", method: 4, tz: "Asia/Riyadh", lat: 24.471153, lng: 39.6111216 },
+  { id: "riyadh", city: "Riyadh", name: "الرياض", country: "Saudi Arabia", method: 4, tz: "Asia/Riyadh", lat: 24.638916, lng: 46.7160104 },
+  { id: "jeddah", city: "Jeddah", name: "جدة", country: "Saudi Arabia", method: 4, tz: "Asia/Riyadh", lat: 21.5504432, lng: 39.1742363 }
 ];
 const REMINDER_PRAYERS = [
   { k: "Fajr", n: "الفجر" }, { k: "Dhuhr", n: "الظهر" }, { k: "Asr", n: "العصر" }, { k: "Maghrib", n: "المغرب" }, { k: "Isha", n: "العشاء" }
@@ -351,7 +352,8 @@ function zonedEpoch(day, hhmm, timeZone) {
   return guess;
 }
 async function fetchTimings(city, day) {
-  const url = `https://api.aladhan.com/v1/timingsByCity/${apiDate(day)}?city=${encodeURIComponent(city.city)}&country=${encodeURIComponent(city.country)}&method=${city.method}`;
+  /* Coordinates endpoint, not timingsByCity (placeholder meta coords). */
+  const url = `https://api.aladhan.com/v1/timings/${apiDate(day)}?latitude=${city.lat}&longitude=${city.lng}&method=${city.method}`;
   const response = await fetch(url, { cache: "no-store" });
   if (!response.ok) throw new Error(String(response.status));
   const json = await response.json();

@@ -24,3 +24,8 @@
 .prog-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.8rem}
 .prog-stats div{background:color-mix(in srgb,var(--panel-2,var(--panel)) 70%,transparent);border:1px solid var(--rule);border-radius:var(--r-md);padding:.8rem}
 @media (max-width:480px){.prog-stats{grid-template-columns:1fr 1fr}.prog-list li{flex-direction:column;gap:.25rem}}
+
+/* 2026-12-22: 3 stats in a 2-col phone grid left a half-empty row */
+@media(max-width:480px){.prog-stats div:last-child{grid-column:span 2}}
+.prog-stats strong{font-size:1.5rem;line-height:1.3}
+.prog-link a{display:inline-flex;align-items:center;min-height:44px}
