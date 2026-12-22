@@ -1,0 +1,161 @@
+"""Prerender today's Dubai/Cairo/Riyadh suhoor-iftar cards into /ramadan/ + /en/ramadan/.
+
+generate_pages.py calls apply() after the English pages are built. The cards come
+from the same stored data as the prayer city pages (scripts/data/prayer-times.json,
+refreshed daily by the Prayer times workflow), so the three cities' times are in
+the HTML on first load instead of behind a loading spinner; ramadan.js still
+refreshes the chosen city live and honours ?city= from shared links.
+
+Each card carries a light WhatsApp share link (wa.me text card) whose URL is
+tagged utm_source=whatsapp&utm_medium=share&utm_campaign=ramadan_test, distinct
+from social tags (utm_medium=social), so the 14-day test in
+docs/ramadan-test-measurement.md can tell the channels apart in GA4.
+
+The expected Ramadan start is the Umm al-Qura calendar date (AlAdhan HJCoSA
+conversion checked 2026-12-22: 1 Ramadan 1448 = Monday 8 Feb 2027). It is always
+labelled expected and subject to moon sighting, never stated as confirmed.
+"""
+from __future__ import annotations
+
+import html
+import json
+import urllib.parse
+from datetime import date as Date
+from pathlib import Path
+
+import prayer_render
+
+DATA = Path(__file__).resolve().parent / "data"
+CITIES = ("dubai", "cairo", "riyadh")
+PLACEHOLDER = '<div id="rmCitiesStatic"></div>'
+RAMADAN_START = Date(2027, 2, 8)  # 1 Ramadan 1448, Umm al-Qura (see docstring)
+RAMADAN_END = Date(2027, 3, 9)    # 30 Ramadan 1448 at the latest, same calendar
+GREG_EN = ["January", "February", "March", "April", "May", "June", "July",
+           "August", "September", "October", "November", "December"]
+WEEKDAY_EN = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+
+
+def minus10(hhmm: str) -> str:
+    hh, mm = (int(x) for x in hhmm.split(":"))
+    total = (hh * 60 + mm - 10) % 1440
+    return f"{total // 60:02d}:{total % 60:02d}"
+
+
+def to12_en(hhmm: str) -> str:
+    hh, mm = (int(x) for x in hhmm.split(":"))
+    return f"{((hh + 11) % 12) + 1}:{mm:02d} {'PM' if hh >= 12 else 'AM'}"
+
+
+def city_meta() -> dict:
+    raw = json.loads((DATA / "prayer-cities.json").read_text(encoding="utf-8"))
+    return {c["slug"]: c for c in raw["existing"] + raw["proposed"]
+            + raw.get("added_2026_12_20", [])}
+
+
+def share_url(slug: str, en: bool) -> str:
+    base = "https://sakinaquran.net/en/ramadan/" if en else "https://sakinaquran.net/ramadan/"
+    return (f"{base}?city={slug}&utm_source=whatsapp&utm_medium=share"
+            f"&utm_campaign=ramadan_test&utm_content={slug}")
+
+
+def card(slug: str, entry: dict, meta: dict, en: bool) -> str:
+    today = next(d for d in entry["days"] if d["date"] == entry["date"])
+    g = Date.fromisoformat(entry["date"])
+    h, t = today["hijri"], today["timings"]
+    imsak = minus10(t["Fajr"])
+    if en:
+        name = meta["city_en"]
+        method = meta["aladhan_method"]["name_en"]
+        slots = [("Imsak", imsak), ("Fajr", t["Fajr"]),
+                 ("Iftar (Maghrib)", t["Maghrib"]), ("Isha", t["Isha"])]
+        date_line = (f"{WEEKDAY_EN[g.weekday()]} {g.day} {GREG_EN[g.month - 1]} {g.year} · "
+                     f"{h['day']} {h['month_en']} {h['year']} AH (Umm al-Qura calendar)")
+        times_html = "".join(
+            f'<div class="time" data-p="{k.split(" ")[0]}"><b>{k}</b><span>{to12_en(v)}</span></div>'
+            for k, v in slots)
+        text = (f"Suhoor & iftar times in {name} today ({g.day} {GREG_EN[g.month - 1]}): "
+                f"Imsak {to12_en(imsak)}, Fajr {to12_en(t['Fajr'])}, "
+                f"Iftar {to12_en(t['Maghrib'])}, Isha {to12_en(t['Isha'])}. "
+                f"Ramadan times and khatma plan on Sakina:\n{share_url(slug, en)}")
+        wa_label, full_label = "Share on WhatsApp", f"Full prayer times in {name}"
+        full_href = f"/en/prayer-times/{slug}/"
+        method_line = f"Method: {method} · {meta['timezone']}"
+    else:
+        name = meta["name_ar"]
+        method = prayer_render.METHOD_AR[entry["method"]]
+        ard, to12 = prayer_render.ard, prayer_render.to12
+        slots = [("الإمساك", imsak), ("الفجر", t["Fajr"]),
+                 ("الإفطار (المغرب)", t["Maghrib"]), ("العشاء", t["Isha"])]
+        date_line = (f"{prayer_render.WEEKDAY_AR[g.weekday()]} {ard(g.day)} "
+                     f"{prayer_render.GREG_AR[g.month - 1]} {ard(g.year)} م · "
+                     f"{ard(h['day'])} {h['month_ar']} {ard(h['year'])} هـ (تقويم أم القرى)")
+        keys = ["Imsak", "Fajr", "Maghrib", "Isha"]
+        times_html = "".join(
+            f'<div class="time" data-p="{k}"><b>{n}</b><span>{to12(v)}</span></div>'
+            for k, (n, v) in zip(keys, slots))
+        text = (f"مواعيد السحور والإفطار في {name} اليوم ({ard(g.day)} "
+                f"{prayer_render.GREG_AR[g.month - 1]}): الإمساك {to12(imsak)}، "
+                f"الفجر {to12(t['Fajr'])}، الإفطار {to12(t['Maghrib'])}، "
+                f"العشاء {to12(t['Isha'])}. مواعيد رمضان وخطة الختمة في سكينة:\n"
+                f"{share_url(slug, en)}")
+        wa_label, full_label = "شارك واتساب", f"مواقيت الصلاة كاملة في {name}"
+        full_href = f"/prayer-times/{slug}/"
+        method_line = f"طريقة الحساب: {method} · {meta['timezone']}"
+    wa = "https://wa.me/?text=" + urllib.parse.quote(text)
+    return (f'<article class="rm-city-card" data-city="{slug}">'
+            f'<h3>{html.escape(name)}</h3>'
+            f'<p class="muted rm-card-date">{html.escape(date_line)}</p>'
+            f'<div class="times">{times_html}</div>'
+            f'<p class="muted rm-card-method">{html.escape(method_line)}</p>'
+            f'<p class="rm-card-actions"><a class="chip" href="{html.escape(wa, quote=True)}" '
+            f'target="_blank" rel="noopener noreferrer" data-rm-share="{slug}">{wa_label}</a> '
+            f'<a href="{full_href}">{full_label}</a></p></article>')
+
+
+def expected_line(today: Date, en: bool) -> str:
+    if today > RAMADAN_END:
+        return ""
+    if today >= RAMADAN_START:
+        return ('<p class="muted">Ramadan 1448 AH began on the Umm al-Qura calendar on '
+                'Monday 8 February 2027; the confirmed start follows the moon sighting '
+                'in each country.</p>' if en else
+                '<p class="muted">بدأ رمضان ١٤٤٨ هـ بحسب تقويم أم القرى يوم الاثنين '
+                '٨ فبراير ٢٠٢٧، والبداية المؤكدة بثبوت رؤية الهلال في كل بلد.</p>')
+    days = (RAMADAN_START - today).days
+    if en:
+        return (f'<p class="muted">Ramadan 1448 AH is expected on Monday 8 February 2027 '
+                f'({days} days from today) by the Umm al-Qura calendar, subject to the '
+                f'moon sighting. The cards show today\'s times until then.</p>')
+    return (f'<p class="muted">رمضان ١٤٤٨ هـ متوقّع يوم الاثنين ٨ فبراير ٢٠٢٧ '
+            f'(بعد {prayer_render.ard(days)} يومًا من اليوم) بحسب تقويم أم القرى، '
+            f'والبداية المؤكدة بثبوت رؤية الهلال. الكروت تعرض مواعيد اليوم حتى ذلك الحين.</p>')
+
+
+def block(stored: dict, meta: dict, en: bool) -> str:
+    cards = "".join(card(s, stored[s], meta[s], en) for s in CITIES)
+    latest = max(Date.fromisoformat(stored[s]["date"]) for s in CITIES)
+    return f'<div class="rm-city-cards">{cards}</div>{expected_line(latest, en)}'
+
+
+def apply(data: dict, en_pages: list[dict]) -> list[str]:
+    """Fill the placeholder on the Arabic and English Ramadan pages; return problems."""
+    stored = prayer_render.load()
+    targets = [(p, False) for p in data["pages"] if p["path"] == "ramadan"]
+    targets += [(p, True) for p in en_pages if p["path"] == "en/ramadan"]
+    errors = []
+    if len(targets) != 2:
+        return [f"ramadan_render: expected ar+en ramadan pages, found {len(targets)}"]
+    meta = city_meta()
+    for page, en in targets:
+        if PLACEHOLDER not in page["main_html"]:
+            errors.append(f"{page['path']}: {PLACEHOLDER} placeholder not found")
+            continue
+        if all(s in stored and s in meta for s in CITIES):
+            page["main_html"] = page["main_html"].replace(
+                PLACEHOLDER, block(stored, meta, en), 1)
+            lastmod = max(stored[s]["date"] for s in CITIES)
+            if page.get("sitemap", {}).get("lastmod", "") < lastmod:
+                page["sitemap"]["lastmod"] = lastmod
+        else:  # no stored data: leave the live JS picker as the only source
+            page["main_html"] = page["main_html"].replace(PLACEHOLDER, "", 1)
+    return errors

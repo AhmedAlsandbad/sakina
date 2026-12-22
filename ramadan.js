@@ -36,7 +36,7 @@
   const times = document.getElementById("rmTimes");
   const picker = document.getElementById("rmCity");
   const cityLink = document.getElementById("rmCityLink");
-  let key = store.get("ramadanCity", "dubai");
+  let key = new URLSearchParams(location.search).get("city") || store.get("ramadanCity", "dubai");
   if (!CITIES[key]) key = "dubai";
   let timings = null, timer = 0, hijri = null;
 
@@ -187,6 +187,9 @@
     if (reset) reset.hidden = !st.done.length && !st.round;
     renderToday();
   }
+
+  root.querySelectorAll("[data-rm-share]").forEach(a =>
+    a.addEventListener("click", () => track("ramadan_share_whatsapp", { city: a.dataset.rmShare })));
 
   render(false);
   loadTimes();

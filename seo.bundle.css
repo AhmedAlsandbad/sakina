@@ -300,6 +300,13 @@ html[lang="en"] .box>.sp .sp-state,html[lang="en"] .box>.sp .sp-live{line-height
 .rm-city{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 2px}
 .rm-city label{font-size:var(--fs-sm);color:var(--dim)}
 .rm-city select{min-height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);font:inherit}
+.rm-city-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:10px 0}
+.rm-city-card{border:1px solid var(--rule);border-radius:16px;padding:14px;background:var(--panel)}
+.rm-city-card h3{margin:0 0 2px}
+.rm-card-date,.rm-card-method{font-size:.82rem;margin:2px 0 8px}
+.rm-city-card .times{grid-template-columns:repeat(2,1fr)}
+.rm-card-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 0}
+.rm-card-actions .chip{min-height:44px;display:inline-flex;align-items:center}
 .rm-times .times{grid-template-columns:repeat(4,1fr)}
 @media (max-width:560px){.rm-times .times{grid-template-columns:repeat(2,1fr)}}
 .rm-plan{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}

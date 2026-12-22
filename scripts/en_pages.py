@@ -1573,6 +1573,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
               "that keeps your progress on your device with no account, and Ramadan adhkar and duas.</p>",
         body=('<div id="ramadanApp">'
               '<section class="box rm-times"><h2>Suhoor and iftar times today</h2>'
+              '<div id="rmCitiesStatic"></div>'
               '<div class="rm-city"><label for="rmCity">City</label>'
               '<select id="rmCity"><option value="dubai">Dubai</option></select></div>'
               '<div class="muted" id="rmStatus">Loading today\'s times…</div>'
