@@ -8,7 +8,9 @@ ROOT = Path(__file__).resolve().parent.parent
 
 CHECKS = {
     "verse-card.js": ["data-whatsapp", "data-x", "square", "deepUrl", "#ayah-",
-                      "صدقة جارية", "Sadaqah jariyah", "wa.me", "twitter.com/intent"],
+                      "صدقة جارية", "Sadaqah jariyah", "wa.me", "twitter.com/intent",
+                      "emerald", "dawnlight", "minimal", "data-trans", "data-reciter",
+                      "quran-text-en", "safeZone", "vc-swap"],
     "seo-core.js": ["ayah-share-bar", "loadVerseCard", "source: \"surah_page\""],
     "mushaf.js": ["mrShareAyah", "mr-share-row", "source: \"mushaf\""],
     "player-text.js": ["pt-share", "shareActiveAyah", "source: \"player\""],
