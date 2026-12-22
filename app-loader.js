@@ -81,7 +81,7 @@
     if (document.documentElement.hasAttribute("data-sakina-css-bundle")) return; // included in app.bundle.css
     var l = document.createElement("link");
     l.rel = "stylesheet";
-    l.href = "/ui-refresh.css?v=08dbc9d4";
+    l.href = "/ui-refresh.css?v=cc812ae5";
     l.dataset.sakinaUiRefresh = "1";
     document.head.appendChild(l);
   }
@@ -115,7 +115,7 @@
     // same gating pattern as smart-audio (#audio) and media-session above.
     var isHome = !!document.getElementById("sheet");
     if (!document.querySelector('script[data-sakina-pwa]')) queueScript("/pwa.js?v=4d0d49d5", "sakinaPwa");
-    if (isHome && !document.querySelector('script[data-sakina-ui-refresh]')) queueScript("/ui-refresh.js?v=49320742", "sakinaUiRefresh");
+    if (isHome && !document.querySelector('script[data-sakina-ui-refresh]')) queueScript("/ui-refresh.js?v=2cb786aa", "sakinaUiRefresh");
     // Non-critical modules (reminders, UX extras, smart audio cache) wait for
     // idle time or first interaction so they never compete with first paint
     // or with the audio stream on slow connections.
@@ -124,7 +124,7 @@
       if (deferred) return; deferred = true;
       queueScript("/push-config.js?v=15781e39");
       if (!document.querySelector('script[data-sakina-reminders]')) queueScript("/reminders.js?v=6d0e725f", "sakinaReminders");
-      if (isHome && !document.querySelector('script[data-sakina-ux]')) queueScript("/ux-enhancements.js?v=e813db0b", "sakinaUx");
+      if (isHome && !document.querySelector('script[data-sakina-ux]')) queueScript("/ux-enhancements.js?v=4f33dcd2", "sakinaUx");
       if (document.getElementById("audio") && !document.querySelector('script[data-sakina-smart-audio]')) {
         queueScript("/smart-audio-cache.js?v=4218a866", "sakinaSmartAudio");
       }

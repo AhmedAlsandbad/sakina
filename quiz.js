@@ -421,7 +421,7 @@
       '<div class="quiz-card quiz-welcome"><p class="quiz-hello">' + T.welcome + '</p>' +
       '<div class="quiz-stats"><span><strong>' + num(state.streak) + '</strong> ' + T.streak + '</span>' +
       '<span><strong>' + num(state.best) + '</strong> ' + T.best + "</span></div>" +
-      '<div class="quiz-goal"><span>' + T.goal + ": " + num(state.dayCount) + " / " + num(GOAL) + " " + T.questions + "</span>" +
+      '<div class="quiz-goal"><span>' + T.goal + ": " + num(state.dayCount) + (EN ? " / " : " من ") + num(GOAL) + " " + T.questions + "</span>" +
       '<div class="quiz-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div></div></div>' +
       dueHtml +
       '<div class="quiz-card"><p class="quiz-label">' + T.scope + "</p>" + chips("scope", T.scopes, p.scope) +

@@ -210,3 +210,5 @@ html body.mr-immersive .mr .mr-bar,body.mr-immersive .mr-bar{margin-inline:auto!
 .mr-ayah:not(.is-shown)::after{content:"";position:absolute;inset-inline-end:12px;top:50%;width:8px;height:8px;border-radius:50%;background:var(--gold);opacity:.65;transform:translateY(-50%)}
 .mr-hide-panel{scroll-margin-top:calc(var(--header-h,64px) + 12px)}
 @media (prefers-reduced-motion:reduce){.mr-ayah span{transition:none}}
+
+.mr-panel{scroll-margin-top:calc(76px + env(safe-area-inset-top,0px))}

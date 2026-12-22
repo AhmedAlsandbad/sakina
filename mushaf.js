@@ -268,7 +268,7 @@
     p.hidden = !open;
     btn.setAttribute("aria-expanded", String(open));
     if (open) {
-      p.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      p.scrollIntoView({ block: "start", behavior: "smooth" });
       if (id === "#mrIndexPanel") {
         var on = p.querySelector(".mr-index button.on");
         if (on) setTimeout(function () { on.scrollIntoView({ block: "center" }); }, 60);

@@ -22,3 +22,9 @@
 @media (max-width:560px){.wird-week{grid-template-columns:repeat(4,1fr)}
   .wird-head{flex-direction:column;text-align:center}}
 @media (prefers-reduced-motion:reduce){.wird-ring-fg,.wird-day{transition:none}}
+
+/* 2026-12-22: start-juz select was a narrow pill floating at the edge */
+.wird-select{width:100%;box-sizing:border-box}
+#wirdApp .quiz-chips{display:grid;grid-template-columns:1fr 1fr}
+#wirdApp .quiz-chip{text-align:center}
+@media(max-width:600px){#wirdApp .quiz-chips .quiz-chip:nth-child(3){grid-column:span 2}}
