@@ -924,3 +924,31 @@ html .toast{bottom:calc(var(--dock-h,74px) + 64px + env(safe-area-inset-bottom,0
 .times .empty .link-btn,#pTimes .empty .link-btn{min-height:44px;padding:8px 18px}
 @media (prefers-reduced-motion:reduce){.handoff,html .toast{transition:none!important}}
 html[data-motion="reduce"] .handoff,html[data-motion="reduce"] .toast{transition:none!important}
+
+/* المجلس-inspired design pass (borrowed patterns, Sakina identity):
+   dark-green/gold featured banner, gold-framed reciter cards, pill
+   search, ornamented section headers, gold follow button. No assets
+   or code copied; colours stay Sakina's green/gold in both themes. */
+.mushaf-entry{background:linear-gradient(135deg,#0d3b2e,#14532d 55%,#0d3b2e);border-color:color-mix(in srgb,var(--gold) 65%,transparent);box-shadow:0 14px 34px -18px rgba(13,59,46,.75);padding:18px}
+.mushaf-entry-copy b{color:#e9c979;font-size:1.25rem}
+.mushaf-entry-copy small{color:rgba(237,233,221,.82)}
+.mushaf-entry-art{background:rgba(233,201,121,.14);border-color:rgba(233,201,121,.45);color:#e9c979}
+.mushaf-entry-go{color:#e9c979}
+html .rec-card{border:1px solid color-mix(in srgb,var(--gold) 38%,var(--rule));border-radius:18px;padding:8px 8px 10px;background:var(--panel);box-shadow:0 10px 24px -18px rgba(0,0,0,.45)}
+html .rec-art{border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:13px}
+html .rec-card b{margin-top:8px}
+html .search{border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 35%,var(--rule));box-shadow:0 8px 22px -16px rgba(0,0,0,.4)}
+html .search input{border-radius:999px}
+html .rec-shelf .group-h::before,html #calmShelf .group-h::before{content:"◆";color:var(--gold);font-size:.62rem}
+html .rec-shelf .group-h,html #calmShelf .group-h{font-family:var(--f-display);font-size:1.08rem;color:var(--gold)}
+#followRec{margin-top:8px;border-color:color-mix(in srgb,var(--gold) 55%,var(--rule));color:var(--gold);font-weight:600}
+#followRec[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink)}
+#recFilters{margin:10px 0 2px}
+.q-greet{font-family:var(--f-display);color:var(--gold);font-size:1.05rem;margin:2px 2px 10px}
+@media(prefers-reduced-motion:reduce){.mushaf-entry{box-shadow:none}}
+body #v-quran>.q-greet{order:1;margin-top:14px}
+body #v-quran>.q-intro{order:1}
+#qPick .list-tools{flex-wrap:wrap}
+#recFilters{order:3;flex:1 1 100%;display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+#recFilters .chip{flex:none}
+#recFilters .chip[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}

@@ -97,7 +97,7 @@ let toastT;
 function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2400); }
 
 const favs = store.get("favorites", {});
-let radioFavOnly = false, recFavOnly = false;
+let radioFavOnly = false, recFavOnly = false, recFilter = "all";
 function isFavorite(kind, id) { return Array.isArray(favs[kind]) && favs[kind].includes(String(id)); }
 function favoriteButton(kind, id, name) {
   const on = isFavorite(kind, id);
@@ -1020,6 +1020,9 @@ $("#radSearch").addEventListener("input", debounce(e => { const q = e.target.val
 $("#radMore").onclick = () => { radShown += 60; renderRadios(); };
 $("#radFavOnly").onclick = e => { radioFavOnly = !radioFavOnly; e.currentTarget.setAttribute("aria-pressed", radioFavOnly); radShown = 12; renderRadios(); };
 $("#recFavOnly").onclick = e => { recFavOnly = !recFavOnly; e.currentTarget.setAttribute("aria-pressed", recFavOnly); recShown = 25; renderRecs(); };
+if ($("#recFilters")) $("#recFilters").onclick = e => { const b = e.target.closest("[data-rec-filter]"); if (!b) return;
+  recFilter = b.dataset.recFilter; $$("#recFilters .chip").forEach(c => c.setAttribute("aria-pressed", String(c === b)));
+  recShown = 25; renderRecs(); };
 $("#radList").onclick = e => { const f = e.target.closest("[data-fav-kind]"); if (f) { toggleFavorite(f.dataset.favKind, f.dataset.favId); if (f.dataset.favKind === "station") { const tile = $("#stations").querySelector(`[data-fav-kind="station"][data-fav-id="${CSS.escape(f.dataset.favId)}"]`); const s = STATIONS.find(x => x.id === f.dataset.favId); if (tile && s) tile.outerHTML = favoriteButton("station", s.id, s.full); } renderRadios(); return; } const st = e.target.closest("[data-fav-station]"); if (st) { const s = STATIONS.find(x => x.id === st.dataset.favStation); if (s) { store.set("lastStation", s.id); if (P.cur && P.cur.key === "st:" + s.id) toggle(); else play(stationItem(s)); } return; } const b = e.target.closest("[data-rad]"); if (!b) return;
   const r = RADIOS.find(x => String(x.id) === b.dataset.rad);
   if (P.cur && P.cur.key === "rad:" + r.id) { toggle(); return; }
@@ -1195,6 +1198,8 @@ function updateShelfVisibility() {
   const searching = !!norm($("#recSearch").value) || recFavOnly;
   SHELVES.forEach(s => { $(s.shelf).hidden = searching || !$(s.rail).children.length; });
   $("#picksShelf").hidden = searching || !$("#picksRail").children.length;
+  if ($("#newShelf")) $("#newShelf").hidden = searching || !$("#newRail").children.length;
+  if ($("#followShelf")) $("#followShelf").hidden = searching || !$("#followRail").children.length;
   $("#calmShelf").hidden = searching || !$("#calmRail").children.length;
   if ($("#surahShelf")) $("#surahShelf").hidden = searching || !$("#surahRail").children.length;
   const cc = $("#continueCard");
@@ -1217,6 +1222,19 @@ function renderPicks() {
   const shown = picks.slice(0, 12);
   picksIds = new Set(shown.map(({ r }) => r.id));
   $("#picksRail").innerHTML = shown.map(({ r, why }) => recCard(r, why)).join("");
+  /* «أحدث الإضافات» (borrowed shelf idea): reciters added to Sakina most
+     recently, matched by name; «من تتابعهم»: followed = favorite reciters,
+     local only, no account. */
+  const NEW_NAMES = ["الشحات محمد أنور", "محمود الخشت", "حجاج الهنداوي", "محمد أحمد حسن",
+    "أحمد الرزيقي", "محمد عبد العزيز حصان", "كامل يوسف البهتيمي", "راغب مصطفى غلوش", "أبو العينين شعيشع"];
+  if ($("#newRail")) $("#newRail").innerHTML = NEW_NAMES.map(name => {
+    const r = RECITERS.find(x => tight(x.name) === tight(name));
+    return r ? recCard(r, "أُضيف حديثًا · " + surahSub(r)) : "";
+  }).join("");
+  if ($("#followRail")) $("#followRail").innerHTML = (favs.reciter || []).map(id => {
+    const r = RECITERS.find(x => x.id === +id);
+    return r ? recCard(r, "تتابعه · " + surahSub(r)) : "";
+  }).join("");
 }
 let continueProbeUrl = "";
 function renderContinueCard() {
@@ -1373,12 +1391,16 @@ function renderRecs() {
     return;
   }
   updateShelfVisibility();
-  let list = RECITERS.filter(r => (!recFavOnly || isFavorite("reciter", r.id)) && matches(q, r.name));
+  let list = RECITERS.filter(r => (!recFavOnly || isFavorite("reciter", r.id)) && matches(q, r.name)
+    && (recFilter === "all"
+      || (recFilter === "full" && r.moshaf.some(m => m.list.length >= 114))
+      || (recFilter === "clips" && r.moshaf.some(m => m.type === "تلاوات مختارة"))
+      || (recFilter === "pioneers" && SHELVES[1].ids.includes(r.id))));
   $("#recCount").textContent = ard(list.length) + " قارئ";
   /* shelf members live on their shelf in the default view (no visible
      duplication in the rail or the list); search and favorites still
      find them in the list */
-  if (!q && !recFavOnly) list = list.filter(r => !calmIds.has(r.id) && !shelfIds.has(r.id) && !picksIds.has(r.id));
+  if (!q && !recFavOnly && recFilter === "all") list = list.filter(r => !calmIds.has(r.id) && !shelfIds.has(r.id) && !picksIds.has(r.id));
   let fam = [];
   if (q) list.sort((a, b) => (tight(b.name).startsWith(q.replace(/\s+/g, "")) - tight(a.name).startsWith(q.replace(/\s+/g, ""))) || ((a.fam < 0 ? 99 : a.fam) - (b.fam < 0 ? 99 : b.fam)));
   else { fam = list.filter(r => r.fam >= 0).sort((a, b) => a.fam - b.fam).slice(0, 12); const featured = new Set(fam.map(r => r.id)); list = list.filter(r => !featured.has(r.id)); }
@@ -1449,6 +1471,10 @@ function openReciter(id, moshafId, fromPop) {
   if (avSlug) av.innerHTML = `<img src="/reciters/photos/${avSlug}.webp" alt="صورة القارئ ${esc(r.name)}" width="96" height="96" decoding="async">`;
   else av.textContent = monogram(r.name);
   $("#recName").textContent = r.name;
+  const fb = $("#followRec");
+  if (fb) { const on = isFavorite("reciter", r.id);
+    fb.setAttribute("aria-pressed", String(on));
+    fb.textContent = on ? "تتابعه ✓" : "متابعة القارئ"; }
   /* Identical labels (صابر عبدالحكم has two distinct حفص · مرتل recordings)
      get an ordinal so no two chips read the same. */
   const labelCounts = {};
@@ -1479,6 +1505,12 @@ $("#moshafChips").onclick = e => { const b = e.target.closest("[data-ms]"); if (
   if (curMoshaf) track("moshaf_select", { reciter: curRec.name, riwaya: curMoshaf.rw, moshaf_type: curMoshaf.type || "" });
   $$("#moshafChips .chip").forEach(c => c.setAttribute("aria-pressed", c === b)); renderSuras(); };
 function closeReciter() { $("#qReciter").hidden = true; $("#qPick").hidden = false; store.set("quranOpen", false); $("#suraSearch").value = ""; refreshShelves(); }
+if ($("#followRec")) $("#followRec").onclick = () => { if (!curRec) return;
+  toggleFavorite("reciter", curRec.id); refreshShelves();
+  const on = isFavorite("reciter", curRec.id);
+  $("#followRec").setAttribute("aria-pressed", String(on));
+  $("#followRec").textContent = on ? "تتابعه ✓" : "متابعة القارئ";
+  track("follow_reciter", { reciter: curRec.name, following: on }); };
 $("#qBack").onclick = () => { if (history.state && history.state.rec) history.back(); else closeReciter(); };
 function suraItem(m, rec, n) {
   return { kind: "file", key: `q:${m.id}:${n}`, title: "سورة " + (SUWAR[n] || n), sub: rec.name, eyebrow: m.rw + (m.type ? " · " + m.type : ""),
