@@ -158,6 +158,9 @@
           const i = list.indexOf(number), n = list[i + delta];
           if (!n) return;
           number = n; src = base + String(n).padStart(3, "0") + ".mp3";
+          // Share must follow the surah actually playing, not the page's
+          // canonical (advance swaps audio in place). Hub page always exists.
+          a.dataset.sharePath = (EN ? "/en/surahs/" : "/surahs/") + ["al-fatiha","al-baqarah","aal-e-imran","an-nisa","al-maidah","al-anam","al-araf","al-anfal","at-tawba","yunus","hud","yusuf","ar-rad","ibrahim","al-hijr","an-nahl","al-isra","al-kahf","maryam","taha","al-anbiya","al-hajj","al-muminun","an-nur","al-furqan","ash-shuara","an-naml","al-qasas","al-ankabut","ar-rum","luqman","as-sajdah","al-ahzab","saba","fatir","ya-sin","as-saffat","sad","az-zumar","ghafir","fussilat","ash-shura","az-zukhruf","ad-dukhan","al-jathiyah","al-ahqaf","muhammad","al-fath","al-hujurat","qaf","adh-dhariyat","at-tur","an-najm","al-qamar","ar-rahman","al-waqiah","al-hadid","al-mujadila","al-hashr","al-mumtahanah","as-saff","al-jumuah","al-munafiqun","at-taghabun","at-talaq","at-tahrim","al-mulk","al-qalam","al-haqqah","al-maarij","nuh","al-jinn","al-muzzammil","al-muddaththir","al-qiyamah","al-insan","al-mursalat","an-naba","an-naziat","abasa","at-takwir","al-infitar","al-mutaffifin","al-inshiqaq","al-buruj","at-tariq","al-ala","al-ghashiyah","al-fajr","al-balad","ash-shams","al-layl","ad-duha","ash-sharh","at-tin","al-alaq","al-qadr","al-bayyinah","az-zalzalah","al-adiyat","al-qariah","at-takathur","al-asr","al-humazah","al-fil","quraysh","al-maun","al-kawthar","al-kafirun","an-nasr","al-masad","al-ikhlas","al-falaq","an-nas"][n - 1] + "/";
           title = SURAH + (names[n] || ard(n)) + (reciterName ? BY + reciterName : "");
           next.textContent = NEXT; retried = false;
           if (current && current !== a) current.pause(); current = a;
@@ -341,7 +344,8 @@
     .filter(a => !isLive(a.getAttribute("src") || ""));
   const shareUrl = () => {
     const canonical = document.querySelector('link[rel="canonical"]');
-    const url = new URL(canonical ? canonical.href : location.pathname, location.origin);
+    const sharePath = fileAudios.length === 1 && fileAudios[0].dataset.sharePath;
+    const url = new URL(sharePath || (canonical ? canonical.href : location.pathname), location.origin);
     if (fileAudios.length === 1 && fileAudios[0].currentTime >= 5) {
       url.searchParams.set("t", String(Math.floor(fileAudios[0].currentTime)));
     }
