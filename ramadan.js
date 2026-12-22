@@ -94,7 +94,7 @@
       const d = j && j.data;
       if (!d || !d.timings) throw new Error("invalid-response");
       hijri = d.date && d.date.hijri;
-      const hText = hijri ? (EN ? `${hijri.day} ${hijri.month && hijri.month.en ? hijri.month.en : ""} ${hijri.year} AH` : `${ar(hijri.day)} ${hijri.month && hijri.month.ar ? hijri.month.ar : ""} ${ar(hijri.year)} هـ`) : "";
+      const hText = hijri ? (EN ? `${hijri.day} ${hijri.month && hijri.month.en ? hijri.month.en : ""} ${hijri.year} AH (Umm al-Qura calendar)` : `${ar(hijri.day)} ${hijri.month && hijri.month.ar ? hijri.month.ar : ""} ${ar(hijri.year)} هـ (تقويم أم القرى)`) : "";
       status.textContent = (hText ? hText + " · " : "") + (EN ? "Today's times in " + cfg.nameEn : "مواعيد اليوم في " + cfg.name);
       times.innerHTML = SLOTS.map(([k, n, ne]) => `<div class="time" data-p="${k}"><b>${EN ? ne : n}</b><span>${to12(d.timings[k])}</span><small class="left" aria-live="off"></small></div>`).join("");
       timings = d.timings;

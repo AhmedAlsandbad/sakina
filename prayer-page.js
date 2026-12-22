@@ -261,10 +261,10 @@
       const dateBits = [];
       if (EN) {
         if (g) dateBits.push(`${g.day} ${GREG_EN[(+(g.month && g.month.number) || 0) - 1] || ""} ${g.year}`.replace(/\s+/g, " "));
-        if (h) dateBits.push(`${h.day} ${h.month && h.month.en ? h.month.en : ""} ${h.year} AH`.replace(/\s+/g, " "));
+        if (h) dateBits.push(`${h.day} ${h.month && h.month.en ? h.month.en : ""} ${h.year} AH (Umm al-Qura calendar)`.replace(/\s+/g, " "));
         status.textContent = dateBits.join(" · ") || `Today's prayer times in ${cityName}`;
       } else {
-        if (h) dateBits.push(`${ard(h.day)} ${h.month && h.month.ar ? h.month.ar : ""} ${ard(h.year)} هـ`);
+        if (h) dateBits.push(`${ard(h.day)} ${h.month && h.month.ar ? h.month.ar : ""} ${ard(h.year)} هـ (تقويم أم القرى)`);
         if (g) dateBits.push(`${ard(g.day)} ${GREG_AR[(+(g.month && g.month.number) || 0) - 1] || ""} ${ard(g.year)} م`.replace(/\s+/g, " "));
         status.textContent = dateBits.join("، الموافق ") || `مواقيت اليوم في ${cfg.name}`;
       }
@@ -281,8 +281,8 @@
         : `مواقيت الصلاة في ${cfg.name} اليوم${g ? `، ${ard(g.day)} ${GREG_AR[(+(g.month && g.month.number) || 0) - 1] || ""} ${ard(g.year)} م` : ""}: `
           + prayers.map(([k, n]) => `${n} ${to12(d.timings[k])}`).join("، و") + `، بطريقة حساب ${methodName[cfg.method]}.`;
       const note = document.querySelector(".seo-content .box .muted:last-child");
-      if (note && EN && /calculated|method/i.test(note.textContent)) note.textContent = `Calculation method: ${method()}${cfg.school === 1 ? ", with Asr calculated by the Hanafi school" : ""}. Times may differ by a minute or two from the official calendar or your local mosque's adhan.`;
-      else if (note && /تُحسب|تحسب|طريقة/.test(note.textContent)) note.textContent = `طريقة الحساب: ${methodName[cfg.method]}${cfg.school === 1 ? "، وتُحسب صلاة العصر بالمذهب الحنفي" : ""}. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي أو أذان المسجد القريب.`;
+      if (note && EN && /calculated|method/i.test(note.textContent)) note.textContent = `Calculation method: ${method()}${cfg.school === 1 ? ", with Asr calculated by the Hanafi school" : ""}. Hijri dates use the Umm al-Qura calendar. Times may differ by a minute or two from the official calendar or your local mosque's adhan.`;
+      else if (note && /تُحسب|تحسب|طريقة/.test(note.textContent)) note.textContent = `طريقة الحساب: ${methodName[cfg.method]}${cfg.school === 1 ? "، وتُحسب صلاة العصر بالمذهب الحنفي" : ""}. التاريخ الهجري بتقويم أم القرى. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي أو أذان المسجد القريب.`;
     } catch (e) {
       timings = null; hero.hidden = true;
       if (summary) summary.hidden = true;  // yesterday's line would be wrong now
@@ -315,13 +315,13 @@
       if (!days.length) throw new Error("empty");
       const hasSunrise = days.some(d => d.timings && d.timings.Sunrise);
       const cols = hasSunrise ? [prayers[0], ["Sunrise", EN ? "Sunrise" : "الشروق"], ...prayers.slice(1)] : prayers;
-      const head = (EN ? "<tr><th>Day</th><th>Hijri</th>" : "<tr><th>اليوم</th><th>هجري</th>") + cols.map(([, n]) => `<th>${n}</th>`).join("") + "</tr>";
+      const head = (EN ? "<tr><th>Day</th><th>Hijri (Umm al-Qura)</th>" : "<tr><th>اليوم</th><th>هجري (أم القرى)</th>") + cols.map(([, n]) => `<th>${n}</th>`).join("") + "</tr>";
       const rows = days.map(d => {
         const g = d.date && d.date.gregorian, h = d.date && d.date.hijri;
         const cells = cols.map(([k]) => `<td>${d.timings[k] ? to12(d.timings[k]) : "—"}</td>`).join("");
         return `<tr><td>${ard(g ? g.day : "")}</td><td>${ard(h ? h.day : "")} ${h && h.month ? (EN ? h.month.en : h.month.ar) : ""}</td>${cells}</tr>`;
       }).join("");
-      monthlyBox.innerHTML = `<div class="monthly-wrap"><table class="monthly"><thead>${head}</thead><tbody>${rows}</tbody></table></div><p class="muted">${EN ? `Calculation method: ${method()}${cfg.school === 1 ? ", with Asr calculated by the Hanafi school" : ""}. Times may differ by a minute or two from the official local calendar.` : `طريقة الحساب: ${methodName[cfg.method]}${cfg.school === 1 ? "، وتُحسب صلاة العصر بالمذهب الحنفي" : ""}. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي المحلي.`}</p>`;
+      monthlyBox.innerHTML = `<div class="monthly-wrap"><table class="monthly"><thead>${head}</thead><tbody>${rows}</tbody></table></div><p class="muted">${EN ? `Calculation method: ${method()}${cfg.school === 1 ? ", with Asr calculated by the Hanafi school" : ""}. Hijri dates use the Umm al-Qura calendar. Times may differ by a minute or two from the official local calendar.` : `طريقة الحساب: ${methodName[cfg.method]}${cfg.school === 1 ? "، وتُحسب صلاة العصر بالمذهب الحنفي" : ""}. التاريخ الهجري بتقويم أم القرى. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي المحلي.`}</p>`;
     } catch (e) {
       monthlyLoaded = false;
       monthlyBox.innerHTML = EN ? '<p class="muted">Couldn\'t load this month\'s table right now. Close the section and open it again to retry.</p>'

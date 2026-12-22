@@ -59,7 +59,7 @@ def city_parts(city: str, entry: dict) -> dict:
         "wd": WEEKDAY_AR[g.weekday()],
         "dm": f"{ard(g.day)} {GREG_AR[g.month - 1]}",
         "dmy": f"{ard(g.day)} {GREG_AR[g.month - 1]} {ard(g.year)}",
-        "hijri": f"{ard(h['day'])} {h['month_ar']} {ard(h['year'])} هـ",
+        "hijri": f"{ard(h['day'])} {h['month_ar']} {ard(h['year'])} هـ (تقويم أم القرى)",
         "list": "، ".join(f"{n} {t[k]}" for k, n in PRAYERS),
         "list_and": "، و".join(f"{n} {t[k]}" for k, n in PRAYERS),
         "city": city,
@@ -97,7 +97,7 @@ def cards(p: dict) -> str:
 def month_table(entry: dict, method: str, school: int = 0) -> str:
     has_sunrise = any("Sunrise" in d["timings"] for d in entry["days"])
     cols = [PRAYERS[0], ("Sunrise", "الشروق"), *PRAYERS[1:]] if has_sunrise else list(PRAYERS)
-    head = "<tr><th>اليوم</th><th>هجري</th>" + "".join(f"<th>{n}</th>" for _, n in cols) + "</tr>"
+    head = "<tr><th>اليوم</th><th>هجري (أم القرى)</th>" + "".join(f"<th>{n}</th>" for _, n in cols) + "</tr>"
     rows = []
     for d in entry["days"]:
         cur = ' aria-current="date"' if d["date"] == entry["date"] else ""
@@ -106,8 +106,8 @@ def month_table(entry: dict, method: str, school: int = 0) -> str:
                     f"<td>{ard(d['hijri']['day'])} {html.escape(d['hijri']['month_ar'])}</td>{cells}</tr>")
     school_note = "، وتُحسب صلاة العصر بالمذهب الحنفي" if school == 1 else ""
     return (f'<div class="monthly-wrap"><table class="monthly"><thead>{head}</thead><tbody>{"".join(rows)}'
-            f'</tbody></table></div><p class="muted">طريقة الحساب: {method}{school_note}. قد تختلف المواعيد دقيقة أو دقيقتين '
-            f'عن التقويم الرسمي المحلي.</p>')
+            f'</tbody></table></div><p class="muted">طريقة الحساب: {method}{school_note}. التاريخ الهجري بتقويم أم القرى. '
+            f'قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي المحلي.</p>')
 
 
 def apply(data: dict) -> list[str]:
@@ -137,8 +137,8 @@ def apply(data: dict) -> list[str]:
         summary = (f'<p id="prayerSummary">مواقيت الصلاة في {p["city"]} اليوم، {p["wd"]} {p["dmy"]} م: '
                    f'{p["list_and"]}، بطريقة حساب {p["method"]}.</p>')
         school_note = "، وتُحسب صلاة العصر بالمذهب الحنفي" if entry.get("school") == 1 else ""
-        method_note = (f'<p class="muted">طريقة الحساب: {p["method"]}{school_note}. قد تختلف المواعيد دقيقة أو دقيقتين '
-                       f'عن التقويم الرسمي أو أذان المسجد القريب.</p>')
+        method_note = (f'<p class="muted">طريقة الحساب: {p["method"]}{school_note}. التاريخ الهجري بتقويم أم القرى. '
+                       f'قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي أو أذان المسجد القريب.</p>')
         body = body[:note.start()] + summary + status + method_note + body[note.end():]
         if MONTH_PH in body:  # Makkah and Madinah have no month section
             body = body.replace(MONTH_PH, f'<div id="monthlyTimes" data-month="{dd[3:]}">'

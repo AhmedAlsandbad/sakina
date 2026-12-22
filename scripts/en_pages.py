@@ -1113,7 +1113,7 @@ def prayer_prerender(slug: str, city: str):
                 f"Prayer times in {city} today, {dmy}: {listing}, with sunrise and qibla direction.",
                 f"Prayer times in {city} today: {listing}."), 160)
     h = today["hijri"]
-    status = f"{h['day']} {h['month_en']} {h['year']} AH · {dmy}"
+    status = f"{h['day']} {h['month_en']} {h['year']} AH (Umm al-Qura calendar) · {dmy}"
     dd = f"{g.day:02d}-{g.month:02d}-{g.year}"
     card_list = []
     for i, k in enumerate(PRAYER_EN):
@@ -1128,7 +1128,7 @@ def prayer_prerender(slug: str, city: str):
                f'{esc(listing)}.</p>')
     cols = [PRAYER_EN[0], "Sunrise", *PRAYER_EN[1:]] if any(
         "Sunrise" in d["timings"] for d in entry["days"]) else list(PRAYER_EN)
-    head = "<tr><th>Day</th><th>Hijri</th>" + "".join(f"<th>{k}</th>" for k in cols) + "</tr>"
+    head = "<tr><th>Day</th><th>Hijri (Umm al-Qura)</th>" + "".join(f"<th>{k}</th>" for k in cols) + "</tr>"
     rows = []
     for d in entry["days"]:
         cur = ' aria-current="date"' if d["date"] == entry["date"] else ""
@@ -1172,10 +1172,12 @@ def build_prayer(ctx: Ctx) -> list[dict]:
         cfg = city_cfg.get(slug, {})
         method_en = cfg.get("aladhan_method", {}).get("name_en", "")
         school_en = ", with Asr calculated by the Hanafi school" if cfg.get("school") == 1 else ""
-        method_note = (f"Calculation method: {esc(method_en)}{school_en}. Times may differ by a minute or two "
-                       "from the official calendar or your local mosque's adhan." if method_en else
-                       f"The times are calculated with the method Sakina uses for {esc(city)}, so they "
-                       "may differ slightly from the local calendar or the adhan of a nearby mosque.")
+        method_note = (f"Calculation method: {esc(method_en)}{school_en}. Hijri dates use the Umm al-Qura calendar. "
+                       "Times may differ by a minute or two from the official calendar or your local mosque's adhan."
+                       if method_en else
+                       f"The times are calculated with the method Sakina uses for {esc(city)}, and Hijri dates use the "
+                       "Umm al-Qura calendar, so they may differ slightly from the local calendar or the adhan of a "
+                       "nearby mosque.")
         # Medium/low-medium confidence in prayer-cities.json = no dedicated
         # AlAdhan method for this city; the Arabic pages already carry this
         # approximation note, the English twins now say it too.
@@ -1200,7 +1202,7 @@ def build_prayer(ctx: Ctx) -> list[dict]:
                 f'<section class="box"><h2>About prayer times in {esc(city)}</h2><p>This page shows today\'s five '
                 f'daily prayer times in {esc(city)}, {esc(country)}: Fajr, Dhuhr, Asr, Maghrib and Isha, in local '
                 'time. They are loaded when you open the page from the AlAdhan service using the city\'s '
-                'coordinates, together with today\'s Hijri date, so there is no fixed table that can go out of '
+                'coordinates, together with today\'s Hijri date (Umm al-Qura calendar), so there is no fixed table that can go out of '
                 f'date.</p>{approx_note}<details class="monthly-shell"><summary>Prayer times in {esc(city)} this month</summary>'
                 + month_box + '</details></section>'
                 f'<section class="box"><h2>Questions</h2><h3>Do the prayer times in {esc(city)} change every day?</h3>'
@@ -1244,9 +1246,11 @@ def build_misc(ctx: Ctx) -> list[dict]:
         ayahs = " ".join(f'{esc(a["text"])} ﴿{ar_num(a["n"])}﴾' for a in ctx.quran[s]["ayahs"] if a1 <= a["n"] <= a2)
         parts.append(f'<h3>{esc(title)} <small class="muted">({esc(ref)})</small></h3>'
                      f'<p class="quran" lang="ar" dir="rtl">{ayahs}</p>')
-    body = ('<section class="box"><h2>Verses and surahs of the ruqyah</h2><ul>'
+    body = ('<section class="box"><h2>Verses and surahs of the ruqyah</h2>'
+            '<p><a data-open-ar="1" href="/#ruqyah">Start the ruqyah in the Sakina player →</a></p><ul>'
             + "".join(f"<li>{esc(t)}</li>" for t, *_ in RUQYAH)
-            + '</ul><p><a data-open-ar="1" href="/#ruqyah">Start the ruqyah in the Sakina player →</a></p></section>'
+            + '</ul></section><p>Sakina has a ruqyah section that brings reading and listening together, with a choice of reciter '
+              'and repeat options, all on one page.</p>'
             '<section class="box"><h2>The ruqyah from the Quran, in Arabic</h2><p>The verses are read in this '
             'order, and the last three surahs (Al-Ikhlas, Al-Falaq and An-Nas) are repeated three times.</p>'
             + "".join(parts)
@@ -1261,8 +1265,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
         description="The ruqyah from the Holy Quran: Al-Fatiha, Ayat al-Kursi, the end of Al-Baqarah and the last "
                     "three surahs, in Arabic, with a player to listen and repeat.",
         h1="Ruqyah from the Quran: Read and Listen",
-        intro="<p>Sakina has a ruqyah section that brings reading and listening together, with a choice of reciter "
-              "and repeat options, all on one page.</p>",
+        intro="<p>Read and listen to the ruqyah, with a choice of reciter and repeat options.</p>",
         body=body, trail=[HOME_TRAIL, (None, "Ruqyah")],
         cta=CTA.format(text="The ruqyah with a reciter of your choice and repeat", href="/#ruqyah"),
         links=[("/en/", "Sakina Quran"), ("/en/radio/ruqyah/", "Ruqyah Radio"), ("/en/adhkar/", "Daily adhkar")],
@@ -1413,12 +1416,12 @@ def build_misc(ctx: Ctx) -> list[dict]:
         description="Quran memorization quiz (Hafs): complete the ayah, next ayah, mutashabihat. "
                     "One surah or juz, 5/10/20 questions, spaced review. Free, no account.",
         h1="Quran Memorization Quiz",
-        intro="<p>Test your hifz in the Hafs narration: complete the ayah, what is the next ayah, "
-              "in which surah is this ayah, and mutashabihat: ayahs with identical wording in different surahs. Choose Juz' Amma, the short surahs, the whole Quran, or one surah or one juz of your choice — "
-              "5, 10 or 20 questions a session, a daily goal and a day streak. Your mistakes return on a spaced-repetition schedule until you master them, and you can share your result as an image card. No account, no ads; your progress stays on "
-              "your device.</p>",
+        intro="<p>Test your hifz in the Hafs narration: complete the ayah, the next ayah, and mutashabihat.</p>",
         body=('<div id="quizApp"><p>Preparing the quiz…</p></div>'
-              '<section class="box"><h2>How the quiz works</h2><p>Questions are generated from the '
+              '<section class="box"><h2>How the quiz works</h2>'
+              '<p>The quiz also asks: in which surah is this ayah? Mutashabihat are ayahs with identical wording in different surahs. Choose Juz\' Amma, the short surahs, the whole Quran, or one surah or one juz of your choice — '
+              '5, 10 or 20 questions a session, a daily goal and a day streak. Your mistakes return on a spaced-repetition schedule until you master them, and you can share your result as an image card. No account, no ads; your progress stays on '
+              'your device.</p><p>Questions are generated from the '
               'Uthmani-script Quran text in the Hafs narration, from the Tanzil Project. '
               '"Next ayah" tests the sequence of your memorization, "complete the ayah" hides its last '
               'words, and "which surah?" tests placing the ayah. A repeat counter after each question '
@@ -1445,13 +1448,12 @@ def build_misc(ctx: Ctx) -> list[dict]:
         description="A weekly Quran wird (Hafs): one, three or seven juz a week, five pages a day, or a "
                     "surah a day, with a daily reminder. Free, no account.",
         h1="Weekly Quran Wird",
-        intro="<p>A simple weekly wird plan in the Hafs narration: choose one, three or seven juz "
-              "a week, five pages a day, or a surah a day. You get today's portion in Madinah "
-              "Mushaf pages, tick off finished days in the week view, and track a progress ring, "
-              "a repetition counter, a day streak shared with the memorization quiz, a shareable image card of your progress, and a daily wird reminder at a time you choose. No account, "
-              "no ads; your plan stays on your device.</p>",
+        intro="<p>A simple weekly wird plan in the Hafs narration: one, three or seven juz a week, five pages a day, or a surah a day.</p>",
         body=('<div id="wirdApp"><p>Preparing your wird…</p></div>'
-              '<section class="box"><h2>How the weekly wird works</h2><p>Pick the weekly amount and '
+              '<section class="box"><h2>How the weekly wird works</h2>'
+              '<p>You get today\'s portion in Madinah Mushaf pages, tick off finished days in the week view, and track a progress ring, '
+              'a repetition counter, a day streak shared with the memorization quiz, a shareable image card of your progress, and a daily wird reminder at a time you choose. No account, '
+              'no ads; your plan stays on your device.</p><p>Pick the weekly amount and '
               'where to start, and the wird is split over seven days in Madinah Mushaf pages (604 in '
               'all); each day opens its pages directly in the Mushaf. Mark the day done and the '
               'progress ring fills; use the repetition counter to fix what you memorized. A new week '
