@@ -13,7 +13,7 @@
    choice is remembered.
 
    api: window.sakinaVerseCard.open({
-     kind: "ayah" | "dhikr", lang: "ar" | "en",
+     kind: "ayah" | "dhikr", lang: "ar" | "en", surah, ayah, url,
      title,          // cartouche: «سورة الفتح» or «أذكار الصباح»
      text,           // Arabic text (ayah without its number, or the dhikr)
      num,            // ayah number, drawn in its ornate brackets
@@ -29,20 +29,31 @@
   if (window.sakinaVerseCard) return;
   var AR = "٠١٢٣٤٥٦٧٨٩";
   var ard = function (s) { return String(s).replace(/\d/g, function (d) { return AR[d]; }); };
+  var SLUGS = ["al-fatiha","al-baqarah","aal-e-imran","an-nisa","al-maidah","al-anam","al-araf","al-anfal","at-tawba","yunus","hud","yusuf","ar-rad","ibrahim","al-hijr","an-nahl","al-isra","al-kahf","maryam","taha","al-anbiya","al-hajj","al-muminun","an-nur","al-furqan","ash-shuara","an-naml","al-qasas","al-ankabut","ar-rum","luqman","as-sajdah","al-ahzab","saba","fatir","ya-sin","as-saffat","sad","az-zumar","ghafir","fussilat","ash-shura","az-zukhruf","ad-dukhan","al-jathiyah","al-ahqaf","muhammad","al-fath","al-hujurat","qaf","adh-dhariyat","at-tur","an-najm","al-qamar","ar-rahman","al-waqiah","al-hadid","al-mujadila","al-hashr","al-mumtahanah","as-saff","al-jumuah","al-munafiqun","at-taghabun","at-talaq","at-tahrim","al-mulk","al-qalam","al-haqqah","al-maarij","nuh","al-jinn","al-muzzammil","al-muddaththir","al-qiyamah","al-insan","al-mursalat","an-naba","an-naziat","abasa","at-takwir","al-infitar","al-mutaffifin","al-inshiqaq","al-buruj","at-tariq","al-ala","al-ghashiyah","al-fajr","al-balad","ash-shams","al-layl","ad-duha","ash-sharh","at-tin","al-alaq","al-qadr","al-bayyinah","az-zalzalah","al-adiyat","al-qariah","at-takathur","al-asr","al-humazah","al-fil","quraysh","al-maun","al-kawthar","al-kafirun","an-nasr","al-masad","al-ikhlas","al-falaq","an-nas"];
+  function deepUrl(c) {
+    if (c.url) return c.url;
+    if (c.surah >= 1 && c.surah <= 114 && c.ayah >= 1)
+      return "https://sakinaquran.net" + (c.lang === "en" ? "/en" : "") + "/surahs/" + SLUGS[c.surah - 1] + "/#ayah-" + c.ayah;
+    return "https://sakinaquran.net";
+  }
+  function shareText(c) {
+    return c.text + (c.num ? " ﴿" + ard(c.num) + "﴾" : "") + (c.count ? "\n(" + c.count + ")" : "") +
+      (c.lang === "en" && c.note ? "\n\n" + c.note : "") + "\n" + (c.ref ? "[" + c.ref + "]\n" : "") + deepUrl(c);
+  }
   var LOOKS = {
     dawn: { ar: "فجر", en: "Dawn", scene: true, sky: [[0, "#16244a"], [.42, "#40558f"], [.7, "#c98d8e"], [.86, "#f2bf8c"], [1, "#f8dcac"]], stars: 40, sunX: .62, sun: "rgba(255,236,190,.95)", sunMid: "rgba(255,200,150,.45)", sunR: 58, disc: "#fff1cf", haze: "rgba(255,226,196,.45)", hills: ["#7b6f97", "#4f4a77", "#26284a"], ink: "#fffdf6", accent: "#ffe3ae" },
     night: { ar: "ليل", en: "Night", scene: true, moon: true, sky: [[0, "#040816"], [.45, "#0c1838"], [.8, "#1d3264"], [1, "#2c4678"]], stars: 320, haze: "rgba(120,150,210,.28)", hills: ["#1c2c55", "#121f42", "#080f26"], ink: "#fffdf6", accent: "#f2d595" },
     dusk: { ar: "غروب", en: "Dusk", scene: true, sky: [[0, "#24183f"], [.38, "#5e3468"], [.64, "#bb5a5c"], [.8, "#ec8d56"], [1, "#f6bd73"]], stars: 25, sunX: .38, sun: "rgba(255,220,160,.95)", sunMid: "rgba(255,150,100,.45)", sunR: 80, disc: "#ffd89a", haze: "rgba(255,180,140,.4)", hills: ["#80425f", "#532a4b", "#2a1530"], ink: "#fffdf6", accent: "#ffd79c" },
     mushaf: { ar: "مصحف", en: "Mushaf", p1: "#fbf5e4", p2: "#efe1bf", edge: "rgba(120,84,30,.18)", ink: "#1f170b", note: "#4a3b22", band: "#1d5a45", band2: "#14443a", gold: "#c39645", goldL: "#e6c987", head: "#1d5a45", headInk: "#f4e0a8", sub: "#6e5630", dots: "rgba(110,80,30,.045)", pill: "rgba(29,90,69,.08)", medal: "#fbf5e4", glow: "rgba(255,252,240,.7)", lattice: "rgba(160,120,50,.09)", cart: "#174a3a" },
   };
-  var SIZES = { post: { ar: "منشور", en: "Post", w: 1080, h: 1350 }, story: { ar: "ستوري", en: "Story", w: 1080, h: 1920 } };
+  var SIZES = { square: { ar: "مربع", en: "Square", w: 1080, h: 1080 }, post: { ar: "منشور", en: "Post", w: 1080, h: 1350 }, story: { ar: "ستوري", en: "Story", w: 1080, h: 1920 } };
   var pref = { look: "dawn", size: "post", note: false };
   try { var sv = JSON.parse(localStorage.getItem("sakinaVerseCard2") || "{}"); if (LOOKS[sv.look]) pref.look = sv.look; if (SIZES[sv.size]) pref.size = sv.size; pref.note = !!sv.note; } catch (e) {}
   function savePref() { try { localStorage.setItem("sakinaVerseCard2", JSON.stringify(pref)); } catch (e) {} }
 
   var T = {
-    ar: { titleAyah: "صورة الآية", titleDhikr: "صورة الذكر", wait: "جارٍ تجهيز الصورة…", fail: "تعذّر تجهيز الصورة. حاول مرة أخرى.", share: "مشاركة", save: "حفظ الصورة", copy: "نسخ النص", copied: "نُسخ النص", copyFail: "تعذّر النسخ", look: "شكل الصورة", size: "مقاس الصورة", close: "إغلاق", hint: "الصورة بتتعمل على جهازك، ومفيش حاجة بتترفع." },
-    en: { titleAyah: "Ayah image", titleDhikr: "Dhikr image", wait: "Preparing the image…", fail: "Couldn't prepare the image. Please try again.", share: "Share", save: "Save image", copy: "Copy text", copied: "Text copied", copyFail: "Couldn't copy", look: "Look", size: "Size", close: "Close", hint: "The image is made on your device; nothing is uploaded." }
+    ar: { titleAyah: "صورة الآية", titleDhikr: "صورة الذكر", wait: "جارٍ تجهيز الصورة…", fail: "تعذّر تجهيز الصورة. حاول مرة أخرى.", share: "مشاركة", whatsapp: "واتساب", x: "X", save: "حفظ الصورة", copy: "نسخ النص", copied: "نُسخ النص", copyFail: "تعذّر النسخ", look: "شكل الصورة", size: "مقاس الصورة", close: "إغلاق", hint: "الصورة على جهازك ومفيش حاجة بتترفع. واتساب وX بيشاركوا النص والرابط، والصورة من «مشاركة» أو «حفظ»." },
+    en: { titleAyah: "Ayah image", titleDhikr: "Dhikr image", wait: "Preparing the image…", fail: "Couldn't prepare the image. Please try again.", share: "Share", whatsapp: "WhatsApp", x: "X", save: "Save image", copy: "Copy text", copied: "Text copied", copyFail: "Couldn't copy", look: "Look", size: "Size", close: "Close", hint: "Made on your device; nothing is uploaded. WhatsApp/X share text + link; use Share/Save for the image." }
   };
 
   /* ---------- drawing ---------- */
@@ -283,7 +294,10 @@
     ctx.globalAlpha = .82; arch(ctx, bx - 15, by - 2, 32, L.accent);
     ctx.textAlign = "right"; ctx.direction = "rtl"; ctx.font = "700 30px " + NF; ctx.fillStyle = "#fff"; ctx.fillText(bt, bx - 30 - gp, by);
     ctx.direction = "ltr"; ctx.font = "26px " + EF; ctx.fillText(ut, bx - 30 - gp - bww - gp, by);
-    ctx.textAlign = "center"; ctx.globalAlpha = 1;
+    ctx.textAlign = "center"; ctx.globalAlpha = .85; ctx.direction = en ? "ltr" : "rtl";
+    ctx.font = "700 24px " + NF; ctx.fillStyle = L.accent;
+    ctx.fillText(en ? "Sadaqah jariyah · share it" : "صدقة جارية · شاركها", W / 2, by + 40);
+    ctx.globalAlpha = 1;
     return cv;
   }
   function draw(c) {
@@ -397,7 +411,10 @@
     arch(ctx, bx - 15, by - 2, 34, L.gold);
     ctx.textAlign = "right"; ctx.direction = "rtl"; ctx.font = "700 30px " + NF; ctx.fillStyle = L.sub; ctx.fillText(bt, bx - 30 - gapB, by);
     ctx.direction = "ltr"; ctx.font = "26px " + EF; ctx.fillText(ut, bx - 30 - gapB - bww - gapB, by);
-    ctx.textAlign = "center"; ctx.globalAlpha = 1;
+    ctx.textAlign = "center"; ctx.globalAlpha = .9; ctx.direction = en ? "ltr" : "rtl";
+    ctx.font = "700 23px " + NF; ctx.fillStyle = L.sub;
+    ctx.fillText(en ? "Sadaqah jariyah · share it" : "صدقة جارية · شاركها", W / 2, by + 38);
+    ctx.globalAlpha = 1;
     return cv;
   }
 
@@ -430,12 +447,14 @@
     ov.innerHTML = '<div class="vc-sheet" role="dialog" aria-modal="true" aria-labelledby="vcTitle"><div class="vc-top"><h2 id="vcTitle">' + (c.kind === "dhikr" ? t.titleDhikr : t.titleAyah) + '</h2><button type="button" class="vc-x" aria-label="' + t.close + '">×</button></div>' +
       '<div class="vc-frame"><p class="vc-wait" role="status">' + t.wait + '</p><img alt="" hidden></div>' +
       '<div class="vc-opts">' + chips("look", LOOKS, lang) + chips("size", SIZES, lang) + noteChip + '</div>' +
-      '<div class="vc-acts"><button type="button" class="vc-chip vc-main" data-share hidden>' + t.share + '</button><button type="button" class="vc-chip" data-save>' + t.save + '</button><button type="button" class="vc-chip" data-copy>' + t.copy + '</button></div>' +
+      '<div class="vc-acts"><button type="button" class="vc-chip vc-main" data-share hidden>' + t.share + '</button><button type="button" class="vc-chip" data-whatsapp>' + t.whatsapp + '</button><button type="button" class="vc-chip" data-x>' + t.x + '</button><button type="button" class="vc-chip" data-save>' + t.save + '</button><button type="button" class="vc-chip" data-copy>' + t.copy + '</button></div>' +
       '<p class="vc-hint">' + t.hint + '</p></div>';
     ov.addEventListener("click", function (e) {
       if (e.target === ov || e.target.closest(".vc-x")) { close(); return; }
       var b = e.target.closest("button"); if (!b) return;
       if (b.hasAttribute("data-share")) share();
+      else if (b.hasAttribute("data-whatsapp")) social("whatsapp");
+      else if (b.hasAttribute("data-x")) social("x");
       else if (b.hasAttribute("data-save")) save();
       else if (b.hasAttribute("data-copy")) copy();
       else if (b.hasAttribute("data-note")) { pref.note = !pref.note; b.setAttribute("aria-pressed", String(pref.note)); savePref(); render(); }
@@ -484,7 +503,15 @@
   }
   function share() {
     var f = file(); if (!f) return;
-    navigator.share({ files: [f], title: cur.title, text: "https://sakinaquran.net" }).then(function () { fire(cur.kind + "_image_share"); }).catch(function () {});
+    navigator.share({ files: [f], title: cur.title, text: shareText(cur), url: deepUrl(cur) }).then(function () { fire(cur.kind + "_image_share", { method: "native" }); }).catch(function () {});
+  }
+  function social(method) {
+    if (!cur) return;
+    var txt = shareText(cur);
+    var href = method === "whatsapp" ? "https://wa.me/?text=" + encodeURIComponent(txt)
+      : "https://twitter.com/intent/tweet?text=" + encodeURIComponent(txt);
+    window.open(href, "_blank", "noopener,noreferrer");
+    fire(cur.kind + "_share", { method: method });
   }
   function toast(msg) {
     var tt = el("div"); tt.setAttribute("role", "status"); tt.textContent = msg;
@@ -493,8 +520,13 @@
   }
   function copy() {
     if (!cur) return;
-    var txt = cur.text + (cur.num ? " ﴿" + ard(cur.num) + "﴾" : "") + (cur.count ? "\n(" + cur.count + ")" : "") + (cur.lang === "en" && cur.note ? "\n\n" + cur.note : "") + "\n" + (cur.ref ? "[" + cur.ref + "]\n" : "") + "https://sakinaquran.net";
-    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { toast(t.copied); }).catch(function () { toast(t.copyFail); });
+    var txt = shareText(cur);
+    var done = function () { toast(t.copied); fire(cur.kind + "_share", { method: "copy" }); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(function () { toast(t.copyFail); });
+    else {
+      var ta = el("textarea"); ta.value = txt; ta.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(ta);
+      ta.select(); try { document.execCommand("copy") ? done() : toast(t.copyFail); } catch (e) { toast(t.copyFail); } ta.remove();
+    }
   }
   /* The card is set in Amiri / Amiri Quran. The app loads only Amiri Quran
      and the article pages load neither, so fetch both once here and wait

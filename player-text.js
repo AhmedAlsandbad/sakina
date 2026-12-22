@@ -30,7 +30,7 @@
   var TIMING_CACHE_MS = 7 * 24 * 3600e3; // mp3quran sends max-age=86400 + 7d SWR
 
   var open = false;
-  var panel = null, scrollEl = null, headEl = null, noteEl = null, resumeBtn = null;
+  var panel = null, scrollEl = null, headEl = null, noteEl = null, resumeBtn = null, shareBtn = null, curData = null, cardP = null;
   var curKey = "";          // code|surah|url of what the panel currently shows
   var entries = null;       // validated [[ayah,start_ms,end_ms],...] or null
   var firstStart = null;    // ayah -> first start_ms (tap-to-seek)
@@ -86,7 +86,12 @@
       resumeBtn.hidden = true;
       scrollToAyah(activeAyah, false);
     });
+    shareBtn = document.createElement("button");
+    shareBtn.type = "button"; shareBtn.className = "pt-share"; shareBtn.hidden = true;
+    shareBtn.textContent = "مشاركة الآية";
+    shareBtn.addEventListener("click", shareActiveAyah);
     head.appendChild(headEl);
+    head.appendChild(shareBtn);
     head.appendChild(resumeBtn);
 
     scrollEl = document.createElement("div");
@@ -124,6 +129,31 @@
     }, MANUAL_PAUSE_MS + 50);
   }
 
+  function loadCard() {
+    if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
+    return cardP || (cardP = new Promise(function (res, rej) {
+      var t = document.createElement("script"); t.src = "/verse-card.js?v=8be435e3"; t.async = true;
+      t.onload = function () { window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card")); };
+      t.onerror = function () { cardP = null; rej(new Error("card")); };
+      document.head.appendChild(t);
+    }));
+  }
+  function paintShareBtn() {
+    if (shareBtn) shareBtn.hidden = !(curData && activeAyah >= 1);
+  }
+  function shareActiveAyah() {
+    if (!curData || !(activeAyah >= 1)) return;
+    var n = curData.surah, a = activeAyah, text = curData.ayahs[a - 1];
+    if (!text) return;
+    if (a === 1 && n !== 1 && n !== 9) text = text.replace(/^بِسْمِ [^ ]+ [^ ]+ [^ ]+\s*/, "");
+    shareBtn.disabled = true;
+    loadCard().then(function (card) {
+      card.open({ kind: "ayah", lang: "ar", surah: n, ayah: a, title: "سورة " + curData.name,
+        text: text, num: a, quran: true, ref: curData.name + " · الآية " + ard(a),
+        file: "sakina-" + n + "-" + a,
+        track: function (name, p) { track(name, Object.assign({ surah: n, ayah: a, source: "player" }, p || {})); } });
+    }).catch(function () {}).finally(function () { shareBtn.disabled = false; });
+  }
   function onAyahTap(e) {
     if (!entries || !firstStart) return;
     var el = e.target.closest ? e.target.closest("[data-ayah]") : null;
@@ -168,6 +198,7 @@
   }
 
   function renderText(data) {
+    curData = data;
     ayahEls = {};
     activeAyah = null;
     activeIdx = -1;
@@ -313,6 +344,7 @@
     activeIdx = idx;
     if (ayah !== null && ayahEls[ayah]) ayahEls[ayah].classList.add("on");
     panel.dataset.activeAyah = ayah === null ? "" : String(ayah);
+    paintShareBtn();
     if (Date.now() >= pauseUntil) scrollToAyah(ayah, false);
   }
 
@@ -327,6 +359,7 @@
     var seq = ++reqSeq;
     entries = null;
     firstStart = null;
+    curData = null;
     activeAyah = null;
     activeIdx = -1;
     pauseUntil = 0;

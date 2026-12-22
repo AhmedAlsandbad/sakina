@@ -33,3 +33,7 @@
   .pt-ayah{transition:none}
 }
 html[data-motion="reduce"] .pt-ayah{transition:none}
+.pt-share{border:1px solid var(--gold);background:var(--gold);color:var(--gold-ink,#1f170b);border-radius:999px;padding:6px 16px;font:700 .82rem/1 inherit;cursor:pointer;min-height:44px}
+.pt-share[hidden]{display:none}
+.pt-share:disabled{opacity:.55;cursor:default}
+.pt-share:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
