@@ -74,10 +74,7 @@ HEAD_ASSETS = """<meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg?v={{v:/favicon.svg}}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v={{v:/apple-touch-icon.png}}">
 <link rel="manifest" href="/manifest.webmanifest">
-{preconnect}<link rel="preload" href="/fonts/readex-pro-400-arabic.woff2?v={{v:/fonts/readex-pro-400-arabic.woff2}}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/aref-ruqaa-700-arabic-subset.woff2?v={{v:/fonts/aref-ruqaa-700-arabic-subset.woff2}}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/amiri-700-arabic.woff2?v={{v:/fonts/amiri-700-arabic.woff2}}" as="font" type="font/woff2" crossorigin>
-{fonts}
+{preconnect}{preloads}{fonts}
 <link rel="stylesheet" href="/seo.bundle.css?v={{v:/seo.bundle.css}}" data-sakina-ui-refresh="1">
 {styles_extra}<link rel="stylesheet" href="/ui-part2.css?v={{v:/ui-part2.css}}">
 <script src="/analytics.js?v={{v:/analytics.js}}" defer></script>
@@ -389,7 +386,7 @@ LANG_JS = (
     'm={"#radio":"radio/","#quran":"quran/","#ruqyah":"ruqyah/","#adhkar":"adhkar/","#prayer":"prayer-times/"};'
     'if(u&&L==="en"&&/\\/en\\/$/.test(u)&&m[location.hash])u+=m[location.hash];'
     'if(u&&u!==location.href.split(/[?#]/)[0])location.replace(u)}'
-    'd.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[hreflang]");if(!a)return;'
+    'd.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[hreflang],a[data-open-ar]");if(!a)return;if(a.hasAttribute("data-open-ar")){try{s.setItem("sakina:langOnce","ar")}catch(x){}return}'
     'try{if(a.classList.contains("lang-switch"))localStorage.setItem("sakina:lang",a.hreflang);'
     'else if(a.hreflang!==h)s.setItem("sakina:langOnce",a.hreflang)}catch(x){}})})()}catch(e){}</script>')
 
@@ -419,10 +416,13 @@ def add_switch(header: str, switch: str) -> str:
 
 # Which bottom tab / top link is "current" for a page, by its first path
 # segment. Pages outside these sections (about, sources, sitemap...) mark none.
+# Reciter pages deliberately mark no dock tab: the dock has no reciters tab,
+# and highlighting "القرآن" there read as the wrong section. The top nav
+# still marks القرّاء.
 DOCK_SECTION = {"radio": "radio", "quran": "quran", "mushaf": "quran",
-                "surahs": "quran", "reciters": "quran", "ruqyah": "ruqyah",
+                "surahs": "quran", "ruqyah": "ruqyah",
                 "adhkar": "adhkar", "prayer-times": "prayer"}
-TOP_SECTION = {"mushaf": "quran"}
+TOP_SECTION = {"mushaf": "quran", "surahs": "surahs", "reciters": "reciters"}
 
 
 def mark_current(html: str, path: str) -> str:
@@ -434,11 +434,55 @@ def mark_current(html: str, path: str) -> str:
     if nav:
         html = html.replace(f'data-nav="{nav}">',
                             f'data-nav="{nav}" aria-current="page">', 1)
-    top = TOP_SECTION.get(seg, seg) if seg in DOCK_SECTION else None
+    top = TOP_SECTION.get(seg, seg if seg in DOCK_SECTION else None)
     if top:
         html = re.sub(r'(<nav class="tabs-top"[^>]*>.*?<a href="/' + prefix + re.escape(top)
                       + r'/")', r'\1 aria-current="page"', html, count=1, flags=re.S)
     return html
+
+
+def add_visible_faq(main_html: str, page: dict, en: bool) -> str:
+    """FAQPage schema must match visible content (Google policy): render any
+    schema Q/A pair whose question is not already in the page text."""
+    graph = page.get("schema", {}).get("@graph", []) if isinstance(page.get("schema"), dict) else []
+    pairs = []
+    for e in graph:
+        if e.get("@type") == "FAQPage":
+            for q in e.get("mainEntity", []):
+                ans = (q.get("acceptedAnswer") or {}).get("text", "")
+                if q.get("name") and ans:
+                    pairs.append((q["name"], ans))
+    if not pairs:
+        return main_html
+    text = html.unescape(re.sub(r"<[^>]+>", " ", main_html))
+    text = re.sub(r"\s+", " ", text)
+    missing = [(q, a) for q, a in pairs if re.sub(r"\s+", " ", q) not in text]
+    if not missing:
+        return main_html
+    heading = "Common questions" if en else "أسئلة شائعة"
+    sec = (f'<section class="box faq-visible"><h2>{heading}</h2>'
+           + "".join(f"<h3>{esc(q)}</h3><p>{esc(a)}</p>" for q, a in missing)
+           + "</section>")
+    if "</article>" in main_html:
+        return main_html.replace("</article>", sec + "</article>", 1)
+    return main_html + sec
+
+
+def preloads_for(page: dict, en: bool) -> str:
+    """Preload only fonts the first screen uses: English pages get the Latin
+    subsets (not the 87KB Arabic Amiri), app-style Arabic pages
+    (quiz/wird/progress) skip the Amiri heading preload."""
+    def link(f):
+        return (f'<link rel="preload" href="/fonts/{f}?v={{{{v:/fonts/{f}}}}}" '
+                'as="font" type="font/woff2" crossorigin>\n')
+    if en:
+        files = ["readex-pro-400-latin.woff2", "amiri-700-latin.woff2"]
+    elif page["path"] in ("memorization-quiz", "weekly-wird", "progress"):
+        files = ["readex-pro-400-arabic.woff2", "aref-ruqaa-700-arabic-subset.woff2"]
+    else:
+        files = ["readex-pro-400-arabic.woff2", "aref-ruqaa-700-arabic-subset.woff2",
+                 "amiri-700-arabic.woff2"]
+    return "".join(link(f) for f in files)
 
 
 def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = frozenset()) -> str:
@@ -504,7 +548,7 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
         f'<link rel="preconnect" href="{href}"{" crossorigin" if cors else ""}>\n'
         for href, cors in page["preconnect"])
     styles_extra = "".join(line + "\n" for line in page.get("styles_extra", ()))
-    assets = fill(HEAD_ASSETS.replace("{preconnect}", preconnect).replace("{styles_extra}", styles_extra)).replace("{fonts}", fonts_inline()).replace("{lang_js}", LANG_JS)
+    assets = fill(HEAD_ASSETS.replace("{preconnect}", preconnect).replace("{styles_extra}", styles_extra).replace("{preloads}", preloads_for(page, en))).replace("{fonts}", fonts_inline()).replace("{lang_js}", LANG_JS)
     extra = "".join(fill(line) + "\n" for line in page["head_extra"])
     header = add_switch(mark_current(fill(shell["headers"][page["shell"]["header"]]), page["path"]), switch)
     footer = fill(shell["footers"][page["shell"]["footer"]])
@@ -512,7 +556,7 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
     dock = mark_current(fill(dock_html), page["path"]) if page["shell"]["dock"] else ""
     seo_js = f'<script src="/seo.js?v={asset_v("/seo.js")}" defer></script>\n'
     tail = ("\n" + dock + seo_js) if dock else ("\n" + seo_js)
-    main_html = expand_content(page["main_html"], content)
+    main_html = add_visible_faq(expand_content(page["main_html"], content), page, en)
     if not en:
         main_html = FACTS_RE.sub(lambda m: m.group(0).translate(AR_DIGITS), main_html)
     if main_html.count("</h1>") == 1:

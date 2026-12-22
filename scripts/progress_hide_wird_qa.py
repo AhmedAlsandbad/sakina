@@ -70,7 +70,8 @@ def main() -> None:
 
         # ---- 5) Hide-ayah review, Arabic mushaf page 1 (Al-Fatiha, 7 ayahs)
         page.goto(base + "/mushaf/?page=1")
-        page.wait_for_selector("#mrHide")
+        page.wait_for_selector("#mrMore")
+        page.click("#mrMore")
         page.click("#mrHide")
         page.wait_for_selector("#mrHidePanel .mr-ayah")
         ayahs = page.locator("#mrHidePanel .mr-ayah")
@@ -99,6 +100,7 @@ def main() -> None:
         page.locator("#mrHidePanel .mr-ayah").first.click()
         page.click("#mrHidePanel .mr-hide-none")
         assert page.locator("#mrHidePanel .mr-ayah.is-shown").count() == 0
+        page.click("#mrMore")
         page.click("#mrHide")
         assert page.locator("#mrHidePanel").is_hidden()
         assert page.locator("#mushafReader.mr-hide-mode").count() == 0
@@ -107,7 +109,8 @@ def main() -> None:
 
         # ---- 5b) English labels
         page.goto(base + "/en/mushaf/?page=1")
-        page.wait_for_selector("#mrHide")
+        page.wait_for_selector("#mrMore")
+        page.click("#mrMore")
         assert "Hide ayahs" in page.inner_text("#mrHide")
         page.click("#mrHide")
         page.wait_for_selector("#mrHidePanel .mr-ayah")

@@ -34,6 +34,8 @@ LASTMOD = "2026-12-15"
 WAVE_LASTMOD = "2026-12-17"
 # Item 7 expansion (2026-12-20): new dua categories and prayer cities.
 NEW_LASTMOD = "2026-12-20"
+# SEO/UX wave (2026-12-22): titles, robots, prayer prerender, Ramadan twin.
+WAVE2_LASTMOD = "2026-12-22"
 NEW_ADHKAR = {"opening-dua", "dua-in-sujud", "dua-after-tashahhud", "dua-for-newborn-children",
               "dua-for-marriage", "dua-for-deceased", "dua-breaking-fast", "dua-for-rain-seeking",
               "virtues-of-tasbih", "hajj-umrah-duas", "dua-when-difficult", "kaffarat-al-majlis",
@@ -70,7 +72,7 @@ def en_header(shell: dict) -> str:
             '<img src="/icon.svg?v={{v:/icon.svg}}" alt="" width="36" height="36"></a>\n'
             f'  <nav class="tabs-top" aria-label="Sections">{links}</nav>\n'
             '  <div class="hd">\n'
-            '    <a class="chip primary" hreflang="ar" href="/#radio" style="text-decoration:none" lang="en">Open player</a>\n'
+            '    <a class="chip primary" data-open-ar="1" href="/#radio" style="text-decoration:none" lang="en">Open player</a>\n'
             '    <button class="icon-btn" id="themeBtn" aria-label="Switch dark and light mode"><svg viewBox="0 0 24 24" '
             'fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>'
             '</svg></button>\n'
@@ -223,7 +225,7 @@ def breadcrumb_schema(items) -> dict:
 
 
 CTA = ('<div class="cta"><div><b>Listen in the Sakina player</b><span>{text}</span></div>'
-       '<a class="chip primary" hreflang="ar" href="{href}">Open Sakina</a></div>')
+       '<a class="chip primary" data-open-ar="1" href="{href}">Open Sakina</a></div>')
 
 
 # Calm night sky shown at the top of the Quran-before-sleep pages (Arabic page
@@ -249,7 +251,10 @@ def audio(src: str) -> str:
 def fit(options, limit: int) -> str:
     """First option within Google's display limit (titles 60, descriptions 160), else the last."""
     if isinstance(options, str):
-        return options
+        if len(esc(options)) <= limit:
+            return options
+        cut = options[:limit - 1].rsplit(" ", 1)[0].rstrip(",;: ")
+        return cut + "."
     for o in options:
         if len(esc(o)) <= limit:  # measured as written in the HTML
             return o
@@ -284,7 +289,7 @@ def make_page(ctx: Ctx, *, path: str, alt: str, title: str, description: str, h1
     sm = sitemap or {"lastmod": LASTMOD, "priority": None}
     return {
         "path": path, "lang": "en", "alt": alt, "body_attrs": body_attrs,
-        "title": title, "description": description, "robots": "index, follow, max-image-preview:large",
+        "title": title, "description": description, "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
         "canonical": url,
         "og": {"type": "website", "title": h1, "description": description, "url": url, "image": image},
         "twitter": {"title": h1, "description": description, "image": image},
@@ -299,13 +304,13 @@ def make_page(ctx: Ctx, *, path: str, alt: str, title: str, description: str, h1
 
 def ar_sitemap(ctx: Ctx, alt: str) -> dict:
     p = ctx.pages.get(alt)
-    return {"lastmod": LASTMOD, "priority": p["sitemap"]["priority"] if p else None}
+    return {"lastmod": WAVE2_LASTMOD, "priority": p["sitemap"]["priority"] if p else None}
 
 
 def wave_sitemap(ctx: Ctx, alt: str) -> dict:
     """Sitemap entry for a page changed by the translation wave."""
     sm = ar_sitemap(ctx, alt)
-    sm["lastmod"] = WAVE_LASTMOD
+    sm["lastmod"] = WAVE2_LASTMOD
     return sm
 
 
@@ -951,8 +956,7 @@ def build_adhkar(ctx: Ctx) -> list[dict]:
     pages = [make_page(
         ctx, path="en/adhkar", alt="adhkar", page_type="CollectionPage",
         title="Daily Adhkar: Morning, Evening and Sleep | Sakina",
-        description="Read the daily adhkar in Arabic with English translation and transliteration: morning, evening, "
-                    "before sleep and after prayer, plus duas from Hisn al-Muslim, with a counter for the day.",
+        description="Daily adhkar in Arabic with English translation: morning, evening, before sleep and after prayer, plus Hisn al-Muslim duas, with a counter.",
         h1="Daily Adhkar: Morning, Evening and Sleep",
         intro="<p>Read the daily adhkar with a counter that helps you keep track of how many times you have "
               "said each one, and saves your progress for today. Each dhikr is shown in its original Arabic "
@@ -1061,6 +1065,68 @@ def build_adhkar(ctx: Ctx) -> list[dict]:
     return pages
 
 
+PRAYER_EN = ("Fajr", "Dhuhr", "Asr", "Maghrib", "Isha")
+MONTH_EN = ["January", "February", "March", "April", "May", "June", "July",
+            "August", "September", "October", "November", "December"]
+WEEKDAY_EN = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+
+
+def _to12_en(hhmm: str) -> str:
+    hh, mm = (int(x) for x in hhmm.split(":"))
+    return f"{((hh + 11) % 12) + 1}:{mm:02d} {'PM' if hh >= 12 else 'AM'}"
+
+
+def prayer_prerender(slug: str, city: str):
+    """Dated/timed title, description and visible cards from the same stored
+    times the Arabic city pages prerender (scripts/prayer_render.py), so the
+    English twin is not a bare 'loading' page for crawlers. Returns None when
+    no stored times exist for the city."""
+    import datetime as _dt
+    f = DATA / "prayer-times.json"
+    if not f.exists():
+        return None
+    entry = json.loads(f.read_text(encoding="utf-8"))["cities"].get(slug)
+    if not entry:
+        return None
+    today = next((d for d in entry["days"] if d["date"] == entry["date"]), None)
+    if not today:
+        return None
+    g = _dt.date.fromisoformat(entry["date"])
+    dm = f"{g.day} {MONTH_EN[g.month - 1]}"
+    dmy = f"{dm} {g.year}"
+    wd = WEEKDAY_EN[g.weekday()]
+    times = {k: _to12_en(today["timings"][k]) for k in PRAYER_EN}
+    listing = ", ".join(f"{k} {times[k]}" for k in PRAYER_EN)
+    title = fit((f"Prayer Times in {city} Today, {wd} {dmy} | Sakina",
+                 f"Prayer Times in {city} Today, {dmy} | Sakina",
+                 f"Prayer Times in {city} Today, {dm} | Sakina"), 60)
+    desc = fit((f"Prayer times in {city} today, {wd} {dmy}: {listing}, with this month's table.",
+                f"Prayer times in {city} today, {dmy}: {listing}.",
+                f"Prayer times in {city} today: {listing}."), 160)
+    h = today["hijri"]
+    status = f"{h['day']} {h['month_en']} {h['year']} AH · {dmy}"
+    dd = f"{g.day:02d}-{g.month:02d}-{g.year}"
+    cards = "".join(
+        f'<div class="time" data-p="{k}" data-t="{today["timings"][k]}"><b>{k}</b>'
+        f'<span>{times[k]}</span><small class="left" aria-live="off"></small></div>'
+        for k in PRAYER_EN)
+    summary = (f'<p id="prayerSummary">Prayer times in {esc(city)} today, {wd} {dmy}: '
+               f'{esc(listing)}.</p>')
+    head = "<tr><th>Day</th><th>Hijri</th>" + "".join(f"<th>{k}</th>" for k in PRAYER_EN) + "</tr>"
+    rows = []
+    for d in entry["days"]:
+        cur = ' aria-current="date"' if d["date"] == entry["date"] else ""
+        cells = "".join(f"<td>{_to12_en(d['timings'][k])}</td>" for k in PRAYER_EN)
+        rows.append(f"<tr{cur}><td>{int(d['date'][8:])}</td>"
+                    f"<td>{d['hijri']['day']} {esc(d['hijri']['month_en'])}</td>{cells}</tr>")
+    month = (f'<div id="monthlyTimes" data-month="{dd[3:]}"><div class="monthly-wrap">'
+             f'<table class="monthly"><thead>{head}</thead><tbody>{"".join(rows)}</tbody>'
+             "</table></div></div>")
+    return {"title": title, "desc": desc, "status": status, "dd": dd,
+            "cards": cards, "summary": summary, "month": month,
+            "date": entry["date"]}
+
+
 def build_prayer(ctx: Ctx) -> list[dict]:
     cities = ctx.en["prayer_cities"]
     raw_cities = json.loads((DATA / "prayer-cities.json").read_text(encoding="utf-8"))
@@ -1095,15 +1161,24 @@ def build_prayer(ctx: Ctx) -> list[dict]:
                        "from the official calendar or your local mosque's adhan." if method_en else
                        f"The times are calculated with the method Sakina uses for {esc(city)}, so they "
                        "may differ slightly from the local calendar or the adhan of a nearby mosque.")
-        body = (f'<section class="box"><h2>Today\'s prayer times</h2><div class="muted" id="status" '
-                f'data-city="{esc(city)}">Loading prayer times…</div><div class="times" id="times"></div>'
-                f'<p class="muted">{method_note}</p></section>'
+        pre = prayer_prerender(slug, city)
+        if pre:
+            times_box = (pre["summary"]
+                         + f'<div class="muted" id="status" data-city="{esc(city)}">{esc(pre["status"])}</div>'
+                         + f'<div class="times" id="times" data-date="{pre["dd"]}">{pre["cards"]}</div>')
+            month_box = pre["month"]
+        else:
+            times_box = (f'<div class="muted" id="status" data-city="{esc(city)}">'
+                         'Loading prayer times…</div><div class="times" id="times"></div>')
+            month_box = '<div id="monthlyTimes"><p class="muted">Preparing this month\'s table…</p></div>'
+        body = (f'<section class="box"><h2>Today\'s prayer times</h2>' + times_box
+                + f'<p class="muted">{method_note}</p></section>'
                 f'<section class="box"><h2>About prayer times in {esc(city)}</h2><p>This page shows today\'s five '
                 f'daily prayer times in {esc(city)}, {esc(country)}: Fajr, Dhuhr, Asr, Maghrib and Isha, in local '
                 'time. They are loaded when you open the page from the AlAdhan service using the city\'s '
                 'coordinates, together with today\'s Hijri date, so there is no fixed table that can go out of '
                 f'date.</p><details class="monthly-shell"><summary>Prayer times in {esc(city)} this month</summary>'
-                '<div id="monthlyTimes"><p class="muted">Preparing this month\'s table…</p></div></details></section>'
+                + month_box + '</details></section>'
                 f'<section class="box"><h2>Questions</h2><h3>Do the prayer times in {esc(city)} change every day?</h3>'
                 '<p>Yes. Today\'s data is loaded each time you open the page.</p><h3>Which prayers are shown?</h3>'
                 '<p>Fajr, Dhuhr, Asr, Maghrib and Isha.</p>'
@@ -1113,11 +1188,10 @@ def build_prayer(ctx: Ctx) -> list[dict]:
                    if near_links else ""))
         pages.append(make_page(
             ctx, path=f"en/prayer-times/{slug}", alt=f"prayer-times/{slug}",
-            title=f"Prayer Times Today in {city} | Sakina",
-            description=(f"Today's prayer times in {city}, {country}: Fajr, Dhuhr, Asr, Maghrib and Isha, with the "
-                         "Hijri date and this month's table, updated when you open the page.",
-                         f"Today's prayer times in {city}, {country}: Fajr, Dhuhr, Asr, Maghrib and Isha, with "
-                         "the Hijri date and this month's table."),
+            title=pre["title"] if pre else f"Prayer Times Today in {city} | Sakina",
+            description=pre["desc"] if pre else (
+                f"Today's prayer times in {city}, {country}: Fajr, Dhuhr, Asr, Maghrib and Isha, with the "
+                "Hijri date and this month's table."),
             h1=f"Prayer Times Today in {city}",
             intro=f"<p>This page shows the current prayer times in {esc(city)} when you open it: Fajr, Dhuhr, "
                   "Asr, Maghrib and Isha.</p>",
@@ -1125,8 +1199,7 @@ def build_prayer(ctx: Ctx) -> list[dict]:
             cta=CTA.format(text="Prayer times with adhan alerts in the Sakina app", href="/#prayer"),
             links=[("/en/", "Sakina Quran"), ("/en/prayer-times/", "Prayer times"), ("/en/adhkar/", "Daily adhkar")],
             preconnect=[("https://api.aladhan.com", False)],
-            sitemap=({"lastmod": NEW_LASTMOD, "priority": None} if slug in NEW_CITIES
-                     else ar_sitemap(ctx, f"prayer-times/{slug}"))))
+            sitemap={"lastmod": pre["date"] if pre else WAVE2_LASTMOD, "priority": None}))
     return pages
 
 
@@ -1150,7 +1223,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
                      f'<p class="quran" lang="ar" dir="rtl">{ayahs}</p>')
     body = ('<section class="box"><h2>Verses and surahs of the ruqyah</h2><ul>'
             + "".join(f"<li>{esc(t)}</li>" for t, *_ in RUQYAH)
-            + '</ul><p><a hreflang="ar" href="/#ruqyah">Start the ruqyah in the Sakina player →</a></p></section>'
+            + '</ul><p><a data-open-ar="1" href="/#ruqyah">Start the ruqyah in the Sakina player →</a></p></section>'
             '<section class="box"><h2>The ruqyah from the Quran, in Arabic</h2><p>The verses are read in this '
             'order, and the last three surahs (Al-Ikhlas, Al-Falaq and An-Nas) are repeated three times.</p>'
             + "".join(parts)
@@ -1410,6 +1483,51 @@ def build_misc(ctx: Ctx) -> list[dict]:
                     '<script src="/progress.js?v={{v:/progress.js}}" defer></script>'],
         sitemap={"lastmod": "2026-12-19", "priority": "0.8"}))
 
+
+    # Ramadan (English twin of /ramadan/ so hreflang pairs both ways)
+    juz_links = "".join(
+        f'<li><a href="/en/mushaf/?page={pg}">Juz {i + 1}</a></li>'
+        for i, pg in enumerate([1, 22, 42, 63, 82, 102, 122, 142, 162, 182, 202, 222,
+                                242, 262, 282, 302, 322, 342, 362, 382, 402, 422, 442,
+                                462, 482, 503, 522, 542, 562, 582]))
+    pages.append(make_page(
+        ctx, path="en/ramadan", alt="ramadan",
+        title="Ramadan: Suhoor & Iftar Times and Khatma Plan | Sakina",
+        description="Today's imsak and iftar times in Dubai, Cairo, Riyadh and more, Ramadan adhkar, and a Quran khatma plan kept on your device. No account.",
+        h1="Ramadan on Sakina",
+        intro="<p>Suhoor and iftar times for your city, a simple plan to finish the Quran in the month "
+              "that keeps your progress on your device with no account, and Ramadan adhkar and duas.</p>",
+        body=('<div id="ramadanApp">'
+              '<section class="box rm-times"><h2>Suhoor and iftar times today</h2>'
+              '<div class="rm-city"><label for="rmCity">City</label>'
+              '<select id="rmCity"><option value="dubai">Dubai</option></select></div>'
+              '<div class="muted" id="rmStatus">Loading today\'s times…</div>'
+              '<div class="times" id="rmTimes"></div>'
+              '<p class="muted">Imsak is shown ten minutes before Fajr as a precaution; fasting begins at dawn. '
+              'Times may differ by a minute or two from the official calendar or your local mosque.</p>'
+              '<p><a id="rmCityLink" href="/en/prayer-times/dubai/">Full prayer times in Dubai</a></p></section>'
+              '<section class="box"><h2>Ramadan khatma plan</h2>'
+              '<div class="rm-plan" role="group" aria-label="Number of khatmas">'
+              '<button type="button" data-plan="1" aria-pressed="true">One khatma · a juz a day</button>'
+              '<button type="button" data-plan="2" aria-pressed="false">Two khatmas · two juz a day</button></div>'
+              '<p class="rm-today" id="rmToday" aria-live="polite"></p>'
+              '<progress class="rm-bar" id="rmBar" max="30" value="0" aria-label="Khatma progress"></progress>'
+              '<p class="rm-sum" id="rmSum" aria-live="polite"></p>'
+              f'<ol class="rm-grid" id="rmJuz">{juz_links}</ol>'
+              '<p><button type="button" class="chip" id="rmReset" hidden>Reset progress</button></p></section>'
+              '<section class="box"><h2>Ramadan adhkar and duas</h2>'
+              '<p><a href="/en/adhkar/dua-breaking-fast/">Dua when breaking the fast</a> · '
+              '<a href="/en/adhkar/morning/">Morning adhkar</a> · '
+              '<a href="/en/adhkar/evening/">Evening adhkar</a> · '
+              '<a href="/en/memorization-quiz/">Memorization quiz</a> · '
+              '<a href="/en/weekly-wird/">Weekly wird</a></p></section>'
+              '</div>'),
+        trail=[HOME_TRAIL, (None, "Ramadan")],
+        links=[("/en/prayer-times/", "Prayer times"), ("/en/mushaf/", "Madinah Mushaf"),
+               ("/en/adhkar/", "Daily adhkar")],
+        head_extra=['<script src="/ramadan.js?v={{v:/ramadan.js}}" defer></script>'],
+        sitemap={"lastmod": WAVE2_LASTMOD, "priority": "0.8"}))
+
     # Home
     sections = [("/en/surahs/", "Surahs", "All 114 surahs, to listen to and read."),
                 ("/en/reciters/", "Reciters", "Recitations by famous reciters."),
@@ -1420,7 +1538,8 @@ def build_misc(ctx: Ctx) -> list[dict]:
                 ("/en/prayer-times/", "Prayer times", "Today's prayer times by city."),
                 ("/en/memorization-quiz/", "Memorization quiz", "Test your hifz: complete the ayah, next ayah, which surah, mutashabihat."),
                 ("/en/weekly-wird/", "Weekly wird", "A weekly Quran reading plan with a daily portion and progress ring."),
-                ("/en/progress/", "My progress", "Wird, quiz review, adhkar counters and recent listening in one place.")]
+                ("/en/progress/", "My progress", "Wird, quiz review, adhkar counters and recent listening in one place."),
+                ("/en/ramadan/", "Ramadan", "Suhoor and iftar times and a Quran khatma plan.")]
     live = ctx.en["radio"]["cairo"]
     station_links = "".join(f'<a href="/en/radio/{slug}/">{esc(ctx.en["radio"][slug]["name"])}</a>'
                             for slug in RADIO_ORDER)
@@ -1440,7 +1559,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
                  f'<section class="box"><h2>Well-known reciters</h2><div class="links">{rlinks}</div></section>'
                  '<section class="box"><h2>The Sakina player</h2><p>The full Sakina player has every surah by more '
                  'than 220 reciters, continuous play, a sleep timer and lock-screen controls. Its interface is in '
-                 'Arabic for now.</p><p><a class="chip primary" hreflang="ar" href="/#radio">Open the Sakina player</a></p></section>')
+                 'Arabic for now.</p><p><a class="chip primary" data-open-ar="1" href="/#radio">Open the Sakina player</a></p></section>')
     pages.append(make_page(
         ctx, path="en", alt="",
         title="Sakina Quran: Listen to the Quran and Live Quran Radio",
@@ -1453,6 +1572,16 @@ def build_misc(ctx: Ctx) -> list[dict]:
         body=home_body, trail=[(None, "Sakina Quran")],
         links=[("/en/surahs/", "Surahs"), ("/en/reciters/", "Reciters"), ("/en/about/", "About Sakina")],
         preconnect=[("https://stream.radiojar.com", False)],
+        schema_extra=[
+            {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/",
+             "name": "Sakina Quran", "alternateName": ["سكينة قرآن", "Sakina", "SakinaQuran"],
+             "inLanguage": ["ar", "en"],
+             "description": "A free Quran website with no ads: live Quran radio, recitations, the Madinah Mushaf, ruqyah, adhkar and prayer times."},
+            {"@type": "WebApplication", "@id": SITE + "/#app", "url": SITE + "/",
+             "name": "Sakina Quran", "alternateName": "سكينة قرآن",
+             "applicationCategory": "LifestyleApplication", "operatingSystem": "Any",
+             "inLanguage": ["ar", "en"], "isAccessibleForFree": True,
+             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}],
         lead=radio_device(ctx), styles_extra=['<link rel="stylesheet" href="/en-radio.css?v={{v:/en-radio.css}}">', en_hub_css()],
         head_extra=['<script src="/en-radio.js?v={{v:/en-radio.js}}" defer></script>', ENX_JS],
         sitemap={"lastmod": WAVE_LASTMOD, "priority": "1.0"}))

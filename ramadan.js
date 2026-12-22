@@ -5,8 +5,10 @@
   const root = document.getElementById("ramadanApp");
   if (!root) return;
 
+  const EN = document.documentElement.lang === "en";
+  const T = (ar, en) => EN ? en : ar;
   const AR = "٠١٢٣٤٥٦٧٨٩";
-  const ar = s => String(s).replace(/\d/g, d => AR[d]);
+  const ar = s => EN ? String(s) : String(s).replace(/\d/g, d => AR[d]);
   const store = {
     get(k, d) { try { const v = localStorage.getItem("sakina:" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem("sakina:" + k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
@@ -16,19 +18,19 @@
   /* ---------- Times ---------- */
   // Same city points and methods as prayer-page.js (scripts/data/prayer-cities.json).
   const CITIES = {
-    "dubai": { name: "دبي", lat: 25.0742823, lng: 55.1885624, method: 16, tz: "Asia/Dubai" },
-    "sharjah": { name: "الشارقة", lat: 25.2691848, lng: 55.6934811, method: 16, tz: "Asia/Dubai" },
-    "abu-dhabi": { name: "أبوظبي", lat: 24.4538352, lng: 54.3774014, method: 16, tz: "Asia/Dubai" },
-    "cairo": { name: "القاهرة", lat: 30.0443879, lng: 31.2357257, method: 5, tz: "Africa/Cairo" },
-    "alexandria": { name: "الإسكندرية", lat: 31.1991806, lng: 29.8951716, method: 5, tz: "Africa/Cairo" },
-    "riyadh": { name: "الرياض", lat: 24.638916, lng: 46.7160104, method: 4, tz: "Asia/Riyadh" },
-    "makkah": { name: "مكة المكرمة", lat: 21.420847, lng: 39.826869, method: 4, tz: "Asia/Riyadh" },
-    "madinah": { name: "المدينة المنورة", lat: 24.471153, lng: 39.6111216, method: 4, tz: "Asia/Riyadh" },
-    "jeddah": { name: "جدة", lat: 21.5504432, lng: 39.1742363, method: 4, tz: "Asia/Riyadh" },
-    "doha": { name: "الدوحة", lat: 25.3108807, lng: 51.5081812, method: 10, tz: "Asia/Qatar" },
-    "kuwait-city": { name: "مدينة الكويت", lat: 29.3796532, lng: 47.9734174, method: 9, tz: "Asia/Kuwait" }
+    "dubai": { name: "دبي", nameEn: "Dubai", lat: 25.0742823, lng: 55.1885624, method: 16, tz: "Asia/Dubai" },
+    "sharjah": { name: "الشارقة", nameEn: "Sharjah", lat: 25.2691848, lng: 55.6934811, method: 16, tz: "Asia/Dubai" },
+    "abu-dhabi": { name: "أبوظبي", nameEn: "Abu Dhabi", lat: 24.4538352, lng: 54.3774014, method: 16, tz: "Asia/Dubai" },
+    "cairo": { name: "القاهرة", nameEn: "Cairo", lat: 30.0443879, lng: 31.2357257, method: 5, tz: "Africa/Cairo" },
+    "alexandria": { name: "الإسكندرية", nameEn: "Alexandria", lat: 31.1991806, lng: 29.8951716, method: 5, tz: "Africa/Cairo" },
+    "riyadh": { name: "الرياض", nameEn: "Riyadh", lat: 24.638916, lng: 46.7160104, method: 4, tz: "Asia/Riyadh" },
+    "makkah": { name: "مكة المكرمة", nameEn: "Makkah", lat: 21.420847, lng: 39.826869, method: 4, tz: "Asia/Riyadh" },
+    "madinah": { name: "المدينة المنورة", nameEn: "Madinah", lat: 24.471153, lng: 39.6111216, method: 4, tz: "Asia/Riyadh" },
+    "jeddah": { name: "جدة", nameEn: "Jeddah", lat: 21.5504432, lng: 39.1742363, method: 4, tz: "Asia/Riyadh" },
+    "doha": { name: "الدوحة", nameEn: "Doha", lat: 25.3108807, lng: 51.5081812, method: 10, tz: "Asia/Qatar" },
+    "kuwait-city": { name: "مدينة الكويت", nameEn: "Kuwait City", lat: 29.3796532, lng: 47.9734174, method: 9, tz: "Asia/Kuwait" }
   };
-  const SLOTS = [["Imsak", "الإمساك"], ["Fajr", "الفجر"], ["Maghrib", "الإفطار (المغرب)"], ["Isha", "العشاء"]];
+  const SLOTS = [["Imsak", "الإمساك", "Imsak"], ["Fajr", "الفجر", "Fajr"], ["Maghrib", "الإفطار (المغرب)", "Iftar (Maghrib)"], ["Isha", "العشاء", "Isha"]];
 
   const status = document.getElementById("rmStatus");
   const times = document.getElementById("rmTimes");
@@ -39,7 +41,7 @@
   let timings = null, timer = 0, hijri = null;
 
   if (picker) {
-    picker.innerHTML = Object.keys(CITIES).map(k => `<option value="${k}">${CITIES[k].name}</option>`).join("");
+    picker.innerHTML = Object.keys(CITIES).map(k => `<option value="${k}">${EN ? CITIES[k].nameEn : CITIES[k].name}</option>`).join("");
     picker.value = key;
     picker.addEventListener("change", () => {
       key = picker.value; store.set("ramadanCity", key);
@@ -54,7 +56,7 @@
   const to12 = v => {
     const [h, m] = String(v || "").replace(/\s*\(.+\)\s*$/, "").split(":").map(Number);
     if (!Number.isFinite(h)) return String(v || "");
-    return `${ar(((h + 11) % 12) + 1)}:${ar(String(m).padStart(2, "0"))} ${h >= 12 ? "م" : "ص"}`;
+    return `${ar(((h + 11) % 12) + 1)}:${ar(String(m).padStart(2, "0"))} ${EN ? (h >= 12 ? "PM" : "AM") : (h >= 12 ? "م" : "ص")}`;
   };
 
   function markNext() {
@@ -71,7 +73,7 @@
       if (!isNext) { left.textContent = ""; return; }
       let diff = Math.round(minsOf(timings[k]) - now); if (diff < 0) diff += 1440;
       const hh = Math.floor(diff / 60), mm = diff % 60;
-      left.textContent = "بعد " + (hh ? ar(hh) + " س و" : "") + ar(mm) + " د";
+      left.textContent = EN ? "in " + (hh ? hh + " h " : "") + mm + " min" : "بعد " + (hh ? ar(hh) + " س و" : "") + ar(mm) + " د";
     });
     timer = setTimeout(markNext, 30000);
   }
@@ -79,8 +81,8 @@
 
   async function loadTimes() {
     const cfg = CITIES[key];
-    if (cityLink) { cityLink.href = "/prayer-times/" + key + "/"; cityLink.textContent = "مواقيت الصلاة كاملة في " + cfg.name; }
-    status.textContent = "جارٍ تحميل مواعيد اليوم…";
+    if (cityLink) { cityLink.href = (EN ? "/en/prayer-times/" : "/prayer-times/") + key + "/"; cityLink.textContent = EN ? "Full prayer times in " + cfg.nameEn : "مواقيت الصلاة كاملة في " + cfg.name; }
+    status.textContent = T("جارٍ تحميل مواعيد اليوم…", "Loading today's times…");
     times.innerHTML = "";
     timings = null;
     try {
@@ -92,15 +94,15 @@
       const d = j && j.data;
       if (!d || !d.timings) throw new Error("invalid-response");
       hijri = d.date && d.date.hijri;
-      const hText = hijri ? `${ar(hijri.day)} ${hijri.month && hijri.month.ar ? hijri.month.ar : ""} ${ar(hijri.year)} هـ` : "";
-      status.textContent = (hText ? hText + " · " : "") + "مواعيد اليوم في " + cfg.name;
-      times.innerHTML = SLOTS.map(([k, n]) => `<div class="time" data-p="${k}"><b>${n}</b><span>${to12(d.timings[k])}</span><small class="left" aria-live="off"></small></div>`).join("");
+      const hText = hijri ? (EN ? `${hijri.day} ${hijri.month && hijri.month.en ? hijri.month.en : ""} ${hijri.year} AH` : `${ar(hijri.day)} ${hijri.month && hijri.month.ar ? hijri.month.ar : ""} ${ar(hijri.year)} هـ`) : "";
+      status.textContent = (hText ? hText + " · " : "") + (EN ? "Today's times in " + cfg.nameEn : "مواعيد اليوم في " + cfg.name);
+      times.innerHTML = SLOTS.map(([k, n, ne]) => `<div class="time" data-p="${k}"><b>${EN ? ne : n}</b><span>${to12(d.timings[k])}</span><small class="left" aria-live="off"></small></div>`).join("");
       timings = d.timings;
       markNext();
       renderToday();
     } catch (e) {
-      status.textContent = "تعذّر تحميل المواعيد الآن.";
-      times.innerHTML = '<div class="empty">تحقق من الاتصال ثم <button class="link-btn" id="rmRetry" type="button">أعد المحاولة</button></div>';
+      status.textContent = T("تعذّر تحميل المواعيد الآن.", "Couldn't load the times right now.");
+      times.innerHTML = EN ? '<div class="empty">Check your connection, then <button class="link-btn" id="rmRetry" type="button">try again</button></div>' : '<div class="empty">تحقق من الاتصال ثم <button class="link-btn" id="rmRetry" type="button">أعد المحاولة</button></div>';
       const b = document.getElementById("rmRetry");
       if (b) b.onclick = loadTimes;
     }
@@ -125,7 +127,7 @@
   if (grid) {
     grid.innerHTML = JUZ_PAGE.map((pg, i) => {
       const n = i + 1;
-      return `<li><button type="button" class="rm-juz" data-juz="${n}" aria-pressed="false"><span class="rm-n">${ar(n)}</span><span class="rm-l">الجزء</span></button><a class="rm-open" href="/mushaf/?page=${pg}" aria-label="افتح الجزء ${ar(n)} في المصحف">افتح</a></li>`;
+      return `<li><button type="button" class="rm-juz" data-juz="${n}" aria-pressed="false"><span class="rm-n">${ar(n)}</span><span class="rm-l">${T("الجزء", "Juz")}</span></button><a class="rm-open" href="${EN ? "/en/mushaf/" : "/mushaf/"}?page=${pg}" aria-label="${EN ? "Open juz " + n + " in the Mushaf" : "افتح الجزء " + ar(n) + " في المصحف"}">${T("افتح", "Open")}</a></li>`;
     }).join("");
     grid.addEventListener("click", e => {
       const b = e.target.closest(".rm-juz");
@@ -147,7 +149,7 @@
   }));
   if (reset) reset.addEventListener("click", () => {
     if (!st.done.length && !st.round) return;
-    if (!window.confirm("تمسح تقدّم الختمة من هذا الجهاز؟")) return;
+    if (!window.confirm(T("تمسح تقدّم الختمة من هذا الجهاز؟", "Clear your khatma progress on this device?"))) return;
     st = Object.assign(fresh(), { plan: st.plan }); save();
     render(false);
   });
@@ -156,12 +158,12 @@
     if (!today) return;
     const inRamadan = hijri && hijri.month && +hijri.month.number === 9;
     if (!inRamadan) {
-      today.textContent = st.plan === 2 ? "الخطة: جزءان كل يوم، فتختم مرتين في الشهر." : "الخطة: جزء كل يوم، فتختم مرة في الشهر.";
+      today.textContent = EN ? (st.plan === 2 ? "Plan: two juz a day, finishing twice in the month." : "Plan: a juz a day, finishing once in the month.") : (st.plan === 2 ? "الخطة: جزءان كل يوم، فتختم مرتين في الشهر." : "الخطة: جزء كل يوم، فتختم مرة في الشهر.");
       return;
     }
     const day = Math.min(30, Math.max(1, +hijri.day || 1));
     const juz = st.plan === 2 ? [((2 * day - 2) % 30) + 1, ((2 * day - 1) % 30) + 1] : [day];
-    today.textContent = `اليوم ${ar(day)} رمضان: وِردك ${juz.length > 1 ? "الجزءان " + juz.map(ar).join(" و") : "الجزء " + ar(juz[0])}.`;
+    today.textContent = EN ? `Day ${day} of Ramadan: your wird is ${juz.length > 1 ? "juz " + juz.join(" and ") : "juz " + juz[0]}.` : `اليوم ${ar(day)} رمضان: وِردك ${juz.length > 1 ? "الجزءان " + juz.map(ar).join(" و") : "الجزء " + ar(juz[0])}.`;
     grid && grid.querySelectorAll(".rm-juz").forEach(b => b.classList.toggle("rm-due", juz.includes(+b.dataset.juz)));
   }
 
@@ -177,9 +179,9 @@
     if (bar) { bar.max = total; bar.value = read; }
     if (sum) {
       const doneRounds = Math.min(st.round, st.plan);
-      let t = `قرأت ${ar(read)} من ${ar(total)} جزءًا`;
-      if (doneRounds) t += ` · أتممت ${doneRounds === 1 ? "ختمة" : "ختمتين"}`;
-      if (finished) t = (st.round >= st.plan ? "تقبّل الله، أتممت خطتك. " : "تقبّل الله، تمّت ختمة. ") + t;
+      let t = EN ? `Read ${read} of ${total} juz` : `قرأت ${ar(read)} من ${ar(total)} جزءًا`;
+      if (doneRounds) t += EN ? ` · ${doneRounds} khatma${doneRounds > 1 ? "s" : ""} completed` : ` · أتممت ${doneRounds === 1 ? "ختمة" : "ختمتين"}`;
+      if (finished) t = (EN ? (st.round >= st.plan ? "May Allah accept it — plan complete. " : "May Allah accept it — khatma complete. ") : (st.round >= st.plan ? "تقبّل الله، أتممت خطتك. " : "تقبّل الله، تمّت ختمة. ")) + t;
       sum.textContent = t;
     }
     if (reset) reset.hidden = !st.done.length && !st.round;

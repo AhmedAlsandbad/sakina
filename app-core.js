@@ -1132,7 +1132,9 @@ function surahUrl(server, files, n) {
 const CALM = ["عمر بن ضياء الدين", "عبد الرحمن مسعد", "منصور السالمي", "أنس العمادي", "حسن صالح",
   "عبدالله الخلف", "هيثم الجدعاني", "بدر التركي", "ماجد الزامل", "صالح الهبدان", "عمر الدريويز", "فهد الكندري",
   "عبدالرحمن الماجد", "ناصر العصفور", "عبدالله الموسى", "أحمد ديبان", "رامي الدعيس", "عبدالرحمن العوسي"];
-let calmIds = new Set();let RECITERS = [], SUWAR = {}, recShown = 25, curRec = null, curMoshaf = null;
+const SURAH_NAMES_AR = ["الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "إبراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبأ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الإنسان", "المرسلات", "النبأ", "النازعات", "عبس", "التكوير", "الانفطار", "المطففين", "الانشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"];
+const SURAH_SLUGS = ["al-fatiha", "al-baqarah", "aal-e-imran", "an-nisa", "al-maidah", "al-anam", "al-araf", "al-anfal", "at-tawba", "yunus", "hud", "yusuf", "ar-rad", "ibrahim", "al-hijr", "an-nahl", "al-isra", "al-kahf", "maryam", "taha", "al-anbiya", "al-hajj", "al-muminun", "an-nur", "al-furqan", "ash-shuara", "an-naml", "al-qasas", "al-ankabut", "ar-rum", "luqman", "as-sajdah", "al-ahzab", "saba", "fatir", "ya-sin", "as-saffat", "sad", "az-zumar", "ghafir", "fussilat", "ash-shura", "az-zukhruf", "ad-dukhan", "al-jathiyah", "al-ahqaf", "muhammad", "al-fath", "al-hujurat", "qaf", "adh-dhariyat", "at-tur", "an-najm", "al-qamar", "ar-rahman", "al-waqiah", "al-hadid", "al-mujadila", "al-hashr", "al-mumtahanah", "as-saff", "al-jumuah", "al-munafiqun", "at-taghabun", "at-talaq", "at-tahrim", "al-mulk", "al-qalam", "al-haqqah", "al-maarij", "nuh", "al-jinn", "al-muzzammil", "al-muddaththir", "al-qiyamah", "al-insan", "al-mursalat", "an-naba", "an-naziat", "abasa", "at-takwir", "al-infitar", "al-mutaffifin", "al-inshiqaq", "al-buruj", "at-tariq", "al-ala", "al-ghashiyah", "al-fajr", "al-balad", "ash-shams", "al-layl", "ad-duha", "ash-sharh", "at-tin", "al-alaq", "al-qadr", "al-bayyinah", "az-zalzalah", "al-adiyat", "al-qariah", "at-takathur", "al-asr", "al-humazah", "al-fil", "quraysh", "al-maun", "al-kawthar", "al-kafirun", "an-nasr", "al-masad", "al-ikhlas", "al-falaq", "an-nas"];
+let calmIds = new Set();let RECITERS = [], SUWAR = Object.fromEntries(SURAH_NAMES_AR.map((n, i) => [i + 1, n])), recShown = 25, curRec = null, curMoshaf = null;
 /* Phase F reciter shelves. Members are catalogue ids (mp3quran), every one
    verified to carry a Hafs moshaf, so the Hafs-only catalogue filter above
    is the gate: an id that ever loses its Hafs moshaf simply drops off its
@@ -1339,7 +1341,7 @@ INIT.quran = async () => {
     RECITERS.forEach(r => { if (!REC_PHOTOS[r.id]) for (const m of r.moshaf) { const f = PHOTO_BY_FOLDER[photoFolder(m.server)]; if (f) { REC_PHOTOS[r.id] = f; break; } }
       r.name = (NAME_FIX[r.name.replace(/\s+/g, " ").trim()] || r.name).replace(/\s+/g, " "); const t = tight(r.name); if (!REC_PHOTOS[r.id] && PHOTO_BY_NAME[t]) REC_PHOTOS[r.id] = PHOTO_BY_NAME[t]; r.fam = FAMOUS.findIndex(f => f.every(w => norm(r.name).split(" ").includes(norm(w)))); r.letter = sortKey(r.name)[0] || ""; });
     $("#recCount").textContent = ard(RECITERS.length) + " قارئ";
-    $("#recSearch").placeholder = "ابحث عن قارئ…";
+    $("#recSearch").placeholder = "ابحث عن قارئ أو سورة…";
     renderShelf(); renderSurahShelf(); renderRecs();
     const last = store.get("lastRec", null);
     if (deepLink.reciter && RECITERS.some(x => x.id === deepLink.reciter)) {
@@ -1357,6 +1359,19 @@ INIT.quran = async () => {
 };
 function renderRecs() {
   const q = norm($("#recSearch").value);
+  if (!RECITERS.length) {
+    // API-failure state stays (retry), but surah search still works offline:
+    // link straight to the surah page instead of claiming no results.
+    if (!q) return;
+    const hits = SURAH_NAMES_AR.map((name, i) => [i + 1, name])
+      .filter(([n, name]) => norm(name).includes(q) || String(n) === q.replace(/[٠-٩]/g, d => AR.indexOf(d)))
+      .slice(0, 8);
+    if (hits.length) $("#recList").innerHTML = `<div class="group-h">السور</div><div class="rows">` +
+      hits.map(([n, name]) => `<a class="item" href="/surahs/${SURAH_SLUGS[n - 1]}/" aria-label="فتح سورة ${esc(name)}"><span class="medal">${ard(n)}</span><span class="t"><b>سورة ${esc(name)}</b><small>اقرأ واستمع في صفحة السورة</small></span>${IC.arrow}</a>`).join("") +
+      `</div><div class="empty">تعذّر تحميل القرّاء. <button class="link-btn" id="recRetry">إعادة المحاولة</button></div>`;
+    const rb = $("#recRetry"); if (rb) rb.onclick = () => { inited.quran = false; INIT.quran(); };
+    return;
+  }
   updateShelfVisibility();
   let list = RECITERS.filter(r => (!recFavOnly || isFavorite("reciter", r.id)) && matches(q, r.name));
   $("#recCount").textContent = ard(list.length) + " قارئ";
@@ -1377,11 +1392,18 @@ function renderRecs() {
       <span class="t"><b>${esc(r.name)}</b><small>حفص عن عاصم · ${ard(surahs)} سورة${types.map(t => ` <span class="variant">${esc(t)}</span>`).join("")}</small></span>${IC.arrow}</button>${favoriteButton("reciter", r.id, r.name)}</div>`;
   };
   let html = "";
+  if (q) {
+    const surahHits = Object.keys(SUWAR).map(Number)
+      .filter(n => norm(SUWAR[n]).includes(q) || String(n) === q.replace(/[٠-٩]/g, d => AR.indexOf(d)))
+      .slice(0, 8);
+    if (surahHits.length) html += `<div class="group-h">السور</div><div class="rows">` +
+      surahHits.map(n => `<button class="item" data-sura-search="${n}" aria-label="تشغيل سورة ${esc(SUWAR[n])}"><span class="medal">${ard(n)}</span><span class="t"><b>سورة ${esc(SUWAR[n])}</b><small>استمع بصوت قارئك الأخير أو أشهر القراء</small></span>${IC.play}</button>`).join("") + `</div>`;
+  }
   if (fam.length) html += `<div class="group-h">الأشهر</div><div class="rec-rail" role="list">` + fam.map(r => `<button class="rail-item" role="listitem" data-rec="${r.id}" style="--h:${avatarHue(r.id)}">${REC_PHOTOS[r.id] ? `<span class="av av-photo"><img src="/reciters/photos/${REC_PHOTOS[r.id]}.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span>` : `<span class="av av-name">${esc(shortName(r.name))}</span>`}<b>${esc(r.name)}</b></button>`).join("") + `</div><div class="group-h">كل القرّاء أبجديًا</div>`;
   const groups = [];
   shown.forEach(r => { const key = q ? "" : r.letter; if (!groups.length || groups[groups.length - 1].k !== key) groups.push({ k: key, rows: [] }); groups[groups.length - 1].rows.push(r); });
   html += groups.map(g => `<section class="rgroup">${g.k ? `<div class="letter">${esc(g.k)}</div>` : ""}<div class="rows">${g.rows.map(row).join("")}</div></section>`).join("");
-  $("#recList").innerHTML = (fam.length || shown.length) ? html : `<div class="empty">${recFavOnly ? "لا يوجد قراء مفضلون مطابقون." : "لا يوجد قارئ بهذا الاسم"}</div>`;
+  $("#recList").innerHTML = html ? html : `<div class="empty">${recFavOnly ? "لا يوجد قراء مفضلون مطابقون." : "لا يوجد قارئ أو سورة بهذا الاسم"}</div>`;
   $("#recMore").hidden = list.length <= recShown;
   noteSearchResults("reciters", q, fam.length + shown.length);
 }
@@ -1389,6 +1411,14 @@ $("#recSearch").addEventListener("input", debounce(() => { recShown = 25; render
 $("#recSearch").addEventListener("input", debounce(e => { const q = e.target.value.trim(); if (q.length > 1) track("search", { area: "reciters" }); }, 1500));
 $("#recMore").onclick = () => { recShown += 60; renderRecs(); };
 $("#recList").onclick = e => {
+  const ss = e.target.closest("[data-sura-search]");
+  if (ss) {
+    const n = +ss.dataset.suraSearch, v = shelfVoice([n]);
+    if (v) { track("surah_search_play", { surah: SUWAR[n], reciter: v.r.name });
+      const queue = v.m.list.map(x => suraItem(v.m, v.r, x));
+      play(queue[v.m.list.indexOf(n)], queue, v.m.list.indexOf(n)); }
+    return;
+  }
   const f = e.target.closest("[data-fav-kind]"); if (f) { toggleFavorite(f.dataset.favKind, f.dataset.favId); refreshShelves(); return; }
   const b = e.target.closest("[data-rec]"); if (b) { const r = RECITERS.find(x => x.id === +b.dataset.rec); if (r) track("reciter_select", { reciter: r.name, riwaya: "حفص عن عاصم" }); openReciter(+b.dataset.rec); } };
 $("#calmRail").onclick = e => { const b = e.target.closest("[data-rec]"); if (!b) return;

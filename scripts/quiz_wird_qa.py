@@ -23,6 +23,10 @@ ROOT = Path(__file__).resolve().parent.parent
 TODAY = datetime.date.today()
 
 
+def ard(n):
+    return str(n).translate(str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩"))
+
+
 def d(offset: int) -> str:
     return (TODAY + datetime.timedelta(days=offset)).isoformat()
 
@@ -111,18 +115,18 @@ def main() -> None:
         page.reload()
         page.wait_for_selector("#quizReview")
         home = page.inner_text("#quizApp")
-        assert "مراجعة مستحقة اليوم" in home and "2 للمراجعة" in home, home
+        assert "مراجعة مستحقة اليوم" in home and "٢ للمراجعة" in home, home
         assert "يس" in home and "الإخلاص" in home and "الملك" not in home.split("النطاق")[0], home
         print("due queue: 2 due (legacy migrated), future hidden OK")
 
         # Review session: oldest due first (36:11 prompt), correct -> step 3, +14d.
         page.click("#quizReview")
         page.wait_for_selector(".quiz-option")
-        assert "1 / 2" in page.inner_text("#quizApp")
+        assert "١ / ٢" in page.inner_text("#quizApp")
         answer_option(page, ayahs(36)[11])
         m = {x["s"]: x for x in stored_quiz(page)["mistakes"]}
         assert m[36]["step"] == 3 and m[36]["due"] == d(14), m[36]
-        assert "14" in page.inner_text(".quiz-srs")
+        assert "١٤" in page.inner_text(".quiz-srs")
         page.click("#quizNext")
         page.wait_for_selector(".quiz-option")
         answer_option(page, ayahs(112)[2])  # migrated legacy, correct -> step 1, +3d
@@ -132,14 +136,14 @@ def main() -> None:
         print("SRS advance: step2->3 due +14d, legacy step0->1 due +3d OK")
         page.click("#quizNext")  # finish -> result 2/2 + card preview
         page.wait_for_selector("#quizShare")
-        assert "2 / 2" in page.inner_text("#quizApp")
+        assert "٢ / ٢" in page.inner_text("#quizApp")
         page.wait_for_selector("#quizCardPreview:not([hidden])")
         dims = page.evaluate("() => { const i = document.getElementById('quizCardPreview');"
                              " return [i.naturalWidth, i.naturalHeight]; }")
         assert dims == [1080, 1080], dims
         page.locator("#quizCardPreview").screenshot(path="/tmp/sakina-quiz-card.png")
         wa = page.get_attribute(".quiz-wa", "href")
-        assert wa.startswith("https://wa.me/?text=") and "2%2F2" in wa, wa
+        assert wa.startswith("https://wa.me/?text=") and "%D9%A2%2F%D9%A2" in wa, wa
         with page.expect_download() as dl:
             page.click("#quizShare")
         download = dl.value
@@ -188,13 +192,13 @@ def main() -> None:
         ikhlas = ayahs(112)
         for i in range(5):
             page.wait_for_selector(".quiz-option")
-            assert f"{i + 1} / 5" in page.inner_text("#quizApp")
+            assert f"{ard(i + 1)} / ٥" in page.inner_text("#quizApp")
             prompt = page.inner_text(".quiz-prompt").strip()
             answer_option(page, ikhlas[ikhlas.index(prompt) + 1])
             assert "الإخلاص" in page.inner_text(".quiz-ref")
             page.click("#quizNext")
         page.wait_for_selector("#quizShare")
-        assert "5 / 5" in page.inner_text("#quizApp")
+        assert "٥ / ٥" in page.inner_text("#quizApp")
         prefs = stored_quiz(page)["prefs"]
         assert prefs == {"scope": "surah", "mode": "next", "count": 5, "surah": 112, "juz": 30}, prefs
         print("custom surah: Al-Ikhlas x5 next-ayah, 5/5, prefs persisted OK")
@@ -219,7 +223,7 @@ def main() -> None:
         page.click("#quizStart")
         for i in range(20):
             page.wait_for_selector(".quiz-option")
-            assert f"{i + 1} / 20" in page.inner_text("#quizApp")
+            assert f"{ard(i + 1)} / ٢٠" in page.inner_text("#quizApp")
             page.locator(".quiz-option").first.click()
             page.wait_for_selector("#quizNext")
             ref = page.inner_text(".quiz-ref")
@@ -228,7 +232,7 @@ def main() -> None:
             assert int(mm.group(2)) <= 141, ref
             page.click("#quizNext")
         page.wait_for_selector("#quizShare")
-        assert "/ 20" in page.inner_text("#quizApp")
+        assert "/ ٢٠" in page.inner_text("#quizApp")
         print("custom juz: juz 1 x20, every prompt within 1:1-2:141 OK")
 
         # 6) Wird card: seeded plan 2/7 done, share -> PNG download + preview.
