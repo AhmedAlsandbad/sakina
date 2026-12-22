@@ -839,7 +839,7 @@
     function loadCard() {
       if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
       return new Promise(function (res, rej) {
-        var sc = document.createElement("script"); sc.src = "/verse-card.js?v=001de1e6"; sc.async = true;
+        var sc = document.createElement("script"); sc.src = "/verse-card.js?v=8be435e3"; sc.async = true;
         sc.onload = function () { window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card")); }; sc.onerror = rej;
         document.head.appendChild(sc);
       });
@@ -855,7 +855,7 @@
         var d = r[0], card = r[1], text = d.ayahs[s - 1] && d.ayahs[s - 1][a - 1]; if (!text) throw new Error("no ayah");
         if (a === 1 && s !== 1 && s !== 9) text = text.replace(/^بِسْمِ [^ ]+ [^ ]+ [^ ]+\s*/, "");
         var name = surahName(d, s);
-        card.open({ kind: "ayah", lang: "ar", title: (o.daily ? "آية اليوم · " : "") + "سورة " + name, text: text, num: a, ref: name + " · الآية " + ard(a), quran: true,
+        card.open({ kind: "ayah", lang: "ar", surah: s, ayah: a, title: (o.daily ? "آية اليوم · " : "") + "سورة " + name, text: text, num: a, ref: name + " · الآية " + ard(a), quran: true,
           note: r[2] || "", noteLabel: "مع التفسير الميسر", file: (o.daily ? "sakina-ayah-of-the-day-" : "sakina-") + s + "-" + a,
           track: function (n, p) { track(n.replace(/^ayah_image/, "ayah_image"), Object.assign({ surah: s, ayah: a }, p || {})); } });
       }).catch(function () { toast("تعذّر تجهيز الصورة الآن"); });

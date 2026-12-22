@@ -847,12 +847,12 @@ const loadPlayerText = () => {
   if (!playerTextLoading) {
     if (!document.querySelector('link[data-sakina-player-text]')) {
       const l = document.createElement("link");
-      l.rel = "stylesheet"; l.href = "/player-text.css?v=f9fd2486"; l.dataset.sakinaPlayerText = "1";
+      l.rel = "stylesheet"; l.href = "/player-text.css?v=d864e65e"; l.dataset.sakinaPlayerText = "1";
       document.head.appendChild(l);
     }
     playerTextLoading = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-text.js?v=c9ef6b0e"; s.dataset.sakinaPlayerText = "1";
+      s.src = "/player-text.js?v=aaefb89e"; s.dataset.sakinaPlayerText = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     }).catch(e => { playerTextLoading = null; throw e; });
@@ -1835,7 +1835,7 @@ let verseCardP = null;
 function verseCard() {
   if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
   return verseCardP || (verseCardP = new Promise((res, rej) => {
-    const t = document.createElement("script"); t.src = "/verse-card.js?v=001de1e6"; t.async = true;
+    const t = document.createElement("script"); t.src = "/verse-card.js?v=8be435e3"; t.async = true;
     t.onload = () => window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card"));
     t.onerror = () => { verseCardP = null; rej(new Error("card")); };
     document.head.appendChild(t);
@@ -1845,7 +1845,7 @@ function shareDhikr(id) {
   const d = adhItems().find(x => x.id === id); if (!d) return;
   const txt = period === "e" && d.e ? d.e : d.m;
   if (d.q) { try { loadQuranFont(); } catch (e) {} }
-  verseCard().then(card => card.open({ kind: "dhikr", lang: "ar", title: d.title || adhLabels[period], text: txt, quran: !!d.q,
+  verseCard().then(card => card.open({ kind: "dhikr", lang: "ar", url: "https://sakinaquran.net/adhkar/" + (period === "e" ? "evening" : "morning") + "/", title: d.title || adhLabels[period], text: txt, quran: !!d.q,
     count: d.c > 1 ? (d.c >= 11 ? ard(d.c) + " مرة" : ard(d.c) + " مرات") : "", ref: (d.q ? "القرآن الكريم · " : "") + d.src + " · " + adhLabels[period],
     file: "sakina-" + d.id, track: (n, p) => track(n, Object.assign({ dhikr: d.id, period: adhLabels[period] }, p || {})) }))
     .catch(() => toast("تعذّر تجهيز الصورة الآن"));
@@ -2534,7 +2534,7 @@ window.sakinaApp = {
   surahStartPage: SURAH_START_PAGE
 };
 { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=f2da287a"; document.head.appendChild(l);
-  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=0a456f30"; t.async = true; document.head.appendChild(t); }
+  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=197f6074"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
 if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=9c1ae96b"; h.async = true; document.head.appendChild(h); }
 

@@ -35,6 +35,14 @@
     const box = a.closest(".box"); const h = box && box.querySelector("h2, h3"); if (h) return h.textContent.trim();
     const h1 = document.querySelector("h1"); return h1 ? h1.textContent.trim() : document.title;
   };
+  const SURAH_SLUGS = ["al-fatiha","al-baqarah","aal-e-imran","an-nisa","al-maidah","al-anam","al-araf","al-anfal","at-tawba","yunus","hud","yusuf","ar-rad","ibrahim","al-hijr","an-nahl","al-isra","al-kahf","maryam","taha","al-anbiya","al-hajj","al-muminun","an-nur","al-furqan","ash-shuara","an-naml","al-qasas","al-ankabut","ar-rum","luqman","as-sajdah","al-ahzab","saba","fatir","ya-sin","as-saffat","sad","az-zumar","ghafir","fussilat","ash-shura","az-zukhruf","ad-dukhan","al-jathiyah","al-ahqaf","muhammad","al-fath","al-hujurat","qaf","adh-dhariyat","at-tur","an-najm","al-qamar","ar-rahman","al-waqiah","al-hadid","al-mujadila","al-hashr","al-mumtahanah","as-saff","al-jumuah","al-munafiqun","at-taghabun","at-talaq","at-tahrim","al-mulk","al-qalam","al-haqqah","al-maarij","nuh","al-jinn","al-muzzammil","al-muddaththir","al-qiyamah","al-insan","al-mursalat","an-naba","an-naziat","abasa","at-takwir","al-infitar","al-mutaffifin","al-inshiqaq","al-buruj","at-tariq","al-ala","al-ghashiyah","al-fajr","al-balad","ash-shams","al-layl","ad-duha","ash-sharh","at-tin","al-alaq","al-qadr","al-bayyinah","az-zalzalah","al-adiyat","al-qariah","at-takathur","al-asr","al-humazah","al-fil","quraysh","al-maun","al-kawthar","al-kafirun","an-nasr","al-masad","al-ikhlas","al-falaq","an-nas"];
+  let verseCardP = null;
+  const loadVerseCard = () => window.sakinaVerseCard ? Promise.resolve(window.sakinaVerseCard) : verseCardP || (verseCardP = new Promise((res, rej) => {
+    const t = document.createElement("script"); t.src = "/verse-card.js?v=8be435e3"; t.async = true;
+    t.onload = () => window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card"));
+    t.onerror = () => { verseCardP = null; rej(new Error("card")); };
+    document.head.appendChild(t);
+  }));
   let current = null;
   /* Repeat-one-surah, shared persisted preference with the app player
      (app-core.js "sakina:repeatOne"). File playback only: live streams get
@@ -160,7 +168,7 @@
           number = n; src = base + String(n).padStart(3, "0") + ".mp3";
           // Share must follow the surah actually playing, not the page's
           // canonical (advance swaps audio in place). Hub page always exists.
-          a.dataset.sharePath = (EN ? "/en/surahs/" : "/surahs/") + ["al-fatiha","al-baqarah","aal-e-imran","an-nisa","al-maidah","al-anam","al-araf","al-anfal","at-tawba","yunus","hud","yusuf","ar-rad","ibrahim","al-hijr","an-nahl","al-isra","al-kahf","maryam","taha","al-anbiya","al-hajj","al-muminun","an-nur","al-furqan","ash-shuara","an-naml","al-qasas","al-ankabut","ar-rum","luqman","as-sajdah","al-ahzab","saba","fatir","ya-sin","as-saffat","sad","az-zumar","ghafir","fussilat","ash-shura","az-zukhruf","ad-dukhan","al-jathiyah","al-ahqaf","muhammad","al-fath","al-hujurat","qaf","adh-dhariyat","at-tur","an-najm","al-qamar","ar-rahman","al-waqiah","al-hadid","al-mujadila","al-hashr","al-mumtahanah","as-saff","al-jumuah","al-munafiqun","at-taghabun","at-talaq","at-tahrim","al-mulk","al-qalam","al-haqqah","al-maarij","nuh","al-jinn","al-muzzammil","al-muddaththir","al-qiyamah","al-insan","al-mursalat","an-naba","an-naziat","abasa","at-takwir","al-infitar","al-mutaffifin","al-inshiqaq","al-buruj","at-tariq","al-ala","al-ghashiyah","al-fajr","al-balad","ash-shams","al-layl","ad-duha","ash-sharh","at-tin","al-alaq","al-qadr","al-bayyinah","az-zalzalah","al-adiyat","al-qariah","at-takathur","al-asr","al-humazah","al-fil","quraysh","al-maun","al-kawthar","al-kafirun","an-nasr","al-masad","al-ikhlas","al-falaq","an-nas"][n - 1] + "/";
+          a.dataset.sharePath = (EN ? "/en/surahs/" : "/surahs/") + SURAH_SLUGS[n - 1] + "/";
           title = SURAH + (names[n] || ard(n)) + (reciterName ? BY + reciterName : "");
           next.textContent = NEXT; retried = false;
           if (current && current !== a) current.pause(); current = a;
@@ -567,12 +575,7 @@
     if (!/\/adhkar\/./.test(location.pathname)) return;
     const SHARE_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
     const LINK_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
-    let cardP = null;
-    const card = () => window.sakinaVerseCard ? Promise.resolve(window.sakinaVerseCard) : cardP || (cardP = new Promise((res, rej) => {
-      const t = document.createElement("script"); t.src = "/verse-card.js?v=001de1e6"; t.async = true;
-      t.onload = () => window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(); t.onerror = () => { cardP = null; rej(); };
-      document.head.appendChild(t);
-    }));
+    const card = loadVerseCard;
     const pageTitle = ((document.querySelector("h1") || {}).textContent || "").replace(/\s+مكتوب[ةه]?(\s+كامل[ةه]?)?\s*$/, "").trim();
     const clean = el => el ? el.textContent.replace(/\s+/g, " ").trim() : "";
     document.querySelectorAll(".seo-content .box").forEach(box => {
@@ -590,7 +593,7 @@
         const enP = EN ? [...box.querySelectorAll(":scope > p")].find(p => !p.className && !p.querySelector("a")) : null;
         const quran = tx.classList.contains("quran");
         btn.disabled = true;
-        card().then(c => c.open({ kind: "dhikr", lang: EN ? "en" : "ar", title: h2 || pageTitle, text: clean(tx), quran,
+        card().then(c => c.open({ kind: "dhikr", lang: EN ? "en" : "ar", url: location.origin + location.pathname + (box.id ? "#" + box.id : ""), title: h2 || pageTitle, text: clean(tx), quran,
           count: count && !/^(مرة واحدة|Once)$/i.test(count) ? count : "", note: enP ? clean(enP) : "",
           ref: [src, pageTitle].filter(Boolean).join(" · "), file: "sakina-" + (box.id || "dhikr"),
           track: (n, p) => { if (window.sakinaTrack) window.sakinaTrack(n, Object.assign({ page_path: location.pathname, dhikr: box.id || h2 }, p || {})); } }))
@@ -751,10 +754,43 @@
       if (btn && !busy) btn.click();
       track("listen");
     }));
+    /* Tap an ayah -> share bar: card image / WhatsApp / X / copy, deep link
+       to this exact ayah. Text is read from the page itself (Tanzil). */
+    const slug = (location.pathname.match(/\/surahs\/([^/]+)\//) || [])[1];
+    const surahNum = SURAH_SLUGS.indexOf(slug) + 1;
+    let shareBar = null, selected = null;
+    const ayahText = el => { const c = el.cloneNode(true); c.querySelectorAll(".ayah-num,.basmala").forEach(x => x.remove()); return c.textContent.replace(/\s+/g, " ").trim(); };
+    const paintShareBar = () => {
+      if (!details || !surahNum) return;
+      if (!shareBar) {
+        shareBar = document.createElement("div"); shareBar.className = "ayah-share-bar"; shareBar.hidden = true;
+        shareBar.innerHTML = '<span class="ayah-share-ref" role="status"></span><button type="button" class="ayah-share-btn">' +
+          L("مشاركة الآية", "Share this ayah") + "</button>";
+        box.appendChild(shareBar);
+        shareBar.querySelector("button").addEventListener("click", () => {
+          if (!selected) return;
+          const a = +selected.id.replace("ayah-", "");
+          const banner = (box.querySelector(".surah-banner b") || {}).textContent || "";
+          const nameAr = banner.replace(/^سورة\s*/, "").trim();
+          const enNote = EN ? (() => { const t = document.getElementById("en-ayah-" + a); if (!t) return "";
+            const c = t.cloneNode(true); c.querySelectorAll(".ayah-en-num").forEach(x => x.remove()); return c.textContent.replace(/\s+/g, " ").trim(); })() : "";
+          const btn = shareBar.querySelector("button"); btn.disabled = true;
+          loadVerseCard().then(card => card.open({ kind: "ayah", lang: EN ? "en" : "ar", surah: surahNum, ayah: a,
+            title: EN ? ((document.querySelector("h1") || {}).textContent || "").match(/^Surah [^:(]+/)?.[0].trim() || "Surah" : "سورة " + nameAr, text: ayahText(selected), num: a, quran: true,
+            ref: EN ? (((document.querySelector("h1") || {}).textContent || "").match(/^Surah [^:(]+/)?.[0].trim() || "Surah") + " · ayah " + a : nameAr + " · الآية " + ard(a),
+            note: enNote, file: "sakina-" + surahNum + "-" + a,
+            track: (n, p) => { if (window.sakinaTrack) window.sakinaTrack(n, Object.assign({ surah: surahNum, ayah: a, source: "surah_page" }, p || {})); } }))
+            .catch(() => {}).finally(() => { btn.disabled = false; });
+        });
+      }
+      shareBar.hidden = !selected;
+      if (selected) shareBar.querySelector(".ayah-share-ref").textContent =
+        L("الآية ", "Ayah ") + ard(selected.id.replace("ayah-", ""));
+    };
     const fromHash = () => {
       let id = ""; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
       const t = id && document.getElementById(id);
-      if (t && details && (t === box || details.contains(t))) { openTo(t, "auto"); mark(t); }
+      if (t && details && (t === box || details.contains(t))) { openTo(t, "auto"); mark(t); selected = t.classList && t.classList.contains("ayah") ? t : null; paintShareBar(); }
     };
     // Tap a verse to mark it (gold tint) and put its link in the address bar,
     // ready to share or to come back to; tap it again to clear. A tap that ends
@@ -768,7 +804,7 @@
       const sel = getSelection && getSelection();
       if (!a || (sel && !sel.isCollapsed)) return;
       const on = !a.classList.contains("is-on");
-      mark(on ? a : null);
+      mark(on ? a : null); selected = on ? a : null; paintShareBar();
       if (!on) a.classList.remove("is-on");
       try { history.replaceState(null, "", on ? "#" + a.id : "#text"); } catch (err) {}
     });
