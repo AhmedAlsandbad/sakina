@@ -202,3 +202,11 @@ body.mr-immersive .mr-resume:not([hidden]){position:fixed;z-index:95;inset-inlin
 @keyframes mrTipIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){body.mr-immersive .mr-resume:not([hidden]){animation:none}}
 html body.mr-immersive .mr .mr-bar,body.mr-immersive .mr-bar{margin-inline:auto!important;max-width:calc(100vw - 20px)!important;overflow-x:auto}
+/* Toolbar scroll affordance: edge fade + a calm first-visit hint chip.
+   Hide-ayah first impression: blurred ayahs keep a gold tap affordance. */
+.mr-bar{position:relative}
+@media(max-width:620px){.mr-bar{padding-inline-end:28px}}
+.mr-ayah{position:relative}
+.mr-ayah:not(.is-shown)::after{content:"";position:absolute;inset-inline-end:12px;top:50%;width:8px;height:8px;border-radius:50%;background:var(--gold);opacity:.65;transform:translateY(-50%)}
+.mr-hide-panel{scroll-margin-top:calc(var(--header-h,64px) + 12px)}
+@media (prefers-reduced-motion:reduce){.mr-ayah span{transition:none}}

@@ -21,3 +21,6 @@
   border:1px solid var(--gold);background:transparent;color:var(--gold);font:inherit;font-weight:700}
 .prog-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .prog-note{color:var(--dim);font-size:var(--fs-sm);margin:1rem 0}
+.prog-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.8rem}
+.prog-stats div{background:color-mix(in srgb,var(--panel-2,var(--panel)) 70%,transparent);border:1px solid var(--rule);border-radius:var(--r-md);padding:.8rem}
+@media (max-width:480px){.prog-stats{grid-template-columns:1fr 1fr}.prog-list li{flex-direction:column;gap:.25rem}}

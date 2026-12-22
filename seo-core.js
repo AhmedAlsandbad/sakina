@@ -288,14 +288,14 @@
 
   if (/^\/(en\/)?prayer-times\//.test(location.pathname) && document.getElementById("status") && document.getElementById("times")) {
     const s = document.createElement("script");
-    s.src = "/prayer-page.js?v=fee19798";
+    s.src = "/prayer-page.js?v=9f776a40";
     s.defer = true;
     document.head.appendChild(s);
   }
 
   if (/^\/ramadan\/?$/.test(location.pathname) && document.getElementById("ramadanApp")) {
     const s = document.createElement("script");
-    s.src = "/ramadan.js?v=174fc01a";
+    s.src = "/ramadan.js?v=169dddea";
     s.defer = true;
     document.head.appendChild(s);
   }

@@ -114,7 +114,7 @@
   const summary = document.getElementById("prayerSummary");
   function usePrerendered() {
     const cards = times.querySelectorAll(".time[data-t]");
-    if (EN || times.dataset.date !== cityDate() || cards.length !== prayers.length) return false;
+    if (times.dataset.date !== cityDate() || cards.length !== prayers.length) return false;
     timings = {};
     cards.forEach(el => { timings[el.dataset.p] = el.dataset.t; });
     markNext();
@@ -146,8 +146,11 @@
       times.innerHTML = prayers.map(([k, n]) => `<div class="time" data-p="${k}"><b>${n}</b><span>${to12(d.timings[k])}</span><small class="left" aria-live="off"></small></div>`).join("");
       timings = d.timings;
       markNext();
-      if (summary && !EN) summary.textContent = `مواقيت الصلاة في ${cfg.name} اليوم${g ? `، ${ard(g.day)} ${GREG_AR[(+(g.month && g.month.number) || 0) - 1] || ""} ${ard(g.year)} م` : ""}: `
-        + prayers.map(([k, n]) => `${n} ${to12(d.timings[k])}`).join("، و") + `، بطريقة حساب ${methodName[cfg.method]}.`;
+      if (summary) summary.textContent = EN
+        ? `Prayer times in ${cityName} today${g ? `, ${g.day} ${GREG_EN[(+(g.month && g.month.number) || 0) - 1] || ""} ${g.year}` : ""}: `
+          + prayers.map(([k, n]) => `${n} ${to12(d.timings[k])}`).join(", ") + "."
+        : `مواقيت الصلاة في ${cfg.name} اليوم${g ? `، ${ard(g.day)} ${GREG_AR[(+(g.month && g.month.number) || 0) - 1] || ""} ${ard(g.year)} م` : ""}: `
+          + prayers.map(([k, n]) => `${n} ${to12(d.timings[k])}`).join("، و") + `، بطريقة حساب ${methodName[cfg.method]}.`;
       const note = document.querySelector(".seo-content .box .muted:last-child");
       if (note && EN && /calculated|method/i.test(note.textContent)) note.textContent = `Calculation method: ${method()}${cfg.school === 1 ? ", with Asr calculated by the Hanafi school" : ""}. Times may differ by a minute or two from the official calendar or your local mosque's adhan.`;
       else if (note && /تُحسب|تحسب|طريقة/.test(note.textContent)) note.textContent = `طريقة الحساب: ${methodName[cfg.method]}${cfg.school === 1 ? "، وتُحسب صلاة العصر بالمذهب الحنفي" : ""}. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي أو أذان المسجد القريب.`;
