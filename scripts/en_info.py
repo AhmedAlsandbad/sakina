@@ -209,6 +209,13 @@ def privacy(ctx: Ctx) -> dict:
               "<p>The site uses your browser's storage to keep settings such as the theme and your last reading or "
               "listening position. You can clear the site's data in your browser settings, though that may remove "
               "your saved settings.</p>")
+        + box("Your location",
+              "<p>Sakina does not ask for or store your location unless you yourself choose “My current location” "
+              "for prayer times or reminders. Then your coordinates are stored on your device, sent to the reminder "
+              "server so prayer times for where you are can be calculated and sent on time, and used in the prayer-times "
+              "request to the AlAdhan service. Choosing a city from the list sends no location, and you can delete the "
+              "stored coordinates by choosing a city instead of “My current location” or by clearing the site's data "
+              "in your browser.</p>")
         + box("Third-party services",
               "<p>Some recitations, radio streams, Mushaf pages, prayer times and fonts load from outside services. "
               "When you use them, your browser may connect to those providers' servers, and how they handle data is "
@@ -216,7 +223,7 @@ def privacy(ctx: Ctx) -> dict:
         + box("Contact and updates",
               "<p>For privacy questions, contact the site owner through one of the account links at the bottom of "
               "the page. This page may be updated when the services or the way they are used change.</p>"
-              "<p>Last updated: 31 October 2026.</p>"))
+              "<p>Last updated: 22 December 2026.</p>"))
     return make_page(
         ctx, path="en/privacy", alt="privacy",
         title="Privacy Policy | Sakina Quran",

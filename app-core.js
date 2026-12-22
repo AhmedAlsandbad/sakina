@@ -2293,17 +2293,17 @@ $("#pGeo").onclick = () => {
     PT = null; INIT.prayer(); track("prayer_geolocation", {});
   }, () => toast("تعذّر تحديد الموقع. اختر المدينة يدويًا"), { timeout: 10000 });
 };
-$("#pCity").onchange = e => { city = CITIES.find(c => c.id === e.target.value); track("prayer_city", { city: city.name }); store.set("city", city.id); PT = null; $("#nextChip").hidden = true; if ($("#prayerBarText")) $("#prayerBarText").textContent = "مواقيت الصلاة"; $("#pTimes").textContent = "جارٍ تحميل المواقيت…"; $("#pDate").textContent = city.name; $("#pNext").textContent = "جارٍ التحميل…"; $("#pCount").textContent = ""; $("#pAt").textContent = ""; loadPrayer(true); };
+$("#pCity").onchange = e => { city = e.target.value === "geo" ? geoCity(store.get("geo", {}) || {}) : CITIES.find(c => c.id === e.target.value); if (!city) return; track("prayer_city", { city: city.name }); store.set("city", city.id); PT = null; $("#nextChip").hidden = true; if ($("#prayerBarText")) $("#prayerBarText").textContent = "مواقيت الصلاة"; $("#pTimes").textContent = "جارٍ تحميل المواقيت…"; $("#pDate").textContent = city.name; $("#pNext").textContent = "جارٍ التحميل…"; $("#pCount").textContent = ""; $("#pAt").textContent = ""; loadPrayer(true); };
 async function loadPrayer(render) {
   dropPlaceholderCoord();
   const selected = ensureCity(), day = cityDate(selected), request = ++prayerRequest, tomorrow = addDay(day);
   /* Coordinates endpoint for every city (data.js carries real points): the
      by-city endpoint's meta coordinates are placeholders, and its name
      geocoding has returned a wrong time zone before. */
-  const url = date => `https://api.aladhan.com/v1/timings/${apiDate(date)}?latitude=${selected.lat}&longitude=${selected.lng}&method=${selected.method}`;
+  const url = date => `https://api.aladhan.com/v1/timings/${apiDate(date)}?latitude=${selected.lat}&longitude=${selected.lng}&method=${selected.method}&school=${selected.school || 0}`;
   /* Rounded point + method in the key: moving (or a method change) must not
      serve another place's cached day. */
-  const cacheKey = date => `pt:${selected.id}:${date}:${(+selected.lat).toFixed(2)},${(+selected.lng).toFixed(2)}:m${selected.method}`;
+  const cacheKey = date => `pt:${selected.id}:${date}:${(+selected.lat).toFixed(2)},${(+selected.lng).toFixed(2)}:m${selected.method}:s${selected.school || 0}`;
   try {
     const [today, next] = await Promise.all([getJSON(url(day), cacheKey(day), 48), getJSON(url(tomorrow), cacheKey(tomorrow), 48).catch(() => null)]);
     if (request !== prayerRequest || selected.id !== city.id) return;
@@ -2324,9 +2324,9 @@ async function loadPrayer(render) {
 function renderPrayer() {
   if (!PT) { loadPrayer(true); return; }
   const h = PT.hijri;
-  $("#pDate").textContent = `${ard(h.day)} ${h.month.ar} ${ard(h.year)} هـ · ${city.name}`;
+  $("#pDate").textContent = `${ard(h.day)} ${h.month.ar} ${ard(h.year)} هـ (تقويم أم القرى) · ${city.name}`;
   $("#pTimes").innerHTML = PRAYERS.map(p => `<div class="time${p.minor ? " minor" : ""}" data-p="${p.k}"><b>${p.n}</b><span>${to12(PT.t[p.k])}</span></div>`).join("");
-  $("#pNote").textContent = `طريقة الحساب: ${{ 16: "دبي", 5: "الهيئة المصرية العامة للمساحة", 4: "أم القرى", 3: "رابطة العالم الإسلامي" }[city.method] || ""}. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي.`;
+  $("#pNote").textContent = `طريقة الحساب: ${{ 16: "دبي", 5: "الهيئة المصرية العامة للمساحة", 4: "أم القرى", 3: "رابطة العالم الإسلامي", 10: "قطر", 9: "الكويت", 23: "وزارة الأوقاف الأردنية", 21: "المغرب", 19: "الجزائر", 18: "تونس", 15: "لجنة رؤية الهلال العالمية", 2: "ISNA", 12: "فرنسا", 13: "ديانت تركيا", 17: "JAKIM ماليزيا" }[city.method] || ""}${city.school === 1 ? "، وتُحسب صلاة العصر بالمذهب الحنفي" : ""}. التاريخ الهجري بتقويم أم القرى. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي.`;
   tickPrayer();
 }
 function tickPrayer() {
@@ -2536,7 +2536,7 @@ window.sakinaApp = {
 { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=f2da287a"; document.head.appendChild(l);
   const t = document.createElement("script"); t.src = "/sakina-tools.js?v=0a456f30"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=5a83ccc0"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=9c1ae96b"; h.async = true; document.head.appendChild(h); }
 
 /* boot */
 /* Don't force "#radio" into a clean URL: radio is the default view, so a

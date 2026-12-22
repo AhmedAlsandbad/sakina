@@ -2,17 +2,46 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.118.0";
 import webpush from "npm:web-push@3.6.7";
 
-const CITIES: Record<string, { name: string; city: string; country: string; method: number; tz: string }> = {
-  dubai: { name: "دبي", city: "Dubai", country: "United Arab Emirates", method: 16, tz: "Asia/Dubai" },
-  abudhabi: { name: "أبوظبي", city: "Abu Dhabi", country: "United Arab Emirates", method: 16, tz: "Asia/Dubai" },
-  sharjah: { name: "الشارقة", city: "Sharjah", country: "United Arab Emirates", method: 16, tz: "Asia/Dubai" },
-  alain: { name: "العين", city: "Al Ain", country: "United Arab Emirates", method: 16, tz: "Asia/Dubai" },
-  cairo: { name: "القاهرة", city: "Cairo", country: "Egypt", method: 5, tz: "Africa/Cairo" },
-  alex: { name: "الإسكندرية", city: "Alexandria", country: "Egypt", method: 5, tz: "Africa/Cairo" },
-  makkah: { name: "مكة المكرمة", city: "Makkah", country: "Saudi Arabia", method: 4, tz: "Asia/Riyadh" },
-  madinah: { name: "المدينة المنورة", city: "Medina", country: "Saudi Arabia", method: 4, tz: "Asia/Riyadh" },
-  riyadh: { name: "الرياض", city: "Riyadh", country: "Saudi Arabia", method: 4, tz: "Asia/Riyadh" },
-  jeddah: { name: "جدة", city: "Jeddah", country: "Saudi Arabia", method: 4, tz: "Asia/Riyadh" },
+type City = { name: string; city: string; country: string; method: number; tz: string; lat: number; lng: number; school?: number };
+/* All 36 prayer cities, mirroring data.js (scripts/data/prayer-cities.json);
+   the first ten ids are the long-standing saved-preference ids. */
+const CITIES: Record<string, City> = {
+  dubai: { name: "دبي", city: "Dubai", country: "United Arab Emirates", method: 16, tz: "Asia/Dubai", lat: 25.0742823, lng: 55.1885624 },
+  abudhabi: { name: "أبوظبي", city: "Abu Dhabi", country: "United Arab Emirates", method: 16, tz: "Asia/Dubai", lat: 24.4538352, lng: 54.3774014 },
+  sharjah: { name: "الشارقة", city: "Sharjah", country: "United Arab Emirates", method: 16, tz: "Asia/Dubai", lat: 25.3463, lng: 55.4209 },
+  alain: { name: "العين", city: "Al Ain", country: "United Arab Emirates", method: 16, tz: "Asia/Dubai", lat: 24.2248697, lng: 55.7452211 },
+  cairo: { name: "القاهرة", city: "Cairo", country: "Egypt", method: 5, tz: "Africa/Cairo", lat: 30.0443879, lng: 31.2357257 },
+  alex: { name: "الإسكندرية", city: "Alexandria", country: "Egypt", method: 5, tz: "Africa/Cairo", lat: 31.1991806, lng: 29.8951716 },
+  makkah: { name: "مكة المكرمة", city: "Makkah", country: "Saudi Arabia", method: 4, tz: "Asia/Riyadh", lat: 21.420847, lng: 39.826869 },
+  madinah: { name: "المدينة المنورة", city: "Medina", country: "Saudi Arabia", method: 4, tz: "Asia/Riyadh", lat: 24.471153, lng: 39.6111216 },
+  riyadh: { name: "الرياض", city: "Riyadh", country: "Saudi Arabia", method: 4, tz: "Asia/Riyadh", lat: 24.638916, lng: 46.7160104 },
+  jeddah: { name: "جدة", city: "Jeddah", country: "Saudi Arabia", method: 4, tz: "Asia/Riyadh", lat: 21.5504432, lng: 39.1742363 },
+  doha: { name: "الدوحة", city: "Doha", country: "Qatar", method: 10, tz: "Asia/Qatar", lat: 25.3108807, lng: 51.5081812 },
+  "kuwait-city": { name: "مدينة الكويت", city: "Kuwait City", country: "Kuwait", method: 9, tz: "Asia/Kuwait", lat: 29.3796532, lng: 47.9734174 },
+  amman: { name: "عمّان", city: "Amman", country: "Jordan", method: 23, tz: "Asia/Amman", lat: 31.9515694, lng: 35.9239625 },
+  giza: { name: "الجيزة", city: "Giza", country: "Egypt", method: 5, tz: "Africa/Cairo", lat: 29.9870753, lng: 31.2118063 },
+  mansoura: { name: "المنصورة", city: "Mansoura", country: "Egypt", method: 5, tz: "Africa/Cairo", lat: 31.0407773, lng: 31.3581295 },
+  dammam: { name: "الدمام", city: "Dammam", country: "Saudi Arabia", method: 4, tz: "Asia/Riyadh", lat: 26.4367824, lng: 50.1039991 },
+  muscat: { name: "مسقط", city: "Muscat", country: "Oman", method: 3, tz: "Asia/Muscat", lat: 23.6123628, lng: 58.5938134 },
+  manama: { name: "المنامة", city: "Manama", country: "Bahrain", method: 3, tz: "Asia/Bahrain", lat: 26.2235041, lng: 50.5822436 },
+  beirut: { name: "بيروت", city: "Beirut", country: "Lebanon", method: 5, tz: "Asia/Beirut", lat: 33.8892265, lng: 35.5025585 },
+  damascus: { name: "دمشق", city: "Damascus", country: "Syria", method: 5, tz: "Asia/Damascus", lat: 33.5130695, lng: 36.3095814 },
+  baghdad: { name: "بغداد", city: "Baghdad", country: "Iraq", method: 5, tz: "Asia/Baghdad", lat: 33.3061701, lng: 44.3872213 },
+  jerusalem: { name: "القدس", city: "Jerusalem", country: "Palestine", method: 5, tz: "Asia/Jerusalem", lat: 31.7788472, lng: 35.2257856 },
+  casablanca: { name: "الدار البيضاء", city: "Casablanca", country: "Morocco", method: 21, tz: "Africa/Casablanca", lat: 33.5945144, lng: -7.6200284 },
+  algiers: { name: "الجزائر", city: "Algiers", country: "Algeria", method: 19, tz: "Africa/Algiers", lat: 36.7729333, lng: 3.0588445 },
+  tunis: { name: "تونس", city: "Tunis", country: "Tunisia", method: 18, tz: "Africa/Tunis", lat: 36.8002068, lng: 10.1857757 },
+  london: { name: "لندن", city: "London", country: "United Kingdom", method: 15, tz: "Europe/London", lat: 51.5074456, lng: -0.1277653, school: 1 },
+  "new-york": { name: "نيويورك", city: "New York", country: "United States", method: 2, tz: "America/New_York", lat: 40.7127281, lng: -74.0060152 },
+  toronto: { name: "تورونتو", city: "Toronto", country: "Canada", method: 2, tz: "America/Toronto", lat: 43.6534817, lng: -79.3839347 },
+  paris: { name: "باريس", city: "Paris", country: "France", method: 12, tz: "Europe/Paris", lat: 48.8534951, lng: 2.3483915 },
+  istanbul: { name: "إسطنبول", city: "Istanbul", country: "Türkiye", method: 13, tz: "Europe/Istanbul", lat: 41.006381, lng: 28.9758715, school: 1 },
+  "kuala-lumpur": { name: "كوالالمبور", city: "Kuala Lumpur", country: "Malaysia", method: 17, tz: "Asia/Kuala_Lumpur", lat: 3.1516964, lng: 101.6942371 },
+  rabat: { name: "الرباط", city: "Rabat", country: "Morocco", method: 21, tz: "Africa/Casablanca", lat: 34.0218454, lng: -6.8408929 },
+  oran: { name: "وهران", city: "Oran", country: "Algeria", method: 19, tz: "Africa/Algiers", lat: 35.7044415, lng: -0.6502981 },
+  khartoum: { name: "الخرطوم", city: "Khartoum", country: "Sudan", method: 5, tz: "Africa/Khartoum", lat: 15.5635972, lng: 32.5349123 },
+  gaza: { name: "غزة", city: "Gaza", country: "Palestine", method: 5, tz: "Asia/Gaza", lat: 31.5220547, lng: 34.451318 },
+  tanta: { name: "طنطا", city: "Tanta", country: "Egypt", method: 5, tz: "Africa/Cairo", lat: 30.7833666, lng: 30.9982536 },
 };
 const PRAYERS = [
   { k: "Fajr", n: "الفجر" }, { k: "Dhuhr", n: "الظهر" }, { k: "Asr", n: "العصر" }, { k: "Maghrib", n: "المغرب" }, { k: "Isha", n: "العشاء" },
@@ -57,14 +86,41 @@ function zonedEpoch(day: string, hhmm: string, timeZone: string) {
   for (let i = 0; i < 4; i++) { const p = zoneParts(new Date(guess), timeZone); const seen = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second || 0); const delta = wall - seen; guess += delta; if (Math.abs(delta) < 1000) break; }
   return guess;
 }
-async function timings(city: typeof CITIES[string], day: string, cache: Map<string, any>) {
-  const key = `${city.city}:${day}`; if (cache.has(key)) return cache.get(key);
-  const url = `https://api.aladhan.com/v1/timingsByCity/${apiDate(day)}?city=${encodeURIComponent(city.city)}&country=${encodeURIComponent(city.country)}&method=${city.method}`;
+/* «موقعي الحالي» preferences carry coordinates only because the person chose
+   that option; validate ranges/method/timezone here and fall back to Dubai
+   (the unknown-city fallback) rather than trusting stored values. */
+const METHODS = [2, 3, 4, 5, 9, 10, 12, 13, 15, 16, 17, 18, 19, 21, 23];
+function validTZ(tz: unknown): tz is string {
+  if (typeof tz !== "string" || !tz) return false;
+  try { new Intl.DateTimeFormat("en-GB", { timeZone: tz }); return true; } catch { return false; }
+}
+function resolveCity(sub: any): City {
+  const prefs = sub?.preferences || {};
+  if (prefs.city === "geo") {
+    const g = prefs.geo || {};
+    const lat = Number(g.lat), lng = Number(g.lng);
+    if (Number.isFinite(lat) && Number.isFinite(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
+      const tz = validTZ(g.tz) ? g.tz : (validTZ(sub?.timezone) ? sub.timezone : "UTC");
+      const method = METHODS.includes(Number(g.method)) ? Number(g.method)
+        : (tz === "Africa/Cairo" ? 5 : tz === "Asia/Dubai" ? 16 : tz === "Asia/Riyadh" ? 4 : 3);
+      return { name: "موقعك الحالي", city: "your location", country: "", method, tz, lat, lng, school: 0 };
+    }
+    console.error("geo prefs invalid; falling back to dubai");
+    return CITIES.dubai;
+  }
+  return CITIES[prefs.city] || CITIES.dubai;
+}
+async function timings(city: City, day: string, cache: Map<string, any>) {
+  const key = `${city.lat},${city.lng}:${city.method}:${city.school || 0}:${day}`; if (cache.has(key)) return cache.get(key);
+  /* Coordinates endpoint, not timingsByCity (placeholder meta coords, and
+     name geocoding has returned a wrong time zone). school=1 is Hanafi Asr
+     for London and Istanbul. */
+  const url = `https://api.aladhan.com/v1/timings/${apiDate(day)}?latitude=${city.lat}&longitude=${city.lng}&method=${city.method}&school=${city.school || 0}`;
   const res = await fetch(url, { headers: { "Accept": "application/json" } });
   if (!res.ok) throw new Error(`aladhan_${res.status}`);
   const json = await res.json(); const t = json?.data?.timings; if (!t) throw new Error("aladhan_data"); cache.set(key, t); return t;
 }
-function dueEvents(row: any, city: typeof CITIES[string], day: string, t: any, now: number) {
+function dueEvents(row: any, city: City, day: string, t: any, now: number) {
   const prefs = row.preferences || {}; const lang = prefs.lang === "en" ? "en" : "ar"; const events: any[] = []; const lead = [0,5,10,15].includes(Number(prefs.leadMinutes)) ? Number(prefs.leadMinutes) : 0;
   const lower = 0; const upper = 150000;
   for (const prayer of PRAYERS) {
@@ -116,7 +172,7 @@ Deno.serve(async (req: Request) => {
   const now = Date.now(); const cache = new Map<string, any>(); let sent = 0, disabled = 0, failed = 0, due = 0;
 
   for (const sub of subs || []) {
-    const city = CITIES[sub.preferences?.city] || CITIES.dubai; const day = dateKey(new Date(now), city.tz); let t: any;
+    const city = resolveCity(sub); const day = dateKey(new Date(now), city.tz); let t: any;
     // A timings outage must not block wird/adhkar/Kahf, which need no API.
     try { t = await timings(city, day, cache); } catch (e) { console.error("timings", city.city, String(e)); t = null; }
     const events = dueEvents(sub, city, day, t, now); due += events.length;

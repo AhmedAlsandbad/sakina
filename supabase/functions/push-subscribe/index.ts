@@ -29,10 +29,25 @@ function validPreferences(p: unknown) {
     wird: validWird(x.wird),
     // Language of the reminder texts: the language of the pages the person saved them on.
     lang: x.lang === "en" ? "en" : "ar",
+    // Coordinates are stored only for «موقعي الحالي» (city "geo"), validated
+    // and rounded; choosing a city stores no location at all.
+    ...validGeo(x),
     ...validKahfLater(x.kahfLaterAt),
   };
 }
 
+function validGeo(x: Record<string, unknown>) {
+  if (x.city !== "geo") return {};
+  const g = (x.geo && typeof x.geo === "object" ? x.geo : {}) as Record<string, unknown>;
+  const lat = Number(g.lat), lng = Number(g.lng);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) return {};
+  let tz = typeof g.tz === "string" ? g.tz.slice(0, 64) : "";
+  try { new Intl.DateTimeFormat("en-GB", { timeZone: tz }); } catch { tz = ""; }
+  const method = [2, 3, 4, 5, 9, 10, 12, 13, 15, 16, 17, 18, 19, 21, 23].includes(Number(g.method))
+    ? Number(g.method)
+    : (tz === "Africa/Cairo" ? 5 : tz === "Asia/Dubai" ? 16 : tz === "Asia/Riyadh" ? 4 : 3);
+  return { geo: { lat: Math.round(lat * 10000) / 10000, lng: Math.round(lng * 10000) / 10000, tz, method } };
+}
 // Friday Surat Al-Kahf reminder; rows saved before it existed are treated as on at 09:00.
 function validKahf(k: unknown) {
   const x = (k && typeof k === "object" ? k : {}) as Record<string, unknown>;
