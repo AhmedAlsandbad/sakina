@@ -29,7 +29,10 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "scripts" / "data"
 OUT = DATA / "prayer-times.json"
-PRAYERS = ("Fajr", "Dhuhr", "Asr", "Maghrib", "Isha")
+PRAYERS = ("Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha")
+# Sunrise joined 2026-12-22; older stored months lack it, so checks treat
+# it as optional until the daily fetch rewrites the data file.
+REQUIRED = ("Fajr", "Dhuhr", "Asr", "Maghrib", "Isha")
 HHMM = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
 API = ("https://api.aladhan.com/v1/calendar/{y}/{m}?latitude={lat}&longitude={lng}"
        "&method={method}&school={school}")
@@ -90,10 +93,13 @@ def check_city(slug: str, entry: dict) -> list[str]:
     if seen != sorted(seen) or len(set(seen)) != len(seen):
         errs.append(f"{slug}: days out of order")
     for d in days:
-        bad = [k for k in PRAYERS if not HHMM.match(d["timings"].get(k, ""))]
+        bad = [k for k in REQUIRED if not HHMM.match(d["timings"].get(k, ""))]
+        if "Sunrise" in d["timings"] and not HHMM.match(d["timings"]["Sunrise"]):
+            bad.append("Sunrise")
         if bad:
             errs.append(f"{slug} {d['date']}: bad timings {bad}")
-        mins = [int(d["timings"][k][:2]) * 60 + int(d["timings"][k][3:]) for k in PRAYERS if k not in bad]
+        mins = [int(d["timings"][k][:2]) * 60 + int(d["timings"][k][3:])
+                for k in PRAYERS if k in d["timings"] and k not in bad]
         if not bad and mins != sorted(mins):
             errs.append(f"{slug} {d['date']}: prayers out of order")
         if not (1 <= d["hijri"]["day"] <= 30 and d["hijri"]["month_ar"] and d["hijri"]["year"] > 1400):

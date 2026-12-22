@@ -105,6 +105,19 @@
       const hh = Math.floor(diff / 60), mm = diff % 60;
       left.textContent = EN ? "in " + (hh ? hh + " h " : "") + mm + " min" : "بعد " + (hh ? ard(hh) + " س و" : "") + ard(mm) + " د";
     });
+    const heroEl = document.querySelector(".prayer-hero");
+    if (heroEl) {
+      const nk = next ? next[0] : "Fajr";
+      const nName = (prayers.find(([k]) => k === nk) || [])[1] || nk;
+      let diff = Math.round(minsOf(timings[nk]) - now); if (diff < 0) diff += 1440;
+      const hh = Math.floor(diff / 60), mm = diff % 60;
+      heroEl.hidden = false;
+      heroEl.querySelector(".ph-name").textContent = nName;
+      heroEl.querySelector(".ph-time").textContent = to12(timings[nk]);
+      heroEl.querySelector(".ph-left").textContent = EN
+        ? "in " + (hh ? hh + " h " : "") + mm + " min"
+        : "بعد " + (hh ? ard(hh) + " ساعة و" : "") + ard(mm) + " دقيقة";
+    }
     nextTimer = setTimeout(markNext, 30000);
   }
   document.addEventListener("visibilitychange", () => { if (!document.hidden) markNext(); });
@@ -112,8 +125,88 @@
   // Arabic pages ship today's times in the HTML (scripts/prayer_render.py, refreshed daily).
   // When they are for today's date in the city, use them as they are: no request, no flash.
   const summary = document.getElementById("prayerSummary");
+
+  /* Next-prayer countdown hero + qibla/share tools, injected around the
+     times grid so prerendered and live pages get them alike. Qibla bearing
+     is the great-circle initial bearing from the city point to the Kaaba;
+     the compass button rotates the needle with the device heading where
+     the browser provides one (iOS asks permission first). */
+  const KAABA = [21.4225, 39.8262];
+  const qibla = (() => {
+    const rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI;
+    const f1 = rad(cfg.lat), f2 = rad(KAABA[0]), dl = rad(KAABA[1] - cfg.lng);
+    const b = (deg(Math.atan2(Math.sin(dl) * Math.cos(f2),
+      Math.cos(f1) * Math.sin(f2) - Math.sin(f1) * Math.cos(f2) * Math.cos(dl))) + 360) % 360;
+    const h = Math.sin((f2 - f1) / 2) ** 2 + Math.cos(f1) * Math.cos(f2) * Math.sin(dl / 2) ** 2;
+    return { bearing: Math.round(b), km: Math.round(6371 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h))) };
+  })();
+  const hero = document.createElement("div");
+  hero.className = "prayer-hero"; hero.hidden = true;
+  hero.innerHTML = '<span class="ph-label">' + (EN ? "Next prayer" : "الصلاة التالية") + '</span>' +
+    '<span class="ph-name"></span><span class="ph-time"></span><span class="ph-left" aria-live="off"></span>';
+  times.before(hero);
+  const tools = document.createElement("div");
+  tools.className = "prayer-tools";
+  tools.innerHTML =
+    '<svg class="pt-dial" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="var(--rule)" stroke-width="2"/>' +
+    '<g class="pt-needle"><path d="M24 7 L28 24 L24 20 L20 24 Z" fill="var(--gold)"/></g>' +
+    '<circle cx="24" cy="24" r="2.4" fill="var(--gold)"/></svg>' +
+    '<span class="pt-info">' + (EN
+      ? "Qibla from " + cityName + ": " + qibla.bearing + "° from north · " + qibla.km.toLocaleString("en") + " km to the Kaaba"
+      : "اتجاه القبلة من " + cfg.name + ": " + ard(qibla.bearing) + "° من الشمال · " + ard(qibla.km.toLocaleString("en")) + " كم إلى الكعبة") + "</span>" +
+    '<button type="button" class="pt-btn" id="qiblaCompass">' + (EN ? "Use compass" : "استخدم البوصلة") + "</button>" +
+    '<button type="button" class="pt-btn" id="shareTimes">' + (EN ? "Share times" : "مشاركة المواقيت") + "</button>" +
+    '<span class="pt-info" id="ptNote" aria-live="polite"></span>';
+  times.after(tools);
+  const needle = tools.querySelector(".pt-needle");
+  needle.style.transform = "rotate(" + qibla.bearing + "deg)";
+  let heading = null;
+  const paintNeedle = () => {
+    needle.style.transform = "rotate(" + (qibla.bearing - (heading || 0)) + "deg)";
+  };
+  tools.querySelector("#qiblaCompass").addEventListener("click", async e => {
+    const note = tools.querySelector("#ptNote");
+    const begin = () => {
+      const onOrient = ev => {
+        const h = ev.webkitCompassHeading != null ? ev.webkitCompassHeading
+          : (ev.alpha != null ? 360 - ev.alpha : null);
+        if (h == null || !Number.isFinite(h)) return;
+        heading = h; paintNeedle();
+        const off = Math.abs(((qibla.bearing - heading + 540) % 360) - 180);
+        note.textContent = off <= 5 ? (EN ? "You are facing the qibla" : "أنت تواجه القبلة الآن") : "";
+        if (off <= 5 && navigator.vibrate) { try { navigator.vibrate(30); } catch (err) {} }
+      };
+      window.addEventListener("deviceorientationabsolute", onOrient, true);
+      window.addEventListener("deviceorientation", onOrient, true);
+      e.currentTarget.textContent = EN ? "Compass on — turn until the needle points up" : "البوصلة تعمل — أدر الهاتف حتى يشير السهم لأعلى";
+    };
+    if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+      try {
+        const s = await DeviceOrientationEvent.requestPermission();
+        if (s === "granted") begin();
+        else note.textContent = EN ? "Compass permission was not granted." : "لم يُسمح باستخدام البوصلة.";
+      } catch (err) { note.textContent = EN ? "Compass is not available here." : "البوصلة غير متاحة هنا."; }
+    } else if ("DeviceOrientationEvent" in window) begin();
+    else note.textContent = EN ? "This device has no compass; use the bearing above." : "لا بوصلة في هذا الجهاز؛ استخدم الدرجة أعلاه.";
+    if (window.sakinaTrack) window.sakinaTrack("qibla_compass", { page_path: location.pathname });
+  });
+  tools.querySelector("#shareTimes").addEventListener("click", async () => {
+    const text = summary && summary.textContent ? summary.textContent
+      : (EN ? "Prayer times in " + cityName : "مواقيت الصلاة في " + cfg.name);
+    const url = location.href.split("?")[0];
+    try {
+      if (navigator.share) await navigator.share({ title: document.title, text, url });
+      else {
+        await navigator.clipboard.writeText(text + "\n" + url);
+        tools.querySelector("#ptNote").textContent = EN ? "Copied" : "تم النسخ";
+      }
+    } catch (err) { /* user dismissed the share sheet */ }
+    if (window.sakinaTrack) window.sakinaTrack("prayer_share", { page_path: location.pathname });
+  });
+
   function usePrerendered() {
-    const cards = times.querySelectorAll(".time[data-t]");
+    const cards = [...times.querySelectorAll(".time[data-t]")]
+      .filter(el => prayers.some(([k]) => k === el.dataset.p));
     if (times.dataset.date !== cityDate() || cards.length !== prayers.length) return false;
     timings = {};
     cards.forEach(el => { timings[el.dataset.p] = el.dataset.t; });
@@ -143,7 +236,10 @@
         if (g) dateBits.push(`${ard(g.day)} ${GREG_AR[(+(g.month && g.month.number) || 0) - 1] || ""} ${ard(g.year)} م`.replace(/\s+/g, " "));
         status.textContent = dateBits.join("، الموافق ") || `مواقيت اليوم في ${cfg.name}`;
       }
-      times.innerHTML = prayers.map(([k, n]) => `<div class="time" data-p="${k}"><b>${n}</b><span>${to12(d.timings[k])}</span><small class="left" aria-live="off"></small></div>`).join("");
+      const sunrise = d.timings.Sunrise
+        ? `<div class="time minor" data-p="Sunrise"><b>${EN ? "Sunrise" : "الشروق"}</b><span>${to12(d.timings.Sunrise)}</span><small class="left" aria-live="off"></small></div>` : "";
+      times.innerHTML = prayers.map(([k, n], i) =>
+        `<div class="time" data-p="${k}"><b>${n}</b><span>${to12(d.timings[k])}</span><small class="left" aria-live="off"></small></div>` + (i === 0 ? sunrise : "")).join("");
       timings = d.timings;
       markNext();
       if (summary) summary.textContent = EN
@@ -181,10 +277,12 @@
       const j = await r.json();
       const days = (j && j.data) || [];
       if (!days.length) throw new Error("empty");
-      const head = (EN ? "<tr><th>Day</th><th>Hijri</th>" : "<tr><th>اليوم</th><th>هجري</th>") + prayers.map(([, n]) => `<th>${n}</th>`).join("") + "</tr>";
+      const hasSunrise = days.some(d => d.timings && d.timings.Sunrise);
+      const cols = hasSunrise ? [prayers[0], ["Sunrise", EN ? "Sunrise" : "الشروق"], ...prayers.slice(1)] : prayers;
+      const head = (EN ? "<tr><th>Day</th><th>Hijri</th>" : "<tr><th>اليوم</th><th>هجري</th>") + cols.map(([, n]) => `<th>${n}</th>`).join("") + "</tr>";
       const rows = days.map(d => {
         const g = d.date && d.date.gregorian, h = d.date && d.date.hijri;
-        const cells = prayers.map(([k]) => `<td>${to12(d.timings[k])}</td>`).join("");
+        const cells = cols.map(([k]) => `<td>${d.timings[k] ? to12(d.timings[k]) : "—"}</td>`).join("");
         return `<tr><td>${ard(g ? g.day : "")}</td><td>${ard(h ? h.day : "")} ${h && h.month ? (EN ? h.month.en : h.month.ar) : ""}</td>${cells}</tr>`;
       }).join("");
       monthlyBox.innerHTML = `<div class="monthly-wrap"><table class="monthly"><thead>${head}</thead><tbody>${rows}</tbody></table></div><p class="muted">${EN ? `Calculation method: ${method()}${cfg.school === 1 ? ", with Asr calculated by the Hanafi school" : ""}. Times may differ by a minute or two from the official local calendar.` : `طريقة الحساب: ${methodName[cfg.method]}${cfg.school === 1 ? "، وتُحسب صلاة العصر بالمذهب الحنفي" : ""}. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي المحلي.`}</p>`;

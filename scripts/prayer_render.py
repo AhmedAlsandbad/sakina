@@ -83,17 +83,25 @@ def description(p: dict) -> str:
 
 
 def cards(p: dict) -> str:
-    return "".join(f'<div class="time" data-p="{k}" data-t="{p["today"]["timings"][k]}"><b>{n}</b>'
-                   f'<span>{p["t"][k]}</span><small class="left" aria-live="off"></small></div>'
-                   for k, n in PRAYERS)
+    out = []
+    for i, (k, n) in enumerate(PRAYERS):
+        out.append(f'<div class="time" data-p="{k}" data-t="{p["today"]["timings"][k]}"><b>{n}</b>'
+                   f'<span>{p["t"][k]}</span><small class="left" aria-live="off"></small></div>')
+        sunrise = p["today"]["timings"].get("Sunrise")
+        if i == 0 and sunrise:
+            out.append(f'<div class="time minor" data-p="Sunrise" data-t="{sunrise}"><b>الشروق</b>'
+                       f'<span>{to12(sunrise)}</span><small class="left" aria-live="off"></small></div>')
+    return "".join(out)
 
 
 def month_table(entry: dict, method: str, school: int = 0) -> str:
-    head = "<tr><th>اليوم</th><th>هجري</th>" + "".join(f"<th>{n}</th>" for _, n in PRAYERS) + "</tr>"
+    has_sunrise = any("Sunrise" in d["timings"] for d in entry["days"])
+    cols = [PRAYERS[0], ("Sunrise", "الشروق"), *PRAYERS[1:]] if has_sunrise else list(PRAYERS)
+    head = "<tr><th>اليوم</th><th>هجري</th>" + "".join(f"<th>{n}</th>" for _, n in cols) + "</tr>"
     rows = []
     for d in entry["days"]:
         cur = ' aria-current="date"' if d["date"] == entry["date"] else ""
-        cells = "".join(f"<td>{to12(d['timings'][k])}</td>" for k, _ in PRAYERS)
+        cells = "".join(f"<td>{to12(d['timings'][k]) if k in d['timings'] else '—'}</td>" for k, _ in cols)
         rows.append(f"<tr{cur}><td>{ard(int(d['date'][8:]))}</td>"
                     f"<td>{ard(d['hijri']['day'])} {html.escape(d['hijri']['month_ar'])}</td>{cells}</tr>")
     school_note = "، وتُحسب صلاة العصر بالمذهب الحنفي" if school == 1 else ""

@@ -228,6 +228,12 @@ html body #shPlay.sleeping::before{content:"";position:absolute;inset:-8px;borde
   background:color-mix(in srgb,var(--panel-2) 92%,transparent);border:1px solid var(--rule);font-size:.86rem;backdrop-filter:blur(8px)}
 .adhkar-progress .bar{flex:1;height:6px;border-radius:99px;background:var(--rule);overflow:hidden}
 .adhkar-progress .bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s var(--ease-out)}
+.adhkar-progress .fav-filter{min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--ink);font:inherit;cursor:pointer;white-space:nowrap}
+.adhkar-progress .fav-filter[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--gold-ink);font-weight:600}
+.dhikr-tap .fav-btn{display:grid;place-items:center;padding:8px;color:var(--dim)}
+.dhikr-tap .fav-btn svg{width:20px;height:20px}
+.dhikr-tap .fav-btn[aria-pressed="true"]{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 65%,var(--rule))}
+.dhikr-tap .fav-btn[aria-pressed="true"] svg{fill:currentColor}
 @media(prefers-reduced-motion:no-preference){
   html:not([data-motion="reduce"]) .dhikr-tap .count-btn.bump{animation:iconPop .3s var(--spring)}
   html:not([data-motion="reduce"]) .dhikr-tap .count-btn.just-done .dhikr-check path{stroke-dasharray:24;stroke-dashoffset:24;animation:dhikrCheck .38s .05s ease-out forwards}

@@ -288,7 +288,7 @@
 
   if (/^\/(en\/)?prayer-times\//.test(location.pathname) && document.getElementById("status") && document.getElementById("times")) {
     const s = document.createElement("script");
-    s.src = "/prayer-page.js?v=9f776a40";
+    s.src = "/prayer-page.js?v=49adba3b";
     s.defer = true;
     document.head.appendChild(s);
   }
@@ -468,10 +468,30 @@
     let saved = {};
     try { const v = JSON.parse(localStorage.getItem(key) || "{}"); if (v.day === day) saved = v.c || {}; } catch (e) {}
     const save = () => { try { localStorage.setItem(key, JSON.stringify({ day, c: saved })); } catch (e) {} };
+    /* Favourites: star any dhikr, then filter the page to favourites only.
+       Stored on-device across pages (sakina:adhkarFav = ["<path>#<id>", …]). */
+    let favs = [];
+    try { favs = JSON.parse(localStorage.getItem("sakina:adhkarFav") || "[]"); if (!Array.isArray(favs)) favs = []; } catch (e) { favs = []; }
+    const favKey = id => location.pathname + "#" + id;
+    const saveFavs = () => { try { localStorage.setItem("sakina:adhkarFav", JSON.stringify(favs)); } catch (e) {} };
+    let favOnly = false;
     const top = document.createElement("div");
     top.className = "adhkar-progress"; top.setAttribute("aria-live", "polite");
-    top.innerHTML = '<span class="txt"></span><span class="bar"><i></i></span>';
+    top.innerHTML = '<span class="txt"></span><span class="bar"><i></i></span>' +
+      '<button type="button" class="fav-filter" aria-pressed="false">' + L("المفضلة فقط", "Favourites only") + "</button>";
     boxes[0].before(top);
+    const applyFavFilter = () => {
+      boxes.forEach((box, i) => {
+        const id = box.id || String(i);
+        box.hidden = favOnly && !favs.includes(favKey(id));
+      });
+    };
+    top.querySelector(".fav-filter").addEventListener("click", e => {
+      favOnly = !favOnly;
+      e.currentTarget.setAttribute("aria-pressed", String(favOnly));
+      applyFavFilter();
+      if (window.sakinaTrack) window.sakinaTrack("adhkar_fav_filter", { page_path: location.pathname, on: favOnly });
+    });
     const paintTop = () => {
       const done = boxes.filter(b => b.classList.contains("done")).length;
       top.querySelector(".txt").textContent = done === boxes.length ? L("أتممتها كلها، تقبّل الله", "All done. May Allah accept it") : L("أتممت ", "Done ") + AR(done) + L(" من ", " of ") + AR(boxes.length);
@@ -482,8 +502,24 @@
       const id = box.id || String(i);
       const tap = document.createElement("div");
       tap.className = "dhikr-tap";
-      tap.innerHTML = '<button type="button" class="count-btn"></button><span class="bar"><i></i></span><small></small>';
+      tap.innerHTML = '<button type="button" class="count-btn"></button><span class="bar"><i></i></span><small></small>' +
+        '<button type="button" class="fav-btn" aria-pressed="false" aria-label="' + L("أضف إلى المفضلة", "Add to favourites") + '">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>';
       box.appendChild(tap);
+      const favBtn = tap.querySelector(".fav-btn");
+      const paintFav = () => {
+        const on = favs.includes(favKey(id));
+        favBtn.setAttribute("aria-pressed", String(on));
+        favBtn.setAttribute("aria-label", on ? L("أزل من المفضلة", "Remove from favourites") : L("أضف إلى المفضلة", "Add to favourites"));
+        box.classList.toggle("fav", on);
+      };
+      favBtn.addEventListener("click", () => {
+        const k = favKey(id), at = favs.indexOf(k);
+        if (at >= 0) favs.splice(at, 1); else favs.push(k);
+        saveFavs(); paintFav(); applyFavFilter();
+        if (window.sakinaTrack) window.sakinaTrack("adhkar_fav_toggle", { page_path: location.pathname, dhikr: id, on: at < 0 });
+      });
+      paintFav();
       const btn = tap.querySelector("button"), bar = tap.querySelector("i"), lbl = tap.querySelector("small");
       const paint = () => {
         const n = Math.min(goal, saved[id] || 0), finished = n >= goal;
@@ -505,7 +541,7 @@
         /* the check mark draws once, at the moment the count is reached; nothing keeps moving */
         btn.classList.toggle("just-done", saved[id] >= goal);
         if (saved[id] >= goal) {
-          const next = boxes.find(b => !b.classList.contains("done"));
+          const next = boxes.find(b => !b.hidden && !b.classList.contains("done"));
           if (next) setTimeout(() => next.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }), 260);
         }
       });

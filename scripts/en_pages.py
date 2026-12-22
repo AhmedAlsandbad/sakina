@@ -961,7 +961,9 @@ def build_adhkar(ctx: Ctx) -> list[dict]:
         intro="<p>Read the daily adhkar with a counter that helps you keep track of how many times you have "
               "said each one, and saves your progress for today. Each dhikr is shown in its original Arabic "
               "with an English translation and transliteration.</p>",
-        body=(f'<div class="grid">{main}<a class="card" href="/en/quran-before-sleep/"><b>Quran before sleep</b>'
+        body=(f'<div class="grid">{main}<a class="card" href="/en/tasbih/"><b>Digital tasbih counter</b>'
+              '<small>Count Subhan Allah and istighfar to a target, with vibration and today\'s total saved.</small></a>'
+              '<a class="card" href="/en/quran-before-sleep/"><b>Quran before sleep</b>'
               '<small>Surahs and verses from the Sunnah, with audio and a sleep timer.</small></a></div>'
               f'<h2>Adhkar and duas from Hisn al-Muslim</h2><div class="grid">{rest}</div>'
               f'<h2>Duas from the Quran</h2><div class="grid">{quran_cards}</div>'),
@@ -1483,6 +1485,55 @@ def build_misc(ctx: Ctx) -> list[dict]:
                     '<script src="/progress.js?v={{v:/progress.js}}" defer></script>'],
         sitemap={"lastmod": "2026-12-19", "priority": "0.8"}))
 
+
+    # Digital tasbih counter (shares the app modal's on-device state)
+    pages.append(make_page(
+        ctx, path="en/tasbih", alt="tasbih",
+        title="Digital Tasbih Counter Online: Dhikr Counter | Sakina",
+        description="Free digital tasbih counter, no account: Subhan Allah, istighfar and salawat with "
+                    "33/99/100/1000 targets, after-prayer sequence and vibration. Counts saved on your device.",
+        h1="Digital Tasbih Counter Online",
+        intro="<p>A free dhikr counter that runs in your browser with no account and no ads: choose the "
+              "dhikr and a target of 33, 99, 100, 1000 or an open count, then tap the circle or press "
+              "Space with every repetition. It includes the after-prayer tasbih 33·33·33 with the "
+              "completion of the hundred, moving on by itself, vibration when you reach the target, and "
+              "today's total, your all-time total and your day streak saved on your device and shown on "
+              '<a href="/en/progress/">your progress page</a>.</p>',
+        body=('<div id="tasbihApp"><p>Preparing the tasbih…</p></div>'
+              '<section class="box"><h2>How to use the digital tasbih</h2><p>Pick a ready dhikr — Subhan '
+              'Allah, Alhamdu lillah, Allahu Akbar, La ilaha illa Allah, Astaghfirullah, Subhan Allahi wa '
+              'bihamdih, salawat on the Prophet ﷺ — or write your own, set the target, and tap the circle '
+              'with every repetition. The ring fills as you near the target and the phone vibrates when '
+              'you reach it, if vibration is on. Undo fixes a wrong tap; reset starts the round again '
+              'without touching today\'s total.</p>'
+              '<p>The tasbih after prayer: the Prophet ﷺ said that whoever glorifies Allah thirty-three '
+              'times after every prayer, praises Him thirty-three times and magnifies Him thirty-three '
+              'times — that is ninety-nine — and completes the hundred with “La ilaha illa Allahu wahdahu '
+              'la sharika lah, lahul-mulku wa lahul-hamd, wa huwa ala kulli shay\'in qadir”, his sins are '
+              'forgiven even if they were like the foam of the sea (Sahih Muslim). The after-prayer '
+              'button walks you through this sequence and moves on by itself.</p>'
+              '<p>Continue with the <a href="/en/adhkar/morning/">morning adhkar</a>, '
+              '<a href="/en/adhkar/evening/">evening adhkar</a> and '
+              '<a href="/en/adhkar/after-prayer/">adhkar after prayer</a>, read the '
+              '<a href="/en/adhkar/virtues-of-tasbih/">virtues of tasbih</a>, and keep up with '
+              '<a href="/en/prayer-times/">prayer times</a> and the '
+              '<a href="/en/weekly-wird/">weekly wird</a>.</p></section>'
+              '<section class="box"><h2>Frequently asked questions</h2>'
+              '<h3>Is the digital tasbih free?</h3><p>Yes, completely free with no account and no ads, '
+              'in the browser on phone and computer.</p>'
+              '<h3>Is my count saved if I close the page?</h3><p>Yes. The count, target, today\'s total, '
+              'all-time total and day streak are saved on your device and are there when you return. '
+              'Clearing browser data clears them; nothing is sent to a server.</p>'
+              '<h3>How many times do I say tasbih after prayer?</h3><p>Thirty-three Subhan Allah, '
+              'thirty-three Alhamdu lillah and thirty-three Allahu Akbar, completing the hundred with '
+              '“La ilaha illa Allahu wahdahu la sharika lah…”, as in the hadith in Sahih Muslim above.</p>'
+              '</section>'),
+        trail=[HOME_TRAIL, ("/en/adhkar/", "Adhkar"), (None, "Digital tasbih")],
+        links=[("/en/adhkar/", "Daily adhkar"), ("/en/adhkar/after-prayer/", "Adhkar after prayer"),
+               ("/en/prayer-times/", "Prayer times"), ("/en/progress/", "My progress")],
+        head_extra=['<link rel="stylesheet" href="/tasbih.css?v={{v:/tasbih.css}}">',
+                    '<script src="/tasbih.js?v={{v:/tasbih.js}}" defer></script>'],
+        sitemap={"lastmod": "2026-12-22", "priority": "0.8"}))
 
     # Ramadan (English twin of /ramadan/ so hreflang pairs both ways)
     juz_links = "".join(
