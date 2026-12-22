@@ -480,6 +480,67 @@ def add_visible_faq(main_html: str, page: dict, en: bool) -> str:
 
 DAILY_LINK_TYPES = {"reciter-surah", "surah-hub", "reciter-hub", "radio-station"}
 
+RECITER_SURAH_RE = re.compile(r"(?:en/)?reciters/[a-z0-9-]+/([a-z0-9-]+)")
+# Generic player notes repeated verbatim on ~200 Arabic reciter×surah pages.
+PLAYER_NOTE_RE = re.compile(
+    r"<p>(?:لا يبدأ تحميل (?:ملف )?(?:التلاوة|الصوت)[^<]*|يبدأ تحميل الصوت[^<]*"
+    r"|اضغط تشغيل للاستماع[^<]*)</p>")
+VISIBLE_FAQ_AR_RE = re.compile(
+    r'<section class="box"><h2>أسئلة شائعة</h2>.*?</section>', re.S)
+
+
+def slim_reciter_surah(main_html: str, page: dict, en: bool) -> str:
+    """Reciter×surah pages focus on the recitation itself. The surah hub is
+    the primary place for surah facts, text and fadl, so the repeated
+    surah-facts sentence, facts chips, generic FAQ (verses/order/other
+    reciters — identical for every reciter of the same surah) and generic
+    player note are dropped here, and the intro links to the hub instead.
+    Titles, URLs and canonicals are untouched; the FAQPage schema is
+    stripped in render_page so schema still matches visible text."""
+    m = RECITER_SURAH_RE.fullmatch(page["path"])
+    if not m:
+        return main_html
+    slug = m.group(1)
+    by_slug, _, en_names = surah_nav_data()
+    surah = by_slug.get(slug)
+    if not surah:
+        return main_html
+    if en:
+        hub = (f' Read the text, translation and surah information on the '
+               f'<a href="/en/surahs/{slug}/">Surah {esc(en_names[slug])} page</a>.')
+        keep_sentences = 2
+    else:
+        hub = (f' نص السورة ومعلوماتها وفضلها في '
+               f'<a href="/surahs/{slug}/">صفحة سورة {esc(surah["name"])}</a>.')
+        keep_sentences = 1
+
+    def trim_intro(match: re.Match) -> str:
+        intro = match.group(1)
+        parts = intro.split(". ")
+        if len(parts) <= keep_sentences:
+            return match.group(0)
+        kept = ". ".join(parts[:keep_sentences])
+        if not kept.endswith("."):
+            kept += "."
+        return f"</h1><p>{kept}{hub}</p>"
+
+    main_html = re.sub(r"</h1><p>(.*?)</p>", trim_intro, main_html, count=1, flags=re.S)
+    main_html = FACTS_RE.sub("", main_html, count=1)
+    main_html = VISIBLE_FAQ_AR_RE.sub("", main_html, count=1)
+    main_html = PLAYER_NOTE_RE.sub("", main_html, count=1)
+    return main_html
+
+
+def strip_faq_schema(page: dict) -> dict:
+    """Copy of the page schema without FAQPage (reciter×surah slimming)."""
+    schema = page.get("schema")
+    if not isinstance(schema, dict) or "@graph" not in schema:
+        return schema
+    graph = [e for e in schema["@graph"] if e.get("@type") != "FAQPage"]
+    if len(graph) == len(schema["@graph"]):
+        return schema
+    return {**schema, "@graph": graph}
+
 
 def add_cluster_content(main_html: str, page: dict, en: bool, content: dict) -> str:
     """Topical-cluster depth on proven-impression pages (seo_audit
@@ -495,20 +556,20 @@ def add_cluster_content(main_html: str, page: dict, en: bool, content: dict) -> 
     if m and m.group(1) in by_slug:
         slug = m.group(1); surah = by_slug[slug]
         if en:
+            # No generic FAQ here: the surah hub carries the surah facts,
+            # text and translation; this page links to it (slimming wave).
             sn = en_names[slug]
-            block = ('<section class="box faq-visible"><h2>Common questions</h2>'
-                     f'<h3>How many verses does Surah {esc(sn)} have?</h3>'
-                     f'<p>Surah {esc(sn)} has {surah["verses"]} verses and is surah '
-                     f'number {surah["number"]} in the Quran.</p>'
-                     f'<h3>Where can I read Surah {esc(sn)} with English translation?</h3>'
-                     f'<p>Read the full Arabic text with the Pickthall English translation on the '
-                     f'<a href="/en/surahs/{slug}/">Surah {esc(sn)} page</a>, or open it in the '
-                     f'<a href="/mushaf/?surah={surah["number"]}">Madina mushaf</a>.</p></section>')
+            block = ('<section class="box cluster-links"><h2>Read and reflect</h2><div class="links">'
+                     f'<a href="/en/surahs/{slug}/#text">Surah {esc(sn)} text with English translation</a>'
+                     f'<a href="/mushaf/?surah={surah["number"]}">Read it in the Madina mushaf</a>'
+                     "</div></section>")
         else:
-            fadl = render_surah_fadl(content, slug) if 'id="fadl"' not in main_html else ""
+            # Fadl lives on the surah hub only; link to it instead of
+            # repeating the same section on every reciter's page.
+            has_fadl = bool((content["fadl"].get(slug) or {}).get("fadl_ar"))
             links = [f'<a href="/surahs/{slug}/#text">سورة {esc(surah["name"])} مكتوبة كاملة بالتشكيل</a>',
                      f'<a href="/mushaf/?surah={surah["number"]}">اقرأها في المصحف المدني</a>']
-            if fadl:
+            if has_fadl:
                 links.append(f'<a href="/surahs/{slug}/#fadl">فضل سورة {esc(surah["name"])}</a>')
             if slug == "al-mulk":
                 links += ['<a href="/quran-before-sleep/">قرآن قبل النوم</a>',
@@ -516,8 +577,8 @@ def add_cluster_content(main_html: str, page: dict, en: bool, content: dict) -> 
             if slug == "al-baqarah":
                 links += ['<a href="/ruqyah/">الرقية الشرعية وخواتيم البقرة</a>',
                           '<a href="/adhkar/sleep/">أذكار النوم وآخر آيتين من البقرة</a>']
-            block = fadl + ('<section class="box cluster-links"><h2>اقرأ وتدبر</h2><div class="links">'
-                            + "".join(links) + "</div></section>")
+            block = ('<section class="box cluster-links"><h2>اقرأ وتدبر</h2><div class="links">'
+                     + "".join(links) + "</div></section>")
     elif seg in ("adhkar/evening", "adhkar/morning") and not en:
         when = "المساء" if seg.endswith("evening") else "الصباح"
         block = ('<section class="box faq-visible"><h2>أسئلة شائعة</h2>'
@@ -660,7 +721,8 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
         f'<meta name="twitter:image" content="{esc(tw["image"])}">',
         f'<meta name="twitter:image:alt" content="{esc(tw["title"])}">',
         '<script type="application/ld+json">'
-        + json.dumps(page["schema"], ensure_ascii=False, separators=(",", ":"))
+        + json.dumps(strip_faq_schema(page) if RECITER_SURAH_RE.fullmatch(page["path"])
+                     else page["schema"], ensure_ascii=False, separators=(",", ":"))
         + "</script>",
     ]
     preconnect = "".join(
@@ -675,7 +737,11 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
     dock = mark_current(fill(dock_html), page["path"]) if page["shell"]["dock"] else ""
     seo_js = f'<script src="/seo.js?v={asset_v("/seo.js")}" defer></script>\n'
     tail = ("\n" + dock + seo_js) if dock else ("\n" + seo_js)
-    main_html = add_cluster_content(add_daily_links(add_visible_faq(expand_content(page["main_html"], content), page, en), page, en), page, en, content)
+    main_html = slim_reciter_surah(expand_content(page["main_html"], content), page, en)
+    if not RECITER_SURAH_RE.fullmatch(page["path"]):
+        # Reciter×surah pages carry no FAQ at all (schema stripped above).
+        main_html = add_visible_faq(main_html, page, en)
+    main_html = add_cluster_content(add_daily_links(main_html, page, en), page, en, content)
     if not en:
         main_html = FACTS_RE.sub(lambda m: m.group(0).translate(AR_DIGITS), main_html)
     if main_html.count("</h1>") == 1:
@@ -888,6 +954,20 @@ def main() -> int:
     outputs = {f"{p['path']}/index.html": render_page(p, shell, content, twins) for p in data["pages"]}
     outputs.update({f"{p['path']}/index.html": render_page(p, shell, content) for p in en})
     outputs["sitemap.xml"] = render_sitemap(data, en)
+    # Slimming guard: reciter×surah pages must not regrow the generic FAQ,
+    # the repeated fadl section, or lose the link to the surah hub.
+    for rel, text in outputs.items():
+        path = rel.removesuffix("/index.html")
+        m = RECITER_SURAH_RE.fullmatch(path)
+        if not m:
+            continue
+        hub = f'href="/{"en/" if path.startswith("en/") else ""}surahs/{m.group(1)}/"'
+        if "FAQPage" in text or "أسئلة شائعة" in text or "Common questions" in text:
+            errors.append(f"{path}: generic FAQ back on reciter×surah page")
+        if 'id="fadl"' in text:
+            errors.append(f"{path}: fadl section repeated off the surah hub")
+        if hub not in text:
+            errors.append(f"{path}: surah hub link missing from intro")
     for rel in ("index.html", "404.html"):
         outputs[rel] = sync_fonts(rel)
 
