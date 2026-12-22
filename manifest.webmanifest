@@ -24,10 +24,10 @@
     {
       "name": "القرآن الكريم",
       "short_name": "القرآن",
-      "url": "/quran/",
+      "url": "/AhmedAlsandbad/sakina/preview-compete-3/quran/",
       "icons": [
         {
-          "src": "/icon-192.png?v=4",
+          "src": "/AhmedAlsandbad/sakina/preview-compete-3/icon-192.png?v=4",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -36,10 +36,10 @@
     {
       "name": "إذاعات القرآن",
       "short_name": "الإذاعات",
-      "url": "/radio/",
+      "url": "/AhmedAlsandbad/sakina/preview-compete-3/radio/",
       "icons": [
         {
-          "src": "/icon-192.png?v=4",
+          "src": "/AhmedAlsandbad/sakina/preview-compete-3/icon-192.png?v=4",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -48,10 +48,10 @@
     {
       "name": "الرقية الشرعية",
       "short_name": "الرقية",
-      "url": "/ruqyah/",
+      "url": "/AhmedAlsandbad/sakina/preview-compete-3/ruqyah/",
       "icons": [
         {
-          "src": "/icon-192.png?v=4",
+          "src": "/AhmedAlsandbad/sakina/preview-compete-3/icon-192.png?v=4",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -60,10 +60,10 @@
     {
       "name": "الأذكار",
       "short_name": "الأذكار",
-      "url": "/adhkar/",
+      "url": "/AhmedAlsandbad/sakina/preview-compete-3/adhkar/",
       "icons": [
         {
-          "src": "/icon-192.png?v=4",
+          "src": "/AhmedAlsandbad/sakina/preview-compete-3/icon-192.png?v=4",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -72,10 +72,10 @@
     {
       "name": "مواقيت الصلاة",
       "short_name": "الصلاة",
-      "url": "/prayer-times/",
+      "url": "/AhmedAlsandbad/sakina/preview-compete-3/prayer-times/",
       "icons": [
         {
-          "src": "/icon-192.png?v=4",
+          "src": "/AhmedAlsandbad/sakina/preview-compete-3/icon-192.png?v=4",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -84,25 +84,25 @@
   ],
   "icons": [
     {
-      "src": "/icon-192.png?v=4",
+      "src": "/AhmedAlsandbad/sakina/preview-compete-3/icon-192.png?v=4",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-512.png?v=4",
+      "src": "/AhmedAlsandbad/sakina/preview-compete-3/icon-512.png?v=4",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-maskable-512.png?v=3",
+      "src": "/AhmedAlsandbad/sakina/preview-compete-3/icon-maskable-512.png?v=3",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/icon.svg?v=4",
+      "src": "/AhmedAlsandbad/sakina/preview-compete-3/icon.svg?v=4",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
@@ -110,14 +110,14 @@
   ],
   "screenshots": [
     {
-      "src": "/pwa-screenshot-mobile.png",
+      "src": "/AhmedAlsandbad/sakina/preview-compete-3/pwa-screenshot-mobile.png",
       "sizes": "390x844",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "واجهة سكينة قرآن على الهاتف"
     },
     {
-      "src": "/pwa-screenshot-wide.png",
+      "src": "/AhmedAlsandbad/sakina/preview-compete-3/pwa-screenshot-wide.png",
       "sizes": "1280x720",
       "type": "image/png",
       "form_factor": "wide",
