@@ -952,3 +952,30 @@ body #v-quran>.q-intro{order:1}
 #recFilters{order:3;flex:1 1 100%;display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
 #recFilters .chip{flex:none}
 #recFilters .chip[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+
+/* ===== 2026-12-22: full player in light mode (Mo: «شكل البلاير مش مظبوط في الوايت مود») =====
+   The data-pv "Sakina sky" sheet forced white text/controls for its night
+   background, but in light theme the sheet surface stayed cream, so the
+   title, sub, sleep pill, share icon and sliders were white-on-cream.
+   Light gets a dawn variant: cream/gold ground, dark ink, deep-gold
+   controls. Dark values are the var defaults, so dark mode is unchanged. */
+html[data-pv]{--pv-ink:#fff;--pv-dim:rgba(255,255,255,.66);--pv-sub:rgba(255,255,255,.7);--pv-rule:rgba(255,255,255,.14);--pv-ctrl:#f2d595;--pv-pill-bg:rgba(255,255,255,.05);--pv-pill-ink:rgba(255,255,255,.75);--pv-pill-rule:rgba(242,213,149,.18);--pv-chip-bg:rgba(255,255,255,.12);--pv-track:rgba(255,255,255,.18);--pv-fill:#f2d595;--pv-eyebrow:#f2d595}
+html[data-theme="light"][data-pv]{--pv-ink:#1c2a24;--pv-dim:#5d6b63;--pv-sub:#5d6b63;--pv-rule:#ddcfac;--pv-ctrl:#865a0d;--pv-pill-bg:rgba(134,90,13,.07);--pv-pill-ink:#4a3a14;--pv-pill-rule:rgba(134,90,13,.35);--pv-chip-bg:rgba(134,90,13,.1);--pv-track:rgba(134,90,13,.25);--pv-fill:#865a0d;--pv-eyebrow:#865a0d}
+@media (prefers-color-scheme:light){html:not([data-theme="dark"])[data-pv]{--pv-ink:#1c2a24;--pv-dim:#5d6b63;--pv-sub:#5d6b63;--pv-rule:#ddcfac;--pv-ctrl:#865a0d;--pv-pill-bg:rgba(134,90,13,.07);--pv-pill-ink:#4a3a14;--pv-pill-rule:rgba(134,90,13,.35);--pv-chip-bg:rgba(134,90,13,.1);--pv-track:rgba(134,90,13,.25);--pv-fill:#865a0d;--pv-eyebrow:#865a0d}}
+html[data-pv] body #sheet.sk2{color:var(--pv-ink);--ink:var(--pv-ink);--dim:var(--pv-dim);--rule:var(--pv-rule)}
+html[data-pv] body #sheet.sk2 .sheet-title{color:var(--pv-ink)}
+html[data-pv] body #sheet.sk2 #shSub{color:var(--pv-sub)}
+html[data-pv] body #sheet.sk2 .ctrl .c-sm{color:var(--pv-ctrl)}
+html[data-pv] body #sheet.sk2 .sk-pill{background:var(--pv-pill-bg);color:var(--pv-pill-ink);border-color:var(--pv-pill-rule)}
+html[data-pv] body #sheet.sk2 .sk-pill svg{color:var(--pv-ctrl)}
+html[data-pv] body #sheet.sk2 .sk-share{color:var(--pv-ink);background:var(--pv-chip-bg)}
+html[data-pv] body #sheet.sk2 .grab>svg{color:var(--pv-ink);background:var(--pv-chip-bg)}
+html[data-pv] body #sheet.sk2 .seek input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(to left,var(--pv-fill) var(--p),var(--pv-track) var(--p))}
+html[data-pv] body #sheet.sk2 .sakina-history summary{color:var(--pv-dim)}
+html[data-pv] body #sheet.sk2 input[type=range]{accent-color:var(--pv-fill)}
+html[data-pv="b"] body #sheet.sk2 .eyebrow{color:var(--pv-eyebrow)}
+/* dawn ground + sand hills instead of the night sky, light only */
+html[data-theme="light"][data-pv="b"] body #sheet.sk2{background:radial-gradient(120px 120px at 80% 9%,rgba(224,180,94,.35),transparent 70%),linear-gradient(180deg,#f8efd4 0,#f5efe0 170px,#efe3c2 330px,#fffaf0 calc(var(--sk-art-w) * 1.27 + 96px),#fffaf0 100%)}
+@media (prefers-color-scheme:light){html:not([data-theme="dark"])[data-pv="b"] body #sheet.sk2{background:radial-gradient(120px 120px at 80% 9%,rgba(224,180,94,.35),transparent 70%),linear-gradient(180deg,#f8efd4 0,#f5efe0 170px,#efe3c2 330px,#fffaf0 calc(var(--sk-art-w) * 1.27 + 96px),#fffaf0 100%)}}
+html[data-theme="light"][data-pv="b"] body #sheet.sk2 .sk-backdrop::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 150' preserveAspectRatio='none'%3E%3Cpath d='M0 70 C80 40 160 60 250 48 S420 30 500 56 V150 H0Z' fill='%23e6d3a3'/%3E%3Cpath d='M0 100 C90 78 190 96 280 84 S430 70 500 92 V150 H0Z' fill='%23dcc48d'/%3E%3Cpath d='M0 124 C120 112 230 128 330 118 S450 110 500 120 V150 H0Z' fill='%23fffaf0'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+@media (prefers-color-scheme:light){html:not([data-theme="dark"])[data-pv="b"] body #sheet.sk2 .sk-backdrop::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 150' preserveAspectRatio='none'%3E%3Cpath d='M0 70 C80 40 160 60 250 48 S420 30 500 56 V150 H0Z' fill='%23e6d3a3'/%3E%3Cpath d='M0 100 C90 78 190 96 280 84 S430 70 500 92 V150 H0Z' fill='%23dcc48d'/%3E%3Cpath d='M0 124 C120 112 230 128 330 118 S450 110 500 120 V150 H0Z' fill='%23fffaf0'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}}
