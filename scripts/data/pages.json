@@ -421,8 +421,8 @@
   {
    "path": "adhkar/evening",
    "type": "adhkar-category",
-   "title": "أذكار المساء مكتوبة بالتشكيل مع عدّاد | سكينة قرآن",
-   "description": "أذكار المساء مكتوبة كاملة بالتشكيل: آية الكرسي والمعوذات وسيد الاستغفار، بعدّاد لكل ذكر ومفضلة ومشاركة صورة، بلا إعلانات.",
+   "title": "أذكار المساء كاملة مكتوبة بالتشكيل مع عدّاد | سكينة قرآن",
+   "description": "أذكار المساء كاملة مكتوبة بالتشكيل من حصن المسلم: ١٤ ذكرًا بآية الكرسي والمعوذات وسيد الاستغفار، بعدّاد ومفضلة وتسجيل مسموع، بلا إعلانات.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/adhkar/evening/",
    "og": {
@@ -635,7 +635,7 @@
   {
    "path": "adhkar/morning",
    "type": "adhkar-category",
-   "title": "أذكار الصباح مكتوبة بالتشكيل مع عدّاد | سكينة قرآن",
+   "title": "أذكار الصباح كاملة مكتوبة بالتشكيل مع عدّاد | سكينة قرآن",
    "description": "أذكار الصباح مكتوبة كاملة بالتشكيل: آية الكرسي والمعوذات وسيد الاستغفار، بعدّاد لكل ذكر ومفضلة ومشاركة صورة، بلا إعلانات.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/adhkar/morning/",
@@ -2809,7 +2809,7 @@
   {
    "path": "radio/cairo",
    "type": "radio-station",
-   "title": "إذاعة القرآن الكريم من القاهرة مباشر 98.2 FM | سكينة قرآن",
+   "title": "إذاعة القرآن الكريم مصر من القاهرة مباشر 98.2 FM | سكينة",
    "description": "استمع إلى إذاعة القرآن الكريم من القاهرة (مصر) بث مباشر على مدار الساعة بجودة عالية، مع تردد 98.2 FM في القاهرة الكبرى وروابط باقي إذاعات القرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/radio/cairo/",
@@ -2847,7 +2847,8 @@
        "إذاعة القرآن الكريم المصرية"
       ],
       "areaServed": "مصر",
-      "url": "https://sakinaquran.net/radio/cairo/"
+      "url": "https://sakinaquran.net/radio/cairo/",
+      "broadcastFrequency": "98.2 FM"
      },
      {
       "@type": "AudioObject",
@@ -3441,7 +3442,7 @@
   {
    "path": "reciters/abdulbasit-abdulsamad/al-baqarah",
    "type": "reciter-surah",
-   "title": "سورة البقرة بصوت عبد الباسط عبد الصمد mp3 | سكينة قرآن",
+   "title": "سورة البقرة بصوت عبد الباسط عبد الصمد mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة البقرة كاملة بصوت الشيخ عبد الباسط عبد الصمد mp3 بجودة عالية وبدون إعلانات (٢٨٦ آية، سورة مدنية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/abdulbasit-abdulsamad/al-baqarah/",
@@ -3578,7 +3579,7 @@
   {
    "path": "reciters/abdulbasit-abdulsamad/ar-rahman",
    "type": "reciter-surah",
-   "title": "سورة الرحمن بصوت عبد الباسط عبد الصمد mp3 | سكينة قرآن",
+   "title": "سورة الرحمن بصوت عبد الباسط عبد الصمد mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة الرحمن كاملة بصوت الشيخ عبد الباسط عبد الصمد mp3 بجودة عالية وبدون إعلانات (٧٨ آية، سورة مدنية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/abdulbasit-abdulsamad/ar-rahman/",
@@ -3801,7 +3802,7 @@
   {
    "path": "reciters/abdulbasit-abdulsamad/ya-sin",
    "type": "reciter-surah",
-   "title": "سورة يس بصوت عبد الباسط عبد الصمد mp3 | سكينة قرآن",
+   "title": "سورة يس بصوت عبد الباسط عبد الصمد mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة يس كاملة بصوت الشيخ عبد الباسط عبد الصمد mp3 بجودة عالية وبدون إعلانات (٨٣ آية، سورة مكية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/abdulbasit-abdulsamad/ya-sin/",
@@ -3917,7 +3918,7 @@
   {
    "path": "reciters/abdulbasit-abdulsamad/yusuf",
    "type": "reciter-surah",
-   "title": "سورة يوسف بصوت عبد الباسط عبد الصمد mp3 | سكينة قرآن",
+   "title": "سورة يوسف بصوت عبد الباسط عبد الصمد mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة يوسف كاملة بصوت الشيخ عبد الباسط عبد الصمد mp3 بجودة عالية وبدون إعلانات (١١١ آية، سورة مكية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/abdulbasit-abdulsamad/yusuf/",
@@ -4033,7 +4034,7 @@
   {
    "path": "reciters/abdullah-al-juhani/al-baqarah",
    "type": "reciter-surah",
-   "title": "سورة البقرة بصوت عبدالله عواد الجهني mp3 | سكينة قرآن",
+   "title": "سورة البقرة بصوت عبدالله عواد الجهني mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة البقرة كاملة بصوت الشيخ عبدالله عواد الجهني mp3 بجودة عالية وبدون إعلانات (٢٨٦ آية، سورة مدنية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/abdullah-al-juhani/al-baqarah/",
@@ -4170,7 +4171,7 @@
   {
    "path": "reciters/abdullah-al-juhani/al-kahf",
    "type": "reciter-surah",
-   "title": "سورة الكهف بصوت عبدالله عواد الجهني mp3 | سكينة قرآن",
+   "title": "سورة الكهف بصوت عبدالله عواد الجهني mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة الكهف كاملة بصوت الشيخ عبدالله عواد الجهني mp3 بجودة عالية وبدون إعلانات (١١٠ آيات، سورة مكية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/abdullah-al-juhani/al-kahf/",
@@ -4307,7 +4308,7 @@
   {
    "path": "reciters/abdullah-al-juhani/al-mulk",
    "type": "reciter-surah",
-   "title": "سورة الملك بصوت عبدالله عواد الجهني mp3 | سكينة قرآن",
+   "title": "سورة الملك بصوت عبدالله عواد الجهني mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة الملك كاملة بصوت الشيخ عبدالله عواد الجهني mp3 بجودة عالية وبدون إعلانات (٣٠ آية، سورة مكية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/abdullah-al-juhani/al-mulk/",
@@ -4530,7 +4531,7 @@
   {
    "path": "reciters/abdullah-al-juhani/ya-sin",
    "type": "reciter-surah",
-   "title": "سورة يس بصوت عبدالله عواد الجهني mp3 | سكينة قرآن",
+   "title": "سورة يس بصوت عبدالله عواد الجهني mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة يس كاملة بصوت الشيخ عبدالله عواد الجهني mp3 بجودة عالية وبدون إعلانات (٨٣ آية، سورة مكية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/abdullah-al-juhani/ya-sin/",
@@ -5301,7 +5302,7 @@
   {
    "path": "reciters/abdulrahman-al-sudais/al-baqarah",
    "type": "reciter-surah",
-   "title": "سورة البقرة بصوت عبدالرحمن السديس mp3 | سكينة قرآن",
+   "title": "سورة البقرة بصوت عبدالرحمن السديس mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة البقرة كاملة بصوت الشيخ عبدالرحمن السديس mp3 بجودة عالية وبدون إعلانات (٢٨٦ آية، سورة مدنية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/abdulrahman-al-sudais/al-baqarah/",
@@ -5416,7 +5417,7 @@
   {
    "path": "reciters/abdulrahman-al-sudais/al-kahf",
    "type": "reciter-surah",
-   "title": "سورة الكهف بصوت عبدالرحمن السديس mp3 | سكينة قرآن",
+   "title": "سورة الكهف بصوت عبدالرحمن السديس mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة الكهف كاملة بصوت الشيخ عبدالرحمن السديس mp3 بجودة عالية وبدون إعلانات (١١٠ آيات، سورة مكية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/abdulrahman-al-sudais/al-kahf/",
@@ -5553,7 +5554,7 @@
   {
    "path": "reciters/abdulrahman-al-sudais/ar-rahman",
    "type": "reciter-surah",
-   "title": "سورة الرحمن بصوت عبدالرحمن السديس mp3 | سكينة قرآن",
+   "title": "سورة الرحمن بصوت عبدالرحمن السديس mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة الرحمن كاملة بصوت الشيخ عبدالرحمن السديس mp3 بجودة عالية وبدون إعلانات (٧٨ آية، سورة مدنية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/abdulrahman-al-sudais/ar-rahman/",
@@ -5934,7 +5935,7 @@
   {
    "path": "reciters/abdulrahman-mossad/al-ala",
    "type": "reciter-surah",
-   "title": "سورة الأعلى بصوت عبد الرحمن مسعد mp3 | سكينة قرآن",
+   "title": "سورة الأعلى بصوت عبد الرحمن مسعد mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة الأعلى بصوت الشيخ عبد الرحمن مسعد mp3 ضمن تلاوات مختارة برواية حفص عن عاصم (١٩ آية، سورة مكية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/abdulrahman-mossad/al-ala/",
@@ -6071,7 +6072,7 @@
   {
    "path": "reciters/abdulrahman-mossad/an-naba",
    "type": "reciter-surah",
-   "title": "سورة النبأ بصوت عبد الرحمن مسعد mp3 | سكينة قرآن",
+   "title": "سورة النبأ بصوت عبد الرحمن مسعد mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة النبأ بصوت الشيخ عبد الرحمن مسعد mp3 ضمن تلاوات مختارة برواية حفص عن عاصم (٤٠ آية، سورة مكية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/abdulrahman-mossad/an-naba/",
@@ -6294,7 +6295,7 @@
   {
    "path": "reciters/abu-bakr-al-shatri/al-baqarah",
    "type": "reciter-surah",
-   "title": "سورة البقرة بصوت أبو بكر الشاطري mp3 | سكينة قرآن",
+   "title": "سورة البقرة بصوت أبو بكر الشاطري mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة البقرة كاملة بصوت الشيخ أبو بكر الشاطري mp3 بجودة عالية وبدون إعلانات (٢٨٦ آية، سورة مدنية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/abu-bakr-al-shatri/al-baqarah/",
@@ -6431,7 +6432,7 @@
   {
    "path": "reciters/abu-bakr-al-shatri/al-kahf",
    "type": "reciter-surah",
-   "title": "سورة الكهف بصوت أبو بكر الشاطري mp3 | سكينة قرآن",
+   "title": "سورة الكهف بصوت أبو بكر الشاطري mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة الكهف كاملة بصوت الشيخ أبو بكر الشاطري mp3 بجودة عالية وبدون إعلانات (١١٠ آيات، سورة مكية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/abu-bakr-al-shatri/al-kahf/",
@@ -6568,7 +6569,7 @@
   {
    "path": "reciters/abu-bakr-al-shatri/al-mulk",
    "type": "reciter-surah",
-   "title": "سورة الملك بصوت أبو بكر الشاطري mp3 | سكينة قرآن",
+   "title": "سورة الملك بصوت أبو بكر الشاطري mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة الملك كاملة بصوت الشيخ أبو بكر الشاطري mp3 بجودة عالية وبدون إعلانات (٣٠ آية، سورة مكية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/abu-bakr-al-shatri/al-mulk/",
@@ -14918,7 +14919,7 @@
   {
    "path": "reciters/maher-al-muaiqly/al-ikhlas",
    "type": "reciter-surah",
-   "title": "سورة الإخلاص بصوت ماهر المعيقلي mp3 | سكينة قرآن",
+   "title": "سورة الإخلاص بصوت ماهر المعيقلي mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة الإخلاص كاملة بصوت الشيخ ماهر المعيقلي mp3 بجودة عالية وبدون إعلانات (٤ آيات، سورة مكية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/maher-al-muaiqly/al-ikhlas/",
@@ -15192,7 +15193,7 @@
   {
    "path": "reciters/maher-al-muaiqly/al-mulk",
    "type": "reciter-surah",
-   "title": "سورة الملك بصوت ماهر المعيقلي mp3 بدون إعلانات | سكينة قرآن",
+   "title": "سورة الملك كاملة بصوت ماهر المعيقلي mp3 قبل النوم | سكينة قرآن",
    "description": "استمع إلى سورة الملك كاملة بصوت الشيخ ماهر المعيقلي mp3 بجودة عالية وبدون إعلانات (٣٠ آية، سورة مكية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/maher-al-muaiqly/al-mulk/",
@@ -16237,7 +16238,7 @@
   {
    "path": "reciters/mahmoud-ali-al-banna/ar-rahman",
    "type": "reciter-surah",
-   "title": "سورة الرحمن بصوت محمود علي البنا mp3 | سكينة قرآن",
+   "title": "سورة الرحمن بصوت محمود علي البنا mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة الرحمن كاملة بصوت الشيخ محمود علي البنا mp3 بجودة عالية وبدون إعلانات (٧٨ آية، سورة مدنية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/mahmoud-ali-al-banna/ar-rahman/",
@@ -16459,7 +16460,7 @@
   {
    "path": "reciters/mahmoud-khalil-al-husary/al-baqarah",
    "type": "reciter-surah",
-   "title": "سورة البقرة بصوت محمود خليل الحصري mp3 | سكينة قرآن",
+   "title": "سورة البقرة بصوت محمود خليل الحصري mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة البقرة كاملة بصوت الشيخ محمود خليل الحصري mp3 بجودة عالية وبدون إعلانات (٢٨٦ آية، سورة مدنية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/mahmoud-khalil-al-husary/al-baqarah/",
@@ -16596,7 +16597,7 @@
   {
    "path": "reciters/mahmoud-khalil-al-husary/al-fatiha",
    "type": "reciter-surah",
-   "title": "سورة الفاتحة بصوت محمود خليل الحصري mp3 | سكينة قرآن",
+   "title": "سورة الفاتحة بصوت محمود خليل الحصري mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة الفاتحة كاملة بصوت الشيخ محمود خليل الحصري mp3 بجودة عالية وبدون إعلانات (٧ آيات، سورة مكية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/mahmoud-khalil-al-husary/al-fatiha/",
@@ -16819,7 +16820,7 @@
   {
    "path": "reciters/mishary-rashid-alafasy/ad-duha",
    "type": "reciter-surah",
-   "title": "سورة الضحى بصوت مشاري راشد العفاسي mp3 | سكينة قرآن",
+   "title": "سورة الضحى بصوت مشاري راشد العفاسي mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة الضحى كاملة بصوت الشيخ مشاري راشد العفاسي mp3 بجودة عالية وبدون إعلانات (١١ آية، سورة مكية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/mishary-rashid-alafasy/ad-duha/",
@@ -17072,7 +17073,7 @@
   {
    "path": "reciters/mishary-rashid-alafasy/al-falaq",
    "type": "reciter-surah",
-   "title": "سورة الفلق بصوت مشاري راشد العفاسي mp3 | سكينة قرآن",
+   "title": "سورة الفلق بصوت مشاري راشد العفاسي mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة الفلق كاملة بصوت الشيخ مشاري راشد العفاسي mp3 بجودة عالية وبدون إعلانات (٥ آيات، سورة مكية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/mishary-rashid-alafasy/al-falaq/",
@@ -17209,7 +17210,7 @@
   {
    "path": "reciters/mishary-rashid-alafasy/al-ikhlas",
    "type": "reciter-surah",
-   "title": "سورة الإخلاص بصوت مشاري راشد العفاسي mp3 | سكينة قرآن",
+   "title": "سورة الإخلاص بصوت مشاري راشد العفاسي mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة الإخلاص كاملة بصوت الشيخ مشاري راشد العفاسي mp3 بجودة عالية وبدون إعلانات (٤ آيات، سورة مكية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/mishary-rashid-alafasy/al-ikhlas/",
@@ -17462,7 +17463,7 @@
   {
    "path": "reciters/mishary-rashid-alafasy/al-mulk",
    "type": "reciter-surah",
-   "title": "سورة الملك بصوت مشاري راشد العفاسي mp3 | سكينة قرآن",
+   "title": "سورة الملك بصوت مشاري راشد العفاسي mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة الملك كاملة بصوت الشيخ مشاري راشد العفاسي mp3 بجودة عالية وبدون إعلانات (٣٠ آية، سورة مكية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/mishary-rashid-alafasy/al-mulk/",
@@ -17599,7 +17600,7 @@
   {
    "path": "reciters/mishary-rashid-alafasy/al-qadr",
    "type": "reciter-surah",
-   "title": "سورة القدر بصوت مشاري راشد العفاسي mp3 | سكينة قرآن",
+   "title": "سورة القدر بصوت مشاري راشد العفاسي mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة القدر كاملة بصوت الشيخ مشاري راشد العفاسي mp3 بجودة عالية وبدون إعلانات (٥ آيات، سورة مكية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/mishary-rashid-alafasy/al-qadr/",
@@ -17736,7 +17737,7 @@
   {
    "path": "reciters/mishary-rashid-alafasy/an-nas",
    "type": "reciter-surah",
-   "title": "سورة الناس بصوت مشاري راشد العفاسي mp3 | سكينة قرآن",
+   "title": "سورة الناس بصوت مشاري راشد العفاسي mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة الناس كاملة بصوت الشيخ مشاري راشد العفاسي mp3 بجودة عالية وبدون إعلانات (٦ آيات، سورة مكية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/mishary-rashid-alafasy/an-nas/",
@@ -18010,7 +18011,7 @@
   {
    "path": "reciters/mishary-rashid-alafasy/ash-sharh",
    "type": "reciter-surah",
-   "title": "سورة الشرح بصوت مشاري راشد العفاسي mp3 | سكينة قرآن",
+   "title": "سورة الشرح بصوت مشاري راشد العفاسي mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة الشرح كاملة بصوت الشيخ مشاري راشد العفاسي mp3 بجودة عالية وبدون إعلانات (٨ آيات، سورة مكية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/mishary-rashid-alafasy/ash-sharh/",
@@ -18255,7 +18256,7 @@
   {
    "path": "reciters/mishary-rashid-alafasy/ya-sin",
    "type": "reciter-surah",
-   "title": "سورة يس بصوت مشاري راشد العفاسي mp3 | سكينة قرآن",
+   "title": "سورة يس بصوت مشاري راشد العفاسي mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة يس كاملة بصوت الشيخ مشاري راشد العفاسي mp3 بجودة عالية وبدون إعلانات (٨٣ آية، سورة مكية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/mishary-rashid-alafasy/ya-sin/",
@@ -18499,7 +18500,7 @@
   {
    "path": "reciters/mohamed-mahmoud-al-tablawi/ya-sin",
    "type": "reciter-surah",
-   "title": "سورة يس بصوت محمد محمود الطبلاوي mp3 | سكينة قرآن",
+   "title": "سورة يس بصوت محمد محمود الطبلاوي mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة يس كاملة بصوت الشيخ محمد محمود الطبلاوي mp3 بجودة عالية وبدون إعلانات (٨٣ آية، سورة مكية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/mohamed-mahmoud-al-tablawi/ya-sin/",
@@ -21847,7 +21848,7 @@
   {
    "path": "reciters/muhammad-siddiq-al-minshawi/al-baqarah",
    "type": "reciter-surah",
-   "title": "سورة البقرة بصوت محمد صديق المنشاوي mp3 | سكينة قرآن",
+   "title": "سورة البقرة بصوت محمد صديق المنشاوي mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة البقرة كاملة بصوت الشيخ محمد صديق المنشاوي mp3 بجودة عالية وبدون إعلانات (٢٨٦ آية، سورة مدنية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/muhammad-siddiq-al-minshawi/al-baqarah/",
@@ -22092,7 +22093,7 @@
   {
    "path": "reciters/muhammad-siddiq-al-minshawi/maryam",
    "type": "reciter-surah",
-   "title": "سورة مريم بصوت محمد صديق المنشاوي mp3 | سكينة قرآن",
+   "title": "سورة مريم بصوت محمد صديق المنشاوي mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة مريم كاملة بصوت الشيخ محمد صديق المنشاوي mp3 بجودة عالية وبدون إعلانات (٩٨ آية، سورة مكية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/muhammad-siddiq-al-minshawi/maryam/",
@@ -22208,7 +22209,7 @@
   {
    "path": "reciters/muhammad-siddiq-al-minshawi/ya-sin",
    "type": "reciter-surah",
-   "title": "سورة يس بصوت محمد صديق المنشاوي mp3 | سكينة قرآن",
+   "title": "سورة يس بصوت محمد صديق المنشاوي mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة يس كاملة بصوت الشيخ محمد صديق المنشاوي mp3 بجودة عالية وبدون إعلانات (٨٣ آية، سورة مكية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/muhammad-siddiq-al-minshawi/ya-sin/",
@@ -22978,7 +22979,7 @@
   {
    "path": "reciters/omar-bin-diaa-al-din/al-baqarah",
    "type": "reciter-surah",
-   "title": "سورة البقرة بصوت عمر بن ضياء الدين mp3 | سكينة قرآن",
+   "title": "سورة البقرة بصوت عمر بن ضياء الدين mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة البقرة كاملة بصوت الشيخ عمر بن ضياء الدين mp3 بجودة عالية وبدون إعلانات (٢٨٦ آية، سورة مدنية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/omar-bin-diaa-al-din/al-baqarah/",
@@ -23115,7 +23116,7 @@
   {
    "path": "reciters/omar-bin-diaa-al-din/al-kahf",
    "type": "reciter-surah",
-   "title": "سورة الكهف بصوت عمر بن ضياء الدين mp3 | سكينة قرآن",
+   "title": "سورة الكهف بصوت عمر بن ضياء الدين mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة الكهف كاملة بصوت الشيخ عمر بن ضياء الدين mp3 بجودة عالية وبدون إعلانات (١١٠ آيات، سورة مكية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/omar-bin-diaa-al-din/al-kahf/",
@@ -23252,7 +23253,7 @@
   {
    "path": "reciters/omar-bin-diaa-al-din/al-mulk",
    "type": "reciter-surah",
-   "title": "سورة الملك بصوت عمر بن ضياء الدين mp3 | سكينة قرآن",
+   "title": "سورة الملك بصوت عمر بن ضياء الدين mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة الملك كاملة بصوت الشيخ عمر بن ضياء الدين mp3 بجودة عالية وبدون إعلانات (٣٠ آية، سورة مكية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/omar-bin-diaa-al-din/al-mulk/",
@@ -23475,7 +23476,7 @@
   {
    "path": "reciters/raad-al-kurdi/al-baqarah",
    "type": "reciter-surah",
-   "title": "سورة البقرة بصوت رعد محمد الكردي mp3 | سكينة قرآن",
+   "title": "سورة البقرة بصوت رعد محمد الكردي mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة البقرة كاملة بصوت الشيخ رعد محمد الكردي mp3 بجودة عالية وبدون إعلانات (٢٨٦ آية، سورة مدنية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/raad-al-kurdi/al-baqarah/",
@@ -23612,7 +23613,7 @@
   {
    "path": "reciters/raad-al-kurdi/al-kahf",
    "type": "reciter-surah",
-   "title": "سورة الكهف بصوت رعد محمد الكردي mp3 | سكينة قرآن",
+   "title": "سورة الكهف بصوت رعد محمد الكردي mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة الكهف كاملة بصوت الشيخ رعد محمد الكردي mp3 بجودة عالية وبدون إعلانات (١١٠ آيات، سورة مكية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/raad-al-kurdi/al-kahf/",
@@ -23749,7 +23750,7 @@
   {
    "path": "reciters/raad-al-kurdi/al-mulk",
    "type": "reciter-surah",
-   "title": "سورة الملك بصوت رعد محمد الكردي mp3 | سكينة قرآن",
+   "title": "سورة الملك بصوت رعد محمد الكردي mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة الملك كاملة بصوت الشيخ رعد محمد الكردي mp3 بجودة عالية وبدون إعلانات (٣٠ آية، سورة مكية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/raad-al-kurdi/al-mulk/",
@@ -30718,7 +30719,7 @@
     "footer": "full",
     "dock": true
    },
-   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/surahs/\">السور</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">سورة البقرة كاملة - استماع</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>سورة البقرة مكتوبة كاملة بالتشكيل واستماع mp3</h1><p>اقرأ سورة البقرة مكتوبة كاملة بالتشكيل، واستمع إليها بصوت ٥ من أشهر القراء في هذه الصفحة، وروابط لتلاوات ٤٢ قارئًا في صفحاتهم، واختر التلاوة التي تحبها. سورة البقرة سورة مدنية، ترتيبها ٢ في المصحف، وعدد آياتها ٢٨٦ آية، وتقع في الأجزاء من ١ إلى ٣.</p><div class=\"facts\"><span><b>٢</b><small>ترتيب السورة</small></span><span><b>٢٨٦</b><small>عدد الآيات</small></span><span><b>البقرة</b><small>اسم السورة</small></span></div><p><a class=\"chip\" href=\"/mushaf/?surah=2\">اقرأ السورة في المصحف، صفحة ٢</a></p></div><section class=\"box\"><h2>سورة البقرة بصوت أشهر القراء</h2><div class=\"card\"><a href=\"/reciters/abdulbasit-abdulsamad/al-baqarah/\"><b>سورة البقرة بصوت عبدالباسط عبدالصمد</b></a><audio controls=\"\" preload=\"none\" src=\"https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/002.mp3\"></audio></div><div class=\"card\"><a href=\"/reciters/mahmoud-khalil-al-husary/al-baqarah/\"><b>سورة البقرة بصوت محمود خليل الحصري</b></a><audio controls=\"\" preload=\"none\" src=\"https://cdn.mp3quran.net/audio/mahmoud-husary/r1/002.mp3\"></audio></div><div class=\"card\"><a href=\"/reciters/muhammad-siddiq-al-minshawi/al-baqarah/\"><b>سورة البقرة بصوت محمد صديق المنشاوي</b></a><audio controls=\"\" preload=\"none\" src=\"https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/002.mp3\"></audio></div><div class=\"card\"><a href=\"/reciters/mishary-rashid-alafasy/al-baqarah/\"><b>سورة البقرة بصوت مشاري راشد العفاسي</b></a><audio controls=\"\" preload=\"none\" src=\"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/002.mp3\"></audio></div><div class=\"card\"><a href=\"/reciters/maher-al-muaiqly/al-baqarah/\"><b>سورة البقرة بصوت ماهر المعيقلي</b></a><audio controls=\"\" preload=\"none\" src=\"https://cdn.mp3quran.net/audio/maher-muaiqly/r1/002.mp3\"></audio></div></section><section class=\"box\"><h2>عن سورة البقرة</h2><p>تضم سورة البقرة آية الكرسي وخواتيم السورة، ويمكنك الوصول إلى <a href=\"/ruqyah/\">الرقية الشرعية</a> أو اختيار قارئ آخر من <a href=\"/reciters/\">صفحات القراء</a>.</p></section>{{surah_fadl:al-baqarah}}{{surah_text:2}}<section class=\"box\"><h2>أسئلة شائعة</h2><h3>كم عدد آيات سورة البقرة؟</h3><p>٢٨٦ آية.</p><h3>ما ترتيب سورة البقرة في المصحف؟</h3><p>هي السورة رقم ٢.</p><h3>هل يمكن الاستماع إليها بأكثر من قارئ؟</h3><p>نعم، الصفحة توفر ٢٨ قارئًا، ولا يبدأ تحميل أي ملف صوت قبل الضغط على التشغيل.</p></section><p class=\"muted\"><a href=\"/#quran\">فتح المصحف الكامل داخل سكينة ←</a></p>\n<p class=\"muted\" data-reciter-pages>استمع إلى سورة البقرة كاملة بصوت: <a href=\"/reciters/abdulbasit-abdulsamad/al-baqarah/\">عبد الباسط عبد الصمد</a> · <a href=\"/reciters/abdullah-al-juhani/al-baqarah/\">عبدالله عواد الجهني</a> · <a href=\"/reciters/abdullah-kamel/al-baqarah/\">عبدالله كامل</a> · <a href=\"/reciters/abdulrahman-al-sudais/al-baqarah/\">عبدالرحمن السديس</a> · <a href=\"/reciters/abu-bakr-al-shatri/al-baqarah/\">أبو بكر الشاطري</a> · <a href=\"/reciters/ahmad-al-ajmi/al-baqarah/\">أحمد بن علي العجمي</a> · <a href=\"/reciters/ahmad-al-nufais/al-baqarah/\">أحمد النفيس</a> · <a href=\"/reciters/ali-al-hudhaifi/al-baqarah/\">علي بن عبدالرحمن الحذيفي</a> · <a href=\"/reciters/bandar-balila/al-baqarah/\">بندر بليلة</a> · <a href=\"/reciters/hazza-al-balushi/al-baqarah/\">هزاع البلوشي</a> · <a href=\"/reciters/idrees-abkar/al-baqarah/\">إدريس أبكر</a> · <a href=\"/reciters/islam-sobhi/al-baqarah/\">إسلام صبحي</a> · <a href=\"/reciters/khalid-al-jalil/al-baqarah/\">خالد الجليل</a> · <a href=\"/reciters/khalid-al-qahtani/al-baqarah/\">خالد القحطاني</a> · <a href=\"/reciters/maher-al-muaiqly/al-baqarah/\">ماهر المعيقلي</a> · <a href=\"/reciters/mahmoud-khalil-al-husary/al-baqarah/\">محمود خليل الحصري</a> · <a href=\"/reciters/mishary-rashid-alafasy/al-baqarah/\">مشاري راشد العفاسي</a> · <a href=\"/reciters/mostafa-ismail/al-baqarah/\">مصطفى إسماعيل</a> · <a href=\"/reciters/muhammad-al-luhaidan/al-baqarah/\">محمد اللحيدان</a> · <a href=\"/reciters/muhammad-jibreel/al-baqarah/\">محمد جبريل</a> · <a href=\"/reciters/muhammad-siddiq-al-minshawi/al-baqarah/\">محمد صديق المنشاوي</a> · <a href=\"/reciters/nasser-al-qatami/al-baqarah/\">ناصر القطامي</a> · <a href=\"/reciters/raad-al-kurdi/al-baqarah/\">رعد محمد الكردي</a> · <a href=\"/reciters/saad-al-ghamdi/al-baqarah/\">سعد الغامدي</a> · <a href=\"/reciters/salah-al-budair/al-baqarah/\">صلاح البدير</a> · <a href=\"/reciters/saud-al-shuraim/al-baqarah/\">سعود الشريم</a> · <a href=\"/reciters/tawfeeq-al-sayegh/al-baqarah/\">توفيق الصايغ</a> · <a href=\"/reciters/omar-bin-diaa-al-din/al-baqarah/\">عمر بن ضياء الدين</a> · <a href=\"/reciters/ali-jaber/al-baqarah/\">علي جابر</a> · <a href=\"/reciters/shaban-al-sayyad/al-baqarah/\">شعبان الصياد</a> · <a href=\"/reciters/ahmad-naina/al-baqarah/\">أحمد نعينع</a> · <a href=\"/reciters/ali-hajjaj-al-souissi/al-baqarah/\">علي حجاج السويسي</a> · <a href=\"/reciters/ahmad-al-masarawi/al-baqarah/\">أحمد عيسى المعصراوي</a> · <a href=\"/reciters/abdullah-khayyat/al-baqarah/\">عبدالله خياط</a> · <a href=\"/reciters/abdullah-basfar/al-baqarah/\">عبدالله بصفر</a> · <a href=\"/reciters/adel-al-kalbani/al-baqarah/\">عادل الكلباني</a> · <a href=\"/reciters/muhammad-al-muhaisni/al-baqarah/\">محمد المحيسني</a> · <a href=\"/reciters/abdulbari-al-thubaiti/al-baqarah/\">عبدالبارئ الثبيتي</a> · <a href=\"/reciters/hussain-al-sheikh/al-baqarah/\">حسين آل الشيخ</a> · <a href=\"/reciters/al-shahat-muhammad-anwar/al-baqarah/\">الشحات محمد أنور</a> · <a href=\"/reciters/mahmoud-al-khesht/al-baqarah/\">محمود الخشت</a> · <a href=\"/reciters/hajjaj-al-hindawi/al-baqarah/\">حجاج الهنداوي</a></p>\n</article>\n<div class=\"cta\"><div><b>استمع في مشغل سكينة</b><span>اختر أي قارئ واستمع للسورة مع تشغيل متواصل ومؤقت نوم</span></div><a class=\"chip primary\" href=\"/#quran\">افتح سكينة</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/quran/\">القرآن الكريم</a><a href=\"/surahs/\">السور</a><a href=\"/reciters/\">القراء</a></div></div></nav>\n</main>\n",
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/surahs/\">السور</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">سورة البقرة كاملة - استماع</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>سورة البقرة مكتوبة كاملة بالتشكيل واستماع mp3</h1><p>اقرأ سورة البقرة مكتوبة كاملة بالتشكيل، واستمع إليها بصوت ٥ من أشهر القراء في هذه الصفحة، وروابط لتلاوات ٤٢ قارئًا في صفحاتهم، واختر التلاوة التي تحبها. سورة البقرة سورة مدنية، ترتيبها ٢ في المصحف، وعدد آياتها ٢٨٦ آية، وتقع في الأجزاء من ١ إلى ٣.</p><div class=\"facts\"><span><b>٢</b><small>ترتيب السورة</small></span><span><b>٢٨٦</b><small>عدد الآيات</small></span><span><b>البقرة</b><small>اسم السورة</small></span></div><p><a class=\"chip\" href=\"/mushaf/?surah=2\">اقرأ السورة في المصحف، صفحة ٢</a></p></div><section class=\"box\"><h2>سورة البقرة بصوت أشهر القراء</h2><div class=\"card\"><a href=\"/reciters/abdulbasit-abdulsamad/al-baqarah/\"><b>سورة البقرة بصوت عبدالباسط عبدالصمد</b></a><audio controls=\"\" preload=\"none\" src=\"https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/002.mp3\"></audio></div><div class=\"card\"><a href=\"/reciters/mahmoud-khalil-al-husary/al-baqarah/\"><b>سورة البقرة بصوت محمود خليل الحصري</b></a><audio controls=\"\" preload=\"none\" src=\"https://cdn.mp3quran.net/audio/mahmoud-husary/r1/002.mp3\"></audio></div><div class=\"card\"><a href=\"/reciters/muhammad-siddiq-al-minshawi/al-baqarah/\"><b>سورة البقرة بصوت محمد صديق المنشاوي</b></a><audio controls=\"\" preload=\"none\" src=\"https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/002.mp3\"></audio></div><div class=\"card\"><a href=\"/reciters/mishary-rashid-alafasy/al-baqarah/\"><b>سورة البقرة بصوت مشاري راشد العفاسي</b></a><audio controls=\"\" preload=\"none\" src=\"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/002.mp3\"></audio></div><div class=\"card\"><a href=\"/reciters/maher-al-muaiqly/al-baqarah/\"><b>سورة البقرة بصوت ماهر المعيقلي</b></a><audio controls=\"\" preload=\"none\" src=\"https://cdn.mp3quran.net/audio/maher-muaiqly/r1/002.mp3\"></audio></div></section><section class=\"box\"><h2>عن سورة البقرة</h2><p>تضم سورة البقرة آية الكرسي وخواتيم السورة، ويمكنك الوصول إلى <a href=\"/ruqyah/\">الرقية الشرعية</a> أو اختيار قارئ آخر من <a href=\"/reciters/\">صفحات القراء</a>.</p></section>{{surah_fadl:al-baqarah}}{{surah_text:2}}<section class=\"box\"><h2>أسئلة شائعة</h2><h3>كم عدد آيات سورة البقرة؟</h3><p>٢٨٦ آية.</p><h3>ما ترتيب سورة البقرة في المصحف؟</h3><p>هي السورة رقم ٢.</p><h3>هل يمكن الاستماع إليها بأكثر من قارئ؟</h3><p>نعم، الصفحة توفر ٤٢ قارئًا، ولا يبدأ تحميل أي ملف صوت قبل الضغط على التشغيل.</p></section><p class=\"muted\"><a href=\"/#quran\">فتح المصحف الكامل داخل سكينة ←</a></p>\n<p class=\"muted\" data-reciter-pages>استمع إلى سورة البقرة كاملة بصوت: <a href=\"/reciters/abdulbasit-abdulsamad/al-baqarah/\">عبد الباسط عبد الصمد</a> · <a href=\"/reciters/abdullah-al-juhani/al-baqarah/\">عبدالله عواد الجهني</a> · <a href=\"/reciters/abdullah-kamel/al-baqarah/\">عبدالله كامل</a> · <a href=\"/reciters/abdulrahman-al-sudais/al-baqarah/\">عبدالرحمن السديس</a> · <a href=\"/reciters/abu-bakr-al-shatri/al-baqarah/\">أبو بكر الشاطري</a> · <a href=\"/reciters/ahmad-al-ajmi/al-baqarah/\">أحمد بن علي العجمي</a> · <a href=\"/reciters/ahmad-al-nufais/al-baqarah/\">أحمد النفيس</a> · <a href=\"/reciters/ali-al-hudhaifi/al-baqarah/\">علي بن عبدالرحمن الحذيفي</a> · <a href=\"/reciters/bandar-balila/al-baqarah/\">بندر بليلة</a> · <a href=\"/reciters/hazza-al-balushi/al-baqarah/\">هزاع البلوشي</a> · <a href=\"/reciters/idrees-abkar/al-baqarah/\">إدريس أبكر</a> · <a href=\"/reciters/islam-sobhi/al-baqarah/\">إسلام صبحي</a> · <a href=\"/reciters/khalid-al-jalil/al-baqarah/\">خالد الجليل</a> · <a href=\"/reciters/khalid-al-qahtani/al-baqarah/\">خالد القحطاني</a> · <a href=\"/reciters/maher-al-muaiqly/al-baqarah/\">ماهر المعيقلي</a> · <a href=\"/reciters/mahmoud-khalil-al-husary/al-baqarah/\">محمود خليل الحصري</a> · <a href=\"/reciters/mishary-rashid-alafasy/al-baqarah/\">مشاري راشد العفاسي</a> · <a href=\"/reciters/mostafa-ismail/al-baqarah/\">مصطفى إسماعيل</a> · <a href=\"/reciters/muhammad-al-luhaidan/al-baqarah/\">محمد اللحيدان</a> · <a href=\"/reciters/muhammad-jibreel/al-baqarah/\">محمد جبريل</a> · <a href=\"/reciters/muhammad-siddiq-al-minshawi/al-baqarah/\">محمد صديق المنشاوي</a> · <a href=\"/reciters/nasser-al-qatami/al-baqarah/\">ناصر القطامي</a> · <a href=\"/reciters/raad-al-kurdi/al-baqarah/\">رعد محمد الكردي</a> · <a href=\"/reciters/saad-al-ghamdi/al-baqarah/\">سعد الغامدي</a> · <a href=\"/reciters/salah-al-budair/al-baqarah/\">صلاح البدير</a> · <a href=\"/reciters/saud-al-shuraim/al-baqarah/\">سعود الشريم</a> · <a href=\"/reciters/tawfeeq-al-sayegh/al-baqarah/\">توفيق الصايغ</a> · <a href=\"/reciters/omar-bin-diaa-al-din/al-baqarah/\">عمر بن ضياء الدين</a> · <a href=\"/reciters/ali-jaber/al-baqarah/\">علي جابر</a> · <a href=\"/reciters/shaban-al-sayyad/al-baqarah/\">شعبان الصياد</a> · <a href=\"/reciters/ahmad-naina/al-baqarah/\">أحمد نعينع</a> · <a href=\"/reciters/ali-hajjaj-al-souissi/al-baqarah/\">علي حجاج السويسي</a> · <a href=\"/reciters/ahmad-al-masarawi/al-baqarah/\">أحمد عيسى المعصراوي</a> · <a href=\"/reciters/abdullah-khayyat/al-baqarah/\">عبدالله خياط</a> · <a href=\"/reciters/abdullah-basfar/al-baqarah/\">عبدالله بصفر</a> · <a href=\"/reciters/adel-al-kalbani/al-baqarah/\">عادل الكلباني</a> · <a href=\"/reciters/muhammad-al-muhaisni/al-baqarah/\">محمد المحيسني</a> · <a href=\"/reciters/abdulbari-al-thubaiti/al-baqarah/\">عبدالبارئ الثبيتي</a> · <a href=\"/reciters/hussain-al-sheikh/al-baqarah/\">حسين آل الشيخ</a> · <a href=\"/reciters/al-shahat-muhammad-anwar/al-baqarah/\">الشحات محمد أنور</a> · <a href=\"/reciters/mahmoud-al-khesht/al-baqarah/\">محمود الخشت</a> · <a href=\"/reciters/hajjaj-al-hindawi/al-baqarah/\">حجاج الهنداوي</a></p>\n</article>\n<div class=\"cta\"><div><b>استمع في مشغل سكينة</b><span>اختر أي قارئ واستمع للسورة مع تشغيل متواصل ومؤقت نوم</span></div><a class=\"chip primary\" href=\"/#quran\">افتح سكينة</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/quran/\">القرآن الكريم</a><a href=\"/surahs/\">السور</a><a href=\"/reciters/\">القراء</a></div></div></nav>\n</main>\n",
    "sitemap": {
     "order": 46,
     "lastmod": "2026-12-22",
@@ -53828,7 +53829,7 @@
   {
    "path": "reciters/ali-hajjaj-al-souissi/al-baqarah",
    "type": "reciter-surah",
-   "title": "سورة البقرة بصوت علي حجاج السويسي mp3 | سكينة قرآن",
+   "title": "سورة البقرة بصوت علي حجاج السويسي mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة البقرة كاملة بصوت الشيخ علي حجاج السويسي mp3 بجودة عالية وبدون إعلانات (٢٨٦ آية، سورة مدنية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/ali-hajjaj-al-souissi/al-baqarah/",
@@ -53944,7 +53945,7 @@
   {
    "path": "reciters/ali-hajjaj-al-souissi/al-kahf",
    "type": "reciter-surah",
-   "title": "سورة الكهف بصوت علي حجاج السويسي mp3 | سكينة قرآن",
+   "title": "سورة الكهف بصوت علي حجاج السويسي mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة الكهف كاملة بصوت الشيخ علي حجاج السويسي mp3 بجودة عالية وبدون إعلانات (١١٠ آيات، سورة مكية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/ali-hajjaj-al-souissi/al-kahf/",
@@ -54060,7 +54061,7 @@
   {
    "path": "reciters/ali-hajjaj-al-souissi/al-mulk",
    "type": "reciter-surah",
-   "title": "سورة الملك بصوت علي حجاج السويسي mp3 | سكينة قرآن",
+   "title": "سورة الملك بصوت علي حجاج السويسي mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة الملك كاملة بصوت الشيخ علي حجاج السويسي mp3 بجودة عالية وبدون إعلانات (٣٠ آية، سورة مكية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/ali-hajjaj-al-souissi/al-mulk/",
@@ -57254,7 +57255,7 @@
   {
    "path": "reciters/abdulbari-al-thubaiti/al-baqarah",
    "type": "reciter-surah",
-   "title": "سورة البقرة بصوت عبدالبارئ الثبيتي mp3 | سكينة قرآن",
+   "title": "سورة البقرة بصوت عبدالبارئ الثبيتي mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة البقرة كاملة بصوت الشيخ عبدالبارئ الثبيتي mp3 بجودة عالية وبدون إعلانات (٢٨٦ آية، سورة مدنية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/abdulbari-al-thubaiti/al-baqarah/",
@@ -57370,7 +57371,7 @@
   {
    "path": "reciters/abdulbari-al-thubaiti/al-kahf",
    "type": "reciter-surah",
-   "title": "سورة الكهف بصوت عبدالبارئ الثبيتي mp3 | سكينة قرآن",
+   "title": "سورة الكهف بصوت عبدالبارئ الثبيتي mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة الكهف كاملة بصوت الشيخ عبدالبارئ الثبيتي mp3 بجودة عالية وبدون إعلانات (١١٠ آيات، سورة مكية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/abdulbari-al-thubaiti/al-kahf/",
@@ -57486,7 +57487,7 @@
   {
    "path": "reciters/abdulbari-al-thubaiti/al-mulk",
    "type": "reciter-surah",
-   "title": "سورة الملك بصوت عبدالبارئ الثبيتي mp3 | سكينة قرآن",
+   "title": "سورة الملك بصوت عبدالبارئ الثبيتي mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة الملك كاملة بصوت الشيخ عبدالبارئ الثبيتي mp3 بجودة عالية وبدون إعلانات (٣٠ آية، سورة مكية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/abdulbari-al-thubaiti/al-mulk/",
@@ -58396,7 +58397,7 @@
   {
    "path": "reciters/al-shahat-muhammad-anwar/al-baqarah",
    "type": "reciter-surah",
-   "title": "سورة البقرة بصوت الشحات محمد أنور mp3 | سكينة قرآن",
+   "title": "سورة البقرة بصوت الشحات محمد أنور mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة البقرة كاملة بصوت الشيخ الشحات محمد أنور mp3 بجودة عالية وبدون إعلانات (٢٨٦ آية، سورة مدنية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/al-shahat-muhammad-anwar/al-baqarah/",
@@ -58512,7 +58513,7 @@
   {
    "path": "reciters/al-shahat-muhammad-anwar/al-kahf",
    "type": "reciter-surah",
-   "title": "سورة الكهف بصوت الشحات محمد أنور mp3 | سكينة قرآن",
+   "title": "سورة الكهف بصوت الشحات محمد أنور mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة الكهف كاملة بصوت الشيخ الشحات محمد أنور mp3 بجودة عالية وبدون إعلانات (١١٠ آيات، سورة مكية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/al-shahat-muhammad-anwar/al-kahf/",
@@ -58628,7 +58629,7 @@
   {
    "path": "reciters/al-shahat-muhammad-anwar/al-mulk",
    "type": "reciter-surah",
-   "title": "سورة الملك بصوت الشحات محمد أنور mp3 | سكينة قرآن",
+   "title": "سورة الملك بصوت الشحات محمد أنور mp3 بدون إعلانات | سكينة قرآن",
    "description": "استمع إلى سورة الملك كاملة بصوت الشيخ الشحات محمد أنور mp3 بجودة عالية وبدون إعلانات (٣٠ آية، سورة مكية). تشغيل فوري يكمل مع قفل الشاشة على سكينة قرآن.",
    "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/reciters/al-shahat-muhammad-anwar/al-mulk/",
