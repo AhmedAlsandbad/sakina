@@ -67,7 +67,7 @@
        point the same link at that ayah instead. */
     var rr = document.getElementById("resumeRead"), last = store.get("lastRead", null);
     if (!rr || !last || !last.s || !last.a || !NAMES[last.s - 1]) return;
-    rr.href = "/mushaf/?surah=" + last.s + "&ayah=" + last.a;
+    rr.href = "/AhmedAlsandbad/sakina/preview-seasons-3/mushaf/?surah=" + last.s + "&ayah=" + last.a;
     var title = rr.querySelector(".rr-title"), meta = rr.querySelector(".rr-meta"), bar = rr.querySelector(".rr-bar i");
     if (title) title.innerHTML = 'سورة ' + esc(NAMES[last.s - 1]) + ' · الآية ' + ard(last.a);
     if (meta) meta.textContent = 'السورة ' + ard(last.s) + ' من ١١٤';
@@ -106,8 +106,8 @@
     var day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60e3) / 864e5);
     var ref = AYAT[day % AYAT.length], s = ref[0], a = ref[1], name = NAMES[s - 1];
     $("#ayahDayRef").textContent = "سورة " + name + " · الآية " + ard(a);
-    var read = $("#ayahDayRead"); read.href = "/surahs/" + SLUGS[s - 1] + "/#ayah-" + a;
-    getJSON("/quran-text/" + pad(s) + ".json", "qt" + s, 720).then(function (d) {
+    var read = $("#ayahDayRead"); read.href = "/AhmedAlsandbad/sakina/preview-seasons-3/surahs/" + SLUGS[s - 1] + "/#ayah-" + a;
+    getJSON("/AhmedAlsandbad/sakina/preview-seasons-3/quran-text/" + pad(s) + ".json", "qt" + s, 720).then(function (d) {
       var t = d.ayahs[a - 1] || "";
       if (a === 1 && s !== 1) t = t.replace(/^بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\s*/, "");
       $("#ayahDayText").textContent = t + " ﴿" + ard(a) + "﴾";

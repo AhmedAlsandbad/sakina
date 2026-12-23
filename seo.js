@@ -6,7 +6,7 @@
   function loadRuntime() {
     if (window.__sakinaPwaLoader || document.querySelector('script[data-sakina-runtime-loader]')) return;
     var runtime = document.createElement("script");
-    runtime.src = "/app-loader.js?v=a1d8f0a6";
+    runtime.src = "/AhmedAlsandbad/sakina/preview-seasons-3/app-loader.js?v=a1d8f0a6";
     runtime.async = false;
     runtime.dataset.sakinaRuntimeLoader = "1";
     document.head.appendChild(runtime);
@@ -50,7 +50,7 @@
       return;
     }
     var core = document.createElement("script");
-    core.src = "/seo-core.js?v=66542c07";
+    core.src = "/AhmedAlsandbad/sakina/preview-seasons-3/seo-core.js?v=66542c07";
     core.async = false;
     core.dataset.sakinaSeoCore = "1";
     core.onload = loadRuntime;

@@ -38,7 +38,7 @@
   function deepUrl(c) {
     if (c.url) return c.url;
     if (c.surah >= 1 && c.surah <= 114 && c.ayah >= 1)
-      return "https://sakinaquran.net" + (c.lang === "en" ? "/en" : "") + "/surahs/" + SLUGS[c.surah - 1] + "/#ayah-" + c.ayah;
+      return "https://sakinaquran.net" + (c.lang === "en" ? "/AhmedAlsandbad/sakina/preview-seasons-3/en" : "") + "/AhmedAlsandbad/sakina/preview-seasons-3/surahs/" + SLUGS[c.surah - 1] + "/#ayah-" + c.ayah;
     return "https://sakinaquran.net";
   }
   function shareText(c) {
@@ -591,7 +591,7 @@
   function ensureTrans() {
     if (!cur || cur.lang === "en" || !(cur.surah >= 1 && cur.ayah >= 1) || cur._trans) return Promise.resolve();
     var n = cur.surah;
-    if (!transCache[n]) transCache[n] = fetch("/quran-text-en/" + String(n).padStart(3, "0") + ".json")
+    if (!transCache[n]) transCache[n] = fetch("/AhmedAlsandbad/sakina/preview-seasons-3/quran-text-en/" + String(n).padStart(3, "0") + ".json")
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(function () { return null; });
     return transCache[n].then(function (d) { if (d && d.ayahs && d.ayahs[cur.ayah - 1]) cur._trans = d.ayahs[cur.ayah - 1]; });
   }
