@@ -217,8 +217,8 @@ function setMeta(it) {
   } catch (e) {}
 }
 
-/* Player sheet like a music app (Dec 24, his ask: a player like Spotify): a heart and a share
-   button by the title, and the sheet takes the colour of what plays. */
+/* Player sheet like a music app (Dec 24, his ask: a player like Spotify): a heart by the title,
+   and the sheet takes the colour of what plays. */
 const SHEET_TINT = { cairo: "#a66a1c", riyadh: "#2f7a52", abudhabi: "#3d6f8e", sharjah: "#8a4a63", makkah: "#4b5d8f", mecca: "#5b5a2e", oman: "#9a3f33", zitouna: "#3f6b67", roqiah: "#5f5486" };
 function sheetFavOf(it) {
   if (!it || !it.key) return null;
@@ -248,17 +248,7 @@ if ($("#shFav")) $("#shFav").addEventListener("click", () => {
   toast(on ? "اتضافت للمفضلة" : "اتشالت من المفضلة");
   track("sheet_fav", { kind: f.kind, on: on });
 });
-if ($("#shShare")) $("#shShare").addEventListener("click", async () => {
-  const it = P.cur; if (!it) return;
-  let q = "";
-  if (it.key && it.key.startsWith("st:")) q = "?station=" + encodeURIComponent(it.key.slice(3));
-  else if (it.key && it.key.startsWith("rad:")) q = "?radio=" + encodeURIComponent(it.key.slice(4));
-  else if (it.key && it.key.startsWith("q:") && it.rec != null) { const p = it.key.split(":"); q = "?reciter=" + it.rec + "&moshaf=" + p[1] + "&surah=" + p[2]; }
-  const url = location.origin + "/" + q, title = it.title + " | سكينة", text = "اسمع " + it.title + (it.sub ? " · " + it.sub : "") + " على سكينة";
-  track("sheet_share", { key: it.key });
-  if (navigator.share) { try { await navigator.share({ title, text, url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
-  try { await navigator.clipboard.writeText(text + "\n" + url); toast("نسخت الرابط"); } catch (e) { prompt("انسخ الرابط", url); }
-});
+
 
 function paint(st) {
   P.state = st;
