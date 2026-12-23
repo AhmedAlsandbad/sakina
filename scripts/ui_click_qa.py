@@ -103,6 +103,11 @@ def main():
                     page.evaluate(ARM_JS); time.sleep(SETTLE)
                     page.evaluate("() => { window.__qa.phase = 'click'; window.__qa.m = 0; }")
                     pages_before = len(ctx.pages)
+                    # a person scrolls a button to the middle before tapping it; Playwright scrolls the
+                    # least it can, which can leave it under the fixed tab bar or mini player
+                    page.evaluate("i => { const el = document.querySelector(`[data-qa-idx=\"${i}\"]`); if (el) el.scrollIntoView({block: 'center', behavior: 'instant'}); }", match["idx"])
+                    time.sleep(0.15)
+                    page.evaluate("() => { window.__qa.y = scrollY; }")
                     page.locator(f'[data-qa-idx="{match["idx"]}"]').first.click(timeout=3000)
                     time.sleep(SETTLE)
                     if len(ctx.pages) > pages_before:
@@ -127,7 +132,8 @@ def main():
                           let s = d(t); for (let p = t.parentElement, n = 0; p && n < 3; p = p.parentElement, n++) s = d(p) + " > " + s; return s; }""", match["idx"])
                     except Exception:
                         pass
-                    tail = " / ".join(l.strip(" -") for l in msg.split("\n")[-3:] if l.strip())[:200]
+                    keep = [l.strip(" -") for l in msg.split("\n") if any(k in l for k in ("intercepts", "not stable", "outside of the viewport", "not visible", "not enabled"))]
+                    tail = " / ".join(dict.fromkeys(keep))[:220] or " / ".join(l.strip(" -") for l in msg.split("\n")[-3:] if l.strip())[:200]
                     why = "covered by " + cover if cover else (("timeout: " + tail) if "Timeout" in msg else msg.split("\n")[0][:120])
                     report["errors"].append({"page": path, "type": "click", "button": b["label"], "text": why})
             report["errors"].extend(_uniq(errs))
