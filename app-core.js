@@ -898,7 +898,7 @@ const loadPlayerText = () => {
     }
     playerTextLoading = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-text.js?v=9225c121"; s.dataset.sakinaPlayerText = "1";
+      s.src = "/player-text.js?v=4d1c889c"; s.dataset.sakinaPlayerText = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     }).catch(e => { playerTextLoading = null; throw e; });
@@ -1946,7 +1946,7 @@ let verseCardP = null;
 function verseCard() {
   if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
   return verseCardP || (verseCardP = new Promise((res, rej) => {
-    const t = document.createElement("script"); t.src = "/verse-card.js?v=a34869ae"; t.async = true;
+    const t = document.createElement("script"); t.src = "/verse-card.js?v=1c55f27a"; t.async = true;
     t.onload = () => window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card"));
     t.onerror = () => { verseCardP = null; rej(new Error("card")); };
     document.head.appendChild(t);
@@ -2758,9 +2758,9 @@ window.sakinaApp = {
   suwar: () => SUWAR
 };
 { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=f2da287a"; document.head.appendChild(l);
-  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=1b7708ac"; t.async = true; document.head.appendChild(t); }
+  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=e15ae646"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=af7ad5bd"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=f3fc16b1"; h.async = true; document.head.appendChild(h); }
 
 /* boot */
 /* Don't force "#radio" into a clean URL: radio is the default view, so a

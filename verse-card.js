@@ -757,8 +757,19 @@
     var fail = function () { vBusy = false; btn.disabled = false; btn.textContent = t.video; if (ov) toast(t.videoFail); try { actx.close(); } catch (e) {} fire("ayah_video_fail"); };
     fetch("https://api.alquran.cloud/v1/ayah/" + card.surah + ":" + card.ayah + "/ar.alafasy")
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (d) { var u = d && d.data && d.data.audio; if (!u) throw new Error("no audio"); return fetch(u); })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+      .catch(function () { return null; })
+      .then(function (d) {
+        /* the first source that allows reading its bytes (CORS) wins */
+        var p3 = function (n) { return String(n).padStart(3, "0"); }, id = p3(card.surah) + p3(card.ayah);
+        var list = [].concat(d && d.data ? [d.data.audio].concat(d.data.audioSecondary || []) : [],
+          ["https://everyayah.com/data/Alafasy_128kbps/" + id + ".mp3", "https://verses.quran.com/Alafasy/mp3/" + id + ".mp3"]).filter(Boolean);
+        var tryAt = function (i) {
+          if (i >= list.length) return Promise.reject(new Error("no audio"));
+          return fetch(list[i], { mode: "cors", credentials: "omit" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+            .catch(function () { return tryAt(i + 1); });
+        };
+        return tryAt(0);
+      })
       .then(function (buf) { return new Promise(function (res, rej) { var p = actx.decodeAudioData(buf, res, rej); if (p && p.then) p.then(res, rej); }); })
       .then(function (audio) {
         if (!ov || cur !== card) { fail(); return; }

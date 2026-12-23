@@ -88,7 +88,7 @@
     var month = 0; for (var i = 0; i < 30; i++) if (set[key(back(i))]) month++;
     var dayNames = ["أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"], dots = "";
     for (var j = 6; j >= 0; j--) { var dd = back(j), on = !!set[key(dd)];
-      dots += '<span class="qd-dot' + (on ? " on" : "") + (j === 0 ? " today" : "") + '" title="' + dayNames[dd.getDay()] + '"><i></i><small>' + dayNames[dd.getDay()].slice(0, 1) + '</small></span>'; }
+      dots += '<span class="qd-dot' + (on ? " on" : "") + (j === 0 ? " today" : "") + '" title="' + dayNames[dd.getDay()] + '"><i></i><small>' + "حنثرخجس".charAt(dd.getDay()) + '</small></span>'; }
     var head = streak > 1 ? ard(streak) + " أيام متتالية" : streak === 1 ? (start === 0 ? "اليوم الأول، واصل غدًا" : "واصل اليوم لتستمر السلسلة") : "ابدأ من اليوم";
     var el = document.createElement("section");
     el.id = "qdaysCard"; el.className = "qdays-card"; el.setAttribute("aria-label", "أيامك مع القرآن");
