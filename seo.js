@@ -6,7 +6,7 @@
   function loadRuntime() {
     if (window.__sakinaPwaLoader || document.querySelector('script[data-sakina-runtime-loader]')) return;
     var runtime = document.createElement("script");
-    runtime.src = "/app-loader.js?v=40ae986f";
+    runtime.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-batch-1/app-loader.js?v=40ae986f";
     runtime.async = false;
     runtime.dataset.sakinaRuntimeLoader = "1";
     document.head.appendChild(runtime);
@@ -50,7 +50,7 @@
       return;
     }
     var core = document.createElement("script");
-    core.src = "/seo-core.js?v=e2822293";
+    core.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-batch-1/seo-core.js?v=e2822293";
     core.async = false;
     core.dataset.sakinaSeoCore = "1";
     core.onload = loadRuntime;

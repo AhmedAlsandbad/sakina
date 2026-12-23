@@ -1531,7 +1531,7 @@ function shortName(n) {
 function recCard(r, sub) {
   const slug = REC_PHOTOS[r.id];
   const art = slug
-    ? `<span class="rec-art" data-photo="${slug}"><img src="/reciters/photos/${slug}.webp" alt="صورة القارئ ${esc(r.name)}" width="320" height="400" loading="lazy" decoding="async"></span>`
+    ? `<span class="rec-art" data-photo="${slug}"><img src="https://raw.githack.com/AhmedAlsandbad/sakina/preview-batch-1/reciters/photos/${slug}.webp" alt="صورة القارئ ${esc(r.name)}" width="320" height="400" loading="lazy" decoding="async"></span>`
     : `<span class="rec-art typo" aria-hidden="true"><span class="typo-arch"></span><span class="typo-mono is-name">${esc(shortName(r.name))}</span><span class="typo-rule"></span></span>`;
   /* Mo, Dec 21: the whole card plays (bigger target than the old small
      circle); a separate arrow opens the reciter's page. */
@@ -1807,7 +1807,7 @@ function renderRecs() {
     if (surahHits.length) html += `<div class="group-h">السور</div><div class="rows">` +
       surahHits.map(n => `<button class="item" data-sura-search="${n}" aria-label="تشغيل سورة ${esc(SUWAR[n])}"><span class="medal">${ard(n)}</span><span class="t"><b>سورة ${esc(SUWAR[n])}</b><small>استمع بصوت قارئك الأخير أو أشهر القراء</small></span>${IC.play}</button>`).join("") + `</div>`;
   }
-  if (fam.length) html += `<div class="group-h">الأشهر</div><div class="rec-rail" role="list">` + fam.map(r => `<button class="rail-item" role="listitem" data-rec="${r.id}" style="--h:${avatarHue(r.id)}">${REC_PHOTOS[r.id] ? `<span class="av av-photo"><img src="/reciters/photos/${REC_PHOTOS[r.id]}.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span>` : `<span class="av av-name">${esc(shortName(r.name))}</span>`}<b>${esc(r.name)}</b></button>`).join("") + `</div><div class="group-h">كل القرّاء أبجديًا</div>`;
+  if (fam.length) html += `<div class="group-h">الأشهر</div><div class="rec-rail" role="list">` + fam.map(r => `<button class="rail-item" role="listitem" data-rec="${r.id}" style="--h:${avatarHue(r.id)}">${REC_PHOTOS[r.id] ? `<span class="av av-photo"><img src="https://raw.githack.com/AhmedAlsandbad/sakina/preview-batch-1/reciters/photos/${REC_PHOTOS[r.id]}.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span>` : `<span class="av av-name">${esc(shortName(r.name))}</span>`}<b>${esc(r.name)}</b></button>`).join("") + `</div><div class="group-h">كل القرّاء أبجديًا</div>`;
   const groups = [];
   shown.forEach(r => { const key = q ? "" : r.letter; if (!groups.length || groups[groups.length - 1].k !== key) groups.push({ k: key, rows: [] }); groups[groups.length - 1].rows.push(r); });
   html += groups.map(g => `<section class="rgroup">${g.k ? `<div class="letter">${esc(g.k)}</div>` : ""}<div class="rows">${g.rows.map(row).join("")}</div></section>`).join("");
@@ -1866,7 +1866,7 @@ function openReciter(id, moshafId, fromPop) {
   /* Same verified photo the player uses (REC_PHOTOS); letter monogram otherwise. */
   const av = $("#recAvatar"), avSlug = REC_PHOTOS[r.id];
   av.style.setProperty("--h", avatarHue(r.id)); av.classList.toggle("has-photo", !!avSlug);
-  if (avSlug) av.innerHTML = `<img src="/reciters/photos/${avSlug}.webp" alt="صورة القارئ ${esc(r.name)}" width="96" height="96" decoding="async">`;
+  if (avSlug) av.innerHTML = `<img src="https://raw.githack.com/AhmedAlsandbad/sakina/preview-batch-1/reciters/photos/${avSlug}.webp" alt="صورة القارئ ${esc(r.name)}" width="96" height="96" decoding="async">`;
   else av.textContent = monogram(r.name);
   $("#recName").textContent = r.name;
   const fb = $("#followRec");
