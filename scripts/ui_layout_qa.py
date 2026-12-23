@@ -10,7 +10,8 @@ from __future__ import annotations
 import argparse, json, time
 from playwright.sync_api import sync_playwright
 
-PAGES = ["/mushaf/", "/#quran", "/surahs/al-kahf/", "/quran/", "/ramadan/", "/en/mushaf/", "/"]
+PAGES = ["/mushaf/", "/#quran", "/surahs/al-kahf/", "/quran/", "/ramadan/", "/en/mushaf/", "/", "/en/",
+         "/en/quran/", "/prayer-times/dubai/"]
 W, H = 390, 844
 
 OFF_JS = r"""
@@ -33,6 +34,24 @@ OFF_JS = r"""
   });
   return out;
 }
+"""
+
+SMALL_JS = r"""
+() => { const out = []; const seen = new Set();
+  document.querySelectorAll("button, a[href], [role=button], summary").forEach(el => {
+    const r = el.getBoundingClientRect(); if (r.width < 4 || r.height < 4 || r.height >= 40) return;
+    for (let p = el; p; p = p.parentElement) { const s = getComputedStyle(p); if (p.hidden || s.display === "none" || s.visibility === "hidden") return; }
+    if (getComputedStyle(el).display === "inline" && el.closest("p, li") && el.tagName === "A") return; // links inside running text
+    const k = el.tagName + "." + String(el.className || "").split(" ")[0] + "@" + (el.parentElement && String(el.parentElement.className || "").split(" ")[0]);
+    if (seen.has(k)) return; seen.add(k);
+    out.push([k, Math.round(r.width) + "x" + Math.round(r.height), (el.getAttribute("aria-label") || el.innerText || "").trim().replace(/\s+/g, " ").slice(0, 30)]);
+  }); return out.slice(0, 25); }
+"""
+
+HEAD_JS = r"""
+() => { const hd = document.querySelector("header.top"); if (!hd) return null;
+  return [...hd.querySelectorAll("a, button")].filter(x => x.offsetParent).map(x => { const r = x.getBoundingClientRect();
+    return [(x.id || x.className || x.tagName).toString().slice(0, 30), Math.round(r.left), Math.round(r.right), Math.round(r.top)]; }); }
 """
 
 BAR_JS = r"""
@@ -65,6 +84,8 @@ def main() -> int:
             time.sleep(1.5)
             entry["off_screen"] = page.evaluate(OFF_JS)
             entry["mushaf_bar"] = page.evaluate(BAR_JS)
+            entry["small_targets"] = page.evaluate(SMALL_JS)
+            entry["header"] = page.evaluate(HEAD_JS)
             if entry["mushaf_bar"] and page.locator("#mrFull").count():
                 try:
                     if not page.locator("#mrFull").is_visible() and page.locator("#mrMore").count():

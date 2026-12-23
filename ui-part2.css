@@ -1348,3 +1348,14 @@ html.sakina-ramadan-theme .ramadan-home,html.sakina-ramadan-theme .season-card{b
 /* Wordmark (2026-12-23): the word سكينة drawn as an open mushaf, coloured by the theme gold */
 .logo .logo-wm{display:block;height:54px;width:auto;color:var(--gold);overflow:visible}
 @media (max-width:480px){.logo .logo-wm{height:50px}}
+
+/* Dec 23 fixes (same as open PR #129, carried here so it lands with this batch): (1) /quran/
+   entry buttons wrapped on top of each other on phones, the shortcut chips covering
+   «افتح المصحف الإلكتروني»; (2) the play badge on reciter cards sat at a fixed 92px and
+   covered the name when the art was shorter. */
+.quran-entries{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.quran-entries{row-gap:10px}
+html .seo .quran-entries .chip,.quran-entries .chip{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0;padding:8px 16px;border-radius:999px;font-size:.92rem;text-decoration:none;line-height:1.35;text-align:center}
+@media (max-width:520px){.quran-entries .chip.primary{flex:1 1 100%}}
+html .rec-card .rec-play-badge{position:relative;top:auto;inset:auto;justify-self:start;margin:-26px 0 0;margin-inline-start:6px;z-index:1;flex:none}
+html .rec-card .rec-play-badge+b{margin-top:2px}

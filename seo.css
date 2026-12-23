@@ -273,3 +273,8 @@ html[lang="en"] .box>.sp .sp-state,html[lang="en"] .box>.sp .sp-live{line-height
 .rm-imsak-table tbody th small{display:block;font-weight:400;color:var(--dim);font-size:.76rem}
 .rm-imsak-table tr.rm-now{background:var(--panel-2)}
 .rm-imsak-table tr.rm-now th{color:var(--gold)}
+/* Dec 23: al-Muyassar on the surah page itself */
+.surah-tafsir-details>summary{cursor:pointer;font-weight:700;padding:.5rem 0;min-height:44px;display:flex;align-items:center}
+.surah-tafsir-list{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.surah-tafsir-list li{padding:10px 12px;border:1px solid var(--rule);border-radius:14px;background:var(--panel);line-height:1.9}
+.surah-tafsir-list .tafsir-ref{display:inline-block;margin-inline-end:6px;font-weight:700;color:var(--gold);text-decoration:none}
