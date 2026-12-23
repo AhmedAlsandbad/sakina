@@ -1468,3 +1468,40 @@ html .discover-card>span:first-child{border-radius:16px!important;background:col
 /* listener count sits on its own line under the station, not squeezed into a narrow column */
 html #stations .st .st-count{display:inline!important;margin:0!important;font-size:inherit;color:var(--dim);white-space:nowrap}
 html #stations .st .st-count[hidden]{display:none}
+
+/* Stations as tiles (Dec 24, his note: rows under each other aren't the nicest). Two side by side on
+   phones, three on wide screens; each tile tinted with its station's own colour, arch at the top,
+   name under it, play in the corner. Reciters stay as rows. */
+html #stations{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;flex-direction:unset}
+@media(min-width:640px){html #stations{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}}
+@media(max-width:639px){html #stations>.station-fav:last-child:nth-child(odd){grid-column:1 / -1!important}}
+html #stations .station-fav{position:relative;border:0!important;border-radius:20px!important;overflow:hidden}
+html #stations .st{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;width:100%;min-height:136px!important;height:100%!important;
+  padding:14px!important;padding-inline-end:14px!important;border-radius:20px!important;text-align:start!important;
+  background:linear-gradient(155deg,color-mix(in srgb,var(--arch,#b8892c) 34%,var(--panel)) 0%,color-mix(in srgb,var(--arch,#b8892c) 10%,var(--panel)) 100%)!important;
+  border:1px solid color-mix(in srgb,var(--arch,#b8892c) 38%,transparent)!important;box-shadow:0 10px 24px -18px var(--arch,#000)!important}
+html #stations .st::before{display:none!important}
+html #stations .st .st-emblem{width:38px!important;height:46px!important;border-radius:19px 19px 10px 10px!important;margin:0 0 10px!important}
+html #stations .st .st-emblem::before{width:18px;height:18px}
+html #stations .st h3{font-size:1.05rem!important;line-height:1.3;margin:0!important}
+html #stations .st .flag{font-size:.72rem!important;color:var(--dim);margin:0!important;order:3}
+html #stations .st small{font-size:.72rem!important;order:4;max-width:calc(100% - 46px);white-space:normal!important;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+html #stations .st .mini{position:absolute!important;inset-block-end:12px!important;inset-inline-end:12px!important;inset-block-start:auto!important;width:40px!important;height:40px!important;
+  border-radius:50%!important;background:var(--arch,#b8892c)!important;color:#fff8e8!important;display:grid!important;place-items:center;box-shadow:0 6px 14px -6px var(--arch,#000)}
+html #stations .st .mini svg{width:16px;height:16px}
+html #stations .station-fav>.fav-btn{inset-block-start:8px!important;inset-block-end:auto!important;inset-inline-end:8px!important;inset-inline-start:auto!important;transform:none!important}
+html #stations .st.on{background:linear-gradient(155deg,color-mix(in srgb,var(--arch,#b8892c) 55%,var(--panel)),color-mix(in srgb,var(--arch,#b8892c) 22%,var(--panel)))!important}
+html[data-theme="light"] #stations .st{background:linear-gradient(155deg,color-mix(in srgb,var(--arch,#b8892c) 18%,#fff) 0%,color-mix(in srgb,var(--arch,#b8892c) 5%,#fff) 100%)!important}
+
+/* Phones and the installed app (Dec 24, his note: iPhone, Android and «لما بيضاف كأبلكيشن").
+   iOS zooms the page when a field under 16px gets focus, so fields stay at 16px on phones; the
+   rubber-band area behind the page takes the page colour instead of white; text size stays as set
+   when the phone turns sideways; no install prompt inside the installed app. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--night)}
+@media(max-width:760px){html input[type="search"],html input[type="text"],html input[type="email"],html input:not([type]),html textarea,html select{font-size:16px!important}}
+@media(display-mode:standalone){
+  html body{overscroll-behavior-y:none}
+  html .sakina-home-install,html #installBtn{display:none!important}
+  html .tabs-bottom{padding-bottom:max(10px,env(safe-area-inset-bottom,0px))!important}
+}
+@media(max-width:380px){html #stations .st{min-height:124px!important;padding:12px!important}html #stations .st h3{font-size:.98rem!important}.scene{min-height:380px;padding:16px 14px 14px}.scene-cards{grid-auto-columns:minmax(136px,1fr)}}
