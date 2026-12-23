@@ -1505,3 +1505,4 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--night)
   html .tabs-bottom{padding-bottom:max(10px,env(safe-area-inset-bottom,0px))!important}
 }
 @media(max-width:380px){html #stations .st{min-height:124px!important;padding:12px!important}html #stations .st h3{font-size:.98rem!important}.scene{min-height:380px;padding:16px 14px 14px}.scene-cards{grid-auto-columns:minmax(136px,1fr)}}
+html #stations [data-st="makkah"]{--arch:#4b5d8f}
