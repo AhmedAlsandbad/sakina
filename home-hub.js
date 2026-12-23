@@ -192,9 +192,9 @@
     function paint() {
       document.querySelectorAll("#stations [data-st]").forEach(function (b) {
         var sp = b.querySelector(".st-count");
-        if (!sp) { sp = document.createElement("span"); sp.className = "st-count"; var sm = b.querySelector("small"); if (sm) sm.after(sp); else b.appendChild(sp); }
+        if (!sp) { sp = document.createElement("span"); sp.className = "st-count"; var sm = b.querySelector("small"); if (sm) sm.appendChild(sp); else b.appendChild(sp); } // inside the note line, so it never wraps into its own column (Dec 23)
         var n = counts && counts[b.dataset.st] || 0;
-        sp.hidden = !n; sp.textContent = n ? ard(n) + " " + word(n) : "";
+        sp.hidden = !n; sp.textContent = n ? " · " + ard(n) + " " + word(n) : "";
       });
       var t = $("#stTotal"); if (t) { t.hidden = !total; t.textContent = total ? "· " + ard(total) + " " + word(total) : ""; }
     }
