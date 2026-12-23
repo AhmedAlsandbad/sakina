@@ -194,7 +194,7 @@ function setMeta(it) {
      the titles change so their observers see the new photo. REC_PHOTOS is declared further
      down; a deep link that plays during start-up must not trip on it. */
   let photo = "";
-  try { const slug = it.rec != null && REC_PHOTOS[it.rec]; if (slug) photo = "/reciters/photos/" + slug + ".webp"; } catch (e) {}
+  try { const slug = it.rec != null && REC_PHOTOS[it.rec]; if (slug) photo = "/AhmedAlsandbad/sakina/preview-seasons-1/reciters/photos/" + slug + ".webp"; } catch (e) {}
   const sh = $("#sheet"); if (photo) sh.dataset.photo = photo; else delete sh.dataset.photo;
   $("#capTitle").textContent = it.title;
   $("#capSub").textContent = it.sub;
@@ -893,12 +893,12 @@ const loadPlayerText = () => {
   if (!playerTextLoading) {
     if (!document.querySelector('link[data-sakina-player-text]')) {
       const l = document.createElement("link");
-      l.rel = "stylesheet"; l.href = "/player-text.css?v=d864e65e"; l.dataset.sakinaPlayerText = "1";
+      l.rel = "stylesheet"; l.href = "/AhmedAlsandbad/sakina/preview-seasons-1/player-text.css?v=d864e65e"; l.dataset.sakinaPlayerText = "1";
       document.head.appendChild(l);
     }
     playerTextLoading = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-text.js?v=4d1c889c"; s.dataset.sakinaPlayerText = "1";
+      s.src = "/AhmedAlsandbad/sakina/preview-seasons-1/player-text.js?v=4d1c889c"; s.dataset.sakinaPlayerText = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     }).catch(e => { playerTextLoading = null; throw e; });
@@ -919,12 +919,12 @@ $("#shStageBtn").onclick = () => {
   if (!playerStageLoading) {
     if (!document.querySelector('link[data-sakina-player-stage]')) {
       const l = document.createElement("link");
-      l.rel = "stylesheet"; l.href = "/player-stage.css?v=e12ae5fb"; l.dataset.sakinaPlayerStage = "1";
+      l.rel = "stylesheet"; l.href = "/AhmedAlsandbad/sakina/preview-seasons-1/player-stage.css?v=e12ae5fb"; l.dataset.sakinaPlayerStage = "1";
       document.head.appendChild(l);
     }
     playerStageLoading = loadPlayerText().then(() => new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-stage.js?v=327d01cc"; s.dataset.sakinaPlayerStage = "1";
+      s.src = "/AhmedAlsandbad/sakina/preview-seasons-1/player-stage.js?v=327d01cc"; s.dataset.sakinaPlayerStage = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     })).catch(() => { playerStageLoading = null; toast("تعذّر فتح وضع العرض"); });
@@ -1005,12 +1005,12 @@ function route() {
 }
 // The first view paints without the entry animation (it delayed LCP); later switches animate.
 window.addEventListener("hashchange", () => { document.documentElement.classList.add("views-ready"); route(); });
-/* SEO nav: header/footer links use real page URLs (/radio/, /quran/, …) so
+/* SEO nav: header/footer links use real page URLs (/AhmedAlsandbad/sakina/preview-seasons-1/radio/, /quran/, …) so
    Google can follow them, but a plain left-click stays inside the app (no
    reload, the player keeps playing). Modifier keys, middle-click and
    right-click still open the real page; links inside .brand-intro keep
    their own handler. */
-const SECTION_URLS = { "/": "radio", "/radio/": "radio", "/quran/": "quran", "/ruqyah/": "ruqyah", "/adhkar/": "adhkar", "/prayer-times/": "prayer" };
+const SECTION_URLS = { "/": "radio", "/AhmedAlsandbad/sakina/preview-seasons-1/radio/": "radio", "/AhmedAlsandbad/sakina/preview-seasons-1/quran/": "quran", "/AhmedAlsandbad/sakina/preview-seasons-1/ruqyah/": "ruqyah", "/AhmedAlsandbad/sakina/preview-seasons-1/adhkar/": "adhkar", "/AhmedAlsandbad/sakina/preview-seasons-1/prayer-times/": "prayer" };
 document.addEventListener("click", e => {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const link = e.target.closest("a"); if (!link) return;
@@ -1173,7 +1173,7 @@ $(".discover-grid").addEventListener("click", e => {
   const type = b.dataset.discover;
   if (type === "stations") { showRadioSection("#stationsHeading"); return; }
   if (type === "reciters") { openReciterList("", false); return; }
-  if (type === "surahs") { location.href = "/surahs/"; return; }
+  if (type === "surahs") { location.href = "/AhmedAlsandbad/sakina/preview-seasons-1/surahs/"; return; }
   if (type === "favorites") { const panel = $("#favoriteChoices"); panel.hidden = !panel.hidden; b.setAttribute("aria-expanded", String(!panel.hidden)); return; }
   radioFavOnly = type === "favorites"; $("#radFavOnly").setAttribute("aria-pressed", String(radioFavOnly));
   $("#radCategory").value = type === "reciters" || type === "surahs" ? type : "all";
@@ -1207,10 +1207,10 @@ $("#quickRadioSearch").addEventListener("keydown", e => {
 $(".brand-intro").addEventListener("click", e => {
   const link = e.target.closest("a"); if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const dest = link.getAttribute("href");
-  if (dest === "/quran/") { e.preventDefault(); location.hash = "#quran"; }
-  else if (dest === "/reciters/") { e.preventDefault(); openReciterList("", false); }
-  else if (dest === "/radio/") { e.preventDefault(); showRadioSection("#stationsHeading"); }
-  else if (dest === "/adhkar/") { e.preventDefault(); location.hash = "#adhkar"; }
+  if (dest === "/AhmedAlsandbad/sakina/preview-seasons-1/quran/") { e.preventDefault(); location.hash = "#quran"; }
+  else if (dest === "/AhmedAlsandbad/sakina/preview-seasons-1/reciters/") { e.preventDefault(); openReciterList("", false); }
+  else if (dest === "/AhmedAlsandbad/sakina/preview-seasons-1/radio/") { e.preventDefault(); showRadioSection("#stationsHeading"); }
+  else if (dest === "/AhmedAlsandbad/sakina/preview-seasons-1/adhkar/") { e.preventDefault(); location.hash = "#adhkar"; }
 });
 $("#radSearch").addEventListener("input", e => { $("#quickRadioSearch").value = e.target.value; });
 $("#radSearch").addEventListener("input", debounce(() => { radShown = 12; renderRadios(); }, 150));
@@ -1419,7 +1419,7 @@ function shortName(n) {
 function recCard(r, sub) {
   const slug = REC_PHOTOS[r.id];
   const art = slug
-    ? `<span class="rec-art" data-photo="${slug}"><img src="/reciters/photos/${slug}.webp" alt="صورة القارئ ${esc(r.name)}" width="320" height="400" loading="lazy" decoding="async"></span>`
+    ? `<span class="rec-art" data-photo="${slug}"><img src="/AhmedAlsandbad/sakina/preview-seasons-1/reciters/photos/${slug}.webp" alt="صورة القارئ ${esc(r.name)}" width="320" height="400" loading="lazy" decoding="async"></span>`
     : `<span class="rec-art typo" aria-hidden="true"><span class="typo-arch"></span><span class="typo-mono is-name">${esc(shortName(r.name))}</span><span class="typo-rule"></span></span>`;
   /* Mo, Dec 21: the whole card plays (bigger target than the old small
      circle); a separate arrow opens the reciter's page. */
@@ -1640,7 +1640,7 @@ function renderRecs() {
       .filter(([n, name]) => norm(name).includes(q) || String(n) === q.replace(/[٠-٩]/g, d => AR.indexOf(d)))
       .slice(0, 8);
     if (hits.length) $("#recList").innerHTML = `<div class="group-h">السور</div><div class="rows">` +
-      hits.map(([n, name]) => `<a class="item" href="/surahs/${SURAH_SLUGS[n - 1]}/" aria-label="فتح سورة ${esc(name)}"><span class="medal">${ard(n)}</span><span class="t"><b>سورة ${esc(name)}</b><small>اقرأ واستمع في صفحة السورة</small></span>${IC.arrow}</a>`).join("") +
+      hits.map(([n, name]) => `<a class="item" href="/AhmedAlsandbad/sakina/preview-seasons-1/surahs/${SURAH_SLUGS[n - 1]}/" aria-label="فتح سورة ${esc(name)}"><span class="medal">${ard(n)}</span><span class="t"><b>سورة ${esc(name)}</b><small>اقرأ واستمع في صفحة السورة</small></span>${IC.arrow}</a>`).join("") +
       `</div><div class="empty">تعذّر تحميل القرّاء. <button class="link-btn" id="recRetry">إعادة المحاولة</button></div>`;
     const rb = $("#recRetry"); if (rb) rb.onclick = () => { inited.quran = false; INIT.quran(); };
     return;
@@ -1676,7 +1676,7 @@ function renderRecs() {
     if (surahHits.length) html += `<div class="group-h">السور</div><div class="rows">` +
       surahHits.map(n => `<button class="item" data-sura-search="${n}" aria-label="تشغيل سورة ${esc(SUWAR[n])}"><span class="medal">${ard(n)}</span><span class="t"><b>سورة ${esc(SUWAR[n])}</b><small>استمع بصوت قارئك الأخير أو أشهر القراء</small></span>${IC.play}</button>`).join("") + `</div>`;
   }
-  if (fam.length) html += `<div class="group-h">الأشهر</div><div class="rec-rail" role="list">` + fam.map(r => `<button class="rail-item" role="listitem" data-rec="${r.id}" style="--h:${avatarHue(r.id)}">${REC_PHOTOS[r.id] ? `<span class="av av-photo"><img src="/reciters/photos/${REC_PHOTOS[r.id]}.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span>` : `<span class="av av-name">${esc(shortName(r.name))}</span>`}<b>${esc(r.name)}</b></button>`).join("") + `</div><div class="group-h">كل القرّاء أبجديًا</div>`;
+  if (fam.length) html += `<div class="group-h">الأشهر</div><div class="rec-rail" role="list">` + fam.map(r => `<button class="rail-item" role="listitem" data-rec="${r.id}" style="--h:${avatarHue(r.id)}">${REC_PHOTOS[r.id] ? `<span class="av av-photo"><img src="/AhmedAlsandbad/sakina/preview-seasons-1/reciters/photos/${REC_PHOTOS[r.id]}.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span>` : `<span class="av av-name">${esc(shortName(r.name))}</span>`}<b>${esc(r.name)}</b></button>`).join("") + `</div><div class="group-h">كل القرّاء أبجديًا</div>`;
   const groups = [];
   shown.forEach(r => { const key = q ? "" : r.letter; if (!groups.length || groups[groups.length - 1].k !== key) groups.push({ k: key, rows: [] }); groups[groups.length - 1].rows.push(r); });
   html += groups.map(g => `<section class="rgroup">${g.k ? `<div class="letter">${esc(g.k)}</div>` : ""}<div class="rows">${g.rows.map(row).join("")}</div></section>`).join("");
@@ -1731,7 +1731,7 @@ function openReciter(id, moshafId, fromPop) {
   /* Same verified photo the player uses (REC_PHOTOS); letter monogram otherwise. */
   const av = $("#recAvatar"), avSlug = REC_PHOTOS[r.id];
   av.style.setProperty("--h", avatarHue(r.id)); av.classList.toggle("has-photo", !!avSlug);
-  if (avSlug) av.innerHTML = `<img src="/reciters/photos/${avSlug}.webp" alt="صورة القارئ ${esc(r.name)}" width="96" height="96" decoding="async">`;
+  if (avSlug) av.innerHTML = `<img src="/AhmedAlsandbad/sakina/preview-seasons-1/reciters/photos/${avSlug}.webp" alt="صورة القارئ ${esc(r.name)}" width="96" height="96" decoding="async">`;
   else av.textContent = monogram(r.name);
   $("#recName").textContent = r.name;
   const fb = $("#followRec");
@@ -1960,7 +1960,7 @@ let verseCardP = null;
 function verseCard() {
   if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
   return verseCardP || (verseCardP = new Promise((res, rej) => {
-    const t = document.createElement("script"); t.src = "/verse-card.js?v=1c55f27a"; t.async = true;
+    const t = document.createElement("script"); t.src = "/AhmedAlsandbad/sakina/preview-seasons-1/verse-card.js?v=1c55f27a"; t.async = true;
     t.onload = () => window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card"));
     t.onerror = () => { verseCardP = null; rej(new Error("card")); };
     document.head.appendChild(t);
@@ -2771,12 +2771,12 @@ window.sakinaApp = {
   surahStartPage: SURAH_START_PAGE,
   suwar: () => SUWAR
 };
-{ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=f2da287a"; document.head.appendChild(l);
-  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=e15ae646"; t.async = true; document.head.appendChild(t); }
+{ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/AhmedAlsandbad/sakina/preview-seasons-1/sakina-tools.css?v=f2da287a"; document.head.appendChild(l);
+  const t = document.createElement("script"); t.src = "/AhmedAlsandbad/sakina/preview-seasons-1/sakina-tools.js?v=e15ae646"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=f3fc16b1"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/AhmedAlsandbad/sakina/preview-seasons-1/home-hub.js?v=f3fc16b1"; h.async = true; document.head.appendChild(h); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
-{ const s = document.createElement("script"); s.src = "/season.js?v=7384eb7f"; s.async = true; document.head.appendChild(s); }
+{ const s = document.createElement("script"); s.src = "/AhmedAlsandbad/sakina/preview-seasons-1/season.js?v=7384eb7f"; s.async = true; document.head.appendChild(s); }
 
 /* boot */
 /* Don't force "#radio" into a clean URL: radio is the default view, so a

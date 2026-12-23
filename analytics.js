@@ -69,10 +69,10 @@
       } catch (e) {}
       return "audio";
     }
-    return p.indexOf("/radio/") === 0 ? "radio"
-      : p.indexOf("/surahs/") === 0 ? "surah"
-      : p.indexOf("/reciters/") === 0 ? "reciter_surah"
-      : p.indexOf("/ruqyah/") === 0 ? "ruqyah"
+    return p.indexOf("/AhmedAlsandbad/sakina/preview-seasons-1/radio/") === 0 ? "radio"
+      : p.indexOf("/AhmedAlsandbad/sakina/preview-seasons-1/surahs/") === 0 ? "surah"
+      : p.indexOf("/AhmedAlsandbad/sakina/preview-seasons-1/reciters/") === 0 ? "reciter_surah"
+      : p.indexOf("/AhmedAlsandbad/sakina/preview-seasons-1/ruqyah/") === 0 ? "ruqyah"
       : "audio";
   }
   function itemLabel(a) {
