@@ -1,0 +1,17 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="../../fonts.css">
+<style>body{margin:0;background:#222}img{width:100%;display:block}</style></head><body>
+<script>
+var q=new URLSearchParams(location.search), look=q.get('look')||'dawn';
+localStorage.setItem('sakinaVerseCard2', JSON.stringify({look:look,size:'post',reciter:true}));
+</script>
+<script src="../../verse-card.js"></script><script src="../../share-card.js"></script>
+<script>
+Promise.all([document.fonts.load('700 30px Amiri'),document.fonts.load('30px "Amiri Quran"')]).catch(function(){}).then(function(){
+ if(look==='share'){
+  SakinaShareCard.render({title:'الورد الأسبوعي',big:'٧ / ٧',sub:'أيام متتالية',brand:'سكينة قرآن',url:'https://sakinaquran.net'}).then(function(b){var i=new Image();i.src=URL.createObjectURL(b);document.body.appendChild(i);});
+ } else {
+  var cv=sakinaVerseCard.draw({kind:'ayah',lang:'ar',surah:13,ayah:28,title:'سورة الرعد',text:'ٱلَّذِينَ ءَامَنُوا۟ وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ ٱللَّهِ ۗ أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ',num:28,ref:'الرعد · الآية ٢٨',quran:true});
+  var i=new Image();i.src=cv.toDataURL('image/png');document.body.appendChild(i);
+ }
+});
+</script></body></html>
