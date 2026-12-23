@@ -52,7 +52,7 @@ ARM_JS = r"""
   window.__qa = { m: 0, url: location.href, y: scrollY, play: 0, open: 0, phase: "base", noise: new Set() };
   const inNoise = n => { for (let p = n; p; p = p.parentNode) if (window.__qa.noise.has(p)) return true; return false; };
   new MutationObserver(l => { for (const r of l) {
-    if (window.__qa.phase === "base") { window.__qa.noise.add(r.target); continue; }
+    if (window.__qa.phase === "base") { if (![document.documentElement, document.body, document.head].includes(r.target)) window.__qa.noise.add(r.target); continue; }
     if (!inNoise(r.target)) window.__qa.m++;
   } }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true });
   window.open = () => { window.__qa.open++; return null; };
