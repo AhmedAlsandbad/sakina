@@ -360,7 +360,8 @@ function paintContinue(st) {
    straight from the list. Re-rendered from paint() so it always mirrors P. */
 let queueOpen = false;
 function renderQueue() {
-  const btn = $("#shQueueBtn"), list = $("#shQueueList");
+  const btn = $("#shQueueBtn"), list = $("#shQueueList"), shuf = $("#shShuffleBtn");
+  if (shuf) shuf.hidden = !(P.queue.length > 2);
   if (!btn || !list) return;
   const show = P.queue.length > 1;
   btn.hidden = !show;
@@ -386,6 +387,12 @@ document.addEventListener("click", e => {
   if (t.closest && t.closest("#shQueueBtn")) {
     queueOpen = !queueOpen; renderQueue();
     if (queueOpen) { const cur = $("#shQueueList li.on"); if (cur) cur.scrollIntoView({ block: "center" }); }
+    return;
+  }
+  if (t.closest && t.closest("#shShuffleBtn")) {
+    /* Reciter-station idea: jump to a random other item, keep the same
+       voice/queue and continue in order from there. */
+    if (P.queue.length > 2) { let i = P.qi; while (i === P.qi) i = Math.floor(Math.random() * P.queue.length); P.qi = i; start(P.queue[i]); }
     return;
   }
   const jump = t.closest && t.closest("[data-qjump]");
