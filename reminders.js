@@ -315,6 +315,7 @@
     if (stage === "subscribe") why = isIOS
       ? T("الآيفون ما سمحش بتسجيل الجهاز. اضغط «حاول تاني»، ولو فضلت كده افتح الإعدادات ثم الإشعارات ثم سكينة، واتأكد إن «السماح بالإشعارات» شغال.", "Your iPhone did not let Sakina register this device. Press “Try again”. If it still fails, open Settings, then Notifications, then Sakina, and check that Allow Notifications is on.")
       : T("المتصفح ما سمحش بتسجيل الجهاز. اضغط «حاول تاني»، ولو فضلت كده اتأكد إن الإشعارات مسموحة لسكينة في إعدادات المتصفح.", "Your browser did not let Sakina register this device. Press “Try again”. If it still fails, check that notifications are allowed for Sakina in your browser settings.");
+    else if (stage === "key_changed") why = T("حدّثنا إعدادات الإشعارات على السيرفر. اضغط «حاول تاني» مرة واحدة عشان جهازك يتسجل من جديد.", "We updated the notification settings on our server. Press “Try again” once so this device registers again.");
     else if (stage === "no_sw") why = T("خدمة التنبيهات في الجهاز ما اشتغلتش. اقفل سكينة خالص وافتحه تاني من الأيقونة، وبعدين اضغط «حاول تاني».", "The device's reminder service did not start. Close Sakina completely, open it again from its icon, then press “Try again”.");
     else if (stage === "network") why = T("ماقدرناش نوصل لسيرفر التنبيهات. اتأكد من النت واضغط «حاول تاني».", "Could not reach the reminder server. Check your connection and press “Try again”.");
     else if (stage === "server") why = T("سيرفر التنبيهات رد بخطأ، والمشكلة عندنا مش في جهازك. ابعتلنا الكود اللي تحت.", "The reminder server returned an error. The problem is on our side, not your device. Please send us the code below.");
@@ -358,6 +359,8 @@
   }
 
   function showSettings() {
+    // Have the server key ready before the save tap (iPhone subscribes inside the tap).
+    if (window.SakinaPWA && window.SakinaPWA.refreshServerKey) window.SakinaPWA.refreshServerKey();
     addStyles();
     closeSettings();
     const prefs = getPrefs();
