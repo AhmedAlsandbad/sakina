@@ -286,9 +286,9 @@
       ctx.fillText(rt, W / 2, y); y += 44;
     }
     ctx.font = "26px " + EF; var ut = "sakinaquran.net", uw = meas(ut).width, gp = 18;
-    if (markW(52) && typeof Path2D !== "undefined") {
-      var mw = markW(52), bx = W / 2 + (mw + gp + uw) / 2;
-      mark(ctx, bx, y - 6, 52, accent);
+    if (markW(50) && typeof Path2D !== "undefined") {
+      var mw = markW(50), bx = W / 2 + (mw + gp + uw) / 2;
+      mark(ctx, bx, y - 6, 50, ink);
       ctx.textAlign = "right"; ctx.direction = "ltr"; ctx.fillStyle = ink; ctx.fillText(ut, bx - mw - gp, y);
     } else {
       ctx.direction = "rtl"; ctx.font = "700 30px " + NF; var bt = "سكينة", bww = meas(bt).width;
@@ -559,9 +559,9 @@
       ctx.fillText(c.ref, W / 2, fy + 66);
     }
     ctx.globalAlpha = .9; ctx.font = "26px " + EF; var ut = "sakinaquran.net", uw = meas(ut).width, gapB = 18, by = fy + 122;
-    if (markW(54) && typeof Path2D !== "undefined") {
-      var mw = markW(54), bx = W / 2 + (mw + gapB + uw) / 2;
-      ctx.globalAlpha = 1; mark(ctx, bx, by - 6, 54, L.gold); ctx.globalAlpha = .9;
+    if (markW(50) && typeof Path2D !== "undefined") {
+      var mw = markW(50), bx = W / 2 + (mw + gapB + uw) / 2;
+      mark(ctx, bx, by - 6, 50, L.sub);
       ctx.textAlign = "right"; ctx.direction = "ltr"; ctx.fillStyle = L.sub; ctx.fillText(ut, bx - mw - gapB, by);
     } else {
       ctx.direction = "rtl"; ctx.font = "700 30px " + NF; var bt = "سكينة", bww = meas(bt).width;
