@@ -87,7 +87,8 @@ def main():
             report["pages"][path] = len(buttons)
             for b in buttons:
                 try:
-                    page.goto(url, wait_until="networkidle", timeout=30000); time.sleep(0.9)
+                    # a same-URL goto with a #hash keeps the page (and any sheet a click opened), so leave first
+                    page.goto("about:blank"); page.goto(url, wait_until="networkidle", timeout=30000); time.sleep(0.9)
                     found = page.evaluate(FIND_JS)
                     match = next((x for x in found if x["idx"] == b["idx"] and x["label"] == b["label"]), None) \
                         or next((x for x in found if x["label"] == b["label"] and x["cls"] == b["cls"]), None)
