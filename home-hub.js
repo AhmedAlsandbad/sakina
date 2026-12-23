@@ -93,10 +93,59 @@
     for (var j = 6; j >= 0; j--) { var dd = back(j), on = !!set[key(dd)];
       dots += '<span class="qd-dot' + (on ? " on" : "") + (j === 0 ? " today" : "") + '" title="' + dayNames[dd.getDay()] + '"><i></i></span>'; }
     var head = streak > 1 ? ard(streak) + " أيام متتالية" : streak === 1 ? (start === 0 ? "اليوم الأول، واصل غدًا" : "واصل اليوم لتستمر السلسلة") : "ابدأ من اليوم";
+    var sd = document.getElementById("scDays");
+    if (sd) { /* the scene at the top of home carries it now (Dec 23), so no second card */
+      document.getElementById("scDaysTx").textContent = streak > 1 ? ard(streak) + " أيام متتالية" : ard(month) + " من آخر ٣٠ يومًا";
+      document.getElementById("scDaysBar").style.width = Math.round(month / 30 * 100) + "%";
+      sd.setAttribute("aria-label", "أيامك مع القرآن: " + head + "، " + ard(month) + " من آخر ٣٠ يومًا");
+      sd.hidden = false; return;
+    }
     var el = document.createElement("section");
     el.id = "qdaysCard"; el.className = "qdays-card"; el.setAttribute("aria-label", "أيامك مع القرآن");
     el.innerHTML = '<div class="qd-txt"><b>أيامك مع القرآن</b><span>' + head + ' · ' + ard(month) + ' من آخر ٣٠ يومًا</span></div><div class="qd-week" aria-hidden="true">' + dots + '</div>';
     rr.insertAdjacentElement("afterend", el);
+  })();
+
+  /* Scene at the top of home (Dec 23, his pick from the Framer references):
+     the sky follows the next prayer, and the glass cards mirror the next
+     prayer (from the prayer bar) and the live radio (from the hero). */
+  (function scene() {
+    var sc = document.getElementById("hubScene"); if (!sc) return;
+    var SKY = { Fajr: "isha", Asr: "day", Maghrib: "asr", Isha: "maghrib" };
+    var hp = document.getElementById("hubPrayers");
+    function sky() {
+      var n = hp && hp.querySelector(".hp.next"); if (!n) return;
+      var k = n.dataset.p, v = k === "Dhuhr" ? (new Date().getHours() < 7 ? "fajr" : "duha") : SKY[k];
+      if (v && sc.dataset.sky !== v) sc.dataset.sky = v;
+    }
+    if (hp) { sky(); new MutationObserver(sky).observe(hp, { subtree: true, attributes: true, attributeFilter: ["class"] }); }
+    var bar = document.getElementById("prayerBarText"), pt = document.getElementById("scPrayerTx"), pc = document.getElementById("scPrayer");
+    function prayer() {
+      if (!bar || !pt) return;
+      if (pt.innerHTML !== bar.innerHTML) pt.innerHTML = bar.innerHTML;
+      var pb = document.getElementById("prayerBar"), l = pb && pb.getAttribute("aria-label");
+      if (l && pc) pc.setAttribute("aria-label", l);
+    }
+    if (bar) { prayer(); new MutationObserver(prayer).observe(bar, { subtree: true, childList: true, characterData: true }); }
+    var hero = document.getElementById("hero"), title = document.getElementById("heroTitle"), btn = document.getElementById("heroBtn");
+    var now = document.getElementById("scNow"), lbl = document.getElementById("scNowLbl"), tx = document.getElementById("scNowTx"), lt = document.getElementById("sceneListenTx");
+    function radio() {
+      if (!hero || !now) return;
+      var on = hero.classList.contains("playing");
+      now.classList.toggle("on", on);
+      lbl.textContent = on ? "على الهواء الآن" : "إذاعة اليوم";
+      if (title && tx.textContent !== title.textContent) tx.textContent = title.textContent;
+      now.setAttribute("aria-label", (on ? "إيقاف " : "تشغيل ") + tx.textContent);
+      if (lt) lt.textContent = on ? "إيقاف الإذاعة" : "استمع للإذاعة";
+    }
+    if (hero) {
+      radio();
+      new MutationObserver(radio).observe(hero, { attributes: true, attributeFilter: ["class"] });
+      if (title) new MutationObserver(radio).observe(title, { subtree: true, childList: true, characterData: true });
+    }
+    var play = function (from) { return function () { app.track && app.track("scene_listen", { from: from }); if (btn) btn.click(); }; };
+    if (now) now.addEventListener("click", play("card"));
+    var sl = document.getElementById("sceneListen"); if (sl) sl.addEventListener("click", play("pill"));
   })();
 
   /* 3. Ayah of the day: a fixed list of short, self-contained ayat, one per day. */
