@@ -90,7 +90,7 @@
     if (!document.getElementById("audio") || !("mediaSession" in navigator)) return;
     if (document.querySelector('script[data-sakina-media-session]')) return;
     var m = document.createElement("script");
-    m.src = "/media-session.js?v=a767f0ba";
+    m.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-soul-2/media-session.js?v=a767f0ba";
     m.defer = true;
     m.dataset.sakinaMediaSession = "1";
     document.head.appendChild(m);
@@ -114,19 +114,19 @@
     // code depends on, so SEO pages skip both (~31KB). #sheet exists only in index.html,
     // same gating pattern as smart-audio (#audio) and media-session above.
     var isHome = !!document.getElementById("sheet");
-    if (!document.querySelector('script[data-sakina-pwa]')) queueScript("/pwa.js?v=7fdb93d3", "sakinaPwa");
-    if (isHome && !document.querySelector('script[data-sakina-ui-refresh]')) queueScript("/ui-refresh.js?v=4bee70d7", "sakinaUiRefresh");
+    if (!document.querySelector('script[data-sakina-pwa]')) queueScript("https://raw.githack.com/AhmedAlsandbad/sakina/preview-soul-2/pwa.js?v=7fdb93d3", "sakinaPwa");
+    if (isHome && !document.querySelector('script[data-sakina-ui-refresh]')) queueScript("https://raw.githack.com/AhmedAlsandbad/sakina/preview-soul-2/ui-refresh.js?v=4bee70d7", "sakinaUiRefresh");
     // Non-critical modules (reminders, UX extras, smart audio cache) wait for
     // idle time or first interaction so they never compete with first paint
     // or with the audio stream on slow connections.
     var deferred = false;
     function loadDeferred() {
       if (deferred) return; deferred = true;
-      queueScript("/push-config.js?v=15781e39");
-      if (!document.querySelector('script[data-sakina-reminders]')) queueScript("/reminders.js?v=8640bea5", "sakinaReminders");
-      if (isHome && !document.querySelector('script[data-sakina-ux]')) queueScript("/ux-enhancements.js?v=49e5774a", "sakinaUx");
+      queueScript("https://raw.githack.com/AhmedAlsandbad/sakina/preview-soul-2/push-config.js?v=15781e39");
+      if (!document.querySelector('script[data-sakina-reminders]')) queueScript("https://raw.githack.com/AhmedAlsandbad/sakina/preview-soul-2/reminders.js?v=8640bea5", "sakinaReminders");
+      if (isHome && !document.querySelector('script[data-sakina-ux]')) queueScript("https://raw.githack.com/AhmedAlsandbad/sakina/preview-soul-2/ux-enhancements.js?v=49e5774a", "sakinaUx");
       if (document.getElementById("audio") && !document.querySelector('script[data-sakina-smart-audio]')) {
-        queueScript("/smart-audio-cache.js?v=4218a866", "sakinaSmartAudio");
+        queueScript("https://raw.githack.com/AhmedAlsandbad/sakina/preview-soul-2/smart-audio-cache.js?v=4218a866", "sakinaSmartAudio");
       }
     }
     if ("requestIdleCallback" in window) requestIdleCallback(loadDeferred, { timeout: 3000 });
