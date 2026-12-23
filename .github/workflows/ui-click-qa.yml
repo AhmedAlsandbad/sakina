@@ -6,6 +6,11 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      pages:
+        description: 'Comma-separated paths to test (empty = all)'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -27,7 +32,7 @@ jobs:
         run: |
           python -m http.server 8000 > /tmp/http.log 2>&1 &
           sleep 2
-          python scripts/ui_click_qa.py --base http://127.0.0.1:8000 --out ui-click-qa.json
+          python scripts/ui_click_qa.py --base http://127.0.0.1:8000 --out ui-click-qa.json --pages "${{ inputs.pages }}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

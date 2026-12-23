@@ -65,6 +65,7 @@ def main():
     ap.add_argument("--base", default="http://127.0.0.1:8000")
     ap.add_argument("--strict", action="store_true")
     ap.add_argument("--out", default="ui-click-qa.json")
+    ap.add_argument("--pages", default="", help="comma-separated paths instead of the default list")
     a = ap.parse_args()
     report = {"dead": [], "errors": [], "failed_requests": [], "pages": {}}
     with sync_playwright() as pw:
@@ -74,7 +75,7 @@ def main():
         ctx.route("**/*", lambda r: r.abort() if r.request.resource_type == "media" or r.request.url.endswith((".mp3", ".m4a", ".aac", ".m3u8")) else r.continue_())
         # first-visit tips and the install card would cover the screen on every fresh load
         ctx.add_init_script("try{localStorage.setItem('sakina:tipsSeen','1');localStorage.setItem('sakina:installClosed',String(Date.now()))}catch(e){}")
-        for path in PAGES:
+        for path in ([x.strip() for x in a.pages.split(",") if x.strip()] or PAGES):
             url = a.base + path
             page = ctx.new_page()
             errs = []
@@ -126,7 +127,8 @@ def main():
                           let s = d(t); for (let p = t.parentElement, n = 0; p && n < 3; p = p.parentElement, n++) s = d(p) + " > " + s; return s; }""", match["idx"])
                     except Exception:
                         pass
-                    why = "covered by " + cover if cover else ("timeout" if "Timeout" in msg else msg.split("\n")[0][:120])
+                    tail = " / ".join(l.strip(" -") for l in msg.split("\n")[-3:] if l.strip())[:200]
+                    why = "covered by " + cover if cover else (("timeout: " + tail) if "Timeout" in msg else msg.split("\n")[0][:120])
                     report["errors"].append({"page": path, "type": "click", "button": b["label"], "text": why})
             report["errors"].extend(_uniq(errs))
             page.close()
