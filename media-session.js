@@ -110,8 +110,8 @@
         artist: info.artist,
         album: info.album,
         artwork: [
-          { src: location.origin + "/icon-192.png", sizes: "192x192", type: "image/png" },
-          { src: location.origin + "/icon-512.png", sizes: "512x512", type: "image/png" }
+          { src: location.origin + "/AhmedAlsandbad/sakina/preview-seasons-5/icon-192.png", sizes: "192x192", type: "image/png" },
+          { src: location.origin + "/AhmedAlsandbad/sakina/preview-seasons-5/icon-512.png", sizes: "512x512", type: "image/png" }
         ]
       });
     } catch (e) {}
