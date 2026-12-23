@@ -309,6 +309,10 @@
     s.src = "/ramadan.js?v=42f25da5";
     s.defer = true;
     document.head.appendChild(s);
+    const c = document.createElement("script");
+    c.src = "/season.js?v=cf214e11";
+    c.defer = true;
+    document.head.appendChild(c);
   }
 
   // Station cards on /radio/: one shared live-stream player, toggled per card.
@@ -760,32 +764,81 @@
     const surahNum = SURAH_SLUGS.indexOf(slug) + 1;
     let shareBar = null, selected = null;
     const ayahText = el => { const c = el.cloneNode(true); c.querySelectorAll(".ayah-num,.basmala").forEach(x => x.remove()); return c.textContent.replace(/\s+/g, " ").trim(); };
+    /* Tap an ayah -> a small sheet (Dec 23): listen, copy, image, bookmark,
+       and the short tafsir (al-Muyassar) right under it. */
+    const IC = {
+      play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l11.5-7z"/></svg>',
+      copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
+      img: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>',
+      mark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg>'
+    };
+    const marks = () => { try { return JSON.parse(localStorage.getItem("sakina:ayahMarks") || "[]"); } catch (e) { return []; } };
+    const tafsirMem = {};
+    let sheetAudio = null;
     const paintShareBar = () => {
       if (!details || !surahNum) return;
       if (!shareBar) {
-        shareBar = document.createElement("div"); shareBar.className = "ayah-share-bar"; shareBar.hidden = true;
-        shareBar.innerHTML = '<span class="ayah-share-ref" role="status"></span><button type="button" class="ayah-share-btn">' +
-          L("مشاركة الآية", "Share this ayah") + "</button>";
+        shareBar = document.createElement("div"); shareBar.className = "ayah-share-bar ayah-sheet"; shareBar.hidden = true;
+        shareBar.innerHTML = '<span class="ayah-share-ref" role="status"></span><div class="as-acts">' +
+          '<button type="button" data-as="play">' + IC.play + '<span>' + L("استمع", "Listen") + '</span></button>' +
+          '<button type="button" data-as="copy">' + IC.copy + '<span>' + L("نسخ", "Copy") + '</span></button>' +
+          '<button type="button" class="ayah-share-btn" data-as="share">' + IC.img + '<span>' + L("صورة للمشاركة", "Share image") + '</span></button>' +
+          '<button type="button" data-as="mark" aria-pressed="false">' + IC.mark + '<span>' + L("علامة", "Bookmark") + '</span></button></div>' +
+          (EN ? "" : '<p class="as-tafsir" hidden></p>');
         box.appendChild(shareBar);
-        shareBar.querySelector("button").addEventListener("click", () => {
-          if (!selected) return;
-          const a = +selected.id.replace("ayah-", "");
-          const banner = (box.querySelector(".surah-banner b") || {}).textContent || "";
-          const nameAr = banner.replace(/^سورة\s*/, "").trim();
-          const enNote = EN ? (() => { const t = document.getElementById("en-ayah-" + a); if (!t) return "";
-            const c = t.cloneNode(true); c.querySelectorAll(".ayah-en-num").forEach(x => x.remove()); return c.textContent.replace(/\s+/g, " ").trim(); })() : "";
-          const btn = shareBar.querySelector("button"); btn.disabled = true;
-          loadVerseCard().then(card => card.open({ kind: "ayah", lang: EN ? "en" : "ar", surah: surahNum, ayah: a,
-            title: EN ? ((document.querySelector("h1") || {}).textContent || "").match(/^Surah [^:(]+/)?.[0].trim() || "Surah" : "سورة " + nameAr, text: ayahText(selected), num: a, quran: true,
-            ref: EN ? (((document.querySelector("h1") || {}).textContent || "").match(/^Surah [^:(]+/)?.[0].trim() || "Surah") + " · ayah " + a : nameAr + " · الآية " + ard(a),
-            note: enNote, file: "sakina-" + surahNum + "-" + a,
-            track: (n, p) => { if (window.sakinaTrack) window.sakinaTrack(n, Object.assign({ surah: surahNum, ayah: a, source: "surah_page" }, p || {})); } }))
-            .catch(() => {}).finally(() => { btn.disabled = false; });
+        shareBar.addEventListener("click", e => {
+          const b = e.target.closest("[data-as]"); if (!b || !selected) return;
+          const a = +selected.id.replace("ayah-", ""), act = b.dataset.as;
+          if (window.sakinaTrack) window.sakinaTrack("ayah_sheet", { action: act, surah: surahNum, ayah: a });
+          if (act === "play") {
+            b.disabled = true;
+            fetch("https://api.alquran.cloud/v1/ayah/" + surahNum + ":" + a + "/ar.alafasy").then(r => r.json()).then(d => {
+              const url = d && d.data && d.data.audio; if (!url) throw Error("audio");
+              document.querySelectorAll("audio").forEach(x => { if (!x.paused) x.pause(); });
+              if (!sheetAudio) sheetAudio = new Audio();
+              sheetAudio.src = url; return sheetAudio.play();
+            }).catch(() => {}).finally(() => { b.disabled = false; });
+          } else if (act === "copy") {
+            const banner = (box.querySelector(".surah-banner b") || {}).textContent || "";
+            const t = ayahText(selected) + " ﴿" + ard(a) + "﴾\n" + banner.trim() + L(" · الآية ", " · ayah ") + ard(a) + "\n" + location.origin + location.pathname + "#ayah-" + a;
+            (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => {
+              const sp = b.querySelector("span"), was = sp.textContent; sp.textContent = L("اتنسخت", "Copied"); setTimeout(() => { sp.textContent = was; }, 1600);
+            }).catch(() => {});
+          } else if (act === "mark") {
+            const list = marks(), key = surahNum + ":" + a, i = list.findIndex(m => m.k === key);
+            if (i >= 0) list.splice(i, 1); else list.unshift({ k: key, s: surahNum, a, t: Date.now() });
+            try { localStorage.setItem("sakina:ayahMarks", JSON.stringify(list.slice(0, 50))); localStorage.setItem("sakina:lastRead", JSON.stringify({ s: surahNum, a, t: Date.now() })); } catch (err) {}
+            b.setAttribute("aria-pressed", String(i < 0));
+          } else if (act === "share") {
+            const banner = (box.querySelector(".surah-banner b") || {}).textContent || "";
+            const nameAr = banner.replace(/^سورة\s*/, "").trim();
+            const enNote = EN ? (() => { const t = document.getElementById("en-ayah-" + a); if (!t) return "";
+              const c = t.cloneNode(true); c.querySelectorAll(".ayah-en-num").forEach(x => x.remove()); return c.textContent.replace(/\s+/g, " ").trim(); })() : "";
+            b.disabled = true;
+            loadVerseCard().then(card => card.open({ kind: "ayah", lang: EN ? "en" : "ar", surah: surahNum, ayah: a,
+              title: EN ? ((document.querySelector("h1") || {}).textContent || "").match(/^Surah [^:(]+/)?.[0].trim() || "Surah" : "سورة " + nameAr, text: ayahText(selected), num: a, quran: true,
+              ref: EN ? (((document.querySelector("h1") || {}).textContent || "").match(/^Surah [^:(]+/)?.[0].trim() || "Surah") + " · ayah " + a : nameAr + " · الآية " + ard(a),
+              note: enNote, file: "sakina-" + surahNum + "-" + a,
+              track: (n, p) => { if (window.sakinaTrack) window.sakinaTrack(n, Object.assign({ surah: surahNum, ayah: a, source: "surah_page" }, p || {})); } }))
+              .catch(() => {}).finally(() => { b.disabled = false; });
+          }
         });
       }
       shareBar.hidden = !selected;
-      if (selected) shareBar.querySelector(".ayah-share-ref").textContent =
-        L("الآية ", "Ayah ") + ard(selected.id.replace("ayah-", ""));
+      if (!selected) return;
+      const a = +selected.id.replace("ayah-", "");
+      shareBar.querySelector(".ayah-share-ref").textContent = L("الآية ", "Ayah ") + ard(a);
+      const mk = shareBar.querySelector('[data-as="mark"]');
+      mk.setAttribute("aria-pressed", String(marks().some(m => m.k === surahNum + ":" + a)));
+      const tf = shareBar.querySelector(".as-tafsir");
+      if (tf) {
+        const show = t => { if (+selected.id.replace("ayah-", "") !== a) return; tf.hidden = !t; tf.innerHTML = ""; if (!t) return;
+          tf.appendChild(document.createTextNode(t)); const sm = document.createElement("small"); sm.textContent = "التفسير الميسّر · مجمع الملك فهد"; tf.appendChild(sm); };
+        const key = surahNum + ":" + a;
+        if (key in tafsirMem) show(tafsirMem[key]);
+        else { tf.hidden = true;
+          fetch("https://api.alquran.cloud/v1/ayah/" + key + "/ar.muyassar").then(r => r.json()).then(d => { tafsirMem[key] = (d && d.data && d.data.text) || ""; show(tafsirMem[key]); }).catch(() => {}); }
+      }
     };
     const fromHash = () => {
       let id = ""; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {}

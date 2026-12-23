@@ -750,7 +750,8 @@
       c.type = "button"; c.id = "tasbihCard";
       c.innerHTML = '<span class="st-launch-ic">' + IC.beads + '</span><span class="st-launch-copy"><b>السبحة</b><small>عدّاد للتسبيح والاستغفار مع تسبيح ما بعد الصلاة</small></span><span class="st-launch-go" aria-hidden="true">‹</span>';
       c.onclick = open;
-      view.insertBefore(c, view.firstChild);
+      var sc = $("#seasonCard");  /* the season card (season.js) stays on top */
+      view.insertBefore(c, sc && sc.parentNode === view ? sc.nextSibling : view.firstChild);
     }
     return { mount: mount, open: open };
   })();
@@ -798,6 +799,7 @@
       $("[data-geo]", card).onclick = locate;
       paint();
       new MutationObserver(function () { paint(); }).observe(times, { childList: true });
+      try { if (sessionStorage.getItem("sakina:goQibla")) { sessionStorage.removeItem("sakina:goQibla"); setTimeout(function () { card.scrollIntoView({ block: "center" }); }, 120); } } catch (e) {}
     }
     function paint() {
       if (!card) return;
@@ -820,7 +822,11 @@
         card.classList.toggle("aligned", ok);
         if (ok && !aligned) vibrate(60);
         aligned = ok;
-        $(".qb-note", card).textContent = ok ? "أنت الآن باتجاه القبلة." : "أمسك الهاتف مستويًا، ودُر حتى يشير السهم إلى الأعلى.";
+        /* turn guidance: which way and how far, in plain words */
+        var turn = ((bearing - heading + 540) % 360) - 180;
+        $(".qb-note", card).innerHTML = ok ? "<b>أنت الآن باتجاه القبلة.</b>" :
+          "<b>لف " + (turn > 0 ? "يمين" : "شمال") + " " + ard(Math.round(Math.abs(turn))) + "°</b> وأنت ماسك الهاتف مستويًا.";
+        card.setAttribute("data-turn", ok ? "ok" : (turn > 0 ? "right" : "left"));
       }
     }
     function onOrient(e) {
@@ -1138,5 +1144,12 @@
 
   /* ---------- mount ---------- */
   function mountAll() { Search.mount(); Khatma.mount(); Memo.mountSheet(); Offline.mount(); Tasbih.mount(); Qibla.mount(); }
+  /* home shortcut «القبلة»: open the prayer tab and bring the qibla card into view */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('[data-goto="qibla"]'); if (!a) return;
+    var c = document.getElementById("qiblaCard");
+    if (c) setTimeout(function () { c.scrollIntoView({ block: "center" }); }, 250);
+    else try { sessionStorage.setItem("sakina:goQibla", "1"); } catch (err) {}
+  });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountAll); else mountAll();
 })();

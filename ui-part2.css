@@ -1157,6 +1157,122 @@ body #v-quran.q-searching>:is(.mushaf-entry,#khatmaCard,#offlineCard){display:no
 @keyframes qdPop{0%{transform:scale(.6)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
 @media (max-width:380px){.qd-dot small{display:none}.qd-dot i{width:12px;height:12px}}
 
+/* Dec 23 (Mo «اعملهم كلهم»): the collapse button was a 64x44 pill centred over
+   page text above the mini player. Now a small tab at the player's corner; the
+   44px hit area stays through a transparent ::before. */
+@media (max-width:859px){
+  html .dock-toggle{position:relative;min-height:22px;height:22px;min-width:42px;padding:0 10px;margin:0 14px -2px auto;margin-inline:auto 14px;border-radius:12px 12px 0 0;border-bottom:0;box-shadow:none;opacity:.94}
+  html .dock-toggle::before{content:"";position:absolute;inset:-12px -6px -4px}
+  html .dock-toggle .chev{width:16px;height:16px}
+}
+
+/* Seasons (season.js): ring, adhkar-tab season card, home ring */
+.sakina-ring{display:block;color:var(--gold)}
+.sakina-ring-fill{transition:stroke-dashoffset .9s var(--ease-out,ease-out)}
+.ramadan-home .rh-moon .sakina-ring{width:30px;height:30px}
+.season-card{margin:0 0 14px;padding:16px 16px 14px;border-radius:20px;background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 10%,var(--panel)),var(--panel) 60%);border:1px solid color-mix(in srgb,var(--gold) 30%,var(--rule));position:relative;overflow:hidden}
+.season-card::after{content:"";position:absolute;inset-inline-end:-30px;top:-30px;width:120px;height:120px;border-radius:50%;box-shadow:-18px 14px 0 0 color-mix(in srgb,var(--gold) 12%,transparent);pointer-events:none}
+.season-card .sc-top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.season-card .sc-chip{font-size:.72rem;font-weight:700;color:var(--gold-ink);background:var(--gold);border-radius:999px;padding:2px 10px}
+.season-card .sc-date{font-size:.8rem;color:var(--dim)}
+.season-card .sc-title{margin:2px 0 6px;font-size:1.08rem;color:var(--ink)}
+.season-card .sc-q{margin:0;font-family:var(--f-quran,inherit);font-size:1.02rem;line-height:2;color:var(--ink)}
+.season-card .sc-q.sm{font-size:.95rem;line-height:1.9}
+.season-card .sc-src{margin:2px 0 0;font-size:.74rem;color:var(--dim)}
+.season-card .sc-tip{margin:8px 0 0;font-size:.88rem;color:var(--ink)}
+.season-card .sc-fast{margin-top:12px;padding-top:10px;border-top:1px dashed color-mix(in srgb,var(--gold) 30%,var(--rule))}
+.season-card .sc-fast h4{margin:0 0 4px;font-size:.92rem;color:var(--gold)}
+.season-card .sc-fast p{margin:2px 0;font-size:.9rem}
+.season-card .sc-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.season-card .sc-act{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 35%,var(--rule));background:var(--panel);color:var(--ink);font:inherit;font-size:.85rem;text-decoration:none;cursor:pointer}
+.season-card .sc-act .sakina-ring{width:26px;height:26px}
+
+/* /ramadan/ countdown and checklist */
+.sakina-cd{display:flex;align-items:center;gap:16px;margin:14px 0;padding:18px;border-radius:22px;background:radial-gradient(120% 120% at 100% 0,color-mix(in srgb,var(--gold) 18%,var(--panel)),var(--panel) 70%);border:1px solid color-mix(in srgb,var(--gold) 35%,var(--rule))}
+.sakina-cd-ring .sakina-ring{width:96px;height:96px}
+.sakina-cd-tx{display:flex;flex-direction:column;gap:6px;min-width:0}
+.sakina-cd-tx>b{font-size:1.2rem}
+.sakina-cd-tx>span{font-size:.82rem;color:var(--dim);line-height:1.6}
+.sakina-cd-k{font-size:.85rem!important;color:var(--gold)!important;font-weight:700}
+.sakina-cd-units{display:flex;gap:10px}
+.sakina-cd-u{display:flex;flex-direction:column;align-items:center;min-width:56px;padding:6px 4px;border-radius:14px;background:var(--panel-2)}
+.sakina-cd-u b{font-size:1.5rem;line-height:1.2;color:var(--ink);font-variant-numeric:tabular-nums}
+.sakina-cd-u small{font-size:.72rem;color:var(--dim)}
+@media (max-width:420px){.sakina-cd{flex-direction:column;text-align:center}.sakina-cd-units{justify-content:center}}
+.sakina-prep{margin:14px 0;padding:16px;border-radius:20px;background:var(--panel);border:1px solid var(--rule)}
+.sakina-prep h2{margin:0 0 4px}
+.sakina-prep-sub{margin:0 0 10px;font-size:.85rem;color:var(--dim)}
+.sakina-prep ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sakina-prep li{display:flex;align-items:center;gap:8px}
+.sakina-prep-item{flex:1;display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 10px;border-radius:14px;border:1px solid var(--rule);background:var(--panel-2);color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.sakina-prep-box{flex:0 0 24px;width:24px;height:24px;border-radius:8px;border:2px solid color-mix(in srgb,var(--gold) 60%,var(--rule));display:grid;place-items:center;color:transparent}
+.sakina-prep-box svg{width:18px;height:18px}
+.sakina-prep-item[aria-pressed="true"] .sakina-prep-box{background:var(--ok);border-color:var(--ok);color:#fff}
+.sakina-prep-item[aria-pressed="true"]>span:last-child{color:var(--dim);text-decoration:line-through}
+.sakina-prep-go,.sakina-prep-theme{min-height:44px;padding:6px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 35%,var(--rule));background:var(--panel);color:var(--gold);font:inherit;font-size:.85rem;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+.sakina-prep-theme{margin-top:12px}
+
+/* Ramadan theme: from 15 Sha'ban to 3 Shawwal (season.js), switchable */
+html.sakina-ramadan-theme header.top{border-bottom:2px solid color-mix(in srgb,var(--gold) 55%,transparent);background-image:linear-gradient(180deg,color-mix(in srgb,var(--gold) 8%,transparent),transparent)}
+html.sakina-ramadan-theme body{background-image:radial-gradient(circle at 12% 8%,color-mix(in srgb,var(--gold) 9%,transparent) 0 2px,transparent 3px),radial-gradient(circle at 78% 22%,color-mix(in srgb,var(--gold) 8%,transparent) 0 1.5px,transparent 2.5px),radial-gradient(circle at 40% 60%,color-mix(in srgb,var(--gold) 7%,transparent) 0 1.5px,transparent 2.5px);background-size:220px 220px}
+html.sakina-ramadan-theme .ramadan-home,html.sakina-ramadan-theme .season-card{border-color:color-mix(in srgb,var(--gold) 60%,var(--rule));box-shadow:0 6px 24px -14px color-mix(in srgb,var(--gold) 60%,transparent)}
+.sakina-lantern{display:inline-block;color:var(--gold);margin-inline-start:6px;vertical-align:top;transform-origin:50% 0}
+
+/* Calm motion (all off with reduced motion): crescent draws in, ring fills,
+   lantern sways, dhikr check pops, light press feedback. */
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) .sakina-crescent{stroke-dasharray:60;stroke-dashoffset:60;animation:skDraw 1.2s .2s var(--ease-out,ease-out) forwards}
+  html:not([data-motion="reduce"]) .sakina-ring-fill{animation:skFill 1.1s var(--ease-out,ease-out) both}
+  html:not([data-motion="reduce"]) .sakina-lantern{animation:skSway 4s ease-in-out infinite}
+  html:not([data-motion="reduce"]) #adhList .dhikr.done .ring span svg{animation:skPop .45s var(--ease-out,ease-out) both}
+  html:not([data-motion="reduce"]) .season-card .sc-act:active,html:not([data-motion="reduce"]) .sakina-prep-item:active,html:not([data-motion="reduce"]) .ramadan-home:active,html:not([data-motion="reduce"]) .qdays-card:active{transform:scale(.98);transition:transform .12s}
+}
+@keyframes skDraw{to{stroke-dashoffset:0}}
+@keyframes skFill{from{stroke-dashoffset:var(--c)}}
+@keyframes skSway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes skPop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.25);opacity:1}100%{transform:scale(1)}}
+
+/* ===== Dec 23: home prayer row, shortcuts, resume card, adhkar tab icons, qibla turn, ayah sheet ===== */
+.hub-prayers{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px;text-decoration:none;color:var(--ink)}
+.hub-prayers .hp{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:14px;border:1px solid var(--rule);background:color-mix(in srgb,var(--panel) 80%,transparent);min-width:0}
+.hub-prayers .hp b{font-size:.78rem;font-weight:600;color:var(--dim)}
+.hub-prayers .hp span{font-size:.86rem;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hub-prayers .hp.past{opacity:.62}
+.hub-prayers .hp.next{border-color:color-mix(in srgb,var(--gold) 70%,transparent);background:color-mix(in srgb,var(--gold) 16%,var(--panel));box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 30%,transparent) inset}
+.hub-prayers .hp.next b,.hub-prayers .hp.next span{color:var(--gold)}
+@media (max-width:380px){.hub-prayers .hp span{font-size:.76rem}}
+.discover-tools{margin-top:10px}
+.discover-tools .discover-card{text-decoration:none;color:inherit}
+.resume-read{position:relative}
+.resume-read .rr-body{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.resume-read .rr-kicker{font-size:.76rem;color:var(--dim);font-weight:500}
+.resume-read .rr-title{color:var(--ink);font-size:1rem}
+.resume-read .rr-meta{font-size:.78rem;color:var(--dim);font-weight:500}
+.resume-read .rr-bar{display:block;height:5px;border-radius:5px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden;margin-top:6px}
+.resume-read .rr-bar i{display:block;height:100%;width:0;border-radius:inherit;background:var(--gold)}
+.resume-read .rr-go{flex:none;padding:9px 16px;border-radius:999px;background:var(--gold);color:#16130b;font-weight:700;font-size:.9rem}
+.seg .period-ic{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 4px;border-radius:12px;background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--gold)}
+.seg .period-ic svg{width:20px;height:20px}
+.seg [aria-selected="true"] .period-ic{background:var(--gold);color:#16130b}
+.qb[data-turn="right"] .qb-note b,.qb[data-turn="left"] .qb-note b{color:var(--gold)}
+.qb[data-turn="ok"] .qb-note b{color:var(--ok,#4fbf8a)}
+.ayah-sheet{display:flex;flex-direction:column;gap:10px}
+.ayah-sheet .as-acts{display:flex;flex-wrap:wrap;gap:6px}
+.ayah-sheet .as-acts button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);font:inherit;font-size:.88rem;cursor:pointer}
+.ayah-sheet .as-acts button svg{width:17px;height:17px}
+.ayah-sheet .as-acts button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.ayah-sheet .as-tafsir{margin:0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--gold) 8%,transparent);font-size:.95rem;line-height:1.9;color:var(--ink)}
+.ayah-sheet .as-tafsir small{display:block;color:var(--dim);font-size:.75rem;margin-top:4px}
+.ayah-share-bar.ayah-sheet{flex-direction:column;align-items:stretch;border-radius:20px;padding:12px;gap:8px}
+.ayah-share-bar.ayah-sheet[hidden]{display:none}
+.ayah-share-bar.ayah-sheet .ayah-share-ref{font-weight:700;color:var(--gold)}
+.ayah-share-bar.ayah-sheet .as-tafsir{max-height:28vh;overflow:auto}
+.ayah-share-bar.ayah-sheet .ayah-share-btn{background:var(--gold);color:var(--gold-ink,#1f170b);border-color:transparent;font-weight:700}
+#pTimes .time{position:relative}
+#pTimes .p-bell{position:absolute;top:4px;inset-inline-start:4px;width:32px;height:32px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--dim);cursor:pointer}
+#pTimes .p-bell svg{width:17px;height:17px}
+#pTimes .p-bell[aria-pressed="true"]{color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent)}
+#pTimes .p-bell[aria-pressed="true"] svg{fill:currentColor;fill-opacity:.25}
 /* Wordmark (2026-12-23): the word سكينة drawn as an open mushaf, coloured by the theme gold */
 .logo .logo-wm{display:block;height:54px;width:auto;color:var(--gold);overflow:visible}
 @media (max-width:480px){.logo .logo-wm{height:50px}}

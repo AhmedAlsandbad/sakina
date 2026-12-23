@@ -1,0 +1,278 @@
+"use strict";
+/* Seasons (Mo, Dec 23 «اعملهم كلهم»): Rajab, Sha'ban, Ramadan and the rest of
+   the Hijri year by the Umm al-Qura calendar (same as the Ramadan card).
+   - window.SakinaSeason: Hijri date, next sunnah fasting day, Ramadan start.
+   - Adhkar tab (#v-adhkar): a season card with an authentic text and its
+     source, «صيام الأيام دي», the Ramadan countdown and the theme switch.
+   - Home (#ramadanHome): a progress ring and the next fasting day.
+   - /ramadan/ (#ramadanApp): a large countdown with a crescent and a
+     «استعد لرمضان» checklist kept on this device.
+   - The Ramadan theme (html.sakina-ramadan-theme) from 15 Sha'ban to 3
+     Shawwal, unless switched off (sakina:ramadanTheme = "off").
+   Only sahih or hasan hadith, each with its source. Preview: ?today=YYYY-MM-DD
+   moves «today» for this tab; ?theme=ramadan|off forces the theme. */
+(function () {
+  if (window.SakinaSeason) return;
+  var EN = document.documentElement.lang === "en";
+  var T = function (a, e) { return EN ? e : a; };
+  var AR = "٠١٢٣٤٥٦٧٨٩";
+  var ard = function (s) { return EN ? String(s) : String(s).replace(/\d/g, function (d) { return AR[d]; }); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var store = {
+    get: function (k, d) { try { var v = localStorage.getItem("sakina:" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem("sakina:" + k, JSON.stringify(v)); } catch (e) {} }
+  };
+  var track = function (n, p) { try { if (window.gtag) window.gtag("event", n, p || {}); } catch (e) {} };
+
+  /* ---------- dates ---------- */
+  var qs = new URLSearchParams(location.search);
+  try {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(qs.get("today") || "")) sessionStorage.setItem("sakina:today", qs.get("today"));
+    if (qs.get("theme")) sessionStorage.setItem("sakina:themeForce", qs.get("theme"));
+  } catch (e) {}
+  function now() {
+    var o = null; try { o = sessionStorage.getItem("sakina:today"); } catch (e) {}
+    if (!o) return new Date();
+    var d = new Date(), p = o.split("-");
+    d.setFullYear(+p[0], +p[1] - 1, +p[2]); return d;
+  }
+  var HF = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn", { year: "numeric", month: "numeric", day: "numeric" });
+  function hijri(date) {
+    var o = {}; HF.formatToParts(date).forEach(function (x) { if (x.type !== "literal") o[x.type] = x.value; });
+    return { y: +o.year, m: +o.month, d: +o.day };
+  }
+  var noon = function (d) { var x = new Date(d); x.setHours(12, 0, 0, 0); return x; };
+  var addDays = function (d, n) { var x = noon(d); x.setDate(x.getDate() + n); return x; };
+  var MONTHS = ["محرم", "صفر", "ربيع الأول", "ربيع الآخر", "جمادى الأولى", "جمادى الآخرة", "رجب", "شعبان", "رمضان", "شوال", "ذو القعدة", "ذو الحجة"];
+  var MONTHS_EN = ["Muharram", "Safar", "Rabi al-Awwal", "Rabi al-Akhir", "Jumada al-Ula", "Jumada al-Akhirah", "Rajab", "Sha'ban", "Ramadan", "Shawwal", "Dhu al-Qa'dah", "Dhu al-Hijjah"];
+  var DAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+  var DAYS_EN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var hijriText = function (h) { return EN ? h.d + " " + MONTHS_EN[h.m - 1] + " " + h.y + " AH" : ard(h.d) + " " + MONTHS[h.m - 1] + " " + ard(h.y) + " هـ"; };
+  var gregText = function (d) { return d.toLocaleDateString(EN ? "en-GB" : "ar-EG-u-nu-arab", { weekday: "long", day: "numeric", month: "long" }); };
+
+  /* ---------- fasting ---------- */
+  var REASONS = {
+    white: T("من الأيام البيض", "one of the White Days"),
+    mon: T("يوم اثنين", "a Monday"), thu: T("يوم خميس", "a Thursday"),
+    arafah: T("يوم عرفة", "the Day of Arafah"), tasua: T("يوم تاسوعاء", "the 9th of Muharram"), ashura: T("يوم عاشوراء", "the Day of Ashura")
+  };
+  var FAST_TEXT = {
+    white: ["«إذا صمتَ من الشهر ثلاثة أيام فصم ثلاث عشرة، وأربع عشرة، وخمس عشرة»", "سنن الترمذي ٧٦١ وحسّنه، وسنن النسائي ٢٤٢٤"],
+    mon: ["«تُعرض الأعمال يوم الاثنين والخميس، فأحب أن يُعرض عملي وأنا صائم»", "سنن الترمذي ٧٤٧"],
+    arafah: ["«صيام يوم عرفة أحتسب على الله أن يكفّر السنة التي قبله والسنة التي بعده»", "صحيح مسلم ١١٦٢"],
+    ashura: ["«صيام يوم عاشوراء أحتسب على الله أن يكفّر السنة التي قبله»", "صحيح مسلم ١١٦٢"]
+  };
+  FAST_TEXT.thu = FAST_TEXT.mon; FAST_TEXT.tasua = ["«لئن بقيتُ إلى قابل لأصومنّ التاسع»", "صحيح مسلم ١١٣٤"];
+  /* Days on which no voluntary fast is suggested: the two Eids, the days of
+     Tashreeq, and the last two days of Sha'ban (Bukhari 1914 / Muslim 1082:
+     do not precede Ramadan by a day or two). Ramadan itself is obligatory. */
+  function fastReasons(date) {
+    var h = hijri(date), wd = date.getDay(), r = [];
+    if (h.m === 9) return null;
+    if ((h.m === 10 && h.d === 1) || (h.m === 12 && h.d >= 10 && h.d <= 13) || (h.m === 8 && h.d >= 29)) return [];
+    if (h.m === 12 && h.d === 9) r.push("arafah");
+    if (h.m === 1 && h.d === 9) r.push("tasua");
+    if (h.m === 1 && h.d === 10) r.push("ashura");
+    if (h.d >= 13 && h.d <= 15) r.push("white");
+    if (wd === 1) r.push("mon");
+    if (wd === 4) r.push("thu");
+    return r;
+  }
+  function nextFast(from, shift) {
+    /* offset counts days from today: shift is how far `from` is past today */
+    shift = shift || 0;
+    for (var i = 0; i < 12; i++) {
+      var d = addDays(from, i), r = fastReasons(d);
+      if (r === null) return { ramadan: true, offset: i + shift, date: d };
+      if (r.length) return { offset: i + shift, date: d, h: hijri(d), reasons: r };
+    }
+    return null;
+  }
+  function dayWord(f) {
+    if (f.offset === 0) return T("النهارده", "Today");
+    if (f.offset === 1) return T("بكرة", "Tomorrow");
+    return EN ? DAYS_EN[f.date.getDay()] : "يوم " + DAYS[f.date.getDay()];
+  }
+  function fastLine(f) {
+    var parts = f.reasons.map(function (k) { return REASONS[k]; });
+    var when = dayWord(f) + (f.offset <= 1 ? " " + (EN ? DAYS_EN[f.date.getDay()] : DAYS[f.date.getDay()]) : "") + " " + (EN ? f.h.d + " " + MONTHS_EN[f.h.m - 1] : ard(f.h.d) + " " + MONTHS[f.h.m - 1]);
+    return when + T(": ", ": ") + parts.join(T("، و", ", and "));
+  }
+
+  /* ---------- Ramadan ---------- */
+  function ramadanInfo(at) {
+    var t = at || now(), h = hijri(t);
+    if (h.m === 9) return { inRamadan: true, day: h.d, h: h };
+    for (var i = 1; i < 400; i++) {
+      var d = addDays(t, i);
+      if (hijri(d).m === 9) { var start = new Date(d); start.setHours(0, 0, 0, 0); return { start: start, days: i, h: h }; }
+    }
+    return null;
+  }
+  /* Rajab 1 to Ramadan 1 is about 59 days: the ring fills over that span. */
+  var progress = function (info) { return info && info.days ? Math.max(0.03, Math.min(1, 1 - info.days / 59)) : 1; };
+  function ring(frac, size) {
+    var r = 20, c = 2 * Math.PI * r;
+    return '<svg class="sakina-ring" viewBox="0 0 48 48" width="' + size + '" height="' + size + '" aria-hidden="true">' +
+      '<circle cx="24" cy="24" r="' + r + '" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="3"/>' +
+      '<circle class="sakina-ring-fill" cx="24" cy="24" r="' + r + '" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" transform="rotate(-90 24 24)" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + (c * (1 - frac)).toFixed(1) + '" style="--c:' + c.toFixed(1) + '"/>' +
+      '<path class="sakina-crescent" d="M30.5 29.5A9.2 9.2 0 0 1 18.6 16.8a9.2 9.2 0 1 0 11.9 12.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+  }
+  function countdownParts(info) {
+    var ms = Math.max(0, info.start.getTime() - now().getTime());
+    var d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+    return { d: d, h: h, m: m };
+  }
+
+  /* ---------- theme ---------- */
+  function themeWindow(h) { return (h.m === 8 && h.d >= 15) || h.m === 9 || (h.m === 10 && h.d <= 3); }
+  function applyTheme() {
+    var f = ""; try { f = sessionStorage.getItem("sakina:themeForce") || ""; } catch (e) {}
+    var on = f === "ramadan" || (f !== "off" && themeWindow(hijri(now())) && store.get("ramadanTheme", "on") !== "off");
+    document.documentElement.classList.toggle("sakina-ramadan-theme", on);
+    if (on && !document.querySelector(".sakina-lantern")) {
+      var hd = document.querySelector("header.top .brand, header.top a[href='/'], header.top a[href='/en/']");
+      if (hd) {
+        var l = document.createElement("span");
+        l.className = "sakina-lantern"; l.setAttribute("aria-hidden", "true");
+        l.innerHTML = '<svg viewBox="0 0 24 40" width="14" height="24"><path d="M12 0v6" stroke="currentColor" stroke-width="1.2"/><path d="M8 8h8l2 4v14l-2 4H8l-2-4V12z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 13c2 2.5 2 5.5 0 8-2-2.5-2-5.5 0-8z" fill="currentColor"/><path d="M9 32h6l-1 4h-4z" fill="currentColor" fill-opacity=".5"/></svg>';
+        hd.appendChild(l);
+      }
+    }
+    return on;
+  }
+  function themeAvailable() { return themeWindow(hijri(now())); }
+  function setTheme(on) { store.set("ramadanTheme", on ? "on" : "off"); try { sessionStorage.removeItem("sakina:themeForce"); } catch (e) {} applyTheme(); track("ramadan_theme", { on: on }); }
+
+  /* ---------- season texts (Arabic) ---------- */
+  function season(h) {
+    var m = h.m, d = h.d;
+    if (m === 7) return { title: "شهر رجب من الأشهر الحُرُم", q: "﴿إِنَّ عِدَّةَ الشُّهُورِ عِندَ اللَّهِ اثْنَا عَشَرَ شَهْرًا فِي كِتَابِ اللَّهِ يَوْمَ خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ مِنْهَا أَرْبَعَةٌ حُرُمٌ ۚ ... فَلَا تَظْلِمُوا فِيهِنَّ أَنفُسَكُمْ﴾", src: "التوبة ٣٦، والأربعة: ذو القعدة وذو الحجة والمحرم ورجب (البخاري ٤٦٦٢ ومسلم ١٦٧٩)", tip: "وقت مناسب تبدأ فيه صيام الاثنين والخميس والأيام البيض، فتدخل رمضان متعوّدًا." };
+    if (m === 8 && d >= 29) return { title: "آخر أيام شعبان", q: "«لا يتقدّمنّ أحدكم رمضان بصوم يوم أو يومين، إلا أن يكون رجل كان يصوم صومه فليصم ذلك اليوم»", src: "صحيح البخاري ١٩١٤ وصحيح مسلم ١٠٨٢", tip: "تابع إعلان رؤية الهلال في بلدك، وجهّز خطة ختمتك." };
+    if (m === 8 && d >= 15) return { title: "النصف الثاني من شعبان: استعد لرمضان", q: "قالت عائشة رضي الله عنها: «كان يكون عليّ الصوم من رمضان، فما أستطيع أن أقضي إلا في شعبان»", src: "صحيح البخاري ١٩٥٠ وصحيح مسلم ١١٤٦", tip: "لو عليك أيام من رمضان اللي فات، ده وقت قضائها." };
+    if (m === 8) return { title: "شهر شعبان", q: "«ذلك شهر يغفل الناس عنه بين رجب ورمضان، وهو شهر تُرفع فيه الأعمال إلى رب العالمين، فأحب أن يُرفع عملي وأنا صائم»", src: "سنن النسائي ٢٣٥٧ وحسّنه الألباني، وعن عائشة: ما رأيته أكثر صيامًا منه في شعبان (البخاري ١٩٦٩ ومسلم ١١٥٦)", tip: "أكثِر من الصيام فيه قدر ما تستطيع، وابدأ وِردك من القرآن من الآن." };
+    if (m === 9 && d >= 20) return { title: "العشر الأواخر من رمضان", q: "«كان رسول الله ﷺ إذا دخل العشر شدّ مئزره، وأحيا ليله، وأيقظ أهله»", src: "صحيح البخاري ٢٠٢٤ وصحيح مسلم ١١٧٤", tip: "ومن دعاء ليلة القدر: «اللهم إنك عفوّ تحب العفو فاعفُ عني» (الترمذي ٣٥١٣ وصححه)." };
+    if (m === 9) return { title: "رمضان كريم", q: "«من صام رمضان إيمانًا واحتسابًا غُفر له ما تقدّم من ذنبه»", src: "صحيح البخاري ٣٨ وصحيح مسلم ٧٦٠", tip: "وِرد اليوم في خطة الختمة، ومواعيد السحور والإفطار في صفحة رمضان." };
+    if (m === 10 && d <= 3) return { title: "عيد مبارك، تقبّل الله منا ومنكم", q: "«من صام رمضان ثم أتبعه ستًّا من شوال كان كصيام الدهر»", src: "صحيح مسلم ١١٦٤", tip: "صيام يوم العيد لا يجوز، وتبدأ الست من بعده." };
+    if (m === 10) return { title: "ست من شوال", q: "«من صام رمضان ثم أتبعه ستًّا من شوال كان كصيام الدهر»", src: "صحيح مسلم ١١٦٤", tip: "" };
+    if (m === 11) return { title: "ذو القعدة من الأشهر الحُرُم", q: "﴿فَلَا تَظْلِمُوا فِيهِنَّ أَنفُسَكُمْ﴾", src: "التوبة ٣٦، والأربعة: ذو القعدة وذو الحجة والمحرم ورجب (البخاري ٤٦٦٢ ومسلم ١٦٧٩)", tip: "" };
+    if (m === 12 && d <= 9) return { title: "العشر الأوائل من ذي الحجة", q: "«ما من أيام العمل الصالح فيهن أحب إلى الله من هذه الأيام العشر»", src: "سنن الترمذي ٧٥٧ وصححه، وأصله في البخاري ٩٦٩", tip: "ويوم عرفة صيامه يكفّر سنتين (مسلم ١١٦٢)." };
+    if (m === 12 && d <= 13) return { title: "أيام العيد والتشريق", q: "«أيام التشريق أيام أكل وشرب وذكر لله»", src: "صحيح مسلم ١١٤١", tip: "" };
+    if (m === 1) return { title: "شهر الله المحرم", q: "«أفضل الصيام بعد رمضان شهر الله المحرم»", src: "صحيح مسلم ١١٦٣", tip: "ويوم عاشوراء صيامه يكفّر السنة التي قبله (مسلم ١١٦٢)." };
+    return null;
+  }
+
+  /* ---------- adhkar tab card (Arabic app) ---------- */
+  function seasonCard() {
+    var host = document.getElementById("v-adhkar");
+    if (!host || EN) return;
+    var old = document.getElementById("seasonCard"); if (old) old.remove();
+    var t = now(), h = hijri(t), s = season(h), today = fastReasons(noon(t)), next = nextFast(addDays(t, 1), 1), info = ramadanInfo(t);
+    var html = '<div class="sc-top"><span class="sc-chip">' + (s ? "موسم" : "اليوم") + '</span><span class="sc-date">' + hijriText(h) + '</span></div>';
+    if (s) html += '<h3 class="sc-title">' + esc(s.title) + '</h3><p class="sc-q">' + esc(s.q) + '</p><p class="sc-src">' + esc(s.src) + '</p>' + (s.tip ? '<p class="sc-tip">' + esc(s.tip) + '</p>' : "");
+    var lines = [];
+    if (today === null) lines.push("<b>النهارده " + ard(h.d) + " رمضان</b>: صيام الفريضة، تقبّل الله.");
+    else {
+      if (today.length) lines.push("<b>" + esc(fastLine({ offset: 0, date: noon(t), h: h, reasons: today })) + "</b>");
+      if (next && !next.ramadan) lines.push((today.length ? "واللي بعده " : "") + esc(fastLine(next)));
+      else if (next && next.ramadan) lines.push("رمضان يبدأ " + esc(dayWord(next)) + " بإذن الله.");
+    }
+    var key = today && today.length ? today[0] : next && next.reasons ? next.reasons[0] : "";
+    if (lines.length) {
+      html += '<div class="sc-fast"><h4>صيام الأيام دي</h4>' + lines.map(function (l) { return "<p>" + l + "</p>"; }).join("");
+      if (key && FAST_TEXT[key]) html += '<p class="sc-q sm">' + esc(FAST_TEXT[key][0]) + '</p><p class="sc-src">' + esc(FAST_TEXT[key][1]) + "</p>";
+      html += "</div>";
+    }
+    var acts = [];
+    if (info && info.days) acts.push('<a class="sc-act sc-cd" href="/ramadan/">' + ring(progress(info), 28) + "<span>رمضان بعد " + ard(info.days) + (info.days <= 10 ? " أيام" : " يومًا") + "</span></a>");
+    else if (info && info.inRamadan) acts.push('<a class="sc-act" href="/ramadan/">صفحة رمضان: الإمساكية والختمة</a>');
+    if (window.SakinaReminders && window.SakinaReminders.showSettings) acts.push('<button type="button" class="sc-act" data-sc-remind>تذكير بالصيام</button>');
+    if (themeAvailable()) acts.push('<button type="button" class="sc-act" data-sc-theme>' + (document.documentElement.classList.contains("sakina-ramadan-theme") ? "إيقاف ثيم رمضان" : "تشغيل ثيم رمضان") + "</button>");
+    if (acts.length) html += '<div class="sc-acts">' + acts.join("") + "</div>";
+    var el = document.createElement("section");
+    el.id = "seasonCard"; el.className = "season-card"; el.setAttribute("aria-label", s ? s.title : "صيام الأيام دي");
+    el.innerHTML = html;
+    host.insertBefore(el, host.firstElementChild);
+    el.addEventListener("click", function (e) {
+      if (e.target.closest("[data-sc-remind]")) { track("season_remind_open"); window.SakinaReminders.showSettings(); }
+      else if (e.target.closest("[data-sc-theme]")) { setTheme(!document.documentElement.classList.contains("sakina-ramadan-theme")); seasonCard(); }
+    });
+  }
+
+  /* ---------- home card ---------- */
+  function homeCard() {
+    var el = document.getElementById("ramadanHome"); if (!el || el.hidden || EN) return;
+    var t = now(), info = ramadanInfo(t), moon = el.querySelector(".rh-moon"), small = el.querySelector(".rh-tx small");
+    if (info && info.days && moon && !moon.querySelector(".sakina-ring")) moon.innerHTML = ring(progress(info), 30);
+    if (!small) return;
+    var today = fastReasons(noon(t)), next = nextFast(t);
+    if (info && info.days) {
+      var line = "متوقع " + gregText(info.start);
+      if (today && today.length) line += " · النهارده صيام سنة";
+      else if (next && next.offset === 1 && next.reasons) line += " · بكرة صيام سنة";
+      small.textContent = line;
+    }
+  }
+
+  /* ---------- /ramadan/ page ---------- */
+  var PREP = [
+    ["qada", T("قضاء الأيام اللي عليّ من رمضان اللي فات", "Make up any fasts I owe from last Ramadan")],
+    ["habit", T("صيام الاثنين والخميس للتعوّد", "Fast Mondays and Thursdays to get used to it")],
+    ["wird", T("ورد يومي من القرآن من الآن", "A daily Quran portion from now"), "/weekly-wird/"],
+    ["plan", T("اختيار خطة ختمة رمضان", "Choose a Ramadan khatma plan"), "#rmPlan"],
+    ["remind", T("تشغيل تنبيهات الصيام والسحور", "Turn on fasting and suhoor reminders")]
+  ];
+  function ramadanPage() {
+    var root = document.getElementById("ramadanApp"); if (!root || document.getElementById("rmCountdown")) return;
+    var info = ramadanInfo(), head = root.querySelector("h1") ? root.querySelector("h1").closest("div") || root.firstElementChild : root.firstElementChild;
+    var box = document.createElement("section");
+    box.id = "rmCountdown"; box.className = "sakina-cd";
+    var anchor = head && head.parentNode === root ? head.nextSibling : root.firstElementChild;
+    root.insertBefore(box, anchor);
+    function paint() {
+      if (!info) { box.hidden = true; return; }
+      if (info.inRamadan) {
+        box.innerHTML = '<div class="sakina-cd-ring">' + ring(Math.min(1, info.day / 30), 96) + '</div><div class="sakina-cd-tx"><b>' + T("اليوم " + ard(info.day) + " من رمضان", "Day " + info.day + " of Ramadan") + "</b><span>" + T("رمضان كريم، تقبّل الله منا ومنكم", "Ramadan Kareem, may Allah accept from us and you") + "</span></div>";
+        return;
+      }
+      var p = countdownParts(info), unit = function (n, a, e) { return '<span class="sakina-cd-u"><b>' + ard(n) + "</b><small>" + T(a, e) + "</small></span>"; };
+      box.innerHTML = '<div class="sakina-cd-ring">' + ring(progress(info), 96) + '</div><div class="sakina-cd-tx"><span class="sakina-cd-k">' + T("العد التنازلي لرمضان ١٤٤٨", "Countdown to Ramadan 1448") + '</span><div class="sakina-cd-units">' +
+        unit(p.d, "يوم", "days") + unit(p.h, "ساعة", "hours") + unit(p.m, "دقيقة", "min") + "</div><span>" +
+        T("متوقع " + gregText(info.start) + " بحسب تقويم أم القرى، والبداية المؤكدة بثبوت الرؤية", "Expected " + gregText(info.start) + " by the Umm al-Qura calendar; the start is confirmed by the moon sighting") + "</span></div>";
+    }
+    paint(); setInterval(paint, 30000);
+
+    var plan = root.querySelector("[aria-label='عدد الختمات'], [role='group']");
+    var planSec = plan && plan.closest("section, div"); if (planSec && !planSec.id) planSec.id = "rmPlan";
+    var done = store.get("ramadanPrep", {});
+    var prep = document.createElement("section");
+    prep.className = "sakina-prep"; prep.id = "rmPrep";
+    prep.innerHTML = "<h2>" + T("استعد لرمضان", "Get ready for Ramadan") + '</h2><p class="sakina-prep-sub">' + T("علّم على اللي خلصته، ويتحفظ على جهازك بس.", "Tick what you have done; it stays on this device only.") + "</p><ul>" +
+      PREP.map(function (x) {
+        return '<li><button type="button" class="sakina-prep-item" data-prep="' + x[0] + '" aria-pressed="' + (!!done[x[0]]) + '"><span class="sakina-prep-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>' + esc(x[1]) + "</span></button>" +
+          (x[2] ? '<a class="sakina-prep-go" href="' + x[2] + '">' + T("افتح", "Open") + "</a>" : x[0] === "remind" ? '<button type="button" class="sakina-prep-go" data-prep-remind>' + T("التنبيهات", "Reminders") + "</button>" : "") + "</li>";
+      }).join("") + "</ul>" + (themeAvailable() ? '<button type="button" class="sakina-prep-theme" data-prep-theme>' + (document.documentElement.classList.contains("sakina-ramadan-theme") ? T("إيقاف ثيم رمضان", "Turn off the Ramadan theme") : T("تشغيل ثيم رمضان", "Turn on the Ramadan theme")) + "</button>" : "");
+    box.insertAdjacentElement("afterend", prep);
+    prep.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-prep]");
+      if (b) { var k = b.dataset.prep; done[k] = !done[k]; store.set("ramadanPrep", done); b.setAttribute("aria-pressed", String(!!done[k])); track("ramadan_prep", { item: k, done: !!done[k] }); return; }
+      if (e.target.closest("[data-prep-remind]")) { if (window.SakinaReminders && window.SakinaReminders.showSettings) window.SakinaReminders.showSettings(); else { var bell = document.querySelector("[aria-label*='تنبيهات'], [aria-label*='eminders']"); if (bell) bell.click(); } return; }
+      var th = e.target.closest("[data-prep-theme]");
+      if (th) { setTheme(!document.documentElement.classList.contains("sakina-ramadan-theme")); th.textContent = document.documentElement.classList.contains("sakina-ramadan-theme") ? T("إيقاف ثيم رمضان", "Turn off the Ramadan theme") : T("تشغيل ثيم رمضان", "Turn on the Ramadan theme"); }
+    });
+  }
+
+  window.SakinaSeason = { hijri: hijri, now: now, fastReasons: fastReasons, nextFast: nextFast, ramadanInfo: ramadanInfo, season: season, applyTheme: applyTheme, setTheme: setTheme };
+
+  function init() {
+    applyTheme();
+    homeCard();
+    seasonCard();
+    ramadanPage();
+    // reminders.js can arrive after this file: add the button once it is there
+    if (document.getElementById("v-adhkar") && !(window.SakinaReminders && window.SakinaReminders.showSettings)) {
+      var tries = 0, iv = setInterval(function () { tries++; if (window.SakinaReminders && window.SakinaReminders.showSettings) { clearInterval(iv); seasonCard(); } else if (tries > 20) clearInterval(iv); }, 1000);
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true }); else init();
+})();

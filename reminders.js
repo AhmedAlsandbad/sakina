@@ -130,7 +130,8 @@
         evening: { enabled: true, time: "18:00" }
       },
       kahf: { enabled: true, time: "09:00" },
-      wird: { enabled: false, time: "08:00" }
+      wird: { enabled: false, time: "08:00" },
+      fast: { enabled: false, time: "21:00", suhoor: false }
     };
   }
   function getPrefs() {
@@ -145,7 +146,8 @@
         evening: { ...base.adhkar.evening, ...((saved.adhkar && saved.adhkar.evening) || {}) }
       },
       kahf: { ...base.kahf, ...(saved.kahf || {}) },
-      wird: { ...base.wird, ...(saved.wird || {}) }
+      wird: { ...base.wird, ...(saved.wird || {}) },
+      fast: { ...base.fast, ...(saved.fast || {}) }
     };
     // Chosen in the app prayer view earlier: reuse its stored point so the
     // modal can show «موقعي الحالي» without asking for location again.
@@ -405,6 +407,12 @@
           <p class="sakina-reminder-note">${T("اختر الموعد الذي يناسبك (بتوقيت المدينة المختارة أعلاه)، وسيفتح التنبيه صفحة الورد الأسبوعي. يعمل التنبيه وسكينة مفتوح بعد السماح بالإشعارات؛ ووصوله وسكينة مقفول يعتمد على تسجيل جهازك لخدمة إشعارات المتصفح، فلا تعتبره مضمونًا حتى يصلك أول تنبيه فعلي في موعده.", "Choose the time that suits you (in the timezone of the city selected above); the reminder opens your weekly wird page. It works while Sakina is open once notifications are allowed; delivery while Sakina is closed depends on this device's browser push registration, so treat it as unproven until a first reminder actually arrives on time.")}</p>
         </section>
         <section class="sakina-reminder-section">
+          <h3>${T("الصيام", "Fasting")}</h3>
+          <div class="sakina-reminder-adhkar"><label><input type="checkbox" data-fast${prefs.fast.enabled ? " checked" : ""}><span class="sakina-reminder-ic">${IC.moon}</span>${T("تذكير بليلة الصيام", "Reminder the night before")}</label><input type="time" data-fast-time value="${prefs.fast.time}" aria-label="${T("موعد تذكير الصيام", "Fasting reminder time")}"></div>
+          <div class="sakina-reminder-adhkar"><label><input type="checkbox" data-suhoor${prefs.fast.suhoor ? " checked" : ""}><span class="sakina-reminder-ic">${IC.sun}</span>${T("السحور في رمضان: قبل الفجر بـ٤٠ دقيقة", "Suhoor in Ramadan: 40 minutes before Fajr")}</label></div>
+          <p class="sakina-reminder-note">${T("قبل الاثنين والخميس والأيام البيض ويوم عرفة وتاسوعاء وعاشوراء، بتقويم أم القرى. لا تذكير في العيدين وأيام التشريق وآخر يومين من شعبان.", "Before Mondays, Thursdays, the White Days, Arafah, Tasu'a and Ashura, by the Umm al-Qura calendar. No reminder on the two Eids, the days of Tashreeq or the last two days of Sha'ban.")}</p>
+        </section>
+        <section class="sakina-reminder-section">
           <h3>${T("يوم الجمعة", "Friday")}</h3>
           <div class="sakina-reminder-adhkar"><label><input type="checkbox" data-kahf${prefs.kahf.enabled ? " checked" : ""}><span class="sakina-reminder-ic">${IC.book}</span>${T("تذكير بسورة الكهف", "Surah Al-Kahf reminder")}</label><input type="time" data-kahf-time value="${prefs.kahf.time}"></div>
           <p class="sakina-reminder-note">${T("التنبيهات هادئة: تنبيه واحد في كل مرة، وإذا أغلقت تنبيهًا ينتظر الذكر التالي ١٥ دقيقة. تنبيه الصلاة لا يتأخر.", "Reminders stay calm: one at a time, and after you dismiss one the next adhkar reminder waits 15 minutes. Prayer reminders are never delayed.")}</p>
@@ -452,6 +460,7 @@
     });
     prefs.kahf = { enabled: el.querySelector("[data-kahf]").checked, time: el.querySelector("[data-kahf-time]").value || "09:00" };
     prefs.wird = { enabled: el.querySelector("[data-wird]").checked, time: el.querySelector("[data-wird-time]").value || "08:00" };
+    prefs.fast = { enabled: el.querySelector("[data-fast]").checked, time: el.querySelector("[data-fast-time]").value || "21:00", suhoor: el.querySelector("[data-suhoor]").checked };
     prefs.lang = PAGE_LANG;
     if (prefs.city === "geo") {
       if (validGeo(el._geo)) prefs.geo = el._geo;
@@ -591,6 +600,47 @@
     }
   }
 
+  /* Fasting reminders (Dec 23): the night before a sunnah fast (Monday,
+     Thursday, the White Days 13-15, Arafah, Tasu'a and Ashura), and in
+     Ramadan a suhoor reminder 40 minutes before Fajr. No reminder for the
+     two Eids, the days of Tashreeq or the last two days of Sha'ban
+     (Bukhari 1914). Umm al-Qura calendar, same as the rest of Sakina. */
+  const FAST_HF = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn", { timeZone: "UTC", year: "numeric", month: "numeric", day: "numeric" });
+  const FAST_M = ["محرم", "صفر", "ربيع الأول", "ربيع الآخر", "جمادى الأولى", "جمادى الآخرة", "رجب", "شعبان", "رمضان", "شوال", "ذو القعدة", "ذو الحجة"];
+  const FAST_M_EN = ["Muharram", "Safar", "Rabi al-Awwal", "Rabi al-Akhir", "Jumada al-Ula", "Jumada al-Akhirah", "Rajab", "Sha'ban", "Ramadan", "Shawwal", "Dhu al-Qa'dah", "Dhu al-Hijjah"];
+  const FAST_D = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+  const FAST_D_EN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  function fastInfo(dayKey) {
+    const d = new Date(`${dayKey}T12:00:00Z`), p = {};
+    FAST_HF.formatToParts(d).forEach(x => { if (x.type !== "literal") p[x.type] = +x.value; });
+    const m = p.month, h = p.day, wd = d.getUTCDay();
+    if (m === 9) return { ramadan: true, m, h, wd };
+    if ((m === 10 && h === 1) || (m === 12 && h >= 10 && h <= 13) || (m === 8 && h >= 29)) return null;
+    const r = [];
+    if (m === 12 && h === 9) r.push("arafah");
+    if (m === 1 && h === 9) r.push("tasua");
+    if (m === 1 && h === 10) r.push("ashura");
+    if (h >= 13 && h <= 15) r.push("white");
+    if (wd === 1) r.push("mon");
+    if (wd === 4) r.push("thu");
+    return r.length ? { reasons: r, m, h, wd } : null;
+  }
+  function fastCopy(lang, info) {
+    const en = lang === "en";
+    const L = en ? { white: "one of the White Days", mon: "a Monday", thu: "a Thursday", arafah: "the Day of Arafah", tasua: "the 9th of Muharram", ashura: "the Day of Ashura" }
+      : { white: "من الأيام البيض", mon: "يوم اثنين", thu: "يوم خميس", arafah: "يوم عرفة", tasua: "يوم تاسوعاء", ashura: "يوم عاشوراء" };
+    const ard = s => String(s).replace(/\d/g, c => "٠١٢٣٤٥٦٧٨٩"[c]);
+    const what = info.reasons.map(k => L[k]).join(en ? " and " : "، و");
+    return en
+      ? { title: "Sakina · Fasting tomorrow", body: `Tomorrow, ${FAST_D_EN[info.wd]} ${info.h} ${FAST_M_EN[info.m - 1]}, is ${what}. A sunnah fast if you are able.`, url: "/en/adhkar/" }
+      : { title: "سكينة قرآن · صيام بكرة", body: `بكرة ${FAST_D[info.wd]} ${ard(info.h)} ${FAST_M[info.m - 1]}: ${what}. صيامه سنة لمن استطاع.`, url: "/#adhkar" };
+  }
+  function suhoorCopy(lang) {
+    return lang === "en"
+      ? { title: "Sakina · Suhoor", body: "Fajr is in 40 minutes. «Take suhoor, for in suhoor there is blessing» (Bukhari 1923, Muslim 1095).", url: "/en/ramadan/" }
+      : { title: "سكينة قرآن · السحور", body: "باقي ٤٠ دقيقة على الفجر. «تسحّروا فإن في السحور بركة» (البخاري ١٩٢٣ ومسلم ١٠٩٥).", url: "/ramadan/" };
+  }
+
   const isFriday = day => new Date(`${day}T00:00:00Z`).getUTCDay() === 5;
   // The service worker keeps the "read later" time and the calm state in this cache entry.
   async function readWorkerState() {
@@ -650,6 +700,14 @@
       }
       if (prefs.wird && prefs.wird.enabled) {
         events.push({ id: `wird:${day}`, at: zonedTimeToEpoch(day, cleanTime(prefs.wird.time) || "08:00", tz), ...reminderCopy(lang, "wird"), lang, tag: `sakina-wird-${day}` });
+      }
+      if (prefs.fast && prefs.fast.enabled) {
+        const info = fastInfo(addDay(day, 1));
+        if (info && !info.ramadan) events.push({ id: `fast:${day}`, at: zonedTimeToEpoch(day, cleanTime(prefs.fast.time) || "21:00", tz), ...fastCopy(lang, info), lang, tag: `sakina-fast-${day}` });
+      }
+      if (prefs.fast && prefs.fast.suhoor) {
+        const info = fastInfo(day), fajr = cleanTime(timings[dayIndex] && timings[dayIndex].Fajr);
+        if (info && info.ramadan && fajr) events.push({ id: `suhoor:${day}`, at: zonedTimeToEpoch(day, fajr, tz) - 40 * 60000, ...suhoorCopy(lang), lang, tag: `sakina-suhoor-${day}`, kind: "urgent" });
       }
       if (isFriday(day)) {
         const maghrib = cleanTime(timings[dayIndex] && timings[dayIndex].Maghrib);
@@ -791,7 +849,23 @@
     if (e.data && e.data.type === "REMINDERS_CHANGED" && remindersEnabled()) scheduleForeground();
   });
 
-  window.SakinaReminders = { showSettings, schedule: scheduleForeground, getPreferences: getPrefs, refreshBell, buildEvents };
+  /* One prayer's bell on the prayer list (Dec 23). Reminders already on: flip that prayer and resync.
+     Not on yet: open the settings, so permission is asked from the person's own tap. */
+  async function setPrayer(k, on) {
+    const prefs = getPrefs();
+    if (!prefs.enabled || permission() !== "granted") { showSettings(); return null; }
+    if (!PRAYERS.some(p => p.k === k)) return null;
+    prefs.prayers[k] = !!on;
+    savePrefs(prefs);
+    const PWA = window.SakinaPWA;
+    try { await syncRemote(prefs, PWA && PWA.startPushSubscribe ? PWA.startPushSubscribe() : null); } catch (e) {}
+    try { await syncToWorker(prefs); } catch (e) {}
+    scheduleForeground(prefs);
+    track("reminder_prayer_toggle", { prayer: k, on: !!on });
+    toast(on ? T("هيوصلك تنبيه بالصلاة دي", "You'll get a reminder for this prayer") : T("التنبيه للصلاة دي اتقفل", "Reminder for this prayer is off"));
+    return prefs.prayers[k];
+  }
+  window.SakinaReminders = { showSettings, schedule: scheduleForeground, getPreferences: getPrefs, refreshBell, buildEvents, setPrayer };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();
 })();
