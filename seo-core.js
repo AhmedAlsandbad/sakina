@@ -913,4 +913,32 @@
     const dark = r.dataset.theme ? r.dataset.theme === "dark" : !matchMedia("(prefers-color-scheme: light)").matches;
     r.classList.add("theme-anim"); setTimeout(() => r.classList.remove("theme-anim"), 450);
     r.dataset.theme = dark ? "light" : "dark"; try { localStorage.setItem("sakina:theme", JSON.stringify(r.dataset.theme)); } catch (e) {} };
+
+/* Reveal on scroll where the browser has no scroll-driven animations (iPhone Safari, Dec 23):
+   cards fade up once as they come into view. Only cards below the first screen are hidden first,
+   so nothing already on screen blinks, and nothing stays hidden if the observer never fires. */
+  (function revealOnScroll() {
+  const de = document.documentElement;
+  if (!("IntersectionObserver" in window) || (window.CSS && CSS.supports && CSS.supports("animation-timeline: view()"))) return;
+  if (de.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const SEL = "#stations .station-fav, .hub-row, .hub-rail>.hub-rec, .discover-card, .sadaqa, .friday-card, .home-section, .seo-content .box, .seo-content .grid>a, .rec-card, .ayah-day, .season-card";
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("rv-in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
+  const seen = new WeakSet();
+  const scan = () => {
+    const vh = innerHeight;
+    document.querySelectorAll(SEL).forEach(el => {
+      if (seen.has(el)) return; seen.add(el);
+      if (el.matches(".seo-content .box") && el.querySelector(".surah-text,.surah-text-details,.quran")) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < vh && r.bottom > 0) return; // already on screen
+      const sib = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
+      el.style.setProperty("--i", String(Math.max(0, sib % 6)));
+      el.classList.add("rv"); io.observe(el);
+    });
+  };
+  scan();
+  new MutationObserver(() => { clearTimeout(scan.t); scan.t = setTimeout(scan, 120); }).observe(document.body, { childList: true, subtree: true });
+  setTimeout(() => document.querySelectorAll(".rv:not(.rv-in)").forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add("rv-in"); }), 4000);
+})();
+
 })();

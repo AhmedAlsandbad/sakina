@@ -57,3 +57,6 @@
   .tb-steps{order:5}.tb-label,.tb-chips,.tb-custom,.tb-row{order:6}
 }
 @media(max-width:600px){.tb-big{width:min(248px,68vw)}}
+/* empty «استخدمه»: a short nudge on the box (Dec 23) */
+@keyframes tbNudge{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media(prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .tb-custom input.tb-nudge{animation:tbNudge .28s ease 2;border-color:var(--gold)}}
