@@ -1465,3 +1465,7 @@ html #stations .st.on h3{color:var(--gold)}
 /* friendlier quick-access tiles: softer corners, a tinted icon well, no hard frame */
 html .discover-card{border-radius:22px!important;border-color:transparent!important;background:color-mix(in srgb,var(--gold) 6%,var(--panel))!important}
 html .discover-card>span:first-child{border-radius:16px!important;background:color-mix(in srgb,var(--gold) 14%,transparent)!important}
+/* listener count sits on its own line under the station, not squeezed into a narrow column */
+html #stations .st{grid-template-areas:"em name name play" "em flag sub play" "em cnt cnt play"!important}
+html #stations .st .st-count{grid-area:cnt;font-size:var(--t-xs);color:var(--dim);white-space:nowrap}
+html #stations .st .st-count[hidden]{display:none}
