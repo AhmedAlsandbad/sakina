@@ -1156,3 +1156,7 @@ body #v-quran.q-searching>:is(.mushaf-entry,#khatmaCard,#offlineCard){display:no
 @media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .qd-dot.on.today i{animation:qdPop .5s var(--ease-out,ease-out) both}}
 @keyframes qdPop{0%{transform:scale(.6)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
 @media (max-width:380px){.qd-dot small{display:none}.qd-dot i{width:12px;height:12px}}
+
+/* Wordmark (2026-12-23): the word سكينة drawn as an open mushaf, coloured by the theme gold */
+.logo .logo-wm{display:block;height:54px;width:auto;color:var(--gold);overflow:visible}
+@media (max-width:480px){.logo .logo-wm{height:50px}}
