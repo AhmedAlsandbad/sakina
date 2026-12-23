@@ -122,7 +122,8 @@
     var bar = document.getElementById("prayerBarText"), pt = document.getElementById("scPrayerTx"), pc = document.getElementById("scPrayer");
     function prayer() {
       if (!bar || !pt) return;
-      if (pt.innerHTML !== bar.innerHTML) pt.innerHTML = bar.innerHTML;
+      var h = bar.innerHTML.replace('<span class="at">· ', '<span class="at">');
+      if (pt.innerHTML !== h) pt.innerHTML = h;
       var pb = document.getElementById("prayerBar"), l = pb && pb.getAttribute("aria-label");
       if (l && pc) pc.setAttribute("aria-label", l);
     }
