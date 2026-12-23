@@ -77,23 +77,23 @@
     const en = lang === "en";
     o = o || {};
     if (kind === "prayer") return en
-      ? { title: `Sakina · ${PRAYER_EN[o.k] || o.k} prayer`, body: o.lead ? `${o.lead} minutes left until ${PRAYER_EN[o.k] || o.k} in ${o.cityEn}.` : `It's time for ${PRAYER_EN[o.k] || o.k} prayer in ${o.cityEn}.`, url: "/en/prayer-times/" }
+      ? { title: `Sakina · ${PRAYER_EN[o.k] || o.k} prayer`, body: o.lead ? `${o.lead} minutes left until ${PRAYER_EN[o.k] || o.k} in ${o.cityEn}.` : `It's time for ${PRAYER_EN[o.k] || o.k} prayer in ${o.cityEn}.`, url: "/AhmedAlsandbad/sakina/preview-seasons-2/en/prayer-times/" }
       : { title: `سكينة قرآن · صلاة ${o.n}`, body: o.lead ? `متبقي ${ard(o.lead)} دقائق على صلاة ${o.n} في ${o.city}.` : `حان الآن وقت صلاة ${o.n} في ${o.city}.`, url: "/#prayer" };
     if (kind === "morning") return en
-      ? { title: "Sakina · Morning adhkar", body: "It's time for the morning adhkar. Start your day remembering Allah.", url: "/en/adhkar/morning/" }
+      ? { title: "Sakina · Morning adhkar", body: "It's time for the morning adhkar. Start your day remembering Allah.", url: "/AhmedAlsandbad/sakina/preview-seasons-2/en/adhkar/morning/" }
       : { title: "سكينة قرآن · أذكار الصباح", body: "حان وقت أذكار الصباح. ابدأ يومك بذكر الله.", url: "/#adhkar" };
     if (kind === "evening") return en
-      ? { title: "Sakina · Evening adhkar", body: "It's time for the evening adhkar. Open Sakina and finish your adhkar.", url: "/en/adhkar/evening/" }
+      ? { title: "Sakina · Evening adhkar", body: "It's time for the evening adhkar. Open Sakina and finish your adhkar.", url: "/AhmedAlsandbad/sakina/preview-seasons-2/en/adhkar/evening/" }
       : { title: "سكينة قرآن · أذكار المساء", body: "حان وقت أذكار المساء. افتح سكينة وأكمل أذكارك.", url: "/#adhkar" };
     if (kind === "kahf") return en
-      ? { title: "Sakina · Surah Al-Kahf", body: "Jumu'ah Mubarak. Open Surah Al-Kahf to read it or listen to it.", url: "/en/surahs/al-kahf/" }
-      : { title: "سكينة قرآن · سورة الكهف", body: "جمعة مباركة. افتح سورة الكهف واقرأها أو استمع لها.", url: "/surahs/al-kahf/" };
+      ? { title: "Sakina · Surah Al-Kahf", body: "Jumu'ah Mubarak. Open Surah Al-Kahf to read it or listen to it.", url: "/AhmedAlsandbad/sakina/preview-seasons-2/en/surahs/al-kahf/" }
+      : { title: "سكينة قرآن · سورة الكهف", body: "جمعة مباركة. افتح سورة الكهف واقرأها أو استمع لها.", url: "/AhmedAlsandbad/sakina/preview-seasons-2/surahs/al-kahf/" };
     if (kind === "wird") return en
-      ? { title: "Sakina · Your daily wird", body: "It's time for today's Quran wird. Open your weekly plan and read today's portion.", url: "/en/weekly-wird/" }
-      : { title: "سكينة قرآن · وردك اليومي", body: "حان وقت وردك اليومي من القرآن. افتح خطتك الأسبوعية واقرأ ورد اليوم.", url: "/weekly-wird/" };
+      ? { title: "Sakina · Your daily wird", body: "It's time for today's Quran wird. Open your weekly plan and read today's portion.", url: "/AhmedAlsandbad/sakina/preview-seasons-2/en/weekly-wird/" }
+      : { title: "سكينة قرآن · وردك اليومي", body: "حان وقت وردك اليومي من القرآن. افتح خطتك الأسبوعية واقرأ ورد اليوم.", url: "/AhmedAlsandbad/sakina/preview-seasons-2/weekly-wird/" };
     if (kind === "kahfLater") return en
-      ? { title: "Sakina · Surah Al-Kahf reminder", body: "There is still time to read Surah Al-Kahf before Maghrib.", url: "/en/surahs/al-kahf/" }
-      : { title: "سكينة قرآن · تذكير بسورة الكهف", body: "ما زال هناك وقت لقراءة سورة الكهف قبل المغرب.", url: "/surahs/al-kahf/" };
+      ? { title: "Sakina · Surah Al-Kahf reminder", body: "There is still time to read Surah Al-Kahf before Maghrib.", url: "/AhmedAlsandbad/sakina/preview-seasons-2/en/surahs/al-kahf/" }
+      : { title: "سكينة قرآن · تذكير بسورة الكهف", body: "ما زال هناك وقت لقراءة سورة الكهف قبل المغرب.", url: "/AhmedAlsandbad/sakina/preview-seasons-2/surahs/al-kahf/" };
     return {};
   }
   const kahfActions = lang => lang === "en"
@@ -374,7 +374,7 @@
     el.innerHTML = `
       <div class="sakina-reminder-card">
         <div class="sakina-reminder-head">
-          <img src="/icon.svg?v=6" width="48" height="48" alt="">
+          <img src="/AhmedAlsandbad/sakina/preview-seasons-2/icon.svg?v=6" width="48" height="48" alt="">
           <div class="sakina-reminder-title"><h2>${T("تنبيهات الصلاة والأذكار", "Prayer and adhkar reminders")}</h2><p>${T("اختر ما تريد أن يذكّرك به سكينة على هذا الجهاز.", "Choose what Sakina reminds you about on this device.")}</p></div>
           <button type="button" class="sakina-reminder-close" aria-label="${T("إغلاق", "Close")}">${IC.close}</button>
         </div>
@@ -565,12 +565,12 @@
     if (!reg) return toast(T("تعذّر الوصول إلى خدمة الإشعارات الآن.", "Could not reach the notification service right now."));
     await reg.showNotification(T("سكينة قرآن · اختبار التنبيهات", "Sakina · Test reminder"), {
       body: T("الإشعارات تعمل على هذا الجهاز. يمكنك الآن حفظ مواعيد الصلاة والأذكار.", "Notifications work on this device. You can now save your prayer and adhkar times."),
-      icon: "/icon-192.png",
-      badge: "/badge-96.png",
+      icon: "/AhmedAlsandbad/sakina/preview-seasons-2/icon-192.png",
+      badge: "/AhmedAlsandbad/sakina/preview-seasons-2/badge-96.png",
       tag: "sakina-reminder-test",
       dir: EN ? "ltr" : "rtl",
       lang: PAGE_LANG,
-      data: { url: EN ? "/en/prayer-times/" : "/#prayer" }
+      data: { url: EN ? "/AhmedAlsandbad/sakina/preview-seasons-2/en/prayer-times/" : "/#prayer" }
     });
     track("reminder_test");
   }
@@ -632,13 +632,13 @@
     const ard = s => String(s).replace(/\d/g, c => "٠١٢٣٤٥٦٧٨٩"[c]);
     const what = info.reasons.map(k => L[k]).join(en ? " and " : "، و");
     return en
-      ? { title: "Sakina · Fasting tomorrow", body: `Tomorrow, ${FAST_D_EN[info.wd]} ${info.h} ${FAST_M_EN[info.m - 1]}, is ${what}. A sunnah fast if you are able.`, url: "/en/adhkar/" }
+      ? { title: "Sakina · Fasting tomorrow", body: `Tomorrow, ${FAST_D_EN[info.wd]} ${info.h} ${FAST_M_EN[info.m - 1]}, is ${what}. A sunnah fast if you are able.`, url: "/AhmedAlsandbad/sakina/preview-seasons-2/en/adhkar/" }
       : { title: "سكينة قرآن · صيام بكرة", body: `بكرة ${FAST_D[info.wd]} ${ard(info.h)} ${FAST_M[info.m - 1]}: ${what}. صيامه سنة لمن استطاع.`, url: "/#adhkar" };
   }
   function suhoorCopy(lang) {
     return lang === "en"
-      ? { title: "Sakina · Suhoor", body: "Fajr is in 40 minutes. «Take suhoor, for in suhoor there is blessing» (Bukhari 1923, Muslim 1095).", url: "/en/ramadan/" }
-      : { title: "سكينة قرآن · السحور", body: "باقي ٤٠ دقيقة على الفجر. «تسحّروا فإن في السحور بركة» (البخاري ١٩٢٣ ومسلم ١٠٩٥).", url: "/ramadan/" };
+      ? { title: "Sakina · Suhoor", body: "Fajr is in 40 minutes. «Take suhoor, for in suhoor there is blessing» (Bukhari 1923, Muslim 1095).", url: "/AhmedAlsandbad/sakina/preview-seasons-2/en/ramadan/" }
+      : { title: "سكينة قرآن · السحور", body: "باقي ٤٠ دقيقة على الفجر. «تسحّروا فإن في السحور بركة» (البخاري ١٩٢٣ ومسلم ١٠٩٥).", url: "/AhmedAlsandbad/sakina/preview-seasons-2/ramadan/" };
   }
 
   const isFriday = day => new Date(`${day}T00:00:00Z`).getUTCDay() === 5;
@@ -754,7 +754,7 @@
   // a dismissal). Without a reachable worker, show the notification directly.
   function showThroughWorker(reg, event) {
     const direct = () => reg.showNotification(event.title, {
-      body: event.body, icon: "/icon-192.png", badge: "/badge-96.png", tag: event.tag, renotify: false,
+      body: event.body, icon: "/AhmedAlsandbad/sakina/preview-seasons-2/icon-192.png", badge: "/AhmedAlsandbad/sakina/preview-seasons-2/badge-96.png", tag: event.tag, renotify: false,
       dir: event.lang === "en" ? "ltr" : "rtl", lang: event.lang === "en" ? "en" : "ar", timestamp: event.at, data: { url: event.url, ...(event.data || {}) },
       actions: event.actions || []
     }).then(() => ({ shown: true }), () => null);

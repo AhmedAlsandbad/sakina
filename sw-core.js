@@ -13,27 +13,27 @@ const PREF_URL = "/__sakina/reminder-settings";
 const STATE_URL = "/__sakina/reminder-state";
 const SHELL = [
   "/",
-  "/offline.html",
-  "/app.bundle.css?v=6311c8d9",
-  "/seo.bundle.css?v=7d44c698",
-  "/ui-part2.css?v=0841d5e1",
-  "/data.js?v=6f34d5f1",
-  "/app.js?v=f2a97e56",
-  "/app-core.js?v=7e24e26e",
-  "/app-loader.js?v=a1d8f0a6",
-  "/seo.js?v=4d5f627d",
-  "/seo-core.js?v=66542c07",
-  "/analytics.js?v=11a73d1b",
-  "/pwa.js?v=05730c54",
-  "/reminders.js?v=bd1f94bc",
-  "/push-config.js?v=15781e39",
-  "/fonts/readex-pro-400-arabic.woff2?v=60d93182",
-  "/fonts/aref-ruqaa-700-arabic-subset.woff2?v=c608881c",
-  "/manifest.webmanifest",
-  "/icon.svg?v=6",
-  "/favicon.svg?v=4",
-  "/badge-96.png",
-  "/icon-192.png?v=6"
+  "/AhmedAlsandbad/sakina/preview-seasons-2/offline.html",
+  "/AhmedAlsandbad/sakina/preview-seasons-2/app.bundle.css?v=6311c8d9",
+  "/AhmedAlsandbad/sakina/preview-seasons-2/seo.bundle.css?v=7d44c698",
+  "/AhmedAlsandbad/sakina/preview-seasons-2/ui-part2.css?v=0841d5e1",
+  "/AhmedAlsandbad/sakina/preview-seasons-2/data.js?v=6f34d5f1",
+  "/AhmedAlsandbad/sakina/preview-seasons-2/app.js?v=f2a97e56",
+  "/AhmedAlsandbad/sakina/preview-seasons-2/app-core.js?v=7e24e26e",
+  "/AhmedAlsandbad/sakina/preview-seasons-2/app-loader.js?v=a1d8f0a6",
+  "/AhmedAlsandbad/sakina/preview-seasons-2/seo.js?v=4d5f627d",
+  "/AhmedAlsandbad/sakina/preview-seasons-2/seo-core.js?v=66542c07",
+  "/AhmedAlsandbad/sakina/preview-seasons-2/analytics.js?v=11a73d1b",
+  "/AhmedAlsandbad/sakina/preview-seasons-2/pwa.js?v=05730c54",
+  "/AhmedAlsandbad/sakina/preview-seasons-2/reminders.js?v=bd1f94bc",
+  "/AhmedAlsandbad/sakina/preview-seasons-2/push-config.js?v=15781e39",
+  "/AhmedAlsandbad/sakina/preview-seasons-2/fonts/readex-pro-400-arabic.woff2?v=60d93182",
+  "/AhmedAlsandbad/sakina/preview-seasons-2/fonts/aref-ruqaa-700-arabic-subset.woff2?v=c608881c",
+  "/AhmedAlsandbad/sakina/preview-seasons-2/manifest.webmanifest",
+  "/AhmedAlsandbad/sakina/preview-seasons-2/icon.svg?v=6",
+  "/AhmedAlsandbad/sakina/preview-seasons-2/favicon.svg?v=4",
+  "/AhmedAlsandbad/sakina/preview-seasons-2/badge-96.png",
+  "/AhmedAlsandbad/sakina/preview-seasons-2/icon-192.png?v=6"
 ];
 
 // Install-time icons (icon-512, maskable, apple-touch) are deliberately not precached:
@@ -47,10 +47,10 @@ const SHELL = [
 // (fonts, icons, analytics, reminders, enhancements) degrades gracefully: a failure is
 // logged, install still succeeds, and the runtime cache fills the gap on next use.
 const CRITICAL_PATHS = new Set([
-  "/", "/offline.html",
-  "/app.bundle.css", "/seo.bundle.css",
-  "/data.js", "/app.js", "/app-core.js", "/app-loader.js",
-  "/seo.js", "/seo-core.js"
+  "/", "/AhmedAlsandbad/sakina/preview-seasons-2/offline.html",
+  "/AhmedAlsandbad/sakina/preview-seasons-2/app.bundle.css", "/AhmedAlsandbad/sakina/preview-seasons-2/seo.bundle.css",
+  "/AhmedAlsandbad/sakina/preview-seasons-2/data.js", "/AhmedAlsandbad/sakina/preview-seasons-2/app.js", "/AhmedAlsandbad/sakina/preview-seasons-2/app-core.js", "/AhmedAlsandbad/sakina/preview-seasons-2/app-loader.js",
+  "/AhmedAlsandbad/sakina/preview-seasons-2/seo.js", "/AhmedAlsandbad/sakina/preview-seasons-2/seo-core.js"
 ]);
 
 async function precacheShell() {
@@ -144,14 +144,14 @@ self.addEventListener("fetch", event => {
         })
         .catch(async () => {
           const cached = await caches.match(request)
-            || (url.pathname === "/index.html" ? await caches.match("/") : undefined);
-          return cached || caches.match("/offline.html");
+            || (url.pathname === "/AhmedAlsandbad/sakina/preview-seasons-2/index.html" ? await caches.match("/") : undefined);
+          return cached || caches.match("/AhmedAlsandbad/sakina/preview-seasons-2/offline.html");
         })
     );
     return;
   }
 
-  const isMushafPage = url.pathname.startsWith("/mushaf/pages/");
+  const isMushafPage = url.pathname.startsWith("/AhmedAlsandbad/sakina/preview-seasons-2/mushaf/pages/");
   event.respondWith(
     caches.match(request).then(cached => cached || fetch(request).then(response => {
       if (isMushafPage && response.ok && response.type === "basic") {
@@ -183,8 +183,8 @@ self.addEventListener("push", event => {
   const title = data.title || "سكينة قرآن";
   const options = {
     body: data.body || "لديك تذكير جديد من سكينة قرآن.",
-    icon: data.icon || "/icon-192.png",
-    badge: data.badge || "/badge-96.png",
+    icon: data.icon || "/AhmedAlsandbad/sakina/preview-seasons-2/icon-192.png",
+    badge: data.badge || "/AhmedAlsandbad/sakina/preview-seasons-2/badge-96.png",
     image: data.image || undefined,
     tag: data.tag || "sakina-quran",
     renotify: !!data.renotify,
@@ -301,14 +301,14 @@ function kahfEvents(prefs, day, tz, maghribAt, state) {
     out.push({ id: `kahf:${day}`, kind: "soft", at: zonedEpoch(day, cleanTime(kahf.time) || "09:00", tz),
       title: en ? "Sakina · Surah Al-Kahf" : "سكينة قرآن · سورة الكهف",
       body: en ? "Jumu'ah Mubarak. Open Surah Al-Kahf to read it or listen to it." : "جمعة مباركة. افتح سورة الكهف واقرأها أو استمع لها.",
-      url: en ? "/en/surahs/al-kahf/" : "/surahs/al-kahf/", tag: `sakina-kahf-${day}`, actions, data: { kind: "kahf", day }, lang: en ? "en" : "ar" });
+      url: en ? "/AhmedAlsandbad/sakina/preview-seasons-2/en/surahs/al-kahf/" : "/AhmedAlsandbad/sakina/preview-seasons-2/surahs/al-kahf/", tag: `sakina-kahf-${day}`, actions, data: { kind: "kahf", day }, lang: en ? "en" : "ar" });
   }
   const later = state && state.kahfLater;
   if (later && later.day === day && (!maghribAt || later.at < maghribAt)) {
     out.push({ id: `kahf-later:${day}:${later.at}`, kind: "soft", at: later.at,
       title: en ? "Sakina · Surah Al-Kahf reminder" : "سكينة قرآن · تذكير بسورة الكهف",
       body: en ? "There is still time to read Surah Al-Kahf before Maghrib." : "ما زال هناك وقت لقراءة سورة الكهف قبل المغرب.",
-      url: en ? "/en/surahs/al-kahf/" : "/surahs/al-kahf/", tag: `sakina-kahf-${day}`, actions: actions.slice(0, 1), data: { kind: "kahf", day }, lang: en ? "en" : "ar" });
+      url: en ? "/AhmedAlsandbad/sakina/preview-seasons-2/en/surahs/al-kahf/" : "/AhmedAlsandbad/sakina/preview-seasons-2/surahs/al-kahf/", tag: `sakina-kahf-${day}`, actions: actions.slice(0, 1), data: { kind: "kahf", day }, lang: en ? "en" : "ar" });
   }
   return out;
 }
@@ -424,8 +424,8 @@ async function showReminder(event) {
   if (state.fired[event.id]) return { shown: false };
   const result = await calmShow(event.title, {
     body: event.body,
-    icon: "/icon-192.png",
-    badge: "/badge-96.png",
+    icon: "/AhmedAlsandbad/sakina/preview-seasons-2/icon-192.png",
+    badge: "/AhmedAlsandbad/sakina/preview-seasons-2/badge-96.png",
     tag: event.tag,
     renotify: false,
     dir: event.lang === "en" ? "ltr" : "rtl",
@@ -470,13 +470,13 @@ function fastCopy(lang, info) {
   const ard = s => String(s).replace(/\d/g, c => "٠١٢٣٤٥٦٧٨٩"[c]);
   const what = info.reasons.map(k => L[k]).join(en ? " and " : "، و");
   return en
-    ? { title: "Sakina · Fasting tomorrow", body: `Tomorrow, ${FAST_D_EN[info.wd]} ${info.h} ${FAST_M_EN[info.m - 1]}, is ${what}. A sunnah fast if you are able.`, url: "/en/adhkar/" }
+    ? { title: "Sakina · Fasting tomorrow", body: `Tomorrow, ${FAST_D_EN[info.wd]} ${info.h} ${FAST_M_EN[info.m - 1]}, is ${what}. A sunnah fast if you are able.`, url: "/AhmedAlsandbad/sakina/preview-seasons-2/en/adhkar/" }
     : { title: "سكينة قرآن · صيام بكرة", body: `بكرة ${FAST_D[info.wd]} ${ard(info.h)} ${FAST_M[info.m - 1]}: ${what}. صيامه سنة لمن استطاع.`, url: "/#adhkar" };
 }
 function suhoorCopy(lang) {
   return lang === "en"
-    ? { title: "Sakina · Suhoor", body: "Fajr is in 40 minutes. «Take suhoor, for in suhoor there is blessing» (Bukhari 1923, Muslim 1095).", url: "/en/ramadan/" }
-    : { title: "سكينة قرآن · السحور", body: "باقي ٤٠ دقيقة على الفجر. «تسحّروا فإن في السحور بركة» (البخاري ١٩٢٣ ومسلم ١٠٩٥).", url: "/ramadan/" };
+    ? { title: "Sakina · Suhoor", body: "Fajr is in 40 minutes. «Take suhoor, for in suhoor there is blessing» (Bukhari 1923, Muslim 1095).", url: "/AhmedAlsandbad/sakina/preview-seasons-2/en/ramadan/" }
+    : { title: "سكينة قرآن · السحور", body: "باقي ٤٠ دقيقة على الفجر. «تسحّروا فإن في السحور بركة» (البخاري ١٩٢٣ ومسلم ١٠٩٥).", url: "/AhmedAlsandbad/sakina/preview-seasons-2/ramadan/" };
 }
 
 async function checkRemindersNow() {
@@ -501,7 +501,7 @@ async function checkRemindersNow() {
     events.push(en
       ? { kind: "urgent", id: `prayer:${prayer.k}:${day}:${lead}`, at, title: `Sakina · ${prayer.k} prayer`,
           body: lead ? `${lead} minutes left until ${prayer.k} in ${city.city}.` : `It's time for ${prayer.k} prayer in ${city.city}.`,
-          url: "/en/prayer-times/", tag: `sakina-prayer-${prayer.k}-${day}`, lang: "en" }
+          url: "/AhmedAlsandbad/sakina/preview-seasons-2/en/prayer-times/", tag: `sakina-prayer-${prayer.k}-${day}`, lang: "en" }
       : { kind: "urgent", id: `prayer:${prayer.k}:${day}:${lead}`, at, title: `سكينة قرآن · صلاة ${prayer.n}`,
           body: lead ? `متبقي ${ard(lead)} دقائق على صلاة ${prayer.n} في ${city.name}.` : `حان الآن وقت صلاة ${prayer.n} في ${city.name}.`,
           url: "/#prayer", tag: `sakina-prayer-${prayer.k}-${day}`, lang: "ar" });
@@ -510,11 +510,11 @@ async function checkRemindersNow() {
   if (adhkar.morning && adhkar.morning.enabled) events.push({ id: `adhkar:morning:${day}`, at: zonedEpoch(day, adhkar.morning.time || "07:00", city.tz),
     title: en ? "Sakina · Morning adhkar" : "سكينة قرآن · أذكار الصباح",
     body: en ? "It's time for the morning adhkar. Start your day remembering Allah." : "حان وقت أذكار الصباح. ابدأ يومك بذكر الله.",
-    url: en ? "/en/adhkar/morning/" : "/#adhkar", tag: `sakina-adhkar-morning-${day}`, lang: en ? "en" : "ar" });
+    url: en ? "/AhmedAlsandbad/sakina/preview-seasons-2/en/adhkar/morning/" : "/#adhkar", tag: `sakina-adhkar-morning-${day}`, lang: en ? "en" : "ar" });
   if (adhkar.evening && adhkar.evening.enabled) events.push({ id: `adhkar:evening:${day}`, at: zonedEpoch(day, adhkar.evening.time || "18:00", city.tz),
     title: en ? "Sakina · Evening adhkar" : "سكينة قرآن · أذكار المساء",
     body: en ? "It's time for the evening adhkar. Open Sakina and finish your adhkar." : "حان وقت أذكار المساء. افتح سكينة وأكمل أذكارك.",
-    url: en ? "/en/adhkar/evening/" : "/#adhkar", tag: `sakina-adhkar-evening-${day}`, lang: en ? "en" : "ar" });
+    url: en ? "/AhmedAlsandbad/sakina/preview-seasons-2/en/adhkar/evening/" : "/#adhkar", tag: `sakina-adhkar-evening-${day}`, lang: en ? "en" : "ar" });
   const maghrib = cleanTime(timings && timings.Maghrib);
   events.push(...kahfEvents(prefs, day, city.tz, maghrib ? zonedEpoch(day, maghrib, city.tz) : 0, state));
   if (prefs.wird && prefs.wird.enabled) {
@@ -522,7 +522,7 @@ async function checkRemindersNow() {
       title: en ? "Sakina · Your daily wird" : "سكينة قرآن · وردك اليومي",
       body: en ? "It's time for today's Quran wird. Open your weekly plan and read today's portion."
                : "حان وقت وردك اليومي من القرآن. افتح خطتك الأسبوعية واقرأ ورد اليوم.",
-      url: en ? "/en/weekly-wird/" : "/weekly-wird/", tag: `sakina-wird-${day}`, lang: en ? "en" : "ar" });
+      url: en ? "/AhmedAlsandbad/sakina/preview-seasons-2/en/weekly-wird/" : "/AhmedAlsandbad/sakina/preview-seasons-2/weekly-wird/", tag: `sakina-wird-${day}`, lang: en ? "en" : "ar" });
   }
   const fast = prefs.fast || {};
   if (fast.enabled) {
@@ -561,7 +561,7 @@ self.addEventListener("message", event => {
   if (data.type === "SHOW_NOTIFICATION") {
     const p = data.payload || {};
     event.waitUntil(self.registration.showNotification(p.title || "سكينة قرآن", {
-      body: p.body || "", icon: p.icon || "/icon-192.png", badge: p.badge || "/badge-96.png", tag: p.tag || "sakina-local", dir: "rtl", lang: "ar", data: { url: p.url || "/" }
+      body: p.body || "", icon: p.icon || "/AhmedAlsandbad/sakina/preview-seasons-2/icon-192.png", badge: p.badge || "/AhmedAlsandbad/sakina/preview-seasons-2/badge-96.png", tag: p.tag || "sakina-local", dir: "rtl", lang: "ar", data: { url: p.url || "/" }
     }));
   }
 });
