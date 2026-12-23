@@ -75,7 +75,8 @@ def main():
             page = ctx.new_page()
             errs = []
             page.on("pageerror", lambda e, p=path: errs.append({"page": p, "type": "pageerror", "text": str(e)[:300]}))
-            page.on("console", lambda m, p=path: errs.append({"page": p, "type": "console", "text": m.text[:300]}) if m.type == "error" else None)
+            # the Supabase functions only answer the real site's origin, so their CORS errors here are expected
+            page.on("console", lambda m, p=path: errs.append({"page": p, "type": "console", "text": m.text[:300]}) if m.type == "error" and "supabase.co" not in m.text and "ERR_FAILED" not in m.text else None)
             page.on("response", lambda r, p=path: report["failed_requests"].append({"page": p, "status": r.status, "url": r.url}) if r.url.startswith(a.base) and r.status >= 400 else None)
             try:
                 page.goto(url, wait_until="networkidle", timeout=30000)
@@ -92,7 +93,10 @@ def main():
                         or next((x for x in found if x["label"] == b["label"] and x["cls"] == b["cls"]), None)
                     if not match:
                         continue
-                    page.evaluate(ARM_JS)
+                    # what the page changes by itself (timers, rotating dhikr) is not the click's doing
+                    page.evaluate(ARM_JS); time.sleep(SETTLE)
+                    base = page.evaluate("() => window.__qa.m")
+                    page.evaluate("() => { window.__qa.m = 0; }")
                     pages_before = len(ctx.pages)
                     page.locator(f'[data-qa-idx="{match["idx"]}"]').first.click(timeout=3000)
                     time.sleep(SETTLE)
@@ -104,10 +108,22 @@ def main():
                     st = page.evaluate("() => window.__qa ? { m: window.__qa.m, url: location.href, y: scrollY, play: window.__qa.play, open: window.__qa.open, y0: window.__qa.y, u0: window.__qa.url } : null")
                     if st is None:
                         continue  # page reloaded itself
-                    if st["m"] == 0 and st["url"] == st["u0"] and abs(st["y"] - st["y0"]) < 2 and not st["play"] and not st["open"]:
+                    if st["m"] <= base and st["url"] == st["u0"] and abs(st["y"] - st["y0"]) < 2 and not st["play"] and not st["open"]:
                         report["dead"].append({"page": path, **b})
                 except Exception as e:
-                    report["errors"].append({"page": path, "type": "click", "button": b["label"], "text": str(e)[:200]})
+                    msg = str(e)
+                    cover = ""
+                    try:
+                        cover = page.evaluate("""i => { const el = document.querySelector(`[data-qa-idx="${i}"]`); if (!el) return "gone";
+                          el.scrollIntoView({block: "center"}); const r = el.getBoundingClientRect();
+                          const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+                          if (!t || el.contains(t)) return "";
+                          const d = x => x.tagName.toLowerCase() + (x.id ? "#" + x.id : "") + (x.className && typeof x.className === "string" ? "." + x.className.trim().split(/\\s+/).join(".") : "");
+                          let s = d(t); for (let p = t.parentElement, n = 0; p && n < 3; p = p.parentElement, n++) s = d(p) + " > " + s; return s; }""", match["idx"])
+                    except Exception:
+                        pass
+                    why = "covered by " + cover if cover else ("timeout" if "Timeout" in msg else msg.split("\n")[0][:120])
+                    report["errors"].append({"page": path, "type": "click", "button": b["label"], "text": why})
             report["errors"].extend(_uniq(errs))
             page.close()
         br.close()
@@ -121,7 +137,7 @@ def main():
     lines = [f"## UI click QA", f"Pages: {len(report['pages'])}, buttons tried: {sum(report['pages'].values())}",
              f"Dead buttons: {len(report['dead'])}, errors: {len(report['errors'])}, failed same-origin requests: {len(report['failed_requests'])}", ""]
     for d in report["dead"]: lines.append(f"- DEAD {d['page']} :: {d['label']} (#{d['id']} .{d['cls']})")
-    for e in report["errors"]: lines.append(f"- ERROR {e['page']} [{e['type']}] {e.get('button','')} {e['text']}")
+    for e in report["errors"]: lines.append(f"- ERROR {e['page']} [{e['type']}] {e.get('button','')[:40]} :: {e['text'][:160]}")
     for r in report["failed_requests"]: lines.append(f"- {r['status']} {r['page']} {r['url']}")
     text = "\n".join(lines)
     print(text)
