@@ -78,11 +78,13 @@
     if (wd === 4) r.push("thu");
     return r;
   }
-  function nextFast(from) {
+  function nextFast(from, shift) {
+    /* offset counts days from today: shift is how far `from` is past today */
+    shift = shift || 0;
     for (var i = 0; i < 12; i++) {
       var d = addDays(from, i), r = fastReasons(d);
-      if (r === null) return { ramadan: true, offset: i, date: d };
-      if (r.length) return { offset: i, date: d, h: hijri(d), reasons: r };
+      if (r === null) return { ramadan: true, offset: i + shift, date: d };
+      if (r.length) return { offset: i + shift, date: d, h: hijri(d), reasons: r };
     }
     return null;
   }
@@ -165,7 +167,7 @@
     var host = document.getElementById("v-adhkar");
     if (!host || EN) return;
     var old = document.getElementById("seasonCard"); if (old) old.remove();
-    var t = now(), h = hijri(t), s = season(h), today = fastReasons(noon(t)), next = nextFast(addDays(t, 1)), info = ramadanInfo(t);
+    var t = now(), h = hijri(t), s = season(h), today = fastReasons(noon(t)), next = nextFast(addDays(t, 1), 1), info = ramadanInfo(t);
     var html = '<div class="sc-top"><span class="sc-chip">' + (s ? "موسم" : "اليوم") + '</span><span class="sc-date">' + hijriText(h) + '</span></div>';
     if (s) html += '<h3 class="sc-title">' + esc(s.title) + '</h3><p class="sc-q">' + esc(s.q) + '</p><p class="sc-src">' + esc(s.src) + '</p>' + (s.tip ? '<p class="sc-tip">' + esc(s.tip) + '</p>' : "");
     var lines = [];
