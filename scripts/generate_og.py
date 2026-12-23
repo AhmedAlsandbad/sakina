@@ -23,6 +23,7 @@ the committed images exist, via generate_pages.py validation).
 """
 from __future__ import annotations
 
+import io
 import json
 import math
 import re
@@ -177,6 +178,24 @@ def load_fonts():
     return font
 
 
+_MARK = []
+
+
+def brand_mark(height: int = 44):
+    """logo-wordmark-night.svg as an RGBA image, or None without cairosvg / the file."""
+    if not _MARK:
+        try:
+            import cairosvg
+            from PIL import Image
+            svg = (ROOT / "logo-wordmark-night.svg").read_bytes()
+            raw = cairosvg.svg2png(bytestring=svg, output_height=height * 2)
+            im = Image.open(io.BytesIO(raw)).convert("RGBA")
+            _MARK.append(im.resize((round(im.width / 2), height), Image.LANCZOS))
+        except Exception:  # noqa: BLE001 - fall back to the text brand line
+            _MARK.append(None)
+    return _MARK[0]
+
+
 def render(font, eyebrow: str, title: str, sub: str, badge: str):
     from PIL import Image, ImageDraw
 
@@ -236,7 +255,11 @@ def render(font, eyebrow: str, title: str, sub: str, badge: str):
             sub_size -= 4
         center(y + 24, sub, sf, DIM)
 
-    center(H - 124, "سكينة قرآن", font("aref-ruqaa-700-arabic-subset", 36), GOLD)
+    mark = brand_mark()
+    if mark is not None:   # the wordmark (scripts/build_logo.py): the word drawn as an open mushaf
+        img.paste(mark, (int(W / 2 - mark.width / 2), H - 56 - mark.height), mark)
+    else:
+        center(H - 124, "سكينة قرآن", font("aref-ruqaa-700-arabic-subset", 36), GOLD)
     d.text((W / 2, H - 50), "sakinaquran.net", font=font("latin", 22),
            fill=DIM, anchor="ma")
     return img

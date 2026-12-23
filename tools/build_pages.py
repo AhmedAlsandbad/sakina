@@ -60,7 +60,7 @@ FOOTER = re.search(r"<footer>.*?</footer>", index_html, re.S).group(0)
 BOTTOM_NAV = re.search(r'<nav class="tabs-bottom".*?</nav>', index_html, re.S).group(0).replace('href="#', 'href="/#')
 
 HEADER = f'''<header class="top"><div class="wrap">
-  <a class="logo" href="/" aria-label="سكينة قرآن، الصفحة الرئيسية"><span>سكينة</span><img src="/icon.svg?v={V('/icon.svg')}" alt="" width="36" height="36"></a>
+  <a class="logo" href="/" aria-label="سكينة قرآن، الصفحة الرئيسية"><svg class="logo-wm" viewBox="0 0 1600 1280" width="60" height="48" aria-hidden="true" focusable="false"><use href="/logo-wordmark.svg?v={V('/logo-wordmark.svg')}#wm" width="1600" height="1280"/></svg></a>
   <nav class="tabs-top" aria-label="الأقسام">
     <a href="/radio/">الإذاعات</a><a href="/quran/">المصحف</a><a href="/reciters/">القرّاء</a><a href="/surahs/">السور</a><a href="/ruqyah/">الرقية</a><a href="/adhkar/">الأذكار</a><a href="/prayer-times/">الصلاة</a>
   </nav>
