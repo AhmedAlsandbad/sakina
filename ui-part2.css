@@ -1506,3 +1506,50 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--night)
 }
 @media(max-width:380px){html #stations .st{min-height:124px!important;padding:12px!important}html #stations .st h3{font-size:.98rem!important}.scene{min-height:380px;padding:16px 14px 14px}.scene-cards{grid-auto-columns:minmax(136px,1fr)}}
 html #stations [data-st="makkah"]{--arch:#4b5d8f}
+
+/* Icons: one family, Phosphor duotone (MIT), in the tab bar, the header and the home shortcuts
+   (Dec 24, his pick). The soft second layer takes the gold, the outline takes the text colour. */
+svg.ph{flex:none;overflow:visible}
+svg.ph [opacity]{fill:var(--gold);opacity:.32}
+header.top .icon-btn svg.ph{width:22px;height:22px}
+.tabs-bottom a svg.ph{width:24px;height:24px}
+.tabs-bottom a[aria-current] svg.ph [opacity],.tabs-bottom a.on svg.ph [opacity],.tabs-bottom a.active svg.ph [opacity]{opacity:.6}
+.discover-card svg.ph{width:26px;height:26px}
+#themeBtn::before{display:none!important}
+#themeBtn svg.ph-sun{display:none}
+html[data-theme="light"] #themeBtn svg.ph-moon{display:none}
+html[data-theme="light"] #themeBtn svg.ph-sun{display:block!important}
+@media(prefers-color-scheme:light){html:not([data-theme]) #themeBtn svg.ph-moon{display:none}html:not([data-theme]) #themeBtn svg.ph-sun{display:block!important}}
+
+/* Colours on Radix scales (Dec 24, his pick). Each job takes the same step in both modes, so
+   night and day read alike: page = step 1, panels = step 2-3, lines = step 6, quiet text = step 11,
+   main text = step 12. Night uses Radix jade and gold-dark, day uses gold and jade-12 for text.
+   The gold accent stays as tuned for contrast on Dec 23. */
+:root{--panel:#0f2e22;--rule:#1b5745;--ink:#e8e2d9;--dim:#cbb99f}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--panel:#fdfdfc;--rule:#d8d0bf;--ink:#1d3b31;--dim:#71624b}}
+:root[data-theme="light"]{--panel:#fdfdfc;--rule:#d8d0bf;--ink:#1d3b31;--dim:#71624b}
+
+/* Home order like the prayer and Quran apps people already use (Pillars, Muslim Pro, Hallow):
+   the scene and today's times, then the shortcuts, then «continue where you stopped», then the
+   stations, then the radio set, then the day's ayah and the dedication. Order only; the page's
+   text and links stay as they are for search engines. */
+#v-radio:not([hidden]){display:flex;flex-direction:column}
+#v-radio>*{order:50;min-width:0}
+#v-radio>.radio-basmala{order:1}
+#v-radio>.hub{order:2}
+#v-radio>.sakina-home-install{order:3}
+#v-radio>.discover{order:4}
+#v-radio>#resumeRead{order:5}
+#v-radio>#ramadanHome{order:6}
+#v-radio>#stationsHeading{order:7}
+#v-radio>#stations{order:8}
+#v-radio>#hero{order:9;margin-top:18px}
+#v-radio>#ayahDay{order:10}
+#v-radio>.dedication{order:11}
+#v-radio>.friday-card{order:12}
+#v-radio>#radioListHeading{order:20}
+#v-radio>.discover-search{order:21}
+#v-radio>.chips{order:22}
+#v-radio>.list-tools{order:23}
+#v-radio>#radList{order:24}
+#v-radio>#radMore{order:25}
