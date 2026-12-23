@@ -760,7 +760,38 @@ if (iPhoneVolume) {
   });
 }
 
+/* Keyboard shortcuts help: "?" key or header button (adapted from reference apps' shortcuts/FAQ) */
+function showShortcuts() {
+  const en = document.documentElement.lang === "en";
+  let d = $("#shortcutsDlg");
+  if (!d) {
+    d = document.createElement("dialog"); d.id = "shortcutsDlg";
+    d.style.cssText = "border:1px solid var(--rule);border-radius:20px;background:var(--panel);color:var(--ink);padding:22px 24px;max-width:min(92vw,420px);box-shadow:0 24px 60px rgba(0,0,0,.45)";
+    const rows = en
+      ? [["Space","Play / pause"],["← → or J / L","Back / forward 15s"],["N / P","Next / previous"],["M","Mute"],["Esc","Close player sheet"],["?","This help"]]
+      : [["مسافة","تشغيل / إيقاف"],["الأسهم أو J / L","رجوع / تقديم ١٥ ثانية"],["N / P","التالي / السابق"],["M","كتم الصوت"],["Esc","إغلاق شيت البلاير"],["؟","هذه المساعدة"]];
+    d.innerHTML = `<h2 style="margin:0 0 14px;font-size:1.15rem">${en ? "Keyboard shortcuts" : "اختصارات لوحة المفاتيح"}</h2>` +
+      rows.map(r => `<div style="display:flex;justify-content:space-between;gap:18px;padding:7px 0;border-top:1px solid var(--rule)"><kbd style="font:600 .85rem system-ui;background:var(--panel-2);border:1px solid var(--rule);border-radius:8px;padding:2px 9px">${r[0]}</kbd><span>${r[1]}</span></div>`).join("") +
+      `<button type="button" style="margin-top:16px;min-height:44px;width:100%;border-radius:12px;background:var(--gold);color:var(--gold-ink);font-weight:700;border:0;cursor:pointer">${en ? "Close" : "إغلاق"}</button>`;
+    d.querySelector("button").addEventListener("click", () => d.close());
+    d.addEventListener("click", e => { if (e.target === d) d.close(); });
+    document.body.appendChild(d);
+  }
+  if (!d.open) d.showModal();
+}
+(function addShortcutsBtn() {
+  const theme = $("#themeBtn"); if (!theme || $("#shortcutsBtn")) return;
+  const b = document.createElement("button");
+  b.className = "icon-btn"; b.id = "shortcutsBtn"; b.type = "button";
+  b.setAttribute("aria-label", document.documentElement.lang === "en" ? "Keyboard shortcuts" : "اختصارات لوحة المفاتيح");
+  b.title = b.getAttribute("aria-label");
+  b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14.5h10"/></svg>';
+  b.addEventListener("click", showShortcuts);
+  theme.before(b);
+})();
+
 document.addEventListener("keydown", e => {
+  if (e.key === "?" && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); showShortcuts(); return; }
   if (e.code === "Space" && !/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)) { e.preventDefault(); toggle(); return; }
   if (e.key === "Escape") { closeSheet(); return; }
   if (!P.cur || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;

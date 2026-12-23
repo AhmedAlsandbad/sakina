@@ -8,9 +8,9 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5efe0">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071512">
-<link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
-<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
+<link rel="icon" href="/favicon.ico?v=5" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/readex-pro-400-arabic.woff2?v=60d93182" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/aref-ruqaa-700-arabic-subset.woff2?v=c608881c" as="font" type="font/woff2" crossorigin>
@@ -31,7 +31,7 @@
 </head>
 <body class="seo-page">
 <header class="top"><div class="wrap">
-  <a class="logo" href="/" aria-label="سكينة قرآن، الصفحة الرئيسية"><span>سكينة</span><img src="/icon.svg?v=5" alt="" width="36" height="36"></a>
+  <a class="logo" href="/" aria-label="سكينة قرآن، الصفحة الرئيسية"><span>سكينة</span><img src="/icon.svg?v=6" alt="" width="36" height="36"></a>
   <nav class="tabs-top" aria-label="الأقسام"><a href="/radio/">الإذاعات</a><a href="/quran/">المصحف</a><a href="/reciters/">القرّاء</a><a href="/surahs/">السور</a><a href="/ruqyah/">الرقية</a><a href="/adhkar/">الأذكار</a><a href="/prayer-times/">الصلاة</a></nav>
   <div class="hd">
     <a class="chip primary" href="/#radio" style="text-decoration:none">افتح سكينة</a>
@@ -92,6 +92,6 @@ function norm(t){return String(t||"").replace(/[ً-ٰٟـ]/g,"").replace(/[أإ�
 function load(){if(idx)return Promise.resolve(idx);return Promise.all(pages.map(function(u){return fetch(u).then(function(r){return r.ok?r.text():""}).catch(function(){return""})})).then(function(htmls){var seen={},list=[];htmls.forEach(function(h){var d=new DOMParser().parseFromString(h,"text/html");d.querySelectorAll("main a[href^='/']").forEach(function(a){var href=a.getAttribute("href").split("#")[0],t=(a.querySelector("b,strong,h2,h3")||a).textContent.replace(/\s+/g," ").trim();if(!t||seen[href]||href==="/")return;seen[href]=1;list.push({h:href,t:t,n:norm(t)})})});idx=list;return list})}
 f.addEventListener("submit",function(e){e.preventDefault();var w=norm(q.value).split(" ").filter(Boolean);if(!w.length){q.focus();return}out.textContent="جارٍ البحث…";load().then(function(list){var hits=list.filter(function(x){return w.every(function(k){return (x.n+" "+x.h.toLowerCase()).indexOf(k.toLowerCase())>-1})}).slice(0,12);out.innerHTML="";if(!hits.length){out.textContent="لم أجد نتيجة، جرّب كلمة أخرى أو تصفّح الأقسام بالأسفل.";return}hits.forEach(function(x){var a=document.createElement("a");a.href=x.h;a.textContent=x.t;out.appendChild(a)})})});
 try{var m=location.pathname.split("/").filter(Boolean).pop();if(m&&!/\.html?$/i.test(m))q.value=decodeURIComponent(m).replace(/[-_]+/g," ")}catch(e){}})()</script>
-<script src="/seo.js?v=8ac93536" defer></script>
+<script src="/seo.js?v=2ac40b29" defer></script>
 </body>
 </html>
