@@ -849,7 +849,23 @@
     if (e.data && e.data.type === "REMINDERS_CHANGED" && remindersEnabled()) scheduleForeground();
   });
 
-  window.SakinaReminders = { showSettings, schedule: scheduleForeground, getPreferences: getPrefs, refreshBell, buildEvents };
+  /* One prayer's bell on the prayer list (Dec 23). Reminders already on: flip that prayer and resync.
+     Not on yet: open the settings, so permission is asked from the person's own tap. */
+  async function setPrayer(k, on) {
+    const prefs = getPrefs();
+    if (!prefs.enabled || permission() !== "granted") { showSettings(); return null; }
+    if (!PRAYERS.some(p => p.k === k)) return null;
+    prefs.prayers[k] = !!on;
+    savePrefs(prefs);
+    const PWA = window.SakinaPWA;
+    try { await syncRemote(prefs, PWA && PWA.startPushSubscribe ? PWA.startPushSubscribe() : null); } catch (e) {}
+    try { await syncToWorker(prefs); } catch (e) {}
+    scheduleForeground(prefs);
+    track("reminder_prayer_toggle", { prayer: k, on: !!on });
+    toast(on ? T("هيوصلك تنبيه بالصلاة دي", "You'll get a reminder for this prayer") : T("التنبيه للصلاة دي اتقفل", "Reminder for this prayer is off"));
+    return prefs.prayers[k];
+  }
+  window.SakinaReminders = { showSettings, schedule: scheduleForeground, getPreferences: getPrefs, refreshBell, buildEvents, setPrayer };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();
 })();

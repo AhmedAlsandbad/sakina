@@ -1929,7 +1929,8 @@ let adhFavOnly = false;
 const adhFavs = () => store.get("adhFav", []);
 function renderAdhkar() {
   const st = store.get(adhKey(), {}), favs = adhFavs();
-  const items = adhItems().filter(d => !adhFavOnly || favs.includes(d.id));
+  /* starred adhkar come first (Dec 23), the rest keep their order */
+  const items = adhItems().filter(d => !adhFavOnly || favs.includes(d.id)).map((d, i) => [d, i]).sort((x, y) => (favs.includes(y[0].id) - favs.includes(x[0].id)) || x[1] - y[1]).map(x => x[0]);
   if (!items.length) { $("#adhList").innerHTML = `<div class="adh-empty">لا أذكار مفضلة في هذا الوقت بعد — اضغط النجمة على أي ذكر لحفظه هنا.</div>`; adhProgress(st); return; }
   $("#adhList").innerHTML = items.map((d, index) => {
     const n = Math.min(st[d.id] || 0, d.c), txt = period === "e" && d.e ? d.e : d.m;
@@ -2562,7 +2563,9 @@ function renderPrayer() {
   if (!PT) { loadPrayer(true); return; }
   const h = PT.hijri;
   $("#pDate").textContent = `${ard(h.day)} ${h.month.ar} ${ard(h.year)} هـ (تقويم أم القرى) · ${city.name}`;
-  $("#pTimes").innerHTML = PRAYERS.map(p => `<div class="time${p.minor ? " minor" : ""}" data-p="${p.k}"><b>${p.n}</b><span>${to12(PT.t[p.k])}</span></div>`).join("");
+  const rp = window.SakinaReminders && window.SakinaReminders.getPreferences ? window.SakinaReminders.getPreferences() : null;
+  const bellOn = k => !!(rp && rp.enabled && rp.prayers && rp.prayers[k] && "Notification" in window && Notification.permission === "granted");
+  $("#pTimes").innerHTML = PRAYERS.map(p => `<div class="time${p.minor ? " minor" : ""}" data-p="${p.k}"><b>${p.n}</b><span>${to12(PT.t[p.k])}</span>${p.minor ? "" : `<button type="button" class="p-bell" data-pbell="${p.k}" aria-pressed="${bellOn(p.k)}" aria-label="تنبيه صلاة ${p.n}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></button>`}</div>`).join("");
   $("#pNote").textContent = `طريقة الحساب: ${{ 16: "دبي", 5: "الهيئة المصرية العامة للمساحة", 4: "أم القرى", 3: "رابطة العالم الإسلامي", 10: "قطر", 9: "الكويت", 23: "وزارة الأوقاف الأردنية", 21: "المغرب", 19: "الجزائر", 18: "تونس", 15: "لجنة رؤية الهلال العالمية", 2: "ISNA", 12: "فرنسا", 13: "ديانت تركيا", 17: "JAKIM ماليزيا" }[city.method] || ""}${city.school === 1 ? "، وتُحسب صلاة العصر بالمذهب الحنفي" : ""}. التاريخ الهجري بتقويم أم القرى. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي.`;
   tickPrayer();
 }
@@ -2602,11 +2605,27 @@ function tickPrayer() {
     }
     pbar.setAttribute("aria-label", `صلاة ${nx.n} ${inText}، الساعة ${to12(nextTime)}`);
   }
+  /* home: the five prayers in one row, the next one marked (Dec 23) */
+  const hp = $("#hubPrayers");
+  if (hp) hp.querySelectorAll(".hp").forEach(el => {
+    const k = el.dataset.p, t = el.querySelector("span"), v = to12(PT.t[k]);
+    if (t.textContent !== v) t.textContent = v;
+    el.classList.toggle("next", tomorrow ? k === "Fajr" : k === nx.k);
+    el.classList.toggle("past", !tomorrow && mins(PT.t[k]) * 60 <= now);
+  });
   const chip = $("#nextChip"); chip.hidden = false;
   const chipHtml = `<b>${nx.n}</b> ${to12(nextTime)}`;
   if (chip.innerHTML !== chipHtml) chip.innerHTML = chipHtml;
 }
 $("#nextChip").onclick = () => { location.hash = "#prayer"; };
+/* per-prayer bell (Dec 23) */
+$("#pTimes").addEventListener("click", async e => {
+  const b = e.target.closest("[data-pbell]"); if (!b) return;
+  const R = window.SakinaReminders; if (!R || !R.setPrayer) { toast("ثانية واحدة وجرّب تاني"); return; }
+  const want = b.getAttribute("aria-pressed") !== "true";
+  const r = await R.setPrayer(b.dataset.pbell, want);
+  if (r !== null && r !== undefined) b.setAttribute("aria-pressed", String(!!r));
+});
 // Prayer UI ticks are display-only (notifications live in reminders.js / the SW), so they pause
 // while the page is hidden; the visibilitychange handler below refreshes on return.
 setInterval(() => { if (!document.hidden && !$("#v-prayer").hidden) tickPrayer(); }, 1000);
@@ -2772,9 +2791,9 @@ window.sakinaApp = {
   suwar: () => SUWAR
 };
 { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=f2da287a"; document.head.appendChild(l);
-  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=e15ae646"; t.async = true; document.head.appendChild(t); }
+  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=697126ad"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=f3fc16b1"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=da175f90"; h.async = true; document.head.appendChild(h); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
 { const s = document.createElement("script"); s.src = "/season.js?v=7384eb7f"; s.async = true; document.head.appendChild(s); }
 

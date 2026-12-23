@@ -1231,3 +1231,45 @@ html.sakina-ramadan-theme .ramadan-home,html.sakina-ramadan-theme .season-card{b
 @keyframes skFill{from{stroke-dashoffset:var(--c)}}
 @keyframes skSway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
 @keyframes skPop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.25);opacity:1}100%{transform:scale(1)}}
+
+/* ===== Dec 23: home prayer row, shortcuts, resume card, adhkar tab icons, qibla turn, ayah sheet ===== */
+.hub-prayers{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px;text-decoration:none;color:var(--ink)}
+.hub-prayers .hp{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:14px;border:1px solid var(--rule);background:color-mix(in srgb,var(--panel) 80%,transparent);min-width:0}
+.hub-prayers .hp b{font-size:.78rem;font-weight:600;color:var(--dim)}
+.hub-prayers .hp span{font-size:.86rem;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hub-prayers .hp.past{opacity:.62}
+.hub-prayers .hp.next{border-color:color-mix(in srgb,var(--gold) 70%,transparent);background:color-mix(in srgb,var(--gold) 16%,var(--panel));box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 30%,transparent) inset}
+.hub-prayers .hp.next b,.hub-prayers .hp.next span{color:var(--gold)}
+@media (max-width:380px){.hub-prayers .hp span{font-size:.76rem}}
+.discover-tools{margin-top:10px}
+.discover-tools .discover-card{text-decoration:none;color:inherit}
+.resume-read{position:relative}
+.resume-read .rr-body{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.resume-read .rr-kicker{font-size:.76rem;color:var(--dim);font-weight:500}
+.resume-read .rr-title{color:var(--ink);font-size:1rem}
+.resume-read .rr-meta{font-size:.78rem;color:var(--dim);font-weight:500}
+.resume-read .rr-bar{display:block;height:5px;border-radius:5px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden;margin-top:6px}
+.resume-read .rr-bar i{display:block;height:100%;width:0;border-radius:inherit;background:var(--gold)}
+.resume-read .rr-go{flex:none;padding:9px 16px;border-radius:999px;background:var(--gold);color:#16130b;font-weight:700;font-size:.9rem}
+.seg .period-ic{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 4px;border-radius:12px;background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--gold)}
+.seg .period-ic svg{width:20px;height:20px}
+.seg [aria-selected="true"] .period-ic{background:var(--gold);color:#16130b}
+.qb[data-turn="right"] .qb-note b,.qb[data-turn="left"] .qb-note b{color:var(--gold)}
+.qb[data-turn="ok"] .qb-note b{color:var(--ok,#4fbf8a)}
+.ayah-sheet{display:flex;flex-direction:column;gap:10px}
+.ayah-sheet .as-acts{display:flex;flex-wrap:wrap;gap:6px}
+.ayah-sheet .as-acts button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);font:inherit;font-size:.88rem;cursor:pointer}
+.ayah-sheet .as-acts button svg{width:17px;height:17px}
+.ayah-sheet .as-acts button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.ayah-sheet .as-tafsir{margin:0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--gold) 8%,transparent);font-size:.95rem;line-height:1.9;color:var(--ink)}
+.ayah-sheet .as-tafsir small{display:block;color:var(--dim);font-size:.75rem;margin-top:4px}
+.ayah-share-bar.ayah-sheet{flex-direction:column;align-items:stretch;border-radius:20px;padding:12px;gap:8px}
+.ayah-share-bar.ayah-sheet[hidden]{display:none}
+.ayah-share-bar.ayah-sheet .ayah-share-ref{font-weight:700;color:var(--gold)}
+.ayah-share-bar.ayah-sheet .as-tafsir{max-height:28vh;overflow:auto}
+.ayah-share-bar.ayah-sheet .ayah-share-btn{background:var(--gold);color:var(--gold-ink,#1f170b);border-color:transparent;font-weight:700}
+#pTimes .time{position:relative}
+#pTimes .p-bell{position:absolute;top:4px;inset-inline-start:4px;width:32px;height:32px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--dim);cursor:pointer}
+#pTimes .p-bell svg{width:17px;height:17px}
+#pTimes .p-bell[aria-pressed="true"]{color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent)}
+#pTimes .p-bell[aria-pressed="true"] svg{fill:currentColor;fill-opacity:.25}
