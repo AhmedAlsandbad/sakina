@@ -60,8 +60,8 @@
   function savePref() { try { localStorage.setItem("sakinaVerseCard2", JSON.stringify(pref)); } catch (e) {} }
 
   var T = {
-    ar: { titleAyah: "صورة الآية", titleDhikr: "صورة الذكر", wait: "جارٍ تجهيز الصورة…", fail: "تعذّر تجهيز الصورة. حاول مرة أخرى.", share: "مشاركة", whatsapp: "واتساب", x: "X", save: "حفظ الصورة", copy: "نسخ النص", copied: "نُسخ النص", copyFail: "تعذّر النسخ", look: "شكل الصورة", size: "مقاس الصورة", trans: "مع الترجمة الإنجليزية", reciter: "اسم القارئ", close: "إغلاق", hint: "الصورة على جهازك ومفيش حاجة بتترفع. واتساب وX بيشاركوا النص والرابط، والصورة من «مشاركة» أو «حفظ»." },
-    en: { titleAyah: "Ayah image", titleDhikr: "Dhikr image", wait: "Preparing the image…", fail: "Couldn't prepare the image. Please try again.", share: "Share", whatsapp: "WhatsApp", x: "X", save: "Save image", copy: "Copy text", copied: "Text copied", copyFail: "Couldn't copy", look: "Look", size: "Size", trans: "English translation", reciter: "Reciter name", close: "Close", hint: "Made on your device; nothing is uploaded. WhatsApp/X share text + link; use Share/Save for the image." }
+    ar: { video: "فيديو بالصوت", videoWait: "جارٍ تجهيز الفيديو… ", videoReady: "شارك الفيديو", videoSave: "حفظ الفيديو", videoFail: "تعذّر تجهيز الفيديو الآن، الصورة متاحة", titleAyah: "صورة الآية", titleDhikr: "صورة الذكر", wait: "جارٍ تجهيز الصورة…", fail: "تعذّر تجهيز الصورة. حاول مرة أخرى.", share: "مشاركة", whatsapp: "واتساب", x: "X", save: "حفظ الصورة", copy: "نسخ النص", copied: "نُسخ النص", copyFail: "تعذّر النسخ", look: "شكل الصورة", size: "مقاس الصورة", trans: "مع الترجمة الإنجليزية", reciter: "اسم القارئ", close: "إغلاق", hint: "الصورة على جهازك ومفيش حاجة بتترفع. واتساب وX بيشاركوا النص والرابط، والصورة من «مشاركة» أو «حفظ»." },
+    en: { video: "Video with audio", videoWait: "Preparing the video… ", videoReady: "Share video", videoSave: "Save video", videoFail: "Couldn't prepare the video now, the image is ready", titleAyah: "Ayah image", titleDhikr: "Dhikr image", wait: "Preparing the image…", fail: "Couldn't prepare the image. Please try again.", share: "Share", whatsapp: "WhatsApp", x: "X", save: "Save image", copy: "Copy text", copied: "Text copied", copyFail: "Couldn't copy", look: "Look", size: "Size", trans: "English translation", reciter: "Reciter name", close: "Close", hint: "Made on your device; nothing is uploaded. WhatsApp/X share text + link; use Share/Save for the image." }
   };
 
   /* ---------- drawing ---------- */
@@ -608,7 +608,7 @@
     ov.innerHTML = '<div class="vc-sheet" role="dialog" aria-modal="true" aria-labelledby="vcTitle"><div class="vc-top"><h2 id="vcTitle">' + (c.kind === "dhikr" ? t.titleDhikr : t.titleAyah) + '</h2><button type="button" class="vc-x" aria-label="' + t.close + '">×</button></div>' +
       '<div class="vc-frame"><p class="vc-wait" role="status">' + t.wait + '</p><img alt="" hidden></div>' +
       '<div class="vc-opts">' + chips("look", LOOKS, lang) + chips("size", SIZES, lang) + noteChip + '</div>' +
-      '<div class="vc-acts"><button type="button" class="vc-chip vc-main" data-share hidden>' + t.share + '</button><button type="button" class="vc-chip" data-whatsapp>' + t.whatsapp + '</button><button type="button" class="vc-chip" data-x>' + t.x + '</button><button type="button" class="vc-chip" data-save>' + t.save + '</button><button type="button" class="vc-chip" data-copy>' + t.copy + '</button></div>' +
+      '<div class="vc-acts"><button type="button" class="vc-chip vc-main" data-share hidden>' + t.share + '</button><button type="button" class="vc-chip" data-whatsapp>' + t.whatsapp + '</button><button type="button" class="vc-chip" data-x>' + t.x + '</button><button type="button" class="vc-chip" data-save>' + t.save + '</button><button type="button" class="vc-chip" data-copy>' + t.copy + '</button>' + (canVideo(c) ? '<button type="button" class="vc-chip vc-video" data-video>' + t.video + '</button><button type="button" class="vc-chip" data-vsave hidden>' + t.videoSave + '</button>' : "") + '</div>' +
       '<p class="vc-hint">' + t.hint + '</p></div>';
     ov.addEventListener("click", function (e) {
       if (e.target === ov || e.target.closest(".vc-x")) { close(); return; }
@@ -618,6 +618,8 @@
       else if (b.hasAttribute("data-x")) social("x");
       else if (b.hasAttribute("data-save")) save();
       else if (b.hasAttribute("data-copy")) copy();
+      else if (b.hasAttribute("data-video")) video(b);
+      else if (b.hasAttribute("data-vsave")) saveVideo();
       else if (b.hasAttribute("data-note")) { pref.note = !pref.note; if (pref.note) pref.trans = false; syncOptChips(); savePref(); render(); }
       else if (b.hasAttribute("data-trans")) { pref.trans = !pref.trans; if (pref.trans) pref.note = false; syncOptChips(); savePref(); ensureTrans().then(render); }
       else if (b.hasAttribute("data-reciter")) { pref.reciter = !pref.reciter; b.setAttribute("aria-pressed", String(pref.reciter)); savePref(); render(); }
@@ -648,6 +650,7 @@
   function render() {
     if (!ov || !cur) return Promise.resolve();
     var my = ++busy, img = ov.querySelector(".vc-frame img"), wait = ov.querySelector(".vc-wait");
+    resetVideo();
     var cv = draw(cur);
     return new Promise(function (res, rej) { cv.toBlob(function (b) { if (b) res(b); else rej(new Error("blob")); }, "image/png"); }).then(function (b) {
       if (!ov || my !== busy) return;
@@ -706,6 +709,94 @@
       l.onload = res; l.onerror = res; document.head.appendChild(l);
     });
     return sheetP;
+  }
+  /* Ayah video (Mo, Dec 21 «اعملهم كلهم»): the card as it is now, with the
+     ayah recited by Mishary Alafasy (per-ayah audio via api.alquran.cloud),
+     recorded in the browser with MediaRecorder. The first tap prepares the
+     video in real time; sharing waits for a second tap because share sheets
+     need a fresh tap. Nothing is uploaded. */
+  var vBlob = null, vBusy = false;
+  function canVideo(c) {
+    return c && c.kind === "ayah" && c.surah >= 1 && c.ayah >= 1 && typeof MediaRecorder !== "undefined" &&
+      !!HTMLCanvasElement.prototype.captureStream && !!(window.AudioContext || window.webkitAudioContext);
+  }
+  function vType() {
+    var list = ["video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"];
+    for (var i = 0; i < list.length; i++) if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(list[i])) return list[i];
+    return "";
+  }
+  function vFile() {
+    if (!vBlob) return null;
+    var ext = /mp4/.test(vBlob.type) ? "mp4" : "webm";
+    try { return new File([vBlob], (cur.file || "sakina") + "." + ext, { type: vBlob.type.split(";")[0] }); } catch (e) { return null; }
+  }
+  function saveVideo() {
+    var f = vFile(); if (!f) return;
+    var u = URL.createObjectURL(f), a = document.createElement("a"); a.href = u; a.download = f.name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+    fire("ayah_video_save");
+  }
+  function resetVideo() {
+    if (vBusy || !ov) return; vBlob = null;
+    var vb = ov.querySelector("[data-video]"), sv = ov.querySelector("[data-vsave]");
+    if (vb) { vb.textContent = T[cur && cur.lang === "en" ? "en" : "ar"].video; vb.classList.remove("vc-main"); }
+    if (sv) sv.hidden = true;
+  }
+  function video(btn) {
+    if (!cur || vBusy) return;
+    var lang = cur.lang === "en" ? "en" : "ar", t = T[lang];
+    if (vBlob) {
+      var f = vFile();
+      if (f && navigator.canShare && navigator.canShare({ files: [f] }) && navigator.share) {
+        navigator.share({ files: [f], title: cur.title, text: shareText(cur) }).then(function () { fire("ayah_video_share", { method: "native" }); }).catch(function () {});
+      } else saveVideo();
+      return;
+    }
+    vBusy = true; btn.disabled = true; btn.textContent = t.videoWait;
+    var card = cur, AC = window.AudioContext || window.webkitAudioContext, actx = new AC();
+    var fail = function () { vBusy = false; btn.disabled = false; btn.textContent = t.video; if (ov) toast(t.videoFail); try { actx.close(); } catch (e) {} fire("ayah_video_fail"); };
+    fetch("https://api.alquran.cloud/v1/ayah/" + card.surah + ":" + card.ayah + "/ar.alafasy")
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { var u = d && d.data && d.data.audio; if (!u) throw new Error("no audio"); return fetch(u); })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+      .then(function (buf) { return new Promise(function (res, rej) { var p = actx.decodeAudioData(buf, res, rej); if (p && p.then) p.then(res, rej); }); })
+      .then(function (audio) {
+        if (!ov || cur !== card) { fail(); return; }
+        var src = draw(card), sc = Math.min(1, 720 / src.width), W = Math.round(src.width * sc / 2) * 2, H = Math.round(src.height * sc / 2) * 2;
+        var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+        var ctx = cv.getContext("2d"), dur = audio.duration + 0.6, t0 = 0, raf = 0;
+        var frame = function () {
+          var el = t0 ? (actx.currentTime - t0) : 0, k = Math.max(0, Math.min(1, el / dur));
+          ctx.globalAlpha = 1; ctx.drawImage(src, 0, 0, W, H);
+          if (el < 0.5) { ctx.globalAlpha = 1 - el / 0.5; ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+          var bw = W * 0.5, bx = (W - bw) / 2, by = H - Math.max(14, H * 0.018);
+          ctx.fillStyle = "rgba(201,154,69,.25)"; ctx.fillRect(bx, by, bw, 4);
+          ctx.fillStyle = "#c99a45"; ctx.fillRect(bx + bw * (1 - k), by, bw * k, 4); /* fills right to left */
+          btn.textContent = t.videoWait + (lang === "en" ? Math.round(k * 100) + "%" : ard(Math.round(k * 100)) + "٪");
+          raf = requestAnimationFrame(frame);
+        };
+        frame();
+        var dest = actx.createMediaStreamDestination(), node = actx.createBufferSource();
+        node.buffer = audio; node.connect(dest);
+        var stream = cv.captureStream(30); dest.stream.getAudioTracks().forEach(function (tr) { stream.addTrack(tr); });
+        var type = vType(), chunks = [], rec;
+        try { rec = new MediaRecorder(stream, type ? { mimeType: type, videoBitsPerSecond: 2500000 } : undefined); } catch (e) { cancelAnimationFrame(raf); fail(); return; }
+        rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+        rec.onstop = function () {
+          cancelAnimationFrame(raf); try { actx.close(); } catch (e) {}
+          vBusy = false;
+          if (!chunks.length || !ov) { fail(); return; }
+          vBlob = new Blob(chunks, { type: rec.mimeType || type || "video/webm" });
+          btn.disabled = false; btn.textContent = t.videoReady; btn.classList.add("vc-main");
+          var sv = ov.querySelector("[data-vsave]"); if (sv) sv.hidden = false;
+          fire("ayah_video", { seconds: Math.round(audio.duration) });
+        };
+        (actx.resume ? actx.resume() : Promise.resolve()).then(function () {
+          rec.start(250); t0 = actx.currentTime; node.start();
+          setTimeout(function () { try { rec.state !== "inactive" && rec.stop(); } catch (e) {} }, dur * 1000);
+        });
+      })
+      .catch(fail);
   }
   function open(c) {
     if (!c || !c.text) return;

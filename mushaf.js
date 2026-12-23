@@ -36,6 +36,12 @@
     get: function (k, d) { try { var v = localStorage.getItem("sakina:" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
     set: function (k, v) { try { localStorage.setItem("sakina:" + k, JSON.stringify(v)); } catch (e) {} }
   };
+  /* «أيامك مع القرآن»: one mark per local day (same key as app-core.js). */
+  var markDay = function () {
+    var d = new Date(), k = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    var days = store.get("qdays", []); if (!Array.isArray(days)) days = [];
+    if (days[days.length - 1] !== k) { days.push(k); store.set("qdays", days.slice(-120)); }
+  };
   var clamp = function (n) { return Math.min(604, Math.max(1, n | 0)); };
   var pageUrl = function (n) { return "/mushaf/pages/p" + String(n).padStart(3, "0") + ".webp"; };
 
@@ -187,7 +193,7 @@
     if (bmLabel) bmLabel.textContent = marked ? T("الشريط هنا", "Bookmarked") : T("ضع شريطًا", "Add bookmark");
     var count = $("#mrMarksCount");
     if (count) { count.hidden = !bookmarks.length; count.textContent = ar(bookmarks.length); }
-    store.set("mushafPage", cur);
+    store.set("mushafPage", cur); markDay();
     store.set("lastRead", null); /* a newer mushaf page wins over an older ayah on the home link */
     try { history.replaceState(null, "", BASE + (HOST ? "?embed=1&page=" : "?page=") + cur); } catch (e) {}
     trackWird();
@@ -466,7 +472,7 @@
   function loadCard() {
     if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
     return cardP || (cardP = new Promise(function (res, rej) {
-      var t = document.createElement("script"); t.src = "/verse-card.js?v=c62047f5"; t.async = true;
+      var t = document.createElement("script"); t.src = "/verse-card.js?v=a34869ae"; t.async = true;
       t.onload = function () { window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card")); };
       t.onerror = function () { cardP = null; rej(new Error("card")); };
       document.head.appendChild(t);

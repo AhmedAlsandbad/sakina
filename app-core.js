@@ -898,7 +898,7 @@ const loadPlayerText = () => {
     }
     playerTextLoading = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-text.js?v=820cace5"; s.dataset.sakinaPlayerText = "1";
+      s.src = "/player-text.js?v=9225c121"; s.dataset.sakinaPlayerText = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     }).catch(e => { playerTextLoading = null; throw e; });
@@ -1774,7 +1774,17 @@ function playSura(n) {
   store.set("lastQueue", { moshaf: m.id, rec: rec.id, recName: rec.name, server: m.server, files: m.files, list: m.list, names });
   play(queue[m.list.indexOf(n)], queue, m.list.indexOf(n));
 }
-P.onTrack = it => { if (it.moshaf) { store.set("lastQ:" + it.moshaf, it.n); store.set("lastRec", { rec: it.rec, moshaf: it.moshaf }); } };
+/* «أيامك مع القرآن» (streaks): one mark per local day when a surah plays, a
+   mushaf page opens or an ayah is read; home-hub.js shows the count. */
+window.sakinaMarkDay = function () {
+  try {
+    const d = new Date(), k = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    const days = store.get("qdays", []);
+    if (days[days.length - 1] === k) return;
+    days.push(k); store.set("qdays", days.slice(-120));
+  } catch (e) {}
+};
+P.onTrack = it => { if (it.moshaf) { store.set("lastQ:" + it.moshaf, it.n); store.set("lastRec", { rec: it.rec, moshaf: it.moshaf }); window.sakinaMarkDay(); } };
 $("#suraList").onclick = e => { const b = e.target.closest("[data-sura]"); if (b) playSura(+b.dataset.sura); };
 $("#playFrom1").onclick = () => playSura(curMoshaf.list[0]);
 $("#resumeBtn").onclick = e => playSura(+e.currentTarget.dataset.sura);
@@ -1936,7 +1946,7 @@ let verseCardP = null;
 function verseCard() {
   if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
   return verseCardP || (verseCardP = new Promise((res, rej) => {
-    const t = document.createElement("script"); t.src = "/verse-card.js?v=c62047f5"; t.async = true;
+    const t = document.createElement("script"); t.src = "/verse-card.js?v=a34869ae"; t.async = true;
     t.onload = () => window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card"));
     t.onerror = () => { verseCardP = null; rej(new Error("card")); };
     document.head.appendChild(t);
@@ -2748,9 +2758,9 @@ window.sakinaApp = {
   suwar: () => SUWAR
 };
 { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=f2da287a"; document.head.appendChild(l);
-  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=ee656a7b"; t.async = true; document.head.appendChild(t); }
+  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=1b7708ac"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=420b4864"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=af7ad5bd"; h.async = true; document.head.appendChild(h); }
 
 /* boot */
 /* Don't force "#radio" into a clean URL: radio is the default view, so a

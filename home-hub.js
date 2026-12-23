@@ -59,6 +59,7 @@
   document.addEventListener("sakina:ayahselect", function (e) {
     var d = e.detail || {}; if (!d.surah || !d.ayah) return;
     store.set("lastRead", { s: +d.surah, a: +d.ayah, t: Date.now() });
+    if (window.sakinaMarkDay) window.sakinaMarkDay();
   });
   (function resumeRead() {
     /* index.html already shows «كمّل القراءة من صفحة N» before first paint;
@@ -71,6 +72,28 @@
     if (copy) copy.innerHTML = 'كمّل من آخر آية: <b>سورة ' + esc(NAMES[last.s - 1]) + ' · ' + ard(last.a) + '</b>';
     rr.hidden = false;
     rr.addEventListener("click", function () { app.track && app.track("resume_reading", { from: "home" }); });
+  })();
+
+  /* «أيامك مع القرآن» (Mo, Dec 21 «اعملهم كلهم»): days in a row with a surah
+     heard, a mushaf page opened or an ayah read, plus the last 7 days. Shown
+     under the resume link only once there is at least one day. */
+  (function quranDays() {
+    var rr = document.getElementById("resumeRead"); if (!rr || document.getElementById("qdaysCard")) return;
+    var days = store.get("qdays", []); if (!Array.isArray(days) || !days.length) return;
+    var set = {}; days.forEach(function (k) { set[k] = 1; });
+    var key = function (d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+    var back = function (n) { var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - n); return d; };
+    var start = set[key(back(0))] ? 0 : (set[key(back(1))] ? 1 : -1), streak = 0;
+    if (start >= 0) while (set[key(back(start + streak))]) streak++;
+    var month = 0; for (var i = 0; i < 30; i++) if (set[key(back(i))]) month++;
+    var dayNames = ["أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"], dots = "";
+    for (var j = 6; j >= 0; j--) { var dd = back(j), on = !!set[key(dd)];
+      dots += '<span class="qd-dot' + (on ? " on" : "") + (j === 0 ? " today" : "") + '" title="' + dayNames[dd.getDay()] + '"><i></i><small>' + dayNames[dd.getDay()].slice(0, 1) + '</small></span>'; }
+    var head = streak > 1 ? ard(streak) + " أيام متتالية" : streak === 1 ? (start === 0 ? "اليوم الأول، واصل غدًا" : "واصل اليوم لتستمر السلسلة") : "ابدأ من اليوم";
+    var el = document.createElement("section");
+    el.id = "qdaysCard"; el.className = "qdays-card"; el.setAttribute("aria-label", "أيامك مع القرآن");
+    el.innerHTML = '<div class="qd-txt"><b>أيامك مع القرآن</b><span>' + head + ' · ' + ard(month) + ' من آخر ٣٠ يومًا</span></div><div class="qd-week" aria-hidden="true">' + dots + '</div>';
+    rr.insertAdjacentElement("afterend", el);
   })();
 
   /* 3. Ayah of the day: a fixed list of short, self-contained ayat, one per day. */

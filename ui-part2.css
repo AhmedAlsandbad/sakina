@@ -1141,3 +1141,18 @@ body #v-quran.q-searching>:is(.mushaf-entry,#khatmaCard,#offlineCard){display:no
 
 /* search state: hide reciter count and lone favourites chip */
 #v-quran.q-searching .sh .count,#v-quran.q-searching #recFavOnly:not([aria-pressed="true"]){display:none!important}
+
+/* «أيامك مع القرآن» card under the resume link (home-hub.js). */
+.qdays-card{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 0;padding:12px 14px;border-radius:18px;background:var(--panel);border:1px solid color-mix(in srgb,var(--gold) 22%,var(--rule))}
+.qdays-card .qd-txt{display:flex;flex-direction:column;min-width:0}
+.qdays-card .qd-txt b{font-size:.95rem;color:var(--ink)}
+.qdays-card .qd-txt span{font-size:.78rem;color:var(--dim);line-height:1.6}
+.qd-week{display:flex;gap:5px;flex:none;direction:rtl}
+.qd-dot{display:flex;flex-direction:column;align-items:center;gap:3px}
+.qd-dot i{width:14px;height:14px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--gold) 45%,var(--rule));background:transparent}
+.qd-dot.on i{background:var(--gold);border-color:var(--gold)}
+.qd-dot.today i{box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 20%,transparent)}
+.qd-dot small{font-size:.62rem;color:var(--dim);line-height:1}
+@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .qd-dot.on.today i{animation:qdPop .5s var(--ease-out,ease-out) both}}
+@keyframes qdPop{0%{transform:scale(.6)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+@media (max-width:380px){.qd-dot small{display:none}.qd-dot i{width:12px;height:12px}}
