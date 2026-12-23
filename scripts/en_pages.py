@@ -1600,7 +1600,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
         trail=[HOME_TRAIL, (None, "Ramadan")],
         links=[("/en/prayer-times/", "Prayer times"), ("/en/mushaf/", "Madinah Mushaf"),
                ("/en/adhkar/", "Daily adhkar")],
-        head_extra=['<script src="/ramadan.js?v={{v:/ramadan.js}}" defer></script>'],
+        head_extra=['<script src="/ramadan.js?v={{v:/ramadan.js}}" defer></script>', '<script src="/season.js?v={{v:/season.js}}" defer></script>'],
         sitemap={"lastmod": WAVE2_LASTMOD, "priority": "0.8"}))
 
     # Home

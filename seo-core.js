@@ -309,6 +309,10 @@
     s.src = "/ramadan.js?v=42f25da5";
     s.defer = true;
     document.head.appendChild(s);
+    const c = document.createElement("script");
+    c.src = "/season.js?v=7384eb7f";
+    c.defer = true;
+    document.head.appendChild(c);
   }
 
   // Station cards on /radio/: one shared live-stream player, toggled per card.

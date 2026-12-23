@@ -1,5 +1,5 @@
 // Sakina Quran service worker: app shell, Web Push and reminder checks.
-const V = "sakina-06177907";
+const V = "sakina-0d19c5cf";
 // Runtime and font caches keep their names across releases so a deploy does not wipe them.
 const RT = "sakina-rt";
 const RT_MAX = 150;
@@ -16,16 +16,16 @@ const SHELL = [
   "/offline.html",
   "/app.bundle.css?v=6311c8d9",
   "/seo.bundle.css?v=7d44c698",
-  "/ui-part2.css?v=ba2760dc",
+  "/ui-part2.css?v=188e2be4",
   "/data.js?v=6f34d5f1",
-  "/app.js?v=1ba1a9ce",
-  "/app-core.js?v=70ef7138",
-  "/app-loader.js?v=9fb84326",
-  "/seo.js?v=dd60e628",
-  "/seo-core.js?v=16e7866f",
+  "/app.js?v=3dd565cd",
+  "/app-core.js?v=b60e8082",
+  "/app-loader.js?v=bfc44a7c",
+  "/seo.js?v=040ac48f",
+  "/seo-core.js?v=78954470",
   "/analytics.js?v=11a73d1b",
   "/pwa.js?v=05730c54",
-  "/reminders.js?v=6cdf3028",
+  "/reminders.js?v=8e324023",
   "/push-config.js?v=15781e39",
   "/fonts/readex-pro-400-arabic.woff2?v=60d93182",
   "/fonts/aref-ruqaa-700-arabic-subset.woff2?v=c608881c",
@@ -438,6 +438,47 @@ async function showReminder(event) {
   if (result.shown) await markReminderFired(event.id, await reminderState());
   return result;
 }
+/* Fasting reminders (Dec 23): the night before a sunnah fast (Monday,
+   Thursday, the White Days 13-15, Arafah, Tasu'a and Ashura), and in
+   Ramadan a suhoor reminder 40 minutes before Fajr. No reminder for the
+   two Eids, the days of Tashreeq or the last two days of Sha'ban
+   (Bukhari 1914). Umm al-Qura calendar, same as the rest of Sakina. */
+const FAST_HF = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn", { timeZone: "UTC", year: "numeric", month: "numeric", day: "numeric" });
+const FAST_M = ["محرم", "صفر", "ربيع الأول", "ربيع الآخر", "جمادى الأولى", "جمادى الآخرة", "رجب", "شعبان", "رمضان", "شوال", "ذو القعدة", "ذو الحجة"];
+const FAST_M_EN = ["Muharram", "Safar", "Rabi al-Awwal", "Rabi al-Akhir", "Jumada al-Ula", "Jumada al-Akhirah", "Rajab", "Sha'ban", "Ramadan", "Shawwal", "Dhu al-Qa'dah", "Dhu al-Hijjah"];
+const FAST_D = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+const FAST_D_EN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+function fastInfo(dayKey) {
+  const d = new Date(`${dayKey}T12:00:00Z`), p = {};
+  FAST_HF.formatToParts(d).forEach(x => { if (x.type !== "literal") p[x.type] = +x.value; });
+  const m = p.month, h = p.day, wd = d.getUTCDay();
+  if (m === 9) return { ramadan: true, m, h, wd };
+  if ((m === 10 && h === 1) || (m === 12 && h >= 10 && h <= 13) || (m === 8 && h >= 29)) return null;
+  const r = [];
+  if (m === 12 && h === 9) r.push("arafah");
+  if (m === 1 && h === 9) r.push("tasua");
+  if (m === 1 && h === 10) r.push("ashura");
+  if (h >= 13 && h <= 15) r.push("white");
+  if (wd === 1) r.push("mon");
+  if (wd === 4) r.push("thu");
+  return r.length ? { reasons: r, m, h, wd } : null;
+}
+function fastCopy(lang, info) {
+  const en = lang === "en";
+  const L = en ? { white: "one of the White Days", mon: "a Monday", thu: "a Thursday", arafah: "the Day of Arafah", tasua: "the 9th of Muharram", ashura: "the Day of Ashura" }
+    : { white: "من الأيام البيض", mon: "يوم اثنين", thu: "يوم خميس", arafah: "يوم عرفة", tasua: "يوم تاسوعاء", ashura: "يوم عاشوراء" };
+  const ard = s => String(s).replace(/\d/g, c => "٠١٢٣٤٥٦٧٨٩"[c]);
+  const what = info.reasons.map(k => L[k]).join(en ? " and " : "، و");
+  return en
+    ? { title: "Sakina · Fasting tomorrow", body: `Tomorrow, ${FAST_D_EN[info.wd]} ${info.h} ${FAST_M_EN[info.m - 1]}, is ${what}. A sunnah fast if you are able.`, url: "/en/adhkar/" }
+    : { title: "سكينة قرآن · صيام بكرة", body: `بكرة ${FAST_D[info.wd]} ${ard(info.h)} ${FAST_M[info.m - 1]}: ${what}. صيامه سنة لمن استطاع.`, url: "/#adhkar" };
+}
+function suhoorCopy(lang) {
+  return lang === "en"
+    ? { title: "Sakina · Suhoor", body: "Fajr is in 40 minutes. «Take suhoor, for in suhoor there is blessing» (Bukhari 1923, Muslim 1095).", url: "/en/ramadan/" }
+    : { title: "سكينة قرآن · السحور", body: "باقي ٤٠ دقيقة على الفجر. «تسحّروا فإن في السحور بركة» (البخاري ١٩٢٣ ومسلم ١٠٩٥).", url: "/ramadan/" };
+}
+
 async function checkRemindersNow() {
   const prefs = await getJson(PREF_URL, null);
   if (!prefs || !prefs.enabled) return;
@@ -482,6 +523,16 @@ async function checkRemindersNow() {
       body: en ? "It's time for today's Quran wird. Open your weekly plan and read today's portion."
                : "حان وقت وردك اليومي من القرآن. افتح خطتك الأسبوعية واقرأ ورد اليوم.",
       url: en ? "/en/weekly-wird/" : "/weekly-wird/", tag: `sakina-wird-${day}`, lang: en ? "en" : "ar" });
+  }
+  const fast = prefs.fast || {};
+  if (fast.enabled) {
+    const next = new Date(`${day}T12:00:00Z`); next.setUTCDate(next.getUTCDate() + 1);
+    const info = fastInfo(next.toISOString().slice(0, 10));
+    if (info && !info.ramadan) events.push({ kind: "soft", id: `fast:${day}`, at: zonedEpoch(day, cleanTime(fast.time) || "21:00", city.tz), ...fastCopy(en ? "en" : "ar", info), tag: `sakina-fast-${day}`, lang: en ? "en" : "ar" });
+  }
+  if (fast.suhoor) {
+    const info = fastInfo(day), fajr = cleanTime(timings && timings.Fajr);
+    if (info && info.ramadan && fajr) events.push({ kind: "urgent", id: `suhoor:${day}`, at: zonedEpoch(day, fajr, city.tz) - 40 * 60000, ...suhoorCopy(en ? "en" : "ar"), tag: `sakina-suhoor-${day}`, lang: en ? "en" : "ar" });
   }
   for (const reminder of events) {
     if (now >= reminder.at && now - reminder.at <= grace) await showReminder(reminder);

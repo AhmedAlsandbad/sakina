@@ -27,6 +27,7 @@ function validPreferences(p: unknown) {
     adhkar: typeof x.adhkar === "object" && x.adhkar ? x.adhkar : {},
     kahf: validKahf(x.kahf),
     wird: validWird(x.wird),
+    fast: validFast(x.fast),
     // Language of the reminder texts: the language of the pages the person saved them on.
     lang: x.lang === "en" ? "en" : "ar",
     // Coordinates are stored only for «موقعي الحالي» (city "geo"), validated
@@ -60,6 +61,13 @@ function validWird(w: unknown) {
   const x = (w && typeof w === "object" ? w : {}) as Record<string, unknown>;
   const time = typeof x.time === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(x.time) ? x.time : "08:00";
   return { enabled: x.enabled === true, time };
+}
+// Fasting reminders (Dec 2026): the night before a sunnah fast, and suhoor in
+// Ramadan. Opt-in, like the wird.
+function validFast(f: unknown) {
+  const x = (f && typeof f === "object" ? f : {}) as Record<string, unknown>;
+  const time = typeof x.time === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(x.time) ? x.time : "21:00";
+  return { enabled: x.enabled === true, time, suhoor: x.suhoor === true };
 }
 // "Read later" from the Kahf notification: accepted only for the next 12 hours.
 function validKahfLater(v: unknown) {
