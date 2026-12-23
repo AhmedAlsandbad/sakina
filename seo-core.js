@@ -38,7 +38,7 @@
   const SURAH_SLUGS = ["al-fatiha","al-baqarah","aal-e-imran","an-nisa","al-maidah","al-anam","al-araf","al-anfal","at-tawba","yunus","hud","yusuf","ar-rad","ibrahim","al-hijr","an-nahl","al-isra","al-kahf","maryam","taha","al-anbiya","al-hajj","al-muminun","an-nur","al-furqan","ash-shuara","an-naml","al-qasas","al-ankabut","ar-rum","luqman","as-sajdah","al-ahzab","saba","fatir","ya-sin","as-saffat","sad","az-zumar","ghafir","fussilat","ash-shura","az-zukhruf","ad-dukhan","al-jathiyah","al-ahqaf","muhammad","al-fath","al-hujurat","qaf","adh-dhariyat","at-tur","an-najm","al-qamar","ar-rahman","al-waqiah","al-hadid","al-mujadila","al-hashr","al-mumtahanah","as-saff","al-jumuah","al-munafiqun","at-taghabun","at-talaq","at-tahrim","al-mulk","al-qalam","al-haqqah","al-maarij","nuh","al-jinn","al-muzzammil","al-muddaththir","al-qiyamah","al-insan","al-mursalat","an-naba","an-naziat","abasa","at-takwir","al-infitar","al-mutaffifin","al-inshiqaq","al-buruj","at-tariq","al-ala","al-ghashiyah","al-fajr","al-balad","ash-shams","al-layl","ad-duha","ash-sharh","at-tin","al-alaq","al-qadr","al-bayyinah","az-zalzalah","al-adiyat","al-qariah","at-takathur","al-asr","al-humazah","al-fil","quraysh","al-maun","al-kawthar","al-kafirun","an-nasr","al-masad","al-ikhlas","al-falaq","an-nas"];
   let verseCardP = null;
   const loadVerseCard = () => window.sakinaVerseCard ? Promise.resolve(window.sakinaVerseCard) : verseCardP || (verseCardP = new Promise((res, rej) => {
-    const t = document.createElement("script"); t.src = "/verse-card.js?v=150dfb75"; t.async = true;
+    const t = document.createElement("script"); t.src = "/AhmedAlsandbad/sakina/preview-fix-quran-2/verse-card.js?v=150dfb75"; t.async = true;
     t.onload = () => window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card"));
     t.onerror = () => { verseCardP = null; rej(new Error("card")); };
     document.head.appendChild(t);
@@ -110,7 +110,7 @@
       }
       set("loading"); a.play().catch(() => retry());
       if (window.sakinaTrack) window.sakinaTrack("play", { content_type: live ? "station_page" : "surah_page", item_name: title, page: location.pathname });
-      if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title, artist: SITE_NAME, artwork: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
+      if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title, artist: SITE_NAME, artwork: [{ src: "/AhmedAlsandbad/sakina/preview-fix-quran-2/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
     });
 
     /* On an individual reciter/surah page, use the provider's actual surah list.
@@ -168,12 +168,12 @@
           number = n; src = base + String(n).padStart(3, "0") + ".mp3";
           // Share must follow the surah actually playing, not the page's
           // canonical (advance swaps audio in place). Hub page always exists.
-          a.dataset.sharePath = (EN ? "/en/surahs/" : "/surahs/") + SURAH_SLUGS[n - 1] + "/";
+          a.dataset.sharePath = (EN ? "/AhmedAlsandbad/sakina/preview-fix-quran-2/en/surahs/" : "/AhmedAlsandbad/sakina/preview-fix-quran-2/surahs/") + SURAH_SLUGS[n - 1] + "/";
           title = SURAH + (names[n] || ard(n)) + (reciterName ? BY + reciterName : "");
           next.textContent = NEXT; retried = false;
           if (current && current !== a) current.pause(); current = a;
           a.pause(); a.src = src; a.load(); update(); set("loading");
-          if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title, artist: reciterName, artwork: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
+          if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title, artist: reciterName, artwork: [{ src: "/AhmedAlsandbad/sakina/preview-fix-quran-2/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
           a.play().catch(() => retry());
         } finally { advancing = false; }
       }
@@ -299,18 +299,18 @@
 
   if (/^\/(en\/)?prayer-times\//.test(location.pathname) && document.getElementById("status") && document.getElementById("times")) {
     const s = document.createElement("script");
-    s.src = "/prayer-page.js?v=a5ae1790";
+    s.src = "/AhmedAlsandbad/sakina/preview-fix-quran-2/prayer-page.js?v=a5ae1790";
     s.defer = true;
     document.head.appendChild(s);
   }
 
-  if (/^\/ramadan\/?$/.test(location.pathname) && document.getElementById("ramadanApp")) {
+  if (/[^n]\/ramadan\/(index\.html)?$/.test(location.pathname) && document.getElementById("ramadanApp")) {
     const s = document.createElement("script");
-    s.src = "/ramadan.js?v=42f25da5";
+    s.src = "/AhmedAlsandbad/sakina/preview-fix-quran-2/ramadan.js?v=42f25da5";
     s.defer = true;
     document.head.appendChild(s);
     const c = document.createElement("script");
-    c.src = "/season.js?v=cf214e11";
+    c.src = "/AhmedAlsandbad/sakina/preview-fix-quran-2/season.js?v=cf214e11";
     c.defer = true;
     document.head.appendChild(c);
   }
@@ -471,7 +471,7 @@
     document.body.appendChild(bar);
     requestAnimationFrame(() => bar.classList.add("in"));
     paint("idle");
-    if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title: h.title || SITE_NAME, artist: SITE_NAME, artwork: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
+    if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title: h.title || SITE_NAME, artist: SITE_NAME, artwork: [{ src: "/AhmedAlsandbad/sakina/preview-fix-quran-2/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
     go().catch(() => paint("idle"));
     if (window.sakinaTrack) window.sakinaTrack("listening_handoff", { from: h.from, page: location.pathname, live: !!h.live });
   })();
