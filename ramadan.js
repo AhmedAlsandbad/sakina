@@ -1,5 +1,5 @@
 "use strict";
-/* /ramadan/: today's suhoor and iftar times for a chosen city, and a 30-juz
+/* /ramadan/: today's prayer times (imsak/iftar in Ramadan), the month's Ramadan timetable, and a 30-juz
    khatma plan whose progress stays on this device (no account). */
 (() => {
   const root = document.getElementById("ramadanApp");
@@ -30,7 +30,11 @@
     "doha": { name: "الدوحة", nameEn: "Doha", lat: 25.3108807, lng: 51.5081812, method: 10, tz: "Asia/Qatar" },
     "kuwait-city": { name: "مدينة الكويت", nameEn: "Kuwait City", lat: 29.3796532, lng: 47.9734174, method: 9, tz: "Asia/Kuwait" }
   };
-  const SLOTS = [["Imsak", "الإمساك", "Imsak"], ["Fajr", "الفجر", "Fajr"], ["Maghrib", "الإفطار (المغرب)", "Iftar (Maghrib)"], ["Isha", "العشاء", "Isha"]];
+  // In Ramadan the day's card is imsak/iftar; before it, it is today's prayer times with prayer
+  // names, so it never reads as the Ramadan timetable (that is the «إمساكية رمضان» table below).
+  const FAST_SLOTS = [["Imsak", "الإمساك", "Imsak"], ["Fajr", "الفجر", "Fajr"], ["Maghrib", "الإفطار (المغرب)", "Iftar (Maghrib)"], ["Isha", "العشاء", "Isha"]];
+  const DAY_SLOTS = [["Fajr", "الفجر", "Fajr"], ["Sunrise", "الشروق", "Sunrise"], ["Maghrib", "المغرب", "Maghrib"], ["Isha", "العشاء", "Isha"]];
+  let SLOTS = DAY_SLOTS;
 
   const status = document.getElementById("rmStatus");
   const times = document.getElementById("rmTimes");
@@ -94,17 +98,57 @@
       const d = j && j.data;
       if (!d || !d.timings) throw new Error("invalid-response");
       hijri = d.date && d.date.hijri;
+      SLOTS = hijri && hijri.month && +hijri.month.number === 9 ? FAST_SLOTS : DAY_SLOTS;
       const hText = hijri ? (EN ? `${hijri.day} ${hijri.month && hijri.month.en ? hijri.month.en : ""} ${hijri.year} AH (Umm al-Qura calendar)` : `${ar(hijri.day)} ${hijri.month && hijri.month.ar ? hijri.month.ar : ""} ${ar(hijri.year)} هـ (تقويم أم القرى)`) : "";
-      status.textContent = (hText ? hText + " · " : "") + (EN ? "Today's times in " + cfg.nameEn : "مواعيد اليوم في " + cfg.name);
+      const fasting = SLOTS === FAST_SLOTS;
+      status.textContent = (hText ? hText + " · " : "") + (fasting ? (EN ? "Imsak and iftar today in " + cfg.nameEn : "الإمساك والإفطار النهارده في " + cfg.name) : (EN ? "Today's prayer times in " + cfg.nameEn : "مواقيت الصلاة النهارده في " + cfg.name));
       times.innerHTML = SLOTS.map(([k, n, ne]) => `<div class="time" data-p="${k}"><b>${EN ? ne : n}</b><span>${to12(d.timings[k])}</span><small class="left" aria-live="off"></small></div>`).join("");
       timings = d.timings;
       markNext();
       renderToday();
+      loadImsakiya();
     } catch (e) {
       status.textContent = T("تعذّر تحميل المواعيد الآن.", "Couldn't load the times right now.");
       times.innerHTML = EN ? '<div class="empty">Check your connection, then <button class="link-btn" id="rmRetry" type="button">try again</button></div>' : '<div class="empty">تحقق من الاتصال ثم <button class="link-btn" id="rmRetry" type="button">أعد المحاولة</button></div>';
       const b = document.getElementById("rmRetry");
       if (b) b.onclick = loadTimes;
+    }
+  }
+
+  /* ---------- Ramadan timetable («إمساكية رمضان») ----------
+     The whole month for the chosen city from AlAdhan's Hijri calendar (Umm al-Qura dates), so
+     it is apart from today's prayer times above. Dates stay "expected" until the moon sighting. */
+  const RM_YEAR = 1448;
+  const imsakBox = document.getElementById("rmImsak");
+  const imsakCache = {};
+  const dmy = g => { const [d, m, y] = String(g || "").split("-").map(Number); return d ? new Date(Date.UTC(y, m - 1, d)) : null; };
+  const dayLabel = dt => dt ? new Intl.DateTimeFormat(EN ? "en-GB" : "ar-EG", { timeZone: "UTC", weekday: "short", day: "numeric", month: "short" }).format(dt) : "";
+  async function loadImsakiya() {
+    if (!imsakBox) return;
+    const k = key, cfg = CITIES[k];
+    imsakBox.innerHTML = `<p class="muted">${T("جارٍ تحميل إمساكية " + cfg.name + "…", "Loading the " + cfg.nameEn + " timetable…")}</p>`;
+    try {
+      let days = imsakCache[k];
+      if (!days) {
+        const r = await fetch(`https://api.aladhan.com/v1/hijriCalendar/${RM_YEAR}/9?latitude=${cfg.lat}&longitude=${cfg.lng}&method=${cfg.method}`, { headers: { Accept: "application/json" } });
+        if (!r.ok) throw new Error(String(r.status));
+        const j = await r.json();
+        days = imsakCache[k] = (j && j.data) || [];
+        if (!days.length) throw new Error("empty");
+      }
+      if (k !== key) return;
+      const p = cityParts(cfg), todayIso = `${p.day}-${p.month}-${p.year}`;
+      const rows = days.map(d => {
+        const t = d.timings, g = d.date && d.date.gregorian, h = d.date && d.date.hijri;
+        const isToday = g && g.date === todayIso;
+        return `<tr${isToday ? ' class="rm-now" aria-current="date"' : ""}><th scope="row">${ar(h ? +h.day : "")}<small>${dayLabel(dmy(g && g.date))}</small></th><td>${to12(t.Imsak)}</td><td>${to12(t.Fajr)}</td><td>${to12(t.Maghrib)}</td><td>${to12(t.Isha)}</td></tr>`;
+      }).join("");
+      imsakBox.innerHTML = `<div class="rm-imsak-wrap"><table class="rm-imsak-table"><caption>${T("إمساكية رمضان " + ar(RM_YEAR) + " هـ في " + cfg.name, "Ramadan " + RM_YEAR + " AH timetable for " + cfg.nameEn)}</caption>`
+        + `<thead><tr><th scope="col">${T("رمضان", "Day")}</th><th scope="col">${T("الإمساك", "Imsak")}</th><th scope="col">${T("الفجر", "Fajr")}</th><th scope="col">${T("الإفطار", "Iftar")}</th><th scope="col">${T("العشاء", "Isha")}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    } catch (e) {
+      if (k !== key) return;
+      imsakBox.innerHTML = `<p class="muted">${T("تعذّر تحميل الإمساكية الآن.", "Couldn't load the timetable right now.")} <button class="link-btn" type="button" id="rmImsakRetry">${T("حاول تاني", "Try again")}</button></p>`;
+      const b = document.getElementById("rmImsakRetry"); if (b) b.onclick = loadImsakiya;
     }
   }
 

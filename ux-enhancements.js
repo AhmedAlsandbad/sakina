@@ -301,16 +301,28 @@
     const box = document.createElement("div"); box.id = "sakinaUpdatePrompt"; box.className = "sakina-ux-update";
     box.setAttribute("role", "region");
     box.setAttribute("aria-label", "تحديث سكينة");
-    box.innerHTML = `<b>تحديث جديد لسكينة</b><div class="sakina-ux-update-actions"><button class="primary" type="button">تحديث الآن</button><button class="secondary" type="button">لاحقًا</button></div>`;
+    box.innerHTML = `<b>تحديث جاهز</b><div class="sakina-ux-update-actions"><button class="primary" type="button">حدّث دلوقتي</button><button class="secondary" type="button">بعدين</button></div>`;
     const [yes, no] = box.querySelectorAll("button");
-    yes.addEventListener("click", () => { reloadOnControllerChange = true; if (reg.waiting) reg.waiting.postMessage({ type: "SKIP_WAITING" }); else location.reload(); });
+    yes.addEventListener("click", () => { reloadOnControllerChange = true; markUpdated(); if (reg && reg.waiting) reg.waiting.postMessage({ type: "SKIP_WAITING" }); else location.reload(); });
     no.addEventListener("click", () => box.remove());
     const main = $("main");
     if (main) main.before(box); else document.body.prepend(box);
   }
 
+  /* One message per state (Dec 23): «تحديث جاهز» with «حدّث دلوقتي» while the new version waits
+     for a reload, then «تم التحديث» once after it, which fades like any toast. Before, a second
+     listener in app-core.js and this one both spoke on the same update. */
+  const UPDATED_KEY = "sakina:just-updated";
+  function markUpdated() { try { sessionStorage.setItem(UPDATED_KEY, "1"); } catch (e) {} }
+  function announceUpdated() {
+    let was = false;
+    try { was = sessionStorage.getItem(UPDATED_KEY) === "1"; sessionStorage.removeItem(UPDATED_KEY); } catch (e) {}
+    if (was) setTimeout(() => toast("تم التحديث"), 400);
+  }
   async function setupUpdates() {
     if (!("serviceWorker" in navigator)) return;
+    announceUpdated();
+    const hadController = !!navigator.serviceWorker.controller;
     try {
       const reg = await navigator.serviceWorker.ready;
       if (reg.waiting) showUpdate(reg);
@@ -320,7 +332,8 @@
       });
       navigator.serviceWorker.addEventListener("controllerchange", () => {
         if (reloadOnControllerChange) { location.reload(); return; }
-        toast("تم تحديث سكينة لأحدث نسخة");
+        // the new version took over by itself; this page still runs the old code until a reload
+        if (hadController) showUpdate(reg);
       });
       setTimeout(() => reg.update().catch(() => {}), 5000);
     } catch (e) {}
