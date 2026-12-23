@@ -223,7 +223,10 @@
         await navigator.clipboard.writeText(shareText() + "\n" + url);
         doneEl.textContent = L("تم نسخ رابط السبحة", "Tasbih link copied");
       }
-    } catch (e) { /* share sheet dismissed */ }
+    } catch (e) {
+      /* share sheet dismissed, or copying not allowed: show the link so it can still be shared */
+      if (!(e && e.name === "AbortError")) doneEl.textContent = L("انسخ الرابط وشاركه: ", "Copy and share the link: ") + url;
+    }
     track("tasbih_share");
   });
   $("#tbWa").addEventListener("click", () => track("tasbih_share_whatsapp"));
@@ -231,7 +234,8 @@
   $("#tbCustom").addEventListener("submit", e => {
     e.preventDefault();
     const v = $("#tbCustomText").value.trim().slice(0, 120);
-    if (!v) return;
+    /* an empty «استخدمه» used to do nothing: point to the box instead */
+    if (!v) { const inp = $("#tbCustomText"); inp.focus(); inp.placeholder = L("اكتب الذكر هنا الأول", "Write the dhikr here first"); inp.classList.remove("tb-nudge"); void inp.offsetWidth; inp.classList.add("tb-nudge"); return; }
     S.dhikr = v; S.count = 0; S.seq = null;
     $("#tbCustomText").value = "";
     save(); paint(); tapBtn.focus();

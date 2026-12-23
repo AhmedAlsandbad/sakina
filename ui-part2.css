@@ -1168,6 +1168,12 @@ html #v-quran .rec-cell .rec-open .rec-open-tx{display:inline}
 .rec-acts .link-chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--rule));background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--gold);font:700 .78rem/1 var(--f-body);cursor:pointer;white-space:nowrap}
 .rail-showall{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:var(--row-gap) 0 4px;border-radius:var(--row-r);border:1px dashed var(--rule);background:none;color:var(--gold);font:700 .9rem/1 var(--f-body);cursor:pointer}
 @media (max-width:380px){html #v-quran .rec-cell .rec-acts{flex-direction:column;gap:4px}html #v-quran .rec-cell .rec-open,.rec-acts .link-chip{min-height:34px}}
+/* Quran tab: the sticky filter bar was two rows (favourites, then filters) and hid the first
+   reciter rows while scrolling; it is one scrolling row now */
+#qPick>.list-tools{flex-wrap:nowrap!important;align-items:center;overflow-x:auto;scrollbar-width:none;padding-bottom:6px}
+#qPick>.list-tools::-webkit-scrollbar{display:none}
+#qPick>.list-tools>#recFilters{flex:none!important;flex-wrap:nowrap!important;overflow:visible!important;-webkit-mask-image:none;mask-image:none;margin:0!important}
+#qPick>.list-tools>#recFavOnly{flex:none;order:2;margin:0!important}
 /* the reciter ⇄ radio chips on list rows (radios list and the Quran tab) */
 .fav-row>.link-chip{margin-inline:4px;flex:none;align-self:center;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--rule));background:transparent;color:var(--gold);font:700 .78rem/1 var(--f-body);cursor:pointer;white-space:nowrap}
 .rec-radio-chip{margin-inline-start:6px}
