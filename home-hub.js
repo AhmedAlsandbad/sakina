@@ -113,12 +113,42 @@
     var sc = document.getElementById("hubScene"); if (!sc) return;
     var SKY = { Fajr: "isha", Asr: "day", Maghrib: "asr", Isha: "maghrib" };
     var hp = document.getElementById("hubPrayers");
+    var touring = false;
     function sky() {
+      if (touring) return;
       var n = hp && hp.querySelector(".hp.next"); if (!n) return;
       var k = n.dataset.p, v = k === "Dhuhr" ? (new Date().getHours() < 7 ? "fajr" : "duha") : SKY[k];
       if (v && sc.dataset.sky !== v) sc.dataset.sky = v;
     }
     if (hp) { sky(); new MutationObserver(sky).observe(hp, { subtree: true, attributes: true, attributeFilter: ["class"] }); }
+    /* Interactive (Dec 24, his ask): the hills and the sun move a little with the finger or
+       the mouse and with scrolling; a tap on the sky runs through the day's skies and comes back
+       to now; at night a star falls on a tap, and now and then on its own. Reduced motion: still. */
+    var still = document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var tourEl = document.getElementById("sceneTour");
+    var NAMES_SKY = { fajr: "الفجر", duha: "الضحى", day: "الظهر", asr: "العصر", maghrib: "المغرب", isha: "الليل" };
+    function shoot() { if (still || sc.dataset.sky !== "isha") return; sc.classList.remove("shooting"); void sc.offsetWidth; sc.classList.add("shooting"); setTimeout(function () { sc.classList.remove("shooting"); }, 1200); }
+    function tour() {
+      if (touring) return; touring = true; shoot();
+      var back = sc.dataset.sky, seq = ["fajr", "duha", "day", "asr", "maghrib", "isha"], i = 0;
+      sc.classList.add("touring");
+      (function step() {
+        if (i < seq.length) { sc.dataset.sky = seq[i]; if (tourEl) tourEl.textContent = NAMES_SKY[seq[i]]; i++; setTimeout(step, still ? 700 : 950); return; }
+        sc.dataset.sky = back; touring = false; sky();
+        setTimeout(function () { sc.classList.remove("touring"); }, 400);
+      })();
+      if (app && app.track) app.track("scene_tour");
+    }
+    sc.addEventListener("click", function (e) { if (e.target.closest("a,button,input,label")) return; tour(); });
+    if (!still) {
+      var raf = 0, px = 0, py = 0;
+      var put = function () { raf = 0; sc.style.setProperty("--px", px.toFixed(3)); sc.style.setProperty("--py", py.toFixed(3)); };
+      var ask = function () { if (!raf) raf = requestAnimationFrame(put); };
+      sc.addEventListener("pointermove", function (e) { var r = sc.getBoundingClientRect(); px = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - .5) * 2)); ask(); }, { passive: true });
+      sc.addEventListener("pointerleave", function () { px = 0; ask(); }, { passive: true });
+      addEventListener("scroll", function () { py = Math.max(0, Math.min(1, scrollY / 420)); ask(); }, { passive: true });
+      setInterval(function () { if (!document.hidden && Math.random() < .5) shoot(); }, 18000);
+    }
     var bar = document.getElementById("prayerBarText"), pt = document.getElementById("scPrayerTx"), pc = document.getElementById("scPrayer");
     function prayer() {
       if (!bar || !pt) return;
