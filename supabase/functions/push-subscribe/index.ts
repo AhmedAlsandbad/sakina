@@ -127,6 +127,8 @@ async function health(origin: string | null) {
   const db = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
   const subs = await db.from("push_subscriptions").select("endpoint,p256dh,auth,expiration_time,preferences,timezone,locale,enabled,failure_count,updated_at,last_seen_at").limit(0);
   const cfg = await db.from("push_server_config").select("vapid_public_key,vapid_private_key,vapid_subject,cron_secret").eq("id", "primary").maybeSingle();
+  const enabled = await db.from("push_subscriptions").select("endpoint", { count: "exact", head: true }).eq("enabled", true);
+  const newest = await db.from("push_subscriptions").select("updated_at").order("updated_at", { ascending: false }).limit(1).maybeSingle();
   const last = await db.from("push_reminder_deliveries").select("sent_at").eq("status", "sent").order("sent_at", { ascending: false }).limit(1).maybeSingle();
   const c = cfg.data as Record<string, string> | null;
   const subject = c && typeof c.vapid_subject === "string" ? c.vapid_subject : "";
@@ -140,6 +142,10 @@ async function health(origin: string | null) {
     cron_secret: !!(c && c.cron_secret),
     deliveries_table: last.error ? `error ${last.error.code || ""}` : "ok",
     last_sent_at: last.data ? (last.data as Record<string, string>).sent_at || null : null,
+    // How many devices are registered, and when the newest registered or refreshed: enough to see
+    // whether a phone's registration reached the server, without any subscription data.
+    devices_enabled: enabled.error ? null : enabled.count ?? 0,
+    newest_device_at: newest.data ? (newest.data as Record<string, string>).updated_at || null : null,
   };
   return new Response(JSON.stringify(out), { status: 200, headers: cors(origin) });
 }
