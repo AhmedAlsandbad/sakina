@@ -1217,10 +1217,16 @@ $("#radSearch").addEventListener("input", debounce(() => { radShown = 12; render
 $("#radSearch").addEventListener("input", debounce(e => { const q = e.target.value.trim(); if (q.length > 1) track("search", { area: "radio" }); }, 1500));
 $("#radMore").onclick = () => { radShown += 60; renderRadios(); };
 $("#radFavOnly").onclick = e => { radioFavOnly = !radioFavOnly; e.currentTarget.setAttribute("aria-pressed", radioFavOnly); radShown = 12; renderRadios(); };
-$("#recFavOnly").onclick = e => { recFavOnly = !recFavOnly; e.currentTarget.setAttribute("aria-pressed", recFavOnly); recShown = 25; renderRecs(); };
+$("#recFavOnly").onclick = e => { recFavOnly = !recFavOnly; e.currentTarget.setAttribute("aria-pressed", recFavOnly); recShown = 25; renderRecs(); animateRecList(); };
 if ($("#recFilters")) $("#recFilters").onclick = e => { const b = e.target.closest("[data-rec-filter]"); if (!b) return;
   recFilter = b.dataset.recFilter; $$("#recFilters .chip").forEach(c => c.setAttribute("aria-pressed", String(c === b)));
-  recShown = 25; renderRecs(); };
+  recShown = 25; renderRecs(); animateRecList(); track("reciter_filter", { filter: recFilter }); };
+/* a short staggered fade so a filter change is seen to happen */
+function animateRecList() {
+  const el = $("#recList"); if (!el) return;
+  el.classList.remove("rec-anim"); void el.offsetWidth; el.classList.add("rec-anim");
+  [...el.querySelectorAll(".fav-row,.rail-item")].slice(0, 14).forEach((n, i) => n.style.setProperty("--i", i));
+}
 $("#radList").onclick = e => { const f = e.target.closest("[data-fav-kind]"); if (f) { toggleFavorite(f.dataset.favKind, f.dataset.favId); if (f.dataset.favKind === "station") { const tile = $("#stations").querySelector(`[data-fav-kind="station"][data-fav-id="${CSS.escape(f.dataset.favId)}"]`); const s = STATIONS.find(x => x.id === f.dataset.favId); if (tile && s) tile.outerHTML = favoriteButton("station", s.id, s.full); } renderRadios(); return; } const st = e.target.closest("[data-fav-station]"); if (st) { const s = STATIONS.find(x => x.id === st.dataset.favStation); if (s) { store.set("lastStation", s.id); if (P.cur && P.cur.key === "st:" + s.id) toggle(); else play(stationItem(s)); } return; } const b = e.target.closest("[data-rad]"); if (!b) return;
   const r = RADIOS.find(x => String(x.id) === b.dataset.rad);
   if (P.cur && P.cur.key === "rad:" + r.id) { toggle(); return; }
@@ -1445,7 +1451,10 @@ const surahSub = r => {
 /* Shelves hide while searching or filtering favorites, exactly like the
    calm-voices shelf always has: search results are the whole catalogue. */
 function updateShelfVisibility() {
-  const searching = !!norm($("#recSearch").value) || recFavOnly;
+  /* a filter chip (full mushaf, selected recitations, pioneers) shows the
+     filtered list too: before Dec 23 it filtered a list that stayed hidden
+     until «كل القرّاء» was pressed, so the chips looked dead */
+  const searching = !!norm($("#recSearch").value) || recFavOnly || recFilter !== "all";
   /* Lighter first screen (Mo, Dec 21): only the great reciters show until
      «كل القرّاء» is pressed; search and favorites always show the full list. */
   const qp = $("#qPick"); qp.classList.toggle("q-searching", searching);

@@ -1116,6 +1116,9 @@ html .rec-cell>.rec-card{flex:1 1 auto;width:100%;position:relative;cursor:point
 .rec-open:active{transform:scale(.9)}
 /* lighter Quran screen: the rest of the catalogue waits behind «كل القرّاء» */
 #qPick:not(.q-all):not(.q-searching) :is(#pioneersShelf,#picksShelf,#calmShelf,#recList,#recMore,#shelfCredits){display:none!important}
+/* filter chips and favorites: the list fades in row by row (Dec 23) */
+@keyframes recIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){#recList.rec-anim :is(.fav-row,.rail-item){animation:recIn .34s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--i,14) * 28ms)}}
 .all-recs{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;margin:6px 0 14px;padding:12px 16px;border:1px solid var(--rule);border-radius:16px;background:var(--card,transparent);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;transition:border-color .2s,transform .16s var(--ease-out,ease-out)}
 .all-recs small{color:var(--dim);font-weight:400}
 .all-recs:active{transform:scale(.98)}
