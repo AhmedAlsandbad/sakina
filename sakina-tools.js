@@ -750,7 +750,8 @@
       c.type = "button"; c.id = "tasbihCard";
       c.innerHTML = '<span class="st-launch-ic">' + IC.beads + '</span><span class="st-launch-copy"><b>السبحة</b><small>عدّاد للتسبيح والاستغفار مع تسبيح ما بعد الصلاة</small></span><span class="st-launch-go" aria-hidden="true">‹</span>';
       c.onclick = open;
-      view.insertBefore(c, view.firstChild);
+      var sc = $("#seasonCard");  /* the season card (season.js) stays on top */
+      view.insertBefore(c, sc && sc.parentNode === view ? sc.nextSibling : view.firstChild);
     }
     return { mount: mount, open: open };
   })();
