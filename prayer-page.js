@@ -49,7 +49,7 @@
 
   const parts = location.pathname.split("/").filter(Boolean);
   const key = parts[parts.indexOf("prayer-times") + 1] || "";
-  // English pages (/en/prayer-times/...) reuse this script with English labels.
+  // English pages (/AhmedAlsandbad/sakina/preview-compete-6/en/prayer-times/...) reuse this script with English labels.
   const EN = document.documentElement.lang === "en";
   const cfg = cfgs[key];
   if (!cfg) return;
