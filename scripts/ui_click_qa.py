@@ -125,6 +125,11 @@ def main():
     for r in report["failed_requests"]: lines.append(f"- {r['status']} {r['page']} {r['url']}")
     text = "\n".join(lines)
     print(text)
+    if os.environ.get("GITHUB_ACTIONS"):
+        # one annotation holds the whole report, so it can be read from the check run
+        enc = text.replace("%", "%25").replace("\r", "").replace("\n", "%0A")
+        for i in range(0, len(enc), 3500):
+            print(f"::notice title=UI click QA {i // 3500 + 1}::{enc[i:i + 3500]}")
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         open(os.environ["GITHUB_STEP_SUMMARY"], "a").write(text + "\n")
     found = report["dead"] or report["errors"] or report["failed_requests"]
