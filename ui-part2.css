@@ -1363,3 +1363,20 @@ html .rec-card .rec-play-badge+b{margin-top:2px}
    white text, 3.4:1. A darker second gold keeps every gradient at 5.6:1 or more. */
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--gold-2:#8a5c0e}}
 :root[data-theme="light"]{--gold-2:#8a5c0e}
+/* Dec 23 (design review): on a 390px phone the English header ran 20px past the edge and cut
+   «العربية». Keyboard shortcuts mean nothing on a touch screen, and the English header drops
+   its install button on phones (the browser's own install prompt and the share-sheet cover it),
+   so the language switch always shows in full and the other buttons keep their 44px. */
+@media (hover:none) and (pointer:coarse){#shortcutsBtn{display:none!important}}
+@media (max-width:480px){
+  html[lang="en"] header.top #installBtn{display:none!important}
+  header.top .hd{gap:5px}
+  header.top .lang-switch{padding:0 10px!important;flex:none}
+}
+.seo-share.seo-share-after{margin:-4px 0 16px}
+/* Dec 23 (design review): tap targets under 44px */
+.surah-tafsir-details>summary,.monthly-shell>summary{min-height:44px;display:flex;align-items:center}
+.seo-content .card>a:first-child{min-height:44px;display:flex;align-items:center}
+.rm-grid .rm-open{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
+#mrRestart{min-height:44px}
+html body #sheet.sk2 .grab>svg,html body #sheet.sk2 .sk-share{width:48px;height:48px}

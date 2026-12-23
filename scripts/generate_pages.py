@@ -818,7 +818,16 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
     if not en:
         main_html = FACTS_RE.sub(lambda m: m.group(0).translate(AR_DIGITS), main_html)
     if main_html.count("</h1>") == 1:
-        main_html = main_html.replace("</h1>", "</h1>" + (SHARE_ROW_EN if en else SHARE_ROW), 1)
+        share = SHARE_ROW_EN if en else SHARE_ROW
+        t = main_html.find('id="times"')
+        end = main_html.find("</section>", t) if t >= 0 else -1
+        if end >= 0:
+            # prayer city pages: people come for the times, so the times come first and the
+            # share row follows them (Dec 23 design review)
+            end += len("</section>")
+            main_html = main_html[:end] + share.replace('class="seo-share"', 'class="seo-share seo-share-after"', 1) + main_html[end:]
+        else:
+            main_html = main_html.replace("</h1>", "</h1>" + share, 1)
         main_html = add_surah_cta(main_html, page["path"], en)
         main_html = add_surah_find(main_html, page["path"], en)
     return ("\n".join(head) + "\n" + assets + extra + "</head>\n"
