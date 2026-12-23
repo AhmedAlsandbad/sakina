@@ -97,6 +97,19 @@ def main() -> int:
                     entry["off_screen_full"] = page.evaluate(OFF_JS)
                 except Exception as e:  # noqa: BLE001
                     entry["full_error"] = str(e)[:200]
+            if path == "/ramadan/":
+                time.sleep(4)
+                entry["ramadan"] = page.evaluate("""() => ({ status: (document.getElementById("rmStatus") || {}).textContent,
+                  live: [...document.querySelectorAll("#rmTimes .time b")].map(b => b.textContent),
+                  rows: document.querySelectorAll(".rm-imsak-table tbody tr").length,
+                  first: ((document.querySelector(".rm-imsak-table tbody tr") || {}).innerText || "").replace(/\\s+/g, " "),
+                  box: ((document.getElementById("rmImsak") || {}).innerText || "").slice(0, 120) })""")
+            if path == "/surahs/al-kahf/":
+                page.evaluate("() => { const d = document.querySelector('.surah-tafsir-details'); if (d) d.open = true; }")
+                time.sleep(4)
+                entry["tafsir"] = page.evaluate("""() => ({ items: document.querySelectorAll(".surah-tafsir-list li").length,
+                  first: ((document.querySelector(".surah-tafsir-list li") || {}).textContent || "").slice(0, 80),
+                  status: (document.querySelector(".surah-tafsir-status") || {}).textContent })""")
             report[path] = entry
         br.close()
     text = json.dumps(report, ensure_ascii=False)
