@@ -823,6 +823,7 @@
     }
     const s = deviceState();
     const state = s === "on" ? "on" : s === "off" ? "" : "warn";
+    btn.dataset.bell = s === "on" ? "on" : s === "off" ? "off" : "warn"; // the off state gets a slash across the bell (Dec 23)
     let badge = btn.querySelector(".sakina-bell-badge");
     if (!state) { if (badge) badge.remove(); }
     else {

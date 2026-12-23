@@ -140,6 +140,9 @@ async function getJSON(url, cacheKey, maxAgeH) {
 }, { timeout: 6000 });
 
 const monogram = name => (name.replace(/^(ال)/, "").trim()[0] || "");
+/* A real face when we have a verified photo, otherwise nothing: the single-letter circles read
+   as a template (Dec 23, «مفيش فيه روح»). */
+const recFace = id => (id && REC_PHOTOS[id]) ? `<span class="medal av av-photo"><img src="/reciters/photos/${REC_PHOTOS[id]}.webp" alt="" loading="lazy" decoding="async" width="44" height="44"></span>` : "";
 const avatarHue = id => [152, 168, 38, 196, 130, 24, 180, 46][Math.abs(+id || 0) % 8];
 const CHECK_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="اكتمل"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 const IC = {
@@ -1258,7 +1261,7 @@ function renderRadios() {
   const stationRows = favoriteStations.map(s => `<div class="fav-row"><button class="item" data-key="st:${esc(s.id)}" data-fav-station="${esc(s.id)}" aria-label="تشغيل ${esc(s.full)}"><span class="t"><b>${esc(s.full)}</b><small><span class="live-dot" aria-hidden="true"></span>${esc(s.tag)} · بث مباشر</small></span><span class="ic pi">${IC.play}</span></button>${favoriteButton("station", s.id, s.full)}</div>`).join("");
   const radioRow = r => `
     <div class="fav-row"><button class="item" data-key="rad:${r.id}" data-rad="${r.id}" aria-label="تشغيل إذاعة ${esc(r.search || r.name)}">
-      <span class="medal av" style="--h:${avatarHue(r.id)}">${esc(monogram(r.name.replace(/^(إذاعة|اذاعة)\s+/, "")))}</span>
+      ${recFace(REC_BY_RAD.get(String(r.id)))}
       <span class="t"><b>${esc(r.name)}</b><small><span class="live-dot" aria-hidden="true"></span>${RAD_KIND[radioCategory(r.name)]}${r.variant ? ` <span class="variant">${esc(r.variant)}</span>` : ""}</small></span><span class="ic pi">${IC.play}</span>
     </button>${REC_BY_RAD.has(String(r.id)) ? `<button type="button" class="link-chip" data-rad-mushaf="${REC_BY_RAD.get(String(r.id))}" aria-label="مصحف ${esc(r.name)} كاملًا">المصحف</button>` : ""}${favoriteButton("radio", r.id, r.search || r.name)}</div>`;
   let rowsHtml = "";
@@ -1796,7 +1799,7 @@ function renderRecs() {
     const types = [...new Set(ms.map(m => m.type).filter(Boolean))];
     const surahs = Math.max(...ms.map(m => m.list.length));
     return `<div class="fav-row"><button class="item" data-rec="${r.id}" aria-label="فتح مصحف ${esc(r.name)}">
-      <span class="medal av" style="--h:${avatarHue(r.id)}">${esc(monogram(r.name))}</span>
+      ${recFace(r.id)}
       <span class="t"><b>${esc(r.name)}</b><small>حفص عن عاصم · ${ard(surahs)} سورة${types.map(t => ` <span class="variant">${esc(t)}</span>`).join("")}</small></span>${IC.arrow}</button>${RAD_BY_REC.has(r.id) ? `<button type="button" class="link-chip" data-rec-radio="${RAD_BY_REC.get(r.id).id}" aria-label="تشغيل إذاعة ${esc(r.name)}"><span class="live-dot" aria-hidden="true"></span>الإذاعة</button>` : ""}${favoriteButton("reciter", r.id, r.name)}</div>`;
   };
   let html = "";
@@ -2929,7 +2932,7 @@ window.sakinaApp = {
 { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=f2da287a"; document.head.appendChild(l);
   const t = document.createElement("script"); t.src = "/sakina-tools.js?v=541356a7"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=da175f90"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=23ca0fcb"; h.async = true; document.head.appendChild(h); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
 { const s = document.createElement("script"); s.src = "/season.js?v=cf214e11"; s.async = true; document.head.appendChild(s); }
 

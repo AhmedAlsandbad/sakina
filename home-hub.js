@@ -82,7 +82,7 @@
      under the resume link only once there is at least one day. */
   (function quranDays() {
     var rr = document.getElementById("resumeRead"); if (!rr || document.getElementById("qdaysCard")) return;
-    var days = store.get("qdays", []); if (!Array.isArray(days) || !days.length) return;
+    var days = store.get("qdays", []); if (!Array.isArray(days) || days.length < 2) return; // a first day alone is not news (Dec 23)
     var set = {}; days.forEach(function (k) { set[k] = 1; });
     var key = function (d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
     var back = function (n) { var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - n); return d; };
@@ -91,7 +91,7 @@
     var month = 0; for (var i = 0; i < 30; i++) if (set[key(back(i))]) month++;
     var dayNames = ["أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"], dots = "";
     for (var j = 6; j >= 0; j--) { var dd = back(j), on = !!set[key(dd)];
-      dots += '<span class="qd-dot' + (on ? " on" : "") + (j === 0 ? " today" : "") + '" title="' + dayNames[dd.getDay()] + '"><i></i><small>' + "حنثرخجس".charAt(dd.getDay()) + '</small></span>'; }
+      dots += '<span class="qd-dot' + (on ? " on" : "") + (j === 0 ? " today" : "") + '" title="' + dayNames[dd.getDay()] + '"><i></i></span>'; }
     var head = streak > 1 ? ard(streak) + " أيام متتالية" : streak === 1 ? (start === 0 ? "اليوم الأول، واصل غدًا" : "واصل اليوم لتستمر السلسلة") : "ابدأ من اليوم";
     var el = document.createElement("section");
     el.id = "qdaysCard"; el.className = "qdays-card"; el.setAttribute("aria-label", "أيامك مع القرآن");
@@ -192,9 +192,9 @@
     function paint() {
       document.querySelectorAll("#stations [data-st]").forEach(function (b) {
         var sp = b.querySelector(".st-count");
-        if (!sp) { sp = document.createElement("span"); sp.className = "st-count"; var sm = b.querySelector("small"); if (sm) sm.after(sp); else b.appendChild(sp); }
+        if (!sp) { sp = document.createElement("span"); sp.className = "st-count"; var sm = b.querySelector("small"); if (sm) sm.appendChild(sp); else b.appendChild(sp); } // inside the note line, so it never wraps into its own column (Dec 23)
         var n = counts && counts[b.dataset.st] || 0;
-        sp.hidden = !n; sp.textContent = n ? ard(n) + " " + word(n) : "";
+        sp.hidden = !n; sp.textContent = n ? " · " + ard(n) + " " + word(n) : "";
       });
       var t = $("#stTotal"); if (t) { t.hidden = !total; t.textContent = total ? "· " + ard(total) + " " + word(total) : ""; }
     }
