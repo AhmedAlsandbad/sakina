@@ -196,6 +196,7 @@
     });
     updateListenLabel();
     paintHide();
+    if (typeof paintShare === "function") paintShare();
   }
   function go(n, newIntent) {
     var prev = cur;
@@ -269,7 +270,7 @@
     p.hidden = !open;
     btn.setAttribute("aria-expanded", String(open));
     if (open) {
-      p.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      p.scrollIntoView({ block: "start", behavior: "smooth" });
       if (id === "#mrIndexPanel") {
         var on = p.querySelector(".mr-index button.on");
         if (on) setTimeout(function () { on.scrollIntoView({ block: "center" }); }, 60);
@@ -455,6 +456,84 @@
     hideBtn.onclick = function () {
       hideOn = !hideOn; store.set("mushafHideAyah", hideOn); hidePage = 0; paintHide();
       if (hideOn) hidePanel.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    };
+  }
+
+  /* Share an ayah from this page: the printed page is an image with no ayah
+     coordinates, so this lists the page's ayat (Tanzil text) and each opens
+     the verse-card sheet with a deep link to that exact ayah. */
+  var shareBtn = null, sharePanel = null, shareToken = 0, sharePage = 0, cardP = null;
+  function loadCard() {
+    if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
+    return cardP || (cardP = new Promise(function (res, rej) {
+      var t = document.createElement("script"); t.src = "/verse-card.js?v=c62047f5"; t.async = true;
+      t.onload = function () { window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card")); };
+      t.onerror = function () { cardP = null; rej(new Error("card")); };
+      document.head.appendChild(t);
+    }));
+  }
+  function stripBasmala(sn, a, text) {
+    return a === 1 && sn !== 1 && sn !== 9 ? text.replace(/^بِسْمِ [^ ]+ [^ ]+ [^ ]+\s*/, "") : text;
+  }
+  function paintShare() {
+    if (!sharePanel || sharePanel.hidden) return;
+    if (sharePage === cur && sharePanel.querySelector(".mr-share-row")) return;
+    sharePage = cur;
+    var token = ++shareToken, r = meta(cur), list = sharePanel.querySelector(".mr-hide-list");
+    list.innerHTML = '<p class="mr-empty">' + T("جارٍ تجهيز آيات الصفحة…", "Preparing this page's ayahs…") + "</p>";
+    var surahs = [];
+    for (var sn = r[0]; sn <= r[2]; sn++) surahs.push(sn);
+    Promise.all(surahs.map(fetchSurahText)).then(function (texts) {
+      if (token !== shareToken || sharePanel.hidden) return;
+      list.innerHTML = "";
+      surahs.forEach(function (sn, i) {
+        var ayahs = texts[i], from = sn === r[0] ? r[1] : 1, to = sn === r[2] ? r[3] : ayahs.length;
+        for (var a = from; a <= to; a++) {
+          (function (sn2, a2, text) {
+            var row = document.createElement("div"); row.className = "mr-share-row";
+            var tx = document.createElement("p"); tx.className = "mr-share-text"; tx.dir = "rtl"; tx.lang = "ar";
+            tx.innerHTML = "<small></small><span></span>";
+            tx.querySelector("small").textContent = T("سورة ", "Surah ") + surahName(sn2) + T(" · الآية ", " · ayah ") + ar(a2);
+            tx.querySelector("span").textContent = stripBasmala(sn2, a2, text);
+            var b = document.createElement("button"); b.type = "button"; b.className = "mr-share-btn";
+            b.textContent = T("مشاركة", "Share");
+            b.setAttribute("aria-label", T("مشاركة سورة ", "Share Surah ") + surahName(sn2) + T(" الآية ", " ayah ") + ar(a2));
+            b.onclick = function () {
+              b.disabled = true;
+              loadCard().then(function (card) {
+                card.open({ kind: "ayah", lang: EN ? "en" : "ar", surah: sn2, ayah: a2,
+                  title: T("سورة " + NAMES_AR[sn2 - 1], "Surah " + NAMES[sn2 - 1]),
+                  text: stripBasmala(sn2, a2, text), num: a2, quran: true,
+                  ref: T(NAMES_AR[sn2 - 1] + " · الآية " + ar(a2), "Surah " + NAMES[sn2 - 1] + " · ayah " + a2),
+                  file: "sakina-" + sn2 + "-" + a2,
+                  track: function (n, p) { if (window.sakinaTrack) window.sakinaTrack(n, Object.assign({ surah: sn2, ayah: a2, source: "mushaf" }, p || {})); } });
+              }).catch(function () {}).finally(function () { b.disabled = false; });
+            };
+            row.appendChild(tx); row.appendChild(b); list.appendChild(row);
+          })(sn, a, ayahs[a - 1]);
+        }
+      });
+    }).catch(function () {
+      if (token !== shareToken) return;
+      sharePage = 0;
+      list.innerHTML = '<p class="mr-empty">' + T("تعذّر تحميل نص الآيات، تحقق من الاتصال.", "Couldn't load the ayah text. Check your connection.") + "</p>";
+    });
+  }
+  if (zoomBtn && zoomBtn.parentNode) {
+    shareBtn = document.createElement("button");
+    shareBtn.type = "button"; shareBtn.id = "mrShareAyah"; shareBtn.setAttribute("aria-expanded", "false");
+    shareBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>' + T("مشاركة آية", "Share ayah") + "</span>";
+    zoomBtn.parentNode.insertBefore(shareBtn, (hideBtn || nightBtn || zoomBtn).nextSibling);
+    sharePanel = document.createElement("div");
+    sharePanel.className = "mr-panel mr-share-panel"; sharePanel.id = "mrSharePanel"; sharePanel.hidden = true;
+    sharePanel.innerHTML = "<h2>" + T("مشاركة آية من هذه الصفحة", "Share an ayah from this page") + "</h2>" +
+      '<p class="mr-empty">' + T("اختر آية لعمل صورة لها ومشاركتها واتساب أو X أو نسخها مع رابطها المباشر.", "Pick an ayah to make its image and share it on WhatsApp or X, or copy it with its direct link.") + '</p><div class="mr-hide-list"></div>';
+    var nav2 = root.querySelector(".mr-nav");
+    nav2.parentNode.insertBefore(sharePanel, nav2);
+    shareBtn.onclick = function () {
+      sharePanel.hidden = !sharePanel.hidden;
+      shareBtn.setAttribute("aria-expanded", String(!sharePanel.hidden));
+      if (!sharePanel.hidden) { paintShare(); sharePanel.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
     };
   }
 
@@ -656,7 +735,7 @@
      Full screen keeps a visible exit while the page is immersive. */
   (function () {
     var bar = $(".mr-bar"); if (!bar) return;
-    var keep = ["mrIndexBtn", "mrZoom", "mrNight"];
+    var keep = ["mrIndexBtn", "mrZoom", "mrNight", "mrShareAyah"];
     var rest = [].slice.call(bar.children).filter(function (b) { return b.tagName === "BUTTON" && keep.indexOf(b.id) < 0; });
     if (rest.length < 2) return;
     var more = document.createElement("button");

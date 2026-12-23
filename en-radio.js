@@ -260,7 +260,7 @@
         el.querySelector(".dz-next").onclick = () => fill();
         el.querySelector(".dz-off").onclick = () => { on = false; store.set(KEY, false); clearTimeout(timer); hide(); };
       };
-      const busy = () => { const a = document.activeElement; return document.hidden || document.querySelector(".vc-ov") || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)); };
+      const busy = () => { const a = document.activeElement; return document.hidden || document.querySelector(".vc-ov, .first-tips.in, .sakina-pwa-sheet, #sakinaUpdatePrompt") || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)); };
       function fill() {
         const [ar, en] = everyday[k++ % everyday.length];
         el.querySelector(".dz-tx").textContent = ar; el.querySelector(".dz-mean").textContent = en;
@@ -308,7 +308,7 @@
     const now = new Date();
     const hijri = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { day: "numeric", month: "long", year: "numeric" }).format(now);
     const greg = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long" }).format(now);
-    dateEl.textContent = hijri.replace(/\s*AH$/, "") + " AH · " + greg;
+    dateEl.textContent = hijri.replace(/\s*AH$/, "") + " AH (Umm al-Qura calendar) · " + greg;
   } catch (e) { dateEl.textContent = ""; }
 
   // One player for the ayah and the clips; the radio steps back when it starts (en-radio's "play" listener).
@@ -342,12 +342,12 @@
       img.disabled = false;
       img.addEventListener("click", () => {
         img.disabled = true;
-        const go = () => window.sakinaVerseCard.open({ kind: "ayah", lang: "en", title: "Surah " + ay.name, text: ay.ar, num: ay.a, quran: true,
+        const go = () => window.sakinaVerseCard.open({ kind: "ayah", lang: "en", surah: ay.s, ayah: ay.a, title: "Surah " + ay.name, text: ay.ar, num: ay.a, quran: true,
           ref: "Surah " + ay.name + " · ayah " + ay.a, note: String(ay.en).replace(/[\s,;:-]+$/, ""), file: "sakina-" + ay.s + "-" + ay.a,
           track: (n, p) => { if (window.sakinaTrack) window.sakinaTrack(n, Object.assign({ surah: ay.s, ayah: ay.a, lang: "en" }, p || {})); } });
         const done = () => { img.disabled = false; };
         if (window.sakinaVerseCard) { go(); done(); return; }
-        const t = document.createElement("script"); t.src = "/verse-card.js?v=001de1e6"; t.async = true;
+        const t = document.createElement("script"); t.src = "/verse-card.js?v=c62047f5"; t.async = true;
         t.onload = () => { done(); if (window.sakinaVerseCard) go(); };
         t.onerror = () => { done(); img.textContent = "Couldn't load it, try again"; };
         document.head.appendChild(t);

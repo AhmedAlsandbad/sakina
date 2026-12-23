@@ -202,3 +202,20 @@ body.mr-immersive .mr-resume:not([hidden]){position:fixed;z-index:95;inset-inlin
 @keyframes mrTipIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){body.mr-immersive .mr-resume:not([hidden]){animation:none}}
 html body.mr-immersive .mr .mr-bar,body.mr-immersive .mr-bar{margin-inline:auto!important;max-width:calc(100vw - 20px)!important;overflow-x:auto}
+/* Toolbar scroll affordance: edge fade + a calm first-visit hint chip.
+   Hide-ayah first impression: blurred ayahs keep a gold tap affordance. */
+.mr-bar{position:relative}
+@media(max-width:620px){.mr-bar{padding-inline-end:28px}}
+.mr-ayah{position:relative}
+.mr-ayah:not(.is-shown)::after{content:"";position:absolute;inset-inline-end:12px;top:50%;width:8px;height:8px;border-radius:50%;background:var(--gold);opacity:.65;transform:translateY(-50%)}
+.mr-hide-panel{scroll-margin-top:calc(var(--header-h,64px) + 12px)}
+@media (prefers-reduced-motion:reduce){.mr-ayah span{transition:none}}
+
+.mr-panel{scroll-margin-top:calc(76px + env(safe-area-inset-top,0px))}
+/* Share an ayah from the mushaf page */
+.mr-share-row{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--rule);border-radius:12px}
+.mr-share-text{flex:1;margin:0;font-family:var(--f-quran,var(--f-naskh));font-size:1.25rem;line-height:2;text-align:right}
+.mr-share-text small{display:block;font-family:var(--f-body);color:var(--gold);font-size:.8rem;line-height:1.6}
+.mr-share-btn{flex:none;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--gold);font:700 .92rem/1 var(--f-body);cursor:pointer}
+.mr-share-btn:disabled{opacity:.55;cursor:default}
+.mr-share-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}

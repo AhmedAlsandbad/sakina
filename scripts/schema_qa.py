@@ -2,6 +2,7 @@
 """Validate singleton and media structured data on indexable HTML pages."""
 from __future__ import annotations
 
+import html as html_lib
 import json
 import re
 import sys
@@ -173,6 +174,16 @@ def main() -> int:
         ):
             if counts["ProfilePage"] != 1:
                 errors.append(f"{rel}: reciter hub must have exactly one ProfilePage schema")
+
+        # FAQPage schema must be visible on the page (Google policy).
+        visible = re.sub(r"\s+", " ", html_lib.unescape(
+            re.sub(r"<script.*?</script>|<style.*?</style>|<[^>]+>", " ", html, flags=re.I | re.S)))
+        for entity in entities:
+            if entity_has_type(entity, "FAQPage"):
+                for q in entity.get("mainEntity", []):
+                    name = re.sub(r"\s+", " ", str(q.get("name", ""))).strip()
+                    if name and name not in visible:
+                        errors.append(f"{rel}: FAQPage question not visible on page: {name[:60]}")
         for schema_type in sorted(SINGLETON_TYPES):
             if counts[schema_type] > 1:
                 errors.append(f"{rel}: duplicate {schema_type} schema ({counts[schema_type]} instances)")

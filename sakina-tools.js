@@ -769,10 +769,17 @@
     }
     var DIRS = ["الشمال", "الشمال الشرقي", "الشرق", "الجنوب الشرقي", "الجنوب", "الجنوب الغربي", "الغرب", "الشمال الغربي"];
     function coord() {
+      var ok = function (v) { return v && isFinite(v.lat) && isFinite(v.lng) && Math.abs(+v.lat) <= 90 && Math.abs(+v.lng) <= 180; };
       var c = store.get("prayerCoord", null);
-      if (c && isFinite(c.lat) && isFinite(c.lng)) return { lat: +c.lat, lng: +c.lng, name: c.name || "" };
+      /* Placeholder meta coordinates an older build stored from
+         timingsByCity (8.8888888/7.7777777): never a real city point here. */
+      if (c && Math.abs(+c.lat - 8.8888888) < 0.0001 && Math.abs(+c.lng - 7.7777777) < 0.0001) {
+        if (store.del) store.del("prayerCoord");
+        c = null;
+      }
+      if (ok(c)) return { lat: +c.lat, lng: +c.lng, name: c.name || "" };
       var g = store.get("geo", null);
-      if (g && isFinite(g.lat) && isFinite(g.lng)) return { lat: +g.lat, lng: +g.lng, name: "موقعك الحالي" };
+      if (ok(g)) return { lat: +g.lat, lng: +g.lng, name: "موقعك الحالي" };
       return null;
     }
     function mount() {
@@ -871,7 +878,7 @@
     function loadCard() {
       if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
       return new Promise(function (res, rej) {
-        var sc = document.createElement("script"); sc.src = "/verse-card.js?v=001de1e6"; sc.async = true;
+        var sc = document.createElement("script"); sc.src = "/verse-card.js?v=c62047f5"; sc.async = true;
         sc.onload = function () { window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card")); }; sc.onerror = rej;
         document.head.appendChild(sc);
       });
@@ -887,7 +894,7 @@
         var d = r[0], card = r[1], text = d.ayahs[s - 1] && d.ayahs[s - 1][a - 1]; if (!text) throw new Error("no ayah");
         if (a === 1 && s !== 1 && s !== 9) text = text.replace(/^بِسْمِ [^ ]+ [^ ]+ [^ ]+\s*/, "");
         var name = surahName(d, s);
-        card.open({ kind: "ayah", lang: "ar", title: (o.daily ? "آية اليوم · " : "") + "سورة " + name, text: text, num: a, ref: name + " · الآية " + ard(a), quran: true,
+        card.open({ kind: "ayah", lang: "ar", surah: s, ayah: a, title: (o.daily ? "آية اليوم · " : "") + "سورة " + name, text: text, num: a, ref: name + " · الآية " + ard(a), quran: true,
           note: r[2] || "", noteLabel: "مع التفسير الميسر", file: (o.daily ? "sakina-ayah-of-the-day-" : "sakina-") + s + "-" + a,
           track: function (n, p) { track(n.replace(/^ayah_image/, "ayah_image"), Object.assign({ surah: s, ayah: a }, p || {})); } });
       }).catch(function () { toast("تعذّر تجهيز الصورة الآن"); });
@@ -1074,7 +1081,23 @@
           var on = playing && playing.url === x.url;
           return '<div class="off-row' + (on ? " on" : "") + '"><button type="button" class="off-play" data-play="' + i + '"><b>' + esc(x.title) + '</b><small>' + esc(x.sub || "") + " · " + mb(x.size) + '</small></button>' +
             '<button type="button" class="off-del" data-del="' + i + '" aria-label="حذف ' + esc(x.title) + '"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>';
-        }).join("") + "</div>";
+        }).join("") + "</div>" +
+        '<div class="off-foot"><small class="dim" id="offQuota"></small>' +
+        (l.length > 1 ? '<button type="button" class="off-clear" data-clear="1">حذف الكل</button>' : "") +
+        '<small class="dim">المحفوظة على هذا الجهاز فقط، وقد يحذفها المتصفح عند ضغط المساحة أو بعد غياب طويل، خاصة على آيفون إن لم يُضف الموقع للشاشة الرئيسية.</small></div>';
+      /* Honest storage picture: what this origin uses vs its quota, and
+         whether the browser granted persistent storage. */
+      if (navigator.storage && navigator.storage.estimate) {
+        navigator.storage.estimate().then(function (e) {
+          var q = card.querySelector("#offQuota"); if (!q || !e) return;
+          var txt = "مساحة الموقع على الجهاز: " + mb(e.usage || 0);
+          if (e.quota) txt += " من نحو " + mb(e.quota) + " متاحة";
+          q.textContent = txt;
+          if (navigator.storage.persisted) navigator.storage.persisted().then(function (p) {
+            if (p && q.isConnected) q.textContent += " · التخزين محمي من الحذف التلقائي";
+          }).catch(function () {});
+        }).catch(function () {});
+      }
     }
     function paintAll() { paintChip(); paintCard(); }
     function mount() {
@@ -1091,6 +1114,7 @@
         after.parentNode.insertBefore(card, after.nextSibling);
         card.addEventListener("click", function (e) {
           var l = idx(), p = e.target.closest("[data-play]"), d = e.target.closest("[data-del]");
+          if (e.target.closest("[data-clear]")) { idx().slice().forEach(function (x) { remove(x.url); }); return; }
           if (p) { var i = +p.dataset.play; app.playItems(l.map(function (x) { return Object.assign({}, x); }), i); }
           else if (d) { var x = l[+d.dataset.del]; if (x) remove(x.url); }
         });
@@ -1100,7 +1124,7 @@
     app.onChange(paintAll);
     document.addEventListener("sakina:sheetopen", paintChip);
     return {
-      mount: mount,
+      mount: mount, save: save, remove: remove, isSaved: isSaved,
       /* Sync: the saved copy's object URL, or "" to use the network. */
       localSrc: function (url) { return (url && urls[url] && isSaved(url)) ? urls[url] : ""; },
       drop: function (url) { if (urls[url]) { try { URL.revokeObjectURL(urls[url]); } catch (e) {} delete urls[url]; } }
@@ -1108,6 +1132,9 @@
   })();
   tools.offlineSrc = Offline.localSrc;
   tools.offlineDrop = Offline.drop;
+  tools.offlineSave = Offline.save;
+  tools.offlineRemove = Offline.remove;
+  tools.offlineSaved = Offline.isSaved;
 
   /* ---------- mount ---------- */
   function mountAll() { Search.mount(); Khatma.mount(); Memo.mountSheet(); Offline.mount(); Tasbih.mount(); Qibla.mount(); }

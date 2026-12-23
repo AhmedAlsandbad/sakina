@@ -58,3 +58,5 @@
   border-radius:var(--r-lg);border:1px solid var(--rule)}
 .quiz-wa{display:inline-flex;align-items:center;text-decoration:none}
 .quiz-actions{flex-wrap:wrap}
+#quizApp{scroll-margin-top:calc(var(--header-h,64px) + 12px)}
+.quiz-option{min-height:52px}

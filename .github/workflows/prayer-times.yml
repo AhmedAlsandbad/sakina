@@ -1,19 +1,26 @@
 name: Prayer times
 
-# Writes today's prayer times and the month table into the 24 Arabic city pages.
+# Writes today's prayer times and the month table into the 36 Arabic and
+# 36 English city pages.
 # Each run refetches only the cities whose local day has started since the last run:
 # 20:10 UTC covers UTC+4 (UAE, Oman), 21:10 UTC+3 (Saudi, Gulf, Iraq, Levant in winter),
-# 22:10 UTC+2 (Egypt, Levant), 23:10 UTC+1 (Maghreb); 00:10 catches any late or UTC+0 city.
+# 22:10 UTC+2 (Egypt, Levant), 23:10 UTC+1 (Maghreb), 00:10 UTC+0 (London in winter,
+# Maghreb in summer); 04:10/05:10/06:10 cover midnight in New York and Toronto
+# (UTC-4 in daylight time, UTC-5 standard) plus a late catch-up run. Runs with
+# nothing new exit without committing.
 on:
   schedule:
     - cron: '10 20-23 * * *'
     - cron: '10 0 * * *'
+    - cron: '10 4,5,6 * * *'
   workflow_dispatch:
   pull_request:
     branches: [main]
     paths:
       - 'scripts/prayer_today.py'
       - 'scripts/prayer_render.py'
+      - 'scripts/ramadan_render.py'
+      - 'ramadan.js'
       - 'scripts/data/prayer-cities.json'
       - 'prayer-page.js'
       - '.github/workflows/prayer-times.yml'
@@ -70,7 +77,7 @@ jobs:
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A scripts/data/prayer-times.json prayer-times sitemap.xml
+          git add -A scripts/data/prayer-times.json prayer-times en/prayer-times ramadan en/ramadan sitemap.xml
           git commit -m "Prayer times for $(date -u +%F)"
           for i in 1 2 3; do
             git pull --rebase origin main && git push origin HEAD:main && break

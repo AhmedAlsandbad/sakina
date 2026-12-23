@@ -32,7 +32,7 @@
     try { out = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-arab", { day: "numeric", month: "long", year: "numeric" }).format(d); } catch (e) {}
     var g = "";
     try { g = new Intl.DateTimeFormat("ar-EG-u-nu-arab", { weekday: "long", day: "numeric", month: "long" }).format(d); } catch (e) {}
-    var el = $("#hubDate"); if (el) el.textContent = [out, g].filter(Boolean).join(" · ");
+    var el = $("#hubDate"); if (el) el.textContent = [out ? out + " (تقويم أم القرى)" : "", g].filter(Boolean).join(" · ");
   })();
 
   /* 2. Search card and section cards. */

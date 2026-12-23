@@ -1,0 +1,243 @@
+"use strict";
+/* Sakina tasbih page (/tasbih/ + /en/tasbih/).
+   Shares the app modal's on-device state (sakina:tasbih) so today's total
+   matches the progress page and the in-app counter. Extra fields added
+   here (lifetime, streak days, per-dhikr totals, custom dhikr, vibration
+   preference) are additive: the modal ignores them. No account, nothing
+   is sent anywhere. */
+(() => {
+  const root = document.getElementById("tasbihApp");
+  if (!root) return;
+  const EN = document.documentElement.lang === "en";
+  const L = (ar, en) => (EN ? en : ar);
+  const ARD = "٠١٢٣٤٥٦٧٨٩";
+  const num = n => (EN ? String(n) : String(n).replace(/\d/g, d => ARD[d]));
+
+  const PRESETS = [
+    ["سبحان الله", "Subhan Allah", 33],
+    ["الحمد لله", "Alhamdu lillah", 33],
+    ["الله أكبر", "Allahu Akbar", 33],
+    ["لا إله إلا الله", "La ilaha illa Allah", 100],
+    ["أستغفر الله", "Astaghfirullah", 100],
+    ["سبحان الله وبحمده", "Subhan Allahi wa bihamdih", 100],
+    ["اللهم صلِّ وسلّم على نبينا محمد", "Allahumma salli wa sallim ala nabiyyina Muhammad", 100],
+    ["لا حول ولا قوة إلا بالله", "La hawla wa la quwwata illa billah", 100],
+    ["سبحان الله وبحمده، سبحان الله العظيم", "Subhan Allahi wa bihamdih, Subhan Allahil-Azim", 100],
+  ];
+  const SEQ = [
+    ["سبحان الله", "Subhan Allah", 33],
+    ["الحمد لله", "Alhamdu lillah", 33],
+    ["الله أكبر", "Allahu Akbar", 33],
+    ["لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير",
+     "La ilaha illa Allahu wahdahu la sharika lah, lahul-mulku wa lahul-hamd, wa huwa ala kulli shay'in qadir", 1],
+  ];
+  const TARGETS = [33, 99, 100, 1000, 0];
+
+  const todayKey = () => {
+    const d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  };
+  const yesterdayKey = () => {
+    const d = new Date(); d.setDate(d.getDate() - 1);
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  };
+
+  let S = {};
+  try { S = JSON.parse(localStorage.getItem("sakina:tasbih") || "{}") || {}; } catch (e) { S = {}; }
+  if (S.date !== todayKey()) { S.date = todayKey(); S.total = 0; S.count = 0; S.seq = null; }
+  if (!S.dhikr) S.dhikr = PRESETS[0][0];
+  if (S.target == null) S.target = 33;
+  if (!S.byDhikr || typeof S.byDhikr !== "object") S.byDhikr = {};
+  if (S.lifetime == null) S.lifetime = S.total || 0;
+  if (S.vibrate == null) S.vibrate = true;
+  const save = () => { try { localStorage.setItem("sakina:tasbih", JSON.stringify(S)); } catch (e) {} };
+  const track = (n, p) => { if (window.sakinaTrack) window.sakinaTrack(n, Object.assign({ page_path: location.pathname }, p || {})); };
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const labelOf = ar => {
+    const p = PRESETS.find(x => x[0] === ar) || SEQ.find(x => x[0] === ar);
+    return EN && p ? p[1] : ar;
+  };
+  const cur = () => (S.seq != null && SEQ[S.seq])
+    ? { d: SEQ[S.seq][0], t: SEQ[S.seq][2] }
+    : { d: S.dhikr, t: S.target };
+
+  root.innerHTML =
+    '<section class="tb-card">' +
+      '<div class="tb-stats" aria-live="polite">' +
+        "<div><strong data-st=\"today\">٠</strong><span>" + L("اليوم", "Today") + "</span></div>" +
+        "<div><strong data-st=\"life\">٠</strong><span>" + L("المجموع الكلي", "All time") + "</span></div>" +
+        "<div><strong data-st=\"streak\">٠</strong><span>" + L("أيام متتالية", "Day streak") + "</span></div>" +
+      "</div>" +
+      '<p class="tb-label" id="tbDhikrLabel">' + L("اختر الذكر", "Choose the dhikr") + "</p>" +
+      '<div class="tb-chips" role="group" aria-labelledby="tbDhikrLabel">' +
+        PRESETS.map((p, i) => '<button type="button" class="tb-chip" data-p="' + i + '">' + esc(EN ? p[1] : p[0]) + "</button>").join("") +
+      "</div>" +
+      '<form class="tb-custom" id="tbCustom"><label class="tb-sr" for="tbCustomText">' + L("ذكر خاص بك", "Your own dhikr") + "</label>" +
+        '<input id="tbCustomText" type="text" maxlength="120" placeholder="' + L("أو اكتب ذكرك الخاص…", "Or write your own dhikr…") + '">' +
+        '<button type="submit" class="tb-chip">' + L("استخدمه", "Use it") + "</button></form>" +
+      '<ol class="tb-steps" aria-label="' + L("تسبيح ما بعد الصلاة", "Tasbih after prayer") + '" hidden>' +
+        SEQ.map((x, i) => '<li data-s="' + i + '"><span>' + esc(i < 3 ? labelOf(x[0]) : L("تمام المئة", "Completing the hundred")) + "</span><small>" + num(x[2]) + "</small></li>").join("") +
+      "</ol>" +
+      '<button type="button" class="tb-big" id="tbTap" aria-label="">' +
+        '<svg class="tb-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="tb-track" cx="100" cy="100" r="88"/><circle class="tb-prog" cx="100" cy="100" r="88"/></svg>' +
+        '<span class="tb-core"><span class="tb-dhikr"></span><b class="tb-n">٠</b><small class="tb-goal"></small></span>' +
+      "</button>" +
+      '<p class="tb-hint">' + L("اضغط الدائرة أو مسافة لوحة المفاتيح مع كل ذكر", "Tap the circle, or press Space, with every dhikr") + "</p>" +
+      '<p class="tb-done" id="tbDone" aria-live="polite"></p>' +
+      '<p class="tb-label" id="tbTargetLabel">' + L("الهدف", "Target") + "</p>" +
+      '<div class="tb-chips" role="group" aria-labelledby="tbTargetLabel">' +
+        TARGETS.map(t => '<button type="button" class="tb-chip" data-t="' + t + '">' + (t ? num(t) : L("بلا حد", "Open")) + "</button>").join("") +
+      "</div>" +
+      '<div class="tb-row">' +
+        '<button type="button" class="tb-chip" id="tbSeq">' + L("تسبيح ما بعد الصلاة ٣٣·٣٣·٣٣", "After-prayer tasbih 33·33·33") + "</button>" +
+        '<button type="button" class="tb-chip" id="tbUndo">' + L("تراجع", "Undo") + "</button>" +
+        '<button type="button" class="tb-chip" id="tbReset">' + L("تصفير", "Reset") + "</button>" +
+        '<button type="button" class="tb-chip" id="tbVib" aria-pressed="true">' + L("الاهتزاز", "Vibration") + "</button>" +
+      "</div>" +
+      '<div class="tb-row tb-share">' +
+        '<button type="button" class="tb-chip" id="tbShare">' + L("شارك السبحة صدقة جارية", "Share the tasbih as sadaqa") + "</button>" +
+        '<a class="tb-chip tb-wa" id="tbWa" target="_blank" rel="noopener noreferrer" href="#">' + L("مشاركة واتساب", "Share on WhatsApp") + "</a>" +
+      "</div>" +
+    "</section>";
+
+  const $ = s => root.querySelector(s);
+  const tapBtn = $("#tbTap"), doneEl = $("#tbDone");
+  const CIRC = 2 * Math.PI * 88;
+  const prog = root.querySelector(".tb-prog");
+  prog.style.strokeDasharray = CIRC.toFixed(1);
+
+  function buzz(pattern) {
+    if (!S.vibrate) return;
+    if (document.documentElement.dataset.motion === "reduce") return;
+    try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
+  }
+
+  function paint() {
+    const c = cur();
+    $(".tb-dhikr").textContent = labelOf(c.d);
+    $(".tb-dhikr").classList.toggle("long", labelOf(c.d).length > 34);
+    $(".tb-n").textContent = num(S.count || 0);
+    $(".tb-goal").textContent = c.t ? L("من ", "of ") + num(c.t) : L("بلا حد", "open count");
+    tapBtn.setAttribute("aria-label", labelOf(c.d) + L("، العدد ", ", count ") + (S.count || 0) + (c.t ? L(" من ", " of ") + c.t : ""));
+    const frac = c.t ? Math.min(1, (S.count || 0) / c.t) : ((S.count || 0) % 33) / 33;
+    prog.style.strokeDashoffset = (CIRC * (1 - frac)).toFixed(1);
+    root.querySelectorAll("[data-p]").forEach(x =>
+      x.setAttribute("aria-pressed", String(S.seq == null && PRESETS[+x.dataset.p][0] === S.dhikr)));
+    root.querySelectorAll("[data-t]").forEach(x =>
+      x.setAttribute("aria-pressed", String(S.seq == null && +x.dataset.t === S.target)));
+    $("#tbSeq").setAttribute("aria-pressed", String(S.seq != null));
+    $("#tbVib").setAttribute("aria-pressed", String(!!S.vibrate));
+    const steps = root.querySelector(".tb-steps");
+    steps.hidden = S.seq == null;
+    steps.querySelectorAll("li").forEach(li => {
+      const k = +li.dataset.s;
+      li.className = S.seq == null ? "" : k < S.seq ? "done" : k === S.seq ? "cur" : "";
+    });
+    root.querySelector('[data-st="today"]').textContent = num(S.total || 0);
+    root.querySelector('[data-st="life"]').textContent = num(S.lifetime || 0);
+    root.querySelector('[data-st="streak"]').textContent = num(S.streak || 0);
+    if (typeof paintShare === "function") paintShare();
+  }
+
+  function markDay() {
+    if (S.lastDay === todayKey()) return;
+    S.streak = S.lastDay === yesterdayKey() ? (S.streak || 0) + 1 : 1;
+    S.lastDay = todayKey();
+  }
+
+  function tap() {
+    if (S.date !== todayKey()) { S.date = todayKey(); S.total = 0; S.count = 0; S.seq = null; }
+    const c = cur();
+    S.count = (S.count || 0) + 1;
+    S.total = (S.total || 0) + 1;
+    S.lifetime = (S.lifetime || 0) + 1;
+    S.byDhikr[c.d] = (S.byDhikr[c.d] || 0) + 1;
+    markDay();
+    doneEl.textContent = "";
+    if (c.t && S.count >= c.t) {
+      buzz([40, 60, 120]);
+      if (S.seq != null) {
+        if (S.seq < SEQ.length - 1) { S.seq++; S.count = 0; }
+        else {
+          S.seq = null; S.count = 0;
+          doneEl.textContent = L("أتممتَ تسبيح ما بعد الصلاة، تقبّل الله", "After-prayer tasbih complete. May Allah accept it");
+          track("tasbih_seq_done");
+        }
+      } else {
+        doneEl.textContent = L("أتممتَ ", "Completed ") + num(c.t) + L("، بارك الله فيك", ". Barakallahu feek");
+        S.count = 0;
+        track("tasbih_target_done", { target: c.t });
+      }
+      tapBtn.classList.remove("tb-done-flash"); void tapBtn.offsetWidth; tapBtn.classList.add("tb-done-flash");
+    } else if (!c.t && S.count % 33 === 0) buzz([20, 40, 20]);
+    else buzz(10);
+    save(); paint();
+    const n = $(".tb-n");
+    n.classList.remove("pop"); void n.offsetWidth; n.classList.add("pop");
+  }
+
+  tapBtn.addEventListener("click", tap);
+  document.addEventListener("keydown", e => {
+    if (e.code !== "Space" && e.key !== " ") return;
+    const t = e.target;
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+    if (t === tapBtn) return; // native button activation already taps
+    e.preventDefault();
+    tap();
+  });
+
+  root.addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b || b === tapBtn) return;
+    if (b.dataset.p != null) {
+      const p = PRESETS[+b.dataset.p];
+      S.dhikr = p[0]; S.target = p[2]; S.count = 0; S.seq = null;
+    } else if (b.dataset.t != null) { S.target = +b.dataset.t; S.seq = null; }
+    else if (b.id === "tbSeq") { S.seq = 0; S.count = 0; doneEl.textContent = ""; track("tasbih_seq_start"); }
+    else if (b.id === "tbUndo") {
+      if ((S.count || 0) > 0) {
+        const c = cur();
+        S.count--; S.total = Math.max(0, (S.total || 0) - 1);
+        S.lifetime = Math.max(0, (S.lifetime || 0) - 1);
+        S.byDhikr[c.d] = Math.max(0, (S.byDhikr[c.d] || 0) - 1);
+      }
+    } else if (b.id === "tbReset") { S.count = 0; if (S.seq != null) S.seq = 0; doneEl.textContent = ""; }
+    else if (b.id === "tbVib") { S.vibrate = !S.vibrate; if (S.vibrate) buzz(15); }
+    else return;
+    save(); paint();
+  });
+
+  const shareText = () => L(
+    "سبحة إلكترونية مجانية بلا إعلانات من سكينة قرآن: عدّاد تسبيح واستغفار وتسبيح ما بعد الصلاة. مجموعي اليوم " + num(S.total || 0) + " ذكرًا، تقبّل الله منا ومنكم.",
+    "Free digital tasbih counter with no ads from Sakina Quran: dhikr counter with the after-prayer sequence. My total today is " + (S.total || 0) + ". May Allah accept it from us and you.");
+  const paintShare = () => {
+    const url = location.href.split("?")[0];
+    $("#tbWa").href = "https://wa.me/?text=" + encodeURIComponent(shareText() + "\n" + url);
+  };
+  $("#tbShare").addEventListener("click", async () => {
+    const url = location.href.split("?")[0];
+    try {
+      if (navigator.share) await navigator.share({ title: document.title, text: shareText(), url });
+      else {
+        await navigator.clipboard.writeText(shareText() + "\n" + url);
+        doneEl.textContent = L("تم نسخ رابط السبحة", "Tasbih link copied");
+      }
+    } catch (e) { /* share sheet dismissed */ }
+    track("tasbih_share");
+  });
+  $("#tbWa").addEventListener("click", () => track("tasbih_share_whatsapp"));
+
+  $("#tbCustom").addEventListener("submit", e => {
+    e.preventDefault();
+    const v = $("#tbCustomText").value.trim().slice(0, 120);
+    if (!v) return;
+    S.dhikr = v; S.count = 0; S.seq = null;
+    $("#tbCustomText").value = "";
+    save(); paint(); tapBtn.focus();
+    track("tasbih_custom");
+  });
+
+  save(); paint();
+  track("tasbih_page_open");
+})();

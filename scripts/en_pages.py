@@ -34,6 +34,8 @@ LASTMOD = "2026-12-15"
 WAVE_LASTMOD = "2026-12-17"
 # Item 7 expansion (2026-12-20): new dua categories and prayer cities.
 NEW_LASTMOD = "2026-12-20"
+# SEO/UX wave (2026-12-22): titles, robots, prayer prerender, Ramadan twin.
+WAVE2_LASTMOD = "2026-12-22"
 NEW_ADHKAR = {"opening-dua", "dua-in-sujud", "dua-after-tashahhud", "dua-for-newborn-children",
               "dua-for-marriage", "dua-for-deceased", "dua-breaking-fast", "dua-for-rain-seeking",
               "virtues-of-tasbih", "hajj-umrah-duas", "dua-when-difficult", "kaffarat-al-majlis",
@@ -58,7 +60,7 @@ def ar_num(n) -> str:
 NAV = [("radio", "Radio", "Live Quran radio"), ("quran", "Quran", "Read and listen to the Quran"),
        ("reciters", "Reciters", None), ("surahs", "Surahs", None),
        ("ruqyah", "Ruqyah", "Ruqyah from the Quran"), ("adhkar", "Adhkar", "Daily adhkar"),
-       ("prayer-times", "Prayer", "Prayer times")]
+       ("tasbih", "Tasbih", "Digital tasbih counter"), ("prayer-times", "Prayer", "Prayer times")]
 
 
 def en_header(shell: dict) -> str:
@@ -70,7 +72,7 @@ def en_header(shell: dict) -> str:
             '<img src="/icon.svg?v={{v:/icon.svg}}" alt="" width="36" height="36"></a>\n'
             f'  <nav class="tabs-top" aria-label="Sections">{links}</nav>\n'
             '  <div class="hd">\n'
-            '    <a class="chip primary" hreflang="ar" href="/#radio" style="text-decoration:none" lang="en">Open player</a>\n'
+            '    <a class="chip primary" data-open-ar="1" href="/#radio" style="text-decoration:none" lang="en">Open player</a>\n'
             '    <button class="icon-btn" id="themeBtn" aria-label="Switch dark and light mode"><svg viewBox="0 0 24 24" '
             'fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>'
             '</svg></button>\n'
@@ -86,7 +88,8 @@ def en_footer(shell: dict) -> str:
     links = [("/en/quran/", "The Holy Quran"), ("/en/reciters/", "Quran reciters"), ("/en/surahs/", "Surahs of the Quran"),
              ("/en/radio/", "Live Quran radio"), ("/en/radio/cairo/", "Holy Quran Radio Cairo"),
              ("/en/radio/sharjah/", "Sharjah Holy Quran Radio"), ("/en/radio/riyadh/", "Saudi Holy Quran Radio"),
-             ("/en/ruqyah/", "Ruqyah"), ("/en/adhkar/", "Daily adhkar"), ("/en/prayer-times/", "Prayer times"),
+             ("/en/ruqyah/", "Ruqyah"), ("/en/adhkar/", "Daily adhkar"),
+             ("/en/tasbih/", "Digital tasbih counter"), ("/en/prayer-times/", "Prayer times"),
              ("/en/about/", "About Sakina")]
     links += [("/en/mushaf/", "Madinah Mushaf"), ("/en/privacy/", "Privacy policy"), ("/en/contact/", "Contact us"),
               ("/en/terms/", "Terms of use"), ("/en/sitemap/", "Site guide")]
@@ -223,7 +226,7 @@ def breadcrumb_schema(items) -> dict:
 
 
 CTA = ('<div class="cta"><div><b>Listen in the Sakina player</b><span>{text}</span></div>'
-       '<a class="chip primary" hreflang="ar" href="{href}">Open Sakina</a></div>')
+       '<a class="chip primary" data-open-ar="1" href="{href}">Open Sakina</a></div>')
 
 
 # Calm night sky shown at the top of the Quran-before-sleep pages (Arabic page
@@ -249,7 +252,10 @@ def audio(src: str) -> str:
 def fit(options, limit: int) -> str:
     """First option within Google's display limit (titles 60, descriptions 160), else the last."""
     if isinstance(options, str):
-        return options
+        if len(esc(options)) <= limit:
+            return options
+        cut = options[:limit - 1].rsplit(" ", 1)[0].rstrip(",;: ")
+        return cut + "."
     for o in options:
         if len(esc(o)) <= limit:  # measured as written in the HTML
             return o
@@ -284,7 +290,7 @@ def make_page(ctx: Ctx, *, path: str, alt: str, title: str, description: str, h1
     sm = sitemap or {"lastmod": LASTMOD, "priority": None}
     return {
         "path": path, "lang": "en", "alt": alt, "body_attrs": body_attrs,
-        "title": title, "description": description, "robots": "index, follow, max-image-preview:large",
+        "title": title, "description": description, "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
         "canonical": url,
         "og": {"type": "website", "title": h1, "description": description, "url": url, "image": image},
         "twitter": {"title": h1, "description": description, "image": image},
@@ -299,13 +305,13 @@ def make_page(ctx: Ctx, *, path: str, alt: str, title: str, description: str, h1
 
 def ar_sitemap(ctx: Ctx, alt: str) -> dict:
     p = ctx.pages.get(alt)
-    return {"lastmod": LASTMOD, "priority": p["sitemap"]["priority"] if p else None}
+    return {"lastmod": WAVE2_LASTMOD, "priority": p["sitemap"]["priority"] if p else None}
 
 
 def wave_sitemap(ctx: Ctx, alt: str) -> dict:
     """Sitemap entry for a page changed by the translation wave."""
     sm = ar_sitemap(ctx, alt)
-    sm["lastmod"] = WAVE_LASTMOD
+    sm["lastmod"] = WAVE2_LASTMOD
     return sm
 
 
@@ -565,7 +571,7 @@ def build_reciters(ctx: Ctx) -> list[dict]:
             juz = ctx.juz_text(s["number"])
             rev = ctx.revelation(sslug)
             other_links = " · ".join(f'<a href="/en/reciters/{o}/{sslug}/">Surah {esc(sn)} by {esc(ctx.rname(o))}</a>'
-                                     for o in others[:4])
+                                     for o in others)
             other_links = (other_links + " · " if other_links else "") + \
                 f'<a href="/en/surahs/{sslug}/">Surah {esc(sn)} by all reciters</a>'
             same = " · ".join(f'<a href="/en/reciters/{rslug}/{x}/">Surah {esc(ctx.sname(x))} by {esc(rn)}</a>'
@@ -595,7 +601,12 @@ def build_reciters(ctx: Ctx) -> list[dict]:
                 body=body,
                 trail=[HOME_TRAIL, ("/en/reciters/", "Reciters"), (f"/en/reciters/{rslug}/", rn),
                        (None, f"Surah {sn}")],
-                schema_extra=[obj], audio_ids=[obj["@id"]],
+                schema_extra=[obj, {"@type": "FAQPage", "mainEntity": [
+                    {"@type": "Question", "name": f"How many verses does Surah {sn} have?",
+                     "acceptedAnswer": {"@type": "Answer", "text": f"Surah {sn} has {s['verses']} verses and is surah number {s['number']} in the Quran."}},
+                    {"@type": "Question", "name": f"Where can I read Surah {sn} with English translation?",
+                     "acceptedAnswer": {"@type": "Answer", "text": f"Read the full Arabic text with the Pickthall English translation on the Surah {sn} page, or open it in the Madina mushaf."}}]}],
+                audio_ids=[obj["@id"]],
                 cta=CTA.format(text="Every surah by this reciter, with continuous play and a sleep timer",
                                href="/#quran"),
                 links=[("/en/", "Sakina Quran"), (f"/en/surahs/{sslug}/", f"Surah {sn}"),
@@ -950,14 +961,15 @@ def build_adhkar(ctx: Ctx) -> list[dict]:
                           if ctx.adhkar[a["slug"]].get("source_kind") == "quran")
     pages = [make_page(
         ctx, path="en/adhkar", alt="adhkar", page_type="CollectionPage",
-        title="Daily Adhkar: Morning, Evening and Sleep | Sakina",
-        description="Read the daily adhkar in Arabic with English translation and transliteration: morning, evening, "
-                    "before sleep and after prayer, plus duas from Hisn al-Muslim, with a counter for the day.",
+        title="Morning & Evening Adhkar with Counter | Sakina",
+        description="Morning, evening, sleep and after-prayer adhkar in Arabic with English translation and transliteration, a counter and favourites for each dhikr. Free, no ads.",
         h1="Daily Adhkar: Morning, Evening and Sleep",
         intro="<p>Read the daily adhkar with a counter that helps you keep track of how many times you have "
               "said each one, and saves your progress for today. Each dhikr is shown in its original Arabic "
               "with an English translation and transliteration.</p>",
-        body=(f'<div class="grid">{main}<a class="card" href="/en/quran-before-sleep/"><b>Quran before sleep</b>'
+        body=(f'<div class="grid">{main}<a class="card" href="/en/tasbih/"><b>Digital tasbih counter</b>'
+              '<small>Count Subhan Allah and istighfar to a target, with vibration and today\'s total saved.</small></a>'
+              '<a class="card" href="/en/quran-before-sleep/"><b>Quran before sleep</b>'
               '<small>Surahs and verses from the Sunnah, with audio and a sleep timer.</small></a></div>'
               f'<h2>Adhkar and duas from Hisn al-Muslim</h2><div class="grid">{rest}</div>'
               f'<h2>Duas from the Quran</h2><div class="grid">{quran_cards}</div>'),
@@ -1036,14 +1048,15 @@ def build_adhkar(ctx: Ctx) -> list[dict]:
         n = len(cat["texts"])
         pages.append(make_page(
             ctx, path=f"en/adhkar/{slug}", alt=f"adhkar/{slug}",
-            title=(f"{name} in Arabic with English Translation | Sakina", f"{name} with English Translation | Sakina",
-                   f"{name} | Sakina"),
+            title=(f"{name} with Counter and Translation | Sakina",
+                   f"{name} in Arabic with English Translation | Sakina",
+                   f"{name} with English Translation | Sakina", f"{name} | Sakina"),
             description=((f"{name}: {n} complete verses of the Quran in Arabic with Pickthall's English "
                           "translation, each with its surah and verse number. Free, with no ads.",
                           f"{name}: {n} complete Quranic verses in Arabic with Pickthall's English translation.")
                          if cat.get("source_kind") == "quran" else
                          (f"{name}: {n} {'dhikr' if n == 1 else 'adhkar'} in Arabic with English translation and "
-                          "transliteration, each with how many times to say it, its source, and a counter for today.",
+                          "transliteration, each with count, source, a counter and favourites. Free, no ads.",
                           f"{name}: {n} {'dhikr' if n == 1 else 'adhkar'} in Arabic with English translation, "
                           "count and source.")),
             h1=name,
@@ -1061,6 +1074,75 @@ def build_adhkar(ctx: Ctx) -> list[dict]:
     return pages
 
 
+PRAYER_EN = ("Fajr", "Dhuhr", "Asr", "Maghrib", "Isha")
+MONTH_EN = ["January", "February", "March", "April", "May", "June", "July",
+            "August", "September", "October", "November", "December"]
+WEEKDAY_EN = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+
+
+def _to12_en(hhmm: str) -> str:
+    hh, mm = (int(x) for x in hhmm.split(":"))
+    return f"{((hh + 11) % 12) + 1}:{mm:02d} {'PM' if hh >= 12 else 'AM'}"
+
+
+def prayer_prerender(slug: str, city: str):
+    """Dated/timed title, description and visible cards from the same stored
+    times the Arabic city pages prerender (scripts/prayer_render.py), so the
+    English twin is not a bare 'loading' page for crawlers. Returns None when
+    no stored times exist for the city."""
+    import datetime as _dt
+    f = DATA / "prayer-times.json"
+    if not f.exists():
+        return None
+    entry = json.loads(f.read_text(encoding="utf-8"))["cities"].get(slug)
+    if not entry:
+        return None
+    today = next((d for d in entry["days"] if d["date"] == entry["date"]), None)
+    if not today:
+        return None
+    g = _dt.date.fromisoformat(entry["date"])
+    dm = f"{g.day} {MONTH_EN[g.month - 1]}"
+    dmy = f"{dm} {g.year}"
+    wd = WEEKDAY_EN[g.weekday()]
+    times = {k: _to12_en(today["timings"][k]) for k in PRAYER_EN}
+    listing = ", ".join(f"{k} {times[k]}" for k in PRAYER_EN)
+    title = fit((f"Prayer Times in {city} Today, {wd} {dmy} | Sakina",
+                 f"Prayer Times in {city} Today, {dmy} | Sakina",
+                 f"Prayer Times in {city} Today, {dm} | Sakina"), 60)
+    desc = fit((f"Prayer times in {city} today, {wd} {dmy}: {listing}, with sunrise, qibla and this month's table.",
+                f"Prayer times in {city} today, {dmy}: {listing}, with sunrise and qibla direction.",
+                f"Prayer times in {city} today: {listing}."), 160)
+    h = today["hijri"]
+    status = f"{h['day']} {h['month_en']} {h['year']} AH (Umm al-Qura calendar) · {dmy}"
+    dd = f"{g.day:02d}-{g.month:02d}-{g.year}"
+    card_list = []
+    for i, k in enumerate(PRAYER_EN):
+        card_list.append(f'<div class="time" data-p="{k}" data-t="{today["timings"][k]}"><b>{k}</b>'
+                         f'<span>{times[k]}</span><small class="left" aria-live="off"></small></div>')
+        sunrise = today["timings"].get("Sunrise")
+        if i == 0 and sunrise:
+            card_list.append(f'<div class="time minor" data-p="Sunrise" data-t="{sunrise}"><b>Sunrise</b>'
+                             f'<span>{_to12_en(sunrise)}</span><small class="left" aria-live="off"></small></div>')
+    cards = "".join(card_list)
+    summary = (f'<p id="prayerSummary">Prayer times in {esc(city)} today, {wd} {dmy}: '
+               f'{esc(listing)}.</p>')
+    cols = [PRAYER_EN[0], "Sunrise", *PRAYER_EN[1:]] if any(
+        "Sunrise" in d["timings"] for d in entry["days"]) else list(PRAYER_EN)
+    head = "<tr><th>Day</th><th>Hijri (Umm al-Qura)</th>" + "".join(f"<th>{k}</th>" for k in cols) + "</tr>"
+    rows = []
+    for d in entry["days"]:
+        cur = ' aria-current="date"' if d["date"] == entry["date"] else ""
+        cells = "".join(f"<td>{_to12_en(d['timings'][k]) if k in d['timings'] else '—'}</td>" for k in cols)
+        rows.append(f"<tr{cur}><td>{int(d['date'][8:])}</td>"
+                    f"<td>{d['hijri']['day']} {esc(d['hijri']['month_en'])}</td>{cells}</tr>")
+    month = (f'<div id="monthlyTimes" data-month="{dd[3:]}"><div class="monthly-wrap">'
+             f'<table class="monthly"><thead>{head}</thead><tbody>{"".join(rows)}</tbody>'
+             "</table></div></div>")
+    return {"title": title, "desc": desc, "status": status, "dd": dd,
+            "cards": cards, "summary": summary, "month": month,
+            "date": entry["date"]}
+
+
 def build_prayer(ctx: Ctx) -> list[dict]:
     cities = ctx.en["prayer_cities"]
     raw_cities = json.loads((DATA / "prayer-cities.json").read_text(encoding="utf-8"))
@@ -1071,9 +1153,8 @@ def build_prayer(ctx: Ctx) -> list[dict]:
                     for c in ctx.reg["prayer_cities"])
     pages = [make_page(
         ctx, path="en/prayer-times", alt="prayer-times", page_type="CollectionPage",
-        title="Prayer Times Today by City | Sakina",
-        description="Today's prayer times for Fajr, Dhuhr, Asr, Maghrib and Isha in Cairo, Dubai, Riyadh, Makkah "
-                    "and more cities, updated each time you open the page.",
+        title="Prayer Times Today, Sunrise & Qibla | Sakina",
+        description="Today's prayer times and sunrise in Cairo, Dubai, Riyadh, Makkah and more cities, with a next-prayer countdown and qibla direction.",
         h1="Prayer Times Today by City",
         intro="<p>Choose a city to see today's times for Fajr, Dhuhr, Asr, Maghrib and Isha on its own page. "
               "The times are fetched fresh each time you open it.</p>",
@@ -1091,19 +1172,39 @@ def build_prayer(ctx: Ctx) -> list[dict]:
         cfg = city_cfg.get(slug, {})
         method_en = cfg.get("aladhan_method", {}).get("name_en", "")
         school_en = ", with Asr calculated by the Hanafi school" if cfg.get("school") == 1 else ""
-        method_note = (f"Calculation method: {esc(method_en)}{school_en}. Times may differ by a minute or two "
-                       "from the official calendar or your local mosque's adhan." if method_en else
-                       f"The times are calculated with the method Sakina uses for {esc(city)}, so they "
-                       "may differ slightly from the local calendar or the adhan of a nearby mosque.")
-        body = (f'<section class="box"><h2>Today\'s prayer times</h2><div class="muted" id="status" '
-                f'data-city="{esc(city)}">Loading prayer times…</div><div class="times" id="times"></div>'
-                f'<p class="muted">{method_note}</p></section>'
+        method_note = (f"Calculation method: {esc(method_en)}{school_en}. Hijri dates use the Umm al-Qura calendar. "
+                       "Times may differ by a minute or two from the official calendar or your local mosque's adhan."
+                       if method_en else
+                       f"The times are calculated with the method Sakina uses for {esc(city)}, and Hijri dates use the "
+                       "Umm al-Qura calendar, so they may differ slightly from the local calendar or the adhan of a "
+                       "nearby mosque.")
+        # Medium/low-medium confidence in prayer-cities.json = no dedicated
+        # AlAdhan method for this city; the Arabic pages already carry this
+        # approximation note, the English twins now say it too.
+        approx_note = ""
+        if "medium" in str(cfg.get("method_confidence", "")):
+            approx_note = (f'<p class="muted">Note: AlAdhan has no dedicated calculation method for '
+                           f'{esc(city)}, so the closest available method is used as an approximation; '
+                           'times may differ from the official local calendar, so check your local '
+                           "calendar or your nearby mosque's adhan.</p>")
+        pre = prayer_prerender(slug, city)
+        if pre:
+            times_box = (pre["summary"]
+                         + f'<div class="muted" id="status" data-city="{esc(city)}">{esc(pre["status"])}</div>'
+                         + f'<div class="times" id="times" data-date="{pre["dd"]}">{pre["cards"]}</div>')
+            month_box = pre["month"]
+        else:
+            times_box = (f'<div class="muted" id="status" data-city="{esc(city)}">'
+                         'Loading prayer times…</div><div class="times" id="times"></div>')
+            month_box = '<div id="monthlyTimes"><p class="muted">Preparing this month\'s table…</p></div>'
+        body = (f'<section class="box"><h2>Today\'s prayer times</h2>' + times_box
+                + f'<p class="muted">{method_note}</p></section>'
                 f'<section class="box"><h2>About prayer times in {esc(city)}</h2><p>This page shows today\'s five '
                 f'daily prayer times in {esc(city)}, {esc(country)}: Fajr, Dhuhr, Asr, Maghrib and Isha, in local '
                 'time. They are loaded when you open the page from the AlAdhan service using the city\'s '
-                'coordinates, together with today\'s Hijri date, so there is no fixed table that can go out of '
-                f'date.</p><details class="monthly-shell"><summary>Prayer times in {esc(city)} this month</summary>'
-                '<div id="monthlyTimes"><p class="muted">Preparing this month\'s table…</p></div></details></section>'
+                'coordinates, together with today\'s Hijri date (Umm al-Qura calendar), so there is no fixed table that can go out of '
+                f'date.</p>{approx_note}<details class="monthly-shell"><summary>Prayer times in {esc(city)} this month</summary>'
+                + month_box + '</details></section>'
                 f'<section class="box"><h2>Questions</h2><h3>Do the prayer times in {esc(city)} change every day?</h3>'
                 '<p>Yes. Today\'s data is loaded each time you open the page.</p><h3>Which prayers are shown?</h3>'
                 '<p>Fajr, Dhuhr, Asr, Maghrib and Isha.</p>'
@@ -1113,11 +1214,9 @@ def build_prayer(ctx: Ctx) -> list[dict]:
                    if near_links else ""))
         pages.append(make_page(
             ctx, path=f"en/prayer-times/{slug}", alt=f"prayer-times/{slug}",
-            title=f"Prayer Times Today in {city} | Sakina",
-            description=(f"Today's prayer times in {city}, {country}: Fajr, Dhuhr, Asr, Maghrib and Isha, with the "
-                         "Hijri date and this month's table, updated when you open the page.",
-                         f"Today's prayer times in {city}, {country}: Fajr, Dhuhr, Asr, Maghrib and Isha, with "
-                         "the Hijri date and this month's table."),
+            title=pre["title"] if pre else f"Prayer Times Today in {city} | Sakina",
+            description=pre["desc"] if pre else (
+                f"Today's prayer times in {city}: Fajr, sunrise, Dhuhr, Asr, Maghrib and Isha, with countdown, qibla direction and this month's table."),
             h1=f"Prayer Times Today in {city}",
             intro=f"<p>This page shows the current prayer times in {esc(city)} when you open it: Fajr, Dhuhr, "
                   "Asr, Maghrib and Isha.</p>",
@@ -1125,8 +1224,7 @@ def build_prayer(ctx: Ctx) -> list[dict]:
             cta=CTA.format(text="Prayer times with adhan alerts in the Sakina app", href="/#prayer"),
             links=[("/en/", "Sakina Quran"), ("/en/prayer-times/", "Prayer times"), ("/en/adhkar/", "Daily adhkar")],
             preconnect=[("https://api.aladhan.com", False)],
-            sitemap=({"lastmod": NEW_LASTMOD, "priority": None} if slug in NEW_CITIES
-                     else ar_sitemap(ctx, f"prayer-times/{slug}"))))
+            sitemap={"lastmod": pre["date"] if pre else WAVE2_LASTMOD, "priority": None}))
     return pages
 
 
@@ -1148,9 +1246,11 @@ def build_misc(ctx: Ctx) -> list[dict]:
         ayahs = " ".join(f'{esc(a["text"])} ﴿{ar_num(a["n"])}﴾' for a in ctx.quran[s]["ayahs"] if a1 <= a["n"] <= a2)
         parts.append(f'<h3>{esc(title)} <small class="muted">({esc(ref)})</small></h3>'
                      f'<p class="quran" lang="ar" dir="rtl">{ayahs}</p>')
-    body = ('<section class="box"><h2>Verses and surahs of the ruqyah</h2><ul>'
+    body = ('<section class="box"><h2>Verses and surahs of the ruqyah</h2>'
+            '<p><a data-open-ar="1" href="/#ruqyah">Start the ruqyah in the Sakina player →</a></p><ul>'
             + "".join(f"<li>{esc(t)}</li>" for t, *_ in RUQYAH)
-            + '</ul><p><a hreflang="ar" href="/#ruqyah">Start the ruqyah in the Sakina player →</a></p></section>'
+            + '</ul></section><p>Sakina has a ruqyah section that brings reading and listening together, with a choice of reciter '
+              'and repeat options, all on one page.</p>'
             '<section class="box"><h2>The ruqyah from the Quran, in Arabic</h2><p>The verses are read in this '
             'order, and the last three surahs (Al-Ikhlas, Al-Falaq and An-Nas) are repeated three times.</p>'
             + "".join(parts)
@@ -1165,8 +1265,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
         description="The ruqyah from the Holy Quran: Al-Fatiha, Ayat al-Kursi, the end of Al-Baqarah and the last "
                     "three surahs, in Arabic, with a player to listen and repeat.",
         h1="Ruqyah from the Quran: Read and Listen",
-        intro="<p>Sakina has a ruqyah section that brings reading and listening together, with a choice of reciter "
-              "and repeat options, all on one page.</p>",
+        intro="<p>Read and listen to the ruqyah, with a choice of reciter and repeat options.</p>",
         body=body, trail=[HOME_TRAIL, (None, "Ruqyah")],
         cta=CTA.format(text="The ruqyah with a reciter of your choice and repeat", href="/#ruqyah"),
         links=[("/en/", "Sakina Quran"), ("/en/radio/ruqyah/", "Ruqyah Radio"), ("/en/adhkar/", "Daily adhkar")],
@@ -1288,7 +1387,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
               'made as an ongoing charity (sadaqa jariya). It brings together the heritage live Quran radio stations '
               'of Cairo (on air since 1964), Riyadh and Sharjah; recitations by more than 220 reciters in the Hafs '
               'narration from Asim only; the Madinah Mushaf with all 604 pages; the surah text in sync with the verse '
-              'being recited where timings are available; and the ruqyah, adhkar and prayer times. It can be '
+              'being recited where timings are available; and the ruqyah, adhkar with a counter and favourites, a digital tasbih counter, and prayer times with sunrise and qibla direction. It can be '
               'installed as an app on your home screen (PWA).</p></section>'
               '<section class="box"><h2>What Sakina offers</h2><ul><li>Listening to the Holy Quran by many '
               'reciters.</li><li>Dedicated pages for reciters, surahs and popular recitations.</li><li>Holy Quran '
@@ -1317,12 +1416,12 @@ def build_misc(ctx: Ctx) -> list[dict]:
         description="Quran memorization quiz (Hafs): complete the ayah, next ayah, mutashabihat. "
                     "One surah or juz, 5/10/20 questions, spaced review. Free, no account.",
         h1="Quran Memorization Quiz",
-        intro="<p>Test your hifz in the Hafs narration: complete the ayah, what is the next ayah, "
-              "in which surah is this ayah, and mutashabihat: ayahs with identical wording in different surahs. Choose Juz' Amma, the short surahs, the whole Quran, or one surah or one juz of your choice — "
-              "5, 10 or 20 questions a session, a daily goal and a day streak. Your mistakes return on a spaced-repetition schedule until you master them, and you can share your result as an image card. No account, no ads; your progress stays on "
-              "your device.</p>",
+        intro="<p>Test your hifz in the Hafs narration: complete the ayah, the next ayah, and mutashabihat.</p>",
         body=('<div id="quizApp"><p>Preparing the quiz…</p></div>'
-              '<section class="box"><h2>How the quiz works</h2><p>Questions are generated from the '
+              '<section class="box"><h2>How the quiz works</h2>'
+              '<p>The quiz also asks: in which surah is this ayah? Mutashabihat are ayahs with identical wording in different surahs. Choose Juz\' Amma, the short surahs, the whole Quran, or one surah or one juz of your choice — '
+              '5, 10 or 20 questions a session, a daily goal and a day streak. Your mistakes return on a spaced-repetition schedule until you master them, and you can share your result as an image card. No account, no ads; your progress stays on '
+              'your device.</p><p>Questions are generated from the '
               'Uthmani-script Quran text in the Hafs narration, from the Tanzil Project. '
               '"Next ayah" tests the sequence of your memorization, "complete the ayah" hides its last '
               'words, and "which surah?" tests placing the ayah. A repeat counter after each question '
@@ -1349,13 +1448,12 @@ def build_misc(ctx: Ctx) -> list[dict]:
         description="A weekly Quran wird (Hafs): one, three or seven juz a week, five pages a day, or a "
                     "surah a day, with a daily reminder. Free, no account.",
         h1="Weekly Quran Wird",
-        intro="<p>A simple weekly wird plan in the Hafs narration: choose one, three or seven juz "
-              "a week, five pages a day, or a surah a day. You get today's portion in Madinah "
-              "Mushaf pages, tick off finished days in the week view, and track a progress ring, "
-              "a repetition counter, a day streak shared with the memorization quiz, a shareable image card of your progress, and a daily wird reminder at a time you choose. No account, "
-              "no ads; your plan stays on your device.</p>",
+        intro="<p>A simple weekly wird plan in the Hafs narration: one, three or seven juz a week, five pages a day, or a surah a day.</p>",
         body=('<div id="wirdApp"><p>Preparing your wird…</p></div>'
-              '<section class="box"><h2>How the weekly wird works</h2><p>Pick the weekly amount and '
+              '<section class="box"><h2>How the weekly wird works</h2>'
+              '<p>You get today\'s portion in Madinah Mushaf pages, tick off finished days in the week view, and track a progress ring, '
+              'a repetition counter, a day streak shared with the memorization quiz, a shareable image card of your progress, and a daily wird reminder at a time you choose. No account, '
+              'no ads; your plan stays on your device.</p><p>Pick the weekly amount and '
               'where to start, and the wird is split over seven days in Madinah Mushaf pages (604 in '
               'all); each day opens its pages directly in the Mushaf. Mark the day done and the '
               'progress ring fills; use the repetition counter to fix what you memorized. A new week '
@@ -1410,6 +1508,101 @@ def build_misc(ctx: Ctx) -> list[dict]:
                     '<script src="/progress.js?v={{v:/progress.js}}" defer></script>'],
         sitemap={"lastmod": "2026-12-19", "priority": "0.8"}))
 
+
+    # Digital tasbih counter (shares the app modal's on-device state)
+    pages.append(make_page(
+        ctx, path="en/tasbih", alt="tasbih",
+        title="Free Digital Tasbih Counter Online | Sakina",
+        description="Free digital tasbih counter, no account: Subhan Allah, istighfar and salawat with "
+                    "33/99/100/1000 targets, after-prayer sequence and vibration. Counts saved on your device.",
+        h1="Digital Tasbih Counter Online",
+        intro="<p>A free dhikr counter that runs in your browser with no account and no ads: choose the "
+              "dhikr and a target of 33, 99, 100, 1000 or an open count, then tap the circle or press "
+              "Space with every repetition. It includes the after-prayer tasbih 33·33·33 with the "
+              "completion of the hundred, moving on by itself, vibration when you reach the target, and "
+              "today's total, your all-time total and your day streak saved on your device and shown on "
+              '<a href="/en/progress/">your progress page</a>.</p>',
+        body=('<div id="tasbihApp"><p>Preparing the tasbih…</p></div>'
+              '<section class="box"><h2>How to use the digital tasbih</h2><p>Pick a ready dhikr — Subhan '
+              'Allah, Alhamdu lillah, Allahu Akbar, La ilaha illa Allah, Astaghfirullah, Subhan Allahi wa '
+              'bihamdih, salawat on the Prophet ﷺ — or write your own, set the target, and tap the circle '
+              'with every repetition. The ring fills as you near the target and the phone vibrates when '
+              'you reach it, if vibration is on. Undo fixes a wrong tap; reset starts the round again '
+              'without touching today\'s total.</p>'
+              '<p>The tasbih after prayer: the Prophet ﷺ said that whoever glorifies Allah thirty-three '
+              'times after every prayer, praises Him thirty-three times and magnifies Him thirty-three '
+              'times — that is ninety-nine — and completes the hundred with “La ilaha illa Allahu wahdahu '
+              'la sharika lah, lahul-mulku wa lahul-hamd, wa huwa ala kulli shay\'in qadir”, his sins are '
+              'forgiven even if they were like the foam of the sea (Sahih Muslim). The after-prayer '
+              'button walks you through this sequence and moves on by itself.</p>'
+              '<p>Continue with the <a href="/en/adhkar/morning/">morning adhkar</a>, '
+              '<a href="/en/adhkar/evening/">evening adhkar</a> and '
+              '<a href="/en/adhkar/after-prayer/">adhkar after prayer</a>, read the '
+              '<a href="/en/adhkar/virtues-of-tasbih/">virtues of tasbih</a>, and keep up with '
+              '<a href="/en/prayer-times/">prayer times</a> and the '
+              '<a href="/en/weekly-wird/">weekly wird</a>.</p></section>'
+              '<section class="box"><h2>Frequently asked questions</h2>'
+              '<h3>Is the digital tasbih free?</h3><p>Yes, completely free with no account and no ads, '
+              'in the browser on phone and computer.</p>'
+              '<h3>Is my count saved if I close the page?</h3><p>Yes. The count, target, today\'s total, '
+              'all-time total and day streak are saved on your device and are there when you return. '
+              'Clearing browser data clears them; nothing is sent to a server.</p>'
+              '<h3>How many times do I say tasbih after prayer?</h3><p>Thirty-three Subhan Allah, '
+              'thirty-three Alhamdu lillah and thirty-three Allahu Akbar, completing the hundred with '
+              '“La ilaha illa Allahu wahdahu la sharika lah…”, as in the hadith in Sahih Muslim above.</p>'
+              '</section>'),
+        trail=[HOME_TRAIL, ("/en/adhkar/", "Adhkar"), (None, "Digital tasbih")],
+        links=[("/en/adhkar/", "Daily adhkar"), ("/en/adhkar/after-prayer/", "Adhkar after prayer"),
+               ("/en/prayer-times/", "Prayer times"), ("/en/progress/", "My progress")],
+        head_extra=['<link rel="stylesheet" href="/tasbih.css?v={{v:/tasbih.css}}">',
+                    '<script src="/tasbih.js?v={{v:/tasbih.js}}" defer></script>'],
+        sitemap={"lastmod": "2026-12-22", "priority": "0.8"}))
+
+    # Ramadan (English twin of /ramadan/ so hreflang pairs both ways)
+    juz_links = "".join(
+        f'<li><a href="/en/mushaf/?page={pg}">Juz {i + 1}</a></li>'
+        for i, pg in enumerate([1, 22, 42, 63, 82, 102, 122, 142, 162, 182, 202, 222,
+                                242, 262, 282, 302, 322, 342, 362, 382, 402, 422, 442,
+                                462, 482, 503, 522, 542, 562, 582]))
+    pages.append(make_page(
+        ctx, path="en/ramadan", alt="ramadan",
+        title="Ramadan: Suhoor & Iftar Times and Khatma Plan | Sakina",
+        description="Today's imsak and iftar times in Dubai, Cairo, Riyadh and more, Ramadan adhkar, and a Quran khatma plan kept on your device. No account.",
+        h1="Ramadan on Sakina",
+        intro="<p>Suhoor and iftar times for your city, a simple plan to finish the Quran in the month "
+              "that keeps your progress on your device with no account, and Ramadan adhkar and duas.</p>",
+        body=('<div id="ramadanApp">'
+              '<section class="box rm-times"><h2>Suhoor and iftar times today</h2>'
+              '<div id="rmCitiesStatic"></div>'
+              '<div class="rm-city"><label for="rmCity">City</label>'
+              '<select id="rmCity"><option value="dubai">Dubai</option></select></div>'
+              '<div class="muted" id="rmStatus">Loading today\'s times…</div>'
+              '<div class="times" id="rmTimes"></div>'
+              '<p class="muted">Imsak is shown ten minutes before Fajr as a precaution; fasting begins at dawn. '
+              'Times may differ by a minute or two from the official calendar or your local mosque.</p>'
+              '<p><a id="rmCityLink" href="/en/prayer-times/dubai/">Full prayer times in Dubai</a></p></section>'
+              '<section class="box"><h2>Ramadan khatma plan</h2>'
+              '<div class="rm-plan" role="group" aria-label="Number of khatmas">'
+              '<button type="button" data-plan="1" aria-pressed="true">One khatma · a juz a day</button>'
+              '<button type="button" data-plan="2" aria-pressed="false">Two khatmas · two juz a day</button></div>'
+              '<p class="rm-today" id="rmToday" aria-live="polite"></p>'
+              '<progress class="rm-bar" id="rmBar" max="30" value="0" aria-label="Khatma progress"></progress>'
+              '<p class="rm-sum" id="rmSum" aria-live="polite"></p>'
+              f'<ol class="rm-grid" id="rmJuz">{juz_links}</ol>'
+              '<p><button type="button" class="chip" id="rmReset" hidden>Reset progress</button></p></section>'
+              '<section class="box"><h2>Ramadan adhkar and duas</h2>'
+              '<p><a href="/en/adhkar/dua-breaking-fast/">Dua when breaking the fast</a> · '
+              '<a href="/en/adhkar/morning/">Morning adhkar</a> · '
+              '<a href="/en/adhkar/evening/">Evening adhkar</a> · '
+              '<a href="/en/memorization-quiz/">Memorization quiz</a> · '
+              '<a href="/en/weekly-wird/">Weekly wird</a></p></section>'
+              '</div>'),
+        trail=[HOME_TRAIL, (None, "Ramadan")],
+        links=[("/en/prayer-times/", "Prayer times"), ("/en/mushaf/", "Madinah Mushaf"),
+               ("/en/adhkar/", "Daily adhkar")],
+        head_extra=['<script src="/ramadan.js?v={{v:/ramadan.js}}" defer></script>'],
+        sitemap={"lastmod": WAVE2_LASTMOD, "priority": "0.8"}))
+
     # Home
     sections = [("/en/surahs/", "Surahs", "All 114 surahs, to listen to and read."),
                 ("/en/reciters/", "Reciters", "Recitations by famous reciters."),
@@ -1420,7 +1613,8 @@ def build_misc(ctx: Ctx) -> list[dict]:
                 ("/en/prayer-times/", "Prayer times", "Today's prayer times by city."),
                 ("/en/memorization-quiz/", "Memorization quiz", "Test your hifz: complete the ayah, next ayah, which surah, mutashabihat."),
                 ("/en/weekly-wird/", "Weekly wird", "A weekly Quran reading plan with a daily portion and progress ring."),
-                ("/en/progress/", "My progress", "Wird, quiz review, adhkar counters and recent listening in one place.")]
+                ("/en/progress/", "My progress", "Wird, quiz review, adhkar counters and recent listening in one place."),
+                ("/en/ramadan/", "Ramadan", "Suhoor and iftar times and a Quran khatma plan.")]
     live = ctx.en["radio"]["cairo"]
     station_links = "".join(f'<a href="/en/radio/{slug}/">{esc(ctx.en["radio"][slug]["name"])}</a>'
                             for slug in RADIO_ORDER)
@@ -1440,7 +1634,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
                  f'<section class="box"><h2>Well-known reciters</h2><div class="links">{rlinks}</div></section>'
                  '<section class="box"><h2>The Sakina player</h2><p>The full Sakina player has every surah by more '
                  'than 220 reciters, continuous play, a sleep timer and lock-screen controls. Its interface is in '
-                 'Arabic for now.</p><p><a class="chip primary" hreflang="ar" href="/#radio">Open the Sakina player</a></p></section>')
+                 'Arabic for now.</p><p><a class="chip primary" data-open-ar="1" href="/#radio">Open the Sakina player</a></p></section>')
     pages.append(make_page(
         ctx, path="en", alt="",
         title="Sakina Quran: Listen to the Quran and Live Quran Radio",
@@ -1453,6 +1647,16 @@ def build_misc(ctx: Ctx) -> list[dict]:
         body=home_body, trail=[(None, "Sakina Quran")],
         links=[("/en/surahs/", "Surahs"), ("/en/reciters/", "Reciters"), ("/en/about/", "About Sakina")],
         preconnect=[("https://stream.radiojar.com", False)],
+        schema_extra=[
+            {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/",
+             "name": "Sakina Quran", "alternateName": ["سكينة قرآن", "Sakina", "SakinaQuran"],
+             "inLanguage": ["ar", "en"],
+             "description": "A free Quran website with no ads: live Quran radio, recitations, the Madinah Mushaf, ruqyah, adhkar and prayer times."},
+            {"@type": "WebApplication", "@id": SITE + "/#app", "url": SITE + "/",
+             "name": "Sakina Quran", "alternateName": "سكينة قرآن",
+             "applicationCategory": "LifestyleApplication", "operatingSystem": "Any",
+             "inLanguage": ["ar", "en"], "isAccessibleForFree": True,
+             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}],
         lead=radio_device(ctx), styles_extra=['<link rel="stylesheet" href="/en-radio.css?v={{v:/en-radio.css}}">', en_hub_css()],
         head_extra=['<script src="/en-radio.js?v={{v:/en-radio.js}}" defer></script>', ENX_JS],
         sitemap={"lastmod": WAVE_LASTMOD, "priority": "1.0"}))

@@ -9,11 +9,15 @@
    with eight-point stars, corner rosettes, a title cartouche, the text set in
    balanced lines with room for its marks, then the reference and the brand.
    An English card adds the translation under the Arabic; an Arabic ayah card
-   can add the tafsir. Three looks and two sizes (post 4:5, story 9:16); the
-   choice is remembered.
+   can add the tafsir or the Pickthall English translation (fetched per surah
+   from /quran-text-en/, only when the chip is turned on), and the reciter's
+   name when the caller knows it. Seven looks (scenery dawn/night/dusk, the
+   mushaf page, emerald green-and-gold, dawn light, minimal) and three sizes
+   (square, post 4:5, story 9:16 with platform safe zones); the choice is
+   remembered and previewed live in the sheet before sharing.
 
    api: window.sakinaVerseCard.open({
-     kind: "ayah" | "dhikr", lang: "ar" | "en",
+     kind: "ayah" | "dhikr", lang: "ar" | "en", surah, ayah, url,
      title,          // cartouche: «سورة الفتح» or «أذكار الصباح»
      text,           // Arabic text (ayah without its number, or the dhikr)
      num,            // ayah number, drawn in its ornate brackets
@@ -22,6 +26,7 @@
      quran,          // true: set in the Quran font
      note,           // optional second block: English translation, or tafsir
      noteLabel,      // a chip that turns the note on and off (ar only)
+     reciter,        // optional reciter name, drawn when its chip is on
      file,           // file name without extension
      track           // optional analytics hook (name, params)
    }) */
@@ -29,20 +34,34 @@
   if (window.sakinaVerseCard) return;
   var AR = "٠١٢٣٤٥٦٧٨٩";
   var ard = function (s) { return String(s).replace(/\d/g, function (d) { return AR[d]; }); };
+  var SLUGS = ["al-fatiha","al-baqarah","aal-e-imran","an-nisa","al-maidah","al-anam","al-araf","al-anfal","at-tawba","yunus","hud","yusuf","ar-rad","ibrahim","al-hijr","an-nahl","al-isra","al-kahf","maryam","taha","al-anbiya","al-hajj","al-muminun","an-nur","al-furqan","ash-shuara","an-naml","al-qasas","al-ankabut","ar-rum","luqman","as-sajdah","al-ahzab","saba","fatir","ya-sin","as-saffat","sad","az-zumar","ghafir","fussilat","ash-shura","az-zukhruf","ad-dukhan","al-jathiyah","al-ahqaf","muhammad","al-fath","al-hujurat","qaf","adh-dhariyat","at-tur","an-najm","al-qamar","ar-rahman","al-waqiah","al-hadid","al-mujadila","al-hashr","al-mumtahanah","as-saff","al-jumuah","al-munafiqun","at-taghabun","at-talaq","at-tahrim","al-mulk","al-qalam","al-haqqah","al-maarij","nuh","al-jinn","al-muzzammil","al-muddaththir","al-qiyamah","al-insan","al-mursalat","an-naba","an-naziat","abasa","at-takwir","al-infitar","al-mutaffifin","al-inshiqaq","al-buruj","at-tariq","al-ala","al-ghashiyah","al-fajr","al-balad","ash-shams","al-layl","ad-duha","ash-sharh","at-tin","al-alaq","al-qadr","al-bayyinah","az-zalzalah","al-adiyat","al-qariah","at-takathur","al-asr","al-humazah","al-fil","quraysh","al-maun","al-kawthar","al-kafirun","an-nasr","al-masad","al-ikhlas","al-falaq","an-nas"];
+  function deepUrl(c) {
+    if (c.url) return c.url;
+    if (c.surah >= 1 && c.surah <= 114 && c.ayah >= 1)
+      return "https://sakinaquran.net" + (c.lang === "en" ? "/en" : "") + "/surahs/" + SLUGS[c.surah - 1] + "/#ayah-" + c.ayah;
+    return "https://sakinaquran.net";
+  }
+  function shareText(c) {
+    return c.text + (c.num ? " ﴿" + ard(c.num) + "﴾" : "") + (c.count ? "\n(" + c.count + ")" : "") +
+      (c.lang === "en" && c.note ? "\n\n" + c.note : "") + "\n" + (c.ref ? "[" + c.ref + "]\n" : "") + deepUrl(c);
+  }
   var LOOKS = {
-    dawn: { ar: "فجر", en: "Dawn", scene: true, sky: [[0, "#16244a"], [.42, "#40558f"], [.7, "#c98d8e"], [.86, "#f2bf8c"], [1, "#f8dcac"]], stars: 40, sunX: .62, sun: "rgba(255,236,190,.95)", sunMid: "rgba(255,200,150,.45)", sunR: 58, disc: "#fff1cf", haze: "rgba(255,226,196,.45)", hills: ["#7b6f97", "#4f4a77", "#26284a"], ink: "#fffdf6", accent: "#ffe3ae" },
-    night: { ar: "ليل", en: "Night", scene: true, moon: true, sky: [[0, "#040816"], [.45, "#0c1838"], [.8, "#1d3264"], [1, "#2c4678"]], stars: 320, haze: "rgba(120,150,210,.28)", hills: ["#1c2c55", "#121f42", "#080f26"], ink: "#fffdf6", accent: "#f2d595" },
-    dusk: { ar: "غروب", en: "Dusk", scene: true, sky: [[0, "#24183f"], [.38, "#5e3468"], [.64, "#bb5a5c"], [.8, "#ec8d56"], [1, "#f6bd73"]], stars: 25, sunX: .38, sun: "rgba(255,220,160,.95)", sunMid: "rgba(255,150,100,.45)", sunR: 80, disc: "#ffd89a", haze: "rgba(255,180,140,.4)", hills: ["#80425f", "#532a4b", "#2a1530"], ink: "#fffdf6", accent: "#ffd79c" },
-    mushaf: { ar: "مصحف", en: "Mushaf", p1: "#fbf5e4", p2: "#efe1bf", edge: "rgba(120,84,30,.18)", ink: "#1f170b", note: "#4a3b22", band: "#1d5a45", band2: "#14443a", gold: "#c39645", goldL: "#e6c987", head: "#1d5a45", headInk: "#f4e0a8", sub: "#6e5630", dots: "rgba(110,80,30,.045)", pill: "rgba(29,90,69,.08)", medal: "#fbf5e4", glow: "rgba(255,252,240,.7)", lattice: "rgba(160,120,50,.09)", cart: "#174a3a" },
+    dawn: { sw: "linear-gradient(135deg,#16244a,#f2bf8c)", ar: "فجر", en: "Dawn", scene: true, sky: [[0, "#16244a"], [.42, "#40558f"], [.7, "#c98d8e"], [.86, "#f2bf8c"], [1, "#f8dcac"]], stars: 40, sunX: .62, sun: "rgba(255,236,190,.95)", sunMid: "rgba(255,200,150,.45)", sunR: 58, disc: "#fff1cf", haze: "rgba(255,226,196,.45)", hills: ["#7b6f97", "#4f4a77", "#26284a"], ink: "#fffdf6", accent: "#ffe3ae" },
+    night: { sw: "linear-gradient(135deg,#040816,#2c4678)", ar: "ليل", en: "Night", scene: true, moon: true, sky: [[0, "#040816"], [.45, "#0c1838"], [.8, "#1d3264"], [1, "#2c4678"]], stars: 320, haze: "rgba(120,150,210,.28)", hills: ["#1c2c55", "#121f42", "#080f26"], ink: "#fffdf6", accent: "#f2d595" },
+    dusk: { sw: "linear-gradient(135deg,#24183f,#ec8d56)", ar: "غروب", en: "Dusk", scene: true, sky: [[0, "#24183f"], [.38, "#5e3468"], [.64, "#bb5a5c"], [.8, "#ec8d56"], [1, "#f6bd73"]], stars: 25, sunX: .38, sun: "rgba(255,220,160,.95)", sunMid: "rgba(255,150,100,.45)", sunR: 80, disc: "#ffd89a", haze: "rgba(255,180,140,.4)", hills: ["#80425f", "#532a4b", "#2a1530"], ink: "#fffdf6", accent: "#ffd79c" },
+    emerald: { ar: "زمردي", en: "Emerald", flat: true, sw: "linear-gradient(135deg,#0a2e22,#14532d 55%,#e0b45e)", bg: ["#071f17", "#0d3b2a", "#082419"], ink: "#f7efdb", accent: "#e0b45e", sub: "rgba(247,239,219,.78)", noteInk: "rgba(247,239,219,.92)", noteBg: "rgba(255,255,255,.07)", frame: "rgba(224,180,94,.55)" },
+    dawnlight: { ar: "فجر فاتح", en: "Dawn light", flat: true, sw: "linear-gradient(135deg,#fdf3e0,#f6cf9e 60%,#e8a87c)", bg: ["#fdf6e7", "#f9e3c2", "#f3cfa4"], ink: "#3a2a16", accent: "#a8782c", sub: "rgba(58,42,22,.72)", noteInk: "rgba(58,42,22,.9)", noteBg: "rgba(255,255,255,.45)", frame: "rgba(168,120,44,.5)" },
+    minimal: { ar: "بسيط", en: "Minimal", flat: true, minimal: true, sw: "linear-gradient(135deg,#ffffff,#efe9dc)", bg: ["#fffdf8", "#f7f2e7", "#f1ead9"], ink: "#22201b", accent: "#8a7a55", sub: "rgba(34,32,27,.62)", noteInk: "rgba(34,32,27,.85)", noteBg: "rgba(34,32,27,.05)", frame: "rgba(34,32,27,.16)" },
+    mushaf: { ar: "مصحف", en: "Mushaf", sw: "linear-gradient(135deg,#fbf5e4,#1d5a45)", p1: "#fbf5e4", p2: "#efe1bf", edge: "rgba(120,84,30,.18)", ink: "#1f170b", note: "#4a3b22", band: "#1d5a45", band2: "#14443a", gold: "#c39645", goldL: "#e6c987", head: "#1d5a45", headInk: "#f4e0a8", sub: "#6e5630", dots: "rgba(110,80,30,.045)", pill: "rgba(29,90,69,.08)", medal: "#fbf5e4", glow: "rgba(255,252,240,.7)", lattice: "rgba(160,120,50,.09)", cart: "#174a3a" },
   };
-  var SIZES = { post: { ar: "منشور", en: "Post", w: 1080, h: 1350 }, story: { ar: "ستوري", en: "Story", w: 1080, h: 1920 } };
-  var pref = { look: "dawn", size: "post", note: false };
-  try { var sv = JSON.parse(localStorage.getItem("sakinaVerseCard2") || "{}"); if (LOOKS[sv.look]) pref.look = sv.look; if (SIZES[sv.size]) pref.size = sv.size; pref.note = !!sv.note; } catch (e) {}
+  var SIZES = { square: { ar: "مربع", en: "Square", w: 1080, h: 1080 }, post: { ar: "منشور", en: "Post", w: 1080, h: 1350 }, story: { ar: "ستوري", en: "Story", w: 1080, h: 1920 } };
+  var pref = { look: "dawn", size: "post", note: false, trans: false, reciter: true };
+  try { var sv = JSON.parse(localStorage.getItem("sakinaVerseCard2") || "{}"); if (LOOKS[sv.look]) pref.look = sv.look; if (SIZES[sv.size]) pref.size = sv.size; pref.note = !!sv.note; pref.trans = !!sv.trans; pref.reciter = sv.reciter !== false; } catch (e) {}
   function savePref() { try { localStorage.setItem("sakinaVerseCard2", JSON.stringify(pref)); } catch (e) {} }
 
   var T = {
-    ar: { titleAyah: "صورة الآية", titleDhikr: "صورة الذكر", wait: "جارٍ تجهيز الصورة…", fail: "تعذّر تجهيز الصورة. حاول مرة أخرى.", share: "مشاركة", save: "حفظ الصورة", copy: "نسخ النص", copied: "نُسخ النص", copyFail: "تعذّر النسخ", look: "شكل الصورة", size: "مقاس الصورة", close: "إغلاق", hint: "الصورة بتتعمل على جهازك، ومفيش حاجة بتترفع." },
-    en: { titleAyah: "Ayah image", titleDhikr: "Dhikr image", wait: "Preparing the image…", fail: "Couldn't prepare the image. Please try again.", share: "Share", save: "Save image", copy: "Copy text", copied: "Text copied", copyFail: "Couldn't copy", look: "Look", size: "Size", close: "Close", hint: "The image is made on your device; nothing is uploaded." }
+    ar: { titleAyah: "صورة الآية", titleDhikr: "صورة الذكر", wait: "جارٍ تجهيز الصورة…", fail: "تعذّر تجهيز الصورة. حاول مرة أخرى.", share: "مشاركة", whatsapp: "واتساب", x: "X", save: "حفظ الصورة", copy: "نسخ النص", copied: "نُسخ النص", copyFail: "تعذّر النسخ", look: "شكل الصورة", size: "مقاس الصورة", trans: "مع الترجمة الإنجليزية", reciter: "اسم القارئ", close: "إغلاق", hint: "الصورة على جهازك ومفيش حاجة بتترفع. واتساب وX بيشاركوا النص والرابط، والصورة من «مشاركة» أو «حفظ»." },
+    en: { titleAyah: "Ayah image", titleDhikr: "Dhikr image", wait: "Preparing the image…", fail: "Couldn't prepare the image. Please try again.", share: "Share", whatsapp: "WhatsApp", x: "X", save: "Save image", copy: "Copy text", copied: "Text copied", copyFail: "Couldn't copy", look: "Look", size: "Size", trans: "English translation", reciter: "Reciter name", close: "Close", hint: "Made on your device; nothing is uploaded. WhatsApp/X share text + link; use Share/Save for the image." }
   };
 
   /* ---------- drawing ---------- */
@@ -132,6 +151,137 @@
     ctx.bezierCurveTo(x + w * .2, y - h * .38, x + w / 2, y - h * .3, x + w / 2, y); ctx.lineTo(x + w / 2, y + h / 2); ctx.stroke();
     ctx.beginPath(); ctx.arc(x, y, h * .09, 0, Math.PI * 2); ctx.fill(); ctx.restore();
   }
+
+  /* ---------- flat elegant looks (emerald / dawn light / minimal) ----------
+     One calm composition, no scenery: an arch outline, the title, the text
+     auto-fit to the safe zone, an optional note block, then reference,
+     reciter and brand inside the platform safe area. */
+  function safeZone(S) {
+    var story = S.h > S.w * 1.5;
+    return { top: story ? 250 : 120, bottom: S.h - (story ? 230 : 150), side: 96 };
+  }
+  function drawFlat(c, L, S) {
+    var en = c.lang === "en", W = S.w, H = S.h, sz = safeZone(S);
+    var QF = '"Amiri Quran","Amiri",serif', NF = '"Amiri","Traditional Arabic",serif', EF = 'Georgia,"Times New Roman",serif';
+    var cv = document.createElement("canvas"), ctx = cv.getContext("2d"), i;
+    cv.width = W; cv.height = H;
+    var g = ctx.createLinearGradient(0, 0, W * .3, H);
+    g.addColorStop(0, L.bg[0]); g.addColorStop(.55, L.bg[1]); g.addColorStop(1, L.bg[2]);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    if (!L.minimal) {
+      var glow = ctx.createRadialGradient(W / 2, H * .38, 40, W / 2, H * .38, Math.max(W, H) * .6);
+      glow.addColorStop(0, "rgba(255,240,200,.14)"); glow.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+      var seed = 5, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+      ctx.fillStyle = "rgba(255,255,255,.03)"; for (i = 0; i < 1600; i++) ctx.fillRect(rnd() * W, rnd() * H, 2, 2);
+      /* mihrab arch outline framing the text */
+      var ax = 64, atop = sz.top - 56, abot = sz.bottom + 66;
+      ctx.strokeStyle = L.frame; ctx.lineWidth = 2.5; ctx.beginPath();
+      ctx.moveTo(ax, abot); ctx.lineTo(ax, atop + 190);
+      ctx.bezierCurveTo(ax, atop + 60, W / 2 - 150, atop - 6, W / 2, atop - 46);
+      ctx.bezierCurveTo(W / 2 + 150, atop - 6, W - ax, atop + 60, W - ax, atop + 190);
+      ctx.lineTo(W - ax, abot); ctx.stroke();
+      ctx.globalAlpha = .5; ctx.lineWidth = 1.2; ctx.beginPath();
+      ctx.moveTo(ax + 14, abot); ctx.lineTo(ax + 14, atop + 196);
+      ctx.bezierCurveTo(ax + 14, atop + 74, W / 2 - 140, atop + 8, W / 2, atop - 30);
+      ctx.bezierCurveTo(W / 2 + 140, atop + 8, W - ax - 14, atop + 74, W - ax - 14, atop + 196);
+      ctx.lineTo(W - ax - 14, abot); ctx.stroke(); ctx.globalAlpha = 1;
+      star(ctx, W / 2, atop - 46, 13, L.accent);
+    } else {
+      ctx.strokeStyle = L.frame; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(sz.side, sz.top - 44); ctx.lineTo(W - sz.side, sz.top - 44); ctx.stroke();
+    }
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    var meas = ctx.measureText.bind(ctx);
+    /* title */
+    ctx.direction = en && /^[\x00-\x7f]/.test(c.title) ? "ltr" : "rtl";
+    ctx.font = "700 42px " + (ctx.direction === "ltr" ? EF : NF); ctx.fillStyle = L.accent;
+    ctx.fillText(c.title, W / 2, sz.top + 6);
+    var tw = meas(c.title).width;
+    if (!L.minimal) {
+      ctx.strokeStyle = L.accent; ctx.globalAlpha = .65; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(W / 2 - tw / 2 - 28, sz.top + 6); ctx.lineTo(W / 2 - tw / 2 - 104, sz.top + 6);
+      ctx.moveTo(W / 2 + tw / 2 + 28, sz.top + 6); ctx.lineTo(W / 2 + tw / 2 + 104, sz.top + 6); ctx.stroke(); ctx.globalAlpha = 1;
+    }
+    /* text + note auto-fit: shrink font, then line-height, until it fits */
+    var top = sz.top + 64, bottom = sz.bottom - 118, maxW = W - 2 * sz.side;
+    var NUM = "\u2063#", num = c.num ? ard(c.num) : "";
+    var arWords = words(c.text); if (num) arWords[arWords.length - 1] += "\u00A0" + NUM;
+    var showNote = !!c._showNote, noteEn = !!c._noteEn;
+    var noteWords = showNote ? String(c.note).trim().split(/\s+/) : [];
+    var pillH = c.count ? 86 : 0, gap = showNote ? 36 : 0, pad = 26;
+    var font = c.quran ? QF : NF;
+    var fs, lines, lh, mr = 0, nfs = 0, nlines = [], nlh = 0, total = 0, ratio;
+    ctx.measureText = function (t) { if (t.indexOf(NUM) < 0) return meas(t); var m = meas(t.replace(NUM, "")); return { width: m.width + mr * 2.4 }; };
+    for (fs = 118; fs >= 18; fs -= 2) {
+      ratio = (c.quran ? 2.05 : 1.85) * (fs < 44 ? .82 : fs < 64 ? .92 : 1);
+      mr = fs * .46;
+      ctx.direction = "rtl"; ctx.font = fs + "px " + font;
+      lines = balanced(ctx, arWords, maxW); lh = fs * ratio;
+      if (showNote) {
+        nfs = Math.max(20, Math.min(36, Math.round(fs * .48)));
+        ctx.direction = noteEn ? "ltr" : "rtl"; ctx.font = (noteEn ? "italic " : "") + nfs + "px " + (noteEn ? EF : NF);
+        nlines = balanced(ctx, noteWords, maxW - 2 * pad); nlh = nfs * (noteEn ? 1.45 : 1.75);
+      }
+      total = lines.length * lh + pillH + (showNote ? gap + nlines.length * nlh + 2 * pad : 0);
+      if (total <= bottom - top) break;
+    }
+    ctx.measureText = meas;
+    var y0 = top + Math.max(0, (bottom - top - total) * .5);
+    ctx.direction = "rtl"; ctx.fillStyle = L.ink; ctx.font = fs + "px " + font;
+    lines.forEach(function (l, k) {
+      var ly = y0 + lh * (k + .5);
+      if (l.indexOf(NUM) < 0) { ctx.fillText(l, W / 2, ly); return; }
+      var t = l.replace(/\u00A0?\u2063#/, ""), lw = meas(t).width, full = lw + mr * 2.4, cx = W / 2 - full / 2 + mr;
+      ctx.textAlign = "right"; ctx.fillText(t, W / 2 + full / 2, ly); ctx.textAlign = "center";
+      ctx.beginPath(); ctx.arc(cx, ly, mr * .8, 0, Math.PI * 2); ctx.strokeStyle = L.accent; ctx.lineWidth = Math.max(2, mr * .07); ctx.stroke();
+      for (var q = 0; q < 8; q++) { var a = Math.PI / 4 * q; ctx.beginPath(); ctx.arc(cx + Math.cos(a) * mr * .98, ly + Math.sin(a) * mr * .98, mr * .07, 0, Math.PI * 2); ctx.fillStyle = L.accent; ctx.fill(); }
+      ctx.fillStyle = L.ink; ctx.font = "700 " + Math.round(mr * (num.length > 2 ? .62 : .8)) + "px " + NF; ctx.fillText(num, cx, ly + mr * .06);
+      ctx.font = fs + "px " + font;
+    });
+    var yy = y0 + lines.length * lh;
+    if (c.count) {
+      ctx.direction = "rtl"; ctx.font = "700 34px " + NF; var cw = meas(c.count).width + 80, cy = yy + pillH / 2 + 4;
+      rrect(ctx, W / 2 - cw / 2, cy - 28, cw, 56, 28); ctx.fillStyle = L.noteBg; ctx.fill(); ctx.strokeStyle = L.frame; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = L.ink; ctx.fillText(c.count, W / 2, cy + 2);
+      yy += pillH;
+    }
+    if (showNote) {
+      yy += gap;
+      var nh = nlines.length * nlh + 2 * pad;
+      rrect(ctx, sz.side - 8, yy, W - 2 * (sz.side - 8), nh, 26); ctx.fillStyle = L.noteBg; ctx.fill();
+      ctx.strokeStyle = L.frame; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.direction = noteEn ? "ltr" : "rtl"; ctx.fillStyle = L.noteInk;
+      ctx.font = (noteEn ? "italic " : "") + nfs + "px " + (noteEn ? EF : NF);
+      nlines.forEach(function (l, k) { ctx.fillText(l, W / 2, yy + pad + nlh * (k + .5)); });
+    }
+    footer(ctx, c, L, W, sz.bottom, meas, NF, EF);
+    return cv;
+  }
+  /* reference, optional reciter, brand, sadaqah line — inside the safe zone */
+  function footer(ctx, c, L, W, fy, meas, NF, EF) {
+    var en = c.lang === "en", ink = L.ink || "#fff", sub = L.sub || ink, accent = L.accent || L.gold;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    var y = fy - 64;
+    if (c.ref) {
+      var ltr = /^[\x00-\x7f]/.test(c.ref), rs = 34; ctx.direction = ltr ? "ltr" : "rtl";
+      do { ctx.font = "700 " + rs + "px " + (ltr ? EF : NF); rs -= 2; } while (meas(c.ref).width > W - 192 && rs > 22);
+      ctx.fillStyle = ink; ctx.fillText(c.ref, W / 2, y); y += 46;
+    }
+    if (c.reciter && pref.reciter) {
+      var rt = (en ? "Recited by " : "بصوت ") + c.reciter;
+      ctx.direction = en ? "ltr" : "rtl"; ctx.font = "30px " + (en ? EF : NF); ctx.fillStyle = sub;
+      ctx.fillText(rt, W / 2, y); y += 44;
+    }
+    ctx.direction = "rtl"; ctx.font = "700 30px " + NF; var bt = "سكينة", bww = meas(bt).width;
+    ctx.font = "26px " + EF; var ut = "sakinaquran.net", uw = meas(ut).width, gp = 16, rowW = 30 + gp + bww + gp + uw, bx = W / 2 + rowW / 2;
+    arch(ctx, bx - 15, y - 2, 32, accent);
+    ctx.textAlign = "right"; ctx.direction = "rtl"; ctx.font = "700 30px " + NF; ctx.fillStyle = ink; ctx.fillText(bt, bx - 30 - gp, y);
+    ctx.direction = "ltr"; ctx.font = "26px " + EF; ctx.fillText(ut, bx - 30 - gp - bww - gp, y);
+    ctx.textAlign = "center"; ctx.direction = en ? "ltr" : "rtl";
+    ctx.font = "700 24px " + NF; ctx.fillStyle = accent;
+    ctx.fillText(en ? "Sadaqah jariyah · share it" : "صدقة جارية · شاركها", W / 2, y + 42);
+  }
   /* ---------- calm scenery (Ahmed's pick, 2026-12-21) ----------
      A sky drawn in code (dawn, night or dusk), soft hills and a small mosque
      on the horizon, the text large and white above it. Nothing is fetched:
@@ -211,7 +361,7 @@
     rrect(ctx, 30, 30, W - 60, H - 60, 34); ctx.strokeStyle = "rgba(255,255,255,.28)"; ctx.lineWidth = 2; ctx.stroke();
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
     /* title, small and spaced, between two short rules */
-    var ty = story ? 190 : 120;
+    var ty = story ? 250 : 120; /* story safe zone: clear of platform UI */
     ctx.direction = en && /^[\x00-\x7f]/.test(c.title) ? "ltr" : "rtl";
     ctx.font = "700 40px " + (ctx.direction === "ltr" ? EF : NF); ctx.fillStyle = L.accent;
     var tw = meas(c.title).width;
@@ -223,20 +373,21 @@
     var top = ty + 70, bottom = hz - 36, maxW = W - 2 * 96;
     var NUM = "\u2063#", num = c.num ? ard(c.num) : "";
     var arWords = words(c.text); if (num) arWords[arWords.length - 1] += "\u00A0" + NUM;
-    var showNote = !!(c.note && (en || pref.note));
+    var showNote = !!c._showNote, noteEn = !!c._noteEn;
     var noteWords = showNote ? String(c.note).trim().split(/\s+/) : [];
     var pillH = c.count ? 86 : 0, gap = showNote ? 34 : 0, pad = 24;
-    var font = c.quran ? QF : NF, ratio = c.quran ? 2.05 : 1.85;
+    var font = c.quran ? QF : NF, ratio;
     var fs, lines, lh, mr = 0, nfs = 0, nlines = [], nlh = 0, total = 0;
     ctx.measureText = function (t) { if (t.indexOf(NUM) < 0) return meas(t); var m = meas(t.replace(NUM, "")); return { width: m.width + mr * 2.4 }; };
-    for (fs = 124; fs >= 26; fs -= 2) {
+    for (fs = 124; fs >= 18; fs -= 2) {
+      ratio = (c.quran ? 2.05 : 1.85) * (fs < 44 ? .82 : fs < 64 ? .92 : 1);
       mr = fs * .46;
       ctx.direction = "rtl"; ctx.font = fs + "px " + font;
       lines = balanced(ctx, arWords, maxW); lh = fs * ratio;
       if (showNote) {
-        nfs = Math.max(22, Math.min(36, Math.round(fs * (en ? .48 : .5))));
-        ctx.direction = en ? "ltr" : "rtl"; ctx.font = (en ? "italic " : "") + nfs + "px " + (en ? EF : NF);
-        nlines = balanced(ctx, noteWords, maxW - 2 * pad); nlh = nfs * (en ? 1.45 : 1.75);
+        nfs = Math.max(20, Math.min(36, Math.round(fs * .48)));
+        ctx.direction = noteEn ? "ltr" : "rtl"; ctx.font = (noteEn ? "italic " : "") + nfs + "px " + (noteEn ? EF : NF);
+        nlines = balanced(ctx, noteWords, maxW - 2 * pad); nlh = nfs * (noteEn ? 1.45 : 1.75);
       }
       total = lines.length * lh + pillH + (showNote ? gap + nlines.length * nlh + 2 * pad : 0);
       if (total <= bottom - top) break;
@@ -267,27 +418,23 @@
       yy += gap;
       var nh = nlines.length * nlh + 2 * pad;
       rrect(ctx, 96 - 8, yy, W - 2 * 88, nh, 26); ctx.fillStyle = "rgba(0,0,0,.24)"; ctx.fill(); ctx.strokeStyle = "rgba(255,255,255,.18)"; ctx.lineWidth = 1.2; ctx.stroke();
-      ctx.direction = en ? "ltr" : "rtl"; ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.font = (en ? "italic " : "") + nfs + "px " + (en ? EF : NF);
+      ctx.direction = noteEn ? "ltr" : "rtl"; ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.font = (noteEn ? "italic " : "") + nfs + "px " + (noteEn ? EF : NF);
       nlines.forEach(function (l, k) { ctx.fillText(l, W / 2, yy + pad + nlh * (k + .5)); });
     }
-    /* footer on the dark ridge: reference, then Sakina's mark */
-    var fy = H - (story ? 170 : 128);
-    ctx.fillStyle = "rgba(255,255,255,.92)";
-    if (c.ref) {
-      var ltr = /^[\x00-\x7f]/.test(c.ref), rs = 34; ctx.direction = ltr ? "ltr" : "rtl";
-      do { ctx.font = "700 " + rs + "px " + (ltr ? EF : NF); rs -= 2; } while (meas(c.ref).width > maxW && rs > 22);
-      ctx.fillText(c.ref, W / 2, fy);
-    }
-    ctx.direction = "rtl"; ctx.font = "700 30px " + NF; var bt = "سكينة", bww = meas(bt).width;
-    ctx.font = "26px " + EF; var ut = "sakinaquran.net", uw = meas(ut).width, gp = 16, rowW = 30 + gp + bww + gp + uw, bx = W / 2 + rowW / 2, by = fy + 52;
-    ctx.globalAlpha = .82; arch(ctx, bx - 15, by - 2, 32, L.accent);
-    ctx.textAlign = "right"; ctx.direction = "rtl"; ctx.font = "700 30px " + NF; ctx.fillStyle = "#fff"; ctx.fillText(bt, bx - 30 - gp, by);
-    ctx.direction = "ltr"; ctx.font = "26px " + EF; ctx.fillText(ut, bx - 30 - gp - bww - gp, by);
-    ctx.textAlign = "center"; ctx.globalAlpha = 1;
+    /* footer on the dark ridge, inside the safe zone */
+    footer(ctx, c, { ink: "rgba(255,255,255,.94)", sub: "rgba(255,255,255,.8)", accent: L.accent }, W, H - (story ? 150 : 84), meas, NF, EF);
     return cv;
   }
-  function draw(c) {
-    var L = LOOKS[pref.look], S = SIZES[pref.size], en = c.lang === "en";
+  function draw(c0) {
+    var L = LOOKS[pref.look], S = SIZES[pref.size], en = c0.lang === "en";
+    /* one note block: English card = its translation; Arabic card = the
+       Pickthall translation if that chip is on and loaded, else the tafsir
+       note if its chip is on. */
+    var c = Object.assign({}, c0);
+    if (en) { c._showNote = !!c.note; c._noteEn = true; }
+    else if (pref.trans && c._trans) { c.note = c._trans; c._showNote = true; c._noteEn = true; }
+    else { c._showNote = !!(c.note && pref.note); c._noteEn = false; }
+    if (L.flat) return drawFlat(c, L, S);
     if (L.scene) return drawScene(c, L, S);
     var QF = '"Amiri Quran","Amiri",serif', NF = '"Amiri","Traditional Arabic",serif', EF = 'Georgia,"Times New Roman",serif';
     var cv = document.createElement("canvas"), ctx = cv.getContext("2d"), W = S.w, H = S.h, i;
@@ -333,24 +480,24 @@
     cartouche(ctx, W / 2, hy, tw, 72); ctx.fillStyle = L.cart; ctx.fill(); ctx.strokeStyle = L.gold; ctx.lineWidth = 2.5; ctx.stroke();
     ctx.fillStyle = L.headInk; ctx.direction = "rtl"; ctx.font = "700 44px " + NF; ctx.fillText(c.title, W / 2, hy + 4);
     /* the text, then its count or note, between the heading and the footer */
-    var footH = 168, fy = H - inX - footH, top = py + ph + 34, bottom = fy - 20, maxW = W - 2 * (inX + 64);
+    var footH = (c.reciter && pref.reciter) ? 212 : 168, fy = H - inX - footH, top = py + ph + 34, bottom = fy - 20, maxW = W - 2 * (inX + 64);
     var NUM = "\u2063#", num = c.num ? ard(c.num) : "";
     var arWords = words(c.text); if (num) arWords[arWords.length - 1] += "\u00A0" + NUM;
-    var showNote = !!(c.note && (en || pref.note));
+    var showNote = !!c._showNote, noteEn = !!c._noteEn;
     var noteWords = showNote ? String(c.note).trim().split(/\s+/) : [];
     var pillH = c.count ? 84 : 0, gap = showNote ? 46 : 0, pad = 26;
     var font = c.quran ? QF : NF, ratio = c.quran ? 2.1 : 1.9;
     var fs, lines, lh, mr = 0, nfs = 0, nlines = [], nlh = 0, total = 0;
     var meas = ctx.measureText.bind(ctx);
     ctx.measureText = function (t) { if (t.indexOf(NUM) < 0) return meas(t); var m = meas(t.replace(NUM, "")); return { width: m.width + mr * 2.4 }; };
-    for (fs = 92; fs >= 26; fs -= 2) {
+    for (fs = 92; fs >= 18; fs -= 2) {
       mr = fs * .5;
       ctx.direction = "rtl"; ctx.font = fs + "px " + font;
       lines = balanced(ctx, arWords, maxW); lh = fs * ratio;
       if (showNote) {
-        nfs = Math.max(22, Math.round(fs * (en ? .5 : .54)));
-        ctx.direction = en ? "ltr" : "rtl"; ctx.font = (en ? "italic " : "") + nfs + "px " + (en ? EF : NF);
-        nlines = balanced(ctx, noteWords, maxW - 2 * pad - 10); nlh = nfs * (en ? 1.45 : 1.8);
+        nfs = Math.max(20, Math.round(fs * .5));
+        ctx.direction = noteEn ? "ltr" : "rtl"; ctx.font = (noteEn ? "italic " : "") + nfs + "px " + (noteEn ? EF : NF);
+        nlines = balanced(ctx, noteWords, maxW - 2 * pad - 10); nlh = nfs * (noteEn ? 1.45 : 1.8);
       }
       total = lines.length * lh + pillH + (showNote ? gap + nlines.length * nlh + 2 * pad : 0);
       if (total <= bottom - top) break;
@@ -379,7 +526,7 @@
       var nh = nlines.length * nlh + 2 * pad, nw = maxW;
       rrect(ctx, W / 2 - nw / 2, yy, nw, nh, 22); ctx.fillStyle = L.pill; ctx.fill(); ctx.strokeStyle = L.gold; ctx.lineWidth = 1.2; ctx.globalAlpha = .6; ctx.stroke(); ctx.globalAlpha = 1;
       ctx.fillStyle = L.band; ctx.beginPath(); ctx.arc(W / 2, yy, 15, 0, Math.PI * 2); ctx.fill(); star(ctx, W / 2, yy, 11, L.gold);
-      ctx.direction = en ? "ltr" : "rtl"; ctx.fillStyle = L.note; ctx.font = (en ? "italic " : "") + nfs + "px " + (en ? EF : NF);
+      ctx.direction = noteEn ? "ltr" : "rtl"; ctx.fillStyle = L.note; ctx.font = (noteEn ? "italic " : "") + nfs + "px " + (noteEn ? EF : NF);
       nlines.forEach(function (l, k) { ctx.fillText(l, W / 2, yy + pad + nlh * (k + .5)); });
     }
     /* footer: ornament, reference, Sakina's mark */
@@ -397,7 +544,14 @@
     arch(ctx, bx - 15, by - 2, 34, L.gold);
     ctx.textAlign = "right"; ctx.direction = "rtl"; ctx.font = "700 30px " + NF; ctx.fillStyle = L.sub; ctx.fillText(bt, bx - 30 - gapB, by);
     ctx.direction = "ltr"; ctx.font = "26px " + EF; ctx.fillText(ut, bx - 30 - gapB - bww - gapB, by);
-    ctx.textAlign = "center"; ctx.globalAlpha = 1;
+    if (c.reciter && pref.reciter) {
+      ctx.textAlign = "center"; ctx.direction = en ? "ltr" : "rtl"; ctx.font = "28px " + (en ? EF : NF); ctx.fillStyle = L.sub;
+      ctx.fillText((en ? "Recited by " : "بصوت ") + c.reciter, W / 2, by + 38);
+    }
+    ctx.textAlign = "center"; ctx.globalAlpha = .9; ctx.direction = en ? "ltr" : "rtl";
+    ctx.font = "700 23px " + NF; ctx.fillStyle = L.sub;
+    ctx.fillText(en ? "Sadaqah jariyah · share it" : "صدقة جارية · شاركها", W / 2, by + ((c.reciter && pref.reciter) ? 74 : 38));
+    ctx.globalAlpha = 1;
     return cv;
   }
 
@@ -407,38 +561,66 @@
     "@media(min-width:700px){.vc-ov{align-items:center}.vc-sheet{border-radius:22px}}" +
     ".vc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.vc-top h2{margin:0;font-size:1.05rem;color:var(--gold,#a8782c)}" +
     ".vc-x{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule,#e3d6b8);background:transparent;color:inherit;font-size:1.3rem;cursor:pointer}" +
+    ".vc-sw{display:inline-block;width:16px;height:16px;border-radius:50%;margin-inline-end:7px;vertical-align:-3px;border:1px solid rgba(0,0,0,.18)}" +
+    ".vc-frame img{transition:opacity .28s ease,transform .34s cubic-bezier(.16,1,.3,1)}.vc-frame img.vc-swap{opacity:0;transform:scale(.985)}" +
+    ".vc-chip{transition:border-color .18s,color .18s,background .18s,transform .12s}.vc-chip:active{transform:scale(.97)}" +
     ".vc-frame{display:grid;place-items:center;min-height:240px;border-radius:14px;background:var(--panel-2,#f3ead3);overflow:hidden}.vc-frame img{display:block;width:100%;height:auto;max-height:58vh;object-fit:contain}.vc-wait{margin:0;color:var(--dim,#7a6a4d);font-size:.9rem}" +
     ".vc-opts{display:grid;gap:8px;margin:12px 0}.vc-row{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}" +
     ".vc-chip{min-height:44px;padding:6px 16px;border-radius:999px;border:1px solid var(--rule,#e3d6b8);background:var(--panel,#fbf6ea);color:inherit;font:inherit;font-size:.9rem;cursor:pointer}.vc-chip[aria-pressed=true]{border-color:var(--gold,#a8782c);color:var(--gold,#a8782c);background:var(--panel-2,#f3ead3)}" +
     ".vc-acts{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}.vc-acts .vc-main{background:var(--gold,#a8782c);border-color:var(--gold,#a8782c);color:var(--gold-ink,#fff);font-weight:600}" +
     ".vc-hint{margin:10px 0 0;text-align:center;color:var(--dim,#7a6a4d);font-size:.76rem}.vc-chip:focus-visible,.vc-x:focus-visible{outline:2px solid var(--gold,#a8782c);outline-offset:2px}" +
-    "@media (prefers-reduced-motion:reduce){.vc-ov,.vc-sheet{transition:none}}";
+    "@media (prefers-reduced-motion:reduce){.vc-ov,.vc-sheet,.vc-frame img,.vc-chip{transition:none}} html[data-motion=reduce] .vc-frame img{transition:none}";
   var ov, cur = null, blob = null, url = "", busy = 0, lastFocus = null, t = T.ar;
   function el(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); }
   function chips(kind, map, lang) {
     return '<div class="vc-row" role="group" aria-label="' + T[lang][kind] + '">' + Object.keys(map).map(function (k) {
-      return '<button type="button" class="vc-chip" data-' + kind + '="' + k + '" aria-pressed="' + (pref[kind] === k) + '">' + map[k][lang] + '</button>';
+      var sw = map[k].sw ? '<span class="vc-sw" style="background:' + map[k].sw + '" aria-hidden="true"></span>' : "";
+      return '<button type="button" class="vc-chip" data-' + kind + '="' + k + '" aria-pressed="' + (pref[kind] === k) + '">' + sw + map[k][lang] + '</button>';
     }).join("") + '</div>';
+  }
+  function syncOptChips() {
+    if (!ov) return;
+    var n = ov.querySelector("[data-note]"), tr = ov.querySelector("[data-trans]");
+    if (n) n.setAttribute("aria-pressed", String(pref.note));
+    if (tr) tr.setAttribute("aria-pressed", String(pref.trans));
+  }
+  /* Pickthall translation, one small JSON per surah, fetched only when the
+     chip is on (public domain via Tanzil; see /sources/). */
+  var transCache = {};
+  function ensureTrans() {
+    if (!cur || cur.lang === "en" || !(cur.surah >= 1 && cur.ayah >= 1) || cur._trans) return Promise.resolve();
+    var n = cur.surah;
+    if (!transCache[n]) transCache[n] = fetch("/quran-text-en/" + String(n).padStart(3, "0") + ".json")
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(function () { return null; });
+    return transCache[n].then(function (d) { if (d && d.ayahs && d.ayahs[cur.ayah - 1]) cur._trans = d.ayahs[cur.ayah - 1]; });
   }
   function build(c) {
     var lang = c.lang === "en" ? "en" : "ar"; t = T[lang];
     if (!document.getElementById("vcCss")) { var st = el("style"); st.id = "vcCss"; st.textContent = css; document.head.appendChild(st); }
     if (ov) ov.remove();
     ov = el("div", "vc-ov"); ov.setAttribute("dir", lang === "en" ? "ltr" : "rtl"); ov.setAttribute("lang", lang);
-    var noteChip = c.note && c.noteLabel && lang === "ar" ? '<div class="vc-row"><button type="button" class="vc-chip" data-note aria-pressed="' + pref.note + '">' + esc(c.noteLabel) + '</button></div>' : "";
+    var optChips = [];
+    if (c.note && c.noteLabel && lang === "ar") optChips.push('<button type="button" class="vc-chip" data-note aria-pressed="' + pref.note + '">' + esc(c.noteLabel) + '</button>');
+    if (c.kind === "ayah" && lang === "ar" && c.surah >= 1 && c.ayah >= 1) optChips.push('<button type="button" class="vc-chip" data-trans aria-pressed="' + pref.trans + '">' + t.trans + '</button>');
+    if (c.reciter) optChips.push('<button type="button" class="vc-chip" data-reciter aria-pressed="' + pref.reciter + '">' + t.reciter + '</button>');
+    var noteChip = optChips.length ? '<div class="vc-row">' + optChips.join("") + '</div>' : "";
     ov.innerHTML = '<div class="vc-sheet" role="dialog" aria-modal="true" aria-labelledby="vcTitle"><div class="vc-top"><h2 id="vcTitle">' + (c.kind === "dhikr" ? t.titleDhikr : t.titleAyah) + '</h2><button type="button" class="vc-x" aria-label="' + t.close + '">×</button></div>' +
       '<div class="vc-frame"><p class="vc-wait" role="status">' + t.wait + '</p><img alt="" hidden></div>' +
       '<div class="vc-opts">' + chips("look", LOOKS, lang) + chips("size", SIZES, lang) + noteChip + '</div>' +
-      '<div class="vc-acts"><button type="button" class="vc-chip vc-main" data-share hidden>' + t.share + '</button><button type="button" class="vc-chip" data-save>' + t.save + '</button><button type="button" class="vc-chip" data-copy>' + t.copy + '</button></div>' +
+      '<div class="vc-acts"><button type="button" class="vc-chip vc-main" data-share hidden>' + t.share + '</button><button type="button" class="vc-chip" data-whatsapp>' + t.whatsapp + '</button><button type="button" class="vc-chip" data-x>' + t.x + '</button><button type="button" class="vc-chip" data-save>' + t.save + '</button><button type="button" class="vc-chip" data-copy>' + t.copy + '</button></div>' +
       '<p class="vc-hint">' + t.hint + '</p></div>';
     ov.addEventListener("click", function (e) {
       if (e.target === ov || e.target.closest(".vc-x")) { close(); return; }
       var b = e.target.closest("button"); if (!b) return;
       if (b.hasAttribute("data-share")) share();
+      else if (b.hasAttribute("data-whatsapp")) social("whatsapp");
+      else if (b.hasAttribute("data-x")) social("x");
       else if (b.hasAttribute("data-save")) save();
       else if (b.hasAttribute("data-copy")) copy();
-      else if (b.hasAttribute("data-note")) { pref.note = !pref.note; b.setAttribute("aria-pressed", String(pref.note)); savePref(); render(); }
+      else if (b.hasAttribute("data-note")) { pref.note = !pref.note; if (pref.note) pref.trans = false; syncOptChips(); savePref(); render(); }
+      else if (b.hasAttribute("data-trans")) { pref.trans = !pref.trans; if (pref.trans) pref.note = false; syncOptChips(); savePref(); ensureTrans().then(render); }
+      else if (b.hasAttribute("data-reciter")) { pref.reciter = !pref.reciter; b.setAttribute("aria-pressed", String(pref.reciter)); savePref(); render(); }
       else {
         var kind = b.hasAttribute("data-look") ? "look" : b.hasAttribute("data-size") ? "size" : ""; if (!kind) return;
         pref[kind] = b.getAttribute("data-" + kind); savePref();
@@ -470,7 +652,10 @@
     return new Promise(function (res, rej) { cv.toBlob(function (b) { if (b) res(b); else rej(new Error("blob")); }, "image/png"); }).then(function (b) {
       if (!ov || my !== busy) return;
       blob = b; if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(b);
+      var swap = !img.hidden && img.src;
+      if (swap) img.classList.add("vc-swap");
       img.src = url; img.alt = cur.title + (cur.ref ? " · " + cur.ref : ""); img.hidden = false; wait.hidden = true;
+      requestAnimationFrame(function () { requestAnimationFrame(function () { img.classList.remove("vc-swap"); }); });
       var f = file(); ov.querySelector("[data-share]").hidden = !(f && navigator.canShare && navigator.canShare({ files: [f] }));
     });
   }
@@ -484,7 +669,15 @@
   }
   function share() {
     var f = file(); if (!f) return;
-    navigator.share({ files: [f], title: cur.title, text: "https://sakinaquran.net" }).then(function () { fire(cur.kind + "_image_share"); }).catch(function () {});
+    navigator.share({ files: [f], title: cur.title, text: shareText(cur), url: deepUrl(cur) }).then(function () { fire(cur.kind + "_image_share", { method: "native" }); }).catch(function () {});
+  }
+  function social(method) {
+    if (!cur) return;
+    var txt = shareText(cur);
+    var href = method === "whatsapp" ? "https://wa.me/?text=" + encodeURIComponent(txt)
+      : "https://twitter.com/intent/tweet?text=" + encodeURIComponent(txt);
+    window.open(href, "_blank", "noopener,noreferrer");
+    fire(cur.kind + "_share", { method: method });
   }
   function toast(msg) {
     var tt = el("div"); tt.setAttribute("role", "status"); tt.textContent = msg;
@@ -493,8 +686,13 @@
   }
   function copy() {
     if (!cur) return;
-    var txt = cur.text + (cur.num ? " ﴿" + ard(cur.num) + "﴾" : "") + (cur.count ? "\n(" + cur.count + ")" : "") + (cur.lang === "en" && cur.note ? "\n\n" + cur.note : "") + "\n" + (cur.ref ? "[" + cur.ref + "]\n" : "") + "https://sakinaquran.net";
-    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { toast(t.copied); }).catch(function () { toast(t.copyFail); });
+    var txt = shareText(cur);
+    var done = function () { toast(t.copied); fire(cur.kind + "_share", { method: "copy" }); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(function () { toast(t.copyFail); });
+    else {
+      var ta = el("textarea"); ta.value = txt; ta.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(ta);
+      ta.select(); try { document.execCommand("copy") ? done() : toast(t.copyFail); } catch (e) { toast(t.copyFail); } ta.remove();
+    }
   }
   /* The card is set in Amiri / Amiri Quran. The app loads only Amiri Quran
      and the article pages load neither, so fetch both once here and wait
@@ -514,7 +712,7 @@
     lastFocus = document.activeElement;
     cur = c; build(c);
     var fonts = sheet().then(function () { return document.fonts && document.fonts.load ? Promise.all([document.fonts.load('48px "Amiri Quran"', c.quran ? String(c.text).slice(0, 40) : "بسم"), document.fonts.load('700 40px "Amiri"', c.title), document.fonts.load('40px "Amiri"', "بسم")]) : null; });
-    Promise.race([fonts, new Promise(function (r) { setTimeout(r, 3500); })]).then(render).then(function () {
+    Promise.race([fonts, new Promise(function (r) { setTimeout(r, 3500); })]).then(function () { return pref.trans ? ensureTrans() : null; }).then(render).then(function () {
       var x = ov && ov.querySelector("[data-save]"); if (x) x.focus();
       fire(c.kind + "_image", { look: pref.look, size: pref.size });
     }).catch(function () { var w = ov && ov.querySelector(".vc-wait"); if (w) w.textContent = t.fail; });

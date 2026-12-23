@@ -35,6 +35,14 @@
     const box = a.closest(".box"); const h = box && box.querySelector("h2, h3"); if (h) return h.textContent.trim();
     const h1 = document.querySelector("h1"); return h1 ? h1.textContent.trim() : document.title;
   };
+  const SURAH_SLUGS = ["al-fatiha","al-baqarah","aal-e-imran","an-nisa","al-maidah","al-anam","al-araf","al-anfal","at-tawba","yunus","hud","yusuf","ar-rad","ibrahim","al-hijr","an-nahl","al-isra","al-kahf","maryam","taha","al-anbiya","al-hajj","al-muminun","an-nur","al-furqan","ash-shuara","an-naml","al-qasas","al-ankabut","ar-rum","luqman","as-sajdah","al-ahzab","saba","fatir","ya-sin","as-saffat","sad","az-zumar","ghafir","fussilat","ash-shura","az-zukhruf","ad-dukhan","al-jathiyah","al-ahqaf","muhammad","al-fath","al-hujurat","qaf","adh-dhariyat","at-tur","an-najm","al-qamar","ar-rahman","al-waqiah","al-hadid","al-mujadila","al-hashr","al-mumtahanah","as-saff","al-jumuah","al-munafiqun","at-taghabun","at-talaq","at-tahrim","al-mulk","al-qalam","al-haqqah","al-maarij","nuh","al-jinn","al-muzzammil","al-muddaththir","al-qiyamah","al-insan","al-mursalat","an-naba","an-naziat","abasa","at-takwir","al-infitar","al-mutaffifin","al-inshiqaq","al-buruj","at-tariq","al-ala","al-ghashiyah","al-fajr","al-balad","ash-shams","al-layl","ad-duha","ash-sharh","at-tin","al-alaq","al-qadr","al-bayyinah","az-zalzalah","al-adiyat","al-qariah","at-takathur","al-asr","al-humazah","al-fil","quraysh","al-maun","al-kawthar","al-kafirun","an-nasr","al-masad","al-ikhlas","al-falaq","an-nas"];
+  let verseCardP = null;
+  const loadVerseCard = () => window.sakinaVerseCard ? Promise.resolve(window.sakinaVerseCard) : verseCardP || (verseCardP = new Promise((res, rej) => {
+    const t = document.createElement("script"); t.src = "/verse-card.js?v=c62047f5"; t.async = true;
+    t.onload = () => window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card"));
+    t.onerror = () => { verseCardP = null; rej(new Error("card")); };
+    document.head.appendChild(t);
+  }));
   let current = null;
   /* Repeat-one-surah, shared persisted preference with the app player
      (app-core.js "sakina:repeatOne"). File playback only: live streams get
@@ -158,6 +166,9 @@
           const i = list.indexOf(number), n = list[i + delta];
           if (!n) return;
           number = n; src = base + String(n).padStart(3, "0") + ".mp3";
+          // Share must follow the surah actually playing, not the page's
+          // canonical (advance swaps audio in place). Hub page always exists.
+          a.dataset.sharePath = (EN ? "/en/surahs/" : "/surahs/") + SURAH_SLUGS[n - 1] + "/";
           title = SURAH + (names[n] || ard(n)) + (reciterName ? BY + reciterName : "");
           next.textContent = NEXT; retried = false;
           if (current && current !== a) current.pause(); current = a;
@@ -288,14 +299,14 @@
 
   if (/^\/(en\/)?prayer-times\//.test(location.pathname) && document.getElementById("status") && document.getElementById("times")) {
     const s = document.createElement("script");
-    s.src = "/prayer-page.js?v=fee19798";
+    s.src = "/prayer-page.js?v=a5ae1790";
     s.defer = true;
     document.head.appendChild(s);
   }
 
   if (/^\/ramadan\/?$/.test(location.pathname) && document.getElementById("ramadanApp")) {
     const s = document.createElement("script");
-    s.src = "/ramadan.js?v=174fc01a";
+    s.src = "/ramadan.js?v=42f25da5";
     s.defer = true;
     document.head.appendChild(s);
   }
@@ -341,7 +352,8 @@
     .filter(a => !isLive(a.getAttribute("src") || ""));
   const shareUrl = () => {
     const canonical = document.querySelector('link[rel="canonical"]');
-    const url = new URL(canonical ? canonical.href : location.pathname, location.origin);
+    const sharePath = fileAudios.length === 1 && fileAudios[0].dataset.sharePath;
+    const url = new URL(sharePath || (canonical ? canonical.href : location.pathname), location.origin);
     if (fileAudios.length === 1 && fileAudios[0].currentTime >= 5) {
       url.searchParams.set("t", String(Math.floor(fileAudios[0].currentTime)));
     }
@@ -363,11 +375,17 @@
     span.textContent = label; btn.classList.add("done");
     setTimeout(() => { span.textContent = old; btn.classList.remove("done"); }, 2400);
   };
-  document.querySelectorAll("[data-share], [data-copy-link]").forEach(btn => {
+  document.querySelectorAll("[data-share], [data-copy-link], [data-share-whatsapp]").forEach(btn => {
     btn.addEventListener("click", async () => {
       const url = shareUrl();
       const title = (document.querySelector("h1") || {}).textContent?.trim() || document.title;
       const text = title + " — " + SITE_NAME;
+      if (btn.hasAttribute("data-share-whatsapp")) {
+        const msg = text + "\n" + url;
+        window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
+        if (window.sakinaTrack) window.sakinaTrack("share", { method: "whatsapp", item_name: title, page_path: location.pathname });
+        return;
+      }
       if (btn.hasAttribute("data-share") && navigator.share) {
         try {
           await navigator.share({ title, text, url });
@@ -468,10 +486,30 @@
     let saved = {};
     try { const v = JSON.parse(localStorage.getItem(key) || "{}"); if (v.day === day) saved = v.c || {}; } catch (e) {}
     const save = () => { try { localStorage.setItem(key, JSON.stringify({ day, c: saved })); } catch (e) {} };
+    /* Favourites: star any dhikr, then filter the page to favourites only.
+       Stored on-device across pages (sakina:adhkarFav = ["<path>#<id>", …]). */
+    let favs = [];
+    try { favs = JSON.parse(localStorage.getItem("sakina:adhkarFav") || "[]"); if (!Array.isArray(favs)) favs = []; } catch (e) { favs = []; }
+    const favKey = id => location.pathname + "#" + id;
+    const saveFavs = () => { try { localStorage.setItem("sakina:adhkarFav", JSON.stringify(favs)); } catch (e) {} };
+    let favOnly = false;
     const top = document.createElement("div");
     top.className = "adhkar-progress"; top.setAttribute("aria-live", "polite");
-    top.innerHTML = '<span class="txt"></span><span class="bar"><i></i></span>';
+    top.innerHTML = '<span class="txt"></span><span class="bar"><i></i></span>' +
+      '<button type="button" class="fav-filter" aria-pressed="false">' + L("المفضلة فقط", "Favourites only") + "</button>";
     boxes[0].before(top);
+    const applyFavFilter = () => {
+      boxes.forEach((box, i) => {
+        const id = box.id || String(i);
+        box.hidden = favOnly && !favs.includes(favKey(id));
+      });
+    };
+    top.querySelector(".fav-filter").addEventListener("click", e => {
+      favOnly = !favOnly;
+      e.currentTarget.setAttribute("aria-pressed", String(favOnly));
+      applyFavFilter();
+      if (window.sakinaTrack) window.sakinaTrack("adhkar_fav_filter", { page_path: location.pathname, on: favOnly });
+    });
     const paintTop = () => {
       const done = boxes.filter(b => b.classList.contains("done")).length;
       top.querySelector(".txt").textContent = done === boxes.length ? L("أتممتها كلها، تقبّل الله", "All done. May Allah accept it") : L("أتممت ", "Done ") + AR(done) + L(" من ", " of ") + AR(boxes.length);
@@ -482,8 +520,24 @@
       const id = box.id || String(i);
       const tap = document.createElement("div");
       tap.className = "dhikr-tap";
-      tap.innerHTML = '<button type="button" class="count-btn"></button><span class="bar"><i></i></span><small></small>';
+      tap.innerHTML = '<button type="button" class="count-btn"></button><span class="bar"><i></i></span><small></small>' +
+        '<button type="button" class="fav-btn" aria-pressed="false" aria-label="' + L("أضف إلى المفضلة", "Add to favourites") + '">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>';
       box.appendChild(tap);
+      const favBtn = tap.querySelector(".fav-btn");
+      const paintFav = () => {
+        const on = favs.includes(favKey(id));
+        favBtn.setAttribute("aria-pressed", String(on));
+        favBtn.setAttribute("aria-label", on ? L("أزل من المفضلة", "Remove from favourites") : L("أضف إلى المفضلة", "Add to favourites"));
+        box.classList.toggle("fav", on);
+      };
+      favBtn.addEventListener("click", () => {
+        const k = favKey(id), at = favs.indexOf(k);
+        if (at >= 0) favs.splice(at, 1); else favs.push(k);
+        saveFavs(); paintFav(); applyFavFilter();
+        if (window.sakinaTrack) window.sakinaTrack("adhkar_fav_toggle", { page_path: location.pathname, dhikr: id, on: at < 0 });
+      });
+      paintFav();
       const btn = tap.querySelector("button"), bar = tap.querySelector("i"), lbl = tap.querySelector("small");
       const paint = () => {
         const n = Math.min(goal, saved[id] || 0), finished = n >= goal;
@@ -505,7 +559,7 @@
         /* the check mark draws once, at the moment the count is reached; nothing keeps moving */
         btn.classList.toggle("just-done", saved[id] >= goal);
         if (saved[id] >= goal) {
-          const next = boxes.find(b => !b.classList.contains("done"));
+          const next = boxes.find(b => !b.hidden && !b.classList.contains("done"));
           if (next) setTimeout(() => next.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }), 260);
         }
       });
@@ -521,12 +575,7 @@
     if (!/\/adhkar\/./.test(location.pathname)) return;
     const SHARE_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
     const LINK_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
-    let cardP = null;
-    const card = () => window.sakinaVerseCard ? Promise.resolve(window.sakinaVerseCard) : cardP || (cardP = new Promise((res, rej) => {
-      const t = document.createElement("script"); t.src = "/verse-card.js?v=001de1e6"; t.async = true;
-      t.onload = () => window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(); t.onerror = () => { cardP = null; rej(); };
-      document.head.appendChild(t);
-    }));
+    const card = loadVerseCard;
     const pageTitle = ((document.querySelector("h1") || {}).textContent || "").replace(/\s+مكتوب[ةه]?(\s+كامل[ةه]?)?\s*$/, "").trim();
     const clean = el => el ? el.textContent.replace(/\s+/g, " ").trim() : "";
     document.querySelectorAll(".seo-content .box").forEach(box => {
@@ -544,7 +593,7 @@
         const enP = EN ? [...box.querySelectorAll(":scope > p")].find(p => !p.className && !p.querySelector("a")) : null;
         const quran = tx.classList.contains("quran");
         btn.disabled = true;
-        card().then(c => c.open({ kind: "dhikr", lang: EN ? "en" : "ar", title: h2 || pageTitle, text: clean(tx), quran,
+        card().then(c => c.open({ kind: "dhikr", lang: EN ? "en" : "ar", url: location.origin + location.pathname + (box.id ? "#" + box.id : ""), title: h2 || pageTitle, text: clean(tx), quran,
           count: count && !/^(مرة واحدة|Once)$/i.test(count) ? count : "", note: enP ? clean(enP) : "",
           ref: [src, pageTitle].filter(Boolean).join(" · "), file: "sakina-" + (box.id || "dhikr"),
           track: (n, p) => { if (window.sakinaTrack) window.sakinaTrack(n, Object.assign({ page_path: location.pathname, dhikr: box.id || h2 }, p || {})); } }))
@@ -705,10 +754,43 @@
       if (btn && !busy) btn.click();
       track("listen");
     }));
+    /* Tap an ayah -> share bar: card image / WhatsApp / X / copy, deep link
+       to this exact ayah. Text is read from the page itself (Tanzil). */
+    const slug = (location.pathname.match(/\/surahs\/([^/]+)\//) || [])[1];
+    const surahNum = SURAH_SLUGS.indexOf(slug) + 1;
+    let shareBar = null, selected = null;
+    const ayahText = el => { const c = el.cloneNode(true); c.querySelectorAll(".ayah-num,.basmala").forEach(x => x.remove()); return c.textContent.replace(/\s+/g, " ").trim(); };
+    const paintShareBar = () => {
+      if (!details || !surahNum) return;
+      if (!shareBar) {
+        shareBar = document.createElement("div"); shareBar.className = "ayah-share-bar"; shareBar.hidden = true;
+        shareBar.innerHTML = '<span class="ayah-share-ref" role="status"></span><button type="button" class="ayah-share-btn">' +
+          L("مشاركة الآية", "Share this ayah") + "</button>";
+        box.appendChild(shareBar);
+        shareBar.querySelector("button").addEventListener("click", () => {
+          if (!selected) return;
+          const a = +selected.id.replace("ayah-", "");
+          const banner = (box.querySelector(".surah-banner b") || {}).textContent || "";
+          const nameAr = banner.replace(/^سورة\s*/, "").trim();
+          const enNote = EN ? (() => { const t = document.getElementById("en-ayah-" + a); if (!t) return "";
+            const c = t.cloneNode(true); c.querySelectorAll(".ayah-en-num").forEach(x => x.remove()); return c.textContent.replace(/\s+/g, " ").trim(); })() : "";
+          const btn = shareBar.querySelector("button"); btn.disabled = true;
+          loadVerseCard().then(card => card.open({ kind: "ayah", lang: EN ? "en" : "ar", surah: surahNum, ayah: a,
+            title: EN ? ((document.querySelector("h1") || {}).textContent || "").match(/^Surah [^:(]+/)?.[0].trim() || "Surah" : "سورة " + nameAr, text: ayahText(selected), num: a, quran: true,
+            ref: EN ? (((document.querySelector("h1") || {}).textContent || "").match(/^Surah [^:(]+/)?.[0].trim() || "Surah") + " · ayah " + a : nameAr + " · الآية " + ard(a),
+            note: enNote, file: "sakina-" + surahNum + "-" + a,
+            track: (n, p) => { if (window.sakinaTrack) window.sakinaTrack(n, Object.assign({ surah: surahNum, ayah: a, source: "surah_page" }, p || {})); } }))
+            .catch(() => {}).finally(() => { btn.disabled = false; });
+        });
+      }
+      shareBar.hidden = !selected;
+      if (selected) shareBar.querySelector(".ayah-share-ref").textContent =
+        L("الآية ", "Ayah ") + ard(selected.id.replace("ayah-", ""));
+    };
     const fromHash = () => {
       let id = ""; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
       const t = id && document.getElementById(id);
-      if (t && details && (t === box || details.contains(t))) { openTo(t, "auto"); mark(t); }
+      if (t && details && (t === box || details.contains(t))) { openTo(t, "auto"); mark(t); selected = t.classList && t.classList.contains("ayah") ? t : null; paintShareBar(); }
     };
     // Tap a verse to mark it (gold tint) and put its link in the address bar,
     // ready to share or to come back to; tap it again to clear. A tap that ends
@@ -722,7 +804,7 @@
       const sel = getSelection && getSelection();
       if (!a || (sel && !sel.isCollapsed)) return;
       const on = !a.classList.contains("is-on");
-      mark(on ? a : null);
+      mark(on ? a : null); selected = on ? a : null; paintShareBar();
       if (!on) a.classList.remove("is-on");
       try { history.replaceState(null, "", on ? "#" + a.id : "#text"); } catch (err) {}
     });

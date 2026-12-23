@@ -5,17 +5,43 @@
 
   const CITIES = (window.SAKINA && Array.isArray(window.SAKINA.CITIES) && window.SAKINA.CITIES.length)
     ? window.SAKINA.CITIES
-    : [
-      { id: "dubai", name: "دبي", city: "Dubai", country: "United Arab Emirates", method: 16 },
-      { id: "abudhabi", name: "أبوظبي", city: "Abu Dhabi", country: "United Arab Emirates", method: 16 },
-      { id: "sharjah", name: "الشارقة", city: "Sharjah", country: "United Arab Emirates", method: 16 },
-      { id: "alain", name: "العين", city: "Al Ain", country: "United Arab Emirates", method: 16 },
-      { id: "cairo", name: "القاهرة", city: "Cairo", country: "Egypt", method: 5 },
-      { id: "alex", name: "الإسكندرية", city: "Alexandria", country: "Egypt", method: 5 },
-      { id: "makkah", name: "مكة المكرمة", city: "Makkah", country: "Saudi Arabia", method: 4 },
-      { id: "madinah", name: "المدينة المنورة", city: "Medina", country: "Saudi Arabia", method: 4 },
-      { id: "riyadh", name: "الرياض", city: "Riyadh", country: "Saudi Arabia", method: 4 },
-      { id: "jeddah", name: "جدة", city: "Jeddah", country: "Saudi Arabia", method: 4 }
+    : [ /* same 36 city points as data.js (scripts/data/prayer-cities.json) */
+      { id: "dubai", name: "دبي", city: "Dubai", country: "United Arab Emirates", method: 16, lat: 25.0742823, lng: 55.1885624, tz: "Asia/Dubai" },
+      { id: "abudhabi", name: "أبوظبي", city: "Abu Dhabi", country: "United Arab Emirates", method: 16, lat: 24.4538352, lng: 54.3774014, tz: "Asia/Dubai" },
+      { id: "sharjah", name: "الشارقة", city: "Sharjah", country: "United Arab Emirates", method: 16, lat: 25.3463, lng: 55.4209, tz: "Asia/Dubai" },
+      { id: "alain", name: "العين", city: "Al Ain", country: "United Arab Emirates", method: 16, lat: 24.2248697, lng: 55.7452211, tz: "Asia/Dubai" },
+      { id: "cairo", name: "القاهرة", city: "Cairo", country: "Egypt", method: 5, lat: 30.0443879, lng: 31.2357257, tz: "Africa/Cairo" },
+      { id: "alex", name: "الإسكندرية", city: "Alexandria", country: "Egypt", method: 5, lat: 31.1991806, lng: 29.8951716, tz: "Africa/Cairo" },
+      { id: "makkah", name: "مكة المكرمة", city: "Makkah", country: "Saudi Arabia", method: 4, lat: 21.420847, lng: 39.826869, tz: "Asia/Riyadh" },
+      { id: "madinah", name: "المدينة المنورة", city: "Medina", country: "Saudi Arabia", method: 4, lat: 24.471153, lng: 39.6111216, tz: "Asia/Riyadh" },
+      { id: "riyadh", name: "الرياض", city: "Riyadh", country: "Saudi Arabia", method: 4, lat: 24.638916, lng: 46.7160104, tz: "Asia/Riyadh" },
+      { id: "jeddah", name: "جدة", city: "Jeddah", country: "Saudi Arabia", method: 4, lat: 21.5504432, lng: 39.1742363, tz: "Asia/Riyadh" },
+      { id: "doha", name: "الدوحة", city: "Doha", country: "Qatar", method: 10, lat: 25.3108807, lng: 51.5081812, tz: "Asia/Qatar" },
+      { id: "kuwait-city", name: "مدينة الكويت", city: "Kuwait City", country: "Kuwait", method: 9, lat: 29.3796532, lng: 47.9734174, tz: "Asia/Kuwait" },
+      { id: "amman", name: "عمّان", city: "Amman", country: "Jordan", method: 23, lat: 31.9515694, lng: 35.9239625, tz: "Asia/Amman" },
+      { id: "giza", name: "الجيزة", city: "Giza", country: "Egypt", method: 5, lat: 29.9870753, lng: 31.2118063, tz: "Africa/Cairo" },
+      { id: "mansoura", name: "المنصورة", city: "Mansoura", country: "Egypt", method: 5, lat: 31.0407773, lng: 31.3581295, tz: "Africa/Cairo" },
+      { id: "dammam", name: "الدمام", city: "Dammam", country: "Saudi Arabia", method: 4, lat: 26.4367824, lng: 50.1039991, tz: "Asia/Riyadh" },
+      { id: "muscat", name: "مسقط", city: "Muscat", country: "Oman", method: 3, lat: 23.6123628, lng: 58.5938134, tz: "Asia/Muscat" },
+      { id: "manama", name: "المنامة", city: "Manama", country: "Bahrain", method: 3, lat: 26.2235041, lng: 50.5822436, tz: "Asia/Bahrain" },
+      { id: "beirut", name: "بيروت", city: "Beirut", country: "Lebanon", method: 5, lat: 33.8892265, lng: 35.5025585, tz: "Asia/Beirut" },
+      { id: "damascus", name: "دمشق", city: "Damascus", country: "Syria", method: 5, lat: 33.5130695, lng: 36.3095814, tz: "Asia/Damascus" },
+      { id: "baghdad", name: "بغداد", city: "Baghdad", country: "Iraq", method: 5, lat: 33.3061701, lng: 44.3872213, tz: "Asia/Baghdad" },
+      { id: "jerusalem", name: "القدس", city: "Jerusalem", country: "Palestine", method: 5, lat: 31.7788472, lng: 35.2257856, tz: "Asia/Jerusalem" },
+      { id: "casablanca", name: "الدار البيضاء", city: "Casablanca", country: "Morocco", method: 21, lat: 33.5945144, lng: -7.6200284, tz: "Africa/Casablanca" },
+      { id: "algiers", name: "الجزائر", city: "Algiers", country: "Algeria", method: 19, lat: 36.7729333, lng: 3.0588445, tz: "Africa/Algiers" },
+      { id: "tunis", name: "تونس", city: "Tunis", country: "Tunisia", method: 18, lat: 36.8002068, lng: 10.1857757, tz: "Africa/Tunis" },
+      { id: "london", name: "لندن", city: "London", country: "United Kingdom", method: 15, lat: 51.5074456, lng: -0.1277653, tz: "Europe/London", school: 1 },
+      { id: "new-york", name: "نيويورك", city: "New York", country: "United States", method: 2, lat: 40.7127281, lng: -74.0060152, tz: "America/New_York" },
+      { id: "toronto", name: "تورونتو", city: "Toronto", country: "Canada", method: 2, lat: 43.6534817, lng: -79.3839347, tz: "America/Toronto" },
+      { id: "paris", name: "باريس", city: "Paris", country: "France", method: 12, lat: 48.8534951, lng: 2.3483915, tz: "Europe/Paris" },
+      { id: "istanbul", name: "إسطنبول", city: "Istanbul", country: "Türkiye", method: 13, lat: 41.006381, lng: 28.9758715, tz: "Europe/Istanbul", school: 1 },
+      { id: "kuala-lumpur", name: "كوالالمبور", city: "Kuala Lumpur", country: "Malaysia", method: 17, lat: 3.1516964, lng: 101.6942371, tz: "Asia/Kuala_Lumpur" },
+      { id: "rabat", name: "الرباط", city: "Rabat", country: "Morocco", method: 21, lat: 34.0218454, lng: -6.8408929, tz: "Africa/Casablanca" },
+      { id: "oran", name: "وهران", city: "Oran", country: "Algeria", method: 19, lat: 35.7044415, lng: -0.6502981, tz: "Africa/Algiers" },
+      { id: "khartoum", name: "الخرطوم", city: "Khartoum", country: "Sudan", method: 5, lat: 15.5635972, lng: 32.5349123, tz: "Africa/Khartoum" },
+      { id: "gaza", name: "غزة", city: "Gaza", country: "Palestine", method: 5, lat: 31.5220547, lng: 34.451318, tz: "Asia/Gaza" },
+      { id: "tanta", name: "طنطا", city: "Tanta", country: "Egypt", method: 5, lat: 30.7833666, lng: 30.9982536, tz: "Africa/Cairo" }
     ];
 
   const PRAYERS = [
@@ -85,6 +111,7 @@
   }
   function currentCityId() {
     const saved = readJSON("sakina:city", null);
+    if (saved === "geo") return saved;
     if (saved && CITIES.some(c => c.id === saved)) return saved;
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
     if (tz === "Africa/Cairo") return "cairo";
@@ -109,7 +136,7 @@
   function getPrefs() {
     const base = defaults();
     const saved = readJSON(KEY, {});
-    return {
+    const prefs = {
       ...base,
       ...saved,
       prayers: { ...base.prayers, ...(saved.prayers || {}) },
@@ -120,13 +147,61 @@
       kahf: { ...base.kahf, ...(saved.kahf || {}) },
       wird: { ...base.wird, ...(saved.wird || {}) }
     };
+    // Chosen in the app prayer view earlier: reuse its stored point so the
+    // modal can show «موقعي الحالي» without asking for location again.
+    if (prefs.city === "geo" && !validGeo(prefs.geo)) {
+      const appGeo = readJSON("sakina:geo", null);
+      if (validGeo(appGeo)) {
+        const tz = deviceTZ();
+        prefs.geo = { lat: +appGeo.lat, lng: +appGeo.lng, tz, method: geoMethod(tz) };
+      }
+    }
+    return prefs;
   }
   function savePrefs(prefs) {
     writeJSON(KEY, prefs);
     writeJSON("sakina:city", prefs.city);
+    // Coordinates are kept only while «موقعي الحالي» is the chosen place.
+    if (prefs.city === "geo" && validGeo(prefs.geo)) {
+      writeJSON("sakina:geo", { lat: +prefs.geo.lat, lng: +prefs.geo.lng });
+    } else if (prefs.city !== "geo") {
+      try { localStorage.removeItem("sakina:geo"); } catch (e) {}
+    }
   }
   function cityTZ(city) {
-    return city.country === "Egypt" ? "Africa/Cairo" : city.country === "Saudi Arabia" ? "Asia/Riyadh" : "Asia/Dubai";
+    return city.tz || (city.country === "Egypt" ? "Africa/Cairo" : city.country === "Saudi Arabia" ? "Asia/Riyadh" : "Asia/Dubai");
+  }
+  // «موقعي الحالي»: coordinates exist in prefs only when the person chose
+  // this option. The device time zone is the country proxy for the
+  // calculation method, exactly as in the app prayer view (app-core geoMethod).
+  const deviceTZ = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { return ""; } };
+  const geoMethod = tz => tz === "Africa/Cairo" ? 5 : tz === "Asia/Dubai" ? 16 : tz === "Asia/Riyadh" ? 4 : 3;
+  const validGeo = g => !!g && Number.isFinite(+g.lat) && Number.isFinite(+g.lng)
+    && +g.lat >= -90 && +g.lat <= 90 && +g.lng >= -180 && +g.lng <= 180;
+  const validTZ = tz => {
+    if (!tz || typeof tz !== "string") return false;
+    try { new Intl.DateTimeFormat("en-GB", { timeZone: tz }); return true; } catch (e) { return false; }
+  };
+  function geoCity(prefs) {
+    if (!prefs || prefs.city !== "geo" || !validGeo(prefs.geo)) return null;
+    const tz = validTZ(prefs.geo.tz) ? prefs.geo.tz : (deviceTZ() || "UTC");
+    const method = [2, 3, 4, 5, 9, 10, 12, 13, 15, 16, 17, 18, 19, 21, 23].includes(Number(prefs.geo.method))
+      ? Number(prefs.geo.method) : geoMethod(tz);
+    return { id: "geo", name: "موقعك الحالي", city: "your location", country: "",
+             method, lat: +prefs.geo.lat, lng: +prefs.geo.lng, tz, school: 0 };
+  }
+  function resolveCity(prefs) {
+    return geoCity(prefs) || CITIES.find(c => c.id === (prefs && prefs.city)) || CITIES[0];
+  }
+  function requestGeo() {
+    return new Promise(resolve => {
+      if (!navigator.geolocation) return resolve(null);
+      navigator.geolocation.getCurrentPosition(pos => {
+        const tz = deviceTZ();
+        resolve({ lat: +pos.coords.latitude.toFixed(4), lng: +pos.coords.longitude.toFixed(4),
+                  tz, method: geoMethod(tz) });
+      }, () => resolve(null), { timeout: 10000, maximumAge: 300000 });
+    });
   }
   function partsInZone(date, timeZone) {
     const out = {};
@@ -291,12 +366,13 @@
     el.setAttribute("aria-label", T("إعدادات تنبيهات الصلاة والأذكار", "Prayer and adhkar reminder settings"));
     el.setAttribute("dir", EN ? "ltr" : "rtl");
     el.setAttribute("lang", PAGE_LANG);
-    const cityOptions = CITIES.map(c => `<option value="${c.id}"${c.id === prefs.city ? " selected" : ""}>${EN ? (c.city || c.name) : c.name}</option>`).join("");
+    const cityOptions = `<option value="geo"${prefs.city === "geo" ? " selected" : ""}>${T("موقعي الحالي", "My current location")}</option>`
+      + CITIES.map(c => `<option value="${c.id}"${c.id === prefs.city ? " selected" : ""}>${EN ? (c.city || c.name) : c.name}</option>`).join("");
     const prayerChecks = PRAYERS.map(p => `<label class="sakina-reminder-check"><input type="checkbox" data-prayer="${p.k}"${prefs.prayers[p.k] ? " checked" : ""}><span>${EN ? PRAYER_EN[p.k] : p.n}</span></label>`).join("");
     el.innerHTML = `
       <div class="sakina-reminder-card">
         <div class="sakina-reminder-head">
-          <img src="/icon.svg?v=4" width="48" height="48" alt="">
+          <img src="/icon.svg?v=6" width="48" height="48" alt="">
           <div class="sakina-reminder-title"><h2>${T("تنبيهات الصلاة والأذكار", "Prayer and adhkar reminders")}</h2><p>${T("اختر ما تريد أن يذكّرك به سكينة على هذا الجهاز.", "Choose what Sakina reminds you about on this device.")}</p></div>
           <button type="button" class="sakina-reminder-close" aria-label="${T("إغلاق", "Close")}">${IC.close}</button>
         </div>
@@ -312,6 +388,7 @@
               <option value="15"${Number(prefs.leadMinutes) === 15 ? " selected" : ""}>${T("قبلها بـ ١٥ دقيقة", "15 minutes before")}</option>
             </select></label>
           </div>
+          <p class="sakina-reminder-note">${T("إحداثياتك تُحفظ على جهازك وتُرسل لخادم التنبيهات فقط إذا اخترت «موقعي الحالي»، لتُحسب مواعيد الصلاة لموقعك؛ واختيار مدينة لا يرسل أي موقع.", "Your coordinates are stored on this device and sent to the reminder server only if you choose “My current location”, so prayer times can be calculated for where you are; choosing a city sends no location.")}</p>
         </section>
         <section class="sakina-reminder-section">
           <h3>${T("الصلوات", "Prayers")}</h3>
@@ -342,6 +419,20 @@
     modal = el;
     el.querySelector(".sakina-reminder-close").addEventListener("click", closeSettings);
     el.addEventListener("click", e => { if (e.target === el) closeSettings(); });
+    const citySelect = el.querySelector("[data-city]");
+    let lastCity = citySelect.value;
+    citySelect.addEventListener("change", async () => {
+      if (citySelect.value !== "geo") { lastCity = citySelect.value; el._geo = null; return; }
+      setStatus(el, "info", T("جارٍ تحديد موقعك…", "Finding your location…"), T("وافق على طلب الموقع من المتصفح.", "Allow the browser's location prompt."));
+      const geo = await requestGeo();
+      if (geo) {
+        el._geo = geo; lastCity = "geo";
+        setStatus(el, "ok", T("تم تحديد موقعك الحالي.", "Your current location is set."), T("اضغط «حفظ وتفعيل» لتُحسب التنبيهات لموقعك.", "Press “Save and turn on” so reminders are calculated for your location."));
+      } else {
+        citySelect.value = lastCity === "geo" ? CITIES[0].id : lastCity;
+        setStatus(el, "warn", T("تعذّر تحديد موقعك.", "Could not find your location."), T("اختر مدينتك من القائمة، أو اسمح بالموقع من إعدادات المتصفح وحاول مرة أخرى.", "Choose your city from the list, or allow location in your browser settings and try again."));
+      }
+    });
     el.querySelector("[data-save]").addEventListener("click", () => saveFromModal(el));
     el.querySelector("[data-next]").addEventListener("click", e => { if (e.currentTarget.dataset.mode === "retry") saveFromModal(el); else testNotification(); });
     showDeviceState(el);
@@ -362,6 +453,12 @@
     prefs.kahf = { enabled: el.querySelector("[data-kahf]").checked, time: el.querySelector("[data-kahf-time]").value || "09:00" };
     prefs.wird = { enabled: el.querySelector("[data-wird]").checked, time: el.querySelector("[data-wird-time]").value || "08:00" };
     prefs.lang = PAGE_LANG;
+    if (prefs.city === "geo") {
+      if (validGeo(el._geo)) prefs.geo = el._geo;
+      else if (!validGeo(prefs.geo)) delete prefs.geo;
+    } else {
+      delete prefs.geo;  // coordinates are kept only for «موقعي الحالي»
+    }
     return prefs;
   }
 
@@ -394,8 +491,17 @@
     const PWA = window.SakinaPWA;
     let pending = permission() === "granted" && PWA && PWA.startPushSubscribe ? PWA.startPushSubscribe() : null;
     try {
-      // The settings are saved first, whatever happens next with the device.
       const prefs = collectFromModal(el);
+      if (prefs.city === "geo" && !validGeo(prefs.geo)) {
+        setStatus(el, "info", T("جارٍ تحديد موقعك…", "Finding your location…"), T("وافق على طلب الموقع من المتصفح.", "Allow the browser's location prompt."));
+        prefs.geo = await requestGeo();
+        if (!validGeo(prefs.geo)) {
+          delete prefs.geo;
+          setStatus(el, "warn", T("تعذّر تحديد موقعك، فلم تُحفظ الإعدادات.", "Could not find your location, so settings were not saved."), T("اختر مدينتك من القائمة، أو اسمح بالموقع من إعدادات المتصفح وحاول مرة أخرى.", "Choose your city from the list, or allow location in your browser settings and try again."));
+          return;
+        }
+      }
+      // The settings are saved first, whatever happens next with the device.
       savePrefs(prefs);
       if (permission() === "default") {
         // The system permission prompt can sit unanswered, so the button stays usable meanwhile.
@@ -497,7 +603,9 @@
   }
 
   async function fetchDay(city, day) {
-    const url = `https://api.aladhan.com/v1/timingsByCity/${apiDate(day)}?city=${encodeURIComponent(city.city)}&country=${encodeURIComponent(city.country)}&method=${city.method}`;
+    /* Coordinates endpoint, not timingsByCity (placeholder meta coords,
+       name geocoding can return a wrong time zone). */
+    const url = `https://api.aladhan.com/v1/timings/${apiDate(day)}?latitude=${city.lat}&longitude=${city.lng}&method=${city.method}&school=${city.school || 0}`;
     const res = await fetch(url);
     if (!res.ok) throw new Error(String(res.status));
     const json = await res.json();
@@ -506,7 +614,7 @@
   }
 
   async function buildEvents(prefs) {
-    const city = CITIES.find(c => c.id === prefs.city) || CITIES[0];
+    const city = resolveCity(prefs);
     const tz = cityTZ(city);
     const today = dateKeyInZone(new Date(), tz);
     const days = [today, addDay(today, 1)];
@@ -683,7 +791,7 @@
     if (e.data && e.data.type === "REMINDERS_CHANGED" && remindersEnabled()) scheduleForeground();
   });
 
-  window.SakinaReminders = { showSettings, schedule: scheduleForeground, getPreferences: getPrefs, refreshBell };
+  window.SakinaReminders = { showSettings, schedule: scheduleForeground, getPreferences: getPrefs, refreshBell, buildEvents };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();
 })();

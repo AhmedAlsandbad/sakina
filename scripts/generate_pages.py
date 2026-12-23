@@ -45,6 +45,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import version_assets  # noqa: E402
 import en_pages  # noqa: E402
 import prayer_render  # noqa: E402
+import ramadan_render  # noqa: E402
 
 
 def asset_v(path: str) -> str:
@@ -74,10 +75,7 @@ HEAD_ASSETS = """<meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg?v={{v:/favicon.svg}}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v={{v:/apple-touch-icon.png}}">
 <link rel="manifest" href="/manifest.webmanifest">
-{preconnect}<link rel="preload" href="/fonts/readex-pro-400-arabic.woff2?v={{v:/fonts/readex-pro-400-arabic.woff2}}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/aref-ruqaa-700-arabic-subset.woff2?v={{v:/fonts/aref-ruqaa-700-arabic-subset.woff2}}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/amiri-700-arabic.woff2?v={{v:/fonts/amiri-700-arabic.woff2}}" as="font" type="font/woff2" crossorigin>
-{fonts}
+{preconnect}{preloads}{fonts}
 <link rel="stylesheet" href="/seo.bundle.css?v={{v:/seo.bundle.css}}" data-sakina-ui-refresh="1">
 {styles_extra}<link rel="stylesheet" href="/ui-part2.css?v={{v:/ui-part2.css}}">
 <script src="/analytics.js?v={{v:/analytics.js}}" defer></script>
@@ -230,13 +228,17 @@ SHARE_ROW = (
     f'<button type="button" class="seo-share-btn" data-share>{SHARE_ICON}'
     '<span>مشاركة</span></button>'
     f'<button type="button" class="seo-share-btn" data-copy-link>{LINK_ICON}'
-    '<span>نسخ الرابط</span></button></div>')
+    '<span>نسخ الرابط</span></button>'
+    f'<button type="button" class="seo-share-btn" data-share-whatsapp>{SHARE_ICON}'
+    '<span>واتساب</span></button></div>')
 SHARE_ROW_EN = (
     '<div class="seo-share">'
     f'<button type="button" class="seo-share-btn" data-share>{SHARE_ICON}'
     '<span>Share</span></button>'
     f'<button type="button" class="seo-share-btn" data-copy-link>{LINK_ICON}'
-    '<span>Copy link</span></button></div>')
+    '<span>Copy link</span></button>'
+    f'<button type="button" class="seo-share-btn" data-share-whatsapp>{SHARE_ICON}'
+    '<span>WhatsApp</span></button></div>')
 
 # Surah hub pages (/surahs/<slug>/ and /en/surahs/<slug>/): two buttons right
 # under the <h1> so a visitor from search reaches the text or the audio in one
@@ -389,7 +391,7 @@ LANG_JS = (
     'm={"#radio":"radio/","#quran":"quran/","#ruqyah":"ruqyah/","#adhkar":"adhkar/","#prayer":"prayer-times/"};'
     'if(u&&L==="en"&&/\\/en\\/$/.test(u)&&m[location.hash])u+=m[location.hash];'
     'if(u&&u!==location.href.split(/[?#]/)[0])location.replace(u)}'
-    'd.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[hreflang]");if(!a)return;'
+    'd.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[hreflang],a[data-open-ar]");if(!a)return;if(a.hasAttribute("data-open-ar")){try{s.setItem("sakina:langOnce","ar")}catch(x){}return}'
     'try{if(a.classList.contains("lang-switch"))localStorage.setItem("sakina:lang",a.hreflang);'
     'else if(a.hreflang!==h)s.setItem("sakina:langOnce",a.hreflang)}catch(x){}})})()}catch(e){}</script>')
 
@@ -419,10 +421,13 @@ def add_switch(header: str, switch: str) -> str:
 
 # Which bottom tab / top link is "current" for a page, by its first path
 # segment. Pages outside these sections (about, sources, sitemap...) mark none.
+# Reciter pages deliberately mark no dock tab: the dock has no reciters tab,
+# and highlighting "القرآن" there read as the wrong section. The top nav
+# still marks القرّاء.
 DOCK_SECTION = {"radio": "radio", "quran": "quran", "mushaf": "quran",
-                "surahs": "quran", "reciters": "quran", "ruqyah": "ruqyah",
+                "surahs": "quran", "ruqyah": "ruqyah",
                 "adhkar": "adhkar", "prayer-times": "prayer"}
-TOP_SECTION = {"mushaf": "quran"}
+TOP_SECTION = {"mushaf": "quran", "surahs": "surahs", "reciters": "reciters"}
 
 
 def mark_current(html: str, path: str) -> str:
@@ -434,11 +439,286 @@ def mark_current(html: str, path: str) -> str:
     if nav:
         html = html.replace(f'data-nav="{nav}">',
                             f'data-nav="{nav}" aria-current="page">', 1)
-    top = TOP_SECTION.get(seg, seg) if seg in DOCK_SECTION else None
+    top = TOP_SECTION.get(seg, seg if seg in DOCK_SECTION else None)
     if top:
         html = re.sub(r'(<nav class="tabs-top"[^>]*>.*?<a href="/' + prefix + re.escape(top)
                       + r'/")', r'\1 aria-current="page"', html, count=1, flags=re.S)
     return html
+
+
+def add_visible_faq(main_html: str, page: dict, en: bool) -> str:
+    """FAQPage schema must match visible content (Google policy): render any
+    schema Q/A pair whose question is not already in the page text."""
+    graph = page.get("schema", {}).get("@graph", []) if isinstance(page.get("schema"), dict) else []
+    pairs = []
+    for e in graph:
+        if e.get("@type") == "FAQPage":
+            for q in e.get("mainEntity", []):
+                ans = (q.get("acceptedAnswer") or {}).get("text", "")
+                if q.get("name") and ans:
+                    pairs.append((q["name"], ans))
+    if not pairs:
+        return main_html
+    text = html.unescape(re.sub(r"<[^>]+>", " ", main_html))
+    text = re.sub(r"\s+", " ", text)
+    missing = [(q, a) for q, a in pairs if re.sub(r"\s+", " ", q) not in text]
+    if not missing:
+        return main_html
+    items = "".join(f"<h3>{esc(q)}</h3><p>{esc(a)}</p>" for q, a in missing)
+    # A visible FAQ section with differently-worded questions already exists on
+    # many pages; merge the schema pairs into it instead of a second heading.
+    m = re.search(r"<h2>(?:أسئلة شائعة|Common questions|Questions)</h2>", main_html)
+    if m:
+        end = main_html.find("</section>", m.end())
+        if end > 0:
+            return main_html[:end] + items + main_html[end:]
+    heading = "Common questions" if en else "أسئلة شائعة"
+    sec = f'<section class="box faq-visible"><h2>{heading}</h2>{items}</section>'
+    if "</article>" in main_html:
+        return main_html.replace("</article>", sec + "</article>", 1)
+    return main_html + sec
+
+
+DAILY_LINK_TYPES = {"reciter-surah", "surah-hub", "reciter-hub", "radio-station"}
+
+RECITER_SURAH_RE = re.compile(r"(?:en/)?reciters/[a-z0-9-]+/([a-z0-9-]+)")
+# Generic player notes repeated verbatim on ~200 Arabic reciter×surah pages.
+PLAYER_NOTE_RE = re.compile(
+    r"<p>(?:لا يبدأ تحميل (?:ملف )?(?:التلاوة|الصوت)[^<]*|يبدأ تحميل الصوت[^<]*"
+    r"|اضغط تشغيل للاستماع[^<]*)</p>")
+VISIBLE_FAQ_AR_RE = re.compile(
+    r'<section class="box"><h2>أسئلة شائعة</h2>.*?</section>', re.S)
+
+
+def slim_reciter_surah(main_html: str, page: dict, en: bool) -> str:
+    """Reciter×surah pages focus on the recitation itself. The surah hub is
+    the primary place for surah facts, text and fadl, so the repeated
+    surah-facts sentence, facts chips, generic FAQ (verses/order/other
+    reciters — identical for every reciter of the same surah) and generic
+    player note are dropped here, and the intro links to the hub instead.
+    Titles, URLs and canonicals are untouched; the FAQPage schema is
+    stripped in render_page so schema still matches visible text."""
+    m = RECITER_SURAH_RE.fullmatch(page["path"])
+    if not m:
+        return main_html
+    slug = m.group(1)
+    by_slug, _, en_names = surah_nav_data()
+    surah = by_slug.get(slug)
+    if not surah:
+        return main_html
+    if en:
+        hub = (f' Read the text, translation and surah information on the '
+               f'<a href="/en/surahs/{slug}/">Surah {esc(en_names[slug])} page</a>.')
+        keep_sentences = 2
+    else:
+        hub = (f' نص السورة ومعلوماتها وفضلها في '
+               f'<a href="/surahs/{slug}/">صفحة سورة {esc(surah["name"])}</a>.')
+        keep_sentences = 1
+
+    def trim_intro(match: re.Match) -> str:
+        intro = match.group(1)
+        parts = intro.split(". ")
+        if len(parts) <= keep_sentences:
+            return match.group(0)
+        kept = ". ".join(parts[:keep_sentences])
+        if not kept.endswith("."):
+            kept += "."
+        return f"</h1><p>{kept}{hub}</p>"
+
+    main_html = re.sub(r"</h1><p>(.*?)</p>", trim_intro, main_html, count=1, flags=re.S)
+    main_html = FACTS_RE.sub("", main_html, count=1)
+    main_html = VISIBLE_FAQ_AR_RE.sub("", main_html, count=1)
+    main_html = PLAYER_NOTE_RE.sub("", main_html, count=1)
+    return main_html
+
+
+def strip_faq_schema(page: dict) -> dict:
+    """Copy of the page schema without FAQPage (reciter×surah slimming)."""
+    schema = page.get("schema")
+    if not isinstance(schema, dict) or "@graph" not in schema:
+        return schema
+    graph = [e for e in schema["@graph"] if e.get("@type") != "FAQPage"]
+    if len(graph) == len(schema["@graph"]):
+        return schema
+    return {**schema, "@graph": graph}
+
+
+def add_cluster_content(main_html: str, page: dict, en: bool, content: dict) -> str:
+    """Topical-cluster depth on proven-impression pages (seo_audit
+    rankings-push: positions 8-20, add the missing section + contextual
+    links, smallest change). Sourced fadl only (fadl.json); Ya-Sin has
+    none by policy. English gets extractable FAQ + read/translation links
+    (ai_seo), no machine-rendered fadl claims."""
+    path = page["path"]
+    seg = path[3:] if path.startswith("en/") else path
+    by_slug, _, en_names = surah_nav_data()
+    block = ""
+    m = re.fullmatch(r"reciters/[a-z0-9-]+/([a-z0-9-]+)", seg)
+    if m and m.group(1) in by_slug:
+        slug = m.group(1); surah = by_slug[slug]
+        if en:
+            # No generic FAQ here: the surah hub carries the surah facts,
+            # text and translation; this page links to it (slimming wave).
+            sn = en_names[slug]
+            block = ('<section class="box cluster-links"><h2>Read and reflect</h2><div class="links">'
+                     f'<a href="/en/surahs/{slug}/#text">Surah {esc(sn)} text with English translation</a>'
+                     f'<a href="/mushaf/?surah={surah["number"]}">Read it in the Madina mushaf</a>'
+                     "</div></section>")
+        else:
+            # Fadl lives on the surah hub only; link to it instead of
+            # repeating the same section on every reciter's page.
+            has_fadl = bool((content["fadl"].get(slug) or {}).get("fadl_ar"))
+            links = [f'<a href="/surahs/{slug}/#text">سورة {esc(surah["name"])} مكتوبة كاملة بالتشكيل</a>',
+                     f'<a href="/mushaf/?surah={surah["number"]}">اقرأها في المصحف المدني</a>']
+            if has_fadl:
+                links.append(f'<a href="/surahs/{slug}/#fadl">فضل سورة {esc(surah["name"])}</a>')
+            if slug == "al-mulk":
+                links += ['<a href="/quran-before-sleep/">قرآن قبل النوم</a>',
+                          '<a href="/adhkar/sleep/">أذكار النوم مكتوبة</a>']
+            if slug == "al-baqarah":
+                links += ['<a href="/ruqyah/">الرقية الشرعية وخواتيم البقرة</a>',
+                          '<a href="/adhkar/sleep/">أذكار النوم وآخر آيتين من البقرة</a>']
+            block = ('<section class="box cluster-links"><h2>اقرأ وتدبر</h2><div class="links">'
+                     + "".join(links) + "</div></section>")
+    elif seg in ("adhkar/evening", "adhkar/morning") and not en:
+        when = "المساء" if seg.endswith("evening") else "الصباح"
+        block = ('<section class="box faq-visible"><h2>أسئلة شائعة</h2>'
+                 f'<h3>هل أذكار {when} مكتوبة كاملة بالتشكيل؟</h3>'
+                 f'<p>نعم، أذكار {when} في هذه الصفحة مكتوبة كاملة بالتشكيل مع عدد مرات كل ذكر '
+                 'ومصدره، وبعدّاد يساعدك على إتمام التكرار دون إعلانات.</p>'
+                 f'<h3>هل توجد أذكار {when} مسموعة؟</h3>'
+                 '<p>نعم، يوجد تسجيل صوتي أعلى الصفحة لا يبدأ تحميله إلا عند الضغط على تشغيل.</p>'
+                 '<div class="links"><a href="/prayer-times/">مواقيت الصلاة اليوم</a>'
+                 '<a href="/tasbih/">سبحة إلكترونية وعدّاد تسبيح</a>'
+                 '<a href="/quran-before-sleep/">قرآن قبل النوم</a>'
+                 '<a href="/surahs/al-baqarah/#text">آية الكرسي في سورة البقرة مكتوبة</a>'
+                 '<a href="/surahs/al-ikhlas/#text">سورة الإخلاص مكتوبة</a></div></section>')
+    elif seg.startswith("adhkar/") and not en and seg not in ("adhkar/morning", "adhkar/evening"):
+        # Arabic adhkar detail pages had indegree 2 (hub + language twin)
+        # while English twins carry curated related links (en_pages.py).
+        # Mirror that map with Arabic anchors from the registry names.
+        related = {"sleep": ["evening", "dreams", "waking-up"], "after-prayer": ["morning", "evening", "kaffarat-al-majlis"],
+                   "anxiety-sorrow": ["distress", "istighfar", "sleep"], "distress": ["anxiety-sorrow", "debt", "dua-when-difficult"],
+                   "debt": ["distress", "anxiety-sorrow", "istighfar"], "istighfar": ["salawat", "morning", "evening"],
+                   "salawat": ["istighfar", "adhan", "after-prayer"], "waking-up": ["morning", "sleep", "wudu"],
+                   "wudu": ["mosque", "adhan", "after-prayer"], "mosque": ["adhan", "wudu", "home"],
+                   "adhan": ["mosque", "after-prayer", "salawat"], "home": ["travel", "mosque", "entering-market"],
+                   "travel": ["home", "hajj-umrah-duas", "rain"], "food": ["home", "travel", "dua-breaking-fast"],
+                   "rain": ["travel", "dua-for-rain-seeking", "morning"], "visiting-sick": ["condolence", "distress", "istighfar"],
+                   "condolence": ["visiting-sick", "distress", "istighfar"], "anger": ["istighfar", "anxiety-sorrow", "salawat"],
+                   "dreams": ["sleep", "evening", "istighfar"], "qunut-witr": ["sleep", "istighfar", "after-prayer"],
+                   "istikhara": ["distress", "anxiety-sorrow", "istighfar"], "entering-market": ["travel", "home", "debt"],
+                   "opening-dua": ["dua-in-sujud", "dua-after-tashahhud", "adhan"],
+                   "dua-in-sujud": ["opening-dua", "dua-after-tashahhud", "qunut-witr"],
+                   "dua-after-tashahhud": ["dua-in-sujud", "istighfar", "after-prayer"],
+                   "dua-for-newborn-children": ["dua-for-parents", "dua-for-marriage", "morning"],
+                   "dua-for-marriage": ["dua-for-newborn-children", "dua-for-parents", "istikhara"],
+                   "dua-for-deceased": ["condolence", "dua-for-parents", "istighfar"],
+                   "dua-breaking-fast": ["food", "rain", "morning"],
+                   "dua-for-rain-seeking": ["rain", "istighfar", "distress"],
+                   "virtues-of-tasbih": ["salawat", "istighfar", "morning"],
+                   "hajj-umrah-duas": ["travel", "dua-for-parents", "istighfar"],
+                   "dua-when-difficult": ["distress", "anxiety-sorrow", "istikhara"],
+                   "kaffarat-al-majlis": ["istighfar", "salawat", "anger"],
+                   "dua-for-parents": ["dua-for-newborn-children", "dua-for-deceased", "dua-for-rizq"],
+                   "dua-for-rizq": ["debt", "dua-for-parents", "entering-market"]}
+        slug = seg.split("/", 1)[1]
+        names = {a["slug"]: a["name"] for a in
+                 json.loads((DATA / "registries.json").read_text(encoding="utf-8"))["adhkar"]}
+        links = [f'<a href="/adhkar/{o}/">{esc(names[o])}</a>'
+                 for o in related.get(slug, []) if o in names and o != slug]
+        links.append('<a href="/tasbih/">سبحة إلكترونية وعدّاد تسبيح</a>')
+        block = ('<section class="box cluster-links"><h2>أذكار وأدعية ذات صلة</h2><div class="links">'
+                 + "".join(links) + "</div></section>")
+    elif seg.startswith("prayer-times/"):
+        # Ring-link each city to the next three in registry order so no
+        # city page sits at indegree 2 (hub + language twin only).
+        cities = json.loads((DATA / "registries.json").read_text(encoding="utf-8"))["prayer_cities"]
+        slugs = [c["slug"] for c in cities]
+        slug = seg.split("/", 1)[1]
+        if slug in slugs:
+            i = slugs.index(slug)
+            nxt = [cities[(i + k) % len(cities)] for k in (1, 2, 3)]
+            if en:
+                links = [f'<a href="/en/prayer-times/{c["slug"]}/">Prayer times in '
+                         f'{esc(c["slug"].replace("-", " ").title())} today</a>' for c in nxt]
+                block = ('<section class="box cluster-links"><h2>More cities</h2><div class="links">'
+                         + "".join(links) + "</div></section>")
+            else:
+                links = [f'<a href="/prayer-times/{c["slug"]}/">{esc(c["name"])}</a>' for c in nxt]
+                block = ('<section class="box cluster-links"><h2>مواقيت الصلاة في مدن أخرى</h2><div class="links">'
+                         + "".join(links) + "</div></section>")
+    elif seg == "radio/cairo":
+        if en:
+            block = ('<section class="box cluster-links"><h2>More on Sakina</h2><div class="links">'
+                     '<a href="/en/prayer-times/cairo/">Prayer times in Cairo today</a>'
+                     '<a href="/en/radio/makkah/">Makkah Quran radio live</a>'
+                     '<a href="/en/radio/ruqyah/">Ruqyah radio live</a></div></section>')
+        else:
+            block = ('<section class="box cluster-links"><h2>روابط ذات صلة</h2><div class="links">'
+                     '<a href="/prayer-times/cairo/">مواقيت الصلاة في القاهرة اليوم</a>'
+                     '<a href="/radio/makkah/">إذاعة القرآن الكريم من مكة مباشر</a>'
+                     '<a href="/radio/ruqyah/">إذاعة الرقية الشرعية مباشر</a></div></section>')
+    if not block:
+        return main_html
+    if 'class="daily-links"' in main_html:
+        return main_html.replace('<section class="box daily-links"', block + '<section class="box daily-links"', 1)
+    if 'class="related"' in main_html:
+        return main_html.replace('<nav class="related"', block + '<nav class="related"', 1)
+    if "</article>" in main_html:
+        return main_html.replace("</article>", block + "</article>", 1)
+    return main_html + block
+
+
+def add_daily_links(main_html: str, page: dict, en: bool) -> str:
+    """Contextual internal links from the high-impression listening pages
+    (reciter/surah/radio) to the daily-intent pages (adhkar, tasbih,
+    prayer) whose queries we are trying to rank for. One compact block
+    before the related nav; nav/footer links alone carry little context."""
+    path = page["path"]
+    if en:
+        seg = path[3:] if path.startswith("en/") else path
+        if not seg.startswith(("reciters/", "surahs/", "radio/")):
+            return main_html
+        block = ('<section class="box daily-links"><h2>Complete your day on Sakina</h2>'
+                 '<div class="links">'
+                 '<a href="/en/adhkar/morning/">Morning adhkar with counter</a>'
+                 '<a href="/en/adhkar/evening/">Evening adhkar with counter</a>'
+                 '<a href="/en/tasbih/">Digital tasbih counter</a>'
+                 '<a href="/en/prayer-times/">Prayer times today</a>'
+                 "</div></section>")
+    else:
+        if page.get("type") not in DAILY_LINK_TYPES:
+            return main_html
+        block = ('<section class="box daily-links"><h2>أكمل يومك في سكينة</h2>'
+                 '<div class="links">'
+                 '<a href="/adhkar/morning/">أذكار الصباح مكتوبة بعدّاد</a>'
+                 '<a href="/adhkar/evening/">أذكار المساء مكتوبة بعدّاد</a>'
+                 '<a href="/tasbih/">سبحة إلكترونية وعدّاد تسبيح</a>'
+                 '<a href="/prayer-times/">مواقيت الصلاة اليوم</a>'
+                 "</div></section>")
+    if 'class="related"' in main_html:
+        return main_html.replace('<nav class="related"', block + '<nav class="related"', 1)
+    if "</article>" in main_html:
+        return main_html.replace("</article>", block + "</article>", 1)
+    return main_html
+
+
+def preloads_for(page: dict, en: bool) -> str:
+    """Preload only fonts the first screen uses: English pages get the Latin
+    subsets (not the 87KB Arabic Amiri), app-style Arabic pages
+    (quiz/wird/progress) skip the Amiri heading preload."""
+    def link(f):
+        return (f'<link rel="preload" href="/fonts/{f}?v={{{{v:/fonts/{f}}}}}" '
+                'as="font" type="font/woff2" crossorigin>\n')
+    if en:
+        files = ["readex-pro-400-latin.woff2", "amiri-700-latin.woff2"]
+    elif page["path"] in ("memorization-quiz", "weekly-wird", "progress"):
+        files = ["readex-pro-400-arabic.woff2", "aref-ruqaa-700-arabic-subset.woff2"]
+    else:
+        files = ["readex-pro-400-arabic.woff2", "aref-ruqaa-700-arabic-subset.woff2",
+                 "amiri-700-arabic.woff2"]
+    return "".join(link(f) for f in files)
 
 
 def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = frozenset()) -> str:
@@ -497,14 +777,15 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
         f'<meta name="twitter:image" content="{esc(tw["image"])}">',
         f'<meta name="twitter:image:alt" content="{esc(tw["title"])}">',
         '<script type="application/ld+json">'
-        + json.dumps(page["schema"], ensure_ascii=False, separators=(",", ":"))
+        + json.dumps(strip_faq_schema(page) if RECITER_SURAH_RE.fullmatch(page["path"])
+                     else page["schema"], ensure_ascii=False, separators=(",", ":"))
         + "</script>",
     ]
     preconnect = "".join(
         f'<link rel="preconnect" href="{href}"{" crossorigin" if cors else ""}>\n'
         for href, cors in page["preconnect"])
     styles_extra = "".join(line + "\n" for line in page.get("styles_extra", ()))
-    assets = fill(HEAD_ASSETS.replace("{preconnect}", preconnect).replace("{styles_extra}", styles_extra)).replace("{fonts}", fonts_inline()).replace("{lang_js}", LANG_JS)
+    assets = fill(HEAD_ASSETS.replace("{preconnect}", preconnect).replace("{styles_extra}", styles_extra).replace("{preloads}", preloads_for(page, en))).replace("{fonts}", fonts_inline()).replace("{lang_js}", LANG_JS)
     extra = "".join(fill(line) + "\n" for line in page["head_extra"])
     header = add_switch(mark_current(fill(shell["headers"][page["shell"]["header"]]), page["path"]), switch)
     footer = fill(shell["footers"][page["shell"]["footer"]])
@@ -512,7 +793,11 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
     dock = mark_current(fill(dock_html), page["path"]) if page["shell"]["dock"] else ""
     seo_js = f'<script src="/seo.js?v={asset_v("/seo.js")}" defer></script>\n'
     tail = ("\n" + dock + seo_js) if dock else ("\n" + seo_js)
-    main_html = expand_content(page["main_html"], content)
+    main_html = slim_reciter_surah(expand_content(page["main_html"], content), page, en)
+    if not RECITER_SURAH_RE.fullmatch(page["path"]):
+        # Reciter×surah pages carry no FAQ at all (schema stripped above).
+        main_html = add_visible_faq(main_html, page, en)
+    main_html = add_cluster_content(add_daily_links(main_html, page, en), page, en, content)
     if not en:
         main_html = FACTS_RE.sub(lambda m: m.group(0).translate(AR_DIGITS), main_html)
     if main_html.count("</h1>") == 1:
@@ -715,6 +1000,7 @@ def main() -> int:
     errors += validate(data, registries)
     content = load_content()
     en = en_pages.build(data, registries)
+    errors += ramadan_render.apply(data, en)  # static Dubai/Cairo/Riyadh cards
     shell["headers"]["en"] = en_pages.en_header(shell)
     shell["footers"]["en"] = en_pages.en_footer(shell)
     shell["dock_en"] = en_pages.en_dock(shell)
@@ -725,6 +1011,20 @@ def main() -> int:
     outputs = {f"{p['path']}/index.html": render_page(p, shell, content, twins) for p in data["pages"]}
     outputs.update({f"{p['path']}/index.html": render_page(p, shell, content) for p in en})
     outputs["sitemap.xml"] = render_sitemap(data, en)
+    # Slimming guard: reciter×surah pages must not regrow the generic FAQ,
+    # the repeated fadl section, or lose the link to the surah hub.
+    for rel, text in outputs.items():
+        path = rel.removesuffix("/index.html")
+        m = RECITER_SURAH_RE.fullmatch(path)
+        if not m:
+            continue
+        hub = f'href="/{"en/" if path.startswith("en/") else ""}surahs/{m.group(1)}/"'
+        if "FAQPage" in text or "أسئلة شائعة" in text or "Common questions" in text:
+            errors.append(f"{path}: generic FAQ back on reciter×surah page")
+        if 'id="fadl"' in text:
+            errors.append(f"{path}: fadl section repeated off the surah hub")
+        if hub not in text:
+            errors.append(f"{path}: surah hub link missing from intro")
     for rel in ("index.html", "404.html"):
         outputs[rel] = sync_fonts(rel)
 

@@ -1,5 +1,5 @@
 // Sakina Quran service worker: app shell, Web Push and reminder checks.
-const V = "sakina-c8f889a2";
+const V = "sakina-a85c50e3";
 // Runtime and font caches keep their names across releases so a deploy does not wipe them.
 const RT = "sakina-rt";
 const RT_MAX = 150;
@@ -14,30 +14,26 @@ const STATE_URL = "/__sakina/reminder-state";
 const SHELL = [
   "/",
   "/offline.html",
-  "/app.bundle.css?v=f9e9ae27",
-  "/seo.bundle.css?v=44fa9dc9",
-  "/ui-part2.css?v=3e97628a",
-  "/data.js?v=57ad56ee",
-  "/app.js?v=79d6b4a0",
-  "/app-core.js?v=587fa313",
-  "/app-loader.js?v=a67fcf2b",
-  "/seo.js?v=5b0cd881",
-  "/seo-core.js?v=c1643c5f",
+  "/app.bundle.css?v=6311c8d9",
+  "/seo.bundle.css?v=7d44c698",
+  "/ui-part2.css?v=6da0a6de",
+  "/data.js?v=6f34d5f1",
+  "/app.js?v=c85ffe27",
+  "/app-core.js?v=0844377d",
+  "/app-loader.js?v=9fb84326",
+  "/seo.js?v=2ac40b29",
+  "/seo-core.js?v=49ae2eea",
   "/analytics.js?v=11a73d1b",
-  "/pwa.js?v=7c32bf08",
-  "/reminders.js?v=4bcb72bf",
-  "/ux-enhancements.js?v=e813db0b",
-  "/ui-refresh.js?v=49320742",
-  "/smart-audio-cache.js?v=4218a866",
+  "/pwa.js?v=05730c54",
+  "/reminders.js?v=6cdf3028",
   "/push-config.js?v=15781e39",
-  "/fonts.css?v=dbe1abb8",
   "/fonts/readex-pro-400-arabic.woff2?v=60d93182",
   "/fonts/aref-ruqaa-700-arabic-subset.woff2?v=c608881c",
   "/manifest.webmanifest",
-  "/icon.svg?v=4",
-  "/favicon.svg?v=2",
+  "/icon.svg?v=6",
+  "/favicon.svg?v=4",
   "/badge-96.png",
-  "/icon-192.png?v=4"
+  "/icon-192.png?v=6"
 ];
 
 // Install-time icons (icon-512, maskable, apple-touch) are deliberately not precached:
@@ -288,43 +284,97 @@ async function snoozeKahf(data) {
     await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ subscription: sub.toJSON(), preferences: { ...preferences, kahfLaterAt: at }, timezone: (REMINDER_CITIES.find(c => c.id === prefs.city) || REMINDER_CITIES[0]).tz, locale: "ar" })
+      body: JSON.stringify({ subscription: sub.toJSON(), preferences: { ...preferences, kahfLaterAt: at }, timezone: resolveReminderCity(prefs).tz, locale: prefs.lang === "en" ? "en" : "ar" })
     });
   } catch (e) {}
 }
 const isFriday = day => new Date(`${day}T00:00:00Z`).getUTCDay() === 5;
 const KAHF_ACTIONS = [{ action: "open", title: "افتحها الآن" }, { action: "later", title: "اقرأها بعدين" }];
+const KAHF_ACTIONS_EN = [{ action: "open", title: "Open now" }, { action: "later", title: "Read later" }];
 function kahfEvents(prefs, day, tz, maghribAt, state) {
   const out = [];
   if (!isFriday(day)) return out;
+  const en = prefs.lang === "en";
+  const actions = en ? KAHF_ACTIONS_EN : KAHF_ACTIONS;
   const kahf = prefs.kahf || { enabled: true, time: "09:00" };
   if (kahf.enabled !== false) {
-    out.push({ id: `kahf:${day}`, kind: "soft", at: zonedEpoch(day, cleanTime(kahf.time) || "09:00", tz), title: "سكينة قرآن · سورة الكهف", body: "جمعة مباركة. افتح سورة الكهف واقرأها أو استمع لها.", url: "/surahs/al-kahf/", tag: `sakina-kahf-${day}`, actions: KAHF_ACTIONS, data: { kind: "kahf", day } });
+    out.push({ id: `kahf:${day}`, kind: "soft", at: zonedEpoch(day, cleanTime(kahf.time) || "09:00", tz),
+      title: en ? "Sakina · Surah Al-Kahf" : "سكينة قرآن · سورة الكهف",
+      body: en ? "Jumu'ah Mubarak. Open Surah Al-Kahf to read it or listen to it." : "جمعة مباركة. افتح سورة الكهف واقرأها أو استمع لها.",
+      url: en ? "/en/surahs/al-kahf/" : "/surahs/al-kahf/", tag: `sakina-kahf-${day}`, actions, data: { kind: "kahf", day }, lang: en ? "en" : "ar" });
   }
   const later = state && state.kahfLater;
   if (later && later.day === day && (!maghribAt || later.at < maghribAt)) {
-    out.push({ id: `kahf-later:${day}:${later.at}`, kind: "soft", at: later.at, title: "سكينة قرآن · تذكير بسورة الكهف", body: "ما زال هناك وقت لقراءة سورة الكهف قبل المغرب.", url: "/surahs/al-kahf/", tag: `sakina-kahf-${day}`, actions: KAHF_ACTIONS.slice(0, 1), data: { kind: "kahf", day } });
+    out.push({ id: `kahf-later:${day}:${later.at}`, kind: "soft", at: later.at,
+      title: en ? "Sakina · Surah Al-Kahf reminder" : "سكينة قرآن · تذكير بسورة الكهف",
+      body: en ? "There is still time to read Surah Al-Kahf before Maghrib." : "ما زال هناك وقت لقراءة سورة الكهف قبل المغرب.",
+      url: en ? "/en/surahs/al-kahf/" : "/surahs/al-kahf/", tag: `sakina-kahf-${day}`, actions: actions.slice(0, 1), data: { kind: "kahf", day }, lang: en ? "en" : "ar" });
   }
   return out;
 }
 
+/* All 36 city points mirror data.js (scripts/data/prayer-cities.json). */
 const REMINDER_CITIES = [
-  { id: "dubai", city: "Dubai", name: "دبي", country: "United Arab Emirates", method: 16, tz: "Asia/Dubai" },
-  { id: "abudhabi", city: "Abu Dhabi", name: "أبوظبي", country: "United Arab Emirates", method: 16, tz: "Asia/Dubai" },
-  { id: "sharjah", city: "Sharjah", name: "الشارقة", country: "United Arab Emirates", method: 16, tz: "Asia/Dubai" },
-  { id: "alain", city: "Al Ain", name: "العين", country: "United Arab Emirates", method: 16, tz: "Asia/Dubai" },
-  { id: "cairo", city: "Cairo", name: "القاهرة", country: "Egypt", method: 5, tz: "Africa/Cairo" },
-  { id: "alex", city: "Alexandria", name: "الإسكندرية", country: "Egypt", method: 5, tz: "Africa/Cairo" },
-  { id: "makkah", city: "Makkah", name: "مكة المكرمة", country: "Saudi Arabia", method: 4, tz: "Asia/Riyadh" },
-  { id: "madinah", city: "Medina", name: "المدينة المنورة", country: "Saudi Arabia", method: 4, tz: "Asia/Riyadh" },
-  { id: "riyadh", city: "Riyadh", name: "الرياض", country: "Saudi Arabia", method: 4, tz: "Asia/Riyadh" },
-  { id: "jeddah", city: "Jeddah", name: "جدة", country: "Saudi Arabia", method: 4, tz: "Asia/Riyadh" }
+  { id: "dubai", city: "Dubai", name: "دبي", country: "United Arab Emirates", method: 16, tz: "Asia/Dubai", lat: 25.0742823, lng: 55.1885624 },
+  { id: "abudhabi", city: "Abu Dhabi", name: "أبوظبي", country: "United Arab Emirates", method: 16, tz: "Asia/Dubai", lat: 24.4538352, lng: 54.3774014 },
+  { id: "sharjah", city: "Sharjah", name: "الشارقة", country: "United Arab Emirates", method: 16, tz: "Asia/Dubai", lat: 25.3463, lng: 55.4209 },
+  { id: "alain", city: "Al Ain", name: "العين", country: "United Arab Emirates", method: 16, tz: "Asia/Dubai", lat: 24.2248697, lng: 55.7452211 },
+  { id: "cairo", city: "Cairo", name: "القاهرة", country: "Egypt", method: 5, tz: "Africa/Cairo", lat: 30.0443879, lng: 31.2357257 },
+  { id: "alex", city: "Alexandria", name: "الإسكندرية", country: "Egypt", method: 5, tz: "Africa/Cairo", lat: 31.1991806, lng: 29.8951716 },
+  { id: "makkah", city: "Makkah", name: "مكة المكرمة", country: "Saudi Arabia", method: 4, tz: "Asia/Riyadh", lat: 21.420847, lng: 39.826869 },
+  { id: "madinah", city: "Medina", name: "المدينة المنورة", country: "Saudi Arabia", method: 4, tz: "Asia/Riyadh", lat: 24.471153, lng: 39.6111216 },
+  { id: "riyadh", city: "Riyadh", name: "الرياض", country: "Saudi Arabia", method: 4, tz: "Asia/Riyadh", lat: 24.638916, lng: 46.7160104 },
+  { id: "jeddah", city: "Jeddah", name: "جدة", country: "Saudi Arabia", method: 4, tz: "Asia/Riyadh", lat: 21.5504432, lng: 39.1742363 },
+  { id: "doha", city: "Doha", name: "الدوحة", country: "Qatar", method: 10, tz: "Asia/Qatar", lat: 25.3108807, lng: 51.5081812 },
+  { id: "kuwait-city", city: "Kuwait City", name: "مدينة الكويت", country: "Kuwait", method: 9, tz: "Asia/Kuwait", lat: 29.3796532, lng: 47.9734174 },
+  { id: "amman", city: "Amman", name: "عمّان", country: "Jordan", method: 23, tz: "Asia/Amman", lat: 31.9515694, lng: 35.9239625 },
+  { id: "giza", city: "Giza", name: "الجيزة", country: "Egypt", method: 5, tz: "Africa/Cairo", lat: 29.9870753, lng: 31.2118063 },
+  { id: "mansoura", city: "Mansoura", name: "المنصورة", country: "Egypt", method: 5, tz: "Africa/Cairo", lat: 31.0407773, lng: 31.3581295 },
+  { id: "dammam", city: "Dammam", name: "الدمام", country: "Saudi Arabia", method: 4, tz: "Asia/Riyadh", lat: 26.4367824, lng: 50.1039991 },
+  { id: "muscat", city: "Muscat", name: "مسقط", country: "Oman", method: 3, tz: "Asia/Muscat", lat: 23.6123628, lng: 58.5938134 },
+  { id: "manama", city: "Manama", name: "المنامة", country: "Bahrain", method: 3, tz: "Asia/Bahrain", lat: 26.2235041, lng: 50.5822436 },
+  { id: "beirut", city: "Beirut", name: "بيروت", country: "Lebanon", method: 5, tz: "Asia/Beirut", lat: 33.8892265, lng: 35.5025585 },
+  { id: "damascus", city: "Damascus", name: "دمشق", country: "Syria", method: 5, tz: "Asia/Damascus", lat: 33.5130695, lng: 36.3095814 },
+  { id: "baghdad", city: "Baghdad", name: "بغداد", country: "Iraq", method: 5, tz: "Asia/Baghdad", lat: 33.3061701, lng: 44.3872213 },
+  { id: "jerusalem", city: "Jerusalem", name: "القدس", country: "Palestine", method: 5, tz: "Asia/Jerusalem", lat: 31.7788472, lng: 35.2257856 },
+  { id: "casablanca", city: "Casablanca", name: "الدار البيضاء", country: "Morocco", method: 21, tz: "Africa/Casablanca", lat: 33.5945144, lng: -7.6200284 },
+  { id: "algiers", city: "Algiers", name: "الجزائر", country: "Algeria", method: 19, tz: "Africa/Algiers", lat: 36.7729333, lng: 3.0588445 },
+  { id: "tunis", city: "Tunis", name: "تونس", country: "Tunisia", method: 18, tz: "Africa/Tunis", lat: 36.8002068, lng: 10.1857757 },
+  { id: "london", city: "London", name: "لندن", country: "United Kingdom", method: 15, tz: "Europe/London", lat: 51.5074456, lng: -0.1277653, school: 1 },
+  { id: "new-york", city: "New York", name: "نيويورك", country: "United States", method: 2, tz: "America/New_York", lat: 40.7127281, lng: -74.0060152 },
+  { id: "toronto", city: "Toronto", name: "تورونتو", country: "Canada", method: 2, tz: "America/Toronto", lat: 43.6534817, lng: -79.3839347 },
+  { id: "paris", city: "Paris", name: "باريس", country: "France", method: 12, tz: "Europe/Paris", lat: 48.8534951, lng: 2.3483915 },
+  { id: "istanbul", city: "Istanbul", name: "إسطنبول", country: "Türkiye", method: 13, tz: "Europe/Istanbul", lat: 41.006381, lng: 28.9758715, school: 1 },
+  { id: "kuala-lumpur", city: "Kuala Lumpur", name: "كوالالمبور", country: "Malaysia", method: 17, tz: "Asia/Kuala_Lumpur", lat: 3.1516964, lng: 101.6942371 },
+  { id: "rabat", city: "Rabat", name: "الرباط", country: "Morocco", method: 21, tz: "Africa/Casablanca", lat: 34.0218454, lng: -6.8408929 },
+  { id: "oran", city: "Oran", name: "وهران", country: "Algeria", method: 19, tz: "Africa/Algiers", lat: 35.7044415, lng: -0.6502981 },
+  { id: "khartoum", city: "Khartoum", name: "الخرطوم", country: "Sudan", method: 5, tz: "Africa/Khartoum", lat: 15.5635972, lng: 32.5349123 },
+  { id: "gaza", city: "Gaza", name: "غزة", country: "Palestine", method: 5, tz: "Asia/Gaza", lat: 31.5220547, lng: 34.451318 },
+  { id: "tanta", city: "Tanta", name: "طنطا", country: "Egypt", method: 5, tz: "Africa/Cairo", lat: 30.7833666, lng: 30.9982536 }
 ];
 const REMINDER_PRAYERS = [
   { k: "Fajr", n: "الفجر" }, { k: "Dhuhr", n: "الظهر" }, { k: "Asr", n: "العصر" }, { k: "Maghrib", n: "المغرب" }, { k: "Isha", n: "العشاء" }
 ];
 const AR = "٠١٢٣٤٥٦٧٨٩";
 const ard = value => String(value).replace(/\d/g, d => AR[d]);
+
+/* «موقعي الحالي» prefs carry coordinates only because the person chose that
+   option in the reminders modal; validate them here too and fall back to
+   the first city rather than trusting stored values blindly. */
+function resolveReminderCity(prefs) {
+  const g = prefs && prefs.city === "geo" ? prefs.geo : null;
+  if (g && Number.isFinite(+g.lat) && Number.isFinite(+g.lng)
+      && +g.lat >= -90 && +g.lat <= 90 && +g.lng >= -180 && +g.lng <= 180) {
+    let tz = typeof g.tz === "string" && g.tz ? g.tz : "UTC";
+    try { new Intl.DateTimeFormat("en-GB", { timeZone: tz }); } catch (e) { tz = "UTC"; }
+    const method = [2, 3, 4, 5, 9, 10, 12, 13, 15, 16, 17, 18, 19, 21, 23].includes(Number(g.method))
+      ? Number(g.method)
+      : (tz === "Africa/Cairo" ? 5 : tz === "Asia/Dubai" ? 16 : tz === "Asia/Riyadh" ? 4 : 3);
+    return { id: "geo", city: "your location", name: "موقعك الحالي", country: "",
+             method, tz, lat: +g.lat, lng: +g.lng, school: 0 };
+  }
+  return REMINDER_CITIES.find(c => c.id === (prefs && prefs.city)) || REMINDER_CITIES[0];
+}
 
 function zoneParts(date, timeZone) {
   const out = {};
@@ -355,7 +405,8 @@ function zonedEpoch(day, hhmm, timeZone) {
   return guess;
 }
 async function fetchTimings(city, day) {
-  const url = `https://api.aladhan.com/v1/timingsByCity/${apiDate(day)}?city=${encodeURIComponent(city.city)}&country=${encodeURIComponent(city.country)}&method=${city.method}`;
+  /* Coordinates endpoint, not timingsByCity (placeholder meta coords). */
+  const url = `https://api.aladhan.com/v1/timings/${apiDate(day)}?latitude=${city.lat}&longitude=${city.lng}&method=${city.method}&school=${city.school || 0}`;
   const response = await fetch(url, { cache: "no-store" });
   if (!response.ok) throw new Error(String(response.status));
   const json = await response.json();
@@ -390,31 +441,42 @@ async function showReminder(event) {
 async function checkRemindersNow() {
   const prefs = await getJson(PREF_URL, null);
   if (!prefs || !prefs.enabled) return;
-  const city = REMINDER_CITIES.find(c => c.id === prefs.city) || REMINDER_CITIES[0];
+  const city = resolveReminderCity(prefs);
   const day = dateKey(new Date(), city.tz);
   let timings = null;
-  try { timings = await fetchTimings(city, day); } catch (e) { /* wird/adhkar still due */ }
-  if (!timings) return;
+  try { timings = await fetchTimings(city, day); } catch (e) { /* wird/adhkar/Kahf still due below */ }
   const now = Date.now();
   // Wide enough that a soft reminder held back by the 15-minute quiet period is still due.
   const grace = 40 * 60 * 1000;
   const state = await reminderState();
   const events = [];
+  const en = prefs.lang === "en";
   REMINDER_PRAYERS.forEach(prayer => {
     if (!prefs.prayers || !prefs.prayers[prayer.k]) return;
     const hhmm = cleanTime(timings && timings[prayer.k]);
     if (!hhmm) return;
     const lead = Number(prefs.leadMinutes || 0);
     const at = zonedEpoch(day, hhmm, city.tz) - lead * 60000;
-    events.push({ kind: "urgent", id: `prayer:${prayer.k}:${day}:${lead}`, at, title: `سكينة قرآن · صلاة ${prayer.n}`, body: lead ? `متبقي ${ard(lead)} دقائق على صلاة ${prayer.n} في ${city.name}.` : `حان الآن وقت صلاة ${prayer.n} في ${city.name}.`, url: "/#prayer", tag: `sakina-prayer-${prayer.k}-${day}` });
+    events.push(en
+      ? { kind: "urgent", id: `prayer:${prayer.k}:${day}:${lead}`, at, title: `Sakina · ${prayer.k} prayer`,
+          body: lead ? `${lead} minutes left until ${prayer.k} in ${city.city}.` : `It's time for ${prayer.k} prayer in ${city.city}.`,
+          url: "/en/prayer-times/", tag: `sakina-prayer-${prayer.k}-${day}`, lang: "en" }
+      : { kind: "urgent", id: `prayer:${prayer.k}:${day}:${lead}`, at, title: `سكينة قرآن · صلاة ${prayer.n}`,
+          body: lead ? `متبقي ${ard(lead)} دقائق على صلاة ${prayer.n} في ${city.name}.` : `حان الآن وقت صلاة ${prayer.n} في ${city.name}.`,
+          url: "/#prayer", tag: `sakina-prayer-${prayer.k}-${day}`, lang: "ar" });
   });
   const adhkar = prefs.adhkar || {};
-  if (adhkar.morning && adhkar.morning.enabled) events.push({ id: `adhkar:morning:${day}`, at: zonedEpoch(day, adhkar.morning.time || "07:00", city.tz), title: "سكينة قرآن · أذكار الصباح", body: "حان وقت أذكار الصباح. ابدأ يومك بذكر الله.", url: "/#adhkar", tag: `sakina-adhkar-morning-${day}` });
-  if (adhkar.evening && adhkar.evening.enabled) events.push({ id: `adhkar:evening:${day}`, at: zonedEpoch(day, adhkar.evening.time || "18:00", city.tz), title: "سكينة قرآن · أذكار المساء", body: "حان وقت أذكار المساء. افتح سكينة وأكمل أذكارك.", url: "/#adhkar", tag: `sakina-adhkar-evening-${day}` });
+  if (adhkar.morning && adhkar.morning.enabled) events.push({ id: `adhkar:morning:${day}`, at: zonedEpoch(day, adhkar.morning.time || "07:00", city.tz),
+    title: en ? "Sakina · Morning adhkar" : "سكينة قرآن · أذكار الصباح",
+    body: en ? "It's time for the morning adhkar. Start your day remembering Allah." : "حان وقت أذكار الصباح. ابدأ يومك بذكر الله.",
+    url: en ? "/en/adhkar/morning/" : "/#adhkar", tag: `sakina-adhkar-morning-${day}`, lang: en ? "en" : "ar" });
+  if (adhkar.evening && adhkar.evening.enabled) events.push({ id: `adhkar:evening:${day}`, at: zonedEpoch(day, adhkar.evening.time || "18:00", city.tz),
+    title: en ? "Sakina · Evening adhkar" : "سكينة قرآن · أذكار المساء",
+    body: en ? "It's time for the evening adhkar. Open Sakina and finish your adhkar." : "حان وقت أذكار المساء. افتح سكينة وأكمل أذكارك.",
+    url: en ? "/en/adhkar/evening/" : "/#adhkar", tag: `sakina-adhkar-evening-${day}`, lang: en ? "en" : "ar" });
   const maghrib = cleanTime(timings && timings.Maghrib);
   events.push(...kahfEvents(prefs, day, city.tz, maghrib ? zonedEpoch(day, maghrib, city.tz) : 0, state));
   if (prefs.wird && prefs.wird.enabled) {
-    const en = prefs.lang === "en";
     events.push({ kind: "soft", id: `wird:${day}`, at: zonedEpoch(day, cleanTime(prefs.wird.time) || "08:00", city.tz),
       title: en ? "Sakina · Your daily wird" : "سكينة قرآن · وردك اليومي",
       body: en ? "It's time for today's Quran wird. Open your weekly plan and read today's portion."

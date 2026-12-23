@@ -48,8 +48,7 @@ ar_num = lambda n: str(n).translate(AR_DIGITS)  # noqa: E731
 
 # Pages that keep the generic og-image.jpg (no per-page card).
 GENERIC = {"about", "contact", "editorial-policy", "privacy", "sitemap",
-           "sources", "terms", "why-sakina", "memorization-quiz",
-           "weekly-wird", "progress"}
+           "sources", "terms", "why-sakina"}
 
 HUB_CARDS = {
     "surahs": ("سور القرآن الكريم", "سور القرآن الكريم",
@@ -72,6 +71,14 @@ HUB_CARDS = {
                            "سور وآيات من السنة · استماع مع مؤقت للنوم", "۞"),
     "ramadan": ("رمضان", "رمضان في سكينة",
                 "مواعيد السحور والإفطار · خطة ختمة القرآن", "۞"),
+    "memorization-quiz": ("اختبار الحفظ", "اختبار حفظ القرآن الكريم",
+                          "أكمل الآية · الآية التالية · المتشابهات", "۞"),
+    "weekly-wird": ("الورد الأسبوعي", "الورد الأسبوعي للقرآن",
+                    "خطة قراءة وحفظ · ورد يومي · تذكير", "۞"),
+    "progress": ("تقدمي", "تقدمي في القرآن",
+                 "الورد والاختبار والأذكار في مكان واحد", "۞"),
+    "tasbih": ("السبحة الإلكترونية", "سبحة إلكترونية وعدّاد تسبيح",
+               "هدف ٣٣ أو ١٠٠ · تسبيح ما بعد الصلاة · اهتزاز", "۞"),
 }
 
 
@@ -284,7 +291,7 @@ def main() -> int:
     for path, (eyebrow, title, sub, badge) in sorted(card_map.items()):
         img = render(font, eyebrow, title, sub, badge)
         out = ROOT / og_relpath(path)
-        img.save(out, "WEBP", quality=62, method=6)
+        img.save(out, "WEBP", quality=76, method=6)
         total += out.stat().st_size
     # Remove orphans from renamed/removed pages.
     wanted = {og_relpath(p) for p in card_map}

@@ -49,12 +49,14 @@
     share: "شارك بطاقة الورد", whatsapp: "واتساب",
     reminder: "تذكير الورد اليومي", progress: "تقدمي",
     cardTitle: "الورد الأسبوعي للقرآن الكريم",
-    cardText: function (done, pct) { return "وردي الأسبوعي: أنجزت " + done + " من ٧ أيام (" + pct + "٪) مع سكينة قرآن"; },
-    streakLine: function (n) { return "سلسلة " + n + " يوم"; },
-    doneLine: function (done) { return "أنجزت " + done + " من ٧ أيام"; },
+    cardText: function (done, pct) { return "وردي الأسبوعي: أنجزت " + num(done) + " من ٧ أيام (" + num(pct) + "٪) مع سكينة قرآن"; },
+    streakLine: function (n) { return "سلسلة " + num(n) + " يوم"; },
+    doneLine: function (done) { return "أنجزت " + num(done) + " من ٧ أيام"; },
     shared: "تمت المشاركة.", downloaded: "نُزّلت البطاقة صورة PNG — أرسلها أينما شئت، ومنها واتساب."
   };
 
+  var ARD = "٠١٢٣٤٥٦٧٨٩";
+  function num(n) { return EN ? String(n) : String(n).replace(/\d/g, function (d) { return ARD[d]; }); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function dstr(d) { return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
@@ -151,7 +153,7 @@
   function renderSetup() {
     var juzOpts = "";
     for (var j = 1; j <= 30; j++)
-      juzOpts += '<option value="' + j + '"' + (j === 1 ? " selected" : "") + ">" + j + "</option>";
+      juzOpts += '<option value="' + j + '"' + (j === 1 ? " selected" : "") + ">" + num(j) + "</option>";
     root.innerHTML =
       '<div class="quiz-card"><p class="quiz-label">' + T.pick + "</p>" +
       '<div class="quiz-chips" role="radiogroup" aria-label="' + esc(T.pick) + '">' +
@@ -186,7 +188,7 @@
       return "<strong>" + esc(EN ? p.surah[2] : p.surah[1]) + '</strong> · <a href="' +
         href + '">' + T.readSurah + "</a>";
     }
-    return "<strong>" + T.pages + " " + p.from + "–" + p.to + '</strong> · <a href="' +
+    return "<strong>" + T.pages + " " + num(p.from) + "–" + num(p.to) + '</strong> · <a href="' +
       (EN ? "/en/mushaf/" : "/mushaf/") + "?page=" + p.from + '">' + T.open + "</a>";
   }
 
@@ -199,28 +201,28 @@
     var counter = wird.counter[today] || 0;
     root.innerHTML =
       '<div class="quiz-card quiz-welcome wird-head"><div class="wird-ring" role="img" aria-label="' +
-      pct + '% ' + esc(T.ofWeek) + '"><svg viewBox="0 0 80 80" width="80" height="80">' +
+      num(pct) + (EN ? "% " : "٪ ") + esc(T.ofWeek) + '"><svg viewBox="0 0 80 80" width="80" height="80">' +
       '<circle cx="40" cy="40" r="34" class="wird-ring-bg"/>' +
       '<circle cx="40" cy="40" r="34" class="wird-ring-fg" stroke-dasharray="' + circ +
       '" stroke-dashoffset="' + (circ * (1 - pct / 100)) + '"/></svg>' +
       "<strong>" + pct + "%</strong></div><div>" +
       '<p class="quiz-hello">' + T.today + "</p><p>" + portionHtml(todayP) + "</p>" +
       '<p class="quiz-ref">' + T.planLabel + ": " + esc(planLabel(wird.kind)) +
-      (wird.kind === "surahs" ? "" : " · " + T.fromPage + " " + wird.startPage) +
-      " · <strong>" + streakNow() + "</strong> " + T.streak + "</p></div></div>" +
+      (wird.kind === "surahs" ? "" : " · " + T.fromPage + " " + num(wird.startPage)) +
+      " · <strong>" + num(streakNow()) + "</strong> " + T.streak + "</p></div></div>" +
       '<div class="quiz-card"><p class="quiz-label">' + T.week + '</p><div class="wird-week">' +
       ps.map(function (p) {
         var isToday = p.date === today, isDone = !!wird.done[p.date];
         return '<button type="button" class="wird-day' + (isDone ? " is-done" : "") +
           (isToday ? " is-today" : "") + '" data-date="' + p.date + '" aria-pressed="' + isDone +
           '"><span>' + T.dayNames[p.day] + "</span><small>" +
-          (p.surah ? esc(EN ? p.surah[2] : p.surah[1]) : p.from + "–" + p.to) +
+          (p.surah ? esc(EN ? p.surah[2] : p.surah[1]) : num(p.from) + "–" + num(p.to)) +
           "</small><b>" + (isDone ? "✓" : "") + "</b></button>";
       }).join("") + "</div>" +
       '<button type="button" class="quiz-start" id="wirdDone">' +
       (wird.done[today] ? T.undone : T.done) + "</button>" +
       '<div class="quiz-actions"><button type="button" class="quiz-repeat" id="wirdCounter">' +
-      T.counter + ': <strong id="wirdCounterN">' + counter + "</strong></button>" +
+      T.counter + ': <strong id="wirdCounterN">' + num(counter) + "</strong></button>" +
       '<button type="button" class="quiz-repeat" id="wirdReset">' + T.reset + "</button></div>" +
       '<div class="quiz-actions"><button type="button" class="quiz-repeat" id="wirdNew">' +
       T.newWeek + '</button><button type="button" class="quiz-repeat" id="wirdChange">' +
@@ -245,7 +247,7 @@
     document.getElementById("wirdCounter").addEventListener("click", function () {
       wird.counter[today] = (wird.counter[today] || 0) + 1;
       save(wird);
-      document.getElementById("wirdCounterN").textContent = wird.counter[today];
+      document.getElementById("wirdCounterN").textContent = num(wird.counter[today]);
     });
     document.getElementById("wirdReset").addEventListener("click", function () {
       wird.counter[today] = 0; save(wird);

@@ -61,17 +61,17 @@
     score: "نتيجتك", loading: "جارٍ التحميل…", error: "تعذّر تحميل النص. تحقق من الاتصال وحاول مجددًا.",
     repeat: "عدّاد التكرار", share: "شارك بطاقة النتيجة", whatsapp: "واتساب", of: "من", surah: "سورة", ayah: "الآية",
     dueTitle: "مراجعة مستحقة اليوم", dueNone: "لا مراجعة مستحقة اليوم.",
-    dueStart: "ابدأ المراجعة", upcoming: function (n, d) { return n + " في قائمة مراجعتك — أقربها " + d + "."; },
-    dueCount: function (n) { return n + " للمراجعة"; },
+    dueStart: "ابدأ المراجعة", upcoming: function (n, d) { return num(n) + " في قائمة مراجعتك — أقربها " + num(d) + "."; },
+    dueCount: function (n) { return num(n) + " للمراجعة"; },
     srsNote: "أخطاؤك تعود بجدول متباعد: بعد يوم، ثم ٣، ٧، ١٤، ٣٠ يومًا. الإجابة الصحيحة تقدّمها، والخطأ يعيدها إلى الغد.",
     backTomorrow: "ستعود غدًا للمراجعة.",
-    backIn: function (d) { return "المراجعة القادمة بعد " + d + (d === 1 ? " يوم." : " أيام."); },
+    backIn: function (d) { return "المراجعة القادمة بعد " + num(d) + (d === 1 ? " يوم." : " أيام."); },
     mastered: "أتقنتها — خرجت من قائمة المراجعة.",
     reviewSession: "جلسة مراجعة",
     cardTitle: "اختبار حفظ القرآن الكريم",
-    cardText: function (s, t) { return "نتيجتي " + s + "/" + t + " في اختبار حفظ القرآن على سكينة"; },
-    streakLine: function (n) { return "سلسلة " + n + " يوم"; },
-    dueLine: function (n) { return n + " مستحقة للمراجعة"; },
+    cardText: function (s, t) { return "نتيجتي " + num(s) + "/" + num(t) + " في اختبار حفظ القرآن على سكينة"; },
+    streakLine: function (n) { return "سلسلة " + num(n) + " يوم"; },
+    dueLine: function (n) { return num(n) + " مستحقة للمراجعة"; },
     shared: "تمت المشاركة.", downloaded: "نُزّلت البطاقة صورة PNG — أرسلها أينما شئت، ومنها واتساب."
   };
   var GOAL = 10;
@@ -80,6 +80,12 @@
   var session = null;
 
   function pad(n) { return (n < 10 ? "0" : "") + n; }
+  var ARD = "٠١٢٣٤٥٦٧٨٩";
+  function num(n) { return EN ? String(n) : String(n).replace(/\d/g, function (d) { return ARD[d]; }); }
+  function scrollToQuiz() {
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    try { root.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" }); } catch (e) {}
+  }
   function fmt(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
   function today() { return fmt(new Date()); }
   function dayNum(s) {
@@ -395,7 +401,7 @@
         " · " + T.dueCount(due.length) + '</p><ul class="quiz-due-list">' +
         due.slice(0, 5).map(function (m) {
           return "<li>" + T.surah + " " + esc(surahLabel(m.s)) + " · " + T.ayah + " " +
-            (m.a + 1) + " <small>(" + esc(modeLabel(m.mode)) + ")</small></li>";
+            num(m.a + 1) + " <small>(" + esc(modeLabel(m.mode)) + ")</small></li>";
         }).join("") + "</ul>" +
         (due.length > 5 ? '<p class="quiz-ref">+ ' + (due.length - 5) + "</p>" : "") +
         '<p class="quiz-ref">' + T.srsNote + "</p>" +
@@ -413,9 +419,9 @@
     var p = state.prefs;
     root.innerHTML =
       '<div class="quiz-card quiz-welcome"><p class="quiz-hello">' + T.welcome + '</p>' +
-      '<div class="quiz-stats"><span><strong>' + state.streak + '</strong> ' + T.streak + '</span>' +
-      '<span><strong>' + state.best + '</strong> ' + T.best + "</span></div>" +
-      '<div class="quiz-goal"><span>' + T.goal + ": " + state.dayCount + " / " + GOAL + " " + T.questions + "</span>" +
+      '<div class="quiz-stats"><span><strong>' + num(state.streak) + '</strong> ' + T.streak + '</span>' +
+      '<span><strong>' + num(state.best) + '</strong> ' + T.best + "</span></div>" +
+      '<div class="quiz-goal"><span>' + T.goal + ": " + num(state.dayCount) + (EN ? " / " : " من ") + num(GOAL) + " " + T.questions + "</span>" +
       '<div class="quiz-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div></div></div>' +
       dueHtml +
       '<div class="quiz-card"><p class="quiz-label">' + T.scope + "</p>" + chips("scope", T.scopes, p.scope) +
@@ -477,6 +483,7 @@
 
   function nextQuestion() {
     root.innerHTML = '<div class="quiz-card"><p class="quiz-loading">' + T.loading + "</p></div>";
+    scrollToQuiz();
     var forced = session.queue.length ? session.queue.shift() : null;
     makeQuestion(session.scope, session.mode, forced, session.bounds).then(renderQuestion).catch(function () {
       root.innerHTML = '<div class="quiz-card"><p>' + T.error + '</p>' +
@@ -488,7 +495,7 @@
   function renderQuestion(q) {
     var pct = Math.round(session.i / session.total * 100);
     root.innerHTML =
-      '<div class="quiz-card"><div class="quiz-progress"><span>' + (session.i + 1) + " / " + session.total + "</span>" +
+      '<div class="quiz-card"><div class="quiz-progress"><span>' + num(session.i + 1) + " / " + num(session.total) + "</span>" +
       (session.review ? '<span class="quiz-review-tag">' + T.reviewSession + "</span>" : "") +
       '<div class="quiz-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div></div>' +
       '<p class="quiz-q">' + esc(q.q) + "</p>" +
@@ -539,7 +546,7 @@
     var fb = root.querySelector(".quiz-feedback");
     var ref = q.occList ? (EN ? "Appears in: " : "وردت في: ") + q.occList
       : T.surah + " " + (EN ? SURAH_EN[q.meta.s - 1] : (q.data ? q.data.name : SURAH_AR[q.meta.s - 1])) +
-        " · " + T.ayah + " " + (q.meta.a + 1);
+        " · " + T.ayah + " " + num(q.meta.a + 1);
     fb.innerHTML = '<p class="' + (ok ? "quiz-ok" : "quiz-no") + '">' +
       (ok ? T.correct : T.wrong + ' <span lang="ar" dir="rtl">' + esc(q.answer) + "</span>") +
       '</p><p class="quiz-ref">' + esc(ref) + "</p>" +
@@ -550,7 +557,7 @@
       (session.i + 1 >= session.total ? T.finish : T.next) + "</button></div>";
     var n = 0;
     document.getElementById("quizRepeat").addEventListener("click", function () {
-      document.getElementById("quizRepeatN").textContent = ++n;
+      document.getElementById("quizRepeatN").textContent = num(++n);
     });
     document.getElementById("quizNext").addEventListener("click", function () {
       session.i++;
@@ -585,13 +592,14 @@
   }
 
   function renderResult() {
+    scrollToQuiz();
     var pct = Math.round(session.score / session.total * 100);
     var due = dueMistakes().length;
     var opts = cardOpts();
     var wa = "https://wa.me/?text=" + encodeURIComponent(opts.text);
     root.innerHTML =
       '<div class="quiz-card quiz-result"><p class="quiz-label">' + T.score + "</p>" +
-      '<p class="quiz-score">' + session.score + " / " + session.total + "</p>" +
+      '<p class="quiz-score">' + num(session.score) + " / " + num(session.total) + "</p>" +
       '<div class="quiz-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' +
       '<p class="quiz-review">' + (due ? T.dueCount(due) + ". " : "") + T.srsNote + "</p>" +
       '<img class="quiz-card-preview" id="quizCardPreview" alt="' + esc(T.share) + '" hidden>' +

@@ -33,6 +33,8 @@ jobs:
         run: python scripts/build_surah_text.py --check
       - name: Check app share map matches registries
         run: python scripts/build_share_map.py --check
+      - name: Check Ramadan static city cards and share tags
+        run: python scripts/ramadan_qa.py
       - name: Run static SEO checks
         run: python scripts/seo_qa.py
       - name: Check duplicate structured data

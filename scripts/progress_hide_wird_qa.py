@@ -9,12 +9,22 @@ layer (stubbed at SakinaPWA.syncPushPreferences — this proves the client
 hands the preference to the push-sync layer, NOT that a real push
 arrives; VAPID/cron delivery still needs a real-device test).
 
+Every wait is bounded (10s default, 15s navigation, 180s watchdog) and
+off-origin requests are aborted, so a failure reports the step and the
+page state instead of hanging. Headless Chromium reports notification
+permission "denied" even after grant_permissions, which made the save
+flow stop before the sync layer and this script wait out its full
+timeout; the permission is therefore stubbed to "granted" for the save
+step, like the push-sync layer itself.
+
     python3 scripts/progress_hide_wird_qa.py
 """
 from __future__ import annotations
 
 import functools
 import http.server
+import os
+import signal
 import threading
 from pathlib import Path
 
@@ -40,6 +50,13 @@ def static_checks() -> None:
 
 
 def main() -> None:
+    # Backstop: never hang a terminal/CI job; fail with a clear message.
+    def watchdog(signum, frame):
+        print("FAIL: progress_hide_wird_qa exceeded its 180s watchdog; "
+              "a step above did not finish (see last printed step).", flush=True)
+        os._exit(2)
+    signal.signal(signal.SIGALRM, watchdog)
+    signal.setitimer(signal.ITIMER_REAL, 180)
     static_checks()
     from playwright.sync_api import sync_playwright
 
@@ -63,14 +80,26 @@ def main() -> None:
                 raise
             browser = pw.chromium.launch(
                 executable_path=str(cands[-1]), args=["--no-sandbox"])
+        def local_only(route):
+            # Abort analytics/push/AlAdhan etc.: this QA is about local
+            # state, and a slow external request must not hang it.
+            if route.request.url.startswith(base) or route.request.url.startswith(("data:", "blob:")):
+                route.continue_()
+            else:
+                route.abort()
+
         ctx = browser.new_context()
+        ctx.route("**/*", local_only)
         ctx.grant_permissions(["notifications"], origin=base)
         page = ctx.new_page()
+        page.set_default_timeout(10000)
+        page.set_default_navigation_timeout(15000)
         page.on("pageerror", lambda e: errors.append(str(e)))
 
         # ---- 5) Hide-ayah review, Arabic mushaf page 1 (Al-Fatiha, 7 ayahs)
-        page.goto(base + "/mushaf/?page=1")
-        page.wait_for_selector("#mrHide")
+        page.goto(base + "/mushaf/?page=1", wait_until="domcontentloaded")
+        page.wait_for_selector("#mrMore")
+        page.click("#mrMore")
         page.click("#mrHide")
         page.wait_for_selector("#mrHidePanel .mr-ayah")
         ayahs = page.locator("#mrHidePanel .mr-ayah")
@@ -99,6 +128,7 @@ def main() -> None:
         page.locator("#mrHidePanel .mr-ayah").first.click()
         page.click("#mrHidePanel .mr-hide-none")
         assert page.locator("#mrHidePanel .mr-ayah.is-shown").count() == 0
+        page.click("#mrMore")
         page.click("#mrHide")
         assert page.locator("#mrHidePanel").is_hidden()
         assert page.locator("#mushafReader.mr-hide-mode").count() == 0
@@ -106,8 +136,9 @@ def main() -> None:
               f"page-turn reset ({n2} ayahs p2), toggle off OK")
 
         # ---- 5b) English labels
-        page.goto(base + "/en/mushaf/?page=1")
-        page.wait_for_selector("#mrHide")
+        page.goto(base + "/en/mushaf/?page=1", wait_until="domcontentloaded")
+        page.wait_for_selector("#mrMore")
+        page.click("#mrMore")
         assert "Hide ayahs" in page.inner_text("#mrHide")
         page.click("#mrHide")
         page.wait_for_selector("#mrHidePanel .mr-ayah")
@@ -116,7 +147,7 @@ def main() -> None:
         print("hide-ayah en: labels OK")
 
         # ---- 6) Progress dashboard, seeded Arabic state
-        page.goto(base + "/progress/")
+        page.goto(base + "/progress/", wait_until="domcontentloaded")
         page.evaluate("""() => {
           const now = new Date();
           const pad = n => String(n).padStart(2, '0');
@@ -145,7 +176,7 @@ def main() -> None:
           localStorage.setItem('sakina:reminders', JSON.stringify({
             enabled: true, wird: {enabled: true, time: '06:30'}}));
         }""")
-        page.reload()
+        page.reload(wait_until="domcontentloaded")
         page.wait_for_selector(".prog-card")
         text = page.inner_text("#progressApp")
         for needle in ("٥", "أيام متتالية", "٤/١٠", "٢ من ٧", "أنجزت ورد اليوم",
@@ -156,9 +187,12 @@ def main() -> None:
 
         # ---- 6b) English empty state (fresh context)
         ctx2 = browser.new_context()
+        ctx2.route("**/*", local_only)
         page2 = ctx2.new_page()
+        page2.set_default_timeout(10000)
+        page2.set_default_navigation_timeout(15000)
         page2.on("pageerror", lambda e: errors.append(str(e)))
-        page2.goto(base + "/en/progress/")
+        page2.goto(base + "/en/progress/", wait_until="domcontentloaded")
         page2.wait_for_selector(".prog-card")
         text2 = page2.inner_text("#progressApp")
         for needle in ("My Quran Progress" if False else "Weekly wird",
@@ -170,12 +204,19 @@ def main() -> None:
 
         # ---- 4) Wird reminder modal: opt-in default off, chosen time
         # saved locally and handed to the push-sync layer.
-        page.goto(base + "/progress/")
+        page.goto(base + "/progress/", wait_until="domcontentloaded")
         page.mouse.down(); page.mouse.up()  # trigger deferred runtime load
-        page.wait_for_function("!!window.SakinaReminders", timeout=15000)
+        page.wait_for_function(
+            "!!window.SakinaReminders && !!(window.SakinaPWA && "
+            "window.SakinaPWA.syncPushPreferences)", timeout=15000)
         page.evaluate("""() => {
           window.__synced = null;
-          if (window.SakinaPWA) window.SakinaPWA.syncPushPreferences =
+          // Headless Chromium says "denied" even after grant_permissions;
+          // stub the permission (not the save flow) so saving can proceed.
+          Object.defineProperty(Notification, "permission",
+                                { get: () => "granted" });
+          Notification.requestPermission = async () => "granted";
+          window.SakinaPWA.syncPushPreferences =
             async p => { window.__synced = p; return true; };
         }""")
         page.click("#progReminderBtn")
@@ -185,8 +226,20 @@ def main() -> None:
         assert page.input_value("[data-wird-time]") == "06:30"
         page.fill("[data-wird-time]", "05:45")
         page.click("[data-save]")
-        page.wait_for_function(
-            "window.__synced && window.__synced.wird && window.__synced.wird.time === '05:45'")
+        try:
+            page.wait_for_function(
+                "window.__synced && window.__synced.wird && "
+                "window.__synced.wird.time === '05:45'", timeout=10000)
+        except Exception as exc:
+            state = page.evaluate("""() => ({
+              permission: Notification.permission,
+              synced: window.__synced,
+              saved: localStorage.getItem("sakina:reminders"),
+              status: (document.querySelector("[data-status]") || {}).textContent,
+            })""")
+            raise AssertionError(
+                f"wird save did not reach the push-sync layer in 10s; "
+                f"page state: {state}") from exc
         saved = page.evaluate(
             "JSON.parse(localStorage.getItem('sakina:reminders'))")
         assert saved["wird"] == {"enabled": True, "time": "05:45"}, saved
@@ -196,7 +249,7 @@ def main() -> None:
               "handed to sync layer, honest closed-app wording OK")
 
         # Default-off for a fresh device.
-        page2.goto(base + "/en/progress/")
+        page2.goto(base + "/en/progress/", wait_until="domcontentloaded")
         page2.mouse.down(); page2.mouse.up()
         page2.wait_for_function("!!window.SakinaReminders", timeout=15000)
         page2.click("#progReminderBtn")
@@ -208,6 +261,7 @@ def main() -> None:
 
         browser.close()
     server.shutdown()
+    signal.setitimer(signal.ITIMER_REAL, 0)
     assert not errors, errors
     print("ALL OK (note: real push delivery NOT proven by this QA)")
 
