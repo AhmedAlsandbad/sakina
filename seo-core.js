@@ -965,3 +965,18 @@
 })();
 
 })();
+/* Status bar follows the theme the person picked, not only the device setting (iPhone and Android,
+   also when Sakina is added to the home screen): one theme-color for both media queries. */
+(function syncThemeColor() {
+  const de = document.documentElement;
+  const metas = () => document.querySelectorAll('meta[name="theme-color"]');
+  const apply = () => {
+    const t = de.dataset.theme;
+    metas().forEach(m => {
+      if (!m.dataset.orig) m.dataset.orig = m.getAttribute("content") || "";
+      m.setAttribute("content", t === "dark" ? "#071512" : t === "light" ? "#f5efe0" : m.dataset.orig);
+    });
+  };
+  apply();
+  new MutationObserver(apply).observe(de, { attributes: true, attributeFilter: ["data-theme"] });
+})();

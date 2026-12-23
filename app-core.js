@@ -2932,7 +2932,7 @@ window.sakinaApp = {
 { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=f2da287a"; document.head.appendChild(l);
   const t = document.createElement("script"); t.src = "/sakina-tools.js?v=541356a7"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=23ca0fcb"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=d21e93d8"; h.async = true; document.head.appendChild(h); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
 { const s = document.createElement("script"); s.src = "/season.js?v=cf214e11"; s.async = true; document.head.appendChild(s); }
 
@@ -2988,4 +2988,20 @@ document.addEventListener("click", e => {
   scan();
   new MutationObserver(() => { clearTimeout(scan.t); scan.t = setTimeout(scan, 120); }).observe(document.body, { childList: true, subtree: true });
   setTimeout(() => document.querySelectorAll(".rv:not(.rv-in)").forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add("rv-in"); }), 4000);
+})();
+
+/* Status bar follows the theme the person picked, not only the device setting (iPhone and Android,
+   also when Sakina is added to the home screen): one theme-color for both media queries. */
+(function syncThemeColor() {
+  const de = document.documentElement;
+  const metas = () => document.querySelectorAll('meta[name="theme-color"]');
+  const apply = () => {
+    const t = de.dataset.theme;
+    metas().forEach(m => {
+      if (!m.dataset.orig) m.dataset.orig = m.getAttribute("content") || "";
+      m.setAttribute("content", t === "dark" ? "#071512" : t === "light" ? "#f5efe0" : m.dataset.orig);
+    });
+  };
+  apply();
+  new MutationObserver(apply).observe(de, { attributes: true, attributeFilter: ["data-theme"] });
 })();
