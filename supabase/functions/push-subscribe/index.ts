@@ -1,5 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.118.0";
+import webpush from "npm:web-push@3.6.7";
 
 const ALLOWED = new Set(["https://sakinaquran.net", "https://www.sakinaquran.net"]);
 const jsonHeaders = { "Content-Type": "application/json; charset=utf-8" };
@@ -82,6 +83,7 @@ Deno.serve(async (req: Request) => {
 
   let body: any;
   try { body = await req.json(); } catch { return new Response(JSON.stringify({ error: "invalid_json" }), { status: 400, headers: cors(origin) }); }
+  if (body?.action === "test") return testPush(origin, body?.endpoint);
   const s = body?.subscription;
   if (!s || typeof s.endpoint !== "string" || !s.endpoint.startsWith("https://") || !s.keys || typeof s.keys.p256dh !== "string" || typeof s.keys.auth !== "string") {
     return new Response(JSON.stringify({ error: "invalid_subscription" }), { status: 400, headers: cors(origin) });
@@ -129,6 +131,9 @@ async function health(origin: string | null) {
   const cfg = await db.from("push_server_config").select("vapid_public_key,vapid_private_key,vapid_subject,cron_secret").eq("id", "primary").maybeSingle();
   const enabled = await db.from("push_subscriptions").select("endpoint", { count: "exact", head: true }).eq("enabled", true);
   const newest = await db.from("push_subscriptions").select("updated_at").order("updated_at", { ascending: false }).limit(1).maybeSingle();
+  const countStatus = async (status: string) => { const r = await db.from("push_reminder_deliveries").select("subscription_id", { count: "exact", head: true }).eq("status", status); return r.error ? null : r.count ?? 0; };
+  const [reserved, sentCount, failedCount] = [await countStatus("reserved"), await countStatus("sent"), await countStatus("failed")];
+  const lastFail = await db.from("push_reminder_deliveries").select("reminder_key,error_text,created_at").eq("status", "failed").order("created_at", { ascending: false }).limit(1).maybeSingle();
   const last = await db.from("push_reminder_deliveries").select("sent_at").eq("status", "sent").order("sent_at", { ascending: false }).limit(1).maybeSingle();
   const c = cfg.data as Record<string, string> | null;
   const subject = c && typeof c.vapid_subject === "string" ? c.vapid_subject : "";
@@ -144,8 +149,44 @@ async function health(origin: string | null) {
     last_sent_at: last.data ? (last.data as Record<string, string>).sent_at || null : null,
     // How many devices are registered, and when the newest registered or refreshed: enough to see
     // whether a phone's registration reached the server, without any subscription data.
+    deliveries: { reserved, sent: sentCount, failed: failedCount },
+    // Kind of reminder (before the first ":") and the push service's answer, never the device.
+    last_failure: lastFail.error ? { error: `query ${lastFail.error.code || ""}` } : lastFail.data ? { kind: String((lastFail.data as any).reminder_key || "").split(":")[0], error: String((lastFail.data as any).error_text || "").slice(0, 160), at: (lastFail.data as any).created_at || null } : null,
     devices_enabled: enabled.error ? null : enabled.count ?? 0,
     newest_device_at: newest.data ? (newest.data as Record<string, string>).updated_at || null : null,
   };
   return new Response(JSON.stringify(out), { status: 200, headers: cors(origin) });
+}
+// POST {action:"test", endpoint}: sends one test notification to that registered device only,
+// at most once every 10 minutes, and says what the push service answered.
+async function testPush(origin: string | null, endpoint: unknown) {
+  const reply = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: cors(origin) });
+  if (typeof endpoint !== "string" || !endpoint.startsWith("https://") || endpoint.length > 2048) return reply({ ok: false, error: "invalid_endpoint" }, 400);
+  const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!supabaseUrl || !serviceKey) return reply({ ok: false, error: "server_config" }, 500);
+  const db = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
+  const { data: sub, error: subErr } = await db.from("push_subscriptions").select("id,endpoint,p256dh,auth,preferences").eq("endpoint", endpoint).maybeSingle();
+  if (subErr) return reply({ ok: false, error: "database_error", code: subErr.code || "" }, 500);
+  if (!sub) return reply({ ok: false, error: "not_registered" }, 404);
+  const { data: cfg, error: cfgErr } = await db.from("push_server_config").select("vapid_public_key,vapid_private_key,vapid_subject").eq("id", "primary").maybeSingle();
+  if (cfgErr || !cfg) return reply({ ok: false, error: "missing_config" }, 503);
+  const key = `test:${Math.floor(Date.now() / 600000)}`;
+  const { error: reserveErr } = await db.from("push_reminder_deliveries").insert({ subscription_id: sub.id, reminder_key: key, status: "reserved" });
+  if (reserveErr) return reply({ ok: false, error: reserveErr.code === "23505" ? "too_soon" : "database_error", code: reserveErr.code || "" }, reserveErr.code === "23505" ? 429 : 500);
+  const en = (sub.preferences as any)?.lang === "en";
+  const payload = JSON.stringify(en
+    ? { title: "Sakina · Test notification", body: "Notifications reach this device even while Sakina is closed.", url: "/en/", tag: "sakina-server-test", lang: "en", icon: "/icon-192.png", badge: "/icon-192.png" }
+    : { title: "سكينة قرآن · إشعار تجربة", body: "الإشعارات بتوصل للجهاز ده حتى وسكينة مقفول.", url: "/", tag: "sakina-server-test", lang: "ar", icon: "/icon-192.png", badge: "/icon-192.png" });
+  try {
+    webpush.setVapidDetails(cfg.vapid_subject, cfg.vapid_public_key, cfg.vapid_private_key);
+    const res = await webpush.sendNotification({ endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } }, payload, { TTL: 300, urgency: "high" });
+    await db.from("push_reminder_deliveries").update({ status: "sent", sent_at: new Date().toISOString(), error_text: null }).eq("subscription_id", sub.id).eq("reminder_key", key);
+    return reply({ ok: true, push_status: res?.statusCode || 201 });
+  } catch (e: any) {
+    const status = Number(e?.statusCode || e?.status || 0); const message = String(e?.body || e?.message || e).slice(0, 200);
+    await db.from("push_reminder_deliveries").update({ status: "failed", error_text: `${status} ${message}`.slice(0, 300) }).eq("subscription_id", sub.id).eq("reminder_key", key);
+    if (status === 404 || status === 410) await db.from("push_subscriptions").update({ enabled: false }).eq("id", sub.id);
+    return reply({ ok: false, error: "push_failed", push_status: status, push_error: message.slice(0, 120) }, 502);
+  }
 }
