@@ -1154,7 +1154,7 @@ async function ensureRecRadioLinks() {
     if (!reciterPool().length) await getJSON(API + "reciters?language=ar", "c:reciters", 24);
   } catch (e) {}
   const ok = buildRecRadioLinks();
-  if (ok) { if (RECITERS.length && $("#recList")) renderRecs(); if ($("#radList")) renderRadios(); enhanceHub(); if (curRec) syncRecRadio(curRec); }
+  if (ok) { if (RECITERS.length && $("#recList")) { renderShelf(); refreshShelves(); } if ($("#radList")) renderRadios(); enhanceHub(); if (curRec) syncRecRadio(curRec); }
   return ok;
 }
 /* the open reciter's own 24-hour radio, beside «متابعة القارئ», when mp3quran has one */
@@ -1535,7 +1535,7 @@ function recCard(r, sub) {
     : `<span class="rec-art typo" aria-hidden="true"><span class="typo-arch"></span><span class="typo-mono is-name">${esc(shortName(r.name))}</span><span class="typo-rule"></span></span>`;
   /* Mo, Dec 21: the whole card plays (bigger target than the old small
      circle); a separate arrow opens the reciter's page. */
-  return `<div class="rec-cell" role="listitem" style="--h:${avatarHue(r.id)}"><button class="rec-card" data-play-rec="${r.id}" aria-label="تشغيل ${esc(r.name)}">${art}<span class="rec-play-badge" aria-hidden="true">${IC.play}</span><b>${esc(r.name)}</b><small>${sub}</small></button><button class="rec-open" data-rec="${r.id}" aria-label="صفحة القارئ ${esc(r.name)} وكل السور">${IC.arrow}</button></div>`;
+  return `<div class="rec-cell" role="listitem" style="--h:${avatarHue(r.id)}"><button class="rec-card" data-play-rec="${r.id}" aria-label="تشغيل ${esc(r.name)}">${art}<span class="rec-play-badge" aria-hidden="true">${IC.play}</span><b>${esc(r.name)}</b><small>${sub}</small></button><span class="rec-acts"><button class="rec-open" data-rec="${r.id}" aria-label="صفحة القارئ ${esc(r.name)} وكل السور"><span class="rec-open-ic">${IC.arrow}</span><span class="rec-open-tx">المصحف</span></button>${RAD_BY_REC.has(r.id) ? `<button type="button" class="link-chip rec-radio" data-rec-radio="${RAD_BY_REC.get(r.id).id}" aria-label="تشغيل إذاعة ${esc(r.name)}"><span class="live-dot" aria-hidden="true"></span>الإذاعة</button>` : ""}</span></div>`;
 }
 /* Play a reciter straight from a card: their last surah if one was heard,
    else the first in their recording. Tapping the reciter already playing
@@ -1704,7 +1704,22 @@ $("#surahRail").onclick = e => {
 };
 function refreshShelves() {
   if (!RECITERS.length) return;
-  renderPicks(); renderContinueCard(); renderSurahShelf(); renderRecs();
+  renderPicks(); renderContinueCard(); renderSurahShelf(); renderRecs(); listifyRails();
+}
+/* Quran-tab shelves are lists one under another now (Dec 23): six rows, then «عرض الكل». */
+function listifyRails() {
+  document.querySelectorAll("#v-quran .rec-rail-cards, #v-quran .calm-rail").forEach(rail => {
+    const n = rail.children.length;
+    [...rail.children].forEach((c, i) => c.style.setProperty("--i", i % 6));
+    let more = rail.nextElementSibling && rail.nextElementSibling.classList.contains("rail-showall") ? rail.nextElementSibling : null;
+    if (n <= 6 || rail.classList.contains("rail-open")) { if (more) more.remove(); return; }
+    if (!more) {
+      more = document.createElement("button"); more.type = "button"; more.className = "rail-showall";
+      more.onclick = () => { rail.classList.add("rail-open"); more.remove(); track("shelf_show_all", { shelf: rail.id }); };
+      rail.after(more);
+    }
+    more.textContent = "عرض الكل (" + ard(n) + ")";
+  });
 }
 const rwKey = name => name.split(" - ")[0].replace(/^برواية\s+/, "").replace(/\s+/g, " ").replace(/\s*-[^-]*-\s*$/, "").trim();
 /* Type is everything after the first " - " (e.g. "القصر - المصحف المعلم",
@@ -1730,7 +1745,7 @@ INIT.quran = async () => {
       r.name = (NAME_FIX[r.name.replace(/\s+/g, " ").trim()] || r.name).replace(/\s+/g, " "); const t = tight(r.name); if (!REC_PHOTOS[r.id] && PHOTO_BY_NAME[t]) REC_PHOTOS[r.id] = PHOTO_BY_NAME[t]; r.fam = FAMOUS.findIndex(f => f.every(w => norm(r.name).split(" ").includes(norm(w)))); r.letter = sortKey(r.name)[0] || ""; });
     $("#recCount").textContent = ard(RECITERS.length) + " قارئ";
     $("#recSearch").placeholder = "ابحث عن قارئ أو سورة…";
-    renderShelf(); renderSurahShelf(); renderRecs();
+    renderShelf(); renderSurahShelf(); renderRecs(); listifyRails();
     linksReady = false; ensureRecRadioLinks();
     const last = store.get("lastRec", null);
     if (deepLink.reciter && RECITERS.some(x => x.id === deepLink.reciter)) {
@@ -1821,7 +1836,7 @@ $("#recList").onclick = e => {
   }
   const f = e.target.closest("[data-fav-kind]"); if (f) { toggleFavorite(f.dataset.favKind, f.dataset.favId); refreshShelves(); return; }
   const b = e.target.closest("[data-rec]"); if (b) { const r = RECITERS.find(x => x.id === +b.dataset.rec); if (r) track("reciter_select", { reciter: r.name, riwaya: "حفص عن عاصم" }); openReciter(+b.dataset.rec); } };
-$("#calmRail").onclick = e => { const pb = e.target.closest("[data-play-rec]"); if (pb) { quickPlayReciter(+pb.dataset.playRec, "calm_shelf"); return; }
+$("#calmRail").onclick = e => { const rr = e.target.closest("[data-rec-radio]"); if (rr) { playRadio(RADIOS.find(x => String(x.id) === rr.dataset.recRadio)); return; } const pb = e.target.closest("[data-play-rec]"); if (pb) { quickPlayReciter(+pb.dataset.playRec, "calm_shelf"); return; }
   const b = e.target.closest("[data-rec]"); if (!b) return;
   const r = RECITERS.find(x => x.id === +b.dataset.rec); if (r) track("reciter_select", { reciter: r.name, riwaya: "حفص عن عاصم", source: "calm_shelf" }); openReciter(+b.dataset.rec); };
 $("#recShelves").onclick = e => {
@@ -1831,6 +1846,8 @@ $("#recShelves").onclick = e => {
     if (item && window.sakinaResume && window.sakinaResume(item)) track("resume_listening", { item_name: item.title || "", source: "continue_card" });
     return;
   }
+  const rr = e.target.closest("[data-rec-radio]");
+  if (rr) { playRadio(RADIOS.find(x => String(x.id) === rr.dataset.recRadio)); return; }
   const pb = e.target.closest("[data-play-rec]");
   if (pb) { quickPlayReciter(+pb.dataset.playRec, pb.closest("#greatsShelf") ? "greats_shelf" : pb.closest("#pioneersShelf") ? "pioneers_shelf" : "picks_shelf"); return; }
   const b = e.target.closest("[data-rec]"); if (!b) return;

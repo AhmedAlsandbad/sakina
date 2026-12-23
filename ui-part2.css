@@ -1147,6 +1147,27 @@ html #stations .station-fav>.fav-btn{inset-block-start:50%!important;inset-block
 #v-radio .hub-act-radio{background:color-mix(in srgb,var(--gold) 14%,transparent)}
 #v-radio .hub-rail:not(.hub-open) .hub-row.hub-more{display:none}
 .hub-showall{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:var(--row-gap);border-radius:var(--row-r);border:1px dashed var(--rule);background:none;color:var(--gold);font:700 .9rem/1 var(--f-body);cursor:pointer}
+/* Quran-tab shelves (كبار القرّاء، الرعيل الأول، أحدث الإضافات، أصوات هادئة): rows one under another */
+html #v-quran :is(.rec-rail-cards,.calm-rail){display:flex!important;flex-direction:column;gap:var(--row-gap);overflow:visible!important;scroll-snap-type:none!important;margin:0!important;padding:0!important;-webkit-mask-image:none!important;mask-image:none!important}
+html #v-quran :is(.rec-rail-cards,.calm-rail):not(.rail-open)>.rec-cell:nth-child(n+7){display:none}
+html #v-quran :is(.rec-rail-cards,.calm-rail)>.rec-cell{flex:none!important;width:100%;display:flex;align-items:center;gap:8px;min-height:var(--row-h);padding:8px 10px;border-radius:var(--row-r);background:var(--panel);border:1px solid var(--rule)}
+html #v-quran .rec-cell>.rec-card{flex:1 1 auto;min-width:0;display:grid!important;grid-template-columns:52px 1fr;grid-template-rows:auto auto;grid-template-areas:"art name" "art sub";column-gap:12px;row-gap:2px;align-items:center;align-content:center;justify-items:start;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;min-height:52px;text-align:start}
+html #v-quran .rec-cell>.rec-card .rec-art{grid-area:art;width:52px!important;height:52px!important;aspect-ratio:1;border-radius:50%!important;overflow:hidden;margin:0!important}
+html #v-quran .rec-cell>.rec-card .rec-art img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+html #v-quran .rec-cell>.rec-card .rec-art.typo{display:grid;place-items:center;background:var(--panel-2)}
+html #v-quran .rec-cell>.rec-card .rec-art.typo :is(.typo-arch,.typo-rule){display:none}
+html #v-quran .rec-cell>.rec-card .rec-art .typo-mono{font-size:.78rem;line-height:1.15;text-align:center;padding:2px}
+html #v-quran .rec-cell>.rec-card>b{grid-area:name;font-size:.98rem;line-height:1.3;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+html #v-quran .rec-cell>.rec-card>small{grid-area:sub;font-size:.74rem;color:var(--dim);margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+html #v-quran .rec-cell>.rec-card .rec-play-badge{position:absolute!important;inset:auto!important;inset-block-end:0!important;inset-inline-start:34px!important;width:22px!important;height:22px!important;margin:0!important}
+html #v-quran .rec-cell .rec-acts{display:flex;gap:6px;flex:none;align-items:center}
+html #v-quran .rec-cell .rec-open{position:static!important;width:auto!important;height:auto!important;min-height:40px!important;padding:0 12px;border-radius:999px!important;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--rule))!important;background:transparent!important;color:var(--gold);font:700 .78rem/1 var(--f-body);display:inline-flex!important;align-items:center;gap:4px}
+html #v-quran .rec-cell .rec-open .rec-open-ic{display:none}
+.rec-open .rec-open-tx{display:none}
+html #v-quran .rec-cell .rec-open .rec-open-tx{display:inline}
+.rec-acts .link-chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--rule));background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--gold);font:700 .78rem/1 var(--f-body);cursor:pointer;white-space:nowrap}
+.rail-showall{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:var(--row-gap) 0 4px;border-radius:var(--row-r);border:1px dashed var(--rule);background:none;color:var(--gold);font:700 .9rem/1 var(--f-body);cursor:pointer}
+@media (max-width:380px){html #v-quran .rec-cell .rec-acts{flex-direction:column;gap:4px}html #v-quran .rec-cell .rec-open,.rec-acts .link-chip{min-height:34px}}
 /* the reciter ⇄ radio chips on list rows (radios list and the Quran tab) */
 .fav-row>.link-chip{margin-inline:4px;flex:none;align-self:center;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--rule));background:transparent;color:var(--gold);font:700 .78rem/1 var(--f-body);cursor:pointer;white-space:nowrap}
 .rec-radio-chip{margin-inline-start:6px}
