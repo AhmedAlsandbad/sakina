@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>ia3</title><pre id="o">loading</pre><script>
+const ids=[];for(let n=1;n<=114;n++){const p=String(n).padStart(3,"0");ids.push(n===6?p+"_20230307_20230307":n===42?p+"_20230307_202303":p+"_20230307");}
+ids.push("055_20191aaaaaaaaaaaaaaaaaaaaaa125");
+const out={};
+Promise.all(ids.map(id=>fetch("https://archive.org/metadata/"+id+"/files").then(r=>r.json()).then(d=>{out[id]=(d.result||[]).filter(x=>x.source==="original"&&/\.mp3$/i.test(x.name)).map(x=>encodeURIComponent(x.name));}).catch(e=>{out[id]="ERR"}))).then(()=>{document.getElementById("o").textContent="DONE"+btoa(JSON.stringify(out));});
+</script>
