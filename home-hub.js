@@ -42,7 +42,7 @@
     if (location.hash !== "#quran") location.hash = "#quran";
     var tries = 0;
     (function focus() {
-      var i = $("#recSearch"), v = $("#v-quran");
+      var i = $("#ayahQ") || $("#recSearch"), v = $("#v-quran");
       if (i && v && !v.hidden) { i.focus(); try { i.scrollIntoView({ block: "center" }); } catch (e) {} return; }
       if (++tries < 30) setTimeout(focus, 100);
     })();
@@ -53,6 +53,48 @@
       e.preventDefault(); t.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
+
+  /* «كمّل من آخر آية» (Mo, Dec 21): for someone coming back, one tap to the
+     last ayah they opened (tafsir / reading view) or the last mushaf page. */
+  document.addEventListener("sakina:ayahselect", function (e) {
+    var d = e.detail || {}; if (!d.surah || !d.ayah) return;
+    store.set("lastRead", { s: +d.surah, a: +d.ayah, t: Date.now() });
+    if (window.sakinaMarkDay) window.sakinaMarkDay();
+  });
+  (function resumeRead() {
+    /* index.html already shows «كمّل القراءة من صفحة N» before first paint;
+       when the last thing read was a specific ayah (tafsir or reading view),
+       point the same link at that ayah instead. */
+    var rr = document.getElementById("resumeRead"), last = store.get("lastRead", null);
+    if (!rr || !last || !last.s || !last.a || !NAMES[last.s - 1]) return;
+    rr.href = "/mushaf/?surah=" + last.s + "&ayah=" + last.a;
+    var copy = rr.querySelector("span:last-child");
+    if (copy) copy.innerHTML = 'كمّل من آخر آية: <b>سورة ' + esc(NAMES[last.s - 1]) + ' · ' + ard(last.a) + '</b>';
+    rr.hidden = false;
+    rr.addEventListener("click", function () { app.track && app.track("resume_reading", { from: "home" }); });
+  })();
+
+  /* «أيامك مع القرآن» (Mo, Dec 21 «اعملهم كلهم»): days in a row with a surah
+     heard, a mushaf page opened or an ayah read, plus the last 7 days. Shown
+     under the resume link only once there is at least one day. */
+  (function quranDays() {
+    var rr = document.getElementById("resumeRead"); if (!rr || document.getElementById("qdaysCard")) return;
+    var days = store.get("qdays", []); if (!Array.isArray(days) || !days.length) return;
+    var set = {}; days.forEach(function (k) { set[k] = 1; });
+    var key = function (d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+    var back = function (n) { var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - n); return d; };
+    var start = set[key(back(0))] ? 0 : (set[key(back(1))] ? 1 : -1), streak = 0;
+    if (start >= 0) while (set[key(back(start + streak))]) streak++;
+    var month = 0; for (var i = 0; i < 30; i++) if (set[key(back(i))]) month++;
+    var dayNames = ["أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"], dots = "";
+    for (var j = 6; j >= 0; j--) { var dd = back(j), on = !!set[key(dd)];
+      dots += '<span class="qd-dot' + (on ? " on" : "") + (j === 0 ? " today" : "") + '" title="' + dayNames[dd.getDay()] + '"><i></i><small>' + "حنثرخجس".charAt(dd.getDay()) + '</small></span>'; }
+    var head = streak > 1 ? ard(streak) + " أيام متتالية" : streak === 1 ? (start === 0 ? "اليوم الأول، واصل غدًا" : "واصل اليوم لتستمر السلسلة") : "ابدأ من اليوم";
+    var el = document.createElement("section");
+    el.id = "qdaysCard"; el.className = "qdays-card"; el.setAttribute("aria-label", "أيامك مع القرآن");
+    el.innerHTML = '<div class="qd-txt"><b>أيامك مع القرآن</b><span>' + head + ' · ' + ard(month) + ' من آخر ٣٠ يومًا</span></div><div class="qd-week" aria-hidden="true">' + dots + '</div>';
+    rr.insertAdjacentElement("afterend", el);
+  })();
 
   /* 3. Ayah of the day: a fixed list of short, self-contained ayat, one per day. */
   var AYAT = [[2,255],[2,152],[2,186],[2,286],[3,8],[3,139],[3,190],[9,51],[10,62],[13,28],[14,7],[16,97],[17,80],[18,10],[18,46],[20,25],[20,114],[21,87],[24,35],[25,74],[29,69],[33,41],[39,53],[40,60],[48,4],[51,56],[55,13],[57,4],[59,22],[93,5],[94,5],[2,45],[2,153],[2,201],[3,26],[3,200],[11,115],[15,99],[23,118],[26,80],[27,62],[35,15],[50,16],[14,40],[17,24],[21,107],[25,63],[65,3]];

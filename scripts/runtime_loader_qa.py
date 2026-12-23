@@ -58,7 +58,7 @@ index = read("index.html")
 # Every static $("#id") app-core touches must exist in index.html, except
 # retry buttons it injects itself.
 import re as _re
-_dynamic = {"ptRetry", "radRetry", "recRetry"}
+_dynamic = {"ptRetry", "radRetry", "recRetry", "shortcutsBtn", "shortcutsDlg"}  # the last two are built by app-core.js at runtime, guarded
 for _id in sorted(set(_re.findall(r'\$\("#([\w-]+)"\)', read("app-core.js"))) - _dynamic):
     if f'id="{_id}"' not in index:
         errors.append(f"app-core.js references #{_id} but index.html has no such element (boot crash risk)")

@@ -290,17 +290,54 @@
   }
 
   var Search = (function () {
-    var box, input, status, list, more, hits = [], shown = 0, timer = 0, data = null, lastQ = "";
+    var box, input, status, list, more, surahBox, hits = [], shown = 0, timer = 0, data = null, lastQ = "";
+    var normName = function (t) { return String(t || "").replace(/[\u064B-\u065F\u0670\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/^سوره\s+/, "").replace(/\s+/g, " ").trim(); };
+    function live() {
+      var q = input.value.trim(), view = $("#v-quran");
+      view.classList.toggle("q-searching", !!q);
+      var rs = $("#recSearch");
+      if (rs && rs.value !== q) { rs.value = q; rs.dispatchEvent(new Event("input", { bubbles: true })); }
+      var hb = $("#ayahHits"); if (hb) hb.hidden = !q;
+      /* surahs: by name (hamza and tashkeel ignored) or by number */
+      var names = (app.suwar && app.suwar()) || {}, nq = normName(q), out = [];
+      var num = +q.replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); });
+      if (q) for (var i = 1; i <= 114 && out.length < 6; i++) {
+        var nm = names[i]; if (!nm) continue;
+        if ((num && num === i) || (nq.length > 1 && normName(nm).indexOf(nq) === 0)) out.push(i);
+      }
+      if (q && out.length < 6 && nq.length > 2) for (var j = 1; j <= 114 && out.length < 6; j++) {
+        if (names[j] && out.indexOf(j) < 0 && normName(names[j]).indexOf(nq) > 0) out.push(j);
+      }
+      surahBox.hidden = !out.length;
+      surahBox.innerHTML = out.length ? '<div class="group-h">السور</div>' + out.map(function (n) {
+        return '<div class="qs-surah"><span class="qs-num">' + ard(n) + '</span><b>سورة ' + esc(names[n]) + '</b><button type="button" class="chip" data-sq="listen" data-s="' + n + '">استمع</button><button type="button" class="chip" data-sq="read" data-s="' + n + '">اقرأ</button></div>';
+      }).join("") : "";
+    }
     function mount() {
       var view = $("#v-quran"), entry = view && $(".mushaf-entry", view);
       if (!entry || $("#ayahSearch")) return;
-      box = html("section", "st-card qs");
-      box.id = "ayahSearch"; box.setAttribute("aria-label", "البحث في آيات القرآن");
-      box.innerHTML = '<div class="search">' + IC.search + '<input id="ayahQ" type="search" placeholder="ابحث في آيات القرآن: كلمة أو جزء من آية" autocomplete="off" enterkeyhint="search" aria-label="البحث في نص القرآن" aria-describedby="ayahQStatus"></div><p class="qs-status" id="ayahQStatus" aria-live="polite"></p><ol class="qs-list"></ol><button type="button" class="more qs-more" hidden>عرض المزيد</button>';
-      entry.parentNode.insertBefore(box, entry);
-      input = $("#ayahQ", box); status = $(".qs-status", box); list = $(".qs-list", box); more = $(".qs-more", box);
+      /* One search for the whole Quran screen (Mo, Dec 21): surahs, reciters
+         and ayahs from a single field at the top. Nothing shows under it
+         until something is typed. Reciter matches reuse the reciter list
+         (the old reciter field is hidden and fed from here). */
+      box = html("section", "qs qs-top");
+      box.id = "ayahSearch"; box.setAttribute("aria-label", "البحث في القرآن: سورة أو قارئ أو آية");
+      box.innerHTML = '<div class="search">' + IC.search + '<input id="ayahQ" type="search" placeholder="ابحث عن سورة أو قارئ أو آية" autocomplete="off" enterkeyhint="search" aria-label="ابحث عن سورة أو قارئ أو آية" aria-describedby="ayahQStatus"></div><div class="qs-surahs" hidden></div>';
+      view.insertBefore(box, view.firstElementChild && view.firstElementChild.nextElementSibling);
+      var hitsBox = html("section", "qs qs-hits");
+      hitsBox.id = "ayahHits"; hitsBox.hidden = true; hitsBox.setAttribute("aria-label", "الآيات");
+      hitsBox.innerHTML = '<div class="group-h">الآيات</div><p class="qs-status" id="ayahQStatus" aria-live="polite"></p><ol class="qs-list"></ol><button type="button" class="more qs-more" hidden>عرض المزيد</button>';
+      view.appendChild(hitsBox);
+      input = $("#ayahQ", box); status = $(".qs-status", hitsBox); list = $(".qs-list", hitsBox); more = $(".qs-more", hitsBox);
+      surahBox = $(".qs-surahs", box);
       input.addEventListener("focus", prime, { once: true });
-      input.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(go, 280); });
+      input.addEventListener("input", function () { live(); clearTimeout(timer); timer = setTimeout(go, 280); });
+      surahBox.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-sq]"); if (!b) return;
+        var n = +b.dataset.s;
+        if (b.dataset.sq === "listen") { app.playSurah(n); track("unified_search_pick", { kind: "surah_listen", surah: n }); }
+        else { Mushaf.openAt("surah=" + n); track("unified_search_pick", { kind: "surah_read", surah: n }); }
+      });
       input.addEventListener("keydown", function (e) { if (e.key === "Enter") { clearTimeout(timer); go(); input.blur(); } });
       more.onclick = function () { render(30); };
       list.addEventListener("click", act);
@@ -311,15 +348,17 @@
       if (q === lastQ) return; lastQ = q;
       list.innerHTML = ""; more.hidden = true; hits = []; shown = 0;
       if (!q) { status.textContent = ""; return; }
-      if (!queryRe(q, false)) { status.textContent = "اكتب حرفين على الأقل."; return; }
+      if (!queryRe(q, false)) { status.textContent = ""; $("#ayahHits").hidden = true; return; }
       status.textContent = "جارٍ البحث…";
       prime();
       quran().then(function (d) {
         data = d; buildIndex(d);
         if (input.value.trim() !== q) return;
         hits = runSearch(q);
+        var other = !surahBox.hidden || !!document.querySelector("#recList [data-rec]");
+        if (!hits.length) $("#ayahHits").hidden = other;
         status.textContent = hits.length ? (hits.length === 1 ? "آية واحدة" : ard(hits.length) + " آية") + " فيها «" + q + "»"
-          : "لم نجد «" + q + "». جرّب كلمة أقصر، أو اكتبها بلا همزات وتشكيل.";
+          : "لم نجد «" + q + "» في السور أو القرّاء أو الآيات. جرّب كلمة أقصر، أو اكتبها بلا همزات وتشكيل.";
         render(30);
         track("ayah_search", { query: q.slice(0, 40), results: hits.length });
       }).catch(function () { status.textContent = "تعذّر تحميل نص القرآن. تحقّق من الاتصال وحاول مرة أخرى."; lastQ = ""; });
@@ -839,7 +878,7 @@
     function loadCard() {
       if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
       return new Promise(function (res, rej) {
-        var sc = document.createElement("script"); sc.src = "/verse-card.js?v=c62047f5"; sc.async = true;
+        var sc = document.createElement("script"); sc.src = "/verse-card.js?v=1c55f27a"; sc.async = true;
         sc.onload = function () { window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card")); }; sc.onerror = rej;
         document.head.appendChild(sc);
       });
@@ -870,12 +909,62 @@
     var bar = $(".st-tafsir-acts", panel);
     if (!bar) {
       bar = html("div", "st-tafsir-acts qs-acts");
-      bar.innerHTML = '<button type="button" class="chip" data-act="listen">استمع من هنا</button><button type="button" class="chip" data-act="memo">كرّر للحفظ</button><button type="button" class="chip" data-act="share">صورة للمشاركة</button>';
+      bar.innerHTML = '<button type="button" class="chip" data-act="words" aria-expanded="false">كلمة بكلمة</button><button type="button" class="chip" data-act="listen">استمع من هنا</button><button type="button" class="chip" data-act="memo">كرّر للحفظ</button><button type="button" class="chip" data-act="share">صورة للمشاركة</button>';
       var txt = $("#tafsirText", panel); panel.insertBefore(bar, txt ? txt.nextSibling : null);
-      bar.addEventListener("click", function (ev) { var b = ev.target.closest("[data-act]"); if (b) ayahAction(b.dataset.act, +bar.dataset.s, +bar.dataset.a); });
+      bar.addEventListener("click", function (ev) {
+        var b = ev.target.closest("[data-act]"); if (!b) return;
+        if (b.dataset.act === "words") { Words.toggle(panel, b, +bar.dataset.s, +bar.dataset.a); return; }
+        ayahAction(b.dataset.act, +bar.dataset.s, +bar.dataset.a);
+      });
     }
     bar.dataset.s = d.surah; bar.dataset.a = d.ayah;
+    Words.close(panel);
   });
+
+  /* Word by word (Quran.com API): tap a word to hear it (audio.qurancdn.com)
+     and see how it is read in Latin letters and its meaning in English.
+     Quran.com has no Arabic word meanings, so the English stays labelled. */
+  var Words = (function () {
+    var cache = {}, audio = null;
+    function close(panel) {
+      var box = $(".wbw", panel); if (box) box.remove();
+      var b = $('[data-act="words"]', panel); if (b) b.setAttribute("aria-expanded", "false");
+    }
+    function toggle(panel, btn, s, a) {
+      if ($(".wbw", panel)) { close(panel); return; }
+      btn.setAttribute("aria-expanded", "true");
+      var box = html("div", "wbw", '<p class="wbw-note dim">جارٍ تحميل الكلمات…</p>');
+      btn.parentNode.after(box);
+      var key = s + ":" + a;
+      (cache[key] ? Promise.resolve(cache[key]) :
+        fetch("https://api.quran.com/api/v4/verses/by_key/" + key + "?words=true&word_fields=text_uthmani")
+          .then(function (r) { if (!r.ok) throw Error("wbw"); return r.json(); })
+          .then(function (d) { cache[key] = (d.verse && d.verse.words || []).filter(function (w) { return w.char_type_name === "word"; }); return cache[key]; }))
+        .then(function (words) {
+          if (!box.isConnected) return;
+          box.innerHTML = '<div class="wbw-words" role="list">' + words.map(function (w, i) {
+            return '<button type="button" class="wbw-w" role="listitem" data-i="' + i + '" lang="ar">' + esc(w.text_uthmani || w.text || "") + "</button>";
+          }).join("") + '</div><p class="wbw-out" aria-live="polite"><span class="dim">اضغط أي كلمة تسمع نطقها وتشوف معناها.</span></p><small class="dim wbw-src">الكلمات ونطقها: Quran.com</small>';
+          box.querySelector(".wbw-words").addEventListener("click", function (ev) {
+            var b = ev.target.closest(".wbw-w"); if (!b) return;
+            var w = words[+b.dataset.i]; if (!w) return;
+            box.querySelectorAll(".wbw-w").forEach(function (x) { x.classList.toggle("on", x === b); });
+            var tr = w.transliteration && w.transliteration.text, mean = w.translation && w.translation.text;
+            box.querySelector(".wbw-out").innerHTML = '<b lang="ar">' + esc(w.text_uthmani || "") + "</b>" +
+              (tr ? ' <span class="wbw-tr" lang="en" dir="ltr">' + esc(tr) + "</span>" : "") +
+              (mean ? '<span class="wbw-mean">المعنى بالإنجليزية: <span lang="en" dir="ltr">' + esc(mean) + "</span></span>" : "");
+            if (w.audio_url) {
+              if (!audio) audio = new Audio();
+              audio.src = "https://audio.qurancdn.com/" + w.audio_url;
+              audio.play().catch(function () {});
+            }
+            track("word_by_word", { surah: s, ayah: a });
+          });
+        })
+        .catch(function () { if (box.isConnected) box.innerHTML = '<p class="wbw-note dim">تعذّر تحميل الكلمات الآن. تحقق من الاتصال وجرّب تاني.</p>'; });
+    }
+    return { toggle: toggle, close: close };
+  })();
 
   /* =========================================================
      Offline surahs: the listener saves a surah on purpose and it plays
