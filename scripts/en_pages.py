@@ -1106,9 +1106,8 @@ def prayer_prerender(slug: str, city: str):
     wd = WEEKDAY_EN[g.weekday()]
     times = {k: _to12_en(today["timings"][k]) for k in PRAYER_EN}
     listing = ", ".join(f"{k} {times[k]}" for k in PRAYER_EN)
-    title = fit((f"Prayer Times in {city} Today, {wd} {dmy} | Sakina",
-                 f"Prayer Times in {city} Today, {dmy} | Sakina",
-                 f"Prayer Times in {city} Today, {dm} | Sakina"), 60)
+    # fixed title, date stays on the page (same rule as the Arabic pages, Dec 23)
+    title = fit((f"Prayer Times in {city} | Sakina", f"Prayer Times in {city}"), 60)
     desc = fit((f"Prayer times in {city} today, {wd} {dmy}: {listing}, with sunrise, qibla and this month's table.",
                 f"Prayer times in {city} today, {dmy}: {listing}, with sunrise and qibla direction.",
                 f"Prayer times in {city} today: {listing}."), 160)
@@ -1566,21 +1565,26 @@ def build_misc(ctx: Ctx) -> list[dict]:
                                 462, 482, 503, 522, 542, 562, 582]))
     pages.append(make_page(
         ctx, path="en/ramadan", alt="ramadan",
-        title="Ramadan: Suhoor & Iftar Times and Khatma Plan | Sakina",
-        description="Today's imsak and iftar times in Dubai, Cairo, Riyadh and more, Ramadan adhkar, and a Quran khatma plan kept on your device. No account.",
+        title="Ramadan 1448 Timetable and Khatma Plan | Sakina",
+        description="Today's prayer times in Dubai, Cairo and Riyadh, the Ramadan 1448 timetable with imsak and iftar for every day, Ramadan adhkar and a khatma plan.",
         h1="Ramadan on Sakina",
-        intro="<p>Suhoor and iftar times for your city, a simple plan to finish the Quran in the month "
+        intro="<p>Today's prayer times, the Ramadan timetable for your city, a simple plan to finish the Quran in the month "
               "that keeps your progress on your device with no account, and Ramadan adhkar and duas.</p>",
         body=('<div id="ramadanApp">'
-              '<section class="box rm-times"><h2>Suhoor and iftar times today</h2>'
+              '<section class="box rm-times"><h2>Today\'s prayer times</h2>'
+              '<p class="rm-lead">These are today\'s prayer times only. Imsak and iftar for every day of Ramadan are in the '
+              '<a href="#rmImsakBox">Ramadan timetable</a> below.</p>'
               '<div id="rmCitiesStatic"></div>'
               '<div class="rm-city"><label for="rmCity">City</label>'
               '<select id="rmCity"><option value="dubai">Dubai</option></select></div>'
-              '<div class="muted" id="rmStatus">Loading today\'s times…</div>'
+              '<div class="muted" id="rmStatus">Loading today\'s prayer times…</div>'
               '<div class="times" id="rmTimes"></div>'
-              '<p class="muted">Imsak is shown ten minutes before Fajr as a precaution; fasting begins at dawn. '
-              'Times may differ by a minute or two from the official calendar or your local mosque.</p>'
+              '<p class="muted">Times may differ by a minute or two from the official calendar or your local mosque.</p>'
               '<p><a id="rmCityLink" href="/en/prayer-times/dubai/">Full prayer times in Dubai</a></p></section>'
+              '<section class="box rm-imsak" id="rmImsakBox"><h2>Ramadan 1448 AH timetable</h2>'
+              '<p class="muted">Ramadan is expected to begin on Monday 8 February 2027 by the Umm al-Qura calendar, '
+              'subject to the moon sighting. Imsak is ten minutes before Fajr as a precaution; fasting begins at dawn. '
+              'The table follows the city you picked above.</p><div id="rmImsak"></div></section>'
               '<section class="box"><h2>Ramadan khatma plan</h2>'
               '<div class="rm-plan" role="group" aria-label="Number of khatmas">'
               '<button type="button" data-plan="1" aria-pressed="true">One khatma · a juz a day</button>'

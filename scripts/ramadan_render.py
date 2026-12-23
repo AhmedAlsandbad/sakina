@@ -63,20 +63,32 @@ def card(slug: str, entry: dict, meta: dict, en: bool) -> str:
     g = Date.fromisoformat(entry["date"])
     h, t = today["hijri"], today["timings"]
     imsak = minus10(t["Fajr"])
+    # Before Ramadan these are plain prayer times for today, so they carry prayer names, not
+    # «الإمساك»/«الإفطار» (Dec 23, Ahmed: keep «مواقيت النهارده» apart from «إمساكية رمضان»).
+    fasting = RAMADAN_START <= g <= RAMADAN_END
     if en:
         name = meta["city_en"]
         method = meta["aladhan_method"]["name_en"]
-        slots = [("Imsak", imsak), ("Fajr", t["Fajr"]),
-                 ("Iftar (Maghrib)", t["Maghrib"]), ("Isha", t["Isha"])]
+        slots = ([("Imsak", imsak), ("Fajr", t["Fajr"]),
+                  ("Iftar (Maghrib)", t["Maghrib"]), ("Isha", t["Isha"])] if fasting else
+                 [("Fajr", t["Fajr"]), ("Sunrise", t.get("Sunrise", "")),
+                  ("Maghrib", t["Maghrib"]), ("Isha", t["Isha"])])
+        slots = [x for x in slots if x[1]]
         date_line = (f"{WEEKDAY_EN[g.weekday()]} {g.day} {GREG_EN[g.month - 1]} {g.year} · "
                      f"{h['day']} {h['month_en']} {h['year']} AH (Umm al-Qura calendar)")
         times_html = "".join(
             f'<div class="time" data-p="{k.split(" ")[0]}"><b>{k}</b><span>{to12_en(v)}</span></div>'
             for k, v in slots)
-        text = (f"Suhoor & iftar times in {name} today ({g.day} {GREG_EN[g.month - 1]}): "
-                f"Imsak {to12_en(imsak)}, Fajr {to12_en(t['Fajr'])}, "
-                f"Iftar {to12_en(t['Maghrib'])}, Isha {to12_en(t['Isha'])}. "
-                f"Ramadan times and khatma plan on Sakina:\n{share_url(slug, en)}")
+        if fasting:
+            text = (f"Suhoor & iftar times in {name} today ({g.day} {GREG_EN[g.month - 1]}): "
+                    f"Imsak {to12_en(imsak)}, Fajr {to12_en(t['Fajr'])}, "
+                    f"Iftar {to12_en(t['Maghrib'])}, Isha {to12_en(t['Isha'])}. "
+                    f"Ramadan timetable and khatma plan on Sakina:\n{share_url(slug, en)}")
+        else:
+            text = (f"Today's prayer times in {name} ({g.day} {GREG_EN[g.month - 1]}): "
+                    f"Fajr {to12_en(t['Fajr'])}, Maghrib {to12_en(t['Maghrib'])}, "
+                    f"Isha {to12_en(t['Isha'])}. The Ramadan 1448 timetable and khatma plan "
+                    f"are on Sakina:\n{share_url(slug, en)}")
         wa_label, full_label = "Share on WhatsApp", f"Full prayer times in {name}"
         full_href = f"/en/prayer-times/{slug}/"
         method_line = f"Method: {method} · {meta['timezone']}"
@@ -84,20 +96,28 @@ def card(slug: str, entry: dict, meta: dict, en: bool) -> str:
         name = meta["name_ar"]
         method = prayer_render.METHOD_AR[entry["method"]]
         ard, to12 = prayer_render.ard, prayer_render.to12
-        slots = [("الإمساك", imsak), ("الفجر", t["Fajr"]),
-                 ("الإفطار (المغرب)", t["Maghrib"]), ("العشاء", t["Isha"])]
+        slots = ([("Imsak", "الإمساك", imsak), ("Fajr", "الفجر", t["Fajr"]),
+                  ("Maghrib", "الإفطار (المغرب)", t["Maghrib"]), ("Isha", "العشاء", t["Isha"])]
+                 if fasting else
+                 [("Fajr", "الفجر", t["Fajr"]), ("Sunrise", "الشروق", t.get("Sunrise", "")),
+                  ("Maghrib", "المغرب", t["Maghrib"]), ("Isha", "العشاء", t["Isha"])])
+        slots = [x for x in slots if x[2]]
         date_line = (f"{prayer_render.WEEKDAY_AR[g.weekday()]} {ard(g.day)} "
                      f"{prayer_render.GREG_AR[g.month - 1]} {ard(g.year)} م · "
                      f"{ard(h['day'])} {h['month_ar']} {ard(h['year'])} هـ (تقويم أم القرى)")
-        keys = ["Imsak", "Fajr", "Maghrib", "Isha"]
         times_html = "".join(
             f'<div class="time" data-p="{k}"><b>{n}</b><span>{to12(v)}</span></div>'
-            for k, (n, v) in zip(keys, slots))
-        text = (f"مواعيد السحور والإفطار في {name} اليوم ({ard(g.day)} "
-                f"{prayer_render.GREG_AR[g.month - 1]}): الإمساك {to12(imsak)}، "
-                f"الفجر {to12(t['Fajr'])}، الإفطار {to12(t['Maghrib'])}، "
-                f"العشاء {to12(t['Isha'])}. مواعيد رمضان وخطة الختمة في سكينة:\n"
-                f"{share_url(slug, en)}")
+            for k, n, v in slots)
+        dm = f"{ard(g.day)} {prayer_render.GREG_AR[g.month - 1]}"
+        if fasting:
+            text = (f"مواعيد الإمساك والإفطار في {name} النهارده ({dm}): الإمساك {to12(imsak)}، "
+                    f"الفجر {to12(t['Fajr'])}، الإفطار {to12(t['Maghrib'])}، "
+                    f"العشاء {to12(t['Isha'])}. إمساكية رمضان وخطة الختمة في سكينة:\n"
+                    f"{share_url(slug, en)}")
+        else:
+            text = (f"مواقيت الصلاة النهارده في {name} ({dm}): الفجر {to12(t['Fajr'])}، "
+                    f"المغرب {to12(t['Maghrib'])}، العشاء {to12(t['Isha'])}. "
+                    f"وإمساكية رمضان ١٤٤٨ وخطة الختمة في سكينة:\n{share_url(slug, en)}")
         wa_label, full_label = "شارك واتساب", f"مواقيت الصلاة كاملة في {name}"
         full_href = f"/prayer-times/{slug}/"
         method_line = f"طريقة الحساب: {method} · {meta['timezone']}"
@@ -125,10 +145,12 @@ def expected_line(today: Date, en: bool) -> str:
     if en:
         return (f'<p class="muted">Ramadan 1448 AH is expected on Monday 8 February 2027 '
                 f'({days} days from today) by the Umm al-Qura calendar, subject to the '
-                f'moon sighting. The cards show today\'s times until then.</p>')
+                f'moon sighting. Until then these cards are today\'s prayer times; the Ramadan '
+                f'timetable (imsak and iftar for every day of the month) is below.</p>')
     return (f'<p class="muted">رمضان ١٤٤٨ هـ متوقّع يوم الاثنين ٨ فبراير ٢٠٢٧ '
             f'(بعد {prayer_render.ard(days)} يومًا من اليوم) بحسب تقويم أم القرى، '
-            f'والبداية المؤكدة بثبوت رؤية الهلال. الكروت تعرض مواعيد اليوم حتى ذلك الحين.</p>')
+            f'والبداية المؤكدة بثبوت رؤية الهلال. لحد ما يبدأ، الكروت دي مواقيت الصلاة النهارده، '
+            f'وإمساكية رمضان (الإمساك والإفطار لكل أيام الشهر) تحت.</p>')
 
 
 def block(stored: dict, meta: dict, en: bool) -> str:

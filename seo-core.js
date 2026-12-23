@@ -306,7 +306,7 @@
 
   if (/^\/ramadan\/?$/.test(location.pathname) && document.getElementById("ramadanApp")) {
     const s = document.createElement("script");
-    s.src = "/ramadan.js?v=42f25da5";
+    s.src = "/ramadan.js?v=5a81a0e0";
     s.defer = true;
     document.head.appendChild(s);
     const c = document.createElement("script");
@@ -840,6 +840,29 @@
           fetch("https://api.alquran.cloud/v1/ayah/" + key + "/ar.muyassar").then(r => r.json()).then(d => { tafsirMem[key] = (d && d.data && d.data.text) || ""; show(tafsirMem[key]); }).catch(() => {}); }
       }
     };
+    /* Whole-surah al-Muyassar on the page itself (Dec 23): loads once when the section opens. */
+    const tafBox = EN ? null : document.querySelector(".surah-tafsir-details");
+    if (tafBox) {
+      const list = tafBox.querySelector(".surah-tafsir-list"), st = tafBox.querySelector(".surah-tafsir-status");
+      let loaded = false;
+      const loadTafsir = () => {
+        if (loaded || !tafBox.open) return; loaded = true;
+        st.textContent = "جارٍ تحميل التفسير…";
+        fetch("https://api.alquran.cloud/v1/surah/" + (+tafBox.dataset.surah) + "/ar.muyassar").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+          const ays = (d && d.data && d.data.ayahs) || []; if (!ays.length) throw new Error("empty");
+          list.innerHTML = "";
+          ays.forEach(x => { const li = document.createElement("li"); li.id = "tafsir-" + x.numberInSurah;
+            const b = document.createElement("a"); b.className = "tafsir-ref"; b.href = "#ayah-" + x.numberInSurah; b.textContent = "الآية " + ard(x.numberInSurah);
+            li.appendChild(b); li.appendChild(document.createTextNode(" " + x.text)); list.appendChild(li);
+            tafsirMem[surahNum + ":" + x.numberInSurah] = x.text; });
+          st.textContent = "";
+          track("surah_tafsir_open");
+        }).catch(() => { loaded = false; st.innerHTML = 'تعذّر تحميل التفسير دلوقتي. <button type="button" class="link-btn" data-taf-retry>حاول تاني</button>';
+          const rb = st.querySelector("[data-taf-retry]"); if (rb) rb.onclick = loadTafsir; });
+      };
+      tafBox.addEventListener("toggle", loadTafsir);
+      if (location.hash === "#tafsir") { tafBox.open = true; loadTafsir(); }
+    }
     const fromHash = () => {
       let id = ""; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
       const t = id && document.getElementById(id);

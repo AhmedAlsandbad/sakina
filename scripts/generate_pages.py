@@ -153,7 +153,24 @@ def render_surah_text(content: dict, number: int) -> str:
         '<p class="muted">النص القرآني بالرسم العثماني برواية حفص عن عاصم، '
         'مصدره <a href="https://tanzil.net/" target="_blank" rel="noopener noreferrer">'
         'مشروع تنزيل (Tanzil Project)</a>، منشور برخصة المشاع الإبداعي '
-        'CC BY 3.0 دون تغيير في النص.</p></section>')
+        'CC BY 3.0 دون تغيير في النص.</p></section>'
+        + render_surah_tafsir(s, number))
+
+
+def render_surah_tafsir(s: dict, number: int) -> str:
+    """A visible al-Muyassar section on the surah page itself (Dec 23, Ahmed's audit: the
+    tafsir only showed after tapping an ayah). seo-core.js loads the text when it opens."""
+    name = esc(s["name_ar"])
+    return (
+        f'<section class="box surah-tafsir" id="tafsir"><h2>تفسير سورة {name} (التفسير الميسّر)</h2>'
+        f'<p>معنى آيات سورة {name} بكلام قريب وواضح، آية آية، من التفسير الميسّر. '
+        'وتقدر تضغط على أي آية في النص فوق عشان يظهر تفسيرها تحتها على طول.</p>'
+        f'<details class="surah-tafsir-details" data-surah="{number}">'
+        f'<summary>اعرض تفسير الآيات ({ar_num(s["ayah_count"])} {ayah_word(s["ayah_count"])})</summary>'
+        '<p class="muted surah-tafsir-status" aria-live="polite"></p>'
+        '<ol class="surah-tafsir-list"></ol></details>'
+        '<p class="muted">التفسير الميسّر من إعداد نخبة من العلماء، مجمع الملك فهد لطباعة المصحف '
+        'الشريف، ويتحمّل من خدمة Al Quran Cloud لما تفتح القسم.</p></section>')
 
 
 def render_surah_fadl(content: dict, slug: str) -> str:
@@ -801,7 +818,16 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
     if not en:
         main_html = FACTS_RE.sub(lambda m: m.group(0).translate(AR_DIGITS), main_html)
     if main_html.count("</h1>") == 1:
-        main_html = main_html.replace("</h1>", "</h1>" + (SHARE_ROW_EN if en else SHARE_ROW), 1)
+        share = SHARE_ROW_EN if en else SHARE_ROW
+        t = main_html.find('id="times"')
+        end = main_html.find("</section>", t) if t >= 0 else -1
+        if end >= 0:
+            # prayer city pages: people come for the times, so the times come first and the
+            # share row follows them (Dec 23 design review)
+            end += len("</section>")
+            main_html = main_html[:end] + share.replace('class="seo-share"', 'class="seo-share seo-share-after"', 1) + main_html[end:]
+        else:
+            main_html = main_html.replace("</h1>", "</h1>" + share, 1)
         main_html = add_surah_cta(main_html, page["path"], en)
         main_html = add_surah_find(main_html, page["path"], en)
     return ("\n".join(head) + "\n" + assets + extra + "</head>\n"

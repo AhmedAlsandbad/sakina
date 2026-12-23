@@ -219,3 +219,12 @@ html body.mr-immersive .mr .mr-bar,body.mr-immersive .mr-bar{margin-inline:auto!
 .mr-share-btn{flex:none;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--gold);font:700 .92rem/1 var(--f-body);cursor:pointer}
 .mr-share-btn:disabled{opacity:.55;cursor:default}
 .mr-share-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* Dec 23: at 390px the tools row was wider than the screen and «المزيد» sat outside it
+   (layout check: row 453px in 370px). On phones the five tools share the width equally,
+   icon over a label that may wrap, so «المزيد» is always on screen. */
+@media(max-width:639px){
+  body:not(.mr-immersive) .mr-bar{flex-wrap:nowrap;overflow:visible;gap:6px}
+  body:not(.mr-immersive) .mr-bar>button{flex:1 1 0;min-width:0;max-width:none;flex-direction:column;gap:3px;
+    padding:7px 2px;min-height:58px;font-size:.76rem;line-height:1.15;white-space:normal;text-align:center;border-radius:16px}
+  body:not(.mr-immersive) .mr-bar>button svg{width:20px;height:20px}
+}

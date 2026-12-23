@@ -34,9 +34,17 @@ def main() -> int:
             today = next(d for d in entry["days"] if d["date"] == entry["date"])
             t = today["timings"]
             fmt = ramadan_render.to12_en if en else prayer_render.to12
-            for label, value in (("imsak", ramadan_render.minus10(t["Fajr"])),
-                                 ("fajr", t["Fajr"]), ("iftar", t["Maghrib"]),
-                                 ("isha", t["Isha"])):
+            fasting = entry["date"] >= ramadan_render.RAMADAN_START.isoformat()
+            slots = (("fajr", t["Fajr"]), ("maghrib", t["Maghrib"]), ("isha", t["Isha"]))
+            if fasting:
+                slots += (("imsak", ramadan_render.minus10(t["Fajr"])),)
+            else:
+                # before Ramadan the cards are today's prayer times, never imsak/iftar (Dec 23)
+                card = page.split(f'data-city="{slug}"', 1)[-1].split("</article>", 1)[0]
+                for word in (("Imsak", "Iftar") if en else ("الإمساك", "الإفطار")):
+                    if word in card:
+                        errors.append(f"{rel}: {slug} card says {word} before Ramadan")
+            for label, value in slots:
                 if fmt(value) not in page:
                     errors.append(f"{rel}: {slug} {label} {fmt(value)} missing from HTML")
             if f'data-city="{slug}"' not in page:
@@ -46,6 +54,8 @@ def main() -> int:
         marker = "expected on Monday 8 February 2027" if en else "متوقّع يوم الاثنين ٨ فبراير ٢٠٢٧"
         if entry["date"] < "2027-02-08" and marker not in page:
             errors.append(f"{rel}: expected-Ramadan label missing")
+        if 'id="rmImsak"' not in page or 'id="rmImsakBox"' not in page:
+            errors.append(f"{rel}: Ramadan timetable section missing")
         if "Umm al-Qura" not in page and "أم القرى" not in page:
             errors.append(f"{rel}: Umm al-Qura label missing")
     js = (ROOT / "ramadan.js").read_text(encoding="utf-8")

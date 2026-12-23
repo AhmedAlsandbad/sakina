@@ -67,11 +67,10 @@ def city_parts(city: str, entry: dict) -> dict:
 
 
 def title(p: dict) -> str:
+    # A fixed title (Dec 23, Ahmed's ask): a date in the title made the search result look old
+    # the next day. The date stays on the page itself and in the description.
     c = p["city"]
-    return fit([f"مواقيت الصلاة في {c} اليوم {p['wd']} {p['dmy']}{BRAND}",
-                f"مواقيت الصلاة في {c} اليوم {p['dmy']}{BRAND}",
-                f"مواقيت الصلاة في {c} اليوم {p['dm']}{BRAND}",
-                f"مواقيت الصلاة في {c} اليوم {p['dm']}"], 60)
+    return fit([f"مواقيت الصلاة في {c}{BRAND}", f"مواقيت الصلاة في {c}"], 60)
 
 
 def description(p: dict) -> str:

@@ -33,8 +33,13 @@ jobs:
           python -m http.server 8000 > /tmp/http.log 2>&1 &
           sleep 2
           python scripts/ui_click_qa.py --base http://127.0.0.1:8000 --out ui-click-qa.json --pages "${{ inputs.pages }}"
+      - name: Phone layout check (buttons off screen at 390px)
+        if: always()
+        run: python scripts/ui_layout_qa.py --base http://127.0.0.1:8000 --out ui-layout-qa.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ui-click-qa
-          path: ui-click-qa.json
+          path: |
+            ui-click-qa.json
+            ui-layout-qa.json
