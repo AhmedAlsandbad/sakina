@@ -31,7 +31,7 @@ FIND_JS = r"""
     const s = getComputedStyle(el); if (s.visibility === "hidden" || s.display === "none" || +s.opacity === 0) return false;
     for (let p = el; p; p = p.parentElement) { if (p.hidden || getComputedStyle(p).display === "none") return false; } return true; };
   const els = [...document.querySelectorAll('button, [role="button"], summary, input[type="checkbox"], input[type="radio"]')]
-    .filter(el => !el.disabled && el.getAttribute("aria-disabled") !== "true" && vis(el));
+    .filter(el => !el.disabled && el.getAttribute("aria-disabled") !== "true" && vis(el) && !(el.tagName === "INPUT" && el.closest("label")));
   const seen = new Map(); const out = [];
   els.forEach((el, i) => {
     const label = (el.getAttribute("aria-label") || el.innerText || el.title || el.id || el.className || el.tagName).trim().replace(/\s+/g, " ").slice(0, 60);
@@ -48,10 +48,14 @@ FIND_JS = r"""
 
 ARM_JS = r"""
 () => {
-  window.__qa = { m: 0, url: location.href, y: scrollY, play: 0, open: 0 };
-  new MutationObserver(l => { window.__qa.m += l.length; }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true });
-  document.querySelectorAll("audio,video").forEach(a => a.addEventListener("play", () => window.__qa.play++));
-  const op = window.open; window.open = (...a) => { window.__qa.open++; return null; };
+  // phase "base": note every node the page changes by itself; phase "click": count only other changes
+  window.__qa = { m: 0, url: location.href, y: scrollY, play: 0, open: 0, phase: "base", noise: new Set() };
+  const inNoise = n => { for (let p = n; p; p = p.parentNode) if (window.__qa.noise.has(p)) return true; return false; };
+  new MutationObserver(l => { for (const r of l) {
+    if (window.__qa.phase === "base") { window.__qa.noise.add(r.target); continue; }
+    if (!inNoise(r.target)) window.__qa.m++;
+  } }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true });
+  window.open = () => { window.__qa.open++; return null; };
   try { const P = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { window.__qa.play++; return P.call(this).catch(() => {}); }; } catch (e) {}
 }
 """
@@ -96,8 +100,7 @@ def main():
                         continue
                     # what the page changes by itself (timers, rotating dhikr) is not the click's doing
                     page.evaluate(ARM_JS); time.sleep(SETTLE)
-                    base = page.evaluate("() => window.__qa.m")
-                    page.evaluate("() => { window.__qa.m = 0; }")
+                    page.evaluate("() => { window.__qa.phase = 'click'; window.__qa.m = 0; }")
                     pages_before = len(ctx.pages)
                     page.locator(f'[data-qa-idx="{match["idx"]}"]').first.click(timeout=3000)
                     time.sleep(SETTLE)
@@ -109,7 +112,7 @@ def main():
                     st = page.evaluate("() => window.__qa ? { m: window.__qa.m, url: location.href, y: scrollY, play: window.__qa.play, open: window.__qa.open, y0: window.__qa.y, u0: window.__qa.url } : null")
                     if st is None:
                         continue  # page reloaded itself
-                    if st["m"] <= base and st["url"] == st["u0"] and abs(st["y"] - st["y0"]) < 2 and not st["play"] and not st["open"]:
+                    if st["m"] == 0 and st["url"] == st["u0"] and abs(st["y"] - st["y0"]) < 2 and not st["play"] and not st["open"]:
                         report["dead"].append({"page": path, **b})
                 except Exception as e:
                     msg = str(e)
