@@ -374,7 +374,7 @@
     el.innerHTML = `
       <div class="sakina-reminder-card">
         <div class="sakina-reminder-head">
-          <img src="/icon.svg?v=6" width="48" height="48" alt="">
+          <img src="/icon.svg?v=7" width="48" height="48" alt="">
           <div class="sakina-reminder-title"><h2>${T("تنبيهات الصلاة والأذكار", "Prayer and adhkar reminders")}</h2><p>${T("اختر ما تريد أن يذكّرك به سكينة على هذا الجهاز.", "Choose what Sakina reminds you about on this device.")}</p></div>
           <button type="button" class="sakina-reminder-close" aria-label="${T("إغلاق", "Close")}">${IC.close}</button>
         </div>

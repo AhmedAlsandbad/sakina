@@ -1273,3 +1273,6 @@ html.sakina-ramadan-theme .ramadan-home,html.sakina-ramadan-theme .season-card{b
 #pTimes .p-bell svg{width:17px;height:17px}
 #pTimes .p-bell[aria-pressed="true"]{color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent)}
 #pTimes .p-bell[aria-pressed="true"] svg{fill:currentColor;fill-opacity:.25}
+/* Wordmark (2026-12-23): the word سكينة drawn as an open mushaf, coloured by the theme gold */
+.logo .logo-wm{display:block;height:54px;width:auto;color:var(--gold);overflow:visible}
+@media (max-width:480px){.logo .logo-wm{height:50px}}

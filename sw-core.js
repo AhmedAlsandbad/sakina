@@ -1,5 +1,5 @@
 // Sakina Quran service worker: app shell, Web Push and reminder checks.
-const V = "sakina-89d8a581";
+const V = "sakina-bb11268f";
 // Runtime and font caches keep their names across releases so a deploy does not wipe them.
 const RT = "sakina-rt";
 const RT_MAX = 150;
@@ -16,24 +16,24 @@ const SHELL = [
   "/offline.html",
   "/app.bundle.css?v=6311c8d9",
   "/seo.bundle.css?v=7d44c698",
-  "/ui-part2.css?v=0841d5e1",
+  "/ui-part2.css?v=4d0f0a47",
   "/data.js?v=6f34d5f1",
-  "/app.js?v=8582067f",
-  "/app-core.js?v=a94752e7",
-  "/app-loader.js?v=a1d8f0a6",
-  "/seo.js?v=d325ca64",
-  "/seo-core.js?v=ae1d52f0",
+  "/app.js?v=de33393d",
+  "/app-core.js?v=aa892cdf",
+  "/app-loader.js?v=46f49f35",
+  "/seo.js?v=74e06a01",
+  "/seo-core.js?v=96fb0d28",
   "/analytics.js?v=11a73d1b",
-  "/pwa.js?v=05730c54",
-  "/reminders.js?v=bd1f94bc",
+  "/pwa.js?v=aa98def4",
+  "/reminders.js?v=000f0dcf",
   "/push-config.js?v=15781e39",
   "/fonts/readex-pro-400-arabic.woff2?v=60d93182",
   "/fonts/aref-ruqaa-700-arabic-subset.woff2?v=c608881c",
   "/manifest.webmanifest",
-  "/icon.svg?v=6",
-  "/favicon.svg?v=4",
+  "/icon.svg?v=7",
+  "/favicon.svg?v=5",
   "/badge-96.png",
-  "/icon-192.png?v=6"
+  "/icon-192.png?v=7"
 ];
 
 // Install-time icons (icon-512, maskable, apple-touch) are deliberately not precached:

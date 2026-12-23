@@ -1,30 +1,34 @@
 {
   "/apple-touch-icon.png": {
-    "v": "5",
-    "sha": "75357556"
+    "v": "6",
+    "sha": "e9e9bbed"
   },
   "/favicon.ico": {
-    "v": "5",
-    "sha": "d6b9ae5e"
+    "v": "6",
+    "sha": "3a7cadaf"
   },
   "/favicon.svg": {
-    "v": "4",
-    "sha": "60b9cf0f"
+    "v": "5",
+    "sha": "7909c933"
   },
   "/icon-192.png": {
-    "v": "6",
-    "sha": "32cce829"
+    "v": "7",
+    "sha": "647fbd37"
   },
   "/icon-512.png": {
-    "v": "6",
-    "sha": "9bc82666"
+    "v": "7",
+    "sha": "1f9b80ac"
   },
   "/icon-maskable-512.png": {
-    "v": "5",
-    "sha": "ea4d3a00"
+    "v": "6",
+    "sha": "b3e7998f"
   },
   "/icon.svg": {
-    "v": "6",
-    "sha": "408444fa"
+    "v": "7",
+    "sha": "7909c933"
+  },
+  "/logo-wordmark.svg": {
+    "v": "1",
+    "sha": "15235714"
   }
 }
