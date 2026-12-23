@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>ia</title><pre id="o">loading</pre><script>
+const ids=[];for(let n=1;n<=114;n++){const p=String(n).padStart(3,"0");ids.push(n===6?p+"_20230307_20230307":n===42?p+"_20230307_202303":p+"_20230307");}
+const out={};let bad=[];
+Promise.all(ids.map((id,i)=>fetch("https://archive.org/metadata/"+id+"/files").then(r=>r.json()).then(d=>{const f=(d.result||[]).find(x=>x.source==="original"&&/\.mp3$/i.test(x.name));if(f)out[i+1]=[id,f.name,f.artist||f.creator||"",f.length||""];else bad.push(i+1);}).catch(()=>bad.push(i+1)))).then(()=>{document.getElementById("o").textContent="BAD:"+JSON.stringify(bad)+"\nMAP:"+JSON.stringify(out);});
+</script>
