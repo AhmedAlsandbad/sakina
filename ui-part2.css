@@ -1119,6 +1119,48 @@ html .rec-cell>.rec-card{flex:1 1 auto;width:100%;position:relative;cursor:point
 /* filter chips and favorites: the list fades in row by row (Dec 23) */
 @keyframes recIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:no-preference){#recList.rec-anim :is(.fav-row,.rail-item){animation:recIn .34s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--i,14) * 28ms)}}
+
+/* Layout pass (Dec 23, Ahmed's ask): radio stations and featured reciters one under another,
+   one card size and spacing everywhere, and motion that also runs on iPhone (Safari has no
+   scroll-driven animations, so every reveal above was skipped there). */
+:root{--row-h:72px;--row-gap:10px;--row-r:18px;--row-pad:12px 14px}
+/* stations: one row each, emblem · name and country · play and heart */
+html #stations{display:flex!important;flex-direction:column;gap:var(--row-gap)!important;grid-template-columns:none!important}
+html #stations>.station-fav{width:100%;grid-column:auto!important}
+html #stations .st{display:grid!important;grid-template-columns:48px auto 1fr 44px;grid-template-rows:auto auto;grid-template-areas:"em name name play" "em flag sub play";column-gap:10px;row-gap:3px;align-items:center;min-height:var(--row-h)!important;height:auto!important;padding:var(--row-pad)!important;padding-inline-end:62px!important;border-radius:var(--row-r)!important;text-align:start!important}
+html #stations .st::before{height:100%;background:radial-gradient(60% 140% at 100% 50%,color-mix(in srgb,var(--gold) 12%,transparent),transparent 70%)}
+html #stations .st .st-emblem{grid-area:em;position:static!important;inset:auto!important;width:48px;height:48px;margin:0!important;display:grid;place-items:center;font-size:1.15rem;transform:none!important}
+html #stations .st h3{grid-area:name;margin:0!important;font-size:1.05rem;line-height:1.3}
+html #stations .st .flag{grid-area:flag;margin:0!important;font-size:.72rem;white-space:nowrap}
+html #stations .st small{grid-area:sub;margin:0!important;font-size:.74rem;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html #stations .st .mini{grid-area:play;grid-row:1 / span 2!important;grid-column:auto!important;align-self:center!important;justify-self:end;width:44px!important;height:44px!important;margin:0!important}
+html #stations .station-fav>.fav-btn{inset-block-start:50%!important;inset-block-end:auto!important;transform:translateY(-50%);inset-inline-end:8px!important;inset-inline-start:auto!important}
+/* home «قرّاء مميزون»: a list with «المصحف» and «الإذاعة» on each row */
+#v-radio .hub-rail{display:flex;flex-direction:column;gap:var(--row-gap);overflow:visible;padding:0;scroll-snap-type:none}
+#v-radio .hub-rail>.hub-rec,#v-radio .hub-row{display:flex;align-items:center;gap:12px;min-height:var(--row-h);padding:var(--row-pad);border-radius:var(--row-r);background:var(--panel);border:1px solid var(--rule)}
+#v-radio .hub-row>.hub-rec{flex:1;min-width:0;width:auto;flex-direction:row;gap:12px;text-align:start;font-size:.98rem;font-weight:700;padding:0;border:0;background:none;min-height:48px}
+#v-radio .hub-rail>.hub-rec{width:auto;flex-direction:row;text-align:start;font-size:.98rem}
+#v-radio .hub-rail .hub-ring{width:52px;height:52px;flex:none}
+#v-radio .hub-rail .hub-rec>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#v-radio .hub-acts{display:flex;gap:6px;flex:none}
+#v-radio .hub-act{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--rule));background:transparent;color:var(--gold);font:700 .8rem/1 var(--f-body);text-decoration:none;cursor:pointer;white-space:nowrap}
+#v-radio .hub-act-radio{background:color-mix(in srgb,var(--gold) 14%,transparent)}
+#v-radio .hub-rail:not(.hub-open) .hub-row.hub-more{display:none}
+.hub-showall{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:var(--row-gap);border-radius:var(--row-r);border:1px dashed var(--rule);background:none;color:var(--gold);font:700 .9rem/1 var(--f-body);cursor:pointer}
+/* the reciter ⇄ radio chips on list rows (radios list and the Quran tab) */
+.fav-row>.link-chip{margin-inline:4px;flex:none;align-self:center;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--rule));background:transparent;color:var(--gold);font:700 .78rem/1 var(--f-body);cursor:pointer;white-space:nowrap}
+.rec-radio-chip{margin-inline-start:6px}
+.link-chip .live-dot,.hub-act .live-dot,.rec-radio-chip .live-dot{width:7px;height:7px;border-radius:50%;background:#e0697a;display:inline-block;flex:none}
+/* press feedback everywhere a card is tapped */
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) :is(#stations .st,.hub-row,.hub-rail>.hub-rec,.fav-row>.item,.link-chip,.hub-act,.rec-card,.chip){transition:transform .16s cubic-bezier(.2,.7,.3,1),background-color .2s,border-color .2s}
+  html:not([data-motion="reduce"]) :is(#stations .st,.hub-row,.hub-rail>.hub-rec,.fav-row>.item):active{transform:scale(.985)}
+  html:not([data-motion="reduce"]) :is(.link-chip,.hub-act,.chip):active{transform:scale(.95)}
+  /* reveal on scroll for browsers without scroll-driven animations (iPhone): js adds .rv, then .rv-in */
+  html:not([data-motion="reduce"]) .rv{opacity:.001;transform:translateY(10px)}
+  html:not([data-motion="reduce"]) .rv.rv-in{opacity:1;transform:none;transition:opacity .45s cubic-bezier(.2,.7,.3,1),transform .45s cubic-bezier(.2,.7,.3,1);transition-delay:calc(min(var(--i,0),8) * 40ms)}
+  html:not([data-motion="reduce"]) .hub-rail.hub-open .hub-more{animation:recIn .34s cubic-bezier(.2,.7,.3,1) both}
+}
 .all-recs{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;margin:6px 0 14px;padding:12px 16px;border:1px solid var(--rule);border-radius:16px;background:var(--card,transparent);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;transition:border-color .2s,transform .16s var(--ease-out,ease-out)}
 .all-recs small{color:var(--dim);font-weight:400}
 .all-recs:active{transform:scale(.98)}
