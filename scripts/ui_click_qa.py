@@ -84,6 +84,8 @@ def main():
             page.on("console", lambda m, p=path: errs.append({"page": p, "type": "console", "text": m.text[:300]}) if m.type == "error" and "supabase.co" not in m.text and "ERR_FAILED" not in m.text else None)
             page.on("response", lambda r, p=path: report["failed_requests"].append({"page": p, "status": r.status, "url": r.url}) if r.url.startswith(a.base) and r.status >= 400 else None)
             try:
+                page.goto(a.base + "/robots.txt")
+                page.evaluate("() => { try { localStorage.clear(); sessionStorage.clear(); } catch (e) {} }")
                 page.goto(url, wait_until="networkidle", timeout=30000)
             except Exception as e:
                 report["errors"].append({"page": path, "type": "load", "text": str(e)[:200]}); page.close(); continue
@@ -93,6 +95,10 @@ def main():
             for b in buttons:
                 try:
                     # a same-URL goto with a #hash keeps the page (and any sheet a click opened), so leave first
+                    # every click starts from a first visit: what an earlier click saved (a mode, a played
+                    # station) can hide this button, which a fresh visitor would see
+                    try: page.evaluate("() => { try { localStorage.clear(); sessionStorage.clear(); } catch (e) {} }")
+                    except Exception: pass
                     page.goto("about:blank"); page.goto(url, wait_until="networkidle", timeout=30000); time.sleep(0.9)
                     found = page.evaluate(FIND_JS)
                     match = next((x for x in found if x["idx"] == b["idx"] and x["label"] == b["label"]), None) \
