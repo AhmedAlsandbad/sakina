@@ -573,6 +573,15 @@
       data: { url: EN ? "/en/prayer-times/" : "/#prayer" }
     });
     track("reminder_test");
+    // When this device is registered, also ask the server for a real push: it is the one that
+    // has to arrive while Sakina is closed.
+    if (readJSON(PUSH_STATE, "") === "ok" && window.SakinaPWA && window.SakinaPWA.serverTestPush) {
+      const r = await window.SakinaPWA.serverTestPush();
+      if (r && r.ok) toast(T("بعتنا كمان إشعار من السيرفر. اقفل سكينة، ولو وصلك خلال دقيقة يبقى التنبيهات شغالة وهو مقفول.", "We also sent a notification from the server. Close Sakina: if it arrives within a minute, reminders work while Sakina is closed."));
+      else if (r && r.error === "too_soon") toast(T("إشعار السيرفر اتبعت من شوية. جرّب تاني بعد ١٠ دقايق.", "A server notification was sent a moment ago. Try again in 10 minutes."));
+      else if (r && r.error === "not_registered") toast(T("الجهاز مش مسجل على السيرفر. افتح التنبيهات واضغط «حاول تاني».", "This device is not registered on the server. Open reminders and press “Try again”."));
+      else toast(T("السيرفر ما قدرش يبعت إشعار للجهاز ده. الكود: ", "The server could not send a notification to this device. Code: ") + [r && r.error, r && r.push_status, r && r.push_error].filter(Boolean).join(" · ").slice(0, 90));
+    }
   }
 
   async function syncToWorker(prefs) {

@@ -131,6 +131,23 @@
     track("push_subscribed", { status: "failed", stage, error: String(detail || "").slice(0, 60) });
     return false;
   }
+  // Asks the push server to send this device one test notification, which proves the whole path
+  // (server keys, the phone's push service, delivery while Sakina is closed).
+  async function serverTestPush() {
+    const cfg = window.SAKINA_PUSH_CONFIG || {};
+    const reg = await getRegistration();
+    if (!cfg.subscribeEndpoint || !reg || !("pushManager" in reg)) return { ok: false, error: "no_sw" };
+    let sub = null;
+    try { sub = await reg.pushManager.getSubscription(); } catch (e) {}
+    if (!sub) return { ok: false, error: "not_registered" };
+    try {
+      const res = await fetch(cfg.subscribeEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "test", endpoint: sub.endpoint }) });
+      let body = null; try { body = await res.json(); } catch (e) {}
+      const out = body && typeof body === "object" ? body : { ok: res.ok };
+      track("push_server_test", { status: out.ok ? "sent" : String(out.error || res.status), push_status: out.push_status || 0 });
+      return out;
+    } catch (e) { return { ok: false, error: "network" }; }
+  }
   async function enableNotifications() {
     if (!("Notification" in window)) { if (isIOS && !isStandalone()) showInstallSheet(true); else toast(T("الإشعارات غير مدعومة في هذا المتصفح", "Notifications are not supported in this browser")); return; }
     if (isIOS && !isStandalone()) { showInstallSheet(true); return; }
@@ -197,6 +214,7 @@
     syncPushPreferences: async (prefs, pending, onlyExisting) => subscribeRemotePush(await getRegistration(), prefs, pending, onlyExisting),
     startPushSubscribe,
     lastPushError,
+    serverTestPush,
     isInstalled: isStandalone,
     toast
   };

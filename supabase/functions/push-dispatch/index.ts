@@ -248,6 +248,9 @@ Deno.serve(async (req: Request) => {
           await db.from("push_reminder_deliveries").update({ status: "failed", error_text: `gone:${status}` }).eq("subscription_id", sub.id).eq("reminder_key", event.key); disabled++;
         } else {
           await db.from("push_reminder_deliveries").delete().eq("subscription_id", sub.id).eq("reminder_key", event.key);
+          // Keep a record of the failure under its own key (the reminder can still be retried):
+          // the push-subscribe health check reads the latest one.
+          await db.from("push_reminder_deliveries").insert({ subscription_id: sub.id, reminder_key: `${event.key}:fail`, status: "failed", error_text: `${status} ${message}`.slice(0, 300) });
           await db.from("push_subscriptions").update({ failure_count: Number(sub.failure_count || 0) + 1 }).eq("id", sub.id);
           console.error("push send", status, message);
         }
