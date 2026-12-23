@@ -87,24 +87,61 @@
     try { if (stage) localStorage.setItem(PUSH_ERROR, JSON.stringify({ stage, detail: String(detail || "").slice(0, 80), at: Date.now() })); else localStorage.removeItem(PUSH_ERROR); } catch (e) {}
   }
   function lastPushError() { try { return JSON.parse(localStorage.getItem(PUSH_ERROR) || "null"); } catch (e) { return null; } }
-  function startPushSubscribe() {
+  // The server's VAPID public key is read at load (?config=1), so a key repaired on the server
+  // reaches every device without a site release; push-config.js is only the fallback.
+  const VAPID_KEY = "sakina:vapid-key";
+  let serverKey = null;
+  try { serverKey = JSON.parse(localStorage.getItem(VAPID_KEY) || "null"); } catch (e) {}
+  function currentKey() { const cfg = window.SAKINA_PUSH_CONFIG || {}; return serverKey || cfg.vapidPublicKey || ""; }
+  function sameKey(sub, key) {
+    try {
+      const k = sub && sub.options && sub.options.applicationServerKey;
+      if (!k) return true; // the browser does not say which key: assume it matches
+      const a = new Uint8Array(k), b = base64ToUint8Array(key);
+      return a.length === b.length && a.every((x, i) => x === b[i]);
+    } catch (e) { return true; }
+  }
+  async function refreshServerKey() {
     const cfg = window.SAKINA_PUSH_CONFIG || {};
-    if (!readyReg || !("pushManager" in readyReg) || !cfg.vapidPublicKey || !("Notification" in window) || Notification.permission !== "granted") return null;
+    if (!cfg.subscribeEndpoint) return;
+    try {
+      const res = await fetch(cfg.subscribeEndpoint + "?config=1", { headers: { Accept: "application/json" } });
+      const body = res.ok ? await res.json() : null;
+      if (!body || typeof body.vapidPublicKey !== "string" || body.vapidPublicKey.length < 80) return;
+      serverKey = body.vapidPublicKey;
+      try { localStorage.setItem(VAPID_KEY, JSON.stringify(serverKey)); } catch (e) {}
+      // A subscription made with an old key can never receive pushes: drop it now (no tap needed),
+      // so the next «حاول تاني» tap subscribes again with the right key.
+      const reg = await getRegistration();
+      const sub = reg && "pushManager" in reg ? await reg.pushManager.getSubscription() : null;
+      if (sub && !sameKey(sub, serverKey)) {
+        try { await sub.unsubscribe(); } catch (e) {}
+        try { localStorage.setItem("sakina:push-state", JSON.stringify("failed")); } catch (e) {}
+        pushError("key_changed", "");
+        track("push_key_changed");
+      }
+    } catch (e) {}
+  }
+  function startPushSubscribe() {
+    const key = currentKey();
+    if (!readyReg || !("pushManager" in readyReg) || !key || !("Notification" in window) || Notification.permission !== "granted") return null;
     let p;
-    try { p = readyReg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: base64ToUint8Array(cfg.vapidPublicKey) }); } catch (e) { p = Promise.reject(e); }
+    try { p = readyReg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: base64ToUint8Array(key) }); } catch (e) { p = Promise.reject(e); }
     p.catch(() => {});
     return p;
   }
   function base64ToUint8Array(value) { const padding = "=".repeat((4 - value.length % 4) % 4); const base64 = (value + padding).replace(/-/g, "+").replace(/_/g, "/"); const raw = atob(base64); return Uint8Array.from([...raw].map(c => c.charCodeAt(0))); }
   async function subscribeRemotePush(reg, preferences, pending, onlyExisting) {
     const cfg = window.SAKINA_PUSH_CONFIG || {};
-    if (!cfg.vapidPublicKey || !cfg.subscribeEndpoint) { pushError("config", "missing"); return false; }
+    if (!currentKey() || !cfg.subscribeEndpoint) { pushError("config", "missing"); return false; }
     if (!("Notification" in window) || Notification.permission !== "granted") { pushError("permission", "Notification" in window ? Notification.permission : "unsupported"); return false; }
     if (!reg || !("pushManager" in reg)) { pushError("no_sw", reg ? "no_push_manager" : "no_registration"); return false; }
-    const key = base64ToUint8Array(cfg.vapidPublicKey);
+    const key = base64ToUint8Array(currentKey());
     let sub = null;
     try {
       sub = pending ? await pending : await reg.pushManager.getSubscription();
+      // Made with an older key: drop it and make a new one (outside a tap, only drop it).
+      if (sub && !sameKey(sub, currentKey())) { try { await sub.unsubscribe(); } catch (e) {} sub = null; if (onlyExisting) { pushError("key_changed", ""); return false; } }
       // Outside a tap (page load, worker message) only an existing subscription is refreshed.
       if (!sub && onlyExisting) return false;
       if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
@@ -215,9 +252,12 @@
     startPushSubscribe,
     lastPushError,
     serverTestPush,
+    refreshServerKey,
     isInstalled: isStandalone,
     toast
   };
   getRegistration();
+  // Only devices that allowed notifications need the server key, so other visitors make no call.
+  if ("Notification" in window && Notification.permission === "granted") refreshServerKey();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initPwaUi, { once: true }); else initPwaUi();
 })();

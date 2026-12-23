@@ -1,6 +1,8 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.118.0";
 import webpush from "npm:web-push@3.6.7";
+import { createECDH } from "node:crypto";
+import { Buffer } from "node:buffer";
 
 const ALLOWED = new Set(["https://sakinaquran.net", "https://www.sakinaquran.net"]);
 const jsonHeaders = { "Content-Type": "application/json; charset=utf-8" };
@@ -11,7 +13,7 @@ function cors(origin: string | null) {
     ...jsonHeaders,
     "Access-Control-Allow-Origin": allowed,
     "Access-Control-Allow-Headers": "content-type",
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Vary": "Origin",
   };
 }
@@ -86,6 +88,9 @@ Deno.serve(async (req: Request) => {
   // GET ?health=1: a read-only check of the push setup (tables and server keys present, the
   // public key in use, when a reminder was last sent). It returns no subscription data.
   if (req.method === "GET" && new URL(req.url).searchParams.get("health") === "1") return health(origin);
+  // GET ?config=1: the VAPID public key browsers must subscribe with (the site reads it at load,
+  // so a repaired key reaches every device without a site release).
+  if (req.method === "GET" && new URL(req.url).searchParams.get("config") === "1") return publicConfig(origin);
   if (req.method !== "POST") return new Response(JSON.stringify({ error: "method_not_allowed" }), { status: 405, headers: cors(origin) });
   if (!origin || !ALLOWED.has(origin)) return new Response(JSON.stringify({ error: "origin_not_allowed" }), { status: 403, headers: cors(origin) });
 
@@ -136,6 +141,7 @@ async function health(origin: string | null) {
   if (!supabaseUrl || !serviceKey) return new Response(JSON.stringify({ ok: false, error: "server_config" }), { status: 500, headers: cors(origin) });
   const db = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
   const subs = await db.from("push_subscriptions").select("endpoint,p256dh,auth,expiration_time,preferences,timezone,locale,enabled,failure_count,updated_at,last_seen_at").limit(0);
+  const repair = await ensureVapidKeys(db);
   const cfg = await db.from("push_server_config").select("vapid_public_key,vapid_private_key,vapid_subject,cron_secret").eq("id", "primary").maybeSingle();
   const enabled = await db.from("push_subscriptions").select("endpoint", { count: "exact", head: true }).eq("enabled", true);
   const newest = await db.from("push_subscriptions").select("updated_at").order("updated_at", { ascending: false }).limit(1).maybeSingle();
@@ -151,6 +157,7 @@ async function health(origin: string | null) {
     server_config: cfg.error ? `error ${cfg.error.code || ""}` : c ? "ok" : "missing",
     vapid_public_key: c ? c.vapid_public_key || "" : "",
     vapid_private_key: !!(c && c.vapid_private_key),
+    vapid_keys: repair,
     vapid_subject_kind: subject.startsWith("mailto:") ? "mailto" : subject.startsWith("https://") ? "https" : subject ? "other" : "missing",
     cron_secret: !!(c && c.cron_secret),
     deliveries_table: last.error ? `error ${last.error.code || ""}` : "ok",
@@ -177,6 +184,7 @@ async function testPush(origin: string | null, endpoint: unknown) {
   const { data: sub, error: subErr } = await db.from("push_subscriptions").select("id,endpoint,p256dh,auth,preferences").eq("endpoint", endpoint).maybeSingle();
   if (subErr) return reply({ ok: false, error: "database_error", code: subErr.code || "" }, 500);
   if (!sub) return reply({ ok: false, error: "not_registered" }, 404);
+  await ensureVapidKeys(db);
   const { data: cfg, error: cfgErr } = await db.from("push_server_config").select("vapid_public_key,vapid_private_key,vapid_subject").eq("id", "primary").maybeSingle();
   if (cfgErr || !cfg) return reply({ ok: false, error: "missing_config" }, 503);
   const key = `test:${Math.floor(Date.now() / 600000)}`;
@@ -197,4 +205,42 @@ async function testPush(origin: string | null, endpoint: unknown) {
     if (status === 404 || status === 410) await db.from("push_subscriptions").update({ enabled: false }).eq("id", sub.id);
     return reply({ ok: false, error: "push_failed", push_status: status, push_error: message.slice(0, 120) }, 502);
   }
+}
+
+const b64url = (buf: Uint8Array) => Buffer.from(buf).toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const fromB64url = (v: string) => new Uint8Array(Buffer.from(v.replace(/-/g, "+").replace(/_/g, "/"), "base64"));
+
+// The stored VAPID pair must be a real P-256 key pair whose public half matches the private key,
+// or every push service rejects the JWT (Apple: "VAPID public key must be on the P-256 curve").
+// When the public key is wrong it is derived again from the private key; only when the private
+// key itself is unusable is a new pair made. A valid pair is never touched, so calling this from
+// a public route cannot rotate keys. The private key never leaves the database.
+async function ensureVapidKeys(db: any): Promise<string> {
+  const { data: cfg, error } = await db.from("push_server_config").select("vapid_public_key,vapid_private_key").eq("id", "primary").maybeSingle();
+  if (error || !cfg) return "missing";
+  let derived = "";
+  try {
+    const priv = fromB64url(String(cfg.vapid_private_key || "").trim());
+    if (priv.length === 32) { const ecdh = createECDH("prime256v1"); ecdh.setPrivateKey(priv); derived = b64url(ecdh.getPublicKey()); }
+  } catch { derived = ""; }
+  if (derived && derived === String(cfg.vapid_public_key || "").trim()) return "ok";
+  let update: Record<string, string>;
+  let state: string;
+  if (derived) { update = { vapid_public_key: derived }; state = "public_key_repaired"; }
+  else { const keys = webpush.generateVAPIDKeys(); update = { vapid_public_key: keys.publicKey, vapid_private_key: keys.privateKey }; state = "new_pair"; }
+  const { error: upErr } = await db.from("push_server_config").update(update).eq("id", "primary");
+  if (upErr) { console.error("vapid repair", upErr.code, upErr.message); return `repair_failed ${upErr.code || ""}`.trim(); }
+  console.log("vapid keys", state);
+  return state;
+}
+
+async function publicConfig(origin: string | null) {
+  const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!supabaseUrl || !serviceKey) return new Response(JSON.stringify({ error: "server_config" }), { status: 500, headers: cors(origin) });
+  const db = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
+  await ensureVapidKeys(db);
+  const { data: cfg } = await db.from("push_server_config").select("vapid_public_key").eq("id", "primary").maybeSingle();
+  if (!cfg || !cfg.vapid_public_key) return new Response(JSON.stringify({ error: "missing_config" }), { status: 503, headers: cors(origin) });
+  return new Response(JSON.stringify({ vapidPublicKey: cfg.vapid_public_key }), { status: 200, headers: { ...cors(origin), "Cache-Control": "public, max-age=300" } });
 }
