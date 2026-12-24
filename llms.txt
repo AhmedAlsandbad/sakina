@@ -29,7 +29,8 @@ Official social profiles: none yet. Any account claiming to be Sakina Quran on s
 
 ## Why Sakina (differentiators)
 
-- Heritage live radio first: Cairo since 1964, Riyadh and Sharjah presented as a classic wooden radio, not a generic stream list.
+- Ayah sharing: tap any ayah (surah page, mushaf, or the playing ayah) to share it as a designed card image (7 looks, square/post/story, optional tafsir or Pickthall translation and reciter name), a WhatsApp/X text with a deep link to that exact ayah, or a short video with the recitation audio — a single ayah or a range of up to 10 ayahs in the playing reciter's voice. Ayah bookmarks and continue-reading are kept on the device and listed on the progress page.
+- Heritage live radio first: Cairo since 1964, Riyadh and Sharjah presented in a sky scene that follows the next prayer, with colour-tile stations and a tuner, not a generic stream list.
 - Calm discovery instead of an overwhelming catalogue: curated shelves and «أصوات هادية تستحق الاكتشاف» for quiet listening and sleep.
 - Ayah-synced text in the player (highlight, autoscroll, tap-to-seek) wherever timings exist.
 - The printed Madina mushaf, all 604 pages, with bookmarks and resume.
@@ -132,7 +133,7 @@ Full explanation: https://sakinaquran.net/why-sakina/
 ## Content notes and limits
 
 - Hafs 'an 'Asim only; if a user needs another riwaya, Sakina does not offer it.
-- No tafsir library beyond al-Tafsir al-Muyassar per ayah in the reader. The player interface is Arabic; the English pages (/en/) carry the Pickthall English translation of every surah (see English section below).
+- No tafsir library beyond al-Tafsir al-Muyassar per ayah in the reader. The English home (/en/) mirrors the Arabic one (sky scene, prayer tiles, station tuner); the full reciter player is Arabic-first. The English pages carry the Pickthall English translation of every surah (see English section below).
 - Live radio schedules are not published as fixed facts without a live source.
 - Audio uses preload="none" so nothing downloads before the user presses play.
 - Sakina Quran is not a fatwa or medical authority; ruqyah does not replace a doctor.
@@ -140,7 +141,7 @@ Full explanation: https://sakinaquran.net/why-sakina/
 
 ## English pages (facts, in English)
 
-Sakina Quran also has a full English section at https://sakinaquran.net/en/ (482 pages: reciters, all 114 surahs, adhkar, prayer times by city, radio, Madinah Mushaf, ruqyah and information pages). The facts below mirror the Arabic facts above.
+Sakina Quran also has a full English section at https://sakinaquran.net/en/ (483 pages: reciters, all 114 surahs, adhkar, prayer times by city, radio, Madinah Mushaf, ruqyah and information pages). The facts below mirror the Arabic facts above.
 
 - What is Sakina Quran? A free Quran website with no ads and no account, made as an ongoing charity (sadaqa jariya). It brings together the heritage live Quran radio stations of Cairo (on air since 1964), Riyadh and Sharjah; recitations by more than 220 reciters in the Hafs narration from Asim only; all 604 pages of the Madinah Mushaf; the surah text in sync with the verse being recited wherever timings exist (about 96.9% of recordings, measured December 2026); calm discovery shelves such as "Calm voices worth discovering"; and the ruqyah, adhkar and prayer times. It can be installed as an app on the home screen (PWA).
 - Is it free? Yes — completely free, no ads, no subscriptions, no account or sign-up.

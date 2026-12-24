@@ -43,14 +43,18 @@
     var tries = 0;
     (function focus() {
       var i = $("#ayahQ") || $("#recSearch"), v = $("#v-quran");
-      if (i && v && !v.hidden) { i.focus(); try { i.scrollIntoView({ block: "center" }); } catch (e) {} return; }
+      /* Router already scrolled to top; focus without a second competing
+         smooth scroll that clipped the heading under the sticky header. */
+      if (i && v && !v.hidden) { try { i.focus({ preventScroll: true }); } catch (e) { i.focus(); } return; }
       if (++tries < 30) setTimeout(focus, 100);
     })();
   };
   document.querySelectorAll("[data-hub-scroll]").forEach(function (a) {
     a.addEventListener("click", function (e) {
       var t = document.getElementById(a.dataset.hubScroll); if (!t) return;
-      e.preventDefault(); t.scrollIntoView({ behavior: "smooth", block: "start" });
+      e.preventDefault();
+      var still = document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+      t.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
     });
   });
 
