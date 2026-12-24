@@ -40,6 +40,9 @@
   function installCard() {
     if (!isMobile || isStandalone()) return;
     if (!lsGet("sakina:firstPlay") || Date.now() - Number(lsGet("sakina:installClosed") || 0) < 30 * 864e5) return;
+    /* Dec 24: never once it ran as an app here, and at most once a week (home-polish.js keeps the count). */
+    let inSess = false; try { inSess = !!sessionStorage.getItem("sakina:instSess"); } catch (e) {}
+    if (lsGet("sakina:ranAsApp") || (!inSess && Date.now() - Number(lsGet("sakina:installShown") || 0) < 7 * 864e5)) return;
     const home = $("#v-radio");
     const hero = $("#hero");
     if (!home || !hero) return;

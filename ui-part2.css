@@ -2395,3 +2395,124 @@ html body footer .social a{display:grid;place-items:center;width:44px;height:44p
 html body footer .social a svg{width:18px;height:18px;fill:currentColor}
 html body footer .social a:hover{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 45%,var(--rule))}
 html body footer .appearance-options{max-width:680px}
+/* ===== Dec 24 evening: fixes from his iPhone screenshots (8px scale, 44px targets, Apple HIG sizes) ===== */
+/* Player bar: hidden until something plays in this visit (desktop too); a close button in its corner. */
+html body.player-idle #capsule{display:none!important}
+html #capsule .cap-close{flex:none;width:44px;height:44px;display:grid;place-items:center;margin-inline-start:-4px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--dim);cursor:pointer}
+html #capsule .cap-close svg{width:18px;height:18px}
+html #capsule .cap-close:active{transform:scale(.92)}
+/* Prayer tab: every card has the same three rows (name, time, bell), so Shurooq lines up without a bell;
+   the stray dot on the next card goes, its gold frame already says it. */
+html #v-prayer #pTimes .time{display:grid!important;grid-template-rows:auto auto 32px;align-content:center;justify-items:center;row-gap:4px}
+html #v-prayer #pTimes .time .p-bell{position:static!important;inset:auto!important;width:32px;height:32px}
+html #v-prayer #pTimes .time.next::after{display:none!important}
+html #v-prayer>.sh{display:grid!important;grid-template-columns:1fr auto;align-items:center;gap:var(--sp-2) var(--sp-3);margin-bottom:var(--sp-3)}
+html #v-prayer>.sh>h2{grid-column:1;margin:0}
+html #v-prayer>.sh>#pCity{grid-column:2;grid-row:1;min-height:44px}
+html #v-prayer>.sh>#pGeo{grid-column:1/-1;justify-self:start;min-height:44px}
+/* «آية اليوم»: the tafsir folds under a small toggle. */
+html .ayah-day-more{margin:var(--sp-2) 0 0;border-top:1px dashed color-mix(in srgb,var(--gold) 30%,var(--rule))}
+html .ayah-day-more>summary{list-style:none;display:inline-flex;align-items:center;gap:var(--sp-1);min-height:44px;padding:0 var(--sp-1);color:var(--gold);font-weight:600;cursor:pointer}
+html .ayah-day-more>summary::-webkit-details-marker{display:none}
+html .ayah-day-more>summary .chev{transition:transform var(--dur-ui) var(--ease-out)}
+html .ayah-day-more[open]>summary .chev{transform:rotate(180deg)}
+html .ayah-day-more .ayah-day-tafsir{margin:0 0 var(--sp-1)}
+html .ayah-day-more .ayah-day-src{margin:0}
+@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .ayah-day-more[open] .adm-body{animation:footIn .3s var(--ease-out) both}}
+html .ayah-day-acts{display:grid!important;grid-template-columns:1.2fr 1fr 1fr;gap:var(--sp-2)}
+html .ayah-day-acts>*{min-height:44px;justify-content:center;padding-inline:var(--sp-1)!important;font-size:.86rem;white-space:nowrap}
+/* Install card: its close sits in the card's corner, never on the button. */
+html .sakina-home-install{position:relative;padding-inline-end:var(--sp-6)!important}
+html .sakina-home-install .sakina-home-install-close{position:absolute!important;top:2px;inset-inline-end:2px;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;color:var(--dim)}
+html .sakina-home-install .sakina-home-install-close svg{width:16px;height:16px}
+/* Friday card: no pattern behind the words (a soft one at the edge only), one clean row per sunnah. */
+html .friday-card::before{-webkit-mask:radial-gradient(120% 90% at 50% 45%,transparent 55%,#000 100%);mask:radial-gradient(120% 90% at 50% 45%,transparent 55%,#000 100%)}
+html .friday-mark{width:48px;height:48px;border-radius:16px;color:#b5762a;background:color-mix(in srgb,#c98a3a 12%,var(--panel))}
+html .friday-details>summary{display:flex;align-items:center;gap:var(--sp-2);min-height:44px;font-weight:600;cursor:pointer}
+html .friday-details>summary .fsn-prog{margin-inline-start:auto;padding:2px 10px;border-radius:999px;font-size:.74rem;font-weight:600;color:#8a5a1e;background:color-mix(in srgb,#c98a3a 16%,transparent)}
+html .friday-sunan{gap:0!important;margin-top:var(--sp-1)!important}
+html .friday-sunan li.fsn{display:grid!important;grid-template-columns:1fr 44px;align-items:center;gap:0 var(--sp-1);padding:0!important;border:0!important;border-radius:0!important;background:none!important;border-top:1px solid color-mix(in srgb,var(--gold) 18%,var(--rule))!important}
+html .fsn-row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:var(--sp-2);min-height:56px;padding:var(--sp-1) 0;border:0;background:none;color:var(--ink);text-align:start;font:inherit;cursor:pointer}
+html .fsn-ic{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;color:#b5762a;background:color-mix(in srgb,#c98a3a 11%,transparent)}
+html .fsn-ic svg{width:21px;height:21px}
+html .fsn-tx{min-width:0;display:grid;gap:2px}
+html .fsn-tx b{font-size:.95rem;font-weight:600}
+html .fsn-line{font-family:var(--f-naskh,"Amiri",serif);font-size:.9rem;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html .fsn-grade{font-size:.68rem;font-weight:600;padding:2px 8px;border-radius:999px;color:var(--ok,#3f7a52);background:color-mix(in srgb,var(--ok,#3f7a52) 12%,transparent);white-space:nowrap}
+html .fsn-done{width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;background:none;cursor:pointer}
+html .fsn-done svg{width:26px;height:26px;padding:4px;border-radius:50%;border:1.5px solid color-mix(in srgb,#c98a3a 45%,var(--rule));color:transparent;transition:background var(--dur-ui) var(--ease-out),color var(--dur-ui) var(--ease-out),border-color var(--dur-ui)}
+html .fsn-done[aria-pressed="true"] svg{background:#b5762a;border-color:#b5762a;color:#fff}
+html .fsn.is-done .fsn-tx b{color:var(--dim)}
+html .fsn-more{grid-column:1/-1;display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s var(--ease-out)}
+html .fsn-more>div{overflow:hidden;padding-inline-start:48px}
+html .fsn.open .fsn-more{grid-template-rows:1fr}
+html .fsn.open .fsn-more>div{padding-bottom:var(--sp-2)}
+html .fsn-more q{display:block;font-family:var(--f-naskh,"Amiri",serif);font-size:1rem;line-height:1.8;color:var(--ink);quotes:"«" "»"}
+html .fsn-more small{display:block;margin-top:2px;font-size:.74rem;color:var(--dim)}
+html .fsn.open .fsn-line{white-space:normal;opacity:0;height:0}
+@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .fsn-done[aria-pressed="true"] svg{animation:skPop .45s var(--ease-out) both} html:not([data-motion="reduce"]) .fsn-row:active{transform:scale(.98)}}
+/* «صدقة جارية» and «ليه عملت سكينة»: pattern at the edges only, a balanced intro line, a quiet row link. */
+html .sadaqa::before{-webkit-mask:radial-gradient(120% 90% at 50% 45%,transparent 55%,#000 100%);mask:radial-gradient(120% 90% at 50% 45%,transparent 55%,#000 100%)}
+html .dedication-sub{text-wrap:balance;max-width:34ch;margin-inline:auto}
+html .dedication-more{margin:var(--sp-3) 0 0}
+html .dedication-more a{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:44px;padding:0 var(--sp-3);border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 30%,var(--rule));text-decoration:none;font-weight:600;font-size:.9rem;color:var(--gold)}
+html .dedication-more a::after{content:"‹";font-size:1.1rem;line-height:1}
+html .dedication-details[open]>:not(summary){animation:footIn .3s var(--ease-out) both}
+@media (prefers-reduced-motion:reduce){html .dedication-details[open]>:not(summary){animation:none}}
+/* Adhkar: the selected period is a pill inside the track; progress, restart and favourites in one row. */
+html body #v-adhkar .adh-disclosure .seg{border-radius:22px!important;padding:4px!important}
+html body #v-adhkar .adh-disclosure .seg button{border-radius:18px!important;padding:6px 2px!important;transition:background var(--dur-ui) var(--ease-out)}
+html body #v-adhkar .adh-disclosure .seg button .period-ic{width:32px;height:32px}
+html #v-adhkar .progress-row{display:grid!important;grid-template-columns:1fr auto;grid-template-areas:"bar bar" "count acts";align-items:center;gap:var(--sp-1) var(--sp-2);padding:var(--sp-2) var(--sp-3)!important;border-radius:18px!important}
+html #v-adhkar .progress-row .pbar{grid-area:bar}
+html #v-adhkar .progress-row #adhProg{grid-area:count}
+html #v-adhkar .progress-row .pr-acts{grid-column:2;grid-row:2;display:flex;gap:var(--sp-1)}
+html #v-adhkar .progress-row #adhResume{grid-column:1/-1;grid-row:3;justify-self:stretch}
+html #v-adhkar .progress-row .pr-acts>button{min-height:40px;padding:0 var(--sp-2)!important;border-radius:999px;border:1px solid var(--rule)!important;background:transparent;text-decoration:none!important;font-size:.82rem;color:var(--ink);white-space:nowrap}
+html #v-adhkar .progress-row .pr-acts>#adhFavOnly[aria-pressed="true"]{background:var(--gold);border-color:var(--gold)!important;color:var(--gold-ink)}
+html #v-adhkar .ring{background:conic-gradient(var(--gold) calc(var(--p,0) * 1%),color-mix(in srgb,var(--gold) 14%,transparent) 0)!important;position:relative}
+@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) #v-adhkar .ring.mo-tap{animation:ringTap .32s var(--ease-out)}}
+@keyframes ringTap{50%{transform:scale(1.1)}}
+/* Season card a little smaller near the top of the tab. */
+html #v-adhkar #seasonCard .sc-q{font-size:.98rem;line-height:1.9}
+html .adh-friday{margin:0 0 var(--sp-2);padding:var(--sp-2) var(--sp-3);border-radius:14px;background:color-mix(in srgb,#c98a3a 12%,var(--panel));color:#8a5a1e;font-weight:600;font-size:.9rem;text-align:center}
+/* Ruqyah reading: a calmer default size, chips that hint they scroll, labelled text size. */
+html #rReader .q{line-height:2.05;word-spacing:0}
+html #rReader .rq-jump{-webkit-mask:linear-gradient(to right,transparent 0,#000 32px);mask:linear-gradient(to right,transparent 0,#000 32px)}
+html #r-text .fs,html #adhContent>.fs{display:flex;align-items:center;gap:var(--sp-1);justify-content:flex-end}
+html #r-text .fs::before,html #adhContent>.fs::before{content:"حجم الخط";font-size:.78rem;color:var(--dim);margin-inline-end:auto}
+html :is(#r-text,#adhContent) .fs button{width:44px;height:44px;border-radius:50%}
+/* «اقرأ واستمع»: the surah name fits, a lighter mushaf frame, reading mode as a small chip. */
+html #qReading .reading-controls{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--sp-1) var(--sp-2)}
+html #qReading .reading-controls label{margin:0}
+html #qReading .reading-controls #readingSurah{min-width:0;width:100%;min-height:44px;padding-inline:var(--sp-2)}
+html #qReading .reading-controls #readFocus{grid-column:3;grid-row:1;min-height:44px;padding:0 var(--sp-2)!important;font-size:.82rem;flex:none!important}
+html #qReading .reading-controls #readingPrev,html #qReading .reading-controls #readingNext{grid-row:2;min-height:44px;flex:none!important}
+html #qReading .reading-controls #readingPrev{grid-column:1/3}
+html #qReading .reading-controls #readingNext{grid-column:3}
+html #qReading .mushaf-page{box-shadow:0 6px 18px -10px rgba(0,0,0,.25)!important;outline:0!important}
+html #qReading .mushaf-page::before{inset:6px;border-color:rgba(160,120,50,.22)}
+html #qReading .mushaf-page .mushaf-sheet,html #qReading .mushaf-page .mushaf-sheet::before,html #qReading .mushaf-page .mushaf-sheet::after{box-shadow:none!important}
+/* Reciter cards: compact (about two and a half on a phone), a designed name card, one row of actions. */
+html #v-quran :is(.rec-rail-cards,.calm-rail),html #v-quran .rec-filter,html #v-quran .chips-row{-webkit-mask:linear-gradient(to right,transparent 0,#000 28px);mask:linear-gradient(to right,transparent 0,#000 28px)}
+html #v-quran :is(.rec-rail-cards,.calm-rail)>.rec-cell,html #v-quran :is(.rec-rail-cards,.calm-rail):not(.rail-open)>.rec-cell:nth-child(n+7){flex:0 0 124px!important;width:124px;gap:var(--sp-1)!important}
+html #v-quran .rec-cell>.rec-card .rec-art{width:124px!important;height:132px!important;border-radius:62px 62px 14px 14px!important}
+html #v-quran .rec-cell>.rec-card .rec-play-badge{top:96px!important}
+html #v-quran .rec-cell>.rec-card>b{min-height:0!important;-webkit-line-clamp:1;font-size:.88rem;margin-top:2px}
+html #v-quran .rec-cell>.rec-card>small{margin-top:-2px}
+html #v-quran .rec-cell>.rec-card .rec-art.typo{background:linear-gradient(165deg,hsl(var(--h,40) 38% 86%),hsl(var(--h,40) 30% 74%))!important;position:relative;overflow:hidden}
+html[data-theme="dark"] #v-quran .rec-cell>.rec-card .rec-art.typo,html.tahajjud #v-quran .rec-cell>.rec-card .rec-art.typo{background:linear-gradient(165deg,hsl(var(--h,40) 28% 26%),hsl(var(--h,40) 30% 16%))!important}
+html #v-quran .rec-cell>.rec-card .rec-art.typo::before{content:"";position:absolute;inset:0;background-image:var(--pattern);background-size:44px;opacity:.12}
+html #v-quran .rec-cell>.rec-card .rec-art.typo .typo-mono{position:relative;background:none!important;border:0!important;box-shadow:none!important;padding:0 var(--sp-1)!important;font-family:var(--f-display2,var(--f-naskh));font-size:1.6rem!important;line-height:1.2;color:hsl(var(--h,40) 45% 24%)}
+html[data-theme="dark"] #v-quran .rec-cell>.rec-card .rec-art.typo .typo-mono,html.tahajjud #v-quran .rec-cell>.rec-card .rec-art.typo .typo-mono{color:hsl(var(--h,40) 55% 82%)}
+html #v-quran :is(.rec-rail-cards,.calm-rail) .rec-cell .rec-acts{gap:var(--sp-1)!important}
+html #v-quran :is(.rec-rail-cards,.calm-rail) .rec-cell :is(.rec-open,.link-chip){min-height:40px!important;border-radius:12px!important}
+/* Home scene on Friday: the burner on the other side from the moon, and softer, drifting smoke. */
+html .jumuah .scene-art .moon,html.jumuah #hubScene .scene-art .moon{transform:translate(0,-34px)}
+html .sc-bakhoor i{filter:blur(1.4px);opacity:.42!important;transform-origin:50% 100%}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) .sc-bakhoor i{animation:bakhoorSoft 9s ease-in-out infinite!important}
+  html:not([data-motion="reduce"]) .sc-bakhoor i:nth-child(2){animation-delay:-3s!important;animation-duration:11s!important}
+  html:not([data-motion="reduce"]) .sc-bakhoor i:nth-child(3){animation-delay:-6s!important;animation-duration:13s!important}
+}
+@keyframes bakhoorSoft{0%{opacity:0;transform:translate(0,8px) scaleX(.7)}25%{opacity:.45}60%{opacity:.3;transform:translate(-5px,-18px) scaleX(1.15) skewX(-6deg)}100%{opacity:0;transform:translate(4px,-38px) scaleX(1.4) skewX(5deg)}}

@@ -194,7 +194,8 @@ function surahNumOf(it) {
 
 function setMeta(it) {
   if (it.key && it.key.startsWith("rad:")) { it.title = (it.title || "").replace(/\*/g, "").replace(/\s+/g, " ").trim(); it.eyebrow = "الإذاعات والقرّاء"; }
-  document.body.classList.remove("player-idle");
+  /* The bar shows only once something has played in this visit (his ask, Dec 24): restoring the last item at start-up keeps it hidden. */
+  try { if (sessionStorage.getItem("sakina:played")) document.body.classList.remove("player-idle"); } catch (e) {}
   /* Reciter photo for the sheet art and the lock-screen cover (ui-refresh.js). Set before
      the titles change so their observers see the new photo. REC_PHOTOS is declared further
      down; a deep link that plays during start-up must not trip on it. */
@@ -642,6 +643,8 @@ function prev() {
 
 audio.addEventListener("loadedmetadata", () => { if (P.pendingSeek && audio.duration > P.pendingSeek + 5) audio.currentTime = P.pendingSeek; P.pendingSeek = 0; });
 audio.addEventListener("playing", () => {
+  try { sessionStorage.setItem("sakina:played", "1"); } catch (e) {}
+  if (document.body.classList.contains("player-idle")) { document.body.classList.remove("player-idle"); const d = $("#dock"); if (d && d.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) d.animate([{ transform: "translateY(24px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 300, easing: "cubic-bezier(.2,.8,.2,1)" }); }
   clearTimeout(P.stallT); clearTimeout(retryTimer); retryPending = false; P.retries = 0; paint("playing");
   if (P.want && P.cur && playbackStartedEpoch !== playbackEpoch) {
     playbackStartedEpoch = playbackEpoch;
@@ -2847,7 +2850,7 @@ function renderPrayer() {
   $("#pDate").textContent = `${ard(h.day)} ${h.month.ar} ${ard(h.year)} هـ · ${city.name}`;
   const rp = window.SakinaReminders && window.SakinaReminders.getPreferences ? window.SakinaReminders.getPreferences() : null;
   const bellOn = k => !!(rp && rp.enabled && rp.prayers && rp.prayers[k] && "Notification" in window && Notification.permission === "granted");
-  const friNow = cityWeekday(PT.tz) === "Fri";
+  const friNow = cityWeekday(PT.tz) === "Fri" || jumuahState(nowIn(PT.tz)) === "eve";
   $("#pTimes").innerHTML = PRAYERS.map(p => `<div class="time${p.minor ? " minor" : ""}" data-p="${p.k}"><b>${pName(p, friNow)}</b><span>${to12(PT.t[p.k])}</span>${p.minor ? "" : `<button type="button" class="p-bell" data-pbell="${p.k}" aria-pressed="${bellOn(p.k)}" aria-label="تنبيه صلاة ${p.n}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></button>`}</div>`).join("");
   $("#pNote").textContent = `طريقة الحساب: ${{ 16: "دبي", 5: "الهيئة المصرية العامة للمساحة", 4: "أم القرى", 3: "رابطة العالم الإسلامي", 10: "قطر", 9: "الكويت", 23: "وزارة الأوقاف الأردنية", 21: "المغرب", 19: "الجزائر", 18: "تونس", 15: "لجنة رؤية الهلال العالمية", 2: "ISNA", 12: "فرنسا", 13: "ديانت تركيا", 17: "JAKIM ماليزيا" }[city.method] || ""}${city.school === 1 ? "، وتُحسب صلاة العصر بالمذهب الحنفي" : ""}. التاريخ الهجري بتقويم أم القرى. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي.`;
   tickPrayer();
@@ -2871,13 +2874,14 @@ function tickPrayer() {
   let nx = order.find(p => mins(PT.t[p.k]) * 60 > now), tomorrow = false;
   if (!nx) { nx = order[0]; tomorrow = true; }
   if (tomorrow && !PT.next) { $("#nextChip").hidden = true; if (!$("#v-prayer").hidden) { $("#pNext").textContent = "صلاة الفجر"; $("#pCount").textContent = "—"; $("#pAt").textContent = "تعذّر تحميل موعد الغد"; } return; }
-  const jm = jumuahState(now), fri = cityWeekday(PT.tz) === "Fri" && !tomorrow;
+  const jm = jumuahState(now), fri = cityWeekday(PT.tz) === "Fri" && !tomorrow || jm === "eve";
   { const de = document.documentElement; de.classList.toggle("jumuah", !!jm); if ((de.dataset.jumuah || "") !== jm || !de.dataset.jumuahSeen) { de.dataset.jumuahSeen = "1"; if (jm) de.dataset.jumuah = jm; else delete de.dataset.jumuah; try { updateFridayReminder(); } catch (e) {} } }
   nx = Object.assign({}, nx, { n: pName(nx, fri) });
   const nextTime = tomorrow ? PT.next[nx.k] : PT.t[nx.k];
   let diff = mins(nextTime) * 60 - now; if (tomorrow) diff += 86400;
   const hh = Math.floor(diff / 3600), mm = Math.floor(diff % 3600 / 60), ss = diff % 60;
-  const cd = ard(`${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}:${String(ss).padStart(2, "0")}`);
+  /* No leading zero on the hours: an Arabic ٠ in front reads like a dot (his screenshot, Dec 24). */
+  const cd = ard(`${hh ? hh + ":" : ""}${String(mm).padStart(2, "0")}:${String(ss).padStart(2, "0")}`);
   if (!$("#v-prayer").hidden) {
     $("#pNext").textContent = "صلاة " + nx.n;
     $("#pCount").textContent = cd;
@@ -2912,7 +2916,7 @@ function tickPrayer() {
     const k = el.dataset.p, t = el.querySelector("span"), v = to12(PT.t[k]);
     if (PT.t[k] && el.dataset.t !== PT.t[k]) el.dataset.t = PT.t[k];
     if (t.textContent !== v) t.textContent = v;
-    const nb = el.querySelector("b"), nm = k === "Dhuhr" ? (cityWeekday(PT.tz) === "Fri" ? "الجمعة" : "الظهر") : null;
+    const nb = el.querySelector("b"), nm = k === "Dhuhr" ? (cityWeekday(PT.tz) === "Fri" || jm === "eve" ? "الجمعة" : "الظهر") : null;
     if (nb && nm && nb.textContent !== nm) nb.textContent = nm;
     el.classList.toggle("next", tomorrow ? k === "Fajr" : k === nx.k);
     el.classList.toggle("past", !tomorrow && mins(PT.t[k]) * 60 <= now);
@@ -3097,9 +3101,11 @@ window.sakinaApp = {
 { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=f2da287a"; document.head.appendChild(l);
   const t = document.createElement("script"); t.src = "/sakina-tools.js?v=2eb7be5e"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=b81b0da4"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=20e40028"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=20e6dbc9"; m.async = true; document.head.appendChild(m); }
+/* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */
+{ const m = document.createElement("script"); m.src = "/home-polish.js?v=0b172422"; m.async = true; document.head.appendChild(m); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
 { const s = document.createElement("script"); s.src = "/season.js?v=cf214e11"; s.async = true; document.head.appendChild(s); }
 

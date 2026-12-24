@@ -63,7 +63,7 @@
     if (stars) stars.hidden = !j;
     return j;
   }
-  var title = sc.querySelector(".scene-title"), shown = "";
+  var title = sc.querySelector(".scene-title"), shown = sc.dataset.hk || ""; /* the inline first-paint script already wrote this line */
   function headline() {
     if (!title || sc.classList.contains("touring")) return;
     var v = sc.dataset.sky, j = friday(), html = LINES[v], key = v;
