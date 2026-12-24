@@ -2075,17 +2075,17 @@ html body #hero .radio-volume-panel input{accent-color:var(--gold)}
    full alphabetical list below in a tighter row. */
 html #v-quran :is(.rec-rail-cards,.calm-rail){display:flex!important;flex-direction:row!important;gap:12px!important;overflow-x:auto!important;overscroll-behavior-x:contain;scroll-snap-type:x mandatory!important;margin:0 -16px!important;padding:6px 16px 10px!important;scrollbar-width:none;scroll-padding-inline:16px}
 html #v-quran :is(.rec-rail-cards,.calm-rail)::-webkit-scrollbar{display:none}
-html #v-quran :is(.rec-rail-cards,.calm-rail)>.rec-cell,html #v-quran :is(.rec-rail-cards,.calm-rail):not(.rail-open)>.rec-cell:nth-child(n+7){flex:0 0 116px!important;width:116px;display:flex!important;flex-direction:column;align-items:stretch;gap:6px;min-height:0;padding:0;border:0;border-radius:0;background:none;scroll-snap-align:start}
+html #v-quran :is(.rec-rail-cards,.calm-rail)>.rec-cell,html #v-quran :is(.rec-rail-cards,.calm-rail):not(.rail-open)>.rec-cell:nth-child(n+7){flex:0 0 128px!important;width:128px;display:flex!important;flex-direction:column;align-items:stretch;gap:6px;min-height:0;padding:0;border:0;border-radius:0;background:none;scroll-snap-align:start}
 html #v-quran :is(.rec-rail-cards,.calm-rail)+.rail-showall{display:none}
 html #v-quran .rec-cell>.rec-card{display:flex!important;flex-direction:column;align-items:center;gap:4px;min-height:0;text-align:center;position:relative}
-html #v-quran .rec-cell>.rec-card .rec-art{width:116px!important;height:140px!important;aspect-ratio:auto;border-radius:58px 58px 14px 14px!important;border:1.5px solid color-mix(in srgb,var(--gold) 55%,var(--rule));box-shadow:inset 0 0 0 3px var(--panel),0 6px 16px color-mix(in srgb,#000 12%,transparent);background:var(--panel-2)}
+html #v-quran .rec-cell>.rec-card .rec-art{width:128px!important;height:150px!important;aspect-ratio:auto;border-radius:64px 64px 14px 14px!important;border:1.5px solid color-mix(in srgb,var(--gold) 55%,var(--rule));box-shadow:inset 0 0 0 3px var(--panel),0 6px 16px color-mix(in srgb,#000 12%,transparent);background:var(--panel-2)}
 html #v-quran .rec-cell>.rec-card .rec-art.typo .typo-mono{font-size:1.05rem}
-html #v-quran .rec-cell>.rec-card .rec-play-badge{inset-block-end:auto!important;top:112px!important;inset-inline-start:8px!important;width:30px!important;height:30px!important}
+html #v-quran .rec-cell>.rec-card .rec-play-badge{inset-block-end:auto!important;top:114px!important;inset-inline-start:8px!important;width:30px!important;height:30px!important}
 html #v-quran .rec-cell>.rec-card>b{font-size:.86rem;line-height:1.35;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;min-height:2.7em;margin-top:4px}
 html #v-quran .rec-cell>.rec-card>small{font-size:.7rem}
-html #v-quran :is(.rec-rail-cards,.calm-rail) .rec-cell .rec-acts{justify-content:center;gap:4px;flex-direction:row}
-html #v-quran :is(.rec-rail-cards,.calm-rail) .rec-cell :is(.rec-open,.link-chip){min-height:32px!important;padding:0 9px;font-size:.7rem}
-html #v-quran :is(.rec-rail-cards,.calm-rail) .rec-cell .link-chip .live-dot{width:6px;height:6px}
+html #v-quran :is(.rec-rail-cards,.calm-rail) .rec-cell .rec-acts{width:100%;justify-content:center;gap:4px;flex-direction:row}
+html #v-quran :is(.rec-rail-cards,.calm-rail) .rec-cell :is(.rec-open,.link-chip){flex:1 1 0;min-width:0;justify-content:center;min-height:34px!important;padding:0 4px!important;font-size:.7rem}
+html #v-quran :is(.rec-rail-cards,.calm-rail) .rec-cell .link-chip .live-dot{display:none}
 html #v-quran #recList .fav-row>.item{min-height:54px;padding-block:8px}
 html #v-quran #recList .fav-row>.item small{font-size:.72rem}
 html #v-quran #recList .rows{gap:6px}
