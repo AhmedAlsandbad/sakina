@@ -60,3 +60,5 @@
 /* empty «استخدمه»: a short nudge on the box (Dec 23) */
 @keyframes tbNudge{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 @media(prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .tb-custom input.tb-nudge{animation:tbNudge .28s ease 2;border-color:var(--gold)}}
+
+html[data-motion="reduce"] *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
