@@ -144,7 +144,7 @@ async function getJSON(url, cacheKey, maxAgeH) {
 const monogram = name => (name.replace(/^(ال)/, "").trim()[0] || "");
 /* A real face when we have a verified photo, otherwise nothing: the single-letter circles read
    as a template (Dec 23, «مفيش فيه روح»). */
-const recFace = id => (id && REC_PHOTOS[id]) ? `<span class="medal av av-photo"><img src="/reciters/photos/${REC_PHOTOS[id]}.webp" alt="" loading="lazy" decoding="async" width="44" height="44"></span>` : "";
+const recFace = id => (id && REC_PHOTOS[id]) ? `<span class="medal av av-photo"><img src="https://raw.githack.com/AhmedAlsandbad/sakina/preview-motion2-2/reciters/photos/${REC_PHOTOS[id]}.webp" alt="" loading="lazy" decoding="async" width="44" height="44"></span>` : "";
 const avatarHue = id => [152, 168, 38, 196, 130, 24, 180, 46][Math.abs(+id || 0) % 8];
 const CHECK_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="اكتمل"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 const IC = {
@@ -962,12 +962,12 @@ const loadPlayerText = () => {
   if (!playerTextLoading) {
     if (!document.querySelector('link[data-sakina-player-text]')) {
       const l = document.createElement("link");
-      l.rel = "stylesheet"; l.href = "/player-text.css?v=d864e65e"; l.dataset.sakinaPlayerText = "1";
+      l.rel = "stylesheet"; l.href = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-motion2-2/player-text.css?v=d864e65e"; l.dataset.sakinaPlayerText = "1";
       document.head.appendChild(l);
     }
     playerTextLoading = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-text.js?v=ae559c2a"; s.dataset.sakinaPlayerText = "1";
+      s.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-motion2-2/player-text.js?v=ae559c2a"; s.dataset.sakinaPlayerText = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     }).catch(e => { playerTextLoading = null; throw e; });
@@ -988,12 +988,12 @@ $("#shStageBtn").onclick = () => {
   if (!playerStageLoading) {
     if (!document.querySelector('link[data-sakina-player-stage]')) {
       const l = document.createElement("link");
-      l.rel = "stylesheet"; l.href = "/player-stage.css?v=b0b36122"; l.dataset.sakinaPlayerStage = "1";
+      l.rel = "stylesheet"; l.href = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-motion2-2/player-stage.css?v=b0b36122"; l.dataset.sakinaPlayerStage = "1";
       document.head.appendChild(l);
     }
     playerStageLoading = loadPlayerText().then(() => new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-stage.js?v=298a7ba8"; s.dataset.sakinaPlayerStage = "1";
+      s.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-motion2-2/player-stage.js?v=298a7ba8"; s.dataset.sakinaPlayerStage = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     })).catch(() => { playerStageLoading = null; toast("تعذّر فتح وضع العرض"); });
@@ -1086,12 +1086,12 @@ const SECTION_URLS = { "/": "radio", "/radio/": "radio", "/quran/": "quran", "/r
 document.addEventListener("click", e => {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const link = e.target.closest("a"); if (!link) return;
-  const view = SECTION_URLS[link.getAttribute("href")]; if (!view) return;
+  const view = SECTION_URLS[link.getAttribute("href").replace("https://raw.githack.com/AhmedAlsandbad/sakina/preview-motion2-2/", "/")]; if (!view) return;
   if (link.closest(".brand-intro")) return;
   e.preventDefault();
   const hash = "#" + view;
   /* Dec 24: the Radio tab (and any /radio/ link) takes you to the stations, not the top of the home page. The logo ("/") still goes to the top. */
-  const toStations = view === "radio" && link.getAttribute("href") === "/radio/";
+  const toStations = view === "radio" && link.getAttribute("href").replace("https://raw.githack.com/AhmedAlsandbad/sakina/preview-motion2-2/", "/") === "/radio/";
   const goStations = () => { const t = $("#stationsHeading"); if (!t) return; const top = t.getBoundingClientRect().top + scrollY - (($("header.top") || {}).offsetHeight || 64) - 8; window.scrollTo({ top: Math.max(0, top), behavior: scrollBehavior() }); };
   if (location.hash === hash) { if (toStations) goStations(); else window.scrollTo(0, 0); return; }
   if (toStations) window.sakinaToStations = goStations;
@@ -1393,7 +1393,7 @@ $("#quickRadioSearch").addEventListener("keydown", e => {
 });
 $(".brand-intro").addEventListener("click", e => {
   const link = e.target.closest("a"); if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-  const dest = link.getAttribute("href");
+  const dest = link.getAttribute("href").replace("https://raw.githack.com/AhmedAlsandbad/sakina/preview-motion2-2/", "/");
   if (dest === "/quran/") { e.preventDefault(); location.hash = "#quran"; }
   else if (dest === "/reciters/") { e.preventDefault(); openReciterList("", false); }
   else if (dest === "/radio/") { e.preventDefault(); showRadioSection("#stationsHeading"); }
@@ -1613,7 +1613,7 @@ function shortName(n) {
 function recCard(r, sub) {
   const slug = REC_PHOTOS[r.id];
   const art = slug
-    ? `<span class="rec-art" data-photo="${slug}"><img src="/reciters/photos/${slug}.webp" alt="صورة القارئ ${esc(r.name)}" width="320" height="400" loading="lazy" decoding="async"></span>`
+    ? `<span class="rec-art" data-photo="${slug}"><img src="https://raw.githack.com/AhmedAlsandbad/sakina/preview-motion2-2/reciters/photos/${slug}.webp" alt="صورة القارئ ${esc(r.name)}" width="320" height="400" loading="lazy" decoding="async"></span>`
     : `<span class="rec-art typo" aria-hidden="true"><span class="typo-arch"></span><span class="typo-mono is-name">${esc(shortName(r.name))}</span><span class="typo-rule"></span></span>`;
   /* Mo, Dec 21: the whole card plays (bigger target than the old small
      circle); a separate arrow opens the reciter's page. */
@@ -1889,7 +1889,7 @@ function renderRecs() {
     if (surahHits.length) html += `<div class="group-h">السور</div><div class="rows">` +
       surahHits.map(n => `<button class="item" data-sura-search="${n}" aria-label="تشغيل سورة ${esc(SUWAR[n])}"><span class="medal">${ard(n)}</span><span class="t"><b>سورة ${esc(SUWAR[n])}</b><small>استمع بصوت قارئك الأخير أو أشهر القراء</small></span>${IC.play}</button>`).join("") + `</div>`;
   }
-  if (fam.length) html += `<div class="group-h">الأشهر</div><div class="rec-rail" role="list">` + fam.map(r => `<button class="rail-item" role="listitem" data-rec="${r.id}" style="--h:${avatarHue(r.id)}">${REC_PHOTOS[r.id] ? `<span class="av av-photo"><img src="/reciters/photos/${REC_PHOTOS[r.id]}.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span>` : `<span class="av av-name">${esc(shortName(r.name))}</span>`}<b>${esc(r.name)}</b></button>`).join("") + `</div><div class="group-h">كل القرّاء أبجديًا</div>`;
+  if (fam.length) html += `<div class="group-h">الأشهر</div><div class="rec-rail" role="list">` + fam.map(r => `<button class="rail-item" role="listitem" data-rec="${r.id}" style="--h:${avatarHue(r.id)}">${REC_PHOTOS[r.id] ? `<span class="av av-photo"><img src="https://raw.githack.com/AhmedAlsandbad/sakina/preview-motion2-2/reciters/photos/${REC_PHOTOS[r.id]}.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span>` : `<span class="av av-name">${esc(shortName(r.name))}</span>`}<b>${esc(r.name)}</b></button>`).join("") + `</div><div class="group-h">كل القرّاء أبجديًا</div>`;
   const groups = [];
   shown.forEach(r => { const key = q ? "" : r.letter; if (!groups.length || groups[groups.length - 1].k !== key) groups.push({ k: key, rows: [] }); groups[groups.length - 1].rows.push(r); });
   html += groups.map(g => `<section class="rgroup">${g.k ? `<div class="letter">${esc(g.k)}</div>` : ""}<div class="rows">${g.rows.map(row).join("")}</div></section>`).join("");
@@ -1948,7 +1948,7 @@ function openReciter(id, moshafId, fromPop) {
   /* Same verified photo the player uses (REC_PHOTOS); letter monogram otherwise. */
   const av = $("#recAvatar"), avSlug = REC_PHOTOS[r.id];
   av.style.setProperty("--h", avatarHue(r.id)); av.classList.toggle("has-photo", !!avSlug);
-  if (avSlug) av.innerHTML = `<img src="/reciters/photos/${avSlug}.webp" alt="صورة القارئ ${esc(r.name)}" width="96" height="96" decoding="async">`;
+  if (avSlug) av.innerHTML = `<img src="https://raw.githack.com/AhmedAlsandbad/sakina/preview-motion2-2/reciters/photos/${avSlug}.webp" alt="صورة القارئ ${esc(r.name)}" width="96" height="96" decoding="async">`;
   else av.textContent = monogram(r.name);
   $("#recName").textContent = r.name;
   const fb = $("#followRec");
@@ -2179,7 +2179,7 @@ let verseCardP = null;
 function verseCard() {
   if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
   return verseCardP || (verseCardP = new Promise((res, rej) => {
-    const t = document.createElement("script"); t.src = "/verse-card.js?v=dfbfc2ca"; t.async = true;
+    const t = document.createElement("script"); t.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-motion2-2/verse-card.js?v=dfbfc2ca"; t.async = true;
     t.onload = () => window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card"));
     t.onerror = () => { verseCardP = null; rej(new Error("card")); };
     document.head.appendChild(t);
@@ -3099,16 +3099,16 @@ window.sakinaApp = {
   surahStartPage: SURAH_START_PAGE,
   suwar: () => SUWAR
 };
-{ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=f2da287a"; document.head.appendChild(l);
-  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=2eb7be5e"; t.async = true; document.head.appendChild(t); }
+{ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-motion2-2/sakina-tools.css?v=f2da287a"; document.head.appendChild(l);
+  const t = document.createElement("script"); t.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-motion2-2/sakina-tools.js?v=2eb7be5e"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=20e40028"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-motion2-2/home-hub.js?v=20e40028"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
-{ const m = document.createElement("script"); m.src = "/motion.js?v=734dca9a"; m.async = true; document.head.appendChild(m); }
+{ const m = document.createElement("script"); m.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-motion2-2/motion.js?v=734dca9a"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */
-{ const m = document.createElement("script"); m.src = "/home-polish.js?v=0b172422"; m.async = true; document.head.appendChild(m); }
+{ const m = document.createElement("script"); m.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-motion2-2/home-polish.js?v=0b172422"; m.async = true; document.head.appendChild(m); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
-{ const s = document.createElement("script"); s.src = "/season.js?v=aeba36a5"; s.async = true; document.head.appendChild(s); }
+{ const s = document.createElement("script"); s.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-motion2-2/season.js?v=aeba36a5"; s.async = true; document.head.appendChild(s); }
 
 /* boot */
 /* Don't force "#radio" into a clean URL: radio is the default view, so a
