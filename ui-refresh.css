@@ -216,3 +216,13 @@ html .sakina-home-install[hidden]{display:none!important} /* app-feel.css forces
 .prayer-bar .dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
 #nextChip{display:none!important}
 .prayer-bar:hover{border-color:var(--gold)}
+
+/* UX/motion audit 2026-12-24 */
+@media(max-width:859px){section,.box,.seo-content{scroll-margin-bottom:calc(var(--dock-h) + 24px)}}
+@media(max-width:600px){#shortcutsBtn{display:none!important}}
+footer a,.site-footer a{min-height:44px;display:inline-flex;align-items:center}
+#reduceMotion{width:22px;height:22px;accent-color:var(--gold)}
+.chips,.chip-row,.rad-filters{mask-image:linear-gradient(to left,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+html[dir="ltr"] .chips,html[dir="ltr"] .chip-row{mask-image:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+@media(hover:none){.c-sm:hover,.q-act:hover{transform:none!important}}
+.sk{min-height:66px}
