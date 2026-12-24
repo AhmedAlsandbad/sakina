@@ -1953,3 +1953,72 @@ html #stations .st .st-count{display:flex;align-items:center;gap:5px;margin-top:
 html #stations .st .st-count[hidden]{display:none}
 html #stations .st .st-count::before{content:"";width:7px;height:7px;border-radius:50%;background:#c0392b;flex:none}
 :root[data-theme="dark"] #stations .st .st-count{color:#ff9a8a}
+
+/* Dec 24 (his PDF), surah pages: the text as a mushaf page, listening inside it, reading mode. */
+.seo-content .surah-page{--q-base:clamp(1.3rem,5.4vw,1.5rem)}
+html .surah-page .surah-text{line-height:1.95;text-align:justify;text-justify:inter-word;text-align-last:center}
+html .surah-page .ayah-num{display:inline;min-width:0;height:auto;padding:0 .12em;margin:0;border:0;border-radius:0;box-shadow:none;font-size:.82em;vertical-align:baseline;color:var(--gold);font-family:"Amiri Quran","Amiri",serif}
+html .surah-page .an-b{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal}
+html .surah-banner{position:relative;max-width:22rem;padding:8px 26px 9px}
+html .surah-banner::before,html .surah-banner::after{content:"";position:absolute;top:50%;width:7px;height:7px;background:var(--gold);transform:translateY(-50%) rotate(45deg)}
+html .surah-banner::before{inset-inline-start:-4px}html .surah-banner::after{inset-inline-end:-4px}
+.pg-mark{display:inline-flex;align-items:center;gap:6px;margin:0 .35em;padding:0 9px;height:1.5em;border-radius:999px;vertical-align:.25em;font:600 .5em/1 var(--f-ui,system-ui);color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);background:color-mix(in srgb,var(--gold) 7%,transparent);user-select:none;-webkit-user-select:none}
+.pg-mark b{font-weight:700}.pg-mark i{font-style:normal;color:var(--dim)}
+.surah-text>.pg-mark:first-child{display:none}
+html .surah-text .ayah.is-playing{background:color-mix(in srgb,var(--gold) 14%,transparent);box-shadow:inset -3px 0 0 var(--gold)}
+html[dir="ltr"] .surah-text .ayah.is-playing,html:lang(en) .surah-text .ayah.is-playing{box-shadow:inset 3px 0 0 var(--gold)}
+.sl-progress,.sf-progress{position:fixed;inset:0 0 auto 0;height:2px;z-index:70;background:var(--gold);transform:scaleX(0);transform-origin:right;pointer-events:none}
+html:lang(en) .sl-progress,html:lang(en) .sf-progress{transform-origin:left}
+.sl-bar{position:fixed;inset-inline:0;top:0;z-index:65;display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 12px;background:color-mix(in srgb,var(--panel) 94%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);font-size:.88rem;color:var(--ink)}
+.sl-pp{flex:none;width:36px;height:36px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--gold);color:var(--gold-ink,#1b1408);cursor:pointer}
+.sl-pp svg{width:18px;height:18px}.sl-pp .i-play{display:none}.sl-pp.paused .i-play{display:block}.sl-pp.paused .i-pause{display:none}
+.sl-txt{flex:1;min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:2px 4px;line-height:1.35}
+.sl-where{color:var(--dim)}
+.sl-voice{border:0;background:none;padding:6px 2px;font:inherit;font-weight:700;color:var(--gold);cursor:pointer;min-height:36px}
+.sl-time{flex:none;direction:ltr;unicode-bidi:isolate;color:var(--dim);font-variant-numeric:tabular-nums;font-size:.8rem}
+.sl-x{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--dim);font-size:1rem;cursor:pointer}
+.sl-menu{position:absolute;top:100%;inset-inline-start:52px;margin-top:6px;display:grid;min-width:12rem;padding:6px;border-radius:14px;background:var(--panel);border:1px solid var(--rule);box-shadow:0 18px 40px -18px rgba(0,0,0,.45)}
+.sl-menu[hidden]{display:none}
+.sl-menu button,.sl-menu a{display:block;text-align:start;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font:inherit;color:var(--ink);text-decoration:none;line-height:44px;cursor:pointer}
+.sl-menu [aria-checked="true"]{background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--gold);font-weight:700}
+.sl-menu .sl-more{color:var(--dim);border-top:1px solid var(--rule);border-radius:0}
+.sf-enter{margin-inline-start:auto;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--rule);background:none;color:var(--ink);font:inherit;font-size:.85rem;cursor:pointer}
+html.surah-focus header.top,html.surah-focus .tabs-bottom,html.surah-focus .tabs-top,html.surah-focus .crumbs,html.surah-focus .handoff,html.surah-focus footer,html.surah-focus .seo-content>:not(.surah-text-box),html.surah-focus .seo-content~*,html.surah-focus .surah-text-box>:not(.surah-text-details),html.surah-focus .surah-text-details>summary,html.surah-focus .surah-size{display:none!important}
+html.surah-focus .surah-text-box{padding:0;border:0;background:none;box-shadow:none}
+html.surah-focus .surah-page{margin-top:10px}
+html.surah-focus body{padding-bottom:24px}
+.sf-aa{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));inset-inline-end:16px;z-index:66;width:48px;height:48px;border-radius:50%;border:1px solid var(--rule);background:var(--panel);color:var(--gold);font:700 1.05rem/1 "Amiri",serif;box-shadow:0 10px 24px -14px rgba(0,0,0,.5);cursor:pointer}
+.sf-aa{inset-inline-end:auto;inset-inline-start:auto;left:16px}
+.sf-sheet{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom));left:16px;z-index:67;display:grid;gap:10px;width:min(320px,calc(100vw - 32px));padding:14px;border-radius:18px;background:var(--panel);border:1px solid var(--rule);box-shadow:0 22px 50px -20px rgba(0,0,0,.55)}
+.sf-sheet[hidden]{display:none}
+.sf-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sf-row span{flex:1 0 100%;color:var(--dim);font-size:.8rem}
+.sf-row button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--rule);background:none;color:var(--ink);font:inherit;cursor:pointer}
+.sf-exit{min-height:44px;border-radius:12px;border:0;background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+html.tahajjud .surah-page{background:#15120c;box-shadow:none;border-color:color-mix(in srgb,var(--gold) 30%,transparent)}
+html.tahajjud .surah-page .surah-text{color:#d9cdb6}
+/* Surah index: a book's contents page, the bookmark on top. */
+html #surahGrid.grid{display:block}
+html .seo-content #surahGrid>a.card.ix::before,html .seo-content #surahGrid>a.card.ix::after{display:none!important;content:none!important}
+html .seo-content #surahGrid>a.card.ix{flex-direction:row;justify-content:flex-start;animation:none!important;opacity:1;transform:none;padding-inline:4px!important;
+ display:flex;align-items:baseline;gap:10px;min-height:48px;padding:10px 4px;border:0;border-bottom:1px solid var(--rule);border-radius:0;background:none;box-shadow:none;font-family:"Amiri",var(--f-naskh,serif);font-size:1.08rem;color:var(--ink)}
+html .seo-content #surahGrid>a.card.ix[hidden]{display:none!important}
+#surahGrid .ix-meta{flex:1;display:flex;align-items:baseline;gap:8px;min-width:0;font-family:var(--f-ui,system-ui);font-size:.78rem}
+#surahGrid .ix-meta small{color:var(--dim);white-space:nowrap}
+#surahGrid .ix-lead{flex:1;min-width:16px;border-bottom:1.5px dotted color-mix(in srgb,var(--dim) 55%,transparent);transform:translateY(-3px)}
+#surahGrid .ix-meta b{color:var(--gold);font-weight:700;font-size:.9rem;min-width:2.2em;text-align:end}
+#surahGrid .rev-n{display:none}
+.ix-mark{display:flex;align-items:center;gap:14px;margin:0 0 14px;padding:14px 16px;border-radius:18px;background:var(--panel);border:1px solid color-mix(in srgb,var(--gold) 40%,var(--rule));text-decoration:none;color:var(--ink)}
+.ix-mark svg{flex:none;width:26px;height:26px;color:var(--gold)}
+.ix-mark span{flex:1;display:grid;gap:3px}.ix-mark b{font-size:1rem}.ix-mark small{color:var(--dim);font-size:.8rem}
+.ix-mark em{font-style:normal;color:var(--gold);font-weight:600;font-size:.88rem}
+/* Motion (all off with reduced motion or the footer's motion switch). */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:360ms}
+  html.vt-fast::view-transition-old(root),html.vt-fast::view-transition-new(root){animation-duration:240ms}
+  html:not([data-motion="reduce"]) .sl-pp:active,html:not([data-motion="reduce"]) .sf-aa:active,html:not([data-motion="reduce"]) .ix-mark:active,html:not([data-motion="reduce"]) #surahGrid a.card.ix:active{transform:scale(.93);transition:transform 120ms cubic-bezier(.34,1.56,.64,1)}
+  html:not([data-motion="reduce"]) .sl-bar:not([hidden]){animation:slIn 260ms cubic-bezier(.2,.8,.2,1)}
+  html:not([data-motion="reduce"]) .surah-text .ayah{transition:background-color .25s,box-shadow .25s}
+}
+@keyframes slIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+html[data-motion="reduce"]::view-transition-group(*){animation:none!important}
