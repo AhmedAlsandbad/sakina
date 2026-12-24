@@ -274,7 +274,7 @@
     var ref = AYAT[day % AYAT.length], s = ref[0], a = ref[1], name = NAMES[s - 1];
     $("#ayahDayRef").textContent = "سورة " + name + " · الآية " + ard(a);
     var read = $("#ayahDayRead"); read.href = "/surahs/" + SLUGS[s - 1] + "/#ayah-" + a;
-    getJSON("/quran-text/" + pad(s) + ".json", "qt" + s, 720).then(function (d) {
+    getJSON("https://raw.githack.com/AhmedAlsandbad/sakina/preview-mj-1/quran-text/" + pad(s) + ".json", "qt" + s, 720).then(function (d) {
       var t = d.ayahs[a - 1] || "";
       if (a === 1 && s !== 1) t = t.replace(/^بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\s*/, "");
       $("#ayahDayText").textContent = t + " ﴿" + ard(a) + "﴾";
