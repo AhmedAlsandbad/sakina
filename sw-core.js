@@ -1,5 +1,5 @@
 // Sakina Quran service worker: app shell, Web Push and reminder checks.
-const V = "sakina-3365cba2";
+const V = "sakina-3fb7260e";
 // Runtime and font caches keep their names across releases so a deploy does not wipe them.
 const RT = "sakina-rt";
 const RT_MAX = 150;
@@ -16,7 +16,7 @@ const SHELL = [
   "/offline.html",
   "/app.bundle.css?v=74fa2ba2",
   "/seo.bundle.css?v=ea9b1b77",
-  "/ui-part2.css?v=3ddcce33",
+  "/ui-part2.css?v=5c835ce3",
   "/data.js?v=6f34d5f1",
   "/app.js?v=fdb8820b",
   "/app-core.js?v=10f536cb",
