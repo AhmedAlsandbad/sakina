@@ -884,7 +884,7 @@
     function loadCard() {
       if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
       return new Promise(function (res, rej) {
-        var sc = document.createElement("script"); sc.src = "/verse-card.js?v=150dfb75"; sc.async = true;
+        var sc = document.createElement("script"); sc.src = "/verse-card.js?v=b0df5195"; sc.async = true;
         sc.onload = function () { window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card")); }; sc.onerror = rej;
         document.head.appendChild(sc);
       });

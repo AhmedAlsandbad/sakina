@@ -220,3 +220,15 @@ html[data-motion="reduce"] .stg-bg i,html[data-motion="reduce"] .stg-in,html[dat
 .stg:not([data-mode="page"]) .stg-verse::before{content:"";position:absolute;inset:-26px 4px -14px;border:1px solid var(--stg-acc-line);border-bottom:0;border-radius:999px 999px 26px 26px;opacity:.55;pointer-events:none}
 .stg:not([data-mode="page"]) .stg-vtext{font-size:clamp(1.9rem,8.4vw,2.9rem)}
 .stg:not([data-mode="page"]) .stg-foot{padding-top:12px}
+
+/* Dec 24: «فيديو لمجموعة آيات» picker */
+.stg-clip{position:absolute;z-index:6;inset:auto 12px calc(18px + env(safe-area-inset-bottom)) 12px;padding:16px;border-radius:22px;background:color-mix(in srgb,var(--stg-bg2) 82%,#000);border:1px solid var(--stg-acc-line);box-shadow:0 20px 50px -20px #000;color:var(--stg-ink);display:grid;gap:12px}
+.stg-clip[hidden]{display:none}
+.stg-clip-t{font-size:1rem;color:var(--stg-acc2)}
+.stg-clip-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stg-clip-row label{display:grid;gap:6px;font-size:.8rem;color:var(--stg-dim)}
+.stg-clip-row select{min-height:44px;border-radius:14px;border:1px solid var(--stg-btnline);background:var(--stg-btn);color:var(--stg-ink);padding:0 10px;font:inherit;font-size:1rem}
+.stg-clip-note{margin:0;font-size:.76rem;color:var(--stg-dim)}
+.stg-clip-acts{display:flex;gap:8px}
+.stg-clip-go{flex:1;min-height:46px;border:0;border-radius:999px;background:var(--stg-acc);color:var(--stg-acc-ink);font:inherit;font-weight:700}
+.stg-clip-x{min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--stg-btnline);background:none;color:var(--stg-ink);font:inherit}

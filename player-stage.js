@@ -107,6 +107,7 @@
 
   /* ---------- icons ---------- */
   var SVG = {
+    film: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 9h18M3 15h18M8 5v4M16 5v4M8 15v4M16 15v4"/></svg>',
     down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
     palette: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1"/><circle cx="10" cy="7.5" r="1.1"/><circle cx="14.5" cy="7.5" r="1.1"/><circle cx="17" cy="11.2" r="1.1"/></svg>',
     play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l11.5-7z"/></svg>',
@@ -137,6 +138,7 @@
     return b;
   }
 
+  var clipBox = null, cardP = null;
   var stage, frame, surahEl, recEl, discNo, wordsBtn, vWrap, vCard, vText, vMeta, pWrap, paper, pJuz, pSurah, pBox, pText, pNo,
     pPrev, pNext, noteEl, progI, tCur, tDur, playBtn, modeBtn, cleanBtn, panel, hintEl;
 
@@ -157,9 +159,17 @@
     barEnd.appendChild(modeBtn);
     cleanBtn = iconBtn("stg-ic", "", "", "clean");
     barEnd.appendChild(cleanBtn);
+    barEnd.appendChild(iconBtn("stg-ic", "فيديو لمجموعة آيات", SVG.film, "clip"));
     barEnd.appendChild(iconBtn("stg-ic", "تخصيص الشكل", SVG.sliders, "custom"));
     bar.appendChild(barEnd);
     frame.appendChild(bar);
+    /* Dec 24 (his ask, like «مجلس القرّاء»): share a video of several ayat in a row. */
+    clipBox = el("div", "stg-clip", { role: "group", "aria-label": "فيديو لمجموعة آيات" });
+    clipBox.hidden = true;
+    clipBox.innerHTML = '<b class="stg-clip-t">فيديو لمجموعة آيات</b><div class="stg-clip-row"><label>من الآية <select data-clip="from"></select></label><label>إلى الآية <select data-clip="to"></select></label></div>' +
+      '<p class="stg-clip-note">لحد ١٠ آيات، بصوت مشاري العفاسي، وبيتجهز على جهازك.</p><div class="stg-clip-acts"><button type="button" class="stg-clip-go" data-act="clip-go">جهّز الفيديو</button><button type="button" class="stg-clip-x" data-act="clip-close">إلغاء</button></div>';
+    frame.appendChild(clipBox);
+    clipBox.querySelector('[data-clip="from"]').addEventListener("change", fillClipTo);
 
     /* now playing: the surah number in an eight-point star, then the
        surah name and the reciter, read from the right like a page */
@@ -471,6 +481,45 @@
     vMeta.textContent = "";
     vText.style.fontSize = "";
     vText.style.transform = "";
+  }
+  function clipOpts(sel, a0, a1, pick) {
+    sel.textContent = "";
+    for (var a = a0; a <= a1; a++) { var o = document.createElement("option"); o.value = a; o.textContent = ard(a); if (a === pick) o.selected = true; sel.appendChild(o); }
+  }
+  function fillClipTo() {
+    var d = cur.data; if (!d || !clipBox) return;
+    var from = +clipBox.querySelector('[data-clip="from"]').value || 1, n = d.ayahs.length;
+    clipOpts(clipBox.querySelector('[data-clip="to"]'), from, Math.min(n, from + 9), Math.min(n, from + 2));
+  }
+  function openClip() {
+    var d = cur.data; if (!d || !clipBox) return;
+    var from = activeAyah > 0 ? activeAyah : 1;
+    clipOpts(clipBox.querySelector('[data-clip="from"]'), 1, d.ayahs.length, from);
+    fillClipTo();
+    clipBox.hidden = false;
+  }
+  function loadVerseCard() {
+    if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
+    return cardP || (cardP = new Promise(function (res, rej) {
+      var t = document.createElement("script"); t.src = "/verse-card.js?v=b0df5195"; t.async = true;
+      t.onload = function () { window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card")); };
+      t.onerror = function () { cardP = null; rej(new Error("card")); };
+      document.head.appendChild(t);
+    }));
+  }
+  function goClip() {
+    var d = cur.data; if (!d || !clipBox) return;
+    var from = +clipBox.querySelector('[data-clip="from"]').value || 1, to = +clipBox.querySelector('[data-clip="to"]').value || from;
+    var range = [];
+    for (var a = from; a <= to && range.length < 10; a++) range.push({ ayah: a, text: ayahBody(d, a) });
+    var name = d.name || "", go = clipBox.querySelector(".stg-clip-go");
+    go.disabled = true;
+    loadVerseCard().then(function (card) {
+      clipBox.hidden = true;
+      card.open({ kind: "ayah", lang: "ar", surah: d.surah, ayah: from, title: "سورة " + name, text: range[0].text, num: from, quran: true,
+        ref: name + " · الآيات " + ard(from) + "–" + ard(to), refBase: name, range: range,
+        reciter: "مشاري العفاسي", file: "sakina-" + d.surah + "-" + from + "-" + to });
+    }).catch(function () {}).then(function () { go.disabled = false; });
   }
   function ayahBody(data, a) {
     var text = data.ayahs[a - 1] || "";
@@ -892,6 +941,9 @@
     var act = b.getAttribute("data-act");
     if (act === "close") close();
     else if (act === "custom") togglePanel(panel.hidden);
+    else if (act === "clip") openClip();
+    else if (act === "clip-go") goClip();
+    else if (act === "clip-close") clipBox.hidden = true;
     else if (act === "custom-done") togglePanel(false);
     else if (act === "play") clickSheet("shPlay");
     else if (act === "back") clickSheet("shBack");

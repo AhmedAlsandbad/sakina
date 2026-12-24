@@ -634,7 +634,7 @@
     ov.innerHTML = '<div class="vc-sheet" role="dialog" aria-modal="true" aria-labelledby="vcTitle"><div class="vc-top"><h2 id="vcTitle">' + (c.kind === "dhikr" ? t.titleDhikr : t.titleAyah) + '</h2><button type="button" class="vc-x" aria-label="' + t.close + '">×</button></div>' +
       '<div class="vc-frame"><p class="vc-wait" role="status">' + t.wait + '</p><img alt="" hidden></div>' +
       '<div class="vc-opts">' + chips("look", LOOKS, lang) + chips("size", SIZES, lang) + noteChip + '</div>' +
-      '<div class="vc-acts"><button type="button" class="vc-chip vc-main" data-share hidden>' + t.share + '</button><button type="button" class="vc-chip" data-whatsapp>' + t.whatsapp + '</button><button type="button" class="vc-chip" data-x>' + t.x + '</button><button type="button" class="vc-chip" data-save>' + t.save + '</button><button type="button" class="vc-chip" data-copy>' + t.copy + '</button>' + (canVideo(c) ? '<button type="button" class="vc-chip vc-video" data-video>' + t.video + '</button><button type="button" class="vc-chip" data-vsave hidden>' + t.videoSave + '</button>' : "") + '</div>' +
+      '<div class="vc-acts"><button type="button" class="vc-chip vc-main" data-share hidden>' + t.share + '</button><button type="button" class="vc-chip" data-whatsapp>' + t.whatsapp + '</button><button type="button" class="vc-chip" data-x>' + t.x + '</button><button type="button" class="vc-chip" data-save>' + t.save + '</button><button type="button" class="vc-chip" data-copy>' + t.copy + '</button>' + (canVideo(c) ? '<button type="button" class="vc-chip vc-video" data-video>' + (c.range && c.range.length > 1 ? (c.lang === "en" ? "Video of ayat " + c.range[0].ayah + "–" + c.range[c.range.length - 1].ayah : "فيديو الآيات " + ard(c.range[0].ayah) + "–" + ard(c.range[c.range.length - 1].ayah)) : t.video) + '</button><button type="button" class="vc-chip" data-vsave hidden>' + t.videoSave + '</button>' : "") + '</div>' +
       '<p class="vc-hint">' + t.hint + '</p></div>';
     ov.addEventListener("click", function (e) {
       if (e.target === ov || e.target.closest(".vc-x")) { close(); return; }
@@ -768,6 +768,82 @@
     if (vb) { vb.textContent = T[cur && cur.lang === "en" ? "en" : "ar"].video; vb.classList.remove("vc-main"); }
     if (sv) sv.hidden = true;
   }
+  function ayahBytes(surah, ayah) {
+    return fetch("https://api.alquran.cloud/v1/ayah/" + surah + ":" + ayah + "/ar.alafasy")
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .catch(function () { return null; })
+      .then(function (d) {
+        var p3 = function (n) { return String(n).padStart(3, "0"); }, id = p3(surah) + p3(ayah);
+        var list = [].concat(d && d.data ? [d.data.audio].concat(d.data.audioSecondary || []) : [],
+          ["https://everyayah.com/data/Alafasy_128kbps/" + id + ".mp3", "https://verses.quran.com/Alafasy/mp3/" + id + ".mp3"]).filter(Boolean);
+        var tryAt = function (i) {
+          if (i >= list.length) return Promise.reject(new Error("no audio"));
+          return fetch(list[i], { mode: "cors", credentials: "omit" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+            .catch(function () { return tryAt(i + 1); });
+        };
+        return tryAt(0);
+      });
+  }
+  /* Dec 24 (his ask, like «مجلس القرّاء»): a video of several ayat in a row, picked in the
+     full-screen view. Each ayah's recitation is fetched and joined with a short pause, and the
+     card shows each ayah while it is recited. */
+  function rangeVideo(btn, card, lang, t, actx, fail) {
+    var list = card.range.slice(0, 10), gap = 0.35;
+    var dec = function (buf) { return new Promise(function (res, rej) { var p = actx.decodeAudioData(buf, res, rej); if (p && p.then) p.then(res, rej); }); };
+    var got = 0;
+    Promise.all(list.map(function (r) {
+      return ayahBytes(card.surah, r.ayah).then(dec).then(function (b) { got++; btn.textContent = t.videoWait + (lang === "en" ? got + "/" + list.length : ard(got) + "/" + ard(list.length)); return b; });
+    })).then(function (bufs) {
+      if (!ov || cur !== card) { fail(); return; }
+      var rate = bufs[0].sampleRate, ch = Math.max.apply(null, bufs.map(function (b) { return b.numberOfChannels; }));
+      var gapN = Math.round(gap * rate), total = bufs.reduce(function (n, b) { return n + Math.round(b.duration * rate) + gapN; }, 0);
+      var out = actx.createBuffer(ch, total, rate), at = 0, marks = [];
+      bufs.forEach(function (b, i) {
+        marks.push(at / rate);
+        for (var c = 0; c < ch; c++) out.getChannelData(c).set(b.getChannelData(Math.min(c, b.numberOfChannels - 1)).subarray(0, Math.min(b.length, total - at)), at);
+        at += Math.round(b.duration * rate) + gapN;
+      });
+      var srcs = list.map(function (r) {
+        return draw(Object.assign({}, card, { ayah: r.ayah, num: r.ayah, text: r.text, ref: card.refBase ? card.refBase + " · الآية " + ard(r.ayah) : card.ref }));
+      });
+      var sc = Math.min(1, 720 / srcs[0].width), W = Math.round(srcs[0].width * sc / 2) * 2, H = Math.round(srcs[0].height * sc / 2) * 2;
+      var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+      var ctx = cv.getContext("2d"), dur = out.duration + 0.4, t0 = 0, raf = 0;
+      var frame = function () {
+        var el = t0 ? (actx.currentTime - t0) : 0, k = Math.max(0, Math.min(1, el / dur)), i = 0;
+        while (i < marks.length - 1 && el >= marks[i + 1]) i++;
+        var since = el - marks[i];
+        ctx.globalAlpha = 1; ctx.drawImage(srcs[i], 0, 0, W, H);
+        if (i > 0 && since < 0.35) { ctx.globalAlpha = 1 - since / 0.35; ctx.drawImage(srcs[i - 1], 0, 0, W, H); ctx.globalAlpha = 1; }
+        if (el < 0.5) { ctx.globalAlpha = 1 - el / 0.5; ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+        var bw = W * 0.5, bx = (W - bw) / 2, by = H - Math.max(14, H * 0.018);
+        ctx.fillStyle = "rgba(201,154,69,.25)"; ctx.fillRect(bx, by, bw, 4);
+        ctx.fillStyle = "#c99a45"; ctx.fillRect(bx + bw * (1 - k), by, bw * k, 4);
+        btn.textContent = t.videoWait + (lang === "en" ? Math.round(k * 100) + "%" : ard(Math.round(k * 100)) + "٪");
+        raf = requestAnimationFrame(frame);
+      };
+      frame();
+      var dest = actx.createMediaStreamDestination(), node = actx.createBufferSource();
+      node.buffer = out; node.connect(dest);
+      var stream = cv.captureStream(30); dest.stream.getAudioTracks().forEach(function (tr) { stream.addTrack(tr); });
+      var type = vType(), chunks = [], rec;
+      try { rec = new MediaRecorder(stream, type ? { mimeType: type, videoBitsPerSecond: 2500000 } : undefined); } catch (e) { cancelAnimationFrame(raf); fail(); return; }
+      rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+      rec.onstop = function () {
+        cancelAnimationFrame(raf); try { actx.close(); } catch (e) {}
+        vBusy = false;
+        if (!chunks.length || !ov) { fail(); return; }
+        vBlob = new Blob(chunks, { type: rec.mimeType || type || "video/webm" });
+        btn.disabled = false; btn.textContent = t.videoReady; btn.classList.add("vc-main");
+        var sv = ov.querySelector("[data-vsave]"); if (sv) sv.hidden = false;
+        fire("ayah_video", { seconds: Math.round(out.duration), ayat: list.length });
+      };
+      (actx.resume ? actx.resume() : Promise.resolve()).then(function () {
+        rec.start(250); t0 = actx.currentTime; node.start();
+        setTimeout(function () { try { rec.state !== "inactive" && rec.stop(); } catch (e) {} }, dur * 1000);
+      });
+    }).catch(fail);
+  }
   function video(btn) {
     if (!cur || vBusy) return;
     var lang = cur.lang === "en" ? "en" : "ar", t = T[lang];
@@ -781,6 +857,7 @@
     vBusy = true; btn.disabled = true; btn.textContent = t.videoWait;
     var card = cur, AC = window.AudioContext || window.webkitAudioContext, actx = new AC();
     var fail = function () { vBusy = false; btn.disabled = false; btn.textContent = t.video; if (ov) toast(t.videoFail); try { actx.close(); } catch (e) {} fire("ayah_video_fail"); };
+    if (card.range && card.range.length > 1) { rangeVideo(btn, card, lang, t, actx, fail); return; }
     fetch("https://api.alquran.cloud/v1/ayah/" + card.surah + ":" + card.ayah + "/ar.alafasy")
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .catch(function () { return null; })
