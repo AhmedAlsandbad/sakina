@@ -60,12 +60,31 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function dstr(d) { return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+  /* weekStart is unpadded (2026-12-9): new Date(that + "T00:00:00") is
+     Invalid in Chrome, which broke portions on single-digit days. */
+  function parseDay(str) { var a = String(str || "").split("-").map(Number);
+    return a.length === 3 && a[0] ? new Date(a[0], a[1] - 1, a[2]) : new Date(NaN); }
   function load() {
     try { return JSON.parse(localStorage.getItem("sakina:wird") || "null"); }
     catch (e) { return null; }
   }
   function save(w) { try { localStorage.setItem("sakina:wird", JSON.stringify(w)); } catch (e) {} }
   var wird = load();
+  /* Auto-rollover: returning after the week ends used to show day 7 forever
+     and ticking wrote dates outside the week. Advance whole elapsed weeks
+     (start page moves on, done clears, streak/counter history kept). */
+  if (wird && wird.weekStart) {
+    var _ws = parseDay(wird.weekStart), _now = new Date();
+    _now.setHours(0, 0, 0, 0);
+    var _weeks = Math.floor((_now - _ws) / 604800000);
+    if (_weeks >= 1 && !isNaN(_ws)) {
+      var _total = planPages(wird.kind);
+      if (_total) wird.startPage = ((wird.startPage - 1 + _total * _weeks) % 604) + 1;
+      _ws.setDate(_ws.getDate() + _weeks * 7);
+      wird.weekStart = dstr(_ws); wird.done = {};
+      save(wird);
+    }
+  }
 
   function touchStreak() {
     try {
@@ -96,7 +115,7 @@
   }
   // 7 daily portions starting at wird.weekStart (a date string)
   function portions() {
-    var out = [], start = new Date(wird.weekStart + "T00:00:00");
+    var out = [], start = parseDay(wird.weekStart);
     var total = planPages(wird.kind), per = Math.ceil(total / 7);
     for (var i = 0; i < 7; i++) {
       var d = new Date(start); d.setDate(d.getDate() + i);

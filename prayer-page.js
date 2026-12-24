@@ -195,14 +195,28 @@
   tools.querySelector("#qiblaCompass").addEventListener("click", async e => {
     const note = tools.querySelector("#ptNote");
     const begin = () => {
+      let sawAbsolute = false, aligned = false, sx = null, sy = null;
       const onOrient = ev => {
+        /* Absolute and relative alpha disagree; once absolute arrives,
+           ignore the relative stream instead of flipping between them. */
+        if (ev.type === "deviceorientationabsolute") sawAbsolute = true;
+        else if (sawAbsolute && ev.webkitCompassHeading == null) return;
         const h = ev.webkitCompassHeading != null ? ev.webkitCompassHeading
           : (ev.alpha != null ? 360 - ev.alpha : null);
         if (h == null || !Number.isFinite(h)) return;
-        heading = h; paintNeedle();
+        /* Circular EMA: raw sensor heading jittered the needle every event. */
+        const rad = h * Math.PI / 180, a = 0.15;
+        sx = sx == null ? Math.sin(rad) : sx + a * (Math.sin(rad) - sx);
+        sy = sy == null ? Math.cos(rad) : sy + a * (Math.cos(rad) - sy);
+        heading = (Math.atan2(sx, sy) * 180 / Math.PI + 360) % 360;
+        paintNeedle();
         const off = Math.abs(((qibla.bearing - heading + 540) % 360) - 180);
-        note.textContent = off <= 5 ? (EN ? "You are facing the qibla" : "أنت تواجه القبلة الآن") : "";
-        if (off <= 5 && navigator.vibrate) { try { navigator.vibrate(30); } catch (err) {} }
+        const nowAligned = off <= 5;
+        if (nowAligned !== aligned) {
+          aligned = nowAligned;
+          note.textContent = aligned ? (EN ? "You are facing the qibla" : "أنت تواجه القبلة الآن") : "";
+          if (aligned && navigator.vibrate) { try { navigator.vibrate(30); } catch (err) {} }
+        }
       };
       window.addEventListener("deviceorientationabsolute", onOrient, true);
       window.addEventListener("deviceorientation", onOrient, true);
