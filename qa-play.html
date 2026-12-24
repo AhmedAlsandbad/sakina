@@ -1,0 +1,18 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="robots" content="noindex"><title>QA play</title>
+<style>body{font:14px system-ui;margin:12px}pre{white-space:pre-wrap;font-size:12px}</style>
+<button id="go">ابدأ</button> <span id="st">جاهز</span><pre id="out"></pre>
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const FILES=[["husary 018","https://cdn.mp3quran.net/audio/mahmoud-husary/r1/018.mp3"],["afasy 001","https://cdn.mp3quran.net/audio/mishary-alafasy/r1/001.mp3"],["minshawi 067","https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/067.mp3"]];
+function once(url,ms){return new Promise(res=>{const a=new Audio();a.muted=true;a.preload="auto";const t0=performance.now();let meta=0,done=false;
+ const fin=(ok,why)=>{if(done)return;done=true;clearTimeout(t);const d=Math.round(performance.now()-t0);a.pause();a.removeAttribute("src");try{a.load()}catch(e){}res({ok,why,d,meta});};
+ const t=setTimeout(()=>fin(false,"timeout"),ms);a.onloadedmetadata=()=>{meta=Math.round(performance.now()-t0)};a.onplaying=()=>fin(true,"playing");a.onerror=()=>fin(false,"error");
+ a.src=url;const p=a.play();if(p)p.catch(e=>fin(false,e.name));});}
+$("#go").onclick=async()=>{const out=$("#out"),rows=[];out.textContent="";
+ const list=SAKINA.STATIONS.filter(s=>!/m3u8/.test(s.url)).map(s=>[s.id,s.url+(s.url.includes("?")?"&":"?")+"t="+Date.now()]).concat(FILES);
+ for(const [n,u] of list){for(const run of ["cold","warm"]){$("#st").textContent=n+" "+run;const r=await once(run==="warm"?u.replace(/t=\d+/,"t="+Date.now()):u,20000);const line=`${n}\t${run}\t${r.ok?"ok":"FAIL "+r.why}\tmeta ${r.meta}ms\tplaying ${r.d}ms`;rows.push(line);out.textContent=rows.join("\n");}}
+ const ents=performance.getEntriesByType("resource").filter(e=>e.initiatorType==="audio"||e.initiatorType==="other"||/radio|qurango|mixlr|itworks|mp3quran|tunisienne/.test(e.name));
+ out.textContent+= "\n\n"+ents.map(e=>`${e.name.slice(0,60)} redirect ${Math.round(e.redirectEnd-e.redirectStart)} dns ${Math.round(e.domainLookupEnd-e.domainLookupStart)} tcp ${Math.round(e.connectEnd-e.connectStart)} ttfb ${Math.round(e.responseStart-e.requestStart)}`).join("\n");
+ $("#st").textContent="خلص";};
+</script>
