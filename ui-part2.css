@@ -1888,3 +1888,11 @@ html.tahajjud body{background:#0b0a08}
 html.tahajjud #qReading .mushaf-page{--pp1:#17130d!important;--pp2:#100d09!important;border-color:#4f4129!important}
 html.tahajjud #qReading .mushaf-art{filter:invert(.86) sepia(.35) hue-rotate(180deg) brightness(.95)}
 html.tahajjud #qReading .mushaf-number{color:var(--dim)}
+body #v-quran>.q-open{order:1}
+/* The radio set's entrance (his note: make it attractive): it tips up like a lid opening, settles
+   with a small spring, and the dial and the brass rim glow once as it switches on. */
+@keyframes heroOn{0%{opacity:0;transform:perspective(900px) rotateX(-20deg) translateY(26px) scale(.93)}60%{opacity:1;transform:perspective(900px) rotateX(3deg) translateY(-5px) scale(1.012)}100%{opacity:1;transform:none}}
+@keyframes heroRim{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--gold) 0%,transparent)}40%{box-shadow:0 0 0 6px color-mix(in srgb,var(--gold) 35%,transparent),0 18px 40px -18px color-mix(in srgb,var(--gold) 60%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) #v-radio>#hero.playing{animation:heroOn .75s cubic-bezier(.2,.8,.2,1) both,heroRim 1.4s .35s ease-out both;transform-origin:50% 100%}
+}
