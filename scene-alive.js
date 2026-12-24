@@ -54,7 +54,14 @@
     hp.querySelectorAll(".hp").forEach(function (el) { var m = mins(el.dataset.t); if (m != null) o[el.dataset.p] = m; });
     return o;
   }
-  var nowMin = function () { var d = new Date(); return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60; };
+  /* "Now" in the prayer city's own time, as the page wrote it (data-now, minutes), moved on by the time since. */
+  var nowAt = 0, nowVal = null;
+  if (hp) new MutationObserver(function () { nowVal = parseFloat(hp.dataset.now); nowAt = Date.now(); }).observe(hp, { attributes: true, attributeFilter: ["data-now"] });
+  var nowMin = function () {
+    if (nowVal == null && hp && hp.dataset.now) { nowVal = parseFloat(hp.dataset.now); nowAt = Date.now(); }
+    if (nowVal != null && !isNaN(nowVal)) return (nowVal + (Date.now() - nowAt) / 60000) % 1440;
+    var d = new Date(); return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60;
+  };
 
   /* 2. Sun and moon by the clock. */
   function place() {
@@ -111,7 +118,8 @@
     if (!hp) return;
     var T = times(), n = nowMin(), cards = {};
     hp.querySelectorAll(".hp").forEach(function (el) { cards[el.dataset.p] = el; });
-    var nextK = null; ORDER.forEach(function (k) { if (!nextK && T[k] != null && T[k] > n) nextK = k; });
+    var marked = hp.querySelector(".hp.next"), nextK = null; ORDER.forEach(function (k) { if (!nextK && T[k] != null && T[k] > n) nextK = k; });
+    if (marked && marked.dataset.p !== nextK) nextK = marked.dataset.p === "Fajr" && n > (T.Isha || 0) ? null : marked.dataset.p;
     var to = nextK ? T[nextK] : (T.Fajr != null ? T.Fajr + 1440 : null);
     var i = nextK ? ORDER.indexOf(nextK) : 0, prevK = ORDER[(i + 4) % 5];
     var from = T[prevK] != null ? (prevK === "Isha" && nextK === "Fajr" ? T.Isha - 1440 : T[prevK]) : null;

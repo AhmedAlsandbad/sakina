@@ -95,6 +95,7 @@
       const now = secIn(city.tz);
       let nx = ORDER.find(k => mins(T[k]) * 60 > now), tomorrow = false;
       if (!nx) { nx = "Fajr"; tomorrow = true; }
+      hp.dataset.now = (now / 60).toFixed(2);
       hp.querySelectorAll(".hp").forEach(el => {
         const k = el.dataset.p, s = el.querySelector("span"), v = to12(T[k]);
         if (T[k] && el.dataset.t !== T[k]) el.dataset.t = T[k];
@@ -145,4 +146,4 @@
 })();
 
 /* Dec 24: the home scene, alive (headline by time, sun and moon by the clock, tilt, continue buttons, prayer ring). */
-(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=82364885"; s.defer = true; document.head.appendChild(s); })();
+(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=04121798"; s.defer = true; document.head.appendChild(s); })();
