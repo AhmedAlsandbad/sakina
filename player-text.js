@@ -247,7 +247,7 @@
 
   function fetchText(n) {
     if (textCache.has(n)) return Promise.resolve(textCache.get(n));
-    var url = "/quran-text/" + String(n).padStart(3, "0") + ".json?v=1";
+    var url = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-tiles-5/quran-text/" + String(n).padStart(3, "0") + ".json?v=1";
     return fetch(url, { signal: AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) {
