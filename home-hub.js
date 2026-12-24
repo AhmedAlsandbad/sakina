@@ -189,9 +189,9 @@
     function mark() {
       raf = 0;
       dial.style.setProperty("--tune", (row.scrollLeft * -0.6).toFixed(1) + "px");
-      var r = row.getBoundingClientRect(), mid = r.left + r.width / 2, best = null, bd = 1e9;
+      var r = row.getBoundingClientRect(), rtl = getComputedStyle(row).direction === "rtl", edge = rtl ? r.right - 16 : r.left + 16, best = null, bd = 1e9;
       Array.prototype.forEach.call(row.children, function (c) {
-        var b = c.getBoundingClientRect(), d = Math.abs(b.left + b.width / 2 - mid);
+        var b = c.getBoundingClientRect(), d = Math.abs((rtl ? b.right : b.left) - edge);
         if (d < bd) { bd = d; best = c; }
       });
       Array.prototype.forEach.call(row.children, function (c) { c.classList.toggle("focus", c === best); });

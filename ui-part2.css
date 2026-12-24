@@ -1668,3 +1668,57 @@ html #radList .fav-row:has(>.item.on){border-color:var(--tile)!important;box-sha
 }
 @keyframes tileIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
 @keyframes tileBeat{50%{transform:scaleY(.6)}}
+
+/* Dec 24 (his photos): calmer home. Continue cards right under the scene, the big radio and the
+   quick-access buttons that repeat the tab bar leave the home, the reciter-radio list moves next to
+   the reciters, and the station strip starts flush at the right edge. */
+#v-radio>#sakinaContinue{order:3;margin:0!important}
+#v-radio>#resumeRead{order:4}
+#v-radio>.sakina-home-install{order:5}
+#v-radio>.discover{order:6}
+#v-radio>#ramadanHome{order:7}
+#v-radio>#stationsHeading,#v-radio>#tuner,#v-radio>#stations{order:8}
+#v-radio>#hero,#v-radio>.discover-search,#v-radio>.chips,#v-radio .discover>.discover-heading,#v-radio .discover>.discover-grid:not(.discover-tools){display:none!important}
+html #stations{padding:16px 16px 18px!important;scroll-padding-inline:16px!important}
+html #stations>.station-fav{scroll-snap-align:start!important}
+html #stations>.station-fav:last-child{margin-inline-end:16px}
+#v-quran #radioListHeading{margin-top:32px}
+#v-quran #radioListHeading .rad-note{flex-basis:100%;margin:2px 0 0;color:var(--dim);font-size:.82rem}
+
+/* Prayer tab (his ask: no motion, not attractive): the same calm sky as the home, following the
+   next prayer, with soft stars, a floating sun or moon, hills, and glass tiles for the times. */
+#v-prayer #pHero{--s1:#3e6c9a;--s2:#86b0cf;--s3:#e9e1c9;--sun:#fff3cf;--sy:0px;position:relative;overflow:hidden;isolation:isolate;border:0!important;border-radius:28px!important;padding:30px 20px 26px!important;min-height:230px;color:#fff8ec;text-align:center;background:linear-gradient(180deg,var(--s1),var(--s2) 58%,var(--s3))!important;box-shadow:0 18px 40px -22px var(--s1)}
+#v-prayer #pHero::before{content:"";position:absolute;z-index:-1;width:74px;height:74px;border-radius:50%;inset-inline-start:12%;top:calc(46px + var(--sy));background:radial-gradient(circle at 40% 38%,#fff 0,var(--sun) 55%,transparent 72%);box-shadow:0 0 50px 12px color-mix(in srgb,var(--sun) 55%,transparent);opacity:.95}
+#v-prayer #pHero::after{content:"";position:absolute;z-index:-1;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath d='M0 60 Q90 20 180 52 T400 40 V120 H0Z' fill='%23000' opacity='.18'/%3E%3Cpath d='M0 86 Q120 50 240 80 T400 70 V120 H0Z' fill='%23000' opacity='.28'/%3E%3C/svg%3E") bottom/100% 46% no-repeat}
+#v-prayer #pHero[data-sky="fajr"]{--s1:#26345a;--s2:#7b6f9a;--s3:#f0b98a;--sun:#ffd9a8;--sy:70px}
+#v-prayer #pHero[data-sky="day"]{--s1:#356a9c;--s2:#6f9fc6;--s3:#cfdde0;--sun:#fffbe6;--sy:-18px}
+#v-prayer #pHero[data-sky="asr"]{--s1:#5d5486;--s2:#c98a5e;--s3:#f2c47c;--sun:#ffe2a3;--sy:34px}
+#v-prayer #pHero[data-sky="maghrib"]{--s1:#352a52;--s2:#ad5568;--s3:#f19b5c;--sun:#ffb877;--sy:88px}
+#v-prayer #pHero[data-sky="isha"]{--s1:#0c1730;--s2:#1b2c52;--s3:#384870;--sun:#f3e6c4;--sy:-12px}
+#v-prayer #pHero:is([data-sky="isha"],[data-sky="fajr"])::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath d='M0 60 Q90 20 180 52 T400 40 V120 H0Z' fill='%23000' opacity='.18'/%3E%3Cpath d='M0 86 Q120 50 240 80 T400 70 V120 H0Z' fill='%23000' opacity='.28'/%3E%3C/svg%3E") bottom/100% 46% no-repeat,radial-gradient(1.5px 1.5px at 12% 18%,#fff 50%,transparent),radial-gradient(1px 1px at 30% 8%,#fff 50%,transparent),radial-gradient(1.5px 1.5px at 62% 14%,#fff 50%,transparent),radial-gradient(1px 1px at 82% 22%,#fff 50%,transparent),radial-gradient(1px 1px at 48% 30%,#fff 50%,transparent),radial-gradient(1.5px 1.5px at 90% 9%,#fff 50%,transparent)}
+#v-prayer #pHero[data-sky="isha"]::before{width:58px;height:58px;background:radial-gradient(circle at 64% 40%,transparent 44%,var(--sun) 46%);box-shadow:none}
+#v-prayer #pHero .eyebrow{display:inline-block;max-width:100%;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff8ec!important;font-size:.76rem}
+#v-prayer #pHero .now-title{color:#fff!important;margin-top:16px;text-shadow:0 2px 14px rgba(0,0,0,.25)}
+#v-prayer #pHero .count-big{display:inline-block;margin:6px 0 4px;padding:8px 18px;border-radius:18px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff!important;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+#v-prayer #pHero .dim{color:rgba(255,248,236,.88)!important}
+#v-prayer #pHero::before,#v-prayer #pHero::after{pointer-events:none}
+#v-prayer #pTimes{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+#v-prayer #pTimes .time{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:86px;padding:12px 6px!important;border-radius:20px!important;border:1px solid var(--rule)!important;background:linear-gradient(170deg,color-mix(in srgb,var(--gold) 9%,var(--panel)),var(--panel))!important;text-align:center;transition:transform .3s cubic-bezier(.2,.7,.3,1)}
+#v-prayer #pTimes .time b{font-size:.86rem;color:var(--dim);font-weight:600}
+#v-prayer #pTimes .time span{font-size:1.08rem;font-weight:700;font-variant-numeric:tabular-nums}
+#v-prayer #pTimes .time.past{opacity:.6}
+#v-prayer #pTimes .time.next{border-color:var(--gold)!important;background:linear-gradient(170deg,color-mix(in srgb,var(--gold) 30%,var(--panel)),color-mix(in srgb,var(--gold) 8%,var(--panel)))!important;box-shadow:0 12px 26px -16px var(--gold);transform:translateY(-3px)}
+#v-prayer #pTimes .time.next b{color:var(--gold)}
+#v-prayer #pTimes .time.next::after{content:"";position:absolute;top:10px;inset-inline-end:10px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) #v-prayer:not([hidden]) #pHero::before{animation:pSun 7s ease-in-out infinite}
+  html:not([data-motion="reduce"]) #v-prayer:not([hidden]) #pHero:is([data-sky="isha"],[data-sky="fajr"])::after{animation:pTwinkle 4s ease-in-out infinite}
+  html:not([data-motion="reduce"]) #v-prayer:not([hidden]) #pTimes .time{animation:tileIn .45s cubic-bezier(.2,.7,.3,1) both}
+  html:not([data-motion="reduce"]) #v-prayer:not([hidden]) #pTimes .time:nth-child(2){animation-delay:.05s}
+  html:not([data-motion="reduce"]) #v-prayer:not([hidden]) #pTimes .time:nth-child(3){animation-delay:.1s}
+  html:not([data-motion="reduce"]) #v-prayer:not([hidden]) #pTimes .time:nth-child(n+4){animation-delay:.15s}
+  html:not([data-motion="reduce"]) #v-prayer:not([hidden]) #pTimes .time.next::after{animation:pDot 1.8s ease-in-out infinite}
+}
+@keyframes pSun{50%{transform:translateY(-6px)}}
+@keyframes pTwinkle{50%{opacity:.75}}
+@keyframes pDot{50%{transform:scale(1.6);opacity:.4}}

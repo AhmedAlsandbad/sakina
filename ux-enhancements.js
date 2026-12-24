@@ -120,7 +120,8 @@
         }
         resumeItem(fresh, "continue_card");
       });
-      const warn = $("#warn"); if (warn && warn.parentNode === main) warn.insertAdjacentElement("afterend", card); else main.prepend(card);
+      /* Dec 24 (his ask): only on the home, right under the scene, not on every page. */
+      const home = $("#v-radio"), hub = home && home.querySelector(".hub"); if (hub) hub.insertAdjacentElement("afterend", card); else { card = null; return; }
     }
     card.querySelector("b").textContent = item.title || "التلاوة الأخيرة";
     const mins = Math.floor(pos / 60), secs = Math.floor(pos % 60);
