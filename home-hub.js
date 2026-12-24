@@ -176,7 +176,13 @@
       new MutationObserver(radio).observe(hero, { attributes: true, attributeFilter: ["class"] });
       if (title) new MutationObserver(radio).observe(title, { subtree: true, childList: true, characterData: true });
     }
-    var play = function (from) { return function () { app.track && app.track("scene_listen", { from: from }); if (btn) btn.click(); }; };
+    /* Dec 24: the radio set shows under the stations while a station plays; from the sky's button,
+       bring it into view once it starts, so the tap visibly turns the radio on. */
+    var reveal = function () {
+      if (!hero) return; var n = 0;
+      (function wait() { if (hero.classList.contains("playing")) { var r = hero.getBoundingClientRect(); if (r.top > innerHeight - 80 || r.bottom < 0) hero.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" }); return; } if (++n < 40) setTimeout(wait, 250); })();
+    };
+    var play = function (from) { return function () { var was = hero && hero.classList.contains("playing"); app.track && app.track("scene_listen", { from: from }); if (btn) btn.click(); if (!was) reveal(); }; };
     if (now) now.addEventListener("click", play("card"));
     var sl = document.getElementById("sceneListen"); if (sl) sl.addEventListener("click", play("pill"));
   })();
