@@ -2108,3 +2108,22 @@ html .scene .scene-pill .hub-date svg{align-self:center}
 html .scene .scene-pill .hub-date .hd-h{font-family:var(--f-naskh,"Amiri",serif);font-weight:700;font-size:1.06em;letter-spacing:0;color:#fff6dc}
 html .scene .scene-pill .hub-date .hd-sep{opacity:.55}
 html .scene .scene-pill .hub-date .hd-g{font-weight:500;opacity:.88;font-size:.94em}
+/* Dec 24 (his ask): header buttons and bottom tabs in the theme's own colours (gold line icons
+   on the deep green at night, on paper by day), with a visible press and a small pop when a tab
+   becomes current. iPhone Safari shows :active only with a touch listener, added in app-core.js
+   and seo-core.js. */
+html header.top .icon-btn{color:color-mix(in srgb,var(--gold) 82%,var(--ink));background:color-mix(in srgb,var(--gold) 7%,var(--panel));border:1px solid color-mix(in srgb,var(--gold) 30%,var(--rule));transition:transform .12s cubic-bezier(.2,.7,.3,1),background-color .25s ease,color .25s ease,border-color .25s ease}
+html header.top .icon-btn:hover{background:color-mix(in srgb,var(--gold) 14%,var(--panel))}
+html header.top .icon-btn:active{background:color-mix(in srgb,var(--gold) 22%,var(--panel))}
+html.tahajjud header.top .icon-btn{color:#c9a464;background:#14110c;border-color:#4f4129}
+html .tabs-bottom a{color:color-mix(in srgb,var(--gold) 30%,var(--dim));transition:color .25s ease,background-color .25s ease}
+html .tabs-bottom a[aria-current="page"]{color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--panel))}
+html .tabs-bottom a[aria-current="page"]::after{content:"";position:absolute;bottom:4px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--gold)}
+html.tahajjud .tabs-bottom a{color:#8d7a58}
+html.tahajjud .tabs-bottom a[aria-current="page"]{color:#d1ab68;background:#1a160f}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) header.top .icon-btn:active{transform:scale(.9)}
+  html:not([data-motion="reduce"]) .tabs-bottom a:active svg{transform:scale(.84);transition:transform .12s}
+  html:not([data-motion="reduce"]) .tabs-bottom a[aria-current="page"] svg{animation:tabPop .34s cubic-bezier(.2,.8,.2,1.4)}
+}
+@keyframes tabPop{0%{transform:scale(.8)}60%{transform:scale(1.12) translateY(-2px)}100%{transform:translateY(-1px)}}

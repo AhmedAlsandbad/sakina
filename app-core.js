@@ -1033,6 +1033,8 @@ if ("mediaSession" in navigator) try {
 /* =========================================================
    ROUTER
    ========================================================= */
+/* iPhone Safari only shows :active press styles when the page has a touch listener. */
+document.addEventListener("touchstart", () => {}, { passive: true });
 const VIEWS = ["radio", "quran", "ruqyah", "adhkar", "prayer"];
 const inited = {};
 function route() {
