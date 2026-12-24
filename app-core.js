@@ -3098,6 +3098,8 @@ window.sakinaApp = {
   const t = document.createElement("script"); t.src = "/sakina-tools.js?v=2eb7be5e"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
 if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=b81b0da4"; h.async = true; document.head.appendChild(h); }
+/* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
+{ const m = document.createElement("script"); m.src = "/motion.js?v=796b4ac0"; m.async = true; document.head.appendChild(m); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
 { const s = document.createElement("script"); s.src = "/season.js?v=cf214e11"; s.async = true; document.head.appendChild(s); }
 

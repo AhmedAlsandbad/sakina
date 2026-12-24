@@ -824,7 +824,7 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
         "<head>",
         '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
-        f"<title>{esc(page['title'])}</title>",
+        f"<title>{esc(fit_title(page['title']))}</title>",
         f'<meta name="description" content="{esc(page["description"])}">',
         f'<meta name="robots" content="{esc(page["robots"])}">',
         f'<link rel="canonical" href="{esc(page["canonical"])}">',
@@ -903,6 +903,18 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
     return ("\n".join(head) + "\n" + assets + extra + "</head>\n"
             f'<body class="seo-page"{page.get("body_attrs", "")}>\n' + header + main_html
             + footer + tail + "</body>\n</html>\n")
+
+
+def fit_title(t: str) -> str:
+    """Dec 24 (his audit: ~50 titles cut off in search results): keep a title within the
+    ~60 characters Google shows. Drop the «بدون إعلانات» tag first, then shorten the
+    brand suffix; the words people search for stay."""
+    for a, b in ((" بدون إعلانات", ""), (" | سكينة قرآن", " | سكينة"), (" without ads", ""),
+                 (" | Sakina Quran", " | Sakina")):
+        if len(t) <= 60:
+            break
+        t = t.replace(a, b)
+    return t
 
 
 LASTMOD_STORE = DATA / "lastmod.json"

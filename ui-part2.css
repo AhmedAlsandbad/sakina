@@ -2295,3 +2295,68 @@ html #tuner{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:
 html #tuner.grab{cursor:grabbing}
 html #tuner .tuner-names .tn-prev,html #tuner .tuner-names .tn-next{pointer-events:auto;cursor:pointer}
 html #tuner:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* ===== Dec 24 motion layer (motion.js; his references: Framer, showcase-motion, React Bits, Scrolltide, Refero) ===== */
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) .mo-rise{opacity:0;transform:translateY(18px) scale(.985);filter:blur(4px)}
+  html:not([data-motion="reduce"]) .mo-rise.mo-in{opacity:1;transform:none;filter:none;transition:opacity .42s cubic-bezier(.33,1,.68,1) var(--mo-d,0ms),transform .42s cubic-bezier(.33,1,.68,1) var(--mo-d,0ms),filter .42s cubic-bezier(.33,1,.68,1) var(--mo-d,0ms)}
+  /* presses answer in about a tenth of a second */
+  html:not([data-motion="reduce"]) :is(.rec-card,.shelf li,.st,.chip,.pill,.tabs-bottom a,.on-air .oa-go,.tuner-panel button,#capBtn,.qs-surah .chip,.more,.cta,.box button){transition:transform .12s cubic-bezier(.33,1,.68,1),background-color .2s,box-shadow .2s}
+  html:not([data-motion="reduce"]) :is(.rec-card,.shelf li,.st,.chip,.pill,.on-air .oa-go,.tuner-panel button,.qs-surah .chip,.more,.box button):active{transform:scale(.97)}
+  html:not([data-motion="reduce"]) #capBtn:active{transform:scale(.9)}
+}
+/* header gains a little depth as the page scrolls */
+header.top{box-shadow:0 calc(var(--mo-scroll,0) * 10px) calc(var(--mo-scroll,0) * 24px) -14px rgba(0,0,0,calc(var(--mo-scroll,0) * .35))}
+/* a soft light follows the pointer on cards (mouse only; decoration ignores the pointer) */
+@media (hover:hover) and (pointer:fine){
+  .mo-lit{position:relative}
+  .mo-lit::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+    background:radial-gradient(220px circle at var(--mo-x,50%) var(--mo-y,50%),color-mix(in srgb,var(--gold) 16%,transparent),transparent 70%)}
+  .mo-lit:hover::after{opacity:1}
+}
+/* player bar: the station's colour, moving bars and a breathing ring while it plays */
+html body #capsule{--mo-tint:var(--gold);transition:border-color .5s,background-color .5s}
+html[data-player="playing"] body #capsule{border-color:color-mix(in srgb,var(--mo-tint) 55%,var(--rule));background:linear-gradient(90deg,color-mix(in srgb,var(--mo-tint) 16%,var(--panel-2)),var(--panel-2) 70%)}
+#capsule .mo-eq{display:none;align-items:flex-end;gap:2px;height:12px;margin-inline-start:8px;vertical-align:middle;pointer-events:none}
+#capsule .mo-eq i{width:3px;height:100%;border-radius:2px;background:var(--mo-tint);transform-origin:50% 100%;transform:scaleY(.35)}
+html[data-player="playing"] #capsule .mo-eq{display:inline-flex}
+html[data-player="playing"] body #capBtn{box-shadow:0 0 0 0 color-mix(in srgb,var(--mo-tint) 45%,transparent)}
+html[data-player="loading"] body #capBtn{box-shadow:0 0 0 3px color-mix(in srgb,var(--mo-tint) 35%,transparent)}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"])[data-player="playing"] #capsule .mo-eq i{animation:moEq 1.1s ease-in-out infinite alternate}
+  html:not([data-motion="reduce"])[data-player="playing"] #capsule .mo-eq i:nth-child(2){animation-duration:.8s;animation-delay:-.3s}
+  html:not([data-motion="reduce"])[data-player="playing"] #capsule .mo-eq i:nth-child(3){animation-duration:1.3s;animation-delay:-.6s}
+  html:not([data-motion="reduce"])[data-player="playing"] #capsule .mo-eq i:nth-child(4){animation-duration:.95s;animation-delay:-.15s}
+  html:not([data-motion="reduce"])[data-player="playing"] body #capBtn{animation:moBreath 2.6s ease-in-out infinite}
+  html:not([data-motion="reduce"]) #capsule.mo-slide-n #capTitle{animation:moSlideN .34s cubic-bezier(.22,1,.36,1)}
+  html:not([data-motion="reduce"]) #capsule.mo-slide-p #capTitle{animation:moSlideP .34s cubic-bezier(.22,1,.36,1)}
+}
+@keyframes moEq{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+@keyframes moBreath{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--mo-tint) 40%,transparent)}50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--mo-tint) 0%,transparent)}}
+@keyframes moSlideN{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@keyframes moSlideP{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+#capsule{touch-action:pan-y}
+/* on-air card breathes while its station plays */
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) .on-air.live{animation:moAir 3.2s ease-in-out infinite}
+}
+@keyframes moAir{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--gold) 0%,transparent)}50%{box-shadow:0 0 22px -4px color-mix(in srgb,var(--gold) 45%,transparent)}}
+/* Dec 24 (his audit: ~61 tap targets under 44px): small buttons get a 44px touch area.
+   Where the drawing must stay small, an invisible pad around it takes the touch. */
+html .mr-bar button,html .mr-nav button,html .mr-resume button,html .t-dur,html .rb-btn,html .sf-enter,html .sl-voice,
+html body #rReader .rq-jump .chip,html #radList .fav-row>.link-chip,html .seo-content .station-card>.station-play{min-height:44px!important}
+html .seo-content .station-card>.station-play{min-width:44px!important;width:44px!important;height:44px!important}
+html .dz-next,html .dz-x,html .sl-pp,html .sl-x{width:44px;height:44px}
+html .handoff .ho-x,html #pTimes .p-bell{position:relative}
+html .handoff .ho-x::after,html #pTimes .p-bell::after{content:"";position:absolute;inset:-6px;border-radius:50%}
+html .seo-tsize button,html [data-size]{min-width:44px;min-height:44px}
+/* Dec 24 (his navbar and CTA references): the bottom bar is frosted glass over the page, and the
+   main buttons catch a slow light when pressed or hovered (the arrow nudges toward where it goes). */
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
+  html body .tabs-bottom{background:color-mix(in srgb,var(--panel) 78%,transparent)!important;-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px)}
+}
+html .scene .pill,html .on-air .oa-go,html .mr-open,html .cta{position:relative;overflow:hidden}
+html .scene .pill::after,html .on-air .oa-go::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.32) 50%,transparent 65%);transform:translateX(-120%)}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) .scene .pill:is(:hover,:active)::after,html:not([data-motion="reduce"]) .on-air .oa-go:is(:hover,:active)::after{transform:translateX(120%);transition:transform .7s cubic-bezier(.33,1,.68,1)}
+}
