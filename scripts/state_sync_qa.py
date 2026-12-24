@@ -165,10 +165,14 @@ async def main():
 
         # 3. Station tile + favourite-station row + radio row sync
         await page.goto(base + "/#radio"); await page.wait_for_timeout(1500)
-        await page.evaluate("() => document.querySelector('[data-st=\"cairo\"]').click()")
+        # #onAir/#tuner also carry data-st now; scope to the station tile row.
+        await page.evaluate("() => document.querySelector('#stations [data-st=\"cairo\"]').click()")
         await page.wait_for_timeout(1300)
-        await page.fill("#radSearch", "القاهرة"); await page.wait_for_timeout(700)
-        s = await page.evaluate("""() => { const tile = document.querySelector('[data-st="cairo"]');
+        # The per-list search fields are CSS-hidden; the unified #ayahQ search
+        # (sakina-tools.js) feeds them. Drive that from the quran view.
+        await page.goto(base + "/#quran"); await page.wait_for_timeout(1200)
+        await page.fill("#ayahQ", "القاهرة"); await page.wait_for_timeout(900)
+        s = await page.evaluate("""() => { const tile = document.querySelector('#stations [data-st="cairo"]');
             const row = document.querySelector('[data-fav-station]');
             return {tileOn: tile.classList.contains('on'),
                     tileSr: tile.querySelector('.sr-only')?.textContent,
@@ -178,7 +182,7 @@ async def main():
         check("station tile + favourite row both highlight, verb=إيقاف",
               s["tileOn"] and s["rowOn"] and s["tileSr"].startswith("إيقاف")
               and s["rowAria"].startswith("إيقاف") and s["rowPressed"] == "true", str(s))
-        await page.fill("#radSearch", ""); await page.wait_for_timeout(700)
+        await page.fill("#ayahQ", ""); await page.wait_for_timeout(900)
         await page.evaluate("() => document.querySelector('[data-rad]')?.click()")
         await page.wait_for_timeout(1300)
         s = await page.evaluate("""() => { const e = document.querySelector('[data-rad].on');
@@ -202,7 +206,7 @@ async def main():
         await page.evaluate("() => document.querySelector('#rPlay').click()")
         await page.wait_for_timeout(900)
         await page.goto(base + "/#radio"); await page.wait_for_timeout(600)
-        await page.evaluate("() => document.querySelector('[data-st=\"riyadh\"]').click()")
+        await page.evaluate("() => document.querySelector('#stations [data-st=\"riyadh\"]').click()")
         await page.wait_for_timeout(1100)
         await page.goto(base + "/#ruqyah"); await page.wait_for_timeout(500)
         s = await page.evaluate("""() => ({status: document.querySelector('#rStatus').textContent,

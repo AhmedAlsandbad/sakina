@@ -27,7 +27,8 @@ def main():
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(base + "/", wait_until="domcontentloaded"); page.wait_for_timeout(1200)
         page.locator("#hubSearch").click(); page.wait_for_timeout(800)
-        page.locator("#recSearch").fill("الكهف")
+        # per-list fields are CSS-hidden; the unified search is the visible one
+        page.locator("#ayahQ").fill("الكهف")
         page.wait_for_timeout(9000)
         assert page.locator(".first-tips.in").count() == 0, "tips covered active search"
         assert not errors, errors

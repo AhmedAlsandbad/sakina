@@ -295,8 +295,10 @@
     function live() {
       var q = input.value.trim(), view = $("#v-quran");
       view.classList.toggle("q-searching", !!q);
-      var rs = $("#recSearch");
-      if (rs && rs.value !== q) { rs.value = q; rs.dispatchEvent(new Event("input", { bubbles: true })); }
+      ["#recSearch", "#radSearch"].forEach(function (sel) {
+        var rs = $(sel);
+        if (rs && rs.value !== q) { rs.value = q; rs.dispatchEvent(new Event("input", { bubbles: true })); }
+      });
       var hb = $("#ayahHits"); if (hb) hb.hidden = !q;
       /* surahs: by name (hamza and tashkeel ignored) or by number */
       var names = (app.suwar && app.suwar()) || {}, nq = normName(q), out = [];
@@ -314,7 +316,7 @@
       }).join("") : "";
     }
     function mount() {
-      var view = $("#v-quran"), entry = view && $(".mushaf-entry", view);
+      var view = $("#v-quran"), entry = view && ($(".mushaf-entry", view) || $("#qOpenMushaf", view));
       if (!entry || $("#ayahSearch")) return;
       /* One search for the whole Quran screen (Mo, Dec 21): surahs, reciters
          and ayahs from a single field at the top. Nothing shows under it
@@ -581,7 +583,7 @@
     var quranNames = null;
     quran().then(function (d) { quranNames = d.names; paint(); }).catch(function () {});
     function mount() {
-      var view = $("#v-quran"), entry = view && $(".mushaf-entry", view);
+      var view = $("#v-quran"), entry = view && ($(".mushaf-entry", view) || $("#qOpenMushaf", view));
       if (!entry || $("#khatmaCard")) return;
       card = html("section", "st-card kh");
       card.id = "khatmaCard"; card.setAttribute("aria-label", "خطة الختمة والورد اليومي");
@@ -1114,7 +1116,7 @@
         ref.parentNode.insertBefore(chip, ref.nextSibling);
         chip.onclick = function () { var it = cur(); if (!it) return; if (jobs[it.url] || isSaved(it.url)) remove(it.url); else save(it); };
       }
-      var view = $("#v-quran"), after = view && ($("#khatmaCard", view) || $(".mushaf-entry", view));
+      var view = $("#v-quran"), after = view && ($("#khatmaCard", view) || $(".mushaf-entry", view) || $("#qOpenMushaf", view));
       if (after && !$("#offlineCard")) {
         card = html("section", "st-card off"); card.id = "offlineCard"; card.setAttribute("aria-label", "التلاوات المحفوظة للاستماع بدون إنترنت");
         after.parentNode.insertBefore(card, after.nextSibling);
