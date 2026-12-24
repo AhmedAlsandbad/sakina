@@ -885,6 +885,44 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
             + footer + tail + "</body>\n</html>\n")
 
 
+LASTMOD_STORE = DATA / "lastmod.json"
+ASSET_V_RE = re.compile(r"\?v=[0-9a-f]{6,}")
+
+
+def stamp_lastmod(data: dict, en: list, outputs: dict, write: bool) -> None:
+    """Sitemap lastmod follows each page's real content (Dec 24, his audit: 872
+    pages kept an old date after the whole site was rebuilt). A page's
+    fingerprint is its generated HTML without the asset ?v= hashes; when it
+    differs from the stored one, the page's lastmod becomes today (Dubai). An
+    unchanged page keeps its stored date, so a rebuild on a later day with no
+    change, or the --check run in CI, gives the same sitemap."""
+    import datetime, hashlib
+    try:
+        store = json.loads(LASTMOD_STORE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        store = {}
+    today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=4)).date().isoformat()
+    new = {}
+    for p in list(data["pages"]) + list(en):
+        text = outputs.get(f"{p['path']}/index.html")
+        if text is None:
+            continue
+        h = hashlib.sha1(ASSET_V_RE.sub("", text).encode("utf-8")).hexdigest()[:16]
+        prev = store.get(p["path"])
+        d = prev["d"] if prev and prev.get("h") == h else today
+        d = max(d, p["sitemap"]["lastmod"])
+        p["sitemap"]["lastmod"] = d
+        new[p["path"]] = {"h": h, "d": d}
+    home = (ROOT / "index.html").read_text(encoding="utf-8")
+    h = hashlib.sha1(ASSET_V_RE.sub("", home).encode("utf-8")).hexdigest()[:16]
+    prev = store.get("/")
+    d = max(prev["d"] if prev and prev.get("h") == h else today, data["home_sitemap"]["lastmod"])
+    data["home_sitemap"]["lastmod"] = d
+    new["/"] = {"h": h, "d": d}
+    if write and new != store:
+        LASTMOD_STORE.write_text(json.dumps(new, ensure_ascii=False, indent=0, sort_keys=True) + "\n", encoding="utf-8")
+
+
 def render_sitemap(data: dict, en: list[dict] = ()) -> str:
     entries = [(data["home_sitemap"], SITE + "/")]
     entries += [(p["sitemap"], SITE + "/" + p["path"] + "/") for p in list(data["pages"]) + list(en)]
@@ -1086,6 +1124,7 @@ def main() -> int:
         errors.append("index.html: language-memory script differs from LANG_JS in generate_pages.py")
     outputs = {f"{p['path']}/index.html": render_page(p, shell, content, twins) for p in data["pages"]}
     outputs.update({f"{p['path']}/index.html": render_page(p, shell, content) for p in en})
+    stamp_lastmod(data, en, outputs, write=not check)
     outputs["sitemap.xml"] = render_sitemap(data, en)
     # Slimming guard: reciter×surah pages must not regrow the generic FAQ,
     # the repeated fadl section, or lose the link to the surah hub.

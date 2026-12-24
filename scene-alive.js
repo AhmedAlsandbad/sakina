@@ -168,7 +168,9 @@
   function all() { headline(); place(); ring(); }
   all(); buttons();
   new MutationObserver(function () { headline(); place(); }).observe(sc, { attributes: true, attributeFilter: ["data-sky", "class"] });
-  if (hp) new MutationObserver(function () { place(); ring(); }).observe(hp, { subtree: true, attributes: true, attributeFilter: ["data-t", "class"] });
+  if (hp) new MutationObserver(function () { place(); ring(); headline(); buttons(); }).observe(hp, { subtree: true, attributes: true, attributeFilter: ["data-t", "class"] });
+  /* Friday state is known only once prayer times arrive (app-core sets data-jumuah then): show the Friday line and the Kahf button at once, not on the next 30s tick. */
+  new MutationObserver(function () { headline(); buttons(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-jumuah"] });
   var hero = document.getElementById("hero");
   if (hero) new MutationObserver(buttons).observe(hero, { attributes: true, attributeFilter: ["class"] });
   var ht = document.getElementById("heroTitle"); if (ht) new MutationObserver(buttons).observe(ht, { subtree: true, childList: true, characterData: true });

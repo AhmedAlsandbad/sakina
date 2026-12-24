@@ -2290,3 +2290,8 @@ html .scene .pill.loading::before{content:"";width:16px;height:16px;border-radiu
 @media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .scene .pill.loading::before{animation:pillSpin .8s linear infinite}}
 @keyframes pillSpin{to{transform:rotate(360deg)}}
 html .scene .pill.loading>svg{display:none}
+/* Dec 24: the dial drags the stations (his note: «اسحب المؤشر» must really drag) */
+html #tuner{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+html #tuner.grab{cursor:grabbing}
+html #tuner .tuner-names .tn-prev,html #tuner .tuner-names .tn-next{pointer-events:auto;cursor:pointer}
+html #tuner:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
