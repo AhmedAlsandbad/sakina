@@ -941,12 +941,12 @@ const loadPlayerText = () => {
   if (!playerTextLoading) {
     if (!document.querySelector('link[data-sakina-player-text]')) {
       const l = document.createElement("link");
-      l.rel = "stylesheet"; l.href = "/player-text.css?v=d864e65e"; l.dataset.sakinaPlayerText = "1";
+      l.rel = "stylesheet"; l.href = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-rs-1/player-text.css?v=d864e65e"; l.dataset.sakinaPlayerText = "1";
       document.head.appendChild(l);
     }
     playerTextLoading = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-text.js?v=ae559c2a"; s.dataset.sakinaPlayerText = "1";
+      s.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-rs-1/player-text.js?v=ae559c2a"; s.dataset.sakinaPlayerText = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     }).catch(e => { playerTextLoading = null; throw e; });
@@ -967,12 +967,12 @@ $("#shStageBtn").onclick = () => {
   if (!playerStageLoading) {
     if (!document.querySelector('link[data-sakina-player-stage]')) {
       const l = document.createElement("link");
-      l.rel = "stylesheet"; l.href = "/player-stage.css?v=b0b36122"; l.dataset.sakinaPlayerStage = "1";
+      l.rel = "stylesheet"; l.href = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-rs-1/player-stage.css?v=b0b36122"; l.dataset.sakinaPlayerStage = "1";
       document.head.appendChild(l);
     }
     playerStageLoading = loadPlayerText().then(() => new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-stage.js?v=298a7ba8"; s.dataset.sakinaPlayerStage = "1";
+      s.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-rs-1/player-stage.js?v=298a7ba8"; s.dataset.sakinaPlayerStage = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     })).catch(() => { playerStageLoading = null; toast("تعذّر فتح وضع العرض"); });
@@ -2155,7 +2155,7 @@ let verseCardP = null;
 function verseCard() {
   if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
   return verseCardP || (verseCardP = new Promise((res, rej) => {
-    const t = document.createElement("script"); t.src = "/verse-card.js?v=dfbfc2ca"; t.async = true;
+    const t = document.createElement("script"); t.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-rs-1/verse-card.js?v=dfbfc2ca"; t.async = true;
     t.onload = () => window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card"));
     t.onerror = () => { verseCardP = null; rej(new Error("card")); };
     document.head.appendChild(t);
@@ -3037,12 +3037,12 @@ window.sakinaApp = {
   surahStartPage: SURAH_START_PAGE,
   suwar: () => SUWAR
 };
-{ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=f2da287a"; document.head.appendChild(l);
-  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=441c7b40"; t.async = true; document.head.appendChild(t); }
+{ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-rs-1/sakina-tools.css?v=f2da287a"; document.head.appendChild(l);
+  const t = document.createElement("script"); t.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-rs-1/sakina-tools.js?v=441c7b40"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=b9a66562"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-rs-1/home-hub.js?v=b9a66562"; h.async = true; document.head.appendChild(h); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
-{ const s = document.createElement("script"); s.src = "/season.js?v=cf214e11"; s.async = true; document.head.appendChild(s); }
+{ const s = document.createElement("script"); s.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-rs-1/season.js?v=cf214e11"; s.async = true; document.head.appendChild(s); }
 
 /* boot */
 /* Don't force "#radio" into a clean URL: radio is the default view, so a
