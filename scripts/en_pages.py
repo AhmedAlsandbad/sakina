@@ -939,7 +939,8 @@ def radio_device(ctx: Ctx) -> str:
 # English-only touches for the home: the clips sit after the day's ayah, as the Arabic home's order
 # has no place for them; the shortcut tiles take the English labels' width.
 EN_HOME_CSS = ('<style id="enHomeCss">#v-radio>#hubClips{order:10}#v-radio>#ayahDay{order:9}'
-               '#v-radio .discover-tools .discover-card b{font-size:.82rem;line-height:1.25}</style>')
+               '#v-radio .discover-tools .discover-card b{font-size:.82rem;line-height:1.25}'
+               'a.hub-search,a.hub-search *{text-decoration:none;color:inherit}a.hub-search small{color:var(--dim)}</style>')
 
 
 def build_radio(ctx: Ctx) -> list[dict]:
