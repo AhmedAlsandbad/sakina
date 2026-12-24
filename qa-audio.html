@@ -1,0 +1,34 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="robots" content="noindex"><title>QA audio</title>
+<style>body{font:14px system-ui;margin:12px;background:#fff;color:#111}pre{white-space:pre-wrap;font-size:12px}</style>
+<button id="go">ابدأ</button> <span id="st">جاهز</span>
+<h3>النتيجة</h3><pre id="sum"></pre><h3>فشل</h3><pre id="fail"></pre><h3>الأسماء</h3><pre id="names"></pre>
+<script src="data.js"></script>
+<script>
+const API="https://mp3quran.net/api/v3/";
+const $=s=>document.querySelector(s);
+const pad=n=>String(n).padStart(3,"0");
+function probe(url,ms){return new Promise(res=>{const a=new Audio();a.muted=true;a.preload="metadata";let done=false;const fin=(ok,why)=>{if(done)return;done=true;clearTimeout(t);a.removeAttribute("src");try{a.load()}catch(e){}res({ok,why})};const t=setTimeout(()=>fin(false,"timeout"),ms);a.onloadedmetadata=()=>fin(true,"meta");a.oncanplay=()=>fin(true,"canplay");a.onerror=()=>fin(false,"error "+(a.error&&a.error.code));a.src=url;});}
+async function probeHls(url){try{const r=await fetch(url);const t=await r.text();return {ok:r.ok&&t.includes("#EXTM3U"),why:"hls "+r.status}}catch(e){return {ok:false,why:"hls fetch "+e.message}}}
+async function pool(items,n,fn){let i=0;const out=[];await Promise.all(Array.from({length:n},async()=>{while(i<items.length){const k=i++;out[k]=await fn(items[k],k)}}));return out}
+$("#go").onclick=async()=>{
+ const st=$("#st");st.textContent="تحميل البيانات";
+ const qd=await (await fetch("qa-data.json")).json();
+ const [r,rad]=await Promise.all([fetch(API+"reciters?language=ar").then(x=>x.json()),fetch(API+"radios?language=ar").then(x=>x.json())]);
+ const fix=n=>(qd.nameFix[n.replace(/\s+/g," ").trim()]||n).replace(/\s+/g," ").trim();
+ const recs=r.reciters.map(x=>({id:x.id,name:fix(x.name.trim()),raw:x.name,moshaf:x.moshaf.filter(m=>m.rewaya_id===1).map(m=>({id:m.id,name:m.name,server:m.server,list:m.surah_list.split(",").map(Number)}))})).filter(x=>x.moshaf.length).concat(qd.custom.map(c=>({id:c.id,name:c.name,raw:c.name,moshaf:c.moshaf})));
+ const jobs=[];recs.forEach(rc=>rc.moshaf.forEach(m=>{const l=m.list.filter(Boolean);const picks=[l[0],l[l.length-1]];if(l.length>2)picks.push(l[Math.floor(l.length/2)]);[...new Set(picks)].forEach(n=>jobs.push({kind:"rec",who:rc.name+" ["+rc.id+"/"+m.id+" "+(m.name||m.type||"")+"]",n,url:m.server+((m.files&&m.files[n])||pad(n)+".mp3")}))}));
+ const radios=rad.radios.map(x=>({kind:"radio",who:x.name+" ["+x.id+"]",url:x.url})).concat(SAKINA.STATIONS.map(s=>({kind:"station",who:s.full+" ["+s.id+"]",url:s.url})));
+ const all=jobs.concat(radios);let doneN=0;
+ const res=await pool(all,8,async j=>{const x=/\.m3u8/.test(j.url)?await probeHls(j.url):await probe(j.url,j.kind==="rec"?15000:20000);doneN++;if(doneN%10==0)st.textContent=doneN+"/"+all.length;return x});
+ // retry failures once, slower
+ const failIdx=res.map((x,i)=>x.ok?-1:i).filter(i=>i>=0);
+ st.textContent="إعادة "+failIdx.length;
+ await pool(failIdx,3,async i=>{const j=all[i];res[i]=/\.m3u8/.test(j.url)?await probeHls(j.url):await probe(j.url,25000)});
+ const fails=all.map((j,i)=>({...j,...res[i]})).filter(x=>!x.ok);
+ const cnt=k=>all.filter(j=>j.kind===k).length, fc=k=>fails.filter(j=>j.kind===k).length;
+ $("#sum").textContent=`QA-DONE reciters=${recs.length} moshafs=${recs.reduce((a,b)=>a+b.moshaf.length,0)} files=${cnt("rec")} filesFail=${fc("rec")} radios=${cnt("radio")} radiosFail=${fc("radio")} stations=${cnt("station")} stationsFail=${fc("station")}`;
+ $("#fail").textContent=fails.map(f=>`${f.kind} | ${f.who} | ${f.n||""} | ${f.why} | ${f.url}`).join("\n")||"none";
+ $("#names").textContent=recs.map(x=>x.id+" | "+x.name+(x.raw.trim()!==x.name?"  (api: "+x.raw.trim()+")":"")).join("\n")+"\n\nRADIOS\n"+rad.radios.map(x=>x.id+" | "+x.name).join("\n");
+ st.textContent="خلص";
+};
+</script></html>
