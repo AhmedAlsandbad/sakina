@@ -1844,3 +1844,56 @@ html .scene[data-sky=day]{--bd:.65}
   html:not([data-motion="reduce"]) .scene-art .birds path:nth-child(3){animation-delay:.45s}
 }
 @keyframes scFlap{from{transform:scaleY(1)}to{transform:scaleY(.45)}}
+
+/* Dec 24 (his words): after Maghrib the birds sleep on the dome instead of flying, and stars
+   only show at night. */
+html .scene[data-sky=maghrib],html .scene[data-sky=isha]{--bd:0}
+html .scene[data-sky=fajr]{--st:.35}
+html .scene[data-sky=duha],html .scene[data-sky=day],html .scene[data-sky=asr]{--st:0}
+html .scene[data-sky=maghrib]{--st:.55}
+.scene-art .roost{opacity:0;transition:opacity 1.6s ease}
+html .scene:is([data-sky=maghrib],[data-sky=isha]) .scene-art .roost{opacity:1}
+
+/* «افتح المصحف» first on the Quran page (Dec 24, his words). */
+.q-open{display:flex;align-items:center;gap:12px;width:100%;margin:4px 0 14px;padding:14px 16px;border-radius:18px;border:0;cursor:pointer;text-align:start;font:inherit;color:var(--gold-ink);background:linear-gradient(135deg,var(--gold),color-mix(in srgb,var(--gold) 82%,var(--gold-hi,var(--gold-2))));box-shadow:0 12px 26px -16px color-mix(in srgb,var(--gold) 70%,transparent)}
+.q-open-ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:color-mix(in srgb,var(--gold-ink) 14%,transparent)}
+.q-open-ic svg{width:24px;height:24px}
+.q-open-tx{flex:1;min-width:0;display:grid;gap:2px}
+.q-open-tx b{font-size:1.08rem}
+.q-open-tx small{font-size:.82rem;opacity:.9}
+.q-open-go{font-size:1.4rem;opacity:.8}
+html[dir=ltr] .q-open-go{transform:scaleX(-1)}
+#v-quran:has(#qReading:not([hidden])) .q-open{display:none}
+@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .q-open{transition:transform .16s cubic-bezier(.2,.7,.3,1)}html:not([data-motion="reduce"]) .q-open:active{transform:scale(.98)}}
+
+/* Reading mode: only the page, with a small bar for the way out, the page number, size and «تهجّد». */
+.read-focus-btn[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink)}
+html.read-focus header.top,html.read-focus #dock,html.read-focus footer,html.read-focus #v-quran>.sh,html.read-focus #v-quran>.q-intro,html.read-focus #v-quran>#hubClips,html.read-focus #qReading>.hint,html.read-focus #qReading .reading-controls,html.read-focus .tabs-bottom,html.read-focus #prayerBar,html.read-focus #sakinaContinue,html.read-focus main>section:not(#v-quran),html.read-focus .why-sakina,html.read-focus .brand-intro{display:none!important}
+html.read-focus body{padding-bottom:0!important}
+html.read-focus #qReading{padding-top:64px}
+.read-bar{position:fixed;z-index:60;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid var(--rule);box-shadow:0 10px 30px -14px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.read-bar[hidden]{display:none}
+.rb-btn{min-width:40px;height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--rule);background:var(--panel-2);color:var(--ink);font:inherit;font-size:.86rem;cursor:pointer}
+.rb-btn:disabled{opacity:.4}
+.rb-btn[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink);border-color:transparent}
+.rb-page{padding:0 8px;font-size:.82rem;color:var(--dim);white-space:nowrap}
+#qReading .mushaf-art-host{overflow-x:auto}
+#qReading .mushaf-art{width:calc(100% * var(--rz,1));max-width:none}
+@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .read-bar:not([hidden]){animation:rbIn .3s cubic-bezier(.2,.8,.2,1) both}}
+@keyframes rbIn{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translateX(-50%)}}
+
+/* «تهجّد» (his theme sheet): a warm dark only while reading, never a theme to pick on day one. */
+html:root.tahajjud{--night:#0b0a08;--panel:#16130e;--panel-2:#1e1a13;--rule:#2e281d;--ink:#d9cdb6;--dim:#9c9078;--gold:#c79e5f;--gold-2:#e4c48c;--gold-hi:#e4c48c;--gold-ink:#1a140a;color-scheme:dark}
+html.tahajjud body{background:#0b0a08}
+html.tahajjud #qReading .mushaf-page{--pp1:#17130d!important;--pp2:#100d09!important;border-color:#4f4129!important;box-shadow:none!important;outline:0!important}
+html.tahajjud #qReading .mushaf-sheet,html.tahajjud #qReading .mushaf-art-host{background:#15120c!important;box-shadow:none!important}
+html.tahajjud #qReading .mushaf-art{filter:invert(.86) sepia(.45) brightness(.92)}
+html.tahajjud #qReading .mushaf-number{color:var(--dim)}
+body #v-quran>.q-open{order:1}
+/* The radio set's entrance (his note: make it attractive): it tips up like a lid opening, settles
+   with a small spring, and the dial and the brass rim glow once as it switches on. */
+@keyframes heroOn{0%{opacity:0;transform:perspective(900px) rotateX(-20deg) translateY(26px) scale(.93)}60%{opacity:1;transform:perspective(900px) rotateX(3deg) translateY(-5px) scale(1.012)}100%{opacity:1;transform:none}}
+@keyframes heroRim{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--gold) 0%,transparent)}40%{box-shadow:0 0 0 6px color-mix(in srgb,var(--gold) 35%,transparent),0 18px 40px -18px color-mix(in srgb,var(--gold) 60%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) #v-radio>#hero.playing{animation:heroOn .75s cubic-bezier(.2,.8,.2,1) both,heroRim 1.4s .35s ease-out both;transform-origin:50% 100%}
+}

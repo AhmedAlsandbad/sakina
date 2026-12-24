@@ -73,10 +73,11 @@
     if (!rr || !last || !last.s || !last.a || !NAMES[last.s - 1]) return;
     rr.href = "/?quran=read#quran"; try { localStorage.setItem("sakina:readAt", JSON.stringify({ s: last.s, a: last.a })); } catch (e) {}
     var title = rr.querySelector(".rr-title"), meta = rr.querySelector(".rr-meta"), bar = rr.querySelector(".rr-bar i");
-    if (title) title.innerHTML = 'سورة ' + esc(NAMES[last.s - 1]) + ' · الآية ' + ard(last.a);
+    if (title) title.innerHTML = 'كمّل سورة ' + esc(NAMES[last.s - 1]) + ' من الآية ' + ard(last.a);
+    var kick = rr.querySelector(".rr-kicker"); if (kick) kick.textContent = "كمّل القراءة";
     if (meta) meta.textContent = 'السورة ' + ard(last.s) + ' من ١١٤';
     if (bar) bar.style.width = (last.s / 114 * 100).toFixed(1) + "%";
-    rr.setAttribute("aria-label", "توقفت عند سورة " + NAMES[last.s - 1] + " الآية " + ard(last.a) + ". متابعة القراءة");
+    rr.setAttribute("aria-label", "كمّل سورة " + NAMES[last.s - 1] + " من الآية " + ard(last.a));
     rr.hidden = false;
     rr.addEventListener("click", function () { app.track && app.track("resume_reading", { from: "home" }); });
   })();
