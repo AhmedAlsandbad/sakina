@@ -175,6 +175,7 @@
         now.setAttribute("aria-label", (on ? "إيقاف " : "تشغيل ") + tx.textContent);
       }
       if (lt) lt.textContent = on ? "إيقاف الإذاعة" : "استمع للإذاعة";
+      var lsv = lt && lt.previousElementSibling; if (lsv && lsv.tagName.toLowerCase() === "svg") lsv.innerHTML = on ? '<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>' : '<path d="M7 5v14l11.5-7z"/>';
     }
     if (hero) {
       radio();

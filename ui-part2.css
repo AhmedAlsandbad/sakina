@@ -2022,3 +2022,70 @@ html .seo-content #surahGrid>a.card.ix[hidden]{display:none!important}
 }
 @keyframes slIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 html[data-motion="reduce"]::view-transition-group(*){animation:none!important}
+/* Dec 24 (his ask): the radio set drawn like Sakina's line icons, in the theme's own colours
+   (paper by day, deep green at night, dim amber for tahajjud), and alive while it plays:
+   antenna signal, speaker waves, a drifting dial needle and level bars. All motion is off
+   under reduced motion. */
+html body #v-radio #hero{--rd-line:color-mix(in srgb,var(--gold) 55%,var(--rule));--rd-soft:color-mix(in srgb,var(--gold) 22%,transparent);--rd-face:color-mix(in srgb,var(--gold) 5%,var(--panel-2));position:relative;overflow:visible;margin-top:34px;padding:14px 16px 12px;border:1.5px solid var(--rd-line);border-radius:24px;background:var(--panel);box-shadow:0 10px 26px color-mix(in srgb,#000 14%,transparent);color:var(--ink)}
+html.tahajjud body #v-radio #hero{--rd-line:#6b5530;--rd-soft:#6b553044;--rd-face:#15120c;background:#100e0a}
+html body #v-radio #hero::before{inset:6px;border:1px solid var(--rd-soft);border-radius:18px;opacity:1;background:none}
+html body #v-radio #hero::after{content:"";position:absolute;top:-30px;inset-inline-end:46px;width:1.5px;height:36px;border-radius:2px;background:var(--rd-line);transform:rotate(-24deg);transform-origin:50% 100%;pointer-events:none}
+html body #hero .radio-front{position:relative}
+html body #hero .radio-front::before{content:"";position:absolute;top:-52px;inset-inline-end:22px;width:26px;height:26px;border-radius:50%;border:1.5px solid transparent;border-top-color:var(--gold);border-inline-end-color:var(--gold);transform:rotate(-30deg);opacity:0;pointer-events:none;box-shadow:inset 0 0 0 5px transparent}
+html body #hero.playing .radio-front::before{opacity:.75}
+html body #hero .radio-display{border:1.5px solid var(--rd-line);border-radius:16px;box-shadow:none;background:linear-gradient(90deg,transparent calc(var(--rd-n,46%) - 1px),color-mix(in srgb,#e2584a 85%,transparent) calc(var(--rd-n,46%) - 1px) calc(var(--rd-n,46%) + 1px),transparent calc(var(--rd-n,46%) + 1px)) 0 100%/100% 14px no-repeat,repeating-linear-gradient(90deg,var(--rd-soft) 0 1px,transparent 1px 9px) 0 100%/100% 8px no-repeat,var(--rd-face);padding-bottom:20px}
+html body #hero #heroEyebrow{color:var(--gold)}
+html body #hero #heroTitle{color:var(--ink)}
+html body #hero #heroSub,html body #hero .radio-station-controls{color:var(--dim)}
+html body #hero .radio-station-controls button{border:1.5px solid var(--rd-line);background:transparent;color:var(--ink)}
+html body #hero .radio-station-controls button:active{background:var(--rd-soft)}
+html body #hero .radio-speaker{position:relative;border:1.5px solid var(--rd-line);border-radius:16px;background:var(--rd-face);box-shadow:none;overflow:hidden}
+html body #hero .radio-speaker span{position:relative;z-index:1;border:1.5px solid var(--rd-line);background:radial-gradient(circle,var(--rd-line) 0 1.2px,transparent 1.7px) 50% 50%/8px 8px,var(--panel);box-shadow:0 0 0 6px var(--rd-face),0 0 0 7.5px var(--rd-soft)}
+html body #hero.playing .radio-speaker span{box-shadow:0 0 0 6px var(--rd-face),0 0 0 7.5px var(--rd-soft),0 0 18px color-mix(in srgb,var(--gold) 35%,transparent)}
+html body #hero .radio-speaker::before,html body #hero .radio-speaker::after{content:"";position:absolute;left:50%;top:50%;width:min(72%,104px);aspect-ratio:1;border-radius:50%;border:1.5px solid var(--gold);transform:translate(-50%,-50%) scale(1);opacity:0;pointer-events:none;inset:auto}
+html body #hero #heroBtn{color:var(--gold-ink);background:var(--gold);border:0;box-shadow:0 0 0 4px var(--rd-soft)}
+html body #hero .radio-console-copy{color:var(--ink)}
+html body #hero .radio-brand{color:var(--gold)}
+html body #hero #heroStatus{color:var(--dim)}
+html body #hero .radio-console-copy::after{content:"";display:block;width:26px;height:12px;margin-top:4px;opacity:.35;background:linear-gradient(var(--gold),var(--gold)) 0 100%/4px 40% no-repeat,linear-gradient(var(--gold),var(--gold)) 7px 100%/4px 70% no-repeat,linear-gradient(var(--gold),var(--gold)) 14px 100%/4px 50% no-repeat,linear-gradient(var(--gold),var(--gold)) 21px 100%/4px 85% no-repeat}
+html body #hero.playing .radio-console-copy::after{opacity:1}
+html body #hero .radio-knob{border:1.5px solid var(--rd-line);background:radial-gradient(circle,var(--rd-line) 0 2px,transparent 2.5px),var(--rd-face);box-shadow:0 0 0 4px var(--rd-soft)}
+html body #hero button.radio-knob::after{background:var(--gold)}
+html body #hero .radio-volume-panel{border:1.5px solid var(--rd-line);background:var(--rd-face);color:var(--ink)}
+html body #hero .radio-volume-panel p{color:var(--dim)}
+html body #hero .radio-volume-panel input{accent-color:var(--gold)}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) body #hero.playing .radio-speaker span{animation:rdBeat .9s ease-in-out infinite alternate}
+  html:not([data-motion="reduce"]) body #hero.playing .radio-speaker::before{animation:rdWave 2.2s ease-out infinite}
+  html:not([data-motion="reduce"]) body #hero.playing .radio-speaker::after{animation:rdWave 2.2s 1.1s ease-out infinite}
+  html:not([data-motion="reduce"]) body #hero.playing .radio-front::before{animation:rdSig 1.6s ease-in-out infinite}
+  html:not([data-motion="reduce"]) body #hero.playing .radio-display{animation:rdNeedle 7s ease-in-out infinite alternate}
+  html:not([data-motion="reduce"]) body #hero.playing .radio-console-copy::after{animation:rdLevels 1.1s ease-in-out infinite alternate}
+  html:not([data-motion="reduce"]) body #v-radio #hero.playing::after{animation:rdAntenna 3.2s ease-in-out infinite}
+}
+@property --rd-n{syntax:"<percentage>";inherits:true;initial-value:46%}
+@keyframes rdBeat{from{transform:scale(1)}to{transform:scale(1.045)}}
+@keyframes rdWave{0%{opacity:.7;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.55)}}
+@keyframes rdSig{0%,100%{opacity:.25;box-shadow:inset 0 0 0 5px transparent}50%{opacity:.9}}
+@keyframes rdNeedle{0%{--rd-n:38%}50%{--rd-n:52%}100%{--rd-n:44%}}
+@keyframes rdLevels{0%{background-size:4px 40%,4px 70%,4px 50%,4px 85%}33%{background-size:4px 90%,4px 35%,4px 80%,4px 45%}66%{background-size:4px 55%,4px 95%,4px 30%,4px 70%}100%{background-size:4px 75%,4px 50%,4px 95%,4px 35%}}
+@keyframes rdAntenna{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(-19deg)}}
+
+/* Dec 24 (his pick, option 1): reciter shelves as a swipe row of arch-framed photos, and the
+   full alphabetical list below in a tighter row. */
+html #v-quran :is(.rec-rail-cards,.calm-rail){display:flex!important;flex-direction:row!important;gap:12px!important;overflow-x:auto!important;overscroll-behavior-x:contain;scroll-snap-type:x mandatory!important;margin:0 -16px!important;padding:6px 16px 10px!important;scrollbar-width:none;scroll-padding-inline:16px}
+html #v-quran :is(.rec-rail-cards,.calm-rail)::-webkit-scrollbar{display:none}
+html #v-quran :is(.rec-rail-cards,.calm-rail)>.rec-cell,html #v-quran :is(.rec-rail-cards,.calm-rail):not(.rail-open)>.rec-cell:nth-child(n+7){flex:0 0 116px!important;width:116px;display:flex!important;flex-direction:column;align-items:stretch;gap:6px;min-height:0;padding:0;border:0;border-radius:0;background:none;scroll-snap-align:start}
+html #v-quran :is(.rec-rail-cards,.calm-rail)+.rail-showall{display:none}
+html #v-quran .rec-cell>.rec-card{display:flex!important;flex-direction:column;align-items:center;gap:4px;min-height:0;text-align:center;position:relative}
+html #v-quran .rec-cell>.rec-card .rec-art{width:116px!important;height:140px!important;aspect-ratio:auto;border-radius:58px 58px 14px 14px!important;border:1.5px solid color-mix(in srgb,var(--gold) 55%,var(--rule));box-shadow:inset 0 0 0 3px var(--panel),0 6px 16px color-mix(in srgb,#000 12%,transparent);background:var(--panel-2)}
+html #v-quran .rec-cell>.rec-card .rec-art.typo .typo-mono{font-size:1.05rem}
+html #v-quran .rec-cell>.rec-card .rec-play-badge{inset-block-end:auto!important;top:112px!important;inset-inline-start:8px!important;width:30px!important;height:30px!important}
+html #v-quran .rec-cell>.rec-card>b{font-size:.86rem;line-height:1.35;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;min-height:2.7em;margin-top:4px}
+html #v-quran .rec-cell>.rec-card>small{font-size:.7rem}
+html #v-quran :is(.rec-rail-cards,.calm-rail) .rec-cell .rec-acts{justify-content:center;gap:4px;flex-direction:row}
+html #v-quran :is(.rec-rail-cards,.calm-rail) .rec-cell :is(.rec-open,.link-chip){min-height:32px!important;padding:0 9px;font-size:.7rem}
+html #v-quran :is(.rec-rail-cards,.calm-rail) .rec-cell .link-chip .live-dot{width:6px;height:6px}
+html #v-quran #recList .fav-row>.item{min-height:54px;padding-block:8px}
+html #v-quran #recList .fav-row>.item small{font-size:.72rem}
+html #v-quran #recList .rows{gap:6px}
