@@ -675,12 +675,20 @@ def data_streams() -> dict:
 
 
 SVG_A = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-DISCOVER = [
-    ("/en/radio/", "Radio", '<rect x="3" y="8" width="18" height="12" rx="3"/><path d="m7 8 9-4.5"/><circle cx="8.5" cy="14" r="2.5"/><path d="M14 12.5h3.5M14 15.5h3.5"/>'),
-    ("/en/reciters/", "Reciters", '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/>'),
-    ("/en/surahs/", "Surahs", '<path d="M12 7.5C10.2 5.8 7.6 5 4 5v13.5c3.6 0 6.2.8 8 2.5 1.8-1.7 4.4-2.5 8-2.5V5c-3.6 0-6.2.8-8 2.5z"/><path d="M12 7.5V21"/>'),
-    ("/en/adhkar/", "Adhkar", '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path d="M17 3.5v3M15.5 5h3"/>'),
+DISCOVER = [  # (English link, label, Arabic label whose icon the Arabic home uses)
+    ("/en/adhkar/", "Adhkar", "الأذكار"),
+    ("/en/prayer-times/", "Prayer & qibla", "القبلة"),
+    ("/en/weekly-wird/", "Weekly wird", "الختمة"),
+    ("/en/tasbih/", "Tasbih", "التسبيح"),
 ]
+
+
+def discover_icon(ar_label: str) -> str:
+    page = ar_home()
+    i = page.index('discover-tools')
+    j = page.index("<b>" + ar_label + "</b>", i)
+    k = page.rindex("<svg", i, j)
+    return page[k:page.index("</svg>", k) + 6]
 
 DEDICATION_NAMES = [("The late", "فؤاد مراد"), ("The late", "محاسن الشرقاوي"), ("The late", "نادية القوصي"), ("The late", "أحمد السيد")]
 CHEV_DOWN = ('<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
@@ -730,9 +738,72 @@ def home_extras() -> str:
 CAL_SVG = ('<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" '
            'stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/>'
            '<path d="M4 10h16M9 3v4M15 3v4"/></svg>')
-HUB_HELLO = ('<section class="hub" aria-label="Welcome to Sakina"><div class="hub-hello"><div class="hub-greet-wrap">'
-             '<h2 class="hub-greet">Assalamu alaikum</h2>'
-             f'<p class="hub-date">{CAL_SVG}<span id="hubDate">&#8203;</span></p></div></div></section>\n')
+def ar_home() -> str:
+    return (ROOT / "index.html").read_text(encoding="utf-8")
+
+
+# The Arabic home's scene (index.html #hubScene: sky by the next prayer, glass cards with today's
+# times), with its words in English. The drawing is copied at build time so both stay the same.
+SCENE_EN = [
+    ('السلام عليكم', 'Assalamu alaikum'),
+    ('لحظة <em>سكينة</em> مع القرآن، كل يوم', 'A moment of <em>calm</em> with the Quran, every day'),
+    ('<span id="sceneListenTx">استمع للإذاعة</span>', '<span id="sceneListenTx">Listen to the radio</span>'),
+    ('href="/?quran=read#quran"', 'href="/en/quran/"'),
+    ('افتح المصحف</a>', 'Open the Quran</a>'),
+    ('href="#prayer" aria-label="مواقيت الصلاة اليوم"', 'href="/en/prayer-times/" aria-label="Today\'s prayer times"'),
+    ('<b>الفجر</b>', '<b>Fajr</b>'), ('<b>الظهر</b>', '<b>Dhuhr</b>'), ('<b>العصر</b>', '<b>Asr</b>'),
+    ('<b>المغرب</b>', '<b>Maghrib</b>'), ('<b>العشاء</b>', '<b>Isha</b>'),
+]
+
+
+def scene_en() -> str:
+    page = ar_home()
+    i = page.index('<div class="scene" id="hubScene"')
+    j = page.index('<div class="hub-hello">', i)
+    out = page[i:j].rstrip()
+    for a, b in SCENE_EN:
+        if a not in out:
+            raise SystemExit(f"en_pages: Arabic scene changed, missing {a!r}")
+        out = out.replace(a, b)
+    if re.search(r"[\u0600-\u06FF]", re.sub(r"<script>.*?</script>", "", out, flags=re.S)):
+        raise SystemExit("en_pages: Arabic words left in the English scene")
+    return out
+
+
+def scene_css() -> str:
+    m = re.search(r'<style id="sceneCss">(.*?)</style>', ar_home(), re.S)
+    return '<style id="sceneCss">' + (m.group(1) if m else "") + "</style>"
+
+
+def cities_json() -> str:
+    """Prayer cities for the scene's times (data.js, the list the Arabic prayer tab uses)."""
+    js = (ROOT / "data.js").read_text(encoding="utf-8")
+    block = js[js.index("CITIES = ["):]
+    block = block[:block.index("];")]
+    out = []
+    for line in block.splitlines():
+        m = re.search(r'id: "([a-z-]+)"', line)
+        if not m:
+            continue
+        g = lambda k, d=None: (re.search(k + r': ("?)([^,"}]+)\1', line) or [None, None, d])[2]
+        out.append({"id": m.group(1), "lat": float(g("lat")), "lng": float(g("lng")), "method": int(g("method")),
+                    "school": int(g("school", 0) or 0), "tz": g("tz", "Asia/Dubai")})
+    return ('<script type="application/json" id="enCities">'
+            + json.dumps(out, separators=(",", ":")) + "</script>")
+
+
+def hub_hello() -> str:
+    return ('<section class="hub" aria-label="Welcome to Sakina">' + scene_en()
+            + '<div class="hub-hello"><a class="hub-note" href="#sadaqaTitle">Sakina is an ongoing charity for people '
+            'dear to me, and I hope it keeps you company with the Quran every day. '
+            '<span class="hub-note-by">Ahmed</span></a>'
+            '<a class="hub-search" href="/en/surahs/"><span class="hub-search-ic"><svg viewBox="0 0 24 24" fill="none" '
+            'stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/>'
+            '<path d="m20 20-3.5-3.5"/></svg></span><span class="hub-search-tx"><b>Find a surah or reciter…</b>'
+            '<small>All 114 surahs and more than 220 reciters</small></span></a></div></section>\n'
+            + cities_json() + "\n")
+
+
 # Same lists as the Arabic home (index.html rail, home-hub.js AYAT and CLIPS).
 HUB_RECITERS = ["mahmoud-khalil-al-husary", "muhammad-siddiq-al-minshawi", "abdulbasit-abdulsamad",
                 "mishary-rashid-alafasy", "abdulrahman-al-sudais", "saud-al-shuraim", "maher-al-muaiqly",
@@ -831,12 +902,12 @@ def radio_device(ctx: Ctx) -> str:
         f'<span class="flag">{esc(tag)}</span><h3>{esc(name)}</h3><small>{esc(note)}</small>'
         f'<span class="mini pi">{PLAY_SVG}</span></button></div>'
         for sid, _page, tag, name, note, full in HERO_STATIONS)
-    tiles = "".join(f'<a class="discover-card" href="{h}"><span aria-hidden="true">{SVG_A}{icon}</svg></span>'
-                    f'<b>{esc(t)}</b></a>' for h, t, icon in DISCOVER)
+    tiles = "".join(f'<a class="discover-card" href="{h}"><span aria-hidden="true">{discover_icon(ar)}</span>'
+                    f'<b>{esc(t)}</b></a>' for h, t, ar in DISCOVER)
     return (
         '<!--en-radio-->\n<section class="view" id="v-radio" aria-label="Live Quran radio">\n'
         '<p class="radio-basmala" lang="ar" aria-label="In the name of Allah, the Most Gracious, the Most Merciful">﷽</p>\n'
-        + HUB_HELLO +
+        + hub_hello() +
         '<div class="niche" id="hero"><div class="radio-front"><div class="radio-display">'
         f'<div class="eyebrow" id="heroEyebrow">Live · {esc(first[1])}</div>'
         f'<div class="now-title" id="heroTitle">{esc(first[4])}</div>'
@@ -857,11 +928,19 @@ def radio_device(ctx: Ctx) -> str:
         'on your iPhone to change the volume.</p></div>'
         '<button class="link-btn" id="retryBtn" type="button" hidden>Try again</button></div>\n'
         '<section class="discover" aria-labelledby="discoverTitle"><div class="discover-heading">'
-        f'<h2 id="discoverTitle">Quick access</h2></div><div class="discover-grid">{tiles}</div></section>\n'
+        f'<h2 id="discoverTitle">Quick access</h2></div><div class="discover-grid discover-tools" aria-label="Shortcuts">{tiles}</div></section>\n'
         '<div class="sh" id="stationsHeading"><h2>Holy Quran radio stations</h2><p>Live day and night from Cairo, Riyadh, '
         'Abu Dhabi, Sharjah, Makkah, Muscat and Tunis <span class="st-total" id="stTotal" hidden></span></p></div>\n'
-        f'<div class="stations" id="stations">{cards}</div>\n' + ALL_STATIONS
+        '<div class="tuner" id="tuner" aria-hidden="true"><span class="tuner-scale"></span><i class="tuner-needle"></i></div>'
+        f'<div class="stations" id="stations">{cards}</div>\n'
         + hub_blocks(ctx) + home_extras() + '</section>\n<!--/en-radio-->\n')
+
+
+# English-only touches for the home: the clips sit after the day's ayah, as the Arabic home's order
+# has no place for them; the shortcut tiles take the English labels' width.
+EN_HOME_CSS = ('<style id="enHomeCss">#v-radio>#hubClips{order:10}#v-radio>#ayahDay{order:9}'
+               '#v-radio .discover-tools .discover-card b{font-size:.82rem;line-height:1.25}'
+               'a.hub-search,a.hub-search *{text-decoration:none;color:inherit}a.hub-search small{color:var(--dim)}</style>')
 
 
 def build_radio(ctx: Ctx) -> list[dict]:
@@ -1661,8 +1740,9 @@ def build_misc(ctx: Ctx) -> list[dict]:
              "applicationCategory": "LifestyleApplication", "operatingSystem": "Any",
              "inLanguage": ["ar", "en"], "isAccessibleForFree": True,
              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}],
-        lead=radio_device(ctx), styles_extra=['<link rel="stylesheet" href="/en-radio.css?v={{v:/en-radio.css}}">', en_hub_css()],
-        head_extra=['<script src="/en-radio.js?v={{v:/en-radio.js}}" defer></script>', ENX_JS],
+        lead=radio_device(ctx), styles_extra=['<link rel="stylesheet" href="/en-radio.css?v={{v:/en-radio.css}}">', en_hub_css(), scene_css(), EN_HOME_CSS],
+        head_extra=['<script src="/en-radio.js?v={{v:/en-radio.js}}" defer></script>',
+                    '<script src="/en-home.js?v={{v:/en-home.js}}" defer></script>'],
         sitemap={"lastmod": WAVE_LASTMOD, "priority": "1.0"}))
     return pages
 
