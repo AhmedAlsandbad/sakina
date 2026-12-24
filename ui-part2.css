@@ -1616,3 +1616,55 @@ html #sheet .live-badge{background:rgba(255,122,107,.18)!important;color:#ffb3a8
 html #sheet .chip{background:var(--sh-ic)!important;color:var(--sh-fg)!important;border-color:transparent!important}
 @media(prefers-reduced-motion:no-preference){html #sheet.playing .sheet-art img{animation:shBreath 6s ease-in-out infinite alternate}}
 @keyframes shBreath{from{transform:scale(1)}to{transform:scale(1.025)}}
+
+/* Dec 24 (his ask: «الاذاعات لسه مرصوصة تحت بعض بشكل مش حلو»): the radio page and the long
+   reciter-radio list on home become colour tiles in a grid, like a radio app, with a play
+   disc on each tile, a soft rise when they appear and moving bars on the one that plays. */
+.seo-content .grid:has(.station-card){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+@media(min-width:760px){.seo-content .grid:has(.station-card){grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+.seo-content .station-card{--tile:#7a5a2a;position:relative;display:flex!important;flex-direction:column;justify-content:flex-end;min-height:168px;padding:14px!important;border-radius:22px!important;overflow:hidden;border:1px solid color-mix(in srgb,var(--tile) 35%,var(--rule))!important;background:linear-gradient(165deg,color-mix(in srgb,var(--tile) 26%,var(--panel)) 0%,var(--panel) 78%)!important;box-shadow:0 10px 24px -18px var(--tile)}
+.seo-content .station-card::before{content:"";position:absolute;top:14px;inset-inline-start:14px;width:46px;height:46px;border-radius:14px;background:var(--tile);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.6 3.4 4.2-.6-.6 4.2L22 12l-3.4 2.6.6 4.2-4.2-.6L12 22l-2.6-3.4-4.2.6.6-4.2L2 12l3.4-2.6-.6-4.2 4.2.6z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.6 3.4 4.2-.6-.6 4.2L22 12l-3.4 2.6.6 4.2-4.2-.6L12 22l-2.6-3.4-4.2.6.6-4.2L2 12l3.4-2.6-.6-4.2 4.2.6z'/%3E%3C/svg%3E") center/contain no-repeat}
+.seo-content .station-card::after{content:"";position:absolute;top:29px;inset-inline-start:29px;width:16px;height:16px;background:#fff;opacity:.92;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='5' width='2' height='6' rx='1'/%3E%3Crect x='5' y='2' width='2' height='12' rx='1'/%3E%3Crect x='9' y='4' width='2' height='8' rx='1'/%3E%3Crect x='13' y='6' width='2' height='4' rx='1'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='5' width='2' height='6' rx='1'/%3E%3Crect x='5' y='2' width='2' height='12' rx='1'/%3E%3Crect x='9' y='4' width='2' height='8' rx='1'/%3E%3Crect x='13' y='6' width='2' height='4' rx='1'/%3E%3C/svg%3E") center/contain no-repeat}
+.seo-content .station-card>a{display:flex!important;flex-direction:column;gap:4px;padding:0!important;padding-top:56px!important;color:inherit;text-decoration:none}
+.seo-content .station-card>a b{font-size:1rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.seo-content .station-card>a small{font-size:.76rem;line-height:1.45;color:var(--dim);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.seo-content .station-card>.station-play{position:absolute!important;top:12px;inset-inline-end:12px;width:42px!important;height:42px!important;min-width:42px;border-radius:50%!important;border:0!important;background:var(--tile)!important;color:#fff!important;display:grid;place-items:center;box-shadow:0 6px 14px -6px var(--tile)}
+.seo-content .station-card>.station-play svg{width:18px;height:18px}
+.seo-content .station-card:has(.station-play[aria-pressed="true"]){border-color:var(--tile)!important}
+.seo-content .station-card:has(a[href*="cairo"]){--tile:#a66a1c}
+.seo-content .station-card:has(a[href*="radio/makkah"]){--tile:#4b5d8f}
+.seo-content .station-card:has(a[href*="sharjah"]){--tile:#8a4a63}
+.seo-content .station-card:has(a[href*="riyadh"]){--tile:#2f7a52}
+.seo-content .station-card:has(a[href*="ruqyah"]){--tile:#5f5486}
+.seo-content .station-card:has(a[href*="abudhabi"]){--tile:#3d6f8e}
+.seo-content .station-card:has(a[href*="mecca"]){--tile:#5b5a2e}
+.seo-content .station-card:has(a[href*="oman"]){--tile:#9a3f33}
+.seo-content .station-card:has(a[href*="zitouna"]){--tile:#3f6b67}
+
+html #radList .rows{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:760px){html #radList .rows{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1040px){html #radList .rows{grid-template-columns:repeat(4,minmax(0,1fr))}}
+html #radList .fav-row{--tile:#a66a1c;position:relative;display:grid!important;grid-template-columns:1fr auto;grid-template-areas:"item item" "chip fav";align-items:center;gap:8px 6px;padding:12px!important;min-height:156px;border:1px solid color-mix(in srgb,var(--tile) 30%,var(--rule))!important;border-radius:20px!important;background:linear-gradient(165deg,color-mix(in srgb,var(--tile) 20%,var(--panel)) 0%,var(--panel) 75%)!important;overflow:hidden}
+html #radList .fav-row:nth-child(8n+2){--tile:#2f7a52}html #radList .fav-row:nth-child(8n+3){--tile:#3d6f8e}html #radList .fav-row:nth-child(8n+4){--tile:#8a4a63}html #radList .fav-row:nth-child(8n+5){--tile:#4b5d8f}html #radList .fav-row:nth-child(8n+6){--tile:#9a3f33}html #radList .fav-row:nth-child(8n+7){--tile:#3f6b67}html #radList .fav-row:nth-child(8n){--tile:#5f5486}
+html #radList .fav-row>.item{grid-area:item;display:flex!important;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:8px;min-height:92px;padding:0!important;padding-top:50px!important;width:100%;text-align:start}
+html #radList .fav-row>.item .av{position:absolute;top:12px;inset-inline-start:12px;width:44px!important;height:44px!important;margin:0!important;border-radius:14px!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--tile) 50%,transparent)}
+html #radList .fav-row>.item:not(:has(.av))::before{content:"";position:absolute;top:12px;inset-inline-start:12px;width:44px;height:44px;border-radius:14px;background:color-mix(in srgb,var(--tile) 22%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23ffffff'%3E%3Crect x='1' y='5' width='2' height='6' rx='1'/%3E%3Crect x='5' y='2' width='2' height='12' rx='1'/%3E%3Crect x='9' y='4' width='2' height='8' rx='1'/%3E%3Crect x='13' y='6' width='2' height='4' rx='1'/%3E%3C/svg%3E") center/18px no-repeat;background-color:var(--tile)}
+html #radList .fav-row>.item .t{display:flex;flex-direction:column;gap:3px;min-width:0;width:100%}
+html #radList .fav-row>.item .t b{font-size:.95rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
+html #radList .fav-row>.item .t small{font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html #radList .fav-row>.item .ic.pi{position:absolute;top:12px;inset-inline-end:12px;width:40px;height:40px;border-radius:50%;background:var(--tile)!important;color:#fff!important;display:grid;place-items:center;box-shadow:0 6px 14px -6px var(--tile)}
+html #radList .fav-row>.item .ic.pi svg{width:16px;height:16px}
+html #radList .fav-row>.link-chip{grid-area:chip;justify-self:start;margin:0!important;min-height:36px;padding:0 12px;font-size:.74rem}
+html #radList .fav-row>.fav-btn{grid-area:fav;width:40px!important;min-width:40px;height:40px!important;min-height:40px}
+html #radList .fav-row:has(>.item.on){border-color:var(--tile)!important;box-shadow:0 12px 26px -16px var(--tile)}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) #radList .fav-row,html:not([data-motion="reduce"]) .seo-content .station-card{animation:tileIn .42s cubic-bezier(.2,.7,.3,1) both}
+  html:not([data-motion="reduce"]) #radList .fav-row:nth-child(2),html:not([data-motion="reduce"]) .seo-content .station-card:nth-child(2){animation-delay:.04s}
+  html:not([data-motion="reduce"]) #radList .fav-row:nth-child(3),html:not([data-motion="reduce"]) .seo-content .station-card:nth-child(3){animation-delay:.08s}
+  html:not([data-motion="reduce"]) #radList .fav-row:nth-child(4),html:not([data-motion="reduce"]) .seo-content .station-card:nth-child(4){animation-delay:.12s}
+  html:not([data-motion="reduce"]) #radList .fav-row:nth-child(n+5),html:not([data-motion="reduce"]) .seo-content .station-card:nth-child(n+5){animation-delay:.16s}
+  html:not([data-motion="reduce"]) #radList .fav-row:active,html:not([data-motion="reduce"]) .seo-content .station-card:active{transform:scale(.97)}
+  html:not([data-motion="reduce"]) #radList .fav-row:has(>.item.on)>.item:not(:has(.av))::before,html:not([data-motion="reduce"]) .seo-content .station-card:has(.station-play[aria-pressed="true"])::after{animation:tileBeat 1s ease-in-out infinite}
+}
+@keyframes tileIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes tileBeat{50%{transform:scaleY(.6)}}
