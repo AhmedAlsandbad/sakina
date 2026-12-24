@@ -2806,7 +2806,7 @@ async function loadPrayer(render) {
 function renderPrayer() {
   if (!PT) { loadPrayer(true); return; }
   const h = PT.hijri;
-  $("#pDate").textContent = `${ard(h.day)} ${h.month.ar} ${ard(h.year)} هـ (تقويم أم القرى) · ${city.name}`;
+  $("#pDate").textContent = `${ard(h.day)} ${h.month.ar} ${ard(h.year)} هـ · ${city.name}`;
   const rp = window.SakinaReminders && window.SakinaReminders.getPreferences ? window.SakinaReminders.getPreferences() : null;
   const bellOn = k => !!(rp && rp.enabled && rp.prayers && rp.prayers[k] && "Notification" in window && Notification.permission === "granted");
   $("#pTimes").innerHTML = PRAYERS.map(p => `<div class="time${p.minor ? " minor" : ""}" data-p="${p.k}"><b>${p.n}</b><span>${to12(PT.t[p.k])}</span>${p.minor ? "" : `<button type="button" class="p-bell" data-pbell="${p.k}" aria-pressed="${bellOn(p.k)}" aria-label="تنبيه صلاة ${p.n}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></button>`}</div>`).join("");
@@ -3040,7 +3040,7 @@ window.sakinaApp = {
 { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=f2da287a"; document.head.appendChild(l);
   const t = document.createElement("script"); t.src = "/sakina-tools.js?v=441c7b40"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=b9a66562"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=37c22883"; h.async = true; document.head.appendChild(h); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
 { const s = document.createElement("script"); s.src = "/season.js?v=cf214e11"; s.async = true; document.head.appendChild(s); }
 

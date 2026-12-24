@@ -32,7 +32,9 @@
     try { out = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-arab", { day: "numeric", month: "long", year: "numeric" }).format(d); } catch (e) {}
     var g = "";
     try { g = new Intl.DateTimeFormat("ar-EG-u-nu-arab", { weekday: "long", day: "numeric", month: "long" }).format(d); } catch (e) {}
-    var el = $("#hubDate"); if (el) el.textContent = [out ? out + " (تقويم أم القرى)" : "", g].filter(Boolean).join(" · ");
+    /* Dec 24 (his ask): no calendar name; the Hijri date leads in the naskh face, the weekday and Gregorian date follow, lighter. */
+    var el = $("#hubDate");
+    if (el) { el.textContent = ""; [[out, "hd-h"], [out && g ? "·" : "", "hd-sep"], [g, "hd-g"]].forEach(function (p) { if (!p[0]) return; var s = document.createElement("span"); s.className = p[1]; s.textContent = p[0]; el.appendChild(s); }); }
   })();
 
   /* 2. Search card and section cards. */

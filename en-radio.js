@@ -308,7 +308,8 @@
     const now = new Date();
     const hijri = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { day: "numeric", month: "long", year: "numeric" }).format(now);
     const greg = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long" }).format(now);
-    dateEl.textContent = hijri.replace(/\s*AH$/, "") + " AH (Umm al-Qura calendar) · " + greg;
+    dateEl.textContent = "";
+    [[hijri.replace(/\s*AH$/, "") + " AH", "hd-h"], ["·", "hd-sep"], [greg, "hd-g"]].forEach(([t, c]) => { const s = document.createElement("span"); s.className = c; s.textContent = t; dateEl.appendChild(s); });
   } catch (e) { dateEl.textContent = ""; }
 
   // One player for the ayah and the clips; the radio steps back when it starts (en-radio's "play" listener).
