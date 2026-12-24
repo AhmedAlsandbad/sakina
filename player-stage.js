@@ -501,7 +501,7 @@
   function loadVerseCard() {
     if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
     return cardP || (cardP = new Promise(function (res, rej) {
-      var t = document.createElement("script"); t.src = "/verse-card.js?v=b0df5195"; t.async = true;
+      var t = document.createElement("script"); t.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-tiles-5/verse-card.js?v=b0df5195"; t.async = true;
       t.onload = function () { window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card")); };
       t.onerror = function () { cardP = null; rej(new Error("card")); };
       document.head.appendChild(t);
@@ -870,7 +870,7 @@
     if (!mushafLoading) {
       mushafLoading = new Promise(function (resolve, reject) {
         var s = document.createElement("script");
-        s.src = "/mushaf-data.js?v=2fce67a1";
+        s.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-tiles-5/mushaf-data.js?v=2fce67a1";
         s.onload = resolve;
         s.onerror = function () { mushafLoading = null; reject(new Error("mushaf-data")); };
         document.head.appendChild(s);
