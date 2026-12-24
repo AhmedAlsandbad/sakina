@@ -2089,3 +2089,15 @@ html #v-quran :is(.rec-rail-cards,.calm-rail) .rec-cell .link-chip .live-dot{dis
 html #v-quran #recList .fav-row>.item{min-height:54px;padding-block:8px}
 html #v-quran #recList .fav-row>.item small{font-size:.72rem}
 html #v-quran #recList .rows{gap:6px}
+/* Dec 24: the dial and its tools panel follow the theme too, like the radio set. */
+html #tuner{background:color-mix(in srgb,var(--gold) 9%,var(--panel-2))!important;border:1.5px solid color-mix(in srgb,var(--gold) 55%,var(--rule))!important}
+html #tuner .tuner-scale{background-image:repeating-linear-gradient(90deg,color-mix(in srgb,var(--gold) 70%,var(--ink)) 0 1px,transparent 1px 8px)}
+html .tuner-names .tn{color:var(--dim)}
+html .tuner-names .tn-cur{color:#c0392b}
+:root:not([data-theme="light"]) .tuner-names .tn-cur{color:#ef7b6c}
+@media (prefers-color-scheme:light){:root:not([data-theme]) .tuner-names .tn-cur{color:#c0392b}}
+html .tuner-panel{background:var(--panel);border:1.5px solid color-mix(in srgb,var(--gold) 55%,var(--rule));border-top:0}
+html .tuner-panel button{color:var(--ink)}
+html .tuner-panel button+button{border-inline-start:1px solid var(--rule)}
+html.tahajjud #tuner{background:#15120c!important;border-color:#6b5530!important}
+html.tahajjud .tuner-panel{background:#100e0a;border-color:#6b5530}
