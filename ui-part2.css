@@ -1897,3 +1897,59 @@ body #v-quran>.q-open{order:1}
 @media (prefers-reduced-motion:no-preference){
   html:not([data-motion="reduce"]) #v-radio>#hero.playing{animation:heroOn .75s cubic-bezier(.2,.8,.2,1) both,heroRim 1.4s .35s ease-out both;transform-origin:50% 100%}
 }
+
+/* Dec 24 (his picks from the «مجلس القرّاء» image, in our own drawing). The home sky is untouched. */
+/* Display face for big section titles only; Amiri stays for the Quran. */
+:root{--f-display2:"Reem Kufi","Amiri","Traditional Arabic",serif}
+#v-radio>.sh>h2,#v-quran>.sh>h2,.hub-head h2,.rec-shelf>.group-h,#v-adhkar .sh>h2,#v-ruqyah .sh>h2,#v-prayer .sh>h2,.seo-head h1{font-family:var(--f-display2);font-weight:600;letter-spacing:0}
+/* A thin gold rule with a small diamond under section titles. */
+#v-radio>.sh>h2,#v-quran>.sh>h2,.hub-head>h2{position:relative;padding-bottom:12px}
+#v-radio>.sh>h2::after,#v-quran>.sh>h2::after,.hub-head>h2::after{content:"";position:absolute;inset-inline-start:0;bottom:4px;width:86px;height:1px;background:linear-gradient(90deg,var(--gold) 0 40%,transparent 40% 60%,var(--gold) 60%)}
+#v-radio>.sh>h2::before,#v-quran>.sh>h2::before,.hub-head>h2::before{content:"";position:absolute;bottom:1px;inset-inline-start:39px;width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+#v-radio>.sh>h2 .ph,#v-radio>.sh>h2 svg{vertical-align:middle}
+
+/* Reciter photos in an arch, like a mihrab, instead of a circle. */
+.rec-art,.rec-art img,.hub-ring,.hub-ring img,.av-photo,.av-photo img,#recAvatar,#recAvatar img{border-radius:999px 999px 10px 10px/60% 60% 10px 10px!important}
+
+/* Station dial: names on a warm band, the red needle on the one in front. */
+html #tuner{height:46px;overflow:hidden;background:linear-gradient(180deg,#f3e3bd,#e9d3a1)!important;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)!important;border-radius:14px 14px 0 0!important;margin-bottom:0!important}
+html #tuner .tuner-scale{height:16px;inset:4px 0 auto 0;opacity:.55;background-image:repeating-linear-gradient(90deg,#6b4f22 0 1px,transparent 1px 8px)}
+html #tuner .tuner-needle{background:#c0392b!important;box-shadow:0 0 6px rgba(192,57,43,.5)}
+.tuner-names{position:absolute;inset:auto 0 5px 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:0 12px;font-size:.8rem;line-height:1.2;pointer-events:none}
+.tuner-names .tn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#7a6440}
+.tuner-names .tn-prev{text-align:start}
+.tuner-names .tn-next{text-align:end}
+.tuner-names .tn-cur{color:#a5281b;font-weight:700;font-size:.9rem;padding:0 6px}
+.tuner-panel{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 4px;border-radius:0 0 14px 14px;background:#163b2e;overflow:hidden}
+.tuner-panel button{min-height:44px;border:0;background:none;color:#e9e2cf;font:inherit;font-size:.86rem;cursor:pointer}
+.tuner-panel button+button{border-inline-start:1px solid rgba(255,255,255,.1)}
+.tuner-panel button[aria-pressed="true"]{color:#f3d79b;font-weight:600}
+#v-radio>.tuner-panel{order:8}
+html #v-radio>#tuner{margin-bottom:-22px!important}
+@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .tuner-names .tn-cur{transition:color .2s}html:not([data-motion="reduce"]) .tuner-panel button:active{transform:scale(.95)}}
+
+/* «على الهواء»: a red dot, the station, the listener count large enough to read, and a green pill. */
+.on-air{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:var(--panel);border:1px solid var(--rule)}
+#v-radio>.on-air{order:8}
+.oa-copy{flex:1;min-width:0;display:grid;gap:4px}
+.oa-kick{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;font-size:.84rem}
+.oa-kick b{color:var(--ink)}
+.oa-dot{width:9px;height:9px;border-radius:50%;background:#c0392b;flex:none;opacity:.55}
+.on-air.live .oa-dot{opacity:1;box-shadow:0 0 0 0 rgba(192,57,43,.5)}
+.oa-count{padding:2px 9px;border-radius:999px;background:color-mix(in srgb,#c0392b 12%,transparent);color:#b3321e;font-weight:600;font-size:.8rem}
+:root[data-theme="dark"] .oa-count,:root:not([data-theme="light"]) .oa-count{color:#ff8a78}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .oa-count{color:#b3321e}}
+:root[data-theme="light"] .oa-count{color:#b3321e}
+.oa-title{font-weight:700;font-size:1rem;color:var(--ink);overflow-wrap:anywhere}
+.oa-sub{color:var(--dim);font-size:.8rem}
+.oa-go{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:#1f6b45;color:#fff;font:inherit;font-weight:600;font-size:.9rem;cursor:pointer;box-shadow:0 8px 18px -12px #1f6b45}
+.on-air.live .oa-go{background:#2a3b33}
+@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .on-air.live .oa-dot{animation:oaPulse 1.6s ease-out infinite}html:not([data-motion="reduce"]) .oa-go:active{transform:scale(.95)}}
+@keyframes oaPulse{0%{box-shadow:0 0 0 0 rgba(192,57,43,.55)}100%{box-shadow:0 0 0 10px rgba(192,57,43,0)}}
+@media (max-width:420px){.on-air{padding:12px 14px;gap:10px}.oa-go{padding:0 14px}}
+
+/* The listener count on a station card: its own line with a live dot, never cut off. */
+html #stations .st .st-count{display:flex;align-items:center;gap:5px;margin-top:6px;font-size:.74rem;font-weight:600;color:#b3321e;white-space:nowrap}
+html #stations .st .st-count[hidden]{display:none}
+html #stations .st .st-count::before{content:"";width:7px;height:7px;border-radius:50%;background:#c0392b;flex:none}
+:root[data-theme="dark"] #stations .st .st-count{color:#ff9a8a}
