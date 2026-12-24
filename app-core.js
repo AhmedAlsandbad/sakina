@@ -2603,8 +2603,10 @@ function showReminder(text, dir) {
   dhikrSchedule(dhikrStay(text));
 }
 function updateFridayReminder() {
-  const jw = window.sakinaJumuah ? window.sakinaJumuah() : "";
-  const friday = PT ? !!jw : new Date().getDay() === 5;
+  /* PT and the prayer helpers are declared further down; until they exist, fall back to the device's day. */
+  let jw = "", havePT = false;
+  try { havePT = !!PT; jw = havePT && window.sakinaJumuah ? window.sakinaJumuah() : ""; } catch (e) { havePT = false; }
+  const friday = havePT ? !!jw : new Date().getDay() === 5;
   const changed = friday !== reminderFriday;
   if (changed) { reminderFriday = friday; reminderIndex = friday ? 0 : reminderIndex % everydayReminders.length; }
   $("#fridayLabel").textContent = friday ? (jw === "eve" ? "ليلة الجمعة" : "اليوم الجمعة") : "ذكر وطمأنينة";
@@ -2623,7 +2625,7 @@ function updateFridayReminder() {
     if (on) { const a = Math.min(110, lr.a); $("#fridayKahfTx").textContent = a >= 110 ? "ختمت سورة الكهف، تقبّل الله" : `وصلت للآية ${ard(a)} من ${ard(110)}`; $("#fridayKahfBar").style.setProperty("--k", (a / 110).toFixed(3)); $("#fridayRead").textContent = a >= 110 ? "اقرأ سورة الكهف" : "كمّل سورة الكهف"; }
   }
   const hr = $("#fridayHour");
-  if (hr) {
+  if (hr && havePT) {
     const n = PT ? nowIn(PT.tz) : 0, asr = PT && PT.t.Asr ? mins(PT.t.Asr) * 60 : 0, mg = PT && PT.t.Maghrib ? mins(PT.t.Maghrib) * 60 : 0;
     const inHour = jw === "day" && asr && mg && n >= asr && n < mg;
     hr.hidden = !inHour;
