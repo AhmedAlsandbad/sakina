@@ -167,7 +167,7 @@
     clipBox = el("div", "stg-clip", { role: "group", "aria-label": "فيديو لمجموعة آيات" });
     clipBox.hidden = true;
     clipBox.innerHTML = '<b class="stg-clip-t">فيديو لمجموعة آيات</b><div class="stg-clip-row"><label>من الآية <select data-clip="from"></select></label><label>إلى الآية <select data-clip="to"></select></label></div>' +
-      '<p class="stg-clip-note">لحد ١٠ آيات، بصوت مشاري العفاسي، وبيتجهز على جهازك.</p><div class="stg-clip-acts"><button type="button" class="stg-clip-go" data-act="clip-go">جهّز الفيديو</button><button type="button" class="stg-clip-x" data-act="clip-close">إلغاء</button></div>';
+      '<p class="stg-clip-note">لحد ١٠ آيات، بصوت القارئ اللي شغال، وبيتجهز على جهازك.</p><div class="stg-clip-acts"><button type="button" class="stg-clip-go" data-act="clip-go">جهّز الفيديو</button><button type="button" class="stg-clip-x" data-act="clip-close">إلغاء</button></div>';
     frame.appendChild(clipBox);
     clipBox.querySelector('[data-clip="from"]').addEventListener("change", fillClipTo);
 
@@ -501,7 +501,7 @@
   function loadVerseCard() {
     if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
     return cardP || (cardP = new Promise(function (res, rej) {
-      var t = document.createElement("script"); t.src = "/verse-card.js?v=e81c3e48"; t.async = true;
+      var t = document.createElement("script"); t.src = "/verse-card.js?v=44f733d8"; t.async = true;
       t.onload = function () { window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card")); };
       t.onerror = function () { cardP = null; rej(new Error("card")); };
       document.head.appendChild(t);
@@ -513,12 +513,25 @@
     var range = [];
     for (var a = from; a <= to && range.length < 10; a++) range.push({ ayah: a, text: ayahBody(d, a) });
     var name = d.name || "", go = clipBox.querySelector(".stg-clip-go");
+    /* the voice that is playing: its file plus where each chosen ayah starts and ends */
+    var clip = null, rec = "", it = window.sakinaPlayerText && window.sakinaPlayerText.api && window.sakinaPlayerText.api.currentItem && window.sakinaPlayerText.api.currentItem();
+    if (cur.entries && audio && audio.currentSrc && isFinite(audio.duration) && audio.duration > 0) {
+      var st = null, en = null, marks = [];
+      cur.entries.forEach(function (e) {
+        if (e[0] < from || e[0] > to) return;
+        if (st === null) st = e[1];
+        en = e[2];
+        if (marks.length < e[0] - from + 1) marks.push(e[1]);
+      });
+      if (st !== null && marks.length === to - from + 1) clip = { url: audio.currentSrc, startMs: st, endMs: en, marks: marks, dur: audio.duration };
+    }
+    rec = (recEl && recEl.textContent) || (it && it.sub) || "";
     go.disabled = true;
     loadVerseCard().then(function (card) {
       clipBox.hidden = true;
       card.open({ kind: "ayah", lang: "ar", surah: d.surah, ayah: from, title: "سورة " + name, text: range[0].text, num: from, quran: true,
         ref: name + " · الآية " + ard(from), refBase: name, range: range,
-        reciter: "مشاري العفاسي", file: "sakina-" + d.surah + "-" + from + "-" + to });
+        reciter: clip && rec ? rec : "مشاري العفاسي", clip: clip, file: "sakina-" + d.surah + "-" + from + "-" + to });
     }).catch(function () {}).then(function () { go.disabled = false; });
   }
   function ayahBody(data, a) {
