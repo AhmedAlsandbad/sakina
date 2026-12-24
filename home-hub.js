@@ -197,6 +197,48 @@
   (function tuner() {
     var row = document.getElementById("stations"), dial = document.getElementById("tuner"); if (!row || !dial) return;
     var raf = 0;
+    /* Dec 24 (his pick from the «مجلس القرّاء» image, our own drawing): names on the dial with the
+       red needle on the one in front, a dark-green panel under it, and an «على الهواء» card. */
+    var names = document.createElement("div"); names.className = "tuner-names"; names.setAttribute("aria-hidden", "true");
+    names.innerHTML = '<span class="tn tn-prev"></span><span class="tn tn-cur"></span><span class="tn tn-next"></span>';
+    dial.appendChild(names);
+    var panel = document.createElement("div"); panel.className = "tuner-panel"; panel.setAttribute("role", "group"); panel.setAttribute("aria-label", "أدوات الإذاعة");
+    panel.innerHTML = '<button type="button" data-tp="fav" aria-pressed="false">تثبيت</button><button type="button" data-tp="share">مشاركة</button><button type="button" data-tp="timer">مؤقت</button>';
+    dial.insertAdjacentElement("afterend", panel);
+    var air = document.createElement("div"); air.className = "on-air"; air.id = "onAir";
+    air.innerHTML = '<div class="oa-copy"><span class="oa-kick"><i class="oa-dot" aria-hidden="true"></i><b>على الهواء</b><span class="oa-count" hidden></span></span><span class="oa-title"></span><small class="oa-sub"></small></div><button type="button" class="oa-go">استمع مباشرًا</button>';
+    var head = document.getElementById("stationsHeading"); (head || dial).insertAdjacentElement(head ? "afterend" : "beforebegin", air);
+    var focusCard = null;
+    function nameOf(c) { var h = c && c.querySelector("h3"); return h ? h.textContent.trim() : ""; }
+    function stOf(c) { var b = c && c.querySelector("[data-st]"); return b ? b.dataset.st : ""; }
+    function playing() { var i = app.info(); var k = i.item && i.item.key || ""; return k.indexOf("st:") === 0 && i.playing ? k.slice(3) : ""; }
+    function paintAir() {
+      var on = playing(), card = on ? row.querySelector('[data-st="' + on + '"]') : null;
+      card = card ? card.closest(".station-fav") || card : focusCard;
+      var b = card && (card.matches("[data-st]") ? card : card.querySelector("[data-st]"));
+      var full = b && b.dataset.key && window.SAKINA && SAKINA.STATIONS ? (SAKINA.STATIONS.find(function (x) { return "st:" + x.id === b.dataset.key; }) || {}).full : "";
+      air.classList.toggle("live", !!on);
+      air.querySelector(".oa-title").textContent = full || nameOf(card) || "";
+      var cnt = b && b.querySelector(".st-count"), txt = cnt && !cnt.hidden ? cnt.textContent.replace(/^\s*·\s*/, "") : "";
+      var oc = air.querySelector(".oa-count"); oc.hidden = !txt; oc.textContent = txt;
+      air.querySelector(".oa-sub").textContent = on ? "بث مباشر الآن" : "اسحب المؤشر واختار المحطة";
+      var go = air.querySelector(".oa-go"); go.textContent = on ? "إيقاف" : "استمع مباشرًا"; go.setAttribute("aria-pressed", String(!!on));
+    }
+    air.querySelector(".oa-go").addEventListener("click", function () {
+      var on = playing(), card = on ? row.querySelector('[data-st="' + on + '"]') : focusCard && focusCard.querySelector("[data-st]");
+      if (card) card.click(); app.track && app.track("on_air_card", { st: on || stOf(focusCard) });
+    });
+    panel.addEventListener("click", function (e) {
+      var t = e.target.closest("[data-tp]"); if (!t || !focusCard) return;
+      var k = t.dataset.tp, st = stOf(focusCard), nm = nameOf(focusCard);
+      if (k === "fav") { var f = focusCard.querySelector(".fav-btn"); if (f) f.click(); setTimeout(ask, 50); }
+      else if (k === "share") {
+        var url = location.origin + "/?station=" + encodeURIComponent(st), text = "إذاعة القرآن الكريم من " + nm + " على سكينة";
+        if (navigator.share) navigator.share({ title: text, text: text, url: url }).catch(function () {});
+        else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { app.toast && app.toast("اتنسخ الرابط"); });
+      } else if (k === "timer") { var sb = document.getElementById("sleepBtn"); if (sb) sb.click(); }
+      app.track && app.track("tuner_panel", { act: k, st: st });
+    });
     function mark() {
       raf = 0;
       dial.style.setProperty("--tune", (row.scrollLeft * -0.6).toFixed(1) + "px");
@@ -206,6 +248,16 @@
         if (d < bd) { bd = d; best = c; }
       });
       Array.prototype.forEach.call(row.children, function (c) { c.classList.toggle("focus", c === best); });
+      if (best) {
+        focusCard = best;
+        var kids = Array.prototype.slice.call(row.children), i = kids.indexOf(best);
+        names.querySelector(".tn-prev").textContent = nameOf(kids[i - 1]);
+        names.querySelector(".tn-cur").textContent = nameOf(best);
+        names.querySelector(".tn-next").textContent = nameOf(kids[i + 1]);
+        var fb = best.querySelector(".fav-btn"), fp = panel.querySelector('[data-tp="fav"]');
+        if (fb) { var pr = fb.getAttribute("aria-pressed") === "true"; fp.setAttribute("aria-pressed", String(pr)); fp.textContent = pr ? "مثبّتة" : "تثبيت"; }
+        paintAir();
+      }
       /* moving bars on the playing card, and the needle glows while a station plays */
       row.querySelectorAll(".st").forEach(function (b) { if (!b.querySelector(".st-eq")) { var q = document.createElement("span"); q.className = "st-eq"; q.setAttribute("aria-hidden", "true"); q.innerHTML = "<i></i><i></i><i></i><i></i>"; b.appendChild(q); } });
       dial.classList.toggle("live", !!row.querySelector(".st.on"));
@@ -213,7 +265,8 @@
     function ask() { if (!raf) raf = requestAnimationFrame(mark); }
     row.addEventListener("scroll", ask, { passive: true });
     addEventListener("resize", ask, { passive: true });
-    new MutationObserver(ask).observe(row, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+    new MutationObserver(ask).observe(row, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "aria-pressed", "hidden"], characterData: true });
+    app.onChange(ask);
     mark();
   })();
 
@@ -310,9 +363,9 @@
     function paint() {
       document.querySelectorAll("#stations [data-st]").forEach(function (b) {
         var sp = b.querySelector(".st-count");
-        if (!sp) { sp = document.createElement("span"); sp.className = "st-count"; var sm = b.querySelector("small"); if (sm) sm.appendChild(sp); else b.appendChild(sp); } // inside the note line, so it never wraps into its own column (Dec 23)
+        if (!sp) { sp = document.createElement("span"); sp.className = "st-count"; b.appendChild(sp); } /* Dec 24 (his ask): its own line with a live dot, not cut off inside the note */ // inside the note line, so it never wraps into its own column (Dec 23)
         var n = counts && counts[b.dataset.st] || 0;
-        sp.hidden = !n; sp.textContent = n ? " · " + ard(n) + " " + word(n) : "";
+        sp.hidden = !n; sp.textContent = n ? ard(n) + " " + word(n) : "";
       });
       var t = $("#stTotal"); if (t) { t.hidden = !total; t.textContent = total ? "· " + ard(total) + " " + word(total) : ""; }
       /* Dec 24 (his ask): the playing station's count on the player too, not only on the home cards. */

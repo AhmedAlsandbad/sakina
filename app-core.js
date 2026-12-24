@@ -1098,8 +1098,10 @@ INIT.radio = () => {
     </button>${favoriteButton("station", s.id, s.full)}</div>`).join("");
   $("#stations").onclick = e => { const f = e.target.closest("[data-fav-kind]"); if (f) { toggleFavorite(f.dataset.favKind, f.dataset.favId); const s = STATIONS.find(x => x.id === f.dataset.favId); if (s) f.outerHTML = favoriteButton("station", s.id, s.full); if (radioFavOnly) renderRadios(); return; } const b = e.target.closest("[data-st]"); if (!b) return;
     const s = STATIONS.find(x => x.id === b.dataset.st); store.set("lastStation", s.id);
+    const was = !!(P.cur && P.cur.key === "st:" + s.id && P.want);
     if (P.cur && P.cur.key === "st:" + s.id) toggle(); else play(stationItem(s));
-    window.scrollTo({ top: 0, behavior: scrollBehavior() }); };
+    /* Dec 24: the radio set now opens under the stations, so show it there instead of jumping to the top of the page. */
+    if (!was) { const hero = $("#hero"); let n = 0; (function wait() { if (hero && hero.classList.contains("playing")) { const r = hero.getBoundingClientRect(); if (r.bottom > innerHeight - 90 || r.top < 0) hero.scrollIntoView({ behavior: scrollBehavior(), block: "center" }); } else if (++n < 30) setTimeout(wait, 100); })(); } };
   enhanceHub();
   loadRadios();
   paint(P.state);
@@ -3033,7 +3035,7 @@ window.sakinaApp = {
 { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=f2da287a"; document.head.appendChild(l);
   const t = document.createElement("script"); t.src = "/sakina-tools.js?v=441c7b40"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=4c0b835a"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=bd1c9bd3"; h.async = true; document.head.appendChild(h); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
 { const s = document.createElement("script"); s.src = "/season.js?v=cf214e11"; s.async = true; document.head.appendChild(s); }
 
