@@ -361,8 +361,8 @@
     var day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60e3) / 864e5);
     var ref = AYAT[day % AYAT.length], s = ref[0], a = ref[1], name = NAMES[s - 1];
     $("#ayahDayRef").textContent = "سورة " + name + " · الآية " + ard(a);
-    var read = $("#ayahDayRead"); read.href = "/surahs/" + SLUGS[s - 1] + "/#ayah-" + a;
-    getJSON("/quran-text/" + pad(s) + ".json", "qt" + s, 720).then(function (d) {
+    var read = $("#ayahDayRead"); read.href = "/AhmedAlsandbad/sakina/audit-dec25/surahs/" + SLUGS[s - 1] + "/#ayah-" + a;
+    getJSON("/AhmedAlsandbad/sakina/audit-dec25/quran-text/" + pad(s) + ".json", "qt" + s, 720).then(function (d) {
       var t = d.ayahs[a - 1] || "";
       if (a === 1 && s !== 1) t = t.replace(/^بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\s*/, "");
       $("#ayahDayText").textContent = t + " ﴿" + ard(a) + "﴾";
@@ -475,4 +475,4 @@
 })();
 
 /* Dec 24: the home scene, alive (headline by time, sun and moon by the clock, tilt, continue buttons, prayer ring). */
-(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=e0067663"; s.defer = true; document.head.appendChild(s); })();
+(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/AhmedAlsandbad/sakina/audit-dec25/scene-alive.js?v=e0067663"; s.defer = true; document.head.appendChild(s); })();

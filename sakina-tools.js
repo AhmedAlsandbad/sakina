@@ -27,7 +27,7 @@
   var quranP = null;
   function quran() {
     if (!quranP) {
-      quranP = fetch("/quran-text/all.json?v=1")
+      quranP = fetch("/AhmedAlsandbad/sakina/audit-dec25/quran-text/all.json?v=1")
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then(function (d) {
           if (!d || !Array.isArray(d.ayahs) || d.ayahs.length !== 114 || !Array.isArray(d.names)) throw new Error("bad");
@@ -110,7 +110,7 @@
       if (dock && window.ResizeObserver) { ro = new ResizeObserver(fit); ro.observe(dock); }
       window.addEventListener("resize", fit); fit();
     }
-    function src(q) { return "/mushaf/?embed=1" + (q ? "&" + q : ""); }
+    function src(q) { return "/AhmedAlsandbad/sakina/audit-dec25/mushaf/?embed=1" + (q ? "&" + q : ""); }
     function openAt(q) {
       if (!ov) build();
       var page = /(?:^|&)page=(\d+)/.exec(q || "");
@@ -143,11 +143,11 @@
       try { if (ret && ret.isConnected) ret.focus({ preventScroll: true }); } catch (e) {}
       Khatma.paint();
     }
-    /* Plain left-clicks on /mushaf/ links open the overlay; new-tab clicks
+    /* Plain left-clicks on /AhmedAlsandbad/sakina/audit-dec25/mushaf/ links open the overlay; new-tab clicks
        still open the real page. */
     document.addEventListener("click", function (e) {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      var a = e.target.closest && e.target.closest('a[href^="/mushaf/"]');
+      var a = e.target.closest && e.target.closest('a[href^="/AhmedAlsandbad/sakina/audit-dec25/mushaf/"]');
       if (a && !(ov && ov.contains(a))) {
         var href = a.getAttribute("href"), qi = href.indexOf("?");
         e.preventDefault();
@@ -889,7 +889,7 @@
     function loadCard() {
       if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
       return new Promise(function (res, rej) {
-        var sc = document.createElement("script"); sc.src = "/verse-card.js?v=dfbfc2ca"; sc.async = true;
+        var sc = document.createElement("script"); sc.src = "/AhmedAlsandbad/sakina/audit-dec25/verse-card.js?v=dfbfc2ca"; sc.async = true;
         sc.onload = function () { window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card")); }; sc.onerror = rej;
         document.head.appendChild(sc);
       });

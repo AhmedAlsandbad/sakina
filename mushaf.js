@@ -1,4 +1,4 @@
-/* Madina mushaf reader (/mushaf/) — Phase E + part-2 polish.
+/* Madina mushaf reader (/AhmedAlsandbad/sakina/audit-dec25/mushaf/) — Phase E + part-2 polish.
    604 KFGQPC old-Madani pages; lazy-loads current ±2 only, no precache
    (the service worker runtime-caches visited pages under its cap).
    Metadata: Tanzil CC BY 3.0 (mushaf-data.js).
@@ -11,12 +11,12 @@
   var root = document.getElementById("mushafReader");
   if (!root || !window.SAKINA_MUSHAF) return;
   var NAMES = window.SAKINA_MUSHAF.names, PAGES = window.SAKINA_MUSHAF.pages, NAMES_AR = NAMES;
-  /* English page (/en/mushaf/): same reader, English labels, Western digits,
+  /* English page (/AhmedAlsandbad/sakina/audit-dec25/en/mushaf/): same reader, English labels, Western digits,
      English surah names from the page's #mrNamesEn JSON. The pages stay
      a right-to-left printed Mushaf, so swipe and tap directions are kept. */
   var EN = /^en/i.test(document.documentElement.lang || "");
   var T = function (arText, enText) { return EN ? enText : arText; };
-  var BASE = EN ? "/en/mushaf/" : "/mushaf/";
+  var BASE = EN ? "/AhmedAlsandbad/sakina/audit-dec25/en/mushaf/" : "/AhmedAlsandbad/sakina/audit-dec25/mushaf/";
   if (EN) {
     try {
       var enNames = JSON.parse(document.getElementById("mrNamesEn").textContent);
@@ -43,7 +43,7 @@
     if (days[days.length - 1] !== k) { days.push(k); store.set("qdays", days.slice(-120)); }
   };
   var clamp = function (n) { return Math.min(604, Math.max(1, n | 0)); };
-  var pageUrl = function (n) { return "/mushaf/pages/p" + String(n).padStart(3, "0") + ".webp"; };
+  var pageUrl = function (n) { return "/AhmedAlsandbad/sakina/audit-dec25/mushaf/pages/p" + String(n).padStart(3, "0") + ".webp"; };
 
   /* first page of each surah / juz, derived from metadata */
   var surahPage = {}, juzPage = {};
@@ -56,7 +56,7 @@
   function pageSurahs(n) { return meta(n)[6]; }
 
   var params = new URLSearchParams(location.search);
-  /* Embedded in the home app (sakina-tools.js opens /mushaf/?embed=1 in a
+  /* Embedded in the home app (sakina-tools.js opens /AhmedAlsandbad/sakina/audit-dec25/mushaf/?embed=1 in a
      full-screen frame), so the home player keeps playing while reading:
      the page drops its site chrome, and «استمع» drives the home player
      instead of a second audio element here. */
@@ -368,14 +368,14 @@
 
   /* Hide-ayah review mode: the printed page is an image, so per-ayah hiding
      cannot mask glyphs on it. Instead the page image blurs and the page's
-     ayahs (Tanzil Hafs text, /quran-text/) list below it, each blurred
+     ayahs (Tanzil Hafs text, /AhmedAlsandbad/sakina/audit-dec25/quran-text/) list below it, each blurred
      until tapped. Revealed state resets on every page turn, so navigating
      always starts a fresh recall test. */
   var hideOn = !!store.get("mushafHideAyah", false);
   var hideBtn = null, hidePanel = null, hideToken = 0, hideCache = {}, hidePage = 0;
   function fetchSurahText(n) {
     if (hideCache[n]) return Promise.resolve(hideCache[n]);
-    return fetch("/quran-text/" + String(n).padStart(3, "0") + ".json")
+    return fetch("/AhmedAlsandbad/sakina/audit-dec25/quran-text/" + String(n).padStart(3, "0") + ".json")
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) { hideCache[n] = d.ayahs; return d.ayahs; });
   }
@@ -472,7 +472,7 @@
   function loadCard() {
     if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
     return cardP || (cardP = new Promise(function (res, rej) {
-      var t = document.createElement("script"); t.src = "/verse-card.js?v=dfbfc2ca"; t.async = true;
+      var t = document.createElement("script"); t.src = "/AhmedAlsandbad/sakina/audit-dec25/verse-card.js?v=dfbfc2ca"; t.async = true;
       t.onload = function () { window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card")); };
       t.onerror = function () { cardP = null; rej(new Error("card")); };
       document.head.appendChild(t);

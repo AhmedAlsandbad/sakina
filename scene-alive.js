@@ -132,7 +132,7 @@
        when the last reading was in al-Kahf. It goes back to the mushaf after Friday's Maghrib. */
     if (jumuah()) {
       var inKahf = lr && lr.s === 18 && lr.a > 1 && lr.a < 110 && Date.now() - (lr.t || 0) < 2 * 864e5;
-      var base = EN ? "/en/surahs/al-kahf/" : "/surahs/al-kahf/";
+      var base = EN ? "/AhmedAlsandbad/sakina/audit-dec25/en/surahs/al-kahf/" : "/AhmedAlsandbad/sakina/audit-dec25/surahs/al-kahf/";
       a.setAttribute("href", base + (inKahf ? "#ayah-" + lr.a : ""));
       setLabel(a, EN ? (inKahf ? "Continue al-Kahf " + lr.a : "Surah al-Kahf") : (inKahf ? "كمّل الكهف " + ard(lr.a) : "سورة الكهف"),
         EN ? (inKahf ? "Continue Surah al-Kahf from ayah " + lr.a : "Read Surah al-Kahf") : (inKahf ? "كمّل سورة الكهف من الآية " + ard(lr.a) : "اقرأ سورة الكهف"));

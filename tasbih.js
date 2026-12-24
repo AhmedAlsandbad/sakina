@@ -1,5 +1,5 @@
 "use strict";
-/* Sakina tasbih page (/tasbih/ + /en/tasbih/).
+/* Sakina tasbih page (/AhmedAlsandbad/sakina/audit-dec25/tasbih/ + /AhmedAlsandbad/sakina/audit-dec25/en/tasbih/).
    Shares the app modal's on-device state (sakina:tasbih) so today's total
    matches the progress page and the in-app counter. Extra fields added
    here (lifetime, streak days, per-dhikr totals, custom dhikr, vibration

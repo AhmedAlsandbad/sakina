@@ -3,7 +3,7 @@
    Loaded lazily by app-core.js the first time the user taps «نص السورة» in the
    player sheet, together with player-text.css — neither is in the initial load.
 
-   Text: one JSON per surah from /quran-text/NNN.json (Tanzil Uthmani v1.1,
+   Text: one JSON per surah from /AhmedAlsandbad/sakina/audit-dec25/quran-text/NNN.json (Tanzil Uthmani v1.1,
    Hafs, CC BY 3.0 verbatim; split by scripts/build_surah_text.py). Only the
    surah being played is fetched; the service worker runtime cache and the
    in-memory map below serve repeats.
@@ -132,7 +132,7 @@
   function loadCard() {
     if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
     return cardP || (cardP = new Promise(function (res, rej) {
-      var t = document.createElement("script"); t.src = "/verse-card.js?v=dfbfc2ca"; t.async = true;
+      var t = document.createElement("script"); t.src = "/AhmedAlsandbad/sakina/audit-dec25/verse-card.js?v=dfbfc2ca"; t.async = true;
       t.onload = function () { window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card")); };
       t.onerror = function () { cardP = null; rej(new Error("card")); };
       document.head.appendChild(t);
@@ -247,7 +247,7 @@
 
   function fetchText(n) {
     if (textCache.has(n)) return Promise.resolve(textCache.get(n));
-    var url = "/quran-text/" + String(n).padStart(3, "0") + ".json?v=1";
+    var url = "/AhmedAlsandbad/sakina/audit-dec25/quran-text/" + String(n).padStart(3, "0") + ".json?v=1";
     return fetch(url, { signal: AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) {
