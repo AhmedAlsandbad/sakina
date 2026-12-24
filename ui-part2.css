@@ -2524,3 +2524,27 @@ html #seasonCard .sc-fast[open]>summary .chev{transform:rotate(180deg)}
 html #seasonCard .sc-fast[open]>:not(summary){animation:footIn .3s var(--ease-out) both}
 @media (prefers-reduced-motion:reduce){html #seasonCard .sc-fast[open]>:not(summary){animation:none}}
 html #rReader .q{font-size:calc(var(--qs,1.7) * .86rem)}
+/* ===== Dec 24: calm Islamic motion, same tokens and timings (his refs: the showcase guide's once-only
+   reveals and 300 ms ease-out, Framer's quiet text reveals). Everything off with reduced motion. ===== */
+/* Bottom tabs: one sliding pill behind the active tab. */
+html .tabs-bottom{position:relative}
+html .tabs-bottom .tab-ind{position:absolute;top:0;left:0;z-index:0;border-radius:16px;background:color-mix(in srgb,var(--gold) 12%,var(--panel));opacity:0;pointer-events:none;transition:transform var(--dur-ui) var(--ease-out),width var(--dur-ui) var(--ease-out),opacity .2s}
+html.tahajjud .tabs-bottom .tab-ind{background:#1a160f}
+html .tabs-bottom.has-ind a[aria-current="page"]{background:transparent!important}
+html .tabs-bottom a{position:relative;z-index:1}
+/* The gold rule with its diamond under section titles draws in when the section first appears. */
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) .mo-rise :is(.hub-head>h2,.sh>h2)::after{transform:scaleX(0);transform-origin:var(--rule-o,100%) 50%;transition:transform .6s var(--ease-out) .12s}
+  html[dir="ltr"]:not([data-motion="reduce"]) .mo-rise :is(.hub-head>h2,.sh>h2)::after{--rule-o:0%}
+  html:not([data-motion="reduce"]) .mo-rise :is(.hub-head>h2,.sh>h2)::before{transform:rotate(45deg) scale(0);transition:transform .36s var(--ease-out) .5s}
+  html:not([data-motion="reduce"]) .mo-rise.mo-in :is(.hub-head>h2,.sh>h2)::after{transform:scaleX(1)}
+  html:not([data-motion="reduce"]) .mo-rise.mo-in :is(.hub-head>h2,.sh>h2)::before{transform:rotate(45deg) scale(1)}
+  /* Footer: the hairline opens from the diamond outwards. */
+  html:not([data-motion="reduce"]) body>footer.mo-rise::before{transform:rotate(45deg) scale(0);transition:transform .4s var(--ease-out) .35s}
+  html:not([data-motion="reduce"]) body>footer.mo-rise.mo-in::before{transform:rotate(45deg) scale(1)}
+  /* Surah pages: ayahs come in softly once; the playing ayah breathes a little light. */
+  html .surah-text .ayah.ay-rise{opacity:.001;transition:opacity .5s var(--ease-out) var(--d,0ms)}
+  html .surah-text .ayah.ay-rise.ay-in{opacity:1}
+  html:not([data-motion="reduce"]) .surah-text .ayah.is-playing{animation:ayGlow 2.6s ease-in-out infinite}
+}
+@keyframes ayGlow{0%,100%{background-color:color-mix(in srgb,var(--gold) 10%,transparent)}50%{background-color:color-mix(in srgb,var(--gold) 20%,transparent)}}

@@ -198,3 +198,17 @@
     }, 600);
   }, { passive: true });
 })();
+
+/* Dec 24 (his ask, calm motion): on surah pages the ayahs below the first screen come in softly,
+   one after another, the first time they scroll into view. Nothing is hidden from search engines or
+   from anyone with reduced motion; the text is in the page either way. */
+(function () {
+  var de = document.documentElement;
+  if (de.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  var ays = document.querySelectorAll(".surah-text .ayah"); if (!ays.length) return;
+  var vh = innerHeight, k = 0;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (!e.isIntersecting) return; io.unobserve(e.target); var el = e.target; el.style.setProperty("--d", (k++ % 6) * 45 + "ms"); el.classList.add("ay-in"); });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  ays.forEach(function (a) { if (a.getBoundingClientRect().top > vh) { a.classList.add("ay-rise"); io.observe(a); } });
+})();

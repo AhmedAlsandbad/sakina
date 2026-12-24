@@ -16,7 +16,7 @@
   /* 1. Rise-in on scroll. Only what starts below the fold is held back, so the first screen
      paints as it always did; each element is shown once and then left alone. */
   var SEL = [".view > section", ".view > .box", ".view .box", ".shelf li", ".rec-card", "#stations > *",
-    ".rm-city-card", ".dhikr", ".adh-card", ".ruq-card", ".pt-card", ".qs-surah", "#ayahDay", ".sadaqa", "#fridayCard", "#whySakina .why-item"].join(",");
+    ".rm-city-card", ".dhikr", ".adh-card", ".ruq-card", ".pt-card", ".qs-surah", "#ayahDay", ".sadaqa", "#fridayCard", "#whySakina .why-item", "body > footer"].join(",");
   var io = null, seen = new WeakSet();
   function hold(el, i) {
     if (seen.has(el) || el.closest(".scene,#sheet,.dock,.st-modal")) return;
@@ -75,6 +75,27 @@
   if (dock && "ResizeObserver" in window) new ResizeObserver(function () {
     var h = dock.getBoundingClientRect().height; if (h > 20) de.style.setProperty("--dock-h", Math.round(h + 8) + "px");
   }).observe(dock);
+
+  /* Bottom tabs: one soft pill that slides to the tab you open (instead of jumping). */
+  var tabs = document.querySelector(".tabs-bottom");
+  if (tabs && !tabs.querySelector(".tab-ind")) {
+    var ind = document.createElement("span"); ind.className = "tab-ind"; ind.setAttribute("aria-hidden", "true"); tabs.insertBefore(ind, tabs.firstChild);
+    var moveInd = function (instant) {
+      var a = tabs.querySelector('a[aria-current="page"]');
+      if (!a) { ind.style.opacity = "0"; return; }
+      var tr = tabs.getBoundingClientRect(), r = a.getBoundingClientRect();
+      if (!r.width) return;
+      if (instant || reduced()) ind.style.transition = "none";
+      ind.style.width = r.width + "px"; ind.style.height = r.height + "px";
+      ind.style.transform = "translate(" + Math.round(r.left - tr.left) + "px," + Math.round(r.top - tr.top) + "px)";
+      ind.style.opacity = "1";
+      if (instant || reduced()) { void ind.offsetWidth; ind.style.transition = ""; }
+      tabs.classList.add("has-ind");
+    };
+    moveInd(true);
+    new MutationObserver(function () { moveInd(false); }).observe(tabs, { subtree: true, attributes: true, attributeFilter: ["aria-current"] });
+    addEventListener("resize", function () { moveInd(true); }, { passive: true });
+  }
 
   /* 4. Player bar. */
   var cap = document.getElementById("capsule"), sheet = document.getElementById("sheet");
