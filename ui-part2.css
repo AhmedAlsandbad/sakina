@@ -2360,6 +2360,6 @@ html .scene .pill::after,html .on-air .oa-go::after{content:"";position:absolute
 @media (prefers-reduced-motion:no-preference){
   html:not([data-motion="reduce"]) .scene .pill:is(:hover,:active)::after,html:not([data-motion="reduce"]) .on-air .oa-go:is(:hover,:active)::after{transform:translateX(120%);transition:transform .7s cubic-bezier(.33,1,.68,1)}
 }
-/* Design tokens (docs/design-spec.md): one 8px spacing scale with 4px half steps, motion durations. */
+/* Design tokens (Dec 24, his references): Apple HIG first (44px taps, 16px body); one 8px spacing scale with 4px half steps; Material 3 breakpoints 600/840; motion 120/360/600ms, ease-out arrivals. */
 :root{--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;--sp-8:64px;
   --dur-press:120ms;--dur-ui:360ms;--dur-scene:600ms;--ease-out:cubic-bezier(.33,1,.68,1);--tap:44px}
