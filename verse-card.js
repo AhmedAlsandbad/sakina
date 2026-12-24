@@ -613,7 +613,7 @@
     ".vc-toggles .vc-chip+.vc-chip{border-top:1px solid var(--rule,#e3d6b8)}" +
     ".vc-toggles .vc-chip::after{content:'';flex:0 0 auto;width:38px;height:22px;border-radius:99px;background:var(--rule,#e3d6b8) radial-gradient(circle at 11px 50%,#fff 8px,transparent 8.5px);transition:background .2s}" +
     ".vc-toggles .vc-chip[aria-pressed=true]{color:inherit;background:none}.vc-toggles .vc-chip[aria-pressed=true]::after{background:var(--gold,#a8782c) radial-gradient(circle at 27px 50%,#fff 8px,transparent 8.5px)}" +
-    "[dir=rtl] .vc-toggles .vc-chip::after{transform:scaleX(-1)}" +
+    "[dir=rtl] .vc-toggles .vc-chip::after{background:var(--rule,#e3d6b8) radial-gradient(circle at 27px 50%,#fff 8px,transparent 8.5px)}[dir=rtl] .vc-toggles .vc-chip[aria-pressed=true]::after{background:var(--gold,#a8782c) radial-gradient(circle at 11px 50%,#fff 8px,transparent 8.5px)}" +
     ".vc-acts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}" +
     ".vc-acts .vc-chip{display:grid;justify-items:center;align-content:center;gap:6px;min-height:72px;padding:8px 4px;border-radius:16px;border:0;background:var(--panel-2,#f3ead3);font-size:.76rem}" +
     ".vc-acts .vc-chip::before{content:'';width:22px;height:22px;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}" +
@@ -622,7 +622,7 @@
     ".vc-acts [data-save]{--ic:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2'/%3E%3C/svg%3E\")}" +
     ".vc-acts [data-copy]{--ic:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='8' y='8' width='12' height='12' rx='2.5'/%3E%3Cpath d='M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2'/%3E%3C/svg%3E\")}" +
     ".vc-acts [data-share],.vc-acts [data-video],.vc-acts [data-vsave]{grid-column:1/-1;grid-auto-flow:column;justify-content:center;min-height:52px;border-radius:999px;font-size:.95rem}" +
-    ".vc-acts [data-share]{order:-2}.vc-acts [data-video]{order:-1}" +
+    ".vc-acts [data-share]{order:-3}.vc-acts [data-video]{order:-2}.vc-acts [data-vsave]{order:-1}" +
     ".vc-acts [data-share]{--ic:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7'/%3E%3C/svg%3E\")}" +
     ".vc-acts [data-video],.vc-acts [data-vsave]{--ic:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='3' y='6' width='13' height='12' rx='2.5'/%3E%3Cpath d='m16 10 5-3v10l-5-3z'/%3E%3C/svg%3E\");background:none;box-shadow:inset 0 0 0 1px var(--gold,#a8782c);color:var(--gold,#a8782c)}" +
     ".vc-acts .vc-main{background:var(--gold,#a8782c);box-shadow:none;color:var(--gold-ink,#fff)}" +
@@ -707,18 +707,23 @@
     /* Dec 24 (his ask): keep the page where it was. The page behind no longer scrolls while the
        sheet is open, and closing puts you back at the same spot. */
     scrollKeep = window.scrollY; document.documentElement.classList.add("vc-lock");
+    /* the phone's back button closes the sheet instead of leaving the page */
+    try { if (!(history.state && history.state.vc)) history.pushState(Object.assign({}, history.state || {}, { vc: 1 }), ""); } catch (e) {}
     requestAnimationFrame(function () { if (ov) ov.classList.add("show"); });
   }
-  function close() {
+  function close(fromPop) {
     if (!ov) return;
+    fromPop = fromPop === true;
     ov.classList.remove("show");
     var o = ov; ov = null; setTimeout(function () { o.remove(); }, 220);
     if (url) URL.revokeObjectURL(url); url = ""; blob = null;
     document.documentElement.classList.remove("vc-lock");
+    if (!fromPop) { try { if (history.state && history.state.vc) history.back(); } catch (e) {} }
     if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
     if (scrollKeep != null) { var y = scrollKeep; scrollKeep = null; window.scrollTo(0, y); }
   }
   var scrollKeep = null;
+  window.addEventListener("popstate", function () { if (ov) close(true); });
   function render() {
     if (!ov || !cur) return Promise.resolve();
     var my = ++busy, img = ov.querySelector(".vc-frame img"), wait = ov.querySelector(".vc-wait");
