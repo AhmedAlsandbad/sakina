@@ -2375,8 +2375,6 @@ html body footer details{width:100%;max-width:680px}
 html body footer details>summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:44px;padding:0 var(--sp-5);
   border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 30%,var(--rule));background:var(--panel);color:var(--ink);font-weight:600;cursor:pointer}
 html body footer details>summary::-webkit-details-marker{display:none}
-html body footer details>summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg) translateY(-2px);transition:transform var(--dur-ui) var(--ease-out)}
-html body footer details[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
 html body footer .footer-links-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2);margin-top:var(--sp-4);text-align:start}
 @media(min-width:600px){html body footer .footer-links-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 html body footer .footer-links-list a{min-height:44px;padding:var(--sp-2) var(--sp-3);border-radius:14px;background:color-mix(in srgb,var(--panel) 70%,transparent);border:1px solid var(--rule);color:var(--ink);text-decoration:none;font-size:.9rem;line-height:1.35}
@@ -2480,7 +2478,7 @@ html .adh-friday{margin:0 0 var(--sp-2);padding:var(--sp-2) var(--sp-3);border-r
 html #rReader .q{line-height:2.05;word-spacing:0}
 html #rReader .rq-jump{-webkit-mask:linear-gradient(to right,transparent 0,#000 32px);mask:linear-gradient(to right,transparent 0,#000 32px)}
 html #r-text .fs,html #adhContent>.fs{display:flex;align-items:center;gap:var(--sp-1);justify-content:flex-end}
-html #r-text .fs::before,html #adhContent>.fs::before{content:"حجم الخط";font-size:.78rem;color:var(--dim);margin-inline-end:auto}
+html #r-text .fs::before,html #adhContent>.fs::before{content:"حجم الخط" / "";font-size:.78rem;color:var(--dim);margin-inline-end:auto}
 html :is(#r-text,#adhContent) .fs button{width:44px;height:44px;border-radius:50%}
 /* «اقرأ واستمع»: the surah name fits, a lighter mushaf frame, reading mode as a small chip. */
 html #qReading .reading-controls{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--sp-1) var(--sp-2)}
@@ -2516,3 +2514,13 @@ html .sc-bakhoor i{filter:blur(1.4px);opacity:.42!important;transform-origin:50%
   html:not([data-motion="reduce"]) .sc-bakhoor i:nth-child(3){animation-delay:-6s!important;animation-duration:13s!important}
 }
 @keyframes bakhoorSoft{0%{opacity:0;transform:translate(0,8px) scaleX(.7)}25%{opacity:.45}60%{opacity:.3;transform:translate(-5px,-18px) scaleX(1.15) skewX(-6deg)}100%{opacity:0;transform:translate(4px,-38px) scaleX(1.4) skewX(5deg)}}
+/* Adhkar tab: the day's season card comes first, its fasting part folded (his note: it only showed far down). */
+html #v-adhkar>#seasonCard{order:0}
+html #seasonCard .sc-fast>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:44px;cursor:pointer}
+html #seasonCard .sc-fast>summary::-webkit-details-marker{display:none}
+html #seasonCard .sc-fast>summary h4{margin:0}
+html #seasonCard .sc-fast>summary .chev{transition:transform var(--dur-ui) var(--ease-out)}
+html #seasonCard .sc-fast[open]>summary .chev{transform:rotate(180deg)}
+html #seasonCard .sc-fast[open]>:not(summary){animation:footIn .3s var(--ease-out) both}
+@media (prefers-reduced-motion:reduce){html #seasonCard .sc-fast[open]>:not(summary){animation:none}}
+html #rReader .q{font-size:calc(var(--qs,1.7) * .86rem)}

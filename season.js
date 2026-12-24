@@ -179,9 +179,9 @@
     }
     var key = today && today.length ? today[0] : next && next.reasons ? next.reasons[0] : "";
     if (lines.length) {
-      html += '<div class="sc-fast"><h4>صيام الأيام دي</h4>' + lines.map(function (l) { return "<p>" + l + "</p>"; }).join("");
+      html += '<details class="sc-fast"><summary><h4>صيام الأيام دي</h4><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="m6 9 6 6 6-6"/></svg></summary>' + lines.map(function (l) { return "<p>" + l + "</p>"; }).join("");
       if (key && FAST_TEXT[key]) html += '<p class="sc-q sm">' + esc(FAST_TEXT[key][0]) + '</p><p class="sc-src">' + esc(FAST_TEXT[key][1]) + "</p>";
-      html += "</div>";
+      html += "</details>";
     }
     var acts = [];
     if (info && info.days) acts.push('<a class="sc-act sc-cd" href="/ramadan/">' + ring(progress(info), 28) + "<span>رمضان بعد " + ard(info.days) + (info.days <= 10 ? " أيام" : " يومًا") + "</span></a>");

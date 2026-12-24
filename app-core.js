@@ -2289,7 +2289,8 @@ $("#qRead").onclick = async () => {
   if (!readingSelect.options.length) {
     try {
       const data = await getJSON("https://api.alquran.cloud/v1/surah", "c:reading-surahs", 720);
-      readingSelect.innerHTML = data.data.map(x => '<option value="' + x.number + '">' + ard(x.number) + ' · ' + esc(x.name) + '</option>').join("");
+      /* plain names (the API's Uthmani marks break in a select on some phones, his screenshot) */
+      readingSelect.innerHTML = data.data.map(x => '<option value="' + x.number + '">' + ard(x.number) + ' · ' + esc(SURAH_NAMES_AR[x.number - 1] || x.name) + '</option>').join("");
       readingSelect.value = String(store.get("readingSurah", 1));
     } catch (e) { pageHost.textContent = "تعذّر تحميل قائمة السور. اضغط قراءة وتفسير لإعادة المحاولة."; return; }
   }
@@ -3107,7 +3108,7 @@ if (document.getElementById("hubClips")) { const h = document.createElement("scr
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */
 { const m = document.createElement("script"); m.src = "/home-polish.js?v=0b172422"; m.async = true; document.head.appendChild(m); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
-{ const s = document.createElement("script"); s.src = "/season.js?v=cf214e11"; s.async = true; document.head.appendChild(s); }
+{ const s = document.createElement("script"); s.src = "/season.js?v=aeba36a5"; s.async = true; document.head.appendChild(s); }
 
 /* boot */
 /* Don't force "#radio" into a clean URL: radio is the default view, so a
