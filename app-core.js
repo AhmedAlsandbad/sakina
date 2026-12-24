@@ -776,7 +776,7 @@ if (iPhoneVolume) {
   ["aria-valuemin", "aria-valuemax", "aria-valuenow", "aria-valuetext"].forEach(x => radioVolBtn.removeAttribute(x));
   radioVolBtn.onclick = () => { radioVolPanel.hidden = !radioVolPanel.hidden; };
 } else {
-  let lastAngle = null, pointerId = null;
+  let lastAngle = null, pointerId = null, knobDown = null;
   function angle(e) {
     const r = radioVolBtn.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
     return Math.atan2(dy, dx) * 180 / Math.PI;
@@ -784,6 +784,7 @@ if (iPhoneVolume) {
   radioVolBtn.addEventListener("pointerdown", e => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
     e.preventDefault(); pointerId = e.pointerId; lastAngle = angle(e);
+    knobDown = { x: e.clientX, y: e.clientY, t: Date.now() };
     radioVolBtn.setPointerCapture(e.pointerId);
   });
   radioVolBtn.addEventListener("pointermove", e => {
@@ -792,7 +793,15 @@ if (iPhoneVolume) {
     if (delta > 180) delta -= 360; else if (delta < -180) delta += 360;
     lastAngle = nextAngle; setVolume(+radioVol.value + delta / 270);
   });
-  function finishKnob(e) { if (e.pointerId === pointerId) { pointerId = null; lastAngle = null; } }
+  function finishKnob(e) {
+    if (e.pointerId !== pointerId) return;
+    /* A tap (not a drag) opens the volume panel — the knob was a dead press
+       on Android, where the sheet slider is hidden on touch. */
+    if (knobDown && e.type === "pointerup" && Date.now() - knobDown.t < 350 &&
+        Math.hypot(e.clientX - knobDown.x, e.clientY - knobDown.y) < 6)
+      radioVolPanel.hidden = !radioVolPanel.hidden;
+    pointerId = null; lastAngle = null; knobDown = null;
+  }
   radioVolBtn.addEventListener("pointerup", finishKnob);
   radioVolBtn.addEventListener("pointercancel", finishKnob);
   radioVolBtn.addEventListener("lostpointercapture", finishKnob);
@@ -2974,7 +2983,7 @@ window.sakinaApp = {
 { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=f2da287a"; document.head.appendChild(l);
   const t = document.createElement("script"); t.src = "/sakina-tools.js?v=441c7b40"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=292b5e98"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=3731774e"; h.async = true; document.head.appendChild(h); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
 { const s = document.createElement("script"); s.src = "/season.js?v=cf214e11"; s.async = true; document.head.appendChild(s); }
 
