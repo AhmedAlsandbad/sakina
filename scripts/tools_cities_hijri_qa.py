@@ -254,13 +254,15 @@ def main() -> None:
         page.wait_for_function(
             "document.getElementById('status').textContent.includes('Umm al-Qura calendar')",
             timeout=10000)
+        # Home greeting carries no calendar name (Mo, Dec 24); the labelled
+        # Umm al-Qura wording lives on prayer/ramadan pages, checked above.
         page.goto(base + "/", wait_until="domcontentloaded")
         page.wait_for_function(
-            "(document.getElementById('hubDate') || {}).textContent?.includes('تقويم أم القرى')",
+            "(document.getElementById('hubDate') || {}).textContent?.includes('هـ')",
             timeout=15000)
         page.goto(base + "/en/", wait_until="domcontentloaded")
         page.wait_for_function(
-            "(document.getElementById('hubDate') || {}).textContent?.includes('Umm al-Qura calendar')",
+            "((document.getElementById('hubDate') || {}).textContent || '').trim().length > 5",
             timeout=15000)
         page.goto(base + "/ramadan/", wait_until="domcontentloaded")
         page.wait_for_function(
@@ -272,8 +274,9 @@ def main() -> None:
             timeout=15000)
         # App prayer view: 36 cities in the picker, labelled date + note.
         page.goto(base + "/#prayer", wait_until="domcontentloaded")
+        # The date line itself is short now; the Umm al-Qura label is in the note.
         page.wait_for_function(
-            "(document.getElementById('pDate') || {}).textContent?.includes('تقويم أم القرى')",
+            "(document.getElementById('pNote') || {}).textContent?.includes('تقويم أم القرى')",
             timeout=15000)
         note = page.inner_text("#pNote")
         assert "التاريخ الهجري بتقويم أم القرى" in note, note
