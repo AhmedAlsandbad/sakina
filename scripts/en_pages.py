@@ -940,7 +940,10 @@ def radio_device(ctx: Ctx) -> str:
 # has no place for them; the shortcut tiles take the English labels' width.
 EN_HOME_CSS = ('<style id="enHomeCss">#v-radio>#hubClips{order:10}#v-radio>#ayahDay{order:9}'
                '#v-radio .discover-tools .discover-card b{font-size:.82rem;line-height:1.25}'
-               'a.hub-search,a.hub-search *{text-decoration:none;color:inherit}a.hub-search small{color:var(--dim)}</style>')
+               'a.hub-search,a.hub-search *{text-decoration:none;color:inherit}a.hub-search small{color:var(--dim)}'
+               # English times ("12:22 PM") are wider than the Arabic ones: on wide screens give the times column more room.
+               '@media(min-width:760px){.scene{grid-template-columns:minmax(0,1fr) minmax(340px,1fr)!important}'
+               '.scene .hub-prayers .hp span{font-size:.76rem!important}}</style>')
 
 
 def build_radio(ctx: Ctx) -> list[dict]:
