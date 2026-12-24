@@ -60,3 +60,8 @@
 .quiz-actions{flex-wrap:wrap}
 #quizApp{scroll-margin-top:calc(var(--header-h,64px) + 12px)}
 .quiz-option{min-height:52px}
+
+/* UX audit: reserve prompt height vs CLS */
+.qz-prompt,.qz-question{min-height:7.5rem}
+@media(max-width:600px){.qz-prompt,.qz-question{min-height:6.5rem}}
+html[data-motion="reduce"] *{animation-duration:.01ms!important;transition-duration:.01ms!important}
