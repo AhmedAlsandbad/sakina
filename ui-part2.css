@@ -3,7 +3,7 @@
    (dim/gold/ink both themes >=4.5:1; light --ok darkened 4.37->AA). */
 @media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--ok:#276b47}}
 :root[data-theme="light"]{--ok:#276b47}
-html{scroll-padding-bottom:calc(var(--dock-h) + 28px);scroll-padding-top:84px}
+html{scroll-padding-bottom:calc(var(--dock-h) + 28px);scroll-padding-top:calc(84px + env(safe-area-inset-top,0px))}
 body{padding-bottom:calc(var(--dock-h) + env(safe-area-inset-bottom,0px) + 20px)}
 .sh,.group-h,.rec-shelf,#calmShelf,.stations{scroll-margin-bottom:calc(var(--dock-h) + 20px)}
 svg[stroke="currentColor"]{stroke-width:1.8}

@@ -23,7 +23,7 @@
     listening: "Recent listening", listeningNone: "Nothing listened to yet on this device.",
     mushaf: "Madinah Mushaf", mushafPage: "Last page you read", openMushaf: "Continue in the Mushaf",
     reminder: "Daily wird reminder", reminderOn: "On, every day at", reminderOff: "Off — choose a time and Sakina will remind you of your daily wird.",
-    reminderSet: "Set the reminder time",
+    reminderSet: "Set the reminder time", marks: "Ayah bookmarks", marksNone: "No ayah bookmarks yet — tap any ayah on a surah page and choose Bookmark.", ayah: "ayah", surahN: "Surah",
     note: "Everything here is read from this device only. Clearing the browser data clears it; there is no account to restore it from.",
     plans: { juz1: "1 juz a week", juz3: "3 juz a week", juz7: "7 juz a week", pages: "5 pages a day", surahs: "A surah a day" },
     adhkarPages: { morning: "Morning adhkar", evening: "Evening adhkar", sleep: "Sleep adhkar", "after-prayer": "After-prayer adhkar" }
@@ -41,7 +41,7 @@
     listening: "الاستماع الأخير", listeningNone: "لا استماع بعد على هذا الجهاز.",
     mushaf: "المصحف المدني", mushafPage: "آخر صفحة قرأتها", openMushaf: "أكمل في المصحف",
     reminder: "تذكير الورد اليومي", reminderOn: "مفعّل، كل يوم الساعة", reminderOff: "متوقف — اختر موعدًا وسيذكّرك سكينة بوردك اليومي.",
-    reminderSet: "اضبط موعد التذكير",
+    reminderSet: "اضبط موعد التذكير", marks: "علامات الآيات", marksNone: "لا علامات آيات بعد — اضغط أي آية في صفحة سورة واختر علامة.", ayah: "الآية", surahN: "سورة",
     note: "كل ما هنا يُقرأ من هذا الجهاز فقط. مسح بيانات المتصفح يمسحه، ولا حساب لاستعادته منه.",
     plans: { juz1: "جزء في الأسبوع", juz3: "٣ أجزاء في الأسبوع", juz7: "٧ أجزاء في الأسبوع", pages: "٥ صفحات يوميًا", surahs: "سورة كل يوم" },
     adhkarPages: { morning: "أذكار الصباح", evening: "أذكار المساء", sleep: "أذكار النوم", "after-prayer": "أذكار بعد الصلاة" }
@@ -79,7 +79,7 @@
   // Adhkar: per-page counters saved by seo-core.js under a UTC day key,
   // plus the home tasbih (local day). Only today's counts are shown.
   var adhkarRows = [], adhkarTotal = 0;
-  var utcDay = now.toISOString().slice(0, 10);
+  var utcDay = todayIso; /* local day since Dec 24; seo-core accepts old UTC once */
   try {
     for (var i = 0; i < localStorage.length; i++) {
       var k = localStorage.key(i);
@@ -95,6 +95,20 @@
       adhkarTotal += sum;
     }
   } catch (e) {}
+  /* Home adhkar counters (sakina:adh:<local unpadded day>:<period>) were
+     invisible here; merge them in, labelled by period. */
+  [["m", "morning"], ["e", "evening"], ["sleep", "sleep"], ["prayer", "after-prayer"]].forEach(function (pr) {
+    var v = read("sakina:adh:" + wirdDay(now) + ":" + pr[0], null);
+    if (!v || typeof v !== "object") return;
+    var sum = 0;
+    Object.keys(v).forEach(function (id) { sum += Math.max(0, +v[id] || 0); });
+    if (!sum) return;
+    var path = base + "/adhkar/" + pr[1] + "/";
+    var row = adhkarRows.filter(function (r) { return r.path === path || r.path === "/adhkar/" + pr[1] + "/"; })[0];
+    if (row) row.sum += sum;
+    else adhkarRows.push({ path: path, label: T.adhkarPages[pr[1]] || pr[1], sum: sum });
+    adhkarTotal += sum;
+  });
   adhkarRows.sort(function (a, b) { return b.sum - a.sum; });
   var tasbih = read("sakina:tasbih", null);
   var tasbihToday = tasbih && tasbih.date === todayIso ? (tasbih.total || 0) : 0;
@@ -125,7 +139,8 @@
 
   // Weekly wird.
   if (wird && wird.kind) {
-    var start = new Date(String(wird.weekStart || "") + "T00:00:00");
+    var _wa = String(wird.weekStart || "").split("-").map(Number);
+    var start = _wa.length === 3 && _wa[0] ? new Date(_wa[0], _wa[1] - 1, _wa[2]) : new Date(NaN);
     var doneCount = 0;
     if (!isNaN(start)) {
       for (var d = 0; d < 7; d++) {
@@ -193,6 +208,18 @@
       ? "<p>" + esc(T.mushaf) + " · " + esc(T.mushafPage) + ": <strong>" + num(mushafPage) + "</strong></p>" +
         link(base + "/mushaf/?page=" + mushafPage, T.openMushaf)
       : link(base + "/mushaf/", T.openMushaf)));
+
+  /* Ayah bookmarks were write-only (saved on surah pages, listed nowhere). */
+  var SLUGS = ["al-fatiha","al-baqarah","aal-e-imran","an-nisa","al-maidah","al-anam","al-araf","al-anfal","at-tawba","yunus","hud","yusuf","ar-rad","ibrahim","al-hijr","an-nahl","al-isra","al-kahf","maryam","taha","al-anbiya","al-hajj","al-muminun","an-nur","al-furqan","ash-shuara","an-naml","al-qasas","al-ankabut","ar-rum","luqman","as-sajdah","al-ahzab","saba","fatir","ya-sin","as-saffat","sad","az-zumar","ghafir","fussilat","ash-shura","az-zukhruf","ad-dukhan","al-jathiyah","al-ahqaf","muhammad","al-fath","al-hujurat","qaf","adh-dhariyat","at-tur","an-najm","al-qamar","ar-rahman","al-waqiah","al-hadid","al-mujadila","al-hashr","al-mumtahanah","as-saff","al-jumuah","al-munafiqun","at-taghabun","at-talaq","at-tahrim","al-mulk","al-qalam","al-haqqah","al-maarij","nuh","al-jinn","al-muzzammil","al-muddaththir","al-qiyamah","al-insan","al-mursalat","an-naba","an-naziat","abasa","at-takwir","al-infitar","al-mutaffifin","al-inshiqaq","al-buruj","at-tariq","al-ala","al-ghashiyah","al-fajr","al-balad","ash-shams","al-layl","ad-duha","ash-sharh","at-tin","al-alaq","al-qadr","al-bayyinah","az-zalzalah","al-adiyat","al-qariah","at-takathur","al-asr","al-humazah","al-fil","quraysh","al-maun","al-kawthar","al-kafirun","an-nasr","al-masad","al-ikhlas","al-falaq","an-nas"];
+  var marks = read("sakina:ayahMarks", []);
+  if (!Array.isArray(marks)) marks = [];
+  html += card(T.marks, marks.length
+    ? '<ul class="prog-list">' + marks.slice(0, 20).map(function (m) {
+        var slug = m.slug || SLUGS[(m.s || 1) - 1] || "";
+        var label = (m.name || (T.surahN + " " + num(m.s))) + " · " + T.ayah + " " + num(m.a);
+        return '<li><a href="' + base + "/surahs/" + esc(slug) + "/#ayah-" + (+m.a || 1) + '">' + esc(label) + "</a></li>";
+      }).join("") + "</ul>"
+    : "<p>" + esc(T.marksNone) + "</p>");
 
   html += '<p class="prog-note">' + esc(T.note) + "</p>";
   root.innerHTML = html;

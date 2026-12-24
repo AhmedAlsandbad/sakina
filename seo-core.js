@@ -299,7 +299,7 @@
 
   if (/^\/(en\/)?prayer-times\//.test(location.pathname) && document.getElementById("status") && document.getElementById("times")) {
     const s = document.createElement("script");
-    s.src = "/prayer-page.js?v=a5ae1790";
+    s.src = "/prayer-page.js?v=8635ac4d";
     s.defer = true;
     document.head.appendChild(s);
   }
@@ -485,10 +485,15 @@
       const m = w.match(/\d+/); if (m) return Math.max(1, +m[0]);
       return /مرتان|مرتين|twice/i.test(w) ? 2 : 1;
     };
-    const day = new Date().toISOString().slice(0, 10);
+    /* Local day, like the home adhkar (was UTC: counters reset at 04:00
+       Dubai / 02:00 Cairo). Accept the old UTC key once so today's counts
+       survive the switch. */
+    const _d = new Date(), _pad = n => String(n).padStart(2, "0");
+    const day = _d.getFullYear() + "-" + _pad(_d.getMonth() + 1) + "-" + _d.getDate();
+    const utcDay = _d.toISOString().slice(0, 10);
     const key = "sakina:seoAdhkar:" + location.pathname;
     let saved = {};
-    try { const v = JSON.parse(localStorage.getItem(key) || "{}"); if (v.day === day) saved = v.c || {}; } catch (e) {}
+    try { const v = JSON.parse(localStorage.getItem(key) || "{}"); if (v.day === day || v.day === utcDay) saved = v.c || {}; } catch (e) {}
     const save = () => { try { localStorage.setItem(key, JSON.stringify({ day, c: saved })); } catch (e) {} };
     /* Favourites: star any dhikr, then filter the page to favourites only.
        Stored on-device across pages (sakina:adhkarFav = ["<path>#<id>", …]). */
@@ -829,8 +834,11 @@
             }).catch(() => {});
           } else if (act === "mark") {
             const list = marks(), key = surahNum + ":" + a, i = list.findIndex(m => m.k === key);
-            if (i >= 0) list.splice(i, 1); else list.unshift({ k: key, s: surahNum, a, t: Date.now() });
-            try { localStorage.setItem("sakina:ayahMarks", JSON.stringify(list.slice(0, 50))); localStorage.setItem("sakina:lastRead", JSON.stringify({ s: surahNum, a, t: Date.now() })); } catch (err) {}
+            if (i >= 0) list.splice(i, 1);
+            else list.unshift({ k: key, s: surahNum, a, slug, name: (box.querySelector(".surah-banner b") || {}).textContent?.trim() || "", t: Date.now() });
+            try { localStorage.setItem("sakina:ayahMarks", JSON.stringify(list.slice(0, 50)));
+              /* Removing a bookmark must not move the continue-reading point. */
+              if (i < 0) localStorage.setItem("sakina:lastRead", JSON.stringify({ s: surahNum, a, t: Date.now() })); } catch (err) {}
             b.setAttribute("aria-pressed", String(i < 0));
           } else if (act === "share") {
             const banner = (box.querySelector(".surah-banner b") || {}).textContent || "";
