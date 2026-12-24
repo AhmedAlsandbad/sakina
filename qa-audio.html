@@ -31,4 +31,7 @@ $("#go").onclick=async()=>{
  $("#names").textContent=recs.map(x=>x.id+" | "+x.name+(x.raw.trim()!==x.name?"  (api: "+x.raw.trim()+")":"")).join("\n")+"\n\nRADIOS\n"+rad.radios.map(x=>x.id+" | "+x.name).join("\n");
  st.textContent="خلص";
 };
+</script><button id="re">إعادة السبعة</button><pre id="reout"></pre>
+<script>
+document.getElementById("re").onclick=async()=>{const S=["ahmed_altrabulsi", "albaqarah", "ahmad_shaheen", "abdullah_alkhalaf", "ayyoub2", "qeniwa", "translation_quran_Korean"];const out=[];for(const s of S){for(const h of ["https://qurango.net/radio/","https://backup.qurango.net/radio/"]){const x=await probe(h+s,25000);out.push(s+" | "+h+" | "+(x.ok?"OK":"FAIL "+x.why));document.getElementById("reout").textContent="RE "+out.join("\n")}}document.getElementById("reout").textContent="RE-DONE\n"+out.join("\n")};
 </script></html>
