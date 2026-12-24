@@ -94,7 +94,11 @@
       let nx = ORDER.find(k => mins(T[k]) * 60 > now), tomorrow = false;
       if (!nx) { nx = "Fajr"; tomorrow = true; }
       hp.dataset.now = (now / 60).toFixed(2);
+      /* Dec 24 (parity with Arabic): from Thursday Maghrib to Friday the noon prayer reads Jumu'ah */
+      const wd = new Intl.DateTimeFormat("en-US", { timeZone: city.tz, weekday: "short" }).format(new Date());
+      const fri = wd === "Fri" || (wd === "Thu" && T.Maghrib && now >= mins(T.Maghrib) * 60);
       hp.querySelectorAll(".hp").forEach(el => {
+        if (el.dataset.p === "Dhuhr") { const b = el.querySelector("b"), nm = fri ? "Jumu'ah" : "Dhuhr"; if (b && b.textContent !== nm) b.textContent = nm; }
         const k = el.dataset.p, s = el.querySelector("span"), v = to12(T[k]);
         if (T[k] && el.dataset.t !== T[k]) el.dataset.t = T[k];
         if (s.textContent !== v) s.textContent = v;
@@ -144,4 +148,4 @@
 })();
 
 /* Dec 24: the home scene, alive (headline by time, sun and moon by the clock, tilt, continue buttons, prayer ring). */
-(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=aead7280"; s.defer = true; document.head.appendChild(s); })();
+(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=e0067663"; s.defer = true; document.head.appendChild(s); })();

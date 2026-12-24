@@ -50,7 +50,10 @@
   function jumuah() {
     if (window.sakinaJumuah) { var j = window.sakinaJumuah(); if (j || hp && hp.dataset.now) return j; }
     var T = times(), n = nowMin(), wd = WD[new Date().getDay()];
-    if (T.Maghrib == null) return "";
+    /* Dec 24 (his note: it still opened on the plain night line, then switched to Friday): until
+       the prayer times arrive, keep the Friday state the inline first-paint script chose, instead
+       of switching it off for a moment. */
+    if (T.Maghrib == null) return document.documentElement.dataset.jumuah || "";
     return wd === "Fri" && n < T.Maghrib ? "day" : wd === "Thu" && n >= T.Maghrib ? "eve" : "";
   }
   var smoke = null, stars = null;

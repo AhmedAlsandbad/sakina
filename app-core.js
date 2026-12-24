@@ -2628,7 +2628,9 @@ function updateFridayReminder() {
   /* PT and the prayer helpers are declared further down; until they exist, fall back to the device's day. */
   let jw = "", havePT = false;
   try { havePT = !!PT; jw = havePT && window.sakinaJumuah ? window.sakinaJumuah() : ""; } catch (e) { havePT = false; }
-  const friday = havePT ? !!jw : new Date().getDay() === 5;
+  /* before the times arrive, follow the Friday state the first-paint script set (Thursday evening counts) */
+  if (!havePT) jw = document.documentElement.dataset.jumuah || "";
+  const friday = havePT ? !!jw : (!!jw || new Date().getDay() === 5);
   const changed = friday !== reminderFriday;
   if (changed) { reminderFriday = friday; reminderIndex = friday ? 0 : reminderIndex % everydayReminders.length; }
   $("#fridayLabel").textContent = friday ? (jw === "eve" ? "ليلة الجمعة" : "اليوم الجمعة") : "ذكر وطمأنينة";
@@ -2716,18 +2718,26 @@ document.addEventListener("visibilitychange", () => {
   function build() {
     el = document.createElement("div");
     el.className = "dz"; el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite"); el.hidden = true;
-    el.innerHTML = '<span class="dz-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="4.5" r="1.6"/><circle cx="17.3" cy="6.7" r="1.6"/><circle cx="19.5" cy="12" r="1.6"/><circle cx="17.3" cy="17.3" r="1.6"/><circle cx="6.7" cy="6.7" r="1.6"/><circle cx="4.5" cy="12" r="1.6"/><circle cx="6.7" cy="17.3" r="1.6"/><path d="M12 19v3"/><circle cx="12" cy="18" r="1.1"/></svg></span><div class="dz-body"><span class="dz-meta"><small>ذكر</small><button type="button" class="dz-off">إيقاف التذكير</button></span><p class="dz-tx"></p></div><button type="button" class="dz-next" aria-label="الذكر التالي"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" class="dz-x" aria-label="إخفاء الذكر"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="dz-bar" aria-hidden="true"></span>';
+    el.innerHTML = '<span class="dz-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="4.5" r="1.6"/><circle cx="17.3" cy="6.7" r="1.6"/><circle cx="19.5" cy="12" r="1.6"/><circle cx="17.3" cy="17.3" r="1.6"/><circle cx="6.7" cy="6.7" r="1.6"/><circle cx="4.5" cy="12" r="1.6"/><circle cx="6.7" cy="17.3" r="1.6"/><path d="M12 19v3"/><circle cx="12" cy="18" r="1.1"/></svg></span><div class="dz-body"><span class="dz-meta"><small>ذكر</small><button type="button" class="dz-off"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 9.3-5M18 8c0 7 3 9 3 9H9M13.7 21a2 2 0 0 1-3.4 0M3 3l18 18"/></svg>إيقاف التذكير</button></span><p class="dz-tx"></p></div><button type="button" class="dz-next" aria-label="الذكر التالي"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" class="dz-x" aria-label="إخفاء الذكر"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="dz-bar" aria-hidden="true"></span>';
     document.body.appendChild(el);
     txt = el.querySelector(".dz-tx"); bar = el.querySelector(".dz-bar");
     el.querySelector(".dz-x").onclick = () => { hide(); track("dhikr_float_close"); };
     el.querySelector(".dz-off").onclick = () => { setOn(false); toast("أوقفت الذكر الطائر. ترجّعه من قسم الأذكار"); track("dhikr_float", { on: false, from: "card" }); };
     el.querySelector(".dz-next").onclick = () => { next(); track("dhikr_float_next"); };
-    txt.onclick = () => next();
-    let y0 = null;
-    el.addEventListener("pointerdown", e => { y0 = e.clientY; });
-    el.addEventListener("pointerup", e => { if (y0 != null && e.clientY - y0 < -24) hide(); y0 = null; });
-    el.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { clearTimeout(hideT); bar.style.animationPlayState = "paused"; } });
-    el.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && !el.hidden) { hideT = setTimeout(hide, 2500); } });
+    txt.onclick = () => { if (!el.dataset.skip) next(); };
+    /* Dec 24 (his ask: a friendlier card): swipe up puts it away, swipe sideways brings the next
+       dhikr, and the card follows the finger a little while it moves. */
+    let y0 = null, x0 = null;
+    el.addEventListener("pointerdown", e => { if (e.target.closest("button")) return; y0 = e.clientY; x0 = e.clientX; el.classList.add("drag"); });
+    el.addEventListener("pointermove", e => { if (y0 == null) return; const dx = e.clientX - x0, dy = Math.min(0, e.clientY - y0); el.style.setProperty("--dzx", Math.max(-40, Math.min(40, dx * .35)).toFixed(1) + "px"); el.style.setProperty("--dzy", Math.max(-30, dy * .5).toFixed(1) + "px"); });
+    const up = e => {
+      if (y0 == null) return; const dx = e.clientX - x0, dy = e.clientY - y0; y0 = x0 = null;
+      el.classList.remove("drag"); el.style.removeProperty("--dzx"); el.style.removeProperty("--dzy");
+      if (dy < -24) hide(); else if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy)) { next(); el.dataset.skip = "1"; setTimeout(() => { delete el.dataset.skip; }, 350); }
+    };
+    el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+    el.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { clearTimeout(hideT); bar.style.animationPlayState = "paused"; el.classList.add("hold"); } });
+    el.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && !el.hidden) { el.classList.remove("hold"); hideT = setTimeout(hide, 2500); } });
   }
   function busy() {
     const a = document.activeElement;
@@ -2735,6 +2745,8 @@ document.addEventListener("visibilitychange", () => {
   }
   function fill(t) {
     txt.textContent = t;
+    el.style.setProperty("--dz-stay", stay(t) + "ms");
+    el.classList.remove("run", "hold"); void el.offsetWidth; if (!dhikrCalm()) el.classList.add("run");
     bar.style.animation = "none"; void bar.offsetWidth;
     bar.style.animation = dhikrCalm() ? "none" : `dhikr-line ${stay(t)}ms linear forwards`;
     clearTimeout(hideT); hideT = setTimeout(hide, stay(t));
@@ -3102,7 +3114,7 @@ window.sakinaApp = {
 { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=f2da287a"; document.head.appendChild(l);
   const t = document.createElement("script"); t.src = "/sakina-tools.js?v=2eb7be5e"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=20e40028"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=7e9d2db2"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=734dca9a"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */
