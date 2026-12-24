@@ -88,7 +88,7 @@ html.stg-open,html.stg-open body{overflow:hidden}
 .stg[data-mode="verse"] .stg-verse{gap:12px}
 .stg-words{align-self:flex-end;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 12px;border-radius:999px;border:1px solid var(--stg-btnline);
   background:var(--stg-btn);color:var(--stg-dim);font:500 .8rem/1 var(--f-body);cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  transition:color .2s ease,border-color .2s ease}
+  transition:color var(--t-ui,320ms) ease,border-color var(--t-ui,320ms) ease}
 .stg-words svg{width:16px;height:16px}
 .stg-words:active{transform:scale(.97)}
 .stg-words:focus-visible{outline:2px solid var(--stg-acc);outline-offset:2px}

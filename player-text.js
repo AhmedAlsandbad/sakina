@@ -132,7 +132,7 @@
   function loadCard() {
     if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
     return cardP || (cardP = new Promise(function (res, rej) {
-      var t = document.createElement("script"); t.src = "/verse-card.js?v=dfbfc2ca"; t.async = true;
+      var t = document.createElement("script"); t.src = "/verse-card.js?v=26e15794"; t.async = true;
       t.onload = function () { window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card")); };
       t.onerror = function () { cardP = null; rej(new Error("card")); };
       document.head.appendChild(t);
@@ -421,7 +421,7 @@
     if (document.querySelector('link[data-sakina-quran-font]')) return;
     var l = document.createElement("link");
     l.rel = "stylesheet";
-    l.href = "https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap";
+    l.href = "/fonts.css?v=e633c96f";
     l.dataset.sakinaQuranFont = "1";
     document.head.appendChild(l);
   }

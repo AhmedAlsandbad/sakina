@@ -236,6 +236,10 @@ LINK_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
              'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" '
              'aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/>'
              '<path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>')
+WA_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+           'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" '
+           'aria-hidden="true"><path d="M3.8 20.2l1.2-4.1A8.5 8.5 0 1 1 8 19.1z"/>'
+           '<path d="M9 8.6c.2-.5.5-.6.8-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c.6 1.2 1.6 2.2 2.8 2.8l.6-.5c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.6.8-.9.4-2.2.3-3.9-.8a10 10 0 0 1-3-3c-1.1-1.7-1.2-3-.8-3.9z"/></svg>')
 # Share row injected under the <h1> of every generated page (Phase C).
 # Behaviour lives in seo-core.js: Web Share API with copy-link fallback;
 # on single-player pages the URL carries ?t=<seconds> for the current
@@ -246,7 +250,7 @@ SHARE_ROW = (
     '<span>مشاركة</span></button>'
     f'<button type="button" class="seo-share-btn" data-copy-link>{LINK_ICON}'
     '<span>نسخ الرابط</span></button>'
-    f'<button type="button" class="seo-share-btn" data-share-whatsapp>{SHARE_ICON}'
+    f'<button type="button" class="seo-share-btn" data-share-whatsapp>{WA_ICON}'
     '<span>واتساب</span></button></div>')
 SHARE_ROW_EN = (
     '<div class="seo-share">'
@@ -254,7 +258,7 @@ SHARE_ROW_EN = (
     '<span>Share</span></button>'
     f'<button type="button" class="seo-share-btn" data-copy-link>{LINK_ICON}'
     '<span>Copy link</span></button>'
-    f'<button type="button" class="seo-share-btn" data-share-whatsapp>{SHARE_ICON}'
+    f'<button type="button" class="seo-share-btn" data-share-whatsapp>{WA_ICON}'
     '<span>WhatsApp</span></button></div>')
 
 # Surah hub pages (/surahs/<slug>/ and /en/surahs/<slug>/): two buttons right
@@ -858,6 +862,12 @@ def add_daily_links(main_html: str, page: dict, en: bool) -> str:
     return main_html
 
 
+# Audit M9 (Dec 25): GitHub Pages sends no headers, so the policy rides in a meta tag. Scripts only
+# from this site, Google Tag Manager and jsDelivr (hls.js); audio, pictures and API calls stay open
+# because the radio streams redirect across many hosts.
+CSP_META = '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' \'unsafe-inline\' https://www.googletagmanager.com https://cdn.jsdelivr.net; style-src \'self\' \'unsafe-inline\' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src \'self\' data: https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src * data: blob:; media-src * data: blob:; connect-src * data: blob:; frame-src \'self\'; worker-src \'self\' blob:; manifest-src \'self\'; object-src \'none\'; base-uri \'self\'; form-action \'self\'">\n<meta name="referrer" content="strict-origin-when-cross-origin">'
+
+
 def preloads_for(page: dict, en: bool) -> str:
     """Preload only fonts the first screen uses: English pages get the Latin
     subsets (not the 87KB Arabic Amiri), app-style Arabic pages
@@ -868,9 +878,9 @@ def preloads_for(page: dict, en: bool) -> str:
     if en:
         files = ["readex-pro-400-latin.woff2", "amiri-700-latin.woff2"]
     elif page["path"] in ("memorization-quiz", "weekly-wird", "progress"):
-        files = ["readex-pro-400-arabic.woff2", "aref-ruqaa-700-arabic-subset.woff2"]
+        files = ["readex-pro-400-arabic.woff2", "reem-kufi-600-arabic.woff2"]
     else:
-        files = ["readex-pro-400-arabic.woff2", "aref-ruqaa-700-arabic-subset.woff2",
+        files = ["readex-pro-400-arabic.woff2", "reem-kufi-600-arabic.woff2",
                  "amiri-700-arabic.woff2"]
     return "".join(link(f) for f in files)
 
@@ -892,6 +902,7 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
         "<head>",
         '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
+        CSP_META,
         f"<title>{esc(fit_title(page['title']))}</title>",
         f'<meta name="description" content="{esc(page["description"])}">',
         f'<meta name="robots" content="{esc(page["robots"])}">',

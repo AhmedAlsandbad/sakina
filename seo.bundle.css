@@ -25,6 +25,7 @@ header .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
 main{padding-top:14px;min-height:60vh}
 h2{font-family:var(--f-display);font-weight:700;font-size:var(--fs-2xl);margin:0;color:var(--gold);line-height:1.6}
 .count{font-size:.85rem;color:var(--dim);font-variant-numeric:tabular-nums}
+@media (min-width:860px){#hero,.niche.small{max-width:720px;margin-inline:auto}}
 @keyframes pulse{50%{opacity:.2}}
 .link-btn{color:var(--gold);text-decoration:underline;text-underline-offset:3px;font-size:.88rem;display:inline-flex;align-items:center;min-height:44px;padding-inline:6px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
@@ -123,13 +124,14 @@ body[data-active-view="quran"] footer .foot-sadaqa{ display:none; }
 .tabs-bottom a[aria-current="page"] svg{transform:none;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--gold) 22%,transparent))}
 @media(max-width:480px){.tabs-bottom a{font-size:.7rem}.tabs-bottom svg{width:22px;height:22px}}
 @media(max-width:859px){:root{--dock-h:190px}}
+#hero{box-shadow:0 18px 45px #0002}
 .tabs-top{background:transparent;border-color:transparent;gap:8px}
 .tabs-top a{color:var(--dim);font-size:.92rem}
 .tabs-top a[aria-current="page"]{box-shadow:none;background:var(--panel-2);color:var(--gold)}
 .tabs-bottom{background:var(--night);gap:4px}
 .tabs-bottom a{color:var(--dim)}
 .tabs-bottom a[aria-current="page"]{background:var(--panel-2);color:var(--gold)}
-@media(max-width:480px){.tabs-bottom{padding-inline:8px}.tabs-bottom a{font-size:.7rem}}
+@media(max-width:480px){.tabs-bottom{padding-inline:8px}.tabs-bottom a{font-size:.7rem}#hero{margin-bottom:26px}}
 body{background-image:radial-gradient(ellipse 85% 52% at 50% -8%,color-mix(in srgb,var(--gold) 5%,var(--night)),transparent 72%)}
 body::after{background-size:96px 96px}
 @media(max-width:600px){header.top,.tabs-bottom,.capsule,.dock-toggle{backdrop-filter:none;-webkit-backdrop-filter:none}}
@@ -140,6 +142,9 @@ body::after{background-size:96px 96px}
 @media(hover:hover){.fav-btn:hover,.fav-filter:hover{border-color:var(--gold);color:var(--gold)}}
 @media(prefers-reduced-motion:no-preference){.fav-btn,.fav-filter,.st,.fav-row>.item{transition:transform .18s ease,background-color .18s ease,border-color .18s ease,color .18s ease}.fav-btn:active{transform:scale(.9)}}
 @media(prefers-reduced-motion:reduce){.fav-btn,.fav-filter,.st,.fav-row>.item{transition:none!important}}
+#hero{padding:28px 22px 22px;border-radius:22px;margin-bottom:20px}
+#hero:before{inset:7px;border-radius:16px;opacity:.18}
+#hero{border:1px solid color-mix(in srgb,var(--gold) 55%,var(--rule));background:linear-gradient(150deg,color-mix(in srgb,var(--gold) 9%,var(--panel-2)),var(--panel) 65%);box-shadow:0 12px 25px #0002,inset 0 0 0 4px color-mix(in srgb,var(--gold) 5%,transparent)}
 .dhikr{border-radius:16px}
 .dhikr.done{opacity:.72}
 .logo{display:flex;align-items:center;gap:8px;color:var(--gold);text-decoration:none;min-width:max-content}
@@ -178,7 +183,7 @@ body.seo-page{--dock-h:76px}
 .seo-content .box>.card+.card{margin-top:8px}
 .seo-content .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
 .seo-content .grid>a,.seo-content a.card{display:block;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-md);padding:12px 14px;
-  color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s var(--ease)}
+  color:var(--ink);text-decoration:none;transition:border-color var(--t-ui,320ms),transform var(--t-ui,320ms) var(--ease)}
 .seo-content .grid>a:hover,.seo-content a.card:hover{border-color:var(--gold);text-decoration:none;transform:translateY(-1px)}
 .seo-content a.card b{display:block;font-weight:500;color:var(--ink)}
 .seo-content a.card small{color:var(--dim);font-size:var(--fs-xs)}
@@ -199,7 +204,7 @@ body.seo-page{--dock-h:76px}
 .sp{display:flex;align-items:center;gap:12px;width:100%}
 .sp audio{display:none}
 .sp-btn{width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;color:var(--gold-ink);
-  background:radial-gradient(circle at 35% 30%,var(--gold-2),var(--gold));box-shadow:0 8px 22px -10px var(--gold);transition:transform .15s var(--ease)}
+  background:radial-gradient(circle at 35% 30%,var(--gold-2),var(--gold));box-shadow:0 8px 22px -10px var(--gold);transition:transform var(--t-press,120ms) var(--ease)}
 .sp-btn svg{width:22px;height:22px}
 .sp-body{flex:1;min-width:0;display:grid;gap:4px}
 .sp-row{display:flex;align-items:center;gap:10px;font-size:var(--fs-xs);color:var(--dim);font-variant-numeric:tabular-nums}
@@ -240,7 +245,7 @@ body.seo-page{--dock-h:76px}
 .surah-banner{display:flex;flex-direction:column;align-items:center;gap:0;margin:0 auto 12px;padding:6px 22px 8px;
   max-width:20rem;border-block:1px solid color-mix(in srgb,var(--gold) 60%,transparent);
   background:radial-gradient(ellipse at center,color-mix(in srgb,var(--gold) 14%,transparent),transparent 70%)}
-.surah-banner b{font-family:"Aref Ruqaa",var(--f-naskh);font-size:1.35rem;line-height:1.6;color:var(--gold);font-weight:700}
+.surah-banner b{font-family:var(--f-display2,"Reem Kufi"),var(--f-naskh);font-size:1.35rem;line-height:1.6;color:var(--gold);font-weight:700}
 .surah-banner small{color:var(--dim);font-size:var(--fs-xs)}
 .surah-page .surah-text{margin:0;line-height:2.45}
 .surah-text .basmala{display:block;text-align:center;color:var(--gold);margin:0 0 .35rem}
@@ -249,7 +254,7 @@ body.seo-page{--dock-h:76px}
   margin:0 .2em;border:1.5px solid var(--gold);border-radius:999px;font-size:.6em;line-height:1;vertical-align:.2em;
   box-shadow:0 0 0 2px var(--panel-2),0 0 0 3px color-mix(in srgb,var(--gold) 35%,transparent)}
 .surah-page .an-b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.surah-text .ayah{border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-color .2s;cursor:pointer}
+.surah-text .ayah{border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-color var(--t-ui,320ms);cursor:pointer}
 .surah-text .ayah.is-on{background:color-mix(in srgb,var(--gold) 16%,transparent)}
 .surah-text .ayah[id]{scroll-margin-top:96px}
 @media (max-width:560px){.surah-page{padding:14px 12px 12px}.surah-banner b{font-size:1.35rem}}
@@ -277,7 +282,7 @@ table.monthly th,table.monthly td{padding:.35rem .45rem;text-align:center;border
 .surah-cta-btn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:10px 14px;
   border-radius:var(--r-md);border:1px solid var(--gold);font-weight:700;font-size:var(--fs-md);
   line-height:1.3;text-align:center;text-decoration:none;-webkit-tap-highlight-color:transparent;
-  transition:transform .15s,background .2s,color .2s}
+  transition:transform var(--t-press,120ms),background var(--t-ui,320ms),color var(--t-ui,320ms)}
 .surah-cta-btn svg{width:21px;height:21px;flex:none}
 .surah-cta-btn.read{background:var(--gold);color:var(--gold-ink)}
 .surah-cta-btn.listen{background:color-mix(in srgb,var(--gold) 12%,var(--panel));color:var(--ink)}
@@ -408,6 +413,7 @@ html[lang="en"] .box>.sp .sp-state,html[lang="en"] .box>.sp .sp-live{line-height
 .rm-card-actions a{display:inline-flex;align-items:center;min-height:44px}
 html[data-motion="reduce"] .time.next::after{animation:none!important}
 :root{--spring:cubic-bezier(.22,1.2,.36,1);--ease-out:cubic-bezier(.16,1,.3,1);--press:scale(.97)}
+html #stations{gap:10px}
 html .tabs-bottom a{position:relative;transition:color .2s ease}
 html .tabs-bottom a[aria-current="page"]{background:none!important}
 html .tabs-bottom a::before{content:"";position:absolute;top:6px;left:50%;width:54px;height:32px;margin-left:-27px;border-radius:999px;
@@ -513,6 +519,8 @@ header.top .wrap{min-height:68px;padding-block:9px;gap:10px}
 .niche,#hero,.sadaqa,.friday-card,.discover-card,.panel,.dhikr,.time,.item,.sura,.adh-disclosure,.sleep-listen{
   box-shadow:var(--soft-shadow);
 }
+#hero{border-radius:26px;padding:30px 22px 24px;background:linear-gradient(155deg,color-mix(in srgb,var(--panel-2) 94%,var(--gold) 6%),var(--panel))}
+#hero:before{border-radius:20px;opacity:.14}
 .fav-btn{flex-basis:50px;min-height:50px;border-radius:16px;font-size:1.3rem}
 .chip{min-height:44px;padding:8px 15px}
 .sakina-home-install{

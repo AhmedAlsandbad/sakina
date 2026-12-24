@@ -962,12 +962,12 @@ const loadPlayerText = () => {
   if (!playerTextLoading) {
     if (!document.querySelector('link[data-sakina-player-text]')) {
       const l = document.createElement("link");
-      l.rel = "stylesheet"; l.href = "/player-text.css?v=d864e65e"; l.dataset.sakinaPlayerText = "1";
+      l.rel = "stylesheet"; l.href = "/player-text.css?v=d91190e4"; l.dataset.sakinaPlayerText = "1";
       document.head.appendChild(l);
     }
     playerTextLoading = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-text.js?v=ae559c2a"; s.dataset.sakinaPlayerText = "1";
+      s.src = "/player-text.js?v=d7f23f3c"; s.dataset.sakinaPlayerText = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     }).catch(e => { playerTextLoading = null; throw e; });
@@ -988,12 +988,12 @@ $("#shStageBtn").onclick = () => {
   if (!playerStageLoading) {
     if (!document.querySelector('link[data-sakina-player-stage]')) {
       const l = document.createElement("link");
-      l.rel = "stylesheet"; l.href = "/player-stage.css?v=b0b36122"; l.dataset.sakinaPlayerStage = "1";
+      l.rel = "stylesheet"; l.href = "/player-stage.css?v=6ce21fa7"; l.dataset.sakinaPlayerStage = "1";
       document.head.appendChild(l);
     }
     playerStageLoading = loadPlayerText().then(() => new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-stage.js?v=298a7ba8"; s.dataset.sakinaPlayerStage = "1";
+      s.src = "/player-stage.js?v=d9c8de10"; s.dataset.sakinaPlayerStage = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     })).catch(() => { playerStageLoading = null; toast("تعذّر فتح وضع العرض"); });
@@ -2089,7 +2089,7 @@ $$("#v-ruqyah .seg button").forEach(tb => tb.onclick = () => {
 
 /* quran font + size */
 let qFont = false;
-function loadQuranFont() { if (qFont) return; qFont = true; const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap"; document.head.appendChild(l); }
+function loadQuranFont() { if (qFont) return; qFont = true; const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/fonts.css?v=e633c96f"; document.head.appendChild(l); }
 let qs = store.get("qs", 1.7);
 const setQs = v => { qs = Math.min(2.6, Math.max(1.2, v)); document.documentElement.style.setProperty("--qs", qs); store.set("qs", qs); };
 setQs(qs);
@@ -2179,7 +2179,7 @@ let verseCardP = null;
 function verseCard() {
   if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
   return verseCardP || (verseCardP = new Promise((res, rej) => {
-    const t = document.createElement("script"); t.src = "/verse-card.js?v=dfbfc2ca"; t.async = true;
+    const t = document.createElement("script"); t.src = "/verse-card.js?v=26e15794"; t.async = true;
     t.onload = () => window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card"));
     t.onerror = () => { verseCardP = null; rej(new Error("card")); };
     document.head.appendChild(t);
@@ -3114,8 +3114,8 @@ window.sakinaApp = {
   surahStartPage: SURAH_START_PAGE,
   suwar: () => SUWAR
 };
-{ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=f2da287a"; document.head.appendChild(l);
-  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=2eb7be5e"; t.async = true; document.head.appendChild(t); }
+{ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=fe898340"; document.head.appendChild(l);
+  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=c01164a5"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
 if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=0176690c"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
@@ -3214,4 +3214,30 @@ document.addEventListener("click", e => {
   const hd = document.querySelector("header.top") || document.body;
   const mo = new MutationObserver(swap); mo.observe(hd, { childList: true, subtree: true });
   setTimeout(() => mo.disconnect(), 8000);
+})();
+
+// Ambient loops (sky, smoke, dial, live badges) pause when their section is off-screen or the tab is hidden.
+(function () {
+  var d = document, h = d.documentElement;
+  function vis() { h.classList.toggle("sk-bg", d.hidden); }
+  d.addEventListener("visibilitychange", vis); vis();
+  if (!("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle("sk-off", !e.isIntersecting); }); }, { rootMargin: "64px 0px" });
+  function watch() { d.querySelectorAll(".scene,#hero,#tuner,#stations,.on-air,.sakina-lantern,.stg,.ramadan-hero").forEach(function (el) { if (!el.__skw) { el.__skw = 1; io.observe(el); } }); }
+  watch(); setTimeout(watch, 1500); setTimeout(watch, 5000);
+})();
+
+// One header order on every page (audit M8): reminders, text size, theme, language.
+(function () {
+  var ids = ["shortcutsBtn", "remindersBtn", "textSizeBtn", "themeBtn"];
+  function order() {
+    var theme = document.getElementById("themeBtn"); if (!theme) return;
+    var host = theme.parentNode, lang = host.querySelector(".lang-switch");
+    ids.forEach(function (id) { var el = document.getElementById(id); if (el && el.parentNode === host) host.insertBefore(el, lang || null); });
+  }
+  order();
+  var hd = document.querySelector("header.top"); if (!hd) return;
+  var busy = false, mo = new MutationObserver(function () { if (busy) return; busy = true; order(); setTimeout(function () { busy = false; }, 0); });
+  mo.observe(hd, { childList: true, subtree: true });
+  setTimeout(function () { mo.disconnect(); }, 10000);
 })();
