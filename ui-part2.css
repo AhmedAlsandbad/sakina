@@ -1885,7 +1885,7 @@ html.read-focus #qReading{padding-top:64px}
 /* «تهجّد» (his theme sheet): a warm dark only while reading, never a theme to pick on day one. */
 html:root.tahajjud{--night:#0b0a08;--panel:#16130e;--panel-2:#1e1a13;--rule:#2e281d;--ink:#d9cdb6;--dim:#9c9078;--gold:#c79e5f;--gold-2:#e4c48c;--gold-hi:#e4c48c;--gold-ink:#1a140a;color-scheme:dark}
 html.tahajjud body{background:#0b0a08}
-html.tahajjud #qReading .mushaf-page{--pp1:#17130d!important;--pp2:#100d09!important;border-color:#4f4129!important}
+html.tahajjud #qReading .mushaf-page{--pp1:#17130d!important;--pp2:#100d09!important;border-color:#4f4129!important;box-shadow:none!important;outline:0!important}
 html.tahajjud #qReading .mushaf-sheet,html.tahajjud #qReading .mushaf-art-host{background:#15120c!important;box-shadow:none!important}
 html.tahajjud #qReading .mushaf-art{filter:invert(.86) sepia(.45) brightness(.92)}
 html.tahajjud #qReading .mushaf-number{color:var(--dim)}
