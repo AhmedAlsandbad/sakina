@@ -595,15 +595,48 @@
     ".vc-chip{min-height:44px;padding:6px 16px;border-radius:999px;border:1px solid var(--rule,#e3d6b8);background:var(--panel,#fbf6ea);color:inherit;font:inherit;font-size:.9rem;cursor:pointer}.vc-chip[aria-pressed=true]{border-color:var(--gold,#a8782c);color:var(--gold,#a8782c);background:var(--panel-2,#f3ead3)}" +
     ".vc-acts{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}.vc-acts .vc-main{background:var(--gold,#a8782c);border-color:var(--gold,#a8782c);color:var(--gold-ink,#fff);font-weight:600}" +
     ".vc-hint{margin:10px 0 0;text-align:center;color:var(--dim,#7a6a4d);font-size:.76rem}.vc-chip:focus-visible,.vc-x:focus-visible{outline:2px solid var(--gold,#a8782c);outline-offset:2px}" +
-    "@media (prefers-reduced-motion:reduce){.vc-ov,.vc-sheet,.vc-frame img,.vc-chip{transition:none}} html[data-motion=reduce] .vc-frame img{transition:none}";
+    "@media (prefers-reduced-motion:reduce){.vc-ov,.vc-sheet,.vc-frame img,.vc-chip{transition:none}} html[data-motion=reduce] .vc-frame img{transition:none}" +
+    /* Dec 24 (his ask): a calmer, app-like panel instead of rows of pills */
+    ".vc-sheet{padding-top:8px}.vc-sheet::before{content:'';display:block;width:40px;height:5px;border-radius:9px;background:var(--rule,#e3d6b8);margin:0 auto 8px}" +
+    ".vc-top h2{font-size:1rem}.vc-x{width:38px;height:38px;font-size:1.1rem;background:var(--panel-2,#f3ead3);border:0}" +
+    ".vc-frame{border-radius:18px;box-shadow:0 14px 34px -18px rgba(0,0,0,.45)}" +
+    ".vc-opts{gap:14px;margin:16px 0 14px}.vc-sec{display:grid;gap:8px}.vc-lbl{font-size:.74rem;color:var(--dim,#7a6a4d);padding-inline:2px}" +
+    ".vc-looks{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:12px;padding:2px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.vc-looks::-webkit-scrollbar{display:none}" +
+    ".vc-looks .vc-chip{flex:0 0 auto;display:grid;justify-items:center;gap:6px;min-height:0;padding:0;border:0;background:none;font-size:.74rem;color:var(--dim,#7a6a4d)}" +
+    ".vc-looks .vc-sw{width:46px;height:46px;margin:0;border:2px solid var(--panel,#fbf6ea);box-shadow:0 0 0 1px var(--rule,#e3d6b8);transition:box-shadow .18s,transform .18s}" +
+    ".vc-looks .vc-chip[aria-pressed=true]{background:none;color:var(--ink,#1f170b);font-weight:600}.vc-looks .vc-chip[aria-pressed=true] .vc-sw{box-shadow:0 0 0 2px var(--gold,#a8782c);transform:scale(1.06)}" +
+    ".vc-sizes{flex-wrap:nowrap;gap:0;padding:4px;border-radius:14px;background:var(--panel-2,#f3ead3)}" +
+    ".vc-sizes .vc-chip{flex:1;min-height:40px;border:0;border-radius:11px;background:none;font-size:.85rem;color:var(--dim,#7a6a4d)}" +
+    ".vc-sizes .vc-chip[aria-pressed=true]{background:var(--panel,#fbf6ea);color:var(--ink,#1f170b);font-weight:600;box-shadow:0 2px 8px -3px rgba(0,0,0,.25)}" +
+    ".vc-toggles{flex-direction:column;flex-wrap:nowrap;gap:0;border-radius:14px;background:var(--panel-2,#f3ead3);overflow:hidden}" +
+    ".vc-toggles .vc-chip{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 14px;border:0;border-radius:0;background:none;text-align:start;font-size:.88rem}" +
+    ".vc-toggles .vc-chip+.vc-chip{border-top:1px solid var(--rule,#e3d6b8)}" +
+    ".vc-toggles .vc-chip::after{content:'';flex:0 0 auto;width:38px;height:22px;border-radius:99px;background:var(--rule,#e3d6b8) radial-gradient(circle at 11px 50%,#fff 8px,transparent 8.5px);transition:background .2s}" +
+    ".vc-toggles .vc-chip[aria-pressed=true]{color:inherit;background:none}.vc-toggles .vc-chip[aria-pressed=true]::after{background:var(--gold,#a8782c) radial-gradient(circle at 27px 50%,#fff 8px,transparent 8.5px)}" +
+    "[dir=rtl] .vc-toggles .vc-chip::after{background:var(--rule,#e3d6b8) radial-gradient(circle at 27px 50%,#fff 8px,transparent 8.5px)}[dir=rtl] .vc-toggles .vc-chip[aria-pressed=true]::after{background:var(--gold,#a8782c) radial-gradient(circle at 11px 50%,#fff 8px,transparent 8.5px)}" +
+    ".vc-acts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}" +
+    ".vc-acts .vc-chip{display:grid;justify-items:center;align-content:center;gap:6px;min-height:72px;padding:8px 4px;border-radius:16px;border:0;background:var(--panel-2,#f3ead3);font-size:.76rem}" +
+    ".vc-acts .vc-chip::before{content:'';width:22px;height:22px;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}" +
+    ".vc-acts [data-whatsapp]{--ic:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z'/%3E%3C/svg%3E\")}" +
+    ".vc-acts [data-x]{--ic:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z'/%3E%3C/svg%3E\")}" +
+    ".vc-acts [data-save]{--ic:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2'/%3E%3C/svg%3E\")}" +
+    ".vc-acts [data-copy]{--ic:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='8' y='8' width='12' height='12' rx='2.5'/%3E%3Cpath d='M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2'/%3E%3C/svg%3E\")}" +
+    ".vc-acts [data-share],.vc-acts [data-video],.vc-acts [data-vsave]{grid-column:1/-1;grid-auto-flow:column;justify-content:center;min-height:52px;border-radius:999px;font-size:.95rem}" +
+    ".vc-acts [data-share]{order:-3}.vc-acts [data-video]{order:-2}.vc-acts [data-vsave]{order:-1}" +
+    ".vc-acts [data-share]{--ic:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7'/%3E%3C/svg%3E\")}" +
+    ".vc-acts [data-video],.vc-acts [data-vsave]{--ic:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='3' y='6' width='13' height='12' rx='2.5'/%3E%3Cpath d='m16 10 5-3v10l-5-3z'/%3E%3C/svg%3E\");background:none;box-shadow:inset 0 0 0 1px var(--gold,#a8782c);color:var(--gold,#a8782c)}" +
+    ".vc-acts .vc-main{background:var(--gold,#a8782c);box-shadow:none;color:var(--gold-ink,#fff)}" +
+    ".vc-acts .vc-chip[hidden]{display:none}.vc-hint{font-size:.72rem;opacity:.85}" +
+    "html.vc-lock,html.vc-lock body{overflow:hidden}.vc-ov{overscroll-behavior:contain}.vc-sheet{max-height:calc(100dvh - 16px);overscroll-behavior:contain}" +
+    ".vc-top{position:sticky;top:-8px;z-index:2;margin:-8px -16px 10px;padding:8px 16px;background:var(--panel,#fbf6ea)}";
   var ov, cur = null, blob = null, url = "", busy = 0, lastFocus = null, t = T.ar;
   function el(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); }
   function chips(kind, map, lang) {
-    return '<div class="vc-row" role="group" aria-label="' + T[lang][kind] + '">' + Object.keys(map).map(function (k) {
+    return '<div class="vc-sec"><span class="vc-lbl">' + T[lang][kind] + '</span><div class="vc-row vc-' + kind + 's" role="group" aria-label="' + T[lang][kind] + '">' + Object.keys(map).map(function (k) {
       var sw = map[k].sw ? '<span class="vc-sw" style="background:' + map[k].sw + '" aria-hidden="true"></span>' : "";
-      return '<button type="button" class="vc-chip" data-' + kind + '="' + k + '" aria-pressed="' + (pref[kind] === k) + '">' + sw + map[k][lang] + '</button>';
-    }).join("") + '</div>';
+      return '<button type="button" class="vc-chip" data-' + kind + '="' + k + '" aria-pressed="' + (pref[kind] === k) + '">' + sw + '<span class="vc-cl">' + map[k][lang] + '</span></button>';
+    }).join("") + '</div></div>';
   }
   function syncOptChips() {
     if (!ov) return;
@@ -630,7 +663,7 @@
     if (c.note && c.noteLabel && lang === "ar") optChips.push('<button type="button" class="vc-chip" data-note aria-pressed="' + pref.note + '">' + esc(c.noteLabel) + '</button>');
     if (c.kind === "ayah" && lang === "ar" && c.surah >= 1 && c.ayah >= 1) optChips.push('<button type="button" class="vc-chip" data-trans aria-pressed="' + pref.trans + '">' + t.trans + '</button>');
     if (c.reciter) optChips.push('<button type="button" class="vc-chip" data-reciter aria-pressed="' + pref.reciter + '">' + t.reciter + '</button>');
-    var noteChip = optChips.length ? '<div class="vc-row">' + optChips.join("") + '</div>' : "";
+    var noteChip = optChips.length ? '<div class="vc-row vc-toggles">' + optChips.join("") + '</div>' : "";
     ov.innerHTML = '<div class="vc-sheet" role="dialog" aria-modal="true" aria-labelledby="vcTitle"><div class="vc-top"><h2 id="vcTitle">' + (c.kind === "dhikr" ? t.titleDhikr : t.titleAyah) + '</h2><button type="button" class="vc-x" aria-label="' + t.close + '">×</button></div>' +
       '<div class="vc-frame"><p class="vc-wait" role="status">' + t.wait + '</p><img alt="" hidden></div>' +
       '<div class="vc-opts">' + chips("look", LOOKS, lang) + chips("size", SIZES, lang) + noteChip + '</div>' +
@@ -656,6 +689,13 @@
         render();
       }
     });
+    /* swipe the sheet down from its top to close it */
+    (function () {
+      var sh = ov.querySelector(".vc-sheet"), y0 = null, dy = 0;
+      sh.addEventListener("touchstart", function (e) { if (sh.scrollTop <= 0) { y0 = e.touches[0].clientY; dy = 0; } }, { passive: true });
+      sh.addEventListener("touchmove", function (e) { if (y0 === null) return; dy = e.touches[0].clientY - y0; if (dy > 0) { sh.style.transition = "none"; sh.style.transform = "translateY(" + dy + "px)"; } else y0 = null; }, { passive: true });
+      sh.addEventListener("touchend", function () { if (y0 === null) return; y0 = null; sh.style.transition = ""; sh.style.transform = ""; if (dy > 110) close(); });
+    })();
     ov.addEventListener("keydown", function (e) {
       if (e.key === "Escape") { e.preventDefault(); close(); return; }
       if (e.key !== "Tab") return;
@@ -664,15 +704,26 @@
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
     document.body.appendChild(ov);
+    /* Dec 24 (his ask): keep the page where it was. The page behind no longer scrolls while the
+       sheet is open, and closing puts you back at the same spot. */
+    scrollKeep = window.scrollY; document.documentElement.classList.add("vc-lock");
+    /* the phone's back button closes the sheet instead of leaving the page */
+    try { if (!(history.state && history.state.vc)) history.pushState(Object.assign({}, history.state || {}, { vc: 1 }), ""); } catch (e) {}
     requestAnimationFrame(function () { if (ov) ov.classList.add("show"); });
   }
-  function close() {
+  function close(fromPop) {
     if (!ov) return;
+    fromPop = fromPop === true;
     ov.classList.remove("show");
     var o = ov; ov = null; setTimeout(function () { o.remove(); }, 220);
     if (url) URL.revokeObjectURL(url); url = ""; blob = null;
-    if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (e) {}
+    document.documentElement.classList.remove("vc-lock");
+    if (!fromPop) { try { if (history.state && history.state.vc) history.back(); } catch (e) {} }
+    if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+    if (scrollKeep != null) { var y = scrollKeep; scrollKeep = null; window.scrollTo(0, y); }
   }
+  var scrollKeep = null;
+  window.addEventListener("popstate", function () { if (ov) close(true); });
   function render() {
     if (!ov || !cur) return Promise.resolve();
     var my = ++busy, img = ov.querySelector(".vc-frame img"), wait = ov.querySelector(".vc-wait");
@@ -787,6 +838,40 @@
         return tryAt(0);
       });
   }
+  /* Dec 24 (his ask): the range video uses the voice that is playing. The surah file is
+     read with byte ranges around the chosen ayat (CBR mp3, so bytes map to time), decoded, and
+     cut at the ayah timings. Any failure falls back to Alafasy per ayah. */
+  function clipAudio(clip, actx) {
+    var url = clip.url, ac = window.AbortController ? new AbortController() : null;
+    var get = function (opt) { return fetch(url, Object.assign({ mode: "cors", credentials: "omit" }, opt)); };
+    return Promise.all([
+      get({ method: "HEAD" }).then(function (r) { var n = +r.headers.get("content-length"); if (!r.ok || !n) throw new Error("len"); return n; }),
+      get({ headers: { Range: "bytes=0-9" } }).then(function (r) { if (r.status !== 206) throw new Error("range"); return r.arrayBuffer(); })
+    ]).then(function (res) {
+      var total = res[0], h = new Uint8Array(res[1]), tag = 0;
+      if (h[0] === 73 && h[1] === 68 && h[2] === 51) tag = 10 + ((h[6] & 127) << 21 | (h[7] & 127) << 14 | (h[8] & 127) << 7 | (h[9] & 127));
+      var bps = (total - tag) / clip.dur, pad = 0.8;
+      var t0 = Math.max(0, clip.startMs / 1000 - pad), t1 = Math.min(clip.dur, clip.endMs / 1000 + pad);
+      var b0 = Math.floor(tag + t0 * bps), b1 = Math.min(total - 1, Math.ceil(tag + t1 * bps));
+      if (b1 - b0 > 24e6) throw new Error("too long");
+      return get({ headers: { Range: "bytes=" + b0 + "-" + b1 }, signal: ac ? ac.signal : undefined }).then(function (r) {
+        if (r.status !== 206) { if (ac) ac.abort(); throw new Error("range"); }
+        return r.arrayBuffer();
+      }).then(function (buf) {
+        return new Promise(function (ok, no) { var p = actx.decodeAudioData(buf, ok, no); if (p && p.then) p.then(ok, no); });
+      }).then(function (ab) {
+        var lead = clip.startMs / 1000 - (b0 - tag) / bps, len = (clip.endMs - clip.startMs) / 1000;
+        var s0 = Math.max(0, Math.round(lead * ab.sampleRate)), n = Math.min(ab.length - s0, Math.round(len * ab.sampleRate));
+        if (n < ab.sampleRate) throw new Error("short");
+        var out = actx.createBuffer(ab.numberOfChannels, n, ab.sampleRate), fade = Math.min(n, Math.round(ab.sampleRate * 0.25));
+        for (var c = 0; c < ab.numberOfChannels; c++) {
+          var d = out.getChannelData(c); d.set(ab.getChannelData(c).subarray(s0, s0 + n));
+          for (var i = 0; i < fade; i++) { d[i] *= i / fade; d[n - 1 - i] *= i / fade; }
+        }
+        return { buf: out, marks: clip.marks.map(function (m) { return Math.max(0, (m - clip.startMs) / 1000); }) };
+      });
+    });
+  }
   /* Dec 24 (his ask, like «مجلس القرّاء»): a video of several ayat in a row, picked in the
      full-screen view. Each ayah's recitation is fetched and joined with a short pause, and the
      card shows each ayah while it is recited. */
@@ -794,20 +879,27 @@
     var list = card.range.slice(0, 10), gap = 0.35;
     var dec = function (buf) { return new Promise(function (res, rej) { var p = actx.decodeAudioData(buf, res, rej); if (p && p.then) p.then(res, rej); }); };
     var got = 0;
-    Promise.all(list.map(function (r) {
-      return ayahBytes(card.surah, r.ayah).then(dec).then(function (b) { got++; btn.textContent = t.videoWait + (lang === "en" ? got + "/" + list.length : ard(got) + "/" + ard(list.length)); return b; });
-    })).then(function (bufs) {
-      if (!ov || cur !== card) { fail(); return; }
-      var rate = bufs[0].sampleRate, ch = Math.max.apply(null, bufs.map(function (b) { return b.numberOfChannels; }));
-      var gapN = Math.round(gap * rate), total = bufs.reduce(function (n, b) { return n + Math.round(b.duration * rate) + gapN; }, 0);
-      var out = actx.createBuffer(ch, total, rate), at = 0, marks = [];
-      bufs.forEach(function (b, i) {
-        marks.push(at / rate);
-        for (var c = 0; c < ch; c++) out.getChannelData(c).set(b.getChannelData(Math.min(c, b.numberOfChannels - 1)).subarray(0, Math.min(b.length, total - at)), at);
-        at += Math.round(b.duration * rate) + gapN;
+    var alafasy = function () {
+      return Promise.all(list.map(function (r) {
+        return ayahBytes(card.surah, r.ayah).then(dec).then(function (b) { got++; btn.textContent = t.videoWait + (lang === "en" ? got + "/" + list.length : ard(got) + "/" + ard(list.length)); return b; });
+      })).then(function (bufs) {
+        var rate = bufs[0].sampleRate, ch = Math.max.apply(null, bufs.map(function (b) { return b.numberOfChannels; }));
+        var gapN = Math.round(gap * rate), total = bufs.reduce(function (n, b) { return n + Math.round(b.duration * rate) + gapN; }, 0);
+        var out = actx.createBuffer(ch, total, rate), at = 0, marks = [];
+        bufs.forEach(function (b) {
+          marks.push(at / rate);
+          for (var c = 0; c < ch; c++) out.getChannelData(c).set(b.getChannelData(Math.min(c, b.numberOfChannels - 1)).subarray(0, Math.min(b.length, total - at)), at);
+          at += Math.round(b.duration * rate) + gapN;
+        });
+        card.voiceUsed = "alafasy";
+        return { buf: out, marks: marks };
       });
+    };
+    (card.clip ? clipAudio(card.clip, actx).then(function (r) { card.voiceUsed = "reciter"; return r; }, alafasy) : alafasy()).then(function (got2) {
+      if (!ov || cur !== card) { fail(); return; }
+      var out = got2.buf, marks = got2.marks;
       var srcs = list.map(function (r) {
-        return draw(Object.assign({}, card, { ayah: r.ayah, num: r.ayah, text: r.text, ref: card.refBase ? card.refBase + " · الآية " + ard(r.ayah) : card.ref }));
+        return draw(Object.assign({}, card, { reciter: card.voiceUsed === "alafasy" && card.clip ? (lang === "en" ? "Mishary Alafasy" : "مشاري العفاسي") : card.reciter, ayah: r.ayah, num: r.ayah, text: r.text, ref: card.refBase ? card.refBase + " · الآية " + ard(r.ayah) : card.ref }));
       });
       var sc = Math.min(1, 720 / srcs[0].width), W = Math.round(srcs[0].width * sc / 2) * 2, H = Math.round(srcs[0].height * sc / 2) * 2;
       var cv = document.createElement("canvas"); cv.width = W; cv.height = H;

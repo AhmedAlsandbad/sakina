@@ -195,11 +195,14 @@
         if (d < bd) { bd = d; best = c; }
       });
       Array.prototype.forEach.call(row.children, function (c) { c.classList.toggle("focus", c === best); });
+      /* moving bars on the playing card, and the needle glows while a station plays */
+      row.querySelectorAll(".st").forEach(function (b) { if (!b.querySelector(".st-eq")) { var q = document.createElement("span"); q.className = "st-eq"; q.setAttribute("aria-hidden", "true"); q.innerHTML = "<i></i><i></i><i></i><i></i>"; b.appendChild(q); } });
+      dial.classList.toggle("live", !!row.querySelector(".st.on"));
     }
     function ask() { if (!raf) raf = requestAnimationFrame(mark); }
     row.addEventListener("scroll", ask, { passive: true });
     addEventListener("resize", ask, { passive: true });
-    new MutationObserver(ask).observe(row, { childList: true });
+    new MutationObserver(ask).observe(row, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
     mark();
   })();
 
