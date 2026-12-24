@@ -27,15 +27,20 @@
   }
 
   /* 1. Greeting + Hijri date (Umm al-Qura calendar, as the browser computes it). */
-  (function () {
-    var d = new Date(), out = "";
-    try { out = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-arab", { day: "numeric", month: "long", year: "numeric" }).format(d); } catch (e) {}
+  /* The date follows the chosen city's clock, the same one the prayer times and the Friday state use
+     (audit Dec 25, H3): a phone set to another time zone no longer shows Thursday under «جمعة مباركة». */
+  function hubDate() {
+    var d = new Date(), out = "", tz;
+    try { tz = JSON.parse(localStorage.getItem("sakina:cityTz") || "null") || undefined; } catch (e) {}
+    try { out = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-arab", { day: "numeric", month: "long", year: "numeric", timeZone: tz }).format(d); } catch (e) { try { out = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-arab", { day: "numeric", month: "long", year: "numeric" }).format(d); } catch (e2) {} }
     var g = "";
-    try { g = new Intl.DateTimeFormat("ar-EG-u-nu-arab", { weekday: "long", day: "numeric", month: "long" }).format(d); } catch (e) {}
+    try { g = new Intl.DateTimeFormat("ar-EG-u-nu-arab", { weekday: "long", day: "numeric", month: "long", timeZone: tz }).format(d); } catch (e) { try { g = new Intl.DateTimeFormat("ar-EG-u-nu-arab", { weekday: "long", day: "numeric", month: "long" }).format(d); } catch (e2) {} }
     /* Dec 24 (his ask): no calendar name; the Hijri date leads in the naskh face, the weekday and Gregorian date follow, lighter. */
     var el = $("#hubDate");
     if (el) { el.textContent = ""; [[out, "hd-h"], [out && g ? "·" : "", "hd-sep"], [g, "hd-g"]].forEach(function (p) { if (!p[0]) return; var s = document.createElement("span"); s.className = p[1]; s.textContent = p[0]; el.appendChild(s); }); }
-  })();
+  }
+  hubDate();
+  document.addEventListener("sakina:ptready", hubDate);
 
   /* 2. Search card and section cards. */
   var hs = $("#hubSearch");

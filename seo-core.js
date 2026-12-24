@@ -978,7 +978,7 @@
    so nothing already on screen blinks, and nothing stays hidden if the observer never fires. */
   (function revealOnScroll() {
   const de = document.documentElement;
-  if (!("IntersectionObserver" in window) || (window.CSS && CSS.supports && CSS.supports("animation-timeline: view()"))) return;
+  if (!("IntersectionObserver" in window)) return; /* every browser now, once per card (audit Dec 25, H2) */
   if (de.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const SEL = "#stations .station-fav, .hub-row, .hub-rail>.hub-rec, .discover-card, .sadaqa, .friday-card, .home-section, .seo-content .box, .seo-content .grid>a, .rec-card, .ayah-day, .season-card";
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("rv-in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });

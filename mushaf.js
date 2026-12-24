@@ -377,7 +377,7 @@
     if (hideCache[n]) return Promise.resolve(hideCache[n]);
     return fetch("/quran-text/" + String(n).padStart(3, "0") + ".json")
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (d) { hideCache[n] = d.ayahs; return d.ayahs; });
+      .then(function (d) { var ay = (d.ayahs || []).slice(); if (ay[0]) ay[0] = stripBasmala(n, 1, ay[0]); hideCache[n] = ay; return ay; }); /* no basmala inside ayah 1 (audit Dec 25, M7) */
   }
   function paintHideCount() {
     if (!hidePanel) return;
@@ -783,12 +783,23 @@
   })();
 
   render();
+  /* First paint no longer shows page 1's header and alt text before the page asked for (audit Dec 25, H4). */
+  document.documentElement.classList.add("mr-ready");
   /* Returning/deep-linked readers land on the page itself, not under the
      SEO hero; first-time visitors (page 1, no params) keep the intro. */
   if (HOST) window.scrollTo(0, 0);
   else if (resumed || params.get("page") || params.get("surah")) {
     requestAnimationFrame(function () {
       $(".mr-bar").scrollIntoView({ block: "start", behavior: "auto" });
+      /* The page and its caption should end above the bottom tab bar (audit Dec 25, H6): when the
+         toolbar start leaves the caption under the bar, scroll a little further, as long as the
+         top of the page itself stays in view under the header. */
+      var fr = $(".mr-frame"), hd = document.querySelector("header.top");
+      if (!fr) return;
+      var dock = parseFloat(getComputedStyle(document.body).getPropertyValue("--dock-h")) || 0;
+      var r = fr.getBoundingClientRect(), top = hd ? hd.getBoundingClientRect().bottom : 0;
+      var over = r.bottom - (innerHeight - dock - 8);
+      if (over > 0) window.scrollBy(0, Math.min(over, Math.max(0, r.top - top - 4)));
     });
   }
 })();

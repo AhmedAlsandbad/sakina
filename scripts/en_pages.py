@@ -568,6 +568,10 @@ def build_reciters(ctx: Ctx) -> list[dict]:
             src = r["audio"][sslug]
             dpath, durl = f"en/reciters/{rslug}/{sslug}", f"{SITE}/en/reciters/{rslug}/{sslug}/"
             others = [x["slug"] for x in ctx.reg["reciters"] if sslug in x["surah_pages"] and x["slug"] != rslug]
+            # Audit Dec 25 (H1): a page-specific window of six instead of the same full list on every page.
+            if len(others) > 6:
+                st = sum(ord(c) for c in dpath) % len(others)
+                others = [others[(st + i) % len(others)] for i in range(6)]
             juz = ctx.juz_text(s["number"])
             rev = ctx.revelation(sslug)
             other_links = " · ".join(f'<a href="/en/reciters/{o}/{sslug}/">Surah {esc(sn)} by {esc(ctx.rname(o))}</a>'
@@ -577,7 +581,17 @@ def build_reciters(ctx: Ctx) -> list[dict]:
             same = " · ".join(f'<a href="/en/reciters/{rslug}/{x}/">Surah {esc(ctx.sname(x))} by {esc(rn)}</a>'
                               for x in r["surah_pages"] if x != sslug)
             same = (same + " · " if same else "") + f'<a href="/en/reciters/{rslug}/">All recitations by {esc(rn)}</a>'
-            body = (f'<div class="box">{audio(src)}</div>'
+            # Audit Dec 25 (H1): pages for one surah by different reciters shared most of their text.
+            # Each one now carries what is true of this reciter only: the sourced bio line from the
+            # reciter page (Wikipedia, CC BY-SA), and where this recording is hosted. Nothing generated.
+            about = ""
+            if rslug in BIOS_EN:
+                btitle, btext = BIOS_EN[rslug]
+                burl = "https://en.wikipedia.org/wiki/" + btitle.replace(" ", "_")
+                about = (f'<section class="box rec-about"><h2>About {esc(rn)}</h2><p>{esc(btext)}</p>'
+                         f'<p class="rec-bio-src">Adapted from <a href="{esc(burl)}" rel="noopener">Wikipedia</a>, CC BY-SA 4.0. '
+                         f'This recording of Surah {esc(sn)} streams from mp3quran.net.</p></section>')
+            body = (f'<div class="box">{audio(src)}</div>' + about +
                     f'<section class="box" data-related="surah"><h2>Surah {esc(sn)} by other reciters</h2>'
                     f'<p>{other_links}</p></section>'
                     f'<section class="box" data-related="reciter"><h2>The Holy Quran recited by {esc(rn)}</h2>'

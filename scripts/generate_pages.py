@@ -576,6 +576,62 @@ VISIBLE_FAQ_AR_RE = re.compile(
     r'<section class="box"><h2>أسئلة شائعة</h2>.*?</section>', re.S)
 
 
+_RECITER_BIO_AR: dict | None = None
+
+
+def _load_reciter_bios_ar() -> dict:
+    """slug -> (bio text html, source line html) from each AR reciter page's own hero."""
+    global _RECITER_BIO_AR
+    if _RECITER_BIO_AR is None:
+        _RECITER_BIO_AR = {}
+        data = json.loads((ROOT / "scripts" / "data" / "pages.json").read_text(encoding="utf-8"))
+        for pg in data["pages"]:
+            m = re.fullmatch(r"reciters/([a-z0-9-]+)", pg["path"])
+            if not m:
+                continue
+            b = re.search(r'<p class="rec-bio">(.*?)</p><p class="rec-bio-src">(.*?)</p>', pg["main_html"], re.S)
+            n = re.search(r"<h1>القرآن الكريم بصوت (.*?)</h1>", pg["main_html"])
+            if b:
+                src = re.sub(r"\s*$", "", b.group(2))
+                _RECITER_BIO_AR[m.group(1)] = (b.group(1), src + "." if not src.endswith(".") else src,
+                                               n.group(1) if n else "")
+    return _RECITER_BIO_AR
+
+
+def reciter_bio_ar(slug: str):
+    v = _load_reciter_bios_ar().get(slug)
+    return (v[0], v[1]) if v else None
+
+
+def reciter_name_ar(slug: str) -> str:
+    v = _load_reciter_bios_ar().get(slug)
+    return v[2] if v else ""
+
+
+OTHER_RECITERS_SHOWN = 6
+
+
+def pick_others(links: list, key: str, n: int = OTHER_RECITERS_SHOWN) -> list:
+    """A fixed, page-specific window of n links (audit Dec 25, H1). The full list of up to 41
+    reciters was the same block on every page of a surah; each page now links its own six, so
+    together the pages still link every reciter, and the surah hub keeps the complete list."""
+    if len(links) <= n:
+        return links
+    start = sum(ord(c) for c in key) % len(links)
+    return [links[(start + i) % len(links)] for i in range(n)]
+
+
+def cap_other_reciters(main_html: str, path: str) -> str:
+    m = re.search(r'(<section class="box" data-related="surah"><h2>[^<]*</h2><p>)(.*?)(</p>)', main_html, re.S)
+    if not m:
+        return main_html
+    parts = [x for x in m.group(2).split(" · ") if x.strip()]
+    tail = [x for x in parts if "/surahs/" in x and "/reciters/" not in x]
+    reciters = [x for x in parts if "/reciters/" in x]
+    kept = pick_others(reciters, path) + tail
+    return main_html[:m.start(2)] + " · ".join(kept) + main_html[m.end(2):]
+
+
 def slim_reciter_surah(main_html: str, page: dict, en: bool) -> str:
     """Reciter×surah pages focus on the recitation itself. The surah hub is
     the primary place for surah facts, text and fadl, so the repeated
@@ -612,6 +668,18 @@ def slim_reciter_surah(main_html: str, page: dict, en: bool) -> str:
         return f"</h1><p>{kept}{hub}</p>"
 
     main_html = re.sub(r"</h1><p>(.*?)</p>", trim_intro, main_html, count=1, flags=re.S)
+    # Audit Dec 25 (H1): pages for one surah by different reciters shared most of their text. Each
+    # one now carries what is true of this reciter only: the sourced bio from the reciter's own page
+    # (Wikipedia, CC BY-SA, with its credit line) and where this recording is hosted. Nothing generated.
+    if not en:
+        rslug = page["path"].split("/")[1]
+        bio = reciter_bio_ar(rslug)
+        if bio and 'class="box rec-about"' not in main_html:
+            text, src = bio
+            about = (f'<section class="box rec-about"><h2>عن الشيخ {esc(reciter_name_ar(rslug))}</h2><p>{text}</p>'
+                     f'<p class="rec-bio-src">{src} وتلاوة سورة {esc(surah["name"])} دي مسموعة من mp3quran.net.</p></section>')
+            main_html = re.sub(r'(<section class="box" data-related=)', about + r'\1', main_html, count=1)
+    main_html = cap_other_reciters(main_html, page["path"])
     main_html = FACTS_RE.sub("", main_html, count=1)
     main_html = VISIBLE_FAQ_AR_RE.sub("", main_html, count=1)
     main_html = PLAYER_NOTE_RE.sub("", main_html, count=1)
