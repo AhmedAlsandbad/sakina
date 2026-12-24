@@ -2302,8 +2302,10 @@ async function mountMushafPage(host, number, request) {
     const svg = validatePage(text);
     host.replaceChildren(svg);
     if (number === currentPage) try {
-      let s0 = 999, a0 = 999;
-      svg.querySelectorAll(".ayahPolygon").forEach(pg => { const sv = +pg.getAttribute("surah"), av = +pg.getAttribute("ayah"); if (sv && av && (sv < s0 || (sv === s0 && av < a0))) { s0 = sv; a0 = av; } });
+      /* the surah picked in the list wins when it is on the page (page 293 opens Al-Kahf, not the end of Al-Isra) */
+      const first = {}; svg.querySelectorAll(".ayahPolygon").forEach(pg => { const sv = +pg.getAttribute("surah"), av = +pg.getAttribute("ayah"); if (sv && av && !(first[sv] <= av)) first[sv] = av; });
+      const keys = Object.keys(first).map(Number).sort((x, y) => x - y), pick = +readingSelect.value;
+      const s0 = first[pick] ? pick : (keys[0] || 999), a0 = first[s0] || 999;
       if (s0 < 999) store.set("lastRead", { s: s0, a: a0, p: number, t: Date.now() });
     } catch (_) {}
     requestAnimationFrame(() => { if (number > 2 || !svg.isConnected) return; try {

@@ -1868,7 +1868,7 @@ html[dir=ltr] .q-open-go{transform:scaleX(-1)}
 
 /* Reading mode: only the page, with a small bar for the way out, the page number, size and «تهجّد». */
 .read-focus-btn[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink)}
-html.read-focus header.top,html.read-focus #dock,html.read-focus footer,html.read-focus #v-quran>.sh,html.read-focus #v-quran>.q-intro,html.read-focus #v-quran>#hubClips,html.read-focus #qReading>.hint,html.read-focus #qReading .reading-controls,html.read-focus .tabs-bottom,html.read-focus #prayerBar,html.read-focus #sakinaContinue{display:none!important}
+html.read-focus header.top,html.read-focus #dock,html.read-focus footer,html.read-focus #v-quran>.sh,html.read-focus #v-quran>.q-intro,html.read-focus #v-quran>#hubClips,html.read-focus #qReading>.hint,html.read-focus #qReading .reading-controls,html.read-focus .tabs-bottom,html.read-focus #prayerBar,html.read-focus #sakinaContinue,html.read-focus main>section:not(#v-quran),html.read-focus .why-sakina,html.read-focus .brand-intro{display:none!important}
 html.read-focus body{padding-bottom:0!important}
 html.read-focus #qReading{padding-top:64px}
 .read-bar{position:fixed;z-index:60;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid var(--rule);box-shadow:0 10px 30px -14px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
@@ -1883,10 +1883,11 @@ html.read-focus #qReading{padding-top:64px}
 @keyframes rbIn{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translateX(-50%)}}
 
 /* «تهجّد» (his theme sheet): a warm dark only while reading, never a theme to pick on day one. */
-html.tahajjud{--night:#0b0a08;--panel:#16130e;--panel-2:#1e1a13;--rule:#2e281d;--ink:#d9cdb6;--dim:#9c9078;--gold:#c79e5f;--gold-2:#e4c48c;--gold-hi:#e4c48c;--gold-ink:#1a140a;color-scheme:dark}
+html:root.tahajjud{--night:#0b0a08;--panel:#16130e;--panel-2:#1e1a13;--rule:#2e281d;--ink:#d9cdb6;--dim:#9c9078;--gold:#c79e5f;--gold-2:#e4c48c;--gold-hi:#e4c48c;--gold-ink:#1a140a;color-scheme:dark}
 html.tahajjud body{background:#0b0a08}
 html.tahajjud #qReading .mushaf-page{--pp1:#17130d!important;--pp2:#100d09!important;border-color:#4f4129!important}
-html.tahajjud #qReading .mushaf-art{filter:invert(.86) sepia(.35) hue-rotate(180deg) brightness(.95)}
+html.tahajjud #qReading .mushaf-sheet,html.tahajjud #qReading .mushaf-art-host{background:#15120c!important;box-shadow:none!important}
+html.tahajjud #qReading .mushaf-art{filter:invert(.86) sepia(.45) brightness(.92)}
 html.tahajjud #qReading .mushaf-number{color:var(--dim)}
 body #v-quran>.q-open{order:1}
 /* The radio set's entrance (his note: make it attractive): it tips up like a lid opening, settles
