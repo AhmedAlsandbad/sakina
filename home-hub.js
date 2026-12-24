@@ -206,12 +206,16 @@
     names.innerHTML = '<span class="tn tn-prev"></span><span class="tn tn-cur"></span><span class="tn tn-next"></span>';
     dial.appendChild(names);
     var panel = document.createElement("div"); panel.className = "tuner-panel"; panel.setAttribute("role", "group"); panel.setAttribute("aria-label", "أدوات الإذاعة");
-    panel.innerHTML = '<button type="button" data-tp="fav" aria-pressed="false">تثبيت</button><button type="button" data-tp="share">مشاركة</button><button type="button" data-tp="timer">مؤقت</button>';
+    /* Dec 24 (his ask): the tools get icons and a pressed look; pinned and timer show when they're on. */
+    var IC = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
+    panel.innerHTML = '<button type="button" data-tp="fav" aria-pressed="false">' + IC('<path d="M12 17v5M8 3h8l-1 6 3 4H6l3-4z"/>') + '<span>تثبيت</span></button>' +
+      '<button type="button" data-tp="share">' + IC('<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/>') + '<span>مشاركة</span></button>' +
+      '<button type="button" data-tp="timer" aria-pressed="false">' + IC('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>') + '<span>مؤقت</span></button>';
     dial.insertAdjacentElement("afterend", panel);
     var air = document.createElement("div"); air.className = "on-air"; air.id = "onAir";
-    air.innerHTML = '<div class="oa-copy"><span class="oa-kick"><i class="oa-dot" aria-hidden="true"></i><b>على الهواء</b><span class="oa-count" hidden></span></span><span class="oa-title"></span><small class="oa-sub"></small></div><button type="button" class="oa-go">استمع مباشرًا</button>';
+    air.innerHTML = '<span class="oa-art" aria-hidden="true"></span><div class="oa-copy"><span class="oa-kick"><i class="oa-dot" aria-hidden="true"></i><b>على الهواء</b><span class="oa-count" hidden></span></span><span class="oa-title"></span><small class="oa-sub"></small></div><button type="button" class="oa-go">استمع مباشرًا</button>';
     var head = document.getElementById("stationsHeading"); (head || dial).insertAdjacentElement(head ? "afterend" : "beforebegin", air);
-    var focusCard = null;
+    var focusCard = null, lastFocus = null;
     function nameOf(c) { var h = c && c.querySelector("h3"); return h ? h.textContent.trim() : ""; }
     function stOf(c) { var b = c && c.querySelector("[data-st]"); return b ? b.dataset.st : ""; }
     function playing() { var i = app.info(); var k = i.item && i.item.key || ""; return k.indexOf("st:") === 0 && i.playing ? k.slice(3) : ""; }
@@ -258,7 +262,14 @@
         names.querySelector(".tn-cur").textContent = nameOf(best);
         names.querySelector(".tn-next").textContent = nameOf(kids[i + 1]);
         var fb = best.querySelector(".fav-btn"), fp = panel.querySelector('[data-tp="fav"]');
-        if (fb) { var pr = fb.getAttribute("aria-pressed") === "true"; fp.setAttribute("aria-pressed", String(pr)); fp.textContent = pr ? "مثبّتة" : "تثبيت"; }
+        if (fb) { var pr = fb.getAttribute("aria-pressed") === "true"; fp.setAttribute("aria-pressed", String(pr)); fp.querySelector("span").textContent = pr ? "مثبّتة" : "تثبيت"; }
+        var sb = document.getElementById("sleepBtn"), tp = panel.querySelector('[data-tp="timer"]'), son = !!(sb && sb.classList.contains("on"));
+        tp.setAttribute("aria-pressed", String(son)); tp.querySelector("span").textContent = son ? ((document.getElementById("sleepTxt") || {}).textContent || "مؤقت") : "مؤقت";
+        /* the needle settles with a small spring and the new name fades in, each time the station under it changes */
+        if (best !== lastFocus) {
+          lastFocus = best; dial.dataset.st = stOf(best); air.dataset.st = stOf(best);
+          dial.classList.remove("tick"); void dial.offsetWidth; dial.classList.add("tick");
+        }
         paintAir();
       }
       /* moving bars on the playing card, and the needle glows while a station plays */
@@ -270,6 +281,8 @@
     addEventListener("resize", ask, { passive: true });
     new MutationObserver(ask).observe(row, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "aria-pressed", "hidden"], characterData: true });
     app.onChange(ask);
+    document.addEventListener("sakina:sleepchange", ask);
+    var sbtn = document.getElementById("sleepBtn"); if (sbtn) new MutationObserver(ask).observe(sbtn, { attributes: true, attributeFilter: ["class"] });
     mark();
   })();
 
