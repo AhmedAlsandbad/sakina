@@ -2256,3 +2256,37 @@ html[dir="rtl"] .friday-kahf i,[dir="rtl"] .friday-kahf i{background:linear-grad
 .friday-sunan q{font-family:var(--f-naskh,"Amiri",serif);font-size:1.02rem;line-height:1.7;color:var(--ink);quotes:"«" "»"}
 .friday-sunan small{color:var(--dim);font-size:.74rem}
 .friday-details>summary{list-style:none}.friday-details>summary::-webkit-details-marker{display:none}
+
+/* Dec 24 evening (his asks after seeing Friday on his iPhone): a tap never changes the scene, the
+   headline words show with no dark boxes behind them on iPhone, the bakhoor smoke is clearly
+   visible and rises from a drawn mabkhara on the hill (clear of the prayer cards), Friday gets a
+   warm glow behind the mosque and a faint gold star pattern in the sky, and the scene is shorter on
+   phones so there's no empty band between the buttons and the hills. */
+html .scene,html .scene-art .sun{cursor:default}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) .scene .scene-title.reveal .w{animation:scWord2 .55s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i) * 90ms)}
+}
+@keyframes scWord2{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:560px){html .scene{min-height:330px}}
+.scene.jumuah::before{mix-blend-mode:normal;background:radial-gradient(70% 45% at 62% 96%,rgba(246,190,105,.42),transparent 70%),radial-gradient(90% 60% at 50% 0%,rgba(255,214,150,.10),transparent 70%);transition:opacity 1s}
+.scene.jumuah{--fri-star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23ffe3a8' stroke-width='1'%3E%3Cpath d='M30 6l7 17 17 7-17 7-7 17-7-17-17-7 17-7z'/%3E%3Cpath d='M30 14l11 5 5 11-5 11-11 5-11-5-5-11 5-11z'/%3E%3C/svg%3E")}
+html .sc-bakhoor{inset-block-end:98px!important;inset-inline-start:auto!important;inset-inline-end:26px;width:44px;height:150px}
+html .sc-bakhoor::after{bottom:-4px!important;width:34px!important;height:40px!important;margin-left:-17px!important;border-radius:0!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f6d78f'/%3E%3Cstop offset='1' stop-color='%23a8742d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M20 3l3 5h-6z' fill='url%28%23g%29'/%3E%3Cpath d='M11 18c0-6 4-10 9-10s9 4 9 10z' fill='url%28%23g%29'/%3E%3Ccircle cx='16' cy='14' r='1.3' fill='%235a3a12'/%3E%3Ccircle cx='20' cy='12.5' r='1.3' fill='%235a3a12'/%3E%3Ccircle cx='24' cy='14' r='1.3' fill='%235a3a12'/%3E%3Crect x='9' y='18' width='22' height='4' rx='2' fill='url%28%23g%29'/%3E%3Cpath d='M12 22h16l-3 9H15z' fill='url%28%23g%29'/%3E%3Crect x='17' y='31' width='6' height='7' fill='url%28%23g%29'/%3E%3Cpath d='M11 44c0-4 4-6 9-6s9 2 9 6z' fill='url%28%23g%29'/%3E%3C/svg%3E") center/contain no-repeat!important;box-shadow:none!important;filter:drop-shadow(0 0 8px rgba(255,190,110,.6))}
+html .sc-bakhoor i{bottom:34px!important;width:22px!important;height:104px!important;margin-left:-11px!important;opacity:.7!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 120' fill='none' stroke='%23fff6e6' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M15 118c-9-12 9-20 0-33s9-20 0-33 9-20 0-33 4-10 2-15'/%3E%3C/svg%3E") center bottom/contain no-repeat!important;filter:drop-shadow(0 0 3px rgba(255,240,220,.55))}
+html .sc-bakhoor i:nth-child(2){left:28%!important;height:82px!important;opacity:.55!important}
+html .sc-bakhoor i:nth-child(3){left:72%!important;height:92px!important;opacity:.5!important}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) .sc-bakhoor i{animation:bakhoor2 6.5s ease-in-out infinite!important}
+  html:not([data-motion="reduce"]) .sc-bakhoor i:nth-child(2){animation-delay:-2.2s!important;animation-duration:7.5s!important}
+  html:not([data-motion="reduce"]) .sc-bakhoor i:nth-child(3){animation-delay:-4.3s!important;animation-duration:8.5s!important}
+}
+@keyframes bakhoor2{0%{transform:translateY(6px) scaleX(.85);opacity:0}20%{opacity:.75}65%{opacity:.5}100%{transform:translateY(-40px) scaleX(1.3) skewX(-6deg);opacity:0}}
+.sc-fri-stars{position:absolute;inset:0 0 45% 0;z-index:-1;pointer-events:none;opacity:.10;background:var(--fri-star) 0 0/56px 56px repeat;-webkit-mask:linear-gradient(180deg,#000,transparent);mask:linear-gradient(180deg,#000,transparent)}
+.sc-fri-stars[hidden]{display:none}
+/* The radio button in the scene says it's connecting, with a turning ring, the moment it's tapped. */
+html .scene .pill.loading svg{opacity:.35}
+html .scene .pill.loading{position:relative}
+html .scene .pill.loading::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-inline-end-color:transparent;flex:none;order:-1}
+@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .scene .pill.loading::before{animation:pillSpin .8s linear infinite}}
+@keyframes pillSpin{to{transform:rotate(360deg)}}
+html .scene .pill.loading>svg{display:none}

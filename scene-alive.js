@@ -1,7 +1,7 @@
 /* Home scene, alive (Dec 24, his pick: all five ideas). Loaded by home-hub.js (Arabic) and
    en-home.js (English). The sky itself, its colours, birds and stars stay as they are.
    1. The headline follows the time of day, its words appearing one after another.
-   2. The sun and the moon sit where the clock puts them; a tap on them shows the next prayer.
+   2. The sun and the moon sit where the clock puts them.
    3. The hills and clouds move a little with scrolling and, where the phone allows it without
       asking, with tilting (never a permission prompt).
    4. The two buttons continue what you were doing: the radio you were listening to, the surah
@@ -53,12 +53,14 @@
     if (T.Maghrib == null) return "";
     return wd === "Fri" && n < T.Maghrib ? "day" : wd === "Thu" && n >= T.Maghrib ? "eve" : "";
   }
-  var smoke = null;
+  var smoke = null, stars = null;
   function friday() {
     var j = jumuah(), de = document.documentElement;
     de.classList.toggle("jumuah", !!j); sc.classList.toggle("jumuah", !!j);
     if (j && !smoke) { smoke = document.createElement("span"); smoke.className = "sc-bakhoor"; smoke.setAttribute("aria-hidden", "true"); smoke.innerHTML = "<i></i><i></i><i></i>"; sc.insertBefore(smoke, sc.firstChild.nextSibling); }
     if (smoke) smoke.hidden = !j;
+    if (j && !stars) { stars = document.createElement("span"); stars.className = "sc-fri-stars"; stars.setAttribute("aria-hidden", "true"); sc.insertBefore(stars, smoke); }
+    if (stars) stars.hidden = !j;
     return j;
   }
   var title = sc.querySelector(".scene-title"), shown = "";
@@ -103,19 +105,7 @@
     sc.style.setProperty("--sx", Math.round(-50 + f * 250) + "px");
     sc.style.setProperty("--sy", Math.round(92 - Math.sin(Math.PI * f) * 128) + "px");
   }
-  var tip = null, tipT = 0;
-  sc.addEventListener("click", function (e) {
-    var s = e.target.closest && e.target.closest(".sun"); if (!s) return;
-    e.stopPropagation();
-    var nx = document.getElementById("scNextTx"), text = nx ? nx.textContent.trim() : "";
-    if (!text) return;
-    if (!tip) { tip = document.createElement("span"); tip.className = "sun-tip"; tip.setAttribute("role", "status"); sc.appendChild(tip); }
-    tip.textContent = text;
-    var r = s.getBoundingClientRect(), b = sc.getBoundingClientRect();
-    tip.style.left = Math.max(8, Math.min(b.width - 180, r.left - b.left + r.width / 2 - 90)) + "px";
-    tip.style.top = Math.max(8, r.bottom - b.top + 4) + "px";
-    tip.classList.add("on"); clearTimeout(tipT); tipT = setTimeout(function () { tip.classList.remove("on"); }, 3600);
-  }, true);
+  /* Dec 24 (his ask): no tap changes the scene, so the sun and moon show nothing on a tap. */
 
   /* 3. A little tilt, only where no permission is asked (iPhone asks, so it keeps the scroll movement). */
   if (!still() && "DeviceOrientationEvent" in window && typeof DeviceOrientationEvent.requestPermission !== "function") {
@@ -131,14 +121,30 @@
   function buttons() {
     var hero = document.getElementById("hero"), lt = document.getElementById("sceneListenTx");
     var playing = hero && hero.classList.contains("playing");
-    if (lt && !playing && read("lastStation")) lt.textContent = EN ? "Continue the radio" : "كمّل الإذاعة";
+    if (lt && !playing && read("lastStation") && document.documentElement.dataset.player !== "loading") lt.textContent = EN ? "Continue the radio" : "كمّل الإذاعة";
     var lr = read("lastRead"), a = sc.querySelector(".scene-acts .pill-ghost");
-    if (!a || !lr || !lr.s || Date.now() - (lr.t || 0) > 30 * 864e5) return;
+    if (!a) return;
+    if (!a.dataset.href0) a.dataset.href0 = a.getAttribute("href") || "";
+    /* Friday (his ask): from Thursday's Maghrib the second button is Surah al-Kahf, and «كمّل الكهف 13»
+       when the last reading was in al-Kahf. It goes back to the mushaf after Friday's Maghrib. */
+    if (jumuah()) {
+      var inKahf = lr && lr.s === 18 && lr.a > 1 && lr.a < 110 && Date.now() - (lr.t || 0) < 2 * 864e5;
+      var base = EN ? "/en/surahs/al-kahf/" : "/surahs/al-kahf/";
+      a.setAttribute("href", base + (inKahf ? "#ayah-" + lr.a : ""));
+      setLabel(a, EN ? (inKahf ? "Continue al-Kahf " + lr.a : "Surah al-Kahf") : (inKahf ? "كمّل الكهف " + ard(lr.a) : "سورة الكهف"),
+        EN ? (inKahf ? "Continue Surah al-Kahf from ayah " + lr.a : "Read Surah al-Kahf") : (inKahf ? "كمّل سورة الكهف من الآية " + ard(lr.a) : "اقرأ سورة الكهف"));
+      return;
+    }
+    if (a.getAttribute("href") !== a.dataset.href0) a.setAttribute("href", a.dataset.href0);
+    if (!lr || !lr.s || Date.now() - (lr.t || 0) > 30 * 864e5) { setLabel(a, EN ? "Open the Quran" : "افتح المصحف", ""); return; }
     var name = (window.sakinaSurahName && window.sakinaSurahName(lr.s)) || "";
     var label = EN ? "Continue reading" : (name ? "كمّل " + name + (lr.a > 1 ? " " + ard(lr.a) : "") : "كمّل القراءة");
+    setLabel(a, label, EN ? "Continue reading where you stopped" : (name ? "كمّل سورة " + name + (lr.a > 1 ? " من الآية " + ard(lr.a) : "") : "كمّل القراءة"));
+  }
+  function setLabel(a, label, aria) {
     var tn = null; a.childNodes.forEach(function (c) { if (c.nodeType === 3 && c.textContent.trim()) tn = c; });
-    if (tn) tn.textContent = label; else a.appendChild(document.createTextNode(label));
-    a.setAttribute("aria-label", EN ? "Continue reading where you stopped" : (name ? "كمّل سورة " + name + (lr.a > 1 ? " من الآية " + ard(lr.a) : "") : "كمّل القراءة"));
+    if (tn) { if (tn.textContent !== label) tn.textContent = label; } else a.appendChild(document.createTextNode(label));
+    if (aria) a.setAttribute("aria-label", aria); else a.removeAttribute("aria-label");
   }
 
   /* 5. The next prayer's ring and the glow when a prayer comes. */
@@ -166,5 +172,5 @@
   var hero = document.getElementById("hero");
   if (hero) new MutationObserver(buttons).observe(hero, { attributes: true, attributeFilter: ["class"] });
   var ht = document.getElementById("heroTitle"); if (ht) new MutationObserver(buttons).observe(ht, { subtree: true, childList: true, characterData: true });
-  setInterval(function () { if (!document.hidden) { place(); ring(); headline(); } }, 30000);
+  setInterval(function () { if (!document.hidden) { place(); ring(); headline(); buttons(); } }, 30000);
 })();

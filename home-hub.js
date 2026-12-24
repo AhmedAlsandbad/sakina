@@ -146,13 +146,11 @@
       })();
       if (app && app.track) app.track("scene_tour");
     }
-    sc.addEventListener("click", function (e) { if (e.target.closest("a,button,input,label")) return; tour(); });
+    /* Dec 24 (his ask): a tap no longer changes the scene; the sky follows the prayer times by itself. */
     if (!still) {
       var raf = 0, px = 0, py = 0;
       var put = function () { raf = 0; sc.style.setProperty("--px", px.toFixed(3)); sc.style.setProperty("--py", py.toFixed(3)); };
       var ask = function () { if (!raf) raf = requestAnimationFrame(put); };
-      sc.addEventListener("pointermove", function (e) { var r = sc.getBoundingClientRect(); px = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - .5) * 2)); ask(); }, { passive: true });
-      sc.addEventListener("pointerleave", function () { px = 0; ask(); }, { passive: true });
       addEventListener("scroll", function () { py = Math.max(0, Math.min(1, scrollY / 420)); ask(); }, { passive: true });
       setInterval(function () { if (!document.hidden && Math.random() < .5) shoot(); }, 18000);
     }
@@ -176,13 +174,16 @@
         if (title && tx.textContent !== title.textContent) tx.textContent = title.textContent;
         now.setAttribute("aria-label", (on ? "إيقاف " : "تشغيل ") + tx.textContent);
       }
-      if (lt) lt.textContent = on ? "إيقاف الإذاعة" : "استمع للإذاعة";
+      var busy = !on && document.documentElement.dataset.player === "loading" && btn && btn.getAttribute("aria-busy") === "true";
+      if (lt) lt.textContent = on ? "إيقاف الإذاعة" : busy ? "بيتصل…" : "استمع للإذاعة";
+      var slp = document.getElementById("sceneListen"); if (slp) slp.classList.toggle("loading", !!busy);
       var lsv = lt && lt.previousElementSibling; if (lsv && lsv.tagName.toLowerCase() === "svg") lsv.innerHTML = on ? '<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>' : '<path d="M7 5v14l11.5-7z"/>';
     }
     if (hero) {
       radio();
       new MutationObserver(radio).observe(hero, { attributes: true, attributeFilter: ["class"] });
       if (title) new MutationObserver(radio).observe(title, { subtree: true, childList: true, characterData: true });
+      if (btn) new MutationObserver(radio).observe(btn, { attributes: true, attributeFilter: ["aria-busy"] });
     }
     /* Dec 24: the radio set shows under the stations while a station plays; from the sky's button,
        bring it into view once it starts, so the tap visibly turns the radio on. */
@@ -406,4 +407,4 @@
 })();
 
 /* Dec 24: the home scene, alive (headline by time, sun and moon by the clock, tilt, continue buttons, prayer ring). */
-(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=d9c13c15"; s.defer = true; document.head.appendChild(s); })();
+(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=e20c8186"; s.defer = true; document.head.appendChild(s); })();
