@@ -3,6 +3,8 @@
 (() => {
   // English pages (<html lang="en">, under /en/) use the same runtime with English labels and Latin digits.
   const EN = document.documentElement.lang === "en", L = (ar, en) => EN ? en : ar;
+  /* iPhone Safari only shows :active press styles when the page has a touch listener. */
+  document.addEventListener("touchstart", () => {}, { passive: true });
   const SITE_NAME = L("سكينة قرآن", "Sakina Quran");
   const AR = "٠١٢٣٤٥٦٧٨٩", ard = s => EN ? String(s) : String(s).replace(/\d/g, d => AR[d]);
   // Same localStorage cache as app-core.js getJSON ("sakina:" + key -> {t, d}), so subpages and the app share it.
