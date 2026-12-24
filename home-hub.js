@@ -319,6 +319,33 @@
       else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); var b = focusCard && focusCard.querySelector("[data-st]"); if (b) b.click(); }
     });
     row.addEventListener("scroll", ask, { passive: true });
+    /* Dec 24 (his ask: the dial still looked static): the needle leans with the movement and
+       springs back when it stops, a soft light passes over the ticks now and then while the dial
+       is on screen, the ticks nudge once the first time it's seen to show they move, and the
+       panel buttons light up where they're pressed. All still with reduced motion. */
+    var calm = function () { return document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches; };
+    var lastSL = row.scrollLeft, lastT = 0, leanT = 0;
+    row.addEventListener("scroll", function () {
+      if (calm()) return;
+      var now = performance.now(), dt = Math.max(16, now - lastT), v = (row.scrollLeft - lastSL) / dt;
+      lastSL = row.scrollLeft; lastT = now;
+      dial.style.setProperty("--lean", Math.max(-14, Math.min(14, v * -9)).toFixed(1) + "deg");
+      clearTimeout(leanT); leanT = setTimeout(function () { dial.style.setProperty("--lean", "0deg"); }, 120);
+    }, { passive: true });
+    var seen = false, onScreen = false;
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
+      onScreen = es[0].isIntersecting;
+      if (onScreen && !seen && !calm()) { seen = true; setTimeout(function () { dial.classList.remove("nudge"); void dial.offsetWidth; dial.classList.add("nudge"); }, 500); }
+    }, { threshold: .6 }).observe(dial);
+    setInterval(function () {
+      if (calm() || !onScreen || document.hidden || dial.classList.contains("grab")) return;
+      dial.classList.remove("shine"); void dial.offsetWidth; dial.classList.add("shine");
+    }, 7000);
+    panel.addEventListener("pointerdown", function (e) {
+      var b = e.target.closest("button"); if (!b) return; var r = b.getBoundingClientRect();
+      b.style.setProperty("--rx", (e.clientX - r.left) + "px"); b.style.setProperty("--ry", (e.clientY - r.top) + "px");
+      b.classList.add("pressed"); setTimeout(function () { b.classList.remove("pressed"); }, 160);
+    });
     addEventListener("resize", ask, { passive: true });
     new MutationObserver(ask).observe(row, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "aria-pressed", "hidden"], characterData: true });
     app.onChange(ask);
@@ -448,4 +475,4 @@
 })();
 
 /* Dec 24: the home scene, alive (headline by time, sun and moon by the clock, tilt, continue buttons, prayer ring). */
-(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=aead7280"; s.defer = true; document.head.appendChild(s); })();
+(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=e0067663"; s.defer = true; document.head.appendChild(s); })();
