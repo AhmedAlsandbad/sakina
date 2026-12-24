@@ -126,7 +126,7 @@
   async function loadImsakiya() {
     if (!imsakBox) return;
     const k = key, cfg = CITIES[k];
-    imsakBox.innerHTML = `<p class="muted">${T("جارٍ تحميل إمساكية " + cfg.name + "…", "Loading the " + cfg.nameEn + " timetable…")}</p>`;
+    if (!imsakBox.querySelector("table") || k !== "dubai") imsakBox.innerHTML = `<p class="muted">${T("جارٍ تحميل إمساكية " + cfg.name + "…", "Loading the " + cfg.nameEn + " timetable…")}</p>`;
     try {
       let days = imsakCache[k];
       if (!days) {
@@ -143,7 +143,7 @@
         const isToday = g && g.date === todayIso;
         return `<tr${isToday ? ' class="rm-now" aria-current="date"' : ""}><th scope="row">${ar(h ? +h.day : "")}<small>${dayLabel(dmy(g && g.date))}</small></th><td>${to12(t.Imsak)}</td><td>${to12(t.Fajr)}</td><td>${to12(t.Maghrib)}</td><td>${to12(t.Isha)}</td></tr>`;
       }).join("");
-      imsakBox.innerHTML = `<div class="rm-imsak-wrap"><table class="rm-imsak-table"><caption>${T("إمساكية رمضان " + ar(RM_YEAR) + " هـ في " + cfg.name, "Ramadan " + RM_YEAR + " AH timetable for " + cfg.nameEn)}</caption>`
+      imsakBox.innerHTML = `<div class="rm-imsak-wrap"><table class="rm-imsak-table"><caption>${T("إمساكية رمضان 2027 (" + ar(RM_YEAR) + " هـ) في " + cfg.name, "Ramadan 2027 (" + RM_YEAR + " AH) timetable for " + cfg.nameEn)}</caption>`
         + `<thead><tr><th scope="col">${T("رمضان", "Day")}</th><th scope="col">${T("الإمساك", "Imsak")}</th><th scope="col">${T("الفجر", "Fajr")}</th><th scope="col">${T("الإفطار", "Iftar")}</th><th scope="col">${T("العشاء", "Isha")}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
     } catch (e) {
       if (k !== key) return;

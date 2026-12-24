@@ -159,6 +159,39 @@ def block(stored: dict, meta: dict, en: bool) -> str:
     return f'<div class="rm-city-cards">{cards}</div>{expected_line(latest, en)}'
 
 
+IMSAK_SLOT = '<div id="rmImsak"></div>'
+IMSAK_CITY = "dubai"  # the page's default city in ramadan.js
+
+
+def imsak_table(days: list, meta: dict, en: bool) -> str:
+    """The month table ramadan.js draws, printed into the HTML for the default city, so
+    Google and a first visit see it (Dec 24, his audit). ramadan.js swaps in the
+    chosen city's table once it runs."""
+    to12 = to12_en if en else prayer_render.to12
+    rows = []
+    for hday, dmy, imsak, fajr, maghrib, isha in days:
+        d, m, y = (int(x) for x in dmy.split("-"))
+        g = Date(y, m, d)
+        if en:
+            label = f"{WEEKDAY_EN[g.weekday()][:3]} {d} {GREG_EN[m - 1][:3]}"
+            num = str(hday)
+        else:
+            label = f"{prayer_render.WEEKDAY_AR[g.weekday()]} {prayer_render.ard(d)} {prayer_render.GREG_AR[m - 1]}"
+            num = prayer_render.ard(hday)
+        rows.append(f'<tr><th scope="row">{num}<small>{html.escape(label)}</small></th>'
+                    f'<td>{to12(imsak)}</td><td>{to12(fajr)}</td><td>{to12(maghrib)}</td><td>{to12(isha)}</td></tr>')
+    if en:
+        cap = f"Ramadan 2027 (1448 AH) timetable for {meta['city_en']}"
+        head = ("Day", "Imsak", "Fajr", "Iftar", "Isha")
+    else:
+        cap = f"إمساكية رمضان 2027 (١٤٤٨ هـ) في {meta['name_ar']}"
+        head = ("رمضان", "الإمساك", "الفجر", "الإفطار", "العشاء")
+    ths = "".join(f'<th scope="col">{h}</th>' for h in head)
+    return (f'<div id="rmImsak"><div class="rm-imsak-wrap"><table class="rm-imsak-table">'
+            f'<caption>{html.escape(cap)}</caption><thead><tr>{ths}</tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table></div></div>')
+
+
 def apply(data: dict, en_pages: list[dict]) -> list[str]:
     """Fill the placeholder on the Arabic and English Ramadan pages; return problems."""
     stored = prayer_render.load()
@@ -168,6 +201,10 @@ def apply(data: dict, en_pages: list[dict]) -> list[str]:
     if len(targets) != 2:
         return [f"ramadan_render: expected ar+en ramadan pages, found {len(targets)}"]
     meta = city_meta()
+    try:
+        month = json.loads((DATA / "ramadan-1448.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        month = {}
     for page, en in targets:
         if PLACEHOLDER not in page["main_html"]:
             errors.append(f"{page['path']}: {PLACEHOLDER} placeholder not found")
@@ -180,4 +217,7 @@ def apply(data: dict, en_pages: list[dict]) -> list[str]:
                 page["sitemap"]["lastmod"] = lastmod
         else:  # no stored data: leave the live JS picker as the only source
             page["main_html"] = page["main_html"].replace(PLACEHOLDER, "", 1)
+        days = month.get(IMSAK_CITY)
+        if days and IMSAK_CITY in meta and IMSAK_SLOT in page["main_html"]:
+            page["main_html"] = page["main_html"].replace(IMSAK_SLOT, imsak_table(days, meta[IMSAK_CITY], en), 1)
     return errors

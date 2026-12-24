@@ -1646,8 +1646,8 @@ def build_misc(ctx: Ctx) -> list[dict]:
                                 462, 482, 503, 522, 542, 562, 582]))
     pages.append(make_page(
         ctx, path="en/ramadan", alt="ramadan",
-        title="Ramadan 1448 Timetable and Khatma Plan | Sakina",
-        description="Today's prayer times in Dubai, Cairo and Riyadh, the Ramadan 1448 timetable with imsak and iftar for every day, Ramadan adhkar and a khatma plan.",
+        title="Ramadan 2027 Timetable (1448 AH) and Khatma Plan | Sakina",
+        description="Ramadan 2027 (1448 AH) timetable for Dubai, Cairo and Riyadh: imsak, fajr, iftar and isha for every day, with today's prayer times, Ramadan adhkar and a khatma plan.",
         h1="Ramadan on Sakina",
         intro="<p>Today's prayer times, the Ramadan timetable for your city, a simple plan to finish the Quran in the month "
               "that keeps your progress on your device with no account, and Ramadan adhkar and duas.</p>",
@@ -1662,7 +1662,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
               '<div class="times" id="rmTimes"></div>'
               '<p class="muted">Times may differ by a minute or two from the official calendar or your local mosque.</p>'
               '<p><a id="rmCityLink" href="/en/prayer-times/dubai/">Full prayer times in Dubai</a></p></section>'
-              '<section class="box rm-imsak" id="rmImsakBox"><h2>Ramadan 1448 AH timetable</h2>'
+              '<section class="box rm-imsak" id="rmImsakBox"><h2>Ramadan 2027 timetable (1448 AH)</h2>'
               '<p class="muted">Ramadan is expected to begin on Monday 8 February 2027 by the Umm al-Qura calendar, '
               'subject to the moon sighting. Imsak is ten minutes before Fajr as a precaution; fasting begins at dawn. '
               'The table follows the city you picked above.</p><div id="rmImsak"></div></section>'
