@@ -1089,8 +1089,10 @@ INIT.radio = () => {
     </button>${favoriteButton("station", s.id, s.full)}</div>`).join("");
   $("#stations").onclick = e => { const f = e.target.closest("[data-fav-kind]"); if (f) { toggleFavorite(f.dataset.favKind, f.dataset.favId); const s = STATIONS.find(x => x.id === f.dataset.favId); if (s) f.outerHTML = favoriteButton("station", s.id, s.full); if (radioFavOnly) renderRadios(); return; } const b = e.target.closest("[data-st]"); if (!b) return;
     const s = STATIONS.find(x => x.id === b.dataset.st); store.set("lastStation", s.id);
+    const was = !!(P.cur && P.cur.key === "st:" + s.id && P.want);
     if (P.cur && P.cur.key === "st:" + s.id) toggle(); else play(stationItem(s));
-    window.scrollTo({ top: 0, behavior: scrollBehavior() }); };
+    /* Dec 24: the radio set now opens under the stations, so show it there instead of jumping to the top of the page. */
+    if (!was) { const hero = $("#hero"); let n = 0; (function wait() { if (hero && hero.classList.contains("playing")) { const r = hero.getBoundingClientRect(); if (r.bottom > innerHeight - 90 || r.top < 0) hero.scrollIntoView({ behavior: scrollBehavior(), block: "center" }); } else if (++n < 30) setTimeout(wait, 100); })(); } };
   enhanceHub();
   loadRadios();
   paint(P.state);
