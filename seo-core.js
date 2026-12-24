@@ -312,7 +312,7 @@
     s.defer = true;
     document.head.appendChild(s);
     const c = document.createElement("script");
-    c.src = "/season.js?v=cf214e11";
+    c.src = "/season.js?v=aeba36a5";
     c.defer = true;
     document.head.appendChild(c);
   }

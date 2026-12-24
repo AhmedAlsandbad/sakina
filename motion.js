@@ -68,6 +68,14 @@
     c.classList.add("mo-lit");
   }, { passive: true });
 
+  /* The page always ends above the player: the bottom space follows the dock's real height
+     (it changes with the player, the tabs and the phone), so the last lines and the footer
+     are never covered (Dec 24, his note). */
+  var dock = document.getElementById("dock") || document.querySelector(".seo-dock");
+  if (dock && "ResizeObserver" in window) new ResizeObserver(function () {
+    var h = dock.getBoundingClientRect().height; if (h > 20) de.style.setProperty("--dock-h", Math.round(h + 8) + "px");
+  }).observe(dock);
+
   /* 4. Player bar. */
   var cap = document.getElementById("capsule"), sheet = document.getElementById("sheet");
   if (cap) {

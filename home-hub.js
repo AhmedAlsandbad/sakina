@@ -73,6 +73,8 @@
        point the same link at that ayah instead. */
     var rr = document.getElementById("resumeRead"), last = store.get("lastRead", null);
     if (!rr || !last || !last.s || !last.a || !NAMES[last.s - 1]) return;
+    /* Nothing real to continue (opened al-Fatiha, ayah 1): no card (his screenshot, Dec 24). */
+    if (last.s === 1 && last.a <= 1) { var mp0 = store.get("mushafPage", 0); if (!(mp0 > 1)) rr.hidden = true; return; }
     rr.href = "/?quran=read#quran"; try { localStorage.setItem("sakina:readAt", JSON.stringify({ s: last.s, a: last.a })); } catch (e) {}
     var title = rr.querySelector(".rr-title"), meta = rr.querySelector(".rr-meta"), bar = rr.querySelector(".rr-bar i");
     if (title) title.innerHTML = 'كمّل سورة ' + esc(NAMES[last.s - 1]) + ' من الآية ' + ard(last.a);
@@ -342,6 +344,7 @@
     getJSON("https://api.alquran.cloud/v1/ayah/" + s + ":" + a + "/ar.muyassar", "tf" + s + ":" + a, 720).then(function (d) {
       var t = d && d.data && d.data.text; if (!t) return;
       var el = $("#ayahDayTafsir"); el.textContent = t; el.hidden = false;
+      var more = document.getElementById("ayahDayMore"); if (more) more.hidden = false;
     }).catch(function () {});
     $("#ayahDayPlay").onclick = function () {
       var b = this; b.disabled = true;
@@ -445,4 +448,4 @@
 })();
 
 /* Dec 24: the home scene, alive (headline by time, sun and moon by the clock, tilt, continue buttons, prayer ring). */
-(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=f5cc5ebe"; s.defer = true; document.head.appendChild(s); })();
+(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=aead7280"; s.defer = true; document.head.appendChild(s); })();
