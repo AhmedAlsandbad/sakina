@@ -1777,3 +1777,7 @@ html[data-theme="light"] #qReading .mushaf-page{--pp1:#fbf6e9;--pp2:#f4ebd5;--pp
 #v-adhkar #adhContent>.note{order:5}
 #v-adhkar #adhContent>.fs{order:6;align-self:flex-start;margin-top:12px}
 #v-adhkar #adhContent>.dz-toggle{order:7;margin-top:10px}
+/* Adhkar tab: the adhkar themselves first; the season card and the tasbih link after them. */
+#v-adhkar:not([hidden]){display:flex;flex-direction:column}
+#v-adhkar>*{order:2}
+#v-adhkar>.adh-disclosure{order:1}

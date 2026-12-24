@@ -2373,7 +2373,7 @@ async function loadTafsirText(surah, ayah) {
   const request = ++tafsirRequest, out = $("#tafsirText"), book = TAFSIR_BOOKS.find(b => b.id === tafsirBook);
   tafsirBooksBar();
   out.textContent = "جارٍ تحميل " + book.title + "…";
-  const head = "سورة " + surah + " · الآية " + ard(ayah) + " · ";
+  const head = "سورة " + ard(surah) + " · الآية " + ard(ayah) + " · ";
   try {
     let text = "";
     if (!book.qc) {
