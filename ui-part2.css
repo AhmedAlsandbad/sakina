@@ -2105,6 +2105,7 @@ html.tahajjud .tuner-panel{background:#100e0a;border-color:#6b5530}
    in the naskh face, the weekday and Gregorian date lighter beside it. Readable on every sky. */
 html .scene .scene-pill .hub-date{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:0 6px;text-shadow:0 1px 2px rgba(0,0,0,.28)}
 html .scene .scene-pill .hub-date svg{align-self:center}
+html #hubDate{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:0 6px}
 html .scene .scene-pill .hub-date .hd-h{font-family:var(--f-naskh,"Amiri",serif);font-weight:700;font-size:1.06em;letter-spacing:0;color:#fff6dc}
 html .scene .scene-pill .hub-date .hd-sep{opacity:.55}
 html .scene .scene-pill .hub-date .hd-g{font-weight:500;opacity:.88;font-size:.94em}
