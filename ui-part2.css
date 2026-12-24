@@ -2594,7 +2594,7 @@ html .fsn-ring circle{fill:none;stroke-width:3.6}
 html .fsn-ring .t{stroke:color-mix(in srgb,#c98a3a 24%,transparent)}
 html .fsn-ring .v{stroke:#b5762a;stroke-linecap:round;stroke-dasharray:var(--p,0) 100;transition:stroke-dasharray .6s var(--ease-out)}
 html .fsn-ring.full{color:#fff;background:#9a6220}html .fsn-ring.full .t{stroke:color-mix(in srgb,#fff 35%,transparent)}html .fsn-ring.full .v{stroke:#fff}
-html[data-theme="dark"] .fsn-ring{color:#e7b878}@media(prefers-color-scheme:dark){html:not([data-theme]) .fsn-ring{color:#e7b878}}
+html[data-theme="dark"] .fsn-ring{color:#e7b878}html[data-theme="dark"] .fsn-ring .v{stroke:#e0b45e}html[data-theme="dark"] .fsn-ring .t{stroke:color-mix(in srgb,#e0b45e 22%,transparent)}@media(prefers-color-scheme:dark){html:not([data-theme]) .fsn-ring{color:#e7b878}html:not([data-theme]) .fsn-ring .v{stroke:#e0b45e}html:not([data-theme]) .fsn-ring .t{stroke:color-mix(in srgb,#e0b45e 22%,transparent)}}
 html .fsn-strip{margin-top:var(--sp-2);border-top:1px solid color-mix(in srgb,var(--gold) 18%,var(--rule));padding-top:var(--sp-2)}
 html .fsn-label{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-2);margin:0 0 var(--sp-1);font-weight:600;font-size:.95rem;color:var(--ink)}
 html .fsn-hint{font-weight:400;font-size:.74rem;color:var(--dim)}
