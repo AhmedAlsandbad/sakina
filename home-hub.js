@@ -67,7 +67,7 @@
        point the same link at that ayah instead. */
     var rr = document.getElementById("resumeRead"), last = store.get("lastRead", null);
     if (!rr || !last || !last.s || !last.a || !NAMES[last.s - 1]) return;
-    rr.href = "/mushaf/?surah=" + last.s + "&ayah=" + last.a;
+    rr.href = "/?quran=read#quran"; try { localStorage.setItem("sakina:readAt", JSON.stringify({ s: last.s, a: last.a })); } catch (e) {}
     var title = rr.querySelector(".rr-title"), meta = rr.querySelector(".rr-meta"), bar = rr.querySelector(".rr-bar i");
     if (title) title.innerHTML = 'سورة ' + esc(NAMES[last.s - 1]) + ' · الآية ' + ard(last.a);
     if (meta) meta.textContent = 'السورة ' + ard(last.s) + ' من ١١٤';
@@ -189,9 +189,9 @@
     function mark() {
       raf = 0;
       dial.style.setProperty("--tune", (row.scrollLeft * -0.6).toFixed(1) + "px");
-      var r = row.getBoundingClientRect(), mid = r.left + r.width / 2, best = null, bd = 1e9;
+      var r = row.getBoundingClientRect(), rtl = getComputedStyle(row).direction === "rtl", edge = rtl ? r.right - 16 : r.left + 16, best = null, bd = 1e9;
       Array.prototype.forEach.call(row.children, function (c) {
-        var b = c.getBoundingClientRect(), d = Math.abs(b.left + b.width / 2 - mid);
+        var b = c.getBoundingClientRect(), d = Math.abs((rtl ? b.right : b.left) - edge);
         if (d < bd) { bd = d; best = c; }
       });
       Array.prototype.forEach.call(row.children, function (c) { c.classList.toggle("focus", c === best); });
@@ -301,6 +301,9 @@
         sp.hidden = !n; sp.textContent = n ? " · " + ard(n) + " " + word(n) : "";
       });
       var t = $("#stTotal"); if (t) { t.hidden = !total; t.textContent = total ? "· " + ard(total) + " " + word(total) : ""; }
+      /* Dec 24 (his ask): the playing station's count on the player too, not only on the home cards. */
+      var st = curStation(), n = st && counts ? (counts[st] || 0) : 0;
+      ["#capSub", "#shSub"].forEach(function (q) { var e = $(q); if (!e) return; if (n) e.dataset.live = "· " + ard(n) + " " + word(n); else delete e.dataset.live; });
     }
     function ping() {
       clearTimeout(timer);

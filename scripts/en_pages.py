@@ -107,7 +107,7 @@ def en_footer(shell: dict) -> str:
 
 def en_dock(shell: dict) -> str:
     dock = shell["dock"]
-    for nav, href, ar, en in (("radio", "/en/radio/", "الإذاعات", "Radio"), ("quran", "/en/quran/", "القرآن", "Quran"),
+    for nav, href, ar, en in (("radio", "/en/radio/", "الإذاعات", "Radio"), ("quran", "/en/quran/", "اقرأ واستمع", "Quran"),
                               ("ruqyah", "/en/ruqyah/", "الرقية", "Ruqyah"), ("adhkar", "/en/adhkar/", "الأذكار", "Adhkar"),
                               ("prayer", "/en/prayer-times/", "الصلاة", "Prayer")):
         dock, n = re.subn(r'<a href="[^"]*"(?: aria-label="[^"]*")? data-nav="' + nav + r'">(<svg.*?</svg>)'

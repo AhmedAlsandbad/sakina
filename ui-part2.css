@@ -1616,3 +1616,170 @@ html #sheet .live-badge{background:rgba(255,122,107,.18)!important;color:#ffb3a8
 html #sheet .chip{background:var(--sh-ic)!important;color:var(--sh-fg)!important;border-color:transparent!important}
 @media(prefers-reduced-motion:no-preference){html #sheet.playing .sheet-art img{animation:shBreath 6s ease-in-out infinite alternate}}
 @keyframes shBreath{from{transform:scale(1)}to{transform:scale(1.025)}}
+
+/* Dec 24 (his ask: «الاذاعات لسه مرصوصة تحت بعض بشكل مش حلو»): the radio page and the long
+   reciter-radio list on home become colour tiles in a grid, like a radio app, with a play
+   disc on each tile, a soft rise when they appear and moving bars on the one that plays. */
+.seo-content .grid:has(.station-card){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+@media(min-width:760px){.seo-content .grid:has(.station-card){grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+.seo-content .station-card{--tile:#7a5a2a;position:relative;display:flex!important;flex-direction:column;justify-content:flex-end;min-height:168px;padding:14px!important;border-radius:22px!important;overflow:hidden;border:1px solid color-mix(in srgb,var(--tile) 35%,var(--rule))!important;background:linear-gradient(165deg,color-mix(in srgb,var(--tile) 26%,var(--panel)) 0%,var(--panel) 78%)!important;box-shadow:0 10px 24px -18px var(--tile)}
+.seo-content .station-card::before{content:"";position:absolute;top:14px;inset-inline-start:14px;width:46px;height:46px;border-radius:14px;background:var(--tile);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.6 3.4 4.2-.6-.6 4.2L22 12l-3.4 2.6.6 4.2-4.2-.6L12 22l-2.6-3.4-4.2.6.6-4.2L2 12l3.4-2.6-.6-4.2 4.2.6z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.6 3.4 4.2-.6-.6 4.2L22 12l-3.4 2.6.6 4.2-4.2-.6L12 22l-2.6-3.4-4.2.6.6-4.2L2 12l3.4-2.6-.6-4.2 4.2.6z'/%3E%3C/svg%3E") center/contain no-repeat}
+.seo-content .station-card::after{content:"";position:absolute;top:29px;inset-inline-start:29px;width:16px;height:16px;background:#fff;opacity:.92;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='5' width='2' height='6' rx='1'/%3E%3Crect x='5' y='2' width='2' height='12' rx='1'/%3E%3Crect x='9' y='4' width='2' height='8' rx='1'/%3E%3Crect x='13' y='6' width='2' height='4' rx='1'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='5' width='2' height='6' rx='1'/%3E%3Crect x='5' y='2' width='2' height='12' rx='1'/%3E%3Crect x='9' y='4' width='2' height='8' rx='1'/%3E%3Crect x='13' y='6' width='2' height='4' rx='1'/%3E%3C/svg%3E") center/contain no-repeat}
+.seo-content .station-card>a{display:flex!important;flex-direction:column;gap:4px;padding:0!important;padding-top:56px!important;color:inherit;text-decoration:none}
+.seo-content .station-card>a b{font-size:1rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.seo-content .station-card>a small{font-size:.76rem;line-height:1.45;color:var(--dim);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.seo-content .station-card>.station-play{position:absolute!important;top:12px;inset-inline-end:12px;width:42px!important;height:42px!important;min-width:42px;border-radius:50%!important;border:0!important;background:var(--tile)!important;color:#fff!important;display:grid;place-items:center;box-shadow:0 6px 14px -6px var(--tile)}
+.seo-content .station-card>.station-play svg{width:18px;height:18px}
+.seo-content .station-card:has(.station-play[aria-pressed="true"]){border-color:var(--tile)!important}
+.seo-content .station-card:has(a[href*="cairo"]){--tile:#a66a1c}
+.seo-content .station-card:has(a[href*="radio/makkah"]){--tile:#4b5d8f}
+.seo-content .station-card:has(a[href*="sharjah"]){--tile:#8a4a63}
+.seo-content .station-card:has(a[href*="riyadh"]){--tile:#2f7a52}
+.seo-content .station-card:has(a[href*="ruqyah"]){--tile:#5f5486}
+.seo-content .station-card:has(a[href*="abudhabi"]){--tile:#3d6f8e}
+.seo-content .station-card:has(a[href*="mecca"]){--tile:#5b5a2e}
+.seo-content .station-card:has(a[href*="oman"]){--tile:#9a3f33}
+.seo-content .station-card:has(a[href*="zitouna"]){--tile:#3f6b67}
+
+html #radList .rows{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:760px){html #radList .rows{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1040px){html #radList .rows{grid-template-columns:repeat(4,minmax(0,1fr))}}
+html #radList .fav-row{--tile:#a66a1c;position:relative;display:grid!important;grid-template-columns:1fr auto;grid-template-areas:"item item" "chip fav";align-items:center;gap:8px 6px;padding:12px!important;min-height:156px;border:1px solid color-mix(in srgb,var(--tile) 30%,var(--rule))!important;border-radius:20px!important;background:linear-gradient(165deg,color-mix(in srgb,var(--tile) 20%,var(--panel)) 0%,var(--panel) 75%)!important;overflow:hidden}
+html #radList .fav-row:nth-child(8n+2){--tile:#2f7a52}html #radList .fav-row:nth-child(8n+3){--tile:#3d6f8e}html #radList .fav-row:nth-child(8n+4){--tile:#8a4a63}html #radList .fav-row:nth-child(8n+5){--tile:#4b5d8f}html #radList .fav-row:nth-child(8n+6){--tile:#9a3f33}html #radList .fav-row:nth-child(8n+7){--tile:#3f6b67}html #radList .fav-row:nth-child(8n){--tile:#5f5486}
+html #radList .fav-row>.item{grid-area:item;display:flex!important;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:8px;min-height:92px;padding:0!important;padding-top:50px!important;width:100%;text-align:start}
+html #radList .fav-row>.item .av{position:absolute;top:12px;inset-inline-start:12px;width:44px!important;height:44px!important;margin:0!important;border-radius:14px!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--tile) 50%,transparent)}
+html #radList .fav-row>.item:not(:has(.av))::before{content:"";position:absolute;top:12px;inset-inline-start:12px;width:44px;height:44px;border-radius:14px;background:color-mix(in srgb,var(--tile) 22%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23ffffff'%3E%3Crect x='1' y='5' width='2' height='6' rx='1'/%3E%3Crect x='5' y='2' width='2' height='12' rx='1'/%3E%3Crect x='9' y='4' width='2' height='8' rx='1'/%3E%3Crect x='13' y='6' width='2' height='4' rx='1'/%3E%3C/svg%3E") center/18px no-repeat;background-color:var(--tile)}
+html #radList .fav-row>.item .t{display:flex;flex-direction:column;gap:3px;min-width:0;width:100%}
+html #radList .fav-row>.item .t b{font-size:.95rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
+html #radList .fav-row>.item .t small{font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html #radList .fav-row>.item .ic.pi{position:absolute;top:12px;inset-inline-end:12px;width:40px;height:40px;border-radius:50%;background:var(--tile)!important;color:#fff!important;display:grid;place-items:center;box-shadow:0 6px 14px -6px var(--tile)}
+html #radList .fav-row>.item .ic.pi svg{width:16px;height:16px}
+html #radList .fav-row>.link-chip{grid-area:chip;justify-self:start;margin:0!important;min-height:36px;padding:0 12px;font-size:.74rem}
+html #radList .fav-row>.fav-btn{grid-area:fav;width:40px!important;min-width:40px;height:40px!important;min-height:40px}
+html #radList .fav-row:has(>.item.on){border-color:var(--tile)!important;box-shadow:0 12px 26px -16px var(--tile)}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) #radList .fav-row,html:not([data-motion="reduce"]) .seo-content .station-card{animation:tileIn .42s cubic-bezier(.2,.7,.3,1) both}
+  html:not([data-motion="reduce"]) #radList .fav-row:nth-child(2),html:not([data-motion="reduce"]) .seo-content .station-card:nth-child(2){animation-delay:.04s}
+  html:not([data-motion="reduce"]) #radList .fav-row:nth-child(3),html:not([data-motion="reduce"]) .seo-content .station-card:nth-child(3){animation-delay:.08s}
+  html:not([data-motion="reduce"]) #radList .fav-row:nth-child(4),html:not([data-motion="reduce"]) .seo-content .station-card:nth-child(4){animation-delay:.12s}
+  html:not([data-motion="reduce"]) #radList .fav-row:nth-child(n+5),html:not([data-motion="reduce"]) .seo-content .station-card:nth-child(n+5){animation-delay:.16s}
+  html:not([data-motion="reduce"]) #radList .fav-row:active,html:not([data-motion="reduce"]) .seo-content .station-card:active{transform:scale(.97)}
+  html:not([data-motion="reduce"]) #radList .fav-row:has(>.item.on)>.item:not(:has(.av))::before,html:not([data-motion="reduce"]) .seo-content .station-card:has(.station-play[aria-pressed="true"])::after{animation:tileBeat 1s ease-in-out infinite}
+}
+@keyframes tileIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes tileBeat{50%{transform:scaleY(.6)}}
+
+/* Dec 24 (his photos): calmer home. Continue cards right under the scene, the big radio and the
+   quick-access buttons that repeat the tab bar leave the home, the reciter-radio list moves next to
+   the reciters, and the station strip starts flush at the right edge. */
+#v-radio>#sakinaContinue{order:3;margin:0!important}
+#v-radio>#resumeRead{order:4}
+#v-radio>.sakina-home-install{order:5}
+#v-radio>.discover{order:6}
+#v-radio>#ramadanHome{order:7}
+#v-radio>#stationsHeading,#v-radio>#tuner,#v-radio>#stations{order:8}
+#v-radio>#hero,#v-radio>.discover-search,#v-radio>.chips,#v-radio .discover>.discover-heading,#v-radio .discover>.discover-grid:not(.discover-tools){display:none!important}
+html #stations{padding:16px 16px 18px!important;scroll-padding-inline:16px!important}
+html #stations>.station-fav{scroll-snap-align:start!important}
+html #stations>.station-fav:last-child{margin-inline-end:16px}
+#v-quran #radioListHeading{margin-top:32px}
+#v-quran #radioListHeading .rad-note{flex-basis:100%;margin:2px 0 0;color:var(--dim);font-size:.82rem}
+
+/* Prayer tab (his ask: no motion, not attractive): the same calm sky as the home, following the
+   next prayer, with soft stars, a floating sun or moon, hills, and glass tiles for the times. */
+#v-prayer #pHero{--s1:#3e6c9a;--s2:#86b0cf;--s3:#e9e1c9;--sun:#fff3cf;--sy:0px;position:relative;overflow:hidden;isolation:isolate;border:0!important;border-radius:28px!important;padding:30px 20px 26px!important;min-height:230px;color:#fff8ec;text-align:center;background:linear-gradient(180deg,var(--s1),var(--s2) 58%,var(--s3))!important;box-shadow:0 18px 40px -22px var(--s1)}
+#v-prayer #pHero::before{content:"";position:absolute;z-index:-1;width:74px;height:74px;border-radius:50%;inset-inline-start:12%;top:calc(46px + var(--sy));background:radial-gradient(circle at 40% 38%,#fff 0,var(--sun) 55%,transparent 72%);box-shadow:0 0 50px 12px color-mix(in srgb,var(--sun) 55%,transparent);opacity:.95}
+#v-prayer #pHero::after{content:"";position:absolute;z-index:-1;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath d='M0 60 Q90 20 180 52 T400 40 V120 H0Z' fill='%23000' opacity='.18'/%3E%3Cpath d='M0 86 Q120 50 240 80 T400 70 V120 H0Z' fill='%23000' opacity='.28'/%3E%3C/svg%3E") bottom/100% 46% no-repeat}
+#v-prayer #pHero[data-sky="fajr"]{--s1:#26345a;--s2:#7b6f9a;--s3:#f0b98a;--sun:#ffd9a8;--sy:70px}
+#v-prayer #pHero[data-sky="day"]{--s1:#356a9c;--s2:#6f9fc6;--s3:#cfdde0;--sun:#fffbe6;--sy:-18px}
+#v-prayer #pHero[data-sky="asr"]{--s1:#5d5486;--s2:#c98a5e;--s3:#f2c47c;--sun:#ffe2a3;--sy:34px}
+#v-prayer #pHero[data-sky="maghrib"]{--s1:#352a52;--s2:#ad5568;--s3:#f19b5c;--sun:#ffb877;--sy:88px}
+#v-prayer #pHero[data-sky="isha"]{--s1:#0c1730;--s2:#1b2c52;--s3:#384870;--sun:#f3e6c4;--sy:-12px}
+#v-prayer #pHero:is([data-sky="isha"],[data-sky="fajr"])::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath d='M0 60 Q90 20 180 52 T400 40 V120 H0Z' fill='%23000' opacity='.18'/%3E%3Cpath d='M0 86 Q120 50 240 80 T400 70 V120 H0Z' fill='%23000' opacity='.28'/%3E%3C/svg%3E") bottom/100% 46% no-repeat,radial-gradient(1.5px 1.5px at 12% 18%,#fff 50%,transparent),radial-gradient(1px 1px at 30% 8%,#fff 50%,transparent),radial-gradient(1.5px 1.5px at 62% 14%,#fff 50%,transparent),radial-gradient(1px 1px at 82% 22%,#fff 50%,transparent),radial-gradient(1px 1px at 48% 30%,#fff 50%,transparent),radial-gradient(1.5px 1.5px at 90% 9%,#fff 50%,transparent)}
+#v-prayer #pHero[data-sky="isha"]::before{width:58px;height:58px;background:radial-gradient(circle at 64% 40%,transparent 44%,var(--sun) 46%);box-shadow:none}
+#v-prayer #pHero .eyebrow{display:inline-block;max-width:100%;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff8ec!important;font-size:.76rem}
+#v-prayer #pHero .now-title{color:#fff!important;margin-top:16px;text-shadow:0 2px 14px rgba(0,0,0,.25)}
+#v-prayer #pHero .count-big{display:inline-block;margin:6px 0 4px;padding:8px 18px;border-radius:18px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff!important;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+#v-prayer #pHero .dim{color:rgba(255,248,236,.88)!important}
+#v-prayer #pHero::before,#v-prayer #pHero::after{pointer-events:none}
+#v-prayer #pTimes{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+#v-prayer #pTimes .time{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:86px;padding:12px 6px!important;border-radius:20px!important;border:1px solid var(--rule)!important;background:linear-gradient(170deg,color-mix(in srgb,var(--gold) 9%,var(--panel)),var(--panel))!important;text-align:center;transition:transform .3s cubic-bezier(.2,.7,.3,1)}
+#v-prayer #pTimes .time b{font-size:.86rem;color:var(--dim);font-weight:600}
+#v-prayer #pTimes .time span{font-size:1.08rem;font-weight:700;font-variant-numeric:tabular-nums}
+#v-prayer #pTimes .time.past{opacity:.6}
+#v-prayer #pTimes .time.next{border-color:var(--gold)!important;background:linear-gradient(170deg,color-mix(in srgb,var(--gold) 30%,var(--panel)),color-mix(in srgb,var(--gold) 8%,var(--panel)))!important;box-shadow:0 12px 26px -16px var(--gold);transform:translateY(-3px)}
+#v-prayer #pTimes .time.next b{color:var(--gold)}
+#v-prayer #pTimes .time.next::after{content:"";position:absolute;top:10px;inset-inline-end:10px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) #v-prayer:not([hidden]) #pHero::before{animation:pSun 7s ease-in-out infinite}
+  html:not([data-motion="reduce"]) #v-prayer:not([hidden]) #pHero:is([data-sky="isha"],[data-sky="fajr"])::after{animation:pTwinkle 4s ease-in-out infinite}
+  html:not([data-motion="reduce"]) #v-prayer:not([hidden]) #pTimes .time{animation:tileIn .45s cubic-bezier(.2,.7,.3,1) both}
+  html:not([data-motion="reduce"]) #v-prayer:not([hidden]) #pTimes .time:nth-child(2){animation-delay:.05s}
+  html:not([data-motion="reduce"]) #v-prayer:not([hidden]) #pTimes .time:nth-child(3){animation-delay:.1s}
+  html:not([data-motion="reduce"]) #v-prayer:not([hidden]) #pTimes .time:nth-child(n+4){animation-delay:.15s}
+  html:not([data-motion="reduce"]) #v-prayer:not([hidden]) #pTimes .time.next::after{animation:pDot 1.8s ease-in-out infinite}
+}
+@keyframes pSun{50%{transform:translateY(-6px)}}
+@keyframes pTwinkle{50%{opacity:.75}}
+@keyframes pDot{50%{transform:scale(1.6);opacity:.4}}
+
+/* Dec 24, round 3 (his notes): smaller boxes on phones, one mushaf that opens like a book,
+   tafsir options as a clean list, adhkar in a sensible order. */
+@media(max-width:600px){
+  html #stations>.station-fav{flex:0 0 138px!important;width:138px!important}
+  html #stations .st{padding:12px 12px 10px!important}
+  .seo-content .station-card{min-height:132px;padding:12px!important;border-radius:18px!important}
+  .seo-content .station-card::before{width:38px;height:38px;top:12px;inset-inline-start:12px}
+  .seo-content .station-card::after{top:24px;inset-inline-start:24px;width:14px;height:14px}
+  .seo-content .station-card>a{padding-top:46px!important}
+  .seo-content .station-card>.station-play{width:36px!important;height:36px!important;min-width:36px}
+  html #radList .fav-row{min-height:122px;padding:10px!important;border-radius:18px!important;gap:6px 4px}
+  html #radList .fav-row>.item{min-height:70px;padding-top:44px!important}
+  html #radList .fav-row>.item .av,html #radList .fav-row>.item:not(:has(.av))::before{width:38px!important;height:38px!important;border-radius:12px!important}
+  html #radList .fav-row>.item .ic.pi{width:34px;height:34px}
+  #v-prayer #pTimes .time{min-height:68px;padding:8px 4px!important;border-radius:16px!important}
+  #v-prayer #pHero{min-height:190px;padding:22px 16px 20px!important}
+  #v-prayer #pHero::before{width:56px;height:56px;top:calc(22px + var(--sy))}
+  #v-radio .discover-tools .discover-card{min-height:72px!important;padding:8px 6px!important;gap:4px!important}
+  #v-radio .discover-tools .discover-card>span{width:36px!important;height:36px!important}
+  .scene .hub-prayers .hp{min-height:0!important}
+  .ramadan-home,.resume-read,#sakinaContinue{padding:10px 14px!important;min-height:0!important}
+}
+
+/* The one mushaf («قراءة وتفسير»): a paper page in an ornamental frame that opens like a book. */
+#qReading .mushaf-page{--pp1:#16261f;--pp2:#10201a;--ppr:#0f1d17;position:relative;background:linear-gradient(180deg,var(--pp1),var(--pp2))!important;border-radius:14px 6px 6px 14px!important;border:1px solid #d9c9a3!important;box-shadow:0 0 0 6px var(--ppr),0 0 0 7px #c9ad74,0 18px 40px -22px rgba(60,40,10,.55)!important;padding:22px 18px!important;transform-origin:100% 50%}
+#qReading .mushaf-page::before{content:"";position:absolute;inset:8px;border:1px solid rgba(160,120,50,.35);border-radius:10px 4px 4px 10px;pointer-events:none}
+#qReading .mushaf-page::after{content:"";position:absolute;top:0;bottom:0;inset-inline-start:0;width:18px;background:linear-gradient(90deg,rgba(0,0,0,.08),transparent);border-radius:0 6px 6px 0;pointer-events:none}
+html[data-theme="light"] #qReading .mushaf-page{--pp1:#fbf6e9;--pp2:#f4ebd5;--ppr:#f6efdc}
+@media(prefers-color-scheme:light){html:not([data-theme]) #qReading .mushaf-page{--pp1:#fbf6e9;--pp2:#f4ebd5;--ppr:#f6efdc}}
+#qReading > .hint{display:none}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) #qReading:not([hidden]) .mushaf-page{animation:bookOpen .7s cubic-bezier(.2,.7,.2,1) both}
+}
+@keyframes bookOpen{0%{opacity:0;transform:perspective(1200px) rotateY(-70deg)}60%{opacity:1}100%{transform:perspective(1200px) rotateY(0)}}
+
+/* Tafsir: books as an underlined switcher, ayah actions as one tidy list. */
+#tafsirPanel .tafsir-books{display:flex!important;gap:2px!important;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--rule);margin:6px 0 12px!important;padding:0!important}
+#tafsirPanel .tafsir-books .chip{flex:0 0 auto;min-height:40px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:6px 12px!important;color:var(--dim)!important;border-bottom:2px solid transparent!important;font-weight:600}
+#tafsirPanel .tafsir-books .chip:is([aria-pressed="true"],.on,[aria-current="true"]){color:var(--gold)!important;border-bottom-color:var(--gold)!important}
+#tafsirPanel .st-tafsir-acts{display:flex!important;flex-direction:column;gap:0!important;margin:14px 0 8px!important;border:1px solid var(--rule);border-radius:16px;overflow:hidden;background:color-mix(in srgb,var(--gold) 4%,var(--panel))}
+#tafsirPanel .st-tafsir-acts .chip{display:flex!important;justify-content:space-between;align-items:center;width:100%;min-height:46px!important;margin:0!important;padding:0 16px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;font-weight:600;text-align:start}
+#tafsirPanel .st-tafsir-acts .chip+.chip{border-top:1px solid var(--rule)!important}
+#tafsirPanel .st-tafsir-acts .chip::after{content:"‹";color:var(--dim);font-size:1.1rem}
+#tafsirPanel .st-tafsir-acts .chip[aria-expanded="true"]{color:var(--gold)}
+
+/* Adhkar: the list first, its progress above it, listening next, settings at the end. */
+#v-adhkar #adhContent:not([hidden]){display:flex;flex-direction:column}
+#v-adhkar #adhContent>.progress-row{order:1}
+#v-adhkar #adhContent>#sleepAudio{order:2}
+#v-adhkar #adhContent>#adhAudio{order:3}
+#v-adhkar #adhContent>#adhList{order:4}
+#v-adhkar #adhContent>.note{order:5}
+#v-adhkar #adhContent>.fs{order:6;align-self:flex-start;margin-top:12px}
+#v-adhkar #adhContent>.dz-toggle{order:7;margin-top:10px}
+/* Adhkar tab: the adhkar themselves first; the season card and the tasbih link after them. */
+#v-adhkar:not([hidden]){display:flex;flex-direction:column}
+#v-adhkar>*{order:2}
+#v-adhkar>.adh-disclosure{order:1}
+/* Dec 24: listeners now on the player (data-live is set by home-hub.js) */
+html #capSub[data-live]::after,html #shSub[data-live]::after{content:" " attr(data-live);color:var(--gold);white-space:nowrap}

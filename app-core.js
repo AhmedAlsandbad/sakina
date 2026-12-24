@@ -935,7 +935,7 @@ const loadPlayerText = () => {
     }
     playerTextLoading = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-text.js?v=9563f4cd"; s.dataset.sakinaPlayerText = "1";
+      s.src = "/player-text.js?v=e7e47941"; s.dataset.sakinaPlayerText = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     }).catch(e => { playerTextLoading = null; throw e; });
@@ -956,12 +956,12 @@ $("#shStageBtn").onclick = () => {
   if (!playerStageLoading) {
     if (!document.querySelector('link[data-sakina-player-stage]')) {
       const l = document.createElement("link");
-      l.rel = "stylesheet"; l.href = "/player-stage.css?v=e12ae5fb"; l.dataset.sakinaPlayerStage = "1";
+      l.rel = "stylesheet"; l.href = "/player-stage.css?v=b0b36122"; l.dataset.sakinaPlayerStage = "1";
       document.head.appendChild(l);
     }
     playerStageLoading = loadPlayerText().then(() => new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-stage.js?v=327d01cc"; s.dataset.sakinaPlayerStage = "1";
+      s.src = "/player-stage.js?v=7c3ef111"; s.dataset.sakinaPlayerStage = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     })).catch(() => { playerStageLoading = null; toast("تعذّر فتح وضع العرض"); });
@@ -1271,8 +1271,11 @@ function renderRadios() {
   const qt = q.replace(/\s+/g, "");
   const cat = $("#radCategory").value;
   document.querySelectorAll(".rad-cats [data-cat]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cat === cat)));
-  const catCounts = { all: RADIOS.length, reciters: 0, surahs: 0, other: 0 };
-  RADIOS.forEach(r => catCounts[radioCategory(r.name)]++);
+  /* Dec 24 (his ask: reciters and their radios in one place): a reciter radio that is linked to a
+     reciter card plays from that card («الإذاعة»), so the plain list leaves it out; search still finds it. */
+  const POOL = (q || radioFavOnly || !linksReady) ? RADIOS : RADIOS.filter(r => !REC_BY_RAD.has(String(r.id)));
+  const catCounts = { all: POOL.length, reciters: 0, surahs: 0, other: 0 };
+  POOL.forEach(r => catCounts[radioCategory(r.name)]++);
   document.querySelectorAll(".rad-cats [data-cat]").forEach(b => {
     let small = b.querySelector("small");
     if (!small) { small = document.createElement("small"); b.appendChild(small); }
@@ -1282,7 +1285,7 @@ function renderRadios() {
   let favSmall = favChip.querySelector("small");
   if (!favSmall) { favSmall = document.createElement("small"); favChip.appendChild(favSmall); }
   favSmall.textContent = ard(RADIOS.filter(r => isFavorite("radio", r.id)).length + STATIONS.filter(x => isFavorite("station", x.id)).length);
-  let list = RADIOS.filter(r => (!radioFavOnly || isFavorite("radio", r.id)) && (cat === "all" || radioCategory(r.name) === cat) && matches(q, r.search || r.name));
+  let list = POOL.filter(r => (!radioFavOnly || isFavorite("radio", r.id)) && (cat === "all" || radioCategory(r.name) === cat) && matches(q, r.search || r.name));
   if (q) list.sort((a,b) => (tight(b.name).startsWith(qt)-tight(a.name).startsWith(qt)) || sortKey(a.name).localeCompare(sortKey(b.name),"ar"));
   else if ($("#radSort").value === "za") list.reverse();
   /* Favourites surface first in the plain list (stable: alphabetical inside
@@ -2134,7 +2137,7 @@ let verseCardP = null;
 function verseCard() {
   if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
   return verseCardP || (verseCardP = new Promise((res, rej) => {
-    const t = document.createElement("script"); t.src = "/verse-card.js?v=150dfb75"; t.async = true;
+    const t = document.createElement("script"); t.src = "/verse-card.js?v=e81c3e48"; t.async = true;
     t.onload = () => window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card"));
     t.onerror = () => { verseCardP = null; rej(new Error("card")); };
     document.head.appendChild(t);
@@ -2370,7 +2373,7 @@ async function loadTafsirText(surah, ayah) {
   const request = ++tafsirRequest, out = $("#tafsirText"), book = TAFSIR_BOOKS.find(b => b.id === tafsirBook);
   tafsirBooksBar();
   out.textContent = "جارٍ تحميل " + book.title + "…";
-  const head = "سورة " + surah + " · الآية " + ard(ayah) + " · ";
+  const head = "سورة " + ard(surah) + " · الآية " + ard(ayah) + " · ";
   try {
     let text = "";
     if (!book.qc) {
@@ -2758,6 +2761,9 @@ function tickPrayer() {
     $("#pNext").textContent = "صلاة " + nx.n;
     $("#pCount").textContent = cd;
     $("#pAt").textContent = (tomorrow ? "غدًا " : "") + "الساعة " + to12(nextTime);
+    /* Dec 24: the prayer tab's sky follows the next prayer, like the home scene. */
+    { const sk = { Fajr: "isha", Asr: "day", Maghrib: "asr", Isha: "maghrib" }, ph = $("#pHero");
+      if (ph) ph.dataset.sky = nx.k === "Dhuhr" ? (new Date().getHours() < 7 ? "fajr" : "duha") : (tomorrow ? "isha" : sk[nx.k] || "duha"); }
     $$("#pTimes .time").forEach(el => { const k = el.dataset.p; el.classList.toggle("next", k === nx.k && !tomorrow || (tomorrow && k === "Fajr"));
       el.classList.toggle("past", !tomorrow && mins(PT.t[k]) * 60 <= now); });
   }
@@ -2964,9 +2970,9 @@ window.sakinaApp = {
   suwar: () => SUWAR
 };
 { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=f2da287a"; document.head.appendChild(l);
-  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=541356a7"; t.async = true; document.head.appendChild(t); }
+  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=c2422c18"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=c0f72062"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=5b73c03c"; h.async = true; document.head.appendChild(h); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
 { const s = document.createElement("script"); s.src = "/season.js?v=cf214e11"; s.async = true; document.head.appendChild(s); }
 

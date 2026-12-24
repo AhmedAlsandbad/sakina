@@ -347,7 +347,7 @@
           track: (n, p) => { if (window.sakinaTrack) window.sakinaTrack(n, Object.assign({ surah: ay.s, ayah: ay.a, lang: "en" }, p || {})); } });
         const done = () => { img.disabled = false; };
         if (window.sakinaVerseCard) { go(); done(); return; }
-        const t = document.createElement("script"); t.src = "/verse-card.js?v=150dfb75"; t.async = true;
+        const t = document.createElement("script"); t.src = "/verse-card.js?v=e81c3e48"; t.async = true;
         t.onload = () => { done(); if (window.sakinaVerseCard) go(); };
         t.onerror = () => { done(); img.textContent = "Couldn't load it, try again"; };
         document.head.appendChild(t);
