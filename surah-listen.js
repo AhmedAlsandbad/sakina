@@ -210,5 +210,8 @@
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (!e.isIntersecting) return; io.unobserve(e.target); var el = e.target; el.style.setProperty("--d", (k++ % 6) * 45 + "ms"); el.classList.add("ay-in"); });
   }, { rootMargin: "0px 0px -8% 0px" });
-  ays.forEach(function (a) { if (a.getBoundingClientRect().top > vh) { a.classList.add("ay-rise"); io.observe(a); } });
+  var arm = function () { ays.forEach(function (a) { if (a.classList.contains("ay-rise") || a.classList.contains("ay-in")) return; var r = a.getBoundingClientRect(); if (r.height && r.top > vh) { a.classList.add("ay-rise"); io.observe(a); } }); };
+  arm();
+  /* the full text sits in a folded section: arm it when it opens */
+  var d = ays[0].closest("details"); if (d) d.addEventListener("toggle", function () { if (d.open) requestAnimationFrame(arm); });
 })();
