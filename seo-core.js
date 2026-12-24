@@ -655,6 +655,27 @@
     if (input.value) run();
   })();
 
+  /* Surah index (Dec 24, his PDF): the bookmark first. «كمّل سورة X من الآية N» with the page and
+     when you read it; on a first visit nothing is added and «افتح المصحف» above stays the first step. */
+  (function indexMark() {
+    const grid = document.getElementById("surahGrid");
+    if (!grid || document.documentElement.lang === "en") return;
+    let lr = null; try { lr = JSON.parse(localStorage.getItem("sakina:lastRead") || "null"); } catch (e) {}
+    if (!lr || !(lr.s >= 1 && lr.s <= 114)) return;
+    const card = grid.querySelectorAll("a.card")[lr.s - 1]; if (!card) return;
+    const nm = (card.firstChild.textContent || "").replace(/^[\d\u0660-\u0669]+\.\s*/, "").trim();
+    const ard = n => String(n).replace(/\d/g, d => "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[d]);
+    const ago = t => { const m = Math.round((Date.now() - t) / 60000); if (!(m >= 0)) return ""; if (m < 2) return "من شوية"; if (m < 60) return "من " + ard(m) + " دقيقة";
+      const h = Math.round(m / 60); if (h < 24) return h === 1 ? "من ساعة" : h === 2 ? "من ساعتين" : "من " + ard(h) + " ساعات"; const d = Math.round(h / 24); return d === 1 ? "امبارح" : d === 2 ? "من يومين" : "من " + ard(d) + " أيام"; };
+    const a = lr.a > 1 ? lr.a : 1;
+    const m = document.createElement("a"); m.className = "ix-mark"; m.href = card.getAttribute("href") + "#ayah-" + a;
+    m.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg><span><b></b><small></small></span><em>كمّل</em>';
+    m.querySelector("b").textContent = "كمّل " + nm + " من الآية " + ard(a);
+    m.querySelector("small").textContent = [lr.p ? "صفحة " + ard(lr.p) : "", lr.t ? ago(lr.t) : ""].filter(Boolean).join(" · ");
+    const at = document.querySelector(".surah-tabs") || document.querySelector(".surah-find") || grid;
+    at.before(m);
+  })();
+
   /* Reciter pages: the whole mushaf in that reciter's voice, one shared player.
      Plays on to the next surah; a surah the server lacks is marked and skipped. */
   (function recAll() {
@@ -695,7 +716,7 @@
     const num = n => EN ? String(n) : String(n).replace(/\d/g, d => "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[d]);
     const cards = Array.from(grid.querySelectorAll("a.card"));
     if (cards.length !== 114) return;
-    const name = i => cards[i].textContent.replace(/^[\d\u0660-\u0669]+\.\s*/, "");
+    const name = i => (cards[i].firstChild.textContent || cards[i].textContent).replace(/^[\d\u0660-\u0669]+\.\s*/, "").trim();
     const tabs = document.createElement("div");
     tabs.className = "chips surah-tabs"; tabs.setAttribute("role", "group"); tabs.setAttribute("aria-label", EN ? "Order the surahs" : "ترتيب السور");
     const L = EN ? ["Mushaf order", "By juz", "Revelation order"] : ["ترتيب المصحف", "حسب الأجزاء", "ترتيب النزول"];
@@ -780,7 +801,7 @@
       if (!shareBar) {
         shareBar = document.createElement("div"); shareBar.className = "ayah-share-bar ayah-sheet"; shareBar.hidden = true;
         shareBar.innerHTML = '<span class="ayah-share-ref" role="status"></span><div class="as-acts">' +
-          '<button type="button" data-as="play">' + IC.play + '<span>' + L("استمع", "Listen") + '</span></button>' +
+          '<button type="button" data-as="play">' + IC.play + '<span>' + L("استمع من هنا", "Listen from here") + '</span></button>' +
           '<button type="button" data-as="copy">' + IC.copy + '<span>' + L("نسخ", "Copy") + '</span></button>' +
           '<button type="button" class="ayah-share-btn" data-as="share">' + IC.img + '<span>' + L("صورة للمشاركة", "Share image") + '</span></button>' +
           '<button type="button" data-as="mark" aria-pressed="false">' + IC.mark + '<span>' + L("علامة", "Bookmark") + '</span></button></div>' +
@@ -791,6 +812,8 @@
           const a = +selected.id.replace("ayah-", ""), act = b.dataset.as;
           if (window.sakinaTrack) window.sakinaTrack("ayah_sheet", { action: act, surah: surahNum, ayah: a });
           if (act === "play") {
+            /* Dec 24: the whole surah from this ayah, marked as it is recited (surah-listen.js). */
+            if (window.sakinaSurahListen) { window.sakinaSurahListen.start(a); selected.classList.remove("is-on"); selected = null; paintShareBar(); return; }
             b.disabled = true;
             fetch("https://api.alquran.cloud/v1/ayah/" + surahNum + ":" + a + "/ar.alafasy").then(r => r.json()).then(d => {
               const url = d && d.data && d.data.audio; if (!url) throw Error("audio");
@@ -887,6 +910,9 @@
     fromHash();
     addEventListener("hashchange", fromHash);
   })();
+
+  /* Listening inside the text + reading mode (Dec 24, his PDF). */
+  if (document.querySelector(".surah-page")) { const t = document.createElement("script"); t.src = "/surah-listen.js?v=861ab36a"; t.async = true; document.head.appendChild(t); }
 
   /* Font size for the surah text: A− / A+ in five steps, remembered on the
      device (sakina:surahScale) for every surah page. */

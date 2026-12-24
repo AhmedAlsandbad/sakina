@@ -143,7 +143,7 @@ def render_surah_text(content: dict, number: int) -> str:
         f'<span class="ayah" id="ayah-{a["n"]}">{esc(a["text"])} '
         f'<span class="ayah-num" aria-label="الآية {a["n"]}">﴿{ar_num(a["n"])}﴾</span></span>'
         for a in s["ayahs"])
-    open_attr = " open" if s["ayah_count"] <= 40 else ""
+    open_attr = " open"  # Dec 24 (his PDF): the text is the page itself, open for every surah
     return (
         f'<section class="box surah-text-box" id="text"><h2>نص سورة {esc(s["name_ar"])} '
         f'كاملة بالتشكيل</h2>'
@@ -321,6 +321,27 @@ def surah_pager(slug: str, en: bool) -> str:
 FACTS_RE = re.compile(r'<div class="facts">.*?</div>', re.S)
 
 
+_MUSHAF = None
+
+
+def mushaf_pages():
+    """Madina mushaf pagination (scripts/data/mushaf-pages.json, Tanzil CC BY 3.0)."""
+    global _MUSHAF
+    if _MUSHAF is None:
+        _MUSHAF = json.loads((DATA / "mushaf-pages.json").read_text(encoding="utf-8"))["pages"]
+    return _MUSHAF
+
+
+def surah_page_starts(n: int):
+    """[(page, first ayah of surah n on that page, juz)] for every page that holds surah n."""
+    out = []
+    for pg in mushaf_pages():
+        if n in pg["surahs"]:
+            a = pg["first"][1] if pg["first"][0] == n else 1
+            out.append((pg["p"], a, pg["juz"]))
+    return out
+
+
 SURAH_FIND = {
     False: ('<div class="surah-find"><input type="search" id="surahFind" inputmode="search" autocomplete="off" '
             'placeholder="ابحث باسم السورة أو رقمها" aria-label="ابحث باسم السورة أو رقمها" aria-controls="surahGrid">'
@@ -335,7 +356,23 @@ def add_surah_find(main_html: str, path: str, en: bool) -> str:
     """Search box above the surah index grid (filtered in seo-core.js)."""
     if path not in ("surahs", "en/surahs") or '<div class="grid">' not in main_html:
         return main_html
-    return main_html.replace('<div class="grid">', SURAH_FIND[en] + '<div class="grid" id="surahGrid">', 1)
+    main_html = main_html.replace('<div class="grid">', SURAH_FIND[en] + '<div class="grid" id="surahGrid">', 1)
+    if en:
+        return main_html
+    _, by_num, _ = surah_nav_data()
+
+    def row(m):
+        n = int(m.group(2).translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")))
+        sv = by_num.get(n)
+        starts = surah_page_starts(n)
+        if not sv or not starts:
+            return m.group(0)
+        v = sv["verses"]
+        return (f'<a class="card ix" href="{m.group(1)}">{m.group(2)}. {m.group(3)}'
+                f'<span class="ix-meta" aria-hidden="true"><small>{ar_num(v)} {ayah_word(v)}</small>'
+                f'<i class="ix-lead"></i><b>{ar_num(starts[0][0])}</b></span></a>')
+    # Dec 24 (his PDF): one row per surah like a book's contents page, with the bookmark on top (seo-core.js).
+    return re.sub(r'<a class="card" href="(/surahs/[^"]+/)">([٠-٩]+)\. ([^<]+)</a>', row, main_html)
 
 
 def add_surah_cta(main_html: str, path: str, en: bool) -> str:
@@ -389,9 +426,22 @@ def style_surah_text(main_html: str, slug: str) -> str:
                     + "</span> " + body[m.end():])
     body = AYAH_NUM_RE.sub(r'\1<span class="an-b">﴿</span>\2<span class="an-b">﴾</span></span>', body)
     body = body.replace("۞", '<span class="hizb">۞</span>')
+    starts = surah_page_starts(s["number"])
+    juz = sorted({j for _, _, j in starts})
+    juz_txt = ("الجزء " + ar_num(juz[0])) if len(juz) == 1 else ("الأجزاء " + ar_num(juz[0]) + "–" + ar_num(juz[-1])) if juz else ""
     banner = (f'<div class="surah-banner" aria-hidden="true"><b>سورة {esc(s["name"])}</b>'
-              f'<small>{ar_num(s["verses"])} آية · {esc(s["revelation"])}</small></div>')
-    return (main_html[:start] + '<div class="surah-page">' + banner + body
+              f'<small>{ar_num(s["verses"])} {ayah_word(s["verses"])} · {esc(s["revelation"])}'
+              + (f' · {juz_txt}' if juz_txt else "") + '</small></div>')
+    # A small gold page number where each Madina page starts, and the juz where one starts.
+    prev_juz = None
+    for pg, a, j in starts:
+        label = f'<b>{ar_num(pg)}</b>' + (f'<i>الجزء {ar_num(j)}</i>' if prev_juz is not None and j != prev_juz else "")
+        prev_juz = j
+        tag = f'<span class="ayah" id="ayah-{a}">'
+        k = body.find(tag)
+        if k >= 0:
+            body = body[:k] + f'<span class="pg-mark" title="صفحة {ar_num(pg)} في مصحف المدينة">{label}</span>' + body[k:]
+    return (main_html[:start] + f'<div class="surah-page" data-surah="{s["number"]}">' + banner + body
             + "</p></div>" + main_html[end + len("</p>"):])
 
 
