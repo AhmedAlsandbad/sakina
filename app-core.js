@@ -2854,7 +2854,7 @@ function tickPrayer() {
   if (!nx) { nx = order[0]; tomorrow = true; }
   if (tomorrow && !PT.next) { $("#nextChip").hidden = true; if (!$("#v-prayer").hidden) { $("#pNext").textContent = "صلاة الفجر"; $("#pCount").textContent = "—"; $("#pAt").textContent = "تعذّر تحميل موعد الغد"; } return; }
   const jm = jumuahState(now), fri = cityWeekday(PT.tz) === "Fri" && !tomorrow;
-  { const de = document.documentElement; de.classList.toggle("jumuah", !!jm); if ((de.dataset.jumuah || "") !== jm) { if (jm) de.dataset.jumuah = jm; else delete de.dataset.jumuah; } }
+  { const de = document.documentElement; de.classList.toggle("jumuah", !!jm); if ((de.dataset.jumuah || "") !== jm || !de.dataset.jumuahSeen) { de.dataset.jumuahSeen = "1"; if (jm) de.dataset.jumuah = jm; else delete de.dataset.jumuah; try { updateFridayReminder(); } catch (e) {} } }
   nx = Object.assign({}, nx, { n: pName(nx, fri) });
   const nextTime = tomorrow ? PT.next[nx.k] : PT.t[nx.k];
   let diff = mins(nextTime) * 60 - now; if (tomorrow) diff += 86400;
