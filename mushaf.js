@@ -762,6 +762,15 @@
       bar.insertBefore(exit, bar.firstChild);
     }
     bar.parentNode.insertBefore(menu, bar.nextSibling);
+    /* Short labels on a phone, so five tools fit one row at 390px without crowding (his PDF, Dec 24).
+       The full name stays as the accessible name. */
+    var SHORT = { mrIndexBtn: T("الفهرس", "Index"), mrNight: T("ليلي", "Night"), mrShareAyah: T("مشاركة", "Share") };
+    Object.keys(SHORT).forEach(function (id) {
+      var b = document.getElementById(id); if (!b) return;
+      [].slice.call(b.childNodes).forEach(function (n) { if (n.nodeType === 3 && n.textContent.trim()) { var sp = document.createElement("span"); sp.textContent = n.textContent.trim(); b.replaceChild(sp, n); } });
+      var full = b.querySelector("span"); if (full && !b.getAttribute("aria-label")) b.setAttribute("aria-label", full.textContent);
+      b.dataset.short = SHORT[id];
+    });
     function setOpen(on) {
       menu.hidden = !on; more.setAttribute("aria-expanded", String(on));
       menu.classList.toggle("in", false);
