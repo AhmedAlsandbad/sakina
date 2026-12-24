@@ -1,0 +1,141 @@
+/* Home scene, alive (Dec 24, his pick: all five ideas). Loaded by home-hub.js (Arabic) and
+   en-home.js (English). The sky itself, its colours, birds and stars stay as they are.
+   1. The headline follows the time of day, its words appearing one after another.
+   2. The sun and the moon sit where the clock puts them; a tap on them shows the next prayer.
+   3. The hills and clouds move a little with scrolling and, where the phone allows it without
+      asking, with tilting (never a permission prompt).
+   4. The two buttons continue what you were doing: the radio you were listening to, the surah
+      and ayah you were reading.
+   5. The next prayer's card fills a ring as its time nears, and glows softly when it comes.
+   Reduced motion: no word reveal, no tilt, no glow. */
+(function () {
+  "use strict";
+  var sc = document.getElementById("hubScene"); if (!sc || sc.dataset.alive) return; sc.dataset.alive = "1";
+  var EN = document.documentElement.lang === "en";
+  var still = function () { return document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches; };
+  var read = function (k) { try { return JSON.parse(localStorage.getItem("sakina:" + k)); } catch (e) { return null; } };
+  var AR_D = "٠١٢٣٤٥٦٧٨٩";
+  var ard = function (n) { return EN ? String(n) : String(n).replace(/\d/g, function (d) { return AR_D[d]; }); };
+  var hp = document.getElementById("hubPrayers");
+
+  /* 1. Headline by the time of day. */
+  var LINES = EN ? {
+    fajr: "Morning <em>light</em> with the Quran",
+    duha: "A moment of <em>calm</em> with the Quran, every day",
+    day: "A <em>quiet</em> pause in your day",
+    asr: "A few <em>calm</em> minutes before Maghrib",
+    maghrib: "End your day <em>with a verse</em>",
+    isha: "A <em>peaceful</em> night with the Quran"
+  } : {
+    fajr: "صباح <em>النور</em> مع القرآن",
+    duha: "لحظة <em>سكينة</em> مع القرآن، كل يوم",
+    day: "استراحة <em>هادية</em> في نص يومك",
+    asr: "دقايق <em>سكينة</em> قبل المغرب",
+    maghrib: "ختام يومك <em>بآية</em>",
+    isha: "ليلة <em>هادية</em> مع القرآن"
+  };
+  var title = sc.querySelector(".scene-title"), shown = "";
+  function headline() {
+    if (!title || sc.classList.contains("touring")) return;
+    var v = sc.dataset.sky, html = LINES[v]; if (!html || shown === v) return;
+    shown = v;
+    var i = 0, out = html.split(/(<em>.*?<\/em>)/).map(function (part) {
+      if (/^<em>/.test(part)) return '<em class="w" style="--i:' + (i++) + '">' + part.slice(4, -5) + "</em>";
+      return part.split(/(\s+)/).map(function (w) { return /^\s*$/.test(w) ? w : '<span class="w" style="--i:' + (i++) + '">' + w + "</span>"; }).join("");
+    }).join("");
+    title.innerHTML = out;
+    if (!still()) { title.classList.remove("reveal"); void title.offsetWidth; title.classList.add("reveal"); }
+  }
+
+  /* Times of today's prayers from the cards (data-t is "HH:MM", set by the page). */
+  var mins = function (t) { var m = /^(\d{1,2}):(\d{2})/.exec(t || ""); return m ? +m[1] * 60 + +m[2] : null; };
+  function times() {
+    var o = {}; if (!hp) return o;
+    hp.querySelectorAll(".hp").forEach(function (el) { var m = mins(el.dataset.t); if (m != null) o[el.dataset.p] = m; });
+    return o;
+  }
+  /* "Now" in the prayer city's own time, as the page wrote it (data-now, minutes), moved on by the time since. */
+  var nowAt = 0, nowVal = null;
+  if (hp) new MutationObserver(function () { nowVal = parseFloat(hp.dataset.now); nowAt = Date.now(); }).observe(hp, { attributes: true, attributeFilter: ["data-now"] });
+  var nowMin = function () {
+    if (nowVal == null && hp && hp.dataset.now) { nowVal = parseFloat(hp.dataset.now); nowAt = Date.now(); }
+    if (nowVal != null && !isNaN(nowVal)) return (nowVal + (Date.now() - nowAt) / 60000) % 1440;
+    var d = new Date(); return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60;
+  };
+
+  /* 2. Sun and moon by the clock. */
+  function place() {
+    if (sc.classList.contains("touring")) { sc.style.removeProperty("--sx"); sc.style.removeProperty("--sy"); return; }
+    var T = times(), n = nowMin(), f, rise, set;
+    rise = T.Fajr != null ? T.Fajr + 80 : 6 * 60; set = T.Maghrib != null ? T.Maghrib : 18 * 60;
+    if (n >= rise && n <= set) f = (n - rise) / (set - rise);
+    else { var a = set, b = rise + 1440, m = n < rise ? n + 1440 : n; f = (m - a) / (b - a); }
+    f = Math.max(0, Math.min(1, f));
+    sc.style.setProperty("--sx", Math.round(-50 + f * 250) + "px");
+    sc.style.setProperty("--sy", Math.round(92 - Math.sin(Math.PI * f) * 128) + "px");
+  }
+  var tip = null, tipT = 0;
+  sc.addEventListener("click", function (e) {
+    var s = e.target.closest && e.target.closest(".sun"); if (!s) return;
+    e.stopPropagation();
+    var nx = document.getElementById("scNextTx"), text = nx ? nx.textContent.trim() : "";
+    if (!text) return;
+    if (!tip) { tip = document.createElement("span"); tip.className = "sun-tip"; tip.setAttribute("role", "status"); sc.appendChild(tip); }
+    tip.textContent = text;
+    var r = s.getBoundingClientRect(), b = sc.getBoundingClientRect();
+    tip.style.left = Math.max(8, Math.min(b.width - 180, r.left - b.left + r.width / 2 - 90)) + "px";
+    tip.style.top = Math.max(8, r.bottom - b.top + 4) + "px";
+    tip.classList.add("on"); clearTimeout(tipT); tipT = setTimeout(function () { tip.classList.remove("on"); }, 3600);
+  }, true);
+
+  /* 3. A little tilt, only where no permission is asked (iPhone asks, so it keeps the scroll movement). */
+  if (!still() && "DeviceOrientationEvent" in window && typeof DeviceOrientationEvent.requestPermission !== "function") {
+    var raf = 0, gx = 0;
+    addEventListener("deviceorientation", function (e) {
+      if (e.gamma == null) return;
+      gx = Math.max(-1, Math.min(1, e.gamma / 30));
+      if (!raf) raf = requestAnimationFrame(function () { raf = 0; sc.style.setProperty("--px", gx.toFixed(3)); });
+    }, { passive: true });
+  }
+
+  /* 4. Buttons that continue where you were. */
+  function buttons() {
+    var hero = document.getElementById("hero"), lt = document.getElementById("sceneListenTx");
+    var playing = hero && hero.classList.contains("playing");
+    if (lt && !playing && read("lastStation")) lt.textContent = EN ? "Continue the radio" : "كمّل الإذاعة";
+    var lr = read("lastRead"), a = sc.querySelector(".scene-acts .pill-ghost");
+    if (!a || !lr || !lr.s || Date.now() - (lr.t || 0) > 30 * 864e5) return;
+    var name = (window.sakinaSurahName && window.sakinaSurahName(lr.s)) || "";
+    var label = EN ? "Continue reading" : (name ? "كمّل " + name + (lr.a > 1 ? " " + ard(lr.a) : "") : "كمّل القراءة");
+    var tn = null; a.childNodes.forEach(function (c) { if (c.nodeType === 3 && c.textContent.trim()) tn = c; });
+    if (tn) tn.textContent = label; else a.appendChild(document.createTextNode(label));
+    a.setAttribute("aria-label", EN ? "Continue reading where you stopped" : (name ? "كمّل سورة " + name + (lr.a > 1 ? " من الآية " + ard(lr.a) : "") : "كمّل القراءة"));
+  }
+
+  /* 5. The next prayer's ring and the glow when a prayer comes. */
+  var ORDER = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
+  function ring() {
+    if (!hp) return;
+    var T = times(), n = nowMin(), cards = {};
+    hp.querySelectorAll(".hp").forEach(function (el) { cards[el.dataset.p] = el; });
+    var marked = hp.querySelector(".hp.next"), nextK = null; ORDER.forEach(function (k) { if (!nextK && T[k] != null && T[k] > n) nextK = k; });
+    if (marked && marked.dataset.p !== nextK) nextK = marked.dataset.p === "Fajr" && n > (T.Isha || 0) ? null : marked.dataset.p;
+    var to = nextK ? T[nextK] : (T.Fajr != null ? T.Fajr + 1440 : null);
+    var i = nextK ? ORDER.indexOf(nextK) : 0, prevK = ORDER[(i + 4) % 5];
+    var from = T[prevK] != null ? (prevK === "Isha" && nextK === "Fajr" ? T.Isha - 1440 : T[prevK]) : null;
+    if (!nextK) from = T.Isha;
+    var nextCard = cards[nextK || "Fajr"];
+    ORDER.forEach(function (k) { if (cards[k] && cards[k] !== nextCard) cards[k].style.removeProperty("--pr"); });
+    if (nextCard && to != null && from != null && to > from) nextCard.style.setProperty("--pr", Math.max(0, Math.min(1, (n - from) / (to - from))).toFixed(3));
+    ORDER.forEach(function (k) { var c = cards[k]; if (!c) return; var d = T[k] != null ? n - T[k] : -1; c.classList.toggle("arrived", d >= 0 && d < 10); });
+  }
+
+  function all() { headline(); place(); ring(); }
+  all(); buttons();
+  new MutationObserver(function () { headline(); place(); }).observe(sc, { attributes: true, attributeFilter: ["data-sky", "class"] });
+  if (hp) new MutationObserver(function () { place(); ring(); }).observe(hp, { subtree: true, attributes: true, attributeFilter: ["data-t", "class"] });
+  var hero = document.getElementById("hero");
+  if (hero) new MutationObserver(buttons).observe(hero, { attributes: true, attributeFilter: ["class"] });
+  var ht = document.getElementById("heroTitle"); if (ht) new MutationObserver(buttons).observe(ht, { subtree: true, childList: true, characterData: true });
+  setInterval(function () { if (!document.hidden) { place(); ring(); } }, 30000);
+})();

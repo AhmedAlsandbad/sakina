@@ -391,3 +391,6 @@
     setTimeout(ping, 1500);
   })();
 })();
+
+/* Dec 24: the home scene, alive (headline by time, sun and moon by the clock, tilt, continue buttons, prayer ring). */
+(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=04121798"; s.defer = true; document.head.appendChild(s); })();
