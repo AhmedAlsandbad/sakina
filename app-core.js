@@ -1048,6 +1048,7 @@ function route() {
   else if (v === "adhkar") applyAdhkarAuto();
   else if (v === "quran") refreshShelves();
   if (v === "prayer") tickPrayer();
+  if (v === "radio" && window.sakinaToStations) { const go = window.sakinaToStations; window.sakinaToStations = null; requestAnimationFrame(go); }
   store.set("view", v);
   track("view_section", { section: v });
 }
@@ -1066,7 +1067,11 @@ document.addEventListener("click", e => {
   if (link.closest(".brand-intro")) return;
   e.preventDefault();
   const hash = "#" + view;
-  if (location.hash === hash) { window.scrollTo(0, 0); return; }
+  /* Dec 24: the Radio tab (and any /radio/ link) takes you to the stations, not the top of the home page. The logo ("/") still goes to the top. */
+  const toStations = view === "radio" && link.getAttribute("href") === "/radio/";
+  const goStations = () => { const t = $("#stationsHeading"); if (!t) return; const top = t.getBoundingClientRect().top + scrollY - (($("header.top") || {}).offsetHeight || 64) - 8; window.scrollTo({ top: Math.max(0, top), behavior: scrollBehavior() }); };
+  if (location.hash === hash) { if (toStations) goStations(); else window.scrollTo(0, 0); return; }
+  if (toStations) window.sakinaToStations = goStations;
   location.hash = hash;
 });
 { const fixScroll = () => { if (location.hash === "#radio" && window.scrollY > 0 && window.scrollY < 160) requestAnimationFrame(() => window.scrollTo(0, 0)); };
@@ -1400,7 +1405,7 @@ const FAMOUS = [["العفاسي"], ["عبدالباسط"], ["المنشاوي"]
   ["العجمي"], ["فارس", "عباد"], ["الطبلاوي"], ["مصطفي", "اسماعيل"], ["محمد", "رفعت"], ["البنا"], ["علي", "الحذيفي"], ["محمد", "ايوب"], ["علي", "جابر"], ["صلاح", "البدير"], ["ادريس", "ابكر"], ["محمد", "جبريل"], ["اسلام", "صبحي"], ["عبدالله", "الجهني"], ["رعد", "الكردي"], ["بندر", "بليله"], ["خالد", "الجليل"], ["عمر", "ضياء"], ["عبدالرحمن", "مسعد"], ["البلوشي"], ["محمد", "اللحيدان"], ["احمد", "نعينع"], ["عمر", "القزابري"], ["ياسين", "الجزائري"]]
   .map(a => a.map(w => w.replace(/[أإآ]/g, "ا").replace(/ى/g, "ي")));
 /* tidy a few source names (mp3quran) for display and search */
-const NAME_FIX = { "القارئ ياسين": "ياسين الجزائري", "شيخ أبو بكر الشاطري": "أبو بكر الشاطري", "بندر بليله": "بندر بليلة", "اسلام صبحي": "إسلام صبحي", "تلاوات إسلام صبحي": "إسلام صبحي" };
+const NAME_FIX = { "القارئ ياسين": "ياسين الجزائري", "شيخ أبو بكر الشاطري": "أبو بكر الشاطري", "بندر بليله": "بندر بليلة", "اسلام صبحي": "إسلام صبحي", "تلاوات إسلام صبحي": "إسلام صبحي", "عاصم اللحیدان": "عاصم اللحيدان", "وشيار حيدر اربيلي": "وشيار حيدر أربيلي", "معمر الأندونيسي": "معمر الإندونيسي" };
 /* Mo's product rule: ONLY riwaya Hafs (حفص عن عاصم) is offered site-wide.
    A moshaf is kept only if the API marks it rewaya_id 1 (Hafs) — never by
    matching حفص in its display name, which a rename could break or a
@@ -3035,7 +3040,7 @@ window.sakinaApp = {
 { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=f2da287a"; document.head.appendChild(l);
   const t = document.createElement("script"); t.src = "/sakina-tools.js?v=441c7b40"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=bd1c9bd3"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=b9a66562"; h.async = true; document.head.appendChild(h); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
 { const s = document.createElement("script"); s.src = "/season.js?v=cf214e11"; s.async = true; document.head.appendChild(s); }
 
