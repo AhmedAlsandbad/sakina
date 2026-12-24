@@ -421,8 +421,6 @@ html .tabs-bottom a::before{content:"";position:absolute;top:6px;left:50%;width:
 html .tabs-bottom a>svg{position:relative;z-index:1}
 html .tabs-bottom a[aria-current="page"]::before{transform:scaleX(1);opacity:1}
 html .tabs-bottom a svg{box-shadow:none!important;background:none!important;width:23px;height:23px}
-html .tabs-bottom a svg .fi{fill:currentColor;fill-opacity:0;transition:fill-opacity .25s ease}
-html .tabs-bottom a[aria-current="page"] svg .fi{fill-opacity:.22}
 html .tabs-bottom a[aria-current="page"] svg{transform:translateY(-1px)}
 @media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) :is(.item,.st,.rail-item,.chip,.discover-card,.sura,.time,.seg button,.icon-btn,.pb,.tabs-bottom a,.fav-btn,.cta .chip,.btn){
     transition:transform .18s var(--ease-out),background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease}html:not([data-motion="reduce"]) :is(.item,.st,.rail-item,.chip,.discover-card,.sura,.seg button,.icon-btn,.btn):active{transform:var(--press)}html:not([data-motion="reduce"]) .tabs-bottom a:active svg{transform:scale(.86)}html:not([data-motion="reduce"]) .pb:active,html:not([data-motion="reduce"]) .fav-btn:active{transform:scale(.88)}html:not([data-motion="reduce"]) .fav-btn[aria-pressed="true"] svg{animation:heartPop .45s var(--spring)}}
@@ -468,7 +466,6 @@ html :is(.sadaqa,.friday-card,.seo-head){position:relative;overflow:hidden}
 html :is(.sadaqa,.friday-card,.seo-head)::before{content:"";position:absolute;inset:0;background-image:var(--pattern);background-size:56px;opacity:.07;pointer-events:none}
 html[data-theme="light"] :is(.sadaqa,.friday-card,.seo-head)::before{opacity:.1}
 html :is(.sadaqa,.friday-card,.seo-head)>*{position:relative;z-index:1}
-html .tabs-bottom a[aria-current="page"] svg .fi{fill-opacity:.38}
 html .tabs-bottom a[aria-current="page"]{color:var(--gold)}
 html .chip.primary,html .btn.primary{background:var(--gold-grad);border-color:transparent;box-shadow:0 8px 20px -10px var(--gold)}
 html .seo-content .box,html .seo-content .grid>a,html .seo-content a.card{border-radius:var(--r-card);box-shadow:0 10px 26px -22px #000}

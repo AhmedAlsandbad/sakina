@@ -2681,3 +2681,6 @@ html.sk-bg *,html.sk-bg *::before,html.sk-bg *::after,.sk-off,.sk-off *,.sk-off 
 .seo-share>.seo-share-btn{justify-content:center;min-width:0;padding:8px 10px;white-space:nowrap}
 .seo-share>.seo-share-btn span{overflow:hidden;text-overflow:ellipsis}
 @media (max-width:359px){.seo-share>.seo-share-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+/* Audit M8: «اقرأ واستمع» stays on one line in the desktop nav. */
+header.top .tabs-top a{white-space:nowrap}
+@media (min-width:840px) and (max-width:1199px){header.top .tabs-top{gap:2px}header.top .tabs-top a{padding-inline:10px}}
