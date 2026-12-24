@@ -301,6 +301,9 @@
         sp.hidden = !n; sp.textContent = n ? " · " + ard(n) + " " + word(n) : "";
       });
       var t = $("#stTotal"); if (t) { t.hidden = !total; t.textContent = total ? "· " + ard(total) + " " + word(total) : ""; }
+      /* Dec 24 (his ask): the playing station's count on the player too, not only on the home cards. */
+      var st = curStation(), n = st && counts ? (counts[st] || 0) : 0;
+      ["#capSub", "#shSub"].forEach(function (q) { var e = $(q); if (!e) return; if (n) e.dataset.live = "· " + ard(n) + " " + word(n); else delete e.dataset.live; });
     }
     function ping() {
       clearTimeout(timer);

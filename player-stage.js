@@ -501,7 +501,7 @@
   function loadVerseCard() {
     if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
     return cardP || (cardP = new Promise(function (res, rej) {
-      var t = document.createElement("script"); t.src = "/verse-card.js?v=b0df5195"; t.async = true;
+      var t = document.createElement("script"); t.src = "/verse-card.js?v=e81c3e48"; t.async = true;
       t.onload = function () { window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card")); };
       t.onerror = function () { cardP = null; rej(new Error("card")); };
       document.head.appendChild(t);
@@ -517,7 +517,7 @@
     loadVerseCard().then(function (card) {
       clipBox.hidden = true;
       card.open({ kind: "ayah", lang: "ar", surah: d.surah, ayah: from, title: "سورة " + name, text: range[0].text, num: from, quran: true,
-        ref: name + " · الآيات " + ard(from) + "–" + ard(to), refBase: name, range: range,
+        ref: name + " · الآية " + ard(from), refBase: name, range: range,
         reciter: "مشاري العفاسي", file: "sakina-" + d.surah + "-" + from + "-" + to });
     }).catch(function () {}).then(function () { go.disabled = false; });
   }

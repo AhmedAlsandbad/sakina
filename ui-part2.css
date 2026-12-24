@@ -1781,3 +1781,5 @@ html[data-theme="light"] #qReading .mushaf-page{--pp1:#fbf6e9;--pp2:#f4ebd5;--pp
 #v-adhkar:not([hidden]){display:flex;flex-direction:column}
 #v-adhkar>*{order:2}
 #v-adhkar>.adh-disclosure{order:1}
+/* Dec 24: listeners now on the player (data-live is set by home-hub.js) */
+html #capSub[data-live]::after,html #shSub[data-live]::after{content:" " attr(data-live);color:var(--gold);white-space:nowrap}

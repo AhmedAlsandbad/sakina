@@ -232,3 +232,6 @@ html[data-motion="reduce"] .stg-bg i,html[data-motion="reduce"] .stg-in,html[dat
 .stg-clip-acts{display:flex;gap:8px}
 .stg-clip-go{flex:1;min-height:46px;border:0;border-radius:999px;background:var(--stg-acc);color:var(--stg-acc-ink);font:inherit;font-weight:700}
 .stg-clip-x{min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--stg-btnline);background:none;color:var(--stg-ink);font:inherit}
+/* the site's own <footer> look (top rule + tint) leaked into the player controls */
+.stg footer.stg-foot{margin-top:0;border-top:0;background:none}
+.stg:not([data-mode="page"]) .stg-verse::before{display:none}

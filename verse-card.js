@@ -634,7 +634,7 @@
     ov.innerHTML = '<div class="vc-sheet" role="dialog" aria-modal="true" aria-labelledby="vcTitle"><div class="vc-top"><h2 id="vcTitle">' + (c.kind === "dhikr" ? t.titleDhikr : t.titleAyah) + '</h2><button type="button" class="vc-x" aria-label="' + t.close + '">×</button></div>' +
       '<div class="vc-frame"><p class="vc-wait" role="status">' + t.wait + '</p><img alt="" hidden></div>' +
       '<div class="vc-opts">' + chips("look", LOOKS, lang) + chips("size", SIZES, lang) + noteChip + '</div>' +
-      '<div class="vc-acts"><button type="button" class="vc-chip vc-main" data-share hidden>' + t.share + '</button><button type="button" class="vc-chip" data-whatsapp>' + t.whatsapp + '</button><button type="button" class="vc-chip" data-x>' + t.x + '</button><button type="button" class="vc-chip" data-save>' + t.save + '</button><button type="button" class="vc-chip" data-copy>' + t.copy + '</button>' + (canVideo(c) ? '<button type="button" class="vc-chip vc-video" data-video>' + (c.range && c.range.length > 1 ? (c.lang === "en" ? "Video of ayat " + c.range[0].ayah + "–" + c.range[c.range.length - 1].ayah : "فيديو الآيات " + ard(c.range[0].ayah) + "–" + ard(c.range[c.range.length - 1].ayah)) : t.video) + '</button><button type="button" class="vc-chip" data-vsave hidden>' + t.videoSave + '</button>' : "") + '</div>' +
+      '<div class="vc-acts"><button type="button" class="vc-chip vc-main" data-share hidden>' + t.share + '</button><button type="button" class="vc-chip" data-whatsapp>' + t.whatsapp + '</button><button type="button" class="vc-chip" data-x>' + t.x + '</button><button type="button" class="vc-chip" data-save>' + t.save + '</button><button type="button" class="vc-chip" data-copy>' + t.copy + '</button>' + (canVideo(c) ? '<button type="button" class="vc-chip vc-video" data-video>' + videoLabel(c, t) + '</button><button type="button" class="vc-chip" data-vsave hidden>' + t.videoSave + '</button>' : "") + '</div>' +
       '<p class="vc-hint">' + t.hint + '</p></div>';
     ov.addEventListener("click", function (e) {
       if (e.target === ov || e.target.closest(".vc-x")) { close(); return; }
@@ -762,10 +762,13 @@
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
     fire("ayah_video_save");
   }
+  function videoLabel(c, t) {
+    return (c.range && c.range.length > 1 ? (c.lang === "en" ? "Video of ayat " + c.range[0].ayah + "–" + c.range[c.range.length - 1].ayah : "فيديو الآيات " + ard(c.range[0].ayah) + "–" + ard(c.range[c.range.length - 1].ayah)) : t.video);
+  }
   function resetVideo() {
     if (vBusy || !ov) return; vBlob = null;
     var vb = ov.querySelector("[data-video]"), sv = ov.querySelector("[data-vsave]");
-    if (vb) { vb.textContent = T[cur && cur.lang === "en" ? "en" : "ar"].video; vb.classList.remove("vc-main"); }
+    if (vb) { vb.textContent = videoLabel(cur || {}, T[cur && cur.lang === "en" ? "en" : "ar"]); vb.classList.remove("vc-main"); }
     if (sv) sv.hidden = true;
   }
   function ayahBytes(surah, ayah) {
@@ -856,7 +859,7 @@
     }
     vBusy = true; btn.disabled = true; btn.textContent = t.videoWait;
     var card = cur, AC = window.AudioContext || window.webkitAudioContext, actx = new AC();
-    var fail = function () { vBusy = false; btn.disabled = false; btn.textContent = t.video; if (ov) toast(t.videoFail); try { actx.close(); } catch (e) {} fire("ayah_video_fail"); };
+    var fail = function () { vBusy = false; btn.disabled = false; btn.textContent = videoLabel(card, t); if (ov) toast(t.videoFail); try { actx.close(); } catch (e) {} fire("ayah_video_fail"); };
     if (card.range && card.range.length > 1) { rangeVideo(btn, card, lang, t, actx, fail); return; }
     fetch("https://api.alquran.cloud/v1/ayah/" + card.surah + ":" + card.ayah + "/ar.alafasy")
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
