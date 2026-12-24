@@ -4,6 +4,8 @@ const { STATIONS, RUQYAH_RECITERS, RUQYAH_SURAS, RUQYAH_TEXT, ADHKAR, CITIES, PR
 const API = "https://mp3quran.net/api/v3/";
 
 const track = (n, p) => { if (window.sakinaTrack) window.sakinaTrack(n, p); };
+const reducedMotion = () => document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+const scrollBehavior = () => reducedMotion() ? "auto" : "smooth";
 /* Zero-result searches: send area + term length only, never the raw query.
    Reciter/surah names are not personal data, but a search box can receive
    anything (a pasted phone number, a name), so the conservative choice is to
@@ -935,7 +937,7 @@ const loadPlayerText = () => {
     }
     playerTextLoading = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-text.js?v=8196ae85"; s.dataset.sakinaPlayerText = "1";
+      s.src = "/player-text.js?v=ae559c2a"; s.dataset.sakinaPlayerText = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     }).catch(e => { playerTextLoading = null; throw e; });
@@ -961,7 +963,7 @@ $("#shStageBtn").onclick = () => {
     }
     playerStageLoading = loadPlayerText().then(() => new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-stage.js?v=000daf4d"; s.dataset.sakinaPlayerStage = "1";
+      s.src = "/player-stage.js?v=298a7ba8"; s.dataset.sakinaPlayerStage = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     })).catch(() => { playerStageLoading = null; toast("تعذّر فتح وضع العرض"); });
@@ -1088,7 +1090,7 @@ INIT.radio = () => {
   $("#stations").onclick = e => { const f = e.target.closest("[data-fav-kind]"); if (f) { toggleFavorite(f.dataset.favKind, f.dataset.favId); const s = STATIONS.find(x => x.id === f.dataset.favId); if (s) f.outerHTML = favoriteButton("station", s.id, s.full); if (radioFavOnly) renderRadios(); return; } const b = e.target.closest("[data-st]"); if (!b) return;
     const s = STATIONS.find(x => x.id === b.dataset.st); store.set("lastStation", s.id);
     if (P.cur && P.cur.key === "st:" + s.id) toggle(); else play(stationItem(s));
-    window.scrollTo({ top: 0, behavior: "smooth" }); };
+    window.scrollTo({ top: 0, behavior: scrollBehavior() }); };
   enhanceHub();
   loadRadios();
   paint(P.state);
@@ -1862,7 +1864,7 @@ $("#recSearch").addEventListener("input", debounce(() => { recShown = 25; render
 $("#recSearch").addEventListener("input", debounce(e => { const q = e.target.value.trim(); if (q.length > 1) track("search", { area: "reciters" }); }, 1500));
 $("#recMore").onclick = () => { recShown += 60; renderRecs(); };
 $("#allRecs").onclick = () => { $("#qPick").classList.add("q-all"); $("#allRecs").setAttribute("aria-expanded", "true"); $("#allRecs").hidden = true; track("all_reciters_open", {});
-  const t = $("#pioneersShelf"); if (t && !t.hidden) t.scrollIntoView({ behavior: "smooth", block: "start" }); };
+  const t = $("#pioneersShelf"); if (t && !t.hidden) t.scrollIntoView({ behavior: scrollBehavior(), block: "start" }); };
 $("#recList").onclick = e => {
   const rr = e.target.closest("[data-rec-radio]");
   if (rr) { playRadio(RADIOS.find(x => String(x.id) === rr.dataset.recRadio)); return; }
@@ -1924,7 +1926,7 @@ function openReciter(id, moshafId, fromPop) {
     return `<button class="chip" data-ms="${m.id}" aria-pressed="${m.id === curMoshaf.id}">${esc(m.rw)}${m.type ? " · " + esc(m.type) : ""}${dup}<small>${ard(m.list.length)}</small></button>`; }).join("");
   $("#moshafChips").hidden = r.moshaf.length < 2;
   renderSuras();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({ top: 0, behavior: scrollBehavior() });
 }
 function renderSuras() {
   const m = curMoshaf, q = norm($("#suraSearch").value);
@@ -1996,7 +1998,7 @@ INIT.ruqyah = () => {
   const labels = RUQYAH_TEXT.map(rqLabel);
   $("#rReader").innerHTML = `<div class="rq-jump" role="group" aria-label="أقسام الرقية">${labels.map((l, i) => `<button type="button" class="chip" data-rq="${i}">${l}</button>`).join("")}</div>` +
     RUQYAH_TEXT.map((v, i) => `<section class="part rq-part" id="rq-${i}"><h3 class="rq-head"><span class="rq-num">${ard(i + 1)}</span><span class="rq-t">${v.h === "من السنة" ? "من الأدعية النبوية" : v.h}</span>${/ثلاث/.test(v.s) ? "" : `<span class="rq-s">${v.s}</span>`}${/ثلاث/.test(v.s) ? '<span class="rq-x" aria-label="ثلاث مرات">×٣</span>' : ""}</h3><p class="q">${v.q}</p></section>`).join("");
-  $("#rReader .rq-jump").onclick = e => { const b = e.target.closest("[data-rq]"); if (b) $("#rq-" + b.dataset.rq).scrollIntoView({ behavior: "smooth", block: "start" }); };
+  $("#rReader .rq-jump").onclick = e => { const b = e.target.closest("[data-rq]"); if (b) $("#rq-" + b.dataset.rq).scrollIntoView({ behavior: scrollBehavior(), block: "start" }); };
   renderRTracks();
 };
 function renderRTracks() {
@@ -2122,7 +2124,7 @@ function renderAdhkar() {
 function adhProgress(st) {
   const items = adhItems(); let done = 0, total = 0, full = 0;
   items.forEach(d => { const n = Math.min(st[d.id] || 0, d.c); done += n; total += d.c; if (n >= d.c) full++; });
-  $("#adhBar").style.width = (done / total * 100) + "%";
+  $("#adhBar").style.transform = "scaleX(" + (total ? done / total : 0) + ")";
   $("#adhProg").textContent = `${ard(full)} من ${ard(items.length)}`;
   $("#adhResume").hidden = done === 0 || full === items.length;
 }
@@ -2137,7 +2139,7 @@ let verseCardP = null;
 function verseCard() {
   if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
   return verseCardP || (verseCardP = new Promise((res, rej) => {
-    const t = document.createElement("script"); t.src = "/verse-card.js?v=cddc5eec"; t.async = true;
+    const t = document.createElement("script"); t.src = "/verse-card.js?v=dfbfc2ca"; t.async = true;
     t.onload = () => window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card"));
     t.onerror = () => { verseCardP = null; rej(new Error("card")); };
     document.head.appendChild(t);
@@ -2184,7 +2186,7 @@ $("#adhList").onclick = e => {
   if (!left) {
     b.classList.add("done");
     const nextEl = [...$$("#adhList .dhikr")].find(x => !x.classList.contains("done"));
-    if (nextEl) setTimeout(() => nextEl.scrollIntoView({ behavior: "smooth", block: "center" }), 280);
+    if (nextEl) setTimeout(() => nextEl.scrollIntoView({ behavior: scrollBehavior(), block: "center" }), 280);
     else { toast("أتممت " + adhLabels[period] + "، تقبّل الله"); track("adhkar_complete", { period: adhLabels[period] }); }
   }
   adhProgress(st);
@@ -2970,7 +2972,7 @@ window.sakinaApp = {
   suwar: () => SUWAR
 };
 { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=f2da287a"; document.head.appendChild(l);
-  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=43f40eec"; t.async = true; document.head.appendChild(t); }
+  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=441c7b40"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
 if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=292b5e98"; h.async = true; document.head.appendChild(h); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */

@@ -228,3 +228,5 @@ html body.mr-immersive .mr .mr-bar,body.mr-immersive .mr-bar{margin-inline:auto!
     padding:7px 2px;min-height:58px;font-size:.76rem;line-height:1.15;white-space:normal;text-align:center;border-radius:16px}
   body:not(.mr-immersive) .mr-bar>button svg{width:20px;height:20px}
 }
+
+html[data-motion="reduce"] *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}

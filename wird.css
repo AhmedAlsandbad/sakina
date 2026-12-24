@@ -28,3 +28,5 @@
 #wirdApp .quiz-chips{display:grid;grid-template-columns:1fr 1fr}
 #wirdApp .quiz-chip{text-align:center}
 @media(max-width:600px){#wirdApp .quiz-chips .quiz-chip:nth-child(3){grid-column:span 2}}
+
+html[data-motion="reduce"] *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
