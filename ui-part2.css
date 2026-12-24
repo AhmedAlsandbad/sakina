@@ -2426,29 +2426,6 @@ html .sakina-home-install .sakina-home-install-close svg{width:16px;height:16px}
 /* Friday card: no pattern behind the words (a soft one at the edge only), one clean row per sunnah. */
 html .friday-card::before{-webkit-mask:radial-gradient(120% 90% at 50% 45%,transparent 55%,#000 100%);mask:radial-gradient(120% 90% at 50% 45%,transparent 55%,#000 100%)}
 html .friday-mark{width:48px;height:48px;border-radius:16px;color:#b5762a;background:color-mix(in srgb,#c98a3a 12%,var(--panel))}
-html .friday-details>summary{display:flex;align-items:center;gap:var(--sp-2);min-height:44px;font-weight:600;cursor:pointer}
-html .friday-details>summary .fsn-prog{margin-inline-start:auto;padding:2px 10px;border-radius:999px;font-size:.74rem;font-weight:600;color:#8a5a1e;background:color-mix(in srgb,#c98a3a 16%,transparent)}
-html .friday-sunan{gap:0!important;margin-top:var(--sp-1)!important}
-html .friday-sunan li.fsn{display:grid!important;grid-template-columns:1fr 44px;align-items:center;gap:0 var(--sp-1);padding:0!important;border:0!important;border-radius:0!important;background:none!important;border-top:1px solid color-mix(in srgb,var(--gold) 18%,var(--rule))!important}
-html .fsn-row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:var(--sp-2);min-height:56px;padding:var(--sp-1) 0;border:0;background:none;color:var(--ink);text-align:start;font:inherit;cursor:pointer}
-html .fsn-ic{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;color:#b5762a;background:color-mix(in srgb,#c98a3a 11%,transparent)}
-html .fsn-ic svg{width:21px;height:21px}
-html .fsn-tx{min-width:0;display:grid;gap:2px}
-html .fsn-tx b{font-size:.95rem;font-weight:600}
-html .fsn-line{font-family:var(--f-naskh,"Amiri",serif);font-size:.9rem;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html .fsn-grade{font-size:.68rem;font-weight:600;padding:2px 8px;border-radius:999px;color:var(--ok,#3f7a52);background:color-mix(in srgb,var(--ok,#3f7a52) 12%,transparent);white-space:nowrap}
-html .fsn-done{width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;background:none;cursor:pointer}
-html .fsn-done svg{width:26px;height:26px;padding:4px;border-radius:50%;border:1.5px solid color-mix(in srgb,#c98a3a 45%,var(--rule));color:transparent;transition:background var(--dur-ui) var(--ease-out),color var(--dur-ui) var(--ease-out),border-color var(--dur-ui)}
-html .fsn-done[aria-pressed="true"] svg{background:#b5762a;border-color:#b5762a;color:#fff}
-html .fsn.is-done .fsn-tx b{color:var(--dim)}
-html .fsn-more{grid-column:1/-1;display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s var(--ease-out)}
-html .fsn-more>div{overflow:hidden;padding-inline-start:48px}
-html .fsn.open .fsn-more{grid-template-rows:1fr}
-html .fsn.open .fsn-more>div{padding-bottom:var(--sp-2)}
-html .fsn-more q{display:block;font-family:var(--f-naskh,"Amiri",serif);font-size:1rem;line-height:1.8;color:var(--ink);quotes:"«" "»"}
-html .fsn-more small{display:block;margin-top:2px;font-size:.74rem;color:var(--dim)}
-html .fsn.open .fsn-line{white-space:normal;opacity:0;height:0}
-@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .fsn-done[aria-pressed="true"] svg{animation:skPop .45s var(--ease-out) both} html:not([data-motion="reduce"]) .fsn-row:active{transform:scale(.98)}}
 /* «صدقة جارية» and «ليه عملت سكينة»: pattern at the edges only, a balanced intro line, a quiet row link. */
 html .sadaqa::before{-webkit-mask:radial-gradient(120% 90% at 50% 45%,transparent 55%,#000 100%);mask:radial-gradient(120% 90% at 50% 45%,transparent 55%,#000 100%)}
 html .dedication-sub{text-wrap:balance;max-width:34ch;margin-inline:auto}
@@ -2609,3 +2586,71 @@ html .tuner-panel button.pressed::after{opacity:1;transition:none}
 @keyframes tnNudge{0%{transform:translateX(0)}35%{transform:translateX(-14px)}70%{transform:translateX(5px)}100%{transform:translateX(0)}}
 @media (prefers-reduced-motion:reduce){html #tuner .tuner-needle{transition:none}html #tuner::after{animation:none}}
 html[data-motion="reduce"] #tuner .tuner-needle{transition:none}
+/* Friday sunnahs (Dec 24, «وطريقه عرض سنن الجمعه»): always in view as a swipeable row of tiles, a ring beside the title, a bottom sheet for the hadith. */
+html .fsn-titlerow{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+html .fsn-ring{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 6px;border-radius:999px;font-size:.78rem;font-weight:600;color:#8a5a1e;background:color-mix(in srgb,#c98a3a 13%,transparent);white-space:nowrap}
+html .fsn-ring svg{width:22px;height:22px;transform:rotate(-90deg)}
+html .fsn-ring circle{fill:none;stroke-width:3.6}
+html .fsn-ring .t{stroke:color-mix(in srgb,#c98a3a 24%,transparent)}
+html .fsn-ring .v{stroke:#b5762a;stroke-linecap:round;stroke-dasharray:var(--p,0) 100;transition:stroke-dasharray .6s var(--ease-out)}
+html .fsn-ring.full{color:#fff;background:#9a6220}html .fsn-ring.full .t{stroke:color-mix(in srgb,#fff 35%,transparent)}html .fsn-ring.full .v{stroke:#fff}
+html[data-theme="dark"] .fsn-ring{color:#e7b878}@media(prefers-color-scheme:dark){html:not([data-theme]) .fsn-ring{color:#e7b878}}
+html .fsn-strip{margin-top:var(--sp-2);border-top:1px solid color-mix(in srgb,var(--gold) 18%,var(--rule));padding-top:var(--sp-2)}
+html .fsn-label{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-2);margin:0 0 var(--sp-1);font-weight:600;font-size:.95rem;color:var(--ink)}
+html .fsn-hint{font-weight:400;font-size:.74rem;color:var(--dim)}
+html .fsn-strip .friday-sunan{display:flex!important;gap:var(--sp-1)!important;margin:0 calc(-1 * var(--sp-2))!important;padding:var(--sp-1) var(--sp-2) var(--sp-2)!important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--sp-2);overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+html .fsn-strip .friday-sunan::-webkit-scrollbar{display:none}
+html .fsn-strip .friday-sunan.fade-end{-webkit-mask:linear-gradient(to left,#000 calc(100% - 40px),transparent);mask:linear-gradient(to left,#000 calc(100% - 40px),transparent)}
+html .fsn-strip .friday-sunan.fade-start{-webkit-mask:linear-gradient(to right,#000 calc(100% - 40px),transparent);mask:linear-gradient(to right,#000 calc(100% - 40px),transparent)}
+html .fsn-strip .friday-sunan.fade-start.fade-end{-webkit-mask:linear-gradient(to right,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask:linear-gradient(to right,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+html .fsn-strip .friday-sunan li.fsn{position:relative;flex:0 0 136px;display:block!important;padding:0!important;border:1px solid color-mix(in srgb,#c98a3a 26%,var(--rule))!important;border-radius:16px!important;background:color-mix(in srgb,#c98a3a 7%,var(--panel))!important;scroll-snap-align:start;transition:background var(--dur-ui) var(--ease-out),border-color var(--dur-ui) var(--ease-out),transform .2s var(--ease-out)}
+html .fsn-tile{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-1);width:100%;min-height:128px;padding:var(--sp-2) var(--sp-2) var(--sp-2);border:0;background:none;color:var(--ink);text-align:start;font:inherit;cursor:pointer;border-radius:16px}
+html .fsn-tile b{font-size:.9rem;font-weight:600;line-height:1.45;text-wrap:balance}
+html .fsn-ic{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:12px;color:#b5762a;background:color-mix(in srgb,#c98a3a 13%,transparent)}
+html .fsn-ic svg{width:21px;height:21px}
+html .fsn-grade{margin-top:auto;font-size:.68rem;font-weight:600;padding:2px 8px;border-radius:999px;color:var(--ok,#3f7a52);background:color-mix(in srgb,var(--ok,#3f7a52) 12%,transparent);white-space:nowrap}
+html .fsn-strip .fsn-done{position:absolute;top:2px;inset-inline-end:2px;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;background:none;cursor:pointer}
+html .fsn-done svg{width:26px;height:26px;padding:4px;border-radius:50%;border:1.5px solid color-mix(in srgb,#c98a3a 45%,var(--rule));color:transparent;background:var(--panel);transition:background var(--dur-ui) var(--ease-out),color var(--dur-ui) var(--ease-out),border-color var(--dur-ui)}
+html .fsn-done svg path,html .fsh-done svg path{stroke-dasharray:1;stroke-dashoffset:0}
+html .fsn-done[aria-pressed="true"] svg{background:#9a6220;border-color:#9a6220;color:#fff}
+html .fsn-strip li.fsn.is-done{background:color-mix(in srgb,#c98a3a 15%,var(--panel))!important;border-color:color-mix(in srgb,#b5762a 55%,var(--rule))!important}
+html .fsn.is-done .fsn-tile b{color:color-mix(in srgb,var(--ink) 75%,transparent)}
+/* Sheet */
+html .fsh{position:fixed;inset:0;z-index:90}
+html .fsh[hidden]{display:none}
+html .fsh-back{position:absolute;inset:0;background:rgba(10,14,12,.42);opacity:0;transition:opacity .3s var(--ease-out)}
+html .fsh-panel{position:absolute;inset-inline:0;bottom:0;max-width:560px;margin-inline:auto;padding:var(--sp-1) var(--sp-3) calc(var(--sp-3) + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:var(--panel);color:var(--ink);box-shadow:0 -12px 40px rgba(0,0,0,.18);border-top:1px solid color-mix(in srgb,#c98a3a 30%,var(--rule));transform:translateY(calc(100% + 24px));transition:transform .34s cubic-bezier(.2,.9,.25,1.05);touch-action:none}
+html .fsh.on .fsh-back{opacity:1}
+html .fsh.on .fsh-panel{transform:translateY(var(--dy,0px))}
+html .fsh-panel.drag{transition:none}
+html .fsh-grip{display:block;width:40px;height:5px;margin:0 auto var(--sp-2);border-radius:999px;background:color-mix(in srgb,var(--ink) 18%,transparent)}
+html .fsh-head{display:flex;align-items:center;gap:var(--sp-2)}
+html .fsh-head h3{flex:1;margin:0;font-family:var(--f-display);font-size:1.2rem;line-height:1.5;color:var(--ink)}
+html .fsh-x{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink);cursor:pointer}
+html .fsh-x svg{width:18px;height:18px}
+html .fsh-q{display:block;margin:var(--sp-3) 0 var(--sp-1);font-family:var(--f-naskh,"Amiri",serif);font-size:1.22rem;line-height:1.95;color:var(--ink);quotes:"«" "»";text-wrap:pretty}
+html .fsh-src{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-1);margin:0 0 var(--sp-3)}
+html .fsh-src .fsn-grade{margin:0}
+html .fsh-src small{font-size:.78rem;color:var(--dim)}
+html .fsh-done{display:flex;align-items:center;justify-content:center;gap:var(--sp-1);width:100%;min-height:48px;border-radius:999px;border:1px solid color-mix(in srgb,#c98a3a 45%,var(--rule));background:none;color:#8a5a1e;font:600 .95rem/1 var(--f-body);cursor:pointer;transition:background var(--dur-ui) var(--ease-out),color var(--dur-ui) var(--ease-out)}
+html .fsh-done svg{width:20px;height:20px;color:transparent;border-radius:50%;border:1.5px solid currentColor;padding:2px;transition:color var(--dur-ui)}
+html .fsh-done[aria-pressed="true"]{background:#9a6220;border-color:#9a6220;color:#fff}
+html .fsh-done[aria-pressed="true"] svg{color:#fff;border-color:transparent}
+html[data-theme="dark"] .fsh-done:not([aria-pressed="true"]){color:#e7b878}@media(prefers-color-scheme:dark){html:not([data-theme]) .fsh-done:not([aria-pressed="true"]){color:#e7b878}}
+@media (prefers-reduced-motion:no-preference){
+html:not([data-motion="reduce"]) .fsn-done[aria-pressed="true"] svg{animation:skPop .45s var(--ease-out) both}
+html:not([data-motion="reduce"]) .fsn-done[aria-pressed="true"] svg path,html:not([data-motion="reduce"]) .fsh-done[aria-pressed="true"] svg path{animation:fsnDraw .38s .08s var(--ease-out) both}
+html:not([data-motion="reduce"]) .fsn-tile:active{transform:scale(.97)}
+html:not([data-motion="reduce"]) .fsn-strip li.fsn{animation:fsnIn .5s calc(var(--i,0) * 60ms) var(--ease-out) both}
+}
+@keyframes fsnDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes fsnIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html .fsh-panel,html .fsh-back,html .fsn-ring .v{transition:none}}
+html[data-motion="reduce"] .fsh-panel,html[data-motion="reduce"] .fsh-back{transition:none}
+/* Mushaf tools on a phone (his PDF: crowded «المزيد» row): short labels, one even row, nothing cut. */
+@media (max-width:560px){
+  html .mr-bar{gap:6px}
+  html .mr-bar>button{padding:7px 2px;font-size:.76rem;overflow:hidden}
+  html .mr-bar>button[data-short]>span{display:none}
+  html .mr-bar>button[data-short]::after{content:attr(data-short)}
+}

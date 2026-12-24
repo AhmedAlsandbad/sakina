@@ -3,8 +3,8 @@
       page its bottom space back. The bar comes back with the next play.
    2. The «add to Home Screen» card: hidden for good once the site has run as an installed app on
       this device, shown at most once every 7 days, and its close button sits in the card's corner.
-   3. Friday sunnahs: one clean row each, with its own line icon, the title, one line of the hadith
-      and its grade; a tap opens the full text, and «عملتها» marks it done for this Friday only.
+   3. Friday sunnahs: a swipeable row of tiles, always in view, with a «عملتها» check each and a
+      ring beside the card title; a tap opens the hadith and its grade in a bottom sheet.
    4. «آية اليوم»: the tafsir stays folded until asked for, and the choice is remembered.
    5. The home scene: what it showed last is kept, so the next visit paints the right sky, Friday
       state and headline from the first frame (see the inline script after #hubScene). */
@@ -46,7 +46,10 @@
     else if (!card.hidden) { ls.set("sakina:installShown", String(Date.now())); try { sessionStorage.setItem("sakina:instSess", "1"); } catch (e) {} }
   }
 
-  /* 3. Friday sunnahs. */
+  /* 3. Friday sunnahs (his note Dec 24: «وطريقه عرض سنن الجمعه»): always in view, no tap to unfold.
+     A swipeable row of six tiles, each with its line icon, short title and a «عملتها» check; a ring
+     beside the card title counts this Friday's checks. A tap on a tile opens its hadith and grade in
+     a bottom sheet. The checks are kept per Friday, as before. */
   var ICONS = [
     '<path d="M12 7c-1.8-1.6-4.3-2.3-8-2.3v13c3.7 0 6.2.7 8 2.3 1.8-1.6 4.3-2.3 8-2.3v-13c-3.7 0-6.2.7-8 2.3zM12 7v13"/>',
     '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
@@ -55,40 +58,113 @@
     '<path d="M4 12a8 8 0 0 1 8-8M12 4v4M20 12a8 8 0 0 1-8 8M12 20v-4"/><circle cx="12" cy="12" r="1.6"/><path d="M8.5 15.5 6 18M15.5 8.5 18 6"/>',
     '<path d="M7 3h10M7 21h10M8 3c0 4 8 5 8 9s-8 5-8 9M16 3c0 4-8 5-8 9s8 5 8 9"/>'
   ];
+  var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  var svgIc = function (i) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[i] || ICONS[0]) + '</svg>'; };
   function fridayKey() {
     var d = new Date(), wd = d.getDay(); if (wd === 4) d.setDate(d.getDate() + 1); else if (wd !== 5) d.setDate(d.getDate() + (5 - wd + 7) % 7);
     return "sakina:fridayDone:" + d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
   }
-  var list = $(".friday-sunan");
-  if (list && !list.dataset.rows) {
+  var list = $(".friday-sunan"), fdet = $("#fridayDetails");
+  if (list && fdet && !list.dataset.rows) {
     list.dataset.rows = "1";
     var done = {}; try { done = JSON.parse(ls.get(fridayKey()) || "{}") || {}; } catch (e) {}
-    var items = Array.prototype.slice.call(list.children), total = items.length;
-    var sum = $(".friday-details > summary"), prog = document.createElement("span");
-    prog.className = "fsn-prog"; if (sum) sum.appendChild(prog);
-    var count = function () { var n = Object.keys(done).filter(function (k) { return done[k]; }).length; prog.textContent = n ? (EN ? n + " of " + total : ard(n) + " من " + ard(total)) : ""; prog.hidden = !n; };
+    var items = Array.prototype.slice.call(list.children), total = items.length, data = [];
+    /* The fold goes: the list stays open, and its summary becomes a plain label. */
+    fdet.open = true; fdet.classList.add("fsn-strip");
+    var sum = fdet.querySelector("summary");
+    if (sum) {
+      var lab = document.createElement("p"); lab.className = "fsn-label"; lab.textContent = EN ? "Friday sunnahs" : "سنن الجمعة";
+      var hint = document.createElement("span"); hint.className = "fsn-hint"; hint.textContent = EN ? "Tap one for its hadith" : "اضغط على أي سنّة لحديثها";
+      lab.appendChild(hint); fdet.insertBefore(lab, sum); sum.hidden = true;
+      fdet.addEventListener("toggle", function () { if (!fdet.open) fdet.open = true; });
+    }
+    /* Ring beside the card title. */
+    var ft = $("#fridayTitle"), ring = document.createElement("span");
+    ring.className = "fsn-ring"; ring.setAttribute("role", "img");
+    ring.innerHTML = '<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" class="t"/><circle cx="18" cy="18" r="15" class="v" pathLength="100"/></svg><b></b>';
+    if (ft) { var hw = document.createElement("div"); hw.className = "fsn-titlerow"; ft.parentNode.insertBefore(hw, ft); hw.appendChild(ft); hw.appendChild(ring); }
+    var count = function () {
+      var n = Object.keys(done).filter(function (k) { return done[k]; }).length;
+      ring.querySelector("b").textContent = EN ? n + " of " + total : ard(n) + " من " + ard(total);
+      ring.style.setProperty("--p", String(Math.round(n / total * 100)));
+      ring.setAttribute("aria-label", EN ? n + " of " + total + " Friday sunnahs done" : "عملت " + ard(n) + " من " + ard(total) + " سنن الجمعة");
+      ring.classList.toggle("full", n === total);
+    };
+    var setters = [];
     items.forEach(function (li, i) {
       var b = li.querySelector("b"), q = li.querySelector("q"), sm = li.querySelector("small");
       if (!b || !q) return;
       var src = sm ? sm.textContent : "", grade = /متفق عليه|Bukhari and Muslim|agreed/i.test(src) ? (EN ? "Agreed upon" : "متفق عليه") : /صحح|صحيح|sahih|authentic/i.test(src) ? (EN ? "Sahih" : "صحيح") : /حسن|hasan/i.test(src) ? (EN ? "Hasan" : "حسن") : "";
-      li.className = "fsn"; li.dataset.i = i;
-      li.innerHTML = '<button type="button" class="fsn-row" aria-expanded="false"><span class="fsn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + (ICONS[i] || ICONS[0]) + '</svg></span><span class="fsn-tx"><b></b><span class="fsn-line"></span></span>' + (grade ? '<span class="fsn-grade"></span>' : "") + '</button>' +
-        '<button type="button" class="fsn-done" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>' +
-        '<div class="fsn-more"><div><q></q><small></small></div></div>';
-      li.querySelector(".fsn-tx b").textContent = b.textContent;
-      li.querySelector(".fsn-line").textContent = q.textContent;
+      data[i] = { t: b.textContent, q: q.textContent, src: src, g: grade };
+      li.className = "fsn"; li.dataset.i = i; li.style.setProperty("--i", i);
+      li.innerHTML = '<button type="button" class="fsn-tile" aria-haspopup="dialog"><span class="fsn-ic">' + svgIc(i) + '</span><b></b>' + (grade ? '<span class="fsn-grade"></span>' : "") + '</button>' +
+        '<button type="button" class="fsn-done" aria-pressed="false">' + CHECK + '</button>';
+      li.querySelector(".fsn-tile b").textContent = b.textContent;
       if (grade) li.querySelector(".fsn-grade").textContent = grade;
-      li.querySelector(".fsn-more q").textContent = q.textContent;
-      li.querySelector(".fsn-more small").textContent = src;
+      li.querySelector(".fsn-tile").setAttribute("aria-label", b.textContent + (EN ? ": read the hadith" : ": اقرأ الحديث"));
       var dn = li.querySelector(".fsn-done");
       dn.setAttribute("aria-label", (EN ? "Done: " : "عملتها: ") + b.textContent);
       var set = function (on) { dn.setAttribute("aria-pressed", String(!!on)); li.classList.toggle("is-done", !!on); };
-      set(done[i]);
-      dn.addEventListener("click", function () { done[i] = !done[i]; set(done[i]); ls.set(fridayKey(), JSON.stringify(done)); count(); });
-      var row = li.querySelector(".fsn-row");
-      row.addEventListener("click", function () { var o = !li.classList.contains("open"); li.classList.toggle("open", o); row.setAttribute("aria-expanded", String(o)); });
+      setters[i] = set; set(done[i]);
+      dn.addEventListener("click", function () { toggle(i); });
+      li.querySelector(".fsn-tile").addEventListener("click", function (e) { openSheet(i, e.currentTarget); });
     });
+    var toggle = function (i) { done[i] = !done[i]; setters[i](done[i]); ls.set(fridayKey(), JSON.stringify(done)); count(); if (sheet && sheet.dataset.i == i) sheetDone(); };
+    /* Edge fade: only on the side that still has tiles to swipe to. */
+    var edges = function () {
+      var max = list.scrollWidth - list.clientWidth, x = Math.abs(list.scrollLeft);
+      list.classList.toggle("fade-end", max - x > 4); list.classList.toggle("fade-start", x > 4);
+    };
+    list.addEventListener("scroll", edges, { passive: true }); addEventListener("resize", edges); requestAnimationFrame(edges);
     count();
+
+    /* The bottom sheet. */
+    var sheet = null, lastFocus = null;
+    var sheetDone = function () {
+      var i = +sheet.dataset.i, on = !!done[i], btn = sheet.querySelector(".fsh-done");
+      btn.setAttribute("aria-pressed", String(on));
+      btn.querySelector("span").textContent = on ? (EN ? "Done" : "عملتها") : (EN ? "Mark as done" : "علّمها إني عملتها");
+    };
+    var closeSheet = function () {
+      if (!sheet || !sheet.classList.contains("on")) return;
+      sheet.classList.remove("on");
+      var s = sheet; setTimeout(function () { if (!s.classList.contains("on")) s.hidden = true; }, still() ? 0 : 320);
+      if (lastFocus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+    };
+    function build() {
+      sheet = document.createElement("div"); sheet.className = "fsh"; sheet.hidden = true;
+      sheet.innerHTML = '<div class="fsh-back"></div><div class="fsh-panel" role="dialog" aria-modal="true" aria-labelledby="fshTitle"><span class="fsh-grip" aria-hidden="true"></span>' +
+        '<div class="fsh-head"><span class="fsn-ic"></span><h3 id="fshTitle"></h3><button type="button" class="fsh-x" aria-label="' + (EN ? "Close" : "إغلاق") + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>' +
+        '<q class="fsh-q"></q><p class="fsh-src"><span class="fsn-grade"></span><small></small></p>' +
+        '<button type="button" class="fsh-done" aria-pressed="false">' + CHECK + '<span></span></button></div>';
+      document.body.appendChild(sheet);
+      sheet.querySelector(".fsh-back").addEventListener("click", closeSheet);
+      sheet.querySelector(".fsh-x").addEventListener("click", closeSheet);
+      sheet.querySelector(".fsh-done").addEventListener("click", function () { toggle(+sheet.dataset.i); });
+      sheet.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") { e.preventDefault(); closeSheet(); }
+        if (e.key === "Tab") { var f = sheet.querySelectorAll("button"), a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+      });
+      /* Drag the panel down to close it. */
+      var p = sheet.querySelector(".fsh-panel"), y0 = null;
+      p.addEventListener("pointerdown", function (e) { if (e.target.closest("button")) return; y0 = e.clientY; p.classList.add("drag"); });
+      p.addEventListener("pointermove", function (e) { if (y0 == null) return; p.style.setProperty("--dy", Math.max(0, e.clientY - y0) + "px"); });
+      var up = function (e) { if (y0 == null) return; var dy = e.clientY - y0; y0 = null; p.classList.remove("drag"); p.style.removeProperty("--dy"); if (dy > 70) closeSheet(); };
+      p.addEventListener("pointerup", up); p.addEventListener("pointercancel", up);
+    }
+    function openSheet(i, from) {
+      if (!sheet) build();
+      var d = data[i]; lastFocus = from;
+      sheet.dataset.i = i;
+      sheet.querySelector(".fsh-head .fsn-ic").innerHTML = svgIc(i);
+      sheet.querySelector("#fshTitle").textContent = d.t;
+      sheet.querySelector(".fsh-q").textContent = d.q;
+      var g = sheet.querySelector(".fsh-src .fsn-grade"); g.textContent = d.g; g.hidden = !d.g;
+      sheet.querySelector(".fsh-src small").textContent = d.src;
+      sheetDone();
+      sheet.hidden = false; void sheet.offsetWidth; sheet.classList.add("on");
+      setTimeout(function () { try { sheet.querySelector(".fsh-x").focus({ preventScroll: true }); } catch (e) {} }, 60);
+    }
   }
 
   /* 4. «آية اليوم»: tafsir folded by default, remembered once opened. */
