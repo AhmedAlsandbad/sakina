@@ -2654,3 +2654,8 @@ html[data-motion="reduce"] .fsh-panel,html[data-motion="reduce"] .fsh-back{trans
   html .mr-bar>button[data-short]>span{display:none}
   html .mr-bar>button[data-short]::after{content:attr(data-short)}
 }
+/* Mushaf tools on a phone, second pass (live check Dec 24): the buttons did not stretch, so the labels sat on the pill edges. An even five-column grid gives each tool the same width. */
+@media (max-width:560px){
+  html body:not(.mr-immersive) .mr-bar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;max-width:none}
+  html body:not(.mr-immersive) .mr-bar>button{width:auto;max-width:none;min-width:0;flex:none;margin:0}
+}
