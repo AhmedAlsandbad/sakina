@@ -2363,3 +2363,35 @@ html .scene .pill::after,html .on-air .oa-go::after{content:"";position:absolute
 /* Design tokens (Dec 24, his references): Apple HIG first (44px taps, 16px body); one 8px spacing scale with 4px half steps; Material 3 breakpoints 600/840; motion 120/360/600ms, ease-out arrivals. */
 :root{--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;--sp-8:64px;
   --dur-press:120ms;--dur-ui:360ms;--dur-scene:600ms;--ease-out:cubic-bezier(.33,1,.68,1);--tap:44px}
+/* ===== Dec 24 footer (his pick; patterns from footer.design, Apple HIG sizes, 8px scale) =====
+   A calm closing panel: a gold hairline with the diamond, the wordmark, the site links as tidy chips
+   once opened, and the credit with round 44px social buttons. The page leaves room for the player. */
+html body footer{position:relative;margin-top:var(--sp-7);padding:var(--sp-6) 0 calc(var(--sp-5) + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--gold) 6%,var(--panel)) 40%);border-top:1px solid color-mix(in srgb,var(--gold) 28%,var(--rule));border-radius:28px 28px 0 0}
+html body footer::before{content:"";position:absolute;top:-6px;left:50%;width:11px;height:11px;margin-left:-5.5px;transform:rotate(45deg);background:var(--gold);border-radius:2px;box-shadow:0 0 0 4px var(--bg,var(--panel))}
+html body footer>.wrap{display:grid;gap:var(--sp-4);justify-items:center;text-align:center}
+html body footer>.wrap::before{content:"";display:block;width:84px;height:66px;background:var(--gold);-webkit-mask:url(/logo-wordmark-night.svg) center/contain no-repeat;mask:url(/logo-wordmark-night.svg) center/contain no-repeat;opacity:.92;pointer-events:none}
+html body footer details{width:100%;max-width:680px}
+html body footer details>summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:44px;padding:0 var(--sp-5);
+  border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 30%,var(--rule));background:var(--panel);color:var(--ink);font-weight:600;cursor:pointer}
+html body footer details>summary::-webkit-details-marker{display:none}
+html body footer details>summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg) translateY(-2px);transition:transform var(--dur-ui) var(--ease-out)}
+html body footer details[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
+html body footer .footer-links-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2);margin-top:var(--sp-4);text-align:start}
+@media(min-width:600px){html body footer .footer-links-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+html body footer .footer-links-list a{min-height:44px;padding:var(--sp-2) var(--sp-3);border-radius:14px;background:color-mix(in srgb,var(--panel) 70%,transparent);border:1px solid var(--rule);color:var(--ink);text-decoration:none;font-size:.9rem;line-height:1.35}
+html body footer .footer-links-list a:hover{border-color:color-mix(in srgb,var(--gold) 45%,var(--rule))}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) body footer details[open] .footer-links-list a{animation:footIn .36s var(--ease-out) backwards}
+  html:not([data-motion="reduce"]) body footer details[open] .footer-links-list a:nth-child(n+4){animation-delay:60ms}
+  html:not([data-motion="reduce"]) body footer details[open] .footer-links-list a:nth-child(n+8){animation-delay:120ms}
+  html:not([data-motion="reduce"]) body footer details[open] .footer-links-list a:nth-child(n+12){animation-delay:180ms}
+  html:not([data-motion="reduce"]) body footer :is(.footer-links-list a,.social a,details>summary):active{transform:scale(.97);transition:transform var(--dur-press)}
+}
+@keyframes footIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+html body footer .credit{display:grid;gap:var(--sp-3);justify-items:center;color:var(--dim);font-size:.85rem}
+html body footer .social{display:flex;gap:var(--sp-2);flex-wrap:wrap;justify-content:center}
+html body footer .social a{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--rule);background:var(--panel);color:var(--ink)}
+html body footer .social a svg{width:18px;height:18px;fill:currentColor}
+html body footer .social a:hover{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 45%,var(--rule))}
+html body footer .appearance-options{max-width:680px}
