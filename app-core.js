@@ -2603,10 +2603,11 @@ function showReminder(text, dir) {
   dhikrSchedule(dhikrStay(text));
 }
 function updateFridayReminder() {
-  const friday = new Date().getDay() === 5;
+  const jw = window.sakinaJumuah ? window.sakinaJumuah() : "";
+  const friday = PT ? !!jw : new Date().getDay() === 5;
   const changed = friday !== reminderFriday;
   if (changed) { reminderFriday = friday; reminderIndex = friday ? 0 : reminderIndex % everydayReminders.length; }
-  $("#fridayLabel").textContent = friday ? "اليوم الجمعة" : "ذكر وطمأنينة";
+  $("#fridayLabel").textContent = friday ? (jw === "eve" ? "ليلة الجمعة" : "اليوم الجمعة") : "ذكر وطمأنينة";
   $("#fridayTitle").textContent = friday ? "جمعة مباركة" : "استراحة ذكر";
   $("#fridayHint").textContent = friday ? "سورة الكهف وآداب الجمعة والدعاء" : "لحظات تذكر فيها الله";
   /* Off Fridays the card held only the rotating dhikr; that now floats in as
@@ -2614,6 +2615,20 @@ function updateFridayReminder() {
   const fc = document.querySelector(".friday-card"); if (fc) fc.hidden = !friday;
   $("#fridayActions").hidden = !friday;
   $("#fridayDetails").hidden = !friday;
+  /* Kahf progress from the last reading, and the last hour of Friday's Asr for dua. */
+  const kb = $("#fridayKahf");
+  if (kb) {
+    const lr = store.get("lastRead", null), on = friday && lr && lr.s === 18 && lr.a > 1 && Date.now() - (lr.t || 0) < 2 * 864e5;
+    kb.hidden = !on;
+    if (on) { const a = Math.min(110, lr.a); $("#fridayKahfTx").textContent = a >= 110 ? "ختمت سورة الكهف، تقبّل الله" : `وصلت للآية ${ard(a)} من ${ard(110)}`; $("#fridayKahfBar").style.setProperty("--k", (a / 110).toFixed(3)); $("#fridayRead").textContent = a >= 110 ? "اقرأ سورة الكهف" : "كمّل سورة الكهف"; }
+  }
+  const hr = $("#fridayHour");
+  if (hr) {
+    const n = PT ? nowIn(PT.tz) : 0, asr = PT && PT.t.Asr ? mins(PT.t.Asr) * 60 : 0, mg = PT && PT.t.Maghrib ? mins(PT.t.Maghrib) * 60 : 0;
+    const inHour = jw === "day" && asr && mg && n >= asr && n < mg;
+    hr.hidden = !inHour;
+    if (inHour) hr.textContent = n >= mg - 3600 ? "دي آخر ساعة من يوم الجمعة، وقت دعاء" : `آخر ساعة قبل المغرب وقت دعاء، الساعة ${to12(PT.t.Maghrib)}`;
+  }
   if (changed) showReminder(reminderList()[reminderIndex % reminderList().length], 1);
 }
 function moveReminder(step, auto) {
@@ -2812,10 +2827,22 @@ function renderPrayer() {
   $("#pDate").textContent = `${ard(h.day)} ${h.month.ar} ${ard(h.year)} هـ · ${city.name}`;
   const rp = window.SakinaReminders && window.SakinaReminders.getPreferences ? window.SakinaReminders.getPreferences() : null;
   const bellOn = k => !!(rp && rp.enabled && rp.prayers && rp.prayers[k] && "Notification" in window && Notification.permission === "granted");
-  $("#pTimes").innerHTML = PRAYERS.map(p => `<div class="time${p.minor ? " minor" : ""}" data-p="${p.k}"><b>${p.n}</b><span>${to12(PT.t[p.k])}</span>${p.minor ? "" : `<button type="button" class="p-bell" data-pbell="${p.k}" aria-pressed="${bellOn(p.k)}" aria-label="تنبيه صلاة ${p.n}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></button>`}</div>`).join("");
+  const friNow = cityWeekday(PT.tz) === "Fri";
+  $("#pTimes").innerHTML = PRAYERS.map(p => `<div class="time${p.minor ? " minor" : ""}" data-p="${p.k}"><b>${pName(p, friNow)}</b><span>${to12(PT.t[p.k])}</span>${p.minor ? "" : `<button type="button" class="p-bell" data-pbell="${p.k}" aria-pressed="${bellOn(p.k)}" aria-label="تنبيه صلاة ${p.n}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></button>`}</div>`).join("");
   $("#pNote").textContent = `طريقة الحساب: ${{ 16: "دبي", 5: "الهيئة المصرية العامة للمساحة", 4: "أم القرى", 3: "رابطة العالم الإسلامي", 10: "قطر", 9: "الكويت", 23: "وزارة الأوقاف الأردنية", 21: "المغرب", 19: "الجزائر", 18: "تونس", 15: "لجنة رؤية الهلال العالمية", 2: "ISNA", 12: "فرنسا", 13: "ديانت تركيا", 17: "JAKIM ماليزيا" }[city.method] || ""}${city.school === 1 ? "، وتُحسب صلاة العصر بالمذهب الحنفي" : ""}. التاريخ الهجري بتقويم أم القرى. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي.`;
   tickPrayer();
 }
+/* Dec 24 (his ask): Friday is different. From Thursday's Maghrib to Friday's Maghrib, in the
+   prayer city's own day, the page carries html.jumuah (data-jumuah "eve" or "day"), and on Friday
+   itself the noon prayer reads «الجمعة» instead of «الظهر». */
+function cityWeekday(tz) { try { return new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: tz || undefined }).format(new Date()); } catch (e) { return ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][new Date().getDay()]; } }
+function jumuahState(now) {
+  if (!PT || !PT.t || !PT.t.Maghrib) return "";
+  const wd = cityWeekday(PT.tz), mg = mins(PT.t.Maghrib) * 60;
+  return wd === "Fri" && now < mg ? "day" : wd === "Thu" && now >= mg ? "eve" : "";
+}
+const pName = (p, fri) => p.k === "Dhuhr" && fri ? "الجمعة" : p.n;
+window.sakinaJumuah = () => { try { return PT ? jumuahState(nowIn(PT.tz)) : ""; } catch (e) { return ""; } };
 function tickPrayer() {
   if (!PT) return;
   if (PT.day !== cityDate(city)) { PT = null; $("#nextChip").hidden = true; loadPrayer(!$("#v-prayer").hidden); return; }
@@ -2824,6 +2851,9 @@ function tickPrayer() {
   let nx = order.find(p => mins(PT.t[p.k]) * 60 > now), tomorrow = false;
   if (!nx) { nx = order[0]; tomorrow = true; }
   if (tomorrow && !PT.next) { $("#nextChip").hidden = true; if (!$("#v-prayer").hidden) { $("#pNext").textContent = "صلاة الفجر"; $("#pCount").textContent = "—"; $("#pAt").textContent = "تعذّر تحميل موعد الغد"; } return; }
+  const jm = jumuahState(now), fri = cityWeekday(PT.tz) === "Fri" && !tomorrow;
+  { const de = document.documentElement; de.classList.toggle("jumuah", !!jm); if ((de.dataset.jumuah || "") !== jm) { if (jm) de.dataset.jumuah = jm; else delete de.dataset.jumuah; } }
+  nx = Object.assign({}, nx, { n: pName(nx, fri) });
   const nextTime = tomorrow ? PT.next[nx.k] : PT.t[nx.k];
   let diff = mins(nextTime) * 60 - now; if (tomorrow) diff += 86400;
   const hh = Math.floor(diff / 3600), mm = Math.floor(diff % 3600 / 60), ss = diff % 60;
@@ -2862,6 +2892,8 @@ function tickPrayer() {
     const k = el.dataset.p, t = el.querySelector("span"), v = to12(PT.t[k]);
     if (PT.t[k] && el.dataset.t !== PT.t[k]) el.dataset.t = PT.t[k];
     if (t.textContent !== v) t.textContent = v;
+    const nb = el.querySelector("b"), nm = k === "Dhuhr" ? (cityWeekday(PT.tz) === "Fri" ? "الجمعة" : "الظهر") : null;
+    if (nb && nm && nb.textContent !== nm) nb.textContent = nm;
     el.classList.toggle("next", tomorrow ? k === "Fajr" : k === nx.k);
     el.classList.toggle("past", !tomorrow && mins(PT.t[k]) * 60 <= now);
   });
@@ -3045,7 +3077,7 @@ window.sakinaApp = {
 { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=f2da287a"; document.head.appendChild(l);
   const t = document.createElement("script"); t.src = "/sakina-tools.js?v=441c7b40"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=b3d19d2d"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=ac958e1f"; h.async = true; document.head.appendChild(h); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
 { const s = document.createElement("script"); s.src = "/season.js?v=cf214e11"; s.async = true; document.head.appendChild(s); }
 

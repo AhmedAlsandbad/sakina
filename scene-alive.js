@@ -7,7 +7,8 @@
    4. The two buttons continue what you were doing: the radio you were listening to, the surah
       and ayah you were reading.
    5. The next prayer's card fills a ring as its time nears, and glows softly when it comes.
-   Reduced motion: no word reveal, no tilt, no glow. */
+   6. Friday, from Thursday's Maghrib: a warmer scene, bakhoor smoke and a Friday headline.
+   Reduced motion: no word reveal, no tilt, no glow, still smoke. */
 (function () {
   "use strict";
   var sc = document.getElementById("hubScene"); if (!sc || sc.dataset.alive) return; sc.dataset.alive = "1";
@@ -34,11 +35,39 @@
     maghrib: "ختام يومك <em>بآية</em>",
     isha: "ليلة <em>هادية</em> مع القرآن"
   };
+  /* Friday (Dec 24, his ask): from Thursday's Maghrib to Friday's Maghrib the scene is warmer, with
+     a little bakhoor smoke, and the headline speaks of Friday. */
+  var FRI = EN ? {
+    eve: "Friday <em>eve</em>, with al-Kahf",
+    day: "Jumu'ah <em>Mubarak</em>",
+    asr: "The <em>hour</em> of dua, before Maghrib"
+  } : {
+    eve: "ليلة <em>الجمعة</em> مع الكهف",
+    day: "جمعة <em>مباركة</em>",
+    asr: "تحرّى ساعة <em>الإجابة</em> قبل المغرب"
+  };
+  var WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  function jumuah() {
+    if (window.sakinaJumuah) { var j = window.sakinaJumuah(); if (j || hp && hp.dataset.now) return j; }
+    var T = times(), n = nowMin(), wd = WD[new Date().getDay()];
+    if (T.Maghrib == null) return "";
+    return wd === "Fri" && n < T.Maghrib ? "day" : wd === "Thu" && n >= T.Maghrib ? "eve" : "";
+  }
+  var smoke = null;
+  function friday() {
+    var j = jumuah(), de = document.documentElement;
+    de.classList.toggle("jumuah", !!j); sc.classList.toggle("jumuah", !!j);
+    if (j && !smoke) { smoke = document.createElement("span"); smoke.className = "sc-bakhoor"; smoke.setAttribute("aria-hidden", "true"); smoke.innerHTML = "<i></i><i></i><i></i>"; sc.insertBefore(smoke, sc.firstChild.nextSibling); }
+    if (smoke) smoke.hidden = !j;
+    return j;
+  }
   var title = sc.querySelector(".scene-title"), shown = "";
   function headline() {
     if (!title || sc.classList.contains("touring")) return;
-    var v = sc.dataset.sky, html = LINES[v]; if (!html || shown === v) return;
-    shown = v;
+    var v = sc.dataset.sky, j = friday(), html = LINES[v], key = v;
+    if (j) { key = j === "day" && v === "asr" ? "fri-asr" : "fri-" + j; html = j === "day" && v === "asr" ? FRI.asr : FRI[j]; }
+    if (!html || shown === key) return;
+    shown = key;
     var i = 0, out = html.split(/(<em>.*?<\/em>)/).map(function (part) {
       if (/^<em>/.test(part)) return '<em class="w" style="--i:' + (i++) + '">' + part.slice(4, -5) + "</em>";
       return part.split(/(\s+)/).map(function (w) { return /^\s*$/.test(w) ? w : '<span class="w" style="--i:' + (i++) + '">' + w + "</span>"; }).join("");
@@ -137,5 +166,5 @@
   var hero = document.getElementById("hero");
   if (hero) new MutationObserver(buttons).observe(hero, { attributes: true, attributeFilter: ["class"] });
   var ht = document.getElementById("heroTitle"); if (ht) new MutationObserver(buttons).observe(ht, { subtree: true, childList: true, characterData: true });
-  setInterval(function () { if (!document.hidden) { place(); ring(); } }, 30000);
+  setInterval(function () { if (!document.hidden) { place(); ring(); headline(); } }, 30000);
 })();

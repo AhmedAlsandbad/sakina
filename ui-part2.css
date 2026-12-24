@@ -2227,3 +2227,31 @@ html #radList .fav-row>.item .t b{font-size:.92rem}
 #radList,#radList .rows{scroll-margin-top:140px}
 /* home shortcuts: three now that «الأذكار» lives in its own tab */
 html .discover-tools{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+/* Dec 24 (his ask): Friday looks like Friday. From Thursday's Maghrib to Friday's Maghrib the
+   scene warms a little and a few wisps of bakhoor smoke rise from the corner; the Friday card
+   moves up, with al-Kahf progress and the sunnahs, each with its source. */
+.scene.jumuah::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 80% at 85% 100%,rgba(214,150,70,.30),transparent 60%),linear-gradient(180deg,rgba(150,90,30,.10),rgba(120,70,20,.16));mix-blend-mode:soft-light}
+.sc-bakhoor{position:absolute;inset-block-end:58px;inset-inline-start:22px;width:46px;height:120px;z-index:-1;pointer-events:none}
+.sc-bakhoor[hidden]{display:none}
+.sc-bakhoor i{position:absolute;bottom:0;left:50%;width:26px;height:90px;margin-left:-13px;opacity:.38;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 90' fill='none' stroke='%23fff3df' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M13 88c-7-9 7-15 0-25s7-15 0-25 7-15 0-25 3-9 2-12'/%3E%3C/svg%3E")}
+.sc-bakhoor i:nth-child(2){left:30%;height:70px;opacity:.28}
+.sc-bakhoor i:nth-child(3){left:72%;height:78px;opacity:.24}
+.sc-bakhoor::after{content:"";position:absolute;bottom:-6px;left:50%;width:26px;height:12px;margin-left:-13px;border-radius:3px 3px 9px 9px;background:linear-gradient(180deg,#e7c27b,#a8742d);box-shadow:0 0 10px rgba(255,190,110,.55)}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) .sc-bakhoor i{animation:bakhoor 7s ease-in-out infinite}
+  html:not([data-motion="reduce"]) .sc-bakhoor i:nth-child(2){animation-delay:-2.4s;animation-duration:8s}
+  html:not([data-motion="reduce"]) .sc-bakhoor i:nth-child(3){animation-delay:-4.6s;animation-duration:9s}
+}
+@keyframes bakhoor{0%{transform:translateY(8px) scaleX(.8);opacity:0}25%{opacity:.4}70%{opacity:.22}100%{transform:translateY(-46px) scaleX(1.25) skewX(-8deg);opacity:0}}
+html.jumuah #v-radio>.friday-card{order:3}
+html.jumuah .friday-card{background:linear-gradient(160deg,color-mix(in srgb,#c98a3a 14%,var(--panel)),var(--panel))!important;border-color:color-mix(in srgb,#c98a3a 45%,var(--rule))!important}
+.friday-kahf{display:grid;gap:6px;margin:12px 0 4px;font-size:.86rem;color:var(--ink)}
+.friday-kahf[hidden],.friday-hour[hidden]{display:none}
+.friday-kahf i{display:block;height:6px;border-radius:999px;background:linear-gradient(90deg,var(--gold) calc(var(--k) * 100%),color-mix(in srgb,var(--gold) 18%,transparent) 0)}
+html[dir="rtl"] .friday-kahf i,[dir="rtl"] .friday-kahf i{background:linear-gradient(270deg,var(--gold) calc(var(--k) * 100%),color-mix(in srgb,var(--gold) 18%,transparent) 0)}
+.friday-hour{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#c98a3a 14%,transparent);color:var(--ink);font-weight:600;font-size:.9rem}
+.friday-sunan{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.friday-sunan li{display:grid;gap:3px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--gold) 7%,transparent);border:1px solid var(--rule)}
+.friday-sunan b{font-size:.92rem;color:var(--ink)}
+.friday-sunan q{font-family:var(--f-naskh,"Amiri",serif);font-size:1.02rem;line-height:1.7;color:var(--ink);quotes:"«" "»"}
+.friday-sunan small{color:var(--dim);font-size:.74rem}
