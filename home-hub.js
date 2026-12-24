@@ -149,7 +149,7 @@
       addEventListener("scroll", function () { py = Math.max(0, Math.min(1, scrollY / 420)); ask(); }, { passive: true });
       setInterval(function () { if (!document.hidden && Math.random() < .5) shoot(); }, 18000);
     }
-    var bar = document.getElementById("prayerBarText"), pt = document.getElementById("scPrayerTx"), pc = document.getElementById("scPrayer");
+    var bar = document.getElementById("prayerBarText"), pt = document.getElementById("scNextTx"), pc = document.getElementById("hubPrayers");
     function prayer() {
       if (!bar || !pt) return;
       var h = bar.innerHTML.replace('<span class="at">· ', '<span class="at">');
@@ -161,12 +161,14 @@
     var hero = document.getElementById("hero"), title = document.getElementById("heroTitle"), btn = document.getElementById("heroBtn");
     var now = document.getElementById("scNow"), lbl = document.getElementById("scNowLbl"), tx = document.getElementById("scNowTx"), lt = document.getElementById("sceneListenTx");
     function radio() {
-      if (!hero || !now) return;
+      if (!hero) return;
       var on = hero.classList.contains("playing");
-      now.classList.toggle("on", on);
-      lbl.textContent = on ? "على الهواء الآن" : "إذاعة اليوم";
-      if (title && tx.textContent !== title.textContent) tx.textContent = title.textContent;
-      now.setAttribute("aria-label", (on ? "إيقاف " : "تشغيل ") + tx.textContent);
+      if (now) {
+        now.classList.toggle("on", on);
+        lbl.textContent = on ? "على الهواء الآن" : "إذاعة اليوم";
+        if (title && tx.textContent !== title.textContent) tx.textContent = title.textContent;
+        now.setAttribute("aria-label", (on ? "إيقاف " : "تشغيل ") + tx.textContent);
+      }
       if (lt) lt.textContent = on ? "إيقاف الإذاعة" : "استمع للإذاعة";
     }
     if (hero) {
@@ -177,6 +179,28 @@
     var play = function (from) { return function () { app.track && app.track("scene_listen", { from: from }); if (btn) btn.click(); }; };
     if (now) now.addEventListener("click", play("card"));
     var sl = document.getElementById("sceneListen"); if (sl) sl.addEventListener("click", play("pill"));
+  })();
+
+  /* Station tuner (Dec 24, his ask: stations like a radio app, with motion): the dial's ticks
+     slide as the strip scrolls, and the station under the needle grows. */
+  (function tuner() {
+    var row = document.getElementById("stations"), dial = document.getElementById("tuner"); if (!row || !dial) return;
+    var raf = 0;
+    function mark() {
+      raf = 0;
+      dial.style.setProperty("--tune", (row.scrollLeft * -0.6).toFixed(1) + "px");
+      var r = row.getBoundingClientRect(), mid = r.left + r.width / 2, best = null, bd = 1e9;
+      Array.prototype.forEach.call(row.children, function (c) {
+        var b = c.getBoundingClientRect(), d = Math.abs(b.left + b.width / 2 - mid);
+        if (d < bd) { bd = d; best = c; }
+      });
+      Array.prototype.forEach.call(row.children, function (c) { c.classList.toggle("focus", c === best); });
+    }
+    function ask() { if (!raf) raf = requestAnimationFrame(mark); }
+    row.addEventListener("scroll", ask, { passive: true });
+    addEventListener("resize", ask, { passive: true });
+    new MutationObserver(ask).observe(row, { childList: true });
+    mark();
   })();
 
   /* 3. Ayah of the day: a fixed list of short, self-contained ayat, one per day. */

@@ -210,11 +210,45 @@ function setMeta(it) {
     $("#heroSub").textContent = it.sub;
   }
   document.title = it.title + " | سكينة";
+  try { sheetDecor(it); } catch (e) {}
   if ("mediaSession" in navigator && !window.__sakinaLockArt) try {
     navigator.mediaSession.metadata = new MediaMetadata({ title: it.title, artist: it.sub, album: "سكينة",
       artwork: [{ src: "icon-192.png", sizes: "192x192", type: "image/png" }, { src: "icon-512.png", sizes: "512x512", type: "image/png" }] });
   } catch (e) {}
 }
+
+/* Player sheet like a music app (Dec 24, his ask: a player like Spotify): a heart by the title,
+   and the sheet takes the colour of what plays. */
+const SHEET_TINT = { cairo: "#a66a1c", riyadh: "#2f7a52", abudhabi: "#3d6f8e", sharjah: "#8a4a63", makkah: "#4b5d8f", mecca: "#5b5a2e", oman: "#9a3f33", zitouna: "#3f6b67", roqiah: "#5f5486" };
+function sheetFavOf(it) {
+  if (!it || !it.key) return null;
+  if (it.key.startsWith("st:")) return { kind: "station", id: it.key.slice(3) };
+  if (it.key.startsWith("rad:")) return { kind: "radio", id: it.key.slice(4) };
+  if (it.rec != null) return { kind: "reciter", id: String(it.rec) };
+  return null;
+}
+function sheetDecor(it) {
+  const sh = $("#sheet"), fav = $("#shFav"); if (!sh) return;
+  let tint = "";
+  if (it && it.key && it.key.startsWith("st:")) tint = SHEET_TINT[it.key.slice(3)] || "";
+  if (!tint && it && it.key) { let h = 0; for (const ch of it.key) h = (h * 31 + ch.charCodeAt(0)) % 360; tint = "hsl(" + h + " 38% 34%)"; }
+  sh.style.setProperty("--tint", tint || "#2f6b5a");
+  const f = sheetFavOf(it);
+  if (fav) {
+    fav.hidden = !f;
+    if (f) { const on = isFavorite(f.kind, f.id); fav.setAttribute("aria-pressed", String(on)); fav.setAttribute("aria-label", (on ? "إزالة " : "إضافة ") + (it.title || "") + (on ? " من المفضلة" : " إلى المفضلة")); }
+  }
+}
+if ($("#shFav")) $("#shFav").addEventListener("click", () => {
+  const f = sheetFavOf(P.cur); if (!f) return;
+  toggleFavorite(f.kind, f.id); sheetDecor(P.cur);
+  const on = isFavorite(f.kind, f.id);
+  $$('[data-fav-kind="' + f.kind + '"][data-fav-id="' + f.id + '"]').forEach(b => { b.setAttribute("aria-pressed", String(on)); const sv = b.querySelector("svg"); if (sv) sv.setAttribute("fill", on ? "currentColor" : "none"); });
+  try { refreshShelves(); } catch (e) {}
+  toast(on ? "اتضافت للمفضلة" : "اتشالت من المفضلة");
+  track("sheet_fav", { kind: f.kind, on: on });
+});
+
 
 function paint(st) {
   P.state = st;
@@ -2932,7 +2966,7 @@ window.sakinaApp = {
 { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=f2da287a"; document.head.appendChild(l);
   const t = document.createElement("script"); t.src = "/sakina-tools.js?v=541356a7"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=d21e93d8"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=c0f72062"; h.async = true; document.head.appendChild(h); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
 { const s = document.createElement("script"); s.src = "/season.js?v=cf214e11"; s.async = true; document.head.appendChild(s); }
 
