@@ -352,6 +352,25 @@ SURAH_FIND = {
 }
 
 
+QURAN_FIND = {
+    False: ('<form class="surah-find quran-find" action="/#quran" method="get" role="search">'
+            '<input type="search" name="q" inputmode="search" autocomplete="off" enterkeyhint="search" required '
+            'placeholder="ابحث عن سورة أو قارئ أو آية" aria-label="ابحث عن سورة أو قارئ أو آية"></form>'),
+    True: ('<form class="surah-find quran-find" action="/en/#quran" method="get" role="search">'
+           '<input type="search" name="q" inputmode="search" autocomplete="off" enterkeyhint="search" required '
+           'placeholder="Search a surah, reciter or ayah" aria-label="Search a surah, reciter or ayah"></form>'),
+}
+
+
+def add_quran_find(main_html: str, path: str, en: bool) -> str:
+    """Dec 24 (his audit: the «اقرأ واستمع» tab page had no working search): the Quran hub
+    page gets the same search field as the app; it opens the app's Quran screen with the
+    words already searched (sakina-tools.js reads ?q=)."""
+    if en or path != "quran" or "<section><h2>" not in main_html:
+        return main_html
+    return main_html.replace("<section><h2>", QURAN_FIND[en] + "<section><h2>", 1)
+
+
 def add_surah_find(main_html: str, path: str, en: bool) -> str:
     """Search box above the surah index grid (filtered in seo-core.js)."""
     if path not in ("surahs", "en/surahs") or '<div class="grid">' not in main_html:
@@ -805,7 +824,7 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
         "<head>",
         '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
-        f"<title>{esc(page['title'])}</title>",
+        f"<title>{esc(fit_title(page['title']))}</title>",
         f'<meta name="description" content="{esc(page["description"])}">',
         f'<meta name="robots" content="{esc(page["robots"])}">',
         f'<link rel="canonical" href="{esc(page["canonical"])}">',
@@ -880,9 +899,60 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
             main_html = main_html.replace("</h1>", "</h1>" + share, 1)
         main_html = add_surah_cta(main_html, page["path"], en)
         main_html = add_surah_find(main_html, page["path"], en)
+        main_html = add_quran_find(main_html, page["path"], en)
     return ("\n".join(head) + "\n" + assets + extra + "</head>\n"
             f'<body class="seo-page"{page.get("body_attrs", "")}>\n' + header + main_html
             + footer + tail + "</body>\n</html>\n")
+
+
+def fit_title(t: str) -> str:
+    """Dec 24 (his audit: ~50 titles cut off in search results): keep a title within the
+    ~60 characters Google shows. Drop the «بدون إعلانات» tag first, then shorten the
+    brand suffix; the words people search for stay."""
+    for a, b in ((" بدون إعلانات", ""), (" | سكينة قرآن", " | سكينة"), (" without ads", ""),
+                 (" | Sakina Quran", " | Sakina")):
+        if len(t) <= 60:
+            break
+        t = t.replace(a, b)
+    return t
+
+
+LASTMOD_STORE = DATA / "lastmod.json"
+ASSET_V_RE = re.compile(r"\?v=[0-9a-f]{6,}")
+
+
+def stamp_lastmod(data: dict, en: list, outputs: dict, write: bool) -> None:
+    """Sitemap lastmod follows each page's real content (Dec 24, his audit: 872
+    pages kept an old date after the whole site was rebuilt). A page's
+    fingerprint is its generated HTML without the asset ?v= hashes; when it
+    differs from the stored one, the page's lastmod becomes today (Dubai). An
+    unchanged page keeps its stored date, so a rebuild on a later day with no
+    change, or the --check run in CI, gives the same sitemap."""
+    import datetime, hashlib
+    try:
+        store = json.loads(LASTMOD_STORE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        store = {}
+    today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=4)).date().isoformat()
+    new = {}
+    for p in list(data["pages"]) + list(en):
+        text = outputs.get(f"{p['path']}/index.html")
+        if text is None:
+            continue
+        h = hashlib.sha1(ASSET_V_RE.sub("", text).encode("utf-8")).hexdigest()[:16]
+        prev = store.get(p["path"])
+        d = prev["d"] if prev and prev.get("h") == h else today
+        d = max(d, p["sitemap"]["lastmod"])
+        p["sitemap"]["lastmod"] = d
+        new[p["path"]] = {"h": h, "d": d}
+    home = (ROOT / "index.html").read_text(encoding="utf-8")
+    h = hashlib.sha1(ASSET_V_RE.sub("", home).encode("utf-8")).hexdigest()[:16]
+    prev = store.get("/")
+    d = max(prev["d"] if prev and prev.get("h") == h else today, data["home_sitemap"]["lastmod"])
+    data["home_sitemap"]["lastmod"] = d
+    new["/"] = {"h": h, "d": d}
+    if write and new != store:
+        LASTMOD_STORE.write_text(json.dumps(new, ensure_ascii=False, indent=0, sort_keys=True) + "\n", encoding="utf-8")
 
 
 def render_sitemap(data: dict, en: list[dict] = ()) -> str:
@@ -1086,6 +1156,7 @@ def main() -> int:
         errors.append("index.html: language-memory script differs from LANG_JS in generate_pages.py")
     outputs = {f"{p['path']}/index.html": render_page(p, shell, content, twins) for p in data["pages"]}
     outputs.update({f"{p['path']}/index.html": render_page(p, shell, content) for p in en})
+    stamp_lastmod(data, en, outputs, write=not check)
     outputs["sitemap.xml"] = render_sitemap(data, en)
     # Slimming guard: reciter×surah pages must not regrow the generic FAQ,
     # the repeated fadl section, or lose the link to the surah hub.

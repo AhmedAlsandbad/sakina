@@ -334,6 +334,9 @@
       surahBox = $(".qs-surahs", box);
       input.addEventListener("focus", prime, { once: true });
       input.addEventListener("input", function () { live(); clearTimeout(timer); timer = setTimeout(go, 280); });
+      /* ?q= from the Quran hub page's search field (Dec 24): search it at once, then drop it from the address. */
+      try { var u = new URL(location.href), q0 = (u.searchParams.get("q") || "").trim().slice(0, 80);
+        if (q0) { input.value = q0; prime(); live(); go(); u.searchParams.delete("q"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } } catch (e) {}
       surahBox.addEventListener("click", function (e) {
         var b = e.target.closest("[data-sq]"); if (!b) return;
         var n = +b.dataset.s;

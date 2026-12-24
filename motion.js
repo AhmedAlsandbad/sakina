@@ -1,0 +1,112 @@
+/* Sakina motion layer (Dec 24, his references: Framer's site, the showcase-motion guide,
+   React Bits, Scrolltide, Refero). Our own small code, no library:
+   - sections and cards rise in once as they scroll into view (ease-out, 45-85 ms stagger),
+     and never replay when the page scrolls back a little;
+   - the header gains depth as the page scrolls (a scroll-linked value, smootherstep);
+   - a soft light follows the pointer on cards (mouse and trackpad only);
+   - the player bar: the station's colour, moving bars and a breathing ring while it plays,
+     swipe left or right to change station or surah, and the full player grows out of the bar.
+   Everything decorative ignores the pointer, pauses off screen, and is off with reduced motion. */
+(function () {
+  "use strict";
+  var de = document.documentElement;
+  var reduced = function () { return de.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches; };
+  var fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  /* 1. Rise-in on scroll. Only what starts below the fold is held back, so the first screen
+     paints as it always did; each element is shown once and then left alone. */
+  var SEL = [".view > section", ".view > .box", ".view .box", ".shelf li", ".rec-card", "#stations > *",
+    ".rm-city-card", ".dhikr", ".adh-card", ".ruq-card", ".pt-card", ".qs-surah", "#ayahDay", ".sadaqa", "#fridayCard", "#whySakina .why-item"].join(",");
+  var io = null, seen = new WeakSet();
+  function hold(el, i) {
+    if (seen.has(el) || el.closest(".scene,#sheet,.dock,.st-modal")) return;
+    seen.add(el);
+    var r = el.getBoundingClientRect();
+    if (r.top < innerHeight * 0.92 && r.bottom > 0) return; /* already on screen: leave it */
+    el.classList.add("mo-rise");
+    el.style.setProperty("--mo-d", ((i % 6) * 60) + "ms");
+    io.observe(el);
+  }
+  function scan(root) {
+    if (!io || reduced()) return;
+    var list = (root || document).querySelectorAll(SEL), groups = new Map();
+    Array.prototype.forEach.call(list, function (el) {
+      var p = el.parentNode, n = groups.get(p) || 0; groups.set(p, n + 1); hold(el, n);
+    });
+  }
+  if ("IntersectionObserver" in window) {
+    io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("mo-in"); io.unobserve(e.target);
+        setTimeout(function () { e.target.classList.remove("mo-rise", "mo-in"); e.target.style.removeProperty("--mo-d"); }, 1100);
+      });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
+    var pending = 0;
+    new MutationObserver(function () { if (!pending) pending = requestAnimationFrame(function () { pending = 0; scan(); }); })
+      .observe(document.getElementById("main") || document.body, { childList: true, subtree: true });
+    addEventListener("hashchange", function () { setTimeout(scan, 30); });
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { scan(); }); else scan();
+  }
+
+  /* 2. Header depth follows the scroll (0 at the top, full after 160px). */
+  var hdr = document.querySelector("header, .topbar"), raf = 0;
+  function depth() {
+    raf = 0; if (!hdr) return;
+    var u = Math.min(1, Math.max(0, scrollY / 160)), s = u * u * u * (u * (u * 6 - 15) + 10);
+    hdr.style.setProperty("--mo-scroll", s.toFixed(3));
+  }
+  addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(depth); }, { passive: true });
+  depth();
+
+  /* 3. Pointer light on cards (desktop only). */
+  if (fine) document.addEventListener("pointermove", function (e) {
+    var c = e.target.closest && e.target.closest(".rec-card,.shelf li,.station-fav,.st,.box,.rm-city-card,.on-air");
+    if (!c || reduced()) return;
+    var r = c.getBoundingClientRect();
+    c.style.setProperty("--mo-x", (e.clientX - r.left) + "px"); c.style.setProperty("--mo-y", (e.clientY - r.top) + "px");
+    c.classList.add("mo-lit");
+  }, { passive: true });
+
+  /* 4. Player bar. */
+  var cap = document.getElementById("capsule"), sheet = document.getElementById("sheet");
+  if (cap) {
+    var eq = document.createElement("span"); eq.className = "mo-eq"; eq.setAttribute("aria-hidden", "true");
+    eq.innerHTML = "<i></i><i></i><i></i><i></i>";
+    var info = document.getElementById("capOpen"); if (info) info.appendChild(eq);
+    /* the bar takes the colour of what plays (the same tint the full player uses) */
+    var tint = function () { var t = sheet && sheet.style.getPropertyValue("--tint"); if (t) cap.style.setProperty("--mo-tint", t.trim()); };
+    if (sheet) new MutationObserver(tint).observe(sheet, { attributes: true, attributeFilter: ["style"] });
+    tint();
+    /* swipe the bar sideways: next or previous station or surah, the title slides with the finger */
+    var sx = 0, sy = 0, dx = 0, on = false, title = document.getElementById("capTitle");
+    cap.addEventListener("pointerdown", function (e) { if (e.target.closest("#capBtn,#sleepBtn")) return; on = true; sx = e.clientX; sy = e.clientY; dx = 0; }, { passive: true });
+    cap.addEventListener("pointermove", function (e) {
+      if (!on) return; dx = e.clientX - sx;
+      if (Math.abs(e.clientY - sy) > 28) { on = false; dx = 0; }
+      if (title && !reduced()) title.style.transform = "translateX(" + Math.max(-40, Math.min(40, dx * 0.5)) + "px)";
+    }, { passive: true });
+    var swiped = false;
+    function up() {
+      if (!on) return; on = false;
+      if (title) { title.style.transition = "transform .26s cubic-bezier(.22,1,.36,1)"; title.style.transform = ""; setTimeout(function () { title.style.transition = ""; }, 280); }
+      if (Math.abs(dx) < 56) return;
+      var rtl = getComputedStyle(cap).direction === "rtl", nextWay = rtl ? dx > 0 : dx < 0;
+      var b = document.getElementById(nextWay ? "shNext" : "shPrev");
+      if (b && !b.disabled && !b.hidden) { swiped = true; b.click(); cap.classList.remove("mo-slide-n", "mo-slide-p"); void cap.offsetWidth; cap.classList.add(nextWay ? "mo-slide-n" : "mo-slide-p"); }
+    }
+    cap.addEventListener("pointerup", up); cap.addEventListener("pointercancel", function () { on = false; if (title) title.style.transform = ""; });
+    /* a swipe is not a tap: don't open the full player after one */
+    cap.addEventListener("click", function (e) { if (swiped) { swiped = false; e.stopPropagation(); e.preventDefault(); } }, true);
+    /* the full player grows out of the bar: it starts at the bar's place and size */
+    if (sheet) new MutationObserver(function () {
+      if (sheet.hidden || reduced()) return;
+      var r = cap.getBoundingClientRect(), s = sheet.getBoundingClientRect();
+      if (!r.width || !s.width) return;
+      sheet.animate([
+        { transformOrigin: "50% 100%", transform: "translateY(" + Math.round(r.top - s.top) * 0.35 + "px) scale(" + Math.max(.9, r.width / s.width).toFixed(3) + ")", opacity: .4, borderRadius: "22px" },
+        { transformOrigin: "50% 100%", transform: "none", opacity: 1 }
+      ], { duration: 440, easing: "cubic-bezier(.22,1,.36,1)" });
+    }).observe(sheet, { attributes: true, attributeFilter: ["hidden"] });
+  }
+})();

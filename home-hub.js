@@ -146,13 +146,11 @@
       })();
       if (app && app.track) app.track("scene_tour");
     }
-    sc.addEventListener("click", function (e) { if (e.target.closest("a,button,input,label")) return; tour(); });
+    /* Dec 24 (his ask): a tap no longer changes the scene; the sky follows the prayer times by itself. */
     if (!still) {
       var raf = 0, px = 0, py = 0;
       var put = function () { raf = 0; sc.style.setProperty("--px", px.toFixed(3)); sc.style.setProperty("--py", py.toFixed(3)); };
       var ask = function () { if (!raf) raf = requestAnimationFrame(put); };
-      sc.addEventListener("pointermove", function (e) { var r = sc.getBoundingClientRect(); px = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - .5) * 2)); ask(); }, { passive: true });
-      sc.addEventListener("pointerleave", function () { px = 0; ask(); }, { passive: true });
       addEventListener("scroll", function () { py = Math.max(0, Math.min(1, scrollY / 420)); ask(); }, { passive: true });
       setInterval(function () { if (!document.hidden && Math.random() < .5) shoot(); }, 18000);
     }
@@ -176,13 +174,16 @@
         if (title && tx.textContent !== title.textContent) tx.textContent = title.textContent;
         now.setAttribute("aria-label", (on ? "إيقاف " : "تشغيل ") + tx.textContent);
       }
-      if (lt) lt.textContent = on ? "إيقاف الإذاعة" : "استمع للإذاعة";
+      var busy = !on && document.documentElement.dataset.player === "loading" && btn && btn.getAttribute("aria-busy") === "true";
+      if (lt) lt.textContent = on ? "إيقاف الإذاعة" : busy ? "بيتصل…" : "استمع للإذاعة";
+      var slp = document.getElementById("sceneListen"); if (slp) slp.classList.toggle("loading", !!busy);
       var lsv = lt && lt.previousElementSibling; if (lsv && lsv.tagName.toLowerCase() === "svg") lsv.innerHTML = on ? '<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>' : '<path d="M7 5v14l11.5-7z"/>';
     }
     if (hero) {
       radio();
       new MutationObserver(radio).observe(hero, { attributes: true, attributeFilter: ["class"] });
       if (title) new MutationObserver(radio).observe(title, { subtree: true, childList: true, characterData: true });
+      if (btn) new MutationObserver(radio).observe(btn, { attributes: true, attributeFilter: ["aria-busy"] });
     }
     /* Dec 24: the radio set shows under the stations while a station plays; from the sky's button,
        bring it into view once it starts, so the tap visibly turns the radio on. */
@@ -268,6 +269,7 @@
         /* the needle settles with a small spring and the new name fades in, each time the station under it changes */
         if (best !== lastFocus) {
           lastFocus = best; dial.dataset.st = stOf(best); air.dataset.st = stOf(best);
+          dial.setAttribute("aria-valuenow", String(i + 1)); dial.setAttribute("aria-valuetext", nameOf(best));
           dial.classList.remove("tick"); void dial.offsetWidth; dial.classList.add("tick");
         }
         paintAir();
@@ -277,6 +279,43 @@
       dial.classList.toggle("live", !!row.querySelector(".st.on"));
     }
     function ask() { if (!raf) raf = requestAnimationFrame(mark); }
+    /* Dec 24 (his note: the dial said «اسحب المؤشر» but only the cards moved): the dial itself
+       now drags the stations under the needle, a tap on a side name steps to it, and the arrow
+       keys step one station. On release the nearest station settles under the needle. */
+    function settle(card, smooth) {
+      if (!card) return;
+      var r = row.getBoundingClientRect(), b = card.getBoundingClientRect(), rtl = getComputedStyle(row).direction === "rtl";
+      var d = rtl ? (b.right - (r.right - 16)) : (b.left - (r.left + 16));
+      row.scrollTo({ left: row.scrollLeft + d, behavior: smooth && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto" });
+    }
+    function step(n) { var kids = Array.prototype.slice.call(row.children), i = kids.indexOf(focusCard); settle(kids[Math.max(0, Math.min(kids.length - 1, i + n))], true); }
+    dial.tabIndex = 0; dial.setAttribute("role", "slider"); dial.setAttribute("aria-label", "اختار المحطة");
+    dial.setAttribute("aria-valuemin", "1"); dial.setAttribute("aria-valuemax", String(row.children.length));
+    var drag = null;
+    dial.addEventListener("pointerdown", function (e) {
+      var tn = e.target.closest(".tn-prev,.tn-next");
+      drag = { x: e.clientX, sl: row.scrollLeft, moved: false, tn: tn, id: e.pointerId };
+      try { dial.setPointerCapture(e.pointerId); } catch (er) {}
+      dial.classList.add("grab"); row.style.scrollSnapType = "none";
+    });
+    dial.addEventListener("pointermove", function (e) {
+      if (!drag) return; var dx = e.clientX - drag.x;
+      if (Math.abs(dx) > 4) drag.moved = true;
+      if (drag.moved) { row.scrollLeft = drag.sl - dx / 0.6; e.preventDefault(); }
+    });
+    function end() {
+      if (!drag) return; var d = drag; drag = null;
+      dial.classList.remove("grab"); row.style.scrollSnapType = "";
+      if (!d.moved && d.tn) step(d.tn.classList.contains("tn-next") ? 1 : -1);
+      else { mark(); settle(focusCard, true); }
+      app.track && app.track("tuner_drag", { moved: d.moved });
+    }
+    dial.addEventListener("pointerup", end); dial.addEventListener("pointercancel", end);
+    dial.addEventListener("keydown", function (e) {
+      var rtl = getComputedStyle(row).direction === "rtl";
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); step((e.key === "ArrowLeft") === rtl ? 1 : -1); }
+      else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); var b = focusCard && focusCard.querySelector("[data-st]"); if (b) b.click(); }
+    });
     row.addEventListener("scroll", ask, { passive: true });
     addEventListener("resize", ask, { passive: true });
     new MutationObserver(ask).observe(row, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "aria-pressed", "hidden"], characterData: true });
@@ -406,4 +445,4 @@
 })();
 
 /* Dec 24: the home scene, alive (headline by time, sun and moon by the clock, tilt, continue buttons, prayer ring). */
-(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=d9c13c15"; s.defer = true; document.head.appendChild(s); })();
+(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=f5cc5ebe"; s.defer = true; document.head.appendChild(s); })();

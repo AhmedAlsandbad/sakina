@@ -40,13 +40,11 @@
       })();
       track("scene_tour", { lang: "en" });
     };
-    sc.addEventListener("click", e => { if (e.target.closest("a,button,input,label")) return; tour(); });
+    /* Dec 24 (his ask): a tap no longer changes the scene; the sky follows the prayer times by itself. */
     if (!still) {
       let raf = 0, px = 0, py = 0;
       const put = () => { raf = 0; sc.style.setProperty("--px", px.toFixed(3)); sc.style.setProperty("--py", py.toFixed(3)); };
       const ask = () => { if (!raf) raf = requestAnimationFrame(put); };
-      sc.addEventListener("pointermove", e => { const r = sc.getBoundingClientRect(); px = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - .5) * 2)); ask(); }, { passive: true });
-      sc.addEventListener("pointerleave", () => { px = 0; ask(); }, { passive: true });
       addEventListener("scroll", () => { py = Math.max(0, Math.min(1, scrollY / 420)); ask(); }, { passive: true });
       setInterval(() => { if (!document.hidden && Math.random() < .5) shoot(); }, 18000);
     }
@@ -146,4 +144,4 @@
 })();
 
 /* Dec 24: the home scene, alive (headline by time, sun and moon by the clock, tilt, continue buttons, prayer ring). */
-(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=d9c13c15"; s.defer = true; document.head.appendChild(s); })();
+(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=f5cc5ebe"; s.defer = true; document.head.appendChild(s); })();

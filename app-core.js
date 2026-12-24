@@ -254,6 +254,7 @@ if ($("#shFav")) $("#shFav").addEventListener("click", () => {
 
 function paint(st) {
   P.state = st;
+  if (document.documentElement.dataset.player !== st) document.documentElement.dataset.player = st;
   const icon = st === "playing" ? IC.pause : st === "loading" ? IC.load : IC.play;
   const label = st === "playing" ? "إيقاف" : "تشغيل";
   for (const id of ["#capBtn", "#shPlay"]) { $(id).innerHTML = icon; $(id).setAttribute("aria-label", label); }
@@ -516,6 +517,23 @@ const Wave = (() => {
   return { sync, stop };
 })();
 
+/* Dec 24 (his ask: playback felt slow): open the connection to a station's server as soon as a
+   finger touches its card or the radio button, before the tap ends, and to the last station's
+   server once the page is idle, so the stream doesn't wait on a new secure connection. */
+const warmed = new Set();
+function warmHost(url) {
+  try { const o = new URL(url, location.href).origin; if (!/^https:/.test(o) || warmed.has(o)) return; warmed.add(o);
+    const l = document.createElement("link"); l.rel = "preconnect"; l.href = o; document.head.appendChild(l); } catch (e) {}
+}
+document.addEventListener("pointerdown", e => {
+  const b = e.target.closest && e.target.closest("[data-st],[data-key^='st:'],[data-play-stream],#sceneListen,#heroBtn,#capBtn,.oa-go");
+  if (!b) return;
+  const id = b.dataset.st || (b.dataset.key || "").replace(/^st:/, "");
+  const s = STATIONS.find(x => x.id === id) || (!id && !(P.cur && P.cur.kind === "live") && /sceneListen|heroBtn/.test(b.id) ? STATIONS.find(x => x.id === store.get("lastStation", "cairo")) : null);
+  const url = s ? s.url : b.dataset.playStream || (P.cur && P.cur.url) || (store.get("lastItem", null) || {}).url;
+  if (url) warmHost(url);
+}, { passive: true, capture: true });
+(window.requestIdleCallback || (f => setTimeout(f, 1500)))(() => { const li = store.get("lastItem", null); if (li && li.url) warmHost(li.url); });
 function play(it, queue, qi, opts) {
   P.queue = queue || [it]; P.qi = qi || 0; P.loop = !!(opts && opts.loop); P.onEnd = opts && opts.onEnd || null;
   start(it);
@@ -3077,9 +3095,11 @@ window.sakinaApp = {
   suwar: () => SUWAR
 };
 { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=f2da287a"; document.head.appendChild(l);
-  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=9be091c1"; t.async = true; document.head.appendChild(t); }
+  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=2eb7be5e"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=ac958e1f"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=b81b0da4"; h.async = true; document.head.appendChild(h); }
+/* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
+{ const m = document.createElement("script"); m.src = "/motion.js?v=796b4ac0"; m.async = true; document.head.appendChild(m); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
 { const s = document.createElement("script"); s.src = "/season.js?v=cf214e11"; s.async = true; document.head.appendChild(s); }
 
