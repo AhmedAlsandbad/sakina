@@ -1810,3 +1810,37 @@ html #tuner.live .tuner-needle{animation:tuneGlow 1.4s ease-in-out infinite alte
 @keyframes tuneGlow{0%{opacity:.6}100%{opacity:1;filter:drop-shadow(0 0 6px #e0483e)}}
 @media(prefers-reduced-motion:reduce){html #stations>.station-fav,html #stations .st.on::after,html #stations .st.on .mini,html #stations .st.on .st-eq i,html #tuner.live .tuner-needle{animation:none!important}html #stations>.station-fav.focus{transform:none}}
 html[data-motion="reduce"] #stations>.station-fav,html[data-motion="reduce"] #stations .st.on::after,html[data-motion="reduce"] #stations .st.on .mini,html[data-motion="reduce"] #stations .st.on .st-eq i{animation:none!important}
+
+/* Dec 24 (his theme sheet): one set of colours for the app and every page, Arabic and English.
+   «ورق» for the day, «ليل» for the night (the auto theme picks by sunrise and Isha, as before).
+   --gold-2 stays a text colour (it reads on the background); --gold-hi is only for the light end
+   of gold gradients. «تهجّد» comes as a reading option later, not a third theme to pick on day one. */
+:root,:root[data-theme="dark"]{--night:#07110e;--panel:#0e211c;--panel-2:#14302a;--rule:#23443b;--ink:#f2ebd9;--dim:#a6b4aa;--gold:#dfb463;--gold-2:#f3d79b;--gold-hi:#f3d79b;--gold-ink:#1f1608}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--night:#f4ebd9;--panel:#fbf6e9;--panel-2:#f1e6cc;--rule:#dccfb0;--ink:#1e2b25;--dim:#6a6353;--gold:#8a5f12;--gold-2:#8a5f12;--gold-hi:#c79a47;--gold-ink:#fffaf0}}
+:root[data-theme="light"]{--night:#f4ebd9;--panel:#fbf6e9;--panel-2:#f1e6cc;--rule:#dccfb0;--ink:#1e2b25;--dim:#6a6353;--gold:#8a5f12;--gold-2:#8a5f12;--gold-hi:#c79a47;--gold-ink:#fffaf0}
+
+/* Dec 24 (his ask): the radio set comes back while a station plays, right under the stations,
+   rising in like a radio switched on; it leaves again when the radio stops. */
+html #v-radio>#hero.playing{display:block!important}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) #v-radio>#hero.playing{animation:heroOn .55s cubic-bezier(.2,.8,.2,1) both}
+  html:not([data-motion="reduce"]) #v-radio>#hero.playing .radio-display{animation:heroDial 1.2s ease-out both}
+}
+@keyframes heroOn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes heroDial{0%{filter:brightness(.55)}35%{filter:brightness(1.25)}100%{filter:none}}
+
+/* The date in the sky reads on every sky: light text on a darker glass pill. */
+html .scene .scene-pill{background:rgba(14,12,26,.32);border-color:rgba(255,255,255,.28);color:#fffaf0;text-shadow:0 1px 6px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html .scene .scene-pill .hub-date{color:#fffaf0}
+html .scene .scene-pill .hub-date svg{color:#fffaf0;opacity:.9}
+
+/* Birds in the morning and midday skies too (they only flew at dawn, afternoon and sunset),
+   with a slow wing beat. Still with reduced motion. */
+html .scene[data-sky=duha]{--bd:.8}
+html .scene[data-sky=day]{--bd:.65}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) .scene-art .birds path{transform-box:fill-box;transform-origin:50% 60%;animation:scFlap .7s ease-in-out infinite alternate}
+  html:not([data-motion="reduce"]) .scene-art .birds path:nth-child(2){animation-delay:.25s}
+  html:not([data-motion="reduce"]) .scene-art .birds path:nth-child(3){animation-delay:.45s}
+}
+@keyframes scFlap{from{transform:scaleY(1)}to{transform:scaleY(.45)}}

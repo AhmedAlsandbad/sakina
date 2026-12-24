@@ -55,7 +55,11 @@
     const hero = $("#hero"), btn = $("#heroBtn"), lt = $("#sceneListenTx"), pill = $("#sceneListen");
     const radio = () => { if (hero && lt) lt.textContent = hero.classList.contains("playing") ? "Stop the radio" : "Listen to the radio"; };
     if (hero) { radio(); new MutationObserver(radio).observe(hero, { attributes: true, attributeFilter: ["class"] }); }
-    if (pill) pill.addEventListener("click", () => { track("scene_listen", { from: "pill", lang: "en" }); if (btn) btn.click(); });
+    const reveal = () => {
+      let n = 0;
+      (function wait() { if (hero && hero.classList.contains("playing")) { const r = hero.getBoundingClientRect(); if (r.top > innerHeight - 80 || r.bottom < 0) hero.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" }); return; } if (++n < 40) setTimeout(wait, 250); })();
+    };
+    if (pill) pill.addEventListener("click", () => { const was = hero && hero.classList.contains("playing"); track("scene_listen", { from: "pill", lang: "en" }); if (btn) btn.click(); if (!was) reveal(); });
   }
 
   /* 2. Today's prayer times in the scene. */
