@@ -352,6 +352,25 @@ SURAH_FIND = {
 }
 
 
+QURAN_FIND = {
+    False: ('<form class="surah-find quran-find" action="/#quran" method="get" role="search">'
+            '<input type="search" name="q" inputmode="search" autocomplete="off" enterkeyhint="search" required '
+            'placeholder="ابحث عن سورة أو قارئ أو آية" aria-label="ابحث عن سورة أو قارئ أو آية"></form>'),
+    True: ('<form class="surah-find quran-find" action="/en/#quran" method="get" role="search">'
+           '<input type="search" name="q" inputmode="search" autocomplete="off" enterkeyhint="search" required '
+           'placeholder="Search a surah, reciter or ayah" aria-label="Search a surah, reciter or ayah"></form>'),
+}
+
+
+def add_quran_find(main_html: str, path: str, en: bool) -> str:
+    """Dec 24 (his audit: the «اقرأ واستمع» tab page had no working search): the Quran hub
+    page gets the same search field as the app; it opens the app's Quran screen with the
+    words already searched (sakina-tools.js reads ?q=)."""
+    if en or path != "quran" or "<section><h2>" not in main_html:
+        return main_html
+    return main_html.replace("<section><h2>", QURAN_FIND[en] + "<section><h2>", 1)
+
+
 def add_surah_find(main_html: str, path: str, en: bool) -> str:
     """Search box above the surah index grid (filtered in seo-core.js)."""
     if path not in ("surahs", "en/surahs") or '<div class="grid">' not in main_html:
@@ -880,6 +899,7 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
             main_html = main_html.replace("</h1>", "</h1>" + share, 1)
         main_html = add_surah_cta(main_html, page["path"], en)
         main_html = add_surah_find(main_html, page["path"], en)
+        main_html = add_quran_find(main_html, page["path"], en)
     return ("\n".join(head) + "\n" + assets + extra + "</head>\n"
             f'<body class="seo-page"{page.get("body_attrs", "")}>\n' + header + main_html
             + footer + tail + "</body>\n</html>\n")
