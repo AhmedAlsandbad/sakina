@@ -2173,8 +2173,9 @@ html #stations .st.on .st-emblem::before,html #stations>.station-fav.focus .st .
 .oa-art{display:none;flex:none;width:46px;height:56px;border-radius:23px 23px 12px 12px;place-items:center;color:#fff8e8;background:var(--arch,#1f6b45);box-shadow:inset 0 -6px 12px rgba(0,0,0,.18),0 6px 14px -8px var(--arch,#1f6b45);transition:background-color .35s}
 .on-air[data-st] .oa-art{display:grid}
 .oa-art::before{content:"";width:30px;height:30px;background:currentColor;-webkit-mask:var(--lm) center/contain no-repeat;mask:var(--lm) center/contain no-repeat}
-.seo-content .station-card::after{width:28px!important;height:28px!important;top:23px!important;inset-inline-start:23px!important;-webkit-mask:var(--lm) center/contain no-repeat!important;mask:var(--lm) center/contain no-repeat!important}
-@media (max-width:760px){.seo-content .station-card::after{width:24px!important;height:24px!important;top:19px!important;inset-inline-start:19px!important}}
+.seo-content .station-card::before{width:54px!important;height:54px!important;top:12px!important;inset-inline-start:12px!important}
+.seo-content .station-card::after{width:28px!important;height:28px!important;top:25px!important;inset-inline-start:25px!important;-webkit-mask:var(--lm) center/contain no-repeat!important;mask:var(--lm) center/contain no-repeat!important}
+.seo-content .station-card>a{padding-top:60px!important}
 /* the dial */
 html #tuner:has(.tuner-names){--needle:#c0392b;height:66px;background:color-mix(in srgb,var(--arch,var(--gold)) 13%,var(--panel-2))!important;transition:background-color .4s}
 :root:not([data-theme="light"]) #tuner:has(.tuner-names){--needle:#ff7a6b}
