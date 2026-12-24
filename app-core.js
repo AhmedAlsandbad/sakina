@@ -941,12 +941,12 @@ const loadPlayerText = () => {
   if (!playerTextLoading) {
     if (!document.querySelector('link[data-sakina-player-text]')) {
       const l = document.createElement("link");
-      l.rel = "stylesheet"; l.href = "/player-text.css?v=d864e65e"; l.dataset.sakinaPlayerText = "1";
+      l.rel = "stylesheet"; l.href = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-ha-1/player-text.css?v=d864e65e"; l.dataset.sakinaPlayerText = "1";
       document.head.appendChild(l);
     }
     playerTextLoading = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-text.js?v=ae559c2a"; s.dataset.sakinaPlayerText = "1";
+      s.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-ha-1/player-text.js?v=ae559c2a"; s.dataset.sakinaPlayerText = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     }).catch(e => { playerTextLoading = null; throw e; });
@@ -967,12 +967,12 @@ $("#shStageBtn").onclick = () => {
   if (!playerStageLoading) {
     if (!document.querySelector('link[data-sakina-player-stage]')) {
       const l = document.createElement("link");
-      l.rel = "stylesheet"; l.href = "/player-stage.css?v=b0b36122"; l.dataset.sakinaPlayerStage = "1";
+      l.rel = "stylesheet"; l.href = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-ha-1/player-stage.css?v=b0b36122"; l.dataset.sakinaPlayerStage = "1";
       document.head.appendChild(l);
     }
     playerStageLoading = loadPlayerText().then(() => new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-stage.js?v=298a7ba8"; s.dataset.sakinaPlayerStage = "1";
+      s.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-ha-1/player-stage.js?v=298a7ba8"; s.dataset.sakinaPlayerStage = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     })).catch(() => { playerStageLoading = null; toast("تعذّر فتح وضع العرض"); });
@@ -1065,12 +1065,12 @@ const SECTION_URLS = { "/": "radio", "/radio/": "radio", "/quran/": "quran", "/r
 document.addEventListener("click", e => {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const link = e.target.closest("a"); if (!link) return;
-  const view = SECTION_URLS[link.getAttribute("href")]; if (!view) return;
+  const view = SECTION_URLS[link.getAttribute("href").replace("https://raw.githack.com/AhmedAlsandbad/sakina/preview-ha-1/", "/")]; if (!view) return;
   if (link.closest(".brand-intro")) return;
   e.preventDefault();
   const hash = "#" + view;
   /* Dec 24: the Radio tab (and any /radio/ link) takes you to the stations, not the top of the home page. The logo ("/") still goes to the top. */
-  const toStations = view === "radio" && link.getAttribute("href") === "/radio/";
+  const toStations = view === "radio" && link.getAttribute("href").replace("https://raw.githack.com/AhmedAlsandbad/sakina/preview-ha-1/", "/") === "/radio/";
   const goStations = () => { const t = $("#stationsHeading"); if (!t) return; const top = t.getBoundingClientRect().top + scrollY - (($("header.top") || {}).offsetHeight || 64) - 8; window.scrollTo({ top: Math.max(0, top), behavior: scrollBehavior() }); };
   if (location.hash === hash) { if (toStations) goStations(); else window.scrollTo(0, 0); return; }
   if (toStations) window.sakinaToStations = goStations;
@@ -1372,7 +1372,7 @@ $("#quickRadioSearch").addEventListener("keydown", e => {
 });
 $(".brand-intro").addEventListener("click", e => {
   const link = e.target.closest("a"); if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-  const dest = link.getAttribute("href");
+  const dest = link.getAttribute("href").replace("https://raw.githack.com/AhmedAlsandbad/sakina/preview-ha-1/", "/");
   if (dest === "/quran/") { e.preventDefault(); location.hash = "#quran"; }
   else if (dest === "/reciters/") { e.preventDefault(); openReciterList("", false); }
   else if (dest === "/radio/") { e.preventDefault(); showRadioSection("#stationsHeading"); }
@@ -2158,7 +2158,7 @@ let verseCardP = null;
 function verseCard() {
   if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
   return verseCardP || (verseCardP = new Promise((res, rej) => {
-    const t = document.createElement("script"); t.src = "/verse-card.js?v=dfbfc2ca"; t.async = true;
+    const t = document.createElement("script"); t.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-ha-1/verse-card.js?v=dfbfc2ca"; t.async = true;
     t.onload = () => window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card"));
     t.onerror = () => { verseCardP = null; rej(new Error("card")); };
     document.head.appendChild(t);
@@ -3041,12 +3041,12 @@ window.sakinaApp = {
   surahStartPage: SURAH_START_PAGE,
   suwar: () => SUWAR
 };
-{ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=f2da287a"; document.head.appendChild(l);
-  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=441c7b40"; t.async = true; document.head.appendChild(t); }
+{ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-ha-1/sakina-tools.css?v=f2da287a"; document.head.appendChild(l);
+  const t = document.createElement("script"); t.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-ha-1/sakina-tools.js?v=441c7b40"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=14be4328"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-ha-1/home-hub.js?v=14be4328"; h.async = true; document.head.appendChild(h); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
-{ const s = document.createElement("script"); s.src = "/season.js?v=cf214e11"; s.async = true; document.head.appendChild(s); }
+{ const s = document.createElement("script"); s.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-ha-1/season.js?v=cf214e11"; s.async = true; document.head.appendChild(s); }
 
 /* boot */
 /* Don't force "#radio" into a clean URL: radio is the default view, so a
