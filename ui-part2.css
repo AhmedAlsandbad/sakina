@@ -2255,3 +2255,4 @@ html[dir="rtl"] .friday-kahf i,[dir="rtl"] .friday-kahf i{background:linear-grad
 .friday-sunan b{font-size:.92rem;color:var(--ink)}
 .friday-sunan q{font-family:var(--f-naskh,"Amiri",serif);font-size:1.02rem;line-height:1.7;color:var(--ink);quotes:"«" "»"}
 .friday-sunan small{color:var(--dim);font-size:.74rem}
+.friday-details>summary{list-style:none}.friday-details>summary::-webkit-details-marker{display:none}
