@@ -142,7 +142,7 @@ async function getJSON(url, cacheKey, maxAgeH) {
 const monogram = name => (name.replace(/^(ال)/, "").trim()[0] || "");
 /* A real face when we have a verified photo, otherwise nothing: the single-letter circles read
    as a template (Dec 23, «مفيش فيه روح»). */
-const recFace = id => (id && REC_PHOTOS[id]) ? `<span class="medal av av-photo"><img src="/reciters/photos/${REC_PHOTOS[id]}.webp" alt="" loading="lazy" decoding="async" width="44" height="44"></span>` : "";
+const recFace = id => (id && REC_PHOTOS[id]) ? `<span class="medal av av-photo"><img src="https://raw.githack.com/AhmedAlsandbad/sakina/preview-tiles-1/reciters/photos/${REC_PHOTOS[id]}.webp" alt="" loading="lazy" decoding="async" width="44" height="44"></span>` : "";
 const avatarHue = id => [152, 168, 38, 196, 130, 24, 180, 46][Math.abs(+id || 0) % 8];
 const CHECK_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="اكتمل"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 const IC = {
@@ -930,12 +930,12 @@ const loadPlayerText = () => {
   if (!playerTextLoading) {
     if (!document.querySelector('link[data-sakina-player-text]')) {
       const l = document.createElement("link");
-      l.rel = "stylesheet"; l.href = "/player-text.css?v=d864e65e"; l.dataset.sakinaPlayerText = "1";
+      l.rel = "stylesheet"; l.href = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-tiles-1/player-text.css?v=d864e65e"; l.dataset.sakinaPlayerText = "1";
       document.head.appendChild(l);
     }
     playerTextLoading = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-text.js?v=9563f4cd"; s.dataset.sakinaPlayerText = "1";
+      s.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-tiles-1/player-text.js?v=9563f4cd"; s.dataset.sakinaPlayerText = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     }).catch(e => { playerTextLoading = null; throw e; });
@@ -956,12 +956,12 @@ $("#shStageBtn").onclick = () => {
   if (!playerStageLoading) {
     if (!document.querySelector('link[data-sakina-player-stage]')) {
       const l = document.createElement("link");
-      l.rel = "stylesheet"; l.href = "/player-stage.css?v=e12ae5fb"; l.dataset.sakinaPlayerStage = "1";
+      l.rel = "stylesheet"; l.href = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-tiles-1/player-stage.css?v=e12ae5fb"; l.dataset.sakinaPlayerStage = "1";
       document.head.appendChild(l);
     }
     playerStageLoading = loadPlayerText().then(() => new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-stage.js?v=327d01cc"; s.dataset.sakinaPlayerStage = "1";
+      s.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-tiles-1/player-stage.js?v=327d01cc"; s.dataset.sakinaPlayerStage = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     })).catch(() => { playerStageLoading = null; toast("تعذّر فتح وضع العرض"); });
@@ -1568,7 +1568,7 @@ function shortName(n) {
 function recCard(r, sub) {
   const slug = REC_PHOTOS[r.id];
   const art = slug
-    ? `<span class="rec-art" data-photo="${slug}"><img src="/reciters/photos/${slug}.webp" alt="صورة القارئ ${esc(r.name)}" width="320" height="400" loading="lazy" decoding="async"></span>`
+    ? `<span class="rec-art" data-photo="${slug}"><img src="https://raw.githack.com/AhmedAlsandbad/sakina/preview-tiles-1/reciters/photos/${slug}.webp" alt="صورة القارئ ${esc(r.name)}" width="320" height="400" loading="lazy" decoding="async"></span>`
     : `<span class="rec-art typo" aria-hidden="true"><span class="typo-arch"></span><span class="typo-mono is-name">${esc(shortName(r.name))}</span><span class="typo-rule"></span></span>`;
   /* Mo, Dec 21: the whole card plays (bigger target than the old small
      circle); a separate arrow opens the reciter's page. */
@@ -1844,7 +1844,7 @@ function renderRecs() {
     if (surahHits.length) html += `<div class="group-h">السور</div><div class="rows">` +
       surahHits.map(n => `<button class="item" data-sura-search="${n}" aria-label="تشغيل سورة ${esc(SUWAR[n])}"><span class="medal">${ard(n)}</span><span class="t"><b>سورة ${esc(SUWAR[n])}</b><small>استمع بصوت قارئك الأخير أو أشهر القراء</small></span>${IC.play}</button>`).join("") + `</div>`;
   }
-  if (fam.length) html += `<div class="group-h">الأشهر</div><div class="rec-rail" role="list">` + fam.map(r => `<button class="rail-item" role="listitem" data-rec="${r.id}" style="--h:${avatarHue(r.id)}">${REC_PHOTOS[r.id] ? `<span class="av av-photo"><img src="/reciters/photos/${REC_PHOTOS[r.id]}.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span>` : `<span class="av av-name">${esc(shortName(r.name))}</span>`}<b>${esc(r.name)}</b></button>`).join("") + `</div><div class="group-h">كل القرّاء أبجديًا</div>`;
+  if (fam.length) html += `<div class="group-h">الأشهر</div><div class="rec-rail" role="list">` + fam.map(r => `<button class="rail-item" role="listitem" data-rec="${r.id}" style="--h:${avatarHue(r.id)}">${REC_PHOTOS[r.id] ? `<span class="av av-photo"><img src="https://raw.githack.com/AhmedAlsandbad/sakina/preview-tiles-1/reciters/photos/${REC_PHOTOS[r.id]}.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span>` : `<span class="av av-name">${esc(shortName(r.name))}</span>`}<b>${esc(r.name)}</b></button>`).join("") + `</div><div class="group-h">كل القرّاء أبجديًا</div>`;
   const groups = [];
   shown.forEach(r => { const key = q ? "" : r.letter; if (!groups.length || groups[groups.length - 1].k !== key) groups.push({ k: key, rows: [] }); groups[groups.length - 1].rows.push(r); });
   html += groups.map(g => `<section class="rgroup">${g.k ? `<div class="letter">${esc(g.k)}</div>` : ""}<div class="rows">${g.rows.map(row).join("")}</div></section>`).join("");
@@ -1903,7 +1903,7 @@ function openReciter(id, moshafId, fromPop) {
   /* Same verified photo the player uses (REC_PHOTOS); letter monogram otherwise. */
   const av = $("#recAvatar"), avSlug = REC_PHOTOS[r.id];
   av.style.setProperty("--h", avatarHue(r.id)); av.classList.toggle("has-photo", !!avSlug);
-  if (avSlug) av.innerHTML = `<img src="/reciters/photos/${avSlug}.webp" alt="صورة القارئ ${esc(r.name)}" width="96" height="96" decoding="async">`;
+  if (avSlug) av.innerHTML = `<img src="https://raw.githack.com/AhmedAlsandbad/sakina/preview-tiles-1/reciters/photos/${avSlug}.webp" alt="صورة القارئ ${esc(r.name)}" width="96" height="96" decoding="async">`;
   else av.textContent = monogram(r.name);
   $("#recName").textContent = r.name;
   const fb = $("#followRec");
@@ -2134,7 +2134,7 @@ let verseCardP = null;
 function verseCard() {
   if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
   return verseCardP || (verseCardP = new Promise((res, rej) => {
-    const t = document.createElement("script"); t.src = "/verse-card.js?v=150dfb75"; t.async = true;
+    const t = document.createElement("script"); t.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-tiles-1/verse-card.js?v=150dfb75"; t.async = true;
     t.onload = () => window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card"));
     t.onerror = () => { verseCardP = null; rej(new Error("card")); };
     document.head.appendChild(t);
@@ -2963,12 +2963,12 @@ window.sakinaApp = {
   surahStartPage: SURAH_START_PAGE,
   suwar: () => SUWAR
 };
-{ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=f2da287a"; document.head.appendChild(l);
-  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=541356a7"; t.async = true; document.head.appendChild(t); }
+{ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-tiles-1/sakina-tools.css?v=f2da287a"; document.head.appendChild(l);
+  const t = document.createElement("script"); t.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-tiles-1/sakina-tools.js?v=541356a7"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=c0f72062"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-tiles-1/home-hub.js?v=c0f72062"; h.async = true; document.head.appendChild(h); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
-{ const s = document.createElement("script"); s.src = "/season.js?v=cf214e11"; s.async = true; document.head.appendChild(s); }
+{ const s = document.createElement("script"); s.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-tiles-1/season.js?v=cf214e11"; s.async = true; document.head.appendChild(s); }
 
 /* boot */
 /* Don't force "#radio" into a clean URL: radio is the default view, so a
