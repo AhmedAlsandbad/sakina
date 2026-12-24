@@ -1975,7 +1975,7 @@ html:lang(en) .sl-progress,html:lang(en) .sf-progress{transform-origin:left}
 .sl-txt{flex:1;min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:2px 4px;line-height:1.35}
 .sl-where{color:var(--dim)}
 .sl-voice{border:0;background:none;padding:6px 2px;font:inherit;font-weight:700;color:var(--gold);cursor:pointer;min-height:36px}
-.sl-time{flex:none;color:var(--dim);font-variant-numeric:tabular-nums;font-size:.8rem}
+.sl-time{flex:none;direction:ltr;unicode-bidi:isolate;color:var(--dim);font-variant-numeric:tabular-nums;font-size:.8rem}
 .sl-x{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--dim);font-size:1rem;cursor:pointer}
 .sl-menu{position:absolute;top:100%;inset-inline-start:52px;margin-top:6px;display:grid;min-width:12rem;padding:6px;border-radius:14px;background:var(--panel);border:1px solid var(--rule);box-shadow:0 18px 40px -18px rgba(0,0,0,.45)}
 .sl-menu[hidden]{display:none}
@@ -1998,8 +1998,10 @@ html.tahajjud .surah-page{background:#15120c;box-shadow:none;border-color:color-
 html.tahajjud .surah-page .surah-text{color:#d9cdb6}
 /* Surah index: a book's contents page, the bookmark on top. */
 html #surahGrid.grid{display:block}
-html #surahGrid a.card.ix{display:flex;align-items:baseline;gap:10px;min-height:48px;padding:10px 4px;border:0;border-bottom:1px solid var(--rule);border-radius:0;background:none;box-shadow:none;font-family:"Amiri",var(--f-naskh,serif);font-size:1.08rem;color:var(--ink)}
-html #surahGrid a.card.ix[hidden]{display:none}
+html .seo-content #surahGrid>a.card.ix::before,html .seo-content #surahGrid>a.card.ix::after{display:none!important;content:none!important}
+html .seo-content #surahGrid>a.card.ix{flex-direction:row;justify-content:flex-start;animation:none!important;opacity:1;transform:none;padding-inline:4px!important;
+ display:flex;align-items:baseline;gap:10px;min-height:48px;padding:10px 4px;border:0;border-bottom:1px solid var(--rule);border-radius:0;background:none;box-shadow:none;font-family:"Amiri",var(--f-naskh,serif);font-size:1.08rem;color:var(--ink)}
+html .seo-content #surahGrid>a.card.ix[hidden]{display:none!important}
 #surahGrid .ix-meta{flex:1;display:flex;align-items:baseline;gap:8px;min-width:0;font-family:var(--f-ui,system-ui);font-size:.78rem}
 #surahGrid .ix-meta small{color:var(--dim);white-space:nowrap}
 #surahGrid .ix-lead{flex:1;min-width:16px;border-bottom:1.5px dotted color-mix(in srgb,var(--dim) 55%,transparent);transform:translateY(-3px)}
