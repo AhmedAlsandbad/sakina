@@ -242,7 +242,7 @@
     ctrl.appendChild(playBtn);
     ctrl.appendChild(iconBtn("stg-ic stg-skip", "تقديم ١٥ ثانية", SVG.fwd, "fwd"));
     var brand = el("div", "stg-brand");
-    var logo = el("img", "", { src: "/sakina-logo.svg", alt: "", width: "22", height: "22" });
+    var logo = el("img", "", { src: "https://raw.githack.com/AhmedAlsandbad/sakina/preview-tr-1/sakina-logo.svg", alt: "", width: "22", height: "22" });
     var bt = el("span");
     bt.innerHTML = "<b>سكينة قرآن</b> · <span dir=\"ltr\">sakinaquran.net</span>";
     brand.appendChild(logo);
@@ -501,7 +501,7 @@
   function loadVerseCard() {
     if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
     return cardP || (cardP = new Promise(function (res, rej) {
-      var t = document.createElement("script"); t.src = "/verse-card.js?v=cddc5eec"; t.async = true;
+      var t = document.createElement("script"); t.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-tr-1/verse-card.js?v=cddc5eec"; t.async = true;
       t.onload = function () { window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card")); };
       t.onerror = function () { cardP = null; rej(new Error("card")); };
       document.head.appendChild(t);
@@ -883,7 +883,7 @@
     if (!mushafLoading) {
       mushafLoading = new Promise(function (resolve, reject) {
         var s = document.createElement("script");
-        s.src = "/mushaf-data.js?v=2fce67a1";
+        s.src = "https://raw.githack.com/AhmedAlsandbad/sakina/preview-tr-1/mushaf-data.js?v=2fce67a1";
         s.onload = resolve;
         s.onerror = function () { mushafLoading = null; reject(new Error("mushaf-data")); };
         document.head.appendChild(s);
