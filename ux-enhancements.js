@@ -123,17 +123,19 @@
       /* Dec 24 (his ask): only on the home, right under the scene, not on every page. */
       const home = $("#v-radio"), hub = home && home.querySelector(".hub"); if (hub) hub.insertAdjacentElement("afterend", card); else { card = null; return; }
     }
-    card.querySelector("b").textContent = item.title || "التلاوة الأخيرة";
-    const mins = Math.floor(pos / 60), secs = Math.floor(pos % 60);
+    /* Dec 24 (his words): «كمّل الاستماع» with the same reciter, from the same second. */
+    const AR = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+    const mins = Math.floor(pos / 60), secs = Math.floor(pos % 60), at = AR(mins) + ":" + AR(String(secs).padStart(2, "0"));
     const playing = mine && now.playing;
+    card.querySelector("b").textContent = (playing ? "" : "كمّل ") + (item.title || "التلاوة الأخيرة");
     card.classList.toggle("playing", playing);
-    card.querySelector("small").textContent = playing ? "يُشغَّل الآن" : "استكمل الاستماع";
-    card.querySelector("span").textContent = (item.sub || "") +
-      (playing ? " · وصلت إلى " : " · توقفت عند ") + mins + ":" + String(secs).padStart(2, "0");
+    card.querySelector("small").textContent = playing ? "يُشغَّل الآن" : "كمّل الاستماع";
+    card.querySelector("span").textContent = (item.sub ? "بصوت " + item.sub : "") +
+      (playing ? " · وصلت إلى " : " · من ") + at;
     const btn = card.querySelector("button");
     btn.textContent = playing ? "إيقاف" : "متابعة";
     btn.setAttribute("aria-pressed", String(playing));
-    btn.setAttribute("aria-label", (playing ? "إيقاف " : "استكمل الاستماع إلى ") + (item.title || "التلاوة الأخيرة"));
+    btn.setAttribute("aria-label", (playing ? "إيقاف " : "كمّل الاستماع إلى ") + (item.title || "التلاوة الأخيرة") + (item.sub ? " بصوت " + item.sub : "") + (playing ? "" : " من " + at));
   }
 
   function renderHistory() {

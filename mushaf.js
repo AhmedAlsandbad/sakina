@@ -194,7 +194,7 @@
     var count = $("#mrMarksCount");
     if (count) { count.hidden = !bookmarks.length; count.textContent = ar(bookmarks.length); }
     store.set("mushafPage", cur); markDay();
-    store.set("lastRead", null); /* a newer mushaf page wins over an older ayah on the home link */
+    store.set("lastRead", { s: r[0], a: r[1], p: cur, t: Date.now() }); /* Dec 24: «كمّل سورة … من الآية …» from the first ayah of the page being read */
     try { history.replaceState(null, "", BASE + (HOST ? "?embed=1&page=" : "?page=") + cur); } catch (e) {}
     trackWird();
     root.querySelectorAll(".mr-index button").forEach(function (b) {

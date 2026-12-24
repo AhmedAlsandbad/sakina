@@ -2301,6 +2301,11 @@ async function mountMushafPage(host, number, request) {
     if (request !== readingRequest) return;
     const svg = validatePage(text);
     host.replaceChildren(svg);
+    if (number === currentPage) try {
+      let s0 = 999, a0 = 999;
+      svg.querySelectorAll(".ayahPolygon").forEach(pg => { const sv = +pg.getAttribute("surah"), av = +pg.getAttribute("ayah"); if (sv && av && (sv < s0 || (sv === s0 && av < a0))) { s0 = sv; a0 = av; } });
+      if (s0 < 999) store.set("lastRead", { s: s0, a: a0, p: number, t: Date.now() });
+    } catch (_) {}
     requestAnimationFrame(() => { if (number > 2 || !svg.isConnected) return; try {
       const box = svg.getBBox(), pad = Math.max(box.width, box.height) * .04;
       if (box.width && box.height) svg.setAttribute("viewBox", [box.x-pad,box.y-pad,box.width+2*pad,box.height+2*pad].join(" "));
@@ -2323,6 +2328,7 @@ function renderMushaf() {
   $("#tafsirPanel").classList.remove("tafsir-open"); $("#tafsirText").textContent = "اختر آية لعرض تفسيرها.";
   $("#pageNavigation").hidden = false;
   $("#pageLabel").textContent = pages.length === 2 ? "الصفحتان " + ard(pages[0]) + " و" + ard(pages[1]) : "صفحة " + ard(currentPage);
+  { const rb = $("#readBarPage"); if (rb) rb.textContent = $("#pageLabel").textContent; }
   $("#pagePrev").disabled = currentPage <= 1;
   $("#pageNext").disabled = pages[pages.length-1] >= 604;
   store.set("mushafPage", currentPage);
@@ -2405,6 +2411,48 @@ async function showTafsir(surah, ayah, shape) {
 }
 $("#pagePrev").onclick = () => { currentPage = Math.max(1, currentPage - (wideReader.matches ? 2 : 1)); renderMushaf(); };
 $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wideReader.matches ? 2 : 1)); renderMushaf(); };
+/* Reading mode (Dec 24, his ask): one tap hides everything but the page; a small bar keeps the
+   way out, the page number, the page size and «تهجّد» (a warm dark for reading at night, only
+   while reading). The place and the size are kept. */
+(() => {
+  const root = document.documentElement, bar = $("#readBar"), btn = $("#readFocus"), night = $("#readNight");
+  if (!bar || !btn) return;
+  const ZOOM = [1, 1.15, 1.3, 1.5];
+  let z = Math.max(0, ZOOM.indexOf(+store.get("readZoom", 1))), on = false;
+  const zoom = () => { $("#qReading").style.setProperty("--rz", ZOOM[z]); $("#readZoomOut").disabled = z === 0; $("#readZoomIn").disabled = z === ZOOM.length - 1; };
+  const setNight = v => { root.classList.toggle("tahajjud", v && on); night.setAttribute("aria-pressed", String(!!v)); };
+  const set = v => {
+    on = v; root.classList.toggle("read-focus", v); bar.hidden = !v;
+    btn.setAttribute("aria-pressed", String(v));
+    setNight(!!store.get("tahajjud", false));
+    if (v) { $("#qReading").scrollIntoView({ block: "start" }); track("reading_mode", { on: 1 }); }
+  };
+  btn.onclick = () => set(!on);
+  $("#readExit").onclick = () => { set(false); btn.focus({ preventScroll: true }); };
+  $("#readZoomIn").onclick = () => { if (z < ZOOM.length - 1) { z++; store.set("readZoom", ZOOM[z]); zoom(); } };
+  $("#readZoomOut").onclick = () => { if (z > 0) { z--; store.set("readZoom", ZOOM[z]); zoom(); } };
+  night.onclick = () => { const v = !store.get("tahajjud", false); store.set("tahajjud", v); setNight(v); track("tahajjud", { on: v ? 1 : 0 }); };
+  document.addEventListener("keydown", e => { if (on && e.key === "Escape") set(false); });
+  addEventListener("hashchange", () => { if (on && location.hash !== "#quran") set(false); });
+  $("#qListen").addEventListener("click", () => { if (on) set(false); });
+  zoom();
+})();
+(() => {
+  const open = $("#qOpenMushaf"); if (!open) return;
+  const sub = $("#qOpenSub");
+  const paint = () => {
+    const last = store.get("lastRead", null), pg = +store.get("mushafPage", 0);
+    if (last && last.s && last.a && SUWAR[last.s]) sub.textContent = "كمّل سورة " + SUWAR[last.s] + " من الآية " + ard(last.a);
+    else if (pg > 1) sub.textContent = "كمّل من صفحة " + ard(pg);
+  };
+  paint();
+  open.onclick = async () => {
+    track("open_mushaf", { from: "quran_top" });
+    await $("#qRead").onclick();
+    $("#qReading").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  };
+  addEventListener("hashchange", paint);
+})();
 $("#tafsirClose").onclick = () => { ++tafsirRequest; $("#tafsirPanel").classList.remove("tafsir-open"); };
 readingSelect.onchange = loadReading;
 $("#readingPrev").onclick = () => { if (+readingSelect.value > 1) { readingSelect.value = String(+readingSelect.value - 1); loadReading(); } };
@@ -2972,7 +3020,7 @@ window.sakinaApp = {
 { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=f2da287a"; document.head.appendChild(l);
   const t = document.createElement("script"); t.src = "/sakina-tools.js?v=43f40eec"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=292b5e98"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=bdf0e690"; h.async = true; document.head.appendChild(h); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
 { const s = document.createElement("script"); s.src = "/season.js?v=cf214e11"; s.async = true; document.head.appendChild(s); }
 
