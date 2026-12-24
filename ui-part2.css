@@ -1722,3 +1722,58 @@ html #stations>.station-fav:last-child{margin-inline-end:16px}
 @keyframes pSun{50%{transform:translateY(-6px)}}
 @keyframes pTwinkle{50%{opacity:.75}}
 @keyframes pDot{50%{transform:scale(1.6);opacity:.4}}
+
+/* Dec 24, round 3 (his notes): smaller boxes on phones, one mushaf that opens like a book,
+   tafsir options as a clean list, adhkar in a sensible order. */
+@media(max-width:600px){
+  html #stations>.station-fav{flex:0 0 138px!important;width:138px!important}
+  html #stations .st{padding:12px 12px 10px!important}
+  .seo-content .station-card{min-height:132px;padding:12px!important;border-radius:18px!important}
+  .seo-content .station-card::before{width:38px;height:38px;top:12px;inset-inline-start:12px}
+  .seo-content .station-card::after{top:24px;inset-inline-start:24px;width:14px;height:14px}
+  .seo-content .station-card>a{padding-top:46px!important}
+  .seo-content .station-card>.station-play{width:36px!important;height:36px!important;min-width:36px}
+  html #radList .fav-row{min-height:122px;padding:10px!important;border-radius:18px!important;gap:6px 4px}
+  html #radList .fav-row>.item{min-height:70px;padding-top:44px!important}
+  html #radList .fav-row>.item .av,html #radList .fav-row>.item:not(:has(.av))::before{width:38px!important;height:38px!important;border-radius:12px!important}
+  html #radList .fav-row>.item .ic.pi{width:34px;height:34px}
+  #v-prayer #pTimes .time{min-height:68px;padding:8px 4px!important;border-radius:16px!important}
+  #v-prayer #pHero{min-height:190px;padding:22px 16px 20px!important}
+  #v-prayer #pHero::before{width:56px;height:56px;top:calc(22px + var(--sy))}
+  #v-radio .discover-tools .discover-card{min-height:72px!important;padding:8px 6px!important;gap:4px!important}
+  #v-radio .discover-tools .discover-card>span{width:36px!important;height:36px!important}
+  .scene .hub-prayers .hp{min-height:0!important}
+  .ramadan-home,.resume-read,#sakinaContinue{padding:10px 14px!important;min-height:0!important}
+}
+
+/* The one mushaf («قراءة وتفسير»): a paper page in an ornamental frame that opens like a book. */
+#qReading .mushaf-page{--pp1:#16261f;--pp2:#10201a;--ppr:#0f1d17;position:relative;background:linear-gradient(180deg,var(--pp1),var(--pp2))!important;border-radius:14px 6px 6px 14px!important;border:1px solid #d9c9a3!important;box-shadow:0 0 0 6px var(--ppr),0 0 0 7px #c9ad74,0 18px 40px -22px rgba(60,40,10,.55)!important;padding:22px 18px!important;transform-origin:100% 50%}
+#qReading .mushaf-page::before{content:"";position:absolute;inset:8px;border:1px solid rgba(160,120,50,.35);border-radius:10px 4px 4px 10px;pointer-events:none}
+#qReading .mushaf-page::after{content:"";position:absolute;top:0;bottom:0;inset-inline-start:0;width:18px;background:linear-gradient(90deg,rgba(0,0,0,.08),transparent);border-radius:0 6px 6px 0;pointer-events:none}
+html[data-theme="light"] #qReading .mushaf-page{--pp1:#fbf6e9;--pp2:#f4ebd5;--ppr:#f6efdc}
+@media(prefers-color-scheme:light){html:not([data-theme]) #qReading .mushaf-page{--pp1:#fbf6e9;--pp2:#f4ebd5;--ppr:#f6efdc}}
+#qReading > .hint{display:none}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) #qReading:not([hidden]) .mushaf-page{animation:bookOpen .7s cubic-bezier(.2,.7,.2,1) both}
+}
+@keyframes bookOpen{0%{opacity:0;transform:perspective(1200px) rotateY(-70deg)}60%{opacity:1}100%{transform:perspective(1200px) rotateY(0)}}
+
+/* Tafsir: books as an underlined switcher, ayah actions as one tidy list. */
+#tafsirPanel .tafsir-books{display:flex!important;gap:2px!important;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--rule);margin:6px 0 12px!important;padding:0!important}
+#tafsirPanel .tafsir-books .chip{flex:0 0 auto;min-height:40px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:6px 12px!important;color:var(--dim)!important;border-bottom:2px solid transparent!important;font-weight:600}
+#tafsirPanel .tafsir-books .chip:is([aria-pressed="true"],.on,[aria-current="true"]){color:var(--gold)!important;border-bottom-color:var(--gold)!important}
+#tafsirPanel .st-tafsir-acts{display:flex!important;flex-direction:column;gap:0!important;margin:14px 0 8px!important;border:1px solid var(--rule);border-radius:16px;overflow:hidden;background:color-mix(in srgb,var(--gold) 4%,var(--panel))}
+#tafsirPanel .st-tafsir-acts .chip{display:flex!important;justify-content:space-between;align-items:center;width:100%;min-height:46px!important;margin:0!important;padding:0 16px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;font-weight:600;text-align:start}
+#tafsirPanel .st-tafsir-acts .chip+.chip{border-top:1px solid var(--rule)!important}
+#tafsirPanel .st-tafsir-acts .chip::after{content:"‹";color:var(--dim);font-size:1.1rem}
+#tafsirPanel .st-tafsir-acts .chip[aria-expanded="true"]{color:var(--gold)}
+
+/* Adhkar: the list first, its progress above it, listening next, settings at the end. */
+#v-adhkar #adhContent:not([hidden]){display:flex;flex-direction:column}
+#v-adhkar #adhContent>.progress-row{order:1}
+#v-adhkar #adhContent>#sleepAudio{order:2}
+#v-adhkar #adhContent>#adhAudio{order:3}
+#v-adhkar #adhContent>#adhList{order:4}
+#v-adhkar #adhContent>.note{order:5}
+#v-adhkar #adhContent>.fs{order:6;align-self:flex-start;margin-top:12px}
+#v-adhkar #adhContent>.dz-toggle{order:7;margin-top:10px}

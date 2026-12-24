@@ -205,3 +205,18 @@ html.stg-open,html.stg-open body{overflow:hidden}
   .stg-pa,.stg-ui,.stg-vcard{transition:none}
 }
 html[data-motion="reduce"] .stg-bg i,html[data-motion="reduce"] .stg-in,html[data-motion="reduce"] .stg-turn-l,html[data-motion="reduce"] .stg-turn-r{animation:none}
+
+/* Dec 24 (his ask: good view, but too much empty space, too dark, should feel like a gathering of
+   reciters): lighter, warmer colours with a lamp glow and an arch behind the verse; the header,
+   verse and controls sit together in the middle instead of at the three edges. */
+.stg:not([data-theme]),.stg[data-theme="emerald"]{--stg-bg1:#2f6e58;--stg-bg2:#163d31;--stg-card:rgba(255,255,255,.09);--stg-card-line:rgba(255,255,255,.16)}
+.stg[data-theme="night"]{--stg-bg1:#2a4479;--stg-bg2:#14234a}
+.stg[data-theme="dawn"]{--stg-bg1:#6a3a78;--stg-bg2:#2e1640}
+.stg[data-theme="amber"]{--stg-bg1:#6a4320;--stg-bg2:#2e1c0c}
+.stg-frame::after{content:"";position:absolute;inset:0 0 auto;height:46%;pointer-events:none;background:radial-gradient(60% 70% at 50% 0%,rgba(255,214,150,.22),transparent 70%)}
+.stg:not([data-mode="page"]) .stg-frame{justify-content:center;gap:18px}
+.stg:not([data-mode="page"]) .stg-body{flex:0 1 auto;padding:0}
+.stg:not([data-mode="page"]) .stg-verse{flex:0 1 auto;position:relative}
+.stg:not([data-mode="page"]) .stg-verse::before{content:"";position:absolute;inset:-26px 4px -14px;border:1px solid var(--stg-acc-line);border-bottom:0;border-radius:999px 999px 26px 26px;opacity:.55;pointer-events:none}
+.stg:not([data-mode="page"]) .stg-vtext{font-size:clamp(1.9rem,8.4vw,2.9rem)}
+.stg:not([data-mode="page"]) .stg-foot{padding-top:12px}

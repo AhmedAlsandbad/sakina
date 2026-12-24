@@ -67,7 +67,7 @@
        point the same link at that ayah instead. */
     var rr = document.getElementById("resumeRead"), last = store.get("lastRead", null);
     if (!rr || !last || !last.s || !last.a || !NAMES[last.s - 1]) return;
-    rr.href = "/mushaf/?surah=" + last.s + "&ayah=" + last.a;
+    rr.href = "/?quran=read#quran"; try { localStorage.setItem("sakina:readAt", JSON.stringify({ s: last.s, a: last.a })); } catch (e) {}
     var title = rr.querySelector(".rr-title"), meta = rr.querySelector(".rr-meta"), bar = rr.querySelector(".rr-bar i");
     if (title) title.innerHTML = 'سورة ' + esc(NAMES[last.s - 1]) + ' · الآية ' + ard(last.a);
     if (meta) meta.textContent = 'السورة ' + ard(last.s) + ' من ١١٤';
