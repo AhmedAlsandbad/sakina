@@ -97,6 +97,7 @@
       if (!nx) { nx = "Fajr"; tomorrow = true; }
       hp.querySelectorAll(".hp").forEach(el => {
         const k = el.dataset.p, s = el.querySelector("span"), v = to12(T[k]);
+        if (T[k] && el.dataset.t !== T[k]) el.dataset.t = T[k];
         if (s.textContent !== v) s.textContent = v;
         el.classList.toggle("next", k === nx);
         el.classList.toggle("past", !tomorrow && mins(T[k]) * 60 <= now);
@@ -142,3 +143,6 @@
     mark();
   }
 })();
+
+/* Dec 24: the home scene, alive (headline by time, sun and moon by the clock, tilt, continue buttons, prayer ring). */
+(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=82364885"; s.defer = true; document.head.appendChild(s); })();

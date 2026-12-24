@@ -2128,3 +2128,18 @@ html.tahajjud .tabs-bottom a[aria-current="page"]{color:#d1ab68;background:#1a16
   html:not([data-motion="reduce"]) .tabs-bottom a[aria-current="page"] svg{animation:tabPop .34s cubic-bezier(.2,.8,.2,1.4)}
 }
 @keyframes tabPop{0%{transform:scale(.8)}60%{transform:scale(1.12) translateY(-2px)}100%{transform:translateY(-1px)}}
+/* Dec 24: the home scene, alive (scene-alive.js). The sky, its colours, birds and stars are unchanged. */
+html .scene:not(.touring)[style*="--sx"] .scene-art .sun{transform:translate(calc(var(--sx) + var(--px,0) * -4px),calc(var(--sy) + var(--py,0) * -10px))}
+html .scene-art .sun{cursor:pointer}
+html .scene .scene-title .w{display:inline-block}
+html .sun-tip{position:absolute;z-index:4;width:180px;padding:8px 12px;border-radius:14px;background:rgba(255,248,236,.94);color:#2a1d10;font-size:.8rem;font-weight:600;line-height:1.5;text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.25);opacity:0;transform:translateY(-4px);transition:opacity .25s ease,transform .25s ease;pointer-events:none}
+html .sun-tip.on{opacity:1;transform:none}
+html .scene .hub-prayers .hp{position:relative}
+html .scene .hub-prayers .hp.next[style*="--pr"]::after{content:"";position:absolute;inset:-2px;border-radius:16px;padding:2px;background:conic-gradient(from 0deg,#e0b45e calc(var(--pr) * 360deg),rgba(255,255,255,.18) 0);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) .scene .scene-title.reveal .w{animation:scWord .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 90ms)}
+  html:not([data-motion="reduce"]) .scene .hub-prayers .hp.arrived{animation:hpArrive 2.4s ease-in-out 4}
+  html:not([data-motion="reduce"]) .scene:not(.touring)[style*="--sx"] .scene-art .sun{transition:transform 1.2s ease}
+}
+@keyframes scWord{from{opacity:0;transform:translateY(8px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+@keyframes hpArrive{0%,100%{box-shadow:0 0 0 0 rgba(246,207,126,0)}50%{box-shadow:0 0 0 3px rgba(246,207,126,.55),0 0 22px rgba(246,207,126,.55)}}
