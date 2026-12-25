@@ -97,17 +97,126 @@
     var d = new Date(); return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60;
   };
 
-  /* 2. Sun and moon by the clock. */
+  /* 2. Sun and moon by the clock, riding the day's arc (Dec 25, his pick: «قوس الشمس»).
+     One arc in the sky from Fajr to Isha, a dot for each prayer, the stretch already passed drawn
+     solid in the colour of the hour. The sun crosses the horizon at sunrise and at Maghrib, so at
+     Fajr and Isha it sits just under the hills, as it really does. After Isha the arc becomes the
+     night, Isha to Fajr, with the moon on it and a small star where the last third of the night
+     begins (for Qiyam). The arc is drawn inside the sky picture, so the hills and the parallax
+     stay as they are. Reduced motion: no pulse or ripple, everything else the same. */
+  var NS = "http://www.w3.org/2000/svg", art = sc.querySelector(".scene-art"), sunG = art && art.querySelector(".sun");
+  var arc = null, YH = 150, H = 96, DEPTH = 16, X0 = EN ? 70 : 330, X1 = EN ? 330 : 70;
+  var mk = function (tag, cls, parent) { var e = document.createElementNS(NS, tag); if (cls) e.setAttribute("class", cls); (parent || arc).appendChild(e); return e; };
+  function buildArc() {
+    if (arc || !art || !sunG) return;
+    arc = document.createElementNS(NS, "g"); arc.setAttribute("class", "sc-arc"); arc.setAttribute("aria-hidden", "true");
+    art.insertBefore(arc, sunG);
+    mk("path", "arc-all"); mk("path", "arc-done");
+    var dots = mk("g", "arc-dots");
+    ORDER.forEach(function (k) { var c = mk("circle", "arc-dot", dots); c.setAttribute("r", "2.6"); c.dataset.p = k; });
+    var q = mk("path", "arc-qiyam"); q.setAttribute("d", "M0-4.2L1.1-1.1 4.2 0 1.1 1.1 0 4.2-1.1 1.1-4.2 0-1.1-1.1z");
+  }
+  /* Point on the arc at 0..1 along it. g is the same moment measured from sunrise (0) to Maghrib (1). */
+  function pt(f, g, night) {
+    var x = X0 + (X1 - X0) * f, y;
+    if (night) y = YH - H * 0.86 * Math.sin(Math.PI * f);
+    else if (g >= 0 && g <= 1) y = YH - H * Math.sin(Math.PI * g);
+    else y = YH + DEPTH * Math.sin(Math.min(Math.PI / 2, (g < 0 ? -g : g - 1) * Math.PI / 0.3));
+    return [x, y];
+  }
+  function line(n0, n1, map) {
+    var d = "", steps = 40;
+    for (var i = 0; i <= steps; i++) { var p = map(n0 + (n1 - n0) * i / steps); d += (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }
+    return d;
+  }
+  var ORDER = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
+  var lastArc = "";
   function place() {
     if (sc.classList.contains("touring")) { sc.style.removeProperty("--sx"); sc.style.removeProperty("--sy"); return; }
-    var T = times(), n = nowMin(), f, rise, set;
-    rise = T.Fajr != null ? T.Fajr + 80 : 6 * 60; set = T.Maghrib != null ? T.Maghrib : 18 * 60;
-    if (n >= rise && n <= set) f = (n - rise) / (set - rise);
-    else { var a = set, b = rise + 1440, m = n < rise ? n + 1440 : n; f = (m - a) / (b - a); }
-    f = Math.max(0, Math.min(1, f));
-    sc.style.setProperty("--sx", Math.round(-50 + f * 250) + "px");
-    sc.style.setProperty("--sy", Math.round(92 - Math.sin(Math.PI * f) * 128) + "px");
+    var T = times(), n = nowMin();
+    var F = T.Fajr != null ? T.Fajr : 300, I = T.Isha != null ? T.Isha : 1160, M = T.Maghrib != null ? T.Maghrib : 1080;
+    var R = mins(hp && hp.dataset.rise); if (R == null || R <= F || R >= M) R = F + 80;
+    var night = n >= I || n < F, p, mapT;
+    if (!night) {
+      mapT = function (t) { return pt((t - F) / (I - F), (t - R) / (M - R), false); };
+      p = mapT(n);
+    } else {
+      var nS = I, nE = F + 1440, m = n < F ? n + 1440 : n;
+      mapT = function (t) { return pt((t - nS) / (nE - nS), 0, true); };
+      p = mapT(m);
+    }
+    /* The sun disc's centre is (96,132) in the picture and the crescent's about (101,119). */
+    var cx = night ? 101 : 96, cy = night ? 119 : 132;
+    sc.style.setProperty("--sx", Math.round(p[0] - cx) + "px");
+    sc.style.setProperty("--sy", Math.round(p[1] - cy) + "px");
+    buildArc(); if (!arc) return;
+    arc.classList.toggle("night", night);
+    var key = (night ? "n" : "d") + F + "," + I + "," + M + "," + R;
+    if (key !== lastArc) {
+      lastArc = key;
+      arc.querySelector(".arc-all").setAttribute("d", night ? line(I, F + 1440, mapT) : line(F, I, mapT));
+      arc.querySelectorAll(".arc-dot").forEach(function (c) {
+        var k = c.dataset.p, t = T[k], show = !night ? t != null : (k === "Isha" || k === "Fajr");
+        c.style.display = show ? "" : "none"; if (!show) return;
+        var q = night ? mapT(k === "Isha" ? I : F + 1440) : mapT(t);
+        c.setAttribute("cx", q[0].toFixed(1)); c.setAttribute("cy", q[1].toFixed(1));
+      });
+      var qs = arc.querySelector(".arc-qiyam");
+      if (night) { var third = F + 1440 - (F + 1440 - M) / 3, qq = mapT(third); qs.setAttribute("transform", "translate(" + qq[0].toFixed(1) + " " + qq[1].toFixed(1) + ")"); }
+      qs.style.display = night ? "" : "none";
+    }
+    arc.querySelector(".arc-done").setAttribute("d", night ? line(I, n < F ? n + 1440 : n, mapT) : line(F, n, mapT));
+    var nextEl = hp && hp.querySelector(".hp.next"), nk = nextEl && nextEl.dataset.p;
+    arc.querySelectorAll(".arc-dot").forEach(function (c) {
+      var k = c.dataset.p, t = T[k];
+      c.classList.toggle("past", !night ? t != null && t <= n : k === "Isha");
+      c.classList.toggle("next", k === nk);
+      var d = t != null ? n - t : -1; c.classList.toggle("arrived", d >= 0 && d < 10);
+    });
+    var qn = night ? F + 1440 - (F + 1440 - M) / 3 : 0, mm = n < F ? n + 1440 : n;
+    arc.querySelector(".arc-qiyam").classList.toggle("on", night && mm >= qn);
   }
+  /* Tap a prayer: a small glass note with its time and how long until it (or since it). The note
+     links to the full prayer times, which a tap on the row used to open. */
+  var tip = null, tipFor = "", tipTimer = 0;
+  var dur = function (m) { m = Math.max(0, Math.round(m)); var h = Math.floor(m / 60), r = m % 60;
+    return EN ? (h ? h + "h " : "") + r + "m" : (h ? ard(h) + " س " : "") + (r || !h ? ard(r) + " د" : "").trim(); };
+  function hideTip() { if (tip) { tip.classList.remove("on"); tipFor = ""; } clearTimeout(tipTimer); }
+  function showTip(el) {
+    var wrap = document.getElementById("sceneCards") || hp.parentNode; if (!wrap) return;
+    if (!tip) {
+      tip = document.createElement("div"); tip.className = "hp-tip"; tip.setAttribute("role", "status");
+      wrap.appendChild(tip);
+      document.addEventListener("click", function (e) { if (tip && !tip.contains(e.target) && !hp.contains(e.target)) hideTip(); });
+    }
+    var k = el.dataset.p, T = times(), n = nowMin(), t = T[k];
+    var name = (el.querySelector("b") || {}).textContent || "", at = (el.querySelector("span") || {}).textContent || "";
+    var rest = "";
+    if (t != null) {
+      var ahead = t - n; if (el.classList.contains("next") && ahead < 0) ahead += 1440;
+      rest = ahead > 0 ? (EN ? "in " + dur(ahead) : "باقي " + dur(ahead)) : (EN ? dur(-ahead) + " ago" : "من " + dur(-ahead));
+    }
+    tip.innerHTML = "<b></b><span></span><small></small><a></a>";
+    tip.querySelector("b").textContent = name; tip.querySelector("span").textContent = at;
+    tip.querySelector("small").textContent = rest;
+    var a = tip.querySelector("a"); a.href = "#prayer"; a.textContent = EN ? "All times ›" : "كل المواقيت ‹";
+    var wr = wrap.getBoundingClientRect(), er = el.getBoundingClientRect();
+    var x = er.left + er.width / 2 - wr.left;
+    tip.style.setProperty("--tx", Math.round(x) + "px");
+    tip.style.top = Math.round(er.top - wr.top) + "px";
+    tip.classList.remove("on"); void tip.offsetWidth; tip.classList.add("on"); tipFor = k;
+    var tw = tip.offsetWidth, half = tw / 2, minX = half + 6, maxX = wr.width - half - 6;
+    tip.style.setProperty("--tx", Math.round(Math.max(minX, Math.min(maxX, x))) + "px");
+    tip.style.setProperty("--ax", Math.round(x - Math.max(minX, Math.min(maxX, x))) + "px");
+    clearTimeout(tipTimer); tipTimer = setTimeout(hideTip, 5000);
+    if (window.sakinaApp && window.sakinaApp.track) window.sakinaApp.track("prayer_tip", { p: k });
+  }
+  if (hp) hp.addEventListener("click", function (e) {
+    var el = e.target.closest(".hp"); if (!el) return;
+    e.preventDefault();
+    if (tipFor === el.dataset.p) { hideTip(); return; }
+    showTip(el);
+  });
   /* Dec 24 (his ask): no tap changes the scene, so the sun and moon show nothing on a tap. */
 
   /* 3. A little tilt, only where no permission is asked (iPhone asks, so it keeps the scroll movement). */
@@ -151,7 +260,6 @@
   }
 
   /* 5. The next prayer's ring and the glow when a prayer comes. */
-  var ORDER = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
   function ring() {
     if (!hp) return;
     var T = times(), n = nowMin(), cards = {};
@@ -171,7 +279,7 @@
   function all() { headline(); place(); ring(); }
   all(); buttons();
   new MutationObserver(function () { headline(); place(); }).observe(sc, { attributes: true, attributeFilter: ["data-sky", "class"] });
-  if (hp) new MutationObserver(function () { place(); ring(); headline(); buttons(); }).observe(hp, { subtree: true, attributes: true, attributeFilter: ["data-t", "class"] });
+  if (hp) new MutationObserver(function () { place(); ring(); headline(); buttons(); }).observe(hp, { subtree: true, attributes: true, attributeFilter: ["data-t", "data-rise", "class"] });
   /* Friday state is known only once prayer times arrive (app-core sets data-jumuah then): show the Friday line and the Kahf button at once, not on the next 30s tick. */
   new MutationObserver(function () { headline(); buttons(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-jumuah"] });
   var hero = document.getElementById("hero");
