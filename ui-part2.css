@@ -3232,3 +3232,47 @@ html[data-motion="reduce"] #rmImsak .rm-imk{animation:none}
 #rmImsak .rm-imk-print:active{transform:scale(.96)}
 #rmImsak .rm-imk-print:hover{border-color:color-mix(in srgb,var(--gold) 45%,var(--rule))}
 #rmImsak .rm-imk-today{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border-radius:999px;background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--ink);font-size:.8125rem;font-weight:700;text-decoration:none}
+
+/* Day sky that moves by the minute (Dec 25, his ask «كانها واقعيه»): the first tint after load lands
+   at once, so the page doesn't shift colour while you look; later changes fade over 1.6s as before.
+   The far flock flies the other way, smaller and slower. */
+.scene.sky-now .scene-art :is(.sk1,.sk2,.sk3,.h1,.h2,.h3,.sun-disc,.sun-glow,.moon,.stars,.clouds,.birds){transition:none!important}
+.scene-art .birds.b2{stroke-width:.9;stroke-opacity:.55}
+@media(prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .scene-art .birds.b2{animation:scFly2 34s linear infinite;animation-delay:-14s}}
+@keyframes scFly2{0%{transform:translate(-40px,96px)}100%{transform:translate(440px,72px)}}
+
+/* Home after the bigger sky (his iPhone, Dec 25 21:07: «اتاكد بعد التكبير ان التناسق والمسافات ... ولو في
+   نوتش وان الايقونز الافضل كدا ولا تبقي في باك جراوند»):
+   1. the arc's band is shorter, so headline, buttons, arc and times read as one piece (8px steps);
+   2. the header buttons are glass over the night sky (see-through, thin light border, blur) and a soft
+      paper glass by day, same 44px size and icon stroke;
+   3. the sky fades into the page at its foot instead of stopping in a hard band above the tabs;
+   4. the notch strip takes the sky's colour at the top of the page in the installed app. */
+@media(max-width:760px){
+  html .scene .scene-acts{margin-bottom:clamp(120px,32vw,144px)}
+}
+header.top .icon-btn,header.top .lang-switch{-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2)}
+:root[data-theme="light"] header.top .icon-btn{background:color-mix(in srgb,var(--panel) 72%,transparent);border-color:color-mix(in srgb,var(--gold) 26%,var(--rule));color:color-mix(in srgb,var(--gold) 86%,var(--ink))}
+@media(max-width:760px){
+  :root[data-theme="dark"].sky-up.at-top body:has(#v-radio:not([hidden])) header.top :is(.icon-btn,.lang-switch){background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,248,236,.18)!important;color:#f2d9a6!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+  :root[data-theme="dark"].sky-up.at-top body:has(#v-radio:not([hidden])) header.top :is(.icon-btn,.lang-switch):active{background:rgba(255,255,255,.14)!important}
+  :root[data-theme="dark"].sky-up.at-top body::before{background:transparent}
+  :root[data-theme="dark"].sky-up #v-radio .hub>#hubScene{padding-bottom:80px!important;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 96px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 96px),transparent)}
+}
+@media(max-width:760px) and (prefers-color-scheme:dark){
+  :root:not([data-theme]).sky-up.at-top body:has(#v-radio:not([hidden])) header.top :is(.icon-btn,.lang-switch){background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,248,236,.18)!important;color:#f2d9a6!important}
+  :root:not([data-theme]).sky-up.at-top body::before{background:transparent}
+  :root:not([data-theme]).sky-up #v-radio .hub>#hubScene{padding-bottom:80px!important;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 96px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 96px),transparent)}
+}
+
+/* Lettering (Dec 25, his reference «اقتبس من شكل الخط»: bold calligraphic words, the marks and a small
+   swash in the accent colour, the letters in the main colour). Ideas only, our own drawing: the home
+   headline and the Friday title are set in Aref Ruqaa 700, the gold word gets a hand-drawn gold swash
+   under it with one dot, like the two-tone marks in the reference. Gold stays the only accent. */
+html .scene .scene-title{font-family:"Aref Ruqaa",var(--f-body);font-weight:700;font-size:clamp(2rem,9vw,3.1rem);line-height:1.5;letter-spacing:0;max-width:14ch}
+html .scene .scene-title em{position:relative;display:inline-block;font-family:"Aref Ruqaa",var(--f-display);font-weight:700;font-size:1.08em;color:#f6cf7e;padding-bottom:.08em}
+html .scene .scene-title em::after{content:"";position:absolute;inset-inline:-6%;bottom:-.12em;height:.36em;background:#f6cf7e;opacity:.9;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 22'%3E%3Cpath d='M118 5c-6 9-22 14-46 14C46 19 22 16 4 11c14 2 34 3 52 2 26-1 46-4 62-8z'/%3E%3Cpath d='M10 12c-5-1-9 1-9 4s4 4 6 2c-3 0-4-2-2-3 2-1 4 0 5-3z'/%3E%3Ccircle cx='60' cy='4' r='2.2'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 22'%3E%3Cpath d='M118 5c-6 9-22 14-46 14C46 19 22 16 4 11c14 2 34 3 52 2 26-1 46-4 62-8z'/%3E%3Cpath d='M10 12c-5-1-9 1-9 4s4 4 6 2c-3 0-4-2-2-3 2-1 4 0 5-3z'/%3E%3Ccircle cx='60' cy='4' r='2.2'/%3E%3C/svg%3E") center/100% 100% no-repeat;transform-origin:right center}
+html[dir="ltr"] .scene .scene-title em::after,html:not([dir="rtl"]) .scene .scene-title em::after{transform:scaleX(-1)}
+@media(prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .scene .scene-title em::after{animation:swashIn .75s cubic-bezier(.33,1,.68,1) .35s both}}
+@keyframes swashIn{from{clip-path:inset(0 0 0 100%);opacity:0}to{clip-path:inset(0 0 0 0);opacity:.9}}
+#fridayTitle{font-family:"Aref Ruqaa",var(--f-display);font-weight:700;letter-spacing:0}
