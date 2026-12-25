@@ -370,6 +370,9 @@
   var atTop = function () { de.classList.toggle("at-top", window.scrollY < 8); };
   window.addEventListener("scroll", atTop, { passive: true }); atTop();
   skyUp();
+  /* Any change in the sky's size (theme switch, the times arriving, fonts) re-fits the arc. */
+  if (window.ResizeObserver) new ResizeObserver(function () { place(); }).observe(sc);
+  new MutationObserver(function () { setTimeout(function () { skyUp(); fitKey = ""; place(); }, 40); }).observe(de, { attributes: true, attributeFilter: ["data-theme"] });
   var rzT = 0; window.addEventListener("resize", function () { clearTimeout(rzT); rzT = setTimeout(function () { skyUp(); place(); }, 150); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { skyUp(); fitKey = ""; place(); });
   window.addEventListener("hashchange", function () { setTimeout(function () { skyUp(); fitKey = ""; place(); }, 60); });
