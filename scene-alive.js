@@ -204,6 +204,7 @@
       Isha: '<path d="M16.5 15.5A7 7 0 0 1 9 6a7 7 0 1 0 7.5 9.5z"/>' }[k];
     tip.querySelector("b").textContent = name;
     if (ic) tip.querySelector("b").insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 24 24" aria-hidden="true">' + ic + "</svg>"); tip.querySelector("span").textContent = at;
+    if (sc.classList.contains("ramadan-now") && (k === "Maghrib" || k === "Fajr")) rest = (k === "Maghrib" ? (EN ? "Iftar · " : "الإفطار · ") : (EN ? "Suhoor ends · " : "الإمساك · ")) + rest;
     tip.querySelector("small").textContent = rest;
     var a = tip.querySelector("a"); a.href = "#prayer"; a.textContent = EN ? "All times ›" : "كل المواقيت ‹";
     var wr = wrap.getBoundingClientRect(), er = el.getBoundingClientRect();
@@ -284,14 +285,51 @@
 
   /* Quiet bars while the times load (no dashes jumping to numbers). */
   function waiting() { if (hp) hp.classList.toggle("hp-wait", !hp.querySelector(".hp[data-t]")); }
-  function all() { waiting(); headline(); place(); ring(); }
+  /* Ramadan (Dec 25, his ask to build it now): from the first night of Ramadan the crescent in the sky
+     is tonight's real moon, growing night by night, and a fine garland of small 8-point stars hangs
+     across the top of the sky. A new Hijri day starts at Maghrib, so after Maghrib it is already the
+     next night. Before Ramadan nothing here shows. Test with ?today=YYYY-MM-DD (season.js keeps it). */
+  var HF = null; try { HF = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn", { month: "numeric", day: "numeric" }); } catch (e) {}
+  function hijriNight() {
+    if (!HF) return null;
+    var d = new Date(), o = null; try { o = sessionStorage.getItem("sakina:today"); } catch (e) {}
+    if (o && /^\d{4}-\d{2}-\d{2}$/.test(o)) { var p = o.split("-"); d.setFullYear(+p[0], +p[1] - 1, +p[2]); }
+    var T = times(); if (T.Maghrib != null && nowMin() >= T.Maghrib) d = new Date(d.getTime() + 864e5);
+    var r = {}; HF.formatToParts(d).forEach(function (x) { r[x.type] = +x.value; }); return r;
+  }
+  var garland = null;
+  function ramadan() {
+    var h = hijriNight(), on = !!(h && h.month === 9);
+    sc.classList.toggle("ramadan-now", on);
+    if (!art) return;
+    var hil = art.querySelector(".hilal");
+    if (hil && !hil.dataset.d0) hil.dataset.d0 = hil.getAttribute("d");
+    if (!on) { if (hil && hil.dataset.d0) hil.setAttribute("d", hil.dataset.d0); if (garland) garland.style.display = "none"; return; }
+    var day = Math.max(1, Math.min(30, h.day)), ph = Math.max(0.05, Math.min(0.95, day / 29.53)) * 2 * Math.PI, k = Math.cos(ph), rx = Math.abs(k) * 17, wax = ph < Math.PI;
+    var cx = 101, cy = 119, R = 17;
+    if (hil) hil.setAttribute("d", "M" + cx + " " + (cy - R) + "A" + R + " " + R + " 0 0 " + (wax ? 1 : 0) + " " + cx + " " + (cy + R) + "A" + rx.toFixed(2) + " " + R + " 0 0 " + (wax ? (k > 0 ? 0 : 1) : (k > 0 ? 1 : 0)) + " " + cx + " " + (cy - R) + "Z");
+    if (!garland) {
+      garland = document.createElementNS(NS, "g"); garland.setAttribute("class", "sc-garland"); garland.setAttribute("aria-hidden", "true");
+      var cord = document.createElementNS(NS, "path"); cord.setAttribute("class", "gl-cord"); cord.setAttribute("d", "M40 6Q120 34 200 14T360 8"); garland.appendChild(cord);
+      [[70, 17, 6], [104, 24, 9], [140, 25, 5], [176, 20, 8], [214, 13, 6], [250, 12, 9], [288, 14, 5], [326, 10, 7]].forEach(function (g, i) {
+        var y = g[1] + g[2], st = document.createElementNS(NS, "path");
+        st.setAttribute("class", "gl-star"); st.style.setProperty("--i", i);
+        st.setAttribute("d", "M" + g[0] + " " + (y - 3.4) + "l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z");
+        var th = document.createElementNS(NS, "path"); th.setAttribute("class", "gl-cord"); th.setAttribute("d", "M" + g[0] + " " + g[1] + "V" + (y - 3.4));
+        garland.appendChild(th); garland.appendChild(st);
+      });
+      var anchor = art.querySelector(".lanterns") || sunG; art.insertBefore(garland, anchor);
+    }
+    garland.style.display = "";
+  }
+  function all() { waiting(); headline(); place(); ring(); ramadan(); }
   all(); buttons();
   new MutationObserver(function () { headline(); place(); }).observe(sc, { attributes: true, attributeFilter: ["data-sky", "class"] });
-  if (hp) new MutationObserver(function () { waiting(); place(); ring(); headline(); buttons(); }).observe(hp, { subtree: true, attributes: true, attributeFilter: ["data-t", "data-rise", "class"] });
+  if (hp) new MutationObserver(function () { waiting(); place(); ring(); headline(); buttons(); ramadan(); }).observe(hp, { subtree: true, attributes: true, attributeFilter: ["data-t", "data-rise", "class"] });
   /* Friday state is known only once prayer times arrive (app-core sets data-jumuah then): show the Friday line and the Kahf button at once, not on the next 30s tick. */
   new MutationObserver(function () { headline(); buttons(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-jumuah"] });
   var hero = document.getElementById("hero");
   if (hero) new MutationObserver(buttons).observe(hero, { attributes: true, attributeFilter: ["class"] });
   var ht = document.getElementById("heroTitle"); if (ht) new MutationObserver(buttons).observe(ht, { subtree: true, childList: true, characterData: true });
-  setInterval(function () { if (!document.hidden) { place(); ring(); headline(); buttons(); } }, 30000);
+  setInterval(function () { if (!document.hidden) { place(); ring(); headline(); buttons(); ramadan(); } }, 30000);
 })();

@@ -206,6 +206,24 @@
     if (info && info.days && moonEl && !moonEl.querySelector(".sakina-moon")) moonEl.innerHTML = moon(info.h.d, 30);
     if (!small) return;
     var today = fastReasons(noon(t)), next = nextFast(t);
+    /* Ramadan (Dec 25): the card's small line counts down to iftar, then to suhoor's end, from the
+       day's prayer times on the home sky (tabular figures, so it doesn't shift as it ticks). */
+    if (info && info.inRamadan) {
+      var line2 = function () {
+        var hp = document.getElementById("hubPrayers"); if (!hp) return;
+        var cell = function (k) { var e = hp.querySelector('.hp[data-p="' + k + '"]'); return e && e.dataset.t ? { t: e.dataset.t, at: (e.querySelector("span") || {}).textContent || "" } : null; };
+        var mins = function (x) { var m = /^(\d{1,2}):(\d{2})/.exec(x || ""); return m ? +m[1] * 60 + +m[2] : null; };
+        var mg = cell("Maghrib"), fj = cell("Fajr"); if (!mg || !fj) return;
+        var n = parseFloat(hp.dataset.now); if (isNaN(n)) { var d0 = new Date(); n = d0.getHours() * 60 + d0.getMinutes(); }
+        var M = mins(mg.t), F = mins(fj.t), left = function (m) { m = Math.max(0, Math.round(m)); var hh = Math.floor(m / 60), mm = m % 60; return (hh ? ard(hh) + " س " : "") + ard(mm) + " د"; };
+        var txt = n < F ? "الإمساك " + fj.at + " · باقي " + left(F - n) : n < M ? "الإفطار " + mg.at + " · باقي " + left(M - n) : "السحور حتى " + fj.at + " · تقبّل الله صيامك";
+        if (small.textContent !== txt) small.textContent = txt;
+      };
+      line2();
+      if (!el.dataset.rtick) { el.dataset.rtick = "1"; setInterval(function () { if (!document.hidden) line2(); }, 30000);
+        var hp0 = document.getElementById("hubPrayers"); if (hp0) new MutationObserver(line2).observe(hp0, { subtree: true, attributes: true, attributeFilter: ["data-t"] }); }
+      return;
+    }
     if (info && info.days) {
       var line = "متوقع " + gregText(info.start);
       if (today && today.length) line += " · النهارده صيام سنة";
