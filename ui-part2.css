@@ -3054,3 +3054,40 @@ html .scene .hub-prayers .hp.past b,html .scene .hub-prayers .hp.past span{opaci
 html .scene .hub-prayers .hp.past{opacity:.66}
 /* The moon can rise behind the next-prayer line: a soft shadow keeps the words clear over it. */
 html .scene .scene-next{text-shadow:0 1px 2px rgba(6,10,24,.7),0 0 12px rgba(6,10,24,.55)}
+
+/* English search sheet (Dec 25). Same identity as the Arabic search: panel card, hairline rule,
+   gold for marks only, El Messiri group titles, 8-point star around surah numbers, 8px scale.
+   Motion: veil 260ms, card rises 440ms on the house ease, rows stagger 45ms; reduced motion shows
+   the sheet at once. */
+html.ens-open{overflow:hidden}
+.ens{position:fixed;inset:0;z-index:90;display:grid;justify-items:center;align-items:start;padding:calc(12px + env(safe-area-inset-top)) 16px 16px}
+.ens[hidden]{display:none}
+.ens-veil{position:absolute;inset:0;background:color-mix(in srgb,var(--ink) 34%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .26s cubic-bezier(.33,1,.68,1)}
+.ens-card{position:relative;width:min(640px,100%);max-height:calc(100dvh - 24px - env(safe-area-inset-top));display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:24px;background:var(--panel);color:var(--ink);box-shadow:0 24px 64px rgba(0,0,0,.22);opacity:0;transform:translateY(-16px) scale(.98);transition:opacity .3s cubic-bezier(.33,1,.68,1),transform .44s cubic-bezier(.33,1,.68,1);overflow:hidden}
+.ens.in .ens-veil,.ens.in .ens-card{opacity:1}
+.ens.in .ens-card{transform:none}
+.ens-bar{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--rule)}
+.ens-glass{display:grid;place-items:center;width:24px;height:24px;color:var(--gold);flex:none}
+.ens-glass svg{width:20px;height:20px}
+.ens-bar input{flex:1;min-width:0;min-height:48px;border:0;background:none;color:var(--ink);font:inherit;font-size:1.0625rem;outline:none}
+.ens-bar input::-webkit-search-cancel-button{-webkit-appearance:none}
+.ens-x{min-height:44px;padding:0 12px;border:0;border-radius:12px;background:none;color:var(--gold);font:inherit;font-size:.9375rem;cursor:pointer}
+.ens-x:active{opacity:.6;transition:opacity .1s}
+.ens-out{overflow:auto;overscroll-behavior:contain;padding:8px 8px 16px}
+.ens-hint{margin:16px 12px;color:var(--dim);font-size:.9375rem;line-height:1.6}
+.ens-g h3{margin:16px 12px 8px;font-family:var(--f-display);font-size:.875rem;font-weight:600;letter-spacing:.02em;color:var(--dim)}
+.ens-g ol{list-style:none;margin:0;padding:0}
+.ens-row{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border-radius:16px;color:var(--ink);text-decoration:none;animation:ensIn .44s cubic-bezier(.33,1,.68,1) var(--d,0ms) both;transition:background-color .14s}
+.ens-row:hover,.ens-row.on,.ens-row:focus-visible{background:color-mix(in srgb,var(--gold) 10%,var(--panel));outline:none}
+.ens-row:active{transform:scale(.99);transition:transform .09s}
+.ens-num,.ens-ic{position:relative;display:grid;place-items:center;width:36px;height:36px;flex:none;font-size:.8125rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ens-num::before{content:"";position:absolute;inset:0;background:var(--gold);opacity:.6;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000'%3E%3Cpath stroke-width='1.25' stroke-linejoin='round' d='M12 .8L15.29 4.05L19.92 4.08L19.95 8.71L23.2 12L19.95 15.29L19.92 19.92L15.29 19.95L12 23.2L8.71 19.95L4.08 19.92L4.05 15.29L.8 12L4.05 8.71L4.08 4.08L8.71 4.05Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000'%3E%3Cpath stroke-width='1.25' stroke-linejoin='round' d='M12 .8L15.29 4.05L19.92 4.08L19.95 8.71L23.2 12L19.95 15.29L19.92 19.92L15.29 19.95L12 23.2L8.71 19.95L4.08 19.92L4.05 15.29L.8 12L4.05 8.71L4.08 4.08L8.71 4.05Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.ens-ic{border-radius:12px;background:color-mix(in srgb,var(--gold) 12%,var(--panel));color:var(--gold)}
+.ens-ic svg{width:18px;height:18px}
+.ens-tx{display:grid;min-width:0;flex:1}
+.ens-tx b{font-weight:600;font-size:.9688rem;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ens-tx small{color:var(--dim);font-size:.8125rem;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ens-ar{flex:none;font-family:var(--f-quran,"Amiri",serif);font-size:1.0625rem;color:var(--dim)}
+@keyframes ensIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(min-width:840px){.ens{padding-top:12vh}}
+@media(prefers-reduced-motion:reduce){.ens-veil,.ens-card,.ens-row{transition:none;animation:none}.ens-card{transform:none}}
