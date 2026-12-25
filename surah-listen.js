@@ -59,6 +59,7 @@
   function paintWhere() {
     bar.querySelector(".sl-where").textContent = timings ? L("يُسمع من الآية ", "Ayah ") + ard(cur || startAt) + " · " : L("السورة كاملة · ", "Whole surah · ");
     bar.querySelector(".sl-pp").classList.toggle("paused", audio.paused);
+    document.documentElement.classList.toggle("sl-paused", audio.paused);
     bar.querySelector(".sl-pp").setAttribute("aria-label", audio.paused ? L("تشغيل", "Play") : L("إيقاف مؤقت", "Pause"));
   }
   function mark(a) {
@@ -67,6 +68,13 @@
     cur = a;
     var el = a && document.getElementById("ayah-" + a);
     if (el) {
+      /* Dec 25 (design plan): a thin gold line runs under the ayah for as long as it is recited. */
+      if (timings) {
+        var i = timings.findIndex(function (r) { return r[0] === a; }), st = i >= 0 ? timings[i][1] : 0;
+        var end = i >= 0 && timings[i + 1] ? timings[i + 1][1] : (audio.duration || 0) * 1000;
+        var dur = Math.max(800, end - st), done = Math.min(dur, Math.max(0, audio.currentTime * 1000 - st));
+        el.style.setProperty("--ay-dur", Math.round(dur) + "ms"); el.style.setProperty("--ay-at", -Math.round(done) + "ms");
+      }
       el.classList.add("is-playing");
       if (Date.now() - userScrolled > 4000) {
         var r = el.getBoundingClientRect(), top = bar.getBoundingClientRect().bottom + 12, bottom = innerHeight - 110;
