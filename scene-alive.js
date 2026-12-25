@@ -126,15 +126,20 @@
     if (!art) return false;
     var acts = sc.querySelector(".scene-acts"), nx = sc.querySelector(".scene-next") || sc.querySelector(".scene-cards");
     var w = sc.clientWidth, h = sc.clientHeight;
-    if (!acts || !nx || !w || !h || window.innerWidth > 760) { YH = 152; H = 86; DEPTH = 16; X0 = EN ? 70 : 330; X1 = EN ? 330 : 70; SK = 1; sc.classList.remove("arc-fit"); sc.style.removeProperty("--hd"); return false; }
+    var wide = window.innerWidth > 760, cards = sc.querySelector(".scene-cards");
+    if (!acts || !nx || !w || !h || (wide && !cards)) { YH = 152; H = 86; DEPTH = 16; X0 = EN ? 70 : 330; X1 = EN ? 330 : 70; SK = 1; sc.classList.remove("arc-fit"); sc.style.removeProperty("--hd"); return false; }
     var r = sc.getBoundingClientRect(), s = Math.max(w / 400, h / 260), ox = (w - 400 * s) / 2, oy = h - 260 * s;
-    var top = acts.getBoundingClientRect().bottom - r.top, bot = nx.getBoundingClientRect().top - r.top;
+    /* Wide screens (his review item «desktop hero row»): the words keep their side, and the arc rides
+       above the prayer times on the other side, so sky, arc and times read as one instrument and the
+       track never crosses the headline. */
+    var top = wide ? 28 : acts.getBoundingClientRect().bottom - r.top, bot = nx.getBoundingClientRect().top - r.top;
     if (bot - top < 100) return false;
-    SK = 0.56;
+    SK = wide ? 0.72 : 0.56;
     var rad = 18 * SK * s + 6;
     var uy = function (py) { return (py - oy) / s; }, ux = function (px) { return (px - ox) / s; };
     YH = uy(bot - rad); H = YH - uy(top + rad); DEPTH = Math.min(10, (rad - 6) / s);
     var m = 40; X0 = ux(EN ? m : w - m); X1 = ux(EN ? w - m : m);
+    if (wide) { var cr = cards.getBoundingClientRect(), cl = cr.left - r.left + 16, crr = cr.right - r.left - 16; X0 = ux(EN ? cl : crr); X1 = ux(EN ? crr : cl); }
     /* The hills start about 164 down the picture; when the band's horizon sits lower, the hills
        move down with it, so the arc never runs behind them. */
     sc.style.setProperty("--hd", Math.max(0, Math.round(YH + 4 - 164)) + "px");

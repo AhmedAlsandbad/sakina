@@ -3276,3 +3276,11 @@ html[dir="ltr"] .scene .scene-title em::after,html:not([dir="rtl"]) .scene .scen
 @media(prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .scene .scene-title em::after{animation:swashIn .75s cubic-bezier(.33,1,.68,1) .35s both}}
 @keyframes swashIn{from{clip-path:inset(0 0 0 100%);opacity:0}to{clip-path:inset(0 0 0 0);opacity:.9}}
 #fridayTitle{font-family:"Aref Ruqaa",var(--f-display);font-weight:700;letter-spacing:0}
+
+/* Wide screens: the arc rides over the prayer times on their side of the sky (scene-alive.js fit),
+   with the same smaller sun and the hills moved down under its horizon. */
+@media (min-width:761px){
+  html .scene.arc-fit:not(.touring)[style*="--sx"] .scene-art .sun{transform:translate(calc(var(--sx) + var(--px,0) * -4px),calc(var(--sy) + var(--py,0) * -10px)) scale(var(--sk,1));transform-origin:var(--so,96px 132px)}
+  html .scene.arc-fit .scene-art .ly{translate:0 var(--hd,0px)}
+  html .scene .scene-cards{padding-top:clamp(120px,14vw,168px)}
+}
