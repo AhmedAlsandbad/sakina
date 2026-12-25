@@ -3052,3 +3052,5 @@ html .scene .scene-cards::before{content:"";position:absolute;z-index:-1;inset:-
 /* Passed prayers: filled dot, softer text; the next one stays the brightest. */
 html .scene .hub-prayers .hp.past b,html .scene .hub-prayers .hp.past span{opacity:1}
 html .scene .hub-prayers .hp.past{opacity:.66}
+/* The moon can rise behind the next-prayer line: a soft shadow keeps the words clear over it. */
+html .scene .scene-next{text-shadow:0 1px 2px rgba(6,10,24,.7),0 0 12px rgba(6,10,24,.55)}
