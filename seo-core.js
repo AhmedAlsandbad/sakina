@@ -314,7 +314,7 @@
     s.defer = true;
     document.head.appendChild(s);
     const c = document.createElement("script");
-    c.src = "/season.js?v=aeba36a5";
+    c.src = "/season.js?v=cbc42dad";
     c.defer = true;
     document.head.appendChild(c);
   }
@@ -527,6 +527,17 @@
       const done = boxes.filter(b => b.classList.contains("done")).length;
       top.querySelector(".txt").textContent = done === boxes.length ? L("أتممتها كلها، تقبّل الله", "All done. May Allah accept it") : L("أتممت ", "Done ") + AR(done) + L(" من ", " of ") + AR(boxes.length);
       top.querySelector("i").style.width = (100 * done / boxes.length) + "%";
+      /* Dec 25 (design plan): when every dhikr is done, a small gold seal «تمّت» is set on the bar, like the
+         mark at the end of a manuscript section. */
+      const all = done === boxes.length;
+      top.classList.toggle("all-done", all);
+      let seal = top.querySelector(".adh-seal");
+      if (all && !seal) {
+        seal = document.createElement("span");
+        seal.className = "adh-seal"; seal.setAttribute("aria-hidden", "true");
+        seal.innerHTML = '<svg viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="10" y="10" width="28" height="28"/><rect x="10" y="10" width="28" height="28" transform="rotate(45 24 24)"/></g><circle cx="24" cy="24" r="11" fill="currentColor" fill-opacity=".14"/></svg><b>' + L("تمّت", "Done") + "</b>";
+        top.prepend(seal);
+      } else if (!all && seal) seal.remove();
     };
     boxes.forEach((box, i) => {
       const goal = toNum(box.querySelector(":scope > .count").textContent);

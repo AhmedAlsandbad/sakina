@@ -794,7 +794,7 @@
       card = html("section", "st-card qb");
       card.id = "qiblaCard"; card.setAttribute("aria-labelledby", "qiblaH");
       card.innerHTML = '<h3 id="qiblaH">اتجاه القبلة</h3><div class="qb-body">' +
-        '<div class="qb-dial" aria-hidden="true"><svg viewBox="0 0 200 200"><g class="qb-rose"><circle cx="100" cy="100" r="92" class="qb-ring"/>' +
+        '<div class="qb-dial" aria-hidden="true"><svg viewBox="0 0 200 200"><g class="qb-rose"><circle cx="100" cy="100" r="92" class="qb-ring" pathLength="1"/>' +
         [0, 45, 90, 135, 180, 225, 270, 315].map(function (a) { return '<line x1="100" y1="12" x2="100" y2="' + (a % 90 ? 20 : 26) + '" transform="rotate(' + a + ' 100 100)"/>'; }).join("") +
         '<text x="100" y="44" text-anchor="middle">ش</text><text x="100" y="170" text-anchor="middle">ج</text><text x="160" y="106" text-anchor="middle">ق</text><text x="40" y="106" text-anchor="middle">غ</text></g>' +
         '<g class="qb-needle"><path d="M100 30 L108 100 L100 92 L92 100 Z"/><rect x="92" y="18" width="16" height="16" rx="2"/></g><circle cx="100" cy="100" r="5" class="qb-hub"/></svg></div>' +

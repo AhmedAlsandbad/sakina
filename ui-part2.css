@@ -2856,7 +2856,49 @@ main.seo .box:has(a[href="/#ruqyah"])>ul>li::before{content:counter(rq,arabic-in
 /* Reciter pages: the surah name and its line «سورة رقم …» ran together on one line; the line now sits under the name. */
 main.seo .card>a:has(>.surah-meta){display:flex!important;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
 main.seo .card>a>.surah-meta{display:block!important;margin:0!important;font-size:.8rem!important;font-weight:400!important;color:var(--dim)!important}
+
+/* Dec 25 (design plan, Ramadan): tonight's moon replaces the countdown ring. Paper card with one thin rule
+   instead of a gold glow; gold only on the lit part of the moon. The lit part settles in once (520ms, ease-out). */
+.sakina-cd{background:var(--panel)!important;border:1px solid var(--rule)!important;border-radius:20px;padding:16px 16px 16px 24px;gap:24px}
+.sakina-cd-ring{display:flex;flex-direction:column;align-items:center;gap:8px;flex:none}
+.sakina-moon{display:block;overflow:visible}
+.sakina-moon-dark{fill:currentColor;opacity:.1}
+.sakina-moon-lit{fill:var(--gold)}
+.sakina-moon-rim{fill:none;stroke:currentColor;stroke-opacity:.22;stroke-width:.75}
+.sakina-cd-ring .sakina-moon{width:88px;height:88px;color:var(--ink);filter:drop-shadow(0 0 10px color-mix(in srgb,var(--gold) 22%,transparent))}
+.sakina-moon-cap{font-size:.72rem;color:var(--dim);white-space:nowrap}
+.ramadan-home .rh-moon .sakina-moon{width:30px;height:30px;color:var(--ink)}
+.season-card .sc-act .sakina-moon{width:26px;height:26px;color:var(--ink)}
+.sakina-cd-u{background:transparent!important;border:1px solid var(--rule);border-radius:12px}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) .sakina-cd-ring .sakina-moon-lit{animation:skMoonIn 520ms cubic-bezier(.33,1,.68,1) both;transform-origin:24px 24px}
+}
+@keyframes skMoonIn{from{opacity:0;transform:scale(.94)}}
 /* Dec 25 (design plan): the places of prostration. A small gold eight-point star and the words «موضع سجود»
    after the ayah number, as old mushafs mark them; the words also tell screen readers. */
 .ayah.sajda .sajda-note{display:inline-flex;align-items:center;gap:4px;margin-inline-start:6px;padding:0 8px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);font-family:"Readex Pro",system-ui,sans-serif;font-size:.72rem;font-weight:600;line-height:1.9;color:var(--gold);vertical-align:middle;white-space:nowrap}
 .ayah.sajda .sajda-note::before{content:"";width:10px;height:10px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='5' width='14' height='14'/%3E%3Crect x='5' y='5' width='14' height='14' transform='rotate(45 12 12)'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='5' width='14' height='14'/%3E%3Crect x='5' y='5' width='14' height='14' transform='rotate(45 12 12)'/%3E%3C/svg%3E") center/contain no-repeat}
+/* Dec 25 (design plan): qibla gilding. When the phone faces the qibla (within 4°) the dial's ring is gilded:
+   a gold stroke runs once around it over 440ms (ease-out) instead of the green success colour, and the card
+   border warms to gold. Static gold under reduced motion. */
+.qb.aligned .qb-ring{stroke:var(--gold)!important;stroke-width:3!important}
+#v-prayer #qiblaCard.aligned{border-color:color-mix(in srgb,var(--gold) 70%,var(--rule))!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 45%,transparent),0 18px 40px -24px color-mix(in srgb,var(--gold) 60%,transparent)!important}
+.qb.aligned .qb-note{color:var(--gold)!important}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) .qb.aligned .qb-ring{stroke-dasharray:1;animation:qbGild 440ms cubic-bezier(.33,1,.68,1) both}
+}
+@keyframes qbGild{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.qb[data-turn="ok"] .qb-note b{color:var(--gold)!important}
+/* Dec 25 (design plan): the seal when all adhkar on a page are done. A gold eight-point star with «تمّت»,
+   set in once: the star turns and settles (600ms, slight overshoot on the star only), the word fades in after it. */
+.adhkar-progress .adh-seal{position:relative;display:grid;place-items:center;width:40px;height:40px;flex:none;margin-block:-6px;color:var(--gold)}
+.adhkar-progress .adh-seal svg{position:absolute;inset:0;width:100%;height:100%}
+.adhkar-progress .adh-seal b{position:relative;font-family:"Readex Pro",system-ui,sans-serif;font-size:.62rem;font-weight:700;line-height:1;color:var(--gold)}
+.adhkar-progress.all-done{border-color:color-mix(in srgb,var(--gold) 55%,var(--rule))}
+.adhkar-progress.all-done .txt{color:var(--gold);font-weight:600}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) .adhkar-progress .adh-seal svg{animation:adhSeal 600ms cubic-bezier(.34,1.56,.64,1) both}
+  html:not([data-motion="reduce"]) .adhkar-progress .adh-seal b{animation:adhSealTx 300ms 300ms cubic-bezier(.33,1,.68,1) both}
+}
+@keyframes adhSeal{from{opacity:0;transform:scale(.6) rotate(-45deg)}}
+@keyframes adhSealTx{from{opacity:0}}

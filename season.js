@@ -4,7 +4,7 @@
    - window.SakinaSeason: Hijri date, next sunnah fasting day, Ramadan start.
    - Adhkar tab (#v-adhkar): a season card with an authentic text and its
      source, «صيام الأيام دي», the Ramadan countdown and the theme switch.
-   - Home (#ramadanHome): a progress ring and the next fasting day.
+   - Home (#ramadanHome): tonight's moon and the next fasting day.
    - /ramadan/ (#ramadanApp): a large countdown with a crescent and a
      «استعد لرمضان» checklist kept on this device.
    - The Ramadan theme (html.sakina-ramadan-theme) from 15 Sha'ban to 3
@@ -109,14 +109,14 @@
     }
     return null;
   }
-  /* Rajab 1 to Ramadan 1 is about 59 days: the ring fills over that span. */
-  var progress = function (info) { return info && info.days ? Math.max(0.03, Math.min(1, 1 - info.days / 59)) : 1; };
-  function ring(frac, size) {
-    var r = 20, c = 2 * Math.PI * r;
-    return '<svg class="sakina-ring" viewBox="0 0 48 48" width="' + size + '" height="' + size + '" aria-hidden="true">' +
-      '<circle cx="24" cy="24" r="' + r + '" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="3"/>' +
-      '<circle class="sakina-ring-fill" cx="24" cy="24" r="' + r + '" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" transform="rotate(-90 24 24)" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + (c * (1 - frac)).toFixed(1) + '" style="--c:' + c.toFixed(1) + '"/>' +
-      '<path class="sakina-crescent" d="M30.5 29.5A9.2 9.2 0 0 1 18.6 16.8a9.2 9.2 0 1 0 11.9 12.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+  /* Dec 25 (design plan): tonight's moon, drawn from the Hijri day. Before Ramadan it is the real moon of
+     this month; in Ramadan it is the crescent that grows night by night. Lit side right while waxing. */
+  function moon(day, size) {
+    var p = Math.max(0.06, Math.min(0.94, day / 29.53)) * 2 * Math.PI, k = Math.cos(p), rx = (Math.abs(k) * 20).toFixed(2), wax = p < Math.PI;
+    var d = "M24 4A20 20 0 0 " + (wax ? 1 : 0) + " 24 44A" + rx + " 20 0 0 " + (wax ? (k > 0 ? 0 : 1) : (k > 0 ? 1 : 0)) + " 24 4Z";
+    return '<svg class="sakina-moon" viewBox="0 0 48 48" width="' + size + '" height="' + size + '" aria-hidden="true">' +
+      '<circle class="sakina-moon-dark" cx="24" cy="24" r="20"/><path class="sakina-moon-lit" d="' + d + '"/>' +
+      '<circle class="sakina-moon-rim" cx="24" cy="24" r="20"/></svg>';
   }
   function countdownParts(info) {
     var ms = Math.max(0, info.start.getTime() - now().getTime());
@@ -184,7 +184,7 @@
       html += "</details>";
     }
     var acts = [];
-    if (info && info.days) acts.push('<a class="sc-act sc-cd" href="/ramadan/">' + ring(progress(info), 28) + "<span>رمضان بعد " + ard(info.days) + (info.days <= 10 ? " أيام" : " يومًا") + "</span></a>");
+    if (info && info.days) acts.push('<a class="sc-act sc-cd" href="/ramadan/">' + moon(h.d, 28) + "<span>رمضان بعد " + ard(info.days) + (info.days <= 10 ? " أيام" : " يومًا") + "</span></a>");
     else if (info && info.inRamadan) acts.push('<a class="sc-act" href="/ramadan/">صفحة رمضان: الإمساكية والختمة</a>');
     if (window.SakinaReminders && window.SakinaReminders.showSettings) acts.push('<button type="button" class="sc-act" data-sc-remind>تذكير بالصيام</button>');
     if (themeAvailable()) acts.push('<button type="button" class="sc-act" data-sc-theme>' + (document.documentElement.classList.contains("sakina-ramadan-theme") ? "إيقاف ثيم رمضان" : "تشغيل ثيم رمضان") + "</button>");
@@ -202,8 +202,8 @@
   /* ---------- home card ---------- */
   function homeCard() {
     var el = document.getElementById("ramadanHome"); if (!el || el.hidden || EN) return;
-    var t = now(), info = ramadanInfo(t), moon = el.querySelector(".rh-moon"), small = el.querySelector(".rh-tx small");
-    if (info && info.days && moon && !moon.querySelector(".sakina-ring")) moon.innerHTML = ring(progress(info), 30);
+    var t = now(), info = ramadanInfo(t), moonEl = el.querySelector(".rh-moon"), small = el.querySelector(".rh-tx small");
+    if (info && info.days && moonEl && !moonEl.querySelector(".sakina-moon")) moonEl.innerHTML = moon(info.h.d, 30);
     if (!small) return;
     var today = fastReasons(noon(t)), next = nextFast(t);
     if (info && info.days) {
@@ -230,15 +230,24 @@
     var anchor = head && head.parentNode === root ? head.nextSibling : root.firstElementChild;
     root.insertBefore(box, anchor);
     function paint() {
+      info = ramadanInfo();
       if (!info) { box.hidden = true; return; }
+      var h = info.h, cap = '<small class="sakina-moon-cap">' + T("قمر الليلة · " + ard(h.d) + " " + MONTHS[h.m - 1], "Tonight's moon · " + h.d + " " + MONTHS_EN[h.m - 1]) + "</small>";
+      var key = (info.inRamadan ? "r" : "c") + h.m + "-" + h.d;
       if (info.inRamadan) {
-        box.innerHTML = '<div class="sakina-cd-ring">' + ring(Math.min(1, info.day / 30), 96) + '</div><div class="sakina-cd-tx"><b>' + T("اليوم " + ard(info.day) + " من رمضان", "Day " + info.day + " of Ramadan") + "</b><span>" + T("رمضان كريم، تقبّل الله منا ومنكم", "Ramadan Kareem, may Allah accept from us and you") + "</span></div>";
-        return;
+        if (box.dataset.key === key) return;
+        box.innerHTML = '<div class="sakina-cd-ring">' + moon(h.d, 88) + cap + '</div><div class="sakina-cd-tx"><b>' + T("اليوم " + ard(info.day) + " من رمضان", "Day " + info.day + " of Ramadan") + "</b><span>" + T("رمضان كريم، تقبّل الله منا ومنكم", "Ramadan Kareem, may Allah accept from us and you") + "</span></div>";
+        box.dataset.key = key; return;
       }
       var p = countdownParts(info), unit = function (n, a, e) { return '<span class="sakina-cd-u"><b>' + ard(n) + "</b><small>" + T(a, e) + "</small></span>"; };
-      box.innerHTML = '<div class="sakina-cd-ring">' + ring(progress(info), 96) + '</div><div class="sakina-cd-tx"><span class="sakina-cd-k">' + T("العد التنازلي لرمضان ١٤٤٨", "Countdown to Ramadan 1448") + '</span><div class="sakina-cd-units">' +
-        unit(p.d, "يوم", "days") + unit(p.h, "ساعة", "hours") + unit(p.m, "دقيقة", "min") + "</div><span>" +
+      var units = unit(p.d, "يوم", "days") + unit(p.h, "ساعة", "hours") + unit(p.m, "دقيقة", "min");
+      var u = box.querySelector(".sakina-cd-units");
+      /* Only the numbers change every 30 seconds, so the moon is not redrawn (its fade-in would replay). */
+      if (u && box.dataset.key === key) { u.innerHTML = units; return; }
+      box.innerHTML = '<div class="sakina-cd-ring">' + moon(h.d, 88) + cap + '</div><div class="sakina-cd-tx"><span class="sakina-cd-k">' + T("العد التنازلي لرمضان ١٤٤٨", "Countdown to Ramadan 1448") + '</span><div class="sakina-cd-units">' +
+        units + "</div><span>" +
         T("متوقع " + gregText(info.start) + " بحسب تقويم أم القرى، والبداية المؤكدة بثبوت الرؤية", "Expected " + gregText(info.start) + " by the Umm al-Qura calendar; the start is confirmed by the moon sighting") + "</span></div>";
+      box.dataset.key = key;
     }
     paint(); setInterval(paint, 30000);
 
