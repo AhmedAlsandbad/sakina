@@ -570,13 +570,13 @@
     var r = sc.getBoundingClientRect(), s = Math.max(w / 400, h / 260), oy = h - 260 * s, ox = (w - 400 * s) / 2;
     var hz = Math.round(oy + YH * s), wide = window.innerWidth > 760;
     var acts = sc.querySelector(".scene-acts"), pills = sc.querySelectorAll(".scene-acts .pill");
-    var top = wide ? Math.max(28, hz - 230) : (acts ? Math.round(acts.getBoundingClientRect().bottom - r.top) : Math.round(h * .4));
+    var top = wide ? Math.max(84, hz - 120) : (acts ? Math.round(acts.getBoundingClientRect().bottom - r.top) : Math.round(h * .4));
     /* the nearest edge of the buttons and the words on the tree's side */
     var lb = 999, tb = 0;
     pills.forEach(function (p) { var b = p.getBoundingClientRect(), e = EN ? r.right - b.right : b.left - r.left; if (e < lb) lb = e; });
     [".scene-title", ".scene-pill"].forEach(function (q) { var n = sc.querySelector(q); if (!n) return; var b = n.getBoundingClientRect(), e = EN ? r.right - b.right : b.left - r.left; if (e < 120) tb = Math.max(tb, b.bottom - r.top); });
     if (lb < 70) { tb = Math.max(tb, top); }
-    if (wide) { lb = Math.min(lb, (EN ? w - (ox + X1 * s) : ox + X1 * s) - 8); tb = Math.max(tb, top - 90); }
+    if (wide) { lb = Math.min(lb, (EN ? w - (ox + X1 * s) : ox + X1 * s) - 8); tb = 16; }
     lb = Math.round(Math.min(lb, 160)); tb = Math.round(tb);
     var mx = Math.round(ox + (X0 + X1) / 2 * s);
     var T = times(), F = T.Fajr != null ? T.Fajr : 300, I = T.Isha != null ? T.Isha : 1160, M = T.Maghrib != null ? T.Maghrib : 1080;
