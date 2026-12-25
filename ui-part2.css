@@ -3054,3 +3054,10 @@ html .scene .hub-prayers .hp.past b,html .scene .hub-prayers .hp.past span{opaci
 html .scene .hub-prayers .hp.past{opacity:.66}
 /* The moon can rise behind the next-prayer line: a soft shadow keeps the words clear over it. */
 html .scene .scene-next{text-shadow:0 1px 2px rgba(6,10,24,.7),0 0 12px rgba(6,10,24,.55)}
+
+/* "أكمل يومك في سكينة" sat outside .seo-content on surah pages, so its four links ran together
+   as one underlined line. Same pills as the related links under it. */
+.daily-links .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.daily-links .links a{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--rule);background:var(--panel);border-radius:var(--r-pill,999px);padding:6px 14px;font-size:var(--fs-sm,.875rem);color:var(--ink);text-decoration:none;transition:border-color .14s,color .14s}
+.daily-links .links a:hover,.daily-links .links a:focus-visible{border-color:var(--gold);color:var(--gold)}
+.daily-links .links a:active{transform:scale(.97);transition:transform .09s}
