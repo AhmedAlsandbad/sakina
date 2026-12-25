@@ -270,7 +270,7 @@ function paint(st) {
   const hs = $("#heroStatus");
   if (heroOn) {
     hs.className = "status" + (st === "playing" ? " live" : st === "error" ? " err" : "");
-    hs.textContent = { idle: "متوقف", loading: P.waitNet ? "انقطع البث مؤقتًا، نحاول إعادة الاتصال…" : P.retries ? `جارِ إعادة الاتصال (${ard(P.retries)})…` : "جارِ الاتصال…", playing: "على الهواء الآن", error: "تعذّر التشغيل. تحقق من الإنترنت" }[st];
+    hs.textContent = { idle: "متوقف", loading: P.waitNet ? "انقطع البث مؤقتًا، نحاول إعادة الاتصال…" : P.retries ? `جارٍ إعادة الاتصال (${ard(P.retries)})…` : "جارٍ الاتصال…", playing: "على الهواء الآن", error: "تعذّر التشغيل. تحقق من الإنترنت" }[st];
     $("#retryBtn").hidden = st !== "error";
   } else { hs.className = "status"; hs.textContent = "جاهز"; $("#retryBtn").hidden = true; }
   $("#sheet").classList.toggle("playing", st === "playing");

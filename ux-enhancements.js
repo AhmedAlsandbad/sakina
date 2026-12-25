@@ -304,7 +304,7 @@
     const box = document.createElement("div"); box.id = "sakinaUpdatePrompt"; box.className = "sakina-ux-update";
     box.setAttribute("role", "region");
     box.setAttribute("aria-label", "تحديث سكينة");
-    box.innerHTML = `<b>تحديث جاهز</b><div class="sakina-ux-update-actions"><button class="primary" type="button">حدّث دلوقتي</button><button class="secondary" type="button">بعدين</button></div>`;
+    box.innerHTML = `<b>نسخة جديدة جاهزة</b><div class="sakina-ux-update-actions"><button class="primary" type="button">حدِّث الآن</button><button class="secondary" type="button">لاحقًا</button></div>`;
     const [yes, no] = box.querySelectorAll("button");
     yes.addEventListener("click", () => { reloadOnControllerChange = true; markUpdated(); if (reg && reg.waiting) reg.waiting.postMessage({ type: "SKIP_WAITING" }); else location.reload(); });
     no.addEventListener("click", () => box.remove());

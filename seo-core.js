@@ -903,7 +903,7 @@
             tafsirMem[surahNum + ":" + x.numberInSurah] = x.text; });
           st.textContent = "";
           track("surah_tafsir_open");
-        }).catch(() => { loaded = false; st.innerHTML = 'تعذّر تحميل التفسير دلوقتي. <button type="button" class="link-btn" data-taf-retry>حاول تاني</button>';
+        }).catch(() => { loaded = false; st.innerHTML = 'تعذّر تحميل التفسير الآن. <button type="button" class="link-btn" data-taf-retry>أعد المحاولة</button>';
           const rb = st.querySelector("[data-taf-retry]"); if (rb) rb.onclick = loadTafsir; });
       };
       tafBox.addEventListener("toggle", loadTafsir);
@@ -935,7 +935,7 @@
   })();
 
   /* Listening inside the text + reading mode (Dec 24, his PDF). */
-  if (document.querySelector(".surah-page")) { const t = document.createElement("script"); t.src = "/surah-listen.js?v=65a23a49"; t.async = true; document.head.appendChild(t); }
+  if (document.querySelector(".surah-page")) { const t = document.createElement("script"); t.src = "/surah-listen.js?v=a19f7db9"; t.async = true; document.head.appendChild(t); }
 
   /* Font size for the surah text: A− / A+ in five steps, remembered on the
      device (sakina:surahScale) for every surah page. */

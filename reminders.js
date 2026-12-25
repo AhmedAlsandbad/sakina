@@ -313,13 +313,13 @@
     const stage = err && err.stage, detail = err && err.detail ? String(err.detail) : "";
     let why;
     if (stage === "subscribe") why = isIOS
-      ? T("الآيفون ما سمحش بتسجيل الجهاز. اضغط «حاول تاني»، ولو فضلت كده افتح الإعدادات ثم الإشعارات ثم سكينة، واتأكد إن «السماح بالإشعارات» شغال.", "Your iPhone did not let Sakina register this device. Press “Try again”. If it still fails, open Settings, then Notifications, then Sakina, and check that Allow Notifications is on.")
-      : T("المتصفح ما سمحش بتسجيل الجهاز. اضغط «حاول تاني»، ولو فضلت كده اتأكد إن الإشعارات مسموحة لسكينة في إعدادات المتصفح.", "Your browser did not let Sakina register this device. Press “Try again”. If it still fails, check that notifications are allowed for Sakina in your browser settings.");
-    else if (stage === "key_changed") why = T("حدّثنا إعدادات الإشعارات على السيرفر. اضغط «حاول تاني» مرة واحدة عشان جهازك يتسجل من جديد.", "We updated the notification settings on our server. Press “Try again” once so this device registers again.");
-    else if (stage === "no_sw") why = T("خدمة التنبيهات في الجهاز ما اشتغلتش. اقفل سكينة خالص وافتحه تاني من الأيقونة، وبعدين اضغط «حاول تاني».", "The device's reminder service did not start. Close Sakina completely, open it again from its icon, then press “Try again”.");
-    else if (stage === "network") why = T("ماقدرناش نوصل لسيرفر التنبيهات. اتأكد من النت واضغط «حاول تاني».", "Could not reach the reminder server. Check your connection and press “Try again”.");
-    else if (stage === "server") why = T("سيرفر التنبيهات رد بخطأ، والمشكلة عندنا مش في جهازك. ابعتلنا الكود اللي تحت.", "The reminder server returned an error. The problem is on our side, not your device. Please send us the code below.");
-    else why = T("تسجيل الجهاز للتنبيهات وهو مقفول ما نجحش. اضغط «حاول تاني».", "This device could not be registered for reminders while Sakina is closed. Press “Try again”.");
+      ? T("لم يسمح الآيفون بتسجيل الجهاز. اضغط «أعد المحاولة»، وإن تكرر ذلك فافتح الإعدادات ثم الإشعارات ثم سكينة، وتأكد من تفعيل «السماح بالإشعارات».", "Your iPhone did not let Sakina register this device. Press “Try again”. If it still fails, open Settings, then Notifications, then Sakina, and check that Allow Notifications is on.")
+      : T("لم يسمح المتصفح بتسجيل الجهاز. اضغط «أعد المحاولة»، وإن تكرر ذلك فتأكد من السماح بإشعارات سكينة في إعدادات المتصفح.", "Your browser did not let Sakina register this device. Press “Try again”. If it still fails, check that notifications are allowed for Sakina in your browser settings.");
+    else if (stage === "key_changed") why = T("حدّثنا إعدادات الإشعارات لدينا. اضغط «أعد المحاولة» مرة واحدة ليُسجَّل جهازك من جديد.", "We updated the notification settings on our server. Press “Try again” once so this device registers again.");
+    else if (stage === "no_sw") why = T("لم تبدأ خدمة التنبيهات في الجهاز. أغلق سكينة تمامًا وافتحه من الأيقونة، ثم اضغط «أعد المحاولة».", "The device's reminder service did not start. Close Sakina completely, open it again from its icon, then press “Try again”.");
+    else if (stage === "network") why = T("تعذّر الوصول إلى خادم التنبيهات. تأكد من اتصالك بالإنترنت واضغط «أعد المحاولة».", "Could not reach the reminder server. Check your connection and press “Try again”.");
+    else if (stage === "server") why = T("ردّ خادم التنبيهات بخطأ، والمشكلة لدينا لا في جهازك. أرسل إلينا الرمز الظاهر بالأسفل.", "The reminder server returned an error. The problem is on our side, not your device. Please send us the code below.");
+    else why = T("تعذّر تسجيل الجهاز للتنبيهات أثناء إغلاق سكينة. اضغط «أعد المحاولة».", "This device could not be registered for reminders while Sakina is closed. Press “Try again”.");
     return stage ? why + " " + T("الكود: ", "Code: ") + stage + (detail ? " · " + detail : "") : why;
   }
   function setStatus(el, state, title, text) {
@@ -336,13 +336,13 @@
     if (!btn) return;
     btn.hidden = !mode;
     btn.dataset.mode = mode || "";
-    btn.textContent = mode === "retry" ? T("حاول تاني", "Try again") : T("جرّب إشعار", "Send a test");
+    btn.textContent = mode === "retry" ? T("أعد المحاولة", "Try again") : T("أرسل إشعارًا تجريبيًا", "Send a test");
   }
   function showDeviceState(el) {
     const s = deviceState();
     if (s === "on") { setStatus(el, "ok", T("التنبيهات مفعّلة على هذا الجهاز.", "Reminders are on for this device."), T("جهازك مسجّل لتنبيهات وسكينة مقفول، وتعمل دائمًا وسكينة مفتوح. لو لم يصلك تنبيه في موعده فافتح سكينة مرة وتحقق من إذن الإشعارات.", "This device is registered for reminders while Sakina is closed, and they always work while Sakina is open. If one does not arrive on time, open Sakina once and check the notification permission.")); setNext(el, "test"); }
     else if (s === "partial") { setStatus(el, "warn", T("الإعدادات محفوظة، والتنبيهات شغالة وسكينة مفتوح بس.", "Settings are saved, but reminders only work while Sakina is open."), pushFailText()); setNext(el, "retry"); }
-    else if (s === "saved") { setStatus(el, "warn", T("الإعدادات محفوظة، لكن التنبيهات مش مفعّلة على الجهاز.", "Settings are saved, but reminders are not on for this device."), permissionText()); setNext(el, ""); }
+    else if (s === "saved") { setStatus(el, "warn", T("حُفظت الإعدادات، لكن التنبيهات غير مفعّلة على هذا الجهاز.", "Settings are saved, but reminders are not on for this device."), permissionText()); setNext(el, ""); }
     else { setStatus(el, "info", "", permissionText()); setNext(el, permission() === "granted" ? "test" : ""); }
   }
 
@@ -517,7 +517,7 @@
       savePrefs(prefs);
       if (permission() === "default") {
         // The system permission prompt can sit unanswered, so the button stays usable meanwhile.
-        setStatus(el, "info", T("الإعدادات اتحفظت.", "Settings saved."), T("وافق على رسالة الإشعارات اللي ظهرت عشان التنبيهات تتفعّل على الجهاز.", "Allow the notification prompt so reminders can be turned on for this device."));
+        setStatus(el, "info", T("حُفظت الإعدادات.", "Settings saved."), T("وافق على طلب الإشعارات الظاهر لتفعيل التنبيهات على هذا الجهاز.", "Allow the notification prompt so reminders can be turned on for this device."));
         setNext(el, "");
       }
       const allowed = await requestPermissionFromGesture();
@@ -535,7 +535,7 @@
       await registerPeriodicSync();
       scheduleForeground(prefs);
       showDeviceState(el);
-      toast(remote ? T("التنبيهات اتفعّلت على هذا الجهاز", "Reminders are on for this device") : T("الإعدادات اتحفظت، وتفعيل الجهاز محتاج محاولة تانية", "Settings saved; turning on this device needs another try"));
+      toast(remote ? T("فُعّلت التنبيهات على هذا الجهاز", "Reminders are on for this device") : T("حُفظت الإعدادات، ويحتاج تفعيل الجهاز إلى محاولة أخرى", "Settings saved; turning on this device needs another try"));
       track("reminders_enabled", { city: prefs.city, lead_minutes: prefs.leadMinutes, device: remote ? "push" : "foreground_only" });
     } finally {
       btn.disabled = false;
@@ -581,8 +581,8 @@
     if (readJSON(PUSH_STATE, "") === "ok" && window.SakinaPWA && window.SakinaPWA.serverTestPush) {
       const r = await window.SakinaPWA.serverTestPush();
       if (r && r.ok) toast(T("بعتنا كمان إشعار من السيرفر. اقفل سكينة، ولو وصلك خلال دقيقة يبقى التنبيهات شغالة وهو مقفول.", "We also sent a notification from the server. Close Sakina: if it arrives within a minute, reminders work while Sakina is closed."));
-      else if (r && r.error === "too_soon") toast(T("إشعار السيرفر اتبعت من شوية. جرّب تاني بعد ١٠ دقايق.", "A server notification was sent a moment ago. Try again in 10 minutes."));
-      else if (r && r.error === "not_registered") toast(T("الجهاز مش مسجل على السيرفر. افتح التنبيهات واضغط «حاول تاني».", "This device is not registered on the server. Open reminders and press “Try again”."));
+      else if (r && r.error === "too_soon") toast(T("أُرسل إشعار تجريبي قبل قليل. حاول مرة أخرى بعد ١٠ دقائق.", "A server notification was sent a moment ago. Try again in 10 minutes."));
+      else if (r && r.error === "not_registered") toast(T("هذا الجهاز غير مسجل للتنبيهات. افتح التنبيهات واضغط «أعد المحاولة».", "This device is not registered on the server. Open reminders and press “Try again”."));
       else toast(T("السيرفر ما قدرش يبعت إشعار للجهاز ده. الكود: ", "The server could not send a notification to this device. Code: ") + [r && r.error, r && r.push_status, r && r.push_error].filter(Boolean).join(" · ").slice(0, 90));
     }
   }
