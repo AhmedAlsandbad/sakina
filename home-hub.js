@@ -106,10 +106,12 @@
     var dayNames = ["أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"], dots = "";
     for (var j = 6; j >= 0; j--) { var dd = back(j), on = !!set[key(dd)];
       dots += '<span class="qd-dot' + (on ? " on" : "") + (j === 0 ? " today" : "") + '" title="' + dayNames[dd.getDay()] + '"><i></i></span>'; }
-    var head = streak > 1 ? ard(streak) + " أيام متتالية" : streak === 1 ? (start === 0 ? "اليوم الأول، واصل غدًا" : "واصل اليوم لتستمر السلسلة") : "ابدأ من اليوم";
+    /* Arabic count agreement (audit L1): يومين متتاليين، ٣–١٠ أيام متتالية، ١١+ يومًا متتاليًا */
+    var daysRun = function (n) { return n === 2 ? "يومين متتاليين" : n <= 10 ? ard(n) + " أيام متتالية" : ard(n) + " يومًا متتاليًا"; };
+    var head = streak > 1 ? daysRun(streak) : streak === 1 ? (start === 0 ? "اليوم الأول، واصل غدًا" : "واصل اليوم لتستمر السلسلة") : "ابدأ من اليوم";
     var sd = document.getElementById("scDays");
     if (sd) { /* the scene at the top of home carries it now (Dec 23), so no second card */
-      document.getElementById("scDaysTx").textContent = streak > 1 ? ard(streak) + " أيام متتالية" : ard(month) + " من آخر ٣٠ يومًا";
+      document.getElementById("scDaysTx").textContent = streak > 1 ? daysRun(streak) : ard(month) + " من آخر ٣٠ يومًا";
       document.getElementById("scDaysBar").style.width = Math.round(month / 30 * 100) + "%";
       sd.setAttribute("aria-label", "أيامك مع القرآن: " + head + "، " + ard(month) + " من آخر ٣٠ يومًا");
       sd.hidden = false; return;
@@ -455,12 +457,13 @@
         var sp = b.querySelector(".st-count");
         if (!sp) { sp = document.createElement("span"); sp.className = "st-count"; b.appendChild(sp); } /* Dec 24 (his ask): its own line with a live dot, not cut off inside the note */ // inside the note line, so it never wraps into its own column (Dec 23)
         var n = counts && counts[b.dataset.st] || 0;
-        sp.hidden = !n; sp.textContent = n ? ard(n) + " " + word(n) : "";
+        /* Audit L2: «١ يستمع الآن» reads weak (often it is you), so a count shows from ٢. */
+        sp.hidden = n < 2; sp.textContent = n >= 2 ? ard(n) + " " + word(n) : "";
       });
-      var t = $("#stTotal"); if (t) { t.hidden = !total; t.textContent = total ? "· " + ard(total) + " " + word(total) : ""; }
+      var t = $("#stTotal"); if (t) { t.hidden = total < 2; t.textContent = total >= 2 ? "· " + ard(total) + " " + word(total) : ""; }
       /* Dec 24 (his ask): the playing station's count on the player too, not only on the home cards. */
       var st = curStation(), n = st && counts ? (counts[st] || 0) : 0;
-      ["#capSub", "#shSub"].forEach(function (q) { var e = $(q); if (!e) return; if (n) e.dataset.live = "· " + ard(n) + " " + word(n); else delete e.dataset.live; });
+      ["#capSub", "#shSub"].forEach(function (q) { var e = $(q); if (!e) return; if (n >= 2) e.dataset.live = "· " + ard(n) + " " + word(n); else delete e.dataset.live; });
     }
     function ping() {
       clearTimeout(timer);

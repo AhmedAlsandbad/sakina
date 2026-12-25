@@ -1,3 +1,14 @@
+/* ===== Sakina tokens: the one place for colour, type, shape, space and motion (design plan, Dec 25).
+   Night is the default; day ("paper and ink") follows the device or the header switch.
+   One gold per mode: #dfb463 at night (8:1 on night), #8a5f12 by day (5:1 on paper). ===== */
+:root,:root[data-theme="dark"]{--night:#07110e;--panel:#0e211c;--panel-2:#14302a;--rule:#23443b;--ink:#f2ebd9;--dim:#a6b4aa;--gold:#dfb463;--gold-2:#f3d79b;--gold-hi:#f3d79b;--gold-ink:#1f1608}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--night:#f4ebd9;--panel:#fbf6e9;--panel-2:#f1e6cc;--rule:#dccfb0;--ink:#1e2b25;--dim:#6a6353;--gold:#8a5f12;--gold-2:#8a5f12;--gold-hi:#c79a47;--gold-ink:#fffaf0}}
+:root[data-theme="light"]{--night:#f4ebd9;--panel:#fbf6e9;--panel-2:#f1e6cc;--rule:#dccfb0;--ink:#1e2b25;--dim:#6a6353;--gold:#8a5f12;--gold-2:#8a5f12;--gold-hi:#c79a47;--gold-ink:#fffaf0}
+/* Type: Reem Kufi for section headings, Amiri for duas and long text, Amiri Quran for ayat, Readex Pro (--f-body) for the interface. */
+:root{--f-display2:"Reem Kufi","Amiri","Traditional Arabic",serif}
+/* Shape and space: two radii, an 8px scale. */
+:root{--r-card:12px;--r-pill:999px;--s-1:8px;--s-2:16px;--s-3:24px;--s-4:32px;--s-5:48px}
+/* Motion: press, interface, scene. */
 :root{--t-press:120ms;--t-ui:320ms;--t-scene:600ms;--stagger:60ms;--ease-out:cubic-bezier(.33,1,.68,1);--ease-io:cubic-bezier(.65,0,.35,1)}
 /* Part 2 design pass: icon weight/size, dock clearance, chip fade, shelf
    hierarchy, continue playing state, calm motion. Contrast AA verified
@@ -1356,10 +1367,6 @@ html .seo .quran-entries .chip,.quran-entries .chip{display:inline-flex;align-it
 @media (max-width:520px){.quran-entries .chip.primary{flex:1 1 100%}}
 html .rec-card .rec-play-badge{position:relative;top:auto;inset:auto;justify-self:start;margin:-26px 0 0;margin-inline-start:6px;z-index:1;flex:none}
 html .rec-card .rec-play-badge+b{margin-top:2px}
-/* Dec 23 (design review): in day mode the light end of the gold buttons was #b27e16 under
-   white text, 3.4:1. A darker second gold keeps every gradient at 5.6:1 or more. */
-@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--gold-2:#8a5c0e}}
-:root[data-theme="light"]{--gold-2:#8a5c0e}
 /* Dec 23 (design review): on a 390px phone the English header ran 20px past the edge and cut
    «العربية». Keyboard shortcuts mean nothing on a touch screen, and the English header drops
    its install button on phones (the browser's own install prompt and the share-sheet cover it),
@@ -1522,9 +1529,7 @@ html[data-theme="light"] #themeBtn svg.ph-sun{display:block!important}
    night and day read alike: page = step 1, panels = step 2-3, lines = step 6, quiet text = step 11,
    main text = step 12. Night uses Radix jade and gold-dark, day uses gold and jade-12 for text.
    The gold accent stays as tuned for contrast on Dec 23. */
-:root{--panel:#0f2e22;--rule:#1b5745;--ink:#e8e2d9;--dim:#cbb99f}
-@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--panel:#fdfdfc;--rule:#d8d0bf;--ink:#1d3b31;--dim:#71624b}}
-:root[data-theme="light"]{--panel:#fdfdfc;--rule:#d8d0bf;--ink:#1d3b31;--dim:#71624b}
+/* (palette moved to the tokens block at the top of this file) */
 
 /* Home order like the prayer and Quran apps people already use (Pillars, Muslim Pro, Hallow):
    the scene and today's times, then the shortcuts, then «continue where you stopped», then the
@@ -1812,9 +1817,7 @@ html[data-motion="reduce"] #stations>.station-fav,html[data-motion="reduce"] #st
    «ورق» for the day, «ليل» for the night (the auto theme picks by sunrise and Isha, as before).
    --gold-2 stays a text colour (it reads on the background); --gold-hi is only for the light end
    of gold gradients. «تهجّد» comes as a reading option later, not a third theme to pick on day one. */
-:root,:root[data-theme="dark"]{--night:#07110e;--panel:#0e211c;--panel-2:#14302a;--rule:#23443b;--ink:#f2ebd9;--dim:#a6b4aa;--gold:#dfb463;--gold-2:#f3d79b;--gold-hi:#f3d79b;--gold-ink:#1f1608}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--night:#f4ebd9;--panel:#fbf6e9;--panel-2:#f1e6cc;--rule:#dccfb0;--ink:#1e2b25;--dim:#6a6353;--gold:#8a5f12;--gold-2:#8a5f12;--gold-hi:#c79a47;--gold-ink:#fffaf0}}
-:root[data-theme="light"]{--night:#f4ebd9;--panel:#fbf6e9;--panel-2:#f1e6cc;--rule:#dccfb0;--ink:#1e2b25;--dim:#6a6353;--gold:#8a5f12;--gold-2:#8a5f12;--gold-hi:#c79a47;--gold-ink:#fffaf0}
+/* (palette: see the tokens block at the top of this file) */
 
 /* Dec 24 (his ask): the radio set comes back while a station plays, right under the stations,
    rising in like a radio switched on; it leaves again when the radio stops. */
@@ -1897,7 +1900,7 @@ body #v-quran>.q-open{order:1}
 
 /* Dec 24 (his picks from the «مجلس القرّاء» image, in our own drawing). The home sky is untouched. */
 /* Display face for big section titles only; Amiri stays for the Quran. */
-:root{--f-display2:"Reem Kufi","Amiri","Traditional Arabic",serif}
+/* (--f-display2: see the tokens block at the top) */
 #v-radio>.sh>h2,#v-quran>.sh>h2,.hub-head h2,.rec-shelf>.group-h,#v-adhkar .sh>h2,#v-ruqyah .sh>h2,#v-prayer .sh>h2,.seo-head h1{font-family:var(--f-display2);font-weight:600;letter-spacing:0}
 /* A thin gold rule with a small diamond under section titles. */
 #v-radio>.sh>h2,#v-quran>.sh>h2,.hub-head>h2{position:relative;padding-bottom:12px}

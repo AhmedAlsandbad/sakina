@@ -94,7 +94,7 @@
     items.forEach(function (li, i) {
       var b = li.querySelector("b"), q = li.querySelector("q"), sm = li.querySelector("small");
       if (!b || !q) return;
-      var src = sm ? sm.textContent : "", grade = /متفق عليه|Bukhari and Muslim|agreed/i.test(src) ? (EN ? "Agreed upon" : "متفق عليه") : /صحح|صحيح|sahih|authentic/i.test(src) ? (EN ? "Sahih" : "صحيح") : /حسن|hasan/i.test(src) ? (EN ? "Hasan" : "حسن") : "";
+      var src = sm ? sm.textContent : "", grade = /متفق عليه|البخاري.*ومسلم|Bukhari and Muslim|agreed/i.test(src) ? (EN ? "Agreed upon" : "متفق عليه") : /صحح|صحيح|sahih|authentic/i.test(src) ? (EN ? "Sahih" : "صحيح") : /حسن|hasan/i.test(src) ? (EN ? "Hasan" : "حسن") : "";
       data[i] = { t: b.textContent, q: q.textContent, src: src, g: grade };
       li.className = "fsn"; li.dataset.i = i; li.style.setProperty("--i", i);
       li.innerHTML = '<button type="button" class="fsn-tile" aria-haspopup="dialog"><span class="fsn-ic">' + svgIc(i) + '</span><b></b>' + (grade ? '<span class="fsn-grade"></span>' : "") + '</button>' +

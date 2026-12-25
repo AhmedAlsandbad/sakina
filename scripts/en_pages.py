@@ -83,10 +83,6 @@ def en_header(shell: dict) -> str:
 
 
 def en_footer(shell: dict) -> str:
-    social = re.search(r'<nav class="social".*?</nav>', shell["footers"]["full"], re.S).group(0)
-    for ar, en in (("حسابات Ahmed Gamal", "Ahmed Gamal on social media"), ("فيسبوك", "Facebook"),
-                   ("إنستجرام", "Instagram"), ("لينكدإن", "LinkedIn"), ("إكس", "X"), ("تيك توك", "TikTok")):
-        social = social.replace(f'aria-label="{ar}"', f'aria-label="{en}"')
     links = [("/en/quran/", "The Holy Quran"), ("/en/reciters/", "Quran reciters"), ("/en/surahs/", "Surahs of the Quran"),
              ("/en/radio/", "Live Quran radio"), ("/en/radio/cairo/", "Holy Quran Radio Cairo"),
              ("/en/radio/sharjah/", "Sharjah Holy Quran Radio"), ("/en/radio/riyadh/", "Saudi Holy Quran Radio"),
@@ -100,10 +96,7 @@ def en_footer(shell: dict) -> str:
             '  <details class="foot-sadaqa footer-links"><summary>Site links</summary>\n'
             f'  <nav class="footer-links-list" aria-label="Sakina Quran links">{items}\n  </nav>\n'
             '  </details>\n'
-            '  <div class="credit">\n'
-            '    <span class="by">Made and designed by <b dir="ltr">Ahmed Gamal</b></span>\n'
-            f'    {social}\n'
-            '  </div>\n'
+            # Credit stays on the home page only (his word, Dec 25).
             '</div></footer>\n')
 
 
