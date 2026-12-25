@@ -488,8 +488,8 @@
     var tx = 16, ty = CB - Hc * 0.18, bx = 2, L = h - ty;
     var by = top + Math.min(40, (hz - top) * 0.36), bx2 = Math.min(CR + 44, lb + 30, 148), bend = by + 7;
     var bxB = tx + (bx2 - tx) * 0.6, byB = by + (bend - by) * 0.6 - 2.2;
-    tree.push('<path class="ln-trunk" d="M' + (bx - 13) + " " + (h + 2) + "C" + (bx - 9) + " " + r1(h - L * .42) + " " + (tx - 12) + " " + r1(ty + L * .46) + " " + (tx - 7) + " " + r1(ty) +
-      "L" + (tx + 6) + " " + r1(ty) + "C" + (tx + 4) + " " + r1(ty + L * .4) + " " + (bx + 13) + " " + r1(h - L * .5) + " " + (bx + 12) + " " + (h + 2) + 'Z"/>');
+    tree.push('<path class="ln-trunk" d="M' + (bx - 13) + " " + (h + 2) + "C" + (bx - 9) + " " + r1(h - L * .42) + " " + (tx - 12) + " " + r1(ty + L * .46) + " " + (tx - 9) + " " + r1(ty) +
+      "L" + (tx + 8) + " " + r1(ty) + "C" + (tx + 5) + " " + r1(ty + L * .4) + " " + (bx + 13) + " " + r1(h - L * .5) + " " + (bx + 12) + " " + (h + 2) + 'Z"/>');
     tree.push('<path class="ln-limb" d="M' + tx + " " + r1(ty + 4) + "C" + (tx + 8) + " " + r1(ty - Hc * .2) + " " + r1(CR * .45) + " " + r1(CT + Hc * .55) + " " + r1(CR * .6) + " " + r1(CT + Hc * .42) +
       "M" + (tx - 2) + " " + r1(ty + 2) + "C" + (tx - 6) + " " + r1(ty - Hc * .3) + " " + r1(CR * .05) + " " + r1(CT + Hc * .4) + " " + r1(CR * .1) + " " + r1(CT + Hc * .3) + '"/>');
     /* the bird's branch, with a few leaves at its tip, and the Ramadan fanous */
@@ -499,20 +499,27 @@
     [[bx2 - 1, bend - 10, -24], [bx2 + 1, bend - 1, 18], [bx2 - 22, by - 9, -50], [bx2 - 9, bend + 1, 46]].forEach(function (q) {
       br += '<path class="ln-leaf" d="M0 0c3.4-3.6 9-3.6 12.4 0c-3.4 3.6-9 3.6-12.4 0z" transform="translate(' + r1(q[0]) + " " + r1(q[1]) + ") rotate(" + q[2] + ')"/>'; });
     br += '<g class="ln-fanous"><path class="ln-twig" d="M' + r1(bx2 - 6) + " " + r1(bend - 1) + "v10\"/><use href=\"#scLan\" x=\"" + r1(bx2 - 12) + '" y="' + r1(bend + 8) + '" width="12" height="20"/></g>';
-    br += '<g class="ln-bird" transform="translate(' + r1(bxB) + " " + r1(byB) + ') scale(1.18)">' + BIRD + '</g></g>';
-    /* the canopy: overlapping leaf masses in three groups that stir at their own pace */
-    var B = [[.16, .58, .30], [.36, .36, .28], [.58, .46, .27], [.8, .6, .2], [.3, .78, .24], [.54, .76, .22], [.1, .28, .22], [.68, .24, .17], [.88, .82, .13]];
-    var cg = ["", "", ""], hl = "";
-    B.forEach(function (q, i) {
-      var ex = cx0 + Wc * q[0], ey = CT + Hc * q[1], rx = q[2] * Wc * .62, ry = q[2] * Hc * .95;
-      if (ex + rx > CR + 4) rx = Math.max(8, CR + 4 - ex);
-      cg[i % 3] += '<ellipse class="ln-can" cx="' + r1(ex) + '" cy="' + r1(ey) + '" rx="' + r1(rx) + '" ry="' + r1(ry) + '"/>';
-      if (i < 6) hl += '<ellipse class="ln-hl" cx="' + r1(ex - rx * .25) + '" cy="' + r1(ey - ry * .35) + '" rx="' + r1(rx * .45) + '" ry="' + r1(ry * .3) + '"/>';
+    br += '<g class="ln-bird" transform="translate(' + r1(bxB) + " " + r1(byB) + ') scale(1.3)">' + BIRD + '</g></g>';
+    /* the crown: three scalloped lobes that stir at their own pace, lit a little from the sky side */
+    var seed = 11, rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    var blob = function (cx, cy, rx, ry, n, b) {
+      var p = [], d = "";
+      for (var i = 0; i <= n; i++) { var a = -Math.PI / 2 + i / n * Math.PI * 2, j = i === n ? p[0][2] : 1 + (rnd() - .5) * .14; p.push([cx + Math.cos(a) * rx * j, cy + Math.sin(a) * ry * j, j]); }
+      d = "M" + r1(p[0][0]) + " " + r1(p[0][1]);
+      for (var k = 1; k <= n; k++) { var am = -Math.PI / 2 + (k - .5) / n * Math.PI * 2, jm = (p[k - 1][2] + p[k][2]) / 2 * (1 + b); d += "Q" + r1(cx + Math.cos(am) * rx * jm) + " " + r1(cy + Math.sin(am) * ry * jm) + " " + r1(p[k][0]) + " " + r1(p[k][1]); }
+      return d + "Z";
+    };
+    var lobes = [[.3, .62, .36, .4], [.52, .36, .4, .42], [.74, .6, .3, .36]], cg = ["", "", ""], hl = "";
+    lobes.forEach(function (q, i) {
+      var ex = cx0 + Wc * q[0], ey = CT + Hc * q[1], rx = Wc * q[2], ry = Hc * q[3];
+      if (ex + rx > CR) rx = Math.max(14, CR - ex);
+      cg[i] = '<path class="ln-can" d="' + blob(ex, ey, rx, ry, 9 + i, .2) + '"/>';
+      hl += '<path class="ln-hl" d="' + blob(ex + rx * .18, ey - ry * .28, rx * .5, ry * .36, 7, .16) + '"/>';
     });
-    [[.94, .5, 20], [.86, .2, -30], [.62, .06, -70], [.34, .1, -100], [.7, .92, 60], [.42, .96, 90], [.98, .72, 40]].forEach(function (q, i) {
-      cg[i % 3] += '<path class="ln-leaf" d="M0 0c3.4-3.6 9-3.6 12.4 0c-3.4 3.6-9 3.6-12.4 0z" transform="translate(' + r1(Math.min(CR - 6, cx0 + Wc * q[0])) + " " + r1(CT + Hc * q[1]) + ") rotate(" + q[2] + ')"/>'; });
+    [[.97, .48, 20], [.88, .16, -34], [.6, .02, -76], [.3, .1, -104], [.76, .9, 64], [.44, .96, 92]].forEach(function (q, i) {
+      cg[i % 3] += '<path class="ln-leaf" d="M0 0c3.4-3.6 9-3.6 12.4 0c-3.4 3.6-9 3.6-12.4 0z" transform="translate(' + r1(Math.min(CR - 8, cx0 + Wc * q[0])) + " " + r1(CT + Hc * q[1]) + ") rotate(" + q[2] + ')"/>'; });
     tree.push(br);
-    tree.push('<g class="ln-crown"><g class="ln-c1">' + cg[0] + '</g><g class="ln-c2">' + cg[1] + '</g><g class="ln-c3">' + cg[2] + "</g>" + '<g class="ln-hls">' + hl + "</g></g>");
+    tree.push('<g class="ln-crown"><g class="ln-c1">' + cg[0] + '</g><g class="ln-c3">' + cg[2] + '</g><g class="ln-c2">' + cg[1] + "</g>" + '<g class="ln-hls">' + hl + "</g></g>");
     tree.push('<path class="ln-fall" d="M0 0c3.4-3.6 9-3.6 12.4 0c-3.4 3.6-9 3.6-12.4 0z" transform="translate(' + r1(CR * .55) + " " + r1(CB - 6) + ')"/>');
     /* ground: far dunes, the middle hill with the village, the near ground */
     var far = wave(-10, w + 10, function (x) { return hz + 9 + 4 * Math.sin(x / w * 7.6 + .6) + 2 * Math.sin(x / w * 17); }) + "L" + (w + 10) + " " + (h + 2) + "L-10 " + (h + 2) + "Z";

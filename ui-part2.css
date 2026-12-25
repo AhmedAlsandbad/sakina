@@ -3396,7 +3396,7 @@ html .scene.has-land .scene-cards::before{display:none}
 .sc-land .ln-twig{fill:none;stroke:var(--h3);stroke-width:1.8;stroke-linecap:round}
 .sc-land .ln-leaf{stroke:rgba(246,207,126,.22);stroke-width:.6}
 .sc-land .ln-can{stroke:rgba(246,207,126,.16);stroke-width:.7}
-.sc-land .ln-hl{fill:var(--h2);opacity:.55}
+.sc-land .ln-hl{fill:var(--h2);opacity:.42}
 .sc-land .ln-win rect{fill:#ffd88a}
 .sc-land .ln-win{opacity:0;transition:opacity 2.4s cubic-bezier(.33,1,.68,1)}
 .sc-land .ln-adhan{opacity:0;transition:opacity .75s cubic-bezier(.33,1,.68,1)}
