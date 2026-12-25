@@ -320,7 +320,7 @@
       row.scrollTo({ left: row.scrollLeft + d, behavior: smooth && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto" });
     }
     function step(n) { var kids = Array.prototype.slice.call(row.children), i = kids.indexOf(focusCard); settle(kids[Math.max(0, Math.min(kids.length - 1, i + n))], true); }
-    dial.tabIndex = 0; dial.setAttribute("role", "slider"); dial.setAttribute("aria-label", "اختار المحطة");
+    dial.tabIndex = 0; dial.removeAttribute("aria-hidden"); dial.setAttribute("role", "slider"); dial.setAttribute("aria-label", "اختار المحطة");
     dial.setAttribute("aria-valuemin", "1"); dial.setAttribute("aria-valuemax", String(row.children.length));
     var drag = null;
     dial.addEventListener("pointerdown", function (e) {

@@ -52,7 +52,16 @@ def quran_text() -> dict:
             m = re.match(r"^(\d+)\|(\d+)\|(.*)$", line.strip("\ufeff"))
             if m: theirs[(int(m[1]), int(m[2]))] = m[3]
         diff = [k for k in ours if theirs.get(k) != ours[k]]
-        res.update(source="tanzil.net Uthmani", compared=len(theirs), mismatches=len(diff), first=[f"{s}:{a}" for s, a in diff[:10]])
+        import unicodedata
+        def loose(t):  # same letters and marks, ignoring Unicode form, tatweel, pause/sajda signs and spacing
+            t = unicodedata.normalize("NFC", t or "")
+            t = re.sub(r"[\u0640\u06D6-\u06DC\u06DE\u06E9\u200f\u200e]", "", t)
+            return re.sub(r"\s+", " ", t).strip()
+        loose_diff = [k for k in ours if loose(theirs.get(k)) != loose(ours[k])]
+        def cps(t): return " ".join(f"{ord(c):04X}" for c in (t or "")[:40])
+        sample = [{"ayah": f"{s}:{a}", "ours": cps(ours[(s, a)]), "tanzil": cps(theirs.get((s, a)))} for s, a in diff[:2]]
+        res.update(source="tanzil.net Uthmani", compared=len(theirs), mismatches=len(diff), loose_mismatches=len(loose_diff),
+                   first=[f"{s}:{a}" for s, a in diff[:10]], first_loose=[f"{s}:{a}" for s, a in loose_diff[:10]], sample=sample)
     except Exception as e:  # report, never guess
         res.update(source="tanzil.net Uthmani", error=str(e)[:200])
     return res
@@ -101,6 +110,35 @@ def recitations() -> dict:
         ratio = statistics.median(size / letters[n] for n, size in pts if letters[n] > 300)
         for n, size in pts:
             if letters[n] > 300 and size / letters[n] < ratio * 0.35: row["small"].append(n)
+    # A small file can be a lower bitrate, not a cut recitation: read the first MP3 frame header of
+    # each suspect and compare seconds per letter with the reciter's other files.
+    BR = {1: 32, 2: 40, 3: 48, 4: 56, 5: 64, 6: 80, 7: 96, 8: 112, 9: 128, 10: 160, 11: 192, 12: 224, 13: 256, 14: 320}
+    def kbps(url):
+        try:
+            req = urllib.request.Request(url, headers={**UA, "Range": "bytes=0-65535"})
+            b = urllib.request.urlopen(req, timeout=30).read()
+            i = 0
+            if b[:3] == b"ID3":
+                i = 10 + ((b[6] & 0x7f) << 21 | (b[7] & 0x7f) << 14 | (b[8] & 0x7f) << 7 | (b[9] & 0x7f))
+            for j in range(i, min(len(b) - 4, i + 40000)):
+                if b[j] == 0xFF and (b[j + 1] & 0xE6) == 0xE2:
+                    return BR.get(b[j + 2] >> 4)
+        except Exception:
+            return None
+    for row in out["reciters"]:
+        if not row["small"]: continue
+        pts = dict(sizes.get(row["id"], []))
+        base = [n for n in pts if n not in row["small"] and letters[n] > 300][:3]
+        server = next((j[2].rsplit("/", 1)[0] + "/" for j in jobs if j[0] is row), "")
+        ref = [(n, kbps(server + str(n).zfill(3) + ".mp3")) for n in base]
+        ref_sec = [pts[n] * 8 / (k * 1000) / letters[n] for n, k in ref if k]
+        row["checked"] = []
+        for n in row["small"]:
+            k = kbps(server + str(n).zfill(3) + ".mp3")
+            sec = round(pts[n] * 8 / (k * 1000)) if k else None
+            ratio = round((sec / letters[n]) / statistics.median(ref_sec), 2) if sec and ref_sec else None
+            row["checked"].append({"surah": n, "kbps": k, "seconds": sec, "pace_vs_reciter": ratio,
+                                   "verdict": "likely cut" if ratio is not None and ratio < 0.5 else ("lower bitrate, length fits" if ratio else "unknown")})
     out["files_checked"] = len(jobs)
     out["files_bad"] = sum(len(r["bad"]) for r in out["reciters"])
     out["files_suspect_short"] = sum(len(r["small"]) for r in out["reciters"])

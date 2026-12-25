@@ -500,7 +500,7 @@ HEADER_END_RE = re.compile(r"(\s*</div>\s*</div></header>)\s*$")
 def lang_switch(href: str, to_en: bool) -> str:
     if to_en:
         return (f'<a class="icon-btn lang-switch" href="{href}" hreflang="en" lang="en" '
-                f'aria-label="English version" title="English" style="{SWITCH_STYLE}">EN</a>')
+                f'aria-label="EN, English version" title="English" style="{SWITCH_STYLE}">EN</a>')
     return (f'<a class="icon-btn lang-switch" href="{href}" hreflang="ar" lang="ar" '
             f'aria-label="النسخة العربية" title="العربية" style="{SWITCH_STYLE};width:auto;padding:0 12px">العربية</a>')
 

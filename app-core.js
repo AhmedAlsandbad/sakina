@@ -3143,10 +3143,19 @@ window.sakinaApp = {
   surahStartPage: SURAH_START_PAGE,
   suwar: () => SUWAR
 };
-{ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=fe898340"; document.head.appendChild(l);
-  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=dad55af3"; t.async = true; document.head.appendChild(t); }
+/* Release v1 (performance): on the home view the tools (search, wird, saved list) load when the
+   browser is idle, not on the critical path; any other view, or leaving home, loads them at once. */
+{ let toolsOn = false;
+  const loadTools = () => { if (toolsOn) return; toolsOn = true;
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=fe898340"; document.head.appendChild(l);
+    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=dad55af3"; t.async = true; document.head.appendChild(t); };
+  const onHome = !location.hash || location.hash === "#radio";
+  if (!onHome) loadTools();
+  else { (window.requestIdleCallback || (f => setTimeout(f, 2500)))(loadTools, { timeout: 4000 });
+    addEventListener("hashchange", loadTools, { once: true });
+    ["pointerdown", "keydown"].forEach(ev => addEventListener(ev, loadTools, { once: true, passive: true })); } }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=14e94ee5"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=7f0c95b8"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=b132436d"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */

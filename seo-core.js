@@ -947,7 +947,7 @@
     try { const v = +JSON.parse(localStorage.getItem("sakina:surahScale") || "1"); const k = STEPS.indexOf(v); if (k >= 0) i = k; } catch (e) {}
     const bar = document.createElement("div");
     bar.className = "surah-size"; bar.setAttribute("role", "group"); bar.setAttribute("aria-label", L("حجم خط الآيات", "Verse text size"));
-    bar.innerHTML = '<span>' + L("حجم الخط", "Text size") + '</span><button type="button" data-size="-1" aria-label="' + L("تصغير الخط", "Smaller text") + '">' + L("أ−", "A−") + '</button><button type="button" data-size="1" aria-label="' + L("تكبير الخط", "Larger text") + '">' + L("أ+", "A+") + '</button>';
+    bar.innerHTML = '<span>' + L("حجم الخط", "Text size") + '</span><button type="button" data-size="-1" aria-label="' + L("تصغير الخط", "Smaller text") + '"><span aria-hidden="true">' + L("أ−", "A−") + '</span></button><button type="button" data-size="1" aria-label="' + L("تكبير الخط", "Larger text") + '"><span aria-hidden="true">' + L("أ+", "A+") + '</span></button>';
     page.before(bar);
     const paint = () => {
       page.style.setProperty("--surah-scale", STEPS[i]);

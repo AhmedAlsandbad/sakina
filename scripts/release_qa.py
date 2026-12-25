@@ -62,7 +62,12 @@ async def shoot(ctx_args, browser, base, path, file, init, wait=2500, full=False
     try:
         await page.goto(base + path, wait_until="domcontentloaded", timeout=30000)
         if offline:
-            await ctx.set_offline(True); await page.goto(base + "/adhkar/", wait_until="domcontentloaded", timeout=15000)
+            # let the service worker install and take control, as on a second visit, then go offline
+            await page.wait_for_timeout(4000); await page.goto(base + "/adhkar/", wait_until="load", timeout=30000)
+            await page.wait_for_timeout(2500); await page.reload(wait_until="load"); await page.wait_for_timeout(1500)
+            await ctx.set_offline(True)
+            await page.goto(base + "/adhkar/", wait_until="domcontentloaded", timeout=15000)
+            res["offline_title"] = await page.title()
         await page.wait_for_timeout(wait)
         res.update(await page.evaluate(PROBE))
         await page.screenshot(path=file, full_page=full)
@@ -118,6 +123,19 @@ async def player_checks(browser, base, out):
                 except Exception as e:
                     res["shots"].append({"kind": kind, "theme": th, "w": w, "error": str(e)[:200]})
                 await ctx.close()
+    # the home sky's height at first paint and once the scene has settled (layout shift source)
+    res["scene"] = []
+    for (w, h) in ((390, 685), (412, 823)):
+        ctx = await browser.new_context(viewport={"width": w, "height": h}, is_mobile=True, has_touch=True)
+        await ctx.add_init_script(init_js("2026-12-26T21:00:00+04:00", "dark", returning=True) + """
+          window.__sceneH=[];document.addEventListener('DOMContentLoaded',()=>{const m=()=>{const s=document.getElementById('hubScene');if(s){const r=s.getBoundingClientRect();window.__sceneH.push([Math.round(performance.now()),Math.round(r.top),Math.round(r.height),s.className]);}};m();requestAnimationFrame(m);setTimeout(m,300);setTimeout(m,1200);setTimeout(m,2500);setTimeout(m,4500);});""")
+        page = await ctx.new_page()
+        try:
+            await page.goto(base + "/", wait_until="domcontentloaded"); await page.wait_for_timeout(5000)
+            res["scene"].append({"w": w, "h": h, "track": await page.evaluate("() => window.__sceneH")})
+        except Exception as e:
+            res["scene"].append({"w": w, "error": str(e)[:200]})
+        await ctx.close()
     # settings and favourites survive a reload
     ctx = await browser.new_context(viewport={"width": 390, "height": 685})
     page = await ctx.new_page()
@@ -194,7 +212,8 @@ async def main():
          "errors": sorted({e for r in allr for e in r.get("errors", [])})[:80], "cls_over_0.1": [f"{r['file'].split('/')[-1]} {r['cls']:.3f}" for r in allr if r.get("cls", 0) > 0.1],
          "failed_loads": [f"{r.get('path')} {r.get('error')}" for r in allr if r.get("error")], "broken_links": report["links"]["broken_count"],
          "player": [{k: v for k, v in r.items() if k != "errors"} for r in report.get("player", {}).get("shots", [])],
-         "persist": report.get("player", {}).get("persist"), "one_voice": report.get("player", {}).get("one_voice")}
+         "persist": report.get("player", {}).get("persist"), "scene": report.get("player", {}).get("scene"),
+         "offline": [{k: r.get(k) for k in ("offline_title", "error")} for r in report.get("offline", [])], "one_voice": report.get("player", {}).get("one_voice")}
     (out / "summary.json").write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(s, ensure_ascii=False, indent=1)[:6000])
     # contact sheets

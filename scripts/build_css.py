@@ -785,7 +785,7 @@ def extract_critical() -> str:
 
             def open_page(w, h, dpr, mobile):
                 ctx = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=dpr, is_mobile=mobile,
-                                          has_touch=mobile, user_agent=MOBILE_UA if mobile else None, service_workers="block")
+                                          has_touch=mobile, user_agent=MOBILE_UA if mobile else None, service_workers="block", bypass_csp=True)
                 def route(r):
                     u = r.request.url
                     if not u.startswith(base): return r.abort()
