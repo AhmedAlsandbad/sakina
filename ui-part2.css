@@ -2856,3 +2856,16 @@ main.seo .box:has(a[href="/#ruqyah"])>ul>li::before{content:counter(rq,arabic-in
 /* Reciter pages: the surah name and its line «سورة رقم …» ran together on one line; the line now sits under the name. */
 main.seo .card>a:has(>.surah-meta){display:flex!important;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
 main.seo .card>a>.surah-meta{display:block!important;margin:0!important;font-size:.8rem!important;font-weight:400!important;color:var(--dim)!important}
+
+/* Dec 25 (design plan): the qibla line. A faint ink line runs from the centre toward the Kaaba; when the phone
+   faces the qibla (within 4°) it is gilded: the line draws in gold over 440ms and the ring turns gold, instead of
+   the green success colour. Static gold under reduced motion. */
+.qb-line{stroke:var(--rule);stroke-width:2;stroke-linecap:round;stroke-dasharray:.04 .03}
+.qb.aligned .qb-line{stroke:var(--gold);stroke-width:3;stroke-dasharray:1 0}
+.qb.aligned .qb-ring{stroke:var(--gold)!important;stroke-width:3!important}
+#v-prayer #qiblaCard.aligned{border-color:color-mix(in srgb,var(--gold) 70%,var(--rule))!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 45%,transparent),0 18px 40px -24px color-mix(in srgb,var(--gold) 60%,transparent)!important}
+.qb.aligned .qb-hub{fill:var(--gold)}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) .qb.aligned .qb-line{stroke-dasharray:1;animation:qbGild 440ms cubic-bezier(.33,1,.68,1) both}
+}
+@keyframes qbGild{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
