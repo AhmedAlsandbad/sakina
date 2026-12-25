@@ -2848,7 +2848,7 @@ $("#pGeo").onclick = () => {
     store.set("prayerCoord", { id: "geo", name: "موقعك الحالي", lat: geo.lat, lng: geo.lng });
     city = geoCity(geo);
     PT = null; INIT.prayer(); track("prayer_geolocation", {});
-  }, () => toast("تعذّر تحديد الموقع. اختر المدينة يدويًا"), { timeout: 10000 });
+  }, err => toast(err && err.code === 1 ? "لم يُسمح بالوصول إلى موقعك. اختر مدينتك من القائمة." : "تعذّر تحديد موقعك الآن. اختر مدينتك من القائمة."), { timeout: 10000 });
 };
 $("#pCity").onchange = e => { city = e.target.value === "geo" ? geoCity(store.get("geo", {}) || {}) : CITIES.find(c => c.id === e.target.value); if (!city) return; track("prayer_city", { city: city.name }); store.set("city", city.id); PT = null; $("#nextChip").hidden = true; if ($("#prayerBarText")) $("#prayerBarText").textContent = "مواقيت الصلاة"; $("#pTimes").textContent = "جارٍ تحميل المواقيت…"; $("#pDate").textContent = city.name; $("#pNext").textContent = "جارٍ التحميل…"; $("#pCount").textContent = ""; $("#pAt").textContent = ""; loadPrayer(true); };
 async function loadPrayer(render) {
@@ -2977,6 +2977,8 @@ $("#pTimes").addEventListener("click", async e => {
 // while the page is hidden; the visibilitychange handler below refreshes on return.
 setInterval(() => { if (!document.hidden && !$("#v-prayer").hidden) tickPrayer(); }, 1000);
 setInterval(() => { if (!document.hidden) tickPrayer(); }, 30000);
+/* Back from a locked phone or another app: catch up at once (a new day after midnight, a passed prayer). */
+document.addEventListener("visibilitychange", () => { if (!document.hidden) try { tickPrayer(); } catch (e) {} });
 document.addEventListener("visibilitychange", () => { if (!document.hidden) { if (!PT || PT.day !== cityDate(ensureCity())) loadPrayer(!$("#v-prayer").hidden); else tickPrayer(); } });
 
 /* sadaqa: play Al-Fatiha */

@@ -284,3 +284,9 @@ html[lang="en"] .box>.sp .sp-state,html[lang="en"] .box>.sp .sp-live{line-height
 .rm-open{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
 .rm-card-actions a{display:inline-flex;align-items:center;min-height:44px}
 html[data-motion="reduce"] .time.next::after{animation:none!important}
+.report-mistake{max-width:var(--wrap,960px);margin:32px auto 8px;padding:0 16px;font-size:.875rem;text-align:center}
+.report-mistake a{color:var(--dim,inherit);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+.report-box{margin:16px 0 24px;padding:16px;border:1px solid var(--rule,rgba(127,127,127,.3));border-radius:16px;background:var(--panel,transparent)}
+.report-box p{margin:0 0 8px}
+.report-box pre{white-space:pre-wrap;font:inherit;margin:0 0 16px;padding:12px;border-radius:12px;background:var(--bg,transparent);border:1px dashed var(--rule,rgba(127,127,127,.3))}
+.report-copy{min-height:44px;padding:0 24px;border-radius:999px;border:1px solid var(--rule,currentColor);background:transparent;color:inherit;font:inherit;cursor:pointer}

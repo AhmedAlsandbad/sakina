@@ -32,6 +32,9 @@ jobs:
         run: |
           python -m pip install playwright pillow
           python -m playwright install --with-deps chromium firefox webkit
+      - name: Content accuracy (Quran text, recitation files, sources, prayer times)
+        if: always()
+        run: mkdir -p qa-out && python scripts/content_qa.py || true
       - name: Screens and checks
         run: |
           python -m http.server 8000 > /tmp/http.log 2>&1 &
