@@ -479,7 +479,7 @@
     '<path class="bl" d="M-5.4-7.8C-2.4-5 1.6-4.4 4.6-6.4"/><g class="b-head"><circle class="bd" cx="5.4" cy="-12.6" r="3.7"/><circle class="be" cx="6.5" cy="-13.3" r=".8"/>' +
     '<path class="bk" d="M8.8-13.4l3 .8-3 .9z"/></g><path class="bf" d="M-1.4-.4v-2M1.8-.4v-2M-2.8 0h2.6M.4 0h2.8"/></g></g>' +
     '<g class="b-fly"><path class="bw" d="M-10-7q5-6 10 0q5-6 10 0"/><ellipse class="bd" cx="0" cy="-6.4" rx="4" ry="2.6"/><circle class="bd" cx="3.8" cy="-7.6" r="1.9"/></g>';
-  function drawLand(w, h, hz, top, lb, tb, mx) {
+  function drawLand(w, h, hz, top, lb, tb, mx, clear) {
     var tree = [], g = [];
     /* the tree's room: left of the buttons and clear of the words above them */
     var CR = Math.max(56, Math.min(lb - 12, 104)), CT = Math.max(tb + 10, top - 64), CB = top + Math.min(30, (hz - top) * 0.26);
@@ -487,6 +487,12 @@
     var Wc = CR + 30, Hc = CB - CT, cx0 = -30;
     var tx = 16, ty = CB - Hc * 0.18, bx = 2, L = h - ty;
     var by = top + Math.min(40, (hz - top) * 0.36), bx2 = Math.min(CR + 44, lb + 30, 148), bend = by + 7;
+    /* keep the branch, its leaves and the Ramadan fanous above every place the moon or the sun passes */
+    var room = function (x0, x1, y) { for (var x = x0; x <= x1; x += 3) if (y > clear(x) - 8) return false; return true; };
+    while (bx2 > CR + 6 && !room(tx, bx2 + 8, bend + 6)) bx2 -= 4;
+    if (!room(tx, bx2 + 8, bend + 6)) { by = Math.max(top + 10, by - 12); bend = by + 6; }
+    var fx = bx2 - 6; while (fx > tx + 24 && !room(fx - 8, fx + 6, bend + 32)) fx -= 4;
+    var fan = room(fx - 8, fx + 6, bend + 32);
     var bxB = tx + (bx2 - tx) * 0.6, byB = by + (bend - by) * 0.6 - 2.2;
     tree.push('<path class="ln-trunk" d="M' + (bx - 13) + " " + (h + 2) + "C" + (bx - 9) + " " + r1(h - L * .42) + " " + (tx - 12) + " " + r1(ty + L * .46) + " " + (tx - 9) + " " + r1(ty) +
       "L" + (tx + 8) + " " + r1(ty) + "C" + (tx + 5) + " " + r1(ty + L * .4) + " " + (bx + 13) + " " + r1(h - L * .5) + " " + (bx + 12) + " " + (h + 2) + 'Z"/>');
@@ -498,7 +504,8 @@
     br += '<path class="ln-twig" d="M' + r1(bx2 - 14) + " " + r1(bend - 2) + "q6-6 13-8M" + r1(bx2 - 30) + " " + r1(by + 1) + 'q3-7 10-10"/>';
     [[bx2 - 1, bend - 10, -24], [bx2 + 1, bend - 1, 18], [bx2 - 22, by - 9, -50], [bx2 - 9, bend + 1, 46]].forEach(function (q) {
       br += '<path class="ln-leaf" d="M0 0c3.4-3.6 9-3.6 12.4 0c-3.4 3.6-9 3.6-12.4 0z" transform="translate(' + r1(q[0]) + " " + r1(q[1]) + ") rotate(" + q[2] + ')"/>'; });
-    br += '<g class="ln-fanous"><path class="ln-twig" d="M' + r1(bx2 - 6) + " " + r1(bend - 1) + "v10\"/><use href=\"#scLan\" x=\"" + r1(bx2 - 12) + '" y="' + r1(bend + 8) + '" width="12" height="20"/></g>';
+    var fy = by + (bend - by) * (fx - tx) / (bx2 - tx);
+    if (fan) br += '<g class="ln-fanous"><path class="ln-twig" d="M' + r1(fx) + " " + r1(fy) + "v10\"/><use href=\"#scLan\" x=\"" + r1(fx - 6) + '" y="' + r1(fy + 9) + '" width="12" height="20"/></g>';
     br += '<g class="ln-bird" transform="translate(' + r1(bxB) + " " + r1(byB) + ') scale(1.3)">' + BIRD + '</g></g>';
     /* the crown: three scalloped lobes that stir at their own pace, lit a little from the sky side */
     var seed = 11, rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
@@ -566,10 +573,17 @@
     if (wide) { lb = Math.min(lb, (EN ? w - (ox + X1 * s) : ox + X1 * s) - 8); tb = Math.max(tb, top - 90); }
     lb = Math.round(Math.min(lb, 160)); tb = Math.round(tb);
     var mx = Math.round(ox + (X0 + X1) / 2 * s);
-    var key = [w, h, hz, top, lb, tb, mx].join(",");
+    var T = times(), F = T.Fajr != null ? T.Fajr : 300, I = T.Isha != null ? T.Isha : 1160, M = T.Maghrib != null ? T.Maghrib : 1080;
+    var R = mins(hp && hp.dataset.rise); if (R == null || R <= F || R >= M) R = F + 80;
+    var key = [w, h, hz, top, lb, tb, mx, F, I, M, R, X0, X1, H].join(",");
     if (key === landKey) return; landKey = key;
+    /* every centre the moon and the sun take on the arc, in screen pixels, with their radius */
+    var path = [], rad = 20 * SK * s + 4, tox = function (x) { var X = ox + x * s; return EN ? w - X : X; };
+    for (var k = 0; k <= 60; k++) { var p = pt(k / 60, 0, true); path.push([tox(p[0]), oy + p[1] * s]); }
+    for (var tt = R; tt <= M; tt += 6) { var q = pt((tt - F) / (I - F), (tt - R) / (M - R), false); path.push([tox(q[0]), oy + q[1] * s]); }
+    var clear = function (x) { var y = 1e4; path.forEach(function (c) { var dx = Math.abs(c[0] - x); if (dx < rad) y = Math.min(y, c[1] - Math.sqrt(rad * rad - dx * dx)); }); return y; };
     land.setAttribute("viewBox", "0 0 " + w + " " + h); land.setAttribute("width", w); land.setAttribute("height", h);
-    land.innerHTML = drawLand(w, h, hz, top, lb, tb, mx);
+    land.innerHTML = drawLand(w, h, hz, top, lb, tb, mx, clear);
     /* Friday's incense burner stands on the hill beside the houses, clear of the tree and the times */
     sc.style.setProperty("--bkx", (EN ? w - (mx + 62) : mx + 62) + "px"); sc.style.setProperty("--bky", (hz + 12) + "px");
   }

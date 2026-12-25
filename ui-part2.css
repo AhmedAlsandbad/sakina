@@ -3461,3 +3461,8 @@ html .scene.has-land .scene-cards::before{display:none}
 html .scene.has-land .sc-bakhoor{inset:auto!important;left:calc(var(--bkx,60px) - 22px)!important;top:calc(var(--bky,300px) - 118px)!important;height:122px!important;z-index:1}
 html .scene.has-land .sc-bakhoor::after{width:22px!important;height:26px!important;margin-left:-11px!important}
 html .scene.has-land .sc-bakhoor i{height:56px!important;bottom:18px!important}
+/* The sun's soft glow stays inside the open sky on phones (it reached the buttons at noon), and the
+   Ramadan lanterns that hung from the top of the sky give way to the fanous on the branch, since the
+   sky now runs up behind the header. */
+html .scene.arc-fit .scene-art .sun-glow{transform-box:fill-box;transform-origin:center;scale:.7}
+@media (max-width:760px){html .scene.has-land .scene-art .lanterns{display:none}}
