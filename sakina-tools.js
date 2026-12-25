@@ -27,7 +27,7 @@
   var quranP = null;
   function quran() {
     if (!quranP) {
-      quranP = fetch("/quran-text/all.json?v=1")
+      quranP = fetch("/AhmedAlsandbad/sakina/preview-land-1/quran-text/all.json?v=1")
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then(function (d) {
           if (!d || !Array.isArray(d.ayahs) || d.ayahs.length !== 114 || !Array.isArray(d.names)) throw new Error("bad");
@@ -896,7 +896,7 @@
     function loadCard() {
       if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
       return new Promise(function (res, rej) {
-        var sc = document.createElement("script"); sc.src = "/verse-card.js?v=3cac7f61"; sc.async = true;
+        var sc = document.createElement("script"); sc.src = "/AhmedAlsandbad/sakina/preview-land-1/verse-card.js?v=3cac7f61"; sc.async = true;
         sc.onload = function () { window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card")); }; sc.onerror = rej;
         document.head.appendChild(sc);
       });
