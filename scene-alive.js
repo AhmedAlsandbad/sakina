@@ -292,7 +292,7 @@
   var HF = null; try { HF = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn", { month: "numeric", day: "numeric" }); } catch (e) {}
   function hijriNight() {
     if (!HF) return null;
-    var d = new Date(), o = null; try { o = sessionStorage.getItem("sakina:today"); } catch (e) {}
+    var d = new Date(), o = (location.search.match(/today=(\d{4}-\d{2}-\d{2})/) || [])[1] || null; if (!o) try { o = sessionStorage.getItem("sakina:today"); } catch (e) {}
     if (o && /^\d{4}-\d{2}-\d{2}$/.test(o)) { var p = o.split("-"); d.setFullYear(+p[0], +p[1] - 1, +p[2]); }
     var T = times(); if (T.Maghrib != null && nowMin() >= T.Maghrib) d = new Date(d.getTime() + 864e5);
     var r = {}; HF.formatToParts(d).forEach(function (x) { r[x.type] = +x.value; }); return r;
