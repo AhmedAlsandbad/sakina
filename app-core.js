@@ -967,7 +967,7 @@ const loadPlayerText = () => {
     }
     playerTextLoading = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-text.js?v=3c8ef94d"; s.dataset.sakinaPlayerText = "1";
+      s.src = "/player-text.js?v=e9565b6a"; s.dataset.sakinaPlayerText = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     }).catch(e => { playerTextLoading = null; throw e; });
@@ -993,7 +993,7 @@ $("#shStageBtn").onclick = () => {
     }
     playerStageLoading = loadPlayerText().then(() => new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-stage.js?v=2446a624"; s.dataset.sakinaPlayerStage = "1";
+      s.src = "/player-stage.js?v=d6083ccb"; s.dataset.sakinaPlayerStage = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     })).catch(() => { playerStageLoading = null; toast("تعذّر فتح وضع العرض"); });
@@ -2089,7 +2089,7 @@ $$("#v-ruqyah .seg button").forEach(tb => tb.onclick = () => {
 
 /* quran font + size */
 let qFont = false;
-function loadQuranFont() { if (qFont) return; qFont = true; const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/fonts.css?v=c11a1a74"; document.head.appendChild(l); }
+function loadQuranFont() { if (qFont) return; qFont = true; const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/fonts.css?v=efaedff8"; document.head.appendChild(l); }
 let qs = store.get("qs", 1.7);
 const setQs = v => { qs = Math.min(2.6, Math.max(1.2, v)); document.documentElement.style.setProperty("--qs", qs); store.set("qs", qs); };
 setQs(qs);
@@ -2179,7 +2179,7 @@ let verseCardP = null;
 function verseCard() {
   if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
   return verseCardP || (verseCardP = new Promise((res, rej) => {
-    const t = document.createElement("script"); t.src = "/verse-card.js?v=7c897bd1"; t.async = true;
+    const t = document.createElement("script"); t.src = "/verse-card.js?v=3cac7f61"; t.async = true;
     t.onload = () => window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card"));
     t.onerror = () => { verseCardP = null; rej(new Error("card")); };
     document.head.appendChild(t);
@@ -2349,7 +2349,9 @@ async function mountMushafPage(host, number, request) {
       const first = {}; svg.querySelectorAll(".ayahPolygon").forEach(pg => { const sv = +pg.getAttribute("surah"), av = +pg.getAttribute("ayah"); if (sv && av && !(first[sv] <= av)) first[sv] = av; });
       const keys = Object.keys(first).map(Number).sort((x, y) => x - y), pick = +readingSelect.value;
       const s0 = first[pick] ? pick : (keys[0] || 999), a0 = first[s0] || 999;
-      if (s0 < 999) store.set("lastRead", { s: s0, a: a0, p: number, t: Date.now() });
+      /* Dec 25 (his question «ايه كمل الملك ٢ دي»): a page only counts as read after a few seconds on it,
+         so opening a surah for a glance doesn't become a «كمّل» on the home page. */
+      clearTimeout(window.__lrT); if (s0 < 999) window.__lrT = setTimeout(() => { if (number === currentPage) store.set("lastRead", { s: s0, a: a0, p: number, t: Date.now() }); }, 12000);
     } catch (_) {}
     requestAnimationFrame(() => { if (number > 2 || !svg.isConnected) return; try {
       const box = svg.getBBox(), pad = Math.max(box.width, box.height) * .04;
@@ -3121,9 +3123,9 @@ window.sakinaApp = {
   suwar: () => SUWAR
 };
 { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=fe898340"; document.head.appendChild(l);
-  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=16a4e538"; t.async = true; document.head.appendChild(t); }
+  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=ef3cd6ac"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=f941b427"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=6395fd84"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=734dca9a"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */

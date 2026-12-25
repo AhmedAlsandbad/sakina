@@ -134,7 +134,7 @@
     var rad = 18 * SK * s + 6;
     var uy = function (py) { return (py - oy) / s; }, ux = function (px) { return (px - ox) / s; };
     YH = uy(bot - rad); H = YH - uy(top + rad); DEPTH = Math.min(10, (rad - 6) / s);
-    var m = 30; X0 = ux(EN ? m : w - m); X1 = ux(EN ? w - m : m);
+    var m = 40; X0 = ux(EN ? m : w - m); X1 = ux(EN ? w - m : m);
     /* The hills start about 164 down the picture; when the band's horizon sits lower, the hills
        move down with it, so the arc never runs behind them. */
     sc.style.setProperty("--hd", Math.max(0, Math.round(YH + 4 - 164)) + "px");
@@ -152,9 +152,12 @@
     else y = YH + DEPTH * Math.sin(Math.min(Math.PI / 2, (g < 0 ? -g : g - 1) * Math.PI / 0.3));
     return [x, y];
   }
+  /* The track and its dots never go below the horizon (his iPhone, Dec 25 21:07: the end dots were half
+     under the hills and the passed stretch ended in the air). The sun itself still sinks under it. */
+  var top = function (y) { return Math.min(y, YH - 7); };
   function line(n0, n1, map) {
     var d = "", steps = 40;
-    for (var i = 0; i <= steps; i++) { var p = map(n0 + (n1 - n0) * i / steps); d += (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }
+    for (var i = 0; i <= steps; i++) { var p = map(n0 + (n1 - n0) * i / steps); d += (i ? "L" : "M") + p[0].toFixed(1) + " " + top(p[1]).toFixed(1); }
     return d;
   }
   /* A sky that changes through the day like the real one (Dec 25, his ask: «الصبح طيور والشمس وشروق
@@ -238,7 +241,7 @@
         var k = c.dataset.p, t = T[k], show = !night ? t != null : (k === "Isha" || k === "Fajr");
         c.style.display = show ? "" : "none"; if (!show) return;
         var q = night ? mapT(k === "Isha" ? I : F + 1440) : mapT(t);
-        c.setAttribute("cx", q[0].toFixed(1)); c.setAttribute("cy", q[1].toFixed(1));
+        c.setAttribute("cx", q[0].toFixed(1)); c.setAttribute("cy", top(q[1]).toFixed(1));
       });
       var qs = arc.querySelector(".arc-qiyam");
       if (night) { var third = F + 1440 - (F + 1440 - M) / 3, qq = mapT(third); qs.setAttribute("transform", "translate(" + qq[0].toFixed(1) + " " + qq[1].toFixed(1) + ")"); }
@@ -329,14 +332,15 @@
       var inKahf = lr && lr.s === 18 && lr.a > 1 && lr.a < 110 && Date.now() - (lr.t || 0) < 2 * 864e5;
       var base = EN ? "/en/surahs/al-kahf/" : "/surahs/al-kahf/";
       a.setAttribute("href", base + (inKahf ? "#ayah-" + lr.a : ""));
-      setLabel(a, EN ? (inKahf ? "Continue al-Kahf " + lr.a : "Surah al-Kahf") : (inKahf ? "كمّل الكهف " + ard(lr.a) : "سورة الكهف"),
+      setLabel(a, EN ? (inKahf ? "Al-Kahf · ayah " + lr.a : "Surah al-Kahf") : (inKahf ? "كمّل الكهف · آية " + ard(lr.a) : "سورة الكهف"),
         EN ? (inKahf ? "Continue Surah al-Kahf from ayah " + lr.a : "Read Surah al-Kahf") : (inKahf ? "كمّل سورة الكهف من الآية " + ard(lr.a) : "اقرأ سورة الكهف"));
       return;
     }
     if (a.getAttribute("href") !== a.dataset.href0) a.setAttribute("href", a.dataset.href0);
     if (!lr || !lr.s || Date.now() - (lr.t || 0) > 30 * 864e5) { setLabel(a, EN ? "Open the Quran" : "افتح المصحف", ""); return; }
     var name = (window.sakinaSurahName && window.sakinaSurahName(lr.s)) || "";
-    var label = EN ? "Continue reading" : (name ? "كمّل " + name + (lr.a > 1 ? " " + ard(lr.a) : "") : "كمّل القراءة");
+    /* Dec 25 (his question «ايه كمل الملك ٢ دي»): say what the number is, «كمّل الملك · آية ٢». */
+    var label = EN ? "Continue reading" : (name ? "كمّل " + name + (lr.a > 1 ? " · آية " + ard(lr.a) : "") : "كمّل القراءة");
     setLabel(a, label, EN ? "Continue reading where you stopped" : (name ? "كمّل سورة " + name + (lr.a > 1 ? " من الآية " + ard(lr.a) : "") : "كمّل القراءة"));
   }
   function setLabel(a, label, aria) {
