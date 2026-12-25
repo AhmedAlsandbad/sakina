@@ -514,7 +514,7 @@
     var w = sc.clientWidth, h = sc.clientHeight; if (!w || !h) return;
     var s = Math.max(w / 400, h / 260), ox = (w - 400 * s) / 2, oy = h - 260 * s, r = sc.getBoundingClientRect();
     var wide = window.innerWidth > 760, acts = sc.querySelector(".scene-acts");
-    var py = wide ? 44 : (acts ? acts.getBoundingClientRect().bottom - r.top + 24 : h * 0.34), px = EN ? w : 0, k = wide ? 1.3 : 1;
+    var py = wide ? 44 : (acts ? acts.getBoundingClientRect().bottom - r.top + 24 : h * 0.34), px = EN ? w : 0, k = wide ? 1.3 : 1.15;
     var f = k / s;
     lifeEl.setAttribute("transform", "translate(" + ((px - ox) / s).toFixed(1) + " " + ((py - oy) / s).toFixed(1) + ") scale(" + (EN ? -f : f).toFixed(4) + " " + f.toFixed(4) + ")");
     /* the mist follows the horizon the arc was fitted to */
