@@ -3052,7 +3052,7 @@
     "footer": "footer-6",
     "dock": true
    },
-   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">الإذاعات</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>إذاعات القرآن الكريم بث مباشر</h1><p>اختر محطة للاستماع إلى إذاعة القرآن الكريم بثًا مباشرًا من القاهرة أو الرياض أو أبوظبي أو الشارقة أو مكة المكرمة أو مسقط أو تونس، أو افتح إذاعة الرقية الشرعية.</p></div>\n<div class=\"grid\">\n\n<div class=\"card station-card\"><a href=\"/radio/cairo/\"><b>إذاعة القرآن الكريم من القاهرة</b><small>البث المباشر من مصر، وترددها في القاهرة الكبرى <bdi dir=\"ltr\">98.2 FM</bdi>.</small></a><button class=\"station-play\" type=\"button\" data-play-stream=\"https://stream.radiojar.com/8s5u5tpdtwzuv\" aria-pressed=\"false\" aria-label=\"تشغيل إذاعة القرآن الكريم من القاهرة\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5.5v13l11-6.5z\"/></svg></button></div>\n<div class=\"card station-card\"><a href=\"/radio/makkah/\"><b>تلاوات القرآن الكريم متواصلة</b><small>تلاوات قرآنية على مدار الساعة.</small></a><button class=\"station-play\" type=\"button\" data-play-stream=\"https://edge.mixlr.com/channel/rwumx\" aria-pressed=\"false\" aria-label=\"تشغيل تلاوات القرآن الكريم متواصلة\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5.5v13l11-6.5z\"/></svg></button></div><div class=\"card station-card\"><a href=\"/radio/sharjah/\"><b>إذاعة القرآن الكريم من الشارقة</b><small>بث مباشر وبرامج في علوم القرآن والتلاوة.</small></a><button class=\"station-play\" type=\"button\" data-play-stream=\"https://l3.itworkscdn.net/smcquranlive/quranradiolive/icecast.audio\" aria-pressed=\"false\" aria-label=\"تشغيل إذاعة القرآن الكريم من الشارقة\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5.5v13l11-6.5z\"/></svg></button></div>\n<div class=\"card station-card\"><a href=\"/radio/riyadh/\"><b>إذاعة القرآن الكريم السعودية</b><small>البث السعودي للقرآن الكريم، تلاوات وبرامج على مدار الساعة.</small></a><button class=\"station-play\" type=\"button\" data-play-stream=\"https://stream.radiojar.com/0tpy1h0kxtzuv\" aria-pressed=\"false\" aria-label=\"تشغيل إذاعة القرآن الكريم السعودية\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5.5v13l11-6.5z\"/></svg></button></div>\n<div class=\"card station-card\"><a href=\"/radio/ruqyah/\"><b>إذاعة الرقية الشرعية</b><small>استماع متواصل للرقية الشرعية.</small></a><button class=\"station-play\" type=\"button\" data-play-stream=\"https://backup.qurango.net/radio/roqiah\" aria-pressed=\"false\" aria-label=\"تشغيل إذاعة الرقية الشرعية\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5.5v13l11-6.5z\"/></svg></button></div>\n<div class=\"card station-card\"><a href=\"/?station=abudhabi#radio\"><b>إذاعة القرآن الكريم من أبوظبي</b><small>بث مباشر من أبوظبي، 98.1 FM، وتُسمع في دبي على 88.2 FM.</small></a><button class=\"station-play\" type=\"button\" data-play-stream=\"https://admn-radio-cdn-lb.starzplayarabia.com/out/v1/admn_radio_enc/quran/quran_hls_nd/index.m3u8\" aria-pressed=\"false\" aria-label=\"تشغيل إذاعة القرآن الكريم من أبوظبي\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5.5v13l11-6.5z\"/></svg></button></div><div class=\"card station-card\"><a href=\"/?station=mecca#radio\"><b>إذاعة القرآن الكريم من مكة المكرمة</b><small>بث مباشر من مكة المكرمة.</small></a><button class=\"station-play\" type=\"button\" data-play-stream=\"https://stream.radiojar.com/4wqre23fytzuv\" aria-pressed=\"false\" aria-label=\"تشغيل إذاعة القرآن الكريم من مكة المكرمة\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5.5v13l11-6.5z\"/></svg></button></div><div class=\"card station-card\"><a href=\"/?station=oman#radio\"><b>إذاعة القرآن الكريم من سلطنة عُمان</b><small>بث مباشر من مسقط.</small></a><button class=\"station-play\" type=\"button\" data-play-stream=\"https://partwota.cdn.mgmlcdn.com/quranrdoorg/quranrdo.stream_aac/chunklist.m3u8\" aria-pressed=\"false\" aria-label=\"تشغيل إذاعة القرآن الكريم من سلطنة عُمان\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5.5v13l11-6.5z\"/></svg></button></div><div class=\"card station-card\"><a href=\"/?station=zitouna#radio\"><b>إذاعة الزيتونة للقرآن الكريم</b><small>بث مباشر من تونس.</small></a><button class=\"station-play\" type=\"button\" data-play-stream=\"https://radio.radiotunisienne.tn/radiozaitouna\" aria-pressed=\"false\" aria-label=\"تشغيل إذاعة الزيتونة للقرآن الكريم\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5.5v13l11-6.5z\"/></svg></button></div></div>\n<section class=\"box\"><h2>القرآن الكريم والاستماع</h2><p>للاستماع إلى سور محددة أو اختيار قارئ، استخدم صفحات السور والقراء.</p><p><a href=\"/quran/\">القرآن الكريم</a> · <a href=\"/reciters/\">القراء</a> · <a href=\"/surahs/\">السور</a></p></section>\n<section class=\"box\"><h2>أسئلة شائعة عن إذاعات القرآن الكريم</h2>\n<h3>هل إذاعات القرآن الكريم هنا بث مباشر؟</h3>\n<p>نعم، كل محطة في هذه الصفحة تستخدم رابط البث الحي الخاص بها، ويبدأ التشغيل عند الضغط على زر التشغيل.</p>\n<h3>كيف أستمع إلى إذاعة القرآن الكريم من القاهرة؟</h3>\n<p>افتح صفحة <a href=\"/radio/cairo/\">إذاعة القرآن الكريم من القاهرة</a> واضغط تشغيل، أو استمع عبر تردد <bdi dir=\"ltr\">98.2 FM</bdi> في القاهرة الكبرى.</p>\n<h3>هل أحتاج إلى تثبيت تطبيق للاستماع؟</h3>\n<p>لا، الاستماع يعمل من المتصفح مباشرة، ويمكنك أيضًا تثبيت موقع سكينة على هاتفك كتطبيق من زر التثبيت في الصفحة الرئيسية.</p></section>\n</article>\n<div class=\"cta\"><div><b>كل الإذاعات في مشغل سكينة</b><span>تشغيل مباشر مع مؤقت نوم وتحكم سهل</span></div><a class=\"chip primary\" href=\"/#radio\">افتح سكينة</a></div>\n</main>\n",
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">الإذاعات</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>إذاعات القرآن الكريم بث مباشر</h1><p>اختر محطة للاستماع إلى إذاعة القرآن الكريم بثًا مباشرًا من القاهرة أو الرياض أو أبوظبي أو الشارقة أو مكة المكرمة أو مسقط أو تونس، أو افتح إذاعة الرقية الشرعية.</p></div>\n<div class=\"grid\">\n\n<div class=\"card station-card\"><a href=\"/radio/cairo/\"><b>إذاعة القرآن الكريم من القاهرة</b><small>البث المباشر من مصر، وترددها في القاهرة الكبرى <bdi dir=\"ltr\">98.2 FM</bdi>.</small></a><button class=\"station-play\" type=\"button\" data-play-stream=\"https://stream.radiojar.com/8s5u5tpdtwzuv\" aria-pressed=\"false\" aria-label=\"تشغيل إذاعة القرآن الكريم من القاهرة\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5.5v13l11-6.5z\"/></svg></button></div>\n<div class=\"card station-card\"><a href=\"/radio/makkah/\"><b>تلاوات القرآن الكريم متواصلة</b><small>تلاوات قرآنية على مدار الساعة.</small></a><button class=\"station-play\" type=\"button\" data-play-stream=\"https://edge.mixlr.com/channel/rwumx\" aria-pressed=\"false\" aria-label=\"تشغيل تلاوات القرآن الكريم متواصلة\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5.5v13l11-6.5z\"/></svg></button></div><div class=\"card station-card\"><a href=\"/radio/sharjah/\"><b>إذاعة القرآن الكريم من الشارقة</b><small>بث مباشر وبرامج في علوم القرآن والتلاوة.</small></a><button class=\"station-play\" type=\"button\" data-play-stream=\"https://l3.itworkscdn.net/smcquranlive/quranradiolive/icecast.audio\" aria-pressed=\"false\" aria-label=\"تشغيل إذاعة القرآن الكريم من الشارقة\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5.5v13l11-6.5z\"/></svg></button></div>\n<div class=\"card station-card\"><a href=\"/radio/riyadh/\"><b>إذاعة القرآن الكريم السعودية</b><small>البث السعودي للقرآن الكريم، تلاوات وبرامج على مدار الساعة.</small></a><button class=\"station-play\" type=\"button\" data-play-stream=\"https://stream.radiojar.com/0tpy1h0kxtzuv\" aria-pressed=\"false\" aria-label=\"تشغيل إذاعة القرآن الكريم السعودية\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5.5v13l11-6.5z\"/></svg></button></div>\n<div class=\"card station-card\"><a href=\"/radio/ruqyah/\"><b>إذاعة الرقية الشرعية</b><small>استماع متواصل للرقية الشرعية.</small></a><button class=\"station-play\" type=\"button\" data-play-stream=\"https://backup.qurango.net/radio/roqiah\" aria-pressed=\"false\" aria-label=\"تشغيل إذاعة الرقية الشرعية\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5.5v13l11-6.5z\"/></svg></button></div>\n<div class=\"card station-card\"><a href=\"/radio/abu-dhabi/\"><b>إذاعة القرآن الكريم من أبوظبي</b><small>بث مباشر من أبوظبي، 98.1 FM، وتُسمع في دبي على 88.2 FM.</small></a><button class=\"station-play\" type=\"button\" data-play-stream=\"https://admn-radio-cdn-lb.starzplayarabia.com/out/v1/admn_radio_enc/quran/quran_hls_nd/index.m3u8\" aria-pressed=\"false\" aria-label=\"تشغيل إذاعة القرآن الكريم من أبوظبي\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5.5v13l11-6.5z\"/></svg></button></div><div class=\"card station-card\"><a href=\"/radio/makkah-live/\"><b>إذاعة القرآن الكريم من مكة المكرمة</b><small>بث مباشر من مكة المكرمة.</small></a><button class=\"station-play\" type=\"button\" data-play-stream=\"https://stream.radiojar.com/4wqre23fytzuv\" aria-pressed=\"false\" aria-label=\"تشغيل إذاعة القرآن الكريم من مكة المكرمة\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5.5v13l11-6.5z\"/></svg></button></div><div class=\"card station-card\"><a href=\"/radio/oman/\"><b>إذاعة القرآن الكريم من سلطنة عُمان</b><small>بث مباشر من مسقط.</small></a><button class=\"station-play\" type=\"button\" data-play-stream=\"https://partwota.cdn.mgmlcdn.com/quranrdoorg/quranrdo.stream_aac/chunklist.m3u8\" aria-pressed=\"false\" aria-label=\"تشغيل إذاعة القرآن الكريم من سلطنة عُمان\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5.5v13l11-6.5z\"/></svg></button></div><div class=\"card station-card\"><a href=\"/radio/zitouna/\"><b>إذاعة الزيتونة للقرآن الكريم</b><small>بث مباشر من تونس.</small></a><button class=\"station-play\" type=\"button\" data-play-stream=\"https://radio.radiotunisienne.tn/radiozaitouna\" aria-pressed=\"false\" aria-label=\"تشغيل إذاعة الزيتونة للقرآن الكريم\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5.5v13l11-6.5z\"/></svg></button></div></div>\n<section class=\"box\"><h2>القرآن الكريم والاستماع</h2><p>للاستماع إلى سور محددة أو اختيار قارئ، استخدم صفحات السور والقراء.</p><p><a href=\"/quran/\">القرآن الكريم</a> · <a href=\"/reciters/\">القراء</a> · <a href=\"/surahs/\">السور</a></p></section>\n<section class=\"box\"><h2>أسئلة شائعة عن إذاعات القرآن الكريم</h2>\n<h3>هل إذاعات القرآن الكريم هنا بث مباشر؟</h3>\n<p>نعم، كل محطة في هذه الصفحة تستخدم رابط البث الحي الخاص بها، ويبدأ التشغيل عند الضغط على زر التشغيل.</p>\n<h3>كيف أستمع إلى إذاعة القرآن الكريم من القاهرة؟</h3>\n<p>افتح صفحة <a href=\"/radio/cairo/\">إذاعة القرآن الكريم من القاهرة</a> واضغط تشغيل، أو استمع عبر تردد <bdi dir=\"ltr\">98.2 FM</bdi> في القاهرة الكبرى.</p>\n<h3>هل أحتاج إلى تثبيت تطبيق للاستماع؟</h3>\n<p>لا، الاستماع يعمل من المتصفح مباشرة، ويمكنك أيضًا تثبيت موقع سكينة على هاتفك كتطبيق من زر التثبيت في الصفحة الرئيسية.</p></section>\n</article>\n<div class=\"cta\"><div><b>كل الإذاعات في مشغل سكينة</b><span>تشغيل مباشر مع مؤقت نوم وتحكم سهل</span></div><a class=\"chip primary\" href=\"/#radio\">افتح سكينة</a></div>\n</main>\n",
    "sitemap": {
     "order": 55,
     "lastmod": "2026-12-22",
@@ -3140,7 +3140,7 @@
     "footer": "footer-7",
     "dock": true
    },
-   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/radio/\">الإذاعات</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">تلاوات متواصلة</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>تلاوات القرآن الكريم متواصلة</h1><p>تلاوات قرآنية متواصلة على مدار الساعة. لا يبدأ تحميل الصوت مسبقًا، ويبدأ الاتصال فقط عند الضغط على تشغيل.</p></div><p>تناسب هذه المحطة الاستماع الطويل أثناء العمل أو المذاكرة أو قبل النوم، ويمكنك ضبط مؤقت النوم من مشغل سكينة ليتوقف التشغيل تلقائيًا. وإذا كنت تبحث عن البث الرسمي لإذاعات القرآن الكريم فجرّب إذاعة القاهرة أو الإذاعة السعودية أو إذاعة الشارقة من الروابط أسفل الصفحة.</p>\n<section class=\"box\"><h2>استمع إلى التلاوات المتواصلة</h2><audio controls preload=\"none\" playsinline style=\"width:100%\" src=\"https://edge.mixlr.com/channel/rwumx\"></audio><p class=\"note\">قد يتوقف التشغيل مؤقتًا إذا تغيّر مصدر المحطة أو حدث انقطاع خارجي.</p></section>\n<section class=\"box\"><h2>استماع القرآن الكريم</h2><p>يمكنك أيضًا الاستماع إلى سور القرآن بأصوات عدد من القراء، أو الانتقال إلى بقية إذاعات القرآن داخل سكينة.</p><p><a href=\"/radio/\">كل إذاعات القرآن</a> · <a href=\"/surahs/\">سور القرآن</a> · <a href=\"/reciters/\">قراء القرآن</a></p></section>\n<section class=\"box\"><h2>إذاعات أخرى</h2><p><a href=\"/radio/riyadh/\">إذاعة القرآن الكريم السعودية</a> · <a href=\"/radio/cairo/\">إذاعة القرآن الكريم من القاهرة</a> · <a href=\"/radio/sharjah/\">إذاعة القرآن الكريم من الشارقة</a></p></section>\n</article>\n<div class=\"cta\"><div><b>استمع داخل مشغل سكينة</b><span>إذاعات القرآن والتلاوات في مكان واحد</span></div><a class=\"chip primary\" href=\"/#radio\">افتح الإذاعات</a></div>\n</main>\n",
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/radio/\">الإذاعات</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">تلاوات متواصلة</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>تلاوات القرآن الكريم متواصلة</h1><p>تلاوات قرآنية متواصلة على مدار الساعة. لا يبدأ تحميل الصوت مسبقًا، ويبدأ الاتصال فقط عند الضغط على تشغيل. تبحث عن <a href=\"/radio/makkah-live/\">إذاعة القرآن الكريم من مكة المكرمة</a>؟ لها صفحتها الخاصة.</p></div><p>تناسب هذه المحطة الاستماع الطويل أثناء العمل أو المذاكرة أو قبل النوم، ويمكنك ضبط مؤقت النوم من مشغل سكينة ليتوقف التشغيل تلقائيًا. وإذا كنت تبحث عن البث الرسمي لإذاعات القرآن الكريم فجرّب إذاعة القاهرة أو الإذاعة السعودية أو إذاعة الشارقة من الروابط أسفل الصفحة.</p>\n<section class=\"box\"><h2>استمع إلى التلاوات المتواصلة</h2><audio controls preload=\"none\" playsinline style=\"width:100%\" src=\"https://edge.mixlr.com/channel/rwumx\"></audio><p class=\"note\">قد يتوقف التشغيل مؤقتًا إذا تغيّر مصدر المحطة أو حدث انقطاع خارجي.</p></section>\n<section class=\"box\"><h2>استماع القرآن الكريم</h2><p>يمكنك أيضًا الاستماع إلى سور القرآن بأصوات عدد من القراء، أو الانتقال إلى بقية إذاعات القرآن داخل سكينة.</p><p><a href=\"/radio/\">كل إذاعات القرآن</a> · <a href=\"/surahs/\">سور القرآن</a> · <a href=\"/reciters/\">قراء القرآن</a></p></section>\n<section class=\"box\"><h2>إذاعات أخرى</h2><p><a href=\"/radio/riyadh/\">إذاعة القرآن الكريم السعودية</a> · <a href=\"/radio/cairo/\">إذاعة القرآن الكريم من القاهرة</a> · <a href=\"/radio/sharjah/\">إذاعة القرآن الكريم من الشارقة</a></p></section>\n</article>\n<div class=\"cta\"><div><b>استمع داخل مشغل سكينة</b><span>إذاعات القرآن والتلاوات في مكان واحد</span></div><a class=\"chip primary\" href=\"/#radio\">افتح الإذاعات</a></div>\n</main>\n",
    "sitemap": {
     "order": 58,
     "lastmod": "2026-12-22",
@@ -3436,6 +3436,242 @@
    "sitemap": {
     "order": 57,
     "lastmod": "2026-12-22",
+    "priority": null
+   }
+  },
+  {
+   "path": "radio/abu-dhabi",
+   "type": "radio-station",
+   "title": "إذاعة القرآن الكريم من أبوظبي بث مباشر 98.1 FM | سكينة قرآن",
+   "description": "استمع إلى إذاعة القرآن الكريم من أبوظبي (الإمارات) بث مباشر على مدار الساعة، تردد 98.1 FM، بتشغيل فوري يكمل في الخلفية ومع قفل الشاشة.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/radio/abu-dhabi/",
+   "og": {
+    "type": "website",
+    "title": "إذاعة القرآن الكريم من أبوظبي بث مباشر 98.1 FM | سكينة قرآن",
+    "description": "استمع إلى إذاعة القرآن الكريم من أبوظبي (الإمارات) بث مباشر على مدار الساعة، تردد 98.1 FM، بتشغيل فوري يكمل في الخلفية ومع قفل الشاشة.",
+    "url": "https://sakinaquran.net/radio/abu-dhabi/",
+    "image": "https://sakinaquran.net/og/radio-abu-dhabi.webp"
+   },
+   "twitter": {
+    "title": "إذاعة القرآن الكريم من أبوظبي بث مباشر 98.1 FM | سكينة قرآن",
+    "description": "استمع إلى إذاعة القرآن الكريم من أبوظبي (الإمارات) بث مباشر على مدار الساعة، تردد 98.1 FM، بتشغيل فوري يكمل في الخلفية ومع قفل الشاشة.",
+    "image": "https://sakinaquran.net/og/radio-abu-dhabi.webp"
+   },
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "إذاعة القرآن الكريم من أبوظبي مباشر",
+      "url": "https://sakinaquran.net/radio/abu-dhabi/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      }
+     },
+     {
+      "@type": "RadioStation",
+      "name": "إذاعة القرآن الكريم من أبوظبي",
+      "areaServed": "الإمارات"
+     }
+    ]
+   },
+   "preconnect": [
+    [
+     "https://admn-radio-cdn-lb.starzplayarabia.com",
+     false
+    ]
+   ],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/radio/\">إذاعات القرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">إذاعة القرآن الكريم من أبوظبي مباشر</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>إذاعة القرآن الكريم من أبوظبي بث مباشر</h1><p>تُبث إذاعة القرآن الكريم من أبوظبي على تردد 98.1 FM، وتُسمع في دبي على تردد 88.2 FM، ويمكنك الاستماع إليها هنا من أي مكان. لا يبدأ تحميل البث إلا عند الضغط على تشغيل.</p></div><div class=\"box\"><h2>استمع إلى إذاعة القرآن الكريم من أبوظبي</h2><div class=\"grid\"><div class=\"card station-card\"><a href=\"/?station=abudhabi#radio\"><b>إذاعة القرآن الكريم من أبوظبي</b><small>افتحها في مشغل سكينة مع مؤقت النوم والمفضلة</small></a><button class=\"station-play\" type=\"button\" data-play-stream=\"https://admn-radio-cdn-lb.starzplayarabia.com/out/v1/admn_radio_enc/quran/quran_hls_nd/index.m3u8\" aria-pressed=\"false\" aria-label=\"تشغيل إذاعة القرآن الكريم من أبوظبي\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5.5v13l11-6.5z\"/></svg></button></div></div><p class=\"note\">البث حي وقد يتأثر مؤقتًا بجودة الاتصال أو بمصدر الإذاعة.</p></div><section class=\"box\"><h2>أسئلة شائعة</h2><h3>هل البث مباشر؟</h3><p>نعم، زر التشغيل في هذه الصفحة يستخدم رابط البث الحي للإذاعة.</p><h3>هل يوجد جدول برامج يومي؟</h3><p>لا نعرض جدولًا يوميًا ثابتًا قد يصبح قديمًا. سنعرضه هنا عندما تتوفر بيانات متجددة.</p><h3>هل يكمل الاستماع مع قفل الشاشة؟</h3><p>نعم، ومن مشغل سكينة يمكنك ضبط مؤقت النوم ليتوقف البث وحده.</p></section><section class=\"box\"><h2>إذاعات أخرى</h2><p><a href=\"/radio/cairo/\">إذاعة القاهرة</a> · <a href=\"/radio/riyadh/\">إذاعة الرياض</a> · <a href=\"/radio/sharjah/\">إذاعة الشارقة</a> · <a href=\"/radio/makkah-live/\">إذاعة مكة المكرمة</a> · <a href=\"/radio/oman/\">إذاعة عُمان</a> · <a href=\"/radio/zitouna/\">إذاعة الزيتونة</a> · <a href=\"/radio/makkah/\">تلاوات متواصلة</a></p><p><a href=\"/radio/\">كل إذاعات القرآن الكريم</a></p></section>\n</article>\n</main>\n",
+   "sitemap": {
+    "order": 58,
+    "lastmod": "2026-12-26",
+    "priority": null
+   }
+  },
+  {
+   "path": "radio/makkah-live",
+   "type": "radio-station",
+   "title": "إذاعة القرآن الكريم من مكة المكرمة بث مباشر | سكينة قرآن",
+   "description": "استمع إلى إذاعة القرآن الكريم من مكة المكرمة (السعودية) بث مباشر على مدار الساعة، بتشغيل فوري يكمل في الخلفية ومع قفل الشاشة.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/radio/makkah-live/",
+   "og": {
+    "type": "website",
+    "title": "إذاعة القرآن الكريم من مكة المكرمة بث مباشر | سكينة قرآن",
+    "description": "استمع إلى إذاعة القرآن الكريم من مكة المكرمة (السعودية) بث مباشر على مدار الساعة، بتشغيل فوري يكمل في الخلفية ومع قفل الشاشة.",
+    "url": "https://sakinaquran.net/radio/makkah-live/",
+    "image": "https://sakinaquran.net/og/radio-makkah-live.webp"
+   },
+   "twitter": {
+    "title": "إذاعة القرآن الكريم من مكة المكرمة بث مباشر | سكينة قرآن",
+    "description": "استمع إلى إذاعة القرآن الكريم من مكة المكرمة (السعودية) بث مباشر على مدار الساعة، بتشغيل فوري يكمل في الخلفية ومع قفل الشاشة.",
+    "image": "https://sakinaquran.net/og/radio-makkah-live.webp"
+   },
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "إذاعة القرآن الكريم من مكة المكرمة مباشر",
+      "url": "https://sakinaquran.net/radio/makkah-live/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      }
+     },
+     {
+      "@type": "RadioStation",
+      "name": "إذاعة القرآن الكريم من مكة المكرمة",
+      "areaServed": "السعودية"
+     }
+    ]
+   },
+   "preconnect": [
+    [
+     "https://stream.radiojar.com",
+     false
+    ]
+   ],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/radio/\">إذاعات القرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">إذاعة القرآن الكريم من مكة المكرمة مباشر</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>إذاعة القرآن الكريم من مكة المكرمة بث مباشر</h1><p>بث مباشر لإذاعة القرآن الكريم من مكة المكرمة على مدار الساعة. وإن كنت تبحث عن تلاوات متواصلة بلا برامج فافتح صفحة التلاوات المتواصلة. لا يبدأ تحميل البث إلا عند الضغط على تشغيل.</p></div><div class=\"box\"><h2>استمع إلى إذاعة القرآن الكريم من مكة المكرمة</h2><div class=\"grid\"><div class=\"card station-card\"><a href=\"/?station=mecca#radio\"><b>إذاعة القرآن الكريم من مكة المكرمة</b><small>افتحها في مشغل سكينة مع مؤقت النوم والمفضلة</small></a><button class=\"station-play\" type=\"button\" data-play-stream=\"https://stream.radiojar.com/4wqre23fytzuv\" aria-pressed=\"false\" aria-label=\"تشغيل إذاعة القرآن الكريم من مكة المكرمة\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5.5v13l11-6.5z\"/></svg></button></div></div><p class=\"note\">البث حي وقد يتأثر مؤقتًا بجودة الاتصال أو بمصدر الإذاعة.</p></div><section class=\"box\"><h2>أسئلة شائعة</h2><h3>هل البث مباشر؟</h3><p>نعم، زر التشغيل في هذه الصفحة يستخدم رابط البث الحي للإذاعة.</p><h3>هل يوجد جدول برامج يومي؟</h3><p>لا نعرض جدولًا يوميًا ثابتًا قد يصبح قديمًا. سنعرضه هنا عندما تتوفر بيانات متجددة.</p><h3>هل يكمل الاستماع مع قفل الشاشة؟</h3><p>نعم، ومن مشغل سكينة يمكنك ضبط مؤقت النوم ليتوقف البث وحده.</p></section><section class=\"box\"><h2>إذاعات أخرى</h2><p><a href=\"/radio/cairo/\">إذاعة القاهرة</a> · <a href=\"/radio/riyadh/\">إذاعة الرياض</a> · <a href=\"/radio/sharjah/\">إذاعة الشارقة</a> · <a href=\"/radio/abu-dhabi/\">إذاعة أبوظبي</a> · <a href=\"/radio/oman/\">إذاعة عُمان</a> · <a href=\"/radio/zitouna/\">إذاعة الزيتونة</a> · <a href=\"/radio/makkah/\">تلاوات متواصلة</a></p><p><a href=\"/radio/\">كل إذاعات القرآن الكريم</a></p></section>\n</article>\n</main>\n",
+   "sitemap": {
+    "order": 59,
+    "lastmod": "2026-12-26",
+    "priority": null
+   }
+  },
+  {
+   "path": "radio/oman",
+   "type": "radio-station",
+   "title": "إذاعة القرآن الكريم من سلطنة عُمان بث مباشر | سكينة قرآن",
+   "description": "استمع إلى إذاعة القرآن الكريم من سلطنة عُمان (عُمان) بث مباشر على مدار الساعة، بتشغيل فوري يكمل في الخلفية ومع قفل الشاشة.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/radio/oman/",
+   "og": {
+    "type": "website",
+    "title": "إذاعة القرآن الكريم من سلطنة عُمان بث مباشر | سكينة قرآن",
+    "description": "استمع إلى إذاعة القرآن الكريم من سلطنة عُمان (عُمان) بث مباشر على مدار الساعة، بتشغيل فوري يكمل في الخلفية ومع قفل الشاشة.",
+    "url": "https://sakinaquran.net/radio/oman/",
+    "image": "https://sakinaquran.net/og/radio-oman.webp"
+   },
+   "twitter": {
+    "title": "إذاعة القرآن الكريم من سلطنة عُمان بث مباشر | سكينة قرآن",
+    "description": "استمع إلى إذاعة القرآن الكريم من سلطنة عُمان (عُمان) بث مباشر على مدار الساعة، بتشغيل فوري يكمل في الخلفية ومع قفل الشاشة.",
+    "image": "https://sakinaquran.net/og/radio-oman.webp"
+   },
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "إذاعة القرآن الكريم من سلطنة عُمان مباشر",
+      "url": "https://sakinaquran.net/radio/oman/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      }
+     },
+     {
+      "@type": "RadioStation",
+      "name": "إذاعة القرآن الكريم من سلطنة عُمان",
+      "areaServed": "عُمان"
+     }
+    ]
+   },
+   "preconnect": [
+    [
+     "https://partwota.cdn.mgmlcdn.com",
+     false
+    ]
+   ],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/radio/\">إذاعات القرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">إذاعة القرآن الكريم من سلطنة عُمان مباشر</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>إذاعة القرآن الكريم من سلطنة عُمان بث مباشر</h1><p>بث مباشر لإذاعة القرآن الكريم من سلطنة عُمان، تستمع إليها هنا من أي مكان. لا يبدأ تحميل البث إلا عند الضغط على تشغيل.</p></div><div class=\"box\"><h2>استمع إلى إذاعة القرآن الكريم من سلطنة عُمان</h2><div class=\"grid\"><div class=\"card station-card\"><a href=\"/?station=oman#radio\"><b>إذاعة القرآن الكريم من سلطنة عُمان</b><small>افتحها في مشغل سكينة مع مؤقت النوم والمفضلة</small></a><button class=\"station-play\" type=\"button\" data-play-stream=\"https://partwota.cdn.mgmlcdn.com/quranrdoorg/quranrdo.stream_aac/chunklist.m3u8\" aria-pressed=\"false\" aria-label=\"تشغيل إذاعة القرآن الكريم من سلطنة عُمان\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5.5v13l11-6.5z\"/></svg></button></div></div><p class=\"note\">البث حي وقد يتأثر مؤقتًا بجودة الاتصال أو بمصدر الإذاعة.</p></div><section class=\"box\"><h2>أسئلة شائعة</h2><h3>هل البث مباشر؟</h3><p>نعم، زر التشغيل في هذه الصفحة يستخدم رابط البث الحي للإذاعة.</p><h3>هل يوجد جدول برامج يومي؟</h3><p>لا نعرض جدولًا يوميًا ثابتًا قد يصبح قديمًا. سنعرضه هنا عندما تتوفر بيانات متجددة.</p><h3>هل يكمل الاستماع مع قفل الشاشة؟</h3><p>نعم، ومن مشغل سكينة يمكنك ضبط مؤقت النوم ليتوقف البث وحده.</p></section><section class=\"box\"><h2>إذاعات أخرى</h2><p><a href=\"/radio/cairo/\">إذاعة القاهرة</a> · <a href=\"/radio/riyadh/\">إذاعة الرياض</a> · <a href=\"/radio/sharjah/\">إذاعة الشارقة</a> · <a href=\"/radio/abu-dhabi/\">إذاعة أبوظبي</a> · <a href=\"/radio/makkah-live/\">إذاعة مكة المكرمة</a> · <a href=\"/radio/zitouna/\">إذاعة الزيتونة</a> · <a href=\"/radio/makkah/\">تلاوات متواصلة</a></p><p><a href=\"/radio/\">كل إذاعات القرآن الكريم</a></p></section>\n</article>\n</main>\n",
+   "sitemap": {
+    "order": 60,
+    "lastmod": "2026-12-26",
+    "priority": null
+   }
+  },
+  {
+   "path": "radio/zitouna",
+   "type": "radio-station",
+   "title": "إذاعة الزيتونة للقرآن الكريم بث مباشر | سكينة قرآن",
+   "description": "استمع إلى إذاعة الزيتونة للقرآن الكريم (تونس) بث مباشر على مدار الساعة، بتشغيل فوري يكمل في الخلفية ومع قفل الشاشة.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/radio/zitouna/",
+   "og": {
+    "type": "website",
+    "title": "إذاعة الزيتونة للقرآن الكريم بث مباشر | سكينة قرآن",
+    "description": "استمع إلى إذاعة الزيتونة للقرآن الكريم (تونس) بث مباشر على مدار الساعة، بتشغيل فوري يكمل في الخلفية ومع قفل الشاشة.",
+    "url": "https://sakinaquran.net/radio/zitouna/",
+    "image": "https://sakinaquran.net/og/radio-zitouna.webp"
+   },
+   "twitter": {
+    "title": "إذاعة الزيتونة للقرآن الكريم بث مباشر | سكينة قرآن",
+    "description": "استمع إلى إذاعة الزيتونة للقرآن الكريم (تونس) بث مباشر على مدار الساعة، بتشغيل فوري يكمل في الخلفية ومع قفل الشاشة.",
+    "image": "https://sakinaquran.net/og/radio-zitouna.webp"
+   },
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "إذاعة الزيتونة للقرآن الكريم مباشر",
+      "url": "https://sakinaquran.net/radio/zitouna/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      }
+     },
+     {
+      "@type": "RadioStation",
+      "name": "إذاعة الزيتونة للقرآن الكريم",
+      "areaServed": "تونس"
+     }
+    ]
+   },
+   "preconnect": [
+    [
+     "https://radio.radiotunisienne.tn",
+     false
+    ]
+   ],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/radio/\">إذاعات القرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">إذاعة الزيتونة للقرآن الكريم مباشر</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>إذاعة الزيتونة للقرآن الكريم بث مباشر</h1><p>بث مباشر لإذاعة الزيتونة للقرآن الكريم من تونس، تستمع إليها هنا من أي مكان. لا يبدأ تحميل البث إلا عند الضغط على تشغيل.</p></div><div class=\"box\"><h2>استمع إلى إذاعة الزيتونة للقرآن الكريم</h2><div class=\"grid\"><div class=\"card station-card\"><a href=\"/?station=zitouna#radio\"><b>إذاعة الزيتونة للقرآن الكريم</b><small>افتحها في مشغل سكينة مع مؤقت النوم والمفضلة</small></a><button class=\"station-play\" type=\"button\" data-play-stream=\"https://radio.radiotunisienne.tn/radiozaitouna\" aria-pressed=\"false\" aria-label=\"تشغيل إذاعة الزيتونة للقرآن الكريم\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5.5v13l11-6.5z\"/></svg></button></div></div><p class=\"note\">البث حي وقد يتأثر مؤقتًا بجودة الاتصال أو بمصدر الإذاعة.</p></div><section class=\"box\"><h2>أسئلة شائعة</h2><h3>هل البث مباشر؟</h3><p>نعم، زر التشغيل في هذه الصفحة يستخدم رابط البث الحي للإذاعة.</p><h3>هل يوجد جدول برامج يومي؟</h3><p>لا نعرض جدولًا يوميًا ثابتًا قد يصبح قديمًا. سنعرضه هنا عندما تتوفر بيانات متجددة.</p><h3>هل يكمل الاستماع مع قفل الشاشة؟</h3><p>نعم، ومن مشغل سكينة يمكنك ضبط مؤقت النوم ليتوقف البث وحده.</p></section><section class=\"box\"><h2>إذاعات أخرى</h2><p><a href=\"/radio/cairo/\">إذاعة القاهرة</a> · <a href=\"/radio/riyadh/\">إذاعة الرياض</a> · <a href=\"/radio/sharjah/\">إذاعة الشارقة</a> · <a href=\"/radio/abu-dhabi/\">إذاعة أبوظبي</a> · <a href=\"/radio/makkah-live/\">إذاعة مكة المكرمة</a> · <a href=\"/radio/oman/\">إذاعة عُمان</a> · <a href=\"/radio/makkah/\">تلاوات متواصلة</a></p><p><a href=\"/radio/\">كل إذاعات القرآن الكريم</a></p></section>\n</article>\n</main>\n",
+   "sitemap": {
+    "order": 61,
+    "lastmod": "2026-12-26",
     "priority": null
    }
   },
