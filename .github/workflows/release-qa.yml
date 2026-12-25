@@ -32,6 +32,18 @@ jobs:
         run: |
           python -m pip install playwright pillow
           python -m playwright install --with-deps chromium firefox webkit
+      - name: Critical CSS with the release layer (first paint matches the final layout)
+        if: always()
+        run: |
+          mkdir -p qa-out
+          python scripts/build_css.py --critical && python scripts/version_assets.py >/dev/null
+          python - <<'PY'
+          import re
+          t=open('index.html',encoding='utf-8').read()
+          m=re.search(r'<style id="sakina-critical">.*?</style>',t,re.S)
+          open('qa-out/critical.html','w',encoding='utf-8').write(m.group(0) if m else '')
+          print('critical bytes', len(m.group(0).encode()) if m else 0)
+          PY
       - name: Content accuracy (Quran text, recitation files, sources, prayer times)
         if: always()
         run: mkdir -p qa-out && python scripts/content_qa.py || true
@@ -72,7 +84,7 @@ jobs:
         if: always()
         run: |
           set -e
-          mkdir -p /tmp/pub && cp -r qa-out/summary.json qa-out/lighthouse.json qa-out/content.json qa-out/sheets /tmp/pub/ 2>/dev/null || true
+          mkdir -p /tmp/pub && cp -r qa-out/summary.json qa-out/lighthouse.json qa-out/content.json qa-out/critical.html qa-out/sheets /tmp/pub/ 2>/dev/null || true
           mkdir -p /tmp/pub/player && cp qa-out/shots/player-*.png /tmp/pub/player/ 2>/dev/null || true
           cd /tmp/pub && git init -q && git checkout -q -b qa-results && git add -A
           git -c user.name="release-qa" -c user.email="release-qa@users.noreply.github.com" commit -qm "QA results ${GITHUB_SHA::7}"
