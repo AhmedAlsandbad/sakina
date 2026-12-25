@@ -1,0 +1,70 @@
+name: Release QA
+
+# Final release pass (Dec 2026): screenshots across widths, themes and prayer-time states,
+# console errors, overflow, layout shift, 200% text, offline, Firefox/WebKit, internal links,
+# and Lighthouse on the release branch. Report only; nothing is deployed.
+on:
+  push:
+    branches: ['release/**']
+  workflow_dispatch:
+    inputs:
+      quick:
+        description: 'Quick run (2 widths, 2 pages)'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: read
+
+jobs:
+  release-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install Playwright and Pillow
+        run: |
+          python -m pip install playwright==1.49.1 pillow
+          python -m playwright install --with-deps chromium firefox webkit
+      - name: Screens and checks
+        run: |
+          python -m http.server 8000 > /tmp/http.log 2>&1 &
+          sleep 2
+          python scripts/release_qa.py --base http://127.0.0.1:8000 --out qa-out ${{ inputs.quick == 'true' && '--quick' || '' }}
+      - name: Lighthouse (mobile and desktop)
+        if: always()
+        run: |
+          export CHROME_PATH=$(python -c "from playwright.sync_api import sync_playwright as s; p=s().start(); print(p.chromium.executable_path); p.stop()")
+          mkdir -p qa-out/lh
+          for u in / /surahs/al-kahf/ /radio/ /adhkar/morning/; do
+            n=$(echo "$u" | tr -c 'a-z0-9\n' '_'); [ "$n" = "_" ] && n=home
+            npx -y lighthouse@12 "http://127.0.0.1:8000$u" --quiet --chrome-flags="--headless=new --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="qa-out/lh/m$n.json" || true
+            npx -y lighthouse@12 "http://127.0.0.1:8000$u" --quiet --preset=desktop --chrome-flags="--headless=new --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="qa-out/lh/d$n.json" || true
+          done
+          python - <<'PY'
+          import json,glob,os
+          out={}
+          for f in sorted(glob.glob('qa-out/lh/*.json')):
+              try:
+                  d=json.load(open(f)); c=d['categories']; a=d['audits']
+                  out[os.path.basename(f)]={k:round((v['score'] or 0)*100) for k,v in c.items()}|{'LCP':a['largest-contentful-paint']['displayValue'],'CLS':a['cumulative-layout-shift']['displayValue'],'TBT':a['total-blocking-time']['displayValue'],
+                    'failing':[k for k,v in a.items() if v.get('score') is not None and v['score']<0.9 and v.get('scoreDisplayMode') in ('binary','numeric')][:25]}
+              except Exception as e: out[os.path.basename(f)]=str(e)
+          json.dump(out,open('qa-out/lighthouse.json','w'),indent=1); print(json.dumps(out,indent=1))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-qa
+          path: |
+            qa-out/summary.json
+            qa-out/report.json
+            qa-out/lighthouse.json
+            qa-out/sheets/
+            qa-out/shots/
