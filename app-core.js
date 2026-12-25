@@ -799,7 +799,7 @@ $("#shBack").onclick = () => { audio.currentTime = Math.max(0, audio.currentTime
 const rate = $("#rate"); rate.value = String(store.get("rate", 1));
 rate.onchange = () => { store.set("rate", +rate.value); if (P.cur && P.cur.kind === "file") audio.playbackRate = +rate.value; };
 const vol = $("#vol"), radioVol = $("#radioVolume"), radioVolBtn = $("#radioVolumeBtn"), radioVolPanel = $("#radioVolumePanel"), radioVolValue = $("#radioVolumeValue");
-const iPhoneVolume = /iPhone|iPod/i.test(navigator.userAgent);
+const iPhoneVolume = /iPhone|iPod|iPad/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 vol.value = store.get("vol", .9); audio.volume = +vol.value;
 function showVolume(value) { const percent = Math.round(value * 100); vol.value = radioVol.value = String(value); radioVolValue.textContent = ard(percent) + "٪"; radioVolBtn.style.setProperty("--radio-angle", (value * 270 - 135) + "deg"); if (!iPhoneVolume) { radioVolBtn.setAttribute("aria-valuenow", String(percent)); radioVolBtn.setAttribute("aria-valuetext", ard(percent) + " بالمئة"); } }
 function setVolume(value) { const v = Math.max(0, Math.min(1, Number(value))); audio.volume = v; store.set("vol", v); showVolume(v); }
@@ -809,7 +809,8 @@ radioVol.oninput = () => setVolume(radioVol.value);
 audio.addEventListener("volumechange", () => { if (!iPhoneVolume) showVolume(audio.volume); });
 if (iPhoneVolume) {
   radioVol.hidden = true; radioVolValue.hidden = true; $("#radioVolumeHint").hidden = false;
-  vol.hidden = true; document.querySelector('label[for="vol"]').textContent = "الصوت من أزرار الآيفون";
+  /* iOS sets the volume from the phone's own buttons only, so the player shows no volume row there */
+  vol.hidden = true; { const vf = vol.closest(".vol-f"); if (vf) vf.hidden = true; }
   radioVolBtn.setAttribute("role", "button"); radioVolBtn.setAttribute("aria-label", "كيفية التحكم في الصوت على الآيفون");
   ["aria-valuemin", "aria-valuemax", "aria-valuenow", "aria-valuetext"].forEach(x => radioVolBtn.removeAttribute(x));
   radioVolBtn.onclick = () => { radioVolPanel.hidden = !radioVolPanel.hidden; };

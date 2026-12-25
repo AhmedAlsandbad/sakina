@@ -3598,3 +3598,8 @@ html body #sheet.sk2 .sakina-history-list{display:grid;gap:6px}
 html body #sheet.sk2 .sakina-history-item{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:52px;padding:8px 14px;border-radius:14px;border:1px solid var(--pl-rule,var(--rule));background:var(--pl-chip,transparent);color:var(--pl-ink,var(--ink));text-align:start;font:inherit}
 html body #sheet.sk2 .sakina-history-item b{font-size:.9375rem;font-weight:600}
 html body #sheet.sk2 .sakina-history-item small{font-size:.8125rem;color:var(--pl-dim,var(--dim))}
+/* iOS: no volume row in the player (the phone's buttons set the volume) */
+html body #sheet.sk2 .sheet-row .vol-f[hidden],html body #sheet.sk2 .sheet-row:has(.vol-f[hidden]){display:none!important}
+/* mini player on a phone: the timer is a 44px icon until a timer is set, so the title has room */
+@media (max-width:430px){html body .capsule #sleepBtn:has(#sleepTxt:empty) .sleep-label{display:none!important}
+html body .capsule #sleepBtn:has(#sleepTxt:empty){min-width:44px;width:44px;padding:0;justify-content:center}}

@@ -151,7 +151,12 @@
     }
     const now = playerNow();
     /* what is playing now is already on screen above, so the list shows the ones before it */
-    const list = read("history", []).filter(item => !(now.item && item.key && now.item.key === item.key));
+    /* matched by key, else by address, else by title and line, so an older saved entry of the same station or surah is left out too */
+    const same = (a, b) => !!(a && b) && ((a.key && b.key) ? a.key === b.key : (a.url && b.url) ? a.url.split("?")[0] === b.url.split("?")[0] : (a.title === b.title && (a.sub || "") === (b.sub || "")));
+    const seen = new Set();
+    const list = read("history", []).filter(item => {
+      if (now.item && (same(item, now.item) || (item.title && item.title === now.item.title && (item.sub || "") === (now.item.sub || "")))) return false;
+      const id = (item.title || "") + "|" + (item.sub || ""); if (seen.has(id)) return false; seen.add(id); return true; });
     const body = box.querySelector(".sakina-history-list"); body.textContent = "";
     list.slice(0, 3).forEach(item => {
       const b = document.createElement("button"); b.type = "button"; b.className = "sakina-history-item";
