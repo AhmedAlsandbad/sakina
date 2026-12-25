@@ -184,9 +184,10 @@ async def ttfa(browser, base):
                   if (!a || !b) return res({{error: 'missing'}});
                   const label = b.getAttribute('aria-label') || b.textContent.trim().slice(0, 60);
                   let busyAt = null; const t0 = performance.now();
-                  const busy = () => {{ const s = document.getElementById('capBtn') || document.getElementById('shPlay');
-                    if (busyAt === null && s && /load|wait|busy/.test(s.className + ' ' + (s.getAttribute('aria-label') || ''))) busyAt = performance.now() - t0; }};
-                  const mo = new MutationObserver(busy); mo.observe(document.body, {{subtree: true, attributes: true, attributeFilter: ['class', 'aria-label', 'aria-busy']}});
+                  /* the player paints html[data-player=loading] the moment it starts connecting */
+                  const busy = () => {{ const st = document.documentElement.dataset.player;
+                    if (busyAt === null && (st === 'loading' || st === 'playing')) busyAt = performance.now() - t0; }};
+                  const mo = new MutationObserver(busy); mo.observe(document.documentElement, {{attributes: true, attributeFilter: ['data-player']}});
                   const done = ok => {{ mo.disconnect(); clearTimeout(to); a.removeEventListener('playing', on); res({{label, ok, ms: Math.round(performance.now() - t0), feedback_ms: busyAt === null ? null : Math.round(busyAt), src: (a.currentSrc || '').split('/')[2] || ''}}); }};
                   const on = () => done(true); a.addEventListener('playing', on);
                   const to = setTimeout(() => done(false), 20000);
