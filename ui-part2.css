@@ -2902,3 +2902,12 @@ main.seo .card>a>.surah-meta{display:block!important;margin:0!important;font-siz
 }
 @keyframes adhSeal{from{opacity:0;transform:scale(.6) rotate(-45deg)}}
 @keyframes adhSealTx{from{opacity:0}}
+/* Day theme: the dark gold ink reads as a brown ball, so the moon's lit part takes a pale moon gold there. */
+[data-theme="light"] .sakina-moon-lit{fill:#e2bd62}
+[data-theme="light"] .sakina-moon-rim{stroke:#b8862b;stroke-opacity:.55}
+[data-theme="light"] .sakina-cd-ring .sakina-moon{filter:none}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme]) .sakina-moon-lit{fill:#e2bd62}
+  :root:not([data-theme]) .sakina-moon-rim{stroke:#b8862b;stroke-opacity:.55}
+  :root:not([data-theme]) .sakina-cd-ring .sakina-moon{filter:none}
+}
