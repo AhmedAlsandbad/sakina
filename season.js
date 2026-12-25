@@ -112,7 +112,7 @@
   /* Dec 25 (design plan): tonight's moon, drawn from the Hijri day. Before Ramadan it is the real moon of
      this month; in Ramadan it is the crescent that grows night by night. Lit side right while waxing. */
   function moon(day, size) {
-    var p = Math.max(0.02, Math.min(0.98, (day - 0.5) / 29.53)) * 2 * Math.PI, k = Math.cos(p), rx = (Math.abs(k) * 20).toFixed(2), wax = p < Math.PI;
+    var p = Math.max(0.06, Math.min(0.94, day / 29.53)) * 2 * Math.PI, k = Math.cos(p), rx = (Math.abs(k) * 20).toFixed(2), wax = p < Math.PI;
     var d = "M24 4A20 20 0 0 " + (wax ? 1 : 0) + " 24 44A" + rx + " 20 0 0 " + (wax ? (k > 0 ? 0 : 1) : (k > 0 ? 1 : 0)) + " 24 4Z";
     return '<svg class="sakina-moon" viewBox="0 0 48 48" width="' + size + '" height="' + size + '" aria-hidden="true">' +
       '<circle class="sakina-moon-dark" cx="24" cy="24" r="20"/><path class="sakina-moon-lit" d="' + d + '"/>' +

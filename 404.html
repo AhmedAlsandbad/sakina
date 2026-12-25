@@ -84,6 +84,6 @@ function norm(t){return String(t||"").replace(/[ً-ٰٟـ]/g,"").replace(/[أإ�
 function load(){if(idx)return Promise.resolve(idx);return Promise.all(pages.map(function(u){return fetch(u).then(function(r){return r.ok?r.text():""}).catch(function(){return""})})).then(function(htmls){var seen={},list=[];htmls.forEach(function(h){var d=new DOMParser().parseFromString(h,"text/html");d.querySelectorAll("main a[href^='/']").forEach(function(a){var href=a.getAttribute("href").split("#")[0],t=(a.querySelector("b,strong,h2,h3")||a).textContent.replace(/\s+/g," ").trim();if(!t||seen[href]||href==="/")return;seen[href]=1;list.push({h:href,t:t,n:norm(t)})})});idx=list;return list})}
 f.addEventListener("submit",function(e){e.preventDefault();var w=norm(q.value).split(" ").filter(Boolean);if(!w.length){q.focus();return}out.textContent="جارٍ البحث…";load().then(function(list){var hits=list.filter(function(x){return w.every(function(k){return (x.n+" "+x.h.toLowerCase()).indexOf(k.toLowerCase())>-1})}).slice(0,12);out.innerHTML="";if(!hits.length){out.textContent="لم أجد نتيجة، جرّب كلمة أخرى أو تصفّح الأقسام بالأسفل.";return}hits.forEach(function(x){var a=document.createElement("a");a.href=x.h;a.textContent=x.t;out.appendChild(a)})})});
 try{var m=location.pathname.split("/").filter(Boolean).pop();if(m&&!/\.html?$/i.test(m))q.value=decodeURIComponent(m).replace(/[-_]+/g," ")}catch(e){}})()</script>
-<script src="/seo.js?v=551baccb" defer></script>
+<script src="/seo.js?v=e885a4c9" defer></script>
 </body>
 </html>
