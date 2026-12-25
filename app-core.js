@@ -1850,6 +1850,11 @@ INIT.quran = async () => {
     const last = store.get("lastRec", null);
     if (deepLink.reciter && RECITERS.some(x => x.id === deepLink.reciter)) {
       openReciter(deepLink.reciter, deepLink.moshaf || undefined);
+      const set = curMoshaf ? deepLink.surahs.filter(x => curMoshaf.list.includes(x)) : [];
+      if (set.length) {
+        const queue = set.map(x => suraItem(curMoshaf, curRec, x));
+        cueDeepLink(queue[0], queue, 0);
+      } else
       if (deepLink.surah && curMoshaf && curMoshaf.list.includes(deepLink.surah)) {
         const queue = curMoshaf.list.map(x => suraItem(curMoshaf, curRec, x));
         const names = {}; curMoshaf.list.forEach(x => names[x] = SUWAR[x]);
@@ -3071,9 +3076,11 @@ const deepLink = (() => {
     reciter: Number(q.get("reciter")) || 0,
     moshaf: Number(q.get("moshaf")) || 0,
     surah: Number(q.get("surah")) || 0,
+    /* a short set of surahs to play in order, e.g. the bedtime pair: ?reciter=123&moshaf=123&surahs=32,67 */
+    surahs: (q.get("surahs") || "").split(",").map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= 114).slice(0, 20),
     t: isFinite(t) && t > 0 && t <= 86400 ? Math.floor(t) : 0
   };
-  link.view = link.reciter || link.surah ? "quran"
+  link.view = link.reciter || link.surah || link.surahs.length ? "quran"
     : link.station || link.radio ? "radio" : "";
   if (link.view) {
     const url = new URL(location.href);

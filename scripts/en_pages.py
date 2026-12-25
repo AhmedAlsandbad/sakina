@@ -1398,10 +1398,10 @@ def build_misc(ctx: Ctx) -> list[dict]:
 
     # Quran before sleep
     sleep_items = [
-        ("/en/surahs/al-mulk/", "Surah Al-Mulk and Surah As-Sajdah",
+        (["/en/surahs/as-sajdah/", "As-Sajdah", "/en/surahs/al-mulk/", "Al-Mulk", "32,67"], "Surah As-Sajdah and Surah Al-Mulk",
          "The Prophet ﷺ would not sleep until he had recited Alif Lam Mim Tanzil (As-Sajdah) and Tabarak "
          "(Al-Mulk).", "Jami at-Tirmidhi 2892, graded sahih by Al-Albani; some scholars question its chain."),
-        ("/en/surahs/al-isra/", "Surah Al-Isra and Surah Az-Zumar",
+        (["/en/surahs/al-isra/", "Al-Isra", "/en/surahs/az-zumar/", "Az-Zumar", "17,39"], "Surah Al-Isra and Surah Az-Zumar",
          "The Prophet ﷺ would not sleep until he had recited Bani Isra'il (Al-Isra) and Az-Zumar.",
          "Jami at-Tirmidhi 2920, graded hasan by At-Tirmidhi and sahih by Al-Albani."),
         ("/en/surahs/al-kafirun/", "Surah Al-Kafirun",
@@ -1409,20 +1409,26 @@ def build_misc(ctx: Ctx) -> list[dict]:
          "from shirk.", "Sunan Abi Dawud 5055, graded sahih by Al-Albani."),
     ]
     verse_items = [
-        ("/en/adhkar/sleep/", "Ayat al-Kursi",
+        ("/en/surahs/al-baqarah/#ayah-255", "Ayat al-Kursi",
          "Whoever recites it on going to bed has a guardian from Allah, and no devil comes near him until morning.",
          "Sahih al-Bukhari 5010."),
-        ("/en/surahs/al-baqarah/", "The last two verses of Surah Al-Baqarah",
+        ("/en/surahs/al-baqarah/#ayah-285", "The last two verses of Surah Al-Baqarah (2:285-286)",
          "Whoever recites the last two verses of Surah Al-Baqarah at night, they will suffice him.",
          "Sahih al-Bukhari 5009 and Sahih Muslim 807."),
-        ("/en/adhkar/sleep/", "Al-Ikhlas, Al-Falaq and An-Nas",
+        (["/en/surahs/al-ikhlas/", "Al-Ikhlas", "/en/surahs/al-falaq/", "Al-Falaq", "/en/surahs/an-nas/", "An-Nas", "112,113,114"], "Al-Ikhlas, Al-Falaq and An-Nas",
          "On going to bed, the Prophet ﷺ would cup his hands, blow into them and recite these three surahs, then "
          "wipe as much of his body as he could, three times.", "Sahih al-Bukhari 5017."),
     ]
 
+    def sleep_head(h, t):
+        # one link per surah, plus one that plays the group in order (Mishary Alafasy, Hafs)
+        if isinstance(h, str):
+            return f'<a href="{h}"><b>{esc(t)}</b></a>'
+        links = " · ".join(f'<a href="{h[i]}">{esc(h[i + 1])}</a>' for i in range(0, len(h) - 1, 2))
+        return f'<b>{esc(t)}</b> · {links} · <a href="/?reciter=123&amp;moshaf=123&amp;surahs={h[-1]}#quran" lang="en">Play {"both" if len(h) == 5 else "them in order"} in the player ▶</a>'
     def sleep_list(items):
         return '<ul class="sleep-list">' + "".join(
-            f'<li><a href="{h}"><b>{esc(t)}</b></a><br>{esc(x)}<br><small class="muted">Source: {esc(s)}</small></li>'
+            f'<li>{sleep_head(h, t)}<br>{esc(x)}<br><small class="muted">Source: {esc(s)}</small></li>'
             for h, t, x, s in items) + "</ul>"
     sleep_page = make_page(
         ctx, path="en/quran-before-sleep", alt="quran-before-sleep",
@@ -1434,8 +1440,10 @@ def build_misc(ctx: Ctx) -> list[dict]:
                "source in the books of hadith, and links to listen to them by well-known reciters with a timer "
                "that stops the recitation after you fall asleep.</p>"),
         body=('<section class="box"><h2>Surahs to recite before sleep</h2>' + sleep_list(sleep_items)
-              + '<p class="muted">Quick links: <a href="/en/surahs/as-sajdah/">Surah As-Sajdah</a> · '
-              '<a href="/en/surahs/az-zumar/">Surah Az-Zumar</a></p></section>'
+              + '<p><a class="btn" href="/?reciter=123&amp;moshaf=123&amp;surahs=32,67,112,113,114#quran">'
+              'Bedtime set: As-Sajdah, Al-Mulk and the last three surahs in order ▶</a></p>'
+              '<p class="muted">Recited by Mishary Alafasy. The player opens in the Arabic app, where you can '
+              'pick another reciter.</p></section>'
               '<section class="box"><h2>Verses and adhkar before sleep</h2>' + sleep_list(verse_items)
               + '<p><a href="/en/adhkar/sleep/">The sleep adhkar in full Arabic text →</a></p></section>'
               '<section class="box"><h2>Listen to the Quran before sleep</h2><p>Pick a surah and a reciter whose '
