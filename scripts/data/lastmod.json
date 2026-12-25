@@ -1669,7 +1669,7 @@
 },
 "en/surahs/al-alaq": {
 "d": "2026-12-25",
-"h": "1625a809f7458b26"
+"h": "791cd69a56b0a0ec"
 },
 "en/surahs/al-anam": {
 "d": "2026-12-25",
@@ -1689,7 +1689,7 @@
 },
 "en/surahs/al-araf": {
 "d": "2026-12-25",
-"h": "cfcd33e7b826beb9"
+"h": "00da6232400d1ef2"
 },
 "en/surahs/al-asr": {
 "d": "2026-12-25",
@@ -1733,7 +1733,7 @@
 },
 "en/surahs/al-furqan": {
 "d": "2026-12-25",
-"h": "d77447eb555513e5"
+"h": "23fbc92837b8f716"
 },
 "en/surahs/al-ghashiyah": {
 "d": "2026-12-25",
@@ -1745,7 +1745,7 @@
 },
 "en/surahs/al-hajj": {
 "d": "2026-12-25",
-"h": "1074fa1b60467734"
+"h": "18f8d77105699af1"
 },
 "en/surahs/al-haqqah": {
 "d": "2026-12-25",
@@ -1781,11 +1781,11 @@
 },
 "en/surahs/al-inshiqaq": {
 "d": "2026-12-25",
-"h": "8231031ebdbe95ce"
+"h": "9366efe2807acb18"
 },
 "en/surahs/al-isra": {
 "d": "2026-12-25",
-"h": "a455a9b116b9d8b3"
+"h": "4b124ebfa4e7aeea"
 },
 "en/surahs/al-jathiyah": {
 "d": "2026-12-25",
@@ -1901,15 +1901,15 @@
 },
 "en/surahs/an-nahl": {
 "d": "2026-12-25",
-"h": "433a04cf21294543"
+"h": "3dcf27cde60ff4dc"
 },
 "en/surahs/an-najm": {
 "d": "2026-12-25",
-"h": "57ed1861f49a2b3e"
+"h": "28326d2c2587c660"
 },
 "en/surahs/an-naml": {
 "d": "2026-12-25",
-"h": "6b84adbe33721f09"
+"h": "c6fd7469d67b3180"
 },
 "en/surahs/an-nas": {
 "d": "2026-12-25",
@@ -1933,7 +1933,7 @@
 },
 "en/surahs/ar-rad": {
 "d": "2026-12-25",
-"h": "517a7101f77258af"
+"h": "15b5f2de0cbcb2ee"
 },
 "en/surahs/ar-rahman": {
 "d": "2026-12-25",
@@ -1953,7 +1953,7 @@
 },
 "en/surahs/as-sajdah": {
 "d": "2026-12-25",
-"h": "8c5fc64ce118e49f"
+"h": "fbaee30ce73d1301"
 },
 "en/surahs/ash-shams": {
 "d": "2026-12-25",
@@ -2025,7 +2025,7 @@
 },
 "en/surahs/fussilat": {
 "d": "2026-12-25",
-"h": "38e03b50a24a1f0f"
+"h": "f46ce0651d5dcadb"
 },
 "en/surahs/ghafir": {
 "d": "2026-12-25",
@@ -2045,7 +2045,7 @@
 },
 "en/surahs/maryam": {
 "d": "2026-12-25",
-"h": "a9925c1d26031689"
+"h": "b43aeb1d60eeefcd"
 },
 "en/surahs/muhammad": {
 "d": "2026-12-25",
@@ -2069,7 +2069,7 @@
 },
 "en/surahs/sad": {
 "d": "2026-12-25",
-"h": "e028e2fa13fcff5f"
+"h": "7104c96d45b1e990"
 },
 "en/surahs/taha": {
 "d": "2026-12-25",
@@ -3429,7 +3429,7 @@
 },
 "surahs/al-alaq": {
 "d": "2026-12-25",
-"h": "69c3bde320100297"
+"h": "9b00ffae4d1238e4"
 },
 "surahs/al-anam": {
 "d": "2026-12-25",
@@ -3449,7 +3449,7 @@
 },
 "surahs/al-araf": {
 "d": "2026-12-25",
-"h": "9e9ea0bb9333420b"
+"h": "b328f260ae606036"
 },
 "surahs/al-asr": {
 "d": "2026-12-25",
@@ -3493,7 +3493,7 @@
 },
 "surahs/al-furqan": {
 "d": "2026-12-25",
-"h": "e3e9c02860547042"
+"h": "ce6925a69e6e839f"
 },
 "surahs/al-ghashiyah": {
 "d": "2026-12-25",
@@ -3505,7 +3505,7 @@
 },
 "surahs/al-hajj": {
 "d": "2026-12-25",
-"h": "85206c5b953c7742"
+"h": "c306c81b4c7e55db"
 },
 "surahs/al-haqqah": {
 "d": "2026-12-25",
@@ -3541,11 +3541,11 @@
 },
 "surahs/al-inshiqaq": {
 "d": "2026-12-25",
-"h": "e02c5112770e40b9"
+"h": "96c356d6e9a04bbd"
 },
 "surahs/al-isra": {
 "d": "2026-12-25",
-"h": "af03ced6766d2e13"
+"h": "752cc05ade745f28"
 },
 "surahs/al-jathiyah": {
 "d": "2026-12-25",
@@ -3661,15 +3661,15 @@
 },
 "surahs/an-nahl": {
 "d": "2026-12-25",
-"h": "16da6c559697f2bd"
+"h": "6c27c4f80ee6ba83"
 },
 "surahs/an-najm": {
 "d": "2026-12-25",
-"h": "fd04fdebc16ffcdc"
+"h": "ad59f348e091f793"
 },
 "surahs/an-naml": {
 "d": "2026-12-25",
-"h": "68bf09c7e70c3c8e"
+"h": "239b7e9113bdf976"
 },
 "surahs/an-nas": {
 "d": "2026-12-25",
@@ -3693,7 +3693,7 @@
 },
 "surahs/ar-rad": {
 "d": "2026-12-25",
-"h": "28686f432b2be961"
+"h": "18880df54f507264"
 },
 "surahs/ar-rahman": {
 "d": "2026-12-25",
@@ -3713,7 +3713,7 @@
 },
 "surahs/as-sajdah": {
 "d": "2026-12-25",
-"h": "fabcbb47826e4da5"
+"h": "bd471504fbbc1e96"
 },
 "surahs/ash-shams": {
 "d": "2026-12-25",
@@ -3785,7 +3785,7 @@
 },
 "surahs/fussilat": {
 "d": "2026-12-25",
-"h": "cda15568c1df4383"
+"h": "2ea342bece1d0a10"
 },
 "surahs/ghafir": {
 "d": "2026-12-25",
@@ -3805,7 +3805,7 @@
 },
 "surahs/maryam": {
 "d": "2026-12-25",
-"h": "a83b605f5de93941"
+"h": "69287f6579b88051"
 },
 "surahs/muhammad": {
 "d": "2026-12-25",
@@ -3829,7 +3829,7 @@
 },
 "surahs/sad": {
 "d": "2026-12-25",
-"h": "bdb8c625939b493f"
+"h": "141e33d79e8c90ad"
 },
 "surahs/taha": {
 "d": "2026-12-25",

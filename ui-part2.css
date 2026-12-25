@@ -2874,3 +2874,7 @@ main.seo .card>a>.surah-meta{display:block!important;margin:0!important;font-siz
   html:not([data-motion="reduce"]) .sakina-cd-ring .sakina-moon-lit{animation:skMoonIn 520ms cubic-bezier(.33,1,.68,1) both;transform-origin:24px 24px}
 }
 @keyframes skMoonIn{from{opacity:0;transform:scale(.94)}}
+/* Dec 25 (design plan): the places of prostration. A small gold eight-point star and the words «موضع سجود»
+   after the ayah number, as old mushafs mark them; the words also tell screen readers. */
+.ayah.sajda .sajda-note{display:inline-flex;align-items:center;gap:4px;margin-inline-start:6px;padding:0 8px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);font-family:"Readex Pro",system-ui,sans-serif;font-size:.72rem;font-weight:600;line-height:1.9;color:var(--gold);vertical-align:middle;white-space:nowrap}
+.ayah.sajda .sajda-note::before{content:"";width:10px;height:10px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='5' width='14' height='14'/%3E%3Crect x='5' y='5' width='14' height='14' transform='rotate(45 12 12)'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='5' width='14' height='14'/%3E%3Crect x='5' y='5' width='14' height='14' transform='rotate(45 12 12)'/%3E%3C/svg%3E") center/contain no-repeat}
