@@ -224,6 +224,11 @@
     sc.style.setProperty("--sx", Math.round(p[0] - cx) + "px");
     sc.style.setProperty("--sy", Math.round(p[1] - cy) + "px");
     sc.style.setProperty("--so", cx + "px " + cy + "px"); sc.style.setProperty("--sk", SK);
+    /* The sun shows only while it is up: it fades in over the minutes around Shurooq and out just after
+       Maghrib, so it never sits peeking over the hills from Fajr to Shurooq or from Maghrib to Isha
+       (Dec 26 check: a pale half disc stayed on the horizon until Isha). */
+    var sv = night ? 0 : n < R - 4 ? 0 : n < R + 4 ? (n - (R - 4)) / 8 : n <= M + 4 ? 1 : n < M + 16 ? 1 - (n - M - 4) / 12 : 0;
+    sc.style.setProperty("--sv", sv.toFixed(2));
     tint(n, F, R, T.Dhuhr != null ? T.Dhuhr : (R + M) / 2, T.Asr != null ? T.Asr : M - 150, M, I);
     buildArc(); if (!arc) return;
     arc.classList.toggle("night", night);
@@ -491,7 +496,9 @@
     var room = function (x0, x1, y) { for (var x = x0; x <= x1; x += 3) if (y > clear(x) - 8) return false; return true; };
     var by, bx2, bend, lim = CT + Hc * .42;
     for (by = top + Math.min(40, (hz - top) * 0.36); by >= lim; by -= 3) {
-      bx2 = Math.min(CR + 44, by > top + 4 ? lb + 30 : lb - 10, 148);
+      /* below the buttons nothing covers the branch, so it may reach past their edge; beside them it
+         stops short of it (Dec 26: on a 390px phone the old limit pushed the bird under «افتح المصحف») */
+      bx2 = Math.min(CR + 44, by > top + 4 ? Math.max(lb + 30, CR + 40) : lb - 10, 148);
       for (; bx2 >= CR + 12; bx2 -= 4) if (room(tx, bx2 + 8, by + 13)) break;
       if (bx2 >= CR + 12) break;
     }
