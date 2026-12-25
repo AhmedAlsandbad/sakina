@@ -40,7 +40,7 @@
   const SURAH_SLUGS = ["al-fatiha","al-baqarah","aal-e-imran","an-nisa","al-maidah","al-anam","al-araf","al-anfal","at-tawba","yunus","hud","yusuf","ar-rad","ibrahim","al-hijr","an-nahl","al-isra","al-kahf","maryam","taha","al-anbiya","al-hajj","al-muminun","an-nur","al-furqan","ash-shuara","an-naml","al-qasas","al-ankabut","ar-rum","luqman","as-sajdah","al-ahzab","saba","fatir","ya-sin","as-saffat","sad","az-zumar","ghafir","fussilat","ash-shura","az-zukhruf","ad-dukhan","al-jathiyah","al-ahqaf","muhammad","al-fath","al-hujurat","qaf","adh-dhariyat","at-tur","an-najm","al-qamar","ar-rahman","al-waqiah","al-hadid","al-mujadila","al-hashr","al-mumtahanah","as-saff","al-jumuah","al-munafiqun","at-taghabun","at-talaq","at-tahrim","al-mulk","al-qalam","al-haqqah","al-maarij","nuh","al-jinn","al-muzzammil","al-muddaththir","al-qiyamah","al-insan","al-mursalat","an-naba","an-naziat","abasa","at-takwir","al-infitar","al-mutaffifin","al-inshiqaq","al-buruj","at-tariq","al-ala","al-ghashiyah","al-fajr","al-balad","ash-shams","al-layl","ad-duha","ash-sharh","at-tin","al-alaq","al-qadr","al-bayyinah","az-zalzalah","al-adiyat","al-qariah","at-takathur","al-asr","al-humazah","al-fil","quraysh","al-maun","al-kawthar","al-kafirun","an-nasr","al-masad","al-ikhlas","al-falaq","an-nas"];
   let verseCardP = null;
   const loadVerseCard = () => window.sakinaVerseCard ? Promise.resolve(window.sakinaVerseCard) : verseCardP || (verseCardP = new Promise((res, rej) => {
-    const t = document.createElement("script"); t.src = "/verse-card.js?v=dfbfc2ca"; t.async = true;
+    const t = document.createElement("script"); t.src = "/verse-card.js?v=26e15794"; t.async = true;
     t.onload = () => window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card"));
     t.onerror = () => { verseCardP = null; rej(new Error("card")); };
     document.head.appendChild(t);
@@ -277,12 +277,14 @@
      before first paint; sizes live in ui-part2.css (html[data-text]). */
   (function () {
     const theme = document.getElementById("themeBtn");
-    if (!theme || document.getElementById("textSizeBtn")) return;
+    const ex = document.getElementById("textSizeBtn");
+    if (!theme || (ex && ex.dataset.wired)) return;
     const en = document.documentElement.lang === "en";
     const SIZES = ["", "lg", "xl"], NAMES = en ? ["normal", "large", "larger"] : ["عادي", "كبير", "أكبر"];
-    const b = document.createElement("button");
+    const b = ex || document.createElement("button");
+    b.dataset.wired = "1";
     b.type = "button"; b.className = "icon-btn ts-btn"; b.id = "textSizeBtn";
-    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M3.5 6.5h10M8.5 6.5v12M14 11.5h7M17.5 11.5v7"/></svg>';
+    if (!ex) b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M3.5 6.5h10M8.5 6.5v12M14 11.5h7M17.5 11.5v7"/></svg>';
     const paint = () => {
       const i = Math.max(0, SIZES.indexOf(document.documentElement.dataset.text || ""));
       b.setAttribute("aria-label", (en ? "Text size: " : "حجم النص: ") + NAMES[i] + (en ? ". Tap to change" : ". اضغط للتغيير"));
@@ -295,7 +297,7 @@
       try { localStorage.setItem("sakina:textSize", JSON.stringify(SIZES[i] || null)); } catch (e) {}
       paint();
     });
-    theme.parentNode.insertBefore(b, theme);
+    if (!ex) theme.parentNode.insertBefore(b, theme);
     paint();
   })();
 
@@ -1036,4 +1038,30 @@
   const hd = document.querySelector("header.top") || document.body;
   const mo = new MutationObserver(swap); mo.observe(hd, { childList: true, subtree: true });
   setTimeout(() => mo.disconnect(), 8000);
+})();
+
+// Ambient loops (sky, smoke, dial, live badges) pause when their section is off-screen or the tab is hidden.
+(function () {
+  var d = document, h = d.documentElement;
+  function vis() { h.classList.toggle("sk-bg", d.hidden); }
+  d.addEventListener("visibilitychange", vis); vis();
+  if (!("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle("sk-off", !e.isIntersecting); }); }, { rootMargin: "64px 0px" });
+  function watch() { d.querySelectorAll(".scene,#hero,#tuner,#stations,.on-air,.sakina-lantern,.stg,.ramadan-hero").forEach(function (el) { if (!el.__skw) { el.__skw = 1; io.observe(el); } }); }
+  watch(); setTimeout(watch, 1500); setTimeout(watch, 5000);
+})();
+
+// One header order on every page (audit M8): reminders, text size, theme, language.
+(function () {
+  var ids = ["shortcutsBtn", "remindersBtn", "textSizeBtn", "themeBtn"];
+  function order() {
+    var theme = document.getElementById("themeBtn"); if (!theme) return;
+    var host = theme.parentNode, lang = host.querySelector(".lang-switch");
+    ids.forEach(function (id) { var el = document.getElementById(id); if (el && el.parentNode === host) host.insertBefore(el, lang || null); });
+  }
+  order();
+  var hd = document.querySelector("header.top"); if (!hd) return;
+  var busy = false, mo = new MutationObserver(function () { if (busy) return; busy = true; order(); setTimeout(function () { busy = false; }, 0); });
+  mo.observe(hd, { childList: true, subtree: true });
+  setTimeout(function () { mo.disconnect(); }, 10000);
 })();

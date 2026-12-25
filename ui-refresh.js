@@ -302,7 +302,7 @@
     ctx.fillStyle = "#c9d8cf";
     ctx.fillText(line, 256, 420);
     ctx.fillStyle = "#e0b45e";
-    ctx.font = '700 24px "Aref Ruqaa", "Readex Pro", Arial, sans-serif';
+    ctx.font = '600 24px "Reem Kufi", "Readex Pro", Arial, sans-serif';
     ctx.fillText("سكينة قرآن", 256, 478);
     try { return canvas.toDataURL("image/png"); } catch (_) { return ""; }
   }
@@ -342,7 +342,7 @@
 
     ctx.textAlign = "center";
     ctx.fillStyle = "#f2d487";
-    ctx.font = '700 30px "Aref Ruqaa", "Readex Pro", Arial, sans-serif';
+    ctx.font = '600 30px "Reem Kufi", "Readex Pro", Arial, sans-serif';
     ctx.fillText("سكينة قرآن", 256, 72);
 
     const type = lockContentType(title, eyebrow);
@@ -792,12 +792,14 @@
      larger for the whole page. Saved as sakina:textSize and applied in <head>
      before first paint; sizes live in ui-part2.css (html[data-text]). */
     const theme = document.getElementById("themeBtn");
-    if (!theme || document.getElementById("textSizeBtn")) return;
+    const ex = document.getElementById("textSizeBtn");
+    if (!theme || (ex && ex.dataset.wired)) return;
     const en = document.documentElement.lang === "en";
     const SIZES = ["", "lg", "xl"], NAMES = en ? ["normal", "large", "larger"] : ["عادي", "كبير", "أكبر"];
-    const b = document.createElement("button");
+    const b = ex || document.createElement("button");
+    b.dataset.wired = "1";
     b.type = "button"; b.className = "icon-btn ts-btn"; b.id = "textSizeBtn";
-    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M3.5 6.5h10M8.5 6.5v12M14 11.5h7M17.5 11.5v7"/></svg>';
+    if (!ex) b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M3.5 6.5h10M8.5 6.5v12M14 11.5h7M17.5 11.5v7"/></svg>';
     const paint = () => {
       const i = Math.max(0, SIZES.indexOf(document.documentElement.dataset.text || ""));
       b.setAttribute("aria-label", (en ? "Text size: " : "حجم النص: ") + NAMES[i] + (en ? ". Tap to change" : ". اضغط للتغيير"));
@@ -810,7 +812,7 @@
       try { localStorage.setItem("sakina:textSize", JSON.stringify(SIZES[i] || null)); } catch (e) {}
       paint();
     });
-    theme.parentNode.insertBefore(b, theme);
+    if (!ex) theme.parentNode.insertBefore(b, theme);
     paint();
   }
 

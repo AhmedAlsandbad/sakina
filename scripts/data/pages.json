@@ -29306,7 +29306,7 @@
    "preconnect": [],
    "head_extra": [],
    "shell": {
-    "header": "header-4",
+    "header": "full",
     "footer": "footer-9",
     "dock": true
    },

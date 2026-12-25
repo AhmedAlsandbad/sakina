@@ -176,7 +176,7 @@ body.mr-immersive .mr.mr-night .mr-stage img{background:#f8f2df}
 .mr-hide-list{display:grid;gap:8px}
 .mr-ayah{display:block;width:100%;text-align:start;font-family:var(--f-body);padding:10px 14px;border:1px solid var(--rule);border-radius:12px;background:transparent;color:var(--ink);cursor:pointer;min-height:44px}
 .mr-ayah small{display:block;color:var(--gold);font-size:.8rem;margin-bottom:4px}
-.mr-ayah span{display:block;font-family:var(--f-quran,var(--f-naskh));font-size:1.35rem;line-height:2;text-align:right;filter:blur(9px);opacity:.55;user-select:none;-webkit-user-select:none;transition:filter .25s ease,opacity .25s ease}
+.mr-ayah span{display:block;font-family:var(--f-quran,var(--f-naskh));font-size:1.35rem;line-height:2;text-align:right;filter:blur(9px);opacity:.55;user-select:none;-webkit-user-select:none;transition:filter var(--t-ui,320ms) ease,opacity var(--t-ui,320ms) ease}
 .mr-ayah.is-shown{border-color:color-mix(in srgb,var(--gold) 55%,var(--rule))}
 .mr-ayah.is-shown span{filter:none;opacity:1;user-select:text;-webkit-user-select:text}
 @media (prefers-reduced-motion:reduce){.mr-ayah span{transition:none}}

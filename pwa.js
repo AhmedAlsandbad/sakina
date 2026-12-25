@@ -210,16 +210,19 @@
   }
   function ensureReminderButton() {
     addStyles();
-    if (document.getElementById("remindersBtn") || document.getElementById("sakinaReminderFab")) return;
-    const btn = document.createElement("button");
+    const ex = document.getElementById("remindersBtn");
+    if ((ex && ex.dataset.wired) || document.getElementById("sakinaReminderFab")) return;
+    const btn = ex || document.createElement("button");
+    btn.dataset.wired = "1";
     btn.id = "remindersBtn";
     btn.type = "button";
     btn.setAttribute("aria-label", T("إعدادات تنبيهات الصلاة والأذكار", "Prayer and adhkar reminder settings"));
     btn.title = T("تنبيهات الصلاة والأذكار", "Prayer and adhkar reminders");
-    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>';
+    if (!ex) btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>';
     btn.addEventListener("click", () => { if (window.SakinaReminders) window.SakinaReminders.showSettings(); else toast(T("جارٍ تحميل إعدادات التنبيهات…", "Loading reminder settings…")); });
     const host = document.querySelector("header .hd, .hd");
-    if (host) {
+    if (ex) btn.className = "icon-btn sakina-reminder-head";
+    else if (host) {
       btn.className = "icon-btn sakina-reminder-head";
       const theme = document.getElementById("themeBtn");
       if (theme && theme.parentNode === host) host.insertBefore(btn, theme); else host.appendChild(btn);

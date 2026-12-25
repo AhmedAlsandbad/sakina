@@ -782,7 +782,7 @@
     if (sheetP) return sheetP;
     sheetP = new Promise(function (res) {
       var l = document.createElement("link"); l.rel = "stylesheet";
-      l.href = "https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&display=swap";
+      l.href = "/fonts.css?v=e633c96f";
       l.onload = res; l.onerror = res; document.head.appendChild(l);
     });
     return sheetP;
