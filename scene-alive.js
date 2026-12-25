@@ -483,9 +483,9 @@
     /* the branch and its bird, drawn in screen pixels and scaled in by placeLife() */
     var tree = el("g", { class: "sc-tree", "aria-hidden": "true" }), sw = el("g", { class: "tr-sway" }, tree);
     el("path", { class: "tr-limb", d: "M-8-6C14-4 34 2 56 3C74 4 92 8 112 16C94 12 74 10 56 9C34 8 14 6-8 6Z" }, sw);
-    el("path", { class: "tr-twig", d: "M40 5C46-4 52-10 62-14M78 8C84 14 88 22 90 30M96 12C102 8 108 6 116 6M20 0C24-6 28-10 34-13" }, sw);
+    el("path", { class: "tr-twig", d: "M40 5C46-4 52-10 62-14M78 8C82 11 85 15 87 19M96 12C102 8 108 6 116 6M20 0C24-6 28-10 34-13" }, sw);
     var lv = el("g", { class: "tr-leaves" }, sw);
-    [[62, -14, -30], [55, -9, -64], [66, -8, 14], [90, 30, 82], [86, 22, 40], [116, 6, 0], [108, 3, -42], [34, -13, -40], [28, -9, -78], [100, 17, 34], [12, 6, 50], [74, 12, 70]].forEach(function (q) {
+    [[62, -14, -30], [55, -9, -64], [66, -8, 14], [87, 19, 70], [83, 13, 30], [116, 6, 0], [108, 3, -42], [34, -13, -40], [28, -9, -78], [100, 17, 34], [12, 6, 50], [74, 12, 70]].forEach(function (q) {
       el("path", { d: "M0 0c3-3.2 8-3.2 11 0c-3 3.2-8 3.2-11 0z", transform: "translate(" + q[0] + " " + q[1] + ") rotate(" + q[2] + ")" }, lv); });
     var fan = el("g", { class: "tr-fanous" }, sw);
     el("path", { class: "tr-twig", d: "M98 14v12" }, fan);
@@ -514,7 +514,7 @@
     var w = sc.clientWidth, h = sc.clientHeight; if (!w || !h) return;
     var s = Math.max(w / 400, h / 260), ox = (w - 400 * s) / 2, oy = h - 260 * s, r = sc.getBoundingClientRect();
     var wide = window.innerWidth > 760, acts = sc.querySelector(".scene-acts");
-    var py = wide ? 44 : (acts ? acts.getBoundingClientRect().bottom - r.top + 24 : h * 0.34), px = EN ? w : 0, k = wide ? 1.3 : 1.15;
+    var py = wide ? 44 : (acts ? acts.getBoundingClientRect().bottom - r.top + 12 : h * 0.34), px = EN ? w : 0, k = wide ? 1.3 : 1.15;
     var f = k / s;
     lifeEl.setAttribute("transform", "translate(" + ((px - ox) / s).toFixed(1) + " " + ((py - oy) / s).toFixed(1) + ") scale(" + (EN ? -f : f).toFixed(4) + " " + f.toFixed(4) + ")");
     /* the mist follows the horizon the arc was fitted to */
