@@ -3376,3 +3376,93 @@ html main.seo .box:has(a[href="/#ruqyah"])>ul>li:last-child{border-bottom:0}
 html main.seo .box:has(a[href="/#ruqyah"])>ul>li::before{border:0;border-radius:0;width:32px;height:32px;background:color-mix(in srgb,var(--gold) 16%,transparent);
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1l3.4 4.6 5.6-1 .9 5.7 5.1 2.6-2.4 5.1 2.4 5.1-5.1 2.6-.9 5.7-5.6-1L16 31l-3.4-4.6-5.6 1-.9-5.7L1 19.1l2.4-5.1L1 8.9l5.1-2.6.9-5.7 5.6 1z'/%3E%3C/svg%3E") center/contain no-repeat;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1l3.4 4.6 5.6-1 .9 5.7 5.1 2.6-2.4 5.1 2.4 5.1-5.1 2.6-.9 5.7-5.6-1L16 31l-3.4-4.6-5.6 1-.9-5.7L1 19.1l2.4-5.1L1 8.9l5.1-2.6.9-5.7 5.6 1z'/%3E%3C/svg%3E") center/contain no-repeat;color:var(--gold)}
+/* The landscape (Dec 25 rebuild, his iPhone 23:19 «المشهد لسا مش كامل» and «يتحركوا وحدهم بدون لمس»):
+   one composed picture drawn by scene-alive.js in screen pixels, under the words and above the sky.
+   Same flat silhouettes as the hills, a gold hairline on the tree, the bird in crisp line art. Every
+   motion runs by itself (no touch), transform and opacity only, paused off-screen, still when reduced. */
+html .scene .scene-body{position:relative;z-index:1}
+html .scene .sc-land{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:0}
+html .scene.has-land .scene-art .ly,html .scene.has-land .scene-art .sc-tree,html .scene.has-land .scene-art .sc-mist{display:none}
+html .scene.has-land .scene-cards::before{display:none}
+.sc-land .ln-h1{fill:var(--h1);transition:fill 1.6s ease}
+.sc-land .ln-h2{fill:var(--h2);transition:fill 1.6s ease}
+.sc-land .ln-h3{fill:var(--h3);transition:fill 1.6s ease}
+.sc-land .ln-far{translate:0 calc(var(--py,0) * -6px)}
+.sc-land .ln-mid{translate:0 calc(var(--py,0) * -3px)}
+.sc-land .ln-tuft{fill:none;stroke:var(--h2);stroke-width:1.2;stroke-linecap:round;opacity:.8}
+.sc-land .ln-trunk,.sc-land .ln-bark,.sc-land .ln-can,.sc-land .ln-leaf,.sc-land .ln-fall{fill:var(--h3);transition:fill 1.6s ease}
+.sc-land .ln-trunk,.sc-land .ln-bark{stroke:rgba(246,207,126,.24);stroke-width:.8}
+.sc-land .ln-limb{fill:none;stroke:var(--h3);stroke-width:4.5;stroke-linecap:round}
+.sc-land .ln-twig{fill:none;stroke:var(--h3);stroke-width:1.8;stroke-linecap:round}
+.sc-land .ln-leaf{stroke:rgba(246,207,126,.22);stroke-width:.6}
+.sc-land .ln-can{stroke:rgba(246,207,126,.16);stroke-width:.7}
+.sc-land .ln-hl{fill:var(--h2);opacity:.42}
+.sc-land .ln-win rect{fill:#ffd88a}
+.sc-land .ln-win{opacity:0;transition:opacity 2.4s cubic-bezier(.33,1,.68,1)}
+.sc-land .ln-adhan{opacity:0;transition:opacity .75s cubic-bezier(.33,1,.68,1)}
+.sc-land .ln-adhan .ad-core{fill:#fff1c8}
+.scene.adhan-now .sc-land .ln-adhan{opacity:1}
+.sc-land .ln-mist{opacity:0;transition:opacity 3s ease}
+.sc-land .ln-fanous{display:none}
+.scene.ramadan-now .sc-land .ln-fanous{display:inline}
+.sc-land .ln-fall{opacity:0}
+/* the bird: cream body, a dark ink line, a gold beak */
+.sc-land .ln-bird .bd{fill:#f3e4c0;stroke:#3a2d20;stroke-opacity:.6;stroke-width:.7;stroke-linejoin:round}
+.sc-land .ln-bird .bl{fill:none;stroke:#3a2d20;stroke-opacity:.55;stroke-width:.7;stroke-linecap:round}
+.sc-land .ln-bird .bk{fill:#e2a649}
+.sc-land .ln-bird .be{fill:#241a10}
+.sc-land .ln-bird .bf{fill:none;stroke:#c19055;stroke-width:.8;stroke-linecap:round}
+.sc-land .ln-bird .bw{fill:none;stroke:#f3e4c0;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sc-land .ln-bird>g{opacity:0;transition:opacity .44s cubic-bezier(.33,1,.68,1)}
+.scene.tb-awake .ln-bird .b-awake,.scene.tb-sleep .ln-bird .b-sleep,.scene.tb-leave .ln-bird .b-fly,.scene.tb-arrive .ln-bird .b-fly{opacity:1}
+.scene-art .moon-halo{opacity:0;transition:opacity 1.6s ease;pointer-events:none}
+.scene.is-night .scene-art .moon-halo{opacity:.9}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) .sc-land .ln-crown>g,html:not([data-motion="reduce"]) .sc-land .ln-branch{transform-box:fill-box;transform-origin:0% 100%}
+  html:not([data-motion="reduce"]) .sc-land .ln-c1{animation:lnRustle 5.2s cubic-bezier(.45,0,.55,1) infinite alternate}
+  html:not([data-motion="reduce"]) .sc-land .ln-c2{animation:lnRustle 6.6s cubic-bezier(.45,0,.55,1) -2.1s infinite alternate-reverse}
+  html:not([data-motion="reduce"]) .sc-land .ln-c3{animation:lnRustle 7.8s cubic-bezier(.45,0,.55,1) -4s infinite alternate}
+  html:not([data-motion="reduce"]) .sc-land .ln-branch{transform-origin:0% 50%;animation:lnSway 7s cubic-bezier(.45,0,.55,1) infinite alternate}
+  html:not([data-motion="reduce"]) .scene.tb-sleep .ln-bird .b-sleep ellipse{transform-box:fill-box;transform-origin:50% 100%;animation:bBreathe 4.6s cubic-bezier(.45,0,.55,1) infinite}
+  html:not([data-motion="reduce"]) .scene.tb-awake .ln-bird .b-head{transform-box:fill-box;transform-origin:20% 90%;animation:lnLook 6.4s cubic-bezier(.45,0,.55,1) infinite}
+  html:not([data-motion="reduce"]) .scene.tb-awake .ln-bird .b-hop{animation:lnHop 8.2s cubic-bezier(.33,1,.68,1) infinite}
+  html:not([data-motion="reduce"]) .scene.tb-awake .ln-bird .b-fly,html:not([data-motion="reduce"]) .ln-bird .bw{transform-box:fill-box;transform-origin:50% 100%}
+  html:not([data-motion="reduce"]) .sc-land .ln-bird .bw{animation:bFlap .24s ease-in-out infinite alternate}
+  html:not([data-motion="reduce"]) .scene.tb-leave .ln-bird .b-fly{animation:bLeave 1.9s cubic-bezier(.32,0,.67,0) forwards}
+  html:not([data-motion="reduce"]) .scene.tb-arrive .ln-bird .b-fly{animation:bArrive 2.3s cubic-bezier(.33,1,.68,1) forwards}
+  html:not([data-motion="reduce"]) .scene.sc-sunup .sc-land .ln-fall{transform-box:fill-box;animation:lnFall 15s cubic-bezier(.45,0,.55,1) 3s infinite}
+  html:not([data-motion="reduce"]) .sc-land .ln-win rect{animation:lnFlicker 5s ease-in-out infinite;animation-delay:var(--wd,0s)}
+  html:not([data-motion="reduce"]) .scene.adhan-now .sc-land .ln-adhan{animation:adGlow 2.6s cubic-bezier(.45,0,.55,1) infinite}
+  html:not([data-motion="reduce"]) .sc-land .ln-mist ellipse{animation:msDrift 28s cubic-bezier(.45,0,.55,1) infinite alternate}
+  html:not([data-motion="reduce"]) .sc-land .ln-mist .ms2{animation-duration:34s;animation-direction:alternate-reverse}
+  html:not([data-motion="reduce"]) .scene.ramadan-now .sc-land .ln-fanous use{transform-box:fill-box;transform-origin:50% 0;animation:trFan 3.4s cubic-bezier(.45,0,.55,1) infinite alternate}
+  html:not([data-motion="reduce"]) .scene.is-night .scene-art .moon-halo{transform-box:fill-box;transform-origin:center;animation:lnHalo 6s cubic-bezier(.45,0,.55,1) infinite alternate}
+}
+.scene.sc-paused .sc-land *{animation-play-state:paused!important}
+@keyframes lnRustle{from{transform:rotate(-.8deg) translateX(-.6px)}to{transform:rotate(.9deg) translateX(.7px)}}
+@keyframes lnSway{from{transform:rotate(-1.1deg)}to{transform:rotate(1.2deg)}}
+@keyframes lnLook{0%,38%{transform:none}44%,62%{transform:rotate(-14deg)}68%,100%{transform:none}}
+@keyframes lnHop{0%,70%{transform:none}74%{transform:translateY(-4px)}78%{transform:none}82%{transform:translateY(-2px)}86%,100%{transform:none}}
+@keyframes lnFall{0%{opacity:0;transform:translate(0,0) rotate(0)}4%{opacity:.95}30%{transform:translate(26px,46px) rotate(140deg)}52%{opacity:.9;transform:translate(10px,96px) rotate(260deg)}62%{opacity:0;transform:translate(34px,124px) rotate(330deg)}100%{opacity:0;transform:translate(34px,124px) rotate(330deg)}}
+@keyframes lnFlicker{0%,100%{opacity:1}46%{opacity:.82}52%{opacity:.96}}
+@keyframes lnHalo{from{opacity:.65;transform:scale(.94)}to{opacity:1;transform:scale(1.06)}}
+/* Sky behind the header in both themes, edge to edge on phones (his iPhone, Paper at 23:27), and
+   less empty ground under the times. */
+@media (max-width:760px){
+  :root:is([data-theme],:not([data-theme])) #v-radio .hub>#hubScene{margin-inline:calc(50% - 50vw)!important;border-radius:0!important;box-shadow:none!important;border:0!important;padding-inline:22px}
+}
+:root.sky-up:is([data-theme],:not([data-theme])) #v-radio .hub>#hubScene{margin-top:calc(-1 * var(--pull))!important;padding-top:calc(var(--pull) + 20px)!important;padding-bottom:28px!important;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 28px),transparent)}
+:root.sky-up:is([data-theme],:not([data-theme])) .radio-basmala{position:relative;z-index:2}
+:root.sky-up[data-theme="light"] .radio-basmala{color:#f0cf86}
+:root.sky-up.at-top[data-theme="light"] body:has(#v-radio:not([hidden])) header.top{background:transparent!important;border-bottom-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+:root.sky-up.at-top[data-theme="light"] body:has(#v-radio:not([hidden])) header.top :is(.icon-btn,.lang-switch){background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,248,236,.28)!important;color:#fff3d6!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+:root.sky-up.at-top[data-theme="light"] body:has(#v-radio:not([hidden])) header.top .logo .logo-wm{color:#f0cf86}
+:root.sky-up.at-top[data-theme="light"] body::before{background:transparent}
+html .scene.has-land .sc-bakhoor{inset:auto!important;left:calc(var(--bkx,60px) - 22px)!important;top:calc(var(--bky,300px) - 118px)!important;height:122px!important;z-index:1}
+html .scene.has-land .sc-bakhoor::after{width:22px!important;height:26px!important;margin-left:-11px!important}
+html .scene.has-land .sc-bakhoor i{height:56px!important;bottom:18px!important}
+/* The sun's soft glow stays inside the open sky on phones (it reached the buttons at noon), and the
+   Ramadan lanterns that hung from the top of the sky give way to the fanous on the branch, since the
+   sky now runs up behind the header. */
+html .scene.arc-fit .scene-art .sun-glow{transform-box:fill-box;transform-origin:center;scale:.7}
+@media (max-width:760px){html .scene.has-land .scene-art .lanterns{display:none}}
