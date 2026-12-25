@@ -2878,3 +2878,14 @@ main.seo .card>a>.surah-meta{display:block!important;margin:0!important;font-siz
    after the ayah number, as old mushafs mark them; the words also tell screen readers. */
 .ayah.sajda .sajda-note{display:inline-flex;align-items:center;gap:4px;margin-inline-start:6px;padding:0 8px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);font-family:"Readex Pro",system-ui,sans-serif;font-size:.72rem;font-weight:600;line-height:1.9;color:var(--gold);vertical-align:middle;white-space:nowrap}
 .ayah.sajda .sajda-note::before{content:"";width:10px;height:10px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='5' width='14' height='14'/%3E%3Crect x='5' y='5' width='14' height='14' transform='rotate(45 12 12)'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='5' width='14' height='14'/%3E%3Crect x='5' y='5' width='14' height='14' transform='rotate(45 12 12)'/%3E%3C/svg%3E") center/contain no-repeat}
+/* Dec 25 (design plan): qibla gilding. When the phone faces the qibla (within 4°) the dial's ring is gilded:
+   a gold stroke runs once around it over 440ms (ease-out) instead of the green success colour, and the card
+   border warms to gold. Static gold under reduced motion. */
+.qb.aligned .qb-ring{stroke:var(--gold)!important;stroke-width:3!important}
+#v-prayer #qiblaCard.aligned{border-color:color-mix(in srgb,var(--gold) 70%,var(--rule))!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 45%,transparent),0 18px 40px -24px color-mix(in srgb,var(--gold) 60%,transparent)!important}
+.qb.aligned .qb-note{color:var(--gold)!important}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) .qb.aligned .qb-ring{stroke-dasharray:1;animation:qbGild 440ms cubic-bezier(.33,1,.68,1) both}
+}
+@keyframes qbGild{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.qb[data-turn="ok"] .qb-note b{color:var(--gold)!important}
