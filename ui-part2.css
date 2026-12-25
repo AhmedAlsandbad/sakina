@@ -3029,7 +3029,7 @@ main.seo .seo-content .count{font-size:var(--ts-cap)}
 /* Dec 25: Ramadan in the home sky (only from the first night of Ramadan, scene-alive.js): tonight's
    real crescent, and a fine garland of small 8-point stars that glimmer one after another. */
 html .scene .sc-garland{display:none}
-html .sakina-ramadan-theme .scene.ramadan-now .sc-garland{display:inline}
+html.sakina-ramadan-theme .scene.ramadan-now .sc-garland{display:inline}
 html .scene .sc-garland .gl-cord{fill:none;stroke:rgba(246,215,154,.45);stroke-width:.7;vector-effect:non-scaling-stroke}
 html .scene .sc-garland .gl-star{fill:#f6d79a;opacity:.9;transform-box:fill-box;transform-origin:center}
 html .scene[data-sky=duha] .sc-garland .gl-star,html .scene[data-sky=day] .sc-garland .gl-star{fill:#c9963a}
