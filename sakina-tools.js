@@ -27,7 +27,7 @@
   var quranP = null;
   function quran() {
     if (!quranP) {
-      quranP = fetch("/quran-text/all.json?v=1")
+      quranP = fetch("/AhmedAlsandbad/sakina/preview-calm-2/quran-text/all.json?v=1")
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then(function (d) {
           if (!d || !Array.isArray(d.ayahs) || d.ayahs.length !== 114 || !Array.isArray(d.names)) throw new Error("bad");
@@ -296,7 +296,7 @@
     var SITE = null, ALIAS = { "ياسين": 36, "يسن": 36, "تبارك": 67, "عم": 78, "عم يتساءلون": 78, "الحمد": 1, "ام الكتاب": 1, "قل هو الله احد": 112, "قل هو الله": 112, "بني اسرائيل": 17, "الدهر": 76, "المعوذتين": 113, "المعوذات": 113, "قل اعوذ برب الناس": 114, "قل اعوذ برب الفلق": 113 };
     function loadSite() {
       if (SITE) return; SITE = [];
-      fetch("/site-index.json").then(function (r) { return r.ok ? r.json() : []; }).then(function (d) {
+      fetch("/AhmedAlsandbad/sakina/preview-calm-2/site-index.json").then(function (r) { return r.ok ? r.json() : []; }).then(function (d) {
         SITE = (d || []).map(function (e) { e.n = normName(e.t + " " + (e.w || "")).replace(/(^| )ال/g, "$1"); return e; });
         if (input && input.value.trim()) live();
       }).catch(function () {});
@@ -917,7 +917,7 @@
     function loadCard() {
       if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
       return new Promise(function (res, rej) {
-        var sc = document.createElement("script"); sc.src = "/verse-card.js?v=3cac7f61"; sc.async = true;
+        var sc = document.createElement("script"); sc.src = "/AhmedAlsandbad/sakina/preview-calm-2/verse-card.js?v=3cac7f61"; sc.async = true;
         sc.onload = function () { window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card")); }; sc.onerror = rej;
         document.head.appendChild(sc);
       });
