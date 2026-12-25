@@ -2370,7 +2370,7 @@ html body footer{position:relative;margin-top:var(--sp-7);padding:var(--sp-6) 0 
   background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--gold) 6%,var(--panel)) 40%);border-top:1px solid color-mix(in srgb,var(--gold) 28%,var(--rule));border-radius:28px 28px 0 0}
 html body footer::before{content:"";position:absolute;top:-6px;left:50%;width:11px;height:11px;margin-left:-5.5px;transform:rotate(45deg);background:var(--gold);border-radius:2px;box-shadow:0 0 0 4px var(--bg,var(--panel))}
 html body footer>.wrap{display:grid;gap:var(--sp-4);justify-items:center;text-align:center}
-html body footer>.wrap::before{content:"";display:block;width:84px;height:66px;background:var(--gold);-webkit-mask:url(/logo-wordmark-night.svg) center/contain no-repeat;mask:url(/logo-wordmark-night.svg) center/contain no-repeat;opacity:.92;pointer-events:none}
+html body footer>.wrap::before{content:"";display:block;width:84px;height:66px;background:var(--gold);-webkit-mask:url(/AhmedAlsandbad/sakina/preview-land-6/logo-wordmark-night.svg) center/contain no-repeat;mask:url(/AhmedAlsandbad/sakina/preview-land-6/logo-wordmark-night.svg) center/contain no-repeat;opacity:.92;pointer-events:none}
 html body footer details{width:100%;max-width:680px}
 html body footer details>summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:44px;padding:0 var(--sp-5);
   border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 30%,var(--rule));background:var(--panel);color:var(--ink);font-weight:600;cursor:pointer}
