@@ -2741,9 +2741,13 @@ document.addEventListener("visibilitychange", () => {
     el.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { clearTimeout(hideT); bar.style.animationPlayState = "paused"; el.classList.add("hold"); } });
     el.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && !el.hidden) { el.classList.remove("hold"); hideT = setTimeout(hide, 2500); } });
   }
+  /* Dec 25 (his iPhone, Paper 23:27): it never covers the home sky and its prayer times, so it waits
+     until the sky has been scrolled away, and slips out if you scroll back up to it. */
+  const heroOn = () => { const hs = document.getElementById("hubScene"); if (!hs || !hs.offsetParent) return false; const r = hs.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+  addEventListener("scroll", () => { if (el && !el.hidden && heroOn()) hide(); }, { passive: true });
   function busy() {
     const a = document.activeElement;
-    return document.hidden || !$("#sheet").hidden || document.querySelector(".st-modal.show, .vc-ov, .first-tips.in, .sakina-pwa-sheet, #sakinaUpdatePrompt") || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== "checkbox");
+    return document.hidden || heroOn() || !$("#sheet").hidden || document.querySelector(".st-modal.show, .vc-ov, .first-tips.in, .sakina-pwa-sheet, #sakinaUpdatePrompt") || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== "checkbox");
   }
   function fill(t) {
     txt.textContent = t;
@@ -3125,7 +3129,7 @@ window.sakinaApp = {
 { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=fe898340"; document.head.appendChild(l);
   const t = document.createElement("script"); t.src = "/sakina-tools.js?v=8d309419"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=d58000d5"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=e1c5904b"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=734dca9a"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */

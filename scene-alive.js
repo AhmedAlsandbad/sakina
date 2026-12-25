@@ -138,8 +138,11 @@
     var rad = 18 * SK * s + 6;
     var uy = function (py) { return (py - oy) / s; }, ux = function (px) { return (px - ox) / s; };
     YH = uy(bot - rad); H = YH - uy(top + rad); DEPTH = Math.min(10, (rad - 6) / s);
-    var m = 40; X0 = ux(EN ? m : w - m); X1 = ux(EN ? w - m : m);
-    if (wide) { var cr = cards.getBoundingClientRect(), cl = cr.left - r.left + 16, crr = cr.right - r.left - 16; X0 = ux(EN ? cl : crr); X1 = ux(EN ? crr : cl); }
+    /* Dec 25 (his iPhone 23:19): the tree stands on the side where the day ends (Isha), so the arc
+       ends short of it there and its last dot never touches the trunk or the leaves. */
+    var m = 40, tm = Math.round(Math.min(124, Math.max(100, w * 0.27)));
+    X0 = ux(EN ? m : w - m); X1 = ux(EN ? w - tm : tm);
+    if (wide) { var cr = cards.getBoundingClientRect(), cl = cr.left - r.left + 16, crr = cr.right - r.left - 16; X0 = ux(EN ? cl : crr); X1 = ux(EN ? Math.min(crr, w - 132) : Math.max(cl, 132)); }
     /* The hills start about 164 down the picture; when the band's horizon sits lower, the hills
        move down with it, so the arc never runs behind them. */
     sc.style.setProperty("--hd", Math.max(0, Math.round(YH + 4 - 164)) + "px");
@@ -445,95 +448,125 @@
      eased out; it all pauses when the sky is off-screen or the tab is hidden; with reduced motion the
      scene is the same picture, standing still. The path of the arc also passes behind the moon now,
      a small gap is cut in it around the moon (his iPhone, Dec 25 22:22). */
-  var lifeEl = null, birdState = "", birdT = 0;
-  function el(tag, attrs, parent) {
-    var e = document.createElementNS(NS, tag);
-    for (var k in attrs) e.setAttribute(k, attrs[k]);
-    if (parent) parent.appendChild(e); return e;
+  /* The landscape (Dec 25, his iPhone at 23:19: «المشهد لسا مش كامل», and «يتحركوا وحدهم بدون لمس»).
+     One composed picture under the sky, drawn in screen pixels so every line stays crisp on a phone:
+     far dunes on the horizon, a middle hill with the mosque, its minaret and three small houses on the
+     skyline (below the arc, never behind the words), the near ground the prayer times stand on, and a
+     whole tree rooted on the side where the day ends, its branch carrying the bird. The arc, the sun
+     and the moon keep the open sky above. Everything moves on its own, nothing waits for a touch: the
+     leaves stir in a breeze, a leaf falls now and then by day, the bird breathes in its sleep and looks
+     about and hops when awake, flies off after Shurooq and comes home before Maghrib, windows light
+     after Maghrib and flicker softly, the minaret lantern glows at each adhan, mist lies on the
+     horizon at Fajr, and in Ramadan a small fanous hangs from the branch. Transform and opacity only;
+     paused off-screen; with reduced motion it is the same picture, standing still. */
+  var land = null, landKey = "", birdState = "", birdT = 0;
+  var r1 = function (v) { return Math.round(v * 10) / 10; };
+  function wave(x0, x1, f) { var d = "", n = 48; for (var i = 0; i <= n; i++) { var x = x0 + (x1 - x0) * i / n; d += (i ? "L" : "M") + r1(x) + " " + r1(f(x)); } return d; }
+  function moonHalo() {
+    if (!sunG || sunG.querySelector(".moon-halo")) return;
+    var defs = art.querySelector("defs"), g = document.createElementNS(NS, "radialGradient");
+    g.setAttribute("id", "scMoonG");
+    [["0", ".5"], [".55", ".16"], ["1", "0"]].forEach(function (q) { var s = document.createElementNS(NS, "stop"); s.setAttribute("offset", q[0]); s.setAttribute("stop-color", "#f6ebcf"); s.setAttribute("stop-opacity", q[1]); g.appendChild(s); });
+    defs.appendChild(g);
+    var c = document.createElementNS(NS, "circle"); c.setAttribute("class", "moon-halo"); c.setAttribute("cx", "101"); c.setAttribute("cy", "119"); c.setAttribute("r", "34"); c.setAttribute("fill", "url(#scMoonG)");
+    sunG.insertBefore(c, sunG.querySelector(".moon"));
   }
-  function buildLife() {
-    if (lifeEl || !art) return;
-    var defs = art.querySelector("defs") || art.insertBefore(document.createElementNS(NS, "defs"), art.firstChild);
-    var mg = el("radialGradient", { id: "scMistG" }, defs);
-    el("stop", { offset: "0", "stop-color": "#fff4e6", "stop-opacity": ".55" }, mg); el("stop", { offset: "1", "stop-color": "#fff4e6", "stop-opacity": "0" }, mg);
-    var ag = el("radialGradient", { id: "scAdhanG" }, defs);
-    el("stop", { offset: "0", "stop-color": "#ffe3a3", "stop-opacity": ".95" }, ag); el("stop", { offset: "1", "stop-color": "#f6cf7e", "stop-opacity": "0" }, ag);
-    var mk2 = el("mask", { id: "scArcMask", maskUnits: "userSpaceOnUse", x: "-200", y: "-200", width: "800", height: "700" }, defs);
-    el("rect", { x: "-200", y: "-200", width: "800", height: "700", fill: "#fff" }, mk2);
-    el("circle", { class: "arc-hole", cx: "-99", cy: "-99", r: "0", fill: "#000" }, mk2);
-    /* mist on the horizon, in front of the far sky and behind the hills */
-    var ly1 = art.querySelector(".ly1");
-    var mist = el("g", { class: "sc-mist", "aria-hidden": "true" });
-    el("ellipse", { class: "ms1", cx: "120", cy: "160", rx: "170", ry: "16", fill: "url(#scMistG)" }, mist);
-    el("ellipse", { class: "ms2", cx: "300", cy: "166", rx: "150", ry: "13", fill: "url(#scMistG)" }, mist);
-    if (ly1) art.insertBefore(mist, ly1); else art.appendChild(mist);
-    /* the minaret's lantern, the mosque's windows and two small houses, on the nearest hills */
-    var ly3 = art.querySelector(".ly3");
-    if (ly3) {
-      el("rect", { class: "h3", x: "262", y: "215", width: "12", height: "10" }, ly3);
-      el("path", { class: "h3", d: "M260.5 215.5 268 210l7.5 5.5z" }, ly3);
-      el("rect", { class: "h3", x: "279", y: "212", width: "10", height: "13" }, ly3);
-      var win = el("g", { class: "sc-win" }, ly3);
-      [[210.2, 216.4], [216.7, 214.6], [223.2, 216.4], [265, 218.4], [269.6, 218.4], [282.2, 215.6], [282.2, 220.2]].forEach(function (q, i) {
-        el("rect", { x: q[0], y: q[1], width: "2.4", height: "3.4", rx: i < 3 ? "1.2" : ".4", style: "--wd:" + (i * 0.37).toFixed(2) + "s" }, win); });
-      var ad = el("g", { class: "sc-adhan" }, ly3);
-      el("circle", { cx: "236", cy: "200", r: "11", fill: "url(#scAdhanG)" }, ad);
-      el("circle", { class: "ad-core", cx: "236", cy: "200", r: "1.3" }, ad);
-    }
-    /* the branch and its bird, drawn in screen pixels and scaled in by placeLife() */
-    var tree = el("g", { class: "sc-tree", "aria-hidden": "true" }), sw = el("g", { class: "tr-sway" }, tree);
-    el("path", { class: "tr-limb", d: "M-8-6C14-4 34 2 56 3C74 4 92 8 112 16C94 12 74 10 56 9C34 8 14 6-8 6Z" }, sw);
-    el("path", { class: "tr-twig", d: "M40 5C46-4 52-10 62-14M78 8C82 11 85 15 87 19M96 12C102 8 108 6 116 6M20 0C24-6 28-10 34-13" }, sw);
-    var lv = el("g", { class: "tr-leaves" }, sw);
-    [[62, -14, -30], [55, -9, -64], [66, -8, 14], [87, 19, 70], [83, 13, 30], [116, 6, 0], [108, 3, -42], [34, -13, -40], [28, -9, -78], [100, 17, 34], [12, 6, 50], [74, 12, 70]].forEach(function (q) {
-      el("path", { d: "M0 0c3-3.2 8-3.2 11 0c-3 3.2-8 3.2-11 0z", transform: "translate(" + q[0] + " " + q[1] + ") rotate(" + q[2] + ")" }, lv); });
-    var fan = el("g", { class: "tr-fanous" }, sw);
-    el("path", { class: "tr-twig", d: "M98 14v12" }, fan);
-    el("use", { href: "#scLan", x: "92", y: "25", width: "12", height: "20" }, fan);
-    var bird = el("g", { class: "tr-bird", transform: "translate(58 3.4)" }, sw);
-    var zz = el("g", { class: "b-sleep" }, bird);
-    el("path", { class: "b-body", d: "M-6-4l-6.5 2.2 5.6 1z" }, zz);
-    el("ellipse", { class: "b-body b-breathe", cx: "0", cy: "-5.4", rx: "7", ry: "6" }, zz);
-    el("circle", { class: "b-body", cx: "4.2", cy: "-9.4", r: "3.6" }, zz);
-    el("path", { class: "b-eye", d: "M3.8-9.8q1.3.9 2.6 0" }, zz);
-    var aw = el("g", { class: "b-awake" }, bird);
-    el("path", { class: "b-body", d: "M-5.6-3.4-13-.6l6.2.2z" }, aw);
-    el("ellipse", { class: "b-body", cx: "-.6", cy: "-5.4", rx: "6.6", ry: "5.2", transform: "rotate(-12 -.6 -5.4)" }, aw);
-    el("circle", { class: "b-body b-head", cx: "4.8", cy: "-11.8", r: "3.4" }, aw);
-    el("path", { class: "b-beak", d: "M8-12.6l3.2.8-3.2.9z" }, aw);
-    el("circle", { class: "b-dot", cx: "5.9", cy: "-12.6", r: ".75" }, aw);
-    el("path", { class: "b-leg", d: "M-1.2 0v-1.6M2 0v-1.6" }, aw);
-    var fly = el("g", { class: "b-fly" }, bird);
-    el("path", { class: "b-wing", d: "M-9-6q4.5-6 9 0q4.5-6 9 0" }, fly);
-    el("ellipse", { class: "b-body", cx: "0", cy: "-5.6", rx: "3.4", ry: "2.4" }, fly);
-    art.appendChild(tree);
-    lifeEl = tree;
+  /* the bird, facing the open sky, feet on the branch at 0,0 */
+  var BIRD = '<g class="b-sleep"><path class="bd" d="M-6.4-4.6-14.6-1.4l1.4-1.6-2.2-.2L-6-2.4z"/><ellipse class="bd" cx="0" cy="-6.4" rx="7.6" ry="6.2"/>' +
+    '<path class="bl" d="M-5.6-7.6C-2.6-4.4 2.2-3.6 5.6-5.6"/><circle class="bd" cx="4.8" cy="-11" r="4"/><path class="bl" d="M4.2-11.6q1.3 1 2.6 0"/>' +
+    '<path class="bk" d="M8.4-10.6l2 .6-2 .7z"/><path class="bf" d="M-1.6-.4v-1.6M1.8-.4v-1.6M-3 0h2.6M.4 0h2.8"/></g>' +
+    '<g class="b-awake"><g class="b-hop"><path class="bd" d="M-6-5.4-14.4-8.2l1-1.4-2.4.6L-5.6-3z"/><ellipse class="bd" cx="-.4" cy="-6.2" rx="7" ry="5.4" transform="rotate(-14 -.4 -6.2)"/>' +
+    '<path class="bl" d="M-5.4-7.8C-2.4-5 1.6-4.4 4.6-6.4"/><g class="b-head"><circle class="bd" cx="5.4" cy="-12.6" r="3.7"/><circle class="be" cx="6.5" cy="-13.3" r=".8"/>' +
+    '<path class="bk" d="M8.8-13.4l3 .8-3 .9z"/></g><path class="bf" d="M-1.4-.4v-2M1.8-.4v-2M-2.8 0h2.6M.4 0h2.8"/></g></g>' +
+    '<g class="b-fly"><path class="bw" d="M-10-7q5-6 10 0q5-6 10 0"/><ellipse class="bd" cx="0" cy="-6.4" rx="4" ry="2.6"/><circle class="bd" cx="3.8" cy="-7.6" r="1.9"/></g>';
+  function drawLand(w, h, hz, top, lb, tb, mx) {
+    var tree = [], g = [];
+    /* the tree's room: left of the buttons and clear of the words above them */
+    var CR = Math.max(56, Math.min(lb - 12, 104)), CT = Math.max(tb + 10, top - 64), CB = top + Math.min(30, (hz - top) * 0.26);
+    if (CB - CT < 56) CT = CB - 56;
+    var Wc = CR + 30, Hc = CB - CT, cx0 = -30;
+    var tx = 16, ty = CB - Hc * 0.18, bx = 2, L = h - ty;
+    var by = top + Math.min(40, (hz - top) * 0.36), bx2 = Math.min(CR + 44, lb + 30, 148), bend = by + 7;
+    var bxB = tx + (bx2 - tx) * 0.6, byB = by + (bend - by) * 0.6 - 2.2;
+    tree.push('<path class="ln-trunk" d="M' + (bx - 13) + " " + (h + 2) + "C" + (bx - 9) + " " + r1(h - L * .42) + " " + (tx - 12) + " " + r1(ty + L * .46) + " " + (tx - 7) + " " + r1(ty) +
+      "L" + (tx + 6) + " " + r1(ty) + "C" + (tx + 4) + " " + r1(ty + L * .4) + " " + (bx + 13) + " " + r1(h - L * .5) + " " + (bx + 12) + " " + (h + 2) + 'Z"/>');
+    tree.push('<path class="ln-limb" d="M' + tx + " " + r1(ty + 4) + "C" + (tx + 8) + " " + r1(ty - Hc * .2) + " " + r1(CR * .45) + " " + r1(CT + Hc * .55) + " " + r1(CR * .6) + " " + r1(CT + Hc * .42) +
+      "M" + (tx - 2) + " " + r1(ty + 2) + "C" + (tx - 6) + " " + r1(ty - Hc * .3) + " " + r1(CR * .05) + " " + r1(CT + Hc * .4) + " " + r1(CR * .1) + " " + r1(CT + Hc * .3) + '"/>');
+    /* the bird's branch, with a few leaves at its tip, and the Ramadan fanous */
+    var br = '<g class="ln-branch"><path class="ln-bark" d="M' + (tx + 2) + " " + r1(by - 3) + "C" + r1(tx + (bx2 - tx) * .4) + " " + r1(by - 2) + " " + r1(tx + (bx2 - tx) * .75) + " " + r1(by + 1) + " " + bx2 + " " + r1(bend) +
+      "C" + r1(tx + (bx2 - tx) * .75) + " " + r1(by + 4) + " " + r1(tx + (bx2 - tx) * .4) + " " + r1(by + 3) + " " + (tx + 2) + " " + r1(by + 3) + 'Z"/>';
+    br += '<path class="ln-twig" d="M' + r1(bx2 - 14) + " " + r1(bend - 2) + "q6-6 13-8M" + r1(bx2 - 30) + " " + r1(by + 1) + 'q3-7 10-10"/>';
+    [[bx2 - 1, bend - 10, -24], [bx2 + 1, bend - 1, 18], [bx2 - 22, by - 9, -50], [bx2 - 9, bend + 1, 46]].forEach(function (q) {
+      br += '<path class="ln-leaf" d="M0 0c3.4-3.6 9-3.6 12.4 0c-3.4 3.6-9 3.6-12.4 0z" transform="translate(' + r1(q[0]) + " " + r1(q[1]) + ") rotate(" + q[2] + ')"/>'; });
+    br += '<g class="ln-fanous"><path class="ln-twig" d="M' + r1(bx2 - 6) + " " + r1(bend - 1) + "v10\"/><use href=\"#scLan\" x=\"" + r1(bx2 - 12) + '" y="' + r1(bend + 8) + '" width="12" height="20"/></g>';
+    br += '<g class="ln-bird" transform="translate(' + r1(bxB) + " " + r1(byB) + ') scale(1.18)">' + BIRD + '</g></g>';
+    /* the canopy: overlapping leaf masses in three groups that stir at their own pace */
+    var B = [[.16, .58, .30], [.36, .36, .28], [.58, .46, .27], [.8, .6, .2], [.3, .78, .24], [.54, .76, .22], [.1, .28, .22], [.68, .24, .17], [.88, .82, .13]];
+    var cg = ["", "", ""], hl = "";
+    B.forEach(function (q, i) {
+      var ex = cx0 + Wc * q[0], ey = CT + Hc * q[1], rx = q[2] * Wc * .62, ry = q[2] * Hc * .95;
+      if (ex + rx > CR + 4) rx = Math.max(8, CR + 4 - ex);
+      cg[i % 3] += '<ellipse class="ln-can" cx="' + r1(ex) + '" cy="' + r1(ey) + '" rx="' + r1(rx) + '" ry="' + r1(ry) + '"/>';
+      if (i < 6) hl += '<ellipse class="ln-hl" cx="' + r1(ex - rx * .25) + '" cy="' + r1(ey - ry * .35) + '" rx="' + r1(rx * .45) + '" ry="' + r1(ry * .3) + '"/>';
+    });
+    [[.94, .5, 20], [.86, .2, -30], [.62, .06, -70], [.34, .1, -100], [.7, .92, 60], [.42, .96, 90], [.98, .72, 40]].forEach(function (q, i) {
+      cg[i % 3] += '<path class="ln-leaf" d="M0 0c3.4-3.6 9-3.6 12.4 0c-3.4 3.6-9 3.6-12.4 0z" transform="translate(' + r1(Math.min(CR - 6, cx0 + Wc * q[0])) + " " + r1(CT + Hc * q[1]) + ") rotate(" + q[2] + ')"/>'; });
+    tree.push(br);
+    tree.push('<g class="ln-crown"><g class="ln-c1">' + cg[0] + '</g><g class="ln-c2">' + cg[1] + '</g><g class="ln-c3">' + cg[2] + "</g>" + '<g class="ln-hls">' + hl + "</g></g>");
+    tree.push('<path class="ln-fall" d="M0 0c3.4-3.6 9-3.6 12.4 0c-3.4 3.6-9 3.6-12.4 0z" transform="translate(' + r1(CR * .55) + " " + r1(CB - 6) + ')"/>');
+    /* ground: far dunes, the middle hill with the village, the near ground */
+    var far = wave(-10, w + 10, function (x) { return hz + 9 + 4 * Math.sin(x / w * 7.6 + .6) + 2 * Math.sin(x / w * 17); }) + "L" + (w + 10) + " " + (h + 2) + "L-10 " + (h + 2) + "Z";
+    var sp = Math.max(110, w * 0.3);
+    var mid = wave(-10, w + 10, function (x) { var d = (x - mx) / sp; return hz + 24 - 20 * Math.exp(-d * d) + 2.4 * Math.sin(x / w * 9 + 2); }) + "L" + (w + 10) + " " + (h + 2) + "L-10 " + (h + 2) + "Z";
+    var near = wave(-10, w + 10, function (x) { return hz + 32 + 3 * Math.sin(x / w * 5.2 + 1.1); }) + "L" + (w + 10) + " " + (h + 2) + "L-10 " + (h + 2) + "Z";
+    var y0 = hz + 5, v = "";
+    v += '<rect class="ln-h2" x="' + (mx - 48) + '" y="' + (y0 - 8) + '" width="13" height="14"/><rect class="ln-h2" x="' + (mx - 34) + '" y="' + (y0 - 12) + '" width="11" height="18"/>';
+    v += '<path class="ln-h2" d="M' + (mx - 35) + " " + (y0 - 12) + "h13v-2h-13z\"/>";
+    v += '<rect class="ln-h2" x="' + (mx - 17) + '" y="' + (y0 - 7) + '" width="34" height="13"/>';
+    v += '<path class="ln-h2" d="M' + (mx - 10) + " " + (y0 - 7) + "a10 10 0 0 1 20 0z\"/><path class=\"ln-h2\" d=\"M" + (mx - .7) + " " + (y0 - 17) + "h1.4v-5h-1.4z\"/>";
+    v += '<path class="ln-h2" d="M' + (mx + 21) + " " + (y0 + 6) + "v-26h-1.4v-2.4h8.8v2.4h-1.4v26z\"/><path class=\"ln-h2\" d=\"M" + (mx + 21.6) + " " + (y0 - 22.4) + "l2.4-5.6 2.4 5.6z\"/><path class=\"ln-h2\" d=\"M" + (mx + 23.4) + " " + (y0 - 28) + "h1.2v-3h-1.2z\"/>";
+    v += '<rect class="ln-h2" x="' + (mx + 31) + '" y="' + (y0 - 7) + '" width="12" height="13"/>';
+    var wins = [[mx - 44.5, y0 - 4.6, 3, 3.6, .5], [mx - 30.5, y0 - 8.6, 3, 3.6, .5], [mx - 30.5, y0 - 2.6, 3, 3.4, .5], [mx - 10.6, y0 - 3.6, 3, 5, 1.5], [mx - 1.5, y0 - 3.6, 3, 5, 1.5], [mx + 7.6, y0 - 3.6, 3, 5, 1.5], [mx + 35.5, y0 - 3.6, 3, 3.6, .5]];
+    var wv = '<g class="ln-win">' + wins.map(function (q, i) { return '<rect x="' + r1(q[0]) + '" y="' + r1(q[1]) + '" width="' + q[2] + '" height="' + q[3] + '" rx="' + q[4] + '" style="--wd:' + (i * .53).toFixed(2) + 's"/>'; }).join("") + "</g>";
+    var ad = '<g class="ln-adhan"><circle cx="' + (mx + 24) + '" cy="' + (y0 - 21) + '" r="12" fill="url(#lnAdG)"/><circle class="ad-core" cx="' + (mx + 24) + '" cy="' + (y0 - 21) + '" r="1.4"/></g>';
+    var tufts = "";
+    [[w - 14, h - 10], [w - 30, h - 4], [24, h - 6], [w - 6, h - 22]].forEach(function (q) { tufts += '<path class="ln-tuft" d="M' + q[0] + " " + q[1] + "q-1-6-4-9M" + (q[0] + 2) + " " + q[1] + "q0-7 2-11M" + (q[0] + 4) + " " + q[1] + 'q2-5 6-7"/>'; });
+    g.push('<defs><radialGradient id="lnMistG"><stop offset="0" stop-color="#fff4e6" stop-opacity=".55"/><stop offset="1" stop-color="#fff4e6" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="lnAdG"><stop offset="0" stop-color="#ffe3a3" stop-opacity=".95"/><stop offset="1" stop-color="#f6cf7e" stop-opacity="0"/></radialGradient></defs>');
+    g.push('<g class="ln-far"><path class="ln-h1" d="' + far + '"/></g>');
+    g.push('<g class="ln-mist"><ellipse class="ms1" cx="' + r1(w * .3) + '" cy="' + (hz + 10) + '" rx="' + r1(w * .5) + '" ry="12" fill="url(#lnMistG)"/><ellipse class="ms2" cx="' + r1(w * .78) + '" cy="' + (hz + 16) + '" rx="' + r1(w * .42) + '" ry="10" fill="url(#lnMistG)"/></g>');
+    g.push('<g class="ln-mid"><path class="ln-h2" d="' + mid + '"/>' + v + wv + ad + "</g>");
+    g.push('<g class="ln-near"><path class="ln-h3" d="' + near + '"/>' + tufts + "</g>");
+    g.push('<g class="ln-tree"' + (EN ? ' transform="translate(' + w + ' 0) scale(-1 1)"' : "") + ">" + tree.join("") + "</g>");
+    return g.join("");
   }
-  function placeLife() {
-    if (!lifeEl) return;
+  function placeLand() {
+    if (!art) return;
     var w = sc.clientWidth, h = sc.clientHeight; if (!w || !h) return;
-    var s = Math.max(w / 400, h / 260), ox = (w - 400 * s) / 2, oy = h - 260 * s, r = sc.getBoundingClientRect();
-    var wide = window.innerWidth > 760, acts = sc.querySelector(".scene-acts");
-    var py = wide ? 44 : (acts ? acts.getBoundingClientRect().bottom - r.top + 12 : h * 0.34), px = EN ? w : 0, k = wide ? 1.3 : 1.15;
-    var f = k / s;
-    lifeEl.setAttribute("transform", "translate(" + ((px - ox) / s).toFixed(1) + " " + ((py - oy) / s).toFixed(1) + ") scale(" + (EN ? -f : f).toFixed(4) + " " + f.toFixed(4) + ")");
-    /* the mist follows the horizon the arc was fitted to */
-    var ms = art.querySelector(".sc-mist"); if (ms) ms.setAttribute("transform", "translate(0 " + (YH - 158).toFixed(1) + ")");
-  }
-  function cutArc() {
-    var hole = art && art.querySelector(".arc-hole"), moon = art && art.querySelector(".moon"); if (!hole || !arc) return;
-    if (!arc.getAttribute("mask")) arc.setAttribute("mask", "url(#scArcMask)");
-    var on = moon && arc.classList.contains("night") && parseFloat(getComputedStyle(moon).opacity) > .05;
-    if (!on) { hole.setAttribute("r", "0"); return; }
-    var mb = moon.getBoundingClientRect(), m = arc.getScreenCTM(); if (!m || !mb.width) return;
-    var inv = m.inverse(), P = function (x, y) { var q = art.createSVGPoint(); q.x = x; q.y = y; return q.matrixTransform(inv); };
-    var c = P(mb.left + mb.width / 2, mb.top + mb.height / 2), e = P(mb.left + mb.width / 2 + Math.max(mb.width, mb.height) / 2, mb.top + mb.height / 2);
-    hole.setAttribute("cx", c.x.toFixed(1)); hole.setAttribute("cy", c.y.toFixed(1));
-    hole.setAttribute("r", (Math.abs(e.x - c.x) + 3).toFixed(1));
+    if (!land) {
+      land = document.createElementNS(NS, "svg"); land.setAttribute("class", "sc-land"); land.setAttribute("aria-hidden", "true"); land.setAttribute("focusable", "false");
+      art.parentNode.insertBefore(land, art.nextSibling); sc.classList.add("has-land"); moonHalo();
+    }
+    var r = sc.getBoundingClientRect(), s = Math.max(w / 400, h / 260), oy = h - 260 * s, ox = (w - 400 * s) / 2;
+    var hz = Math.round(oy + YH * s), wide = window.innerWidth > 760;
+    var acts = sc.querySelector(".scene-acts"), pills = sc.querySelectorAll(".scene-acts .pill");
+    var top = wide ? Math.max(28, hz - 230) : (acts ? Math.round(acts.getBoundingClientRect().bottom - r.top) : Math.round(h * .4));
+    /* the nearest edge of the buttons and the words on the tree's side */
+    var lb = 999, tb = 0;
+    pills.forEach(function (p) { var b = p.getBoundingClientRect(), e = EN ? r.right - b.right : b.left - r.left; if (e < lb) lb = e; });
+    [".scene-title", ".scene-pill"].forEach(function (q) { var n = sc.querySelector(q); if (!n) return; var b = n.getBoundingClientRect(), e = EN ? r.right - b.right : b.left - r.left; if (e < 120) tb = Math.max(tb, b.bottom - r.top); });
+    if (lb < 70) { tb = Math.max(tb, top); }
+    if (wide) { lb = Math.min(lb, (EN ? w - (ox + X1 * s) : ox + X1 * s) - 8); tb = Math.max(tb, top - 90); }
+    lb = Math.round(Math.min(lb, 160)); tb = Math.round(tb);
+    var mx = Math.round(ox + (X0 + X1) / 2 * s);
+    var key = [w, h, hz, top, lb, tb, mx].join(",");
+    if (key === landKey) return; landKey = key;
+    land.setAttribute("viewBox", "0 0 " + w + " " + h); land.setAttribute("width", w); land.setAttribute("height", h);
+    land.innerHTML = drawLand(w, h, hz, top, lb, tb, mx);
   }
   function life() {
     if (!art || sc.classList.contains("touring")) return;
-    buildLife(); placeLife();
+    placeLand();
     var T = times(), n = nowMin();
     var F = T.Fajr != null ? T.Fajr : 300, I = T.Isha != null ? T.Isha : 1160, M = T.Maghrib != null ? T.Maghrib : 1080;
     var R = mins(hp && hp.dataset.rise); if (R == null || R <= F || R >= M) R = F + 80;
@@ -549,16 +582,34 @@
       else sc.classList.add("tb-" + want);
       birdState = want;
     }
-    /* the adhan lantern: two minutes from each prayer's time */
+    sc.classList.toggle("sc-sunup", ready && n >= R && n < M);
+    sc.classList.toggle("is-night", ready && (n >= I || n < F));
     var adhan = ORDER.some(function (k) { var t = T[k]; return t != null && n >= t && n < t + 2; });
     sc.classList.toggle("adhan-now", ready && adhan);
-    /* windows: lit after Maghrib, most go dark late at night, none by day */
-    var wl = !ready ? 0 : (n >= M + 5 || n < F) ? ((n >= 1410 || n < F) ? .35 : 1) : 0;
-    var win = art.querySelector(".sc-win"); if (win) win.style.opacity = wl;
-    /* mist: gathers before Fajr, thickest from a little after Fajr to Shurooq, gone an hour after */
+    var wl = !ready ? 0 : (n >= M + 5 || n < F) ? ((n >= 1410 || n < F) ? .4 : 1) : 0;
+    var win = land && land.querySelector(".ln-win"); if (win) win.style.opacity = wl;
     var mo = !ready ? 0 : n < F - 20 || n > R + 70 ? 0 : n < F + 20 ? (n - (F - 20)) / 40 : n <= R ? 1 : 1 - (n - R) / 70;
-    var ms = art.querySelector(".sc-mist"); if (ms) ms.style.opacity = Math.max(0, Math.min(1, mo)).toFixed(2);
+    var ms = land && land.querySelector(".ln-mist"); if (ms) ms.style.opacity = Math.max(0, Math.min(1, mo)).toFixed(2);
     cutArc();
+  }
+  function cutArc() {
+    var defs = art && art.querySelector("defs"); if (!defs || !arc) return;
+    var hole = art.querySelector(".arc-hole");
+    if (!hole) {
+      var mk2 = document.createElementNS(NS, "mask"); mk2.setAttribute("id", "scArcMask"); mk2.setAttribute("maskUnits", "userSpaceOnUse");
+      [["x", "-200"], ["y", "-200"], ["width", "800"], ["height", "700"]].forEach(function (a) { mk2.setAttribute(a[0], a[1]); });
+      mk2.innerHTML = '<rect x="-200" y="-200" width="800" height="700" fill="#fff"/><circle class="arc-hole" cx="-99" cy="-99" r="0" fill="#000"/>';
+      defs.appendChild(mk2); hole = mk2.querySelector(".arc-hole");
+    }
+    var moon = art.querySelector(".moon");
+    if (!arc.getAttribute("mask")) arc.setAttribute("mask", "url(#scArcMask)");
+    var on = moon && arc.classList.contains("night") && parseFloat(getComputedStyle(moon).opacity) > .05;
+    if (!on) { hole.setAttribute("r", "0"); return; }
+    var mb = moon.getBoundingClientRect(), m = arc.getScreenCTM(); if (!m || !mb.width) return;
+    var inv = m.inverse(), P = function (x, y) { var q = art.createSVGPoint(); q.x = x; q.y = y; return q.matrixTransform(inv); };
+    var c = P(mb.left + mb.width / 2, mb.top + mb.height / 2), e = P(mb.left + mb.width / 2 + Math.max(mb.width, mb.height) / 2, mb.top + mb.height / 2);
+    hole.setAttribute("cx", c.x.toFixed(1)); hole.setAttribute("cy", c.y.toFixed(1));
+    hole.setAttribute("r", (Math.abs(e.x - c.x) + 3).toFixed(1));
   }
   /* pause every loop in the sky while it can't be seen */
   (function pauseOff() {
