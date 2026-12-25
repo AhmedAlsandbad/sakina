@@ -434,6 +434,140 @@
       var e = document.createElementNS(NS, "path"); e.setAttribute("d", d); g.appendChild(e); });
     b.parentNode.insertBefore(g, b.nextSibling);
   })();
+  /* Life in the sky (Dec 25, his idea: «عصفور نايم واقف علي غصن شجره ... والصبح الطيور بتطير وبالليل
+     نايمه والمغرب بتروح تسكن»). A branch reaches in from the side where the day's arc ends, swaying a
+     little in a soft breeze. A small bird lives on it by the city's prayer times: awake on the branch
+     at Fajr, it flies off soon after Shurooq, comes home a little before Maghrib, and sleeps from just
+     after Maghrib until Fajr, head tucked, breathing slowly. Around it, kept quiet: the minaret's
+     lantern glows for two minutes at each adhan, the mosque and two small houses light their windows
+     after Maghrib and dim late at night, a thin mist lies on the horizon at Fajr and lifts as the sun
+     climbs, and in Ramadan a small fanous hangs from the branch. Motion is transform and opacity only,
+     eased out; it all pauses when the sky is off-screen or the tab is hidden; with reduced motion the
+     scene is the same picture, standing still. The path of the arc also passes behind the moon now,
+     a small gap is cut in it around the moon (his iPhone, Dec 25 22:22). */
+  var lifeEl = null, birdState = "", birdT = 0;
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e); return e;
+  }
+  function buildLife() {
+    if (lifeEl || !art) return;
+    var defs = art.querySelector("defs") || art.insertBefore(document.createElementNS(NS, "defs"), art.firstChild);
+    var mg = el("radialGradient", { id: "scMistG" }, defs);
+    el("stop", { offset: "0", "stop-color": "#fff4e6", "stop-opacity": ".55" }, mg); el("stop", { offset: "1", "stop-color": "#fff4e6", "stop-opacity": "0" }, mg);
+    var ag = el("radialGradient", { id: "scAdhanG" }, defs);
+    el("stop", { offset: "0", "stop-color": "#ffe3a3", "stop-opacity": ".95" }, ag); el("stop", { offset: "1", "stop-color": "#f6cf7e", "stop-opacity": "0" }, ag);
+    var mk2 = el("mask", { id: "scArcMask", maskUnits: "userSpaceOnUse", x: "-200", y: "-200", width: "800", height: "700" }, defs);
+    el("rect", { x: "-200", y: "-200", width: "800", height: "700", fill: "#fff" }, mk2);
+    el("circle", { class: "arc-hole", cx: "-99", cy: "-99", r: "0", fill: "#000" }, mk2);
+    /* mist on the horizon, in front of the far sky and behind the hills */
+    var ly1 = art.querySelector(".ly1");
+    var mist = el("g", { class: "sc-mist", "aria-hidden": "true" });
+    el("ellipse", { class: "ms1", cx: "120", cy: "160", rx: "170", ry: "16", fill: "url(#scMistG)" }, mist);
+    el("ellipse", { class: "ms2", cx: "300", cy: "166", rx: "150", ry: "13", fill: "url(#scMistG)" }, mist);
+    if (ly1) art.insertBefore(mist, ly1); else art.appendChild(mist);
+    /* the minaret's lantern, the mosque's windows and two small houses, on the nearest hills */
+    var ly3 = art.querySelector(".ly3");
+    if (ly3) {
+      el("rect", { class: "h3", x: "262", y: "215", width: "12", height: "10" }, ly3);
+      el("path", { class: "h3", d: "M260.5 215.5 268 210l7.5 5.5z" }, ly3);
+      el("rect", { class: "h3", x: "279", y: "212", width: "10", height: "13" }, ly3);
+      var win = el("g", { class: "sc-win" }, ly3);
+      [[210.2, 216.4], [216.7, 214.6], [223.2, 216.4], [265, 218.4], [269.6, 218.4], [282.2, 215.6], [282.2, 220.2]].forEach(function (q, i) {
+        el("rect", { x: q[0], y: q[1], width: "2.4", height: "3.4", rx: i < 3 ? "1.2" : ".4", style: "--wd:" + (i * 0.37).toFixed(2) + "s" }, win); });
+      var ad = el("g", { class: "sc-adhan" }, ly3);
+      el("circle", { cx: "236", cy: "200", r: "11", fill: "url(#scAdhanG)" }, ad);
+      el("circle", { class: "ad-core", cx: "236", cy: "200", r: "1.3" }, ad);
+    }
+    /* the branch and its bird, drawn in screen pixels and scaled in by placeLife() */
+    var tree = el("g", { class: "sc-tree", "aria-hidden": "true" }), sw = el("g", { class: "tr-sway" }, tree);
+    el("path", { class: "tr-limb", d: "M-8-6C14-4 34 2 56 3C74 4 92 8 112 16C94 12 74 10 56 9C34 8 14 6-8 6Z" }, sw);
+    el("path", { class: "tr-twig", d: "M40 5C46-4 52-10 62-14M78 8C84 14 88 22 90 30M96 12C102 8 108 6 116 6M20 0C24-6 28-10 34-13" }, sw);
+    var lv = el("g", { class: "tr-leaves" }, sw);
+    [[62, -14, -30], [55, -9, -64], [66, -8, 14], [90, 30, 82], [86, 22, 40], [116, 6, 0], [108, 3, -42], [34, -13, -40], [28, -9, -78], [100, 17, 34], [12, 6, 50], [74, 12, 70]].forEach(function (q) {
+      el("path", { d: "M0 0c3-3.2 8-3.2 11 0c-3 3.2-8 3.2-11 0z", transform: "translate(" + q[0] + " " + q[1] + ") rotate(" + q[2] + ")" }, lv); });
+    var fan = el("g", { class: "tr-fanous" }, sw);
+    el("path", { class: "tr-twig", d: "M98 14v12" }, fan);
+    el("use", { href: "#scLan", x: "92", y: "25", width: "12", height: "20" }, fan);
+    var bird = el("g", { class: "tr-bird", transform: "translate(58 3.4)" }, sw);
+    var zz = el("g", { class: "b-sleep" }, bird);
+    el("path", { class: "b-body", d: "M-6-4l-6.5 2.2 5.6 1z" }, zz);
+    el("ellipse", { class: "b-body b-breathe", cx: "0", cy: "-5.4", rx: "7", ry: "6" }, zz);
+    el("circle", { class: "b-body", cx: "4.2", cy: "-9.4", r: "3.6" }, zz);
+    el("path", { class: "b-eye", d: "M3.8-9.8q1.3.9 2.6 0" }, zz);
+    var aw = el("g", { class: "b-awake" }, bird);
+    el("path", { class: "b-body", d: "M-5.6-3.4-13-.6l6.2.2z" }, aw);
+    el("ellipse", { class: "b-body", cx: "-.6", cy: "-5.4", rx: "6.6", ry: "5.2", transform: "rotate(-12 -.6 -5.4)" }, aw);
+    el("circle", { class: "b-body b-head", cx: "4.8", cy: "-11.8", r: "3.4" }, aw);
+    el("path", { class: "b-beak", d: "M8-12.6l3.2.8-3.2.9z" }, aw);
+    el("circle", { class: "b-dot", cx: "5.9", cy: "-12.6", r: ".75" }, aw);
+    el("path", { class: "b-leg", d: "M-1.2 0v-1.6M2 0v-1.6" }, aw);
+    var fly = el("g", { class: "b-fly" }, bird);
+    el("path", { class: "b-wing", d: "M-9-6q4.5-6 9 0q4.5-6 9 0" }, fly);
+    el("ellipse", { class: "b-body", cx: "0", cy: "-5.6", rx: "3.4", ry: "2.4" }, fly);
+    art.appendChild(tree);
+    lifeEl = tree;
+  }
+  function placeLife() {
+    if (!lifeEl) return;
+    var w = sc.clientWidth, h = sc.clientHeight; if (!w || !h) return;
+    var s = Math.max(w / 400, h / 260), ox = (w - 400 * s) / 2, oy = h - 260 * s, r = sc.getBoundingClientRect();
+    var wide = window.innerWidth > 760, acts = sc.querySelector(".scene-acts");
+    var py = wide ? 44 : (acts ? acts.getBoundingClientRect().bottom - r.top + 24 : h * 0.34), px = EN ? w : 0, k = wide ? 1.3 : 1;
+    var f = k / s;
+    lifeEl.setAttribute("transform", "translate(" + ((px - ox) / s).toFixed(1) + " " + ((py - oy) / s).toFixed(1) + ") scale(" + (EN ? -f : f).toFixed(4) + " " + f.toFixed(4) + ")");
+    /* the mist follows the horizon the arc was fitted to */
+    var ms = art.querySelector(".sc-mist"); if (ms) ms.setAttribute("transform", "translate(0 " + (YH - 158).toFixed(1) + ")");
+  }
+  function cutArc() {
+    var hole = art && art.querySelector(".arc-hole"), moon = art && art.querySelector(".moon"); if (!hole || !arc) return;
+    if (!arc.getAttribute("mask")) arc.setAttribute("mask", "url(#scArcMask)");
+    var on = moon && arc.classList.contains("night") && parseFloat(getComputedStyle(moon).opacity) > .05;
+    if (!on) { hole.setAttribute("r", "0"); return; }
+    var mb = moon.getBoundingClientRect(), m = arc.getScreenCTM(); if (!m || !mb.width) return;
+    var inv = m.inverse(), P = function (x, y) { var q = art.createSVGPoint(); q.x = x; q.y = y; return q.matrixTransform(inv); };
+    var c = P(mb.left + mb.width / 2, mb.top + mb.height / 2), e = P(mb.left + mb.width / 2 + Math.max(mb.width, mb.height) / 2, mb.top + mb.height / 2);
+    hole.setAttribute("cx", c.x.toFixed(1)); hole.setAttribute("cy", c.y.toFixed(1));
+    hole.setAttribute("r", (Math.abs(e.x - c.x) + 3).toFixed(1));
+  }
+  function life() {
+    if (!art || sc.classList.contains("touring")) return;
+    buildLife(); placeLife();
+    var T = times(), n = nowMin();
+    var F = T.Fajr != null ? T.Fajr : 300, I = T.Isha != null ? T.Isha : 1160, M = T.Maghrib != null ? T.Maghrib : 1080;
+    var R = mins(hp && hp.dataset.rise); if (R == null || R <= F || R >= M) R = F + 80;
+    var ready = !!(hp && hp.dataset.now);
+    /* the bird */
+    var want = n >= F && n < R + 20 ? "awake" : n >= R + 20 && n < M - 15 ? "away" : n >= M - 15 && n < M + 30 ? "awake" : "sleep";
+    if (ready && want !== birdState) {
+      var live = birdState && !still();
+      sc.classList.remove("tb-awake", "tb-away", "tb-sleep", "tb-leave", "tb-arrive");
+      clearTimeout(birdT);
+      if (live && want === "away") { sc.classList.add("tb-leave"); birdT = setTimeout(function () { sc.classList.remove("tb-leave"); sc.classList.add("tb-away"); }, 1900); }
+      else if (live && birdState === "away") { sc.classList.add("tb-arrive"); birdT = setTimeout(function () { sc.classList.remove("tb-arrive"); sc.classList.add("tb-" + want); }, 2300); }
+      else sc.classList.add("tb-" + want);
+      birdState = want;
+    }
+    /* the adhan lantern: two minutes from each prayer's time */
+    var adhan = ORDER.some(function (k) { var t = T[k]; return t != null && n >= t && n < t + 2; });
+    sc.classList.toggle("adhan-now", ready && adhan);
+    /* windows: lit after Maghrib, most go dark late at night, none by day */
+    var wl = !ready ? 0 : (n >= M + 5 || n < F) ? ((n >= 1410 || n < F) ? .35 : 1) : 0;
+    var win = art.querySelector(".sc-win"); if (win) win.style.opacity = wl;
+    /* mist: gathers before Fajr, thickest from a little after Fajr to Shurooq, gone an hour after */
+    var mo = !ready ? 0 : n < F - 20 || n > R + 70 ? 0 : n < F + 20 ? (n - (F - 20)) / 40 : n <= R ? 1 : 1 - (n - R) / 70;
+    var ms = art.querySelector(".sc-mist"); if (ms) ms.style.opacity = Math.max(0, Math.min(1, mo)).toFixed(2);
+    cutArc();
+  }
+  /* pause every loop in the sky while it can't be seen */
+  (function pauseOff() {
+    var vis = true, setP = function () { sc.classList.toggle("sc-paused", document.hidden || !vis); };
+    if (window.IntersectionObserver) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; setP(); }).observe(sc);
+    document.addEventListener("visibilitychange", setP);
+  })();
+  var _place = place;
+  place = function () { _place(); life(); };
   function all() { waiting(); headline(); place(); ring(); ramadan(); }
   all(); buttons();
   new MutationObserver(function () { headline(); place(); }).observe(sc, { attributes: true, attributeFilter: ["data-sky", "class"] });

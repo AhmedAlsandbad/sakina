@@ -3296,3 +3296,47 @@ html .tabs-bottom a svg[stroke],html .tabs-bottom a svg [stroke]{stroke-width:1.
 /* The passed stretch of the arc reads as a trail on the same dotted path, not a separate line that
    seems to cut through the moon (his iPhone, Dec 25 21:07). */
 html .scene .sc-arc .arc-done{stroke-dasharray:1.2 3.2;stroke-width:1.6;stroke-linecap:round;opacity:.95}
+
+/* Life in the sky (Dec 25): branch and bird, adhan lantern, windows, mist, Ramadan fanous.
+   Transform and opacity only, eased out; paused off-screen; still with reduced motion. */
+.scene-art .sc-tree .tr-limb,.scene-art .sc-tree .tr-leaves path{fill:var(--h3);transition:fill 1.6s ease}
+.scene-art .sc-tree .tr-limb{stroke:rgba(246,207,126,.22);stroke-width:.6}
+.scene-art .sc-tree .tr-twig{fill:none;stroke:var(--h3);stroke-width:2;stroke-linecap:round;transition:stroke 1.6s ease}
+.scene-art .sc-tree .tr-leaves path{stroke:rgba(246,207,126,.16);stroke-width:.5}
+.scene-art .tr-sway{transform-box:view-box;transform-origin:0 0;animation:trSway 7s cubic-bezier(.45,0,.55,1) infinite alternate}
+@keyframes trSway{from{transform:rotate(-1.1deg)}to{transform:rotate(1.4deg)}}
+.scene-art .tr-bird .b-body{fill:#efdcb0}
+.scene-art .tr-bird .b-eye{fill:none;stroke:#5a4630;stroke-width:.7;stroke-linecap:round}
+.scene-art .tr-bird .b-dot{fill:#3a2c1e}
+.scene-art .tr-bird .b-beak{fill:#e0a64a}
+.scene-art .tr-bird .b-leg{fill:none;stroke:#b98b52;stroke-width:.8;stroke-linecap:round}
+.scene-art .tr-bird .b-wing{fill:none;stroke:#efdcb0;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transform-box:fill-box;transform-origin:50% 100%;animation:bFlap .24s ease-in-out infinite alternate}
+@keyframes bFlap{from{transform:scaleY(1)}to{transform:scaleY(-.35)}}
+.scene-art .tr-bird>g{opacity:0;transition:opacity .44s cubic-bezier(.33,1,.68,1)}
+.scene.tb-awake .tr-bird .b-awake,.scene.tb-sleep .tr-bird .b-sleep,.scene.tb-leave .tr-bird .b-fly,.scene.tb-arrive .tr-bird .b-fly{opacity:1}
+.scene-art .tr-bird .b-breathe{transform-box:fill-box;transform-origin:50% 100%}
+.scene.tb-sleep .tr-bird .b-breathe{animation:bBreathe 4.6s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes bBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035,1.06)}}
+.scene.tb-awake .tr-bird .b-head{transform-box:fill-box;transform-origin:30% 90%;animation:bLook 6s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes bLook{0%,62%,100%{transform:none}70%,88%{transform:rotate(-14deg)}}
+.scene.tb-leave .tr-bird .b-fly{animation:bLeave 1.9s cubic-bezier(.32,0,.67,0) forwards}
+@keyframes bLeave{from{transform:none}to{transform:translate(150px,-130px) scale(.6);opacity:0}}
+.scene.tb-arrive .tr-bird .b-fly{animation:bArrive 2.3s cubic-bezier(.33,1,.68,1) forwards}
+@keyframes bArrive{from{transform:translate(170px,-150px) scale(.6);opacity:0}25%{opacity:1}to{transform:none;opacity:1}}
+.scene-art .tr-fanous{display:none}
+.scene.ramadan-now .tr-fanous{display:inline}
+.scene-art .tr-fanous use{transform-box:fill-box;transform-origin:50% 0;animation:trFan 3.4s cubic-bezier(.45,0,.55,1) infinite alternate}
+@keyframes trFan{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.scene-art .sc-win rect{fill:#ffd88a;opacity:1}
+.scene-art .sc-win{opacity:0;transition:opacity 2.4s cubic-bezier(.33,1,.68,1)}
+.scene-art .sc-adhan{opacity:0;transition:opacity .75s cubic-bezier(.33,1,.68,1)}
+.scene-art .sc-adhan .ad-core{fill:#fff1c8}
+.scene.adhan-now .scene-art .sc-adhan{opacity:1;animation:adGlow 2.6s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes adGlow{0%,100%{opacity:.55}50%{opacity:1}}
+.scene-art .sc-mist{opacity:0;transition:opacity 3s ease}
+.scene-art .sc-mist ellipse{animation:msDrift 28s cubic-bezier(.45,0,.55,1) infinite alternate}
+.scene-art .sc-mist .ms2{animation-duration:34s;animation-direction:alternate-reverse}
+@keyframes msDrift{from{transform:translateX(-12px)}to{transform:translateX(12px)}}
+.scene.sc-paused .scene-art *,.scene.sc-paused .scene-art{animation-play-state:paused!important}
+html[data-motion="reduce"] .scene-art :is(.tr-sway,.b-wing,.b-breathe,.b-head,.b-fly,.tr-fanous use,.sc-adhan,.sc-mist ellipse){animation:none!important}
+@media (prefers-reduced-motion:reduce){.scene-art :is(.tr-sway,.b-wing,.b-breathe,.b-head,.b-fly,.tr-fanous use,.sc-adhan,.sc-mist ellipse){animation:none!important}}
