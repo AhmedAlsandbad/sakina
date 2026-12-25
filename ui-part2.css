@@ -3284,3 +3284,15 @@ html[dir="ltr"] .scene .scene-title em::after,html:not([dir="rtl"]) .scene .scen
   html .scene.arc-fit .scene-art .ly{translate:0 var(--hd,0px)}
   html .scene .scene-cards{padding-top:clamp(120px,14vw,168px)}
 }
+
+/* One icon size and weight (his review item «icon sizes/stroke», Apple HIG: one symbol weight per bar).
+   Header buttons: 22px glyphs in 44px targets; bottom tabs: 24px glyphs. The few line icons drawn on a
+   24 grid get a 1.5 stroke so they weigh the same as the Phosphor regular icons beside them. */
+html header.top .icon-btn{width:44px;height:44px;min-width:44px}
+html header.top .icon-btn svg,html header.top .icon-btn svg.ph{width:22px;height:22px}
+html header.top .icon-btn svg[stroke],html header.top .icon-btn svg [stroke]{stroke-width:1.5}
+html .tabs-bottom a svg,html .tabs-bottom svg{width:24px;height:24px}
+html .tabs-bottom a svg[stroke],html .tabs-bottom a svg [stroke]{stroke-width:1.5}
+/* The passed stretch of the arc reads as a trail on the same dotted path, not a separate line that
+   seems to cut through the moon (his iPhone, Dec 25 21:07). */
+html .scene .sc-arc .arc-done{stroke-dasharray:1.2 3.2;stroke-width:1.6;stroke-linecap:round;opacity:.95}

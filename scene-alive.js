@@ -186,7 +186,8 @@
   function hex(c) { return [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)]; }
   function mixC(a, b, f) { var x = hex(a), y = hex(b); return "rgb(" + x.map(function (v, i) { return Math.round(v + (y[i] - v) * f); }).join(",") + ")"; }
   function tint(n, F, R, D, A, M, I) {
-    if (sc.classList.contains("touring")) return;
+    /* wait for the city's own clock (data-now), so the first tint is never the phone's time zone */
+    if (sc.classList.contains("touring") || !(hp && hp.dataset.now)) return;
     var keys = [[F - 15, "night"], [F + 20, "fajr"], [R, "rise"], [R + 75, "morn"], [D, "noon"], [A, "asr"], [M - 25, "gold"], [M, "magh"], [M + (I - M) / 2, "dusk"], [I, "night"]];
     for (var j = 1; j < keys.length; j++) if (keys[j][0] <= keys[j - 1][0]) keys[j][0] = keys[j - 1][0] + 1;
     var a = keys[keys.length - 1], b = keys[0], f = 0;

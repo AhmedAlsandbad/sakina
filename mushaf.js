@@ -376,12 +376,18 @@
 
   /* zoom: enlarge the page and pan (older readers); tap zones off */
   var zoomBtn = $("#mrZoom");
-  if (zoomBtn) zoomBtn.onclick = function () {
-    var on = root.classList.toggle("mr-zoomed");
+  /* Dec 25 (his review item «mushaf default zoom»): the page keeps its size by default («سيبها»), and
+     the reader's own choice is remembered, so who reads zoomed in opens zoomed in next time. */
+  function setZoom(on, scroll) {
+    root.classList.toggle("mr-zoomed", on);
     zoomBtn.setAttribute("aria-pressed", String(on));
     zoomBtn.querySelector("span").textContent = on ? T("تصغير", "Zoom out") : T("تكبير", "Zoom in");
-    if (on) frame.scrollIntoView({ block: "start", behavior: "smooth" });
-  };
+    if (on && scroll) frame.scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+  if (zoomBtn) {
+    zoomBtn.onclick = function () { var on = !root.classList.contains("mr-zoomed"); store.set("mushafZoom", on); setZoom(on, true); };
+    if (store.get("mushafZoom", false)) setZoom(true, false);
+  }
 
   /* Night reading: a dimmer, warmer page for a dark room. The page image
      keeps its own text and colours (no inversion); only the paper dims. */
