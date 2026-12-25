@@ -2911,3 +2911,16 @@ main.seo .card>a>.surah-meta{display:block!important;margin:0!important;font-siz
   :root:not([data-theme]) .sakina-moon-rim{stroke:#b8862b;stroke-opacity:.55}
   :root:not([data-theme]) .sakina-cd-ring .sakina-moon{filter:none}
 }
+
+/* Dec 25 (design plan, fonts): one type scale on the content pages, 13 / 15 / 17 / 22 / 28 px, and one family per job.
+   Reem Kufi for page and section titles (H1/H2), Readex Pro for the interface and plain text (17px, the Apple HIG body
+   size), Amiri stays on duas and long Arabic text, Amiri Quran on ayat. Nothing below 13px. */
+:root{--ts-cap:.8125rem;--ts-ui:.9375rem;--ts-body:1.0625rem;--ts-h2:1.375rem;--ts-h1:1.75rem}
+main.seo .seo-content .seo-head h1{font-family:var(--f-display2);font-weight:600;font-size:var(--ts-h1)!important;line-height:1.45}
+main.seo .seo-content h2{font-family:var(--f-display2);font-weight:600;font-size:var(--ts-h2)!important;line-height:1.5;letter-spacing:0}
+main.seo .seo-content h3,main.seo .seo-content .card h3{font-family:var(--f-body);font-weight:600;font-size:var(--ts-body)!important;line-height:1.6}
+main.seo .seo-content>p,main.seo .seo-content .seo-head>p,main.seo .seo-content .box>p:not([class]),main.seo .seo-content .box li,main.seo .seo-content .faq p{font-size:var(--ts-body);line-height:1.85}
+main.seo .seo-content small,main.seo .seo-content .muted,main.seo .seo-content .dim,main.seo .crumbs,main.seo .seo-content .note{font-size:var(--ts-cap)!important}
+main.seo .seo-share-btn,main.seo .chip,main.seo .sp-btn{font-size:var(--ts-ui)}
+html[lang="en"] main.seo .seo-content .seo-head h1,html[lang="en"] main.seo .seo-content h2{font-family:var(--f-body);letter-spacing:-.01em}
+main.seo .seo-content .count{font-size:var(--ts-cap)}
