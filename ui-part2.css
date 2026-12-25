@@ -3495,3 +3495,63 @@ html body #v-radio>#hubYou>#qdaysCard{padding:12px 16px!important}
 .typo-mono,.av-name{overflow:hidden}
 html #v-quran .rec-cell>.rec-card .rec-art.typo .typo-mono.is-long{font-size:1.15rem!important;line-height:1.3!important;white-space:normal;overflow-wrap:anywhere}
 html #v-quran .rec-cell>.rec-card>b{-webkit-line-clamp:2!important;min-height:2.7em!important;line-height:1.35!important}
+
+/* ===== Release v1 (audit part 1 §06 + part 2 §17): one full player =====
+   The earlier layers (sk2, look "b", the music-app tint) each won in different places: a white
+   play button, a navy sky against the green site, a one-line title cut with «…». This layer is
+   the single source for the sheet: the theme's own colours, the artwork at most a third of the
+   screen, the title on up to two lines, one gold 72px play button, a 4px seek track with a 44px
+   touch area, and no secondary text under 13px. */
+html[data-pv] body #sheet.sk2{
+  --pl-bg:var(--night);--pl-ink:#f2ead8;--pl-dim:rgba(242,234,216,.72);--pl-ctrl:#f2d595;--pl-chip:rgba(242,234,216,.08);--pl-rule:rgba(242,234,216,.14);
+  --pl-glow:rgba(224,180,94,.16);--pl-hill1:#123a31;--pl-hill2:#0c2a23;
+  --sk-art-w:min(220px,56vw,calc(33dvh / 1.25));
+  color:var(--pl-ink)!important;--ink:var(--pl-ink);--dim:var(--pl-dim);--rule:var(--pl-rule);
+  background:radial-gradient(min(420px,90vw) 260px at 50% 4%,var(--pl-glow),transparent 72%),
+    linear-gradient(180deg,color-mix(in srgb,var(--pl-bg) 70%,#0e3a30) 0,var(--pl-bg) calc(var(--sk-art-w) * 1.25 + 120px),var(--pl-bg) 100%)!important}
+html[data-theme="light"][data-pv] body #sheet.sk2{
+  --pl-bg:#f5efe0;--pl-ink:#1c2a24;--pl-dim:#55635b;--pl-ctrl:#865a0d;--pl-chip:rgba(134,90,13,.07);--pl-rule:#ddcfac;--pl-glow:rgba(224,180,94,.3);
+  --pl-hill1:#eadbb6;--pl-hill2:#e2cf9f;
+  background:radial-gradient(min(420px,90vw) 260px at 50% 4%,var(--pl-glow),transparent 72%),
+    linear-gradient(180deg,#f8efd4 0,var(--pl-bg) calc(var(--sk-art-w) * 1.25 + 120px),#fffaf0 100%)!important}
+@media (prefers-color-scheme:light){html:not([data-theme])[data-pv] body #sheet.sk2{
+  --pl-bg:#f5efe0;--pl-ink:#1c2a24;--pl-dim:#55635b;--pl-ctrl:#865a0d;--pl-chip:rgba(134,90,13,.07);--pl-rule:#ddcfac;--pl-glow:rgba(224,180,94,.3);--pl-hill1:#eadbb6;--pl-hill2:#e2cf9f;
+  background:linear-gradient(180deg,#f8efd4 0,var(--pl-bg) calc(var(--sk-art-w) * 1.25 + 120px),#fffaf0 100%)!important}}
+/* soft hills behind the arch, in the theme's colours (no navy) */
+html[data-pv] body #sheet.sk2>.sk-backdrop{height:calc(var(--sk-art-w) * 1.25 + 72px)!important}
+html[data-pv] body #sheet.sk2 .sk-backdrop::after{inset:auto 0 0!important;height:96px!important;
+  background:linear-gradient(180deg,transparent,var(--pl-bg))!important;-webkit-mask:none!important;mask:none!important}
+html[data-pv] body #sheet.sk2 .sheet-art.sk-art{margin:8px auto 16px!important}
+/* titles: up to two lines, never «…» on a name */
+html[data-pv] body #sheet.sk2 #shEyebrow,html[data-pv] body #sheet.sk2 .eyebrow{color:var(--pl-ctrl)!important;font-size:.8125rem!important;white-space:normal!important;text-align:start!important;margin:0 0 4px!important;max-width:none!important}
+html[data-pv] body #sheet .sh-head{align-items:flex-start!important;margin:0 0 8px!important}
+html[data-pv] body #sheet .sh-meta .sheet-title{white-space:normal!important;overflow:hidden!important;text-overflow:clip!important;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+  font:600 1.25rem/1.4 var(--f-body)!important;color:var(--pl-ink)!important;text-wrap:balance}
+html[data-pv] body #sheet .sh-meta .dim,html[data-pv] body #sheet.sk2 #shSub{white-space:normal!important;overflow:hidden;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+  font-size:.9375rem!important;line-height:1.45;color:var(--pl-dim)!important;margin:2px 0 0!important;max-width:none!important}
+html[data-pv] body #sheet .sh-ic{background:var(--pl-chip)!important;color:var(--pl-ink)!important}
+html[data-pv] body #sheet #shFav[aria-pressed="true"]{color:var(--pl-ctrl)!important}
+/* seek: 4px track, 44px touch area, times 13px with tabular digits */
+html[data-pv] body #sheet.sk2 .seek{margin:12px 0 4px!important;font-size:.8125rem!important;color:var(--pl-dim)!important}
+html[data-pv] body #sheet.sk2 .seek input[type=range]{height:44px!important;min-height:44px!important}
+html[data-pv] body #sheet.sk2 .seek input[type=range]::-webkit-slider-runnable-track{height:4px!important;background:linear-gradient(to left,var(--pl-ctrl) var(--p),color-mix(in srgb,var(--pl-ink) 16%,transparent) var(--p))!important}
+html[data-pv] body #sheet.sk2 .seek input[type=range]::-moz-range-track{height:4px;background:color-mix(in srgb,var(--pl-ink) 16%,transparent)}
+html[data-pv] body #sheet.sk2 .seek input[type=range]::-moz-range-progress{height:4px;background:var(--pl-ctrl)}
+html[data-pv] body #sheet.sk2 .seek input[type=range]::-webkit-slider-thumb{margin-top:-6px!important;width:16px;height:16px;background:var(--pl-ctrl)!important}
+html[data-pv] body #sheet.sk2 .seek input[type=range]:focus-visible{outline:2px solid var(--pl-ctrl);outline-offset:2px;border-radius:8px}
+/* transport: one gold 72px play button, quiet 48px neighbours */
+html[data-pv] body #sheet .ctrl{gap:clamp(4px,2.4vw,16px)!important;margin:4px 0 16px!important}
+html[data-pv] body #sheet .ctrl .c-sm{width:48px!important;height:48px!important;color:var(--pl-ink)!important;background:none!important}
+html[data-pv] body #sheet .ctrl .pb.big2,html[data-pv] body #sheet.sk2 #shPlay{width:72px!important;height:72px!important;border-radius:50%!important;
+  background:linear-gradient(160deg,#f6dc9c,#c99a45)!important;color:#1b1407!important;border:0!important;
+  box-shadow:0 0 0 6px color-mix(in srgb,#e0b45e 14%,transparent),0 12px 28px -12px rgba(0,0,0,.55)!important}
+html[data-theme="light"][data-pv] body #sheet .ctrl .pb.big2,html[data-theme="light"][data-pv] body #sheet.sk2 #shPlay{background:linear-gradient(160deg,#c9973a,#8a5c10)!important;color:#fffaf0!important}
+html[data-pv] body #sheet .ctrl .pb.big2 svg{width:30px!important;height:30px!important}
+/* secondary tools: pills in the theme colours, text 13px+ */
+html[data-pv] body #sheet.sk2 .sk-pill{background:var(--pl-chip)!important;color:var(--pl-ink)!important;border-color:var(--pl-rule)!important;font-size:.8125rem!important;min-height:44px!important}
+html[data-pv] body #sheet.sk2 .sk-pill svg{color:var(--pl-ctrl)!important}
+html[data-pv] body #sheet .chip{background:var(--pl-chip)!important;color:var(--pl-ink)!important}
+html[data-pv] body #sheet.sk2 .sheet-row .vol-f label,html[data-pv] body #sheet.sk2 #shQueue,html[data-pv] body #sheet.sk2 .sakina-history summary{font-size:.8125rem!important;color:var(--pl-dim)!important}
+html[data-pv] body #sheet.sk2 .sheet-row .vol-f input{accent-color:var(--pl-ctrl)}
+html[data-pv] body #sheet .live-badge{background:color-mix(in srgb,var(--live) 16%,transparent)!important;color:var(--live)!important}
+html[data-pv] body #sheet.sk2 .grab>svg,html[data-pv] body #sheet.sk2 .sk-share{background:var(--pl-chip)!important;color:var(--pl-ink)!important}
