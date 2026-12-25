@@ -3315,3 +3315,10 @@ html .seo-head:has(.surah-cta) p a.chip[href^="/mushaf/"]::after{content:" ‹"}
 @media (prefers-reduced-motion:reduce){html .seo-content .seo-head h1::after{animation:none}}
 html[data-motion="reduce"] .seo-head:has(.surah-cta) h1::after{animation:none}
 html[data-theme="dark"] .seo-head:has(.surah-cta) p a.chip[href^="/mushaf/"]{color:#e8c37a}
+/* Prayer-times city index: a quiet list of names on hairlines, not a wall of raised tiles */
+html .seo-content .grid:has(> a.card[href^="/prayer-times/"]){gap:8px}
+html .seo-content .grid > a.card[href^="/prayer-times/"]{min-height:48px;padding:8px 16px;background:transparent;box-shadow:none;
+  border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:12px;transition:border-color .2s cubic-bezier(.33,1,.68,1),background-color .2s cubic-bezier(.33,1,.68,1),transform .12s cubic-bezier(.33,1,.68,1)}
+html .seo-content .grid > a.card[href^="/prayer-times/"] b{font-weight:600}
+html .seo-content .grid > a.card[href^="/prayer-times/"]:hover{border-color:color-mix(in srgb,var(--gold) 60%,transparent);background:color-mix(in srgb,var(--gold) 6%,transparent)}
+html .seo-content .grid > a.card[href^="/prayer-times/"]:active{transform:scale(.98)}
