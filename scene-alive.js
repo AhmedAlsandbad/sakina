@@ -486,14 +486,20 @@
     if (CB - CT < 56) CT = CB - 56;
     var Wc = CR + 30, Hc = CB - CT, cx0 = -30;
     var tx = 16, ty = CB - Hc * 0.18, bx = 2, L = h - ty;
-    var by = top + Math.min(40, (hz - top) * 0.36), bx2 = Math.min(CR + 44, lb + 30, 148), bend = by + 7;
-    /* keep the branch, its leaves and the Ramadan fanous above every place the moon or the sun passes */
+    /* the bird's branch sits as low as it can while it, its leaves and the Ramadan fanous stay above
+       every place the moon or the sun passes; on a short sky it moves up beside the buttons */
     var room = function (x0, x1, y) { for (var x = x0; x <= x1; x += 3) if (y > clear(x) - 8) return false; return true; };
-    while (bx2 > CR + 6 && !room(tx, bx2 + 8, bend + 6)) bx2 -= 4;
-    if (!room(tx, bx2 + 8, bend + 6)) { by = Math.max(top + 10, by - 12); bend = by + 6; }
+    var by, bx2, bend, lim = CT + Hc * .42;
+    for (by = top + Math.min(40, (hz - top) * 0.36); by >= lim; by -= 3) {
+      bx2 = Math.min(CR + 44, by > top + 4 ? lb + 30 : lb - 10, 148);
+      for (; bx2 >= CR + 12; bx2 -= 4) if (room(tx, bx2 + 8, by + 13)) break;
+      if (bx2 >= CR + 12) break;
+    }
+    if (by < lim) { by = lim; bx2 = CR + 12; }
+    bend = by + 7;
     var fx = bx2 - 6; while (fx > tx + 24 && !room(fx - 8, fx + 6, bend + 32)) fx -= 4;
     var fan = room(fx - 8, fx + 6, bend + 32);
-    var bxB = tx + (bx2 - tx) * 0.6, byB = by + (bend - by) * 0.6 - 2.2;
+    var bxB = bx2 - Math.max(16, (bx2 - tx) * .34), byB = by + (bend - by) * (bxB - tx) / (bx2 - tx) - 2.2;
     tree.push('<path class="ln-trunk" d="M' + (bx - 13) + " " + (h + 2) + "C" + (bx - 9) + " " + r1(h - L * .42) + " " + (tx - 12) + " " + r1(ty + L * .46) + " " + (tx - 9) + " " + r1(ty) +
       "L" + (tx + 8) + " " + r1(ty) + "C" + (tx + 5) + " " + r1(ty + L * .4) + " " + (bx + 13) + " " + r1(h - L * .5) + " " + (bx + 12) + " " + (h + 2) + 'Z"/>');
     tree.push('<path class="ln-limb" d="M' + tx + " " + r1(ty + 4) + "C" + (tx + 8) + " " + r1(ty - Hc * .2) + " " + r1(CR * .45) + " " + r1(CT + Hc * .55) + " " + r1(CR * .6) + " " + r1(CT + Hc * .42) +
@@ -525,8 +531,8 @@
     });
     [[.97, .48, 20], [.88, .16, -34], [.6, .02, -76], [.3, .1, -104], [.76, .9, 64], [.44, .96, 92]].forEach(function (q, i) {
       cg[i % 3] += '<path class="ln-leaf" d="M0 0c3.4-3.6 9-3.6 12.4 0c-3.4 3.6-9 3.6-12.4 0z" transform="translate(' + r1(Math.min(CR - 8, cx0 + Wc * q[0])) + " " + r1(CT + Hc * q[1]) + ") rotate(" + q[2] + ')"/>'; });
-    tree.push(br);
     tree.push('<g class="ln-crown"><g class="ln-c1">' + cg[0] + '</g><g class="ln-c3">' + cg[2] + '</g><g class="ln-c2">' + cg[1] + "</g>" + '<g class="ln-hls">' + hl + "</g></g>");
+    tree.push(br);
     tree.push('<path class="ln-fall" d="M0 0c3.4-3.6 9-3.6 12.4 0c-3.4 3.6-9 3.6-12.4 0z" transform="translate(' + r1(CR * .55) + " " + r1(CB - 6) + ')"/>');
     /* ground: far dunes, the middle hill with the village, the near ground */
     var far = wave(-10, w + 10, function (x) { return hz + 9 + 4 * Math.sin(x / w * 7.6 + .6) + 2 * Math.sin(x / w * 17); }) + "L" + (w + 10) + " " + (h + 2) + "L-10 " + (h + 2) + "Z";
