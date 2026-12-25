@@ -137,5 +137,26 @@
         { transformOrigin: "50% 100%", transform: "none", opacity: 1 }
       ], { duration: 440, easing: "cubic-bezier(.22,1,.36,1)" });
     }).observe(sheet, { attributes: true, attributeFilter: ["hidden"] });
+    /* swipe the full player down to tuck it back into the bar (audit part 2 §17): only from the top
+       of the sheet and when it is scrolled to the top, so reading the queue still scrolls normally */
+    if (sheet) {
+      var dy0 = null, dyv = 0;
+      sheet.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "mouse" || sheet.scrollTop > 0 || !e.target.closest(".grab,.sheet-art,.sk-art,.sk-backdrop")) return;
+        dy0 = e.clientY; dyv = 0;
+      }, { passive: true });
+      sheet.addEventListener("pointermove", function (e) {
+        if (dy0 == null) return; dyv = Math.max(0, e.clientY - dy0);
+        if (dyv > 6 && !reduced()) { sheet.style.transition = "none"; sheet.style.transform = "translateY(" + Math.round(dyv * 0.85) + "px)"; }
+      }, { passive: true });
+      var drop = function () {
+        if (dy0 == null) return; dy0 = null;
+        sheet.style.transition = "transform .3s cubic-bezier(.33,1,.68,1)";
+        if (dyv > 96) { var c = document.getElementById("sheetClose"); if (c) c.click(); setTimeout(function () { sheet.style.transform = ""; sheet.style.transition = ""; }, 320); }
+        else { sheet.style.transform = ""; setTimeout(function () { sheet.style.transition = ""; }, 320); }
+        dyv = 0;
+      };
+      sheet.addEventListener("pointerup", drop); sheet.addEventListener("pointercancel", drop);
+    }
   }
 })();

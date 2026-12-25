@@ -3577,3 +3577,5 @@ html[data-theme="light"] :is(#hubYou,#v-radio>#ayahDay,.seo-content .card,.seo-c
 /* shelf titles read as section titles (they had shrunk to 12px-looking calligraphy) */
 html #v-quran .rec-shelf>.group-h,html #v-quran #calmShelf>.group-h{font-family:var(--f-display)!important;font-size:1.25rem!important;font-weight:600!important;line-height:1.4;color:var(--gold)!important;margin:32px 0 8px!important}
 html #v-quran .rec-shelf>p,html #v-quran .rec-shelf>.shelf-sub{font-size:.9375rem;color:var(--dim)}
+/* the top of the full player follows the finger when it is swiped down */
+html #sheet :is(.grab,.sheet-art,.sk-art){touch-action:none;touch-action:pan-down}
