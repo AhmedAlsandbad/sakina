@@ -630,11 +630,13 @@ def build_reciters(ctx: Ctx) -> list[dict]:
 
 
 PLAY_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>'
-RADIO_ORDER = ["cairo", "makkah", "sharjah", "riyadh", "ruqyah"]
+RADIO_ORDER = ["cairo", "makkah", "sharjah", "riyadh", "ruqyah", "abu-dhabi", "makkah-live", "oman", "zitouna"]
 
 
 def station_stream(ctx: Ctx, slug: str) -> str:
-    return re.search(r'<audio[^>]*src="([^"]+)"', ctx.pages[f"radio/{slug}"]["main_html"]).group(1)
+    main = ctx.pages[f"radio/{slug}"]["main_html"]
+    m = re.search(r'<audio[^>]*src="([^"]+)"', main) or re.search(r'data-play-stream="([^"]+)"', main)
+    return m.group(1)
 
 
 def station_cards(ctx: Ctx) -> str:
@@ -661,21 +663,16 @@ def station_cards(ctx: Ctx) -> str:
 HERO_STATIONS = [  # (station id as in data.js, English radio page or None, eyebrow tag, card title, card note, device title)
     ("cairo", "cairo", "Egypt", "Cairo", "Since 1964", "Quran Radio Cairo"),
     ("riyadh", "riyadh", "Saudi Arabia", "Riyadh", "The official station", "Quran Radio Riyadh"),
-    ("abudhabi", None, "UAE", "Abu Dhabi", "98.1 FM · Dubai 88.2", "Quran Radio Abu Dhabi"),
+    ("abudhabi", "abu-dhabi", "UAE", "Abu Dhabi", "98.1 FM · Dubai 88.2", "Quran Radio Abu Dhabi"),
     ("sharjah", "sharjah", "UAE", "Sharjah", "102.7 FM", "Quran Radio Sharjah"),
-    ("mecca", None, "Saudi Arabia", "Makkah", "Live", "Quran Radio Makkah"),
+    ("mecca", "makkah-live", "Saudi Arabia", "Makkah", "Live", "Quran Radio Makkah"),
     ("makkah", "makkah", "24/7", "Recitations", "Recitations around the clock", "Quran Recitations"),
-    ("oman", None, "Oman", "Muscat", "Live", "Quran Radio Oman"),
-    ("zitouna", None, "Tunisia", "Zitouna", "From Tunis", "Zitouna Quran Radio"),
+    ("oman", "oman", "Oman", "Muscat", "Live", "Quran Radio Oman"),
+    ("zitouna", "zitouna", "Tunisia", "Zitouna", "From Tunis", "Zitouna Quran Radio"),
     ("roqiah", "ruqyah", "24/7", "Ruqyah", "Ruqyah around the clock", "Ruqyah Radio"),
 ]
 # Stations with no English page of their own (the Arabic player has them all).
-EXTRA_STATIONS = [  # (station id, name, summary)
-    ("abudhabi", "Holy Quran Radio Abu Dhabi", "Live from Abu Dhabi on 98.1 FM, and on 88.2 FM in Dubai."),
-    ("mecca", "Holy Quran Radio Makkah", "Live from Makkah."),
-    ("oman", "Holy Quran Radio Oman", "Live from Muscat."),
-    ("zitouna", "Zitouna Quran Radio", "Live from Tunis."),
-]
+EXTRA_STATIONS = []  # every station now has its own English page (RADIO_ORDER)
 
 
 def data_streams() -> dict:
@@ -980,7 +977,10 @@ def build_radio(ctx: Ctx) -> list[dict]:
             fm = (f'<section class="box"><h2>{esc(st["name"])} frequency</h2><p>In {esc(st["fm_area"])} you can '
                   f'tune in on <b dir="ltr">{esc(st["fm"])}</b>. To listen online, use the live player at the top '
                   'of this page, no radio needed.</p></section>')
-        body = (f'<div class="box"><h2>Listen live to {esc(st["name"])}</h2>{audio(src)}<p class="note">If the stream stops for a '
+        player = audio(src) if not re.search(r"\.m3u8(\?|$)", src) else (
+            f'<div class="grid"><div class="card station-card"><a href="/en/radio/"><b>{esc(st["name"])}</b><small>{esc(st["summary"])}</small></a>'
+            f'<button class="station-play" type="button" data-play-stream="{esc(src)}" aria-pressed="false" aria-label="Play {esc(st["name"])}">{PLAY_SVG}</button></div></div>')
+        body = (f'<div class="box"><h2>Listen live to {esc(st["name"])}</h2>{player}<p class="note">If the stream stops for a '
                 'moment, press play again after a few seconds: it is a live source.</p></div>' + fm
                 + f'<section class="box"><h2>What you hear</h2><p>{esc(st["about"])}</p></section>'
                 '<section class="box"><h2>Questions</h2><h3>Is it a live broadcast?</h3><p>Yes, the player on '
