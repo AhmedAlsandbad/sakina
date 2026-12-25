@@ -355,7 +355,8 @@
   function setLabel(a, label, aria) {
     var tn = null; a.childNodes.forEach(function (c) { if (c.nodeType === 3 && c.textContent.trim()) tn = c; });
     if (tn) { if (tn.textContent !== label) tn.textContent = label; } else a.appendChild(document.createTextNode(label));
-    if (aria) a.setAttribute("aria-label", aria); else a.removeAttribute("aria-label");
+    /* the visible words are the accessible name (a different aria-label failed WCAG 2.5.3) */
+    if (aria && aria.indexOf(label) === 0) a.setAttribute("aria-label", aria); else a.removeAttribute("aria-label");
   }
 
   /* 5. The next prayer's ring and the glow when a prayer comes. */

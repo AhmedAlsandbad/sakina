@@ -2944,7 +2944,7 @@ function tickPrayer() {
         dot.animate([{ opacity: .9, transform: "scale(1)" }, { opacity: .35, transform: "scale(.7)" }, { opacity: .9, transform: "scale(1)" }], { duration: 2400, iterations: Infinity, easing: "ease-in-out" });
       }
     }
-    pbar.setAttribute("aria-label", `صلاة ${nx.n} ${inText}، الساعة ${to12(nextTime)}`);
+    pbar.removeAttribute("aria-label");
   }
   /* home: the five prayers in one row, the next one marked (Dec 23) */
   const hp = $("#hubPrayers");
@@ -3146,7 +3146,7 @@ window.sakinaApp = {
 { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=fe898340"; document.head.appendChild(l);
   const t = document.createElement("script"); t.src = "/sakina-tools.js?v=dad55af3"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=8b39d126"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=14e94ee5"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=b132436d"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */

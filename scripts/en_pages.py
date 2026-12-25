@@ -761,7 +761,7 @@ SCENE_EN = [
     ('<span id="sceneListenTx">استمع للإذاعة</span>', '<span id="sceneListenTx">Listen to the radio</span>'),
     ('href="/?quran=read#quran"', 'href="/en/quran/"'),
     ('افتح المصحف</a>', 'Open the Quran</a>'),
-    ('href="#prayer" aria-label="مواقيت الصلاة اليوم"', 'href="/en/prayer-times/" aria-label="Today\'s prayer times"'),
+    ('id="hubPrayers" href="#prayer"', 'id="hubPrayers" href="/en/prayer-times/"'),
     ('<b>الفجر</b>', '<b>Fajr</b>'), ('<b>الظهر</b>', '<b>Dhuhr</b>'), ('<b>العصر</b>', '<b>Asr</b>'),
     ('<b>المغرب</b>', '<b>Maghrib</b>'), ('<b>العشاء</b>', '<b>Isha</b>'),
 ]
