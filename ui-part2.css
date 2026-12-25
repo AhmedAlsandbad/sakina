@@ -3460,4 +3460,4 @@ html .scene.has-land .scene-cards::before{display:none}
 :root.sky-up.at-top[data-theme="light"] body::before{background:transparent}
 html .scene.has-land .sc-bakhoor{inset:auto!important;left:calc(var(--bkx,60px) - 22px)!important;top:calc(var(--bky,300px) - 118px)!important;height:122px!important;z-index:1}
 html .scene.has-land .sc-bakhoor::after{width:22px!important;height:26px!important;margin-left:-11px!important}
-html .scene.has-land .sc-bakhoor i{height:70px!important;bottom:18px!important}
+html .scene.has-land .sc-bakhoor i{height:56px!important;bottom:18px!important}

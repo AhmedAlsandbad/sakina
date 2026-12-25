@@ -571,7 +571,7 @@
     land.setAttribute("viewBox", "0 0 " + w + " " + h); land.setAttribute("width", w); land.setAttribute("height", h);
     land.innerHTML = drawLand(w, h, hz, top, lb, tb, mx);
     /* Friday's incense burner stands on the hill beside the houses, clear of the tree and the times */
-    sc.style.setProperty("--bkx", (EN ? w - (mx - 74) : mx - 74) + "px"); sc.style.setProperty("--bky", (hz + 12) + "px");
+    sc.style.setProperty("--bkx", (EN ? w - (mx + 62) : mx + 62) + "px"); sc.style.setProperty("--bky", (hz + 12) + "px");
   }
   function life() {
     if (!art || sc.classList.contains("touring")) return;
