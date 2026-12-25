@@ -50,7 +50,7 @@
       return;
     }
     var core = document.createElement("script");
-    core.src = "/seo-core.js?v=c000a58b";
+    core.src = "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@preview-moon-2/seo-core.js?v=c000a58b";
     core.async = false;
     core.dataset.sakinaSeoCore = "1";
     core.onload = loadRuntime;
