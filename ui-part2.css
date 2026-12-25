@@ -3555,3 +3555,8 @@ html[data-pv] body #sheet.sk2 .sheet-row .vol-f label,html[data-pv] body #sheet.
 html[data-pv] body #sheet.sk2 .sheet-row .vol-f input{accent-color:var(--pl-ctrl)}
 html[data-pv] body #sheet .live-badge{background:color-mix(in srgb,var(--live) 16%,transparent)!important;color:var(--live)!important}
 html[data-pv] body #sheet.sk2 .grab>svg,html[data-pv] body #sheet.sk2 .sk-share{background:var(--pl-chip)!important;color:var(--pl-ink)!important}
+/* the arch keeps the site's green and gold in both themes (no per-station blue under the frame) */
+html[data-pv] body #sheet .sk-arch{background:radial-gradient(circle at 50% 30%,rgba(224,180,94,.22),transparent 70%),
+  repeating-linear-gradient(45deg,rgba(224,180,94,.07) 0 2px,transparent 2px 16px),repeating-linear-gradient(-45deg,rgba(224,180,94,.07) 0 2px,transparent 2px 16px),
+  linear-gradient(170deg,#15433a,#08221c)!important}
+html[data-pv] body #sheet .sk-arch.is-live::before{background:radial-gradient(circle at 50% 58%,transparent 0 30%,rgba(242,213,149,.14) 31% 32%,transparent 33% 44%,rgba(242,213,149,.1) 45% 46%,transparent 47%)!important}
