@@ -2998,3 +2998,30 @@ html body .ayah-day-text:empty::before,html body .ayah-day-text:empty::after{dis
 /* Prayer note icons (dawn, sun, high sun, sunset, crescent) drawn in the same line. */
 html .hp-tip i{grid-column:1/-1;display:none}
 html .hp-tip svg{width:18px;height:18px;margin-inline-end:6px;vertical-align:-3px;stroke:#f6d79a;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* Dec 25 (design plan: "manuscript, not dashboard"). Reading pages.
+   1) Ayah marks drawn as Sakina's own 8-point star (two squares), gold line only,
+      the number in ink inside. The ﴿ ﴾ text stays in the page for search and copy.
+   2) The playing ayah gets one thin gold line that runs under it for the ayah's own
+      length (timings), and stops when paused. No glow, no pulsing. Reduced motion: full line. */
+html .surah-page .ayah-num{position:relative;display:inline-flex;align-items:center;justify-content:center;width:2.25em;height:2.25em;margin:0 .14em;padding:0;font-size:.6em;line-height:1;vertical-align:.12em;color:var(--ink);font-family:"Amiri Quran","Amiri",serif;font-feature-settings:"lnum"}
+html .surah-page .ayah-num::before{content:"";position:absolute;inset:0;background:var(--gold);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000'%3E%3Cpath stroke-width='1.25' stroke-linejoin='round' d='M12 .8L15.29 4.05L19.92 4.08L19.95 8.71L23.2 12L19.95 15.29L19.92 19.92L15.29 19.95L12 23.2L8.71 19.95L4.08 19.92L4.05 15.29L.8 12L4.05 8.71L4.08 4.08L8.71 4.05Z'/%3E%3Ccircle cx='12' cy='12' r='6.6' stroke-width='.7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000'%3E%3Cpath stroke-width='1.25' stroke-linejoin='round' d='M12 .8L15.29 4.05L19.92 4.08L19.95 8.71L23.2 12L19.95 15.29L19.92 19.92L15.29 19.95L12 23.2L8.71 19.95L4.08 19.92L4.05 15.29L.8 12L4.05 8.71L4.08 4.08L8.71 4.05Z'/%3E%3Ccircle cx='12' cy='12' r='6.6' stroke-width='.7'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+html .surah-page .ayah-num .an-b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html .surah-text .ayah.is-playing,html[dir="ltr"] .surah-text .ayah.is-playing,html:lang(en) .surah-text .ayah.is-playing{animation:none;box-shadow:none;background:linear-gradient(var(--gold),var(--gold)) no-repeat right bottom/100% 1.5px,color-mix(in srgb,var(--gold) 6%,transparent)}
+html:lang(en) .surah-text .ayah.is-playing{background-position:left bottom,0 0}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) .surah-text .ayah.is-playing{animation:ayLine var(--ay-dur,6s) linear var(--ay-at,0ms) both}
+  html.sl-paused:not([data-motion="reduce"]) .surah-text .ayah.is-playing{animation-play-state:paused}
+}
+@keyframes ayLine{from{background-size:0% 1.5px,auto}to{background-size:100% 1.5px,auto}}
+/* Dec 25 (design plan, fonts): one type scale on the content pages, 13 / 15 / 17 / 22 / 28 px, and one family per job.
+   Reem Kufi for page and section titles (H1/H2), Readex Pro for the interface and plain text (17px, the Apple HIG body
+   size), Amiri stays on duas and long Arabic text, Amiri Quran on ayat. Nothing below 13px. */
+:root{--ts-cap:.8125rem;--ts-ui:.9375rem;--ts-body:1.0625rem;--ts-h2:1.375rem;--ts-h1:1.75rem}
+main.seo .seo-content .seo-head h1{font-family:var(--f-display2);font-weight:600;font-size:var(--ts-h1)!important;line-height:1.45}
+main.seo .seo-content h2{font-family:var(--f-display2);font-weight:600;font-size:var(--ts-h2)!important;line-height:1.5;letter-spacing:0}
+main.seo .seo-content h3,main.seo .seo-content .card h3{font-family:var(--f-body);font-weight:600;font-size:var(--ts-body)!important;line-height:1.6}
+main.seo .seo-content>p,main.seo .seo-content .seo-head>p,main.seo .seo-content .box>p:not([class]),main.seo .seo-content .box li,main.seo .seo-content .faq p{font-size:var(--ts-body);line-height:1.85}
+main.seo .seo-content small,main.seo .seo-content .muted,main.seo .seo-content .dim,main.seo .crumbs,main.seo .seo-content .note{font-size:var(--ts-cap)!important}
+main.seo .seo-share-btn,main.seo .chip,main.seo .sp-btn{font-size:var(--ts-ui)}
+html[lang="en"] main.seo .seo-content .seo-head h1,html[lang="en"] main.seo .seo-content h2{font-family:var(--f-body);letter-spacing:-.01em}
+main.seo .seo-content .count{font-size:var(--ts-cap)}

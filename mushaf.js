@@ -123,6 +123,7 @@
     }
     var token = ++turnToken, from = shownPage, src = pageUrl(n);
     var failed = function () {
+      img.style.opacity = "";
       loading.textContent = T("تعذّر تحميل الصفحة، تحقق من الاتصال ثم حدّث.", "Couldn't load the page. Check your connection, then refresh.");
       loading.hidden = false;
     };
@@ -150,13 +151,15 @@
       img.src = src;
       shownPage = n;
       loading.hidden = true;
+      var dragged = img.style.opacity === "0"; img.style.opacity = "";
       if (img.animate && !calmMotion() && !root.classList.contains("mr-zoomed")) {
-        /* The mushaf reads right to left: a later page comes in from the left, an earlier one from the right */
-        var dx = (n > from ? -1 : 1) * 28;
+        /* The mushaf reads right to left: a later page comes in from the left, an earlier one from the right.
+           After a finger turn the new page lies in from a little further, like paper settling. */
+        var dx = (n > from ? -1 : 1) * (dragged ? 44 : 28);
         img.animate([
-          { transform: "translateX(" + dx + "px)", opacity: 0.4 },
+          { transform: "translateX(" + dx + "px)", opacity: dragged ? 0 : 0.4 },
           { transform: "none", opacity: 1 }
-        ], { duration: 220, easing: "cubic-bezier(.2,.7,.2,1)" });
+        ], { duration: dragged ? 320 : 220, easing: "cubic-bezier(.33,1,.68,1)" });
       }
     };
     next.onload = function () {
@@ -224,21 +227,52 @@
     else if (e.key === "Escape" && immersive && !document.fullscreenElement) setImmersive(false);
   });
 
-  /* swipe + tap zones on the page (disabled while zoomed: pan instead) */
-  var stage = $("#mrStage"), tx = null, ty = null, moved = false;
+  /* swipe + tap zones on the page (disabled while zoomed: pan instead).
+     Dec 25 (design plan): the page follows the finger like paper, pivoting on the spine side,
+     and finishes the turn in up to 320ms when let go (or settles back if the pull was short).
+     Reduced motion: no drag movement, the swipe just changes the page. */
+  var stage = $("#mrStage"), tx = null, ty = null, moved = false, dragging = false, dragX = 0;
+  var EASE = "cubic-bezier(.33,1,.68,1)";
+  var paint = function (x) {
+    var w = stage.clientWidth || 360, f = Math.min(1, Math.abs(x) / w);
+    img.style.transformOrigin = x > 0 ? "100% 50%" : "0% 50%";
+    img.style.transform = "translateX(" + x.toFixed(1) + "px) rotateY(" + ((x > 0 ? -1 : 1) * f * 14).toFixed(2) + "deg)";
+    img.style.filter = "brightness(" + (1 - f * 0.18).toFixed(3) + ")";
+  };
+  var clearDrag = function () { img.style.transform = img.style.filter = img.style.transformOrigin = ""; };
   stage.addEventListener("touchstart", function (e) {
-    tx = e.touches[0].clientX; ty = e.touches[0].clientY; moved = false;
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY; moved = false; dragging = false; dragX = 0;
   }, { passive: true });
   stage.addEventListener("touchmove", function (e) {
-    if (tx !== null && Math.abs(e.touches[0].clientX - tx) > 12) moved = true;
+    if (tx === null) return;
+    var dx = e.touches[0].clientX - tx, dy = e.touches[0].clientY - ty;
+    if (Math.abs(dx) > 12) moved = true;
+    if (root.classList.contains("mr-zoomed") || calmMotion() || !img.animate) return;
+    if (!dragging && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.2) dragging = true;
+    if (!dragging) return;
+    var edge = (dx > 0 && cur >= 604) || (dx < 0 && cur <= 1);
+    dragX = edge ? dx * 0.25 : dx;
+    paint(dragX);
   }, { passive: true });
   stage.addEventListener("touchend", function (e) {
     if (tx === null) return;
     var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
     tx = null;
-    if (!root.classList.contains("mr-zoomed") &&
-        Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-      go(cur + (dx > 0 ? 1 : -1)); /* swipe right = next (RTL book) */
+    var swipe = !root.classList.contains("mr-zoomed") && Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4;
+    var target = swipe ? clamp(cur + (dx > 0 ? 1 : -1)) : cur; /* swipe right = next (RTL book) */
+    if (!dragging) { if (swipe) go(cur + (dx > 0 ? 1 : -1)); return; }
+    dragging = false;
+    var from = img.style.transform, fromF = img.style.filter, w = stage.clientWidth || 360;
+    if (target !== cur) {
+      var sign = dx > 0 ? 1 : -1, left = Math.max(0, 1 - Math.abs(dragX) / w);
+      var a = img.animate([{ transform: from, filter: fromF },
+        { transform: "translateX(" + (sign * w * 0.7) + "px) rotateY(" + (-sign * 22) + "deg)", filter: "brightness(.8)", opacity: 0 }],
+        { duration: Math.max(140, Math.round(320 * left)), easing: EASE, fill: "forwards" });
+      a.onfinish = function () { img.style.opacity = "0"; a.cancel(); clearDrag(); go(target); };
+    } else {
+      clearDrag();
+      img.animate([{ transform: from, filter: fromF }, { transform: "none", filter: "none" }],
+        { duration: 260, easing: "cubic-bezier(.34,1.3,.64,1)" });
     }
   }, { passive: true });
   stage.addEventListener("click", function (e) {
