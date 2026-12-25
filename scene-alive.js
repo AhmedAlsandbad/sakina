@@ -130,7 +130,7 @@
     var r = sc.getBoundingClientRect(), s = Math.max(w / 400, h / 260), ox = (w - 400 * s) / 2, oy = h - 260 * s;
     var top = acts.getBoundingClientRect().bottom - r.top, bot = nx.getBoundingClientRect().top - r.top;
     if (bot - top < 100) return false;
-    SK = 0.72;
+    SK = 0.56;
     var rad = 18 * SK * s + 6;
     var uy = function (py) { return (py - oy) / s; }, ux = function (px) { return (px - ox) / s; };
     YH = uy(bot - rad); H = YH - uy(top + rad); DEPTH = Math.min(10, (rad - 6) / s);
