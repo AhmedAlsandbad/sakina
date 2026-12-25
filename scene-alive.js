@@ -642,7 +642,10 @@
   }
   /* pause every loop in the sky while it can't be seen */
   (function pauseOff() {
-    var vis = true, setP = function () { sc.classList.toggle("sc-paused", document.hidden || !vis); };
+    /* Paused when the page is hidden, the scene is off screen, or the full player covers it
+       (audit part 3, §35: no motion nobody sees, nothing competing with the recitation). */
+    var vis = true, sh = document.getElementById("sheet"), setP = function () { sc.classList.toggle("sc-paused", document.hidden || !vis || !!(sh && !sh.hidden)); };
+    if (sh && window.MutationObserver) new MutationObserver(setP).observe(sh, { attributes: true, attributeFilter: ["hidden"] });
     if (window.IntersectionObserver) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; setP(); }).observe(sc);
     document.addEventListener("visibilitychange", setP);
   })();

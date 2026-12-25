@@ -270,7 +270,7 @@ function paint(st) {
   const hs = $("#heroStatus");
   if (heroOn) {
     hs.className = "status" + (st === "playing" ? " live" : st === "error" ? " err" : "");
-    hs.textContent = { idle: "متوقف", loading: P.retries ? `جارِ إعادة الاتصال (${ard(P.retries)})…` : "جارِ الاتصال…", playing: "على الهواء الآن", error: "تعذّر التشغيل. تحقق من الإنترنت" }[st];
+    hs.textContent = { idle: "متوقف", loading: P.waitNet ? "انقطع البث مؤقتًا، نحاول إعادة الاتصال…" : P.retries ? `جارِ إعادة الاتصال (${ard(P.retries)})…` : "جارِ الاتصال…", playing: "على الهواء الآن", error: "تعذّر التشغيل. تحقق من الإنترنت" }[st];
     $("#retryBtn").hidden = st !== "error";
   } else { hs.className = "status"; hs.textContent = "جاهز"; $("#retryBtn").hidden = true; }
   $("#sheet").classList.toggle("playing", st === "playing");
@@ -326,7 +326,9 @@ function paint(st) {
   } else $("#rStatus").textContent = "";
   if (!cur || !cur.ctx) $("#rProg").hidden = true;
   paintPlayButtons(st);
-  if (st === "error" && !live && cur) toast("تعذّر تشغيل التلاوة. تحقق من الإنترنت");
+  /* Audit part 2, §27 (Dec 25): calm, specific messages with a way forward. */
+  if (st === "error" && cur) toast(!navigator.onLine ? "لا يوجد اتصال بالإنترنت الآن. سنكمل التشغيل تلقائيًا عند عودته."
+    : live ? "انقطع البث مؤقتًا. اضغط «إعادة المحاولة» أو اختر إذاعة أخرى." : "هذه التلاوة غير متاحة حاليًا. يمكنك اختيار قارئ آخر.");
   paintContinue(st);
   renderQueue();
   Wave.sync();
@@ -594,6 +596,9 @@ function load(fresh) {
 function fail() {
   clearTimeout(P.stallT);
   if (!P.want || !P.cur || retryPending) return;
+  /* No network (Wi-Fi to mobile data, tunnel, lift): keep the intent and wait for the
+     connection instead of spending the retries; the "online" handler resumes. */
+  if (!navigator.onLine) { P.waitNet = true; if (P.cur.kind === "file") P.pendingSeek = audio.currentTime || P.pendingSeek || 0; paint("loading"); return; }
   /* A saved copy that will not play: forget it for this visit and use the network. */
   if (String(audio.getAttribute("src") || "").startsWith("blob:") && window.sakinaTools && window.sakinaTools.offlineDrop) {
     window.sakinaTools.offlineDrop(P.cur.url); if (P.cur.kind === "file") P.pendingSeek = audio.currentTime || P.pendingSeek || 0;
@@ -615,7 +620,7 @@ function fail() {
     retryTimer = setTimeout(() => { retryPending = false; if (P.want && epoch === playbackEpoch) load(false); }, 900 * P.retries);
   } else { P.want = false; paint("error"); }
 }
-function stop() { playbackEpoch++; clearTimeout(retryTimer); retryPending = false; P.want = false; clearTimeout(P.stallT); audio.pause(); paint("idle"); }
+function stop() { playbackEpoch++; clearTimeout(retryTimer); retryPending = false; P.want = false; P.waitNet = false; clearTimeout(P.stallT); audio.pause(); paint("idle"); }
 function toggle() {
   if (!P.cur) {
     const saved = store.get("lastItem", null), it = saved && saved.key === "st:roqiah" ? stationItem(STATIONS.find(s => s.id === "roqiah")) : (saved || stationItem(STATIONS[0])), lq = store.get("lastQueue", null);
@@ -641,11 +646,17 @@ function prev() {
   if (P.qi > 0) { P.qi--; start(P.queue[P.qi]); }
 }
 
+/* One voice at a time across tabs and installed windows (audit part 3, §33): when this tab
+   starts playing it tells the others, and any other tab that is playing pauses. */
+const sakinaBus = (() => { try { return new BroadcastChannel("sakina-player"); } catch (e) { return null; } })();
+const tabId = Math.random().toString(36).slice(2);
+if (sakinaBus) sakinaBus.onmessage = e => { const d = e.data || {}; if (d.t === "play" && d.from !== tabId && (P.want || !audio.paused)) { savePos(); stop(); } };
+audio.addEventListener("playing", () => { try { sakinaBus && sakinaBus.postMessage({ t: "play", from: tabId }); } catch (e) {} });
 audio.addEventListener("loadedmetadata", () => { if (P.pendingSeek && audio.duration > P.pendingSeek + 5) audio.currentTime = P.pendingSeek; P.pendingSeek = 0; });
 audio.addEventListener("playing", () => {
   try { sessionStorage.setItem("sakina:played", "1"); } catch (e) {}
   if (document.body.classList.contains("player-idle")) { document.body.classList.remove("player-idle"); const d = $("#dock"); if (d && d.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) d.animate([{ transform: "translateY(24px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 300, easing: "cubic-bezier(.2,.8,.2,1)" }); }
-  clearTimeout(P.stallT); clearTimeout(retryTimer); retryPending = false; P.retries = 0; paint("playing");
+  clearTimeout(P.stallT); clearTimeout(retryTimer); retryPending = false; P.retries = 0; P.waitNet = false; paint("playing");
   if (P.want && P.cur && playbackStartedEpoch !== playbackEpoch) {
     playbackStartedEpoch = playbackEpoch;
     const it = P.cur, k = it.key || "";
@@ -658,7 +669,7 @@ audio.addEventListener("waiting", () => { if (!P.want) return; paint("loading");
 audio.addEventListener("pause", () => {
   if (!P.want && !audio.ended && P.state !== "error") { paint("idle"); return; }
   // paused by the system (call, headphones unplugged, lock-screen control): reflect it
-  setTimeout(() => { if (P.want && audio.paused && !audio.ended && audio.readyState >= 2) { P.want = false; clearTimeout(P.stallT); paint("idle"); } }, 400);
+  setTimeout(() => { if (P.want && !P.waitNet && navigator.onLine && audio.paused && !audio.ended && audio.readyState >= 2) { P.want = false; clearTimeout(P.stallT); paint("idle"); } }, 400);
 });
 audio.addEventListener("error", () => { if (audio.getAttribute("src")) fail(); });
 audio.addEventListener("ended", () => {
@@ -730,7 +741,11 @@ audio.addEventListener("timeupdate", () => {
 let seeking = false;
 seekBar.addEventListener("input", e => { seeking = true; lastCurSec = -1; tCur.textContent = fmt(e.target.value / 1000 * (audio.duration || 0)); });
 seekBar.addEventListener("change", e => { const d = audio.duration || 0; if (d) audio.currentTime = e.target.value / 1000 * d; seeking = false; });
-window.addEventListener("online", () => { if (P.state === "error" && P.cur) { P.retries = 0; load(false); } });
+window.addEventListener("online", () => {
+  if (!P.cur) return;
+  if (P.waitNet || P.state === "error" || (P.want && audio.paused)) { P.waitNet = false; P.retries = 0; if (P.cur.kind === "file") P.pendingSeek = audio.currentTime || P.pendingSeek || 0; P.want = true; load(false); }
+});
+window.addEventListener("offline", () => { if (P.want && P.cur) { P.waitNet = true; paint("loading"); } });
 
 /* controls */
 $("#capBtn").onclick = toggle;
@@ -3129,7 +3144,7 @@ window.sakinaApp = {
 { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=fe898340"; document.head.appendChild(l);
   const t = document.createElement("script"); t.src = "/sakina-tools.js?v=dad55af3"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=873cf04b"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=8b39d126"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=734dca9a"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */

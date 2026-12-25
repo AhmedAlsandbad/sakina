@@ -30,7 +30,7 @@ jobs:
           node-version: '20'
       - name: Install Playwright and Pillow
         run: |
-          python -m pip install playwright==1.49.1 pillow
+          python -m pip install playwright pillow
           python -m playwright install --with-deps chromium firefox webkit
       - name: Screens and checks
         run: |
@@ -40,6 +40,7 @@ jobs:
       - name: Lighthouse (mobile and desktop)
         if: always()
         run: |
+          (python -m http.server 8000 > /tmp/http2.log 2>&1 &) ; sleep 2
           export CHROME_PATH=$(python -c "from playwright.sync_api import sync_playwright as s; p=s().start(); print(p.chromium.executable_path); p.stop()")
           mkdir -p qa-out/lh
           for u in / /surahs/al-kahf/ /radio/ /adhkar/morning/; do
@@ -53,7 +54,8 @@ jobs:
           for f in sorted(glob.glob('qa-out/lh/*.json')):
               try:
                   d=json.load(open(f)); c=d['categories']; a=d['audits']
-                  out[os.path.basename(f)]={k:round((v['score'] or 0)*100) for k,v in c.items()}|{'LCP':a['largest-contentful-paint']['displayValue'],'CLS':a['cumulative-layout-shift']['displayValue'],'TBT':a['total-blocking-time']['displayValue'],
+                  g=lambda k: a.get(k,{}).get('displayValue','')
+                  out[os.path.basename(f)]={k:round((v['score'] or 0)*100) for k,v in c.items()}|{'LCP':g('largest-contentful-paint'),'CLS':g('cumulative-layout-shift'),'TBT':g('total-blocking-time'),'error':d.get('runtimeError',{}).get('message',''),
                     'failing':[k for k,v in a.items() if v.get('score') is not None and v['score']<0.9 and v.get('scoreDisplayMode') in ('binary','numeric')][:25]}
               except Exception as e: out[os.path.basename(f)]=str(e)
           json.dump(out,open('qa-out/lighthouse.json','w'),indent=1); print(json.dumps(out,indent=1))
