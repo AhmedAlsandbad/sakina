@@ -83,7 +83,7 @@
       const key = "enpt:" + (+city.lat).toFixed(2) + "," + (+city.lng).toFixed(2) + ":m" + city.method + ":s" + (city.school || 0) + ":" + day;
       const hit = store.get(key, null); if (hit && hit.Fajr) return Promise.resolve(hit);
       const url = "https://api.aladhan.com/v1/timings/" + day.split("-").reverse().join("-") + "?latitude=" + city.lat + "&longitude=" + city.lng + "&method=" + city.method + "&school=" + (city.school || 0);
-      return fetch(url).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => { const t = j && j.data && j.data.timings; if (!t || !t.Fajr) throw 0; const k = {}; ORDER.forEach(p => { k[p] = String(t[p]).slice(0, 5); }); store.set(key, k); return k; });
+      return fetch(url).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => { const t = j && j.data && j.data.timings; if (!t || !t.Fajr) throw 0; /* Auto theme (Dec 25): paper from Shurooq to Maghrib, by this city's times. */ try { const hm = x => { const [h, m] = String(x || "").split(":").map(Number); return h * 60 + m; }; const a = hm(t.Sunrise), b = hm(t.Maghrib); if (a > 0 && b > a) { localStorage.setItem("sakina:dayWindow", JSON.stringify({ a, b })); const tm = localStorage.getItem("sakina:themeMode"), mode = tm ? JSON.parse(tm) : (localStorage.getItem("sakina:theme") ? "manual" : "time"); if (mode === "time") { const d = new Date(), n = d.getHours() * 60 + d.getMinutes(), th = n >= a && n < b ? "light" : "dark"; if (document.documentElement.dataset.theme !== th) { document.documentElement.classList.add("theme-anim"); setTimeout(() => document.documentElement.classList.remove("theme-anim"), 450); document.documentElement.dataset.theme = th; } } } } catch (e) {} const k = {}; ORDER.forEach(p => { k[p] = String(t[p]).slice(0, 5); }); store.set(key, k); return k; });
     };
     let T = null, N = null, day = "";
     const txt = $("#scNextTx");
@@ -99,11 +99,11 @@
       const fri = wd === "Fri" || (wd === "Thu" && T.Maghrib && now >= mins(T.Maghrib) * 60);
       hp.querySelectorAll(".hp").forEach(el => {
         if (el.dataset.p === "Dhuhr") { const b = el.querySelector("b"), nm = fri ? "Jumu'ah" : "Dhuhr"; if (b && b.textContent !== nm) b.textContent = nm; }
-        const k = el.dataset.p, s = el.querySelector("span"), v = to12(T[k]);
+        const k = el.dataset.p, s = el.querySelector("span"), v = to12(tomorrow && k === "Fajr" && N && N.Fajr ? N.Fajr : T[k]);
         if (T[k] && el.dataset.t !== T[k]) el.dataset.t = T[k];
         if (s.textContent !== v) s.textContent = v;
         el.classList.toggle("next", k === nx);
-        el.classList.toggle("past", !tomorrow && mins(T[k]) * 60 <= now);
+        el.classList.toggle("past", tomorrow ? k !== "Fajr" : mins(T[k]) * 60 <= now);
       });
       const at = tomorrow ? (N && N.Fajr) : T[nx];
       if (!at || !txt) return;
@@ -148,4 +148,4 @@
 })();
 
 /* Dec 24: the home scene, alive (headline by time, sun and moon by the clock, tilt, continue buttons, prayer ring). */
-(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=e0067663"; s.defer = true; document.head.appendChild(s); })();
+(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=43c1fea1"; s.defer = true; document.head.appendChild(s); })();
