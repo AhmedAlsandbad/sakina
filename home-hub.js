@@ -78,8 +78,8 @@
        point the same link at that ayah instead. */
     var rr = document.getElementById("resumeRead"), last = store.get("lastRead", null);
     if (!rr || !last || !last.s || !last.a || !NAMES[last.s - 1]) return;
-    /* Nothing real to continue (opened al-Fatiha, ayah 1): no card (his screenshot, Dec 24). */
-    if (last.s === 1 && last.a <= 1) { var mp0 = store.get("mushafPage", 0); if (!(mp0 > 1)) rr.hidden = true; return; }
+    /* Nothing real to continue (a surah opened at ayah 1, no reading past it): no card (his screenshots, Dec 24 and 25). */
+    if (last.a <= 1) { var mp0 = store.get("mushafPage", 0); if (!(mp0 > 1)) rr.hidden = true; return; }
     rr.href = "/?quran=read#quran"; try { localStorage.setItem("sakina:readAt", JSON.stringify({ s: last.s, a: last.a })); } catch (e) {}
     var title = rr.querySelector(".rr-title"), meta = rr.querySelector(".rr-meta"), bar = rr.querySelector(".rr-bar i");
     if (title) title.innerHTML = 'كمّل سورة ' + esc(NAMES[last.s - 1]) + ' من الآية ' + ard(last.a);
