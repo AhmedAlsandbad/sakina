@@ -2930,13 +2930,14 @@ function tickPrayer() {
   if (hp) hp.dataset.now = (now / 60).toFixed(2);
   if (hp && PT.t.Sunrise && hp.dataset.rise !== String(PT.t.Sunrise).slice(0, 5)) hp.dataset.rise = String(PT.t.Sunrise).slice(0, 5);
   if (hp) hp.querySelectorAll(".hp").forEach(el => {
-    const k = el.dataset.p, t = el.querySelector("span"), v = to12(PT.t[k]);
+    /* After Isha the row shows tomorrow's Fajr, so it matches the line above it (his iPhone, Dec 25). */
+    const k = el.dataset.p, t = el.querySelector("span"), v = to12(tomorrow && k === "Fajr" && PT.next && PT.next.Fajr ? PT.next.Fajr : PT.t[k]);
     if (PT.t[k] && el.dataset.t !== PT.t[k]) el.dataset.t = PT.t[k];
     if (t.textContent !== v) t.textContent = v;
     const nb = el.querySelector("b"), nm = k === "Dhuhr" ? (cityWeekday(PT.tz) === "Fri" || jm === "eve" ? "الجمعة" : "الظهر") : null;
     if (nb && nm && nb.textContent !== nm) nb.textContent = nm;
     el.classList.toggle("next", tomorrow ? k === "Fajr" : k === nx.k);
-    el.classList.toggle("past", !tomorrow && mins(PT.t[k]) * 60 <= now);
+    el.classList.toggle("past", tomorrow ? k !== "Fajr" : mins(PT.t[k]) * 60 <= now);
   });
   const chip = $("#nextChip"); chip.hidden = false;
   const chipHtml = `<b>${nx.n}</b> ${to12(nextTime)}`;

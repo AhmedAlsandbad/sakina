@@ -3037,3 +3037,17 @@ html .scene[data-sky=duha] .sc-garland .gl-star,html .scene[data-sky=day] .sc-ga
   html:not([data-motion="reduce"]) .scene .sc-garland .gl-star{animation:glTwinkle 3.6s ease-in-out infinite;animation-delay:calc(var(--i,0) * 420ms)}
 }
 @keyframes glTwinkle{0%,100%{opacity:.9;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+
+/* Dec 25 (his iPhone at 19:02): at night the sky is the page, not a box on it. In the Night theme
+   (and with Auto after Maghrib) the home sky runs edge to edge on phones, with no rounded frame. */
+@media (max-width:760px){
+  :root[data-theme="dark"] .scene,:root:not([data-theme]) .scene{margin-inline:calc(50% - 50vw)!important;border-radius:0!important;box-shadow:none!important;padding-inline:22px}
+  @media (prefers-color-scheme:light){:root:not([data-theme]) .scene{margin-inline:0!important;border-radius:26px!important;padding-inline:18px}}
+}
+/* The next prayer is the bright dot itself: no box drawn around the first prayer. */
+html .scene .hub-prayers .hp:first-child::after{content:none!important}
+/* A soft shade under the five times so the mosque and hills sit back and the numbers read clearly. */
+html .scene .scene-cards{position:relative;z-index:1}
+html .scene .scene-cards::before{content:"";position:absolute;z-index:-1;inset:-28px -24px -18px;pointer-events:none;background:linear-gradient(to bottom,rgba(8,12,28,0),rgba(8,12,28,.42) 55%,rgba(8,12,28,.55))}
+/* Passed prayers: filled dot, softer text; the next one stays the brightest. */
+html .scene .hub-prayers .hp.past b,html .scene .hub-prayers .hp.past span{opacity:.6}

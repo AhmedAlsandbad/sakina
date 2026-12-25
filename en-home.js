@@ -99,11 +99,11 @@
       const fri = wd === "Fri" || (wd === "Thu" && T.Maghrib && now >= mins(T.Maghrib) * 60);
       hp.querySelectorAll(".hp").forEach(el => {
         if (el.dataset.p === "Dhuhr") { const b = el.querySelector("b"), nm = fri ? "Jumu'ah" : "Dhuhr"; if (b && b.textContent !== nm) b.textContent = nm; }
-        const k = el.dataset.p, s = el.querySelector("span"), v = to12(T[k]);
+        const k = el.dataset.p, s = el.querySelector("span"), v = to12(tomorrow && k === "Fajr" && N && N.Fajr ? N.Fajr : T[k]);
         if (T[k] && el.dataset.t !== T[k]) el.dataset.t = T[k];
         if (s.textContent !== v) s.textContent = v;
         el.classList.toggle("next", k === nx);
-        el.classList.toggle("past", !tomorrow && mins(T[k]) * 60 <= now);
+        el.classList.toggle("past", tomorrow ? k !== "Fajr" : mins(T[k]) * 60 <= now);
       });
       const at = tomorrow ? (N && N.Fajr) : T[nx];
       if (!at || !txt) return;
