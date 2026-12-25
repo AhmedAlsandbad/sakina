@@ -25,6 +25,7 @@ import re
 import statistics
 import sys
 import urllib.request
+import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -139,6 +140,23 @@ def recitations() -> dict:
             ratio = round((sec / letters[n]) / statistics.median(ref_sec), 2) if sec and ref_sec else None
             row["checked"].append({"surah": n, "kbps": k, "seconds": sec, "pace_vs_reciter": ratio,
                                    "verdict": "likely cut" if ratio is not None and ratio < 0.5 else ("lower bitrate, length fits" if ratio else "unknown")})
+    # Saving for offline listening fetches the file with mode "cors": a host that sends no
+    # Access-Control-Allow-Origin for the site cannot be saved, so check one file per host.
+    hosts = {}
+    for _, _, url in jobs: hosts.setdefault(url.split("/")[2], url)
+    for url in re.findall(r'https://(?:archive\.org/download|d1\.islamhouse\.com|download\.quranicaudio\.com|everyayah\.com)/[^"' + "'" + r'\s)]+\.mp3', app + (ROOT / "reciters" / "directory.js").read_text(encoding="utf-8")):
+        hosts.setdefault(url.split("/")[2], url)
+    def cors(item):
+        host, url = item
+        try:
+            req = urllib.request.Request(url, headers={**UA, "Origin": "https://sakinaquran.net", "Range": "bytes=0-1"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                a = r.headers.get("Access-Control-Allow-Origin")
+                return host, {"status": r.status, "allow_origin": a, "final_host": urllib.parse.urlsplit(r.geturl()).netloc, "can_save": a in ("*", "https://sakinaquran.net")}
+        except Exception as e:
+            return host, {"error": str(e)[:80], "can_save": False}
+    with cf.ThreadPoolExecutor(8) as ex:
+        out["save_offline_cors"] = dict(ex.map(cors, hosts.items()))
     out["files_checked"] = len(jobs)
     out["files_bad"] = sum(len(r["bad"]) for r in out["reciters"])
     out["files_suspect_short"] = sum(len(r["small"]) for r in out["reciters"])
@@ -193,7 +211,7 @@ def main() -> int:
     short = {k: v for k, v in report.items() if k != "recitations"}
     if "recitations" in report:
         r = report["recitations"]
-        short["recitations"] = {k: r.get(k) for k in ("files_checked", "files_bad", "files_suspect_short", "missing_ids", "error")}
+        short["recitations"] = {k: r.get(k) for k in ("files_checked", "files_bad", "files_suspect_short", "missing_ids", "error", "save_offline_cors")}
     print(json.dumps(short, ensure_ascii=False, indent=1))
     return 0
 
