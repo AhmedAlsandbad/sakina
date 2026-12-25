@@ -532,13 +532,15 @@
       mini.id = "capArt"; mini.className = "cap-art"; mini.setAttribute("aria-hidden", "true");
       mini.innerHTML = '<b></b><img alt="" width="64" height="80" decoding="async" hidden>';
       cap.insertAdjacentElement("beforebegin", mini);
+      /* a photo that fails to load leaves the name card, never a broken-image icon */
+      const mim = mini.querySelector("img"); mim.addEventListener("error", () => { mim.hidden = true; });
     }
     const paintMini = () => {
       if (!mini) return;
       mini.style.setProperty("--h", card.style.getPropertyValue("--h") || 152);
       mini.firstChild.innerHTML = mono.innerHTML;
       const im = mini.querySelector("img"), photo = sheet.dataset.photo || "";
-      if (photo) { if (im.getAttribute("src") !== photo) im.src = photo; im.hidden = false; }
+      if (photo) { if (im.getAttribute("src") !== photo) { im.hidden = true; im.onload = () => { im.hidden = false; }; im.src = photo; } else if (im.complete && im.naturalWidth) im.hidden = false; }
       else { im.hidden = true; im.removeAttribute("src"); }
     };
     const moMini = new MutationObserver(paintMini);
@@ -612,7 +614,9 @@
     ["#shTextBtn", "#shStageBtn"].forEach(id => {
       const b = $(id); if (!b) return;
       b.removeAttribute("style"); b.classList.remove("chip"); b.classList.add("sk-pill");
-      const svg = b.querySelector("svg"), label = b.textContent.trim();
+      /* one short word under each tool so nothing is cut at 84px; the full name stays as the button's name */
+      const svg = b.querySelector("svg"), full = b.textContent.trim(), label = id === "#shTextBtn" ? "النص" : "العرض";
+      if (!b.getAttribute("aria-label")) b.setAttribute("aria-label", full);
       b.textContent = ""; if (svg) b.appendChild(svg);
       b.insertAdjacentHTML("beforeend", '<span class="sk-pill-t"></span>'); b.querySelector(".sk-pill-t").textContent = label;
       bar.appendChild(b);
