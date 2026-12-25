@@ -2856,3 +2856,21 @@ main.seo .box:has(a[href="/#ruqyah"])>ul>li::before{content:counter(rq,arabic-in
 /* Reciter pages: the surah name and its line «سورة رقم …» ran together on one line; the line now sits under the name. */
 main.seo .card>a:has(>.surah-meta){display:flex!important;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
 main.seo .card>a>.surah-meta{display:block!important;margin:0!important;font-size:.8rem!important;font-weight:400!important;color:var(--dim)!important}
+
+/* Dec 25 (design plan, Ramadan): tonight's moon replaces the countdown ring. Paper card with one thin rule
+   instead of a gold glow; gold only on the lit part of the moon. The lit part settles in once (520ms, ease-out). */
+.sakina-cd{background:var(--panel)!important;border:1px solid var(--rule)!important;border-radius:20px;padding:16px 16px 16px 24px;gap:24px}
+.sakina-cd-ring{display:flex;flex-direction:column;align-items:center;gap:8px;flex:none}
+.sakina-moon{display:block;overflow:visible}
+.sakina-moon-dark{fill:currentColor;opacity:.1}
+.sakina-moon-lit{fill:var(--gold)}
+.sakina-moon-rim{fill:none;stroke:currentColor;stroke-opacity:.22;stroke-width:.75}
+.sakina-cd-ring .sakina-moon{width:88px;height:88px;color:var(--ink);filter:drop-shadow(0 0 10px color-mix(in srgb,var(--gold) 22%,transparent))}
+.sakina-moon-cap{font-size:.72rem;color:var(--dim);white-space:nowrap}
+.ramadan-home .rh-moon .sakina-moon{width:30px;height:30px;color:var(--ink)}
+.season-card .sc-act .sakina-moon{width:26px;height:26px;color:var(--ink)}
+.sakina-cd-u{background:transparent!important;border:1px solid var(--rule);border-radius:12px}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) .sakina-cd-ring .sakina-moon-lit{animation:skMoonIn 520ms cubic-bezier(.33,1,.68,1) both;transform-origin:24px 24px}
+}
+@keyframes skMoonIn{from{opacity:0;transform:scale(.94)}}
