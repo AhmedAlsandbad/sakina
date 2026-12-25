@@ -385,7 +385,6 @@ html[lang="en"] .box>.sp .sp-state,html[lang="en"] .box>.sp .sp-live{line-height
 .ayah-share-btn:disabled{opacity:.55;cursor:default}
 .ayah-share-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .rm-lead{margin:2px 0 8px;font-size:var(--fs-sm);color:var(--dim)}
-.rm-imsak-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 0;border:1px solid var(--rule);border-radius:14px}
 .rm-imsak-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.875rem}
 .rm-imsak-table caption{text-align:start;padding:10px 12px;font-weight:700}
 .rm-imsak-table th,.rm-imsak-table td{padding:8px 10px;border-top:1px solid var(--rule);text-align:center;white-space:nowrap}

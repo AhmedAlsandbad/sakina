@@ -332,6 +332,9 @@
       view.appendChild(hitsBox);
       input = $("#ayahQ", box); status = $(".qs-status", hitsBox); list = $(".qs-list", hitsBox); more = $(".qs-more", hitsBox);
       surahBox = $(".qs-surahs", box);
+      var recEl = document.getElementById("recList");
+      if (recEl) new MutationObserver(function () { syncEmpty(); }).observe(recEl, { childList: true });
+      new MutationObserver(function () { syncEmpty(); }).observe(surahBox, { attributes: true, attributeFilter: ["hidden"] });
       input.addEventListener("focus", prime, { once: true });
       input.addEventListener("input", function () { live(); clearTimeout(timer); timer = setTimeout(go, 280); });
       /* ?q= from the Quran hub page's search field (Dec 24): search it at once, then drop it from the address. */
@@ -347,6 +350,11 @@
       more.onclick = function () { render(30); };
       list.addEventListener("click", act);
     }
+    /* Dec 25 (his review: typing only «الحصري» filtered the reciters but still said «لم نجد»):
+       the reciter and surah lists can fill in after the ayah search answers, so the "nothing
+       found" note is re-checked whenever they change, and hides while any of them has results. */
+    function otherHits() { return !surahBox.hidden || !!document.querySelector("#recList [data-rec], #recList [data-sura-search], #recList a.item"); }
+    function syncEmpty() { var hb = $("#ayahHits"); if (hb && lastQ && !hits.length) hb.hidden = otherHits(); }
     function prime() { try { app.loadQuranFont(); } catch (e) {} quran().then(function (d) { data = d; }).catch(function () {}); }
     function go() {
       var q = input.value.trim();
@@ -360,8 +368,7 @@
         data = d; buildIndex(d);
         if (input.value.trim() !== q) return;
         hits = runSearch(q);
-        var other = !surahBox.hidden || !!document.querySelector("#recList [data-rec]");
-        if (!hits.length) $("#ayahHits").hidden = other;
+        syncEmpty();
         status.textContent = hits.length ? (hits.length === 1 ? "آية واحدة" : ard(hits.length) + " آية") + " فيها «" + q + "»"
           : "لم نجد «" + q + "» في السور أو القرّاء أو الآيات. جرّب كلمة أقصر، أو اكتبها بلا همزات وتشكيل.";
         render(30);
@@ -889,7 +896,7 @@
     function loadCard() {
       if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
       return new Promise(function (res, rej) {
-        var sc = document.createElement("script"); sc.src = "/verse-card.js?v=7c897bd1"; sc.async = true;
+        var sc = document.createElement("script"); sc.src = "/verse-card.js?v=3cac7f61"; sc.async = true;
         sc.onload = function () { window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card")); }; sc.onerror = rej;
         document.head.appendChild(sc);
       });

@@ -3055,6 +3055,97 @@ html .scene .hub-prayers .hp.past{opacity:.66}
 /* The moon can rise behind the next-prayer line: a soft shadow keeps the words clear over it. */
 html .scene .scene-next{text-shadow:0 1px 2px rgba(6,10,24,.7),0 0 12px rgba(6,10,24,.55)}
 
+/* One appearance sheet (Dec 25, his review items): the moon button opens Paper, Night and Auto with
+   a little preview of each, and the reduce-motion switch. The old «المظهر والحركة» fold in the
+   settings is folded into it. Bottom sheet on phones, small card on wide screens; it rises on the
+   house ease in 440ms, the veil fades in 260ms, presses answer in 90-140ms. */
+.appearance-options{display:none!important}
+.apx{position:fixed;inset:0;z-index:92;display:grid;align-items:end;justify-items:center}
+.apx[hidden]{display:none}
+.apx-veil{position:absolute;inset:0;background:color-mix(in srgb,var(--ink) 30%,transparent);opacity:0;transition:opacity .26s cubic-bezier(.33,1,.68,1)}
+.apx-card{position:relative;width:min(560px,100%);padding:8px 16px calc(24px + env(safe-area-inset-bottom));border:1px solid var(--rule);border-bottom:0;border-radius:28px 28px 0 0;background:var(--panel);color:var(--ink);box-shadow:0 -16px 48px rgba(0,0,0,.18);transform:translateY(104%);transition:transform .44s cubic-bezier(.33,1,.68,1)}
+.apx.in .apx-veil{opacity:1}
+.apx.in .apx-card{transform:none}
+.apx-grab{display:block;width:40px;height:4px;margin:0 auto 8px;border-radius:2px;background:var(--rule)}
+.apx-head{display:flex;align-items:center;justify-content:space-between;min-height:48px}
+.apx-head h2{margin:0;font-family:var(--f-display);font-size:1.25rem;font-weight:600}
+.apx-done{min-height:44px;padding:0 12px;border:0;background:none;color:var(--gold);font:inherit;font-weight:600;cursor:pointer;border-radius:12px}
+.apx-looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.apx-look{display:grid;justify-items:center;gap:8px;padding:12px 8px;border:1px solid var(--rule);border-radius:20px;background:transparent;color:var(--ink);font:inherit;cursor:pointer;transition:border-color .14s,background-color .14s}
+.apx-look b{font-weight:600;font-size:.9375rem}
+.apx-look[aria-checked="true"]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 9%,var(--panel));box-shadow:inset 0 0 0 1px var(--gold)}
+.apx-look:active{transform:scale(.97);transition:transform .09s}
+.apx-look:focus-visible,.apx-row:focus-visible,.apx-done:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.apx-sw{position:relative;display:block;width:72px;height:52px;border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,.12)}
+.apx-sw i{position:absolute;inset-inline:10px;height:5px;border-radius:3px}
+.apx-sw i:nth-child(1){top:11px;width:30px;inset-inline-end:auto}
+.apx-sw i:nth-child(2){top:22px}
+.apx-sw i:nth-child(3){top:33px;inset-inline-end:22px}
+.apx-sw-paper{background:#f5efe0}
+.apx-sw-paper i{background:#3a2f1e;opacity:.55}.apx-sw-paper i:nth-child(1){background:#8a5c0e;opacity:1}
+.apx-sw-night{background:#0b1d19}
+.apx-sw-night i{background:#e9dfc7;opacity:.5}.apx-sw-night i:nth-child(1){background:#d6a84a;opacity:1}
+.apx-sw-auto{background:linear-gradient(135deg,#f5efe0 0 50%,#0b1d19 50% 100%)}
+.apx-sw-auto i{background:#d6a84a;opacity:.8}
+.apx-note{margin:8px 4px 0;color:var(--dim);font-size:.8125rem;line-height:1.5;text-align:center}
+.apx-row{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:64px;margin-top:16px;padding:8px 16px;border:1px solid var(--rule);border-radius:20px;background:transparent;color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.apx-row span:first-child{display:grid;gap:2px}
+.apx-row b{font-weight:600;font-size:.9375rem}
+.apx-row small{color:var(--dim);font-size:.8125rem}
+.apx-tg{position:relative;flex:none;width:52px;height:32px;border-radius:16px;background:color-mix(in srgb,var(--ink) 20%,transparent);transition:background-color .26s cubic-bezier(.33,1,.68,1)}
+.apx-tg i{position:absolute;top:3px;inset-inline-start:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .26s cubic-bezier(.33,1,.68,1)}
+.apx-row[aria-checked="true"] .apx-tg{background:var(--gold)}
+html[dir="rtl"] .apx-row[aria-checked="true"] .apx-tg i{transform:translateX(-20px)}
+html:not([dir="rtl"]) .apx-row[aria-checked="true"] .apx-tg i{transform:translateX(20px)}
+@media(min-width:840px){.apx{align-items:center}.apx-card{border-bottom:1px solid var(--rule);border-radius:28px;padding-bottom:24px;transform:translateY(16px) scale(.98);opacity:0;transition:transform .44s cubic-bezier(.33,1,.68,1),opacity .3s}.apx.in .apx-card{opacity:1}.apx-grab{display:none}}
+@media(prefers-reduced-motion:reduce){.apx-veil,.apx-card,.apx-tg,.apx-tg i{transition:none}}
+html[data-motion="reduce"] .apx-veil,html[data-motion="reduce"] .apx-card{transition:none}
+
+/* "أكمل يومك في سكينة" sat outside .seo-content on surah pages, so its four links ran together
+   as one underlined line. Same pills as the related links under it. */
+.daily-links .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.daily-links .links a{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--rule);background:var(--panel);border-radius:var(--r-pill,999px);padding:6px 14px;font-size:var(--fs-sm,.875rem);color:var(--ink);text-decoration:none;transition:border-color .14s,color .14s}
+.daily-links .links a:hover,.daily-links .links a:focus-visible{border-color:var(--gold);color:var(--gold)}
+.daily-links .links a:active{transform:scale(.97);transition:transform .09s}
+
+/* English search sheet (Dec 25). Same identity as the Arabic search: panel card, hairline rule,
+   gold for marks only, El Messiri group titles, 8-point star around surah numbers, 8px scale.
+   Motion: veil 260ms, card rises 440ms on the house ease, rows stagger 45ms; reduced motion shows
+   the sheet at once. */
+html.ens-open{overflow:hidden}
+.ens{position:fixed;inset:0;z-index:90;display:grid;justify-items:center;align-items:start;padding:calc(12px + env(safe-area-inset-top)) 16px 16px}
+.ens[hidden]{display:none}
+.ens-veil{position:absolute;inset:0;background:color-mix(in srgb,var(--ink) 34%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .26s cubic-bezier(.33,1,.68,1)}
+.ens-card{position:relative;width:min(640px,100%);max-height:calc(100dvh - 24px - env(safe-area-inset-top));display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:24px;background:var(--panel);color:var(--ink);box-shadow:0 24px 64px rgba(0,0,0,.22);opacity:0;transform:translateY(-16px) scale(.98);transition:opacity .3s cubic-bezier(.33,1,.68,1),transform .44s cubic-bezier(.33,1,.68,1);overflow:hidden}
+.ens.in .ens-veil,.ens.in .ens-card{opacity:1}
+.ens.in .ens-card{transform:none}
+.ens-bar{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--rule)}
+.ens-glass{display:grid;place-items:center;width:24px;height:24px;color:var(--gold);flex:none}
+.ens-glass svg{width:20px;height:20px}
+.ens-bar input{flex:1;min-width:0;min-height:48px;border:0;background:none;color:var(--ink);font:inherit;font-size:1.0625rem;outline:none}
+.ens-bar input::-webkit-search-cancel-button{-webkit-appearance:none}
+.ens-x{min-height:44px;padding:0 12px;border:0;border-radius:12px;background:none;color:var(--gold);font:inherit;font-size:.9375rem;cursor:pointer}
+.ens-x:active{opacity:.6;transition:opacity .1s}
+.ens-out{overflow:auto;overscroll-behavior:contain;padding:8px 8px 16px}
+.ens-hint{margin:16px 12px;color:var(--dim);font-size:.9375rem;line-height:1.6}
+.ens-g h3{margin:16px 12px 8px;font-family:var(--f-display);font-size:.875rem;font-weight:600;letter-spacing:.02em;color:var(--dim)}
+.ens-g ol{list-style:none;margin:0;padding:0}
+.ens-row{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border-radius:16px;color:var(--ink);text-decoration:none;animation:ensIn .44s cubic-bezier(.33,1,.68,1) var(--d,0ms) both;transition:background-color .14s}
+.ens-row:hover,.ens-row.on,.ens-row:focus-visible{background:color-mix(in srgb,var(--gold) 10%,var(--panel));outline:none}
+.ens-row:active{transform:scale(.99);transition:transform .09s}
+.ens-num,.ens-ic{position:relative;display:grid;place-items:center;width:36px;height:36px;flex:none;font-size:.8125rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ens-num::before{content:"";position:absolute;inset:0;background:var(--gold);opacity:.6;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000'%3E%3Cpath stroke-width='1.25' stroke-linejoin='round' d='M12 .8L15.29 4.05L19.92 4.08L19.95 8.71L23.2 12L19.95 15.29L19.92 19.92L15.29 19.95L12 23.2L8.71 19.95L4.08 19.92L4.05 15.29L.8 12L4.05 8.71L4.08 4.08L8.71 4.05Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000'%3E%3Cpath stroke-width='1.25' stroke-linejoin='round' d='M12 .8L15.29 4.05L19.92 4.08L19.95 8.71L23.2 12L19.95 15.29L19.92 19.92L15.29 19.95L12 23.2L8.71 19.95L4.08 19.92L4.05 15.29L.8 12L4.05 8.71L4.08 4.08L8.71 4.05Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.ens-ic{border-radius:12px;background:color-mix(in srgb,var(--gold) 12%,var(--panel));color:var(--gold)}
+.ens-ic svg{width:18px;height:18px}
+.ens-tx{display:grid;min-width:0;flex:1}
+.ens-tx b{font-weight:600;font-size:.9688rem;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ens-tx small{color:var(--dim);font-size:.8125rem;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ens-ar{flex:none;font-family:var(--f-quran,"Amiri",serif);font-size:1.0625rem;color:var(--dim)}
+@keyframes ensIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(min-width:840px){.ens{padding-top:12vh}}
+@media(prefers-reduced-motion:reduce){.ens-veil,.ens-card,.ens-row{transition:none;animation:none}.ens-card{transform:none}}
+.ens-still .ens-row{animation:none}
+
 /* Dec 25 (his iPhone at 20:23): on phones the sun's arc has its own band of sky under the buttons,
    so the headline and buttons never sit on it and the moon is always in view. The sky grows taller
    for it. Sun and moon are drawn a little smaller on the arc (the script sets --sk and --so). */
@@ -3077,3 +3168,119 @@ html .scene .scene-next{text-shadow:0 1px 2px rgba(6,10,24,.7),0 0 12px rgba(6,1
 }
 @media (max-width:760px){html .scene.arc-fit .scene-art .ly{translate:0 var(--hd,0px)}}
 html .scene .scene-art .sc-glow{pointer-events:none;transition:opacity 1.2s cubic-bezier(.33,1,.68,1);mix-blend-mode:screen}
+
+/* Ramadan timetable (Dec 25 redesign, his note «شكل الامساكيه مش الي متوقعه»), in the site's
+   own look: El Messiri heading over a thin gold rule with the 8-point star, Ramadan days in the
+   same star as the ayah numbers, column names that stay on screen while scrolling, four times
+   that fit a 390px phone, Fridays and the odd nights of the last ten marked, today tinted.
+   Gold only for marks, as the design plan says. */
+#rmImsak .rm-imk-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:16px 0 12px}
+#rmImsak .rm-imk-seg{display:inline-flex;gap:2px;padding:3px;border-radius:999px;border:1px solid var(--rule);background:color-mix(in srgb,var(--gold) 6%,var(--panel))}
+#rmImsak .rm-imk-seg button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--dim);font:inherit;font-size:.875rem;font-weight:600;cursor:pointer;transition:background-color .26s cubic-bezier(.33,1,.68,1),color .26s cubic-bezier(.33,1,.68,1),transform .12s cubic-bezier(.33,1,.68,1)}
+#rmImsak .rm-imk-seg button:active{transform:scale(.96)}
+#rmImsak .rm-imk-seg button[aria-pressed="true"]{background:var(--panel-2,var(--panel));color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12),0 0 0 1px color-mix(in srgb,var(--gold) 30%,transparent)}
+#rmImsak .rm-imk-print{min-height:36px}
+#rmImsak .rm-imk{border:1px solid var(--rule);border-radius:20px;background:var(--panel);overflow:clip;animation:imkIn .44s cubic-bezier(.33,1,.68,1) both}
+@keyframes imkIn{from{opacity:0;transform:translateY(8px)}}
+#rmImsak .rm-imk-head{position:relative;text-align:center;padding:24px 16px 16px;background:radial-gradient(120% 90% at 50% 0,color-mix(in srgb,var(--gold) 9%,transparent),transparent 70%)}
+#rmImsak .rm-imk-orn{position:relative;display:block;width:120px;height:14px;margin:0 auto 10px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--gold) 70%,transparent) 30%,color-mix(in srgb,var(--gold) 70%,transparent) 70%,transparent) center/100% 1px no-repeat}
+#rmImsak .rm-imk-orn::before,#rmImsak .rm-dn::before,#rmImsak .lg-witr::before{content:"";background:var(--gold);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000'%3E%3Cpath stroke-width='1.25' stroke-linejoin='round' d='M12 .8L15.29 4.05L19.92 4.08L19.95 8.71L23.2 12L19.95 15.29L19.92 19.92L15.29 19.95L12 23.2L8.71 19.95L4.08 19.92L4.05 15.29L.8 12L4.05 8.71L4.08 4.08L8.71 4.05Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000'%3E%3Cpath stroke-width='1.25' stroke-linejoin='round' d='M12 .8L15.29 4.05L19.92 4.08L19.95 8.71L23.2 12L19.95 15.29L19.92 19.92L15.29 19.95L12 23.2L8.71 19.95L4.08 19.92L4.05 15.29L.8 12L4.05 8.71L4.08 4.08L8.71 4.05Z'/%3E%3C/svg%3E") center/contain no-repeat}
+#rmImsak .rm-imk-orn::before{position:absolute;inset:0;margin:auto;width:14px;height:14px}
+#rmImsak .rm-imk-head h3{margin:0;font-family:var(--f-display2,inherit);font-size:1.25rem;line-height:1.4;color:var(--ink)}
+#rmImsak .rm-imk-range{margin:4px 0 0;font-size:.8125rem;color:var(--dim);font-variant-numeric:tabular-nums}
+#rmImsak .rm-imk-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 16px;margin:10px 0 0;font-size:.75rem;color:var(--dim)}
+#rmImsak .rm-imk-legend span{display:inline-flex;align-items:center;gap:6px}
+#rmImsak .lg-fri::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+#rmImsak .lg-witr::before{width:12px;height:12px;-webkit-mask-size:contain;mask-size:contain}
+#rmImsak .rm-imk-today{margin-top:12px}
+#rmImsak .rm-imk-t{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-variant-numeric:tabular-nums;font-size:.9375rem}
+#rmImsak .rm-imk-t caption{padding:0}
+#rmImsak .rm-imk-t th:first-child{width:34%}
+#rmImsak .rm-imk-t thead th{position:sticky;top:calc(66px + env(safe-area-inset-top,0px));z-index:2;padding:10px 4px 8px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:color-mix(in srgb,var(--panel) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:.75rem;font-weight:600;color:var(--dim);text-align:center;line-height:1.2}
+#rmImsak .rm-imk-t thead th:first-child{text-align:start;padding-inline-start:16px}
+#rmImsak .rm-imk-t thead th small{display:block;margin-top:2px;font-size:.6875rem;font-weight:400;opacity:.75}
+#rmImsak .rm-imk-t thead th.k{color:var(--ink)}
+#rmImsak .rm-imk-t tbody th,#rmImsak .rm-imk-t td{padding:10px 4px;border-top:1px solid color-mix(in srgb,var(--rule) 60%,transparent)}
+#rmImsak .rm-imk-t tbody tr:first-child th,#rmImsak .rm-imk-t tbody tr:first-child td{border-top:0}
+#rmImsak .rm-imk-t tbody th{text-align:start;padding-inline-start:12px;font-weight:400;white-space:normal}
+#rmImsak .rm-imk-t td{text-align:center;color:var(--dim);white-space:nowrap}
+#rmImsak .rm-imk-t td.k{color:var(--ink);font-weight:600}
+#rmImsak .rm-dn{position:relative;display:inline-grid;place-items:center;width:30px;height:30px;vertical-align:middle;font-size:.8125rem;font-weight:700;color:var(--ink)}
+#rmImsak .rm-dn::before{position:absolute;inset:0;z-index:-1;opacity:.55}
+#rmImsak .rm-dd{display:inline-block;vertical-align:middle;max-width:calc(100% - 38px);margin-inline-start:6px;font-size:.75rem;line-height:1.3;color:var(--dim)}
+#rmImsak tr.fri .rm-dd{color:var(--gold);font-weight:600}
+#rmImsak tr.l10{background:color-mix(in srgb,var(--gold) 3.5%,transparent)}
+#rmImsak tr.witr .rm-dn::before{opacity:1;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 .8L15.29 4.05L19.92 4.08L19.95 8.71L23.2 12L19.95 15.29L19.92 19.92L15.29 19.95L12 23.2L8.71 19.95L4.08 19.92L4.05 15.29L.8 12L4.05 8.71L4.08 4.08L8.71 4.05Z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 .8L15.29 4.05L19.92 4.08L19.95 8.71L23.2 12L19.95 15.29L19.92 19.92L15.29 19.95L12 23.2L8.71 19.95L4.08 19.92L4.05 15.29L.8 12L4.05 8.71L4.08 4.08L8.71 4.05Z'/%3E%3C/svg%3E")}
+#rmImsak tr.witr .rm-dn{color:#2a1d05}
+#rmImsak tr.rm-now{background:color-mix(in srgb,var(--gold) 13%,transparent)}
+#rmImsak tr.rm-now td,#rmImsak tr.rm-now .rm-dd{color:var(--ink);font-weight:700}
+#rmImsak tr.rm-now th{box-shadow:inset 3px 0 0 var(--gold)}
+[dir="rtl"] #rmImsak tr.rm-now th{box-shadow:inset -3px 0 0 var(--gold)}
+#rmImsak .rm-imk-status{margin:16px 0}
+@media (max-width:380px){#rmImsak .rm-imk-t{font-size:.875rem}#rmImsak .rm-imk-t th:first-child{width:36%}#rmImsak .rm-imk-seg button{padding:0 10px}}
+@media (prefers-reduced-motion:reduce){#rmImsak .rm-imk{animation:none}}
+html[data-motion="reduce"] #rmImsak .rm-imk{animation:none}
+@media print{
+  body *{visibility:hidden}
+  #rmImsakBox,#rmImsakBox *{visibility:visible}
+  #rmImsakBox{position:absolute;inset:0 0 auto;margin:0;border:0;box-shadow:none}
+  #rmImsak .rm-imk-bar,#rmImsak .rm-imk-today{display:none}
+  #rmImsak .rm-imk-t thead th{position:static;backdrop-filter:none}
+}
+#rmImsak [hidden]{display:none!important}
+#rmImsak .rm-imk-print{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);font:inherit;font-size:.8125rem;font-weight:600;cursor:pointer;transition:transform .12s cubic-bezier(.33,1,.68,1),border-color .26s}
+#rmImsak .rm-imk-print:active{transform:scale(.96)}
+#rmImsak .rm-imk-print:hover{border-color:color-mix(in srgb,var(--gold) 45%,var(--rule))}
+#rmImsak .rm-imk-today{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border-radius:999px;background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--ink);font-size:.8125rem;font-weight:700;text-decoration:none}
+
+/* Day sky that moves by the minute (Dec 25, his ask «كانها واقعيه»): the first tint after load lands
+   at once, so the page doesn't shift colour while you look; later changes fade over 1.6s as before.
+   The far flock flies the other way, smaller and slower. */
+.scene.sky-now .scene-art :is(.sk1,.sk2,.sk3,.h1,.h2,.h3,.sun-disc,.sun-glow,.moon,.stars,.clouds,.birds){transition:none!important}
+.scene-art .birds.b2{stroke-width:.9;stroke-opacity:.55}
+@media(prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .scene-art .birds.b2{animation:scFly2 34s linear infinite;animation-delay:-14s}}
+@keyframes scFly2{0%{transform:translate(-40px,96px)}100%{transform:translate(440px,72px)}}
+
+/* Home after the bigger sky (his iPhone, Dec 25 21:07: «اتاكد بعد التكبير ان التناسق والمسافات ... ولو في
+   نوتش وان الايقونز الافضل كدا ولا تبقي في باك جراوند»):
+   1. the arc's band is shorter, so headline, buttons, arc and times read as one piece (8px steps);
+   2. the header buttons are glass over the night sky (see-through, thin light border, blur) and a soft
+      paper glass by day, same 44px size and icon stroke;
+   3. the sky fades into the page at its foot instead of stopping in a hard band above the tabs;
+   4. the notch strip takes the sky's colour at the top of the page in the installed app. */
+@media(max-width:760px){
+  html .scene .scene-acts{margin-bottom:clamp(120px,32vw,144px)}
+}
+header.top .icon-btn,header.top .lang-switch{-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2)}
+:root[data-theme="light"] header.top .icon-btn{background:color-mix(in srgb,var(--panel) 72%,transparent);border-color:color-mix(in srgb,var(--gold) 26%,var(--rule));color:color-mix(in srgb,var(--gold) 86%,var(--ink))}
+@media(max-width:760px){
+  :root[data-theme="dark"].sky-up.at-top body:has(#v-radio:not([hidden])) header.top :is(.icon-btn,.lang-switch){background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,248,236,.18)!important;color:#f2d9a6!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+  :root[data-theme="dark"].sky-up.at-top body:has(#v-radio:not([hidden])) header.top :is(.icon-btn,.lang-switch):active{background:rgba(255,255,255,.14)!important}
+  :root[data-theme="dark"].sky-up.at-top body::before{background:transparent}
+  :root[data-theme="dark"].sky-up #v-radio .hub>#hubScene{padding-bottom:80px!important;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 96px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 96px),transparent)}
+}
+@media(max-width:760px) and (prefers-color-scheme:dark){
+  :root:not([data-theme]).sky-up.at-top body:has(#v-radio:not([hidden])) header.top :is(.icon-btn,.lang-switch){background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,248,236,.18)!important;color:#f2d9a6!important}
+  :root:not([data-theme]).sky-up.at-top body::before{background:transparent}
+  :root:not([data-theme]).sky-up #v-radio .hub>#hubScene{padding-bottom:80px!important;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 96px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 96px),transparent)}
+}
+
+/* Lettering (Dec 25, his reference «اقتبس من شكل الخط»: bold calligraphic words, the marks and a small
+   swash in the accent colour, the letters in the main colour). Ideas only, our own drawing: the home
+   headline and the Friday title are set in Aref Ruqaa 700, the gold word gets a hand-drawn gold swash
+   under it with one dot, like the two-tone marks in the reference. Gold stays the only accent. */
+html .scene .scene-title{font-family:"Aref Ruqaa",var(--f-body);font-weight:700;font-size:clamp(2rem,9vw,3.1rem);line-height:1.5;letter-spacing:0;max-width:14ch}
+html .scene .scene-title em{position:relative;display:inline-block;font-family:"Aref Ruqaa",var(--f-display);font-weight:700;font-size:1.08em;color:#f6cf7e;padding-bottom:.08em}
+html .scene .scene-title em::after{content:"";position:absolute;inset-inline:-6%;bottom:-.12em;height:.36em;background:#f6cf7e;opacity:.9;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 22'%3E%3Cpath d='M118 5c-6 9-22 14-46 14C46 19 22 16 4 11c14 2 34 3 52 2 26-1 46-4 62-8z'/%3E%3Cpath d='M10 12c-5-1-9 1-9 4s4 4 6 2c-3 0-4-2-2-3 2-1 4 0 5-3z'/%3E%3Ccircle cx='60' cy='4' r='2.2'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 22'%3E%3Cpath d='M118 5c-6 9-22 14-46 14C46 19 22 16 4 11c14 2 34 3 52 2 26-1 46-4 62-8z'/%3E%3Cpath d='M10 12c-5-1-9 1-9 4s4 4 6 2c-3 0-4-2-2-3 2-1 4 0 5-3z'/%3E%3Ccircle cx='60' cy='4' r='2.2'/%3E%3C/svg%3E") center/100% 100% no-repeat;transform-origin:right center}
+html[dir="ltr"] .scene .scene-title em::after,html:not([dir="rtl"]) .scene .scene-title em::after{transform:scaleX(-1)}
+@media(prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .scene .scene-title em::after{animation:swashIn .75s cubic-bezier(.33,1,.68,1) .35s both}}
+@keyframes swashIn{from{clip-path:inset(0 0 0 100%);opacity:0}to{clip-path:inset(0 0 0 0);opacity:.9}}
+#fridayTitle{font-family:"Aref Ruqaa",var(--f-display);font-weight:700;letter-spacing:0}
+
+/* Wide screens: the arc rides over the prayer times on their side of the sky (scene-alive.js fit),
+   with the same smaller sun and the hills moved down under its horizon. */
+@media (min-width:761px){
+  html .scene.arc-fit:not(.touring)[style*="--sx"] .scene-art .sun{transform:translate(calc(var(--sx) + var(--px,0) * -4px),calc(var(--sy) + var(--py,0) * -10px)) scale(var(--sk,1));transform-origin:var(--so,96px 132px)}
+  html .scene.arc-fit .scene-art .ly{translate:0 var(--hd,0px)}
+  html .scene .scene-cards{padding-top:clamp(120px,14vw,168px)}
+}

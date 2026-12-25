@@ -782,7 +782,7 @@
     if (sheetP) return sheetP;
     sheetP = new Promise(function (res) {
       var l = document.createElement("link"); l.rel = "stylesheet";
-      l.href = "/fonts.css?v=c11a1a74";
+      l.href = "/fonts.css?v=efaedff8";
       l.onload = res; l.onerror = res; document.head.appendChild(l);
     });
     return sheetP;

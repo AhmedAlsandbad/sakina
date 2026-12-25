@@ -40,7 +40,7 @@
   const SURAH_SLUGS = ["al-fatiha","al-baqarah","aal-e-imran","an-nisa","al-maidah","al-anam","al-araf","al-anfal","at-tawba","yunus","hud","yusuf","ar-rad","ibrahim","al-hijr","an-nahl","al-isra","al-kahf","maryam","taha","al-anbiya","al-hajj","al-muminun","an-nur","al-furqan","ash-shuara","an-naml","al-qasas","al-ankabut","ar-rum","luqman","as-sajdah","al-ahzab","saba","fatir","ya-sin","as-saffat","sad","az-zumar","ghafir","fussilat","ash-shura","az-zukhruf","ad-dukhan","al-jathiyah","al-ahqaf","muhammad","al-fath","al-hujurat","qaf","adh-dhariyat","at-tur","an-najm","al-qamar","ar-rahman","al-waqiah","al-hadid","al-mujadila","al-hashr","al-mumtahanah","as-saff","al-jumuah","al-munafiqun","at-taghabun","at-talaq","at-tahrim","al-mulk","al-qalam","al-haqqah","al-maarij","nuh","al-jinn","al-muzzammil","al-muddaththir","al-qiyamah","al-insan","al-mursalat","an-naba","an-naziat","abasa","at-takwir","al-infitar","al-mutaffifin","al-inshiqaq","al-buruj","at-tariq","al-ala","al-ghashiyah","al-fajr","al-balad","ash-shams","al-layl","ad-duha","ash-sharh","at-tin","al-alaq","al-qadr","al-bayyinah","az-zalzalah","al-adiyat","al-qariah","at-takathur","al-asr","al-humazah","al-fil","quraysh","al-maun","al-kawthar","al-kafirun","an-nasr","al-masad","al-ikhlas","al-falaq","an-nas"];
   let verseCardP = null;
   const loadVerseCard = () => window.sakinaVerseCard ? Promise.resolve(window.sakinaVerseCard) : verseCardP || (verseCardP = new Promise((res, rej) => {
-    const t = document.createElement("script"); t.src = "/verse-card.js?v=7c897bd1"; t.async = true;
+    const t = document.createElement("script"); t.src = "/verse-card.js?v=3cac7f61"; t.async = true;
     t.onload = () => window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card"));
     t.onerror = () => { verseCardP = null; rej(new Error("card")); };
     document.head.appendChild(t);
@@ -310,7 +310,7 @@
 
   if (/^\/ramadan\/?$/.test(location.pathname) && document.getElementById("ramadanApp")) {
     const s = document.createElement("script");
-    s.src = "/ramadan.js?v=a90bfe2f";
+    s.src = "/ramadan.js?v=2211186e";
     s.defer = true;
     document.head.appendChild(s);
     const c = document.createElement("script");
@@ -1075,4 +1075,24 @@
   var busy = false, mo = new MutationObserver(function () { if (busy) return; busy = true; order(); setTimeout(function () { busy = false; }, 0); });
   mo.observe(hd, { childList: true, subtree: true });
   setTimeout(function () { mo.disconnect(); }, 10000);
+})();
+
+/* Dec 25 (his note: the bottom player must never cover the last lines). --dock-h was a fixed
+   guess per page, so when the mini player, the tabs or the reading bar made the dock taller,
+   the end of a surah or a list sat under it. The real dock height is measured instead (its
+   safe-area padding left out, since the page rules add that themselves) and kept current as
+   the dock changes; slide-away transforms don't change it, so scrolling never shifts the page. */
+(function dockFit() {
+  var d = document.getElementById("dock") || document.querySelector(".dock");
+  if (!d || !window.ResizeObserver) return;
+  var root = document.documentElement, last = -1;
+  function fit() {
+    var cs = getComputedStyle(d), h = 0;
+    if (cs.display !== "none" && cs.visibility !== "hidden") h = Math.max(0, Math.round(d.offsetHeight - (parseFloat(cs.paddingBottom) || 0)));
+    if (h !== last) { last = h; root.style.setProperty("--dock-h", h + "px"); }
+  }
+  new ResizeObserver(fit).observe(d);
+  new MutationObserver(fit).observe(d, { attributes: true, attributeFilter: ["class", "hidden", "style"] });
+  addEventListener("resize", fit, { passive: true });
+  fit();
 })();

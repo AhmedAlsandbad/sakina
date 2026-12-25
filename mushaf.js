@@ -8,6 +8,7 @@
    الكهف, and keeps offering it while flipping through its pages. */
 "use strict";
 (function () {
+  var lrTimer = 0;
   var root = document.getElementById("mushafReader");
   if (!root || !window.SAKINA_MUSHAF) return;
   var NAMES = window.SAKINA_MUSHAF.names, PAGES = window.SAKINA_MUSHAF.pages, NAMES_AR = NAMES;
@@ -197,7 +198,9 @@
     var count = $("#mrMarksCount");
     if (count) { count.hidden = !bookmarks.length; count.textContent = ar(bookmarks.length); }
     store.set("mushafPage", cur); markDay();
-    store.set("lastRead", { s: r[0], a: r[1], p: cur, t: Date.now() }); /* Dec 24: «كمّل سورة … من الآية …» from the first ayah of the page being read */
+    /* Dec 24: «كمّل سورة … من الآية …» from the first ayah of the page being read; Dec 25: only after
+       12 seconds on the page, so a glance doesn't count as reading */
+    clearTimeout(lrTimer); var lrPage = cur; lrTimer = setTimeout(function () { if (cur === lrPage) store.set("lastRead", { s: r[0], a: r[1], p: cur, t: Date.now() }); }, 12000);
     try { history.replaceState(null, "", BASE + (HOST ? "?embed=1&page=" : "?page=") + cur); } catch (e) {}
     trackWird();
     root.querySelectorAll(".mr-index button").forEach(function (b) {
@@ -506,7 +509,7 @@
   function loadCard() {
     if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
     return cardP || (cardP = new Promise(function (res, rej) {
-      var t = document.createElement("script"); t.src = "/verse-card.js?v=7c897bd1"; t.async = true;
+      var t = document.createElement("script"); t.src = "/verse-card.js?v=3cac7f61"; t.async = true;
       t.onload = function () { window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card")); };
       t.onerror = function () { cardP = null; rej(new Error("card")); };
       document.head.appendChild(t);
