@@ -154,10 +154,10 @@
   }
   /* The track and its dots never go below the horizon (his iPhone, Dec 25 21:07: the end dots were half
      under the hills and the passed stretch ended in the air). The sun itself still sinks under it. */
-  var top = function (y) { return Math.min(y, YH - 7); };
+  var arcY = function (y) { return Math.min(y, YH - 7); };
   function line(n0, n1, map) {
     var d = "", steps = 40;
-    for (var i = 0; i <= steps; i++) { var p = map(n0 + (n1 - n0) * i / steps); d += (i ? "L" : "M") + p[0].toFixed(1) + " " + top(p[1]).toFixed(1); }
+    for (var i = 0; i <= steps; i++) { var p = map(n0 + (n1 - n0) * i / steps); d += (i ? "L" : "M") + p[0].toFixed(1) + " " + arcY(p[1]).toFixed(1); }
     return d;
   }
   /* A sky that changes through the day like the real one (Dec 25, his ask: «الصبح طيور والشمس وشروق
@@ -241,7 +241,7 @@
         var k = c.dataset.p, t = T[k], show = !night ? t != null : (k === "Isha" || k === "Fajr");
         c.style.display = show ? "" : "none"; if (!show) return;
         var q = night ? mapT(k === "Isha" ? I : F + 1440) : mapT(t);
-        c.setAttribute("cx", q[0].toFixed(1)); c.setAttribute("cy", top(q[1]).toFixed(1));
+        c.setAttribute("cx", q[0].toFixed(1)); c.setAttribute("cy", arcY(q[1]).toFixed(1));
       });
       var qs = arc.querySelector(".arc-qiyam");
       if (night) { var third = F + 1440 - (F + 1440 - M) / 3, qq = mapT(third); qs.setAttribute("transform", "translate(" + qq[0].toFixed(1) + " " + qq[1].toFixed(1) + ")"); }
