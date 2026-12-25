@@ -767,7 +767,7 @@ SCENE_EN = [
 def scene_en() -> str:
     page = ar_home()
     i = page.index('<div class="scene" id="hubScene"')
-    j = page.index('<div class="hub-hello">', i)
+    j = page.index('</section>', i)  # the scene runs to the end of the home's hub section
     out = page[i:j].rstrip()
     for a, b in SCENE_EN:
         if a not in out:
