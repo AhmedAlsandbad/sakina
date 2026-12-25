@@ -133,6 +133,8 @@
     document.documentElement.classList.remove("surah-listening");
   }
   audio.addEventListener("timeupdate", function () {
+    /* A last timeupdate can arrive after the close button stopped it: don't mark an ayah again. */
+    if (bar.hidden) return;
     var d = audio.duration; prog.style.transform = "scaleX(" + (d ? Math.min(1, audio.currentTime / d) : 0) + ")";
     bar.querySelector(".sl-time").textContent = mmss(audio.currentTime);
     var a = ayahAt(audio.currentTime); if (a) mark(a);
