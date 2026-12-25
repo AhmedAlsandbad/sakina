@@ -86,13 +86,75 @@ def crawl_links():
             if not ok: bad.setdefault(u, []).append(str(f.relative_to(ROOT)))
     return {"pages": len(files), "broken": {k: v[:3] for k, v in list(bad.items())[:60]}, "broken_count": len(bad)}
 
+
+async def player_checks(browser, base, out):
+    """Full player (surah and radio) screenshots, data kept after reload, one voice across tabs."""
+    res = {"shots": [], "persist": None, "one_voice": None}
+    for th in ("dark", "light"):
+        for (w, h) in ((390, 685), (1440, 900)):
+            for kind in ("surah", "radio"):
+                ctx = await browser.new_context(viewport={"width": w, "height": h}, is_mobile=w < 700, has_touch=w < 700)
+                await ctx.add_init_script(init_js(None, th, returning=True))
+                page = await ctx.new_page(); errs = []
+                page.on("pageerror", lambda e: errs.append(str(e)[:200]))
+                f = str(out / "shots" / f"player-{kind}-{th}-{w}.png")
+                try:
+                    await page.goto(base + ("/#quran" if kind == "surah" else "/"), wait_until="domcontentloaded", timeout=30000)
+                    await page.wait_for_timeout(3500)
+                    if kind == "surah":
+                        await page.evaluate("() => { const b = document.querySelector('[data-play-rec]'); b && b.click(); }")
+                    else:
+                        await page.evaluate("() => { const b = document.getElementById('heroBtn'); b && b.click(); }")
+                    await page.wait_for_timeout(2500)
+                    await page.evaluate("() => { const b = document.getElementById('capOpen'); b && b.click(); }")
+                    await page.wait_for_timeout(1200)
+                    probe = await page.evaluate("""() => { const s = document.getElementById('sheet'), t = document.getElementById('shTitle');
+                      const r = el => el ? el.getBoundingClientRect() : null, a = document.querySelector('#sheet .sk-arch, #sheet .sheet-art');
+                      return { open: !!(s && !s.hidden), title: t && t.textContent, titleClipped: !!(t && t.scrollWidth > t.clientWidth + 1),
+                        artH: a ? Math.round(r(a).height) : 0, vh: innerHeight, play: (() => { const p = document.getElementById('shPlay'); return p ? Math.round(r(p).width) : 0; })(),
+                        overflowX: document.documentElement.scrollWidth > innerWidth + 1 }; }""")
+                    await page.screenshot(path=f)
+                    res["shots"].append({"kind": kind, "theme": th, "w": w, **probe, "errors": errs[:5]})
+                except Exception as e:
+                    res["shots"].append({"kind": kind, "theme": th, "w": w, "error": str(e)[:200]})
+                await ctx.close()
+    # settings and favourites survive a reload
+    ctx = await browser.new_context(viewport={"width": 390, "height": 685})
+    page = await ctx.new_page()
+    try:
+        await page.goto(base + "/", wait_until="domcontentloaded"); await page.wait_for_timeout(1500)
+        await page.evaluate("() => { localStorage.setItem('sakina:favs', JSON.stringify(['st:cairo'])); localStorage.setItem('sakina:themeMode', JSON.stringify('manual')); localStorage.setItem('sakina:theme', JSON.stringify('light')); }")
+        await page.reload(wait_until="domcontentloaded"); await page.wait_for_timeout(2000)
+        res["persist"] = await page.evaluate("() => ({ favs: localStorage.getItem('sakina:favs'), theme: document.documentElement.dataset.theme, sw: !!navigator.serviceWorker && !!navigator.serviceWorker.controller })")
+    except Exception as e:
+        res["persist"] = {"error": str(e)[:200]}
+    await ctx.close()
+    # one voice: a second tab that starts playing pauses the first
+    ctx = await browser.new_context(viewport={"width": 390, "height": 685})
+    try:
+        p1 = await ctx.new_page(); p2 = await ctx.new_page()
+        for p in (p1, p2):
+            await p.goto(base + "/#quran", wait_until="domcontentloaded"); await p.wait_for_timeout(3500)
+        await p1.evaluate("() => { const b = document.querySelector('[data-play-rec]'); b && b.click(); }")
+        await p1.wait_for_timeout(6000)
+        before = await p1.evaluate("() => !document.getElementById('audio').paused")
+        await p2.evaluate("() => { const b = document.querySelectorAll('[data-play-rec]')[1]; b && b.click(); }")
+        await p2.wait_for_timeout(6000)
+        res["one_voice"] = {"tab1_playing_before": before, "tab2_playing": await p2.evaluate("() => !document.getElementById('audio').paused"),
+                            "tab1_playing_after": await p1.evaluate("() => !document.getElementById('audio').paused")}
+    except Exception as e:
+        res["one_voice"] = {"error": str(e)[:200]}
+    await ctx.close()
+    return res
+
 async def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--base", default="http://127.0.0.1:8000"); ap.add_argument("--out", default="qa-out"); ap.add_argument("--quick", action="store_true")
     a = ap.parse_args(); out = pathlib.Path(a.out); (out / "shots").mkdir(parents=True, exist_ok=True)
     report = {"widths": [], "states": [], "engines": [], "zoom": [], "offline": [], "landscape": []}
     report["links"] = crawl_links()
     async with async_playwright() as p:
-        cr = await p.chromium.launch()
+        cr = await p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
+        report["player"] = await player_checks(cr, a.base, out)
         widths = WIDTHS if not a.quick else [(390, 685), (1440, 900)]
         pages = PAGES if not a.quick else ["/", "/#quran"]
         for (w, h) in widths:
@@ -130,7 +192,9 @@ async def main():
     allr = [r for k in ("widths", "states", "engines", "zoom", "offline", "landscape") for r in report[k]]
     s = {"shots": len(allr), "overflow": [f"{r.get('file','').split('/')[-1]}: {r.get('offenders')}" for r in allr if r.get("overflow")],
          "errors": sorted({e for r in allr for e in r.get("errors", [])})[:80], "cls_over_0.1": [f"{r['file'].split('/')[-1]} {r['cls']:.3f}" for r in allr if r.get("cls", 0) > 0.1],
-         "failed_loads": [f"{r.get('path')} {r.get('error')}" for r in allr if r.get("error")], "broken_links": report["links"]["broken_count"]}
+         "failed_loads": [f"{r.get('path')} {r.get('error')}" for r in allr if r.get("error")], "broken_links": report["links"]["broken_count"],
+         "player": [{k: v for k, v in r.items() if k != "errors"} for r in report.get("player", {}).get("shots", [])],
+         "persist": report.get("player", {}).get("persist"), "one_voice": report.get("player", {}).get("one_voice")}
     (out / "summary.json").write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(s, ensure_ascii=False, indent=1)[:6000])
     # contact sheets
