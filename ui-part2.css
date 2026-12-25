@@ -3563,3 +3563,17 @@ html[data-pv] body #sheet .sk-arch.is-live::before{background:radial-gradient(ci
 
 /* a reciter photo that fails to load never shows its alt text across the arch */
 html .rec-art img,html .av img,html #sheet .sk-photo,html .rec-photo{color:transparent;font-size:0}
+
+/* Release v1 (audit part 1 §11): one card surface for every station. The station's colour stays in its
+   emblem and play disc only; cards share the panel colour and a thin rule; the playing card gets the
+   gold outline; red is kept for «مباشر» and errors. */
+html #stations .st,html[data-theme="light"] #stations .st,html #stations .st.on,
+.seo-content .station-card,html #radList .fav-row{background:var(--panel)!important;border:1px solid var(--rule)!important;box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 4%,transparent),0 8px 20px -16px rgba(0,0,0,.45)!important}
+html #stations .st.on,.seo-content .station-card:has(.station-play[aria-pressed="true"]),html #radList .fav-row:has(>.item.on){border-color:color-mix(in srgb,var(--gold) 70%,transparent)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 40%,transparent),0 12px 26px -18px rgba(0,0,0,.5)!important}
+html #stations .station-fav.focus .st{box-shadow:0 14px 28px -18px rgba(0,0,0,.55)!important}
+/* Paper theme (audit part 1 §04): cards lift off the paper with a warm hairline and a soft shadow */
+html[data-theme="light"] :is(#hubYou,#v-radio>#ayahDay,.seo-content .card,.seo-content .station-card,#radList .fav-row,#stations .st,.rec-card,.hub-find .hub-search,.mushaf-entry,.wird-card,.friday-card){
+  border-color:#d9c8a0!important;box-shadow:0 1px 2px rgba(92,68,24,.08),0 8px 18px -12px rgba(92,68,24,.22)!important}
+/* shelf titles read as section titles (they had shrunk to 12px-looking calligraphy) */
+html #v-quran .rec-shelf>.group-h,html #v-quran #calmShelf>.group-h{font-family:var(--f-display)!important;font-size:1.25rem!important;font-weight:600!important;line-height:1.4;color:var(--gold)!important;margin:32px 0 8px!important}
+html #v-quran .rec-shelf>p,html #v-quran .rec-shelf>.shelf-sub{font-size:.9375rem;color:var(--dim)}
