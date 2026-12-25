@@ -3041,8 +3041,8 @@ html .scene[data-sky=duha] .sc-garland .gl-star,html .scene[data-sky=day] .sc-ga
 /* Dec 25 (his iPhone at 19:02): at night the sky is the page, not a box on it. In the Night theme
    (and with Auto after Maghrib) the home sky runs edge to edge on phones, with no rounded frame. */
 @media (max-width:760px){
-  :root[data-theme="dark"] .scene,:root:not([data-theme]) .scene{margin-inline:calc(50% - 50vw)!important;border-radius:0!important;box-shadow:none!important;padding-inline:22px}
-  @media (prefers-color-scheme:light){:root:not([data-theme]) .scene{margin-inline:0!important;border-radius:26px!important;padding-inline:18px}}
+  :root[data-theme="dark"] #v-radio .hub>#hubScene,:root:not([data-theme]) #v-radio .hub>#hubScene{margin-inline:calc(50% - 50vw)!important;border-radius:0!important;box-shadow:none!important;padding-inline:22px}
+  @media (prefers-color-scheme:light){:root:not([data-theme]) #v-radio .hub>#hubScene{margin-inline:0!important;border-radius:26px!important;padding-inline:18px}}
 }
 /* The next prayer is the bright dot itself: no box drawn around the first prayer. */
 html .scene .hub-prayers .hp:first-child::after{content:none!important}
