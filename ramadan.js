@@ -123,10 +123,62 @@
   const imsakCache = {};
   const dmy = g => { const [d, m, y] = String(g || "").split("-").map(Number); return d ? new Date(Date.UTC(y, m - 1, d)) : null; };
   const dayLabel = dt => dt ? new Intl.DateTimeFormat(EN ? "en-GB" : "ar-EG", { timeZone: "UTC", weekday: "short", day: "numeric", month: "short" }).format(dt) : "";
+  /* Dec 25 redesign (his note «شكل الامساكيه مش الي متوقعه»): Dubai, Cairo and Riyadh are printed
+     in the page (scripts/ramadan_render.py); this shows the chosen one, builds the same markup for
+     any other city, marks today, and offers a jump to today's row and printing. */
+  const WD_AR = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"], WD_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const MO_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+  const MO_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const t12 = v => { const [h, m] = String(v || "").replace(/\s*\(.+\)\s*$/, "").split(":").map(Number); return isNaN(h) ? "" : ar(((h + 11) % 12) + 1 + ":" + String(m).padStart(2, "0")); };
+  const esc = v => String(v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  function imkBlock(k, cfg, days) {
+    const name = EN ? cfg.nameEn : cfg.name;
+    let first = null, last = null;
+    const rows = days.map(d => {
+      const t = d.timings, g = dmy(d.date && d.date.gregorian && d.date.gregorian.date), hd = +(d.date && d.date.hijri && d.date.hijri.day) || 0;
+      if (!g) return ""; first = first || g; last = g;
+      const cls = [g.getUTCDay() === 5 && "fri", hd >= 21 && "l10", [21, 23, 25, 27, 29].includes(hd) && "witr"].filter(Boolean).join(" ");
+      const wd = EN ? WD_EN[g.getUTCDay()] : WD_AR[g.getUTCDay()], mo = EN ? MO_EN[g.getUTCMonth()] : MO_AR[g.getUTCMonth()];
+      return `<tr data-d="${g.toISOString().slice(0, 10)}"${cls ? ` class="${cls}"` : ""}><th scope="row"><span class="rm-dn">${ar(hd)}</span><span class="rm-dd">${wd} ${ar(g.getUTCDate())} ${mo}</span></th>`
+        + `<td class="k">${t12(t.Imsak)}</td><td>${t12(t.Fajr)}</td><td class="k">${t12(t.Maghrib)}</td><td>${t12(t.Isha)}</td></tr>`;
+    }).join("");
+    const lab = g => g ? (EN ? WD_EN[g.getUTCDay()] + " " + g.getUTCDate() + " " + MO_EN[g.getUTCMonth()] : WD_AR[g.getUTCDay()] + " " + ar(g.getUTCDate()) + " " + MO_AR[g.getUTCMonth()]) : "";
+    const n = days.length, yr = last ? ar(last.getUTCFullYear()) : "";
+    const head = EN ? [["Day", ""], ["Imsak", "am"], ["Fajr", "am"], ["Iftar", "pm"], ["Isha", "pm"]] : [["اليوم", ""], ["الإمساك", "ص"], ["الفجر", "ص"], ["الإفطار", "م"], ["العشاء", "م"]];
+    return `<div class="rm-imk" data-city="${k}"><header class="rm-imk-head"><span class="rm-imk-orn" aria-hidden="true"></span>`
+      + `<h3>${esc(T("إمساكية رمضان ١٤٤٨ · " + name, "Ramadan 1448 timetable · " + name))}</h3>`
+      + `<p class="rm-imk-range">${esc(T("١–" + ar(n) + " رمضان · " + lab(first) + " – " + lab(last) + " " + yr, "1–" + n + " Ramadan · " + lab(first) + " – " + lab(last) + " " + yr))}</p>`
+      + `<p class="rm-imk-legend">${T('<span class="lg-fri">الجمعة</span><span class="lg-witr">ليالي الوتر من العشر الأواخر</span>', '<span class="lg-fri">Friday</span><span class="lg-witr">Odd nights of the last ten</span>')}</p>`
+      + `<a class="rm-imk-today chip" href="#" hidden data-today>${T("النهارده", "Today")}</a></header>`
+      + `<table class="rm-imsak-table rm-imk-t"><caption class="sr-only">${esc(T("إمساكية رمضان 2027 (" + ar(RM_YEAR) + " هـ) في " + name, "Ramadan 2027 (" + RM_YEAR + " AH) timetable for " + name))}</caption>`
+      + `<thead><tr>${head.map(([h, sub], i) => `<th scope="col"${i === 1 || i === 3 ? ' class="k"' : ""}>${h}${sub ? `<small>${sub}</small>` : ""}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+  function imkShow(k) {
+    let found = null;
+    imsakBox.querySelectorAll(".rm-imk").forEach(b => { const on = b.dataset.city === k; b.hidden = !on; if (on) found = b; });
+    imsakBox.querySelectorAll("[data-imk-city]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.imkCity === k)));
+    if (!found) return null;
+    const p = cityParts(CITIES[k]), iso = `${p.year}-${p.month}-${p.day}`;
+    found.querySelectorAll("tr.rm-now").forEach(r => { r.classList.remove("rm-now"); r.removeAttribute("aria-current"); });
+    const row = found.querySelector(`tr[data-d="${iso}"]`), jump = found.querySelector("[data-today]");
+    if (row) { row.classList.add("rm-now"); row.setAttribute("aria-current", "date"); }
+    if (jump) { jump.hidden = !row; jump.onclick = e => { e.preventDefault(); if (row) row.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }; }
+    return found;
+  }
+  if (imsakBox) {
+    imsakBox.addEventListener("click", e => {
+      const c = e.target.closest("[data-imk-city]");
+      if (c && CITIES[c.dataset.imkCity]) { key = c.dataset.imkCity; store.set("ramadanCity", key); if (picker) picker.value = key; track("ramadan_city", { city: key, from: "imsakiya" }); loadTimes(); return; }
+      if (e.target.closest("[data-imk-print]")) { track("ramadan_print", { city: key }); window.print(); }
+    });
+  }
   async function loadImsakiya() {
     if (!imsakBox) return;
     const k = key, cfg = CITIES[k];
-    if (!imsakBox.querySelector("table") || k !== "dubai") imsakBox.innerHTML = `<p class="muted">${T("جارٍ تحميل إمساكية " + cfg.name + "…", "Loading the " + cfg.nameEn + " timetable…")}</p>`;
+    if (imkShow(k)) return;
+    const status = document.createElement("p"); status.className = "muted rm-imk-status"; status.textContent = T("جارٍ تحميل إمساكية " + cfg.name + "…", "Loading the " + cfg.nameEn + " timetable…");
+    imsakBox.querySelectorAll(".rm-imk").forEach(b => { b.hidden = true; }); imsakBox.querySelectorAll(".rm-imk-status").forEach(x => x.remove()); imsakBox.appendChild(status);
+    imsakBox.querySelectorAll("[data-imk-city]").forEach(b => b.setAttribute("aria-pressed", "false"));
     try {
       let days = imsakCache[k];
       if (!days) {
@@ -137,17 +189,12 @@
         if (!days.length) throw new Error("empty");
       }
       if (k !== key) return;
-      const p = cityParts(cfg), todayIso = `${p.day}-${p.month}-${p.year}`;
-      const rows = days.map(d => {
-        const t = d.timings, g = d.date && d.date.gregorian, h = d.date && d.date.hijri;
-        const isToday = g && g.date === todayIso;
-        return `<tr${isToday ? ' class="rm-now" aria-current="date"' : ""}><th scope="row">${ar(h ? +h.day : "")}<small>${dayLabel(dmy(g && g.date))}</small></th><td>${to12(t.Imsak)}</td><td>${to12(t.Fajr)}</td><td>${to12(t.Maghrib)}</td><td>${to12(t.Isha)}</td></tr>`;
-      }).join("");
-      imsakBox.innerHTML = `<div class="rm-imsak-wrap"><table class="rm-imsak-table"><caption>${T("إمساكية رمضان 2027 (" + ar(RM_YEAR) + " هـ) في " + cfg.name, "Ramadan 2027 (" + RM_YEAR + " AH) timetable for " + cfg.nameEn)}</caption>`
-        + `<thead><tr><th scope="col">${T("رمضان", "Day")}</th><th scope="col">${T("الإمساك", "Imsak")}</th><th scope="col">${T("الفجر", "Fajr")}</th><th scope="col">${T("الإفطار", "Iftar")}</th><th scope="col">${T("العشاء", "Isha")}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+      status.remove();
+      imsakBox.insertAdjacentHTML("beforeend", imkBlock(k, cfg, days));
+      imkShow(k);
     } catch (e) {
       if (k !== key) return;
-      imsakBox.innerHTML = `<p class="muted">${T("تعذّر تحميل الإمساكية الآن.", "Couldn't load the timetable right now.")} <button class="link-btn" type="button" id="rmImsakRetry">${T("حاول تاني", "Try again")}</button></p>`;
+      status.innerHTML = `${T("تعذّر تحميل الإمساكية الآن.", "Couldn't load the timetable right now.")} <button class="link-btn" type="button" id="rmImsakRetry">${T("حاول تاني", "Try again")}</button>`;
       const b = document.getElementById("rmImsakRetry"); if (b) b.onclick = loadImsakiya;
     }
   }

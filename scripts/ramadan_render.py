@@ -161,35 +161,78 @@ def block(stored: dict, meta: dict, en: bool) -> str:
 
 IMSAK_SLOT = '<div id="rmImsak"></div>'
 IMSAK_CITY = "dubai"  # the page's default city in ramadan.js
+WITR = {21, 23, 25, 27, 29}
 
 
-def imsak_table(days: list, meta: dict, en: bool) -> str:
-    """The month table ramadan.js draws, printed into the HTML for the default city, so
-    Google and a first visit see it (Dec 24, his audit). ramadan.js swaps in the
-    chosen city's table once it runs."""
-    to12 = to12_en if en else prayer_render.to12
-    rows = []
+def _t(hhmm: str, en: bool) -> str:
+    """12-hour time without am/pm; the column heading says which (all imsak/fajr are morning,
+    all iftar/isha evening), so the four times fit a 390px phone."""
+    hh, mm = (int(x) for x in hhmm.split(":"))
+    v = f"{((hh + 11) % 12) + 1}:{mm:02d}"
+    return v if en else prayer_render.ard(v)
+
+
+def imk_block(slug: str, name: str, days: list, en: bool, hidden: bool) -> str:
+    """One city's month (Dec 25 redesign, his note «شكل الامساكيه مش الي متوقعه»): a calm header
+    with the city and the date range, a sticky row of column names, compact rows with the
+    Ramadan day in a small badge, Fridays and the odd nights of the last ten marked. ramadan.js
+    builds the same markup for cities that are not printed here, and marks today."""
+    ard = (lambda x: str(x)) if en else prayer_render.ard
+    rows, first, last = [], None, None
     for hday, dmy, imsak, fajr, maghrib, isha in days:
         d, m, y = (int(x) for x in dmy.split("-"))
         g = Date(y, m, d)
-        if en:
-            label = f"{WEEKDAY_EN[g.weekday()][:3]} {d} {GREG_EN[m - 1][:3]}"
-            num = str(hday)
-        else:
-            label = f"{prayer_render.WEEKDAY_AR[g.weekday()]} {prayer_render.ard(d)} {prayer_render.GREG_AR[m - 1]}"
-            num = prayer_render.ard(hday)
-        rows.append(f'<tr><th scope="row">{num}<small>{html.escape(label)}</small></th>'
-                    f'<td>{to12(imsak)}</td><td>{to12(fajr)}</td><td>{to12(maghrib)}</td><td>{to12(isha)}</td></tr>')
+        first = first or g; last = g
+        wd = WEEKDAY_EN[g.weekday()][:3] if en else prayer_render.WEEKDAY_AR[g.weekday()]
+        mon = GREG_EN[m - 1][:3] if en else prayer_render.GREG_AR[m - 1]
+        cls = [c for c, on in (("fri", g.weekday() == 4), ("l10", hday >= 21), ("witr", hday in WITR)) if on]
+        rows.append(f'<tr data-d="{g.isoformat()}"{(" class=" + chr(34) + " ".join(cls) + chr(34)) if cls else ""}>'
+                    f'<th scope="row"><span class="rm-dn">{ard(hday)}</span><span class="rm-dd">{wd} {ard(d)} {mon}</span></th>'
+                    f'<td class="k">{_t(imsak, en)}</td><td>{_t(fajr, en)}</td><td class="k">{_t(maghrib, en)}</td><td>{_t(isha, en)}</td></tr>')
+    n = len(days)
     if en:
-        cap = f"Ramadan 2027 (1448 AH) timetable for {meta['city_en']}"
-        head = ("Day", "Imsak", "Fajr", "Iftar", "Isha")
+        title = f"Ramadan 1448 timetable · {name}"
+        rng = (f"1–{n} Ramadan · {WEEKDAY_EN[first.weekday()][:3]} {first.day} {GREG_EN[first.month - 1][:3]} – "
+               f"{WEEKDAY_EN[last.weekday()][:3]} {last.day} {GREG_EN[last.month - 1][:3]} {last.year}")
+        head = [("Day", ""), ("Imsak", "am"), ("Fajr", "am"), ("Iftar", "pm"), ("Isha", "pm")]
+        legend = '<span class="lg-fri">Friday</span><span class="lg-witr">Odd nights of the last ten</span>'
+        cap = f"Ramadan 2027 (1448 AH) timetable for {name}"
+        today = "Today"
     else:
-        cap = f"إمساكية رمضان 2027 (١٤٤٨ هـ) في {meta['name_ar']}"
-        head = ("رمضان", "الإمساك", "الفجر", "الإفطار", "العشاء")
-    ths = "".join(f'<th scope="col">{h}</th>' for h in head)
-    return (f'<div id="rmImsak"><div class="rm-imsak-wrap"><table class="rm-imsak-table">'
-            f'<caption>{html.escape(cap)}</caption><thead><tr>{ths}</tr></thead>'
-            f'<tbody>{"".join(rows)}</tbody></table></div></div>')
+        title = f"إمساكية رمضان ١٤٤٨ · {name}"
+        rng = (f"١–{ard(n)} رمضان · {prayer_render.WEEKDAY_AR[first.weekday()]} {ard(first.day)} {prayer_render.GREG_AR[first.month - 1]} – "
+               f"{prayer_render.WEEKDAY_AR[last.weekday()]} {ard(last.day)} {prayer_render.GREG_AR[last.month - 1]} {ard(last.year)}")
+        head = [("اليوم", ""), ("الإمساك", "ص"), ("الفجر", "ص"), ("الإفطار", "م"), ("العشاء", "م")]
+        legend = '<span class="lg-fri">الجمعة</span><span class="lg-witr">ليالي الوتر من العشر الأواخر</span>'
+        cap = f"إمساكية رمضان 2027 (١٤٤٨ هـ) في {name}"
+        today = "النهارده"
+    ths = "".join(f'<th scope="col"{" class=" + chr(34) + "k" + chr(34) if i in (1, 3) else ""}>{h}{f"<small>{sub}</small>" if sub else ""}</th>'
+                  for i, (h, sub) in enumerate(head))
+    return (f'<div class="rm-imk" data-city="{slug}"{" hidden" if hidden else ""}>'
+            f'<header class="rm-imk-head"><span class="rm-imk-orn" aria-hidden="true"></span>'
+            f'<h3>{html.escape(title)}</h3><p class="rm-imk-range">{html.escape(rng)}</p>'
+            f'<p class="rm-imk-legend">{legend}</p>'
+            f'<a class="rm-imk-today chip" href="#" hidden data-today>{today}</a></header>'
+            f'<table class="rm-imsak-table rm-imk-t"><caption class="sr-only">{html.escape(cap)}</caption>'
+            f'<thead><tr>{ths}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
+
+
+def imsak_table(month: dict, meta: dict, en: bool) -> str:
+    """All three printed cities' months in the HTML (Dec 25, his note: Google saw Dubai only),
+    with a city switch; ramadan.js shows the chosen city and fetches any other."""
+    seg, blocks = [], []
+    for slug in CITIES:
+        if slug not in month or slug not in meta:
+            continue
+        name = meta[slug]["city_en"] if en else meta[slug]["name_ar"]
+        on = slug == IMSAK_CITY
+        seg.append(f'<button type="button" data-imk-city="{slug}" aria-pressed="{"true" if on else "false"}">{html.escape(name)}</button>')
+        blocks.append(imk_block(slug, name, month[slug], en, not on))
+    label = "City" if en else "المدينة"
+    print_l = "Print" if en else "اطبع الإمساكية"
+    return (f'<div id="rmImsak"><div class="rm-imk-bar"><div class="rm-imk-seg" role="group" aria-label="{label}">{"".join(seg)}</div>'
+            f'<button type="button" class="chip rm-imk-print" data-imk-print>{print_l}</button></div>'
+            f'{"".join(blocks)}</div>')
 
 
 def apply(data: dict, en_pages: list[dict]) -> list[str]:
@@ -217,7 +260,6 @@ def apply(data: dict, en_pages: list[dict]) -> list[str]:
                 page["sitemap"]["lastmod"] = lastmod
         else:  # no stored data: leave the live JS picker as the only source
             page["main_html"] = page["main_html"].replace(PLACEHOLDER, "", 1)
-        days = month.get(IMSAK_CITY)
-        if days and IMSAK_CITY in meta and IMSAK_SLOT in page["main_html"]:
-            page["main_html"] = page["main_html"].replace(IMSAK_SLOT, imsak_table(days, meta[IMSAK_CITY], en), 1)
+        if month.get(IMSAK_CITY) and IMSAK_CITY in meta and IMSAK_SLOT in page["main_html"]:
+            page["main_html"] = page["main_html"].replace(IMSAK_SLOT, imsak_table(month, meta, en), 1)
     return errors
