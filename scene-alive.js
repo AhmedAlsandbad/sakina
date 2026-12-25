@@ -117,6 +117,34 @@
     var q = mk("path", "arc-qiyam"); q.setAttribute("d", "M0-4.2L1.1-1.1 4.2 0 1.1 1.1 0 4.2-1.1 1.1-4.2 0-1.1-1.1z");
   }
   /* Point on the arc at 0..1 along it. g is the same moment measured from sunrise (0) to Maghrib (1). */
+  /* Dec 25 (his iPhone at 20:23): on phones the arc gets its own band of sky between the buttons
+     and the times, so no words ever sit on it and the moon is never hidden. The band's place is read
+     from the page and turned into the picture's units (the picture fills the sky with "slice" from
+     the bottom). Sun and moon are drawn a little smaller there. Wide screens keep the first layout. */
+  var SK = 1;
+  function fit() {
+    if (!art) return false;
+    var acts = sc.querySelector(".scene-acts"), nx = sc.querySelector(".scene-next") || sc.querySelector(".scene-cards");
+    var w = sc.clientWidth, h = sc.clientHeight;
+    if (!acts || !nx || !w || !h || window.innerWidth > 760) { YH = 152; H = 86; DEPTH = 16; X0 = EN ? 70 : 330; X1 = EN ? 330 : 70; SK = 1; sc.classList.remove("arc-fit"); sc.style.removeProperty("--hd"); return false; }
+    var r = sc.getBoundingClientRect(), s = Math.max(w / 400, h / 260), ox = (w - 400 * s) / 2, oy = h - 260 * s;
+    var top = acts.getBoundingClientRect().bottom - r.top, bot = nx.getBoundingClientRect().top - r.top;
+    if (bot - top < 100) return false;
+    SK = 0.56;
+    var rad = 18 * SK * s + 6;
+    var uy = function (py) { return (py - oy) / s; }, ux = function (px) { return (px - ox) / s; };
+    YH = uy(bot - rad); H = YH - uy(top + rad); DEPTH = Math.min(10, (rad - 6) / s);
+    var m = 30; X0 = ux(EN ? m : w - m); X1 = ux(EN ? w - m : m);
+    /* The hills start about 164 down the picture; when the band's horizon sits lower, the hills
+       move down with it, so the arc never runs behind them. */
+    sc.style.setProperty("--hd", Math.max(0, Math.round(YH + 4 - 164)) + "px");
+    sc.classList.add("arc-fit"); return true;
+  }
+  var fitKey = "";
+  function refit() {
+    var k = sc.clientWidth + "x" + sc.clientHeight + "x" + window.innerWidth;
+    if (k === fitKey) return; fitKey = k; fit(); lastArc = "";
+  }
   function pt(f, g, night) {
     var x = X0 + (X1 - X0) * f, y;
     if (night) y = YH - H * 0.86 * Math.sin(Math.PI * f);
@@ -133,6 +161,7 @@
   var lastArc = "";
   function place() {
     if (sc.classList.contains("touring")) { sc.style.removeProperty("--sx"); sc.style.removeProperty("--sy"); return; }
+    refit();
     var T = times(), n = nowMin();
     var F = T.Fajr != null ? T.Fajr : 300, I = T.Isha != null ? T.Isha : 1160, M = T.Maghrib != null ? T.Maghrib : 1080;
     var R = mins(hp && hp.dataset.rise); if (R == null || R <= F || R >= M) R = F + 80;
@@ -149,8 +178,24 @@
     var cx = night ? 101 : 96, cy = night ? 119 : 132;
     sc.style.setProperty("--sx", Math.round(p[0] - cx) + "px");
     sc.style.setProperty("--sy", Math.round(p[1] - cy) + "px");
+    sc.style.setProperty("--so", cx + "px " + cy + "px"); sc.style.setProperty("--sk", SK);
     buildArc(); if (!arc) return;
     arc.classList.toggle("night", night);
+    /* Sunrise and sunset glow (Dec 25, his ask: the day should feel real): a warm light spreads
+       along the horizon around Shurooq and Maghrib, strongest at the moment itself. */
+    var gl = art.querySelector(".sc-glow");
+    if (!gl) {
+      var defs = art.querySelector("defs") || art.insertBefore(document.createElementNS(NS, "defs"), art.firstChild);
+      var rg = document.createElementNS(NS, "radialGradient"); rg.setAttribute("id", "scGlowG");
+      [["0", "#ffd9a0", ".85"], [".45", "#f6a96b", ".35"], ["1", "#f6a96b", "0"]].forEach(function (st) {
+        var e = document.createElementNS(NS, "stop"); e.setAttribute("offset", st[0]); e.setAttribute("stop-color", st[1]); e.setAttribute("stop-opacity", st[2]); rg.appendChild(e); });
+      defs.appendChild(rg);
+      gl = document.createElementNS(NS, "ellipse"); gl.setAttribute("class", "sc-glow"); gl.setAttribute("fill", "url(#scGlowG)");
+      art.insertBefore(gl, arc);
+    }
+    var near = function (t) { return Math.max(0, 1 - Math.abs(n - t) / 45); }, gR = near(R), gM = near(M), gk = Math.max(gR, gM);
+    if (gk > 0) { var gp = mapT(gR >= gM ? R : M); gl.setAttribute("cx", gp[0].toFixed(1)); gl.setAttribute("cy", YH.toFixed(1)); gl.setAttribute("rx", "150"); gl.setAttribute("ry", "46"); }
+    gl.style.opacity = gk.toFixed(2);
     var key = (night ? "n" : "d") + F + "," + I + "," + M + "," + R;
     if (key !== lastArc) {
       lastArc = key;
@@ -322,6 +367,20 @@
     }
     garland.style.display = "";
   }
+  /* A fuller night sky (Dec 25, his ask: the sky should show its stars and motion): more small
+     stars, each twinkling at its own slow pace. Same layer as the first stars, so they show only
+     when the sky is dark and stay still under reduced motion. */
+  (function moreStars() {
+    var g = art && art.querySelector(".stars"); if (!g || g.dataset.more) return; g.dataset.more = "1";
+    var seed = 7, rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    for (var i = 0; i < 22; i++) {
+      var c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", (8 + rnd() * 384).toFixed(1)); c.setAttribute("cy", (6 + rnd() * 132).toFixed(1));
+      c.setAttribute("r", (0.35 + rnd() * 0.6).toFixed(2));
+      c.style.animationDuration = (3.2 + rnd() * 4).toFixed(1) + "s"; c.style.animationDelay = (rnd() * 4).toFixed(1) + "s";
+      g.appendChild(c);
+    }
+  })();
   function all() { waiting(); headline(); place(); ring(); ramadan(); }
   all(); buttons();
   new MutationObserver(function () { headline(); place(); }).observe(sc, { attributes: true, attributeFilter: ["data-sky", "class"] });
@@ -331,5 +390,23 @@
   var hero = document.getElementById("hero");
   if (hero) new MutationObserver(buttons).observe(hero, { attributes: true, attributeFilter: ["class"] });
   var ht = document.getElementById("heroTitle"); if (ht) new MutationObserver(buttons).observe(ht, { subtree: true, childList: true, characterData: true });
+  /* At night on phones the sky also runs up behind the header and the basmala: the scene is pulled up
+     by the height above it (measured), and the header goes clear while the page is at the top. */
+  var de = document.documentElement;
+  function skyUp() {
+    de.classList.remove("sky-up");
+    if (window.innerWidth > 760 || !sc.offsetParent) return;
+    var pull = Math.round(sc.getBoundingClientRect().top + window.scrollY);
+    if (pull > 0 && pull < 280) { de.style.setProperty("--pull", pull + "px"); de.classList.add("sky-up"); }
+  }
+  var atTop = function () { de.classList.toggle("at-top", window.scrollY < 8); };
+  window.addEventListener("scroll", atTop, { passive: true }); atTop();
+  skyUp();
+  /* Any change in the sky's size (theme switch, the times arriving, fonts) re-fits the arc. */
+  if (window.ResizeObserver) new ResizeObserver(function () { place(); }).observe(sc);
+  new MutationObserver(function () { setTimeout(function () { skyUp(); fitKey = ""; place(); }, 40); }).observe(de, { attributes: true, attributeFilter: ["data-theme"] });
+  var rzT = 0; window.addEventListener("resize", function () { clearTimeout(rzT); rzT = setTimeout(function () { skyUp(); place(); }, 150); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { skyUp(); fitKey = ""; place(); });
+  window.addEventListener("hashchange", function () { setTimeout(function () { skyUp(); fitKey = ""; place(); }, 60); });
   setInterval(function () { if (!document.hidden) { place(); ring(); headline(); buttons(); ramadan(); } }, 30000);
 })();
