@@ -329,8 +329,10 @@ POPULAR_SURAHS = ["al-fatiha", "al-baqarah", "al-kahf", "ya-sin", "ar-rahman", "
 def surah_text_box(ctx: Ctx, number: int, sname: str) -> str:
     s = ctx.quran[number]
     ayahs = " ".join(
-        f'<span class="ayah" id="ayah-{a["n"]}">{esc(a["text"])} '
-        f'<span class="ayah-num" aria-label="Verse {a["n"]}">﴿{ar_num(a["n"])}﴾</span></span>'
+        f'<span class="ayah{" sajda" if "۩" in a["text"] else ""}" id="ayah-{a["n"]}">{esc(a["text"])} '
+        f'<span class="ayah-num" aria-label="Verse {a["n"]}">﴿{ar_num(a["n"])}﴾</span>'
+        # Dec 25 (design plan): the 15 places of prostration get a small star and the words «Prostration».
+        f'{"<small class=\"sajda-note\">Prostration</small>" if "۩" in a["text"] else ""}</span>'
         for a in s["ayahs"])
     open_attr = " open" if s["ayah_count"] <= 40 else ""
     return (f'<section class="box surah-text-box" id="text"><h2>Full Arabic text of Surah {esc(sname)}</h2>'

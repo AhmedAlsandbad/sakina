@@ -140,8 +140,10 @@ FADL_TYPE_AR = {
 def render_surah_text(content: dict, number: int) -> str:
     s = content["surahs"][number]
     ayahs = " ".join(
-        f'<span class="ayah" id="ayah-{a["n"]}">{esc(a["text"])} '
-        f'<span class="ayah-num" aria-label="الآية {a["n"]}">﴿{ar_num(a["n"])}﴾</span></span>'
+        f'<span class="ayah{" sajda" if "۩" in a["text"] else ""}" id="ayah-{a["n"]}">{esc(a["text"])} '
+        f'<span class="ayah-num" aria-label="الآية {a["n"]}">﴿{ar_num(a["n"])}﴾</span>'
+        # Dec 25 (design plan): the 15 places of prostration get a small star and the words «موضع سجود».
+        f'{"<small class=\"sajda-note\">موضع سجود</small>" if "۩" in a["text"] else ""}</span>'
         for a in s["ayahs"])
     open_attr = " open"  # Dec 24 (his PDF): the text is the page itself, open for every surah
     return (
@@ -460,8 +462,8 @@ def style_surah_text(main_html: str, slug: str) -> str:
     for pg, a, j in starts:
         label = f'<b>{ar_num(pg)}</b>' + (f'<i>الجزء {ar_num(j)}</i>' if prev_juz is not None and j != prev_juz else "")
         prev_juz = j
-        tag = f'<span class="ayah" id="ayah-{a}">'
-        k = body.find(tag)
+        m_tag = re.search(rf'<span class="ayah(?: sajda)?" id="ayah-{a}">', body)
+        k = m_tag.start() if m_tag else -1
         if k >= 0:
             body = body[:k] + f'<span class="pg-mark" title="صفحة {ar_num(pg)} في مصحف المدينة">{label}</span>' + body[k:]
     return (main_html[:start] + f'<div class="surah-page" data-surah="{s["number"]}">' + banner + body
