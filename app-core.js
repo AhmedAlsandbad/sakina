@@ -665,7 +665,9 @@ audio.addEventListener("playing", () => {
     track("play_started", { content_type: type, item_name: it.title, reciter: it.sub || "", riwaya: it.eyebrow || "" });
   }
 });
-audio.addEventListener("waiting", () => { if (!P.want) return; paint("loading"); clearTimeout(P.stallT); P.stallT = setTimeout(() => { if (audio.readyState < 3) fail(); }, 15000); });
+/* a live stream that stops sending data reconnects after 8 s (a fresh connection is quicker than
+   waiting); a surah file gets 15 s to refill its buffer before the retry path */
+audio.addEventListener("waiting", () => { if (!P.want) return; paint("loading"); clearTimeout(P.stallT); P.stallT = setTimeout(() => { if (audio.readyState < 3) fail(); }, P.cur && P.cur.kind === "live" ? 8000 : 15000); });
 audio.addEventListener("pause", () => {
   if (!P.want && !audio.ended && P.state !== "error") { paint("idle"); return; }
   // paused by the system (call, headphones unplugged, lock-screen control): reflect it
