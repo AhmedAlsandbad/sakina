@@ -3603,3 +3603,5 @@ html body #sheet.sk2 .sheet-row .vol-f[hidden],html body #sheet.sk2 .sheet-row:h
 /* mini player on a phone: the timer is a 44px icon until a timer is set, so the title has room */
 @media (max-width:430px){html body .capsule #sleepBtn:has(#sleepTxt:empty) .sleep-label{display:none!important}
 html body .capsule #sleepBtn:has(#sleepTxt:empty){min-width:44px;width:44px;padding:0;justify-content:center}}
+/* mushaf opened on a given page: the header and range wait for the page's own names (no Al-Fatiha flash) */
+.mr-frame.mr-pending :is(#mrSurah,#mrJuz,#mrPageNo,#mrRange){visibility:hidden}
