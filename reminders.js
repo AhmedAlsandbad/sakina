@@ -280,6 +280,22 @@
       .sakina-reminder-actions{position:sticky;bottom:0;z-index:1;display:flex;flex-wrap:wrap;gap:9px;margin:18px -20px 0;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:var(--panel,#0f2823);border-top:1px solid var(--rule,#244a40);box-shadow:0 -10px 24px -14px rgba(0,0,0,.5)}
       .sakina-reminder-btn{min-height:44px;border:0;border-radius:12px;padding:10px 15px;font:inherit;font-size:13px;cursor:pointer}.sakina-reminder-btn[hidden]{display:none}.sakina-reminder-btn:disabled{opacity:.6;cursor:progress}
       .sakina-reminder-btn.primary{flex:1 1 160px;background:var(--gold,#e0b45e);color:var(--gold-ink,#1f1608);font-weight:700}.sakina-reminder-btn.secondary{background:transparent;color:var(--ink,#f2ead8);border:1.5px solid var(--rm-line)}
+      /* Release v1 (his iPhone screenshot, Dec 25): a real bottom sheet. Height follows the visible
+         screen (dvh), the title stays at the top, the buttons stay at the bottom above Safari's bar,
+         the five prayers sit in one row. */
+      .sakina-reminder-card{max-height:min(90vh,820px);max-height:min(90dvh,820px)}
+      .sakina-reminder-head{position:sticky;top:0;z-index:2;margin:-20px -20px 0;padding:16px 20px 12px;background:var(--panel,#0f2823);border-bottom:1px solid var(--rule,#244a40);align-items:center}
+      .sakina-reminder-head img{width:40px;height:40px;border-radius:12px}.sakina-reminder-close{width:44px;height:44px}
+      .sakina-reminder-field select{font-family:"Readex Pro",system-ui,sans-serif;font-weight:500}
+      .sakina-reminder-checks{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px}
+      .sakina-reminder-check{flex-direction:column;justify-content:center;gap:4px;min-height:64px;padding:8px 4px;text-align:center}
+      .sakina-reminder-check span{font-size:13px;line-height:1.3}
+      @media(max-width:520px){.sakina-reminder-backdrop{align-items:flex-end;padding:0!important}
+        .sakina-reminder-card{width:100%;border-radius:24px 24px 0 0!important;border-bottom:0;max-height:92vh;max-height:92dvh;padding:16px 16px 0!important}
+        .sakina-reminder-head{margin:-16px -16px 0;padding:12px 16px 12px}
+        .sakina-reminder-head::before{content:"";position:absolute;top:6px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--rule,#244a40)}
+        .sakina-reminder-actions{margin-inline:-16px!important;padding:12px 16px calc(12px + env(safe-area-inset-bottom))!important}
+        .sakina-reminder-checks{gap:6px}}
       @media(max-width:520px){.sakina-reminder-grid{grid-template-columns:1fr}.sakina-reminder-checks{grid-template-columns:repeat(2,minmax(0,1fr))}.sakina-reminder-card{padding:17px 17px 0;border-radius:21px}.sakina-reminder-actions{margin-inline:-17px;padding-inline:17px}.sakina-reminder-backdrop{padding:10px 8px calc(10px + env(safe-area-inset-bottom))}}
     `;
     document.head.appendChild(style);
