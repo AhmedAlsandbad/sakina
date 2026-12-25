@@ -80,15 +80,15 @@ jobs:
               except Exception as e: out[os.path.basename(f)]=str(e)
           json.dump(out,open('qa-out/lighthouse.json','w'),indent=1); print(json.dumps(out,indent=1))
           PY
-      - name: Publish results to branch qa-results
+      - name: Publish results to branch qa-results-baseline
         if: always()
         run: |
           set -e
           mkdir -p /tmp/pub && cp -r qa-out/summary.json qa-out/lighthouse.json qa-out/content.json qa-out/critical.html qa-out/sheets /tmp/pub/ 2>/dev/null || true
           mkdir -p /tmp/pub/player && cp qa-out/shots/player-*.png /tmp/pub/player/ 2>/dev/null || true
-          cd /tmp/pub && git init -q && git checkout -q -b qa-results && git add -A
+          cd /tmp/pub && git init -q && git checkout -q -b qa-results-baseline && git add -A
           git -c user.name="release-qa" -c user.email="release-qa@users.noreply.github.com" commit -qm "QA results ${GITHUB_SHA::7}"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" qa-results
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" qa-results-baseline
       - uses: actions/upload-artifact@v4
         if: always()
         with:
