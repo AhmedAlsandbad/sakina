@@ -3127,9 +3127,9 @@ if (document.getElementById("hubClips")) { const h = document.createElement("scr
 
 /* boot */
 /* Don't force "#radio" into a clean URL: radio is the default view, so a
-   fresh visit to https://sakinaquran.net/ stays clean. Only restore a
-   non-default section the user left open. */
-if (!location.hash) { const v = store.get("view", "radio"); if (v && v !== "radio") history.replaceState(null, "", "#" + v); }
+   fresh visit to https://sakinaquran.net/ stays clean. Opening the site always
+   lands on home (his word, Dec 25): the last tab is no longer restored, and
+   «كمّل القراءة» on home takes you back to where you stopped. */
 route();
 const savedLast = store.get("lastItem", null);
 const last = savedLast && savedLast.key === "st:roqiah" ? stationItem(STATIONS.find(s => s.id === "roqiah")) : savedLast;
