@@ -60,8 +60,8 @@
   function savePref() { try { localStorage.setItem("sakinaVerseCard2", JSON.stringify(pref)); } catch (e) {} }
 
   var T = {
-    ar: { video: "فيديو بالصوت", videoWait: "جارٍ تجهيز الفيديو… ", videoReady: "شارك الفيديو", videoSave: "حفظ الفيديو", videoFail: "تعذّر تجهيز الفيديو الآن، الصورة متاحة", titleAyah: "صورة الآية", titleDhikr: "صورة الذكر", wait: "جارٍ تجهيز الصورة…", fail: "تعذّر تجهيز الصورة. حاول مرة أخرى.", share: "مشاركة", whatsapp: "واتساب", x: "X", save: "حفظ الصورة", copy: "نسخ النص", copied: "نُسخ النص", copyFail: "تعذّر النسخ", look: "شكل الصورة", size: "مقاس الصورة", trans: "مع الترجمة الإنجليزية", reciter: "اسم القارئ", close: "إغلاق", hint: "الصورة على جهازك ومفيش حاجة بتترفع. واتساب وX بيشاركوا النص والرابط، والصورة من «مشاركة» أو «حفظ»." },
-    en: { video: "Video with audio", videoWait: "Preparing the video… ", videoReady: "Share video", videoSave: "Save video", videoFail: "Couldn't prepare the video now, the image is ready", titleAyah: "Ayah image", titleDhikr: "Dhikr image", wait: "Preparing the image…", fail: "Couldn't prepare the image. Please try again.", share: "Share", whatsapp: "WhatsApp", x: "X", save: "Save image", copy: "Copy text", copied: "Text copied", copyFail: "Couldn't copy", look: "Look", size: "Size", trans: "English translation", reciter: "Reciter name", close: "Close", hint: "Made on your device; nothing is uploaded. WhatsApp/X share text + link; use Share/Save for the image." }
+    ar: { transFail: "تعذّر تحميل الترجمة الآن، حاول مرة أخرى", video: "فيديو بالصوت", videoWait: "جارٍ تجهيز الفيديو… ", videoReady: "شارك الفيديو", videoSave: "حفظ الفيديو", videoFail: "تعذّر تجهيز الفيديو الآن، الصورة متاحة", titleAyah: "صورة الآية", titleDhikr: "صورة الذكر", wait: "جارٍ تجهيز الصورة…", fail: "تعذّر تجهيز الصورة. حاول مرة أخرى.", share: "مشاركة", whatsapp: "واتساب", x: "X", save: "حفظ الصورة", copy: "نسخ النص", copied: "نُسخ النص", copyFail: "تعذّر النسخ", look: "شكل الصورة", size: "مقاس الصورة", trans: "مع الترجمة الإنجليزية", reciter: "اسم القارئ", close: "إغلاق", hint: "الصورة على جهازك ومفيش حاجة بتترفع. واتساب وX بيشاركوا النص والرابط، والصورة من «مشاركة» أو «حفظ»." },
+    en: { transFail: "Couldn't load the translation now, try again", video: "Video with audio", videoWait: "Preparing the video… ", videoReady: "Share video", videoSave: "Save video", videoFail: "Couldn't prepare the video now, the image is ready", titleAyah: "Ayah image", titleDhikr: "Dhikr image", wait: "Preparing the image…", fail: "Couldn't prepare the image. Please try again.", share: "Share", whatsapp: "WhatsApp", x: "X", save: "Save image", copy: "Copy text", copied: "Text copied", copyFail: "Couldn't copy", look: "Look", size: "Size", trans: "English translation", reciter: "Reciter name", close: "Close", hint: "Made on your device; nothing is uploaded. WhatsApp/X share text + link; use Share/Save for the image." }
   };
 
   /* ---------- drawing ---------- */
@@ -647,12 +647,22 @@
   /* Pickthall translation, one small JSON per surah, fetched only when the
      chip is on (public domain via Tanzil; see /sources/). */
   var transCache = {};
+  /* Each answer is tied to the card, surah and ayah that asked for it: a late answer for a card
+     that was closed or replaced is dropped, so a card never gets another ayah's translation
+     (audit 162). A failed load is not kept, so the next tap tries again (audit 163). */
   function ensureTrans() {
-    if (!cur || cur.lang === "en" || !(cur.surah >= 1 && cur.ayah >= 1) || cur._trans) return Promise.resolve();
-    var n = cur.surah;
+    var c = cur;
+    if (!c || c.lang === "en" || !(c.surah >= 1 && c.ayah >= 1) || c._trans) return Promise.resolve();
+    var n = c.surah, a = c.ayah;
     if (!transCache[n]) transCache[n] = fetch("/quran-text-en/" + String(n).padStart(3, "0") + ".json")
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(function () { return null; });
-    return transCache[n].then(function (d) { if (d && d.ayahs && d.ayahs[cur.ayah - 1]) cur._trans = d.ayahs[cur.ayah - 1]; });
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .catch(function () { delete transCache[n]; return null; });
+    return transCache[n].then(function (d) {
+      if (c !== cur || c.surah !== n || c.ayah !== a) return;
+      if (d && (d.surah == null || +d.surah === n) && d.ayahs && d.ayahs[a - 1]) { c._trans = d.ayahs[a - 1]; return; }
+      /* no translation: the chip goes back off and says so, instead of looking on with none drawn */
+      pref.trans = false; syncOptChips(); savePref(); if (ov) toast(t.transFail);
+    });
   }
   function build(c) {
     var lang = c.lang === "en" ? "en" : "ar"; t = T[lang];
@@ -716,6 +726,7 @@
     fromPop = fromPop === true;
     ov.classList.remove("show");
     var o = ov; ov = null; setTimeout(function () { o.remove(); }, 220);
+    stopVideo();
     if (url) URL.revokeObjectURL(url); url = ""; blob = null;
     document.documentElement.classList.remove("vc-lock");
     if (!fromPop) { try { if (history.state && history.state.vc) history.back(); } catch (e) {} }
@@ -792,7 +803,16 @@
      recorded in the browser with MediaRecorder. The first tap prepares the
      video in real time; sharing waits for a second tap because share sheets
      need a fresh tap. Nothing is uploaded. */
-  var vBlob = null, vBusy = false;
+  /* One id per export: a recording that finishes after its card was closed or replaced is thrown
+     away, never shown or shared under another ayah (audit 169). */
+  var vBlob = null, vBusy = false, vJob = 0, vLive = null;
+  function stopVideo() {
+    vJob++; vBusy = false; vBlob = null;
+    var l = vLive; vLive = null;
+    if (l) { try { l.rec && l.rec.state !== "inactive" && l.rec.stop(); } catch (e) {}
+      try { l.stream && l.stream.getTracks().forEach(function (tr) { tr.stop(); }); } catch (e) {}
+      try { cancelAnimationFrame(l.raf()); } catch (e) {} try { l.actx && l.actx.close(); } catch (e) {} }
+  }
   function canVideo(c) {
     return c && c.kind === "ayah" && c.surah >= 1 && c.ayah >= 1 && typeof MediaRecorder !== "undefined" &&
       !!HTMLCanvasElement.prototype.captureStream && !!(window.AudioContext || window.webkitAudioContext);
@@ -875,7 +895,7 @@
   /* Dec 24 (his ask, like «مجلس القرّاء»): a video of several ayat in a row, picked in the
      full-screen view. Each ayah's recitation is fetched and joined with a short pause, and the
      card shows each ayah while it is recited. */
-  function rangeVideo(btn, card, lang, t, actx, fail) {
+  function rangeVideo(btn, card, lang, t, actx, fail, job, mine) {
     var list = card.range.slice(0, 10), gap = 0.35;
     var dec = function (buf) { return new Promise(function (res, rej) { var p = actx.decodeAudioData(buf, res, rej); if (p && p.then) p.then(res, rej); }); };
     var got = 0;
@@ -896,10 +916,10 @@
       });
     };
     (card.clip ? clipAudio(card.clip, actx).then(function (r) { card.voiceUsed = "reciter"; return r; }, alafasy) : alafasy()).then(function (got2) {
-      if (!ov || cur !== card) { fail(); return; }
+      if (!mine()) { fail(); return; }
       var out = got2.buf, marks = got2.marks;
       var srcs = list.map(function (r) {
-        return draw(Object.assign({}, card, { reciter: card.voiceUsed === "alafasy" && card.clip ? (lang === "en" ? "Mishary Alafasy" : "مشاري العفاسي") : card.reciter, ayah: r.ayah, num: r.ayah, text: r.text, ref: card.refBase ? card.refBase + " · الآية " + ard(r.ayah) : card.ref }));
+        return draw(Object.assign({}, card, { reciter: card.voiceUsed === "alafasy" && card.reciter ? (lang === "en" ? "Mishary Alafasy" : "مشاري العفاسي") : card.reciter, ayah: r.ayah, num: r.ayah, text: r.text, ref: card.refBase ? card.refBase + " · الآية " + ard(r.ayah) : card.ref }));
       });
       var sc = Math.min(1, 720 / srcs[0].width), W = Math.round(srcs[0].width * sc / 2) * 2, H = Math.round(srcs[0].height * sc / 2) * 2;
       var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
@@ -923,11 +943,14 @@
       var stream = cv.captureStream(30); dest.stream.getAudioTracks().forEach(function (tr) { stream.addTrack(tr); });
       var type = vType(), chunks = [], rec;
       try { rec = new MediaRecorder(stream, type ? { mimeType: type, videoBitsPerSecond: 2500000 } : undefined); } catch (e) { cancelAnimationFrame(raf); fail(); return; }
+      vLive = { rec: rec, stream: stream, actx: actx, raf: function () { return raf; } };
       rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
       rec.onstop = function () {
         cancelAnimationFrame(raf); try { actx.close(); } catch (e) {}
-        vBusy = false;
-        if (!chunks.length || !ov) { fail(); return; }
+        try { stream.getTracks().forEach(function (tr) { tr.stop(); }); } catch (e) {}
+        if (job !== vJob) return;
+        vBusy = false; vLive = null;
+        if (!chunks.length || !mine()) { fail(); return; }
         vBlob = new Blob(chunks, { type: rec.mimeType || type || "video/webm" });
         btn.disabled = false; btn.textContent = t.videoReady; btn.classList.add("vc-main");
         var sv = ov.querySelector("[data-vsave]"); if (sv) sv.hidden = false;
@@ -950,9 +973,10 @@
       return;
     }
     vBusy = true; btn.disabled = true; btn.textContent = t.videoWait;
-    var card = cur, AC = window.AudioContext || window.webkitAudioContext, actx = new AC();
-    var fail = function () { vBusy = false; btn.disabled = false; btn.textContent = videoLabel(card, t); if (ov) toast(t.videoFail); try { actx.close(); } catch (e) {} fire("ayah_video_fail"); };
-    if (card.range && card.range.length > 1) { rangeVideo(btn, card, lang, t, actx, fail); return; }
+    var card = cur, job = ++vJob, AC = window.AudioContext || window.webkitAudioContext, actx = new AC();
+    var mine = function () { return job === vJob && ov && cur === card; };
+    var fail = function () { try { actx.close(); } catch (e) {} if (job !== vJob) return; vBusy = false; vLive = null; btn.disabled = false; btn.textContent = videoLabel(card, t); if (ov) toast(t.videoFail); fire("ayah_video_fail"); };
+    if (card.range && card.range.length > 1) { rangeVideo(btn, card, lang, t, actx, fail, job, mine); return; }
     fetch("https://api.alquran.cloud/v1/ayah/" + card.surah + ":" + card.ayah + "/ar.alafasy")
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .catch(function () { return null; })
@@ -970,8 +994,9 @@
       })
       .then(function (buf) { return new Promise(function (res, rej) { var p = actx.decodeAudioData(buf, res, rej); if (p && p.then) p.then(res, rej); }); })
       .then(function (audio) {
-        if (!ov || cur !== card) { fail(); return; }
-        var src = draw(card), sc = Math.min(1, 720 / src.width), W = Math.round(src.width * sc / 2) * 2, H = Math.round(src.height * sc / 2) * 2;
+        if (!mine()) { fail(); return; }
+        /* this audio is always Mishary Alafasy, so the name on the video says so (audit 170) */
+        var src = draw(Object.assign({}, card, { reciter: card.reciter ? (lang === "en" ? "Mishary Alafasy" : "مشاري العفاسي") : card.reciter })), sc = Math.min(1, 720 / src.width), W = Math.round(src.width * sc / 2) * 2, H = Math.round(src.height * sc / 2) * 2;
         var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
         var ctx = cv.getContext("2d"), dur = audio.duration + 0.6, t0 = 0, raf = 0;
         var frame = function () {
@@ -990,11 +1015,14 @@
         var stream = cv.captureStream(30); dest.stream.getAudioTracks().forEach(function (tr) { stream.addTrack(tr); });
         var type = vType(), chunks = [], rec;
         try { rec = new MediaRecorder(stream, type ? { mimeType: type, videoBitsPerSecond: 2500000 } : undefined); } catch (e) { cancelAnimationFrame(raf); fail(); return; }
+        vLive = { rec: rec, stream: stream, actx: actx, raf: function () { return raf; } };
         rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
         rec.onstop = function () {
           cancelAnimationFrame(raf); try { actx.close(); } catch (e) {}
-          vBusy = false;
-          if (!chunks.length || !ov) { fail(); return; }
+          try { stream.getTracks().forEach(function (tr) { tr.stop(); }); } catch (e) {}
+          if (job !== vJob) return;
+          vBusy = false; vLive = null;
+          if (!chunks.length || !mine()) { fail(); return; }
           vBlob = new Blob(chunks, { type: rec.mimeType || type || "video/webm" });
           btn.disabled = false; btn.textContent = t.videoReady; btn.classList.add("vc-main");
           var sv = ov.querySelector("[data-vsave]"); if (sv) sv.hidden = false;
@@ -1010,10 +1038,11 @@
   function open(c) {
     if (!c || !c.text) return;
     lastFocus = document.activeElement;
+    stopVideo();
     cur = c; build(c);
     var fonts = sheet().then(function () { return document.fonts && document.fonts.load ? Promise.all([document.fonts.load('48px "Amiri Quran"', c.quran ? String(c.text).slice(0, 40) : "بسم"), document.fonts.load('700 40px "Amiri"', c.title), document.fonts.load('40px "Amiri"', "بسم")]) : null; });
     Promise.race([fonts, new Promise(function (r) { setTimeout(r, 3500); })]).then(function () { return pref.trans ? ensureTrans() : null; }).then(render).then(function () {
-      var x = ov && ov.querySelector("[data-save]"); if (x) x.focus();
+      var x = ov && ov.querySelector("[data-save]"); if (x) try { x.focus({ preventScroll: true }); } catch (e) { x.focus(); }
       fire(c.kind + "_image", { look: pref.look, size: pref.size });
     }).catch(function () { var w = ov && ov.querySelector(".vc-wait"); if (w) w.textContent = t.fail; });
   }
