@@ -144,8 +144,9 @@ def recitations() -> dict:
     # Access-Control-Allow-Origin for the site cannot be saved, so check one file per host.
     hosts = {}
     for _, _, url in jobs: hosts.setdefault(url.split("/")[2], url)
-    for url in re.findall(r'https://(?:archive\.org/download|d1\.islamhouse\.com|download\.quranicaudio\.com|everyayah\.com)/[^"' + "'" + r'\s)]+\.mp3', app + (ROOT / "reciters" / "directory.js").read_text(encoding="utf-8")):
-        hosts.setdefault(url.split("/")[2], url)
+    # reciters outside the mp3quran catalogue (archive.org uploads): first listed surah of each
+    for srv, lst in re.findall(r'server: "(https://[^"]+/)",\s*list: \[(\d+)', app):
+        hosts.setdefault(srv.split("/")[2] + "/" + srv.split("/")[4], srv + lst.zfill(3) + ".mp3")
     def cors(item):
         host, url = item
         try:
