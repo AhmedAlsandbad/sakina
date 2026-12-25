@@ -6,7 +6,7 @@
    Arabic search: panel card, gold marks, El Messiri headings, calm motion. */
 (function () {
   "use strict";
-  var INDEX = "/en/search-index.json", data = null, loading = null, sheet, input, out, lastFocus, picked = 0;
+  var INDEX = "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@cfebdda1be51c2541f0f561203df0be903dae74d/en/search-index.json", data = null, loading = null, sheet, input, out, lastFocus, picked = 0;
   var ICON = '<svg viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M229.66 218.34l-50.07-50.06a88.11 88.11 0 1 0-11.31 11.31l50.06 50.07a8 8 0 0 0 11.32-11.32ZM40 112a72 72 0 1 1 72 72 72.08 72.08 0 0 1-72-72Z"/></svg>';
   /* line icons drawn to match the Phosphor set the rest of the site uses */
   var MIC = '<svg viewBox="0 0 256 256" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><rect x="88" y="24" width="80" height="144" rx="40"/><path d="M128 200v40M200 128a72 72 0 0 1-144 0"/></svg>';
