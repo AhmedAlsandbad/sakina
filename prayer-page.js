@@ -256,7 +256,12 @@
       .filter(el => prayers.some(([k]) => k === el.dataset.p));
     if (times.dataset.date !== cityDate() || cards.length !== prayers.length) return false;
     timings = {};
-    cards.forEach(el => { timings[el.dataset.p] = el.dataset.t; });
+    cards.forEach(el => {
+      timings[el.dataset.p] = el.dataset.t;
+      // Prerendered labels are fixed at build time; on Friday the noon card reads الجمعة.
+      const lab = el.querySelector("b"), nm = (prayers.find(([k]) => k === el.dataset.p) || [])[1];
+      if (lab && nm && lab.textContent !== nm) lab.textContent = nm;
+    });
     loadedDate = times.dataset.date; tomorrowFajr = null; tomorrowFor = "";
     markNext();
     return true;
