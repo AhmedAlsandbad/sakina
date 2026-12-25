@@ -230,3 +230,6 @@ html body.mr-immersive .mr .mr-bar,body.mr-immersive .mr-bar{margin-inline:auto!
 }
 
 html[data-motion="reduce"] *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+/* Dec 25: room for the finger page turn (mushaf.js) to tilt in depth without spilling over the bar. */
+.mr-stage{perspective:1400px;overflow:hidden}
+.mr-zoomed .mr-stage,body.mr-immersive .mr-zoomed .mr-stage{overflow:auto}
