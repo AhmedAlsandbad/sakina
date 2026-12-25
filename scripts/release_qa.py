@@ -165,6 +165,42 @@ async def player_checks(browser, base, out):
     await ctx.close()
     return res
 
+async def ttfa(browser, base):
+    """Tap to first sound for every station and a few reciters, on a throttled 4G-like link."""
+    out = {"stations": [], "reciters": [], "profile": "latency 150 ms, 1.6 Mbps down"}
+    async def run(path, selector, bucket, limit):
+        ctx = await browser.new_context(viewport={"width": 390, "height": 685}, is_mobile=True, has_touch=True)
+        await ctx.add_init_script(init_js(None, "dark", returning=True))
+        page = await ctx.new_page()
+        cdp = await ctx.new_cdp_session(page)
+        await cdp.send("Network.enable")
+        await cdp.send("Network.emulateNetworkConditions", {"offline": False, "latency": 150, "downloadThroughput": 200000, "uploadThroughput": 94000})
+        try:
+            await page.goto(base + path, wait_until="domcontentloaded", timeout=60000); await page.wait_for_timeout(6000)
+            n = await page.evaluate(f"() => document.querySelectorAll({json.dumps(selector)}).length")
+            for i in range(min(n, limit)):
+                r = await page.evaluate(f"""(i) => new Promise(res => {{
+                  const a = document.getElementById('audio'), b = document.querySelectorAll({json.dumps(selector)})[i];
+                  if (!a || !b) return res({{error: 'missing'}});
+                  const label = b.getAttribute('aria-label') || b.textContent.trim().slice(0, 60);
+                  let busyAt = null; const t0 = performance.now();
+                  const busy = () => {{ const s = document.getElementById('capBtn') || document.getElementById('shPlay');
+                    if (busyAt === null && s && /load|wait|busy/.test(s.className + ' ' + (s.getAttribute('aria-label') || ''))) busyAt = performance.now() - t0; }};
+                  const mo = new MutationObserver(busy); mo.observe(document.body, {{subtree: true, attributes: true, attributeFilter: ['class', 'aria-label', 'aria-busy']}});
+                  const done = ok => {{ mo.disconnect(); clearTimeout(to); a.removeEventListener('playing', on); res({{label, ok, ms: Math.round(performance.now() - t0), feedback_ms: busyAt === null ? null : Math.round(busyAt), src: (a.currentSrc || '').split('/')[2] || ''}}); }};
+                  const on = () => done(true); a.addEventListener('playing', on);
+                  const to = setTimeout(() => done(false), 20000);
+                  b.click();
+                }})""", i)
+                bucket.append(r)
+                await page.evaluate("() => { const a = document.getElementById('audio'); a && a.pause(); }"); await page.wait_for_timeout(800)
+        except Exception as e:
+            bucket.append({"error": str(e)[:200]})
+        await ctx.close()
+    await run("/", "button.st[data-st]", out["stations"], 12)
+    await run("/#quran", "[data-play-rec]", out["reciters"], 4)
+    return out
+
 async def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--base", default="http://127.0.0.1:8000"); ap.add_argument("--out", default="qa-out"); ap.add_argument("--quick", action="store_true")
     a = ap.parse_args(); out = pathlib.Path(a.out); (out / "shots").mkdir(parents=True, exist_ok=True)
@@ -173,6 +209,7 @@ async def main():
     async with async_playwright() as p:
         cr = await p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
         report["player"] = await player_checks(cr, a.base, out)
+        report["ttfa"] = await ttfa(cr, a.base)
         widths = WIDTHS if not a.quick else [(390, 685), (1440, 900)]
         pages = PAGES if not a.quick else ["/", "/#quran"]
         for (w, h) in widths:
@@ -213,7 +250,7 @@ async def main():
          "failed_loads": [f"{r.get('path')} {r.get('error')}" for r in allr if r.get("error")], "broken_links": report["links"]["broken_count"],
          "player": [{k: v for k, v in r.items() if k != "errors"} for r in report.get("player", {}).get("shots", [])],
          "persist": report.get("player", {}).get("persist"), "scene": report.get("player", {}).get("scene"),
-         "offline": [{k: r.get(k) for k in ("offline_title", "error")} for r in report.get("offline", [])], "one_voice": report.get("player", {}).get("one_voice")}
+         "offline": [{k: r.get(k) for k in ("offline_title", "error")} for r in report.get("offline", [])], "one_voice": report.get("player", {}).get("one_voice"), "ttfa": report.get("ttfa")}
     (out / "summary.json").write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(s, ensure_ascii=False, indent=1)[:6000])
     # contact sheets

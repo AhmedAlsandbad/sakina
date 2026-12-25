@@ -3582,3 +3582,19 @@ html #sheet :is(.grab,.sheet-art,.sk-art){touch-action:none;touch-action:pan-dow
 /* the sun disc and its glow show only while the sun is up (scene-alive.js sets --sv by the city's times) */
 html .scene:not(.touring) .scene-art .sun-disc{opacity:calc((1 - var(--mo,0)) * var(--sv,1));transition:opacity 1.2s ease}
 html .scene:not(.touring) .scene-art .sun-glow{opacity:calc((1 - var(--mo,0)) * .22 * var(--sv,1));transition:opacity 1.2s ease}
+
+/* Player, Dec 26 (his iPhone shot «شكل البلاير ... وخصوصا ux»): the options sit in one even row whatever
+   their number (no lone tile on a second line); on live radio the only option, the sleep timer, is a small
+   pill instead of a big tile; the recent listens show as a short list with a quiet title. */
+html body #sheet.sk2 .sk-actions{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(0,84px);justify-content:center;gap:6px;max-width:440px;margin:2px auto 14px}
+@media (max-width:360px){html body #sheet.sk2 .sk-actions{grid-auto-columns:minmax(0,1fr);gap:4px}}
+html body #sheet.sk2:has(.sk-arch.is-live) .sk-actions{grid-auto-columns:auto}
+html body #sheet.sk2:has(.sk-arch.is-live) .sk-actions .sk-pill{flex-direction:row;gap:8px;min-height:44px;padding:8px 18px;border-radius:999px;font-size:.8125rem}
+html body #sheet.sk2:has(.sk-arch.is-live) .sk-actions .sk-pill svg{width:18px;height:18px}
+html body #sheet.sk2 .sakina-history{max-width:460px;margin:4px auto 0;padding:0 4px}
+html body #sheet.sk2 .sakina-history>summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:.8125rem;color:var(--pl-dim,var(--dim));font-weight:600}
+html body #sheet.sk2 .sakina-history>summary::-webkit-details-marker{display:none}
+html body #sheet.sk2 .sakina-history-list{display:grid;gap:6px}
+html body #sheet.sk2 .sakina-history-item{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:52px;padding:8px 14px;border-radius:14px;border:1px solid var(--pl-rule,var(--rule));background:var(--pl-chip,transparent);color:var(--pl-ink,var(--ink));text-align:start;font:inherit}
+html body #sheet.sk2 .sakina-history-item b{font-size:.9375rem;font-weight:600}
+html body #sheet.sk2 .sakina-history-item small{font-size:.8125rem;color:var(--pl-dim,var(--dim))}

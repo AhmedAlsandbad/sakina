@@ -145,12 +145,15 @@
     if (!box) {
       box = document.createElement("details"); box.id = "sakinaHistory"; box.className = "sakina-history";
       box.innerHTML = `<summary>الاستماع الأخير</summary><div class="sakina-history-list"></div>`;
+      /* open by default: the last three listens are in view under the controls, not behind a closed title */
+      box.open = true;
       sheet.appendChild(box);
     }
-    const list = read("history", []);
-    const body = box.querySelector(".sakina-history-list"); body.textContent = "";
     const now = playerNow();
-    list.slice(0, 5).forEach(item => {
+    /* what is playing now is already on screen above, so the list shows the ones before it */
+    const list = read("history", []).filter(item => !(now.item && item.key && now.item.key === item.key));
+    const body = box.querySelector(".sakina-history-list"); body.textContent = "";
+    list.slice(0, 3).forEach(item => {
       const b = document.createElement("button"); b.type = "button"; b.className = "sakina-history-item";
       const mine = !!(now.item && item.key && now.item.key === item.key);
       const playing = mine && now.playing;
