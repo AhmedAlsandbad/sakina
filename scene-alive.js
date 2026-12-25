@@ -181,6 +181,21 @@
     sc.style.setProperty("--so", cx + "px " + cy + "px"); sc.style.setProperty("--sk", SK);
     buildArc(); if (!arc) return;
     arc.classList.toggle("night", night);
+    /* Sunrise and sunset glow (Dec 25, his ask: the day should feel real): a warm light spreads
+       along the horizon around Shurooq and Maghrib, strongest at the moment itself. */
+    var gl = art.querySelector(".sc-glow");
+    if (!gl) {
+      var defs = art.querySelector("defs") || art.insertBefore(document.createElementNS(NS, "defs"), art.firstChild);
+      var rg = document.createElementNS(NS, "radialGradient"); rg.setAttribute("id", "scGlowG");
+      [["0", "#ffd9a0", ".85"], [".45", "#f6a96b", ".35"], ["1", "#f6a96b", "0"]].forEach(function (st) {
+        var e = document.createElementNS(NS, "stop"); e.setAttribute("offset", st[0]); e.setAttribute("stop-color", st[1]); e.setAttribute("stop-opacity", st[2]); rg.appendChild(e); });
+      defs.appendChild(rg);
+      gl = document.createElementNS(NS, "ellipse"); gl.setAttribute("class", "sc-glow"); gl.setAttribute("fill", "url(#scGlowG)");
+      art.insertBefore(gl, arc);
+    }
+    var near = function (t) { return Math.max(0, 1 - Math.abs(n - t) / 45); }, gR = near(R), gM = near(M), gk = Math.max(gR, gM);
+    if (gk > 0) { var gp = mapT(gR >= gM ? R : M); gl.setAttribute("cx", gp[0].toFixed(1)); gl.setAttribute("cy", YH.toFixed(1)); gl.setAttribute("rx", "150"); gl.setAttribute("ry", "46"); }
+    gl.style.opacity = gk.toFixed(2);
     var key = (night ? "n" : "d") + F + "," + I + "," + M + "," + R;
     if (key !== lastArc) {
       lastArc = key;
