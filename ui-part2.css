@@ -2824,3 +2824,8 @@ main.seo .grid>a.card[href^="/prayer-times/"] b{font-size:.95rem;font-weight:600
 main.seo .time.next{box-shadow:none!important;border:1.5px solid color-mix(in srgb,var(--ink) 55%,transparent)!important;background:var(--panel)!important}
 main.seo .time.next::after{display:none!important;animation:none!important}
 main.seo .time.next b,main.seo .time.next span:first-child{color:var(--gold)!important}
+/* Share row on content pages: secondary, so it sits as one quiet line of small outline buttons
+   under the main actions instead of a second row of big pills (one primary action per screen). */
+main.seo .seo-share{display:flex!important;flex-wrap:wrap;gap:8px!important;justify-content:flex-start!important;grid-template-columns:none!important;margin-block:8px!important}
+main.seo .seo-share .seo-share-btn{flex:0 0 auto!important;width:auto!important;min-height:40px!important;padding:0 16px!important;border-radius:999px!important;background:transparent!important;border:1px solid var(--rule)!important;box-shadow:none!important;color:var(--dim)!important;font-size:.85rem!important;font-weight:500!important;gap:8px}
+main.seo .seo-share .seo-share-btn svg{width:16px!important;height:16px!important;color:var(--dim)}
