@@ -40,7 +40,7 @@
     addStyles();
     const old = kind === "install" ? installSheet : notifySheet; if (old) closeSheet(old);
     const el = document.createElement("section"); el.className = "sakina-pwa-sheet"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", title); el.setAttribute("dir", EN ? "ltr" : "rtl"); el.setAttribute("lang", EN ? "en" : "ar");
-    el.innerHTML = `<div class="sakina-pwa-head"><img class="sakina-pwa-icon" src="/icon.svg?v=7" width="52" height="52" alt=""><div class="sakina-pwa-copy"><h2>${title}</h2><p>${body}</p>${steps ? `<ol class="sakina-pwa-steps">${steps.map(s => `<li>${s}</li>`).join("")}</ol>` : ""}</div><button class="sakina-pwa-close" type="button" aria-label="${T("إغلاق", "Close")}">×</button></div><div class="sakina-pwa-actions"></div>`;
+    el.innerHTML = `<div class="sakina-pwa-head"><img class="sakina-pwa-icon" src="/AhmedAlsandbad/sakina/preview-land-5/icon.svg?v=7" width="52" height="52" alt=""><div class="sakina-pwa-copy"><h2>${title}</h2><p>${body}</p>${steps ? `<ol class="sakina-pwa-steps">${steps.map(s => `<li>${s}</li>`).join("")}</ol>` : ""}</div><button class="sakina-pwa-close" type="button" aria-label="${T("إغلاق", "Close")}">×</button></div><div class="sakina-pwa-actions"></div>`;
     el.querySelector(".sakina-pwa-close").addEventListener("click", () => closeSheet(el));
     const box = el.querySelector(".sakina-pwa-actions");
     actions.forEach(a => { const b = document.createElement("button"); b.type = "button"; b.className = "sakina-pwa-btn " + (a.primary ? "primary" : "secondary"); b.textContent = a.label; b.addEventListener("click", a.onClick); box.appendChild(b); });
@@ -75,7 +75,7 @@
 
   async function getRegistration() {
     if (!("serviceWorker" in navigator) || !(location.protocol === "https:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) return null;
-    if (!registrationPromise) registrationPromise = navigator.serviceWorker.register("/sw.js", { scope: "/" }).then(reg => { if (window.sakinaWatchSw) window.sakinaWatchSw(reg); return withTimeout(navigator.serviceWorker.ready, 10000); }).then(reg => { readyReg = reg || null; return readyReg; }).catch(e => { pushError("no_sw", e && (e.name || e.message)); if (window.sakinaReportError) window.sakinaReportError("sw_register", e && e.message, "sw.js", 0); registrationPromise = null; return null; });
+    if (!registrationPromise) registrationPromise = navigator.serviceWorker.register("/AhmedAlsandbad/sakina/preview-land-5/sw.js", { scope: "/" }).then(reg => { if (window.sakinaWatchSw) window.sakinaWatchSw(reg); return withTimeout(navigator.serviceWorker.ready, 10000); }).then(reg => { readyReg = reg || null; return readyReg; }).catch(e => { pushError("no_sw", e && (e.name || e.message)); if (window.sakinaReportError) window.sakinaReportError("sw_register", e && e.message, "sw.js", 0); registrationPromise = null; return null; });
     return registrationPromise;
   }
   // iPhone and Safari only create a push subscription inside a tap. The registration is kept
@@ -193,7 +193,7 @@
       if (permission !== "granted") { closeSheet(notifySheet); toast(T("لم يتم تفعيل الإشعارات", "Notifications were not turned on")); return; }
       const pending = startPushSubscribe();
       const reg = await getRegistration();
-      if (reg) { const pushed = await subscribeRemotePush(reg, window.SakinaReminders && window.SakinaReminders.getPreferences ? window.SakinaReminders.getPreferences() : null, pending); try { localStorage.setItem("sakina:push-state", JSON.stringify(pushed ? "ok" : "failed")); } catch (e) {} await reg.showNotification(T("سكينة قرآن", "Sakina"), { body: T("الإشعارات مسموحة. اختر الآن تنبيهات الصلاة والأذكار واحفظها.", "Notifications are allowed. Now choose and save your prayer and adhkar reminders."), icon: "/icon-192.png", badge: "/icon-192.png", tag: "sakina-notifications-enabled", dir: EN ? "ltr" : "rtl", lang: EN ? "en" : "ar", data: { url: EN ? "/en/?reminders=1" : "/?reminders=1" } }); }
+      if (reg) { const pushed = await subscribeRemotePush(reg, window.SakinaReminders && window.SakinaReminders.getPreferences ? window.SakinaReminders.getPreferences() : null, pending); try { localStorage.setItem("sakina:push-state", JSON.stringify(pushed ? "ok" : "failed")); } catch (e) {} await reg.showNotification(T("سكينة قرآن", "Sakina"), { body: T("الإشعارات مسموحة. اختر الآن تنبيهات الصلاة والأذكار واحفظها.", "Notifications are allowed. Now choose and save your prayer and adhkar reminders."), icon: "/AhmedAlsandbad/sakina/preview-land-5/icon-192.png", badge: "/AhmedAlsandbad/sakina/preview-land-5/icon-192.png", tag: "sakina-notifications-enabled", dir: EN ? "ltr" : "rtl", lang: EN ? "en" : "ar", data: { url: EN ? "/en/?reminders=1" : "/?reminders=1" } }); }
       closeSheet(notifySheet); setTimeout(() => { if (window.SakinaReminders) window.SakinaReminders.showSettings(); }, 500);
     } catch (e) { closeSheet(notifySheet); toast(T("تعذّر تفعيل الإشعارات الآن", "Could not turn on notifications right now")); }
   }

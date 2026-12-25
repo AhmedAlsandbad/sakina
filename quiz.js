@@ -230,7 +230,7 @@
   var mutaCache = null;
   function makeMutashabihat(forced, bounds) {
     var load = mutaCache ? Promise.resolve(mutaCache)
-      : fetch("/mutashabihat.json").then(function (r) {
+      : fetch("/AhmedAlsandbad/sakina/preview-land-5/mutashabihat.json").then(function (r) {
           if (!r.ok) throw new Error(r.status); return r.json();
         }).then(function (d) { mutaCache = d.groups; return mutaCache; });
     return load.then(function (groups) {
