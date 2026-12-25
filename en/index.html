@@ -59,7 +59,7 @@
 <script>try{var t=localStorage.getItem("sakina:theme"),mr=localStorage.getItem("sakina:themeMode"),mode=mr?JSON.parse(mr):(t?"manual":"time");if(mode==="time"){var w=JSON.parse(localStorage.getItem("sakina:dayWindow")||"null");if(w){var d=new Date(),n=d.getHours()*60+d.getMinutes();document.documentElement.dataset.theme=(n>=w.a&&n<w.b)?"light":"dark"}}else if(t)document.documentElement.dataset.theme=JSON.parse(t);var z=JSON.parse(localStorage.getItem("sakina:textSize")||"null");if(z==="lg"||z==="xl")document.documentElement.dataset.text=z}catch(e){}</script>
 <script>try{(function(){var d=document,s=sessionStorage,h=d.documentElement.lang,L=localStorage.getItem("sakina:lang");if(s.getItem("sakina:langOnce")===h){s.removeItem("sakina:langOnce")}else if(L&&L!==h){var a=d.querySelector('link[rel="alternate"][hreflang="'+L+'"]'),u=a&&a.href,m={"#radio":"radio/","#quran":"quran/","#ruqyah":"ruqyah/","#adhkar":"adhkar/","#prayer":"prayer-times/"};if(u&&L==="en"&&/\/en\/$/.test(u)&&m[location.hash])u+=m[location.hash];if(u&&u!==location.href.split(/[?#]/)[0])location.replace(u)}d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[hreflang],a[data-open-ar]");if(!a)return;if(a.hasAttribute("data-open-ar")){try{s.setItem("sakina:langOnce","ar")}catch(x){}return}try{if(a.classList.contains("lang-switch"))localStorage.setItem("sakina:lang",a.hreflang);else if(a.hreflang!==h)s.setItem("sakina:langOnce",a.hreflang)}catch(x){}})})()}catch(e){}</script>
 <script src="/en-radio.js?v=d89a0097" defer></script>
-<script src="/en-home.js?v=e583c0cc" defer></script>
+<script src="/en-home.js?v=e11dec06" defer></script>
 </head>
 <body class="seo-page">
 <header class="top"><div class="wrap">

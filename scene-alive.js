@@ -352,6 +352,20 @@
     }
     garland.style.display = "";
   }
+  /* A fuller night sky (Dec 25, his ask: the sky should show its stars and motion): more small
+     stars, each twinkling at its own slow pace. Same layer as the first stars, so they show only
+     when the sky is dark and stay still under reduced motion. */
+  (function moreStars() {
+    var g = art && art.querySelector(".stars"); if (!g || g.dataset.more) return; g.dataset.more = "1";
+    var seed = 7, rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    for (var i = 0; i < 22; i++) {
+      var c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", (8 + rnd() * 384).toFixed(1)); c.setAttribute("cy", (6 + rnd() * 132).toFixed(1));
+      c.setAttribute("r", (0.35 + rnd() * 0.6).toFixed(2));
+      c.style.animationDuration = (3.2 + rnd() * 4).toFixed(1) + "s"; c.style.animationDelay = (rnd() * 4).toFixed(1) + "s";
+      g.appendChild(c);
+    }
+  })();
   function all() { waiting(); headline(); place(); ring(); ramadan(); }
   all(); buttons();
   new MutationObserver(function () { headline(); place(); }).observe(sc, { attributes: true, attributeFilter: ["data-sky", "class"] });

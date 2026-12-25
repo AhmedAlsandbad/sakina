@@ -161,7 +161,7 @@
       var put = function () { raf = 0; sc.style.setProperty("--px", px.toFixed(3)); sc.style.setProperty("--py", py.toFixed(3)); };
       var ask = function () { if (!raf) raf = requestAnimationFrame(put); };
       addEventListener("scroll", function () { py = Math.max(0, Math.min(1, scrollY / 420)); ask(); }, { passive: true });
-      setInterval(function () { if (!document.hidden && Math.random() < .5) shoot(); }, 18000);
+      setInterval(function () { if (!document.hidden && Math.random() < .6) shoot(); }, 14000);
     }
     var bar = document.getElementById("prayerBarText"), pt = document.getElementById("scNextTx"), pc = document.getElementById("hubPrayers");
     function prayer() {
@@ -483,4 +483,4 @@
 })();
 
 /* Dec 24: the home scene, alive (headline by time, sun and moon by the clock, tilt, continue buttons, prayer ring). */
-(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=0c19605b"; s.defer = true; document.head.appendChild(s); })();
+(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=adb5d6e8"; s.defer = true; document.head.appendChild(s); })();
