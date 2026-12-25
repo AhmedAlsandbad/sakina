@@ -2812,3 +2812,15 @@ html .fsn-strip .fsn-grade{margin-top:auto;font-size:.66rem;padding:2px 7px}
 html .fsn-strip .fsn-done{top:0;inset-inline-end:0}
 html .fsn-strip .fsn-done svg{width:24px;height:24px}
 @media (max-width:359px){html .fsn-strip .friday-sunan{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Dec 25 site pass (his ask: check every page with the skills). Content pages, prayer section.
+   City tiles: the city's name alone, three to a row; the full phrase stays for screen readers and search.
+   Next prayer: one quiet mark (ink frame + gold name), no gold glow, same language as the home timeline. */
+main.seo .grid:has(>a.card[href^="/prayer-times/"]){grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+main.seo .grid>a.card[href^="/prayer-times/"]{min-height:56px!important;padding:12px 8px!important;align-items:center!important;justify-content:center;text-align:center}
+main.seo .grid>a.card[href^="/prayer-times/"]::before,main.seo .grid>a.card[href^="/prayer-times/"]::after{display:none!important}
+main.seo .grid>a.card[href^="/prayer-times/"] b{font-size:.95rem;font-weight:600;line-height:1.35}
+@media (max-width:359px){main.seo .grid:has(>a.card[href^="/prayer-times/"]){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+main.seo .time.next{box-shadow:none!important;border:1.5px solid color-mix(in srgb,var(--ink) 55%,transparent)!important;background:var(--panel)!important}
+main.seo .time.next::after{display:none!important;animation:none!important}
+main.seo .time.next b,main.seo .time.next span:first-child{color:var(--gold)!important}
