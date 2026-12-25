@@ -2826,14 +2826,32 @@ function ensureCity() {
 }
 let PT = null, ptTimer = null, prayerRequest = 0;
 const cityTZ = c => c.tz || (c.country === "Egypt" ? "Africa/Cairo" : c.country === "Saudi Arabia" ? "Asia/Riyadh" : "Asia/Dubai");
-const cityDate = c => new Intl.DateTimeFormat("en-CA", {timeZone:cityTZ(c),year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+/* One formatter per zone and kind, made once: the countdown ticks every second (audit 105). */
+const FMT = {};
+const fmtFor = (tz, kind) => FMT[kind + tz] || (FMT[kind + tz] = kind === "d"
+  ? new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" })
+  : new Intl.DateTimeFormat("en-GB", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }));
+const cityDate = c => fmtFor(cityTZ(c), "d").format(new Date());
+/* The zone's offset from UTC at a moment, in ms (wall clock read as UTC minus the moment). */
+function tzOffset(tz, at) {
+  const p = fmtFor(tz, "t").formatToParts(at), g = t => +p.find(x => x.type === t).value;
+  return Date.UTC(g("year"), g("month") - 1, g("day"), g("hour") % 24, g("minute"), g("second")) - Math.floor(at.getTime() / 1000) * 1000;
+}
+/* Seconds from now to a wall-clock time on a given city day, honest across a daylight-saving
+   change (audit 104: adding 86400 assumed every day has 24 hours). */
+function secondsUntil(tz, day, hm) {
+  const [y, m, d] = day.split("-").map(Number), [h, mi] = hm.split(":").map(Number), wall = Date.UTC(y, m - 1, d, h, mi);
+  let at = wall - tzOffset(tz, new Date());
+  at = wall - tzOffset(tz, new Date(at));
+  return Math.round((at - Date.now()) / 1000);
+}
 const addDay = day => { const [y,m,d] = day.split("-").map(Number); return new Date(Date.UTC(y,m-1,d+1)).toISOString().slice(0,10); };
 const apiDate = day => day.split("-").reverse().join("-");
 const to12 = hm => { let [h, m] = hm.split(":").map(Number); const s = h < 12 ? "ص" : "م"; h = h % 12 || 12; return ard(h + ":" + String(m).padStart(2, "0")) + " " + s; };
 const mins = hm => { const [h, m] = hm.split(":").map(Number); return h * 60 + m; };
 function nowIn(tz) {
-  const p = new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
-  const g = t => +p.find(x => x.type === t).value; return g("hour") * 3600 + g("minute") * 60 + g("second");
+  const p = fmtFor(tz, "t").formatToParts(new Date());
+  const g = t => +p.find(x => x.type === t).value; return (g("hour") % 24) * 3600 + g("minute") * 60 + g("second");
 }
 INIT.prayer = () => {
   $("#pCity").innerHTML = (ensureCity().id === "geo" ? `<option value="geo" selected>موقعك الحالي</option>` : "") + CITIES.map(c => `<option value="${c.id}"${c.id === ensureCity().id ? " selected" : ""}>${c.name}</option>`).join("");
@@ -2915,7 +2933,7 @@ function tickPrayer() {
   { const de = document.documentElement; de.classList.toggle("jumuah", !!jm); if ((de.dataset.jumuah || "") !== jm || !de.dataset.jumuahSeen) { de.dataset.jumuahSeen = "1"; if (jm) de.dataset.jumuah = jm; else delete de.dataset.jumuah; try { updateFridayReminder(); } catch (e) {} } }
   nx = Object.assign({}, nx, { n: pName(nx, fri) });
   const nextTime = tomorrow ? PT.next[nx.k] : PT.t[nx.k];
-  let diff = mins(nextTime) * 60 - now; if (tomorrow) diff += 86400;
+  let diff = tomorrow ? Math.max(0, secondsUntil(PT.tz, addDay(PT.day), nextTime)) : mins(nextTime) * 60 - now;
   const hh = Math.floor(diff / 3600), mm = Math.floor(diff % 3600 / 60), ss = diff % 60;
   /* No leading zero on the hours: an Arabic ٠ in front reads like a dot (his screenshot, Dec 24). */
   const cd = ard(`${hh ? hh + ":" : ""}${String(mm).padStart(2, "0")}:${String(ss).padStart(2, "0")}`);
@@ -2925,7 +2943,7 @@ function tickPrayer() {
     $("#pAt").textContent = (tomorrow ? "غدًا " : "") + "الساعة " + to12(nextTime);
     /* Dec 24: the prayer tab's sky follows the next prayer, like the home scene. */
     { const sk = { Fajr: "isha", Asr: "day", Maghrib: "asr", Isha: "maghrib" }, ph = $("#pHero");
-      if (ph) ph.dataset.sky = nx.k === "Dhuhr" ? (new Date().getHours() < 7 ? "fajr" : "duha") : (tomorrow ? "isha" : sk[nx.k] || "duha"); }
+      if (ph) ph.dataset.sky = nx.k === "Dhuhr" ? (now < 7 * 3600 ? "fajr" : "duha") : (tomorrow ? "isha" : sk[nx.k] || "duha"); }
     $$("#pTimes .time").forEach(el => { const k = el.dataset.p; el.classList.toggle("next", k === nx.k && !tomorrow || (tomorrow && k === "Fajr"));
       el.classList.toggle("past", !tomorrow && mins(PT.t[k]) * 60 <= now); });
   }

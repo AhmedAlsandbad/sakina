@@ -69,6 +69,7 @@
       } catch (e) {}
       return "audio";
     }
+    p = p.replace(/^\/en(?=\/)/, ""); /* the English pages count the same as the Arabic ones; language goes in its own field */
     return p.indexOf("/radio/") === 0 ? "radio"
       : p.indexOf("/surahs/") === 0 ? "surah"
       : p.indexOf("/reciters/") === 0 ? "reciter_surah"
@@ -92,7 +93,7 @@
     if (!a || a.tagName !== "AUDIO" || a.id === "audio") return;
     if (played && played.has(a)) return;
     if (played) played.add(a);
-    window.sakinaTrack("audio_play", { content_type: contentType(a), item_name: itemLabel(a), page_path: location.pathname });
+    window.sakinaTrack("audio_play", { content_type: contentType(a), language: /^\/en(\/|$)/.test(location.pathname) ? "en" : "ar", item_name: itemLabel(a), page_path: location.pathname });
   }, true);
 
   var listenState = typeof WeakMap === "function" ? new WeakMap() : null;
@@ -118,7 +119,7 @@
     if (!worth) { if (ended) { st.listened = 0; st.maxPos = 0; st.lastT = null; } return; }
     st.lastSent = now;
     window.sakinaTrack("audio_listen", {
-      content_type: contentType(a), item_name: itemLabel(a), page_path: location.pathname,
+      content_type: contentType(a), language: /^\/en(\/|$)/.test(location.pathname) ? "en" : "ar", item_name: itemLabel(a), page_path: location.pathname,
       listened_bucket: bucketSeconds(st.listened), completion_bucket: bucketCompletion(pct),
       ended: !!ended, non_interaction: true
     });
@@ -155,7 +156,7 @@
     if (audioErrorSeen[key] && now - audioErrorSeen[key] < 60000) return;
     audioErrorSeen[key] = now; audioErrorsSent++;
     window.sakinaTrack("audio_error", {
-      content_type: contentType(a), source_host: host, error_code: code,
+      content_type: contentType(a), language: /^\/en(\/|$)/.test(location.pathname) ? "en" : "ar", source_host: host, error_code: code,
       page_path: location.pathname, non_interaction: true
     });
   }, true);
