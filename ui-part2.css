@@ -2856,3 +2856,17 @@ main.seo .box:has(a[href="/#ruqyah"])>ul>li::before{content:counter(rq,arabic-in
 /* Reciter pages: the surah name and its line «سورة رقم …» ran together on one line; the line now sits under the name. */
 main.seo .card>a:has(>.surah-meta){display:flex!important;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
 main.seo .card>a>.surah-meta{display:block!important;margin:0!important;font-size:.8rem!important;font-weight:400!important;color:var(--dim)!important}
+
+/* Dec 25 (design plan): the seal when all adhkar on a page are done. A gold eight-point star with «تمّت»,
+   set in once: the star turns and settles (600ms, slight overshoot on the star only), the word fades in after it. */
+.adhkar-progress .adh-seal{position:relative;display:grid;place-items:center;width:40px;height:40px;flex:none;margin-block:-6px;color:var(--gold)}
+.adhkar-progress .adh-seal svg{position:absolute;inset:0;width:100%;height:100%}
+.adhkar-progress .adh-seal b{position:relative;font-family:"Readex Pro",system-ui,sans-serif;font-size:.62rem;font-weight:700;line-height:1;color:var(--gold)}
+.adhkar-progress.all-done{border-color:color-mix(in srgb,var(--gold) 55%,var(--rule))}
+.adhkar-progress.all-done .txt{color:var(--gold);font-weight:600}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) .adhkar-progress .adh-seal svg{animation:adhSeal 600ms cubic-bezier(.34,1.56,.64,1) both}
+  html:not([data-motion="reduce"]) .adhkar-progress .adh-seal b{animation:adhSealTx 300ms 300ms cubic-bezier(.33,1,.68,1) both}
+}
+@keyframes adhSeal{from{opacity:0;transform:scale(.6) rotate(-45deg)}}
+@keyframes adhSealTx{from{opacity:0}}
