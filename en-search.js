@@ -1,12 +1,12 @@
 /* English search (Dec 25, his review: the English site had no search at all).
    One sheet for every English page, opened from the home search bar, from the
-   search button in the header and from "/". It reads /en/search-index.json once
+   search button in the header and from "/". It reads /AhmedAlsandbad/sakina/preview-calm-1/en/search-index.json once
    and finds surahs by number, English name, meaning or Arabic name, reciters by
    either name, and the other sections by their headings. Same identity as the
    Arabic search: panel card, gold marks, El Messiri headings, calm motion. */
 (function () {
   "use strict";
-  var INDEX = "/en/search-index.json", data = null, loading = null, sheet, input, out, lastFocus, picked = 0, shownOnce = false;
+  var INDEX = "/AhmedAlsandbad/sakina/preview-calm-1/en/search-index.json", data = null, loading = null, sheet, input, out, lastFocus, picked = 0, shownOnce = false;
   var ICON = '<svg viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M229.66 218.34l-50.07-50.06a88.11 88.11 0 1 0-11.31 11.31l50.06 50.07a8 8 0 0 0 11.32-11.32ZM40 112a72 72 0 1 1 72 72 72.08 72.08 0 0 1-72-72Z"/></svg>';
   /* line icons drawn to match the Phosphor set the rest of the site uses */
   var MIC = '<svg viewBox="0 0 256 256" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><rect x="88" y="24" width="80" height="144" rx="40"/><path d="M128 200v40M200 128a72 72 0 0 1-144 0"/></svg>';
