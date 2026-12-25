@@ -1076,3 +1076,23 @@
   mo.observe(hd, { childList: true, subtree: true });
   setTimeout(function () { mo.disconnect(); }, 10000);
 })();
+
+/* Dec 25 (his note: the bottom player must never cover the last lines). --dock-h was a fixed
+   guess per page, so when the mini player, the tabs or the reading bar made the dock taller,
+   the end of a surah or a list sat under it. The real dock height is measured instead (its
+   safe-area padding left out, since the page rules add that themselves) and kept current as
+   the dock changes; slide-away transforms don't change it, so scrolling never shifts the page. */
+(function dockFit() {
+  var d = document.getElementById("dock") || document.querySelector(".dock");
+  if (!d || !window.ResizeObserver) return;
+  var root = document.documentElement, last = -1;
+  function fit() {
+    var cs = getComputedStyle(d), h = 0;
+    if (cs.display !== "none" && cs.visibility !== "hidden") h = Math.max(0, Math.round(d.offsetHeight - (parseFloat(cs.paddingBottom) || 0)));
+    if (h !== last) { last = h; root.style.setProperty("--dock-h", h + "px"); }
+  }
+  new ResizeObserver(fit).observe(d);
+  new MutationObserver(fit).observe(d, { attributes: true, attributeFilter: ["class", "hidden", "style"] });
+  addEventListener("resize", fit, { passive: true });
+  fit();
+})();
