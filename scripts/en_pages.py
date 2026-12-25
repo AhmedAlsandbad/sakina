@@ -810,8 +810,8 @@ def hub_hello() -> str:
             '<span class="hub-note-by">Ahmed</span></a>'
             '<a class="hub-search" href="/en/surahs/"><span class="hub-search-ic"><svg viewBox="0 0 24 24" fill="none" '
             'stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/>'
-            '<path d="m20 20-3.5-3.5"/></svg></span><span class="hub-search-tx"><b>Find a surah or reciter…</b>'
-            '<small>All 114 surahs and more than 220 reciters</small></span></a></div></section>\n'
+            '<path d="m20 20-3.5-3.5"/></svg></span><span class="hub-search-tx"><b>Search Sakina…</b>'
+            '<small>Surahs, reciters, adhkar and prayer times</small></span></a></div></section>\n'
             + cities_json() + "\n")
 
 
