@@ -286,7 +286,7 @@
       .sakina-reminder-card{max-height:min(90vh,820px);max-height:min(90dvh,820px)}
       .sakina-reminder-head{position:sticky;top:0;z-index:2;margin:-20px -20px 0;padding:16px 20px 12px;background:var(--panel,#0f2823);border-bottom:1px solid var(--rule,#244a40);align-items:center}
       .sakina-reminder-head img{width:40px;height:40px;border-radius:12px}.sakina-reminder-close{width:44px;height:44px}
-      .sakina-reminder-field select{font-family:"Readex Pro",system-ui,sans-serif;font-weight:500}
+      .sakina-reminder-field select{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:500}
       .sakina-reminder-checks{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px}
       .sakina-reminder-check{flex-direction:column;justify-content:center;gap:4px;min-height:64px;padding:8px 4px;text-align:center}
       .sakina-reminder-check span{font-size:13px;line-height:1.3}
