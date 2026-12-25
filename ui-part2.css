@@ -2687,3 +2687,31 @@ html.sk-bg *,html.sk-bg *::before,html.sk-bg *::after,.sk-off,.sk-off *,.sk-off 
 /* Audit M8: «اقرأ واستمع» stays on one line in the desktop nav. */
 header.top .tabs-top a{white-space:nowrap}
 @media (min-width:840px) and (max-width:1199px){header.top .tabs-top{gap:2px}header.top .tabs-top a{padding-inline:10px}}
+
+/* Design plan, Dec 25: home in six parts, in this order: continue (resume, your days, shortcuts),
+   the radio, the ayah of the day, Friday or the season, «صدقة جارية», then «ليه سكينة» below.
+   Parts are set apart by space and one thin rule with the eight-point star, gold only on the star. */
+#v-radio>.radio-basmala{order:1}
+#v-radio>.hub{order:2}
+#v-radio>#sakinaContinue{order:3}
+#v-radio>#resumeRead{order:4}
+#v-radio>#qdaysCard{order:5}
+#v-radio>.sakina-home-install{order:6}
+#v-radio>.discover{order:7}
+#v-radio>.sk-rule.ra{order:10}
+#v-radio>#hero,#v-radio>#stationsHeading,#v-radio>#tuner,#v-radio>.tuner-panel,#v-radio>.on-air,#v-radio>#stations{order:11}
+#v-radio>.sk-rule.rb{order:20}
+#v-radio>#ayahDay{order:21}
+#v-radio>.sk-rule.rc{order:30}
+#v-radio>#ramadanHome{order:31}
+html #v-radio>.friday-card,html.jumuah #v-radio>.friday-card{order:32}
+#v-radio>.sk-rule.rd{order:40}
+#v-radio>.dedication{order:41}
+#v-radio>#radioListHeading{order:60}#v-radio>.discover-search{order:61}#v-radio>.chips{order:62}#v-radio>.list-tools{order:63}#v-radio>#radList{order:64}#v-radio>#radMore{order:65}
+.sk-rule{display:flex;align-items:center;gap:var(--s-1,8px);margin:var(--s-4,32px) 0 var(--s-2,16px);color:var(--gold)}
+.sk-rule::before,.sk-rule::after{content:"";flex:1;height:1px;background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.sk-rule svg{flex:none;fill:currentColor;opacity:.85}
+#v-radio>:is(#stationsHeading,#ayahDay,#ramadanHome,.friday-card,.dedication){margin-top:0!important}
+#v-radio>#ramadanHome:not([hidden]){margin-bottom:var(--s-2,16px)!important}
+#v-radio:not(:has(>#ramadanHome:not([hidden]),>.friday-card:not([hidden])))>.sk-rule.rc{display:none}
+#v-radio:not(:has(>#ayahDay:not([hidden])))>.sk-rule.rb{display:none}
