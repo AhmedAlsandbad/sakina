@@ -2734,3 +2734,43 @@ html #v-radio>.friday-card,html.jumuah #v-radio>.friday-card{order:32}
   html .dz.in{transform:none}
   html .dz-tx{font-size:1rem;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 }
+
+/* Dec 25 (his ask: keep the ruler, make it look like a real radio): the dial becomes an old radio's
+   tuning glass, lit warm from behind, in a dark brass bezel. Ticks in two heights on a scale band,
+   the station names printed under them, a thin crimson needle with a brass cap, and a soft glare
+   across the glass. Same parts and the same motion as before; only the look changes. */
+html #tuner:has(.tuner-names){--needle:#b3261e;height:76px;border:0!important;border-radius:16px 16px 0 0!important;
+  background:radial-gradient(130% 160% at 50% -10%,#fff4d6 0%,#f7dfa4 35%,#e6bd6c 70%,#c8923f 100%)!important;
+  box-shadow:inset 0 0 0 2px #5b3d17,inset 0 0 0 4px rgba(255,236,190,.55),inset 0 14px 22px rgba(255,255,255,.35),inset 0 -14px 22px rgba(110,62,12,.35),0 1px 0 rgba(255,255,255,.6),0 8px 18px -8px rgba(60,30,5,.55)!important}
+:root:not([data-theme="light"]) #tuner:has(.tuner-names){--needle:#c62d22;
+  background:radial-gradient(130% 160% at 50% -10%,#ffe3a1 0%,#f0b95a 38%,#b97a2a 75%,#6e4416 100%)!important;
+  box-shadow:inset 0 0 0 2px #2a1a08,inset 0 0 0 4px rgba(255,214,140,.35),inset 0 14px 22px rgba(255,240,200,.28),inset 0 -16px 24px rgba(40,20,4,.5),0 0 28px -6px rgba(240,170,70,.45)!important}
+@media (prefers-color-scheme:light){:root:not([data-theme]) #tuner:has(.tuner-names){--needle:#b3261e;background:radial-gradient(130% 160% at 50% -10%,#fff4d6 0%,#f7dfa4 35%,#e6bd6c 70%,#c8923f 100%)!important}}
+html #tuner:has(.tuner-names)::before{content:"";position:absolute;inset-inline:14px;top:30px;height:1px;background:rgba(70,40,10,.55);box-shadow:0 1px 0 rgba(255,245,215,.6);pointer-events:none}
+html #tuner:has(.tuner-names)::after{content:"";position:absolute;inset:4px 4px 50% 4px;border-radius:12px 12px 40% 40%/12px 12px 18px 18px;background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0));pointer-events:none}
+html #tuner:has(.tuner-names) .tuner-scale{inset:9px 14px auto 14px;height:21px;opacity:1;
+  background-image:repeating-linear-gradient(90deg,rgba(60,32,6,.9) 0 2px,transparent 2px 48px),repeating-linear-gradient(90deg,rgba(60,32,6,.55) 0 1px,transparent 1px 8px)!important;
+  background-size:auto 21px,auto 11px!important;background-repeat:repeat-x;background-position:var(--tune,0px) 0,var(--tune,0px) 10px!important;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+html #tuner:has(.tuner-names) .tuner-needle{top:5px;height:42px;width:3px;margin-left:-1.5px;border-radius:1.5px;background:linear-gradient(90deg,color-mix(in srgb,var(--needle) 70%,#000),var(--needle) 45%,color-mix(in srgb,var(--needle) 60%,#fff) 55%,color-mix(in srgb,var(--needle) 70%,#000))!important;box-shadow:0 0 6px color-mix(in srgb,var(--needle) 70%,transparent),0 0 1px #000!important;z-index:2}
+html #tuner:has(.tuner-names) .tuner-needle::after{content:"";position:absolute;left:50%;top:-4px;bottom:auto;width:9px;height:9px;margin-left:-4.5px;border:0;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff1c4,#b8862f 60%,#6b4a1f);box-shadow:0 1px 2px rgba(0,0,0,.4)}
+html #tuner.live:has(.tuner-names) .tuner-needle::before{top:auto;bottom:-3px;width:6px;height:6px;margin-left:-3px}
+html #tuner:has(.tuner-names) .tuner-names{inset:auto 14px 8px 14px;font-size:.78rem;z-index:1}
+html #tuner:has(.tuner-names) .tn{opacity:1;color:rgba(70,40,10,.7)!important;font-weight:600;text-shadow:0 1px 0 rgba(255,245,215,.5)}
+html #tuner:has(.tuner-names) .tn-cur{color:#7a1a12!important;font-size:.98rem;font-weight:800;letter-spacing:0}
+:root:not([data-theme="light"]) #tuner:has(.tuner-names) .tn{color:rgba(45,24,4,.75)!important}
+:root:not([data-theme="light"]) #tuner:has(.tuner-names) .tn-cur{color:#5c1009!important}
+html.tahajjud #tuner:has(.tuner-names){background:radial-gradient(130% 160% at 50% -10%,#d9b679 0%,#a77a3a 50%,#4d3315 100%)!important}
+
+/* Friday sunnahs: all six in a two-column grid instead of a row that runs off the card, every card
+   the same height, titles kept inside (two lines at most) and the grade badge on one line at the bottom. */
+html .fsn-strip .friday-sunan{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-1,8px)!important;margin:0!important;padding:var(--s-1,8px) 0 0!important;overflow:visible!important;scroll-snap-type:none!important;-webkit-mask:none!important;mask:none!important}
+html .fsn-strip .friday-sunan li.fsn{flex:none!important;min-width:0;display:flex!important}
+html .fsn-strip .fsn-tile{min-height:0;height:100%;padding:12px 10px 10px;gap:6px}
+html .fsn-strip .fsn-tile b{font-size:.84rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em;overflow-wrap:anywhere}
+html .fsn-strip .fsn-ic{width:34px;height:34px;border-radius:10px}
+html .fsn-strip .fsn-ic svg{width:19px;height:19px}
+html .fsn-strip .fsn-grade{margin-top:auto;font-size:.66rem;padding:2px 7px}
+html .fsn-strip .fsn-done{top:0;inset-inline-end:0}
+html .fsn-strip .fsn-done svg{width:24px;height:24px}
+@media (max-width:359px){html .fsn-strip .friday-sunan{grid-template-columns:repeat(2,minmax(0,1fr))}}

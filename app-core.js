@@ -3121,7 +3121,7 @@ if (document.getElementById("hubClips")) { const h = document.createElement("scr
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=734dca9a"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */
-{ const m = document.createElement("script"); m.src = "/home-polish.js?v=36ed3d33"; m.async = true; document.head.appendChild(m); }
+{ const m = document.createElement("script"); m.src = "/home-polish.js?v=bb64be22"; m.async = true; document.head.appendChild(m); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
 { const s = document.createElement("script"); s.src = "/season.js?v=aeba36a5"; s.async = true; document.head.appendChild(s); }
 

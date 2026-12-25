@@ -47,7 +47,7 @@
   }
 
   /* 3. Friday sunnahs (his note Dec 24: «وطريقه عرض سنن الجمعه»): always in view, no tap to unfold.
-     A swipeable row of six tiles, each with its line icon, short title and a «عملتها» check; a ring
+     Six tiles (a three-column grid since Dec 25, all in view), each with its line icon, short title and a «عملتها» check; a ring
      beside the card title counts this Friday's checks. A tap on a tile opens its hadith and grade in
      a bottom sheet. The checks are kept per Friday, as before. */
   var ICONS = [
