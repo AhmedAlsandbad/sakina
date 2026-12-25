@@ -302,7 +302,7 @@
     ctx.fillStyle = "#c9d8cf";
     ctx.fillText(line, 256, 420);
     ctx.fillStyle = "#e0b45e";
-    ctx.font = '600 24px "Reem Kufi", "Readex Pro", Arial, sans-serif';
+    ctx.font = '600 24px "El Messiri", "Readex Pro", Arial, sans-serif';
     ctx.fillText("سكينة قرآن", 256, 478);
     try { return canvas.toDataURL("image/png"); } catch (_) { return ""; }
   }
@@ -342,7 +342,7 @@
 
     ctx.textAlign = "center";
     ctx.fillStyle = "#f2d487";
-    ctx.font = '600 30px "Reem Kufi", "Readex Pro", Arial, sans-serif';
+    ctx.font = '600 30px "El Messiri", "Readex Pro", Arial, sans-serif';
     ctx.fillText("سكينة قرآن", 256, 72);
 
     const type = lockContentType(title, eyebrow);

@@ -236,7 +236,7 @@ body.seo-page{--dock-h:76px}
 .surah-banner{display:flex;flex-direction:column;align-items:center;gap:0;margin:0 auto 12px;padding:6px 22px 8px;
   max-width:20rem;border-block:1px solid color-mix(in srgb,var(--gold) 60%,transparent);
   background:radial-gradient(ellipse at center,color-mix(in srgb,var(--gold) 14%,transparent),transparent 70%)}
-.surah-banner b{font-family:var(--f-display2,"Reem Kufi"),var(--f-naskh);font-size:1.35rem;line-height:1.6;color:var(--gold);font-weight:700}
+.surah-banner b{font-family:var(--f-display2,"El Messiri"),var(--f-naskh);font-size:1.35rem;line-height:1.6;color:var(--gold);font-weight:700}
 .surah-banner small{color:var(--dim);font-size:var(--fs-xs)}
 .surah-page .surah-text{margin:0;line-height:2.45}
 .surah-text .basmala{display:block;text-align:center;color:var(--gold);margin:0 0 .35rem}

@@ -105,7 +105,7 @@
      begins (for Qiyam). The arc is drawn inside the sky picture, so the hills and the parallax
      stay as they are. Reduced motion: no pulse or ripple, everything else the same. */
   var NS = "http://www.w3.org/2000/svg", art = sc.querySelector(".scene-art"), sunG = art && art.querySelector(".sun");
-  var arc = null, YH = 150, H = 96, DEPTH = 16, X0 = EN ? 70 : 330, X1 = EN ? 330 : 70;
+  var arc = null, YH = 152, H = 86, DEPTH = 16, X0 = EN ? 70 : 330, X1 = EN ? 330 : 70;
   var mk = function (tag, cls, parent) { var e = document.createElementNS(NS, tag); if (cls) e.setAttribute("class", cls); (parent || arc).appendChild(e); return e; };
   function buildArc() {
     if (arc || !art || !sunG) return;
@@ -194,10 +194,16 @@
     var rest = "";
     if (t != null) {
       var ahead = t - n; if (el.classList.contains("next") && ahead < 0) ahead += 1440;
-      rest = ahead > 0 ? (EN ? "in " + dur(ahead) : "باقي " + dur(ahead)) : (EN ? dur(-ahead) + " ago" : "من " + dur(-ahead));
+      rest = ahead > 0 ? (EN ? "in " + dur(ahead) : "باقي " + dur(ahead)) : (EN ? dur(-ahead) + " ago" : "عدّى عليها " + dur(-ahead));
     }
     tip.innerHTML = "<b></b><span></span><small></small><a></a>";
-    tip.querySelector("b").textContent = name; tip.querySelector("span").textContent = at;
+    var ic = { Fajr: '<path d="M3 17h18M6 17a6 6 0 0 1 12 0M12 7v2M5.6 10.6l1.4 1.4M18.4 10.6 17 12"/>',
+      Dhuhr: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>',
+      Asr: '<path d="M3 19h18"/><circle cx="12" cy="13" r="3.5"/><path d="M12 5v2M5.5 9.5 7 11M18.5 9.5 17 11"/>',
+      Maghrib: '<path d="M3 17h18M7 17a5 5 0 0 1 10 0M12 13V7M9.5 9.5 12 7l2.5 2.5"/>',
+      Isha: '<path d="M16.5 15.5A7 7 0 0 1 9 6a7 7 0 1 0 7.5 9.5z"/>' }[k];
+    tip.querySelector("b").textContent = name;
+    if (ic) tip.querySelector("b").insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 24 24" aria-hidden="true">' + ic + "</svg>"); tip.querySelector("span").textContent = at;
     tip.querySelector("small").textContent = rest;
     var a = tip.querySelector("a"); a.href = "#prayer"; a.textContent = EN ? "All times ›" : "كل المواقيت ‹";
     var wr = wrap.getBoundingClientRect(), er = el.getBoundingClientRect();
@@ -276,10 +282,12 @@
     ORDER.forEach(function (k) { var c = cards[k]; if (!c) return; var d = T[k] != null ? n - T[k] : -1; c.classList.toggle("arrived", d >= 0 && d < 10); });
   }
 
-  function all() { headline(); place(); ring(); }
+  /* Quiet bars while the times load (no dashes jumping to numbers). */
+  function waiting() { if (hp) hp.classList.toggle("hp-wait", !hp.querySelector(".hp[data-t]")); }
+  function all() { waiting(); headline(); place(); ring(); }
   all(); buttons();
   new MutationObserver(function () { headline(); place(); }).observe(sc, { attributes: true, attributeFilter: ["data-sky", "class"] });
-  if (hp) new MutationObserver(function () { place(); ring(); headline(); buttons(); }).observe(hp, { subtree: true, attributes: true, attributeFilter: ["data-t", "data-rise", "class"] });
+  if (hp) new MutationObserver(function () { waiting(); place(); ring(); headline(); buttons(); }).observe(hp, { subtree: true, attributes: true, attributeFilter: ["data-t", "data-rise", "class"] });
   /* Friday state is known only once prayer times arrive (app-core sets data-jumuah then): show the Friday line and the Kahf button at once, not on the next 30s tick. */
   new MutationObserver(function () { headline(); buttons(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-jumuah"] });
   var hero = document.getElementById("hero");

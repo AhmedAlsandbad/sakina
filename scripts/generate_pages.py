@@ -79,7 +79,7 @@ HEAD_ASSETS = """<meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="/seo.bundle.css?v={{v:/seo.bundle.css}}" data-sakina-ui-refresh="1">
 {styles_extra}<link rel="stylesheet" href="/ui-part2.css?v={{v:/ui-part2.css}}">
 <script src="/analytics.js?v={{v:/analytics.js}}" defer></script>
-<script>try{var t=localStorage.getItem("sakina:theme");if(t)document.documentElement.dataset.theme=JSON.parse(t);var z=JSON.parse(localStorage.getItem("sakina:textSize")||"null");if(z==="lg"||z==="xl")document.documentElement.dataset.text=z}catch(e){}</script>
+<script>try{var t=localStorage.getItem("sakina:theme"),mr=localStorage.getItem("sakina:themeMode"),mode=mr?JSON.parse(mr):(t?"manual":"time");if(mode==="time"){var w=JSON.parse(localStorage.getItem("sakina:dayWindow")||"null");if(w){var d=new Date(),n=d.getHours()*60+d.getMinutes();document.documentElement.dataset.theme=(n>=w.a&&n<w.b)?"light":"dark"}}else if(t)document.documentElement.dataset.theme=JSON.parse(t);var z=JSON.parse(localStorage.getItem("sakina:textSize")||"null");if(z==="lg"||z==="xl")document.documentElement.dataset.text=z}catch(e){}</script>
 {lang_js}
 """
 
@@ -889,9 +889,9 @@ def preloads_for(page: dict, en: bool) -> str:
     if en:
         files = ["readex-pro-400-latin.woff2", "amiri-700-latin.woff2"]
     elif page["path"] in ("memorization-quiz", "weekly-wird", "progress"):
-        files = ["readex-pro-400-arabic.woff2", "reem-kufi-600-arabic.woff2"]
+        files = ["readex-pro-400-arabic.woff2", "elmessiri-600-arabic.woff2"]
     else:
-        files = ["readex-pro-400-arabic.woff2", "reem-kufi-600-arabic.woff2",
+        files = ["readex-pro-400-arabic.woff2", "elmessiri-600-arabic.woff2",
                  "amiri-700-arabic.woff2"]
     return "".join(link(f) for f in files)
 

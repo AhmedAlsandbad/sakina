@@ -967,7 +967,7 @@ const loadPlayerText = () => {
     }
     playerTextLoading = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-text.js?v=d7f23f3c"; s.dataset.sakinaPlayerText = "1";
+      s.src = "/player-text.js?v=3c8ef94d"; s.dataset.sakinaPlayerText = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     }).catch(e => { playerTextLoading = null; throw e; });
@@ -993,7 +993,7 @@ $("#shStageBtn").onclick = () => {
     }
     playerStageLoading = loadPlayerText().then(() => new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-stage.js?v=d9c8de10"; s.dataset.sakinaPlayerStage = "1";
+      s.src = "/player-stage.js?v=2446a624"; s.dataset.sakinaPlayerStage = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     })).catch(() => { playerStageLoading = null; toast("تعذّر فتح وضع العرض"); });
@@ -2089,7 +2089,7 @@ $$("#v-ruqyah .seg button").forEach(tb => tb.onclick = () => {
 
 /* quran font + size */
 let qFont = false;
-function loadQuranFont() { if (qFont) return; qFont = true; const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/fonts.css?v=e633c96f"; document.head.appendChild(l); }
+function loadQuranFont() { if (qFont) return; qFont = true; const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/fonts.css?v=c11a1a74"; document.head.appendChild(l); }
 let qs = store.get("qs", 1.7);
 const setQs = v => { qs = Math.min(2.6, Math.max(1.2, v)); document.documentElement.style.setProperty("--qs", qs); store.set("qs", qs); };
 setQs(qs);
@@ -2179,7 +2179,7 @@ let verseCardP = null;
 function verseCard() {
   if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
   return verseCardP || (verseCardP = new Promise((res, rej) => {
-    const t = document.createElement("script"); t.src = "/verse-card.js?v=26e15794"; t.async = true;
+    const t = document.createElement("script"); t.src = "/verse-card.js?v=7c897bd1"; t.async = true;
     t.onload = () => window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card"));
     t.onerror = () => { verseCardP = null; rej(new Error("card")); };
     document.head.appendChild(t);
@@ -2852,7 +2852,7 @@ async function loadPrayer(render) {
     /* The qibla point is the city/device point we asked about, never the
        response meta (placeholder coordinates on the by-city endpoint). */
     if (isFinite(+selected.lat) && isFinite(+selected.lng)) store.set("prayerCoord", { id: selected.id, name: selected.name, lat: +selected.lat, lng: +selected.lng });
-    try { const tm = k => { const [h, m] = String(today.data.timings[k] || "").split(":").map(Number); return h * 60 + m; }; const a = tm("Sunrise"), b = tm("Isha"); if (a > 0 && b > a) { store.set("dayWindow", { a, b }); updateAutoTheme(); } } catch (e) {}
+    try { const tm = k => { const [h, m] = String(today.data.timings[k] || "").split(":").map(Number); return h * 60 + m; }; const a = tm("Sunrise"), b = tm("Maghrib"); if (a > 0 && b > a) { store.set("dayWindow", { a, b }); updateAutoTheme(); } } catch (e) {}
     if (render || !$("#v-prayer").hidden) renderPrayer(); else tickPrayer();
   } catch(e) {
     if (request !== prayerRequest) return;
@@ -2969,19 +2969,23 @@ $("#fatihaBtn").onclick = () => {
    APP CHROME
    ========================================================= */
 const themeSchedule = $("#themeSchedule"), reduceMotion = $("#reduceMotion");
+/* Auto is the default for anyone who has not picked a theme by hand. */
+const themeMode = () => store.get("themeMode", store.get("theme", null) ? "manual" : "time");
 function updateAutoTheme() {
-  if (store.get("themeMode", "manual") !== "time") return;
-  /* Day = sunrise to Isha for the chosen city (saved when prayer times load); 6 AM to 6 PM until then. */
-  const d = new Date(), n = d.getHours() * 60 + d.getMinutes(), w = store.get("dayWindow", null) || { a: 360, b: 1080 };
+  if (themeMode() !== "time") return;
+  /* Dec 25 (his yes): Auto is paper from Shurooq and night after Maghrib, by the chosen city's times
+     (saved when prayer times load). Until those are known it follows the phone's own setting. */
+  const d = new Date(), n = d.getHours() * 60 + d.getMinutes(), w = store.get("dayWindow", null);
+  if (!w) { delete document.documentElement.dataset.theme; return; }
   const theme = n >= w.a && n < w.b ? "light" : "dark";
   if (document.documentElement.dataset.theme !== theme) { document.documentElement.classList.add("theme-anim"); setTimeout(() => document.documentElement.classList.remove("theme-anim"), 450); }
   document.documentElement.dataset.theme = theme;
 }
-themeSchedule.value = store.get("themeMode", "manual") === "time" ? "time" : "manual";
+themeSchedule.value = themeMode() === "time" ? "time" : "manual";
 reduceMotion.checked = !!store.get("reduceMotion", false);
 themeSchedule.onchange = () => {
   store.set("themeMode", themeSchedule.value);
-  if (themeSchedule.value === "time") updateAutoTheme();
+  if (themeSchedule.value === "time") { document.documentElement.classList.add("theme-anim"); setTimeout(() => document.documentElement.classList.remove("theme-anim"), 450); updateAutoTheme(); }
   else { const saved = store.get("theme", null); if (saved) document.documentElement.dataset.theme = saved; else delete document.documentElement.dataset.theme; }
 };
 reduceMotion.onchange = () => {
@@ -3116,9 +3120,9 @@ window.sakinaApp = {
   suwar: () => SUWAR
 };
 { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=fe898340"; document.head.appendChild(l);
-  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=0d86e92f"; t.async = true; document.head.appendChild(t); }
+  const t = document.createElement("script"); t.src = "/sakina-tools.js?v=16a4e538"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=f49d8097"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=6188ede4"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=734dca9a"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */
