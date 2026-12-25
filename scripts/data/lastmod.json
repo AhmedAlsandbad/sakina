@@ -1,3866 +1,3866 @@
 {
 "/": {
 "d": "2026-12-25",
-"h": "28ebc1ea5749845b"
+"h": "176d1e91582c6ba9"
 },
 "about": {
 "d": "2026-12-25",
-"h": "c71e5f0625b41fe9"
+"h": "548770afe1100740"
 },
 "adhkar": {
 "d": "2026-12-25",
-"h": "f8601e1db5a39325"
+"h": "d8b728437d9e0ff3"
 },
 "adhkar/adhan": {
 "d": "2026-12-25",
-"h": "017409c1f5bdf8f2"
+"h": "afe7568606c933eb"
 },
 "adhkar/after-prayer": {
 "d": "2026-12-25",
-"h": "7cd285db1ee4fff4"
+"h": "5a35d2cbb870d923"
 },
 "adhkar/anger": {
 "d": "2026-12-25",
-"h": "ba8fbe2dddf5f150"
+"h": "53e54479fb773e7f"
 },
 "adhkar/anxiety-sorrow": {
 "d": "2026-12-25",
-"h": "6b6d03e5df1995e2"
+"h": "62eb2a69968535c1"
 },
 "adhkar/condolence": {
 "d": "2026-12-25",
-"h": "dd3bdd019be0bfd6"
+"h": "81b6ade168f54046"
 },
 "adhkar/debt": {
 "d": "2026-12-25",
-"h": "4611857a8bf8df33"
+"h": "ea95c847a9bb3335"
 },
 "adhkar/distress": {
 "d": "2026-12-25",
-"h": "e4bfa539d604a8e6"
+"h": "ec80974750c7dcca"
 },
 "adhkar/dreams": {
 "d": "2026-12-25",
-"h": "241be348fbf28b26"
+"h": "791b507a146659ed"
 },
 "adhkar/dua-after-tashahhud": {
 "d": "2026-12-25",
-"h": "15236e55e2dd9b20"
+"h": "dc4acbcf9f8b35de"
 },
 "adhkar/dua-breaking-fast": {
 "d": "2026-12-25",
-"h": "568467eeec8d6e7a"
+"h": "bf9eaf979accb767"
 },
 "adhkar/dua-for-deceased": {
 "d": "2026-12-25",
-"h": "87aab96db0604f7c"
+"h": "101919222332b68c"
 },
 "adhkar/dua-for-marriage": {
 "d": "2026-12-25",
-"h": "38e63560ee7c1e67"
+"h": "668f75babe5d70ae"
 },
 "adhkar/dua-for-newborn-children": {
 "d": "2026-12-25",
-"h": "52ef953d3c86b1e7"
+"h": "eac3aeaf52b63059"
 },
 "adhkar/dua-for-parents": {
 "d": "2026-12-25",
-"h": "2809a91514600d7d"
+"h": "2fcf29d0f9ca1e83"
 },
 "adhkar/dua-for-rain-seeking": {
 "d": "2026-12-25",
-"h": "2b109036e3329875"
+"h": "ddc2d6f0a3d52737"
 },
 "adhkar/dua-for-rizq": {
 "d": "2026-12-25",
-"h": "dfcea45326a21b1d"
+"h": "22539069f368cc27"
 },
 "adhkar/dua-in-sujud": {
 "d": "2026-12-25",
-"h": "a1d79031f3058081"
+"h": "275d3a97fbe812b3"
 },
 "adhkar/dua-when-difficult": {
 "d": "2026-12-25",
-"h": "d7b8cb3f97b3b677"
+"h": "ad487c8790bebd1e"
 },
 "adhkar/entering-market": {
 "d": "2026-12-25",
-"h": "439d4b277e2266d8"
+"h": "57b76445f9387694"
 },
 "adhkar/evening": {
 "d": "2026-12-25",
-"h": "8d37eece2162ae06"
+"h": "19bb1aa804f839f4"
 },
 "adhkar/food": {
 "d": "2026-12-25",
-"h": "d6210947c42540c4"
+"h": "0cf3cc900108071d"
 },
 "adhkar/hajj-umrah-duas": {
 "d": "2026-12-25",
-"h": "6fa8ba2b05da5bae"
+"h": "8c5062b68be821f1"
 },
 "adhkar/home": {
 "d": "2026-12-25",
-"h": "7eac92e437291b23"
+"h": "3c84f7111f392373"
 },
 "adhkar/istighfar": {
 "d": "2026-12-25",
-"h": "cee62cbd99f69d9e"
+"h": "703fc1d636ea5462"
 },
 "adhkar/istikhara": {
 "d": "2026-12-25",
-"h": "07695168635ac564"
+"h": "1a897aea7bdf02d5"
 },
 "adhkar/kaffarat-al-majlis": {
 "d": "2026-12-25",
-"h": "230d12cd3fbe600f"
+"h": "d3e5d8ec834da8bd"
 },
 "adhkar/morning": {
 "d": "2026-12-25",
-"h": "625657c6fd614086"
+"h": "0886914682b36658"
 },
 "adhkar/mosque": {
 "d": "2026-12-25",
-"h": "b550c67862ee2bb3"
+"h": "333c1f5380c9768f"
 },
 "adhkar/opening-dua": {
 "d": "2026-12-25",
-"h": "1d552bd95aa03a4d"
+"h": "c84bba5f67869a72"
 },
 "adhkar/qunut-witr": {
 "d": "2026-12-25",
-"h": "dca65cd2322e71c9"
+"h": "9b50c7ba3d653333"
 },
 "adhkar/rain": {
 "d": "2026-12-25",
-"h": "b75d99d14a2a098f"
+"h": "1302e36305633f94"
 },
 "adhkar/salawat": {
 "d": "2026-12-25",
-"h": "27d307f0993dbbbd"
+"h": "9a2a3b75f28cba6a"
 },
 "adhkar/sleep": {
 "d": "2026-12-25",
-"h": "285c7f8f0934f684"
+"h": "a187345769acb906"
 },
 "adhkar/travel": {
 "d": "2026-12-25",
-"h": "6f703318de134821"
+"h": "75e2f198e7ab120f"
 },
 "adhkar/virtues-of-tasbih": {
 "d": "2026-12-25",
-"h": "5ae83da428a2b4b9"
+"h": "68fbd9dbd5335582"
 },
 "adhkar/visiting-sick": {
 "d": "2026-12-25",
-"h": "87d7aef7fc57887d"
+"h": "c1154cb3194074da"
 },
 "adhkar/waking-up": {
 "d": "2026-12-25",
-"h": "ba163a3d1d358f56"
+"h": "afd4818c58ac12da"
 },
 "adhkar/wudu": {
 "d": "2026-12-25",
-"h": "097712323b513536"
+"h": "2414da30fe37173f"
 },
 "contact": {
 "d": "2026-12-25",
-"h": "e4f78df42d9cf1b1"
+"h": "889e17d0b683b629"
 },
 "editorial-policy": {
 "d": "2026-12-25",
-"h": "a3892aacf62b2952"
+"h": "70d780f562709762"
 },
 "en": {
 "d": "2026-12-25",
-"h": "048299617dc7fe3b"
+"h": "64a52ebce692631f"
 },
 "en/about": {
 "d": "2026-12-25",
-"h": "661b843dcd33023a"
+"h": "4d5bc793494ff551"
 },
 "en/adhkar": {
 "d": "2026-12-25",
-"h": "4081507e27961d09"
+"h": "5696c97af51bef59"
 },
 "en/adhkar/adhan": {
 "d": "2026-12-25",
-"h": "8bee2872b56ce113"
+"h": "73cd608770170bdd"
 },
 "en/adhkar/after-prayer": {
 "d": "2026-12-25",
-"h": "33b3b9d4c093f732"
+"h": "23af64f83d84e679"
 },
 "en/adhkar/anger": {
 "d": "2026-12-25",
-"h": "72695daa6853ef26"
+"h": "2da87a6216789ad1"
 },
 "en/adhkar/anxiety-sorrow": {
 "d": "2026-12-25",
-"h": "a62a947f8f615ae9"
+"h": "50e62480426aefc7"
 },
 "en/adhkar/condolence": {
 "d": "2026-12-25",
-"h": "2b54a860bb536587"
+"h": "8e4c8fe6cf43b7ab"
 },
 "en/adhkar/debt": {
 "d": "2026-12-25",
-"h": "74b39eed3e2f4a0a"
+"h": "75aab4cc019f0e76"
 },
 "en/adhkar/distress": {
 "d": "2026-12-25",
-"h": "2c52c7319e896db3"
+"h": "e69891844b6eca86"
 },
 "en/adhkar/dreams": {
 "d": "2026-12-25",
-"h": "72bc099981674a95"
+"h": "ce61c648dc0d5dbb"
 },
 "en/adhkar/dua-after-tashahhud": {
 "d": "2026-12-25",
-"h": "b23311016c907c46"
+"h": "cc1f67cf7d158ab7"
 },
 "en/adhkar/dua-breaking-fast": {
 "d": "2026-12-25",
-"h": "fbb1ef2abb3eaaf6"
+"h": "3efc16037fd638f1"
 },
 "en/adhkar/dua-for-deceased": {
 "d": "2026-12-25",
-"h": "93af73b13387b4b8"
+"h": "d5e3fda2b0b8a1dd"
 },
 "en/adhkar/dua-for-marriage": {
 "d": "2026-12-25",
-"h": "88e4ad2766c4b0ec"
+"h": "ba2811d3b1560633"
 },
 "en/adhkar/dua-for-newborn-children": {
 "d": "2026-12-25",
-"h": "162999e5a0c3b3b6"
+"h": "4d5f3856334d865e"
 },
 "en/adhkar/dua-for-parents": {
 "d": "2026-12-25",
-"h": "7f81d37ecde7e280"
+"h": "2ce9189117ae75f2"
 },
 "en/adhkar/dua-for-rain-seeking": {
 "d": "2026-12-25",
-"h": "4d343ad2893c5042"
+"h": "a6eacdf5c6460ba8"
 },
 "en/adhkar/dua-for-rizq": {
 "d": "2026-12-25",
-"h": "fc893f4e602574e6"
+"h": "68bcaa7b122316d2"
 },
 "en/adhkar/dua-in-sujud": {
 "d": "2026-12-25",
-"h": "8d76ffe6f1ca6b0a"
+"h": "a22dc91a90170c0d"
 },
 "en/adhkar/dua-when-difficult": {
 "d": "2026-12-25",
-"h": "995462b0f49349bd"
+"h": "d8150fd725764951"
 },
 "en/adhkar/entering-market": {
 "d": "2026-12-25",
-"h": "b04fdcd2a2040045"
+"h": "03ab312bd9c12fe7"
 },
 "en/adhkar/evening": {
 "d": "2026-12-25",
-"h": "d534059c2375b39f"
+"h": "9f887940a8336035"
 },
 "en/adhkar/food": {
 "d": "2026-12-25",
-"h": "9d27361fc658da0d"
+"h": "9663a3babf07b321"
 },
 "en/adhkar/hajj-umrah-duas": {
 "d": "2026-12-25",
-"h": "6d86cf664e14145e"
+"h": "9c334c0bba7bba52"
 },
 "en/adhkar/home": {
 "d": "2026-12-25",
-"h": "dc1bdf47e8cabb21"
+"h": "5cabc32b8f0541b0"
 },
 "en/adhkar/istighfar": {
 "d": "2026-12-25",
-"h": "989e2a7649e33a1f"
+"h": "c31e301daae21e6d"
 },
 "en/adhkar/istikhara": {
 "d": "2026-12-25",
-"h": "dc8c84bf6e6409c9"
+"h": "3d04def79f0c7cdd"
 },
 "en/adhkar/kaffarat-al-majlis": {
 "d": "2026-12-25",
-"h": "149155df1b90b05f"
+"h": "780db20fa0a15baa"
 },
 "en/adhkar/morning": {
 "d": "2026-12-25",
-"h": "6938cf9856d5c9c9"
+"h": "39c27abe0fbcbd1a"
 },
 "en/adhkar/mosque": {
 "d": "2026-12-25",
-"h": "aa67b2da9b2653a8"
+"h": "01b93f4473256215"
 },
 "en/adhkar/opening-dua": {
 "d": "2026-12-25",
-"h": "f46da677694503d3"
+"h": "7a88e77665facca8"
 },
 "en/adhkar/qunut-witr": {
 "d": "2026-12-25",
-"h": "0f6e49888b64516f"
+"h": "40b88beedb594e96"
 },
 "en/adhkar/rain": {
 "d": "2026-12-25",
-"h": "00aaf27423e01d24"
+"h": "ed63dc62da81e4e9"
 },
 "en/adhkar/salawat": {
 "d": "2026-12-25",
-"h": "65138fda2730ded0"
+"h": "f454f9f7657f0b9e"
 },
 "en/adhkar/sleep": {
 "d": "2026-12-25",
-"h": "22c21a44db20936e"
+"h": "23a2b6b833a4d8e4"
 },
 "en/adhkar/travel": {
 "d": "2026-12-25",
-"h": "3f2ed681a4e6c532"
+"h": "6fd00d3d2c3a80e6"
 },
 "en/adhkar/virtues-of-tasbih": {
 "d": "2026-12-25",
-"h": "dd083c524ce17c32"
+"h": "dcb2d76115feddde"
 },
 "en/adhkar/visiting-sick": {
 "d": "2026-12-25",
-"h": "f9925a1c44a6191a"
+"h": "2a448d67c534e529"
 },
 "en/adhkar/waking-up": {
 "d": "2026-12-25",
-"h": "c5ac029ac9cb88f9"
+"h": "a91636b561aa8ca0"
 },
 "en/adhkar/wudu": {
 "d": "2026-12-25",
-"h": "11fe973a2c22d745"
+"h": "861927e4b4a3892c"
 },
 "en/contact": {
 "d": "2026-12-25",
-"h": "282d5000336bea06"
+"h": "ac60caffbbbc4d02"
 },
 "en/editorial-policy": {
 "d": "2026-12-25",
-"h": "9b5431f43e568642"
+"h": "0a87d2b5846a82d7"
 },
 "en/memorization-quiz": {
 "d": "2026-12-25",
-"h": "863f9bae4fa984fa"
+"h": "1d48860ef4cf1568"
 },
 "en/mushaf": {
 "d": "2026-12-25",
-"h": "2ec9f81a243b9c08"
+"h": "13dcf778c55dad4f"
 },
 "en/prayer-times": {
 "d": "2026-12-25",
-"h": "7077dfd341b8ce02"
+"h": "a8d270975b2f3def"
 },
 "en/prayer-times/abu-dhabi": {
 "d": "2026-12-25",
-"h": "804fc8c4176a8540"
+"h": "b419742e9e769c10"
 },
 "en/prayer-times/al-ain": {
 "d": "2026-12-25",
-"h": "8959f3b3fc3a13bb"
+"h": "92538114ccea79d0"
 },
 "en/prayer-times/alexandria": {
 "d": "2026-12-25",
-"h": "c54509ae08495a95"
+"h": "8fea140f987f952b"
 },
 "en/prayer-times/algiers": {
 "d": "2026-12-25",
-"h": "e67ffead3ec4e3f4"
+"h": "bccc10e774ae0e71"
 },
 "en/prayer-times/amman": {
 "d": "2026-12-25",
-"h": "c81343eb2cf8dcfc"
+"h": "ae89199bb990bf58"
 },
 "en/prayer-times/baghdad": {
 "d": "2026-12-25",
-"h": "f888060c74d8ac77"
+"h": "aa5d264472aff457"
 },
 "en/prayer-times/beirut": {
 "d": "2026-12-25",
-"h": "52d3d4af72afce82"
+"h": "56fe17179995539d"
 },
 "en/prayer-times/cairo": {
 "d": "2026-12-25",
-"h": "63a85772c2c52b29"
+"h": "7b90bfa670b97fdc"
 },
 "en/prayer-times/casablanca": {
 "d": "2026-12-25",
-"h": "b0e8e6ec4db4fcc4"
+"h": "03b415f21a15f145"
 },
 "en/prayer-times/damascus": {
 "d": "2026-12-25",
-"h": "ab3996a64d35c98c"
+"h": "601a12a4d8c7ec30"
 },
 "en/prayer-times/dammam": {
 "d": "2026-12-25",
-"h": "4a0cb6d102a4048c"
+"h": "4191a3a66245e50a"
 },
 "en/prayer-times/doha": {
 "d": "2026-12-25",
-"h": "cc125a0d80cdc74d"
+"h": "48b533a03d7709d9"
 },
 "en/prayer-times/dubai": {
 "d": "2026-12-25",
-"h": "d43653b56cd3dafe"
+"h": "a068d0dbbaef0f95"
 },
 "en/prayer-times/gaza": {
 "d": "2026-12-25",
-"h": "346c23d0b888dd60"
+"h": "7c9f2a007cfe0f0b"
 },
 "en/prayer-times/giza": {
 "d": "2026-12-25",
-"h": "8a0519e1d430cb71"
+"h": "537f15a33d91d5b0"
 },
 "en/prayer-times/istanbul": {
 "d": "2026-12-25",
-"h": "5777d42690d2d752"
+"h": "dbea6505a9a2dd48"
 },
 "en/prayer-times/jeddah": {
 "d": "2026-12-25",
-"h": "3bcf6bfb3064c462"
+"h": "b910f8d3f5342728"
 },
 "en/prayer-times/jerusalem": {
 "d": "2026-12-25",
-"h": "a5f59ee9bdff47d5"
+"h": "637faff0623db0c6"
 },
 "en/prayer-times/khartoum": {
 "d": "2026-12-25",
-"h": "fdb3a4aae6c715a4"
+"h": "7bf288fd588aaee1"
 },
 "en/prayer-times/kuala-lumpur": {
 "d": "2026-12-25",
-"h": "36fa3d2d84c9364f"
+"h": "65a155153cd0da5b"
 },
 "en/prayer-times/kuwait-city": {
 "d": "2026-12-25",
-"h": "11b367218e64e4ed"
+"h": "a200c6aa794ed0fe"
 },
 "en/prayer-times/london": {
 "d": "2026-12-25",
-"h": "d35235d981ff23c9"
+"h": "13ec2d73b51d47d6"
 },
 "en/prayer-times/madinah": {
 "d": "2026-12-25",
-"h": "dbe7af14fd807eb1"
+"h": "155fd332c7772257"
 },
 "en/prayer-times/makkah": {
 "d": "2026-12-25",
-"h": "0a4eec649ebdbb3c"
+"h": "c5704015ea3f30eb"
 },
 "en/prayer-times/manama": {
 "d": "2026-12-25",
-"h": "ae01601e1f2d0b2b"
+"h": "72568748164793bb"
 },
 "en/prayer-times/mansoura": {
 "d": "2026-12-25",
-"h": "4eb1312b080085d5"
+"h": "b6ea4859e329f46e"
 },
 "en/prayer-times/muscat": {
 "d": "2026-12-25",
-"h": "7fd1bcae5fcaf688"
+"h": "3746cfb67edbe986"
 },
 "en/prayer-times/new-york": {
 "d": "2026-12-25",
-"h": "2ca51a87af55fe6a"
+"h": "89c4983513676ae6"
 },
 "en/prayer-times/oran": {
 "d": "2026-12-25",
-"h": "5977e1d9b69d8d43"
+"h": "544dacbbaa873796"
 },
 "en/prayer-times/paris": {
 "d": "2026-12-25",
-"h": "f96f4cb5f6b701ff"
+"h": "3aecaa3e54d0d641"
 },
 "en/prayer-times/rabat": {
 "d": "2026-12-25",
-"h": "5daada950e8287f6"
+"h": "f713877b6b7c2720"
 },
 "en/prayer-times/riyadh": {
 "d": "2026-12-25",
-"h": "26a948bfc0d78878"
+"h": "d2aeef379e902569"
 },
 "en/prayer-times/sharjah": {
 "d": "2026-12-25",
-"h": "de1c40680940d88c"
+"h": "0bd6d5cd8130db23"
 },
 "en/prayer-times/tanta": {
 "d": "2026-12-25",
-"h": "5537cb0d2c88593c"
+"h": "17d5af0a1e4de46a"
 },
 "en/prayer-times/toronto": {
 "d": "2026-12-25",
-"h": "46f71554222242e7"
+"h": "a01ac4340aecf690"
 },
 "en/prayer-times/tunis": {
 "d": "2026-12-25",
-"h": "ecdb2db08aeba4cd"
+"h": "d22ad6e2e4b7f3b1"
 },
 "en/privacy": {
 "d": "2026-12-25",
-"h": "d6d83a89387b97ed"
+"h": "e3f3032d464ecc28"
 },
 "en/progress": {
 "d": "2026-12-25",
-"h": "1e8b66fd9cb8a7cc"
+"h": "1094bf7ecbff6c0c"
 },
 "en/quran": {
 "d": "2026-12-25",
-"h": "0248f57cb0fcef55"
+"h": "6d69e27a4f040472"
 },
 "en/quran-before-sleep": {
 "d": "2026-12-25",
-"h": "48435f8bfc01564a"
+"h": "fa0c943a8557970b"
 },
 "en/radio": {
 "d": "2026-12-25",
-"h": "eba236d61c11422d"
+"h": "8c775f770c7cc43d"
 },
 "en/radio/cairo": {
 "d": "2026-12-25",
-"h": "80506247dffdb4ec"
+"h": "9c9065b6e14ee44c"
 },
 "en/radio/makkah": {
 "d": "2026-12-25",
-"h": "a47ae0fbe6dfd173"
+"h": "d7bc9fb1e99a3e6a"
 },
 "en/radio/riyadh": {
 "d": "2026-12-25",
-"h": "f0dd9eddc97ecf97"
+"h": "a6ced8eee6a69bf2"
 },
 "en/radio/ruqyah": {
 "d": "2026-12-25",
-"h": "d4d5d8390d380c0f"
+"h": "53aa8e241e6f843b"
 },
 "en/radio/sharjah": {
 "d": "2026-12-25",
-"h": "0c872d5c754dc309"
+"h": "ac7ec9c65ea90044"
 },
 "en/ramadan": {
 "d": "2026-12-25",
-"h": "2db4721fe125e42c"
+"h": "4902c87c8bcf96aa"
 },
 "en/reciters": {
 "d": "2026-12-25",
-"h": "2459d2cca9735ae3"
+"h": "dfd45c53d0525dab"
 },
 "en/reciters/abdulbari-al-thubaiti": {
 "d": "2026-12-25",
-"h": "a8e02384f6b27799"
+"h": "a7f491c0c07a7cab"
 },
 "en/reciters/abdulbari-al-thubaiti/al-baqarah": {
 "d": "2026-12-25",
-"h": "8f3664f44bda3fd0"
+"h": "22cae80874f2f5a8"
 },
 "en/reciters/abdulbari-al-thubaiti/al-kahf": {
 "d": "2026-12-25",
-"h": "3dd6f9b49082716b"
+"h": "c7da969d29f7d002"
 },
 "en/reciters/abdulbari-al-thubaiti/al-mulk": {
 "d": "2026-12-25",
-"h": "13c1be69b26a506a"
+"h": "612fa6ec45e957c1"
 },
 "en/reciters/abdulbari-al-thubaiti/ya-sin": {
 "d": "2026-12-25",
-"h": "e4fe6f2c591b4d46"
+"h": "f06b1d837192d5e8"
 },
 "en/reciters/abdulbasit-abdulsamad": {
 "d": "2026-12-25",
-"h": "b4f0ad5beb1ac22f"
+"h": "c015035a2f82061a"
 },
 "en/reciters/abdulbasit-abdulsamad/al-baqarah": {
 "d": "2026-12-25",
-"h": "966597f14ee06edf"
+"h": "801c8e20e60c2d4f"
 },
 "en/reciters/abdulbasit-abdulsamad/ar-rahman": {
 "d": "2026-12-25",
-"h": "2f7692d81f8547e2"
+"h": "8dd23bad01e01018"
 },
 "en/reciters/abdulbasit-abdulsamad/ya-sin": {
 "d": "2026-12-25",
-"h": "aa85f7ecf10496ab"
+"h": "fd0ab7f8ab8db0ce"
 },
 "en/reciters/abdulbasit-abdulsamad/yusuf": {
 "d": "2026-12-25",
-"h": "16b7100b1e98b722"
+"h": "41b32295111ca33e"
 },
 "en/reciters/abdullah-al-juhani": {
 "d": "2026-12-25",
-"h": "e056f11a95000fef"
+"h": "5be1efd280e64524"
 },
 "en/reciters/abdullah-al-juhani/al-baqarah": {
 "d": "2026-12-25",
-"h": "625739fc6a2a5513"
+"h": "0f32c5dcdd36e0dc"
 },
 "en/reciters/abdullah-al-juhani/al-kahf": {
 "d": "2026-12-25",
-"h": "9c66bf35d66ae3f9"
+"h": "f1938123ec2b55ac"
 },
 "en/reciters/abdullah-al-juhani/al-mulk": {
 "d": "2026-12-25",
-"h": "1c2c9dded607d931"
+"h": "857cf94d013ee531"
 },
 "en/reciters/abdullah-al-juhani/ya-sin": {
 "d": "2026-12-25",
-"h": "82aa2d2608a66235"
+"h": "b45a6ff122445505"
 },
 "en/reciters/abdullah-basfar": {
 "d": "2026-12-25",
-"h": "c9851a443e556ec6"
+"h": "7e09db751342202b"
 },
 "en/reciters/abdullah-basfar/al-baqarah": {
 "d": "2026-12-25",
-"h": "e0ef9876a8e9fe21"
+"h": "65291d894e12874d"
 },
 "en/reciters/abdullah-basfar/al-kahf": {
 "d": "2026-12-25",
-"h": "cbaa2836e3293ce3"
+"h": "f12fd0bfd6e43071"
 },
 "en/reciters/abdullah-basfar/al-mulk": {
 "d": "2026-12-25",
-"h": "f022992b01828e0f"
+"h": "76443e622f824577"
 },
 "en/reciters/abdullah-basfar/ya-sin": {
 "d": "2026-12-25",
-"h": "b148efc78cb76e5b"
+"h": "520b0f7055fd7337"
 },
 "en/reciters/abdullah-kamel": {
 "d": "2026-12-25",
-"h": "e84e43b67b8eac66"
+"h": "bb8067314da31ee0"
 },
 "en/reciters/abdullah-kamel/al-baqarah": {
 "d": "2026-12-25",
-"h": "507b74367b6e6436"
+"h": "d243907ab2bdfd22"
 },
 "en/reciters/abdullah-kamel/al-kahf": {
 "d": "2026-12-25",
-"h": "3346fd57fed0ef1a"
+"h": "4ea773f4176573a9"
 },
 "en/reciters/abdullah-kamel/al-mulk": {
 "d": "2026-12-25",
-"h": "5926abe1be70c16e"
+"h": "bdf93895b629baf0"
 },
 "en/reciters/abdullah-kamel/ya-sin": {
 "d": "2026-12-25",
-"h": "4c25833525d6d922"
+"h": "32f10681585abdbf"
 },
 "en/reciters/abdullah-khayyat": {
 "d": "2026-12-25",
-"h": "e29f415f4dbcbb99"
+"h": "997becec47ebc0f2"
 },
 "en/reciters/abdullah-khayyat/al-baqarah": {
 "d": "2026-12-25",
-"h": "aaf16eb188c3370a"
+"h": "3dabe04677e2397d"
 },
 "en/reciters/abdullah-khayyat/al-kahf": {
 "d": "2026-12-25",
-"h": "496f2eff4d89cc3b"
+"h": "5017ae0dd404e70b"
 },
 "en/reciters/abdullah-khayyat/al-mulk": {
 "d": "2026-12-25",
-"h": "cd61cf7f1f1453bf"
+"h": "e31c5966534ac0ed"
 },
 "en/reciters/abdullah-khayyat/ya-sin": {
 "d": "2026-12-25",
-"h": "d6f7683e2b236b88"
+"h": "8d43501524752ed1"
 },
 "en/reciters/abdulrahman-al-sudais": {
 "d": "2026-12-25",
-"h": "0c936bc1aacae6d6"
+"h": "c3c17ee7a1234d60"
 },
 "en/reciters/abdulrahman-al-sudais/al-baqarah": {
 "d": "2026-12-25",
-"h": "2d6efdde207746d9"
+"h": "319147373d60d044"
 },
 "en/reciters/abdulrahman-al-sudais/al-kahf": {
 "d": "2026-12-25",
-"h": "b6c1e1023854ad3f"
+"h": "f70baca50721e5ba"
 },
 "en/reciters/abdulrahman-al-sudais/ar-rahman": {
 "d": "2026-12-25",
-"h": "45e26d2161b8c023"
+"h": "8d907af007ee3bb4"
 },
 "en/reciters/abdulrahman-al-sudais/ya-sin": {
 "d": "2026-12-25",
-"h": "ed09737ee2accb11"
+"h": "70a073ceb585e826"
 },
 "en/reciters/abdulrahman-mossad": {
 "d": "2026-12-25",
-"h": "4ae684a3dc9b3153"
+"h": "6c61f395d33735bb"
 },
 "en/reciters/abdulrahman-mossad/al-ala": {
 "d": "2026-12-25",
-"h": "85558ea005ca6d10"
+"h": "eaadb5f76a9880b2"
 },
 "en/reciters/abdulrahman-mossad/an-naba": {
 "d": "2026-12-25",
-"h": "028b658d94d60e2c"
+"h": "44e95f702a82afab"
 },
 "en/reciters/abu-bakr-al-shatri": {
 "d": "2026-12-25",
-"h": "307972edeabdf319"
+"h": "772a5790d4d58792"
 },
 "en/reciters/abu-bakr-al-shatri/al-baqarah": {
 "d": "2026-12-25",
-"h": "1496f8a621332227"
+"h": "fff198ca5fafa28c"
 },
 "en/reciters/abu-bakr-al-shatri/al-kahf": {
 "d": "2026-12-25",
-"h": "dd77dbe43b36e2a6"
+"h": "847b75431bc2b9d6"
 },
 "en/reciters/abu-bakr-al-shatri/al-mulk": {
 "d": "2026-12-25",
-"h": "e84c8de2c13dce42"
+"h": "f643e96caefcf19a"
 },
 "en/reciters/abu-bakr-al-shatri/ya-sin": {
 "d": "2026-12-25",
-"h": "d722bc56a00539ca"
+"h": "b8143b3515094aee"
 },
 "en/reciters/adel-al-kalbani": {
 "d": "2026-12-25",
-"h": "329e4502e103eba1"
+"h": "d6250ba9b6c0ca38"
 },
 "en/reciters/adel-al-kalbani/al-baqarah": {
 "d": "2026-12-25",
-"h": "2834b103361e0c90"
+"h": "ab40db6e8735452a"
 },
 "en/reciters/adel-al-kalbani/al-kahf": {
 "d": "2026-12-25",
-"h": "80d6f3b57e98496f"
+"h": "d40503dff903decf"
 },
 "en/reciters/adel-al-kalbani/al-mulk": {
 "d": "2026-12-25",
-"h": "1e228d97129462b7"
+"h": "45addf3afdce3ac8"
 },
 "en/reciters/adel-al-kalbani/ya-sin": {
 "d": "2026-12-25",
-"h": "51fab9e140a1afca"
+"h": "6e366f9a98b198ce"
 },
 "en/reciters/ahmad-al-ajmi": {
 "d": "2026-12-25",
-"h": "98c424155d22b598"
+"h": "d924558d0609ba27"
 },
 "en/reciters/ahmad-al-ajmi/al-baqarah": {
 "d": "2026-12-25",
-"h": "4a222c18780ceb53"
+"h": "b91550e42fae2409"
 },
 "en/reciters/ahmad-al-ajmi/al-kahf": {
 "d": "2026-12-25",
-"h": "23839689fdef3fce"
+"h": "a4fa5c9dabd65d5c"
 },
 "en/reciters/ahmad-al-ajmi/al-mulk": {
 "d": "2026-12-25",
-"h": "2374765e0891ad90"
+"h": "ca37a4028fa5e9ac"
 },
 "en/reciters/ahmad-al-ajmi/ya-sin": {
 "d": "2026-12-25",
-"h": "db3e9a33efd86c5a"
+"h": "61bd6141d2323b34"
 },
 "en/reciters/ahmad-al-masarawi": {
 "d": "2026-12-25",
-"h": "1bf670a597f348d1"
+"h": "6b7940363d4f1174"
 },
 "en/reciters/ahmad-al-masarawi/al-baqarah": {
 "d": "2026-12-25",
-"h": "bdb57976f22ed9d1"
+"h": "cf38b96c2d738c19"
 },
 "en/reciters/ahmad-al-masarawi/al-kahf": {
 "d": "2026-12-25",
-"h": "bbfde20809242af6"
+"h": "98c3d719c51d9337"
 },
 "en/reciters/ahmad-al-masarawi/al-mulk": {
 "d": "2026-12-25",
-"h": "cb1b2bedb6e49a00"
+"h": "482679fc4442e4fe"
 },
 "en/reciters/ahmad-al-masarawi/ya-sin": {
 "d": "2026-12-25",
-"h": "68b0434cfbe6f476"
+"h": "81c15e6573c954da"
 },
 "en/reciters/ahmad-al-nufais": {
 "d": "2026-12-25",
-"h": "df4d57c3aedb9a65"
+"h": "2cc2a15c7b3bc9ef"
 },
 "en/reciters/ahmad-al-nufais/al-baqarah": {
 "d": "2026-12-25",
-"h": "aa5b75f4034e7273"
+"h": "ba98943fd504ae0a"
 },
 "en/reciters/ahmad-al-nufais/al-kahf": {
 "d": "2026-12-25",
-"h": "8c884d5d9a6826e7"
+"h": "b9cdcf028d703204"
 },
 "en/reciters/ahmad-al-nufais/al-mulk": {
 "d": "2026-12-25",
-"h": "1e38b6ed233e1e85"
+"h": "33788f149a36aea0"
 },
 "en/reciters/ahmad-al-nufais/ya-sin": {
 "d": "2026-12-25",
-"h": "f37f91af7cbe0015"
+"h": "3b03d4b44f277fe5"
 },
 "en/reciters/ahmad-naina": {
 "d": "2026-12-25",
-"h": "62e7819fe1251903"
+"h": "97216c6ceae5a01b"
 },
 "en/reciters/ahmad-naina/al-baqarah": {
 "d": "2026-12-25",
-"h": "1a00783faccd9bea"
+"h": "5680dc1f6680ae49"
 },
 "en/reciters/ahmad-naina/al-kahf": {
 "d": "2026-12-25",
-"h": "6650d1722881ae97"
+"h": "3c098aa7df28ff6e"
 },
 "en/reciters/ahmad-naina/al-mulk": {
 "d": "2026-12-25",
-"h": "4c767d09132eb88f"
+"h": "857f160f15d372ec"
 },
 "en/reciters/ahmad-naina/ya-sin": {
 "d": "2026-12-25",
-"h": "88248db93527a0f1"
+"h": "9a9892db12a6ce57"
 },
 "en/reciters/al-shahat-muhammad-anwar": {
 "d": "2026-12-25",
-"h": "52f598b1eb618417"
+"h": "ffc4196a2d9d97cf"
 },
 "en/reciters/al-shahat-muhammad-anwar/al-baqarah": {
 "d": "2026-12-25",
-"h": "0c0fb26731c07157"
+"h": "ee53d1a2edfe8779"
 },
 "en/reciters/al-shahat-muhammad-anwar/al-kahf": {
 "d": "2026-12-25",
-"h": "03085c6fb9c35d58"
+"h": "1376ecd49a216421"
 },
 "en/reciters/al-shahat-muhammad-anwar/al-mulk": {
 "d": "2026-12-25",
-"h": "46e93d11ac67e3a9"
+"h": "21aab017f284bf7c"
 },
 "en/reciters/al-shahat-muhammad-anwar/ya-sin": {
 "d": "2026-12-25",
-"h": "4d639328d2d719fa"
+"h": "f3142dbbb065239d"
 },
 "en/reciters/ali-al-hudhaifi": {
 "d": "2026-12-25",
-"h": "f8ac0ca57b50d4a1"
+"h": "7e5b8a8a2cf3718b"
 },
 "en/reciters/ali-al-hudhaifi/al-baqarah": {
 "d": "2026-12-25",
-"h": "426bae5e3f39be88"
+"h": "b52871b471b2811e"
 },
 "en/reciters/ali-al-hudhaifi/al-kahf": {
 "d": "2026-12-25",
-"h": "f7f1aaf69aecef3b"
+"h": "8202c3e6331165cf"
 },
 "en/reciters/ali-al-hudhaifi/al-mulk": {
 "d": "2026-12-25",
-"h": "76f5089991476c0b"
+"h": "1c3ced5caaa63cb4"
 },
 "en/reciters/ali-al-hudhaifi/ya-sin": {
 "d": "2026-12-25",
-"h": "09c2506a2e5f1d88"
+"h": "cac739b3dd45d088"
 },
 "en/reciters/ali-hajjaj-al-souissi": {
 "d": "2026-12-25",
-"h": "a9ab43150c251530"
+"h": "8857423e67180dcd"
 },
 "en/reciters/ali-hajjaj-al-souissi/al-baqarah": {
 "d": "2026-12-25",
-"h": "b3254b88ac8fcfce"
+"h": "400a616605523809"
 },
 "en/reciters/ali-hajjaj-al-souissi/al-kahf": {
 "d": "2026-12-25",
-"h": "9ff9659094e91add"
+"h": "3c251dbe4a1d16e6"
 },
 "en/reciters/ali-hajjaj-al-souissi/al-mulk": {
 "d": "2026-12-25",
-"h": "10f02e5cca7b36cb"
+"h": "451d56c79d1563b7"
 },
 "en/reciters/ali-hajjaj-al-souissi/ya-sin": {
 "d": "2026-12-25",
-"h": "f3999c79f048c523"
+"h": "751f22f0196d47d9"
 },
 "en/reciters/ali-jaber": {
 "d": "2026-12-25",
-"h": "f8312412ab41e9ca"
+"h": "776f81588b6e136c"
 },
 "en/reciters/ali-jaber/al-baqarah": {
 "d": "2026-12-25",
-"h": "48209451cf9faf31"
+"h": "6bec850a117ff706"
 },
 "en/reciters/ali-jaber/al-kahf": {
 "d": "2026-12-25",
-"h": "8c0a1a9b4265d690"
+"h": "8bed994f7f91269f"
 },
 "en/reciters/ali-jaber/al-mulk": {
 "d": "2026-12-25",
-"h": "a017fe2e65b09880"
+"h": "07535b956a98c9d3"
 },
 "en/reciters/ali-jaber/ya-sin": {
 "d": "2026-12-25",
-"h": "4df715d77098662f"
+"h": "4ba3ededf9f06f94"
 },
 "en/reciters/bandar-balila": {
 "d": "2026-12-25",
-"h": "ed9b0904e7f6dee7"
+"h": "1ddb2a8a13d15dff"
 },
 "en/reciters/bandar-balila/al-baqarah": {
 "d": "2026-12-25",
-"h": "721a123e92016f71"
+"h": "38879dd4973ea348"
 },
 "en/reciters/bandar-balila/al-kahf": {
 "d": "2026-12-25",
-"h": "f4e946dd585487f8"
+"h": "6a84f8e6350e8515"
 },
 "en/reciters/bandar-balila/ar-rahman": {
 "d": "2026-12-25",
-"h": "180995821c57d0a9"
+"h": "2c48d7035182a643"
 },
 "en/reciters/bandar-balila/ya-sin": {
 "d": "2026-12-25",
-"h": "dd25db54b19f5916"
+"h": "ca5f819575ac5f20"
 },
 "en/reciters/fares-abbad": {
 "d": "2026-12-25",
-"h": "fc163f5d2fd22281"
+"h": "b88030673ef7a3d9"
 },
 "en/reciters/fares-abbad/al-mulk": {
 "d": "2026-12-25",
-"h": "08f400ae2ce50f63"
+"h": "0a0f969d36f256cb"
 },
 "en/reciters/fares-abbad/ar-rahman": {
 "d": "2026-12-25",
-"h": "548fe41bae24870e"
+"h": "cdd12684c1cad554"
 },
 "en/reciters/fares-abbad/maryam": {
 "d": "2026-12-25",
-"h": "eee85a88620ed585"
+"h": "d720ae8eaffc88dd"
 },
 "en/reciters/fares-abbad/yusuf": {
 "d": "2026-12-25",
-"h": "7f33a2ec4ede95d1"
+"h": "0aad80b164eef6f8"
 },
 "en/reciters/hajjaj-al-hindawi": {
 "d": "2026-12-25",
-"h": "bb37f6a88b350cb6"
+"h": "47d032c8178ac01c"
 },
 "en/reciters/hajjaj-al-hindawi/al-baqarah": {
 "d": "2026-12-25",
-"h": "39183a969e6c431b"
+"h": "d87305c078dbac8d"
 },
 "en/reciters/hajjaj-al-hindawi/al-kahf": {
 "d": "2026-12-25",
-"h": "94ee03348a6bab52"
+"h": "3f3dcc516d320a1b"
 },
 "en/reciters/hajjaj-al-hindawi/al-mulk": {
 "d": "2026-12-25",
-"h": "3dab5174d8aef677"
+"h": "0fc08ba217952e11"
 },
 "en/reciters/hajjaj-al-hindawi/ya-sin": {
 "d": "2026-12-25",
-"h": "d627c67cfe785128"
+"h": "e6d9692df360d4d7"
 },
 "en/reciters/hazza-al-balushi": {
 "d": "2026-12-25",
-"h": "240c3608064a66c5"
+"h": "5ee137ba2b4c4745"
 },
 "en/reciters/hazza-al-balushi/al-baqarah": {
 "d": "2026-12-25",
-"h": "bc58642f04afa1b5"
+"h": "b3d6fbb3b2b0eaaa"
 },
 "en/reciters/hazza-al-balushi/al-kahf": {
 "d": "2026-12-25",
-"h": "140f6fd19780af8e"
+"h": "7253115ffda416a5"
 },
 "en/reciters/hazza-al-balushi/al-mulk": {
 "d": "2026-12-25",
-"h": "b1a7197b55ff18ee"
+"h": "1046e3100fb45d9a"
 },
 "en/reciters/hazza-al-balushi/ya-sin": {
 "d": "2026-12-25",
-"h": "665c9329191990f6"
+"h": "7caffbde49cac551"
 },
 "en/reciters/hussain-al-sheikh": {
 "d": "2026-12-25",
-"h": "7cbb2daaac981d4a"
+"h": "beef39e225ab1ce0"
 },
 "en/reciters/hussain-al-sheikh/al-baqarah": {
 "d": "2026-12-25",
-"h": "4575a914e9e081c5"
+"h": "27ba5ee6842dc0a3"
 },
 "en/reciters/hussain-al-sheikh/al-mulk": {
 "d": "2026-12-25",
-"h": "c128707d10821ba9"
+"h": "61b861b4a8468dc4"
 },
 "en/reciters/hussain-al-sheikh/maryam": {
 "d": "2026-12-25",
-"h": "67b3ba7cb9fb026b"
+"h": "7587423beae31a5d"
 },
 "en/reciters/hussain-al-sheikh/ya-sin": {
 "d": "2026-12-25",
-"h": "e7c8d6495e089b26"
+"h": "5f6b6c6582815947"
 },
 "en/reciters/idrees-abkar": {
 "d": "2026-12-25",
-"h": "680c0caef84af0e3"
+"h": "d59255ffc149b068"
 },
 "en/reciters/idrees-abkar/al-baqarah": {
 "d": "2026-12-25",
-"h": "36bd42c877970d1b"
+"h": "a8a143d450550575"
 },
 "en/reciters/idrees-abkar/al-kahf": {
 "d": "2026-12-25",
-"h": "a7a4fee5eb481d34"
+"h": "d77b1bbcc92ba711"
 },
 "en/reciters/idrees-abkar/al-mulk": {
 "d": "2026-12-25",
-"h": "06ab88a855077baa"
+"h": "2def2cca3fa490b7"
 },
 "en/reciters/idrees-abkar/ya-sin": {
 "d": "2026-12-25",
-"h": "9d654fed394d1f30"
+"h": "a7611c55a62f2ade"
 },
 "en/reciters/islam-sobhi": {
 "d": "2026-12-25",
-"h": "6b191165b8d5f9f8"
+"h": "b2dbae431437091a"
 },
 "en/reciters/islam-sobhi/al-baqarah": {
 "d": "2026-12-25",
-"h": "c7cd4f074e239ece"
+"h": "be8eb129fbe7d190"
 },
 "en/reciters/islam-sobhi/al-kahf": {
 "d": "2026-12-25",
-"h": "4a7be9e9ff9bc38b"
+"h": "8ab76d58f7b23d4d"
 },
 "en/reciters/islam-sobhi/ar-rahman": {
 "d": "2026-12-25",
-"h": "c97a5888e52e3c62"
+"h": "96fdf618e555d064"
 },
 "en/reciters/islam-sobhi/ya-sin": {
 "d": "2026-12-25",
-"h": "78d117c519e781ba"
+"h": "ede6451b67183dc0"
 },
 "en/reciters/khalid-al-jalil": {
 "d": "2026-12-25",
-"h": "7ba0179765c91549"
+"h": "a40a14159c79c4d4"
 },
 "en/reciters/khalid-al-jalil/ad-duha": {
 "d": "2026-12-25",
-"h": "ce69ce63cc240994"
+"h": "e1877039aa98502c"
 },
 "en/reciters/khalid-al-jalil/al-baqarah": {
 "d": "2026-12-25",
-"h": "368cb93b676ddd66"
+"h": "101a3b07d4cb2f04"
 },
 "en/reciters/khalid-al-jalil/al-falaq": {
 "d": "2026-12-25",
-"h": "6976c08d532a9062"
+"h": "3ba5ba06ff29a3d9"
 },
 "en/reciters/khalid-al-jalil/al-ikhlas": {
 "d": "2026-12-25",
-"h": "aa8f250c83b55b1a"
+"h": "3c4195ff9753e33a"
 },
 "en/reciters/khalid-al-jalil/al-kahf": {
 "d": "2026-12-25",
-"h": "4bf449c6b3f25a7a"
+"h": "0112736c0e50ff56"
 },
 "en/reciters/khalid-al-jalil/al-mulk": {
 "d": "2026-12-25",
-"h": "7fae6159e5c72639"
+"h": "c870efa606d589ae"
 },
 "en/reciters/khalid-al-jalil/al-qadr": {
 "d": "2026-12-25",
-"h": "429d4c71974f9145"
+"h": "bee1e95686b8310f"
 },
 "en/reciters/khalid-al-jalil/an-nas": {
 "d": "2026-12-25",
-"h": "483b224a6e4d0338"
+"h": "9c0d91160d0ee1a1"
 },
 "en/reciters/khalid-al-jalil/ash-sharh": {
 "d": "2026-12-25",
-"h": "783e63b471873d7a"
+"h": "b12d25548b750303"
 },
 "en/reciters/khalid-al-jalil/ya-sin": {
 "d": "2026-12-25",
-"h": "810ea8c197d74fe3"
+"h": "872ecb8d64af0763"
 },
 "en/reciters/khalid-al-qahtani": {
 "d": "2026-12-25",
-"h": "b3d5410e28590331"
+"h": "ad213a8f9a3bca24"
 },
 "en/reciters/khalid-al-qahtani/al-baqarah": {
 "d": "2026-12-25",
-"h": "7f9f9235c9b9b550"
+"h": "ab4036464fc60198"
 },
 "en/reciters/khalid-al-qahtani/al-kahf": {
 "d": "2026-12-25",
-"h": "bdc14ee7a7592e69"
+"h": "6b889de3cb37955a"
 },
 "en/reciters/khalid-al-qahtani/al-mulk": {
 "d": "2026-12-25",
-"h": "b34b20a8ff912c3c"
+"h": "86c3e4a0df0a050c"
 },
 "en/reciters/khalid-al-qahtani/ya-sin": {
 "d": "2026-12-25",
-"h": "3fdafc647398e2cd"
+"h": "a25b8a1d7c3cab08"
 },
 "en/reciters/maher-al-muaiqly": {
 "d": "2026-12-25",
-"h": "a51caadd7cf2c315"
+"h": "14ae97099e067ad3"
 },
 "en/reciters/maher-al-muaiqly/ad-duha": {
 "d": "2026-12-25",
-"h": "fa8cf12b761146c5"
+"h": "1fe8f692b3e59f0f"
 },
 "en/reciters/maher-al-muaiqly/al-baqarah": {
 "d": "2026-12-25",
-"h": "dbcc5fd053eb4900"
+"h": "35d842a68b06853f"
 },
 "en/reciters/maher-al-muaiqly/al-falaq": {
 "d": "2026-12-25",
-"h": "426087578a43aeb5"
+"h": "8b15cbcf5376489e"
 },
 "en/reciters/maher-al-muaiqly/al-ikhlas": {
 "d": "2026-12-25",
-"h": "2d8032fa00f42d99"
+"h": "872a07a4d2ec4240"
 },
 "en/reciters/maher-al-muaiqly/al-kahf": {
 "d": "2026-12-25",
-"h": "764eec16e9d89e64"
+"h": "4491276d00c58618"
 },
 "en/reciters/maher-al-muaiqly/al-mulk": {
 "d": "2026-12-25",
-"h": "604569e037448f7a"
+"h": "55ff582128bcaa58"
 },
 "en/reciters/maher-al-muaiqly/al-qadr": {
 "d": "2026-12-25",
-"h": "904baa02a9433a01"
+"h": "284408e2d5bf9cf3"
 },
 "en/reciters/maher-al-muaiqly/an-nas": {
 "d": "2026-12-25",
-"h": "a17c9a8d9f18e7cc"
+"h": "5d496988299b0385"
 },
 "en/reciters/maher-al-muaiqly/ar-rahman": {
 "d": "2026-12-25",
-"h": "7c214ba3c5be53d7"
+"h": "985719977f411684"
 },
 "en/reciters/maher-al-muaiqly/ash-sharh": {
 "d": "2026-12-25",
-"h": "90c04ab4ef78be48"
+"h": "d6886a4e97bf2640"
 },
 "en/reciters/maher-al-muaiqly/taha": {
 "d": "2026-12-25",
-"h": "e827db8baa92fcd6"
+"h": "02caeea308b5154d"
 },
 "en/reciters/maher-al-muaiqly/ya-sin": {
 "d": "2026-12-25",
-"h": "cec2674250ac6a4e"
+"h": "fdf6f05b7c16c4e7"
 },
 "en/reciters/mahmoud-al-khesht": {
 "d": "2026-12-25",
-"h": "968cc04f53859ce3"
+"h": "2896b9f337e7ad0a"
 },
 "en/reciters/mahmoud-al-khesht/al-baqarah": {
 "d": "2026-12-25",
-"h": "167add8e555f559b"
+"h": "951c727b86df44e6"
 },
 "en/reciters/mahmoud-al-khesht/al-kahf": {
 "d": "2026-12-25",
-"h": "699430c7e70a5f64"
+"h": "643122685bf2dba7"
 },
 "en/reciters/mahmoud-al-khesht/al-mulk": {
 "d": "2026-12-25",
-"h": "a1759854821f6165"
+"h": "8fee9a67ef10042b"
 },
 "en/reciters/mahmoud-al-khesht/ya-sin": {
 "d": "2026-12-25",
-"h": "b398300c4472ed97"
+"h": "559fc879e20b0ae6"
 },
 "en/reciters/mahmoud-ali-al-banna": {
 "d": "2026-12-25",
-"h": "86589ae30dcd47e6"
+"h": "d350af8de3775fad"
 },
 "en/reciters/mahmoud-ali-al-banna/ar-rahman": {
 "d": "2026-12-25",
-"h": "66216684ccb32dcf"
+"h": "2d6b92e08094cc6e"
 },
 "en/reciters/mahmoud-khalil-al-husary": {
 "d": "2026-12-25",
-"h": "8526696dff45e183"
+"h": "56791294167f6fbf"
 },
 "en/reciters/mahmoud-khalil-al-husary/al-baqarah": {
 "d": "2026-12-25",
-"h": "656759d6b6f39adb"
+"h": "f12c3a0dc140fb73"
 },
 "en/reciters/mahmoud-khalil-al-husary/al-fatiha": {
 "d": "2026-12-25",
-"h": "8dc91057b7a9afc0"
+"h": "c9183000512f07e7"
 },
 "en/reciters/mishary-rashid-alafasy": {
 "d": "2026-12-25",
-"h": "9004e071f437acb7"
+"h": "58c654ea6251150e"
 },
 "en/reciters/mishary-rashid-alafasy/ad-duha": {
 "d": "2026-12-25",
-"h": "8aaade570a2fd6c6"
+"h": "c581586b1f48463a"
 },
 "en/reciters/mishary-rashid-alafasy/al-baqarah": {
 "d": "2026-12-25",
-"h": "7040ce3517e855e0"
+"h": "a68d23dec366f05d"
 },
 "en/reciters/mishary-rashid-alafasy/al-falaq": {
 "d": "2026-12-25",
-"h": "6a70e48333f6c13d"
+"h": "b7117cfc08aa45c5"
 },
 "en/reciters/mishary-rashid-alafasy/al-ikhlas": {
 "d": "2026-12-25",
-"h": "d9ae6050b9c8decc"
+"h": "50a613653fe865af"
 },
 "en/reciters/mishary-rashid-alafasy/al-kahf": {
 "d": "2026-12-25",
-"h": "ac7679ca3f070cf4"
+"h": "0e84a9fc9de7ffab"
 },
 "en/reciters/mishary-rashid-alafasy/al-mulk": {
 "d": "2026-12-25",
-"h": "a4d7d9f17462bbc8"
+"h": "669b86d525595a81"
 },
 "en/reciters/mishary-rashid-alafasy/al-qadr": {
 "d": "2026-12-25",
-"h": "642dbc48c7fc8056"
+"h": "54acbb91a4e48f31"
 },
 "en/reciters/mishary-rashid-alafasy/an-nas": {
 "d": "2026-12-25",
-"h": "2e0166934f7f547b"
+"h": "863bbbbbe8dd1ec1"
 },
 "en/reciters/mishary-rashid-alafasy/ar-rahman": {
 "d": "2026-12-25",
-"h": "48ee85523cc045db"
+"h": "f3ebef8784a00c72"
 },
 "en/reciters/mishary-rashid-alafasy/ash-sharh": {
 "d": "2026-12-25",
-"h": "e089af7294c4b7f8"
+"h": "e462c5b8918c0c9d"
 },
 "en/reciters/mishary-rashid-alafasy/ya-sin": {
 "d": "2026-12-25",
-"h": "287e83571b759920"
+"h": "e7739346945e72e2"
 },
 "en/reciters/mohamed-mahmoud-al-tablawi": {
 "d": "2026-12-25",
-"h": "28985ccb03a43254"
+"h": "c58cd1ae8b5bdb9b"
 },
 "en/reciters/mohamed-mahmoud-al-tablawi/ya-sin": {
 "d": "2026-12-25",
-"h": "8955e1c628d11b9f"
+"h": "db4d0f667ab83d05"
 },
 "en/reciters/mostafa-ismail": {
 "d": "2026-12-25",
-"h": "9ccad4658525b0e2"
+"h": "31a59820e1e35f3b"
 },
 "en/reciters/mostafa-ismail/al-baqarah": {
 "d": "2026-12-25",
-"h": "6869a5d7b0b14417"
+"h": "c7fbbe15c63c26fc"
 },
 "en/reciters/mostafa-ismail/al-kahf": {
 "d": "2026-12-25",
-"h": "0f4f1fd870c56dc7"
+"h": "986f3b33023c8abb"
 },
 "en/reciters/mostafa-ismail/ar-rahman": {
 "d": "2026-12-25",
-"h": "4739c108f61a60e1"
+"h": "da5a1890fd3d2019"
 },
 "en/reciters/mostafa-ismail/ya-sin": {
 "d": "2026-12-25",
-"h": "b6bb60f14d609cf7"
+"h": "6ab4c102dfcdb192"
 },
 "en/reciters/muhammad-al-luhaidan": {
 "d": "2026-12-25",
-"h": "46d04af56de72b64"
+"h": "2bf22f34a932e8e2"
 },
 "en/reciters/muhammad-al-luhaidan/al-baqarah": {
 "d": "2026-12-25",
-"h": "ea1c87b1e466d5d2"
+"h": "46e09429c5950e79"
 },
 "en/reciters/muhammad-al-luhaidan/al-kahf": {
 "d": "2026-12-25",
-"h": "983a34f55eb2f08d"
+"h": "ee22c3764fb9a68d"
 },
 "en/reciters/muhammad-al-luhaidan/al-mulk": {
 "d": "2026-12-25",
-"h": "6902dc5e6753046d"
+"h": "e5266ff6363606ac"
 },
 "en/reciters/muhammad-al-luhaidan/ya-sin": {
 "d": "2026-12-25",
-"h": "fba5fc7fc079955e"
+"h": "f5b7f19b48e8aaaf"
 },
 "en/reciters/muhammad-al-muhaisni": {
 "d": "2026-12-25",
-"h": "3dd8c0961ab045b9"
+"h": "c410b019af4690fa"
 },
 "en/reciters/muhammad-al-muhaisni/al-baqarah": {
 "d": "2026-12-25",
-"h": "37e93aa7551628a0"
+"h": "4f3c444b10bd2666"
 },
 "en/reciters/muhammad-al-muhaisni/al-kahf": {
 "d": "2026-12-25",
-"h": "bc405227dfa57877"
+"h": "760ef24634a30c73"
 },
 "en/reciters/muhammad-al-muhaisni/al-mulk": {
 "d": "2026-12-25",
-"h": "c74f8fc167dd6545"
+"h": "33adc967e7ceba81"
 },
 "en/reciters/muhammad-al-muhaisni/ya-sin": {
 "d": "2026-12-25",
-"h": "e139d40043005b7d"
+"h": "5a11032b5581e73d"
 },
 "en/reciters/muhammad-ayyub": {
 "d": "2026-12-25",
-"h": "f83211f4d250faba"
+"h": "826690011e34e17b"
 },
 "en/reciters/muhammad-ayyub/ar-rahman": {
 "d": "2026-12-25",
-"h": "f5ed9524b2923487"
+"h": "ad068efb31760507"
 },
 "en/reciters/muhammad-ayyub/maryam": {
 "d": "2026-12-25",
-"h": "6af7c61b9e94b6eb"
+"h": "fcc462c03fe55038"
 },
 "en/reciters/muhammad-ayyub/taha": {
 "d": "2026-12-25",
-"h": "34ea254d859d43fb"
+"h": "c6f5e1f9fa07252b"
 },
 "en/reciters/muhammad-ayyub/yusuf": {
 "d": "2026-12-25",
-"h": "dfefe04c9f4dc933"
+"h": "f10898c6faf3efd8"
 },
 "en/reciters/muhammad-jibreel": {
 "d": "2026-12-25",
-"h": "e1ffc0acaee9a0ee"
+"h": "c5ab4bcccd043843"
 },
 "en/reciters/muhammad-jibreel/al-baqarah": {
 "d": "2026-12-25",
-"h": "96682070202cac9f"
+"h": "6d2760464ef0a327"
 },
 "en/reciters/muhammad-jibreel/al-kahf": {
 "d": "2026-12-25",
-"h": "9604e07af92b7e2a"
+"h": "5f4e0adbfd836292"
 },
 "en/reciters/muhammad-jibreel/al-mulk": {
 "d": "2026-12-25",
-"h": "7352d42b88ca7270"
+"h": "a38174abd962cd9f"
 },
 "en/reciters/muhammad-jibreel/ya-sin": {
 "d": "2026-12-25",
-"h": "7593ada7078febf0"
+"h": "83e3204c2cbb1e30"
 },
 "en/reciters/muhammad-refaat": {
 "d": "2026-12-25",
-"h": "39e653ffc89718ca"
+"h": "4c3355d3fb2c88ac"
 },
 "en/reciters/muhammad-refaat/al-kahf": {
 "d": "2026-12-25",
-"h": "c74068cb860479ea"
+"h": "bb36c9586ed8b656"
 },
 "en/reciters/muhammad-refaat/ar-rahman": {
 "d": "2026-12-25",
-"h": "d2c2aecebc1455f7"
+"h": "b3f98c71b98525a3"
 },
 "en/reciters/muhammad-refaat/maryam": {
 "d": "2026-12-25",
-"h": "2c239839210dc74d"
+"h": "342ab07b59d813d4"
 },
 "en/reciters/muhammad-refaat/taha": {
 "d": "2026-12-25",
-"h": "12c5ff36942fe932"
+"h": "73ac2563d33cbec9"
 },
 "en/reciters/muhammad-siddiq-al-minshawi": {
 "d": "2026-12-25",
-"h": "9561bfae2413ebca"
+"h": "ad6645d361c4f9ca"
 },
 "en/reciters/muhammad-siddiq-al-minshawi/al-baqarah": {
 "d": "2026-12-25",
-"h": "7f5358e6186fe83d"
+"h": "04ee3fff9a8070ae"
 },
 "en/reciters/muhammad-siddiq-al-minshawi/maryam": {
 "d": "2026-12-25",
-"h": "db0449fecc06e521"
+"h": "32102b7604c5962d"
 },
 "en/reciters/muhammad-siddiq-al-minshawi/ya-sin": {
 "d": "2026-12-25",
-"h": "4622901f26ff3818"
+"h": "655d33500afea5f7"
 },
 "en/reciters/nasser-al-qatami": {
 "d": "2026-12-25",
-"h": "b51779ef0c19de63"
+"h": "d8c802a14c75d21b"
 },
 "en/reciters/nasser-al-qatami/al-baqarah": {
 "d": "2026-12-25",
-"h": "a85d30380270e5f3"
+"h": "34a176677f1b95b2"
 },
 "en/reciters/nasser-al-qatami/al-kahf": {
 "d": "2026-12-25",
-"h": "fb7ca30b55e345fb"
+"h": "9d94c1ae5eebb85e"
 },
 "en/reciters/nasser-al-qatami/al-mulk": {
 "d": "2026-12-25",
-"h": "8cddb7e13f2aabfe"
+"h": "9c184d36bb65ba6a"
 },
 "en/reciters/nasser-al-qatami/ya-sin": {
 "d": "2026-12-25",
-"h": "0f1741def613b954"
+"h": "e6e41eec8f55d3c4"
 },
 "en/reciters/omar-bin-diaa-al-din": {
 "d": "2026-12-25",
-"h": "11d489e31f2bb9b9"
+"h": "ecd7f2cb5bce73f8"
 },
 "en/reciters/omar-bin-diaa-al-din/al-baqarah": {
 "d": "2026-12-25",
-"h": "86f4e4f66316834e"
+"h": "4346b21c07f5296c"
 },
 "en/reciters/omar-bin-diaa-al-din/al-kahf": {
 "d": "2026-12-25",
-"h": "d65e4aadeb073583"
+"h": "8ad56f1e17c7973c"
 },
 "en/reciters/omar-bin-diaa-al-din/al-mulk": {
 "d": "2026-12-25",
-"h": "c3d7efd5930c94d5"
+"h": "fd98ff452815ebe6"
 },
 "en/reciters/raad-al-kurdi": {
 "d": "2026-12-25",
-"h": "cffdc833f8ee9858"
+"h": "76615d242f06af39"
 },
 "en/reciters/raad-al-kurdi/al-baqarah": {
 "d": "2026-12-25",
-"h": "0b745b1e597e9b5b"
+"h": "e850f756efc20b11"
 },
 "en/reciters/raad-al-kurdi/al-kahf": {
 "d": "2026-12-25",
-"h": "595cb5e24562ef98"
+"h": "bc357b01f89d8c47"
 },
 "en/reciters/raad-al-kurdi/al-mulk": {
 "d": "2026-12-25",
-"h": "ede0deb21e7a4b7e"
+"h": "3f914a6a230d755c"
 },
 "en/reciters/raad-al-kurdi/ya-sin": {
 "d": "2026-12-25",
-"h": "224e571e83935d63"
+"h": "ce86f855da484e82"
 },
 "en/reciters/saad-al-ghamdi": {
 "d": "2026-12-25",
-"h": "9c7e95075c8e1297"
+"h": "d39922f570a34709"
 },
 "en/reciters/saad-al-ghamdi/ad-duha": {
 "d": "2026-12-25",
-"h": "602246b2d4c307bf"
+"h": "c7d79ae1e8173399"
 },
 "en/reciters/saad-al-ghamdi/al-baqarah": {
 "d": "2026-12-25",
-"h": "831f76413f8e43bd"
+"h": "4e8a5d0381a0e110"
 },
 "en/reciters/saad-al-ghamdi/al-falaq": {
 "d": "2026-12-25",
-"h": "1adaba7cf8c72369"
+"h": "cf11f8f0a0280c34"
 },
 "en/reciters/saad-al-ghamdi/al-ikhlas": {
 "d": "2026-12-25",
-"h": "44bb0c0758264ef6"
+"h": "de8980efeb4a234c"
 },
 "en/reciters/saad-al-ghamdi/al-kahf": {
 "d": "2026-12-25",
-"h": "d371d3ebea87aa0b"
+"h": "0d8bd049d411a787"
 },
 "en/reciters/saad-al-ghamdi/al-mulk": {
 "d": "2026-12-25",
-"h": "beecbc823be3db54"
+"h": "5ea1a03c30390af2"
 },
 "en/reciters/saad-al-ghamdi/al-qadr": {
 "d": "2026-12-25",
-"h": "ae8dcfd08cd0bd36"
+"h": "4f776d26fc042f1e"
 },
 "en/reciters/saad-al-ghamdi/an-nas": {
 "d": "2026-12-25",
-"h": "cb05f1d2f4ec2ca6"
+"h": "fbdccbaf34f8a118"
 },
 "en/reciters/saad-al-ghamdi/ar-rahman": {
 "d": "2026-12-25",
-"h": "5915b58442737e8c"
+"h": "93c4e4c2f2aa0ca0"
 },
 "en/reciters/saad-al-ghamdi/ash-sharh": {
 "d": "2026-12-25",
-"h": "9a00b964f6ff6fb0"
+"h": "7b2c4f46fb319c11"
 },
 "en/reciters/saad-al-ghamdi/ya-sin": {
 "d": "2026-12-25",
-"h": "58a4b25e731dbfa6"
+"h": "f705943d7136e9a1"
 },
 "en/reciters/salah-al-budair": {
 "d": "2026-12-25",
-"h": "dcbcbf3364587d3e"
+"h": "b6640e008a425d8c"
 },
 "en/reciters/salah-al-budair/al-baqarah": {
 "d": "2026-12-25",
-"h": "7a8216958cab8823"
+"h": "9a552b5c113740d0"
 },
 "en/reciters/salah-al-budair/al-kahf": {
 "d": "2026-12-25",
-"h": "55609da1f35e9702"
+"h": "f5a083af97566c73"
 },
 "en/reciters/salah-al-budair/al-waqiah": {
 "d": "2026-12-25",
-"h": "15507ab79703ad2a"
+"h": "f63e184f0ef32bd6"
 },
 "en/reciters/salah-al-budair/ya-sin": {
 "d": "2026-12-25",
-"h": "4c0c99b8896e2e22"
+"h": "e647eb9315636293"
 },
 "en/reciters/saud-al-shuraim": {
 "d": "2026-12-25",
-"h": "814adaabba9ebc2d"
+"h": "3e9879fcaeebf13c"
 },
 "en/reciters/saud-al-shuraim/al-baqarah": {
 "d": "2026-12-25",
-"h": "c9b4bfc7c787cc81"
+"h": "e99d2ae2234fb070"
 },
 "en/reciters/saud-al-shuraim/al-kahf": {
 "d": "2026-12-25",
-"h": "29f2f83c5ce17917"
+"h": "d9c4f4d53dc6a72f"
 },
 "en/reciters/saud-al-shuraim/al-mulk": {
 "d": "2026-12-25",
-"h": "3920a3d2dd09ef3a"
+"h": "5914597bb89190a7"
 },
 "en/reciters/saud-al-shuraim/ya-sin": {
 "d": "2026-12-25",
-"h": "a4ff9e33f78cea43"
+"h": "70f4b0c3df865b1b"
 },
 "en/reciters/shaban-al-sayyad": {
 "d": "2026-12-25",
-"h": "cb646bee3765f830"
+"h": "f284c8f66446cabe"
 },
 "en/reciters/shaban-al-sayyad/al-baqarah": {
 "d": "2026-12-25",
-"h": "b81aeed27757f28e"
+"h": "c28ebfcd4dc0dc4c"
 },
 "en/reciters/shaban-al-sayyad/al-mulk": {
 "d": "2026-12-25",
-"h": "e34d8b754098e622"
+"h": "da1f0b532e981c73"
 },
 "en/reciters/shaban-al-sayyad/maryam": {
 "d": "2026-12-25",
-"h": "5e31d7ffe1232c17"
+"h": "5f1102ee8850cdca"
 },
 "en/reciters/shaban-al-sayyad/ya-sin": {
 "d": "2026-12-25",
-"h": "c14936ba8890fcd8"
+"h": "db212e03451938e9"
 },
 "en/reciters/tawfeeq-al-sayegh": {
 "d": "2026-12-25",
-"h": "0bc618232eeca3db"
+"h": "febf5b7c790ace52"
 },
 "en/reciters/tawfeeq-al-sayegh/al-baqarah": {
 "d": "2026-12-25",
-"h": "84987863511cf272"
+"h": "bfa40de678cad63a"
 },
 "en/reciters/tawfeeq-al-sayegh/al-kahf": {
 "d": "2026-12-25",
-"h": "26276e321db46a4a"
+"h": "7b35e7c8a9c6f660"
 },
 "en/reciters/tawfeeq-al-sayegh/al-mulk": {
 "d": "2026-12-25",
-"h": "613982e0547f01c0"
+"h": "af2135dfc82b5c3a"
 },
 "en/reciters/tawfeeq-al-sayegh/ya-sin": {
 "d": "2026-12-25",
-"h": "5039cd3f279b9c25"
+"h": "e6a5cdfb3b98485a"
 },
 "en/reciters/yasser-al-dosari": {
 "d": "2026-12-25",
-"h": "b3556b09e2e3e8a3"
+"h": "57de189211de23c9"
 },
 "en/reciters/yasser-al-dosari/ad-duha": {
 "d": "2026-12-25",
-"h": "3b8715ce75dcbbca"
+"h": "6fed08b64ccf0853"
 },
 "en/reciters/yasser-al-dosari/al-falaq": {
 "d": "2026-12-25",
-"h": "14998f27997d51df"
+"h": "099cfb26d4080503"
 },
 "en/reciters/yasser-al-dosari/al-ikhlas": {
 "d": "2026-12-25",
-"h": "a4a5088d43fbb4a7"
+"h": "4c3228693424fea5"
 },
 "en/reciters/yasser-al-dosari/al-kahf": {
 "d": "2026-12-25",
-"h": "a95871104e270e7f"
+"h": "8f989f5b09cd9c65"
 },
 "en/reciters/yasser-al-dosari/al-mulk": {
 "d": "2026-12-25",
-"h": "74e93f5eb4eab884"
+"h": "ea6531346d0af77b"
 },
 "en/reciters/yasser-al-dosari/al-qadr": {
 "d": "2026-12-25",
-"h": "92c056c5f3e6fa71"
+"h": "b77b2460c7699e9a"
 },
 "en/reciters/yasser-al-dosari/an-nas": {
 "d": "2026-12-25",
-"h": "bd545101c3fc3d98"
+"h": "398602f94609968f"
 },
 "en/reciters/yasser-al-dosari/ash-sharh": {
 "d": "2026-12-25",
-"h": "e76ce35d9d4d6dc0"
+"h": "58236bdfa64c2975"
 },
 "en/reciters/yasser-al-dosari/maryam": {
 "d": "2026-12-25",
-"h": "d0033c579b3f73dd"
+"h": "8c6c544af6add5ad"
 },
 "en/reciters/yasser-al-dosari/ya-sin": {
 "d": "2026-12-25",
-"h": "0164bb69d4d575d4"
+"h": "5d55a98a3d4a8e62"
 },
 "en/ruqyah": {
 "d": "2026-12-25",
-"h": "73d9413f77b337c7"
+"h": "85628124da7b2efa"
 },
 "en/sitemap": {
 "d": "2026-12-25",
-"h": "f2ac76ada9eb3e6b"
+"h": "c4b2a2b1ac6eeff4"
 },
 "en/sources": {
 "d": "2026-12-25",
-"h": "fa607d74484d4b5e"
+"h": "4dba2dcb8816724a"
 },
 "en/surahs": {
 "d": "2026-12-25",
-"h": "853e6a22f2b9ff6b"
+"h": "d4c3a324d7f02fb3"
 },
 "en/surahs/aal-e-imran": {
 "d": "2026-12-25",
-"h": "c8ad8b7b445a0b0f"
+"h": "2e69692f40d935ab"
 },
 "en/surahs/abasa": {
 "d": "2026-12-25",
-"h": "2c68de07b4afb9ac"
+"h": "b3676bacff228fe7"
 },
 "en/surahs/ad-duha": {
 "d": "2026-12-25",
-"h": "ab5ba8db7b022126"
+"h": "9ced25c61e1669e7"
 },
 "en/surahs/ad-dukhan": {
 "d": "2026-12-25",
-"h": "16165fc074c22414"
+"h": "ba06815f1945d9e7"
 },
 "en/surahs/adh-dhariyat": {
 "d": "2026-12-25",
-"h": "f92a23453d1dcd6f"
+"h": "85c27395bfe95a55"
 },
 "en/surahs/al-adiyat": {
 "d": "2026-12-25",
-"h": "7e81a791c4fc69a2"
+"h": "b9880d4e0263befd"
 },
 "en/surahs/al-ahqaf": {
 "d": "2026-12-25",
-"h": "da9493a96416a419"
+"h": "b6c8ba379bf3ab80"
 },
 "en/surahs/al-ahzab": {
 "d": "2026-12-25",
-"h": "701a5cc2b40c6bdb"
+"h": "3783dc1d665b7363"
 },
 "en/surahs/al-ala": {
 "d": "2026-12-25",
-"h": "be6e6201914bef31"
+"h": "ca589285d8bdb41d"
 },
 "en/surahs/al-alaq": {
 "d": "2026-12-25",
-"h": "3fab97099176a5b7"
+"h": "5883875f1ab12042"
 },
 "en/surahs/al-anam": {
 "d": "2026-12-25",
-"h": "f267977253a8f618"
+"h": "c9cf86f887f12fbf"
 },
 "en/surahs/al-anbiya": {
 "d": "2026-12-25",
-"h": "01608b93f4d98810"
+"h": "52585d5828b4161e"
 },
 "en/surahs/al-anfal": {
 "d": "2026-12-25",
-"h": "e5bf3a2024077304"
+"h": "befbf05ee9c2d39b"
 },
 "en/surahs/al-ankabut": {
 "d": "2026-12-25",
-"h": "ec9aa40f90b86b00"
+"h": "4c8a2556ce540486"
 },
 "en/surahs/al-araf": {
 "d": "2026-12-25",
-"h": "7ba2df5f9cc48936"
+"h": "247a7093b3f3aad2"
 },
 "en/surahs/al-asr": {
 "d": "2026-12-25",
-"h": "bfce68a23780e98b"
+"h": "e9a5128a71f60ffe"
 },
 "en/surahs/al-balad": {
 "d": "2026-12-25",
-"h": "246243f0d7ec48ef"
+"h": "f52b40a84c0518c9"
 },
 "en/surahs/al-baqarah": {
 "d": "2026-12-25",
-"h": "03a62fb5347f6565"
+"h": "d0314d7ea8c6a6ae"
 },
 "en/surahs/al-bayyinah": {
 "d": "2026-12-25",
-"h": "d4edff3ee6fe8e35"
+"h": "2bae6367cf837c26"
 },
 "en/surahs/al-buruj": {
 "d": "2026-12-25",
-"h": "aad48d61456f0f7b"
+"h": "a9c6d9965b944d84"
 },
 "en/surahs/al-fajr": {
 "d": "2026-12-25",
-"h": "e36730ae55788108"
+"h": "23e7562e8ccf1377"
 },
 "en/surahs/al-falaq": {
 "d": "2026-12-25",
-"h": "91da7d49e5f350fe"
+"h": "a05fa919da2579ab"
 },
 "en/surahs/al-fath": {
 "d": "2026-12-25",
-"h": "2201db953368ea17"
+"h": "a4284718173adbfb"
 },
 "en/surahs/al-fatiha": {
 "d": "2026-12-25",
-"h": "9b5efcdb35dac083"
+"h": "1381a1f3fc8c5a96"
 },
 "en/surahs/al-fil": {
 "d": "2026-12-25",
-"h": "52b2e753ad68d2c0"
+"h": "fe96f6f88fdc1344"
 },
 "en/surahs/al-furqan": {
 "d": "2026-12-25",
-"h": "c5d3e803a98800b7"
+"h": "43247bc001d54500"
 },
 "en/surahs/al-ghashiyah": {
 "d": "2026-12-25",
-"h": "da712b714138e270"
+"h": "dbab1312a408e8e1"
 },
 "en/surahs/al-hadid": {
 "d": "2026-12-25",
-"h": "907ede070fff3fcf"
+"h": "0d85ef5650cae63b"
 },
 "en/surahs/al-hajj": {
 "d": "2026-12-25",
-"h": "87e458f30bfdc585"
+"h": "0e3761bd94c2195d"
 },
 "en/surahs/al-haqqah": {
 "d": "2026-12-25",
-"h": "824600358b9c0b99"
+"h": "7003b0588d41216f"
 },
 "en/surahs/al-hashr": {
 "d": "2026-12-25",
-"h": "e13592210ef3fdd5"
+"h": "1c14e15f41c3f9f1"
 },
 "en/surahs/al-hijr": {
 "d": "2026-12-25",
-"h": "dc3c47146d8669de"
+"h": "37b117185895fcee"
 },
 "en/surahs/al-hujurat": {
 "d": "2026-12-25",
-"h": "df583e8785f8025b"
+"h": "cb67b107197d9692"
 },
 "en/surahs/al-humazah": {
 "d": "2026-12-25",
-"h": "e4491529ee0078c4"
+"h": "921bbfe1596db203"
 },
 "en/surahs/al-ikhlas": {
 "d": "2026-12-25",
-"h": "d10d3e4e65927cc8"
+"h": "4413744a9d447e17"
 },
 "en/surahs/al-infitar": {
 "d": "2026-12-25",
-"h": "b3c3006801e9ed23"
+"h": "a7f4e89205ac4f36"
 },
 "en/surahs/al-insan": {
 "d": "2026-12-25",
-"h": "a2054b3524b34f7e"
+"h": "ff4078278c0259de"
 },
 "en/surahs/al-inshiqaq": {
 "d": "2026-12-25",
-"h": "7869fc5cebb86783"
+"h": "817c9025f11c3dc9"
 },
 "en/surahs/al-isra": {
 "d": "2026-12-25",
-"h": "12be1b79aa14e836"
+"h": "7eebf478963fae3f"
 },
 "en/surahs/al-jathiyah": {
 "d": "2026-12-25",
-"h": "6d7e26f25be40bfb"
+"h": "290f28fc39c276f4"
 },
 "en/surahs/al-jinn": {
 "d": "2026-12-25",
-"h": "1753286c2a28de40"
+"h": "3ff36e78391fb233"
 },
 "en/surahs/al-jumuah": {
 "d": "2026-12-25",
-"h": "e2b3bc89cb48fa4f"
+"h": "4c35eaa0fb07c009"
 },
 "en/surahs/al-kafirun": {
 "d": "2026-12-25",
-"h": "98f33ee70d8a18ed"
+"h": "d2ac0bca42391a06"
 },
 "en/surahs/al-kahf": {
 "d": "2026-12-25",
-"h": "2dd34e0bf0ec1468"
+"h": "6affc09292714e5b"
 },
 "en/surahs/al-kawthar": {
 "d": "2026-12-25",
-"h": "98f21465eec0cff3"
+"h": "fd0a69248dcd9eb8"
 },
 "en/surahs/al-layl": {
 "d": "2026-12-25",
-"h": "bb46b8c7786b9770"
+"h": "44b562003efaba3c"
 },
 "en/surahs/al-maarij": {
 "d": "2026-12-25",
-"h": "98218ee01167cd81"
+"h": "6f0e695a4fdd47c7"
 },
 "en/surahs/al-maidah": {
 "d": "2026-12-25",
-"h": "29c97cbd4c2d085e"
+"h": "3e2f53471d15c35a"
 },
 "en/surahs/al-masad": {
 "d": "2026-12-25",
-"h": "838d611c389d401e"
+"h": "599dd50fd956d05b"
 },
 "en/surahs/al-maun": {
 "d": "2026-12-25",
-"h": "16b5786e972ac029"
+"h": "31283b50f0c76234"
 },
 "en/surahs/al-muddaththir": {
 "d": "2026-12-25",
-"h": "7df3266141f14bae"
+"h": "5530736febb7d4ca"
 },
 "en/surahs/al-mujadila": {
 "d": "2026-12-25",
-"h": "1d9b26d6542eeb7f"
+"h": "c2378c37716d482f"
 },
 "en/surahs/al-mulk": {
 "d": "2026-12-25",
-"h": "07e74d3807b2fe8e"
+"h": "ed63ed6091bd98ad"
 },
 "en/surahs/al-muminun": {
 "d": "2026-12-25",
-"h": "315a508b25d087e3"
+"h": "e2edb689516915c8"
 },
 "en/surahs/al-mumtahanah": {
 "d": "2026-12-25",
-"h": "11c08361aacabbb0"
+"h": "a921632e8d63df29"
 },
 "en/surahs/al-munafiqun": {
 "d": "2026-12-25",
-"h": "2c8a5feb6ce77568"
+"h": "ef65e049f6f0fdc2"
 },
 "en/surahs/al-mursalat": {
 "d": "2026-12-25",
-"h": "847d93b1d66ebe2d"
+"h": "a3f48aa94ea4b8f5"
 },
 "en/surahs/al-mutaffifin": {
 "d": "2026-12-25",
-"h": "700875addccd076d"
+"h": "8443cc0a3d2bd6d4"
 },
 "en/surahs/al-muzzammil": {
 "d": "2026-12-25",
-"h": "73afcb4d97c9191a"
+"h": "ccccaf1edc658b09"
 },
 "en/surahs/al-qadr": {
 "d": "2026-12-25",
-"h": "bf78d9e52e9ddaa3"
+"h": "a4e3cb5e667e32d4"
 },
 "en/surahs/al-qalam": {
 "d": "2026-12-25",
-"h": "f92f442e049219b7"
+"h": "108e86f9f82f9231"
 },
 "en/surahs/al-qamar": {
 "d": "2026-12-25",
-"h": "daea39771f14c4b3"
+"h": "938cfc3fe26413d6"
 },
 "en/surahs/al-qariah": {
 "d": "2026-12-25",
-"h": "6c8f99a2ab82b76b"
+"h": "8ec21c94458c6453"
 },
 "en/surahs/al-qasas": {
 "d": "2026-12-25",
-"h": "3188ce3a855733dd"
+"h": "be634f3a688826db"
 },
 "en/surahs/al-qiyamah": {
 "d": "2026-12-25",
-"h": "eec82173a5b79732"
+"h": "ef72dc5737582435"
 },
 "en/surahs/al-waqiah": {
 "d": "2026-12-25",
-"h": "522dcdd1ebf4cdfd"
+"h": "06ceae0599bccef1"
 },
 "en/surahs/an-naba": {
 "d": "2026-12-25",
-"h": "863681163279f425"
+"h": "a3185a3460013312"
 },
 "en/surahs/an-nahl": {
 "d": "2026-12-25",
-"h": "2e91f0f6dd3c3933"
+"h": "25ca83336c39318f"
 },
 "en/surahs/an-najm": {
 "d": "2026-12-25",
-"h": "61ef953620f956c0"
+"h": "c422f2e0638af68e"
 },
 "en/surahs/an-naml": {
 "d": "2026-12-25",
-"h": "d8820748dc06dee2"
+"h": "8f4a7b22eb5af900"
 },
 "en/surahs/an-nas": {
 "d": "2026-12-25",
-"h": "122b8ece10e58241"
+"h": "6c7aed424e26207a"
 },
 "en/surahs/an-nasr": {
 "d": "2026-12-25",
-"h": "b800062cf2d600e8"
+"h": "6bceda5377ead306"
 },
 "en/surahs/an-naziat": {
 "d": "2026-12-25",
-"h": "2f1d859ac07ed1ec"
+"h": "10df327c4eeb1294"
 },
 "en/surahs/an-nisa": {
 "d": "2026-12-25",
-"h": "dd56923c7e6b2679"
+"h": "19cf021e416d13e6"
 },
 "en/surahs/an-nur": {
 "d": "2026-12-25",
-"h": "a864984ec8aaf2d6"
+"h": "ce53d84611bff875"
 },
 "en/surahs/ar-rad": {
 "d": "2026-12-25",
-"h": "317e8259c876ea04"
+"h": "b303ce9b696c1a45"
 },
 "en/surahs/ar-rahman": {
 "d": "2026-12-25",
-"h": "d152cd89279bc8a4"
+"h": "1cbe4cf0a116df98"
 },
 "en/surahs/ar-rum": {
 "d": "2026-12-25",
-"h": "809600b7f2091b2f"
+"h": "dbaebf31c600a1b2"
 },
 "en/surahs/as-saff": {
 "d": "2026-12-25",
-"h": "a04a61253fa38973"
+"h": "4a0f5dd42fbe8730"
 },
 "en/surahs/as-saffat": {
 "d": "2026-12-25",
-"h": "743ef2884bf04c9c"
+"h": "3199b8dae9a67d44"
 },
 "en/surahs/as-sajdah": {
 "d": "2026-12-25",
-"h": "bb6c547e3c9e4553"
+"h": "c2a25f20573e486b"
 },
 "en/surahs/ash-shams": {
 "d": "2026-12-25",
-"h": "1cf89db36e72a933"
+"h": "b69282fb08571586"
 },
 "en/surahs/ash-sharh": {
 "d": "2026-12-25",
-"h": "d68bc8b11359e18e"
+"h": "01f36021e348510d"
 },
 "en/surahs/ash-shuara": {
 "d": "2026-12-25",
-"h": "ed67b287392d9c2b"
+"h": "19ef418c7ce232de"
 },
 "en/surahs/ash-shura": {
 "d": "2026-12-25",
-"h": "1d1dfaa406f006e9"
+"h": "d90f2b553a6700d0"
 },
 "en/surahs/at-taghabun": {
 "d": "2026-12-25",
-"h": "062b55ffdc5b1477"
+"h": "a9b1fc7a5dc9f813"
 },
 "en/surahs/at-tahrim": {
 "d": "2026-12-25",
-"h": "0fc1805496226aa0"
+"h": "90c802510a187be2"
 },
 "en/surahs/at-takathur": {
 "d": "2026-12-25",
-"h": "e017ae429997bc79"
+"h": "a98fc3e1cd65d4de"
 },
 "en/surahs/at-takwir": {
 "d": "2026-12-25",
-"h": "9c0fc541993e332e"
+"h": "c3b59c60466f4d89"
 },
 "en/surahs/at-talaq": {
 "d": "2026-12-25",
-"h": "b90b6ba2b5eaed55"
+"h": "529e03051411ee80"
 },
 "en/surahs/at-tariq": {
 "d": "2026-12-25",
-"h": "b48c55539b9b3e7b"
+"h": "fecbd23280fe1a32"
 },
 "en/surahs/at-tawba": {
 "d": "2026-12-25",
-"h": "4e105ef75dec4e45"
+"h": "77f60519c5de4a4c"
 },
 "en/surahs/at-tin": {
 "d": "2026-12-25",
-"h": "f921a9313eec49b3"
+"h": "2bfe0c1576ecb598"
 },
 "en/surahs/at-tur": {
 "d": "2026-12-25",
-"h": "bf063ad80ce709bb"
+"h": "9e261ada335679a6"
 },
 "en/surahs/az-zalzalah": {
 "d": "2026-12-25",
-"h": "bde8ae85d4c2ea77"
+"h": "984e6ab8990bbcc6"
 },
 "en/surahs/az-zukhruf": {
 "d": "2026-12-25",
-"h": "6217b8ba52bcab98"
+"h": "3b35a4c73673e853"
 },
 "en/surahs/az-zumar": {
 "d": "2026-12-25",
-"h": "4623189dd2a859c1"
+"h": "554c30c7c38875c3"
 },
 "en/surahs/fatir": {
 "d": "2026-12-25",
-"h": "29a13efde256e418"
+"h": "ebbadeb9aeae8a91"
 },
 "en/surahs/fussilat": {
 "d": "2026-12-25",
-"h": "a591b07bb91a1345"
+"h": "778830a401061b0d"
 },
 "en/surahs/ghafir": {
 "d": "2026-12-25",
-"h": "778b3c553b24da94"
+"h": "3adc0f99c8587e35"
 },
 "en/surahs/hud": {
 "d": "2026-12-25",
-"h": "ed9c5b1df8d0148c"
+"h": "8d921e8ec4fcf3f2"
 },
 "en/surahs/ibrahim": {
 "d": "2026-12-25",
-"h": "adc2d7883668a59e"
+"h": "f73f9289345b16f4"
 },
 "en/surahs/luqman": {
 "d": "2026-12-25",
-"h": "d65304006c3dde4a"
+"h": "23bbea34ababefe1"
 },
 "en/surahs/maryam": {
 "d": "2026-12-25",
-"h": "7aaefb5656108c8d"
+"h": "58b63f17ef7ffcf3"
 },
 "en/surahs/muhammad": {
 "d": "2026-12-25",
-"h": "2d6e992533174f2d"
+"h": "6cc503dee4aff230"
 },
 "en/surahs/nuh": {
 "d": "2026-12-25",
-"h": "a5190b084a854b46"
+"h": "6d276f7f4f62565b"
 },
 "en/surahs/qaf": {
 "d": "2026-12-25",
-"h": "6121109d8121fcae"
+"h": "9cca660a5dd8a8ab"
 },
 "en/surahs/quraysh": {
 "d": "2026-12-25",
-"h": "956e3308bd59a129"
+"h": "b7629eeea464ad31"
 },
 "en/surahs/saba": {
 "d": "2026-12-25",
-"h": "7bc922076f850fd7"
+"h": "1e82cb023e03ca09"
 },
 "en/surahs/sad": {
 "d": "2026-12-25",
-"h": "41baa5356e852a4e"
+"h": "9326fdc22985afe6"
 },
 "en/surahs/taha": {
 "d": "2026-12-25",
-"h": "f32cb350b9202595"
+"h": "ef928609810ac72d"
 },
 "en/surahs/ya-sin": {
 "d": "2026-12-25",
-"h": "fc3e70c680ada178"
+"h": "99d723607b92690f"
 },
 "en/surahs/yunus": {
 "d": "2026-12-25",
-"h": "6ad727611093d827"
+"h": "c3b381cb0bfbeff7"
 },
 "en/surahs/yusuf": {
 "d": "2026-12-25",
-"h": "35f5396169049c99"
+"h": "655d1b98c34b57fe"
 },
 "en/tasbih": {
 "d": "2026-12-25",
-"h": "e997edd976871729"
+"h": "c56355200d63f9da"
 },
 "en/terms": {
 "d": "2026-12-25",
-"h": "bbc57adaf293305b"
+"h": "2251f4386c1cae0e"
 },
 "en/weekly-wird": {
 "d": "2026-12-25",
-"h": "98ee595870750baf"
+"h": "8d4140622864d15c"
 },
 "en/why-sakina": {
 "d": "2026-12-25",
-"h": "c8e02c4433b33a39"
+"h": "abf7ee3823e4c12c"
 },
 "memorization-quiz": {
 "d": "2026-12-25",
-"h": "c3638e7bb0857b3f"
+"h": "d697c949f6beefa0"
 },
 "mushaf": {
 "d": "2026-12-25",
-"h": "526a74e1aa0e401f"
+"h": "4e51ef233a04e385"
 },
 "prayer-times": {
 "d": "2026-12-25",
-"h": "898731ca8e4a700a"
+"h": "93f62f1a0a0b5d4e"
 },
 "prayer-times/abu-dhabi": {
 "d": "2026-12-25",
-"h": "6a75ac41895f4740"
+"h": "21283442173d5acd"
 },
 "prayer-times/al-ain": {
 "d": "2026-12-25",
-"h": "70535a865e43a041"
+"h": "2948e115003e723c"
 },
 "prayer-times/alexandria": {
 "d": "2026-12-25",
-"h": "7d85f28029ffcad1"
+"h": "e4d6e090b18995e8"
 },
 "prayer-times/algiers": {
 "d": "2026-12-25",
-"h": "46687aedd6d9be16"
+"h": "9cdf2e5966f4dc20"
 },
 "prayer-times/amman": {
 "d": "2026-12-25",
-"h": "a2e74c7ac6f52979"
+"h": "99a89edebcc0c515"
 },
 "prayer-times/baghdad": {
 "d": "2026-12-25",
-"h": "b906db87feab569e"
+"h": "64f9a46a037b2cd7"
 },
 "prayer-times/beirut": {
 "d": "2026-12-25",
-"h": "66442ef3c0d17fb8"
+"h": "c0e57f9c2b85e723"
 },
 "prayer-times/cairo": {
 "d": "2026-12-25",
-"h": "40e4dae4965af42d"
+"h": "1ac68169a7b12966"
 },
 "prayer-times/casablanca": {
 "d": "2026-12-25",
-"h": "62ea817f75462bd2"
+"h": "f2b67a978a1df264"
 },
 "prayer-times/damascus": {
 "d": "2026-12-25",
-"h": "852f74be1e9d3380"
+"h": "c3aec2cfeb386437"
 },
 "prayer-times/dammam": {
 "d": "2026-12-25",
-"h": "4fc4bad8660ad953"
+"h": "ca0f0e056d080151"
 },
 "prayer-times/doha": {
 "d": "2026-12-25",
-"h": "0b9fcd05e6f8053b"
+"h": "e8d241872f448366"
 },
 "prayer-times/dubai": {
 "d": "2026-12-25",
-"h": "0af7e55846bf940e"
+"h": "241567b2761ce04a"
 },
 "prayer-times/gaza": {
 "d": "2026-12-25",
-"h": "d568b9a7f8d28ab4"
+"h": "2fedfb7ba1c13c34"
 },
 "prayer-times/giza": {
 "d": "2026-12-25",
-"h": "31c2cd649bbd7098"
+"h": "16426be5a49a3fd0"
 },
 "prayer-times/istanbul": {
 "d": "2026-12-25",
-"h": "4d3619c8d6e4b90a"
+"h": "e1cfe10819ba08bc"
 },
 "prayer-times/jeddah": {
 "d": "2026-12-25",
-"h": "078ed6667b2882da"
+"h": "9d5eee7f351e9898"
 },
 "prayer-times/jerusalem": {
 "d": "2026-12-25",
-"h": "1a7010b5aaeb1097"
+"h": "9620293cc63038bc"
 },
 "prayer-times/khartoum": {
 "d": "2026-12-25",
-"h": "ad936f3414f85c33"
+"h": "b95fe775ddfc9eb8"
 },
 "prayer-times/kuala-lumpur": {
 "d": "2026-12-25",
-"h": "ab40ae74e2597a89"
+"h": "f1b1ceeb1289e4e3"
 },
 "prayer-times/kuwait-city": {
 "d": "2026-12-25",
-"h": "beb87fe9a59b1672"
+"h": "209e7cf12ef93b20"
 },
 "prayer-times/london": {
 "d": "2026-12-25",
-"h": "800a521df65575e3"
+"h": "c168fe40a079c3e7"
 },
 "prayer-times/madinah": {
 "d": "2026-12-25",
-"h": "925615fb6906313a"
+"h": "edafeda86c816f91"
 },
 "prayer-times/makkah": {
 "d": "2026-12-25",
-"h": "f8cb8ec062c0f113"
+"h": "3342cd9aae8928bc"
 },
 "prayer-times/manama": {
 "d": "2026-12-25",
-"h": "83483496bfcb97d6"
+"h": "3ba85ec34ebafbe3"
 },
 "prayer-times/mansoura": {
 "d": "2026-12-25",
-"h": "670247d9731d82bf"
+"h": "e22e602c86ee71b6"
 },
 "prayer-times/muscat": {
 "d": "2026-12-25",
-"h": "98732da10612f324"
+"h": "541cb2c1e7244ef0"
 },
 "prayer-times/new-york": {
 "d": "2026-12-25",
-"h": "690c729526f1d8ce"
+"h": "17af3044ca6c2bc3"
 },
 "prayer-times/oran": {
 "d": "2026-12-25",
-"h": "e07971c0ea2ca514"
+"h": "8cd4976a3adfba16"
 },
 "prayer-times/paris": {
 "d": "2026-12-25",
-"h": "25593d53f6cbb1fc"
+"h": "0a30ee90435f2d9c"
 },
 "prayer-times/rabat": {
 "d": "2026-12-25",
-"h": "1a5023bc7b285fc8"
+"h": "233824ed863f2dd4"
 },
 "prayer-times/riyadh": {
 "d": "2026-12-25",
-"h": "84a805ccc900ad74"
+"h": "5cbae29e0f092339"
 },
 "prayer-times/sharjah": {
 "d": "2026-12-25",
-"h": "2fdd46e96edf7369"
+"h": "263057372a6243a6"
 },
 "prayer-times/tanta": {
 "d": "2026-12-25",
-"h": "2ab261888305e7d1"
+"h": "f11c6eadc732b5c1"
 },
 "prayer-times/toronto": {
 "d": "2026-12-25",
-"h": "8cf6331a05a4ae68"
+"h": "82b4c31cf3fd9476"
 },
 "prayer-times/tunis": {
 "d": "2026-12-25",
-"h": "6463afdd53cbf3cf"
+"h": "bbae87f7afb371ac"
 },
 "privacy": {
 "d": "2026-12-25",
-"h": "06f601289c4966ae"
+"h": "6cfcf213bd583bc4"
 },
 "progress": {
 "d": "2026-12-25",
-"h": "059b13702b1e1952"
+"h": "b881fe5b1391d606"
 },
 "quran": {
 "d": "2026-12-25",
-"h": "c5d0718efcbaac29"
+"h": "f99aaeaedaefca45"
 },
 "quran-before-sleep": {
 "d": "2026-12-25",
-"h": "dab733130d97c7cd"
+"h": "63f4bfa3d5b8d2fa"
 },
 "radio": {
 "d": "2026-12-25",
-"h": "28d980c5b86c17dc"
+"h": "289f28579082328b"
 },
 "radio/cairo": {
 "d": "2026-12-25",
-"h": "872267aba68f1449"
+"h": "466ad6cf1312c0d8"
 },
 "radio/makkah": {
 "d": "2026-12-25",
-"h": "fcc8958ace2f2d91"
+"h": "030bae908f1c1737"
 },
 "radio/riyadh": {
 "d": "2026-12-25",
-"h": "675695053be43f8c"
+"h": "c88d1eec1f16ec63"
 },
 "radio/ruqyah": {
 "d": "2026-12-25",
-"h": "2e4d7cc1ff2b53fe"
+"h": "25961212726f3299"
 },
 "radio/sharjah": {
 "d": "2026-12-25",
-"h": "02001fdc2e4a9d95"
+"h": "1a3e9d61f8d49a70"
 },
 "ramadan": {
 "d": "2026-12-25",
-"h": "1a0a795cfec0d552"
+"h": "09d81a8b2d620fc7"
 },
 "reciters": {
 "d": "2026-12-25",
-"h": "f96c9c73edab1b28"
+"h": "c496e71a9fb9b29e"
 },
 "reciters/abdulbari-al-thubaiti": {
 "d": "2026-12-25",
-"h": "e5086e2defb51c28"
+"h": "9d4cf4c8d6aff83a"
 },
 "reciters/abdulbari-al-thubaiti/al-baqarah": {
 "d": "2026-12-25",
-"h": "08951aeedf292fe8"
+"h": "f9372fa4eb33bd45"
 },
 "reciters/abdulbari-al-thubaiti/al-kahf": {
 "d": "2026-12-25",
-"h": "944021bc523c7b18"
+"h": "72a1fe2a87b2142f"
 },
 "reciters/abdulbari-al-thubaiti/al-mulk": {
 "d": "2026-12-25",
-"h": "b60d1bcd47ede4c5"
+"h": "06578cca3856b37e"
 },
 "reciters/abdulbari-al-thubaiti/ya-sin": {
 "d": "2026-12-25",
-"h": "286cfab81f2978ac"
+"h": "50ee6484ca9bc0a3"
 },
 "reciters/abdulbasit-abdulsamad": {
 "d": "2026-12-25",
-"h": "7d3bb9e438d91854"
+"h": "8e3257a921a965a6"
 },
 "reciters/abdulbasit-abdulsamad/al-baqarah": {
 "d": "2026-12-25",
-"h": "94bca1152ad7bd00"
+"h": "d37f8b590df5eb09"
 },
 "reciters/abdulbasit-abdulsamad/ar-rahman": {
 "d": "2026-12-25",
-"h": "91aa60fb18b17fe4"
+"h": "1db9a8afe6b263ce"
 },
 "reciters/abdulbasit-abdulsamad/ya-sin": {
 "d": "2026-12-25",
-"h": "d051b2d1c9f2a2f0"
+"h": "e3e66fb9af0b2064"
 },
 "reciters/abdulbasit-abdulsamad/yusuf": {
 "d": "2026-12-25",
-"h": "1e4f712485ac40ac"
+"h": "2ed15d3285298acb"
 },
 "reciters/abdullah-al-juhani": {
 "d": "2026-12-25",
-"h": "6223438df02315b2"
+"h": "4f7d5ed0120dcad6"
 },
 "reciters/abdullah-al-juhani/al-baqarah": {
 "d": "2026-12-25",
-"h": "e9c67cfb3850e6e5"
+"h": "8bc312d5d4c6d234"
 },
 "reciters/abdullah-al-juhani/al-kahf": {
 "d": "2026-12-25",
-"h": "395097ac81b779a5"
+"h": "3a2cde08001bbcc4"
 },
 "reciters/abdullah-al-juhani/al-mulk": {
 "d": "2026-12-25",
-"h": "4e28f0bb17180760"
+"h": "1b7a8c1b388b1002"
 },
 "reciters/abdullah-al-juhani/ya-sin": {
 "d": "2026-12-25",
-"h": "21d0bed6df6c6ad2"
+"h": "f803f3207c053d8f"
 },
 "reciters/abdullah-basfar": {
 "d": "2026-12-25",
-"h": "dd3e86002e5bfbb3"
+"h": "b135d6d120d9957f"
 },
 "reciters/abdullah-basfar/al-baqarah": {
 "d": "2026-12-25",
-"h": "a23e59d19bdf1478"
+"h": "34252eef704535b5"
 },
 "reciters/abdullah-basfar/al-kahf": {
 "d": "2026-12-25",
-"h": "5796ec2457982c51"
+"h": "b96b5f9071632daa"
 },
 "reciters/abdullah-basfar/al-mulk": {
 "d": "2026-12-25",
-"h": "947579d3e951d09c"
+"h": "68635865b9198aa9"
 },
 "reciters/abdullah-basfar/ya-sin": {
 "d": "2026-12-25",
-"h": "4f9c553e47f68e2f"
+"h": "febe71d0441b5c32"
 },
 "reciters/abdullah-kamel": {
 "d": "2026-12-25",
-"h": "0d5bbc09a1885da8"
+"h": "4c67104a4b53bc07"
 },
 "reciters/abdullah-kamel/al-baqarah": {
 "d": "2026-12-25",
-"h": "e83f6f140edd7e73"
+"h": "fff309ed9fb41dea"
 },
 "reciters/abdullah-kamel/al-kahf": {
 "d": "2026-12-25",
-"h": "c2e5ace345fe7f74"
+"h": "728c4f61e48bbc88"
 },
 "reciters/abdullah-kamel/al-mulk": {
 "d": "2026-12-25",
-"h": "24c73b78f90a7a10"
+"h": "11097d4567459021"
 },
 "reciters/abdullah-kamel/ya-sin": {
 "d": "2026-12-25",
-"h": "37316f7eeaa2ef8b"
+"h": "074641b4f24ddc40"
 },
 "reciters/abdullah-khayyat": {
 "d": "2026-12-25",
-"h": "a6e96109a767be19"
+"h": "e95b8d543d175617"
 },
 "reciters/abdullah-khayyat/al-baqarah": {
 "d": "2026-12-25",
-"h": "4fcf4f21e5610e28"
+"h": "6d7a1c321a56401c"
 },
 "reciters/abdullah-khayyat/al-kahf": {
 "d": "2026-12-25",
-"h": "484f6f698b8edf8b"
+"h": "70f0183e5e0f4c1a"
 },
 "reciters/abdullah-khayyat/al-mulk": {
 "d": "2026-12-25",
-"h": "5aa68f8e5b36f3cd"
+"h": "c8766558ed212039"
 },
 "reciters/abdullah-khayyat/ya-sin": {
 "d": "2026-12-25",
-"h": "c4fe06b9a54c3e76"
+"h": "cfdd72ff8df495b4"
 },
 "reciters/abdulrahman-al-sudais": {
 "d": "2026-12-25",
-"h": "5d7a592c39d440f9"
+"h": "843883c434be1b8d"
 },
 "reciters/abdulrahman-al-sudais/al-baqarah": {
 "d": "2026-12-25",
-"h": "297da1e3c8bf3d92"
+"h": "dc1b57380b020621"
 },
 "reciters/abdulrahman-al-sudais/al-kahf": {
 "d": "2026-12-25",
-"h": "967eec6645bc74e9"
+"h": "223627d39b078d9e"
 },
 "reciters/abdulrahman-al-sudais/ar-rahman": {
 "d": "2026-12-25",
-"h": "29412bc0da23229d"
+"h": "96eca882af98cd95"
 },
 "reciters/abdulrahman-al-sudais/ya-sin": {
 "d": "2026-12-25",
-"h": "6d522dfe1e7f0397"
+"h": "d6c692c3775abd9e"
 },
 "reciters/abdulrahman-mossad": {
 "d": "2026-12-25",
-"h": "acdb3a69588401c3"
+"h": "a9193594f775be63"
 },
 "reciters/abdulrahman-mossad/al-ala": {
 "d": "2026-12-25",
-"h": "2b83454cf81044cb"
+"h": "fc48bb448bca34b9"
 },
 "reciters/abdulrahman-mossad/an-naba": {
 "d": "2026-12-25",
-"h": "013d189a31693f2a"
+"h": "c50ffbdcf3567719"
 },
 "reciters/abu-bakr-al-shatri": {
 "d": "2026-12-25",
-"h": "b78fe5610762d156"
+"h": "c078fbba0eba0170"
 },
 "reciters/abu-bakr-al-shatri/al-baqarah": {
 "d": "2026-12-25",
-"h": "099afac22e41cbaf"
+"h": "ba66478ff8b0a87a"
 },
 "reciters/abu-bakr-al-shatri/al-kahf": {
 "d": "2026-12-25",
-"h": "8b88dea7d28af2ea"
+"h": "780aafca931fc92e"
 },
 "reciters/abu-bakr-al-shatri/al-mulk": {
 "d": "2026-12-25",
-"h": "ea63cf5c9fdaf813"
+"h": "df996b79016ec386"
 },
 "reciters/abu-bakr-al-shatri/ya-sin": {
 "d": "2026-12-25",
-"h": "a68729c43055f65d"
+"h": "123cc5dbd3426fd2"
 },
 "reciters/adel-al-kalbani": {
 "d": "2026-12-25",
-"h": "6bf53b6cea3dcaee"
+"h": "15245be07fd93adb"
 },
 "reciters/adel-al-kalbani/al-baqarah": {
 "d": "2026-12-25",
-"h": "edac16ff382da8cd"
+"h": "e2594f5f3d3d527d"
 },
 "reciters/adel-al-kalbani/al-kahf": {
 "d": "2026-12-25",
-"h": "7a8d51ecb713b517"
+"h": "395922f485ef7f9c"
 },
 "reciters/adel-al-kalbani/al-mulk": {
 "d": "2026-12-25",
-"h": "1cdaeb9e4572efbf"
+"h": "7c99a9f5a34c4c45"
 },
 "reciters/adel-al-kalbani/ya-sin": {
 "d": "2026-12-25",
-"h": "4eb80a8046335fb7"
+"h": "d9cb1d20948696e3"
 },
 "reciters/ahmad-al-ajmi": {
 "d": "2026-12-25",
-"h": "8cea8e745521053b"
+"h": "19bd6e45db0caafd"
 },
 "reciters/ahmad-al-ajmi/al-baqarah": {
 "d": "2026-12-25",
-"h": "57ffa88c126310b2"
+"h": "e027e9b542c5a89c"
 },
 "reciters/ahmad-al-ajmi/al-kahf": {
 "d": "2026-12-25",
-"h": "4dd945c8fac8530e"
+"h": "02f6b6645562d4d6"
 },
 "reciters/ahmad-al-ajmi/al-mulk": {
 "d": "2026-12-25",
-"h": "93a660b05c03d3dc"
+"h": "788f5539005a1f83"
 },
 "reciters/ahmad-al-ajmi/ya-sin": {
 "d": "2026-12-25",
-"h": "d684937039ab9212"
+"h": "ea26493241e009ec"
 },
 "reciters/ahmad-al-masarawi": {
 "d": "2026-12-25",
-"h": "0987caf5e17aff38"
+"h": "64f8cb5d9ccab637"
 },
 "reciters/ahmad-al-masarawi/al-baqarah": {
 "d": "2026-12-25",
-"h": "3bd9601caa6b8d76"
+"h": "780f113a7dac854d"
 },
 "reciters/ahmad-al-masarawi/al-kahf": {
 "d": "2026-12-25",
-"h": "3c1bf47876107569"
+"h": "512ed1cb81c81616"
 },
 "reciters/ahmad-al-masarawi/al-mulk": {
 "d": "2026-12-25",
-"h": "43a515d0fa2c98bf"
+"h": "b4e1660e390e769f"
 },
 "reciters/ahmad-al-masarawi/ya-sin": {
 "d": "2026-12-25",
-"h": "d9c1950355b30b41"
+"h": "44b2cb4b589e9e2b"
 },
 "reciters/ahmad-al-nufais": {
 "d": "2026-12-25",
-"h": "7464e9bd153ff467"
+"h": "cd6e2fe6b1527143"
 },
 "reciters/ahmad-al-nufais/al-baqarah": {
 "d": "2026-12-25",
-"h": "58089854016c6866"
+"h": "1ed1284dcaf325d7"
 },
 "reciters/ahmad-al-nufais/al-kahf": {
 "d": "2026-12-25",
-"h": "867e1015def0ff8d"
+"h": "aef1bf5eb8b5cdab"
 },
 "reciters/ahmad-al-nufais/al-mulk": {
 "d": "2026-12-25",
-"h": "b99a879d69a7bbef"
+"h": "3f1e3a95699a86d4"
 },
 "reciters/ahmad-al-nufais/ya-sin": {
 "d": "2026-12-25",
-"h": "f1a3bdc61e7bdc6e"
+"h": "6e460443bfb4849b"
 },
 "reciters/ahmad-naina": {
 "d": "2026-12-25",
-"h": "11f722a771b85881"
+"h": "1b450041ef09fd69"
 },
 "reciters/ahmad-naina/al-baqarah": {
 "d": "2026-12-25",
-"h": "70897a6917abb625"
+"h": "ab5e3e9778b066bf"
 },
 "reciters/ahmad-naina/al-kahf": {
 "d": "2026-12-25",
-"h": "3daaa353e3c8d02c"
+"h": "0baba10d30728f1f"
 },
 "reciters/ahmad-naina/al-mulk": {
 "d": "2026-12-25",
-"h": "46e503eed7680ff9"
+"h": "2ce33cb2fc778c2c"
 },
 "reciters/ahmad-naina/ya-sin": {
 "d": "2026-12-25",
-"h": "e2335e7a6f722ac6"
+"h": "feb04c72003e4255"
 },
 "reciters/al-shahat-muhammad-anwar": {
 "d": "2026-12-25",
-"h": "783ed69e685ff86a"
+"h": "aec53828ae79b107"
 },
 "reciters/al-shahat-muhammad-anwar/al-baqarah": {
 "d": "2026-12-25",
-"h": "e70394c4539d8449"
+"h": "00d41ebcdaea8c70"
 },
 "reciters/al-shahat-muhammad-anwar/al-kahf": {
 "d": "2026-12-25",
-"h": "377aedbd5d0500c6"
+"h": "40ffd44184bd6377"
 },
 "reciters/al-shahat-muhammad-anwar/al-mulk": {
 "d": "2026-12-25",
-"h": "736c83016a697178"
+"h": "e749a7162d744ab2"
 },
 "reciters/al-shahat-muhammad-anwar/ya-sin": {
 "d": "2026-12-25",
-"h": "1d4f9831caca0fca"
+"h": "e716acc5d07d3e23"
 },
 "reciters/ali-al-hudhaifi": {
 "d": "2026-12-25",
-"h": "8ff194dfee61cc13"
+"h": "afcbe201ab52163b"
 },
 "reciters/ali-al-hudhaifi/al-baqarah": {
 "d": "2026-12-25",
-"h": "dc7432aada8ab6e1"
+"h": "7e0eaa19e950100f"
 },
 "reciters/ali-al-hudhaifi/al-kahf": {
 "d": "2026-12-25",
-"h": "8f4b40616e445f9b"
+"h": "a6965342676df738"
 },
 "reciters/ali-al-hudhaifi/al-mulk": {
 "d": "2026-12-25",
-"h": "1e35ab43c43c13cd"
+"h": "1b044dc932cb6539"
 },
 "reciters/ali-al-hudhaifi/ya-sin": {
 "d": "2026-12-25",
-"h": "9028217dd4a2d7fe"
+"h": "20833f78c156347e"
 },
 "reciters/ali-hajjaj-al-souissi": {
 "d": "2026-12-25",
-"h": "b38e75f80ac4b60c"
+"h": "15ca8a106b52d9a6"
 },
 "reciters/ali-hajjaj-al-souissi/al-baqarah": {
 "d": "2026-12-25",
-"h": "809ba68d02c7fb4d"
+"h": "758c140c228cd765"
 },
 "reciters/ali-hajjaj-al-souissi/al-kahf": {
 "d": "2026-12-25",
-"h": "292ed7194aad4fa7"
+"h": "140d329402c0c172"
 },
 "reciters/ali-hajjaj-al-souissi/al-mulk": {
 "d": "2026-12-25",
-"h": "8dfe9c9f4a666d5d"
+"h": "261faebade0c66c4"
 },
 "reciters/ali-hajjaj-al-souissi/ya-sin": {
 "d": "2026-12-25",
-"h": "c9a5a068b9d7bf96"
+"h": "f3d82a4c15d24194"
 },
 "reciters/ali-jaber": {
 "d": "2026-12-25",
-"h": "033089b02f22b980"
+"h": "c4b523dc7ea747cc"
 },
 "reciters/ali-jaber/al-baqarah": {
 "d": "2026-12-25",
-"h": "70534f2625a872f5"
+"h": "6a14beb81b70442a"
 },
 "reciters/ali-jaber/al-kahf": {
 "d": "2026-12-25",
-"h": "388f0173415b4bf4"
+"h": "a7ebcc2e51d3f5d0"
 },
 "reciters/ali-jaber/al-mulk": {
 "d": "2026-12-25",
-"h": "4cfdf76719a8370b"
+"h": "d2e06b7ac72eb3d5"
 },
 "reciters/ali-jaber/ya-sin": {
 "d": "2026-12-25",
-"h": "4a6618086aa5e69d"
+"h": "442a6ab35af7f54c"
 },
 "reciters/bandar-balila": {
 "d": "2026-12-25",
-"h": "6aa41d9fb30b3710"
+"h": "b19cc3a09edd3341"
 },
 "reciters/bandar-balila/al-baqarah": {
 "d": "2026-12-25",
-"h": "7efecd66b5990395"
+"h": "646a4e9a864f3644"
 },
 "reciters/bandar-balila/al-kahf": {
 "d": "2026-12-25",
-"h": "5ac7fb472f16c755"
+"h": "3b385c17e7d99264"
 },
 "reciters/bandar-balila/ar-rahman": {
 "d": "2026-12-25",
-"h": "d810f864e2d5a616"
+"h": "22c53dfd98416eb6"
 },
 "reciters/bandar-balila/ya-sin": {
 "d": "2026-12-25",
-"h": "198624d88b3c186e"
+"h": "18327cf608649f52"
 },
 "reciters/fares-abbad": {
 "d": "2026-12-25",
-"h": "307fb7fe4e27afb3"
+"h": "4fdd520a03054461"
 },
 "reciters/fares-abbad/al-mulk": {
 "d": "2026-12-25",
-"h": "edf726ed76b72988"
+"h": "3c470b43188ee72c"
 },
 "reciters/fares-abbad/ar-rahman": {
 "d": "2026-12-25",
-"h": "fdbfee633602f37d"
+"h": "012868e677d48cb3"
 },
 "reciters/fares-abbad/maryam": {
 "d": "2026-12-25",
-"h": "14a91e44648d6631"
+"h": "ad8a1e9fb5308a2c"
 },
 "reciters/fares-abbad/yusuf": {
 "d": "2026-12-25",
-"h": "d0a6e22c4b53a154"
+"h": "8075eba5e2530548"
 },
 "reciters/hajjaj-al-hindawi": {
 "d": "2026-12-25",
-"h": "fe180e135986cafc"
+"h": "5d16f7347e6f2a89"
 },
 "reciters/hajjaj-al-hindawi/al-baqarah": {
 "d": "2026-12-25",
-"h": "3c94722046daf4c7"
+"h": "7993c7b8f8b30921"
 },
 "reciters/hajjaj-al-hindawi/al-kahf": {
 "d": "2026-12-25",
-"h": "64cf258f561d4957"
+"h": "a4c03648d9092e52"
 },
 "reciters/hajjaj-al-hindawi/al-mulk": {
 "d": "2026-12-25",
-"h": "777d3a987ec60bd9"
+"h": "e8dfec1dcdf0f01a"
 },
 "reciters/hajjaj-al-hindawi/ya-sin": {
 "d": "2026-12-25",
-"h": "efe1bc8fd511412a"
+"h": "434f9e4882ec8a36"
 },
 "reciters/hazza-al-balushi": {
 "d": "2026-12-25",
-"h": "6beaee51063f1921"
+"h": "898f8bd641fa0156"
 },
 "reciters/hazza-al-balushi/al-baqarah": {
 "d": "2026-12-25",
-"h": "91cae60aa3a2d075"
+"h": "0c74c446a4d7bc12"
 },
 "reciters/hazza-al-balushi/al-kahf": {
 "d": "2026-12-25",
-"h": "ed81b076fca457a0"
+"h": "df0dbbbb8b385807"
 },
 "reciters/hazza-al-balushi/al-mulk": {
 "d": "2026-12-25",
-"h": "4d0253ec6ba98881"
+"h": "066a95cb07b6379a"
 },
 "reciters/hazza-al-balushi/ya-sin": {
 "d": "2026-12-25",
-"h": "b1dc9012a9a78548"
+"h": "1bd0ebc1c94f5260"
 },
 "reciters/hussain-al-sheikh": {
 "d": "2026-12-25",
-"h": "b0c0bfb0c943f87f"
+"h": "a6372e3b35914943"
 },
 "reciters/hussain-al-sheikh/al-baqarah": {
 "d": "2026-12-25",
-"h": "4fd38deed503826b"
+"h": "af4cb2c121b25c1a"
 },
 "reciters/hussain-al-sheikh/al-mulk": {
 "d": "2026-12-25",
-"h": "43a474b4b8d5c76e"
+"h": "f7dc928c8c6a31ce"
 },
 "reciters/hussain-al-sheikh/maryam": {
 "d": "2026-12-25",
-"h": "dc9d495ace9262bf"
+"h": "47e5134c8c6c20d3"
 },
 "reciters/hussain-al-sheikh/ya-sin": {
 "d": "2026-12-25",
-"h": "6ebc60367ebfba8c"
+"h": "9724208bb780e376"
 },
 "reciters/idrees-abkar": {
 "d": "2026-12-25",
-"h": "eb714f29d7e83149"
+"h": "c03006ee4ee82f73"
 },
 "reciters/idrees-abkar/al-baqarah": {
 "d": "2026-12-25",
-"h": "a2c38256000dfe31"
+"h": "2b4f29e6a024dd93"
 },
 "reciters/idrees-abkar/al-kahf": {
 "d": "2026-12-25",
-"h": "54c584a21032d6e1"
+"h": "7f20ac028ca5647a"
 },
 "reciters/idrees-abkar/al-mulk": {
 "d": "2026-12-25",
-"h": "5520897c98df02f1"
+"h": "d355155f00ab5999"
 },
 "reciters/idrees-abkar/ya-sin": {
 "d": "2026-12-25",
-"h": "388962dc58396725"
+"h": "0505177cb61ae94c"
 },
 "reciters/islam-sobhi": {
 "d": "2026-12-25",
-"h": "633196f5d35705b4"
+"h": "e4663978a97c3eb2"
 },
 "reciters/islam-sobhi/al-baqarah": {
 "d": "2026-12-25",
-"h": "2116f68bc0e3d80a"
+"h": "70a668bb33580393"
 },
 "reciters/islam-sobhi/al-kahf": {
 "d": "2026-12-25",
-"h": "99bf7d5ca39caff2"
+"h": "a282bd037b0ef04e"
 },
 "reciters/islam-sobhi/ar-rahman": {
 "d": "2026-12-25",
-"h": "50f4f5f12013b9d2"
+"h": "81d2cbbc67fd8ec9"
 },
 "reciters/islam-sobhi/ya-sin": {
 "d": "2026-12-25",
-"h": "b0703da8018256cd"
+"h": "4bc1875650134247"
 },
 "reciters/khalid-al-jalil": {
 "d": "2026-12-25",
-"h": "2872f5548da6dbfa"
+"h": "ab34a5dfbd75836d"
 },
 "reciters/khalid-al-jalil/ad-duha": {
 "d": "2026-12-25",
-"h": "397b84a652137bc0"
+"h": "2e50c971bd70d24f"
 },
 "reciters/khalid-al-jalil/al-baqarah": {
 "d": "2026-12-25",
-"h": "729e0a911d9149dc"
+"h": "444fd3b8e469b74e"
 },
 "reciters/khalid-al-jalil/al-falaq": {
 "d": "2026-12-25",
-"h": "0b50fcef561ac704"
+"h": "1be14781f033f88e"
 },
 "reciters/khalid-al-jalil/al-ikhlas": {
 "d": "2026-12-25",
-"h": "9f5fca00308ec7fc"
+"h": "1889a264cb9718a8"
 },
 "reciters/khalid-al-jalil/al-kahf": {
 "d": "2026-12-25",
-"h": "b6deff920094c5c8"
+"h": "f7f7cecaeb13452d"
 },
 "reciters/khalid-al-jalil/al-mulk": {
 "d": "2026-12-25",
-"h": "fd62ea1b26807b76"
+"h": "dbd9bfa4d9165188"
 },
 "reciters/khalid-al-jalil/al-qadr": {
 "d": "2026-12-25",
-"h": "e8b4437026feb4cc"
+"h": "d3114ae20cdab7dc"
 },
 "reciters/khalid-al-jalil/an-nas": {
 "d": "2026-12-25",
-"h": "b97f7b2e11d2de42"
+"h": "7ccac8f4d31307bd"
 },
 "reciters/khalid-al-jalil/ash-sharh": {
 "d": "2026-12-25",
-"h": "fe5aab356cbfde93"
+"h": "f7b478eeb4259b9e"
 },
 "reciters/khalid-al-jalil/ya-sin": {
 "d": "2026-12-25",
-"h": "aca1bf48bfdc3ea8"
+"h": "52f5ac13a3c0cab6"
 },
 "reciters/khalid-al-qahtani": {
 "d": "2026-12-25",
-"h": "f1ed8714765d373e"
+"h": "3aa293e8ca058516"
 },
 "reciters/khalid-al-qahtani/al-baqarah": {
 "d": "2026-12-25",
-"h": "f59089cb35be7579"
+"h": "68c1d5a13c5b8cb0"
 },
 "reciters/khalid-al-qahtani/al-kahf": {
 "d": "2026-12-25",
-"h": "e6d96d2170972e0c"
+"h": "d57b3bf63c610fa0"
 },
 "reciters/khalid-al-qahtani/al-mulk": {
 "d": "2026-12-25",
-"h": "ec19db01da1c5db4"
+"h": "aad217bf8f9e548a"
 },
 "reciters/khalid-al-qahtani/ya-sin": {
 "d": "2026-12-25",
-"h": "5405e1522fe24294"
+"h": "f75059907c6ef248"
 },
 "reciters/maher-al-muaiqly": {
 "d": "2026-12-25",
-"h": "44fe9b0ec004a514"
+"h": "ef3d021cd3483980"
 },
 "reciters/maher-al-muaiqly/ad-duha": {
 "d": "2026-12-25",
-"h": "757f2b0d751763d4"
+"h": "a848bf854cc3e308"
 },
 "reciters/maher-al-muaiqly/al-baqarah": {
 "d": "2026-12-25",
-"h": "eee27a8ff3773dd3"
+"h": "565d2208f45dd431"
 },
 "reciters/maher-al-muaiqly/al-falaq": {
 "d": "2026-12-25",
-"h": "73552685be4cd5d5"
+"h": "9e46579745e1281e"
 },
 "reciters/maher-al-muaiqly/al-ikhlas": {
 "d": "2026-12-25",
-"h": "3ebcddb85ecb69d4"
+"h": "1dc29822a6c25312"
 },
 "reciters/maher-al-muaiqly/al-kahf": {
 "d": "2026-12-25",
-"h": "1b3ae0068b524f72"
+"h": "b59e5dcfaea592c0"
 },
 "reciters/maher-al-muaiqly/al-mulk": {
 "d": "2026-12-25",
-"h": "1f2fe78189fb432e"
+"h": "df179dca438023ed"
 },
 "reciters/maher-al-muaiqly/al-qadr": {
 "d": "2026-12-25",
-"h": "64266deec2e5b614"
+"h": "82f80a709f18b41f"
 },
 "reciters/maher-al-muaiqly/an-nas": {
 "d": "2026-12-25",
-"h": "9eef141005eddcf7"
+"h": "b76cfffe230a3da7"
 },
 "reciters/maher-al-muaiqly/ar-rahman": {
 "d": "2026-12-25",
-"h": "e040b489de48e548"
+"h": "ade56f544425aeba"
 },
 "reciters/maher-al-muaiqly/ash-sharh": {
 "d": "2026-12-25",
-"h": "2bbc16f75843bf9e"
+"h": "e2b36cc63d524b22"
 },
 "reciters/maher-al-muaiqly/taha": {
 "d": "2026-12-25",
-"h": "896e4f57a15ff93e"
+"h": "254b9c44645c0198"
 },
 "reciters/maher-al-muaiqly/ya-sin": {
 "d": "2026-12-25",
-"h": "cd6a599e001502a3"
+"h": "4a132079009d0b13"
 },
 "reciters/mahmoud-al-khesht": {
 "d": "2026-12-25",
-"h": "034d820535a86b48"
+"h": "4ab8b25ccf7ae0ec"
 },
 "reciters/mahmoud-al-khesht/al-baqarah": {
 "d": "2026-12-25",
-"h": "e01edb40117f9a66"
+"h": "00bcab9cfa5351af"
 },
 "reciters/mahmoud-al-khesht/al-kahf": {
 "d": "2026-12-25",
-"h": "732466afefb1d066"
+"h": "cd8ebbe0a5d6b879"
 },
 "reciters/mahmoud-al-khesht/al-mulk": {
 "d": "2026-12-25",
-"h": "177970168f6497a8"
+"h": "46858d5f3c4c224f"
 },
 "reciters/mahmoud-al-khesht/ya-sin": {
 "d": "2026-12-25",
-"h": "f18eab4dbb3641eb"
+"h": "a2c33d77492a1fad"
 },
 "reciters/mahmoud-ali-al-banna": {
 "d": "2026-12-25",
-"h": "993cf5d7365dd501"
+"h": "053e3a25d36de46a"
 },
 "reciters/mahmoud-ali-al-banna/ar-rahman": {
 "d": "2026-12-25",
-"h": "17d6e7e86ba5124c"
+"h": "618185bf03168c91"
 },
 "reciters/mahmoud-khalil-al-husary": {
 "d": "2026-12-25",
-"h": "1f1b8ccdd49b0512"
+"h": "b7cc403775df73ab"
 },
 "reciters/mahmoud-khalil-al-husary/al-baqarah": {
 "d": "2026-12-25",
-"h": "62e07bce889ae367"
+"h": "dc6288ef5474c065"
 },
 "reciters/mahmoud-khalil-al-husary/al-fatiha": {
 "d": "2026-12-25",
-"h": "a5b955437318dea9"
+"h": "31d1729347c0bc89"
 },
 "reciters/mishary-rashid-alafasy": {
 "d": "2026-12-25",
-"h": "24e1885425ad3b28"
+"h": "fff8bcb3ba7885d0"
 },
 "reciters/mishary-rashid-alafasy/ad-duha": {
 "d": "2026-12-25",
-"h": "ecd9c102e771e5de"
+"h": "ff8a0c1a28d365f1"
 },
 "reciters/mishary-rashid-alafasy/al-baqarah": {
 "d": "2026-12-25",
-"h": "d55c96d886ec8251"
+"h": "1dbdb1283fa43057"
 },
 "reciters/mishary-rashid-alafasy/al-falaq": {
 "d": "2026-12-25",
-"h": "92bbad77b12d479e"
+"h": "f1e5a757d9c1c91f"
 },
 "reciters/mishary-rashid-alafasy/al-ikhlas": {
 "d": "2026-12-25",
-"h": "e91965798a010768"
+"h": "c1612c4b70b26872"
 },
 "reciters/mishary-rashid-alafasy/al-kahf": {
 "d": "2026-12-25",
-"h": "51dc4e581989b3df"
+"h": "d9a1c2d32cca0fed"
 },
 "reciters/mishary-rashid-alafasy/al-mulk": {
 "d": "2026-12-25",
-"h": "97645e66c5d9d0b7"
+"h": "e834048eeccffd85"
 },
 "reciters/mishary-rashid-alafasy/al-qadr": {
 "d": "2026-12-25",
-"h": "016423ba5c0f4d67"
+"h": "155fb83249a9ca5a"
 },
 "reciters/mishary-rashid-alafasy/an-nas": {
 "d": "2026-12-25",
-"h": "3ab4b0303be927d6"
+"h": "ff64a90d71af060f"
 },
 "reciters/mishary-rashid-alafasy/ar-rahman": {
 "d": "2026-12-25",
-"h": "b385a1ae3e0d3f76"
+"h": "5b65619fc82ec37e"
 },
 "reciters/mishary-rashid-alafasy/ash-sharh": {
 "d": "2026-12-25",
-"h": "a83e87fc4001fc91"
+"h": "06463b5f2018e2b1"
 },
 "reciters/mishary-rashid-alafasy/ya-sin": {
 "d": "2026-12-25",
-"h": "360baeb94d647674"
+"h": "ff5d273e08589bde"
 },
 "reciters/mohamed-mahmoud-al-tablawi": {
 "d": "2026-12-25",
-"h": "76d517f7543c2c2d"
+"h": "5f58f5bc0db0209b"
 },
 "reciters/mohamed-mahmoud-al-tablawi/ya-sin": {
 "d": "2026-12-25",
-"h": "88e641aabaff7349"
+"h": "0ec1398d350148d5"
 },
 "reciters/mostafa-ismail": {
 "d": "2026-12-25",
-"h": "9aa63b9a36d17ece"
+"h": "ac875356cd2e188f"
 },
 "reciters/mostafa-ismail/al-baqarah": {
 "d": "2026-12-25",
-"h": "c68ecc660f926a07"
+"h": "2ba2bdd86a7a659b"
 },
 "reciters/mostafa-ismail/al-kahf": {
 "d": "2026-12-25",
-"h": "a93284b334a6b805"
+"h": "fffec7c2cf09cfba"
 },
 "reciters/mostafa-ismail/ar-rahman": {
 "d": "2026-12-25",
-"h": "68f408919a8965d6"
+"h": "2f46ff3df88b8a63"
 },
 "reciters/mostafa-ismail/ya-sin": {
 "d": "2026-12-25",
-"h": "2ff4a4ef81485c79"
+"h": "af0e81bc476edccb"
 },
 "reciters/muhammad-al-luhaidan": {
 "d": "2026-12-25",
-"h": "bd1334aa32c769a3"
+"h": "56699b3e01ee659b"
 },
 "reciters/muhammad-al-luhaidan/al-baqarah": {
 "d": "2026-12-25",
-"h": "66dc9710438bc1e3"
+"h": "913f4726f337a715"
 },
 "reciters/muhammad-al-luhaidan/al-kahf": {
 "d": "2026-12-25",
-"h": "9aa98a9e4d47667c"
+"h": "9b3ae9bafc2db0e8"
 },
 "reciters/muhammad-al-luhaidan/al-mulk": {
 "d": "2026-12-25",
-"h": "3f35484ab1c796ce"
+"h": "9c562953027f0351"
 },
 "reciters/muhammad-al-luhaidan/ya-sin": {
 "d": "2026-12-25",
-"h": "b1d45dca5671d2da"
+"h": "afab2b4d8b60e8b7"
 },
 "reciters/muhammad-al-muhaisni": {
 "d": "2026-12-25",
-"h": "8515438d63b937ba"
+"h": "2538b04b79cdf4d7"
 },
 "reciters/muhammad-al-muhaisni/al-baqarah": {
 "d": "2026-12-25",
-"h": "c0b09c8af06c21bc"
+"h": "261c0365c036043c"
 },
 "reciters/muhammad-al-muhaisni/al-kahf": {
 "d": "2026-12-25",
-"h": "d776010f00d3ea68"
+"h": "f70bb507d94e79f9"
 },
 "reciters/muhammad-al-muhaisni/al-mulk": {
 "d": "2026-12-25",
-"h": "19d07e1a196d546f"
+"h": "f0bafdb350c2e877"
 },
 "reciters/muhammad-al-muhaisni/ya-sin": {
 "d": "2026-12-25",
-"h": "c04572ccea1e9a7d"
+"h": "df1bdd93938c43f2"
 },
 "reciters/muhammad-ayyub": {
 "d": "2026-12-25",
-"h": "eb20be7548549bd2"
+"h": "a4d0a4a0a82a3bf1"
 },
 "reciters/muhammad-ayyub/ar-rahman": {
 "d": "2026-12-25",
-"h": "52a393d38d94c513"
+"h": "bff73d9a3ae946d3"
 },
 "reciters/muhammad-ayyub/maryam": {
 "d": "2026-12-25",
-"h": "b6546a27f434df71"
+"h": "bcbdc81e4e0cf5dc"
 },
 "reciters/muhammad-ayyub/taha": {
 "d": "2026-12-25",
-"h": "2c8a2264110f716d"
+"h": "73515bed9578bc15"
 },
 "reciters/muhammad-ayyub/yusuf": {
 "d": "2026-12-25",
-"h": "0d1e66f95741eb3f"
+"h": "5936f5c21c71e671"
 },
 "reciters/muhammad-jibreel": {
 "d": "2026-12-25",
-"h": "859377a8df5b0284"
+"h": "a874a1596a3dea30"
 },
 "reciters/muhammad-jibreel/al-baqarah": {
 "d": "2026-12-25",
-"h": "51ce4f74c92871b9"
+"h": "da7feef19a4c287b"
 },
 "reciters/muhammad-jibreel/al-kahf": {
 "d": "2026-12-25",
-"h": "f2115c52bc7ed0ca"
+"h": "2926aaa117205a89"
 },
 "reciters/muhammad-jibreel/al-mulk": {
 "d": "2026-12-25",
-"h": "acfb454982f4a342"
+"h": "60263f4d9ab69311"
 },
 "reciters/muhammad-jibreel/ya-sin": {
 "d": "2026-12-25",
-"h": "77239e08b6432045"
+"h": "4772018d989977e6"
 },
 "reciters/muhammad-refaat": {
 "d": "2026-12-25",
-"h": "ac71526cca8506fc"
+"h": "f66e6bf8033755c3"
 },
 "reciters/muhammad-refaat/al-kahf": {
 "d": "2026-12-25",
-"h": "62d36c59f7db0621"
+"h": "1d1a100748121dce"
 },
 "reciters/muhammad-refaat/ar-rahman": {
 "d": "2026-12-25",
-"h": "a030148f58c95dfb"
+"h": "2cb33b98749d801f"
 },
 "reciters/muhammad-refaat/maryam": {
 "d": "2026-12-25",
-"h": "3e2815b2a90a5920"
+"h": "94f4111eaad881a2"
 },
 "reciters/muhammad-refaat/taha": {
 "d": "2026-12-25",
-"h": "93eb263f522eddb5"
+"h": "741291d281cf8787"
 },
 "reciters/muhammad-siddiq-al-minshawi": {
 "d": "2026-12-25",
-"h": "d0734f1901cd8ec7"
+"h": "1543279912d1ec68"
 },
 "reciters/muhammad-siddiq-al-minshawi/al-baqarah": {
 "d": "2026-12-25",
-"h": "f836c6f560a558d3"
+"h": "57f1c9f904769de0"
 },
 "reciters/muhammad-siddiq-al-minshawi/maryam": {
 "d": "2026-12-25",
-"h": "f6f2e855244a0012"
+"h": "b50875ceca96e931"
 },
 "reciters/muhammad-siddiq-al-minshawi/ya-sin": {
 "d": "2026-12-25",
-"h": "ac7ae0f4cd3f92cc"
+"h": "91881ffa89f68883"
 },
 "reciters/nasser-al-qatami": {
 "d": "2026-12-25",
-"h": "ebdd27569ff94b4a"
+"h": "6c4b601e3c6f9cd7"
 },
 "reciters/nasser-al-qatami/al-baqarah": {
 "d": "2026-12-25",
-"h": "a2bd3609857efa5e"
+"h": "96cb64e093233c07"
 },
 "reciters/nasser-al-qatami/al-kahf": {
 "d": "2026-12-25",
-"h": "8435cf40e820cefb"
+"h": "d5ed92edc43973cf"
 },
 "reciters/nasser-al-qatami/al-mulk": {
 "d": "2026-12-25",
-"h": "0b16ed21f841f5e6"
+"h": "9f9df93c76a07b85"
 },
 "reciters/nasser-al-qatami/ya-sin": {
 "d": "2026-12-25",
-"h": "2ff85b0e08d768ae"
+"h": "59f943f2afe8bb32"
 },
 "reciters/omar-bin-diaa-al-din": {
 "d": "2026-12-25",
-"h": "76241588ac7b2726"
+"h": "621f46c2fedfc6e1"
 },
 "reciters/omar-bin-diaa-al-din/al-baqarah": {
 "d": "2026-12-25",
-"h": "8ed917c57dedfb78"
+"h": "1de234ae0acb1bb7"
 },
 "reciters/omar-bin-diaa-al-din/al-kahf": {
 "d": "2026-12-25",
-"h": "c45cc5cb9971db4b"
+"h": "ec46b7c641b5d78f"
 },
 "reciters/omar-bin-diaa-al-din/al-mulk": {
 "d": "2026-12-25",
-"h": "4c6c8b4ad2921f8f"
+"h": "b876ee789bfeceda"
 },
 "reciters/raad-al-kurdi": {
 "d": "2026-12-25",
-"h": "b358e879569a5ad9"
+"h": "938bad90200e87a7"
 },
 "reciters/raad-al-kurdi/al-baqarah": {
 "d": "2026-12-25",
-"h": "e793252cd9bb08cd"
+"h": "f4de4187fc9f6672"
 },
 "reciters/raad-al-kurdi/al-kahf": {
 "d": "2026-12-25",
-"h": "91838094754c290f"
+"h": "bc3fac789349d38b"
 },
 "reciters/raad-al-kurdi/al-mulk": {
 "d": "2026-12-25",
-"h": "fee530ec89e7fcb0"
+"h": "4d94e50f600c1c34"
 },
 "reciters/raad-al-kurdi/ya-sin": {
 "d": "2026-12-25",
-"h": "cc14d5f588819f8e"
+"h": "f968ca7883b14cae"
 },
 "reciters/saad-al-ghamdi": {
 "d": "2026-12-25",
-"h": "de814b785138cad2"
+"h": "03eb729275f0cc0c"
 },
 "reciters/saad-al-ghamdi/ad-duha": {
 "d": "2026-12-25",
-"h": "f7839494e18027ea"
+"h": "6519ef60b5833bae"
 },
 "reciters/saad-al-ghamdi/al-baqarah": {
 "d": "2026-12-25",
-"h": "667d37c97d22ac30"
+"h": "d05e0288124594bd"
 },
 "reciters/saad-al-ghamdi/al-falaq": {
 "d": "2026-12-25",
-"h": "c0f168e356436faf"
+"h": "bd715b1e7b59c90f"
 },
 "reciters/saad-al-ghamdi/al-ikhlas": {
 "d": "2026-12-25",
-"h": "aa8528dda37cd3ed"
+"h": "cfe79af3a9bc105c"
 },
 "reciters/saad-al-ghamdi/al-kahf": {
 "d": "2026-12-25",
-"h": "af40390b11a7085b"
+"h": "5f1b8aa068b2dd57"
 },
 "reciters/saad-al-ghamdi/al-mulk": {
 "d": "2026-12-25",
-"h": "e77320d100329768"
+"h": "66ffbe17005da2e7"
 },
 "reciters/saad-al-ghamdi/al-qadr": {
 "d": "2026-12-25",
-"h": "6d943351586e35f3"
+"h": "8e0301a908649946"
 },
 "reciters/saad-al-ghamdi/an-nas": {
 "d": "2026-12-25",
-"h": "503035712a4309df"
+"h": "ec1fd41bd3db31ad"
 },
 "reciters/saad-al-ghamdi/ar-rahman": {
 "d": "2026-12-25",
-"h": "dcb644aba22670d4"
+"h": "eafc54d20cf8d324"
 },
 "reciters/saad-al-ghamdi/ash-sharh": {
 "d": "2026-12-25",
-"h": "a1c80e2c112862e7"
+"h": "28c40f2f173eea80"
 },
 "reciters/saad-al-ghamdi/ya-sin": {
 "d": "2026-12-25",
-"h": "ae91fa08329f65e5"
+"h": "8e6f1b0c5081834f"
 },
 "reciters/salah-al-budair": {
 "d": "2026-12-25",
-"h": "2a4b6d9ad339be8c"
+"h": "af64f5a41556d1b5"
 },
 "reciters/salah-al-budair/al-baqarah": {
 "d": "2026-12-25",
-"h": "8b85b7e671824219"
+"h": "57b1ce6d639c2406"
 },
 "reciters/salah-al-budair/al-kahf": {
 "d": "2026-12-25",
-"h": "4d28b2898fa93256"
+"h": "0698c25799e4c038"
 },
 "reciters/salah-al-budair/al-waqiah": {
 "d": "2026-12-25",
-"h": "c0ec4a63d3061c19"
+"h": "10c8dcff648b2852"
 },
 "reciters/salah-al-budair/ya-sin": {
 "d": "2026-12-25",
-"h": "8df7501014623fbc"
+"h": "3f24922880654659"
 },
 "reciters/saud-al-shuraim": {
 "d": "2026-12-25",
-"h": "06fda6b5d2844a07"
+"h": "33b249fa2821a4fe"
 },
 "reciters/saud-al-shuraim/al-baqarah": {
 "d": "2026-12-25",
-"h": "951c48e8a99286cb"
+"h": "a9252ed59b1b9ae8"
 },
 "reciters/saud-al-shuraim/al-kahf": {
 "d": "2026-12-25",
-"h": "82d66d025736ff2b"
+"h": "8fc051f6802b6693"
 },
 "reciters/saud-al-shuraim/al-mulk": {
 "d": "2026-12-25",
-"h": "b8132ba3267af7a8"
+"h": "7fbd0531a11356c3"
 },
 "reciters/saud-al-shuraim/ya-sin": {
 "d": "2026-12-25",
-"h": "908504dc56e902da"
+"h": "a36c1d78ab89585f"
 },
 "reciters/shaban-al-sayyad": {
 "d": "2026-12-25",
-"h": "65f147cfbd84fbf8"
+"h": "957451dfe29aaa57"
 },
 "reciters/shaban-al-sayyad/al-baqarah": {
 "d": "2026-12-25",
-"h": "4259accb593b54ff"
+"h": "9e5714afcfa96bb7"
 },
 "reciters/shaban-al-sayyad/al-mulk": {
 "d": "2026-12-25",
-"h": "d00da6e61f00d5c5"
+"h": "716d37ad53d5e397"
 },
 "reciters/shaban-al-sayyad/maryam": {
 "d": "2026-12-25",
-"h": "178f646d2d652940"
+"h": "46a59a2348c57466"
 },
 "reciters/shaban-al-sayyad/ya-sin": {
 "d": "2026-12-25",
-"h": "216acaad6890b091"
+"h": "ed230db206d15f64"
 },
 "reciters/tawfeeq-al-sayegh": {
 "d": "2026-12-25",
-"h": "d473df9ab55fec5a"
+"h": "7cfbd71e2e788410"
 },
 "reciters/tawfeeq-al-sayegh/al-baqarah": {
 "d": "2026-12-25",
-"h": "50a103ff63b00677"
+"h": "80fcf4d05d21d3ee"
 },
 "reciters/tawfeeq-al-sayegh/al-kahf": {
 "d": "2026-12-25",
-"h": "55a64d10396aa491"
+"h": "3228174908316911"
 },
 "reciters/tawfeeq-al-sayegh/al-mulk": {
 "d": "2026-12-25",
-"h": "a7b4d5b1b9a8ac2b"
+"h": "22ff530e4e7616dd"
 },
 "reciters/tawfeeq-al-sayegh/ya-sin": {
 "d": "2026-12-25",
-"h": "17aab4df00bc82b4"
+"h": "22c1bfef130b1bd7"
 },
 "reciters/yasser-al-dosari": {
 "d": "2026-12-25",
-"h": "90d9109a31e4676f"
+"h": "53cb26a38d36deaa"
 },
 "reciters/yasser-al-dosari/ad-duha": {
 "d": "2026-12-25",
-"h": "e9cf9a1257f6710f"
+"h": "614c0359b23093a9"
 },
 "reciters/yasser-al-dosari/al-falaq": {
 "d": "2026-12-25",
-"h": "f74be1e2bb4d200d"
+"h": "d2ff7d27b282eaea"
 },
 "reciters/yasser-al-dosari/al-ikhlas": {
 "d": "2026-12-25",
-"h": "b52e13953a55963e"
+"h": "34e5abf8b371b701"
 },
 "reciters/yasser-al-dosari/al-kahf": {
 "d": "2026-12-25",
-"h": "0786406bf447f077"
+"h": "8f0164cb63ef35a7"
 },
 "reciters/yasser-al-dosari/al-mulk": {
 "d": "2026-12-25",
-"h": "871bd33814bf88fa"
+"h": "1b1d87a92d34f00c"
 },
 "reciters/yasser-al-dosari/al-qadr": {
 "d": "2026-12-25",
-"h": "377e692a4b2d8f7f"
+"h": "b3b6cf419acd5d1c"
 },
 "reciters/yasser-al-dosari/an-nas": {
 "d": "2026-12-25",
-"h": "d5e0bab6c6ed3b4f"
+"h": "7f5a9c46392a2850"
 },
 "reciters/yasser-al-dosari/ash-sharh": {
 "d": "2026-12-25",
-"h": "2d46786f7b88d1a9"
+"h": "e977dbc274a83f71"
 },
 "reciters/yasser-al-dosari/maryam": {
 "d": "2026-12-25",
-"h": "c87764cd37117ac4"
+"h": "e042d836fefca868"
 },
 "reciters/yasser-al-dosari/ya-sin": {
 "d": "2026-12-25",
-"h": "54c734771eff93c6"
+"h": "59e55fd656a77c14"
 },
 "ruqyah": {
 "d": "2026-12-25",
-"h": "e23f5d04407d4a2e"
+"h": "d89648eb7656bd39"
 },
 "sitemap": {
 "d": "2026-12-25",
-"h": "7dbb6bdc67609e93"
+"h": "a3bc4b8147766f18"
 },
 "sources": {
 "d": "2026-12-25",
-"h": "0369cf6aedf04ae1"
+"h": "e7d12da4bb5f50c9"
 },
 "surahs": {
 "d": "2026-12-25",
-"h": "65cb563aaec3a39c"
+"h": "ffe3b4f1d9d574ff"
 },
 "surahs/aal-e-imran": {
 "d": "2026-12-25",
-"h": "ca5cb3a326b7e345"
+"h": "660a1e38dc020d5b"
 },
 "surahs/abasa": {
 "d": "2026-12-25",
-"h": "4d57cad0a670e1e1"
+"h": "158ad82b25b6990d"
 },
 "surahs/ad-duha": {
 "d": "2026-12-25",
-"h": "bea78d3e1928750f"
+"h": "f8265ff8014bde07"
 },
 "surahs/ad-dukhan": {
 "d": "2026-12-25",
-"h": "604be7d14fa42327"
+"h": "142292e8b9edbc20"
 },
 "surahs/adh-dhariyat": {
 "d": "2026-12-25",
-"h": "e3aaf6924b5e1c9b"
+"h": "fa36c8d6a709c0e5"
 },
 "surahs/al-adiyat": {
 "d": "2026-12-25",
-"h": "14af34df021f6212"
+"h": "2d332c63577308c8"
 },
 "surahs/al-ahqaf": {
 "d": "2026-12-25",
-"h": "a64c52bc2cf1a091"
+"h": "6578a85a1a19aa04"
 },
 "surahs/al-ahzab": {
 "d": "2026-12-25",
-"h": "f186ba12569bc887"
+"h": "d9f5a958953425ac"
 },
 "surahs/al-ala": {
 "d": "2026-12-25",
-"h": "2dfcd67d202035bd"
+"h": "24d9e0c27ffa5e8f"
 },
 "surahs/al-alaq": {
 "d": "2026-12-25",
-"h": "2f969b4d083fa835"
+"h": "1a2282c3ea7c58fa"
 },
 "surahs/al-anam": {
 "d": "2026-12-25",
-"h": "66c59df2cd95c300"
+"h": "5b5846e5cec4bb8e"
 },
 "surahs/al-anbiya": {
 "d": "2026-12-25",
-"h": "02d8d775c5f19e12"
+"h": "cf8367a9e748dadb"
 },
 "surahs/al-anfal": {
 "d": "2026-12-25",
-"h": "b32978a22acf022f"
+"h": "67278c3c970e1804"
 },
 "surahs/al-ankabut": {
 "d": "2026-12-25",
-"h": "b200460bf107cd45"
+"h": "16b5c6448f770baa"
 },
 "surahs/al-araf": {
 "d": "2026-12-25",
-"h": "e2e818fc7215cab5"
+"h": "929397f21e7f83b9"
 },
 "surahs/al-asr": {
 "d": "2026-12-25",
-"h": "ffc71f0a037c251e"
+"h": "35f6ec7758131554"
 },
 "surahs/al-balad": {
 "d": "2026-12-25",
-"h": "01855b2551b80cbc"
+"h": "1549e91bc46501a3"
 },
 "surahs/al-baqarah": {
 "d": "2026-12-25",
-"h": "5fdecd1f47d85fb5"
+"h": "1cd03af90530d376"
 },
 "surahs/al-bayyinah": {
 "d": "2026-12-25",
-"h": "e5da8264b8ed9c21"
+"h": "5e863640cf3ad83f"
 },
 "surahs/al-buruj": {
 "d": "2026-12-25",
-"h": "934b60e9b987746f"
+"h": "a06336fa2fa48983"
 },
 "surahs/al-fajr": {
 "d": "2026-12-25",
-"h": "9f8a43fbd8de46b6"
+"h": "d392cb152c6cd7bf"
 },
 "surahs/al-falaq": {
 "d": "2026-12-25",
-"h": "eae57037dd49d98f"
+"h": "0d7b983e764d2f12"
 },
 "surahs/al-fath": {
 "d": "2026-12-25",
-"h": "8c71068e4039387a"
+"h": "c38b0d018b2dd9ae"
 },
 "surahs/al-fatiha": {
 "d": "2026-12-25",
-"h": "47c8020eede9d4e1"
+"h": "97016ffb72eace27"
 },
 "surahs/al-fil": {
 "d": "2026-12-25",
-"h": "88f8373968bf6526"
+"h": "3a2027277a00967f"
 },
 "surahs/al-furqan": {
 "d": "2026-12-25",
-"h": "f641b92f861faef8"
+"h": "b9ae928da4cc6e74"
 },
 "surahs/al-ghashiyah": {
 "d": "2026-12-25",
-"h": "936acb145459ef23"
+"h": "d10e8d22e7d95c1c"
 },
 "surahs/al-hadid": {
 "d": "2026-12-25",
-"h": "db5a65bccac82857"
+"h": "c96c3d45ab0e4160"
 },
 "surahs/al-hajj": {
 "d": "2026-12-25",
-"h": "39d06402a8bec4c5"
+"h": "a8695e8a8c407919"
 },
 "surahs/al-haqqah": {
 "d": "2026-12-25",
-"h": "3aa6d0463409a469"
+"h": "3a8737e0d26ce570"
 },
 "surahs/al-hashr": {
 "d": "2026-12-25",
-"h": "780d6350c21a2ffd"
+"h": "662b1f98ab266611"
 },
 "surahs/al-hijr": {
 "d": "2026-12-25",
-"h": "3f2512783673f5b3"
+"h": "7444dec78a357d0f"
 },
 "surahs/al-hujurat": {
 "d": "2026-12-25",
-"h": "398eb407b3dd027a"
+"h": "5b319b735219b07a"
 },
 "surahs/al-humazah": {
 "d": "2026-12-25",
-"h": "533e6cc1f5135db2"
+"h": "e451e235cf67170d"
 },
 "surahs/al-ikhlas": {
 "d": "2026-12-25",
-"h": "89fbe3d8b81821c0"
+"h": "eab7e09c7d1d9b20"
 },
 "surahs/al-infitar": {
 "d": "2026-12-25",
-"h": "1c75a5857042f0f8"
+"h": "0eb07760e49ef6bc"
 },
 "surahs/al-insan": {
 "d": "2026-12-25",
-"h": "8220abfe0a3170f3"
+"h": "4e446ed4417cda43"
 },
 "surahs/al-inshiqaq": {
 "d": "2026-12-25",
-"h": "3da023d5600ffbd3"
+"h": "7a720c9351198111"
 },
 "surahs/al-isra": {
 "d": "2026-12-25",
-"h": "119504d05f1c4adb"
+"h": "ad0c56ba89067749"
 },
 "surahs/al-jathiyah": {
 "d": "2026-12-25",
-"h": "2e9564966727ce3f"
+"h": "17f98501bba072b2"
 },
 "surahs/al-jinn": {
 "d": "2026-12-25",
-"h": "118b0ba4ac550060"
+"h": "61b744ae6901d7a6"
 },
 "surahs/al-jumuah": {
 "d": "2026-12-25",
-"h": "3d2dcb58d2d5a01b"
+"h": "fe697e356940a646"
 },
 "surahs/al-kafirun": {
 "d": "2026-12-25",
-"h": "31cff52a4d583ffd"
+"h": "12b67dfefec11d98"
 },
 "surahs/al-kahf": {
 "d": "2026-12-25",
-"h": "44258b23a2c7a969"
+"h": "63b8601ca31d95a1"
 },
 "surahs/al-kawthar": {
 "d": "2026-12-25",
-"h": "8c47c30af9af15ba"
+"h": "183ab5fe379e966f"
 },
 "surahs/al-layl": {
 "d": "2026-12-25",
-"h": "34c4632e1beebc1f"
+"h": "37fb89bea84567f6"
 },
 "surahs/al-maarij": {
 "d": "2026-12-25",
-"h": "f1f2257cd056dc73"
+"h": "eea59006ed93acf9"
 },
 "surahs/al-maidah": {
 "d": "2026-12-25",
-"h": "b24923fd957d54cf"
+"h": "f24f457381d7f217"
 },
 "surahs/al-masad": {
 "d": "2026-12-25",
-"h": "8adc3edf5c58a6f5"
+"h": "6a41d71fabf09bc9"
 },
 "surahs/al-maun": {
 "d": "2026-12-25",
-"h": "3f7e94d228923da7"
+"h": "aed430e1eecc6cf5"
 },
 "surahs/al-muddaththir": {
 "d": "2026-12-25",
-"h": "e51d1dcc7a826f99"
+"h": "5bd01e1468ca50bd"
 },
 "surahs/al-mujadila": {
 "d": "2026-12-25",
-"h": "35511d5403f165e2"
+"h": "d8fe96c4612f98cd"
 },
 "surahs/al-mulk": {
 "d": "2026-12-25",
-"h": "2c497d7e87e0c0c7"
+"h": "0ebeef5116f75d54"
 },
 "surahs/al-muminun": {
 "d": "2026-12-25",
-"h": "88c279c7b57bb17a"
+"h": "94c713468221a9ed"
 },
 "surahs/al-mumtahanah": {
 "d": "2026-12-25",
-"h": "33fe42149d98cd8a"
+"h": "dacf42513c3bc104"
 },
 "surahs/al-munafiqun": {
 "d": "2026-12-25",
-"h": "9e1631ab16e4ea6c"
+"h": "4dcc50d9f40f8c61"
 },
 "surahs/al-mursalat": {
 "d": "2026-12-25",
-"h": "8888f091c97af194"
+"h": "02f850cda63efd2f"
 },
 "surahs/al-mutaffifin": {
 "d": "2026-12-25",
-"h": "e76190eec58f71c4"
+"h": "df5a124dc8448eec"
 },
 "surahs/al-muzzammil": {
 "d": "2026-12-25",
-"h": "f5bcb9b2058389aa"
+"h": "4ef83ccd204daeab"
 },
 "surahs/al-qadr": {
 "d": "2026-12-25",
-"h": "aa3eea664759449d"
+"h": "4097c5ddb09f2dea"
 },
 "surahs/al-qalam": {
 "d": "2026-12-25",
-"h": "82724a5dea5aee6d"
+"h": "dc3abb8eae60a408"
 },
 "surahs/al-qamar": {
 "d": "2026-12-25",
-"h": "5a95878d8eee298f"
+"h": "8016dc693267ceb3"
 },
 "surahs/al-qariah": {
 "d": "2026-12-25",
-"h": "d61cb2fa8a574dbd"
+"h": "1cc1ad4a21eb657d"
 },
 "surahs/al-qasas": {
 "d": "2026-12-25",
-"h": "8b3f3afe0a9680be"
+"h": "8bbffc22740d95aa"
 },
 "surahs/al-qiyamah": {
 "d": "2026-12-25",
-"h": "d5aff378a731cea4"
+"h": "0d975b720b736470"
 },
 "surahs/al-waqiah": {
 "d": "2026-12-25",
-"h": "7b2afc91933a8355"
+"h": "2bf73e771aa792a1"
 },
 "surahs/an-naba": {
 "d": "2026-12-25",
-"h": "537d8d9f3a491733"
+"h": "7272241dc6f0e1a2"
 },
 "surahs/an-nahl": {
 "d": "2026-12-25",
-"h": "dd5c299e4adadbf8"
+"h": "387f83bdcfdddffb"
 },
 "surahs/an-najm": {
 "d": "2026-12-25",
-"h": "bcba40347288013c"
+"h": "2d898166b3143ff3"
 },
 "surahs/an-naml": {
 "d": "2026-12-25",
-"h": "6307f5e2a23d6712"
+"h": "129900604112594a"
 },
 "surahs/an-nas": {
 "d": "2026-12-25",
-"h": "aeab8262966fccdf"
+"h": "ce097e44f1cb8ac0"
 },
 "surahs/an-nasr": {
 "d": "2026-12-25",
-"h": "1d85505df973686d"
+"h": "d559144bd0205676"
 },
 "surahs/an-naziat": {
 "d": "2026-12-25",
-"h": "8b63bdd9187fd073"
+"h": "b4ab7659ab054f1d"
 },
 "surahs/an-nisa": {
 "d": "2026-12-25",
-"h": "89e924baaa57ea20"
+"h": "47a612c0b6b41599"
 },
 "surahs/an-nur": {
 "d": "2026-12-25",
-"h": "150ee27fd4e397a1"
+"h": "969deee6463fc385"
 },
 "surahs/ar-rad": {
 "d": "2026-12-25",
-"h": "980cd6e135da341d"
+"h": "07f3ff0daaa3b476"
 },
 "surahs/ar-rahman": {
 "d": "2026-12-25",
-"h": "c325afa55194783b"
+"h": "c72af8b68db29ce5"
 },
 "surahs/ar-rum": {
 "d": "2026-12-25",
-"h": "475ae3add779592e"
+"h": "a135573d0f6a9b65"
 },
 "surahs/as-saff": {
 "d": "2026-12-25",
-"h": "d77a7fb099761017"
+"h": "58c2aee49de466c5"
 },
 "surahs/as-saffat": {
 "d": "2026-12-25",
-"h": "986d7091dec9c857"
+"h": "2b95ee098d93a889"
 },
 "surahs/as-sajdah": {
 "d": "2026-12-25",
-"h": "9c70d37704508bd2"
+"h": "ed697d91b78d0a22"
 },
 "surahs/ash-shams": {
 "d": "2026-12-25",
-"h": "81d0111cf157a36b"
+"h": "6f9e42e8c5938a76"
 },
 "surahs/ash-sharh": {
 "d": "2026-12-25",
-"h": "bde94352057a1e3d"
+"h": "3490a85df169b0eb"
 },
 "surahs/ash-shuara": {
 "d": "2026-12-25",
-"h": "0a7a8853fc246751"
+"h": "94c1bee29653b228"
 },
 "surahs/ash-shura": {
 "d": "2026-12-25",
-"h": "7fb6d8044ec7cf00"
+"h": "b6652c1a3903c026"
 },
 "surahs/at-taghabun": {
 "d": "2026-12-25",
-"h": "1acaa693e127c091"
+"h": "3effacc79c6f278a"
 },
 "surahs/at-tahrim": {
 "d": "2026-12-25",
-"h": "7d37b2e36dc38dfd"
+"h": "10fe28be0b829edd"
 },
 "surahs/at-takathur": {
 "d": "2026-12-25",
-"h": "8d9ce1a7ec580273"
+"h": "27793c541a78444e"
 },
 "surahs/at-takwir": {
 "d": "2026-12-25",
-"h": "84d0dff8852ccc7c"
+"h": "a8d6845ab7158a4b"
 },
 "surahs/at-talaq": {
 "d": "2026-12-25",
-"h": "d4e49959af357a84"
+"h": "30cf5843e50c999e"
 },
 "surahs/at-tariq": {
 "d": "2026-12-25",
-"h": "9d17d1d5890d3178"
+"h": "f27966b5707d685d"
 },
 "surahs/at-tawba": {
 "d": "2026-12-25",
-"h": "885aed06c9be7b82"
+"h": "c8d55ffdaf9be90e"
 },
 "surahs/at-tin": {
 "d": "2026-12-25",
-"h": "9e8fc629ab36a92b"
+"h": "af85bfb69ea3fd27"
 },
 "surahs/at-tur": {
 "d": "2026-12-25",
-"h": "5e2229205fe457b7"
+"h": "981e2d1885f79922"
 },
 "surahs/az-zalzalah": {
 "d": "2026-12-25",
-"h": "6de64678fda4d157"
+"h": "779e8f767a582378"
 },
 "surahs/az-zukhruf": {
 "d": "2026-12-25",
-"h": "d8e519d95ff56b05"
+"h": "de34d5ac245ac200"
 },
 "surahs/az-zumar": {
 "d": "2026-12-25",
-"h": "e200f6506265eaf8"
+"h": "d21192739a64b815"
 },
 "surahs/fatir": {
 "d": "2026-12-25",
-"h": "eb93a12bc4ad19a2"
+"h": "998c1f6b2167d124"
 },
 "surahs/fussilat": {
 "d": "2026-12-25",
-"h": "64aab3b8057e82ee"
+"h": "f562cdfad44a35b8"
 },
 "surahs/ghafir": {
 "d": "2026-12-25",
-"h": "d9e383a5f27e7e4f"
+"h": "9fe3bd5ebc23cef0"
 },
 "surahs/hud": {
 "d": "2026-12-25",
-"h": "8fc4180c21b12a0a"
+"h": "e9184ae991af2912"
 },
 "surahs/ibrahim": {
 "d": "2026-12-25",
-"h": "91a2e2a45d2516b7"
+"h": "adef3183b555ee22"
 },
 "surahs/luqman": {
 "d": "2026-12-25",
-"h": "f6758eea60f16f6d"
+"h": "9ca35d9c906cae9d"
 },
 "surahs/maryam": {
 "d": "2026-12-25",
-"h": "9cef829c11eefdc4"
+"h": "4c03b0fc82960a57"
 },
 "surahs/muhammad": {
 "d": "2026-12-25",
-"h": "1f628c2b6d0fe8fd"
+"h": "5e37636a837c54aa"
 },
 "surahs/nuh": {
 "d": "2026-12-25",
-"h": "8ab8581337ba32fa"
+"h": "42ee6fd3be258b7c"
 },
 "surahs/qaf": {
 "d": "2026-12-25",
-"h": "96dbb1f05eed3ffb"
+"h": "be6bf4ad5e41dde3"
 },
 "surahs/quraysh": {
 "d": "2026-12-25",
-"h": "0a034374b5bc6f36"
+"h": "987021158c7a9fc6"
 },
 "surahs/saba": {
 "d": "2026-12-25",
-"h": "bf27c5abafd12cce"
+"h": "1067e9297a570784"
 },
 "surahs/sad": {
 "d": "2026-12-25",
-"h": "ce454f9e60647b5d"
+"h": "42a73fab9ff5422a"
 },
 "surahs/taha": {
 "d": "2026-12-25",
-"h": "64e8fb6c1336bdc6"
+"h": "726ff51bfa9cee58"
 },
 "surahs/ya-sin": {
 "d": "2026-12-25",
-"h": "bb9440dc893d84f7"
+"h": "38e1d1ffdcb0d204"
 },
 "surahs/yunus": {
 "d": "2026-12-25",
-"h": "1ae30819eec0153f"
+"h": "fd5bdb985d482f72"
 },
 "surahs/yusuf": {
 "d": "2026-12-25",
-"h": "52e0e918e243f67e"
+"h": "8a868bcb40d2f15a"
 },
 "tasbih": {
 "d": "2026-12-25",
-"h": "ebbf1426947f10fd"
+"h": "5425d47c8ad207d9"
 },
 "terms": {
 "d": "2026-12-25",
-"h": "0e3d4ad0b675005d"
+"h": "e72abe86275a4cf4"
 },
 "weekly-wird": {
 "d": "2026-12-25",
-"h": "890ab9fd9f03a209"
+"h": "0acaccd309eaa433"
 },
 "why-sakina": {
 "d": "2026-12-25",
-"h": "b609e202ed8b7757"
+"h": "c8a1923a0ea3b608"
 }
 }
