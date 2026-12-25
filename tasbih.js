@@ -80,7 +80,7 @@
         SEQ.map((x, i) => '<li data-s="' + i + '"><span>' + esc(i < 3 ? labelOf(x[0]) : L("تمام المئة", "Completing the hundred")) + "</span><small>" + num(x[2]) + "</small></li>").join("") +
       "</ol>" +
       '<button type="button" class="tb-big" id="tbTap" aria-label="">' +
-        '<svg class="tb-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="tb-track" cx="100" cy="100" r="88"/><circle class="tb-prog" cx="100" cy="100" r="88"/></svg>' +
+        '<svg class="tb-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="tb-track" cx="100" cy="100" r="88"/><circle class="tb-prog" cx="100" cy="100" r="88"/><g class="tb-beads">' + Array.from({ length: 33 }, (_, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / 33; return '<circle class="tb-bead" cx="' + (100 + 88 * Math.cos(a)).toFixed(2) + '" cy="' + (100 + 88 * Math.sin(a)).toFixed(2) + '" r="4.2"/>'; }).join("") + '</g></svg>' +
         '<span class="tb-core"><span class="tb-dhikr"></span><b class="tb-n">٠</b><small class="tb-goal"></small></span>' +
       "</button>" +
       '<p class="tb-hint">' + L("اضغط الدائرة أو مسافة لوحة المفاتيح مع كل ذكر", "Tap the circle, or press Space, with every dhikr") + "</p>" +
@@ -106,6 +106,7 @@
   const CIRC = 2 * Math.PI * 88;
   const prog = root.querySelector(".tb-prog");
   prog.style.strokeDasharray = CIRC.toFixed(1);
+  const beads = [...root.querySelectorAll(".tb-bead")];
 
   function buzz(pattern) {
     if (!S.vibrate) return;
@@ -122,6 +123,9 @@
     tapBtn.setAttribute("aria-label", labelOf(c.d) + L("، العدد ", ", count ") + (S.count || 0) + (c.t ? L(" من ", " of ") + c.t : ""));
     const frac = c.t ? Math.min(1, (S.count || 0) / c.t) : ((S.count || 0) % 33) / 33;
     prog.style.strokeDashoffset = (CIRC * (1 - frac)).toFixed(1);
+    /* Dec 25 (design plan: tasbih beads): 33 beads around the ring light up one by one; the newest one pops once. */
+    const lit = c.t ? Math.round(frac * 33) : (S.count || 0) % 33;
+    beads.forEach((b, i) => { const on = i < lit; if (on !== b.classList.contains("on")) { b.classList.toggle("on", on); b.classList.remove("pop"); if (on && i === lit - 1) { b.classList.add("pop"); } } });
     root.querySelectorAll("[data-p]").forEach(x =>
       x.setAttribute("aria-pressed", String(S.seq == null && PRESETS[+x.dataset.p][0] === S.dhikr)));
     root.querySelectorAll("[data-t]").forEach(x =>

@@ -64,3 +64,12 @@
 @media(prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .tb-custom input.tb-nudge{animation:tbNudge .28s ease 2;border-color:var(--gold)}}
 
 html[data-motion="reduce"] *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+
+/* Dec 25 (design plan: tasbih beads). The ring becomes a string of 33 beads: dim when waiting, gold once counted.
+   The newest bead pops once (a small overshoot on the bead, never on the numbers). Reduced motion: no pop. */
+.tb-prog{opacity:0}
+.tb-track{stroke-width:1.5!important;opacity:.6}
+.tb-bead{fill:var(--panel);stroke:var(--rule);stroke-width:1.2;transform-box:fill-box;transform-origin:center;transition:fill var(--t-ui,320ms) ease,stroke var(--t-ui,320ms) ease}
+.tb-bead.on{fill:var(--gold);stroke:color-mix(in srgb,var(--gold) 70%,#000)}
+@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .tb-bead.pop{animation:tbBead var(--t-ui,320ms) cubic-bezier(.34,1.56,.64,1)}}
+@keyframes tbBead{0%{transform:scale(1.9)}100%{transform:scale(1)}}
