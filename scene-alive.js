@@ -126,7 +126,7 @@
     if (!art) return false;
     var acts = sc.querySelector(".scene-acts"), nx = sc.querySelector(".scene-next") || sc.querySelector(".scene-cards");
     var w = sc.clientWidth, h = sc.clientHeight;
-    if (!acts || !nx || !w || !h || window.innerWidth > 760) { YH = 152; H = 86; DEPTH = 16; X0 = EN ? 70 : 330; X1 = EN ? 330 : 70; SK = 1; sc.classList.remove("arc-fit"); return false; }
+    if (!acts || !nx || !w || !h || window.innerWidth > 760) { YH = 152; H = 86; DEPTH = 16; X0 = EN ? 70 : 330; X1 = EN ? 330 : 70; SK = 1; sc.classList.remove("arc-fit"); sc.style.removeProperty("--hd"); return false; }
     var r = sc.getBoundingClientRect(), s = Math.max(w / 400, h / 260), ox = (w - 400 * s) / 2, oy = h - 260 * s;
     var top = acts.getBoundingClientRect().bottom - r.top, bot = nx.getBoundingClientRect().top - r.top;
     if (bot - top < 100) return false;
@@ -135,6 +135,9 @@
     var uy = function (py) { return (py - oy) / s; }, ux = function (px) { return (px - ox) / s; };
     YH = uy(bot - rad); H = YH - uy(top + rad); DEPTH = Math.min(10, (rad - 6) / s);
     var m = 30; X0 = ux(EN ? m : w - m); X1 = ux(EN ? w - m : m);
+    /* The hills start about 164 down the picture; when the band's horizon sits lower, the hills
+       move down with it, so the arc never runs behind them. */
+    sc.style.setProperty("--hd", Math.max(0, Math.round(YH + 4 - 164)) + "px");
     sc.classList.add("arc-fit"); return true;
   }
   var fitKey = "";
