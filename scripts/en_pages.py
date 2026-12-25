@@ -78,6 +78,7 @@ def en_header(shell: dict) -> str:
             '    <button class="icon-btn" id="themeBtn" aria-label="Switch dark and light mode"><svg viewBox="0 0 24 24" '
             'fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>'
             '</svg></button>\n'
+            '    <script src="/en-search.js?v={{v:/en-search.js}}" defer></script>\n'
             '  </div>\n'
             '</div></header>\n')
 
@@ -809,8 +810,8 @@ def hub_hello() -> str:
             '<span class="hub-note-by">Ahmed</span></a>'
             '<a class="hub-search" href="/en/surahs/"><span class="hub-search-ic"><svg viewBox="0 0 24 24" fill="none" '
             'stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/>'
-            '<path d="m20 20-3.5-3.5"/></svg></span><span class="hub-search-tx"><b>Find a surah or reciter…</b>'
-            '<small>All 114 surahs and more than 220 reciters</small></span></a></div></section>\n'
+            '<path d="m20 20-3.5-3.5"/></svg></span><span class="hub-search-tx"><b>Search Sakina…</b>'
+            '<small>Surahs, reciters, adhkar and prayer times</small></span></a></div></section>\n'
             + cities_json() + "\n")
 
 
@@ -1758,6 +1759,31 @@ def build_misc(ctx: Ctx) -> list[dict]:
                     '<script src="/en-home.js?v={{v:/en-home.js}}" defer></script>'],
         sitemap={"lastmod": WAVE_LASTMOD, "priority": "1.0"}))
     return pages
+
+
+def search_index(data: dict, registries: dict, pages: list[dict]) -> str:
+    """What the English search finds (Dec 25, his review: the English site had no search). Surahs
+    carry their number, English name and meaning and the Arabic name, so «kahf», «cave», «18» and
+    «الكهف» all find Al-Kahf; reciters carry both names; other sections go by their headings.
+    Reciter x surah pages and legal pages stay out, so the file stays small."""
+    ctx = Ctx(data, registries)
+    have = {p["path"] for p in pages}
+    out = []
+    for s in registries["surahs"]:
+        slug = s["slug"]
+        out.append({"k": "s", "n": s["number"], "t": "Surah " + ctx.sname(slug), "m": ctx.smeaning(slug),
+                    "a": s["name"], "v": s["verses"], "u": f"/en/surahs/{slug}/"})
+    for r in registries["reciters"]:
+        slug = r["slug"]
+        if f"en/reciters/{slug}" in have:
+            out.append({"k": "r", "t": ctx.rname(slug), "a": r["name"], "u": f"/en/reciters/{slug}/"})
+    skip = re.compile(r"^en/(surahs|reciters)/|^en/(privacy|terms|sitemap|contact|editorial-policy|sources)$|^en$")
+    for p in pages:
+        if skip.search(p["path"]):
+            continue
+        kind = "p" if p["path"].startswith("en/prayer-times/") else "d" if p["path"].startswith("en/adhkar/") else "g"
+        out.append({"k": kind, "t": p["og"]["title"], "u": "/" + p["path"] + "/"})
+    return json.dumps(out, ensure_ascii=False, separators=(",", ":"))
 
 
 def build(data: dict, registries: dict) -> list[dict]:

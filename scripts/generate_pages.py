@@ -1248,6 +1248,7 @@ def main() -> int:
     outputs.update({f"{p['path']}/index.html": render_page(p, shell, content) for p in en})
     stamp_lastmod(data, en, outputs, write=not check)
     outputs["sitemap.xml"] = render_sitemap(data, en)
+    outputs["en/search-index.json"] = en_pages.search_index(data, registries, en)
     # Slimming guard: reciter×surah pages must not regrow the generic FAQ,
     # the repeated fadl section, or lose the link to the surah hub.
     for rel, text in outputs.items():
