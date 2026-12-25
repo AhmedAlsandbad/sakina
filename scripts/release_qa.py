@@ -201,6 +201,27 @@ async def ttfa(browser, base):
     await run("/#quran", "[data-play-rec]", out["reciters"], 4)
     return out
 
+async def prayer_share_check(browser, base):
+    """Audit 182/183: a day after the page was built, with the times service unreachable, sharing must not
+    send the stale times, and a cancelled share must not count as a share."""
+    ctx = await browser.new_context(viewport={"width": 390, "height": 685})
+    await ctx.add_init_script(init_js("2027-01-03T10:00:00+04:00", "light") + """
+      window.__shared = []; window.__events = [];
+      navigator.share = d => { window.__shared.push(d.text || ''); return Promise.reject(Object.assign(new Error('x'), {name: 'AbortError'})); };
+      window.sakinaTrack = (n, p) => window.__events.push(n);""")
+    page = await ctx.new_page()
+    await page.route("**/api.aladhan.com/**", lambda r: r.abort())
+    try:
+        await page.goto(base + "/prayer-times/dubai/", wait_until="domcontentloaded"); await page.wait_for_timeout(3500)
+        await page.evaluate("() => { const b = document.getElementById('shareTimes'); b && b.click(); }"); await page.wait_for_timeout(800)
+        r = await page.evaluate("() => ({ shared: window.__shared, events: window.__events, status: (document.querySelector('#prayerStatus, .prayer-status') || {}).textContent || '' })")
+        r["stale_times_sent"] = any(":" in t and any(d in t for d in "٠١٢٣٤٥٦٧٨٩0123456789") for t in r["shared"])
+        r["counted_as_share"] = "share_resolved" in r["events"] or "prayer_share" in r["events"]
+    except Exception as e:
+        r = {"error": str(e)[:200]}
+    await ctx.close()
+    return r
+
 async def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--base", default="http://127.0.0.1:8000"); ap.add_argument("--out", default="qa-out"); ap.add_argument("--quick", action="store_true")
     a = ap.parse_args(); out = pathlib.Path(a.out); (out / "shots").mkdir(parents=True, exist_ok=True)
@@ -210,6 +231,7 @@ async def main():
         cr = await p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
         report["player"] = await player_checks(cr, a.base, out)
         report["ttfa"] = await ttfa(cr, a.base)
+        report["prayer_share"] = await prayer_share_check(cr, a.base)
         widths = WIDTHS if not a.quick else [(390, 685), (1440, 900)]
         pages = PAGES if not a.quick else ["/", "/#quran"]
         for (w, h) in widths:
@@ -250,7 +272,7 @@ async def main():
          "failed_loads": [f"{r.get('path')} {r.get('error')}" for r in allr if r.get("error")], "broken_links": report["links"]["broken_count"],
          "player": [{k: v for k, v in r.items() if k != "errors"} for r in report.get("player", {}).get("shots", [])],
          "persist": report.get("player", {}).get("persist"), "scene": report.get("player", {}).get("scene"),
-         "offline": [{k: r.get(k) for k in ("offline_title", "error")} for r in report.get("offline", [])], "one_voice": report.get("player", {}).get("one_voice"), "ttfa": report.get("ttfa")}
+         "offline": [{k: r.get(k) for k in ("offline_title", "error")} for r in report.get("offline", [])], "one_voice": report.get("player", {}).get("one_voice"), "ttfa": report.get("ttfa"), "prayer_share": report.get("prayer_share")}
     (out / "summary.json").write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(s, ensure_ascii=False, indent=1)[:6000])
     # contact sheets

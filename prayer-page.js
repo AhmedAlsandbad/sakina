@@ -86,7 +86,7 @@
   const GREG_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const method = () => (EN ? methodNameEn : methodName)[cfg.method];
   const cityName = EN ? (status.dataset.city || cfg.name) : cfg.name;
-  let timings = null, nextTimer = 0, loadedDate = "", loading = false;
+  let timings = null, nextTimer = 0, loadedDate = "", loading = false, summaryFor = "";
   let tomorrowFajr = null, tomorrowFor = "", tomorrowTryAt = 0;
   const nextDayStr = s => { const [d, m, y] = s.split("-").map(Number);
     const t = new Date(Date.UTC(y, m - 1, d + 1));
@@ -237,18 +237,23 @@
     else note.textContent = EN ? "This device has no compass; use the bearing above." : "لا بوصلة في هذا الجهاز؛ استخدم الدرجة أعلاه.";
     if (window.sakinaTrack) window.sakinaTrack("qibla_compass", { page_path: location.pathname });
   });
+  /* Share only today's times (audit 182): the summary goes out only when it was written for the
+     city's date today and nothing is loading; otherwise the share carries the city page alone, so
+     yesterday's times hidden after a failed refresh can never be sent. Each outcome has its own
+     event, and a cancelled share is not counted as a share (audit 183). */
   tools.querySelector("#shareTimes").addEventListener("click", async () => {
-    const text = summary && summary.textContent ? summary.textContent
-      : (EN ? "Prayer times in " + cityName : "مواقيت الصلاة في " + cfg.name);
-    const url = location.href.split("?")[0];
+    const fresh = summary && summary.textContent && !summary.hidden && summaryFor === cityDate() && !loading;
+    const text = fresh ? summary.textContent : (EN ? "Prayer times in " + cityName : "مواقيت الصلاة في " + cfg.name);
+    const url = location.href.split("?")[0], ev = n => window.sakinaTrack && window.sakinaTrack(n, { page_path: location.pathname, content: "prayer_times", with_times: !!fresh });
+    ev("share_opened");
     try {
-      if (navigator.share) await navigator.share({ title: document.title, text, url });
+      if (navigator.share) { await navigator.share({ title: document.title, text, url }); ev("share_resolved"); }
       else {
         await navigator.clipboard.writeText(text + "\n" + url);
         tools.querySelector("#ptNote").textContent = EN ? "Copied" : "تم النسخ";
+        ev("link_copied");
       }
-    } catch (err) { /* user dismissed the share sheet */ }
-    if (window.sakinaTrack) window.sakinaTrack("prayer_share", { page_path: location.pathname });
+    } catch (err) { ev(err && err.name === "AbortError" ? "share_cancelled" : "share_failed"); }
   });
 
   function usePrerendered() {
@@ -263,6 +268,7 @@
       if (lab && nm && lab.textContent !== nm) lab.textContent = nm;
     });
     loadedDate = times.dataset.date; tomorrowFajr = null; tomorrowFor = "";
+    summaryFor = loadedDate;  // the prerendered summary was written for this same date
     markNext();
     return true;
   }
@@ -270,6 +276,7 @@
   async function load() {
     if (loading) return;
     loading = true;
+    const shareBtn = tools.querySelector("#shareTimes"); if (shareBtn) shareBtn.disabled = true;
     const forDate = cityDate();
     status.textContent = EN ? "Loading prayer times…" : "جارٍ تحميل المواقيت…";
     times.innerHTML = "";
@@ -299,6 +306,7 @@
       timings = d.timings;
       loadedDate = forDate; tomorrowFajr = null; tomorrowFor = "";
       markNext();
+      if (summary) { summary.hidden = false; summaryFor = forDate; }
       if (summary) summary.textContent = EN
         ? `Prayer times in ${cityName} today${g ? `, ${g.day} ${GREG_EN[(+(g.month && g.month.number) || 0) - 1] || ""} ${g.year}` : ""}: `
           + prayers.map(([k, n]) => `${n} ${to12(d.timings[k])}`).join(", ") + "."
@@ -309,7 +317,7 @@
       else if (note && /تُحسب|تحسب|طريقة/.test(note.textContent)) note.textContent = `طريقة الحساب: ${methodName[cfg.method]}${cfg.school === 1 ? "، وتُحسب صلاة العصر بالمذهب الحنفي" : ""}. التاريخ الهجري بتقويم أم القرى. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي أو أذان المسجد القريب.`;
     } catch (e) {
       timings = null; hero.hidden = true;
-      if (summary) summary.hidden = true;  // yesterday's line would be wrong now
+      if (summary) { summary.hidden = true; summary.textContent = ""; summaryFor = ""; }  // yesterday's line would be wrong now
       status.textContent = EN ? "Couldn't load the prayer times right now." : "تعذّر تحميل المواقيت الآن.";
       times.innerHTML = EN ? '<div class="empty">Check your connection, then <button class="link-btn" id="prayerRetry" type="button">try again</button></div>'
         : '<div class="empty">تحقق من الاتصال ثم <button class="link-btn" id="prayerRetry" type="button">أعد المحاولة</button></div>';
@@ -317,6 +325,7 @@
       if (b) b.onclick = load;
     } finally {
       loading = false;
+      const shareBtn = tools.querySelector("#shareTimes"); if (shareBtn) shareBtn.disabled = false;
     }
   }
 
@@ -325,10 +334,13 @@
   const monthlyBox = document.getElementById("monthlyTimes");
   const monthlyDetails = monthlyBox && monthlyBox.closest("details");
   // Already in the HTML for this month (data-month is MM-YYYY in the city's time zone).
-  let monthlyLoaded = !!monthlyBox && monthlyBox.dataset.month === cityDate().slice(3);
+  /* the table remembers which month it shows (MM-YYYY), so a page left open into a new month
+     loads the new month when the section is opened or the page comes back (audit 184) */
+  let monthlyFor = monthlyBox && monthlyBox.dataset.month === cityDate().slice(3) ? monthlyBox.dataset.month : "";
   async function loadMonthly() {
-    if (monthlyLoaded || !monthlyBox) return;
-    monthlyLoaded = true;
+    const want = cityDate().slice(3);
+    if (!monthlyBox || monthlyFor === want) return;
+    monthlyFor = want;
     try {
       const [, mm, yy] = cityDate().split("-");
       const url = `https://api.aladhan.com/v1/calendar/${yy}/${+mm}?latitude=${cfg.lat}&longitude=${cfg.lng}&method=${cfg.method}&school=${cfg.school || 0}`;
@@ -347,12 +359,13 @@
       }).join("");
       monthlyBox.innerHTML = `<div class="monthly-wrap"><table class="monthly"><thead>${head}</thead><tbody>${rows}</tbody></table></div><p class="muted">${EN ? `Calculation method: ${method()}${cfg.school === 1 ? ", with Asr calculated by the Hanafi school" : ""}. Hijri dates use the Umm al-Qura calendar. Times may differ by a minute or two from the official local calendar.` : `طريقة الحساب: ${methodName[cfg.method]}${cfg.school === 1 ? "، وتُحسب صلاة العصر بالمذهب الحنفي" : ""}. التاريخ الهجري بتقويم أم القرى. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي المحلي.`}</p>`;
     } catch (e) {
-      monthlyLoaded = false;
+      monthlyFor = "";
       monthlyBox.innerHTML = EN ? '<p class="muted">Couldn\'t load this month\'s table right now. Close the section and open it again to retry.</p>'
         : '<p class="muted">تعذّر تحميل جدول الشهر الآن. أغلق القسم وافتحه للمحاولة مرة أخرى.</p>';
     }
   }
   if (monthlyDetails) monthlyDetails.addEventListener("toggle", () => { if (monthlyDetails.open) loadMonthly(); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && monthlyDetails && monthlyDetails.open) loadMonthly(); });
 
   if (!usePrerendered()) load();
 })();
