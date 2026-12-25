@@ -60,6 +60,11 @@
     ["Fajr", "الفجر"], ["Dhuhr", "الظهر"], ["Asr", "العصر"],
     ["Maghrib", "المغرب"], ["Isha", "العشاء"]
   ].map(([k, n]) => [k, EN ? k : n]);
+  // Dec 25: on Friday in the city's own time zone, the noon prayer is Jumu'ah (as on the home page).
+  try {
+    if (new Intl.DateTimeFormat("en-US", { timeZone: cfg.tz, weekday: "short" }).format(new Date()) === "Fri")
+      prayers[1][1] = EN ? "Jumu'ah" : "الجمعة";
+  } catch (e) {}
   const methodNameEn = { 16: "Dubai", 5: "Egyptian General Authority of Survey", 4: "Umm al-Qura", 10: "Qatar", 9: "Kuwait", 23: "Jordan Ministry of Awqaf", 3: "Muslim World League", 21: "Morocco", 19: "Algeria", 18: "Tunisia", 15: "Moonsighting Committee Worldwide", 2: "Islamic Society of North America (ISNA)", 12: "Union Organization Islamic de France", 13: "Diyanet, Turkey", 17: "JAKIM, Malaysia" };
   const methodName = { 16: "دبي", 5: "الهيئة المصرية العامة للمساحة", 4: "أم القرى", 10: "قطر", 9: "الكويت", 23: "وزارة الأوقاف الأردنية", 3: "رابطة العالم الإسلامي", 21: "المغرب", 19: "الجزائر", 18: "تونس", 15: "لجنة رؤية الهلال العالمية", 2: "ISNA", 12: "فرنسا", 13: "ديانت تركيا", 17: "JAKIM ماليزيا" };
 

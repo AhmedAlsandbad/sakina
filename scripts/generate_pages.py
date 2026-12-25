@@ -804,6 +804,15 @@ def add_cluster_content(main_html: str, page: dict, en: bool, content: dict) -> 
                          + "".join(links) + "</div></section>")
             else:
                 links = [f'<a href="/prayer-times/{c["slug"]}/">{esc(c["name"])}</a>' for c in nxt]
+                # Dec 25 (site pass): the page already has an «مدن أخرى» box; add the
+                # ring links into it instead of a second box with the same purpose.
+                head = '<h2>مدن أخرى</h2><div class="links">'
+                if head in main_html:
+                    i = main_html.index(head) + len(head)
+                    j = main_html.index("</div>", i)
+                    have = main_html[i:j]
+                    extra = "".join(a for a, c in zip(links, nxt) if f'/prayer-times/{c["slug"]}/' not in have)
+                    return main_html[:j] + extra + main_html[j:]
                 block = ('<section class="box cluster-links"><h2>مواقيت الصلاة في مدن أخرى</h2><div class="links">'
                          + "".join(links) + "</div></section>")
     elif seg == "radio/cairo":

@@ -2812,3 +2812,25 @@ html .fsn-strip .fsn-grade{margin-top:auto;font-size:.66rem;padding:2px 7px}
 html .fsn-strip .fsn-done{top:0;inset-inline-end:0}
 html .fsn-strip .fsn-done svg{width:24px;height:24px}
 @media (max-width:359px){html .fsn-strip .friday-sunan{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Dec 25 site pass (his ask: check every page with the skills). Content pages, prayer section.
+   City tiles: the city's name alone, three to a row; the full phrase stays for screen readers and search.
+   Next prayer: one quiet mark (ink frame + gold name), no gold glow, same language as the home timeline. */
+main.seo .grid:has(>a.card[href^="/prayer-times/"]){grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+main.seo .grid>a.card[href^="/prayer-times/"]{min-height:56px!important;padding:12px 8px!important;align-items:center!important;justify-content:center;text-align:center}
+main.seo .grid>a.card[href^="/prayer-times/"]::before,main.seo .grid>a.card[href^="/prayer-times/"]::after{display:none!important}
+main.seo .grid>a.card[href^="/prayer-times/"] b{font-size:.95rem;font-weight:600;line-height:1.35}
+@media (max-width:359px){main.seo .grid:has(>a.card[href^="/prayer-times/"]){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+main.seo .time.next{box-shadow:none!important;border:1.5px solid color-mix(in srgb,var(--ink) 55%,transparent)!important;background:var(--panel)!important}
+main.seo .time.next::after{display:none!important;animation:none!important}
+main.seo .time.next b,main.seo .time.next span:first-child{color:var(--gold)!important}
+/* Share row on content pages: secondary, so it sits as one quiet line of small outline buttons
+   under the main actions instead of a second row of big pills (one primary action per screen). */
+main.seo .seo-share{display:flex!important;flex-wrap:wrap;gap:8px!important;justify-content:flex-start!important;grid-template-columns:none!important;margin-block:8px!important}
+main.seo .seo-share .seo-share-btn{flex:0 0 auto!important;width:auto!important;min-height:40px!important;padding:0 16px!important;border-radius:999px!important;background:transparent!important;border:1px solid var(--rule)!important;box-shadow:none!important;color:var(--dim)!important;font-size:.85rem!important;font-weight:500!important;gap:8px}
+main.seo .seo-share .seo-share-btn svg{width:16px!important;height:16px!important;color:var(--dim)}
+/* Play buttons on content pages: the same calm green as «استمع مباشرًا» on the home page, flat, no gold glow
+   (plan: gold is for marks, not for every control). */
+main.seo .sp-btn{background:#1f6b4a!important;color:#fff!important;box-shadow:0 1px 2px rgba(0,0,0,.18)!important}
+:root:not([data-theme="light"]) main.seo .sp-btn{background:#2f8a62!important}
+@media (prefers-color-scheme:light){:root:not([data-theme]) main.seo .sp-btn{background:#1f6b4a!important}}

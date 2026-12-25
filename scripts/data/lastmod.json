@@ -2113,151 +2113,151 @@
 },
 "prayer-times": {
 "d": "2026-12-25",
-"h": "4968f45e027dca46"
+"h": "c705ab1a5a270afb"
 },
 "prayer-times/abu-dhabi": {
 "d": "2026-12-25",
-"h": "ca548f550a65e4d5"
+"h": "cec80cd577aaf81b"
 },
 "prayer-times/al-ain": {
 "d": "2026-12-25",
-"h": "5538e73aada3d47e"
+"h": "7e4fbd03e14e4031"
 },
 "prayer-times/alexandria": {
 "d": "2026-12-25",
-"h": "8603f44fd99c4834"
+"h": "de632c5048cf2a4d"
 },
 "prayer-times/algiers": {
 "d": "2026-12-25",
-"h": "01a0da9bbd1db8ae"
+"h": "a9481d5c0bab2c82"
 },
 "prayer-times/amman": {
 "d": "2026-12-25",
-"h": "0dcfd0f5bd435e6c"
+"h": "03cfc0157793db75"
 },
 "prayer-times/baghdad": {
 "d": "2026-12-25",
-"h": "1d69484e8adb885f"
+"h": "1ac117c5ebaef848"
 },
 "prayer-times/beirut": {
 "d": "2026-12-25",
-"h": "200a8a0fbf25ff1a"
+"h": "ae8a5ad6975c821f"
 },
 "prayer-times/cairo": {
 "d": "2026-12-25",
-"h": "beacb8fafb49eafb"
+"h": "f17c26d3273751a8"
 },
 "prayer-times/casablanca": {
 "d": "2026-12-25",
-"h": "6ce29600585f6452"
+"h": "705d425ffa192feb"
 },
 "prayer-times/damascus": {
 "d": "2026-12-25",
-"h": "891d209831438ff7"
+"h": "6caecbc3eab9c153"
 },
 "prayer-times/dammam": {
 "d": "2026-12-25",
-"h": "44ba932311688f09"
+"h": "501134d15c0d8577"
 },
 "prayer-times/doha": {
 "d": "2026-12-25",
-"h": "8bbda3270c236cca"
+"h": "9544c03fd72f0747"
 },
 "prayer-times/dubai": {
 "d": "2026-12-25",
-"h": "0a45d8f1640aaae0"
+"h": "c2cfc5305302a883"
 },
 "prayer-times/gaza": {
 "d": "2026-12-25",
-"h": "2a0f2e1700dd8409"
+"h": "84cb1af0e357481c"
 },
 "prayer-times/giza": {
 "d": "2026-12-25",
-"h": "5aa65950ce753293"
+"h": "a2da8031c245decd"
 },
 "prayer-times/istanbul": {
 "d": "2026-12-25",
-"h": "630059db4c42d7f9"
+"h": "afb3963ef5ea0c36"
 },
 "prayer-times/jeddah": {
 "d": "2026-12-25",
-"h": "43811c474a8fbd37"
+"h": "046ac1c8d71e151c"
 },
 "prayer-times/jerusalem": {
 "d": "2026-12-25",
-"h": "32d60d0fdd332f33"
+"h": "4ccc8a86731fdf0f"
 },
 "prayer-times/khartoum": {
 "d": "2026-12-25",
-"h": "0ab62006900a366a"
+"h": "61b6edf7aa762a65"
 },
 "prayer-times/kuala-lumpur": {
 "d": "2026-12-25",
-"h": "5b133ce612e20473"
+"h": "af06c2eca7b8e92b"
 },
 "prayer-times/kuwait-city": {
 "d": "2026-12-25",
-"h": "c46c77a98cc7d0f2"
+"h": "bd7452a80d4ac5fe"
 },
 "prayer-times/london": {
 "d": "2026-12-25",
-"h": "f12beee42297027b"
+"h": "8e58f4902a2a38a0"
 },
 "prayer-times/madinah": {
 "d": "2026-12-25",
-"h": "457880bea8f1820b"
+"h": "20e087b2844642bd"
 },
 "prayer-times/makkah": {
 "d": "2026-12-25",
-"h": "c12dbd5ac15c7d47"
+"h": "1dc301c06d725393"
 },
 "prayer-times/manama": {
 "d": "2026-12-25",
-"h": "d18efe8b7ab06d89"
+"h": "782068f55aa27934"
 },
 "prayer-times/mansoura": {
 "d": "2026-12-25",
-"h": "fbea68827a072c1d"
+"h": "11f778726aad01ec"
 },
 "prayer-times/muscat": {
 "d": "2026-12-25",
-"h": "bffe24e26d4291bf"
+"h": "d8daf6b15fe412b3"
 },
 "prayer-times/new-york": {
 "d": "2026-12-25",
-"h": "7a1cb3c47b2d5836"
+"h": "645ddf93c7bbbbdd"
 },
 "prayer-times/oran": {
 "d": "2026-12-25",
-"h": "ef7fbf08da47fd4b"
+"h": "4715b4a845a9a667"
 },
 "prayer-times/paris": {
 "d": "2026-12-25",
-"h": "e2e4a92d6851a971"
+"h": "0d2b842b21868d76"
 },
 "prayer-times/rabat": {
 "d": "2026-12-25",
-"h": "1f8a12ded60d98fe"
+"h": "4c15659d41e620d6"
 },
 "prayer-times/riyadh": {
 "d": "2026-12-25",
-"h": "6df055a97a1127ea"
+"h": "07ec04775cccb855"
 },
 "prayer-times/sharjah": {
 "d": "2026-12-25",
-"h": "e3bb4a341fca54ef"
+"h": "a1bdc39df7d9f2a9"
 },
 "prayer-times/tanta": {
 "d": "2026-12-25",
-"h": "94d6a55efb74b980"
+"h": "23b29e9fbf4329cb"
 },
 "prayer-times/toronto": {
 "d": "2026-12-25",
-"h": "96b8162046e06283"
+"h": "496bcd0db846d1e7"
 },
 "prayer-times/tunis": {
 "d": "2026-12-25",
-"h": "4031f15e58de1c84"
+"h": "943beeffbbe47e19"
 },
 "privacy": {
 "d": "2026-12-25",
