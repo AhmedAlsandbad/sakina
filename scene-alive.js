@@ -157,6 +157,39 @@
     for (var i = 0; i <= steps; i++) { var p = map(n0 + (n1 - n0) * i / steps); d += (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }
     return d;
   }
+  /* A sky that changes through the day like the real one (Dec 25, his ask: «الصبح طيور والشمس وشروق
+     وغروب ... كانها واقعيه»). The five fixed skies stay as the first paint; once the times are known
+     the colours move smoothly between them by the minute: night, the first light before Fajr, a pink
+     sunrise at Shurooq, a clear morning, a pale noon, warm Asr, a golden hour just before Maghrib, the
+     red of Maghrib, then dusk deepening into night. Birds are out most in the morning and fly home
+     at sunset; clouds thin out at night; the stars come out as dusk falls. */
+  var PAL = {
+    night: ["#0c1730", "#1b2c52", "#384870", "#f3e6c4", "#1c2745", "#141c34", "#0b1122", 1, .07, 0],
+    fajr: ["#26345a", "#7b6f9a", "#f0b98a", "#ffd9a8", "#4a4f6e", "#343a58", "#1f2440", .35, .35, .7],
+    rise: ["#3a4c7e", "#d98f86", "#ffc98f", "#ffcf8f", "#5d5a72", "#403f5a", "#26263e", .08, .5, 1],
+    morn: ["#3f73a6", "#7eaacd", "#e3d3ab", "#fff4cf", "#6f8f88", "#4e6e67", "#2e4a45", 0, .8, .9],
+    noon: ["#356a9c", "#6f9fc6", "#cfdde0", "#fffbe6", "#6c8b84", "#4b6a63", "#2c4742", 0, .9, .55],
+    asr: ["#5d5486", "#c98a5e", "#f2c47c", "#ffe2a3", "#7d5d4c", "#5b4136", "#3a2a24", 0, .7, .55],
+    gold: ["#4f4a80", "#d8875c", "#f7bf75", "#ffc98a", "#6e4c45", "#4e3532", "#2f2022", 0, .6, .9],
+    magh: ["#352a52", "#ad5568", "#f19b5c", "#ffb877", "#4d3047", "#35223b", "#1f1527", .25, .45, .9],
+    dusk: ["#1e2346", "#4a3a66", "#8a5a72", "#f3e6c4", "#2a2a48", "#1c1d36", "#10122a", .7, .2, 0]
+  };
+  var VARS = ["--s1", "--s2", "--s3", "--sun", "--h1", "--h2", "--h3", "--st", "--cl", "--bd"], tinted = false;
+  function hex(c) { return [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)]; }
+  function mixC(a, b, f) { var x = hex(a), y = hex(b); return "rgb(" + x.map(function (v, i) { return Math.round(v + (y[i] - v) * f); }).join(",") + ")"; }
+  function tint(n, F, R, D, A, M, I) {
+    if (sc.classList.contains("touring")) return;
+    var keys = [[F - 15, "night"], [F + 20, "fajr"], [R, "rise"], [R + 75, "morn"], [D, "noon"], [A, "asr"], [M - 25, "gold"], [M, "magh"], [M + (I - M) / 2, "dusk"], [I, "night"]];
+    for (var j = 1; j < keys.length; j++) if (keys[j][0] <= keys[j - 1][0]) keys[j][0] = keys[j - 1][0] + 1;
+    var a = keys[keys.length - 1], b = keys[0], f = 0;
+    if (n >= keys[0][0] && n < keys[keys.length - 1][0]) {
+      for (var i = 0; i < keys.length - 1; i++) if (n >= keys[i][0] && n < keys[i + 1][0]) { a = keys[i]; b = keys[i + 1]; f = (n - a[0]) / (b[0] - a[0]); break; }
+    } else { a = b = ["", "night"]; }
+    var pa = PAL[a[1]], pb = PAL[b[1]];
+    if (!tinted) { sc.classList.add("sky-now"); requestAnimationFrame(function () { requestAnimationFrame(function () { sc.classList.remove("sky-now"); }); }); tinted = true; }
+    VARS.forEach(function (v, k) { sc.style.setProperty(v, k < 7 ? mixC(pa[k], pb[k], f) : (pa[k] + (pb[k] - pa[k]) * f).toFixed(2)); });
+  }
+
   var ORDER = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
   var lastArc = "";
   function place() {
@@ -179,6 +212,7 @@
     sc.style.setProperty("--sx", Math.round(p[0] - cx) + "px");
     sc.style.setProperty("--sy", Math.round(p[1] - cy) + "px");
     sc.style.setProperty("--so", cx + "px " + cy + "px"); sc.style.setProperty("--sk", SK);
+    tint(n, F, R, T.Dhuhr != null ? T.Dhuhr : (R + M) / 2, T.Asr != null ? T.Asr : M - 150, M, I);
     buildArc(); if (!arc) return;
     arc.classList.toggle("night", night);
     /* Sunrise and sunset glow (Dec 25, his ask: the day should feel real): a warm light spreads
@@ -380,6 +414,15 @@
       c.style.animationDuration = (3.2 + rnd() * 4).toFixed(1) + "s"; c.style.animationDelay = (rnd() * 4).toFixed(1) + "s";
       g.appendChild(c);
     }
+  })();
+  /* A second, farther flock that crosses the other way, slower and smaller (it fades with the
+     same light as the first, so it's there in the morning and on the way home at sunset). */
+  (function moreBirds() {
+    var b = art && art.querySelector(".birds"); if (!b || art.querySelector(".birds.b2")) return;
+    var g = document.createElementNS(NS, "g"); g.setAttribute("class", "birds b2");
+    ["M0 0q2-2 4 0q2-2 4 0", "M10 -4q1.6-1.6 3.2 0q1.6-1.6 3.2 0", "M6 5q1.5-1.5 3 0q1.5-1.5 3 0", "M18 2q1.4-1.4 2.8 0q1.4-1.4 2.8 0"].forEach(function (d) {
+      var e = document.createElementNS(NS, "path"); e.setAttribute("d", d); g.appendChild(e); });
+    b.parentNode.insertBefore(g, b.nextSibling);
   })();
   function all() { waiting(); headline(); place(); ring(); ramadan(); }
   all(); buttons();

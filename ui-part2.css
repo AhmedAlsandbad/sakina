@@ -3077,3 +3077,11 @@ html .scene .scene-next{text-shadow:0 1px 2px rgba(6,10,24,.7),0 0 12px rgba(6,1
 }
 @media (max-width:760px){html .scene.arc-fit .scene-art .ly{translate:0 var(--hd,0px)}}
 html .scene .scene-art .sc-glow{pointer-events:none;transition:opacity 1.2s cubic-bezier(.33,1,.68,1);mix-blend-mode:screen}
+
+/* Day sky that moves by the minute (Dec 25, his ask «كانها واقعيه»): the first tint after load lands
+   at once, so the page doesn't shift colour while you look; later changes fade over 1.6s as before.
+   The far flock flies the other way, smaller and slower. */
+.scene.sky-now .scene-art :is(.sk1,.sk2,.sk3,.h1,.h2,.h3,.sun-disc,.sun-glow,.moon,.stars,.clouds,.birds){transition:none!important}
+.scene-art .birds.b2{stroke-width:.9;stroke-opacity:.55}
+@media(prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .scene-art .birds.b2{animation:scFly2 34s linear infinite;animation-delay:-14s}}
+@keyframes scFly2{0%{transform:translate(-40px,96px)}100%{transform:translate(440px,72px)}}
