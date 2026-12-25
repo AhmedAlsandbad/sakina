@@ -409,9 +409,9 @@
         let sp = b.querySelector(".st-count");
         if (!sp) { sp = document.createElement("span"); sp.className = "st-count"; const sm = b.querySelector("small"); if (sm) sm.after(sp); else b.appendChild(sp); }
         const n = counts && counts[b.dataset.st] || 0;
-        sp.hidden = !n; sp.textContent = n ? word(n) : "";
+        sp.hidden = n < 2; sp.textContent = n >= 2 ? word(n) : "";
       });
-      const t = $("#stTotal"); if (t) { t.hidden = !total; t.textContent = total ? "· " + word(total) : ""; }
+      const t = $("#stTotal"); if (t) { t.hidden = total < 2; t.textContent = total >= 2 ? "· " + word(total) : ""; }
     }
     function ping() {
       clearTimeout(timer);
