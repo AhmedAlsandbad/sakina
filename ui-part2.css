@@ -3477,10 +3477,11 @@ html .scene.arc-fit .scene-art .sun-glow{transform-box:fill-box;transform-origin
 .hub-find .hub-search-tx small{display:none}
 .hub-you{display:flex;flex-direction:column;margin:var(--s-2,16px) 0 0;border:1px solid var(--rule);border-radius:20px;background:var(--panel);overflow:hidden}
 .hub-you[hidden]{display:none}
-.hub-you>*{margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
-.hub-you>[hidden]{display:none!important}
-.hub-you>:not([hidden])~:not([hidden]){border-top:1px solid var(--rule)!important}
-.hub-you>#qdaysCard{padding:12px 16px!important}
+html body #v-radio>#hubYou>:is(#sakinaContinue,#resumeRead,#qdaysCard){margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;outline:0}
+html body #v-radio>#hubYou>:is(#sakinaContinue,#resumeRead,#qdaysCard)::before,html body #v-radio>#hubYou>:is(#sakinaContinue,#resumeRead,#qdaysCard)::after{display:none!important}
+html body #v-radio>#hubYou>[hidden]{display:none!important}
+html body #v-radio>#hubYou>:not([hidden])~:not([hidden]){border-top:1px solid var(--rule)!important}
+html body #v-radio>#hubYou>#qdaysCard{padding:12px 16px!important}
 /* Search results: Sakina's own pages (adhkar, prayer cities, tools) as a short list of links. */
 .qs-pages{display:grid;gap:8px;margin-bottom:var(--s-2,16px)}
 .qs-page{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:8px 16px;border:1px solid var(--rule);border-radius:14px;color:var(--ink);text-decoration:none}
