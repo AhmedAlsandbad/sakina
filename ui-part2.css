@@ -2853,3 +2853,6 @@ main.seo .box>p>a[href^="/#"]:only-child{display:inline-flex;align-items:center;
 main.seo .box:has(a[href="/#ruqyah"])>ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px;counter-reset:rq}
 main.seo .box:has(a[href="/#ruqyah"])>ul>li{counter-increment:rq;display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--rule);background:color-mix(in srgb,var(--panel) 70%,transparent)}
 main.seo .box:has(a[href="/#ruqyah"])>ul>li::before{content:counter(rq,arabic-indic);flex:none;width:28px;height:28px;border-radius:999px;display:grid;place-items:center;font-size:.85rem;font-weight:700;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+/* Reciter pages: the surah name and its line «سورة رقم …» ran together on one line; the line now sits under the name. */
+main.seo .card>a:has(>.surah-meta){display:flex!important;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+main.seo .card>a>.surah-meta{display:block!important;margin:0!important;font-size:.8rem!important;font-weight:400!important;color:var(--dim)!important}
