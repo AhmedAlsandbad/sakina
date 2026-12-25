@@ -80,7 +80,7 @@
         SEQ.map((x, i) => '<li data-s="' + i + '"><span>' + esc(i < 3 ? labelOf(x[0]) : L("تمام المئة", "Completing the hundred")) + "</span><small>" + num(x[2]) + "</small></li>").join("") +
       "</ol>" +
       '<button type="button" class="tb-big" id="tbTap" aria-label="">' +
-        '<svg class="tb-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="tb-track" cx="100" cy="100" r="88"/><circle class="tb-prog" cx="100" cy="100" r="88"/><g class="tb-beads">' + Array.from({ length: 33 }, (_, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / 33; return '<circle class="tb-bead" cx="' + (100 + 88 * Math.cos(a)).toFixed(2) + '" cy="' + (100 + 88 * Math.sin(a)).toFixed(2) + '" r="4.2"/>'; }).join("") + '</g></svg>' +
+        '<svg class="tb-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="tb-track" cx="100" cy="100" r="88"/><circle class="tb-prog" cx="100" cy="100" r="88"/><g class="tb-beads">' + Array.from({ length: 33 }, (_, i) => { const a = i * 2 * Math.PI / 33; /* the ring svg is turned -90deg in tasbih.css, so 0 is the top */ return '<circle class="tb-bead" cx="' + (100 + 88 * Math.cos(a)).toFixed(2) + '" cy="' + (100 + 88 * Math.sin(a)).toFixed(2) + '" r="4.2"/>'; }).join("") + '</g></svg>' +
         '<span class="tb-core"><span class="tb-dhikr"></span><b class="tb-n">٠</b><small class="tb-goal"></small></span>' +
       "</button>" +
       '<p class="tb-hint">' + L("اضغط الدائرة أو مسافة لوحة المفاتيح مع كل ذكر", "Tap the circle, or press Space, with every dhikr") + "</p>" +
