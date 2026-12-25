@@ -50,7 +50,7 @@
       return;
     }
     var core = document.createElement("script");
-    core.src = "/seo-core.js?v=cb6ff120";
+    core.src = "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@c75bbbef42222ac7f38e9a1dd0089615c7b84356/seo-core.js?v=cb6ff120";
     core.async = false;
     core.dataset.sakinaSeoCore = "1";
     core.onload = loadRuntime;
