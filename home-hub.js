@@ -122,6 +122,28 @@
     rr.insertAdjacentElement("afterend", el);
   })();
 
+  /* Dec 25, his audit («الصفحة الرئيسية مزدحمة»): what you were listening to, where you
+     stopped reading and your days with the Quran sit in one card instead of three, right under
+     the search. Nothing is removed; the three keep their ids, so the code that fills them is unchanged. */
+  (function yourQuran() {
+    var v = document.getElementById("v-radio"); if (!v || document.getElementById("hubYou")) return;
+    var EN = document.documentElement.lang === "en", ids = ["sakinaContinue", "resumeRead", "qdaysCard"];
+    var g = document.createElement("section");
+    g.id = "hubYou"; g.className = "hub-you"; g.setAttribute("aria-label", EN ? "Your Quran" : "وردك مع القرآن");
+    v.appendChild(g);
+    function pull() {
+      ids.forEach(function (id) { var e = document.getElementById(id); if (e && e.parentNode === v) g.appendChild(e); });
+      var want = ids.map(function (id) { return document.getElementById(id); }).filter(function (e) { return e && e.parentNode === g; });
+      var kids = Array.prototype.slice.call(g.children);
+      if (want.some(function (e, i) { return kids[i] !== e; })) want.forEach(function (e) { g.appendChild(e); });
+      var hide = !want.some(function (e) { return !e.hidden; });
+      if (g.hidden !== hide) g.hidden = hide;
+    }
+    pull();
+    new MutationObserver(pull).observe(v, { childList: true });
+    new MutationObserver(pull).observe(g, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+  })();
+
   /* Scene at the top of home (Dec 23, his pick from the Framer references):
      the sky follows the next prayer, and the glass cards mirror the next
      prayer (from the prayer bar) and the live radio (from the hero). */

@@ -3466,3 +3466,24 @@ html .scene.has-land .sc-bakhoor i{height:56px!important;bottom:18px!important}
    sky now runs up behind the header. */
 html .scene.arc-fit .scene-art .sun-glow{transform-box:fill-box;transform-origin:center;scale:.7}
 @media (max-width:760px){html .scene.has-land .scene-art .lanterns{display:none}}
+
+/* Dec 25, his audit («الصفحة الرئيسية مزدحمة»): under the scene, the search first as one quiet field,
+   then one card for your Quran (listening, reading, your days) instead of three stacked cards. */
+#v-radio>.hub-find{order:3;margin-top:var(--s-2,16px)!important}
+#v-radio>#hubYou{order:4}
+.hub-find .hub-search{min-height:52px;padding:6px 16px 6px 8px;gap:8px;border-radius:999px;box-shadow:none;background:var(--panel)}
+.hub-find .hub-search-ic{width:36px;height:36px;border-radius:50%;background:transparent}
+.hub-find .hub-search-tx b{font-weight:500;font-size:.95rem;color:var(--dim)}
+.hub-find .hub-search-tx small{display:none}
+.hub-you{display:flex;flex-direction:column;margin:var(--s-2,16px) 0 0;border:1px solid var(--rule);border-radius:20px;background:var(--panel);overflow:hidden}
+.hub-you[hidden]{display:none}
+.hub-you>*{margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+.hub-you>[hidden]{display:none!important}
+.hub-you>:not([hidden])~:not([hidden]){border-top:1px solid var(--rule)!important}
+.hub-you>#qdaysCard{padding:12px 16px!important}
+/* Search results: Sakina's own pages (adhkar, prayer cities, tools) as a short list of links. */
+.qs-pages{display:grid;gap:8px;margin-bottom:var(--s-2,16px)}
+.qs-page{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:8px 16px;border:1px solid var(--rule);border-radius:14px;color:var(--ink);text-decoration:none}
+.qs-page b{font-weight:600;font-size:.95rem}
+.qs-page small{flex:none;color:var(--dim);font-size:.75rem}
+.qs-page:hover,.qs-page:focus-visible{border-color:color-mix(in srgb,var(--gold) 55%,var(--rule))}

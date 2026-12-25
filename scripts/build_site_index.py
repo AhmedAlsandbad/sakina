@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""Small index of Sakina's own pages for the one search box (Dec 25, his audit:
+internal search only found surahs, reciters and ayahs). Titles come from each
+page's <h1>; a few hand keywords cover common words people type."""
+import json, re, pathlib
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+def h1(path):
+    s = path.read_text(encoding="utf-8")
+    m = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S)
+    return re.sub(r"<[^>]+>", "", m.group(1)).strip() if m else ""
+
+out = []
+for d in sorted((ROOT / "adhkar").iterdir()):
+    f = d / "index.html"
+    if d.is_dir() and f.exists():
+        t = re.sub(r"\s*(مكتوبة كاملة|مكتوبة|كاملة)\s*$", "", h1(f)).split(":")[0].strip()
+        if t: out.append({"t": t, "u": "/adhkar/%s/" % d.name, "k": "ذكر", "w": ""})
+for d in sorted((ROOT / "prayer-times").iterdir()):
+    f = d / "index.html"
+    if d.is_dir() and f.exists():
+        t = h1(f).replace("اليوم ", "").strip()
+        if t: out.append({"t": t, "u": "/prayer-times/%s/" % d.name, "k": "مواقيت", "w": "صلاه اذان"})
+FIXED = [
+    ("الأذكار اليومية", "/adhkar/", "ذكر", "اذكار ادعيه دعاء"),
+    ("الرقية الشرعية", "/ruqyah/", "رقية", "رقيه شرعيه عين حسد سحر"),
+    ("آية الكرسي", "/surahs/al-baqarah/#ayah-255", "آية", "الكرسي"),
+    ("خواتيم سورة البقرة", "/surahs/al-baqarah/#ayah-285", "آية", "اواخر البقره امن الرسول"),
+    ("مواقيت الصلاة", "/prayer-times/", "مواقيت", "صلاه اذان"),
+    ("اتجاه القبلة", "/#prayer", "أداة", "قبله بوصله"),
+    ("السبحة الإلكترونية", "/tasbih/", "أداة", "تسبيح عداد مسبحه"),
+    ("الورد الأسبوعي", "/weekly-wird/", "أداة", "ختمه ورد خطه"),
+    ("رمضان والإمساكية", "/ramadan/", "رمضان", "امساكيه سحور افطار صيام"),
+    ("إذاعات القرآن الكريم", "/radio/", "إذاعة", "اذاعه راديو بث مباشر"),
+    ("القرآن قبل النوم", "/quran-before-sleep/", "قرآن", "نوم الملك"),
+    ("اختبار الحفظ", "/memorization-quiz/", "أداة", "حفظ تسميع اختبار"),
+    ("تقدمي في القرآن", "/progress/", "أداة", "تقدم انجاز"),
+    ("المصحف المدني", "/mushaf/", "مصحف", "مصحف صفحات المدينه"),
+    ("ليه سكينة؟", "/why-sakina/", "سكينة", "عن الموقع"),
+]
+for t, u, k, w in FIXED:
+    out.append({"t": t, "u": u, "k": k, "w": w})
+(ROOT / "site-index.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+print(len(out), "entries")

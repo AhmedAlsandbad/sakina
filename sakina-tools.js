@@ -291,6 +291,22 @@
 
   var Search = (function () {
     var box, input, status, list, more, surahBox, hits = [], shown = 0, timer = 0, data = null, lastQ = "";
+    /* Sakina's own pages (adhkar, prayer cities, tools), from site-index.json built by
+       scripts/build_site_index.py. Every typed word must appear in the title or its keywords. */
+    var SITE = null, ALIAS = { "ياسين": 36, "يسن": 36, "تبارك": 67, "عم": 78, "عم يتساءلون": 78, "الحمد": 1, "ام الكتاب": 1, "قل هو الله احد": 112, "قل هو الله": 112, "بني اسرائيل": 17, "الدهر": 76, "المعوذتين": 113, "المعوذات": 113, "قل اعوذ برب الناس": 114, "قل اعوذ برب الفلق": 113 };
+    function loadSite() {
+      if (SITE) return; SITE = [];
+      fetch("/site-index.json").then(function (r) { return r.ok ? r.json() : []; }).then(function (d) {
+        SITE = (d || []).map(function (e) { e.n = normName(e.t + " " + (e.w || "")).replace(/(^| )ال/g, "$1"); return e; });
+        if (input && input.value.trim()) live();
+      }).catch(function () {});
+    }
+    function pages(nq) {
+      if (!SITE || !nq || nq.length < 2) return [];
+      var words = nq.split(" ").map(function (w) { return w.replace(/^ال(?=..)/, ""); }).filter(function (w) { return w.length > 1; });
+      if (!words.length) return [];
+      return SITE.filter(function (e) { return words.every(function (w) { return e.n.indexOf(w) >= 0; }); }).slice(0, 5);
+    }
     var normName = function (t) { return String(t || "").replace(/[\u064B-\u065F\u0670\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/^سوره\s+/, "").replace(/\s+/g, " ").trim(); };
     function live() {
       var q = input.value.trim(), view = $("#v-quran");
@@ -307,13 +323,18 @@
         var nm = names[i]; if (!nm) continue;
         if ((num && num === i) || (nq.length > 1 && normName(nm).indexOf(nq) === 0)) out.push(i);
       }
+      /* common names people type for a surah (Dec 25, his audit: search) */
+      var alias = ALIAS[nq]; if (q && alias && out.indexOf(alias) < 0) out.unshift(alias);
       if (q && out.length < 6 && nq.length > 2) for (var j = 1; j <= 114 && out.length < 6; j++) {
         if (names[j] && out.indexOf(j) < 0 && normName(names[j]).indexOf(nq) > 0) out.push(j);
       }
-      surahBox.hidden = !out.length;
-      surahBox.innerHTML = out.length ? '<div class="group-h">السور</div>' + out.map(function (n) {
+      var pg = pages(nq);
+      surahBox.hidden = !out.length && !pg.length;
+      surahBox.innerHTML = (pg.length ? '<div class="group-h">في سكينة</div><div class="qs-pages">' + pg.map(function (e) {
+        return '<a class="qs-page" href="' + esc(e.u) + '"><b>' + esc(e.t) + '</b><small>' + esc(e.k) + '</small></a>';
+      }).join("") + '</div>' : "") + (out.length ? '<div class="group-h">السور</div>' + out.map(function (n) {
         return '<div class="qs-surah"><span class="qs-num">' + ard(n) + '</span><b>سورة ' + esc(names[n]) + '</b><button type="button" class="chip" data-sq="listen" data-s="' + n + '">استمع</button><button type="button" class="chip" data-sq="read" data-s="' + n + '">اقرأ</button></div>';
-      }).join("") : "";
+      }).join("") : "");
     }
     function mount() {
       var view = $("#v-quran"), entry = view && ($(".mushaf-entry", view) || $("#qOpenMushaf", view));
@@ -324,7 +345,7 @@
          (the old reciter field is hidden and fed from here). */
       box = html("section", "qs qs-top");
       box.id = "ayahSearch"; box.setAttribute("aria-label", "البحث في القرآن: سورة أو قارئ أو آية");
-      box.innerHTML = '<div class="search">' + IC.search + '<input id="ayahQ" type="search" placeholder="ابحث عن سورة أو قارئ أو آية" autocomplete="off" enterkeyhint="search" aria-label="ابحث عن سورة أو قارئ أو آية" aria-describedby="ayahQStatus"></div><div class="qs-surahs" hidden></div>';
+      box.innerHTML = '<div class="search">' + IC.search + '<input id="ayahQ" type="search" placeholder="ابحث عن سورة أو قارئ أو آية أو ذكر" autocomplete="off" enterkeyhint="search" aria-label="ابحث عن سورة أو قارئ أو آية أو ذكر أو مدينة" aria-describedby="ayahQStatus"></div><div class="qs-surahs" hidden></div>';
       view.insertBefore(box, view.firstElementChild && view.firstElementChild.nextElementSibling);
       var hitsBox = html("section", "qs qs-hits");
       hitsBox.id = "ayahHits"; hitsBox.hidden = true; hitsBox.setAttribute("aria-label", "الآيات");
@@ -355,7 +376,7 @@
        found" note is re-checked whenever they change, and hides while any of them has results. */
     function otherHits() { return !surahBox.hidden || !!document.querySelector("#recList [data-rec], #recList [data-sura-search], #recList a.item"); }
     function syncEmpty() { var hb = $("#ayahHits"); if (hb && lastQ && !hits.length) hb.hidden = otherHits(); }
-    function prime() { try { app.loadQuranFont(); } catch (e) {} quran().then(function (d) { data = d; }).catch(function () {}); }
+    function prime() { loadSite(); try { app.loadQuranFont(); } catch (e) {} quran().then(function (d) { data = d; }).catch(function () {}); }
     function go() {
       var q = input.value.trim();
       if (q === lastQ) return; lastQ = q;
