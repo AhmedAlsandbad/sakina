@@ -3466,3 +3466,7 @@ html .scene.has-land .sc-bakhoor i{height:56px!important;bottom:18px!important}
    sky now runs up behind the header. */
 html .scene.arc-fit .scene-art .sun-glow{transform-box:fill-box;transform-origin:center;scale:.7}
 @media (max-width:760px){html .scene.has-land .scene-art .lanterns{display:none}}
+
+/* the sun disc and its glow show only while the sun is up (scene-alive.js sets --sv by the city's times) */
+html .scene:not(.touring) .scene-art .sun-disc{opacity:calc((1 - var(--mo,0)) * var(--sv,1));transition:opacity 1.2s ease}
+html .scene:not(.touring) .scene-art .sun-glow{opacity:calc((1 - var(--mo,0)) * .22 * var(--sv,1));transition:opacity 1.2s ease}
