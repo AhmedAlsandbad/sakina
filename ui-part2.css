@@ -3458,3 +3458,6 @@ html .scene.has-land .scene-cards::before{display:none}
 :root.sky-up.at-top[data-theme="light"] body:has(#v-radio:not([hidden])) header.top :is(.icon-btn,.lang-switch){background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,248,236,.28)!important;color:#fff3d6!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
 :root.sky-up.at-top[data-theme="light"] body:has(#v-radio:not([hidden])) header.top .logo .logo-wm{color:#f0cf86}
 :root.sky-up.at-top[data-theme="light"] body::before{background:transparent}
+html .scene.has-land .sc-bakhoor{inset:auto!important;left:calc(var(--bkx,60px) - 22px)!important;top:calc(var(--bky,300px) - 118px)!important;height:122px!important;z-index:1}
+html .scene.has-land .sc-bakhoor::after{width:22px!important;height:26px!important;margin-left:-11px!important}
+html .scene.has-land .sc-bakhoor i{height:70px!important;bottom:18px!important}
