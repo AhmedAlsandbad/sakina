@@ -188,7 +188,7 @@
       var t = {}; hp.querySelectorAll(".hp").forEach(function (el) { var m = /^(\d{1,2}):(\d{2})/.exec(el.dataset.t || ""); if (m) t[el.dataset.p] = +m[1] * 60 + +m[2]; });
       if (t.Maghrib == null) return;
       var d = new Date();
-      ls.set("sakina:sceneTimes", JSON.stringify({ d: d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(), t: t, j: de.dataset.jumuah || "" }));
+      ls.set("sakina:sceneTimes", JSON.stringify({ d: d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(), at: Date.now(), t: t, j: de.dataset.jumuah || "" }));
     };
     new MutationObserver(save).observe(hp, { subtree: true, attributes: true, attributeFilter: ["data-t"] });
     save();

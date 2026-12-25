@@ -169,7 +169,12 @@
     return fetch("/quran-text/" + p + ".json").then(function (r) {
       if (!r.ok) throw new Error(r.status);
       return r.json();
-    }).then(function (d) { cache[n] = d; return d; });
+    }).then(function (d) {
+      /* Tanzil prints the basmala at the start of ayah 1 of every surah but al-Fatiha and at-Tawbah;
+         in Hafs counting it isn't part of the ayah, so a question never shows it as such (audit Dec 25, M7). */
+      if (n !== 1 && n !== 9 && d && d.ayahs && d.ayahs[0]) d.ayahs[0] = d.ayahs[0].replace(/^بِسْمِ [^ ]+ [^ ]+ [^ ]+\s*/, "");
+      cache[n] = d; return d;
+    });
   }
   // Bounds: {fromS, fromA, toS, toA} with 1-based ayahs; custom = surah/juz.
   function boundsFor(scope, prefs) {

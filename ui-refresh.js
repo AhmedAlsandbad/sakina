@@ -22,15 +22,11 @@
     });
   }
 
+  /* Friday state comes from one place: the Islamic Friday that app-core.js and the first-paint
+     script work out from the city's prayer times (Thursday Maghrib to Friday Maghrib). This only
+     mirrors it as a body class; the card's words are app-core.js's (audit Dec 25, H3). */
   function syncFriday() {
-    const friday = new Date().getDay() === 5;
-    document.body.classList.toggle("sakina-friday", friday);
-    const card = $(".friday-card");
-    if (!card || !friday) return;
-    const label = $("#fridayLabel"), title = $("#fridayTitle"), hint = $("#fridayHint");
-    if (label) label.textContent = "رسالة الجمعة";
-    if (title) title.textContent = "جمعة مباركة";
-    if (hint) hint.textContent = "لا تنسَ قراءة سورة الكهف والصلاة على النبي ﷺ";
+    document.body.classList.toggle("sakina-friday", !!document.documentElement.dataset.jumuah);
   }
 
   /* Install card: only after a first recitation has played (a new visitor

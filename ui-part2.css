@@ -872,10 +872,6 @@ html[data-text="xl"]{font-size:117%}
    - The page-scroll fade is gentler and never touches the long surah text.
    - The player cover rises softly instead of flipping in 3D.
    - Moving between pages cross-fades where the browser supports it; the bottom bar stays put. */
-@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
-  html:not([data-motion="reduce"]) :is(.seo-content .box,.seo-content .grid>a,.discover-card,.station-fav){animation-name:reveal-soft;animation-range:entry 0% entry 40%}
-  html:not([data-motion="reduce"]) .seo-content .box:has(.surah-text,.surah-text-details,.quran){animation:none;opacity:1;transform:none}
-}}
 @keyframes reveal-soft{from{opacity:.001;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:no-preference){
   html:not([data-motion="reduce"]) #sheet.show .art-radio{animation:artRise .5s cubic-bezier(.2,.8,.2,1) both}
@@ -1185,7 +1181,7 @@ html #v-quran .rec-cell .rec-open .rec-open-tx{display:inline}
   html:not([data-motion="reduce"]) :is(.link-chip,.hub-act,.chip):active{transform:scale(.95)}
   /* reveal on scroll for browsers without scroll-driven animations (iPhone): js adds .rv, then .rv-in */
   html:not([data-motion="reduce"]) .rv{opacity:.001;transform:translateY(10px)}
-  html:not([data-motion="reduce"]) .rv.rv-in{opacity:1;transform:none;transition:opacity .45s cubic-bezier(.2,.7,.3,1),transform .45s cubic-bezier(.2,.7,.3,1);transition-delay:calc(min(var(--i,0),8) * 40ms)}
+  html:not([data-motion="reduce"]) .rv.rv-in{opacity:1;transform:none;transition:opacity .36s cubic-bezier(.2,.7,.3,1),transform .36s cubic-bezier(.2,.7,.3,1);transition-delay:calc(min(var(--i,0),6) * 60ms)}
   html:not([data-motion="reduce"]) .hub-rail.hub-open .hub-more{animation:recIn .34s cubic-bezier(.2,.7,.3,1) both}
 }
 .all-recs{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;margin:6px 0 14px;padding:12px 16px;border:1px solid var(--rule);border-radius:16px;background:var(--card,transparent);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;transition:border-color .2s,transform .16s var(--ease-out,ease-out)}
@@ -2659,3 +2655,13 @@ html[data-motion="reduce"] .fsh-panel,html[data-motion="reduce"] .fsh-back{trans
   html body:not(.mr-immersive) .mr-bar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;max-width:none}
   html body:not(.mr-immersive) .mr-bar>button{width:auto;max-width:none;min-width:0;flex:none;margin:0}
 }
+/* Mushaf first paint (audit Dec 25, H4): until mushaf.js has chosen the page, the static page-1 header and alt text stay invisible, so a link to al-Kahf never flashes al-Fatiha. */
+@media (scripting:enabled){html:not(.mr-ready) .mr-head>*,html:not(.mr-ready) .mr-foot{visibility:hidden}}
+#mrImg:not([src]){color:transparent}
+/* Audit Dec 25 (H2): the scroll-driven card reveal (app-feel.css) replayed in reverse on every scroll back
+   and left the bottom of each screen faded. It is switched off here; one IntersectionObserver reveal, once
+   per card, now runs in every browser (app-core.js and seo-core.js). */
+@supports (animation-timeline:view()){
+  html :is(.stations .station-fav,.discover-card,.sadaqa,.friday-card,.seo-content .box,.seo-content .grid>a){animation:none!important;animation-timeline:auto!important}
+}
+

@@ -2846,6 +2846,9 @@ async function loadPrayer(render) {
     PT = { t: today.data.timings, next: next?.data?.timings || null,
       tz: (selected.id === "geo" && selected.tz) || today.data.meta.timezone || cityTZ(selected),
       hijri: today.data.date.hijri, greg: today.data.date.readable, day };
+    /* One clock for the home screen: the hero date, the Friday state and the first paint all read this city's time zone (audit Dec 25, H3/H4). */
+    store.set("cityTz", PT.tz);
+    try { document.dispatchEvent(new CustomEvent("sakina:ptready", { detail: { tz: PT.tz } })); } catch (e) {}
     /* The qibla point is the city/device point we asked about, never the
        response meta (placeholder coordinates on the by-city endpoint). */
     if (isFinite(+selected.lat) && isFinite(+selected.lng)) store.set("prayerCoord", { id: selected.id, name: selected.name, lat: +selected.lat, lng: +selected.lng });
@@ -3114,11 +3117,11 @@ window.sakinaApp = {
 { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=f2da287a"; document.head.appendChild(l);
   const t = document.createElement("script"); t.src = "/sakina-tools.js?v=2eb7be5e"; t.async = true; document.head.appendChild(t); }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=7e9d2db2"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=0176690c"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=734dca9a"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */
-{ const m = document.createElement("script"); m.src = "/home-polish.js?v=48f63bea"; m.async = true; document.head.appendChild(m); }
+{ const m = document.createElement("script"); m.src = "/home-polish.js?v=1f356711"; m.async = true; document.head.appendChild(m); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
 { const s = document.createElement("script"); s.src = "/season.js?v=aeba36a5"; s.async = true; document.head.appendChild(s); }
 
@@ -3154,7 +3157,7 @@ document.addEventListener("click", e => {
    so nothing already on screen blinks, and nothing stays hidden if the observer never fires. */
 (function revealOnScroll() {
   const de = document.documentElement;
-  if (!("IntersectionObserver" in window) || (window.CSS && CSS.supports && CSS.supports("animation-timeline: view()"))) return;
+  if (!("IntersectionObserver" in window)) return; /* every browser now, once per card (audit Dec 25, H2) */
   if (de.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const SEL = "#stations .station-fav, .hub-row, .hub-rail>.hub-rec, .discover-card, .sadaqa, .friday-card, .home-section, .seo-content .box, .seo-content .grid>a, .rec-card, .ayah-day, .season-card";
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("rv-in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
