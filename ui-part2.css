@@ -3054,3 +3054,24 @@ html .scene .hub-prayers .hp.past b,html .scene .hub-prayers .hp.past span{opaci
 html .scene .hub-prayers .hp.past{opacity:.66}
 /* The moon can rise behind the next-prayer line: a soft shadow keeps the words clear over it. */
 html .scene .scene-next{text-shadow:0 1px 2px rgba(6,10,24,.7),0 0 12px rgba(6,10,24,.55)}
+
+/* Dec 25 (his iPhone at 20:23): on phones the sun's arc has its own band of sky under the buttons,
+   so the headline and buttons never sit on it and the moon is always in view. The sky grows taller
+   for it. Sun and moon are drawn a little smaller on the arc (the script sets --sk and --so). */
+@media (max-width:760px){
+  html .scene .scene-acts{margin-bottom:clamp(150px,40vw,180px)}
+  html .scene.arc-fit:not(.touring)[style*="--sx"] .scene-art .sun{transform:translate(calc(var(--sx) + var(--px,0) * -4px),calc(var(--sy) + var(--py,0) * -10px)) scale(var(--sk,1));transform-origin:var(--so,96px 132px)}
+}
+/* At night the sky also runs up behind the header and the basmala; the header is clear at the top of
+   the page and gets its own background back once the page scrolls. */
+@media (max-width:760px){
+  :root[data-theme="dark"].sky-up #v-radio .hub>#hubScene{margin-top:calc(-1 * var(--pull))!important;padding-top:calc(var(--pull) + 20px)!important}
+  :root[data-theme="dark"].sky-up .radio-basmala{position:relative;z-index:2}
+  :root[data-theme="dark"].sky-up.at-top body:has(#v-radio:not([hidden])) header.top{background:transparent!important;border-bottom-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  :root.sky-up header.top{transition:background-color .3s cubic-bezier(.33,1,.68,1),border-color .3s}
+}
+@media (max-width:760px) and (prefers-color-scheme:dark){
+  :root:not([data-theme]).sky-up #v-radio .hub>#hubScene{margin-top:calc(-1 * var(--pull))!important;padding-top:calc(var(--pull) + 20px)!important}
+  :root:not([data-theme]).sky-up .radio-basmala{position:relative;z-index:2}
+  :root:not([data-theme]).sky-up.at-top body:has(#v-radio:not([hidden])) header.top{background:transparent!important;border-bottom-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
