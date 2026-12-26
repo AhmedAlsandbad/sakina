@@ -3269,8 +3269,8 @@ header.top .icon-btn,header.top .lang-switch{-webkit-backdrop-filter:blur(10px) 
    swash in the accent colour, the letters in the main colour). Ideas only, our own drawing: the home
    headline and the Friday title are set in Aref Ruqaa 700, the gold word gets a hand-drawn gold swash
    under it with one dot, like the two-tone marks in the reference. Gold stays the only accent. */
-html .scene .scene-title{font-family:"Aref Ruqaa",var(--f-body);font-weight:700;font-size:clamp(2rem,9vw,3.1rem);line-height:1.5;letter-spacing:0;max-width:14ch}
-html .scene .scene-title em{position:relative;display:inline-block;font-family:"Aref Ruqaa",var(--f-display);font-weight:700;font-size:1.08em;color:#f6cf7e;padding-bottom:.08em}
+html .scene .scene-title{font-family:var(--f-body);font-weight:700;font-size:clamp(2rem,9vw,3.1rem);line-height:1.5;letter-spacing:0;max-width:14ch}
+html .scene .scene-title em{position:relative;display:inline-block;font-family:inherit;font-weight:700;font-size:1.08em;color:#f6cf7e;padding-bottom:.08em}
 html .scene .scene-title em::after{content:"";position:absolute;inset-inline:-6%;bottom:-.12em;height:.36em;background:#f6cf7e;opacity:.9;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 22'%3E%3Cpath d='M118 5c-6 9-22 14-46 14C46 19 22 16 4 11c14 2 34 3 52 2 26-1 46-4 62-8z'/%3E%3Cpath d='M10 12c-5-1-9 1-9 4s4 4 6 2c-3 0-4-2-2-3 2-1 4 0 5-3z'/%3E%3Ccircle cx='60' cy='4' r='2.2'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 22'%3E%3Cpath d='M118 5c-6 9-22 14-46 14C46 19 22 16 4 11c14 2 34 3 52 2 26-1 46-4 62-8z'/%3E%3Cpath d='M10 12c-5-1-9 1-9 4s4 4 6 2c-3 0-4-2-2-3 2-1 4 0 5-3z'/%3E%3Ccircle cx='60' cy='4' r='2.2'/%3E%3C/svg%3E") center/100% 100% no-repeat;transform-origin:right center}
 html[dir="ltr"] .scene .scene-title em::after,html:not([dir="rtl"]) .scene .scene-title em::after{transform:scaleX(-1)}
 @media(prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .scene .scene-title em::after{animation:swashIn .75s cubic-bezier(.33,1,.68,1) .35s both}}
@@ -3605,3 +3605,7 @@ html body #sheet.sk2 .sheet-row .vol-f[hidden],html body #sheet.sk2 .sheet-row:h
 html body .capsule #sleepBtn:has(#sleepTxt:empty){min-width:44px;width:44px;padding:0;justify-content:center}}
 /* mushaf opened on a given page: the header and range wait for the page's own names (no Al-Fatiha flash) */
 .mr-frame.mr-pending :is(#mrSurah,#mrJuz,#mrPageNo,#mrRange){visibility:hidden}
+
+/* the home headline paints at once in the body face at its final size, then takes Ruqaa when the face is ready (index.html adds html.ruqaa) */
+html.ruqaa .scene .scene-title,html.ruqaa .scene .scene-title em{font-family:"Aref Ruqaa",var(--f-body)}
+html.ruqaa[lang="en"] .scene .scene-title{font-family:var(--f-body)}
