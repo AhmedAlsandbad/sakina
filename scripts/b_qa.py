@@ -86,6 +86,19 @@ with sync_playwright() as p:
         out24["after-all"] = pg.evaluate("() => ({ pick: !document.getElementById('qPick').hidden, q: document.getElementById('recSearch').value, rows: document.querySelectorAll('#recList button, #recList a').length })")
         pg.screenshot(path=f"{out}/search-all.png")
         res["search24"] = out24
+        # the main search box while a reciter is open: results right under the box
+        top = {}
+        pg.evaluate("() => { const c = document.querySelector('#v-quran .rec-cell .rec-open'); if (c) c.click(); }"); pg.wait_for_timeout(1200)
+        for q in ("عبدالعزيز سحيم", "الكهف الحصري", "الحصري", "زززز"):
+            pg.fill("#ayahQ", q); pg.wait_for_timeout(1800)
+            top[q] = pg.evaluate("""() => { const box = document.getElementById('ayahSearch').getBoundingClientRect().bottom + scrollY;
+              const vis = e => e && e.offsetParent !== null && e.getBoundingClientRect().height > 0;
+              const cand = [...document.querySelectorAll('#ayahSearch .qs-surahs .qs-surah, #ayahSearch .qs-page, #ayahHits .qs-item, #recList button, #recList a, #radList button:not(.link-btn), #ayahHits .qs-status')].filter(vis);
+              const first = cand[0]; return { searching: document.getElementById('v-quran').classList.contains('q-searching'), n: cand.length,
+                firstTxt: first ? first.textContent.trim().slice(0, 60) : '', gap: first ? Math.round(first.getBoundingClientRect().top + scrollY - box) : null,
+                shelves: vis(document.getElementById('recShelves')), clips: vis(document.getElementById('hubClips')), openMushaf: vis(document.getElementById('qOpenMushaf')), reciterOpen: vis(document.getElementById('qReciter')) }; }""")
+            pg.screenshot(path=f"{out}/top-search-{len(top)}.png")
+        res["searchTop"] = top
     except Exception as e:
         res["bell-search-error"] = str(e)[:300]
     ctx.close()
@@ -124,6 +137,9 @@ for k, v in res.items():
             if not c["inside"] or c["touch"] or c["lines"] > 2: bad.append(k + ":" + c["name"])
     if k == "bell" and (v["after"]["bell"] != v["before"]["bell"] or v["otherTab"]["bell"] != v["before"]["bell"]): bad.append("bell-moved")
     if k == "search24" and (not v["عبدالعزيز سحيم"]["all"] or not v["after-all"]["pick"] or v["after-all"]["rows"] == 0): bad.append("search24")
+    if k == "searchTop":
+        for q, r in v.items():
+            if r["shelves"] or r["clips"] or r["openMushaf"] or r["reciterOpen"] or (r["gap"] is not None and r["gap"] > 260): bad.append("searchTop:" + q)
     if k.startswith("slot-"):
         if "كمّل" in v["later"][0] or "كمّل" in v["later"][4] or v["later"][3] != v["first"][3]: bad.append(k)
     if k.startswith("pray-"):

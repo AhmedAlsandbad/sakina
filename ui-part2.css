@@ -4089,3 +4089,27 @@ html .scene #scNextTx{text-shadow:0 1px 2px rgba(0,0,0,.25)!important}
 @keyframes lpHalo{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 @keyframes lpArrive{0%{transform:scale(1)}35%{transform:scale(1.3)}100%{transform:scale(1)}}
 @keyframes lpDraw{from{transform:scaleX(0)}}
+/* row 24 (his audit, Dec 26): while there is text in the Quran search, everything but the results steps aside, so the
+   matches (surahs, ayahs, reciters, stations) sit right under the box, even when a reciter or the reading tab was open. */
+html body #v-quran.q-searching :is(#qOpenMushaf,.mushaf-entry,.q-mode,#recFilters,#recShelves,#calmShelf,#allRecs,#hubClips,#continueCard,#qReading,#khatmaCard,#offlineCard,#qReciter,#shelfCredits){display:none!important}
+html body #v-quran.q-searching :is(#qAudio,#qPick){display:block!important}
+html body #v-quran.q-searching>.sh .seg{display:none!important}
+/* row 6 (his ask, Dec 26): a card with one button centres it; name cards carry the name once, in the site's calligraphic
+   face inside the arch (the plain line under it stays for screen readers only). */
+html body #v-quran :is(.rec-rail-cards,.calm-rail) .rec-cell .rec-acts:has(>:only-child){justify-content:center!important}
+html body #v-quran :is(.rec-rail-cards,.calm-rail) .rec-cell .rec-acts>:only-child{flex:0 1 auto!important;min-width:60%}
+html body .rec-cell>.rec-card .rec-art.typo .typo-mono.is-full,html body #v-quran .rec-cell>.rec-card .rec-art.typo .typo-mono.is-full,html body #recList .rec-cell>.rec-card .rec-art.typo .typo-mono.is-full{font-family:"Aref Ruqaa",var(--f-display2)!important;font-weight:700!important;line-height:1.5!important}
+html body .rec-cell>.rec-card:has(.rec-art.typo)>b{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
+
+/* the hour button stays blank (same size) until the city's times are known, so it never swaps in front of him */
+html body .scene .scene-acts .pill-ghost.pk-wait{visibility:hidden}
+html body #v-quran.q-searching{display:flex!important;flex-direction:column}
+html body #v-quran.q-searching>*{order:3}
+html body #v-quran.q-searching>.sh{order:0}
+html body #v-quran.q-searching>#ayahSearch{order:1}
+html body #v-quran.q-searching>#ayahHits{order:2}
+html body #v-quran.q-searching #radioListHeading :is(p,.chips,.rad-sort,#radFavOnly){display:none!important}
+html body #v-quran.q-searching .list-tools{display:none!important}
+html body #v-quran.q-searching #qPick:not(:has(#radList button:not(.link-btn))) #radioListHeading{display:none!important}
+html body .rec-cell>.rec-card .rec-art.typo .typo-mono.is-full,html body #v-quran .rec-cell>.rec-card .rec-art.typo .typo-mono.is-full{font-size:1.375rem!important}
+html body .rec-cell>.rec-card .rec-art.typo .typo-mono.is-full.is-long,html body #v-quran .rec-cell>.rec-card .rec-art.typo .typo-mono.is-full.is-long{font-size:1.1875rem!important}
