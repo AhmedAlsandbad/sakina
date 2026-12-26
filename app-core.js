@@ -580,6 +580,8 @@ function hlsAttach(url, epoch) {
 function load(fresh) {
   clearTimeout(P.stallT); P.want = true;
   const it = P.cur, epoch = playbackEpoch;
+  /* a station whose source is known to be off: say so at once instead of three failed tries (audit A1) */
+  if (it.down) { P.want = false; paint("idle"); toast("بث " + (it.title || "هذه الإذاعة") + " متوقف من مصدره حاليًا. اختر إذاعة أخرى."); return; }
   /* A surah the listener saved for offline plays from the device (sakina-tools.js). */
   const local = it.kind === "file" && window.sakinaTools && window.sakinaTools.offlineSrc ? window.sakinaTools.offlineSrc(it.url) : "";
   hlsDetach();
@@ -1161,7 +1163,7 @@ window.addEventListener("popstate", e => {
 /* Station emblem: the city's first letter (without «ال») in the gold seal on each card;
    scripts/prerender_stations.py applies the same rule to the pre-rendered cards. */
 const stEmblem = n => (n.startsWith("ال") && n.length > 3 ? n.slice(2) : n).slice(0, 1);
-const stationItem = s => ({ kind: "live", key: "st:" + s.id, title: s.full, sub: s.note, eyebrow: "بث مباشر · " + s.tag, url: s.url });
+const stationItem = s => ({ kind: "live", key: "st:" + s.id, title: s.full, sub: s.note, eyebrow: "بث مباشر · " + s.tag, url: s.url, down: !!s.down });
 let RADIOS = [], radShown = 12;
 const INIT = {};
 INIT.radio = () => {

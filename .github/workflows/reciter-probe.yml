@@ -15,7 +15,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Probe
-        run: mkdir -p out && python scripts/probe_reciters.py out/reciters.json
+        run: |
+          mkdir -p out && python scripts/probe_archive_items.py out/archive_items.json ahmed-kasab 002-1445-1 1446_20251219 001-1445-1 hamadsnan abdalmonaim_abdallmobdiae ahmed-tahoun_Quran || true
+          python scripts/probe_reciters.py out/reciters.json
       - name: Publish to branch qa-reciters
         if: always()
         run: |
