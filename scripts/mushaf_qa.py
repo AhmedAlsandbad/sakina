@@ -27,7 +27,7 @@ def open_reader(pg):
 TAP = "() => { const p = document.querySelector('#qReading .ayahPolygon[ayah=\"3\"]') || document.querySelector('#qReading .ayahPolygon'); p.dispatchEvent(new MouseEvent('click', { bubbles: true })); }"
 with sync_playwright() as p:
     b = p.chromium.launch()
-    sizes = [(375, 640), (390, 664), (393, 640), (430, 740), (844, 390), (1280, 800)]
+    sizes = [(320, 640), (375, 640), (390, 664), (393, 640), (430, 740), (844, 390), (1280, 800)]
     for w, h in sizes:
         for pg_n in (1, 2, 77, 604):
             mobile = w < 1000
@@ -35,7 +35,7 @@ with sync_playwright() as p:
             try:
                 open_reader(pg)
                 res[key + "-normal"] = pg.evaluate(PAGE)
-                if pg_n == 77 and w in (390, 1280): pg.screenshot(path=f"{out}/normal-{w}.png")
+                if pg_n == 77 and w in (320, 390, 1280): pg.screenshot(path=f"{out}/normal-{w}.png")
                 pg.evaluate("() => document.getElementById('readFocus').click()"); pg.wait_for_timeout(900)
                 res[key + "-full-ui"] = pg.evaluate(PAGE)
                 if pg_n == 77: pg.screenshot(path=f"{out}/full-ui-{w}x{h}.png")

@@ -4671,3 +4671,12 @@ html.read-focus .dz,html.read-focus .ayah-bar~.dz{display:none!important}
 .mx-pp[hidden]{display:none}
 .mx-pp svg{color:var(--gold);flex:none}
 .mx-pp span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60vw}
+/* Mushaf normal view (row 11): one row, surah list, previous and next surah, full screen. */
+html body #qReading .reading-controls #readingSurah{grid-column:1;grid-row:1}
+html body #qReading .reading-controls #readingPrev{grid-column:2;grid-row:1}
+html body #qReading .reading-controls #readingNext{grid-column:3;grid-row:1}
+html body #qReading .reading-controls #readFocus{grid-column:4;grid-row:1}
+@media (max-width:379px){html body #qReading .reading-controls #readFocus{width:44px;padding:0!important;justify-content:center}html body #qReading .reading-controls #readFocus>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+/* Mushaf full screen in Night (row 11): the page sits on the dark ground, so the drawn page is turned light on dark, as
+   in Tahajjud but brighter; without this the black script vanished on the dark page. */
+:root[data-theme="dark"].read-focus:not(.tahajjud) #qReading .mushaf-art{filter:invert(.9) sepia(.28) brightness(.96)}
