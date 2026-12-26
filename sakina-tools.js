@@ -305,7 +305,8 @@
       if (!SITE || !nq || nq.length < 2) return [];
       var words = nq.split(" ").map(function (w) { return w.replace(/^ال(?=..)/, ""); }).filter(function (w) { return w.length > 1; });
       if (!words.length) return [];
-      return SITE.filter(function (e) { return words.every(function (w) { return e.n.indexOf(w) >= 0; }); }).slice(0, 5);
+      /* row 29 (his audit): «يس» matched «باريس»; a typed word now has to start a word of the title or keywords */
+      return SITE.filter(function (e) { var tk = e.tk || (e.tk = e.n.split(" ")); return words.every(function (w) { return tk.some(function (t) { return t.indexOf(w) === 0; }); }); }).slice(0, 5);
     }
     var normName = function (t) { return String(t || "").replace(/[\u064B-\u065F\u0670\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/^سوره\s+/, "").replace(/\s+/g, " ").trim(); };
     function live() {
@@ -330,11 +331,11 @@
       }
       var pg = pages(nq);
       surahBox.hidden = !out.length && !pg.length;
-      surahBox.innerHTML = (pg.length ? '<div class="group-h">في سكينة</div><div class="qs-pages">' + pg.map(function (e) {
-        return '<a class="qs-page" href="' + esc(e.u) + '"><b>' + esc(e.t) + '</b><small>' + esc(e.k) + '</small></a>';
-      }).join("") + '</div>' : "") + (out.length ? '<div class="group-h">السور</div>' + out.map(function (n) {
+      surahBox.innerHTML = (out.length ? '<div class="group-h">السور</div>' + out.map(function (n) {
         return '<div class="qs-surah"><span class="qs-num">' + ard(n) + '</span><b>سورة ' + esc(names[n]) + '</b><button type="button" class="chip" data-sq="listen" data-s="' + n + '">استمع</button><button type="button" class="chip" data-sq="read" data-s="' + n + '">اقرأ</button></div>';
-      }).join("") : "");
+      }).join("") : "") + (pg.length ? '<div class="group-h">في سكينة</div><div class="qs-pages">' + pg.map(function (e) {
+        return '<a class="qs-page" href="' + esc(e.u) + '"><b>' + esc(e.t) + '</b><small>' + esc(e.k) + '</small></a>';
+      }).join("") + '</div>' : "");
     }
     function mount() {
       var view = $("#v-quran"), entry = view && ($(".mushaf-entry", view) || $("#qOpenMushaf", view));

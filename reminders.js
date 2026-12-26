@@ -262,7 +262,7 @@
     style.textContent = `
       .sakina-reminder-backdrop{position:fixed;z-index:100002;inset:0;background:rgba(2,11,9,.72);backdrop-filter:blur(5px);display:flex;align-items:flex-end;justify-content:center;padding:18px 12px calc(18px + env(safe-area-inset-bottom));font-family:"Readex Pro",system-ui,sans-serif}
       .sakina-reminder-card{--rm-line:color-mix(in srgb,var(--ink,#f2ead8) 30%,transparent);width:min(620px,100%);max-height:min(86vh,820px);overflow:auto;overscroll-behavior:contain;background:var(--panel,#0f2823);color:var(--ink,#f2ead8);border:1px solid color-mix(in srgb,var(--gold,#e0b45e) 45%,transparent);border-radius:24px;box-shadow:0 24px 80px rgba(0,0,0,.45);padding:20px 20px 0}
-      .sakina-reminder-head{display:flex;align-items:flex-start;gap:12px}.sakina-reminder-head img{width:48px;height:48px;border-radius:14px;background:#fff;padding:4px}.sakina-reminder-title{flex:1}.sakina-reminder-title h2{margin:0 0 4px;font-size:20px;color:var(--ink,#f2ead8)}.sakina-reminder-title p{margin:0;color:var(--dim,#a3b4aa);font-size:13px;line-height:1.7}
+      .sakina-reminder-card .sakina-reminder-head{display:flex;align-items:flex-start;gap:12px}.sakina-reminder-card .sakina-reminder-head img{width:48px;height:48px;border-radius:14px;background:#fff;padding:4px}.sakina-reminder-title{flex:1}.sakina-reminder-title h2{margin:0 0 4px;font-size:20px;color:var(--ink,#f2ead8)}.sakina-reminder-title p{margin:0;color:var(--dim,#a3b4aa);font-size:13px;line-height:1.7}
       .sakina-reminder-close{flex:none;width:40px;height:40px;display:grid;place-items:center;padding:0;border:1.5px solid var(--rm-line);border-radius:50%;background:var(--panel-2,#15332d);color:var(--ink,#f2ead8);cursor:pointer}.sakina-reminder-close svg{width:18px;height:18px}.sakina-reminder-close:hover{border-color:var(--gold,#e0b45e)}
       .sakina-reminder-card :focus-visible{outline:2px solid var(--gold,#e0b45e);outline-offset:2px}
       .sakina-reminder-section{margin-top:18px;padding-top:16px;border-top:1px solid var(--rule,#244a40)}.sakina-reminder-section h3{font-size:15px;margin:0 0 10px;color:var(--gold,#e0b45e)}
@@ -284,16 +284,16 @@
          screen (dvh), the title stays at the top, the buttons stay at the bottom above Safari's bar,
          the five prayers sit in one row. */
       .sakina-reminder-card{max-height:min(90vh,820px);max-height:min(90dvh,820px)}
-      .sakina-reminder-head{position:sticky;top:0;z-index:2;margin:-20px -20px 0;padding:16px 20px 12px;background:var(--panel,#0f2823);border-bottom:1px solid var(--rule,#244a40);align-items:center}
-      .sakina-reminder-head img{width:40px;height:40px;border-radius:12px}.sakina-reminder-close{width:44px;height:44px}
+      .sakina-reminder-card .sakina-reminder-head{position:sticky;top:0;z-index:2;margin:-20px -20px 0;padding:16px 20px 12px;background:var(--panel,#0f2823);border-bottom:1px solid var(--rule,#244a40);align-items:center}
+      .sakina-reminder-card .sakina-reminder-head img{width:40px;height:40px;border-radius:12px}.sakina-reminder-close{width:44px;height:44px}
       .sakina-reminder-field select{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:500}
       .sakina-reminder-checks{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px}
       .sakina-reminder-check{flex-direction:column;justify-content:center;gap:4px;min-height:64px;padding:8px 4px;text-align:center}
       .sakina-reminder-check span{font-size:13px;line-height:1.3}
       @media(max-width:520px){.sakina-reminder-backdrop{align-items:flex-end;padding:0!important}
         .sakina-reminder-card{width:100%;border-radius:24px 24px 0 0!important;border-bottom:0;max-height:92vh;max-height:92dvh;padding:16px 16px 0!important}
-        .sakina-reminder-head{margin:-16px -16px 0;padding:12px 16px 12px}
-        .sakina-reminder-head::before{content:"";position:absolute;top:6px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--rule,#244a40)}
+        .sakina-reminder-card .sakina-reminder-head{margin:-16px -16px 0;padding:12px 16px 12px}
+        .sakina-reminder-card .sakina-reminder-head::before{content:"";position:absolute;top:6px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--rule,#244a40)}
         .sakina-reminder-actions{margin-inline:-16px!important;padding:12px 16px calc(12px + env(safe-area-inset-bottom))!important}
         .sakina-reminder-checks{gap:6px}}
       @media(max-width:520px){.sakina-reminder-grid{grid-template-columns:1fr}.sakina-reminder-checks{grid-template-columns:repeat(2,minmax(0,1fr))}.sakina-reminder-card{padding:17px 17px 0;border-radius:21px}.sakina-reminder-actions{margin-inline:-17px;padding-inline:17px}.sakina-reminder-backdrop{padding:10px 8px calc(10px + env(safe-area-inset-bottom))}}
@@ -393,7 +393,7 @@
     el.innerHTML = `
       <div class="sakina-reminder-card">
         <div class="sakina-reminder-head">
-          <img src="/icon.svg?v=7" width="48" height="48" alt="">
+          <svg class="sk-wm" viewBox="0 0 1600 1280" width="56" height="45" aria-hidden="true" focusable="false"><use href="/logo-wordmark.svg?v=1#wm" width="1600" height="1280"/></svg>
           <div class="sakina-reminder-title"><h2>${T("تنبيهات الصلاة والأذكار", "Prayer and adhkar reminders")}</h2><p>${T("اختر ما تريد أن يذكّرك به سكينة على هذا الجهاز.", "Choose what Sakina reminds you about on this device.")}</p></div>
           <button type="button" class="sakina-reminder-close" aria-label="${T("إغلاق", "Close")}">${IC.close}</button>
         </div>

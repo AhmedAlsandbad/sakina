@@ -77,14 +77,17 @@
        when the last thing read was a specific ayah (tafsir or reading view),
        point the same link at that ayah instead. */
     var rr = document.getElementById("resumeRead"), last = store.get("lastRead", null);
+    /* Dec 26: the ribbon bookmark wins when it is newer than the auto-saved spot; the card then opens the ribbon's ayah. */
+    var marks = store.get("ayahMarks", []), rib = Array.isArray(marks) ? marks.find(function (x) { return x && x.k === "stop" && x.s && x.a; }) : null, byRib = false;
+    if (rib && (!last || !last.t || (rib.t || 0) > last.t)) { last = { s: rib.s, a: rib.a, t: rib.t }; byRib = true; }
     if (!rr || !last || !last.s || !last.a || !NAMES[last.s - 1]) return;
     /* Nothing real to continue (a surah opened at ayah 1, no reading past it): no card (his screenshots, Dec 24 and 25). */
     if (last.a <= 1) { var mp0 = store.get("mushafPage", 0); if (!(mp0 > 1)) rr.hidden = true; return; }
-    rr.href = "/?quran=read#quran"; try { localStorage.setItem("sakina:readAt", JSON.stringify({ s: last.s, a: last.a })); } catch (e) {}
+    rr.href = byRib ? "/surahs/" + (rib.slug || SLUGS[rib.s - 1]) + "/#ayah-" + rib.a : "/?quran=read#quran"; if (byRib) rr.dataset.rib = "1"; try { localStorage.setItem("sakina:readAt", JSON.stringify({ s: last.s, a: last.a })); } catch (e) {}
     var title = rr.querySelector(".rr-title"), meta = rr.querySelector(".rr-meta"), bar = rr.querySelector(".rr-bar i");
-    if (title) title.innerHTML = 'كمّل سورة ' + esc(NAMES[last.s - 1]) + ' من الآية ' + ard(last.a);
-    var kick = rr.querySelector(".rr-kicker"); if (kick) kick.textContent = "كمّل القراءة";
-    if (meta) meta.textContent = 'السورة ' + ard(last.s) + ' من ١١٤';
+    if (title) title.innerHTML = 'سورة ' + esc(NAMES[last.s - 1]);
+    var kick = rr.querySelector(".rr-kicker"); if (kick) kick.textContent = byRib ? "قراءة · من الشريطة" : "قراءة";
+    if (meta) meta.textContent = 'من الآية ' + ard(last.a);
     if (bar) bar.style.width = (last.s / 114 * 100).toFixed(1) + "%";
     rr.setAttribute("aria-label", "كمّل سورة " + NAMES[last.s - 1] + " من الآية " + ard(last.a));
     rr.hidden = false;
@@ -128,6 +131,7 @@
   /* Dec 26 (his ask): the ayah he marked with the reading pen, one tap away, as a line in the same card. */
   (function stopMarkLine() {
     var rr = document.getElementById("resumeRead"); if (!rr || document.getElementById("stopMark")) return;
+    if (rr.dataset.rib && !rr.hidden) return; /* the resume card already opens the ribbon's ayah */
     var list = store.get("ayahMarks", []); if (!Array.isArray(list)) return;
     var m = list.find(function (x) { return x && x.k === "stop"; }); if (!m || !m.s || !m.a || !NAMES[m.s - 1]) return;
     var a = document.createElement("a"); a.id = "stopMark"; a.className = "stop-mark";
@@ -220,7 +224,7 @@
         now.setAttribute("aria-label", (on ? "إيقاف " : "تشغيل ") + tx.textContent);
       }
       var busy = !on && document.documentElement.dataset.player === "loading" && btn && btn.getAttribute("aria-busy") === "true";
-      if (lt) lt.textContent = on ? "إيقاف الإذاعة" : busy ? "بيتصل…" : "استمع للإذاعة";
+      if (lt) lt.textContent = on ? "إيقاف الإذاعة" : busy ? "بيتصل…" : "شغّل الإذاعة";
       var slp = document.getElementById("sceneListen"); if (slp) slp.classList.toggle("loading", !!busy);
       var lsv = lt && lt.previousElementSibling; if (lsv && lsv.tagName.toLowerCase() === "svg") lsv.innerHTML = on ? '<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>' : '<path d="M7 5v14l11.5-7z"/>';
     }
@@ -259,9 +263,9 @@
       '<button type="button" data-tp="timer" aria-pressed="false">' + IC('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>') + '<span>مؤقت</span></button>';
     dial.insertAdjacentElement("afterend", panel);
     var air = document.createElement("div"); air.className = "on-air"; air.id = "onAir";
-    air.innerHTML = '<span class="oa-art" aria-hidden="true"></span><div class="oa-copy"><span class="oa-kick"><i class="oa-dot" aria-hidden="true"></i><b>على الهواء</b><span class="oa-count" hidden></span></span><span class="oa-title"></span><small class="oa-sub"></small></div><button type="button" class="oa-go">استمع مباشرًا</button>';
+    air.innerHTML = '<span class="oa-art" aria-hidden="true"></span><div class="oa-copy"><span class="oa-kick"><i class="oa-dot" aria-hidden="true"></i><b class="oa-state">المحطة المختارة</b><span class="oa-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="oa-count" hidden></span></span><span class="oa-title"></span><small class="oa-sub"></small></div><button type="button" class="oa-go">استمع مباشرًا</button>';
     var head = document.getElementById("stationsHeading"); (head || dial).insertAdjacentElement(head ? "afterend" : "beforebegin", air);
-    var focusCard = null, lastFocus = null, userTuned = false;
+    var focusCard = null, lastFocus = null, userTuned = false; var heard = {};
     row.addEventListener("pointerdown", function () { userTuned = true; }, { passive: true }); row.addEventListener("wheel", function () { userTuned = true; }, { passive: true });
     function nameOf(c) { var h = c && c.querySelector("h3"); return h ? h.textContent.trim() : ""; }
     function stOf(c) { var b = c && c.querySelector("[data-st]"); return b ? b.dataset.st : ""; }
@@ -273,15 +277,21 @@
       card = card ? card.closest(".station-fav") || card : focusCard;
       var b = card && (card.matches("[data-st]") ? card : card.querySelector("[data-st]"));
       var full = b && b.dataset.key && window.SAKINA && SAKINA.STATIONS ? (SAKINA.STATIONS.find(function (x) { return "st:" + x.id === b.dataset.key; }) || {}).full : "";
-      air.classList.toggle("live", !!on);
+      air.classList.toggle("live", !!on && ci.state === "playing");
       air.querySelector(".oa-title").textContent = full || nameOf(card) || "";
       var cnt = b && b.querySelector(".st-count"), txt = cnt && !cnt.hidden ? cnt.textContent.replace(/^\s*·\s*/, "") : "";
       var oc = air.querySelector(".oa-count"); oc.hidden = !txt; oc.textContent = txt;
-      air.querySelector(".oa-sub").textContent = on ? "بث مباشر الآن" : cued ? "جاهزة، اضغط استمع" : "اسحب المؤشر واختار المحطة";
-      /* audit A5: after a failed station the button says what the message asks for */
-      var err = ci.state === "error" && ck === "st:" + stOf(card);
-      if (err) air.querySelector(".oa-sub").textContent = "انقطع البث مؤقتًا";
-      var go = air.querySelector(".oa-go"); go.textContent = on ? "إيقاف" : err ? "إعادة المحاولة" : "استمع مباشرًا"; go.setAttribute("aria-pressed", String(!!on));
+      /* Dec 26 (his note «على الهواء مش مبين ايه شغال»): the streams carry no programme data, so the card says plainly
+         which station it is and what state it is in; the dot and the bars move only while sound is really playing. */
+      var mine = !!card && ck === "st:" + stOf(card), live = !!on && ci.state === "playing", err = ci.state === "error" && mine, load = !live && !err && mine && (ci.state === "loading" || !!on);
+      if (live) heard[ck] = 1;
+      var paused = !live && !err && !load && mine && !!heard[ck];
+      var state = live ? "live" : load ? "loading" : err ? "error" : paused ? "paused" : "idle";
+      air.dataset.state = state;
+      air.querySelector(".oa-state").textContent = { live: "على الهواء الآن", loading: "جارٍ الاتصال…", error: "انقطع البث", paused: "متوقفة مؤقتًا", idle: cued ? "جاهزة للتشغيل" : "المحطة المختارة" }[state];
+      oc.hidden = !txt || state !== "live";
+      air.querySelector(".oa-sub").textContent = { live: "تسمعها الآن بثًا مباشرًا", loading: "بنوصّل بالبث، لحظات", error: "تعذّر الوصول للبث، جرّب تاني", paused: "اضغط «كمّل» علشان ترجع للبث", idle: "اضغط «استمع» علشان تشغّلها" }[state];
+      var go = air.querySelector(".oa-go"); go.textContent = live ? "إيقاف" : load ? "إلغاء" : err ? "إعادة المحاولة" : paused ? "كمّل" : "استمع مباشرًا"; go.setAttribute("aria-pressed", String(live || load));
     }
     air.querySelector(".oa-go").addEventListener("click", function () {
       var on = playing(), ci = app.info(), ck = ci.item && ci.item.key || "", cued = !on && !userTuned && ck.indexOf("st:") === 0 ? ck.slice(3) : "", card = (on || cued) ? row.querySelector('[data-st="' + (on || cued) + '"]') : focusCard && focusCard.querySelector("[data-st]");
@@ -583,4 +593,4 @@
 })();
 
 /* Dec 24: the home scene, alive (headline by time, sun and moon by the clock, tilt, continue buttons, prayer ring). */
-(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=582a880d"; s.defer = true; document.head.appendChild(s); })();
+(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=62c70a92"; s.defer = true; document.head.appendChild(s); })();

@@ -3897,6 +3897,17 @@ html.read-focus .read-bar .rb-btn{min-width:36px;height:36px;padding:0 10px}
 @media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .read-bar{transition:opacity .35s ease,transform .35s ease}}
 @media (max-width:374px){html.read-focus .read-bar .rb-btn{padding:0 7px;min-width:32px}html.read-focus .read-bar .rb-page{padding:0 4px}}
 html.read-focus #v-quran>*:not(#qReading),html.read-focus #qReading>*:not(.reading-layout):not(#readBar){display:none!important}
+
+/* «اقرأ واستمع» listening tab (Dec 26, his iPhone screenshots) */
+/* reciter photos fill their arch (no square photo with a cream gap inside it), faces as framed */
+html #v-quran .rec-cell>.rec-card .rec-art[data-photo]{overflow:hidden!important;padding:0!important;background:none}
+html #v-quran .rec-cell>.rec-card .rec-art[data-photo] img{position:static;display:block;width:100%!important;height:100%!important;max-width:none;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;object-fit:cover;object-position:50% 20%}
+html #v-quran .rec-cell>.rec-card .rec-art[data-photo="abdulbasit-abdulsamad"] img{object-position:50% 16%}
+/* the sticky search and filters run the full width, on a solid background */
+html .list-tools{box-shadow:0 0 0 100vmax var(--night);clip-path:inset(0 -100vmax);border-bottom:0}
+/* a reciter with one button (no station) keeps it in the same place as the others */
+html #v-quran :is(.rec-rail-cards,.calm-rail) .rec-cell .rec-acts:has(>:only-child){justify-content:flex-start}
+html #v-quran :is(.rec-rail-cards,.calm-rail) .rec-cell .rec-acts>:only-child{flex:0 0 calc(50% - 2px)!important}
   html:not([data-motion="reduce"]) .scene .hub-prayers .hp-now>i{animation:hpBreath 3.2s ease-in-out infinite}
   html:not([data-motion="reduce"]) .scene .hub-prayers .hp-glow{animation:hpRun 3.6s cubic-bezier(.45,0,.55,1) 1.2s infinite}
   html:not([data-motion="reduce"]) .scene .hub-prayers .hp-glow::before{animation:hpRunFade 3.6s linear 1.2s infinite}
@@ -3962,3 +3973,69 @@ html body .dedication-details>summary,html body .dedication-more a{display:inlin
 html body .dedication-more{margin:8px 0 0!important}
 html body .dedication-more a::after{content:"‹";font-size:1.05rem;line-height:1}
 @media (max-width:389px){html body .ramadan-home .rh-tx b{font-size:.9375rem}html body .ramadan-home .rh-n{font-size:1.5rem}}
+
+/* Dec 26 (his screenshot of the «كمّل» card): the listening and reading rows share one design: icon, title, one detail line, one button. */
+html body #hubYou>:is(#sakinaContinue,#resumeRead){display:grid!important;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;column-gap:12px;padding:12px 16px!important;min-height:64px!important;color:var(--ink)}
+html body #hubYou :is(.kc-ic,.resume-read-icon){width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--gold);flex:none}
+html body #hubYou :is(.kc-ic,.resume-read-icon) svg{width:21px;height:21px}
+html body #hubYou :is(.sakina-continue-copy,.rr-body){display:flex;flex-direction:column;gap:2px;min-width:0}
+html body #hubYou .rr-bar{display:none!important}
+html body #hubYou :is(.sakina-continue-copy small,.rr-kicker){display:block!important;font-size:.75rem;line-height:1.35;font-weight:600;color:var(--gold)!important;opacity:1!important;margin:0}
+html body #hubYou>#sakinaContinue.playing .sakina-continue-copy small{color:#3f7a55!important}
+:root[data-theme="dark"] body #hubYou>#sakinaContinue.playing .sakina-continue-copy small{color:#7fc8a0!important}
+html body #hubYou :is(.sakina-continue-copy b,.rr-title){display:block;font-size:1rem;line-height:1.4;font-weight:700;color:var(--ink)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #hubYou :is(.sakina-continue-copy span,.rr-meta){display:block;font-size:.8125rem;line-height:1.45;color:var(--dim);opacity:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #hubYou :is(.kc-go,.rr-go){flex:none;min-width:76px;min-height:44px;padding:0 14px!important;border:0!important;border-radius:999px!important;display:inline-flex;align-items:center;justify-content:center;font:700 .875rem/1 inherit;font-family:inherit;background:var(--gold)!important;color:#fffaf0!important;box-shadow:none!important;cursor:pointer}
+:root[data-theme="dark"] body #hubYou :is(.kc-go,.rr-go){color:#16130b!important}
+html body #hubYou>#sakinaContinue.playing :is(.sakina-continue-copy span){color:color-mix(in srgb,#5d8a6a 70%,var(--ink))}
+:root[data-theme="dark"] body #hubYou>#sakinaContinue.playing .sakina-continue-copy span{color:#7fc8a0}
+html body #hubYou>#sakinaContinue.playing .kc-go{background:color-mix(in srgb,var(--gold) 16%,transparent)!important;color:var(--gold)!important}
+/* the ribbon line, when shown, in the same row rhythm */
+html body #hubYou>#stopMark{margin:0!important;padding:12px 16px!important;min-height:48px}
+/* shortcut tiles under the card: on the card surface, with its border, so they read as buttons */
+html body #v-radio .discover-tools .discover-card{background:var(--panel)!important;border:1px solid var(--rule)!important;border-radius:16px!important;box-shadow:none!important}
+/* Dec 26 (his ask): name cards carry the full name, smaller, in the calligraphic face, on two balanced lines, clear of the play button. */
+html body .rec-cell>.rec-card .rec-art.typo{display:grid!important;place-items:center;padding:8px 8px 36px!important}
+html body .rec-cell>.rec-card .rec-art.typo::before{opacity:.07!important}
+html body .rec-cell>.rec-card .rec-art.typo .typo-mono.is-full,html body #v-quran .rec-cell>.rec-card .rec-art.typo .typo-mono.is-full,html body #recList .rec-cell>.rec-card .rec-art.typo .typo-mono.is-full{font-family:var(--f-display2,var(--f-naskh));font-size:1.1875rem!important;line-height:1.45!important;font-weight:400;max-width:100%;padding:0 4px!important;white-space:normal!important;text-wrap:balance;overflow:visible;overflow-wrap:normal;word-break:keep-all;text-align:center;text-shadow:none!important;letter-spacing:0!important}
+html body .rec-cell>.rec-card .rec-art.typo .typo-mono.is-full.is-long,html body #v-quran .rec-cell>.rec-card .rec-art.typo .typo-mono.is-full.is-long{font-size:.9375rem!important;line-height:1.4!important}
+/* Dec 26 (his note): the location bar on the prayer page is slimmer, still a 44px target, with the same space above and below it. */
+html #v-prayer .p-loc{min-height:44px!important;height:44px;box-shadow:none!important;border-color:color-mix(in srgb,var(--gold) 28%,var(--rule))!important}
+html #v-prayer .p-loc>select#pCity,html #v-prayer .p-loc>button#pGeo{min-height:42px!important;height:42px;font-size:.9375rem!important}
+html body #v-prayer>.sh{row-gap:20px!important;margin-bottom:0!important;padding-bottom:0!important}
+html body #v-prayer>.sh+#pHero{margin-top:0!important}
+
+/* Dec 26: «على الهواء» card states. Red dot and moving bars only while live; amber while connecting; no dot when stopped. */
+html body #onAir .oa-kick{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+html body #onAir .oa-state{font-weight:700}
+html body #onAir .oa-dot{width:8px;height:8px;border-radius:50%;flex:none;background:transparent;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--gold) 60%,transparent);animation:none!important}
+html body #onAir[data-state="live"] .oa-dot{background:#d0463b;box-shadow:0 0 0 0 rgba(208,70,59,.45)}
+html body #onAir[data-state="loading"] .oa-dot{background:#c99a2e;box-shadow:none}
+html body #onAir[data-state="error"] .oa-dot{background:color-mix(in srgb,var(--dim) 70%,transparent);box-shadow:none}
+html body #onAir .oa-eq{display:none;align-items:flex-end;gap:2px;height:12px}
+html body #onAir .oa-eq i{display:block;width:3px;height:40%;border-radius:2px;background:#d0463b}
+html body #onAir[data-state="live"] .oa-eq{display:inline-flex}
+html body #onAir .oa-title{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:block!important;-webkit-line-clamp:unset!important}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) body #onAir[data-state="live"] .oa-dot{animation:oaPulse 1.6s ease-out infinite!important}
+  html:not([data-motion="reduce"]) body #onAir[data-state="loading"] .oa-dot{animation:oaBlink 1s ease-in-out infinite!important}
+  html:not([data-motion="reduce"]) body #onAir[data-state="live"] .oa-eq i{animation:oaEq .9s ease-in-out infinite alternate}
+  html:not([data-motion="reduce"]) body #onAir[data-state="live"] .oa-eq i:nth-child(2){animation-delay:-.3s}
+  html:not([data-motion="reduce"]) body #onAir[data-state="live"] .oa-eq i:nth-child(3){animation-delay:-.6s}
+  html:not([data-motion="reduce"]) body #onAir[data-state="live"] .oa-eq i:nth-child(4){animation-delay:-.15s}
+}
+@keyframes oaPulse{0%{box-shadow:0 0 0 0 rgba(208,70,59,.45)}100%{box-shadow:0 0 0 8px rgba(208,70,59,0)}}
+@keyframes oaBlink{50%{opacity:.35}}
+@keyframes oaEq{0%{height:25%}100%{height:100%}}
+#suraList .empty{display:block!important;padding:16px;text-align:center;color:var(--dim)}
+#suraList .sura-all{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin:8px 0 0;border:1px solid var(--rule);border-radius:14px;background:var(--panel);color:var(--gold);font-weight:700}
+body[data-active-view="quran"]:has(#qReading:not([hidden])) .dz{display:none!important}
+/* Dec 26 (his note): the dial's needle stops above the numbers and the station name, like a pointer, instead of running over «٩٨» and «القاهرة». */
+html body #tuner:has(.tuner-names) .tuner-needle{top:10px!important;height:16px!important;box-shadow:0 0 0 2px var(--win)!important}
+html body #tuner:has(.tuner-names) .tuner-needle::after{display:block!important;content:""!important;position:absolute;left:50%;bottom:-5px;top:auto;width:0;height:0;margin-left:-4px;border:4px solid transparent;border-top:5px solid var(--needle);border-bottom:0;background:none!important;box-shadow:none!important}
+.seo-page .skip-link{position:fixed;inset-block-start:8px;inset-inline-start:12px;z-index:1000;padding:10px 16px;background:var(--panel);color:var(--ink);border:2px solid var(--gold);border-radius:10px;transform:translateY(-160%);text-decoration:none;font-weight:700}.seo-page .skip-link:focus{transform:translateY(0)}
+/* row 31: the off-bell's slash is thin and in the bell's own colour, with no light halo over the sky header */
+html body #remindersBtn[data-bell="off"]::after{width:22px!important;height:1.6px!important;box-shadow:none!important;background:currentColor!important;opacity:.9}
+/* row 32: one identity: the wordmark in the reminders sheet and the English header; «العربية» fits its button */
+.sakina-reminder-card .sk-wm{flex:none;width:56px;height:45px;color:var(--gold)}
+html body header.top .lang-switch[lang="ar"]{width:auto!important;min-width:44px;padding:0 12px!important;white-space:nowrap}

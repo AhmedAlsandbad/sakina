@@ -69,8 +69,7 @@ def en_header(shell: dict) -> str:
         f'<a href="/en/{seg}/"' + (f' aria-label="{esc(label)}"' if label else "") + f">{name}</a>"
         for seg, name, label in NAV)
     return ('<header class="top"><div class="wrap">\n'
-            '  <a class="logo" href="/en/" aria-label="Sakina Quran, home"><span>Sakina</span>'
-            '<img src="/icon.svg?v={{v:/icon.svg}}" alt="" width="36" height="36"></a>\n'
+            '  <a class="logo" href="/en/" aria-label="Sakina Quran, home"><svg class="logo-wm" viewBox="0 0 1600 1280" width="60" height="48" aria-hidden="true" focusable="false"><use href="/logo-wordmark.svg?v=1#wm" width="1600" height="1280"/></svg></a>\n'
             f'  <nav class="tabs-top" aria-label="Sections">{links}</nav>\n'
             '  <div class="hd">\n'
             '    <a class="chip primary" href="/en/#hero" style="text-decoration:none" lang="en">Open player</a>\n'
@@ -758,7 +757,7 @@ def ar_home() -> str:
 SCENE_EN = [
     ('السلام عليكم', 'Assalamu alaikum'),
     ('لحظة <em>سكينة</em> مع القرآن، كل يوم', 'A moment of <em>calm</em> with the Quran, every day'),
-    ('<span id="sceneListenTx">استمع للإذاعة</span>', '<span id="sceneListenTx">Listen to the radio</span>'),
+    ('<span id="sceneListenTx">شغّل الإذاعة</span>', '<span id="sceneListenTx">Play the radio</span>'),
     ('href="/?quran=read#quran"', 'href="/en/quran/"'),
     ('افتح المصحف</a>', 'Open the Quran</a>'),
     ('id="hubPrayers" href="#prayer"', 'id="hubPrayers" href="/en/prayer-times/"'),

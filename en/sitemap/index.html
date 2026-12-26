@@ -50,16 +50,17 @@
 @font-face{font-family:'El Messiri';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/elmessiri-600-arabic.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
 
 @font-face{font-family:'Aref Ruqaa';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/aref-ruqaa-700-arabic-subset.woff2?v=e5b682b4) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC}</style>
-<link rel="stylesheet" href="/seo.bundle.css?v=c09551d1" data-sakina-ui-refresh="1">
-<link rel="stylesheet" href="/ui-part2.css?v=2ed23977">
+<link rel="stylesheet" href="/seo.bundle.css?v=faf60d7c" data-sakina-ui-refresh="1">
+<link rel="stylesheet" href="/ui-part2.css?v=3dd2a234">
 <script src="/analytics.js?v=e448587e" defer></script>
 <script src="/appearance.js?v=96486945" defer></script>
 <script>try{var t=localStorage.getItem("sakina:theme"),mr=localStorage.getItem("sakina:themeMode"),mode=mr?JSON.parse(mr):(t?"manual":"time");if(mode==="time"){var w=JSON.parse(localStorage.getItem("sakina:dayWindow")||"null")||{a:360,b:1065};if(w){var d=new Date(),n=d.getHours()*60+d.getMinutes();document.documentElement.dataset.theme=(n>=w.a&&n<w.b)?"light":"dark"}}else if(t)document.documentElement.dataset.theme=JSON.parse(t);var z=JSON.parse(localStorage.getItem("sakina:textSize")||"null");if(z==="lg"||z==="xl")document.documentElement.dataset.text=z;if(JSON.parse(localStorage.getItem("sakina:reduceMotion")||"false"))document.documentElement.dataset.motion="reduce"}catch(e){}</script>
 <script>try{(function(){var d=document,s=sessionStorage,h=d.documentElement.lang,L=localStorage.getItem("sakina:lang");if(s.getItem("sakina:langOnce")===h){s.removeItem("sakina:langOnce")}else if(L&&L!==h){var a=d.querySelector('link[rel="alternate"][hreflang="'+L+'"]'),u=a&&a.href,m={"#radio":"radio/","#quran":"quran/","#ruqyah":"ruqyah/","#adhkar":"adhkar/","#prayer":"prayer-times/"};if(u&&L==="en"&&/\/en\/$/.test(u)&&m[location.hash])u+=m[location.hash];if(u&&u!==location.href.split(/[?#]/)[0])location.replace(u)}d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[hreflang],a[data-open-ar]");if(!a)return;if(a.hasAttribute("data-open-ar")){try{s.setItem("sakina:langOnce","ar")}catch(x){}return}try{if(a.classList.contains("lang-switch"))localStorage.setItem("sakina:lang",a.hreflang);else if(a.hreflang!==h)s.setItem("sakina:langOnce",a.hreflang)}catch(x){}})})()}catch(e){}</script>
 </head>
 <body class="seo-page">
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-  <a class="logo" href="/en/" aria-label="Sakina Quran, home"><span>Sakina</span><img src="/icon.svg?v=7" alt="" width="36" height="36"></a>
+  <a class="logo" href="/en/" aria-label="Sakina Quran, home"><svg class="logo-wm" viewBox="0 0 1600 1280" width="60" height="48" aria-hidden="true" focusable="false"><use href="/logo-wordmark.svg?v=1#wm" width="1600" height="1280"/></svg></a>
   <nav class="tabs-top" aria-label="Sections"><a href="/en/radio/" aria-label="Live Quran radio">Radio</a><a href="/en/quran/" aria-label="Read and listen to the Quran">Quran</a><a href="/en/reciters/">Reciters</a><a href="/en/surahs/">Surahs</a><a href="/en/ruqyah/" aria-label="Ruqyah from the Quran">Ruqyah</a><a href="/en/adhkar/" aria-label="Daily adhkar">Adhkar</a><a href="/en/tasbih/" aria-label="Digital tasbih counter">Tasbih</a><a href="/en/prayer-times/" aria-label="Prayer times">Prayer</a><a href="/en/ramadan/" aria-label="Ramadan: imsakiya and khatma plan">Ramadan</a></nav>
   <div class="hd">
     <a class="chip primary" href="/en/#hero" style="text-decoration:none" lang="en">Open player</a>
@@ -109,6 +110,6 @@
     <a href="/en/prayer-times/" data-nav="prayer"><svg class="ph" data-ph="mosque" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M208,128H48c0-64,80-72,80-104C128,56,208,64,208,128Z" opacity="0.2"/><path d="M224,128a23.84,23.84,0,0,0-8,1.38V128c0-41.78-31.07-62.46-53.76-77.56C148.16,41.06,136,33,136,24a8,8,0,0,0-16,0c0,9-12.16,17.06-26.24,26.44C71.07,65.54,40,86.22,40,128v1.38A24,24,0,0,0,8,152v56a8,8,0,0,0,8,8H80a8,8,0,0,0,8-8V176a8,8,0,0,1,16,0v32a8,8,0,0,0,8,8h32a8,8,0,0,0,8-8V176a8,8,0,0,1,16,0v32a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V152A24,24,0,0,0,224,128ZM40,200H24V152a8,8,0,0,1,16,0ZM102.63,63.76c9.67-6.44,19-12.68,25.37-20,6.34,7.35,15.7,13.59,25.37,20,20,13.32,42.48,28.29,46.11,56.24h-143C60.15,92.05,82.6,77.08,102.63,63.76ZM200,200H184V176a24,24,0,0,0-48,0v24H120V176a24,24,0,0,0-48,0v24H56V136H200Zm32,0H216V152a8,8,0,0,1,16,0Z"/></svg>Prayer</a>
   </nav>
 </div>
-<script src="/seo.js?v=2cf720ce" defer></script>
+<script src="/seo.js?v=c960dd1a" defer></script>
 </body>
 </html>

@@ -52,7 +52,7 @@
 
     /* The «Listen to the radio» pill plays the radio of the hidden set (en-radio.js). */
     const hero = $("#hero"), btn = $("#heroBtn"), lt = $("#sceneListenTx"), pill = $("#sceneListen");
-    const radio = () => { if (hero && lt) lt.textContent = hero.classList.contains("playing") ? "Stop the radio" : "Listen to the radio"; };
+    const radio = () => { if (hero && lt) lt.textContent = hero.classList.contains("playing") ? "Stop the radio" : "Play the radio"; };
     if (hero) { radio(); new MutationObserver(radio).observe(hero, { attributes: true, attributeFilter: ["class"] }); }
     const reveal = () => {
       let n = 0;
@@ -149,4 +149,4 @@
 })();
 
 /* Dec 24: the home scene, alive (headline by time, sun and moon by the clock, tilt, continue buttons, prayer ring). */
-(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=582a880d"; s.defer = true; document.head.appendChild(s); })();
+(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=62c70a92"; s.defer = true; document.head.appendChild(s); })();
