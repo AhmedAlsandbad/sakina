@@ -4389,3 +4389,20 @@ html body .seo-content .station-card,html body .seo-content .station-card>a{text
 html body .seo-content .station-card>a{align-items:stretch!important;width:100%;justify-content:flex-end}
 html body .seo-content .station-card>a :is(b,small){width:100%;text-align:start!important;margin-inline:0!important}
 html body .seo-content .station-card:has(a[href*="abu-dhabi"]){--tile:#3d6f8e}
+/* ===== Spacing pass part two (Dec 26, measured) ===== */
+/* app tabs: blocks in one group 16 apart (was 22 plus margins) */
+html body .view:not([hidden]):not(#v-radio){gap:16px!important}
+/* listening: mushaf card to plan card 12; plan card to the reciter shelf 24 */
+html body #v-quran>#khatmaCard{margin-top:-4px!important}
+html body #v-quran>#qAudio{margin-top:8px!important}
+/* prayer: heading 16, hero 12 to the times, 28 to the qibla card, 16 to the note */
+html body #v-prayer>#pTimes{margin-top:-4px!important}
+html body #v-prayer>#qiblaCard{margin-top:12px!important}
+html body #v-prayer>#pNote{margin-top:0!important}
+/* ruqyah: heading row 16 to the note, the note 12 to the panel */
+html body #r-audio>p.note:first-child{margin:0 0 12px!important}
+html body #r-audio>.panel{margin-top:0!important}
+/* English home: the sadaqah card and the breadcrumb under it are 32 apart */
+html[lang="en"] body #v-radio~nav.crumbs{margin-top:32px!important}
+/* desktop home: each heading with its intro under it, 8 apart */
+@media (min-width:900px){html body #v-radio>.sh{flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:8px!important}html body #v-radio>.sh>p{margin:0!important;text-align:start}}
