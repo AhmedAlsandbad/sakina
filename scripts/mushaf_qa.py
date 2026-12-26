@@ -27,9 +27,9 @@ def open_reader(pg):
 TAP = "() => { const p = document.querySelector('#qReading .ayahPolygon[ayah=\"3\"]') || document.querySelector('#qReading .ayahPolygon'); p.dispatchEvent(new MouseEvent('click', { bubbles: true })); }"
 with sync_playwright() as p:
     b = p.chromium.launch()
-    sizes = [(320, 640), (375, 640), (390, 664), (393, 640), (430, 740), (844, 390), (1280, 800)]
+    sizes = [(320, 568), (320, 640), (375, 640), (390, 664), (390, 844), (393, 640), (430, 740), (844, 390), (1280, 800)]
     for w, h in sizes:
-        for pg_n in (1, 2, 77, 604):
+        for pg_n in ((1, 2, 77, 78, 604) if w in (390, 844) else (1, 77, 604)):
             mobile = w < 1000
             ctx = ctx_for(b, w, h, page=pg_n, mobile=mobile); pg = ctx.new_page(); key = f"{w}x{h}-p{pg_n}"
             try:
@@ -38,7 +38,7 @@ with sync_playwright() as p:
                 if pg_n == 77 and w in (320, 390, 1280): pg.screenshot(path=f"{out}/normal-{w}.png")
                 pg.evaluate("() => document.getElementById('readFocus').click()"); pg.wait_for_timeout(900)
                 res[key + "-full-ui"] = pg.evaluate(PAGE)
-                if pg_n == 77: pg.screenshot(path=f"{out}/full-ui-{w}x{h}.png")
+                if pg_n in (77, 78): pg.screenshot(path=f"{out}/full-ui-{w}x{h}-p{pg_n}.png")
                 pg.wait_for_timeout(4600)
                 res[key + "-full-quiet"] = pg.evaluate(PAGE)
                 if pg_n == 77: pg.screenshot(path=f"{out}/full-quiet-{w}x{h}.png")
@@ -46,7 +46,9 @@ with sync_playwright() as p:
                     pg.evaluate(TAP); pg.wait_for_timeout(500)
                     res[key + "-bar"] = pg.evaluate(PAGE); pg.screenshot(path=f"{out}/bar-{w}x{h}.png")
                     pg.evaluate("() => document.querySelector('#ayahBar [data-ab=\"tafsir\"]').click()"); pg.wait_for_timeout(2500)
-                    res[key + "-tafsir"] = pg.evaluate(PAGE); pg.screenshot(path=f"{out}/tafsir-{w}x{h}.png")
+                    res[key + "-tafsir"] = pg.evaluate(PAGE)
+                    res[key + "-tafsir-text"] = pg.evaluate("() => ({ start: (document.getElementById('tafsirText') || {}).textContent.slice(0, 40), lit: [...document.querySelectorAll('#qReading .ayahPolygon')].filter(p => +p.getAttribute('fill-opacity') > 0).map(p => p.getAttribute('surah') + ':' + p.getAttribute('ayah')) })")
+                    pg.screenshot(path=f"{out}/tafsir-{w}x{h}.png")
                     pg.evaluate("() => document.getElementById('tafsirClose').click()"); pg.wait_for_timeout(300)
                     pg.evaluate(TAP); pg.wait_for_timeout(400)
                     pg.evaluate("() => document.querySelector('#ayahBar [data-ab=\"ribbon\"]').click()"); pg.wait_for_timeout(400)
@@ -78,6 +80,9 @@ with sync_playwright() as p:
         try:
             open_reader(pg); pg.evaluate("() => document.getElementById('readFocus').click()"); pg.wait_for_timeout(900)
             pg.screenshot(path=f"{out}/full-{th}.png"); res["theme-" + th] = pg.evaluate(PAGE)
+            pg.evaluate("() => document.getElementById('readExit').click()"); pg.wait_for_timeout(700)
+            pg.evaluate("() => document.querySelector('#qReading .mushaf-sheet').scrollIntoView({ block: 'start' })"); pg.wait_for_timeout(400)
+            pg.screenshot(path=f"{out}/normal-{th}.png")
         except Exception as e:
             res["theme-" + th] = {"error": str(e)[:200]}
         ctx.close()
@@ -88,6 +93,8 @@ for k, v in res.items():
     if v.get("error"): bad.append(k); continue
     if any((not x.get("inX")) or x.get("contentInBox") is False for x in v.get("pages", [])): bad.append(k)
     if v.get("barCut") or v.get("toolCut"): bad.append(k + ":cut")
+    if k.endswith("-full-ui") and v.get("top") and v.get("bot") and v.get("pages"):
+        if any(x["t"] < v["top"]["b"] - 1 or x["b"] > v["bot"]["t"] + 1 for x in v["pages"]): bad.append(k + ":under-bars")
     if v.get("sw") and v.get("vw") and v["sw"] > v["vw"] + 1: bad.append(k + ":overflow")
 res["_bad"] = bad
 json.dump(res, open(f"{out}/mushaf.json", "w"), indent=1, ensure_ascii=False)
