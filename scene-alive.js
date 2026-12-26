@@ -78,7 +78,9 @@
       return part.split(/(\s+)/).map(function (w) { return /^\s*$/.test(w) ? w : '<span class="w" style="--i:' + (i++) + '">' + w + "</span>"; }).join("");
     }).join("");
     title.innerHTML = out;
-    if (!still()) { title.classList.remove("reveal"); void title.offsetWidth; title.classList.add("reveal"); }
+    /* the line that is there when the page opens shows at once (it is the largest text the visitor sees
+       first, so it must not wait on an animation); later changes, like Maghrib or Friday, still reveal word by word */
+    if (!still() && performance.now() > 3000) { title.classList.remove("reveal"); void title.offsetWidth; title.classList.add("reveal"); }
   }
 
   /* Times of today's prayers from the cards (data-t is "HH:MM", set by the page). */
