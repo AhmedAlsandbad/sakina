@@ -146,11 +146,11 @@ def expected_line(today: Date, en: bool) -> str:
         return (f'<p class="muted">Ramadan 1448 AH is expected on Monday 8 February 2027 '
                 f'({days} days from today) by the Umm al-Qura calendar, subject to the '
                 f'moon sighting. Until then these cards are today\'s prayer times; the Ramadan '
-                f'timetable (imsak and iftar for every day of the month) is below.</p>')
+                f'timetable (imsak and iftar for every day of the month) is on this page.</p>')
     return (f'<p class="muted">رمضان ١٤٤٨ هـ متوقّع يوم الاثنين ٨ فبراير ٢٠٢٧ '
             f'(بعد {prayer_render.ard(days)} يومًا من اليوم) بحسب تقويم أم القرى، '
             f'والبداية المؤكدة بثبوت رؤية الهلال. لحد ما يبدأ، الكروت دي مواقيت الصلاة النهارده، '
-            f'وإمساكية رمضان (الإمساك والإفطار لكل أيام الشهر) تحت.</p>')
+            f'وإمساكية رمضان (الإمساك والإفطار لكل أيام الشهر) في نفس الصفحة.</p>')
 
 
 def block(stored: dict, meta: dict, en: bool) -> str:
@@ -187,7 +187,7 @@ def imk_block(slug: str, name: str, days: list, en: bool, hidden: bool) -> str:
         mon = GREG_EN[m - 1][:3] if en else prayer_render.GREG_AR[m - 1]
         cls = [c for c, on in (("fri", g.weekday() == 4), ("l10", hday >= 21), ("witr", hday in WITR)) if on]
         rows.append(f'<tr data-d="{g.isoformat()}"{(" class=" + chr(34) + " ".join(cls) + chr(34)) if cls else ""}>'
-                    f'<th scope="row"><span class="rm-dn">{ard(hday)}</span><span class="rm-dd">{wd} {ard(d)} {mon}</span></th>'
+                    f'<th scope="row"><span class="rm-dn">{ard(hday)}</span><span class="rm-dd"><span class="rm-wd">{wd}</span> <span class="rm-dm">{ard(d)} {mon}</span></span></th>'
                     f'<td class="k">{_t(imsak, en)}</td><td>{_t(fajr, en)}</td><td class="k">{_t(maghrib, en)}</td><td>{_t(isha, en)}</td></tr>')
     n = len(days)
     if en:
