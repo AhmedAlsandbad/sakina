@@ -4428,17 +4428,18 @@ html body #v-adhkar .progress-row .pr-acts>#adhFavOnly[aria-pressed="true"]{back
 html body #v-adhkar .season-card .sc-act{min-height:44px}
 html body #v-adhkar #adhList{margin-inline:-9px}
 html body #v-adhkar #adhList .dhikr{padding-inline:12px}
-html body #adhList .dh-fav{inset-inline-start:126px}
+html body #adhList .dh-fav{inset-inline-start:118px}
 html body #adhList .dh-share{min-height:44px;inset-inline-start:12px}
 /* «ليه سكينة؟»: subtitle right under its heading. */
 html body .why-sakina .sh h2{line-height:1.3!important;margin:0!important}
+html body .why-sakina .sh{row-gap:0!important}
 html body .why-sakina .sh p{margin-top:4px!important}
 /* Search results: tabs stay, one right edge, 16 / 8 / 24 rhythm, room under each ayah, gold clear button. */
 html body #ayahSearch .qs-surahs{margin-top:4px}
-html body #ayahSearch .qs-surahs .group-h{padding-inline:16px;margin-bottom:8px}
+html body #ayahSearch .qs-surahs .group-h{padding-inline:16px!important;margin:0 0 8px!important}
 html body #ayahSearch .qs-surah{padding-inline:16px}
 html body #ayahHits{padding-top:8px!important}
-html body #ayahHits .qs-list{margin-inline:-17px!important}
+html body #ayahHits .qs-list{margin-inline:-14px!important}
 html body #ayahHits .qs-item{padding-inline:16px!important}
 html body #ayahHits .qs-text{margin-bottom:14px!important}
 html body #ayahHits .qs-status{margin:4px 0 8px!important}
@@ -4448,6 +4449,8 @@ html body #ayahQ::-webkit-search-cancel-button{-webkit-appearance:none;appearanc
 html body :is(#tasbihApp,#wirdApp,#quizApp) :is(.tb-label,.quiz-label){margin:24px 0 8px!important}
 html body :is(#tasbihApp,#wirdApp,#quizApp) :is(.tb-label,.quiz-label):first-child{margin-top:0!important}
 html body #tasbihApp .tb-done:empty{display:none}
+html body #tasbihApp .tb-hint{margin-bottom:0!important}
+html body #ayahHits .qs-status{padding-inline:3px}
 html body #tasbihApp .tb-stats{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px!important;text-align:center}
 html body #tasbihApp .tb-stats div{align-items:center}
 html body #tasbihApp .tb-row:not(.tb-share){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px!important;margin-top:24px!important}
