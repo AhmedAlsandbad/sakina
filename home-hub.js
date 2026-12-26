@@ -125,9 +125,21 @@
   /* Dec 25, his audit («الصفحة الرئيسية مزدحمة»): what you were listening to, where you
      stopped reading and your days with the Quran sit in one card instead of three, right under
      the search. Nothing is removed; the three keep their ids, so the code that fills them is unchanged. */
+  /* Dec 26 (his ask): the ayah he marked with the reading pen, one tap away, as a line in the same card. */
+  (function stopMarkLine() {
+    var rr = document.getElementById("resumeRead"); if (!rr || document.getElementById("stopMark")) return;
+    var list = store.get("ayahMarks", []); if (!Array.isArray(list)) return;
+    var m = list.find(function (x) { return x && x.k === "stop"; }); if (!m || !m.s || !m.a || !NAMES[m.s - 1]) return;
+    var a = document.createElement("a"); a.id = "stopMark"; a.className = "stop-mark";
+    a.href = "/surahs/" + (m.slug || SLUGS[m.s - 1]) + "/#ayah-" + m.a;
+    a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5h8v19l-4-3.6-4 3.6z" fill="currentColor"/></svg><span>شريطة العلامة: سورة ' + esc(NAMES[m.s - 1]) + '، الآية ' + ard(m.a) + '</span>';
+    rr.insertAdjacentElement("afterend", a);
+    a.addEventListener("click", function () { app.track && app.track("stop_mark_open", { from: "home" }); });
+  })();
+
   (function yourQuran() {
     var v = document.getElementById("v-radio"); if (!v || document.getElementById("hubYou")) return;
-    var EN = document.documentElement.lang === "en", ids = ["sakinaContinue", "resumeRead", "qdaysCard"];
+    var EN = document.documentElement.lang === "en", ids = ["sakinaContinue", "resumeRead", "stopMark", "qdaysCard"];
     var g = document.createElement("section");
     g.id = "hubYou"; g.className = "hub-you"; g.setAttribute("aria-label", EN ? "Your Quran" : "وردك مع القرآن");
     v.appendChild(g);

@@ -106,17 +106,24 @@ with sync_playwright() as p:
     shot("enm_en_390x667", "/en/", TIMES["morn"], "light", w=390, h=667, fn=EM, locale="en")
     shot("enm_ar_390x667", "/", TIMES["morn"], "light", w=390, h=667, fn=EM)
     # his note: ayah numbers centred in the star (1, 2 and 3 digits), Paper, Night, Tahajjud, sizes
-    for nm, url, th, ls in (("stars-ar-light", "/surahs/al-baqarah/#ayah-99", "light", None), ("stars-ar-dark", "/surahs/al-kahf/#ayah-9", "dark", None),
-                            ("stars-ar-big", "/surahs/al-baqarah/#ayah-100", "light", {"surahScale": 1.3}), ("stars-en", "/en/surahs/al-baqarah/#ayah-100", "light", None)):
-        ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=3, is_mobile=True, has_touch=True, locale="ar", timezone_id="Asia/Dubai")
+    STOP = {"ayahMarks": [{"k": "stop", "stop": 1, "s": 18, "a": 10, "slug": "al-kahf", "name": "سورة الكهف", "t": 1}]}
+    STOPB = {"ayahMarks": [{"k": "stop", "stop": 1, "s": 2, "a": 102, "slug": "al-baqarah", "name": "سورة البقرة", "t": 1}]}
+    for nm, url, th, ls in (("stars-ar-light", "/surahs/al-baqarah/#ayah-99", "light", STOPB), ("stars-ar-dark", "/surahs/al-kahf/#ayah-9", "dark", STOP),
+                            ("stars-ar-big", "/surahs/al-baqarah/#ayah-100", "light", dict(STOPB, surahScale=1.5)), ("stars-en", "/en/surahs/al-baqarah/#ayah-100", "light", STOPB),
+                            ("stars-ar-tahajjud", "/surahs/al-kahf/#ayah-9", "dark", dict(STOP, tahajjud=True)), ("stars-ar-small", "/surahs/al-kahf/#ayah-9", "light", dict(STOP, surahScale=0.9)),
+                            ("stars-320", "/surahs/al-kahf/#ayah-9", "dark", STOP)):
+        ctx = b.new_context(viewport={"width": 320 if nm == "stars-320" else 390, "height": 844}, device_scale_factor=3, is_mobile=True, has_touch=True, locale="ar", timezone_id="Asia/Dubai")
         ctx.add_init_script(init_js(TIMES["morn"], th))
         if ls: ctx.add_init_script(extra(ls))
         pg = ctx.new_page()
         try:
             pg.goto(base + url, wait_until="load"); pg.wait_for_timeout(3500)
+            pg.evaluate("() => { const b = document.querySelector('.sf-enter'); if (b) b.click(); }"); pg.wait_for_timeout(2200)
+            pg.evaluate("() => { const e = document.querySelector('.ayah.is-stop') || document.querySelector('.ayah'); if (e) e.scrollIntoView({block: 'center'}); }"); pg.wait_for_timeout(1600)
+            res[nm + "-rib"] = pg.evaluate("""() => { const r = document.querySelector('.sk-ribbon'), s = document.querySelector('.ayah.is-stop'), t = document.querySelector('.surah-text'); if (!r) return null; const a = r.getBoundingClientRect(), b = s && s.getClientRects()[0], c = t.getBoundingClientRect(); const ov = [...t.querySelectorAll('.ayah')].some(x => [...x.getClientRects()].some(q => q.left < a.right && q.right > a.left && q.top < a.bottom && q.bottom > a.top)); return { hidden: r.hidden, rib: [Math.round(a.left), Math.round(a.right), Math.round(a.top), Math.round(a.bottom)], text: [Math.round(c.left), Math.round(c.right)], ayahMid: b ? Math.round(b.top + b.height / 2) : null, overText: ov, bg: getComputedStyle(document.querySelector('.surah-page')).backgroundColor, ink: getComputedStyle(t).color }; }""")
             res[nm] = pg.evaluate("""() => [...document.querySelectorAll('.surah-page .ayah-num')].filter(e => { const r = e.getBoundingClientRect(); return r.top > 0 && r.bottom < innerHeight; }).slice(0, 8).map(e => { const r = e.getBoundingClientRect(), d = e.querySelector('.an-d'); const g = d && d.getBoundingClientRect(); return { n: d && d.textContent, box: [Math.round(r.width), Math.round(r.height)], dx: g ? Math.round((g.left + g.width / 2) - (r.left + r.width / 2)) : null, dy: g ? Math.round((g.top + g.height / 2) - (r.top + r.height / 2)) : null, fw: g ? Math.round(g.width) : null }; })""")
             el = pg.query_selector(".surah-text")
-            pg.screenshot(path=f"{out}/{nm}.png", clip={"x": 0, "y": 200, "width": 390, "height": 380})
+            pg.screenshot(path=f"{out}/{nm}.png")
         except Exception as e:
             res[nm] = {"error": str(e)[:200]}
         ctx.close()

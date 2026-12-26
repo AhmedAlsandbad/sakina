@@ -180,7 +180,7 @@
     if (on) { var a = cur || (location.hash.match(/^#ayah-(\d+)$/) || [])[1]; var el = a && document.getElementById("ayah-" + a); (el || page).scrollIntoView({ block: el ? "center" : "start" }); }
   }
   focusBtn.addEventListener("click", function () { setFocus(true); if (window.sakinaTrack) window.sakinaTrack("surah_focus", { on: 1 }); });
-  aa.addEventListener("click", function () { sheet.hidden = !sheet.hidden; });
+  aa.addEventListener("click", function () { sheet.hidden = !sheet.hidden; if (!sheet.hidden && typeof paintStop === "function") paintStop(); });
   sheet.addEventListener("click", function (e) {
     var s = e.target.closest("[data-sf]"); if (s && sizeBar) { var b = sizeBar.querySelector('[data-size="' + s.dataset.sf + '"]'); if (b && !b.disabled) b.click(); return; }
     var t = e.target.closest("[data-th]");
@@ -194,10 +194,130 @@
       if (document.startViewTransition && !reduce()) { de.classList.add("vt-fast"); document.startViewTransition(doit).finished.finally(function () { de.classList.remove("vt-fast"); }); } else doit();
       return;
     }
-    if (e.target.closest(".sf-exit")) setFocus(false);
+    if (e.target.closest(".sf-exit")) { var off = topAyah(); setFocus(false); offerRibbon(off); }
   });
   /* A tap on the text itself (not on an ayah's own sheet) leaves no trace; Escape leaves the mode. */
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && document.documentElement.classList.contains("surah-focus")) setFocus(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && document.documentElement.classList.contains("surah-focus") && !penOn) { var off = topAyah(); setFocus(false); offerRibbon(off); } });
+  /* Dec 26 (his ask, then «زي شرايط المصحف»): a ribbon bookmark, like the ribbon sewn into a printed mushaf. In the
+     «Aa» panel he places it, then taps the ayah where he stopped: a woven gold ribbon drops from the top edge of the
+     page frame to that ayah and settles, while a light highlight spreads over the ayah from right to left. It hangs in
+     the frame's margin, never over the text. Coming back, the page opens at the ayah, the ribbon falls into place once
+     and the highlight glows briefly. Moving it slides the ribbon; removing it draws the ribbon back up (with undo).
+     The mark lives in the same bookmarks store as the ayah sheet's «علامة» (sakina:ayahMarks), as its one entry with
+     k "stop"; the automatic resume point (sakina:lastRead) is left alone. The place control turns itself off after one
+     mark so taps work as before. */
+  var RIB_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5h8v19l-4-3.6-4 3.6z" fill="currentColor" opacity=".9"/><path d="M9.6 2.5v15.6M14.4 2.5v15.6" stroke="#fff" stroke-opacity=".35" stroke-width=".7" stroke-dasharray="1.2 1.2" fill="none"/></svg>';
+  var SLUG = location.pathname.replace(/\/$/, "").split("/").pop();
+  var bannerName = function () { var b = page.querySelector(".surah-banner b"); return b ? b.textContent.trim() : ""; };
+  var readMarks = function () { var l = store.get("ayahMarks", []); return Array.isArray(l) ? l : []; };
+  var stopMark = function () { return readMarks().find(function (m) { return m && m.k === "stop"; }) || null; };
+  var writeStop = function (m) { var l = readMarks().filter(function (x) { return x && x.k !== "stop"; }); if (m) l.unshift(m); store.set("ayahMarks", l.slice(0, 51)); };
+  var penOn = false, undoPrev = null, toastT = 0;
+  /* the ribbon itself: body with a woven texture and stitched edges, a fold where it leaves the frame, a swallowtail end */
+  var rib = document.createElement("div"); rib.className = "sk-ribbon"; rib.setAttribute("aria-hidden", "true"); rib.hidden = true;
+  rib.innerHTML = '<i class="rb-fold"></i><i class="rb-body"></i><i class="rb-tail"></i>';
+  page.appendChild(rib);
+  var penRow = document.createElement("div"); penRow.className = "sf-row sf-pen-row";
+  penRow.innerHTML = '<span>' + L("شريطة العلامة", "Ribbon bookmark") + '</span>' +
+    '<button type="button" class="sf-pen" aria-pressed="false">' + RIB_SVG + '<b></b></button>' +
+    '<button type="button" class="sf-pen-go" hidden></button>' +
+    '<button type="button" class="sf-pen-clear" hidden>' + L("ارفع الشريطة", "Remove ribbon") + '</button>';
+  sheet.insertBefore(penRow, sheet.querySelector(".sf-exit"));
+  var penHint = document.createElement("div"); penHint.className = "sf-pen-hint"; penHint.hidden = true; penHint.setAttribute("role", "status");
+  document.body.appendChild(penHint);
+  var ribTo = 0;
+  function placeRibbon(how) {
+    var m = stopMark(), el = m && m.s === n && document.getElementById("ayah-" + m.a);
+    var shown = el && page.offsetParent !== null && el.getClientRects().length;
+    if (!shown) {
+      if (!rib.hidden && how === "up") { rib.classList.remove("rb-in"); rib.style.setProperty("--rb-h", "0px"); clearTimeout(ribTo); ribTo = setTimeout(function () { rib.hidden = true; }, reduce() ? 0 : 520); }
+      else if (how !== "up") rib.hidden = true;
+      return;
+    }
+    var pr = page.getBoundingClientRect(), r = el.getClientRects()[0];
+    var h = Math.max(24, Math.round(r.top + r.height / 2 - pr.top + 10));
+    clearTimeout(ribTo);
+    if (rib.hidden || how === "drop") {
+      rib.hidden = false; rib.classList.remove("rb-in"); rib.style.setProperty("--rb-h", "0px");
+      void rib.offsetHeight; rib.classList.add("rb-in");
+    }
+    rib.style.setProperty("--rb-h", h + "px");
+  }
+  function paintStop(how) {
+    var m = stopMark();
+    ayahs.forEach(function (el) { var on = !!(m && m.s === n && el.id === "ayah-" + m.a); el.classList.toggle("is-stop", on); if (!on) el.classList.remove("stop-new", "stop-glow"); });
+    var go = penRow.querySelector(".sf-pen-go"), clr = penRow.querySelector(".sf-pen-clear"), put = penRow.querySelector(".sf-pen b");
+    go.hidden = !m; clr.hidden = !m;
+    put.textContent = m ? L("انقل الشريطة", "Move ribbon") : L("ضع الشريطة على آية", "Place the ribbon");
+    penRow.classList.toggle("has-mark", !!m);
+    if (m) go.textContent = L("اذهب للعلامة · ", "Go to mark · ") + (m.s === n ? L("الآية ", "ayah ") + ard(m.a) : (m.name || "") + " " + ard(m.a));
+    placeRibbon(how);
+  }
+  function hint(html, ms) {
+    clearTimeout(toastT); penHint.innerHTML = html; penHint.hidden = false;
+    if (ms) toastT = setTimeout(function () { penHint.hidden = true; }, ms);
+  }
+  function setPen(on) {
+    penOn = on; document.documentElement.classList.toggle("pen-on", on);
+    penRow.querySelector(".sf-pen").setAttribute("aria-pressed", String(on));
+    if (on) { sheet.hidden = true; hint('<span>' + RIB_SVG + L("اضغط على الآية اللي وقفت عندها", "Tap the ayah where you stopped") + '</span><button type="button" data-pen-cancel>' + L("إلغاء", "Cancel") + '</button>'); }
+    else if (!undoPrev) penHint.hidden = true;
+  }
+  penRow.addEventListener("click", function (e) {
+    if (e.target.closest(".sf-pen")) { setPen(!penOn); return; }
+    if (e.target.closest(".sf-pen-clear")) { undoPrev = stopMark(); writeStop(null); paintStop("up"); sheet.hidden = true;
+      hint('<span>' + L("اترفعت الشريطة", "Ribbon removed") + '</span><button type="button" data-pen-undo>' + L("تراجع", "Undo") + '</button>', 6000); return; }
+    if (e.target.closest(".sf-pen-go")) { var m = stopMark(); if (!m) return; sheet.hidden = true;
+      if (m.s === n) { var el = document.getElementById("ayah-" + m.a); if (el) { el.scrollIntoView({ block: "center", behavior: reduce() ? "auto" : "smooth" }); glow(el); } }
+      else location.href = (EN ? "/en" : "") + "/surahs/" + (m.slug || "") + "/#ayah-" + m.a; }
+  });
+  penHint.addEventListener("click", function (e) {
+    if (e.target.closest("[data-pen-cancel]")) { setPen(false); return; }
+    if (e.target.closest("[data-pen-undo]")) { writeStop(undoPrev); undoPrev = null; paintStop("drop"); penHint.hidden = true; }
+  });
+  function glow(el) { el.classList.remove("stop-glow"); void el.offsetWidth; el.classList.add("stop-glow"); setTimeout(function () { el.classList.remove("stop-glow"); }, 1800); }
+  /* while placing, a tap on an ayah marks it instead of opening the ayah sheet */
+  document.addEventListener("click", function (e) {
+    if (!penOn) return;
+    var el = e.target.closest && e.target.closest(".surah-text .ayah[id^='ayah-']"); if (!el || !box.contains(el)) return;
+    e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    var a = +el.id.slice(5), before = stopMark(); undoPrev = before;
+    writeStop({ k: "stop", stop: 1, s: n, a: a, slug: SLUG, name: bannerName(), t: Date.now() });
+    setPen(false);
+    paintStop(before && before.s === n ? "slide" : "drop");
+    el.classList.remove("stop-new"); void el.offsetWidth; el.classList.add("stop-new");
+    if (window.sakinaTrack) window.sakinaTrack("stop_mark", { surah: n, ayah: a });
+    hint('<span>' + L("الشريطة عند الآية ", "Ribbon at ayah ") + ard(a) + '</span><button type="button" data-pen-undo>' + L("تراجع", "Undo") + '</button>', 6000);
+  }, true);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && penOn) setPen(false); });
+  addEventListener("storage", function (e) { if (e.key === "sakina:ayahMarks") paintStop("slide"); });
+  /* keep the ribbon on its ayah when the text reflows: size steps, rotation, the folded text opening, fonts arriving */
+  var reflow = 0, onReflow = function () { cancelAnimationFrame(reflow); reflow = requestAnimationFrame(function () { placeRibbon("slide"); }); };
+  if ("ResizeObserver" in window) new ResizeObserver(onReflow).observe(page);
+  var det = page.closest("details"); if (det) det.addEventListener("toggle", onReflow);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(onReflow);
+  /* Leaving reading mode: a quiet offer to put the ribbon on the ayah at the top of the screen, one tap, gone by
+     itself after a few seconds; leaving is never held up, and a ribbon placed by hand moves only on that tap. */
+  function topAyah() { for (var i = 0; i < ayahs.length; i++) { var r = ayahs[i].getBoundingClientRect(); if (r.bottom > 80) return +ayahs[i].id.slice(5); } return 0; }
+  function offerRibbon(a) {
+    if (!a || a <= 1) return; var m = stopMark(); if (m && m.s === n && m.a === a) return;
+    setTimeout(function () {
+      hint('<span>' + RIB_SVG + L("تحط الشريطة عند الآية ", "Put the ribbon at ayah ") + ard(a) + L("؟", "?") + '</span><button type="button" data-pen-offer="' + a + '">' + L("ضعها", "Place it") + '</button>', 8000);
+    }, 400);
+  }
+  penHint.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-pen-offer]"); if (!b) return;
+    var a = +b.dataset.penOffer, before = stopMark(); undoPrev = before;
+    writeStop({ k: "stop", stop: 1, s: n, a: a, slug: SLUG, name: bannerName(), t: Date.now() });
+    paintStop(before && before.s === n ? "slide" : "drop");
+    var el = document.getElementById("ayah-" + a); if (el) { el.classList.remove("stop-new"); void el.offsetWidth; el.classList.add("stop-new"); }
+    if (window.sakinaTrack) window.sakinaTrack("stop_mark", { surah: n, ayah: a, from: "exit" });
+    hint('<span>' + L("الشريطة عند الآية ", "Ribbon at ayah ") + ard(a) + '</span><button type="button" data-pen-undo>' + L("تراجع", "Undo") + '</button>', 6000);
+  });
+
+  paintStop("drop");
+  (function () { var m = stopMark(); if (!m || m.s !== n) return; var el = document.getElementById("ayah-" + m.a); if (el && location.hash === "#ayah-" + m.a) setTimeout(function () { glow(el); }, 350); })();
+
   /* In reading mode the place you reach is saved, so the surah index and the home card can bring you back. */
   var saveT = 0;
   addEventListener("scroll", function () {
