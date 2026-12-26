@@ -4174,7 +4174,7 @@ html body #sakinaUpdatePrompt button.secondary{background:transparent!important;
 /* B22 (P1): the «⌄» player toggle stays hidden on wide screens when nothing is playing */
 @media (min-width:860px){html body .dock-toggle{display:none!important}}
 /* B19 (P1): on the English home the two hero buttons stay inside the margins; under 400px the second one moves under the first */
-@media (max-width:400px){html[lang="en"] body .scene .scene-acts{flex-wrap:wrap!important;row-gap:8px}html[lang="en"] body .scene .scene-acts .pill{padding-inline:14px!important}}
+@media (max-width:400px){html[lang="en"] body .scene .scene-acts{flex-wrap:wrap!important;row-gap:8px}html[lang="en"] body .scene .scene-acts>*{flex:1 1 auto!important;min-width:auto!important;padding-inline:16px!important}}
 /* Dec 26 (his iPhone: «٢٦» read as one joined shape): the UI font's Arabic-Indic digits are drawn from Amiri, the
    face the Hijri date already uses, so every UI number reads clearly; Quran text keeps its own font. */
 @font-face{font-family:'Readex Pro';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/amiri-400-arabic.woff2?v=15422c5f) format('woff2');unicode-range:U+0660-0669;size-adjust:112%}
