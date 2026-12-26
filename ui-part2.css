@@ -4138,8 +4138,9 @@ html body #hubYou #qdaysCard .qd-week{flex:none;transform:scale(.85);transform-o
    group: between cards of one group; section: before a new section heading (divider included);
    head: heading ornament to its intro; intro: intro to its card; card: card padding; row: between rows inside a card. */
 :root{--sp-group:12px;--sp-section:32px;--sp-head:8px;--sp-intro:12px;--sp-card:16px;--sp-row:12px}
-html body #v-radio>.hub-find{margin-top:var(--sp-card)!important;margin-bottom:0!important}
-html body #v-radio>#hubYou,html body #v-radio>#ramadanHome,html body #v-radio>.discover{margin-top:var(--sp-group)!important;margin-bottom:0!important}
+html body #v-radio>.hub-find{margin-top:calc(var(--sp-card) - var(--sp-group))!important;margin-bottom:0!important}
+html body #v-radio:not([hidden]){gap:var(--sp-group)!important}
+html body #v-radio>#hubYou,html body #v-radio>#ramadanHome,html body #v-radio>.discover{margin-top:0!important;margin-bottom:0!important}
 html body #v-radio>#hubYou{padding:calc(var(--sp-row) / 2 + 4px) 0!important}
 html body #hubYou>:is(#sakinaContinue,#resumeRead,#qdaysCard,#stopMark){padding:calc(var(--sp-row) / 2) var(--sp-card)!important}
 html body #v-radio>#hubYou>:not([hidden])~:not([hidden]){margin-top:calc(var(--sp-row) / 2)!important;padding-top:var(--sp-row)!important}
@@ -4149,11 +4150,11 @@ html body #v-radio .discover-tools .discover-card svg{width:20px!important;heigh
 html body #v-radio .discover{padding-block:0!important}
 /* the stations heading has its own ornament line, so the star divider above it rests; the section gap is the heading's own */
 html body #v-radio>.sk-rule.ra{display:none!important}
-html body #v-radio>#stationsHeading{margin-top:var(--sp-section)!important;margin-bottom:0!important}
+html body #v-radio>#stationsHeading{margin-top:calc(var(--sp-section) - var(--sp-group))!important;margin-bottom:0!important}
 html body #v-radio>#stationsHeading p{margin-top:var(--sp-head)!important;text-wrap:balance}
-html body #v-radio>#stationsHeading+*,html body #v-radio>.on-air{margin-top:var(--sp-intro)!important}
-html body #v-radio>.sk-rule{margin:calc(var(--sp-section) / 2) 0!important}
-html body #v-radio>.sk-rule+*{margin-top:calc(var(--sp-section) / 2)!important}
+html body #v-radio>#stationsHeading+*,html body #v-radio>.on-air{margin-top:calc(var(--sp-intro) - var(--sp-group))!important}
+html body #v-radio>.sk-rule{margin:calc(var(--sp-section) / 2 - var(--sp-group)) 0!important}
+html body #v-radio>.sk-rule+*{margin-top:0!important}
 /* «على الهواء»: a narrower button gives the station name more room */
 html body #onAir .oa-go{min-width:0!important;padding:0 14px!important;min-height:44px!important;font-size:.875rem!important;white-space:nowrap}
 
@@ -4209,3 +4210,27 @@ html body #onAir .oa-go{min-width:0!important;padding:0 14px!important;min-heigh
 /* the new flock and the three birds on the branch are the scene's birds now; the two thin far flocks drew across
    the headline at sunset (Dec 26 check), so they stay out whenever the tree is drawn */
 html body .scene.has-land .scene-art .birds{display:none}
+html body #v-radio>#tuner,html body #v-radio>#tuner:has(.tuner-names){margin-bottom:calc(-1 * var(--sp-group))!important}
+html body #v-radio>#ramadanHome:not([hidden]){margin-bottom:0!important}
+html body #hubYou #qdaysCard .qd-txt{flex-direction:row!important;flex-wrap:nowrap!important}
+html body #hubYou #qdaysCard .qd-txt>*{display:inline!important;margin:0!important}
+/* B2 (spacing audit, P1): the «نسخة جديدة جاهزة» bar floats over the page above the tab bar, in the theme's panel
+   colour, so it never hides behind the home sky and its buttons can always be pressed; it pushes nothing down. */
+html body #sakinaUpdatePrompt.sakina-ux-update{position:fixed!important;z-index:95;inset-inline:16px;bottom:calc(var(--dock-h,74px) + env(safe-area-inset-bottom,0px) + 12px);width:auto!important;max-width:520px;margin:0 auto!important;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 16px!important;background:var(--panel)!important;color:var(--ink)!important;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--rule))!important;border-radius:16px!important;box-shadow:0 12px 32px rgba(0,0,0,.22)!important;font-family:inherit!important}
+html body #sakinaUpdatePrompt b{margin:0!important;font-size:.9375rem!important;color:var(--ink)}
+html body #sakinaUpdatePrompt .sakina-ux-update-actions{margin:0!important;gap:8px;flex:none}
+html body #sakinaUpdatePrompt button{min-height:44px;padding:0 14px!important;border-radius:999px!important;font:700 .875rem/1 inherit!important;font-family:inherit!important}
+html body #sakinaUpdatePrompt button.primary{background:var(--gold)!important;color:#fffaf0!important}
+:root[data-theme="dark"] body #sakinaUpdatePrompt button.primary{color:#16130b!important}
+html body #sakinaUpdatePrompt button.secondary{background:transparent!important;color:var(--dim)!important;border:1px solid var(--rule)!important}
+/* B22 (P1): the «⌄» player toggle stays hidden on wide screens when nothing is playing */
+@media (min-width:860px){html body .dock-toggle{display:none!important}}
+/* B19 (P1): on the English home the two hero buttons stay inside the margins; under 400px the second one moves under the first */
+@media (max-width:400px){html[lang="en"] body .scene .scene-acts{flex-wrap:wrap!important;row-gap:8px}html[lang="en"] body .scene .scene-acts>*{flex:1 1 auto!important;min-width:auto!important;padding-inline:16px!important}}
+/* Dec 26 (his iPhone: «٢٦» read as one joined shape): the UI font's Arabic-Indic digits are drawn from Amiri, the
+   face the Hijri date already uses, so every UI number reads clearly; Quran text keeps its own font. */
+@font-face{font-family:'Readex Pro';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/amiri-400-arabic.woff2?v=15422c5f) format('woff2');unicode-range:U+0660-0669;size-adjust:112%}
+/* A2/B1: no star divider between the station cards and «آية اليوم»; the section gap is the heading's own */
+html body #v-radio>.sk-rule.rb{display:none!important}
+html body #v-radio>#ayahDay{margin-top:calc(var(--sp-section) - var(--sp-group))!important}

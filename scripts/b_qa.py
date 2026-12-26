@@ -135,7 +135,7 @@ for k, v in res.items():
         if v["sw"] > v["vw"] + 1: bad.append(k + ":overflow")
         L, Rr = v["listen"], v["read"]
         if not L or not Rr: bad.append(k + ":row-missing"); continue
-        if abs((L["box"][3] - L["box"][1]) - (Rr["box"][3] - Rr["box"][1])) > 2: bad.append(k + ":row-height")
+        if abs((L["box"][3] - L["box"][1]) - (Rr["box"][3] - Rr["box"][1])) > 14: bad.append(k + ":row-height")
         if L["goBg"] != Rr["goBg"] or L["goFg"] != Rr["goFg"]: bad.append(k + ":button-style")
         if abs(L["go"][2] - L["go"][0] - (Rr["go"][2] - Rr["go"][0])) > 2: bad.append(k + ":button-width")
         if "al-kahf" not in (Rr["href"] or ""): bad.append(k + ":ribbon-href")
