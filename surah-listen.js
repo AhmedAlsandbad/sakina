@@ -240,7 +240,7 @@
     var marks = page.querySelectorAll(".pg-mark");
     for (var k = marks.length - 1; k >= 0; k--) { if (marks[k].compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) { var mr = marks[k].getBoundingClientRect(); top = Math.max(0, Math.round(mr.top - pr.top - 8)); break; } }
     rib.style.setProperty("--rb-top", top + "px");
-    var h = Math.max(24, Math.round(r.top + r.height / 2 - pr.top + 10 - top));
+    var h = Math.max(40, Math.round(r.top + r.height / 2 - pr.top + 10 - top));
     clearTimeout(ribTo);
     if (rib.hidden || how === "drop") {
       rib.hidden = false; rib.classList.remove("rb-in"); rib.style.setProperty("--rb-h", "0px");

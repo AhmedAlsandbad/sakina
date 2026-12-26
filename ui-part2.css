@@ -3831,11 +3831,11 @@ html .sf-pen-row .sf-pen b{font-weight:600}
 html .sf-pen-row .sf-pen[aria-pressed="true"]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent)}
 html .sf-pen-row.has-mark .sf-pen-go{flex:1 1 60%;font-weight:600;border-color:color-mix(in srgb,var(--gold) 50%,var(--rule))}
 html .sf-pen-row .sf-pen-clear{flex:1 1 30%;color:var(--dim)}
-html .sf-pen-hint{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:12px;
+html .sf-pen-hint{position:fixed;left:16px;right:16px;margin-inline:auto;width:fit-content;bottom:calc(84px + env(safe-area-inset-bottom));z-index:70;display:flex;align-items:center;gap:12px;
   max-width:calc(100vw - 32px);padding:8px 8px 8px 16px;border-radius:999px;background:var(--panel);color:var(--ink);border:1px solid var(--rule);box-shadow:0 10px 28px -12px rgba(0,0,0,.4);font-size:.9rem}
 html[dir="rtl"] .sf-pen-hint{padding:8px 16px 8px 8px}
 html .sf-pen-hint[hidden]{display:none}
-html .sf-pen-hint span{display:inline-flex;align-items:center;gap:8px}
+html .sf-pen-hint span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 html .sf-pen-hint svg{width:16px;height:16px;color:#2a6b53;flex:none}
 html .sf-pen-hint button{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--gold);color:var(--gold-ink,#1a140a);font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
 /* home: the ribbon line in «وردك مع القرآن» */
