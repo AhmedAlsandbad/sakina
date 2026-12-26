@@ -1,0 +1,22 @@
+name: Reciter probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Probe
+        run: mkdir -p out && python scripts/probe_reciters.py out/reciters.json
+      - name: Publish to branch qa-reciters
+        if: always()
+        run: |
+          cd out && git init -q && git checkout -q -b qa-reciters && git add -A
+          git -c user.name=qa -c user.email=qa@example.com commit -qm "reciter probe ${{ github.sha }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" qa-reciters
