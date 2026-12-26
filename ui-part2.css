@@ -4375,3 +4375,12 @@ html body main.seo .seo-share .seo-share-btn{flex:1 1 0!important;min-width:0!im
 @media (max-width:339px){html body main.seo .seo-share{flex-wrap:wrap!important}}
 @media (max-width:560px){html body main.seo .rec-hero .seo-share{justify-content:center!important}}
 html body #v-radio>.sadaqa.dedication{margin-top:-16px!important}
+/* B4 (Dec 26): while a reciter is open inside the app, the mushaf and plan cards above step aside so the reciter starts at the top */
+html body #v-quran:has(#qReciter:not([hidden])) :is(#qOpenMushaf,#qOpenSub,.mushaf-entry,#khatmaCard){display:none!important}
+/* B7: the ruqyah status line keeps its room, so pressing play no longer pushes the page down */
+html body #rStatus{display:block!important;min-height:1.6em;margin:8px 0 12px!important}
+html body #rStatus:empty{visibility:hidden}
+/* measured without the scroll-in offset: final home rhythm */
+html body #v-radio>#ayahDay{margin-top:20px!important}
+html body #v-radio>.hub-note-wrap{margin-top:20px!important}
+html body #v-radio>.sadaqa.dedication{margin-top:4px!important}
