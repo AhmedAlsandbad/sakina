@@ -29,3 +29,4 @@ jobs:
           cd out && git init -q && git checkout -q -b qa-hero && git add -A
           git -c user.name=qa -c user.email=qa@example.com commit -qm "hero ${{ github.sha }}"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" qa-hero
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" qa-hero:qa-hero-$(echo ${{ github.sha }} | cut -c1-7)
