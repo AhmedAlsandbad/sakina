@@ -581,7 +581,8 @@
     function mountSheet() {
       var ref = $("#shStageBtn") || $("#shTextBtn");
       if (!ref || $("#shMemoBtn")) return;
-      sheetBtn = html("button", "chip sh-memo", IC.repeat + " <span>تكرار للحفظ</span>");
+      /* Dec 26 (his screenshot): in the player's tools grid, styled like the other tools (icon over a full label). */
+      sheetBtn = html("button", ($(".sk-actions") ? "sk-pill" : "chip") + " sh-memo", IC.repeat + ' <span class="sk-pill-t">تكرار للحفظ</span>');
       sheetBtn.type = "button"; sheetBtn.id = "shMemoBtn"; sheetBtn.hidden = true;
       ref.parentNode.insertBefore(sheetBtn, ref.nextSibling);
       sheetBtn.onclick = function () { open(app.info().n); };
@@ -1150,7 +1151,7 @@
     function mount() {
       var ref = $("#shMemoBtn") || $("#shStageBtn") || $("#shTextBtn");
       if (ref && !$("#shOfflineBtn")) {
-        chip = html("button", "chip sh-off", '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> <span>حفظ بدون نت</span>');
+        chip = html("button", ($(".sk-actions") ? "sk-pill" : "chip") + " sh-off", '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> <span class="sk-pill-t">حفظ بدون نت</span>');
         chip.type = "button"; chip.id = "shOfflineBtn"; chip.hidden = true;
         ref.parentNode.insertBefore(chip, ref.nextSibling);
         chip.onclick = function () { var it = cur(); if (!it) return; if (jobs[it.url] || isSaved(it.url)) remove(it.url); else save(it); };
