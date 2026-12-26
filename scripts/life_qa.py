@@ -13,10 +13,10 @@ HIT = r"""() => { const R = e => e && e.getBoundingClientRect(); const sc = docu
   const sunE = sc.querySelector('.scene-art .sun-disc'), moonE = sc.querySelector('.scene-art .moon');
   [sunE, moonE].forEach((e, i) => { if (!e || +getComputedStyle(e).opacity < .1) return; const n = R(e); if (!n.width) return; cr.forEach(c => { if (c.right > n.left + 2 && c.left < n.right - 2 && c.bottom > n.top + 2 && c.top < n.bottom - 2) cHit.push(10 + i); }); });
   const owl = R(sc.querySelector('.ln-owl')); const cls = sc.className;
-  return { flying: birds.length, hit, cHit, crown: (r => r && [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)])(R(sc.querySelector('.ln-crown'))), acts: (r => r && [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)])(R(sc.querySelector('.scene-acts'))), dbg: sc.dataset.crown, owl: owl && [Math.round(owl.left), Math.round(owl.top), Math.round(owl.width), Math.round(owl.height)], cls: cls.split(' ').filter(c => /^(tb-|ow-|fl-)/.test(c)) }; }"""
+  return { flying: birds.length, hit, cHit, nx: (e => e && [e.textContent, e.scrollWidth > e.clientWidth + 1, Math.round(e.getBoundingClientRect().width)])(document.getElementById('scNextTx')), crown: (r => r && [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)])(R(sc.querySelector('.ln-crown'))), acts: (r => r && [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)])(R(sc.querySelector('.scene-acts'))), dbg: sc.dataset.crown, owl: owl && [Math.round(owl.left), Math.round(owl.top), Math.round(owl.width), Math.round(owl.height)], cls: cls.split(' ').filter(c => /^(tb-|ow-|fl-)/.test(c)) }; }"""
 with sync_playwright() as p:
     b = p.chromium.launch()
-    plan = [("08:00", (390,), [3]), ("11:00", (375, 390, 430), [3, 6, 9, 12]), ("17:05", (390, 430), [2, 5, 8, 11, 14, 17]), ("18:20", (390,), [3]), ("18:40", (390,), [3]), ("21:00", (390,), [3]), ("03:00", (390,), [3]), ("05:45", (390, 1280), [3])]
+    plan = [("08:00", (390,), [3]), ("11:00", (375, 390, 430), [3, 6, 9, 12]), ("17:05", (390, 430), [2, 5, 8, 11, 14, 17]), ("18:20", (390,), [3]), ("18:40", (390,), [3]), ("21:00", (390,), [3]), ("03:00", (390,), [3]), ("05:45", (390, 1280), [3]), ("17:40", (320, 430), [3]), ("17:41", (390,), [3]), ("21:01", (320, 375), [3])]
     for when, widths, shots in plan:
         for th in ("light", "dark"):
             for w in widths:
@@ -38,7 +38,7 @@ with sync_playwright() as p:
                     res[nm] = {"error": str(e)[:200]}
                 ctx.close()
     b.close()
-bad = [k for k, v in res.items() if v.get("error") or v.get("hits") or (k.startswith(("1100", "1705")) and not v.get("maxFlying"))]
+bad = [k for k, v in res.items() if v.get("error") or v.get("hits") or any(sm.get("nx") and sm["nx"][1] for sm in v.get("samples", [])) or (k.startswith(("1100", "1705")) and not v.get("maxFlying"))]
 res["_bad"] = bad
 json.dump(res, open(f"{out}/life.json", "w"), indent=1, ensure_ascii=False)
 print("BAD", bad)

@@ -4324,3 +4324,9 @@ html body .ramadan-home .rh-tx b{text-wrap:balance}
 }
 /* Row 45 (Dec 26): tiles to «إذاعات القرآن الكريم» about 30px of clear space, as the audit asks */
 html body #v-radio>#stationsHeading{margin-top:calc(var(--sp-section) - var(--sp-group) - 10px)!important}
+/* Row 41, second pass (Dec 26): one phrase, right aligned on one baseline: the prayer in Ruqaa gold, a soft «بعد»,
+   then the time left in full words as the main figure in the site face (digits in the same face). No clock time. */
+html body .scene #scNextTx{justify-content:flex-start!important;gap:8px!important;white-space:nowrap}
+html body .scene #scNextTx .at{display:none!important}
+html body .scene #scNextTx .in{margin-inline-start:0!important;font-size:.9375rem!important;font-weight:400!important;color:rgba(255,248,236,.72)!important}
+html body .scene #scNextTx .left{font-family:var(--f-body);font-size:clamp(1.0625rem,4.6vw,1.25rem);font-weight:600;color:#fff8ec;font-variant-numeric:tabular-nums;letter-spacing:0}
