@@ -3733,8 +3733,10 @@ html[data-text="xl"] body #ayahDay .ayah-day-acts:has(>.ayah-mode-go:not([hidden
 html body #ayahDay .ayah-day-acts>.ayah-mode-note{grid-column:1/-1!important;min-height:0!important;margin:0 0 -2px;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:0;
   color:var(--gold)!important;font-size:.84rem;font-weight:600;line-height:1.5;text-align:center;white-space:normal}
 html body #ayahDay .ayah-day-acts>.ayah-mode-note[hidden]{display:none!important}
-/* the prayer tab's own card already says what the small next-prayer pill says, so the pill rests on this tab */
-html body main:has(#v-prayer:not([hidden])) :is(#prayerBar,#nextChip){display:none!important}
+/* Dec 26, his decision «شيله خالص»: the next-prayer pill at the top of every section is gone. The element stays
+   hidden in the markup only because the home hero's next-prayer line copies its text; the hero line, the prayer
+   card and the prayer alerts are unchanged. */
+html body #prayerBar,html body #prayerBar[hidden]{display:none!important}
 /* Audit T-01 (English header on phones): the header never runs wider than the screen. Below 600px the
    «Open player» chip rests (the bottom bar opens the player); the icons keep 44px and the logo may shrink. */
 @media (max-width:599px){html[lang="en"] header.top .hd>.chip.primary{display:none!important}}
@@ -3742,3 +3744,11 @@ html[lang="en"] header.top .wrap{min-width:0}
 html[lang="en"] header.top .hd{min-width:0;flex-wrap:nowrap}
 html[lang="en"] header.top .hd .icon-btn{flex:0 0 44px}
 html[lang="en"] header.top .logo{min-width:0;overflow:hidden}
+/* prayer tab header on phones: the title on its own line and the location control the full width under it,
+   so neither leaves empty space beside it (his screenshot, Dec 26 12:39) */
+@media (max-width:599px){
+  html #v-prayer>.sh{gap:12px}
+  html #v-prayer>.sh>h2{flex:1 1 100%}
+  html #v-prayer .p-loc{flex:1 1 100%}
+  html #v-prayer .p-loc>select#pCity{max-width:none}
+}
