@@ -205,6 +205,13 @@ function setMeta(it) {
      down; a deep link that plays during start-up must not trip on it. */
   let photo = "";
   try { const slug = it.rec != null && REC_PHOTOS[it.rec]; if (slug) photo = "/reciters/photos/" + slug + ".webp"; } catch (e) {}
+  /* Row 34 (Dec 26): items made without a reciter id (adhkar by العفاسي, the sleep wird, Friday's الكهف, a queue saved
+     before ids were kept) still get the reciter's photo, found by the reciter's name. */
+  if (!photo && it.sub) try {
+    const t = tight(it.sub), r = RECITERS.find(x => tight(x.name) === t);
+    const slug = (r && REC_PHOTOS[r.id]) || (PHOTO_BY_NAME && PHOTO_BY_NAME[t]);
+    if (slug) photo = "/reciters/photos/" + slug + ".webp";
+  } catch (e) {}
   const sh = $("#sheet"); if (photo) sh.dataset.photo = photo; else delete sh.dataset.photo;
   $("#capTitle").textContent = it.title;
   $("#capSub").textContent = it.sub;

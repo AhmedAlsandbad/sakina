@@ -86,6 +86,14 @@ with sync_playwright() as p:
         except Exception as e:
             res["theme-" + th] = {"error": str(e)[:200]}
         ctx.close()
+    # row 34: an item without a reciter id (as the adhkar by العفاسي) still shows the reciter's photo in the player
+    ctx = ctx_for(b, 390, 844, page=77); pg = ctx.new_page()
+    try:
+        pg.goto(base + "/#quran", wait_until="load"); pg.wait_for_timeout(5000)
+        pg.evaluate("() => window.sakinaApp && sakinaApp.playItems([{ kind: 'file', key: 'qa:alafasy', title: 'أذكار الصباح', sub: 'مشاري العفاسي', eyebrow: 'أذكار مسموعة', url: '/offline.html' }], 0)"); pg.wait_for_timeout(1200)
+        res["photo-no-rec"] = pg.evaluate("() => document.getElementById('sheet').dataset.photo || ''")
+    except Exception as e: res["photo-no-rec"] = "error " + str(e)[:150]
+    ctx.close()
     b.close()
 bad = []
 for k, v in res.items():

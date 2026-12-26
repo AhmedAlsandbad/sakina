@@ -4694,3 +4694,5 @@ html.read-focus #qReading>.reading-layout{margin-block:auto!important;width:100%
 html.read-focus.mx-ui #qReading{padding-top:var(--mx-top)!important;padding-bottom:var(--mx-bot)!important}
 html.read-focus.mx-ui #qReading .mushaf-art{max-height:calc(100dvh - var(--mx-top) - var(--mx-bot) - 12px)!important}
 @media (prefers-reduced-motion:no-preference){html.read-focus:not([data-motion="reduce"]) #qReading{transition:padding .32s cubic-bezier(.2,.8,.2,1)}}
+/* while the tafsir sheet is open in full screen, the page rises to the top so the chosen ayah stays in view above it */
+html.read-focus:has(#tafsirPanel.tafsir-open) #qReading>.reading-layout{margin-top:0!important}
