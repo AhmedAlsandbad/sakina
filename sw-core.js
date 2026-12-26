@@ -14,26 +14,26 @@ const STATE_URL = "/__sakina/reminder-state";
 const SHELL = [
   "/",
   "/offline.html",
-  "/app.bundle.css?v=74fa2ba2",
-  "/seo.bundle.css?v=c09551d1",
-  "/ui-part2.css?v=37ca1d2b",
-  "/data.js?v=6f34d5f1",
-  "/app.js?v=79702b36",
-  "/app-core.js?v=1c42974e",
-  "/app-loader.js?v=4f0de0f1",
-  "/seo.js?v=75f588b2",
-  "/seo-core.js?v=548b5258",
-  "/analytics.js?v=4175447a", "/appearance.js?v=96486945",
-  "/pwa.js?v=9d835665",
-  "/reminders.js?v=ea31d00f",
-  "/push-config.js?v=15781e39",
-  "/fonts/readex-pro-400-arabic.woff2?v=60d93182",
-  "/fonts/aref-ruqaa-700-arabic-subset.woff2?v=e5b682b4",
-  "/manifest.webmanifest",
-  "/icon.svg?v=7",
-  "/favicon.svg?v=5",
-  "/badge-96.png",
-  "/icon-192.png?v=7"
+  "/AhmedAlsandbad/sakina/preview-player-5/app.bundle.css?v=74fa2ba2",
+  "/AhmedAlsandbad/sakina/preview-player-5/seo.bundle.css?v=c09551d1",
+  "/AhmedAlsandbad/sakina/preview-player-5/ui-part2.css?v=37ca1d2b",
+  "/AhmedAlsandbad/sakina/preview-player-5/data.js?v=6f34d5f1",
+  "/AhmedAlsandbad/sakina/preview-player-5/app.js?v=79702b36",
+  "/AhmedAlsandbad/sakina/preview-player-5/app-core.js?v=1c42974e",
+  "/AhmedAlsandbad/sakina/preview-player-5/app-loader.js?v=4f0de0f1",
+  "/AhmedAlsandbad/sakina/preview-player-5/seo.js?v=75f588b2",
+  "/AhmedAlsandbad/sakina/preview-player-5/seo-core.js?v=548b5258",
+  "/AhmedAlsandbad/sakina/preview-player-5/analytics.js?v=4175447a", "/AhmedAlsandbad/sakina/preview-player-5/appearance.js?v=96486945",
+  "/AhmedAlsandbad/sakina/preview-player-5/pwa.js?v=9d835665",
+  "/AhmedAlsandbad/sakina/preview-player-5/reminders.js?v=ea31d00f",
+  "/AhmedAlsandbad/sakina/preview-player-5/push-config.js?v=15781e39",
+  "/AhmedAlsandbad/sakina/preview-player-5/fonts/readex-pro-400-arabic.woff2?v=60d93182",
+  "/AhmedAlsandbad/sakina/preview-player-5/fonts/aref-ruqaa-700-arabic-subset.woff2?v=e5b682b4",
+  "/AhmedAlsandbad/sakina/preview-player-5/manifest.webmanifest",
+  "/AhmedAlsandbad/sakina/preview-player-5/icon.svg?v=7",
+  "/AhmedAlsandbad/sakina/preview-player-5/favicon.svg?v=5",
+  "/AhmedAlsandbad/sakina/preview-player-5/badge-96.png",
+  "/AhmedAlsandbad/sakina/preview-player-5/icon-192.png?v=7"
 ];
 
 // Install-time icons (icon-512, maskable, apple-touch) are deliberately not precached:
@@ -48,9 +48,9 @@ const SHELL = [
 // logged, install still succeeds, and the runtime cache fills the gap on next use.
 const CRITICAL_PATHS = new Set([
   "/", "/offline.html",
-  "/app.bundle.css", "/ui-part2.css", "/seo.bundle.css",
-  "/data.js", "/app.js", "/app-core.js", "/app-loader.js",
-  "/seo.js", "/seo-core.js"
+  "/AhmedAlsandbad/sakina/preview-player-5/app.bundle.css", "/AhmedAlsandbad/sakina/preview-player-5/ui-part2.css", "/AhmedAlsandbad/sakina/preview-player-5/seo.bundle.css",
+  "/AhmedAlsandbad/sakina/preview-player-5/data.js", "/AhmedAlsandbad/sakina/preview-player-5/app.js", "/AhmedAlsandbad/sakina/preview-player-5/app-core.js", "/AhmedAlsandbad/sakina/preview-player-5/app-loader.js",
+  "/AhmedAlsandbad/sakina/preview-player-5/seo.js", "/AhmedAlsandbad/sakina/preview-player-5/seo-core.js"
 ]);
 
 async function precacheShell() {
@@ -186,8 +186,8 @@ self.addEventListener("push", event => {
   const title = data.title || "سكينة قرآن";
   const options = {
     body: data.body || "لديك تذكير جديد من سكينة قرآن.",
-    icon: data.icon || "/icon-192.png",
-    badge: data.badge || "/badge-96.png",
+    icon: data.icon || "/AhmedAlsandbad/sakina/preview-player-5/icon-192.png",
+    badge: data.badge || "/AhmedAlsandbad/sakina/preview-player-5/badge-96.png",
     image: data.image || undefined,
     tag: data.tag || "sakina-quran",
     renotify: !!data.renotify,
@@ -427,8 +427,8 @@ async function showReminder(event) {
   if (state.fired[event.id]) return { shown: false };
   const result = await calmShow(event.title, {
     body: event.body,
-    icon: "/icon-192.png",
-    badge: "/badge-96.png",
+    icon: "/AhmedAlsandbad/sakina/preview-player-5/icon-192.png",
+    badge: "/AhmedAlsandbad/sakina/preview-player-5/badge-96.png",
     tag: event.tag,
     renotify: false,
     dir: event.lang === "en" ? "ltr" : "rtl",
@@ -513,7 +513,7 @@ self.addEventListener("message", event => {
   if (data.type === "SHOW_NOTIFICATION") {
     const p = data.payload || {};
     event.waitUntil(self.registration.showNotification(p.title || "سكينة قرآن", {
-      body: p.body || "", icon: p.icon || "/icon-192.png", badge: p.badge || "/badge-96.png", tag: p.tag || "sakina-local", dir: "rtl", lang: "ar", data: { url: p.url || "/" }
+      body: p.body || "", icon: p.icon || "/AhmedAlsandbad/sakina/preview-player-5/icon-192.png", badge: p.badge || "/AhmedAlsandbad/sakina/preview-player-5/badge-96.png", tag: p.tag || "sakina-local", dir: "rtl", lang: "ar", data: { url: p.url || "/" }
     }));
   }
 });
