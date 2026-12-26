@@ -127,6 +127,7 @@ def load_content() -> dict:
         "surahs": {s["number"]: s for s in quran["surahs"]},
         "fadl": {e["slug"]: e for e in fadl["entries"]},
         "adhkar": {c["slug"]: c for c in adhkar["categories"]},
+        "surahs_reg": json.loads((DATA / "registries.json").read_text(encoding="utf-8"))["surahs"],
     }
 
 
@@ -194,15 +195,28 @@ COUNT_AR = {1: "مرة واحدة", 2: "مرتان", 3: "٣ مرات", 4: "٤ م
             7: "٧ مرات", 10: "١٠ مرات", 33: "٣٣ مرة", 100: "١٠٠ مرة"}
 
 
+ORDINAL_AR = ["", "الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر"]
+
+
 def render_adhkar_texts(content: dict, slug: str) -> str:
     cat = content["adhkar"][slug]
     out = []
     for i, t in enumerate(cat["texts"], 1):
         count = COUNT_AR.get(t["count"], f'{ar_num(t["count"])} {"مرات" if 3 <= t["count"] <= 10 else "مرة"}')
         heading = t.get("title_ar") or cat["name_ar"]
+        h2 = f'{esc(heading)} ({ar_num(i)})'
+        if cat.get("source_kind") == "quran":
+            # «الدعاء الأول · سورة الإسراء • الآية ٢٤», the surah and ayah opening the verse in place (audit 88)
+            m = re.match(r"سورة (.+?)، الآية (\d+)", t["reference_ar"])
+            sr = m and next((x for x in content["surahs_reg"] if x["name"] == m.group(1)), None)
+            if sr:
+                n = int(m.group(2))
+                href = (f'/surahs/{sr["slug"]}/#ayah-{n}' if (ROOT / "surahs" / sr["slug"] / "index.html").exists()
+                        else f'/mushaf/?surah={sr["number"]}&amp;ayah={n}')
+                h2 = (f'الدعاء {ORDINAL_AR[i] if i < len(ORDINAL_AR) else ar_num(i)} · '
+                      f'<a href="{href}">سورة {esc(sr["name"])} • الآية {ar_num(n)}</a>')
         out.append(
-            f'<section class="box" id="dhikr-{i}"><h2>{esc(heading)} '
-            f'({ar_num(i)})</h2><p class="count">{count}</p>'
+            f'<section class="box" id="dhikr-{i}"><h2>{h2}</h2><p class="count">{count}</p>'
             f'<p class="dhikr">{esc(t["text_ar"])}</p>'
             f'<p class="muted">المصدر: {esc(t["reference_ar"].translate(AR_DIGITS))}</p></section>')
     if cat.get("source_kind") == "quran":
