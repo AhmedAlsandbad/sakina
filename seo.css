@@ -290,3 +290,6 @@ html[data-motion="reduce"] .time.next::after{animation:none!important}
 .report-box p{margin:0 0 8px}
 .report-box pre{white-space:pre-wrap;font:inherit;margin:0 0 16px;padding:12px;border-radius:12px;background:var(--bg,transparent);border:1px dashed var(--rule,rgba(127,127,127,.3))}
 .report-copy{min-height:44px;padding:0 24px;border-radius:999px;border:1px solid var(--rule,currentColor);background:transparent;color:inherit;font:inherit;cursor:pointer}
+/* station stream unreachable: a calm line under the card */
+.station-note{grid-column:1/-1;margin:8px 0 0;padding:8px 12px;border-radius:12px;border:1px solid var(--rule,#ddcfac);background:color-mix(in srgb,var(--live,#b3321e) 6%,transparent);color:var(--ink,#1c2a24);font-size:.9rem;line-height:1.6}
+.station-note[hidden]{display:none}

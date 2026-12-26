@@ -330,6 +330,12 @@
     const reset = btn => { btn.innerHTML = PLAY; btn.setAttribute("aria-pressed", "false");
       if (btn.dataset.playLabel) btn.setAttribute("aria-label", btn.dataset.playLabel);
       btn.closest(".station-card")?.classList.remove("playing"); };
+    /* A stream that fails says so under its card (it used to fall back to Play silently). */
+    const note = (btn, msg) => { const card = btn.closest(".station-card") || btn.parentNode; let n = card.nextElementSibling;
+      if (!n || !n.classList.contains("station-note")) { if (!msg) return; n = document.createElement("p"); n.className = "station-note"; n.setAttribute("role", "status"); card.after(n); }
+      n.textContent = msg || ""; n.hidden = !msg; };
+    const fail = btn => { reset(btn); if (current === btn) current = null;
+      note(btn, document.documentElement.lang === "en" ? "This station's stream isn't reachable from its source right now. Try again later or pick another station." : "بث هذه الإذاعة غير متاح الآن من مصدرها. جرّب بعد قليل أو اختر إذاعة أخرى."); };
     stationBtns.forEach(btn => btn.addEventListener("click", () => {
       if (current === btn && !stream.paused) { stream.pause(); reset(btn); current = null; return; }
       if (current && current !== btn) reset(current);
@@ -339,16 +345,16 @@
       btn.innerHTML = PAUSE; btn.setAttribute("aria-pressed", "true");
       if (btn.dataset.playLabel) btn.setAttribute("aria-label", btn.dataset.playLabel.replace(/^تشغيل /, "إيقاف ").replace(/^Play /, "Pause "));
       btn.closest(".station-card")?.classList.add("playing");
-      const go = () => stream.play().catch(() => { reset(btn); current = null; });
+      note(btn, ""); const go = () => stream.play().catch(e => { if (e && e.name === "AbortError") { reset(btn); if (current === btn) current = null; } else fail(btn); });
       /* HLS stations (Abu Dhabi, Oman): native in Safari/iOS/Android; hls.js elsewhere, loaded on first use. */
       if (/\.m3u8(\?|$)/.test(btn.dataset.playStream) && !stream.canPlayType("application/vnd.apple.mpegurl")) {
-        loadHls().then(() => { if (current !== btn) return; if (hls) hls.destroy(); hls = new window.Hls(); hls.loadSource(btn.dataset.playStream); hls.attachMedia(stream); go(); }, () => { reset(btn); current = null; });
+        loadHls().then(() => { if (current !== btn) return; if (hls) hls.destroy(); hls = new window.Hls(); hls.on(window.Hls.Events.ERROR, (ev, d) => { if (d && d.fatal && current === btn) fail(btn); }); hls.loadSource(btn.dataset.playStream); hls.attachMedia(stream); go(); }, () => fail(btn));
         return;
       }
       if (hls) { hls.destroy(); hls = null; stream.src = btn.dataset.playStream; }
       go();
     }));
-    stream.addEventListener("error", () => { if (current) { reset(current); current = null; } });
+    stream.addEventListener("error", () => { if (current) fail(current); });
     stream.addEventListener("pause", () => { if (current && stream.paused) { const b = current; current = null; reset(b); } });
   }
 
