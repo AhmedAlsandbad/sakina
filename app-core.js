@@ -1313,7 +1313,10 @@ function syncRecRadio(r) {
   const fb = $("#followRec"); if (!fb || !r) return;
   let rb = document.getElementById("recRadio");
   if (!rb) { rb = document.createElement("button"); rb.type = "button"; rb.className = "chip rec-radio-chip"; rb.id = "recRadio";
-    rb.onclick = () => playRadio(RADIOS.find(x => String(x.id) === rb.dataset.radio)); fb.after(rb); }
+    rb.onclick = () => playRadio(RADIOS.find(x => String(x.id) === rb.dataset.radio));
+    /* Dec 27: follow and the reciter's radio sit together on one centred row under the name */
+    let acts = fb.closest(".rec-acts"); if (!acts) { acts = document.createElement("div"); acts.className = "rec-acts"; fb.before(acts); acts.append(fb); }
+    acts.append(rb); }
   const ra = RAD_BY_REC.get(r.id);
   rb.hidden = !ra;
   if (ra) { rb.dataset.radio = ra.id; rb.innerHTML = `<span class="live-dot" aria-hidden="true"></span>إذاعة القارئ متواصلة`; rb.setAttribute("aria-label", "تشغيل إذاعة " + r.name); }

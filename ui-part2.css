@@ -4733,3 +4733,23 @@ html body #capsule #capOpen>.mo-eq{grid-column:1;grid-row:2;margin:0!important;h
 html body #capsule #capOpen>small{grid-column:2;grid-row:2;min-width:0}
 html:not([data-player="playing"]) body #capsule #capOpen>small{grid-column:1/-1}
 html body #capsule .mo-eq i{background:var(--gold)!important}
+/* in-app reciter page: one centred header like the reciter's own web page (arch photo, name, recording, actions) */
+html body #qReciter .rec-head{flex-direction:column!important;align-items:center!important;text-align:center;gap:12px!important;margin:8px 0 16px!important}
+html body #qReciter .rec-head>.min0{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%}
+html body #qReciter #recAvatar{width:96px!important;height:112px!important;font-size:2.25rem;border:2px solid color-mix(in srgb,var(--gold) 70%,transparent)!important;box-shadow:0 8px 24px -12px rgba(0,0,0,.45);overflow:hidden;padding:0}
+html body #qReciter #recAvatar img{width:100%;height:100%;object-fit:cover;display:block}
+html body #qReciter #recName{font-size:clamp(1.5rem,6vw,2rem)!important;line-height:1.45!important;text-wrap:balance}
+html body #qReciter #recMeta{font-size:.9375rem;line-height:1.6}
+html body #qReciter .rec-head>.min0>:is(#followRec,#recRadio){margin:0!important}
+html body #qReciter .rec-head>.min0:has(#followRec){flex-wrap:wrap}
+html body #qReciter .rec-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px}
+html body #qReciter #moshafChips{display:flex!important;flex-wrap:wrap!important;justify-content:center;overflow:visible!important;gap:8px;margin-bottom:12px}
+html body #qReciter #moshafChips[hidden]{display:none!important}
+html body #qReciter #moshafChips>.chip{flex:0 1 auto;max-width:100%;white-space:normal}
+html body #qReciter>.row{justify-content:center;gap:8px;margin-bottom:16px}
+@media (prefers-reduced-motion:no-preference){
+  html body #qReciter:not([hidden]) .rec-head,html body #qReciter:not([hidden]) #moshafChips,html body #qReciter:not([hidden])>.row{animation:recIn .42s cubic-bezier(.2,.7,.2,1) both}
+  html body #qReciter:not([hidden]) #moshafChips{animation-delay:.06s}
+  html body #qReciter:not([hidden])>.row{animation-delay:.1s}
+}
+@keyframes recIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
