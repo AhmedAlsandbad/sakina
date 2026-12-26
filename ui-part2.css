@@ -4758,3 +4758,5 @@ html body #qReciter .rec-acts>.chip{min-height:44px!important;height:44px;displa
 html body #qReciter .rec-acts>.chip[hidden]{display:none!important}
 html body #v-quran #qReciter #recAvatar{border-radius:48px 48px 12px 12px!important}
 html body #v-quran #qReciter #recAvatar img{border-radius:0!important}
+/* at the narrowest phones the reciter's name had been hidden, leaving the bars alone: keep the name beside them */
+@media (max-width:350px){html body #capsule #capOpen>small{display:block!important;font-size:.6875rem!important}}
