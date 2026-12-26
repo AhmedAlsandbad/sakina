@@ -3797,7 +3797,7 @@ html.tahajjud.surah-focus body{background:#0b0a08!important}
 
 /* the ribbon: woven green fabric with gold stitching, a fold where it leaves the frame, a swallowtail end; it hangs in
    the frame's margin (never over the text), drops and settles, slides when moved and draws back up when removed */
-html .surah-page .sk-ribbon{position:absolute;top:-5px;inset-inline-end:2px;z-index:3;width:9px;height:var(--rb-h,0px);pointer-events:none;
+html .surah-page .sk-ribbon{position:absolute;top:calc(var(--rb-top,0px) - 5px);inset-inline-end:2px;z-index:3;width:9px;height:var(--rb-h,0px);pointer-events:none;
   transform-origin:50% 0;filter:drop-shadow(0 1.5px 1.2px rgba(0,0,0,.3));transition:height .85s cubic-bezier(.2,1.22,.36,1)}
 @media (min-width:561px){html .surah-page .sk-ribbon{width:12px;inset-inline-end:3px}}
 html .surah-page .sk-ribbon[hidden]{display:none}
@@ -3814,7 +3814,7 @@ html.tahajjud .surah-page .sk-ribbon{filter:drop-shadow(0 1px 1px rgba(0,0,0,.4)
 html[data-motion="reduce"] .surah-page .sk-ribbon{transition:none!important;animation:none!important}
 
 /* the marked ayah: a light highlight that spreads right to left when set, and glows briefly on return */
-html .surah-text .ayah.is-stop{background:linear-gradient(var(--rp-hl),var(--rp-hl)) no-repeat 100% 0/100% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:4px}
+html .surah-text .ayah.is-stop{background:linear-gradient(transparent 20%,var(--rp-hl) 20% 84%,transparent 84%) no-repeat 100% 0/100% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:4px}
 @media (prefers-reduced-motion:no-preference){
   html:not([data-motion="reduce"]) .surah-text .ayah.is-stop.stop-new{animation:hlSpread .75s cubic-bezier(.2,.7,.3,1) .25s both}
   html:not([data-motion="reduce"]) .surah-text .ayah.is-stop.stop-glow{animation:hlGlow 1.8s ease-out both}

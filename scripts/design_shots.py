@@ -127,5 +127,39 @@ with sync_playwright() as p:
         except Exception as e:
             res[nm] = {"error": str(e)[:200]}
         ctx.close()
+    # ribbon flow: place from the Aa panel, frames of the drop, undo, offer when leaving reading mode
+    ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True, locale="ar", timezone_id="Asia/Dubai")
+    ctx.add_init_script(init_js(TIMES["morn"], "light"))
+    pg = ctx.new_page(); rf = {}
+    try:
+        pg.goto(base + "/surahs/al-kahf/", wait_until="load"); pg.wait_for_timeout(3000)
+        pg.click(".sf-enter"); pg.wait_for_timeout(1500)
+        pg.evaluate("() => document.getElementById('ayah-6').scrollIntoView({block: 'center'})"); pg.wait_for_timeout(800)
+        pg.click(".sf-aa"); pg.wait_for_timeout(400)
+        rf["panel"] = pg.evaluate("() => { const s = document.querySelector('.sf-sheet'); const r = s.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), top: Math.round(r.top), label: document.querySelector('.sf-pen b').textContent }; }")
+        pg.screenshot(path=f"{out}/ribbon-panel.png")
+        pg.click(".sf-pen"); pg.wait_for_timeout(300)
+        rf["hint"] = pg.evaluate("() => document.querySelector('.sf-pen-hint').textContent")
+        pg.evaluate("() => { const a = document.getElementById('ayah-7'); a.click(); }")
+        for t in (60, 250, 500, 900, 1800):
+            pg.wait_for_timeout(t - (rf.get('_t') or 0)); rf['_t'] = t
+            rf[f"h{t}"] = pg.evaluate("() => { const r = document.querySelector('.sk-ribbon'); return r && !r.hidden ? Math.round(r.getBoundingClientRect().height) : 0; }")
+            pg.screenshot(path=f"{out}/ribbon-{t}.png")
+        rf["stored"] = pg.evaluate("() => JSON.parse(localStorage.getItem('sakina:ayahMarks') || '[]').filter(m => m.k === 'stop')")
+        rf["sheetOpen"] = pg.evaluate("() => { const s = document.querySelector('.ayah-share-bar'); return !!s && !s.hidden; }")
+        pg.evaluate("() => { const u = document.querySelector('[data-pen-undo]'); if (u) u.click(); }"); pg.wait_for_timeout(900)
+        rf["afterUndo"] = pg.evaluate("() => JSON.parse(localStorage.getItem('sakina:ayahMarks') || '[]').filter(m => m.k === 'stop').length")
+        pg.evaluate("() => document.getElementById('ayah-20').scrollIntoView({block: 'start'})"); pg.wait_for_timeout(600)
+        pg.click(".sf-aa"); pg.wait_for_timeout(300); pg.click(".sf-exit"); pg.wait_for_timeout(1200)
+        rf["offer"] = pg.evaluate("() => { const h = document.querySelector('.sf-pen-hint'); return h && !h.hidden ? h.textContent : null; }")
+        pg.screenshot(path=f"{out}/ribbon-offer.png")
+        pg.evaluate("() => { const b = document.querySelector('[data-pen-offer]'); if (b) b.click(); }"); pg.wait_for_timeout(1500)
+        rf["afterOffer"] = pg.evaluate("() => JSON.parse(localStorage.getItem('sakina:ayahMarks') || '[]').filter(m => m.k === 'stop')")
+        pg.goto(base + "/", wait_until="load"); pg.wait_for_timeout(3500)
+        rf["home"] = pg.evaluate("() => { const e = document.getElementById('stopMark'); return e ? [e.textContent, e.getAttribute('href')] : null; }")
+        rf.pop('_t', None)
+    except Exception as e:
+        rf["error"] = str(e)[:300]
+    res["ribbon"] = rf; ctx.close()
     b.close()
 json.dump(res, open(f"{out}/design.json", "w"), indent=1, ensure_ascii=False)
