@@ -3762,3 +3762,82 @@ html[lang="en"] header.top .logo{min-width:0;overflow:hidden}
   html[lang="en"] .scene .scene-acts>*{flex:1 1 0;min-width:0;justify-content:center;padding-inline:12px!important;white-space:nowrap}
 }
 @media (max-width:359px){html[lang="en"] .scene .scene-acts{flex-wrap:wrap!important}html[lang="en"] .scene .scene-acts>*{flex:1 1 100%}}
+/* Ayah numbers in the gold star (Dec 26, his note: the number sat low and small): the digits use the body face, whose
+   figures sit on the centre line, set a little larger and bolder, and sized down for two and three digits so they stay
+   inside the inner ring. Ink on the page colour keeps contrast above 4.5:1 in every reading theme (audit T-05). */
+html .surah-page .ayah-num{font-size:.62em;vertical-align:.1em}
+html .surah-page .ayah-num .an-d{position:relative;display:block;font-family:var(--f-body),system-ui,sans-serif;font-weight:600;font-size:1.06em;line-height:1;letter-spacing:-.02em;color:var(--ink);font-feature-settings:normal;transform:translateY(.02em)}
+html .surah-page .ayah-num .an-d[data-d="2"]{font-size:.96em}
+html .surah-page .ayah-num .an-d[data-d="3"]{font-size:.8em;letter-spacing:-.04em}
+/* Reading page (Dec 26, his notes: the background tired the eyes; make it like a printed mushaf; a ribbon bookmark).
+   One page for every place the surah text is read, AR and EN: Paper is a warm off-white sheet with near-black ink and a
+   fine double frame; Night is the same sheet, dark and low in saturation, with warm off-white ink instead of white on
+   strong green; Tahajjud is the dimmest. Gold is quieter in the frame, the markers and the page numbers, and nothing
+   sits or moves behind the text. The Quran text, its font and size are unchanged. */
+html .surah-page{--rp-bg:#fbf6ea;--rp-ink:#1f1a12;--rp-dim:#6e624c;--rp-frame:rgba(150,112,40,.42);--rp-gold:#9a7428;--rp-hl:rgba(212,160,52,.24);--rp-around:#f1eadb;
+  position:relative;background:var(--rp-bg)!important;background-image:none!important;color:var(--rp-ink);border:1px solid var(--rp-frame)!important;
+  box-shadow:inset 0 0 0 4px var(--rp-bg),inset 0 0 0 5px color-mix(in srgb,var(--rp-frame) 55%,transparent),0 1px 2px rgba(40,30,10,.06)!important}
+html[data-theme="dark"] .surah-page{--rp-bg:#1c1b18;--rp-ink:#e9e0cd;--rp-dim:#a89c84;--rp-frame:rgba(196,160,98,.30);--rp-gold:#b99a60;--rp-hl:rgba(201,160,90,.20);--rp-around:#141412}
+html.tahajjud .surah-page{--rp-bg:#13110d;--rp-ink:#cdc1a8;--rp-dim:#8f846d;--rp-frame:rgba(180,146,90,.24);--rp-gold:#a2875b;--rp-hl:rgba(190,150,85,.16);--rp-around:#0b0a08;
+  background:var(--rp-bg)!important;box-shadow:inset 0 0 0 4px var(--rp-bg),inset 0 0 0 5px color-mix(in srgb,var(--rp-frame) 55%,transparent)!important}
+html .surah-page::before,html .surah-page::after{background-image:none}
+html .surah-page .surah-text,html.tahajjud .surah-page .surah-text{color:var(--rp-ink)!important}
+html .surah-page .surah-banner b{color:var(--rp-gold)}
+html .surah-page .surah-banner small{color:var(--rp-dim)}
+html .surah-page .surah-banner::before,html .surah-page .surah-banner::after{background:var(--rp-gold);opacity:.8}
+html .surah-page .basmala{color:var(--rp-gold)}
+html .surah-page .ayah-num::before{background:var(--rp-gold)!important}
+html .surah-page .ayah-num .an-d{color:var(--rp-ink)}
+html .surah-page .pg-mark,html .surah-page .pg-mark b{color:var(--rp-dim)!important;border-color:color-mix(in srgb,var(--rp-frame) 70%,transparent)!important;background:transparent!important}
+html .surah-page .hizb{color:var(--rp-gold)}
+/* in reading mode the area around the sheet takes a plain matching tone, no pattern */
+html.surah-focus body{background:var(--rp-around-page,#f1eadb)!important;background-image:none!important}
+html[data-theme="dark"].surah-focus body{background:#141412!important}
+html.tahajjud.surah-focus body{background:#0b0a08!important}
+
+/* the ribbon: woven green fabric with gold stitching, a fold where it leaves the frame, a swallowtail end; it hangs in
+   the frame's margin (never over the text), drops and settles, slides when moved and draws back up when removed */
+html .surah-page .sk-ribbon{position:absolute;top:calc(var(--rb-top,0px) - 5px);inset-inline-end:2px;z-index:3;width:9px;height:var(--rb-h,0px);pointer-events:none;
+  transform-origin:50% 0;filter:drop-shadow(0 1.5px 1.2px rgba(0,0,0,.3));transition:height .85s cubic-bezier(.2,1.22,.36,1)}
+@media (min-width:561px){html .surah-page .sk-ribbon{width:12px;inset-inline-end:3px}}
+html .surah-page .sk-ribbon[hidden]{display:none}
+html .surah-page .sk-ribbon i{position:absolute;left:0;right:0;display:block}
+html .surah-page .sk-ribbon .rb-fold{top:0;height:7px;left:-1px;right:-1px;border-radius:2px 2px 0 0;background:linear-gradient(180deg,#0f3326,#1c5040 70%,#14402f)}
+html .surah-page .sk-ribbon .rb-body{top:6px;bottom:9px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 2.6px),
+  linear-gradient(90deg,#123a2c 0,#256550 22%,#3b8268 50%,#256550 78%,#0f3326 100%)}
+html .surah-page .sk-ribbon .rb-body::before{content:"";position:absolute;top:0;bottom:0;left:1.5px;right:1.5px;border-left:1px dashed rgba(226,190,120,.6);border-right:1px dashed rgba(226,190,120,.6)}
+html .surah-page .sk-ribbon .rb-tail{bottom:0;height:10px;background:linear-gradient(90deg,#123a2c,#3b8268 50%,#0f3326);clip-path:polygon(0 0,100% 0,100% 100%,50% 42%,0 100%)}
+html.tahajjud .surah-page .sk-ribbon{filter:drop-shadow(0 1px 1px rgba(0,0,0,.4)) brightness(.82)}
+@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .surah-page .sk-ribbon.rb-in{animation:rbSway 1.5s ease-out .45s both}}
+@keyframes rbSway{0%{transform:rotate(0)}30%{transform:rotate(1.8deg)}62%{transform:rotate(-.9deg)}100%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){html .surah-page .sk-ribbon{transition:none}}
+html[data-motion="reduce"] .surah-page .sk-ribbon{transition:none!important;animation:none!important}
+
+/* the marked ayah: a light highlight that spreads right to left when set, and glows briefly on return */
+html .surah-text .ayah.is-stop{background:linear-gradient(transparent 20%,var(--rp-hl) 20% 84%,transparent 84%) no-repeat 100% 0/100% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:4px}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) .surah-text .ayah.is-stop.stop-new{animation:hlSpread .75s cubic-bezier(.2,.7,.3,1) .25s both}
+  html:not([data-motion="reduce"]) .surah-text .ayah.is-stop.stop-glow{animation:hlGlow 1.8s ease-out both}
+}
+@keyframes hlSpread{from{background-size:0% 100%}to{background-size:100% 100%}}
+@keyframes hlGlow{0%{box-shadow:0 0 0 0 transparent}25%{box-shadow:0 0 0 4px var(--rp-hl)}100%{box-shadow:0 0 0 0 transparent}}
+html.pen-on .surah-text .ayah{cursor:copy}
+
+/* the panel row and the small status pill */
+html .sf-pen-row .sf-pen{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:1 1 100%}
+html .sf-pen-row .sf-pen svg{width:18px;height:18px;color:#2a6b53;flex:none}
+html[data-theme="dark"] .sf-pen-row .sf-pen svg,html.tahajjud .sf-pen-row .sf-pen svg{color:#4d9479}
+html .sf-pen-row .sf-pen b{font-weight:600}
+html .sf-pen-row .sf-pen[aria-pressed="true"]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent)}
+html .sf-pen-row.has-mark .sf-pen-go{flex:1 1 60%;font-weight:600;border-color:color-mix(in srgb,var(--gold) 50%,var(--rule))}
+html .sf-pen-row .sf-pen-clear{flex:1 1 30%;color:var(--dim)}
+html .sf-pen-hint{position:fixed;left:16px;right:16px;margin-inline:auto;width:fit-content;bottom:calc(84px + env(safe-area-inset-bottom));z-index:70;display:flex;align-items:center;gap:12px;
+  max-width:calc(100vw - 32px);padding:8px 8px 8px 16px;border-radius:999px;background:var(--panel);color:var(--ink);border:1px solid var(--rule);box-shadow:0 10px 28px -12px rgba(0,0,0,.4);font-size:.9rem}
+html[dir="rtl"] .sf-pen-hint{padding:8px 16px 8px 8px}
+html .sf-pen-hint[hidden]{display:none}
+html .sf-pen-hint span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+html .sf-pen-hint svg{width:16px;height:16px;color:#2a6b53;flex:none}
+html .sf-pen-hint button{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--gold);color:var(--gold-ink,#1a140a);font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+/* home: the ribbon line in «وردك مع القرآن» */
+html #stopMark{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 4px;color:var(--ink);text-decoration:none;font-size:.9rem}
+html #stopMark svg{width:16px;height:16px;color:var(--gold);flex:none}
