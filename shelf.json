@@ -1,0 +1,534 @@
+{
+ "light": [
+  {
+   "shelf": "pioneersShelf",
+   "name": "عبدالباسط عبدالصمد",
+   "img": "/reciters/photos/abdulbasit-abdulsamad.webp",
+   "ok": true
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "محمد صديق المنشاوي",
+   "img": "/reciters/photos/muhammad-siddiq-al-minshawi.webp",
+   "ok": true
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "محمود خليل الحصري",
+   "img": "/reciters/photos/mahmoud-khalil-al-husary.webp",
+   "ok": true
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "محمد الطبلاوي",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "مصطفى إسماعيل",
+   "img": "/reciters/photos/mostafa-ismail.webp",
+   "ok": false
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "محمد رفعت",
+   "img": "/reciters/photos/muhammad-refaat.webp",
+   "ok": false
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "محمود علي البنا",
+   "img": "/reciters/photos/mahmoud-ali-al-banna.webp",
+   "ok": false
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "محمد أيوب",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "علي جابر",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "محمد جبريل",
+   "img": "/reciters/photos/muhammad-jibreel.webp",
+   "ok": false
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "أحمد نعينع",
+   "img": "/reciters/photos/ahmad-naina.webp",
+   "ok": false
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "شعبان الصياد",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "علي حجاج السويسي",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "أحمد عيسى المعصراوي",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "الشحات محمد أنور",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "محمود الخشت",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "حجاج الهنداوي",
+   "img": "/reciters/photos/hajjaj-al-hindawi.webp",
+   "ok": false
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "أحمد الرزيقي",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "محمد عبد العزيز حصان",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "كامل يوسف البهتيمي",
+   "img": "/reciters/photos/kamel-yusuf-al-bahtimi.webp",
+   "ok": false
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "راغب مصطفى غلوش",
+   "img": "/reciters/photos/ragheb-ghalwash.webp",
+   "ok": false
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "أبو العينين شعيشع",
+   "img": "/reciters/photos/abu-al-ainain-shuaisha.webp",
+   "ok": false
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "مشاري العفاسي",
+   "img": "/reciters/photos/mishary-rashid-alafasy.webp",
+   "ok": true
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "عبدالرحمن السديس",
+   "img": "/reciters/photos/abdulrahman-al-sudais.webp",
+   "ok": true
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "ماهر المعيقلي",
+   "img": "/reciters/photos/maher-al-muaiqly.webp",
+   "ok": true
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "سعد الغامدي",
+   "img": "/reciters/photos/saad-al-ghamdi.webp",
+   "ok": false
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "ياسر الدوسري",
+   "img": "/reciters/photos/yasser-al-dosari.webp",
+   "ok": false
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "سعود الشريم",
+   "img": "/reciters/photos/saud-al-shuraim.webp",
+   "ok": false
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "أبو بكر الشاطري",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "ناصر القطامي",
+   "img": "/reciters/photos/nasser-al-qatami.webp",
+   "ok": false
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "علي بن عبدالرحمن الحذيفي",
+   "img": "/reciters/photos/ali-al-hudhaifi.webp",
+   "ok": false
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "صلاح البدير",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "إسلام صبحي",
+   "img": "/reciters/photos/islam-sobhi.webp",
+   "ok": false
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "عبدالله عواد الجهني",
+   "img": "/reciters/photos/abdullah-al-juhani.webp",
+   "ok": false
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "رعد محمد الكردي",
+   "img": "/reciters/photos/raad-al-kurdi.webp",
+   "ok": false
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "بندر بليلة",
+   "img": "/reciters/photos/bandar-balila.webp",
+   "ok": false
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "خالد القحطاني",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "توفيق الصايغ",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "عبدالله خياط",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "عبدالله بصفر",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "عادل الكلباني",
+   "img": "/reciters/photos/adel-al-kalbani.webp",
+   "ok": false
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "محمد المحيسني",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "عبدالبارئ الثبيتي",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "حسين آل الشيخ",
+   "img": null,
+   "ok": null
+  }
+ ],
+ "dark": [
+  {
+   "shelf": "pioneersShelf",
+   "name": "عبدالباسط عبدالصمد",
+   "img": "/reciters/photos/abdulbasit-abdulsamad.webp",
+   "ok": true
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "محمد صديق المنشاوي",
+   "img": "/reciters/photos/muhammad-siddiq-al-minshawi.webp",
+   "ok": true
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "محمود خليل الحصري",
+   "img": "/reciters/photos/mahmoud-khalil-al-husary.webp",
+   "ok": true
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "محمد الطبلاوي",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "مصطفى إسماعيل",
+   "img": "/reciters/photos/mostafa-ismail.webp",
+   "ok": false
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "محمد رفعت",
+   "img": "/reciters/photos/muhammad-refaat.webp",
+   "ok": false
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "محمود علي البنا",
+   "img": "/reciters/photos/mahmoud-ali-al-banna.webp",
+   "ok": false
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "محمد أيوب",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "علي جابر",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "محمد جبريل",
+   "img": "/reciters/photos/muhammad-jibreel.webp",
+   "ok": false
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "أحمد نعينع",
+   "img": "/reciters/photos/ahmad-naina.webp",
+   "ok": false
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "شعبان الصياد",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "علي حجاج السويسي",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "أحمد عيسى المعصراوي",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "الشحات محمد أنور",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "محمود الخشت",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "حجاج الهنداوي",
+   "img": "/reciters/photos/hajjaj-al-hindawi.webp",
+   "ok": true
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "أحمد الرزيقي",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "محمد عبد العزيز حصان",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "كامل يوسف البهتيمي",
+   "img": "/reciters/photos/kamel-yusuf-al-bahtimi.webp",
+   "ok": false
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "راغب مصطفى غلوش",
+   "img": "/reciters/photos/ragheb-ghalwash.webp",
+   "ok": false
+  },
+  {
+   "shelf": "pioneersShelf",
+   "name": "أبو العينين شعيشع",
+   "img": "/reciters/photos/abu-al-ainain-shuaisha.webp",
+   "ok": false
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "مشاري العفاسي",
+   "img": "/reciters/photos/mishary-rashid-alafasy.webp",
+   "ok": true
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "عبدالرحمن السديس",
+   "img": "/reciters/photos/abdulrahman-al-sudais.webp",
+   "ok": true
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "ماهر المعيقلي",
+   "img": "/reciters/photos/maher-al-muaiqly.webp",
+   "ok": true
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "سعد الغامدي",
+   "img": "/reciters/photos/saad-al-ghamdi.webp",
+   "ok": false
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "ياسر الدوسري",
+   "img": "/reciters/photos/yasser-al-dosari.webp",
+   "ok": false
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "سعود الشريم",
+   "img": "/reciters/photos/saud-al-shuraim.webp",
+   "ok": false
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "أبو بكر الشاطري",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "ناصر القطامي",
+   "img": "/reciters/photos/nasser-al-qatami.webp",
+   "ok": false
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "علي بن عبدالرحمن الحذيفي",
+   "img": "/reciters/photos/ali-al-hudhaifi.webp",
+   "ok": false
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "صلاح البدير",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "إسلام صبحي",
+   "img": "/reciters/photos/islam-sobhi.webp",
+   "ok": false
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "عبدالله عواد الجهني",
+   "img": "/reciters/photos/abdullah-al-juhani.webp",
+   "ok": false
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "رعد محمد الكردي",
+   "img": "/reciters/photos/raad-al-kurdi.webp",
+   "ok": false
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "بندر بليلة",
+   "img": "/reciters/photos/bandar-balila.webp",
+   "ok": false
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "خالد القحطاني",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "توفيق الصايغ",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "عبدالله خياط",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "عبدالله بصفر",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "عادل الكلباني",
+   "img": "/reciters/photos/adel-al-kalbani.webp",
+   "ok": false
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "محمد المحيسني",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "عبدالبارئ الثبيتي",
+   "img": null,
+   "ok": null
+  },
+  {
+   "shelf": "greatsShelf",
+   "name": "حسين آل الشيخ",
+   "img": null,
+   "ok": null
+  }
+ ]
+}
