@@ -55,13 +55,13 @@
     mushaf: { ar: "مصحف", en: "Mushaf", sw: "linear-gradient(135deg,#fbf5e4,#1d5a45)", p1: "#fbf5e4", p2: "#efe1bf", edge: "rgba(120,84,30,.18)", ink: "#1f170b", note: "#4a3b22", band: "#1d5a45", band2: "#14443a", gold: "#c39645", goldL: "#e6c987", head: "#1d5a45", headInk: "#f4e0a8", sub: "#6e5630", dots: "rgba(110,80,30,.045)", pill: "rgba(29,90,69,.08)", medal: "#fbf5e4", glow: "rgba(255,252,240,.7)", lattice: "rgba(160,120,50,.09)", cart: "#174a3a" },
   };
   var SIZES = { square: { ar: "مربع", en: "Square", w: 1080, h: 1080 }, post: { ar: "منشور", en: "Post", w: 1080, h: 1350 }, story: { ar: "ستوري", en: "Story", w: 1080, h: 1920 } };
-  var pref = { look: "dawn", size: "post", note: false, trans: false, reciter: true };
-  try { var sv = JSON.parse(localStorage.getItem("sakinaVerseCard2") || "{}"); if (LOOKS[sv.look]) pref.look = sv.look; if (SIZES[sv.size]) pref.size = sv.size; pref.note = !!sv.note; pref.trans = !!sv.trans; pref.reciter = sv.reciter !== false; } catch (e) {}
+  var pref = { look: "dawn", size: "post", note: false, trans: false, reciter: true, hd: false };
+  try { var sv = JSON.parse(localStorage.getItem("sakinaVerseCard2") || "{}"); if (LOOKS[sv.look]) pref.look = sv.look; if (SIZES[sv.size]) pref.size = sv.size; pref.note = !!sv.note; pref.trans = !!sv.trans; pref.reciter = sv.reciter !== false; pref.hd = !!sv.hd; } catch (e) {}
   function savePref() { try { localStorage.setItem("sakinaVerseCard2", JSON.stringify(pref)); } catch (e) {} }
 
   var T = {
-    ar: { transFail: "تعذّر تحميل الترجمة الآن، حاول مرة أخرى", video: "فيديو بالصوت", videoWait: "جارٍ تجهيز الفيديو… ", videoReady: "شارك الفيديو", videoSave: "حفظ الفيديو", videoFail: "تعذّر تجهيز الفيديو الآن، الصورة متاحة", titleAyah: "صورة الآية", titleDhikr: "صورة الذكر", wait: "جارٍ تجهيز الصورة…", fail: "تعذّر تجهيز الصورة. حاول مرة أخرى.", share: "مشاركة", whatsapp: "واتساب", x: "X", save: "حفظ الصورة", copy: "نسخ النص", copied: "نُسخ النص", copyFail: "تعذّر النسخ", look: "شكل الصورة", size: "مقاس الصورة", trans: "مع الترجمة الإنجليزية", reciter: "اسم القارئ", close: "إغلاق", hint: "الصورة على جهازك ومفيش حاجة بتترفع. واتساب وX بيشاركوا النص والرابط، والصورة من «مشاركة» أو «حفظ»." },
-    en: { transFail: "Couldn't load the translation now, try again", video: "Video with audio", videoWait: "Preparing the video… ", videoReady: "Share video", videoSave: "Save video", videoFail: "Couldn't prepare the video now, the image is ready", titleAyah: "Ayah image", titleDhikr: "Dhikr image", wait: "Preparing the image…", fail: "Couldn't prepare the image. Please try again.", share: "Share", whatsapp: "WhatsApp", x: "X", save: "Save image", copy: "Copy text", copied: "Text copied", copyFail: "Couldn't copy", look: "Look", size: "Size", trans: "English translation", reciter: "Reciter name", close: "Close", hint: "Made on your device; nothing is uploaded. WhatsApp/X share text + link; use Share/Save for the image." }
+    ar: { hd: "فيديو بدقة 1080p (ملف أكبر)", transFail: "تعذّر تحميل الترجمة الآن، حاول مرة أخرى", video: "فيديو بالصوت", videoWait: "جارٍ تجهيز الفيديو… ", videoReady: "شارك الفيديو", videoSave: "حفظ الفيديو", videoFail: "تعذّر تجهيز الفيديو الآن، الصورة متاحة", titleAyah: "صورة الآية", titleDhikr: "صورة الذكر", wait: "جارٍ تجهيز الصورة…", fail: "تعذّر تجهيز الصورة. حاول مرة أخرى.", share: "مشاركة", whatsapp: "واتساب", x: "X", save: "حفظ الصورة", copy: "نسخ النص", copied: "نُسخ النص", copyFail: "تعذّر النسخ", look: "شكل الصورة", size: "مقاس الصورة", trans: "مع الترجمة الإنجليزية", reciter: "اسم القارئ", close: "إغلاق", hint: "الصورة على جهازك ومفيش حاجة بتترفع. واتساب وX بيشاركوا النص والرابط، والصورة من «مشاركة» أو «حفظ»." },
+    en: { hd: "1080p video (bigger file)", transFail: "Couldn't load the translation now, try again", video: "Video with audio", videoWait: "Preparing the video… ", videoReady: "Share video", videoSave: "Save video", videoFail: "Couldn't prepare the video now, the image is ready", titleAyah: "Ayah image", titleDhikr: "Dhikr image", wait: "Preparing the image…", fail: "Couldn't prepare the image. Please try again.", share: "Share", whatsapp: "WhatsApp", x: "X", save: "Save image", copy: "Copy text", copied: "Text copied", copyFail: "Couldn't copy", look: "Look", size: "Size", trans: "English translation", reciter: "Reciter name", close: "Close", hint: "Made on your device; nothing is uploaded. WhatsApp/X share text + link; use Share/Save for the image." }
   };
 
   /* ---------- drawing ---------- */
@@ -706,6 +706,7 @@
     if (c.note && c.noteLabel && lang === "ar") optChips.push('<button type="button" class="vc-chip" data-note aria-pressed="' + pref.note + '">' + esc(c.noteLabel) + '</button>');
     if (c.kind === "ayah" && lang === "ar" && c.surah >= 1 && c.ayah >= 1) optChips.push('<button type="button" class="vc-chip" data-trans aria-pressed="' + pref.trans + '">' + t.trans + '</button>');
     if (c.reciter) optChips.push('<button type="button" class="vc-chip" data-reciter aria-pressed="' + pref.reciter + '">' + t.reciter + '</button>');
+    if (canVideo(c)) optChips.push('<button type="button" class="vc-chip" data-hd aria-pressed="' + pref.hd + '">' + t.hd + '</button>');
     var noteChip = optChips.length ? '<div class="vc-row vc-toggles">' + optChips.join("") + '</div>' : "";
     ov.innerHTML = '<div class="vc-sheet" role="dialog" aria-modal="true" aria-labelledby="vcTitle"><div class="vc-top"><h2 id="vcTitle">' + (c.kind === "dhikr" ? t.titleDhikr : t.titleAyah) + '</h2><button type="button" class="vc-x" aria-label="' + t.close + '">×</button></div>' +
       '<div class="vc-frame"><p class="vc-wait" role="status">' + t.wait + '</p><img alt="" hidden></div>' +
@@ -724,6 +725,7 @@
       else if (b.hasAttribute("data-vsave")) saveVideo();
       else if (b.hasAttribute("data-note")) { pref.note = !pref.note; if (pref.note) pref.trans = false; syncOptChips(); savePref(); render(); }
       else if (b.hasAttribute("data-trans")) { pref.trans = !pref.trans; if (pref.trans) pref.note = false; syncOptChips(); savePref(); ensureTrans().then(render); }
+      else if (b.hasAttribute("data-hd")) { pref.hd = !pref.hd; b.setAttribute("aria-pressed", String(pref.hd)); savePref(); resetVideo(); }
       else if (b.hasAttribute("data-reciter")) { pref.reciter = !pref.reciter; b.setAttribute("aria-pressed", String(pref.reciter)); savePref(); render(); }
       else {
         var kind = b.hasAttribute("data-look") ? "look" : b.hasAttribute("data-size") ? "size" : ""; if (!kind) return;
@@ -856,6 +858,9 @@
       try { l.stream && l.stream.getTracks().forEach(function (tr) { tr.stop(); }); } catch (e) {}
       try { cancelAnimationFrame(l.raf()); } catch (e) {} try { l.actx && l.actx.close(); } catch (e) {} }
   }
+  /* video size (item 11): 720p by default, 1080p on the user's choice */
+  function vMax() { return pref.hd ? 1080 : 720; }
+  function vBits() { return pref.hd ? 6000000 : 2500000; }
   function canVideo(c) {
     return c && c.kind === "ayah" && c.surah >= 1 && c.ayah >= 1 && typeof MediaRecorder !== "undefined" &&
       !!HTMLCanvasElement.prototype.captureStream && !!(window.AudioContext || window.webkitAudioContext);
@@ -964,7 +969,7 @@
       var srcs = list.map(function (r) {
         return draw(Object.assign({}, card, { reciter: card.voiceUsed === "alafasy" && card.reciter ? (lang === "en" ? "Mishary Alafasy" : "مشاري العفاسي") : card.reciter, ayah: r.ayah, num: r.ayah, text: r.text, ref: card.refBase ? card.refBase + " · الآية " + ard(r.ayah) : card.ref }));
       });
-      var sc = Math.min(1, 720 / srcs[0].width), W = Math.round(srcs[0].width * sc / 2) * 2, H = Math.round(srcs[0].height * sc / 2) * 2;
+      var sc = Math.min(1, vMax() / srcs[0].width), W = Math.round(srcs[0].width * sc / 2) * 2, H = Math.round(srcs[0].height * sc / 2) * 2;
       var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
       var ctx = cv.getContext("2d"), dur = out.duration + 0.4, t0 = 0, raf = 0;
       var frame = function () {
@@ -973,7 +978,6 @@
         var since = el - marks[i];
         ctx.globalAlpha = 1; ctx.drawImage(srcs[i], 0, 0, W, H);
         if (i > 0 && since < 0.35) { ctx.globalAlpha = 1 - since / 0.35; ctx.drawImage(srcs[i - 1], 0, 0, W, H); ctx.globalAlpha = 1; }
-        if (el < 0.5) { ctx.globalAlpha = 1 - el / 0.5; ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
         var bw = W * 0.5, bx = (W - bw) / 2, by = H - Math.max(14, H * 0.018);
         ctx.fillStyle = "rgba(201,154,69,.25)"; ctx.fillRect(bx, by, bw, 4);
         ctx.fillStyle = "#c99a45"; ctx.fillRect(bx + bw * (1 - k), by, bw * k, 4);
@@ -985,7 +989,7 @@
       node.buffer = out; node.connect(dest);
       var stream = cv.captureStream(30); dest.stream.getAudioTracks().forEach(function (tr) { stream.addTrack(tr); });
       var type = vType(), chunks = [], rec;
-      try { rec = new MediaRecorder(stream, type ? { mimeType: type, videoBitsPerSecond: 2500000 } : undefined); } catch (e) { cancelAnimationFrame(raf); fail(); return; }
+      try { rec = new MediaRecorder(stream, type ? { mimeType: type, videoBitsPerSecond: vBits() } : undefined); } catch (e) { cancelAnimationFrame(raf); fail(); return; }
       vLive = { rec: rec, stream: stream, actx: actx, raf: function () { return raf; } };
       rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
       rec.onstop = function () {
@@ -1039,13 +1043,12 @@
       .then(function (audio) {
         if (!mine()) { fail(); return; }
         /* this audio is always Mishary Alafasy, so the name on the video says so (audit 170) */
-        var src = draw(Object.assign({}, card, { reciter: card.reciter ? (lang === "en" ? "Mishary Alafasy" : "مشاري العفاسي") : card.reciter })), sc = Math.min(1, 720 / src.width), W = Math.round(src.width * sc / 2) * 2, H = Math.round(src.height * sc / 2) * 2;
+        var src = draw(Object.assign({}, card, { reciter: card.reciter ? (lang === "en" ? "Mishary Alafasy" : "مشاري العفاسي") : card.reciter })), sc = Math.min(1, vMax() / src.width), W = Math.round(src.width * sc / 2) * 2, H = Math.round(src.height * sc / 2) * 2;
         var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
         var ctx = cv.getContext("2d"), dur = audio.duration + 0.6, t0 = 0, raf = 0;
         var frame = function () {
           var el = t0 ? (actx.currentTime - t0) : 0, k = Math.max(0, Math.min(1, el / dur));
           ctx.globalAlpha = 1; ctx.drawImage(src, 0, 0, W, H);
-          if (el < 0.5) { ctx.globalAlpha = 1 - el / 0.5; ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
           var bw = W * 0.5, bx = (W - bw) / 2, by = H - Math.max(14, H * 0.018);
           ctx.fillStyle = "rgba(201,154,69,.25)"; ctx.fillRect(bx, by, bw, 4);
           ctx.fillStyle = "#c99a45"; ctx.fillRect(bx + bw * (1 - k), by, bw * k, 4); /* fills right to left */
@@ -1057,7 +1060,7 @@
         node.buffer = audio; node.connect(dest);
         var stream = cv.captureStream(30); dest.stream.getAudioTracks().forEach(function (tr) { stream.addTrack(tr); });
         var type = vType(), chunks = [], rec;
-        try { rec = new MediaRecorder(stream, type ? { mimeType: type, videoBitsPerSecond: 2500000 } : undefined); } catch (e) { cancelAnimationFrame(raf); fail(); return; }
+        try { rec = new MediaRecorder(stream, type ? { mimeType: type, videoBitsPerSecond: vBits() } : undefined); } catch (e) { cancelAnimationFrame(raf); fail(); return; }
         vLive = { rec: rec, stream: stream, actx: actx, raf: function () { return raf; } };
         rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
         rec.onstop = function () {

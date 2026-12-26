@@ -105,35 +105,60 @@
   }
   function stateFor(a) {
     var st = listenState && listenState.get(a);
-    if (!st) { st = { listened: 0, lastT: null, maxPos: 0, lastSent: 0, src: "" }; if (listenState) listenState.set(a, st); }
+    if (!st) { st = { listened: 0, wall: 0, lastT: null, lastW: 0, maxPos: 0, lastSent: 0, src: "", seeks: 0, cov: null, covN: 0 }; if (listenState) listenState.set(a, st); }
     var src = a.currentSrc || a.src || "";
-    if (src !== st.src) { st.src = src; st.listened = 0; st.lastT = null; st.maxPos = 0; }
+    if (src !== st.src) { st.src = src; resetSeg(st); st.cov = null; st.covN = 0; }
     return st;
   }
-  function sendListen(a, ended) {
+  /* audit 200/201: real time listened (wall clock, so 1.5x speed doesn't inflate it), media seconds heard,
+     farthest point, unique part of the file heard, seeks, and whether it ended by itself */
+  function resetSeg(st) { st.listened = 0; st.wall = 0; st.lastT = null; st.lastW = 0; st.maxPos = 0; st.seeks = 0; }
+  function cover(st, a, from, to) {
+    var d = a.duration; if (!isFinite(d) || d <= 0 || d > 6 * 3600) return;
+    if (!st.cov || st.cov.length !== Math.ceil(d)) { st.cov = new Uint8Array(Math.ceil(d)); st.covN = 0; }
+    for (var i = Math.max(0, Math.floor(from)); i <= Math.min(st.cov.length - 1, Math.floor(to)); i++) if (!st.cov[i]) { st.cov[i] = 1; st.covN++; }
+  }
+  function bucketSeeks(n) { return n === 0 ? "0" : n === 1 ? "1" : n < 5 ? "2-4" : "5+"; }
+  function sendListen(a, ended, leaving) {
     if (!listenState) return;
     var st = stateFor(a);
     var d = a.duration, pct = isFinite(d) && d > 0 ? Math.min(100, Math.max(st.maxPos, a.currentTime || 0) / d * 100) : null;
     var now = Date.now();
-    var worth = ended ? (st.listened >= 5 || (pct != null && pct >= 90)) : (st.listened >= 10 && now - st.lastSent >= 30000);
-    if (!worth) { if (ended) { st.listened = 0; st.maxPos = 0; st.lastT = null; } return; }
+    var worth = ended ? (st.listened >= 5 || (pct != null && pct >= 90)) : (st.listened >= 10 && (leaving || now - st.lastSent >= 30000));
+    if (!worth) { if (ended) resetSeg(st); return; }
+    var covPct = st.cov && st.cov.length ? st.covN / st.cov.length * 100 : null;
     st.lastSent = now;
     window.sakinaTrack("audio_listen", {
       content_type: contentType(a), language: /^\/en(\/|$)/.test(location.pathname) ? "en" : "ar", item_name: itemLabel(a), page_path: location.pathname,
       listened_bucket: bucketSeconds(st.listened), completion_bucket: bucketCompletion(pct),
+      wall_bucket: bucketSeconds(st.wall / 1000), coverage_bucket: bucketCompletion(covPct), seeks_bucket: bucketSeeks(st.seeks),
+      end_type: ended ? (covPct != null && covPct < 50 ? "skipped_to_end" : "natural") : (leaving ? "left_page" : "paused"),
+      playback_rate: String(Math.round((a.playbackRate || 1) * 100) / 100),
       ended: !!ended, non_interaction: true
     });
-    st.listened = 0; st.maxPos = 0; st.lastT = null;
+    resetSeg(st);
   }
   document.addEventListener("timeupdate", function (e) {
     var a = e.target;
     if (!a || a.tagName !== "AUDIO" || !listenState) return;
     var st = stateFor(a), t = a.currentTime || 0;
     /* Only forward playback counts: seeks (big jumps either way) are ignored. */
-    if (st.lastT != null && !a.paused) { var delta = t - st.lastT; if (delta > 0 && delta < 2) st.listened += delta; }
-    st.lastT = t;
+    var w = performance.now();
+    if (st.lastT != null && !a.paused) {
+      var delta = t - st.lastT;
+      if (delta > 0 && delta < 2 * Math.max(1, a.playbackRate || 1)) { st.listened += delta; cover(st, a, st.lastT, t); if (st.lastW && w - st.lastW < 3000) st.wall += w - st.lastW; }
+    }
+    st.lastT = t; st.lastW = a.paused ? 0 : w;
     if (t > st.maxPos) st.maxPos = t;
   }, true);
+  document.addEventListener("seeking", function (e) {
+    var a = e.target;
+    if (a && a.tagName === "AUDIO" && listenState && !a.paused) { var st = stateFor(a); st.seeks++; st.lastT = null; st.lastW = 0; }
+  }, true);
+  /* leaving the page while audio plays still reports the segment */
+  addEventListener("pagehide", function () {
+    try { document.querySelectorAll("audio").forEach(function (a) { if (!a.paused && !a.ended) sendListen(a, false, true); }); } catch (e) {}
+  });
   document.addEventListener("pause", function (e) {
     var a = e.target;
     if (a && a.tagName === "AUDIO" && !a.ended) sendListen(a, false);
