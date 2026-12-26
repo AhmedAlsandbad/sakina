@@ -4040,6 +4040,55 @@ html body #remindersBtn[data-bell="off"]::after{width:22px!important;height:1.6p
 .sakina-reminder-card .sk-wm{flex:none;width:56px;height:45px;color:var(--gold)}
 html body header.top .lang-switch[lang="ar"]{width:auto!important;min-width:44px;padding:0 12px!important;white-space:nowrap}
 
+/* Dec 26 (his note «شريط الصلاة… ممكن يبقي كريتيف احلي وملفت»): the strip as one path of light. The old line,
+   dots, segments and ring rest when the new path is on. */
+html .scene .hub-prayers.lp-on::before,html .scene .hub-prayers.lp-on .hp::before,html .scene .hub-prayers.lp-on .hp::after,html .scene .hub-prayers.lp-on .hp-track{display:none!important;content:none!important;animation:none!important}
+html .scene .hub-prayers.lp-on{position:relative;padding-top:0!important}
+html .scene .hub-prayers.lp-on .hp{padding:32px 2px 2px!important;z-index:1;opacity:1!important}
+html .scene .hub-prayers .lp{position:absolute;inset:0 0 auto 0;height:26px;pointer-events:none;z-index:0}
+html .scene .hub-prayers .lp-svg{position:absolute;inset:0;width:100%;height:26px;overflow:visible}
+html .scene .hub-prayers .lp-base{fill:none;stroke:rgba(255,248,236,.26);stroke-width:1.6;stroke-linecap:round}
+html .scene .hub-prayers .lp-lit{fill:none;stroke:#efcf86;stroke-width:2.2;stroke-linecap:round}
+html .scene .hub-prayers .lp-clip{transform-box:view-box;transform-origin:100% 0;transform:scaleX(var(--lp-p,0));transition:transform 1.2s cubic-bezier(.33,1,.68,1)}
+html[dir="ltr"] .scene .hub-prayers .lp-clip{transform-origin:0 0}
+html .scene .hub-prayers .lp-shine{opacity:0}
+html .scene .hub-prayers .lp-mover{position:absolute;left:0;top:0;width:100%;height:0;transform:translate(calc(var(--lp-x,90) * 1%),var(--lp-yy,15px));transition:transform 1.2s cubic-bezier(.33,1,.68,1)}
+html .scene .hub-prayers .lp-dot{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#fff6dc;box-shadow:0 0 8px 2px rgba(243,206,128,.85)}
+html .scene .hub-prayers .lp-trail{position:absolute;top:2.5px;left:4px;width:22px;height:3px;border-radius:3px;background:linear-gradient(90deg,rgba(255,240,200,.75),rgba(255,240,200,0))}
+html[dir="ltr"] .scene .hub-prayers .lp-trail{left:auto;right:4px;background:linear-gradient(270deg,rgba(255,240,200,.75),rgba(255,240,200,0))}
+html .scene .hub-prayers.lp-night .lp-lit{stroke:rgba(239,207,134,.5)}
+html .scene .hub-prayers.lp-night .lp-trail{display:none}
+html .scene .hub-prayers.lp-night .lp-dot{background:rgba(255,246,220,.8);box-shadow:0 0 6px 1px rgba(243,206,128,.45)}
+html .scene .hub-prayers.lp-notimes .lp-mover,html .scene .hub-prayers.lp-notimes .lp-lit{display:none}
+/* the five drawings sit on the curve */
+html .scene .hub-prayers .lp-ic{font-style:normal;position:absolute;left:50%;top:var(--lp-y,13px);width:20px;height:20px;margin:-10px 0 0 -10px;display:grid;place-items:center;border-radius:50%;
+  color:rgba(255,248,236,.72);background:radial-gradient(closest-side,rgba(34,24,16,.55),rgba(34,24,16,0) 100%);z-index:1}
+html .scene .hub-prayers .lp-ic svg{width:18px;height:18px;display:block}
+html .scene .hub-prayers .hp.past .lp-ic{color:#efcf86}
+html .scene .hub-prayers .hp.next .lp-ic{width:30px;height:30px;margin:-15px 0 0 -15px;color:#fff6dc;
+  background:radial-gradient(closest-side,rgba(255,236,190,.38),rgba(255,236,190,.12) 70%,rgba(255,236,190,0))}
+html .scene .hub-prayers .hp.next .lp-ic svg{width:24px;height:24px}
+html .scene .hub-prayers.lp-soon .hp.next .lp-ic{background:radial-gradient(closest-side,rgba(255,206,130,.55),rgba(255,206,130,.16) 70%,rgba(255,206,130,0))}
+html .scene .hub-prayers.lp-on .hp b{color:rgba(255,248,236,.8)!important}
+html .scene .hub-prayers.lp-on .hp.past b,html .scene .hub-prayers.lp-on .hp.past span{color:rgba(255,240,214,.82)!important;opacity:1!important}
+html .scene .hub-prayers.lp-on .hp.next b{color:#f3d48c!important;font-size:.8125rem!important}
+html .scene .hub-prayers.lp-on .hp.next span{font-size:1rem!important}
+html .scene .hub-prayers.lp-on .hp.next[style*="--pr"]::after{display:none!important}
+/* the line above the strip: clean, no heavy shadow */
+html .scene #scNextTx{text-shadow:0 1px 2px rgba(0,0,0,.25)!important}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) .scene .hub-prayers.lp-on:not(.lp-night) .lp-dot{animation:lpBreath 3s ease-in-out infinite}
+  html:not([data-motion="reduce"]) .scene .hub-prayers.lp-on:not(.lp-night) .lp-shine{animation:lpShine 7s cubic-bezier(.45,0,.55,1) 2s infinite}
+  html:not([data-motion="reduce"]) .scene .hub-prayers.lp-on .hp.next .lp-ic{animation:lpHalo 3s ease-in-out infinite}
+  html:not([data-motion="reduce"]) .scene .hub-prayers.lp-on .hp.arrived .lp-ic{animation:lpArrive 1.6s ease-out 2}
+  html:not([data-motion="reduce"]) .scene .hub-prayers.lp-draw .lp-clip{animation:lpDraw 1.4s cubic-bezier(.33,1,.68,1) .2s both}
+  html .scene .hub-prayers.lp-off *{animation-play-state:paused!important}
+}
+@keyframes lpBreath{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.4);opacity:1}}
+@keyframes lpShine{0%{transform:translateX(0);opacity:0}8%{opacity:1}40%{transform:translateX(124px);opacity:1}46%,100%{transform:translateX(124px);opacity:0}}
+@keyframes lpHalo{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes lpArrive{0%{transform:scale(1)}35%{transform:scale(1.3)}100%{transform:scale(1)}}
+@keyframes lpDraw{from{transform:scaleX(0)}}
 /* row 24 (his audit, Dec 26): while there is text in the Quran search, everything but the results steps aside, so the
    matches (surahs, ayahs, reciters, stations) sit right under the box, even when a reciter or the reading tab was open. */
 html body #v-quran.q-searching :is(#qOpenMushaf,.mushaf-entry,.q-mode,#recFilters,#recShelves,#calmShelf,#allRecs,#hubClips,#continueCard,#qReading,#khatmaCard,#offlineCard,#qReciter,#shelfCredits){display:none!important}
