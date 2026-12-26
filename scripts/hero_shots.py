@@ -3,8 +3,22 @@ measurements (gaps between header, basmala, pill, headline, buttons, scene art, 
 prayer row; how many words the headline's last line holds)."""
 import json, sys
 from playwright.sync_api import sync_playwright
-sys.path.insert(0, "scripts")
-from release_qa import init_js
+def init_js(at=None, theme=None, returning=False, big=False):
+    s = []
+    if at:
+        s.append("""(function(){var T=Date.parse(%s),D=Date,off=T-D.now();function N(){if(!arguments.length)return new D(D.now()+off);var a=[null].concat([].slice.call(arguments));return new(Function.prototype.bind.apply(D,a))}N.prototype=D.prototype;N.now=function(){return D.now()+off};N.parse=D.parse;N.UTC=D.UTC;window.Date=N})();""" % json.dumps(at))
+    s.append("try{localStorage.setItem('sakina:tipsSeen','true');")
+    if theme:
+        s.append("localStorage.setItem('sakina:themeMode',JSON.stringify('manual'));localStorage.setItem('sakina:theme',JSON.stringify(%s));" % json.dumps(theme))
+    if returning:
+        s.append("""var d=new Date(),k=function(n){var x=new Date(d);x.setDate(x.getDate()-n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+localStorage.setItem('sakina:lastRead',JSON.stringify({s:17,a:105,t:Date.now()}));localStorage.setItem('sakina:mushafPage','293');
+localStorage.setItem('sakina:qdays',JSON.stringify([k(0),k(1),k(2)]));localStorage.setItem('sakina:lastStation','1');""")
+    s.append("}catch(e){}")
+    if big:
+        s.append("document.addEventListener('DOMContentLoaded',function(){document.documentElement.style.fontSize='200%'});")
+    return "".join(s)
+
 base, out = sys.argv[1].rstrip("/"), sys.argv[2]
 MEASURE = r"""() => {
   const q = s => document.querySelector(s), R = e => { if (!e) return null; const r = e.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.bottom), Math.round(r.left), Math.round(r.right)]; };

@@ -754,7 +754,7 @@ def ar_home() -> str:
 # times), with its words in English. The drawing is copied at build time so both stay the same.
 SCENE_EN = [
     ('السلام عليكم', 'Assalamu alaikum'),
-    ('لحظة <em>سكينة</em> مع القرآن، كل يوم', 'A moment of <em>calm</em> with the Quran, every day'),
+    ('لحظة <em>سكينة</em> مع القرآن، كل يوم', 'A moment of <em>calm</em> with the Quran, every day'),
     ('<span id="sceneListenTx">استمع للإذاعة</span>', '<span id="sceneListenTx">Listen to the radio</span>'),
     ('href="/?quran=read#quran"', 'href="/en/quran/"'),
     ('افتح المصحف</a>', 'Open the Quran</a>'),
