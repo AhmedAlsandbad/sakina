@@ -504,7 +504,9 @@ def style_surah_text(main_html: str, slug: str) -> str:
         if m and HARAKAT_RE.sub("", m.group(2)) == BASMALA_BARE:
             body = (body[:m.start()] + m.group(1) + '<span class="basmala">' + m.group(2)
                     + "</span> " + body[m.end():])
-    body = AYAH_NUM_RE.sub(r'\1<span class="an-b">﴿</span>\2<span class="an-b">﴾</span></span>', body)
+    # Dec 26 (his note: numbers sat low in the star): the digits get their own span, sized by how many there are,
+    # so the stylesheet can centre one, two and three digits; the text stays the same for copying.
+    body = AYAH_NUM_RE.sub(lambda m: m.group(1) + '<span class="an-b">﴿</span><span class="an-d" data-d="' + str(len(m.group(2))) + '">' + m.group(2) + '</span><span class="an-b">﴾</span></span>', body)
     body = body.replace("۞", '<span class="hizb">۞</span>')
     starts = surah_page_starts(s["number"])
     juz = sorted({j for _, _, j in starts})

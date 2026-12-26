@@ -3762,3 +3762,10 @@ html[lang="en"] header.top .logo{min-width:0;overflow:hidden}
   html[lang="en"] .scene .scene-acts>*{flex:1 1 0;min-width:0;justify-content:center;padding-inline:12px!important;white-space:nowrap}
 }
 @media (max-width:359px){html[lang="en"] .scene .scene-acts{flex-wrap:wrap!important}html[lang="en"] .scene .scene-acts>*{flex:1 1 100%}}
+/* Ayah numbers in the gold star (Dec 26, his note: the number sat low and small): the digits use the body face, whose
+   figures sit on the centre line, set a little larger and bolder, and sized down for two and three digits so they stay
+   inside the inner ring. Ink on the page colour keeps contrast above 4.5:1 in every reading theme (audit T-05). */
+html .surah-page .ayah-num{font-size:.62em;vertical-align:.1em}
+html .surah-page .ayah-num .an-d{position:relative;display:block;font-family:var(--f-body),system-ui,sans-serif;font-weight:600;font-size:1.06em;line-height:1;letter-spacing:-.02em;color:var(--ink);font-feature-settings:normal;transform:translateY(.02em)}
+html .surah-page .ayah-num .an-d[data-d="2"]{font-size:.96em}
+html .surah-page .ayah-num .an-d[data-d="3"]{font-size:.8em;letter-spacing:-.04em}

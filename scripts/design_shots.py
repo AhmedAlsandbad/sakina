@@ -105,5 +105,20 @@ with sync_playwright() as p:
             shot("enm" + url.replace("/", "_") + str(w), url, TIMES["morn"], "light", w=w, h=844, fn=EM, locale="en" if url.startswith("/en") else "ar")
     shot("enm_en_390x667", "/en/", TIMES["morn"], "light", w=390, h=667, fn=EM, locale="en")
     shot("enm_ar_390x667", "/", TIMES["morn"], "light", w=390, h=667, fn=EM)
+    # his note: ayah numbers centred in the star (1, 2 and 3 digits), Paper, Night, Tahajjud, sizes
+    for nm, url, th, ls in (("stars-ar-light", "/surahs/al-baqarah/#ayah-99", "light", None), ("stars-ar-dark", "/surahs/al-kahf/#ayah-9", "dark", None),
+                            ("stars-ar-big", "/surahs/al-baqarah/#ayah-100", "light", {"surahScale": 1.3}), ("stars-en", "/en/surahs/al-baqarah/#ayah-100", "light", None)):
+        ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=3, is_mobile=True, has_touch=True, locale="ar", timezone_id="Asia/Dubai")
+        ctx.add_init_script(init_js(TIMES["morn"], th))
+        if ls: ctx.add_init_script(extra(ls))
+        pg = ctx.new_page()
+        try:
+            pg.goto(base + url, wait_until="load"); pg.wait_for_timeout(3500)
+            res[nm] = pg.evaluate("""() => [...document.querySelectorAll('.surah-page .ayah-num')].filter(e => { const r = e.getBoundingClientRect(); return r.top > 0 && r.bottom < innerHeight; }).slice(0, 8).map(e => { const r = e.getBoundingClientRect(), d = e.querySelector('.an-d'); const g = d && d.getBoundingClientRect(); return { n: d && d.textContent, box: [Math.round(r.width), Math.round(r.height)], dx: g ? Math.round((g.left + g.width / 2) - (r.left + r.width / 2)) : null, dy: g ? Math.round((g.top + g.height / 2) - (r.top + r.height / 2)) : null, fw: g ? Math.round(g.width) : null }; })""")
+            el = pg.query_selector(".surah-text")
+            pg.screenshot(path=f"{out}/{nm}.png", clip={"x": 0, "y": 200, "width": 390, "height": 380})
+        except Exception as e:
+            res[nm] = {"error": str(e)[:200]}
+        ctx.close()
     b.close()
 json.dump(res, open(f"{out}/design.json", "w"), indent=1, ensure_ascii=False)
