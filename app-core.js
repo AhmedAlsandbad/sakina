@@ -2447,6 +2447,8 @@ const pageHost = $("#readingVerses");
 const sourceBase = "https://cdn.quran.ws/svg/pages/v1.1.1/hafs-kfqc/";
 const pageCache = new Map();
 const wideReader = matchMedia("(min-width: 1000px)");
+/* Dec 26 (his note «ليه مقاطع مختارة في صفحة القراءة»): the clips are audio, so they live with «استماع للقرّاء». */
+(() => { const hc = document.getElementById("hubClips"), shelves = document.getElementById("recShelves"); if (hc && shelves && shelves.parentNode && !shelves.parentNode.contains(hc)) shelves.parentNode.insertBefore(hc, shelves.nextSibling); })();
 $("#qListen").onclick = () => { store.set("quranMode", "listen"); track("quran_mode_select", { mode: "listen" }); $("#qAudio").hidden = false; $("#qReading").hidden = true; $("#qListen").setAttribute("aria-pressed", "true"); $("#qRead").setAttribute("aria-pressed", "false"); };
 $("#qRead").onclick = async () => {
   store.set("quranMode", "read");

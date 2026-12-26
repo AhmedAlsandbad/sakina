@@ -3897,3 +3897,14 @@ html.read-focus .read-bar .rb-btn{min-width:36px;height:36px;padding:0 10px}
 @media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .read-bar{transition:opacity .35s ease,transform .35s ease}}
 @media (max-width:374px){html.read-focus .read-bar .rb-btn{padding:0 7px;min-width:32px}html.read-focus .read-bar .rb-page{padding:0 4px}}
 html.read-focus #v-quran>*:not(#qReading),html.read-focus #qReading>*:not(.reading-layout):not(#readBar){display:none!important}
+
+/* «اقرأ واستمع» listening tab (Dec 26, his iPhone screenshots) */
+/* reciter photos fill their arch (no square photo with a cream gap inside it), faces as framed */
+html #v-quran .rec-cell>.rec-card .rec-art[data-photo]{overflow:hidden!important;padding:0!important;background:none}
+html #v-quran .rec-cell>.rec-card .rec-art[data-photo] img{position:static;display:block;width:100%!important;height:100%!important;max-width:none;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;object-fit:cover;object-position:50% 20%}
+html #v-quran .rec-cell>.rec-card .rec-art[data-photo="abdulbasit-abdulsamad"] img{object-position:50% 16%}
+/* the sticky search and filters run the full width, on a solid background */
+html .list-tools{box-shadow:0 0 0 100vmax var(--night);clip-path:inset(0 -100vmax);border-bottom:0}
+/* a reciter with one button (no station) keeps it in the same place as the others */
+html #v-quran :is(.rec-rail-cards,.calm-rail) .rec-cell .rec-acts:has(>:only-child){justify-content:flex-start}
+html #v-quran :is(.rec-rail-cards,.calm-rail) .rec-cell .rec-acts>:only-child{flex:0 0 calc(50% - 2px)!important}
