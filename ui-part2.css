@@ -4458,3 +4458,23 @@ html body #tasbihApp .tb-row:not(.tb-share)>#tbSeq{grid-column:1/-1}
 html body #tasbihApp .tb-row>.tb-chip{justify-content:center;text-align:center;min-height:44px}
 html body #tasbihApp .tb-row.tb-share{display:grid!important;grid-template-columns:1fr;gap:8px!important;margin-top:12px!important}
 html body #quizApp .quiz-stats~.quiz-goal{margin-top:12px!important}
+/* Row 27: saving surahs from the reciter's list. Normal list: a small mark on saved surahs. Save list («حفظ بدون نت»
+   pressed): every row shows save / saved / percent in place of the play icon. */
+html body #suraList .sura .sv-ic{display:none;flex:none;width:20px;height:20px;place-items:center;color:var(--gold)}
+html body #suraList .sura .sv-ic svg{width:18px;height:18px}
+html body #suraList .sura.saved .sv-ic{display:grid;opacity:.8}
+html body #suraList .sura.saved .sv-ic svg{width:16px;height:16px}
+html body #qReciter.save-mode #suraList .sura .sv-ic svg{width:20px;height:20px}
+html body #qReciter.save-mode #suraList .sura .pi{display:none!important}
+html body #qReciter.save-mode #suraList .sura .sv-ic{display:grid;opacity:1;color:var(--dim)}
+html body #qReciter.save-mode #suraList .sura.saved .sv-ic,html body #qReciter.save-mode #suraList .sura.saving .sv-ic{color:var(--gold)}
+html body #qReciter.save-mode #suraList .sura.saved{background:color-mix(in srgb,var(--gold) 8%,transparent)}
+html body #suraList .sura .sv-pc{font:600 .75rem/1 var(--f-body);font-variant-numeric:tabular-nums;white-space:nowrap}
+html body #qReciter .save-mode-btn{display:inline-flex;align-items:center;gap:6px}
+html body #qReciter .save-mode-btn[hidden]{display:none!important}
+html body #qReciter .save-mode-btn[aria-busy="true"]{opacity:.6}
+html body #qReciter .save-hint{margin:8px 0 12px;font-size:.8125rem;line-height:1.7;color:var(--dim)}
+/* One face for every section heading (Dec 26): «ليه سكينة؟» and the other blocks under the tabs used the naskh rule
+   from app-feel.css while the tab headings used El Messiri. El Messiri 600 is now preloaded (it was Reem Kufi, no longer
+   used), so the headings come up in it on first load too. */
+html body .sh>h2,html body .why-sakina h2,html body .brand-intro h2,html body .hub-head h2,html body .discover-heading h2{font-family:var(--f-display2)!important;font-weight:600!important;letter-spacing:0}
