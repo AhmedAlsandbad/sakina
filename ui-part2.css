@@ -4725,3 +4725,11 @@ html body #sheet.sk2 .seek input[type=range]::-moz-range-progress,html[data-pv] 
 html body #sheet.sk2 .seek input[type=range]::-moz-range-track,html[data-pv] body #sheet.sk2 .seek input[type=range]::-moz-range-track{background:color-mix(in srgb,var(--ink) 14%,transparent)!important}
 /* five tools at 320: a long label may take a third line rather than be cut */
 @media (max-width:359px){html body #sheet.sk2 .sk-actions[data-n="5"]>* :is(.sk-pill-t,span){-webkit-line-clamp:3!important;line-clamp:3;white-space:normal!important;text-overflow:clip!important;overflow:visible!important;display:block!important}}
+/* ===== Reciter pages and player motion, Dec 27 (row 15) ===== */
+/* mini player: the moving bars are gold and sit right beside the reciter's name, not on the progress line */
+html body #capsule #capOpen{display:grid!important;grid-template-columns:auto minmax(0,1fr);column-gap:6px;align-items:center;align-content:center}
+html body #capsule #capOpen>b{grid-column:1/-1}
+html body #capsule #capOpen>.mo-eq{grid-column:1;grid-row:2;margin:0!important;height:10px}
+html body #capsule #capOpen>small{grid-column:2;grid-row:2;min-width:0}
+html:not([data-player="playing"]) body #capsule #capOpen>small{grid-column:1/-1}
+html body #capsule .mo-eq i{background:var(--gold)!important}
