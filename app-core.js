@@ -600,10 +600,10 @@ function load(fresh) {
   const p = audio.play();
   if (p) p.catch(err => { if (epoch !== playbackEpoch) return; if (err && err.name === "NotAllowedError") { P.want = false; paint("idle"); } else fail(); });
   P.loadAt = Date.now(); P.slow = false;
-  armStall(it.kind === "live" ? 12000 : slowHost(it.url) ? 25000 : 15000);
+  armStall(it.kind === "live" ? (slowHost(it.url) ? 20000 : 12000) : slowHost(it.url) ? 25000 : 15000);
 }
 /* audit A3: hosts known to answer slowly on the first request (third-party archive.org items) */
-function slowHost(u) { return /archive\.org|quranicaudio\.com/.test(String(u || "")); }
+function slowHost(u) { return /archive\.org|quranicaudio\.com|radiotunisienne\.tn/.test(String(u || "")); }
 function armStall(ms) {
   clearTimeout(P.stallT);
   P.stallT = setTimeout(() => {
@@ -3318,7 +3318,7 @@ window.sakinaApp = {
     addEventListener("hashchange", loadTools, { once: true });
     ["pointerdown", "keydown"].forEach(ev => addEventListener(ev, loadTools, { once: true, passive: true })); } }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=6982e9dc"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=c983e2aa"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=b132436d"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */

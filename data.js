@@ -10,8 +10,9 @@ SAKINA.STATIONS = [
   { id: "mecca",    name: "مكة المكرمة", full: "إذاعة القرآن الكريم من مكة المكرمة", tag: "السعودية", note: "بث مباشر", url: "https://stream.radiojar.com/4wqre23fytzuv" },
   { id: "makkah",   name: "تلاوات",   full: "تلاوات القرآن الكريم المتواصلة", tag: "متواصلة", note: "تلاوات على مدار الساعة", url: "https://edge.mixlr.com/channel/rwumx" },
   { id: "oman",     name: "مسقط",     full: "إذاعة القرآن الكريم من سلطنة عُمان", tag: "عُمان", note: "بث مباشر", url: "https://partwota.cdn.mgmlcdn.com/quranrdoorg/quranrdo.stream_aac/chunklist.m3u8" },
-  /* audit A1 (Dec 26): Zitouna's stream answers 404 and no official replacement was found; the station stays listed and says so plainly */
-  { id: "zitouna",  name: "الزيتونة", full: "إذاعة الزيتونة للقرآن الكريم",    tag: "تونس",    note: "من تونس",        down: true, url: "https://radio.radiotunisienne.tn/radiozaitouna" },
+  /* audit A1 (Dec 26): this stream answered 404 to some checks and real audio to others (slow first byte, ~10 s);
+     no official alternate found. Set down: true here if it goes off for good: the player then says so at once. */
+  { id: "zitouna",  name: "الزيتونة", full: "إذاعة الزيتونة للقرآن الكريم",    tag: "تونس",    note: "من تونس",        url: "https://radio.radiotunisienne.tn/radiozaitouna" },
   { id: "roqiah",   name: "الرقية",   full: "إذاعة الرقية الشرعية",           tag: "متواصلة",  note: "رقية شرعية على مدار الساعة", url: "https://backup.qurango.net/radio/roqiah" }
 ];
 
