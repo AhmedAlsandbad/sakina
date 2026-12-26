@@ -1681,7 +1681,9 @@ let calmIds = new Set();let RECITERS = [], SUWAR = Object.fromEntries(SURAH_NAME
    favorites filter still find them there. */
 const REC_PHOTOS = { 54: "abdulrahman-al-sudais", 31: "saud-al-shuraim", 102: "maher-al-muaiqly",
   92: "yasser-al-dosari", 86: "nasser-al-qatami", 74: "ali-al-hudhaifi", 62: "abdullah-al-juhani",
-  217: "bandar-balila", 221: "raad-al-kurdi", 253: "islam-sobhi", 51: "abdulbasit-abdulsamad" };
+  217: "bandar-balila", 221: "raad-al-kurdi", 253: "islam-sobhi", 51: "abdulbasit-abdulsamad",
+  /* Dec 26 (his ask: the photos that exist, free licences only): Commons, credited on /sources/#reciter-photos. */
+  241: "muhammad-refaat", "-105": "hajjaj-al-hindawi", "-109": "kamel-yusuf-al-bahtimi", "-110": "ragheb-ghalwash", "-111": "abu-al-ainain-shuaisha" };
 /* Photos added 2026-12-19 (same rule: Wikimedia Commons, credited on
    /sources/#reciter-photos), matched by the reciter's audio folder so no
    catalogue id has to be looked up. Filled into REC_PHOTOS when the

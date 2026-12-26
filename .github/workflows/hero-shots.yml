@@ -27,6 +27,9 @@ jobs:
           case "$MSG" in *"[player]"*) python scripts/player_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
           case "$MSG" in *"[upd]"*) python scripts/upd_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
           case "$MSG" in *"[sp2]"*) python scripts/sp2_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
+          case "$MSG" in *"[shelf]"*) python scripts/shelf_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
+          case "$MSG" in *"[photos]"*) python scripts/fetch_photos.py http://127.0.0.1:8000 out || true; exit 0;; esac
+          case "$MSG" in *"[commons]"*) mkdir -p out/commons; python scripts/commons_probe.py http://127.0.0.1:8000 out || true; exit 0;; esac
           case "$MSG" in *"[rp]"*) python scripts/rp_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
           case "$MSG" in *"[off]"*) python scripts/off_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
           case "$MSG" in *"[sp3]"*) python scripts/sp3_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
