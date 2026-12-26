@@ -4156,3 +4156,53 @@ html body #v-radio>.sk-rule{margin:calc(var(--sp-section) / 2) 0!important}
 html body #v-radio>.sk-rule+*{margin-top:calc(var(--sp-section) / 2)!important}
 /* «على الهواء»: a narrower button gives the station name more room */
 html body #onAir .oa-go{min-width:0!important;padding:0 14px!important;min-height:44px!important;font-size:.875rem!important;white-space:nowrap}
+
+/* Dec 26 (his ask «وهل في عصافير… والبومة»): three birds share the branch, a brown owl lives near the trunk, and a
+   loose flock crosses the sky by day and comes home before Maghrib. Transform and opacity only; paused off screen;
+   still with reduced motion. */
+.sc-land .ln-owl .ow-body,.sc-land .ln-owl .ow-skull,.sc-land .ln-owl .ow-wing{fill:#7a5236;stroke:#2c1d12;stroke-width:.6;stroke-opacity:.7}
+.sc-land .ln-owl .ow-tuft{fill:#6a4630}
+.sc-land .ln-owl .ow-belly{fill:#c49a68}
+.sc-land .ln-owl .ow-mark{fill:none;stroke:#7a5236;stroke-width:.6;stroke-linecap:round}
+.sc-land .ln-owl .ow-face{fill:#ecd5a8;stroke:#a77d50;stroke-width:.4}
+.sc-land .ln-owl .ow-iris{fill:#f2bf4a}
+.sc-land .ln-owl .ow-pup{fill:#24170c}
+.sc-land .ln-owl .ow-hl{fill:#fffaf0}
+.sc-land .ln-owl .ow-lid{fill:#d8b886;stroke:#8a6440;stroke-width:.5;transform-box:fill-box;transform-origin:50% 0;transform:scaleY(.04)}
+.sc-land .ln-owl .ow-beak{fill:#d79a42}
+.sc-land .ln-owl .ow-feet{fill:none;stroke:#d79a42;stroke-width:.9;stroke-linecap:round}
+.scene.ow-heavy .ln-owl .ow-lid{transform:scaleY(.55)}
+.scene.ow-sleep .ln-owl .ow-lid{transform:scaleY(1)}
+.sc-land .ln-flock .fl-b{opacity:0}
+.sc-land .ln-flock .fb-body{fill:#2e2219}
+.sc-land .ln-flock .fb-w{fill:#2e2219}
+.sc-land .ln-flock .fb-w2{fill:#2e2219;opacity:.6}
+.scene.is-night .sc-land .ln-flock :is(.fb-body,.fb-w,.fb-w2){fill:#1a1410}
+.scene:is(.tb-landing) .ln-bird>g{opacity:0!important}
+/* sleepy birds between Maghrib and Isha: awake pose, fluffed, slow blinks, no hopping */
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) .sc-land .ln-owl .ow-lid{transition:transform .9s cubic-bezier(.45,0,.55,1)}
+  html:not([data-motion="reduce"]) .scene:is(.ow-day,.ow-wake) .ln-owl .ow-lid{animation:owBlink 5.6s cubic-bezier(.45,0,.55,1) infinite}
+  html:not([data-motion="reduce"]) .scene.ow-heavy .ln-owl .ow-lid{animation:owHeavy 6.4s cubic-bezier(.45,0,.55,1) infinite}
+  html:not([data-motion="reduce"]) .scene.ow-sleep .ln-owl .ow-lr{animation:owPeek 17s cubic-bezier(.45,0,.55,1) 4s infinite}
+  html:not([data-motion="reduce"]) .scene.ow-day .ln-owl .ow-head{transform-box:fill-box;transform-origin:50% 90%;animation:owLook 9s cubic-bezier(.45,0,.55,1) infinite}
+  html:not([data-motion="reduce"]) .scene:is(.ow-day,.ow-wake) .ln-owl .ow-wr{transform-box:fill-box;transform-origin:20% 10%;animation:owStretch 15s cubic-bezier(.45,0,.55,1) 3s infinite}
+  html:not([data-motion="reduce"]) .scene.ow-wake .ln-owl .ow-wl{transform-box:fill-box;transform-origin:80% 10%;animation:owStretchL 6s cubic-bezier(.45,0,.55,1) 1s infinite}
+  html:not([data-motion="reduce"]) .scene.ow-sleep .ln-owl .ow-body-g{transform-box:fill-box;transform-origin:50% 100%;animation:bBreathe 5.2s cubic-bezier(.45,0,.55,1) infinite}
+  html:not([data-motion="reduce"]) .sc-land .ln-flock .fb-wings{transform-box:fill-box;transform-origin:50% 100%;animation:fbFlap 2.6s ease-in-out infinite;animation-delay:calc(var(--fi,0) * -.37s)}
+  html:not([data-motion="reduce"]) .scene.tb-drowsy .ln-bird .b-head{animation:none}
+  html:not([data-motion="reduce"]) .scene.tb-drowsy .ln-bird .b-hop{animation:none}
+  html:not([data-motion="reduce"]) .scene.tb-drowsy .ln-bird .be{transform-box:fill-box;transform-origin:50% 50%;animation:bDoze 4.8s cubic-bezier(.45,0,.55,1) infinite;animation-delay:calc(var(--bi,0) * -1.3s)}
+  html:not([data-motion="reduce"]) .scene.tb-landed .ln-bird>.b-awake{animation:bLand .7s cubic-bezier(.33,1,.68,1) both;animation-delay:calc(var(--bi,0) * .55s)}
+  html:not([data-motion="reduce"]) .scene.tb-sleep .ln-bird .b-sleep ellipse{animation-delay:calc(var(--bi,0) * -1.4s)}
+  .scene.sc-offscreen .sc-land *{animation-play-state:paused!important}
+}
+@keyframes owBlink{0%,90%,100%{transform:scaleY(.04)}93%,95%{transform:scaleY(1)}}
+@keyframes owHeavy{0%,100%{transform:scaleY(.55)}45%,60%{transform:scaleY(.85)}}
+@keyframes owPeek{0%,82%,100%{transform:scaleY(1)}86%,93%{transform:scaleY(.12)}}
+@keyframes owLook{0%,18%,100%{transform:rotate(0)}26%,40%{transform:rotate(-14deg)}50%,62%{transform:rotate(10deg)}70%{transform:rotate(0)}}
+@keyframes owStretch{0%,80%,100%{transform:rotate(0)}86%,92%{transform:rotate(-38deg)}}
+@keyframes owStretchL{0%,40%,100%{transform:rotate(0)}55%,70%{transform:rotate(34deg)}}
+@keyframes fbFlap{0%,8%,16%,24%{transform:scaleY(1)}4%,12%,20%{transform:scaleY(-.45)}24.1%,100%{transform:scaleY(.82)}}
+@keyframes bDoze{0%,70%,100%{transform:scaleY(1)}76%,90%{transform:scaleY(.15)}}
+@keyframes bLand{0%{opacity:0}100%{opacity:1}}

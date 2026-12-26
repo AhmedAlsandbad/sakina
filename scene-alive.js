@@ -550,6 +550,27 @@
     '<path class="bl" d="M-5.4-7.8C-2.4-5 1.6-4.4 4.6-6.4"/><g class="b-head"><circle class="bd" cx="5.4" cy="-12.6" r="3.7"/><circle class="be" cx="6.5" cy="-13.3" r=".8"/>' +
     '<path class="bk" d="M8.8-13.4l3 .8-3 .9z"/></g><path class="bf" d="M-1.4-.4v-2M1.8-.4v-2M-2.8 0h2.6M.4 0h2.8"/></g></g>' +
     '<g class="b-fly"><path class="bw" d="M-10-7q5-6 10 0q5-6 10 0"/><ellipse class="bd" cx="0" cy="-6.4" rx="4" ry="2.6"/><circle class="bd" cx="3.8" cy="-7.6" r="1.9"/></g>';
+  /* Dec 26 (his ask): a round brown owl that always lives on the tree, with big warm eyes on a light face disc.
+     Its eyelids tell its day: open by day, heavy before Isha, closed after it with one eye opening now and then,
+     and a stretch at Fajr. Feet on the branch at 0,0, about 34px tall. */
+  var OWL = '<g class="ow-body-g"><path class="ow-wing ow-wl" d="M-8.6-19.6C-12.4-14-12-6.6-8.4-2.2c2-1.4 3.2-4.4 3-7.6-.2-4-1.4-7.6-3.2-9.8z"/>' +
+    '<path class="ow-wing ow-wr" d="M8.6-19.6C12.4-14 12-6.6 8.4-2.2c-2-1.4-3.2-4.4-3-7.6.2-4 1.4-7.6 3.2-9.8z"/>' +
+    '<ellipse class="ow-body" cx="0" cy="-12" rx="9" ry="11.6"/><path class="ow-belly" d="M-5.6-5.4c1.6 4.6 9.6 4.6 11.2 0 .4-4.4-1.6-8.6-5.6-9.6-4 1-6 5.2-5.6 9.6z"/>' +
+    '<path class="ow-mark" d="M-3.2-9.4l1 .9 1-.9M1.2-9.4l1 .9 1-.9M-1-6.4l1 .9 1-.9"/>' +
+    '<path class="ow-feet" d="M-3.8-.4v-1.6M-2-.4v-1.6M2-.4v-1.6M3.8-.4v-1.6"/></g>' +
+    '<g class="ow-head"><path class="ow-tuft" d="M-8.4-28.6-10.4-34.6l5.4 3.4zM8.4-28.6l2-6-5.4 3.4z"/>' +
+    '<path class="ow-skull" d="M-10.6-23.2c0-6.6 4.6-10 10.6-10s10.6 3.4 10.6 10c0 5.4-4.6 8.2-10.6 8.2s-10.6-2.8-10.6-8.2z"/>' +
+    '<ellipse class="ow-face" cx="-4.4" cy="-23" rx="4.9" ry="4.7"/><ellipse class="ow-face" cx="4.4" cy="-23" rx="4.9" ry="4.7"/>' +
+    '<g class="ow-eye ow-el"><circle class="ow-iris" cx="-4.4" cy="-23" r="3.3"/><circle class="ow-pup" cx="-4.2" cy="-22.8" r="1.7"/><circle class="ow-hl" cx="-3.4" cy="-23.8" r=".7"/>' +
+    '<ellipse class="ow-lid ow-ll" cx="-4.4" cy="-23" rx="3.7" ry="3.7"/></g>' +
+    '<g class="ow-eye ow-er"><circle class="ow-iris" cx="4.4" cy="-23" r="3.3"/><circle class="ow-pup" cx="4.6" cy="-22.8" r="1.7"/><circle class="ow-hl" cx="5.4" cy="-23.8" r=".7"/>' +
+    '<ellipse class="ow-lid ow-lr" cx="4.4" cy="-23" rx="3.7" ry="3.7"/></g>' +
+    '<path class="ow-beak" d="M-1.2-20.2 0-17l1.2-3.2z"/></g>';
+  /* a small bird in flight, facing right, wings beating then gliding */
+  var FBIRD = '<g class="fb-wings"><path class="fb-w fb-w2" d="M-.6-1.2C-2.6-5.6-5.6-8-9.6-8.6c2.4 2 3.8 4.8 4.4 7.8z"/></g>' +
+    '<path class="fb-body" d="M-7 .6C-4.6-1.6-.2-2.2 3.8-1.4l2.6-1.6.8.8-1.8 1.6C3.8 1.6-1.2 2.4-7 .6z"/>' +
+    '<g class="fb-wings"><path class="fb-w" d="M.6-1.2C-.6-6.6-3.6-10-8.4-11.4c2.8 2.8 4.2 6.4 4.4 10.6z"/></g>';
+  var GEO = null;
   function drawLand(w, h, hz, top, lb, tb, mx, clear) {
     var tree = [], g = [];
     /* the tree's room: left of the buttons and clear of the words above them */
@@ -585,7 +606,15 @@
       br += '<path class="ln-leaf" d="M0 0c3.4-3.6 9-3.6 12.4 0c-3.4 3.6-9 3.6-12.4 0z" transform="translate(' + r1(q[0]) + " " + r1(q[1]) + ") rotate(" + q[2] + ')"/>'; });
     var fy = by + (bend - by) * (fx - tx) / (bx2 - tx);
     if (fan) br += '<g class="ln-fanous"><path class="ln-twig" d="M' + r1(fx) + " " + r1(fy) + "v10\"/><use href=\"#scLan\" x=\"" + r1(fx - 6) + '" y="' + r1(fy + 9) + '" width="12" height="20"/></g>';
-    br += '<g class="ln-bird" transform="translate(' + r1(bxB) + " " + r1(byB) + ') scale(1.3)">' + BIRD + '</g></g>';
+    /* three birds share the branch, the owl sits near the trunk on the same branch */
+    var onBranch = function (x) { return by + (bend - by) * (x - tx) / (bx2 - tx) - 2.2; };
+    var span = bx2 - tx, perch = [[tx + span * .9, 1.12], [tx + span * .74, 1.0], [tx + span * .58, .9]];
+    perch.forEach(function (q, i) {
+      br += '<g class="ln-bird lb' + i + '" style="--bi:' + i + '" transform="translate(' + r1(q[0]) + " " + r1(onBranch(q[0])) + ') scale(' + q[1] + ')">' + BIRD + '</g>';
+    });
+    var owx = tx + Math.max(18, Math.min(30, span * .22)), owy = onBranch(owx) + .6;
+    br += '<g class="ln-owl" transform="translate(' + r1(owx) + " " + r1(owy) + ') scale(1.02)">' + OWL + '</g></g>';
+    GEO = { perch: perch.map(function (q) { return [EN ? w - q[0] : q[0], onBranch(q[0]) - 8, q[1]]; }), top: top, hz: hz, w: w, clear: clear, tree: EN ? w - bx2 : bx2 };
     /* the crown: three scalloped lobes that stir at their own pace, lit a little from the sky side */
     var seed = 11, rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
     var blob = function (cx, cy, rx, ry, n, b) {
@@ -631,6 +660,8 @@
     g.push('<g class="ln-mid"><path class="ln-h2" d="' + mid + '"/>' + v + wv + ad + "</g>");
     g.push('<g class="ln-near"><path class="ln-h3" d="' + near + '"/>' + tufts + "</g>");
     g.push('<g class="ln-tree"' + (EN ? ' transform="translate(' + w + ' 0) scale(-1 1)"' : "") + ">" + tree.join("") + "</g>");
+    var fl = '<g class="ln-flock">'; for (var fi = 0; fi < 5; fi++) fl += '<g class="fl-b" style="--fi:' + fi + '"><g class="fl-s">' + FBIRD + '</g></g>'; fl += '</g>';
+    g.push(fl);
     return g.join("");
   }
   function placeLand() {
@@ -673,8 +704,16 @@
     var F = T.Fajr != null ? T.Fajr : 300, I = T.Isha != null ? T.Isha : 1160, M = T.Maghrib != null ? T.Maghrib : 1080;
     var R = mins(hp && hp.dataset.rise); if (R == null || R <= F || R >= M) R = F + 80;
     var ready = !!(hp && hp.dataset.now);
-    /* the bird */
-    var want = n >= F && n < R + 20 ? "awake" : n >= R + 20 && n < M - 15 ? "away" : n >= M - 15 && n < M + 30 ? "awake" : "sleep";
+    /* the birds (Dec 26, his ask): awake on the branch from Fajr, out flying by day, home before Maghrib after a
+       turn in the sunset sky, sleepy until Isha, asleep after it */
+    var want = n >= F && n < R + 20 ? "awake" : n >= R + 20 && n < M - 40 ? "away" : n >= M - 40 && n < M ? "awake" : n >= M && n < I ? "drowsy" : "sleep";
+    if (ready && want === "awake" && n >= M - 40 && n < M && (birdState === "away" || birdState === "")) want = "home";
+    if (ready && want === "drowsy") { sc.classList.add("tb-drowsy"); want = "awake"; } else sc.classList.remove("tb-drowsy");
+    /* the owl: up by day, eyes heavy in the half hour before Isha, dozing until Fajr, stretching at Fajr */
+    var ow = !ready ? "" : n >= F && n < F + 20 ? "wake" : n >= I - 30 && n < I ? "heavy" : n >= I || n < F ? "sleep" : "day";
+    ["ow-wake", "ow-heavy", "ow-sleep", "ow-day"].forEach(function (c) { sc.classList.toggle(c, c === "ow-" + ow); });
+    if (want === "home") { if (!still()) homeFlight(); want = "awake"; }
+    if (ready && want === "away" && !still()) dayFlights(true); else dayFlights(false);
     if (ready && want !== birdState) {
       var live = birdState && !still();
       sc.classList.remove("tb-awake", "tb-away", "tb-sleep", "tb-leave", "tb-arrive");
@@ -694,6 +733,48 @@
     var ms = land && land.querySelector(".ln-mist"); if (ms) ms.style.opacity = Math.max(0, Math.min(1, mo)).toFixed(2);
     cutArc();
   }
+  /* flights: a loose flock of 3 to 5 crosses the sky from the tree's side now and then by day, in the band between
+     the buttons and the path of the sun and moon, never over the title or the strip */
+  var flyT = 0, flying = false, homeDone = false;
+  function flockEls() { return land ? Array.prototype.slice.call(land.querySelectorAll(".ln-flock .fl-b")) : []; }
+  function bandY(x) { if (!GEO) return 0; var c = GEO.clear(x); return Math.max(GEO.top + 10, Math.min(GEO.top + 30, c - 16)); }
+  function fly(path, n, done) {
+    var els = flockEls(); if (!els.length || !GEO) return;
+    flying = true; sc.classList.add("fl-on");
+    var dur = path.dur || 9000;
+    els.forEach(function (e, i) {
+      if (i >= n) { e.style.opacity = "0"; return; }
+      var sz = i % 3 === 1 ? .72 : i % 3 === 2 ? .86 : 1, ox = (i % 2 ? -1 : 1) * (10 + i * 9), oy = (i % 2 ? 6 : -4) + i * 3;
+      var kf = path.pts.map(function (p, k) { var dir = p[2] || 1; return { transform: "translate(" + (p[0] + ox).toFixed(1) + "px," + (p[1] + oy).toFixed(1) + "px) scale(" + (dir * sz).toFixed(2) + "," + sz.toFixed(2) + ")", opacity: k === 0 || k === path.pts.length - 1 ? (path.keepEnd && k ? 1 : 0) : 1 }; });
+      e.style.opacity = "";
+      var an = e.animate(kf, { duration: dur, delay: i * 260, easing: "cubic-bezier(.45,0,.55,1)", fill: "forwards" });
+      if (i === n - 1) an.onfinish = function () { flying = false; sc.classList.remove("fl-on"); els.forEach(function (x) { x.getAnimations().forEach(function (q) { q.cancel(); }); x.style.opacity = "0"; }); if (done) done(); };
+    });
+  }
+  function acrossPath() {
+    var w = GEO.w, from = GEO.tree, to = EN ? -40 : w + 40, dir = to > from ? 1 : -1, pts = [];
+    for (var k = 0; k <= 5; k++) { var x = from + (to - from) * k / 5; pts.push([x, bandY(Math.max(0, Math.min(w, x))) + Math.sin(k * 1.3) * 6, dir]); }
+    return { pts: pts, dur: 9500 };
+  }
+  function dayFlights(on) {
+    clearInterval(flyT); flyT = 0;
+    if (!on) return;
+    var go = function () { if (document.hidden || flying || sc.classList.contains("sc-offscreen") || !GEO) return; fly(acrossPath(), 3 + Math.floor(Math.random() * 3)); };
+    flyT = setInterval(go, 38000); setTimeout(go, 2500);
+  }
+  /* the prettiest moment: from the far side they turn back toward the tree, circle once or twice in the sunset sky,
+     then settle on the branch one by one */
+  function homeFlight() {
+    if (homeDone || !GEO) return; homeDone = true;
+    var w = GEO.w, start = EN ? -40 : w + 40, cx = GEO.tree + (EN ? -56 : 56), cy = bandY(cx), r = 18, dir = EN ? 1 : -1, pts = [];
+    pts.push([start, bandY(Math.min(w, Math.max(0, start))) - 4, dir]);
+    pts.push([start + (cx - start) * .5, bandY((start + cx) / 2) - 8, dir]);
+    for (var k = 0; k <= 12; k++) { var a = k / 12 * Math.PI * 3.4; pts.push([cx + Math.cos(a) * r * (EN ? 1 : -1), cy + Math.sin(a) * r * .55, Math.cos(a + Math.PI / 2) * (EN ? 1 : -1) >= 0 ? 1 : -1]); }
+    var p0 = GEO.perch[1]; pts.push([p0[0], p0[1], dir]);
+    sc.classList.add("tb-landing");
+    fly({ pts: pts, dur: 13000, keepEnd: false }, 3, function () { sc.classList.remove("tb-landing"); sc.classList.add("tb-landed"); setTimeout(function () { sc.classList.remove("tb-landed"); }, 2600); });
+  }
+  if (window.IntersectionObserver) new IntersectionObserver(function (es) { sc.classList.toggle("sc-offscreen", !es[0].isIntersecting); }).observe(sc);
   function cutArc() {
     var defs = art && art.querySelector("defs"); if (!defs || !arc) return;
     var hole = art.querySelector(".arc-hole");
