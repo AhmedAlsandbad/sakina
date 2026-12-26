@@ -314,7 +314,7 @@
     s.defer = true;
     document.head.appendChild(s);
     const c = document.createElement("script");
-    c.src = "/season.js?v=063a1d01";
+    c.src = "/season.js?v=303b7ad5";
     c.defer = true;
     document.head.appendChild(c);
   }
