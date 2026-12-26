@@ -1,0 +1,875 @@
+[
+ {
+  "id": 4,
+  "name": "شيخ أبو بكر الشاطري",
+  "folder": "abubakr-shatri",
+  "queries": [
+   "شيخ أبو بكر الشاطري",
+   "Abu Bakr al-Shatri"
+  ],
+  "cands": []
+ },
+ {
+  "id": 43,
+  "name": "صلاح البدير",
+  "folder": "salah-budair",
+  "queries": [
+   "صلاح البدير",
+   "Salah al-Budair"
+  ],
+  "cands": [
+   {
+    "title": "File:Salah Ibn Mohammed Al Budair.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Salah_Ibn_Mohammed_Al_Budair.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/d/df/Salah_Ibn_Mohammed_Al_Budair.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 624,
+    "h": 468,
+    "license": "CC BY-SA 4.0",
+    "usage": "Creative Commons Attribution-Share Alike 4.0",
+    "artist": "Salah Al Budair",
+    "credit": "Own work",
+    "desc": "Imam saoudien",
+    "date": "2013-01-01",
+    "cats": [
+     "Category:Births in Hofuf",
+     "Category:CC-BY-SA-4.0",
+     "Category:Self-published work"
+    ],
+    "thumb": "commons/43-0.jpg"
+   }
+  ]
+ },
+ {
+  "id": 21,
+  "name": "خالد القحطاني",
+  "folder": "khalid-qahtani",
+  "queries": [
+   "خالد القحطاني",
+   "Khalid al-Qahtani reciter"
+  ],
+  "cands": []
+ },
+ {
+  "id": 17,
+  "name": "توفيق الصايغ",
+  "folder": "tawfeeq-sayegh",
+  "queries": [
+   "توفيق الصايغ",
+   "Tawfeeq As-Sayegh"
+  ],
+  "cands": []
+ },
+ {
+  "id": 61,
+  "name": "عبدالله خياط",
+  "folder": "abdullah-khayyat",
+  "queries": [
+   "عبدالله خياط",
+   "Abdullah Khayyat"
+  ],
+  "cands": [
+   {
+    "title": "File:Cevhir-i mülteaa (IA cevhirimlteaa00lebb).pdf",
+    "url": "https://commons.wikimedia.org/wiki/File:Cevhir-i_m%C3%BClteaa_(IA_cevhirimlteaa00lebb).pdf",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/5/54/Cevhir-i_m%C3%BClteaa_%28IA_cevhirimlteaa00lebb%29.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 962,
+    "h": 1400,
+    "license": "Public domain",
+    "usage": "Public domain",
+    "artist": "\nLebb, Memed, d. 1867",
+    "credit": "Internet Archive identifier: cevhirimlteaa00lebb\nhttps://archive.org/download/cevhirimlteaa00lebb/cevhirimlteaa00lebb.pdf\nIA contributor: Robarts - University of Toronto\nIA digitizing sponsor: University of Toronto",
+    "desc": "\nCaption title\n52\nSubjects: Islamic devotional literature",
+    "date": "",
+    "cats": [
+     "Category:Books uploaded by Fæ",
+     "Category:Books without Wikidata item",
+     "Category:CC-PD-Mark",
+     "Category:IA uploads needing categories",
+     "Category:PD-old-100-expired",
+     "Category:PD-old missing SDC copyright status",
+     "Category:Scans from University of Toronto",
+     "Category:Scans from the Internet Archive",
+     "Category:Scans from the Internet Archive/unverified"
+    ]
+   },
+   {
+    "title": "File:Dalīl Miṣr - yatazmun tārīkh salātīn āl ʻuthmān al-ʻuzām, tārīkh al-ʻāʼilah al-muḥammadīyah al-ʻulūwīyah, tārīkh ashhur rujjāl al-ʻasr bi-miṣr (IA dallmiryatazmunt00fysu).pdf",
+    "url": "https://commons.wikimedia.org/wiki/File:Dal%C4%ABl_Mi%E1%B9%A3r_-_yatazmun_t%C4%81r%C4%ABkh_sal%C4%81t%C4%ABn_%C4%81l_%CA%BButhm%C4%81n_al-%CA%BBuz%C4%81m,_t%C4%81r%C4%ABkh_al-%CA%BB%C4%81%CA%BCilah_al-mu%E1%B8%A5ammad%C4%AByah_al-%CA%BBul%C5%ABw%C4%AByah,_t%C4%81r%C4%ABkh_ashhur_rujj%C4%81l_al-%CA%BBasr_bi-mi%E1%B9%A3r_(IA_dallmiryatazmunt00fysu).pdf",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/4/47/Dal%C4%ABl_Mi%E1%B9%A3r_-_yatazmun_t%C4%81r%C4%ABkh_sal%C4%81t%C4%ABn_%C4%81l_%CA%BButhm%C4%81n_al-%CA%BBuz%C4%81m%2C_t%C4%81r%C4%ABkh_al-%CA%BB%C4%81%CA%BCilah_al-mu%E1%B8%A5ammad%C4%AByah_al-%CA%BBul%C5%ABw%C4%AByah%2C_t%C4%81r%C4%ABkh_ashhur_rujj%C4%81l_al-%CA%BBasr_bi-mi%E1%B9%A3r_%28IA_dallmiryatazmunt00fysu%29.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 1341,
+    "h": 2060,
+    "license": "Public domain",
+    "usage": "Public domain",
+    "artist": "\nĀṣāf, Yūsuf",
+    "credit": "Internet Archive identifier: dallmiryatazmunt00fysu\nhttps://archive.org/download/dallmiryatazmunt00fysu/dallmiryatazmunt00fysu.pdf\nIA contributor: Robarts - University of Toronto\nIA digitizing sponsor: University of Toronto",
+    "desc": "\n368, 144 p. :\nPresented in 4 parts, each with a special t.p.; part 4 has title: Dalīl Miṣr li-ʻām 1891, al-sanah al-thāniyah\ncommitment to retain 20151208\nSubjects: Egypt; Egypt -- Biography; Turkey -- History -- Ottoman Empire, 1288-1918",
+    "date": "",
+    "cats": [
+     "Category:Books uploaded by Fæ",
+     "Category:Books without Wikidata item",
+     "Category:CC-PD-Mark",
+     "Category:IA uploads needing categories",
+     "Category:PD-old-100-expired",
+     "Category:PD-old missing SDC copyright status",
+     "Category:Scans from University of Toronto",
+     "Category:Scans from the Internet Archive",
+     "Category:Scans from the Internet Archive/unverified"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 60,
+  "name": "عبدالله بصفر",
+  "folder": "abdullah-basfar",
+  "queries": [
+   "عبدالله بصفر",
+   "Abdullah Basfar"
+  ],
+  "cands": []
+ },
+ {
+  "id": 108,
+  "name": "محمد المحيسني",
+  "folder": "muhammad-muhaisni",
+  "queries": [
+   "محمد المحيسني",
+   "Muhammad al-Luhaidan Muhaisni"
+  ],
+  "cands": []
+ },
+ {
+  "id": 49,
+  "name": "عبدالبارئ الثبيتي",
+  "folder": "abdulbari-thubaiti",
+  "queries": [
+   "عبدالبارئ الثبيتي",
+   "Abdulbari ath-Thubaity"
+  ],
+  "cands": []
+ },
+ {
+  "id": 162,
+  "name": "حسين آل الشيخ",
+  "folder": "hussain-sheikh",
+  "queries": [
+   "حسين آل الشيخ",
+   "Hussain Al ash-Sheikh"
+  ],
+  "cands": []
+ },
+ {
+  "id": 241,
+  "name": "محمد رفعت",
+  "folder": "muhammad-refaat",
+  "queries": [
+   "محمد رفعت",
+   "Muhammad Rifat",
+   "Muhammad Rif'at"
+  ],
+  "cands": [
+   {
+    "title": "File:Great Rifat.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Great_Rifat.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Great_Rifat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 337,
+    "h": 428,
+    "license": "CC BY-SA 3.0",
+    "usage": "Creative Commons Attribution-Share Alike 3.0",
+    "artist": "",
+    "credit": "",
+    "desc": "",
+    "date": "",
+    "cats": [
+     "Category:CC-BY-SA-3.0-migrated-with-disclaimers",
+     "Category:Files with no machine-readable author",
+     "Category:Files with no machine-readable source",
+     "Category:GFDL-en",
+     "Category:License migration completed",
+     "Category:Media missing infobox template",
+     "Category:Muhammad Rif'at",
+     "Category:Self-published work",
+     "Category:User-created GFDL images"
+    ],
+    "thumb": "commons/241-0.jpg"
+   },
+   {
+    "title": "File:Rifaat quran.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Rifaat_quran.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Rifaat_quran.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 338,
+    "h": 323,
+    "license": "Public domain",
+    "usage": "Public domain",
+    "artist": "",
+    "credit": "",
+    "desc": "",
+    "date": "",
+    "cats": [
+     "Category:Files with no machine-readable author",
+     "Category:Files with no machine-readable source",
+     "Category:Media missing infobox template",
+     "Category:Muhammad Rif'at",
+     "Category:PD Egypt"
+    ],
+    "thumb": "commons/241-1.jpg"
+   },
+   {
+    "title": "File:Muhammad Rif'at.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Muhammad_Rif%27at.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/2/29/Muhammad_Rif%27at.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 740,
+    "h": 555,
+    "license": "Public domain",
+    "usage": "Public domain",
+    "artist": "Unknown authorUnknown author",
+    "credit": "https://twaqah.net/articles/14\nhttps://english.ahram.org.eg/NewsContentMulti/524570/Multimedia.aspx\nhttps://www.alarabiya.net/arab-and-world/egypt/2023/05/09/%D8%A7%D8%B2%D8%A7%D9%84%D8%A9-%D9%85%D9%82%D8%A8%D8%B1%D8%A9-%D9%85%D9%82%D8%B1%D8%A6-%D8%B4%D9%87%D9%8A%D8%B1-%D8%AA%D8%AB%D9%8A%D8%B1-%D8%A",
+    "desc": "Muhammad Rif'at (1882–1950), the legendary Egyptian Quran reciter known as the \"Harp of Heaven,\" photographed at the Egyptian State Radio microphone in 1930s.",
+    "date": "1930sdate QS:P,+1930-00-00T00:00:00Z/8",
+    "cats": [
+     "Category:Muhammad Rif'at",
+     "Category:PD Egypt",
+     "Category:Template Unknown (author)"
+    ],
+    "thumb": "commons/241-2.jpg"
+   },
+   {
+    "title": "File:Rabee Majmoo.JPG",
+    "url": "https://commons.wikimedia.org/wiki/File:Rabee_Majmoo.JPG",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Rabee_Majmoo.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 3264,
+    "h": 2448,
+    "license": "CC BY-SA 3.0",
+    "usage": "Creative Commons Attribution-Share Alike 3.0",
+    "artist": "Amerrycan Muslim",
+    "credit": "Own work",
+    "desc": "The 15 volume set of Shaykh Rabee Al-Madkhali's work",
+    "date": "2014-03-08 01:04:08",
+    "cats": [
+     "Category:CC-BY-SA-3.0",
+     "Category:Files with coordinates missing SDC location of creation",
+     "Category:Hanbali fiqh",
+     "Category:Islamic texts",
+     "Category:March 2014 in Saudi Arabia",
+     "Category:Photographs taken on 2014-03-08",
+     "Category:Salafism",
+     "Category:Self-published work",
+     "Category:Taken with iPhone 5"
+    ],
+    "thumb": "commons/241-3.jpg"
+   },
+   {
+    "title": "File:Shuwar min Hayatish Shahabah 1-8 Imam Khairul Annas.JPG",
+    "url": "https://commons.wikimedia.org/wiki/File:Shuwar_min_Hayatish_Shahabah_1-8_Imam_Khairul_Annas.JPG",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Shuwar_min_Hayatish_Shahabah_1-8_Imam_Khairul_Annas.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 2304,
+    "h": 3456,
+    "license": "CC BY-SA 3.0",
+    "usage": "Creative Commons Attribution-Share Alike 3.0",
+    "artist": "Imam Khairul Annas",
+    "credit": "Own work",
+    "desc": "Kitab ini ditulis oleh Muhammad Rif'at Basya",
+    "date": "2013-09-22 11:21:45",
+    "cats": [
+     "Category:CC-BY-SA-3.0",
+     "Category:Self-published work",
+     "Category:Taken with Nikon D3100",
+     "Category:Uncategorized media with description in Indonesian language"
+    ],
+    "thumb": "commons/241-4.jpg"
+   },
+   {
+    "title": "File:Shuwar min Hayatit Tabi'in Imam Khairul Annas.JPG",
+    "url": "https://commons.wikimedia.org/wiki/File:Shuwar_min_Hayatit_Tabi%27in_Imam_Khairul_Annas.JPG",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/8/88/Shuwar_min_Hayatit_Tabi%27in_Imam_Khairul_Annas.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 2304,
+    "h": 3456,
+    "license": "CC BY-SA 3.0",
+    "usage": "Creative Commons Attribution-Share Alike 3.0",
+    "artist": "Imam Khairul Annas",
+    "credit": "Own work",
+    "desc": "Kitab ini ditulis oleh Muhammad Rif'at Basya",
+    "date": "2013-09-22 11:20:52",
+    "cats": [
+     "Category:CC-BY-SA-3.0",
+     "Category:Self-published work",
+     "Category:Taken with Nikon D3100",
+     "Category:Uncategorized media with description in Indonesian language"
+    ],
+    "thumb": "commons/241-5.jpg"
+   }
+  ]
+ },
+ {
+  "id": 121,
+  "name": "محمود علي البنا",
+  "folder": "mahmoud-banna",
+  "queries": [
+   "محمود علي البنا"
+  ],
+  "cands": []
+ },
+ {
+  "id": 106,
+  "name": "محمد الطبلاوي",
+  "folder": "muhammad-tablawi",
+  "queries": [
+   "محمد الطبلاوي",
+   "Mohamed Mahmoud El Tablawy"
+  ],
+  "cands": [
+   {
+    "title": "File:صورة للأديب محمد الطبلاوي.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%D8%B5%D9%88%D8%B1%D8%A9_%D9%84%D9%84%D8%A3%D8%AF%D9%8A%D8%A8_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D8%B7%D8%A8%D9%84%D8%A7%D9%88%D9%8A.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/5/57/%D8%B5%D9%88%D8%B1%D8%A9_%D9%84%D9%84%D8%A3%D8%AF%D9%8A%D8%A8_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D8%B7%D8%A8%D9%84%D8%A7%D9%88%D9%8A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 168,
+    "h": 223,
+    "license": "CC BY-SA 4.0",
+    "usage": "Creative Commons Attribution-Share Alike 4.0",
+    "artist": "محمد الطبلاوي",
+    "credit": "Own work",
+    "desc": "الأديب المهندس : محمد السيد الطبلاوي",
+    "date": "2017-03-18",
+    "cats": [
+     "Category:CC-BY-SA-4.0",
+     "Category:Self-published work",
+     "Category:Uncategorized media with description in Arabic language"
+    ],
+    "thumb": "commons/106-0.jpg"
+   },
+   {
+    "title": "File:صورة للدكتور الطناحي في مكتبه.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%D8%B5%D9%88%D8%B1%D8%A9_%D9%84%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1_%D8%A7%D9%84%D8%B7%D9%86%D8%A7%D8%AD%D9%8A_%D9%81%D9%8A_%D9%85%D9%83%D8%AA%D8%A8%D9%87.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/5/50/%D8%B5%D9%88%D8%B1%D8%A9_%D9%84%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1_%D8%A7%D9%84%D8%B7%D9%86%D8%A7%D8%AD%D9%8A_%D9%81%D9%8A_%D9%85%D9%83%D8%AA%D8%A8%D9%87.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 960,
+    "h": 694,
+    "license": "CC BY-SA 4.0",
+    "usage": "Creative Commons Attribution-Share Alike 4.0",
+    "artist": "محمد الطبلاوي",
+    "credit": "Own work",
+    "desc": "الدكتور الطناحي في مكتبه بين كتبه ومؤلفاته",
+    "date": "2020-07-05",
+    "cats": [
+     "Category:CC-BY-SA-4.0",
+     "Category:Self-published work",
+     "Category:Unidentified subjects in Arabian Peninsula"
+    ],
+    "thumb": "commons/106-1.jpg"
+   },
+   {
+    "title": "File:حاشية على شرح الأزهرية ) (Ḥāšiyaẗ ʿalā Šarḥ al-Azhariyyaẗ (IA MS.ARA.19).pdf",
+    "url": "https://commons.wikimedia.org/wiki/File:%D8%AD%D8%A7%D8%B4%D9%8A%D8%A9_%D8%B9%D9%84%D9%89_%D8%B4%D8%B1%D8%AD_%D8%A7%D9%84%D8%A3%D8%B2%D9%87%D8%B1%D9%8A%D8%A9_)_(%E1%B8%A4%C4%81%C5%A1iya%E1%BA%97_%CA%BFal%C4%81_%C5%A0ar%E1%B8%A5_al-Azhariyya%E1%BA%97_(IA_MS.ARA.19).pdf",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/8/86/%D8%AD%D8%A7%D8%B4%D9%8A%D8%A9_%D8%B9%D9%84%D9%89_%D8%B4%D8%B1%D8%AD_%D8%A7%D9%84%D8%A3%D8%B2%D9%87%D8%B1%D9%8A%D8%A9_%29_%28%E1%B8%A4%C4%81%C5%A1iya%E1%BA%97_%CA%BFal%C4%81_%C5%A0ar%E1%B8%A5_al-Azhariyya%E1%BA%97_%28IA_MS.ARA.19%29.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 883,
+    "h": 9808,
+    "license": "Public domain",
+    "usage": "Public domain",
+    "artist": "\nخالج بن عبج الله الأزهري ʿAṭṭār, Ḥasan ibn Muḥammad",
+    "credit": "Internet Archive identifier: MS.ARA.19\nhttps://archive.org/download/MS.ARA.19/BULAC_MS_ARA_19.pdf",
+    "desc": "\nL'original a été composé en 1225 h (1810). Commentaire de المقدمة الأزهرية, خالد الأزهري (al-Muqaddimaẗ al-Azhariyyaẗ de H̱ālid al-Azharī). Copie achevée par عبد الرحمن ابن الحاج محمد عطار (ʿAbd al-Raḥmân ibn al-ḥāǧǧ Muḥammad ʿAṭṭār). Incipit : بسم الله ...أما بعد... هذه حواش كنت جمعتها على شرح الأ",
+    "date": "",
+    "cats": [
+     "Category:Books uploaded by Fæ",
+     "Category:Books without Wikidata item",
+     "Category:CC-PD-Mark",
+     "Category:Old books in Internet Archive additional collections",
+     "Category:PD-old-100-expired",
+     "Category:PD-old missing SDC copyright status",
+     "Category:Scans from the Internet Archive",
+     "Category:Scans from the Internet Archive/unverified"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 109,
+  "name": "محمد أيوب",
+  "folder": "muhammad-ayyub",
+  "queries": [
+   "محمد أيوب",
+   "Muhammad Ayyub reciter"
+  ],
+  "cands": []
+ },
+ {
+  "id": 76,
+  "name": "علي جابر",
+  "folder": "ali-jaber",
+  "queries": [
+   "علي جابر",
+   "Ali Abdullah Jaber"
+  ],
+  "cands": [
+   {
+    "title": "File:Ali Abdullah Jaber.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Ali_Abdullah_Jaber.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Ali_Abdullah_Jaber.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 386,
+    "h": 573,
+    "license": "CC BY-SA 3.0",
+    "usage": "Creative Commons Attribution-Share Alike 3.0",
+    "artist": "Unknown authorUnknown author",
+    "credit": "https://www.alijaber.net/pict/aj8.jpg",
+    "desc": "Ali Abdullah Saleh Ali Jaber Al-Saeedi, Imam of Masjid al-Haram.",
+    "date": "1980sdate QS:P,+1980-00-00T00:00:00Z/8",
+    "cats": [
+     "Category:Ali Abdullah Jaber",
+     "Category:CC-BY-SA-3.0",
+     "Category:Template Unknown (author)"
+    ],
+    "thumb": "commons/76-0.jpg"
+   },
+   {
+    "title": "File:Ali Abdullah Jaber in Pakistan.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Ali_Abdullah_Jaber_in_Pakistan.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/0/02/Ali_Abdullah_Jaber_in_Pakistan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 1536,
+    "h": 972,
+    "license": "CC BY-SA 3.0",
+    "usage": "Creative Commons Attribution-Share Alike 3.0",
+    "artist": "Unknown authorUnknown author",
+    "credit": "https://www.alijaber.net/pict/9.JPG",
+    "desc": "Ali Abdullah Jaber during his visit to Pakistan in 1980s",
+    "date": "1980sdate QS:P,+1980-00-00T00:00:00Z/8",
+    "cats": [
+     "Category:Ali Abdullah Jaber",
+     "Category:CC-BY-SA-3.0",
+     "Category:Images with extracted images",
+     "Category:Template Unknown (author)"
+    ],
+    "thumb": "commons/76-1.jpg"
+   },
+   {
+    "title": "File:Jinazah(Funeral) of Ali Abdullah Jaber led by Muhammad Ayyub.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Jinazah(Funeral)_of_Ali_Abdullah_Jaber_led_by_Muhammad_Ayyub.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Jinazah%28Funeral%29_of_Ali_Abdullah_Jaber_led_by_Muhammad_Ayyub.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 753,
+    "h": 592,
+    "license": "CC BY-SA 3.0",
+    "usage": "Creative Commons Attribution-Share Alike 3.0",
+    "artist": "Unknown authorUnknown author",
+    "credit": "https://www.alijaber.net/pict/pppt/59.jpg",
+    "desc": "2nd Jinazah(Funeral) prayer of Ali Abdullah Jaber led by Muhammad Ayyub.",
+    "date": "2005-12-15",
+    "cats": [
+     "Category:Ali Abdullah Jaber",
+     "Category:CC-BY-SA-3.0",
+     "Category:Images with annotations",
+     "Category:Images with extracted images",
+     "Category:Template Unknown (author)"
+    ],
+    "thumb": "commons/76-2.jpg"
+   },
+   {
+    "title": "File:Ali Jaber Recitation of Surah Nisa.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:Ali_Jaber_Recitation_of_Surah_Nisa.wav",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/1/15/Ali_Jaber_Recitation_of_Surah_Nisa.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 0,
+    "h": 0,
+    "license": "CC BY 4.0",
+    "usage": "Creative Commons Attribution 4.0",
+    "artist": "Ali Abdullah Jaber",
+    "credit": "https://suratmp3.com/en/quran/reciters/38#play&amp;gsc.tab=0",
+    "desc": "Ali Abdullah Jaber Recitation of Surah Nisa(4) verse 137 to 139",
+    "date": "1987",
+    "cats": [
+     "Category:Ali Abdullah Jaber",
+     "Category:Audio files with closed captioning in Arabic",
+     "Category:Audio files with closed captioning in English",
+     "Category:Audio files with closed captioning in Hindi",
+     "Category:Audio files with closed captioning in Japanese",
+     "Category:CC-BY-4.0",
+     "Category:Files with coordinates missing SDC location of creation",
+     "Category:Masjid al-Haram",
+     "Category:Pages with local camera coordinates and mismatching SDC coordinates",
+     "Category:Qur'an"
+    ]
+   },
+   {
+    "title": "File:Ali Jaber leading in Masjid al-Haram 1988.png",
+    "url": "https://commons.wikimedia.org/wiki/File:Ali_Jaber_leading_in_Masjid_al-Haram_1988.png",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/8/84/Ali_Jaber_leading_in_Masjid_al-Haram_1988.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 813,
+    "h": 612,
+    "license": "CC BY-SA 3.0",
+    "usage": "Creative Commons Attribution-Share Alike 3.0",
+    "artist": "Unknown authorUnknown author",
+    "credit": "https://www.alijaber.net/pict/hm/29-9-1408_2.png",
+    "desc": "Ali Jaber leading in Tarawih in Masjid al-Haram on 29 Ramadan 1408 AH (1988)",
+    "date": "1988-05-16",
+    "cats": [
+     "Category:Ali Abdullah Jaber",
+     "Category:CC-BY-SA-3.0",
+     "Category:Files with coordinates missing SDC location of creation",
+     "Category:Images with annotations",
+     "Category:People at al-Haram Mosque",
+     "Category:Tarawih",
+     "Category:Template Unknown (author)"
+    ],
+    "thumb": "commons/76-4.jpg"
+   },
+   {
+    "title": "File:Ali Abdullah Jaber in Pakistan (cropped).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Ali_Abdullah_Jaber_in_Pakistan_(cropped).jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/9/96/Ali_Abdullah_Jaber_in_Pakistan_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 317,
+    "h": 568,
+    "license": "CC BY-SA 3.0",
+    "usage": "Creative Commons Attribution-Share Alike 3.0",
+    "artist": "Unknown authorUnknown author",
+    "credit": "https://www.alijaber.net/pict/9.JPG",
+    "desc": "Ali Abdullah Jaber during his visit to Pakistan in 1980s",
+    "date": "1980sdate QS:P,+1980-00-00T00:00:00Z/8",
+    "cats": [
+     "Category:Ali Abdullah Jaber",
+     "Category:CC-BY-SA-3.0",
+     "Category:Extracted images",
+     "Category:Template Unknown (author)"
+    ],
+    "thumb": "commons/76-5.jpg"
+   }
+  ]
+ },
+ {
+  "id": 37,
+  "name": "شعبان الصياد",
+  "folder": "shaban-sayyad",
+  "queries": [
+   "شعبان الصياد",
+   "Shaaban al-Sayyad"
+  ],
+  "cands": []
+ },
+ {
+  "id": 77,
+  "name": "علي حجاج السويسي",
+  "folder": "ali-souissi",
+  "queries": [
+   "علي حجاج السويسي",
+   "Ali Hajjaj al-Souissi"
+  ],
+  "cands": []
+ },
+ {
+  "id": 278,
+  "name": "أحمد عيسى المعصراوي",
+  "folder": "ahmad-masarawi",
+  "queries": [
+   "أحمد عيسى المعصراوي",
+   "Ahmed Issa Al-Masarawi"
+  ],
+  "cands": []
+ },
+ {
+  "id": -103,
+  "name": "الشحات محمد أنور",
+  "folder": "",
+  "queries": [
+   "الشحات محمد أنور",
+   "Shahat Mohamed Anwar"
+  ],
+  "cands": []
+ },
+ {
+  "id": -104,
+  "name": "محمود الخشت",
+  "folder": "",
+  "queries": [
+   "محمود الخشت",
+   "Mahmoud El Khasht",
+   "Mahmoud Al-Khasht"
+  ],
+  "cands": []
+ },
+ {
+  "id": -105,
+  "name": "حجاج الهنداوي",
+  "folder": "",
+  "queries": [
+   "حجاج الهنداوي",
+   "Hagag Hendawy",
+   "Hajjaj al-Hindawi",
+   "Haggag El Hendawy"
+  ],
+  "cands": [
+   {
+    "title": "File:Hajjaj Al-Hindawi, 2022, Gharbia.png",
+    "url": "https://commons.wikimedia.org/wiki/File:Hajjaj_Al-Hindawi,_2022,_Gharbia.png",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Hajjaj_Al-Hindawi%2C_2022%2C_Gharbia.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 471,
+    "h": 598,
+    "license": "CC BY 3.0",
+    "usage": "Creative Commons Attribution 3.0",
+    "artist": "سمير البرى",
+    "credit": "https://www.youtube.com/watch?v=qSXH8vYPL80",
+    "desc": "Hajjaj Al-Hindawi reciting Quran at a funeral gathering in Gharbia governorate, Egypt in 2022",
+    "date": "2022-05-09",
+    "cats": [
+     "Category:CC-BY-3.0",
+     "Category:Quran reciters from Egypt",
+     "Category:Still images of YouTube videos"
+    ],
+    "thumb": "commons/-105-0.jpg"
+   }
+  ]
+ },
+ {
+  "id": -107,
+  "name": "أحمد الرزيقي",
+  "folder": "",
+  "queries": [
+   "أحمد الرزيقي",
+   "Ahmed El Rezeiky",
+   "Ahmed al-Ruzaiqi"
+  ],
+  "cands": []
+ },
+ {
+  "id": -108,
+  "name": "محمد عبد العزيز حصان",
+  "folder": "",
+  "queries": [
+   "محمد عبد العزيز حصان",
+   "Mohamed Abdel Aziz Hassan",
+   "Mohamed Hassan reciter Egypt"
+  ],
+  "cands": [
+   {
+    "title": "File:Al-Banna and al-Masri.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Al-Banna_and_al-Masri.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Al-Banna_and_al-Masri.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 430,
+    "h": 270,
+    "license": "Public domain",
+    "usage": "Public domain",
+    "artist": "Not credited",
+    "credit": "Eltaher.com Mohamed Ali Eltaher Collection",
+    "desc": "Political and religious figures attending a reception for Mohamed Ali Eltaher at the Continental Hotel in Cairo. From left to right: Shaykh Mohamed Sabri al-Din of Hebron, Shaykh Ibrahim Tfayyesh of Algeria, Muslim Brotherhood Supreme Guide Hassan al-Banna, Egyptian Army Chief of Staff Aziz Pasha al",
+    "date": "1947; Uploaded on 2013-08-28 22:01:35",
+    "cats": [
+     "Category:Army of Egypt",
+     "Category:Aziz Ali al-Misri",
+     "Category:Egyptian Army officers",
+     "Category:Hassan el-Banna",
+     "Category:Mohammed Ali al-Taher",
+     "Category:PD Egypt"
+    ],
+    "thumb": "commons/-108-0.jpg"
+   },
+   {
+    "title": "File:Spectroscopic and molecular docking studies reveal binding characteristics of nazartinib (EGF816) to human serum albumin.pdf",
+    "url": "https://commons.wikimedia.org/wiki/File:Spectroscopic_and_molecular_docking_studies_reveal_binding_characteristics_of_nazartinib_(EGF816)_to_human_serum_albumin.pdf",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/7/70/Spectroscopic_and_molecular_docking_studies_reveal_binding_characteristics_of_nazartinib_%28EGF816%29_to_human_serum_albumin.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 1085,
+    "h": 1575,
+    "license": "CC BY 4.0",
+    "usage": "Creative Commons Attribution 4.0",
+    "artist": "Almehizia, Abdulrahman A.; AlRabiah, Haitham; Bakheit, Ahmed H.; Hassan, Eman S. G.; Herqash, Rashed N.; Abdelhameed, Ali Saber",
+    "credit": "https://doi.org/10.1098/rsos.191595 via PubMed Central FTP",
+    "desc": "Almehizia, Abdulrahman A.; AlRabiah, Haitham; Bakheit, Ahmed H.; Hassan, Eman S. G.; Herqash, Rashed N.; Abdelhameed, Ali Saber (2020). \"Spectroscopic and molecular docking studies reveal binding characteristics of nazartinib (EGF816) to human serum albumin\". Royal Society Open Science. 7 (1): 19159",
+    "date": "2020-01-15",
+    "cats": [
+     "Category:CC-BY-4.0",
+     "Category:English-language PDF files",
+     "Category:Files from PubMed Central uploaded by DaxBot",
+     "Category:Files from Royal Society Open Science uploaded by DaxBot",
+     "Category:PDF files from the United Kingdom",
+     "Category:Research articles",
+     "Category:Royal Society Open Science Journal Volume 7 Issue 1",
+     "Category:Uploaded by DaxBot needing category review"
+    ]
+   },
+   {
+    "title": "File:OJ L 215 of 2015 - IT Italian.pdf",
+    "url": "https://commons.wikimedia.org/wiki/File:OJ_L_215_of_2015_-_IT_Italian.pdf",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/6/62/OJ_L_215_of_2015_-_IT_Italian.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 1239,
+    "h": 1752,
+    "license": "Public domain",
+    "usage": "Public domain",
+    "artist": "Publications Office of the European Union",
+    "credit": "EUR-Lex ([1], [2])",
+    "desc": "Official Journal of the European Union - L 215 of 14 August 2015 - Italian edition ",
+    "date": "Published on 14 August 2015",
+    "cats": [
+     "Category:2015-08-14",
+     "Category:2015 texts",
+     "Category:Attribution only license",
+     "Category:European Union license",
+     "Category:Italian-language PDF files",
+     "Category:Official Journal of the European Union 2015, L Series",
+     "Category:Official Journal of the European Union files uploaded by EUResourcesBot",
+     "Category:PD-EUGov",
+     "Category:PD-EdictGov",
+     "Category:Uploaded with OpenRefine"
+    ]
+   },
+   {
+    "title": "File:Guantanamo disposition - Final Dispositions as of January 22, 2010.pdf",
+    "url": "https://commons.wikimedia.org/wiki/File:Guantanamo_disposition_-_Final_Dispositions_as_of_January_22,_2010.pdf",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/3/33/Guantanamo_disposition_-_Final_Dispositions_as_of_January_22%2C_2010.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 1275,
+    "h": 1647,
+    "license": "Public domain",
+    "usage": "Public domain",
+    "artist": "ODNI",
+    "credit": "https://www.dni.gov/files/documents/FOIA/DF-2015-00110.pdf",
+    "desc": "Guantanamo_disposition - Final  Dispositions  as  of  January  22,  2010",
+    "date": "2010-01-22",
+    "cats": [
+     "Category:CC-PD-Mark",
+     "Category:Guantanamo Bay detainment camp legal and administrative proceedings",
+     "Category:PD US Government"
+    ]
+   },
+   {
+    "title": "File:Index to Transcripts of Detainee Testimony and Documents Submitted by Detainees at Combatant Status Review Tribunals Held at Guantanamo Between July 2004 and March 2005.pdf",
+    "url": "https://commons.wikimedia.org/wiki/File:Index_to_Transcripts_of_Detainee_Testimony_and_Documents_Submitted_by_Detainees_at_Combatant_Status_Review_Tribunals_Held_at_Guantanamo_Between_July_2004_and_March_2005.pdf",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/5/53/Index_to_Transcripts_of_Detainee_Testimony_and_Documents_Submitted_by_Detainees_at_Combatant_Status_Review_Tribunals_Held_at_Guantanamo_Between_July_2004_and_March_2005.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 1275,
+    "h": 1650,
+    "license": "Public domain",
+    "usage": "Public domain",
+    "artist": "OARDEC",
+    "credit": "http://www.dod.mil/pubs/foi/operation_and_plans/Detainee/csrt_arb/index_CSRT_detainees_testimony.pdf",
+    "desc": "Index to Transcripts of Detainee Testimony and Documents Submitted by Detainees at Combatant Status Review Tribunals Held at Guantanamo Between July 2004 and March 2005",
+    "date": "2007-09",
+    "cats": [
+     "Category:Indices to OARDEC documents",
+     "Category:PD US Military"
+    ]
+   },
+   {
+    "title": "File:EUR 2007-844.pdf",
+    "url": "https://commons.wikimedia.org/wiki/File:EUR_2007-844.pdf",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/0/0d/EUR_2007-844.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 1239,
+    "h": 1752,
+    "license": "OGL 3",
+    "usage": "Open Government License 3",
+    "artist": "",
+    "credit": "http://www.legislation.gov.uk/id/eur/2007/844\n\nPDF: https://www.legislation.gov.uk/eur/2007/844/2007-07-17/data.pdf",
+    "desc": "Commission Regulation (EC) No 844-2007 of 17 July 2007 amending for the 81st time Council Regulation (EC) No 881-2002 imposing certain specific restrictive measures directed against certain persons and entities associated with Usama bin Laden, the Al-Qaida network and the Taliban, and repealing Coun",
+    "date": "",
+    "cats": [
+     "Category:Books without Wikidata item",
+     "Category:European Union Regulations",
+     "Category:Files with no machine-readable author",
+     "Category:Images uploaded by Fæ",
+     "Category:OGL v3.0"
+    ]
+   }
+  ]
+ },
+ {
+  "id": -109,
+  "name": "كامل يوسف البهتيمي",
+  "folder": "",
+  "queries": [
+   "كامل يوسف البهتيمي",
+   "Kamel Yousef El Behtimy"
+  ],
+  "cands": [
+   {
+    "title": "File:الشيخ كامل يوسف.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D9%83%D8%A7%D9%85%D9%84_%D9%8A%D9%88%D8%B3%D9%81.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/3/39/%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D9%83%D8%A7%D9%85%D9%84_%D9%8A%D9%88%D8%B3%D9%81.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 630,
+    "h": 300,
+    "license": "Public domain",
+    "usage": "Public domain",
+    "artist": "كامل يوسف البهتيمي",
+    "credit": "https://maqall.net/facts-information/sheikh-kamel-yousef-al-bahtimi/",
+    "desc": "صورة للشيخ كامل يوسف البهتيمي",
+    "date": "1952-09-02",
+    "cats": [
+     "Category:Author died more than 70 years ago public domain images",
+     "Category:CC-PD-Mark",
+     "Category:Kamil Yusuf al-Bahtimi",
+     "Category:People of Egypt"
+    ],
+    "thumb": "commons/-109-0.jpg"
+   },
+   {
+    "title": "File:Kamil Yusuf Al-Bahtimi.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Kamil_Yusuf_Al-Bahtimi.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Kamil_Yusuf_Al-Bahtimi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 500,
+    "h": 500,
+    "license": "Public domain",
+    "usage": "Public domain",
+    "artist": "Unknown authorUnknown author",
+    "credit": "[1]",
+    "desc": "Kamil Yusuf Al-Bahtimi",
+    "date": "1959",
+    "cats": [
+     "Category:Kamil Yusuf al-Bahtimi",
+     "Category:PD Egypt",
+     "Category:Template Unknown (author)"
+    ],
+    "thumb": "commons/-109-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": -110,
+  "name": "راغب مصطفى غلوش",
+  "folder": "",
+  "queries": [
+   "راغب مصطفى غلوش",
+   "Ragheb Mostafa Ghalwash"
+  ],
+  "cands": [
+   {
+    "title": "File:Ragheb Mustafa Ghalwash.png",
+    "url": "https://commons.wikimedia.org/wiki/File:Ragheb_Mustafa_Ghalwash.png",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Ragheb_Mustafa_Ghalwash.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 651,
+    "h": 505,
+    "license": "Public domain",
+    "usage": "Public domain",
+    "artist": "IRIB",
+    "credit": "https://www.aparat.com/v/jjbf7p5",
+    "desc": "Ragheb Mustafa Ghalwash (1938–2016), Egyptian Quran reciter in Shahid Motahhari High School in Tehran, Iran, in February 1990",
+    "date": "February 1990",
+    "cats": [
+     "Category:Files from the Islamic Republic of Iran Broadcasting",
+     "Category:PD Iran",
+     "Category:Quran reciters from Egypt"
+    ],
+    "thumb": "commons/-110-0.jpg"
+   }
+  ]
+ },
+ {
+  "id": -111,
+  "name": "أبو العينين شعيشع",
+  "folder": "",
+  "queries": [
+   "أبو العينين شعيشع",
+   "Abu al-Ainain Shuaisha",
+   "Abu El Einein Shuaisha",
+   "Shuaisha"
+  ],
+  "cands": [
+   {
+    "title": "File:Abul Ainain Shuaisha – Radio Magazine 1955.png",
+    "url": "https://commons.wikimedia.org/wiki/File:Abul_Ainain_Shuaisha_%E2%80%93_Radio_Magazine_1955.png",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/6/61/Abul_Ainain_Shuaisha_%E2%80%93_Radio_Magazine_1955.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 211,
+    "h": 192,
+    "license": "Public domain",
+    "usage": "Public domain",
+    "artist": "مجلة الإذاعة",
+    "credit": "Original: مجلة الإذاعة بتاريخ 5 يونيو 1955م (Radio Magazine, dated June 5, 1955)\n\nFacebook",
+    "desc": "Abul Ainain Shuaisha (1922–2011) Egyptian Quran reciter featured on Radio Magazine dated 5 June 1955",
+    "date": "1955-06-05",
+    "cats": [
+     "Category:PD Egypt",
+     "Category:Quran reciters from Egypt"
+    ],
+    "thumb": "commons/-111-0.jpg"
+   }
+  ]
+ }
+]
