@@ -3841,3 +3841,30 @@ html .sf-pen-hint button{min-height:40px;padding:0 16px;border-radius:999px;bord
 /* home: the ribbon line in «وردك مع القرآن» */
 html #stopMark{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 4px;color:var(--ink);text-decoration:none;font-size:.9rem}
 html #stopMark svg{width:16px;height:16px;color:var(--gold);flex:none}
+/* Mushaf reading mode (Dec 26, his screenshot: lines cut at both sides, three frames, wide margins, a toolbar on the
+   page). The page always fits the screen width and every line is whole; one light frame; calm printed-mushaf tones
+   (same as the surah reading page); the bar steps back while reading; the page turns by swipe or the bar's arrows. */
+#qReading .mushaf-art-host{overflow:visible}
+#qReading .mushaf-art{width:100%!important;max-width:100%!important}
+html.read-focus{--rp-bg:#fbf6ea;--rp-frame:#d9c9a3}
+:root[data-theme="dark"].read-focus{--rp-bg:#1c1b18;--rp-frame:#4a4233}
+html.read-focus.tahajjud{--rp-bg:#13110d;--rp-frame:#3a3122}
+html.read-focus body{background:var(--rp-bg)!important}
+html.read-focus main,html.read-focus #v-quran{padding:0!important;margin:0!important;max-width:none!important}
+html.read-focus #qReading{padding:calc(env(safe-area-inset-top,0px) + 58px) 0 calc(env(safe-area-inset-bottom,0px) + 8px)!important;margin:0!important}
+html.read-focus #qReading .reading-layout{display:block!important;margin:0!important;gap:0!important}
+html.read-focus #qReading .mushaf-page{background:var(--rp-bg)!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important;padding:0 6px!important;margin:0!important;min-height:0!important}
+html.read-focus #qReading .mushaf-page::before,html.read-focus #qReading .mushaf-page::after{display:none!important}
+html.read-focus #qReading .mushaf-spread{gap:8px!important}
+html.read-focus #qReading .mushaf-sheet{background:var(--rp-bg)!important;border:1px solid var(--rp-frame)!important;border-radius:6px!important;box-shadow:none!important;outline:0!important;padding:6px 4px!important}
+html.read-focus #qReading .mushaf-sheet::before,html.read-focus #qReading .mushaf-sheet::after{display:none!important}
+html.read-focus #qReading .mushaf-art-host{background:transparent!important;box-shadow:none!important;min-height:0}
+html.read-focus #qReading .page-navigation{display:none!important}
+html.read-focus .read-bar{gap:4px;padding:4px}
+html.read-focus .read-bar .rb-btn{min-width:36px;height:36px;padding:0 10px}
+.read-bar .rb-arrow{font-size:1.2rem;line-height:1;padding:0!important;width:36px}
+.read-bar:not(.rb-quiet){opacity:1}
+.read-bar.rb-quiet{opacity:0;pointer-events:none;transform:translate(-50%,-12px)!important}
+@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .read-bar{transition:opacity .35s ease,transform .35s ease}}
+@media (max-width:374px){html.read-focus .read-bar .rb-btn{padding:0 7px;min-width:32px}html.read-focus .read-bar .rb-page{padding:0 4px}}
+html.read-focus #v-quran>*:not(#qReading),html.read-focus #qReading>*:not(.reading-layout):not(#readBar){display:none!important}
