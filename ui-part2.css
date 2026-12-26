@@ -3857,3 +3857,15 @@ html body #sheet.sk2 .sk-actions>:is(.on,[aria-pressed="true"],[aria-expanded="t
 html body #sheet.sk2{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 32px)!important;scroll-padding-bottom:32px}
 /* Abdulbasit's licensed photo (two people, he is on the left): frame his face inside the arch, image unchanged. */
 html body #sheet[data-photo*="abdulbasit"] .sheet-art img.sk-photo{object-position:22% 20%}
+/* Floating dhikr (Dec 26, his question «مكانه صح لانه بيجي تحت»): the bottom holds the tab bar, the player and the
+   sheets, so on every screen it now slides in as a slim strip just under the header, with its close button, and goes.
+   Never over the hero (unchanged rule), never while reading the mushaf or a surah, with a sheet or the player open. */
+html .dz{top:calc(var(--header-h,64px) + env(safe-area-inset-top,0px) + 8px)!important;bottom:auto!important;left:50%!important;right:auto!important;
+  width:min(560px,calc(100vw - 24px))!important;margin:0!important;padding:8px 8px 8px 12px!important;border-radius:16px!important}
+html .dz .dz-tx{font-size:.9375rem!important;line-height:1.6!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html .dz,html .dz.in{transform:translateX(-50%)!important}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) .dz{transform:translate(calc(-50% + var(--dzx,0px)),calc(-10px + var(--dzy,0px)))!important;opacity:0}
+  html:not([data-motion="reduce"]) .dz.in{transform:translate(calc(-50% + var(--dzx,0px)),var(--dzy,0px))!important;opacity:1}
+}
+html.read-focus .dz,html.surah-focus .dz,body:has(#sheet:not([hidden])) .dz{display:none!important}

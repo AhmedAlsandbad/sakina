@@ -29,7 +29,7 @@ with sync_playwright() as p:
                 try:
                     pg.goto(base + lang[1], wait_until="load"); pg.wait_for_timeout(2500)
                     pg.evaluate("it => window.sakinaApp && sakinaApp.playItems([it], 0)", ITEM); pg.wait_for_timeout(1200)
-                    pg.evaluate("() => { const c = document.querySelector('#capsule .info, #capBtn'); if (c) c.click(); }"); pg.wait_for_timeout(1500)
+                    pg.evaluate("() => window.sakinaApp && sakinaApp.openSheet && sakinaApp.openSheet()"); pg.wait_for_timeout(1500)
                     res[key + "-playing"] = pg.evaluate(M)
                     pg.evaluate("() => { const s = document.getElementById('sheet'); if (s) s.scrollTop = 0; }"); pg.wait_for_timeout(200)
                     if lang[0] == "ar": pg.screenshot(path=f"{out}/player-{key}.png")

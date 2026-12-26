@@ -2913,7 +2913,8 @@ document.addEventListener("visibilitychange", () => {
   addEventListener("scroll", () => { if (el && !el.hidden && heroOn()) hide(); }, { passive: true });
   function busy() {
     const a = document.activeElement;
-    return document.hidden || heroOn() || !$("#sheet").hidden || document.querySelector(".st-modal.show, .vc-ov, .first-tips.in, .sakina-pwa-sheet, #sakinaUpdatePrompt") || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== "checkbox");
+    const R = document.documentElement.classList;
+    return document.hidden || heroOn() || !$("#sheet").hidden || R.contains("read-focus") || R.contains("surah-focus") || document.querySelector(".tafsir-open, .sf-sheet.open, .sf-sheet.on, .ayah-sheet.open, #ayahBar:not([hidden])") || document.querySelector(".st-modal.show, .vc-ov, .first-tips.in, .sakina-pwa-sheet, #sakinaUpdatePrompt") || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== "checkbox");
   }
   function fill(t) {
     txt.textContent = t;
