@@ -1,0 +1,340 @@
+{
+ "375-listen": {
+  "clipsInAudio": true,
+  "clipsShown": true,
+  "arts": [
+   [
+    110,
+    130,
+    108,
+    128
+   ],
+   [
+    110,
+    130,
+    108,
+    128
+   ],
+   [
+    110,
+    130,
+    108,
+    128
+   ],
+   [
+    110,
+    130,
+    108,
+    128
+   ],
+   [
+    110,
+    130,
+    108,
+    128
+   ],
+   [
+    110,
+    130,
+    108,
+    128
+   ]
+  ],
+  "artsFill": false,
+  "ltShadow": "rgb(244, 235, 217) 0px 0px 0px 700px",
+  "vw": 375,
+  "sw": 375
+ },
+ "375-listen-to-read": {
+  "clipsInAudio": true,
+  "clipsShown": false,
+  "arts": [],
+  "artsFill": true,
+  "ltShadow": "rgb(244, 235, 217) 0px 0px 0px 700px",
+  "vw": 375,
+  "sw": 375
+ },
+ "375-listen-back": {
+  "clipsInAudio": true,
+  "clipsShown": true,
+  "arts": [
+   [
+    110,
+    130,
+    108,
+    128
+   ],
+   [
+    110,
+    130,
+    108,
+    128
+   ],
+   [
+    110,
+    130,
+    108,
+    128
+   ],
+   [
+    110,
+    130,
+    108,
+    128
+   ],
+   [
+    110,
+    130,
+    108,
+    128
+   ],
+   [
+    110,
+    130,
+    108,
+    128
+   ]
+  ],
+  "artsFill": false,
+  "ltShadow": "rgb(244, 235, 217) 0px 0px 0px 700px",
+  "vw": 375,
+  "sw": 375
+ },
+ "375-read": {
+  "clipsInAudio": true,
+  "clipsShown": false,
+  "arts": [],
+  "artsFill": true,
+  "ltShadow": "rgb(244, 235, 217) 0px 0px 0px 700px",
+  "vw": 375,
+  "sw": 375
+ },
+ "390-listen": {
+  "clipsInAudio": true,
+  "clipsShown": true,
+  "arts": [
+   [
+    110,
+    130,
+    108,
+    128
+   ],
+   [
+    110,
+    130,
+    108,
+    128
+   ],
+   [
+    110,
+    130,
+    108,
+    128
+   ],
+   [
+    110,
+    130,
+    108,
+    128
+   ],
+   [
+    110,
+    130,
+    108,
+    128
+   ],
+   [
+    110,
+    130,
+    108,
+    128
+   ]
+  ],
+  "artsFill": false,
+  "ltShadow": "rgb(244, 235, 217) 0px 0px 0px 700px",
+  "vw": 390,
+  "sw": 390
+ },
+ "390-listen-to-read": {
+  "clipsInAudio": true,
+  "clipsShown": false,
+  "arts": [],
+  "artsFill": true,
+  "ltShadow": "rgb(244, 235, 217) 0px 0px 0px 700px",
+  "vw": 390,
+  "sw": 390
+ },
+ "390-listen-back": {
+  "clipsInAudio": true,
+  "clipsShown": true,
+  "arts": [
+   [
+    110,
+    130,
+    108,
+    128
+   ],
+   [
+    110,
+    130,
+    108,
+    128
+   ],
+   [
+    110,
+    130,
+    108,
+    128
+   ],
+   [
+    110,
+    130,
+    108,
+    128
+   ],
+   [
+    110,
+    130,
+    108,
+    128
+   ],
+   [
+    110,
+    130,
+    108,
+    128
+   ]
+  ],
+  "artsFill": false,
+  "ltShadow": "rgb(244, 235, 217) 0px 0px 0px 700px",
+  "vw": 390,
+  "sw": 390
+ },
+ "390-read": {
+  "clipsInAudio": true,
+  "clipsShown": false,
+  "arts": [],
+  "artsFill": true,
+  "ltShadow": "rgb(244, 235, 217) 0px 0px 0px 700px",
+  "vw": 390,
+  "sw": 390
+ },
+ "430-listen": {
+  "clipsInAudio": true,
+  "clipsShown": true,
+  "arts": [
+   [
+    110,
+    130,
+    108,
+    128
+   ],
+   [
+    110,
+    130,
+    108,
+    128
+   ],
+   [
+    110,
+    130,
+    108,
+    128
+   ],
+   [
+    110,
+    130,
+    108,
+    128
+   ],
+   [
+    110,
+    130,
+    108,
+    128
+   ],
+   [
+    110,
+    130,
+    108,
+    128
+   ]
+  ],
+  "artsFill": false,
+  "ltShadow": "rgb(244, 235, 217) 0px 0px 0px 700px",
+  "vw": 430,
+  "sw": 430
+ },
+ "430-listen-to-read": {
+  "clipsInAudio": true,
+  "clipsShown": false,
+  "arts": [],
+  "artsFill": true,
+  "ltShadow": "rgb(244, 235, 217) 0px 0px 0px 700px",
+  "vw": 430,
+  "sw": 430
+ },
+ "430-listen-back": {
+  "clipsInAudio": true,
+  "clipsShown": true,
+  "arts": [
+   [
+    110,
+    130,
+    108,
+    128
+   ],
+   [
+    110,
+    130,
+    108,
+    128
+   ],
+   [
+    110,
+    130,
+    108,
+    128
+   ],
+   [
+    110,
+    130,
+    108,
+    128
+   ],
+   [
+    110,
+    130,
+    108,
+    128
+   ],
+   [
+    110,
+    130,
+    108,
+    128
+   ]
+  ],
+  "artsFill": false,
+  "ltShadow": "rgb(244, 235, 217) 0px 0px 0px 700px",
+  "vw": 430,
+  "sw": 430
+ },
+ "430-read": {
+  "clipsInAudio": true,
+  "clipsShown": false,
+  "arts": [],
+  "artsFill": true,
+  "ltShadow": "rgb(244, 235, 217) 0px 0px 0px 700px",
+  "vw": 430,
+  "sw": 430
+ },
+ "_bad": [
+  "375-listen",
+  "375-listen-back",
+  "390-listen",
+  "390-listen-back",
+  "430-listen",
+  "430-listen-back"
+ ]
+}
