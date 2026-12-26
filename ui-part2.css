@@ -4545,7 +4545,7 @@ html.rm-page .rm-city-card .rm-card-method{margin-top:12px!important}
 html.rm-page .rm-city-card .rm-card-actions .chip{padding-inline:16px!important;min-height:44px}
 
 /* «استعد لرمضان»: the heading at the top like the other cards; the row buttons one width. */
-html.rm-page #rmPrep .sakina-prep-go{min-width:92px;justify-content:center;text-align:center}
+html.rm-page #rmPrep .sakina-prep-go{min-width:76px;justify-content:center;text-align:center}
 html.rm-page #rmPrep .sakina-prep-sub{margin:0 0 12px!important}
 
 /* Khatma: a finished juz lights up like a lantern. */
