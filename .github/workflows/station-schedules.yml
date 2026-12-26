@@ -1,0 +1,55 @@
+name: Station schedules
+
+# Refreshes data/schedules.json, the programme lists that the «على الهواء» card shows for the Cairo and Riyadh Quran
+# stations, from the stations' own official sites (see scripts/station_schedules.py). Runs just after midnight in Cairo
+# (22:05 UTC in winter, 21:05 in summer) and every six hours after that. Runs with nothing new exit without committing.
+on:
+  schedule:
+    - cron: '5 21,22 * * *'
+    - cron: '35 3,9,15 * * *'
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/station_schedules.py'
+      - '.github/workflows/station-schedules.yml'
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: station-schedules
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch the official schedules
+        run: python scripts/station_schedules.py
+      - name: Check the file
+        run: |
+          python -c "import json; d = json.load(open('data/schedules.json')); print({k: len(v) for k, v in d['stations'].items()})"
+      - name: Commit and publish
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain -- data/schedules.json)" ]; then
+            echo 'No change.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/schedules.json
+          git commit -m "Station schedules $(date -u +%FT%H:%MZ)"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && break
+            sleep 5
+          done
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo 'Pages build request failed; the next push will publish.'
