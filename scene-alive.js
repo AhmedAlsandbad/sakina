@@ -609,6 +609,9 @@
     /* the bird's branch, with a few leaves at its tip, and the Ramadan fanous */
     var br = '<g class="ln-branch"><path class="ln-bark" d="M' + (tx + 2) + " " + r1(by - 4.5) + "C" + r1(tx + (bx2 - tx) * .35) + " " + r1(by - 4.5) + " " + r1(tx + (bx2 - tx) * .7) + " " + r1(by - 1.2) + " " + bx2 + " " + r1(bend) +
       "C" + r1(tx + (bx2 - tx) * .7) + " " + r1(by + 2.6) + " " + r1(tx + (bx2 - tx) * .35) + " " + r1(by + 4.6) + " " + (tx + 2) + " " + r1(by + 5) + 'Z"/>';
+    /* Dec 26 (row 47): the branch grows out of the trunk in a curved fork, thick at the joint and thinning outward */
+    br += '<path class="ln-bark ln-fork" d="M' + (tx - 2) + " " + r1(by - 16) + "Q" + (tx + 3) + " " + r1(by - 5.5) + " " + (tx + 26) + " " + r1(by - 4.2) + "L" + (tx + 26) + " " + r1(by + 4.4) +
+      "Q" + (tx + 6) + " " + r1(by + 6) + " " + (tx - 1) + " " + r1(by + 22) + 'Z"/>';
     br += '<path class="ln-twig" d="M' + r1(bx2 - 14) + " " + r1(bend - 2) + "q6-6 13-8M" + r1(bx2 - 30) + " " + r1(by + 1) + 'q3-7 10-10"/>';
     [[bx2 - 1, bend - 10, -24], [bx2 + 1, bend - 1, 18], [bx2 - 22, by - 9, -50], [bx2 - 9, bend + 1, 46]].forEach(function (q) {
       br += '<path class="ln-leaf" d="M0 0c3.4-3.6 9-3.6 12.4 0c-3.4 3.6-9 3.6-12.4 0z" transform="translate(' + r1(q[0]) + " " + r1(q[1]) + ") rotate(" + q[2] + ')"/>'; });
