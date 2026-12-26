@@ -1666,6 +1666,11 @@ const CALM = ["عمر بن ضياء الدين", "حمزة معاذ", "فاتح 
 const SURAH_NAMES_AR = ["الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "إبراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبأ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الإنسان", "المرسلات", "النبأ", "النازعات", "عبس", "التكوير", "الانفطار", "المطففين", "الانشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"];
 window.sakinaSurahName = n => SURAH_NAMES_AR[n - 1] || "";
 const SURAH_SLUGS = ["al-fatiha", "al-baqarah", "aal-e-imran", "an-nisa", "al-maidah", "al-anam", "al-araf", "al-anfal", "at-tawba", "yunus", "hud", "yusuf", "ar-rad", "ibrahim", "al-hijr", "an-nahl", "al-isra", "al-kahf", "maryam", "taha", "al-anbiya", "al-hajj", "al-muminun", "an-nur", "al-furqan", "ash-shuara", "an-naml", "al-qasas", "al-ankabut", "ar-rum", "luqman", "as-sajdah", "al-ahzab", "saba", "fatir", "ya-sin", "as-saffat", "sad", "az-zumar", "ghafir", "fussilat", "ash-shura", "az-zukhruf", "ad-dukhan", "al-jathiyah", "al-ahqaf", "muhammad", "al-fath", "al-hujurat", "qaf", "adh-dhariyat", "at-tur", "an-najm", "al-qamar", "ar-rahman", "al-waqiah", "al-hadid", "al-mujadila", "al-hashr", "al-mumtahanah", "as-saff", "al-jumuah", "al-munafiqun", "at-taghabun", "at-talaq", "at-tahrim", "al-mulk", "al-qalam", "al-haqqah", "al-maarij", "nuh", "al-jinn", "al-muzzammil", "al-muddaththir", "al-qiyamah", "al-insan", "al-mursalat", "an-naba", "an-naziat", "abasa", "at-takwir", "al-infitar", "al-mutaffifin", "al-inshiqaq", "al-buruj", "at-tariq", "al-ala", "al-ghashiyah", "al-fajr", "al-balad", "ash-shams", "al-layl", "ad-duha", "ash-sharh", "at-tin", "al-alaq", "al-qadr", "al-bayyinah", "az-zalzalah", "al-adiyat", "al-qariah", "at-takathur", "al-asr", "al-humazah", "al-fil", "quraysh", "al-maun", "al-kawthar", "al-kafirun", "an-nasr", "al-masad", "al-ikhlas", "al-falaq", "an-nas"];
+/* offline save list state (row 27; used by renderSuras, declared early so a restored reciter can paint). */
+var saveMode = false;
+var saveOK = {};
+var SV_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+var SV_DONE = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20h14M7.5 11.5l3 3 6-6.5"/></svg>';
 let calmIds = new Set();let RECITERS = [], SUWAR = Object.fromEntries(SURAH_NAMES_AR.map((n, i) => [i + 1, n])), recShown = 25, curRec = null, curMoshaf = null;
 /* Phase F reciter shelves. Members are catalogue ids (mp3quran), every one
    verified to carry a Hafs moshaf, so the Hafs-only catalogue filter above
@@ -2096,6 +2101,7 @@ function openReciter(id, moshafId, fromPop) {
     const dup = labelCounts[k] > 1 ? " " + ard(labelSeen[k]) : "";
     return `<button class="chip" data-ms="${m.id}" aria-pressed="${m.id === curMoshaf.id}">${esc(m.rw)}${m.type ? " · " + esc(m.type) : ""}${dup}<small>${ard(m.list.length)}</small></button>`; }).join("");
   $("#moshafChips").hidden = r.moshaf.length < 2;
+  saveMode = false;
   renderSuras();
   window.scrollTo({ top: 0, behavior: scrollBehavior() });
 }
@@ -2105,7 +2111,7 @@ function renderSuras() {
   $("#playFrom1").dataset.idleLabel = m.list[0] === 1 ? "تشغيل من الفاتحة" : "تشغيل من سورة " + (SUWAR[m.list[0]] || ard(m.list[0]));
   $("#playFrom1").textContent = $("#playFrom1").dataset.idleLabel;
   const list = m.list.filter(n => !q || norm(SUWAR[n]).includes(q) || String(n) === q.replace(/[٠-٩]/g, d => AR.indexOf(d)));
-  $("#suraList").innerHTML = list.map(n => `<button class="sura" data-key="q:${m.id}:${n}" data-sura="${n}"><span class="medal">${ard(n)}</span><b>${esc(SUWAR[n] || "سورة " + n)}</b><span class="ic pi" style="width:18px;height:18px">${IC.play}</span></button>`).join("") || `<div class="empty">لا توجد سورة بهذا الاسم عند ${esc(curRec ? curRec.name : "القارئ")}</div>`;
+  $("#suraList").innerHTML = list.map(n => `<button class="sura" data-key="q:${m.id}:${n}" data-sura="${n}"><span class="medal">${ard(n)}</span><b>${esc(SUWAR[n] || "سورة " + n)}</b><span class="ic pi" style="width:18px;height:18px">${IC.play}</span><span class="sv-ic" aria-hidden="true"></span></button>`).join("") || `<div class="empty">لا توجد سورة بهذا الاسم عند ${esc(curRec ? curRec.name : "القارئ")}</div>`;
   /* row 24 (his audit): a search for another reciter, or a surah with another reciter («الكهف الحصري»), inside an open
      reciter used to end there; now it offers the same words across all reciters. */
   if (q && (!list.length || q.split(" ").length > 1)) $("#suraList").insertAdjacentHTML("beforeend", `<button type="button" class="link-btn sura-all" id="suraAll">ابحث في كل القرّاء عن «${esc($("#suraSearch").value.trim())}»</button>`);
@@ -2114,13 +2120,59 @@ function renderSuras() {
   if (last && SUWAR[last]) { rb.hidden = false; rb.textContent = "تابع من سورة " + SUWAR[last]; rb.dataset.sura = last; } else rb.hidden = true;
   noteSearchResults("surahs", $("#suraSearch").value, list.length);
   paint(P.state);
+  paintSaved();
 }
+/* Row 27 (his ask, Dec 26: «الحفظ بدون نت زي ساوند كلاود»): save surahs from the reciter's list. «حفظ بدون نت» turns the
+   list into a save list: a tap saves that surah on this device (sakina-tools.js keeps the file), a second tap removes it.
+   Saved surahs carry a small mark in the normal list too. Offered only when the recording's server lets the browser keep
+   its files (a CORS check), so nobody is shown a button that can't work. */
+function offTools() { const t = window.sakinaTools; return t && t.offlineSave && t.offlineSaved && "indexedDB" in window ? t : null; }
+function paintSaved() {
+  const t = offTools(), m = curMoshaf, rec = curRec, btn = $("#saveMode"), hint = $("#saveHint");
+  if (!btn || !hint) return;
+  btn.hidden = !t || !m || saveOK[m && m.server] === false;
+  if (btn.hidden) saveMode = false;
+  $("#qReciter").classList.toggle("save-mode", saveMode);
+  btn.setAttribute("aria-pressed", String(saveMode));
+  if (!t || !m) { hint.hidden = true; return; }
+  let n = 0, bytes = 0;
+  $$("#suraList .sura").forEach(b => {
+    const it = suraItem(m, rec, +b.dataset.sura), saved = t.offlineSaved(it.url), job = t.offlineJob && t.offlineJob(it.url);
+    b.classList.toggle("saved", saved); b.classList.toggle("saving", !!job);
+    const ic = b.querySelector(".sv-ic");
+    if (ic) ic.innerHTML = job ? `<span class="sv-pc">${job.total ? ard(Math.min(99, Math.floor(job.got * 100 / job.total))) + "٪" : "…"}</span>` : saved ? SV_DONE : SV_ICON;
+    if (saveMode) b.setAttribute("aria-label", (job ? "إلغاء حفظ " : saved ? "حذف من المحفوظة: " : "حفظ بدون نت: ") + it.title);
+    else b.removeAttribute("aria-label");
+  });
+  const idx = store.get("offlineSaved", []);
+  (Array.isArray(idx) ? idx : []).forEach(x => { if (x && x.moshaf === m.id) { n++; bytes += +x.size || 0; } });
+  hint.hidden = !saveMode;
+  if (saveMode) hint.textContent = "اضغط على السورة لحفظها على هذا الجهاز وسماعها من غير نت، واضغط مرة تانية لحذفها." +
+    (n ? ` المحفوظ عند ${rec.name}: ${ard(n)} ${n === 1 ? "سورة" : n === 2 ? "سورتين" : n <= 10 ? "سور" : "سورة"} · ${ard(Math.max(1, Math.round(bytes / 1048576)))} م.ب` : "");
+}
+function checkSaveSource(m) {
+  if (!m || saveOK[m.server] !== undefined) return Promise.resolve(m ? saveOK[m.server] : false);
+  return fetch(surahUrl(m.server, m.files, m.list[0]), { method: "HEAD", mode: "cors", credentials: "omit", cache: "no-store" })
+    .then(r => { saveOK[m.server] = !!r.ok; }, () => { saveOK[m.server] = false; }).then(() => saveOK[m.server]);
+}
+if ($("#saveMode")) $("#saveMode").onclick = () => {
+  if (saveMode) { saveMode = false; paintSaved(); return; }
+  if (!navigator.onLine) { saveMode = true; paintSaved(); return; }
+  const m = curMoshaf, b = $("#saveMode"); b.setAttribute("aria-busy", "true");
+  checkSaveSource(m).then(ok => {
+    b.removeAttribute("aria-busy");
+    if (m !== curMoshaf) return;
+    if (!ok) { saveMode = false; paintSaved(); toast("هذا التسجيل لا يسمح مصدره بالحفظ على الجهاز، جرّب رواية أو قارئًا آخر"); return; }
+    saveMode = true; paintSaved(); track("offline_mode_open", { reciter: curRec ? curRec.name : "" });
+  });
+};
+document.addEventListener("sakina:offlinechange", () => { if (!$("#qReciter").hidden) paintSaved(); });
 $("#suraSearch").addEventListener("input", debounce(renderSuras, 120));
 $("#suraList").addEventListener("click", e => { if (!e.target.closest("#suraAll")) return; const v = $("#suraSearch").value.trim(); closeReciter(); $("#recSearch").value = v; recShown = 25; renderRecs(); $("#recSearch").scrollIntoView({ block: "start" }); track("search_all_from_reciter"); });
 $("#moshafChips").onclick = e => { const b = e.target.closest("[data-ms]"); if (!b) return; curMoshaf = curRec.moshaf.find(m => m.id === +b.dataset.ms);
   if (curMoshaf) track("moshaf_select", { reciter: curRec.name, riwaya: curMoshaf.rw, moshaf_type: curMoshaf.type || "" });
-  $$("#moshafChips .chip").forEach(c => c.setAttribute("aria-pressed", c === b)); renderSuras(); };
-function closeReciter() { $("#qReciter").hidden = true; $("#qPick").hidden = false; store.set("quranOpen", false); $("#suraSearch").value = ""; refreshShelves(); }
+  $$("#moshafChips .chip").forEach(c => c.setAttribute("aria-pressed", c === b)); saveMode = false; renderSuras(); };
+function closeReciter() { saveMode = false; $("#qReciter").hidden = true; $("#qPick").hidden = false; store.set("quranOpen", false); $("#suraSearch").value = ""; refreshShelves(); }
 if ($("#followRec")) $("#followRec").onclick = () => { if (!curRec) return;
   toggleFavorite("reciter", curRec.id); refreshShelves();
   const on = isFavorite("reciter", curRec.id);
@@ -2152,7 +2204,12 @@ window.sakinaMarkDay = function () {
   } catch (e) {}
 };
 P.onTrack = it => { if (it.moshaf) { store.set("lastQ:" + it.moshaf, it.n); store.set("lastRec", { rec: it.rec, moshaf: it.moshaf }); window.sakinaMarkDay(); } };
-$("#suraList").onclick = e => { const b = e.target.closest("[data-sura]"); if (b) playSura(+b.dataset.sura); };
+$("#suraList").onclick = e => { const b = e.target.closest("[data-sura]"); if (!b) return;
+  const t = offTools();
+  if (saveMode && t) { const it = suraItem(curMoshaf, curRec, +b.dataset.sura);
+    if (t.offlineSaved(it.url) || (t.offlineJob && t.offlineJob(it.url))) t.offlineRemove(it.url); else t.offlineSave(it);
+    setTimeout(paintSaved, 50); return; }
+  playSura(+b.dataset.sura); };
 $("#playFrom1").onclick = () => playSura(curMoshaf.list[0]);
 $("#resumeBtn").onclick = e => playSura(+e.currentTarget.dataset.sura);
 
@@ -3380,7 +3437,7 @@ window.sakinaApp = {
 { let toolsOn = false;
   const loadTools = () => { if (toolsOn) return; toolsOn = true;
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=fe898340"; document.head.appendChild(l);
-    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=c51b666e"; t.async = true; document.head.appendChild(t); };
+    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=b402393f"; t.async = true; document.head.appendChild(t); };
   const onHome = !location.hash || location.hash === "#radio";
   if (!onHome) loadTools();
   else { (window.requestIdleCallback || (f => setTimeout(f, 2500)))(loadTools, { timeout: 4000 });

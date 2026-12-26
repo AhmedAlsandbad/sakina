@@ -1150,7 +1150,7 @@
         }).catch(function () {});
       }
     }
-    function paintAll() { paintChip(); paintCard(); }
+    function paintAll() { paintChip(); paintCard(); try { document.dispatchEvent(new CustomEvent("sakina:offlinechange")); } catch (e) {} }
     function mount() {
       var ref = $("#shMemoBtn") || $("#shStageBtn") || $("#shTextBtn");
       if (ref && !$("#shOfflineBtn")) {
@@ -1176,6 +1176,8 @@
     document.addEventListener("sakina:sheetopen", paintChip);
     return {
       mount: mount, save: save, remove: remove, isSaved: isSaved,
+      /* A save in progress: { got, total } in bytes, or null. */
+      job: function (url) { var j = jobs[url]; return j ? { got: j.got, total: j.total } : null; },
       /* Sync: the saved copy's object URL, or "" to use the network. */
       localSrc: function (url) { return (url && urls[url] && isSaved(url)) ? urls[url] : ""; },
       drop: function (url) { if (urls[url]) { try { URL.revokeObjectURL(urls[url]); } catch (e) {} delete urls[url]; } }
@@ -1186,6 +1188,7 @@
   tools.offlineSave = Offline.save;
   tools.offlineRemove = Offline.remove;
   tools.offlineSaved = Offline.isSaved;
+  tools.offlineJob = Offline.job;
 
   /* ---------- mount ---------- */
   function mountAll() { Search.mount(); Khatma.mount(); Memo.mountSheet(); Offline.mount(); Tasbih.mount(); Qibla.mount(); }
