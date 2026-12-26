@@ -4696,3 +4696,15 @@ html.read-focus.mx-ui #qReading .mushaf-art{max-height:calc(100dvh - var(--mx-to
 @media (prefers-reduced-motion:no-preference){html.read-focus:not([data-motion="reduce"]) #qReading{transition:padding .32s cubic-bezier(.2,.8,.2,1)}}
 /* while the tafsir sheet is open in full screen, the page rises to the top so the chosen ayah stays in view above it */
 html.read-focus:has(#tafsirPanel.tafsir-open) #qReading>.reading-layout{margin-top:0!important}
+
+/* ===== Player redesign, Dec 27 (rows 14, 15, 34) ===== */
+/* full player tools: four to a row, and a shorter last row sits in the middle, not against one side */
+html body #sheet.sk2 .sk-actions{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:8px!important}
+html body #sheet.sk2 .sk-actions>*{flex:0 0 calc((100% - 24px) / 4)!important;min-width:0!important;max-width:calc((100% - 24px) / 4)!important}
+@media (max-width:359px){html body #sheet.sk2 .sk-actions{gap:6px!important}html body #sheet.sk2 .sk-actions>*{flex-basis:calc((100% - 18px) / 4)!important;max-width:calc((100% - 18px) / 4)!important}}
+/* the close and share buttons show a focus ring only for keyboard use, not after a tap or when the sheet opens */
+html body #sheet :is(button,a):focus:not(:focus-visible){outline:none!important;box-shadow:none!important}
+/* mini player: the reciter's photo in a small arch beside the title, as in the full player */
+html body .capsule .cap-art{flex:none;width:40px;height:48px;border-radius:20px 20px 8px 8px;overflow:hidden;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);background:var(--panel)}
+html body .capsule .cap-art[hidden]{display:none!important}
+html body .capsule .cap-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
