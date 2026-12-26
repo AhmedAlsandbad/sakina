@@ -209,17 +209,11 @@ function setMeta(it) {
      before ids were kept) still get the reciter's photo, found by the reciter's name. */
   if (!photo && it.sub) try {
     const t = tight(it.sub), r = RECITERS.find(x => tight(x.name) === t);
-    const slug = (r && REC_PHOTOS[r.id]) || (PHOTO_BY_NAME && PHOTO_BY_NAME[t]);
+    if (!PHOTO_BY_NAME) PHOTO_BY_NAME = Object.fromEntries(PHOTO_BY_NAME_LIST.map(([n, f]) => [tight(n), f]));
+    const slug = (r && REC_PHOTOS[r.id]) || PHOTO_BY_NAME[t];
     if (slug) photo = "/reciters/photos/" + slug + ".webp";
   } catch (e) {}
   const sh = $("#sheet"); if (photo) sh.dataset.photo = photo; else delete sh.dataset.photo;
-  /* Player redesign (rows 15, 34): the mini player carries the same reciter photo as the full player, in the same arch;
-     with no photo the small arch stays out, so no letter tile stands in for a face. */
-  try {
-    const cap = $("#capsule"); let ca = cap && cap.querySelector(".cap-art");
-    if (cap && !ca) { ca = document.createElement("span"); ca.className = "cap-art"; ca.setAttribute("aria-hidden", "true"); ca.innerHTML = '<img alt="" width="40" height="48" decoding="async">'; cap.insertBefore(ca, $("#capOpen")); }
-    if (ca) { if (photo) { const im = ca.firstChild; if (im.getAttribute("src") !== photo) im.setAttribute("src", photo); ca.hidden = false; } else ca.hidden = true; }
-  } catch (e) {}
   $("#capTitle").textContent = it.title;
   $("#capSub").textContent = it.sub;
   /* one live sign in the full player: the red "مباشر" badge; the eyebrow keeps the country and a sub that only says "live" is left out */
@@ -778,6 +772,7 @@ audio.addEventListener("timeupdate", () => {
   const cs = Math.floor(t), ds = Math.floor(d);
   if (!seeking) {
     seekBar.value = d ? t / d * 1000 : 0;
+    seekBar.style.setProperty("--sk-p", (d ? Math.min(100, t / d * 100) : 0).toFixed(2) + "%");
     if (cs !== lastCurSec) { lastCurSec = cs; tCur.textContent = fmt(t); }
     if (ds !== lastDurSec || showRemaining) { lastDurSec = ds; tDur.textContent = showRemaining && d ? "-" + fmt(Math.max(0, d - t)) : fmt(d); }
   }
@@ -794,7 +789,7 @@ audio.addEventListener("timeupdate", () => {
     P.posT = Date.now(); try { navigator.mediaSession.setPositionState({ duration: d, position: Math.min(t, d), playbackRate: audio.playbackRate || 1 }); } catch (e) {} }
 });
 let seeking = false;
-seekBar.addEventListener("input", e => { seeking = true; lastCurSec = -1; tCur.textContent = fmt(e.target.value / 1000 * (audio.duration || 0)); });
+seekBar.addEventListener("input", e => { seekBar.style.setProperty("--sk-p", (e.target.value / 10) + "%"); seeking = true; lastCurSec = -1; tCur.textContent = fmt(e.target.value / 1000 * (audio.duration || 0)); });
 seekBar.addEventListener("change", e => { const d = audio.duration || 0; if (d) audio.currentTime = e.target.value / 1000 * d; seeking = false; });
 /* a saved copy (blob:) plays without the network: losing or getting the connection back neither pauses
    it nor restarts it (specialist review) */
@@ -3817,4 +3812,19 @@ document.addEventListener("click", e => {
   new MutationObserver(fit).observe(d, { attributes: true, attributeFilter: ["class", "hidden", "style"] });
   addEventListener("resize", fit, { passive: true });
   fit();
+})();
+/* Player tools (Dec 27): the tools bar knows how many tools show, so five sit in one row and no tool is ever left alone
+   on a row of its own (CSS reads data-n). */
+(() => {
+  const sheetEl = document.getElementById("sheet"); if (!sheetEl) return;
+  let bar = null, t = 0;
+  const attach = () => {
+    bar = sheetEl.querySelector(".sk-actions"); if (!bar || bar.dataset.nWatch) return !!bar; bar.dataset.nWatch = "1";
+    new MutationObserver(() => { if (!t) t = requestAnimationFrame(set); }).observe(bar, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class", "style"] });
+    set(); return true;
+  };
+  const set = () => { t = 0; if (!bar && !attach()) return; const n = [...bar.children].filter(e => !e.hidden && getComputedStyle(e).display !== "none").length; if (bar.dataset.n !== String(n)) bar.dataset.n = n; };
+  /* the tools bar is built later (ui-refresh.js), so watch the sheet until it appears, and its state after that */
+  new MutationObserver(() => { if (!bar) attach(); if (!t) t = requestAnimationFrame(set); }).observe(sheetEl, { childList: true, subtree: !bar, attributes: true, attributeFilter: ["hidden", "data-kind", "class"] });
+  attach();
 })();
