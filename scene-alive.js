@@ -675,7 +675,11 @@
   var de = document.documentElement;
   /* measured with the pull taken off, so re-fitting never moves the sky (the page sets it first at load) */
   function skyUp() {
-    if (window.innerWidth > 760 || !sc.offsetParent) { de.classList.remove("sky-up"); return; }
+    if (window.innerWidth > 760) { de.classList.remove("sky-up"); return; }
+    /* the home view can be hidden for a moment while the page settles (fonts, hash): try again then,
+       instead of dropping the sky behind the header (seen in 4 of 14 test loads, Dec 26) */
+    if (!sc.offsetParent) { if ((skyUp.n = (skyUp.n || 0) + 1) < 40) setTimeout(skyUp, 250); return; }
+    skyUp.n = 0;
     var was = de.classList.contains("sky-up") ? parseFloat(getComputedStyle(de).getPropertyValue("--pull")) || 0 : 0;
     var pull = Math.round(sc.getBoundingClientRect().top + window.scrollY + was);
     if (pull > 0 && pull < 280) { if (!was || Math.abs(was - pull) > 1) de.style.setProperty("--pull", pull + "px"); de.classList.add("sky-up"); }
