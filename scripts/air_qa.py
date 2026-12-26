@@ -16,7 +16,8 @@ with sync_playwright() as p:
             for st in ("cairo", "riyadh", "abudhabi"):
                 try:
                     pg.evaluate("(st) => { const b = document.querySelector('#stations [data-st=\"' + st + '\"]'); const c = b && (b.closest('.station-fav') || b); if (c) c.scrollIntoView({ inline: 'center', block: 'nearest' }); }", st)
-                    pg.wait_for_timeout(1500)
+                    pg.wait_for_timeout(1200)
+                    pg.wait_for_function("(st) => (document.getElementById('onAir') || {}).dataset && document.getElementById('onAir').dataset.st === st", arg=st, timeout=6000)
                     a = pg.query_selector("#onAir")
                     a.scroll_into_view_if_needed(); pg.wait_for_timeout(500)
                     res[f"{w}-{th}-{st}"] = pg.evaluate("() => { const a = document.getElementById('onAir'); return { st: a.dataset.st, prog: a.classList.contains('has-prog'), title: a.querySelector('.oa-title').textContent, sub: a.querySelector('.oa-sub').textContent, state: a.querySelector('.oa-state').textContent, h: Math.round(a.getBoundingClientRect().height) }; }")
@@ -25,4 +26,4 @@ with sync_playwright() as p:
             ctx.close()
     br.close()
 json.dump(res, open(f"{out}/air.json", "w"), indent=1, ensure_ascii=False)
-subprocess.run([sys.executable, "scripts/shelf_qa.py", base, out])
+

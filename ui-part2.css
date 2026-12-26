@@ -4567,3 +4567,6 @@ html body #khatmaCard .kh-intro b{font-family:var(--f-display2)!important;font-w
    buttons sit at one height on the whole shelf. */
 html body #v-quran .rec-cell>.rec-card>b{position:static!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box;overflow-wrap:anywhere;height:auto!important;margin:8px 0 0!important;padding:0!important;overflow:hidden!important;clip:auto!important;border:0!important;white-space:normal!important;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2!important;line-clamp:2;min-height:2.7em!important;max-height:2.7em;font:600 .875rem/1.35 var(--f-display2)!important;text-align:center;text-wrap:balance;align-content:center}
 html body #v-quran .rec-cell>.rec-card>small{margin-top:2px!important}
+/* «على الهواء» on narrow phones (row 9): the listen button goes under the text at full width, so the programme and the
+   station keep a readable line length. */
+@media (max-width:379px){html body #onAir{flex-wrap:wrap}html body #onAir .oa-copy{flex:1 1 0;min-width:0}html body #onAir .oa-go{flex:1 0 100%;order:9}}
