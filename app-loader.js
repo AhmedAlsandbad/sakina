@@ -124,7 +124,7 @@
       if (deferred) return; deferred = true;
       queueScript("/push-config.js?v=15781e39");
       if (!document.querySelector('script[data-sakina-reminders]')) queueScript("/reminders.js?v=e054a26b", "sakinaReminders");
-      if (isHome && !document.querySelector('script[data-sakina-ux]')) queueScript("/ux-enhancements.js?v=8923eb48", "sakinaUx");
+      if (isHome && !document.querySelector('script[data-sakina-ux]')) queueScript("/ux-enhancements.js?v=88b02e16", "sakinaUx");
       if (document.getElementById("audio") && !document.querySelector('script[data-sakina-smart-audio]')) {
         queueScript("/smart-audio-cache.js?v=4218a866", "sakinaSmartAudio");
       }

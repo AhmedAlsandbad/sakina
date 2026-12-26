@@ -131,7 +131,7 @@
     card.classList.toggle("playing", playing);
     card.querySelector("small").textContent = playing ? "يُشغَّل الآن" : "استماع";
     card.querySelector(".sakina-continue-copy span").textContent = (item.sub ? item.sub + " · " : "") +
-      (playing ? "وصلت إلى " : "من ") + at;
+      at;
     const btn = card.querySelector("button");
     btn.textContent = playing ? "إيقاف" : "متابعة";
     btn.setAttribute("aria-pressed", String(playing));
