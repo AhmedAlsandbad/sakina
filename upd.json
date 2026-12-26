@@ -1,0 +1,92 @@
+{
+ "upd-light-375": {
+  "pushed": 0,
+  "pressable": [
+   true,
+   true
+  ],
+  "box": [
+   16,
+   670,
+   359,
+   736
+  ],
+  "vw": 375,
+  "vh": 844,
+  "pos": "fixed"
+ },
+ "upd-light-430": {
+  "pushed": 0,
+  "pressable": [
+   true,
+   true
+  ],
+  "box": [
+   16,
+   670,
+   414,
+   736
+  ],
+  "vw": 430,
+  "vh": 844,
+  "pos": "fixed"
+ },
+ "upd-dark-375": {
+  "pushed": 0,
+  "pressable": [
+   true,
+   true
+  ],
+  "box": [
+   16,
+   670,
+   359,
+   736
+  ],
+  "vw": 375,
+  "vh": 844,
+  "pos": "fixed"
+ },
+ "upd-dark-430": {
+  "pushed": 0,
+  "pressable": [
+   true,
+   true
+  ],
+  "box": [
+   16,
+   670,
+   414,
+   736
+  ],
+  "vw": 430,
+  "vh": 844,
+  "pos": "fixed"
+ },
+ "en-375": [
+  [
+   "Play the radio",
+   22,
+   182
+  ],
+  [
+   "Adhkar before sleep",
+   192,
+   353
+  ]
+ ],
+ "en-390": [
+  [
+   "Play the radio",
+   22,
+   189
+  ],
+  [
+   "Adhkar before sleep",
+   199,
+   368
+  ]
+ ],
+ "desk": "none",
+ "_bad": []
+}
