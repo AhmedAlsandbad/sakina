@@ -671,11 +671,13 @@
   /* At night on phones the sky also runs up behind the header and the basmala: the scene is pulled up
      by the height above it (measured), and the header goes clear while the page is at the top. */
   var de = document.documentElement;
+  /* measured with the pull taken off, so re-fitting never moves the sky (the page sets it first at load) */
   function skyUp() {
-    de.classList.remove("sky-up");
-    if (window.innerWidth > 760 || !sc.offsetParent) return;
-    var pull = Math.round(sc.getBoundingClientRect().top + window.scrollY);
-    if (pull > 0 && pull < 280) { de.style.setProperty("--pull", pull + "px"); de.classList.add("sky-up"); }
+    if (window.innerWidth > 760 || !sc.offsetParent) { de.classList.remove("sky-up"); return; }
+    var was = de.classList.contains("sky-up") ? parseFloat(getComputedStyle(de).getPropertyValue("--pull")) || 0 : 0;
+    var pull = Math.round(sc.getBoundingClientRect().top + window.scrollY + was);
+    if (pull > 0 && pull < 280) { if (!was || Math.abs(was - pull) > 1) de.style.setProperty("--pull", pull + "px"); de.classList.add("sky-up"); }
+    else de.classList.remove("sky-up");
   }
   var atTop = function () { de.classList.toggle("at-top", window.scrollY < 8); };
   window.addEventListener("scroll", atTop, { passive: true }); atTop();
