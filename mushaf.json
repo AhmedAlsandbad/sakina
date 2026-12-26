@@ -1,0 +1,2212 @@
+{
+ "w375-p1-normal": {
+  "vw": 375,
+  "sw": 375,
+  "pages": [
+   {
+    "left": 40,
+    "right": 335,
+    "w": 295,
+    "h": 360,
+    "hostL": 40,
+    "hostR": 335,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   0,
+   0,
+   0
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w375-p1-focus-z0": {
+  "vw": 375,
+  "sw": 375,
+  "pages": [
+   {
+    "left": 11,
+    "right": 364,
+    "w": 353,
+    "h": 431,
+    "hostL": 11,
+    "hostR": 364,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   14,
+   361,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w375-p1-focus-z1": {
+  "vw": 375,
+  "sw": 375,
+  "pages": [
+   {
+    "left": 11,
+    "right": 364,
+    "w": 353,
+    "h": 434,
+    "hostL": 11,
+    "hostR": 364,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   14,
+   361,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w375-p1-focus-z2": {
+  "vw": 375,
+  "sw": 375,
+  "pages": [
+   {
+    "left": 11,
+    "right": 364,
+    "w": 353,
+    "h": 436,
+    "hostL": 11,
+    "hostR": 364,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   14,
+   361,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w375-p1-focus-z3": {
+  "vw": 375,
+  "sw": 375,
+  "pages": [
+   {
+    "left": 11,
+    "right": 364,
+    "w": 353,
+    "h": 438,
+    "hostL": 11,
+    "hostR": 364,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   14,
+   361,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": true
+ },
+ "w375-p1-after-exit": {
+  "vw": 375,
+  "sw": 375,
+  "pages": [
+   {
+    "left": 40,
+    "right": 335,
+    "w": 295,
+    "h": 360,
+    "hostL": 40,
+    "hostR": 335,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   0,
+   0,
+   0
+  ],
+  "barFits": true,
+  "zoomIn": true
+ },
+ "w375-p2-normal": {
+  "vw": 375,
+  "sw": 375,
+  "pages": [
+   {
+    "left": 40,
+    "right": 335,
+    "w": 295,
+    "h": 369,
+    "hostL": 40,
+    "hostR": 335,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   0,
+   0,
+   0
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w375-p2-focus-z0": {
+  "vw": 375,
+  "sw": 375,
+  "pages": [
+   {
+    "left": 11,
+    "right": 364,
+    "w": 353,
+    "h": 442,
+    "hostL": 11,
+    "hostR": 364,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   13,
+   362,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w375-p2-focus-z1": {
+  "vw": 375,
+  "sw": 375,
+  "pages": [
+   {
+    "left": 11,
+    "right": 364,
+    "w": 353,
+    "h": 445,
+    "hostL": 11,
+    "hostR": 364,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   13,
+   362,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w375-p2-focus-z2": {
+  "vw": 375,
+  "sw": 375,
+  "pages": [
+   {
+    "left": 11,
+    "right": 364,
+    "w": 353,
+    "h": 448,
+    "hostL": 11,
+    "hostR": 364,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   13,
+   362,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w375-p2-focus-z3": {
+  "vw": 375,
+  "sw": 375,
+  "pages": [
+   {
+    "left": 11,
+    "right": 364,
+    "w": 353,
+    "h": 450,
+    "hostL": 11,
+    "hostR": 364,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   13,
+   362,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": true
+ },
+ "w375-p2-after-exit": {
+  "vw": 375,
+  "sw": 375,
+  "pages": [
+   {
+    "left": 40,
+    "right": 335,
+    "w": 295,
+    "h": 369,
+    "hostL": 40,
+    "hostR": 335,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   0,
+   0,
+   0
+  ],
+  "barFits": true,
+  "zoomIn": true
+ },
+ "w375-p77-normal": {
+  "vw": 375,
+  "sw": 375,
+  "pages": [
+   {
+    "left": 40,
+    "right": 335,
+    "w": 295,
+    "h": 470,
+    "hostL": 40,
+    "hostR": 335,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   0,
+   0,
+   0
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w375-p77-focus-z0": {
+  "vw": 375,
+  "sw": 375,
+  "pages": [
+   {
+    "left": 11,
+    "right": 364,
+    "w": 353,
+    "h": 544,
+    "hostL": 11,
+    "hostR": 364,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   9,
+   366,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w375-p77-focus-z1": {
+  "vw": 375,
+  "sw": 375,
+  "pages": [
+   {
+    "left": 11,
+    "right": 364,
+    "w": 353,
+    "h": 552,
+    "hostL": 11,
+    "hostR": 364,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   9,
+   366,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w375-p77-focus-z2": {
+  "vw": 375,
+  "sw": 375,
+  "pages": [
+   {
+    "left": 11,
+    "right": 364,
+    "w": 353,
+    "h": 557,
+    "hostL": 11,
+    "hostR": 364,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   9,
+   366,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w375-p77-focus-z3": {
+  "vw": 375,
+  "sw": 375,
+  "pages": [
+   {
+    "left": 11,
+    "right": 364,
+    "w": 353,
+    "h": 562,
+    "hostL": 11,
+    "hostR": 364,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   9,
+   366,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": true
+ },
+ "w375-p77-after-exit": {
+  "vw": 375,
+  "sw": 375,
+  "pages": [
+   {
+    "left": 40,
+    "right": 335,
+    "w": 295,
+    "h": 470,
+    "hostL": 40,
+    "hostR": 335,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   0,
+   0,
+   0
+  ],
+  "barFits": true,
+  "zoomIn": true
+ },
+ "w375-p604-normal": {
+  "vw": 375,
+  "sw": 375,
+  "pages": [
+   {
+    "left": 40,
+    "right": 335,
+    "w": 295,
+    "h": 470,
+    "hostL": 40,
+    "hostR": 335,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   0,
+   0,
+   0
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w375-p604-focus-z0": {
+  "vw": 375,
+  "sw": 375,
+  "pages": [
+   {
+    "left": 11,
+    "right": 364,
+    "w": 353,
+    "h": 539,
+    "hostL": 11,
+    "hostR": 364,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   8,
+   368,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w375-p604-focus-z1": {
+  "vw": 375,
+  "sw": 375,
+  "pages": [
+   {
+    "left": 11,
+    "right": 364,
+    "w": 353,
+    "h": 546,
+    "hostL": 11,
+    "hostR": 364,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   8,
+   368,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w375-p604-focus-z2": {
+  "vw": 375,
+  "sw": 375,
+  "pages": [
+   {
+    "left": 11,
+    "right": 364,
+    "w": 353,
+    "h": 552,
+    "hostL": 11,
+    "hostR": 364,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   8,
+   368,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w375-p604-focus-z3": {
+  "vw": 375,
+  "sw": 375,
+  "pages": [
+   {
+    "left": 11,
+    "right": 364,
+    "w": 353,
+    "h": 556,
+    "hostL": 11,
+    "hostR": 364,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   8,
+   368,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": true
+ },
+ "w375-p604-after-exit": {
+  "vw": 375,
+  "sw": 375,
+  "pages": [
+   {
+    "left": 40,
+    "right": 335,
+    "w": 295,
+    "h": 470,
+    "hostL": 40,
+    "hostR": 335,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   0,
+   0,
+   0
+  ],
+  "barFits": true,
+  "zoomIn": true
+ },
+ "w390-p1-normal": {
+  "vw": 390,
+  "sw": 390,
+  "pages": [
+   {
+    "left": 40,
+    "right": 350,
+    "w": 310,
+    "h": 378,
+    "hostL": 40,
+    "hostR": 350,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   0,
+   0,
+   0
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w390-p1-focus-z0": {
+  "vw": 390,
+  "sw": 390,
+  "pages": [
+   {
+    "left": 11,
+    "right": 379,
+    "w": 368,
+    "h": 449,
+    "hostL": 11,
+    "hostR": 379,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   22,
+   369,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w390-p1-focus-z1": {
+  "vw": 390,
+  "sw": 390,
+  "pages": [
+   {
+    "left": 11,
+    "right": 379,
+    "w": 368,
+    "h": 452,
+    "hostL": 11,
+    "hostR": 379,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   22,
+   369,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w390-p1-focus-z2": {
+  "vw": 390,
+  "sw": 390,
+  "pages": [
+   {
+    "left": 11,
+    "right": 379,
+    "w": 368,
+    "h": 455,
+    "hostL": 11,
+    "hostR": 379,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   22,
+   369,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w390-p1-focus-z3": {
+  "vw": 390,
+  "sw": 390,
+  "pages": [
+   {
+    "left": 11,
+    "right": 379,
+    "w": 368,
+    "h": 457,
+    "hostL": 11,
+    "hostR": 379,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   22,
+   369,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": true
+ },
+ "w390-p1-after-exit": {
+  "vw": 390,
+  "sw": 390,
+  "pages": [
+   {
+    "left": 40,
+    "right": 350,
+    "w": 310,
+    "h": 378,
+    "hostL": 40,
+    "hostR": 350,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   0,
+   0,
+   0
+  ],
+  "barFits": true,
+  "zoomIn": true
+ },
+ "w390-p2-normal": {
+  "vw": 390,
+  "sw": 390,
+  "pages": [
+   {
+    "left": 40,
+    "right": 350,
+    "w": 310,
+    "h": 388,
+    "hostL": 40,
+    "hostR": 350,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   0,
+   0,
+   0
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w390-p2-focus-z0": {
+  "vw": 390,
+  "sw": 390,
+  "pages": [
+   {
+    "left": 11,
+    "right": 379,
+    "w": 368,
+    "h": 460,
+    "hostL": 11,
+    "hostR": 379,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   21,
+   370,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w390-p2-focus-z1": {
+  "vw": 390,
+  "sw": 390,
+  "pages": [
+   {
+    "left": 11,
+    "right": 379,
+    "w": 368,
+    "h": 464,
+    "hostL": 11,
+    "hostR": 379,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   21,
+   370,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w390-p2-focus-z2": {
+  "vw": 390,
+  "sw": 390,
+  "pages": [
+   {
+    "left": 11,
+    "right": 379,
+    "w": 368,
+    "h": 467,
+    "hostL": 11,
+    "hostR": 379,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   21,
+   370,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w390-p2-focus-z3": {
+  "vw": 390,
+  "sw": 390,
+  "pages": [
+   {
+    "left": 11,
+    "right": 379,
+    "w": 368,
+    "h": 469,
+    "hostL": 11,
+    "hostR": 379,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   21,
+   370,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": true
+ },
+ "w390-p2-after-exit": {
+  "vw": 390,
+  "sw": 390,
+  "pages": [
+   {
+    "left": 40,
+    "right": 350,
+    "w": 310,
+    "h": 388,
+    "hostL": 40,
+    "hostR": 350,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   0,
+   0,
+   0
+  ],
+  "barFits": true,
+  "zoomIn": true
+ },
+ "w390-p77-normal": {
+  "vw": 390,
+  "sw": 390,
+  "pages": [
+   {
+    "left": 40,
+    "right": 350,
+    "w": 310,
+    "h": 494,
+    "hostL": 40,
+    "hostR": 350,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   0,
+   0,
+   0
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w390-p77-focus-z0": {
+  "vw": 390,
+  "sw": 390,
+  "pages": [
+   {
+    "left": 11,
+    "right": 379,
+    "w": 368,
+    "h": 568,
+    "hostL": 11,
+    "hostR": 379,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   17,
+   374,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w390-p77-focus-z1": {
+  "vw": 390,
+  "sw": 390,
+  "pages": [
+   {
+    "left": 11,
+    "right": 379,
+    "w": 368,
+    "h": 575,
+    "hostL": 11,
+    "hostR": 379,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   17,
+   374,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w390-p77-focus-z2": {
+  "vw": 390,
+  "sw": 390,
+  "pages": [
+   {
+    "left": 11,
+    "right": 379,
+    "w": 368,
+    "h": 581,
+    "hostL": 11,
+    "hostR": 379,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   17,
+   374,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w390-p77-focus-z3": {
+  "vw": 390,
+  "sw": 390,
+  "pages": [
+   {
+    "left": 11,
+    "right": 379,
+    "w": 368,
+    "h": 586,
+    "hostL": 11,
+    "hostR": 379,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   17,
+   374,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": true
+ },
+ "swipe-next": "صفحة ٧٨",
+ "w390-p77-after-exit": {
+  "vw": 390,
+  "sw": 390,
+  "pages": [
+   {
+    "left": 40,
+    "right": 350,
+    "w": 310,
+    "h": 494,
+    "hostL": 40,
+    "hostR": 350,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   0,
+   0,
+   0
+  ],
+  "barFits": true,
+  "zoomIn": true
+ },
+ "w390-p604-normal": {
+  "vw": 390,
+  "sw": 390,
+  "pages": [
+   {
+    "left": 40,
+    "right": 350,
+    "w": 310,
+    "h": 494,
+    "hostL": 40,
+    "hostR": 350,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   0,
+   0,
+   0
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w390-p604-focus-z0": {
+  "vw": 390,
+  "sw": 390,
+  "pages": [
+   {
+    "left": 11,
+    "right": 379,
+    "w": 368,
+    "h": 562,
+    "hostL": 11,
+    "hostR": 379,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   15,
+   375,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w390-p604-focus-z1": {
+  "vw": 390,
+  "sw": 390,
+  "pages": [
+   {
+    "left": 11,
+    "right": 379,
+    "w": 368,
+    "h": 569,
+    "hostL": 11,
+    "hostR": 379,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   15,
+   375,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w390-p604-focus-z2": {
+  "vw": 390,
+  "sw": 390,
+  "pages": [
+   {
+    "left": 11,
+    "right": 379,
+    "w": 368,
+    "h": 575,
+    "hostL": 11,
+    "hostR": 379,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   15,
+   375,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w390-p604-focus-z3": {
+  "vw": 390,
+  "sw": 390,
+  "pages": [
+   {
+    "left": 11,
+    "right": 379,
+    "w": 368,
+    "h": 579,
+    "hostL": 11,
+    "hostR": 379,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   15,
+   375,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": true
+ },
+ "w390-p604-after-exit": {
+  "vw": 390,
+  "sw": 390,
+  "pages": [
+   {
+    "left": 40,
+    "right": 350,
+    "w": 310,
+    "h": 494,
+    "hostL": 40,
+    "hostR": 350,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   0,
+   0,
+   0
+  ],
+  "barFits": true,
+  "zoomIn": true
+ },
+ "w393-p1-normal": {
+  "vw": 393,
+  "sw": 393,
+  "pages": [
+   {
+    "left": 40,
+    "right": 353,
+    "w": 313,
+    "h": 382,
+    "hostL": 40,
+    "hostR": 353,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   0,
+   0,
+   0
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w393-p1-focus-z0": {
+  "vw": 393,
+  "sw": 393,
+  "pages": [
+   {
+    "left": 11,
+    "right": 382,
+    "w": 371,
+    "h": 453,
+    "hostL": 11,
+    "hostR": 382,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   23,
+   370,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w393-p1-focus-z1": {
+  "vw": 393,
+  "sw": 393,
+  "pages": [
+   {
+    "left": 11,
+    "right": 382,
+    "w": 371,
+    "h": 456,
+    "hostL": 11,
+    "hostR": 382,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   23,
+   370,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w393-p1-focus-z2": {
+  "vw": 393,
+  "sw": 393,
+  "pages": [
+   {
+    "left": 11,
+    "right": 382,
+    "w": 371,
+    "h": 458,
+    "hostL": 11,
+    "hostR": 382,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   23,
+   370,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w393-p1-focus-z3": {
+  "vw": 393,
+  "sw": 393,
+  "pages": [
+   {
+    "left": 11,
+    "right": 382,
+    "w": 371,
+    "h": 460,
+    "hostL": 11,
+    "hostR": 382,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   23,
+   370,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": true
+ },
+ "w393-p1-after-exit": {
+  "vw": 393,
+  "sw": 393,
+  "pages": [
+   {
+    "left": 40,
+    "right": 353,
+    "w": 313,
+    "h": 382,
+    "hostL": 40,
+    "hostR": 353,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   0,
+   0,
+   0
+  ],
+  "barFits": true,
+  "zoomIn": true
+ },
+ "w393-p2-normal": {
+  "vw": 393,
+  "sw": 393,
+  "pages": [
+   {
+    "left": 40,
+    "right": 353,
+    "w": 313,
+    "h": 391,
+    "hostL": 40,
+    "hostR": 353,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   0,
+   0,
+   0
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w393-p2-focus-z0": {
+  "vw": 393,
+  "sw": 393,
+  "pages": [
+   {
+    "left": 11,
+    "right": 382,
+    "w": 371,
+    "h": 464,
+    "hostL": 11,
+    "hostR": 382,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   22,
+   371,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w393-p2-focus-z1": {
+  "vw": 393,
+  "sw": 393,
+  "pages": [
+   {
+    "left": 11,
+    "right": 382,
+    "w": 371,
+    "h": 468,
+    "hostL": 11,
+    "hostR": 382,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   22,
+   371,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w393-p2-focus-z2": {
+  "vw": 393,
+  "sw": 393,
+  "pages": [
+   {
+    "left": 11,
+    "right": 382,
+    "w": 371,
+    "h": 470,
+    "hostL": 11,
+    "hostR": 382,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   22,
+   371,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w393-p2-focus-z3": {
+  "vw": 393,
+  "sw": 393,
+  "pages": [
+   {
+    "left": 11,
+    "right": 382,
+    "w": 371,
+    "h": 473,
+    "hostL": 11,
+    "hostR": 382,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   22,
+   371,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": true
+ },
+ "w393-p2-after-exit": {
+  "vw": 393,
+  "sw": 393,
+  "pages": [
+   {
+    "left": 40,
+    "right": 353,
+    "w": 313,
+    "h": 391,
+    "hostL": 40,
+    "hostR": 353,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   0,
+   0,
+   0
+  ],
+  "barFits": true,
+  "zoomIn": true
+ },
+ "w393-p77-normal": {
+  "vw": 393,
+  "sw": 393,
+  "pages": [
+   {
+    "left": 40,
+    "right": 353,
+    "w": 313,
+    "h": 499,
+    "hostL": 40,
+    "hostR": 353,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   0,
+   0,
+   0
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w393-p77-focus-z0": {
+  "vw": 393,
+  "sw": 393,
+  "pages": [
+   {
+    "left": 11,
+    "right": 382,
+    "w": 371,
+    "h": 572,
+    "hostL": 11,
+    "hostR": 382,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   18,
+   375,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w393-p77-focus-z1": {
+  "vw": 393,
+  "sw": 393,
+  "pages": [
+   {
+    "left": 11,
+    "right": 382,
+    "w": 371,
+    "h": 580,
+    "hostL": 11,
+    "hostR": 382,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   18,
+   375,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w393-p77-focus-z2": {
+  "vw": 393,
+  "sw": 393,
+  "pages": [
+   {
+    "left": 11,
+    "right": 382,
+    "w": 371,
+    "h": 586,
+    "hostL": 11,
+    "hostR": 382,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   18,
+   375,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w393-p77-focus-z3": {
+  "vw": 393,
+  "sw": 393,
+  "pages": [
+   {
+    "left": 11,
+    "right": 382,
+    "w": 371,
+    "h": 591,
+    "hostL": 11,
+    "hostR": 382,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   18,
+   375,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": true
+ },
+ "w393-p77-after-exit": {
+  "vw": 393,
+  "sw": 393,
+  "pages": [
+   {
+    "left": 40,
+    "right": 353,
+    "w": 313,
+    "h": 499,
+    "hostL": 40,
+    "hostR": 353,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   0,
+   0,
+   0
+  ],
+  "barFits": true,
+  "zoomIn": true
+ },
+ "w393-p604-normal": {
+  "vw": 393,
+  "sw": 393,
+  "pages": [
+   {
+    "left": 40,
+    "right": 353,
+    "w": 313,
+    "h": 499,
+    "hostL": 40,
+    "hostR": 353,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   0,
+   0,
+   0
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w393-p604-focus-z0": {
+  "vw": 393,
+  "sw": 393,
+  "pages": [
+   {
+    "left": 11,
+    "right": 382,
+    "w": 371,
+    "h": 566,
+    "hostL": 11,
+    "hostR": 382,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   17,
+   377,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w393-p604-focus-z1": {
+  "vw": 393,
+  "sw": 393,
+  "pages": [
+   {
+    "left": 11,
+    "right": 382,
+    "w": 371,
+    "h": 574,
+    "hostL": 11,
+    "hostR": 382,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   17,
+   377,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w393-p604-focus-z2": {
+  "vw": 393,
+  "sw": 393,
+  "pages": [
+   {
+    "left": 11,
+    "right": 382,
+    "w": 371,
+    "h": 580,
+    "hostL": 11,
+    "hostR": 382,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   17,
+   377,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w393-p604-focus-z3": {
+  "vw": 393,
+  "sw": 393,
+  "pages": [
+   {
+    "left": 11,
+    "right": 382,
+    "w": 371,
+    "h": 584,
+    "hostL": 11,
+    "hostR": 382,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   17,
+   377,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": true
+ },
+ "w393-p604-after-exit": {
+  "vw": 393,
+  "sw": 393,
+  "pages": [
+   {
+    "left": 40,
+    "right": 353,
+    "w": 313,
+    "h": 499,
+    "hostL": 40,
+    "hostR": 353,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   0,
+   0,
+   0
+  ],
+  "barFits": true,
+  "zoomIn": true
+ },
+ "w430-p1-normal": {
+  "vw": 430,
+  "sw": 430,
+  "pages": [
+   {
+    "left": 40,
+    "right": 390,
+    "w": 350,
+    "h": 427,
+    "hostL": 40,
+    "hostR": 390,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   0,
+   0,
+   0
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w430-p1-focus-z0": {
+  "vw": 430,
+  "sw": 430,
+  "pages": [
+   {
+    "left": 11,
+    "right": 419,
+    "w": 408,
+    "h": 498,
+    "hostL": 11,
+    "hostR": 419,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   42,
+   389,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w430-p1-focus-z1": {
+  "vw": 430,
+  "sw": 430,
+  "pages": [
+   {
+    "left": 11,
+    "right": 419,
+    "w": 408,
+    "h": 501,
+    "hostL": 11,
+    "hostR": 419,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   42,
+   389,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w430-p1-focus-z2": {
+  "vw": 430,
+  "sw": 430,
+  "pages": [
+   {
+    "left": 11,
+    "right": 419,
+    "w": 408,
+    "h": 504,
+    "hostL": 11,
+    "hostR": 419,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   42,
+   389,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w430-p1-focus-z3": {
+  "vw": 430,
+  "sw": 430,
+  "pages": [
+   {
+    "left": 11,
+    "right": 419,
+    "w": 408,
+    "h": 506,
+    "hostL": 11,
+    "hostR": 419,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   42,
+   389,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": true
+ },
+ "w430-p1-after-exit": {
+  "vw": 430,
+  "sw": 430,
+  "pages": [
+   {
+    "left": 40,
+    "right": 390,
+    "w": 350,
+    "h": 427,
+    "hostL": 40,
+    "hostR": 390,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   0,
+   0,
+   0
+  ],
+  "barFits": true,
+  "zoomIn": true
+ },
+ "w430-p2-normal": {
+  "vw": 430,
+  "sw": 430,
+  "pages": [
+   {
+    "left": 40,
+    "right": 390,
+    "w": 350,
+    "h": 438,
+    "hostL": 40,
+    "hostR": 390,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   0,
+   0,
+   0
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w430-p2-focus-z0": {
+  "vw": 430,
+  "sw": 430,
+  "pages": [
+   {
+    "left": 11,
+    "right": 419,
+    "w": 408,
+    "h": 510,
+    "hostL": 11,
+    "hostR": 419,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   41,
+   390,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w430-p2-focus-z1": {
+  "vw": 430,
+  "sw": 430,
+  "pages": [
+   {
+    "left": 11,
+    "right": 419,
+    "w": 408,
+    "h": 514,
+    "hostL": 11,
+    "hostR": 419,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   41,
+   390,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w430-p2-focus-z2": {
+  "vw": 430,
+  "sw": 430,
+  "pages": [
+   {
+    "left": 11,
+    "right": 419,
+    "w": 408,
+    "h": 517,
+    "hostL": 11,
+    "hostR": 419,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   41,
+   390,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w430-p2-focus-z3": {
+  "vw": 430,
+  "sw": 430,
+  "pages": [
+   {
+    "left": 11,
+    "right": 419,
+    "w": 408,
+    "h": 520,
+    "hostL": 11,
+    "hostR": 419,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   41,
+   390,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": true
+ },
+ "w430-p2-after-exit": {
+  "vw": 430,
+  "sw": 430,
+  "pages": [
+   {
+    "left": 40,
+    "right": 390,
+    "w": 350,
+    "h": 438,
+    "hostL": 40,
+    "hostR": 390,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   0,
+   0,
+   0
+  ],
+  "barFits": true,
+  "zoomIn": true
+ },
+ "w430-p77-normal": {
+  "vw": 430,
+  "sw": 430,
+  "pages": [
+   {
+    "left": 40,
+    "right": 390,
+    "w": 350,
+    "h": 558,
+    "hostL": 40,
+    "hostR": 390,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   0,
+   0,
+   0
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w430-p77-focus-z0": {
+  "vw": 430,
+  "sw": 430,
+  "pages": [
+   {
+    "left": 11,
+    "right": 419,
+    "w": 408,
+    "h": 629,
+    "hostL": 11,
+    "hostR": 419,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   37,
+   394,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w430-p77-focus-z1": {
+  "vw": 430,
+  "sw": 430,
+  "pages": [
+   {
+    "left": 11,
+    "right": 419,
+    "w": 408,
+    "h": 638,
+    "hostL": 11,
+    "hostR": 419,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   37,
+   394,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w430-p77-focus-z2": {
+  "vw": 430,
+  "sw": 430,
+  "pages": [
+   {
+    "left": 11,
+    "right": 419,
+    "w": 408,
+    "h": 644,
+    "hostL": 11,
+    "hostR": 419,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   37,
+   394,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w430-p77-focus-z3": {
+  "vw": 430,
+  "sw": 430,
+  "pages": [
+   {
+    "left": 11,
+    "right": 419,
+    "w": 408,
+    "h": 649,
+    "hostL": 11,
+    "hostR": 419,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   37,
+   394,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": true
+ },
+ "w430-p77-after-exit": {
+  "vw": 430,
+  "sw": 430,
+  "pages": [
+   {
+    "left": 40,
+    "right": 390,
+    "w": 350,
+    "h": 558,
+    "hostL": 40,
+    "hostR": 390,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   0,
+   0,
+   0
+  ],
+  "barFits": true,
+  "zoomIn": true
+ },
+ "w430-p604-normal": {
+  "vw": 430,
+  "sw": 430,
+  "pages": [
+   {
+    "left": 40,
+    "right": 390,
+    "w": 350,
+    "h": 558,
+    "hostL": 40,
+    "hostR": 390,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   0,
+   0,
+   0
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w430-p604-focus-z0": {
+  "vw": 430,
+  "sw": 430,
+  "pages": [
+   {
+    "left": 11,
+    "right": 419,
+    "w": 408,
+    "h": 623,
+    "hostL": 11,
+    "hostR": 419,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   35,
+   395,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w430-p604-focus-z1": {
+  "vw": 430,
+  "sw": 430,
+  "pages": [
+   {
+    "left": 11,
+    "right": 419,
+    "w": 408,
+    "h": 631,
+    "hostL": 11,
+    "hostR": 419,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   35,
+   395,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w430-p604-focus-z2": {
+  "vw": 430,
+  "sw": 430,
+  "pages": [
+   {
+    "left": 11,
+    "right": 419,
+    "w": 408,
+    "h": 637,
+    "hostL": 11,
+    "hostR": 419,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   35,
+   395,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": false
+ },
+ "w430-p604-focus-z3": {
+  "vw": 430,
+  "sw": 430,
+  "pages": [
+   {
+    "left": 11,
+    "right": 419,
+    "w": 408,
+    "h": 642,
+    "hostL": 11,
+    "hostR": 419,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   35,
+   395,
+   54
+  ],
+  "barFits": true,
+  "zoomIn": true
+ },
+ "w430-p604-after-exit": {
+  "vw": 430,
+  "sw": 430,
+  "pages": [
+   {
+    "left": 40,
+    "right": 390,
+    "w": 350,
+    "h": 558,
+    "hostL": 40,
+    "hostR": 390,
+    "inScreen": true,
+    "contentInBox": true
+   }
+  ],
+  "bar": [
+   0,
+   0,
+   0
+  ],
+  "barFits": true,
+  "zoomIn": true
+ },
+ "_bad": []
+}
