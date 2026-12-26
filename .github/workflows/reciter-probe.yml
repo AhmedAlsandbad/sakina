@@ -1,6 +1,8 @@
 name: Reciter probe
 on:
   workflow_dispatch:
+  push:
+    branches: ['probe/**']
 permissions:
   contents: write
 jobs:
