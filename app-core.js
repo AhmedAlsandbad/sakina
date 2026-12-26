@@ -213,6 +213,13 @@ function setMeta(it) {
     if (slug) photo = "/reciters/photos/" + slug + ".webp";
   } catch (e) {}
   const sh = $("#sheet"); if (photo) sh.dataset.photo = photo; else delete sh.dataset.photo;
+  /* Player redesign (rows 15, 34): the mini player carries the same reciter photo as the full player, in the same arch;
+     with no photo the small arch stays out, so no letter tile stands in for a face. */
+  try {
+    const cap = $("#capsule"); let ca = cap && cap.querySelector(".cap-art");
+    if (cap && !ca) { ca = document.createElement("span"); ca.className = "cap-art"; ca.setAttribute("aria-hidden", "true"); ca.innerHTML = '<img alt="" width="40" height="48" decoding="async">'; cap.insertBefore(ca, $("#capOpen")); }
+    if (ca) { if (photo) { const im = ca.firstChild; if (im.getAttribute("src") !== photo) im.setAttribute("src", photo); ca.hidden = false; } else ca.hidden = true; }
+  } catch (e) {}
   $("#capTitle").textContent = it.title;
   $("#capSub").textContent = it.sub;
   /* one live sign in the full player: the red "مباشر" badge; the eyebrow keeps the country and a sub that only says "live" is left out */

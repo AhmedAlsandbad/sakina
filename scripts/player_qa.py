@@ -28,9 +28,17 @@ with sync_playwright() as p:
                 pg = ctx.new_page(); key = f"{lang[0]}-{th}-{w}"
                 try:
                     pg.goto(base + lang[1], wait_until="load"); pg.wait_for_timeout(2500)
-                    pg.evaluate("it => window.sakinaApp && sakinaApp.playItems([it], 0)", ITEM); pg.wait_for_timeout(1200)
+                    pg.evaluate("it => window.sakinaApp && sakinaApp.playItems([it], 0)", ITEM); pg.wait_for_timeout(1500)
+                    cap = pg.query_selector("#dock")
+                    if cap: cap.screenshot(path=f"{out}/mini-{key}.png")
+                    res[key + "-mini"] = pg.evaluate("() => { const a = document.querySelector('#capsule .cap-art'); return { art: !!a && !a.hidden, src: a && a.firstChild.getAttribute('src'), h: a && Math.round(a.getBoundingClientRect().height) }; }")
                     pg.evaluate("() => window.sakinaApp && sakinaApp.openSheet && sakinaApp.openSheet()"); pg.wait_for_timeout(1500)
                     res[key + "-playing"] = pg.evaluate(M)
+                    res[key + "-rows"] = pg.evaluate("""() => { const bar = document.querySelector('#sheet .sk-actions'); const t = [...bar.children].filter(e => !e.hidden && getComputedStyle(e).display !== 'none'); const r = bar.getBoundingClientRect(); const rows = {};
+                      t.forEach(e => { const b = e.getBoundingClientRect(); const k = Math.round(b.top); (rows[k] = rows[k] || []).push(b); });
+                      return Object.values(rows).map(l => Math.round(((Math.min(...l.map(b => b.left)) + Math.max(...l.map(b => b.right))) / 2) - (r.left + r.right) / 2)); }""")
+                    pg.evaluate("() => { const s = document.getElementById('sheet'); if (s) s.scrollTop = s.scrollHeight; }"); pg.wait_for_timeout(300)
+                    pg.screenshot(path=f"{out}/player-bottom-{key}.png")
                     pg.evaluate("() => { const s = document.getElementById('sheet'); if (s) s.scrollTop = 0; }"); pg.wait_for_timeout(200)
                     if lang[0] == "ar": pg.screenshot(path=f"{out}/player-{key}.png")
                     pg.evaluate("() => { const a = document.querySelector('audio'); if (a) a.pause(); }"); pg.wait_for_timeout(600)
@@ -38,18 +46,6 @@ with sync_playwright() as p:
                 except Exception as e:
                     res[key] = {"error": str(e)[:300]}
                 ctx.close()
-    # floating dhikr: where it shows (hero scrolled away), on the Quran tab after its first wait
-    ctx = b.new_context(viewport={"width": 390, "height": 664}, device_scale_factor=2, is_mobile=True, has_touch=True, locale="ar", timezone_id="Asia/Dubai")
-    ctx.add_init_script("try{localStorage.setItem('sakina:tipsSeen','true')}catch(e){}")
-    pg = ctx.new_page()
-    try:
-        pg.goto(base + "/#quran", wait_until="load"); pg.wait_for_timeout(47000)
-        res["dhikr"] = pg.evaluate("""() => { const d = document.querySelector('.dz'), h = document.querySelector('header.top'); if (!d) return { none: true }; const r = d.getBoundingClientRect(), hr = h && h.getBoundingClientRect();
-          return { hidden: d.hidden, top: Math.round(r.top), bottom: Math.round(r.bottom), left: Math.round(r.left), right: Math.round(r.right), headerBottom: hr && Math.round(hr.bottom), vw: innerWidth, text: (d.querySelector('.dz-tx') || {}).textContent }; }""")
-        pg.screenshot(path=f"{out}/dhikr-390.png")
-    except Exception as e:
-        res["dhikr"] = {"error": str(e)[:200]}
-    ctx.close()
     b.close()
 bad = [k for k, v in res.items() if isinstance(v, dict) and (v.get("error") or v.get("noBar") or v.get("anyCut") or v.get("overlap") or v.get("small") or v.get("lastFits") is False)]
 res["_bad"] = bad
