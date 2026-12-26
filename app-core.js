@@ -218,7 +218,7 @@ function setMeta(it) {
     $("#heroTitle").textContent = it.title;
     $("#heroSub").textContent = it.sub;
   }
-  document.title = it.title + " | سكينة";
+  /* Audit T-08: the page keeps its own title; the tab shows what plays only while it plays (below). */
   try { sheetDecor(it); } catch (e) {}
   if ("mediaSession" in navigator && !window.__sakinaLockArt) try {
     navigator.mediaSession.metadata = new MediaMetadata({ title: it.title, artist: it.sub, album: "سكينة",
@@ -706,6 +706,12 @@ audio.addEventListener("pause", () => {
   setTimeout(() => { if (P.want && !P.waitNet && navigator.onLine && audio.paused && !audio.ended && audio.readyState >= 2) { P.want = false; clearTimeout(P.stallT); paint("idle"); } }, 400);
 });
 audio.addEventListener("error", () => { if (audio.getAttribute("src")) fail(); });
+/* Audit T-08: the page's own <title> stays (search engines and shares read it); while something plays the tab
+   shows it with a play mark, and the title goes back when it pauses or stops. Restoring the last item at start-up
+   no longer changes the title. */
+const PAGE_TITLE = document.title;
+audio.addEventListener("playing", () => { if (P.cur && P.cur.title) document.title = "▶ " + P.cur.title + " | سكينة"; });
+["pause", "ended", "emptied"].forEach(ev => audio.addEventListener(ev, () => { if (document.title !== PAGE_TITLE) document.title = PAGE_TITLE; }));
 audio.addEventListener("ended", () => {
   if (P.cur && P.cur.kind === "file") store.del("pos:" + P.cur.url);
   if (P.sleepAtEnd) { P.sleepAtEnd = false; setSleep(0); P.want = false; paint("idle"); toast("انتهى مؤقت النوم"); return; }

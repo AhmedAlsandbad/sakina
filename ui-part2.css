@@ -3735,3 +3735,10 @@ html body #ayahDay .ayah-day-acts>.ayah-mode-note{grid-column:1/-1!important;min
 html body #ayahDay .ayah-day-acts>.ayah-mode-note[hidden]{display:none!important}
 /* the prayer tab's own card already says what the small next-prayer pill says, so the pill rests on this tab */
 html body main:has(#v-prayer:not([hidden])) :is(#prayerBar,#nextChip){display:none!important}
+/* Audit T-01 (English header on phones): the header never runs wider than the screen. Below 600px the
+   «Open player» chip rests (the bottom bar opens the player); the icons keep 44px and the logo may shrink. */
+@media (max-width:599px){html[lang="en"] header.top .hd>.chip.primary{display:none!important}}
+html[lang="en"] header.top .wrap{min-width:0}
+html[lang="en"] header.top .hd{min-width:0;flex-wrap:nowrap}
+html[lang="en"] header.top .hd .icon-btn{flex:0 0 44px}
+html[lang="en"] header.top .logo{min-width:0;overflow:hidden}

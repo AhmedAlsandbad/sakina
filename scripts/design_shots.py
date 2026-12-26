@@ -94,5 +94,16 @@ with sync_playwright() as p:
     except Exception as e:
         res["player"] = {"error": str(e)[:300]}
     ctx.close()
+    # Audit T-01/T-02: English pages on phones: nothing wider than the screen, the prayer row clear of the bottom bar
+    EM = r"""() => { const R = e => { if (!e) return null; const r = e.getBoundingClientRect(); return {t: Math.round(r.top), b: Math.round(r.bottom), l: Math.round(r.left), r: Math.round(r.right)}; };
+      const hd = [...document.querySelectorAll('header.top .wrap > *, header.top .hd > *')].filter(e => e.offsetParent).map(e => ({ el: (e.id || e.className || e.tagName).toString().slice(0, 24), ...R(e) }));
+      const wide = [...document.querySelectorAll('body *')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > innerWidth + 1 || r.left < -1) && getComputedStyle(e).position !== 'fixed'; }).slice(0, 6).map(e => (e.id || e.className || e.tagName).toString().slice(0, 30));
+      const dock = document.querySelector('.dock, #dock, nav.tabs-bottom'), hp = document.querySelector('#hubPrayers');
+      return { sw: document.documentElement.scrollWidth, vw: innerWidth, over: document.documentElement.scrollWidth > innerWidth, wide, hd, dock: R(dock), prayers: R(hp), gap: dock && hp ? Math.round(dock.getBoundingClientRect().top - hp.getBoundingClientRect().bottom) : null }; }"""
+    for url in ("/en/", "/en/surahs/", "/en/reciters/", "/en/quran/", "/en/radio/", "/en/adhkar/morning/", "/en/prayer-times/dubai/", "/"):
+        for w in (320, 360, 390, 414):
+            shot("enm" + url.replace("/", "_") + str(w), url, TIMES["morn"], "light", w=w, h=844, fn=EM, locale="en" if url.startswith("/en") else "ar")
+    shot("enm_en_390x667", "/en/", TIMES["morn"], "light", w=390, h=667, fn=EM, locale="en")
+    shot("enm_ar_390x667", "/", TIMES["morn"], "light", w=390, h=667, fn=EM)
     b.close()
 json.dump(res, open(f"{out}/design.json", "w"), indent=1, ensure_ascii=False)
