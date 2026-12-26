@@ -4554,3 +4554,6 @@ html.rm-page .rm-juz[aria-pressed="true"] .rm-l{color:inherit!important;opacity:
 
 /* Bottom bar on inner pages (row 23): solid, so the page's text no longer shows through the tabs. */
 html body:has(main.seo) .tabs-bottom{background:var(--panel)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 -1px 0 var(--rule),0 -8px 24px -16px rgba(0,0,0,.35)}
+/* Shelf titles («قرّاء الرعيل الأول», «كبار القرّاء», calm shelf) join the one heading face (El Messiri); an older rule
+   forced Amiri on them. */
+html body #v-quran .rec-shelf>.group-h,html body #v-quran #calmShelf>.group-h{font-family:var(--f-display2)!important}
