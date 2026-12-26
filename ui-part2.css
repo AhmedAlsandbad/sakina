@@ -4571,3 +4571,99 @@ html body #v-quran .rec-cell>.rec-card>small{margin-top:2px!important}
    station keep a readable line length. */
 @media (max-width:379px){html body #onAir{flex-wrap:wrap}html body #onAir .oa-copy{flex:1 1 0;min-width:0}html body #onAir .oa-go{flex:1 0 100%;order:9}}
 html body #onAir .oa-till{white-space:nowrap}
+html.read-focus #v-quran>*:not(#qReading),html.read-focus #qReading>*:not(.reading-layout):not(#mxTop):not(#mxBot):not(#mxSheet):not(#ayahBar){display:none!important}
+/* ===== Mushaf full screen and ayah bar (Dec 26, his ask: a professional mushaf with its options inside) ===== */
+html.read-focus #qReading{position:fixed!important;inset:0!important;z-index:70;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  background:var(--rp-bg)!important;padding:calc(env(safe-area-inset-top,0px) + 6px) 0 calc(env(safe-area-inset-bottom,0px) + 6px)!important;margin:0!important}
+html.read-focus,html.read-focus body{overflow:hidden!important}
+html.read-focus #qReading .mushaf-page{padding:0 4px!important}
+html.read-focus #qReading .mushaf-spread{align-items:start}
+html.read-focus #qReading .mushaf-sheet{position:relative;padding:4px!important}
+html.read-focus #qReading .mushaf-art{max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 40px)!important;height:auto}
+html.read-focus #qReading .mushaf-number{display:none}
+/* bars over the page; hidden until a tap on an empty part */
+.mx-top,.mx-bot{position:fixed;left:0;right:0;z-index:72;background:color-mix(in srgb,var(--rp-bg,var(--panel)) 90%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);color:var(--ink)}
+.mx-top[hidden],.mx-bot[hidden]{display:none!important}
+.mx-top{top:0;display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 4px) 8px 4px;border-bottom:1px solid var(--rp-frame,var(--rule))}
+.mx-bot{bottom:0;display:flex;flex-direction:column;gap:4px;padding:8px 10px calc(env(safe-area-inset-bottom,0px) + 4px);border-top:1px solid var(--rp-frame,var(--rule))}
+html:not(.mx-ui) .mx-top{transform:translateY(-105%);opacity:0;pointer-events:none}
+html:not(.mx-ui) .mx-bot{transform:translateY(105%);opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) :is(.mx-top,.mx-bot){transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .25s ease}}
+.mx-ic{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}
+.mx-ic:focus-visible,.mx-tools button:focus-visible,.ayah-bar button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.mx-title{flex:1;min-width:0;text-align:center;line-height:1.35}
+.mx-title b{display:block;font-size:1rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mx-title small{display:block;font-size:.8125rem;color:var(--dim);font-variant-numeric:tabular-nums}
+.mx-top::after{content:"";flex:none;width:44px}
+.mx-top:has(#mxFs:not([hidden]))::after{display:none}
+.mx-slide{display:flex;align-items:center;gap:10px;padding:0 4px}
+.mx-slide input{flex:1;min-width:0;height:28px;accent-color:var(--gold);direction:rtl;margin:0}
+.mx-slide output{min-width:3.2ch;text-align:center;font-size:.8125rem;color:var(--dim);font-variant-numeric:tabular-nums}
+.mx-tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.mx-tools button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;padding:4px 2px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:inherit;font-size:.75rem;cursor:pointer}
+.mx-tools button svg{color:var(--gold)}
+.mx-tools button:active{background:color-mix(in srgb,var(--gold) 14%,transparent)}
+/* sheets (index, look, more) */
+.mx-sheet{position:fixed;left:0;right:0;bottom:0;z-index:74;max-height:min(76dvh,640px);display:flex;flex-direction:column;margin:0 auto;max-width:640px;
+  background:var(--panel);color:var(--ink);border-radius:20px 20px 0 0;border:1px solid var(--rule);border-bottom:0;box-shadow:0 -18px 40px -20px rgba(0,0,0,.45);padding-bottom:env(safe-area-inset-bottom,0px)}
+.mx-sheet[hidden]{display:none}
+.mx-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 8px 4px 8px;padding-inline-start:16px;border-bottom:1px solid color-mix(in srgb,var(--rule) 70%,transparent)}
+.mx-sheet-head b{font-size:1rem}
+.mx-sheet-body{overflow-y:auto;padding:12px 16px 16px;overscroll-behavior:contain}
+@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .mx-sheet:not([hidden]){animation:mxUp .3s cubic-bezier(.2,.8,.2,1) both}}
+@keyframes mxUp{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.mx-tabs,.mx-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--ink) 6%,transparent);margin-bottom:12px}
+.mx-tabs button,.mx-seg button{min-height:40px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-size:.875rem;cursor:pointer}
+.mx-tabs [aria-selected="true"],.mx-seg [aria-pressed="true"]{background:var(--panel-2,var(--panel));box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:700}
+.mx-list{display:flex;flex-direction:column}
+.mx-list button{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:8px;min-height:48px;padding:4px;border:0;border-bottom:1px solid color-mix(in srgb,var(--rule) 60%,transparent);background:transparent;color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.mx-list button[aria-current="true"]{background:color-mix(in srgb,var(--gold) 12%,transparent);border-radius:10px}
+.mx-list .mx-n{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--gold);font-size:.8125rem;font-variant-numeric:tabular-nums}
+.mx-list b{font-weight:600}.mx-list small,.mx-grid small{color:var(--dim);font-size:.8125rem;font-variant-numeric:tabular-nums}
+.mx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mx-grid button{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:60px;padding:8px 4px;border:1px solid var(--rule);border-radius:14px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.mx-pageform{display:grid;gap:10px}.mx-pageform input{min-height:48px;font:inherit;font-size:1.125rem;text-align:center;border-radius:12px;border:1px solid var(--rule);background:var(--panel-2,var(--panel));color:var(--ink)}
+.mx-note{margin:0 0 12px;color:var(--dim);font-size:.875rem;line-height:1.7}
+.mx-wide{display:flex;justify-content:center;min-height:44px;align-items:center;text-decoration:none}
+.mx-menu{display:flex;flex-direction:column;gap:4px}
+.mx-menu button{min-height:48px;padding:0 12px;border:0;border-radius:12px;background:color-mix(in srgb,var(--ink) 4%,transparent);color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.mx-menu button[aria-pressed="true"]{color:var(--gold);font-weight:700}
+/* ribbon on the page that holds it */
+#qReading .mushaf-sheet.has-ribbon::after{content:"";position:absolute;top:-2px;inset-inline-end:14px;width:12px;height:34px;background:linear-gradient(#2f6b4f,#1f4d38);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);box-shadow:0 2px 4px rgba(0,0,0,.25);z-index:2;pointer-events:none}
+#qReading .ayahPolygon.is-stop{fill:#c9a24f;fill-opacity:.16}
+/* the ayah bar */
+.ayah-bar{position:fixed;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);z-index:75;max-width:560px;margin:0 auto;padding:8px 8px 6px;border-radius:20px;
+  background:color-mix(in srgb,var(--panel) 96%,transparent);border:1px solid var(--rule);box-shadow:0 14px 34px -14px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink)}
+.ayah-bar[hidden]{display:none}
+.ab-ref{display:block;text-align:center;font-size:.8125rem;font-weight:600;color:var(--gold);margin:0 0 4px}
+.ab-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+.ab-row button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;min-height:56px;padding:6px 2px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:inherit;font-size:.6875rem;line-height:1.2;text-align:center;cursor:pointer}
+.ab-row button svg{color:var(--gold);flex:none}
+.ab-row button:active{background:color-mix(in srgb,var(--gold) 14%,transparent)}
+@media (max-width:359px){.ab-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .ayah-bar:not([hidden]){animation:mxUp .26s cubic-bezier(.2,.8,.2,1) both}}
+/* the tafsir as a clean sheet: the ayah, the tafsir, the source and close (phones, and always in full screen) */
+@media (max-width:899px){
+  #tafsirPanel.tafsir-panel{display:none}
+  #tafsirPanel.tafsir-panel.tafsir-open{display:block}
+}
+:is(html.read-focus,html:has(#v-quran:not([hidden]))) #tafsirPanel.tafsir-open{position:fixed!important;left:0;right:0;bottom:0;top:auto!important;z-index:76;max-width:640px;margin:0 auto!important;max-height:min(78dvh,640px);overflow-y:auto;overscroll-behavior:contain;
+  border-radius:20px 20px 0 0!important;border:1px solid var(--rule);border-bottom:0;background:var(--panel)!important;box-shadow:0 -18px 40px -20px rgba(0,0,0,.5);padding:0 16px calc(env(safe-area-inset-bottom,0px) + 16px)!important}
+@media (min-width:900px){html:not(.read-focus) #tafsirPanel.tafsir-open{position:sticky!important;left:auto;right:auto;bottom:auto;top:calc(var(--header-h,64px) + 12px)!important;max-height:calc(100dvh - var(--header-h,64px) - 24px);border-radius:16px!important;border-bottom:1px solid var(--rule);box-shadow:none;z-index:auto;margin:0!important}}
+#tafsirPanel .tp-ref{position:sticky;top:0;z-index:1;margin:0;padding:14px 52px 8px 0;padding-inline:0 52px;background:var(--panel);font-weight:700;color:var(--gold);font-size:.9375rem}
+#tafsirPanel.tafsir-open #tafsirClose{position:sticky;top:8px;float:inline-end;z-index:2;margin:6px 0 0;min-width:44px;min-height:40px}
+#tafsirPanel[data-mode="words"] :is(#tafsirText,.tafsir-books,h3,small[hidden],small:not(.wbw-src)){display:none!important}
+#tafsirPanel[data-mode="words"] .tp-ref::after{content:" · كلمة بكلمة";color:var(--dim);font-weight:500}
+html.read-focus .dz,html.read-focus .ayah-bar~.dz{display:none!important}
+/* normal view: the page comes up; one compact surah row with equal previous/next and a clear full-screen button */
+#v-quran.q-reading{display:flex;flex-direction:column}
+#v-quran.q-reading>*{order:2}
+#v-quran.q-reading>.sh{order:0}
+#v-quran.q-reading>#qReading{order:1}
+#qReading .reading-controls{display:grid!important;grid-template-columns:minmax(0,1fr) 44px 44px auto;gap:8px;align-items:center;margin:0 0 12px}
+#qReading .reading-controls label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#qReading .reading-controls select{min-height:44px;width:100%}
+#qReading .reading-controls :is(#readingPrev,#readingNext){min-width:44px;width:44px;min-height:44px;padding:0!important;justify-content:center;font-size:1.2rem;flex:none!important}
+#qReading .reading-controls .rc-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#qReading .reading-controls #readFocus{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px!important;background:var(--gold)!important;color:var(--gold-ink,#fff)!important;border-color:transparent!important;font-weight:700;flex:none!important}
+#qReading .reading-controls #readFocus svg{width:18px;height:18px}

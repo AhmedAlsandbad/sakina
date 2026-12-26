@@ -954,23 +954,13 @@
   })();
   tools.ayahImage = AyahImage.open;
 
-  /* Ayah actions under the tafsir in «قراءة وتفسير». */
-  document.addEventListener("sakina:ayahselect", function (e) {
-    var d = e.detail || {}, panel = $("#tafsirPanel"); if (!panel || !(d.surah >= 1) || !(d.ayah >= 1)) return;
-    var bar = $(".st-tafsir-acts", panel);
-    if (!bar) {
-      bar = html("div", "st-tafsir-acts qs-acts");
-      bar.innerHTML = '<button type="button" class="chip" data-act="words" aria-expanded="false">كلمة بكلمة</button><button type="button" class="chip" data-act="listen">استمع من هنا</button><button type="button" class="chip" data-act="memo">كرّر للحفظ</button><button type="button" class="chip" data-act="share">صورة للمشاركة</button>';
-      var txt = $("#tafsirText", panel); panel.insertBefore(bar, txt ? txt.nextSibling : null);
-      bar.addEventListener("click", function (ev) {
-        var b = ev.target.closest("[data-act]"); if (!b) return;
-        if (b.dataset.act === "words") { Words.toggle(panel, b, +bar.dataset.s, +bar.dataset.a); return; }
-        ayahAction(b.dataset.act, +bar.dataset.s, +bar.dataset.a);
-      });
-    }
-    bar.dataset.s = d.surah; bar.dataset.a = d.ayah;
-    Words.close(panel);
-  });
+  /* Dec 26: the ayah actions moved out from under the tafsir into the mushaf's own ayah bar (app-core.js);
+     the word-by-word box opens in the same sheet as the tafsir. */
+  tools.wordsInto = function (panel, s, a) {
+    var anchor = $(".tp-words-anchor", panel);
+    if (!anchor) { anchor = html("div", "tp-words-anchor"); anchor.innerHTML = '<button type="button" data-act="words" hidden></button>'; var txt = $("#tafsirText", panel); panel.insertBefore(anchor, txt ? txt : null); }
+    Words.close(panel); Words.toggle(panel, anchor.querySelector("button"), s, a);
+  };
 
   /* Word by word (Quran.com API): tap a word to hear it (audio.qurancdn.com)
      and see how it is read in Latin letters and its meaning in English.
