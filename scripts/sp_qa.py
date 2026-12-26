@@ -15,6 +15,7 @@ INNER = r"""() => { const R = e => e.getBoundingClientRect(); const res = {};
   const lbl = [...document.querySelectorAll('.tb-label,.quiz-label')].slice(0, 2).map(l => { const p = l.previousElementSibling, n = l.nextElementSibling; return [p ? Math.round(R(l).top - R(p).bottom) : null, n ? Math.round(R(n).top - R(l).bottom) : null]; }); res.labels = lbl;
   const pl = [...document.querySelectorAll('.seo-content p')].filter(p => p.querySelectorAll('a').length >= 1 && p.textContent.length > 80).slice(0, 1).map(p => { const rs = [...p.getClientRects()]; const lines = []; const rg = document.createRange(); rg.selectNodeContents(p); const rr = [...rg.getClientRects()].map(x => Math.round(x.top)); return [...new Set(rr)].sort((a, b) => a - b); });
   res.paraLines = pl[0] ? pl[0].slice(1).map((t, i) => t - pl[0][i]).filter(d => d > 3) : null;
+  const b0 = document.querySelector('.seo-share .seo-share-btn'); if (b0) { const cs = getComputedStyle(b0); res.btnCs = [cs.display, cs.flexGrow, cs.minHeight, cs.height, cs.paddingTop, cs.fontSize, getComputedStyle(b0.parentElement).flexWrap, [...document.styleSheets].map(x => (x.href || 'inline').slice(-40))]; }
   res.overflowX = document.documentElement.scrollWidth > innerWidth + 1;
   return res; }"""
 pages = ["/", "/surahs/al-kahf/", "/reciters/abdulbasit-abdulsamad/", "/ruqyah/", "/tasbih/", "/memorization-quiz/", "/about/", "/why-sakina/", "/radio/", "/prayer-times/dubai/", "/adhkar/evening/"]
