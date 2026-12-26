@@ -245,17 +245,45 @@
     render(false);
   });
 
+  /* A plan that always finishes (his audit, Dec 26): a juz a day leaves the last juz unread when the
+     month is 29 days, so the wird is counted in mushaf pages spread over 29 days (604 pages, or 1208
+     for two khatmas), and the 30th day, when it comes, is for review or catching up. */
+  const PAGES = 604, DAYS = 29;
+  const JUZ_LEN = JUZ_PAGE.map((p, i) => (JUZ_PAGE[i + 1] || PAGES + 1) - p);
+  const wrapPg = x => ((x - 1) % PAGES) + 1;
+  const cut = (d, plan) => Math.round(d * PAGES * plan / DAYS);
+  const perDay = plan => Math.round(PAGES * plan / DAYS);
+  const juzOf = pg => { let j = 0; while (j < 29 && JUZ_PAGE[j + 1] <= pg) j++; return j + 1; };
   function renderToday() {
     if (!today) return;
     const inRamadan = hijri && hijri.month && +hijri.month.number === 9;
     if (!inRamadan) {
-      today.textContent = EN ? (st.plan === 2 ? "Plan: two juz a day, finishing twice in the month." : "Plan: a juz a day, finishing once in the month.") : (st.plan === 2 ? "الخطة: جزءان كل يوم، فتختم مرتين في الشهر." : "الخطة: جزء كل يوم، فتختم مرة في الشهر.");
+      const n = perDay(st.plan);
+      today.textContent = EN
+        ? `Plan: about ${n} pages a day for 29 days, so the ${st.plan === 2 ? "two khatmas finish" : "khatma finishes"} even if the month has 29 days; a 30th day is for review.`
+        : `الخطة: نحو ${ar(n)} صفحة كل يوم لمدة ٢٩ يومًا، فت${st.plan === 2 ? "كتمل الختمتان" : "كتمل الختمة"} ولو كان الشهر ٢٩ يومًا، ويبقى اليوم الثلاثون للمراجعة.`;
+      grid && grid.querySelectorAll(".rm-juz").forEach(b => b.classList.remove("rm-due"));
       return;
     }
     const day = Math.min(30, Math.max(1, +hijri.day || 1));
-    const juz = st.plan === 2 ? [((2 * day - 2) % 30) + 1, ((2 * day - 1) % 30) + 1] : [day];
-    today.textContent = EN ? `Day ${day} of Ramadan: your wird is ${juz.length > 1 ? "juz " + juz.join(" and ") : "juz " + juz[0]}.` : `اليوم ${ar(day)} رمضان: وِردك ${juz.length > 1 ? "الجزءان " + juz.map(ar).join(" و") : "الجزء " + ar(juz[0])}.`;
-    grid && grid.querySelectorAll(".rm-juz").forEach(b => b.classList.toggle("rm-due", juz.includes(+b.dataset.juz)));
+    if (day > DAYS) {
+      today.textContent = EN ? "Day 30 of Ramadan: a day to review, or to catch up on what you missed." : "اليوم الثلاثون من رمضان: يوم للمراجعة، أو لتعويض ما فاتك.";
+      grid && grid.querySelectorAll(".rm-juz").forEach(b => b.classList.remove("rm-due"));
+      return;
+    }
+    const a = cut(day - 1, st.plan) + 1, b = cut(day, st.plan), from = wrapPg(a), to = wrapPg(b);
+    const due = new Set(); for (let x = a; x <= b; x++) due.add(juzOf(wrapPg(x)));
+    let t = EN ? `Day ${day} of Ramadan: your wird is pages ${from} to ${to} (${b - a + 1} pages).`
+      : `اليوم ${ar(day)} رمضان: وِردك من صفحة ${ar(from)} إلى صفحة ${ar(to)} (${ar(b - a + 1)} صفحة).`;
+    /* an early word when the ticked juz fall behind the plan, with what keeps the goal in reach */
+    const read = Math.min(st.plan, st.round) * PAGES + st.done.reduce((s, j) => s + JUZ_LEN[j - 1], 0);
+    const expected = cut(day - 1, st.plan);
+    if (read + perDay(st.plan) <= expected) {
+      const need = Math.ceil((PAGES * st.plan - read) / (DAYS - day + 1));
+      t += EN ? ` You're behind the plan; about ${need} pages a day from today keeps it on time.` : ` أنت متأخر عن الخطة، ولتكملها في موعدها اقرأ نحو ${ar(need)} صفحة يوميًا من اليوم.`;
+    }
+    today.textContent = t;
+    grid && grid.querySelectorAll(".rm-juz").forEach(el => el.classList.toggle("rm-due", due.has(+el.dataset.juz)));
   }
 
   function render(finished) {

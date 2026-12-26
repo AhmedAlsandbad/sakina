@@ -1,5 +1,5 @@
 // Sakina Quran service worker: app shell, Web Push and reminder checks.
-const V = "sakina-bba73c16";
+const V = "sakina-7546ef6f";
 // Runtime and font caches keep their names across releases so a deploy does not wipe them.
 const RT = "sakina-rt";
 const RT_MAX = 150;
@@ -15,17 +15,17 @@ const SHELL = [
   "/",
   "/offline.html",
   "/app.bundle.css?v=74fa2ba2",
-  "/seo.bundle.css?v=5eb6e992",
-  "/ui-part2.css?v=c7703ca5",
+  "/seo.bundle.css?v=b491a8f2",
+  "/ui-part2.css?v=37ca1d2b",
   "/data.js?v=6f34d5f1",
-  "/app.js?v=0d89f5f9",
-  "/app-core.js?v=447a8e15",
-  "/app-loader.js?v=71734e67",
-  "/seo.js?v=5f270d50",
-  "/seo-core.js?v=cc84228d",
-  "/analytics.js?v=11a73d1b", "/appearance.js?v=96486945",
+  "/app.js?v=505e859d",
+  "/app-core.js?v=3ce711c8",
+  "/app-loader.js?v=5f407466",
+  "/seo.js?v=23b7bb2c",
+  "/seo-core.js?v=bd7b860a",
+  "/analytics.js?v=4175447a", "/appearance.js?v=96486945",
   "/pwa.js?v=9d835665",
-  "/reminders.js?v=72c7dd6a",
+  "/reminders.js?v=ea31d00f",
   "/push-config.js?v=15781e39",
   "/fonts/readex-pro-400-arabic.woff2?v=60d93182",
   "/fonts/aref-ruqaa-700-arabic-subset.woff2?v=e5b682b4",
@@ -48,7 +48,7 @@ const SHELL = [
 // logged, install still succeeds, and the runtime cache fills the gap on next use.
 const CRITICAL_PATHS = new Set([
   "/", "/offline.html",
-  "/app.bundle.css", "/seo.bundle.css",
+  "/app.bundle.css", "/ui-part2.css", "/seo.bundle.css",
   "/data.js", "/app.js", "/app-core.js", "/app-loader.js",
   "/seo.js", "/seo-core.js"
 ]);
@@ -143,8 +143,11 @@ self.addEventListener("fetch", event => {
           return response;
         })
         .catch(async () => {
+          /* The app itself with extra parameters (/?station=…, /#…, /index.html) opens from the
+             cached app shell when offline; the page keeps its own URL, so the parameters still
+             apply, and the app shows that live radio needs a connection. */
           const cached = await caches.match(request)
-            || (url.pathname === "/index.html" ? await caches.match("/") : undefined);
+            || ((url.pathname === "/" || url.pathname === "/index.html") ? await caches.match("/") : undefined);
           return cached || caches.match("/offline.html");
         })
     );

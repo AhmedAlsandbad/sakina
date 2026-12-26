@@ -34,6 +34,7 @@ there is never a half-loaded cascade. --check also enforces CRITICAL_BUDGET_BYTE
 from __future__ import annotations
 
 import hashlib
+import os
 import re
 import re
 import sys
@@ -55,7 +56,7 @@ SEO_RUNTIME_JS = ["seo.js", "seo-core.js", "prayer-page.js", "ramadan.js", "pwa.
 # 46.2KB (from 69.1KB); headroom is small on purpose so regrowth is a
 # deliberate decision.
 # +400 (Dec 2026) for the next-prayer bar, which is above the fold on every view.
-CRITICAL_BUDGET_BYTES = 47900
+CRITICAL_BUDGET_BYTES = 72000
 CRIT_RE = re.compile(r'<style id="sakina-critical">/\* critical css for (?P<name>[\w.-]+)@(?P<h>[0-9a-f]{8}) \*/.*?</style>', re.S)
 
 
@@ -784,8 +785,18 @@ def extract_critical() -> str:
 
             def open_page(w, h, dpr, mobile):
                 ctx = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=dpr, is_mobile=mobile,
-                                          has_touch=mobile, user_agent=MOBILE_UA if mobile else None, service_workers="block")
-                ctx.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
+                                          has_touch=mobile, user_agent=MOBILE_UA if mobile else None, service_workers="block", bypass_csp=True)
+                def route(r):
+                    u = r.request.url
+                    if not u.startswith(base): return r.abort()
+                    # Release v1: ui-part2.css is deferred with the bundle, so its first-screen rules
+                    # (the full-bleed sky, the calm search, the cards) must be in the critical CSS too,
+                    # or the first paint shows an older layout that then jumps.
+                    if "/app.bundle.css" in u and os.environ.get("CRIT_WITH_PART2", "1") == "1":
+                        body = (ROOT / BUNDLE).read_text(encoding="utf-8") + "\n" + (ROOT / "ui-part2.css").read_text(encoding="utf-8")
+                        return r.fulfill(status=200, content_type="text/css", body=body)
+                    return r.continue_()
+                ctx.route("**/*", route)
                 return ctx, ctx.new_page()
 
             for (w, h, dpr, mobile) in VARIANTS:

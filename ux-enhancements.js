@@ -145,12 +145,20 @@
     if (!box) {
       box = document.createElement("details"); box.id = "sakinaHistory"; box.className = "sakina-history";
       box.innerHTML = `<summary>الاستماع الأخير</summary><div class="sakina-history-list"></div>`;
+      /* open by default: the last three listens are in view under the controls, not behind a closed title */
+      box.open = true;
       sheet.appendChild(box);
     }
-    const list = read("history", []);
-    const body = box.querySelector(".sakina-history-list"); body.textContent = "";
     const now = playerNow();
-    list.slice(0, 5).forEach(item => {
+    /* what is playing now is already on screen above, so the list shows the ones before it */
+    /* matched by key, else by address, else by title and line, so an older saved entry of the same station or surah is left out too */
+    const same = (a, b) => !!(a && b) && ((a.key && b.key) ? a.key === b.key : (a.url && b.url) ? a.url.split("?")[0] === b.url.split("?")[0] : (a.title === b.title && (a.sub || "") === (b.sub || "")));
+    const seen = new Set();
+    const list = read("history", []).filter(item => {
+      if (now.item && (same(item, now.item) || (item.title && item.title === now.item.title && (item.sub || "") === (now.item.sub || "")))) return false;
+      const id = (item.title || "") + "|" + (item.sub || ""); if (seen.has(id)) return false; seen.add(id); return true; });
+    const body = box.querySelector(".sakina-history-list"); body.textContent = "";
+    list.slice(0, 3).forEach(item => {
       const b = document.createElement("button"); b.type = "button"; b.className = "sakina-history-item";
       const mine = !!(now.item && item.key && now.item.key === item.key);
       const playing = mine && now.playing;
@@ -304,7 +312,7 @@
     const box = document.createElement("div"); box.id = "sakinaUpdatePrompt"; box.className = "sakina-ux-update";
     box.setAttribute("role", "region");
     box.setAttribute("aria-label", "تحديث سكينة");
-    box.innerHTML = `<b>تحديث جاهز</b><div class="sakina-ux-update-actions"><button class="primary" type="button">حدّث دلوقتي</button><button class="secondary" type="button">بعدين</button></div>`;
+    box.innerHTML = `<b>نسخة جديدة جاهزة</b><div class="sakina-ux-update-actions"><button class="primary" type="button">حدِّث الآن</button><button class="secondary" type="button">لاحقًا</button></div>`;
     const [yes, no] = box.querySelectorAll("button");
     yes.addEventListener("click", () => { reloadOnControllerChange = true; markUpdated(); if (reg && reg.waiting) reg.waiting.postMessage({ type: "SKIP_WAITING" }); else location.reload(); });
     no.addEventListener("click", () => box.remove());

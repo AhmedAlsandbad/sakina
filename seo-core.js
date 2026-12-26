@@ -303,14 +303,14 @@
 
   if (/^\/(en\/)?prayer-times\//.test(location.pathname) && document.getElementById("status") && document.getElementById("times")) {
     const s = document.createElement("script");
-    s.src = "/prayer-page.js?v=c27f1fec";
+    s.src = "/prayer-page.js?v=36c5c1cc";
     s.defer = true;
     document.head.appendChild(s);
   }
 
   if (/^\/ramadan\/?$/.test(location.pathname) && document.getElementById("ramadanApp")) {
     const s = document.createElement("script");
-    s.src = "/ramadan.js?v=2211186e";
+    s.src = "/ramadan.js?v=8cc6c9b7";
     s.defer = true;
     document.head.appendChild(s);
     const c = document.createElement("script");
@@ -903,7 +903,7 @@
             tafsirMem[surahNum + ":" + x.numberInSurah] = x.text; });
           st.textContent = "";
           track("surah_tafsir_open");
-        }).catch(() => { loaded = false; st.innerHTML = 'تعذّر تحميل التفسير دلوقتي. <button type="button" class="link-btn" data-taf-retry>حاول تاني</button>';
+        }).catch(() => { loaded = false; st.innerHTML = 'تعذّر تحميل التفسير الآن. <button type="button" class="link-btn" data-taf-retry>أعد المحاولة</button>';
           const rb = st.querySelector("[data-taf-retry]"); if (rb) rb.onclick = loadTafsir; });
       };
       tafBox.addEventListener("toggle", loadTafsir);
@@ -935,7 +935,7 @@
   })();
 
   /* Listening inside the text + reading mode (Dec 24, his PDF). */
-  if (document.querySelector(".surah-page")) { const t = document.createElement("script"); t.src = "/surah-listen.js?v=65a23a49"; t.async = true; document.head.appendChild(t); }
+  if (document.querySelector(".surah-page")) { const t = document.createElement("script"); t.src = "/surah-listen.js?v=a19f7db9"; t.async = true; document.head.appendChild(t); }
 
   /* Font size for the surah text: A− / A+ in five steps, remembered on the
      device (sakina:surahScale) for every surah page. */
@@ -947,7 +947,7 @@
     try { const v = +JSON.parse(localStorage.getItem("sakina:surahScale") || "1"); const k = STEPS.indexOf(v); if (k >= 0) i = k; } catch (e) {}
     const bar = document.createElement("div");
     bar.className = "surah-size"; bar.setAttribute("role", "group"); bar.setAttribute("aria-label", L("حجم خط الآيات", "Verse text size"));
-    bar.innerHTML = '<span>' + L("حجم الخط", "Text size") + '</span><button type="button" data-size="-1" aria-label="' + L("تصغير الخط", "Smaller text") + '">' + L("أ−", "A−") + '</button><button type="button" data-size="1" aria-label="' + L("تكبير الخط", "Larger text") + '">' + L("أ+", "A+") + '</button>';
+    bar.innerHTML = '<span>' + L("حجم الخط", "Text size") + '</span><button type="button" data-size="-1" aria-label="' + L("تصغير الخط", "Smaller text") + '"><span aria-hidden="true">' + L("أ−", "A−") + '</span></button><button type="button" data-size="1" aria-label="' + L("تكبير الخط", "Larger text") + '"><span aria-hidden="true">' + L("أ+", "A+") + '</span></button>';
     page.before(bar);
     const paint = () => {
       page.style.setProperty("--surah-scale", STEPS[i]);
@@ -1095,4 +1095,31 @@
   new MutationObserver(fit).observe(d, { attributes: true, attributeFilter: ["class", "hidden", "style"] });
   addEventListener("resize", fit, { passive: true });
   fit();
+})();
+/* «أبلغ عن خطأ» (audit part 3, §34): a quiet link at the end of each content page.
+   It opens the contact page with this page's address ready to copy; no form, no server. */
+(function reportMistake() {
+  var EN = document.documentElement.lang === "en", path = location.pathname;
+  var isContact = /^\/(en\/)?contact\/?$/.test(path);
+  if (!isContact) {
+    var foot = document.querySelector("body > footer, footer"); if (!foot || document.getElementById("reportMistake")) return;
+    var p = document.createElement("p"); p.id = "reportMistake"; p.className = "report-mistake";
+    var a = document.createElement("a"); a.href = (EN ? "/en/contact/" : "/contact/") + "?page=" + encodeURIComponent(path + location.hash);
+    a.textContent = EN ? "Report a mistake on this page" : "أبلغ عن خطأ في هذه الصفحة";
+    p.appendChild(a); foot.parentNode.insertBefore(p, foot); return;
+  }
+  var page = new URLSearchParams(location.search).get("page");
+  if (!page || !/^\/[^\s<>"']*$/.test(page) || page.indexOf("//") === 0) return;
+  var main = document.querySelector("main h1"); if (!main) return;
+  var url = "https://sakinaquran.net" + page;
+  var msg = (EN ? "Note about Sakina Quran\nPage: " : "ملاحظة على سكينة قرآن\nالصفحة: ") + url + (EN ? "\nWhat is wrong: " : "\nالخطأ: ");
+  var box = document.createElement("div"); box.className = "report-box"; box.setAttribute("role", "region");
+  box.setAttribute("aria-label", EN ? "Your report" : "بلاغك");
+  var t = document.createElement("p"); t.textContent = EN ? "Copy this text, add what you noticed, and send it through any account below." : "انسخ هذا النص وأضف ما لاحظته، ثم أرسله عبر أي حساب من الحسابات بالأسفل.";
+  var pre = document.createElement("pre"); pre.textContent = msg; pre.dir = "auto";
+  var b = document.createElement("button"); b.type = "button"; b.className = "report-copy"; b.textContent = EN ? "Copy the report" : "نسخ نص البلاغ";
+  b.onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(msg) : Promise.reject()).then(function () { b.textContent = EN ? "Copied" : "تم النسخ"; }, function () {
+    var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }); };
+  box.appendChild(t); box.appendChild(pre); box.appendChild(b);
+  main.parentNode.insertBefore(box, main.nextSibling);
 })();

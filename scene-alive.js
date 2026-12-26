@@ -78,7 +78,9 @@
       return part.split(/(\s+)/).map(function (w) { return /^\s*$/.test(w) ? w : '<span class="w" style="--i:' + (i++) + '">' + w + "</span>"; }).join("");
     }).join("");
     title.innerHTML = out;
-    if (!still()) { title.classList.remove("reveal"); void title.offsetWidth; title.classList.add("reveal"); }
+    /* the line that is there when the page opens shows at once (it is the largest text the visitor sees
+       first, so it must not wait on an animation); later changes, like Maghrib or Friday, still reveal word by word */
+    if (!still() && performance.now() > 3000) { title.classList.remove("reveal"); void title.offsetWidth; title.classList.add("reveal"); }
   }
 
   /* Times of today's prayers from the cards (data-t is "HH:MM", set by the page). */
@@ -360,7 +362,8 @@
   function setLabel(a, label, aria) {
     var tn = null; a.childNodes.forEach(function (c) { if (c.nodeType === 3 && c.textContent.trim()) tn = c; });
     if (tn) { if (tn.textContent !== label) tn.textContent = label; } else a.appendChild(document.createTextNode(label));
-    if (aria) a.setAttribute("aria-label", aria); else a.removeAttribute("aria-label");
+    /* the visible words are the accessible name (a different aria-label failed WCAG 2.5.3) */
+    if (aria && aria.indexOf(label) === 0) a.setAttribute("aria-label", aria); else a.removeAttribute("aria-label");
   }
 
   /* 5. The next prayer's ring and the glow when a prayer comes. */
@@ -649,7 +652,10 @@
   }
   /* pause every loop in the sky while it can't be seen */
   (function pauseOff() {
-    var vis = true, setP = function () { sc.classList.toggle("sc-paused", document.hidden || !vis); };
+    /* Paused when the page is hidden, the scene is off screen, or the full player covers it
+       (audit part 3, §35: no motion nobody sees, nothing competing with the recitation). */
+    var vis = true, sh = document.getElementById("sheet"), setP = function () { sc.classList.toggle("sc-paused", document.hidden || !vis || !!(sh && !sh.hidden)); };
+    if (sh && window.MutationObserver) new MutationObserver(setP).observe(sh, { attributes: true, attributeFilter: ["hidden"] });
     if (window.IntersectionObserver) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; setP(); }).observe(sc);
     document.addEventListener("visibilitychange", setP);
   })();
@@ -667,11 +673,13 @@
   /* At night on phones the sky also runs up behind the header and the basmala: the scene is pulled up
      by the height above it (measured), and the header goes clear while the page is at the top. */
   var de = document.documentElement;
+  /* measured with the pull taken off, so re-fitting never moves the sky (the page sets it first at load) */
   function skyUp() {
-    de.classList.remove("sky-up");
-    if (window.innerWidth > 760 || !sc.offsetParent) return;
-    var pull = Math.round(sc.getBoundingClientRect().top + window.scrollY);
-    if (pull > 0 && pull < 280) { de.style.setProperty("--pull", pull + "px"); de.classList.add("sky-up"); }
+    if (window.innerWidth > 760 || !sc.offsetParent) { de.classList.remove("sky-up"); return; }
+    var was = de.classList.contains("sky-up") ? parseFloat(getComputedStyle(de).getPropertyValue("--pull")) || 0 : 0;
+    var pull = Math.round(sc.getBoundingClientRect().top + window.scrollY + was);
+    if (pull > 0 && pull < 280) { if (!was || Math.abs(was - pull) > 1) de.style.setProperty("--pull", pull + "px"); de.classList.add("sky-up"); }
+    else de.classList.remove("sky-up");
   }
   var atTop = function () { de.classList.toggle("at-top", window.scrollY < 8); };
   window.addEventListener("scroll", atTop, { passive: true }); atTop();

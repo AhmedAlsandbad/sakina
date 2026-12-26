@@ -3467,6 +3467,141 @@ html .scene.has-land .sc-bakhoor i{height:56px!important;bottom:18px!important}
 html .scene.arc-fit .scene-art .sun-glow{transform-box:fill-box;transform-origin:center;scale:.7}
 @media (max-width:760px){html .scene.has-land .scene-art .lanterns{display:none}}
 
+/* Dec 25, his audit («الصفحة الرئيسية مزدحمة»): under the scene, the search first as one quiet field,
+   then one card for your Quran (listening, reading, your days) instead of three stacked cards. */
+#v-radio>.hub-find{order:3;margin-top:var(--s-2,16px)!important}
+#v-radio>#hubYou{order:4}
+.hub-find .hub-search{min-height:52px;padding:6px 16px 6px 8px;gap:8px;border-radius:999px;box-shadow:none;background:var(--panel)}
+.hub-find .hub-search-ic{width:36px;height:36px;border-radius:50%;background:transparent}
+.hub-find .hub-search-tx b{font-weight:500;font-size:.95rem;color:var(--dim)}
+.hub-find .hub-search-tx small{display:none}
+.hub-you{display:flex;flex-direction:column;margin:var(--s-2,16px) 0 0;border:1px solid var(--rule);border-radius:20px;background:var(--panel);overflow:hidden}
+.hub-you[hidden]{display:none}
+html body #v-radio>#hubYou>:is(#sakinaContinue,#resumeRead,#qdaysCard){margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;outline:0}
+html body #v-radio>#hubYou>:is(#sakinaContinue,#resumeRead,#qdaysCard)::before,html body #v-radio>#hubYou>:is(#sakinaContinue,#resumeRead,#qdaysCard)::after{display:none!important}
+html body #v-radio>#hubYou>[hidden]{display:none!important}
+html body #v-radio>#hubYou>:not([hidden])~:not([hidden]){border-top:1px solid var(--rule)!important}
+html body #v-radio>#hubYou>#qdaysCard{padding:12px 16px!important}
+/* Search results: Sakina's own pages (adhkar, prayer cities, tools) as a short list of links. */
+.qs-pages{display:grid;gap:8px;margin-bottom:var(--s-2,16px)}
+.qs-page{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:8px 16px;border:1px solid var(--rule);border-radius:14px;color:var(--ink);text-decoration:none}
+.qs-page b{font-weight:600;font-size:.95rem}
+.qs-page small{flex:none;color:var(--dim);font-size:.75rem}
+.qs-page:hover,.qs-page:focus-visible{border-color:color-mix(in srgb,var(--gold) 55%,var(--rule))}
+/* Dec 25, his audit (reciters): the pioneers of the Egyptian radio (المنشاوي، عبد الباسط، رفعت…) show first,
+   not only after «كل القرّاء»; and a name card never lets a long name spill out of its frame. */
+#qPick:not(.q-all):not(.q-searching) #pioneersShelf:not([hidden]){display:block!important}
+.typo-mono.is-long,.av-name.is-long{font-size:.72em!important;letter-spacing:0!important;line-height:1.25!important;padding:0 6px!important;overflow-wrap:normal;word-break:keep-all;text-align:center}
+.typo-mono,.av-name{overflow:hidden}
+html #v-quran .rec-cell>.rec-card .rec-art.typo .typo-mono.is-long{font-size:1rem!important;line-height:1.3!important;white-space:normal;overflow-wrap:normal;word-break:keep-all;padding:0 4px!important}
+html #v-quran .rec-cell>.rec-card>b{-webkit-line-clamp:2!important;min-height:2.7em!important;line-height:1.35!important}
+
+/* ===== Release v1 (audit part 1 §06 + part 2 §17): one full player =====
+   The earlier layers (sk2, look "b", the music-app tint) each won in different places: a white
+   play button, a navy sky against the green site, a one-line title cut with «…». This layer is
+   the single source for the sheet: the theme's own colours, the artwork at most a third of the
+   screen, the title on up to two lines, one gold 72px play button, a 4px seek track with a 44px
+   touch area, and no secondary text under 13px. */
+html[data-pv] body #sheet.sk2{
+  --pl-bg:var(--night);--pl-ink:#f2ead8;--pl-dim:rgba(242,234,216,.72);--pl-ctrl:#f2d595;--pl-chip:rgba(242,234,216,.08);--pl-rule:rgba(242,234,216,.14);
+  --pl-glow:rgba(224,180,94,.16);--pl-hill1:#123a31;--pl-hill2:#0c2a23;
+  --sk-art-w:min(220px,56vw,calc(33dvh / 1.25));
+  color:var(--pl-ink)!important;--ink:var(--pl-ink);--dim:var(--pl-dim);--rule:var(--pl-rule);
+  background:radial-gradient(min(420px,90vw) 260px at 50% 4%,var(--pl-glow),transparent 72%),
+    linear-gradient(180deg,color-mix(in srgb,var(--pl-bg) 70%,#0e3a30) 0,var(--pl-bg) calc(var(--sk-art-w) * 1.25 + 120px),var(--pl-bg) 100%)!important}
+html[data-theme="light"][data-pv] body #sheet.sk2{
+  --pl-bg:#f5efe0;--pl-ink:#1c2a24;--pl-dim:#55635b;--pl-ctrl:#865a0d;--pl-chip:rgba(134,90,13,.07);--pl-rule:#ddcfac;--pl-glow:rgba(224,180,94,.3);
+  --pl-hill1:#eadbb6;--pl-hill2:#e2cf9f;
+  background:radial-gradient(min(420px,90vw) 260px at 50% 4%,var(--pl-glow),transparent 72%),
+    linear-gradient(180deg,#f8efd4 0,var(--pl-bg) calc(var(--sk-art-w) * 1.25 + 120px),#fffaf0 100%)!important}
+@media (prefers-color-scheme:light){html:not([data-theme])[data-pv] body #sheet.sk2{
+  --pl-bg:#f5efe0;--pl-ink:#1c2a24;--pl-dim:#55635b;--pl-ctrl:#865a0d;--pl-chip:rgba(134,90,13,.07);--pl-rule:#ddcfac;--pl-glow:rgba(224,180,94,.3);--pl-hill1:#eadbb6;--pl-hill2:#e2cf9f;
+  background:linear-gradient(180deg,#f8efd4 0,var(--pl-bg) calc(var(--sk-art-w) * 1.25 + 120px),#fffaf0 100%)!important}}
+/* soft hills behind the arch, in the theme's colours (no navy) */
+html[data-pv] body #sheet.sk2>.sk-backdrop{height:calc(var(--sk-art-w) * 1.25 + 72px)!important}
+html[data-pv] body #sheet.sk2 .sk-backdrop::after{inset:auto 0 0!important;height:96px!important;
+  background:linear-gradient(180deg,transparent,var(--pl-bg))!important;-webkit-mask:none!important;mask:none!important}
+html[data-pv] body #sheet.sk2 .sheet-art.sk-art{margin:8px auto 16px!important}
+/* titles: up to two lines, never «…» on a name */
+html[data-pv] body #sheet.sk2 #shEyebrow,html[data-pv] body #sheet.sk2 .eyebrow{color:var(--pl-ctrl)!important;font-size:.8125rem!important;white-space:normal!important;text-align:start!important;margin:0 0 4px!important;max-width:none!important}
+html[data-pv] body #sheet .sh-head{align-items:flex-start!important;margin:0 0 8px!important}
+html[data-pv] body #sheet .sh-meta .sheet-title{white-space:normal!important;overflow:hidden!important;text-overflow:clip!important;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+  font:600 1.25rem/1.4 var(--f-body)!important;color:var(--pl-ink)!important;text-wrap:balance}
+html[data-pv] body #sheet .sh-meta .dim,html[data-pv] body #sheet.sk2 #shSub{white-space:normal!important;overflow:hidden;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+  font-size:.9375rem!important;line-height:1.45;color:var(--pl-dim)!important;margin:2px 0 0!important;max-width:none!important}
+html[data-pv] body #sheet .sh-ic{background:var(--pl-chip)!important;color:var(--pl-ink)!important}
+html[data-pv] body #sheet #shFav[aria-pressed="true"]{color:var(--pl-ctrl)!important}
+/* seek: 4px track, 44px touch area, times 13px with tabular digits */
+html[data-pv] body #sheet.sk2 .seek{margin:12px 0 4px!important;font-size:.8125rem!important;color:var(--pl-dim)!important}
+html[data-pv] body #sheet.sk2 .seek input[type=range]{height:44px!important;min-height:44px!important}
+html[data-pv] body #sheet.sk2 .seek input[type=range]::-webkit-slider-runnable-track{height:4px!important;background:linear-gradient(to left,var(--pl-ctrl) var(--p),color-mix(in srgb,var(--pl-ink) 16%,transparent) var(--p))!important}
+html[data-pv] body #sheet.sk2 .seek input[type=range]::-moz-range-track{height:4px;background:color-mix(in srgb,var(--pl-ink) 16%,transparent)}
+html[data-pv] body #sheet.sk2 .seek input[type=range]::-moz-range-progress{height:4px;background:var(--pl-ctrl)}
+html[data-pv] body #sheet.sk2 .seek input[type=range]::-webkit-slider-thumb{margin-top:-6px!important;width:16px;height:16px;background:var(--pl-ctrl)!important}
+html[data-pv] body #sheet.sk2 .seek input[type=range]:focus-visible{outline:2px solid var(--pl-ctrl);outline-offset:2px;border-radius:8px}
+/* transport: one gold 72px play button, quiet 48px neighbours */
+html[data-pv] body #sheet .ctrl{gap:clamp(4px,2.4vw,16px)!important;margin:4px 0 16px!important}
+html[data-pv] body #sheet .ctrl .c-sm{width:48px!important;height:48px!important;color:var(--pl-ink)!important;background:none!important}
+html[data-pv] body #sheet .ctrl .pb.big2,html[data-pv] body #sheet.sk2 #shPlay{width:72px!important;height:72px!important;border-radius:50%!important;
+  background:linear-gradient(160deg,#f6dc9c,#c99a45)!important;color:#1b1407!important;border:0!important;
+  box-shadow:0 0 0 6px color-mix(in srgb,#e0b45e 14%,transparent),0 12px 28px -12px rgba(0,0,0,.55)!important}
+html[data-theme="light"][data-pv] body #sheet .ctrl .pb.big2,html[data-theme="light"][data-pv] body #sheet.sk2 #shPlay{background:linear-gradient(160deg,#c9973a,#8a5c10)!important;color:#fffaf0!important}
+html[data-pv] body #sheet .ctrl .pb.big2 svg{width:30px!important;height:30px!important}
+/* secondary tools: pills in the theme colours, text 13px+ */
+html[data-pv] body #sheet.sk2 .sk-pill{background:var(--pl-chip)!important;color:var(--pl-ink)!important;border-color:var(--pl-rule)!important;font-size:.8125rem!important;min-height:44px!important}
+html[data-pv] body #sheet.sk2 .sk-pill svg{color:var(--pl-ctrl)!important}
+html[data-pv] body #sheet .chip{background:var(--pl-chip)!important;color:var(--pl-ink)!important}
+html[data-pv] body #sheet.sk2 .sheet-row .vol-f label,html[data-pv] body #sheet.sk2 #shQueue,html[data-pv] body #sheet.sk2 .sakina-history summary{font-size:.8125rem!important;color:var(--pl-dim)!important}
+html[data-pv] body #sheet.sk2 .sheet-row .vol-f input{accent-color:var(--pl-ctrl)}
+html[data-pv] body #sheet .live-badge{background:color-mix(in srgb,var(--live) 16%,transparent)!important;color:var(--live)!important}
+html[data-pv] body #sheet.sk2 .grab>svg,html[data-pv] body #sheet.sk2 .sk-share{background:var(--pl-chip)!important;color:var(--pl-ink)!important}
+/* the arch keeps the site's green and gold in both themes (no per-station blue under the frame) */
+html[data-pv] body #sheet .sk-arch{background:radial-gradient(circle at 50% 30%,rgba(224,180,94,.22),transparent 70%),
+  repeating-linear-gradient(45deg,rgba(224,180,94,.07) 0 2px,transparent 2px 16px),repeating-linear-gradient(-45deg,rgba(224,180,94,.07) 0 2px,transparent 2px 16px),
+  linear-gradient(170deg,#15433a,#08221c)!important}
+html[data-pv] body #sheet .sk-arch.is-live::before{background:radial-gradient(circle at 50% 58%,transparent 0 30%,rgba(242,213,149,.14) 31% 32%,transparent 33% 44%,rgba(242,213,149,.1) 45% 46%,transparent 47%)!important}
+
+/* a reciter photo that fails to load never shows its alt text across the arch */
+html .rec-art img,html .av img,html #sheet .sk-photo,html .rec-photo{color:transparent;font-size:0}
+
+/* Release v1 (audit part 1 §11): one card surface for every station. The station's colour stays in its
+   emblem and play disc only; cards share the panel colour and a thin rule; the playing card gets the
+   gold outline; red is kept for «مباشر» and errors. */
+html #stations .st,html[data-theme="light"] #stations .st,html #stations .st.on,
+.seo-content .station-card,html #radList .fav-row{background:var(--panel)!important;border:1px solid var(--rule)!important;box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 4%,transparent),0 8px 20px -16px rgba(0,0,0,.45)!important}
+html #stations .st.on,.seo-content .station-card:has(.station-play[aria-pressed="true"]),html #radList .fav-row:has(>.item.on){border-color:color-mix(in srgb,var(--gold) 70%,transparent)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 40%,transparent),0 12px 26px -18px rgba(0,0,0,.5)!important}
+html #stations .station-fav.focus .st{box-shadow:0 14px 28px -18px rgba(0,0,0,.55)!important}
+/* Paper theme (audit part 1 §04): cards lift off the paper with a warm hairline and a soft shadow */
+html[data-theme="light"] :is(#hubYou,#v-radio>#ayahDay,.seo-content .card,.seo-content .station-card,#radList .fav-row,#stations .st,.rec-card,.hub-find .hub-search,.mushaf-entry,.wird-card,.friday-card){
+  border-color:#d9c8a0!important;box-shadow:0 1px 2px rgba(92,68,24,.08),0 8px 18px -12px rgba(92,68,24,.22)!important}
+/* shelf titles read as section titles (they had shrunk to 12px-looking calligraphy) */
+html #v-quran .rec-shelf>.group-h,html #v-quran #calmShelf>.group-h{font-family:var(--f-display)!important;font-size:1.25rem!important;font-weight:600!important;line-height:1.4;color:var(--gold)!important;margin:32px 0 8px!important}
+html #v-quran .rec-shelf>p,html #v-quran .rec-shelf>.shelf-sub{font-size:.9375rem;color:var(--dim)}
+/* the top of the full player follows the finger when it is swiped down */
+html #sheet :is(.grab,.sheet-art,.sk-art){touch-action:none;touch-action:pan-down}
 /* the sun disc and its glow show only while the sun is up (scene-alive.js sets --sv by the city's times) */
 html .scene:not(.touring) .scene-art .sun-disc{opacity:calc((1 - var(--mo,0)) * var(--sv,1));transition:opacity 1.2s ease}
 html .scene:not(.touring) .scene-art .sun-glow{opacity:calc((1 - var(--mo,0)) * .22 * var(--sv,1));transition:opacity 1.2s ease}
+
+/* Player, Dec 26 (his iPhone shot «شكل البلاير ... وخصوصا ux»): the options sit in one even row whatever
+   their number (no lone tile on a second line); on live radio the only option, the sleep timer, is a small
+   pill instead of a big tile; the recent listens show as a short list with a quiet title. */
+html body #sheet.sk2 .sk-actions{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(0,84px);justify-content:center;gap:6px;max-width:440px;margin:2px auto 14px}
+@media (max-width:360px){html body #sheet.sk2 .sk-actions{grid-auto-columns:minmax(0,1fr);gap:4px}}
+html body #sheet.sk2:has(.sk-arch.is-live) .sk-actions{grid-auto-columns:auto}
+html body #sheet.sk2:has(.sk-arch.is-live) .sk-actions .sk-pill{flex-direction:row;gap:8px;min-height:44px;padding:8px 18px;border-radius:999px;font-size:.8125rem}
+html body #sheet.sk2:has(.sk-arch.is-live) .sk-actions .sk-pill svg{width:18px;height:18px}
+html body #sheet.sk2 .sakina-history{max-width:460px;margin:4px auto 0;padding:0 4px}
+html body #sheet.sk2 .sakina-history>summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:.8125rem;color:var(--pl-dim,var(--dim));font-weight:600}
+html body #sheet.sk2 .sakina-history>summary::-webkit-details-marker{display:none}
+html body #sheet.sk2 .sakina-history-list{display:grid;gap:6px}
+html body #sheet.sk2 .sakina-history-item{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:52px;padding:8px 14px;border-radius:14px;border:1px solid var(--pl-rule,var(--rule));background:var(--pl-chip,transparent);color:var(--pl-ink,var(--ink));text-align:start;font:inherit}
+html body #sheet.sk2 .sakina-history-item b{font-size:.9375rem;font-weight:600}
+html body #sheet.sk2 .sakina-history-item small{font-size:.8125rem;color:var(--pl-dim,var(--dim))}
+/* iOS: no volume row in the player (the phone's buttons set the volume) */
+html body #sheet.sk2 .sheet-row .vol-f[hidden],html body #sheet.sk2 .sheet-row:has(.vol-f[hidden]){display:none!important}
+/* mini player on a phone: the timer is a 44px icon until a timer is set, so the title has room */
+@media (max-width:430px){html body .capsule #sleepBtn:has(#sleepTxt:empty) .sleep-label{display:none!important}
+html body .capsule #sleepBtn:has(#sleepTxt:empty){min-width:44px;width:44px;padding:0;justify-content:center}}
+/* mushaf opened on a given page: the header and range wait for the page's own names (no Al-Fatiha flash) */
+.mr-frame.mr-pending :is(#mrSurah,#mrJuz,#mrPageNo,#mrRange){visibility:hidden}

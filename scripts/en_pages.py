@@ -630,11 +630,13 @@ def build_reciters(ctx: Ctx) -> list[dict]:
 
 
 PLAY_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>'
-RADIO_ORDER = ["cairo", "makkah", "sharjah", "riyadh", "ruqyah"]
+RADIO_ORDER = ["cairo", "makkah", "sharjah", "riyadh", "ruqyah", "abu-dhabi", "makkah-live", "oman", "zitouna"]
 
 
 def station_stream(ctx: Ctx, slug: str) -> str:
-    return re.search(r'<audio[^>]*src="([^"]+)"', ctx.pages[f"radio/{slug}"]["main_html"]).group(1)
+    main = ctx.pages[f"radio/{slug}"]["main_html"]
+    m = re.search(r'<audio[^>]*src="([^"]+)"', main) or re.search(r'data-play-stream="([^"]+)"', main)
+    return m.group(1)
 
 
 def station_cards(ctx: Ctx) -> str:
@@ -661,21 +663,16 @@ def station_cards(ctx: Ctx) -> str:
 HERO_STATIONS = [  # (station id as in data.js, English radio page or None, eyebrow tag, card title, card note, device title)
     ("cairo", "cairo", "Egypt", "Cairo", "Since 1964", "Quran Radio Cairo"),
     ("riyadh", "riyadh", "Saudi Arabia", "Riyadh", "The official station", "Quran Radio Riyadh"),
-    ("abudhabi", None, "UAE", "Abu Dhabi", "98.1 FM · Dubai 88.2", "Quran Radio Abu Dhabi"),
+    ("abudhabi", "abu-dhabi", "UAE", "Abu Dhabi", "98.1 FM · Dubai 88.2", "Quran Radio Abu Dhabi"),
     ("sharjah", "sharjah", "UAE", "Sharjah", "102.7 FM", "Quran Radio Sharjah"),
-    ("mecca", None, "Saudi Arabia", "Makkah", "Live", "Quran Radio Makkah"),
+    ("mecca", "makkah-live", "Saudi Arabia", "Makkah", "Live", "Quran Radio Makkah"),
     ("makkah", "makkah", "24/7", "Recitations", "Recitations around the clock", "Quran Recitations"),
-    ("oman", None, "Oman", "Muscat", "Live", "Quran Radio Oman"),
-    ("zitouna", None, "Tunisia", "Zitouna", "From Tunis", "Zitouna Quran Radio"),
+    ("oman", "oman", "Oman", "Muscat", "Live", "Quran Radio Oman"),
+    ("zitouna", "zitouna", "Tunisia", "Zitouna", "From Tunis", "Zitouna Quran Radio"),
     ("roqiah", "ruqyah", "24/7", "Ruqyah", "Ruqyah around the clock", "Ruqyah Radio"),
 ]
 # Stations with no English page of their own (the Arabic player has them all).
-EXTRA_STATIONS = [  # (station id, name, summary)
-    ("abudhabi", "Holy Quran Radio Abu Dhabi", "Live from Abu Dhabi on 98.1 FM, and on 88.2 FM in Dubai."),
-    ("mecca", "Holy Quran Radio Makkah", "Live from Makkah."),
-    ("oman", "Holy Quran Radio Oman", "Live from Muscat."),
-    ("zitouna", "Zitouna Quran Radio", "Live from Tunis."),
-]
+EXTRA_STATIONS = []  # every station now has its own English page (RADIO_ORDER)
 
 
 def data_streams() -> dict:
@@ -761,7 +758,7 @@ SCENE_EN = [
     ('<span id="sceneListenTx">استمع للإذاعة</span>', '<span id="sceneListenTx">Listen to the radio</span>'),
     ('href="/?quran=read#quran"', 'href="/en/quran/"'),
     ('افتح المصحف</a>', 'Open the Quran</a>'),
-    ('href="#prayer" aria-label="مواقيت الصلاة اليوم"', 'href="/en/prayer-times/" aria-label="Today\'s prayer times"'),
+    ('id="hubPrayers" href="#prayer"', 'id="hubPrayers" href="/en/prayer-times/"'),
     ('<b>الفجر</b>', '<b>Fajr</b>'), ('<b>الظهر</b>', '<b>Dhuhr</b>'), ('<b>العصر</b>', '<b>Asr</b>'),
     ('<b>المغرب</b>', '<b>Maghrib</b>'), ('<b>العشاء</b>', '<b>Isha</b>'),
 ]
@@ -980,7 +977,10 @@ def build_radio(ctx: Ctx) -> list[dict]:
             fm = (f'<section class="box"><h2>{esc(st["name"])} frequency</h2><p>In {esc(st["fm_area"])} you can '
                   f'tune in on <b dir="ltr">{esc(st["fm"])}</b>. To listen online, use the live player at the top '
                   'of this page, no radio needed.</p></section>')
-        body = (f'<div class="box"><h2>Listen live to {esc(st["name"])}</h2>{audio(src)}<p class="note">If the stream stops for a '
+        player = audio(src) if not re.search(r"\.m3u8(\?|$)", src) else (
+            f'<div class="grid"><div class="card station-card"><a href="/en/radio/"><b>{esc(st["name"])}</b><small>{esc(st["summary"])}</small></a>'
+            f'<button class="station-play" type="button" data-play-stream="{esc(src)}" aria-pressed="false" aria-label="Play {esc(st["name"])}">{PLAY_SVG}</button></div></div>')
+        body = (f'<div class="box"><h2>Listen live to {esc(st["name"])}</h2>{player}<p class="note">If the stream stops for a '
                 'moment, press play again after a few seconds: it is a live source.</p></div>' + fm
                 + f'<section class="box"><h2>What you hear</h2><p>{esc(st["about"])}</p></section>'
                 '<section class="box"><h2>Questions</h2><h3>Is it a live broadcast?</h3><p>Yes, the player on '
@@ -1398,10 +1398,10 @@ def build_misc(ctx: Ctx) -> list[dict]:
 
     # Quran before sleep
     sleep_items = [
-        ("/en/surahs/al-mulk/", "Surah Al-Mulk and Surah As-Sajdah",
+        (["/en/surahs/as-sajdah/", "As-Sajdah", "/en/surahs/al-mulk/", "Al-Mulk", "32,67"], "Surah As-Sajdah and Surah Al-Mulk",
          "The Prophet ﷺ would not sleep until he had recited Alif Lam Mim Tanzil (As-Sajdah) and Tabarak "
          "(Al-Mulk).", "Jami at-Tirmidhi 2892, graded sahih by Al-Albani; some scholars question its chain."),
-        ("/en/surahs/al-isra/", "Surah Al-Isra and Surah Az-Zumar",
+        (["/en/surahs/al-isra/", "Al-Isra", "/en/surahs/az-zumar/", "Az-Zumar", "17,39"], "Surah Al-Isra and Surah Az-Zumar",
          "The Prophet ﷺ would not sleep until he had recited Bani Isra'il (Al-Isra) and Az-Zumar.",
          "Jami at-Tirmidhi 2920, graded hasan by At-Tirmidhi and sahih by Al-Albani."),
         ("/en/surahs/al-kafirun/", "Surah Al-Kafirun",
@@ -1409,20 +1409,26 @@ def build_misc(ctx: Ctx) -> list[dict]:
          "from shirk.", "Sunan Abi Dawud 5055, graded sahih by Al-Albani."),
     ]
     verse_items = [
-        ("/en/adhkar/sleep/", "Ayat al-Kursi",
+        ("/en/surahs/al-baqarah/#ayah-255", "Ayat al-Kursi",
          "Whoever recites it on going to bed has a guardian from Allah, and no devil comes near him until morning.",
          "Sahih al-Bukhari 5010."),
-        ("/en/surahs/al-baqarah/", "The last two verses of Surah Al-Baqarah",
+        ("/en/surahs/al-baqarah/#ayah-285", "The last two verses of Surah Al-Baqarah (2:285-286)",
          "Whoever recites the last two verses of Surah Al-Baqarah at night, they will suffice him.",
          "Sahih al-Bukhari 5009 and Sahih Muslim 807."),
-        ("/en/adhkar/sleep/", "Al-Ikhlas, Al-Falaq and An-Nas",
+        (["/en/surahs/al-ikhlas/", "Al-Ikhlas", "/en/surahs/al-falaq/", "Al-Falaq", "/en/surahs/an-nas/", "An-Nas", "112,113,114"], "Al-Ikhlas, Al-Falaq and An-Nas",
          "On going to bed, the Prophet ﷺ would cup his hands, blow into them and recite these three surahs, then "
          "wipe as much of his body as he could, three times.", "Sahih al-Bukhari 5017."),
     ]
 
+    def sleep_head(h, t):
+        # one link per surah, plus one that plays the group in order (Mishary Alafasy, Hafs)
+        if isinstance(h, str):
+            return f'<a href="{h}"><b>{esc(t)}</b></a>'
+        links = " · ".join(f'<a href="{h[i]}">{esc(h[i + 1])}</a>' for i in range(0, len(h) - 1, 2))
+        return f'<b>{esc(t)}</b> · {links} · <a href="/?reciter=123&amp;moshaf=123&amp;surahs={h[-1]}#quran" lang="en">Play {"both" if len(h) == 5 else "them in order"} in the player ▶</a>'
     def sleep_list(items):
         return '<ul class="sleep-list">' + "".join(
-            f'<li><a href="{h}"><b>{esc(t)}</b></a><br>{esc(x)}<br><small class="muted">Source: {esc(s)}</small></li>'
+            f'<li>{sleep_head(h, t)}<br>{esc(x)}<br><small class="muted">Source: {esc(s)}</small></li>'
             for h, t, x, s in items) + "</ul>"
     sleep_page = make_page(
         ctx, path="en/quran-before-sleep", alt="quran-before-sleep",
@@ -1434,8 +1440,10 @@ def build_misc(ctx: Ctx) -> list[dict]:
                "source in the books of hadith, and links to listen to them by well-known reciters with a timer "
                "that stops the recitation after you fall asleep.</p>"),
         body=('<section class="box"><h2>Surahs to recite before sleep</h2>' + sleep_list(sleep_items)
-              + '<p class="muted">Quick links: <a href="/en/surahs/as-sajdah/">Surah As-Sajdah</a> · '
-              '<a href="/en/surahs/az-zumar/">Surah Az-Zumar</a></p></section>'
+              + '<p><a class="btn" href="/?reciter=123&amp;moshaf=123&amp;surahs=32,67,112,113,114#quran">'
+              'Bedtime set: As-Sajdah, Al-Mulk and the last three surahs in order ▶</a></p>'
+              '<p class="muted">Recited by Mishary Alafasy. The player opens in the Arabic app, where you can '
+              'pick another reciter.</p></section>'
               '<section class="box"><h2>Verses and adhkar before sleep</h2>' + sleep_list(verse_items)
               + '<p><a href="/en/adhkar/sleep/">The sleep adhkar in full Arabic text →</a></p></section>'
               '<section class="box"><h2>Listen to the Quran before sleep</h2><p>Pick a surah and a reciter whose '
@@ -1680,8 +1688,8 @@ def build_misc(ctx: Ctx) -> list[dict]:
               'The table follows the city you picked above.</p><div id="rmImsak"></div></section>'
               '<section class="box"><h2>Ramadan khatma plan</h2>'
               '<div class="rm-plan" role="group" aria-label="Number of khatmas">'
-              '<button type="button" data-plan="1" aria-pressed="true">One khatma · a juz a day</button>'
-              '<button type="button" data-plan="2" aria-pressed="false">Two khatmas · two juz a day</button></div>'
+              '<button type="button" data-plan="1" aria-pressed="true">One khatma · about 21 pages a day</button>'
+              '<button type="button" data-plan="2" aria-pressed="false">Two khatmas · about 42 pages a day</button></div>'
               '<p class="rm-today" id="rmToday" aria-live="polite"></p>'
               '<progress class="rm-bar" id="rmBar" max="30" value="0" aria-label="Khatma progress"></progress>'
               '<p class="rm-sum" id="rmSum" aria-live="polite"></p>'

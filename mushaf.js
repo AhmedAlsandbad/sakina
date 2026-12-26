@@ -134,7 +134,9 @@
       loading.hidden = false;
       img.onload = function () { if (token === turnToken) loading.hidden = true; };
       img.onerror = function () { if (token === turnToken) failed(); };
-      img.dataset.page = n; img.src = src; shownPage = n;
+      /* the early script in the page may already show this page; the header is filled now, so it shows */
+      if (img.getAttribute("src") !== src) img.src = src; else if (img.complete && img.naturalWidth) loading.hidden = true;
+      img.dataset.page = n; shownPage = n; if (frame) frame.classList.remove("mr-pending");
       return;
     }
     img.onload = img.onerror = null;

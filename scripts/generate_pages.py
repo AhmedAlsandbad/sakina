@@ -80,7 +80,7 @@ HEAD_ASSETS = """<meta name="color-scheme" content="light dark">
 {styles_extra}<link rel="stylesheet" href="/ui-part2.css?v={{v:/ui-part2.css}}">
 <script src="/analytics.js?v={{v:/analytics.js}}" defer></script>
 <script src="/appearance.js?v={{v:/appearance.js}}" defer></script>
-<script>try{var t=localStorage.getItem("sakina:theme"),mr=localStorage.getItem("sakina:themeMode"),mode=mr?JSON.parse(mr):(t?"manual":"time");if(mode==="time"){var w=JSON.parse(localStorage.getItem("sakina:dayWindow")||"null");if(w){var d=new Date(),n=d.getHours()*60+d.getMinutes();document.documentElement.dataset.theme=(n>=w.a&&n<w.b)?"light":"dark"}}else if(t)document.documentElement.dataset.theme=JSON.parse(t);var z=JSON.parse(localStorage.getItem("sakina:textSize")||"null");if(z==="lg"||z==="xl")document.documentElement.dataset.text=z;if(JSON.parse(localStorage.getItem("sakina:reduceMotion")||"false"))document.documentElement.dataset.motion="reduce"}catch(e){}</script>
+<script>try{var t=localStorage.getItem("sakina:theme"),mr=localStorage.getItem("sakina:themeMode"),mode=mr?JSON.parse(mr):(t?"manual":"time");if(mode==="time"){var w=JSON.parse(localStorage.getItem("sakina:dayWindow")||"null")||{a:360,b:1065};if(w){var d=new Date(),n=d.getHours()*60+d.getMinutes();document.documentElement.dataset.theme=(n>=w.a&&n<w.b)?"light":"dark"}}else if(t)document.documentElement.dataset.theme=JSON.parse(t);var z=JSON.parse(localStorage.getItem("sakina:textSize")||"null");if(z==="lg"||z==="xl")document.documentElement.dataset.text=z;if(JSON.parse(localStorage.getItem("sakina:reduceMotion")||"false"))document.documentElement.dataset.motion="reduce"}catch(e){}</script>
 {lang_js}
 """
 
@@ -127,6 +127,7 @@ def load_content() -> dict:
         "surahs": {s["number"]: s for s in quran["surahs"]},
         "fadl": {e["slug"]: e for e in fadl["entries"]},
         "adhkar": {c["slug"]: c for c in adhkar["categories"]},
+        "surahs_reg": json.loads((DATA / "registries.json").read_text(encoding="utf-8"))["surahs"],
     }
 
 
@@ -194,15 +195,28 @@ COUNT_AR = {1: "مرة واحدة", 2: "مرتان", 3: "٣ مرات", 4: "٤ م
             7: "٧ مرات", 10: "١٠ مرات", 33: "٣٣ مرة", 100: "١٠٠ مرة"}
 
 
+ORDINAL_AR = ["", "الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر"]
+
+
 def render_adhkar_texts(content: dict, slug: str) -> str:
     cat = content["adhkar"][slug]
     out = []
     for i, t in enumerate(cat["texts"], 1):
         count = COUNT_AR.get(t["count"], f'{ar_num(t["count"])} {"مرات" if 3 <= t["count"] <= 10 else "مرة"}')
         heading = t.get("title_ar") or cat["name_ar"]
+        h2 = f'{esc(heading)} ({ar_num(i)})'
+        if cat.get("source_kind") == "quran":
+            # «الدعاء الأول · سورة الإسراء • الآية ٢٤», the surah and ayah opening the verse in place (audit 88)
+            m = re.match(r"سورة (.+?)، الآية (\d+)", t["reference_ar"])
+            sr = m and next((x for x in content["surahs_reg"] if x["name"] == m.group(1)), None)
+            if sr:
+                n = int(m.group(2))
+                href = (f'/surahs/{sr["slug"]}/#ayah-{n}' if (ROOT / "surahs" / sr["slug"] / "index.html").exists()
+                        else f'/mushaf/?surah={sr["number"]}&amp;ayah={n}')
+                h2 = (f'الدعاء {ORDINAL_AR[i] if i < len(ORDINAL_AR) else ar_num(i)} · '
+                      f'<a href="{href}">سورة {esc(sr["name"])} • الآية {ar_num(n)}</a>')
         out.append(
-            f'<section class="box" id="dhikr-{i}"><h2>{esc(heading)} '
-            f'({ar_num(i)})</h2><p class="count">{count}</p>'
+            f'<section class="box" id="dhikr-{i}"><h2>{h2}</h2><p class="count">{count}</p>'
             f'<p class="dhikr">{esc(t["text_ar"])}</p>'
             f'<p class="muted">المصدر: {esc(t["reference_ar"].translate(AR_DIGITS))}</p></section>')
     if cat.get("source_kind") == "quran":
@@ -500,7 +514,7 @@ HEADER_END_RE = re.compile(r"(\s*</div>\s*</div></header>)\s*$")
 def lang_switch(href: str, to_en: bool) -> str:
     if to_en:
         return (f'<a class="icon-btn lang-switch" href="{href}" hreflang="en" lang="en" '
-                f'aria-label="English version" title="English" style="{SWITCH_STYLE}">EN</a>')
+                f'aria-label="EN, English version" title="English" style="{SWITCH_STYLE}">EN</a>')
     return (f'<a class="icon-btn lang-switch" href="{href}" hreflang="ar" lang="ar" '
             f'aria-label="النسخة العربية" title="العربية" style="{SWITCH_STYLE};width:auto;padding:0 12px">العربية</a>')
 
@@ -1012,6 +1026,17 @@ LASTMOD_STORE = DATA / "lastmod.json"
 ASSET_V_RE = re.compile(r"\?v=[0-9a-f]{6,}")
 
 
+def content_fingerprint(text: str) -> str:
+    """The page's own content only: title, description and <main>, without asset ?v= hashes, so a change
+    to the shared header, footer, scripts or styles does not move every page's lastmod (audit 116)."""
+    import hashlib
+    t = ASSET_V_RE.sub("", text)
+    parts = [m.group(0) for m in re.finditer(r"<title>.*?</title>|<meta name=\"description\"[^>]*>", t, re.S)]
+    m = re.search(r"<main\b.*?</main>", t, re.S)
+    parts.append(m.group(0) if m else t)
+    return hashlib.sha1("\n".join(parts).encode("utf-8")).hexdigest()[:16]
+
+
 def stamp_lastmod(data: dict, en: list, outputs: dict, write: bool) -> None:
     """Sitemap lastmod follows each page's real content (Dec 24, his audit: 872
     pages kept an old date after the whole site was rebuilt). A page's
@@ -1030,7 +1055,7 @@ def stamp_lastmod(data: dict, en: list, outputs: dict, write: bool) -> None:
         text = outputs.get(f"{p['path']}/index.html")
         if text is None:
             continue
-        h = hashlib.sha1(ASSET_V_RE.sub("", text).encode("utf-8")).hexdigest()[:16]
+        h = content_fingerprint(text)
         prev = store.get(p["path"])
         d = prev["d"] if prev and prev.get("h") == h else today
         d = max(d, p["sitemap"]["lastmod"])

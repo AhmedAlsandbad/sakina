@@ -546,6 +546,32 @@
    "fm": "102.7 FM",
    "fm_area": "Sharjah",
    "about": "Sharjah Holy Quran Radio broadcasts recitations along with programmes on Quran recitation and the Quran sciences."
+  },
+  "abu-dhabi": {
+   "name": "Holy Quran Radio Abu Dhabi",
+   "short": "Abu Dhabi Quran Radio",
+   "summary": "Live from Abu Dhabi on 98.1 FM, and on 88.2 FM in Dubai.",
+   "fm": "98.1 FM",
+   "fm_area": "Abu Dhabi (88.2 FM in Dubai)",
+   "about": "Holy Quran Radio Abu Dhabi broadcasts live around the clock from the UAE."
+  },
+  "makkah-live": {
+   "name": "Holy Quran Radio Makkah",
+   "short": "Makkah Quran Radio",
+   "summary": "Live from Makkah, around the clock.",
+   "about": "The live broadcast of Holy Quran Radio from Makkah. For recitations with no programmes, open the continuous recitations station."
+  },
+  "oman": {
+   "name": "Holy Quran Radio Oman",
+   "short": "Oman Quran Radio",
+   "summary": "Live from Muscat, Sultanate of Oman.",
+   "about": "The live broadcast of Holy Quran Radio from the Sultanate of Oman."
+  },
+  "zitouna": {
+   "name": "Zitouna Quran Radio",
+   "short": "Zitouna Quran Radio",
+   "summary": "Live from Tunis, Tunisia.",
+   "about": "The live broadcast of Zitouna Radio for the Holy Quran from Tunisia."
   }
  },
  "adhkar": {
@@ -586,7 +612,14 @@
   "dua-when-difficult": "Dua When Something Is Difficult",
   "kaffarat-al-majlis": "Kaffarat al-Majlis (Expiation of the Gathering)",
   "dua-for-parents": "Dua for Parents from the Quran",
-  "dua-for-rizq": "Dua for Rizq (Provision) from the Quran"
+  "dua-for-rizq": "Dua for Rizq (Provision) from the Quran",
+  "clothes": "Duas for Wearing Clothes",
+  "toilet": "Dua for Entering and Leaving the Toilet",
+  "wind-thunder": "Dua for Wind and Thunder",
+  "new-moon": "Dua on Seeing the New Moon",
+  "sneezing": "Dua for Sneezing",
+  "calamity": "Dua When Afflicted by a Calamity",
+  "visiting-graves": "Dua for Visiting the Graves"
  },
  "prayer_cities": {
   "cairo": {

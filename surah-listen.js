@@ -141,7 +141,7 @@
   });
   ["play", "pause"].forEach(function (ev) { audio.addEventListener(ev, paintWhere); });
   audio.addEventListener("ended", function () { mark(0); paintWhere(); });
-  audio.addEventListener("error", function () { if (bar.hidden) return; bar.querySelector(".sl-where").textContent = L("التلاوة مش متاحة دلوقتي · ", "Not available now · "); });
+  audio.addEventListener("error", function () { if (bar.hidden) return; bar.querySelector(".sl-where").textContent = L("هذه التلاوة غير متاحة الآن · ", "Not available now · "); });
   document.addEventListener("play", function (e) { if (e.target !== audio && e.target.tagName === "AUDIO" && !audio.paused) audio.pause(); }, true);
   addEventListener("wheel", function () { userScrolled = Date.now(); }, { passive: true });
   addEventListener("touchmove", function () { userScrolled = Date.now(); }, { passive: true });

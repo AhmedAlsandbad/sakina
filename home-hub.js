@@ -122,6 +122,28 @@
     rr.insertAdjacentElement("afterend", el);
   })();
 
+  /* Dec 25, his audit («الصفحة الرئيسية مزدحمة»): what you were listening to, where you
+     stopped reading and your days with the Quran sit in one card instead of three, right under
+     the search. Nothing is removed; the three keep their ids, so the code that fills them is unchanged. */
+  (function yourQuran() {
+    var v = document.getElementById("v-radio"); if (!v || document.getElementById("hubYou")) return;
+    var EN = document.documentElement.lang === "en", ids = ["sakinaContinue", "resumeRead", "qdaysCard"];
+    var g = document.createElement("section");
+    g.id = "hubYou"; g.className = "hub-you"; g.setAttribute("aria-label", EN ? "Your Quran" : "وردك مع القرآن");
+    v.appendChild(g);
+    function pull() {
+      ids.forEach(function (id) { var e = document.getElementById(id); if (e && e.parentNode === v) g.appendChild(e); });
+      var want = ids.map(function (id) { return document.getElementById(id); }).filter(function (e) { return e && e.parentNode === g; });
+      var kids = Array.prototype.slice.call(g.children);
+      if (want.some(function (e, i) { return kids[i] !== e; })) want.forEach(function (e) { g.appendChild(e); });
+      var hide = !want.some(function (e) { return !e.hidden; });
+      if (g.hidden !== hide) g.hidden = hide;
+    }
+    pull();
+    new MutationObserver(pull).observe(v, { childList: true });
+    new MutationObserver(pull).observe(g, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+  })();
+
   /* Scene at the top of home (Dec 23, his pick from the Framer references):
      the sky follows the next prayer, and the glass cards mirror the next
      prayer (from the prayer bar) and the live radio (from the hero). */
@@ -169,7 +191,7 @@
       var h = bar.innerHTML.replace('<span class="at">· ', '<span class="at">');
       if (pt.innerHTML !== h) pt.innerHTML = h;
       var pb = document.getElementById("prayerBar"), l = pb && pb.getAttribute("aria-label");
-      if (l && pc) pc.setAttribute("aria-label", l);
+      if (pc) pc.removeAttribute("aria-label");
     }
     if (bar) { prayer(); new MutationObserver(prayer).observe(bar, { subtree: true, childList: true, characterData: true }); }
     var hero = document.getElementById("hero"), title = document.getElementById("heroTitle"), btn = document.getElementById("heroBtn");
@@ -298,7 +320,7 @@
       row.scrollTo({ left: row.scrollLeft + d, behavior: smooth && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto" });
     }
     function step(n) { var kids = Array.prototype.slice.call(row.children), i = kids.indexOf(focusCard); settle(kids[Math.max(0, Math.min(kids.length - 1, i + n))], true); }
-    dial.tabIndex = 0; dial.setAttribute("role", "slider"); dial.setAttribute("aria-label", "اختار المحطة");
+    dial.tabIndex = 0; dial.removeAttribute("aria-hidden"); dial.setAttribute("role", "slider"); dial.setAttribute("aria-label", "اختار المحطة");
     dial.setAttribute("aria-valuemin", "1"); dial.setAttribute("aria-valuemax", String(row.children.length));
     var drag = null;
     dial.addEventListener("pointerdown", function (e) {
@@ -361,8 +383,8 @@
     mark();
   })();
 
-  /* 3. Ayah of the day: a fixed list of short, self-contained ayat, one per day. */
-  var AYAT = [[2,255],[2,152],[2,186],[2,286],[3,8],[3,139],[3,190],[9,51],[10,62],[13,28],[14,7],[16,97],[17,80],[18,10],[18,46],[20,25],[20,114],[21,87],[24,35],[25,74],[29,69],[33,41],[39,53],[40,60],[48,4],[51,56],[55,13],[57,4],[59,22],[93,5],[94,5],[2,45],[2,153],[2,201],[3,26],[3,200],[11,115],[15,99],[23,118],[26,80],[27,62],[35,15],[50,16],[14,40],[17,24],[21,107],[25,63],[65,3]];
+  /* 3. Ayah of the day: a fixed list of short, self-contained ayat, one per day (72 since Dec 26; the text comes from the Uthmani Quran data, the list is only references). */
+  var AYAT = [[2,255],[2,152],[2,186],[2,286],[3,8],[3,139],[3,190],[9,51],[10,62],[13,28],[14,7],[16,97],[17,80],[18,10],[18,46],[20,25],[20,114],[21,87],[24,35],[25,74],[29,69],[33,41],[39,53],[40,60],[48,4],[51,56],[55,13],[57,4],[59,22],[93,5],[94,5],[2,45],[2,153],[2,201],[3,26],[3,200],[11,115],[15,99],[23,118],[26,80],[27,62],[35,15],[50,16],[14,40],[17,24],[21,107],[25,63],[65,3],[2,156],[3,134],[3,173],[4,28],[6,162],[7,23],[7,56],[10,57],[12,86],[16,128],[17,82],[20,46],[26,62],[28,24],[33,56],[42,19],[47,7],[52,48],[55,60],[64,11],[67,2],[71,10],[89,27]];
   (function () {
     var card = $("#ayahDay"); if (!card) return;
     var day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60e3) / 864e5);
@@ -483,4 +505,4 @@
 })();
 
 /* Dec 24: the home scene, alive (headline by time, sun and moon by the clock, tilt, continue buttons, prayer ring). */
-(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=941c9d0c"; s.defer = true; document.head.appendChild(s); })();
+(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=4eba8e00"; s.defer = true; document.head.appendChild(s); })();
