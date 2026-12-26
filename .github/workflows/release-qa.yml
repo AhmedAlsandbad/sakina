@@ -52,6 +52,11 @@ jobs:
           python -m http.server 8000 > /tmp/http.log 2>&1 &
           sleep 2
           python scripts/release_qa.py --base http://127.0.0.1:8000 --out qa-out ${{ inputs.quick == 'true' && '--quick' || '' }}
+      - name: Phone home LCP probe
+        if: always()
+        run: |
+          (npx -y serve@14 -l 8002 . > /tmp/serve2.log 2>&1 &) ; sleep 6
+          mkdir -p qa-out && python scripts/lcp_probe.py http://127.0.0.1:8002/ qa-out/lcp_probe.json || true
       - name: Lighthouse (mobile and desktop)
         if: always()
         run: |
@@ -63,6 +68,7 @@ jobs:
             npx -y lighthouse@12 "http://127.0.0.1:8001$u" --quiet --chrome-flags="--headless=new --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="qa-out/lh/m$n.json" || true
             npx -y lighthouse@12 "http://127.0.0.1:8000$u" --quiet --preset=desktop --chrome-flags="--headless=new --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="qa-out/lh/d$n.json" || true
           done
+          for r in 1 2 3; do npx -y lighthouse@12 "http://127.0.0.1:8001/" --quiet --throttling-method=devtools --chrome-flags="--headless=new --no-sandbox" --only-categories=performance --output=json --output-path="qa-out/lh/mhome_dt$r.json" || true; done
           for r in 2 3; do npx -y lighthouse@12 "http://127.0.0.1:8001/" --quiet --chrome-flags="--headless=new --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="qa-out/lh/mhome_r$r.json" || true; done
           python - <<'PY'
           import json,glob,os
@@ -85,7 +91,7 @@ jobs:
         if: always()
         run: |
           set -e
-          mkdir -p /tmp/pub && cp -r qa-out/summary.json qa-out/lighthouse.json qa-out/content.json qa-out/critical.html qa-out/sheets /tmp/pub/ 2>/dev/null || true
+          mkdir -p /tmp/pub && cp -r qa-out/summary.json qa-out/lcp_probe.json qa-out/lighthouse.json qa-out/content.json qa-out/critical.html qa-out/sheets /tmp/pub/ 2>/dev/null || true
           mkdir -p /tmp/pub/player && cp qa-out/shots/player-*.png /tmp/pub/player/ 2>/dev/null || true
           cd /tmp/pub && git init -q && git checkout -q -b qa-results-baseline && git add -A
           git -c user.name="release-qa" -c user.email="release-qa@users.noreply.github.com" commit -qm "QA results ${GITHUB_SHA::7}"
