@@ -4113,3 +4113,6 @@ html body #v-quran.q-searching .list-tools{display:none!important}
 html body #v-quran.q-searching #qPick:not(:has(#radList button:not(.link-btn))) #radioListHeading{display:none!important}
 html body .rec-cell>.rec-card .rec-art.typo .typo-mono.is-full,html body #v-quran .rec-cell>.rec-card .rec-art.typo .typo-mono.is-full{font-size:1.375rem!important}
 html body .rec-cell>.rec-card .rec-art.typo .typo-mono.is-full.is-long,html body #v-quran .rec-cell>.rec-card .rec-art.typo .typo-mono.is-full.is-long{font-size:1.1875rem!important}
+/* row 38: the hero chip holds only the dates now («السلام عليكم» removed); row 17: digits never join into one shape */
+html body .scene .scene-pill .hub-date .hd-n{font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0,"dlig" 0,"calt" 0;letter-spacing:.03em;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+html body .scene .scene-pill:not(:has(.hub-greet)){gap:0}
