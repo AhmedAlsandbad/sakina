@@ -2952,6 +2952,29 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
   });
   document.addEventListener("click", e => { if (!bar.hidden && !e.target.closest("#ayahBar, .ayahPolygon")) closeBar(); }, true);
   addEventListener("storage", e => { if (e.key === "sakina:ayahMarks") markRibbon(); });
+  /* listening: the recited ayah lights up and the page follows (paused for 20 s after you turn a page yourself) */
+  let manualAt = 0, rec = null;
+  ["#pagePrev", "#pageNext"].forEach(id => { const b = $(id); if (b) b.addEventListener("click", e => { if (e.isTrusted) manualAt = Date.now(); }); });
+  if (range) range.addEventListener("change", () => { manualAt = Date.now(); });
+  pageHost.addEventListener("touchend", () => { manualAt = Date.now(); }, { passive: true });
+  const light = () => {
+    $$("#qReading .ayahPolygon.is-recited").forEach(p => p.classList.toggle("is-recited", false));
+    if (!rec) return;
+    const pg = document.querySelector('#qReading .ayahPolygon[surah="' + rec.surah + '"][ayah="' + rec.ayah + '"]');
+    if (pg) pg.classList.add("is-recited");
+    else if (Date.now() - manualAt > 20000) data().then(() => { const p = pageOf(rec.surah, rec.ayah); if (p) go(p); });
+  };
+  document.addEventListener("sakina:recitedayah", e => { rec = e.detail; light(); });
+  document.addEventListener("sakina:mushafpage", () => setTimeout(light, 400));
+  /* a slim play/pause with the controls while something plays */
+  const pp = document.createElement("button"); pp.type = "button"; pp.className = "mx-pp"; pp.hidden = true;
+  const ppPaint = () => { const i = window.sakinaApp && sakinaApp.info(); const has = !!(i && i.item); pp.hidden = !has; if (!has) return;
+    pp.setAttribute("aria-label", (i.playing ? "إيقاف مؤقت: " : "تشغيل: ") + (i.item.title || "") + (i.recName ? " · " + i.recName : ""));
+    pp.innerHTML = (i.playing ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>' : '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>') + '<span>' + esc(i.item.title || "") + "</span>"; };
+  pp.onclick = () => { const i = window.sakinaApp && sakinaApp.info(); if (!i || !i.item) return; if (i.playing) sakinaApp.pause(); else sakinaApp.resume(); setTimeout(ppPaint, 200); };
+  bot.insertBefore(pp, bot.firstChild);
+  setTimeout(() => { if (window.sakinaApp && sakinaApp.onChange) sakinaApp.onChange(ppPaint); ppPaint(); }, 0);
+  audio.addEventListener("play", ppPaint); audio.addEventListener("pause", ppPaint);
 })();
 
 (() => {

@@ -4667,3 +4667,8 @@ html.read-focus .dz,html.read-focus .ayah-bar~.dz{display:none!important}
 #qReading .reading-controls .rc-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 #qReading .reading-controls #readFocus{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px!important;background:var(--gold)!important;color:var(--gold-ink,#fff)!important;border-color:transparent!important;font-weight:700;flex:none!important}
 #qReading .reading-controls #readFocus svg{width:18px;height:18px}
+#qReading .ayahPolygon.is-recited{fill:#7d9768;fill-opacity:.2}
+.mx-pp{display:flex;align-items:center;gap:8px;align-self:center;max-width:100%;min-height:36px;padding:0 14px 0 10px;border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);border-radius:999px;background:color-mix(in srgb,var(--gold) 12%,transparent);color:var(--ink);font:inherit;font-size:.8125rem;cursor:pointer}
+.mx-pp[hidden]{display:none}
+.mx-pp svg{color:var(--gold);flex:none}
+.mx-pp span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60vw}

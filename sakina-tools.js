@@ -956,6 +956,22 @@
 
   /* Dec 26: the ayah actions moved out from under the tafsir into the mushaf's own ayah bar (app-core.js);
      the word-by-word box opens in the same sheet as the tafsir. */
+  /* Dec 26: while a surah plays and the mushaf is open, the recited ayah is announced so the mushaf can light it
+     and turn to its page (timings from mp3quran's ayah-timings, the same as the player's text view). */
+  (function recited() {
+    var tm = null, key = "", lastA = 0;
+    setInterval(function () {
+      var qr = $("#qReading"); if (!qr || qr.hidden || document.hidden) return;
+      var i = app.info(); if (!i || !i.item || i.item.kind !== "file" || !i.n || !i.playing) return;
+      var k = (i.item.key || "") + "|" + i.n;
+      if (k !== key) { key = k; tm = null; lastA = 0; timingsFor(i.n).then(function (r) { if (key === k) tm = r.timings || []; }).catch(function () { tm = []; }); return; }
+      if (!tm || !tm.length) return;
+      var au = document.getElementById("audio"); if (!au) return;
+      var ms = au.currentTime * 1000, a = 0;
+      for (var j = 0; j < tm.length; j++) { if (tm[j][1] <= ms && (tm[j][2] == null || ms < tm[j][2])) { a = tm[j][0]; break; } }
+      if (a && a !== lastA) { lastA = a; try { document.dispatchEvent(new CustomEvent("sakina:recitedayah", { detail: { surah: i.n, ayah: a } })); } catch (e) {} }
+    }, 700);
+  })();
   tools.wordsInto = function (panel, s, a) {
     var anchor = $(".tp-words-anchor", panel);
     if (!anchor) { anchor = html("div", "tp-words-anchor"); anchor.innerHTML = '<button type="button" data-act="words" hidden></button>'; var txt = $("#tafsirText", panel); panel.insertBefore(anchor, txt ? txt : null); }
