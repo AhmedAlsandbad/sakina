@@ -111,7 +111,7 @@
       let diff = mins(at) * 60 - now; if (tomorrow) diff += 86400;
       const left = Math.max(1, Math.ceil(diff / 60)), lh = Math.floor(left / 60), lm = left % 60;
       const inText = lh ? (lm ? "in " + lh + " h " + lm + " min" : "in " + lh + " h") : "in " + lm + " min";
-      const html = "<b>" + nx + "</b> " + inText + ' <span class="at">' + (tomorrow ? "tomorrow " : "") + to12(at) + "</span>";
+      const html = "<b>" + nx + "</b>" + '<span class="at">' + (tomorrow ? "tomorrow " : "") + to12(at) + '</span><span class="in">' + inText + "</span>";
       if (txt.innerHTML !== html) txt.innerHTML = html;
       hp.setAttribute("aria-label", nx + " prayer " + inText + ", at " + to12(at) + ". Today's prayer times");
     };
@@ -149,4 +149,4 @@
 })();
 
 /* Dec 24: the home scene, alive (headline by time, sun and moon by the clock, tilt, continue buttons, prayer ring). */
-(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=88ebe391"; s.defer = true; document.head.appendChild(s); })();
+(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=bf50cd48"; s.defer = true; document.head.appendChild(s); })();
