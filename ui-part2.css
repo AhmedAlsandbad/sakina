@@ -4061,7 +4061,7 @@ html .scene .hub-prayers.lp-night .lp-trail{display:none}
 html .scene .hub-prayers.lp-night .lp-dot{background:rgba(255,246,220,.8);box-shadow:0 0 6px 1px rgba(243,206,128,.45)}
 html .scene .hub-prayers.lp-notimes .lp-mover,html .scene .hub-prayers.lp-notimes .lp-lit{display:none}
 /* the five drawings sit on the curve */
-html .scene .hub-prayers .lp-ic{position:absolute;left:50%;top:var(--lp-y,13px);width:20px;height:20px;margin:-10px 0 0 -10px;display:grid;place-items:center;border-radius:50%;
+html .scene .hub-prayers .lp-ic{font-style:normal;position:absolute;left:50%;top:var(--lp-y,13px);width:20px;height:20px;margin:-10px 0 0 -10px;display:grid;place-items:center;border-radius:50%;
   color:rgba(255,248,236,.72);background:radial-gradient(closest-side,rgba(34,24,16,.55),rgba(34,24,16,0) 100%);z-index:1}
 html .scene .hub-prayers .lp-ic svg{width:18px;height:18px;display:block}
 html .scene .hub-prayers .hp.past .lp-ic{color:#efcf86}

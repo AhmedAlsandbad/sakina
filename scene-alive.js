@@ -418,7 +418,7 @@
       hp.appendChild(lp);
       Object.keys(cards).forEach(function (k) {
         var c = cards[k]; if (!c || c.querySelector(".lp-ic")) return;
-        var ic = document.createElement("span"); ic.className = "lp-ic"; ic.setAttribute("aria-hidden", "true");
+        var ic = document.createElement("i"); ic.className = "lp-ic"; /* an <i>, not a <span>: the page writes the time into the first <span> of each prayer */ ic.setAttribute("aria-hidden", "true");
         ic.style.setProperty("--lp-y", LP_Y[ORDER.indexOf(k)] + "px");
         ic.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + LP_ICON[k] + '</svg>';
         c.insertBefore(ic, c.firstChild);
