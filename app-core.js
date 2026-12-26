@@ -553,7 +553,7 @@ function start(it) {
       : k.startsWith("r:") ? "ruqyah" : k.startsWith("sleep:") ? "sleep" : k.startsWith("fatiha") ? "sadaqa_fatiha" : (it.kind || "other");
     track("play", { content_type: type, item_name: it.title, reciter: it.sub || "", riwaya: it.eyebrow || "" }); }
   playbackEpoch++; clearTimeout(retryTimer); retryPending = false;
-  P.cur = it; P.retries = 0; P.hostFallbackTried = false; setMeta(it); store.set("lastItem", it);
+  P.cur = it; P.retries = 0; P.hostFallbackTried = false; P.altTried = false; setMeta(it); store.set("lastItem", it);
   if (typeof inited !== "undefined" && inited.quran) { renderContinueCard(); updateShelfVisibility(); }
   load(true);
   try { document.dispatchEvent(new CustomEvent("sakina:trackchange")); } catch (e) {}
@@ -631,6 +631,14 @@ function fail() {
   /* The backup.qurango.net host is flaky under load (audit 2026-12-11:
      most scan failures were transient 500s): retry once on the primary
      qurango.net host before the normal retry/error path. */
+  /* audit A4: a second copy of the very same recording (same reciter, same riwayah, file lengths
+     matching within a second) is tried once before the normal retries */
+  const altFrom = P.cur.url && Object.keys(ALT_SOURCES).find(k => P.cur.url.startsWith(k));
+  if (!P.altTried && altFrom) {
+    P.altTried = true; if (P.cur.kind === "file") P.pendingSeek = audio.currentTime || P.pendingSeek || 0;
+    P.cur.url = ALT_SOURCES[altFrom] + P.cur.url.slice(altFrom.length);
+    paint("loading"); load(false); return;
+  }
   if (!P.hostFallbackTried && P.cur.url && P.cur.url.includes("backup.qurango.net")) {
     P.hostFallbackTried = true;
     P.cur.url = P.cur.url.replace("backup.qurango.net", "qurango.net");
@@ -1483,6 +1491,11 @@ const NAME_FIX = { "القارئ ياسين": "ياسين الجزائري", "ش
    non-Hafs title could spoof. Every other riwaya is hidden, and a reciter
    with no Hafs moshaf disappears from the list entirely. */
 const isHafsMoshaf = m => m.rewaya_id === 1;
+/* Same recording on a second host (checked on CI Dec 26: all 114 lengths match within a second). */
+const ALT_SOURCES = {
+  "https://download.quranicaudio.com/quran/hamad_sinan/": "https://archive.org/download/hamadsnan/",
+  "https://download.quranicaudio.com/quran/abdulmun3im_abdulmubdi2/": "https://archive.org/download/abdalmonaim_abdallmobdiae/"
+};
 /* Reciters Mo asked for who are not in the mp3quran catalogue. Audio is hosted
    on archive.org (third-party uploads); only the surahs listed exist there, so
    each moshaf lists exactly those. Negative ids cannot collide with mp3quran. */
@@ -1615,6 +1628,13 @@ const CUSTOM_RECITERS = [
     list: Array.from({ length: 114 }, (_, i) => i + 1) }] },
   { id: -123, name: "عبد المنعم عبد المبدئ", moshaf: [{ id: -1231, rewaya_id: 1, rw: "حفص عن عاصم", type: "مرتل",
     server: "https://download.quranicaudio.com/quran/abdulmun3im_abdulmubdi2/",
+    list: Array.from({ length: 114 }, (_, i) => i + 1) }] },
+  /* Added 2026-12-26 at his request. archive.org item "ahmed-kasab" (third-party upload, no license
+     stated): 114 files, every length in line with a full mushaf (no excerpts). Not in the mp3quran
+     catalogue or this list. The item doesn't name the riwayah; his other uploads say Hafs features
+     (توسط المنفصل). Flagged on /sources/; removed on any rights-holder request. */
+  { id: -124, name: "أحمد كاسب", moshaf: [{ id: -1241, rewaya_id: 1, rw: "حفص عن عاصم", type: "مرتل",
+    server: "https://archive.org/download/ahmed-kasab/",
     list: Array.from({ length: 114 }, (_, i) => i + 1) }] },
 ];
 /* A clip moshaf from { surah: file name without .mp3 }: the sorted surah
