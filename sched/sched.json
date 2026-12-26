@@ -1,0 +1,269 @@
+{
+ "cairo_req": [
+  {
+   "url": "https://api.misrquran.gov.eg/api/RadioProgrammeSchedule/GetByDay",
+   "method": "POST",
+   "post": "{\"Date\":null}",
+   "req_headers": {
+    "sec-ch-ua-platform": "\"Linux\"",
+    "referer": "https://misrquran.gov.eg/",
+    "accept-language": "ar",
+    "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+    "sec-ch-ua-mobile": "?0",
+    "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
+    "accept": "application/json, text/plain, */*",
+    "content-type": "application/json"
+   },
+   "resp_headers": {
+    "content-encoding": "br",
+    "cf-cache-status": "DYNAMIC",
+    "cf-ray": "a70296b6df0e2719-LAX",
+    "access-control-allow-origin": "*",
+    "date": "Sat, 26 Dec 2026 19:45:56 GMT",
+    "content-type": "application/json; charset=utf-8",
+    "vary": "Accept-Encoding",
+    "server": "cloudflare"
+   },
+   "len": 73661
+  },
+  {
+   "url": "https://api.misrquran.gov.eg/api/RadioProgrammeSchedule/GetByDay",
+   "method": "POST",
+   "post": "{\"Date\":null}",
+   "req_headers": {
+    "sec-ch-ua-platform": "\"Linux\"",
+    "referer": "https://misrquran.gov.eg/",
+    "accept-language": "ar",
+    "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+    "sec-ch-ua-mobile": "?0",
+    "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
+    "accept": "application/json, text/plain, */*",
+    "content-type": "application/json"
+   },
+   "resp_headers": {
+    "content-encoding": "br",
+    "cf-cache-status": "DYNAMIC",
+    "cf-ray": "a70296b6ef5a2719-LAX",
+    "access-control-allow-origin": "*",
+    "date": "Sat, 26 Dec 2026 19:45:56 GMT",
+    "content-type": "application/json; charset=utf-8",
+    "vary": "Accept-Encoding",
+    "server": "cloudflare"
+   },
+   "len": 73661
+  },
+  {
+   "url": "https://api.misrquran.gov.eg/api/RadioProgrammeSchedule/GetByDay",
+   "method": "GET",
+   "post": null,
+   "req_headers": {
+    "sec-ch-ua-platform": "\"Linux\"",
+    "referer": "https://example.com/",
+    "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
+    "sec-ch-ua": "\"HeadlessChrome\";v=\"161\", \"Chromium\";v=\"161\", \"Not;A=Brand\";v=\"24\"",
+    "accept-language": "ar",
+    "sec-ch-ua-mobile": "?0"
+   },
+   "resp_headers": {
+    "allow": "POST",
+    "cf-ray": "a70297138f412719-LAX",
+    "access-control-allow-origin": "*",
+    "cf-cache-status": "DYNAMIC",
+    "date": "Sat, 26 Dec 2026 19:46:11 GMT",
+    "server": "cloudflare"
+   },
+   "len": 0
+  }
+ ],
+ "cairo_js": [
+  "قرآن الكريم من القاهرة\"}),q.beforeEach(e=>{const t=window.localStorage.getItem(\"loggedIn\");let a=H(window.localStorage.getItem(\"token\"));return JSON.parse(t)||\"الحساب الشخصي\"!=e.name||\"Login\"==e.name?a&&\"Login\"!=e.name?(window.localStorage.setItem(\"token\",null),window.localStorage.setItem(\"loggedIn\",!1),window.location.reload(),{name:\"Login\"}):!JSON.parse(t)||\"Register\"!=e.name&&\"Login\"!=e.name?void 0:{name:\"home\"}:{name:\"Login\"}});t[\"a\"]=q},b257:function(e,t,a){\"use strict\";a.d(t,\"b\",(function(){return r})),a.d(t,\"a\",(function(){return n}));var o=a(\"d801\");const i=\"/api\",r=e=>o[\"a\"].post(i+\"/RadioProgrammeSchedule/GetByDay\",e),n=()=>o[\"a\"].get(i+\"/Frequencies/GetAll\")},bb69:function(e){e.exports=JSON.parse('{\"general\":{\"title\":\"Home page\",\"playNow\":\"يعرض الآن\",\"todayProgram\":\"برامج يوم\",\"rateschedule\":\"جدول الترددات\",\"allSessions\":\"كل الحلقات\",\"next\":\"التالي\",\"minute\":\"ق\",\"noSchedule\":\"لا يوجد برامج للعرض\",\"notFound\":\"لا يوجد\",\"choose\":\"اختار\",\"listen\":\"استماع\"}}')},c8e4:function(e,t){e.exports=\"data:image/webp;base64,UklGRoABAABXRUJQVlA4WAoAAAAQAAAAFwAAFwAAQUxQSKYAAAABgGPb2rHn/raN7v+n8XeIUzl1VkpXbtW6clLak7Bt26g+f98zhIiYAIg7Kub3Pz/3Z8sdkB3t/mMkfztDMhI/jOyvhET2P6PwNyUS+2YUf8YBmA4Ywm0j0MKQ1sP3TfPlrmOIK2e",
+  "قرآن الكريم من القاهرة\"}),q.beforeEach(e=>{const t=window.localStorage.getItem(\"loggedIn\");let a=H(window.localStorage.getItem(\"token\"));return JSON.parse(t)||\"الحساب الشخصي\"!=e.name||\"Login\"==e.name?a&&\"Login\"!=e.name?(window.localStorage.setItem(\"token\",null),window.localStorage.setItem(\"loggedIn\",!1),window.location.reload(),{name:\"Login\"}):!JSON.parse(t)||\"Register\"!=e.name&&\"Login\"!=e.name?void 0:{name:\"home\"}:{name:\"Login\"}});t[\"a\"]=q},b257:function(e,t,a){\"use strict\";a.d(t,\"b\",(function(){return r})),a.d(t,\"a\",(function(){return n}));var o=a(\"d801\");const i=\"/api\",r=e=>o[\"a\"].post(i+\"/RadioProgrammeSchedule/GetByDay\",e),n=()=>o[\"a\"].get(i+\"/Frequencies/GetAll\")},bb69:function(e){e.exports=JSON.parse('{\"general\":{\"title\":\"Home page\",\"playNow\":\"يعرض الآن\",\"todayProgram\":\"برامج يوم\",\"rateschedule\":\"جدول الترددات\",\"allSessions\":\"كل الحلقات\",\"next\":\"التالي\",\"minute\":\"ق\",\"noSchedule\":\"لا يوجد برامج للعرض\",\"notFound\":\"لا يوجد\",\"choose\":\"اختار\",\"listen\":\"استماع\"}}')},c8e4:function(e,t){e.exports=\"data:image/webp;base64,UklGRoABAABXRUJQVlA4WAoAAAAQAAAAFwAAFwAAQUxQSKYAAAABgGPb2rHn/raN7v+n8XeIUzl1VkpXbtW6clLak7Bt26g+f98zhIiYAIg7Kub3Pz/3Z8sdkB3t/mMkfztDMhI/jOyvhET2P6PwNyUS+2YUf8YBmA4Ywm0j0MKQ1sP3TfPlrmOIK2e"
+ ],
+ "cors": {
+  "cairo": {
+   "ok": false,
+   "status": 405,
+   "len": 0
+  },
+  "riyadh": {
+   "error": "TypeError: Failed to fetch"
+  }
+ },
+ "admn": {
+  "url": "https://www.admn.ae/ar/brand/4197608/%d8%a5%d8%b0%d8%a7%d8%b9%d8%a9-%d8%a7%d9%84%d9%82%d8%b1%d8%a2%d9%86-%d8%a7%d9%84%d9%83%d8%b1%d9%8a%d9%85",
+  "text": "تخطي إلى المحتوى الرئيسي\nتمكين إمكانية الوصول لضعاف البصر\nافتح قائمة إمكانية الوصول\nمن نحن\nأخبار\nعلاماتنا التجارية\nخدماتنا\nوظائف\nاتصل بنا\nالإبلاغ عن المخالفات\nEN\nالرئيسية\nعـــــلامـــــاتـــــنـــــا الـــــتـــــجـــــاريـــــة\nإذاعة القرآن الكريم\nإذاعة القرآن الكريم\nالقناة\nمعلومات\nالبث الـــمـــبـــاشـــر\n\nإذاعة القرآن الكريم\n\nعـــروض\nالجدول الزمني (هذا الاسبوع)\n26 ديسمبر (اليوم)\n27 ديسمبر\n28 ديسمبر\n29 ديسمبر\n30 ديسمبر\n31 ديسمبر\n01 يناير\n\nوقت البرنامج (UAE)\n\nإسم البرنامج\n\n00:00 - 23:59\n\nإذاعة القرآن الكريم\n\nEmpty heading\nاتصل بنا\n      \nمن نحن\nوظائف\nأخبار\nعلاماتنا التجارية\nخدماتنا\nطقم الوسائط\nعلاقات الموردين\nأسئلة شائعة\nنظام إدارة استمرارية الأعمال\nالشروط والأحكام\nسياسة الخصوصية\nاتصل بنا\nالإبلاغ عن المخالفات\n\nجميع الحقوق محفوظة © شبكة أبوظبي للإعلام",
+  "links": [
+   [
+    "من نحن",
+    "https://www.admn.ae/ar/about-us"
+   ],
+   [
+    "أخبار",
+    "https://www.admn.ae/ar/media-center"
+   ],
+   [
+    "علاماتنا التجارية",
+    "https://www.admn.ae/ar/our-brands"
+   ],
+   [
+    "خدماتنا",
+    "https://www.admn.ae/ar/services"
+   ],
+   [
+    "وظائف",
+    "https://www.admn.ae/ar/career"
+   ],
+   [
+    "اتصل بنا",
+    "https://www.admn.ae/ar/contact-us"
+   ],
+   [
+    "الإبلاغ عن المخالفات",
+    "https://www.admn.ae/ar/report-violation"
+   ],
+   [
+    "EN",
+    "https://www.admn.ae/Home/ChangeLanguage?newLanguage=en&resourceId=df195f2d-4136-11eb-8fed-501ac5085fa0"
+   ],
+   [
+    "أرسل",
+    "https://www.admn.ae/ar/brand/4197608/%d8%a5%d8%b0%d8%a7%d8%b9%d8%a9-%d8%a7%d9%84%d9%82%d8%b1%d8%a2%d9%86-%d8%a7%d9%84%d9%83%d8%b1%d9%8a%d9%85#0"
+   ],
+   [
+    "أرسل",
+    "https://www.admn.ae/ar/brand/4197608/%d8%a5%d8%b0%d8%a7%d8%b9%d8%a9-%d8%a7%d9%84%d9%82%d8%b1%d8%a2%d9%86-%d8%a7%d9%84%d9%83%d8%b1%d9%8a%d9%85#0"
+   ],
+   [
+    "الرئيسية",
+    "https://www.admn.ae/ar"
+   ],
+   [
+    "عـــــلامـــــاتـــــنـــــا الـــــتـــــجـــــار",
+    "https://www.admn.ae/ar/our-brands"
+   ],
+   [
+    "إذاعة القرآن الكريم",
+    "https://www.admn.ae/ar/brand/4197608/%d8%a5%d8%b0%d8%a7%d8%b9%d8%a9-%d8%a7%d9%84%d9%82%d8%b1%d8%a2%d9%86-%d8%a7%d9%84%d9%83%d8%b1%d9%8a%d9%85#0"
+   ],
+   [
+    "القناة",
+    "javascript:void(0)"
+   ],
+   [
+    "معلومات",
+    "javascript:void(0)"
+   ],
+   [
+    "26 ديسمبر  (اليوم)",
+    "https://www.admn.ae/ar/brand/4197608/%d8%a5%d8%b0%d8%a7%d8%b9%d8%a9-%d8%a7%d9%84%d9%82%d8%b1%d8%a2%d9%86-%d8%a7%d9%84%d9%83%d8%b1%d9%8a%d9%85#0"
+   ],
+   [
+    "27 ديسمبر",
+    "https://www.admn.ae/ar/brand/4197608/%d8%a5%d8%b0%d8%a7%d8%b9%d8%a9-%d8%a7%d9%84%d9%82%d8%b1%d8%a2%d9%86-%d8%a7%d9%84%d9%83%d8%b1%d9%8a%d9%85#0"
+   ],
+   [
+    "28 ديسمبر",
+    "https://www.admn.ae/ar/brand/4197608/%d8%a5%d8%b0%d8%a7%d8%b9%d8%a9-%d8%a7%d9%84%d9%82%d8%b1%d8%a2%d9%86-%d8%a7%d9%84%d9%83%d8%b1%d9%8a%d9%85#0"
+   ],
+   [
+    "29 ديسمبر",
+    "https://www.admn.ae/ar/brand/4197608/%d8%a5%d8%b0%d8%a7%d8%b9%d8%a9-%d8%a7%d9%84%d9%82%d8%b1%d8%a2%d9%86-%d8%a7%d9%84%d9%83%d8%b1%d9%8a%d9%85#0"
+   ],
+   [
+    "30 ديسمبر",
+    "https://www.admn.ae/ar/brand/4197608/%d8%a5%d8%b0%d8%a7%d8%b9%d8%a9-%d8%a7%d9%84%d9%82%d8%b1%d8%a2%d9%86-%d8%a7%d9%84%d9%83%d8%b1%d9%8a%d9%85#0"
+   ],
+   [
+    "31 ديسمبر",
+    "https://www.admn.ae/ar/brand/4197608/%d8%a5%d8%b0%d8%a7%d8%b9%d8%a9-%d8%a7%d9%84%d9%82%d8%b1%d8%a2%d9%86-%d8%a7%d9%84%d9%83%d8%b1%d9%8a%d9%85#0"
+   ],
+   [
+    "01 يناير",
+    "https://www.admn.ae/ar/brand/4197608/%d8%a5%d8%b0%d8%a7%d8%b9%d8%a9-%d8%a7%d9%84%d9%82%d8%b1%d8%a2%d9%86-%d8%a7%d9%84%d9%83%d8%b1%d9%8a%d9%85#0"
+   ],
+   [
+    "قم بزيارة الموقع",
+    "https://starzplay.com/ar/admn?utm_source=admn.ae_adtv&utm_medium=redirect&utm_campaign=adtv_admn_migration_2026"
+   ],
+   [
+    "انقر هنا",
+    "https://www.admn.ae/ar/brand/4197608/%d8%a5%d8%b0%d8%a7%d8%b9%d8%a9-%d8%a7%d9%84%d9%82%d8%b1%d8%a2%d9%86-%d8%a7%d9%84%d9%83%d8%b1%d9%8a%d9%85#0"
+   ],
+   [
+    "استمر",
+    "https://www.admn.ae/ar/brand/4197608/%d8%a5%d8%b0%d8%a7%d8%b9%d8%a9-%d8%a7%d9%84%d9%82%d8%b1%d8%a2%d9%86-%d8%a7%d9%84%d9%83%d8%b1%d9%8a%d9%85#0"
+   ],
+   [
+    "استمر",
+    "https://www.admn.ae/ar/brand/4197608/%d8%a5%d8%b0%d8%a7%d8%b9%d8%a9-%d8%a7%d9%84%d9%82%d8%b1%d8%a2%d9%86-%d8%a7%d9%84%d9%83%d8%b1%d9%8a%d9%85#0"
+   ],
+   [
+    "استمر",
+    "https://www.admn.ae/ar/brand/4197608/%d8%a5%d8%b0%d8%a7%d8%b9%d8%a9-%d8%a7%d9%84%d9%82%d8%b1%d8%a2%d9%86-%d8%a7%d9%84%d9%83%d8%b1%d9%8a%d9%85#0"
+   ],
+   [
+    "انقر هنا",
+    "https://www.admn.ae/ar/brand/4197608/%d8%a5%d8%b0%d8%a7%d8%b9%d8%a9-%d8%a7%d9%84%d9%82%d8%b1%d8%a2%d9%86-%d8%a7%d9%84%d9%83%d8%b1%d9%8a%d9%85#0"
+   ],
+   [
+    "من نحن",
+    "https://www.admn.ae/ar/about-us"
+   ],
+   [
+    "وظائف",
+    "https://www.admn.ae/ar/career"
+   ],
+   [
+    "أخبار",
+    "https://www.admn.ae/ar/news"
+   ],
+   [
+    "علاماتنا التجارية",
+    "https://www.admn.ae/ar/our-brands"
+   ],
+   [
+    "خدماتنا",
+    "https://www.admn.ae/ar/services"
+   ],
+   [
+    "طقم الوسائط",
+    "https://www.admn.ae/ar/mediakit"
+   ],
+   [
+    "علاقات الموردين",
+    "https://www.admn.ae/ar/supplier-relationships"
+   ],
+   [
+    "أسئلة شائعة",
+    "https://www.admn.ae/ar/faq"
+   ],
+   [
+    "نظام إدارة استمرارية الأعمال",
+    "https://www.admn.ae/ar/business-continuity-system"
+   ],
+   [
+    "الشروط والأحكام",
+    "https://www.admn.ae/ar/terms"
+   ],
+   [
+    "سياسة الخصوصية",
+    "https://www.admn.ae/ar/privacy-policy"
+   ],
+   [
+    "اتصل بنا",
+    "https://www.admn.ae/ar/contact-us"
+   ],
+   [
+    "الإبلاغ عن المخالفات",
+    "https://www.admn.ae/ar/report-violation"
+   ]
+  ]
+ },
+ "server_cairo": {
+  "err": "HTTP Error 405: Method Not Allowed"
+ },
+ "server_riyadh": {
+  "status": 200,
+  "len": 12126
+ }
+}
