@@ -52,7 +52,7 @@ with sync_playwright() as p:
             ctx.close()
         wk.close()
     except Exception as e:
-        res["wk-error"] = str(e)[:200]
+        res["wk-error"] = {"note": str(e)[:200]}
 bad = [k for k, v in res.items() if v.get("error") or v.get("hits") or any(sm.get("nx") and sm["nx"][1] for sm in v.get("samples", [])) or (k.startswith(("1100", "1705")) and not v.get("maxFlying"))]
 res["_bad"] = bad
 json.dump(res, open(f"{out}/life.json", "w"), indent=1, ensure_ascii=False)
