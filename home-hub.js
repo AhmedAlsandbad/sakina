@@ -300,7 +300,9 @@
     }
     function nowProg(st) {
       var l = SCHED && SCHED[st], t = Date.now() / 1000; if (!l) return null;
-      for (var i = 0; i < l.length; i++) if (l[i].s <= t && t < l[i].e) return l[i];
+      /* technical slots in the Cairo list (wave links and switches, a minute or two) mean nothing to a listener:
+         during those the card shows the station only; titles are never changed */
+      for (var i = 0; i < l.length; i++) if (l[i].s <= t && t < l[i].e) return /^(ربط|انفصال الموجات|التقاء الموجات|الموجات)/.test(l[i].t) ? null : l[i];
       return null;
     }
     function hm(sec) { try { return new Date(sec * 1000).toLocaleTimeString("ar-EG", { hour: "numeric", minute: "2-digit" }); } catch (e) { return ""; } }

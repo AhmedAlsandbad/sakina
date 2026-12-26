@@ -2626,7 +2626,7 @@ function renderMushaf() {
   $("#tafsirPanel").classList.remove("tafsir-open"); $("#tafsirText").textContent = "اختر آية لعرض تفسيرها.";
   $("#pageNavigation").hidden = false;
   $("#pageLabel").textContent = pages.length === 2 ? "الصفحتان " + ard(pages[0]) + " و" + ard(pages[1]) : "صفحة " + ard(currentPage);
-  { const rb = $("#readBarPage"); if (rb) rb.textContent = $("#pageLabel").textContent; }
+  try { document.dispatchEvent(new CustomEvent("sakina:mushafpage", { detail: { page: currentPage } })); } catch (e) {}
   $("#pagePrev").disabled = currentPage <= 1;
   $("#pageNext").disabled = pages[pages.length-1] >= 604;
   store.set("mushafPage", currentPage);
@@ -2700,70 +2700,283 @@ async function showTafsir(surah, ayah, shape) {
   track("tafsir_open", { surah: surah, ayah: ayah, book: tafsirBook });
   try { document.dispatchEvent(new CustomEvent("sakina:ayahselect", { detail: { surah, ayah } })); } catch (e) {}
   try { window.sakinaMarkDay && window.sakinaMarkDay(); } catch (e) {}
-  const panel = $("#tafsirPanel");
   $$(".ayahPolygon").forEach(p => p.setAttribute("fill-opacity", "0"));
   shape.setAttribute("fill", "#7d9768"); shape.setAttribute("fill-opacity", ".3");
+  $("#tafsirPanel").classList.remove("tafsir-open");
+  /* Dec 26 (his note: why are the buttons under the tafsir, and why isn't tafsir a simple button): a tap shows the
+     ayah's small action bar; the tafsir opens from its own button. */
+  if (window.__ayahBar) window.__ayahBar(surah, ayah, shape); else openTafsirSheet(surah, ayah, "tafsir");
+}
+/* The tafsir sheet: the ayah, its tafsir (book choice kept), the source line and close; or the ayah word by word. */
+function openTafsirSheet(surah, ayah, mode) {
+  const panel = $("#tafsirPanel");
+  panel.dataset.mode = mode || "tafsir";
+  let head = panel.querySelector(".tp-ref");
+  if (!head) { head = document.createElement("p"); head.className = "tp-ref"; panel.querySelector("h3").before(head); }
+  head.textContent = "سورة " + (SUWAR[surah] || surah) + " · الآية " + ard(ayah);
+  panel.querySelectorAll(".wbw").forEach(x => x.parentNode.removeChild(x));
   panel.classList.add("tafsir-open");
   tafsirAt = { surah, ayah };
-  loadTafsirText(surah, ayah);
+  if (mode === "words") { const t = window.sakinaTools; if (t && t.wordsInto) t.wordsInto(panel, surah, ayah); }
+  else loadTafsirText(surah, ayah);
+  setTimeout(() => { const c = $("#tafsirClose"); if (c) c.focus({ preventScroll: true }); }, 60);
 }
 $("#pagePrev").onclick = () => { currentPage = Math.max(1, currentPage - (wideReader.matches ? 2 : 1)); renderMushaf(); };
 $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wideReader.matches ? 2 : 1)); renderMushaf(); };
-/* Reading mode (Dec 24, his ask): one tap hides everything but the page; a small bar keeps the
-   way out, the page number, the page size and «تهجّد» (a warm dark for reading at night, only
-   while reading). The place and the size are kept. */
+/* Dec 26 (his screenshot, page 77 cut at both sides): the page always fits the screen width, so every line stays
+   whole; in full screen the page's own blank margin is trimmed a little (its drawn content box, never less). */
 (() => {
-  const root = document.documentElement, bar = $("#readBar"), btn = $("#readFocus"), night = $("#readNight");
-  if (!bar || !btn) return;
-  const ZOOM = [1, 1.15, 1.3, 1.5];
-  let z = Math.max(0, ZOOM.indexOf(+store.get("readZoom", 1))), on = false;
-  /* Dec 26 (his screenshot, page 77 cut at both sides): A+ used to make the page wider than the screen inside a centred
-     box, so the start and end of every line fell outside where nobody could scroll. Now the page always fits the width,
-     and A+/A- only trim the page's own blank margin (its drawn content box, never less), so every line stays whole. */
-  const PADS = [0.05, 0.03, 0.015, 0.004];
   const fit = () => {
+    const on = document.documentElement.classList.contains("read-focus");
     document.querySelectorAll("#qReading .mushaf-art").forEach(svg => {
       if (svg.dataset.vb0 === undefined) svg.dataset.vb0 = svg.getAttribute("viewBox") || "";
       if (!on) { if (svg.dataset.vb0) svg.setAttribute("viewBox", svg.dataset.vb0); return; }
       try {
         let b = svg.dataset.bb ? svg.dataset.bb.split(" ").map(Number) : null;
         if (!b) { const r = svg.getBBox(); if (!r.width || !r.height) return; b = [r.x, r.y, r.width, r.height]; svg.dataset.bb = b.join(" "); }
-        const p = PADS[z] * b[2];
+        const p = 0.012 * b[2];
         svg.setAttribute("viewBox", [b[0] - p, b[1] - p, b[2] + 2 * p, b[3] + 2 * p].map(v => v.toFixed(2)).join(" "));
       } catch (_) {}
     });
   };
   window.__fitRead = fit;
-  const zoom = () => { $("#readZoomOut").disabled = z === 0; $("#readZoomIn").disabled = z === PADS.length - 1; fit(); };
-  const setNight = v => { root.classList.toggle("tahajjud", v && on); night.setAttribute("aria-pressed", String(!!v)); };
-  const set = v => {
-    on = v; root.classList.toggle("read-focus", v); bar.hidden = !v; fit(); wake();
-    btn.setAttribute("aria-pressed", String(v));
-    setNight(!!store.get("tahajjud", false));
-    if (v) { $("#qReading").scrollIntoView({ block: "start" }); track("reading_mode", { on: 1 }); }
+})();
+/* «قراءة وتفسير» normal view (Dec 26, his notes): the mushaf page comes up near the top. «مقاطع مختارة» is audio, so
+   it lives with «استماع للقرّاء»; while reading, the search and the khatma card sit under the page instead of above
+   it; the surah row is one compact line with equal previous/next and a clear full-screen button. Nothing removed. */
+(() => {
+  const v = $("#v-quran"), qr = $("#qReading"), qa = $("#qAudio"); if (!v || !qr) return;
+  const hc = $("#hubClips"), shelves = $("#recShelves");
+  if (hc && shelves && shelves.parentNode) shelves.parentNode.insertBefore(hc, shelves.nextSibling);
+  [["#readingPrev", "›", "السورة السابقة"], ["#readingNext", "‹", "السورة التالية"]].forEach(([id, g, t]) => { const b = $(id); if (b) { b.setAttribute("aria-label", t); b.innerHTML = '<span aria-hidden="true">' + g + '</span><span class="rc-t">' + t.replace("السورة ", "") + "</span>"; } });
+  const marks = new Map();
+  const place = () => {
+    const reading = !qr.hidden;
+    v.classList.toggle("q-reading", reading);
+    ["#offlineCard", "#khatmaCard", "#ayahSearch"].forEach(sel => {
+      const el = $(sel); if (!el) return;
+      if (!marks.has(sel)) { const m = document.createComment(sel); el.parentNode.insertBefore(m, el); marks.set(sel, m); }
+      if (reading) { if (el.compareDocumentPosition(qr) & Node.DOCUMENT_POSITION_FOLLOWING) qr.parentNode.insertBefore(el, qr.nextSibling); }
+      else { const m = marks.get(sel); if (m && m.parentNode && el.previousSibling !== m) m.parentNode.insertBefore(el, m.nextSibling); }
+    });
   };
-  /* The bar steps back while reading and comes back on any touch, scroll or key. */
-  let idle = 0;
-  function wake() { bar.classList.remove("rb-quiet"); clearTimeout(idle); if (on) idle = setTimeout(() => bar.classList.add("rb-quiet"), 3500); }
-  ["touchstart", "pointerdown", "keydown", "scroll"].forEach(ev => addEventListener(ev, () => { if (on) wake(); }, { passive: true }));
-  /* Swipe to turn the page (right = next, like a printed mushaf); the page arrows stay in the bar. */
+  new MutationObserver(place).observe(qr, { attributes: true, attributeFilter: ["hidden"] });
+  new MutationObserver(() => { if (!qr.hidden) place(); }).observe(v, { childList: true });
+  place();
+})();
+/* Mushaf full screen (Dec 26, his ask «المصحف خليه احترافي … فول أسكرين كامل والاوبشنز جواه»): the page fills the
+   screen with nothing around it; one tap on an empty part shows or hides the controls. Top: way out, surah, juz and
+   page. Bottom: a page slider and five tools (index, ribbon, listen, look, more). Swipe turns the page (right = next,
+   as in a printed mushaf). The page always fits the width, so no line is ever cut (see the Dec 26 fix). Tapping an
+   ayah opens a small action bar (tafsir, listen, repeat, ribbon, word by word, image); tafsir opens only from its
+   own button. Built from what the site already has: page data from mushaf-data.js (Tanzil), playback and the
+   memorise repeat and share image from sakina-tools.js, the ribbon store shared with the surah pages. */
+(() => {
+  const root = document.documentElement, btn = $("#readFocus"), top = $("#mxTop"), bot = $("#mxBot"), sheet = $("#mxSheet"), body = $("#mxSheetBody");
+  const bar = $("#ayahBar"), range = $("#mxRange"), out = $("#mxRangeOut"), fsBtn = $("#mxFs");
+  if (!btn || !top || !bot) return;
+  let on = false, ui = false, uiT = 0, M = null, sel = null;
+  const tools = () => window.sakinaTools || {};
+  const data = () => M ? Promise.resolve(M) : new Promise(res => {
+    if (window.SAKINA_MUSHAF) return res(M = window.SAKINA_MUSHAF);
+    const s = document.createElement("script"); s.src = "/mushaf-data.js"; s.async = true;
+    s.onload = () => res(M = window.SAKINA_MUSHAF || null); s.onerror = () => res(null); document.head.appendChild(s);
+  });
+  const pageOf = (su, ay) => { if (!M) return 0; for (let i = 0; i < M.pages.length; i++) { const p = M.pages[i]; if ((su > p[0] || (su === p[0] && ay >= p[1])) && (su < p[2] || (su === p[2] && ay <= p[3]))) return i + 1; } return 0; };
+  const surahName = n => (M && M.names[n - 1]) || (SUWAR && SUWAR[n]) || "";
+  const stopMark = () => { const l = store.get("ayahMarks", []); return Array.isArray(l) ? l.find(x => x && x.k === "stop" && x.s && x.a) : null; };
+  const go = p => { p = Math.max(1, Math.min(604, p | 0)); if (p === currentPage) return; currentPage = p; renderMushaf(); };
+  /* titles */
+  function paint() {
+    const p = currentPage, row = M && M.pages[p - 1];
+    const opt = readingSelect.options[readingSelect.selectedIndex];
+    $("#mxSurah").textContent = "سورة " + (row ? surahName(row[0]) : (opt ? opt.textContent.replace(/^[^·]*·\s*/, "") : ""));
+    $("#mxMeta").textContent = (row ? "الجزء " + ard(row[4]) + " · " : "") + "صفحة " + ard(p);
+    if (range && document.activeElement !== range) range.value = String(p);
+    if (out) out.textContent = ard(p);
+    markRibbon();
+  }
+  document.addEventListener("sakina:mushafpage", () => { if (on) paint(); else markRibbon(); });
+  /* the ribbon shows on the page that holds it */
+  function markRibbon() {
+    const m = stopMark();
+    $$("#qReading .mushaf-sheet").forEach(sh => sh.classList.remove("has-ribbon"));
+    $$("#qReading .ayahPolygon.is-stop").forEach(pg => { pg.classList.remove("is-stop"); });
+    if (!m) return;
+    const pg = document.querySelector('#qReading .ayahPolygon[surah="' + m.s + '"][ayah="' + m.a + '"]');
+    if (pg) { pg.classList.add("is-stop"); const sh = pg.closest(".mushaf-sheet"); if (sh) sh.classList.add("has-ribbon"); }
+  }
+  /* controls: shown on entering, then step back; one tap on an empty part toggles them */
+  function showUI(v) {
+    ui = v; root.classList.toggle("mx-ui", v); clearTimeout(uiT);
+    if (v && sheet.hidden) uiT = setTimeout(() => { if (sheet.hidden) showUI(false); }, 4000);
+  }
+  $("#qReading").addEventListener("click", e => {
+    if (!on || e.target.closest(".ayahPolygon, #mxTop, #mxBot, #mxSheet, #ayahBar, .tafsir-panel, button, a, input, select")) return;
+    if (!bar.hidden) { closeBar(); return; }
+    showUI(!ui);
+  });
+  /* enter / leave */
+  const canFs = !!(root.requestFullscreen && document.fullscreenEnabled);
+  if (fsBtn) fsBtn.hidden = !canFs;
+  const set = v => {
+    on = v; root.classList.toggle("read-focus", v); top.hidden = bot.hidden = !v; closeSheet(); closeBar();
+    root.classList.toggle("tahajjud", v && !!store.get("tahajjud", false));
+    btn.setAttribute("aria-pressed", String(v));
+    if (v) {
+      $("#qReading").scrollIntoView({ block: "start" }); data().then(paint); paint(); showUI(true); track("reading_mode", { on: 1 });
+      if (canFs && !document.fullscreenElement && matchMedia("(pointer:coarse)").matches) root.requestFullscreen({ navigationUI: "hide" }).catch(() => {});
+    } else { showUI(false); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
+    try { window.__fitRead && window.__fitRead(); } catch (_) {}
+  };
+  btn.onclick = () => set(!on);
+  $("#readExit").onclick = () => { set(false); btn.focus({ preventScroll: true }); };
+  if (fsBtn) fsBtn.onclick = () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else root.requestFullscreen({ navigationUI: "hide" }).catch(() => {}); };
+  document.addEventListener("keydown", e => {
+    if (!on) return;
+    if (e.key === "Escape") { if (!sheet.hidden) closeSheet(); else if (!bar.hidden) closeBar(); else set(false); }
+    else if (e.key === "ArrowLeft" && !e.target.closest("input")) { const b = $("#pageNext"); if (!b.disabled) b.click(); }
+    else if (e.key === "ArrowRight" && !e.target.closest("input")) { const b = $("#pagePrev"); if (!b.disabled) b.click(); }
+  });
+  addEventListener("hashchange", () => { if (on && location.hash !== "#quran") set(false); });
+  $("#qListen").addEventListener("click", () => { if (on) set(false); });
+  /* swipe: right = next page (as a printed mushaf turns) */
   { let tx = null, ty = 0;
     pageHost.addEventListener("touchstart", e => { if (!on || e.touches.length > 1) { tx = null; return; } tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
     pageHost.addEventListener("touchend", e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
       if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) { const b = $(dx > 0 ? "#pageNext" : "#pagePrev"); if (b && !b.disabled) b.click(); } }, { passive: true }); }
-  const rbPrev = $("#readPrev"), rbNext = $("#readNext");
-  if (rbPrev) rbPrev.onclick = () => { const b = $("#pagePrev"); if (!b.disabled) b.click(); };
-  if (rbNext) rbNext.onclick = () => { const b = $("#pageNext"); if (!b.disabled) b.click(); };
-  btn.onclick = () => set(!on);
-  $("#readExit").onclick = () => { set(false); btn.focus({ preventScroll: true }); };
-  $("#readZoomIn").onclick = () => { if (z < ZOOM.length - 1) { z++; store.set("readZoom", ZOOM[z]); zoom(); } };
-  $("#readZoomOut").onclick = () => { if (z > 0) { z--; store.set("readZoom", ZOOM[z]); zoom(); } };
-  night.onclick = () => { const v = !store.get("tahajjud", false); store.set("tahajjud", v); setNight(v); track("tahajjud", { on: v ? 1 : 0 }); };
-  document.addEventListener("keydown", e => { if (on && e.key === "Escape") set(false); });
-  addEventListener("hashchange", () => { if (on && location.hash !== "#quran") set(false); });
-  $("#qListen").addEventListener("click", () => { if (on) set(false); });
-  zoom();
+  /* page slider (right to left, like the page order) */
+  if (range) {
+    range.addEventListener("input", () => { if (out) out.textContent = ard(+range.value); showUI(true); });
+    range.addEventListener("change", () => go(+range.value));
+  }
+  /* sheets */
+  function openSheet(title, html, onClick) {
+    $("#mxSheetTitle").textContent = title; body.innerHTML = html; body.onclick = onClick || null;
+    sheet.hidden = false; showUI(true); clearTimeout(uiT);
+    requestAnimationFrame(() => sheet.classList.add("in"));
+  }
+  function closeSheet() { if (!sheet || sheet.hidden) return; sheet.classList.remove("in"); sheet.hidden = true; body.innerHTML = ""; if (on) showUI(true); }
+  sheet.addEventListener("click", e => { if (e.target.closest("[data-mx-close]")) closeSheet(); });
+  const tabs = (active) => '<div class="mx-tabs" role="tablist">' + [["s", "السور"], ["j", "الأجزاء"], ["p", "صفحة"]].map(([k, t]) => '<button type="button" role="tab" data-tab="' + k + '" aria-selected="' + (k === active) + '">' + t + "</button>").join("") + "</div>";
+  function indexSheet(tab) {
+    data().then(() => {
+      let list = "";
+      if (tab === "j") {
+        const starts = []; if (M) M.pages.forEach((r, i) => { if (!starts[r[4]]) starts[r[4]] = i + 1; });
+        list = '<div class="mx-grid">' + starts.map((p, j) => p ? '<button type="button" data-go="' + p + '"><b>الجزء ' + ard(j) + '</b><small>صفحة ' + ard(p) + "</small></button>" : "").join("") + "</div>";
+      } else if (tab === "p") {
+        list = '<form class="mx-pageform" data-pageform><label for="mxPageIn">رقم الصفحة (١ إلى ٦٠٤)</label><input id="mxPageIn" type="number" inputmode="numeric" min="1" max="604" value="' + currentPage + '"><button type="submit" class="chip primary">اذهب</button></form>';
+      } else {
+        const now = M && M.pages[currentPage - 1];
+        list = '<div class="mx-list">' + SURAH_START_PAGE.map((p, i) => '<button type="button" data-go="' + p + '"' + (now && now[0] === i + 1 ? ' aria-current="true"' : "") + '><span class="mx-n">' + ard(i + 1) + "</span><b>" + esc(surahName(i + 1) || "") + '</b><small>صفحة ' + ard(p) + "</small></button>").join("") + "</div>";
+      }
+      openSheet("الفهرس", tabs(tab) + list, e => {
+        const t = e.target.closest("[data-tab]"); if (t) { indexSheet(t.dataset.tab); return; }
+        const g = e.target.closest("[data-go]"); if (g) { go(+g.dataset.go); closeSheet(); }
+      });
+      const f = body.querySelector("[data-pageform]");
+      if (f) f.addEventListener("submit", e => { e.preventDefault(); const v = +body.querySelector("#mxPageIn").value; if (v >= 1 && v <= 604) { go(v); closeSheet(); } });
+      if (tab === "s") { const c = body.querySelector('[aria-current="true"]'); if (c) c.scrollIntoView({ block: "center" }); }
+    });
+  }
+  function ribbonGo() {
+    const m = stopMark();
+    if (!m) { toast("اضغط على أي آية واختار «الشريطة» عشان تحطها"); return; }
+    data().then(() => { const p = pageOf(m.s, m.a); if (p) { go(p); toast("الشريطة: سورة " + surahName(m.s) + "، الآية " + ard(m.a)); } });
+  }
+  function listenPage() {
+    data().then(() => { const r = M && M.pages[currentPage - 1]; if (!r || !tools().ayahAction) return; tools().ayahAction("listen", r[0], r[1]); });
+  }
+  function lookSheet() {
+    const th = root.classList.contains("tahajjud") ? "tahajjud" : (root.dataset.theme === "dark" ? "dark" : "light");
+    const r = M && M.pages[currentPage - 1], su = r ? r[0] : +readingSelect.value, ay = r ? r[1] : 1;
+    const link = "/surahs/" + SURAH_SLUGS[su - 1] + "/#ayah-" + ay;
+    openSheet("المظهر", '<div class="mx-seg" role="group" aria-label="المظهر">' + [["light", "ورق"], ["dark", "ليل"], ["tahajjud", "تهجّد"]].map(([k, t]) => '<button type="button" data-th="' + k + '" aria-pressed="' + (k === th) + '">' + t + "</button>").join("") + "</div>" +
+      '<p class="mx-note">صفحة المصحف على قد عرض الشاشة عشان كل سطر يفضل كامل. لو عايز خط أكبر، اقرأ نص السورة نفسه وكبّره براحتك.</p><a class="chip mx-wide" href="' + link + '">اقرأ نص السورة بخط أكبر</a>', e => {
+      const b = e.target.closest("[data-th]"); if (!b) return;
+      const k = b.dataset.th;
+      if (k === "tahajjud") { store.set("tahajjud", true); root.classList.add("tahajjud"); }
+      else { store.set("tahajjud", false); root.classList.remove("tahajjud"); store.set("themeMode", "manual"); store.set("theme", k); root.dataset.theme = k; }
+      body.querySelectorAll("[data-th]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      track("mushaf_look", { theme: k });
+    });
+  }
+  let wake = null;
+  function moreSheet() {
+    const canWake = "wakeLock" in navigator, url = location.origin + "/mushaf/?page=" + currentPage;
+    openSheet("المزيد", '<div class="mx-menu">' +
+      (canWake ? '<button type="button" data-more="wake" aria-pressed="' + !!wake + '">' + (wake ? "الشاشة هتفضل منوّرة ✓" : "خلّي الشاشة منوّرة وانت بتقرا") + "</button>" : "") +
+      '<button type="button" data-more="share">شارك الصفحة</button><button type="button" data-more="copy">انسخ رابط الصفحة</button>' +
+      '<button type="button" data-more="search">ابحث في القرآن</button><button type="button" data-more="exit">اخرج من ملء الشاشة</button></div>', e => {
+      const b = e.target.closest("[data-more]"); if (!b) return;
+      const k = b.dataset.more;
+      if (k === "wake") {
+        if (wake) { wake.release().catch(() => {}); wake = null; b.setAttribute("aria-pressed", "false"); b.textContent = "خلّي الشاشة منوّرة وانت بتقرا"; }
+        else navigator.wakeLock.request("screen").then(l => { wake = l; l.addEventListener("release", () => { wake = null; }); b.setAttribute("aria-pressed", "true"); b.textContent = "الشاشة هتفضل منوّرة ✓"; }).catch(() => toast("المتصفح ده مش بيسمح بكده"));
+      } else if (k === "share") { if (navigator.share) navigator.share({ title: "مصحف المدينة · صفحة " + ard(currentPage), url }).catch(() => {}); else navigator.clipboard && navigator.clipboard.writeText(url).then(() => toast("اتنسخ رابط الصفحة")); }
+      else if (k === "copy") { navigator.clipboard && navigator.clipboard.writeText(url).then(() => toast("اتنسخ رابط الصفحة")); }
+      else if (k === "search") { set(false); const i = document.querySelector("#v-quran input[type=search], .hub-search input"); if (i) { i.scrollIntoView({ block: "center" }); i.focus(); } }
+      else if (k === "exit") set(false);
+    });
+  }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && wake === null) return; });
+  bot.addEventListener("click", e => {
+    const b = e.target.closest("[data-mx]"); if (!b) return;
+    const k = b.dataset.mx; track("mushaf_tool", { tool: k });
+    if (k === "index") indexSheet("s"); else if (k === "ribbon") ribbonGo(); else if (k === "listen") listenPage(); else if (k === "look") lookSheet(); else if (k === "more") moreSheet();
+  });
+  /* the ayah action bar (normal view and full screen) */
+  function openBar(su, ay, shape) {
+    sel = { s: su, a: ay, shape };
+    $("#ayahBarRef").textContent = "سورة " + (surahName(su) || SUWAR[su] || "") + " · الآية " + ard(ay);
+    bar.hidden = false; requestAnimationFrame(() => bar.classList.add("in"));
+    if (on) showUI(false);
+  }
+  function closeBar() {
+    if (!bar || bar.hidden) return; bar.classList.remove("in"); bar.hidden = true;
+    if (sel && sel.shape && !$("#tafsirPanel").classList.contains("tafsir-open")) sel.shape.setAttribute("fill-opacity", "0");
+  }
+  window.__ayahBar = openBar;
+  bar.addEventListener("click", e => {
+    const b = e.target.closest("[data-ab]"); if (!b || !sel) return;
+    const k = b.dataset.ab, su = sel.s, ay = sel.a; track("ayah_bar", { act: k });
+    if (k === "tafsir") { closeBar(); openTafsirSheet(su, ay, "tafsir"); }
+    else if (k === "words") { closeBar(); openTafsirSheet(su, ay, "words"); }
+    else if (k === "ribbon") {
+      let l = store.get("ayahMarks", []); if (!Array.isArray(l)) l = [];
+      l = l.filter(x => !(x && x.k === "stop"));
+      l.push({ k: "stop", stop: 1, s: su, a: ay, slug: SURAH_SLUGS[su - 1], name: surahName(su) || SUWAR[su], t: Date.now() });
+      store.set("ayahMarks", l); markRibbon(); closeBar(); toast("حطيت الشريطة على الآية " + ard(ay));
+    } else if (tools().ayahAction) { closeBar(); tools().ayahAction(k, su, ay); }
+  });
+  document.addEventListener("click", e => { if (!bar.hidden && !e.target.closest("#ayahBar, .ayahPolygon")) closeBar(); }, true);
+  addEventListener("storage", e => { if (e.key === "sakina:ayahMarks") markRibbon(); });
+  /* listening: the recited ayah lights up and the page follows (paused for 20 s after you turn a page yourself) */
+  let manualAt = 0, rec = null;
+  ["#pagePrev", "#pageNext"].forEach(id => { const b = $(id); if (b) b.addEventListener("click", e => { if (e.isTrusted) manualAt = Date.now(); }); });
+  if (range) range.addEventListener("change", () => { manualAt = Date.now(); });
+  pageHost.addEventListener("touchend", () => { manualAt = Date.now(); }, { passive: true });
+  const light = () => {
+    $$("#qReading .ayahPolygon.is-recited").forEach(p => p.classList.toggle("is-recited", false));
+    if (!rec) return;
+    const pg = document.querySelector('#qReading .ayahPolygon[surah="' + rec.surah + '"][ayah="' + rec.ayah + '"]');
+    if (pg) pg.classList.add("is-recited");
+    else if (Date.now() - manualAt > 20000) data().then(() => { const p = pageOf(rec.surah, rec.ayah); if (p) go(p); });
+  };
+  document.addEventListener("sakina:recitedayah", e => { rec = e.detail; light(); });
+  document.addEventListener("sakina:mushafpage", () => setTimeout(light, 400));
+  /* a slim play/pause with the controls while something plays */
+  const pp = document.createElement("button"); pp.type = "button"; pp.className = "mx-pp"; pp.hidden = true;
+  const ppPaint = () => { const i = window.sakinaApp && sakinaApp.info(); const has = !!(i && i.item); pp.hidden = !has; if (!has) return;
+    pp.setAttribute("aria-label", (i.playing ? "إيقاف مؤقت: " : "تشغيل: ") + (i.item.title || "") + (i.recName ? " · " + i.recName : ""));
+    pp.innerHTML = (i.playing ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>' : '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>') + '<span>' + esc(i.item.title || "") + "</span>"; };
+  pp.onclick = () => { const i = window.sakinaApp && sakinaApp.info(); if (!i || !i.item) return; if (i.playing) sakinaApp.pause(); else sakinaApp.resume(); setTimeout(ppPaint, 200); };
+  bot.insertBefore(pp, bot.firstChild);
+  setTimeout(() => { if (window.sakinaApp && sakinaApp.onChange) sakinaApp.onChange(ppPaint); ppPaint(); }, 0);
+  audio.addEventListener("play", ppPaint); audio.addEventListener("pause", ppPaint);
 })();
+
 (() => {
   const open = $("#qOpenMushaf"); if (!open) return;
   const sub = $("#qOpenSub");
@@ -2780,7 +2993,7 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
   };
   addEventListener("hashchange", paint);
 })();
-$("#tafsirClose").onclick = () => { ++tafsirRequest; $("#tafsirPanel").classList.remove("tafsir-open"); };
+$("#tafsirClose").onclick = () => { ++tafsirRequest; $("#tafsirPanel").classList.remove("tafsir-open"); $$(".ayahPolygon").forEach(p => p.setAttribute("fill-opacity", "0")); };
 readingSelect.onchange = loadReading;
 $("#readingPrev").onclick = () => { if (+readingSelect.value > 1) { readingSelect.value = String(+readingSelect.value - 1); loadReading(); } };
 $("#readingNext").onclick = () => { if (+readingSelect.value < 114) { readingSelect.value = String(+readingSelect.value + 1); loadReading(); } };
@@ -3440,14 +3653,14 @@ window.sakinaApp = {
 { let toolsOn = false;
   const loadTools = () => { if (toolsOn) return; toolsOn = true;
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=fe898340"; document.head.appendChild(l);
-    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=c936aefd"; t.async = true; document.head.appendChild(t); };
+    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=09d538b1"; t.async = true; document.head.appendChild(t); };
   const onHome = !location.hash || location.hash === "#radio";
   if (!onHome) loadTools();
   else { (window.requestIdleCallback || (f => setTimeout(f, 2500)))(loadTools, { timeout: 4000 });
     addEventListener("hashchange", loadTools, { once: true });
     ["pointerdown", "keydown"].forEach(ev => addEventListener(ev, loadTools, { once: true, passive: true })); } }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=e7b6f96d"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=bc49476e"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=53e37f48"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */

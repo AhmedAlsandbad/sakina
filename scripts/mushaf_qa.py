@@ -1,49 +1,94 @@
-"""Mushaf reading mode check (Dec 26): at phone widths and a short in-app-browser height, every A-/A+ step on pages
-1, 2, 77 and 604 in full-screen reading mode and in the normal view. For each page: the drawn page must fit inside the
-screen (no part left or right of it) and its viewBox must contain the page's whole drawn content (getBBox), so no line
-can be cut. Screenshots of the focus page per width."""
+"""Mushaf check (Dec 26). Full screen and normal view at phone widths with a short in-app-browser height, landscape and
+desktop: the drawn page stays inside the screen and its viewBox holds the whole drawn page (so no line can be cut); the
+controls show and hide; tapping an ayah opens the ayah bar with whole labels; the tafsir opens in its own sheet with its
+heading in view; the ribbon goes on the page; the index sheet opens; swipe turns the page."""
 import json, sys
 from playwright.sync_api import sync_playwright
 base, out = sys.argv[1], sys.argv[2]
 res = {}
-M = r"""() => { const vw = innerWidth, out = [];
-  document.querySelectorAll('#qReading .mushaf-art').forEach(svg => { const r = svg.getBoundingClientRect(), host = svg.parentElement.getBoundingClientRect();
-    let bb = null, vb = (svg.getAttribute('viewBox') || '').split(/[ ,]+/).map(Number), ok = null;
-    try { const b = svg.getBBox(); bb = [b.x, b.y, b.width, b.height]; ok = vb.length === 4 && vb[0] <= b.x + .01 && vb[1] <= b.y + .01 && vb[0] + vb[2] >= b.x + b.width - .01 && vb[1] + vb[3] >= b.y + b.height - .01; } catch (e) {}
-    out.push({ left: Math.round(r.left * 10) / 10, right: Math.round(r.right * 10) / 10, w: Math.round(r.width), h: Math.round(r.height), hostL: Math.round(host.left), hostR: Math.round(host.right), inScreen: r.left >= -0.5 && r.right <= vw + 0.5, contentInBox: ok }); });
-  const bar = document.getElementById('readBar'), br = bar && bar.getBoundingClientRect();
-  return { vw, sw: document.documentElement.scrollWidth, pages: out, bar: br && [Math.round(br.left), Math.round(br.right), Math.round(br.height)], barFits: br ? (br.left >= 0 && br.right <= vw) : null,
-    zoomIn: document.getElementById('readZoomIn') && document.getElementById('readZoomIn').disabled }; }"""
+PAGE = r"""() => { const vw = innerWidth, vh = innerHeight, out = [];
+  document.querySelectorAll('#qReading .mushaf-art').forEach(svg => { const r = svg.getBoundingClientRect();
+    let ok = null, vb = (svg.getAttribute('viewBox') || '').split(/[ ,]+/).map(Number);
+    try { const b = svg.getBBox(); ok = vb.length === 4 && vb[0] <= b.x + .01 && vb[1] <= b.y + .01 && vb[0] + vb[2] >= b.x + b.width - .01 && vb[1] + vb[3] >= b.y + b.height - .01; } catch (e) {}
+    out.push({ l: Math.round(r.left), r: Math.round(r.right), t: Math.round(r.top), b: Math.round(r.bottom), inX: r.left >= -0.5 && r.right <= vw + 0.5, contentInBox: ok }); });
+  const vis = id => { const e = document.getElementById(id); if (!e || e.hidden) return null; const s = getComputedStyle(e), r = e.getBoundingClientRect(); return { op: +s.opacity, t: Math.round(r.top), b: Math.round(r.bottom), l: Math.round(r.left), r: Math.round(r.right) }; };
+  const cut = sel => [...document.querySelectorAll(sel)].filter(e => e.offsetParent && (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1)).map(e => e.textContent.trim());
+  return { vw, vh, sw: document.documentElement.scrollWidth, pages: out, top: vis('mxTop'), bot: vis('mxBot'), bar: vis('ayahBar'), sheet: vis('mxSheet'), ui: document.documentElement.classList.contains('mx-ui'),
+    title: (document.getElementById('mxSurah') || {}).textContent, meta: (document.getElementById('mxMeta') || {}).textContent, barCut: cut('#ayahBar .ab-row button span'), toolCut: cut('#mxBot .mx-tools button span'),
+    tafsir: (() => { const p = document.getElementById('tafsirPanel'); if (!p || !p.classList.contains('tafsir-open')) return null; const r = p.getBoundingClientRect(), h = p.querySelector('.tp-ref'), c = document.getElementById('tafsirClose');
+      return { t: Math.round(r.top), b: Math.round(r.bottom), pos: getComputedStyle(p).position, ref: h && h.textContent, refTop: h && Math.round(h.getBoundingClientRect().top), closeVisible: c ? c.getBoundingClientRect().top >= r.top - 1 && c.getBoundingClientRect().bottom <= vh : null, mode: p.dataset.mode }; })() }; }"""
+def ctx_for(b, w, h, theme="light", page=77, mobile=True):
+    c = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=2, is_mobile=mobile, has_touch=mobile, locale="ar", timezone_id="Asia/Dubai")
+    c.add_init_script("try{localStorage.setItem('sakina:tipsSeen','true');localStorage.setItem('sakina:dhikrFloat','false');localStorage.setItem('sakina:mushafPage',%d);localStorage.setItem('sakina:themeMode',JSON.stringify('manual'));localStorage.setItem('sakina:theme',JSON.stringify('%s'))}catch(e){}" % (page, theme))
+    return c
+def open_reader(pg):
+    pg.goto(base + "/?quran=read#quran", wait_until="load")
+    pg.wait_for_selector("#qReading .mushaf-art", timeout=25000); pg.wait_for_timeout(900)
+TAP = "() => { const p = document.querySelector('#qReading .ayahPolygon[ayah=\"3\"]') || document.querySelector('#qReading .ayahPolygon'); p.dispatchEvent(new MouseEvent('click', { bubbles: true })); }"
 with sync_playwright() as p:
     b = p.chromium.launch()
-    for w in (375, 390, 393, 430):
+    sizes = [(320, 640), (375, 640), (390, 664), (393, 640), (430, 740), (844, 390), (1280, 800)]
+    for w, h in sizes:
         for pg_n in (1, 2, 77, 604):
-            ctx = b.new_context(viewport={"width": w, "height": 640}, device_scale_factor=2, is_mobile=True, has_touch=True, locale="ar", timezone_id="Asia/Dubai")
-            ctx.add_init_script("try{localStorage.setItem('sakina:tipsSeen','true');localStorage.setItem('sakina:mushafPage',%d);localStorage.setItem('sakina:readZoom','1')}catch(e){}" % pg_n)
-            pg = ctx.new_page(); key = f"w{w}-p{pg_n}"
+            mobile = w < 1000
+            ctx = ctx_for(b, w, h, page=pg_n, mobile=mobile); pg = ctx.new_page(); key = f"{w}x{h}-p{pg_n}"
             try:
-                pg.goto(base + "/?quran=read#quran", wait_until="load")
-                pg.wait_for_selector("#qReading .mushaf-art", timeout=20000); pg.wait_for_timeout(800)
-                res[key + "-normal"] = pg.evaluate(M)
-                pg.evaluate("() => document.getElementById('readFocus').click()"); pg.wait_for_timeout(700)
-                for z in range(4):
-                    res[f"{key}-focus-z{z}"] = pg.evaluate(M)
-                    if z == 0 and pg_n == 77: pg.screenshot(path=f"{out}/mushaf-focus-{w}-p77-z0.png")
-                    if z == 3 and pg_n in (77, 1): pg.screenshot(path=f"{out}/mushaf-focus-{w}-p{pg_n}-z3.png")
-                    if z < 3: pg.evaluate("() => document.getElementById('readZoomIn').click()"); pg.wait_for_timeout(300)
-                # swipe right = next page
-                box = pg.query_selector("#readingVerses").bounding_box()
-                if pg_n == 77 and w == 390:
-                    pg.evaluate("""() => { const h = document.getElementById('readingVerses'); const t = (type, x) => h.dispatchEvent(new TouchEvent(type, { bubbles: true, touches: type === 'touchend' ? [] : [new Touch({ identifier: 1, target: h, clientX: x, clientY: 300 })], changedTouches: [new Touch({ identifier: 1, target: h, clientX: x, clientY: 300 })] })); t('touchstart', 100); t('touchend', 260); }""")
-                    pg.wait_for_timeout(1500)
-                    res["swipe-next"] = pg.evaluate("() => document.getElementById('readBarPage').textContent")
+                open_reader(pg)
+                res[key + "-normal"] = pg.evaluate(PAGE)
+                if pg_n == 77 and w in (320, 390, 1280): pg.screenshot(path=f"{out}/normal-{w}.png")
+                pg.evaluate("() => document.getElementById('readFocus').click()"); pg.wait_for_timeout(900)
+                res[key + "-full-ui"] = pg.evaluate(PAGE)
+                if pg_n == 77: pg.screenshot(path=f"{out}/full-ui-{w}x{h}.png")
+                pg.wait_for_timeout(4600)
+                res[key + "-full-quiet"] = pg.evaluate(PAGE)
+                if pg_n == 77: pg.screenshot(path=f"{out}/full-quiet-{w}x{h}.png")
+                if pg_n == 77:
+                    pg.evaluate(TAP); pg.wait_for_timeout(500)
+                    res[key + "-bar"] = pg.evaluate(PAGE); pg.screenshot(path=f"{out}/bar-{w}x{h}.png")
+                    pg.evaluate("() => document.querySelector('#ayahBar [data-ab=\"tafsir\"]').click()"); pg.wait_for_timeout(2500)
+                    res[key + "-tafsir"] = pg.evaluate(PAGE); pg.screenshot(path=f"{out}/tafsir-{w}x{h}.png")
+                    pg.evaluate("() => document.getElementById('tafsirClose').click()"); pg.wait_for_timeout(300)
+                    pg.evaluate(TAP); pg.wait_for_timeout(400)
+                    pg.evaluate("() => document.querySelector('#ayahBar [data-ab=\"ribbon\"]').click()"); pg.wait_for_timeout(400)
+                    res[key + "-ribbon"] = pg.evaluate("() => ({ sheet: !!document.querySelector('#qReading .mushaf-sheet.has-ribbon'), stored: localStorage.getItem('sakina:ayahMarks') })")
+                    pg.evaluate("() => document.getElementById('qReading').dispatchEvent(new MouseEvent('click', { bubbles: true }))"); pg.wait_for_timeout(400)
+                    res[key + "-tap-ui"] = pg.evaluate("() => document.documentElement.classList.contains('mx-ui')")
+                    pg.evaluate("() => document.querySelector('#mxBot [data-mx=\"index\"]').click()"); pg.wait_for_timeout(900)
+                    res[key + "-index"] = pg.evaluate(PAGE); pg.screenshot(path=f"{out}/index-{w}x{h}.png")
+                    pg.evaluate("() => { const b = document.querySelector('#mxSheetBody [data-go=\"293\"]'); if (b) b.click(); }"); pg.wait_for_timeout(1800)
+                    res[key + "-after-index"] = pg.evaluate("() => (document.getElementById('mxMeta') || {}).textContent")
+                    if mobile:
+                        pg.evaluate("""() => { const h = document.getElementById('readingVerses'); const t = (type, x) => h.dispatchEvent(new TouchEvent(type, { bubbles: true, touches: type === 'touchend' ? [] : [new Touch({ identifier: 1, target: h, clientX: x, clientY: 300 })], changedTouches: [new Touch({ identifier: 1, target: h, clientX: x, clientY: 300 })] })); t('touchstart', 100); t('touchend', 280); }""")
+                        pg.wait_for_timeout(1500)
+                        res[key + "-swipe"] = pg.evaluate("() => (document.getElementById('mxMeta') || {}).textContent")
                 pg.evaluate("() => document.getElementById('readExit').click()"); pg.wait_for_timeout(500)
-                res[key + "-after-exit"] = pg.evaluate(M)
+                res[key + "-exit"] = pg.evaluate("() => ({ focus: document.documentElement.classList.contains('read-focus'), scrollW: document.documentElement.scrollWidth, vw: innerWidth })")
+                if pg_n == 77 and w == 390:
+                    pg.evaluate(TAP); pg.wait_for_timeout(500)
+                    res[key + "-normal-bar"] = pg.evaluate(PAGE); pg.screenshot(path=f"{out}/normal-bar-390.png")
+                    pg.evaluate("() => document.querySelector('#ayahBar [data-ab=\"words\"]').click()"); pg.wait_for_timeout(3000)
+                    res[key + "-words"] = pg.evaluate(PAGE); pg.screenshot(path=f"{out}/words-390.png")
             except Exception as e:
                 res[key] = {"error": str(e)[:300]}
             ctx.close()
+    for th in ("dark", "tahajjud"):
+        ctx = ctx_for(b, 390, 664, theme="dark", page=77)
+        if th == "tahajjud": ctx.add_init_script("try{localStorage.setItem('sakina:tahajjud','true')}catch(e){}")
+        pg = ctx.new_page()
+        try:
+            open_reader(pg); pg.evaluate("() => document.getElementById('readFocus').click()"); pg.wait_for_timeout(900)
+            pg.screenshot(path=f"{out}/full-{th}.png"); res["theme-" + th] = pg.evaluate(PAGE)
+        except Exception as e:
+            res["theme-" + th] = {"error": str(e)[:200]}
+        ctx.close()
     b.close()
-bad = [k for k, v in res.items() if isinstance(v, dict) and ("error" in v or any((not x.get("inScreen")) or x.get("contentInBox") is False for x in v.get("pages", [])) or v.get("barFits") is False)]
+bad = []
+for k, v in res.items():
+    if not isinstance(v, dict): continue
+    if v.get("error"): bad.append(k); continue
+    if any((not x.get("inX")) or x.get("contentInBox") is False for x in v.get("pages", [])): bad.append(k)
+    if v.get("barCut") or v.get("toolCut"): bad.append(k + ":cut")
+    if v.get("sw") and v.get("vw") and v["sw"] > v["vw"] + 1: bad.append(k + ":overflow")
 res["_bad"] = bad
 json.dump(res, open(f"{out}/mushaf.json", "w"), indent=1, ensure_ascii=False)
 print("BAD", bad)
