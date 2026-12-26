@@ -685,6 +685,8 @@
     if (pull > 0 && pull < 280) { if (!was || Math.abs(was - pull) > 1) de.style.setProperty("--pull", pull + "px"); de.classList.add("sky-up"); }
     /* the first-paint script in index.html reads this next time, so it never has to measure the page while it loads */
     if (pull > 0 && pull < 280) { try { localStorage.setItem("sakina:pull", JSON.stringify({ w: window.innerWidth, p: pull })); } catch (e) {} }
+    /* something above the sky for a moment at load (a card still settling): look again before giving up */
+    else if ((skyUp.m = (skyUp.m || 0) + 1) < 20) setTimeout(skyUp, 300);
     else de.classList.remove("sky-up");
   }
   var atTop = function () { de.classList.toggle("at-top", window.scrollY < 8); };
