@@ -310,11 +310,11 @@
 
   if (/^\/ramadan\/?$/.test(location.pathname) && document.getElementById("ramadanApp")) {
     const s = document.createElement("script");
-    s.src = "/ramadan.js?v=9490b842";
+    s.src = "/ramadan.js?v=54891b67";
     s.defer = true;
     document.head.appendChild(s);
     const c = document.createElement("script");
-    c.src = "/season.js?v=1aa9161d";
+    c.src = "/season.js?v=64528229";
     c.defer = true;
     document.head.appendChild(c);
   }

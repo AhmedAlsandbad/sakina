@@ -4478,3 +4478,79 @@ html body #qReciter .save-hint{margin:8px 0 12px;font-size:.8125rem;line-height:
    from app-feel.css while the tab headings used El Messiri. El Messiri 600 is now preloaded (it was Reem Kufi, no longer
    used), so the headings come up in it on first load too. */
 html body .sh>h2,html body .why-sakina h2,html body .brand-intro h2,html body .hub-head h2,html body .discover-heading h2{font-family:var(--f-display2)!important;font-weight:600!important;letter-spacing:0}
+
+/* ===== Ramadan page template (row 22, his notes Dec 26) =====
+   The whole /ramadan/ page in Ramadan's mood, inside Sakina's identity: Sakina's own colours (Night: Ramadan night with
+   lantern gold; Paper: warm cream like the Maghrib hour), a calm sky at the top with the home card's scene, a faint
+   mashrabiya behind the content, one frame for every section, a small drawing from one set beside each heading, juz that
+   light up like lanterns. Texts, sources and times are unchanged; only the look and the order. html.rm-page is set by
+   season.js on this page only. */
+html.rm-page{--rm-gold:var(--gold);--rm-line:color-mix(in srgb,var(--gold) 38%,var(--rule));--rm-sky1:#f6e2b8;--rm-sky2:color-mix(in srgb,var(--panel) 92%,#f3d9a4)}
+html.rm-page[data-theme="dark"]{--rm-sky1:#0a2622;--rm-sky2:#123b33}
+html.rm-page body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23a77b36' stroke-width='.8' opacity='.16'%3E%3Cpath d='M36 6l8.5 8.5H56.5V26.5L65 35l-8.5 8.5V55.5H44.5L36 64l-8.5-8.5H15.5V43.5L7 35l8.5-8.5V14.5H27.5z'/%3E%3Cpath d='M36 22l13 13-13 13-13-13z'/%3E%3Cpath d='M0 0l7 7M72 0l-7 7M0 72l7-7M72 72l-7-7'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(120% 60% at 50% 0%,color-mix(in srgb,var(--gold) 12%,transparent),transparent 70%);background-size:72px 72px,100% 100%;background-attachment:scroll}
+html.rm-page[data-theme="dark"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23e3c27e' stroke-width='.8' opacity='.09'%3E%3Cpath d='M36 6l8.5 8.5H56.5V26.5L65 35l-8.5 8.5V55.5H44.5L36 64l-8.5-8.5H15.5V43.5L7 35l8.5-8.5V14.5H27.5z'/%3E%3Cpath d='M36 22l13 13-13 13-13-13z'/%3E%3Cpath d='M0 0l7 7M72 0l-7 7M0 72l7-7M72 72l-7-7'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(120% 50% at 50% 0%,color-mix(in srgb,var(--gold) 14%,transparent),transparent 70%)}
+
+/* Order: the hero, getting ready, the timetable, the khatma, then today's times; inside Ramadan today's times (imsak
+   and iftar) come right after the hero and «استعد لرمضان» moves down. One 16 gap between all blocks. */
+html.rm-page #ramadanApp{display:flex;flex-direction:column;gap:16px}
+html.rm-page #ramadanApp>*{margin-block:0!important;order:20}
+html.rm-page #ramadanApp>.seo-head{order:0}
+html.rm-page #ramadanApp>#rmCountdown{order:1}
+html.rm-page #ramadanApp>#rmPrep{order:2}
+html.rm-page #ramadanApp>#rmImsakBox{order:3}
+html.rm-page #ramadanApp>section:has(#rmJuz){order:4}
+html.rm-page #ramadanApp>.rm-times{order:5}
+html.rm-page.rm-now #ramadanApp>.rm-times{order:2}
+html.rm-page.rm-now #ramadanApp>#rmPrep{order:21}
+
+/* Hero: a sky with the hanging scene. */
+html.rm-page #rmCountdown.sakina-cd{position:relative;overflow:hidden;display:grid!important;grid-template-columns:1fr;justify-items:center;text-align:center;gap:4px;padding:0 20px 24px!important;border-radius:24px!important;border:1px solid var(--rm-line)!important;background:linear-gradient(180deg,var(--rm-sky1),var(--rm-sky2) 62%,var(--panel))!important;box-shadow:inset 0 0 0 5px color-mix(in srgb,var(--panel) 60%,transparent),inset 0 0 0 6px color-mix(in srgb,var(--gold) 18%,transparent)!important}
+html.rm-page #rmCountdown::before{content:"";position:absolute;inset:0 0 auto;height:120px;pointer-events:none;background:radial-gradient(1.4px 1.4px at 14% 30%,color-mix(in srgb,var(--gold) 70%,transparent) 50%,transparent 51%),radial-gradient(1.2px 1.2px at 82% 22%,color-mix(in srgb,var(--gold) 60%,transparent) 50%,transparent 51%),radial-gradient(1px 1px at 68% 60%,color-mix(in srgb,var(--gold) 55%,transparent) 50%,transparent 51%),radial-gradient(1.2px 1.2px at 30% 72%,color-mix(in srgb,var(--gold) 50%,transparent) 50%,transparent 51%)}
+html.rm-page[data-theme="dark"] #rmCountdown::before{background:radial-gradient(1.4px 1.4px at 14% 30%,#fff3cf 50%,transparent 51%),radial-gradient(1.2px 1.2px at 82% 22%,#fff3cf 50%,transparent 51%),radial-gradient(1px 1px at 68% 60%,#f6e3b0 50%,transparent 51%),radial-gradient(1.2px 1.2px at 30% 72%,#f6e3b0 50%,transparent 51%);opacity:.8}
+html.rm-page #rmCountdown .sakina-cd-art{position:relative;display:block;width:150px;height:158px;margin:0 auto -6px;color:var(--gold)}
+html.rm-page #rmCountdown .sakina-cd-art svg{width:150px;height:158px;overflow:visible}
+html.rm-page #rmCountdown .sakina-cd-tx{position:relative;align-items:center;gap:8px;max-width:34ch}
+html.rm-page #rmCountdown .sakina-cd-k{font-size:.875rem!important}
+html.rm-page #rmCountdown .sakina-cd-big{font-family:var(--f-display2);font-weight:600;font-size:1.375rem;line-height:1.6;color:var(--ink)}
+html.rm-page #rmCountdown .rh-n{font-family:var(--f-body);font-size:2.5rem;font-weight:700;line-height:1;color:var(--gold);vertical-align:-.16em;margin-inline:6px;font-variant-numeric:tabular-nums}
+html.rm-page #rmCountdown .sakina-cd-tx>span:last-child{font-size:.8125rem;line-height:1.7;color:var(--dim)}
+@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]).rm-page #rmCountdown .sakina-cd-art svg{animation:rhDrop .9s cubic-bezier(.33,1,.68,1) both}html:not([data-motion="reduce"]).rm-page #rmCountdown .rh-n{display:inline-block;animation:rhPop .6s .25s cubic-bezier(.33,1,.68,1) both}}
+
+/* One frame for every section, with a soft gold ring inside it. */
+html.rm-page #ramadanApp>:is(section.box,#rmPrep){position:relative;padding:20px 18px!important;border-radius:22px!important;border:1px solid var(--rm-line)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 5%,var(--panel)),var(--panel) 120px)!important;box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--panel) 70%,transparent),inset 0 0 0 5px color-mix(in srgb,var(--gold) 14%,transparent)!important}
+html.rm-page #ramadanApp>:is(section.box,#rmPrep)>h2{display:flex;align-items:center;gap:10px;margin:0 0 8px!important;font-family:var(--f-display2)!important;font-weight:600!important;color:var(--gold)}
+html.rm-page #ramadanApp>:is(section.box,#rmPrep)>h2::before{content:"";flex:none;width:28px;height:28px;background:var(--gold);-webkit-mask:var(--rm-ic) center/contain no-repeat;mask:var(--rm-ic) center/contain no-repeat}
+html.rm-page #ramadanApp>*{--rm-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 5.5a8.5 8.5 0 1 0 6 14.5A7 7 0 1 1 17 5.5z'/%3E%3Cpath d='M21.5 6l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z'/%3E%3C/svg%3E")}
+html.rm-page #ramadanApp>#rmPrep{--rm-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2v3'/%3E%3Cpath d='M10 7h8l1.5 3v10L18 23h-8l-1.5-3V10z'/%3E%3Cpath d='M8.5 15h11M12 7v16M16 7v16'/%3E%3Cpath d='M12 25.5h4'/%3E%3C/svg%3E")}
+html.rm-page #ramadanApp>.rm-times{--rm-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 24V14a8 8 0 0 1 16 0v10'/%3E%3Cpath d='M14 2.5v3.5M4 24h20'/%3E%3Cpath d='M11 24v-5a3 3 0 0 1 6 0v5'/%3E%3C/svg%3E")}
+html.rm-page #ramadanApp>#rmImsakBox{--rm-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='4' width='18' height='21' rx='3'/%3E%3Cpath d='M5 10h18M10 10v15M9 15h14M9 20h14'/%3E%3C/svg%3E")}
+html.rm-page #ramadanApp>section:has(#rmJuz),html.rm-page #ramadanApp>section.box:last-of-type{--rm-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 8c-3-2-6.5-2.5-10-2v16c3.5-.5 7 0 10 2 3-2 6.5-2.5 10-2V6c-3.5-.5-7 0-10 2z'/%3E%3Cpath d='M14 8v16'/%3E%3C/svg%3E")}
+html.rm-page #ramadanApp>section:has(.sleep-list):has(.links){--rm-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='14' cy='5' r='2'/%3E%3Ccircle cx='8.5' cy='8' r='2'/%3E%3Ccircle cx='19.5' cy='8' r='2'/%3E%3Ccircle cx='6.5' cy='14' r='2'/%3E%3Ccircle cx='21.5' cy='14' r='2'/%3E%3Ccircle cx='9' cy='19.5' r='2'/%3E%3Ccircle cx='19' cy='19.5' r='2'/%3E%3Cpath d='M14 21v5'/%3E%3C/svg%3E")}
+html.rm-page #ramadanApp>section.box:has(>h3){--rm-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 25V13a8 8 0 0 1 16 0v12z'/%3E%3Cpath d='M11.5 13a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M14 21h.01'/%3E%3C/svg%3E")}
+
+/* Today's times: the picker first, then one city's card (or the live times for other cities). */
+html.rm-page .rm-times{display:flex!important;flex-direction:column}
+html.rm-page .rm-times>*{order:9}
+html.rm-page .rm-times>h2{order:0}
+html.rm-page .rm-times>.rm-lead{order:1}
+html.rm-page .rm-times>.rm-city{order:2;margin:4px 0 12px!important}
+html.rm-page .rm-times>.rm-city-cards{order:3}
+html.rm-page .rm-times>#rmStatus{order:4}
+html.rm-page .rm-times>#rmTimes{order:5}
+html.rm-page .rm-times>p:has(#rmCityLink){order:6}
+html.rm-page .rm-times.rm-js:not(.rm-one) .rm-city-cards,html.rm-page .rm-times.rm-js .rm-city-card:not(.on){display:none!important}
+html.rm-page .rm-times.rm-one>:is(#rmStatus,#rmTimes,p:has(#rmCityLink)){display:none!important}
+html.rm-page .rm-city-card{border-color:var(--rm-line)!important}
+html.rm-page .rm-city-card .rm-card-method{margin-top:12px!important}
+html.rm-page .rm-city-card .rm-card-actions .chip{padding-inline:16px!important;min-height:44px}
+
+/* «استعد لرمضان»: the heading at the top like the other cards; the row buttons one width. */
+html.rm-page #rmPrep .sakina-prep-go{min-width:76px;justify-content:center;text-align:center}
+html.rm-page #rmPrep .sakina-prep-sub{margin:0 0 12px!important}
+
+/* Khatma: a finished juz lights up like a lantern. */
+html.rm-page .rm-juz[aria-pressed="true"]{background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 88%,#fff2cc),var(--gold))!important;color:var(--gold-ink)!important;border-color:var(--gold)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 18%,transparent),0 6px 18px -6px color-mix(in srgb,var(--gold) 80%,transparent)!important}
+html.rm-page .rm-juz[aria-pressed="true"] .rm-l{color:inherit!important;opacity:.85}
+
+/* Bottom bar on inner pages (row 23): solid, so the page's text no longer shows through the tabs. */
+html body:has(main.seo) .tabs-bottom{background:var(--panel)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 -1px 0 var(--rule),0 -8px 24px -16px rgba(0,0,0,.35)}
