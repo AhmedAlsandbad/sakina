@@ -105,12 +105,20 @@ with cf.ThreadPoolExecutor(12) as ex:
         r["reciter"] = rec; r["moshaf"] = mos; res.append(r)
 
 # ---- stations ----
-ds = open("data.js", encoding="utf-8").read()
-stations = re.findall(r'\{ id: "([a-z_]+)", name: "([^"]+)"[^}]*?url: "(https?://[^"]+)"', ds)
+stations = json.loads(subprocess.check_output(["node", "-e",
+    "global.window=global;global.SAKINA={};eval(require('fs').readFileSync('data.js','utf8'));"
+    "const S=(window.SAKINA||SAKINA).STATIONS||[];console.log(JSON.stringify(S.map(s=>[s.id,s.full||s.name,s.url,!!s.down])))"]).decode("utf-8"))
+stations = [(i, n, u) for i, n, u, d in stations if u]
 radios = jget("https://www.mp3quran.net/api/v3/radios?language=ar").get("radios", [])
 st_list = [(n, u) for _, n, u in stations] + [(r["name"], r["url"]) for r in radios if r.get("url")]
+def check_station(name, url):
+    r = check_stream(name, url)
+    if not r["ok"] and "backup.qurango.net" in url:   # the player tries the primary host too
+        r2 = check_stream(name, url.replace("backup.qurango.net", "qurango.net"))
+        if r2["ok"]: r2["note"] = "backup host failed (%s), primary host works, as the player does" % r.get("why"); return r2
+    return r
 with cf.ThreadPoolExecutor(8) as ex:
-    st_res = list(ex.map(lambda x: check_stream(*x), st_list))
+    st_res = list(ex.map(lambda x: check_station(*x), st_list))
 
 broken = [r for r in res if not r["ok"]]
 slow = [r for r in res if r["ok"] and r["secs"] and r["secs"] > 10]
