@@ -444,10 +444,13 @@
     var head = $("#ayahDayTitle"), acts = card.querySelector(".ayah-day-acts"), play = $("#ayahDayPlay");
     if (!head || !acts || !play) return;
     var go = document.createElement("a"); go.className = "chip primary ayah-mode-go"; go.hidden = true; acts.insertBefore(go, acts.firstChild);
+    /* Dec 26: the card keeps «آية اليوم» as its title in every state, so the ayah never reads as one of the adhkar;
+       the time of day is a small line that belongs to the main button. */
+    var note = document.createElement("p"); note.className = "ayah-mode-note"; note.hidden = true; acts.insertBefore(note, go);
     var MODES = {
-      morning: ["وقت أذكار الصباح", "أذكار الصباح", "/?period=morning#adhkar"],
-      evening: ["وقت أذكار المساء", "أذكار المساء", "/?period=evening#adhkar"],
-      sleep: ["قبل النوم", "أذكار النوم", "/?period=sleep#adhkar"],
+      morning: ["حان وقت أذكار الصباح", "أذكار الصباح", "/?period=morning#adhkar"],
+      evening: ["حان وقت أذكار المساء", "أذكار المساء", "/?period=evening#adhkar"],
+      sleep: ["قبل أن تنام", "أذكار النوم", "/?period=sleep#adhkar"],
       kahf: ["سورة الكهف يوم الجمعة", "اقرأ سورة الكهف", "/surahs/al-kahf/"],
       wird: ["وردك في رمضان", "ورد اليوم", "/weekly-wird/"]
     };
@@ -468,7 +471,8 @@
     function paint() {
       var m = mode(); if (m === last) return; last = m;
       var md = MODES[m];
-      head.textContent = md ? md[0] : "آية اليوم";
+      head.textContent = "آية اليوم";
+      note.textContent = md ? md[0] : ""; note.hidden = !md;
       card.dataset.mode = m || "ayah";
       if (md) { go.textContent = md[1]; go.href = md[2]; go.hidden = false; play.classList.remove("primary"); }
       else { go.hidden = true; play.classList.add("primary"); }

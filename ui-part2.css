@@ -3729,3 +3729,9 @@ html body #ayahDay .ayah-day-acts:has(>.ayah-mode-go:not([hidden]))>:not(.primar
 @container ayahday (max-width: 299px){html body #ayahDay .ayah-day-acts:has(>.ayah-mode-go:not([hidden])){grid-template-columns:1fr 1fr!important}html body #ayahDay .ayah-day-acts:has(>.ayah-mode-go:not([hidden]))>:last-child{grid-column:1/-1!important}}
 html[data-text="xl"] body #ayahDay .ayah-day-acts:has(>.ayah-mode-go:not([hidden])){grid-template-columns:1fr 1fr!important}
 html[data-text="xl"] body #ayahDay .ayah-day-acts:has(>.ayah-mode-go:not([hidden]))>:last-child{grid-column:1/-1!important}
+/* Dec 26 follow-up: the time-of-day line sits with the main button (the card's title stays «آية اليوم») */
+html body #ayahDay .ayah-day-acts>.ayah-mode-note{grid-column:1/-1!important;min-height:0!important;margin:0 0 -2px;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:0;
+  color:var(--gold)!important;font-size:.84rem;font-weight:600;line-height:1.5;text-align:center;white-space:normal}
+html body #ayahDay .ayah-day-acts>.ayah-mode-note[hidden]{display:none!important}
+/* the prayer tab's own card already says what the small next-prayer pill says, so the pill rests on this tab */
+html body main:has(>#v-prayer:not([hidden])) #nextChip,html body main:has(#v-prayer:not([hidden])) #nextChip{display:none!important}
