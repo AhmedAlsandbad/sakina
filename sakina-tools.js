@@ -356,6 +356,9 @@
       surahBox = $(".qs-surahs", box);
       var recEl = document.getElementById("recList");
       if (recEl) new MutationObserver(function () { syncEmpty(); }).observe(recEl, { childList: true });
+      /* a reciter found only as a radio station counts as a result too (specialist review: «عبدالعزيز سحيم» showed the station and "not found") */
+      var radEl = document.getElementById("radList");
+      if (radEl) new MutationObserver(function () { syncEmpty(); }).observe(radEl, { childList: true });
       new MutationObserver(function () { syncEmpty(); }).observe(surahBox, { attributes: true, attributeFilter: ["hidden"] });
       input.addEventListener("focus", prime, { once: true });
       input.addEventListener("input", function () { live(); clearTimeout(timer); timer = setTimeout(go, 280); });
@@ -375,7 +378,7 @@
     /* Dec 25 (his review: typing only «الحصري» filtered the reciters but still said «لم نجد»):
        the reciter and surah lists can fill in after the ayah search answers, so the "nothing
        found" note is re-checked whenever they change, and hides while any of them has results. */
-    function otherHits() { return !surahBox.hidden || !!document.querySelector("#recList [data-rec], #recList [data-sura-search], #recList [data-combo], #recList a.item"); }
+    function otherHits() { return !surahBox.hidden || !!document.querySelector("#recList [data-rec], #recList [data-sura-search], #recList [data-combo], #recList a.item, #radList button:not(.link-btn)"); }
     function syncEmpty() { var hb = $("#ayahHits"); if (hb && lastQ && !hits.length) hb.hidden = otherHits(); }
     function prime() { loadSite(); try { app.loadQuranFont(); } catch (e) {} quran().then(function (d) { data = d; }).catch(function () {}); }
     function go() {

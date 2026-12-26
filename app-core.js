@@ -924,9 +924,11 @@ function sleepCheck() {
     $("#sleepSel").value = "0"; sleepLabel(); emitSleepChange(); toast("انتهى مؤقت النوم"); return;
   }
   if (Date.now() - (P.lblT || 0) > 15000) { P.lblT = Date.now(); sleepLabel(); }
+  /* the fade runs only while the page is visible; in the background it keeps full volume and stops at the
+     real end time, never early (audit 215); coming back mid-fade restores the volume and fades from there */
   if (left <= FADE_MS && P.want) {
+    if (document.hidden) { if (sleepV0 !== null) { audio.volume = sleepV0; sleepV0 = null; } return; }
     if (sleepV0 === null) sleepV0 = audio.volume;
-    if (document.hidden) { P.sleepEnd = Date.now(); sleepCheck(); return; }
     audio.volume = Math.max(0, sleepV0 * left / FADE_MS);
   }
 }
@@ -948,7 +950,7 @@ audio.addEventListener("timeupdate", sleepCheck);
 document.addEventListener("visibilitychange", sleepCheck);
 function sleepLabel() {
   const b = $("#sleepBtn"), t = $("#sleepTxt");
-  if (P.sleepAtEnd) { b.classList.add("on"); t.textContent = "آخر السورة"; return; }
+  if (P.sleepAtEnd) { b.classList.add("on"); t.textContent = P.cur && P.cur.kind === "file" && /^سورة/.test(P.cur.title || "") ? "آخر السورة" : "آخر المقطع"; return; }
   if (!P.sleepEnd) { b.classList.remove("on"); t.textContent = ""; return; }
   b.classList.add("on"); t.textContent = ard(Math.max(0, Math.ceil((P.sleepEnd - Date.now()) / 60000))) + "د";
 }
@@ -1373,7 +1375,7 @@ function renderRadios() {
     if (favShown.length) rowsHtml += `<div class="group-h">المفضلة</div><div class="rows">` + favShown.map(radioRow).join("") + `</div>`;
     if (restShown.length) rowsHtml += `<div class="group-h">كل الإذاعات</div><div class="rows">` + restShown.map(radioRow).join("") + `</div>`;
   } else rowsHtml = `<div class="rows">` + stationRows + shown.map(radioRow).join("") + `</div>`;
-  $("#radList").innerHTML = (shown.length || stationRows) ? rowsHtml : `<div class="empty">${radioFavOnly ? "لا توجد إذاعات مفضلة مطابقة." : (norm($("#radSearch").value) ? "لم نجد نتائج لـ«" + esc($("#radSearch").value.trim()) + "». جرّب كلمة أقصر أو اكتبها بلا همزات وتشكيل." : "لا توجد إذاعة بهذا الاسم")}</div>`;
+  $("#radList").innerHTML = (shown.length || stationRows) ? rowsHtml : (norm($("#radSearch").value) && !radioFavOnly) ? "" : `<div class="empty">${radioFavOnly ? "لا توجد إذاعات مفضلة مطابقة." : "لا توجد إذاعة بهذا الاسم"}</div>`;
   $("#radMore").hidden = list.length <= radShown;
   noteSearchResults("radio", $("#radSearch").value, list.length + favoriteStations.length);
   paint(P.state);
@@ -3244,14 +3246,14 @@ window.sakinaApp = {
 { let toolsOn = false;
   const loadTools = () => { if (toolsOn) return; toolsOn = true;
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=fe898340"; document.head.appendChild(l);
-    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=dd163d4d"; t.async = true; document.head.appendChild(t); };
+    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=ab4e6ee9"; t.async = true; document.head.appendChild(t); };
   const onHome = !location.hash || location.hash === "#radio";
   if (!onHome) loadTools();
   else { (window.requestIdleCallback || (f => setTimeout(f, 2500)))(loadTools, { timeout: 4000 });
     addEventListener("hashchange", loadTools, { once: true });
     ["pointerdown", "keydown"].forEach(ev => addEventListener(ev, loadTools, { once: true, passive: true })); } }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=718c5b75"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=86be1094"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=b132436d"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */

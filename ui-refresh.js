@@ -709,6 +709,20 @@
     box.innerHTML = opts.map(([v, l]) => `<button type="button" class="chip" data-sleep="${v}" aria-pressed="false">${l}</button>`).join("")
       + '<button type="button" class="chip sleep-screen-btn" data-sleep-screen>شاشة النوم</button>';
     row.parentNode.insertBefore(box, row);
+    /* what the timer applies to, and an end option named for what is playing (audit 216, specialist review) */
+    const forEl = document.createElement("p"); forEl.className = "sleep-for"; forEl.setAttribute("aria-live", "polite");
+    box.parentNode.insertBefore(forEl, box);
+    const endBtn = box.querySelector('[data-sleep="-1"]');
+    const labelSleep = () => {
+      const sh = $("#sheet"), kind = sh && sh.dataset.kind, t = (($("#shTitle") || {}).textContent || "").trim();
+      forEl.textContent = t && t !== "لم يبدأ التشغيل" ? "المؤقت على: " + t : "";
+      if (!endBtn) return;
+      endBtn.hidden = kind === "live";
+      endBtn.textContent = /^آية|آية اليوم/.test(t) ? "آخر الآية" : /^سورة/.test(t) ? "آخر السورة" : /أذكار|ذكر|رقية/.test(t) ? "آخر التسجيل" : "آخر المقطع";
+    };
+    const tt = $("#shTitle"); if (tt) new MutationObserver(labelSleep).observe(tt, { childList: true, characterData: true, subtree: true });
+    const shk = $("#sheet"); if (shk) new MutationObserver(labelSleep).observe(shk, { attributes: true, attributeFilter: ["data-kind"] });
+    labelSleep();
     box.addEventListener("click", e => {
       const b = e.target.closest("button"); if (!b) return;
       if (b.hasAttribute("data-sleep-screen")) { openSleepScreen(); return; }

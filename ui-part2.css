@@ -3605,3 +3605,6 @@ html body #sheet.sk2 .sheet-row .vol-f[hidden],html body #sheet.sk2 .sheet-row:h
 html body .capsule #sleepBtn:has(#sleepTxt:empty){min-width:44px;width:44px;padding:0;justify-content:center}}
 /* mushaf opened on a given page: the header and range wait for the page's own names (no Al-Fatiha flash) */
 .mr-frame.mr-pending :is(#mrSurah,#mrJuz,#mrPageNo,#mrRange){visibility:hidden}
+/* what the sleep timer applies to (specialist review) */
+#sheet .sleep-for{margin:4px 0 6px;font-size:.82rem;color:var(--dim);text-align:center}
+#sheet .sleep-for:empty{display:none}

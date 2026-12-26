@@ -280,7 +280,15 @@
         var url = location.origin + "/?station=" + encodeURIComponent(st), text = "إذاعة القرآن الكريم من " + nm + " على سكينة";
         if (navigator.share) navigator.share({ title: text, text: text, url: url }).catch(function () {});
         else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { app.toast && app.toast("اتنسخ الرابط"); });
-      } else if (k === "timer") { var sb = document.getElementById("sleepBtn"); if (sb) sb.click(); }
+      } else if (k === "timer") {
+        /* the timer is for this station (specialist review): it starts the station first if something else is
+           loaded, then opens the timer choices right away */
+        var info = app.info(), cur = info.item && info.item.key || "", want = "st:" + st;
+        var openTimer = function () { var sb = document.getElementById("sleepBtn"); if (sb) sb.click();
+          setTimeout(function () { var q = document.querySelector("#sheet .sleep-quick"); if (q) { q.scrollIntoView({ block: "center" }); var f = q.querySelector("button"); if (f) f.focus({ preventScroll: true }); } }, 260); };
+        if (st && (cur !== want || !info.playing)) { var card = focusCard && focusCard.querySelector("[data-st]"); if (card && cur !== want) card.click(); setTimeout(openTimer, 350); }
+        else openTimer();
+      }
       app.track && app.track("tuner_panel", { act: k, st: st });
     });
     function mark() {
