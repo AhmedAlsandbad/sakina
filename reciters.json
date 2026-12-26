@@ -1,0 +1,8100 @@
+{
+ "mp3quran": {
+  "أحمد طاحون": [],
+  "فرمان شواني": [],
+  "عاصم عبد العليم": [],
+  "عزيز عليلي": [
+   {
+    "id": 263,
+    "name": "عبدالعزيز العسيري",
+    "en": "Abdulaziz Alasiri",
+    "moshaf": [
+     {
+      "id": 263,
+      "name": "حفص عن عاصم - مرتل",
+      "server": "https://cdn.mp3quran.net/audio/abdulaziz-asiri/r1/",
+      "count": 72,
+      "rewaya": 1
+     }
+    ]
+   },
+   {
+    "id": 307,
+    "name": "عبدالعزيز سحيم",
+    "en": "Abdelaziz sheim",
+    "moshaf": [
+     {
+      "id": 319,
+      "name": "ورش عن نافع - مرتل",
+      "server": "https://cdn.mp3quran.net/audio/abdelaziz-sheim/r1/",
+      "count": 16,
+      "rewaya": 2
+     }
+    ]
+   },
+   {
+    "id": 55,
+    "name": "عبدالعزيز الأحمد",
+    "en": "Abdul Aziz Al-Ahmad",
+    "moshaf": [
+     {
+      "id": 55,
+      "name": "حفص عن عاصم - مرتل",
+      "server": "https://cdn.mp3quran.net/audio/abdulaziz-ahmad/r1/",
+      "count": 114,
+      "rewaya": 1
+     }
+    ]
+   },
+   {
+    "id": 56,
+    "name": "عبدالعزيز الزهراني",
+    "en": "Abdulaziz Az-Zahrani",
+    "moshaf": [
+     {
+      "id": 56,
+      "name": "حفص عن عاصم - مرتل",
+      "server": "https://cdn.mp3quran.net/audio/abdulaziz-zahrani/r1/",
+      "count": 114,
+      "rewaya": 1
+     }
+    ]
+   },
+   {
+    "id": 79,
+    "name": "عبدالعزيز التركي",
+    "en": "Abdulaziz Alturki",
+    "moshaf": [
+     {
+      "id": 282,
+      "name": "حفص عن عاصم - مرتل",
+      "server": "https://cdn.mp3quran.net/audio/abdulaziz-turki/r1/",
+      "count": 114,
+      "rewaya": 1
+     }
+    ]
+   }
+  ],
+  "حمد سنان": [],
+  "عبد المنعم عبد المبدئ": [],
+  "أحمد كاسب": [],
+  "زايد العطية": [],
+  "عبد الله شعبان": [
+   {
+    "id": 37,
+    "name": "شعبان الصياد",
+    "en": "Shaban Al-Sayiaad",
+    "moshaf": [
+     {
+      "id": 37,
+      "name": "حفص عن عاصم - مرتل",
+      "server": "https://cdn.mp3quran.net/audio/shaban-sayyad/r1/",
+      "count": 65,
+      "rewaya": 1
+     }
+    ]
+   }
+  ],
+  "إبراهيم كشيدان": [
+   {
+    "id": 279,
+    "name": "إبراهيم كشيدان",
+    "en": "Ibrahim Kshidan",
+    "moshaf": [
+     {
+      "id": 291,
+      "name": "قالون عن نافع - مرتل",
+      "server": "https://cdn.mp3quran.net/audio/ibrahim-kshidan/r1/",
+      "count": 114,
+      "rewaya": 5
+     }
+    ]
+   }
+  ],
+  "عكاشة كميني": [
+   {
+    "id": 272,
+    "name": "عكاشة كميني",
+    "en": "Okasha Kameny",
+    "moshaf": [
+     {
+      "id": 296,
+      "name": "البزي عن ابن كثير - مرتل",
+      "server": "https://cdn.mp3quran.net/audio/okasha-kameny/r2/",
+      "count": 114,
+      "rewaya": 4
+     },
+     {
+      "id": 272,
+      "name": "الدوري عن الكسائي - مرتل",
+      "server": "https://cdn.mp3quran.net/audio/okasha-kameny/r1/",
+      "count": 38,
+      "rewaya": 12
+     }
+    ]
+   }
+  ]
+ },
+ "quranicaudio": {
+  "أحمد طاحون": [
+   {
+    "id": 181,
+    "name": "Ahmad Tahoun",
+    "arabic_name": null,
+    "relative_path": "ahmad_tahoun/mp3/",
+    "file_formats": "mp3",
+    "section_id": 1,
+    "home": 1,
+    "description": null,
+    "torrent_filename": null
+   }
+  ],
+  "فرمان شواني": [
+   {
+    "id": 170,
+    "name": "Farman Shawani",
+    "arabic_name": null,
+    "relative_path": "farman_shawani/mp3/",
+    "file_formats": "mp3",
+    "section_id": 1,
+    "home": 1,
+    "description": null,
+    "torrent_filename": null
+   }
+  ],
+  "عاصم عبد العليم": [
+   {
+    "id": 135,
+    "name": "Asim Abdul Aleem",
+    "arabic_name": null,
+    "relative_path": "asim_abdulaleem/",
+    "file_formats": "mp3",
+    "section_id": 1,
+    "home": 1,
+    "description": null,
+    "torrent_filename": null
+   }
+  ],
+  "عزيز عليلي": [
+   {
+    "id": 44,
+    "name": "Aziz Alili",
+    "arabic_name": "عزيز عليلى",
+    "relative_path": "aziz_alili/",
+    "file_formats": "mp3",
+    "section_id": 1,
+    "home": 1,
+    "description": null,
+    "torrent_filename": "[Quran] Aziz Alili [128Kbps].torrent"
+   },
+   {
+    "id": 163,
+    "name": "Abdulaziz bin Saleh al-Zahrani",
+    "arabic_name": null,
+    "relative_path": "abdulaziz_bin_saleh_alzahrani/",
+    "file_formats": "mp3",
+    "section_id": 1,
+    "home": 1,
+    "description": null,
+    "torrent_filename": null
+   }
+  ],
+  "حمد سنان": [
+   {
+    "id": 64,
+    "name": "Hamad Sinan",
+    "arabic_name": "حامد سنان",
+    "relative_path": "hamad_sinan/",
+    "file_formats": "mp3",
+    "section_id": 1,
+    "home": 1,
+    "description": null,
+    "torrent_filename": "[Quran] Hamad Sinan [117Kbps - 127Kbps].torrent"
+   }
+  ],
+  "عبد المنعم عبد المبدئ": [
+   {
+    "id": 108,
+    "name": "Abdul-Mun'im Abdul-Mubdi'",
+    "arabic_name": null,
+    "relative_path": "abdulmun3im_abdulmubdi2/",
+    "file_formats": "mp3",
+    "section_id": 1,
+    "home": 1,
+    "description": "The original version of this recitation comes from the brothers at <a href=\\\"http://el-moslem.com\\\">el-moslem.com</a>.",
+    "torrent_filename": null
+   }
+  ],
+  "أحمد كاسب": [],
+  "زايد العطية": [],
+  "عبد الله شعبان": [],
+  "إبراهيم كشيدان": [],
+  "عكاشة كميني": []
+ },
+ "archive": {
+  "أحمد طاحون": [
+   {
+    "identifier": "ahmed-tahoun_Quran",
+    "item_size": 457385460,
+    "title": "Ahmed Tahoun - أحمد طاحون"
+   },
+   {
+    "identifier": "20230103_20230103_2152",
+    "item_size": 83873993,
+    "title": "مصطلح الحديث الدكتور الشام جبر"
+   },
+   {
+    "identifier": "hassan_elkatani",
+    "item_size": 307712660,
+    "title": "شرح منظومة \"المرشد المعين على الضروري من علوم الدين\" للعلامة الشيخ حسن الكتاني فك الله أسره"
+   }
+  ],
+  "فرمان شواني": [
+   {
+    "identifier": "a026012aaaaaaaaaa6",
+    "item_size": 668282037,
+    "title": "مصحف فرمان شواني مقسم ايات آيات 6236 آية كامل 48 ك ب فرمان شوانى"
+   },
+   {
+    "identifier": "a0260311_12aaaaa",
+    "item_size": 1667674365,
+    "title": "مصحف فرمان شواني معلم ترديد الاطفال مقطع صوتي واحد كامل 64 ك ب فرمان شوانى المصحف المعلم"
+   },
+   {
+    "identifier": "20260114_20260114_1221",
+    "item_size": 666898276,
+    "title": "مصحف القارئ فرمان شواني مقسم آيات"
+   },
+   {
+    "identifier": "a9_2026aaaaaaaaa",
+    "item_size": 843320840,
+    "title": "مصحف فرمان شواني مقسم اجزاء أجزاء كامل 64 ك ب فرمان شوانى"
+   },
+   {
+    "identifier": "a2026031aaaaaaaaa",
+    "item_size": 2197551920,
+    "title": "مصحف فرمان شواني معلم تكرار 3 مرات مرقق الصوت مقسم أجزاء اجزاء كامل 64 ك ب شوانى المصحف المعلم بالتكرار و الترقيق"
+   },
+   {
+    "identifier": "a2026aaaaaa0311",
+    "item_size": 1676155637,
+    "title": "مصحف فرمان شواني معلم ترديد الاطفال مقسم اجزاء أجزاء كامل 64 ك ب المصحف المعلم"
+   },
+   {
+    "identifier": "a07_20ssssssssss",
+    "item_size": 2004997021,
+    "title": "مصحف فرمان شواني 114 سورة كامل جودة عالية 160 ك ب فرمان شوانى"
+   },
+   {
+    "identifier": "farman-shawani",
+    "item_size": 2001575028,
+    "title": "Farman Shawani - فرمان شواني"
+   },
+   {
+    "identifier": "a8_2026aaaaaaaaa1",
+    "item_size": 666505754,
+    "title": "شوانى مصحف فرمان شواني مقسم ايات آيات كامل 48 ك ب مجلد واحد"
+   },
+   {
+    "identifier": "d20260sssssssssss",
+    "item_size": 739963128,
+    "title": "شوانى مصحف فرمان شواني مقسم اجزاء أجزاء كامل 64 ك ب مرقق الصوت"
+   },
+   {
+    "identifier": "ss20260sssss311",
+    "item_size": 2511882009,
+    "title": "مصحف فرمان شواني معلم تكرار 3 مرات مقسم أجزاء اجزاء كامل 64 ك ب شوانى المصحف المعلم"
+   }
+  ],
+  "عاصم عبد العليم": [],
+  "عزيز عليلي": [
+   {
+    "identifier": "rabi3463463126412364364634",
+    "item_size": 5892977,
+    "title": "مصحف وائل التويجري 1 سورة"
+   },
+   {
+    "identifier": "rabie2472347243572435724357",
+    "item_size": 9834757,
+    "title": "مصحف فاتح سفرجيك 3 سور من موقع اسلام ويب MP3 تلاوات خاشعة"
+   },
+   {
+    "identifier": "rabieaaa2038_35683568356835683568",
+    "item_size": 2017883120,
+    "title": "ابراهيم سليم الدرملى مصحف 97 سورة"
+   },
+   {
+    "identifier": "rabieaaa2038_gmai24752472472472457_001",
+    "item_size": 3282246,
+    "title": "محمد تموري برواية ورش مصحف 1 سورة"
+   },
+   {
+    "identifier": "rabieaaa2038_gmail_0022475245724724724572472457",
+    "item_size": 226377746,
+    "title": "مرضي شرف الدين أبوهريرة مصحف 53 سورة"
+   },
+   {
+    "identifier": "rabieaaa2018_yahoo_30857768",
+    "item_size": 1090076598,
+    "title": "مصحف خالد المهنا مقسم أجزاء و مسرع الى نصف الوقت"
+   },
+   {
+    "identifier": "rabieaaa2019_yahoo_245742374039",
+    "item_size": 189217731,
+    "title": "مصحف ايمن مرسى 15 سورة"
+   },
+   {
+    "identifier": "rabieaaa2037_gmail_0315555",
+    "item_size": 58155000,
+    "title": "خالد غريب السعيدى مصحف تراويح رمضان عام 1434 المصحف 4 تلااوات خاشعة و سور"
+   },
+   {
+    "identifier": "rabieaaa2042_gmail_09024572472472472457247",
+    "item_size": 7236419,
+    "title": "عثمان المسيمى مصحف برواية إبن وردان عن أبي جعفر 2 سورة"
+   },
+   {
+    "identifier": "rabieaaa24572342473474734747",
+    "item_size": 458428069,
+    "title": "إبراهيم سليم الدرملي مصحف 64 سورة 4 اجزاء من سورة الذاريات الى اخر جزء عم من موقع نداء الاسلام جودة رهيبة"
+   },
+   {
+    "identifier": "rabieaaa2625555525262626262623626236",
+    "item_size": 221817371,
+    "title": "داوود الجبرتي مصحف 7 تلاوات خاشعة"
+   },
+   {
+    "identifier": "rabieaaa45845848457857878",
+    "item_size": 308920705,
+    "title": "مصحف فهد الجربوع 4 سور و تلاوات خاشعة"
+   },
+   {
+    "identifier": "rabieaa143613461341346134646",
+    "item_size": 18149799,
+    "title": "عبد المهيمن العسل مصحف 1 سورة"
+   },
+   {
+    "identifier": "rabiea2ahoo_07847247247247",
+    "item_size": 108768721,
+    "title": "مصحف محمد عتيق 38 سورة عام 1436 الفاتحة و جزء عم كامل"
+   },
+   {
+    "identifier": "rabieaaa2015_yahoo_12577777777777777",
+    "item_size": 203586151,
+    "title": "مصحف خالد علي البنخليل البحريني مقسم اجزء 2 أجزاء فقط"
+   }
+  ],
+  "حمد سنان": [
+   {
+    "identifier": "033_20221125",
+    "item_size": 3112146,
+    "title": "033 الربع الثالث و الثلاثون ابو الحارث حمد سنان حفص عن عاصم حدر مسرع ربع رقم"
+   },
+   {
+    "identifier": "luxorman55_gmail_201609",
+    "item_size": 247257,
+    "title": "المصحف كاملا كل المشايخ برابط لكل مصحف"
+   },
+   {
+    "identifier": "128KB---__RASHEED__BEL3ALYA___BY__WARSH_____--mp3--full--mushaf--quran--114--sor",
+    "item_size": 2448139163,
+    "title": "مصحف القران كامل مقسم سور 114 سورة تلاوة رشيد بلعالية رواية ورش عن نافع من طريق الأصبهاني بجودة عالية 128 ك ب - من موقع اسلام هاوس للتحميل برابط مباشر اضغط على اليسار على كلمة فيبر زيب بالانجليزي وللتحميل برابط تورنت اضغط على كلمة زيب"
+   },
+   {
+    "identifier": "2repeat--96-kb_---teacher--_______kids____and_---foad---alkhamry----by----sho3ba",
+    "item_size": 3553777187,
+    "title": "فؤاد الخامري رواية شعبة المصحف المعلم ترديد الاطفال مقسم اجزاء بجودة 96 ك"
+   },
+   {
+    "identifier": "irgui82_ahmed-snan",
+    "item_size": 1002699545,
+    "title": "القرآن الكريم كاملا للقاري حمد سنان حفص عن عاصم"
+   },
+   {
+    "identifier": "hamadsnan",
+    "item_size": 1455002103,
+    "title": "حمد سنان"
+   },
+   {
+    "identifier": "014UpByMuslem_201602",
+    "item_size": 963945850,
+    "title": "014-المصحف المرتل للقارئ حمد سنان-في مقطع صوتي واحد"
+   },
+   {
+    "identifier": "33_20221125",
+    "item_size": 5851104,
+    "title": "33 الربع الثالث و الثلاثون ابو الحارث حمد سنان حفص عن عاصم صوتي تلاوة ربع رقم"
+   },
+   {
+    "identifier": "014UpByMuslem",
+    "item_size": 963945701,
+    "title": "014-المصحف المرتل للقارئ حمد سنان-في مقطع صوتي واحد"
+   },
+   {
+    "identifier": "kquran.com__Hamad-Snani",
+    "item_size": 804702448,
+    "title": "حمد سنان - MP3"
+   },
+   {
+    "identifier": "hamad-sinanQuran",
+    "item_size": 395194629,
+    "title": "Hamad Sinan - حمد سنان"
+   },
+   {
+    "identifier": "128KB---ABD---ALLAH---KHAYYAAT------------_--mp3--full--mushaf--quran--114--sora",
+    "item_size": 2018601766,
+    "title": "مصحف القران كامل مقسم سور 114 سورة تلاوة عبد الله خياط بجودة عالية 128 ك ب - من موقع اسلام هاوس للتحميل برابط مباشر اضغط على اليسار على كلمة فيبر زيب بالانجليزي وللتحميل برابط تورنت اضغط على كلمة زيب"
+   },
+   {
+    "identifier": "alberkhair_gmail_437",
+    "item_size": 236878271,
+    "title": "كلمات القرآن الكريم تفسير و بيان مصحف التجويد"
+   },
+   {
+    "identifier": "alfirdaous.com_HamadSinan_Mushaf_Murattal_HafsAnAssim",
+    "item_size": 2818795669,
+    "title": "alfirdaous.com_HamadSinan_Mushaf_Murattal_HafsAnAssim"
+   },
+   {
+    "identifier": "Hamad_Sinan-MoroccoVoice",
+    "item_size": 2351842010,
+    "title": "Hamad_Sinan-MoroccoVoice"
+   }
+  ],
+  "عبد المنعم عبد المبدئ": [
+   {
+    "identifier": "32-Quran-Reader-20-bit-Mp3",
+    "item_size": 665144870,
+    "title": "مصحف الأجزاء بصوت عدة قراء - 32 قارئ - دقة متوسطة Mp3"
+   },
+   {
+    "identifier": "64_20221125_20221125",
+    "item_size": 8388007,
+    "title": "64 الربع الرابع و الستون عبد المنعم عبد المبدئ حفص عن عاصم مرقق الصوت تلاوة ربع رقم"
+   },
+   {
+    "identifier": "luxorman55_gmail_201609",
+    "item_size": 247257,
+    "title": "المصحف كاملا كل المشايخ برابط لكل مصحف"
+   },
+   {
+    "identifier": "128KB---__RASHEED__BEL3ALYA___BY__WARSH_____--mp3--full--mushaf--quran--114--sor",
+    "item_size": 2448139163,
+    "title": "مصحف القران كامل مقسم سور 114 سورة تلاوة رشيد بلعالية رواية ورش عن نافع من طريق الأصبهاني بجودة عالية 128 ك ب - من موقع اسلام هاوس للتحميل برابط مباشر اضغط على اليسار على كلمة فيبر زيب بالانجليزي وللتحميل برابط تورنت اضغط على كلمة زيب"
+   },
+   {
+    "identifier": "abdalmonaim_abdallmobdiae",
+    "item_size": 890842184,
+    "title": "عبد المنعم عبد المبدئ"
+   },
+   {
+    "identifier": "2repeat--96-kb_---teacher--_______kids____and_---foad---alkhamry----by----sho3ba",
+    "item_size": 3553777187,
+    "title": "فؤاد الخامري رواية شعبة المصحف المعلم ترديد الاطفال مقسم اجزاء بجودة 96 ك"
+   },
+   {
+    "identifier": "0b02_20220619bbb",
+    "item_size": 1757016581,
+    "title": "مصحف عبدالمنعم عبدالمبدئ مرتل 114 سورة كامل 128 ك ب عبد المنعم عبد المبدئ"
+   },
+   {
+    "identifier": "64_20221125",
+    "item_size": 8364097,
+    "title": "64 الربع الرابع و الستون عبد المنعم عبد المبدئ حفص عن عاصم صوتي تلاوة ربع رقم"
+   },
+   {
+    "identifier": "hafsabdelmonem",
+    "item_size": 478020691,
+    "title": "المصحف المرتل برواية حفص عن عاصم بصوت الشيخ عبد المنعم عبد المبدئ"
+   },
+   {
+    "identifier": "004_20220403",
+    "item_size": 51435428,
+    "title": "004الجزء الرابع"
+   },
+   {
+    "identifier": "019_20220405",
+    "item_size": 54273810,
+    "title": "019الجزء التاسع عشر"
+   },
+   {
+    "identifier": "002l_2020040711111111111111111111111111g",
+    "item_size": 505431471,
+    "title": "القرآن كامل 114 سورة حجم صغير رواية حفص للقارئ عبد المنعم عبد المبدئ"
+   },
+   {
+    "identifier": "008_20220403",
+    "item_size": 58512451,
+    "title": "008الجزء الثامن"
+   },
+   {
+    "identifier": "forsan2012-3495",
+    "item_size": 1046201937,
+    "title": "القصص القرآني - الشيخ عبد المنعم عبد المبدئ \" 14-01-2013 \" قناة نور الحكمة"
+   },
+   {
+    "identifier": "Islam37a",
+    "item_size": 14439256796,
+    "title": "شرح ألفية ابن مالك للدكتور مصطفى عبده (11-15)متواصل"
+   }
+  ],
+  "أحمد كاسب": [
+   {
+    "identifier": "1446_20251219",
+    "item_size": 1616685350,
+    "title": "الشيخ أحمد كاسب ختمة 1446"
+   },
+   {
+    "identifier": "ahmed-kasab",
+    "item_size": 1813681908,
+    "title": "Ahmed Kasab - أحمد كاسب"
+   },
+   {
+    "identifier": "recording-20250305-000204_05-03-25_02-47-41-160",
+    "item_size": 22637568,
+    "title": "recording-20250305-000204_05-03-25_02-47-41-160"
+   },
+   {
+    "identifier": "20250403_20250403_2106",
+    "item_size": 18432848,
+    "title": "سورة إبراهيم كما لم تسمعها من قبل.. أداء مبهر للشيخ أحمد كاسب"
+   },
+   {
+    "identifier": "001-1445-1",
+    "item_size": 1001590,
+    "title": "001 سورة الفاتحة الشيخ أحمد كاسب 1445 هـ ختمة 1 توسط المنفصل"
+   },
+   {
+    "identifier": "002-1445-1",
+    "item_size": 1647449661,
+    "title": "المصحف المرتل للشيخ أحمد كاسب صلاة القيام 1445 هجرية بتوسط المنفصل"
+   },
+   {
+    "identifier": "ahmed-kaseb-tlawat",
+    "item_size": 571525914,
+    "title": "الشيخ أحمد كاسب - تلاوات خاشعة"
+   },
+   {
+    "identifier": "057-1445-1",
+    "item_size": 186931560,
+    "title": "057 سورة الحديد الشيخ أحمد كاسب 1445 هـ ختمة 1 توسط المنفصل"
+   },
+   {
+    "identifier": "078-1445-1",
+    "item_size": 102359075,
+    "title": "078 جزء عم الشيخ أحمد كاسب 1445 هـ ختمة 1 توسط المنفصل"
+   },
+   {
+    "identifier": "a251128aaaaaaa",
+    "item_size": 1315594771,
+    "title": "مصحف أحمد كاسب 114 سورة كامل 128 ك ب احمد كاسب عام 1445 تراويح رمضان ختمة القصر قصر المنفصل"
+   },
+   {
+    "identifier": "Ahmad-Kaseb",
+    "item_size": 710709634,
+    "title": "Ahmad Kaseb أحمد كاسب"
+   },
+   {
+    "identifier": "007-1-1444",
+    "item_size": 1969404590,
+    "title": "المصحف المرتل | الشيخ أحمد كاسب | ختمة 1 بمد المنفصل 1444 هـ"
+   },
+   {
+    "identifier": "1445_20250403",
+    "item_size": 194103128,
+    "title": "سورة البقرة كاملة الشيخ أحمد كاسب قيام 1445 توسط المنفصل"
+   },
+   {
+    "identifier": "028-1445-1",
+    "item_size": 214750442,
+    "title": "028 سورة القصص الشيخ أحمد كاسب 1445 هـ ختمة 1 توسط المنفصل"
+   },
+   {
+    "identifier": "009-1445-1",
+    "item_size": 193632681,
+    "title": "009 سورة التوبة الشيخ أحمد كاسب 1445 هـ ختمة 1 توسط المنفصل"
+   }
+  ],
+  "زايد العطية": [
+   {
+    "identifier": "BeltaguiD231346346232146213463463264",
+    "item_size": 2114872397,
+    "title": "برنامج كلام الله المصحف الإلكتروني المعلم صوت و صورة مع خاصية التكرار تكرار الصفحات القارئ مجدي البلتاجي رواية ابن ذكوان عن ابن عامر"
+   },
+   {
+    "identifier": "04155143539",
+    "item_size": 41532198,
+    "title": "04155 لجنة التنظيم جامع الدهش تستجيب لطلبي تلاوة معطرة من الغالي زايد العطية 1435، 3، 9 تصوير ورثان الجنان"
+   },
+   {
+    "identifier": "rabie247542572472472457247247247aaa2033_yahoo_012",
+    "item_size": 133588909,
+    "title": "أنس الغامدي مصحف 16 سورة من موقع إسلام ويب"
+   },
+   {
+    "identifier": "rabieaaa202hoo_00445723457235724357",
+    "item_size": 1108303395,
+    "title": "إبراهيم العسيري مصحف 25 سورة من موقع نداء الاسلام جودة رهيبة"
+   },
+   {
+    "identifier": "2457245724357243572454545235724357",
+    "item_size": 381402668,
+    "title": "بدون فاصل مصحف تراويح الحرم النبوي المدني 1436 مقطع واحد جودة 16 ك حجم صغير جدا ل الجوال و الموبايل mp3"
+   },
+   {
+    "identifier": "4969696aatAltraweeh128kb",
+    "item_size": 2796301692,
+    "title": "full koran mushaf in one file - - Full Qur'an This is the recording of Sheikh Mishari Rashid Al Afasy from Salat al-Taraweeh in the year of 1430 H./2009 A.D. It was recorded in high quality in Irvine, California during the sheikh's visit."
+   },
+   {
+    "identifier": "4394579479479479479479497",
+    "item_size": 747265242,
+    "title": "يوسف محمد الصقير مصحف 32 سورة و دعاء"
+   },
+   {
+    "identifier": "3568935698445895536895869",
+    "item_size": 938267859,
+    "title": "بدون فاصل مصحف الحرم المكي 1436 رمضان 2015 مجمع مقطع واحد جودة رهيبة mp3"
+   },
+   {
+    "identifier": "14322472472472572457247",
+    "item_size": 1047998532,
+    "title": "محمد قدي المغربي مصحف 26 تلاوات خاشعة من ليالي تراويح رمضان عام 1432 و 1433 و 1435"
+   },
+   {
+    "identifier": "4752472472478486248824823482482486",
+    "item_size": 14804774,
+    "title": "مصحف احمد طاهر سورة ق"
+   },
+   {
+    "identifier": "46969696969ltraweeh128kb",
+    "item_size": 2796301961,
+    "title": "completa mushaf Corán en un solo archivo - - Full Corán Este es el registro de Sheikh Rashid Al Mishari Afasy del Salat al-Tarawih en el año de 1430 H./2009 dC Fue grabado en alta calidad en Irvine, California durante el jeque de visitar."
+   },
+   {
+    "identifier": "5123512aaa2036_gmail_025",
+    "item_size": 125593108,
+    "title": "وليد سلامة مصحف 5 تلاوات خاشعة"
+   },
+   {
+    "identifier": "459845949569494594594949",
+    "item_size": 722131651,
+    "title": "مصحف ياسر الدوسري 1436 رمضان 2015 جودة رهيبة مقطع صوتي واحد و ايكونة واحدة من صلاة التراويح تراويح الحرم المكي مكة"
+   },
+   {
+    "identifier": "21376231752347132476134712347",
+    "item_size": 2073008291,
+    "title": "مصحف تراويح الحرم النبوى المدنى 114 سورة عام 1436 جودة رهيبة"
+   },
+   {
+    "identifier": "56835683568356835683035_yahoo_114",
+    "item_size": 1828576656,
+    "title": "فيديو مرئي مصحف عبد الكريم الدغوش رواية ورش جزء عم كامل 37 سورة"
+   }
+  ],
+  "عبد الله شعبان": [
+   {
+    "identifier": "Pdf3841",
+    "item_size": 117968208,
+    "title": "كتاب Pdf اقرا اونلاين 3841 ضوابط الاختلاف في ميزان السنة عبد الله شعبان"
+   },
+   {
+    "identifier": "islami-1528_202604",
+    "item_size": 18861824,
+    "title": "سلم الوصول الى علم الاصول لحافظ حكمى شرح وتعليق الشيخ عماد عبد الله شعبان"
+   },
+   {
+    "identifier": "20240109_20240109_1544",
+    "item_size": 331301048,
+    "title": "الأزهار شرح المصابيح"
+   },
+   {
+    "identifier": "a1808n",
+    "item_size": 342464875,
+    "title": "التأصيل الشرعي لقواعد المحدثين - أ.د. عبد الله شعبان PDF"
+   },
+   {
+    "identifier": "1943..",
+    "item_size": 84517192,
+    "title": "1943 تعقبات السيوطي على موضوعات ابن الجوزي أو النكت البديعات على الموضوعات ، ت أ.د. عبد الله شعبان كتاب اقرا اونلاين"
+   },
+   {
+    "identifier": "AAlexandrina-020189",
+    "item_size": 77548118,
+    "title": "020189_ضوابط_الاختلاف_فى_ميزان_السنة"
+   }
+  ],
+  "إبراهيم كشيدان": [
+   {
+    "identifier": "Alfirdwsiy1433_gmabWqreytwetuituoiyunbvcx_002_201712",
+    "item_size": 1244360297,
+    "title": "مصحف إبراهيم كشيدان 128 ك ب"
+   },
+   {
+    "identifier": "062_20210428_20210428_2226",
+    "item_size": 8386958,
+    "title": "062 سورة الجمعة إبراهيم كشيدان برواية قالون"
+   },
+   {
+    "identifier": "ajurryquranacademy-on-mixlr-298",
+    "item_size": 633664843,
+    "title": "ajurryquranacademy-on-mixlr-298"
+   },
+   {
+    "identifier": "07MardLhasad",
+    "item_size": 63648659,
+    "title": "*سلسلة أمراض القلوب للشيخ إبراهيم كشيدان* حفظه الله"
+   },
+   {
+    "identifier": "074_20210428_20210428_2227",
+    "item_size": 13005463,
+    "title": "074 سورة المدثر إبراهيم كشيدان برواية قالون"
+   },
+   {
+    "identifier": "069_20210428_20210428_2227",
+    "item_size": 14877898,
+    "title": "069 سورة الحاقة إبراهيم كشيدان برواية قالون"
+   },
+   {
+    "identifier": "111_20210428_20210428_2231",
+    "item_size": 1720814,
+    "title": "111 سورة المسد إبراهيم كشيدان برواية قالون"
+   },
+   {
+    "identifier": "068_20210428_20210428_2227",
+    "item_size": 16004201,
+    "title": "068 سورة القلم إبراهيم كشيدان برواية قالون"
+   },
+   {
+    "identifier": "096_20210428_20210428_2230",
+    "item_size": 4053651,
+    "title": "096 سورة العلق إبراهيم كشيدان برواية قالون"
+   },
+   {
+    "identifier": "093_20210428_20210428_2230",
+    "item_size": 2741009,
+    "title": "093 سورة الضحى إبراهيم كشيدان برواية قالون"
+   },
+   {
+    "identifier": "025_20210428_20210428_2213",
+    "item_size": 38942954,
+    "title": "025 سورة الفرقان إبراهيم كشيدان برواية قالون"
+   },
+   {
+    "identifier": "036_20210428_20210428_2215",
+    "item_size": 31288706,
+    "title": "036 سورة يس إبراهيم كشيدان برواية قالون"
+   },
+   {
+    "identifier": "039_20210428_20210428_2215",
+    "item_size": 51804684,
+    "title": "039 سورة الزمر إبراهيم كشيدان برواية قالون"
+   },
+   {
+    "identifier": "098_20210428_20210428_2230",
+    "item_size": 4959621,
+    "title": "098 سورة البينة إبراهيم كشيدان برواية قالون"
+   },
+   {
+    "identifier": "040_20210428_20210428_2215",
+    "item_size": 54136044,
+    "title": "040 سورة غافر إبراهيم كشيدان برواية قالون"
+   }
+  ],
+  "عكاشة كميني": [
+   {
+    "identifier": "rabie247542572472472457247247247aaa2033_yahoo_012",
+    "item_size": 133588909,
+    "title": "أنس الغامدي مصحف 16 سورة من موقع إسلام ويب"
+   },
+   {
+    "identifier": "rabieaaa202hoo_00445723457235724357",
+    "item_size": 1108303395,
+    "title": "إبراهيم العسيري مصحف 25 سورة من موقع نداء الاسلام جودة رهيبة"
+   },
+   {
+    "identifier": "rabi3463463126412364364634",
+    "item_size": 5892977,
+    "title": "مصحف وائل التويجري 1 سورة"
+   },
+   {
+    "identifier": "rabie2472347243572435724357",
+    "item_size": 9834757,
+    "title": "مصحف فاتح سفرجيك 3 سور من موقع اسلام ويب MP3 تلاوات خاشعة"
+   },
+   {
+    "identifier": "rabieaaa2038_35683568356835683568",
+    "item_size": 2017883120,
+    "title": "ابراهيم سليم الدرملى مصحف 97 سورة"
+   },
+   {
+    "identifier": "rabieaaa2038_gmai24752472472472457_001",
+    "item_size": 3282246,
+    "title": "محمد تموري برواية ورش مصحف 1 سورة"
+   },
+   {
+    "identifier": "rabieaaa2038_gmail_0022475245724724724572472457",
+    "item_size": 226377746,
+    "title": "مرضي شرف الدين أبوهريرة مصحف 53 سورة"
+   },
+   {
+    "identifier": "rabieaaa2037_gmail_0315555",
+    "item_size": 58155000,
+    "title": "خالد غريب السعيدى مصحف تراويح رمضان عام 1434 المصحف 4 تلااوات خاشعة و سور"
+   },
+   {
+    "identifier": "rabieaaa2042_gmail_09024572472472472457247",
+    "item_size": 7236419,
+    "title": "عثمان المسيمى مصحف برواية إبن وردان عن أبي جعفر 2 سورة"
+   },
+   {
+    "identifier": "rabieaaa24572342473474734747",
+    "item_size": 458428069,
+    "title": "إبراهيم سليم الدرملي مصحف 64 سورة 4 اجزاء من سورة الذاريات الى اخر جزء عم من موقع نداء الاسلام جودة رهيبة"
+   },
+   {
+    "identifier": "rabieaaa2625555525262626262623626236",
+    "item_size": 221817371,
+    "title": "داوود الجبرتي مصحف 7 تلاوات خاشعة"
+   },
+   {
+    "identifier": "rabieaaa45845848457857878",
+    "item_size": 308920705,
+    "title": "مصحف فهد الجربوع 4 سور و تلاوات خاشعة"
+   },
+   {
+    "identifier": "rabieaa143613461341346134646",
+    "item_size": 18149799,
+    "title": "عبد المهيمن العسل مصحف 1 سورة"
+   },
+   {
+    "identifier": "rabiea2ahoo_07847247247247",
+    "item_size": 108768721,
+    "title": "مصحف محمد عتيق 38 سورة عام 1436 الفاتحة و جزء عم كامل"
+   },
+   {
+    "identifier": "rabieaa555555555a2044_yahoo_Naba",
+    "item_size": 85970797,
+    "title": "محمدالمحيسني مصحف جزء عم من عام 1427"
+   }
+  ]
+ },
+ "servers": {
+  "أحمد طاحون": {
+   "1": {
+    "ok": true,
+    "size": 1288029,
+    "kbps": 192,
+    "secs": 53,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "2": {
+    "ok": true,
+    "size": 214944285,
+    "kbps": 192,
+    "secs": 8956,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "3": {
+    "ok": true,
+    "size": 128130719,
+    "kbps": 192,
+    "secs": 5338,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "4": {
+    "ok": true,
+    "size": 132465691,
+    "kbps": 192,
+    "secs": 5519,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "5": {
+    "ok": true,
+    "size": 99216668,
+    "kbps": 192,
+    "secs": 4134,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "6": {
+    "ok": true,
+    "size": 111104156,
+    "kbps": 192,
+    "secs": 4629,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "7": {
+    "ok": true,
+    "size": 118581787,
+    "kbps": 192,
+    "secs": 4940,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "8": {
+    "ok": true,
+    "size": 43797980,
+    "kbps": 192,
+    "secs": 1824,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "9": {
+    "ok": true,
+    "size": 90184988,
+    "kbps": 192,
+    "secs": 3757,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "10": {
+    "ok": true,
+    "size": 62805978,
+    "kbps": 192,
+    "secs": 2616,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "11": {
+    "ok": true,
+    "size": 67343128,
+    "kbps": 192,
+    "secs": 2806,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "12": {
+    "ok": true,
+    "size": 64188378,
+    "kbps": 192,
+    "secs": 2674,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "13": {
+    "ok": true,
+    "size": 32142619,
+    "kbps": 192,
+    "secs": 1339,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "14": {
+    "ok": true,
+    "size": 34300892,
+    "kbps": 192,
+    "secs": 1429,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "15": {
+    "ok": true,
+    "size": 25830236,
+    "kbps": 192,
+    "secs": 1076,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "16": {
+    "ok": true,
+    "size": 63275420,
+    "kbps": 192,
+    "secs": 2636,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "17": {
+    "ok": true,
+    "size": 53788124,
+    "kbps": 192,
+    "secs": 2241,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "18": {
+    "ok": true,
+    "size": 51670748,
+    "kbps": 192,
+    "secs": 2153,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "19": {
+    "ok": true,
+    "size": 32007259,
+    "kbps": 192,
+    "secs": 1333,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "20": {
+    "ok": true,
+    "size": 43059546,
+    "kbps": 192,
+    "secs": 1794,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "21": {
+    "ok": true,
+    "size": 43403998,
+    "kbps": 192,
+    "secs": 1808,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "22": {
+    "ok": true,
+    "size": 45076124,
+    "kbps": 192,
+    "secs": 1878,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "23": {
+    "ok": true,
+    "size": 35899296,
+    "kbps": 192,
+    "secs": 1495,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "24": {
+    "ok": true,
+    "size": 46855964,
+    "kbps": 192,
+    "secs": 1952,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "25": {
+    "ok": true,
+    "size": 29664094,
+    "kbps": 192,
+    "secs": 1236,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "26": {
+    "ok": true,
+    "size": 45010464,
+    "kbps": 192,
+    "secs": 1875,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "27": {
+    "ok": true,
+    "size": 42291164,
+    "kbps": 192,
+    "secs": 1762,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "28": {
+    "ok": true,
+    "size": 49667997,
+    "kbps": 192,
+    "secs": 2069,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "29": {
+    "ok": true,
+    "size": 33267552,
+    "kbps": 192,
+    "secs": 1386,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "30": {
+    "ok": true,
+    "size": 28289180,
+    "kbps": 192,
+    "secs": 1178,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "31": {
+    "ok": true,
+    "size": 18532891,
+    "kbps": 192,
+    "secs": 772,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "32": {
+    "ok": true,
+    "size": 13079325,
+    "kbps": 192,
+    "secs": 545,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "33": {
+    "ok": true,
+    "size": 44956317,
+    "kbps": 192,
+    "secs": 1873,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "34": {
+    "ok": true,
+    "size": 28414745,
+    "kbps": 192,
+    "secs": 1184,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "35": {
+    "ok": true,
+    "size": 27739098,
+    "kbps": 192,
+    "secs": 1155,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "36": {
+    "ok": true,
+    "size": 23865500,
+    "kbps": 192,
+    "secs": 994,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "37": {
+    "ok": true,
+    "size": 34926431,
+    "kbps": 192,
+    "secs": 1455,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "38": {
+    "ok": true,
+    "size": 26339992,
+    "kbps": 192,
+    "secs": 1097,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "39": {
+    "ok": true,
+    "size": 44634333,
+    "kbps": 192,
+    "secs": 1859,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "40": {
+    "ok": true,
+    "size": 43101022,
+    "kbps": 192,
+    "secs": 1795,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "41": {
+    "ok": true,
+    "size": 28849053,
+    "kbps": 192,
+    "secs": 1202,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "42": {
+    "ok": true,
+    "size": 30347230,
+    "kbps": 192,
+    "secs": 1264,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "43": {
+    "ok": true,
+    "size": 28108895,
+    "kbps": 192,
+    "secs": 1171,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "44": {
+    "ok": true,
+    "size": 12044830,
+    "kbps": 192,
+    "secs": 501,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "45": {
+    "ok": true,
+    "size": 16932191,
+    "kbps": 192,
+    "secs": 705,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "46": {
+    "ok": true,
+    "size": 21433053,
+    "kbps": 192,
+    "secs": 893,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "47": {
+    "ok": true,
+    "size": 19308765,
+    "kbps": 192,
+    "secs": 804,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "48": {
+    "ok": true,
+    "size": 21378332,
+    "kbps": 192,
+    "secs": 890,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "49": {
+    "ok": true,
+    "size": 13064351,
+    "kbps": 192,
+    "secs": 544,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "50": {
+    "ok": true,
+    "size": 13575832,
+    "kbps": 192,
+    "secs": 565,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "51": {
+    "ok": true,
+    "size": 13028641,
+    "kbps": 192,
+    "secs": 542,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "52": {
+    "ok": true,
+    "size": 13204891,
+    "kbps": 192,
+    "secs": 550,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "53": {
+    "ok": true,
+    "size": 13754396,
+    "kbps": 192,
+    "secs": 573,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "54": {
+    "ok": true,
+    "size": 12748701,
+    "kbps": 192,
+    "secs": 531,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "55": {
+    "ok": true,
+    "size": 17725918,
+    "kbps": 192,
+    "secs": 738,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "56": {
+    "ok": true,
+    "size": 16311261,
+    "kbps": 192,
+    "secs": 679,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "57": {
+    "ok": true,
+    "size": 20677917,
+    "kbps": 192,
+    "secs": 861,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "58": {
+    "ok": true,
+    "size": 15443232,
+    "kbps": 192,
+    "secs": 643,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "59": {
+    "ok": true,
+    "size": 17649885,
+    "kbps": 192,
+    "secs": 735,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "60": {
+    "ok": true,
+    "size": 14680033,
+    "kbps": 192,
+    "secs": 611,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "61": {
+    "ok": true,
+    "size": 8631452,
+    "kbps": 192,
+    "secs": 359,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "62": {
+    "ok": true,
+    "size": 5749149,
+    "kbps": 192,
+    "secs": 239,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "63": {
+    "ok": true,
+    "size": 6347042,
+    "kbps": 192,
+    "secs": 264,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "64": {
+    "ok": true,
+    "size": 8519136,
+    "kbps": 192,
+    "secs": 355,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "65": {
+    "ok": true,
+    "size": 10209693,
+    "kbps": 192,
+    "secs": 425,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "66": {
+    "ok": true,
+    "size": 10596190,
+    "kbps": 192,
+    "secs": 441,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "67": {
+    "ok": true,
+    "size": 11789660,
+    "kbps": 192,
+    "secs": 491,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "68": {
+    "ok": true,
+    "size": 11263197,
+    "kbps": 192,
+    "secs": 469,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "69": {
+    "ok": true,
+    "size": 10024222,
+    "kbps": 192,
+    "secs": 417,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "70": {
+    "ok": true,
+    "size": 7903390,
+    "kbps": 192,
+    "secs": 329,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "71": {
+    "ok": true,
+    "size": 9004697,
+    "kbps": 192,
+    "secs": 375,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "72": {
+    "ok": true,
+    "size": 8630300,
+    "kbps": 192,
+    "secs": 359,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "73": {
+    "ok": true,
+    "size": 7673569,
+    "kbps": 192,
+    "secs": 319,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "74": {
+    "ok": true,
+    "size": 8876259,
+    "kbps": 192,
+    "secs": 369,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "75": {
+    "ok": true,
+    "size": 5976670,
+    "kbps": 192,
+    "secs": 249,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "76": {
+    "ok": true,
+    "size": 9642333,
+    "kbps": 192,
+    "secs": 401,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "77": {
+    "ok": true,
+    "size": 7613664,
+    "kbps": 192,
+    "secs": 317,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "78": {
+    "ok": true,
+    "size": 8003036,
+    "kbps": 192,
+    "secs": 333,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "79": {
+    "ok": true,
+    "size": 6305566,
+    "kbps": 192,
+    "secs": 262,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "80": {
+    "ok": true,
+    "size": 5523354,
+    "kbps": 192,
+    "secs": 230,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "81": {
+    "ok": true,
+    "size": 3623134,
+    "kbps": 192,
+    "secs": 151,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "82": {
+    "ok": true,
+    "size": 3192287,
+    "kbps": 192,
+    "secs": 133,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "83": {
+    "ok": true,
+    "size": 6575138,
+    "kbps": 192,
+    "secs": 274,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "84": {
+    "ok": true,
+    "size": 3626592,
+    "kbps": 192,
+    "secs": 151,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "85": {
+    "ok": true,
+    "size": 3786718,
+    "kbps": 192,
+    "secs": 157,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "86": {
+    "ok": true,
+    "size": 2463069,
+    "kbps": 192,
+    "secs": 102,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "87": {
+    "ok": true,
+    "size": 2639899,
+    "kbps": 192,
+    "secs": 110,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "88": {
+    "ok": true,
+    "size": 3384672,
+    "kbps": 192,
+    "secs": 141,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "89": {
+    "ok": true,
+    "size": 5017052,
+    "kbps": 192,
+    "secs": 209,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "90": {
+    "ok": true,
+    "size": 3099549,
+    "kbps": 192,
+    "secs": 129,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "91": {
+    "ok": true,
+    "size": 2551198,
+    "kbps": 192,
+    "secs": 106,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "92": {
+    "ok": true,
+    "size": 3270620,
+    "kbps": 192,
+    "secs": 136,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "93": {
+    "ok": true,
+    "size": 1907229,
+    "kbps": 192,
+    "secs": 79,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "94": {
+    "ok": true,
+    "size": 1066272,
+    "kbps": 192,
+    "secs": 44,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "95": {
+    "ok": true,
+    "size": 1411291,
+    "kbps": 192,
+    "secs": 58,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "96": {
+    "ok": true,
+    "size": 2291420,
+    "kbps": 192,
+    "secs": 95,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "97": {
+    "ok": true,
+    "size": 1004636,
+    "kbps": 192,
+    "secs": 41,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "98": {
+    "ok": true,
+    "size": 3153119,
+    "kbps": 192,
+    "secs": 131,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "99": {
+    "ok": true,
+    "size": 1489631,
+    "kbps": 192,
+    "secs": 62,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "100": {
+    "ok": true,
+    "size": 1728095,
+    "kbps": 192,
+    "secs": 72,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "101": {
+    "ok": true,
+    "size": 1460830,
+    "kbps": 192,
+    "secs": 60,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "102": {
+    "ok": true,
+    "size": 1436065,
+    "kbps": 192,
+    "secs": 59,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "103": {
+    "ok": true,
+    "size": 644060,
+    "kbps": 192,
+    "secs": 26,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "104": {
+    "ok": true,
+    "size": 1468319,
+    "kbps": 192,
+    "secs": 61,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "105": {
+    "ok": true,
+    "size": 1119836,
+    "kbps": 192,
+    "secs": 46,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "106": {
+    "ok": true,
+    "size": 896925,
+    "kbps": 192,
+    "secs": 37,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "107": {
+    "ok": true,
+    "size": 1138269,
+    "kbps": 192,
+    "secs": 47,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "108": {
+    "ok": true,
+    "size": 482784,
+    "kbps": 192,
+    "secs": 20,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "109": {
+    "ok": true,
+    "size": 1072033,
+    "kbps": 192,
+    "secs": 44,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "110": {
+    "ok": true,
+    "size": 762717,
+    "kbps": 192,
+    "secs": 31,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "111": {
+    "ok": true,
+    "size": 886559,
+    "kbps": 192,
+    "secs": 37,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "112": {
+    "ok": true,
+    "size": 447071,
+    "kbps": 192,
+    "secs": 18,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "113": {
+    "ok": true,
+    "size": 773086,
+    "kbps": 192,
+    "secs": 32,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "114": {
+    "ok": true,
+    "size": 956252,
+    "kbps": 192,
+    "secs": 39,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   }
+  },
+  "فرمان شواني": {
+   "1": {
+    "ok": true,
+    "size": 289127,
+    "kbps": 48,
+    "secs": 48,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "2": {
+    "ok": true,
+    "size": 48212231,
+    "kbps": 48,
+    "secs": 8035,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "3": {
+    "ok": true,
+    "size": 28648139,
+    "kbps": 48,
+    "secs": 4775,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "4": {
+    "ok": true,
+    "size": 30506852,
+    "kbps": 48,
+    "secs": 5084,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "5": {
+    "ok": true,
+    "size": 23532002,
+    "kbps": 48,
+    "secs": 3922,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "6": {
+    "ok": true,
+    "size": 24492159,
+    "kbps": 48,
+    "secs": 4082,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "7": {
+    "ok": true,
+    "size": 25903397,
+    "kbps": 48,
+    "secs": 4317,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "8": {
+    "ok": true,
+    "size": 9525249,
+    "kbps": 48,
+    "secs": 1588,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "9": {
+    "ok": true,
+    "size": 19572257,
+    "kbps": 48,
+    "secs": 3262,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "10": {
+    "ok": true,
+    "size": 14614109,
+    "kbps": 48,
+    "secs": 2436,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "11": {
+    "ok": true,
+    "size": 14724762,
+    "kbps": 48,
+    "secs": 2454,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "12": {
+    "ok": true,
+    "size": 15959990,
+    "kbps": 48,
+    "secs": 2660,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "13": {
+    "ok": true,
+    "size": 6147302,
+    "kbps": 48,
+    "secs": 1025,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "14": {
+    "ok": true,
+    "size": 7355571,
+    "kbps": 48,
+    "secs": 1226,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "15": {
+    "ok": true,
+    "size": 5769573,
+    "kbps": 48,
+    "secs": 962,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "16": {
+    "ok": true,
+    "size": 13728874,
+    "kbps": 48,
+    "secs": 2288,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "17": {
+    "ok": true,
+    "size": 12156825,
+    "kbps": 48,
+    "secs": 2026,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "18": {
+    "ok": true,
+    "size": 12767620,
+    "kbps": 48,
+    "secs": 2128,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "19": {
+    "ok": true,
+    "size": 7411524,
+    "kbps": 48,
+    "secs": 1235,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "20": {
+    "ok": true,
+    "size": 9249237,
+    "kbps": 48,
+    "secs": 1542,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "21": {
+    "ok": true,
+    "size": 8909284,
+    "kbps": 48,
+    "secs": 1485,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "22": {
+    "ok": true,
+    "size": 9874141,
+    "kbps": 48,
+    "secs": 1646,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "23": {
+    "ok": true,
+    "size": 7648669,
+    "kbps": 48,
+    "secs": 1275,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "24": {
+    "ok": true,
+    "size": 10721762,
+    "kbps": 48,
+    "secs": 1787,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "25": {
+    "ok": true,
+    "size": 6501839,
+    "kbps": 48,
+    "secs": 1084,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "26": {
+    "ok": true,
+    "size": 10911572,
+    "kbps": 48,
+    "secs": 1819,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "27": {
+    "ok": true,
+    "size": 9505030,
+    "kbps": 48,
+    "secs": 1584,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "28": {
+    "ok": true,
+    "size": 11736307,
+    "kbps": 48,
+    "secs": 1956,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "29": {
+    "ok": true,
+    "size": 7902579,
+    "kbps": 48,
+    "secs": 1317,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "30": {
+    "ok": true,
+    "size": 6524877,
+    "kbps": 48,
+    "secs": 1087,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "31": {
+    "ok": true,
+    "size": 3875903,
+    "kbps": 48,
+    "secs": 646,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "32": {
+    "ok": true,
+    "size": 3260878,
+    "kbps": 48,
+    "secs": 543,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "33": {
+    "ok": true,
+    "size": 10678818,
+    "kbps": 48,
+    "secs": 1780,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "34": {
+    "ok": true,
+    "size": 6960126,
+    "kbps": 48,
+    "secs": 1160,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "35": {
+    "ok": true,
+    "size": 5946994,
+    "kbps": 48,
+    "secs": 991,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "36": {
+    "ok": true,
+    "size": 5896841,
+    "kbps": 48,
+    "secs": 983,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "37": {
+    "ok": true,
+    "size": 7679074,
+    "kbps": 48,
+    "secs": 1280,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "38": {
+    "ok": true,
+    "size": 5989624,
+    "kbps": 48,
+    "secs": 998,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "39": {
+    "ok": true,
+    "size": 8851291,
+    "kbps": 48,
+    "secs": 1475,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "40": {
+    "ok": true,
+    "size": 9137490,
+    "kbps": 48,
+    "secs": 1523,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "41": {
+    "ok": true,
+    "size": 6568607,
+    "kbps": 48,
+    "secs": 1095,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "42": {
+    "ok": true,
+    "size": 6702773,
+    "kbps": 48,
+    "secs": 1117,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "43": {
+    "ok": true,
+    "size": 7150408,
+    "kbps": 48,
+    "secs": 1192,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "44": {
+    "ok": true,
+    "size": 2989258,
+    "kbps": 48,
+    "secs": 498,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "45": {
+    "ok": true,
+    "size": 3817915,
+    "kbps": 48,
+    "secs": 636,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "46": {
+    "ok": true,
+    "size": 5807974,
+    "kbps": 48,
+    "secs": 968,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "47": {
+    "ok": true,
+    "size": 4391092,
+    "kbps": 48,
+    "secs": 732,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "48": {
+    "ok": true,
+    "size": 4225893,
+    "kbps": 48,
+    "secs": 704,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "49": {
+    "ok": true,
+    "size": 3025465,
+    "kbps": 48,
+    "secs": 504,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "50": {
+    "ok": true,
+    "size": 3304759,
+    "kbps": 48,
+    "secs": 551,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "51": {
+    "ok": true,
+    "size": 2923275,
+    "kbps": 48,
+    "secs": 487,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "52": {
+    "ok": true,
+    "size": 2800860,
+    "kbps": 48,
+    "secs": 467,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "53": {
+    "ok": true,
+    "size": 2696162,
+    "kbps": 48,
+    "secs": 449,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "54": {
+    "ok": true,
+    "size": 2760581,
+    "kbps": 48,
+    "secs": 460,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "55": {
+    "ok": true,
+    "size": 3573251,
+    "kbps": 48,
+    "secs": 596,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "56": {
+    "ok": true,
+    "size": 3576385,
+    "kbps": 48,
+    "secs": 596,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "57": {
+    "ok": true,
+    "size": 4754246,
+    "kbps": 48,
+    "secs": 792,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "58": {
+    "ok": true,
+    "size": 3899105,
+    "kbps": 48,
+    "secs": 650,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "59": {
+    "ok": true,
+    "size": 3673560,
+    "kbps": 48,
+    "secs": 612,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "60": {
+    "ok": true,
+    "size": 2943808,
+    "kbps": 48,
+    "secs": 491,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "61": {
+    "ok": true,
+    "size": 1719235,
+    "kbps": 48,
+    "secs": 287,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "62": {
+    "ok": true,
+    "size": 1390720,
+    "kbps": 48,
+    "secs": 232,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "63": {
+    "ok": true,
+    "size": 1478810,
+    "kbps": 48,
+    "secs": 246,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "64": {
+    "ok": true,
+    "size": 1872212,
+    "kbps": 48,
+    "secs": 312,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "65": {
+    "ok": true,
+    "size": 2290220,
+    "kbps": 48,
+    "secs": 382,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "66": {
+    "ok": true,
+    "size": 2146182,
+    "kbps": 48,
+    "secs": 358,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "67": {
+    "ok": true,
+    "size": 2863555,
+    "kbps": 48,
+    "secs": 477,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "68": {
+    "ok": true,
+    "size": 2822021,
+    "kbps": 48,
+    "secs": 470,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "69": {
+    "ok": true,
+    "size": 2298215,
+    "kbps": 48,
+    "secs": 383,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "70": {
+    "ok": true,
+    "size": 1961862,
+    "kbps": 48,
+    "secs": 327,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "71": {
+    "ok": true,
+    "size": 1871421,
+    "kbps": 48,
+    "secs": 312,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "72": {
+    "ok": true,
+    "size": 2089285,
+    "kbps": 48,
+    "secs": 348,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "73": {
+    "ok": true,
+    "size": 1554041,
+    "kbps": 48,
+    "secs": 259,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "74": {
+    "ok": true,
+    "size": 2106533,
+    "kbps": 48,
+    "secs": 351,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "75": {
+    "ok": true,
+    "size": 1383824,
+    "kbps": 48,
+    "secs": 231,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "76": {
+    "ok": true,
+    "size": 2101198,
+    "kbps": 48,
+    "secs": 350,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "77": {
+    "ok": true,
+    "size": 1634602,
+    "kbps": 48,
+    "secs": 272,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "78": {
+    "ok": true,
+    "size": 1684753,
+    "kbps": 48,
+    "secs": 281,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "79": {
+    "ok": true,
+    "size": 1552314,
+    "kbps": 48,
+    "secs": 259,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "80": {
+    "ok": true,
+    "size": 1297616,
+    "kbps": 48,
+    "secs": 216,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "81": {
+    "ok": true,
+    "size": 904530,
+    "kbps": 48,
+    "secs": 151,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "82": {
+    "ok": true,
+    "size": 721151,
+    "kbps": 48,
+    "secs": 120,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "83": {
+    "ok": true,
+    "size": 1559841,
+    "kbps": 48,
+    "secs": 260,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "84": {
+    "ok": true,
+    "size": 914876,
+    "kbps": 48,
+    "secs": 152,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "85": {
+    "ok": true,
+    "size": 914874,
+    "kbps": 48,
+    "secs": 152,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "86": {
+    "ok": true,
+    "size": 538083,
+    "kbps": 48,
+    "secs": 90,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "87": {
+    "ok": true,
+    "size": 616448,
+    "kbps": 48,
+    "secs": 103,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "88": {
+    "ok": true,
+    "size": 758455,
+    "kbps": 48,
+    "secs": 126,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "89": {
+    "ok": true,
+    "size": 1202637,
+    "kbps": 48,
+    "secs": 200,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "90": {
+    "ok": true,
+    "size": 653753,
+    "kbps": 48,
+    "secs": 109,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "91": {
+    "ok": true,
+    "size": 506110,
+    "kbps": 48,
+    "secs": 84,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "92": {
+    "ok": true,
+    "size": 667702,
+    "kbps": 48,
+    "secs": 111,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "93": {
+    "ok": true,
+    "size": 399373,
+    "kbps": 48,
+    "secs": 67,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "94": {
+    "ok": true,
+    "size": 232767,
+    "kbps": 48,
+    "secs": 39,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "95": {
+    "ok": true,
+    "size": 307054,
+    "kbps": 48,
+    "secs": 51,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "96": {
+    "ok": true,
+    "size": 563786,
+    "kbps": 48,
+    "secs": 94,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "97": {
+    "ok": true,
+    "size": 275865,
+    "kbps": 48,
+    "secs": 46,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "98": {
+    "ok": true,
+    "size": 827104,
+    "kbps": 48,
+    "secs": 138,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "99": {
+    "ok": true,
+    "size": 345301,
+    "kbps": 48,
+    "secs": 58,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "100": {
+    "ok": true,
+    "size": 401882,
+    "kbps": 48,
+    "secs": 67,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "101": {
+    "ok": true,
+    "size": 340285,
+    "kbps": 48,
+    "secs": 57,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "102": {
+    "ok": true,
+    "size": 300634,
+    "kbps": 48,
+    "secs": 50,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "103": {
+    "ok": true,
+    "size": 155022,
+    "kbps": 48,
+    "secs": 26,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "104": {
+    "ok": true,
+    "size": 325239,
+    "kbps": 48,
+    "secs": 54,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "105": {
+    "ok": true,
+    "size": 242794,
+    "kbps": 48,
+    "secs": 40,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "106": {
+    "ok": true,
+    "size": 215680,
+    "kbps": 48,
+    "secs": 36,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "107": {
+    "ok": true,
+    "size": 268343,
+    "kbps": 48,
+    "secs": 45,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "108": {
+    "ok": true,
+    "size": 139666,
+    "kbps": 48,
+    "secs": 23,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "109": {
+    "ok": true,
+    "size": 282609,
+    "kbps": 48,
+    "secs": 47,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "110": {
+    "ok": true,
+    "size": 199536,
+    "kbps": 48,
+    "secs": 33,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "111": {
+    "ok": true,
+    "size": 231355,
+    "kbps": 48,
+    "secs": 39,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "112": {
+    "ok": true,
+    "size": 125402,
+    "kbps": 48,
+    "secs": 21,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "113": {
+    "ok": true,
+    "size": 194835,
+    "kbps": 48,
+    "secs": 32,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "114": {
+    "ok": true,
+    "size": 237778,
+    "kbps": 48,
+    "secs": 40,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   }
+  },
+  "عاصم عبد العليم": {
+   "1": {
+    "ok": true,
+    "size": 1172868,
+    "kbps": 192,
+    "secs": 49,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "2": {
+    "ok": true,
+    "size": 161398358,
+    "kbps": 192,
+    "secs": 6725,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "3": {
+    "ok": true,
+    "size": 98737083,
+    "kbps": 192,
+    "secs": 4114,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "4": {
+    "ok": true,
+    "size": 100337027,
+    "kbps": 192,
+    "secs": 4181,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "5": {
+    "ok": true,
+    "size": 71724169,
+    "kbps": 192,
+    "secs": 2989,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "6": {
+    "ok": true,
+    "size": 80718860,
+    "kbps": 192,
+    "secs": 3363,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "7": {
+    "ok": true,
+    "size": 89410111,
+    "kbps": 192,
+    "secs": 3725,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "8": {
+    "ok": true,
+    "size": 34651398,
+    "kbps": 192,
+    "secs": 1444,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "9": {
+    "ok": true,
+    "size": 67888557,
+    "kbps": 192,
+    "secs": 2829,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "10": {
+    "ok": true,
+    "size": 46988298,
+    "kbps": 192,
+    "secs": 1958,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "11": {
+    "ok": true,
+    "size": 48213335,
+    "kbps": 192,
+    "secs": 2009,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "12": {
+    "ok": true,
+    "size": 42441111,
+    "kbps": 192,
+    "secs": 1768,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "13": {
+    "ok": true,
+    "size": 20409230,
+    "kbps": 192,
+    "secs": 850,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "14": {
+    "ok": true,
+    "size": 21003568,
+    "kbps": 192,
+    "secs": 875,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "15": {
+    "ok": true,
+    "size": 21283810,
+    "kbps": 192,
+    "secs": 887,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "16": {
+    "ok": true,
+    "size": 51971210,
+    "kbps": 192,
+    "secs": 2165,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "17": {
+    "ok": true,
+    "size": 41105107,
+    "kbps": 192,
+    "secs": 1713,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "18": {
+    "ok": true,
+    "size": 39308300,
+    "kbps": 192,
+    "secs": 1638,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "19": {
+    "ok": true,
+    "size": 23967734,
+    "kbps": 192,
+    "secs": 999,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "20": {
+    "ok": true,
+    "size": 31354953,
+    "kbps": 192,
+    "secs": 1306,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "21": {
+    "ok": true,
+    "size": 33750490,
+    "kbps": 192,
+    "secs": 1406,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "22": {
+    "ok": true,
+    "size": 33746099,
+    "kbps": 192,
+    "secs": 1406,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "23": {
+    "ok": true,
+    "size": 30983811,
+    "kbps": 192,
+    "secs": 1291,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "24": {
+    "ok": true,
+    "size": 34864558,
+    "kbps": 192,
+    "secs": 1453,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "25": {
+    "ok": true,
+    "size": 23084380,
+    "kbps": 192,
+    "secs": 962,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "26": {
+    "ok": true,
+    "size": 34205022,
+    "kbps": 192,
+    "secs": 1425,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "27": {
+    "ok": true,
+    "size": 29402040,
+    "kbps": 192,
+    "secs": 1225,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "28": {
+    "ok": true,
+    "size": 36932830,
+    "kbps": 192,
+    "secs": 1539,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "29": {
+    "ok": true,
+    "size": 26106854,
+    "kbps": 192,
+    "secs": 1088,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "30": {
+    "ok": true,
+    "size": 22764640,
+    "kbps": 192,
+    "secs": 949,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "31": {
+    "ok": true,
+    "size": 9265184,
+    "kbps": 128,
+    "secs": 579,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "32": {
+    "ok": true,
+    "size": 10056591,
+    "kbps": 192,
+    "secs": 419,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "33": {
+    "ok": true,
+    "size": 35586792,
+    "kbps": 192,
+    "secs": 1483,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "34": {
+    "ok": true,
+    "size": 22540819,
+    "kbps": 192,
+    "secs": 939,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "35": {
+    "ok": true,
+    "size": 19443116,
+    "kbps": 192,
+    "secs": 810,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "36": {
+    "ok": true,
+    "size": 19705178,
+    "kbps": 192,
+    "secs": 821,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "37": {
+    "ok": true,
+    "size": 24587154,
+    "kbps": 192,
+    "secs": 1024,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "38": {
+    "ok": true,
+    "size": 20061275,
+    "kbps": 192,
+    "secs": 836,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "39": {
+    "ok": true,
+    "size": 30753094,
+    "kbps": 192,
+    "secs": 1281,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "40": {
+    "ok": true,
+    "size": 32968070,
+    "kbps": 192,
+    "secs": 1374,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "41": {
+    "ok": true,
+    "size": 21842414,
+    "kbps": 192,
+    "secs": 910,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "42": {
+    "ok": true,
+    "size": 21794140,
+    "kbps": 192,
+    "secs": 908,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "43": {
+    "ok": true,
+    "size": 22021093,
+    "kbps": 192,
+    "secs": 918,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "44": {
+    "ok": true,
+    "size": 9611466,
+    "kbps": 192,
+    "secs": 400,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "45": {
+    "ok": true,
+    "size": 12369371,
+    "kbps": 192,
+    "secs": 515,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "46": {
+    "ok": true,
+    "size": 16952291,
+    "kbps": 192,
+    "secs": 706,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "47": {
+    "ok": true,
+    "size": 14353630,
+    "kbps": 192,
+    "secs": 598,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "48": {
+    "ok": true,
+    "size": 15375539,
+    "kbps": 192,
+    "secs": 641,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "49": {
+    "ok": true,
+    "size": 10089194,
+    "kbps": 192,
+    "secs": 420,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "50": {
+    "ok": true,
+    "size": 10282284,
+    "kbps": 192,
+    "secs": 428,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "51": {
+    "ok": true,
+    "size": 10193895,
+    "kbps": 192,
+    "secs": 425,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "52": {
+    "ok": true,
+    "size": 8580149,
+    "kbps": 192,
+    "secs": 358,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "53": {
+    "ok": true,
+    "size": 9130602,
+    "kbps": 192,
+    "secs": 380,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "54": {
+    "ok": true,
+    "size": 9079194,
+    "kbps": 192,
+    "secs": 378,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "55": {
+    "ok": true,
+    "size": 11771897,
+    "kbps": 192,
+    "secs": 490,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "56": {
+    "ok": true,
+    "size": 10820830,
+    "kbps": 192,
+    "secs": 451,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "57": {
+    "ok": true,
+    "size": 14103481,
+    "kbps": 192,
+    "secs": 588,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "58": {
+    "ok": true,
+    "size": 14109754,
+    "kbps": 192,
+    "secs": 588,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "59": {
+    "ok": true,
+    "size": 12995680,
+    "kbps": 192,
+    "secs": 541,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "60": {
+    "ok": true,
+    "size": 10585732,
+    "kbps": 192,
+    "secs": 441,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "61": {
+    "ok": true,
+    "size": 6264238,
+    "kbps": 192,
+    "secs": 261,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "62": {
+    "ok": true,
+    "size": 5050485,
+    "kbps": 192,
+    "secs": 210,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "63": {
+    "ok": true,
+    "size": 5167728,
+    "kbps": 192,
+    "secs": 215,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "64": {
+    "ok": true,
+    "size": 6506867,
+    "kbps": 192,
+    "secs": 271,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "65": {
+    "ok": true,
+    "size": 8211511,
+    "kbps": 192,
+    "secs": 342,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "66": {
+    "ok": true,
+    "size": 7305585,
+    "kbps": 192,
+    "secs": 304,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "67": {
+    "ok": true,
+    "size": 9309279,
+    "kbps": 192,
+    "secs": 388,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "68": {
+    "ok": true,
+    "size": 8388934,
+    "kbps": 192,
+    "secs": 350,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "69": {
+    "ok": true,
+    "size": 7500563,
+    "kbps": 192,
+    "secs": 313,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "70": {
+    "ok": true,
+    "size": 5970832,
+    "kbps": 192,
+    "secs": 249,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "71": {
+    "ok": true,
+    "size": 6412192,
+    "kbps": 192,
+    "secs": 267,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "72": {
+    "ok": true,
+    "size": 7592721,
+    "kbps": 192,
+    "secs": 316,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "73": {
+    "ok": true,
+    "size": 5654858,
+    "kbps": 192,
+    "secs": 236,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "74": {
+    "ok": true,
+    "size": 6507497,
+    "kbps": 192,
+    "secs": 271,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "75": {
+    "ok": true,
+    "size": 4555832,
+    "kbps": 192,
+    "secs": 190,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "76": {
+    "ok": true,
+    "size": 7074244,
+    "kbps": 192,
+    "secs": 295,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "77": {
+    "ok": true,
+    "size": 5535112,
+    "kbps": 192,
+    "secs": 231,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "78": {
+    "ok": true,
+    "size": 6304989,
+    "kbps": 192,
+    "secs": 263,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "79": {
+    "ok": true,
+    "size": 5819740,
+    "kbps": 192,
+    "secs": 242,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "80": {
+    "ok": true,
+    "size": 4664288,
+    "kbps": 192,
+    "secs": 194,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "81": {
+    "ok": true,
+    "size": 3280011,
+    "kbps": 192,
+    "secs": 137,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "82": {
+    "ok": true,
+    "size": 2542732,
+    "kbps": 192,
+    "secs": 106,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "83": {
+    "ok": true,
+    "size": 5205344,
+    "kbps": 192,
+    "secs": 217,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "84": {
+    "ok": true,
+    "size": 3239262,
+    "kbps": 192,
+    "secs": 135,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "85": {
+    "ok": true,
+    "size": 3320762,
+    "kbps": 192,
+    "secs": 138,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "86": {
+    "ok": true,
+    "size": 1969081,
+    "kbps": 192,
+    "secs": 82,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "87": {
+    "ok": true,
+    "size": 2190389,
+    "kbps": 192,
+    "secs": 91,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "88": {
+    "ok": true,
+    "size": 2653074,
+    "kbps": 192,
+    "secs": 111,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "89": {
+    "ok": true,
+    "size": 3935160,
+    "kbps": 192,
+    "secs": 164,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "90": {
+    "ok": true,
+    "size": 2272520,
+    "kbps": 192,
+    "secs": 95,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "91": {
+    "ok": true,
+    "size": 1731472,
+    "kbps": 192,
+    "secs": 72,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "92": {
+    "ok": true,
+    "size": 2243679,
+    "kbps": 192,
+    "secs": 93,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "93": {
+    "ok": true,
+    "size": 1310168,
+    "kbps": 192,
+    "secs": 55,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "94": {
+    "ok": true,
+    "size": 855014,
+    "kbps": 192,
+    "secs": 36,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "95": {
+    "ok": true,
+    "size": 1299509,
+    "kbps": 192,
+    "secs": 54,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "96": {
+    "ok": true,
+    "size": 1949018,
+    "kbps": 192,
+    "secs": 81,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "97": {
+    "ok": true,
+    "size": 920838,
+    "kbps": 192,
+    "secs": 38,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "98": {
+    "ok": true,
+    "size": 2550882,
+    "kbps": 192,
+    "secs": 106,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "99": {
+    "ok": true,
+    "size": 1191052,
+    "kbps": 192,
+    "secs": 50,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "100": {
+    "ok": true,
+    "size": 1289482,
+    "kbps": 192,
+    "secs": 54,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "101": {
+    "ok": true,
+    "size": 1330233,
+    "kbps": 192,
+    "secs": 55,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "102": {
+    "ok": true,
+    "size": 1134004,
+    "kbps": 192,
+    "secs": 47,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "103": {
+    "ok": true,
+    "size": 566619,
+    "kbps": 192,
+    "secs": 24,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "104": {
+    "ok": true,
+    "size": 1097012,
+    "kbps": 192,
+    "secs": 46,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "105": {
+    "ok": true,
+    "size": 851249,
+    "kbps": 192,
+    "secs": 35,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "106": {
+    "ok": true,
+    "size": 740282,
+    "kbps": 192,
+    "secs": 31,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "107": {
+    "ok": true,
+    "size": 1100772,
+    "kbps": 192,
+    "secs": 46,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "108": {
+    "ok": true,
+    "size": 497033,
+    "kbps": 192,
+    "secs": 21,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "109": {
+    "ok": true,
+    "size": 914575,
+    "kbps": 192,
+    "secs": 38,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "110": {
+    "ok": true,
+    "size": 697650,
+    "kbps": 192,
+    "secs": 29,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "111": {
+    "ok": true,
+    "size": 759092,
+    "kbps": 192,
+    "secs": 32,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "112": {
+    "ok": true,
+    "size": 494524,
+    "kbps": 192,
+    "secs": 21,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "113": {
+    "ok": true,
+    "size": 777273,
+    "kbps": 192,
+    "secs": 32,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "114": {
+    "ok": true,
+    "size": 918959,
+    "kbps": 192,
+    "secs": 38,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   }
+  },
+  "عزيز عليلي": {
+   "1": {
+    "ok": true,
+    "size": 907392,
+    "kbps": 128,
+    "secs": 57,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "2": {
+    "ok": true,
+    "size": 120963200,
+    "kbps": 128,
+    "secs": 7560,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "3": {
+    "ok": true,
+    "size": 66877568,
+    "kbps": 128,
+    "secs": 4180,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "4": {
+    "ok": true,
+    "size": 72075392,
+    "kbps": 128,
+    "secs": 4505,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "5": {
+    "ok": true,
+    "size": 53870720,
+    "kbps": 128,
+    "secs": 3367,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "6": {
+    "ok": true,
+    "size": 55840896,
+    "kbps": 128,
+    "secs": 3490,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "7": {
+    "ok": true,
+    "size": 61827200,
+    "kbps": 128,
+    "secs": 3864,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "8": {
+    "ok": true,
+    "size": 25219200,
+    "kbps": 128,
+    "secs": 1576,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "9": {
+    "ok": true,
+    "size": 50598016,
+    "kbps": 128,
+    "secs": 3162,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "10": {
+    "ok": true,
+    "size": 33112192,
+    "kbps": 128,
+    "secs": 2070,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "11": {
+    "ok": true,
+    "size": 34150528,
+    "kbps": 128,
+    "secs": 2134,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "12": {
+    "ok": true,
+    "size": 31694976,
+    "kbps": 128,
+    "secs": 1981,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "13": {
+    "ok": true,
+    "size": 15470720,
+    "kbps": 128,
+    "secs": 967,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "14": {
+    "ok": true,
+    "size": 15638656,
+    "kbps": 128,
+    "secs": 977,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "15": {
+    "ok": true,
+    "size": 12800128,
+    "kbps": 128,
+    "secs": 800,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "16": {
+    "ok": true,
+    "size": 34687104,
+    "kbps": 128,
+    "secs": 2168,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "17": {
+    "ok": true,
+    "size": 29163648,
+    "kbps": 128,
+    "secs": 1823,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "18": {
+    "ok": true,
+    "size": 28653696,
+    "kbps": 128,
+    "secs": 1791,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "19": {
+    "ok": true,
+    "size": 17457280,
+    "kbps": 128,
+    "secs": 1091,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "20": {
+    "ok": true,
+    "size": 24559744,
+    "kbps": 128,
+    "secs": 1535,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "21": {
+    "ok": true,
+    "size": 23529600,
+    "kbps": 128,
+    "secs": 1471,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "22": {
+    "ok": true,
+    "size": 24203392,
+    "kbps": 128,
+    "secs": 1513,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "23": {
+    "ok": true,
+    "size": 20142151,
+    "kbps": 128,
+    "secs": 1259,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "24": {
+    "ok": true,
+    "size": 24586368,
+    "kbps": 128,
+    "secs": 1537,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "25": {
+    "ok": true,
+    "size": 16746624,
+    "kbps": 128,
+    "secs": 1047,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "26": {
+    "ok": true,
+    "size": 26288256,
+    "kbps": 128,
+    "secs": 1643,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "27": {
+    "ok": true,
+    "size": 22192256,
+    "kbps": 128,
+    "secs": 1387,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "28": {
+    "ok": true,
+    "size": 26266922,
+    "kbps": 128,
+    "secs": 1642,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "29": {
+    "ok": true,
+    "size": 19867776,
+    "kbps": 128,
+    "secs": 1242,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "30": {
+    "ok": true,
+    "size": 15978624,
+    "kbps": 128,
+    "secs": 999,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "31": {
+    "ok": true,
+    "size": 10205312,
+    "kbps": 128,
+    "secs": 638,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "32": {
+    "ok": true,
+    "size": 7164032,
+    "kbps": 128,
+    "secs": 448,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "33": {
+    "ok": true,
+    "size": 25497728,
+    "kbps": 128,
+    "secs": 1594,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "34": {
+    "ok": true,
+    "size": 15784064,
+    "kbps": 128,
+    "secs": 987,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "35": {
+    "ok": true,
+    "size": 14522496,
+    "kbps": 128,
+    "secs": 908,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "36": {
+    "ok": true,
+    "size": 14921856,
+    "kbps": 128,
+    "secs": 933,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "37": {
+    "ok": true,
+    "size": 17107072,
+    "kbps": 128,
+    "secs": 1069,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "38": {
+    "ok": true,
+    "size": 14356608,
+    "kbps": 128,
+    "secs": 897,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "39": {
+    "ok": true,
+    "size": 21301376,
+    "kbps": 128,
+    "secs": 1331,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "40": {
+    "ok": true,
+    "size": 22610048,
+    "kbps": 128,
+    "secs": 1413,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "41": {
+    "ok": true,
+    "size": 15706240,
+    "kbps": 128,
+    "secs": 982,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "42": {
+    "ok": true,
+    "size": 15749248,
+    "kbps": 128,
+    "secs": 984,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "43": {
+    "ok": true,
+    "size": 15992960,
+    "kbps": 128,
+    "secs": 1000,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "44": {
+    "ok": true,
+    "size": 7137408,
+    "kbps": 128,
+    "secs": 446,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "45": {
+    "ok": true,
+    "size": 8913024,
+    "kbps": 128,
+    "secs": 557,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "46": {
+    "ok": true,
+    "size": 11397248,
+    "kbps": 128,
+    "secs": 712,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "47": {
+    "ok": true,
+    "size": 9900160,
+    "kbps": 128,
+    "secs": 619,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "48": {
+    "ok": true,
+    "size": 10512512,
+    "kbps": 128,
+    "secs": 657,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "49": {
+    "ok": true,
+    "size": 6713472,
+    "kbps": 128,
+    "secs": 420,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "50": {
+    "ok": true,
+    "size": 6865024,
+    "kbps": 128,
+    "secs": 429,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "51": {
+    "ok": true,
+    "size": 6858880,
+    "kbps": 128,
+    "secs": 429,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "52": {
+    "ok": true,
+    "size": 5982336,
+    "kbps": 128,
+    "secs": 374,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "53": {
+    "ok": true,
+    "size": 6494336,
+    "kbps": 128,
+    "secs": 406,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "54": {
+    "ok": true,
+    "size": 6631552,
+    "kbps": 128,
+    "secs": 414,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "55": {
+    "ok": true,
+    "size": 8409216,
+    "kbps": 128,
+    "secs": 526,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "56": {
+    "ok": true,
+    "size": 8423552,
+    "kbps": 128,
+    "secs": 526,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "57": {
+    "ok": true,
+    "size": 10752128,
+    "kbps": 128,
+    "secs": 672,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "58": {
+    "ok": true,
+    "size": 9070720,
+    "kbps": 128,
+    "secs": 567,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "59": {
+    "ok": true,
+    "size": 8747136,
+    "kbps": 128,
+    "secs": 547,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "60": {
+    "ok": true,
+    "size": 7121024,
+    "kbps": 128,
+    "secs": 445,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "61": {
+    "ok": true,
+    "size": 4114560,
+    "kbps": 128,
+    "secs": 257,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "62": {
+    "ok": true,
+    "size": 3100800,
+    "kbps": 128,
+    "secs": 194,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "63": {
+    "ok": true,
+    "size": 3381376,
+    "kbps": 128,
+    "secs": 211,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "64": {
+    "ok": true,
+    "size": 4468864,
+    "kbps": 128,
+    "secs": 279,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "65": {
+    "ok": true,
+    "size": 5075072,
+    "kbps": 128,
+    "secs": 317,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "66": {
+    "ok": true,
+    "size": 4575360,
+    "kbps": 128,
+    "secs": 286,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "67": {
+    "ok": true,
+    "size": 5679232,
+    "kbps": 128,
+    "secs": 355,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "68": {
+    "ok": true,
+    "size": 5961856,
+    "kbps": 128,
+    "secs": 373,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "69": {
+    "ok": true,
+    "size": 5249152,
+    "kbps": 128,
+    "secs": 328,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "70": {
+    "ok": true,
+    "size": 4169856,
+    "kbps": 128,
+    "secs": 261,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "71": {
+    "ok": true,
+    "size": 4194432,
+    "kbps": 128,
+    "secs": 262,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "72": {
+    "ok": true,
+    "size": 5050496,
+    "kbps": 128,
+    "secs": 316,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "73": {
+    "ok": true,
+    "size": 3684480,
+    "kbps": 128,
+    "secs": 230,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "74": {
+    "ok": true,
+    "size": 4849792,
+    "kbps": 128,
+    "secs": 303,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "75": {
+    "ok": true,
+    "size": 3166336,
+    "kbps": 128,
+    "secs": 198,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "76": {
+    "ok": true,
+    "size": 4907136,
+    "kbps": 128,
+    "secs": 307,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "77": {
+    "ok": true,
+    "size": 3868800,
+    "kbps": 128,
+    "secs": 242,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "78": {
+    "ok": true,
+    "size": 3483776,
+    "kbps": 128,
+    "secs": 218,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "79": {
+    "ok": true,
+    "size": 3526784,
+    "kbps": 128,
+    "secs": 220,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "80": {
+    "ok": true,
+    "size": 2775168,
+    "kbps": 128,
+    "secs": 173,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "81": {
+    "ok": true,
+    "size": 2058368,
+    "kbps": 128,
+    "secs": 129,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "82": {
+    "ok": true,
+    "size": 1616000,
+    "kbps": 128,
+    "secs": 101,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "83": {
+    "ok": true,
+    "size": 3375232,
+    "kbps": 128,
+    "secs": 211,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "84": {
+    "ok": true,
+    "size": 1941632,
+    "kbps": 128,
+    "secs": 121,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "85": {
+    "ok": true,
+    "size": 1982592,
+    "kbps": 128,
+    "secs": 124,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "86": {
+    "ok": true,
+    "size": 1196160,
+    "kbps": 128,
+    "secs": 75,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "87": {
+    "ok": true,
+    "size": 1282176,
+    "kbps": 128,
+    "secs": 80,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "88": {
+    "ok": true,
+    "size": 1710208,
+    "kbps": 128,
+    "secs": 107,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "89": {
+    "ok": true,
+    "size": 2658432,
+    "kbps": 128,
+    "secs": 166,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "90": {
+    "ok": true,
+    "size": 1581184,
+    "kbps": 128,
+    "secs": 99,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "91": {
+    "ok": true,
+    "size": 1169536,
+    "kbps": 128,
+    "secs": 73,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "92": {
+    "ok": true,
+    "size": 1482880,
+    "kbps": 128,
+    "secs": 93,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "93": {
+    "ok": true,
+    "size": 860288,
+    "kbps": 128,
+    "secs": 54,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "94": {
+    "ok": true,
+    "size": 553088,
+    "kbps": 128,
+    "secs": 35,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "95": {
+    "ok": true,
+    "size": 721024,
+    "kbps": 128,
+    "secs": 45,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "96": {
+    "ok": true,
+    "size": 1325184,
+    "kbps": 128,
+    "secs": 83,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "97": {
+    "ok": true,
+    "size": 589952,
+    "kbps": 128,
+    "secs": 37,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "98": {
+    "ok": true,
+    "size": 1667200,
+    "kbps": 128,
+    "secs": 104,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "99": {
+    "ok": true,
+    "size": 753792,
+    "kbps": 128,
+    "secs": 47,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "100": {
+    "ok": true,
+    "size": 809088,
+    "kbps": 128,
+    "secs": 51,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "101": {
+    "ok": true,
+    "size": 755840,
+    "kbps": 128,
+    "secs": 47,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "102": {
+    "ok": true,
+    "size": 651392,
+    "kbps": 128,
+    "secs": 41,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "103": {
+    "ok": true,
+    "size": 356480,
+    "kbps": 128,
+    "secs": 22,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "104": {
+    "ok": true,
+    "size": 684160,
+    "kbps": 128,
+    "secs": 43,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "105": {
+    "ok": true,
+    "size": 522368,
+    "kbps": 128,
+    "secs": 33,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "106": {
+    "ok": true,
+    "size": 473216,
+    "kbps": 128,
+    "secs": 30,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "107": {
+    "ok": true,
+    "size": 592000,
+    "kbps": 128,
+    "secs": 37,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "108": {
+    "ok": true,
+    "size": 292992,
+    "kbps": 128,
+    "secs": 18,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "109": {
+    "ok": true,
+    "size": 567424,
+    "kbps": 128,
+    "secs": 35,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "110": {
+    "ok": true,
+    "size": 432256,
+    "kbps": 128,
+    "secs": 27,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "111": {
+    "ok": true,
+    "size": 487552,
+    "kbps": 128,
+    "secs": 30,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "112": {
+    "ok": true,
+    "size": 264320,
+    "kbps": 128,
+    "secs": 17,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "113": {
+    "ok": true,
+    "size": 413824,
+    "kbps": 128,
+    "secs": 26,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "114": {
+    "ok": true,
+    "size": 479360,
+    "kbps": 128,
+    "secs": 30,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   }
+  },
+  "حمد سنان": {
+   "1": {
+    "ok": true,
+    "size": 712832,
+    "kbps": 128,
+    "secs": 46,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "2": {
+    "ok": true,
+    "size": 106866816,
+    "kbps": 128,
+    "secs": 6694,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "3": {
+    "ok": true,
+    "size": 65910912,
+    "kbps": 128,
+    "secs": 4128,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "4": {
+    "ok": true,
+    "size": 69824640,
+    "kbps": 128,
+    "secs": 4374,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "5": {
+    "ok": true,
+    "size": 52228224,
+    "kbps": 128,
+    "secs": 3271,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "6": {
+    "ok": true,
+    "size": 57120896,
+    "kbps": 128,
+    "secs": 3578,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "7": {
+    "ok": true,
+    "size": 63516800,
+    "kbps": 128,
+    "secs": 3978,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "8": {
+    "ok": true,
+    "size": 23500928,
+    "kbps": 128,
+    "secs": 1477,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "9": {
+    "ok": true,
+    "size": 43145344,
+    "kbps": 128,
+    "secs": 2702,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "10": {
+    "ok": true,
+    "size": 31649920,
+    "kbps": 128,
+    "secs": 1984,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "11": {
+    "ok": true,
+    "size": 33314944,
+    "kbps": 128,
+    "secs": 2086,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "12": {
+    "ok": true,
+    "size": 29132928,
+    "kbps": 128,
+    "secs": 1825,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "13": {
+    "ok": true,
+    "size": 13428864,
+    "kbps": 128,
+    "secs": 841,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "14": {
+    "ok": true,
+    "size": 11950208,
+    "kbps": 128,
+    "secs": 748,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "15": {
+    "ok": true,
+    "size": 10940544,
+    "kbps": 128,
+    "secs": 685,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "16": {
+    "ok": true,
+    "size": 29124736,
+    "kbps": 128,
+    "secs": 1824,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "17": {
+    "ok": true,
+    "size": 23992448,
+    "kbps": 128,
+    "secs": 1502,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "18": {
+    "ok": true,
+    "size": 27959424,
+    "kbps": 128,
+    "secs": 1753,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "19": {
+    "ok": true,
+    "size": 17496192,
+    "kbps": 128,
+    "secs": 1097,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "20": {
+    "ok": true,
+    "size": 23507072,
+    "kbps": 128,
+    "secs": 1472,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "21": {
+    "ok": true,
+    "size": 22096000,
+    "kbps": 128,
+    "secs": 1387,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "22": {
+    "ok": true,
+    "size": 23298176,
+    "kbps": 128,
+    "secs": 1462,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "23": {
+    "ok": true,
+    "size": 19828864,
+    "kbps": 128,
+    "secs": 1242,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "24": {
+    "ok": true,
+    "size": 24537216,
+    "kbps": 128,
+    "secs": 1538,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "25": {
+    "ok": true,
+    "size": 16459904,
+    "kbps": 128,
+    "secs": 1032,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "26": {
+    "ok": true,
+    "size": 24574080,
+    "kbps": 128,
+    "secs": 1539,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "27": {
+    "ok": true,
+    "size": 21532800,
+    "kbps": 128,
+    "secs": 1350,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "28": {
+    "ok": true,
+    "size": 26851456,
+    "kbps": 128,
+    "secs": 1683,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "29": {
+    "ok": true,
+    "size": 18282624,
+    "kbps": 128,
+    "secs": 1145,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "30": {
+    "ok": true,
+    "size": 15030400,
+    "kbps": 128,
+    "secs": 943,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "31": {
+    "ok": true,
+    "size": 9412736,
+    "kbps": 128,
+    "secs": 591,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "32": {
+    "ok": true,
+    "size": 7082112,
+    "kbps": 128,
+    "secs": 445,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "33": {
+    "ok": true,
+    "size": 24815744,
+    "kbps": 128,
+    "secs": 1556,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "34": {
+    "ok": true,
+    "size": 16085120,
+    "kbps": 128,
+    "secs": 1007,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "35": {
+    "ok": true,
+    "size": 14852224,
+    "kbps": 128,
+    "secs": 932,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "36": {
+    "ok": true,
+    "size": 13906048,
+    "kbps": 128,
+    "secs": 872,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "37": {
+    "ok": true,
+    "size": 17361024,
+    "kbps": 128,
+    "secs": 1089,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "38": {
+    "ok": true,
+    "size": 14049408,
+    "kbps": 128,
+    "secs": 880,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "39": {
+    "ok": true,
+    "size": 21518464,
+    "kbps": 128,
+    "secs": 1349,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "40": {
+    "ok": true,
+    "size": 22007936,
+    "kbps": 128,
+    "secs": 1380,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "41": {
+    "ok": true,
+    "size": 15028352,
+    "kbps": 128,
+    "secs": 943,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "42": {
+    "ok": true,
+    "size": 15605888,
+    "kbps": 128,
+    "secs": 977,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "43": {
+    "ok": true,
+    "size": 15710336,
+    "kbps": 128,
+    "secs": 985,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "44": {
+    "ok": true,
+    "size": 6963328,
+    "kbps": 128,
+    "secs": 437,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "45": {
+    "ok": true,
+    "size": 8982656,
+    "kbps": 128,
+    "secs": 564,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "46": {
+    "ok": true,
+    "size": 11477120,
+    "kbps": 128,
+    "secs": 720,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "47": {
+    "ok": true,
+    "size": 9834624,
+    "kbps": 128,
+    "secs": 617,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "48": {
+    "ok": true,
+    "size": 9941120,
+    "kbps": 128,
+    "secs": 624,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "49": {
+    "ok": true,
+    "size": 6736000,
+    "kbps": 128,
+    "secs": 422,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "50": {
+    "ok": true,
+    "size": 6998144,
+    "kbps": 128,
+    "secs": 438,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "51": {
+    "ok": true,
+    "size": 6766720,
+    "kbps": 128,
+    "secs": 424,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "52": {
+    "ok": true,
+    "size": 5861504,
+    "kbps": 128,
+    "secs": 367,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "53": {
+    "ok": true,
+    "size": 6244480,
+    "kbps": 128,
+    "secs": 391,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "54": {
+    "ok": true,
+    "size": 6326400,
+    "kbps": 128,
+    "secs": 396,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "55": {
+    "ok": true,
+    "size": 8102016,
+    "kbps": 128,
+    "secs": 507,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "56": {
+    "ok": true,
+    "size": 8245376,
+    "kbps": 128,
+    "secs": 516,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "57": {
+    "ok": true,
+    "size": 10338432,
+    "kbps": 128,
+    "secs": 647,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "58": {
+    "ok": true,
+    "size": 8579200,
+    "kbps": 128,
+    "secs": 537,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "59": {
+    "ok": true,
+    "size": 8298624,
+    "kbps": 128,
+    "secs": 521,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "60": {
+    "ok": true,
+    "size": 6453376,
+    "kbps": 128,
+    "secs": 405,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "61": {
+    "ok": true,
+    "size": 3842176,
+    "kbps": 128,
+    "secs": 242,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "62": {
+    "ok": true,
+    "size": 3031168,
+    "kbps": 128,
+    "secs": 191,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "63": {
+    "ok": true,
+    "size": 3438720,
+    "kbps": 128,
+    "secs": 217,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "64": {
+    "ok": true,
+    "size": 4442240,
+    "kbps": 128,
+    "secs": 279,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "65": {
+    "ok": true,
+    "size": 5007488,
+    "kbps": 128,
+    "secs": 315,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "66": {
+    "ok": true,
+    "size": 4888704,
+    "kbps": 128,
+    "secs": 307,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "67": {
+    "ok": true,
+    "size": 5933184,
+    "kbps": 128,
+    "secs": 373,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "68": {
+    "ok": true,
+    "size": 5738624,
+    "kbps": 128,
+    "secs": 361,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "69": {
+    "ok": true,
+    "size": 5210240,
+    "kbps": 128,
+    "secs": 328,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "70": {
+    "ok": true,
+    "size": 4272256,
+    "kbps": 128,
+    "secs": 269,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "71": {
+    "ok": true,
+    "size": 4020352,
+    "kbps": 128,
+    "secs": 253,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "72": {
+    "ok": true,
+    "size": 4841600,
+    "kbps": 128,
+    "secs": 303,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "73": {
+    "ok": true,
+    "size": 3897472,
+    "kbps": 128,
+    "secs": 245,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "74": {
+    "ok": true,
+    "size": 4870272,
+    "kbps": 128,
+    "secs": 306,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "75": {
+    "ok": true,
+    "size": 3164288,
+    "kbps": 128,
+    "secs": 199,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "76": {
+    "ok": true,
+    "size": 4868224,
+    "kbps": 128,
+    "secs": 306,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "77": {
+    "ok": true,
+    "size": 3874944,
+    "kbps": 128,
+    "secs": 244,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "78": {
+    "ok": true,
+    "size": 3680384,
+    "kbps": 128,
+    "secs": 232,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "79": {
+    "ok": true,
+    "size": 3487872,
+    "kbps": 128,
+    "secs": 220,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "80": {
+    "ok": true,
+    "size": 2988160,
+    "kbps": 128,
+    "secs": 188,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "81": {
+    "ok": true,
+    "size": 2084992,
+    "kbps": 128,
+    "secs": 132,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "82": {
+    "ok": true,
+    "size": 1714304,
+    "kbps": 128,
+    "secs": 109,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "83": {
+    "ok": true,
+    "size": 3530880,
+    "kbps": 128,
+    "secs": 222,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "84": {
+    "ok": true,
+    "size": 2107520,
+    "kbps": 128,
+    "secs": 133,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "85": {
+    "ok": true,
+    "size": 2095232,
+    "kbps": 128,
+    "secs": 132,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "86": {
+    "ok": true,
+    "size": 1325184,
+    "kbps": 128,
+    "secs": 84,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "87": {
+    "ok": true,
+    "size": 1421440,
+    "kbps": 128,
+    "secs": 90,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "88": {
+    "ok": true,
+    "size": 1847424,
+    "kbps": 128,
+    "secs": 117,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "89": {
+    "ok": true,
+    "size": 2730112,
+    "kbps": 128,
+    "secs": 172,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "90": {
+    "ok": true,
+    "size": 1556608,
+    "kbps": 128,
+    "secs": 99,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "91": {
+    "ok": true,
+    "size": 1183872,
+    "kbps": 128,
+    "secs": 75,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "92": {
+    "ok": true,
+    "size": 1542272,
+    "kbps": 128,
+    "secs": 98,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "93": {
+    "ok": true,
+    "size": 907392,
+    "kbps": 128,
+    "secs": 58,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "94": {
+    "ok": true,
+    "size": 553088,
+    "kbps": 128,
+    "secs": 35,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "95": {
+    "ok": true,
+    "size": 774272,
+    "kbps": 128,
+    "secs": 50,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "96": {
+    "ok": true,
+    "size": 1376384,
+    "kbps": 128,
+    "secs": 87,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "97": {
+    "ok": true,
+    "size": 635008,
+    "kbps": 128,
+    "secs": 41,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "98": {
+    "ok": true,
+    "size": 1685632,
+    "kbps": 128,
+    "secs": 107,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "99": {
+    "ok": true,
+    "size": 833664,
+    "kbps": 128,
+    "secs": 53,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "100": {
+    "ok": true,
+    "size": 891008,
+    "kbps": 128,
+    "secs": 57,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "101": {
+    "ok": true,
+    "size": 843904,
+    "kbps": 128,
+    "secs": 54,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "102": {
+    "ok": true,
+    "size": 637056,
+    "kbps": 128,
+    "secs": 41,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "103": {
+    "ok": true,
+    "size": 348288,
+    "kbps": 128,
+    "secs": 23,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "104": {
+    "ok": true,
+    "size": 725120,
+    "kbps": 128,
+    "secs": 46,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "105": {
+    "ok": true,
+    "size": 510080,
+    "kbps": 128,
+    "secs": 33,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "106": {
+    "ok": true,
+    "size": 471168,
+    "kbps": 128,
+    "secs": 30,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "107": {
+    "ok": true,
+    "size": 563328,
+    "kbps": 128,
+    "secs": 36,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "108": {
+    "ok": true,
+    "size": 315520,
+    "kbps": 128,
+    "secs": 21,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "109": {
+    "ok": true,
+    "size": 655488,
+    "kbps": 128,
+    "secs": 42,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "110": {
+    "ok": true,
+    "size": 499840,
+    "kbps": 128,
+    "secs": 32,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "111": {
+    "ok": true,
+    "size": 548992,
+    "kbps": 128,
+    "secs": 36,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "112": {
+    "ok": true,
+    "size": 358528,
+    "kbps": 128,
+    "secs": 24,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "113": {
+    "ok": true,
+    "size": 489600,
+    "kbps": 128,
+    "secs": 32,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "114": {
+    "ok": true,
+    "size": 485504,
+    "kbps": 128,
+    "secs": 30,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   }
+  },
+  "عبد المنعم عبد المبدئ": {
+   "1": {
+    "ok": true,
+    "size": 761814,
+    "kbps": 128,
+    "secs": 48,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "2": {
+    "ok": true,
+    "size": 125383867,
+    "kbps": 128,
+    "secs": 7836,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "3": {
+    "ok": true,
+    "size": 77015125,
+    "kbps": 128,
+    "secs": 4813,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "4": {
+    "ok": true,
+    "size": 76884718,
+    "kbps": 128,
+    "secs": 4805,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "5": {
+    "ok": true,
+    "size": 58028908,
+    "kbps": 128,
+    "secs": 3627,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "6": {
+    "ok": true,
+    "size": 61105924,
+    "kbps": 128,
+    "secs": 3819,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "7": {
+    "ok": true,
+    "size": 72100757,
+    "kbps": 128,
+    "secs": 4506,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "8": {
+    "ok": true,
+    "size": 26346766,
+    "kbps": 128,
+    "secs": 1647,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "9": {
+    "ok": true,
+    "size": 53196464,
+    "kbps": 128,
+    "secs": 3325,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "10": {
+    "ok": true,
+    "size": 37622468,
+    "kbps": 128,
+    "secs": 2351,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "11": {
+    "ok": true,
+    "size": 38554097,
+    "kbps": 128,
+    "secs": 2410,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "12": {
+    "ok": true,
+    "size": 34509508,
+    "kbps": 128,
+    "secs": 2157,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "13": {
+    "ok": true,
+    "size": 17121571,
+    "kbps": 128,
+    "secs": 1070,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "14": {
+    "ok": true,
+    "size": 19099355,
+    "kbps": 128,
+    "secs": 1194,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "15": {
+    "ok": true,
+    "size": 13186068,
+    "kbps": 128,
+    "secs": 824,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "16": {
+    "ok": true,
+    "size": 39260452,
+    "kbps": 128,
+    "secs": 2454,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "17": {
+    "ok": true,
+    "size": 35023600,
+    "kbps": 128,
+    "secs": 2189,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "18": {
+    "ok": true,
+    "size": 35171139,
+    "kbps": 128,
+    "secs": 2198,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "19": {
+    "ok": true,
+    "size": 23278946,
+    "kbps": 128,
+    "secs": 1455,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "20": {
+    "ok": true,
+    "size": 28194981,
+    "kbps": 128,
+    "secs": 1762,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "21": {
+    "ok": true,
+    "size": 28239288,
+    "kbps": 128,
+    "secs": 1765,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "22": {
+    "ok": true,
+    "size": 29273735,
+    "kbps": 128,
+    "secs": 1830,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "23": {
+    "ok": true,
+    "size": 24540351,
+    "kbps": 128,
+    "secs": 1534,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "24": {
+    "ok": true,
+    "size": 28126437,
+    "kbps": 128,
+    "secs": 1758,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "25": {
+    "ok": true,
+    "size": 18606165,
+    "kbps": 128,
+    "secs": 1163,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "26": {
+    "ok": true,
+    "size": 26338412,
+    "kbps": 128,
+    "secs": 1646,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "27": {
+    "ok": true,
+    "size": 21384756,
+    "kbps": 128,
+    "secs": 1337,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "28": {
+    "ok": true,
+    "size": 31301256,
+    "kbps": 128,
+    "secs": 1956,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "29": {
+    "ok": true,
+    "size": 19715849,
+    "kbps": 128,
+    "secs": 1232,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "30": {
+    "ok": true,
+    "size": 17532008,
+    "kbps": 128,
+    "secs": 1096,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "31": {
+    "ok": true,
+    "size": 12004079,
+    "kbps": 128,
+    "secs": 750,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "32": {
+    "ok": true,
+    "size": 8269615,
+    "kbps": 128,
+    "secs": 517,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "33": {
+    "ok": true,
+    "size": 29743104,
+    "kbps": 128,
+    "secs": 1859,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "34": {
+    "ok": true,
+    "size": 17712563,
+    "kbps": 128,
+    "secs": 1107,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "35": {
+    "ok": true,
+    "size": 17924470,
+    "kbps": 128,
+    "secs": 1120,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "36": {
+    "ok": true,
+    "size": 15588080,
+    "kbps": 128,
+    "secs": 974,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "37": {
+    "ok": true,
+    "size": 19725879,
+    "kbps": 128,
+    "secs": 1233,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "38": {
+    "ok": true,
+    "size": 16742479,
+    "kbps": 128,
+    "secs": 1046,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "39": {
+    "ok": true,
+    "size": 25472397,
+    "kbps": 128,
+    "secs": 1592,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "40": {
+    "ok": true,
+    "size": 28469584,
+    "kbps": 128,
+    "secs": 1779,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "41": {
+    "ok": true,
+    "size": 18380466,
+    "kbps": 128,
+    "secs": 1149,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "42": {
+    "ok": true,
+    "size": 16472901,
+    "kbps": 128,
+    "secs": 1030,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "43": {
+    "ok": true,
+    "size": 18977314,
+    "kbps": 128,
+    "secs": 1186,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "44": {
+    "ok": true,
+    "size": 8907840,
+    "kbps": 128,
+    "secs": 557,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "45": {
+    "ok": true,
+    "size": 9722026,
+    "kbps": 128,
+    "secs": 608,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "46": {
+    "ok": true,
+    "size": 13424724,
+    "kbps": 128,
+    "secs": 839,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "47": {
+    "ok": true,
+    "size": 13087013,
+    "kbps": 128,
+    "secs": 818,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "48": {
+    "ok": true,
+    "size": 11572328,
+    "kbps": 128,
+    "secs": 723,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "49": {
+    "ok": true,
+    "size": 7596703,
+    "kbps": 128,
+    "secs": 475,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "50": {
+    "ok": true,
+    "size": 10480197,
+    "kbps": 128,
+    "secs": 655,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "51": {
+    "ok": true,
+    "size": 7897218,
+    "kbps": 128,
+    "secs": 494,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "52": {
+    "ok": true,
+    "size": 6494123,
+    "kbps": 128,
+    "secs": 406,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "53": {
+    "ok": true,
+    "size": 8072338,
+    "kbps": 128,
+    "secs": 505,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "54": {
+    "ok": true,
+    "size": 7419068,
+    "kbps": 128,
+    "secs": 464,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "55": {
+    "ok": true,
+    "size": 9294870,
+    "kbps": 128,
+    "secs": 581,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "56": {
+    "ok": true,
+    "size": 9769253,
+    "kbps": 128,
+    "secs": 611,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "57": {
+    "ok": true,
+    "size": 14011121,
+    "kbps": 128,
+    "secs": 876,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "58": {
+    "ok": true,
+    "size": 11598663,
+    "kbps": 128,
+    "secs": 725,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "59": {
+    "ok": true,
+    "size": 12287457,
+    "kbps": 128,
+    "secs": 768,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "60": {
+    "ok": true,
+    "size": 8301802,
+    "kbps": 128,
+    "secs": 519,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "61": {
+    "ok": true,
+    "size": 4951018,
+    "kbps": 128,
+    "secs": 309,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "62": {
+    "ok": true,
+    "size": 4449886,
+    "kbps": 128,
+    "secs": 278,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "63": {
+    "ok": true,
+    "size": 4137676,
+    "kbps": 128,
+    "secs": 259,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "64": {
+    "ok": true,
+    "size": 5358533,
+    "kbps": 128,
+    "secs": 335,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "65": {
+    "ok": true,
+    "size": 6996512,
+    "kbps": 128,
+    "secs": 437,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "66": {
+    "ok": true,
+    "size": 7083030,
+    "kbps": 128,
+    "secs": 443,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "67": {
+    "ok": true,
+    "size": 7010303,
+    "kbps": 128,
+    "secs": 438,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "68": {
+    "ok": true,
+    "size": 6780845,
+    "kbps": 128,
+    "secs": 424,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "69": {
+    "ok": true,
+    "size": 7180833,
+    "kbps": 128,
+    "secs": 449,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "70": {
+    "ok": true,
+    "size": 5295001,
+    "kbps": 128,
+    "secs": 331,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "71": {
+    "ok": true,
+    "size": 5682026,
+    "kbps": 128,
+    "secs": 355,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "72": {
+    "ok": true,
+    "size": 5426238,
+    "kbps": 128,
+    "secs": 339,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "73": {
+    "ok": true,
+    "size": 4351670,
+    "kbps": 128,
+    "secs": 272,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "74": {
+    "ok": true,
+    "size": 6905403,
+    "kbps": 128,
+    "secs": 432,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "75": {
+    "ok": true,
+    "size": 5874292,
+    "kbps": 128,
+    "secs": 367,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "76": {
+    "ok": true,
+    "size": 6480332,
+    "kbps": 128,
+    "secs": 405,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "77": {
+    "ok": true,
+    "size": 5228129,
+    "kbps": 128,
+    "secs": 327,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "78": {
+    "ok": true,
+    "size": 5285804,
+    "kbps": 128,
+    "secs": 330,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "79": {
+    "ok": true,
+    "size": 5206394,
+    "kbps": 128,
+    "secs": 325,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "80": {
+    "ok": true,
+    "size": 4439016,
+    "kbps": 128,
+    "secs": 277,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "81": {
+    "ok": true,
+    "size": 2956519,
+    "kbps": 128,
+    "secs": 185,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "82": {
+    "ok": true,
+    "size": 2123528,
+    "kbps": 128,
+    "secs": 133,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "83": {
+    "ok": true,
+    "size": 3836745,
+    "kbps": 128,
+    "secs": 240,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "84": {
+    "ok": true,
+    "size": 2688191,
+    "kbps": 128,
+    "secs": 168,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "85": {
+    "ok": true,
+    "size": 2647647,
+    "kbps": 128,
+    "secs": 165,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "86": {
+    "ok": true,
+    "size": 1581015,
+    "kbps": 128,
+    "secs": 99,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "87": {
+    "ok": true,
+    "size": 1584356,
+    "kbps": 128,
+    "secs": 99,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "88": {
+    "ok": true,
+    "size": 2046206,
+    "kbps": 128,
+    "secs": 128,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "89": {
+    "ok": true,
+    "size": 4278940,
+    "kbps": 128,
+    "secs": 267,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "90": {
+    "ok": true,
+    "size": 1876930,
+    "kbps": 128,
+    "secs": 117,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "91": {
+    "ok": true,
+    "size": 1355318,
+    "kbps": 128,
+    "secs": 85,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "92": {
+    "ok": true,
+    "size": 1815907,
+    "kbps": 128,
+    "secs": 113,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "93": {
+    "ok": true,
+    "size": 1014680,
+    "kbps": 128,
+    "secs": 63,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "94": {
+    "ok": true,
+    "size": 600485,
+    "kbps": 128,
+    "secs": 38,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "95": {
+    "ok": true,
+    "size": 773515,
+    "kbps": 128,
+    "secs": 48,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "96": {
+    "ok": true,
+    "size": 1480703,
+    "kbps": 128,
+    "secs": 93,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "97": {
+    "ok": true,
+    "size": 691596,
+    "kbps": 128,
+    "secs": 43,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "98": {
+    "ok": true,
+    "size": 2132723,
+    "kbps": 128,
+    "secs": 133,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "99": {
+    "ok": true,
+    "size": 886368,
+    "kbps": 128,
+    "secs": 55,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "100": {
+    "ok": true,
+    "size": 942794,
+    "kbps": 128,
+    "secs": 59,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "101": {
+    "ok": true,
+    "size": 855021,
+    "kbps": 128,
+    "secs": 53,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "102": {
+    "ok": true,
+    "size": 667361,
+    "kbps": 128,
+    "secs": 42,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "103": {
+    "ok": true,
+    "size": 422432,
+    "kbps": 128,
+    "secs": 26,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "104": {
+    "ok": true,
+    "size": 719186,
+    "kbps": 128,
+    "secs": 45,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "105": {
+    "ok": true,
+    "size": 513965,
+    "kbps": 128,
+    "secs": 32,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "106": {
+    "ok": true,
+    "size": 488888,
+    "kbps": 128,
+    "secs": 31,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "107": {
+    "ok": true,
+    "size": 574152,
+    "kbps": 128,
+    "secs": 36,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "108": {
+    "ok": true,
+    "size": 306661,
+    "kbps": 128,
+    "secs": 19,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "109": {
+    "ok": true,
+    "size": 572902,
+    "kbps": 128,
+    "secs": 36,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "110": {
+    "ok": true,
+    "size": 496829,
+    "kbps": 128,
+    "secs": 31,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "111": {
+    "ok": true,
+    "size": 576244,
+    "kbps": 128,
+    "secs": 36,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "112": {
+    "ok": true,
+    "size": 320453,
+    "kbps": 128,
+    "secs": 20,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "113": {
+    "ok": true,
+    "size": 462140,
+    "kbps": 128,
+    "secs": 29,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   },
+   "114": {
+    "ok": true,
+    "size": 536117,
+    "kbps": 128,
+    "secs": 34,
+    "cors": "*",
+    "range": true,
+    "type": "audio/mpeg"
+   }
+  }
+ },
+ "reference": {
+  "1": {
+   "ok": true,
+   "size": 839808,
+   "kbps": 128,
+   "secs": 52,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "2": {
+   "ok": true,
+   "size": 120888301,
+   "kbps": 128,
+   "secs": 7556,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "3": {
+   "ok": true,
+   "size": 75615653,
+   "kbps": 128,
+   "secs": 4726,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "4": {
+   "ok": true,
+   "size": 76765312,
+   "kbps": 128,
+   "secs": 4798,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "5": {
+   "ok": true,
+   "size": 60512384,
+   "kbps": 128,
+   "secs": 3782,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "6": {
+   "ok": true,
+   "size": 69611648,
+   "kbps": 128,
+   "secs": 4351,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "7": {
+   "ok": true,
+   "size": 79570932,
+   "kbps": 128,
+   "secs": 4973,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "8": {
+   "ok": true,
+   "size": 29417600,
+   "kbps": 128,
+   "secs": 1839,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "9": {
+   "ok": true,
+   "size": 58003584,
+   "kbps": 128,
+   "secs": 3625,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "10": {
+   "ok": true,
+   "size": 43061792,
+   "kbps": 128,
+   "secs": 2691,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "11": {
+   "ok": true,
+   "size": 44580992,
+   "kbps": 128,
+   "secs": 2786,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "12": {
+   "ok": true,
+   "size": 40409216,
+   "kbps": 128,
+   "secs": 2526,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "13": {
+   "ok": true,
+   "size": 19703936,
+   "kbps": 128,
+   "secs": 1231,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "14": {
+   "ok": true,
+   "size": 19646592,
+   "kbps": 128,
+   "secs": 1228,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "15": {
+   "ok": true,
+   "size": 15286400,
+   "kbps": 128,
+   "secs": 955,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "16": {
+   "ok": true,
+   "size": 40706176,
+   "kbps": 128,
+   "secs": 2544,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "17": {
+   "ok": true,
+   "size": 31963264,
+   "kbps": 128,
+   "secs": 1998,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "18": {
+   "ok": true,
+   "size": 32172160,
+   "kbps": 128,
+   "secs": 2011,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "19": {
+   "ok": true,
+   "size": 20533376,
+   "kbps": 128,
+   "secs": 1283,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "20": {
+   "ok": true,
+   "size": 26052736,
+   "kbps": 128,
+   "secs": 1628,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "21": {
+   "ok": true,
+   "size": 25364608,
+   "kbps": 128,
+   "secs": 1585,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "22": {
+   "ok": true,
+   "size": 28369024,
+   "kbps": 128,
+   "secs": 1773,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "23": {
+   "ok": true,
+   "size": 24006784,
+   "kbps": 128,
+   "secs": 1500,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "24": {
+   "ok": true,
+   "size": 29458560,
+   "kbps": 128,
+   "secs": 1841,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "25": {
+   "ok": true,
+   "size": 17635456,
+   "kbps": 128,
+   "secs": 1102,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "26": {
+   "ok": true,
+   "size": 29560960,
+   "kbps": 128,
+   "secs": 1848,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "27": {
+   "ok": true,
+   "size": 25161856,
+   "kbps": 128,
+   "secs": 1573,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "28": {
+   "ok": true,
+   "size": 30470272,
+   "kbps": 128,
+   "secs": 1904,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "29": {
+   "ok": true,
+   "size": 20576384,
+   "kbps": 128,
+   "secs": 1286,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "30": {
+   "ok": true,
+   "size": 18745472,
+   "kbps": 128,
+   "secs": 1172,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "31": {
+   "ok": true,
+   "size": 11450496,
+   "kbps": 128,
+   "secs": 716,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "32": {
+   "ok": true,
+   "size": 8392832,
+   "kbps": 128,
+   "secs": 525,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "33": {
+   "ok": true,
+   "size": 28123264,
+   "kbps": 128,
+   "secs": 1758,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "34": {
+   "ok": true,
+   "size": 18294912,
+   "kbps": 128,
+   "secs": 1143,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "35": {
+   "ok": true,
+   "size": 16918656,
+   "kbps": 128,
+   "secs": 1057,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "36": {
+   "ok": true,
+   "size": 16965760,
+   "kbps": 128,
+   "secs": 1060,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "37": {
+   "ok": true,
+   "size": 23435392,
+   "kbps": 128,
+   "secs": 1465,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "38": {
+   "ok": true,
+   "size": 17123456,
+   "kbps": 128,
+   "secs": 1070,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "39": {
+   "ok": true,
+   "size": 26085504,
+   "kbps": 128,
+   "secs": 1630,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "40": {
+   "ok": true,
+   "size": 25323648,
+   "kbps": 128,
+   "secs": 1583,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "41": {
+   "ok": true,
+   "size": 18575488,
+   "kbps": 128,
+   "secs": 1161,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "42": {
+   "ok": true,
+   "size": 18724992,
+   "kbps": 128,
+   "secs": 1170,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "43": {
+   "ok": true,
+   "size": 19662976,
+   "kbps": 128,
+   "secs": 1229,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "44": {
+   "ok": true,
+   "size": 9470080,
+   "kbps": 128,
+   "secs": 592,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "45": {
+   "ok": true,
+   "size": 10432129,
+   "kbps": 128,
+   "secs": 652,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "46": {
+   "ok": true,
+   "size": 15327360,
+   "kbps": 128,
+   "secs": 958,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "47": {
+   "ok": true,
+   "size": 11815040,
+   "kbps": 128,
+   "secs": 738,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "48": {
+   "ok": true,
+   "size": 11554944,
+   "kbps": 128,
+   "secs": 722,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "49": {
+   "ok": true,
+   "size": 8257664,
+   "kbps": 128,
+   "secs": 516,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "50": {
+   "ok": true,
+   "size": 8966272,
+   "kbps": 128,
+   "secs": 560,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "51": {
+   "ok": true,
+   "size": 8724608,
+   "kbps": 128,
+   "secs": 545,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "52": {
+   "ok": true,
+   "size": 7774336,
+   "kbps": 128,
+   "secs": 486,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "53": {
+   "ok": true,
+   "size": 7391360,
+   "kbps": 128,
+   "secs": 462,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "54": {
+   "ok": true,
+   "size": 7731328,
+   "kbps": 128,
+   "secs": 483,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "55": {
+   "ok": true,
+   "size": 10875008,
+   "kbps": 128,
+   "secs": 680,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "56": {
+   "ok": true,
+   "size": 11481216,
+   "kbps": 128,
+   "secs": 718,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "57": {
+   "ok": true,
+   "size": 13176960,
+   "kbps": 128,
+   "secs": 824,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "58": {
+   "ok": true,
+   "size": 9822336,
+   "kbps": 128,
+   "secs": 614,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "59": {
+   "ok": true,
+   "size": 10033280,
+   "kbps": 128,
+   "secs": 627,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "60": {
+   "ok": true,
+   "size": 7233664,
+   "kbps": 128,
+   "secs": 452,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "61": {
+   "ok": true,
+   "size": 4692096,
+   "kbps": 128,
+   "secs": 293,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "62": {
+   "ok": true,
+   "size": 3428480,
+   "kbps": 128,
+   "secs": 214,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "63": {
+   "ok": true,
+   "size": 4141184,
+   "kbps": 128,
+   "secs": 259,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "64": {
+   "ok": true,
+   "size": 5202048,
+   "kbps": 128,
+   "secs": 325,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "65": {
+   "ok": true,
+   "size": 5787776,
+   "kbps": 128,
+   "secs": 362,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "66": {
+   "ok": true,
+   "size": 5961856,
+   "kbps": 128,
+   "secs": 373,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "67": {
+   "ok": true,
+   "size": 7297152,
+   "kbps": 128,
+   "secs": 456,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "68": {
+   "ok": true,
+   "size": 7307392,
+   "kbps": 128,
+   "secs": 457,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "69": {
+   "ok": true,
+   "size": 6504576,
+   "kbps": 128,
+   "secs": 407,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "70": {
+   "ok": true,
+   "size": 5095552,
+   "kbps": 128,
+   "secs": 318,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "71": {
+   "ok": true,
+   "size": 4503680,
+   "kbps": 128,
+   "secs": 281,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "72": {
+   "ok": true,
+   "size": 5367936,
+   "kbps": 128,
+   "secs": 335,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "73": {
+   "ok": true,
+   "size": 3915904,
+   "kbps": 128,
+   "secs": 245,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "74": {
+   "ok": true,
+   "size": 5200000,
+   "kbps": 128,
+   "secs": 325,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "75": {
+   "ok": true,
+   "size": 3397760,
+   "kbps": 128,
+   "secs": 212,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "76": {
+   "ok": true,
+   "size": 5050496,
+   "kbps": 128,
+   "secs": 316,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "77": {
+   "ok": true,
+   "size": 4796544,
+   "kbps": 128,
+   "secs": 300,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "78": {
+   "ok": true,
+   "size": 4683904,
+   "kbps": 128,
+   "secs": 293,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "79": {
+   "ok": true,
+   "size": 4112512,
+   "kbps": 128,
+   "secs": 257,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "80": {
+   "ok": true,
+   "size": 3537024,
+   "kbps": 128,
+   "secs": 221,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "81": {
+   "ok": true,
+   "size": 2543744,
+   "kbps": 128,
+   "secs": 159,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "82": {
+   "ok": true,
+   "size": 2197632,
+   "kbps": 128,
+   "secs": 137,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "83": {
+   "ok": true,
+   "size": 4974720,
+   "kbps": 128,
+   "secs": 311,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "84": {
+   "ok": true,
+   "size": 2572416,
+   "kbps": 128,
+   "secs": 161,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "85": {
+   "ok": true,
+   "size": 3180672,
+   "kbps": 128,
+   "secs": 199,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "86": {
+   "ok": true,
+   "size": 1613952,
+   "kbps": 128,
+   "secs": 101,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "87": {
+   "ok": true,
+   "size": 1734784,
+   "kbps": 128,
+   "secs": 108,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "88": {
+   "ok": true,
+   "size": 2156672,
+   "kbps": 128,
+   "secs": 135,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "89": {
+   "ok": true,
+   "size": 3416192,
+   "kbps": 128,
+   "secs": 214,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "90": {
+   "ok": true,
+   "size": 1929344,
+   "kbps": 128,
+   "secs": 121,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "91": {
+   "ok": true,
+   "size": 1360000,
+   "kbps": 128,
+   "secs": 85,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "92": {
+   "ok": true,
+   "size": 1796224,
+   "kbps": 128,
+   "secs": 112,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "93": {
+   "ok": true,
+   "size": 1050752,
+   "kbps": 128,
+   "secs": 66,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "94": {
+   "ok": true,
+   "size": 698496,
+   "kbps": 128,
+   "secs": 44,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "95": {
+   "ok": true,
+   "size": 1048704,
+   "kbps": 128,
+   "secs": 66,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "96": {
+   "ok": true,
+   "size": 1532032,
+   "kbps": 128,
+   "secs": 96,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "97": {
+   "ok": true,
+   "size": 731264,
+   "kbps": 128,
+   "secs": 46,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "98": {
+   "ok": true,
+   "size": 2033792,
+   "kbps": 128,
+   "secs": 127,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "99": {
+   "ok": true,
+   "size": 968832,
+   "kbps": 128,
+   "secs": 61,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "100": {
+   "ok": true,
+   "size": 1130624,
+   "kbps": 128,
+   "secs": 71,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "101": {
+   "ok": true,
+   "size": 1009792,
+   "kbps": 128,
+   "secs": 63,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "102": {
+   "ok": true,
+   "size": 1011840,
+   "kbps": 128,
+   "secs": 63,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "103": {
+   "ok": true,
+   "size": 448640,
+   "kbps": 128,
+   "secs": 28,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "104": {
+   "ok": true,
+   "size": 938112,
+   "kbps": 128,
+   "secs": 59,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "105": {
+   "ok": true,
+   "size": 788608,
+   "kbps": 128,
+   "secs": 49,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "106": {
+   "ok": true,
+   "size": 690304,
+   "kbps": 128,
+   "secs": 43,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "107": {
+   "ok": true,
+   "size": 929920,
+   "kbps": 128,
+   "secs": 58,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "108": {
+   "ok": true,
+   "size": 401536,
+   "kbps": 128,
+   "secs": 25,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "109": {
+   "ok": true,
+   "size": 878720,
+   "kbps": 128,
+   "secs": 55,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "110": {
+   "ok": true,
+   "size": 569472,
+   "kbps": 128,
+   "secs": 36,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "111": {
+   "ok": true,
+   "size": 673920,
+   "kbps": 128,
+   "secs": 42,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "112": {
+   "ok": true,
+   "size": 356480,
+   "kbps": 128,
+   "secs": 22,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "113": {
+   "ok": true,
+   "size": 538752,
+   "kbps": 128,
+   "secs": 34,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  },
+  "114": {
+   "ok": true,
+   "size": 811136,
+   "kbps": 128,
+   "secs": 51,
+   "cors": "*",
+   "range": true,
+   "type": "audio/mpeg"
+  }
+ },
+ "qaris_total": 177,
+ "mp3quran_total": 246,
+ "qa_sections": [
+  {
+   "id": 1,
+   "name": "Recitations"
+  },
+  {
+   "id": 2,
+   "name": "Recitations from Haramain Taraweeh"
+  },
+  {
+   "id": 3,
+   "name": "Non-Hafs Recitations"
+  },
+  {
+   "id": 4,
+   "name": "Recitations with Translations"
+  }
+ ]
+}
