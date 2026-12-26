@@ -4753,3 +4753,8 @@ html body #qReciter>.row{justify-content:center;gap:8px;margin-bottom:16px}
   html body #qReciter:not([hidden])>.row{animation-delay:.1s}
 }
 @keyframes recIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+html body #qReciter .rec-acts{align-items:center}
+html body #qReciter .rec-acts>.chip{min-height:44px!important;height:44px;display:inline-flex!important;align-items:center;gap:8px;margin:0!important;padding:0 18px!important;font-size:.875rem!important;line-height:1}
+html body #qReciter .rec-acts>.chip[hidden]{display:none!important}
+html body #v-quran #qReciter #recAvatar{border-radius:48px 48px 12px 12px!important}
+html body #v-quran #qReciter #recAvatar img{border-radius:0!important}
