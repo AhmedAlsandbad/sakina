@@ -122,7 +122,7 @@ for k, v in res.items():
         if not v: bad.append(k + ":none")
         for c in v:
             if not c["inside"] or c["touch"] or c["lines"] > 2: bad.append(k + ":" + c["name"])
-    if k == "bell" and (v["after"] != v["before"] or v["otherTab"][1] != v["before"][1]): bad.append("bell-moved")
+    if k == "bell" and (v["after"]["bell"] != v["before"]["bell"] or v["otherTab"]["bell"] != v["before"]["bell"]): bad.append("bell-moved")
     if k == "search24" and (not v["عبدالعزيز سحيم"]["all"] or not v["after-all"]["pick"] or v["after-all"]["rows"] == 0): bad.append("search24")
     if k.startswith("slot-"):
         if "كمّل" in v["later"][0] or "كمّل" in v["later"][4] or v["later"][3] != v["first"][3]: bad.append(k)
