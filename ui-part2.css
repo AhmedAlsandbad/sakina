@@ -4062,3 +4062,5 @@ html body #v-quran.q-searching>#ayahHits{order:2}
 html body #v-quran.q-searching #radioListHeading :is(p,.chips,.rad-sort,#radFavOnly){display:none!important}
 html body #v-quran.q-searching .list-tools{display:none!important}
 html body #v-quran.q-searching #qPick:not(:has(#radList button:not(.link-btn))) #radioListHeading{display:none!important}
+html body .rec-cell>.rec-card .rec-art.typo .typo-mono.is-full,html body #v-quran .rec-cell>.rec-card .rec-art.typo .typo-mono.is-full{font-size:1.375rem!important}
+html body .rec-cell>.rec-card .rec-art.typo .typo-mono.is-full.is-long,html body #v-quran .rec-cell>.rec-card .rec-art.typo .typo-mono.is-full.is-long{font-size:1.1875rem!important}
