@@ -155,7 +155,9 @@
     function sky() {
       if (touring) return;
       var n = hp && hp.querySelector(".hp.next"); if (!n) return;
-      var k = n.dataset.p, v = k === "Dhuhr" ? (new Date().getHours() < 7 ? "fajr" : "duha") : SKY[k];
+      /* the hour is the prayer city's (data-now, minutes), not the device clock, so the sky matches the times shown */
+      var nm = parseFloat(hp.dataset.now), hr = isNaN(nm) ? new Date().getHours() : Math.floor(nm / 60) % 24;
+      var k = n.dataset.p, v = k === "Dhuhr" ? (hr < 7 ? "fajr" : "duha") : SKY[k];
       if (v && sc.dataset.sky !== v) sc.dataset.sky = v;
     }
     if (hp) { sky(); new MutationObserver(sky).observe(hp, { subtree: true, attributes: true, attributeFilter: ["class"] }); }

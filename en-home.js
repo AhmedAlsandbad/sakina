@@ -24,7 +24,8 @@
     const sky = () => {
       if (touring || !hp) return;
       const n = hp.querySelector(".hp.next"); if (!n) return;
-      const k = n.dataset.p, v = k === "Dhuhr" ? (new Date().getHours() < 7 ? "fajr" : "duha") : SKY[k];
+      const nm = parseFloat(hp.dataset.now), hr = isNaN(nm) ? new Date().getHours() : Math.floor(nm / 60) % 24;
+      const k = n.dataset.p, v = k === "Dhuhr" ? (hr < 7 ? "fajr" : "duha") : SKY[k];
       if (v && sc.dataset.sky !== v) sc.dataset.sky = v;
     };
     if (hp) new MutationObserver(sky).observe(hp, { subtree: true, attributes: true, attributeFilter: ["class"] });
