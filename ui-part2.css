@@ -3841,6 +3841,35 @@ html .sf-pen-hint button{min-height:40px;padding:0 16px;border-radius:999px;bord
 /* home: the ribbon line in «وردك مع القرآن» */
 html #stopMark{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 4px;color:var(--ink);text-decoration:none;font-size:.9rem}
 html #stopMark svg{width:16px;height:16px;color:var(--gold);flex:none}
+/* Player tools (Dec 26, his screenshot: «تكرار للحفظ» and «حفظ بدون نت» printed over each other, «المؤقت» cut, the last
+   button cut at the bottom). All tools share one tile: icon over a full label (two lines when needed), in a 4-column
+   grid (two rows), 44px+ targets; the sheet keeps room at the bottom so its last button is never cut. */
+html body #sheet.sk2 .sk-actions{display:grid!important;grid-auto-flow:row!important;grid-auto-columns:auto!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;justify-content:stretch!important;gap:8px!important;max-width:392px!important;padding:0 4px}
+html body #sheet.sk2 .sk-actions>:is(.sk-pill,.sh-memo,.sh-off,.chip){display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;
+  min-width:0!important;width:100%!important;min-height:66px!important;margin:0!important;padding:9px 4px 8px!important;border-radius:18px!important;border:1px solid var(--pl-rule,transparent)!important;
+  background:var(--pl-chip,color-mix(in srgb,var(--ink) 5%,transparent))!important;color:var(--pl-ink,var(--dim))!important;font-size:.75rem!important;line-height:1.2!important;white-space:normal!important}
+html body #sheet.sk2 .sk-actions>:is(.sk-pill,.sh-memo,.sh-off,.chip)[hidden]{display:none!important}
+html body #sheet.sk2 .sk-actions>* svg{width:22px!important;height:22px!important;flex:none}
+html body #sheet.sk2 .sk-actions .sk-pill-t,html body #sheet.sk2 .sk-actions>:is(.sh-memo,.sh-off)>span{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-overflow:clip!important;
+  max-width:100%;white-space:normal!important;text-align:center;line-height:1.2;overflow-wrap:anywhere}
+html body #sheet.sk2 .sk-actions>:is(.on,[aria-pressed="true"],[aria-expanded="true"]){background:color-mix(in srgb,var(--gold) 18%,transparent)!important;border-color:color-mix(in srgb,var(--gold) 50%,transparent)!important;font-weight:600}
+@media (max-width:359px){html body #sheet.sk2 .sk-actions{gap:6px!important}html body #sheet.sk2 .sk-actions>*{font-size:.6875rem!important;min-height:62px!important}}
+html body #sheet.sk2{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 32px)!important;scroll-padding-bottom:32px}
+/* Reciter photo in the arch (Dec 26, his screenshot: a face cut at the edge): an older square-art rule forced the
+   photo to a fixed square, so it was cropped and shifted inside the arch. The photo now fills the arch as framed. */
+html body #sheet .sheet-art img.sk-photo{width:100%!important;height:100%!important;inset:0!important;border-radius:0!important;object-fit:cover!important;object-position:50% 18%!important}
+/* Floating dhikr (Dec 26, his question «مكانه صح لانه بيجي تحت»): the bottom holds the tab bar, the player and the
+   sheets, so on every screen it now slides in as a slim strip just under the header, with its close button, and goes.
+   Never over the hero (unchanged rule), never while reading the mushaf or a surah, with a sheet or the player open. */
+html .dz{top:calc(var(--header-h,64px) + env(safe-area-inset-top,0px) + 8px)!important;bottom:auto!important;left:50%!important;right:auto!important;
+  width:min(560px,calc(100vw - 24px))!important;margin:0!important;padding:8px 8px 8px 12px!important;border-radius:16px!important}
+html .dz .dz-tx{font-size:.9375rem!important;line-height:1.6!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html .dz,html .dz.in{transform:translateX(-50%)!important}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) .dz{transform:translate(calc(-50% + var(--dzx,0px)),calc(-10px + var(--dzy,0px)))!important;opacity:0}
+  html:not([data-motion="reduce"]) .dz.in{transform:translate(calc(-50% + var(--dzx,0px)),var(--dzy,0px))!important;opacity:1}
+}
+html.read-focus .dz,html.surah-focus .dz,body:has(#sheet:not([hidden])) .dz{display:none!important}
 /* Mushaf reading mode (Dec 26, his screenshot: lines cut at both sides, three frames, wide margins, a toolbar on the
    page). The page always fits the screen width and every line is whole; one light frame; calm printed-mushaf tones
    (same as the surah reading page); the bar steps back while reading; the page turns by swipe or the bar's arrows. */

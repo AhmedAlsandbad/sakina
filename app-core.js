@@ -2944,7 +2944,8 @@ document.addEventListener("visibilitychange", () => {
   addEventListener("scroll", () => { if (el && !el.hidden && heroOn()) hide(); }, { passive: true });
   function busy() {
     const a = document.activeElement;
-    return document.hidden || heroOn() || !$("#sheet").hidden || document.querySelector(".st-modal.show, .vc-ov, .first-tips.in, .sakina-pwa-sheet, #sakinaUpdatePrompt") || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== "checkbox");
+    const R = document.documentElement.classList;
+    return document.hidden || heroOn() || !$("#sheet").hidden || R.contains("read-focus") || R.contains("surah-focus") || document.querySelector(".tafsir-open, .sf-sheet.open, .sf-sheet.on, .ayah-sheet.open, #ayahBar:not([hidden])") || document.querySelector(".st-modal.show, .vc-ov, .first-tips.in, .sakina-pwa-sheet, #sakinaUpdatePrompt") || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== "checkbox");
   }
   function fill(t) {
     txt.textContent = t;
@@ -3356,7 +3357,7 @@ window.sakinaApp = {
 { let toolsOn = false;
   const loadTools = () => { if (toolsOn) return; toolsOn = true;
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=fe898340"; document.head.appendChild(l);
-    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=71907c2c"; t.async = true; document.head.appendChild(t); };
+    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=03cf97a8"; t.async = true; document.head.appendChild(t); };
   const onHome = !location.hash || location.hash === "#radio";
   if (!onHome) loadTools();
   else { (window.requestIdleCallback || (f => setTimeout(f, 2500)))(loadTools, { timeout: 4000 });
