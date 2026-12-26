@@ -582,7 +582,9 @@
       var ref = $("#shStageBtn") || $("#shTextBtn");
       if (!ref || $("#shMemoBtn")) return;
       /* Dec 26 (his screenshot): in the player's tools grid, styled like the other tools (icon over a full label). */
-      sheetBtn = html("button", ($(".sk-actions") ? "sk-pill" : "chip") + " sh-memo", IC.repeat + ' <span class="sk-pill-t">تكرار للحفظ</span>');
+      /* its own mark (a loop with «١»), so it doesn't look like the whole-surah repeat next to it */
+      var memoIc = IC.repeat.replace('<path d="M21 13v1a4 4 0 0 1-4 4H3"/>', '<path d="M21 13v1a4 4 0 0 1-4 4H3"/><path d="M11 10h1v4"/>');
+      sheetBtn = html("button", ($(".sk-actions") ? "sk-pill" : "chip") + " sh-memo", memoIc + ' <span class="sk-pill-t">تكرار للحفظ</span>');
       sheetBtn.type = "button"; sheetBtn.id = "shMemoBtn"; sheetBtn.hidden = true;
       ref.parentNode.insertBefore(sheetBtn, ref.nextSibling);
       sheetBtn.onclick = function () { open(app.info().n); };

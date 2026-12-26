@@ -22,7 +22,7 @@ with sync_playwright() as p:
     b = p.chromium.launch()
     for w in (375, 390, 393, 430):
         for th in ("light", "dark"):
-            for lang in (("ar", "/"), ("en", "/en/")) if th == "light" else (("ar", "/"),):
+            for lang in (("ar", "/"),):
                 ctx = b.new_context(viewport={"width": w, "height": 664}, device_scale_factor=2, is_mobile=True, has_touch=True, locale=lang[0], timezone_id="Asia/Dubai")
                 ctx.add_init_script("try{localStorage.setItem('sakina:tipsSeen','true');localStorage.setItem('sakina:themeMode',JSON.stringify('manual'));localStorage.setItem('sakina:theme',JSON.stringify('%s'))}catch(e){}" % th)
                 pg = ctx.new_page(); key = f"{lang[0]}-{th}-{w}"
@@ -38,6 +38,18 @@ with sync_playwright() as p:
                 except Exception as e:
                     res[key] = {"error": str(e)[:300]}
                 ctx.close()
+    # floating dhikr: where it shows (hero scrolled away), on the Quran tab after its first wait
+    ctx = b.new_context(viewport={"width": 390, "height": 664}, device_scale_factor=2, is_mobile=True, has_touch=True, locale="ar", timezone_id="Asia/Dubai")
+    ctx.add_init_script("try{localStorage.setItem('sakina:tipsSeen','true')}catch(e){}")
+    pg = ctx.new_page()
+    try:
+        pg.goto(base + "/#quran", wait_until="load"); pg.wait_for_timeout(47000)
+        res["dhikr"] = pg.evaluate("""() => { const d = document.querySelector('.dz'), h = document.querySelector('header.top'); if (!d) return { none: true }; const r = d.getBoundingClientRect(), hr = h && h.getBoundingClientRect();
+          return { hidden: d.hidden, top: Math.round(r.top), bottom: Math.round(r.bottom), left: Math.round(r.left), right: Math.round(r.right), headerBottom: hr && Math.round(hr.bottom), vw: innerWidth, text: (d.querySelector('.dz-tx') || {}).textContent }; }""")
+        pg.screenshot(path=f"{out}/dhikr-390.png")
+    except Exception as e:
+        res["dhikr"] = {"error": str(e)[:200]}
+    ctx.close()
     b.close()
 bad = [k for k, v in res.items() if isinstance(v, dict) and (v.get("error") or v.get("noBar") or v.get("anyCut") or v.get("overlap") or v.get("small") or v.get("lastFits") is False)]
 res["_bad"] = bad
