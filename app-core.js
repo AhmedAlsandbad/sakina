@@ -1713,7 +1713,7 @@ function recCard(r, sub) {
   const slug = REC_PHOTOS[r.id];
   const art = slug
     ? `<span class="rec-art" data-photo="${slug}"><img src="/reciters/photos/${slug}.webp" alt="صورة القارئ ${esc(r.name)}" width="320" height="400" loading="lazy" decoding="async"></span>`
-    : `<span class="rec-art typo" aria-hidden="true"><span class="typo-arch"></span><span class="typo-mono is-name${shortName(r.name).length > 6 ? " is-long" : ""}">${esc(shortName(r.name))}</span><span class="typo-rule"></span></span>`;
+    : `<span class="rec-art typo" aria-hidden="true"><span class="typo-arch"></span><span class="typo-mono is-name is-full${r.name.length > 14 ? " is-long" : ""}">${esc(r.name)}</span><span class="typo-rule"></span></span>`;
   /* Mo, Dec 21: the whole card plays (bigger target than the old small
      circle); a separate arrow opens the reciter's page. */
   return `<div class="rec-cell" role="listitem" style="--h:${avatarHue(r.id)}"><button class="rec-card" data-play-rec="${r.id}" aria-label="تشغيل ${esc(r.name)}">${art}<span class="rec-play-badge" aria-hidden="true">${IC.play}</span><b>${esc(r.name)}</b><small>${sub}</small></button><span class="rec-acts"><button class="rec-open" data-rec="${r.id}" aria-label="صفحة القارئ ${esc(r.name)} وكل السور"><span class="rec-open-ic">${IC.arrow}</span><span class="rec-open-tx">المصحف</span></button>${RAD_BY_REC.has(r.id) ? `<button type="button" class="link-chip rec-radio" data-rec-radio="${RAD_BY_REC.get(r.id).id}" aria-label="تشغيل إذاعة ${esc(r.name)}"><span class="live-dot" aria-hidden="true"></span>الإذاعة</button>` : ""}</span></div>`;
@@ -2449,6 +2449,8 @@ const pageCache = new Map();
 const wideReader = matchMedia("(min-width: 1000px)");
 /* Dec 26 (his note «ليه مقاطع مختارة في صفحة القراءة»): the clips are audio, so they live with «استماع للقرّاء». */
 (() => { const hc = document.getElementById("hubClips"), shelves = document.getElementById("recShelves"); if (hc && shelves && shelves.parentNode && !shelves.parentNode.contains(hc)) shelves.parentNode.insertBefore(hc, shelves.nextSibling); })();
+/* the home button «تلاوة قصيرة» opens the listening tab at the clips */
+if (new URLSearchParams(location.search).get("clips") === "1") setTimeout(() => { const q = document.getElementById("qListen"); if (q) q.click(); const hc = document.getElementById("hubClips"); if (hc) hc.scrollIntoView({ block: "start" }); try { history.replaceState(null, "", "/#quran"); } catch (e) {} }, 700);
 $("#qListen").onclick = () => { store.set("quranMode", "listen"); track("quran_mode_select", { mode: "listen" }); $("#qAudio").hidden = false; $("#qReading").hidden = true; $("#qListen").setAttribute("aria-pressed", "true"); $("#qRead").setAttribute("aria-pressed", "false"); };
 $("#qRead").onclick = async () => {
   store.set("quranMode", "read");
@@ -3366,7 +3368,7 @@ window.sakinaApp = {
     addEventListener("hashchange", loadTools, { once: true });
     ["pointerdown", "keydown"].forEach(ev => addEventListener(ev, loadTools, { once: true, passive: true })); } }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=bddb91d5"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=d3af817a"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=b132436d"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */

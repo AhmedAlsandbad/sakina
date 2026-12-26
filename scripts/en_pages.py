@@ -758,7 +758,7 @@ def ar_home() -> str:
 SCENE_EN = [
     ('السلام عليكم', 'Assalamu alaikum'),
     ('لحظة <em>سكينة</em> مع القرآن، كل يوم', 'A moment of <em>calm</em> with the Quran, every day'),
-    ('<span id="sceneListenTx">استمع للإذاعة</span>', '<span id="sceneListenTx">Listen to the radio</span>'),
+    ('<span id="sceneListenTx">شغّل الإذاعة</span>', '<span id="sceneListenTx">Play the radio</span>'),
     ('href="/?quran=read#quran"', 'href="/en/quran/"'),
     ('افتح المصحف</a>', 'Open the Quran</a>'),
     ('id="hubPrayers" href="#prayer"', 'id="hubPrayers" href="/en/prayer-times/"'),

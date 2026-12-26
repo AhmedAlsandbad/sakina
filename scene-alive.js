@@ -338,26 +338,21 @@
   function buttons() {
     var hero = document.getElementById("hero"), lt = document.getElementById("sceneListenTx");
     var playing = hero && hero.classList.contains("playing");
-    if (lt && !playing && read("lastStation") && document.documentElement.dataset.player !== "loading") lt.textContent = EN ? "Continue the radio" : "كمّل الإذاعة";
-    var lr = read("lastRead"), a = sc.querySelector(".scene-acts .pill-ghost");
+    if (lt && !playing && read("lastStation") && document.documentElement.dataset.player !== "loading") lt.textContent = EN ? "Play the radio" : "شغّل الإذاعة";
+    var a = sc.querySelector(".scene-acts .pill-ghost");
     if (!a) return;
     if (!a.dataset.href0) a.dataset.href0 = a.getAttribute("href") || "";
     /* Friday (his ask): from Thursday's Maghrib the second button is Surah al-Kahf, and «كمّل الكهف 13»
        when the last reading was in al-Kahf. It goes back to the mushaf after Friday's Maghrib. */
-    if (jumuah()) {
-      var inKahf = lr && lr.s === 18 && lr.a > 1 && lr.a < 110 && Date.now() - (lr.t || 0) < 2 * 864e5;
-      var base = EN ? "/en/surahs/al-kahf/" : "/surahs/al-kahf/";
-      a.setAttribute("href", base + (inKahf ? "#ayah-" + lr.a : ""));
-      setLabel(a, EN ? (inKahf ? "Al-Kahf · ayah " + lr.a : "Surah al-Kahf") : (inKahf ? "كمّل الكهف · آية " + ard(lr.a) : "سورة الكهف"),
-        EN ? (inKahf ? "Continue Surah al-Kahf from ayah " + lr.a : "Read Surah al-Kahf") : (inKahf ? "كمّل سورة الكهف من الآية " + ard(lr.a) : "اقرأ سورة الكهف"));
-      return;
-    }
-    if (a.getAttribute("href") !== a.dataset.href0) a.setAttribute("href", a.dataset.href0);
-    if (!lr || !lr.s || Date.now() - (lr.t || 0) > 30 * 864e5) { setLabel(a, EN ? "Open the Quran" : "افتح المصحف", ""); return; }
-    var name = (window.sakinaSurahName && window.sakinaSurahName(lr.s)) || "";
-    /* Dec 25 (his question «ايه كمل الملك ٢ دي»): say what the number is, «كمّل الملك · آية ٢». */
-    var label = EN ? "Continue reading" : (name ? "كمّل " + name + (lr.a > 1 ? " · آية " + ard(lr.a) : "") : "كمّل القراءة");
-    setLabel(a, label, EN ? "Continue reading where you stopped" : (name ? "كمّل سورة " + name + (lr.a > 1 ? " من الآية " + ard(lr.a) : "") : "كمّل القراءة"));
+    /* Dec 26 (his notes «التكملة مكررة», then «خلي في تنوع»): «كمّل» lives only in the card under the scene. This
+       button opens something of the site's that fits the hour in the visitor's city: adhkar after an adhan, morning and
+       evening adhkar, a short recitation, the memory quiz, the ruqyah, the sleep adhkar or Quran before sleep, al-Kahf on
+       Friday, the khatma plan at midday in Ramadan. It alternates by day and holds still within a slot. */
+    if (!window.sakinaHourPick) return;
+    var pk = window.sakinaHourPick(times(), nowMin(), EN, new Date());
+    if (a.getAttribute("href") !== pk.href) a.setAttribute("href", pk.href);
+    var sv = a.querySelector("svg"); if (sv && sv.dataset.k !== pk.k) { sv.dataset.k = pk.k; sv.innerHTML = pk.icon; }
+    setLabel(a, pk.label, "");
   }
   function setLabel(a, label, aria) {
     var tn = null; a.childNodes.forEach(function (c) { if (c.nodeType === 3 && c.textContent.trim()) tn = c; });

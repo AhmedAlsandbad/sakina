@@ -108,7 +108,7 @@
     if (!card) {
       card = document.createElement("div");
       card.id = "sakinaContinue"; card.className = "sakina-continue";
-      card.innerHTML = `<div class="sakina-continue-copy"><small>استكمل الاستماع</small><b></b><span></span></div><button class="sakina-ux-action primary" type="button">متابعة</button>`;
+      card.innerHTML = `<span class="kc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3.5" y="13.5" width="4" height="6.5" rx="1.6"/><rect x="16.5" y="13.5" width="4" height="6.5" rx="1.6"/></svg></span><div class="sakina-continue-copy"><small></small><b></b><span></span></div><button class="sakina-ux-action primary kc-go" type="button">متابعة</button>`;
       /* Read lastItem fresh on tap, never the render-time closure. While
          this item is playing the tap pauses it — sakinaResume() alone is
          a deliberate no-op for the playing item, which made this card
@@ -127,10 +127,10 @@
     const AR = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
     const mins = Math.floor(pos / 60), secs = Math.floor(pos % 60), at = AR(mins) + ":" + AR(String(secs).padStart(2, "0"));
     const playing = mine && now.playing;
-    card.querySelector("b").textContent = (playing ? "" : "كمّل ") + (item.title || "التلاوة الأخيرة");
+    card.querySelector("b").textContent = item.title || "التلاوة الأخيرة";
     card.classList.toggle("playing", playing);
-    card.querySelector("small").textContent = playing ? "يُشغَّل الآن" : "كمّل الاستماع";
-    card.querySelector("span").textContent = (item.sub ? "بصوت " + item.sub : "") +
+    card.querySelector("small").textContent = "";
+    card.querySelector(".sakina-continue-copy span").textContent = (playing ? "يُشغَّل الآن" : "استماع") + (item.sub ? " · " + item.sub : "") +
       (playing ? " · وصلت إلى " : " · من ") + at;
     const btn = card.querySelector("button");
     btn.textContent = playing ? "إيقاف" : "متابعة";

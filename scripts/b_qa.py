@@ -1,0 +1,100 @@
+"""Small PR (Dec 26): the home «كمّل» rows, the ribbon taking over the reading row, reciter name cards, the prayer
+location bar and the «على الهواء» states. Paper and Night, 375 and 430 (plus 390 for the name cards)."""
+import json, sys
+from playwright.sync_api import sync_playwright
+base, out = sys.argv[1].rstrip("/"), sys.argv[2]
+res = {}
+NOW = 1798000000000  # fixed "now" for the stored marks
+SEED = """try{var S=function(k,v){localStorage.setItem('sakina:'+k,JSON.stringify(v))};S('tipsSeen',true);S('dhikrFloat',false);S('themeMode','manual');S('theme','%s');
+S('lastItem',{kind:'file',url:'https://server7.mp3quran.net/basit/004.mp3',title:'سورة النساء',sub:'عبدالباسط عبدالصمد',key:'f:basit:4'});
+S('pos:https://server7.mp3quran.net/basit/004.mp3',853);
+S('lastRead',{s:4,a:6,t:Date.now()-3600e3});
+S('ayahMarks',[{k:'stop',stop:1,s:18,a:10,slug:'al-kahf',name:'الكهف',t:Date.now()-600e3}]);}catch(e){}"""
+HOME = r"""() => { const R = e => { if (!e) return null; const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)]; };
+  const g = document.getElementById('hubYou'), l = document.getElementById('sakinaContinue'), r = document.getElementById('resumeRead');
+  const row = e => e && !e.hidden ? { box: R(e), title: (e.querySelector('.sakina-continue-copy b,.rr-title') || {}).textContent, meta: (e.querySelector('.sakina-continue-copy span,.rr-meta') || {}).textContent,
+    ic: R(e.querySelector('.kc-ic,.resume-read-icon')), go: R(e.querySelector('.kc-go,.rr-go')), goBg: e.querySelector('.kc-go,.rr-go') && getComputedStyle(e.querySelector('.kc-go,.rr-go')).backgroundColor,
+    goFg: e.querySelector('.kc-go,.rr-go') && getComputedStyle(e.querySelector('.kc-go,.rr-go')).color, href: e.getAttribute('href') } : null;
+  const sb = document.querySelector('#hubScene .scene-acts .pill-ghost');
+  const air = document.getElementById('onAir');
+  return { vw: innerWidth, sw: document.documentElement.scrollWidth, listen: row(l), read: row(r), stopMark: !!document.getElementById('stopMark'), sceneHref: sb && sb.getAttribute('href'), sceneTx: sb && sb.textContent.trim(),
+    air: air && { state: air.dataset.state, kick: (air.querySelector('.oa-state') || {}).textContent, title: (air.querySelector('.oa-title') || {}).textContent, sub: (air.querySelector('.oa-sub') || {}).textContent, go: (air.querySelector('.oa-go') || {}).textContent, eq: air.querySelector('.oa-eq') && getComputedStyle(air.querySelector('.oa-eq')).display, box: R(air) } }; }"""
+CARDS = r"""() => { const out = []; document.querySelectorAll('#v-quran .rec-cell>.rec-card').forEach(c => { const a = c.querySelector('.rec-art.typo'); if (!a || !a.offsetParent) return; const n = a.querySelector('.typo-mono'), bd = c.querySelector('.rec-play-badge');
+  const ar = a.getBoundingClientRect(), nr = n.getBoundingClientRect(), br = bd && bd.getBoundingClientRect();
+  out.push({ name: n.textContent, lines: Math.round(nr.height / parseFloat(getComputedStyle(n).lineHeight)), inside: nr.left >= ar.left - 1 && nr.right <= ar.right + 1 && nr.top >= ar.top - 1 && nr.bottom <= ar.bottom + 1,
+    touch: !!(br && nr.bottom > br.top - 2 && nr.left < br.right && nr.right > br.left), font: getComputedStyle(n).fontFamily.slice(0, 40), size: getComputedStyle(n).fontSize }); }); return out.slice(0, 30); }"""
+PRAY = r"""() => { const h = document.querySelector('#v-prayer>.sh>h2'), l = document.querySelector('#v-prayer .p-loc'), c = document.getElementById('pHero');
+  const H = h.getBoundingClientRect(), L = l.getBoundingClientRect(), C = c.getBoundingClientRect(); const s = document.getElementById('pCity'), gb = document.getElementById('pGeo');
+  return { locH: Math.round(L.height), above: Math.round(L.top - H.bottom), below: Math.round(C.top - L.bottom), selH: Math.round(s.getBoundingClientRect().height), geoH: Math.round(gb.getBoundingClientRect().height), vw: innerWidth, sw: document.documentElement.scrollWidth }; }"""
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    for th in ("light", "dark"):
+        for w in (375, 390, 430):
+            ctx = b.new_context(viewport={"width": w, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True, locale="ar", timezone_id="Asia/Dubai")
+            ctx.add_init_script(SEED % th)
+            pg = ctx.new_page(); nm = f"{th}-{w}"
+            try:
+                pg.goto(base + "/", wait_until="load"); pg.wait_for_timeout(2500)
+                res["home-" + nm] = pg.evaluate(HOME)
+                g = pg.query_selector("#hubYou")
+                if g and g.is_visible() and w != 390: g.scroll_into_view_if_needed(); pg.wait_for_timeout(300); g.screenshot(path=f"{out}/kc-{nm}.png")
+                t = pg.query_selector(".discover-tools")
+                if t and t.is_visible() and w == 375: t.scroll_into_view_if_needed(); pg.wait_for_timeout(300); t.screenshot(path=f"{out}/tiles-{nm}.png")
+                a = pg.query_selector("#onAir")
+                if a and w != 390:
+                    a.scroll_into_view_if_needed(); pg.wait_for_timeout(300); a.screenshot(path=f"{out}/air-idle-{nm}.png")
+                    pg.evaluate("() => document.querySelector('#onAir .oa-go').click()"); pg.wait_for_timeout(400)
+                    res["air-tap-" + nm] = pg.evaluate(HOME)["air"]; a.screenshot(path=f"{out}/air-tap-{nm}.png")
+                    pg.wait_for_timeout(9000); res["air-later-" + nm] = pg.evaluate(HOME)["air"]; a.screenshot(path=f"{out}/air-later-{nm}.png")
+                    pg.evaluate("() => { const s = window.sakinaApp && sakinaApp.info(); if (s && s.playing) document.querySelector('#onAir .oa-go').click(); }"); pg.wait_for_timeout(600)
+                    res["air-stop-" + nm] = pg.evaluate(HOME)["air"]; a.screenshot(path=f"{out}/air-stop-{nm}.png")
+                pg.goto(base + "/#quran", wait_until="load"); pg.wait_for_timeout(3500)
+                pg.evaluate("() => { const q = document.getElementById('qListen'); if (q) q.click(); }"); pg.wait_for_timeout(1200)
+                res["cards-" + nm] = pg.evaluate(CARDS)
+                sh = pg.query_selector("#v-quran .rec-cell .rec-art.typo")
+                if sh: sh.scroll_into_view_if_needed(); pg.wait_for_timeout(500); pg.screenshot(path=f"{out}/names-{nm}.png")
+                pg.goto(base + "/#prayer", wait_until="load"); pg.wait_for_timeout(2500)
+                res["pray-" + nm] = pg.evaluate(PRAY); pg.screenshot(path=f"{out}/pray-{nm}.png", clip={"x": 0, "y": 0, "width": w, "height": 420})
+            except Exception as e:
+                res[nm + "-error"] = str(e)[:300]
+            ctx.close()
+    CLOCK = """(function(){var T=Date.parse(%s),D=Date,off=T-D.now();function N(){if(!arguments.length)return new D(D.now()+off);var a=[null].concat([].slice.call(arguments));return new(Function.prototype.bind.apply(D,a))}N.prototype=D.prototype;N.now=function(){return D.now()+off};N.parse=D.parse;N.UTC=D.UTC;window.Date=N})();"""
+    for when in ("2026-12-26T05:50", "2026-12-26T08:30", "2026-12-26T10:30", "2026-12-27T10:30", "2026-12-26T14:00", "2026-12-27T14:00", "2026-12-26T16:30", "2026-12-26T18:30", "2026-12-26T21:30", "2026-12-27T21:30", "2027-01-01T11:00", "2027-02-20T11:00"):
+        ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True, locale="ar", timezone_id="Asia/Dubai")
+        ctx.add_init_script(CLOCK % json.dumps(when + ":00+04:00")); ctx.add_init_script(SEED % "light")
+        pg = ctx.new_page()
+        try:
+            pg.goto(base + "/", wait_until="load")
+            first = pg.evaluate("() => { const a = document.querySelector('#hubScene .scene-acts .pill-ghost'); const r = a.getBoundingClientRect(); return [a.textContent.trim(), a.getAttribute('href'), Math.round(r.width), Math.round(r.height)]; }")
+            pg.wait_for_timeout(3000)
+            later = pg.evaluate("() => { const a = document.querySelector('#hubScene .scene-acts .pill-ghost'), l = document.getElementById('sceneListenTx'); const r = a.getBoundingClientRect(); return [a.textContent.trim(), a.getAttribute('href'), Math.round(r.width), Math.round(r.height), l.textContent.trim(), document.getElementById('hubPrayers').dataset.now || ''] ; }")
+            res["slot-" + when] = {"first": first, "later": later}
+            acts = pg.query_selector("#hubScene .scene-acts")
+            if acts: acts.screenshot(path=f"{out}/slot-{when.replace(':', '')}.png")
+        except Exception as e:
+            res["slot-" + when + "-error"] = str(e)[:300]
+        ctx.close()
+    b.close()
+bad = []
+for k, v in res.items():
+    if k.endswith("-error"): bad.append(k); continue
+    if k.startswith("home-"):
+        if v["sw"] > v["vw"] + 1: bad.append(k + ":overflow")
+        L, Rr = v["listen"], v["read"]
+        if not L or not Rr: bad.append(k + ":row-missing"); continue
+        if abs((L["box"][3] - L["box"][1]) - (Rr["box"][3] - Rr["box"][1])) > 2: bad.append(k + ":row-height")
+        if L["goBg"] != Rr["goBg"] or L["goFg"] != Rr["goFg"]: bad.append(k + ":button-style")
+        if abs(L["go"][2] - L["go"][0] - (Rr["go"][2] - Rr["go"][0])) > 2: bad.append(k + ":button-width")
+        if "al-kahf" not in (Rr["href"] or ""): bad.append(k + ":ribbon-href")
+        if v["stopMark"]: bad.append(k + ":stopmark-dup")
+    if k.startswith("cards-"):
+        if not v: bad.append(k + ":none")
+        for c in v:
+            if not c["inside"] or c["touch"] or c["lines"] > 2: bad.append(k + ":" + c["name"])
+    if k.startswith("slot-"):
+        if "كمّل" in v["later"][0] or "كمّل" in v["later"][4] or v["later"][3] != v["first"][3]: bad.append(k)
+    if k.startswith("pray-"):
+        if v["locH"] < 44 or v["locH"] > 46 or abs(v["above"] - v["below"]) > 4 or v["sw"] > v["vw"] + 1: bad.append(k)
+res["_bad"] = bad
+json.dump(res, open(f"{out}/b.json", "w"), indent=1, ensure_ascii=False)
+print("BAD", bad)
