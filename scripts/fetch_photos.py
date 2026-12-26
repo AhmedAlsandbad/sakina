@@ -6,7 +6,7 @@ out = sys.argv[2]
 UA = {"User-Agent": "SakinaQuranSite/1.0 (https://sakinaquran.net/sources/)"}
 PICKS = {  # slug: (original file URL, focal x, focal y)
     "muhammad-refaat": ("https://upload.wikimedia.org/wikipedia/commons/2/29/Muhammad_Rif%27at.jpg", 0.26, 0.30),
-    "hajjaj-al-hindawi": ("https://upload.wikimedia.org/wikipedia/commons/d/d0/Hajjaj_Al-Hindawi%2C_2022%2C_Gharbia.png", 0.42, 0.40),
+    "hajjaj-al-hindawi": ("https://upload.wikimedia.org/wikipedia/commons/d/d0/Hajjaj_Al-Hindawi%2C_2022%2C_Gharbia.png", 0.56, 0.40),
     "kamel-yusuf-al-bahtimi": ("https://upload.wikimedia.org/wikipedia/commons/1/1e/Kamil_Yusuf_Al-Bahtimi.jpg", 0.50, 0.42),
     "ragheb-ghalwash": ("https://upload.wikimedia.org/wikipedia/commons/b/bd/Ragheb_Mustafa_Ghalwash.png", 0.49, 0.38),
     "abu-al-ainain-shuaisha": ("https://upload.wikimedia.org/wikipedia/commons/6/61/Abul_Ainain_Shuaisha_%E2%80%93_Radio_Magazine_1955.png", 0.50, 0.45),

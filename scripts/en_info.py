@@ -354,6 +354,14 @@ PHOTOS = [  # (reciter, photographer, licence label, licence url, file)
      'President_Sadat_welcomes_Sheikh_Mahmoud_Ali_al-Banna_at_a_religious_celebration_%28cropped%29.jpg'),
     ('Muhammad Jibreel', 'Alhidaya Croydon (from a YouTube video)', 'CC BY 3.0', 'https://creativecommons.org/licenses/by/3.0/',
      'Qari_Muhammad_Jebril%2C_Ramadan_2019.png'),
+    # Dec 26: five more from Commons (free licences only).
+    ('Muhammad Rifat', 'unknown photographer (Egyptian Radio, 1930s)', 'public domain in Egypt (PD-Egypt)', '', 'Muhammad_Rif%27at.jpg'),
+    ('Hajjaj Al-Hindawi', 'Samir Al-Barri (from a YouTube video, 2022)', 'CC BY 3.0', 'https://creativecommons.org/licenses/by/3.0/',
+     'Hajjaj_Al-Hindawi%2C_2022%2C_Gharbia.png'),
+    ('Kamil Yusuf Al-Bahtimi', 'unknown photographer (1959)', 'public domain in Egypt (PD-Egypt)', '', 'Kamil_Yusuf_Al-Bahtimi.jpg'),
+    ('Ragheb Mustafa Ghalwash', 'IRIB (Iranian broadcasting, 1990)', 'public domain (PD-Iran)', '', 'Ragheb_Mustafa_Ghalwash.png'),
+    ('Abul Ainain Shuaisha', 'Radio Magazine (5 June 1955)', 'public domain in Egypt (PD-Egypt)', '',
+     'Abul_Ainain_Shuaisha_%E2%80%93_Radio_Magazine_1955.png'),
 ]
 
 
