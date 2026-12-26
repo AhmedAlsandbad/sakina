@@ -1,0 +1,1291 @@
+[
+ {
+  "id": 4,
+  "name": "شيخ أبو بكر الشاطري",
+  "folder": "abubakr-shatri",
+  "queries": [
+   "شيخ أبو بكر الشاطري"
+  ],
+  "cands": []
+ },
+ {
+  "id": 43,
+  "name": "صلاح البدير",
+  "folder": "salah-budair",
+  "queries": [
+   "صلاح البدير"
+  ],
+  "cands": []
+ },
+ {
+  "id": 21,
+  "name": "خالد القحطاني",
+  "folder": "khalid-qahtani",
+  "queries": [
+   "خالد القحطاني"
+  ],
+  "cands": [
+   {
+    "title": "File:حفل تكريم الفائزين بجائزة الأمير خالد بن فيصل بن تركي آل سعود 2015-2016م \"7\".JPG",
+    "url": "https://commons.wikimedia.org/wiki/File:%D8%AD%D9%81%D9%84_%D8%AA%D9%83%D8%B1%D9%8A%D9%85_%D8%A7%D9%84%D9%81%D8%A7%D8%A6%D8%B2%D9%8A%D9%86_%D8%A8%D8%AC%D8%A7%D8%A6%D8%B2%D8%A9_%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1_%D8%AE%D8%A7%D9%84%D8%AF_%D8%A8%D9%86_%D9%81%D9%8A%D8%B5%D9%84_%D8%A8%D9%86_%D8%AA%D8%B1%D9%83%D9%8A_%D8%A2%D9%84_%D8%B3%D8%B9%D9%88%D8%AF_2015-2016%D9%85_%227%22.JPG",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/7/7c/%D8%AD%D9%81%D9%84_%D8%AA%D9%83%D8%B1%D9%8A%D9%85_%D8%A7%D9%84%D9%81%D8%A7%D8%A6%D8%B2%D9%8A%D9%86_%D8%A8%D8%AC%D8%A7%D8%A6%D8%B2%D8%A9_%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1_%D8%AE%D8%A7%D9%84%D8%AF_%D8%A8%D9%86_%D9%81%D9%8A%D8%B5%D9%84_%D8%A8%D9%86_%D8%AA%D8%B1%D9%83%D9%8A_%D8%A2%D9%84_%D8%B3%D8%B9%D9%88%D8%AF_2015-2016%D9%85_%227%22.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 640,
+    "h": 427,
+    "license": "CC BY-SA 4.0",
+    "usage": "Creative Commons Attribution-Share Alike 4.0",
+    "artist": "Bassam Al-aryan",
+    "credit": "Own work",
+    "desc": "الملحق الثقافي السعودي بالاردن أ.د. محمد القحطاني يتوسط الاعلاميين المشاركين يتغطية الحفل",
+    "date": "2016-05-02 22:47:50",
+    "cats": [
+     "Category:CC-BY-SA-4.0",
+     "Category:Self-published work",
+     "Category:Uncategorized media with description in Arabic language"
+    ],
+    "thumb": "commons/21-0.jpg"
+   },
+   {
+    "title": "File:صورتي يموي.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%D8%B5%D9%88%D8%B1%D8%AA%D9%8A_%D9%8A%D9%85%D9%88%D9%8A.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/5/59/%D8%B5%D9%88%D8%B1%D8%AA%D9%8A_%D9%8A%D9%85%D9%88%D9%8A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 3024,
+    "h": 4032,
+    "license": "CC BY-SA 4.0",
+    "usage": "Creative Commons Attribution-Share Alike 4.0",
+    "artist": "Known2since",
+    "credit": "Own work",
+    "desc": "خالد محمد القحطاني",
+    "date": "2023-10-26",
+    "cats": [
+     "Category:All media needing categories as of 2024",
+     "Category:CC-BY-SA-4.0",
+     "Category:Files with coordinates missing SDC location of creation",
+     "Category:Media needing categories as of 8 December 2024",
+     "Category:Self-published work"
+    ],
+    "thumb": "commons/21-1.jpg"
+   },
+   {
+    "title": "File:صورتي عام ٢٠٢٤.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%D8%B5%D9%88%D8%B1%D8%AA%D9%8A_%D8%B9%D8%A7%D9%85_%D9%A2%D9%A0%D9%A2%D9%A4.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/0/0c/%D8%B5%D9%88%D8%B1%D8%AA%D9%8A_%D8%B9%D8%A7%D9%85_%D9%A2%D9%A0%D9%A2%D9%A4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 2316,
+    "h": 3088,
+    "license": "CC BY-SA 4.0",
+    "usage": "Creative Commons Attribution-Share Alike 4.0",
+    "artist": "Known2since",
+    "credit": "Own work",
+    "desc": "خالد محمد القحطاني",
+    "date": "2023-10-26",
+    "cats": [
+     "Category:All media needing categories as of 2024",
+     "Category:CC-BY-SA-4.0",
+     "Category:Files with coordinates missing SDC location of creation",
+     "Category:Media needing categories as of 8 December 2024",
+     "Category:Self-published work"
+    ],
+    "thumb": "commons/21-2.jpg"
+   }
+  ]
+ },
+ {
+  "id": 17,
+  "name": "توفيق الصايغ",
+  "folder": "tawfeeq-sayegh",
+  "queries": [
+   "توفيق الصايغ"
+  ],
+  "cands": []
+ },
+ {
+  "id": 61,
+  "name": "عبدالله خياط",
+  "folder": "abdullah-khayyat",
+  "queries": [
+   "عبدالله خياط"
+  ],
+  "cands": [
+   {
+    "title": "File:Cevhir-i mülteaa (IA cevhirimlteaa00lebb).pdf",
+    "url": "https://commons.wikimedia.org/wiki/File:Cevhir-i_m%C3%BClteaa_(IA_cevhirimlteaa00lebb).pdf",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/5/54/Cevhir-i_m%C3%BClteaa_%28IA_cevhirimlteaa00lebb%29.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 962,
+    "h": 1400,
+    "license": "Public domain",
+    "usage": "Public domain",
+    "artist": "\nLebb, Memed, d. 1867",
+    "credit": "Internet Archive identifier: cevhirimlteaa00lebb\nhttps://archive.org/download/cevhirimlteaa00lebb/cevhirimlteaa00lebb.pdf\nIA contributor: Robarts - University of Toronto\nIA digitizing sponsor: University of Toronto",
+    "desc": "\nCaption title\n52\nSubjects: Islamic devotional literature",
+    "date": "",
+    "cats": [
+     "Category:Books uploaded by Fæ",
+     "Category:Books without Wikidata item",
+     "Category:CC-PD-Mark",
+     "Category:IA uploads needing categories",
+     "Category:PD-old-100-expired",
+     "Category:PD-old missing SDC copyright status",
+     "Category:Scans from University of Toronto",
+     "Category:Scans from the Internet Archive",
+     "Category:Scans from the Internet Archive/unverified"
+    ]
+   },
+   {
+    "title": "File:Dalīl Miṣr - yatazmun tārīkh salātīn āl ʻuthmān al-ʻuzām, tārīkh al-ʻāʼilah al-muḥammadīyah al-ʻulūwīyah, tārīkh ashhur rujjāl al-ʻasr bi-miṣr (IA dallmiryatazmunt00fysu).pdf",
+    "url": "https://commons.wikimedia.org/wiki/File:Dal%C4%ABl_Mi%E1%B9%A3r_-_yatazmun_t%C4%81r%C4%ABkh_sal%C4%81t%C4%ABn_%C4%81l_%CA%BButhm%C4%81n_al-%CA%BBuz%C4%81m,_t%C4%81r%C4%ABkh_al-%CA%BB%C4%81%CA%BCilah_al-mu%E1%B8%A5ammad%C4%AByah_al-%CA%BBul%C5%ABw%C4%AByah,_t%C4%81r%C4%ABkh_ashhur_rujj%C4%81l_al-%CA%BBasr_bi-mi%E1%B9%A3r_(IA_dallmiryatazmunt00fysu).pdf",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/4/47/Dal%C4%ABl_Mi%E1%B9%A3r_-_yatazmun_t%C4%81r%C4%ABkh_sal%C4%81t%C4%ABn_%C4%81l_%CA%BButhm%C4%81n_al-%CA%BBuz%C4%81m%2C_t%C4%81r%C4%ABkh_al-%CA%BB%C4%81%CA%BCilah_al-mu%E1%B8%A5ammad%C4%AByah_al-%CA%BBul%C5%ABw%C4%AByah%2C_t%C4%81r%C4%ABkh_ashhur_rujj%C4%81l_al-%CA%BBasr_bi-mi%E1%B9%A3r_%28IA_dallmiryatazmunt00fysu%29.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 1341,
+    "h": 2060,
+    "license": "Public domain",
+    "usage": "Public domain",
+    "artist": "\nĀṣāf, Yūsuf",
+    "credit": "Internet Archive identifier: dallmiryatazmunt00fysu\nhttps://archive.org/download/dallmiryatazmunt00fysu/dallmiryatazmunt00fysu.pdf\nIA contributor: Robarts - University of Toronto\nIA digitizing sponsor: University of Toronto",
+    "desc": "\n368, 144 p. :\nPresented in 4 parts, each with a special t.p.; part 4 has title: Dalīl Miṣr li-ʻām 1891, al-sanah al-thāniyah\ncommitment to retain 20151208\nSubjects: Egypt; Egypt -- Biography; Turkey -- History -- Ottoman Empire, 1288-1918",
+    "date": "",
+    "cats": [
+     "Category:Books uploaded by Fæ",
+     "Category:Books without Wikidata item",
+     "Category:CC-PD-Mark",
+     "Category:IA uploads needing categories",
+     "Category:PD-old-100-expired",
+     "Category:PD-old missing SDC copyright status",
+     "Category:Scans from University of Toronto",
+     "Category:Scans from the Internet Archive",
+     "Category:Scans from the Internet Archive/unverified"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 60,
+  "name": "عبدالله بصفر",
+  "folder": "abdullah-basfar",
+  "queries": [
+   "عبدالله بصفر"
+  ],
+  "cands": []
+ },
+ {
+  "id": 108,
+  "name": "محمد المحيسني",
+  "folder": "muhammad-muhaisni",
+  "queries": [
+   "محمد المحيسني"
+  ],
+  "cands": []
+ },
+ {
+  "id": 49,
+  "name": "عبدالبارئ الثبيتي",
+  "folder": "abdulbari-thubaiti",
+  "queries": [
+   "عبدالبارئ الثبيتي"
+  ],
+  "cands": [
+   {
+    "title": "File:Abdulbari ath-Thubaity delivering sermon at Prophet's Mosque Medina.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Abdulbari_ath-Thubaity_delivering_sermon_at_Prophet%27s_Mosque_Medina.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Abdulbari_ath-Thubaity_delivering_sermon_at_Prophet%27s_Mosque_Medina.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 1107,
+    "h": 1107,
+    "license": "CC BY-SA 4.0",
+    "usage": "Creative Commons Attribution-Share Alike 4.0",
+    "artist": "Unknown authorUnknown author",
+    "credit": "https://peopleofmadina.com/content/images/size/w2000/2024/02/Sh-Thubaiti.jpg",
+    "desc": "Abdulbari ath-Thubaity delivering sermon(Khutbah) at Prophet's Mosque Medina",
+    "date": "February 2024",
+    "cats": [
+     "Category:Abdulbari ath-Thubaity",
+     "Category:Al-Masjid an-Nabawi",
+     "Category:CC-BY-SA-4.0",
+     "Category:Files with coordinates missing SDC location of creation",
+     "Category:Khutbah",
+     "Category:Template Unknown (author)"
+    ],
+    "thumb": "commons/49-0.jpg"
+   },
+   {
+    "title": "File:Surah Ala - Abdulbari ath-Thubaity.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:Surah_Ala_-_Abdulbari_ath-Thubaity.wav",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Surah_Ala_-_Abdulbari_ath-Thubaity.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 0,
+    "h": 0,
+    "license": "CC BY-SA 4.0",
+    "usage": "Creative Commons Attribution-Share Alike 4.0",
+    "artist": "Abdul Bari Al Thubaity",
+    "credit": "https://suratmp3.com/en/quran/surah/download-87-30",
+    "desc": "Recitation of Surah al-'Ala by Sheikh Abdulbari ath-Thubaity",
+    "date": "2020",
+    "cats": [
+     "Category:Abdulbari ath-Thubaity",
+     "Category:Al-Ala",
+     "Category:Al-Masjid an-Nabawi",
+     "Category:Audio files with closed captioning in English",
+     "Category:CC-BY-SA-4.0",
+     "Category:Qur'an"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 162,
+  "name": "حسين آل الشيخ",
+  "folder": "hussain-sheikh",
+  "queries": [
+   "حسين آل الشيخ"
+  ],
+  "cands": [
+   {
+    "title": "File:رسالة الامام يحيى حاكم اليمن الى الشيخ سالم بن عفيشه البريكي صاحب شبوه ، من تاريخ قبيلة ال بريك.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%D8%B1%D8%B3%D8%A7%D9%84%D8%A9_%D8%A7%D9%84%D8%A7%D9%85%D8%A7%D9%85_%D9%8A%D8%AD%D9%8A%D9%89_%D8%AD%D8%A7%D9%83%D9%85_%D8%A7%D9%84%D9%8A%D9%85%D9%86_%D8%A7%D9%84%D9%89_%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D8%B3%D8%A7%D9%84%D9%85_%D8%A8%D9%86_%D8%B9%D9%81%D9%8A%D8%B4%D9%87_%D8%A7%D9%84%D8%A8%D8%B1%D9%8A%D9%83%D9%8A_%D8%B5%D8%A7%D8%AD%D8%A8_%D8%B4%D8%A8%D9%88%D9%87_%D8%8C_%D9%85%D9%86_%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE_%D9%82%D8%A8%D9%8A%D9%84%D8%A9_%D8%A7%D9%84_%D8%A8%D8%B1%D9%8A%D9%83.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/f/f7/%D8%B1%D8%B3%D8%A7%D9%84%D8%A9_%D8%A7%D9%84%D8%A7%D9%85%D8%A7%D9%85_%D9%8A%D8%AD%D9%8A%D9%89_%D8%AD%D8%A7%D9%83%D9%85_%D8%A7%D9%84%D9%8A%D9%85%D9%86_%D8%A7%D9%84%D9%89_%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D8%B3%D8%A7%D9%84%D9%85_%D8%A8%D9%86_%D8%B9%D9%81%D9%8A%D8%B4%D9%87_%D8%A7%D9%84%D8%A8%D8%B1%D9%8A%D9%83%D9%8A_%D8%B5%D8%A7%D8%AD%D8%A8_%D8%B4%D8%A8%D9%88%D9%87_%D8%8C_%D9%85%D9%86_%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE_%D9%82%D8%A8%D9%8A%D9%84%D8%A9_%D8%A7%D9%84_%D8%A8%D8%B1%D9%8A%D9%83.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 662,
+    "h": 1304,
+    "license": "CC BY-SA 4.0",
+    "usage": "Creative Commons Attribution-Share Alike 4.0",
+    "artist": "الامام يحيى بن حميد الدين حاكم اليمن ومؤسس المملكة المتوكلية",
+    "credit": "كتاب يمانيات في التاريخ والثقافة والسياسة الجزء الاول \n\nللمؤلف حسين عبدالله العمري",
+    "desc": "وثيقة رسالة الامام يحيى بن حميد الدين \nمؤسس وحاكم المملكة المتوكلية اليمانية \nالى شيوخ قبائل مشرق اليمن وجنوبه \nومنهم الشيخ سالم بن عفيشه البريكي صاحب شبوه\n\n'تاريخ الرساله ٢ شهر رمضان سنة ١٣٥٥ هجري'",
+    "date": "2018-11-05 03:46:37",
+    "cats": [
+     "Category:CC-BY-SA-4.0",
+     "Category:ال بريك",
+     "Category:البريكي",
+     "Category:العوالق",
+     "Category:بني هلال",
+     "Category:دهم",
+     "Category:شبوه",
+     "Category:شبوه القديمه",
+     "Category:عبيده",
+     "Category:قبائل شبوه",
+     "Category:قبايل شبوه",
+     "Category:قبيلة ال بريك"
+    ],
+    "thumb": "commons/162-0.jpg"
+   },
+   {
+    "title": "File:الشيخ حسين بن عدوان بن بدير الكايدي التميمي السليمان.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D8%AD%D8%B3%D9%8A%D9%86_%D8%A8%D9%86_%D8%B9%D8%AF%D9%88%D8%A7%D9%86_%D8%A8%D9%86_%D8%A8%D8%AF%D9%8A%D8%B1_%D8%A7%D9%84%D9%83%D8%A7%D9%8A%D8%AF%D9%8A_%D8%A7%D9%84%D8%AA%D9%85%D9%8A%D9%85%D9%8A_%D8%A7%D9%84%D8%B3%D9%84%D9%8A%D9%85%D8%A7%D9%86.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/7/76/%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D8%AD%D8%B3%D9%8A%D9%86_%D8%A8%D9%86_%D8%B9%D8%AF%D9%88%D8%A7%D9%86_%D8%A8%D9%86_%D8%A8%D8%AF%D9%8A%D8%B1_%D8%A7%D9%84%D9%83%D8%A7%D9%8A%D8%AF%D9%8A_%D8%A7%D9%84%D8%AA%D9%85%D9%8A%D9%85%D9%8A_%D8%A7%D9%84%D8%B3%D9%84%D9%8A%D9%85%D8%A7%D9%86.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 720,
+    "h": 1280,
+    "license": "CC BY 4.0",
+    "usage": "Creative Commons Attribution 4.0",
+    "artist": "عشائر بني تميم في بلاد فارس",
+    "credit": "https://ar.m.wikipedia.org/wiki/%D8%A8%D9%86%D9%88_%D8%AA%D9%85%D9%8A%D9%85",
+    "desc": "صورة الشيخ حسين بن عدوان بن بدير الكايدي التميمي السليمان ويظهر في الصورة إحد احفاده",
+    "date": "1918",
+    "cats": [
+     "Category:CC-BY-4.0",
+     "Category:CC-BY-SA-3.0",
+     "Category:Self-published work",
+     "Category:Sheikh Hussein bin Adwan Al-Kaidi Al-Tamimi"
+    ],
+    "thumb": "commons/162-1.jpg"
+   },
+   {
+    "title": "File:رسالة إبراهيم بن مضف إلى حسين وشملان بن علي آل سيف - 1 أبريل 1915.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%D8%B1%D8%B3%D8%A7%D9%84%D8%A9_%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85_%D8%A8%D9%86_%D9%85%D8%B6%D9%81_%D8%A5%D9%84%D9%89_%D8%AD%D8%B3%D9%8A%D9%86_%D9%88%D8%B4%D9%85%D9%84%D8%A7%D9%86_%D8%A8%D9%86_%D8%B9%D9%84%D9%8A_%D8%A2%D9%84_%D8%B3%D9%8A%D9%81_-_1_%D8%A3%D8%A8%D8%B1%D9%8A%D9%84_1915.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/9/96/%D8%B1%D8%B3%D8%A7%D9%84%D8%A9_%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85_%D8%A8%D9%86_%D9%85%D8%B6%D9%81_%D8%A5%D9%84%D9%89_%D8%AD%D8%B3%D9%8A%D9%86_%D9%88%D8%B4%D9%85%D9%84%D8%A7%D9%86_%D8%A8%D9%86_%D8%B9%D9%84%D9%8A_%D8%A2%D9%84_%D8%B3%D9%8A%D9%81_-_1_%D8%A3%D8%A8%D8%B1%D9%8A%D9%84_1915.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 2992,
+    "h": 3028,
+    "license": "Public domain",
+    "usage": "Public domain",
+    "artist": "Ibrahim bin Mudhaf",
+    "credit": "Walid Khaled Ahmed Al-Mudhaf, The Political History of Bani Hajer Tribe, Dar Al-Resala, 2018, p. 194.",
+    "desc": "رسالة إبراهيم بن مضف المؤرخة في 1 أبريل 1915 بشأن الشيخ خزعل بن جابر",
+    "date": "1915-04-01",
+    "cats": [
+     "Category:All media needing categories as of 2026",
+     "Category:Author died more than 70 years ago public domain images",
+     "Category:CC-PD-Mark",
+     "Category:Media needing categories as of 30 September 2026",
+     "Category:PD-old missing SDC copyright status"
+    ],
+    "thumb": "commons/162-2.jpg"
+   },
+   {
+    "title": "File:نسخة أيمن خطباء عرفة.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:%D9%86%D8%B3%D8%AE%D8%A9_%D8%A3%D9%8A%D9%85%D9%86_%D8%AE%D8%B7%D8%A8%D8%A7%D8%A1_%D8%B9%D8%B1%D9%81%D8%A9.svg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/0/07/%D9%86%D8%B3%D8%AE%D8%A9_%D8%A3%D9%8A%D9%85%D9%86_%D8%AE%D8%B7%D8%A8%D8%A7%D8%A1_%D8%B9%D8%B1%D9%81%D8%A9.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 774,
+    "h": 954,
+    "license": "CC BY-SA 4.0",
+    "usage": "Creative Commons Attribution-Share Alike 4.0",
+    "artist": "Ayman dhū alghiná",
+    "credit": "Own work",
+    "desc": "لوحة تبين خطباء عرفة في العهد السعودي (الدولة السعودية الثالثة) على مدار أكثر من مئة سنة",
+    "date": "2024-06-17",
+    "cats": [
+     "Category:CC-BY-SA-4.0",
+     "Category:Day of Arafah",
+     "Category:Items with VRTS permission confirmed",
+     "Category:Maher al-Muaiqly",
+     "Category:Mohammad bin Abdulkarim Al-Issa",
+     "Category:People of Saudi Arabia",
+     "Category:Self-published work",
+     "Category:Works by Ayman ZouLghina"
+    ]
+   },
+   {
+    "title": "File:السيد حسين ابو سعيدة الموسوي.png",
+    "url": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%B3%D9%8A%D8%AF_%D8%AD%D8%B3%D9%8A%D9%86_%D8%A7%D8%A8%D9%88_%D8%B3%D8%B9%D9%8A%D8%AF%D8%A9_%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%88%D9%8A.png",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/3/33/%D8%A7%D9%84%D8%B3%D9%8A%D8%AF_%D8%AD%D8%B3%D9%8A%D9%86_%D8%A7%D8%A8%D9%88_%D8%B3%D8%B9%D9%8A%D8%AF%D8%A9_%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%88%D9%8A.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 635,
+    "h": 779,
+    "license": "CC BY-SA 4.0",
+    "usage": "Creative Commons Attribution-Share Alike 4.0",
+    "artist": "Mustafa azher",
+    "credit": "Own work",
+    "desc": "هو السيد حسين بن السيد علي بن السيد حسين بن السید حبیب المولود سنة ۱۱۷۰ هو ابن السيد عباس المتوفي بعد سنة 140 اه ابن السيد طالب المتوفي بعد سنه ۱۰۷۰ ه ابن السيد حيدر بن السيد عباس - ابو سعيدة ( ( اول من لقب هذا اللقب - كان حيا في سنة 995 ه ابن السيد عبد الله ابن السيد درويش ( ( هرموش ) ) - خ . ل - )",
+    "date": "2020-07-11",
+    "cats": [
+     "Category:Black and white portrait photographs of men with beards",
+     "Category:CC-BY-SA-4.0",
+     "Category:Scholars",
+     "Category:Self-published work"
+    ],
+    "thumb": "commons/162-4.jpg"
+   },
+   {
+    "title": "File:الشيخ احمد العدوان الگايدي التميمي.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D8%A7%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D8%B9%D8%AF%D9%88%D8%A7%D9%86_%D8%A7%D9%84%DA%AF%D8%A7%D9%8A%D8%AF%D9%8A_%D8%A7%D9%84%D8%AA%D9%85%D9%8A%D9%85%D9%8A.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/1/13/%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D8%A7%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D8%B9%D8%AF%D9%88%D8%A7%D9%86_%D8%A7%D9%84%DA%AF%D8%A7%D9%8A%D8%AF%D9%8A_%D8%A7%D9%84%D8%AA%D9%85%D9%8A%D9%85%D9%8A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 2126,
+    "h": 2607,
+    "license": "CC BY-SA 4.0",
+    "usage": "Creative Commons Attribution-Share Alike 4.0",
+    "artist": "Qassim1jabbar",
+    "credit": "Own work",
+    "desc": "Sheikh Ahmed Al-Adwan is the general sheikh of the Bani Tamim tribe, the Al-kawaid clan, in Basra and Ahwaz governorates and their environs. He is the grandson of Sheikh Adwan bin Badir Al-Tamimi, who was one of the general sheikhs in Arabistan Al-Ahwaz, a knight, and a brave prince. The clan's shei",
+    "date": "2025-01-08",
+    "cats": [
+     "Category:Basra",
+     "Category:CC-BY-SA-4.0",
+     "Category:Iraq History",
+     "Category:Men of Iraq",
+     "Category:Self-published work"
+    ],
+    "thumb": "commons/162-5.jpg"
+   },
+   {
+    "title": "File:CD931F04-E87B-41FD-B1ndxjrcktxkLeellwlslqeoB9-03C1AD5C0343.3Image01.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:CD931F04-E87B-41FD-B1ndxjrcktxkLeellwlslqeoB9-03C1AD5C0343.3Image01.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/3/34/CD931F04-E87B-41FD-B1ndxjrcktxkLeellwlslqeoB9-03C1AD5C0343.3Image01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 662,
+    "h": 1304,
+    "license": "CC BY-SA 4.0",
+    "usage": "Creative Commons Attribution-Share Alike 4.0",
+    "artist": "الإمام يحيى بن حميد الدين حاكم اليمن",
+    "credit": "كتاب يمانيات في التاريخ والثقافة والسياسة الجزء الاول \n\nللمؤلف حسين عبدالله العمري",
+    "desc": "وثيقة رسالة الامام يحيى بن حميد الدين \nمؤسس وحاكم المملكة المتوكلية اليمانية \nالى شيوخ قبائل مشرق اليمن وجنوبه \nومنهم الشيخ سالم بن عفيشه البريكي صاحب شبوه\n\n'تاريخ الرساله ٢ شهر رمضان سنة ١٣٥٥ هجري'",
+    "date": "2018-11-05 03:46:37",
+    "cats": [
+     "Category:Arabic text",
+     "Category:CC-BY-SA-4.0",
+     "Category:ال بريك",
+     "Category:البريكي",
+     "Category:شبوه",
+     "Category:شبوه القديمه",
+     "Category:قبيلة ال بريك"
+    ],
+    "thumb": "commons/162-6.jpg"
+   },
+   {
+    "title": "File:الاسم جابر بن حسين بن نصيب-المنصب شيخ شمل قبائل مواجد يام-الفترة 1924 - 1985-الدولة المملكة العربية السعودية-مكان الميل 2014-05-08 19-42.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%A7%D8%B3%D9%85_%D8%AC%D8%A7%D8%A8%D8%B1_%D8%A8%D9%86_%D8%AD%D8%B3%D9%8A%D9%86_%D8%A8%D9%86_%D9%86%D8%B5%D9%8A%D8%A8-%D8%A7%D9%84%D9%85%D9%86%D8%B5%D8%A8_%D8%B4%D9%8A%D8%AE_%D8%B4%D9%85%D9%84_%D9%82%D8%A8%D8%A7%D8%A6%D9%84_%D9%85%D9%88%D8%A7%D8%AC%D8%AF_%D9%8A%D8%A7%D9%85-%D8%A7%D9%84%D9%81%D8%AA%D8%B1%D8%A9_1924_-_1985-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A9_%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D9%85%D9%83%D8%A7%D9%86_%D8%A7%D9%84%D9%85%D9%8A%D9%84_2014-05-08_19-42.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/2/24/%D8%A7%D9%84%D8%A7%D8%B3%D9%85_%D8%AC%D8%A7%D8%A8%D8%B1_%D8%A8%D9%86_%D8%AD%D8%B3%D9%8A%D9%86_%D8%A8%D9%86_%D9%86%D8%B5%D9%8A%D8%A8-%D8%A7%D9%84%D9%85%D9%86%D8%B5%D8%A8_%D8%B4%D9%8A%D8%AE_%D8%B4%D9%85%D9%84_%D9%82%D8%A8%D8%A7%D8%A6%D9%84_%D9%85%D9%88%D8%A7%D8%AC%D8%AF_%D9%8A%D8%A7%D9%85-%D8%A7%D9%84%D9%81%D8%AA%D8%B1%D8%A9_1924_-_1985-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A9_%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D9%85%D9%83%D8%A7%D9%86_%D8%A7%D9%84%D9%85%D9%8A%D9%84_2014-05-08_19-42.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 202,
+    "h": 358,
+    "license": "CC BY-SA 3.0",
+    "usage": "Creative Commons Attribution-Share Alike 3.0",
+    "artist": "User:Aahhhjm",
+    "credit": "Own work",
+    "desc": "الاسم جابر بن حسين بن نصيب\nالمنصب شيخ شمل قبائل مواجد يام\nالفترة 1924 - 1985\nالدولة المملكة العربية السعودية\nمكان الميلاد نجران\nالأبناء حسين ، صمعان ، تركي ، مانع ، حمد ، ابراهيم\n\nولد الشيخ جابر في أواخر القرن التاسع عشر ميلادي واوئل القرن الرابع عشر هجري وهو الابن الاكبر لوالده الشيخ حسين بن جابر ا",
+    "date": "",
+    "cats": [
+     "Category:CC-BY-SA-3.0",
+     "Category:Self-published work",
+     "Category:Sheikh (Head of a tribe)",
+     "Category:Uploaded with Mobile/Web"
+    ],
+    "thumb": "commons/162-7.jpg"
+   }
+  ]
+ },
+ {
+  "id": 241,
+  "name": "محمد رفعت",
+  "folder": "muhammad-refaat",
+  "queries": [
+   "محمد رفعت",
+   "Muhammad Rifat"
+  ],
+  "cands": [
+   {
+    "title": "File:Great Rifat.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Great_Rifat.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Great_Rifat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 337,
+    "h": 428,
+    "license": "CC BY-SA 3.0",
+    "usage": "Creative Commons Attribution-Share Alike 3.0",
+    "artist": "",
+    "credit": "",
+    "desc": "",
+    "date": "",
+    "cats": [
+     "Category:CC-BY-SA-3.0-migrated-with-disclaimers",
+     "Category:Files with no machine-readable author",
+     "Category:Files with no machine-readable source",
+     "Category:GFDL-en",
+     "Category:License migration completed",
+     "Category:Media missing infobox template",
+     "Category:Muhammad Rif'at",
+     "Category:Self-published work",
+     "Category:User-created GFDL images"
+    ],
+    "thumb": "commons/241-0.jpg"
+   },
+   {
+    "title": "File:عبد الفتاح السيسي يعطي ميدالية للفريق بحري محمد أشرف رفعت.png",
+    "url": "https://commons.wikimedia.org/wiki/File:%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%81%D8%AA%D8%A7%D8%AD_%D8%A7%D9%84%D8%B3%D9%8A%D8%B3%D9%8A_%D9%8A%D8%B9%D8%B7%D9%8A_%D9%85%D9%8A%D8%AF%D8%A7%D9%84%D9%8A%D8%A9_%D9%84%D9%84%D9%81%D8%B1%D9%8A%D9%82_%D8%A8%D8%AD%D8%B1%D9%8A_%D9%85%D8%AD%D9%85%D8%AF_%D8%A3%D8%B4%D8%B1%D9%81_%D8%B1%D9%81%D8%B9%D8%AA.png",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/6/6a/%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D9%81%D8%AA%D8%A7%D8%AD_%D8%A7%D9%84%D8%B3%D9%8A%D8%B3%D9%8A_%D9%8A%D8%B9%D8%B7%D9%8A_%D9%85%D9%8A%D8%AF%D8%A7%D9%84%D9%8A%D8%A9_%D9%84%D9%84%D9%81%D8%B1%D9%8A%D9%82_%D8%A8%D8%AD%D8%B1%D9%8A_%D9%85%D8%AD%D9%85%D8%AF_%D8%A3%D8%B4%D8%B1%D9%81_%D8%B1%D9%81%D8%B9%D8%AA.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 916,
+    "h": 613,
+    "license": "CC0",
+    "usage": "Creative Commons Zero, Public Domain Dedication",
+    "artist": "الصفحة الرسمية للقوات المسلحة",
+    "credit": "https://www.slideshare.net/AMRSHALABY/ss-76628993",
+    "desc": "الفريق أول عبد الفتاح السيسي وزير الدفاع، وهو يؤدى التحية العسكرية للفريق أشرف محمد رفعت رئيس شعبة العمليات البحرية في حرب أكتوبر، و قائد البحرية الاسبق.",
+    "date": "2014-01-07",
+    "cats": [
+     "Category:CC-Zero",
+     "Category:أشرف محمد رفعت"
+    ],
+    "thumb": "commons/241-1.jpg"
+   },
+   {
+    "title": "File:Rifaat quran.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Rifaat_quran.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Rifaat_quran.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 338,
+    "h": 323,
+    "license": "Public domain",
+    "usage": "Public domain",
+    "artist": "",
+    "credit": "",
+    "desc": "",
+    "date": "",
+    "cats": [
+     "Category:Files with no machine-readable author",
+     "Category:Files with no machine-readable source",
+     "Category:Media missing infobox template",
+     "Category:Muhammad Rif'at",
+     "Category:PD Egypt"
+    ],
+    "thumb": "commons/241-2.jpg"
+   },
+   {
+    "title": "File:فريق بحري أشرف محمد رفعت.png",
+    "url": "https://commons.wikimedia.org/wiki/File:%D9%81%D8%B1%D9%8A%D9%82_%D8%A8%D8%AD%D8%B1%D9%8A_%D8%A3%D8%B4%D8%B1%D9%81_%D9%85%D8%AD%D9%85%D8%AF_%D8%B1%D9%81%D8%B9%D8%AA.png",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/0/0b/%D9%81%D8%B1%D9%8A%D9%82_%D8%A8%D8%AD%D8%B1%D9%8A_%D8%A3%D8%B4%D8%B1%D9%81_%D9%85%D8%AD%D9%85%D8%AF_%D8%B1%D9%81%D8%B9%D8%AA.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 919,
+    "h": 611,
+    "license": "CC0",
+    "usage": "Creative Commons Zero, Public Domain Dedication",
+    "artist": "الصفحة الرسمية للقوات المسلحة",
+    "credit": "https://www.slideshare.net/AMRSHALABY/ss-76628993",
+    "desc": "أشرف محمد رفعت",
+    "date": "1977-01-04",
+    "cats": [
+     "Category:CC-Zero",
+     "Category:أشرف محمد رفعت"
+    ],
+    "thumb": "commons/241-3.jpg"
+   },
+   {
+    "title": "File:محمد توفيق رفعت باشا.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%D9%85%D8%AD%D9%85%D8%AF_%D8%AA%D9%88%D9%81%D9%8A%D9%82_%D8%B1%D9%81%D8%B9%D8%AA_%D8%A8%D8%A7%D8%B4%D8%A7.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/8/88/%D9%85%D8%AD%D9%85%D8%AF_%D8%AA%D9%88%D9%81%D9%8A%D9%82_%D8%B1%D9%81%D8%B9%D8%AA_%D8%A8%D8%A7%D8%B4%D8%A7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 320,
+    "h": 451,
+    "license": "Public domain",
+    "usage": "Public domain",
+    "artist": "Unknown authorUnknown author",
+    "credit": "https://m.facebook.com/A3lamMisr/photos/a.325848477605229/830705597119512/?type=3&amp;source=57&amp;__tn__=EH-R",
+    "desc": "محمد توفيق رفعت باشا أول رئيس لمجمع اللغة العربية بالقاهرة",
+    "date": "before 1944date QS:P,+1944-00-00T00:00:00Z/7,P1326,+1944-00-00T00:00:00Z/9",
+    "cats": [
+     "Category:Muhammad Tawfiq Rifa'at",
+     "Category:PD Egypt",
+     "Category:Template Unknown (author)"
+    ],
+    "thumb": "commons/241-4.jpg"
+   },
+   {
+    "title": "File:رفعت محمد.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%D8%B1%D9%81%D8%B9%D8%AA_%D9%85%D8%AD%D9%85%D8%AF.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/7/77/%D8%B1%D9%81%D8%B9%D8%AA_%D9%85%D8%AD%D9%85%D8%AF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 3680,
+    "h": 2456,
+    "license": "CC BY-SA 4.0",
+    "usage": "Creative Commons Attribution-Share Alike 4.0",
+    "artist": "الدكتور رفعت محمد بوايزه",
+    "credit": "Own work",
+    "desc": "الفنان رفعت محمد الخطاط",
+    "date": "2015-10-07",
+    "cats": [
+     "Category:CC-BY-SA-4.0",
+     "Category:Calligraphers from Jordan",
+     "Category:Self-published work"
+    ],
+    "thumb": "commons/241-5.jpg"
+   },
+   {
+    "title": "File:رفعت محمد الخطاط.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%D8%B1%D9%81%D8%B9%D8%AA_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D8%AE%D8%B7%D8%A7%D8%B7.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/5/51/%D8%B1%D9%81%D8%B9%D8%AA_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D8%AE%D8%B7%D8%A7%D8%B7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 3706,
+    "h": 2894,
+    "license": "CC BY-SA 4.0",
+    "usage": "Creative Commons Attribution-Share Alike 4.0",
+    "artist": "الدكتور رفعت محمد بوايزه",
+    "credit": "Own work",
+    "desc": "بخطي الثلث والثلث الجلي",
+    "date": "2023-01-30",
+    "cats": [
+     "Category:Arabic writing",
+     "Category:CC-BY-SA-4.0",
+     "Category:Self-published work"
+    ],
+    "thumb": "commons/241-6.jpg"
+   },
+   {
+    "title": "File:رفعت محمد بوايزه خطاط.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%D8%B1%D9%81%D8%B9%D8%AA_%D9%85%D8%AD%D9%85%D8%AF_%D8%A8%D9%88%D8%A7%D9%8A%D8%B2%D9%87_%D8%AE%D8%B7%D8%A7%D8%B7.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/c/cb/%D8%B1%D9%81%D8%B9%D8%AA_%D9%85%D8%AD%D9%85%D8%AF_%D8%A8%D9%88%D8%A7%D9%8A%D8%B2%D9%87_%D8%AE%D8%B7%D8%A7%D8%B7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 1404,
+    "h": 2016,
+    "license": "CC BY-SA 4.0",
+    "usage": "Creative Commons Attribution-Share Alike 4.0",
+    "artist": "الدكتور رفعت محمد بوايزه",
+    "credit": "Own work",
+    "desc": "مصحف شريف",
+    "date": "2017-06-19",
+    "cats": [
+     "Category:CC-BY-SA-4.0",
+     "Category:Documents",
+     "Category:Self-published work"
+    ],
+    "thumb": "commons/241-7.jpg"
+   },
+   {
+    "title": "File:Rabee Majmoo.JPG",
+    "url": "https://commons.wikimedia.org/wiki/File:Rabee_Majmoo.JPG",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Rabee_Majmoo.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 3264,
+    "h": 2448,
+    "license": "CC BY-SA 3.0",
+    "usage": "Creative Commons Attribution-Share Alike 3.0",
+    "artist": "Amerrycan Muslim",
+    "credit": "Own work",
+    "desc": "The 15 volume set of Shaykh Rabee Al-Madkhali's work",
+    "date": "2014-03-08 01:04:08",
+    "cats": [
+     "Category:CC-BY-SA-3.0",
+     "Category:Files with coordinates missing SDC location of creation",
+     "Category:Hanbali fiqh",
+     "Category:Islamic texts",
+     "Category:March 2014 in Saudi Arabia",
+     "Category:Photographs taken on 2014-03-08",
+     "Category:Salafism",
+     "Category:Self-published work",
+     "Category:Taken with iPhone 5"
+    ],
+    "thumb": "commons/241-8.jpg"
+   },
+   {
+    "title": "File:Rifat Nabi (cropped).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Rifat_Nabi_(cropped).jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Rifat_Nabi_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 1814,
+    "h": 1843,
+    "license": "CC BY-SA 4.0",
+    "usage": "Creative Commons Attribution-Share Alike 4.0",
+    "artist": "Yahya",
+    "credit": "Own work",
+    "desc": "Wikipedians Meet the Avro Team",
+    "date": "2025-02-21 10:22:18",
+    "cats": [
+     "Category:CC-BY-SA-4.0",
+     "Category:Extracted images",
+     "Category:Information field template with formatting",
+     "Category:Photographs by Yahya",
+     "Category:Rifat Nabi",
+     "Category:Self-published work",
+     "Category:Wikimedia Bangladesh Meets Avro Team, February 2025"
+    ],
+    "thumb": "commons/241-9.jpg"
+   }
+  ]
+ },
+ {
+  "id": 121,
+  "name": "محمود علي البنا",
+  "folder": "mahmoud-banna",
+  "queries": [
+   "محمود علي البنا"
+  ],
+  "cands": [
+   {
+    "title": "File:President Sadat welcomes Sheikh Mahmoud Ali al-Banna at a religious celebration (cropped).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:President_Sadat_welcomes_Sheikh_Mahmoud_Ali_al-Banna_at_a_religious_celebration_(cropped).jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/0/0c/President_Sadat_welcomes_Sheikh_Mahmoud_Ali_al-Banna_at_a_religious_celebration_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 291,
+    "h": 409,
+    "license": "Public domain",
+    "usage": "Public domain",
+    "artist": "Unknown authorUnknown author",
+    "credit": "https://nabd.com/s/106603255-4f9a8f/%D8%B2%D9%8A-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%B1%D8%AF%D8%A9-%D8%B0%D9%83%D8%B1%D9%89-%D9%88%D9%81%D8%A7%D8%A9-%D9%83%D8%B1%D9%88%D8%A7%D9%86-%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%A1-%D8%A7%D9%84%D8%B4%D9%8A%D8%AE-%D9%85%D8%AD%D9%85%D9%88%D8%AF-%D8%B9%D9%84%D9%8A-%D8",
+    "desc": "President Sadat welcoming Quran reciter Sheikh Mahmoud Ali al-Banna at a religious celebration in Desouk, on 11 May 1979",
+    "date": "1979-05-11",
+    "cats": [
+     "Category:Extracted images",
+     "Category:Mahmud Ali al-Banna",
+     "Category:PD Egypt",
+     "Category:Template Unknown (author)"
+    ],
+    "thumb": "commons/121-0.jpg"
+   },
+   {
+    "title": "File:President Sadat welcomes Sheikh Mahmoud Ali al-Banna at a religious celebration.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:President_Sadat_welcomes_Sheikh_Mahmoud_Ali_al-Banna_at_a_religious_celebration.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/e/e0/President_Sadat_welcomes_Sheikh_Mahmoud_Ali_al-Banna_at_a_religious_celebration.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 956,
+    "h": 799,
+    "license": "Public domain",
+    "usage": "Public domain",
+    "artist": "Unknown authorUnknown author",
+    "credit": "https://nabd.com/s/106603255-4f9a8f/%D8%B2%D9%8A-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%B1%D8%AF%D8%A9-%D8%B0%D9%83%D8%B1%D9%89-%D9%88%D9%81%D8%A7%D8%A9-%D9%83%D8%B1%D9%88%D8%A7%D9%86-%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%A1-%D8%A7%D9%84%D8%B4%D9%8A%D8%AE-%D9%85%D8%AD%D9%85%D9%88%D8%AF-%D8%B9%D9%84%D9%8A-%D8",
+    "desc": "President Sadat welcoming Quran reciter Sheikh Mahmoud Ali al-Banna at a religious celebration in Desouk, on 11 May 1979",
+    "date": "1979-05-11",
+    "cats": [
+     "Category:Anwar Sadat in Desouk",
+     "Category:Anwar Sadat shaking hands",
+     "Category:Images with extracted images",
+     "Category:Mahmud Ali al-Banna",
+     "Category:PD Egypt",
+     "Category:Template Unknown (author)"
+    ],
+    "thumb": "commons/121-1.jpg"
+   },
+   {
+    "title": "File:الشيخ محمود السيد عبدالله.webp",
+    "url": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%A7%D9%84%D8%B3%D9%8A%D8%AF_%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/5/5b/%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%A7%D9%84%D8%B3%D9%8A%D8%AF_%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 500,
+    "h": 500,
+    "license": "CC BY-SA 4.0",
+    "usage": "Creative Commons Attribution-Share Alike 4.0",
+    "artist": "احمد دراز 1",
+    "credit": "Own work",
+    "desc": "ولد الشيخ محمود السيد عبدالله في كفر طناح، إحدى قرى مدينة المنصورة بمحافظة الدقهلية، من جمهورية مصر العربية عام١٩٩٦م، اُشتهر بـ (أبو عبدالله) بين محبية نسبة إلى أسم جدة .\nأتم الشيخ حفظه للقرآن الكريم بتشجيع والديه فى سن السابعة عشر من عمرة، وبعد فضل الله الشيخ عبد الكريم أحمد حسن أبو الوفا والشيخ سي",
+    "date": "2021-03-09",
+    "cats": [
+     "Category:CC-BY-SA-4.0",
+     "Category:Quran reciters from Egypt",
+     "Category:Self-published work"
+    ],
+    "thumb": "commons/121-2.jpg"
+   },
+   {
+    "title": "File:السراب - قدرية حسين (Hathi njp.32101065409524).pdf",
+    "url": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%B3%D8%B1%D8%A7%D8%A8_-_%D9%82%D8%AF%D8%B1%D9%8A%D8%A9_%D8%AD%D8%B3%D9%8A%D9%86_(Hathi_njp.32101065409524).pdf",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/3/30/%D8%A7%D9%84%D8%B3%D8%B1%D8%A7%D8%A8_-_%D9%82%D8%AF%D8%B1%D9%8A%D8%A9_%D8%AD%D8%B3%D9%8A%D9%86_%28Hathi_njp.32101065409524%29.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 3004,
+    "h": 3891,
+    "license": "Public domain",
+    "usage": "Public domain",
+    "artist": "Kadria Hussein",
+    "credit": "https://babel.hathitrust.org/cgi/pt?id=njp.32101065409524",
+    "desc": "A book",
+    "date": "",
+    "cats": [
+     "Category:1920 books",
+     "Category:Arabic-language PDF files",
+     "Category:Arabic-language books",
+     "Category:Books without Wikidata item",
+     "Category:CC-PD-Mark",
+     "Category:HathiTrust book",
+     "Category:PD Egypt",
+     "Category:PD Old (assumed) expired"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 106,
+  "name": "محمد الطبلاوي",
+  "folder": "muhammad-tablawi",
+  "queries": [
+   "محمد الطبلاوي"
+  ],
+  "cands": [
+   {
+    "title": "File:صورة للأديب محمد الطبلاوي.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%D8%B5%D9%88%D8%B1%D8%A9_%D9%84%D9%84%D8%A3%D8%AF%D9%8A%D8%A8_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D8%B7%D8%A8%D9%84%D8%A7%D9%88%D9%8A.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/5/57/%D8%B5%D9%88%D8%B1%D8%A9_%D9%84%D9%84%D8%A3%D8%AF%D9%8A%D8%A8_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D8%B7%D8%A8%D9%84%D8%A7%D9%88%D9%8A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 168,
+    "h": 223,
+    "license": "CC BY-SA 4.0",
+    "usage": "Creative Commons Attribution-Share Alike 4.0",
+    "artist": "محمد الطبلاوي",
+    "credit": "Own work",
+    "desc": "الأديب المهندس : محمد السيد الطبلاوي",
+    "date": "2017-03-18",
+    "cats": [
+     "Category:CC-BY-SA-4.0",
+     "Category:Self-published work",
+     "Category:Uncategorized media with description in Arabic language"
+    ],
+    "thumb": "commons/106-0.jpg"
+   },
+   {
+    "title": "File:صورة للدكتور الطناحي في مكتبه.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%D8%B5%D9%88%D8%B1%D8%A9_%D9%84%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1_%D8%A7%D9%84%D8%B7%D9%86%D8%A7%D8%AD%D9%8A_%D9%81%D9%8A_%D9%85%D9%83%D8%AA%D8%A8%D9%87.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/5/50/%D8%B5%D9%88%D8%B1%D8%A9_%D9%84%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1_%D8%A7%D9%84%D8%B7%D9%86%D8%A7%D8%AD%D9%8A_%D9%81%D9%8A_%D9%85%D9%83%D8%AA%D8%A8%D9%87.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 960,
+    "h": 694,
+    "license": "CC BY-SA 4.0",
+    "usage": "Creative Commons Attribution-Share Alike 4.0",
+    "artist": "محمد الطبلاوي",
+    "credit": "Own work",
+    "desc": "الدكتور الطناحي في مكتبه بين كتبه ومؤلفاته",
+    "date": "2020-07-05",
+    "cats": [
+     "Category:CC-BY-SA-4.0",
+     "Category:Self-published work",
+     "Category:Unidentified subjects in Arabian Peninsula"
+    ],
+    "thumb": "commons/106-1.jpg"
+   },
+   {
+    "title": "File:حاشية على شرح الأزهرية ) (Ḥāšiyaẗ ʿalā Šarḥ al-Azhariyyaẗ (IA MS.ARA.19).pdf",
+    "url": "https://commons.wikimedia.org/wiki/File:%D8%AD%D8%A7%D8%B4%D9%8A%D8%A9_%D8%B9%D9%84%D9%89_%D8%B4%D8%B1%D8%AD_%D8%A7%D9%84%D8%A3%D8%B2%D9%87%D8%B1%D9%8A%D8%A9_)_(%E1%B8%A4%C4%81%C5%A1iya%E1%BA%97_%CA%BFal%C4%81_%C5%A0ar%E1%B8%A5_al-Azhariyya%E1%BA%97_(IA_MS.ARA.19).pdf",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/8/86/%D8%AD%D8%A7%D8%B4%D9%8A%D8%A9_%D8%B9%D9%84%D9%89_%D8%B4%D8%B1%D8%AD_%D8%A7%D9%84%D8%A3%D8%B2%D9%87%D8%B1%D9%8A%D8%A9_%29_%28%E1%B8%A4%C4%81%C5%A1iya%E1%BA%97_%CA%BFal%C4%81_%C5%A0ar%E1%B8%A5_al-Azhariyya%E1%BA%97_%28IA_MS.ARA.19%29.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 883,
+    "h": 9808,
+    "license": "Public domain",
+    "usage": "Public domain",
+    "artist": "\nخالج بن عبج الله الأزهري ʿAṭṭār, Ḥasan ibn Muḥammad",
+    "credit": "Internet Archive identifier: MS.ARA.19\nhttps://archive.org/download/MS.ARA.19/BULAC_MS_ARA_19.pdf",
+    "desc": "\nL'original a été composé en 1225 h (1810). Commentaire de المقدمة الأزهرية, خالد الأزهري (al-Muqaddimaẗ al-Azhariyyaẗ de H̱ālid al-Azharī). Copie achevée par عبد الرحمن ابن الحاج محمد عطار (ʿAbd al-Raḥmân ibn al-ḥāǧǧ Muḥammad ʿAṭṭār). Incipit : بسم الله ...أما بعد... هذه حواش كنت جمعتها على شرح الأ",
+    "date": "",
+    "cats": [
+     "Category:Books uploaded by Fæ",
+     "Category:Books without Wikidata item",
+     "Category:CC-PD-Mark",
+     "Category:Old books in Internet Archive additional collections",
+     "Category:PD-old-100-expired",
+     "Category:PD-old missing SDC copyright status",
+     "Category:Scans from the Internet Archive",
+     "Category:Scans from the Internet Archive/unverified"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 109,
+  "name": "محمد أيوب",
+  "folder": "muhammad-ayyub",
+  "queries": [
+   "محمد أيوب"
+  ],
+  "cands": []
+ },
+ {
+  "id": 76,
+  "name": "علي جابر",
+  "folder": "ali-jaber",
+  "queries": [
+   "علي جابر"
+  ],
+  "cands": [
+   {
+    "title": "File:Ali J image.jpeg",
+    "url": "https://commons.wikimedia.org/wiki/File:Ali_J_image.jpeg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/8/81/Ali_J_image.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 560,
+    "h": 422,
+    "license": "CC BY-SA 1.0",
+    "usage": "Creative Commons Attribution-Share Alike 1.0",
+    "artist": "Ali Jaber uploader was Issa.younis at Arabic Wikipedia",
+    "credit": "Transferred from ar.wikipedia to Commons.",
+    "desc": "صورة الإعلامي علي جابر - مدير قنوات MBC",
+    "date": "30 October 2014 (original upload date)",
+    "cats": [
+     "Category:Ali Jaber",
+     "Category:CC-BY-SA-1.0",
+     "Category:Files tagged CC-by-sa-old",
+     "Category:Items with VRTS permission confirmed",
+     "Category:People of Lebanon in 2014"
+    ],
+    "thumb": "commons/76-0.jpg"
+   },
+   {
+    "title": "File:علي جابر الفتلاوي.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%D8%B9%D9%84%D9%8A_%D8%AC%D8%A7%D8%A8%D8%B1_%D8%A7%D9%84%D9%81%D8%AA%D9%84%D8%A7%D9%88%D9%8A.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/e/e9/%D8%B9%D9%84%D9%8A_%D8%AC%D8%A7%D8%A8%D8%B1_%D8%A7%D9%84%D9%81%D8%AA%D9%84%D8%A7%D9%88%D9%8A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 120,
+    "h": 170,
+    "license": "CC BY-SA 4.0",
+    "usage": "Creative Commons Attribution-Share Alike 4.0",
+    "artist": "علي جبار الفتلاوي",
+    "credit": "Own work",
+    "desc": "ali jaber al-fatlawy",
+    "date": "2020-12-15",
+    "cats": [
+     "Category:CC-BY-SA-4.0",
+     "Category:Portrait photographs of men at bust length",
+     "Category:Self-published work"
+    ],
+    "thumb": "commons/76-1.jpg"
+   },
+   {
+    "title": "File:الامـيـر جـابـر بـن عـلـي بـن جـابـر ال فـاضـل.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%A7%D9%85%D9%80%D9%8A%D9%80%D8%B1_%D8%AC%D9%80%D8%A7%D8%A8%D9%80%D8%B1_%D8%A8%D9%80%D9%86_%D8%B9%D9%80%D9%84%D9%80%D9%8A_%D8%A8%D9%80%D9%86_%D8%AC%D9%80%D8%A7%D8%A8%D9%80%D8%B1_%D8%A7%D9%84_%D9%81%D9%80%D8%A7%D8%B6%D9%80%D9%84.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/9/91/%D8%A7%D9%84%D8%A7%D9%85%D9%80%D9%8A%D9%80%D8%B1_%D8%AC%D9%80%D8%A7%D8%A8%D9%80%D8%B1_%D8%A8%D9%80%D9%86_%D8%B9%D9%80%D9%84%D9%80%D9%8A_%D8%A8%D9%80%D9%86_%D8%AC%D9%80%D8%A7%D8%A8%D9%80%D8%B1_%D8%A7%D9%84_%D9%81%D9%80%D8%A7%D8%B6%D9%80%D9%84.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 1170,
+    "h": 1237,
+    "license": "CC BY-SA 4.0",
+    "usage": "Creative Commons Attribution-Share Alike 4.0",
+    "artist": "User442200",
+    "credit": "Own work",
+    "desc": "الامـيـر جـابـر بـن عـلـي بـن جـابـر ال فـاضـل",
+    "date": "١٩٥٠ م",
+    "cats": [
+     "Category:CC-BY-SA-4.0",
+     "Category:Self-published work",
+     "Category:الامـيـر جـابـر بـن عـلـي بـن جـابـر ال فـاضـل"
+    ],
+    "thumb": "commons/76-2.jpg"
+   },
+   {
+    "title": "File:الشيخ علي جابر.png",
+    "url": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D8%B9%D9%84%D9%8A_%D8%AC%D8%A7%D8%A8%D8%B1.png",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/7/7c/%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D8%B9%D9%84%D9%8A_%D8%AC%D8%A7%D8%A8%D8%B1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 1026,
+    "h": 1524,
+    "license": "CC0",
+    "usage": "Creative Commons Zero, Public Domain Dedication",
+    "artist": "Engalali9",
+    "credit": "Own work",
+    "desc": "Sheikh Ali Jaber",
+    "date": "2025-12-26",
+    "cats": [
+     "Category:Ali Abdullah Jaber",
+     "Category:CC-Zero",
+     "Category:Self-published work"
+    ],
+    "thumb": "commons/76-3.jpg"
+   },
+   {
+    "title": "File:علي جابر المهان.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%D8%B9%D9%84%D9%8A_%D8%AC%D8%A7%D8%A8%D8%B1_%D8%A7%D9%84%D9%85%D9%87%D8%A7%D9%86.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/b/b9/%D8%B9%D9%84%D9%8A_%D8%AC%D8%A7%D8%A8%D8%B1_%D8%A7%D9%84%D9%85%D9%87%D8%A7%D9%86.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 1500,
+    "h": 1577,
+    "license": "CC0",
+    "usage": "Creative Commons Zero, Public Domain Dedication",
+    "artist": "علي جابر المهّان",
+    "credit": "Own work",
+    "desc": "Ali Jaber Al Mahhan",
+    "date": "2026-01-01",
+    "cats": [
+     "Category:All media needing categories as of 2026",
+     "Category:CC-Zero",
+     "Category:Media needing categories as of 12 February 2026",
+     "Category:Self-published work"
+    ],
+    "thumb": "commons/76-4.jpg"
+   },
+   {
+    "title": "File:باب حمام سيدي علي بن جابر.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%D8%A8%D8%A7%D8%A8_%D8%AD%D9%85%D8%A7%D9%85_%D8%B3%D9%8A%D8%AF%D9%8A_%D8%B9%D9%84%D9%8A_%D8%A8%D9%86_%D8%AC%D8%A7%D8%A8%D8%B1.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/f/fe/%D8%A8%D8%A7%D8%A8_%D8%AD%D9%85%D8%A7%D9%85_%D8%B3%D9%8A%D8%AF%D9%8A_%D8%B9%D9%84%D9%8A_%D8%A8%D9%86_%D8%AC%D8%A7%D8%A8%D8%B1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 1080,
+    "h": 1350,
+    "license": "CC BY 3.0",
+    "usage": "Creative Commons Attribution 3.0",
+    "artist": "Afek91",
+    "credit": "Own work",
+    "desc": "باب الأقواس زنقة دور الحارة",
+    "date": "16 April 2017 (according to Exif data)",
+    "cats": [
+     "Category:Arabic-language plaques in Tunis",
+     "Category:CC-BY-3.0",
+     "Category:Doors of the medina of Tunis",
+     "Category:Files by User:afek91",
+     "Category:Hammams in Tunis",
+     "Category:Photographs taken on 2017-04-16",
+     "Category:Self-published work",
+     "Category:Uploaded with Mobile/Android",
+     "Category:Uploaded with Mobile/Android (Jul 2016 - Jun 2017)"
+    ],
+    "thumb": "commons/76-5.jpg"
+   },
+   {
+    "title": "File:الامـيـر عـلـي بـن جـابـر بـن فـاضـل ال فـاضـل الـمـلـقـب بـ مـطـلـق الـمـسـاجـيـن.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%A7%D9%85%D9%80%D9%8A%D9%80%D8%B1_%D8%B9%D9%80%D9%84%D9%80%D9%8A_%D8%A8%D9%80%D9%86_%D8%AC%D9%80%D8%A7%D8%A8%D9%80%D8%B1_%D8%A8%D9%80%D9%86_%D9%81%D9%80%D8%A7%D8%B6%D9%80%D9%84_%D8%A7%D9%84_%D9%81%D9%80%D8%A7%D8%B6%D9%80%D9%84_%D8%A7%D9%84%D9%80%D9%85%D9%80%D9%84%D9%80%D9%82%D9%80%D8%A8_%D8%A8%D9%80_%D9%85%D9%80%D8%B7%D9%80%D9%84%D9%80%D9%82_%D8%A7%D9%84%D9%80%D9%85%D9%80%D8%B3%D9%80%D8%A7%D8%AC%D9%80%D9%8A%D9%80%D9%86.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/8/8f/%D8%A7%D9%84%D8%A7%D9%85%D9%80%D9%8A%D9%80%D8%B1_%D8%B9%D9%80%D9%84%D9%80%D9%8A_%D8%A8%D9%80%D9%86_%D8%AC%D9%80%D8%A7%D8%A8%D9%80%D8%B1_%D8%A8%D9%80%D9%86_%D9%81%D9%80%D8%A7%D8%B6%D9%80%D9%84_%D8%A7%D9%84_%D9%81%D9%80%D8%A7%D8%B6%D9%80%D9%84_%D8%A7%D9%84%D9%80%D9%85%D9%80%D9%84%D9%80%D9%82%D9%80%D8%A8_%D8%A8%D9%80_%D9%85%D9%80%D8%B7%D9%80%D9%84%D9%80%D9%82_%D8%A7%D9%84%D9%80%D9%85%D9%80%D8%B3%D9%80%D8%A7%D8%AC%D9%80%D9%8A%D9%80%D9%86.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 1170,
+    "h": 1377,
+    "license": "CC BY-SA 4.0",
+    "usage": "Creative Commons Attribution-Share Alike 4.0",
+    "artist": "User442200",
+    "credit": "Own work",
+    "desc": "الامـيـر عـلـي بـن جـابـر بـن فـاضـل ال فـاضـل الـمـلـقـب بـ مـطـلـق الـمـسـاجـيـن",
+    "date": "١٩٣٠ م",
+    "cats": [
+     "Category:CC-BY-SA-4.0",
+     "Category:Self-published work",
+     "Category:الامـيـر عـلـي بـن جـابـر بـن فـاضـل ال فـاضـل الـمـلـقـب بـ مـطـلـق الـمـسـاجـيـن"
+    ],
+    "thumb": "commons/76-6.jpg"
+   },
+   {
+    "title": "File:Hammam Sidi Ali Ben Jaber حمام سيدي علي بن جابر.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Hammam_Sidi_Ali_Ben_Jaber_%D8%AD%D9%85%D8%A7%D9%85_%D8%B3%D9%8A%D8%AF%D9%8A_%D8%B9%D9%84%D9%8A_%D8%A8%D9%86_%D8%AC%D8%A7%D8%A8%D8%B1.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Hammam_Sidi_Ali_Ben_Jaber_%D8%AD%D9%85%D8%A7%D9%85_%D8%B3%D9%8A%D8%AF%D9%8A_%D8%B9%D9%84%D9%8A_%D8%A8%D9%86_%D8%AC%D8%A7%D8%A8%D8%B1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 916,
+    "h": 1632,
+    "license": "CC BY-SA 4.0",
+    "usage": "Creative Commons Attribution-Share Alike 4.0",
+    "artist": "Sami Mlouhi",
+    "credit": "Own work",
+    "desc": "Rue Bab Bou Saadoun , Bab Souika \nنهج باب بوسعدون ، باب سويقة",
+    "date": "2016-02-19 07:35:56",
+    "cats": [
+     "Category:Arabic-language plaques in Tunis",
+     "Category:CC-BY-SA-4.0",
+     "Category:Doors in Tunis",
+     "Category:Files with coordinates missing SDC location of creation",
+     "Category:Hammams in Tunis",
+     "Category:Images from MedinaPedia Tunis",
+     "Category:Self-published work"
+    ],
+    "thumb": "commons/76-7.jpg"
+   }
+  ]
+ },
+ {
+  "id": 37,
+  "name": "شعبان الصياد",
+  "folder": "shaban-sayyad",
+  "queries": [
+   "شعبان الصياد"
+  ],
+  "cands": []
+ },
+ {
+  "id": 77,
+  "name": "علي حجاج السويسي",
+  "folder": "ali-souissi",
+  "queries": [
+   "علي حجاج السويسي"
+  ],
+  "cands": []
+ },
+ {
+  "id": 278,
+  "name": "أحمد عيسى المعصراوي",
+  "folder": "ahmad-masarawi",
+  "queries": [
+   "أحمد عيسى المعصراوي"
+  ],
+  "cands": []
+ },
+ {
+  "id": -103,
+  "name": "الشحات محمد أنور",
+  "folder": "",
+  "queries": [
+   "الشحات محمد أنور",
+   "Shahat Mohamed Anwar"
+  ],
+  "cands": [
+   {
+    "title": "File:Mahmoud El-Shahat Anwar, Abadan (1894305).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Mahmoud_El-Shahat_Anwar,_Abadan_(1894305).jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/1/13/Mahmoud_El-Shahat_Anwar%2C_Abadan_%281894305%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 749,
+    "h": 594,
+    "license": "CC BY 4.0",
+    "usage": "Creative Commons Attribution 4.0",
+    "artist": "Mohsen Noami Pouran",
+    "credit": "https://media.mehrnews.com/d/2015/11/04/4/1894305.jpg?ts=1486462047399\nhttps://www.mehrnews.com/photo/2958254\n\nhttps://mehrnews.com/xx96y",
+    "desc": "Mahmoud El-Shahat Anwar, at a ceremenoy honoring Qaris, Abadan, Iran",
+    "date": "2015-11-05",
+    "cats": [
+     "Category:CC-BY-4.0",
+     "Category:Files from external sources with reviewed licenses",
+     "Category:Mahmoud Shahat Anwar",
+     "Category:Photos from Mehrnews.com",
+     "Category:Uploads by Ruwaym"
+    ],
+    "thumb": "commons/-103-0.jpg"
+   },
+   {
+    "title": "File:Mahmoud El-Shahat Anwar, Abadan (1894312).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Mahmoud_El-Shahat_Anwar,_Abadan_(1894312).jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/8/82/Mahmoud_El-Shahat_Anwar%2C_Abadan_%281894312%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 1000,
+    "h": 637,
+    "license": "CC BY 4.0",
+    "usage": "Creative Commons Attribution 4.0",
+    "artist": "Mohsen Noami Pouran",
+    "credit": "https://media.mehrnews.com/d/2015/11/04/4/1894312.jpg?ts=1486462047399\nhttps://www.mehrnews.com/photo/2958254\n\nhttps://mehrnews.com/xx96y",
+    "desc": "Mahmoud El-Shahat Anwar, at a ceremenoy honoring Qaris, Abadan, Iran",
+    "date": "2015-11-05",
+    "cats": [
+     "Category:CC-BY-4.0",
+     "Category:Files from external sources with reviewed licenses",
+     "Category:Mahmoud Shahat Anwar",
+     "Category:Photos from Mehrnews.com",
+     "Category:Uploads by Ruwaym"
+    ],
+    "thumb": "commons/-103-1.jpg"
+   },
+   {
+    "title": "File:Mahmoud El-Shahat Anwar, Abadan (1894323).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Mahmoud_El-Shahat_Anwar,_Abadan_(1894323).jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Mahmoud_El-Shahat_Anwar%2C_Abadan_%281894323%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 1000,
+    "h": 633,
+    "license": "CC BY 4.0",
+    "usage": "Creative Commons Attribution 4.0",
+    "artist": "Mohsen Noami Pouran",
+    "credit": "https://media.mehrnews.com/d/2015/11/04/4/1894323.jpg?ts=1486462047399\nhttps://www.mehrnews.com/photo/2958254\n\nhttps://mehrnews.com/xx96y",
+    "desc": "Mahmoud El-Shahat Anwar, at a ceremenoy honoring Qaris, Abadan, Iran",
+    "date": "2015-11-05",
+    "cats": [
+     "Category:CC-BY-4.0",
+     "Category:Files from external sources with reviewed licenses",
+     "Category:Mahmoud Shahat Anwar",
+     "Category:Photos from Mehrnews.com",
+     "Category:Uploads by Ruwaym"
+    ],
+    "thumb": "commons/-103-2.jpg"
+   },
+   {
+    "title": "File:Mahmoud El-Shahat Anwar, Abadan (1894319).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Mahmoud_El-Shahat_Anwar,_Abadan_(1894319).jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/4/46/Mahmoud_El-Shahat_Anwar%2C_Abadan_%281894319%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 1000,
+    "h": 637,
+    "license": "CC BY 4.0",
+    "usage": "Creative Commons Attribution 4.0",
+    "artist": "Mohsen Noami Pouran",
+    "credit": "https://media.mehrnews.com/d/2015/11/04/4/1894319.jpg?ts=1486462047399\nhttps://www.mehrnews.com/photo/2958254\n\nhttps://mehrnews.com/xx96y",
+    "desc": "Mahmoud El-Shahat Anwar, at a ceremenoy honoring Qaris, Abadan, Iran",
+    "date": "2015-11-05",
+    "cats": [
+     "Category:CC-BY-4.0",
+     "Category:Files from external sources with reviewed licenses",
+     "Category:Mahmoud Shahat Anwar",
+     "Category:Photos from Mehrnews.com",
+     "Category:Uploads by Ruwaym"
+    ],
+    "thumb": "commons/-103-3.jpg"
+   },
+   {
+    "title": "File:Mahmoud El-Shahat Anwar, Abadan (1894320).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Mahmoud_El-Shahat_Anwar,_Abadan_(1894320).jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/9/97/Mahmoud_El-Shahat_Anwar%2C_Abadan_%281894320%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 1000,
+    "h": 634,
+    "license": "CC BY 4.0",
+    "usage": "Creative Commons Attribution 4.0",
+    "artist": "Mohsen Noami Pouran",
+    "credit": "https://media.mehrnews.com/d/2015/11/04/4/1894320.jpg?ts=1486462047399\nhttps://www.mehrnews.com/photo/2958254\n\nhttps://mehrnews.com/xx96y",
+    "desc": "Mahmoud El-Shahat Anwar, at a ceremenoy honoring Qaris, Abadan, Iran",
+    "date": "2015-11-05",
+    "cats": [
+     "Category:CC-BY-4.0",
+     "Category:Files from external sources with reviewed licenses",
+     "Category:Mahmoud Shahat Anwar",
+     "Category:Photos from Mehrnews.com",
+     "Category:Uploads by Ruwaym"
+    ],
+    "thumb": "commons/-103-4.jpg"
+   },
+   {
+    "title": "File:Yusuf 7–29 – Iran, Tehran, Hosseiniyeh Ershad, 1991, Shahhat Muhammad Anwar.webm",
+    "url": "https://commons.wikimedia.org/wiki/File:Yusuf_7%E2%80%9329_%E2%80%93_Iran,_Tehran,_Hosseiniyeh_Ershad,_1991,_Shahhat_Muhammad_Anwar.webm",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Yusuf_7%E2%80%9329_%E2%80%93_Iran%2C_Tehran%2C_Hosseiniyeh_Ershad%2C_1991%2C_Shahhat_Muhammad_Anwar.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 768,
+    "h": 576,
+    "license": "Public domain",
+    "usage": "Public domain",
+    "artist": "IRIB",
+    "credit": "(Islamic Republic of Iran Broadcasting (IRIB), 1991) https://www.aparat.com/v/q949bxy",
+    "desc": "Shahat Muhammad Anwar (1950–2008), and Egyptian Quran reciter, reciting verses from Surah Yusuf of the Quran, in Hosseiniyeh Ershad, Tehran, Iran, in 1991.\nSource: Islamic Republic of Iran Broadcasting (IRIB), 1991",
+    "date": "February 1991",
+    "cats": [
+     "Category:Files from the Islamic Republic of Iran Broadcasting",
+     "Category:PD Iran",
+     "Category:Quran reciters from Egypt"
+    ]
+   },
+   {
+    "title": "File:الشيخ محمود السيد عبدالله.webp",
+    "url": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%A7%D9%84%D8%B3%D9%8A%D8%AF_%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87.webp",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/5/5b/%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%A7%D9%84%D8%B3%D9%8A%D8%AF_%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 500,
+    "h": 500,
+    "license": "CC BY-SA 4.0",
+    "usage": "Creative Commons Attribution-Share Alike 4.0",
+    "artist": "احمد دراز 1",
+    "credit": "Own work",
+    "desc": "ولد الشيخ محمود السيد عبدالله في كفر طناح، إحدى قرى مدينة المنصورة بمحافظة الدقهلية، من جمهورية مصر العربية عام١٩٩٦م، اُشتهر بـ (أبو عبدالله) بين محبية نسبة إلى أسم جدة .\nأتم الشيخ حفظه للقرآن الكريم بتشجيع والديه فى سن السابعة عشر من عمرة، وبعد فضل الله الشيخ عبد الكريم أحمد حسن أبو الوفا والشيخ سي",
+    "date": "2021-03-09",
+    "cats": [
+     "Category:CC-BY-SA-4.0",
+     "Category:Quran reciters from Egypt",
+     "Category:Self-published work"
+    ],
+    "thumb": "commons/-103-6.jpg"
+   }
+  ]
+ },
+ {
+  "id": -104,
+  "name": "محمود الخشت",
+  "folder": "",
+  "queries": [
+   "محمود الخشت",
+   "Mahmoud El Khasht"
+  ],
+  "cands": []
+ },
+ {
+  "id": -105,
+  "name": "حجاج الهنداوي",
+  "folder": "",
+  "queries": [
+   "حجاج الهنداوي",
+   "Hagag Hendawy"
+  ],
+  "cands": []
+ },
+ {
+  "id": -107,
+  "name": "أحمد الرزيقي",
+  "folder": "",
+  "queries": [
+   "أحمد الرزيقي",
+   "Ahmed El Rezeiky"
+  ],
+  "cands": []
+ },
+ {
+  "id": -108,
+  "name": "محمد عبد العزيز حصان",
+  "folder": "",
+  "queries": [
+   "محمد عبد العزيز حصان",
+   "Mohamed Abdel Aziz Hassan"
+  ],
+  "cands": []
+ },
+ {
+  "id": -109,
+  "name": "كامل يوسف البهتيمي",
+  "folder": "",
+  "queries": [
+   "كامل يوسف البهتيمي",
+   "Kamel Yousef El Behtimy"
+  ],
+  "cands": [
+   {
+    "title": "File:الشيخ كامل يوسف.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D9%83%D8%A7%D9%85%D9%84_%D9%8A%D9%88%D8%B3%D9%81.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/3/39/%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D9%83%D8%A7%D9%85%D9%84_%D9%8A%D9%88%D8%B3%D9%81.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 630,
+    "h": 300,
+    "license": "Public domain",
+    "usage": "Public domain",
+    "artist": "كامل يوسف البهتيمي",
+    "credit": "https://maqall.net/facts-information/sheikh-kamel-yousef-al-bahtimi/",
+    "desc": "صورة للشيخ كامل يوسف البهتيمي",
+    "date": "1952-09-02",
+    "cats": [
+     "Category:Author died more than 70 years ago public domain images",
+     "Category:CC-PD-Mark",
+     "Category:Kamil Yusuf al-Bahtimi",
+     "Category:People of Egypt"
+    ],
+    "thumb": "commons/-109-0.jpg"
+   },
+   {
+    "title": "File:Kamil Yusuf Al-Bahtimi.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Kamil_Yusuf_Al-Bahtimi.jpg",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Kamil_Yusuf_Al-Bahtimi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 500,
+    "h": 500,
+    "license": "Public domain",
+    "usage": "Public domain",
+    "artist": "Unknown authorUnknown author",
+    "credit": "[1]",
+    "desc": "Kamil Yusuf Al-Bahtimi",
+    "date": "1959",
+    "cats": [
+     "Category:Kamil Yusuf al-Bahtimi",
+     "Category:PD Egypt",
+     "Category:Template Unknown (author)"
+    ],
+    "thumb": "commons/-109-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": -110,
+  "name": "راغب مصطفى غلوش",
+  "folder": "",
+  "queries": [
+   "راغب مصطفى غلوش",
+   "Ragheb Mostafa Ghalwash"
+  ],
+  "cands": [
+   {
+    "title": "File:Ragheb Mustafa Ghalwash.png",
+    "url": "https://commons.wikimedia.org/wiki/File:Ragheb_Mustafa_Ghalwash.png",
+    "orig": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Ragheb_Mustafa_Ghalwash.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "w": 651,
+    "h": 505,
+    "license": "Public domain",
+    "usage": "Public domain",
+    "artist": "IRIB",
+    "credit": "https://www.aparat.com/v/jjbf7p5",
+    "desc": "Ragheb Mustafa Ghalwash (1938–2016), Egyptian Quran reciter in Shahid Motahhari High School in Tehran, Iran, in February 1990",
+    "date": "February 1990",
+    "cats": [
+     "Category:Files from the Islamic Republic of Iran Broadcasting",
+     "Category:PD Iran",
+     "Category:Quran reciters from Egypt"
+    ],
+    "thumb": "commons/-110-0.jpg"
+   }
+  ]
+ },
+ {
+  "id": -111,
+  "name": "أبو العينين شعيشع",
+  "folder": "",
+  "queries": [
+   "أبو العينين شعيشع",
+   "Abu El Enein Shuaisha"
+  ],
+  "cands": []
+ }
+]
