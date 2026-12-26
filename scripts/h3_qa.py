@@ -13,6 +13,8 @@ M = r"""() => { const R = s => { const e = document.querySelector(s); if (!e) re
     qdCut: qd ? qd.scrollWidth > qd.clientWidth + 1 : null, qd: R('#qdaysCard'), qdTxt: R('#qdaysCard .qd-txt'), qdWeek: R('#qdaysCard .qd-week'), rows: R('#resumeRead'),
     gapTiles: tiles && sh ? Math.round(sh.getBoundingClientRect().top - tiles.getBoundingClientRect().bottom) : null,
     rh: R('#ramadanHome'), rhN: (() => { const n = document.querySelector('.rh-n'); return n ? [n.textContent, getComputedStyle(n).fontFamily.slice(0, 30), Math.round(n.getBoundingClientRect().width)] : null; })(),
+    kids: [...document.querySelectorAll('#hubScene *')].filter(e => /scene-(bism|pill|title|acts|next|inner|head|top|basmala)|bism|basmala/.test(e.className && e.className.baseVal === undefined ? e.className : '')).slice(0, 12).map(e => [e.className.slice(0, 40), ...(r => [Math.round(r.top), Math.round(r.bottom)])(e.getBoundingClientRect()), getComputedStyle(e).marginTop, getComputedStyle(e).marginBottom, getComputedStyle(e).paddingTop]),
+    sc: R('#hubScene'), hdr: R('header'),
     anims: [...document.querySelectorAll('#ramadanHome *')].reduce((a, e) => a + e.getAnimations().length, 0) }; }"""
 res = {}
 with sync_playwright() as p:

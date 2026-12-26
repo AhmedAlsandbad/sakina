@@ -4244,3 +4244,6 @@ html[dir="ltr"] body .ramadan-home .rh-go{transform:rotate(-135deg)}
 @keyframes rhDrop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
 @keyframes rhPop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
 .rh-art .rh-flame,.rh-art .rh-star{transform-box:fill-box;transform-origin:50% 50%}
+html body .scene #scNextTx .at::before{content:none!important}
+html body .ramadan-home{padding-inline-start:88px!important;padding-inline-end:32px!important}
+html body .ramadan-home .rh-tx b{text-wrap:balance}
