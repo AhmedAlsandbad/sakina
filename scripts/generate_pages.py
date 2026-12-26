@@ -1026,6 +1026,17 @@ LASTMOD_STORE = DATA / "lastmod.json"
 ASSET_V_RE = re.compile(r"\?v=[0-9a-f]{6,}")
 
 
+def content_fingerprint(text: str) -> str:
+    """The page's own content only: title, description and <main>, without asset ?v= hashes, so a change
+    to the shared header, footer, scripts or styles does not move every page's lastmod (audit 116)."""
+    import hashlib
+    t = ASSET_V_RE.sub("", text)
+    parts = [m.group(0) for m in re.finditer(r"<title>.*?</title>|<meta name=\"description\"[^>]*>", t, re.S)]
+    m = re.search(r"<main\b.*?</main>", t, re.S)
+    parts.append(m.group(0) if m else t)
+    return hashlib.sha1("\n".join(parts).encode("utf-8")).hexdigest()[:16]
+
+
 def stamp_lastmod(data: dict, en: list, outputs: dict, write: bool) -> None:
     """Sitemap lastmod follows each page's real content (Dec 24, his audit: 872
     pages kept an old date after the whole site was rebuilt). A page's
@@ -1044,7 +1055,7 @@ def stamp_lastmod(data: dict, en: list, outputs: dict, write: bool) -> None:
         text = outputs.get(f"{p['path']}/index.html")
         if text is None:
             continue
-        h = hashlib.sha1(ASSET_V_RE.sub("", text).encode("utf-8")).hexdigest()[:16]
+        h = content_fingerprint(text)
         prev = store.get(p["path"])
         d = prev["d"] if prev and prev.get("h") == h else today
         d = max(d, p["sitemap"]["lastmod"])
