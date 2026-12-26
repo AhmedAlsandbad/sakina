@@ -4054,3 +4054,11 @@ html body .rec-cell>.rec-card:has(.rec-art.typo)>b{position:absolute!important;w
 
 /* the hour button stays blank (same size) until the city's times are known, so it never swaps in front of him */
 html body .scene .scene-acts .pill-ghost.pk-wait{visibility:hidden}
+html body #v-quran.q-searching{display:flex!important;flex-direction:column}
+html body #v-quran.q-searching>*{order:3}
+html body #v-quran.q-searching>.sh{order:0}
+html body #v-quran.q-searching>#ayahSearch{order:1}
+html body #v-quran.q-searching>#ayahHits{order:2}
+html body #v-quran.q-searching #radioListHeading :is(p,.chips,.rad-sort,#radFavOnly){display:none!important}
+html body #v-quran.q-searching .list-tools{display:none!important}
+html body #v-quran.q-searching #qPick:not(:has(#radList button:not(.link-btn))) #radioListHeading{display:none!important}
