@@ -679,6 +679,8 @@
     var was = de.classList.contains("sky-up") ? parseFloat(getComputedStyle(de).getPropertyValue("--pull")) || 0 : 0;
     var pull = Math.round(sc.getBoundingClientRect().top + window.scrollY + was);
     if (pull > 0 && pull < 280) { if (!was || Math.abs(was - pull) > 1) de.style.setProperty("--pull", pull + "px"); de.classList.add("sky-up"); }
+    /* the first-paint script in index.html reads this next time, so it never has to measure the page while it loads */
+    if (pull > 0 && pull < 280) { try { localStorage.setItem("sakina:pull", JSON.stringify({ w: window.innerWidth, p: pull })); } catch (e) {} }
     else de.classList.remove("sky-up");
   }
   var atTop = function () { de.classList.toggle("at-top", window.scrollY < 8); };
