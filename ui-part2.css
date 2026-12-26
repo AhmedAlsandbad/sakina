@@ -3961,3 +3961,4 @@ html body .dedication-details>summary,html body .dedication-more a{display:inlin
   border-radius:999px!important;border:1px solid color-mix(in srgb,var(--gold) 34%,var(--rule))!important;background:var(--panel-2)!important;color:var(--gold)!important;font:600 .875rem/1.2 var(--f-body)!important;text-decoration:none!important;box-shadow:none!important}
 html body .dedication-more{margin:8px 0 0!important}
 html body .dedication-more a::after{content:"‹";font-size:1.05rem;line-height:1}
+@media (max-width:389px){html body .ramadan-home .rh-tx b{font-size:.9375rem}html body .ramadan-home .rh-n{font-size:1.5rem}}
