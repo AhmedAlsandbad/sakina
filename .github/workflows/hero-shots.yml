@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install playwright pillow && python -m playwright install --with-deps chromium
+      - run: python -m pip install playwright pillow && python -m playwright install --with-deps chromium && (case "$(git log -1 --pretty=%s)" in *"[h3]"*) python -m playwright install --with-deps webkit;; esac)
       - name: Shots
         env:
           MSG: ${{ github.event.head_commit.message }}
@@ -26,6 +26,7 @@ jobs:
           case "$MSG" in *"[life]"*) python scripts/life_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
           case "$MSG" in *"[player]"*) python scripts/player_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
           case "$MSG" in *"[upd]"*) python scripts/upd_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
+          case "$MSG" in *"[h3]"*) python scripts/h3_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
           case "$MSG" in *"[ram]"*) python scripts/ram_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
           case "$MSG" in *"[mushaf]"*) python scripts/mushaf_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
           if [ -z "$DESIGN_ONLY" ]; then python scripts/hero_shots.py http://127.0.0.1:8000 out; python scripts/interaction_qa.py http://127.0.0.1:8000 out > out/interaction.log 2>&1 || true; fi

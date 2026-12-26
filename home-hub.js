@@ -209,7 +209,10 @@
     var bar = document.getElementById("prayerBarText"), pt = document.getElementById("scNextTx"), pc = document.getElementById("hubPrayers");
     function prayer() {
       if (!bar || !pt) return;
-      var h = bar.innerHTML.replace('<span class="at">· ', '<span class="at">');
+      /* Dec 26 (his note on the line above the strip): the next prayer and its time lead, the time left sits at the
+         other end, smaller; same words as the bar */
+      var src = bar.innerHTML, m = src.match(/^<b>([^<]*)<\/b>\s*([^<]*?)\s*<span class="at">·\s*([^<]*)<\/span>$/);
+      var h = m ? '<b>' + m[1] + '</b><span class="at">' + m[3] + '</span><span class="in">' + m[2] + '</span>' : src.replace('<span class="at">· ', '<span class="at">');
       if (pt.innerHTML !== h) pt.innerHTML = h;
       var pb = document.getElementById("prayerBar"), l = pb && pb.getAttribute("aria-label");
       if (pc) pc.removeAttribute("aria-label");

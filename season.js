@@ -203,7 +203,7 @@
   function homeCard() {
     var el = document.getElementById("ramadanHome"); if (!el || el.hidden || EN) return;
     var t = now(), info = ramadanInfo(t), moonEl = el.querySelector(".rh-moon"), small = el.querySelector(".rh-tx small");
-    if (!el.dataset.rio && "IntersectionObserver" in window) { el.dataset.rio = "1"; new IntersectionObserver(function (es) { el.classList.toggle("rh-off", !es[0].isIntersecting); }).observe(el); }
+    if (!el.dataset.rio && "IntersectionObserver" in window) { el.dataset.rio = "1"; new IntersectionObserver(function (es) { el.classList.toggle("rh-off", !es[0].isIntersecting); if (es[0].isIntersecting) el.classList.add("rh-in"); }).observe(el); }
     if (info && info.days && moonEl && !moonEl.querySelector(".sakina-moon")) moonEl.innerHTML = moon(info.h.d, 30);
     if (!small) return;
     var today = fastReasons(noon(t)), next = nextFast(t);
