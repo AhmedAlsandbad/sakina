@@ -1,0 +1,1075 @@
+{
+ "0800-light-390": {
+  "samples": [
+   {
+    "flying": 0,
+    "hit": [],
+    "owl": [
+     20,
+     338,
+     26,
+     37
+    ],
+    "cls": [
+     "ow-day",
+     "tb-away"
+    ]
+   }
+  ],
+  "hits": 0,
+  "maxFlying": 0
+ },
+ "0800-dark-390": {
+  "samples": [
+   {
+    "flying": 0,
+    "hit": [],
+    "owl": [
+     19,
+     337,
+     27,
+     37
+    ],
+    "cls": [
+     "ow-day",
+     "tb-away"
+    ]
+   }
+  ],
+  "hits": 0,
+  "maxFlying": 0
+ },
+ "1100-light-375": {
+  "samples": [
+   {
+    "flying": 0,
+    "hit": [],
+    "owl": [
+     19,
+     334,
+     27,
+     37
+    ],
+    "cls": [
+     "ow-day",
+     "tb-away"
+    ]
+   },
+   {
+    "flying": 4,
+    "hit": [],
+    "owl": [
+     22,
+     335,
+     26,
+     37
+    ],
+    "cls": [
+     "ow-day",
+     "tb-away",
+     "fl-on"
+    ]
+   },
+   {
+    "flying": 4,
+    "hit": [],
+    "owl": [
+     22,
+     336,
+     24,
+     35
+    ],
+    "cls": [
+     "ow-day",
+     "tb-away",
+     "fl-on"
+    ]
+   },
+   {
+    "flying": 2,
+    "hit": [],
+    "owl": [
+     19,
+     334,
+     27,
+     37
+    ],
+    "cls": [
+     "ow-day",
+     "tb-away",
+     "fl-on"
+    ]
+   }
+  ],
+  "hits": 0,
+  "maxFlying": 4
+ },
+ "1100-light-390": {
+  "samples": [
+   {
+    "flying": 0,
+    "hit": [],
+    "owl": [
+     19,
+     338,
+     27,
+     37
+    ],
+    "cls": [
+     "ow-day",
+     "tb-away"
+    ]
+   },
+   {
+    "flying": 5,
+    "hit": [],
+    "owl": [
+     22,
+     339,
+     26,
+     37
+    ],
+    "cls": [
+     "ow-day",
+     "tb-away",
+     "fl-on"
+    ]
+   },
+   {
+    "flying": 5,
+    "hit": [],
+    "owl": [
+     22,
+     341,
+     24,
+     35
+    ],
+    "cls": [
+     "ow-day",
+     "tb-away",
+     "fl-on"
+    ]
+   },
+   {
+    "flying": 2,
+    "hit": [],
+    "owl": [
+     19,
+     338,
+     27,
+     37
+    ],
+    "cls": [
+     "ow-day",
+     "tb-away",
+     "fl-on"
+    ]
+   }
+  ],
+  "hits": 0,
+  "maxFlying": 5
+ },
+ "1100-light-430": {
+  "samples": [
+   {
+    "flying": 0,
+    "hit": [],
+    "owl": [
+     23,
+     349,
+     27,
+     37
+    ],
+    "cls": [
+     "ow-day",
+     "tb-away"
+    ]
+   },
+   {
+    "flying": 5,
+    "hit": [],
+    "owl": [
+     26,
+     350,
+     26,
+     37
+    ],
+    "cls": [
+     "ow-day",
+     "tb-away",
+     "fl-on"
+    ]
+   },
+   {
+    "flying": 5,
+    "hit": [],
+    "owl": [
+     26,
+     351,
+     24,
+     35
+    ],
+    "cls": [
+     "ow-day",
+     "tb-away",
+     "fl-on"
+    ]
+   },
+   {
+    "flying": 3,
+    "hit": [],
+    "owl": [
+     23,
+     349,
+     27,
+     37
+    ],
+    "cls": [
+     "ow-day",
+     "tb-away",
+     "fl-on"
+    ]
+   }
+  ],
+  "hits": 0,
+  "maxFlying": 5
+ },
+ "1100-dark-375": {
+  "samples": [
+   {
+    "flying": 0,
+    "hit": [],
+    "owl": [
+     19,
+     333,
+     26,
+     37
+    ],
+    "cls": [
+     "ow-day",
+     "tb-away"
+    ]
+   },
+   {
+    "flying": 4,
+    "hit": [],
+    "owl": [
+     22,
+     334,
+     26,
+     37
+    ],
+    "cls": [
+     "ow-day",
+     "tb-away",
+     "fl-on"
+    ]
+   },
+   {
+    "flying": 4,
+    "hit": [],
+    "owl": [
+     22,
+     335,
+     24,
+     35
+    ],
+    "cls": [
+     "ow-day",
+     "tb-away",
+     "fl-on"
+    ]
+   },
+   {
+    "flying": 3,
+    "hit": [],
+    "owl": [
+     19,
+     333,
+     27,
+     37
+    ],
+    "cls": [
+     "ow-day",
+     "tb-away",
+     "fl-on"
+    ]
+   }
+  ],
+  "hits": 0,
+  "maxFlying": 4
+ },
+ "1100-dark-390": {
+  "samples": [
+   {
+    "flying": 0,
+    "hit": [],
+    "owl": [
+     19,
+     337,
+     27,
+     37
+    ],
+    "cls": [
+     "ow-day",
+     "tb-away"
+    ]
+   },
+   {
+    "flying": 4,
+    "hit": [],
+    "owl": [
+     22,
+     338,
+     26,
+     37
+    ],
+    "cls": [
+     "ow-day",
+     "tb-away",
+     "fl-on"
+    ]
+   },
+   {
+    "flying": 4,
+    "hit": [],
+    "owl": [
+     22,
+     340,
+     24,
+     35
+    ],
+    "cls": [
+     "ow-day",
+     "tb-away",
+     "fl-on"
+    ]
+   },
+   {
+    "flying": 1,
+    "hit": [],
+    "owl": [
+     19,
+     337,
+     27,
+     37
+    ],
+    "cls": [
+     "ow-day",
+     "tb-away",
+     "fl-on"
+    ]
+   }
+  ],
+  "hits": 0,
+  "maxFlying": 4
+ },
+ "1100-dark-430": {
+  "samples": [
+   {
+    "flying": 0,
+    "hit": [],
+    "owl": [
+     23,
+     349,
+     26,
+     37
+    ],
+    "cls": [
+     "ow-day",
+     "tb-away"
+    ]
+   },
+   {
+    "flying": 5,
+    "hit": [],
+    "owl": [
+     26,
+     350,
+     26,
+     37
+    ],
+    "cls": [
+     "ow-day",
+     "tb-away",
+     "fl-on"
+    ]
+   },
+   {
+    "flying": 5,
+    "hit": [],
+    "owl": [
+     26,
+     351,
+     24,
+     35
+    ],
+    "cls": [
+     "ow-day",
+     "tb-away",
+     "fl-on"
+    ]
+   },
+   {
+    "flying": 4,
+    "hit": [],
+    "owl": [
+     23,
+     349,
+     27,
+     37
+    ],
+    "cls": [
+     "ow-day",
+     "tb-away",
+     "fl-on"
+    ]
+   }
+  ],
+  "hits": 0,
+  "maxFlying": 5
+ },
+ "1705-light-390": {
+  "samples": [
+   {
+    "flying": 3,
+    "hit": [],
+    "owl": [
+     22,
+     286,
+     24,
+     35
+    ],
+    "cls": [
+     "ow-day",
+     "tb-awake",
+     "tb-landing",
+     "fl-on"
+    ]
+   },
+   {
+    "flying": 3,
+    "hit": [],
+    "owl": [
+     22,
+     285,
+     26,
+     37
+    ],
+    "cls": [
+     "ow-day",
+     "tb-awake",
+     "tb-landing",
+     "fl-on"
+    ]
+   },
+   {
+    "flying": 3,
+    "hit": [],
+    "owl": [
+     22,
+     286,
+     24,
+     35
+    ],
+    "cls": [
+     "ow-day",
+     "tb-awake",
+     "tb-landing",
+     "fl-on"
+    ]
+   },
+   {
+    "flying": 3,
+    "hit": [],
+    "owl": [
+     21,
+     285,
+     25,
+     36
+    ],
+    "cls": [
+     "ow-day",
+     "tb-awake",
+     "tb-landing",
+     "fl-on"
+    ]
+   },
+   {
+    "flying": 0,
+    "hit": [],
+    "owl": [
+     22,
+     284,
+     26,
+     37
+    ],
+    "cls": [
+     "ow-day",
+     "tb-awake",
+     "tb-landed"
+    ]
+   },
+   {
+    "flying": 0,
+    "hit": [],
+    "owl": [
+     23,
+     286,
+     26,
+     35
+    ],
+    "cls": [
+     "ow-day",
+     "tb-awake"
+    ]
+   }
+  ],
+  "hits": 0,
+  "maxFlying": 3
+ },
+ "1705-light-430": {
+  "samples": [
+   {
+    "flying": 2,
+    "hit": [],
+    "owl": [
+     25,
+     293,
+     24,
+     35
+    ],
+    "cls": [
+     "ow-day",
+     "tb-awake",
+     "tb-landing",
+     "fl-on"
+    ]
+   },
+   {
+    "flying": 3,
+    "hit": [],
+    "owl": [
+     26,
+     292,
+     26,
+     37
+    ],
+    "cls": [
+     "ow-day",
+     "tb-awake",
+     "tb-landing",
+     "fl-on"
+    ]
+   },
+   {
+    "flying": 3,
+    "hit": [],
+    "owl": [
+     26,
+     293,
+     24,
+     35
+    ],
+    "cls": [
+     "ow-day",
+     "tb-awake",
+     "tb-landing",
+     "fl-on"
+    ]
+   },
+   {
+    "flying": 3,
+    "hit": [],
+    "owl": [
+     26,
+     293,
+     23,
+     35
+    ],
+    "cls": [
+     "ow-day",
+     "tb-awake",
+     "tb-landing",
+     "fl-on"
+    ]
+   },
+   {
+    "flying": 0,
+    "hit": [],
+    "owl": [
+     25,
+     291,
+     26,
+     37
+    ],
+    "cls": [
+     "ow-day",
+     "tb-awake",
+     "tb-landing",
+     "fl-on"
+    ]
+   },
+   {
+    "flying": 0,
+    "hit": [],
+    "owl": [
+     26,
+     293,
+     32,
+     35
+    ],
+    "cls": [
+     "ow-day",
+     "tb-awake"
+    ]
+   }
+  ],
+  "hits": 0,
+  "maxFlying": 3
+ },
+ "1705-dark-390": {
+  "samples": [
+   {
+    "flying": 3,
+    "hit": [],
+    "owl": [
+     22,
+     286,
+     24,
+     35
+    ],
+    "cls": [
+     "ow-day",
+     "tb-awake",
+     "tb-landing",
+     "fl-on"
+    ]
+   },
+   {
+    "flying": 3,
+    "hit": [],
+    "owl": [
+     22,
+     285,
+     26,
+     37
+    ],
+    "cls": [
+     "ow-day",
+     "tb-awake",
+     "tb-landing",
+     "fl-on"
+    ]
+   },
+   {
+    "flying": 3,
+    "hit": [],
+    "owl": [
+     22,
+     286,
+     24,
+     35
+    ],
+    "cls": [
+     "ow-day",
+     "tb-awake",
+     "tb-landing",
+     "fl-on"
+    ]
+   },
+   {
+    "flying": 3,
+    "hit": [],
+    "owl": [
+     20,
+     284,
+     26,
+     37
+    ],
+    "cls": [
+     "ow-day",
+     "tb-awake",
+     "tb-landing",
+     "fl-on"
+    ]
+   },
+   {
+    "flying": 0,
+    "hit": [],
+    "owl": [
+     22,
+     284,
+     26,
+     37
+    ],
+    "cls": [
+     "ow-day",
+     "tb-awake",
+     "tb-landed"
+    ]
+   },
+   {
+    "flying": 0,
+    "hit": [],
+    "owl": [
+     23,
+     286,
+     25,
+     35
+    ],
+    "cls": [
+     "ow-day",
+     "tb-awake"
+    ]
+   }
+  ],
+  "hits": 0,
+  "maxFlying": 3
+ },
+ "1705-dark-430": {
+  "samples": [
+   {
+    "flying": 3,
+    "hit": [],
+    "owl": [
+     25,
+     293,
+     24,
+     35
+    ],
+    "cls": [
+     "ow-day",
+     "tb-awake",
+     "tb-landing",
+     "fl-on"
+    ]
+   },
+   {
+    "flying": 3,
+    "hit": [],
+    "owl": [
+     26,
+     292,
+     26,
+     37
+    ],
+    "cls": [
+     "ow-day",
+     "tb-awake",
+     "tb-landing",
+     "fl-on"
+    ]
+   },
+   {
+    "flying": 3,
+    "hit": [],
+    "owl": [
+     26,
+     293,
+     24,
+     35
+    ],
+    "cls": [
+     "ow-day",
+     "tb-awake",
+     "tb-landing",
+     "fl-on"
+    ]
+   },
+   {
+    "flying": 3,
+    "hit": [],
+    "owl": [
+     26,
+     293,
+     23,
+     35
+    ],
+    "cls": [
+     "ow-day",
+     "tb-awake",
+     "tb-landing",
+     "fl-on"
+    ]
+   },
+   {
+    "flying": 0,
+    "hit": [],
+    "owl": [
+     25,
+     291,
+     26,
+     37
+    ],
+    "cls": [
+     "ow-day",
+     "tb-awake",
+     "tb-landing",
+     "fl-on"
+    ]
+   },
+   {
+    "flying": 0,
+    "hit": [],
+    "owl": [
+     26,
+     293,
+     32,
+     35
+    ],
+    "cls": [
+     "ow-day",
+     "tb-awake"
+    ]
+   }
+  ],
+  "hits": 0,
+  "maxFlying": 3
+ },
+ "1820-light-390": {
+  "samples": [
+   {
+    "flying": 0,
+    "hit": [],
+    "owl": [
+     19,
+     284,
+     26,
+     37
+    ],
+    "cls": [
+     "tb-drowsy",
+     "ow-day",
+     "tb-awake"
+    ]
+   }
+  ],
+  "hits": 0,
+  "maxFlying": 0
+ },
+ "1820-dark-390": {
+  "samples": [
+   {
+    "flying": 0,
+    "hit": [],
+    "owl": [
+     19,
+     284,
+     27,
+     37
+    ],
+    "cls": [
+     "tb-drowsy",
+     "ow-day",
+     "tb-awake"
+    ]
+   }
+  ],
+  "hits": 0,
+  "maxFlying": 0
+ },
+ "1840-light-390": {
+  "samples": [
+   {
+    "flying": 0,
+    "hit": [],
+    "owl": [
+     22,
+     287,
+     23,
+     35
+    ],
+    "cls": [
+     "tb-drowsy",
+     "ow-heavy",
+     "tb-awake"
+    ]
+   }
+  ],
+  "hits": 0,
+  "maxFlying": 0
+ },
+ "1840-dark-390": {
+  "samples": [
+   {
+    "flying": 0,
+    "hit": [],
+    "owl": [
+     22,
+     287,
+     23,
+     35
+    ],
+    "cls": [
+     "tb-drowsy",
+     "ow-heavy",
+     "tb-awake"
+    ]
+   }
+  ],
+  "hits": 0,
+  "maxFlying": 0
+ },
+ "2100-light-390": {
+  "samples": [
+   {
+    "flying": 0,
+    "hit": [],
+    "owl": [
+     22,
+     286,
+     24,
+     35
+    ],
+    "cls": [
+     "ow-sleep",
+     "tb-sleep"
+    ]
+   }
+  ],
+  "hits": 0,
+  "maxFlying": 0
+ },
+ "2100-dark-390": {
+  "samples": [
+   {
+    "flying": 0,
+    "hit": [],
+    "owl": [
+     22,
+     287,
+     24,
+     35
+    ],
+    "cls": [
+     "ow-sleep",
+     "tb-sleep"
+    ]
+   }
+  ],
+  "hits": 0,
+  "maxFlying": 0
+ },
+ "0300-light-390": {
+  "samples": [
+   {
+    "flying": 0,
+    "hit": [],
+    "owl": [
+     28,
+     342,
+     24,
+     35
+    ],
+    "cls": [
+     "ow-sleep",
+     "tb-sleep"
+    ]
+   }
+  ],
+  "hits": 0,
+  "maxFlying": 0
+ },
+ "0300-dark-390": {
+  "samples": [
+   {
+    "flying": 0,
+    "hit": [],
+    "owl": [
+     28,
+     343,
+     24,
+     35
+    ],
+    "cls": [
+     "ow-sleep",
+     "tb-sleep"
+    ]
+   }
+  ],
+  "hits": 0,
+  "maxFlying": 0
+ },
+ "0545-light-390": {
+  "samples": [
+   {
+    "flying": 0,
+    "hit": [],
+    "owl": [
+     28,
+     342,
+     23,
+     35
+    ],
+    "cls": [
+     "ow-wake",
+     "tb-awake"
+    ]
+   }
+  ],
+  "hits": 0,
+  "maxFlying": 0
+ },
+ "0545-light-1280": {
+  "samples": [
+   {
+    "flying": 0,
+    "hit": [],
+    "owl": [
+     202,
+     218,
+     23,
+     35
+    ],
+    "cls": [
+     "ow-wake",
+     "tb-awake"
+    ]
+   }
+  ],
+  "hits": 0,
+  "maxFlying": 0
+ },
+ "0545-dark-390": {
+  "samples": [
+   {
+    "flying": 0,
+    "hit": [],
+    "owl": [
+     28,
+     343,
+     23,
+     35
+    ],
+    "cls": [
+     "ow-wake",
+     "tb-awake"
+    ]
+   }
+  ],
+  "hits": 0,
+  "maxFlying": 0
+ },
+ "0545-dark-1280": {
+  "samples": [
+   {
+    "flying": 0,
+    "hit": [],
+    "owl": [
+     202,
+     218,
+     23,
+     35
+    ],
+    "cls": [
+     "ow-wake",
+     "tb-awake"
+    ]
+   }
+  ],
+  "hits": 0,
+  "maxFlying": 0
+ },
+ "_bad": []
+}
