@@ -7,7 +7,7 @@ permissions:
 jobs:
   shots:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -15,9 +15,12 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install playwright pillow && python -m playwright install --with-deps chromium
       - name: Shots
+        env:
+          MSG: ${{ github.event.head_commit.message }}
         run: |
           python -m http.server 8000 > /tmp/http.log 2>&1 &
           sleep 2; mkdir -p out
+          case "$MSG" in *"[mushaf]"*) python scripts/mushaf_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
           if [ -z "$DESIGN_ONLY" ]; then python scripts/hero_shots.py http://127.0.0.1:8000 out; python scripts/interaction_qa.py http://127.0.0.1:8000 out > out/interaction.log 2>&1 || true; fi
           python scripts/design_shots.py http://127.0.0.1:8000 out || true
       - name: Publish to branch qa-hero

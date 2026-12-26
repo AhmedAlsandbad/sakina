@@ -2519,9 +2519,11 @@ async function mountMushafPage(host, number, request) {
          so opening a surah for a glance doesn't become a «كمّل» on the home page. */
       clearTimeout(window.__lrT); if (s0 < 999) window.__lrT = setTimeout(() => { if (number === currentPage) store.set("lastRead", { s: s0, a: a0, p: number, t: Date.now() }); }, 12000);
     } catch (_) {}
+    requestAnimationFrame(() => { try { window.__fitRead && window.__fitRead(); } catch (_) {} });
     requestAnimationFrame(() => { if (number > 2 || !svg.isConnected) return; try {
       const box = svg.getBBox(), pad = Math.max(box.width, box.height) * .04;
       if (box.width && box.height) svg.setAttribute("viewBox", [box.x-pad,box.y-pad,box.width+2*pad,box.height+2*pad].join(" "));
+      delete svg.dataset.vb0; window.__fitRead && window.__fitRead();
     } catch (_) {} });
   } catch(e) { if (request === readingRequest) host.innerHTML = '<p>تعذّر تحميل الصفحة. تحقق من الاتصال.</p><button class="chip mushaf-retry" data-page-retry>إعادة المحاولة</button>'; }
 }
@@ -2632,14 +2634,43 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
   if (!bar || !btn) return;
   const ZOOM = [1, 1.15, 1.3, 1.5];
   let z = Math.max(0, ZOOM.indexOf(+store.get("readZoom", 1))), on = false;
-  const zoom = () => { $("#qReading").style.setProperty("--rz", ZOOM[z]); $("#readZoomOut").disabled = z === 0; $("#readZoomIn").disabled = z === ZOOM.length - 1; };
+  /* Dec 26 (his screenshot, page 77 cut at both sides): A+ used to make the page wider than the screen inside a centred
+     box, so the start and end of every line fell outside where nobody could scroll. Now the page always fits the width,
+     and A+/A- only trim the page's own blank margin (its drawn content box, never less), so every line stays whole. */
+  const PADS = [0.05, 0.03, 0.015, 0.004];
+  const fit = () => {
+    document.querySelectorAll("#qReading .mushaf-art").forEach(svg => {
+      if (svg.dataset.vb0 === undefined) svg.dataset.vb0 = svg.getAttribute("viewBox") || "";
+      if (!on) { if (svg.dataset.vb0) svg.setAttribute("viewBox", svg.dataset.vb0); return; }
+      try {
+        let b = svg.dataset.bb ? svg.dataset.bb.split(" ").map(Number) : null;
+        if (!b) { const r = svg.getBBox(); if (!r.width || !r.height) return; b = [r.x, r.y, r.width, r.height]; svg.dataset.bb = b.join(" "); }
+        const p = PADS[z] * b[2];
+        svg.setAttribute("viewBox", [b[0] - p, b[1] - p, b[2] + 2 * p, b[3] + 2 * p].map(v => v.toFixed(2)).join(" "));
+      } catch (_) {}
+    });
+  };
+  window.__fitRead = fit;
+  const zoom = () => { $("#readZoomOut").disabled = z === 0; $("#readZoomIn").disabled = z === PADS.length - 1; fit(); };
   const setNight = v => { root.classList.toggle("tahajjud", v && on); night.setAttribute("aria-pressed", String(!!v)); };
   const set = v => {
-    on = v; root.classList.toggle("read-focus", v); bar.hidden = !v;
+    on = v; root.classList.toggle("read-focus", v); bar.hidden = !v; fit(); wake();
     btn.setAttribute("aria-pressed", String(v));
     setNight(!!store.get("tahajjud", false));
     if (v) { $("#qReading").scrollIntoView({ block: "start" }); track("reading_mode", { on: 1 }); }
   };
+  /* The bar steps back while reading and comes back on any touch, scroll or key. */
+  let idle = 0;
+  function wake() { bar.classList.remove("rb-quiet"); clearTimeout(idle); if (on) idle = setTimeout(() => bar.classList.add("rb-quiet"), 3500); }
+  ["touchstart", "pointerdown", "keydown", "scroll"].forEach(ev => addEventListener(ev, () => { if (on) wake(); }, { passive: true }));
+  /* Swipe to turn the page (right = next, like a printed mushaf); the page arrows stay in the bar. */
+  { let tx = null, ty = 0;
+    pageHost.addEventListener("touchstart", e => { if (!on || e.touches.length > 1) { tx = null; return; } tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+    pageHost.addEventListener("touchend", e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) { const b = $(dx > 0 ? "#pageNext" : "#pagePrev"); if (b && !b.disabled) b.click(); } }, { passive: true }); }
+  const rbPrev = $("#readPrev"), rbNext = $("#readNext");
+  if (rbPrev) rbPrev.onclick = () => { const b = $("#pagePrev"); if (!b.disabled) b.click(); };
+  if (rbNext) rbNext.onclick = () => { const b = $("#pageNext"); if (!b.disabled) b.click(); };
   btn.onclick = () => set(!on);
   $("#readExit").onclick = () => { set(false); btn.focus({ preventScroll: true }); };
   $("#readZoomIn").onclick = () => { if (z < ZOOM.length - 1) { z++; store.set("readZoom", ZOOM[z]); zoom(); } };
