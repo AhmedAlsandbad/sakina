@@ -4559,3 +4559,4 @@ html body:has(main.seo) .tabs-bottom{background:var(--panel)!important;-webkit-b
 html body #v-quran .rec-shelf>.group-h,html body #v-quran #calmShelf>.group-h{font-family:var(--f-display2)!important}
 /* Imsakiya rows: weekday on one line and the date under it, on every row (Thursdays used to wrap alone). */
 html body #rmImsak .rm-dd .rm-wd,html body #rmImsak .rm-dd .rm-dm{display:block;white-space:nowrap}
+@media (max-width:359px){html body #rmImsak .rm-imk-t thead th{font-size:.6875rem;padding-inline:2px}html body #rmImsak .rm-imk-t td{padding-inline:2px;font-size:.8125rem}html body #rmImsak .rm-imk-t th:first-child{width:31%}html body #rmImsak .rm-imk-t tbody th{padding-inline-start:8px}}
