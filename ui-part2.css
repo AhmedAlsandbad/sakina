@@ -4206,3 +4206,6 @@ html body #onAir .oa-go{min-width:0!important;padding:0 14px!important;min-heigh
 @keyframes fbFlap{0%,8%,16%,24%{transform:scaleY(1)}4%,12%,20%{transform:scaleY(-.45)}24.1%,100%{transform:scaleY(.82)}}
 @keyframes bDoze{0%,70%,100%{transform:scaleY(1)}76%,90%{transform:scaleY(.15)}}
 @keyframes bLand{0%{opacity:0}100%{opacity:1}}
+/* the new flock and the three birds on the branch are the scene's birds now; the two thin far flocks drew across
+   the headline at sunset (Dec 26 check), so they stay out whenever the tree is drawn */
+html body .scene.has-land .scene-art .birds{display:none}

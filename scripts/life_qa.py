@@ -35,7 +35,7 @@ with sync_playwright() as p:
                     res[nm] = {"error": str(e)[:200]}
                 ctx.close()
     b.close()
-bad = [k for k, v in res.items() if v.get("error") or v.get("hits")]
+bad = [k for k, v in res.items() if v.get("error") or v.get("hits") or (k.startswith(("1100", "1705")) and not v.get("maxFlying"))]
 res["_bad"] = bad
 json.dump(res, open(f"{out}/life.json", "w"), indent=1, ensure_ascii=False)
 print("BAD", bad)

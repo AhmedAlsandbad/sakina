@@ -694,6 +694,8 @@
     var clear = function (x) { var y = 1e4; path.forEach(function (c) { var dx = Math.abs(c[0] - x); if (dx < rad) y = Math.min(y, c[1] - Math.sqrt(rad * rad - dx * dx)); }); return y; };
     land.setAttribute("viewBox", "0 0 " + w + " " + h); land.setAttribute("width", w); land.setAttribute("height", h);
     land.innerHTML = drawLand(w, h, hz, top, lb, tb, mx, clear);
+    /* a new drawing replaces the flock mid-flight: start the flight again on the new branch */
+    if (flying) { flying = false; sc.classList.remove("fl-on"); if (sc.classList.contains("tb-landing")) { sc.classList.remove("tb-landing"); homeDone = false; setTimeout(homeFlight, 60); } }
     /* Friday's incense burner stands on the hill beside the houses, clear of the tree and the times */
     sc.style.setProperty("--bkx", (EN ? w - (mx + 62) : mx + 62) + "px"); sc.style.setProperty("--bky", (hz + 12) + "px");
   }
@@ -736,12 +738,12 @@
   }
   /* flights: a loose flock of 3 to 5 crosses the sky from the tree's side now and then by day, in the band between
      the buttons and the path of the sun and moon, never over the title or the strip */
-  var flyT = 0, flying = false, homeDone = false;
+  var flyT = 0, flying = false, homeDone = false, flyId = 0;
   function flockEls() { return land ? Array.prototype.slice.call(land.querySelectorAll(".ln-flock .fl-b")) : []; }
   function bandY(x) { if (!GEO) return 0; var c = GEO.clear(x); return Math.max(GEO.top + 10, Math.min(GEO.top + 30, c - 16)); }
   function fly(path, n, done) {
     var els = flockEls(); if (!els.length || !GEO) return;
-    flying = true; sc.classList.add("fl-on");
+    flying = true; sc.classList.add("fl-on"); var id = ++flyId;
     var dur = path.dur || 9000;
     els.forEach(function (e, i) {
       if (i >= n) { e.style.opacity = "0"; return; }
@@ -749,7 +751,7 @@
       var kf = path.pts.map(function (p, k) { var dir = p[2] || 1; return { transform: "translate(" + (p[0] + ox).toFixed(1) + "px," + (p[1] + oy).toFixed(1) + "px) scale(" + (dir * sz).toFixed(2) + "," + sz.toFixed(2) + ")", opacity: k === 0 || k === path.pts.length - 1 ? (path.keepEnd && k ? 1 : 0) : 1 }; });
       e.style.opacity = "";
       var an = e.animate(kf, { duration: dur, delay: i * 260, easing: "cubic-bezier(.45,0,.55,1)", fill: "forwards" });
-      if (i === n - 1) an.onfinish = function () { flying = false; sc.classList.remove("fl-on"); els.forEach(function (x) { x.getAnimations().forEach(function (q) { q.cancel(); }); x.style.opacity = "0"; }); if (done) done(); };
+      if (i === n - 1) an.onfinish = function () { if (id !== flyId) return; flying = false; sc.classList.remove("fl-on"); els.forEach(function (x) { x.getAnimations().forEach(function (q) { q.cancel(); }); x.style.opacity = "0"; }); if (done) done(); };
     });
   }
   function acrossPath() {
