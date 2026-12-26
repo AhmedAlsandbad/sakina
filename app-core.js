@@ -205,6 +205,13 @@ function setMeta(it) {
      down; a deep link that plays during start-up must not trip on it. */
   let photo = "";
   try { const slug = it.rec != null && REC_PHOTOS[it.rec]; if (slug) photo = "/reciters/photos/" + slug + ".webp"; } catch (e) {}
+  /* Row 34 (Dec 26): items made without a reciter id (adhkar by العفاسي, the sleep wird, Friday's الكهف, a queue saved
+     before ids were kept) still get the reciter's photo, found by the reciter's name. */
+  if (!photo && it.sub) try {
+    const t = tight(it.sub), r = RECITERS.find(x => tight(x.name) === t);
+    const slug = (r && REC_PHOTOS[r.id]) || (PHOTO_BY_NAME && PHOTO_BY_NAME[t]);
+    if (slug) photo = "/reciters/photos/" + slug + ".webp";
+  } catch (e) {}
   const sh = $("#sheet"); if (photo) sh.dataset.photo = photo; else delete sh.dataset.photo;
   $("#capTitle").textContent = it.title;
   $("#capSub").textContent = it.sub;
@@ -2692,7 +2699,7 @@ async function loadTafsirText(surah, ayah) {
       text = (doc.body.textContent || "").replace(/\s+\n/g, "\n").trim();
     }
     if (request !== tafsirRequest) return;
-    out.textContent = text ? head + text : "هذا التفسير ليس فيه كلام عن هذه الآية بمفردها، جرّب الآية اللي قبلها أو تفسيرًا آخر.";
+    out.textContent = text ? (document.querySelector("#tafsirPanel .tp-ref") ? "" : head) + text : "هذا التفسير ليس فيه كلام عن هذه الآية بمفردها، جرّب الآية اللي قبلها أو تفسيرًا آخر.";
   } catch (_) { if (request === tafsirRequest) out.textContent = "تعذّر تحميل التفسير. تحقق من الاتصال وجرّب مرة أخرى."; }
 }
 async function showTafsir(surah, ayah, shape) {
@@ -2941,8 +2948,8 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
   bar.addEventListener("click", e => {
     const b = e.target.closest("[data-ab]"); if (!b || !sel) return;
     const k = b.dataset.ab, su = sel.s, ay = sel.a; track("ayah_bar", { act: k });
-    if (k === "tafsir") { closeBar(); openTafsirSheet(su, ay, "tafsir"); }
-    else if (k === "words") { closeBar(); openTafsirSheet(su, ay, "words"); }
+    if (k === "tafsir") { openTafsirSheet(su, ay, "tafsir"); closeBar(); }
+    else if (k === "words") { openTafsirSheet(su, ay, "words"); closeBar(); }
     else if (k === "ribbon") {
       let l = store.get("ayahMarks", []); if (!Array.isArray(l)) l = [];
       l = l.filter(x => !(x && x.k === "stop"));

@@ -4679,5 +4679,20 @@ html body #qReading .reading-controls #readFocus{grid-column:4;grid-row:1}
 @media (max-width:379px){html body #qReading .reading-controls #readFocus{width:44px;padding:0!important;justify-content:center}html body #qReading .reading-controls #readFocus>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 /* Mushaf full screen in Night (row 11): the page sits on the dark ground, so the drawn page is turned light on dark, as
    in Tahajjud but brighter; without this the black script vanished on the dark page. */
-:root[data-theme="dark"].read-focus:not(.tahajjud) #qReading .mushaf-art{filter:invert(.9) sepia(.28) brightness(.96)}
+/* (Dec 27) Night is one look in both views: the normal reading view's page turns dark too, as the «المظهر» choice says. */
+:root[data-theme="dark"]:not(.tahajjud) #qReading .mushaf-art{filter:invert(.9) sepia(.28) brightness(.96)}
+:root[data-theme="dark"]:not(.tahajjud):not(.read-focus) #qReading .mushaf-sheet{background:#1c1b18!important;border-color:#5a4d36!important;color:#e9e0cd}
+:root[data-theme="dark"]:not(.tahajjud):not(.read-focus) #qReading .mushaf-art-host{background:transparent!important}
 @media (min-width:700px){html body #qReading .reading-controls{grid-template-columns:minmax(0,360px) 44px 44px minmax(0,1fr)!important}html body #qReading .reading-controls #readFocus{justify-self:end}}
+
+/* Mushaf full screen, Dec 27 (coordinator's check): the page sits in the middle of the free height, so on tall phones the
+   bars fall in the empty margins; while the bars are up the page keeps clear of them (it moves and, on short screens,
+   shrinks), so no line of the Quran is ever under a bar. */
+html.read-focus{--mx-top:calc(env(safe-area-inset-top,0px) + 58px);--mx-bot:calc(env(safe-area-inset-bottom,0px) + 106px)}
+html.read-focus #qReading{display:flex!important;flex-direction:column}
+html.read-focus #qReading>.reading-layout{margin-block:auto!important;width:100%}
+html.read-focus.mx-ui #qReading{padding-top:var(--mx-top)!important;padding-bottom:var(--mx-bot)!important}
+html.read-focus.mx-ui #qReading .mushaf-art{max-height:calc(100dvh - var(--mx-top) - var(--mx-bot) - 12px)!important}
+@media (prefers-reduced-motion:no-preference){html.read-focus:not([data-motion="reduce"]) #qReading{transition:padding .32s cubic-bezier(.2,.8,.2,1)}}
+/* while the tafsir sheet is open in full screen, the page rises to the top so the chosen ayah stays in view above it */
+html.read-focus:has(#tafsirPanel.tafsir-open) #qReading>.reading-layout{margin-top:0!important}
