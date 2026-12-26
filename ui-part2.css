@@ -3629,3 +3629,6 @@ html body #capsule .info b,html body #capsule .info small{line-height:1.6;paddin
 html:not([data-player="playing"]) :is(.live-wave i,.continue-eq i,.mo-eq i){animation:none!important}
 
 #radList.no-anim .fav-row{animation:none}
+/* 226: the ayah card's time-of-day button takes its own row above the ayah buttons */
+html .ayah-day-acts>.ayah-mode-go{grid-column:1/-1}
+html .ayah-day-acts>.ayah-mode-go[hidden]{display:none!important}

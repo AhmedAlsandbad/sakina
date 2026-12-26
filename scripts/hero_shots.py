@@ -31,7 +31,7 @@ MEASURE = r"""() => {
     lines = { count: tops.length, lastLineWords: last, words: words.length }; }
   return { vw: innerWidth, header: R(q('header.top')), basm: R(q('.radio-basmala')), pill: R(q('#hubScene .scene-pill')), title: R(t), lines,
     acts: R(q('#hubScene .scene-acts')), btns: [...document.querySelectorAll('#hubScene .scene-acts .pill')].map(R), art: R(q('#hubScene svg')),
-    sun: R(q('#hubScene .sun')), next: R(q('#scNextTx')), prayers: R(q('#hubPrayers')), scene: R(q('#hubScene')), sky: q('#hubScene') && q('#hubScene').dataset.sky };
+    sun: R(q('#hubScene .sun')), next: R(q('#scNextTx')), prayers: R(q('#hubPrayers')), scene: R(q('#hubScene')), sky: q('#hubScene') && q('#hubScene').dataset.sky, ayahMode: q('#ayahDay') && q('#ayahDay').dataset.mode, ayahHead: (q('#ayahDayTitle')||{}).textContent, ayahGo: (q('.ayah-mode-go')||{}).textContent, ayahGoHidden: !!(q('.ayah-mode-go')||{}).hidden };
 }"""
 TIMES = {"fajr": "2026-12-27T05:20:00+04:00", "duha": "2026-12-27T09:31:00+04:00", "day": "2026-12-27T13:30:00+04:00",
          "asr": "2026-12-27T16:30:00+04:00", "maghrib": "2026-12-27T18:30:00+04:00", "isha": "2026-12-27T22:30:00+04:00",
