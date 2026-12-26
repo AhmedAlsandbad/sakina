@@ -24,6 +24,7 @@ jobs:
           case "$MSG" in *"[bqa]"*) python scripts/b_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
           case "$MSG" in *"[strip]"*) python scripts/strip_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
           case "$MSG" in *"[player]"*) python scripts/player_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
+          case "$MSG" in *"[upd]"*) python scripts/upd_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
           case "$MSG" in *"[ram]"*) python scripts/ram_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
           case "$MSG" in *"[mushaf]"*) python scripts/mushaf_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
           if [ -z "$DESIGN_ONLY" ]; then python scripts/hero_shots.py http://127.0.0.1:8000 out; python scripts/interaction_qa.py http://127.0.0.1:8000 out > out/interaction.log 2>&1 || true; fi
