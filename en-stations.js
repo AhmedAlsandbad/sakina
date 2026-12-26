@@ -41,8 +41,16 @@
       row.classList.toggle("is-on", !!on);
       btn.innerHTML = live ? IC.pause : IC.play;
       btn.setAttribute("aria-label", (live ? "Pause " : "Play ") + row.dataset.name);
-      row.querySelector(".enx-state").textContent = !on ? "" : audio.error ? "Could not connect, try again" : audio.paused ? "Paused" : audio.readyState < 3 ? "Connecting…" : "Live now";
+      row.querySelector(".enx-state").textContent = !on ? kindOf(row.dataset.name) : audio.error ? "Could not connect, try again" : audio.paused ? "Paused" : audio.readyState < 3 ? "Connecting…" : "Live now";
     });
+  }
+  /* audit A9: not every station is a reciter radio; each row says what it plays */
+  function kindOf(n) {
+    return /bukhari|muslim|hadith|sunnah|riyad|nawawi/i.test(n) ? "Hadith"
+      : /adhkar|athkar|azkar|dhikr|dua|supplicat|morning|evening|ruqy/i.test(n) ? "Adhkar and duas"
+      : /seerah|sira|stories|lesson|lecture|talk|biograph/i.test(n) ? "Talks"
+      : /translation/i.test(n) ? "Quran with translation"
+      : "Reciter radio · Hafs";
   }
   function render() {
     const term = (q.value || "").trim().toLowerCase();

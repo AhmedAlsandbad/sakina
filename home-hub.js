@@ -266,7 +266,10 @@
       var cnt = b && b.querySelector(".st-count"), txt = cnt && !cnt.hidden ? cnt.textContent.replace(/^\s*·\s*/, "") : "";
       var oc = air.querySelector(".oa-count"); oc.hidden = !txt; oc.textContent = txt;
       air.querySelector(".oa-sub").textContent = on ? "بث مباشر الآن" : cued ? "جاهزة، اضغط استمع" : "اسحب المؤشر واختار المحطة";
-      var go = air.querySelector(".oa-go"); go.textContent = on ? "إيقاف" : "استمع مباشرًا"; go.setAttribute("aria-pressed", String(!!on));
+      /* audit A5: after a failed station the button says what the message asks for */
+      var err = ci.state === "error" && ck === "st:" + stOf(card);
+      if (err) air.querySelector(".oa-sub").textContent = "انقطع البث مؤقتًا";
+      var go = air.querySelector(".oa-go"); go.textContent = on ? "إيقاف" : err ? "إعادة المحاولة" : "استمع مباشرًا"; go.setAttribute("aria-pressed", String(!!on));
     }
     air.querySelector(".oa-go").addEventListener("click", function () {
       var on = playing(), ci = app.info(), ck = ci.item && ci.item.key || "", cued = !on && !userTuned && ck.indexOf("st:") === 0 ? ck.slice(3) : "", card = (on || cued) ? row.querySelector('[data-st="' + (on || cued) + '"]') : focusCard && focusCard.querySelector("[data-st]");

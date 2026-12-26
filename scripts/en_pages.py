@@ -891,7 +891,7 @@ def en_hub_css() -> str:
 # The full station list (reciter radios and more), filled at runtime by en-stations.js.
 ALL_STATIONS = ('<section class="box enx" id="enAllStations" aria-labelledby="enxTitle"><div class="enx-head">'
                 '<h2 id="enxTitle">All Quran stations</h2><span class="enx-count"></span></div>'
-                '<p class="enx-sub">Reciter radios that play around the clock, Hafs narration only.</p>'
+                '<p class="enx-sub">Stations that play around the clock: reciter radios (Hafs narration only), plus adhkar and hadith stations such as Sahih al-Bukhari and Sahih Muslim. Each row says which kind it is.</p>'
                 '<input class="enx-q" type="search" placeholder="Search a reciter or station" aria-label="Search the stations">'
                 '<p class="enx-note">Loading the stations…</p><ul class="enx-list" aria-busy="true">' + '<li class="enx-sk" aria-hidden="true"></li>' * 6 + '</ul>'
                 '<button type="button" class="enx-more" hidden>Show more stations</button></section>\n')
