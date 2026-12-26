@@ -44,12 +44,23 @@
   if (!CITIES[key]) key = "dubai";
   let timings = null, timer = 0, hijri = null;
 
+  /* Row 22 (his notes, Dec 26): today's times show once. The page carries printed cards for Dubai, Cairo and Riyadh;
+     the picker shows the chosen city's card when there is one, and the live times only for the other cities. */
+  function syncCards() {
+    const sec = picker && picker.closest(".rm-times"); if (!sec) return;
+    const card = sec.querySelector(`.rm-city-card[data-city="${key}"]`);
+    sec.classList.toggle("rm-one", !!card);
+    sec.querySelectorAll(".rm-city-card").forEach(c => c.classList.toggle("on", c === card));
+  }
   if (picker) {
     picker.innerHTML = Object.keys(CITIES).map(k => `<option value="${k}">${EN ? CITIES[k].nameEn : CITIES[k].name}</option>`).join("");
     picker.value = key;
+    picker.closest(".rm-times") && picker.closest(".rm-times").classList.add("rm-js");
+    syncCards();
     picker.addEventListener("change", () => {
       key = picker.value; store.set("ramadanCity", key);
       track("ramadan_city", { city: key });
+      syncCards();
       loadTimes();
     });
   }
