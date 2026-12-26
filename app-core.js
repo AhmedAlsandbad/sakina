@@ -209,7 +209,8 @@ function setMeta(it) {
      before ids were kept) still get the reciter's photo, found by the reciter's name. */
   if (!photo && it.sub) try {
     const t = tight(it.sub), r = RECITERS.find(x => tight(x.name) === t);
-    const slug = (r && REC_PHOTOS[r.id]) || (PHOTO_BY_NAME && PHOTO_BY_NAME[t]);
+    if (!PHOTO_BY_NAME) PHOTO_BY_NAME = Object.fromEntries(PHOTO_BY_NAME_LIST.map(([n, f]) => [tight(n), f]));
+    const slug = (r && REC_PHOTOS[r.id]) || PHOTO_BY_NAME[t];
     if (slug) photo = "/reciters/photos/" + slug + ".webp";
   } catch (e) {}
   const sh = $("#sheet"); if (photo) sh.dataset.photo = photo; else delete sh.dataset.photo;
@@ -3814,10 +3815,15 @@ document.addEventListener("click", e => {
 /* Player tools (Dec 27): the tools bar knows how many tools show, so five sit in one row and no tool is ever left alone
    on a row of its own (CSS reads data-n). */
 (() => {
-  const bar = document.querySelector("#sheet .sk-actions"); if (!bar) return;
-  let t = 0;
-  const set = () => { t = 0; const n = [...bar.children].filter(e => !e.hidden && getComputedStyle(e).display !== "none").length; if (bar.dataset.n !== String(n)) bar.dataset.n = n; };
-  new MutationObserver(() => { if (!t) t = requestAnimationFrame(set); }).observe(bar, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class", "style"] });
-  const sh = document.getElementById("sheet"); if (sh) new MutationObserver(() => { if (!t) t = requestAnimationFrame(set); }).observe(sh, { attributes: true, attributeFilter: ["hidden", "data-kind", "class"] });
-  set();
+  const sheetEl = document.getElementById("sheet"); if (!sheetEl) return;
+  let bar = null, t = 0;
+  const attach = () => {
+    bar = sheetEl.querySelector(".sk-actions"); if (!bar || bar.dataset.nWatch) return !!bar; bar.dataset.nWatch = "1";
+    new MutationObserver(() => { if (!t) t = requestAnimationFrame(set); }).observe(bar, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class", "style"] });
+    set(); return true;
+  };
+  const set = () => { t = 0; if (!bar && !attach()) return; const n = [...bar.children].filter(e => !e.hidden && getComputedStyle(e).display !== "none").length; if (bar.dataset.n !== String(n)) bar.dataset.n = n; };
+  /* the tools bar is built later (ui-refresh.js), so watch the sheet until it appears, and its state after that */
+  new MutationObserver(() => { if (!bar) attach(); if (!t) t = requestAnimationFrame(set); }).observe(sheetEl, { childList: true, subtree: !bar, attributes: true, attributeFilter: ["hidden", "data-kind", "class"] });
+  attach();
 })();

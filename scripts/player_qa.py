@@ -41,6 +41,11 @@ with sync_playwright() as p:
                     res[key + "-rows"] = pg.evaluate("""() => { const bar = document.querySelector('#sheet .sk-actions'); const t = [...bar.children].filter(e => !e.hidden && getComputedStyle(e).display !== 'none'); const r = bar.getBoundingClientRect(); const rows = {};
                       t.forEach(e => { const b = e.getBoundingClientRect(); const k = Math.round(b.top); (rows[k] = rows[k] || []).push(b); });
                       return Object.values(rows).map(l => Math.round(((Math.min(...l.map(b => b.left)) + Math.max(...l.map(b => b.right))) / 2) - (r.left + r.right) / 2)); }""")
+                    if it is ITEM and th == "light":
+                        pg.evaluate("() => { const t = [...document.querySelectorAll('#sheet .sk-actions > *')].filter(e => !e.hidden); t.slice(-2).forEach(e => e.hidden = true); }"); pg.wait_for_timeout(500)
+                        res[key + "-five"] = pg.evaluate("() => { const b = document.querySelector('#sheet .sk-actions'); const tops = new Set([...b.children].filter(e => !e.hidden).map(e => Math.round(e.getBoundingClientRect().top))); return { n: b.dataset.n, rows: tops.size }; }")
+                        pg.screenshot(path=f"{out}/player-five-{key}.png")
+                        pg.evaluate("() => document.querySelectorAll('#sheet .sk-actions > [hidden]').forEach(e => e.hidden = false)"); pg.wait_for_timeout(300)
                     pg.evaluate("() => { const s = document.getElementById('sheet'); if (s) s.scrollTop = s.scrollHeight; }"); pg.wait_for_timeout(300)
                     pg.screenshot(path=f"{out}/player-bottom-{key}.png")
                     pg.evaluate("() => { const s = document.getElementById('sheet'); if (s) s.scrollTop = 0; }"); pg.wait_for_timeout(200)
