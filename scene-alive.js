@@ -349,10 +349,12 @@
        evening adhkar, a short recitation, the memory quiz, the ruqyah, the sleep adhkar or Quran before sleep, al-Kahf on
        Friday, the khatma plan at midday in Ramadan. It alternates by day and holds still within a slot. */
     if (!window.sakinaHourPick) return;
+    if (!hp || !hp.dataset.now || times().Maghrib == null) return; /* wait for the city's own times; the button stays blank until then */
     var pk = window.sakinaHourPick(times(), nowMin(), EN, new Date());
     if (a.getAttribute("href") !== pk.href) a.setAttribute("href", pk.href);
     var sv = a.querySelector("svg"); if (sv && sv.dataset.k !== pk.k) { sv.dataset.k = pk.k; sv.innerHTML = pk.icon; }
     setLabel(a, pk.label, "");
+    a.classList.remove("pk-wait");
   }
   function setLabel(a, label, aria) {
     var tn = null; a.childNodes.forEach(function (c) { if (c.nodeType === 3 && c.textContent.trim()) tn = c; });

@@ -396,7 +396,7 @@
         hits = runSearch(q);
         syncEmpty();
         status.textContent = hits.length ? (hits.length === 1 ? "آية واحدة" : ard(hits.length) + " آية") + " فيها «" + q + "»"
-          : "لم نجد نتائج لـ«" + q + "». جرّب كلمة أقصر أو اكتبها بلا همزات وتشكيل.";
+          : "مفيش نتايج لـ«" + q + "». جرّب كلمة أقصر أو اكتبها من غير همزات وتشكيل.";
         render(30);
         track("ayah_search", { query: q.slice(0, 40), results: hits.length });
       }).catch(function () { status.textContent = "تعذّر تحميل نص القرآن. تحقّق من الاتصال وحاول مرة أخرى."; lastQ = ""; });
