@@ -330,7 +330,9 @@
       air.classList.toggle("has-prog", !!pg);
       if (pg) {
         air.querySelector(".oa-title").textContent = pg.t;
-        air.querySelector(".oa-sub").textContent = (full || nameOf(card)) + " · حتى " + hm(pg.e);
+        var sub = air.querySelector(".oa-sub"), till = document.createElement("span");
+        till.className = "oa-till"; till.textContent = "حتى " + hm(pg.e);
+        sub.textContent = (full || nameOf(card)) + " · "; sub.appendChild(till);
       }
       var go = air.querySelector(".oa-go"); go.textContent = live ? "إيقاف" : load ? "إلغاء" : err ? "إعادة المحاولة" : paused ? "كمّل" : "استمع مباشرًا"; go.setAttribute("aria-pressed", String(live || load));
     }

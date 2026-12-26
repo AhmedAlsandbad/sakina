@@ -4570,3 +4570,4 @@ html body #v-quran .rec-cell>.rec-card>small{margin-top:2px!important}
 /* «على الهواء» on narrow phones (row 9): the listen button goes under the text at full width, so the programme and the
    station keep a readable line length. */
 @media (max-width:379px){html body #onAir{flex-wrap:wrap}html body #onAir .oa-copy{flex:1 1 0;min-width:0}html body #onAir .oa-go{flex:1 0 100%;order:9}}
+html body #onAir .oa-till{white-space:nowrap}
