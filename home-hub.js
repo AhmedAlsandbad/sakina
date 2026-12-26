@@ -289,6 +289,22 @@
     function nameOf(c) { var h = c && c.querySelector("h3"); return h ? h.textContent.trim() : ""; }
     function stOf(c) { var b = c && c.querySelector("[data-st]"); return b ? b.dataset.st : ""; }
     function playing() { var i = app.info(); var k = i.item && i.item.key || ""; return k.indexOf("st:") === 0 && i.playing ? k.slice(3) : ""; }
+    /* Row 9 (Dec 26): what the station is playing now, from the station's own published schedule. Cairo
+       (misrquran.gov.eg) and Riyadh (Saudi Radio+) publish one; Abu Dhabi's official page lists the whole day as one
+       block, so it shows the station only. data/schedules.json is refreshed a few times a day by a job. The card
+       then reads programme first, then the station. */
+    var SCHED = null;
+    function loadSched() {
+      fetch("/data/schedules.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { if (j && j.stations) { SCHED = j.stations; ask(); } }).catch(function () {});
+    }
+    function nowProg(st) {
+      var l = SCHED && SCHED[st], t = Date.now() / 1000; if (!l) return null;
+      for (var i = 0; i < l.length; i++) if (l[i].s <= t && t < l[i].e) return l[i];
+      return null;
+    }
+    function hm(sec) { try { return new Date(sec * 1000).toLocaleTimeString("ar-EG", { hour: "numeric", minute: "2-digit" }); } catch (e) { return ""; } }
+    setTimeout(loadSched, 1200); setInterval(loadSched, 30 * 60000); setInterval(function () { if (SCHED) ask(); }, 60000);
     function paintAir() {
       var on = playing(), ci = app.info(), ck = ci.item && ci.item.key || "", cued = !on && ck.indexOf("st:") === 0 && !userTuned ? ck.slice(3) : "";
       /* a station opened from a link is shown here as ready, not the first station on the dial */
@@ -310,6 +326,14 @@
       air.querySelector(".oa-state").textContent = { live: "على الهواء الآن", loading: "جارٍ الاتصال…", error: "انقطع البث", paused: "متوقفة مؤقتًا", idle: cued ? "جاهزة للتشغيل" : "المحطة المختارة" }[state];
       oc.hidden = !txt || state !== "live";
       air.querySelector(".oa-sub").textContent = { live: "تسمعها الآن بثًا مباشرًا", loading: "بنوصّل بالبث، لحظات", error: "تعذّر الوصول للبث، جرّب تاني", paused: "اضغط «كمّل» علشان ترجع للبث", idle: "اضغط «استمع» علشان تشغّلها" }[state];
+      var pg = nowProg(stOf(card));
+      air.classList.toggle("has-prog", !!pg);
+      if (pg) {
+        air.querySelector(".oa-title").textContent = pg.t;
+        var sub = air.querySelector(".oa-sub"), till = document.createElement("span");
+        till.className = "oa-till"; till.textContent = "حتى " + hm(pg.e);
+        sub.textContent = (full || nameOf(card)) + " · "; sub.appendChild(till);
+      }
       var go = air.querySelector(".oa-go"); go.textContent = live ? "إيقاف" : load ? "إلغاء" : err ? "إعادة المحاولة" : paused ? "كمّل" : "استمع مباشرًا"; go.setAttribute("aria-pressed", String(live || load));
     }
     air.querySelector(".oa-go").addEventListener("click", function () {
