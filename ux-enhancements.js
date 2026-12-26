@@ -129,9 +129,9 @@
     const playing = mine && now.playing;
     card.querySelector("b").textContent = item.title || "التلاوة الأخيرة";
     card.classList.toggle("playing", playing);
-    card.querySelector("small").textContent = "";
-    card.querySelector(".sakina-continue-copy span").textContent = (playing ? "يُشغَّل الآن" : "استماع") + (item.sub ? " · " + item.sub : "") +
-      (playing ? " · وصلت إلى " : " · من ") + at;
+    card.querySelector("small").textContent = playing ? "يُشغَّل الآن" : "استماع";
+    card.querySelector(".sakina-continue-copy span").textContent = (item.sub ? item.sub + " · " : "") +
+      (playing ? "وصلت إلى " : "من ") + at;
     const btn = card.querySelector("button");
     btn.textContent = playing ? "إيقاف" : "متابعة";
     btn.setAttribute("aria-pressed", String(playing));

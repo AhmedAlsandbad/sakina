@@ -1051,7 +1051,9 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
         main_html = add_quran_find(main_html, page["path"], en)
         main_html = fix_reciter_count(main_html, en)
     return ("\n".join(head) + "\n" + assets + extra + "</head>\n"
-            f'<body class="seo-page"{page.get("body_attrs", "")}>\n' + header + main_html
+            f'<body class="seo-page"{page.get("body_attrs", "")}>\n'
+            + (f'<a class="skip-link" href="#main">{"Skip to content" if en else "تخطَّ إلى المحتوى"}</a>\n' if 'id="main"' in main_html and "skip-link" not in header else "")
+            + header + main_html
             + footer + tail + "</body>\n</html>\n")
 
 

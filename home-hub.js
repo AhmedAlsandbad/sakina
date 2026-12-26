@@ -86,8 +86,8 @@
     rr.href = byRib ? "/surahs/" + (rib.slug || SLUGS[rib.s - 1]) + "/#ayah-" + rib.a : "/?quran=read#quran"; if (byRib) rr.dataset.rib = "1"; try { localStorage.setItem("sakina:readAt", JSON.stringify({ s: last.s, a: last.a })); } catch (e) {}
     var title = rr.querySelector(".rr-title"), meta = rr.querySelector(".rr-meta"), bar = rr.querySelector(".rr-bar i");
     if (title) title.innerHTML = 'سورة ' + esc(NAMES[last.s - 1]);
-    var kick = rr.querySelector(".rr-kicker"); if (kick) kick.textContent = "كمّل القراءة";
-    if (meta) meta.textContent = (byRib ? 'قراءة · من الشريطة، الآية ' : 'قراءة · من الآية ') + ard(last.a);
+    var kick = rr.querySelector(".rr-kicker"); if (kick) kick.textContent = byRib ? "قراءة · من الشريطة" : "قراءة";
+    if (meta) meta.textContent = 'من الآية ' + ard(last.a);
     if (bar) bar.style.width = (last.s / 114 * 100).toFixed(1) + "%";
     rr.setAttribute("aria-label", "كمّل سورة " + NAMES[last.s - 1] + " من الآية " + ard(last.a));
     rr.hidden = false;

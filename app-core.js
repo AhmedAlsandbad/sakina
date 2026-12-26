@@ -1731,9 +1731,11 @@ function quickPlayReciter(id, source) {
   track("reciter_play_card", { reciter: r.name, source: source || "card" });
   playSura(n);
 }
+/* row 33: Arabic counts agree with the number: سورة واحدة, سورتان, ٣ to ١٠ سور, ١١ and up سورة */
+const surahCount = n => n === 1 ? "سورة واحدة" : n === 2 ? "سورتان" : n % 100 >= 3 && n % 100 <= 10 ? `${ard(n)} سور` : `${ard(n)} سورة`;
 const surahSub = r => {
   const surahs = Math.max(...r.moshaf.map(m => m.list.length));
-  return `${ard(surahs)} سورة${r.moshaf.some(m => m.type === "تلاوات مختارة") ? " · مختارة" : ""}`;
+  return `${surahCount(surahs)}${r.moshaf.some(m => m.type === "تلاوات مختارة") ? " · مختارة" : ""}`;
 };
 /* Shelves hide while searching or filtering favorites, exactly like the
    calm-voices shelf always has: search results are the whole catalogue. */
@@ -2098,7 +2100,7 @@ function openReciter(id, moshafId, fromPop) {
 }
 function renderSuras() {
   const m = curMoshaf, q = norm($("#suraSearch").value);
-  $("#recMeta").textContent = `${m.rw}${m.type ? " · " + m.type : ""} · ${ard(m.list.length)} سورة`;
+  $("#recMeta").textContent = `${m.rw}${m.type ? " · " + m.type : ""} · ${surahCount(m.list.length)}`;
   $("#playFrom1").dataset.idleLabel = m.list[0] === 1 ? "تشغيل من الفاتحة" : "تشغيل من سورة " + (SUWAR[m.list[0]] || ard(m.list[0]));
   $("#playFrom1").textContent = $("#playFrom1").dataset.idleLabel;
   const list = m.list.filter(n => !q || norm(SUWAR[n]).includes(q) || String(n) === q.replace(/[٠-٩]/g, d => AR.indexOf(d)));
@@ -3367,14 +3369,14 @@ window.sakinaApp = {
 { let toolsOn = false;
   const loadTools = () => { if (toolsOn) return; toolsOn = true;
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=fe898340"; document.head.appendChild(l);
-    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=03cf97a8"; t.async = true; document.head.appendChild(t); };
+    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=9d5cdf9f"; t.async = true; document.head.appendChild(t); };
   const onHome = !location.hash || location.hash === "#radio";
   if (!onHome) loadTools();
   else { (window.requestIdleCallback || (f => setTimeout(f, 2500)))(loadTools, { timeout: 4000 });
     addEventListener("hashchange", loadTools, { once: true });
     ["pointerdown", "keydown"].forEach(ev => addEventListener(ev, loadTools, { once: true, passive: true })); } }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=0d026ca5"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=64752b1b"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=b132436d"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */

@@ -40,6 +40,10 @@ with sync_playwright() as p:
                 if g and g.is_visible() and w != 390: g.scroll_into_view_if_needed(); pg.wait_for_timeout(300); g.screenshot(path=f"{out}/kc-{nm}.png")
                 t = pg.query_selector(".discover-tools")
                 if t and t.is_visible() and w == 375: t.scroll_into_view_if_needed(); pg.wait_for_timeout(300); t.screenshot(path=f"{out}/tiles-{nm}.png")
+                tu = pg.query_selector("#tuner")
+                if tu and w != 390: tu.scroll_into_view_if_needed(); pg.wait_for_timeout(400); tu.screenshot(path=f"{out}/tuner-{nm}.png")
+                st = pg.query_selector("#stations")
+                if st and w == 375: st.scroll_into_view_if_needed(); pg.wait_for_timeout(400); pg.screenshot(path=f"{out}/stations-{nm}.png")
                 a = pg.query_selector("#onAir")
                 if a and w != 390:
                     a.scroll_into_view_if_needed(); pg.wait_for_timeout(300); a.screenshot(path=f"{out}/air-idle-{nm}.png")
@@ -72,7 +76,7 @@ with sync_playwright() as p:
         res["bell"] = {"before": before, "after": after, "otherTab": after2}
         pg.goto(base + "/#quran", wait_until="load"); pg.wait_for_timeout(3500)
         pg.evaluate("() => { const q = document.getElementById('qListen'); if (q) q.click(); }"); pg.wait_for_timeout(800)
-        pg.evaluate("() => { const c = document.querySelector('#v-quran .rec-cell>.rec-card'); if (c) { const id = c.dataset.playRec; openReciter && openReciter(+id || id); } }"); pg.wait_for_timeout(1500)
+        pg.evaluate("() => { const c = document.querySelector('#v-quran .rec-cell .rec-open'); if (c) c.click(); }"); pg.wait_for_timeout(1500)
         out24 = {}
         for q in ("عبدالعزيز سحيم", "الكهف الحصري", "الكهف"):
             pg.fill("#suraSearch", q); pg.wait_for_timeout(600)
