@@ -3896,7 +3896,6 @@ html.read-focus .read-bar .rb-btn{min-width:36px;height:36px;padding:0 10px}
 .read-bar.rb-quiet{opacity:0;pointer-events:none;transform:translate(-50%,-12px)!important}
 @media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .read-bar{transition:opacity .35s ease,transform .35s ease}}
 @media (max-width:374px){html.read-focus .read-bar .rb-btn{padding:0 7px;min-width:32px}html.read-focus .read-bar .rb-page{padding:0 4px}}
-html.read-focus #v-quran>*:not(#qReading),html.read-focus #qReading>*:not(.reading-layout):not(#readBar){display:none!important}
 
 /* «اقرأ واستمع» listening tab (Dec 26, his iPhone screenshots) */
 /* reciter photos fill their arch (no square photo with a cream gap inside it), faces as framed */
