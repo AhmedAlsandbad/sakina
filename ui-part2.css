@@ -4159,3 +4159,5 @@ html body #v-radio>.sk-rule+*{margin-top:0!important}
 html body #onAir .oa-go{min-width:0!important;padding:0 14px!important;min-height:44px!important;font-size:.875rem!important;white-space:nowrap}
 html body #v-radio>#tuner,html body #v-radio>#tuner:has(.tuner-names){margin-bottom:calc(-1 * var(--sp-group))!important}
 html body #v-radio>#ramadanHome:not([hidden]){margin-bottom:0!important}
+html body #hubYou #qdaysCard .qd-txt{flex-direction:row!important;flex-wrap:nowrap!important}
+html body #hubYou #qdaysCard .qd-txt>*{display:inline!important;margin:0!important}
