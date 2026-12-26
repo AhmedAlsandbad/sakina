@@ -57,10 +57,10 @@ function copy(lang: string, kind: string, o: any = {}) {
     : { title: `سكينة قرآن · صلاة ${o.n}`, body: o.lead ? `متبقي ${ard(o.lead)} دقائق على صلاة ${o.n} في ${o.city}.` : `حان الآن وقت صلاة ${o.n} في ${o.city}.`, url: "/#prayer" }; }
   if (kind === "morning") return en
     ? { title: "Sakina · Morning adhkar", body: "It's time for the morning adhkar. Start your day remembering Allah.", url: "/en/adhkar/morning/" }
-    : { title: "سكينة قرآن · أذكار الصباح", body: "حان وقت أذكار الصباح. ابدأ يومك بذكر الله.", url: "/#adhkar" };
+    : { title: "سكينة قرآن · أذكار الصباح", body: "حان وقت أذكار الصباح. ابدأ يومك بذكر الله.", url: "/?period=morning#adhkar" };
   if (kind === "evening") return en
     ? { title: "Sakina · Evening adhkar", body: "It's time for the evening adhkar. Open Sakina and finish your adhkar.", url: "/en/adhkar/evening/" }
-    : { title: "سكينة قرآن · أذكار المساء", body: "حان وقت أذكار المساء. افتح سكينة وأكمل أذكارك.", url: "/#adhkar" };
+    : { title: "سكينة قرآن · أذكار المساء", body: "حان وقت أذكار المساء. افتح سكينة وأكمل أذكارك.", url: "/?period=evening#adhkar" };
   if (kind === "wird") return en
     ? { title: "Sakina · Your daily wird", body: "It's time for today's Quran wird. Open your weekly plan and read today's portion.", url: "/en/weekly-wird/" }
     : { title: "سكينة قرآن · وردك اليومي", body: "حان وقت وردك اليومي من القرآن. افتح خطتك الأسبوعية واقرأ ورد اليوم.", url: "/weekly-wird/" };
@@ -167,7 +167,8 @@ function dueEvents(row: any, city: City, day: string, t: any, now: number) {
   for (const prayer of PRAYERS) {
     if (!prefs.prayers?.[prayer.k]) continue; const hm = cleanTime(t?.[prayer.k]); if (!hm) continue;
     const at = zonedEpoch(day, hm, city.tz) - lead * 60000; const delta = now - at;
-    if (delta >= lower && delta < upper) events.push({ key: `prayer:${prayer.k}:${day}:${lead}`, ...copy(lang, "prayer", { k: prayer.k, n: prayer.n, lead, city: city.name, cityEn: city.city }), lang, tag: `sakina-prayer-${prayer.k}-${day}`, timestamp: at });
+    if (delta >= lower && delta < upper) events.push({ key: `prayer:${prayer.k}:${day}:${lead}`, ...copy(lang, "prayer", { k: prayer.k, n: prayer.n, lead, city: city.name, cityEn: city.city }), lang, tag: `sakina-prayer-${prayer.k}-${day}`, timestamp: at, rank: lead ? 2 : 1,
+      prayer: { at: zonedEpoch(day, hm, city.tz), lead, n: lang === "en" ? (PRAYER_EN[prayer.k] || prayer.k) : prayer.n, city: lang === "en" ? city.city : city.name } });
   }
   const adhkar = prefs.adhkar || {};
   for (const [kind, fallback] of [["morning", "07:00"], ["evening", "18:00"]] as const) {
@@ -236,7 +237,7 @@ Deno.serve(async (req: Request) => {
     for (const event of events) {
       const { error: reserveErr } = await db.from("push_reminder_deliveries").insert({ subscription_id: sub.id, reminder_key: event.key, status: "reserved" });
       if (reserveErr) { if (reserveErr.code === "23505") continue; console.error("reserve", reserveErr.code, reserveErr.message); continue; }
-      const payload = JSON.stringify({ title: event.title, body: event.body, url: event.url, tag: event.tag, lang: event.lang, timestamp: event.timestamp, icon: "/icon-192.png", badge: "/icon-192.png", ...(event.actions ? { actions: event.actions } : {}), ...(event.data ? { data: event.data } : {}) });
+      const payload = JSON.stringify({ title: event.title, body: event.body, url: event.url, tag: event.tag, lang: event.lang, timestamp: event.timestamp, rank: event.rank || (/^sakina-adhkar/.test(event.tag || "") ? 3 : /^sakina-(wird|kahf)/.test(event.tag || "") ? 4 : 5), prayer: event.prayer || undefined, icon: "/icon-192.png", badge: "/icon-192.png", ...(event.actions ? { actions: event.actions } : {}), ...(event.data ? { data: event.data } : {}) });
       try {
         await webpush.sendNotification({ endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } }, payload, { TTL: 300, urgency: "normal" });
         await db.from("push_reminder_deliveries").update({ status: "sent", sent_at: new Date().toISOString(), error_text: null }).eq("subscription_id", sub.id).eq("reminder_key", event.key);

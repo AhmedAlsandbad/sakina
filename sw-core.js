@@ -1,5 +1,5 @@
 // Sakina Quran service worker: app shell, Web Push and reminder checks.
-const V = "sakina-88e0713d";
+const V = "sakina-204a9528";
 // Runtime and font caches keep their names across releases so a deploy does not wipe them.
 const RT = "sakina-rt";
 const RT_MAX = 150;
@@ -18,8 +18,8 @@ const SHELL = [
   "/seo.bundle.css?v=c09551d1",
   "/ui-part2.css?v=37ca1d2b",
   "/data.js?v=6f34d5f1",
-  "/app.js?v=45c1f522",
-  "/app-core.js?v=bd114fd3",
+  "/app.js?v=f631631d",
+  "/app-core.js?v=6f890918",
   "/app-loader.js?v=4f0de0f1",
   "/seo.js?v=c534ab2d",
   "/seo-core.js?v=548b5258",
@@ -194,9 +194,18 @@ self.addEventListener("push", event => {
     dir: data.lang === "en" ? "ltr" : "rtl",
     lang: data.lang === "en" ? "en" : "ar",
     timestamp: data.timestamp || Date.now(),
-    data: { url: data.url || "/", ...(data.data || {}) },
+    data: { url: data.url || "/", rank: data.rank || 5, ...(data.data || {}) },
     actions: Array.isArray(data.actions) ? data.actions.slice(0, 2) : []
   };
+  /* a prayer push is re-worded when it arrives (audit 202): a late delivery never says "minutes left" after the time began */
+  if (data.prayer && data.prayer.at) {
+    const pr = data.prayer, en = data.lang === "en", now = Date.now();
+    const ev = { at: data.timestamp || now, prayerAt: pr.at, lead: Number(pr.lead || 0), pn: pr.n, cityName: pr.city, body: options.body };
+    const r = prayerTextNow(ev, now, en);
+    if (r) options.body = r.body;
+    else { const ago = Math.max(0, Math.floor((now - pr.at) / 60000));
+      options.body = en ? `${pr.n} prayer time began${ago > 1 ? " " + ago + " minutes ago" : ""} in ${pr.city}.` : `دخل وقت صلاة ${pr.n} في ${pr.city}${ago > 1 ? " منذ " + ard(ago) + (ago <= 10 ? " دقائق" : " دقيقة") : ""}.`; }
+  }
   // A push must always show something, so it is never held back; during the quiet
   // period it shows silently instead.
   event.waitUntil(calmShow(title, options, "push"));
@@ -251,10 +260,14 @@ async function calmShow(title, options, kind) {
   if (quiet && kind === "soft") return { deferredUntil: quietUntil };
   let open = [];
   try { open = await self.registration.getNotifications(); } catch (e) {}
-  if (open.length) {
+  /* priority (audit 208): 1 prayer time, 2 before the prayer, 3 morning/evening adhkar, 4 wird and Kahf,
+     5 anything else. A new notification closes only open ones of the same or a lower priority. */
+  const rank = (options.data && options.data.rank) || 5;
+  const toClose = open.filter(n => ((n.data && n.data.rank) || 5) >= rank);
+  if (toClose.length) {
     state.replacedAt = now;
     await putJson(STATE_URL, state);
-    open.forEach(n => n.close());
+    toClose.forEach(n => n.close());
   }
   await self.registration.showNotification(title, { ...options, silent: quiet || !!options.silent });
   return { shown: true };
@@ -434,12 +447,35 @@ async function showReminder(event) {
     dir: event.lang === "en" ? "ltr" : "rtl",
     lang: event.lang === "en" ? "en" : "ar",
     timestamp: event.at,
-    data: { url: event.url, ...(event.data || {}) },
+    data: { url: event.url, rank: event.rank || 5, ...(event.data || {}) },
     actions: Array.isArray(event.actions) ? event.actions.slice(0, 2) : []
   }, event.kind || "soft");
   // A held-back reminder is not marked as fired, so the next check can still show it.
   if (result.shown) await markReminderFired(event.id, await reminderState());
   return result;
+}
+/* Prayer alerts are worded when they are shown, not when they were planned (audit 202): a wake-up that
+   comes late never says "10 minutes left" after the prayer began. Before-prayer alerts are dropped once
+   the prayer time has come; the prayer-time alert is shown for 15 minutes, and after 2 minutes it says
+   how long ago the time began instead of "now". */
+const PRAYER_LATE_MS = 15 * 60 * 1000;
+function prayerTextNow(ev, now, en) {
+  if (now < ev.at) return null;
+  const sinceStart = now - ev.prayerAt;
+  if (ev.lead) {
+    if (sinceStart >= 0) return null;
+    const left = Math.max(1, Math.ceil(-sinceStart / 60000));
+    return { ...ev, body: en ? `${left} minute${left === 1 ? "" : "s"} left until ${ev.pn} in ${ev.cityName}.`
+      : (left === 1 ? `متبقي دقيقة واحدة على صلاة ${ev.pn} في ${ev.cityName}.` : left === 2 ? `متبقي دقيقتان على صلاة ${ev.pn} في ${ev.cityName}.`
+        : `متبقي ${ard(left)} ${left <= 10 ? "دقائق" : "دقيقة"} على صلاة ${ev.pn} في ${ev.cityName}.`) };
+  }
+  if (sinceStart > PRAYER_LATE_MS) return null;
+  if (sinceStart > 2 * 60000) {
+    const ago = Math.floor(sinceStart / 60000);
+    return { ...ev, body: en ? `${ev.pn} prayer time began ${ago} minutes ago in ${ev.cityName}.`
+      : `دخل وقت صلاة ${ev.pn} في ${ev.cityName} منذ ${ard(ago)} ${ago <= 10 ? "دقائق" : "دقيقة"}.` };
+  }
+  return ev;
 }
 async function checkRemindersNow() {
   const prefs = await getJson(PREF_URL, null);
@@ -460,11 +496,12 @@ async function checkRemindersNow() {
     if (!hhmm) return;
     const lead = Number(prefs.leadMinutes || 0);
     const at = zonedEpoch(day, hhmm, city.tz) - lead * 60000;
+    const prayerAt = zonedEpoch(day, hhmm, city.tz);
     events.push(en
-      ? { kind: "urgent", id: `prayer:${prayer.k}:${day}:${lead}`, at, title: `Sakina · ${prayer.k} prayer`,
+      ? { kind: "urgent", id: `prayer:${prayer.k}:${day}:${lead}`, at, prayerAt, lead, pk: prayer.k, pn: prayer.k, cityName: city.city, rank: lead ? 2 : 1, title: `Sakina · ${prayer.k} prayer`,
           body: lead ? `${lead} minutes left until ${prayer.k} in ${city.city}.` : `It's time for ${prayer.k} prayer in ${city.city}.`,
           url: "/en/prayer-times/", tag: `sakina-prayer-${prayer.k}-${day}`, lang: "en" }
-      : { kind: "urgent", id: `prayer:${prayer.k}:${day}:${lead}`, at, title: `سكينة قرآن · صلاة ${prayer.n}`,
+      : { kind: "urgent", id: `prayer:${prayer.k}:${day}:${lead}`, at, prayerAt, lead, pk: prayer.k, pn: prayer.n, cityName: city.name, rank: lead ? 2 : 1, title: `سكينة قرآن · صلاة ${prayer.n}`,
           body: lead ? `متبقي ${ard(lead)} دقائق على صلاة ${prayer.n} في ${city.name}.` : `حان الآن وقت صلاة ${prayer.n} في ${city.name}.`,
           url: "/#prayer", tag: `sakina-prayer-${prayer.k}-${day}`, lang: "ar" });
   });
@@ -472,11 +509,11 @@ async function checkRemindersNow() {
   if (adhkar.morning && adhkar.morning.enabled) events.push({ id: `adhkar:morning:${day}`, at: zonedEpoch(day, adhkar.morning.time || "07:00", city.tz),
     title: en ? "Sakina · Morning adhkar" : "سكينة قرآن · أذكار الصباح",
     body: en ? "It's time for the morning adhkar. Start your day remembering Allah." : "حان وقت أذكار الصباح. ابدأ يومك بذكر الله.",
-    url: en ? "/en/adhkar/morning/" : "/#adhkar", tag: `sakina-adhkar-morning-${day}`, lang: en ? "en" : "ar" });
+    url: en ? "/en/adhkar/morning/" : "/?period=morning#adhkar", tag: `sakina-adhkar-morning-${day}`, rank: 3, lang: en ? "en" : "ar" });
   if (adhkar.evening && adhkar.evening.enabled) events.push({ id: `adhkar:evening:${day}`, at: zonedEpoch(day, adhkar.evening.time || "18:00", city.tz),
     title: en ? "Sakina · Evening adhkar" : "سكينة قرآن · أذكار المساء",
     body: en ? "It's time for the evening adhkar. Open Sakina and finish your adhkar." : "حان وقت أذكار المساء. افتح سكينة وأكمل أذكارك.",
-    url: en ? "/en/adhkar/evening/" : "/#adhkar", tag: `sakina-adhkar-evening-${day}`, lang: en ? "en" : "ar" });
+    url: en ? "/en/adhkar/evening/" : "/?period=evening#adhkar", tag: `sakina-adhkar-evening-${day}`, rank: 3, lang: en ? "en" : "ar" });
   const maghrib = cleanTime(timings && timings.Maghrib);
   events.push(...kahfEvents(prefs, day, city.tz, maghrib ? zonedEpoch(day, maghrib, city.tz) : 0, state));
   if (prefs.wird && prefs.wird.enabled) {
@@ -484,9 +521,10 @@ async function checkRemindersNow() {
       title: en ? "Sakina · Your daily wird" : "سكينة قرآن · وردك اليومي",
       body: en ? "It's time for today's Quran wird. Open your weekly plan and read today's portion."
                : "حان وقت وردك اليومي من القرآن. افتح خطتك الأسبوعية واقرأ ورد اليوم.",
-      url: en ? "/en/weekly-wird/" : "/weekly-wird/", tag: `sakina-wird-${day}`, lang: en ? "en" : "ar" });
+      url: en ? "/en/weekly-wird/" : "/weekly-wird/", tag: `sakina-wird-${day}`, rank: 4, lang: en ? "en" : "ar" });
   }
   for (const reminder of events) {
+    if (reminder.prayerAt) { const r = prayerTextNow(reminder, now, en); if (r) await showReminder(r); continue; }
     if (now >= reminder.at && now - reminder.at <= grace) await showReminder(reminder);
   }
 }

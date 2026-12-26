@@ -2152,10 +2152,18 @@ document.addEventListener("click", e => { if (e.target.closest(".fsUp")) setQs(q
    (from around Asr through the night). Recomputed on every entry to the view
    so crossing a boundary while the app stays open is honoured — unless the
    user picked a category manually this session, which always wins. */
-const adhkarAutoPeriod = (d = new Date()) => { const h = d.getHours(); return h >= 3 && h < 15 ? "m" : "e"; };
+/* the hour is the prayer city's (data-now on the home prayer row, set from the city's time zone), so a
+   traveller sees the period that matches the times shown (audit 209); the device clock is the fallback */
+const cityHour = () => { const hp = document.getElementById("hubPrayers"), nm = hp ? parseFloat(hp.dataset.now) : NaN; return isNaN(nm) ? new Date().getHours() : Math.floor(nm / 60) % 24; };
+const adhkarAutoPeriod = () => { const h = cityHour(); return h >= 3 && h < 15 ? "m" : "e"; };
+/* a notification or link can ask for a period (?period=morning|evening|sleep|prayer, audit 207); it wins over the clock once */
+let linkPeriod = (() => { try { return { morning: "m", evening: "e", sleep: "sleep", prayer: "prayer" }[new URLSearchParams(location.search).get("period")] || ""; } catch (e) { return ""; } })();
 let period = adhkarAutoPeriod();
 let adhManual = false;
 function applyAdhkarAuto() {
+  if (linkPeriod) { const lp = linkPeriod; linkPeriod = ""; adhManual = true; $("#adhContent").hidden = false; setPeriod(lp);
+    try { const u = new URL(location.href); u.searchParams.delete("period"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (e) {}
+    return; }
   if (adhManual) return;
   $("#adhContent").hidden = false;
   setPeriod(adhkarAutoPeriod());
@@ -2181,7 +2189,9 @@ const sleepQuran = [
 EXTRA_ADHKAR.sleep.unshift(...sleepQuran);
 const adhLabels = { m: "أذكار الصباح", e: "أذكار المساء", sleep: "أذكار النوم", prayer: "أذكار بعد الصلاة" };
 function adhItems() { return EXTRA_ADHKAR[period] || ADHKAR.filter(d => !d.only || d.only === period); }
+var adhMoveTimer = 0;
 function setPeriod(p) {
+  clearTimeout(adhMoveTimer);
   period = p;
   $$("#v-adhkar .seg button").forEach(b => b.setAttribute("aria-selected", b.dataset.period === p));
   $("#adhTitle").textContent = adhLabels[p];
@@ -2236,7 +2246,7 @@ function shareDhikr(id) {
   const d = adhItems().find(x => x.id === id); if (!d) return;
   const txt = period === "e" && d.e ? d.e : d.m;
   if (d.q) { try { loadQuranFont(); } catch (e) {} }
-  verseCard().then(card => card.open({ kind: "dhikr", lang: "ar", url: "https://sakinaquran.net/adhkar/" + (period === "e" ? "evening" : "morning") + "/", title: d.title || adhLabels[period], text: txt, quran: !!d.q,
+  verseCard().then(card => card.open({ kind: "dhikr", lang: "ar", url: "https://sakinaquran.net/adhkar/" + ({ m: "morning", e: "evening", sleep: "sleep", prayer: "after-prayer" }[period] || "morning") + "/#" + encodeURIComponent(d.id), title: d.title || adhLabels[period], text: txt, quran: !!d.q,
     count: d.c > 1 ? (d.c >= 11 ? ard(d.c) + " مرة" : ard(d.c) + " مرات") : "", ref: (d.q ? "القرآن الكريم · " : "") + d.src + " · " + adhLabels[period],
     file: "sakina-" + d.id, track: (n, p) => track(n, Object.assign({ dhikr: d.id, period: adhLabels[period] }, p || {})) }))
     .catch(() => toast("تعذّر تجهيز الصورة الآن"));
@@ -2272,9 +2282,20 @@ $("#adhList").onclick = e => {
   b.classList.add("bump"); setTimeout(() => b.classList.remove("bump"), 120);
   if (!left) {
     b.classList.add("done");
-    const nextEl = [...$$("#adhList .dhikr")].find(x => !x.classList.contains("done"));
-    if (nextEl) setTimeout(() => nextEl.scrollIntoView({ behavior: scrollBehavior(), block: "center" }), 280);
-    else { toast("أتممت " + adhLabels[period] + "، تقبّل الله"); track("adhkar_complete", { period: adhLabels[period] }); }
+    /* completion is counted from the whole set, not the cards on screen (audit 203); with the favourites
+       filter on, finishing the shown ones says so. The move goes to the next card after this one, never back
+       to the top, and stops if the person scrolls or changes section meanwhile (audit 222). */
+    const all = adhItems(), undone = all.filter(x => (st[x.id] || 0) < x.c);
+    const cards = [...$$("#adhList .dhikr")], here = cards.indexOf(b.closest(".dhikr"));
+    const nextEl = cards.slice(here + 1).find(x => !x.classList.contains("done"));
+    clearTimeout(adhMoveTimer);
+    if (nextEl) {
+      const cancel = () => clearTimeout(adhMoveTimer);
+      ["wheel", "touchstart"].forEach(ev => addEventListener(ev, cancel, { once: true, passive: true }));
+      adhMoveTimer = setTimeout(() => nextEl.scrollIntoView({ behavior: scrollBehavior(), block: "center" }), 280);
+    } else if (!undone.length) { toast("أتممت " + adhLabels[period] + "، تقبّل الله"); track("adhkar_complete", { period: adhLabels[period] }); }
+    else if (adhFavOnly && !cards.some(x => !x.classList.contains("done"))) { toast("أتممت أذكارك المفضلة، تقبّل الله"); track("adhkar_fav_complete", { period: adhLabels[period] }); }
+    else toast("باقي " + ard(undone.length) + " من " + adhLabels[period] + " لم تكتمل");
   }
   adhProgress(st);
 };
