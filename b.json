@@ -1,0 +1,2376 @@
+{
+ "home-light-375": {
+  "vw": 375,
+  "sw": 375,
+  "listen": {
+   "box": [
+    18,
+    799,
+    357,
+    884
+   ],
+   "title": "سورة النساء",
+   "meta": "استماع · عبدالباسط عبدالصمد · من ١٤:١٣",
+   "ic": [
+    302,
+    822,
+    342,
+    861
+   ],
+   "go": [
+    33,
+    820,
+    116,
+    863
+   ],
+   "goBg": "rgb(138, 95, 18)",
+   "goFg": "rgb(255, 250, 240)",
+   "href": null
+  },
+  "read": {
+   "box": [
+    18,
+    884,
+    357,
+    951
+   ],
+   "title": "سورة الكهف",
+   "meta": "قراءة · من الشريطة، الآية ١٠",
+   "ic": [
+    302,
+    898,
+    342,
+    937
+   ],
+   "go": [
+    33,
+    896,
+    116,
+    939
+   ],
+   "goBg": "rgb(138, 95, 18)",
+   "goFg": "rgb(255, 250, 240)",
+   "href": "/surahs/al-kahf/#ayah-10"
+  },
+  "stopMark": false,
+  "sceneHref": "/adhkar/evening/",
+  "sceneTx": "أذكار المساء",
+  "air": {
+   "state": "idle",
+   "kick": "المحطة المختارة",
+   "title": "إذاعة القرآن الكريم من القاهرة",
+   "sub": "اضغط «استمع» علشان تشغّلها",
+   "go": "استمع مباشرًا",
+   "eq": "none",
+   "box": [
+    14,
+    1243,
+    361,
+    1402
+   ]
+  }
+ },
+ "air-tap-light-375": {
+  "state": "loading",
+  "kick": "جارٍ الاتصال…",
+  "title": "إذاعة القرآن الكريم من القاهرة",
+  "sub": "بنوصّل بالبث، لحظات",
+  "go": "إلغاء",
+  "eq": "none",
+  "box": [
+   14,
+   488,
+   361,
+   624
+  ]
+ },
+ "air-later-light-375": {
+  "state": "loading",
+  "kick": "جارٍ الاتصال…",
+  "title": "إذاعة القرآن الكريم من القاهرة",
+  "sub": "بنوصّل بالبث، لحظات",
+  "go": "إلغاء",
+  "eq": "none",
+  "box": [
+   14,
+   488,
+   361,
+   624
+  ]
+ },
+ "air-stop-light-375": {
+  "state": "idle",
+  "kick": "جاهزة للتشغيل",
+  "title": "إذاعة القرآن الكريم من القاهرة",
+  "sub": "اضغط «استمع» علشان تشغّلها",
+  "go": "استمع مباشرًا",
+  "eq": "none",
+  "box": [
+   14,
+   488,
+   361,
+   646
+  ]
+ },
+ "cards-light-375": [
+  {
+   "name": "محمد الطبلاوي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد رفعت",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد أيوب",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "علي جابر",
+   "lines": 1,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "شعبان الصياد",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "علي حجاج السويسي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "أحمد عيسى المعصراوي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "الشحات محمد أنور",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "محمود الخشت",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "حجاج الهنداوي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "أحمد الرزيقي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد عبد العزيز حصان",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "كامل يوسف البهتيمي",
+   "lines": 3,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "راغب مصطفى غلوش",
+   "lines": 3,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "أبو العينين شعيشع",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "أبو بكر الشاطري",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "صلاح البدير",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "خالد القحطاني",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "توفيق الصايغ",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "عبدالله خياط",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "عبدالله بصفر",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد المحيسني",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "عبدالبارئ الثبيتي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "حسين آل الشيخ",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "الشحات محمد أنور",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "محمود الخشت",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "حجاج الهنداوي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد أحمد حسن",
+   "lines": 3,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "أحمد الرزيقي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد عبد العزيز حصان",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  }
+ ],
+ "pray-light-375": {
+  "locH": 44,
+  "above": 16,
+  "below": 38,
+  "selH": 42,
+  "geoH": 42,
+  "vw": 375,
+  "sw": 375
+ },
+ "home-light-390": {
+  "vw": 390,
+  "sw": 390,
+  "listen": {
+   "box": [
+    15,
+    763,
+    375,
+    849
+   ],
+   "title": "سورة النساء",
+   "meta": "استماع · عبدالباسط عبدالصمد · من ١٤:١٣",
+   "ic": [
+    319,
+    786,
+    359,
+    826
+   ],
+   "go": [
+    31,
+    784,
+    115,
+    828
+   ],
+   "goBg": "rgb(138, 95, 18)",
+   "goFg": "rgb(255, 250, 240)",
+   "href": null
+  },
+  "read": {
+   "box": [
+    15,
+    849,
+    375,
+    917
+   ],
+   "title": "سورة الكهف",
+   "meta": "قراءة · من الشريطة، الآية ١٠",
+   "ic": [
+    319,
+    863,
+    359,
+    903
+   ],
+   "go": [
+    31,
+    861,
+    115,
+    905
+   ],
+   "goBg": "rgb(138, 95, 18)",
+   "goFg": "rgb(255, 250, 240)",
+   "href": "/surahs/al-kahf/#ayah-10"
+  },
+  "stopMark": false,
+  "sceneHref": "/adhkar/evening/",
+  "sceneTx": "أذكار المساء",
+  "air": {
+   "state": "idle",
+   "kick": "المحطة المختارة",
+   "title": "إذاعة القرآن الكريم من القاهرة",
+   "sub": "اضغط «استمع» علشان تشغّلها",
+   "go": "استمع مباشرًا",
+   "eq": "none",
+   "box": [
+    14,
+    1226,
+    376,
+    1384
+   ]
+  }
+ },
+ "cards-light-390": [
+  {
+   "name": "محمد الطبلاوي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد رفعت",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد أيوب",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "علي جابر",
+   "lines": 1,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "شعبان الصياد",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "علي حجاج السويسي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "أحمد عيسى المعصراوي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "الشحات محمد أنور",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "محمود الخشت",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "حجاج الهنداوي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "أحمد الرزيقي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد عبد العزيز حصان",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "كامل يوسف البهتيمي",
+   "lines": 3,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "راغب مصطفى غلوش",
+   "lines": 3,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "أبو العينين شعيشع",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "أبو بكر الشاطري",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "صلاح البدير",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "خالد القحطاني",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "توفيق الصايغ",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "عبدالله خياط",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "عبدالله بصفر",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد المحيسني",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "عبدالبارئ الثبيتي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "حسين آل الشيخ",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "الشحات محمد أنور",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "محمود الخشت",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "حجاج الهنداوي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد أحمد حسن",
+   "lines": 3,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "أحمد الرزيقي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد عبد العزيز حصان",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  }
+ ],
+ "pray-light-390": {
+  "locH": 44,
+  "above": 16,
+  "below": 38,
+  "selH": 42,
+  "geoH": 42,
+  "vw": 390,
+  "sw": 390
+ },
+ "home-light-430": {
+  "vw": 430,
+  "sw": 430,
+  "listen": {
+   "box": [
+    18,
+    805,
+    412,
+    889
+   ],
+   "title": "سورة النساء",
+   "meta": "استماع · عبدالباسط عبدالصمد · من ١٤:١٣",
+   "ic": [
+    357,
+    827,
+    396,
+    867
+   ],
+   "go": [
+    34,
+    825,
+    117,
+    869
+   ],
+   "goBg": "rgb(138, 95, 18)",
+   "goFg": "rgb(255, 250, 240)",
+   "href": null
+  },
+  "read": {
+   "box": [
+    18,
+    889,
+    412,
+    956
+   ],
+   "title": "سورة الكهف",
+   "meta": "قراءة · من الشريطة، الآية ١٠",
+   "ic": [
+    357,
+    903,
+    396,
+    943
+   ],
+   "go": [
+    34,
+    901,
+    117,
+    944
+   ],
+   "goBg": "rgb(138, 95, 18)",
+   "goFg": "rgb(255, 250, 240)",
+   "href": "/surahs/al-kahf/#ayah-10"
+  },
+  "stopMark": false,
+  "sceneHref": "/adhkar/evening/",
+  "sceneTx": "أذكار المساء",
+  "air": {
+   "state": "idle",
+   "kick": "المحطة المختارة",
+   "title": "إذاعة القرآن الكريم من القاهرة",
+   "sub": "اضغط «استمع» علشان تشغّلها",
+   "go": "استمع مباشرًا",
+   "eq": "none",
+   "box": [
+    14,
+    1249,
+    416,
+    1411
+   ]
+  }
+ },
+ "air-tap-light-430": {
+  "state": "loading",
+  "kick": "جارٍ الاتصال…",
+  "title": "إذاعة القرآن الكريم من القاهرة",
+  "sub": "بنوصّل بالبث، لحظات",
+  "go": "إلغاء",
+  "eq": "none",
+  "box": [
+   14,
+   485,
+   416,
+   596
+  ]
+ },
+ "air-later-light-430": {
+  "state": "loading",
+  "kick": "جارٍ الاتصال…",
+  "title": "إذاعة القرآن الكريم من القاهرة",
+  "sub": "بنوصّل بالبث، لحظات",
+  "go": "إلغاء",
+  "eq": "none",
+  "box": [
+   14,
+   485,
+   416,
+   596
+  ]
+ },
+ "air-stop-light-430": {
+  "state": "idle",
+  "kick": "جاهزة للتشغيل",
+  "title": "إذاعة القرآن الكريم من القاهرة",
+  "sub": "اضغط «استمع» علشان تشغّلها",
+  "go": "استمع مباشرًا",
+  "eq": "none",
+  "box": [
+   14,
+   485,
+   416,
+   647
+  ]
+ },
+ "cards-light-430": [
+  {
+   "name": "محمد الطبلاوي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد رفعت",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد أيوب",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "علي جابر",
+   "lines": 1,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "شعبان الصياد",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "علي حجاج السويسي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "أحمد عيسى المعصراوي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "الشحات محمد أنور",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "محمود الخشت",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "حجاج الهنداوي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "أحمد الرزيقي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد عبد العزيز حصان",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "كامل يوسف البهتيمي",
+   "lines": 3,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "راغب مصطفى غلوش",
+   "lines": 3,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "أبو العينين شعيشع",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "أبو بكر الشاطري",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "صلاح البدير",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "خالد القحطاني",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "توفيق الصايغ",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "عبدالله خياط",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "عبدالله بصفر",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد المحيسني",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "عبدالبارئ الثبيتي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "حسين آل الشيخ",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "الشحات محمد أنور",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "محمود الخشت",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "حجاج الهنداوي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد أحمد حسن",
+   "lines": 3,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "أحمد الرزيقي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد عبد العزيز حصان",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  }
+ ],
+ "pray-light-430": {
+  "locH": 44,
+  "above": 16,
+  "below": 38,
+  "selH": 42,
+  "geoH": 42,
+  "vw": 430,
+  "sw": 430
+ },
+ "home-dark-375": {
+  "vw": 375,
+  "sw": 375,
+  "listen": {
+   "box": [
+    18,
+    799,
+    357,
+    884
+   ],
+   "title": "سورة النساء",
+   "meta": "استماع · عبدالباسط عبدالصمد · من ١٤:١٣",
+   "ic": [
+    302,
+    822,
+    342,
+    861
+   ],
+   "go": [
+    33,
+    820,
+    116,
+    863
+   ],
+   "goBg": "rgb(223, 180, 99)",
+   "goFg": "rgb(22, 19, 11)",
+   "href": null
+  },
+  "read": {
+   "box": [
+    18,
+    884,
+    357,
+    951
+   ],
+   "title": "سورة الكهف",
+   "meta": "قراءة · من الشريطة، الآية ١٠",
+   "ic": [
+    302,
+    898,
+    342,
+    937
+   ],
+   "go": [
+    33,
+    896,
+    116,
+    939
+   ],
+   "goBg": "rgb(223, 180, 99)",
+   "goFg": "rgb(22, 19, 11)",
+   "href": "/surahs/al-kahf/#ayah-10"
+  },
+  "stopMark": false,
+  "sceneHref": "/adhkar/evening/",
+  "sceneTx": "أذكار المساء",
+  "air": {
+   "state": "idle",
+   "kick": "المحطة المختارة",
+   "title": "إذاعة القرآن الكريم من القاهرة",
+   "sub": "اضغط «استمع» علشان تشغّلها",
+   "go": "استمع مباشرًا",
+   "eq": "none",
+   "box": [
+    14,
+    1243,
+    361,
+    1402
+   ]
+  }
+ },
+ "air-tap-dark-375": {
+  "state": "loading",
+  "kick": "جارٍ الاتصال…",
+  "title": "إذاعة القرآن الكريم من القاهرة",
+  "sub": "بنوصّل بالبث، لحظات",
+  "go": "إلغاء",
+  "eq": "none",
+  "box": [
+   14,
+   488,
+   361,
+   624
+  ]
+ },
+ "air-later-dark-375": {
+  "state": "loading",
+  "kick": "جارٍ الاتصال…",
+  "title": "إذاعة القرآن الكريم من القاهرة",
+  "sub": "بنوصّل بالبث، لحظات",
+  "go": "إلغاء",
+  "eq": "none",
+  "box": [
+   14,
+   488,
+   361,
+   624
+  ]
+ },
+ "air-stop-dark-375": {
+  "state": "idle",
+  "kick": "جاهزة للتشغيل",
+  "title": "إذاعة القرآن الكريم من القاهرة",
+  "sub": "اضغط «استمع» علشان تشغّلها",
+  "go": "استمع مباشرًا",
+  "eq": "none",
+  "box": [
+   14,
+   488,
+   361,
+   646
+  ]
+ },
+ "cards-dark-375": [
+  {
+   "name": "محمد الطبلاوي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد رفعت",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد أيوب",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "علي جابر",
+   "lines": 1,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "شعبان الصياد",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "علي حجاج السويسي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "أحمد عيسى المعصراوي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "الشحات محمد أنور",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "محمود الخشت",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "حجاج الهنداوي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "أحمد الرزيقي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد عبد العزيز حصان",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "كامل يوسف البهتيمي",
+   "lines": 3,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "راغب مصطفى غلوش",
+   "lines": 3,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "أبو العينين شعيشع",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "أبو بكر الشاطري",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "صلاح البدير",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "خالد القحطاني",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "توفيق الصايغ",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "عبدالله خياط",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "عبدالله بصفر",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد المحيسني",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "عبدالبارئ الثبيتي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "حسين آل الشيخ",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "الشحات محمد أنور",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "محمود الخشت",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "حجاج الهنداوي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد أحمد حسن",
+   "lines": 3,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "أحمد الرزيقي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد عبد العزيز حصان",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  }
+ ],
+ "pray-dark-375": {
+  "locH": 44,
+  "above": 16,
+  "below": 38,
+  "selH": 42,
+  "geoH": 42,
+  "vw": 375,
+  "sw": 375
+ },
+ "home-dark-390": {
+  "vw": 390,
+  "sw": 390,
+  "listen": {
+   "box": [
+    15,
+    763,
+    375,
+    849
+   ],
+   "title": "سورة النساء",
+   "meta": "استماع · عبدالباسط عبدالصمد · من ١٤:١٣",
+   "ic": [
+    319,
+    786,
+    359,
+    826
+   ],
+   "go": [
+    31,
+    784,
+    115,
+    828
+   ],
+   "goBg": "rgb(223, 180, 99)",
+   "goFg": "rgb(22, 19, 11)",
+   "href": null
+  },
+  "read": {
+   "box": [
+    15,
+    849,
+    375,
+    917
+   ],
+   "title": "سورة الكهف",
+   "meta": "قراءة · من الشريطة، الآية ١٠",
+   "ic": [
+    319,
+    863,
+    359,
+    903
+   ],
+   "go": [
+    31,
+    861,
+    115,
+    905
+   ],
+   "goBg": "rgb(223, 180, 99)",
+   "goFg": "rgb(22, 19, 11)",
+   "href": "/surahs/al-kahf/#ayah-10"
+  },
+  "stopMark": false,
+  "sceneHref": "/adhkar/evening/",
+  "sceneTx": "أذكار المساء",
+  "air": {
+   "state": "idle",
+   "kick": "المحطة المختارة",
+   "title": "إذاعة القرآن الكريم من القاهرة",
+   "sub": "اضغط «استمع» علشان تشغّلها",
+   "go": "استمع مباشرًا",
+   "eq": "none",
+   "box": [
+    14,
+    1226,
+    376,
+    1384
+   ]
+  }
+ },
+ "cards-dark-390": [
+  {
+   "name": "محمد الطبلاوي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد رفعت",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد أيوب",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "علي جابر",
+   "lines": 1,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "شعبان الصياد",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "علي حجاج السويسي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "أحمد عيسى المعصراوي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "الشحات محمد أنور",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "محمود الخشت",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "حجاج الهنداوي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "أحمد الرزيقي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد عبد العزيز حصان",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "كامل يوسف البهتيمي",
+   "lines": 3,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "راغب مصطفى غلوش",
+   "lines": 3,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "أبو العينين شعيشع",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "أبو بكر الشاطري",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "صلاح البدير",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "خالد القحطاني",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "توفيق الصايغ",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "عبدالله خياط",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "عبدالله بصفر",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد المحيسني",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "عبدالبارئ الثبيتي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "حسين آل الشيخ",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "الشحات محمد أنور",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "محمود الخشت",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "حجاج الهنداوي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد أحمد حسن",
+   "lines": 3,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "أحمد الرزيقي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد عبد العزيز حصان",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  }
+ ],
+ "pray-dark-390": {
+  "locH": 44,
+  "above": 16,
+  "below": 38,
+  "selH": 42,
+  "geoH": 42,
+  "vw": 390,
+  "sw": 390
+ },
+ "home-dark-430": {
+  "vw": 430,
+  "sw": 430,
+  "listen": {
+   "box": [
+    18,
+    805,
+    412,
+    889
+   ],
+   "title": "سورة النساء",
+   "meta": "استماع · عبدالباسط عبدالصمد · من ١٤:١٣",
+   "ic": [
+    357,
+    827,
+    396,
+    867
+   ],
+   "go": [
+    34,
+    825,
+    117,
+    869
+   ],
+   "goBg": "rgb(223, 180, 99)",
+   "goFg": "rgb(22, 19, 11)",
+   "href": null
+  },
+  "read": {
+   "box": [
+    18,
+    889,
+    412,
+    956
+   ],
+   "title": "سورة الكهف",
+   "meta": "قراءة · من الشريطة، الآية ١٠",
+   "ic": [
+    357,
+    903,
+    396,
+    943
+   ],
+   "go": [
+    34,
+    901,
+    117,
+    944
+   ],
+   "goBg": "rgb(223, 180, 99)",
+   "goFg": "rgb(22, 19, 11)",
+   "href": "/surahs/al-kahf/#ayah-10"
+  },
+  "stopMark": false,
+  "sceneHref": "/adhkar/evening/",
+  "sceneTx": "أذكار المساء",
+  "air": {
+   "state": "idle",
+   "kick": "المحطة المختارة",
+   "title": "إذاعة القرآن الكريم من القاهرة",
+   "sub": "اضغط «استمع» علشان تشغّلها",
+   "go": "استمع مباشرًا",
+   "eq": "none",
+   "box": [
+    14,
+    1249,
+    416,
+    1411
+   ]
+  }
+ },
+ "air-tap-dark-430": {
+  "state": "loading",
+  "kick": "جارٍ الاتصال…",
+  "title": "إذاعة القرآن الكريم من القاهرة",
+  "sub": "بنوصّل بالبث، لحظات",
+  "go": "إلغاء",
+  "eq": "none",
+  "box": [
+   14,
+   485,
+   416,
+   596
+  ]
+ },
+ "air-later-dark-430": {
+  "state": "loading",
+  "kick": "جارٍ الاتصال…",
+  "title": "إذاعة القرآن الكريم من القاهرة",
+  "sub": "بنوصّل بالبث، لحظات",
+  "go": "إلغاء",
+  "eq": "none",
+  "box": [
+   14,
+   485,
+   416,
+   596
+  ]
+ },
+ "air-stop-dark-430": {
+  "state": "idle",
+  "kick": "جاهزة للتشغيل",
+  "title": "إذاعة القرآن الكريم من القاهرة",
+  "sub": "اضغط «استمع» علشان تشغّلها",
+  "go": "استمع مباشرًا",
+  "eq": "none",
+  "box": [
+   14,
+   485,
+   416,
+   647
+  ]
+ },
+ "cards-dark-430": [
+  {
+   "name": "محمد الطبلاوي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد رفعت",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد أيوب",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "علي جابر",
+   "lines": 1,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "شعبان الصياد",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "علي حجاج السويسي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "أحمد عيسى المعصراوي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "الشحات محمد أنور",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "محمود الخشت",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "حجاج الهنداوي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "أحمد الرزيقي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد عبد العزيز حصان",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "كامل يوسف البهتيمي",
+   "lines": 3,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "راغب مصطفى غلوش",
+   "lines": 3,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "أبو العينين شعيشع",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "أبو بكر الشاطري",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "صلاح البدير",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "خالد القحطاني",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "توفيق الصايغ",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "عبدالله خياط",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "عبدالله بصفر",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد المحيسني",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "عبدالبارئ الثبيتي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "حسين آل الشيخ",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "الشحات محمد أنور",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  },
+  {
+   "name": "محمود الخشت",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "حجاج الهنداوي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد أحمد حسن",
+   "lines": 3,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "أحمد الرزيقي",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "19px"
+  },
+  {
+   "name": "محمد عبد العزيز حصان",
+   "lines": 2,
+   "inside": true,
+   "touch": false,
+   "font": "\"El Messiri\", Amiri, \"Traditional Arabic",
+   "size": "17px"
+  }
+ ],
+ "pray-dark-430": {
+  "locH": 44,
+  "above": 16,
+  "below": 38,
+  "selH": 42,
+  "geoH": 42,
+  "vw": 430,
+  "sw": 430
+ },
+ "bell": {
+  "before": {
+   "bell": [
+    161,
+    10,
+    44,
+    44
+   ],
+   "aa": [
+    112,
+    10,
+    44,
+    44
+   ],
+   "pseudo": "none"
+  },
+  "after": {
+   "bell": [
+    145,
+    2,
+    44,
+    44
+   ],
+   "aa": [
+    112,
+    10,
+    44,
+    44
+   ],
+   "pseudo": "\"\""
+  },
+  "otherTab": {
+   "bell": [
+    145,
+    2,
+    44,
+    44
+   ],
+   "aa": [
+    112,
+    10,
+    44,
+    44
+   ],
+   "pseudo": "\"\""
+  }
+ },
+ "bell-search-error": "Page.evaluate: ReferenceError: openReciter is not defined\n    at eval (eval at evaluate (:377:30), <anonymous>:1:114)\n    at UtilityScript.evaluate (<anonymous>:384:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
+ "slot-2026-12-26T05:50": {
+  "first": [
+   "أذكار الصباح",
+   "/adhkar/morning/",
+   151,
+   46
+  ],
+  "later": [
+   "أذكار بعد الصلاة",
+   "/adhkar/after-prayer/",
+   176,
+   46,
+   "شغّل الإذاعة",
+   "350.00"
+  ]
+ },
+ "slot-2026-12-26T08:30": {
+  "first": [
+   "اختبر حفظك",
+   "/memorization-quiz/",
+   155,
+   46
+  ],
+  "later": [
+   "أذكار الصباح",
+   "/adhkar/morning/",
+   151,
+   46,
+   "شغّل الإذاعة",
+   "510.00"
+  ]
+ },
+ "slot-2026-12-26T10:30": {
+  "first": [
+   "اختبر حفظك",
+   "/memorization-quiz/",
+   155,
+   46
+  ],
+  "later": [
+   "اختبر حفظك",
+   "/memorization-quiz/",
+   155,
+   46,
+   "شغّل الإذاعة",
+   "630.00"
+  ]
+ },
+ "slot-2026-12-27T10:30": {
+  "first": [
+   "تلاوة قصيرة",
+   "/?clips=1#quran",
+   154,
+   46
+  ],
+  "later": [
+   "تلاوة قصيرة",
+   "/?clips=1#quran",
+   154,
+   46,
+   "شغّل الإذاعة",
+   "630.00"
+  ]
+ },
+ "slot-2026-12-26T14:00": {
+  "first": [
+   "تلاوة قصيرة",
+   "/?clips=1#quran",
+   154,
+   46
+  ],
+  "later": [
+   "تلاوة قصيرة",
+   "/?clips=1#quran",
+   154,
+   46,
+   "شغّل الإذاعة",
+   "840.00"
+  ]
+ },
+ "slot-2026-12-27T14:00": {
+  "first": [
+   "الرقية",
+   "/ruqyah/",
+   109,
+   46
+  ],
+  "later": [
+   "الرقية",
+   "/ruqyah/",
+   109,
+   46,
+   "شغّل الإذاعة",
+   "840.02"
+  ]
+ },
+ "slot-2026-12-26T16:30": {
+  "first": [
+   "أذكار المساء",
+   "/adhkar/evening/",
+   151,
+   46
+  ],
+  "later": [
+   "أذكار المساء",
+   "/adhkar/evening/",
+   151,
+   46,
+   "شغّل الإذاعة",
+   "990.00"
+  ]
+ },
+ "slot-2026-12-26T18:30": {
+  "first": [
+   "الرقية",
+   "/ruqyah/",
+   109,
+   46
+  ],
+  "later": [
+   "الرقية",
+   "/ruqyah/",
+   109,
+   46,
+   "شغّل الإذاعة",
+   "1110.00"
+  ]
+ },
+ "slot-2026-12-26T21:30": {
+  "first": [
+   "قرآن قبل النوم",
+   "/quran-before-sleep/",
+   170,
+   46
+  ],
+  "later": [
+   "قرآن قبل النوم",
+   "/quran-before-sleep/",
+   170,
+   46,
+   "شغّل الإذاعة",
+   "1290.00"
+  ]
+ },
+ "slot-2026-12-27T21:30": {
+  "first": [
+   "أذكار النوم",
+   "/adhkar/sleep/",
+   138,
+   46
+  ],
+  "later": [
+   "أذكار النوم",
+   "/adhkar/sleep/",
+   138,
+   46,
+   "شغّل الإذاعة",
+   "1290.00"
+  ]
+ },
+ "slot-2027-01-01T11:00": {
+  "first": [
+   "سورة الكهف",
+   "/surahs/al-kahf/",
+   155,
+   46
+  ],
+  "later": [
+   "سورة الكهف",
+   "/surahs/al-kahf/",
+   155,
+   46,
+   "شغّل الإذاعة",
+   "660.00"
+  ]
+ },
+ "slot-2027-02-20T11:00": {
+  "first": [
+   "خطة الختمة",
+   "/ramadan/#rmJuz",
+   152,
+   46
+  ],
+  "later": [
+   "خطة الختمة",
+   "/ramadan/#rmJuz",
+   152,
+   46,
+   "شغّل الإذاعة",
+   "660.00"
+  ]
+ },
+ "_bad": [
+  "home-light-375:row-height",
+  "cards-light-375:كامل يوسف البهتيمي",
+  "cards-light-375:راغب مصطفى غلوش",
+  "cards-light-375:محمد أحمد حسن",
+  "pray-light-375",
+  "home-light-390:row-height",
+  "cards-light-390:كامل يوسف البهتيمي",
+  "cards-light-390:راغب مصطفى غلوش",
+  "cards-light-390:محمد أحمد حسن",
+  "pray-light-390",
+  "home-light-430:row-height",
+  "cards-light-430:كامل يوسف البهتيمي",
+  "cards-light-430:راغب مصطفى غلوش",
+  "cards-light-430:محمد أحمد حسن",
+  "pray-light-430",
+  "home-dark-375:row-height",
+  "cards-dark-375:كامل يوسف البهتيمي",
+  "cards-dark-375:راغب مصطفى غلوش",
+  "cards-dark-375:محمد أحمد حسن",
+  "pray-dark-375",
+  "home-dark-390:row-height",
+  "cards-dark-390:كامل يوسف البهتيمي",
+  "cards-dark-390:راغب مصطفى غلوش",
+  "cards-dark-390:محمد أحمد حسن",
+  "pray-dark-390",
+  "home-dark-430:row-height",
+  "cards-dark-430:كامل يوسف البهتيمي",
+  "cards-dark-430:راغب مصطفى غلوش",
+  "cards-dark-430:محمد أحمد حسن",
+  "pray-dark-430",
+  "bell-moved",
+  "bell-search-error"
+ ]
+}
