@@ -1,0 +1,11 @@
+cairo-home 200 3152 https://misrquran.gov.eg/home
+cairo-home ERR 'set' object is not subscriptable
+cairo-root 200 3152 https://misrquran.gov.eg/
+cairo-root ERR 'set' object is not subscriptable
+cairo-sched 200 3152 https://misrquran.gov.eg/schedule
+cairo-sched ERR 'set' object is not subscriptable
+admn-home 200 92815 https://www.admn.ae/ar/
+admn-home ERR 'set' object is not subscriptable
+admn-quran ERR HTTP Error 404: Not Found
+riyadh-grid 200 3951 https://radioplus.sba.sa/ar/program-grid/4
+riyadh-grid ERR 'set' object is not subscriptable
