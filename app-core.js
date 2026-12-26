@@ -331,6 +331,7 @@ function paint(st) {
     $("#rStatus").textContent = {loading:"جارٍ تحميل التلاوة…", playing:"التلاوة تعمل الآن", idle:"التلاوة متوقفة", error:"تعذّر تشغيل التلاوة. تحقق من الإنترنت أو اختر قارئًا آخر."}[st] || "";
   } else $("#rStatus").textContent = "";
   if (!cur || !cur.ctx) $("#rProg").hidden = true;
+  rLine();
   paintPlayButtons(st);
   /* Audit part 2, §27 (Dec 25): calm, specific messages with a way forward. */
   if (st === "error" && cur) toast(!navigator.onLine ? "لا يوجد اتصال بالإنترنت الآن. سنكمل التشغيل تلقائيًا عند عودته."
@@ -2173,7 +2174,7 @@ INIT.ruqyah = () => {
   $("#rReader").innerHTML = `<div class="rq-jump" role="group" aria-label="أقسام الرقية">${labels.map((l, i) => `<button type="button" class="chip" data-rq="${i}">${l}</button>`).join("")}</div>` +
     RUQYAH_TEXT.map((v, i) => `<section class="part rq-part" id="rq-${i}"><h3 class="rq-head"><span class="rq-num">${ard(i + 1)}</span><span class="rq-t">${v.h === "من السنة" ? "من الأدعية النبوية" : v.h}</span>${/ثلاث/.test(v.s) ? "" : `<span class="rq-s">${v.s}</span>`}${/ثلاث/.test(v.s) ? '<span class="rq-x" aria-label="ثلاث مرات">×٣</span>' : ""}</h3><p class="q">${v.q}</p></section>`).join("");
   $("#rReader .rq-jump").onclick = e => { const b = e.target.closest("[data-rq]"); if (b) $("#rq-" + b.dataset.rq).scrollIntoView({ behavior: scrollBehavior(), block: "start" }); };
-  renderRTracks();
+  renderRTracks(); rLine();
 };
 function renderRTracks() {
   $("#rTracks").innerHTML = RUQYAH_SURAS.map((s, i) => (s.long && !$("#rBaqara").checked) ? "" : `
@@ -2195,6 +2196,15 @@ function buildRuqyah() {
   for (let r = 1; r <= rounds; r++) one.forEach(x => q.push(rItem(x.s, { round: r, rounds: times, k: x.k, reps: x.reps })));
   return { q, loop: times === 0 };
 }
+/* Dec 26 (spacing pass 3): the ruqyah panel keeps one line under the play button for status, progress or, when idle,
+   the chosen reciter and repeat, so pressing play never opens or closes a gap. */
+function rLine() {
+  const s = $("#rStatus"), p = $("#rProg"), pl = $("#rPlan"); if (!s || !p || !pl) return;
+  const st = s.textContent.trim(), urgent = /تحميل|تعذّر/.test(st);
+  const show = urgent ? s : !p.hidden && p.textContent.trim() ? p : st ? s : pl;
+  if (show === pl) { const o = $("#rTimes") && $("#rTimes").selectedOptions[0]; let nm = ""; try { nm = rRec ? "بصوت " + rRec.name : ""; } catch (e) {} pl.textContent = nm + (nm && o ? " · " : "") + (o ? o.textContent : ""); }
+  [s, p, pl].forEach(el => el.classList.toggle("off", el !== show));
+}
 function rProgress() {
   const it = P.cur, el = $("#rProg");
   if (!it || !it.ctx) { el.hidden = true; return; }
@@ -2202,18 +2212,19 @@ function rProgress() {
   const c = it.ctx;
   el.textContent = `${c.rounds === 0 ? "تكرار مستمر" : c.rounds > 1 ? `الدورة ${ard(c.round)} من ${ard(c.rounds)}` : "الرقية كاملة"} · ${it.title}${c.reps > 1 ? ` (${ard(c.k)} من ${ard(c.reps)})` : ""}`;
   $("#shQueue").textContent = el.textContent;
+  rLine();
 }
 audio.addEventListener("playing", rProgress);
 $("#rPlay").onclick = () => {
   /* Second tap pauses/resumes the running ruqyah queue; it used to rebuild
      and restart from Al-Fatiha, losing the listener's place. */
   if (P.cur && P.cur.ctx) { toggle(); return; }
-  const { q, loop } = buildRuqyah(); track("ruqyah_start", { reciter: rRec.name, repeat: $("#rTimes").value, items: q.length }); play(q[0], q, 0, { loop, onEnd: () => { $("#rProg").hidden = false; $("#rProg").textContent = "انتهت الرقية، تقبّل الله"; } });
+  const { q, loop } = buildRuqyah(); track("ruqyah_start", { reciter: rRec.name, repeat: $("#rTimes").value, items: q.length }); play(q[0], q, 0, { loop, onEnd: () => { $("#rProg").hidden = false; $("#rProg").textContent = "انتهت الرقية، تقبّل الله"; rLine(); } });
 };
 $("#rTracks").onclick = e => { const b = e.target.closest("[data-r]"); if (!b) return; const s = RUQYAH_SURAS[+b.dataset.r];
   if (P.cur && P.cur.key === "r:" + s.n && !P.cur.ctx) { toggle(); return; } play(rItem(s)); };
-$("#rRec").onchange = e => { rRec = RUQYAH_RECITERS.find(r => r.id === e.target.value); track("ruqyah_reciter_select", { reciter: rRec.name }); store.set("rRec", rRec.id); renderRTracks(); };
-$("#rTimes").onchange = e => store.set("rTimes", +e.target.value);
+$("#rRec").onchange = e => { rRec = RUQYAH_RECITERS.find(r => r.id === e.target.value); track("ruqyah_reciter_select", { reciter: rRec.name }); store.set("rRec", rRec.id); renderRTracks(); rLine(); };
+$("#rTimes").onchange = e => { store.set("rTimes", +e.target.value); rLine(); };
 $("#rTriple").onchange = e => store.set("rTriple", e.target.checked);
 $("#rBaqara").onchange = e => { store.set("rBaqara", e.target.checked); renderRTracks(); };
 $$("#v-ruqyah .seg button").forEach(tb => tb.onclick = () => {
