@@ -27,15 +27,21 @@ for m in re.finditer(r"\{ id: (-\d+), name: \"([^\"]+)\"", src): names[int(m.gro
 folders = set(re.findall(r"\"([a-z-]+)\": \"[a-z-]+\"", src.split("const PHOTO_BY_FOLDER")[1].split("};")[0]))
 EN = {"محمد رفعت": "Muhammad Rifat", "حجاج الهنداوي": "Hagag Hendawy", "الشحات محمد أنور": "Shahat Mohamed Anwar", "محمود الخشت": "Mahmoud El Khasht",
       "محمد أحمد حسن": "Mohamed Ahmed Hassan", "أحمد الرزيقي": "Ahmed El Rezeiky", "محمد عبد العزيز حصان": "Mohamed Abdel Aziz Hassan",
-      "كامل يوسف البهتيمي": "Kamel Yousef El Behtimy", "راغب مصطفى غلوش": "Ragheb Mostafa Ghalwash", "أبو العينين شعيشع": "Abu El Enein Shuaisha"}
+      "كامل يوسف البهتيمي": "Kamel Yousef El Behtimy", "راغب مصطفى غلوش": "Ragheb Mostafa Ghalwash", "أبو العينين شعيشع": "Abu al-Ainain Shuaisha",
+      "شيخ أبو بكر الشاطري": "Abu Bakr al-Shatri", "صلاح البدير": "Salah al-Budair", "خالد القحطاني": "Khalid al-Qahtani reciter", "توفيق الصايغ": "Tawfeeq As-Sayegh",
+      "عبدالله خياط": "Abdullah Khayyat", "عبدالله بصفر": "Abdullah Basfar", "محمد المحيسني": "Muhammad al-Luhaidan Muhaisni", "عبدالبارئ الثبيتي": "Abdulbari ath-Thubaity",
+      "حسين آل الشيخ": "Hussain Al ash-Sheikh", "محمد الطبلاوي": "Mohamed Mahmoud El Tablawy", "محمد أيوب": "Muhammad Ayyub reciter", "علي جابر": "Ali Abdullah Jaber",
+      "شعبان الصياد": "Shaaban al-Sayyad", "علي حجاج السويسي": "Ali Hajjaj al-Souissi", "أحمد عيسى المعصراوي": "Ahmed Issa Al-Masarawi"}
+EXTRA = {"محمد رفعت": ["Muhammad Rif'at"], "حجاج الهنداوي": ["Hajjaj al-Hindawi", "Haggag El Hendawy"], "أبو العينين شعيشع": ["Abu El Einein Shuaisha", "Shuaisha"],
+         "محمد عبد العزيز حصان": ["Mohamed Hassan reciter Egypt"], "أحمد الرزيقي": ["Ahmed al-Ruzaiqi"], "محمود الخشت": ["Mahmoud Al-Khasht"]}
 res = []
 for rid in shelves:
     nm = names.get(rid, ""); fo = names.get(("folder", rid), "")
     if rid in have_ids or fo in folders or not nm: continue
-    queries = [nm] + ([EN[nm]] if nm in EN else [])
+    queries = [nm] + ([EN[nm]] if nm in EN else []) + EXTRA.get(nm, [])
     seen, hits = set(), []
     for q in queries:
-        try: found = api(action="query", list="search", srnamespace="6", srsearch=q, srlimit="8").get("query", {}).get("search", [])
+        try: found = api(action="query", list="search", srnamespace="6", srsearch=q, srlimit="6").get("query", {}).get("search", [])
         except Exception as e: print("search", q, e); continue
         for f in found:
             if f["title"] in seen: continue
