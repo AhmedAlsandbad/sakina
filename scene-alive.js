@@ -598,13 +598,17 @@
     var fx = bx2 - 6; while (fx > tx + 24 && !room(fx - 8, fx + 6, bend + 32)) fx -= 4;
     var fan = room(fx - 8, fx + 6, bend + 32);
     var bxB = bx2 - Math.max(16, (bx2 - tx) * .34), byB = by + (bend - by) * (bxB - tx) / (bx2 - tx) - 2.2;
-    tree.push('<path class="ln-trunk" d="M' + (bx - 13) + " " + (h + 2) + "C" + (bx - 9) + " " + r1(h - L * .42) + " " + (tx - 12) + " " + r1(ty + L * .46) + " " + (tx - 9) + " " + r1(ty) +
-      "L" + (tx + 8) + " " + r1(ty) + "C" + (tx + 5) + " " + r1(ty + L * .4) + " " + (bx + 13) + " " + r1(h - L * .5) + " " + (bx + 12) + " " + (h + 2) + 'Z"/>');
+    /* Dec 26 (his note): a trunk that tapers and stands on roots at the ground line, not a straight post */
+    var gy = r1(hz + 33 + 3 * Math.sin(1.1)), gL = gy - ty;
+    tree.push('<path class="ln-trunk" d="M' + (bx - 15) + " " + gy + "C" + (bx - 11) + " " + r1(gy - gL * .3) + " " + (tx - 14) + " " + r1(ty + gL * .5) + " " + (tx - 7) + " " + r1(ty) +
+      "L" + (tx + 7) + " " + r1(ty) + "C" + (tx + 4) + " " + r1(ty + gL * .45) + " " + (bx + 15) + " " + r1(gy - gL * .35) + " " + (bx + 16) + " " + gy + 'Z"/>');
+    tree.push('<path class="ln-trunk ln-root" d="M' + (bx - 30) + " " + r1(gy + 5) + "Q" + (bx - 18) + " " + r1(gy + 1) + " " + (bx - 14) + " " + r1(gy - 9) + "L" + (bx + 15) + " " + r1(gy - 9) +
+      "Q" + (bx + 19) + " " + r1(gy + 1) + " " + (bx + 34) + " " + r1(gy + 6) + "Q" + (bx + 2) + " " + r1(gy + 9) + " " + (bx - 30) + " " + r1(gy + 5) + 'Z"/>');
     tree.push('<path class="ln-limb" d="M' + tx + " " + r1(ty + 4) + "C" + (tx + 8) + " " + r1(ty - Hc * .2) + " " + r1(CR * .45) + " " + r1(CT + Hc * .55) + " " + r1(CR * .6) + " " + r1(CT + Hc * .42) +
       "M" + (tx - 2) + " " + r1(ty + 2) + "C" + (tx - 6) + " " + r1(ty - Hc * .3) + " " + r1(CR * .05) + " " + r1(CT + Hc * .4) + " " + r1(CR * .1) + " " + r1(CT + Hc * .3) + '"/>');
     /* the bird's branch, with a few leaves at its tip, and the Ramadan fanous */
-    var br = '<g class="ln-branch"><path class="ln-bark" d="M' + (tx + 2) + " " + r1(by - 3) + "C" + r1(tx + (bx2 - tx) * .4) + " " + r1(by - 2) + " " + r1(tx + (bx2 - tx) * .75) + " " + r1(by + 1) + " " + bx2 + " " + r1(bend) +
-      "C" + r1(tx + (bx2 - tx) * .75) + " " + r1(by + 4) + " " + r1(tx + (bx2 - tx) * .4) + " " + r1(by + 3) + " " + (tx + 2) + " " + r1(by + 3) + 'Z"/>';
+    var br = '<g class="ln-branch"><path class="ln-bark" d="M' + (tx + 2) + " " + r1(by - 4.5) + "C" + r1(tx + (bx2 - tx) * .35) + " " + r1(by - 4.5) + " " + r1(tx + (bx2 - tx) * .7) + " " + r1(by - 1.2) + " " + bx2 + " " + r1(bend) +
+      "C" + r1(tx + (bx2 - tx) * .7) + " " + r1(by + 2.6) + " " + r1(tx + (bx2 - tx) * .35) + " " + r1(by + 4.6) + " " + (tx + 2) + " " + r1(by + 5) + 'Z"/>';
     br += '<path class="ln-twig" d="M' + r1(bx2 - 14) + " " + r1(bend - 2) + "q6-6 13-8M" + r1(bx2 - 30) + " " + r1(by + 1) + 'q3-7 10-10"/>';
     [[bx2 - 1, bend - 10, -24], [bx2 + 1, bend - 1, 18], [bx2 - 22, by - 9, -50], [bx2 - 9, bend + 1, 46]].forEach(function (q) {
       br += '<path class="ln-leaf" d="M0 0c3.4-3.6 9-3.6 12.4 0c-3.4 3.6-9 3.6-12.4 0z" transform="translate(' + r1(q[0]) + " " + r1(q[1]) + ") rotate(" + q[2] + ')"/>'; });
@@ -612,9 +616,11 @@
     if (fan) br += '<g class="ln-fanous"><path class="ln-twig" d="M' + r1(fx) + " " + r1(fy) + "v10\"/><use href=\"#scLan\" x=\"" + r1(fx - 6) + '" y="' + r1(fy + 9) + '" width="12" height="20"/></g>';
     /* three birds share the branch, the owl sits near the trunk on the same branch */
     var onBranch = function (x) { return by + (bend - by) * (x - tx) / (bx2 - tx) - 2.2; };
-    var span = bx2 - tx, perch = [[tx + span * .9, 1.12], [tx + span * .74, 1.0], [tx + span * .58, .9]];
+    var span = bx2 - tx, perch = [[tx + span * .84, 1.1], [tx + span * .7, 1.0], [tx + span * .57, .92]];
     perch.forEach(function (q, i) {
-      br += '<g class="ln-bird lb' + i + '" style="--bi:' + i + '" transform="translate(' + r1(q[0]) + " " + r1(onBranch(q[0])) + ') scale(' + q[1] + ')">' + BIRD + '</g>';
+      /* they face the owl and each other (mirrored), the middle one turned back toward the outer one */
+      var fx2 = i === 1 ? q[1] : -q[1];
+      br += '<g class="ln-bird lb' + i + '" style="--bi:' + i + '" transform="translate(' + r1(q[0]) + " " + r1(onBranch(q[0])) + ') scale(' + fx2 + " " + q[1] + ')">' + BIRD + '</g>';
     });
     var owx = tx + Math.max(18, Math.min(30, span * .22)), owy = onBranch(owx) + .6;
     br += '<g class="ln-owl" transform="translate(' + r1(owx) + " " + r1(owy) + ') scale(1.02)">' + OWL + '</g></g>';
@@ -717,7 +723,8 @@
     /* toggle with a flag, never add/remove: those rewrite the class attribute and wake the observers again */
     sc.classList.toggle("tb-drowsy", ready && want === "drowsy"); if (ready && want === "drowsy") want = "awake";
     /* the owl: up by day, eyes heavy in the half hour before Isha, dozing until Fajr, stretching at Fajr */
-    var ow = !ready ? "" : n >= F && n < F + 20 ? "wake" : n >= I - 30 && n < I ? "heavy" : n >= I || n < F ? "sleep" : "day";
+    /* Dec 26 (his note): the owl is awake with its eyes open at every hour (an owl keeps the night), stretching at Fajr */
+    var ow = !ready ? "day" : n >= F && n < F + 20 ? "wake" : "day";
     ["ow-wake", "ow-heavy", "ow-sleep", "ow-day"].forEach(function (c) { sc.classList.toggle(c, c === "ow-" + ow); });
     if (want === "home") { if (!still()) homeFlight(); want = "awake"; }
     if (ready && want === "away" && !still()) dayFlights(true); else dayFlights(false);

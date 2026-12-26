@@ -4330,3 +4330,21 @@ html body .scene #scNextTx{justify-content:flex-start!important;gap:8px!importan
 html body .scene #scNextTx .at{display:none!important}
 html body .scene #scNextTx .in{margin-inline-start:0!important;font-size:.9375rem!important;font-weight:400!important;color:rgba(255,248,236,.72)!important}
 html body .scene #scNextTx .left{font-family:var(--f-body);font-size:clamp(1.0625rem,4.6vw,1.25rem);font-weight:600;color:#fff8ec;font-variant-numeric:tabular-nums;letter-spacing:0}
+/* Row 47 (Dec 26, his iPhone at 18:02): the owl's eyes stay open and clear; a lid only flashes for a short, rare blink.
+   Drawn with opacity, not a scaled lid, so no browser can leave the eyes shut. */
+html body .sc-land .ln-owl .ow-lid{transform:none!important;animation:none!important;opacity:0;transition:none!important}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) body .scene .sc-land .ln-owl .ow-lid{animation:owBlink2 9.5s steps(1,end) infinite!important}
+  html:not([data-motion="reduce"]) body .scene .sc-land .ln-owl .ow-lr{animation-delay:.04s!important}
+}
+@keyframes owBlink2{0%{opacity:0}97.6%{opacity:1}98.9%{opacity:0}}
+/* the trunk has no light edge line; roots share its colour */
+html body .sc-land :is(.ln-trunk,.ln-bark){stroke:none!important}
+/* birds before Isha: heads lowered a little and slow, heavy blinks (the eye fades shut and opens) */
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) body .scene.tb-drowsy .ln-bird .b-head{transform:translate(-.8px,1.6px)!important}
+  html:not([data-motion="reduce"]) body .scene.tb-drowsy .ln-bird .be{transform:none!important;animation:bDoze2 5.4s ease-in-out infinite!important;animation-delay:calc(var(--bi,0) * -1.7s)!important}
+}
+@keyframes bDoze2{0%,55%,100%{opacity:1}65%,88%{opacity:0}}
+.scene[data-sky="isha"]{--lf:#294834;--lf2:#3c6447}
+.scene[data-sky="maghrib"]{--lf:#3a5a33;--lf2:#557a41}
