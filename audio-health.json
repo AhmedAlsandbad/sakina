@@ -1,0 +1,1764 @@
+{
+ "report": {
+  "when": "2026-12-26T05:35:08.322370Z",
+  "mode": "all",
+  "recitation_urls_total": 24563,
+  "checked": 24563,
+  "ok": 24563,
+  "broken": 0,
+  "slow_over_10s": 1,
+  "ok_after_retry": 0,
+  "broken_by_reciter": {},
+  "slow_hosts": {
+   "archive.org": 1
+  },
+  "stations_checked": 187,
+  "stations_ok": 186,
+  "stations_broken": [
+   {
+    "name": "محمود خليل الحصري",
+    "url": "https://backup.qurango.net/radio/mahmoud_khalil_alhussary_warsh",
+    "ok": false,
+    "status": 520,
+    "why": "HTTP 520"
+   }
+  ]
+ },
+ "files": [
+  {
+   "url": "https://archive.org/download/010_20221110/088.mp3",
+   "ok": true,
+   "status": 206,
+   "secs": 10.3,
+   "range": true,
+   "why": "",
+   "attempts": 1,
+   "reciter": "عبد الرحمن مسعد",
+   "moshaf": "custom · تلاوات مختارة"
+  }
+ ],
+ "stations": [
+  {
+   "name": "إذاعة القرآن الكريم من القاهرة",
+   "url": "https://stream.radiojar.com/8s5u5tpdtwzuv",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 2.0,
+   "why": ""
+  },
+  {
+   "name": "إذاعة القرآن الكريم من الرياض",
+   "url": "https://stream.radiojar.com/0tpy1h0kxtzuv",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.8,
+   "why": ""
+  },
+  {
+   "name": "إذاعة القرآن الكريم من أبوظبي",
+   "url": "https://admn-radio-cdn-lb.starzplayarabia.com/out/v1/admn_radio_enc/quran/quran_hls_nd/index.m3u8",
+   "ok": true,
+   "kind": "hls",
+   "status": 200,
+   "secs": 0.4,
+   "why": ""
+  },
+  {
+   "name": "إذاعة القرآن الكريم من الشارقة",
+   "url": "https://l3.itworkscdn.net/smcquranlive/quranradiolive/icecast.audio",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "إذاعة القرآن الكريم من مكة المكرمة",
+   "url": "https://stream.radiojar.com/4wqre23fytzuv",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 1.1,
+   "why": ""
+  },
+  {
+   "name": "تلاوات القرآن الكريم المتواصلة",
+   "url": "https://edge.mixlr.com/channel/rwumx",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 3.7,
+   "why": ""
+  },
+  {
+   "name": "إذاعة القرآن الكريم من سلطنة عُمان",
+   "url": "https://partwota.cdn.mgmlcdn.com/quranrdoorg/quranrdo.stream_aac/chunklist.m3u8",
+   "ok": true,
+   "kind": "hls",
+   "status": 200,
+   "secs": 0.3,
+   "why": ""
+  },
+  {
+   "name": "إذاعة الزيتونة للقرآن الكريم",
+   "url": "https://radio.radiotunisienne.tn/radiozaitouna",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 9.7,
+   "why": ""
+  },
+  {
+   "name": "إذاعة الرقية الشرعية",
+   "url": "https://backup.qurango.net/radio/roqiah",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "إبراهيم الأخضر",
+   "url": "https://backup.qurango.net/radio/ibrahim_alakdar",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "شيخ أبو بكر الشاطري",
+   "url": "https://backup.qurango.net/radio/shaik_abu_bakr_al_shatri",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "أحمد العجمي",
+   "url": "https://backup.qurango.net/radio/ahmad_alajmy",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "أحمد الحواشي",
+   "url": "https://qurango.net/radio/ahmad_alhawashi",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.3,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "أحمد صابر",
+   "url": "https://backup.qurango.net/radio/ahmad_saber",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "أحمد نعينع",
+   "url": "https://backup.qurango.net/radio/ahmad_nauina",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "أكرم العلاقمي",
+   "url": "https://backup.qurango.net/radio/akram_alalaqmi",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "إدريس أبكر",
+   "url": "https://qurango.net/radio/idrees_abkr",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.3,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "الزين محمد أحمد",
+   "url": "https://backup.qurango.net/radio/alzain_mohammad_ahmad",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "القارئ ياسين",
+   "url": "https://backup.qurango.net/radio/alqaria_yassen",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "العيون الكوشي",
+   "url": "https://backup.qurango.net/radio/aloyoon_alkoshi",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "توفيق الصايغ",
+   "url": "https://backup.qurango.net/radio/tawfeeq_assayegh",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "جمال شاكر عبدالله",
+   "url": "https://qurango.net/radio/jamal_shaker_abdullah",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.2,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "خالد القحطاني",
+   "url": "https://backup.qurango.net/radio/khaled_alqahtani",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "خالد عبدالكافي",
+   "url": "https://backup.qurango.net/radio/khalid_abdulkafi",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "خليفة الطنيجي",
+   "url": "https://backup.qurango.net/radio/khalifa_altunaiji",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "سعد الغامدي",
+   "url": "https://backup.qurango.net/radio/saad_alghamdi",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "سعود الشريم",
+   "url": "https://qurango.net/radio/saud_alshuraim",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.2,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "سهل ياسين",
+   "url": "https://backup.qurango.net/radio/sahl_yassin",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "زكي داغستاني",
+   "url": "https://qurango.net/radio/zaki_daghistani",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.2,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "سيد رمضان",
+   "url": "https://backup.qurango.net/radio/sayeed_ramadan",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "شيرزاد عبدالرحمن طاهر",
+   "url": "https://qurango.net/radio/shirazad_taher",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.3,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "صابر عبدالحكم",
+   "url": "https://qurango.net/radio/saber_abdulhakm",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.2,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "صلاح البدير",
+   "url": "https://backup.qurango.net/radio/salah_albudair",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "صلاح الهاشم",
+   "url": "https://backup.qurango.net/radio/salah_alhashim",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "صلاح بو خاطر",
+   "url": "https://backup.qurango.net/radio/slaah_bukhatir",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "عادل ريان",
+   "url": "https://qurango.net/radio/adel_ryyan",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.2,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "عبدالبارئ الثبيتي",
+   "url": "https://backup.qurango.net/radio/abdelbari_altoubayti",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "عبدالبارئ محمد",
+   "url": "https://qurango.net/radio/abdulbari_mohammad",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.2,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "عبدالباسط عبدالصمد",
+   "url": "https://backup.qurango.net/radio/abdulbasit_abdulsamad_mojawwad",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "عبدالباسط عبدالصمد",
+   "url": "https://backup.qurango.net/radio/abdulbasit_abdulsamad_warsh",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "عبدالباسط عبدالصمد",
+   "url": "https://backup.qurango.net/radio/abdulbasit_abdulsamad",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "عبدالرحمن السديس",
+   "url": "https://qurango.net/radio/abdulrahman_alsudaes",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.2,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "عبدالعزيز الأحمد",
+   "url": "https://backup.qurango.net/radio/abdul_aziz_alahmad",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "عبدالله المطرود",
+   "url": "https://backup.qurango.net/radio/abdullah_almattrod",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "عبدالله بصفر",
+   "url": "https://backup.qurango.net/radio/abdullah_basfer",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "عبدالله خياط",
+   "url": "https://backup.qurango.net/radio/abdullah_khayyat",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "عبدالله عواد الجهني",
+   "url": "https://backup.qurango.net/radio/abdullah_aljohany",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "عبدالرشيد صوفي",
+   "url": "https://backup.qurango.net/radio/abdulrasheed_soufi_khalaf",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "عبدالرشيد صوفي",
+   "url": "https://backup.qurango.net/radio/abdulrasheed_soufi_assosi",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "عبدالمحسن الحارثي",
+   "url": "https://backup.qurango.net/radio/abdulmohsin_alharthy",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "عبدالمحسن القاسم",
+   "url": "https://backup.qurango.net/radio/abdulmohsen_alqasim",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "عبدالمحسن العبيكان",
+   "url": "https://backup.qurango.net/radio/abdulmohsin_alobaikan",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "عبدالهادي أحمد كناكري",
+   "url": "https://backup.qurango.net/radio/abdulhadi_kanakeri",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "عبدالودود حنيف",
+   "url": "https://backup.qurango.net/radio/abdulwadood_haneef",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "علي بن عبدالرحمن الحذيفي",
+   "url": "https://backup.qurango.net/radio/ali_alhuthaifi",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "علي الحذيفي",
+   "url": "https://backup.qurango.net/radio/ali_alhuthaifi_qalon",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "علي جابر",
+   "url": "https://qurango.net/radio/ali_jaber",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.3,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "علي حجاج السويسي",
+   "url": "https://backup.qurango.net/radio/ali_hajjaj_alsouasi",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "عماد زهير حافظ",
+   "url": "https://qurango.net/radio/emad_hafez",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.3,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "عمر القزابري",
+   "url": "https://backup.qurango.net/radio/omar_alqazabri",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "فارس عباد",
+   "url": "https://backup.qurango.net/radio/fares_abbad",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "ناصر القطامي",
+   "url": "https://backup.qurango.net/radio/nasser_alqatami",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "نبيل الرفاعي",
+   "url": "https://backup.qurango.net/radio/nabil_al_rifay",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "نعمة الحسان",
+   "url": "https://backup.qurango.net/radio/neamah_alhassan",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "هاني الرفاعي",
+   "url": "https://backup.qurango.net/radio/hani_arrifai",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "وليد النائحي",
+   "url": "https://backup.qurango.net/radio/waleed_alnaehi",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "ياسر الدوسري",
+   "url": "https://backup.qurango.net/radio/yasser_aldosari",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "ياسر القرشي",
+   "url": "https://qurango.net/radio/yasser_alqurashi",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.3,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "ياسر المزروعي",
+   "url": "https://backup.qurango.net/radio/yasser_almazroyee",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "يحيى حوا",
+   "url": "https://backup.qurango.net/radio/yahya_hawwa",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "يوسف الشويعي",
+   "url": "https://backup.qurango.net/radio/yousef_alshoaey",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "ماهر المعيقلي",
+   "url": "https://backup.qurango.net/radio/maher",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "محمد الطبلاوي",
+   "url": "https://qurango.net/radio/mohammad_altablaway",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.2,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "محمد اللحيدان",
+   "url": "https://qurango.net/radio/mohammed_allohaidan",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.3,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "محمد أيوب",
+   "url": "https://backup.qurango.net/radio/mohammed_ayyub",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "محمد صالح عالم شاه",
+   "url": "https://qurango.net/radio/mohammad_saleh_alim_shah",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.2,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "محمد جبريل",
+   "url": "https://qurango.net/radio/mohammed_jibreel",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.3,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "محمد صديق المنشاوي",
+   "url": "https://backup.qurango.net/radio/mohammed_siddiq_alminshawi",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "محمد صديق المنشاوي",
+   "url": "https://backup.qurango.net/radio/mohammed_siddiq_alminshawi_mojawwad",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "محمد عبدالكريم",
+   "url": "https://backup.qurango.net/radio/mohammad_abdullkarem",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "محمد عبدالحكيم سعيد العبدالله",
+   "url": "https://qurango.net/radio/mohammad_alabdullah_albizi",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.3,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "محمد عبدالحكيم سعيد العبدالله",
+   "url": "https://backup.qurango.net/radio/mohammad_alabdullah_aldorai",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "محمود خليل الحصري",
+   "url": "https://qurango.net/radio/mahmoud_khalil_alhussary",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.3,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "محمود خليل الحصري",
+   "url": "https://backup.qurango.net/radio/mahmoud_khalil_alhussary_mojawwad",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "محمود خليل الحصري",
+   "url": "https://backup.qurango.net/radio/mahmoud_khalil_alhussary_warsh",
+   "ok": false,
+   "status": 520,
+   "why": "HTTP 520"
+  },
+  {
+   "name": "محمود علي البنا",
+   "url": "https://backup.qurango.net/radio/mahmoud_ali__albanna",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "محمود علي البنا",
+   "url": "https://qurango.net/radio/mahmoud_ali__albanna_mojawwad",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.3,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "مشاري العفاسي",
+   "url": "https://backup.qurango.net/radio/mishary_alafasi",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "مصطفى إسماعيل",
+   "url": "https://backup.qurango.net/radio/mustafa_ismail",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "مصطفى اللاهوني",
+   "url": "https://backup.qurango.net/radio/mustafa_allahoni",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "مصطفى رعد العزاوي",
+   "url": "https://backup.qurango.net/radio/mustafa_raad_alazawy",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "مفتاح السلطني",
+   "url": "https://backup.qurango.net/radio/muftah_alsaltany_aldori_an_abi_amr",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "ماهر شخاشيرو",
+   "url": "https://backup.qurango.net/radio/maher_shakhashero",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "محمود الشيمي",
+   "url": "https://backup.qurango.net/radio/mahmood_alsheimy",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "خالد المهنا",
+   "url": "https://qurango.net/radio/khalid_almohana",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.2,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "عادل الكلباني",
+   "url": "https://backup.qurango.net/radio/adel_alkhalbany",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "موسى بلال",
+   "url": "https://backup.qurango.net/radio/mousa_bilal",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "حاتم فريد الواعر",
+   "url": "https://backup.qurango.net/radio/hatem_fareed_alwaer",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "محمود الرفاعي",
+   "url": "https://backup.qurango.net/radio/mahmood_al_rifai",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "ابراهيم الدوسري",
+   "url": "https://backup.qurango.net/radio/ibrahim_aldosari",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "مفتاح السلطني",
+   "url": "https://backup.qurango.net/radio/muftah_alsaltany_aldorai",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "جمعان العصيمي",
+   "url": "https://backup.qurango.net/radio/jamaan_alosaimi",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "مفتاح السلطني",
+   "url": "https://backup.qurango.net/radio/muftah_alsaltany",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "يوسف بن نوح أحمد",
+   "url": "https://backup.qurango.net/radio/yousef_bin_noah_ahmad",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "مفتاح السلطني",
+   "url": "https://qurango.net/radio/muftah_alsaltany_ibn_thakwan_an_ibn_amr",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.2,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "معيض الحارثي",
+   "url": "https://backup.qurango.net/radio/moeedh_alharthi",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "محمد رشاد الشريف",
+   "url": "https://backup.qurango.net/radio/mohammad_rashad_alshareef",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "أحمد خضر الطرابلسي",
+   "url": "https://backup.qurango.net/radio/ahmad_khader_altarabulsi",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "أحمد الطرابلسي",
+   "url": "https://backup.qurango.net/radio/ahmed_altrabulsi",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "عبدالله الكندري",
+   "url": "https://backup.qurango.net/radio/abdullah_alkandari",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "أحمد عامر",
+   "url": "https://backup.qurango.net/radio/ahmed_amer",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "محمد عثمان خان",
+   "url": "https://qurango.net/radio/mohammed_osman_khan",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.2,
+   "why": "",
+   "note": "backup host failed (HTTP 500), primary host works, as the player does"
+  },
+  {
+   "name": "الدوكالي محمد العالم",
+   "url": "https://qurango.net/radio/addokali_mohammad_alalim",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.2,
+   "why": "",
+   "note": "backup host failed (HTTP 500), primary host works, as the player does"
+  },
+  {
+   "name": "محمد عبدالكريم",
+   "url": "https://backup.qurango.net/radio/mohammad_abdullkarem_alasbahani",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "الفاتح محمد الزبير",
+   "url": "https://backup.qurango.net/radio/alfateh_alzubair",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "طارق عبدالغني دعوب",
+   "url": "https://backup.qurango.net/radio/tareq_abdulgani_daawob",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "العامة - متنوعة لمختلف القراء",
+   "url": "https://backup.qurango.net/radio/mix",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "تلاوات خاشعة-",
+   "url": "https://backup.qurango.net/radio/salma",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "تكبيرات العيد",
+   "url": "https://backup.qurango.net/radio/eid",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "عبدالرحمن الماجد",
+   "url": "https://backup.qurango.net/radio/abdulrahman_almajed",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "الفتاوى العامة",
+   "url": "https://backup.qurango.net/radio/fatwa",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "الرقية الشرعية",
+   "url": "https://backup.qurango.net/radio/roqiah",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "سورة البقرة - لعدد من القراء---",
+   "url": "https://backup.qurango.net/radio/albaqarah",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "تفسير القران الكريم--",
+   "url": "https://backup.qurango.net/radio/tafseer",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "خالد الجليل",
+   "url": "https://backup.qurango.net/radio/khalid_aljileel",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "ناصر الماجد",
+   "url": "https://backup.qurango.net/radio/nasser_almajed",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "هيثم الجدعاني",
+   "url": "https://backup.qurango.net/radio/hitham_aljadani",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "أحمد خليل شاهين",
+   "url": "https://backup.qurango.net/radio/ahmad_shaheen",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "عبدالله الموسى",
+   "url": "https://backup.qurango.net/radio/abdullah_almousa",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "عبدالله الخلف",
+   "url": "https://backup.qurango.net/radio/abdullah_alkhalaf",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "تراتيل قصيرة متميزة-",
+   "url": "https://backup.qurango.net/radio/tarateel",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "ماجد الزامل",
+   "url": "https://backup.qurango.net/radio/majed_alzamel",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.8,
+   "why": ""
+  },
+  {
+   "name": "بندر بليلة",
+   "url": "https://backup.qurango.net/radio/bandar_balilah",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "ناصر العصفور",
+   "url": "https://qurango.net/radio/nasser_alosfor",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.4,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "محمد أيوب - قراءة مميزة-",
+   "url": "https://backup.qurango.net/radio/ayyoub2",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "أحمد ديبان",
+   "url": "https://qurango.net/radio/ahmad_deban",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.4,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "أذاعة محمد أبوسنينة",
+   "url": "https://qurango.net/radio/sneineh",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.2,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "محمد الأمين قنيوة",
+   "url": "https://backup.qurango.net/radio/qeniwa",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "عبدالرحمن الشحات",
+   "url": "https://qurango.net/radio/a_alshahhat",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.2,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "عبدالعزيز سحيم",
+   "url": "https://backup.qurango.net/radio/a_sheim",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "آيات السكينة",
+   "url": "https://qurango.net/radio/sakeenah",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.4,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "صور من حياة الصحابة والتابعين رضوان الله عليهم---",
+   "url": "https://backup.qurango.net/radio/sahabah",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "المختصر في تفسير القرآن الكريم",
+   "url": "https://backup.qurango.net/radio/mukhtasartafsir",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "أذكار الصباح",
+   "url": "https://qurango.net/radio/athkar_sabah",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.4,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "أذكار المساء",
+   "url": "https://backup.qurango.net/radio/athkar_masa",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "في ظلال السيرة النبوية - 400 حلقة عن سيرة نبينا محمد صلى الله عليه وسلم",
+   "url": "https://qurango.net/radio/fi_zilal_alsiyra",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.4,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "المختصر في السيرة النبوية",
+   "url": "https://qurango.net/radio/almukhtasar_fi_alsiyra",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.2,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "كتاب الاختيارات الفقهية في مسائل العبادات والمعاملات",
+   "url": "https://backup.qurango.net/radio/alaikhtiarat_alfiqhayh_bin_baz",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "تفسير القران الكريم-الخلاصة من تفسير الطبري",
+   "url": "https://backup.qurango.net/radio/tabri",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "صالح الهبدان",
+   "url": "https://backup.qurango.net/radio/saleh_alhabdan",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "ترجمة معاني القرآن باللغة الأوردية - عبدالباسط عبدالصمد",
+   "url": "https://backup.qurango.net/radio/translation_quran_urdu_basit",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "ترجمة معاني القرآن باللغة الأسبانية",
+   "url": "https://backup.qurango.net/radio/translation_quran_spanish_afs",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "ترجمة معاني القرآن باللغة الألبانية",
+   "url": "https://backup.qurango.net/radio/translation_quran_albanian",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "ترجمة معاني القرآن باللغة الألمانية",
+   "url": "https://backup.qurango.net/radio/translation_quran_german",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "ترجمة معاني القرآن باللغة الأمازيغية",
+   "url": "https://backup.qurango.net/radio/translation_quran_tamazight",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "ترجمة معاني القرآن باللغة الأوردية",
+   "url": "https://qurango.net/radio/translation_quran_urdu_sds_shur",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.4,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "ترجمة معاني القرآن باللغة الأوردية",
+   "url": "https://qurango.net/radio/translation_quran_urdu_minsh",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.3,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "ترجمة معاني القرآن باللغة الإنجليزية",
+   "url": "https://backup.qurango.net/radio/translation_quran_english_basit",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "ترجمة معاني القرآن باللغة الإنجليزية",
+   "url": "https://backup.qurango.net/radio/translation_quran_english_bsfr",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.7,
+   "why": ""
+  },
+  {
+   "name": "ترجمة معاني القرآن باللغة الإنجليزية -ترجمة والك-",
+   "url": "https://qurango.net/radio/translation_quran_english_walk_basit",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.2,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "ترجمة معاني القرآن باللغة البرتغالية",
+   "url": "https://backup.qurango.net/radio/translation_quran_portuguese",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "ترجمة معاني القرآن باللغة البوسنية",
+   "url": "https://backup.qurango.net/radio/translation_quran_bosnia",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "ترجمة معاني القرآن باللغة التركية",
+   "url": "https://qurango.net/radio/translation_quran_turkish",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.4,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "ترجمة معاني القرآن باللغة الروسية",
+   "url": "https://backup.qurango.net/radio/translation_quran_Russia",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "ترجمة معاني القرآن باللغة الصينية",
+   "url": "https://qurango.net/radio/translation_quran_chinese",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.2,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "ترجمة معاني القرآن باللغة الفارسية",
+   "url": "https://backup.qurango.net/radio/translation_quran_farsi",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "ترجمة معاني القرآن باللغة الفرنسية",
+   "url": "https://backup.qurango.net/radio/translation_quran_french",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "ترجمة معاني القرآن باللغة الكردية",
+   "url": "https://backup.qurango.net/radio/translation_quran_kurdish",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "ترجمة معاني القرآن باللغة الكورية",
+   "url": "https://qurango.net/radio/translation_quran_Korean",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.2,
+   "why": "",
+   "note": "backup host failed (HTTP 401), primary host works, as the player does"
+  },
+  {
+   "name": "ترجمة معاني القرآن باللغة المجرية",
+   "url": "https://backup.qurango.net/radio/translation_quran_hungarian",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "ترجمة معاني القرآن باللغة اليونانية",
+   "url": "https://backup.qurango.net/radio/translation_quran_greek",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "سورة الملك",
+   "url": "https://backup.qurango.net/radio/Surah_Al-Mulk",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "فضل شهر رمضان",
+   "url": "https://backup.qurango.net/radio/ramadan",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "ترجمة معاني القرآن باللغة الهوسا",
+   "url": "https://backup.qurango.net/radio/Translation_Quran_Hausa",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "صحيح مسلم",
+   "url": "https://backup.qurango.net/radio/saheh-muslim",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.5,
+   "why": ""
+  },
+  {
+   "name": "صحيح البخاري",
+   "url": "https://backup.qurango.net/radio/saheh-bokharee",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "***قصص الأنبياء***",
+   "url": "https://backup.qurango.net/radio/alanbiya",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "رياض الصالحين",
+   "url": "https://qurango.net/radio/riyad",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.4,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "عبدالله البعيجان",
+   "url": "https://qurango.net/radio/buajan",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.2,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "أحمد طالب بن حميد",
+   "url": "https://backup.qurango.net/radio/a_binhameed",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "تفسير غريب القرآن",
+   "url": "https://backup.qurango.net/radio/gareeb-quran",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "بدر التركي",
+   "url": "https://qurango.net/radio/bader",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.2,
+   "why": "",
+   "note": "backup host failed (HTTP 520), primary host works, as the player does"
+  },
+  {
+   "name": "هزاع البلوشي",
+   "url": "https://backup.qurango.net/radio/hazza",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "إذاعة القرآن الكريم - السعودية",
+   "url": "https://stream.radiojar.com/0tpy1h0kxtzuv",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.7,
+   "why": ""
+  },
+  {
+   "name": "الشمائل المحمدية",
+   "url": "https://backup.qurango.net/radio/shmaeel",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "نورين محمد صديق",
+   "url": "https://backup.qurango.net/radio/nourin_siddig",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  },
+  {
+   "name": "المختصر في تفسير القرآن الكريم باللغة الفلبينية",
+   "url": "https://backup.qurango.net/radio/mokhtasr-filipino",
+   "ok": true,
+   "kind": "stream",
+   "status": 200,
+   "secs": 0.6,
+   "why": ""
+  }
+ ]
+}
