@@ -3370,7 +3370,7 @@ if (document.getElementById("hubClips")) { const h = document.createElement("scr
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */
 { const m = document.createElement("script"); m.src = "/home-polish.js?v=bb64be22"; m.async = true; document.head.appendChild(m); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
-{ const s = document.createElement("script"); s.src = "/season.js?v=063a1d01"; s.async = true; document.head.appendChild(s); }
+{ const s = document.createElement("script"); s.src = "/season.js?v=303b7ad5"; s.async = true; document.head.appendChild(s); }
 
 /* boot */
 /* Don't force "#radio" into a clean URL: radio is the default view, so a
