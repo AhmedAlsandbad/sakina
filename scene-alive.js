@@ -29,7 +29,7 @@
     isha: "A <em>peaceful</em> night with the Quran"
   } : {
     fajr: "صباح <em>النور</em> مع القرآن",
-    duha: "لحظة <em>سكينة</em> مع القرآن، كل يوم",
+    duha: "لحظة <em>سكينة</em> مع القرآن، كل يوم",
     day: "استراحة <em>هادية</em> في نص يومك",
     asr: "دقايق <em>سكينة</em> قبل المغرب",
     maghrib: "ختام يومك <em>بآية</em>",
@@ -675,10 +675,18 @@
   var de = document.documentElement;
   /* measured with the pull taken off, so re-fitting never moves the sky (the page sets it first at load) */
   function skyUp() {
-    if (window.innerWidth > 760 || !sc.offsetParent) { de.classList.remove("sky-up"); return; }
+    if (window.innerWidth > 760) { de.classList.remove("sky-up"); return; }
+    /* the home view can be hidden for a moment while the page settles (fonts, hash): try again then,
+       instead of dropping the sky behind the header (seen in 4 of 14 test loads, Dec 26) */
+    if (!sc.offsetParent) { if ((skyUp.n = (skyUp.n || 0) + 1) < 40) setTimeout(skyUp, 250); return; }
+    skyUp.n = 0;
     var was = de.classList.contains("sky-up") ? parseFloat(getComputedStyle(de).getPropertyValue("--pull")) || 0 : 0;
     var pull = Math.round(sc.getBoundingClientRect().top + window.scrollY + was);
     if (pull > 0 && pull < 280) { if (!was || Math.abs(was - pull) > 1) de.style.setProperty("--pull", pull + "px"); de.classList.add("sky-up"); }
+    /* the first-paint script in index.html reads this next time, so it never has to measure the page while it loads */
+    if (pull > 0 && pull < 280) { try { localStorage.setItem("sakina:pull", JSON.stringify({ w: window.innerWidth, p: pull })); } catch (e) {} }
+    /* something above the sky for a moment at load (a card still settling): look again before giving up */
+    else if ((skyUp.m = (skyUp.m || 0) + 1) < 20) setTimeout(skyUp, 300);
     else de.classList.remove("sky-up");
   }
   var atTop = function () { de.classList.toggle("at-top", window.scrollY < 8); };

@@ -6,7 +6,7 @@
   function loadRuntime() {
     if (window.__sakinaPwaLoader || document.querySelector('script[data-sakina-runtime-loader]')) return;
     var runtime = document.createElement("script");
-    runtime.src = "/app-loader.js?v=5f407466";
+    runtime.src = "/app-loader.js?v=d5c6f815";
     runtime.async = false;
     runtime.dataset.sakinaRuntimeLoader = "1";
     document.head.appendChild(runtime);
@@ -50,11 +50,24 @@
       return;
     }
     var core = document.createElement("script");
-    core.src = "/seo-core.js?v=bd7b860a";
+    core.src = "/seo-core.js?v=4a4941f4";
     core.async = false;
     core.dataset.sakinaSeoCore = "1";
     core.onload = loadRuntime;
     core.onerror = loadRuntime;
     document.head.appendChild(core);
   });
+})();
+/* Language switch keeps where you are (his review, Dec 26): the ayah (#ayah-5), the mushaf page (?page=) and
+   other anchors ride along to the other language's page. */
+(function () {
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.lang-switch"); if (!a) return;
+    try {
+      var u = new URL(a.getAttribute("href"), location.href);
+      if (location.search && !u.search) u.search = location.search;
+      if (location.hash && /^#[\w-]{1,40}$/.test(location.hash) && !u.hash) u.hash = location.hash;
+      a.href = u.pathname + u.search + u.hash;
+    } catch (err) {}
+  }, true);
 })();

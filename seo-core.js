@@ -40,7 +40,7 @@
   const SURAH_SLUGS = ["al-fatiha","al-baqarah","aal-e-imran","an-nisa","al-maidah","al-anam","al-araf","al-anfal","at-tawba","yunus","hud","yusuf","ar-rad","ibrahim","al-hijr","an-nahl","al-isra","al-kahf","maryam","taha","al-anbiya","al-hajj","al-muminun","an-nur","al-furqan","ash-shuara","an-naml","al-qasas","al-ankabut","ar-rum","luqman","as-sajdah","al-ahzab","saba","fatir","ya-sin","as-saffat","sad","az-zumar","ghafir","fussilat","ash-shura","az-zukhruf","ad-dukhan","al-jathiyah","al-ahqaf","muhammad","al-fath","al-hujurat","qaf","adh-dhariyat","at-tur","an-najm","al-qamar","ar-rahman","al-waqiah","al-hadid","al-mujadila","al-hashr","al-mumtahanah","as-saff","al-jumuah","al-munafiqun","at-taghabun","at-talaq","at-tahrim","al-mulk","al-qalam","al-haqqah","al-maarij","nuh","al-jinn","al-muzzammil","al-muddaththir","al-qiyamah","al-insan","al-mursalat","an-naba","an-naziat","abasa","at-takwir","al-infitar","al-mutaffifin","al-inshiqaq","al-buruj","at-tariq","al-ala","al-ghashiyah","al-fajr","al-balad","ash-shams","al-layl","ad-duha","ash-sharh","at-tin","al-alaq","al-qadr","al-bayyinah","az-zalzalah","al-adiyat","al-qariah","at-takathur","al-asr","al-humazah","al-fil","quraysh","al-maun","al-kawthar","al-kafirun","an-nasr","al-masad","al-ikhlas","al-falaq","an-nas"];
   let verseCardP = null;
   const loadVerseCard = () => window.sakinaVerseCard ? Promise.resolve(window.sakinaVerseCard) : verseCardP || (verseCardP = new Promise((res, rej) => {
-    const t = document.createElement("script"); t.src = "/verse-card.js?v=987b24d3"; t.async = true;
+    const t = document.createElement("script"); t.src = "/verse-card.js?v=e2f86194"; t.async = true;
     t.onload = () => window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card"));
     t.onerror = () => { verseCardP = null; rej(new Error("card")); };
     document.head.appendChild(t);
@@ -330,6 +330,12 @@
     const reset = btn => { btn.innerHTML = PLAY; btn.setAttribute("aria-pressed", "false");
       if (btn.dataset.playLabel) btn.setAttribute("aria-label", btn.dataset.playLabel);
       btn.closest(".station-card")?.classList.remove("playing"); };
+    /* A stream that fails says so under its card (it used to fall back to Play silently). */
+    const note = (btn, msg) => { const card = btn.closest(".station-card") || btn.parentNode; let n = card.nextElementSibling;
+      if (!n || !n.classList.contains("station-note")) { if (!msg) return; n = document.createElement("p"); n.className = "station-note"; n.setAttribute("role", "status"); card.after(n); }
+      n.textContent = msg || ""; n.hidden = !msg; };
+    const fail = btn => { reset(btn); if (current === btn) current = null;
+      note(btn, document.documentElement.lang === "en" ? "This station's stream isn't reachable from its source right now. Try again later or pick another station." : "بث هذه الإذاعة غير متاح الآن من مصدرها. جرّب بعد قليل أو اختر إذاعة أخرى."); };
     stationBtns.forEach(btn => btn.addEventListener("click", () => {
       if (current === btn && !stream.paused) { stream.pause(); reset(btn); current = null; return; }
       if (current && current !== btn) reset(current);
@@ -339,16 +345,16 @@
       btn.innerHTML = PAUSE; btn.setAttribute("aria-pressed", "true");
       if (btn.dataset.playLabel) btn.setAttribute("aria-label", btn.dataset.playLabel.replace(/^تشغيل /, "إيقاف ").replace(/^Play /, "Pause "));
       btn.closest(".station-card")?.classList.add("playing");
-      const go = () => stream.play().catch(() => { reset(btn); current = null; });
+      note(btn, ""); const go = () => stream.play().catch(e => { if (e && e.name === "AbortError") { reset(btn); if (current === btn) current = null; } else fail(btn); });
       /* HLS stations (Abu Dhabi, Oman): native in Safari/iOS/Android; hls.js elsewhere, loaded on first use. */
       if (/\.m3u8(\?|$)/.test(btn.dataset.playStream) && !stream.canPlayType("application/vnd.apple.mpegurl")) {
-        loadHls().then(() => { if (current !== btn) return; if (hls) hls.destroy(); hls = new window.Hls(); hls.loadSource(btn.dataset.playStream); hls.attachMedia(stream); go(); }, () => { reset(btn); current = null; });
+        loadHls().then(() => { if (current !== btn) return; if (hls) hls.destroy(); hls = new window.Hls(); hls.on(window.Hls.Events.ERROR, (ev, d) => { if (d && d.fatal && current === btn) fail(btn); }); hls.loadSource(btn.dataset.playStream); hls.attachMedia(stream); go(); }, () => fail(btn));
         return;
       }
       if (hls) { hls.destroy(); hls = null; stream.src = btn.dataset.playStream; }
       go();
     }));
-    stream.addEventListener("error", () => { if (current) { reset(current); current = null; } });
+    stream.addEventListener("error", () => { if (current) fail(current); });
     stream.addEventListener("pause", () => { if (current && stream.paused) { const b = current; current = null; reset(b); } });
   }
 
@@ -498,13 +504,27 @@
     const key = "sakina:seoAdhkar:" + location.pathname;
     let saved = {};
     try { const v = JSON.parse(localStorage.getItem(key) || "{}"); if (v.day === day || v.day === utcDay) saved = v.c || {}; } catch (e) {}
-    const save = () => { try { localStorage.setItem(key, JSON.stringify({ day, c: saved })); } catch (e) {} };
+    /* morning, evening, sleep and after-prayer share one progress store with the app, in both languages
+       (specialist review): the app's key for the prayer city's day; today's page counts join it once,
+       taking the larger count, never the sum */
+    const GROUP = { morning: "m", evening: "e", sleep: "sleep", "after-prayer": "prayer" }[(location.pathname.match(/^\/(?:en\/)?adhkar\/([a-z-]+)\/$/) || [])[1]] || "";
+    const cityDay = () => { let tz = null; try { tz = JSON.parse(localStorage.getItem("sakina:cityTz") || "null"); } catch (e) {}
+      if (tz) try { const p = {}; new Intl.DateTimeFormat("en-US", { timeZone: tz, year: "numeric", month: "numeric", day: "numeric" }).formatToParts(new Date()).forEach(x => { p[x.type] = x.value; }); if (p.year) return p.year + "-" + (+p.month) + "-" + (+p.day); } catch (e) {}
+      const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
+    const appKey = GROUP ? "sakina:adh:" + cityDay() + ":" + GROUP : "";
+    if (appKey) { try { const a = JSON.parse(localStorage.getItem(appKey) || "{}") || {}; Object.keys(saved).forEach(id => { a[id] = Math.max(a[id] || 0, saved[id] || 0); }); saved = a; localStorage.setItem(appKey, JSON.stringify(saved)); localStorage.removeItem(key); } catch (e) {} }
+    const save = () => { try { if (appKey) localStorage.setItem(appKey, JSON.stringify(saved)); else localStorage.setItem(key, JSON.stringify({ day, c: saved })); } catch (e) {} };
     /* Favourites: star any dhikr, then filter the page to favourites only.
        Stored on-device across pages (sakina:adhkarFav = ["<path>#<id>", …]). */
     let favs = [];
     try { favs = JSON.parse(localStorage.getItem("sakina:adhkarFav") || "[]"); if (!Array.isArray(favs)) favs = []; } catch (e) { favs = []; }
     const favKey = id => location.pathname + "#" + id;
-    const saveFavs = () => { try { localStorage.setItem("sakina:adhkarFav", JSON.stringify(favs)); } catch (e) {} };
+    /* the app's favourites (ids) count here too, and a star here is saved for the app as well */
+    let appFavs = []; try { appFavs = GROUP ? (JSON.parse(localStorage.getItem("sakina:adhFav") || "[]") || []) : []; } catch (e) { appFavs = []; }
+    if (GROUP) appFavs.forEach(id => { if (!favs.includes(favKey(id)) && document.getElementById(id)) favs.push(favKey(id)); });
+    const saveFavs = () => { try { localStorage.setItem("sakina:adhkarFav", JSON.stringify(favs));
+      if (GROUP) { const mine = favs.filter(k => k.startsWith(location.pathname + "#")).map(k => k.split("#")[1]);
+        const ids = boxes.map(b => b.id); appFavs = appFavs.filter(id => !ids.includes(id)).concat(mine); localStorage.setItem("sakina:adhFav", JSON.stringify(appFavs)); } } catch (e) {} };
     let favOnly = false;
     const top = document.createElement("div");
     top.className = "adhkar-progress"; top.setAttribute("aria-live", "polite");

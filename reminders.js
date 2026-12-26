@@ -81,10 +81,10 @@
       : { title: `سكينة قرآن · صلاة ${o.n}`, body: o.lead ? `متبقي ${ard(o.lead)} دقائق على صلاة ${o.n} في ${o.city}.` : `حان الآن وقت صلاة ${o.n} في ${o.city}.`, url: "/#prayer" };
     if (kind === "morning") return en
       ? { title: "Sakina · Morning adhkar", body: "It's time for the morning adhkar. Start your day remembering Allah.", url: "/en/adhkar/morning/" }
-      : { title: "سكينة قرآن · أذكار الصباح", body: "حان وقت أذكار الصباح. ابدأ يومك بذكر الله.", url: "/#adhkar" };
+      : { title: "سكينة قرآن · أذكار الصباح", body: "حان وقت أذكار الصباح. ابدأ يومك بذكر الله.", url: "/?period=morning#adhkar" };
     if (kind === "evening") return en
       ? { title: "Sakina · Evening adhkar", body: "It's time for the evening adhkar. Open Sakina and finish your adhkar.", url: "/en/adhkar/evening/" }
-      : { title: "سكينة قرآن · أذكار المساء", body: "حان وقت أذكار المساء. افتح سكينة وأكمل أذكارك.", url: "/#adhkar" };
+      : { title: "سكينة قرآن · أذكار المساء", body: "حان وقت أذكار المساء. افتح سكينة وأكمل أذكارك.", url: "/?period=evening#adhkar" };
     if (kind === "kahf") return en
       ? { title: "Sakina · Surah Al-Kahf", body: "Jumu'ah Mubarak. Open Surah Al-Kahf to read it or listen to it.", url: "/en/surahs/al-kahf/" }
       : { title: "سكينة قرآن · سورة الكهف", body: "جمعة مباركة. افتح سورة الكهف واقرأها أو استمع لها.", url: "/surahs/al-kahf/" };
@@ -717,14 +717,16 @@
           ...reminderCopy(lang, "prayer", { k: prayer.k, n: prayer.n, lead, city: city.name, cityEn: city.city || city.name }),
           lang,
           tag: `sakina-prayer-${prayer.k}-${day}`,
-          kind: "urgent"
+          kind: "urgent",
+          /* the service worker words it when it is shown (audit 202) and ranks it (audit 208) */
+          prayerAt: prayerEpoch, lead, pn: lang === "en" ? prayer.k : prayer.n, cityName: lang === "en" ? (city.city || city.name) : city.name, rank: lead ? 2 : 1
         });
       });
       if (prefs.adhkar.morning.enabled) {
-        events.push({ id: `adhkar:morning:${day}`, at: zonedTimeToEpoch(day, prefs.adhkar.morning.time, tz), ...reminderCopy(lang, "morning"), lang, tag: `sakina-adhkar-morning-${day}` });
+        events.push({ id: `adhkar:morning:${day}`, at: zonedTimeToEpoch(day, prefs.adhkar.morning.time, tz), ...reminderCopy(lang, "morning"), lang, tag: `sakina-adhkar-morning-${day}`, rank: 3 });
       }
       if (prefs.adhkar.evening.enabled) {
-        events.push({ id: `adhkar:evening:${day}`, at: zonedTimeToEpoch(day, prefs.adhkar.evening.time, tz), ...reminderCopy(lang, "evening"), lang, tag: `sakina-adhkar-evening-${day}` });
+        events.push({ id: `adhkar:evening:${day}`, at: zonedTimeToEpoch(day, prefs.adhkar.evening.time, tz), ...reminderCopy(lang, "evening"), lang, tag: `sakina-adhkar-evening-${day}`, rank: 3 });
       }
       if (prefs.wird && prefs.wird.enabled) {
         events.push({ id: `wird:${day}`, at: zonedTimeToEpoch(day, cleanTime(prefs.wird.time) || "08:00", tz), ...reminderCopy(lang, "wird"), lang, tag: `sakina-wird-${day}` });
@@ -774,8 +776,15 @@
       timers.push(setTimeout(() => fireEvent(event), Math.max(1000, result.deferredUntil - Date.now() + 500)));
       return;
     }
+    /* marked as sent only when it was shown (specialist review): a failed show is tried again a minute
+       later, up to three times */
+    if (!result || !result.shown) {
+      if (result && result.skipped) { markFired(event.id); return; }
+      event.tries = (event.tries || 0) + 1;
+      if (event.tries < 3) timers.push(setTimeout(() => fireEvent(event), 60000));
+      return;
+    }
     markFired(event.id);
-    if (!result || !result.shown) return;
     track("reminder_fired", { reminder_id: event.id.split(":").slice(0, 2).join(":"), foreground_scheduler: true });
   }
   // The worker applies the calm rules (one notification at a time, 15 quiet minutes after

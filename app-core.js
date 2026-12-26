@@ -94,7 +94,11 @@ const sortKey = name => tight(name).replace(/^ال/, "");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const debounce = (f, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => f(...a), ms); }; };
 const idle = f => ("requestIdleCallback" in window ? requestIdleCallback(f, { timeout: 2500 }) : setTimeout(f, 800));
-const todayKey = () => { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
+/* the day follows the prayer city's time zone when one is saved, so counters start again at the city's
+   midnight (specialist review); seo-core.js uses the same rule for the adhkar pages */
+const todayKey = () => { const d = new Date(); let tz = null; try { tz = JSON.parse(localStorage.getItem("sakina:cityTz") || "null"); } catch (e) {}
+  if (tz) try { const p = {}; new Intl.DateTimeFormat("en-US", { timeZone: tz, year: "numeric", month: "numeric", day: "numeric" }).formatToParts(d).forEach(x => { p[x.type] = x.value; }); if (p.year) return p.year + "-" + (+p.month) + "-" + (+p.day); } catch (e) {}
+  return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
 let toastT;
 function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2400); }
 
@@ -204,9 +208,11 @@ function setMeta(it) {
   const sh = $("#sheet"); if (photo) sh.dataset.photo = photo; else delete sh.dataset.photo;
   $("#capTitle").textContent = it.title;
   $("#capSub").textContent = it.sub;
-  $("#shEyebrow").textContent = it.eyebrow || "";
+  /* one live sign in the full player: the red "مباشر" badge; the eyebrow keeps the country and a sub that only says "live" is left out */
+  const isLive = it.kind === "live"; sh.dataset.kind = it.kind || "";
+  $("#shEyebrow").textContent = isLive ? (it.eyebrow || "").replace(/^بث مباشر\s*·\s*/, "") : (it.eyebrow || "");
   $("#shTitle").textContent = it.title;
-  $("#shSub").textContent = it.sub;
+  $("#shSub").textContent = isLive && /^\s*بث مباشر\s*$/.test(it.sub || "") ? "" : it.sub;
   if (it.kind === "live") {
     $("#heroEyebrow").textContent = it.eyebrow || "بث مباشر";
     $("#heroTitle").textContent = it.title;
@@ -257,7 +263,7 @@ function paint(st) {
   P.state = st;
   if (document.documentElement.dataset.player !== st) document.documentElement.dataset.player = st;
   const icon = st === "playing" ? IC.pause : st === "loading" ? IC.load : IC.play;
-  const label = st === "playing" ? "إيقاف" : "تشغيل";
+  const label = st === "playing" ? "إيقاف" : st === "error" ? "إعادة المحاولة" : "تشغيل";
   for (const id of ["#capBtn", "#shPlay"]) { $(id).innerHTML = icon; $(id).setAttribute("aria-label", label); }
   const cur = P.cur, live = cur && cur.kind === "live";
   // hero reflects live radio only
@@ -328,7 +334,7 @@ function paint(st) {
   paintPlayButtons(st);
   /* Audit part 2, §27 (Dec 25): calm, specific messages with a way forward. */
   if (st === "error" && cur) toast(!navigator.onLine ? "لا يوجد اتصال بالإنترنت الآن. سنكمل التشغيل تلقائيًا عند عودته."
-    : live ? "انقطع البث مؤقتًا. اضغط «إعادة المحاولة» أو اختر إذاعة أخرى." : "هذه التلاوة غير متاحة حاليًا. يمكنك اختيار قارئ آخر.");
+    : live ? "انقطع البث مؤقتًا. اضغط «إعادة المحاولة» أو اختر إذاعة أخرى." : "تعذّر تشغيل التلاوة الآن. اضغط زر التشغيل لإعادة المحاولة أو اختر قارئًا آخر.");
   paintContinue(st);
   renderQueue();
   Wave.sync();
@@ -547,7 +553,7 @@ function start(it) {
       : k.startsWith("r:") ? "ruqyah" : k.startsWith("sleep:") ? "sleep" : k.startsWith("fatiha") ? "sadaqa_fatiha" : (it.kind || "other");
     track("play", { content_type: type, item_name: it.title, reciter: it.sub || "", riwaya: it.eyebrow || "" }); }
   playbackEpoch++; clearTimeout(retryTimer); retryPending = false;
-  P.cur = it; P.retries = 0; P.hostFallbackTried = false; setMeta(it); store.set("lastItem", it);
+  P.cur = it; P.retries = 0; P.hostFallbackTried = false; P.altTried = false; setMeta(it); store.set("lastItem", it);
   if (typeof inited !== "undefined" && inited.quran) { renderContinueCard(); updateShelfVisibility(); }
   load(true);
   try { document.dispatchEvent(new CustomEvent("sakina:trackchange")); } catch (e) {}
@@ -574,6 +580,8 @@ function hlsAttach(url, epoch) {
 function load(fresh) {
   clearTimeout(P.stallT); P.want = true;
   const it = P.cur, epoch = playbackEpoch;
+  /* a station whose source is known to be off: say so at once instead of three failed tries (audit A1) */
+  if (it.down) { P.want = false; paint("idle"); toast("بث " + (it.title || "هذه الإذاعة") + " متوقف من مصدره حاليًا. اختر إذاعة أخرى."); return; }
   /* A surah the listener saved for offline plays from the device (sakina-tools.js). */
   const local = it.kind === "file" && window.sakinaTools && window.sakinaTools.offlineSrc ? window.sakinaTools.offlineSrc(it.url) : "";
   hlsDetach();
@@ -591,14 +599,30 @@ function load(fresh) {
   paint("loading");
   const p = audio.play();
   if (p) p.catch(err => { if (epoch !== playbackEpoch) return; if (err && err.name === "NotAllowedError") { P.want = false; paint("idle"); } else fail(); });
-  P.stallT = setTimeout(() => { if (P.want && (audio.paused || audio.readyState < 3)) fail(); }, 12000);
+  P.loadAt = Date.now(); P.slow = false;
+  armStall(it.kind === "live" ? (slowHost(it.url) ? 20000 : 12000) : slowHost(it.url) ? 25000 : 15000);
+}
+/* audit A3: hosts known to answer slowly on the first request (third-party archive.org items) */
+function slowHost(u) { return /archive\.org|quranicaudio\.com|radiotunisienne\.tn/.test(String(u || "")); }
+function armStall(ms) {
+  clearTimeout(P.stallT);
+  P.stallT = setTimeout(() => {
+    if (!P.want || !(audio.paused || audio.readyState < 3)) return;
+    const cur = P.cur, waited = Date.now() - (P.loadAt || Date.now());
+    /* still fetching and nothing failed: keep waiting (up to 60 s for a recording), tell the listener */
+    if (cur && cur.kind !== "live" && !audio.error && audio.networkState === 2 && waited < 60000) {
+      if (!P.slow) { P.slow = true; paint("loading"); toast("المصدر بطيء في الرد، التلاوة بتتحمّل… استنى ثواني."); }
+      armStall(10000); return;
+    }
+    fail();
+  }, ms);
 }
 function fail() {
   clearTimeout(P.stallT);
   if (!P.want || !P.cur || retryPending) return;
   /* No network (Wi-Fi to mobile data, tunnel, lift): keep the intent and wait for the
      connection instead of spending the retries; the "online" handler resumes. */
-  if (!navigator.onLine) { P.waitNet = true; if (P.cur.kind === "file") P.pendingSeek = audio.currentTime || P.pendingSeek || 0; paint("loading"); return; }
+  if (!navigator.onLine && !String(audio.getAttribute("src") || "").startsWith("blob:")) { P.waitNet = true; if (P.cur.kind === "file") P.pendingSeek = audio.currentTime || P.pendingSeek || 0; paint("loading"); return; }
   /* A saved copy that will not play: forget it for this visit and use the network. */
   if (String(audio.getAttribute("src") || "").startsWith("blob:") && window.sakinaTools && window.sakinaTools.offlineDrop) {
     window.sakinaTools.offlineDrop(P.cur.url); if (P.cur.kind === "file") P.pendingSeek = audio.currentTime || P.pendingSeek || 0;
@@ -607,6 +631,14 @@ function fail() {
   /* The backup.qurango.net host is flaky under load (audit 2026-12-11:
      most scan failures were transient 500s): retry once on the primary
      qurango.net host before the normal retry/error path. */
+  /* audit A4: a second copy of the very same recording (same reciter, same riwayah, file lengths
+     matching within a second) is tried once before the normal retries */
+  const altFrom = P.cur.url && Object.keys(ALT_SOURCES).find(k => P.cur.url.startsWith(k));
+  if (!P.altTried && altFrom) {
+    P.altTried = true; if (P.cur.kind === "file") P.pendingSeek = audio.currentTime || P.pendingSeek || 0;
+    P.cur.url = ALT_SOURCES[altFrom] + P.cur.url.slice(altFrom.length);
+    paint("loading"); load(false); return;
+  }
   if (!P.hostFallbackTried && P.cur.url && P.cur.url.includes("backup.qurango.net")) {
     P.hostFallbackTried = true;
     P.cur.url = P.cur.url.replace("backup.qurango.net", "qurango.net");
@@ -667,7 +699,7 @@ audio.addEventListener("playing", () => {
 });
 /* a live stream that stops sending data reconnects after 8 s (a fresh connection is quicker than
    waiting); a surah file gets 15 s to refill its buffer before the retry path */
-audio.addEventListener("waiting", () => { if (!P.want) return; paint("loading"); clearTimeout(P.stallT); P.stallT = setTimeout(() => { if (audio.readyState < 3) fail(); }, P.cur && P.cur.kind === "live" ? 8000 : 15000); });
+audio.addEventListener("waiting", () => { if (!P.want) return; paint("loading"); P.loadAt = Date.now(); armStall(P.cur && P.cur.kind === "live" ? 8000 : P.cur && slowHost(P.cur.url) ? 25000 : 15000); });
 audio.addEventListener("pause", () => {
   if (!P.want && !audio.ended && P.state !== "error") { paint("idle"); return; }
   // paused by the system (call, headphones unplugged, lock-screen control): reflect it
@@ -743,11 +775,15 @@ audio.addEventListener("timeupdate", () => {
 let seeking = false;
 seekBar.addEventListener("input", e => { seeking = true; lastCurSec = -1; tCur.textContent = fmt(e.target.value / 1000 * (audio.duration || 0)); });
 seekBar.addEventListener("change", e => { const d = audio.duration || 0; if (d) audio.currentTime = e.target.value / 1000 * d; seeking = false; });
+/* a saved copy (blob:) plays without the network: losing or getting the connection back neither pauses
+   it nor restarts it (specialist review) */
+const playingLocal = () => String(audio.getAttribute("src") || "").startsWith("blob:");
 window.addEventListener("online", () => {
   if (!P.cur) return;
+  if (playingLocal() && !audio.paused && P.state !== "error") return;
   if (P.waitNet || P.state === "error" || (P.want && audio.paused)) { P.waitNet = false; P.retries = 0; if (P.cur.kind === "file") P.pendingSeek = audio.currentTime || P.pendingSeek || 0; P.want = true; load(false); }
 });
-window.addEventListener("offline", () => { if (P.want && P.cur) { P.waitNet = true; paint("loading"); } });
+window.addEventListener("offline", () => { if (P.want && P.cur && !playingLocal()) { P.waitNet = true; paint("loading"); } });
 
 /* controls */
 $("#capBtn").onclick = toggle;
@@ -918,9 +954,11 @@ function sleepCheck() {
     $("#sleepSel").value = "0"; sleepLabel(); emitSleepChange(); toast("انتهى مؤقت النوم"); return;
   }
   if (Date.now() - (P.lblT || 0) > 15000) { P.lblT = Date.now(); sleepLabel(); }
+  /* the fade runs only while the page is visible; in the background it keeps full volume and stops at the
+     real end time, never early (audit 215); coming back mid-fade restores the volume and fades from there */
   if (left <= FADE_MS && P.want) {
+    if (document.hidden) { if (sleepV0 !== null) { audio.volume = sleepV0; sleepV0 = null; } return; }
     if (sleepV0 === null) sleepV0 = audio.volume;
-    if (document.hidden) { P.sleepEnd = Date.now(); sleepCheck(); return; }
     audio.volume = Math.max(0, sleepV0 * left / FADE_MS);
   }
 }
@@ -942,7 +980,7 @@ audio.addEventListener("timeupdate", sleepCheck);
 document.addEventListener("visibilitychange", sleepCheck);
 function sleepLabel() {
   const b = $("#sleepBtn"), t = $("#sleepTxt");
-  if (P.sleepAtEnd) { b.classList.add("on"); t.textContent = "آخر السورة"; return; }
+  if (P.sleepAtEnd) { b.classList.add("on"); t.textContent = P.cur && P.cur.kind === "file" && /^سورة/.test(P.cur.title || "") ? "آخر السورة" : "آخر المقطع"; return; }
   if (!P.sleepEnd) { b.classList.remove("on"); t.textContent = ""; return; }
   b.classList.add("on"); t.textContent = ard(Math.max(0, Math.ceil((P.sleepEnd - Date.now()) / 60000))) + "د";
 }
@@ -985,7 +1023,7 @@ const loadPlayerText = () => {
     }
     playerTextLoading = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-text.js?v=b22a5f7c"; s.dataset.sakinaPlayerText = "1";
+      s.src = "/player-text.js?v=abaeec65"; s.dataset.sakinaPlayerText = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     }).catch(e => { playerTextLoading = null; throw e; });
@@ -1011,7 +1049,7 @@ $("#shStageBtn").onclick = () => {
     }
     playerStageLoading = loadPlayerText().then(() => new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-stage.js?v=7365ecec"; s.dataset.sakinaPlayerStage = "1";
+      s.src = "/player-stage.js?v=89dabe86"; s.dataset.sakinaPlayerStage = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     })).catch(() => { playerStageLoading = null; toast("تعذّر فتح وضع العرض"); });
@@ -1133,7 +1171,7 @@ window.addEventListener("popstate", e => {
 /* Station emblem: the city's first letter (without «ال») in the gold seal on each card;
    scripts/prerender_stations.py applies the same rule to the pre-rendered cards. */
 const stEmblem = n => (n.startsWith("ال") && n.length > 3 ? n.slice(2) : n).slice(0, 1);
-const stationItem = s => ({ kind: "live", key: "st:" + s.id, title: s.full, sub: s.note, eyebrow: "بث مباشر · " + s.tag, url: s.url });
+const stationItem = s => ({ kind: "live", key: "st:" + s.id, title: s.full, sub: s.note, eyebrow: "بث مباشر · " + s.tag, url: s.url, down: !!s.down });
 let RADIOS = [], radShown = 12;
 const INIT = {};
 INIT.radio = () => {
@@ -1368,7 +1406,7 @@ function renderRadios() {
     if (restShown.length) rowsHtml += `<div class="group-h">كل الإذاعات</div><div class="rows">` + restShown.map(radioRow).join("") + `</div>`;
   } else rowsHtml = `<div class="rows">` + stationRows + shown.map(radioRow).join("") + `</div>`;
   $("#radList").classList.toggle("no-anim", !!q); /* searching re-renders per keystroke: no entrance replay */
-  $("#radList").innerHTML = (shown.length || stationRows) ? rowsHtml : `<div class="empty">${radioFavOnly ? "لا توجد إذاعات مفضلة مطابقة." : "لا توجد إذاعة بهذا الاسم"}</div>`;
+  $("#radList").innerHTML = (shown.length || stationRows) ? rowsHtml : (norm($("#radSearch").value) && !radioFavOnly) ? "" : `<div class="empty">${radioFavOnly ? "لا توجد إذاعات مفضلة مطابقة." : "لا توجد إذاعة بهذا الاسم"}</div>`;
   $("#radMore").hidden = list.length <= radShown;
   noteSearchResults("radio", $("#radSearch").value, list.length + favoriteStations.length);
   paint(P.state);
@@ -1454,6 +1492,11 @@ const NAME_FIX = { "القارئ ياسين": "ياسين الجزائري", "ش
    non-Hafs title could spoof. Every other riwaya is hidden, and a reciter
    with no Hafs moshaf disappears from the list entirely. */
 const isHafsMoshaf = m => m.rewaya_id === 1;
+/* Same recording on a second host (checked on CI Dec 26: all 114 lengths match within a second). */
+const ALT_SOURCES = {
+  "https://download.quranicaudio.com/quran/hamad_sinan/": "https://archive.org/download/hamadsnan/",
+  "https://download.quranicaudio.com/quran/abdulmun3im_abdulmubdi2/": "https://archive.org/download/abdalmonaim_abdallmobdiae/"
+};
 /* Reciters Mo asked for who are not in the mp3quran catalogue. Audio is hosted
    on archive.org (third-party uploads); only the surahs listed exist there, so
    each moshaf lists exactly those. Negative ids cannot collide with mp3quran. */
@@ -1563,7 +1606,37 @@ const CUSTOM_RECITERS = [
   { id: -117, name: "مشاري البغلي", moshaf: [{ id: -1171, rewaya_id: 1, rw: "حفص عن عاصم", type: "تلاوات مختارة",
     server: "https://archive.org/download/055_20191aaaaaaaaaaaaaaaaaaaaaa125/",
     list: [1, 51, 54, 55, 62, 63, 67, 68, 69, 70, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114],
-    files: { 1: "001%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%81%D8%A7%D8%AA%D8%AD%D8%A9%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 51: "051%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B0%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 54: "054%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D9%85%D8%B1%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 55: "055%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 62: "062%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D8%A9%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 63: "063%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%81%D9%82%D9%88%D9%86%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 67: "067%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D9%84%D9%83%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 68: "068%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D9%84%D9%85%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 69: "069%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AD%D8%A7%D9%82%D8%A9%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 70: "070%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%B1%D8%AC%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 78: "078%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%86%D8%A8%D8%A3%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 79: "079%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%86%D8%A7%D8%B2%D8%B9%D8%A7%D8%AA%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 80: "080%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%B9%D8%A8%D8%B3%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 81: "081%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AA%D9%83%D9%88%D9%8A%D8%B1%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 82: "082%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A7%D9%86%D9%81%D8%B7%D8%A7%D8%B1%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 83: "083%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%B7%D9%81%D9%81%D9%8A%D9%86%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 84: "084%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A7%D9%86%D8%B4%D9%82%D8%A7%D9%82%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 85: "085%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A8%D8%B1%D9%88%D8%AC%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 86: "086%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A7%D8%B1%D9%82%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 87: "087%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B9%D9%84%D9%89%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 88: "088%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%BA%D8%A7%D8%B4%D9%8A%D8%A9%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 89: "089%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%81%D8%AC%D8%B1%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 90: "090%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A8%D9%84%D8%AF%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 91: "091%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B4%D9%85%D8%B3%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 92: "092%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%84%D9%8A%D9%84%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 93: "093%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B6%D8%AD%D9%89%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 94: "094%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B4%D8%B1%D8%AD%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 95: "095%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AA%D9%8A%D9%86%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 96: "096%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B9%D9%84%D9%82%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 97: "097%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D8%AF%D8%B1%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 98: "098%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A8%D9%8A%D9%86%D8%A9%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 99: "099%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B2%D9%84%D8%B2%D9%84%D8%A9%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 100: "100%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A7%D8%AA%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 101: "101%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D8%A7%D8%B1%D8%B9%D8%A9%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 102: "102%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AA%D9%83%D8%A7%D8%AB%D8%B1%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 103: "103%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B9%D8%B5%D8%B1%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 104: "104%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%87%D9%85%D8%B2%D8%A9%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 105: "105%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%81%D9%8A%D9%84%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 106: "106%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D9%82%D8%B1%D9%8A%D8%B4%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 107: "107%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%A7%D8%B9%D9%88%D9%86%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 108: "108%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%83%D9%88%D8%AB%D8%B1%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 109: "109%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%83%D8%A7%D9%81%D8%B1%D9%88%D9%86%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 110: "110%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%86%D8%B5%D8%B1%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 111: "111%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%B3%D8%AF%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 112: "112%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A5%D8%AE%D9%84%D8%A7%D8%B5%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 113: "113%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%81%D9%84%D9%82%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 114: "114%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%86%D8%A7%D8%B3%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3" } }] }
+    files: { 1: "001%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%81%D8%A7%D8%AA%D8%AD%D8%A9%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 51: "051%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B0%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 54: "054%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D9%85%D8%B1%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 55: "055%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 62: "062%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D8%A9%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 63: "063%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%81%D9%82%D9%88%D9%86%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 67: "067%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D9%84%D9%83%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 68: "068%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D9%84%D9%85%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 69: "069%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AD%D8%A7%D9%82%D8%A9%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 70: "070%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%B1%D8%AC%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 78: "078%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%86%D8%A8%D8%A3%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 79: "079%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%86%D8%A7%D8%B2%D8%B9%D8%A7%D8%AA%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 80: "080%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%B9%D8%A8%D8%B3%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 81: "081%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AA%D9%83%D9%88%D9%8A%D8%B1%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 82: "082%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A7%D9%86%D9%81%D8%B7%D8%A7%D8%B1%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 83: "083%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%B7%D9%81%D9%81%D9%8A%D9%86%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 84: "084%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A7%D9%86%D8%B4%D9%82%D8%A7%D9%82%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 85: "085%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A8%D8%B1%D9%88%D8%AC%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 86: "086%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A7%D8%B1%D9%82%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 87: "087%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B9%D9%84%D9%89%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 88: "088%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%BA%D8%A7%D8%B4%D9%8A%D8%A9%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 89: "089%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%81%D8%AC%D8%B1%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 90: "090%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A8%D9%84%D8%AF%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 91: "091%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B4%D9%85%D8%B3%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 92: "092%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%84%D9%8A%D9%84%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 93: "093%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B6%D8%AD%D9%89%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 94: "094%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B4%D8%B1%D8%AD%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 95: "095%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AA%D9%8A%D9%86%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 96: "096%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B9%D9%84%D9%82%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 97: "097%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D8%AF%D8%B1%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 98: "098%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A8%D9%8A%D9%86%D8%A9%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 99: "099%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B2%D9%84%D8%B2%D9%84%D8%A9%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 100: "100%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A7%D8%AA%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 101: "101%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D8%A7%D8%B1%D8%B9%D8%A9%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 102: "102%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AA%D9%83%D8%A7%D8%AB%D8%B1%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 103: "103%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B9%D8%B5%D8%B1%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 104: "104%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%87%D9%85%D8%B2%D8%A9%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 105: "105%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%81%D9%8A%D9%84%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 106: "106%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D9%82%D8%B1%D9%8A%D8%B4%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 107: "107%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%A7%D8%B9%D9%88%D9%86%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 108: "108%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%83%D9%88%D8%AB%D8%B1%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 109: "109%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%83%D8%A7%D9%81%D8%B1%D9%88%D9%86%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 110: "110%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%86%D8%B5%D8%B1%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 111: "111%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%B3%D8%AF%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 112: "112%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A5%D8%AE%D9%84%D8%A7%D8%B5%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 113: "113%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%81%D9%84%D9%82%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3", 114: "114%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%86%D8%A7%D8%B3%20-%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A8%D8%BA%D9%84%D9%8A.mp3" } }] },
+  /* Added 2026-12-26 at his request, from QuranicAudio (section "Recitations", Hafs). Checked on CI:
+     all 114 files exist for each, durations match a full mushaf (no excerpts), byte ranges and CORS work.
+     Not in the mp3quran catalogue or this list (by Arabic/English name and server). QuranicAudio allows
+     free non-commercial use and names no license for streaming elsewhere; flagged on /sources/,
+     removed on any rights-holder request. */
+  { id: -118, name: "أحمد طاحون", moshaf: [{ id: -1181, rewaya_id: 1, rw: "حفص عن عاصم", type: "مرتل",
+    server: "https://download.quranicaudio.com/quran/ahmad_tahoun/mp3/",
+    list: Array.from({ length: 114 }, (_, i) => i + 1) }] },
+  { id: -119, name: "فرمان شواني", moshaf: [{ id: -1191, rewaya_id: 1, rw: "حفص عن عاصم", type: "مرتل",
+    server: "https://download.quranicaudio.com/quran/farman_shawani/mp3/",
+    list: Array.from({ length: 114 }, (_, i) => i + 1) }] },
+  { id: -120, name: "عاصم عبد العليم", moshaf: [{ id: -1201, rewaya_id: 1, rw: "حفص عن عاصم", type: "مرتل",
+    server: "https://download.quranicaudio.com/quran/asim_abdulaleem/",
+    list: Array.from({ length: 114 }, (_, i) => i + 1) }] },
+  { id: -121, name: "عزيز عليلي", moshaf: [{ id: -1211, rewaya_id: 1, rw: "حفص عن عاصم", type: "مرتل",
+    server: "https://download.quranicaudio.com/quran/aziz_alili/",
+    list: Array.from({ length: 114 }, (_, i) => i + 1) }] },
+  { id: -122, name: "حمد سنان", moshaf: [{ id: -1221, rewaya_id: 1, rw: "حفص عن عاصم", type: "مرتل",
+    server: "https://download.quranicaudio.com/quran/hamad_sinan/",
+    list: Array.from({ length: 114 }, (_, i) => i + 1) }] },
+  { id: -123, name: "عبد المنعم عبد المبدئ", moshaf: [{ id: -1231, rewaya_id: 1, rw: "حفص عن عاصم", type: "مرتل",
+    server: "https://download.quranicaudio.com/quran/abdulmun3im_abdulmubdi2/",
+    list: Array.from({ length: 114 }, (_, i) => i + 1) }] },
+  /* Added 2026-12-26 at his request. archive.org item "ahmed-kasab" (third-party upload, no license
+     stated): 114 files, every length in line with a full mushaf (no excerpts). Not in the mp3quran
+     catalogue or this list. The item doesn't name the riwayah; his other uploads say Hafs features
+     (توسط المنفصل). Flagged on /sources/; removed on any rights-holder request. */
+  { id: -124, name: "أحمد كاسب", moshaf: [{ id: -1241, rewaya_id: 1, rw: "حفص عن عاصم", type: "مرتل",
+    server: "https://archive.org/download/ahmed-kasab/",
+    list: Array.from({ length: 114 }, (_, i) => i + 1) }] },
 ];
 /* A clip moshaf from { surah: file name without .mp3 }: the sorted surah
    list plus the URL-encoded file for each surah. */
@@ -1867,6 +1940,22 @@ INIT.quran = async () => {
     } else if (location.hash === "#quran" && last && store.get("quranOpen", false)) openReciter(last.rec, last.moshaf);
   } catch (e) { $("#recList").innerHTML = `<div class="empty">تعذّر تحميل القرّاء. <button class="link-btn" id="recRetry">إعادة المحاولة</button></div>`; $("#recRetry").onclick = () => { inited.quran = false; INIT.quran(); }; }
 };
+/* combined search (his review, Dec 26): «الكهف الحصري», «البقرة مشاري» = a surah and a reciter in one query */
+function comboHits(q) {
+  const words = (q || "").split(" ").filter(Boolean); if (words.length < 2 || !RECITERS.length) return [];
+  const bare = w => w.replace(/^ال(?=..)/, "");
+  const surahOf = part => { const b = bare(part.replace(/^سوره\s+/, "")); if (b.length < 2) return 0;
+    let hit = 0; for (const k of Object.keys(SUWAR)) { const nm = bare(norm(SUWAR[k]).replace(/\s+/g, "")); if (nm === b.replace(/\s+/g, "")) return +k; if (!hit && b.length > 2 && nm.startsWith(b.replace(/\s+/g, ""))) hit = +k; } return hit; };
+  const out = [], seen = new Set();
+  for (let k = 1; k < words.length; k++) for (const [sp, rp] of [[words.slice(0, k), words.slice(k)], [words.slice(-k), words.slice(0, words.length - k)]]) {
+    const n = surahOf(sp.join(" ")); if (!n) continue;
+    const rq = rp.join(" ");
+    RECITERS.filter(r => matches(rq, r.name)).sort((a, b) => ((a.fam < 0 ? 99 : a.fam) - (b.fam < 0 ? 99 : b.fam))).forEach(r => {
+      const m = r.moshaf.filter(x => x.list.includes(n)).sort((a, b) => b.list.length - a.list.length)[0];
+      if (m && !seen.has(r.id + ":" + n) && out.length < 4) { seen.add(r.id + ":" + n); out.push({ r, m, n }); } });
+  }
+  return out;
+}
 function renderRecs() {
   const q = norm($("#recSearch").value);
   if (!RECITERS.length) {
@@ -1913,6 +2002,8 @@ function renderRecs() {
     if (surahHits.length) html += `<div class="group-h">السور</div><div class="rows">` +
       surahHits.map(n => `<button class="item" data-sura-search="${n}" aria-label="تشغيل سورة ${esc(SUWAR[n])}"><span class="medal">${ard(n)}</span><span class="t"><b>سورة ${esc(SUWAR[n])}</b><small>استمع بصوت قارئك الأخير أو أشهر القراء</small></span>${IC.play}</button>`).join("") + `</div>`;
   }
+  const combo = q ? comboHits(q) : [];
+  if (combo.length) html = `<div class="group-h">السورة بصوت القارئ</div><div class="rows">` + combo.map(c => `<button class="item" data-combo="${c.r.id}:${c.m.id}:${c.n}" aria-label="تشغيل سورة ${esc(SUWAR[c.n])} بصوت ${esc(c.r.name)}"><span class="medal">${ard(c.n)}</span><span class="t"><b>سورة ${esc(SUWAR[c.n])}</b><small>بصوت ${esc(c.r.name)}</small></span>${IC.arrow}</button>`).join("") + `</div>` + html;
   if (fam.length) html += `<div class="group-h">الأشهر</div><div class="rec-rail" role="list">` + fam.map(r => `<button class="rail-item" role="listitem" data-rec="${r.id}" style="--h:${avatarHue(r.id)}">${REC_PHOTOS[r.id] ? `<span class="av av-photo"><img src="/reciters/photos/${REC_PHOTOS[r.id]}.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span>` : `<span class="av av-name${shortName(r.name).length > 6 ? " is-long" : ""}" aria-hidden="true">${esc(shortName(r.name))}</span>`}<b>${esc(r.name)}</b></button>`).join("") + `</div><div class="group-h">كل القرّاء أبجديًا</div>`;
   const groups = [];
   shown.forEach(r => { const key = q ? "" : r.letter; if (!groups.length || groups[groups.length - 1].k !== key) groups.push({ k: key, rows: [] }); groups[groups.length - 1].rows.push(r); });
@@ -1920,9 +2011,9 @@ function renderRecs() {
   /* one search box now looks for surahs, reciters and ayahs together, so a
      reciter miss stays silent: the surah or ayah results answer instead */
   if (q && shown.length) html = `<div class="group-h">القرّاء</div>` + html;
-  $("#recList").innerHTML = (fam.length || shown.length) ? html : recFavOnly ? `<div class="empty">لا يوجد قراء مفضلون مطابقون.</div>` : "";
+  $("#recList").innerHTML = (fam.length || shown.length || combo.length) ? html : recFavOnly ? `<div class="empty">لا يوجد قراء مفضلون مطابقون.</div>` : "";
   $("#recMore").hidden = list.length <= recShown;
-  noteSearchResults("reciters", q, fam.length + shown.length);
+  noteSearchResults("reciters", q, fam.length + shown.length + combo.length);
 }
 $("#recSearch").addEventListener("input", debounce(() => { recShown = 25; renderRecs(); }, 150));
 $("#recSearch").addEventListener("input", debounce(e => { const q = e.target.value.trim(); if (q.length > 1) track("search", { area: "reciters" }); }, 1500));
@@ -1932,6 +2023,10 @@ $("#allRecs").onclick = () => { $("#qPick").classList.add("q-all"); $("#allRecs"
 $("#recList").onclick = e => {
   const rr = e.target.closest("[data-rec-radio]");
   if (rr) { playRadio(RADIOS.find(x => String(x.id) === rr.dataset.recRadio)); return; }
+  const cb = e.target.closest("[data-combo]");
+  if (cb) { const [rid, mid, n] = cb.dataset.combo.split(":").map(Number), r = RECITERS.find(x => x.id === rid), m = r && r.moshaf.find(x => x.id === mid);
+    if (r && m) { track("surah_search_play", { surah: SUWAR[n], reciter: r.name, combo: true }); const queue = m.list.map(x => suraItem(m, r, x)); play(queue[m.list.indexOf(n)], queue, m.list.indexOf(n)); }
+    return; }
   const ss = e.target.closest("[data-sura-search]");
   if (ss) {
     const n = +ss.dataset.suraSearch, v = shelfVoice([n]);
@@ -2129,10 +2224,18 @@ document.addEventListener("click", e => { if (e.target.closest(".fsUp")) setQs(q
    (from around Asr through the night). Recomputed on every entry to the view
    so crossing a boundary while the app stays open is honoured — unless the
    user picked a category manually this session, which always wins. */
-const adhkarAutoPeriod = (d = new Date()) => { const h = d.getHours(); return h >= 3 && h < 15 ? "m" : "e"; };
+/* the hour is the prayer city's (data-now on the home prayer row, set from the city's time zone), so a
+   traveller sees the period that matches the times shown (audit 209); the device clock is the fallback */
+const cityHour = () => { const hp = document.getElementById("hubPrayers"), nm = hp ? parseFloat(hp.dataset.now) : NaN; return isNaN(nm) ? new Date().getHours() : Math.floor(nm / 60) % 24; };
+const adhkarAutoPeriod = () => { const h = cityHour(); return h >= 3 && h < 15 ? "m" : "e"; };
+/* a notification or link can ask for a period (?period=morning|evening|sleep|prayer, audit 207); it wins over the clock once */
+let linkPeriod = (() => { try { return { morning: "m", evening: "e", sleep: "sleep", prayer: "prayer" }[new URLSearchParams(location.search).get("period")] || ""; } catch (e) { return ""; } })();
 let period = adhkarAutoPeriod();
 let adhManual = false;
 function applyAdhkarAuto() {
+  if (linkPeriod) { const lp = linkPeriod; linkPeriod = ""; adhManual = true; $("#adhContent").hidden = false; setPeriod(lp);
+    try { const u = new URL(location.href); u.searchParams.delete("period"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (e) {}
+    return; }
   if (adhManual) return;
   $("#adhContent").hidden = false;
   setPeriod(adhkarAutoPeriod());
@@ -2158,7 +2261,9 @@ const sleepQuran = [
 EXTRA_ADHKAR.sleep.unshift(...sleepQuran);
 const adhLabels = { m: "أذكار الصباح", e: "أذكار المساء", sleep: "أذكار النوم", prayer: "أذكار بعد الصلاة" };
 function adhItems() { return EXTRA_ADHKAR[period] || ADHKAR.filter(d => !d.only || d.only === period); }
+var adhMoveTimer = 0;
 function setPeriod(p) {
+  clearTimeout(adhMoveTimer);
   period = p;
   $$("#v-adhkar .seg button").forEach(b => b.setAttribute("aria-selected", b.dataset.period === p));
   $("#adhTitle").textContent = adhLabels[p];
@@ -2168,8 +2273,28 @@ function setPeriod(p) {
   renderAdhkar();
 }
 let adhFavOnly = false;
-const adhFavs = () => store.get("adhFav", []);
+/* one favourites list for the app and the adhkar pages, Arabic and English (specialist review): the app keeps
+   ids in sakina:adhFav, the pages keep "path#id" in sakina:adhkarFav; both are read and both are written */
+const ADH_PAGE = { m: "/adhkar/morning/", e: "/adhkar/evening/", sleep: "/adhkar/sleep/", prayer: "/adhkar/after-prayer/" };
+const ADH_PAGE_RE = /^\/(?:en\/)?adhkar\/(morning|evening|sleep|after-prayer)\/#(.+)$/;
+const pageFavs = () => { try { const v = JSON.parse(localStorage.getItem("sakina:adhkarFav") || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
+const adhFavs = () => [...new Set([...store.get("adhFav", []), ...pageFavs().map(x => (x.match(ADH_PAGE_RE) || [])[2]).filter(Boolean)])];
+const setAdhFav = (id, on) => {
+  const own = store.get("adhFav", []).filter(x => x !== id); if (on) own.push(id); store.set("adhFav", own);
+  const pf = pageFavs().filter(x => (x.match(ADH_PAGE_RE) || [])[2] !== id); if (on && ADH_PAGE[period]) pf.push(ADH_PAGE[period] + "#" + id);
+  try { localStorage.setItem("sakina:adhkarFav", JSON.stringify(pf)); } catch (e) {} };
+/* counts made on the adhkar page today (older pages kept their own key) join the app's, never added twice */
+const mergePageCounts = () => { if (!ADH_PAGE[period]) return; const st = store.get(adhKey(), {}); let changed = false;
+  [ADH_PAGE[period], "/en" + ADH_PAGE[period]].forEach(path => { try { const v = JSON.parse(localStorage.getItem("sakina:seoAdhkar:" + path) || "null");
+    if (!v || !v.c) return; const d = new Date(), pad = n => String(n).padStart(2, "0");
+    if (![d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + d.getDate(), d.toISOString().slice(0, 10)].includes(v.day)) return;
+    Object.keys(v.c).forEach(id => { if ((v.c[id] || 0) > (st[id] || 0)) { st[id] = v.c[id]; changed = true; } }); } catch (e) {} });
+  if (changed) store.set(adhKey(), st); };
+/* a page left open across midnight starts the new day's counters on its own (specialist review) */
+{ let adhDay = todayKey(); const roll = () => { const k = todayKey(); if (k === adhDay) return; adhDay = k; const v = $("#v-adhkar"); if (v && !v.hidden) renderAdhkar(); };
+  setInterval(roll, 60000); document.addEventListener("visibilitychange", () => { if (!document.hidden) roll(); }); }
 function renderAdhkar() {
+  mergePageCounts();
   const st = store.get(adhKey(), {}), favs = adhFavs();
   /* starred adhkar come first (Dec 23), the rest keep their order */
   const items = adhItems().filter(d => !adhFavOnly || favs.includes(d.id)).map((d, i) => [d, i]).sort((x, y) => (favs.includes(y[0].id) - favs.includes(x[0].id)) || x[1] - y[1]).map(x => x[0]);
@@ -2203,7 +2328,7 @@ let verseCardP = null;
 function verseCard() {
   if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
   return verseCardP || (verseCardP = new Promise((res, rej) => {
-    const t = document.createElement("script"); t.src = "/verse-card.js?v=987b24d3"; t.async = true;
+    const t = document.createElement("script"); t.src = "/verse-card.js?v=e2f86194"; t.async = true;
     t.onload = () => window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card"));
     t.onerror = () => { verseCardP = null; rej(new Error("card")); };
     document.head.appendChild(t);
@@ -2213,7 +2338,7 @@ function shareDhikr(id) {
   const d = adhItems().find(x => x.id === id); if (!d) return;
   const txt = period === "e" && d.e ? d.e : d.m;
   if (d.q) { try { loadQuranFont(); } catch (e) {} }
-  verseCard().then(card => card.open({ kind: "dhikr", lang: "ar", url: "https://sakinaquran.net/adhkar/" + (period === "e" ? "evening" : "morning") + "/", title: d.title || adhLabels[period], text: txt, quran: !!d.q,
+  verseCard().then(card => card.open({ kind: "dhikr", lang: "ar", url: "https://sakinaquran.net/adhkar/" + ({ m: "morning", e: "evening", sleep: "sleep", prayer: "after-prayer" }[period] || "morning") + "/#" + encodeURIComponent(d.id), title: d.title || adhLabels[period], text: txt, quran: !!d.q,
     count: d.c > 1 ? (d.c >= 11 ? ard(d.c) + " مرة" : ard(d.c) + " مرات") : "", ref: (d.q ? "القرآن الكريم · " : "") + d.src + " · " + adhLabels[period],
     file: "sakina-" + d.id, track: (n, p) => track(n, Object.assign({ dhikr: d.id, period: adhLabels[period] }, p || {})) }))
     .catch(() => toast("تعذّر تجهيز الصورة الآن"));
@@ -2232,9 +2357,8 @@ async function shareAdhRecording() {
 if ($("#adhRecShare")) $("#adhRecShare").onclick = shareAdhRecording;
 $("#adhList").onclick = e => {
   const fv = e.target.closest("[data-dfav]");
-  if (fv) { const favs = adhFavs(), i = favs.indexOf(fv.dataset.dfav);
-    if (i >= 0) favs.splice(i, 1); else favs.push(fv.dataset.dfav);
-    store.set("adhFav", favs); track("adhkar_fav_toggle", { on: i < 0 });
+  if (fv) { const i = adhFavs().indexOf(fv.dataset.dfav);
+    setAdhFav(fv.dataset.dfav, i < 0); track("adhkar_fav_toggle", { on: i < 0 });
     if (adhFavOnly) renderAdhkar(); else fv.setAttribute("aria-pressed", i < 0);
     return; }
   const sh = e.target.closest("[data-dshare]"); if (sh) { shareDhikr(sh.dataset.dshare); return; }
@@ -2249,9 +2373,20 @@ $("#adhList").onclick = e => {
   b.classList.add("bump"); setTimeout(() => b.classList.remove("bump"), 120);
   if (!left) {
     b.classList.add("done");
-    const nextEl = [...$$("#adhList .dhikr")].find(x => !x.classList.contains("done"));
-    if (nextEl) setTimeout(() => nextEl.scrollIntoView({ behavior: scrollBehavior(), block: "center" }), 280);
-    else { toast("أتممت " + adhLabels[period] + "، تقبّل الله"); track("adhkar_complete", { period: adhLabels[period] }); }
+    /* completion is counted from the whole set, not the cards on screen (audit 203); with the favourites
+       filter on, finishing the shown ones says so. The move goes to the next card after this one, never back
+       to the top, and stops if the person scrolls or changes section meanwhile (audit 222). */
+    const all = adhItems(), undone = all.filter(x => (st[x.id] || 0) < x.c);
+    const cards = [...$$("#adhList .dhikr")], here = cards.indexOf(b.closest(".dhikr"));
+    const nextEl = cards.slice(here + 1).find(x => !x.classList.contains("done"));
+    clearTimeout(adhMoveTimer);
+    if (nextEl) {
+      const cancel = () => clearTimeout(adhMoveTimer);
+      ["wheel", "touchstart"].forEach(ev => addEventListener(ev, cancel, { once: true, passive: true }));
+      adhMoveTimer = setTimeout(() => nextEl.scrollIntoView({ behavior: scrollBehavior(), block: "center" }), 280);
+    } else if (!undone.length) { toast("أتممت " + adhLabels[period] + "، تقبّل الله"); track("adhkar_complete", { period: adhLabels[period] }); }
+    else if (adhFavOnly && !cards.some(x => !x.classList.contains("done"))) { toast("أتممت أذكارك المفضلة، تقبّل الله"); track("adhkar_fav_complete", { period: adhLabels[period] }); }
+    else toast("باقي " + ard(undone.length) + " من " + adhLabels[period] + " لم تكتمل");
   }
   adhProgress(st);
 };
@@ -3177,14 +3312,14 @@ window.sakinaApp = {
 { let toolsOn = false;
   const loadTools = () => { if (toolsOn) return; toolsOn = true;
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=fe898340"; document.head.appendChild(l);
-    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=b7d06890"; t.async = true; document.head.appendChild(t); };
+    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=71907c2c"; t.async = true; document.head.appendChild(t); };
   const onHome = !location.hash || location.hash === "#radio";
   if (!onHome) loadTools();
   else { (window.requestIdleCallback || (f => setTimeout(f, 2500)))(loadTools, { timeout: 4000 });
     addEventListener("hashchange", loadTools, { once: true });
     ["pointerdown", "keydown"].forEach(ev => addEventListener(ev, loadTools, { once: true, passive: true })); } }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=9ed1dc49"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=e82ec146"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=b132436d"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */

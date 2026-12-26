@@ -1,0 +1,26 @@
+name: Hero shots
+on:
+  push:
+    branches: ['probe/hero']
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install playwright pillow && python -m playwright install --with-deps chromium
+      - name: Shots
+        run: |
+          python -m http.server 8000 > /tmp/http.log 2>&1 &
+          sleep 2; mkdir -p out && python scripts/hero_shots.py http://127.0.0.1:8000 out
+      - name: Publish to branch qa-hero
+        if: always()
+        run: |
+          cd out && git init -q && git checkout -q -b qa-hero && git add -A
+          git -c user.name=qa -c user.email=qa@example.com commit -qm "hero ${{ github.sha }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" qa-hero
