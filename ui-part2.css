@@ -4406,3 +4406,5 @@ html body #r-audio>.panel{margin-top:0!important}
 html[lang="en"] body #v-radio~nav.crumbs{margin-top:32px!important}
 /* desktop home: each heading with its intro under it, 8 apart */
 @media (min-width:900px){html body #v-radio>.sh{flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:8px!important}html body #v-radio>.sh>p{margin:0!important;text-align:start}}
+html body .view:not([hidden]):not(#v-radio)>.sh{margin-bottom:-4px!important}
+html body #v-prayer>.sh{margin-bottom:0!important}

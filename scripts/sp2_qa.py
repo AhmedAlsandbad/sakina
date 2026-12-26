@@ -11,7 +11,7 @@ DUMP = r"""(sel) => { const root = document.querySelector(sel); if (!root) retur
       out.push({ n: nm, t: Math.round(r.top + scrollY), b: Math.round(r.bottom + scrollY), l: Math.round(r.left), r: Math.round(r.right), h: Math.round(r.height), d: depth, mt: cs.marginTop, mb: cs.marginBottom, txt: (c.textContent || '').trim().slice(0, 24) });
       if (depth < 2 && r.height > 120) out.push(...walk(c, depth + 1)); }); return out; };
   return walk(root, 0); }"""
-plan = [("/#quran", "#v-quran", "listen"), ("/#quran", "#v-quran", "read"), ("/#adhkar", "#v-adhkar", None), ("/#prayer", "#v-prayer", None), ("/#ruqyah", "#v-ruqyah", None), ("/en/", "main", None), ("/tasbih/", "main", None), ("/prayer-times/dubai/", "main", None), ("/adhkar/evening/", "main", None)]
+plan = [("/#quran", "#v-quran", "listen"), ("/#quran", "#v-quran", "read"), ("/#adhkar", "#v-adhkar", None), ("/#prayer", "#v-prayer", None), ("/#ruqyah", "#v-ruqyah", None), ("/en/", "main", None), ("/tasbih/", "main", None), ("/prayer-times/dubai/", "main", None), ("/adhkar/evening/", "main", None), ("/radio/", "main", None), ("/en/radio/", "main", None)]
 res = {}
 with sync_playwright() as p:
     b = p.chromium.launch()
