@@ -32,15 +32,17 @@ with sync_playwright() as p:
     ctx = b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, locale="ar")
     ctx.add_init_script(INIT)
     pg = ctx.new_page(); pg.goto(base + "/#quran", wait_until="load"); pg.wait_for_timeout(2500)
-    box = pg.query_selector("#recSearch, #quranSearch, input[type=search]")
+    box = next((e for e in pg.query_selector_all("#recSearch, #quranSearch, input[type=search], .hub-search input") if e.is_visible()), None)
     r214 = {"input": bool(box)}
     if box:
+      try:
         box.click(); box.type("الكهف", delay=30); pg.set_viewport_size({"width": 390, "height": 480}); pg.wait_for_timeout(1200)
         r214.update(pg.evaluate("""() => { const i = document.activeElement, r = i.getBoundingClientRect(), vv = window.visualViewport;
           const first = document.querySelector('#recList button, #recList a, .hits-box button, .hits-box a, [data-combo]');
           const fr = first && first.getBoundingClientRect();
           return { focused: i.tagName, inputTop: Math.round(r.top), inputBottom: Math.round(r.bottom), vvH: vv ? Math.round(vv.height) : innerHeight,
                    inputVisible: r.top >= 0 && r.bottom <= (vv ? vv.height : innerHeight), firstResultTop: fr ? Math.round(fr.top) : null }; }"""))
+      except Exception as e: r214["error"] = str(e)[:160]
     res["214"] = r214
     ctx.close()
     # 209: device clock in Tokyo, city saved as Dubai: the home uses Dubai's time
