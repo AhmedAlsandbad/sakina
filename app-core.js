@@ -687,7 +687,7 @@ audio.addEventListener("playing", () => { try { sakinaBus && sakinaBus.postMessa
 audio.addEventListener("loadedmetadata", () => { if (P.pendingSeek && audio.duration > P.pendingSeek + 5) audio.currentTime = P.pendingSeek; P.pendingSeek = 0; });
 audio.addEventListener("playing", () => {
   try { sessionStorage.setItem("sakina:played", "1"); } catch (e) {}
-  if (document.body.classList.contains("player-idle")) { document.body.classList.remove("player-idle"); const d = $("#dock"); if (d && d.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) d.animate([{ transform: "translateY(24px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 300, easing: "cubic-bezier(.2,.8,.2,1)" }); }
+  if (document.body.classList.contains("player-idle")) { document.body.classList.remove("player-idle"); const d = $("#dock"); if (d && d.animate && !reducedMotion()) d.animate([{ transform: "translateY(24px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 300, easing: "cubic-bezier(.2,.8,.2,1)" }); }
   clearTimeout(P.stallT); clearTimeout(retryTimer); retryPending = false; P.retries = 0; P.waitNet = false; paint("playing");
   if (P.want && P.cur && playbackStartedEpoch !== playbackEpoch) {
     playbackStartedEpoch = playbackEpoch;
@@ -803,7 +803,7 @@ $("#shNext").onclick = () => { if (P.cur && P.cur.kind === "live" && /^st:/.test
 const shRepeatBtn = $("#shRepeat"); if (shRepeatBtn) shRepeatBtn.onclick = () => {
   repeatOne = !repeatOne; store.set("repeatOne", repeatOne); paintRepeat();
   track("repeat_one_toggle", { enabled: repeatOne });
-  toast(repeatOne ? "سيُكرَّر ما يُشغَّل الآن" : "أُوقف التكرار");
+  toast(repeatOne ? (P.sleepAtEnd ? "سيُكرَّر ما يُشغَّل الآن، لكن مؤقت النوم سيوقفه في نهايته" : "سيُكرَّر ما يُشغَّل الآن") : "أُوقف التكرار");
 };
 /* Resume bridge for ux-enhancements.js (continue card + history list).
    The old flow only clicked a matching [data-key] row in the DOM, which exists
@@ -966,7 +966,8 @@ function setSleep(min) {
   clearTimeout(P.sleepT); clearInterval(sleepTick); sleepTick = null;
   if (sleepV0 !== null) { audio.volume = sleepV0; sleepV0 = null; }
   P.sleepAtEnd = false; P.sleepEnd = 0;
-  if (min === -1) { P.sleepAtEnd = true; }
+  /* 217: the sleep stop at the end wins over repeat; say so when both are on, so nobody waits for a repeat that won't come. */
+  if (min === -1) { P.sleepAtEnd = true; if (repeatOne && P.cur && P.cur.kind === "file") toast("التكرار مفعّل، لكن التشغيل سيتوقف في نهاية التلاوة الحالية بسبب مؤقت النوم"); }
   else if (min > 0) {
     P.sleepEnd = Date.now() + min * 60000;
     P.sleepT = setTimeout(sleepCheck, Math.max(0, min * 60000 - FADE_MS));
@@ -1411,7 +1412,7 @@ function renderRadios() {
   noteSearchResults("radio", $("#radSearch").value, list.length + favoriteStations.length);
   paint(P.state);
 }
-function showRadioSection(target) { const el = $(target); el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }
+function showRadioSection(target) { const el = $(target); el.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" }); }
 $(".discover-grid").addEventListener("click", e => {
   const b = e.target.closest("[data-discover]"); if (!b) return;
   const type = b.dataset.discover;
@@ -2655,7 +2656,7 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
   open.onclick = async () => {
     track("open_mushaf", { from: "quran_top" });
     await $("#qRead").onclick();
-    $("#qReading").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    $("#qReading").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
   };
   addEventListener("hashchange", paint);
 })();
@@ -3108,7 +3109,7 @@ function tickPrayer() {
       pbar.dataset.live = "1";
       // A soft breathing dot (set from JS so it stays out of the inlined critical CSS).
       const dot = pbar.querySelector(".dot");
-      if (dot && dot.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (dot && dot.animate && !reducedMotion()) {
         dot.animate([{ opacity: .9, transform: "scale(1)" }, { opacity: .35, transform: "scale(.7)" }, { opacity: .9, transform: "scale(1)" }], { duration: 2400, iterations: Infinity, easing: "ease-in-out" });
       }
     }
@@ -3325,7 +3326,7 @@ window.sakinaApp = {
     addEventListener("hashchange", loadTools, { once: true });
     ["pointerdown", "keydown"].forEach(ev => addEventListener(ev, loadTools, { once: true, passive: true })); } }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=7d4510cd"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=b77a4d2c"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=b132436d"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */

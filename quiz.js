@@ -83,7 +83,7 @@
   var ARD = "٠١٢٣٤٥٦٧٨٩";
   function num(n) { return EN ? String(n) : String(n).replace(/\d/g, function (d) { return ARD[d]; }); }
   function scrollToQuiz() {
-    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var reduce = window.matchMedia && (document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches);
     try { root.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" }); } catch (e) {}
   }
   function fmt(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }

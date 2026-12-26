@@ -81,5 +81,18 @@ with sync_playwright() as p:
     shot("ayah-en-light", "/en/", TIMES["morn"], "light", fn=AM, sel="#ayahDay", locale="en")
     shot("ayah-en-dark", "/en/", TIMES["late"], "dark", fn=AM, sel="#ayahDay", locale="en")
     shot("ayah-desktop-light", "/", TIMES["morn"], "light", w=1440, h=900, fn=AM, sel="#ayahDay")
+    # 218: the full player for a surah file: every control's size and order
+    ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True, locale="ar", timezone_id="Asia/Dubai")
+    ctx.add_init_script(init_js(TIMES["morn"], "light"))
+    pg = ctx.new_page()
+    try:
+        pg.goto(base + "/", wait_until="load"); pg.wait_for_timeout(3000)
+        pg.evaluate("() => { sakinaApp.playSurah && sakinaApp.playSurah(18); }"); pg.wait_for_timeout(2500)
+        pg.evaluate("() => sakinaApp.openSheet()"); pg.wait_for_timeout(1500)
+        res["player"] = pg.evaluate("""() => [...document.querySelectorAll('#sheet button, #sheet select, #sheet input')].filter(e => e.offsetParent && !e.hidden).map(e => { const r = e.getBoundingClientRect(); return { id: e.id || e.className, label: e.getAttribute('aria-label') || e.textContent.trim().slice(0, 30), w: Math.round(r.width), h: Math.round(r.height), t: Math.round(r.top), l: Math.round(r.left) }; })""")
+        pg.screenshot(path=f"{out}/player-file.png")
+    except Exception as e:
+        res["player"] = {"error": str(e)[:300]}
+    ctx.close()
     b.close()
 json.dump(res, open(f"{out}/design.json", "w"), indent=1, ensure_ascii=False)

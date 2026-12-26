@@ -162,7 +162,7 @@
     found.querySelectorAll("tr.rm-now").forEach(r => { r.classList.remove("rm-now"); r.removeAttribute("aria-current"); });
     const row = found.querySelector(`tr[data-d="${iso}"]`), jump = found.querySelector("[data-today]");
     if (row) { row.classList.add("rm-now"); row.setAttribute("aria-current", "date"); }
-    if (jump) { jump.hidden = !row; jump.onclick = e => { e.preventDefault(); if (row) row.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }; }
+    if (jump) { jump.hidden = !row; jump.onclick = e => { e.preventDefault(); if (row) row.scrollIntoView({ block: "center", behavior: (document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches) ? "auto" : "smooth" }); }; }
     return found;
   }
   if (imsakBox) {
