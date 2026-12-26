@@ -14,6 +14,8 @@ with sync_playwright() as p:
         pg.on("console", lambda m: m.type == "error" and note("console", m.text[:200]))
         try:
             pg.goto(base + "/#quran", wait_until="load"); pg.wait_for_timeout(3000)
+            note(th + " fonts", pg.evaluate("""(() => { const out = {}; for (const id of ['#v-ruqyah .sh>h2', '#whyTitle', '#v-prayer .sh>h2', '#v-quran .sh>h2', '#discoverTitle']) { const e = document.querySelector(id); if (e) out[id] = getComputedStyle(e).fontFamily.split(',')[0] + ' ' + getComputedStyle(e).fontWeight; }
+              out.loaded = document.fonts.check('600 20px "El Messiri"', 'سكينة'); out.list = [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family + ' ' + f.weight).join(', '); return out; })()"""))
             pg.click("#qListen"); pg.wait_for_timeout(1500)
             pg.locator("[data-rec]").first.click(); pg.wait_for_timeout(2500)
             note(th + " reciter", pg.evaluate("document.querySelector('#recName').textContent"))
