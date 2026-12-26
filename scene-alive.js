@@ -349,7 +349,8 @@
        evening adhkar, a short recitation, the memory quiz, the ruqyah, the sleep adhkar or Quran before sleep, al-Kahf on
        Friday, the khatma plan at midday in Ramadan. It alternates by day and holds still within a slot. */
     if (!window.sakinaHourPick) return;
-    var pk = window.sakinaHourPick(times(), nowMin(), EN, new Date());
+    var TT = times(), RS = mins(hp && hp.dataset.rise); if (RS != null) TT.Sunrise = RS;
+    var pk = window.sakinaHourPick(TT, nowMin(), EN, new Date());
     if (a.getAttribute("href") !== pk.href) a.setAttribute("href", pk.href);
     var sv = a.querySelector("svg"); if (sv && sv.dataset.k !== pk.k) { sv.dataset.k = pk.k; sv.innerHTML = pk.icon; }
     setLabel(a, pk.label, "");
@@ -376,6 +377,71 @@
     ORDER.forEach(function (k) { if (cards[k] && cards[k] !== nextCard) cards[k].style.removeProperty("--pr"); });
     if (nextCard && to != null && from != null && to > from) nextCard.style.setProperty("--pr", Math.max(0, Math.min(1, (n - from) / (to - from))).toFixed(3));
     ORDER.forEach(function (k) { var c = cards[k]; if (!c) return; var d = T[k] != null ? n - T[k] : -1; c.classList.toggle("arrived", d >= 0 && d < 10); });
+    lightPath(T, n, nextK, to, cards);
+  }
+
+  /* Dec 26 (his note «ممكن يبقي كريتيف احلي وملفت»): the prayer strip as one path of light. A low curve runs from
+     Fajr to Isha through five small drawings of each prayer's light (first light on the horizon, the high sun, the low
+     sun with its long shadow, the half sun setting, the crescent). The stretch already passed is lit in gold; a small
+     point of light rides the path at the true moment with a short trail and a calm breath; now and then a shimmer runs
+     along the lit part. The next prayer is the largest, with a soft halo that warms in its last ten minutes. After
+     Isha the path rests, dim, and the light waits at Isha until Fajr. Transform and opacity only; still with reduced
+     motion; paused off screen. Times, the city and the tap to the prayer page are unchanged. */
+  var LP_ICON = {
+    Fajr: '<path d="M3 17h18"/><path d="M7.5 17a4.5 4.5 0 0 1 9 0"/><path d="M12 8.5v2M7.2 11l1.2 1M16.8 11l-1.2 1" stroke-dasharray="1.6 1.8"/>',
+    Dhuhr: '<circle cx="12" cy="12" r="4"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M6 18l1.4-1.4M16.6 7.4 18 6"/>',
+    Asr: '<circle cx="9" cy="10" r="3.6"/><path d="M3 18.5h18"/><path d="M10 18.5 20 15.5" opacity=".55"/>',
+    Maghrib: '<path d="M3 15.5h18"/><path d="M7 15.5a5 5 0 0 1 10 0z" fill="currentColor" fill-opacity=".35"/><path d="M6 19h12M9 22h6" opacity=".55"/>',
+    Isha: '<path d="M16.5 15.8A6.3 6.3 0 0 1 9.6 6a6.3 6.3 0 1 0 6.9 9.8z"/><path d="M18.5 5.5v2.6M17.2 6.8h2.6"/>'
+  };
+  var LP_Y = [15, 11, 9.5, 11, 15]; /* the curve's height under each prayer, in px from the top of the path */
+  function lpY(t) { /* t from 0 (Fajr) to 1 (Isha): a smooth curve through the five points */
+    var f = t * 4, i = Math.min(3, Math.floor(f)), u = f - i, a = LP_Y[i], b = LP_Y[i + 1];
+    var s2 = u * u * (3 - 2 * u); return a + (b - a) * s2;
+  }
+  var lp = null, lpSeen = false;
+  function lightPath(T, n, nextK, to, cards) {
+    if (!hp || !sc.contains(hp)) return;
+    var rtl = !EN;
+    if (!lp) {
+      var pts = [0, 1, 2, 3, 4].map(function (i) { var x = 10 + 20 * i; return [rtl ? 100 - x : x, LP_Y[i]]; });
+      var d = "M" + pts[0][0] + " " + pts[0][1];
+      for (var i = 1; i < 5; i++) { var p0 = pts[i - 1], p1 = pts[i], mx = (p0[0] + p1[0]) / 2; d += " C" + mx + " " + p0[1] + " " + mx + " " + p1[1] + " " + p1[0] + " " + p1[1]; }
+      lp = document.createElement("span"); lp.className = "lp"; lp.setAttribute("aria-hidden", "true");
+      lp.innerHTML = '<svg class="lp-svg" viewBox="0 0 100 26" preserveAspectRatio="none"><defs><clipPath id="lpClip"><rect class="lp-clip" x="0" y="0" width="100" height="26"/></clipPath>' +
+        '<linearGradient id="lpShine" x1="0" x2="1"><stop offset="0" stop-color="#fff6dc" stop-opacity="0"/><stop offset=".5" stop-color="#fff6dc" stop-opacity=".95"/><stop offset="1" stop-color="#fff6dc" stop-opacity="0"/></linearGradient>' +
+        '<mask id="lpMask"><path d="' + d + '" stroke="#fff" stroke-width="3.2" fill="none" vector-effect="non-scaling-stroke"/></mask></defs>' +
+        '<path class="lp-base" d="' + d + '" vector-effect="non-scaling-stroke"/>' +
+        '<g clip-path="url(#lpClip)"><path class="lp-lit" d="' + d + '" vector-effect="non-scaling-stroke"/>' +
+        '<g mask="url(#lpMask)"><rect class="lp-shine" x="-24" y="0" width="24" height="26" fill="url(#lpShine)"/></g></g></svg>' +
+        '<span class="lp-mover"><i class="lp-dot"><i class="lp-trail"></i></i></span>';
+      hp.appendChild(lp);
+      Object.keys(cards).forEach(function (k) {
+        var c = cards[k]; if (!c || c.querySelector(".lp-ic")) return;
+        var ic = document.createElement("span"); ic.className = "lp-ic"; ic.setAttribute("aria-hidden", "true");
+        ic.style.setProperty("--lp-y", LP_Y[ORDER.indexOf(k)] + "px");
+        ic.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + LP_ICON[k] + '</svg>';
+        c.insertBefore(ic, c.firstChild);
+      });
+      hp.classList.add("lp-on");
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { hp.classList.toggle("lp-off", !es[0].isIntersecting); }).observe(hp);
+    }
+    var have = ORDER.every(function (k) { return T[k] != null; });
+    hp.classList.toggle("lp-notimes", !have);
+    if (!have) return;
+    /* the true place of now on the path: between the last prayer and the next; before Fajr it waits at Isha's end */
+    var pos;
+    if (n >= T.Isha || n < T.Fajr) pos = 1;
+    else { pos = 0; for (var j = 0; j < 4; j++) { var a = T[ORDER[j]], b = T[ORDER[j + 1]]; if (n >= a && n < b) { pos = (j + (n - a) / (b - a)) / 4; break; } } }
+    var night = n >= T.Isha || n < T.Fajr;
+    var x = 10 + 80 * pos, xs = rtl ? 100 - x : x;
+    hp.style.setProperty("--lp-p", (0.1 + 0.8 * pos).toFixed(4));
+    hp.style.setProperty("--lp-x", xs.toFixed(3));
+    hp.style.setProperty("--lp-yy", lpY(pos).toFixed(2) + "px");
+    hp.classList.toggle("lp-night", night);
+    var left = to != null ? to - n : 999;
+    hp.classList.toggle("lp-soon", left > 0 && left <= 10);
+    if (!lpSeen) { lpSeen = true; hp.classList.add("lp-draw"); setTimeout(function () { hp.classList.remove("lp-draw"); }, 1800); }
   }
 
   /* Quiet bars while the times load (no dashes jumping to numbers). */
