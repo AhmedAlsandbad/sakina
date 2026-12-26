@@ -1,0 +1,797 @@
+{
+ "d_adhkar_morning_.json": {
+  "performance": 96,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 100,
+  "LCP": "1.1\u00a0s",
+  "LCPms": 1143,
+  "FCPms": 963,
+  "CLS": "0.047",
+  "TBT": "0\u00a0ms",
+  "error": "",
+  "failing": [
+   "first-contentful-paint",
+   "label-content-name-mismatch",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<p class=\"quran\">",
+   ""
+  ],
+  "shifts": [
+   [
+    "<section class=\"box\" id=\"kursi\">",
+    0.045
+   ],
+   [
+    "<input type=\"range\" step=\"any\" pseudo=\"-webkit-media-controls-timeline\" max=\"NaN\" min=\"0\" aria-label=\"audio time scrubber\" aria-valuetext=\"e",
+    0.001
+   ],
+   [
+    "<p class=\"quran\">",
+    0.001
+   ]
+  ],
+  "bootup": [
+   [
+    "http://127.0.0.1:8000/adhkar/morning/",
+    187
+   ]
+  ],
+  "blocking": [
+   "http://127.0.0.1:8000/ui-part2.css?v=8d1f6e43",
+   "http://127.0.0.1:8000/seo.bundle.css?v=be62ee89"
+  ],
+  "a11y": {
+   "label-content-name-mismatch": [
+    "<button type=\"button\" class=\"sp-repeat\" aria-pressed=\"false\" aria-label=\"\u062a\u0643\u0631\u0627\u0631 \u0627\u0644\u0623\u0630\u0643\u0627\u0631\">"
+   ]
+  }
+ },
+ "d_radio_.json": {
+  "performance": 98,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 100,
+  "LCP": "1.0\u00a0s",
+  "LCPms": 963,
+  "FCPms": 763,
+  "CLS": "0",
+  "TBT": "0\u00a0ms",
+  "error": "",
+  "failing": [
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<p>",
+   ""
+  ],
+  "shifts": [],
+  "bootup": [
+   [
+    "http://127.0.0.1:8000/radio/",
+    161
+   ]
+  ],
+  "blocking": [
+   "http://127.0.0.1:8000/ui-part2.css?v=8d1f6e43",
+   "http://127.0.0.1:8000/seo.bundle.css?v=be62ee89"
+  ],
+  "a11y": {}
+ },
+ "d_surahs_al_kahf_.json": {
+  "performance": 95,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 100,
+  "LCP": "1.2\u00a0s",
+  "LCPms": 1185,
+  "FCPms": 1005,
+  "CLS": "0.028",
+  "TBT": "110\u00a0ms",
+  "error": "",
+  "failing": [
+   "first-contentful-paint",
+   "max-potential-fid",
+   "label-content-name-mismatch",
+   "forced-reflow-insight",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<p>",
+   ""
+  ],
+  "shifts": [
+   [
+    "<div class=\"card\">",
+    0.024
+   ],
+   [
+    "<input type=\"range\" step=\"any\" pseudo=\"-webkit-media-controls-timeline\" max=\"NaN\" min=\"0\" aria-label=\"audio time scrubber\" aria-valuetext=\"e",
+    0.004
+   ],
+   [
+    "<p>",
+    0.0
+   ]
+  ],
+  "bootup": [
+   [
+    "http://127.0.0.1:8000/surah-listen.js?v=ce176e86",
+    377
+   ],
+   [
+    "http://127.0.0.1:8000/surahs/al-kahf/",
+    366
+   ],
+   [
+    "Unattributable",
+    64
+   ]
+  ],
+  "blocking": [
+   "http://127.0.0.1:8000/ui-part2.css?v=8d1f6e43",
+   "http://127.0.0.1:8000/seo.bundle.css?v=be62ee89"
+  ],
+  "a11y": {
+   "label-content-name-mismatch": [
+    "<button type=\"button\" data-size=\"-1\" aria-label=\"\u062a\u0635\u063a\u064a\u0631 \u0627\u0644\u062e\u0637\">",
+    "<button type=\"button\" data-size=\"1\" aria-label=\"\u062a\u0643\u0628\u064a\u0631 \u0627\u0644\u062e\u0637\">"
+   ]
+  }
+ },
+ "dhome.json": {
+  "performance": 92,
+  "accessibility": 100,
+  "best-practices": 96,
+  "seo": 100,
+  "LCP": "1.7\u00a0s",
+  "LCPms": 1749,
+  "FCPms": 646,
+  "CLS": "0.021",
+  "TBT": "40\u00a0ms",
+  "error": "",
+  "failing": [
+   "largest-contentful-paint",
+   "errors-in-console",
+   "forced-reflow-insight",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<h2 class=\"scene-title\">",
+   ""
+  ],
+  "shifts": [
+   [
+    "<html lang=\"ar\" dir=\"rtl\" data-sakina-css-bundle=\"1\" data-theme=\"dark\" class=\"at-top\" style=\"--qs: 1.7; --dock-h: 0px;\" data-player=\"idle\" d",
+    0.011
+   ],
+   [
+    "<p class=\"hub-note-wrap\">",
+    0.006
+   ],
+   [
+    "<div class=\"scene-cards\" id=\"sceneCards\">",
+    0.003
+   ],
+   [
+    "<div class=\"scene-cards\" id=\"sceneCards\">",
+    0.0
+   ],
+   [
+    "<button class=\"icon-btn sakina-reminder-head\" id=\"remindersBtn\" type=\"button\" aria-label=\"\u0625\u0639\u062f\u0627\u062f\u0627\u062a \u062a\u0646\u0628\u064a\u0647\u0627\u062a \u0627\u0644\u0635\u0644\u0627\u0629 \u0648\u0627\u0644\u0623\u0630\u0643\u0627\u0631: \u0645\u062a\u0648\u0642\u0641\u0629\" data-wire",
+    0.0
+   ]
+  ],
+  "bootup": [
+   [
+    "http://127.0.0.1:8000/",
+    939
+   ],
+   [
+    "http://127.0.0.1:8000/app-core.js?v=918ccb2a",
+    333
+   ],
+   [
+    "http://127.0.0.1:8000/scene-alive.js?v=665ff7d5",
+    279
+   ],
+   [
+    "http://127.0.0.1:8000/home-hub.js?v=bc49476e",
+    262
+   ],
+   [
+    "Unattributable",
+    150
+   ],
+   [
+    "http://127.0.0.1:8000/motion.js?v=53e37f48",
+    102
+   ]
+  ],
+  "blocking": [],
+  "a11y": {}
+ },
+ "m_adhkar_morning_.json": {
+  "performance": 86,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 100,
+  "LCP": "3.5\u00a0s",
+  "LCPms": 3541,
+  "FCPms": 2708,
+  "CLS": "0.036",
+  "TBT": "50\u00a0ms",
+  "error": "",
+  "failing": [
+   "first-contentful-paint",
+   "largest-contentful-paint",
+   "interactive",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<p>",
+   ""
+  ],
+  "shifts": [
+   [
+    "<p class=\"muted\">",
+    0.032
+   ],
+   [
+    "<div pseudo=\"-internal-media-controls-segmented-track\" id=\"track\">",
+    0.005
+   ]
+  ],
+  "bootup": [
+   [
+    "http://127.0.0.1:8001/adhkar/morning/",
+    737
+   ],
+   [
+    "Unattributable",
+    221
+   ],
+   [
+    "http://127.0.0.1:8001/seo-core.js?v=6316259c",
+    165
+   ],
+   [
+    "http://127.0.0.1:8001/reminders.js?v=e054a26b",
+    90
+   ]
+  ],
+  "blocking": [
+   "http://127.0.0.1:8001/ui-part2.css?v=8d1f6e43",
+   "http://127.0.0.1:8001/seo.bundle.css?v=be62ee89"
+  ],
+  "a11y": {}
+ },
+ "m_radio_.json": {
+  "performance": 96,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 100,
+  "LCP": "2.7\u00a0s",
+  "LCPms": 2707,
+  "FCPms": 1657,
+  "CLS": "0",
+  "TBT": "10\u00a0ms",
+  "error": "",
+  "failing": [
+   "largest-contentful-paint",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<p>",
+   ""
+  ],
+  "shifts": [],
+  "bootup": [
+   [
+    "http://127.0.0.1:8001/radio/",
+    663
+   ],
+   [
+    "Unattributable",
+    199
+   ],
+   [
+    "http://127.0.0.1:8001/reminders.js?v=e054a26b",
+    62
+   ],
+   [
+    "http://127.0.0.1:8001/seo-core.js?v=6316259c",
+    57
+   ]
+  ],
+  "blocking": [
+   "http://127.0.0.1:8001/ui-part2.css?v=8d1f6e43",
+   "http://127.0.0.1:8001/seo.bundle.css?v=be62ee89"
+  ],
+  "a11y": {}
+ },
+ "m_surahs_al_kahf_.json": {
+  "performance": 72,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 100,
+  "LCP": "3.2\u00a0s",
+  "LCPms": 3237,
+  "FCPms": 2412,
+  "CLS": "0.006",
+  "TBT": "720\u00a0ms",
+  "error": "",
+  "failing": [
+   "first-contentful-paint",
+   "largest-contentful-paint",
+   "total-blocking-time",
+   "max-potential-fid",
+   "interactive",
+   "label-content-name-mismatch",
+   "forced-reflow-insight",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<p>",
+   ""
+  ],
+  "shifts": [
+   [
+    "<input type=\"range\" step=\"any\" pseudo=\"-webkit-media-controls-timeline\" max=\"NaN\" min=\"0\" aria-label=\"audio time scrubber\" aria-valuetext=\"e",
+    0.004
+   ],
+   [
+    "<div class=\"card\">",
+    0.001
+   ],
+   [
+    "<p>",
+    0.001
+   ]
+  ],
+  "bootup": [
+   [
+    "http://127.0.0.1:8001/surah-listen.js?v=ce176e86",
+    1668
+   ],
+   [
+    "http://127.0.0.1:8001/surahs/al-kahf/",
+    1431
+   ],
+   [
+    "Unattributable",
+    235
+   ],
+   [
+    "http://127.0.0.1:8001/seo-core.js?v=6316259c",
+    146
+   ],
+   [
+    "http://127.0.0.1:8001/reminders.js?v=e054a26b",
+    74
+   ]
+  ],
+  "blocking": [
+   "http://127.0.0.1:8001/ui-part2.css?v=8d1f6e43",
+   "http://127.0.0.1:8001/seo.bundle.css?v=be62ee89"
+  ],
+  "a11y": {
+   "label-content-name-mismatch": [
+    "<button type=\"button\" data-size=\"-1\" aria-label=\"\u062a\u0635\u063a\u064a\u0631 \u0627\u0644\u062e\u0637\">"
+   ]
+  }
+ },
+ "mhome.json": {
+  "performance": 62,
+  "accessibility": 100,
+  "best-practices": 96,
+  "seo": 100,
+  "LCP": "4.2\u00a0s",
+  "LCPms": 4237,
+  "FCPms": 1371,
+  "CLS": "0.011",
+  "TBT": "1,140\u00a0ms",
+  "error": "",
+  "failing": [
+   "largest-contentful-paint",
+   "total-blocking-time",
+   "max-potential-fid",
+   "errors-in-console",
+   "interactive",
+   "forced-reflow-insight",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<h2 class=\"scene-title\">",
+   ""
+  ],
+  "shifts": [
+   [
+    "<a class=\"ramadan-home rh-count rh-in\" id=\"ramadanHome\" href=\"/ramadan/\" data-rio=\"1\">",
+    0.011
+   ],
+   [
+    "<a class=\"ramadan-home rh-count rh-in\" id=\"ramadanHome\" href=\"/ramadan/\" data-rio=\"1\">",
+    0.009
+   ]
+  ],
+  "bootup": [
+   [
+    "http://127.0.0.1:8001/",
+    5338
+   ],
+   [
+    "http://127.0.0.1:8001/app-core.js?v=918ccb2a",
+    1388
+   ],
+   [
+    "http://127.0.0.1:8001/scene-alive.js?v=665ff7d5",
+    987
+   ],
+   [
+    "http://127.0.0.1:8001/home-hub.js?v=bc49476e",
+    814
+   ],
+   [
+    "Unattributable",
+    585
+   ],
+   [
+    "http://127.0.0.1:8001/motion.js?v=53e37f48",
+    423
+   ]
+  ],
+  "blocking": [],
+  "a11y": {}
+ },
+ "mhome_dt1.json": {
+  "performance": 68,
+  "LCP": "1.6\u00a0s",
+  "LCPms": 1599,
+  "FCPms": 1068,
+  "CLS": "0.086",
+  "TBT": "4,280\u00a0ms",
+  "error": "",
+  "failing": [
+   "total-blocking-time",
+   "max-potential-fid",
+   "interactive",
+   "forced-reflow-insight",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<h2 class=\"scene-title\">",
+   ""
+  ],
+  "shifts": [
+   [
+    "<a class=\"ramadan-home rh-count rh-in\" id=\"ramadanHome\" href=\"/ramadan/\" data-rio=\"1\">",
+    0.085
+   ],
+   [
+    "<a class=\"ramadan-home rh-count rh-in\" id=\"ramadanHome\" href=\"/ramadan/\" data-rio=\"1\">",
+    0.04
+   ],
+   [
+    "<a class=\"ramadan-home rh-count rh-in\" id=\"ramadanHome\" href=\"/ramadan/\" data-rio=\"1\">",
+    0.011
+   ],
+   [
+    "<a class=\"ramadan-home rh-count rh-in\" id=\"ramadanHome\" href=\"/ramadan/\" data-rio=\"1\">",
+    0.009
+   ],
+   [
+    "<h2 class=\"scene-title\">",
+    0.001
+   ],
+   [
+    "<p class=\"radio-basmala\" aria-label=\"\u0628\u0633\u0645 \u0627\u0644\u0644\u0647 \u0627\u0644\u0631\u062d\u0645\u0646 \u0627\u0644\u0631\u062d\u064a\u0645\">",
+    0.0
+   ]
+  ],
+  "bootup": [
+   [
+    "http://127.0.0.1:8001/",
+    16631
+   ],
+   [
+    "http://127.0.0.1:8001/scene-alive.js?v=665ff7d5",
+    1243
+   ],
+   [
+    "http://127.0.0.1:8001/app-core.js?v=918ccb2a",
+    1138
+   ],
+   [
+    "Unattributable",
+    734
+   ],
+   [
+    "http://127.0.0.1:8001/home-hub.js?v=bc49476e",
+    612
+   ],
+   [
+    "http://127.0.0.1:8001/motion.js?v=53e37f48",
+    476
+   ]
+  ],
+  "blocking": [],
+  "a11y": {}
+ },
+ "mhome_dt2.json": {
+  "performance": 68,
+  "LCP": "1.6\u00a0s",
+  "LCPms": 1624,
+  "FCPms": 1077,
+  "CLS": "0.086",
+  "TBT": "4,330\u00a0ms",
+  "error": "",
+  "failing": [
+   "total-blocking-time",
+   "max-potential-fid",
+   "interactive",
+   "forced-reflow-insight",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<h2 class=\"scene-title\">",
+   ""
+  ],
+  "shifts": [
+   [
+    "<a class=\"ramadan-home rh-count rh-in\" id=\"ramadanHome\" href=\"/ramadan/\" data-rio=\"1\">",
+    0.085
+   ],
+   [
+    "<a class=\"ramadan-home rh-count rh-in\" id=\"ramadanHome\" href=\"/ramadan/\" data-rio=\"1\">",
+    0.04
+   ],
+   [
+    "<a class=\"ramadan-home rh-count rh-in\" id=\"ramadanHome\" href=\"/ramadan/\" data-rio=\"1\">",
+    0.011
+   ],
+   [
+    "<a class=\"ramadan-home rh-count rh-in\" id=\"ramadanHome\" href=\"/ramadan/\" data-rio=\"1\">",
+    0.009
+   ],
+   [
+    "<h2 class=\"scene-title\">",
+    0.001
+   ],
+   [
+    "<p class=\"radio-basmala\" aria-label=\"\u0628\u0633\u0645 \u0627\u0644\u0644\u0647 \u0627\u0644\u0631\u062d\u0645\u0646 \u0627\u0644\u0631\u062d\u064a\u0645\">",
+    0.0
+   ]
+  ],
+  "bootup": [
+   [
+    "http://127.0.0.1:8001/",
+    16587
+   ],
+   [
+    "http://127.0.0.1:8001/scene-alive.js?v=665ff7d5",
+    1205
+   ],
+   [
+    "http://127.0.0.1:8001/app-core.js?v=918ccb2a",
+    1149
+   ],
+   [
+    "Unattributable",
+    771
+   ],
+   [
+    "http://127.0.0.1:8001/home-hub.js?v=bc49476e",
+    622
+   ],
+   [
+    "http://127.0.0.1:8001/motion.js?v=53e37f48",
+    423
+   ]
+  ],
+  "blocking": [],
+  "a11y": {}
+ },
+ "mhome_dt3.json": {
+  "performance": 68,
+  "LCP": "1.6\u00a0s",
+  "LCPms": 1645,
+  "FCPms": 1073,
+  "CLS": "0.086",
+  "TBT": "4,310\u00a0ms",
+  "error": "",
+  "failing": [
+   "total-blocking-time",
+   "max-potential-fid",
+   "interactive",
+   "forced-reflow-insight",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<h2 class=\"scene-title\">",
+   ""
+  ],
+  "shifts": [
+   [
+    "<a class=\"ramadan-home rh-count rh-in\" id=\"ramadanHome\" href=\"/ramadan/\" data-rio=\"1\">",
+    0.085
+   ],
+   [
+    "<a class=\"ramadan-home rh-count rh-in\" id=\"ramadanHome\" href=\"/ramadan/\" data-rio=\"1\">",
+    0.04
+   ],
+   [
+    "<a class=\"ramadan-home rh-count rh-in\" id=\"ramadanHome\" href=\"/ramadan/\" data-rio=\"1\">",
+    0.011
+   ],
+   [
+    "<a class=\"ramadan-home rh-count rh-in\" id=\"ramadanHome\" href=\"/ramadan/\" data-rio=\"1\">",
+    0.009
+   ],
+   [
+    "<h2 class=\"scene-title\">",
+    0.001
+   ],
+   [
+    "<p class=\"radio-basmala\" aria-label=\"\u0628\u0633\u0645 \u0627\u0644\u0644\u0647 \u0627\u0644\u0631\u062d\u0645\u0646 \u0627\u0644\u0631\u062d\u064a\u0645\">",
+    0.0
+   ]
+  ],
+  "bootup": [
+   [
+    "http://127.0.0.1:8001/",
+    16788
+   ],
+   [
+    "http://127.0.0.1:8001/scene-alive.js?v=665ff7d5",
+    1253
+   ],
+   [
+    "http://127.0.0.1:8001/app-core.js?v=918ccb2a",
+    1221
+   ],
+   [
+    "Unattributable",
+    783
+   ],
+   [
+    "http://127.0.0.1:8001/home-hub.js?v=bc49476e",
+    547
+   ],
+   [
+    "http://127.0.0.1:8001/motion.js?v=53e37f48",
+    436
+   ]
+  ],
+  "blocking": [],
+  "a11y": {}
+ },
+ "mhome_r2.json": {
+  "performance": 63,
+  "accessibility": 100,
+  "best-practices": 96,
+  "seo": 100,
+  "LCP": "4.2\u00a0s",
+  "LCPms": 4226,
+  "FCPms": 1365,
+  "CLS": "0.02",
+  "TBT": "1,090\u00a0ms",
+  "error": "",
+  "failing": [
+   "largest-contentful-paint",
+   "total-blocking-time",
+   "max-potential-fid",
+   "errors-in-console",
+   "interactive",
+   "forced-reflow-insight",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<h2 class=\"scene-title\">",
+   ""
+  ],
+  "shifts": [
+   [
+    "<a class=\"ramadan-home rh-count rh-in\" id=\"ramadanHome\" href=\"/ramadan/\" data-rio=\"1\">",
+    0.011
+   ],
+   [
+    "<a class=\"ramadan-home rh-count rh-in\" id=\"ramadanHome\" href=\"/ramadan/\" data-rio=\"1\">",
+    0.009
+   ]
+  ],
+  "bootup": [
+   [
+    "http://127.0.0.1:8001/",
+    5243
+   ],
+   [
+    "http://127.0.0.1:8001/app-core.js?v=918ccb2a",
+    1370
+   ],
+   [
+    "http://127.0.0.1:8001/scene-alive.js?v=665ff7d5",
+    1043
+   ],
+   [
+    "http://127.0.0.1:8001/motion.js?v=53e37f48",
+    566
+   ],
+   [
+    "Unattributable",
+    564
+   ],
+   [
+    "http://127.0.0.1:8001/home-hub.js?v=bc49476e",
+    436
+   ]
+  ],
+  "blocking": [],
+  "a11y": {}
+ },
+ "mhome_r3.json": {
+  "performance": 63,
+  "accessibility": 100,
+  "best-practices": 96,
+  "seo": 100,
+  "LCP": "4.2\u00a0s",
+  "LCPms": 4219,
+  "FCPms": 1361,
+  "CLS": "0.02",
+  "TBT": "1,040\u00a0ms",
+  "error": "",
+  "failing": [
+   "largest-contentful-paint",
+   "total-blocking-time",
+   "max-potential-fid",
+   "errors-in-console",
+   "interactive",
+   "forced-reflow-insight",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<h2 class=\"scene-title\">",
+   ""
+  ],
+  "shifts": [
+   [
+    "<a class=\"ramadan-home rh-count rh-in\" id=\"ramadanHome\" href=\"/ramadan/\" data-rio=\"1\">",
+    0.011
+   ],
+   [
+    "<a class=\"ramadan-home rh-count rh-in\" id=\"ramadanHome\" href=\"/ramadan/\" data-rio=\"1\">",
+    0.009
+   ]
+  ],
+  "bootup": [
+   [
+    "http://127.0.0.1:8001/",
+    5570
+   ],
+   [
+    "http://127.0.0.1:8001/app-core.js?v=918ccb2a",
+    1182
+   ],
+   [
+    "http://127.0.0.1:8001/scene-alive.js?v=665ff7d5",
+    1033
+   ],
+   [
+    "http://127.0.0.1:8001/motion.js?v=53e37f48",
+    698
+   ],
+   [
+    "Unattributable",
+    643
+   ],
+   [
+    "http://127.0.0.1:8001/home-hub.js?v=bc49476e",
+    463
+   ]
+  ],
+  "blocking": [],
+  "a11y": {}
+ }
+}

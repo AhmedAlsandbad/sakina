@@ -1,0 +1,537 @@
+{
+ "at": "2026-12-26T22:22:34.248428Z",
+ "quran_text": {
+  "surahs": 114,
+  "ayahs": 6236,
+  "counts_ok": true,
+  "source": "tanzil.net Uthmani",
+  "compared": 6236,
+  "mismatches": 3484,
+  "loose_mismatches": 9,
+  "first": [
+   "1:1",
+   "1:2",
+   "1:3",
+   "1:4",
+   "2:1",
+   "2:2",
+   "2:3",
+   "2:5",
+   "2:7",
+   "2:9"
+  ],
+  "first_loose": [
+   "2:71",
+   "2:187",
+   "4:18",
+   "7:161",
+   "8:66",
+   "10:51",
+   "10:91",
+   "12:51",
+   "71:25"
+  ],
+  "sample": [
+   {
+    "ayah": "1:1",
+    "ours": "0628 0650 0633 0652 0645 0650 0020 0671 0644 0644 0651 064E 0647 0650 0020 0671 0644 0631 0651 064E 062D 0652 0645 064E 0670 0646 0650 0020 0671 0644 0631 0651 064E 062D 0650 064A 0645 0650",
+    "tanzil": "0628 0650 0633 0652 0645 0650 0020 0671 0644 0644 0651 064E 0647 0650 0020 0671 0644 0631 0651 064E 062D 0652 0645 064E 0640 0670 0646 0650 0020 0671 0644 0631 0651 064E 062D 0650 064A 0645 0650"
+   },
+   {
+    "ayah": "1:2",
+    "ours": "0671 0644 0652 062D 064E 0645 0652 062F 064F 0020 0644 0650 0644 0651 064E 0647 0650 0020 0631 064E 0628 0651 0650 0020 0671 0644 0652 0639 064E 0670 0644 064E 0645 0650 064A 0646 064E",
+    "tanzil": "0671 0644 0652 062D 064E 0645 0652 062F 064F 0020 0644 0650 0644 0651 064E 0647 0650 0020 0631 064E 0628 0651 0650 0020 0671 0644 0652 0639 064E 0640 0670 0644 064E 0645 0650 064A 0646 064E"
+   }
+  ]
+ },
+ "adhkar": {
+  "home_adhkar": 17,
+  "home_without_source": [],
+  "hisn_texts": 152,
+  "hisn_without_source": []
+ },
+ "prayer_times": {
+  "checked": [
+   {
+    "city": "cairo",
+    "date": "2026-12-26",
+    "method": "Egyptian General Authority of Survey",
+    "diffs_over_1_min": {}
+   },
+   {
+    "city": "riyadh",
+    "date": "2026-12-26",
+    "method": "Umm Al-Qura University, Makkah",
+    "diffs_over_1_min": {}
+   },
+   {
+    "city": "dubai",
+    "date": "2026-12-26",
+    "method": "Dubai (experimental)",
+    "diffs_over_1_min": {}
+   }
+  ]
+ },
+ "recitations": {
+  "reciters": [
+   {
+    "id": 54,
+    "name": "عبدالرحمن السديس",
+    "moshaf": "حفص عن عاصم - مرتل",
+    "surahs": 114,
+    "label": "المصحف كاملًا",
+    "bad": [],
+    "small": []
+   },
+   {
+    "id": 31,
+    "name": "سعود الشريم",
+    "moshaf": "حفص عن عاصم - مرتل",
+    "surahs": 114,
+    "label": "المصحف كاملًا",
+    "bad": [],
+    "small": []
+   },
+   {
+    "id": 102,
+    "name": "ماهر المعيقلي",
+    "moshaf": "حفص عن عاصم - المصحف المجود",
+    "surahs": 114,
+    "label": "المصحف كاملًا",
+    "bad": [],
+    "small": []
+   },
+   {
+    "id": 123,
+    "name": "مشاري العفاسي",
+    "moshaf": "حفص عن عاصم - مرتل",
+    "surahs": 114,
+    "label": "المصحف كاملًا",
+    "bad": [],
+    "small": []
+   },
+   {
+    "id": 92,
+    "name": "ياسر الدوسري",
+    "moshaf": "حفص عن عاصم - مرتل",
+    "surahs": 114,
+    "label": "المصحف كاملًا",
+    "bad": [],
+    "small": [
+     4
+    ],
+    "checked": [
+     {
+      "surah": 4,
+      "kbps": 112,
+      "seconds": 1074,
+      "pace_vs_reciter": 0.23,
+      "verdict": "likely cut"
+     }
+    ]
+   },
+   {
+    "id": 30,
+    "name": "سعد الغامدي",
+    "moshaf": "حفص عن عاصم - مرتل",
+    "surahs": 114,
+    "label": "المصحف كاملًا",
+    "bad": [],
+    "small": []
+   },
+   {
+    "id": 4,
+    "name": "شيخ أبو بكر الشاطري",
+    "moshaf": "حفص عن عاصم - مرتل",
+    "surahs": 114,
+    "label": "المصحف كاملًا",
+    "bad": [],
+    "small": []
+   },
+   {
+    "id": 86,
+    "name": "ناصر القطامي",
+    "moshaf": "حفص عن عاصم - مرتل",
+    "surahs": 114,
+    "label": "المصحف كاملًا",
+    "bad": [],
+    "small": []
+   },
+   {
+    "id": 74,
+    "name": "علي بن عبدالرحمن الحذيفي",
+    "moshaf": "حفص عن عاصم - مرتل",
+    "surahs": 114,
+    "label": "المصحف كاملًا",
+    "bad": [],
+    "small": []
+   },
+   {
+    "id": 62,
+    "name": "عبدالله عواد الجهني",
+    "moshaf": "حفص عن عاصم - مرتل",
+    "surahs": 114,
+    "label": "المصحف كاملًا",
+    "bad": [],
+    "small": []
+   },
+   {
+    "id": 217,
+    "name": "بندر بليله",
+    "moshaf": "حفص عن عاصم - مرتل",
+    "surahs": 114,
+    "label": "المصحف كاملًا",
+    "bad": [],
+    "small": []
+   },
+   {
+    "id": 43,
+    "name": "صلاح البدير",
+    "moshaf": "حفص عن عاصم - مرتل",
+    "surahs": 114,
+    "label": "المصحف كاملًا",
+    "bad": [],
+    "small": []
+   },
+   {
+    "id": 21,
+    "name": "خالد القحطاني",
+    "moshaf": "حفص عن عاصم - مرتل",
+    "surahs": 114,
+    "label": "المصحف كاملًا",
+    "bad": [],
+    "small": []
+   },
+   {
+    "id": 17,
+    "name": "توفيق الصايغ",
+    "moshaf": "حفص عن عاصم - مرتل",
+    "surahs": 114,
+    "label": "المصحف كاملًا",
+    "bad": [],
+    "small": []
+   },
+   {
+    "id": 221,
+    "name": "رعد محمد الكردي",
+    "moshaf": "حفص عن عاصم - مرتل",
+    "surahs": 114,
+    "label": "المصحف كاملًا",
+    "bad": [],
+    "small": []
+   },
+   {
+    "id": 253,
+    "name": "إسلام صبحي",
+    "moshaf": "حفص عن عاصم - مرتل",
+    "surahs": 109,
+    "label": "تلاوات مختارة",
+    "bad": [],
+    "small": []
+   },
+   {
+    "id": 61,
+    "name": "عبدالله خياط",
+    "moshaf": "حفص عن عاصم - مرتل",
+    "surahs": 114,
+    "label": "المصحف كاملًا",
+    "bad": [],
+    "small": []
+   },
+   {
+    "id": 60,
+    "name": "عبدالله بصفر",
+    "moshaf": "حفص عن عاصم - مرتل",
+    "surahs": 114,
+    "label": "المصحف كاملًا",
+    "bad": [],
+    "small": []
+   },
+   {
+    "id": 160,
+    "name": "عادل الكلباني",
+    "moshaf": "حفص عن عاصم - مرتل",
+    "surahs": 114,
+    "label": "المصحف كاملًا",
+    "bad": [],
+    "small": []
+   },
+   {
+    "id": 108,
+    "name": "محمد المحيسني",
+    "moshaf": "حفص عن عاصم - مرتل",
+    "surahs": 114,
+    "label": "المصحف كاملًا",
+    "bad": [],
+    "small": []
+   },
+   {
+    "id": 49,
+    "name": "عبدالبارئ الثبيتي",
+    "moshaf": "حفص عن عاصم - مرتل",
+    "surahs": 114,
+    "label": "المصحف كاملًا",
+    "bad": [],
+    "small": []
+   },
+   {
+    "id": 162,
+    "name": "حسين آل الشيخ",
+    "moshaf": "حفص عن عاصم - مرتل",
+    "surahs": 109,
+    "label": "تلاوات مختارة",
+    "bad": [],
+    "small": []
+   },
+   {
+    "id": 109,
+    "name": "محمد أيوب",
+    "moshaf": "حفص عن عاصم - تلاوة مميزة",
+    "surahs": 114,
+    "label": "المصحف كاملًا",
+    "bad": [],
+    "small": []
+   },
+   {
+    "id": 76,
+    "name": "علي جابر",
+    "moshaf": "حفص عن عاصم - مرتل",
+    "surahs": 114,
+    "label": "المصحف كاملًا",
+    "bad": [],
+    "small": []
+   },
+   {
+    "id": 241,
+    "name": "محمد رفعت",
+    "moshaf": "حفص عن عاصم - مرتل",
+    "surahs": 31,
+    "label": "تلاوات مختارة",
+    "bad": [],
+    "small": [
+     56
+    ],
+    "checked": [
+     {
+      "surah": 56,
+      "kbps": 128,
+      "seconds": 625,
+      "pace_vs_reciter": 0.68,
+      "verdict": "lower bitrate, length fits"
+     }
+    ]
+   },
+   {
+    "id": 51,
+    "name": "عبدالباسط عبدالصمد",
+    "moshaf": "حفص عن عاصم - مرتل",
+    "surahs": 114,
+    "label": "المصحف كاملًا",
+    "bad": [],
+    "small": []
+   },
+   {
+    "id": 118,
+    "name": "محمود خليل الحصري",
+    "moshaf": "حفص عن عاصم - المصحف المعلم",
+    "surahs": 114,
+    "label": "المصحف كاملًا",
+    "bad": [],
+    "small": []
+   },
+   {
+    "id": 112,
+    "name": "محمد صديق المنشاوي",
+    "moshaf": "حفص عن عاصم - تسجيل عام 1387 هـ - 1967م",
+    "surahs": 114,
+    "label": "المصحف كاملًا",
+    "bad": [],
+    "small": []
+   },
+   {
+    "id": 125,
+    "name": "مصطفى إسماعيل",
+    "moshaf": "حفص عن عاصم - المصحف المجود",
+    "surahs": 114,
+    "label": "المصحف كاملًا",
+    "bad": [],
+    "small": []
+   },
+   {
+    "id": 121,
+    "name": "محمود علي البنا",
+    "moshaf": "حفص عن عاصم - المصحف المجود",
+    "surahs": 114,
+    "label": "المصحف كاملًا",
+    "bad": [],
+    "small": []
+   },
+   {
+    "id": 106,
+    "name": "محمد الطبلاوي",
+    "moshaf": "حفص عن عاصم - المصحف المجود",
+    "surahs": 114,
+    "label": "المصحف كاملًا",
+    "bad": [],
+    "small": []
+   },
+   {
+    "id": 111,
+    "name": "محمد جبريل",
+    "moshaf": "حفص عن عاصم - مرتل",
+    "surahs": 114,
+    "label": "المصحف كاملًا",
+    "bad": [],
+    "small": [
+     8,
+     22,
+     23,
+     24,
+     25,
+     26
+    ],
+    "checked": [
+     {
+      "surah": 8,
+      "kbps": 56,
+      "seconds": 1091,
+      "pace_vs_reciter": 0.72,
+      "verdict": "lower bitrate, length fits"
+     },
+     {
+      "surah": 22,
+      "kbps": 56,
+      "seconds": 832,
+      "pace_vs_reciter": 0.57,
+      "verdict": "lower bitrate, length fits"
+     },
+     {
+      "surah": 23,
+      "kbps": 56,
+      "seconds": 780,
+      "pace_vs_reciter": 0.62,
+      "verdict": "lower bitrate, length fits"
+     },
+     {
+      "surah": 24,
+      "kbps": 56,
+      "seconds": 1021,
+      "pace_vs_reciter": 0.64,
+      "verdict": "lower bitrate, length fits"
+     },
+     {
+      "surah": 25,
+      "kbps": 56,
+      "seconds": 672,
+      "pace_vs_reciter": 0.61,
+      "verdict": "lower bitrate, length fits"
+     },
+     {
+      "surah": 26,
+      "kbps": 56,
+      "seconds": 857,
+      "pace_vs_reciter": 0.54,
+      "verdict": "lower bitrate, length fits"
+     }
+    ]
+   },
+   {
+    "id": 37,
+    "name": "شعبان الصياد",
+    "moshaf": "حفص عن عاصم - مرتل",
+    "surahs": 65,
+    "label": "تلاوات مختارة",
+    "bad": [],
+    "small": []
+   },
+   {
+    "id": 9,
+    "name": "أحمد نعينع",
+    "moshaf": "حفص عن عاصم - مرتل",
+    "surahs": 114,
+    "label": "المصحف كاملًا",
+    "bad": [],
+    "small": []
+   },
+   {
+    "id": 77,
+    "name": "علي حجاج السويسي",
+    "moshaf": "حفص عن عاصم - مرتل",
+    "surahs": 114,
+    "label": "المصحف كاملًا",
+    "bad": [],
+    "small": [
+     67
+    ],
+    "checked": [
+     {
+      "surah": 67,
+      "kbps": 56,
+      "seconds": 247,
+      "pace_vs_reciter": 0.54,
+      "verdict": "lower bitrate, length fits"
+     }
+    ]
+   },
+   {
+    "id": 278,
+    "name": "أحمد عيسى المعصراوي",
+    "moshaf": "حفص عن عاصم - مرتل",
+    "surahs": 114,
+    "label": "المصحف كاملًا",
+    "bad": [],
+    "small": []
+   }
+  ],
+  "missing_ids": [],
+  "save_offline_cors": {
+   "cdn.mp3quran.net": {
+    "status": 206,
+    "allow_origin": "*",
+    "final_host": "cdn.mp3quran.net",
+    "can_save": true
+   },
+   "archive.org/omar-ben-diya-al-din": {
+    "status": 206,
+    "allow_origin": "*",
+    "final_host": "dn720702.ca.archive.org",
+    "can_save": true
+   },
+   "archive.org/010_20221110": {
+    "status": 206,
+    "allow_origin": "*",
+    "final_host": "ia600607.us.archive.org",
+    "can_save": true
+   },
+   "archive.org/muhammad-ahmad-hassan": {
+    "status": 206,
+    "allow_origin": "*",
+    "final_host": "dn720705.ca.archive.org",
+    "can_save": true
+   },
+   "archive.org/20240427_20240427_1544": {
+    "error": "HTTP Error 404: Not Found",
+    "can_save": false
+   },
+   "archive.org/333333333333333334444rdwsiy1433_gma3": {
+    "status": 206,
+    "allow_origin": "*",
+    "final_host": "dn710605.ca.archive.org",
+    "can_save": true
+   },
+   "archive.org/4679799776469994433_gmail_115_201705": {
+    "status": 206,
+    "allow_origin": "*",
+    "final_host": "dn710700.ca.archive.org",
+    "can_save": true
+   },
+   "archive.org/055_20191aaaaaaaaaaaaaaaaaaaaaa125": {
+    "error": "HTTP Error 404: Not Found",
+    "can_save": false
+   }
+  },
+  "files_checked": 3962,
+  "files_bad": 0,
+  "files_suspect_short": 9
+ }
+}
