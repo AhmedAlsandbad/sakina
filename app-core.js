@@ -1670,7 +1670,7 @@ const SURAH_SLUGS = ["al-fatiha", "al-baqarah", "aal-e-imran", "an-nisa", "al-ma
 var saveMode = false;
 var saveOK = {};
 var SV_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
-var SV_DONE = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20h14M7.5 11.5l3 3 6-6.5"/></svg>';
+var SV_DONE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="var(--panel,#fff)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 let calmIds = new Set();let RECITERS = [], SUWAR = Object.fromEntries(SURAH_NAMES_AR.map((n, i) => [i + 1, n])), recShown = 25, curRec = null, curMoshaf = null;
 /* Phase F reciter shelves. Members are catalogue ids (mp3quran), every one
    verified to carry a Hafs moshaf, so the Hafs-only catalogue filter above
