@@ -4384,3 +4384,8 @@ html body #rStatus:empty{visibility:hidden}
 html body #v-radio>#ayahDay{margin-top:20px!important}
 html body #v-radio>.hub-note-wrap{margin-top:20px!important}
 html body #v-radio>.sadaqa.dedication{margin-top:4px!important}
+/* /radio/ cards (Dec 26 check): title and description start at the card's edge under the icon, full width, on every card */
+html body .seo-content .station-card,html body .seo-content .station-card>a{text-align:start!important}
+html body .seo-content .station-card>a{align-items:stretch!important;width:100%;justify-content:flex-end}
+html body .seo-content .station-card>a :is(b,small){width:100%;text-align:start!important;margin-inline:0!important}
+html body .seo-content .station-card:has(a[href*="abu-dhabi"]){--tile:#3d6f8e}
