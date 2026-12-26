@@ -508,7 +508,16 @@
         mono.innerHTML = LIVE_GLYPH + (city && city.length <= 22 ? '<span class="sk-city"></span>' : "");
         const c = mono.querySelector(".sk-city"); if (c) { c.textContent = city; c.classList.toggle("long", city.length > 9); }
       }
-      else mono.textContent = who ? nameLetter(who) : "س";
+      else {
+        /* no photo: the reciter's short name in the arch (no single letter), and adhkar / ruqyah get their own
+           word, so each kind has its own cover (specialist review) */
+        const ti = (ttl && ttl.textContent || "").trim();
+        const short = n => { const w = String(n || "").replace(/\s*\(.*?\)\s*/g, " ").trim().split(/\s+/); if (!w[0]) return "";
+          const last = w[w.length - 1]; return /^ال/.test(last) || w.length < 2 ? last : w.slice(-2).join(" "); };
+        const label = /رقية|الرقية/.test(ti) ? "الرقية" : /أذكار|ذكر/.test(ti) ? "أذكار" : short(who) || "سكينة";
+        mono.innerHTML = '<span class="sk-city sk-name"></span>';
+        const c = mono.querySelector(".sk-city"); c.textContent = label; c.classList.toggle("long", label.length > 9);
+      }
       card.style.setProperty("--h", who ? nameHue(who) : 152);
       sheet.style.setProperty("--sk-h", who ? nameHue(who) : 152);
       sheet.style.setProperty("--sk-bg", photo ? 'url("' + photo.replace(/["\\\n]/g, "") + '")' : "none");

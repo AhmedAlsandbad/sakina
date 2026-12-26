@@ -3608,3 +3608,22 @@ html body .capsule #sleepBtn:has(#sleepTxt:empty){min-width:44px;width:44px;padd
 /* what the sleep timer applies to (specialist review) */
 #sheet .sleep-for{margin:4px 0 6px;font-size:.82rem;color:var(--dim);text-align:center}
 #sheet .sleep-for:empty{display:none}
+/* name cover (no photo): the short name also reads in the mini player (specialist review) */
+html body #capsule .cap-art b .sk-city.sk-name{display:block;font:700 .7rem/1.2 var(--f-naskh,"Amiri"),serif;color:#f6e7c1;text-align:center;padding:0 2px;word-break:break-word}
+#sheet .sk-mono .sk-city.sk-name{margin-top:0}
+/* audit 211: at large text sizes the three ayah buttons wrap instead of squeezing: listen takes a full row,
+   share and read share the next; the type size is never forced down */
+#ayahDay{container-type:inline-size;container-name:ayahday}
+@container ayahday (max-width: 360px){html .ayah-day-acts{grid-template-columns:1fr 1fr}html .ayah-day-acts>:first-child{grid-column:1/-1}}
+@container ayahday (max-width: 230px){html .ayah-day-acts{grid-template-columns:1fr}}
+html[data-text="xl"] .ayah-day-acts,html[data-text="lg"] .ayah-day-acts{grid-template-columns:1fr 1fr}html[data-text="xl"] .ayah-day-acts>:first-child,html[data-text="lg"] .ayah-day-acts>:first-child{grid-column:1/-1}
+html .ayah-day-acts>*{white-space:normal;line-height:1.3;height:auto}
+/* audit 212/213: long reciter names and Arabic marks in the player. Surah first, reciter second (both can take
+   two lines), riwaya last and trimmed first; enough line height that marks above and below are never cut */
+html body #sheet .sheet-title #shTitle,html body #sheet #shTitle{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;line-height:1.55;padding-block:.08em}
+html body #sheet #shSub{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;line-height:1.6;padding-block:.06em}
+html body #sheet #shEyebrow{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.7}
+html body #capsule .info b,html body #capsule .info small{line-height:1.6;padding-block:.04em}
+/* audit 219: the sound bars move only while sound is actually playing; loading, waiting for the network,
+   paused and error keep them still (the play button shows the loading ring or retry) */
+html:not([data-player="playing"]) :is(.live-wave i,.continue-eq i,.mo-eq i){animation:none!important}

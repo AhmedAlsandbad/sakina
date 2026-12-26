@@ -604,7 +604,7 @@ function fail() {
   if (!P.want || !P.cur || retryPending) return;
   /* No network (Wi-Fi to mobile data, tunnel, lift): keep the intent and wait for the
      connection instead of spending the retries; the "online" handler resumes. */
-  if (!navigator.onLine) { P.waitNet = true; if (P.cur.kind === "file") P.pendingSeek = audio.currentTime || P.pendingSeek || 0; paint("loading"); return; }
+  if (!navigator.onLine && !String(audio.getAttribute("src") || "").startsWith("blob:")) { P.waitNet = true; if (P.cur.kind === "file") P.pendingSeek = audio.currentTime || P.pendingSeek || 0; paint("loading"); return; }
   /* A saved copy that will not play: forget it for this visit and use the network. */
   if (String(audio.getAttribute("src") || "").startsWith("blob:") && window.sakinaTools && window.sakinaTools.offlineDrop) {
     window.sakinaTools.offlineDrop(P.cur.url); if (P.cur.kind === "file") P.pendingSeek = audio.currentTime || P.pendingSeek || 0;
@@ -749,11 +749,15 @@ audio.addEventListener("timeupdate", () => {
 let seeking = false;
 seekBar.addEventListener("input", e => { seeking = true; lastCurSec = -1; tCur.textContent = fmt(e.target.value / 1000 * (audio.duration || 0)); });
 seekBar.addEventListener("change", e => { const d = audio.duration || 0; if (d) audio.currentTime = e.target.value / 1000 * d; seeking = false; });
+/* a saved copy (blob:) plays without the network: losing or getting the connection back neither pauses
+   it nor restarts it (specialist review) */
+const playingLocal = () => String(audio.getAttribute("src") || "").startsWith("blob:");
 window.addEventListener("online", () => {
   if (!P.cur) return;
+  if (playingLocal() && !audio.paused && P.state !== "error") return;
   if (P.waitNet || P.state === "error" || (P.want && audio.paused)) { P.waitNet = false; P.retries = 0; if (P.cur.kind === "file") P.pendingSeek = audio.currentTime || P.pendingSeek || 0; P.want = true; load(false); }
 });
-window.addEventListener("offline", () => { if (P.want && P.cur) { P.waitNet = true; paint("loading"); } });
+window.addEventListener("offline", () => { if (P.want && P.cur && !playingLocal()) { P.waitNet = true; paint("loading"); } });
 
 /* controls */
 $("#capBtn").onclick = toggle;
