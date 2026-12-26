@@ -4364,3 +4364,7 @@ html body #v-radio>.sk-rule{display:none!important}
 html body #ayahDay .ad-ref,html body #ayahDay .ayah-ref{margin-bottom:16px!important}
 /* B1: chips to footer 32, footer links to its line 24 */
 html body .brand-intro{margin-bottom:32px}
+/* B1 (measured): station cards to «آية اليوم» 32; ayah card to «عملت سكينة» 32; that line to the «صدقة جارية» card 16 */
+html body #v-radio>#ayahDay{margin-top:0!important}
+html body #v-radio>.hub-note-wrap{margin-top:20px!important}
+html body #v-radio>.sadaqa.dedication{margin-top:4px!important}

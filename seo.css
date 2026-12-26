@@ -308,9 +308,9 @@ html body .daily-links{margin-top:28px!important}
 .seo-content h3{margin:24px 0 8px}
 .seo-content h3:first-child,.seo-content .box>h3:first-child,.seo-content :is(summary,legend)+h3{margin-top:0}
 /* A7: share buttons on one row from 360 up, each 44 high */
-.seo-share{gap:6px;flex-wrap:nowrap}
-.seo-share .seo-share-btn{flex:1 1 0;min-width:0;justify-content:center;min-height:44px;padding:6px 10px;white-space:nowrap;font-size:.875rem}
-@media (max-width:359px){.seo-share{flex-wrap:wrap}}
+.seo-share{gap:6px!important;flex-wrap:nowrap!important}
+html body .seo-share .seo-share-btn{flex:1 1 0;min-width:0;justify-content:center;min-height:44px!important;padding:6px 8px!important;gap:5px!important;white-space:nowrap;font-size:.8125rem!important}
+@media (max-width:339px){.seo-share{flex-wrap:wrap!important}}
 /* A8/A9: ornament, share row and intro 12 apart; the head lines up with the cards (16 margin) */
 .seo-content .seo-head{padding:2px 0 0}
 .seo-content .seo-share{margin:12px 0 12px}
@@ -319,4 +319,5 @@ html body .daily-links{margin-top:28px!important}
 /* B12: reciter head centred on phones, ornament and share row included */
 @media (max-width:560px){.rec-hero .sk-rule,.rec-hero .seo-rule{margin-inline:auto}.rec-hero .seo-share{justify-content:center}}
 /* B17: about page, inner card to the next heading */
-.seo-content .box+h2{margin-top:24px}
+.seo-content .box+h2{margin-top:24px!important}
+.seo-content .box>.box:first-child{border:0!important;padding:0!important;background:none!important;box-shadow:none!important;margin:0!important}
