@@ -9,8 +9,11 @@ HIT = r"""() => { const R = e => e && e.getBoundingClientRect(); const sc = docu
   const no = ['.scene-title', '.scene-pill', '.scene-acts', '#hubPrayers', '#scNextTx'].map(s => R(sc.querySelector(s))).filter(Boolean);
   const birds = [...sc.querySelectorAll('.ln-flock .fl-b')].filter(b => +getComputedStyle(b).opacity > .05).map(R);
   let hit = []; birds.forEach(b => no.forEach((n, i) => { if (b.right > n.left + 1 && b.left < n.right - 1 && b.bottom > n.top + 1 && b.top < n.bottom - 1) hit.push(i); }));
+  const cr = [...sc.querySelectorAll('.ln-can')].map(R); const cHit = []; cr.forEach(c => no.forEach((n, i) => { if (c.right > n.left + 1 && c.left < n.right - 1 && c.bottom > n.top + 1 && c.top < n.bottom - 1) cHit.push(i); }));
+  const sunE = sc.querySelector('.scene-art .sun-disc'), moonE = sc.querySelector('.scene-art .moon');
+  [sunE, moonE].forEach((e, i) => { if (!e || +getComputedStyle(e).opacity < .1) return; const n = R(e); if (!n.width) return; cr.forEach(c => { if (c.right > n.left + 2 && c.left < n.right - 2 && c.bottom > n.top + 2 && c.top < n.bottom - 2) cHit.push(10 + i); }); });
   const owl = R(sc.querySelector('.ln-owl')); const cls = sc.className;
-  return { flying: birds.length, hit, owl: owl && [Math.round(owl.left), Math.round(owl.top), Math.round(owl.width), Math.round(owl.height)], cls: cls.split(' ').filter(c => /^(tb-|ow-|fl-)/.test(c)) }; }"""
+  return { flying: birds.length, hit, cHit, owl: owl && [Math.round(owl.left), Math.round(owl.top), Math.round(owl.width), Math.round(owl.height)], cls: cls.split(' ').filter(c => /^(tb-|ow-|fl-)/.test(c)) }; }"""
 with sync_playwright() as p:
     b = p.chromium.launch()
     plan = [("08:00", (390,), [3]), ("11:00", (375, 390, 430), [3, 6, 9, 12]), ("17:05", (390, 430), [2, 5, 8, 11, 14, 17]), ("18:20", (390,), [3]), ("18:40", (390,), [3]), ("21:00", (390,), [3]), ("03:00", (390,), [3]), ("05:45", (390, 1280), [3])]
@@ -30,7 +33,7 @@ with sync_playwright() as p:
                         if sc and (w == 390 or t == shots[0]): sc.screenshot(path=f"{out}/life-{nm}-{t}s.png")
                     o = samples[-1]["owl"]
                     if o and w == 390: pg.screenshot(path=f"{out}/owl-{nm}.png", clip={"x": max(0, o[0] - 40), "y": max(0, o[1] - 30), "width": 170, "height": 90}, scale="device")
-                    res[nm] = {"samples": samples, "hits": sum(len(s["hit"]) for s in samples), "maxFlying": max(s["flying"] for s in samples)}
+                    res[nm] = {"samples": samples, "hits": sum(len(s["hit"]) + len(s.get("cHit", [])) for s in samples), "maxFlying": max(s["flying"] for s in samples)}
                 except Exception as e:
                     res[nm] = {"error": str(e)[:200]}
                 ctx.close()

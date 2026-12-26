@@ -4234,3 +4234,16 @@ html body #sakinaUpdatePrompt button.secondary{background:transparent!important;
 /* A2/B1: no star divider between the station cards and «آية اليوم»; the section gap is the heading's own */
 html body #v-radio>.sk-rule.rb{display:none!important}
 html body #v-radio>#ayahDay{margin-top:calc(var(--sp-section) - var(--sp-group))!important}
+/* Row 46 (Dec 26, his ask): the tree is green and fuller. Leaves follow the sky: fresh green by day, deeper at
+   sunset, dark green at night that still reads green; brown trunk and branch; a lighter green for leaf depth. */
+.scene{--lf:#4f8147;--lf2:#6fa25d;--bk:#6b4a30}
+.scene[data-sky="fajr"]{--lf:#2e4c3b;--lf2:#43684f;--bk:#4a3426}
+.scene[data-sky="asr"]{--lf:#4a6e3a;--lf2:#6a8c46;--bk:#5e3f2a}
+.scene[data-sky="maghrib"]{--lf:#35512f;--lf2:#4e6c3c;--bk:#4b3324}
+.scene[data-sky="isha"]{--lf:#213b2d;--lf2:#33563f;--bk:#3a2a1f}
+html body .sc-land :is(.ln-can,.ln-leaf,.ln-fall){fill:var(--lf);transition:fill 1.6s ease}
+html body .sc-land .ln-can2{fill:color-mix(in srgb,var(--lf) 86%,#000)}
+html body .sc-land .ln-hl{fill:var(--lf2);opacity:.7}
+html body .sc-land :is(.ln-trunk,.ln-bark){fill:var(--bk);transition:fill 1.6s ease}
+html body .sc-land :is(.ln-limb,.ln-twig){stroke:var(--bk);transition:stroke 1.6s ease}
+html body .sc-land .ln-can{stroke:color-mix(in srgb,var(--lf2) 60%,transparent);stroke-width:.8}

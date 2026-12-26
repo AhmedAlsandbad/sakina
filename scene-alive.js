@@ -574,9 +574,10 @@
   function drawLand(w, h, hz, top, lb, tb, mx, clear) {
     var tree = [], g = [];
     /* the tree's room: left of the buttons and clear of the words above them */
-    var CR = Math.max(56, Math.min(lb - 12, 104)), CT = Math.max(tb + 10, top - 64), CB = top + Math.min(30, (hz - top) * 0.26);
+    /* Dec 26 (his ask): a bigger, fuller green crown, growing up and out to the edge, still clear of the words */
+    var CR = Math.max(60, Math.min(lb - 12, 116)), CT = Math.max(tb + 10, top - 104), CB = top + Math.min(30, (hz - top) * 0.26);
     if (CB - CT < 56) CT = CB - 56;
-    var Wc = CR + 30, Hc = CB - CT, cx0 = -30;
+    var Wc = CR + 40, Hc = CB - CT, cx0 = -40;
     var tx = 16, ty = CB - Hc * 0.18, bx = 2, L = h - ty;
     /* the bird's branch sits as low as it can while it, its leaves and the Ramadan fanous stay above
        every place the moon or the sun passes; on a short sky it moves up beside the buttons */
@@ -624,11 +625,11 @@
       for (var k = 1; k <= n; k++) { var am = -Math.PI / 2 + (k - .5) / n * Math.PI * 2, jm = (p[k - 1][2] + p[k][2]) / 2 * (1 + b); d += "Q" + r1(cx + Math.cos(am) * rx * jm) + " " + r1(cy + Math.sin(am) * ry * jm) + " " + r1(p[k][0]) + " " + r1(p[k][1]); }
       return d + "Z";
     };
-    var lobes = [[.3, .62, .36, .4], [.52, .36, .4, .42], [.74, .6, .3, .36]], cg = ["", "", ""], hl = "";
+    var lobes = [[.3, .64, .38, .4], [.52, .38, .42, .44], [.76, .62, .3, .36], [.3, .26, .34, .32], [.62, .82, .3, .24]], cg = ["", "", ""], hl = "";
     lobes.forEach(function (q, i) {
       var ex = cx0 + Wc * q[0], ey = CT + Hc * q[1], rx = Wc * q[2], ry = Hc * q[3];
       if (ex + rx > CR) rx = Math.max(14, CR - ex);
-      cg[i] = '<path class="ln-can" d="' + blob(ex, ey, rx, ry, 9 + i, .2) + '"/>';
+      cg[i % 3] += '<path class="ln-can' + (i > 2 ? ' ln-can2' : '') + '" d="' + blob(ex, ey, rx, ry, 9 + i, .2) + '"/>';
       hl += '<path class="ln-hl" d="' + blob(ex + rx * .18, ey - ry * .28, rx * .5, ry * .36, 7, .16) + '"/>';
     });
     [[.97, .48, 20], [.88, .16, -34], [.6, .02, -76], [.3, .1, -104], [.76, .9, 64], [.44, .96, 92]].forEach(function (q, i) {
