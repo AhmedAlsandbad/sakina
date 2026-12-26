@@ -43,7 +43,7 @@ with sync_playwright() as p:
                       return Object.values(rows).map(l => Math.round(((Math.min(...l.map(b => b.left)) + Math.max(...l.map(b => b.right))) / 2) - (r.left + r.right) / 2)); }""")
                     if it is ITEM and th == "light":
                         pg.evaluate("() => { const t = [...document.querySelectorAll('#sheet .sk-actions > *')].filter(e => !e.hidden); t.slice(-2).forEach(e => e.hidden = true); }"); pg.wait_for_timeout(500)
-                        res[key + "-five"] = pg.evaluate("() => { const b = document.querySelector('#sheet .sk-actions'); const tops = new Set([...b.children].filter(e => !e.hidden).map(e => Math.round(e.getBoundingClientRect().top))); return { n: b.dataset.n, rows: tops.size }; }")
+                        res[key + "-five"] = pg.evaluate("() => { const b = document.querySelector('#sheet .sk-actions'); const tops = new Set([...b.children].filter(e => !e.hidden).map(e => Math.round(e.getBoundingClientRect().top))); const cut = [...b.children].filter(e => !e.hidden).map(e => e.querySelector('.sk-pill-t, span') || e).filter(e => e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1).map(e => e.textContent.trim()); return { n: b.dataset.n, rows: tops.size, cut }; }")
                         pg.screenshot(path=f"{out}/player-five-{key}.png")
                         pg.evaluate("() => document.querySelectorAll('#sheet .sk-actions > [hidden]').forEach(e => e.hidden = false)"); pg.wait_for_timeout(300)
                     pg.evaluate("() => { const s = document.getElementById('sheet'); if (s) s.scrollTop = s.scrollHeight; }"); pg.wait_for_timeout(300)

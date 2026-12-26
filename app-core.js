@@ -772,6 +772,7 @@ audio.addEventListener("timeupdate", () => {
   const cs = Math.floor(t), ds = Math.floor(d);
   if (!seeking) {
     seekBar.value = d ? t / d * 1000 : 0;
+    seekBar.style.setProperty("--p", (d ? Math.min(100, t / d * 100) : 0).toFixed(2) + "%");
     if (cs !== lastCurSec) { lastCurSec = cs; tCur.textContent = fmt(t); }
     if (ds !== lastDurSec || showRemaining) { lastDurSec = ds; tDur.textContent = showRemaining && d ? "-" + fmt(Math.max(0, d - t)) : fmt(d); }
   }
@@ -788,7 +789,7 @@ audio.addEventListener("timeupdate", () => {
     P.posT = Date.now(); try { navigator.mediaSession.setPositionState({ duration: d, position: Math.min(t, d), playbackRate: audio.playbackRate || 1 }); } catch (e) {} }
 });
 let seeking = false;
-seekBar.addEventListener("input", e => { seeking = true; lastCurSec = -1; tCur.textContent = fmt(e.target.value / 1000 * (audio.duration || 0)); });
+seekBar.addEventListener("input", e => { seekBar.style.setProperty("--p", (e.target.value / 10) + "%"); seeking = true; lastCurSec = -1; tCur.textContent = fmt(e.target.value / 1000 * (audio.duration || 0)); });
 seekBar.addEventListener("change", e => { const d = audio.duration || 0; if (d) audio.currentTime = e.target.value / 1000 * d; seeking = false; });
 /* a saved copy (blob:) plays without the network: losing or getting the connection back neither pauses
    it nor restarts it (specialist review) */

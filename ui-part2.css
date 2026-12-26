@@ -4723,3 +4723,5 @@ html body #sheet.sk2 .sk-actions[data-n="6"]>*{flex-basis:calc((100% - 16px) / 3
 html body #sheet.sk2 .seek input[type=range]::-webkit-slider-runnable-track,html[data-pv] body #sheet.sk2 .seek input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(to left,var(--gold) var(--p,0%),color-mix(in srgb,var(--ink) 14%,transparent) var(--p,0%))!important}
 html body #sheet.sk2 .seek input[type=range]::-moz-range-progress,html[data-pv] body #sheet.sk2 .seek input[type=range]::-moz-range-progress{background:var(--gold)!important}
 html body #sheet.sk2 .seek input[type=range]::-moz-range-track,html[data-pv] body #sheet.sk2 .seek input[type=range]::-moz-range-track{background:color-mix(in srgb,var(--ink) 14%,transparent)!important}
+/* five tools at 320: a long label may take a third line rather than be cut */
+@media (max-width:359px){html body #sheet.sk2 .sk-actions[data-n="5"]>* :is(.sk-pill-t,span){-webkit-line-clamp:3!important;line-clamp:3;white-space:normal!important;text-overflow:clip!important;overflow:visible!important;display:block!important}}
