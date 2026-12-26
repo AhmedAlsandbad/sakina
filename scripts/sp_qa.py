@@ -32,6 +32,7 @@ with sync_playwright() as p:
                 pg = ctx.new_page(); nm = f"{th}-{w}-{path.strip('/').replace('/', '_') or 'home'}"
                 try:
                     pg.goto(base + path, wait_until="load"); pg.wait_for_timeout(2200)
+                    pg.add_style_tag(content="*{animation-timeline:auto!important} .rv,.mo-rise,[class*=reveal]{opacity:1!important;transform:none!important;filter:none!important} *{scroll-behavior:auto!important}")
                     pg.evaluate("async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } scrollTo(0, 0); }")
                     pg.wait_for_timeout(600)
                     res[nm] = pg.evaluate(HOME) if path == "/" else pg.evaluate(INNER)
