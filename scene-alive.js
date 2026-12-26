@@ -708,7 +708,8 @@
        turn in the sunset sky, sleepy until Isha, asleep after it */
     var want = n >= F && n < R + 20 ? "awake" : n >= R + 20 && n < M - 40 ? "away" : n >= M - 40 && n < M ? "awake" : n >= M && n < I ? "drowsy" : "sleep";
     if (ready && want === "awake" && n >= M - 40 && n < M && (birdState === "away" || birdState === "")) want = "home";
-    if (ready && want === "drowsy") { sc.classList.add("tb-drowsy"); want = "awake"; } else sc.classList.remove("tb-drowsy");
+    /* toggle with a flag, never add/remove: those rewrite the class attribute and wake the observers again */
+    sc.classList.toggle("tb-drowsy", ready && want === "drowsy"); if (ready && want === "drowsy") want = "awake";
     /* the owl: up by day, eyes heavy in the half hour before Isha, dozing until Fajr, stretching at Fajr */
     var ow = !ready ? "" : n >= F && n < F + 20 ? "wake" : n >= I - 30 && n < I ? "heavy" : n >= I || n < F ? "sleep" : "day";
     ["ow-wake", "ow-heavy", "ow-sleep", "ow-day"].forEach(function (c) { sc.classList.toggle(c, c === "ow-" + ow); });

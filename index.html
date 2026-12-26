@@ -106,7 +106,7 @@
 <script src="/analytics.js?v=e448587e" defer></script>
 <script src="/appearance.js?v=96486945" defer></script>
 <!-- the scene script runs as soon as the page is parsed, so the sky, headline and buttons take their final look before they are seen (it no longer waits for the app) -->
-<script src="/scene-alive.js?v=afbe4a35" defer></script>
+<script src="/scene-alive.js?v=5fe52ad1" defer></script>
 <script>try{var t=localStorage.getItem("sakina:theme"),mr=localStorage.getItem("sakina:themeMode"),mode=mr?JSON.parse(mr):(t?"manual":"time");if(mode==="time"){var w=JSON.parse(localStorage.getItem("sakina:dayWindow")||"null")||{a:360,b:1065};if(w){var d=new Date(),n=d.getHours()*60+d.getMinutes();document.documentElement.dataset.theme=(n>=w.a&&n<w.b)?"light":"dark"}}else if(t)document.documentElement.dataset.theme=JSON.parse(t);if(JSON.parse(localStorage.getItem("sakina:reduceMotion")||"false"))document.documentElement.dataset.motion="reduce";var z=JSON.parse(localStorage.getItem("sakina:textSize")||"null");if(z==="lg"||z==="xl")document.documentElement.dataset.text=z;if(JSON.parse(localStorage.getItem("sakina:reduceMotion")||"false"))document.documentElement.dataset.motion="reduce"}catch(e){}</script>
 <script>try{(function(){var d=document,s=sessionStorage,h=d.documentElement.lang,L=localStorage.getItem("sakina:lang");if(s.getItem("sakina:langOnce")===h){s.removeItem("sakina:langOnce")}else if(L&&L!==h){var a=d.querySelector('link[rel="alternate"][hreflang="'+L+'"]'),u=a&&a.href,m={"#radio":"radio/","#quran":"quran/","#ruqyah":"ruqyah/","#adhkar":"adhkar/","#prayer":"prayer-times/"};if(u&&L==="en"&&/\/en\/$/.test(u)&&m[location.hash])u+=m[location.hash];if(u&&u!==location.href.split(/[?#]/)[0])location.replace(u)}d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[hreflang],a[data-open-ar]");if(!a)return;if(a.hasAttribute("data-open-ar")){try{s.setItem("sakina:langOnce","ar")}catch(x){}return}try{if(a.classList.contains("lang-switch"))localStorage.setItem("sakina:lang",a.hreflang);else if(a.hreflang!==h)s.setItem("sakina:langOnce",a.hreflang)}catch(x){}})})()}catch(e){}</script>
 <script>try{var m=location.hash.match(/^#mushaf\/(\d{1,3})$/);if(m&&+m[1]>=1&&+m[1]<=604)location.replace("/mushaf/?page="+m[1])}catch(e){}</script>
@@ -530,6 +530,6 @@
 <audio id="audio" preload="none" playsinline></audio>
 
 <script src="data.js?v=db7714e3" defer></script>
-<script src="app.js?v=b98aff56" defer></script>
+<script src="app.js?v=3071a437" defer></script>
 </body>
 </html>
