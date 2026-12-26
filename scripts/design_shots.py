@@ -1,0 +1,85 @@
+"""Design round shots (Dec 26): the prayer tab top in every sky, Paper and Night, a long city name and the largest
+text; the home ayah-of-the-day card in Arabic and English at several times of day. Screenshots plus measurements:
+overlaps between the sun/moon and the card text, the city selector's text against its arrow, tile heights, the
+ayah card's buttons."""
+import json, sys
+from playwright.sync_api import sync_playwright
+def init_js(at=None, theme=None, returning=False, big=False):
+    s = []
+    if at:
+        s.append("""(function(){var T=Date.parse(%s),D=Date,off=T-D.now();function N(){if(!arguments.length)return new D(D.now()+off);var a=[null].concat([].slice.call(arguments));return new(Function.prototype.bind.apply(D,a))}N.prototype=D.prototype;N.now=function(){return D.now()+off};N.parse=D.parse;N.UTC=D.UTC;window.Date=N})();""" % json.dumps(at))
+    s.append("try{localStorage.setItem('sakina:tipsSeen','true');")
+    if theme:
+        s.append("localStorage.setItem('sakina:themeMode',JSON.stringify('manual'));localStorage.setItem('sakina:theme',JSON.stringify(%s));" % json.dumps(theme))
+    if returning:
+        s.append("""var d=new Date(),k=function(n){var x=new Date(d);x.setDate(x.getDate()-n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+localStorage.setItem('sakina:lastRead',JSON.stringify({s:17,a:105,t:Date.now()}));localStorage.setItem('sakina:mushafPage','293');
+localStorage.setItem('sakina:qdays',JSON.stringify([k(0),k(1),k(2)]));localStorage.setItem('sakina:lastStation','1');""")
+    s.append("}catch(e){}")
+    if big:
+        s.append("document.addEventListener('DOMContentLoaded',function(){document.documentElement.style.fontSize='200%'});")
+    return "".join(s)
+
+
+base, out = sys.argv[1].rstrip("/"), sys.argv[2]
+PM = r"""() => {
+  const q = s => document.querySelector(s), R = e => { if (!e) return null; const r = e.getBoundingClientRect(); return {t: Math.round(r.top), b: Math.round(r.bottom), l: Math.round(r.left), r: Math.round(r.right)}; };
+  const ov = (a, b) => a && b && a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b;
+  const txt = e => { if (!e) return null; const g = document.createRange(); g.selectNodeContents(e); const rs = [...g.getClientRects()]; if (!rs.length) return null; return {t: Math.round(Math.min(...rs.map(r => r.top))), b: Math.round(Math.max(...rs.map(r => r.bottom))), l: Math.round(Math.min(...rs.map(r => r.left))), r: Math.round(Math.max(...rs.map(r => r.right)))}; };
+  const orb = R(q('#pHero .p-orb')), sel = q('#pCity'), cs = sel && getComputedStyle(sel);
+  const tiles = [...document.querySelectorAll('#pTimes .time')].map(e => Math.round(e.getBoundingClientRect().height));
+  const out = { sky: q('#pHero') && q('#pHero').dataset.sky, date: q('#pDate') && q('#pDate').textContent, city: sel && sel.selectedOptions[0] && sel.selectedOptions[0].textContent,
+    loc: R(q('.p-loc')), sel: R(sel), selScroll: sel && [sel.scrollWidth, sel.clientWidth], selPad: cs && [cs.paddingLeft, cs.paddingRight], chev: R(q('.p-loc-chev')), pin: R(q('.p-loc-pin')), geo: R(q('#pGeo')),
+    h2: R(q('#v-prayer>.sh>h2')), hero: R(q('#pHero')), orb, pill: txt(q('#pDate')), pillBox: R(q('#pDate')), next: txt(q('#pNext')), left: txt(q('#pLeft')), count: txt(q('#pCount')), at: txt(q('#pAt')), tiles,
+    vw: innerWidth };
+  out.orbHits = ['pill', 'next', 'left', 'count', 'at'].filter(k => ov(orb && {l: orb.l - 6, r: orb.r + 6, t: orb.t - 6, b: orb.b + 6}, out[k]));
+  out.overflowX = document.documentElement.scrollWidth > innerWidth;
+  return out; }"""
+AM = r"""() => {
+  const q = s => document.querySelector(s), R = e => { if (!e || e.hidden) return null; const r = e.getBoundingClientRect(); return r.width ? {t: Math.round(r.top), b: Math.round(r.bottom), l: Math.round(r.left), r: Math.round(r.right), w: Math.round(r.width)} : null; };
+  const card = q('#ayahDay'), acts = [...document.querySelectorAll('#ayahDay .ayah-day-acts > *')].filter(e => !e.hidden).map(e => ({ id: e.id || e.className, txt: e.textContent.trim(), box: R(e), fits: e.scrollWidth <= e.clientWidth + 1, primary: e.classList.contains('primary') }));
+  const cs = card && getComputedStyle(card);
+  return { card: R(card), head: R(q('#ayahDay .hub-head')), title: q('#ayahDayTitle') && q('#ayahDayTitle').textContent, ref: q('#ayahDayRef') && q('#ayahDayRef').textContent, text: R(q('#ayahDayText')), acts, bg: cs && cs.backgroundColor, border: cs && cs.borderTopColor, mode: card && card.dataset.mode, vw: innerWidth, overflowX: document.documentElement.scrollWidth > innerWidth }; }"""
+TIMES = {"night": "2026-12-27T03:00:00+04:00", "fajr": "2026-12-27T05:35:00+04:00", "rise": "2026-12-27T07:20:00+04:00", "morn": "2026-12-27T09:30:00+04:00",
+  "noon": "2026-12-27T13:00:00+04:00", "asr": "2026-12-27T16:00:00+04:00", "gold": "2026-12-27T17:25:00+04:00", "magh": "2026-12-27T17:50:00+04:00",
+  "dusk": "2026-12-27T18:20:00+04:00", "late": "2026-12-27T22:30:00+04:00"}
+res = {}
+def extra(ls):
+    return "try{" + "".join("localStorage.setItem('sakina:%s',JSON.stringify(%s));" % (k, json.dumps(v)) for k, v in ls.items()) + "}catch(e){}"
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    def shot(name, url, at, theme, w=390, h=844, ls=None, fn=PM, sel=None, locale="ar"):
+        ctx = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=2, is_mobile=w < 700, has_touch=w < 700, locale=locale, timezone_id="Asia/Dubai")
+        ctx.add_init_script(init_js(at, theme)); 
+        if ls: ctx.add_init_script(extra(ls))
+        pg = ctx.new_page()
+        try:
+            pg.goto(base + url, wait_until="load"); pg.wait_for_timeout(4000)
+            if sel:
+                pg.evaluate("s => { const e = document.querySelector(s); if (e) { document.documentElement.style.scrollBehavior = 'auto'; e.scrollIntoView({block: 'center'}); } }", sel); pg.wait_for_timeout(1500)
+            res[name] = pg.evaluate(fn)
+            if sel and pg.locator(sel).count(): pg.locator(sel).first.screenshot(path=f"{out}/{name}.png")
+            else: pg.screenshot(path=f"{out}/{name}.png")
+        except Exception as e:
+            res[name] = {"error": str(e)[:300]}
+        ctx.close()
+    for k, at in TIMES.items():
+        shot(f"prayer-light-{k}", "/#prayer", at, "light")
+    for k in ("night", "morn", "asr", "magh"):
+        shot(f"prayer-dark-{k}", "/#prayer", TIMES[k], "dark")
+    shot("prayer-light-madinah-xl", "/#prayer", TIMES["morn"], "light", ls={"city": "madinah", "textSize": "xl"})
+    shot("prayer-dark-casablanca-lg", "/#prayer", TIMES["late"], "dark", ls={"city": "casablanca", "textSize": "lg"})
+    shot("prayer-light-320", "/#prayer", TIMES["noon"], "light", w=320, h=700, ls={"city": "madinah"})
+    shot("prayer-desktop-morn", "/#prayer", TIMES["morn"], "light", w=1440, h=900)
+    shot("prayer-desktop-night", "/#prayer", TIMES["late"], "dark", w=1440, h=900)
+    for k, at in (("morning", TIMES["morn"]), ("noon", TIMES["noon"]), ("evening", "2026-12-27T19:30:00+04:00"), ("sleep", "2026-12-27T23:30:00+04:00"), ("friday", "2026-12-25T10:00:00+04:00")):
+        shot(f"ayah-light-{k}", "/", at, "light", fn=AM, sel="#ayahDay")
+    shot("ayah-dark-morning", "/", TIMES["morn"], "dark", fn=AM, sel="#ayahDay")
+    shot("ayah-dark-noon", "/", TIMES["noon"], "dark", fn=AM, sel="#ayahDay")
+    shot("ayah-light-xl", "/", TIMES["morn"], "light", fn=AM, sel="#ayahDay", ls={"textSize": "xl"})
+    shot("ayah-light-320", "/", TIMES["noon"], "light", w=320, h=700, fn=AM, sel="#ayahDay")
+    shot("ayah-en-light", "/en/", TIMES["morn"], "light", fn=AM, sel="#ayahDay", locale="en")
+    shot("ayah-en-dark", "/en/", TIMES["late"], "dark", fn=AM, sel="#ayahDay", locale="en")
+    shot("ayah-desktop-light", "/", TIMES["morn"], "light", w=1440, h=900, fn=AM, sel="#ayahDay")
+    b.close()
+json.dump(res, open(f"{out}/design.json", "w"), indent=1, ensure_ascii=False)

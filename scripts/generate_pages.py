@@ -202,7 +202,8 @@ def render_adhkar_texts(content: dict, slug: str) -> str:
     cat = content["adhkar"][slug]
     out = []
     for i, t in enumerate(cat["texts"], 1):
-        count = COUNT_AR.get(t["count"], f'{ar_num(t["count"])} {"مرات" if 3 <= t["count"] <= 10 else "مرة"}')
+        count = (None if t.get("count") is None
+                 else COUNT_AR.get(t["count"], f'{ar_num(t["count"])} {"مرات" if 3 <= t["count"] <= 10 else "مرة"}'))
         heading = t.get("title_ar") or cat["name_ar"]
         h2 = f'{esc(heading)} ({ar_num(i)})'
         if cat.get("source_kind") == "quran":
@@ -216,7 +217,7 @@ def render_adhkar_texts(content: dict, slug: str) -> str:
                 h2 = (f'الدعاء {ORDINAL_AR[i] if i < len(ORDINAL_AR) else ar_num(i)} · '
                       f'<a href="{href}">سورة {esc(sr["name"])} • الآية {ar_num(n)}</a>')
         out.append(
-            f'<section class="box" id="dhikr-{i}"><h2>{h2}</h2><p class="count">{count}</p>'
+            f'<section class="box" id="dhikr-{i}"><h2>{h2}</h2>' + (f'<p class="count">{count}</p>' if count else '') +
             f'<p class="dhikr">{esc(t["text_ar"])}</p>'
             f'<p class="muted">المصدر: {esc(t["reference_ar"].translate(AR_DIGITS))}</p></section>')
     if cat.get("source_kind") == "quran":
@@ -224,6 +225,13 @@ def render_adhkar_texts(content: dict, slug: str) -> str:
             '<p class="muted">الآيات كاملة بالنص العثماني برواية حفص عن عاصم، مصدرها '
             '<a href="https://tanzil.net/" target="_blank" rel="noopener noreferrer">'
             'مشروع تنزيل (Tanzil Project)</a> برخصة المشاع الإبداعي CC BY 3.0 دون تغيير. '
+            'راجع <a href="/terms/">شروط الاستخدام</a> و<a href="/sources/">المصادر</a>.</p>')
+    elif cat.get("source_kind") == "sunnah":
+        # S11 (Dec 26): exact text of the hadith as on sunnah.com; listed for a scholar's review
+        out.append(
+            f'<p class="muted">النص بالتشكيل من <a href="{esc(cat["source_url"])}" target="_blank" '
+            'rel="noopener noreferrer">sunnah.com</a> كما هو دون تغيير، والعدد كما ورد في الحديث فقط؛ '
+            'والنص في انتظار مراجعة أهل العلم. '
             'راجع <a href="/terms/">شروط الاستخدام</a> و<a href="/sources/">المصادر</a>.</p>')
     else:
         out.append(
@@ -828,7 +836,9 @@ def add_cluster_content(main_html: str, page: dict, en: bool, content: dict) -> 
                    "dua-when-difficult": ["distress", "anxiety-sorrow", "istikhara"],
                    "kaffarat-al-majlis": ["istighfar", "salawat", "anger"],
                    "dua-for-parents": ["dua-for-newborn-children", "dua-for-deceased", "dua-for-rizq"],
-                   "dua-for-rizq": ["debt", "dua-for-parents", "entering-market"]}
+                   "dua-for-rizq": ["debt", "dua-for-parents", "entering-market"],
+                   "dua-for-pain": ["visiting-sick", "distress", "anxiety-sorrow"],
+                   "rooster-donkey": ["home", "morning", "istighfar"]}
         slug = seg.split("/", 1)[1]
         names = {a["slug"]: a["name"] for a in
                  json.loads((DATA / "registries.json").read_text(encoding="utf-8"))["adhkar"]}

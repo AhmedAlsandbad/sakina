@@ -8,8 +8,8 @@
    "status stays needs_review until a qualified reviewer fills reviewed_by and review_date."
   ],
   "counts": {
-   "total": 239,
-   "needs_review": 220
+   "total": 242,
+   "needs_review": 223
   }
  },
  "items": [
@@ -1056,6 +1056,42 @@
    "review_date": "",
    "status": "needs_review",
    "page": "/adhkar/dua-for-newborn-children/#dhikr-2"
+  },
+  {
+   "id": "adhkar/dua-for-pain/dhikr-1",
+   "type": "dhikr",
+   "group": "dua-for-pain",
+   "title": "التسمية ثلاثًا (١)",
+   "text": "بِاسْمِ اللَّهِ",
+   "repetitions": "٣ مرات",
+   "source": "صحيح مسلم ٢٢٠٢",
+   "reference_number": "2202",
+   "repetition_source": "",
+   "time": "",
+   "authenticity": "",
+   "graded_by": "",
+   "reviewed_by": "",
+   "review_date": "",
+   "status": "needs_review",
+   "page": "/adhkar/dua-for-pain/#dhikr-1"
+  },
+  {
+   "id": "adhkar/dua-for-pain/dhikr-2",
+   "type": "dhikr",
+   "group": "dua-for-pain",
+   "title": "الاستعاذة سبع مرات (٢)",
+   "text": "أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ",
+   "repetitions": "٧ مرات",
+   "source": "صحيح مسلم ٢٢٠٢",
+   "reference_number": "2202",
+   "repetition_source": "",
+   "time": "",
+   "authenticity": "",
+   "graded_by": "",
+   "reviewed_by": "",
+   "review_date": "",
+   "status": "needs_review",
+   "page": "/adhkar/dua-for-pain/#dhikr-2"
   },
   {
    "id": "adhkar/dua-for-parents/dhikr-1",
@@ -2676,6 +2712,24 @@
    "review_date": "",
    "status": "needs_review",
    "page": "/adhkar/rain/#dhikr-2"
+  },
+  {
+   "id": "adhkar/rooster-donkey/dhikr-1",
+   "type": "dhikr",
+   "group": "rooster-donkey",
+   "title": "نص الحديث (١)",
+   "text": "إِذَا سَمِعْتُمْ صِيَاحَ الدِّيَكَةِ فَاسْأَلُوا اللَّهَ مِنْ فَضْلِهِ، فَإِنَّهَا رَأَتْ مَلَكًا، وَإِذَا سَمِعْتُمْ نَهِيقَ الْحِمَارِ فَتَعَوَّذُوا بِاللَّهِ مِنَ الشَّيْطَانِ، فَإِنَّهُ رَأَى شَيْطَانًا",
+   "repetitions": "",
+   "source": "صحيح البخاري ٣٣٠٣",
+   "reference_number": "3303",
+   "repetition_source": "",
+   "time": "",
+   "authenticity": "",
+   "graded_by": "",
+   "reviewed_by": "",
+   "review_date": "",
+   "status": "needs_review",
+   "page": "/adhkar/rooster-donkey/#dhikr-1"
   },
   {
    "id": "adhkar/salawat/dhikr-1",

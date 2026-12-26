@@ -266,7 +266,10 @@ def make_page(ctx: Ctx, *, path: str, alt: str, title: str, description: str, h1
     url = f"{SITE}/{path}/"
     ar_page = ctx.pages.get(alt)
     if image is None:
-        image = ar_page["og"]["image"] if ar_page else f"{SITE}/og-image.jpg"
+        # English share card (scripts/generate_og_en.py) when it exists, so a shared English page shows English text
+        en_img = "og/en-" + path[3:].replace("/", "-") + ".webp" if path != "en" else "og/en-home.webp"
+        image = (f"{SITE}/{en_img}" if (ROOT / en_img).exists()
+                 else ar_page["og"]["image"] if ar_page else f"{SITE}/og-image.jpg")
     webpage = {"@type": page_type, "@id": url + "#webpage", "name": h1, "url": url, "inLanguage": "en",
                "description": description,
                "isPartOf": {"@type": "WebSite", "@id": SITE + "/#website", "name": "Sakina Quran", "url": SITE + "/"}}
@@ -1048,7 +1051,7 @@ def build_adhkar(ctx: Ctx) -> list[dict]:
     rest = "".join(adhkar_card(a, "In Arabic with English translation, source and count.")
                    for a in ctx.reg["adhkar"]
                    if a["slug"] not in ADHKAR_MAIN
-                   and ctx.adhkar[a["slug"]].get("source_kind") != "quran")
+                   and ctx.adhkar[a["slug"]].get("source_kind") not in ("quran", "sunnah"))
     quran_cards = "".join(adhkar_card(a, "Complete verses in Arabic with Pickthall translation, surah and verse number.")
                           for a in ctx.reg["adhkar"]
                           if ctx.adhkar[a["slug"]].get("source_kind") == "quran")
@@ -1071,6 +1074,8 @@ def build_adhkar(ctx: Ctx) -> list[dict]:
         links=[("/en/", "Sakina Quran"), ("/en/ruqyah/", "Ruqyah"), ("/en/prayer-times/", "Prayer times")],
         sitemap={"lastmod": NEW_LASTMOD, "priority": "0.8"})]
     for a in ctx.reg["adhkar"]:
+        if a["slug"] not in names or ctx.adhkar.get(a["slug"], {}).get("source_kind") == "sunnah":
+            continue  # S11 pages: Arabic only until a licensed English translation exists
         slug, name = a["slug"], names[a["slug"]]
         cat = ctx.adhkar[slug]
         boxes = []

@@ -434,6 +434,51 @@
     })(0);
   })();
 
+  /* 226 (his note, Dec 26): the same ayah card follows the time of day by the city's prayer times, with no
+     new card and the scene untouched. The ayah stays; the card's heading and its first button change:
+     morning adhkar from Fajr to Dhuhr, the ayah through the day, evening adhkar from Maghrib, sleep adhkar
+     from Isha + 60 min until Fajr; al-Kahf in Friday mode (Thursday Maghrib to Friday Maghrib); the day's
+     wird only in Ramadan. */
+  (function () {
+    var card = $("#ayahDay"), hp = document.getElementById("hubPrayers"); if (!card || !hp) return;
+    var head = $("#ayahDayTitle"), acts = card.querySelector(".ayah-day-acts"), play = $("#ayahDayPlay");
+    if (!head || !acts || !play) return;
+    var go = document.createElement("a"); go.className = "chip primary ayah-mode-go"; go.hidden = true; acts.insertBefore(go, acts.firstChild);
+    var MODES = {
+      morning: ["وقت أذكار الصباح", "أذكار الصباح", "/?period=morning#adhkar"],
+      evening: ["وقت أذكار المساء", "أذكار المساء", "/?period=evening#adhkar"],
+      sleep: ["قبل النوم", "أذكار النوم", "/?period=sleep#adhkar"],
+      kahf: ["سورة الكهف يوم الجمعة", "اقرأ سورة الكهف", "/surahs/al-kahf/"],
+      wird: ["وردك في رمضان", "ورد اليوم", "/weekly-wird/"]
+    };
+    var mins = function (k) { var el = hp.querySelector('[data-p="' + k + '"]'), t = el && el.dataset.t; if (!t) return NaN; var m = /^(\d+):(\d+)/.exec(t); return m ? +m[1] * 60 + +m[2] : NaN; };
+    function mode() {
+      var now = parseFloat(hp.dataset.now), F = mins("Fajr"), D = mins("Dhuhr"), M = mins("Maghrib"), I = mins("Isha");
+      if (isNaN(now) || isNaN(F) || isNaN(D) || isNaN(M) || isNaN(I)) return "";
+      now = now % 1440;
+      if (document.documentElement.dataset.jumuah) return "kahf";
+      if (now >= F && now < D) return "morning";
+      if (now >= M && now < I + 60) return "evening";
+      if (now >= I + 60 || now < F) return "sleep";
+      var sc = document.getElementById("hubScene");
+      if (sc && sc.classList.contains("ramadan-now")) return "wird";
+      return "";
+    }
+    var last = null;
+    function paint() {
+      var m = mode(); if (m === last) return; last = m;
+      var md = MODES[m];
+      head.textContent = md ? md[0] : "آية اليوم";
+      card.dataset.mode = m || "ayah";
+      if (md) { go.textContent = md[1]; go.href = md[2]; go.hidden = false; play.classList.remove("primary"); }
+      else { go.hidden = true; play.classList.add("primary"); }
+    }
+    paint();
+    new MutationObserver(paint).observe(hp, { subtree: true, attributes: true, attributeFilter: ["data-t", "data-now"] });
+    new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["data-jumuah"] });
+    setInterval(function () { if (!document.hidden) paint(); }, 60000);
+  })();
+
   /* 4. Short clips: famous passages, played ayah by ayah in the chosen voice. */
   var VOICES = [["ar.alafasy", "مشاري العفاسي", "العفاسي"], ["ar.husary", "محمود خليل الحصري", "الحصري"], ["ar.minshawi", "محمد صديق المنشاوي", "المنشاوي"], ["ar.abdulbasitmurattal", "عبد الباسط عبد الصمد", "عبد الباسط"]];
   var CLIPS = [

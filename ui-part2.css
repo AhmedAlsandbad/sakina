@@ -3629,3 +3629,103 @@ html body #capsule .info b,html body #capsule .info small{line-height:1.6;paddin
 html:not([data-player="playing"]) :is(.live-wave i,.continue-eq i,.mo-eq i){animation:none!important}
 
 #radList.no-anim .fav-row{animation:none}
+/* 226: the ayah card's time-of-day button takes its own row above the ayah buttons */
+html .ayah-day-acts>.ayah-mode-go{grid-column:1/-1}
+html .ayah-day-acts>.ayah-mode-go[hidden]{display:none!important}
+/* Ayah of the day, outside look (Dec 26, his note «تصميم آية اليوم من برا شكله مش احسن حاجه»): the whole block is one
+   card with a real surface; the title and the surah reference sit inside it on one margin, the ornament lines are gone
+   (the card itself frames the ayah), the ayah is the focus, one main button on its own row and the others quieter.
+   Works with 226 (the first button follows the time of day). Ayah text and font unchanged. */
+html body #ayahDay.ayah-day{background:var(--panel)!important;border:1px solid color-mix(in srgb,var(--gold) 30%,var(--rule))!important;border-radius:24px!important;
+  padding:20px 20px 16px!important;box-shadow:0 1px 2px rgba(60,40,10,.06),0 12px 28px -18px rgba(60,40,10,.28)!important;margin-inline:0!important}
+html[data-theme="dark"] body #ayahDay.ayah-day,html:not([data-theme]) body #ayahDay.ayah-day{box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 14px 30px -20px rgba(0,0,0,.6)!important}
+html body #ayahDay .hub-head{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:0 0 8px;padding:0}
+html body #ayahDay .hub-head>h2{font-size:1.05rem!important;line-height:1.5;color:var(--gold)!important;padding:0!important;display:flex;align-items:center;gap:8px}
+html body #ayahDay .hub-head>h2::after{display:none!important}
+html body #ayahDay .hub-head>h2::before{content:""!important;position:static!important;display:inline-block;width:7px;height:7px;background:var(--gold);transform:rotate(45deg)!important;flex:0 0 auto}
+html body #ayahDay .hub-head-note{font-size:.84rem;color:var(--dim)}
+html body #ayahDay .ayah-day-card{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;min-height:0!important}
+html body #ayahDay .ayah-day-text{padding:16px 0 20px!important}
+html body #ayahDay .ayah-day-text::before,html body #ayahDay .ayah-day-text::after{display:none!important}
+html body #ayahDay .ayah-day-more{margin:0 0 12px!important;border-top:1px solid color-mix(in srgb,var(--gold) 18%,var(--rule))!important}
+html body #ayahDay .ayah-day-more>summary{padding:0!important;font-size:.9rem}
+html body #ayahDay .ayah-day-tafsir{border-top:0;margin:0 0 8px;padding:0}
+html body #ayahDay .ayah-day-acts{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin-top:4px}
+html body #ayahDay .ayah-day-acts>*{grid-column:auto!important;min-height:44px;font-size:.86rem;border-radius:999px;justify-content:center}
+html body #ayahDay .ayah-day-acts>.primary{grid-column:1/-1!important;min-height:48px;font-size:.95rem}
+html body #ayahDay .ayah-day-acts>:not(.primary){background:transparent!important;border:1px solid color-mix(in srgb,var(--gold) 28%,var(--rule))!important;color:var(--ink)!important;box-shadow:none!important}
+html body #ayahDay .ayah-day-acts:has(>.ayah-mode-go:not([hidden])){grid-template-columns:repeat(3,1fr)!important}
+@container ayahday (max-width: 340px){html body #ayahDay .ayah-day-acts:has(>.ayah-mode-go:not([hidden])){grid-template-columns:1fr 1fr!important}}
+html[data-text="xl"] body #ayahDay .ayah-day-acts,html[data-text="lg"] body #ayahDay .ayah-day-acts{grid-template-columns:1fr 1fr!important}
+/* Prayer tab top (Dec 26 design round, his note «التصميم ده بردة مش احسن حاجه»).
+   1) Location in one place: one rounded control holds the city list (pin, name, arrow with its own room) and the
+      automatic-location button; the card no longer repeats the city.
+   2) The next-prayer card draws the same sky as the home scene: the same nine colour stops by time of day and three
+      layered hills in the scene's own greens and browns (SVG in the markup), a clean sun disc with a soft halo by day,
+      a crescent and stars by night, kept clear of the date pill and the countdown.
+   3) The countdown has its label and no inner box. 4) Six tiles of one height; Shurooq shows a small sunrise mark
+      where the others have a bell. Times, city choice, bells and qibla work as before. */
+html #v-prayer>.sh{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:16px}
+html #v-prayer>.sh>h2{margin:0;flex:1 1 auto;min-width:0}
+html #v-prayer .p-loc{position:relative;display:flex;align-items:center;flex:0 1 auto;min-width:0;max-width:100%;min-height:44px;border:1px solid color-mix(in srgb,var(--gold) 38%,var(--rule));border-radius:999px;background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(60,40,10,.05)}
+html #v-prayer .p-loc-pin{position:relative;z-index:1;flex:none;width:18px;height:18px;margin-inline:14px -32px;color:var(--gold);pointer-events:none}
+html #v-prayer .p-loc>select#pCity{grid-column:auto!important;grid-row:auto!important;flex:1 1 auto;min-width:0;max-width:min(56vw,260px);min-height:44px!important;margin:0;padding:0 28px 0 8px!important;padding-inline:40px 30px!important;border:0!important;border-radius:999px 0 0 999px;background:transparent!important;color:inherit;font:inherit;font-size:.95rem;font-weight:600;line-height:44px;-webkit-appearance:none;appearance:none;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;cursor:pointer;box-shadow:none!important}
+html[dir="rtl"] #v-prayer .p-loc>select#pCity{border-radius:0 999px 999px 0}
+html #v-prayer .p-loc>select#pCity:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+html #v-prayer .p-loc-chev{flex:none;width:16px;height:16px;margin-inline:-26px 10px;color:var(--dim);pointer-events:none}
+html #v-prayer .p-loc>button#pGeo{grid-column:auto!important;justify-self:auto!important;flex:none;display:grid;place-items:center;width:46px;min-height:44px!important;padding:0!important;margin:0;border:0!important;border-inline-start:1px solid color-mix(in srgb,var(--gold) 28%,var(--rule))!important;border-radius:0 999px 999px 0!important;background:transparent!important;color:var(--gold)!important;cursor:pointer}
+html[dir="rtl"] #v-prayer .p-loc>button#pGeo{border-radius:999px 0 0 999px!important}
+html #v-prayer .p-loc>button#pGeo svg{width:20px;height:20px}
+html #v-prayer .p-loc>button#pGeo:active{background:color-mix(in srgb,var(--gold) 12%,transparent)!important}
+html #v-prayer .p-loc>button#pGeo:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+
+html body #v-prayer #pHero{--s1:#3f73a6;--s2:#7eaacd;--s3:#e3d3ab;--sun:#fff4cf;--h1:#6f8f88;--h2:#4e6e67;--h3:#2e4a45;--st:0;--oy:44px;--orb:1;--moon:0;
+  position:relative;overflow:hidden;isolation:isolate;border:0!important;border-radius:24px!important;padding:24px 20px 64px!important;min-height:0!important;text-align:center;color:#fff8ec;
+  background:var(--s1)!important;box-shadow:0 18px 36px -24px rgba(20,30,60,.55)!important}
+html body #v-prayer #pHero::before{display:none!important;content:none!important;animation:none!important}
+html body #v-prayer #pHero::after{content:""!important;display:block!important;position:absolute;inset:0!important;z-index:-1;border:0!important;border-radius:0!important;opacity:1!important;animation:none!important;
+  background:linear-gradient(180deg,rgba(8,12,28,.30) 0%,rgba(8,12,28,.08) 46%,rgba(8,12,28,.16) 100%)!important}
+html body #v-prayer #pHero .p-sky{position:absolute;inset:0;width:100%;height:100%;z-index:-3;display:block}
+#pHero .ps1{stop-color:var(--s1)}#pHero .ps2{stop-color:var(--s2)}#pHero .ps3{stop-color:var(--s3)}
+#pHero .ph1{fill:var(--h1)}#pHero .ph2{fill:var(--h2)}#pHero .ph3{fill:var(--h3)}
+#pHero .ps1,#pHero .ps2,#pHero .ps3,#pHero .ph1,#pHero .ph2,#pHero .ph3{transition:stop-color 1.6s ease,fill 1.6s ease}
+html body #v-prayer #pHero .p-stars{position:absolute;inset:0 0 45% 0;z-index:-2;opacity:var(--st);transition:opacity 1.6s ease;pointer-events:none;
+  background:radial-gradient(1.5px 1.5px at 14% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 30% 10%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 46% 34%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 63% 14%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 78% 40%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 90% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 22% 52%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 56% 58%,#fff 50%,transparent 51%)}
+html body #v-prayer #pHero .p-orb{position:absolute;z-index:-2;top:var(--oy);inset-inline-end:9%;width:48px;height:48px;border-radius:50%;pointer-events:none;opacity:var(--orb);
+  background:radial-gradient(circle at 50% 50%,#fff 0,var(--sun) 58%,color-mix(in srgb,var(--sun) 70%,#fff) 100%);
+  box-shadow:0 0 0 10px color-mix(in srgb,var(--sun) 16%,transparent),0 0 0 22px color-mix(in srgb,var(--sun) 7%,transparent),0 0 44px 10px color-mix(in srgb,var(--sun) 40%,transparent);
+  transition:top 1.6s ease,opacity 1.6s ease,box-shadow 1.6s ease}
+/* night: a crescent (the disc's own shadow cut), no halo rings */
+html body #v-prayer #pHero:is([data-sky="night"],[data-sky="dusk"],[data-sky="fajr"]) .p-orb{width:40px;height:40px;background:transparent;box-shadow:inset 11px -4px 0 0 var(--sun),0 0 26px 0 color-mix(in srgb,var(--sun) 22%,transparent)}
+html body #v-prayer #pHero[data-sky="night"]{--s1:#0c1730;--s2:#1b2c52;--s3:#384870;--sun:#f3e6c4;--h1:#1c2745;--h2:#141c34;--h3:#0b1122;--st:1;--oy:28px}
+html body #v-prayer #pHero[data-sky="dusk"]{--s1:#1e2346;--s2:#4a3a66;--s3:#8a5a72;--sun:#f3e6c4;--h1:#2a2a48;--h2:#1c1d36;--h3:#10122a;--st:.7;--oy:40px}
+html body #v-prayer #pHero[data-sky="fajr"]{--s1:#26345a;--s2:#7b6f9a;--s3:#f0b98a;--sun:#f3e6c4;--h1:#4a4f6e;--h2:#343a58;--h3:#1f2440;--st:.35;--oy:32px;--orb:.6}
+html body #v-prayer #pHero[data-sky="rise"]{--s1:#3a4c7e;--s2:#d98f86;--s3:#ffc98f;--sun:#ffcf8f;--h1:#5d5a72;--h2:#403f5a;--h3:#26263e;--st:.08;--oy:92px}
+html body #v-prayer #pHero[data-sky="morn"]{--s1:#3f73a6;--s2:#7eaacd;--s3:#e3d3ab;--sun:#fff4cf;--h1:#6f8f88;--h2:#4e6e67;--h3:#2e4a45;--oy:56px}
+html body #v-prayer #pHero[data-sky="noon"]{--s1:#356a9c;--s2:#6f9fc6;--s3:#cfdde0;--sun:#fffbe6;--h1:#6c8b84;--h2:#4b6a63;--h3:#2c4742;--oy:24px}
+html body #v-prayer #pHero[data-sky="asr"]{--s1:#5d5486;--s2:#c98a5e;--s3:#f2c47c;--sun:#ffe2a3;--h1:#7d5d4c;--h2:#5b4136;--h3:#3a2a24;--oy:56px}
+html body #v-prayer #pHero[data-sky="gold"]{--s1:#4f4a80;--s2:#d8875c;--s3:#f7bf75;--sun:#ffc98a;--h1:#6e4c45;--h2:#4e3532;--h3:#2f2022;--oy:80px}
+html body #v-prayer #pHero[data-sky="magh"]{--s1:#352a52;--s2:#ad5568;--s3:#f19b5c;--sun:#ffb877;--h1:#4d3047;--h2:#35223b;--h3:#1f1527;--st:.25;--oy:100px}
+html body #v-prayer #pHero .eyebrow{display:inline-block;max-width:calc(100% - 120px);margin:0;padding:6px 14px;font-size:.8rem;line-height:1.5;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);border-radius:999px;color:#fff8ec!important}
+html body #v-prayer #pHero .now-title{margin-top:16px!important;font-size:clamp(1.6rem,6.4vw,2.2rem)!important;line-height:1.45!important;color:#fff!important;text-shadow:0 2px 14px rgba(0,0,0,.28)}
+html body #v-prayer #pHero .p-left{margin-top:8px;font-size:.82rem;line-height:1.5;color:rgba(255,248,236,.88);letter-spacing:0}
+html body #v-prayer #pHero .count-big{display:block;margin:0!important;padding:0!important;background:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  font-size:clamp(2.6rem,11vw,3.4rem)!important;font-weight:600;line-height:1.2!important;color:#fff!important;letter-spacing:.02em;font-variant-numeric:tabular-nums;text-shadow:0 2px 16px rgba(0,0,0,.3)}
+html body #v-prayer #pHero .dim{margin-top:4px!important;font-size:.95rem;color:rgba(255,248,236,.92)!important;text-shadow:0 1px 8px rgba(0,0,0,.3)}
+html body #v-prayer #pHero>:not(.p-sky):not(.p-orb):not(.p-stars){position:relative}
+html[data-text="lg"] body #v-prayer #pHero,html[data-text="xl"] body #v-prayer #pHero{padding-bottom:72px!important}
+@media (min-width:760px){html body #v-prayer #pHero{padding:32px 32px 80px!important}html body #v-prayer #pHero .p-orb{inset-inline-end:14%}}
+@media (prefers-reduced-motion:reduce){#pHero .ps1,#pHero .ps2,#pHero .ps3,#pHero .ph1,#pHero .ph2,#pHero .ph3,html body #v-prayer #pHero .p-orb,html body #v-prayer #pHero .p-stars{transition:none}}
+html[data-motion="reduce"] #pHero :is(.ps1,.ps2,.ps3,.ph1,.ph2,.ph3,.p-orb,.p-stars){transition:none!important}
+
+html body #v-prayer #pTimes{gap:8px;margin-top:16px}
+html body #v-prayer #pTimes .time{grid-template-rows:auto auto 32px;min-height:112px;padding:16px 8px 8px!important;transform:none!important}
+html body #v-prayer #pTimes .time .p-sunmark{display:grid;place-items:center;color:var(--dim);opacity:.75;pointer-events:none;background:none}
+html body #v-prayer #pTimes .time .p-sunmark svg{width:20px;height:20px}
+/* ayah card: when the time-of-day button leads, the three quiet buttons share one row; on the narrowest phones the
+   last one takes the full row instead of sitting alone in half of it */
+html body #ayahDay .ayah-day-acts:has(>.ayah-mode-go:not([hidden]))>:not(.primary){padding-inline:8px!important;font-size:.82rem;white-space:nowrap}
+@container ayahday (max-width: 340px){html body #ayahDay .ayah-day-acts:has(>.ayah-mode-go:not([hidden])){grid-template-columns:repeat(3,1fr)!important}}
+@container ayahday (max-width: 299px){html body #ayahDay .ayah-day-acts:has(>.ayah-mode-go:not([hidden])){grid-template-columns:1fr 1fr!important}html body #ayahDay .ayah-day-acts:has(>.ayah-mode-go:not([hidden]))>:last-child{grid-column:1/-1!important}}
+html[data-text="xl"] body #ayahDay .ayah-day-acts:has(>.ayah-mode-go:not([hidden])){grid-template-columns:1fr 1fr!important}
+html[data-text="xl"] body #ayahDay .ayah-day-acts:has(>.ayah-mode-go:not([hidden]))>:last-child{grid-column:1/-1!important}

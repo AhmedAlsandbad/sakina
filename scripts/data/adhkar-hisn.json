@@ -16,7 +16,8 @@
    "categories": 34,
    "texts": 135
   },
-  "expansion_2026_12_20": "12 Hisn categories added from the same HisnElMuslim transcription + 2 Quranic categories (dua-for-parents, dua-for-rizq: full ayahs verbatim from the Tanzil Uthmani text in this repo, source_kind=quran; Hisn al-Muslim has no parents/rizq chapter)."
+  "expansion_2026_12_20": "12 Hisn categories added from the same HisnElMuslim transcription + 2 Quranic categories (dua-for-parents, dua-for-rizq: full ayahs verbatim from the Tanzil Uthmani text in this repo, source_kind=quran; Hisn al-Muslim has no parents/rizq chapter).",
+  "expansion_2026_12_26": "2 categories (dua-for-pain, rooster-donkey) with exact Arabic from sunnah.com (Muslim 2202, Bukhari 3303), source_kind=sunnah, marked needs_review for a human scholar."
  },
  "categories": [
   {
@@ -1417,6 +1418,44 @@
      "count": 1,
      "reference_ar": "مسلم 2/ 671، وابن ماجة، واللفظ له 1/ 494 عن بريدة رضي اللّه عنه، وما بين المعكوفين من حديث عائشة رضي اللّه عنها عند مسلم 2/ 671",
      "hisn_chapter_ar": "دعاء زيارة القبور"
+    }
+   ]
+  },
+  {
+   "slug": "dua-for-pain",
+   "name_ar": "دعاء الألم في الجسد",
+   "source_kind": "sunnah",
+   "review": "needs_review",
+   "source_url": "https://sunnah.com/muslim:2202",
+   "intro_ar": "من حديث عثمان بن أبي العاص رضي الله عنه في صحيح مسلم: يضع المسلم يده على موضع الألم من جسده، ثم يقول «بسم الله» ثلاثًا، ثم يقول الاستعاذة سبع مرات.",
+   "texts": [
+    {
+     "title_ar": "التسمية ثلاثًا",
+     "text_ar": "بِاسْمِ اللَّهِ",
+     "count": 3,
+     "reference_ar": "صحيح مسلم 2202"
+    },
+    {
+     "title_ar": "الاستعاذة سبع مرات",
+     "text_ar": "أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ",
+     "count": 7,
+     "reference_ar": "صحيح مسلم 2202"
+    }
+   ]
+  },
+  {
+   "slug": "rooster-donkey",
+   "name_ar": "عند سماع صياح الديك ونهيق الحمار",
+   "source_kind": "sunnah",
+   "review": "needs_review",
+   "source_url": "https://sunnah.com/bukhari:3303",
+   "intro_ar": "الحديث كما في صحيح البخاري، ولم يرد فيه عدد ولا لفظ مخصوص للدعاء.",
+   "texts": [
+    {
+     "title_ar": "نص الحديث",
+     "text_ar": "إِذَا سَمِعْتُمْ صِيَاحَ الدِّيَكَةِ فَاسْأَلُوا اللَّهَ مِنْ فَضْلِهِ، فَإِنَّهَا رَأَتْ مَلَكًا، وَإِذَا سَمِعْتُمْ نَهِيقَ الْحِمَارِ فَتَعَوَّذُوا بِاللَّهِ مِنَ الشَّيْطَانِ، فَإِنَّهُ رَأَى شَيْطَانًا",
+     "count": null,
+     "reference_ar": "صحيح البخاري 3303"
     }
    ]
   }

@@ -127,10 +127,12 @@ def cards(registries: dict) -> dict[str, tuple[str, str, str, str]]:
     for a in registries["adhkar"]:
         title = clean_adhkar(a["name"])
         eyebrow = ("أدعية من القرآن الكريم" if a["slug"] in ("dua-for-parents", "dua-for-rizq")
+                   else "أذكار من السنة الصحيحة" if a["slug"] in ("dua-for-pain", "rooster-donkey")
                    else "أذكار من حصن المسلم")
         out[f"adhkar/{a['slug']}"] = (
             eyebrow, title,
-            "مكتوبة كاملة بالتشكيل مع عدد مرات التكرار", badge_letter(title),
+            ("نص الحديث بالتشكيل مع مصدره" if a["slug"] in ("dua-for-pain", "rooster-donkey")
+             else "مكتوبة كاملة بالتشكيل مع عدد مرات التكرار"), badge_letter(title),
         )
     for c in registries["prayer_cities"]:
         city = c["name"].replace("مواقيت الصلاة اليوم في ", "")
@@ -319,7 +321,7 @@ def main() -> int:
     # Remove orphans from renamed/removed pages.
     wanted = {og_relpath(p) for p in card_map}
     for f in OG_DIR.glob("*.webp"):
-        if "og/" + f.name not in wanted:
+        if "og/" + f.name not in wanted and not f.name.startswith("en-"):  # en-*: scripts/generate_og_en.py
             f.unlink()
             print(f"removed orphan {f.name}")
     # Wire pages.json (generator source of truth).
