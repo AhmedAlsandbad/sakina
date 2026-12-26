@@ -18,6 +18,8 @@ jobs:
         run: |
           python -m http.server 8000 > /tmp/http.log 2>&1 &
           sleep 2; mkdir -p out && python scripts/hero_shots.py http://127.0.0.1:8000 out
+          python scripts/interaction_qa.py http://127.0.0.1:8000 out || true
+          python scripts/design_shots.py http://127.0.0.1:8000 out || true
       - name: Publish to branch qa-hero
         if: always()
         run: |

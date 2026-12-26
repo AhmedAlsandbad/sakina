@@ -3046,11 +3046,12 @@ async function loadPrayer(render) {
 function renderPrayer() {
   if (!PT) { loadPrayer(true); return; }
   const h = PT.hijri;
-  $("#pDate").textContent = `${ard(h.day)} ${h.month.ar} ${ard(h.year)} هـ · ${city.name}`;
+  /* Dec 26 design round: the city lives in the selector above the card only, so the pill carries the Hijri date alone. */
+  $("#pDate").textContent = `${ard(h.day)} ${h.month.ar} ${ard(h.year)} هـ`;
   const rp = window.SakinaReminders && window.SakinaReminders.getPreferences ? window.SakinaReminders.getPreferences() : null;
   const bellOn = k => !!(rp && rp.enabled && rp.prayers && rp.prayers[k] && "Notification" in window && Notification.permission === "granted");
   const friNow = cityWeekday(PT.tz) === "Fri" || jumuahState(nowIn(PT.tz)) === "eve";
-  $("#pTimes").innerHTML = PRAYERS.map(p => `<div class="time${p.minor ? " minor" : ""}" data-p="${p.k}"><b>${pName(p, friNow)}</b><span>${to12(PT.t[p.k])}</span>${p.minor ? "" : `<button type="button" class="p-bell" data-pbell="${p.k}" aria-pressed="${bellOn(p.k)}" aria-label="تنبيه صلاة ${p.n}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></button>`}</div>`).join("");
+  $("#pTimes").innerHTML = PRAYERS.map(p => `<div class="time${p.minor ? " minor" : ""}" data-p="${p.k}"><b>${pName(p, friNow)}</b><span>${to12(PT.t[p.k])}</span>${p.minor ? `<span class="p-bell p-sunmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 17h18M7.5 17a4.5 4.5 0 0 1 9 0M12 6.5v2.5M5.6 9.6l1.6 1.6M18.4 9.6l-1.6 1.6"/></svg></span>` : `<button type="button" class="p-bell" data-pbell="${p.k}" aria-pressed="${bellOn(p.k)}" aria-label="تنبيه صلاة ${p.n}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></button>`}</div>`).join("");
   $("#pNote").textContent = `طريقة الحساب: ${{ 16: "دبي", 5: "الهيئة المصرية العامة للمساحة", 4: "أم القرى", 3: "رابطة العالم الإسلامي", 10: "قطر", 9: "الكويت", 23: "وزارة الأوقاف الأردنية", 21: "المغرب", 19: "الجزائر", 18: "تونس", 15: "لجنة رؤية الهلال العالمية", 2: "ISNA", 12: "فرنسا", 13: "ديانت تركيا", 17: "JAKIM ماليزيا" }[city.method] || ""}${city.school === 1 ? "، وتُحسب صلاة العصر بالمذهب الحنفي" : ""}. التاريخ الهجري بتقويم أم القرى. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي.`;
   tickPrayer();
 }
@@ -3086,8 +3087,13 @@ function tickPrayer() {
     $("#pCount").textContent = cd;
     $("#pAt").textContent = (tomorrow ? "غدًا " : "") + "الساعة " + to12(nextTime);
     /* Dec 24: the prayer tab's sky follows the next prayer, like the home scene. */
-    { const sk = { Fajr: "isha", Asr: "day", Maghrib: "asr", Isha: "maghrib" }, ph = $("#pHero");
-      if (ph) ph.dataset.sky = nx.k === "Dhuhr" ? (now < 7 * 3600 ? "fajr" : "duha") : (tomorrow ? "isha" : sk[nx.k] || "duha"); }
+    /* Dec 26 design round: the card's sky follows the time of day itself, on the same stops as the home scene
+       (night, fajr, rise, morn, noon, asr, gold, magh, dusk), read from this city's prayer times. */
+    { const ph = $("#pHero"), n = now / 60, T = k => mins(PT.t[k] || "0:0");
+      const F = T("Fajr"), R = T("Sunrise") > F ? T("Sunrise") : F + 80, D = T("Dhuhr"), A = T("Asr"), M = T("Maghrib"), I = T("Isha");
+      const stops = [[F - 15, "fajr"], [R, "rise"], [R + 75, "morn"], [D, "noon"], [A, "asr"], [M - 25, "gold"], [M, "magh"], [M + (I - M) / 2, "dusk"], [I, "night"]];
+      let sky = "night"; if (n >= F - 15 && n < I) for (const [t, k] of stops) if (n >= t) sky = k;
+      if (ph && ph.dataset.sky !== sky) ph.dataset.sky = sky; }
     $$("#pTimes .time").forEach(el => { const k = el.dataset.p; el.classList.toggle("next", k === nx.k && !tomorrow || (tomorrow && k === "Fajr"));
       el.classList.toggle("past", !tomorrow && mins(PT.t[k]) * 60 <= now); });
   }
