@@ -57,6 +57,10 @@ jobs:
         run: |
           (npx -y serve@14 -l 8002 . > /tmp/serve2.log 2>&1 &) ; sleep 6
           mkdir -p qa-out && python scripts/lcp_probe.py http://127.0.0.1:8002/ qa-out/lcp_probe.json || true
+      - name: UI checks (contrast, verse card editor)
+        if: always()
+        run: |
+          mkdir -p qa-out && python scripts/ui_checks.py http://127.0.0.1:8002 qa-out/ui_checks.json || true
       - name: Lighthouse (mobile and desktop)
         if: always()
         run: |
@@ -91,7 +95,7 @@ jobs:
         if: always()
         run: |
           set -e
-          mkdir -p /tmp/pub && cp -r qa-out/summary.json qa-out/lcp_probe.json qa-out/lighthouse.json qa-out/content.json qa-out/critical.html qa-out/sheets /tmp/pub/ 2>/dev/null || true
+          mkdir -p /tmp/pub && cp -r qa-out/summary.json qa-out/ui_checks.json qa-out/verse_card_*.png qa-out/lcp_probe.json qa-out/lighthouse.json qa-out/content.json qa-out/critical.html qa-out/sheets /tmp/pub/ 2>/dev/null || true
           mkdir -p /tmp/pub/player && cp qa-out/shots/player-*.png /tmp/pub/player/ 2>/dev/null || true
           cd /tmp/pub && git init -q && git checkout -q -b qa-results && git add -A
           git -c user.name="release-qa" -c user.email="release-qa@users.noreply.github.com" commit -qm "QA results ${GITHUB_SHA::7}"

@@ -227,7 +227,7 @@
     ctx.measureText = function (t) { if (t.indexOf(NUM) < 0) return meas(t); var m = meas(t.replace(NUM, "")); return { width: m.width + mr * 2.4 }; };
     for (fs = 118; fs >= 18; fs -= 2) {
       ratio = (c.quran ? 2.05 : 1.85) * (fs < 44 ? .82 : fs < 64 ? .92 : 1);
-      mr = fs * .46;
+      mr = Math.max(17, fs * .46);
       ctx.direction = "rtl"; ctx.font = fs + "px " + font;
       lines = balanced(ctx, arWords, maxW); lh = fs * ratio;
       if (showNote) {
@@ -237,6 +237,15 @@
       }
       total = lines.length * lh + pillH + (showNote ? gap + nlines.length * nlh + 2 * pad : 0);
       if (total <= bottom - top) break;
+    }
+    /* final guard (item 9): nothing may run past the card. At the smallest size the note (tafsir or
+       translation) goes first; if the ayah still doesn't fit, its lines sit closer, never outside. */
+    if (fs < 18) {
+      fs = 18; ctx.direction = "rtl"; ctx.font = fs + "px " + font;
+      lines = balanced(ctx, arWords, maxW); lh = fs * ratio;
+      total = lines.length * lh + pillH + (showNote ? gap + nlines.length * nlh + 2 * pad : 0);
+      if (total > bottom - top && showNote) { showNote = false; nlines = []; total = lines.length * lh + pillH; }
+      if (total > bottom - top) { lh = Math.max(fs * 1.25, (bottom - top - pillH) / lines.length); total = lines.length * lh + pillH; }
     }
     ctx.measureText = meas;
     var y0 = top + Math.max(0, (bottom - top - total) * .5);
@@ -400,7 +409,7 @@
     ctx.measureText = function (t) { if (t.indexOf(NUM) < 0) return meas(t); var m = meas(t.replace(NUM, "")); return { width: m.width + mr * 2.4 }; };
     for (fs = 124; fs >= 18; fs -= 2) {
       ratio = (c.quran ? 2.05 : 1.85) * (fs < 44 ? .82 : fs < 64 ? .92 : 1);
-      mr = fs * .46;
+      mr = Math.max(17, fs * .46);
       ctx.direction = "rtl"; ctx.font = fs + "px " + font;
       lines = balanced(ctx, arWords, maxW); lh = fs * ratio;
       if (showNote) {
@@ -410,6 +419,15 @@
       }
       total = lines.length * lh + pillH + (showNote ? gap + nlines.length * nlh + 2 * pad : 0);
       if (total <= bottom - top) break;
+    }
+    /* final guard (item 9): nothing may run past the card. At the smallest size the note (tafsir or
+       translation) goes first; if the ayah still doesn't fit, its lines sit closer, never outside. */
+    if (fs < 18) {
+      fs = 18; ctx.direction = "rtl"; ctx.font = fs + "px " + font;
+      lines = balanced(ctx, arWords, maxW); lh = fs * ratio;
+      total = lines.length * lh + pillH + (showNote ? gap + nlines.length * nlh + 2 * pad : 0);
+      if (total > bottom - top && showNote) { showNote = false; nlines = []; total = lines.length * lh + pillH; }
+      if (total > bottom - top) { lh = Math.max(fs * 1.25, (bottom - top - pillH) / lines.length); total = lines.length * lh + pillH; }
     }
     ctx.measureText = meas;
     var y0 = top + Math.max(0, (bottom - top - total) * .5);
@@ -510,7 +528,7 @@
     var meas = ctx.measureText.bind(ctx);
     ctx.measureText = function (t) { if (t.indexOf(NUM) < 0) return meas(t); var m = meas(t.replace(NUM, "")); return { width: m.width + mr * 2.4 }; };
     for (fs = 92; fs >= 18; fs -= 2) {
-      mr = fs * .5;
+      mr = Math.max(17, fs * .5);
       ctx.direction = "rtl"; ctx.font = fs + "px " + font;
       lines = balanced(ctx, arWords, maxW); lh = fs * ratio;
       if (showNote) {
@@ -520,6 +538,15 @@
       }
       total = lines.length * lh + pillH + (showNote ? gap + nlines.length * nlh + 2 * pad : 0);
       if (total <= bottom - top) break;
+    }
+    /* final guard (item 9): nothing may run past the card. At the smallest size the note (tafsir or
+       translation) goes first; if the ayah still doesn't fit, its lines sit closer, never outside. */
+    if (fs < 18) {
+      fs = 18; ctx.direction = "rtl"; ctx.font = fs + "px " + font;
+      lines = balanced(ctx, arWords, maxW); lh = fs * ratio;
+      total = lines.length * lh + pillH + (showNote ? gap + nlines.length * nlh + 2 * pad : 0);
+      if (total > bottom - top && showNote) { showNote = false; nlines = []; total = lines.length * lh + pillH; }
+      if (total > bottom - top) { lh = Math.max(fs * 1.25, (bottom - top - pillH) / lines.length); total = lines.length * lh + pillH; }
     }
     ctx.measureText = meas;
     var y0 = top + Math.max(0, (bottom - top - total) / 2);
@@ -628,7 +655,13 @@
     ".vc-acts .vc-main{background:var(--gold,#a8782c);box-shadow:none;color:var(--gold-ink,#fff)}" +
     ".vc-acts .vc-chip[hidden]{display:none}.vc-hint{font-size:.72rem;opacity:.85}" +
     "html.vc-lock,html.vc-lock body{overflow:hidden}.vc-ov{overscroll-behavior:contain}.vc-sheet{max-height:calc(100dvh - 16px);overscroll-behavior:contain}" +
-    ".vc-top{position:sticky;top:-8px;z-index:2;margin:-8px -16px 10px;padding:8px 16px;background:var(--panel,#fbf6ea)}";
+    ".vc-top{position:sticky;top:-8px;z-index:2;margin:-8px -16px 10px;padding:8px 16px;background:var(--panel,#fbf6ea)}" +
+    /* desktop editor (item 10): the preview and the choices sit side by side, so nothing needs scrolling */
+    "@media (min-width:900px) and (min-height:560px){.vc-sheet{width:min(1040px,96vw);max-height:92dvh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,1fr);grid-template-areas:'top top' 'frame opts' 'frame acts' 'frame hint';column-gap:28px;align-content:start}" +
+    ".vc-top{grid-area:top}.vc-frame{grid-area:frame;align-self:start;position:sticky;top:56px;max-height:calc(92dvh - 90px)}.vc-frame img{max-height:calc(92dvh - 110px);width:auto;max-width:100%;object-fit:contain}" +
+    ".vc-opts{grid-area:opts;margin-top:0}.vc-acts{grid-area:acts}.vc-hint{grid-area:hint}.vc-sheet::before{display:none}}" +
+    /* while a new design is drawn, the actions wait (item 7) */
+    ".vc-ov.vc-busy .vc-acts button[disabled]{opacity:.5;cursor:progress}";
   var ov, cur = null, blob = null, url = "", busy = 0, lastFocus = null, t = T.ar;
   function el(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); }
@@ -739,6 +772,8 @@
     if (!ov || !cur) return Promise.resolve();
     var my = ++busy, img = ov.querySelector(".vc-frame img"), wait = ov.querySelector(".vc-wait");
     resetVideo();
+    /* the old picture can't be saved or shared while the new one is drawn (audit item 7) */
+    drawing = my; blob = null; setActs(false);
     var cv = draw(cur);
     return new Promise(function (res, rej) { cv.toBlob(function (b) { if (b) res(b); else rej(new Error("blob")); }, "image/png"); }).then(function (b) {
       if (!ov || my !== busy) return;
@@ -748,17 +783,25 @@
       img.src = url; img.alt = cur.title + (cur.ref ? " · " + cur.ref : ""); img.hidden = false; wait.hidden = true;
       requestAnimationFrame(function () { requestAnimationFrame(function () { img.classList.remove("vc-swap"); }); });
       var f = file(); ov.querySelector("[data-share]").hidden = !(f && navigator.canShare && navigator.canShare({ files: [f] }));
+      drawing = 0; setActs(fontsOk);
     });
+  }
+  var drawing = 0, fontsOk = true;
+  function setActs(on) {
+    if (!ov) return;
+    ov.querySelectorAll("[data-save],[data-share],[data-whatsapp],[data-video]").forEach(function (b) { b.disabled = !on; b.setAttribute("aria-disabled", String(!on)); });
+    ov.classList.toggle("vc-busy", !on);
   }
   function file() { try { return blob ? new File([blob], (cur.file || "sakina") + ".png", { type: "image/png" }) : null; } catch (e) { return null; } }
   function fire(name, p) { try { if (cur && cur.track) cur.track(name, p); else if (window.sakinaTrack) window.sakinaTrack(name, p); } catch (e) {} }
   function save() {
-    if (!url) return;
+    if (!url || drawing || !blob || !fontsOk) return;
     var a = document.createElement("a"); a.href = url; a.download = (cur.file || "sakina") + ".png";
     document.body.appendChild(a); a.click(); a.remove();
     fire(cur.kind + "_image_save");
   }
   function share() {
+    if (drawing || !fontsOk) return;
     var f = file(); if (!f) return;
     navigator.share({ files: [f], title: cur.title, text: shareText(cur), url: deepUrl(cur) }).then(function () { fire(cur.kind + "_image_share", { method: "native" }); }).catch(function () {});
   }
@@ -1041,7 +1084,11 @@
     stopVideo();
     cur = c; build(c);
     var fonts = sheet().then(function () { return document.fonts && document.fonts.load ? Promise.all([document.fonts.load('48px "Amiri Quran"', c.quran ? String(c.text).slice(0, 40) : "بسم"), document.fonts.load('700 40px "Amiri"', c.title), document.fonts.load('40px "Amiri"', "بسم")]) : null; });
-    Promise.race([fonts, new Promise(function (r) { setTimeout(r, 3500); })]).then(function () { return pref.trans ? ensureTrans() : null; }).then(render).then(function () {
+    var faceOk = function () { try { return !document.fonts || (document.fonts.check('48px "Amiri Quran"', "بسم") && document.fonts.check('40px "Amiri"', "بسم")); } catch (e) { return true; } };
+    fontsOk = false;
+    fonts.then(function () { if (!fontsOk) { fontsOk = true; if (ov && cur === c) render(); } }, function () {});
+    setTimeout(function () { if (!fontsOk && ov && cur === c) { fontsOk = true; if (!drawing) setActs(true); } }, 12000);
+    Promise.race([fonts, new Promise(function (r) { setTimeout(r, 3500); })]).then(function () { if (faceOk()) fontsOk = true; return pref.trans ? ensureTrans() : null; }).then(render).then(function () {
       var x = ov && ov.querySelector("[data-save]"); if (x) try { x.focus({ preventScroll: true }); } catch (e) { x.focus(); }
       fire(c.kind + "_image", { look: pref.look, size: pref.size });
     }).catch(function () { var w = ov && ov.querySelector(".vc-wait"); if (w) w.textContent = t.fail; });
