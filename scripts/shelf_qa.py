@@ -22,6 +22,12 @@ with sync_playwright() as p:
                 el.scroll_into_view_if_needed(); pg.wait_for_timeout(1200)
                 pg.evaluate(f"document.querySelectorAll('#{sid} img').forEach(i => i.loading = 'eager')"); pg.wait_for_timeout(1500)
                 el.screenshot(path=f"{out}/shelf-{th}-{sid}.png")
+        for k, nm in enumerate(["محمد رفعت", "حجاج الهنداوي", "كامل يوسف البهتيمي", "راغب مصطفى غلوش", "أبو العينين شعيشع"]):
+            h = pg.evaluate_handle("(nm) => [...document.querySelectorAll('#pioneersShelf .rec-cell')].find(c => (c.querySelector('b') || {}).textContent === nm)", nm)
+            el = h.as_element()
+            if el:
+                el.evaluate("c => { c.scrollIntoView({ inline: 'center', block: 'center' }); const i = c.querySelector('img'); if (i) i.loading = 'eager'; }"); pg.wait_for_timeout(1500)
+                el.screenshot(path=f"{out}/card-{th}-{k}.png")
         ctx.close()
     b.close()
 json.dump(res, open(f"{out}/shelf.json", "w"), indent=1, ensure_ascii=False)
