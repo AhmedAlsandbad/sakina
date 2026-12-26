@@ -366,7 +366,7 @@ def surah_page_starts(n: int):
 SURAH_FIND = {
     False: ('<div class="surah-find"><input type="search" id="surahFind" inputmode="search" autocomplete="off" '
             'placeholder="ابحث باسم السورة أو رقمها" aria-label="ابحث باسم السورة أو رقمها" aria-controls="surahGrid">'
-            '<p class="surah-find-none" hidden>لا توجد سورة بهذا الاسم أو الرقم.</p></div>'),
+            '<p class="surah-find-none" hidden>لم نجد نتائج. جرّب كلمة أقصر أو اكتبها بلا همزات وتشكيل.</p></div>'),
     True: ('<div class="surah-find"><input type="search" id="surahFind" inputmode="search" autocomplete="off" '
            'placeholder="Search by surah name or number" aria-label="Search by surah name or number" aria-controls="surahGrid">'
            '<p class="surah-find-none" hidden>No surah matches that name or number.</p></div>'),
@@ -381,6 +381,38 @@ QURAN_FIND = {
            '<input type="search" name="q" inputmode="search" autocomplete="off" enterkeyhint="search" required '
            'placeholder="Search a surah, reciter or ayah" aria-label="Search a surah, reciter or ayah"></form>'),
 }
+
+
+RECITER_COUNT_RE = re.compile(r"بصوت ([٠-٩0-9]+) من أشهر القرّاء، ومعاها روابط لتلاواتها بصوت [٠-٩0-9]+ (?:قارئًا|قارئ|قرّاء) تانيين")
+
+
+def fix_reciter_count(main_html: str, en: bool) -> str:
+    """Surah intros: the "other reciters" count is the distinct reciters linked on the page minus the
+    featured ones (it used to be written by hand and counted the featured ones twice, audit Dec 26)."""
+    if en:
+        return main_html
+    m = RECITER_COUNT_RE.search(main_html)
+    if not m:
+        return main_html
+    slugs = set(re.findall(r'href="/reciters/([a-z0-9-]+)/', main_html)) - {"photos"}
+    sec = main_html[main_html.find("<h2"):]
+    sec = sec[:sec.find("<h2", 5)] if sec.find("<h2", 5) > 0 else sec
+    featured = set(re.findall(r'href="/reciters/([a-z0-9-]+)/', sec)) - {"photos"}
+    others = len(slugs - featured)
+    n = len(featured) or int(m.group(1).translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")))
+    ar = lambda x: str(x).translate(AR_DIGITS)
+    if others <= 0:
+        tail = ""
+    elif others == 1:
+        tail = "، ومعاها رابط لتلاوتها بصوت قارئ واحد تاني"
+    elif others == 2:
+        tail = "، ومعاها روابط لتلاواتها بصوت قارئين تانيين"
+    elif others <= 10:
+        tail = f"، ومعاها روابط لتلاواتها بصوت {ar(others)} قرّاء تانيين"
+    else:
+        tail = f"، ومعاها روابط لتلاواتها بصوت {ar(others)} قارئًا تانيين"
+    lead = f"بصوت {ar(n)} من أشهر القرّاء" if n > 2 else ("بصوت قارئين من أشهر القرّاء" if n == 2 else "بصوت واحد من أشهر القرّاء")
+    return main_html[:m.start()] + lead + tail + main_html[m.end():]
 
 
 def add_quran_find(main_html: str, path: str, en: bool) -> str:
@@ -1005,6 +1037,7 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
         main_html = add_surah_cta(main_html, page["path"], en)
         main_html = add_surah_find(main_html, page["path"], en)
         main_html = add_quran_find(main_html, page["path"], en)
+        main_html = fix_reciter_count(main_html, en)
     return ("\n".join(head) + "\n" + assets + extra + "</head>\n"
             f'<body class="seo-page"{page.get("body_attrs", "")}>\n' + header + main_html
             + footer + tail + "</body>\n</html>\n")

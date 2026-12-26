@@ -74,11 +74,12 @@ def title(p: dict) -> str:
 
 
 def description(p: dict) -> str:
+    # Evergreen (Dec 26, Ahmed's ask): a date or the day's times in the description go stale in
+    # search results the next day; today's date and times are on the page itself.
     c = p["city"]
-    return fit([f"مواقيت الصلاة في {c} اليوم {p['wd']} {p['dmy']}: {p['list']}، بطريقة حساب {p['method']}، مع جدول الشهر.",
-                f"مواقيت الصلاة في {c} اليوم {p['wd']} {p['dmy']}: {p['list']}، مع الشروق واتجاه القبلة وجدول الشهر.",
-                f"مواقيت الصلاة في {c} اليوم {p['dmy']}: {p['list']}، مع الشروق والقبلة وجدول الشهر.",
-                f"مواقيت الصلاة في {c} اليوم {p['dm']}: {p['list']}."], 160)
+    return fit([f"مواقيت الصلاة في {c} اليوم: الفجر والظهر والعصر والمغرب والعشاء بطريقة حساب {p['method']}، مع الشروق واتجاه القبلة وجدول الشهر، وتتحدّث كل يوم.",
+                f"مواقيت الصلاة في {c} اليوم: الفجر والظهر والعصر والمغرب والعشاء، مع الشروق واتجاه القبلة وجدول الشهر، وتتحدّث كل يوم.",
+                f"مواقيت الصلاة في {c} اليوم، مع الشروق واتجاه القبلة وجدول الشهر، وتتحدّث كل يوم."], 160)
 
 
 def cards(p: dict) -> str:

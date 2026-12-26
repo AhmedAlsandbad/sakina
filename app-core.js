@@ -1369,7 +1369,7 @@ function renderRadios() {
     if (favShown.length) rowsHtml += `<div class="group-h">المفضلة</div><div class="rows">` + favShown.map(radioRow).join("") + `</div>`;
     if (restShown.length) rowsHtml += `<div class="group-h">كل الإذاعات</div><div class="rows">` + restShown.map(radioRow).join("") + `</div>`;
   } else rowsHtml = `<div class="rows">` + stationRows + shown.map(radioRow).join("") + `</div>`;
-  $("#radList").innerHTML = (shown.length || stationRows) ? rowsHtml : `<div class="empty">${radioFavOnly ? "لا توجد إذاعات مفضلة مطابقة." : "لا توجد إذاعة بهذا الاسم"}</div>`;
+  $("#radList").innerHTML = (shown.length || stationRows) ? rowsHtml : `<div class="empty">${radioFavOnly ? "لا توجد إذاعات مفضلة مطابقة." : (norm($("#radSearch").value) ? "لم نجد نتائج لـ«" + esc($("#radSearch").value.trim()) + "». جرّب كلمة أقصر أو اكتبها بلا همزات وتشكيل." : "لا توجد إذاعة بهذا الاسم")}</div>`;
   $("#radMore").hidden = list.length <= radShown;
   noteSearchResults("radio", $("#radSearch").value, list.length + favoriteStations.length);
   paint(P.state);
@@ -1868,6 +1868,22 @@ INIT.quran = async () => {
     } else if (location.hash === "#quran" && last && store.get("quranOpen", false)) openReciter(last.rec, last.moshaf);
   } catch (e) { $("#recList").innerHTML = `<div class="empty">تعذّر تحميل القرّاء. <button class="link-btn" id="recRetry">إعادة المحاولة</button></div>`; $("#recRetry").onclick = () => { inited.quran = false; INIT.quran(); }; }
 };
+/* combined search (his review, Dec 26): «الكهف الحصري», «البقرة مشاري» = a surah and a reciter in one query */
+function comboHits(q) {
+  const words = (q || "").split(" ").filter(Boolean); if (words.length < 2 || !RECITERS.length) return [];
+  const bare = w => w.replace(/^ال(?=..)/, "");
+  const surahOf = part => { const b = bare(part.replace(/^سوره\s+/, "")); if (b.length < 2) return 0;
+    let hit = 0; for (const k of Object.keys(SUWAR)) { const nm = bare(norm(SUWAR[k]).replace(/\s+/g, "")); if (nm === b.replace(/\s+/g, "")) return +k; if (!hit && b.length > 2 && nm.startsWith(b.replace(/\s+/g, ""))) hit = +k; } return hit; };
+  const out = [], seen = new Set();
+  for (let k = 1; k < words.length; k++) for (const [sp, rp] of [[words.slice(0, k), words.slice(k)], [words.slice(-k), words.slice(0, words.length - k)]]) {
+    const n = surahOf(sp.join(" ")); if (!n) continue;
+    const rq = rp.join(" ");
+    RECITERS.filter(r => matches(rq, r.name)).sort((a, b) => ((a.fam < 0 ? 99 : a.fam) - (b.fam < 0 ? 99 : b.fam))).forEach(r => {
+      const m = r.moshaf.filter(x => x.list.includes(n)).sort((a, b) => b.list.length - a.list.length)[0];
+      if (m && !seen.has(r.id + ":" + n) && out.length < 4) { seen.add(r.id + ":" + n); out.push({ r, m, n }); } });
+  }
+  return out;
+}
 function renderRecs() {
   const q = norm($("#recSearch").value);
   if (!RECITERS.length) {
@@ -1914,6 +1930,8 @@ function renderRecs() {
     if (surahHits.length) html += `<div class="group-h">السور</div><div class="rows">` +
       surahHits.map(n => `<button class="item" data-sura-search="${n}" aria-label="تشغيل سورة ${esc(SUWAR[n])}"><span class="medal">${ard(n)}</span><span class="t"><b>سورة ${esc(SUWAR[n])}</b><small>استمع بصوت قارئك الأخير أو أشهر القراء</small></span>${IC.play}</button>`).join("") + `</div>`;
   }
+  const combo = q ? comboHits(q) : [];
+  if (combo.length) html = `<div class="group-h">السورة بصوت القارئ</div><div class="rows">` + combo.map(c => `<button class="item" data-combo="${c.r.id}:${c.m.id}:${c.n}" aria-label="تشغيل سورة ${esc(SUWAR[c.n])} بصوت ${esc(c.r.name)}"><span class="medal">${ard(c.n)}</span><span class="t"><b>سورة ${esc(SUWAR[c.n])}</b><small>بصوت ${esc(c.r.name)}</small></span>${IC.arrow}</button>`).join("") + `</div>` + html;
   if (fam.length) html += `<div class="group-h">الأشهر</div><div class="rec-rail" role="list">` + fam.map(r => `<button class="rail-item" role="listitem" data-rec="${r.id}" style="--h:${avatarHue(r.id)}">${REC_PHOTOS[r.id] ? `<span class="av av-photo"><img src="/reciters/photos/${REC_PHOTOS[r.id]}.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span>` : `<span class="av av-name${shortName(r.name).length > 6 ? " is-long" : ""}" aria-hidden="true">${esc(shortName(r.name))}</span>`}<b>${esc(r.name)}</b></button>`).join("") + `</div><div class="group-h">كل القرّاء أبجديًا</div>`;
   const groups = [];
   shown.forEach(r => { const key = q ? "" : r.letter; if (!groups.length || groups[groups.length - 1].k !== key) groups.push({ k: key, rows: [] }); groups[groups.length - 1].rows.push(r); });
@@ -1921,9 +1939,9 @@ function renderRecs() {
   /* one search box now looks for surahs, reciters and ayahs together, so a
      reciter miss stays silent: the surah or ayah results answer instead */
   if (q && shown.length) html = `<div class="group-h">القرّاء</div>` + html;
-  $("#recList").innerHTML = (fam.length || shown.length) ? html : recFavOnly ? `<div class="empty">لا يوجد قراء مفضلون مطابقون.</div>` : "";
+  $("#recList").innerHTML = (fam.length || shown.length || combo.length) ? html : recFavOnly ? `<div class="empty">لا يوجد قراء مفضلون مطابقون.</div>` : "";
   $("#recMore").hidden = list.length <= recShown;
-  noteSearchResults("reciters", q, fam.length + shown.length);
+  noteSearchResults("reciters", q, fam.length + shown.length + combo.length);
 }
 $("#recSearch").addEventListener("input", debounce(() => { recShown = 25; renderRecs(); }, 150));
 $("#recSearch").addEventListener("input", debounce(e => { const q = e.target.value.trim(); if (q.length > 1) track("search", { area: "reciters" }); }, 1500));
@@ -1933,6 +1951,10 @@ $("#allRecs").onclick = () => { $("#qPick").classList.add("q-all"); $("#allRecs"
 $("#recList").onclick = e => {
   const rr = e.target.closest("[data-rec-radio]");
   if (rr) { playRadio(RADIOS.find(x => String(x.id) === rr.dataset.recRadio)); return; }
+  const cb = e.target.closest("[data-combo]");
+  if (cb) { const [rid, mid, n] = cb.dataset.combo.split(":").map(Number), r = RECITERS.find(x => x.id === rid), m = r && r.moshaf.find(x => x.id === mid);
+    if (r && m) { track("surah_search_play", { surah: SUWAR[n], reciter: r.name, combo: true }); const queue = m.list.map(x => suraItem(m, r, x)); play(queue[m.list.indexOf(n)], queue, m.list.indexOf(n)); }
+    return; }
   const ss = e.target.closest("[data-sura-search]");
   if (ss) {
     const n = +ss.dataset.suraSearch, v = shelfVoice([n]);
@@ -3178,7 +3200,7 @@ window.sakinaApp = {
 { let toolsOn = false;
   const loadTools = () => { if (toolsOn) return; toolsOn = true;
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=fe898340"; document.head.appendChild(l);
-    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=43f554e0"; t.async = true; document.head.appendChild(t); };
+    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=dd163d4d"; t.async = true; document.head.appendChild(t); };
   const onHome = !location.hash || location.hash === "#radio";
   if (!onHome) loadTools();
   else { (window.requestIdleCallback || (f => setTimeout(f, 2500)))(loadTools, { timeout: 4000 });

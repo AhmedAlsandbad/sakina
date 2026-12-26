@@ -350,7 +350,8 @@
       var hitsBox = html("section", "qs qs-hits");
       hitsBox.id = "ayahHits"; hitsBox.hidden = true; hitsBox.setAttribute("aria-label", "الآيات");
       hitsBox.innerHTML = '<div class="group-h">الآيات</div><p class="qs-status" id="ayahQStatus" aria-live="polite"></p><ol class="qs-list"></ol><button type="button" class="more qs-more" hidden>عرض المزيد</button>';
-      view.appendChild(hitsBox);
+      /* ayah results sit right under the search field (his review: they started 608px lower, after the other sections) */
+      box.insertAdjacentElement("afterend", hitsBox);
       input = $("#ayahQ", box); status = $(".qs-status", hitsBox); list = $(".qs-list", hitsBox); more = $(".qs-more", hitsBox);
       surahBox = $(".qs-surahs", box);
       var recEl = document.getElementById("recList");
@@ -374,7 +375,7 @@
     /* Dec 25 (his review: typing only «الحصري» filtered the reciters but still said «لم نجد»):
        the reciter and surah lists can fill in after the ayah search answers, so the "nothing
        found" note is re-checked whenever they change, and hides while any of them has results. */
-    function otherHits() { return !surahBox.hidden || !!document.querySelector("#recList [data-rec], #recList [data-sura-search], #recList a.item"); }
+    function otherHits() { return !surahBox.hidden || !!document.querySelector("#recList [data-rec], #recList [data-sura-search], #recList [data-combo], #recList a.item"); }
     function syncEmpty() { var hb = $("#ayahHits"); if (hb && lastQ && !hits.length) hb.hidden = otherHits(); }
     function prime() { loadSite(); try { app.loadQuranFont(); } catch (e) {} quran().then(function (d) { data = d; }).catch(function () {}); }
     function go() {
@@ -391,7 +392,7 @@
         hits = runSearch(q);
         syncEmpty();
         status.textContent = hits.length ? (hits.length === 1 ? "آية واحدة" : ard(hits.length) + " آية") + " فيها «" + q + "»"
-          : "لم نجد «" + q + "» في السور أو القرّاء أو الآيات. جرّب كلمة أقصر، أو اكتبها بلا همزات وتشكيل.";
+          : "لم نجد نتائج لـ«" + q + "». جرّب كلمة أقصر أو اكتبها بلا همزات وتشكيل.";
         render(30);
         track("ayah_search", { query: q.slice(0, 40), results: hits.length });
       }).catch(function () { status.textContent = "تعذّر تحميل نص القرآن. تحقّق من الاتصال وحاول مرة أخرى."; lastQ = ""; });

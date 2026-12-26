@@ -5,6 +5,9 @@ from playwright.sync_api import sync_playwright
 url = sys.argv[1]; out = sys.argv[2]
 JS = r"""
 window.__log=[];const L=(k,v)=>__log.push([Math.round(performance.now()),k,v]);
+new MutationObserver(m=>m.forEach(x=>x.addedNodes.forEach(n=>{if(n.nodeType===1&&(n.id==='hubScene'||(n.classList&&n.classList.contains('scene-title'))||n.id==='main'||n.tagName==='SCRIPT'))L('parsed',(n.id||n.className||n.tagName)+' '+(n.tagName==='SCRIPT'?(n.src||n.textContent.slice(0,40)):''));}))).observe(document,{childList:true,subtree:true});
+try{new PerformanceObserver(l=>l.getEntries().forEach(e=>L('long',{t:Math.round(e.startTime),d:Math.round(e.duration),a:(e.attribution||[]).map(x=>x.containerSrc||x.name).join(',')}))).observe({type:'longtask',buffered:true});}catch(e){}
+
 new PerformanceObserver(l=>l.getEntries().forEach(e=>L('lcp',{t:Math.round(e.startTime),size:e.size,el:e.element?(e.element.tagName+'.'+e.element.className+' '+(e.element.textContent||'').slice(0,40)):'',url:e.url}))).observe({type:'largest-contentful-paint',buffered:true});
 new PerformanceObserver(l=>l.getEntries().forEach(e=>L('paint',e.name+' '+Math.round(e.startTime)))).observe({type:'paint',buffered:true});
 document.addEventListener('DOMContentLoaded',()=>{
@@ -36,5 +39,5 @@ with sync_playwright() as p:
 json.dump(res, open(out, "w"), indent=1, ensure_ascii=False)
 for r in res:
     for row in r["log"]:
-        if row[1] in ("lcp","paint","title","scene","fonts") or (row[1]=="chk"): print(row)
+        if row[1] in ("lcp","paint","title","fonts","parsed","long") or (row[1]=="chk"): print(row)
     print("----")

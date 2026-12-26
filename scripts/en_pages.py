@@ -73,7 +73,7 @@ def en_header(shell: dict) -> str:
             '<img src="/icon.svg?v={{v:/icon.svg}}" alt="" width="36" height="36"></a>\n'
             f'  <nav class="tabs-top" aria-label="Sections">{links}</nav>\n'
             '  <div class="hd">\n'
-            '    <a class="chip primary" data-open-ar="1" href="/#radio" style="text-decoration:none" lang="en">Open player</a>\n'
+            '    <a class="chip primary" href="/en/#hero" style="text-decoration:none" lang="en">Open player</a>\n'
             '    <button class="icon-btn sakina-reminder-head" id="remindersBtn" type="button" aria-label="Prayer and adhkar reminder settings" title="Prayer and adhkar reminders"><svg class="ph" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M208,192H48a8,8,0,0,1-6.88-12C47.71,168.6,56,139.81,56,104a72,72,0,0,1,144,0c0,35.82,8.3,64.6,14.9,76A8,8,0,0,1,208,192Z" opacity="0.2"/><path d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"/></svg></button><button class="icon-btn ts-btn" id="textSizeBtn" type="button" aria-label="Text size" title="Text size"><svg class="ph" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M232,164c0,15.46-14.33,28-32,28s-32-12.54-32-28,14.33-28,32-28S232,148.54,232,164ZM34.82,152h90.36L80,56Z" opacity="0.2"/><path d="M87.24,52.59a8,8,0,0,0-14.48,0l-64,136a8,8,0,1,0,14.48,6.81L39.9,160h80.2l16.66,35.4a8,8,0,1,0,14.48-6.81ZM47.43,144,80,74.79,112.57,144ZM200,96c-12.76,0-22.73,3.47-29.63,10.32a8,8,0,0,0,11.26,11.36c3.8-3.77,10-5.68,18.37-5.68,13.23,0,24,9,24,20v3.22A42.76,42.76,0,0,0,200,128c-22.06,0-40,16.15-40,36s17.94,36,40,36a42.73,42.73,0,0,0,24-7.25,8,8,0,0,0,16-.75V132C240,112.15,222.06,96,200,96Zm0,88c-13.23,0-24-9-24-20s10.77-20,24-20,24,9,24,20S213.23,184,200,184Z"/></svg></button>\n'
             '    <button class="icon-btn" id="themeBtn" aria-label="Switch dark and light mode"><svg viewBox="0 0 24 24" '
             'fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>'
@@ -222,7 +222,7 @@ def breadcrumb_schema(items) -> dict:
 
 
 CTA = ('<div class="cta"><div><b>Listen in the Sakina player</b><span>{text}</span></div>'
-       '<a class="chip primary" data-open-ar="1" href="{href}">Open Sakina</a></div>')
+       '<a class="chip primary" data-open-ar="1" href="{href}" hreflang="ar">Open Sakina (Arabic app)</a></div>')
 
 
 # Calm night sky shown at the top of the Quran-before-sleep pages (Arabic page
@@ -1201,9 +1201,9 @@ def prayer_prerender(slug: str, city: str):
     listing = ", ".join(f"{k} {times[k]}" for k in PRAYER_EN)
     # fixed title, date stays on the page (same rule as the Arabic pages, Dec 23)
     title = fit((f"Prayer Times in {city} | Sakina", f"Prayer Times in {city}"), 60)
-    desc = fit((f"Prayer times in {city} today, {wd} {dmy}: {listing}, with sunrise, qibla and this month's table.",
-                f"Prayer times in {city} today, {dmy}: {listing}, with sunrise and qibla direction.",
-                f"Prayer times in {city} today: {listing}."), 160)
+    # evergreen (Dec 26): no date or day's times in the description, so search results never show a stale day
+    desc = fit((f"Prayer times in {city} today: Fajr, Dhuhr, Asr, Maghrib and Isha, with sunrise, qibla direction and this month's table, updated every day.",
+                f"Prayer times in {city} today, with sunrise, qibla direction and this month's table, updated every day."), 160)
     h = today["hijri"]
     status = f"{h['day']} {h['month_en']} {h['year']} AH (Umm al-Qura calendar) · {dmy}"
     dd = f"{g.day:02d}-{g.month:02d}-{g.year}"

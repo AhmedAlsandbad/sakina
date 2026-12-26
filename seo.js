@@ -58,3 +58,16 @@
     document.head.appendChild(core);
   });
 })();
+/* Language switch keeps where you are (his review, Dec 26): the ayah (#ayah-5), the mushaf page (?page=) and
+   other anchors ride along to the other language's page. */
+(function () {
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a.lang-switch"); if (!a) return;
+    try {
+      var u = new URL(a.getAttribute("href"), location.href);
+      if (location.search && !u.search) u.search = location.search;
+      if (location.hash && /^#[\w-]{1,40}$/.test(location.hash) && !u.hash) u.hash = location.hash;
+      a.href = u.pathname + u.search + u.hash;
+    } catch (err) {}
+  }, true);
+})();
