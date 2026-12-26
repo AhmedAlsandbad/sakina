@@ -31,7 +31,7 @@ PM = r"""() => {
   const out = { sky: q('#pHero') && q('#pHero').dataset.sky, date: q('#pDate') && q('#pDate').textContent, city: sel && sel.selectedOptions[0] && sel.selectedOptions[0].textContent,
     loc: R(q('.p-loc')), sel: R(sel), selScroll: sel && [sel.scrollWidth, sel.clientWidth], selPad: cs && [cs.paddingLeft, cs.paddingRight], chev: R(q('.p-loc-chev')), pin: R(q('.p-loc-pin')), geo: R(q('#pGeo')),
     h2: R(q('#v-prayer>.sh>h2')), hero: R(q('#pHero')), orb, pill: txt(q('#pDate')), pillBox: R(q('#pDate')), next: txt(q('#pNext')), left: txt(q('#pLeft')), count: txt(q('#pCount')), at: txt(q('#pAt')), tiles,
-    vw: innerWidth };
+    chip: q('#prayerBar') && getComputedStyle(q('#prayerBar')).display, vw: innerWidth };
   out.orbHits = ['pill', 'next', 'left', 'count', 'at'].filter(k => ov(orb && {l: orb.l - 6, r: orb.r + 6, t: orb.t - 6, b: orb.b + 6}, out[k]));
   out.overflowX = document.documentElement.scrollWidth > innerWidth;
   return out; }"""
@@ -39,7 +39,7 @@ AM = r"""() => {
   const q = s => document.querySelector(s), R = e => { if (!e || e.hidden) return null; const r = e.getBoundingClientRect(); return r.width ? {t: Math.round(r.top), b: Math.round(r.bottom), l: Math.round(r.left), r: Math.round(r.right), w: Math.round(r.width)} : null; };
   const card = q('#ayahDay'), acts = [...document.querySelectorAll('#ayahDay .ayah-day-acts > *')].filter(e => !e.hidden).map(e => ({ id: e.id || e.className, txt: e.textContent.trim(), box: R(e), fits: e.scrollWidth <= e.clientWidth + 1, primary: e.classList.contains('primary') }));
   const cs = card && getComputedStyle(card);
-  return { card: R(card), head: R(q('#ayahDay .hub-head')), title: q('#ayahDayTitle') && q('#ayahDayTitle').textContent, ref: q('#ayahDayRef') && q('#ayahDayRef').textContent, text: R(q('#ayahDayText')), acts, bg: cs && cs.backgroundColor, border: cs && cs.borderTopColor, mode: card && card.dataset.mode, vw: innerWidth, overflowX: document.documentElement.scrollWidth > innerWidth }; }"""
+  return { note: (q('.ayah-mode-note') && !q('.ayah-mode-note').hidden) ? q('.ayah-mode-note').textContent : null, card: R(card), head: R(q('#ayahDay .hub-head')), title: q('#ayahDayTitle') && q('#ayahDayTitle').textContent, ref: q('#ayahDayRef') && q('#ayahDayRef').textContent, text: R(q('#ayahDayText')), acts, bg: cs && cs.backgroundColor, border: cs && cs.borderTopColor, mode: card && card.dataset.mode, vw: innerWidth, overflowX: document.documentElement.scrollWidth > innerWidth }; }"""
 TIMES = {"night": "2026-12-27T03:00:00+04:00", "fajr": "2026-12-27T05:35:00+04:00", "rise": "2026-12-27T07:20:00+04:00", "morn": "2026-12-27T09:30:00+04:00",
   "noon": "2026-12-27T13:00:00+04:00", "asr": "2026-12-27T16:00:00+04:00", "gold": "2026-12-27T17:25:00+04:00", "magh": "2026-12-27T17:50:00+04:00",
   "dusk": "2026-12-27T18:20:00+04:00", "late": "2026-12-27T22:30:00+04:00"}
@@ -81,5 +81,29 @@ with sync_playwright() as p:
     shot("ayah-en-light", "/en/", TIMES["morn"], "light", fn=AM, sel="#ayahDay", locale="en")
     shot("ayah-en-dark", "/en/", TIMES["late"], "dark", fn=AM, sel="#ayahDay", locale="en")
     shot("ayah-desktop-light", "/", TIMES["morn"], "light", w=1440, h=900, fn=AM, sel="#ayahDay")
+    # 218: the full player for a surah file: every control's size and order
+    ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True, locale="ar", timezone_id="Asia/Dubai")
+    ctx.add_init_script(init_js(TIMES["morn"], "light"))
+    pg = ctx.new_page()
+    try:
+        pg.goto(base + "/", wait_until="load"); pg.wait_for_timeout(3000)
+        pg.evaluate("() => { sakinaApp.playSurah && sakinaApp.playSurah(18); }"); pg.wait_for_timeout(2500)
+        pg.evaluate("() => sakinaApp.openSheet()"); pg.wait_for_timeout(1500)
+        res["player"] = pg.evaluate("""() => [...document.querySelectorAll('#sheet button, #sheet select, #sheet input')].filter(e => e.offsetParent && !e.hidden).map(e => { const r = e.getBoundingClientRect(); return { id: e.id || e.className, label: e.getAttribute('aria-label') || e.textContent.trim().slice(0, 30), w: Math.round(r.width), h: Math.round(r.height), t: Math.round(r.top), l: Math.round(r.left) }; })""")
+        pg.screenshot(path=f"{out}/player-file.png")
+    except Exception as e:
+        res["player"] = {"error": str(e)[:300]}
+    ctx.close()
+    # Audit T-01/T-02: English pages on phones: nothing wider than the screen, the prayer row clear of the bottom bar
+    EM = r"""() => { const R = e => { if (!e) return null; const r = e.getBoundingClientRect(); return {t: Math.round(r.top), b: Math.round(r.bottom), l: Math.round(r.left), r: Math.round(r.right)}; };
+      const hd = [...document.querySelectorAll('header.top .wrap > *, header.top .hd > *')].filter(e => e.offsetParent).map(e => ({ el: (e.id || e.className || e.tagName).toString().slice(0, 24), ...R(e) }));
+      const wide = [...document.querySelectorAll('body *')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > innerWidth + 1 || r.left < -1) && getComputedStyle(e).position !== 'fixed'; }).slice(0, 6).map(e => (e.id || e.className || e.tagName).toString().slice(0, 30));
+      const dock = document.querySelector('.dock, #dock, nav.tabs-bottom'), hp = document.querySelector('#hubPrayers');
+      return { sw: document.documentElement.scrollWidth, vw: innerWidth, over: document.documentElement.scrollWidth > innerWidth, wide, hd, dock: R(dock), prayers: R(hp), gap: dock && hp ? Math.round(dock.getBoundingClientRect().top - hp.getBoundingClientRect().bottom) : null }; }"""
+    for url in ("/en/", "/en/surahs/", "/en/reciters/", "/en/quran/", "/en/radio/", "/en/adhkar/morning/", "/en/prayer-times/dubai/", "/"):
+        for w in (320, 360, 390, 414):
+            shot("enm" + url.replace("/", "_") + str(w), url, TIMES["morn"], "light", w=w, h=844, fn=EM, locale="en" if url.startswith("/en") else "ar")
+    shot("enm_en_390x667", "/en/", TIMES["morn"], "light", w=390, h=667, fn=EM, locale="en")
+    shot("enm_ar_390x667", "/", TIMES["morn"], "light", w=390, h=667, fn=EM)
     b.close()
 json.dump(res, open(f"{out}/design.json", "w"), indent=1, ensure_ascii=False)

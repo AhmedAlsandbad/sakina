@@ -333,7 +333,7 @@
       if (!card) return;
       var r = row.getBoundingClientRect(), b = card.getBoundingClientRect(), rtl = getComputedStyle(row).direction === "rtl";
       var d = rtl ? (b.right - (r.right - 16)) : (b.left - (r.left + 16));
-      row.scrollTo({ left: row.scrollLeft + d, behavior: smooth && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto" });
+      row.scrollTo({ left: row.scrollLeft + d, behavior: smooth && !(document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches) ? "smooth" : "auto" });
     }
     function step(n) { var kids = Array.prototype.slice.call(row.children), i = kids.indexOf(focusCard); settle(kids[Math.max(0, Math.min(kids.length - 1, i + n))], true); }
     dial.tabIndex = 0; dial.removeAttribute("aria-hidden"); dial.setAttribute("role", "slider"); dial.setAttribute("aria-label", "اختار المحطة");
@@ -403,7 +403,8 @@
   var AYAT = [[2,255],[2,152],[2,186],[2,286],[3,8],[3,139],[3,190],[9,51],[10,62],[13,28],[14,7],[16,97],[17,80],[18,10],[18,46],[20,25],[20,114],[21,87],[24,35],[25,74],[29,69],[33,41],[39,53],[40,60],[48,4],[51,56],[55,13],[57,4],[59,22],[93,5],[94,5],[2,45],[2,153],[2,201],[3,26],[3,200],[11,115],[15,99],[23,118],[26,80],[27,62],[35,15],[50,16],[14,40],[17,24],[21,107],[25,63],[65,3],[2,156],[3,134],[3,173],[4,28],[6,162],[7,23],[7,56],[10,57],[12,86],[16,128],[17,82],[20,46],[26,62],[28,24],[33,56],[42,19],[47,7],[52,48],[55,60],[64,11],[67,2],[71,10],[89,27]];
   (function () {
     var card = $("#ayahDay"); if (!card) return;
-    var day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60e3) / 864e5);
+    /* 103/225: the day follows the prayer city's clock, like the rest of the home; the ayah is read once when the page opens, so a card opened before midnight keeps its ayah. */
+    var day = (function () { var tz = null; try { tz = JSON.parse(localStorage.getItem("sakina:cityTz") || "null"); } catch (e) {} try { var p = new Intl.DateTimeFormat("en-CA", { timeZone: tz || undefined, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()).split("-"); var d = Math.floor(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5); if (d > 0) return d; } catch (e) {} return Math.floor((Date.now() - new Date().getTimezoneOffset() * 60e3) / 864e5); })();
     var ref = AYAT[day % AYAT.length], s = ref[0], a = ref[1], name = NAMES[s - 1];
     $("#ayahDayRef").textContent = "سورة " + name + " · الآية " + ard(a);
     var read = $("#ayahDayRead"); read.href = "/surahs/" + SLUGS[s - 1] + "/#ayah-" + a;
@@ -444,10 +445,13 @@
     var head = $("#ayahDayTitle"), acts = card.querySelector(".ayah-day-acts"), play = $("#ayahDayPlay");
     if (!head || !acts || !play) return;
     var go = document.createElement("a"); go.className = "chip primary ayah-mode-go"; go.hidden = true; acts.insertBefore(go, acts.firstChild);
+    /* Dec 26: the card keeps «آية اليوم» as its title in every state, so the ayah never reads as one of the adhkar;
+       the time of day is a small line that belongs to the main button. */
+    var note = document.createElement("p"); note.className = "ayah-mode-note"; note.hidden = true; acts.insertBefore(note, go);
     var MODES = {
-      morning: ["وقت أذكار الصباح", "أذكار الصباح", "/?period=morning#adhkar"],
-      evening: ["وقت أذكار المساء", "أذكار المساء", "/?period=evening#adhkar"],
-      sleep: ["قبل النوم", "أذكار النوم", "/?period=sleep#adhkar"],
+      morning: ["حان وقت أذكار الصباح", "أذكار الصباح", "/?period=morning#adhkar"],
+      evening: ["حان وقت أذكار المساء", "أذكار المساء", "/?period=evening#adhkar"],
+      sleep: ["قبل أن تنام", "أذكار النوم", "/?period=sleep#adhkar"],
       kahf: ["سورة الكهف يوم الجمعة", "اقرأ سورة الكهف", "/surahs/al-kahf/"],
       wird: ["وردك في رمضان", "ورد اليوم", "/weekly-wird/"]
     };
@@ -468,7 +472,8 @@
     function paint() {
       var m = mode(); if (m === last) return; last = m;
       var md = MODES[m];
-      head.textContent = md ? md[0] : "آية اليوم";
+      head.textContent = "آية اليوم";
+      note.textContent = md ? md[0] : ""; note.hidden = !md;
       card.dataset.mode = m || "ayah";
       if (md) { go.textContent = md[1]; go.href = md[2]; go.hidden = false; play.classList.remove("primary"); }
       else { go.hidden = true; play.classList.add("primary"); }

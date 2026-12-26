@@ -332,7 +332,7 @@
 
   // 2. Ayah of the day: the same fixed list as the Arabic home, one per day.
   if (data && $("#ayahDay")) {
-    const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60e3) / 864e5);
+    const day = (function () { var tz = null; try { tz = JSON.parse(localStorage.getItem("sakina:cityTz") || "null"); } catch (e) {} try { var p = new Intl.DateTimeFormat("en-CA", { timeZone: tz || undefined, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()).split("-"); var d = Math.floor(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5); if (d > 0) return d; } catch (e) {} return Math.floor((Date.now() - new Date().getTimezoneOffset() * 60e3) / 864e5); })();
     const ay = data.ayat[day % data.ayat.length];
     $("#ayahDayRef").textContent = "Surah " + ay.name + " · ayah " + ay.a;
     $("#ayahDayText").textContent = ay.ar + " ﴿" + String(ay.a).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]) + "﴾";

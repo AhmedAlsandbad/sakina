@@ -267,7 +267,7 @@
     pb.addEventListener("click", () => { if (!active) return; const b = active.closest(".sp").querySelector(".sp-btn"); if (b) b.click(); });
     mini.querySelector(".sp-mini-info").addEventListener("click", () => {
       const w = active && active.closest(".card, .sp");
-      if (w) w.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+      if (w) w.scrollIntoView({ behavior: (document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches) ? "auto" : "smooth", block: "center" });
     });
     mini.querySelector(".sp-mini-x").addEventListener("click", () => { if (active && !active.paused) active.pause(); dismissed = true; paint(); });
   })();
@@ -310,7 +310,7 @@
 
   if (/^\/ramadan\/?$/.test(location.pathname) && document.getElementById("ramadanApp")) {
     const s = document.createElement("script");
-    s.src = "/ramadan.js?v=8cc6c9b7";
+    s.src = "/ramadan.js?v=9490b842";
     s.defer = true;
     document.head.appendChild(s);
     const c = document.createElement("script");

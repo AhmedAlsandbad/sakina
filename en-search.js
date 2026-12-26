@@ -102,7 +102,7 @@
   }
   function close() {
     sheet.classList.remove("in"); document.documentElement.classList.remove("ens-open");
-    var quiet = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var quiet = (document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches);
     setTimeout(function () { sheet.hidden = true; }, quiet ? 0 : 260);
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
