@@ -27,6 +27,14 @@
 "d": "2026-12-26",
 "h": "da8c41bc27c6b374"
 },
+"adhkar/calamity": {
+"d": "2026-12-26",
+"h": "d7b890efc4e74980"
+},
+"adhkar/clothes": {
+"d": "2026-12-26",
+"h": "41a8e5369b99760d"
+},
 "adhkar/condolence": {
 "d": "2026-12-26",
 "h": "d11139ab3f64d7f5"
@@ -123,6 +131,10 @@
 "d": "2026-12-26",
 "h": "06b9637e364a750c"
 },
+"adhkar/new-moon": {
+"d": "2026-12-26",
+"h": "966147de292b9651"
+},
 "adhkar/opening-dua": {
 "d": "2026-12-26",
 "h": "b2af0d4c7d8f15db"
@@ -143,6 +155,14 @@
 "d": "2026-12-26",
 "h": "975371e336cf5ab8"
 },
+"adhkar/sneezing": {
+"d": "2026-12-26",
+"h": "4f02e8319f0bb84e"
+},
+"adhkar/toilet": {
+"d": "2026-12-26",
+"h": "07ce7cbee0fdcde3"
+},
 "adhkar/travel": {
 "d": "2026-12-26",
 "h": "458859e044df940b"
@@ -151,6 +171,10 @@
 "d": "2026-12-26",
 "h": "9ef192ffa13433b8"
 },
+"adhkar/visiting-graves": {
+"d": "2026-12-26",
+"h": "63553eb6743511da"
+},
 "adhkar/visiting-sick": {
 "d": "2026-12-26",
 "h": "6aad1d08ab3efbe4"
@@ -158,6 +182,10 @@
 "adhkar/waking-up": {
 "d": "2026-12-26",
 "h": "76127cf55e3a2a54"
+},
+"adhkar/wind-thunder": {
+"d": "2026-12-26",
+"h": "672cd4502e34908d"
 },
 "adhkar/wudu": {
 "d": "2026-12-26",
@@ -181,7 +209,7 @@
 },
 "en/adhkar": {
 "d": "2026-12-26",
-"h": "2c339a7448b6b148"
+"h": "4afa35fe32767f51"
 },
 "en/adhkar/adhan": {
 "d": "2026-12-26",
@@ -198,6 +226,14 @@
 "en/adhkar/anxiety-sorrow": {
 "d": "2026-12-26",
 "h": "29f114edf1d9f1a9"
+},
+"en/adhkar/calamity": {
+"d": "2026-12-26",
+"h": "bcf8413ab97da59d"
+},
+"en/adhkar/clothes": {
+"d": "2026-12-26",
+"h": "a5e9c2c4c741680b"
 },
 "en/adhkar/condolence": {
 "d": "2026-12-26",
@@ -295,6 +331,10 @@
 "d": "2026-12-26",
 "h": "409c95e09b75bb58"
 },
+"en/adhkar/new-moon": {
+"d": "2026-12-26",
+"h": "fa3eff4cf48712e6"
+},
 "en/adhkar/opening-dua": {
 "d": "2026-12-26",
 "h": "2b150697a468231b"
@@ -315,6 +355,14 @@
 "d": "2026-12-26",
 "h": "58eb2e8d6864b52f"
 },
+"en/adhkar/sneezing": {
+"d": "2026-12-26",
+"h": "834743b4ff7e6097"
+},
+"en/adhkar/toilet": {
+"d": "2026-12-26",
+"h": "e1df97c6db9711ce"
+},
 "en/adhkar/travel": {
 "d": "2026-12-26",
 "h": "3d0a9205dd2eb13e"
@@ -323,6 +371,10 @@
 "d": "2026-12-26",
 "h": "0c79e2de0b450f3f"
 },
+"en/adhkar/visiting-graves": {
+"d": "2026-12-26",
+"h": "11d585fe7f86b7eb"
+},
 "en/adhkar/visiting-sick": {
 "d": "2026-12-26",
 "h": "6fe0be759a2ce368"
@@ -330,6 +382,10 @@
 "en/adhkar/waking-up": {
 "d": "2026-12-26",
 "h": "26ff114f283fdb14"
+},
+"en/adhkar/wind-thunder": {
+"d": "2026-12-26",
+"h": "60857536b6e0be21"
 },
 "en/adhkar/wudu": {
 "d": "2026-12-26",
@@ -1637,7 +1693,7 @@
 },
 "en/sitemap": {
 "d": "2026-12-26",
-"h": "7b764170d130109b"
+"h": "4015c554a2c81117"
 },
 "en/sources": {
 "d": "2026-12-26",

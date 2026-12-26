@@ -63149,6 +63149,468 @@
     "lastmod": "2026-12-22",
     "priority": "0.8"
    }
+  },
+  {
+   "path": "adhkar/clothes",
+   "type": "adhkar-category",
+   "title": "أدعية لبس الثوب مكتوبة كاملة بالتشكيل | سكينة قرآن",
+   "description": "أدعية لبس الثوب مكتوبة كاملة بالتشكيل (5 نصوص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم، بعدّاد لكل ذكر ومفضلة، بلا إعلانات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/adhkar/clothes/",
+   "og": {
+    "type": "website",
+    "title": "أدعية لبس الثوب مكتوبة كاملة بالتشكيل | سكينة قرآن",
+    "description": "أدعية لبس الثوب مكتوبة كاملة بالتشكيل (5 نصوص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم، بعدّاد لكل ذكر ومفضلة، بلا إعلانات.",
+    "url": "https://sakinaquran.net/adhkar/clothes/",
+    "image": "https://sakinaquran.net/og/adhkar-clothes.webp"
+   },
+   "twitter": {
+    "title": "أدعية لبس الثوب مكتوبة كاملة بالتشكيل | سكينة قرآن",
+    "description": "أدعية لبس الثوب مكتوبة كاملة بالتشكيل (5 نصوص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم، بعدّاد لكل ذكر ومفضلة، بلا إعلانات.",
+    "image": "https://sakinaquran.net/og/adhkar-clothes.webp"
+   },
+   "preconnect": [],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "sitemap": {
+    "order": 476,
+    "lastmod": "2026-12-26",
+    "priority": null
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">أدعية لبس الثوب</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>أدعية لبس الثوب مكتوبة كاملة</h1><p>أدعية لبس الثوب كما وردت في كتاب حصن المسلم، مكتوبة بالتشكيل مع عدد مرات تكرار كل نص ومصدره، لتقرأها من الهاتف مباشرة دون حساب.</p></div>{{adhkar_texts:clothes}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n<div class=\"cta\"><div><b>اذكر مع عدّاد سكينة</b><span>عدّاد لكل ذكر يحفظ تقدمك طوال اليوم</span></div><a class=\"chip primary\" href=\"/#adhkar\">افتح العدّاد</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/adhkar/\">الأذكار</a><a href=\"/quran/\">القرآن</a><a href=\"/prayer-times/\">مواقيت الصلاة</a></div></div></nav>\n</main>\n",
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "أدعية لبس الثوب مكتوبة كاملة بالتشكيل | سكينة قرآن",
+      "url": "https://sakinaquran.net/adhkar/clothes/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      }
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "سكينة قرآن",
+        "item": "https://sakinaquran.net/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "أدعية لبس الثوب مكتوبة كاملة بالتشكيل",
+        "item": "https://sakinaquran.net/adhkar/clothes/"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "path": "adhkar/toilet",
+   "type": "adhkar-category",
+   "title": "دعاء دخول الخلاء والخروج منه مكتوبًا كاملًا بالتشكيل | سكينة قرآن",
+   "description": "دعاء دخول الخلاء والخروج منه مكتوبًا كاملًا بالتشكيل (2 نصوص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم، بعدّاد لكل ذكر ومفضلة، بلا إعلانات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/adhkar/toilet/",
+   "og": {
+    "type": "website",
+    "title": "دعاء دخول الخلاء والخروج منه مكتوبًا كاملًا بالتشكيل | سكينة قرآن",
+    "description": "دعاء دخول الخلاء والخروج منه مكتوبًا كاملًا بالتشكيل (2 نصوص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم، بعدّاد لكل ذكر ومفضلة، بلا إعلانات.",
+    "url": "https://sakinaquran.net/adhkar/toilet/",
+    "image": "https://sakinaquran.net/og/adhkar-toilet.webp"
+   },
+   "twitter": {
+    "title": "دعاء دخول الخلاء والخروج منه مكتوبًا كاملًا بالتشكيل | سكينة قرآن",
+    "description": "دعاء دخول الخلاء والخروج منه مكتوبًا كاملًا بالتشكيل (2 نصوص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم، بعدّاد لكل ذكر ومفضلة، بلا إعلانات.",
+    "image": "https://sakinaquran.net/og/adhkar-toilet.webp"
+   },
+   "preconnect": [],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "sitemap": {
+    "order": 477,
+    "lastmod": "2026-12-26",
+    "priority": null
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">دعاء دخول الخلاء والخروج منه</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>دعاء دخول الخلاء والخروج منه مكتوبًا كاملًا</h1><p>دعاء دخول الخلاء والخروج منه كما ورد في كتاب حصن المسلم، مكتوبًا بالتشكيل مع عدد مرات تكرار كل نص ومصدره، لتقرأها من الهاتف مباشرة دون حساب.</p></div>{{adhkar_texts:toilet}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n<div class=\"cta\"><div><b>اذكر مع عدّاد سكينة</b><span>عدّاد لكل ذكر يحفظ تقدمك طوال اليوم</span></div><a class=\"chip primary\" href=\"/#adhkar\">افتح العدّاد</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/adhkar/\">الأذكار</a><a href=\"/quran/\">القرآن</a><a href=\"/prayer-times/\">مواقيت الصلاة</a></div></div></nav>\n</main>\n",
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "دعاء دخول الخلاء والخروج منه مكتوبًا كاملًا بالتشكيل | سكينة قرآن",
+      "url": "https://sakinaquran.net/adhkar/toilet/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      }
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "سكينة قرآن",
+        "item": "https://sakinaquran.net/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "دعاء دخول الخلاء والخروج منه مكتوبًا كاملًا بالتشكيل",
+        "item": "https://sakinaquran.net/adhkar/toilet/"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "path": "adhkar/wind-thunder",
+   "type": "adhkar-category",
+   "title": "دعاء الريح والرعد مكتوبًا كاملًا بالتشكيل | سكينة قرآن",
+   "description": "دعاء الريح والرعد مكتوبًا كاملًا بالتشكيل (3 نصوص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم، بعدّاد لكل ذكر ومفضلة، بلا إعلانات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/adhkar/wind-thunder/",
+   "og": {
+    "type": "website",
+    "title": "دعاء الريح والرعد مكتوبًا كاملًا بالتشكيل | سكينة قرآن",
+    "description": "دعاء الريح والرعد مكتوبًا كاملًا بالتشكيل (3 نصوص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم، بعدّاد لكل ذكر ومفضلة، بلا إعلانات.",
+    "url": "https://sakinaquran.net/adhkar/wind-thunder/",
+    "image": "https://sakinaquran.net/og/adhkar-wind-thunder.webp"
+   },
+   "twitter": {
+    "title": "دعاء الريح والرعد مكتوبًا كاملًا بالتشكيل | سكينة قرآن",
+    "description": "دعاء الريح والرعد مكتوبًا كاملًا بالتشكيل (3 نصوص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم، بعدّاد لكل ذكر ومفضلة، بلا إعلانات.",
+    "image": "https://sakinaquran.net/og/adhkar-wind-thunder.webp"
+   },
+   "preconnect": [],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "sitemap": {
+    "order": 478,
+    "lastmod": "2026-12-26",
+    "priority": null
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">دعاء الريح والرعد</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>دعاء الريح والرعد مكتوبًا كاملًا</h1><p>دعاء الريح والرعد كما ورد في كتاب حصن المسلم، مكتوبًا بالتشكيل مع عدد مرات تكرار كل نص ومصدره، لتقرأها من الهاتف مباشرة دون حساب.</p></div>{{adhkar_texts:wind-thunder}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n<div class=\"cta\"><div><b>اذكر مع عدّاد سكينة</b><span>عدّاد لكل ذكر يحفظ تقدمك طوال اليوم</span></div><a class=\"chip primary\" href=\"/#adhkar\">افتح العدّاد</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/adhkar/\">الأذكار</a><a href=\"/quran/\">القرآن</a><a href=\"/prayer-times/\">مواقيت الصلاة</a></div></div></nav>\n</main>\n",
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "دعاء الريح والرعد مكتوبًا كاملًا بالتشكيل | سكينة قرآن",
+      "url": "https://sakinaquran.net/adhkar/wind-thunder/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      }
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "سكينة قرآن",
+        "item": "https://sakinaquran.net/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "دعاء الريح والرعد مكتوبًا كاملًا بالتشكيل",
+        "item": "https://sakinaquran.net/adhkar/wind-thunder/"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "path": "adhkar/new-moon",
+   "type": "adhkar-category",
+   "title": "دعاء رؤية الهلال مكتوبًا كاملًا بالتشكيل | سكينة قرآن",
+   "description": "دعاء رؤية الهلال مكتوبًا كاملًا بالتشكيل (1 نص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم، بعدّاد لكل ذكر ومفضلة، بلا إعلانات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/adhkar/new-moon/",
+   "og": {
+    "type": "website",
+    "title": "دعاء رؤية الهلال مكتوبًا كاملًا بالتشكيل | سكينة قرآن",
+    "description": "دعاء رؤية الهلال مكتوبًا كاملًا بالتشكيل (1 نص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم، بعدّاد لكل ذكر ومفضلة، بلا إعلانات.",
+    "url": "https://sakinaquran.net/adhkar/new-moon/",
+    "image": "https://sakinaquran.net/og/adhkar-new-moon.webp"
+   },
+   "twitter": {
+    "title": "دعاء رؤية الهلال مكتوبًا كاملًا بالتشكيل | سكينة قرآن",
+    "description": "دعاء رؤية الهلال مكتوبًا كاملًا بالتشكيل (1 نص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم، بعدّاد لكل ذكر ومفضلة، بلا إعلانات.",
+    "image": "https://sakinaquran.net/og/adhkar-new-moon.webp"
+   },
+   "preconnect": [],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "sitemap": {
+    "order": 479,
+    "lastmod": "2026-12-26",
+    "priority": null
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">دعاء رؤية الهلال</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>دعاء رؤية الهلال مكتوبًا كاملًا</h1><p>دعاء رؤية الهلال كما ورد في كتاب حصن المسلم، مكتوبًا بالتشكيل مع عدد مرات تكرار كل نص ومصدره، لتقرأها من الهاتف مباشرة دون حساب.</p></div>{{adhkar_texts:new-moon}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n<div class=\"cta\"><div><b>اذكر مع عدّاد سكينة</b><span>عدّاد لكل ذكر يحفظ تقدمك طوال اليوم</span></div><a class=\"chip primary\" href=\"/#adhkar\">افتح العدّاد</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/adhkar/\">الأذكار</a><a href=\"/quran/\">القرآن</a><a href=\"/prayer-times/\">مواقيت الصلاة</a></div></div></nav>\n</main>\n",
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "دعاء رؤية الهلال مكتوبًا كاملًا بالتشكيل | سكينة قرآن",
+      "url": "https://sakinaquran.net/adhkar/new-moon/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      }
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "سكينة قرآن",
+        "item": "https://sakinaquran.net/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "دعاء رؤية الهلال مكتوبًا كاملًا بالتشكيل",
+        "item": "https://sakinaquran.net/adhkar/new-moon/"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "path": "adhkar/sneezing",
+   "type": "adhkar-category",
+   "title": "دعاء العطاس مكتوبًا كاملًا بالتشكيل | سكينة قرآن",
+   "description": "دعاء العطاس مكتوبًا كاملًا بالتشكيل (1 نص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم، بعدّاد لكل ذكر ومفضلة، بلا إعلانات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/adhkar/sneezing/",
+   "og": {
+    "type": "website",
+    "title": "دعاء العطاس مكتوبًا كاملًا بالتشكيل | سكينة قرآن",
+    "description": "دعاء العطاس مكتوبًا كاملًا بالتشكيل (1 نص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم، بعدّاد لكل ذكر ومفضلة، بلا إعلانات.",
+    "url": "https://sakinaquran.net/adhkar/sneezing/",
+    "image": "https://sakinaquran.net/og/adhkar-sneezing.webp"
+   },
+   "twitter": {
+    "title": "دعاء العطاس مكتوبًا كاملًا بالتشكيل | سكينة قرآن",
+    "description": "دعاء العطاس مكتوبًا كاملًا بالتشكيل (1 نص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم، بعدّاد لكل ذكر ومفضلة، بلا إعلانات.",
+    "image": "https://sakinaquran.net/og/adhkar-sneezing.webp"
+   },
+   "preconnect": [],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "sitemap": {
+    "order": 480,
+    "lastmod": "2026-12-26",
+    "priority": null
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">دعاء العطاس</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>دعاء العطاس مكتوبًا كاملًا</h1><p>دعاء العطاس كما ورد في كتاب حصن المسلم، مكتوبًا بالتشكيل مع عدد مرات تكرار كل نص ومصدره، لتقرأها من الهاتف مباشرة دون حساب.</p></div>{{adhkar_texts:sneezing}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n<div class=\"cta\"><div><b>اذكر مع عدّاد سكينة</b><span>عدّاد لكل ذكر يحفظ تقدمك طوال اليوم</span></div><a class=\"chip primary\" href=\"/#adhkar\">افتح العدّاد</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/adhkar/\">الأذكار</a><a href=\"/quran/\">القرآن</a><a href=\"/prayer-times/\">مواقيت الصلاة</a></div></div></nav>\n</main>\n",
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "دعاء العطاس مكتوبًا كاملًا بالتشكيل | سكينة قرآن",
+      "url": "https://sakinaquran.net/adhkar/sneezing/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      }
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "سكينة قرآن",
+        "item": "https://sakinaquran.net/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "دعاء العطاس مكتوبًا كاملًا بالتشكيل",
+        "item": "https://sakinaquran.net/adhkar/sneezing/"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "path": "adhkar/calamity",
+   "type": "adhkar-category",
+   "title": "دعاء من أصيب بمصيبة مكتوبًا كاملًا بالتشكيل | سكينة قرآن",
+   "description": "دعاء من أصيب بمصيبة مكتوبًا كاملًا بالتشكيل (1 نص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم، بعدّاد لكل ذكر ومفضلة، بلا إعلانات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/adhkar/calamity/",
+   "og": {
+    "type": "website",
+    "title": "دعاء من أصيب بمصيبة مكتوبًا كاملًا بالتشكيل | سكينة قرآن",
+    "description": "دعاء من أصيب بمصيبة مكتوبًا كاملًا بالتشكيل (1 نص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم، بعدّاد لكل ذكر ومفضلة، بلا إعلانات.",
+    "url": "https://sakinaquran.net/adhkar/calamity/",
+    "image": "https://sakinaquran.net/og/adhkar-calamity.webp"
+   },
+   "twitter": {
+    "title": "دعاء من أصيب بمصيبة مكتوبًا كاملًا بالتشكيل | سكينة قرآن",
+    "description": "دعاء من أصيب بمصيبة مكتوبًا كاملًا بالتشكيل (1 نص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم، بعدّاد لكل ذكر ومفضلة، بلا إعلانات.",
+    "image": "https://sakinaquran.net/og/adhkar-calamity.webp"
+   },
+   "preconnect": [],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "sitemap": {
+    "order": 481,
+    "lastmod": "2026-12-26",
+    "priority": null
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">دعاء من أصيب بمصيبة</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>دعاء من أصيب بمصيبة مكتوبًا كاملًا</h1><p>دعاء من أصيب بمصيبة كما ورد في كتاب حصن المسلم، مكتوبًا بالتشكيل مع عدد مرات تكرار كل نص ومصدره، لتقرأها من الهاتف مباشرة دون حساب.</p></div>{{adhkar_texts:calamity}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n<div class=\"cta\"><div><b>اذكر مع عدّاد سكينة</b><span>عدّاد لكل ذكر يحفظ تقدمك طوال اليوم</span></div><a class=\"chip primary\" href=\"/#adhkar\">افتح العدّاد</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/adhkar/\">الأذكار</a><a href=\"/quran/\">القرآن</a><a href=\"/prayer-times/\">مواقيت الصلاة</a></div></div></nav>\n</main>\n",
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "دعاء من أصيب بمصيبة مكتوبًا كاملًا بالتشكيل | سكينة قرآن",
+      "url": "https://sakinaquran.net/adhkar/calamity/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      }
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "سكينة قرآن",
+        "item": "https://sakinaquran.net/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "دعاء من أصيب بمصيبة مكتوبًا كاملًا بالتشكيل",
+        "item": "https://sakinaquran.net/adhkar/calamity/"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "path": "adhkar/visiting-graves",
+   "type": "adhkar-category",
+   "title": "دعاء زيارة القبور مكتوبًا كاملًا بالتشكيل | سكينة قرآن",
+   "description": "دعاء زيارة القبور مكتوبًا كاملًا بالتشكيل (1 نص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم، بعدّاد لكل ذكر ومفضلة، بلا إعلانات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/adhkar/visiting-graves/",
+   "og": {
+    "type": "website",
+    "title": "دعاء زيارة القبور مكتوبًا كاملًا بالتشكيل | سكينة قرآن",
+    "description": "دعاء زيارة القبور مكتوبًا كاملًا بالتشكيل (1 نص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم، بعدّاد لكل ذكر ومفضلة، بلا إعلانات.",
+    "url": "https://sakinaquran.net/adhkar/visiting-graves/",
+    "image": "https://sakinaquran.net/og/adhkar-visiting-graves.webp"
+   },
+   "twitter": {
+    "title": "دعاء زيارة القبور مكتوبًا كاملًا بالتشكيل | سكينة قرآن",
+    "description": "دعاء زيارة القبور مكتوبًا كاملًا بالتشكيل (1 نص) مع عدد مرات التكرار ومصدر كل نص من كتاب حصن المسلم، بعدّاد لكل ذكر ومفضلة، بلا إعلانات.",
+    "image": "https://sakinaquran.net/og/adhkar-visiting-graves.webp"
+   },
+   "preconnect": [],
+   "head_extra": [],
+   "shell": {
+    "header": "full",
+    "footer": "full",
+    "dock": true
+   },
+   "sitemap": {
+    "order": 482,
+    "lastmod": "2026-12-26",
+    "priority": null
+   },
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">دعاء زيارة القبور</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>دعاء زيارة القبور مكتوبًا كاملًا</h1><p>دعاء زيارة القبور كما ورد في كتاب حصن المسلم، مكتوبًا بالتشكيل مع عدد مرات تكرار كل نص ومصدره، لتقرأها من الهاتف مباشرة دون حساب.</p></div>{{adhkar_texts:visiting-graves}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n<div class=\"cta\"><div><b>اذكر مع عدّاد سكينة</b><span>عدّاد لكل ذكر يحفظ تقدمك طوال اليوم</span></div><a class=\"chip primary\" href=\"/#adhkar\">افتح العدّاد</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/adhkar/\">الأذكار</a><a href=\"/quran/\">القرآن</a><a href=\"/prayer-times/\">مواقيت الصلاة</a></div></div></nav>\n</main>\n",
+   "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebPage",
+      "name": "دعاء زيارة القبور مكتوبًا كاملًا بالتشكيل | سكينة قرآن",
+      "url": "https://sakinaquran.net/adhkar/visiting-graves/",
+      "inLanguage": "ar",
+      "isPartOf": {
+       "@type": "WebSite",
+       "name": "سكينة قرآن",
+       "url": "https://sakinaquran.net/"
+      }
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "سكينة قرآن",
+        "item": "https://sakinaquran.net/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "دعاء زيارة القبور مكتوبًا كاملًا بالتشكيل",
+        "item": "https://sakinaquran.net/adhkar/visiting-graves/"
+       }
+      ]
+     }
+    ]
+   }
   }
  ]
 }

@@ -3355,6 +3355,34 @@
   {
    "slug": "dua-for-rizq",
    "name": "دعاء الرزق من القرآن"
+  },
+  {
+   "slug": "clothes",
+   "name": "أدعية لبس الثوب"
+  },
+  {
+   "slug": "toilet",
+   "name": "دعاء دخول الخلاء والخروج منه"
+  },
+  {
+   "slug": "wind-thunder",
+   "name": "دعاء الريح والرعد"
+  },
+  {
+   "slug": "new-moon",
+   "name": "دعاء رؤية الهلال"
+  },
+  {
+   "slug": "sneezing",
+   "name": "دعاء العطاس"
+  },
+  {
+   "slug": "calamity",
+   "name": "دعاء من أصيب بمصيبة"
+  },
+  {
+   "slug": "visiting-graves",
+   "name": "دعاء زيارة القبور"
   }
  ],
  "radio": [
