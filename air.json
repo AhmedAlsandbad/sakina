@@ -1,0 +1,58 @@
+{
+ "320-light-cairo": {
+  "st": "cairo",
+  "prog": true,
+  "title": "الأمسية الدينية",
+  "sub": "إذاعة القرآن الكريم من القاهرة · حتى ١:٠٠ ص",
+  "state": "المحطة المختارة",
+  "h": 184
+ },
+ "320-light-riyadh": {
+  "err": "Page.wait_for_function: Timeout 9000ms exceeded."
+ },
+ "320-light-abudhabi": {
+  "err": "Page.wait_for_function: Timeout 9000ms exceeded."
+ },
+ "320-dark-cairo": {
+  "st": "cairo",
+  "prog": true,
+  "title": "الأمسية الدينية",
+  "sub": "إذاعة القرآن الكريم من القاهرة · حتى ١:٠٠ ص",
+  "state": "المحطة المختارة",
+  "h": 184
+ },
+ "320-dark-riyadh": {
+  "err": "Page.wait_for_function: Timeout 9000ms exceeded."
+ },
+ "320-dark-abudhabi": {
+  "err": "Page.wait_for_function: Timeout 9000ms exceeded."
+ },
+ "390-light-cairo": {
+  "st": "cairo",
+  "prog": true,
+  "title": "الأمسية الدينية",
+  "sub": "إذاعة القرآن الكريم من القاهرة · حتى ١:٠٠ ص",
+  "state": "المحطة المختارة",
+  "h": 130
+ },
+ "390-light-riyadh": {
+  "err": "Page.wait_for_function: Timeout 9000ms exceeded."
+ },
+ "390-light-abudhabi": {
+  "err": "Page.wait_for_function: Timeout 9000ms exceeded."
+ },
+ "390-dark-cairo": {
+  "st": "cairo",
+  "prog": true,
+  "title": "الأمسية الدينية",
+  "sub": "إذاعة القرآن الكريم من القاهرة · حتى ١:٠٠ ص",
+  "state": "المحطة المختارة",
+  "h": 130
+ },
+ "390-dark-riyadh": {
+  "err": "Page.wait_for_function: Timeout 9000ms exceeded."
+ },
+ "390-dark-abudhabi": {
+  "err": "Page.wait_for_function: Timeout 9000ms exceeded."
+ }
+}
