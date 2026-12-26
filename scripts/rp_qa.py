@@ -16,7 +16,7 @@ with sync_playwright() as p:
     b = p.chromium.launch()
     for k, day in (("before", "2026-12-26"), ("during", "2027-02-20")):
         for th in ("light", "dark"):
-            for w in ((390, 1440) if th == "light" else (390,)):
+            for w in (((320, 390, 430, 1440) if k == "before" else (390, 1440)) if th == "light" else (390,)):
                 mob = w < 900
                 ctx = b.new_context(viewport={"width": w, "height": 844 if mob else 900}, device_scale_factor=1, is_mobile=mob, has_touch=mob, locale="ar", timezone_id="Asia/Dubai")
                 ctx.add_init_script(CLOCK % json.dumps(day + "T21:00:00+04:00"))

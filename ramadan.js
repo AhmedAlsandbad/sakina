@@ -150,7 +150,7 @@
       if (!g) return ""; first = first || g; last = g;
       const cls = [g.getUTCDay() === 5 && "fri", hd >= 21 && "l10", [21, 23, 25, 27, 29].includes(hd) && "witr"].filter(Boolean).join(" ");
       const wd = EN ? WD_EN[g.getUTCDay()] : WD_AR[g.getUTCDay()], mo = EN ? MO_EN[g.getUTCMonth()] : MO_AR[g.getUTCMonth()];
-      return `<tr data-d="${g.toISOString().slice(0, 10)}"${cls ? ` class="${cls}"` : ""}><th scope="row"><span class="rm-dn">${ar(hd)}</span><span class="rm-dd">${wd} ${ar(g.getUTCDate())} ${mo}</span></th>`
+      return `<tr data-d="${g.toISOString().slice(0, 10)}"${cls ? ` class="${cls}"` : ""}><th scope="row"><span class="rm-dn">${ar(hd)}</span><span class="rm-dd"><span class="rm-wd">${wd}</span> <span class="rm-dm">${ar(g.getUTCDate())} ${mo}</span></span></th>`
         + `<td class="k">${t12(t.Imsak)}</td><td>${t12(t.Fajr)}</td><td class="k">${t12(t.Maghrib)}</td><td>${t12(t.Isha)}</td></tr>`;
     }).join("");
     const lab = g => g ? (EN ? WD_EN[g.getUTCDay()] + " " + g.getUTCDate() + " " + MO_EN[g.getUTCMonth()] : WD_AR[g.getUTCDay()] + " " + ar(g.getUTCDate()) + " " + MO_AR[g.getUTCMonth()]) : "";

@@ -4557,3 +4557,5 @@ html body:has(main.seo) .tabs-bottom{background:var(--panel)!important;-webkit-b
 /* Shelf titles («قرّاء الرعيل الأول», «كبار القرّاء», calm shelf) join the one heading face (El Messiri); an older rule
    forced Amiri on them. */
 html body #v-quran .rec-shelf>.group-h,html body #v-quran #calmShelf>.group-h{font-family:var(--f-display2)!important}
+/* Imsakiya rows: weekday on one line and the date under it, on every row (Thursdays used to wrap alone). */
+html body #rmImsak .rm-dd .rm-wd,html body #rmImsak .rm-dd .rm-dm{display:block;white-space:nowrap}
