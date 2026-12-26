@@ -3605,3 +3605,5 @@ html body #sheet.sk2 .sheet-row .vol-f[hidden],html body #sheet.sk2 .sheet-row:h
 html body .capsule #sleepBtn:has(#sleepTxt:empty){min-width:44px;width:44px;padding:0;justify-content:center}}
 /* mushaf opened on a given page: the header and range wait for the page's own names (no Al-Fatiha flash) */
 .mr-frame.mr-pending :is(#mrSurah,#mrJuz,#mrPageNo,#mrRange){visibility:hidden}
+
+#radList.no-anim .fav-row{animation:none}
