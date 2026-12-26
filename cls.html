@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><body style="font:12px monospace;background:#fff"><pre id=o>wait</pre><iframe id=f width=390 height=685 style="border:0"></iframe><script>
+var q=new URLSearchParams(location.search),f=document.getElementById('f'),log=[],t0=performance.now(),last=-1;
+f.src='p.html?'+(q.get('p')||'');
+var iv=setInterval(function(){try{var d=f.contentDocument,s=d&&d.getElementById('hubScene');if(s){var h=s.offsetHeight,t=s.getBoundingClientRect().top|0,c=s.className.slice(0,60),th=d.documentElement.className+'|'+(d.documentElement.dataset.theme||'');if(h!==last){log.push(Math.round(performance.now()-t0)+'ms h='+h+' top='+t+' cls='+c+' html='+th);last=h}}}catch(e){log.push('err '+e)}},50);
+setTimeout(function(){clearInterval(iv);var w=f.contentWindow,ls=[];try{var po=new w.PerformanceObserver(function(){});po.observe({type:'layout-shift',buffered:true});ls=po.takeRecords().map(function(e){return Math.round(e.startTime)+'ms v='+e.value.toFixed(3)+' '+(e.sources||[]).map(function(s){return s.node?(s.node.id||s.node.className||s.node.nodeName).toString().slice(0,40)+' '+JSON.stringify([s.previousRect.height|0,s.currentRect.height|0,s.previousRect.top|0,s.currentRect.top|0]):''}).join(' ; ')})}catch(e){ls=['err '+e]}
+document.getElementById('o').textContent='HEIGHTS\n'+log.join('\n')+'\nSHIFTS\n'+ls.join('\n');},9000);
+</script>
