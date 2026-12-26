@@ -4247,3 +4247,11 @@ html[dir="ltr"] body .ramadan-home .rh-go{transform:rotate(-135deg)}
 html body .scene #scNextTx .at::before{content:none!important}
 html body .ramadan-home{padding-inline-start:88px!important;padding-inline-end:32px!important}
 html body .ramadan-home .rh-tx b{text-wrap:balance}
+/* Row 41 (Dec 26): on phones the whole prayer strip, times included, shows above the tab bar on the first screen
+   (his iPhone, about 430x680). Only the hero's empty space is tightened; the scene drawing and the strip are unchanged. */
+@media (max-width:760px){
+  html body #v-radio>.radio-basmala{margin-top:0!important;margin-bottom:4px!important;line-height:1.15!important}
+  :root.sky-up:is([data-theme],:not([data-theme])) body #v-radio .hub>#hubScene{padding-top:calc(var(--pull) + 12px)!important}
+  html body .scene .scene-body{gap:12px!important}
+  html body .scene .scene-title{line-height:1.5!important}
+}
