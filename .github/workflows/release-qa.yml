@@ -68,6 +68,7 @@ jobs:
             npx -y lighthouse@12 "http://127.0.0.1:8001$u" --quiet --chrome-flags="--headless=new --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="qa-out/lh/m$n.json" || true
             npx -y lighthouse@12 "http://127.0.0.1:8000$u" --quiet --preset=desktop --chrome-flags="--headless=new --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="qa-out/lh/d$n.json" || true
           done
+          for r in 1 2 3; do npx -y lighthouse@12 "http://127.0.0.1:8001/" --quiet --throttling-method=devtools --chrome-flags="--headless=new --no-sandbox" --only-categories=performance --output=json --output-path="qa-out/lh/mhome_dt$r.json" || true; done
           for r in 2 3; do npx -y lighthouse@12 "http://127.0.0.1:8001/" --quiet --chrome-flags="--headless=new --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="qa-out/lh/mhome_r$r.json" || true; done
           python - <<'PY'
           import json,glob,os
