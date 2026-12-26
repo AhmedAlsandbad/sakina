@@ -38,6 +38,8 @@ with sync_playwright() as p:
                     res[key + "-n"] = pg.evaluate("() => (document.querySelector('#sheet .sk-actions') || {}).dataset ? document.querySelector('#sheet .sk-actions').dataset.n : null")
                     pg.evaluate("() => window.sakinaApp && sakinaApp.openSheet && sakinaApp.openSheet()"); pg.wait_for_timeout(1500)
                     res[key + "-playing"] = pg.evaluate(M)
+                    res[key + "-seek"] = pg.evaluate("""() => { const s = document.getElementById('seekBar'), cs = getComputedStyle(s); let tb = null; try { tb = getComputedStyle(s, '::-webkit-slider-runnable-track').backgroundImage; } catch (e) {}
+                      return { v: s.value, inline: s.style.cssText, p: cs.getPropertyValue('--p'), gold: cs.getPropertyValue('--gold'), dir: cs.direction, app: cs.appearance, track: tb, buf: (document.getElementById('seekBuf') || {}).style && document.getElementById('seekBuf').style.transform }; }""")
                     res[key + "-rows"] = pg.evaluate("""() => { const bar = document.querySelector('#sheet .sk-actions'); const t = [...bar.children].filter(e => !e.hidden && getComputedStyle(e).display !== 'none'); const r = bar.getBoundingClientRect(); const rows = {};
                       t.forEach(e => { const b = e.getBoundingClientRect(); const k = Math.round(b.top); (rows[k] = rows[k] || []).push(b); });
                       return Object.values(rows).map(l => Math.round(((Math.min(...l.map(b => b.left)) + Math.max(...l.map(b => b.right))) / 2) - (r.left + r.right) / 2)); }""")
