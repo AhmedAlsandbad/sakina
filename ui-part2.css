@@ -4161,3 +4161,23 @@ html body #v-radio>#tuner,html body #v-radio>#tuner:has(.tuner-names){margin-bot
 html body #v-radio>#ramadanHome:not([hidden]){margin-bottom:0!important}
 html body #hubYou #qdaysCard .qd-txt{flex-direction:row!important;flex-wrap:nowrap!important}
 html body #hubYou #qdaysCard .qd-txt>*{display:inline!important;margin:0!important}
+/* B2 (spacing audit, P1): the «نسخة جديدة جاهزة» bar floats over the page above the tab bar, in the theme's panel
+   colour, so it never hides behind the home sky and its buttons can always be pressed; it pushes nothing down. */
+html body #sakinaUpdatePrompt.sakina-ux-update{position:fixed!important;z-index:95;inset-inline:16px;bottom:calc(var(--dock-h,74px) + env(safe-area-inset-bottom,0px) + 12px);width:auto!important;max-width:520px;margin:0 auto!important;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 16px!important;background:var(--panel)!important;color:var(--ink)!important;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--rule))!important;border-radius:16px!important;box-shadow:0 12px 32px rgba(0,0,0,.22)!important;font-family:inherit!important}
+html body #sakinaUpdatePrompt b{margin:0!important;font-size:.9375rem!important;color:var(--ink)}
+html body #sakinaUpdatePrompt .sakina-ux-update-actions{margin:0!important;gap:8px;flex:none}
+html body #sakinaUpdatePrompt button{min-height:44px;padding:0 14px!important;border-radius:999px!important;font:700 .875rem/1 inherit!important;font-family:inherit!important}
+html body #sakinaUpdatePrompt button.primary{background:var(--gold)!important;color:#fffaf0!important}
+:root[data-theme="dark"] body #sakinaUpdatePrompt button.primary{color:#16130b!important}
+html body #sakinaUpdatePrompt button.secondary{background:transparent!important;color:var(--dim)!important;border:1px solid var(--rule)!important}
+/* B22 (P1): the «⌄» player toggle stays hidden on wide screens when nothing is playing */
+@media (min-width:860px){html body .dock-toggle{display:none!important}}
+/* B19 (P1): on the English home the two hero buttons stay inside the margins; under 400px the second one moves under the first */
+@media (max-width:400px){html[lang="en"] body .scene .scene-acts{flex-wrap:wrap!important;row-gap:8px}html[lang="en"] body .scene .scene-acts>*{flex:1 1 auto!important;min-width:auto!important;padding-inline:16px!important}}
+/* Dec 26 (his iPhone: «٢٦» read as one joined shape): the UI font's Arabic-Indic digits are drawn from Amiri, the
+   face the Hijri date already uses, so every UI number reads clearly; Quran text keeps its own font. */
+@font-face{font-family:'Readex Pro';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/amiri-400-arabic.woff2?v=15422c5f) format('woff2');unicode-range:U+0660-0669;size-adjust:112%}
+/* A2/B1: no star divider between the station cards and «آية اليوم»; the section gap is the heading's own */
+html body #v-radio>.sk-rule.rb{display:none!important}
+html body #v-radio>#ayahDay{margin-top:calc(var(--sp-section) - var(--sp-group))!important}
