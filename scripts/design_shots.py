@@ -56,9 +56,10 @@ with sync_playwright() as p:
         try:
             pg.goto(base + url, wait_until="load"); pg.wait_for_timeout(4000)
             if sel:
-                pg.evaluate("s => { const e = document.querySelector(s); if (e) e.scrollIntoView({block: 'start'}); window.scrollBy(0, -80); }", sel); pg.wait_for_timeout(1200)
+                pg.evaluate("s => { const e = document.querySelector(s); if (e) { document.documentElement.style.scrollBehavior = 'auto'; e.scrollIntoView({block: 'center'}); } }", sel); pg.wait_for_timeout(1500)
             res[name] = pg.evaluate(fn)
-            pg.screenshot(path=f"{out}/{name}.png")
+            if sel and pg.locator(sel).count(): pg.locator(sel).first.screenshot(path=f"{out}/{name}.png")
+            else: pg.screenshot(path=f"{out}/{name}.png")
         except Exception as e:
             res[name] = {"error": str(e)[:300]}
         ctx.close()

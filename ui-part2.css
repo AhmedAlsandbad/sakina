@@ -3722,3 +3722,10 @@ html body #v-prayer #pTimes{gap:8px;margin-top:16px}
 html body #v-prayer #pTimes .time{grid-template-rows:auto auto 32px;min-height:112px;padding:16px 8px 8px!important;transform:none!important}
 html body #v-prayer #pTimes .time .p-sunmark{display:grid;place-items:center;color:var(--dim);opacity:.75;pointer-events:none;background:none}
 html body #v-prayer #pTimes .time .p-sunmark svg{width:20px;height:20px}
+/* ayah card: when the time-of-day button leads, the three quiet buttons share one row; on the narrowest phones the
+   last one takes the full row instead of sitting alone in half of it */
+html body #ayahDay .ayah-day-acts:has(>.ayah-mode-go:not([hidden]))>:not(.primary){padding-inline:8px!important;font-size:.82rem;white-space:nowrap}
+@container ayahday (max-width: 340px){html body #ayahDay .ayah-day-acts:has(>.ayah-mode-go:not([hidden])){grid-template-columns:repeat(3,1fr)!important}}
+@container ayahday (max-width: 299px){html body #ayahDay .ayah-day-acts:has(>.ayah-mode-go:not([hidden])){grid-template-columns:1fr 1fr!important}html body #ayahDay .ayah-day-acts:has(>.ayah-mode-go:not([hidden]))>:last-child{grid-column:1/-1!important}}
+html[data-text="xl"] body #ayahDay .ayah-day-acts:has(>.ayah-mode-go:not([hidden])){grid-template-columns:1fr 1fr!important}
+html[data-text="xl"] body #ayahDay .ayah-day-acts:has(>.ayah-mode-go:not([hidden]))>:last-child{grid-column:1/-1!important}
