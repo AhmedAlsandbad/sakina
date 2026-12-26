@@ -1,0 +1,1285 @@
+{
+ "light-390-home": [
+  [
+   ".radio-basmala",
+   83,
+   28,
+   null
+  ],
+  [
+   ".hub",
+   115,
+   547,
+   4
+  ],
+  [
+   ".hub-hello.hub-find",
+   678,
+   52,
+   16
+  ],
+  [
+   ".hub-note-wrap",
+   2365,
+   95,
+   1635
+  ],
+  [
+   "#ramadanHome.ramadan-home.rh-count",
+   980,
+   115,
+   -1479
+  ],
+  [
+   ".discover",
+   1107,
+   94,
+   12
+  ],
+  [
+   "#stationsHeading.sh",
+   1223,
+   122,
+   22
+  ],
+  [
+   "#onAir.on-air.sk-off",
+   1358,
+   158,
+   12
+  ],
+  [
+   "#tuner.tuner.tick",
+   1528,
+   84,
+   12
+  ],
+  [
+   ".tuner-panel",
+   1612,
+   48,
+   0
+  ],
+  [
+   "#stations.stations.sk-off",
+   1672,
+   214,
+   12
+  ],
+  [
+   "#ayahDay.hub-block.ayah-day",
+   1898,
+   421,
+   12
+  ],
+  [
+   ".sadaqa.dedication",
+   2472,
+   359,
+   153
+  ],
+  [
+   "#hubYou.hub-you",
+   742,
+   226,
+   -2088
+  ]
+ ],
+ "light-390-surahs_al-kahf": {
+  "daily": 28,
+  "shareRows": 1,
+  "shareH": 44,
+  "h3": [
+   24
+  ],
+  "labels": [],
+  "paraLines": [
+   21,
+   13,
+   35
+  ],
+  "btnCs": [
+   "flex",
+   "1",
+   "44px",
+   "44px",
+   "0px",
+   "13px",
+   "nowrap",
+   [
+    "inline",
+    "127.0.0.1:8000/seo.bundle.css?v=be62ee89",
+    "//127.0.0.1:8000/ui-part2.css?v=df849a7a",
+    "inline",
+    "inline",
+    "inline"
+   ]
+  ],
+  "overflowX": false
+ },
+ "light-390-reciters_abdulbasit-abdulsamad": {
+  "daily": 28,
+  "shareRows": 1,
+  "shareH": 44,
+  "h3": [
+   24,
+   24
+  ],
+  "labels": [],
+  "paraLines": null,
+  "btnCs": [
+   "flex",
+   "1",
+   "44px",
+   "44px",
+   "0px",
+   "13px",
+   "nowrap",
+   [
+    "inline",
+    "127.0.0.1:8000/seo.bundle.css?v=be62ee89",
+    "//127.0.0.1:8000/ui-part2.css?v=df849a7a",
+    "inline",
+    "inline",
+    "inline"
+   ]
+  ],
+  "overflowX": false
+ },
+ "light-390-ruqyah": {
+  "shareRows": 1,
+  "shareH": 44,
+  "h3": [
+   24,
+   24
+  ],
+  "labels": [],
+  "paraLines": null,
+  "btnCs": [
+   "flex",
+   "1",
+   "44px",
+   "44px",
+   "0px",
+   "13px",
+   "nowrap",
+   [
+    "inline",
+    "127.0.0.1:8000/seo.bundle.css?v=be62ee89",
+    "//127.0.0.1:8000/ui-part2.css?v=df849a7a",
+    "inline",
+    "inline",
+    "inline"
+   ]
+  ],
+  "overflowX": false
+ },
+ "light-390-tasbih": {
+  "shareRows": 1,
+  "shareH": 44,
+  "h3": [
+   24,
+   24
+  ],
+  "labels": [
+   [
+    346,
+    10
+   ],
+   [
+    429,
+    10
+   ]
+  ],
+  "paraLines": [
+   32,
+   31,
+   32,
+   31,
+   31,
+   32,
+   31
+  ],
+  "btnCs": [
+   "flex",
+   "1",
+   "44px",
+   "44px",
+   "0px",
+   "13px",
+   "nowrap",
+   [
+    "inline",
+    "127.0.0.1:8000/seo.bundle.css?v=be62ee89",
+    "//127.0.0.1:8000/ui-part2.css?v=df849a7a",
+    "p://127.0.0.1:8000/tasbih.css?v=2b447abb",
+    "inline",
+    "inline",
+    "inline"
+   ]
+  ],
+  "overflowX": false
+ },
+ "light-390-memorization-quiz": {
+  "shareRows": 1,
+  "shareH": 44,
+  "h3": [],
+  "labels": [
+   [
+    null,
+    10
+   ],
+   [
+    null,
+    10
+   ]
+  ],
+  "paraLines": [
+   10,
+   22,
+   10,
+   21,
+   10,
+   22,
+   10
+  ],
+  "btnCs": [
+   "flex",
+   "1",
+   "44px",
+   "44px",
+   "0px",
+   "13px",
+   "nowrap",
+   [
+    "inline",
+    "127.0.0.1:8000/seo.bundle.css?v=be62ee89",
+    "//127.0.0.1:8000/ui-part2.css?v=df849a7a",
+    "ttp://127.0.0.1:8000/quiz.css?v=a7c94d9e",
+    "inline",
+    "inline",
+    "inline"
+   ]
+  ],
+  "overflowX": false
+ },
+ "light-390-about": {
+  "shareRows": 1,
+  "shareH": 44,
+  "h3": [],
+  "labels": [],
+  "paraLines": [
+   31,
+   32,
+   31,
+   32,
+   31,
+   31,
+   32,
+   31,
+   32,
+   25,
+   12,
+   38,
+   32
+  ],
+  "btnCs": [
+   "flex",
+   "1",
+   "44px",
+   "44px",
+   "0px",
+   "13px",
+   "nowrap",
+   [
+    "inline",
+    "127.0.0.1:8000/seo.bundle.css?v=be62ee89",
+    "//127.0.0.1:8000/ui-part2.css?v=df849a7a",
+    "inline",
+    "inline",
+    "inline"
+   ]
+  ],
+  "overflowX": false
+ },
+ "light-390-why-sakina": {
+  "shareRows": 1,
+  "shareH": 44,
+  "h3": [
+   24,
+   24
+  ],
+  "labels": [],
+  "paraLines": [
+   31,
+   31,
+   32,
+   31,
+   32,
+   31,
+   32,
+   31,
+   32,
+   31,
+   31
+  ],
+  "btnCs": [
+   "flex",
+   "1",
+   "44px",
+   "44px",
+   "0px",
+   "13px",
+   "nowrap",
+   [
+    "inline",
+    "127.0.0.1:8000/seo.bundle.css?v=be62ee89",
+    "//127.0.0.1:8000/ui-part2.css?v=df849a7a",
+    "inline",
+    "inline",
+    "inline"
+   ]
+  ],
+  "overflowX": false
+ },
+ "light-390-radio": {
+  "shareRows": 1,
+  "shareH": 44,
+  "h3": [
+   24,
+   24
+  ],
+  "labels": [],
+  "paraLines": [
+   10,
+   32,
+   31
+  ],
+  "btnCs": [
+   "flex",
+   "1",
+   "44px",
+   "44px",
+   "0px",
+   "13px",
+   "nowrap",
+   [
+    "inline",
+    "127.0.0.1:8000/seo.bundle.css?v=be62ee89",
+    "//127.0.0.1:8000/ui-part2.css?v=df849a7a",
+    "inline",
+    "inline",
+    "inline"
+   ]
+  ],
+  "overflowX": false
+ },
+ "light-390-prayer-times_dubai": {
+  "shareRows": 1,
+  "shareH": 44,
+  "h3": [
+   24
+  ],
+  "labels": [],
+  "paraLines": null,
+  "btnCs": [
+   "flex",
+   "1",
+   "44px",
+   "44px",
+   "0px",
+   "13px",
+   "nowrap",
+   [
+    "inline",
+    "127.0.0.1:8000/seo.bundle.css?v=be62ee89",
+    "//127.0.0.1:8000/ui-part2.css?v=df849a7a",
+    "inline",
+    "inline",
+    "inline"
+   ]
+  ],
+  "overflowX": false
+ },
+ "light-390-adhkar_evening": {
+  "shareRows": 1,
+  "shareH": 44,
+  "h3": [],
+  "labels": [],
+  "paraLines": null,
+  "btnCs": [
+   "flex",
+   "1",
+   "44px",
+   "44px",
+   "0px",
+   "13px",
+   "nowrap",
+   [
+    "inline",
+    "127.0.0.1:8000/seo.bundle.css?v=be62ee89",
+    "//127.0.0.1:8000/ui-part2.css?v=df849a7a",
+    "inline",
+    "inline",
+    "inline"
+   ]
+  ],
+  "overflowX": false
+ },
+ "light-360-home": [
+  [
+   ".radio-basmala",
+   83,
+   28,
+   null
+  ],
+  [
+   ".hub",
+   115,
+   539,
+   4
+  ],
+  [
+   ".hub-hello.hub-find",
+   669,
+   52,
+   16
+  ],
+  [
+   ".hub-note-wrap",
+   2461,
+   95,
+   1740
+  ],
+  [
+   "#ramadanHome.ramadan-home.rh-count",
+   989,
+   109,
+   -1567
+  ],
+  [
+   ".discover",
+   1110,
+   94,
+   12
+  ],
+  [
+   "#stationsHeading.sh",
+   1226,
+   122,
+   22
+  ],
+  [
+   "#onAir.on-air.sk-off",
+   1361,
+   200,
+   12
+  ],
+  [
+   "#tuner.tuner.tick",
+   1573,
+   84,
+   12
+  ],
+  [
+   ".tuner-panel",
+   1657,
+   48,
+   0
+  ],
+  [
+   "#stations.stations.sk-off",
+   1717,
+   214,
+   12
+  ],
+  [
+   "#ayahDay.hub-block.ayah-day",
+   1943,
+   473,
+   12
+  ],
+  [
+   ".sadaqa.dedication",
+   2568,
+   357,
+   153
+  ],
+  [
+   "#hubYou.hub-you",
+   733,
+   244,
+   -2193
+  ]
+ ],
+ "light-360-surahs_al-kahf": {
+  "daily": 28,
+  "shareRows": 1,
+  "shareH": 44,
+  "h3": [
+   24
+  ],
+  "labels": [],
+  "paraLines": [
+   20,
+   14,
+   34
+  ],
+  "btnCs": [
+   "flex",
+   "1",
+   "44px",
+   "44px",
+   "0px",
+   "13px",
+   "nowrap",
+   [
+    "inline",
+    "127.0.0.1:8000/seo.bundle.css?v=be62ee89",
+    "//127.0.0.1:8000/ui-part2.css?v=df849a7a",
+    "inline",
+    "inline",
+    "inline"
+   ]
+  ],
+  "overflowX": false
+ },
+ "light-360-reciters_abdulbasit-abdulsamad": {
+  "daily": 28,
+  "shareRows": 1,
+  "shareH": 44,
+  "h3": [
+   24,
+   24
+  ],
+  "labels": [],
+  "paraLines": null,
+  "btnCs": [
+   "flex",
+   "1",
+   "44px",
+   "44px",
+   "0px",
+   "13px",
+   "nowrap",
+   [
+    "inline",
+    "127.0.0.1:8000/seo.bundle.css?v=be62ee89",
+    "//127.0.0.1:8000/ui-part2.css?v=df849a7a",
+    "inline",
+    "inline",
+    "inline"
+   ]
+  ],
+  "overflowX": false
+ },
+ "light-360-ruqyah": {
+  "shareRows": 1,
+  "shareH": 44,
+  "h3": [
+   24,
+   24
+  ],
+  "labels": [],
+  "paraLines": null,
+  "btnCs": [
+   "flex",
+   "1",
+   "44px",
+   "44px",
+   "0px",
+   "13px",
+   "nowrap",
+   [
+    "inline",
+    "127.0.0.1:8000/seo.bundle.css?v=be62ee89",
+    "//127.0.0.1:8000/ui-part2.css?v=df849a7a",
+    "inline",
+    "inline",
+    "inline"
+   ]
+  ],
+  "overflowX": false
+ },
+ "light-360-tasbih": {
+  "shareRows": 1,
+  "shareH": 44,
+  "h3": [
+   24,
+   24
+  ],
+  "labels": [
+   [
+    372,
+    10
+   ],
+   [
+    429,
+    10
+   ]
+  ],
+  "paraLines": [
+   32,
+   31,
+   32,
+   31,
+   31,
+   32,
+   31
+  ],
+  "btnCs": [
+   "flex",
+   "1",
+   "44px",
+   "44px",
+   "0px",
+   "13px",
+   "nowrap",
+   [
+    "inline",
+    "127.0.0.1:8000/seo.bundle.css?v=be62ee89",
+    "//127.0.0.1:8000/ui-part2.css?v=df849a7a",
+    "p://127.0.0.1:8000/tasbih.css?v=2b447abb",
+    "inline",
+    "inline",
+    "inline"
+   ]
+  ],
+  "overflowX": false
+ },
+ "light-360-memorization-quiz": {
+  "shareRows": 1,
+  "shareH": 44,
+  "h3": [],
+  "labels": [
+   [
+    null,
+    10
+   ],
+   [
+    null,
+    10
+   ]
+  ],
+  "paraLines": [
+   10,
+   21,
+   10,
+   22,
+   10,
+   21,
+   10
+  ],
+  "btnCs": [
+   "flex",
+   "1",
+   "44px",
+   "44px",
+   "0px",
+   "13px",
+   "nowrap",
+   [
+    "inline",
+    "127.0.0.1:8000/seo.bundle.css?v=be62ee89",
+    "//127.0.0.1:8000/ui-part2.css?v=df849a7a",
+    "ttp://127.0.0.1:8000/quiz.css?v=a7c94d9e",
+    "inline",
+    "inline",
+    "inline"
+   ]
+  ],
+  "overflowX": false
+ },
+ "light-360-about": {
+  "shareRows": 1,
+  "shareH": 44,
+  "h3": [],
+  "labels": [],
+  "paraLines": [
+   31,
+   32,
+   31,
+   32,
+   31,
+   31,
+   32,
+   31,
+   32,
+   31,
+   26,
+   12,
+   38,
+   31
+  ],
+  "btnCs": [
+   "flex",
+   "1",
+   "44px",
+   "44px",
+   "0px",
+   "13px",
+   "nowrap",
+   [
+    "inline",
+    "127.0.0.1:8000/seo.bundle.css?v=be62ee89",
+    "//127.0.0.1:8000/ui-part2.css?v=df849a7a",
+    "inline",
+    "inline",
+    "inline"
+   ]
+  ],
+  "overflowX": false
+ },
+ "light-360-why-sakina": {
+  "shareRows": 1,
+  "shareH": 44,
+  "h3": [
+   24,
+   24
+  ],
+  "labels": [],
+  "paraLines": [
+   31,
+   31,
+   32,
+   31,
+   32,
+   31,
+   32,
+   31,
+   32,
+   31,
+   31,
+   32
+  ],
+  "btnCs": [
+   "flex",
+   "1",
+   "44px",
+   "44px",
+   "0px",
+   "13px",
+   "nowrap",
+   [
+    "inline",
+    "127.0.0.1:8000/seo.bundle.css?v=be62ee89",
+    "//127.0.0.1:8000/ui-part2.css?v=df849a7a",
+    "inline",
+    "inline",
+    "inline"
+   ]
+  ],
+  "overflowX": false
+ },
+ "light-360-radio": {
+  "shareRows": 1,
+  "shareH": 44,
+  "h3": [
+   24,
+   24
+  ],
+  "labels": [],
+  "paraLines": [
+   10,
+   31,
+   32
+  ],
+  "btnCs": [
+   "flex",
+   "1",
+   "44px",
+   "44px",
+   "0px",
+   "13px",
+   "nowrap",
+   [
+    "inline",
+    "127.0.0.1:8000/seo.bundle.css?v=be62ee89",
+    "//127.0.0.1:8000/ui-part2.css?v=df849a7a",
+    "inline",
+    "inline",
+    "inline"
+   ]
+  ],
+  "overflowX": false
+ },
+ "light-360-prayer-times_dubai": {
+  "shareRows": 1,
+  "shareH": 44,
+  "h3": [
+   24
+  ],
+  "labels": [],
+  "paraLines": null,
+  "btnCs": [
+   "flex",
+   "1",
+   "44px",
+   "44px",
+   "0px",
+   "13px",
+   "nowrap",
+   [
+    "inline",
+    "127.0.0.1:8000/seo.bundle.css?v=be62ee89",
+    "//127.0.0.1:8000/ui-part2.css?v=df849a7a",
+    "inline",
+    "inline",
+    "inline"
+   ]
+  ],
+  "overflowX": false
+ },
+ "light-360-adhkar_evening": {
+  "shareRows": 1,
+  "shareH": 44,
+  "h3": [],
+  "labels": [],
+  "paraLines": null,
+  "btnCs": [
+   "flex",
+   "1",
+   "44px",
+   "44px",
+   "0px",
+   "13px",
+   "nowrap",
+   [
+    "inline",
+    "127.0.0.1:8000/seo.bundle.css?v=be62ee89",
+    "//127.0.0.1:8000/ui-part2.css?v=df849a7a",
+    "inline",
+    "inline",
+    "inline"
+   ]
+  ],
+  "overflowX": false
+ },
+ "dark-390-home": [
+  [
+   ".radio-basmala",
+   83,
+   28,
+   null
+  ],
+  [
+   ".hub",
+   115,
+   547,
+   4
+  ],
+  [
+   ".hub-hello.hub-find",
+   678,
+   52,
+   16
+  ],
+  [
+   ".hub-note-wrap",
+   2365,
+   95,
+   1635
+  ],
+  [
+   "#ramadanHome.ramadan-home.rh-count",
+   980,
+   115,
+   -1479
+  ],
+  [
+   ".discover",
+   1107,
+   94,
+   12
+  ],
+  [
+   "#stationsHeading.sh",
+   1223,
+   122,
+   22
+  ],
+  [
+   "#onAir.on-air.sk-off",
+   1358,
+   158,
+   12
+  ],
+  [
+   "#tuner.tuner.tick",
+   1528,
+   84,
+   12
+  ],
+  [
+   ".tuner-panel",
+   1612,
+   48,
+   0
+  ],
+  [
+   "#stations.stations.sk-off",
+   1672,
+   214,
+   12
+  ],
+  [
+   "#ayahDay.hub-block.ayah-day",
+   1898,
+   421,
+   12
+  ],
+  [
+   ".sadaqa.dedication",
+   2472,
+   359,
+   153
+  ],
+  [
+   "#hubYou.hub-you",
+   742,
+   226,
+   -2088
+  ]
+ ],
+ "dark-390-surahs_al-kahf": {
+  "daily": 28,
+  "shareRows": 1,
+  "shareH": 44,
+  "h3": [
+   24
+  ],
+  "labels": [],
+  "paraLines": [
+   21,
+   13,
+   35
+  ],
+  "btnCs": [
+   "flex",
+   "1",
+   "44px",
+   "44px",
+   "0px",
+   "13px",
+   "nowrap",
+   [
+    "inline",
+    "127.0.0.1:8000/seo.bundle.css?v=be62ee89",
+    "//127.0.0.1:8000/ui-part2.css?v=df849a7a",
+    "inline",
+    "inline",
+    "inline"
+   ]
+  ],
+  "overflowX": false
+ },
+ "dark-390-reciters_abdulbasit-abdulsamad": {
+  "daily": 28,
+  "shareRows": 1,
+  "shareH": 44,
+  "h3": [
+   24,
+   24
+  ],
+  "labels": [],
+  "paraLines": null,
+  "btnCs": [
+   "flex",
+   "1",
+   "44px",
+   "44px",
+   "0px",
+   "13px",
+   "nowrap",
+   [
+    "inline",
+    "127.0.0.1:8000/seo.bundle.css?v=be62ee89",
+    "//127.0.0.1:8000/ui-part2.css?v=df849a7a",
+    "inline",
+    "inline",
+    "inline"
+   ]
+  ],
+  "overflowX": false
+ },
+ "dark-390-ruqyah": {
+  "shareRows": 1,
+  "shareH": 44,
+  "h3": [
+   24,
+   24
+  ],
+  "labels": [],
+  "paraLines": null,
+  "btnCs": [
+   "flex",
+   "1",
+   "44px",
+   "44px",
+   "0px",
+   "13px",
+   "nowrap",
+   [
+    "inline",
+    "127.0.0.1:8000/seo.bundle.css?v=be62ee89",
+    "//127.0.0.1:8000/ui-part2.css?v=df849a7a",
+    "inline",
+    "inline",
+    "inline"
+   ]
+  ],
+  "overflowX": false
+ },
+ "dark-390-tasbih": {
+  "shareRows": 1,
+  "shareH": 44,
+  "h3": [
+   24,
+   24
+  ],
+  "labels": [
+   [
+    346,
+    10
+   ],
+   [
+    429,
+    10
+   ]
+  ],
+  "paraLines": [
+   32,
+   31,
+   32,
+   31,
+   31,
+   32,
+   31
+  ],
+  "btnCs": [
+   "flex",
+   "1",
+   "44px",
+   "44px",
+   "0px",
+   "13px",
+   "nowrap",
+   [
+    "inline",
+    "127.0.0.1:8000/seo.bundle.css?v=be62ee89",
+    "//127.0.0.1:8000/ui-part2.css?v=df849a7a",
+    "p://127.0.0.1:8000/tasbih.css?v=2b447abb",
+    "inline",
+    "inline",
+    "inline"
+   ]
+  ],
+  "overflowX": false
+ },
+ "dark-390-memorization-quiz": {
+  "shareRows": 1,
+  "shareH": 44,
+  "h3": [],
+  "labels": [
+   [
+    null,
+    10
+   ],
+   [
+    null,
+    10
+   ]
+  ],
+  "paraLines": [
+   10,
+   22,
+   10,
+   21,
+   10,
+   22,
+   10
+  ],
+  "btnCs": [
+   "flex",
+   "1",
+   "44px",
+   "44px",
+   "0px",
+   "13px",
+   "nowrap",
+   [
+    "inline",
+    "127.0.0.1:8000/seo.bundle.css?v=be62ee89",
+    "//127.0.0.1:8000/ui-part2.css?v=df849a7a",
+    "ttp://127.0.0.1:8000/quiz.css?v=a7c94d9e",
+    "inline",
+    "inline",
+    "inline"
+   ]
+  ],
+  "overflowX": false
+ },
+ "dark-390-about": {
+  "shareRows": 1,
+  "shareH": 44,
+  "h3": [],
+  "labels": [],
+  "paraLines": [
+   31,
+   32,
+   31,
+   32,
+   31,
+   31,
+   32,
+   31,
+   32,
+   25,
+   12,
+   38,
+   32
+  ],
+  "btnCs": [
+   "flex",
+   "1",
+   "44px",
+   "44px",
+   "0px",
+   "13px",
+   "nowrap",
+   [
+    "inline",
+    "127.0.0.1:8000/seo.bundle.css?v=be62ee89",
+    "//127.0.0.1:8000/ui-part2.css?v=df849a7a",
+    "inline",
+    "inline",
+    "inline"
+   ]
+  ],
+  "overflowX": false
+ },
+ "dark-390-why-sakina": {
+  "shareRows": 1,
+  "shareH": 44,
+  "h3": [
+   24,
+   24
+  ],
+  "labels": [],
+  "paraLines": [
+   31,
+   31,
+   32,
+   31,
+   32,
+   31,
+   32,
+   31,
+   32,
+   31,
+   31
+  ],
+  "btnCs": [
+   "flex",
+   "1",
+   "44px",
+   "44px",
+   "0px",
+   "13px",
+   "nowrap",
+   [
+    "inline",
+    "127.0.0.1:8000/seo.bundle.css?v=be62ee89",
+    "//127.0.0.1:8000/ui-part2.css?v=df849a7a",
+    "inline",
+    "inline",
+    "inline"
+   ]
+  ],
+  "overflowX": false
+ },
+ "dark-390-radio": {
+  "shareRows": 1,
+  "shareH": 44,
+  "h3": [
+   24,
+   24
+  ],
+  "labels": [],
+  "paraLines": [
+   10,
+   32,
+   31
+  ],
+  "btnCs": [
+   "flex",
+   "1",
+   "44px",
+   "44px",
+   "0px",
+   "13px",
+   "nowrap",
+   [
+    "inline",
+    "127.0.0.1:8000/seo.bundle.css?v=be62ee89",
+    "//127.0.0.1:8000/ui-part2.css?v=df849a7a",
+    "inline",
+    "inline",
+    "inline"
+   ]
+  ],
+  "overflowX": false
+ },
+ "dark-390-prayer-times_dubai": {
+  "shareRows": 1,
+  "shareH": 44,
+  "h3": [
+   24
+  ],
+  "labels": [],
+  "paraLines": null,
+  "btnCs": [
+   "flex",
+   "1",
+   "44px",
+   "44px",
+   "0px",
+   "13px",
+   "nowrap",
+   [
+    "inline",
+    "127.0.0.1:8000/seo.bundle.css?v=be62ee89",
+    "//127.0.0.1:8000/ui-part2.css?v=df849a7a",
+    "inline",
+    "inline",
+    "inline"
+   ]
+  ],
+  "overflowX": false
+ },
+ "dark-390-adhkar_evening": {
+  "shareRows": 1,
+  "shareH": 44,
+  "h3": [],
+  "labels": [],
+  "paraLines": null,
+  "btnCs": [
+   "flex",
+   "1",
+   "44px",
+   "44px",
+   "0px",
+   "13px",
+   "nowrap",
+   [
+    "inline",
+    "127.0.0.1:8000/seo.bundle.css?v=be62ee89",
+    "//127.0.0.1:8000/ui-part2.css?v=df849a7a",
+    "inline",
+    "inline",
+    "inline"
+   ]
+  ],
+  "overflowX": false
+ }
+}
