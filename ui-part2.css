@@ -4349,3 +4349,5 @@ html body .sc-land :is(.ln-trunk,.ln-bark){stroke:none!important}
 .scene[data-sky="isha"]{--lf:#294834;--lf2:#3c6447}
 .scene[data-sky="maghrib"]{--lf:#3a5a33;--lf2:#557a41}
 @media (min-width:761px){html body .scene #scNextTx{white-space:normal;flex-wrap:wrap;row-gap:2px}}
+/* the strip's times keep their own room on the narrowest phones (320) with the evenly spaced digits */
+@media (max-width:340px){html body .scene .hub-prayers .hp span{font-size:.6875rem!important;white-space:nowrap}html body .scene .hub-prayers.lp-on .hp.next span,html body .scene .hub-prayers .hp.next span{font-size:.8125rem!important}}

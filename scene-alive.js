@@ -751,7 +751,7 @@
      the buttons and the path of the sun and moon, never over the title or the strip */
   var flyT = 0, flying = false, homeDone = false, flyId = 0;
   function flockEls() { return land ? Array.prototype.slice.call(land.querySelectorAll(".ln-flock .fl-b")) : []; }
-  function bandY(x) { if (!GEO) return 0; var c = GEO.clear(x); return Math.max(GEO.top + 10, Math.min(GEO.top + 30, c - 16)); }
+  function bandY(x) { if (!GEO) return 0; var c = GEO.clear(x); return Math.max(GEO.top + 22, Math.min(GEO.top + 38, c - 16)); }
   function fly(path, n, done) {
     var els = flockEls(); if (!els.length || !GEO) return;
     flying = true; sc.classList.add("fl-on"); var id = ++flyId;
