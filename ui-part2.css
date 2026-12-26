@@ -3914,7 +3914,7 @@ html.read-focus #v-quran>*:not(#qReading),html.read-focus #qReading>*:not(.readi
 /* Ramadan countdown card (Dec 26, his note: no Ramadan touches): a thin string of paper pennants along the top, a
    crescent, an Egyptian lantern with a warm glow hanging from the string, and a small bowl of dates for suhoor. Site
    gold only; the number of days is the focus. The lantern sways gently (off with reduced motion, paused off screen). */
-html body .ramadan-home{position:relative;overflow:hidden;min-height:88px;padding:22px 16px 12px;padding-inline-start:92px}
+html body .ramadan-home{position:relative;overflow:hidden;min-height:88px!important;padding:22px 16px 12px!important;padding-inline-start:92px!important}
 html body .ramadan-home .rh-garland{position:absolute;top:0;left:0;right:0;width:100%;height:16px;pointer-events:none}
 .rh-garland .g-cord{fill:none;stroke:color-mix(in srgb,var(--gold) 55%,transparent);stroke-width:.8}
 .rh-garland .g1{fill:color-mix(in srgb,var(--gold) 70%,transparent)}
@@ -3936,7 +3936,7 @@ html body .ramadan-home .rh-art{position:absolute;inset-inline-start:6px;top:0;w
 .rh-art .rh-lantern{transform-box:view-box;transform-origin:54px 0}
 html body .ramadan-home .rh-tx b{font-size:1rem;line-height:1.5}
 html body .ramadan-home .rh-n{font-size:1.75rem;font-weight:800;color:var(--gold);line-height:1;vertical-align:-.12em;font-variant-numeric:tabular-nums;margin-inline:1px}
-@media (max-width:359px){html body .ramadan-home{padding-inline-start:80px}html body .ramadan-home .rh-art{inset-inline-start:0}}
+@media (max-width:359px){html body .ramadan-home{padding-inline-start:80px!important}html body .ramadan-home .rh-art{inset-inline-start:0}}
 @media (prefers-reduced-motion:no-preference){
   html:not([data-motion="reduce"]) .rh-art .rh-lantern{animation:rhSway 5.2s ease-in-out infinite}
   html:not([data-motion="reduce"]) .rh-art .rh-glow{animation:rhGlow 3.6s ease-in-out infinite}
