@@ -10,7 +10,7 @@ MEASURE = """() => [...document.querySelectorAll('#v-quran .rec-cell')].filter(c
   const i = c.querySelector('img');
   return { shelf: c.closest('section').id, name: b ? b.textContent : null, photo: !!i, nameTop: Math.round(b.getBoundingClientRect().top - t),
     nameShown: b.getBoundingClientRect().width > 4, cut: b.scrollHeight > b.clientHeight + 1, smallTop: Math.round(s.getBoundingClientRect().top - t),
-    actsTop: a ? Math.round(a.getBoundingClientRect().top - t) : null, artBottom: Math.round(c.querySelector('.rec-art').getBoundingClientRect().bottom - t) }; })"""
+    actsTop: a ? Math.round(a.getBoundingClientRect().top - t) : null, nameW: Math.round(b.getBoundingClientRect().width), cardW: Math.round(card.getBoundingClientRect().width), ws: getComputedStyle(b).whiteSpace, artBottom: Math.round(c.querySelector('.rec-art').getBoundingClientRect().bottom - t) }; })"""
 res = {}
 with sync_playwright() as p:
     br = p.chromium.launch()
