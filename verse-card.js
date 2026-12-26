@@ -793,7 +793,7 @@
     if (sheetP) return sheetP;
     sheetP = new Promise(function (res) {
       var l = document.createElement("link"); l.rel = "stylesheet";
-      l.href = "/fonts.css?v=b61827ad";
+      l.href = "/AhmedAlsandbad/sakina/preview-cls-main/fonts.css?v=b61827ad";
       l.onload = res; l.onerror = res; document.head.appendChild(l);
     });
     return sheetP;

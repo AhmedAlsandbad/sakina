@@ -3,7 +3,7 @@
    Loaded lazily by app-core.js the first time the user taps «نص السورة» in the
    player sheet, together with player-text.css — neither is in the initial load.
 
-   Text: one JSON per surah from /quran-text/NNN.json (Tanzil Uthmani v1.1,
+   Text: one JSON per surah from /AhmedAlsandbad/sakina/preview-cls-main/quran-text/NNN.json (Tanzil Uthmani v1.1,
    Hafs, CC BY 3.0 verbatim; split by scripts/build_surah_text.py). Only the
    surah being played is fetched; the service worker runtime cache and the
    in-memory map below serve repeats.
@@ -132,7 +132,7 @@
   function loadCard() {
     if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
     return cardP || (cardP = new Promise(function (res, rej) {
-      var t = document.createElement("script"); t.src = "/verse-card.js?v=987b24d3"; t.async = true;
+      var t = document.createElement("script"); t.src = "/AhmedAlsandbad/sakina/preview-cls-main/verse-card.js?v=987b24d3"; t.async = true;
       t.onload = function () { window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card")); };
       t.onerror = function () { cardP = null; rej(new Error("card")); };
       document.head.appendChild(t);
@@ -421,7 +421,7 @@
     if (document.querySelector('link[data-sakina-quran-font]')) return;
     var l = document.createElement("link");
     l.rel = "stylesheet";
-    l.href = "/fonts.css?v=b61827ad";
+    l.href = "/AhmedAlsandbad/sakina/preview-cls-main/fonts.css?v=b61827ad";
     l.dataset.sakinaQuranFont = "1";
     document.head.appendChild(l);
   }
