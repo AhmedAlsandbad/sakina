@@ -6,7 +6,7 @@ base, out = sys.argv[1].rstrip("/"), sys.argv[2]
 res = {}
 CLOCK = """(function(){var T=Date.parse(%s),D=Date,off=T-D.now();function N(){if(!arguments.length)return new D(D.now()+off);var a=[null].concat([].slice.call(arguments));return new(Function.prototype.bind.apply(D,a))}N.prototype=D.prototype;N.now=function(){return D.now()+off};N.parse=D.parse;N.UTC=D.UTC;window.Date=N})();"""
 HIT = r"""() => { const R = e => e && e.getBoundingClientRect(); const sc = document.getElementById('hubScene');
-  const no = ['.scene-title', '.scene-pill', '.scene-acts', '#hubPrayers', '#scNextTx'].map(s => R(sc.querySelector(s))).filter(Boolean);
+  const no = ['.scene-title', '.scene-pill', '#hubPrayers', '#scNextTx'].map(s => R(sc.querySelector(s))).filter(Boolean).concat([...sc.querySelectorAll('.scene-acts .pill')].map(R));
   const birds = [...sc.querySelectorAll('.ln-flock .fl-b')].filter(b => +getComputedStyle(b).opacity > .05).map(R);
   let hit = []; birds.forEach(b => no.forEach((n, i) => { if (b.right > n.left + 1 && b.left < n.right - 1 && b.bottom > n.top + 1 && b.top < n.bottom - 1) hit.push(i); }));
   const cr = [...sc.querySelectorAll('.ln-can')].map(R); const cHit = []; const noC = ['.scene-title', '.scene-pill', '#hubPrayers', '#scNextTx'].map(s => R(sc.querySelector(s))).filter(Boolean).concat([...sc.querySelectorAll('.scene-acts .pill')].map(R)); cr.forEach(c => noC.forEach((n, i) => { if (c.right > n.left + 1 && c.left < n.right - 1 && c.bottom > n.top + 1 && c.top < n.bottom - 1) cHit.push(i); }));

@@ -575,7 +575,7 @@
     var tree = [], g = [];
     /* the tree's room: left of the buttons and clear of the words above them */
     /* Dec 26 (his ask): a bigger, fuller green crown, growing up and out to the edge, still clear of the words */
-    var CR = Math.max(60, Math.min(lb - 12, 116)), CT = Math.max(tb + 10, top - 104), CB = top + Math.min(30, (hz - top) * 0.26);
+    var CR = Math.max(60, Math.min(lb - 12, 116)), CT = Math.max(tb + 18, top - 104), CB = top + Math.min(30, (hz - top) * 0.26);
     /* when the buttons reach the tree's edge the crown grows below them (never behind a button), as far down as
        the sun and the moon allow */
     if (lb < 70) { CR = 112; var lim2 = 1e4; for (var xq = 0; xq <= CR; xq += 4) lim2 = Math.min(lim2, clear(xq) - 6); CT = top + 8; CB = Math.max(CB, Math.min(CT + 76, lim2)); if (CB - CT < 40) CB = CT + 40; }

@@ -4348,3 +4348,4 @@ html body .sc-land :is(.ln-trunk,.ln-bark){stroke:none!important}
 @keyframes bDoze2{0%,55%,100%{opacity:1}65%,88%{opacity:0}}
 .scene[data-sky="isha"]{--lf:#294834;--lf2:#3c6447}
 .scene[data-sky="maghrib"]{--lf:#3a5a33;--lf2:#557a41}
+@media (min-width:761px){html body .scene #scNextTx{white-space:normal;flex-wrap:wrap;row-gap:2px}}
