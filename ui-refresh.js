@@ -724,7 +724,9 @@
     const endBtn = box.querySelector('[data-sleep="-1"]');
     const labelSleep = () => {
       const sh = $("#sheet"), kind = sh && sh.dataset.kind, t = (($("#shTitle") || {}).textContent || "").trim();
-      forEl.textContent = t && t !== "لم يبدأ التشغيل" ? "المؤقت على: " + t : "";
+      /* Dec 27: the line shows only while a timer is set, with what it does (time left, or the end of the recording) */
+      const on = t && t !== "لم يبدأ التشغيل" && (sleepUntil || sleepAtEnd);
+      forEl.textContent = on ? "مؤقت النوم: " + (sleepAtEnd ? "يوقف التشغيل في آخر " + t : "يوقف التشغيل بعد " + leftText()) : "";
       if (!endBtn) return;
       endBtn.hidden = kind === "live";
       endBtn.textContent = /^آية|آية اليوم/.test(t) ? "آخر الآية" : /^سورة/.test(t) ? "آخر السورة" : /أذكار|ذكر|رقية/.test(t) ? "آخر التسجيل" : "آخر المقطع";
@@ -744,11 +746,11 @@
       sleepUntil = d.until || 0; sleepAtEnd = !!d.atEnd;
       sleepTotal = sleepUntil ? Math.max(1, sleepUntil - Date.now()) : 0;
       document.querySelectorAll(".sleep-quick [data-sleep]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.sleep === sel.value && sel.value !== "0")));
-      drawRing();
+      drawRing(); labelSleep();
       if (!sleepUntil && !sleepAtEnd) closeSleepScreen();
     });
     clearInterval(ringTimer);
-    ringTimer = setInterval(() => { if (!document.hidden) drawRing(); }, 1000);
+    ringTimer = setInterval(() => { if (!document.hidden) { drawRing(); if (sleepUntil) labelSleep(); } }, 1000);
   }
 
   function leftText() {
