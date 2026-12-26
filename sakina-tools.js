@@ -872,7 +872,11 @@
       else if (e.absolute && typeof e.alpha === "number") h = 360 - e.alpha;
       if (h == null || !isFinite(h)) return;
       var ang = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
-      heading = (h + ang + 360) % 360;
+      var raw = (h + ang + 360) % 360;
+      /* Circular EMA, same as the prayer page: raw compass events jitter,
+         so ease toward each reading instead of snapping to it. */
+      if (heading == null) heading = raw;
+      else { var d = ((raw - heading + 540) % 360) - 180; heading = (heading + d * 0.18 + 360) % 360; }
       rotate();
     }
     function compass() {

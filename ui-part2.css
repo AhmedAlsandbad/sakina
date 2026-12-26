@@ -3627,3 +3627,5 @@ html body #capsule .info b,html body #capsule .info small{line-height:1.6;paddin
 /* audit 219: the sound bars move only while sound is actually playing; loading, waiting for the network,
    paused and error keep them still (the play button shows the loading ring or retry) */
 html:not([data-player="playing"]) :is(.live-wave i,.continue-eq i,.mo-eq i){animation:none!important}
+
+#radList.no-anim .fav-row{animation:none}
