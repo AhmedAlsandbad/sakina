@@ -1,0 +1,101 @@
+{
+ "steps": [
+  [
+   "console",
+   "Access to fetch at 'https://jwkqgjhvblgocgqisdsi.supabase.co/functions/v1/listeners' from origin 'http://127.0.0.1:8000' has been blocked by CORS policy: Response to preflight request doesn't pass acc"
+  ],
+  [
+   "console",
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  [
+   "light fonts",
+   {
+    "#v-ruqyah .sh>h2": "\"El Messiri\" 600",
+    "#whyTitle": "\"El Messiri\" 600",
+    "#v-prayer .sh>h2": "\"El Messiri\" 600",
+    "#v-quran .sh>h2": "\"El Messiri\" 600",
+    "#discoverTitle": "\"El Messiri\" 600",
+    "loaded": true,
+    "list": "Amiri 400, Amiri 400, Amiri 700, Amiri 700, Amiri Quran 400, El Messiri 600, Aref Ruqaa 700, Readex Pro 100 550, Readex Pro 551 900"
+   }
+  ],
+  [
+   "light reciter",
+   "مشاري العفاسي"
+  ],
+  [
+   "light mode",
+   [
+    "save-mode",
+    "اضغط على السورة لحفظها على هذا الجهاز وسماعها من غير نت، واضغط مرة تانية لحذفها.",
+    "true"
+   ]
+  ],
+  [
+   "saved row",
+   [
+    "sura saved",
+    ""
+   ]
+  ],
+  [
+   "index",
+   "[{\"kind\":\"file\",\"url\":\"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/108.mp3\",\"key\":\"q:123:108\",\"title\":\"سورة الكوثر\",\"sub\":\"مشاري العفاسي\",\"eyebrow\":\"حفص عن عاصم · مرتل\",\"rec\":123,\"moshaf\":123,\"n\":108,\"size\":399295,\"at\":1798310264222}]"
+  ],
+  [
+   "console",
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  [
+   "console",
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  [
+   "console",
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  [
+   "offline play",
+   {
+    "src": "blob:http://127.0.0.1:8000/914",
+    "t": 5.899393,
+    "paused": false,
+    "err": null,
+    "online": false
+   }
+  ],
+  [
+   "console",
+   "Access to fetch at 'https://jwkqgjhvblgocgqisdsi.supabase.co/functions/v1/listeners' from origin 'http://127.0.0.1:8000' has been blocked by CORS policy: Response to preflight request doesn't pass acc"
+  ],
+  [
+   "console",
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  [
+   "dark fonts",
+   {
+    "#v-ruqyah .sh>h2": "\"El Messiri\" 600",
+    "#whyTitle": "\"El Messiri\" 600",
+    "#v-prayer .sh>h2": "\"El Messiri\" 600",
+    "#v-quran .sh>h2": "\"El Messiri\" 600",
+    "#discoverTitle": "\"El Messiri\" 600",
+    "loaded": true,
+    "list": "Amiri 400, Amiri 400, Amiri 700, Amiri 700, Amiri Quran 400, El Messiri 600, Aref Ruqaa 700, Readex Pro 100 550, Readex Pro 551 900"
+   }
+  ],
+  [
+   "dark reciter",
+   "مشاري العفاسي"
+  ],
+  [
+   "dark mode",
+   [
+    "save-mode",
+    "اضغط على السورة لحفظها على هذا الجهاز وسماعها من غير نت، واضغط مرة تانية لحذفها.",
+    "true"
+   ]
+  ]
+ ]
+}
