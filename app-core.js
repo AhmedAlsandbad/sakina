@@ -2022,7 +2022,9 @@ function renderRecs() {
   $("#recMore").hidden = list.length <= recShown;
   noteSearchResults("reciters", q, fam.length + shown.length + combo.length);
 }
-$("#recSearch").addEventListener("input", debounce(() => { recShown = 25; renderRecs(); }, 150));
+/* row 24 (his audit): typing in the search while a reciter is open showed nothing, because the results go to the list
+   behind the open reciter; a query now brings the list back so the results show. */
+$("#recSearch").addEventListener("input", debounce(() => { recShown = 25; if (norm($("#recSearch").value) && !$("#qReciter").hidden) closeReciter(); renderRecs(); }, 150));
 $("#recSearch").addEventListener("input", debounce(e => { const q = e.target.value.trim(); if (q.length > 1) track("search", { area: "reciters" }); }, 1500));
 $("#recMore").onclick = () => { recShown += 60; renderRecs(); };
 $("#allRecs").onclick = () => { $("#qPick").classList.add("q-all"); $("#allRecs").setAttribute("aria-expanded", "true"); $("#allRecs").hidden = true; track("all_reciters_open", {});
@@ -2100,7 +2102,10 @@ function renderSuras() {
   $("#playFrom1").dataset.idleLabel = m.list[0] === 1 ? "تشغيل من الفاتحة" : "تشغيل من سورة " + (SUWAR[m.list[0]] || ard(m.list[0]));
   $("#playFrom1").textContent = $("#playFrom1").dataset.idleLabel;
   const list = m.list.filter(n => !q || norm(SUWAR[n]).includes(q) || String(n) === q.replace(/[٠-٩]/g, d => AR.indexOf(d)));
-  $("#suraList").innerHTML = list.map(n => `<button class="sura" data-key="q:${m.id}:${n}" data-sura="${n}"><span class="medal">${ard(n)}</span><b>${esc(SUWAR[n] || "سورة " + n)}</b><span class="ic pi" style="width:18px;height:18px">${IC.play}</span></button>`).join("") || `<div class="empty">لا توجد سورة بهذا الاسم</div>`;
+  $("#suraList").innerHTML = list.map(n => `<button class="sura" data-key="q:${m.id}:${n}" data-sura="${n}"><span class="medal">${ard(n)}</span><b>${esc(SUWAR[n] || "سورة " + n)}</b><span class="ic pi" style="width:18px;height:18px">${IC.play}</span></button>`).join("") || `<div class="empty">لا توجد سورة بهذا الاسم عند ${esc(curRec ? curRec.name : "القارئ")}</div>`;
+  /* row 24 (his audit): a search for another reciter, or a surah with another reciter («الكهف الحصري»), inside an open
+     reciter used to end there; now it offers the same words across all reciters. */
+  if (q && (!list.length || q.split(" ").length > 1)) $("#suraList").insertAdjacentHTML("beforeend", `<button type="button" class="link-btn sura-all" id="suraAll">ابحث في كل القرّاء عن «${esc($("#suraSearch").value.trim())}»</button>`);
   const last = store.get("lastQ:" + m.id, null);
   const rb = $("#resumeBtn");
   if (last && SUWAR[last]) { rb.hidden = false; rb.textContent = "تابع من سورة " + SUWAR[last]; rb.dataset.sura = last; } else rb.hidden = true;
@@ -2108,6 +2113,7 @@ function renderSuras() {
   paint(P.state);
 }
 $("#suraSearch").addEventListener("input", debounce(renderSuras, 120));
+$("#suraList").addEventListener("click", e => { if (!e.target.closest("#suraAll")) return; const v = $("#suraSearch").value.trim(); closeReciter(); $("#recSearch").value = v; recShown = 25; renderRecs(); $("#recSearch").scrollIntoView({ block: "start" }); track("search_all_from_reciter"); });
 $("#moshafChips").onclick = e => { const b = e.target.closest("[data-ms]"); if (!b) return; curMoshaf = curRec.moshaf.find(m => m.id === +b.dataset.ms);
   if (curMoshaf) track("moshaf_select", { reciter: curRec.name, riwaya: curMoshaf.rw, moshaf_type: curMoshaf.type || "" });
   $$("#moshafChips .chip").forEach(c => c.setAttribute("aria-pressed", c === b)); renderSuras(); };
@@ -2949,7 +2955,7 @@ document.addEventListener("visibilitychange", () => {
   function busy() {
     const a = document.activeElement;
     const R = document.documentElement.classList;
-    return document.hidden || heroOn() || !$("#sheet").hidden || R.contains("read-focus") || R.contains("surah-focus") || document.querySelector(".tafsir-open, .sf-sheet.open, .sf-sheet.on, .ayah-sheet.open, #ayahBar:not([hidden])") || document.querySelector(".st-modal.show, .vc-ov, .first-tips.in, .sakina-pwa-sheet, #sakinaUpdatePrompt") || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== "checkbox");
+    return document.hidden || heroOn() || !$("#sheet").hidden || R.contains("read-focus") || (document.body.dataset.activeView === "quran" && $("#qReading") && !$("#qReading").hidden) /* row 26: never over the mushaf lines on the reading tab */ || R.contains("surah-focus") || document.querySelector(".tafsir-open, .sf-sheet.open, .sf-sheet.on, .ayah-sheet.open, #ayahBar:not([hidden])") || document.querySelector(".st-modal.show, .vc-ov, .first-tips.in, .sakina-pwa-sheet, #sakinaUpdatePrompt") || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== "checkbox");
   }
   function fill(t) {
     txt.textContent = t;
@@ -3368,7 +3374,7 @@ window.sakinaApp = {
     addEventListener("hashchange", loadTools, { once: true });
     ["pointerdown", "keydown"].forEach(ev => addEventListener(ev, loadTools, { once: true, passive: true })); } }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=d3af817a"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=0d026ca5"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=b132436d"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */

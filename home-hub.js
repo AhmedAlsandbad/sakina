@@ -87,7 +87,7 @@
     var title = rr.querySelector(".rr-title"), meta = rr.querySelector(".rr-meta"), bar = rr.querySelector(".rr-bar i");
     if (title) title.innerHTML = 'سورة ' + esc(NAMES[last.s - 1]);
     var kick = rr.querySelector(".rr-kicker"); if (kick) kick.textContent = "كمّل القراءة";
-    if (meta) meta.textContent = (byRib ? 'قراءة · من الشريطة عند الآية ' : 'قراءة · من الآية ') + ard(last.a);
+    if (meta) meta.textContent = (byRib ? 'قراءة · من الشريطة، الآية ' : 'قراءة · من الآية ') + ard(last.a);
     if (bar) bar.style.width = (last.s / 114 * 100).toFixed(1) + "%";
     rr.setAttribute("aria-label", "كمّل سورة " + NAMES[last.s - 1] + " من الآية " + ard(last.a));
     rr.hidden = false;
@@ -290,7 +290,7 @@
       air.dataset.state = state;
       air.querySelector(".oa-state").textContent = { live: "على الهواء الآن", loading: "جارٍ الاتصال…", error: "انقطع البث", paused: "متوقفة مؤقتًا", idle: cued ? "جاهزة للتشغيل" : "المحطة المختارة" }[state];
       oc.hidden = !txt || state !== "live";
-      air.querySelector(".oa-sub").textContent = { live: "تسمعها الآن بثًا مباشرًا", loading: "بنوصّل بالبث، لحظات", error: "تعذّر الوصول للبث، جرّب تاني", paused: "اضغط «كمّل» علشان ترجع للبث", idle: "اضغط «استمع» أو اسحب المؤشر لمحطة تانية" }[state];
+      air.querySelector(".oa-sub").textContent = { live: "تسمعها الآن بثًا مباشرًا", loading: "بنوصّل بالبث، لحظات", error: "تعذّر الوصول للبث، جرّب تاني", paused: "اضغط «كمّل» علشان ترجع للبث", idle: "اضغط «استمع» علشان تشغّلها" }[state];
       var go = air.querySelector(".oa-go"); go.textContent = live ? "إيقاف" : load ? "إلغاء" : err ? "إعادة المحاولة" : paused ? "كمّل" : "استمع مباشرًا"; go.setAttribute("aria-pressed", String(live || load));
     }
     air.querySelector(".oa-go").addEventListener("click", function () {

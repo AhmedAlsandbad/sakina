@@ -58,6 +58,33 @@ with sync_playwright() as p:
             except Exception as e:
                 res[nm + "-error"] = str(e)[:300]
             ctx.close()
+    # row 25: the bell after the reminders sheet; row 24: search inside an open reciter
+    ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True, locale="ar", timezone_id="Asia/Dubai")
+    ctx.add_init_script(SEED % "light"); pg = ctx.new_page()
+    try:
+        pg.goto(base + "/", wait_until="load"); pg.wait_for_timeout(2500)
+        RB = "() => { const r = e => { const x = document.getElementById(e).getBoundingClientRect(); return [Math.round(x.left), Math.round(x.top), Math.round(x.width), Math.round(x.height)]; }; return { bell: r('remindersBtn'), aa: r('textSizeBtn'), pseudo: getComputedStyle(document.getElementById('remindersBtn'), '::before').content }; }"
+        before = pg.evaluate(RB); pg.screenshot(path=f"{out}/bell-before.png", clip={"x": 0, "y": 0, "width": 390, "height": 120})
+        pg.evaluate("() => document.getElementById('remindersBtn').click()"); pg.wait_for_timeout(1200); pg.screenshot(path=f"{out}/bell-sheet.png")
+        pg.evaluate("() => { const c = document.querySelector('.sakina-reminder-close'); if (c) c.click(); }"); pg.wait_for_timeout(1200)
+        after = pg.evaluate(RB); pg.screenshot(path=f"{out}/bell-after.png", clip={"x": 0, "y": 0, "width": 390, "height": 120})
+        pg.evaluate("() => { location.hash = '#adhkar'; }"); pg.wait_for_timeout(1200); after2 = pg.evaluate(RB)
+        res["bell"] = {"before": before, "after": after, "otherTab": after2}
+        pg.goto(base + "/#quran", wait_until="load"); pg.wait_for_timeout(3500)
+        pg.evaluate("() => { const q = document.getElementById('qListen'); if (q) q.click(); }"); pg.wait_for_timeout(800)
+        pg.evaluate("() => { const c = document.querySelector('#v-quran .rec-cell>.rec-card'); if (c) { const id = c.dataset.playRec; openReciter && openReciter(+id || id); } }"); pg.wait_for_timeout(1500)
+        out24 = {}
+        for q in ("عبدالعزيز سحيم", "الكهف الحصري", "الكهف"):
+            pg.fill("#suraSearch", q); pg.wait_for_timeout(600)
+            out24[q] = pg.evaluate("() => ({ suras: document.querySelectorAll('#suraList .sura').length, empty: (document.querySelector('#suraList .empty') || {}).textContent || '', all: !!document.getElementById('suraAll') })")
+        pg.screenshot(path=f"{out}/search-in-reciter.png")
+        pg.fill("#suraSearch", "الكهف الحصري"); pg.wait_for_timeout(500); pg.evaluate("() => document.getElementById('suraAll').click()"); pg.wait_for_timeout(1200)
+        out24["after-all"] = pg.evaluate("() => ({ pick: !document.getElementById('qPick').hidden, q: document.getElementById('recSearch').value, rows: document.querySelectorAll('#recList button, #recList a').length })")
+        pg.screenshot(path=f"{out}/search-all.png")
+        res["search24"] = out24
+    except Exception as e:
+        res["bell-search-error"] = str(e)[:300]
+    ctx.close()
     CLOCK = """(function(){var T=Date.parse(%s),D=Date,off=T-D.now();function N(){if(!arguments.length)return new D(D.now()+off);var a=[null].concat([].slice.call(arguments));return new(Function.prototype.bind.apply(D,a))}N.prototype=D.prototype;N.now=function(){return D.now()+off};N.parse=D.parse;N.UTC=D.UTC;window.Date=N})();"""
     for when in ("2026-12-26T05:50", "2026-12-26T08:30", "2026-12-26T10:30", "2026-12-27T10:30", "2026-12-26T14:00", "2026-12-27T14:00", "2026-12-26T16:30", "2026-12-26T18:30", "2026-12-26T21:30", "2026-12-27T21:30", "2027-01-01T11:00", "2027-02-20T11:00"):
         ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True, locale="ar", timezone_id="Asia/Dubai")
@@ -91,6 +118,8 @@ for k, v in res.items():
         if not v: bad.append(k + ":none")
         for c in v:
             if not c["inside"] or c["touch"] or c["lines"] > 2: bad.append(k + ":" + c["name"])
+    if k == "bell" and (v["after"] != v["before"] or v["otherTab"][1] != v["before"][1]): bad.append("bell-moved")
+    if k == "search24" and (not v["عبدالعزيز سحيم"]["all"] or not v["after-all"]["pick"] or v["after-all"]["rows"] == 0): bad.append("search24")
     if k.startswith("slot-"):
         if "كمّل" in v["later"][0] or "كمّل" in v["later"][4] or v["later"][3] != v["first"][3]: bad.append(k)
     if k.startswith("pray-"):
