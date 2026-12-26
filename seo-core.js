@@ -504,13 +504,27 @@
     const key = "sakina:seoAdhkar:" + location.pathname;
     let saved = {};
     try { const v = JSON.parse(localStorage.getItem(key) || "{}"); if (v.day === day || v.day === utcDay) saved = v.c || {}; } catch (e) {}
-    const save = () => { try { localStorage.setItem(key, JSON.stringify({ day, c: saved })); } catch (e) {} };
+    /* morning, evening, sleep and after-prayer share one progress store with the app, in both languages
+       (specialist review): the app's key for the prayer city's day; today's page counts join it once,
+       taking the larger count, never the sum */
+    const GROUP = { morning: "m", evening: "e", sleep: "sleep", "after-prayer": "prayer" }[(location.pathname.match(/^\/(?:en\/)?adhkar\/([a-z-]+)\/$/) || [])[1]] || "";
+    const cityDay = () => { let tz = null; try { tz = JSON.parse(localStorage.getItem("sakina:cityTz") || "null"); } catch (e) {}
+      if (tz) try { const p = {}; new Intl.DateTimeFormat("en-US", { timeZone: tz, year: "numeric", month: "numeric", day: "numeric" }).formatToParts(new Date()).forEach(x => { p[x.type] = x.value; }); if (p.year) return p.year + "-" + (+p.month) + "-" + (+p.day); } catch (e) {}
+      const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
+    const appKey = GROUP ? "sakina:adh:" + cityDay() + ":" + GROUP : "";
+    if (appKey) { try { const a = JSON.parse(localStorage.getItem(appKey) || "{}") || {}; Object.keys(saved).forEach(id => { a[id] = Math.max(a[id] || 0, saved[id] || 0); }); saved = a; localStorage.setItem(appKey, JSON.stringify(saved)); localStorage.removeItem(key); } catch (e) {} }
+    const save = () => { try { if (appKey) localStorage.setItem(appKey, JSON.stringify(saved)); else localStorage.setItem(key, JSON.stringify({ day, c: saved })); } catch (e) {} };
     /* Favourites: star any dhikr, then filter the page to favourites only.
        Stored on-device across pages (sakina:adhkarFav = ["<path>#<id>", …]). */
     let favs = [];
     try { favs = JSON.parse(localStorage.getItem("sakina:adhkarFav") || "[]"); if (!Array.isArray(favs)) favs = []; } catch (e) { favs = []; }
     const favKey = id => location.pathname + "#" + id;
-    const saveFavs = () => { try { localStorage.setItem("sakina:adhkarFav", JSON.stringify(favs)); } catch (e) {} };
+    /* the app's favourites (ids) count here too, and a star here is saved for the app as well */
+    let appFavs = []; try { appFavs = GROUP ? (JSON.parse(localStorage.getItem("sakina:adhFav") || "[]") || []) : []; } catch (e) { appFavs = []; }
+    if (GROUP) appFavs.forEach(id => { if (!favs.includes(favKey(id)) && document.getElementById(id)) favs.push(favKey(id)); });
+    const saveFavs = () => { try { localStorage.setItem("sakina:adhkarFav", JSON.stringify(favs));
+      if (GROUP) { const mine = favs.filter(k => k.startsWith(location.pathname + "#")).map(k => k.split("#")[1]);
+        const ids = boxes.map(b => b.id); appFavs = appFavs.filter(id => !ids.includes(id)).concat(mine); localStorage.setItem("sakina:adhFav", JSON.stringify(appFavs)); } } catch (e) {} };
     let favOnly = false;
     const top = document.createElement("div");
     top.className = "adhkar-progress"; top.setAttribute("aria-live", "polite");

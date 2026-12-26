@@ -94,7 +94,11 @@ const sortKey = name => tight(name).replace(/^ال/, "");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const debounce = (f, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => f(...a), ms); }; };
 const idle = f => ("requestIdleCallback" in window ? requestIdleCallback(f, { timeout: 2500 }) : setTimeout(f, 800));
-const todayKey = () => { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
+/* the day follows the prayer city's time zone when one is saved, so counters start again at the city's
+   midnight (specialist review); seo-core.js uses the same rule for the adhkar pages */
+const todayKey = () => { const d = new Date(); let tz = null; try { tz = JSON.parse(localStorage.getItem("sakina:cityTz") || "null"); } catch (e) {}
+  if (tz) try { const p = {}; new Intl.DateTimeFormat("en-US", { timeZone: tz, year: "numeric", month: "numeric", day: "numeric" }).formatToParts(d).forEach(x => { p[x.type] = x.value; }); if (p.year) return p.year + "-" + (+p.month) + "-" + (+p.day); } catch (e) {}
+  return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
 let toastT;
 function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2400); }
 
@@ -2201,8 +2205,28 @@ function setPeriod(p) {
   renderAdhkar();
 }
 let adhFavOnly = false;
-const adhFavs = () => store.get("adhFav", []);
+/* one favourites list for the app and the adhkar pages, Arabic and English (specialist review): the app keeps
+   ids in sakina:adhFav, the pages keep "path#id" in sakina:adhkarFav; both are read and both are written */
+const ADH_PAGE = { m: "/adhkar/morning/", e: "/adhkar/evening/", sleep: "/adhkar/sleep/", prayer: "/adhkar/after-prayer/" };
+const ADH_PAGE_RE = /^\/(?:en\/)?adhkar\/(morning|evening|sleep|after-prayer)\/#(.+)$/;
+const pageFavs = () => { try { const v = JSON.parse(localStorage.getItem("sakina:adhkarFav") || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
+const adhFavs = () => [...new Set([...store.get("adhFav", []), ...pageFavs().map(x => (x.match(ADH_PAGE_RE) || [])[2]).filter(Boolean)])];
+const setAdhFav = (id, on) => {
+  const own = store.get("adhFav", []).filter(x => x !== id); if (on) own.push(id); store.set("adhFav", own);
+  const pf = pageFavs().filter(x => (x.match(ADH_PAGE_RE) || [])[2] !== id); if (on && ADH_PAGE[period]) pf.push(ADH_PAGE[period] + "#" + id);
+  try { localStorage.setItem("sakina:adhkarFav", JSON.stringify(pf)); } catch (e) {} };
+/* counts made on the adhkar page today (older pages kept their own key) join the app's, never added twice */
+const mergePageCounts = () => { if (!ADH_PAGE[period]) return; const st = store.get(adhKey(), {}); let changed = false;
+  [ADH_PAGE[period], "/en" + ADH_PAGE[period]].forEach(path => { try { const v = JSON.parse(localStorage.getItem("sakina:seoAdhkar:" + path) || "null");
+    if (!v || !v.c) return; const d = new Date(), pad = n => String(n).padStart(2, "0");
+    if (![d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + d.getDate(), d.toISOString().slice(0, 10)].includes(v.day)) return;
+    Object.keys(v.c).forEach(id => { if ((v.c[id] || 0) > (st[id] || 0)) { st[id] = v.c[id]; changed = true; } }); } catch (e) {} });
+  if (changed) store.set(adhKey(), st); };
+/* a page left open across midnight starts the new day's counters on its own (specialist review) */
+{ let adhDay = todayKey(); const roll = () => { const k = todayKey(); if (k === adhDay) return; adhDay = k; const v = $("#v-adhkar"); if (v && !v.hidden) renderAdhkar(); };
+  setInterval(roll, 60000); document.addEventListener("visibilitychange", () => { if (!document.hidden) roll(); }); }
 function renderAdhkar() {
+  mergePageCounts();
   const st = store.get(adhKey(), {}), favs = adhFavs();
   /* starred adhkar come first (Dec 23), the rest keep their order */
   const items = adhItems().filter(d => !adhFavOnly || favs.includes(d.id)).map((d, i) => [d, i]).sort((x, y) => (favs.includes(y[0].id) - favs.includes(x[0].id)) || x[1] - y[1]).map(x => x[0]);
@@ -2265,9 +2289,8 @@ async function shareAdhRecording() {
 if ($("#adhRecShare")) $("#adhRecShare").onclick = shareAdhRecording;
 $("#adhList").onclick = e => {
   const fv = e.target.closest("[data-dfav]");
-  if (fv) { const favs = adhFavs(), i = favs.indexOf(fv.dataset.dfav);
-    if (i >= 0) favs.splice(i, 1); else favs.push(fv.dataset.dfav);
-    store.set("adhFav", favs); track("adhkar_fav_toggle", { on: i < 0 });
+  if (fv) { const i = adhFavs().indexOf(fv.dataset.dfav);
+    setAdhFav(fv.dataset.dfav, i < 0); track("adhkar_fav_toggle", { on: i < 0 });
     if (adhFavOnly) renderAdhkar(); else fv.setAttribute("aria-pressed", i < 0);
     return; }
   const sh = e.target.closest("[data-dshare]"); if (sh) { shareDhikr(sh.dataset.dshare); return; }

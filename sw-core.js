@@ -1,5 +1,5 @@
 // Sakina Quran service worker: app shell, Web Push and reminder checks.
-const V = "sakina-204a9528";
+const V = "sakina-92fafcfb";
 // Runtime and font caches keep their names across releases so a deploy does not wipe them.
 const RT = "sakina-rt";
 const RT_MAX = 150;
@@ -18,14 +18,14 @@ const SHELL = [
   "/seo.bundle.css?v=c09551d1",
   "/ui-part2.css?v=37ca1d2b",
   "/data.js?v=6f34d5f1",
-  "/app.js?v=f631631d",
-  "/app-core.js?v=6f890918",
-  "/app-loader.js?v=4f0de0f1",
-  "/seo.js?v=c534ab2d",
-  "/seo-core.js?v=548b5258",
+  "/app.js?v=3f4207e4",
+  "/app-core.js?v=f7d9bbc2",
+  "/app-loader.js?v=bf29f728",
+  "/seo.js?v=cc90afe8",
+  "/seo-core.js?v=00861f11",
   "/analytics.js?v=4175447a", "/appearance.js?v=96486945",
   "/pwa.js?v=9d835665",
-  "/reminders.js?v=ea31d00f",
+  "/reminders.js?v=68b46a41",
   "/push-config.js?v=15781e39",
   "/fonts/readex-pro-400-arabic.woff2?v=60d93182",
   "/fonts/aref-ruqaa-700-arabic-subset.woff2?v=e5b682b4",
@@ -437,7 +437,8 @@ async function markReminderFired(id, state) {
 }
 async function showReminder(event) {
   const state = await reminderState();
-  if (state.fired[event.id]) return { shown: false };
+  if (state.fired[event.id]) return { shown: false, skipped: true };
+  if (event.prayerAt) { const r = prayerTextNow(event, Date.now(), event.lang === "en"); if (!r) return { shown: false, skipped: true }; event = r; }
   const result = await calmShow(event.title, {
     body: event.body,
     icon: "/icon-192.png",
@@ -524,8 +525,8 @@ async function checkRemindersNow() {
       url: en ? "/en/weekly-wird/" : "/weekly-wird/", tag: `sakina-wird-${day}`, rank: 4, lang: en ? "en" : "ar" });
   }
   for (const reminder of events) {
-    if (reminder.prayerAt) { const r = prayerTextNow(reminder, now, en); if (r) await showReminder(r); continue; }
-    if (now >= reminder.at && now - reminder.at <= grace) await showReminder(reminder);
+    try { if (reminder.prayerAt) { if (now >= reminder.at) await showReminder(reminder); continue; }
+    if (now >= reminder.at && now - reminder.at <= grace) await showReminder(reminder); } catch (e) { /* one failed show never stops the others; it is not marked as sent */ }
   }
 }
 

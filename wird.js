@@ -78,8 +78,7 @@
     _now.setHours(0, 0, 0, 0);
     var _weeks = Math.floor((_now - _ws) / 604800000);
     if (_weeks >= 1 && !isNaN(_ws)) {
-      var _total = planPages(wird.kind);
-      if (_total) wird.startPage = ((wird.startPage - 1 + _total * _weeks) % 604) + 1;
+      for (var _w = 0; _w < _weeks; _w++) { var _total = weekTotal(); if (!_total) break; wird.startPage = ((wird.startPage - 1 + _total) % 604) + 1; }
       _ws.setDate(_ws.getDate() + _weeks * 7);
       wird.weekStart = dstr(_ws); wird.done = {};
       save(wird);
@@ -113,10 +112,22 @@
     for (var i = 0; i < PLANS.length; i++) if (PLANS[i][0] === kind) return PLANS[i][1];
     return kind;
   }
+  /* juz plans follow the real juz boundaries of the Madinah mushaf (each juz starts at the top of its
+     page in JUZ_PAGE), not a fixed 20 pages, so a week ends exactly where a juz ends (specialist review) */
+  var JUZ_N = { juz1: 1, juz3: 3, juz7: 7 };
+  function weekTotal(w) {
+    w = w || wird;
+    var n = JUZ_N[w.kind]; if (!n) return planPages(w.kind);
+    var j = 0; for (var k = 0; k < 30; k++) if (JUZ_PAGE[k] <= w.startPage) j = k;
+    var endJ = j + n, end = endJ < 30 ? JUZ_PAGE[endJ] - 1 : 604;
+    var total = end - w.startPage + 1;
+    if (endJ > 30) total += JUZ_PAGE[endJ - 30] - 1;
+    return total;
+  }
   // 7 daily portions starting at wird.weekStart (a date string)
   function portions() {
     var out = [], start = parseDay(wird.weekStart);
-    var total = planPages(wird.kind), per = Math.ceil(total / 7);
+    var total = weekTotal(), per = Math.ceil(total / 7);
     for (var i = 0; i < 7; i++) {
       var d = new Date(start); d.setDate(d.getDate() + i);
       if (wird.kind === "surahs") {
@@ -204,6 +215,12 @@
   function portionHtml(p) {
     if (p.surah) {
       var href = (EN ? "/en/surahs/" : "/surahs/") + p.surah[0] + "/";
+      if (p.surah[0] === "al-ikhlas") {
+        var base = EN ? "/en/surahs/" : "/surahs/";
+        return "<strong>" + esc(EN ? p.surah[2] : p.surah[1]) + "</strong> · " +
+          [["al-ikhlas", "الإخلاص", "Al-Ikhlas"], ["al-falaq", "الفلق", "Al-Falaq"], ["an-nas", "الناس", "An-Nas"]]
+            .map(function (x) { return '<a href="' + base + x[0] + '/">' + esc(EN ? x[2] : x[1]) + "</a>"; }).join(" · ");
+      }
       return "<strong>" + esc(EN ? p.surah[2] : p.surah[1]) + '</strong> · <a href="' +
         href + '">' + T.readSurah + "</a>";
     }
@@ -273,7 +290,7 @@
       document.getElementById("wirdCounterN").textContent = "0";
     });
     document.getElementById("wirdNew").addEventListener("click", function () {
-      var total = planPages(wird.kind);
+      var total = weekTotal();
       if (total) wird.startPage = ((wird.startPage - 1 + total) % 604) + 1;
       wird.weekStart = today; wird.done = {};
       save(wird); renderWeek();
