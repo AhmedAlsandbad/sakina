@@ -1,0 +1,900 @@
+{
+ "d_adhkar_morning_.json": {
+  "performance": 97,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 100,
+  "LCP": "1.0\u00a0s",
+  "LCPms": 1042,
+  "FCPms": 882,
+  "CLS": "0.049",
+  "TBT": "0\u00a0ms",
+  "error": "",
+  "failing": [
+   "label-content-name-mismatch",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<p class=\"quran\">",
+   ""
+  ],
+  "shifts": [
+   [
+    "<section class=\"box\" id=\"kursi\">",
+    0.046
+   ],
+   [
+    "<input type=\"range\" step=\"any\" pseudo=\"-webkit-media-controls-timeline\" max=\"NaN\" min=\"0\" aria-label=\"audio time scrubber\" aria-valuetext=\"e",
+    0.002
+   ],
+   [
+    "<p class=\"quran\">",
+    0.001
+   ]
+  ],
+  "bootup": [
+   [
+    "http://127.0.0.1:8000/adhkar/morning/",
+    149
+   ],
+   [
+    "Unattributable",
+    51
+   ]
+  ],
+  "blocking": [
+   "http://127.0.0.1:8000/ui-part2.css?v=c7703ca5",
+   "http://127.0.0.1:8000/seo.bundle.css?v=5eb6e992"
+  ],
+  "a11y": {
+   "label-content-name-mismatch": [
+    "<a class=\"icon-btn lang-switch\" href=\"/en/adhkar/morning/\" hreflang=\"en\" lang=\"en\" aria-label=\"English version\" style=\"f",
+    "<button type=\"button\" class=\"sp-repeat\" aria-pressed=\"false\" aria-label=\"\u062a\u0643\u0631\u0627\u0631 \u0627\u0644\u0623\u0630\u0643\u0627\u0631\">"
+   ]
+  }
+ },
+ "d_radio_.json": {
+  "performance": 99,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 100,
+  "LCP": "0.9\u00a0s",
+  "LCPms": 883,
+  "FCPms": 723,
+  "CLS": "0.009",
+  "TBT": "0\u00a0ms",
+  "error": "",
+  "failing": [
+   "label-content-name-mismatch",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<p>",
+   ""
+  ],
+  "shifts": [
+   [
+    "<div class=\"grid\">",
+    0.009
+   ]
+  ],
+  "bootup": [
+   [
+    "http://127.0.0.1:8000/radio/",
+    121
+   ],
+   [
+    "Unattributable",
+    66
+   ]
+  ],
+  "blocking": [
+   "http://127.0.0.1:8000/ui-part2.css?v=c7703ca5",
+   "http://127.0.0.1:8000/seo.bundle.css?v=5eb6e992"
+  ],
+  "a11y": {
+   "label-content-name-mismatch": [
+    "<a class=\"icon-btn lang-switch\" href=\"/en/radio/\" hreflang=\"en\" lang=\"en\" aria-label=\"English version\" style=\"font:600 1"
+   ]
+  }
+ },
+ "d_surahs_al_kahf_.json": {
+  "performance": 96,
+  "accessibility": 95,
+  "best-practices": 100,
+  "seo": 100,
+  "LCP": "1.1\u00a0s",
+  "LCPms": 1082,
+  "FCPms": 882,
+  "CLS": "0.051",
+  "TBT": "80\u00a0ms",
+  "error": "",
+  "failing": [
+   "max-potential-fid",
+   "color-contrast",
+   "label-content-name-mismatch",
+   "forced-reflow-insight",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<p>",
+   ""
+  ],
+  "shifts": [
+   [
+    "<section class=\"box\" id=\"listen\">",
+    0.026
+   ],
+   [
+    "<div class=\"card\">",
+    0.025
+   ]
+  ],
+  "bootup": [
+   [
+    "http://127.0.0.1:8000/surah-listen.js?v=65a23a49",
+    309
+   ],
+   [
+    "http://127.0.0.1:8000/surahs/al-kahf/",
+    294
+   ],
+   [
+    "Unattributable",
+    53
+   ]
+  ],
+  "blocking": [
+   "http://127.0.0.1:8000/ui-part2.css?v=c7703ca5",
+   "http://127.0.0.1:8000/seo.bundle.css?v=5eb6e992"
+  ],
+  "a11y": {
+   "label-content-name-mismatch": [
+    "<a class=\"icon-btn lang-switch\" href=\"/en/surahs/al-kahf/\" hreflang=\"en\" lang=\"en\" aria-label=\"English version\" style=\"f",
+    "<button type=\"button\" data-size=\"-1\" aria-label=\"\u062a\u0635\u063a\u064a\u0631 \u0627\u0644\u062e\u0637\">",
+    "<button type=\"button\" data-size=\"1\" aria-label=\"\u062a\u0643\u0628\u064a\u0631 \u0627\u0644\u062e\u0637\">"
+   ],
+   "color-contrast": [
+    "<b>",
+    "<b>",
+    "<b>",
+    "<b>"
+   ]
+  }
+ },
+ "dhome.json": {
+  "performance": 97,
+  "accessibility": 96,
+  "best-practices": 96,
+  "seo": 100,
+  "LCP": "0.8\u00a0s",
+  "LCPms": 787,
+  "FCPms": 565,
+  "CLS": "0.014",
+  "TBT": "20\u00a0ms",
+  "error": "",
+  "failing": [
+   "speed-index",
+   "errors-in-console",
+   "aria-hidden-focus",
+   "label-content-name-mismatch",
+   "forced-reflow-insight",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<h2 class=\"scene-title reveal\">",
+   ""
+  ],
+  "shifts": [
+   [
+    "<div class=\"dock\" id=\"dock\">",
+    0.01
+   ],
+   [
+    "<div class=\"scene-body\">",
+    0.004
+   ]
+  ],
+  "bootup": [
+   [
+    "http://127.0.0.1:8000/",
+    771
+   ],
+   [
+    "http://127.0.0.1:8000/scene-alive.js?v=941c9d0c",
+    367
+   ],
+   [
+    "http://127.0.0.1:8000/motion.js?v=734dca9a",
+    247
+   ],
+   [
+    "http://127.0.0.1:8000/app-core.js?v=00d9f305",
+    141
+   ],
+   [
+    "Unattributable",
+    121
+   ],
+   [
+    "http://127.0.0.1:8000/home-hub.js?v=48e2525a",
+    62
+   ]
+  ],
+  "blocking": [],
+  "a11y": {
+   "aria-hidden-focus": [
+    "<div class=\"tuner tick sk-off\" id=\"tuner\" aria-hidden=\"true\" tabindex=\"0\" role=\"slider\" aria-label=\"\u0627\u062e\u062a\u0627\u0631 \u0627\u0644\u0645\u062d\u0637\u0629\" aria-v"
+   ],
+   "label-content-name-mismatch": [
+    "<a class=\"icon-btn lang-switch\" href=\"/en/\" hreflang=\"en\" lang=\"en\" aria-label=\"English version\" style=\"font:600 13px sy",
+    "<a class=\"hub-prayers\" id=\"hubPrayers\" href=\"#prayer\" aria-label=\"\u0635\u0644\u0627\u0629 \u0627\u0644\u0638\u0647\u0631 \u0628\u0639\u062f \u0664 \u0633 \u0648\u0661\u0664 \u062f\u060c \u0627\u0644\u0633\u0627\u0639\u0629 \u0661\u0662:\u0662\u0663 \u0645\" data-now=\"48"
+   ]
+  }
+ },
+ "m_adhkar_morning_.json": {
+  "performance": 85,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 100,
+  "LCP": "3.7\u00a0s",
+  "LCPms": 3689,
+  "FCPms": 2707,
+  "CLS": "0.049",
+  "TBT": "0\u00a0ms",
+  "error": "",
+  "failing": [
+   "first-contentful-paint",
+   "largest-contentful-paint",
+   "interactive",
+   "label-content-name-mismatch",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<p>",
+   ""
+  ],
+  "shifts": [
+   [
+    "<p class=\"muted\">",
+    0.034
+   ],
+   [
+    "<p class=\"muted\">",
+    0.01
+   ],
+   [
+    "<div pseudo=\"-internal-media-controls-segmented-track\" id=\"track\">",
+    0.005
+   ]
+  ],
+  "bootup": [
+   [
+    "http://127.0.0.1:8001/adhkar/morning/",
+    596
+   ],
+   [
+    "Unattributable",
+    219
+   ],
+   [
+    "http://127.0.0.1:8001/seo-core.js?v=53841a35",
+    102
+   ],
+   [
+    "http://127.0.0.1:8001/reminders.js?v=72c7dd6a",
+    52
+   ]
+  ],
+  "blocking": [
+   "http://127.0.0.1:8001/ui-part2.css?v=c7703ca5",
+   "http://127.0.0.1:8001/seo.bundle.css?v=5eb6e992"
+  ],
+  "a11y": {
+   "label-content-name-mismatch": [
+    "<a class=\"icon-btn lang-switch\" href=\"/en/adhkar/morning/\" hreflang=\"en\" lang=\"en\" aria-label=\"English version\" style=\"f"
+   ]
+  }
+ },
+ "m_radio_.json": {
+  "performance": 94,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 100,
+  "LCP": "2.9\u00a0s",
+  "LCPms": 2857,
+  "FCPms": 1805,
+  "CLS": "0",
+  "TBT": "0\u00a0ms",
+  "error": "",
+  "failing": [
+   "first-contentful-paint",
+   "largest-contentful-paint",
+   "label-content-name-mismatch",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<p>",
+   ""
+  ],
+  "shifts": [],
+  "bootup": [
+   [
+    "http://127.0.0.1:8001/radio/",
+    469
+   ],
+   [
+    "Unattributable",
+    232
+   ],
+   [
+    "http://127.0.0.1:8001/reminders.js?v=72c7dd6a",
+    56
+   ]
+  ],
+  "blocking": [
+   "http://127.0.0.1:8001/ui-part2.css?v=c7703ca5",
+   "http://127.0.0.1:8001/seo.bundle.css?v=5eb6e992"
+  ],
+  "a11y": {
+   "label-content-name-mismatch": [
+    "<a class=\"icon-btn lang-switch\" href=\"/en/radio/\" hreflang=\"en\" lang=\"en\" aria-label=\"English version\" style=\"font:600 1"
+   ]
+  }
+ },
+ "m_surahs_al_kahf_.json": {
+  "performance": 78,
+  "accessibility": 95,
+  "best-practices": 100,
+  "seo": 100,
+  "LCP": "3.2\u00a0s",
+  "LCPms": 3235,
+  "FCPms": 2406,
+  "CLS": "0.007",
+  "TBT": "450\u00a0ms",
+  "error": "",
+  "failing": [
+   "first-contentful-paint",
+   "largest-contentful-paint",
+   "total-blocking-time",
+   "max-potential-fid",
+   "interactive",
+   "color-contrast",
+   "label-content-name-mismatch",
+   "forced-reflow-insight",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<p>",
+   ""
+  ],
+  "shifts": [
+   [
+    "<div pseudo=\"-internal-media-controls-segmented-track\" id=\"track\">",
+    0.005
+   ],
+   [
+    "<div class=\"card\">",
+    0.002
+   ]
+  ],
+  "bootup": [
+   [
+    "http://127.0.0.1:8001/surah-listen.js?v=65a23a49",
+    1291
+   ],
+   [
+    "http://127.0.0.1:8001/surahs/al-kahf/",
+    1146
+   ],
+   [
+    "Unattributable",
+    230
+   ],
+   [
+    "http://127.0.0.1:8001/seo-core.js?v=53841a35",
+    100
+   ],
+   [
+    "http://127.0.0.1:8001/reminders.js?v=72c7dd6a",
+    51
+   ]
+  ],
+  "blocking": [
+   "http://127.0.0.1:8001/ui-part2.css?v=c7703ca5",
+   "http://127.0.0.1:8001/seo.bundle.css?v=5eb6e992"
+  ],
+  "a11y": {
+   "label-content-name-mismatch": [
+    "<a class=\"icon-btn lang-switch\" href=\"/en/surahs/al-kahf/\" hreflang=\"en\" lang=\"en\" aria-label=\"English version\" style=\"f",
+    "<button type=\"button\" data-size=\"-1\" aria-label=\"\u062a\u0635\u063a\u064a\u0631 \u0627\u0644\u062e\u0637\">"
+   ],
+   "color-contrast": [
+    "<b>",
+    "<b>",
+    "<b>",
+    "<b>"
+   ]
+  }
+ },
+ "mhome.json": {
+  "performance": 62,
+  "accessibility": 96,
+  "best-practices": 96,
+  "seo": 100,
+  "LCP": "3.1\u00a0s",
+  "LCPms": 3101,
+  "FCPms": 1817,
+  "CLS": "0.178",
+  "TBT": "850\u00a0ms",
+  "error": "",
+  "failing": [
+   "first-contentful-paint",
+   "largest-contentful-paint",
+   "speed-index",
+   "total-blocking-time",
+   "max-potential-fid",
+   "cumulative-layout-shift",
+   "errors-in-console",
+   "interactive",
+   "aria-hidden-focus",
+   "label-content-name-mismatch",
+   "cls-culprits-insight",
+   "forced-reflow-insight",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<h2 class=\"scene-title reveal\">",
+   ""
+  ],
+  "shifts": [
+   [
+    "<div class=\"scene arc-fit has-land tb-away sc-sunup\" id=\"hubScene\" data-sky=\"fajr\" data-hk=\"isha\" data-alive=\"1\" style=\"--hd: 32px; --sx: 15",
+    0.17
+   ],
+   [
+    "<div class=\"scene-acts\">",
+    0.008
+   ],
+   [
+    "<div class=\"hd\">",
+    0.0
+   ],
+   [
+    "<span>",
+    0.0
+   ]
+  ],
+  "bootup": [
+   [
+    "http://127.0.0.1:8001/",
+    4639
+   ],
+   [
+    "http://127.0.0.1:8001/scene-alive.js?v=941c9d0c",
+    1419
+   ],
+   [
+    "http://127.0.0.1:8001/motion.js?v=734dca9a",
+    998
+   ],
+   [
+    "http://127.0.0.1:8001/app-core.js?v=00d9f305",
+    620
+   ],
+   [
+    "Unattributable",
+    465
+   ],
+   [
+    "http://127.0.0.1:8001/season.js?v=063a1d01",
+    260
+   ]
+  ],
+  "blocking": [],
+  "a11y": {
+   "aria-hidden-focus": [
+    "<div class=\"tuner sk-off tick\" id=\"tuner\" aria-hidden=\"true\" tabindex=\"0\" role=\"slider\" aria-label=\"\u0627\u062e\u062a\u0627\u0631 \u0627\u0644\u0645\u062d\u0637\u0629\" aria-v"
+   ],
+   "label-content-name-mismatch": [
+    "<a class=\"icon-btn lang-switch\" href=\"/en/\" hreflang=\"en\" lang=\"en\" aria-label=\"English version\" style=\"font:600 13px sy",
+    "<a class=\"hub-prayers\" id=\"hubPrayers\" href=\"#prayer\" aria-label=\"\u0635\u0644\u0627\u0629 \u0627\u0644\u0638\u0647\u0631 \u0628\u0639\u062f \u0664 \u0633 \u0648\u0661\u0664 \u062f\u060c \u0627\u0644\u0633\u0627\u0639\u0629 \u0661\u0662:\u0662\u0663 \u0645\" data-now=\"48"
+   ]
+  }
+ },
+ "mhome_dt1.json": {
+  "performance": 59,
+  "LCP": "1.0\u00a0s",
+  "LCPms": 1029,
+  "FCPms": 1029,
+  "CLS": "0.169",
+  "TBT": "3,250\u00a0ms",
+  "error": "",
+  "failing": [
+   "speed-index",
+   "total-blocking-time",
+   "max-potential-fid",
+   "cumulative-layout-shift",
+   "interactive",
+   "cls-culprits-insight",
+   "forced-reflow-insight",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<h2 class=\"scene-title reveal\">",
+   ""
+  ],
+  "shifts": [
+   [
+    "<div class=\"scene arc-fit has-land tb-away sc-sunup\" id=\"hubScene\" data-sky=\"fajr\" data-hk=\"isha\" data-alive=\"1\" style=\"--hd: 32px; --sx: 15",
+    0.169
+   ],
+   [
+    "<div class=\"niche sk-off\" id=\"hero\">",
+    0.016
+   ],
+   [
+    "<div class=\"hub-hello hub-find\">",
+    0.009
+   ],
+   [
+    "<div class=\"scene-acts\">",
+    0.008
+   ],
+   [
+    "<span class=\"hp\" data-p=\"Asr\" data-t=\"15:17\">",
+    0.004
+   ],
+   [
+    "",
+    0.002
+   ]
+  ],
+  "bootup": [
+   [
+    "http://127.0.0.1:8001/",
+    13321
+   ],
+   [
+    "http://127.0.0.1:8001/scene-alive.js?v=941c9d0c",
+    1311
+   ],
+   [
+    "http://127.0.0.1:8001/motion.js?v=734dca9a",
+    898
+   ],
+   [
+    "Unattributable",
+    739
+   ],
+   [
+    "http://127.0.0.1:8001/app-core.js?v=00d9f305",
+    386
+   ],
+   [
+    "http://127.0.0.1:8001/home-hub.js?v=48e2525a",
+    257
+   ]
+  ],
+  "blocking": [],
+  "a11y": {}
+ },
+ "mhome_dt2.json": {
+  "performance": 59,
+  "LCP": "1.0\u00a0s",
+  "LCPms": 1025,
+  "FCPms": 1025,
+  "CLS": "0.169",
+  "TBT": "3,550\u00a0ms",
+  "error": "",
+  "failing": [
+   "speed-index",
+   "total-blocking-time",
+   "max-potential-fid",
+   "cumulative-layout-shift",
+   "interactive",
+   "cls-culprits-insight",
+   "forced-reflow-insight",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<h2 class=\"scene-title reveal\">",
+   ""
+  ],
+  "shifts": [
+   [
+    "<div class=\"scene arc-fit has-land tb-away sc-sunup\" id=\"hubScene\" data-sky=\"fajr\" data-hk=\"isha\" data-alive=\"1\" style=\"--hd: 32px; --sx: 15",
+    0.169
+   ],
+   [
+    "<div class=\"niche sk-off\" id=\"hero\">",
+    0.016
+   ],
+   [
+    "<div class=\"hub-hello hub-find\">",
+    0.009
+   ],
+   [
+    "<div class=\"scene-acts\">",
+    0.008
+   ],
+   [
+    "<span class=\"hp\" data-p=\"Asr\" data-t=\"15:17\">",
+    0.004
+   ],
+   [
+    "",
+    0.002
+   ]
+  ],
+  "bootup": [
+   [
+    "http://127.0.0.1:8001/",
+    13317
+   ],
+   [
+    "http://127.0.0.1:8001/scene-alive.js?v=941c9d0c",
+    1303
+   ],
+   [
+    "http://127.0.0.1:8001/home-hub.js?v=48e2525a",
+    912
+   ],
+   [
+    "Unattributable",
+    787
+   ],
+   [
+    "http://127.0.0.1:8001/motion.js?v=734dca9a",
+    688
+   ],
+   [
+    "http://127.0.0.1:8001/app-core.js?v=00d9f305",
+    395
+   ]
+  ],
+  "blocking": [],
+  "a11y": {}
+ },
+ "mhome_dt3.json": {
+  "performance": 59,
+  "LCP": "1.0\u00a0s",
+  "LCPms": 1018,
+  "FCPms": 1018,
+  "CLS": "0.169",
+  "TBT": "3,250\u00a0ms",
+  "error": "",
+  "failing": [
+   "speed-index",
+   "total-blocking-time",
+   "max-potential-fid",
+   "cumulative-layout-shift",
+   "interactive",
+   "cls-culprits-insight",
+   "forced-reflow-insight",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<h2 class=\"scene-title reveal\">",
+   ""
+  ],
+  "shifts": [
+   [
+    "<div class=\"scene arc-fit has-land tb-away sc-sunup\" id=\"hubScene\" data-sky=\"fajr\" data-hk=\"isha\" data-alive=\"1\" style=\"--hd: 32px; --sx: 15",
+    0.169
+   ],
+   [
+    "<div class=\"niche sk-off\" id=\"hero\">",
+    0.016
+   ],
+   [
+    "<div class=\"hub-hello hub-find\">",
+    0.009
+   ],
+   [
+    "<div class=\"scene-acts\">",
+    0.008
+   ],
+   [
+    "<span class=\"hp\" data-p=\"Asr\" data-t=\"15:17\">",
+    0.004
+   ],
+   [
+    "",
+    0.002
+   ]
+  ],
+  "bootup": [
+   [
+    "http://127.0.0.1:8001/",
+    12627
+   ],
+   [
+    "http://127.0.0.1:8001/scene-alive.js?v=941c9d0c",
+    1517
+   ],
+   [
+    "http://127.0.0.1:8001/home-hub.js?v=48e2525a",
+    782
+   ],
+   [
+    "Unattributable",
+    776
+   ],
+   [
+    "http://127.0.0.1:8001/motion.js?v=734dca9a",
+    421
+   ],
+   [
+    "http://127.0.0.1:8001/app-core.js?v=00d9f305",
+    417
+   ]
+  ],
+  "blocking": [],
+  "a11y": {}
+ },
+ "mhome_r2.json": {
+  "performance": 73,
+  "accessibility": 96,
+  "best-practices": 96,
+  "seo": 100,
+  "LCP": "3.1\u00a0s",
+  "LCPms": 3091,
+  "FCPms": 1811,
+  "CLS": "0.008",
+  "TBT": "740\u00a0ms",
+  "error": "",
+  "failing": [
+   "first-contentful-paint",
+   "largest-contentful-paint",
+   "speed-index",
+   "total-blocking-time",
+   "max-potential-fid",
+   "errors-in-console",
+   "interactive",
+   "aria-hidden-focus",
+   "label-content-name-mismatch",
+   "forced-reflow-insight",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<h2 class=\"scene-title reveal\">",
+   ""
+  ],
+  "shifts": [
+   [
+    "<div class=\"scene-acts\">",
+    0.008
+   ],
+   [
+    "<div class=\"hd\">",
+    0.0
+   ],
+   [
+    "<span>",
+    0.0
+   ]
+  ],
+  "bootup": [
+   [
+    "http://127.0.0.1:8001/",
+    4012
+   ],
+   [
+    "http://127.0.0.1:8001/scene-alive.js?v=941c9d0c",
+    1222
+   ],
+   [
+    "http://127.0.0.1:8001/app-core.js?v=00d9f305",
+    885
+   ],
+   [
+    "Unattributable",
+    454
+   ],
+   [
+    "http://127.0.0.1:8001/motion.js?v=734dca9a",
+    434
+   ],
+   [
+    "http://127.0.0.1:8001/home-hub.js?v=48e2525a",
+    238
+   ]
+  ],
+  "blocking": [],
+  "a11y": {
+   "aria-hidden-focus": [
+    "<div class=\"tuner sk-off tick\" id=\"tuner\" aria-hidden=\"true\" tabindex=\"0\" role=\"slider\" aria-label=\"\u0627\u062e\u062a\u0627\u0631 \u0627\u0644\u0645\u062d\u0637\u0629\" aria-v"
+   ],
+   "label-content-name-mismatch": [
+    "<a class=\"icon-btn lang-switch\" href=\"/en/\" hreflang=\"en\" lang=\"en\" aria-label=\"English version\" style=\"font:600 13px sy",
+    "<a class=\"hub-prayers\" id=\"hubPrayers\" href=\"#prayer\" aria-label=\"\u0635\u0644\u0627\u0629 \u0627\u0644\u0638\u0647\u0631 \u0628\u0639\u062f \u0664 \u0633 \u0648\u0661\u0660 \u062f\u060c \u0627\u0644\u0633\u0627\u0639\u0629 \u0661\u0662:\u0662\u0663 \u0645\" data-now=\"49"
+   ]
+  }
+ },
+ "mhome_r3.json": {
+  "performance": 66,
+  "accessibility": 96,
+  "best-practices": 96,
+  "seo": 100,
+  "LCP": "3.1\u00a0s",
+  "LCPms": 3093,
+  "FCPms": 1812,
+  "CLS": "0.178",
+  "TBT": "650\u00a0ms",
+  "error": "",
+  "failing": [
+   "first-contentful-paint",
+   "largest-contentful-paint",
+   "speed-index",
+   "total-blocking-time",
+   "max-potential-fid",
+   "cumulative-layout-shift",
+   "errors-in-console",
+   "interactive",
+   "aria-hidden-focus",
+   "label-content-name-mismatch",
+   "cls-culprits-insight",
+   "forced-reflow-insight",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<h2 class=\"scene-title reveal\">",
+   ""
+  ],
+  "shifts": [
+   [
+    "<div class=\"scene arc-fit has-land tb-away sc-sunup\" id=\"hubScene\" data-sky=\"fajr\" data-hk=\"isha\" data-alive=\"1\" style=\"--hd: 32px; --sx: 15",
+    0.17
+   ],
+   [
+    "<div class=\"scene-acts\">",
+    0.008
+   ],
+   [
+    "<div class=\"hd\">",
+    0.0
+   ],
+   [
+    "<span>",
+    0.0
+   ]
+  ],
+  "bootup": [
+   [
+    "http://127.0.0.1:8001/",
+    4794
+   ],
+   [
+    "http://127.0.0.1:8001/scene-alive.js?v=941c9d0c",
+    1216
+   ],
+   [
+    "http://127.0.0.1:8001/app-core.js?v=00d9f305",
+    849
+   ],
+   [
+    "http://127.0.0.1:8001/motion.js?v=734dca9a",
+    680
+   ],
+   [
+    "Unattributable",
+    453
+   ],
+   [
+    "http://127.0.0.1:8001/home-hub.js?v=48e2525a",
+    315
+   ]
+  ],
+  "blocking": [],
+  "a11y": {
+   "aria-hidden-focus": [
+    "<div class=\"tuner sk-off tick\" id=\"tuner\" aria-hidden=\"true\" tabindex=\"0\" role=\"slider\" aria-label=\"\u0627\u062e\u062a\u0627\u0631 \u0627\u0644\u0645\u062d\u0637\u0629\" aria-v"
+   ],
+   "label-content-name-mismatch": [
+    "<a class=\"icon-btn lang-switch\" href=\"/en/\" hreflang=\"en\" lang=\"en\" aria-label=\"English version\" style=\"font:600 13px sy",
+    "<a class=\"hub-prayers\" id=\"hubPrayers\" href=\"#prayer\" aria-label=\"\u0635\u0644\u0627\u0629 \u0627\u0644\u0638\u0647\u0631 \u0628\u0639\u062f \u0664 \u0633 \u0648\u0661\u0660 \u062f\u060c \u0627\u0644\u0633\u0627\u0639\u0629 \u0661\u0662:\u0662\u0663 \u0645\" data-now=\"49"
+   ]
+  }
+ }
+}

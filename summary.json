@@ -1,0 +1,310 @@
+{
+ "shots": 59,
+ "overflow": [],
+ "errors": [
+  "console: Access to fetch at 'https://jwkqgjhvblgocgqisdsi.supabase.co/functions/v1/listeners' from origin 'http://127.0.0.1:8000' has been blocked by CORS policy: Response to preflight request doesn't pass acc",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Prefetch request denied: URL must be secure (HTTPS)"
+ ],
+ "cls_over_0.1": [],
+ "failed_loads": [],
+ "broken_links": 0,
+ "player": [
+  {
+   "kind": "surah",
+   "theme": "dark",
+   "w": 390,
+   "open": true,
+   "title": "سورة الفاتحة",
+   "titleClipped": false,
+   "artH": 188,
+   "vh": 685,
+   "play": 68,
+   "overflowX": false
+  },
+  {
+   "kind": "radio",
+   "theme": "dark",
+   "w": 390,
+   "open": true,
+   "title": "إذاعة القرآن الكريم من القاهرة",
+   "titleClipped": true,
+   "artH": 188,
+   "vh": 685,
+   "play": 68,
+   "overflowX": false
+  },
+  {
+   "kind": "surah",
+   "theme": "dark",
+   "w": 1440,
+   "open": true,
+   "title": "سورة الفاتحة",
+   "titleClipped": false,
+   "artH": 265,
+   "vh": 900,
+   "play": 68,
+   "overflowX": false
+  },
+  {
+   "kind": "radio",
+   "theme": "dark",
+   "w": 1440,
+   "open": true,
+   "title": "إذاعة القرآن الكريم من القاهرة",
+   "titleClipped": false,
+   "artH": 265,
+   "vh": 900,
+   "play": 68,
+   "overflowX": false
+  },
+  {
+   "kind": "surah",
+   "theme": "light",
+   "w": 390,
+   "open": true,
+   "title": "سورة الفاتحة",
+   "titleClipped": false,
+   "artH": 188,
+   "vh": 685,
+   "play": 68,
+   "overflowX": false
+  },
+  {
+   "kind": "radio",
+   "theme": "light",
+   "w": 390,
+   "open": true,
+   "title": "إذاعة القرآن الكريم من القاهرة",
+   "titleClipped": true,
+   "artH": 188,
+   "vh": 685,
+   "play": 68,
+   "overflowX": false
+  },
+  {
+   "kind": "surah",
+   "theme": "light",
+   "w": 1440,
+   "open": true,
+   "title": "سورة الفاتحة",
+   "titleClipped": false,
+   "artH": 265,
+   "vh": 900,
+   "play": 68,
+   "overflowX": false
+  },
+  {
+   "kind": "radio",
+   "theme": "light",
+   "w": 1440,
+   "open": true,
+   "title": "إذاعة القرآن الكريم من القاهرة",
+   "titleClipped": false,
+   "artH": 265,
+   "vh": 900,
+   "play": 68,
+   "overflowX": false
+  }
+ ],
+ "persist": {
+  "favs": "[\"st:cairo\"]",
+  "theme": "light",
+  "sw": true
+ },
+ "scene": [
+  {
+   "w": 390,
+   "h": 685,
+   "track": [
+    [
+     91,
+     129,
+     410,
+     "scene"
+    ],
+    [
+     91,
+     129,
+     410,
+     "scene"
+    ],
+    [
+     480,
+     0,
+     660,
+     "scene arc-fit has-land"
+    ],
+    [
+     1291,
+     0,
+     663,
+     "scene arc-fit has-land tb-sleep is-night"
+    ],
+    [
+     2591,
+     0,
+     663,
+     "scene arc-fit has-land tb-sleep is-night"
+    ],
+    [
+     4591,
+     0,
+     663,
+     "scene arc-fit has-land tb-sleep is-night"
+    ]
+   ]
+  },
+  {
+   "w": 412,
+   "h": 823,
+   "track": [
+    [
+     90,
+     129,
+     410,
+     "scene"
+    ],
+    [
+     91,
+     129,
+     410,
+     "scene"
+    ],
+    [
+     495,
+     0,
+     670,
+     "scene arc-fit has-land"
+    ],
+    [
+     1290,
+     0,
+     616,
+     "scene arc-fit has-land tb-sleep is-night"
+    ],
+    [
+     2591,
+     0,
+     616,
+     "scene arc-fit has-land tb-sleep is-night"
+    ],
+    [
+     4591,
+     0,
+     616,
+     "scene arc-fit has-land tb-sleep is-night"
+    ]
+   ]
+  }
+ ],
+ "offline": [
+  {
+   "offline_title": "أذكار الصباح والمساء مكتوبة مع عدّاد | سكينة قرآن",
+   "error": null
+  }
+ ],
+ "one_voice": {
+  "tab1_playing_before": true,
+  "tab2_playing": true,
+  "tab1_playing_after": true
+ },
+ "ttfa": {
+  "stations": [
+   {
+    "label": "تشغيل قمصرالقاهرةمنذ ١٩٦٤",
+    "ok": false,
+    "ms": 20000,
+    "feedback_ms": null,
+    "src": "stream.radiojar.com"
+   },
+   {
+    "label": "تشغيل رالسعوديةالرياضالإذاعة الرسمية",
+    "ok": false,
+    "ms": 20000,
+    "feedback_ms": null,
+    "src": "stream.radiojar.com"
+   },
+   {
+    "label": "تشغيل أالإماراتأبوظبي98.1 FM · دبي 88.2",
+    "ok": false,
+    "ms": 20000,
+    "feedback_ms": null,
+    "src": "admn-radio-cdn-lb.starzplayarabia.com"
+   },
+   {
+    "label": "تشغيل شالإماراتالشارقة102.7 FM",
+    "ok": true,
+    "ms": 1029,
+    "feedback_ms": null,
+    "src": "l3.itworkscdn.net"
+   },
+   {
+    "label": "تشغيل مالسعوديةمكة المكرمةبث مباشر",
+    "ok": false,
+    "ms": 20000,
+    "feedback_ms": null,
+    "src": "stream.radiojar.com"
+   },
+   {
+    "label": "تشغيل تمتواصلةتلاواتتلاوات على مدار الساعة",
+    "ok": false,
+    "ms": 20000,
+    "feedback_ms": null,
+    "src": "edge.mixlr.com"
+   },
+   {
+    "label": "تشغيل معُمانمسقطبث مباشر",
+    "ok": true,
+    "ms": 1650,
+    "feedback_ms": null,
+    "src": "partwota.cdn.mgmlcdn.com"
+   },
+   {
+    "label": "تشغيل زتونسالزيتونةمن تونس",
+    "ok": false,
+    "ms": 20000,
+    "feedback_ms": null,
+    "src": "radio.radiotunisienne.tn"
+   },
+   {
+    "label": "تشغيل رمتواصلةالرقيةرقية شرعية على مدار الساعة",
+    "ok": false,
+    "ms": 20000,
+    "feedback_ms": null,
+    "src": "qurango.net"
+   }
+  ],
+  "reciters": [
+   {
+    "label": "تشغيل مشاري العفاسي",
+    "ok": true,
+    "ms": 8617,
+    "feedback_ms": null,
+    "src": "cdn.mp3quran.net"
+   },
+   {
+    "label": "تشغيل عبدالرحمن السديس",
+    "ok": true,
+    "ms": 3090,
+    "feedback_ms": null,
+    "src": "cdn.mp3quran.net"
+   },
+   {
+    "label": "تشغيل ماهر المعيقلي",
+    "ok": true,
+    "ms": 1819,
+    "feedback_ms": null,
+    "src": "cdn.mp3quran.net"
+   },
+   {
+    "label": "تشغيل سعد الغامدي",
+    "ok": true,
+    "ms": 3063,
+    "feedback_ms": null,
+    "src": "cdn.mp3quran.net"
+   }
+  ],
+  "profile": "latency 150 ms, 1.6 Mbps down"
+ }
+}

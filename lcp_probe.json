@@ -1,0 +1,1378 @@
+[
+ {
+  "log": [
+   [
+    637,
+    "paint",
+    "first-paint 600"
+   ],
+   [
+    637,
+    "paint",
+    "first-contentful-paint 600"
+   ],
+   [
+    640,
+    "lcp",
+    {
+     "t": 600,
+     "size": 33500,
+     "el": "H2.scene-title ليلة هادية مع القرآن",
+     "url": ""
+    }
+   ],
+   [
+    1733,
+    "chk",
+    {
+     "op": "",
+     "font": "\"Readex Pro\", Tahoma, \"Segoe U",
+     "fs": "31.312px",
+     "rect": [
+      196,
+      92
+     ],
+     "fonts": "loading",
+     "sheets": 5
+    }
+   ],
+   [
+    2142,
+    "chk",
+    {
+     "op": "",
+     "font": "\"Readex Pro\", Tahoma, \"Segoe U",
+     "fs": "31.312px",
+     "rect": [
+      196,
+      92
+     ],
+     "fonts": "loading",
+     "sheets": 6
+    }
+   ],
+   [
+    2546,
+    "chk",
+    {
+     "op": "",
+     "font": "\"Readex Pro\", Tahoma, \"Segoe U",
+     "fs": "31.312px",
+     "rect": [
+      196,
+      49
+     ],
+     "fonts": "loading",
+     "sheets": 6
+    }
+   ],
+   [
+    2607,
+    "fonts",
+    "Readex Pro 400 500,Amiri Quran 400,Readex Pro 400 500,Amiri 700,Amiri 700,Amiri 400,Amiri 400"
+   ],
+   [
+    3298,
+    "html",
+    "style=--qs: 1.7; --dock-h: 75px;"
+   ],
+   [
+    3298,
+    "html",
+    "style=--qs: 1.7; --dock-h: 75px;"
+   ],
+   [
+    3298,
+    "html",
+    "style=--qs: 1.7; --dock-h: 75px;"
+   ],
+   [
+    3298,
+    "html",
+    "data-player=idle"
+   ],
+   [
+    3298,
+    "html",
+    "style=--qs: 1.7; --dock-h: 75px;"
+   ],
+   [
+    3377,
+    "chk",
+    {
+     "op": "SECTION.view op=0.983473 vis=visible d=flex",
+     "font": "\"Aref Ruqaa\", \"Readex Pro\", Ta",
+     "fs": "37.08px",
+     "rect": [
+      209,
+      64
+     ],
+     "fonts": "loading",
+     "sheets": 7
+    }
+   ],
+   [
+    3416,
+    "fonts",
+    "Aref Ruqaa 700,El Messiri 600"
+   ],
+   [
+    3539,
+    "html",
+    "style=--qs: 1.7; --dock-h: 83px;"
+   ],
+   [
+    4154,
+    "scene",
+    "data-alive=1"
+   ],
+   [
+    4154,
+    "scene",
+    "style=--hd: 21px; --sx: 58px; --sy: 48px; --so: 101px 119px; --sk: 0.56; --sv: 0.00; --bkx: 304px; --bky: 333px;"
+   ],
+   [
+    4154,
+    "scene",
+    "class=scene arc-fit has-land"
+   ],
+   [
+    4154,
+    "scene",
+    "style=--hd: 21px; --sx: 58px; --sy: 48px; --so: 101px 119px; --sk: 0.56; --sv: 0.00; --bkx: 304px; --bky: 333px;"
+   ],
+   [
+    4154,
+    "scene",
+    "style=--hd: 21px; --sx: 58px; --sy: 48px; --so: 101px 119px; --sk: 0.56; --sv: 0.00; --bkx: 304px; --bky: 333px;"
+   ],
+   [
+    4154,
+    "scene",
+    "style=--hd: 21px; --sx: 58px; --sy: 48px; --so: 101px 119px; --sk: 0.56; --sv: 0.00; --bkx: 304px; --bky: 333px;"
+   ],
+   [
+    4154,
+    "scene",
+    "style=--hd: 21px; --sx: 58px; --sy: 48px; --so: 101px 119px; --sk: 0.56; --sv: 0.00; --bkx: 304px; --bky: 333px;"
+   ],
+   [
+    4154,
+    "scene",
+    "style=--hd: 21px; --sx: 58px; --sy: 48px; --so: 101px 119px; --sk: 0.56; --sv: 0.00; --bkx: 304px; --bky: 333px;"
+   ],
+   [
+    4154,
+    "scene",
+    "class=scene arc-fit has-land"
+   ],
+   [
+    4154,
+    "scene",
+    "style=--hd: 21px; --sx: 58px; --sy: 48px; --so: 101px 119px; --sk: 0.56; --sv: 0.00; --bkx: 304px; --bky: 333px;"
+   ],
+   [
+    4154,
+    "scene",
+    "style=--hd: 21px; --sx: 58px; --sy: 48px; --so: 101px 119px; --sk: 0.56; --sv: 0.00; --bkx: 304px; --bky: 333px;"
+   ],
+   [
+    4154,
+    "html",
+    "class=at-top sky-up"
+   ],
+   [
+    4154,
+    "html",
+    "class=at-top sky-up"
+   ],
+   [
+    4154,
+    "html",
+    "style=--qs: 1.7; --dock-h: 83px; --pull: 141px;"
+   ],
+   [
+    4154,
+    "html",
+    "class=at-top sky-up"
+   ],
+   [
+    4285,
+    "scene",
+    "style=--hd: 33px; --sx: 69px; --sy: 65px; --so: 101px 119px; --sk: 0.56; --sv: 0.00; --bkx: 304px; --bky: 468px;"
+   ],
+   [
+    4285,
+    "scene",
+    "class=scene arc-fit has-land"
+   ],
+   [
+    4285,
+    "scene",
+    "style=--hd: 33px; --sx: 69px; --sy: 65px; --so: 101px 119px; --sk: 0.56; --sv: 0.00; --bkx: 304px; --bky: 468px;"
+   ],
+   [
+    4285,
+    "scene",
+    "style=--hd: 33px; --sx: 69px; --sy: 65px; --so: 101px 119px; --sk: 0.56; --sv: 0.00; --bkx: 304px; --bky: 468px;"
+   ],
+   [
+    4285,
+    "scene",
+    "style=--hd: 33px; --sx: 69px; --sy: 65px; --so: 101px 119px; --sk: 0.56; --sv: 0.00; --bkx: 304px; --bky: 468px;"
+   ],
+   [
+    4334,
+    "chk",
+    {
+     "op": "",
+     "font": "\"Aref Ruqaa\", \"Readex Pro\", Ta",
+     "fs": "37.08px",
+     "rect": [
+      212,
+      64
+     ],
+     "fonts": "loading",
+     "sheets": 8
+    }
+   ],
+   [
+    4377,
+    "html",
+    "data-pv=b"
+   ],
+   [
+    4377,
+    "html",
+    "data-daypart=fajr"
+   ],
+   [
+    4834,
+    "fonts",
+    "Amiri Quran 400"
+   ],
+   [
+    4849,
+    "scene",
+    "class=scene arc-fit has-land"
+   ],
+   [
+    4849,
+    "html",
+    "class=at-top sky-up"
+   ],
+   [
+    4849,
+    "html",
+    "class=at-top sky-up"
+   ],
+   [
+    5133,
+    "html",
+    "class=at-top sky-up theme-anim"
+   ],
+   [
+    5133,
+    "html",
+    "data-theme=dark"
+   ],
+   [
+    5133,
+    "html",
+    "data-jumuah-seen=1"
+   ],
+   [
+    6025,
+    "title",
+    "صباح النور مع القرآن |scene-title reveal"
+   ],
+   [
+    6025,
+    "scene",
+    "data-sky=fajr"
+   ],
+   [
+    6025,
+    "scene",
+    "style=--hd: 32px; --sx: 154px; --sy: 48px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px; --bky: 468px; --s1: rgb(62,111,162); --s2: rgb(136,167,197); --s3: rgb(230,210,168); --sun: rgb(255,240,200); --h1: rgb(109,137,134); --h2: rgb(76,105,102); --h3: rgb(45,70,68); --st: 0.01; --cl: 0.77; --bd: 0.91;"
+   ],
+   [
+    6025,
+    "scene",
+    "class=scene arc-fit has-land sky-now tb-away sc-sunup"
+   ],
+   [
+    6025,
+    "scene",
+    "style=--hd: 32px; --sx: 154px; --sy: 48px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px; --bky: 468px; --s1: rgb(62,111,162); --s2: rgb(136,167,197); --s3: rgb(230,210,168); --sun: rgb(255,240,200); --h1: rgb(109,137,134); --h2: rgb(76,105,102); --h3: rgb(45,70,68); --st: 0.01; --cl: 0.77; --bd: 0.91;"
+   ],
+   [
+    6025,
+    "scene",
+    "style=--hd: 32px; --sx: 154px; --sy: 48px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px; --bky: 468px; --s1: rgb(62,111,162); --s2: rgb(136,167,197); --s3: rgb(230,210,168); --sun: rgb(255,240,200); --h1: rgb(109,137,134); --h2: rgb(76,105,102); --h3: rgb(45,70,68); --st: 0.01; --cl: 0.77; --bd: 0.91;"
+   ],
+   [
+    6025,
+    "scene",
+    "style=--hd: 32px; --sx: 154px; --sy: 48px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px; --bky: 468px; --s1: rgb(62,111,162); --s2: rgb(136,167,197); --s3: rgb(230,210,168); --sun: rgb(255,240,200); --h1: rgb(109,137,134); --h2: rgb(76,105,102); --h3: rgb(45,70,68); --st: 0.01; --cl: 0.77; --bd: 0.91;"
+   ],
+   [
+    6025,
+    "scene",
+    "style=--hd: 32px; --sx: 154px; --sy: 48px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px; --bky: 468px; --s1: rgb(62,111,162); --s2: rgb(136,167,197); --s3: rgb(230,210,168); --sun: rgb(255,240,200); --h1: rgb(109,137,134); --h2: rgb(76,105,102); --h3: rgb(45,70,68); --st: 0.01; --cl: 0.77; --bd: 0.91;"
+   ],
+   [
+    6025,
+    "scene",
+    "class=scene arc-fit has-land sky-now tb-away sc-sunup"
+   ],
+   [
+    6025,
+    "scene",
+    "style=--hd: 32px; --sx: 154px; --sy: 48px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px; --bky: 468px; --s1: rgb(62,111,162); --s2: rgb(136,167,197); --s3: rgb(230,210,168); --sun: rgb(255,240,200); --h1: rgb(109,137,134); --h2: rgb(76,105,102); --h3: rgb(45,70,68); --st: 0.01; --cl: 0.77; --bd: 0.91;"
+   ],
+   [
+    6025,
+    "scene",
+    "style=--hd: 32px; --sx: 154px; --sy: 48px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px; --bky: 468px; --s1: rgb(62,111,162); --s2: rgb(136,167,197); --s3: rgb(230,210,168); --sun: rgb(255,240,200); --h1: rgb(109,137,134); --h2: rgb(76,105,102); --h3: rgb(45,70,68); --st: 0.01; --cl: 0.77; --bd: 0.91;"
+   ],
+   [
+    6025,
+    "scene",
+    "style=--hd: 32px; --sx: 154px; --sy: 48px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px; --bky: 468px; --s1: rgb(62,111,162); --s2: rgb(136,167,197); --s3: rgb(230,210,168); --sun: rgb(255,240,200); --h1: rgb(109,137,134); --h2: rgb(76,105,102); --h3: rgb(45,70,68); --st: 0.01; --cl: 0.77; --bd: 0.91;"
+   ],
+   [
+    6025,
+    "scene",
+    "style=--hd: 32px; --sx: 154px; --sy: 48px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px; --bky: 468px; --s1: rgb(62,111,162); --s2: rgb(136,167,197); --s3: rgb(230,210,168); --sun: rgb(255,240,200); --h1: rgb(109,137,134); --h2: rgb(76,105,102); --h3: rgb(45,70,68); --st: 0.01; --cl: 0.77; --bd: 0.91;"
+   ],
+   [
+    6025,
+    "scene",
+    "style=--hd: 32px; --sx: 154px; --sy: 48px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px; --bky: 468px; --s1: rgb(62,111,162); --s2: rgb(136,167,197); --s3: rgb(230,210,168); --sun: rgb(255,240,200); --h1: rgb(109,137,134); --h2: rgb(76,105,102); --h3: rgb(45,70,68); --st: 0.01; --cl: 0.77; --bd: 0.91;"
+   ],
+   [
+    6025,
+    "scene",
+    "style=--hd: 32px; --sx: 154px; --sy: 48px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px; --bky: 468px; --s1: rgb(62,111,162); --s2: rgb(136,167,197); --s3: rgb(230,210,168); --sun: rgb(255,240,200); --h1: rgb(109,137,134); --h2: rgb(76,105,102); --h3: rgb(45,70,68); --st: 0.01; --cl: 0.77; --bd: 0.91;"
+   ],
+   [
+    6025,
+    "scene",
+    "style=--hd: 32px; --sx: 154px; --sy: 48px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px; --bky: 468px; --s1: rgb(62,111,162); --s2: rgb(136,167,197); --s3: rgb(230,210,168); --sun: rgb(255,240,200); --h1: rgb(109,137,134); --h2: rgb(76,105,102); --h3: rgb(45,70,68); --st: 0.01; --cl: 0.77; --bd: 0.91;"
+   ],
+   [
+    6025,
+    "scene",
+    "style=--hd: 32px; --sx: 154px; --sy: 48px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px; --bky: 468px; --s1: rgb(62,111,162); --s2: rgb(136,167,197); --s3: rgb(230,210,168); --sun: rgb(255,240,200); --h1: rgb(109,137,134); --h2: rgb(76,105,102); --h3: rgb(45,70,68); --st: 0.01; --cl: 0.77; --bd: 0.91;"
+   ],
+   [
+    6025,
+    "scene",
+    "style=--hd: 32px; --sx: 154px; --sy: 48px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px; --bky: 468px; --s1: rgb(62,111,162); --s2: rgb(136,167,197); --s3: rgb(230,210,168); --sun: rgb(255,240,200); --h1: rgb(109,137,134); --h2: rgb(76,105,102); --h3: rgb(45,70,68); --st: 0.01; --cl: 0.77; --bd: 0.91;"
+   ],
+   [
+    6025,
+    "scene",
+    "style=--hd: 32px; --sx: 154px; --sy: 48px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px; --bky: 468px; --s1: rgb(62,111,162); --s2: rgb(136,167,197); --s3: rgb(230,210,168); --sun: rgb(255,240,200); --h1: rgb(109,137,134); --h2: rgb(76,105,102); --h3: rgb(45,70,68); --st: 0.01; --cl: 0.77; --bd: 0.91;"
+   ],
+   [
+    6025,
+    "scene",
+    "class=scene arc-fit has-land sky-now tb-away sc-sunup"
+   ],
+   [
+    6025,
+    "scene",
+    "class=scene arc-fit has-land sky-now tb-away sc-sunup"
+   ],
+   [
+    6025,
+    "scene",
+    "class=scene arc-fit has-land sky-now tb-away sc-sunup"
+   ],
+   [
+    6193,
+    "chk",
+    {
+     "op": "",
+     "font": "\"Aref Ruqaa\", \"Readex Pro\", Ta",
+     "fs": "37.08px",
+     "rect": [
+      212,
+      64
+     ],
+     "fonts": "loaded",
+     "sheets": 11
+    }
+   ],
+   [
+    6195,
+    "html",
+    "class=at-top sky-up"
+   ],
+   [
+    6198,
+    "scene",
+    "class=scene arc-fit has-land tb-away sc-sunup"
+   ],
+   [
+    6596,
+    "scene",
+    "class=scene arc-fit has-land tb-away sc-sunup"
+   ],
+   [
+    6596,
+    "html",
+    "class=at-top sky-up"
+   ],
+   [
+    6596,
+    "html",
+    "class=at-top sky-up"
+   ],
+   [
+    6700,
+    "chk",
+    {
+     "op": "",
+     "font": "\"Aref Ruqaa\", \"Readex Pro\", Ta",
+     "fs": "37.08px",
+     "rect": [
+      212,
+      64
+     ],
+     "fonts": "loaded",
+     "sheets": 11
+    }
+   ],
+   [
+    7245,
+    "chk",
+    {
+     "op": "",
+     "font": "\"Aref Ruqaa\", \"Readex Pro\", Ta",
+     "fs": "37.08px",
+     "rect": [
+      212,
+      64
+     ],
+     "fonts": "loaded",
+     "sheets": 11
+    }
+   ],
+   [
+    8234,
+    "chk",
+    {
+     "op": "",
+     "font": "\"Aref Ruqaa\", \"Readex Pro\", Ta",
+     "fs": "37.08px",
+     "rect": [
+      212,
+      64
+     ],
+     "fonts": "loaded",
+     "sheets": 11
+    }
+   ],
+   [
+    9234,
+    "chk",
+    {
+     "op": "",
+     "font": "\"Aref Ruqaa\", \"Readex Pro\", Ta",
+     "fs": "37.08px",
+     "rect": [
+      212,
+      64
+     ],
+     "fonts": "loaded",
+     "sheets": 11
+    }
+   ]
+  ],
+  "reqs": [
+   [
+    "http://127.0.0.1:8002/analytics.js?v=11a73d1b",
+    276
+   ],
+   [
+    "http://127.0.0.1:8002/",
+    450
+   ],
+   [
+    "//127.0.0.1:8002/fonts/reem-kufi-600-arabic.woff2?v=71b89239",
+    438
+   ],
+   [
+    "http://127.0.0.1:8002/appearance.js?v=96486945",
+    433
+   ],
+   [
+    "http://127.0.0.1:8002/logo-wordmark.svg?v=1",
+    483
+   ],
+   [
+    "/127.0.0.1:8002/fonts/readex-pro-400-arabic.woff2?v=60d93182",
+    596
+   ],
+   [
+    "/127.0.0.1:8002/fonts/amiri-quran-400-latin.woff2?v=1a014fa9",
+    859
+   ],
+   [
+    "0.1:8002/fonts/aref-ruqaa-700-arabic-subset.woff2?v=e5b682b4",
+    1112
+   ],
+   [
+    "//127.0.0.1:8002/fonts/readex-pro-400-latin.woff2?v=9fff99a7",
+    926
+   ],
+   [
+    "http://127.0.0.1:8002/fonts/amiri-700-latin.woff2?v=e87708a1",
+    880
+   ],
+   [
+    "http://127.0.0.1:8002/icon.svg?v=7",
+    905
+   ],
+   [
+    "http://127.0.0.1:8002/data.js?v=6f34d5f1",
+    1076
+   ],
+   [
+    "http://127.0.0.1:8002/app.js?v=3d0a7252",
+    1132
+   ],
+   [
+    "http://127.0.0.1:8002/app.bundle.css?v=74fa2ba2",
+    1393
+   ],
+   [
+    "ttp://127.0.0.1:8002/fonts/amiri-700-arabic.woff2?v=d27b5393",
+    1997
+   ],
+   [
+    "ttp://127.0.0.1:8002/fonts/amiri-400-arabic.woff2?v=15422c5f",
+    2143
+   ],
+   [
+    "http://127.0.0.1:8002/fonts/amiri-400-latin.woff2?v=277a4d94",
+    444
+   ],
+   [
+    "http://127.0.0.1:8002/ui-part2.css?v=c7703ca5",
+    2187
+   ],
+   [
+    "http://127.0.0.1:8002/app-core.js?v=00d9f305",
+    1190
+   ],
+   [
+    "http://127.0.0.1:8002/logo-wordmark-night.svg",
+    167
+   ],
+   [
+    "http://127.0.0.1:8002/fonts/elmessiri-600-arabic.woff2",
+    401
+   ],
+   [
+    "http://127.0.0.1:8002/sakina-tools.css?v=fe898340",
+    229
+   ],
+   [
+    "https://mp3quran.net/api/v3/radios?language=ar",
+    247
+   ],
+   [
+    "http://127.0.0.1:8002/motion.js?v=734dca9a",
+    254
+   ],
+   [
+    "http://127.0.0.1:8002/home-polish.js?v=bb64be22",
+    283
+   ],
+   [
+    "http://127.0.0.1:8002/home-hub.js?v=48e2525a",
+    420
+   ],
+   [
+    "http://127.0.0.1:8002/season.js?v=063a1d01",
+    425
+   ],
+   [
+    "http://127.0.0.1:8002/app-loader.js?v=71734e67",
+    320
+   ],
+   [
+    "http://127.0.0.1:8002/sakina-tools.js?v=f5480251",
+    514
+   ],
+   [
+    "https://www.mp3quran.net/api/v3/radios?language=ar",
+    230
+   ],
+   [
+    "http://127.0.0.1:8002/quran-text/093.json",
+    155
+   ],
+   [
+    "http://127.0.0.1:8002/scene-alive.js?v=941c9d0c",
+    249
+   ],
+   [
+    "http://127.0.0.1:8002/media-session.js?v=a767f0ba",
+    177
+   ],
+   [
+    "https://mp3quran.net/api/v3/reciters?language=ar",
+    409
+   ],
+   [
+    "http://127.0.0.1:8002/pwa.js?v=9d835665",
+    290
+   ],
+   [
+    "http://127.0.0.1:8002/ui-refresh.js?v=dd86cd42",
+    374
+   ],
+   [
+    "https://api.alquran.cloud/v1/ayah/93:5/ar.muyassar",
+    304
+   ],
+   [
+    "http://127.0.0.1:8002/push-config.js?v=15781e39",
+    3
+   ],
+   [
+    "http://127.0.0.1:8002/reminders.js?v=72c7dd6a",
+    3
+   ],
+   [
+    "http://127.0.0.1:8002/smart-audio-cache.js?v=4218a866",
+    9
+   ],
+   [
+    "http://127.0.0.1:8002/ux-enhancements.js?v=d21f8563",
+    10
+   ],
+   [
+    "https://www.mp3quran.net/api/v3/reciters?language=ar",
+    343
+   ],
+   [
+    "127.0.0.1:8002/fonts/amiri-quran-400-arabic.woff2?v=9b208435",
+    686
+   ],
+   [
+    "https://mp3quran.net/api/v3/suwar?language=ar",
+    245
+   ],
+   [
+    "https://www.mp3quran.net/api/v3/suwar?language=ar",
+    179
+   ],
+   [
+    "?latitude=25.0742823&longitude=55.1885624&method=16&school=0",
+    513
+   ],
+   [
+    "?latitude=25.0742823&longitude=55.1885624&method=16&school=0",
+    521
+   ],
+   [
+    "http://127.0.0.1:8002/quran-text/all.json?v=1",
+    2049
+   ]
+  ]
+ },
+ {
+  "log": [
+   [
+    627,
+    "paint",
+    "first-paint 580"
+   ],
+   [
+    627,
+    "paint",
+    "first-contentful-paint 580"
+   ],
+   [
+    630,
+    "lcp",
+    {
+     "t": 580,
+     "size": 33500,
+     "el": "H2.scene-title ليلة هادية مع القرآن",
+     "url": ""
+    }
+   ],
+   [
+    1735,
+    "chk",
+    {
+     "op": "",
+     "font": "\"Readex Pro\", Tahoma, \"Segoe U",
+     "fs": "31.312px",
+     "rect": [
+      196,
+      92
+     ],
+     "fonts": "loading",
+     "sheets": 5
+    }
+   ],
+   [
+    2166,
+    "chk",
+    {
+     "op": "",
+     "font": "\"Readex Pro\", Tahoma, \"Segoe U",
+     "fs": "31.312px",
+     "rect": [
+      196,
+      92
+     ],
+     "fonts": "loading",
+     "sheets": 6
+    }
+   ],
+   [
+    2537,
+    "chk",
+    {
+     "op": "",
+     "font": "\"Readex Pro\", Tahoma, \"Segoe U",
+     "fs": "31.312px",
+     "rect": [
+      196,
+      49
+     ],
+     "fonts": "loading",
+     "sheets": 6
+    }
+   ],
+   [
+    2597,
+    "fonts",
+    "Readex Pro 400 500,Amiri Quran 400,Readex Pro 400 500,Amiri 700,Amiri 700,Amiri 400,Amiri 400"
+   ],
+   [
+    3346,
+    "html",
+    "style=--qs: 1.7; --dock-h: 75px;"
+   ],
+   [
+    3346,
+    "html",
+    "style=--qs: 1.7; --dock-h: 75px;"
+   ],
+   [
+    3346,
+    "html",
+    "style=--qs: 1.7; --dock-h: 75px;"
+   ],
+   [
+    3346,
+    "html",
+    "data-player=idle"
+   ],
+   [
+    3346,
+    "html",
+    "style=--qs: 1.7; --dock-h: 75px;"
+   ],
+   [
+    3430,
+    "chk",
+    {
+     "op": "SECTION.view op=0.992483 vis=visible d=flex",
+     "font": "\"Aref Ruqaa\", \"Readex Pro\", Ta",
+     "fs": "37.08px",
+     "rect": [
+      209,
+      64
+     ],
+     "fonts": "loading",
+     "sheets": 7
+    }
+   ],
+   [
+    3489,
+    "fonts",
+    "Aref Ruqaa 700,El Messiri 600"
+   ],
+   [
+    3603,
+    "html",
+    "style=--qs: 1.7; --dock-h: 83px;"
+   ],
+   [
+    4275,
+    "scene",
+    "data-alive=1"
+   ],
+   [
+    4275,
+    "scene",
+    "style=--hd: 21px; --sx: 58px; --sy: 48px; --so: 101px 119px; --sk: 0.56; --sv: 0.00; --bkx: 304px; --bky: 333px;"
+   ],
+   [
+    4275,
+    "scene",
+    "class=scene arc-fit has-land"
+   ],
+   [
+    4275,
+    "scene",
+    "style=--hd: 21px; --sx: 58px; --sy: 48px; --so: 101px 119px; --sk: 0.56; --sv: 0.00; --bkx: 304px; --bky: 333px;"
+   ],
+   [
+    4275,
+    "scene",
+    "style=--hd: 21px; --sx: 58px; --sy: 48px; --so: 101px 119px; --sk: 0.56; --sv: 0.00; --bkx: 304px; --bky: 333px;"
+   ],
+   [
+    4275,
+    "scene",
+    "style=--hd: 21px; --sx: 58px; --sy: 48px; --so: 101px 119px; --sk: 0.56; --sv: 0.00; --bkx: 304px; --bky: 333px;"
+   ],
+   [
+    4275,
+    "scene",
+    "style=--hd: 21px; --sx: 58px; --sy: 48px; --so: 101px 119px; --sk: 0.56; --sv: 0.00; --bkx: 304px; --bky: 333px;"
+   ],
+   [
+    4275,
+    "scene",
+    "style=--hd: 21px; --sx: 58px; --sy: 48px; --so: 101px 119px; --sk: 0.56; --sv: 0.00; --bkx: 304px; --bky: 333px;"
+   ],
+   [
+    4275,
+    "scene",
+    "class=scene arc-fit has-land"
+   ],
+   [
+    4275,
+    "scene",
+    "style=--hd: 21px; --sx: 58px; --sy: 48px; --so: 101px 119px; --sk: 0.56; --sv: 0.00; --bkx: 304px; --bky: 333px;"
+   ],
+   [
+    4275,
+    "scene",
+    "style=--hd: 21px; --sx: 58px; --sy: 48px; --so: 101px 119px; --sk: 0.56; --sv: 0.00; --bkx: 304px; --bky: 333px;"
+   ],
+   [
+    4275,
+    "html",
+    "class=at-top sky-up"
+   ],
+   [
+    4275,
+    "html",
+    "class=at-top sky-up"
+   ],
+   [
+    4275,
+    "html",
+    "style=--qs: 1.7; --dock-h: 83px; --pull: 141px;"
+   ],
+   [
+    4275,
+    "html",
+    "class=at-top sky-up"
+   ],
+   [
+    4423,
+    "scene",
+    "style=--hd: 33px; --sx: 68px; --sy: 65px; --so: 101px 119px; --sk: 0.56; --sv: 0.00; --bkx: 304px; --bky: 468px;"
+   ],
+   [
+    4423,
+    "scene",
+    "class=scene arc-fit has-land"
+   ],
+   [
+    4423,
+    "scene",
+    "style=--hd: 33px; --sx: 68px; --sy: 65px; --so: 101px 119px; --sk: 0.56; --sv: 0.00; --bkx: 304px; --bky: 468px;"
+   ],
+   [
+    4423,
+    "scene",
+    "style=--hd: 33px; --sx: 68px; --sy: 65px; --so: 101px 119px; --sk: 0.56; --sv: 0.00; --bkx: 304px; --bky: 468px;"
+   ],
+   [
+    4423,
+    "scene",
+    "style=--hd: 33px; --sx: 68px; --sy: 65px; --so: 101px 119px; --sk: 0.56; --sv: 0.00; --bkx: 304px; --bky: 468px;"
+   ],
+   [
+    4470,
+    "chk",
+    {
+     "op": "",
+     "font": "\"Aref Ruqaa\", \"Readex Pro\", Ta",
+     "fs": "37.08px",
+     "rect": [
+      212,
+      64
+     ],
+     "fonts": "loading",
+     "sheets": 8
+    }
+   ],
+   [
+    4497,
+    "html",
+    "data-pv=b"
+   ],
+   [
+    4497,
+    "html",
+    "data-daypart=fajr"
+   ],
+   [
+    4873,
+    "fonts",
+    "Amiri Quran 400"
+   ],
+   [
+    4890,
+    "scene",
+    "class=scene arc-fit has-land"
+   ],
+   [
+    4890,
+    "html",
+    "class=at-top sky-up"
+   ],
+   [
+    4890,
+    "html",
+    "class=at-top sky-up"
+   ],
+   [
+    5070,
+    "html",
+    "class=at-top sky-up theme-anim"
+   ],
+   [
+    5070,
+    "html",
+    "data-theme=dark"
+   ],
+   [
+    5070,
+    "html",
+    "data-jumuah-seen=1"
+   ],
+   [
+    6128,
+    "title",
+    "صباح النور مع القرآن |scene-title reveal"
+   ],
+   [
+    6128,
+    "scene",
+    "data-sky=fajr"
+   ],
+   [
+    6128,
+    "scene",
+    "style=--hd: 32px; --sx: 154px; --sy: 48px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px; --bky: 468px; --s1: rgb(62,111,162); --s2: rgb(136,167,197); --s3: rgb(230,210,168); --sun: rgb(255,240,200); --h1: rgb(109,137,134); --h2: rgb(77,105,102); --h3: rgb(45,70,68); --st: 0.01; --cl: 0.77; --bd: 0.91;"
+   ],
+   [
+    6128,
+    "scene",
+    "class=scene arc-fit has-land sky-now tb-away sc-sunup"
+   ],
+   [
+    6128,
+    "scene",
+    "style=--hd: 32px; --sx: 154px; --sy: 48px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px; --bky: 468px; --s1: rgb(62,111,162); --s2: rgb(136,167,197); --s3: rgb(230,210,168); --sun: rgb(255,240,200); --h1: rgb(109,137,134); --h2: rgb(77,105,102); --h3: rgb(45,70,68); --st: 0.01; --cl: 0.77; --bd: 0.91;"
+   ],
+   [
+    6128,
+    "scene",
+    "style=--hd: 32px; --sx: 154px; --sy: 48px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px; --bky: 468px; --s1: rgb(62,111,162); --s2: rgb(136,167,197); --s3: rgb(230,210,168); --sun: rgb(255,240,200); --h1: rgb(109,137,134); --h2: rgb(77,105,102); --h3: rgb(45,70,68); --st: 0.01; --cl: 0.77; --bd: 0.91;"
+   ],
+   [
+    6128,
+    "scene",
+    "style=--hd: 32px; --sx: 154px; --sy: 48px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px; --bky: 468px; --s1: rgb(62,111,162); --s2: rgb(136,167,197); --s3: rgb(230,210,168); --sun: rgb(255,240,200); --h1: rgb(109,137,134); --h2: rgb(77,105,102); --h3: rgb(45,70,68); --st: 0.01; --cl: 0.77; --bd: 0.91;"
+   ],
+   [
+    6128,
+    "scene",
+    "style=--hd: 32px; --sx: 154px; --sy: 48px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px; --bky: 468px; --s1: rgb(62,111,162); --s2: rgb(136,167,197); --s3: rgb(230,210,168); --sun: rgb(255,240,200); --h1: rgb(109,137,134); --h2: rgb(77,105,102); --h3: rgb(45,70,68); --st: 0.01; --cl: 0.77; --bd: 0.91;"
+   ],
+   [
+    6128,
+    "scene",
+    "class=scene arc-fit has-land sky-now tb-away sc-sunup"
+   ],
+   [
+    6128,
+    "scene",
+    "style=--hd: 32px; --sx: 154px; --sy: 48px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px; --bky: 468px; --s1: rgb(62,111,162); --s2: rgb(136,167,197); --s3: rgb(230,210,168); --sun: rgb(255,240,200); --h1: rgb(109,137,134); --h2: rgb(77,105,102); --h3: rgb(45,70,68); --st: 0.01; --cl: 0.77; --bd: 0.91;"
+   ],
+   [
+    6128,
+    "scene",
+    "style=--hd: 32px; --sx: 154px; --sy: 48px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px; --bky: 468px; --s1: rgb(62,111,162); --s2: rgb(136,167,197); --s3: rgb(230,210,168); --sun: rgb(255,240,200); --h1: rgb(109,137,134); --h2: rgb(77,105,102); --h3: rgb(45,70,68); --st: 0.01; --cl: 0.77; --bd: 0.91;"
+   ],
+   [
+    6128,
+    "scene",
+    "style=--hd: 32px; --sx: 154px; --sy: 48px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px; --bky: 468px; --s1: rgb(62,111,162); --s2: rgb(136,167,197); --s3: rgb(230,210,168); --sun: rgb(255,240,200); --h1: rgb(109,137,134); --h2: rgb(77,105,102); --h3: rgb(45,70,68); --st: 0.01; --cl: 0.77; --bd: 0.91;"
+   ],
+   [
+    6128,
+    "scene",
+    "style=--hd: 32px; --sx: 154px; --sy: 48px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px; --bky: 468px; --s1: rgb(62,111,162); --s2: rgb(136,167,197); --s3: rgb(230,210,168); --sun: rgb(255,240,200); --h1: rgb(109,137,134); --h2: rgb(77,105,102); --h3: rgb(45,70,68); --st: 0.01; --cl: 0.77; --bd: 0.91;"
+   ],
+   [
+    6128,
+    "scene",
+    "style=--hd: 32px; --sx: 154px; --sy: 48px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px; --bky: 468px; --s1: rgb(62,111,162); --s2: rgb(136,167,197); --s3: rgb(230,210,168); --sun: rgb(255,240,200); --h1: rgb(109,137,134); --h2: rgb(77,105,102); --h3: rgb(45,70,68); --st: 0.01; --cl: 0.77; --bd: 0.91;"
+   ],
+   [
+    6128,
+    "scene",
+    "style=--hd: 32px; --sx: 154px; --sy: 48px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px; --bky: 468px; --s1: rgb(62,111,162); --s2: rgb(136,167,197); --s3: rgb(230,210,168); --sun: rgb(255,240,200); --h1: rgb(109,137,134); --h2: rgb(77,105,102); --h3: rgb(45,70,68); --st: 0.01; --cl: 0.77; --bd: 0.91;"
+   ],
+   [
+    6129,
+    "scene",
+    "style=--hd: 32px; --sx: 154px; --sy: 48px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px; --bky: 468px; --s1: rgb(62,111,162); --s2: rgb(136,167,197); --s3: rgb(230,210,168); --sun: rgb(255,240,200); --h1: rgb(109,137,134); --h2: rgb(77,105,102); --h3: rgb(45,70,68); --st: 0.01; --cl: 0.77; --bd: 0.91;"
+   ],
+   [
+    6129,
+    "scene",
+    "style=--hd: 32px; --sx: 154px; --sy: 48px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px; --bky: 468px; --s1: rgb(62,111,162); --s2: rgb(136,167,197); --s3: rgb(230,210,168); --sun: rgb(255,240,200); --h1: rgb(109,137,134); --h2: rgb(77,105,102); --h3: rgb(45,70,68); --st: 0.01; --cl: 0.77; --bd: 0.91;"
+   ],
+   [
+    6129,
+    "scene",
+    "style=--hd: 32px; --sx: 154px; --sy: 48px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px; --bky: 468px; --s1: rgb(62,111,162); --s2: rgb(136,167,197); --s3: rgb(230,210,168); --sun: rgb(255,240,200); --h1: rgb(109,137,134); --h2: rgb(77,105,102); --h3: rgb(45,70,68); --st: 0.01; --cl: 0.77; --bd: 0.91;"
+   ],
+   [
+    6129,
+    "scene",
+    "style=--hd: 32px; --sx: 154px; --sy: 48px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px; --bky: 468px; --s1: rgb(62,111,162); --s2: rgb(136,167,197); --s3: rgb(230,210,168); --sun: rgb(255,240,200); --h1: rgb(109,137,134); --h2: rgb(77,105,102); --h3: rgb(45,70,68); --st: 0.01; --cl: 0.77; --bd: 0.91;"
+   ],
+   [
+    6129,
+    "scene",
+    "class=scene arc-fit has-land sky-now tb-away sc-sunup"
+   ],
+   [
+    6129,
+    "scene",
+    "class=scene arc-fit has-land sky-now tb-away sc-sunup"
+   ],
+   [
+    6129,
+    "scene",
+    "class=scene arc-fit has-land sky-now tb-away sc-sunup"
+   ],
+   [
+    6292,
+    "chk",
+    {
+     "op": "",
+     "font": "\"Aref Ruqaa\", \"Readex Pro\", Ta",
+     "fs": "37.08px",
+     "rect": [
+      212,
+      64
+     ],
+     "fonts": "loaded",
+     "sheets": 11
+    }
+   ],
+   [
+    6295,
+    "html",
+    "class=at-top sky-up"
+   ],
+   [
+    6299,
+    "scene",
+    "class=scene arc-fit has-land tb-away sc-sunup"
+   ],
+   [
+    6706,
+    "scene",
+    "class=scene arc-fit has-land tb-away sc-sunup"
+   ],
+   [
+    6706,
+    "html",
+    "class=at-top sky-up"
+   ],
+   [
+    6706,
+    "html",
+    "class=at-top sky-up"
+   ],
+   [
+    6795,
+    "chk",
+    {
+     "op": "",
+     "font": "\"Aref Ruqaa\", \"Readex Pro\", Ta",
+     "fs": "37.08px",
+     "rect": [
+      212,
+      64
+     ],
+     "fonts": "loaded",
+     "sheets": 11
+    }
+   ],
+   [
+    7250,
+    "chk",
+    {
+     "op": "",
+     "font": "\"Aref Ruqaa\", \"Readex Pro\", Ta",
+     "fs": "37.08px",
+     "rect": [
+      212,
+      64
+     ],
+     "fonts": "loaded",
+     "sheets": 11
+    }
+   ],
+   [
+    8249,
+    "chk",
+    {
+     "op": "",
+     "font": "\"Aref Ruqaa\", \"Readex Pro\", Ta",
+     "fs": "37.08px",
+     "rect": [
+      212,
+      64
+     ],
+     "fonts": "loaded",
+     "sheets": 11
+    }
+   ],
+   [
+    9250,
+    "chk",
+    {
+     "op": "",
+     "font": "\"Aref Ruqaa\", \"Readex Pro\", Ta",
+     "fs": "37.08px",
+     "rect": [
+      212,
+      64
+     ],
+     "fonts": "loaded",
+     "sheets": 11
+    }
+   ]
+  ],
+  "reqs": [
+   [
+    "http://127.0.0.1:8002/analytics.js?v=11a73d1b",
+    277
+   ],
+   [
+    "http://127.0.0.1:8002/",
+    446
+   ],
+   [
+    "//127.0.0.1:8002/fonts/reem-kufi-600-arabic.woff2?v=71b89239",
+    446
+   ],
+   [
+    "http://127.0.0.1:8002/appearance.js?v=96486945",
+    434
+   ],
+   [
+    "http://127.0.0.1:8002/logo-wordmark.svg?v=1",
+    484
+   ],
+   [
+    "/127.0.0.1:8002/fonts/readex-pro-400-arabic.woff2?v=60d93182",
+    598
+   ],
+   [
+    "/127.0.0.1:8002/fonts/amiri-quran-400-latin.woff2?v=1a014fa9",
+    848
+   ],
+   [
+    "//127.0.0.1:8002/fonts/readex-pro-400-latin.woff2?v=9fff99a7",
+    921
+   ],
+   [
+    "0.1:8002/fonts/aref-ruqaa-700-arabic-subset.woff2?v=e5b682b4",
+    1125
+   ],
+   [
+    "http://127.0.0.1:8002/fonts/amiri-700-latin.woff2?v=e87708a1",
+    893
+   ],
+   [
+    "http://127.0.0.1:8002/icon.svg?v=7",
+    923
+   ],
+   [
+    "http://127.0.0.1:8002/data.js?v=6f34d5f1",
+    1094
+   ],
+   [
+    "http://127.0.0.1:8002/app.js?v=3d0a7252",
+    1144
+   ],
+   [
+    "http://127.0.0.1:8002/app.bundle.css?v=74fa2ba2",
+    1376
+   ],
+   [
+    "ttp://127.0.0.1:8002/fonts/amiri-700-arabic.woff2?v=d27b5393",
+    2004
+   ],
+   [
+    "ttp://127.0.0.1:8002/fonts/amiri-400-arabic.woff2?v=15422c5f",
+    2160
+   ],
+   [
+    "http://127.0.0.1:8002/fonts/amiri-400-latin.woff2?v=277a4d94",
+    478
+   ],
+   [
+    "http://127.0.0.1:8002/ui-part2.css?v=c7703ca5",
+    2192
+   ],
+   [
+    "http://127.0.0.1:8002/app-core.js?v=00d9f305",
+    1190
+   ],
+   [
+    "http://127.0.0.1:8002/logo-wordmark-night.svg",
+    161
+   ],
+   [
+    "http://127.0.0.1:8002/fonts/elmessiri-600-arabic.woff2",
+    428
+   ],
+   [
+    "http://127.0.0.1:8002/sakina-tools.css?v=fe898340",
+    236
+   ],
+   [
+    "https://mp3quran.net/api/v3/radios?language=ar",
+    258
+   ],
+   [
+    "http://127.0.0.1:8002/motion.js?v=734dca9a",
+    255
+   ],
+   [
+    "http://127.0.0.1:8002/home-polish.js?v=bb64be22",
+    289
+   ],
+   [
+    "http://127.0.0.1:8002/home-hub.js?v=48e2525a",
+    404
+   ],
+   [
+    "http://127.0.0.1:8002/season.js?v=063a1d01",
+    425
+   ],
+   [
+    "http://127.0.0.1:8002/app-loader.js?v=71734e67",
+    303
+   ],
+   [
+    "http://127.0.0.1:8002/sakina-tools.js?v=f5480251",
+    513
+   ],
+   [
+    "https://www.mp3quran.net/api/v3/radios?language=ar",
+    217
+   ],
+   [
+    "http://127.0.0.1:8002/quran-text/093.json",
+    157
+   ],
+   [
+    "http://127.0.0.1:8002/media-session.js?v=a767f0ba",
+    190
+   ],
+   [
+    "http://127.0.0.1:8002/scene-alive.js?v=941c9d0c",
+    281
+   ],
+   [
+    "https://api.alquran.cloud/v1/ayah/93:5/ar.muyassar",
+    351
+   ],
+   [
+    "https://mp3quran.net/api/v3/reciters?language=ar",
+    479
+   ],
+   [
+    "http://127.0.0.1:8002/pwa.js?v=9d835665",
+    302
+   ],
+   [
+    "http://127.0.0.1:8002/ui-refresh.js?v=dd86cd42",
+    380
+   ],
+   [
+    "http://127.0.0.1:8002/push-config.js?v=15781e39",
+    1
+   ],
+   [
+    "http://127.0.0.1:8002/reminders.js?v=72c7dd6a",
+    7
+   ],
+   [
+    "http://127.0.0.1:8002/smart-audio-cache.js?v=4218a866",
+    10
+   ],
+   [
+    "http://127.0.0.1:8002/ux-enhancements.js?v=d21f8563",
+    12
+   ],
+   [
+    "127.0.0.1:8002/fonts/amiri-quran-400-arabic.woff2?v=9b208435",
+    678
+   ],
+   [
+    "https://www.mp3quran.net/api/v3/reciters?language=ar",
+    324
+   ],
+   [
+    "https://mp3quran.net/api/v3/suwar?language=ar",
+    210
+   ],
+   [
+    "?latitude=25.0742823&longitude=55.1885624&method=16&school=0",
+    310
+   ],
+   [
+    "?latitude=25.0742823&longitude=55.1885624&method=16&school=0",
+    317
+   ],
+   [
+    "http://127.0.0.1:8002/quran-text/all.json?v=1",
+    2034
+   ],
+   [
+    "https://www.mp3quran.net/api/v3/suwar?language=ar",
+    173
+   ]
+  ]
+ }
+]
