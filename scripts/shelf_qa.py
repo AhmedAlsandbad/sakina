@@ -15,7 +15,7 @@ with sync_playwright() as p:
         try: pg.click("#qListen"); pg.wait_for_timeout(2500)
         except Exception: pass
         res[th] = pg.evaluate("""() => [...document.querySelectorAll('#pioneersShelf .rec-cell, #greatsShelf .rec-cell')].map(c => {
-          const i = c.querySelector('img'); return { shelf: c.closest('section').id, name: (c.querySelector('b') || {}).textContent, img: i ? i.getAttribute('src') : null, ok: i ? (i.complete && i.naturalWidth > 0) : null }; })""")
+          const i = c.querySelector('img'); return { shelf: c.closest('section').id, name: (c.querySelector('b') || {}).textContent, img: i ? i.getAttribute('src') : null, ok: i ? (i.complete && i.naturalWidth > 0) : null, smallTop: Math.round(c.querySelector('small').getBoundingClientRect().top - c.querySelector('.rec-card').getBoundingClientRect().top), artBottom: Math.round(c.querySelector('.rec-art').getBoundingClientRect().bottom - c.querySelector('.rec-card').getBoundingClientRect().top) }; })""")
         for sid in ("pioneersShelf", "greatsShelf"):
             el = pg.query_selector("#" + sid)
             if el and el.is_visible():
