@@ -9,6 +9,7 @@ SEED = """try{var S=function(k,v){localStorage.setItem('sakina:'+k,JSON.stringif
 S('lastItem',{kind:'file',url:'https://server7.mp3quran.net/basit/004.mp3',title:'سورة النساء',sub:'عبدالباسط عبدالصمد',key:'f:basit:4'});
 S('pos:https://server7.mp3quran.net/basit/004.mp3',853);
 S('lastRead',{s:4,a:6,t:Date.now()-3600e3});
+S('qdays',[new Date(Date.now()-864e5).toISOString().slice(0,10),new Date().toISOString().slice(0,10)]);
 S('ayahMarks',[{k:'stop',stop:1,s:18,a:10,slug:'al-kahf',name:'الكهف',t:Date.now()-600e3}]);}catch(e){}"""
 HOME = r"""() => { const R = e => { if (!e) return null; const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)]; };
   const g = document.getElementById('hubYou'), l = document.getElementById('sakinaContinue'), r = document.getElementById('resumeRead');
