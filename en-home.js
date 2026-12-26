@@ -111,7 +111,7 @@
       let diff = mins(at) * 60 - now; if (tomorrow) diff += 86400;
       const left = Math.max(1, Math.ceil(diff / 60)), lh = Math.floor(left / 60), lm = left % 60;
       const inText = lh ? (lm ? "in " + lh + " h " + lm + " min" : "in " + lh + " h") : "in " + lm + " min";
-      const html = "<b>" + nx + "</b> " + inText + ' <span class="at">' + (tomorrow ? "tomorrow " : "") + to12(at) + "</span>";
+      const html = "<b>" + nx + "</b>" + '<span class="at">' + (tomorrow ? "tomorrow " : "") + to12(at) + '</span><span class="in">' + inText + "</span>";
       if (txt.innerHTML !== html) txt.innerHTML = html;
       hp.setAttribute("aria-label", nx + " prayer " + inText + ", at " + to12(at) + ". Today's prayer times");
     };
