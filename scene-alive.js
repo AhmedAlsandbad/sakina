@@ -581,6 +581,7 @@
     if (lb < 70) { var lim2 = 1e4; for (var xq = 0; xq <= CR; xq += 4) lim2 = Math.min(lim2, clear(xq) - 6); CT = top + 8; CB = Math.max(CB, Math.min(CT + 76, lim2)); if (CB - CT < 40) CB = CT + 40; }
     else if (CB - CT < 56) CT = CB - 56;
     var Wc = CR + 40, Hc = CB - CT, cx0 = -40;
+    sc.dataset.crown = [CR, CT, CB, top, lb, tb, Math.round(typeof lim2 === "number" ? lim2 : -1)].join(",");
     var tx = 16, ty = CB - Hc * 0.18, bx = 2, L = h - ty;
     /* the bird's branch sits as low as it can while it, its leaves and the Ramadan fanous stay above
        every place the moon or the sun passes; on a short sky it moves up beside the buttons */
