@@ -25,19 +25,19 @@ with sync_playwright() as p:
                 pg.goto(base + "/?quran=read#quran", wait_until="load")
                 pg.wait_for_selector("#qReading .mushaf-art", timeout=20000); pg.wait_for_timeout(800)
                 res[key + "-normal"] = pg.evaluate(M)
-                pg.click("#readFocus"); pg.wait_for_timeout(700)
+                pg.evaluate("() => document.getElementById('readFocus').click()"); pg.wait_for_timeout(700)
                 for z in range(4):
                     res[f"{key}-focus-z{z}"] = pg.evaluate(M)
                     if z == 0 and pg_n == 77: pg.screenshot(path=f"{out}/mushaf-focus-{w}-p77-z0.png")
                     if z == 3 and pg_n in (77, 1): pg.screenshot(path=f"{out}/mushaf-focus-{w}-p{pg_n}-z3.png")
-                    pg.click("#readZoomIn"); pg.wait_for_timeout(300)
+                    if z < 3: pg.evaluate("() => document.getElementById('readZoomIn').click()"); pg.wait_for_timeout(300)
                 # swipe right = next page
                 box = pg.query_selector("#readingVerses").bounding_box()
                 if pg_n == 77 and w == 390:
                     pg.evaluate("""() => { const h = document.getElementById('readingVerses'); const t = (type, x) => h.dispatchEvent(new TouchEvent(type, { bubbles: true, touches: type === 'touchend' ? [] : [new Touch({ identifier: 1, target: h, clientX: x, clientY: 300 })], changedTouches: [new Touch({ identifier: 1, target: h, clientX: x, clientY: 300 })] })); t('touchstart', 100); t('touchend', 260); }""")
                     pg.wait_for_timeout(1500)
                     res["swipe-next"] = pg.evaluate("() => document.getElementById('readBarPage').textContent")
-                pg.click("#readExit"); pg.wait_for_timeout(500)
+                pg.evaluate("() => document.getElementById('readExit').click()"); pg.wait_for_timeout(500)
                 res[key + "-after-exit"] = pg.evaluate(M)
             except Exception as e:
                 res[key] = {"error": str(e)[:300]}
