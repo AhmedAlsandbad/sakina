@@ -1367,6 +1367,7 @@ function renderRadios() {
     if (favShown.length) rowsHtml += `<div class="group-h">المفضلة</div><div class="rows">` + favShown.map(radioRow).join("") + `</div>`;
     if (restShown.length) rowsHtml += `<div class="group-h">كل الإذاعات</div><div class="rows">` + restShown.map(radioRow).join("") + `</div>`;
   } else rowsHtml = `<div class="rows">` + stationRows + shown.map(radioRow).join("") + `</div>`;
+  $("#radList").classList.toggle("no-anim", !!q); /* searching re-renders per keystroke: no entrance replay */
   $("#radList").innerHTML = (shown.length || stationRows) ? rowsHtml : `<div class="empty">${radioFavOnly ? "لا توجد إذاعات مفضلة مطابقة." : "لا توجد إذاعة بهذا الاسم"}</div>`;
   $("#radMore").hidden = list.length <= radShown;
   noteSearchResults("radio", $("#radSearch").value, list.length + favoriteStations.length);
@@ -3176,7 +3177,7 @@ window.sakinaApp = {
 { let toolsOn = false;
   const loadTools = () => { if (toolsOn) return; toolsOn = true;
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=fe898340"; document.head.appendChild(l);
-    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=43f554e0"; t.async = true; document.head.appendChild(t); };
+    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=b7d06890"; t.async = true; document.head.appendChild(t); };
   const onHome = !location.hash || location.hash === "#radio";
   if (!onHome) loadTools();
   else { (window.requestIdleCallback || (f => setTimeout(f, 2500)))(loadTools, { timeout: 4000 });
