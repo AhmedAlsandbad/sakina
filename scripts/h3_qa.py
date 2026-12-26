@@ -45,7 +45,7 @@ with sync_playwright() as p:
                             bx = e.bounding_box(); pad = 10
                             pg.screenshot(path=f"{out}/{tag}-{nm}.png", clip={"x": max(0, bx["x"] - pad), "y": max(0, bx["y"] - pad), "width": min(w, bx["width"] + 2 * pad), "height": bx["height"] + 2 * pad})
                     t = pg.query_selector('[aria-label="اختصارات"]')
-                    if t: t.scroll_into_view_if_needed(); pg.wait_for_timeout(400); pg.screenshot(path=f"{out}/tiles-{nm}.png")
+                    if t: pg.evaluate("() => document.querySelector('[aria-label=\"اختصارات\"]').scrollIntoView({block:'center'})"); pg.wait_for_timeout(500); pg.screenshot(path=f"{out}/tiles-{nm}.png")
                 except Exception as e:
                     res[nm + "-error"] = str(e)[:300]
                 ctx.close()
