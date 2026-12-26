@@ -24,6 +24,11 @@ with sync_playwright() as p:
             except Exception: pass
             pg.evaluate("document.querySelectorAll('#v-quran img').forEach(i => i.loading = 'eager')"); pg.wait_for_timeout(2500)
             res[f"{w}-{th}"] = pg.evaluate(MEASURE)
+
+            res[f"dbg-{w}-{th}"] = pg.evaluate("""() => { const c = document.querySelector('#pioneersShelf .rec-cell'); const b = c.querySelector('.rec-card>b'); const cs = getComputedStyle(b);
+              const r = document.createRange(); r.selectNodeContents(b); const rr = [...r.getClientRects()].map(x => [Math.round(x.left), Math.round(x.width), Math.round(x.top)]);
+              const anc = []; let n = b; while (n && n.tagName !== 'SECTION') { const s = getComputedStyle(n); anc.push([n.className || n.tagName, s.transform, s.width, s.display, s.zoom]); n = n.parentElement; }
+              return { html: c.outerHTML.slice(0, 1500), rects: rr, b: [b.getBoundingClientRect().left, b.getBoundingClientRect().width], disp: cs.display, clamp: cs.webkitLineClamp, tw: cs.textWrap || cs.textWrapMode, wb: cs.wordBreak, ow: cs.overflowWrap, fs: cs.fontSize, ff: cs.fontFamily, anc: anc }; }""")
             for sid in ("pioneersShelf", "greatsShelf"):
                 el = pg.query_selector("#" + sid)
                 if el and el.is_visible():

@@ -1,5 +1,5 @@
 // Sakina Quran service worker: app shell, Web Push and reminder checks.
-const V = "sakina-2f6884ca";
+const V = "sakina-a301d453";
 // Runtime and font caches keep their names across releases so a deploy does not wipe them.
 const RT = "sakina-rt";
 const RT_MAX = 150;
@@ -18,8 +18,8 @@ const SHELL = [
   "/seo.bundle.css?v=be62ee89",
   "/ui-part2.css?v=b642a879",
   "/data.js?v=db7714e3",
-  "/app.js?v=e2570d1e",
-  "/app-core.js?v=2fba021f",
+  "/app.js?v=3057bf12",
+  "/app-core.js?v=e6853b04",
   "/app-loader.js?v=ec6e82dd",
   "/seo.js?v=60132c5d",
   "/seo-core.js?v=6316259c",
@@ -153,6 +153,9 @@ self.addEventListener("fetch", event => {
     );
     return;
   }
+
+  // The stations' programme lists change through the day: always from the network, never kept.
+  if (url.pathname === "/data/schedules.json") return;
 
   const isMushafPage = url.pathname.startsWith("/mushaf/pages/");
   event.respondWith(
