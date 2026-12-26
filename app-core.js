@@ -1705,9 +1705,10 @@ function photoFolder(server) {
    same frame, so the mix reads as one design, not missing images. */
 const SHELVES = [
   { key: "greats", rail: "#greatsRail", shelf: "#greatsShelf",
-    ids: [54, 31, 102, 123, 92, 30, 4, 86, 74, 62, 217, 43, 21, 17, 221, 253, 61, 60, 160, 108, 49, 162] },
+    ids: [54, 31, 102, 123, 92, 30, 4, 86, 74, 62, 217, 43, 21, 17, 221, 253, 61, 60, 160, 108, 49, 162, 109, 76] },
   { key: "pioneers", rail: "#pioneersRail", shelf: "#pioneersShelf",
-    ids: [241, 51, 118, 112, 125, 121, 106, 109, 76, 111, 37, 9, 77, 278, -103, -104, -105, -107, -108, -109, -110, -111] }
+    /* Dec 26: محمد أيوب and علي جابر moved to «كبار القرّاء»; this shelf is the Egyptian radio's heritage voices. */
+    ids: [241, 51, 118, 112, 125, 121, 106, 111, 37, 9, 77, 278, -103, -104, -105, -107, -108, -109, -110, -111] }
 ];
 let shelfIds = new Set(), picksIds = new Set();
 /* Typographic cover: the name people call the reciter by (last word, or the
@@ -1720,7 +1721,7 @@ function shortName(n) {
 function recCard(r, sub) {
   const slug = REC_PHOTOS[r.id];
   const art = slug
-    ? `<span class="rec-art" data-photo="${slug}"><img src="/reciters/photos/${slug}.webp" alt="صورة القارئ ${esc(r.name)}" width="320" height="400" loading="lazy" decoding="async"></span>`
+    ? `<span class="rec-art" data-photo="${slug}"><img src="/reciters/photos/${slug}.webp" alt="صورة القارئ ${esc(r.name)}" width="320" height="400" loading="lazy" decoding="async"><span class="rec-cap" aria-hidden="true">${esc(r.name)}</span></span>`
     : `<span class="rec-art typo" aria-hidden="true"><span class="typo-arch"></span><span class="typo-mono is-name is-full${r.name.length > 12 ? " is-long" : ""}">${esc(r.name)}</span><span class="typo-rule"></span></span>`;
   /* Mo, Dec 21: the whole card plays (bigger target than the old small
      circle); a separate arrow opens the reciter's page. */

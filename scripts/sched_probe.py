@@ -11,7 +11,7 @@ for k, u in PAGES.items():
         r = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=40); b = r.read()
         open(f"{out}/sched/{k}.html", "wb").write(b); log.append(f"{k} {r.status} {len(b)} {r.geturl()}")
         txt = b.decode("utf-8", "replace")
-        for m in set(re.findall(r'["\'](/?[^"\'\s<>]*(?:api|json|schedule|program|grid|برامج)[^"\'\s<>]*)["\']', txt))[:40]: log.append("   link " + m)
+        for m in sorted(set(re.findall(r'["\'](/?[^"\'\s<>]*(?:api|json|schedule|program|grid|برامج)[^"\'\s<>]*)["\']', txt)))[:40]: log.append("   link " + m)
     except Exception as e:
         log.append(f"{k} ERR {e}")
 open(f"{out}/sched/log.txt", "w").write("\n".join(log)); print("\n".join(log))
