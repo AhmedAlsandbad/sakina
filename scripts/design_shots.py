@@ -31,7 +31,7 @@ PM = r"""() => {
   const out = { sky: q('#pHero') && q('#pHero').dataset.sky, date: q('#pDate') && q('#pDate').textContent, city: sel && sel.selectedOptions[0] && sel.selectedOptions[0].textContent,
     loc: R(q('.p-loc')), sel: R(sel), selScroll: sel && [sel.scrollWidth, sel.clientWidth], selPad: cs && [cs.paddingLeft, cs.paddingRight], chev: R(q('.p-loc-chev')), pin: R(q('.p-loc-pin')), geo: R(q('#pGeo')),
     h2: R(q('#v-prayer>.sh>h2')), hero: R(q('#pHero')), orb, pill: txt(q('#pDate')), pillBox: R(q('#pDate')), next: txt(q('#pNext')), left: txt(q('#pLeft')), count: txt(q('#pCount')), at: txt(q('#pAt')), tiles,
-    chip: q('#nextChip') && getComputedStyle(q('#nextChip')).display, vw: innerWidth };
+    chip: q('#prayerBar') && getComputedStyle(q('#prayerBar')).display, vw: innerWidth };
   out.orbHits = ['pill', 'next', 'left', 'count', 'at'].filter(k => ov(orb && {l: orb.l - 6, r: orb.r + 6, t: orb.t - 6, b: orb.b + 6}, out[k]));
   out.overflowX = document.documentElement.scrollWidth > innerWidth;
   return out; }"""

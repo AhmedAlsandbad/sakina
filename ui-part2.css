@@ -3734,4 +3734,4 @@ html body #ayahDay .ayah-day-acts>.ayah-mode-note{grid-column:1/-1!important;min
   color:var(--gold)!important;font-size:.84rem;font-weight:600;line-height:1.5;text-align:center;white-space:normal}
 html body #ayahDay .ayah-day-acts>.ayah-mode-note[hidden]{display:none!important}
 /* the prayer tab's own card already says what the small next-prayer pill says, so the pill rests on this tab */
-html body main:has(>#v-prayer:not([hidden])) #nextChip,html body main:has(#v-prayer:not([hidden])) #nextChip{display:none!important}
+html body main:has(#v-prayer:not([hidden])) :is(#prayerBar,#nextChip){display:none!important}
