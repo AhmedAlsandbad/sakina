@@ -4410,3 +4410,5 @@ html body .view:not([hidden]):not(#v-radio)>.sh{margin-bottom:-4px!important}
 html body #v-prayer>.sh{margin-bottom:0!important}
 html body .seo-content .station-card{justify-content:flex-start!important}
 html body #v-quran>.sh,html body #v-ruqyah>.sh{margin-bottom:6px!important}
+html body .seo-content .station-card>a{justify-content:flex-start!important}
+html body #v-quran>#ayahSearch,html body #v-ruqyah>#r-audio{margin-top:-4px!important}
