@@ -4134,3 +4134,25 @@ html body #hubYou #qdaysCard .qd-txt{display:flex;align-items:baseline;gap:6px;m
 html body #hubYou #qdaysCard .qd-txt b{flex:none;font-weight:600;color:var(--ink)}
 html body #hubYou #qdaysCard .qd-txt span{font-size:.75rem;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 html body #hubYou #qdaysCard .qd-week{flex:none;transform:scale(.85);transform-origin:left center}
+/* row 40 (his note «حاسس الفراغ كبير», Dec 26): one spacing rhythm, shared tokens for every tab.
+   group: between cards of one group; section: before a new section heading (divider included);
+   head: heading ornament to its intro; intro: intro to its card; card: card padding; row: between rows inside a card. */
+:root{--sp-group:12px;--sp-section:32px;--sp-head:8px;--sp-intro:12px;--sp-card:16px;--sp-row:12px}
+html body #v-radio>.hub-find{margin-top:var(--sp-card)!important;margin-bottom:0!important}
+html body #v-radio>#hubYou,html body #v-radio>#ramadanHome,html body #v-radio>.discover{margin-top:var(--sp-group)!important;margin-bottom:0!important}
+html body #v-radio>#hubYou{padding:calc(var(--sp-row) / 2 + 4px) 0!important}
+html body #hubYou>:is(#sakinaContinue,#resumeRead,#qdaysCard,#stopMark){padding:calc(var(--sp-row) / 2) var(--sp-card)!important}
+html body #v-radio>#hubYou>:not([hidden])~:not([hidden]){margin-top:calc(var(--sp-row) / 2)!important;padding-top:var(--sp-row)!important}
+/* shortcut tiles: a little lower, still 44px targets */
+html body #v-radio .discover-tools .discover-card{min-height:44px!important;padding-block:10px!important;gap:4px!important}
+html body #v-radio .discover-tools .discover-card svg{width:20px!important;height:20px!important}
+html body #v-radio .discover{padding-block:0!important}
+/* the stations heading has its own ornament line, so the star divider above it rests; the section gap is the heading's own */
+html body #v-radio>.sk-rule.ra{display:none!important}
+html body #v-radio>#stationsHeading{margin-top:var(--sp-section)!important;margin-bottom:0!important}
+html body #v-radio>#stationsHeading p{margin-top:var(--sp-head)!important;text-wrap:balance}
+html body #v-radio>#stationsHeading+*,html body #v-radio>.on-air{margin-top:var(--sp-intro)!important}
+html body #v-radio>.sk-rule{margin:calc(var(--sp-section) / 2) 0!important}
+html body #v-radio>.sk-rule+*{margin-top:calc(var(--sp-section) / 2)!important}
+/* «على الهواء»: a narrower button gives the station name more room */
+html body #onAir .oa-go{min-width:0!important;padding:0 14px!important;min-height:44px!important;font-size:.875rem!important;white-space:nowrap}

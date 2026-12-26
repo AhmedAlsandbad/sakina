@@ -37,6 +37,14 @@ with sync_playwright() as p:
             try:
                 pg.goto(base + "/", wait_until="load"); pg.wait_for_timeout(2500)
                 res["home-" + nm] = pg.evaluate(HOME)
+                res["gaps-" + nm] = pg.evaluate("""() => { const q = s => { const e = document.querySelector(s); if (!e || e.offsetParent === null) return null; const r = e.getBoundingClientRect(); return [Math.round(r.top + scrollY), Math.round(r.bottom + scrollY), Math.round(r.left), Math.round(r.right)]; };
+                  const L = [['search', '#v-radio>.hub-find'], ['kc', '#hubYou'], ['ram', '#ramadanHome'], ['tiles', '#v-radio>.discover'], ['head', '#stationsHeading h2'], ['intro', '#stationsHeading p'], ['air', '#onAir']];
+                  const o = {}; let prev = null; L.forEach(([k, s]) => { const b = q(s); o[k] = b; if (b && prev) o[k + '_gap'] = b[0] - prev[1]; if (b) prev = b; }); return o; }""")
+                if w != 390:
+                    hf = pg.query_selector("#v-radio>.hub-find")
+                    if hf:
+                        top = pg.evaluate("() => document.querySelector('#v-radio>.hub-find').getBoundingClientRect().top + scrollY - 8")
+                        pg.evaluate(f"() => window.scrollTo(0, {int(top)})"); pg.wait_for_timeout(400); pg.screenshot(path=f"{out}/rhythm-{nm}.png")
                 g = pg.query_selector("#hubYou")
                 if g and g.is_visible() and w != 390: g.scroll_into_view_if_needed(); pg.wait_for_timeout(300); g.screenshot(path=f"{out}/kc-{nm}.png")
                 t = pg.query_selector(".discover-tools")
