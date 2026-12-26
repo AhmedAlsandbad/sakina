@@ -37,7 +37,10 @@
     try { g = new Intl.DateTimeFormat("ar-EG-u-nu-arab", { weekday: "long", day: "numeric", month: "long", timeZone: tz }).format(d); } catch (e) { try { g = new Intl.DateTimeFormat("ar-EG-u-nu-arab", { weekday: "long", day: "numeric", month: "long" }).format(d); } catch (e2) {} }
     /* Dec 24 (his ask): no calendar name; the Hijri date leads in the naskh face, the weekday and Gregorian date follow, lighter. */
     var el = $("#hubDate");
-    if (el) { el.textContent = ""; [[out, "hd-h"], [out && g ? "·" : "", "hd-sep"], [g, "hd-g"]].forEach(function (p) { if (!p[0]) return; var s = document.createElement("span"); s.className = p[1]; s.textContent = p[0]; el.appendChild(s); }); }
+    if (el) { el.textContent = ""; [[out, "hd-h"], [out && g ? "·" : "", "hd-sep"], [g, "hd-g"]].forEach(function (p) { if (!p[0]) return; var s = document.createElement("span"); s.className = p[1];
+      /* row 17: on iPhone «٢٦» drew as one joined shape; each run of digits sits in its own span with the font's digit ligatures off */
+      String(p[0]).split(/([0-9\u0660-\u0669]+)/).forEach(function (part, k) { if (!part) return; if (k % 2) { var n = document.createElement("span"); n.className = "hd-n"; n.textContent = part; s.appendChild(n); } else s.appendChild(document.createTextNode(part)); });
+      el.appendChild(s); }); }
   }
   hubDate();
   document.addEventListener("sakina:ptready", hubDate);

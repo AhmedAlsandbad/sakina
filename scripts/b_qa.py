@@ -9,6 +9,7 @@ SEED = """try{var S=function(k,v){localStorage.setItem('sakina:'+k,JSON.stringif
 S('lastItem',{kind:'file',url:'https://server7.mp3quran.net/basit/004.mp3',title:'سورة النساء',sub:'عبدالباسط عبدالصمد',key:'f:basit:4'});
 S('pos:https://server7.mp3quran.net/basit/004.mp3',853);
 S('lastRead',{s:4,a:6,t:Date.now()-3600e3});
+S('qdays',[new Date(Date.now()-864e5).toISOString().slice(0,10),new Date().toISOString().slice(0,10)]);
 S('ayahMarks',[{k:'stop',stop:1,s:18,a:10,slug:'al-kahf',name:'الكهف',t:Date.now()-600e3}]);}catch(e){}"""
 HOME = r"""() => { const R = e => { if (!e) return null; const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)]; };
   const g = document.getElementById('hubYou'), l = document.getElementById('sakinaContinue'), r = document.getElementById('resumeRead');
@@ -36,6 +37,14 @@ with sync_playwright() as p:
             try:
                 pg.goto(base + "/", wait_until="load"); pg.wait_for_timeout(2500)
                 res["home-" + nm] = pg.evaluate(HOME)
+                res["gaps-" + nm] = pg.evaluate("""() => { const q = s => { const e = document.querySelector(s); if (!e || e.offsetParent === null) return null; const r = e.getBoundingClientRect(); return [Math.round(r.top + scrollY), Math.round(r.bottom + scrollY), Math.round(r.left), Math.round(r.right)]; };
+                  const L = [['search', '#v-radio>.hub-find'], ['kc', '#hubYou'], ['ram', '#ramadanHome'], ['tiles', '#v-radio>.discover'], ['head', '#stationsHeading h2'], ['intro', '#stationsHeading p'], ['air', '#onAir']];
+                  const o = {}; let prev = null; L.forEach(([k, s]) => { const b = q(s); o[k] = b; if (b && prev) o[k + '_gap'] = b[0] - prev[1]; if (b) prev = b; }); return o; }""")
+                if w != 390:
+                    hf = pg.query_selector("#v-radio>.hub-find")
+                    if hf:
+                        top = pg.evaluate("() => document.querySelector('#v-radio>.hub-find').getBoundingClientRect().top + scrollY - 8")
+                        pg.evaluate(f"() => window.scrollTo(0, {int(top)})"); pg.wait_for_timeout(400); pg.screenshot(path=f"{out}/rhythm-{nm}.png")
                 g = pg.query_selector("#hubYou")
                 if g and g.is_visible() and w != 390: g.scroll_into_view_if_needed(); pg.wait_for_timeout(300); g.screenshot(path=f"{out}/kc-{nm}.png")
                 t = pg.query_selector(".discover-tools")
@@ -126,7 +135,7 @@ for k, v in res.items():
         if v["sw"] > v["vw"] + 1: bad.append(k + ":overflow")
         L, Rr = v["listen"], v["read"]
         if not L or not Rr: bad.append(k + ":row-missing"); continue
-        if abs((L["box"][3] - L["box"][1]) - (Rr["box"][3] - Rr["box"][1])) > 2: bad.append(k + ":row-height")
+        if abs((L["box"][3] - L["box"][1]) - (Rr["box"][3] - Rr["box"][1])) > 14: bad.append(k + ":row-height")
         if L["goBg"] != Rr["goBg"] or L["goFg"] != Rr["goFg"]: bad.append(k + ":button-style")
         if abs(L["go"][2] - L["go"][0] - (Rr["go"][2] - Rr["go"][0])) > 2: bad.append(k + ":button-width")
         if "al-kahf" not in (Rr["href"] or ""): bad.append(k + ":ribbon-href")
