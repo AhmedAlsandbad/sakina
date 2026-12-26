@@ -204,9 +204,11 @@ function setMeta(it) {
   const sh = $("#sheet"); if (photo) sh.dataset.photo = photo; else delete sh.dataset.photo;
   $("#capTitle").textContent = it.title;
   $("#capSub").textContent = it.sub;
-  $("#shEyebrow").textContent = it.eyebrow || "";
+  /* one live sign in the full player: the red "مباشر" badge; the eyebrow keeps the country and a sub that only says "live" is left out */
+  const isLive = it.kind === "live"; sh.dataset.kind = it.kind || "";
+  $("#shEyebrow").textContent = isLive ? (it.eyebrow || "").replace(/^بث مباشر\s*·\s*/, "") : (it.eyebrow || "");
   $("#shTitle").textContent = it.title;
-  $("#shSub").textContent = it.sub;
+  $("#shSub").textContent = isLive && /^\s*بث مباشر\s*$/.test(it.sub || "") ? "" : it.sub;
   if (it.kind === "live") {
     $("#heroEyebrow").textContent = it.eyebrow || "بث مباشر";
     $("#heroTitle").textContent = it.title;
@@ -3183,7 +3185,7 @@ window.sakinaApp = {
     addEventListener("hashchange", loadTools, { once: true });
     ["pointerdown", "keydown"].forEach(ev => addEventListener(ev, loadTools, { once: true, passive: true })); } }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=9ed1dc49"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=b9343ba1"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=b132436d"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */

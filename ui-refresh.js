@@ -180,7 +180,8 @@
   let lockArtTimer = 0;
 
   function lockContentType(title, eyebrow) {
-    const t = (title || "").trim(), e = (eyebrow || "").trim();
+    const t = (title || "").trim(), e = (eyebrow || "").trim(), shk = document.getElementById("sheet");
+    if (shk && shk.dataset.kind === "live") return { label:"مباشر", live:true };
     if (/^إذاعة\s|إذاعات|بث مباشر/.test(t + " " + e)) return { label:"مباشر", live:true };
     if (/الرقية/.test(t + " " + e)) return { label:"الرقية الشرعية", live:false };
     if (/قبل النوم|النوم/.test(e)) return { label:"قبل النوم", live:false };
@@ -493,7 +494,7 @@
     const sub = $("#shSub"), ttl = $("#shTitle"), eb = $("#shEyebrow");
     let key = "";
     const paint = () => {
-      const live = /بث مباشر|إذاعة/.test(((eb && eb.textContent) || "") + " " + ((ttl && ttl.textContent) || ""));
+      const live = sheet.dataset.kind ? sheet.dataset.kind === "live" : /بث مباشر|إذاعة/.test(((eb && eb.textContent) || "") + " " + ((ttl && ttl.textContent) || ""));
       const who = live ? (ttl && ttl.textContent) : ((sub && sub.textContent) || (ttl && ttl.textContent));
       const photo = sheet.dataset.photo || "";
       const name = (who || "سكينة") + "|" + photo;

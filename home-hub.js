@@ -247,12 +247,15 @@
     var air = document.createElement("div"); air.className = "on-air"; air.id = "onAir";
     air.innerHTML = '<span class="oa-art" aria-hidden="true"></span><div class="oa-copy"><span class="oa-kick"><i class="oa-dot" aria-hidden="true"></i><b>على الهواء</b><span class="oa-count" hidden></span></span><span class="oa-title"></span><small class="oa-sub"></small></div><button type="button" class="oa-go">استمع مباشرًا</button>';
     var head = document.getElementById("stationsHeading"); (head || dial).insertAdjacentElement(head ? "afterend" : "beforebegin", air);
-    var focusCard = null, lastFocus = null;
+    var focusCard = null, lastFocus = null, userTuned = false;
+    row.addEventListener("pointerdown", function () { userTuned = true; }, { passive: true }); row.addEventListener("wheel", function () { userTuned = true; }, { passive: true });
     function nameOf(c) { var h = c && c.querySelector("h3"); return h ? h.textContent.trim() : ""; }
     function stOf(c) { var b = c && c.querySelector("[data-st]"); return b ? b.dataset.st : ""; }
     function playing() { var i = app.info(); var k = i.item && i.item.key || ""; return k.indexOf("st:") === 0 && i.playing ? k.slice(3) : ""; }
     function paintAir() {
-      var on = playing(), card = on ? row.querySelector('[data-st="' + on + '"]') : null;
+      var on = playing(), ci = app.info(), ck = ci.item && ci.item.key || "", cued = !on && ck.indexOf("st:") === 0 && !userTuned ? ck.slice(3) : "";
+      /* a station opened from a link is shown here as ready, not the first station on the dial */
+      var card = (on || cued) ? row.querySelector('[data-st="' + (on || cued) + '"]') : null;
       card = card ? card.closest(".station-fav") || card : focusCard;
       var b = card && (card.matches("[data-st]") ? card : card.querySelector("[data-st]"));
       var full = b && b.dataset.key && window.SAKINA && SAKINA.STATIONS ? (SAKINA.STATIONS.find(function (x) { return "st:" + x.id === b.dataset.key; }) || {}).full : "";
@@ -260,11 +263,11 @@
       air.querySelector(".oa-title").textContent = full || nameOf(card) || "";
       var cnt = b && b.querySelector(".st-count"), txt = cnt && !cnt.hidden ? cnt.textContent.replace(/^\s*·\s*/, "") : "";
       var oc = air.querySelector(".oa-count"); oc.hidden = !txt; oc.textContent = txt;
-      air.querySelector(".oa-sub").textContent = on ? "بث مباشر الآن" : "اسحب المؤشر واختار المحطة";
+      air.querySelector(".oa-sub").textContent = on ? "بث مباشر الآن" : cued ? "جاهزة، اضغط استمع" : "اسحب المؤشر واختار المحطة";
       var go = air.querySelector(".oa-go"); go.textContent = on ? "إيقاف" : "استمع مباشرًا"; go.setAttribute("aria-pressed", String(!!on));
     }
     air.querySelector(".oa-go").addEventListener("click", function () {
-      var on = playing(), card = on ? row.querySelector('[data-st="' + on + '"]') : focusCard && focusCard.querySelector("[data-st]");
+      var on = playing(), ci = app.info(), ck = ci.item && ci.item.key || "", cued = !on && !userTuned && ck.indexOf("st:") === 0 ? ck.slice(3) : "", card = (on || cued) ? row.querySelector('[data-st="' + (on || cued) + '"]') : focusCard && focusCard.querySelector("[data-st]");
       if (card) card.click(); app.track && app.track("on_air_card", { st: on || stOf(focusCard) });
     });
     panel.addEventListener("click", function (e) {
