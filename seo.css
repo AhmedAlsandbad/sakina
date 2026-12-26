@@ -293,3 +293,30 @@ html[data-motion="reduce"] .time.next::after{animation:none!important}
 /* station stream unreachable: a calm line under the card */
 .station-note{grid-column:1/-1;margin:8px 0 0;padding:8px 12px;border-radius:12px;border:1px solid var(--rule,#ddcfac);background:color-mix(in srgb,var(--live,#b3321e) 6%,transparent);color:var(--ink,#1c2a24);font-size:.9rem;line-height:1.6}
 .station-note[hidden]{display:none}
+/* ===== Spacing pass (Dec 26, sakina-spacing-audit.md section A) ===== */
+/* digits: the UI font's own Arabic-Indic shapes with even spacing (same as the app pages) */
+@font-face{font-family:'Readex Pro';font-style:normal;font-weight:100 550;font-display:swap;src:url(/fonts/sakina-digits-400.woff2?v=c59d20f3) format('woff2');unicode-range:U+0660-0669,U+066B-066C}
+@font-face{font-family:'Readex Pro';font-style:normal;font-weight:551 900;font-display:swap;src:url(/fonts/sakina-digits-700.woff2?v=c53f8ea9) format('woff2');unicode-range:U+0660-0669,U+066B-066C}
+/* A3: links inside running text stay inline (no 44px boxes breaking the line height); the padding keeps a full touch area */
+.seo-content .box>p>a:not(:only-child),.seo-content p.note a,.seo-content p:has(>a~a)>a{display:inline!important;min-height:0!important;padding-block:10px;padding-inline:0;line-height:inherit}
+/* A4: group labels sit with the group below them */
+.seo-content .tb-label,.seo-content .quiz-label{margin:24px 0 8px!important}
+.seo-content .tb-label:first-child,.seo-content .quiz-label:first-child{margin-top:0!important}
+/* A5: «أكمل يومك في سكينة» starts a new part of the page */
+html body .daily-links{margin-top:28px!important}
+/* A6: h3 opens its part with room above it */
+.seo-content h3{margin:24px 0 8px}
+.seo-content h3:first-child,.seo-content .box>h3:first-child,.seo-content :is(summary,legend)+h3{margin-top:0}
+/* A7: share buttons on one row from 360 up, each 44 high */
+.seo-share{gap:6px;flex-wrap:nowrap}
+.seo-share .seo-share-btn{flex:1 1 0;min-width:0;justify-content:center;min-height:44px;padding:6px 10px;white-space:nowrap;font-size:.875rem}
+@media (max-width:359px){.seo-share{flex-wrap:wrap}}
+/* A8/A9: ornament, share row and intro 12 apart; the head lines up with the cards (16 margin) */
+.seo-content .seo-head{padding:2px 0 0}
+.seo-content .seo-share{margin:12px 0 12px}
+/* A11: end of page: chips to «أبلغ عن خطأ» 28, then 32 to the footer */
+.seo-content .related{margin-bottom:28px}
+/* B12: reciter head centred on phones, ornament and share row included */
+@media (max-width:560px){.rec-hero .sk-rule,.rec-hero .seo-rule{margin-inline:auto}.rec-hero .seo-share{justify-content:center}}
+/* B17: about page, inner card to the next heading */
+.seo-content .box+h2{margin-top:24px}

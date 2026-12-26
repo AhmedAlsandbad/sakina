@@ -4351,3 +4351,16 @@ html body .sc-land :is(.ln-trunk,.ln-bark){stroke:none!important}
 @media (min-width:761px){html body .scene #scNextTx{white-space:normal;flex-wrap:wrap;row-gap:2px}}
 /* the strip's times keep their own room on the narrowest phones (320) with the evenly spaced digits */
 @media (max-width:340px){html body .scene .hub-prayers .hp span{font-size:.6875rem!important;white-space:nowrap}html body .scene .hub-prayers.lp-on .hp.next span,html body .scene .hub-prayers .hp.next span{font-size:.8125rem!important}}
+/* ===== Spacing pass (Dec 26, sakina-spacing-audit.md) ===== */
+/* A14: «ليه سكينة؟» heading 8 to its intro, 12 to the first card, 16 to the buttons */
+html body .why-sakina .sh p{margin-top:8px!important}
+html body .why-sakina .why-grid{margin-top:12px;gap:12px}
+html body .why-sakina .why-actions{margin-top:16px!important;display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+/* A15: the two buttons share one size and width */
+html body .why-sakina .why-actions .chip{justify-content:center;min-height:44px;font-size:.875rem!important;font-weight:600!important;text-align:center;padding-inline:10px}
+/* A2/B1 home leftovers: no star divider between sections that have their own heading ornament; one clear gap instead */
+html body #v-radio>.sk-rule{display:none!important}
+/* B1: ayah card, reference to ayah 16 */
+html body #ayahDay .ad-ref,html body #ayahDay .ayah-ref{margin-bottom:16px!important}
+/* B1: chips to footer 32, footer links to its line 24 */
+html body .brand-intro{margin-bottom:32px}

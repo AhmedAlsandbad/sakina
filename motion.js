@@ -41,7 +41,7 @@
         e.target.classList.add("mo-in"); io.unobserve(e.target);
         setTimeout(function () { e.target.classList.remove("mo-rise", "mo-in"); e.target.style.removeProperty("--mo-d"); }, 1100);
       });
-    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
+    }, { rootMargin: "0px 0px 320px 0px", threshold: 0.08 });
     var pending = 0;
     new MutationObserver(function () { if (!pending) pending = requestAnimationFrame(function () { pending = 0; scan(); }); })
       .observe(document.getElementById("main") || document.body, { childList: true, subtree: true });
