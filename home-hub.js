@@ -209,10 +209,23 @@
     var bar = document.getElementById("prayerBarText"), pt = document.getElementById("scNextTx"), pc = document.getElementById("hubPrayers");
     function prayer() {
       if (!bar || !pt) return;
-      /* Dec 26 (his note on the line above the strip): the next prayer and its time lead, the time left sits at the
-         other end, smaller; same words as the bar */
-      var src = bar.innerHTML, m = src.match(/^<b>([^<]*)<\/b>\s*([^<]*?)\s*<span class="at">·\s*([^<]*)<\/span>$/);
-      var h = m ? '<b>' + m[1] + '</b><span class="at">' + m[3] + '</span><span class="in">' + m[2] + '</span>' : src.replace('<span class="at">· ', '<span class="at">');
+      /* Dec 26 (his notes on the line above the strip): one phrase on one baseline: the prayer in the headline's
+         face, a soft «بعد», then the time left in full words as the main figure. The clock time is not repeated
+         here; it stays once, in the strip. At the adhan itself the line says so. */
+      var src = bar.innerHTML, m = src.match(/^<b>([^<]*)<\/b>\s*([^<]*?)\s*<span class="at">/), h;
+      var AR = function (n) { return String(n).replace(/\d/g, function (c) { return "٠١٢٣٤٥٦٧٨٩"[c]; }); };
+      var en2 = function (t) { return +String(t).replace(/[٠-٩]/g, function (c) { return "٠١٢٣٤٥٦٧٨٩".indexOf(c); }); };
+      var hrs = function (n) { return n === 1 ? "ساعة" : n === 2 ? "ساعتين" : n <= 10 ? AR(n) + " ساعات" : AR(n) + " ساعة"; };
+      var mns = function (n) { return n === 1 ? "دقيقة" : n === 2 ? "دقيقتين" : n <= 10 ? AR(n) + " دقايق" : AR(n) + " دقيقة"; };
+      var nowM = pc ? parseFloat(pc.dataset.now) : NaN, adhan = null;
+      if (pc && !isNaN(nowM)) pc.querySelectorAll(".hp").forEach(function (e) { var t = e.dataset.t; if (!t || adhan) return; var q = t.split(":"), tm = +q[0] * 60 + +q[1]; if (nowM >= tm && nowM < tm + 2) adhan = (e.querySelector("b") || {}).textContent; });
+      if (adhan) h = '<b>' + adhan + '</b><span class="in">حان</span><span class="left">وقت الأذان</span>';
+      else if (m) {
+        var t = m[2], hh = 0, mm = 0, a = t.match(/([٠-٩0-9]+)\s*س/), b = t.match(/([٠-٩0-9]+)\s*د/);
+        if (a) hh = en2(a[1]); if (b) mm = en2(b[1]);
+        var left = hh && mm ? hrs(hh) + " و" + mns(mm) : hh ? hrs(hh) : mns(Math.max(1, mm));
+        h = '<b>' + m[1] + '</b><span class="in">بعد</span><span class="left">' + left + '</span>';
+      } else h = src;
       if (pt.innerHTML !== h) pt.innerHTML = h;
       var pb = document.getElementById("prayerBar"), l = pb && pb.getAttribute("aria-label");
       if (pc) pc.removeAttribute("aria-label");
@@ -599,4 +612,4 @@
 })();
 
 /* Dec 24: the home scene, alive (headline by time, sun and moon by the clock, tilt, continue buttons, prayer ring). */
-(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=58fcc912"; s.defer = true; document.head.appendChild(s); })();
+(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=6ab078f5"; s.defer = true; document.head.appendChild(s); })();
