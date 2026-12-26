@@ -1,0 +1,996 @@
+{
+ "ar-light-375-playing": {
+  "tiles": [
+   [
+    "تكرار",
+    76,
+    66,
+    false
+   ],
+   [
+    "النص",
+    76,
+    66,
+    false
+   ],
+   [
+    "العرض",
+    76,
+    66,
+    false
+   ],
+   [
+    "تكرار للحفظ",
+    76,
+    66,
+    false
+   ],
+   [
+    "حفظ بدون نت",
+    76,
+    75,
+    false
+   ],
+   [
+    "١×",
+    76,
+    75,
+    false
+   ],
+   [
+    "المؤقت",
+    76,
+    75,
+    false
+   ]
+  ],
+  "overlap": [],
+  "small": [],
+  "anyCut": false,
+  "lastFits": true,
+  "last": "المؤقت",
+  "vw": 375,
+  "sw": 375,
+  "cw": 375,
+  "order": {
+   "prev": 294,
+   "back": 237,
+   "fwd": 91,
+   "next": 34
+  }
+ },
+ "ar-light-375-paused": {
+  "tiles": [
+   [
+    "تكرار",
+    76,
+    66,
+    false
+   ],
+   [
+    "النص",
+    76,
+    66,
+    false
+   ],
+   [
+    "العرض",
+    76,
+    66,
+    false
+   ],
+   [
+    "تكرار للحفظ",
+    76,
+    66,
+    false
+   ],
+   [
+    "حفظ بدون نت",
+    76,
+    75,
+    false
+   ],
+   [
+    "١×",
+    76,
+    75,
+    false
+   ],
+   [
+    "المؤقت",
+    76,
+    75,
+    false
+   ]
+  ],
+  "overlap": [],
+  "small": [],
+  "anyCut": false,
+  "lastFits": true,
+  "last": "المؤقت",
+  "vw": 375,
+  "sw": 375,
+  "cw": 375,
+  "order": {
+   "prev": 294,
+   "back": 237,
+   "fwd": 91,
+   "next": 34
+  }
+ },
+ "en-light-375-playing": {
+  "noBar": true
+ },
+ "en-light-375-paused": {
+  "noBar": true
+ },
+ "ar-dark-375-playing": {
+  "tiles": [
+   [
+    "تكرار",
+    76,
+    66,
+    false
+   ],
+   [
+    "النص",
+    76,
+    66,
+    false
+   ],
+   [
+    "العرض",
+    76,
+    66,
+    false
+   ],
+   [
+    "تكرار للحفظ",
+    76,
+    66,
+    false
+   ],
+   [
+    "حفظ بدون نت",
+    76,
+    75,
+    false
+   ],
+   [
+    "١×",
+    76,
+    75,
+    false
+   ],
+   [
+    "المؤقت",
+    76,
+    75,
+    false
+   ]
+  ],
+  "overlap": [],
+  "small": [],
+  "anyCut": false,
+  "lastFits": true,
+  "last": "المؤقت",
+  "vw": 375,
+  "sw": 375,
+  "cw": 375,
+  "order": {
+   "prev": 294,
+   "back": 237,
+   "fwd": 91,
+   "next": 34
+  }
+ },
+ "ar-dark-375-paused": {
+  "tiles": [
+   [
+    "تكرار",
+    76,
+    66,
+    false
+   ],
+   [
+    "النص",
+    76,
+    66,
+    false
+   ],
+   [
+    "العرض",
+    76,
+    66,
+    false
+   ],
+   [
+    "تكرار للحفظ",
+    76,
+    66,
+    false
+   ],
+   [
+    "حفظ بدون نت",
+    76,
+    75,
+    false
+   ],
+   [
+    "١×",
+    76,
+    75,
+    false
+   ],
+   [
+    "المؤقت",
+    76,
+    75,
+    false
+   ]
+  ],
+  "overlap": [],
+  "small": [],
+  "anyCut": false,
+  "lastFits": true,
+  "last": "المؤقت",
+  "vw": 375,
+  "sw": 375,
+  "cw": 375,
+  "order": {
+   "prev": 294,
+   "back": 237,
+   "fwd": 91,
+   "next": 34
+  }
+ },
+ "ar-light-390-playing": {
+  "tiles": [
+   [
+    "تكرار",
+    80,
+    66,
+    false
+   ],
+   [
+    "النص",
+    80,
+    66,
+    false
+   ],
+   [
+    "العرض",
+    80,
+    66,
+    false
+   ],
+   [
+    "تكرار للحفظ",
+    80,
+    66,
+    false
+   ],
+   [
+    "حفظ بدون نت",
+    80,
+    75,
+    false
+   ],
+   [
+    "١×",
+    80,
+    75,
+    false
+   ],
+   [
+    "المؤقت",
+    80,
+    75,
+    false
+   ]
+  ],
+  "overlap": [],
+  "small": [],
+  "anyCut": false,
+  "lastFits": true,
+  "last": "المؤقت",
+  "vw": 390,
+  "sw": 390,
+  "cw": 390,
+  "order": {
+   "prev": 302,
+   "back": 244,
+   "fwd": 98,
+   "next": 40
+  }
+ },
+ "ar-light-390-paused": {
+  "tiles": [
+   [
+    "تكرار",
+    80,
+    66,
+    false
+   ],
+   [
+    "النص",
+    80,
+    66,
+    false
+   ],
+   [
+    "العرض",
+    80,
+    66,
+    false
+   ],
+   [
+    "تكرار للحفظ",
+    80,
+    66,
+    false
+   ],
+   [
+    "حفظ بدون نت",
+    80,
+    75,
+    false
+   ],
+   [
+    "١×",
+    80,
+    75,
+    false
+   ],
+   [
+    "المؤقت",
+    80,
+    75,
+    false
+   ]
+  ],
+  "overlap": [],
+  "small": [],
+  "anyCut": false,
+  "lastFits": true,
+  "last": "المؤقت",
+  "vw": 390,
+  "sw": 390,
+  "cw": 390,
+  "order": {
+   "prev": 302,
+   "back": 244,
+   "fwd": 98,
+   "next": 40
+  }
+ },
+ "en-light-390-playing": {
+  "noBar": true
+ },
+ "en-light-390-paused": {
+  "noBar": true
+ },
+ "ar-dark-390-playing": {
+  "tiles": [
+   [
+    "تكرار",
+    80,
+    66,
+    false
+   ],
+   [
+    "النص",
+    80,
+    66,
+    false
+   ],
+   [
+    "العرض",
+    80,
+    66,
+    false
+   ],
+   [
+    "تكرار للحفظ",
+    80,
+    66,
+    false
+   ],
+   [
+    "حفظ بدون نت",
+    80,
+    75,
+    false
+   ],
+   [
+    "١×",
+    80,
+    75,
+    false
+   ],
+   [
+    "المؤقت",
+    80,
+    75,
+    false
+   ]
+  ],
+  "overlap": [],
+  "small": [],
+  "anyCut": false,
+  "lastFits": true,
+  "last": "المؤقت",
+  "vw": 390,
+  "sw": 390,
+  "cw": 390,
+  "order": {
+   "prev": 302,
+   "back": 244,
+   "fwd": 98,
+   "next": 40
+  }
+ },
+ "ar-dark-390-paused": {
+  "tiles": [
+   [
+    "تكرار",
+    80,
+    66,
+    false
+   ],
+   [
+    "النص",
+    80,
+    66,
+    false
+   ],
+   [
+    "العرض",
+    80,
+    66,
+    false
+   ],
+   [
+    "تكرار للحفظ",
+    80,
+    66,
+    false
+   ],
+   [
+    "حفظ بدون نت",
+    80,
+    75,
+    false
+   ],
+   [
+    "١×",
+    80,
+    75,
+    false
+   ],
+   [
+    "المؤقت",
+    80,
+    75,
+    false
+   ]
+  ],
+  "overlap": [],
+  "small": [],
+  "anyCut": false,
+  "lastFits": true,
+  "last": "المؤقت",
+  "vw": 390,
+  "sw": 390,
+  "cw": 390,
+  "order": {
+   "prev": 302,
+   "back": 244,
+   "fwd": 98,
+   "next": 40
+  }
+ },
+ "ar-light-393-playing": {
+  "tiles": [
+   [
+    "تكرار",
+    80,
+    66,
+    false
+   ],
+   [
+    "النص",
+    80,
+    66,
+    false
+   ],
+   [
+    "العرض",
+    80,
+    66,
+    false
+   ],
+   [
+    "تكرار للحفظ",
+    80,
+    66,
+    false
+   ],
+   [
+    "حفظ بدون نت",
+    80,
+    75,
+    false
+   ],
+   [
+    "١×",
+    80,
+    75,
+    false
+   ],
+   [
+    "المؤقت",
+    80,
+    75,
+    false
+   ]
+  ],
+  "overlap": [],
+  "small": [],
+  "anyCut": false,
+  "lastFits": true,
+  "last": "المؤقت",
+  "vw": 393,
+  "sw": 393,
+  "cw": 393,
+  "order": {
+   "prev": 303,
+   "back": 246,
+   "fwd": 99,
+   "next": 42
+  }
+ },
+ "ar-light-393-paused": {
+  "tiles": [
+   [
+    "تكرار",
+    80,
+    66,
+    false
+   ],
+   [
+    "النص",
+    80,
+    66,
+    false
+   ],
+   [
+    "العرض",
+    80,
+    66,
+    false
+   ],
+   [
+    "تكرار للحفظ",
+    80,
+    66,
+    false
+   ],
+   [
+    "حفظ بدون نت",
+    80,
+    75,
+    false
+   ],
+   [
+    "١×",
+    80,
+    75,
+    false
+   ],
+   [
+    "المؤقت",
+    80,
+    75,
+    false
+   ]
+  ],
+  "overlap": [],
+  "small": [],
+  "anyCut": false,
+  "lastFits": true,
+  "last": "المؤقت",
+  "vw": 393,
+  "sw": 393,
+  "cw": 393,
+  "order": {
+   "prev": 303,
+   "back": 246,
+   "fwd": 99,
+   "next": 42
+  }
+ },
+ "en-light-393-playing": {
+  "noBar": true
+ },
+ "en-light-393-paused": {
+  "noBar": true
+ },
+ "ar-dark-393-playing": {
+  "tiles": [
+   [
+    "تكرار",
+    80,
+    66,
+    false
+   ],
+   [
+    "النص",
+    80,
+    66,
+    false
+   ],
+   [
+    "العرض",
+    80,
+    66,
+    false
+   ],
+   [
+    "تكرار للحفظ",
+    80,
+    66,
+    false
+   ],
+   [
+    "حفظ بدون نت",
+    80,
+    75,
+    false
+   ],
+   [
+    "١×",
+    80,
+    75,
+    false
+   ],
+   [
+    "المؤقت",
+    80,
+    75,
+    false
+   ]
+  ],
+  "overlap": [],
+  "small": [],
+  "anyCut": false,
+  "lastFits": true,
+  "last": "المؤقت",
+  "vw": 393,
+  "sw": 393,
+  "cw": 393,
+  "order": {
+   "prev": 303,
+   "back": 246,
+   "fwd": 99,
+   "next": 42
+  }
+ },
+ "ar-dark-393-paused": {
+  "tiles": [
+   [
+    "تكرار",
+    80,
+    66,
+    false
+   ],
+   [
+    "النص",
+    80,
+    66,
+    false
+   ],
+   [
+    "العرض",
+    80,
+    66,
+    false
+   ],
+   [
+    "تكرار للحفظ",
+    80,
+    66,
+    false
+   ],
+   [
+    "حفظ بدون نت",
+    80,
+    75,
+    false
+   ],
+   [
+    "١×",
+    80,
+    75,
+    false
+   ],
+   [
+    "المؤقت",
+    80,
+    75,
+    false
+   ]
+  ],
+  "overlap": [],
+  "small": [],
+  "anyCut": false,
+  "lastFits": true,
+  "last": "المؤقت",
+  "vw": 393,
+  "sw": 393,
+  "cw": 393,
+  "order": {
+   "prev": 303,
+   "back": 246,
+   "fwd": 99,
+   "next": 42
+  }
+ },
+ "ar-light-430-playing": {
+  "tiles": [
+   [
+    "تكرار",
+    90,
+    66,
+    false
+   ],
+   [
+    "النص",
+    90,
+    66,
+    false
+   ],
+   [
+    "العرض",
+    90,
+    66,
+    false
+   ],
+   [
+    "تكرار للحفظ",
+    90,
+    66,
+    false
+   ],
+   [
+    "حفظ بدون نت",
+    90,
+    66,
+    false
+   ],
+   [
+    "١×",
+    90,
+    66,
+    false
+   ],
+   [
+    "المؤقت",
+    90,
+    66,
+    false
+   ]
+  ],
+  "overlap": [],
+  "small": [],
+  "anyCut": false,
+  "lastFits": true,
+  "last": "المؤقت",
+  "vw": 430,
+  "sw": 430,
+  "cw": 430,
+  "order": {
+   "prev": 324,
+   "back": 265,
+   "fwd": 117,
+   "next": 58
+  }
+ },
+ "ar-light-430-paused": {
+  "tiles": [
+   [
+    "تكرار",
+    90,
+    66,
+    false
+   ],
+   [
+    "النص",
+    90,
+    66,
+    false
+   ],
+   [
+    "العرض",
+    90,
+    66,
+    false
+   ],
+   [
+    "تكرار للحفظ",
+    90,
+    66,
+    false
+   ],
+   [
+    "حفظ بدون نت",
+    90,
+    66,
+    false
+   ],
+   [
+    "١×",
+    90,
+    66,
+    false
+   ],
+   [
+    "المؤقت",
+    90,
+    66,
+    false
+   ]
+  ],
+  "overlap": [],
+  "small": [],
+  "anyCut": false,
+  "lastFits": true,
+  "last": "المؤقت",
+  "vw": 430,
+  "sw": 430,
+  "cw": 430,
+  "order": {
+   "prev": 324,
+   "back": 265,
+   "fwd": 117,
+   "next": 58
+  }
+ },
+ "en-light-430-playing": {
+  "noBar": true
+ },
+ "en-light-430-paused": {
+  "noBar": true
+ },
+ "ar-dark-430-playing": {
+  "tiles": [
+   [
+    "تكرار",
+    90,
+    66,
+    false
+   ],
+   [
+    "النص",
+    90,
+    66,
+    false
+   ],
+   [
+    "العرض",
+    90,
+    66,
+    false
+   ],
+   [
+    "تكرار للحفظ",
+    90,
+    66,
+    false
+   ],
+   [
+    "حفظ بدون نت",
+    90,
+    66,
+    false
+   ],
+   [
+    "١×",
+    90,
+    66,
+    false
+   ],
+   [
+    "المؤقت",
+    90,
+    66,
+    false
+   ]
+  ],
+  "overlap": [],
+  "small": [],
+  "anyCut": false,
+  "lastFits": true,
+  "last": "المؤقت",
+  "vw": 430,
+  "sw": 430,
+  "cw": 430,
+  "order": {
+   "prev": 324,
+   "back": 265,
+   "fwd": 117,
+   "next": 58
+  }
+ },
+ "ar-dark-430-paused": {
+  "tiles": [
+   [
+    "تكرار",
+    90,
+    66,
+    false
+   ],
+   [
+    "النص",
+    90,
+    66,
+    false
+   ],
+   [
+    "العرض",
+    90,
+    66,
+    false
+   ],
+   [
+    "تكرار للحفظ",
+    90,
+    66,
+    false
+   ],
+   [
+    "حفظ بدون نت",
+    90,
+    66,
+    false
+   ],
+   [
+    "١×",
+    90,
+    66,
+    false
+   ],
+   [
+    "المؤقت",
+    90,
+    66,
+    false
+   ]
+  ],
+  "overlap": [],
+  "small": [],
+  "anyCut": false,
+  "lastFits": true,
+  "last": "المؤقت",
+  "vw": 430,
+  "sw": 430,
+  "cw": 430,
+  "order": {
+   "prev": 324,
+   "back": 265,
+   "fwd": 117,
+   "next": 58
+  }
+ },
+ "_bad": [
+  "en-light-375-playing",
+  "en-light-375-paused",
+  "en-light-390-playing",
+  "en-light-390-paused",
+  "en-light-393-playing",
+  "en-light-393-paused",
+  "en-light-430-playing",
+  "en-light-430-paused"
+ ]
+}
