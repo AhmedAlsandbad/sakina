@@ -664,7 +664,9 @@ function fail() {
 function stop() { playbackEpoch++; clearTimeout(retryTimer); retryPending = false; P.want = false; P.waitNet = false; clearTimeout(P.stallT); audio.pause(); paint("idle"); }
 function toggle() {
   if (!P.cur) {
-    const saved = store.get("lastItem", null), it = saved && saved.key === "st:roqiah" ? stationItem(STATIONS.find(s => s.id === "roqiah")) : (saved || stationItem(STATIONS[0])), lq = store.get("lastQueue", null);
+    /* Dec 27 (row 71): a saved station is rebuilt from today's list, so an old line (frequencies) never comes back */
+    const saved = store.get("lastItem", null), savedSt = saved && /^st:/.test(saved.key || "") ? STATIONS.find(s => "st:" + s.id === saved.key) : null,
+      it = savedSt ? stationItem(savedSt) : (saved || stationItem(STATIONS[0])), lq = store.get("lastQueue", null);
     if (it.moshaf && lq && lq.moshaf === it.moshaf) {
       const q = lq.list.map(n => ({ kind: "file", key: `q:${lq.moshaf}:${n}`, title: "سورة " + (lq.names[n] || n), sub: lq.recName, eyebrow: it.eyebrow,
         url: surahUrl(lq.server, lq.files, n), rec: lq.rec, moshaf: lq.moshaf, n, seekAt: n === it.n ? it.seekAt : 0 }));
@@ -1066,7 +1068,7 @@ $("#shStageBtn").onclick = () => {
     }
     playerStageLoading = loadPlayerText().then(() => new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-stage.js?v=76072bca"; s.dataset.sakinaPlayerStage = "1";
+      s.src = "/player-stage.js?v=0369b760"; s.dataset.sakinaPlayerStage = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     })).catch(() => { playerStageLoading = null; toast("تعذّر فتح وضع العرض"); });
@@ -2096,6 +2098,9 @@ function openReciter(id, moshafId, fromPop) {
   curRec = r;
   const pool = r.moshaf.slice().sort((a, b) => (b.list.length - a.list.length) || ((b.type === "مرتل") - (a.type === "مرتل")));
   curMoshaf = pool.find(m => m.id === moshafId) || pool[0];
+  /* Dec 27 (row 63): a reciter chosen from the search results opens on its surahs; the search is put away and comes back
+     when you go back to the list */
+  { const aq = document.getElementById("ayahQ"); if (aq && aq.value.trim()) { recFromQuery = aq.value; aq.value = ""; aq.dispatchEvent(new Event("input", { bubbles: true })); } }
   $("#qPick").hidden = true; $("#qReciter").hidden = false; store.set("quranOpen", true);
   if (!fromPop && !(history.state && history.state.rec)) history.pushState({ rec: id }, "", "#quran");
   /* Same verified photo the player uses (REC_PHOTOS); letter monogram otherwise. */
@@ -2189,7 +2194,9 @@ $("#suraList").addEventListener("click", e => { if (!e.target.closest("#suraAll"
 $("#moshafChips").onclick = e => { const b = e.target.closest("[data-ms]"); if (!b) return; curMoshaf = curRec.moshaf.find(m => m.id === +b.dataset.ms);
   if (curMoshaf) track("moshaf_select", { reciter: curRec.name, riwaya: curMoshaf.rw, moshaf_type: curMoshaf.type || "" });
   $$("#moshafChips .chip").forEach(c => c.setAttribute("aria-pressed", c === b)); saveMode = false; renderSuras(); };
-function closeReciter() { saveMode = false; $("#qReciter").hidden = true; $("#qPick").hidden = false; store.set("quranOpen", false); $("#suraSearch").value = ""; refreshShelves(); }
+var recFromQuery = "";
+function closeReciter() { saveMode = false; $("#qReciter").hidden = true; $("#qPick").hidden = false; store.set("quranOpen", false); $("#suraSearch").value = ""; refreshShelves();
+  if (recFromQuery) { const aq = document.getElementById("ayahQ"), q = recFromQuery; recFromQuery = ""; if (aq) { aq.value = q; aq.dispatchEvent(new Event("input", { bubbles: true })); } } }
 if ($("#followRec")) $("#followRec").onclick = () => { if (!curRec) return;
   toggleFavorite("reciter", curRec.id); refreshShelves();
   const on = isFavorite("reciter", curRec.id);
@@ -3689,7 +3696,8 @@ if (document.getElementById("hubClips")) { const h = document.createElement("scr
    «كمّل القراءة» on home takes you back to where you stopped. */
 route();
 const savedLast = store.get("lastItem", null);
-const last = savedLast && savedLast.key === "st:roqiah" ? stationItem(STATIONS.find(s => s.id === "roqiah")) : savedLast;
+const lastSt = savedLast && /^st:/.test(savedLast.key || "") ? STATIONS.find(s => "st:" + s.id === savedLast.key) : null;
+const last = lastSt ? stationItem(lastSt) : savedLast;
 if (last) { P.cur = null; setMeta(last); $("#capSub").textContent = last.sub; }
 else document.body.classList.add("player-idle");
 if (!last || last.kind !== "live") { const s = STATIONS.find(x => x.id === store.get("lastStation", "cairo")) || STATIONS[0];

@@ -73,7 +73,9 @@ def build_data_js():
     pages = meta["pages"]
     assert len(pages) == 604 and [p["p"] for p in pages] == list(range(1, 605))
     quran = json.loads((ROOT / "scripts/data/quran-text-uthmani.json").read_text(encoding="utf-8"))
-    names = [s["name_ar"] for s in sorted(quran["surahs"], key=lambda s: s["number"])]
+    # Dec 27 (row 64): one spelling of the surah names everywhere, as in the Madinah mushaf index and the app's list
+    CANON = {"ابراهيم": "إبراهيم", "سبإ": "سبأ", "الانسان": "الإنسان", "النبإ": "النبأ", "الإنفطار": "الانفطار", "الإنشقاق": "الانشقاق"}
+    names = [CANON.get(s["name_ar"], s["name_ar"]) for s in sorted(quran["surahs"], key=lambda s: s["number"])]
     assert len(names) == 114
     # compact rows: [firstSurah,firstAyah,lastSurah,lastAyah,juz,hizb,surahsPresent]
     rows = [[p["first"][0], p["first"][1], p["last"][0], p["last"][1],
