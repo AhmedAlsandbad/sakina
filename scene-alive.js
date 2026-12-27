@@ -684,7 +684,7 @@
       SLOTS.slice(0, nF).forEach(function (q, i) {
         var fx3 = Math.min(CR - 5, cx0 + Wc * q[0]), fy3 = CT + Hc * q[1];
         /* the owl stays clear: a flower that would sit on it moves out past the owl's edge (an ellipse round its body) */
-        var erx = 17 + fsz / 2, ery = 21 + fsz / 2, ocy = owy - 14, ox = (fx3 - owx) / erx, oy = (fy3 - ocy) / ery, od = Math.hypot(ox, oy);
+        var erx = 20 + fsz / 2, ery = 25 + fsz / 2, ocy = owy - 15, ox = (fx3 - owx) / erx, oy = (fy3 - ocy) / ery, od = Math.hypot(ox, oy);
         if (od < 1) { if (od < .01) { ox = 0; oy = -1; od = 1; } fx3 = owx + ox / od * erx; fy3 = ocy + oy / od * ery; }
         var newest = i === nF - 1 && days[days.length - 1] === tk;
         fw += '<use href="#lnFlw" class="tf tf' + (i % 3) + (newest ? " tf-new" : "") + '" x="' + r1(fx3 - fsz / 2) + '" y="' + r1(fy3 - fsz / 2) + '" width="' + r1(fsz) + '" height="' + r1(fsz) + '"/>';
