@@ -162,6 +162,8 @@
     return null;
   }
 
+  var CD_ART = '<svg class="cd-art" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><path d="M33 5a8 8 0 1 0 6 13a6.4 6.4 0 1 1-6-13z" fill="currentColor" opacity=".9"/><path d="M15 2v6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M11 11h8l1.6 3H9.4z" fill="currentColor"/><path d="M10 14h10l-.8 14H10.8z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M12.4 17.5h5.2M12.6 21h4.8M12.8 24.5h4.4" stroke="currentColor" stroke-width=".9" opacity=".55"/><ellipse class="cd-flame" cx="15" cy="21" rx="2.2" ry="3.2" fill="#ffcf7a" opacity=".85"/><path d="M10.6 28h8.8l-1.4 3h-6z" fill="currentColor"/><circle cx="15" cy="33" r="1.1" fill="currentColor"/><circle cx="27" cy="27" r=".9" fill="currentColor" opacity=".6"/><circle cx="37" cy="31" r=".7" fill="currentColor" opacity=".45"/></svg>';
+
   /* ---------- adhkar tab card (Arabic app) ---------- */
   function seasonCard() {
     var host = document.getElementById("v-adhkar");
@@ -169,7 +171,10 @@
     var old = document.getElementById("seasonCard"); if (old) old.remove();
     var t = now(), h = hijri(t), s = season(h), today = fastReasons(noon(t)), next = nextFast(addDays(t, 1), 1), info = ramadanInfo(t);
     var html = '<div class="sc-top"><span class="sc-chip">' + (s ? "موسم" : "اليوم") + '</span><span class="sc-date">' + hijriText(h) + '</span></div>';
-    if (s) html += '<h3 class="sc-title">' + esc(s.title) + '</h3><p class="sc-q">' + esc(s.q) + '</p><p class="sc-src">' + esc(s.src) + '</p>' + (s.tip ? '<p class="sc-tip">' + esc(s.tip) + '</p>' : "");
+    /* Dec 27 (row 50): the card is compact so the adhkar come first. The title and the Ramadan countdown stay in view;
+       the ayah or hadith, its source, the tip and the fasting days open under «اقرأ المزيد», unchanged. */
+    if (s) html += '<h3 class="sc-title">' + esc(s.title) + '</h3>';
+    var more = s ? '<p class="sc-q">' + esc(s.q) + '</p><p class="sc-src">' + esc(s.src) + '</p>' + (s.tip ? '<p class="sc-tip">' + esc(s.tip) + '</p>' : "") : "";
     var lines = [];
     if (today === null) lines.push("<b>النهارده " + ard(h.d) + " رمضان</b>: صيام الفريضة، تقبّل الله.");
     else {
@@ -179,12 +184,13 @@
     }
     var key = today && today.length ? today[0] : next && next.reasons ? next.reasons[0] : "";
     if (lines.length) {
-      html += '<details class="sc-fast"><summary><h4>صيام الأيام دي</h4><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="m6 9 6 6 6-6"/></svg></summary>' + lines.map(function (l) { return "<p>" + l + "</p>"; }).join("");
+      html += (s ? '<details class="sc-more"><summary><span>اقرأ المزيد</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="m6 9 6 6 6-6"/></svg></summary>' + more : "") + '<details class="sc-fast"><summary><h4>صيام الأيام دي</h4><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="m6 9 6 6 6-6"/></svg></summary>' + lines.map(function (l) { return "<p>" + l + "</p>"; }).join("");
       if (key && FAST_TEXT[key]) html += '<p class="sc-q sm">' + esc(FAST_TEXT[key][0]) + '</p><p class="sc-src">' + esc(FAST_TEXT[key][1]) + "</p>";
-      html += "</details>";
-    }
+      html += "</details>" + (s ? "</details>" : "");
+    } else if (s) html += '<details class="sc-more"><summary><span>اقرأ المزيد</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="m6 9 6 6 6-6"/></svg></summary>' + more + "</details>";
     var acts = [];
-    if (info && info.days) acts.push('<a class="sc-act sc-cd" href="/ramadan/">' + moon(h.d, 28) + "<span>رمضان بعد " + ard(info.days) + (info.days <= 10 ? " أيام" : " يومًا") + "</span></a>");
+    /* Dec 27 (row 51): the countdown looks like Ramadan: a small lantern and crescent, and the number in large gold */
+    if (info && info.days) acts.push('<a class="sc-act sc-cd" href="/ramadan/">' + CD_ART + '<span class="cd-tx"><small>رمضان بعد</small><b><span class="cd-n">' + ard(info.days) + "</span> " + (info.days <= 10 ? "أيام" : "يومًا") + '</b></span><span class="cd-go" aria-hidden="true">‹</span></a>');
     else if (info && info.inRamadan) acts.push('<a class="sc-act" href="/ramadan/">صفحة رمضان: الإمساكية والختمة</a>');
     if (window.SakinaReminders && window.SakinaReminders.showSettings) acts.push('<button type="button" class="sc-act" data-sc-remind>تذكير بالصيام</button>');
     if (themeAvailable()) acts.push('<button type="button" class="sc-act" data-sc-theme>' + (document.documentElement.classList.contains("sakina-ramadan-theme") ? "إيقاف ثيم رمضان" : "تشغيل ثيم رمضان") + "</button>");
