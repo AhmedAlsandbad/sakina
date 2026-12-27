@@ -4924,6 +4924,14 @@ html body header.top .lang-switch,html body header.top a.icon-btn.lang-switch,ht
   html:not([lang="en"]) body .scene .scene-acts>*{flex:1 1 auto!important;min-width:0!important;padding-inline:14px!important;white-space:nowrap;font-size:.9375rem!important}
   html:not([lang="en"]) body .scene .scene-acts>* svg{flex:none}}
 @media (max-width:359px){html:not([lang="en"]) body .scene .scene-acts>*{padding-inline:10px!important;font-size:.875rem!important}}
+/* «شجرتك» (Dec 27, row 58): flowers on the home tree, one for each reading day */
+.sc-land .ln-tflowers .tf{color:#fbf1dc}
+.sc-land .ln-tflowers .tf1{color:#f4c9c3}
+.sc-land .ln-tflowers .tf2{color:#f6dd96}
+.scene.is-night .sc-land .ln-tflowers{opacity:.6}
+@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .sc-land .ln-tflowers .tf-new{transform-box:fill-box;transform-origin:center;animation:tfOpen 1.6s cubic-bezier(.2,.7,.2,1) .8s both}}
+@keyframes tfOpen{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+html body .qdays-card .qd-tree{display:block;margin-top:4px;font-size:.75rem;line-height:1.6;color:var(--dim)}
 /* (live check, Dec 27) the path and its lanterns read clearly by day */
 .sc-land .ln-path .pa-way{fill:color-mix(in srgb,var(--h2) 28%,#f4e4bd)!important;opacity:1!important}
 .scene.is-night .sc-land .ln-path .pa-way{opacity:.6!important}

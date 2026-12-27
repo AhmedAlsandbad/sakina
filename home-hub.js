@@ -124,7 +124,9 @@
     }
     var el = document.createElement("section");
     el.id = "qdaysCard"; el.className = "qdays-card"; el.setAttribute("aria-label", "أيامك مع القرآن");
-    el.innerHTML = '<div class="qd-txt"><b>أيامك مع القرآن</b><span>' + head + ' · ' + ard(month) + ' من آخر ٣٠ يومًا</span></div><div class="qd-week" aria-hidden="true">' + dots + '</div>';
+    /* «شجرتك» (row 58): one quiet line on what the flowers on the home tree mean, and where they are kept */
+    el.dataset.tree = "1";
+    el.innerHTML = '<div class="qd-txt"><b>أيامك مع القرآن</b><span>' + head + ' · ' + ard(month) + ' من آخر ٣٠ يومًا</span><small class="qd-tree">كل يوم تقرأ فيه تتفتح زهرة على شجرة الصفحة الرئيسية. تُحفظ على جهازك فقط، ومسح بيانات المتصفح يمسحها.</small></div><div class="qd-week" aria-hidden="true">' + dots + '</div>';
     rr.insertAdjacentElement("afterend", el);
   })();
 
@@ -639,4 +641,4 @@
 })();
 
 /* Dec 24: the home scene, alive (headline by time, sun and moon by the clock, tilt, continue buttons, prayer ring). */
-(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=c1802b6d"; s.defer = true; document.head.appendChild(s); })();
+(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=803ea8dd"; s.defer = true; document.head.appendChild(s); })();
