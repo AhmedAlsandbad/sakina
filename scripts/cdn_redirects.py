@@ -64,7 +64,7 @@ for b in bad: print(b["verdict"], b["url"], "->", b["final"], b["folder_name"], 
 
 # Reciter hubs play base + NNN.mp3 for all 114 surahs (seo-core.js recAll). For every base, list the surahs whose
 # address ends in the base's own recording, so the player can skip the rest instead of playing another reciter.
-BASE_RX = re.compile(r'data-server="(https://cdn\.mp3quran\.net/audio/[a-z0-9-]+/r\d+/)"')
+BASE_RX = re.compile(r'data-server="(https://[^"]+/)"')
 bases = set()
 for p in ROOT.rglob("index.html"):
     if any(x in p.parts for x in (".git", "out")): continue
@@ -76,8 +76,11 @@ with cf.ThreadPoolExecutor(16) as ex:
     out = list(ex.map(fin, jobs))
 have, other = collections.defaultdict(list), collections.defaultdict(list)
 for b, n, f, s in out:
-    own = b.split("/")[4]
-    if f and f.split("/")[4] == own and f.split("/")[5] == b.split("/")[5]: have[b].append(n)
+    if "cdn.mp3quran.net/" in b:
+        ok = bool(f) and f.split("/")[4] == b.split("/")[4] and f.split("/")[5] == b.split("/")[5]
+    else:  # a server or archive folder: the file must be there, under the same folder, with no error
+        ok = bool(f) and str(s) in ("200", "206") and (f.startswith(b) or "archive.org" in b)
+    if ok: have[b].append(n)
     else: other[b].append([n, f, str(s)])
 json.dump({"have": {b: sorted(v) for b, v in have.items()}, "other": other, "bases": sorted(bases)}, open(OUT / "cdn-bases.json", "w"), ensure_ascii=False, indent=0)
 print("bases", len(bases), "surah links", len(out))
