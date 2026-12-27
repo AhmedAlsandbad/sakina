@@ -580,7 +580,7 @@
   var FBIRD = '<g class="fb-wings"><path class="fb-w fb-w2" d="M-.6-1.2C-2.6-5.6-5.6-8-9.6-8.6c2.4 2 3.8 4.8 4.4 7.8z"/></g>' +
     '<path class="fb-body" d="M-7 .6C-4.6-1.6-.2-2.2 3.8-1.4l2.6-1.6.8.8-1.8 1.6C3.8 1.6-1.2 2.4-7 .6z"/>' +
     '<g class="fb-wings"><path class="fb-w" d="M.6-1.2C-.6-6.6-3.6-10-8.4-11.4c2.8 2.8 4.2 6.4 4.4 10.6z"/></g>';
-  var GEO = null;
+  var GEO = null, WIDE = false;
   function drawLand(w, h, hz, top, lb, tb, mx, clear) {
     var tree = [], g = [];
     /* the tree's room: left of the buttons and clear of the words above them */
@@ -658,18 +658,22 @@
       cg[i % 3] += '<path class="ln-leaf" d="M0 0c3.4-3.6 9-3.6 12.4 0c-3.4 3.6-9 3.6-12.4 0z" transform="translate(' + r1(Math.min(CR - 8, cx0 + Wc * q[0])) + " " + r1(CT + Hc * q[1]) + ") rotate(" + q[2] + ')"/>'; });
     tree.push('<g class="ln-crown"><g class="ln-c1">' + cg[0] + '</g><g class="ln-c3">' + cg[2] + '</g><g class="ln-c2">' + cg[1] + "</g>" + '<g class="ln-hls">' + hl + "</g></g>");
     tree.push(br);
-    tree.push('<path class="ln-fall" d="M0 0c3.4-3.6 9-3.6 12.4 0c-3.4 3.6-9 3.6-12.4 0z" transform="translate(' + r1(CR * .55) + " " + r1(CB - 6) + ')"/>');
+    /* Dec 27 (his note: a leaf behind EN): the falling leaf's animation replaced its place on the tree, so it fell from the
+       top-left corner of the sky; it now falls inside a group that holds its place */
+    tree.push('<g transform="translate(' + r1(CR * .55) + " " + r1(CB - 6) + ')"><path class="ln-fall" d="M0 0c3.4-3.6 9-3.6 12.4 0c-3.4 3.6-9 3.6-12.4 0z"/></g>');
     /* ground: far dunes, the middle hill with the village, the near ground */
     var far = wave(-10, w + 10, function (x) { return hz + 9 + 4 * Math.sin(x / w * 7.6 + .6) + 2 * Math.sin(x / w * 17); }) + "L" + (w + 10) + " " + (h + 2) + "L-10 " + (h + 2) + "Z";
     var sp = Math.max(110, w * 0.3);
-    var mid = wave(-10, w + 10, function (x) { var d = (x - mx) / sp; return hz + 24 - 20 * Math.exp(-d * d) + 2.4 * Math.sin(x / w * 9 + 2); }) + "L" + (w + 10) + " " + (h + 2) + "L-10 " + (h + 2) + "Z";
+    /* on wide screens the time-left line sits just under the horizon: the hill and the mosque rise a little to keep clear of it */
+    var lift = WIDE ? 18 : 0;
+    var mid = wave(-10, w + 10, function (x) { var d = (x - mx) / sp; return hz + 24 - (20 + lift) * Math.exp(-d * d) + 2.4 * Math.sin(x / w * 9 + 2); }) + "L" + (w + 10) + " " + (h + 2) + "L-10 " + (h + 2) + "Z";
     var near = wave(-10, w + 10, function (x) { return hz + 32 + 3 * Math.sin(x / w * 5.2 + 1.1); }) + "L" + (w + 10) + " " + (h + 2) + "L-10 " + (h + 2) + "Z";
     /* Dec 27 (rows 55, 57, his ask «فكر اكتر», the scene is the site's signature): the mosque is the heart of the picture,
        larger and drawn with a hall, arched windows, a door, a dome on its drum and a minaret with a balcony; an original
        drawing in the scene's own flat style. A path climbs to its door with four small lanterns that light one by one as the
        next adhan nears (an hour, 40, 20 and 8 minutes before); at the adhan the whole mosque glows. A small still pool
        beside it holds the sun by day and the moon by night. Two small houses stand on the far side of the minaret. */
-    var y0 = hz + 5, v = "", L = EN ? 1 : -1, X = function (dx) { return r1(mx + L * dx); };
+    var y0 = hz + 5 - lift, v = "", L = EN ? 1 : -1, X = function (dx) { return r1(mx + L * dx); };
     var mnx = mx - L * 34;
     /* hall, side domes, drum, dome, finial */
     v += '<g class="ln-ms">';
@@ -703,7 +707,7 @@
     var msg = '<ellipse class="ln-msglow" cx="' + mx + '" cy="' + (y0 - 16) + '" rx="54" ry="40" fill="url(#lnAdG)"/>';
     /* the path from the foreground to the door, widening toward the viewer, with its lanterns */
     var pth = function (t) { var x0 = mx + L * 2, x1 = mx + L * 74, xa = x0 + L * 36, ya = y0 + 22; var u = 1 - t;
-      return [u * u * x1 + 2 * u * t * xa + t * t * x0, u * u * (hz + 34) + 2 * u * t * ya + t * t * (y0 + 6)]; };
+      return [u * u * x1 + 2 * u * t * xa + t * t * x0, u * u * (hz + (WIDE ? 16 - lift : 34)) + 2 * u * t * ya + t * t * (y0 + 6)]; };
     var pl = "", pr = "";
     for (var pi = 0; pi <= 16; pi++) { var tq = pi / 16, P = pth(tq), wdt = 11 - 8.4 * tq; pl += (pi ? "L" : "M") + r1(P[0] - wdt / 2) + " " + r1(P[1]); pr = "L" + r1(P[0] + wdt / 2) + " " + r1(P[1]) + pr; }
     var lamps = "";
@@ -713,7 +717,8 @@
     var path = '<g class="ln-path"><path class="pa-way" d="' + pl + pr + 'Z"/>' + lamps + "</g>";
     /* the pool on the tree's side of the mosque, holding the sky, with the light of the sun or the moon on it */
     var pcx = mx - L * 60, pcy = hz + 24;
-    var pool = '<g class="ln-pool"><ellipse class="po-rim" cx="' + r1(pcx) + '" cy="' + r1(pcy + .8) + '" rx="17" ry="4.6"/><ellipse class="po-water" cx="' + r1(pcx) + '" cy="' + r1(pcy) + '" rx="15.4" ry="3.6"/>' +
+    /* on wide screens the time-left line sits right under the horizon, so the pool stays out and the path is shorter */
+    var pool = WIDE ? "" : '<g class="ln-pool"><ellipse class="po-rim" cx="' + r1(pcx) + '" cy="' + r1(pcy + .8) + '" rx="17" ry="4.6"/><ellipse class="po-water" cx="' + r1(pcx) + '" cy="' + r1(pcy) + '" rx="15.4" ry="3.6"/>' +
       '<ellipse class="po-sun" cx="' + r1(pcx + L * 4) + '" cy="' + r1(pcy - .4) + '" rx="3.6" ry="1"/><ellipse class="po-moon" cx="' + r1(pcx - L * 3) + '" cy="' + r1(pcy - .2) + '" rx="2.6" ry=".8"/>' +
       '<path class="po-ripple" d="M' + r1(pcx - 9) + " " + r1(pcy + 1) + "h5M" + r1(pcx + 3) + " " + r1(pcy + 1.6) + 'h6"/></g>';
     /* by day: small flowers and grass on the far side from the tree, clear of the words */
@@ -742,7 +747,7 @@
       art.parentNode.insertBefore(land, art.nextSibling); sc.classList.add("has-land"); moonHalo();
     }
     var r = sc.getBoundingClientRect(), s = Math.max(w / 400, h / 260), oy = h - 260 * s, ox = (w - 400 * s) / 2;
-    var hz = Math.round(oy + YH * s), wide = window.innerWidth > 760;
+    var hz = Math.round(oy + YH * s), wide = window.innerWidth > 760; WIDE = wide;
     var acts = sc.querySelector(".scene-acts"), pills = sc.querySelectorAll(".scene-acts .pill");
     var top = wide ? Math.max(84, hz - 120) : (acts ? Math.round(acts.getBoundingClientRect().bottom - r.top) : Math.round(h * .4));
     /* the nearest edge of the buttons and the words on the tree's side */
