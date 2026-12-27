@@ -317,3 +317,13 @@ html.stg-open .dock,html.stg-open .dock-toggle,html.stg-open .tabs-bottom{displa
 .stg[data-mode="page"].stg-clean .stg-times{font-size:.72rem}
 .stg[data-mode="page"].stg-clean .stg-pnav{width:44px;height:44px}
 .stg[data-mode="page"].stg-clean .stg-skip{width:44px;height:44px}
+
+/* Dec 27 v5 (re-check at Mo's ask, iPhone sizes, no Fullscreen API):
+   the page and bottom options now fit, but the first line's upper marks
+   touched the top edge, the swipe hint covered the middle of the page,
+   and the exit target was 38px. Give the text breathing room (fitPage
+   already subtracts the padding), move the hint above the controls,
+   and make exit a full 44px target. */
+.stg[data-mode="page"].stg-clean .stg-pbox{padding-top:16px}
+.stg[data-mode="page"].stg-clean .stg-hint{top:auto;bottom:calc(152px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:.8rem;padding:7px 14px}
+.stg[data-mode="page"].stg-clean .stg-cleanexit{width:44px;height:44px}

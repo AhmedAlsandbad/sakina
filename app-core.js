@@ -1218,7 +1218,7 @@ $("#shStageBtn").onclick = () => {
   if (!playerStageLoading) {
     if (!document.querySelector('link[data-sakina-player-stage]')) {
       const l = document.createElement("link");
-      l.rel = "stylesheet"; l.href = "/player-stage.css?v=b3dc95c6"; l.dataset.sakinaPlayerStage = "1";
+      l.rel = "stylesheet"; l.href = "/player-stage.css?v=9ca5d6e5"; l.dataset.sakinaPlayerStage = "1";
       document.head.appendChild(l);
     }
     playerStageLoading = loadPlayerText().then(() => new Promise((resolve, reject) => {
