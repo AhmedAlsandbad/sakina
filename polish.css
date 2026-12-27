@@ -174,7 +174,7 @@ body #adhList .dhikr.done .ring{box-shadow:0 0 0 3px color-mix(in srgb,var(--ok)
 .appearance-controls{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 12px;align-items:center;padding:0 15px 15px}
 .appearance-controls select{min-width:0;min-height:44px;border:1px solid var(--rule);border-radius:10px;background:var(--panel-2);color:var(--ink);padding:7px;font:inherit}
 .appearance-controls .motion-choice{grid-column:1 / -1;display:flex;align-items:center;gap:8px;min-height:40px}
-@media(max-width:380px){body #hero .radio-station-controls{gap:6px}body #hero .radio-station-controls button{min-width:36px;min-height:36px}}
+@media(max-width:380px){body #hero .radio-station-controls{gap:6px}body #hero .radio-station-controls button{min-width:44px;min-height:44px}}
 @media(prefers-reduced-motion:reduce){body #hero.playing .radio-live-light,body #qReading .page-arrive{animation:none!important}body #adhList .dhikr.bump .ring{transition:none!important;transform:none}}
 html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-motion="reduce"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 

@@ -99,8 +99,20 @@ const idle = f => ("requestIdleCallback" in window ? requestIdleCallback(f, { ti
 const todayKey = () => { const d = new Date(); let tz = null; try { tz = JSON.parse(localStorage.getItem("sakina:cityTz") || "null"); } catch (e) {}
   if (tz) try { const p = {}; new Intl.DateTimeFormat("en-US", { timeZone: tz, year: "numeric", month: "numeric", day: "numeric" }).formatToParts(d).forEach(x => { p[x.type] = x.value; }); if (p.year) return p.year + "-" + (+p.month) + "-" + (+p.day); } catch (e) {}
   return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
-let toastT;
-function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2400); }
+let toastT, toastQueued = null;
+/* HIG Wave 1: #toast is hidden behind mushaf immersion, so a toast raised
+   there was lost. Queue the latest one and show it on exit instead. */
+function toast(msg) {
+  if (document.body.classList.contains("mr-immersive")) { toastQueued = msg; return; }
+  const t = $("#toast"); if (!t) return;
+  t.textContent = msg; t.classList.add("show"); clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove("show"), 2400);
+}
+new MutationObserver(() => {
+  if (toastQueued && !document.body.classList.contains("mr-immersive")) {
+    const m = toastQueued; toastQueued = null; toast(m);
+  }
+}).observe(document.body, { attributes: true, attributeFilter: ["class"] });
 
 const favs = store.get("favorites", {});
 let radioFavOnly = false, recFavOnly = false, recFilter = "all";

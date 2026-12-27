@@ -91,6 +91,12 @@
   const nextDayStr = s => { const [d, m, y] = s.split("-").map(Number);
     const t = new Date(Date.UTC(y, m - 1, d + 1));
     return `${String(t.getUTCDate()).padStart(2, "0")}-${String(t.getUTCMonth() + 1).padStart(2, "0")}-${t.getUTCFullYear()}`; };
+  /* HIG Wave 1: last-known times, date-labelled, so a failed refresh shows
+     real times with their date + retry instead of silent dashes. */
+  const cacheKey = "sakina:prayer-last:" + key;
+  const saveLast = (date, t) => { try { localStorage.setItem(cacheKey, JSON.stringify({ date, timings: t })); } catch (e) {} };
+  const readLast = () => { try { const v = JSON.parse(localStorage.getItem(cacheKey) || "null");
+    return v && v.date && v.timings && prayers.every(([k]) => v.timings[k]) ? v : null; } catch (e) { return null; } };
   const timingsUrl = date => `https://api.aladhan.com/v1/timings/${date}?latitude=${cfg.lat}&longitude=${cfg.lng}&method=${cfg.method}&school=${cfg.school || 0}`;
   /* After Isha the next prayer is tomorrow's Fajr, which drifts a minute a
      day from today's: fetch it once (retry at most every 5 minutes on
@@ -271,7 +277,7 @@
       const lab = el.querySelector("b"), nm = (prayers.find(([k]) => k === el.dataset.p) || [])[1];
       if (lab && nm && lab.textContent !== nm) lab.textContent = nm;
     });
-    loadedDate = times.dataset.date; tomorrowFajr = null; tomorrowFor = "";
+    loadedDate = times.dataset.date; tomorrowFajr = null; tomorrowFor = ""; saveLast(loadedDate, timings);
     summaryFor = loadedDate;  // the prerendered summary was written for this same date
     markNext();
     return true;
@@ -307,7 +313,7 @@
         ? `<div class="time minor" data-p="Sunrise"><b>${EN ? "Sunrise" : "الشروق"}</b><span>${to12(d.timings.Sunrise)}</span><small class="left" aria-live="off"></small></div>` : "";
       times.innerHTML = prayers.map(([k, n], i) =>
         `<div class="time" data-p="${k}"><b>${n}</b><span>${to12(d.timings[k])}</span><small class="left" aria-live="off"></small></div>` + (i === 0 ? sunrise : "")).join("");
-      timings = d.timings;
+      timings = d.timings; saveLast(forDate, timings);
       loadedDate = forDate; tomorrowFajr = null; tomorrowFor = "";
       markNext();
       if (summary) { summary.hidden = false; summaryFor = forDate; }
@@ -323,8 +329,11 @@
       timings = null; hero.hidden = true;
       if (summary) { summary.hidden = true; summary.textContent = ""; summaryFor = ""; }  // yesterday's line would be wrong now
       status.textContent = EN ? "Couldn't load the prayer times right now." : "تعذّر تحميل المواقيت الآن.";
-      times.innerHTML = EN ? '<div class="empty">Check your connection, then <button class="link-btn" id="prayerRetry" type="button">try again</button></div>'
-        : '<div class="empty">تحقق من الاتصال ثم <button class="link-btn" id="prayerRetry" type="button">أعد المحاولة</button></div>';
+      const last = readLast();
+      const lastHtml = last ? '<p class="muted">' + (EN ? "Last saved times (" + last.date + "): " : "آخر مواقيت محفوظة (" + ard(last.date) + "): ")
+        + prayers.map(([k, n]) => n + " " + to12(last.timings[k])).join(EN ? ", " : "، ") + "</p>" : "";
+      times.innerHTML = '<div class="empty">' + lastHtml + (EN ? 'Check your connection, then <button class="link-btn" id="prayerRetry" type="button">try again</button></div>'
+        : 'تحقق من الاتصال ثم <button class="link-btn" id="prayerRetry" type="button">أعد المحاولة</button></div>');
       const b = document.getElementById("prayerRetry");
       if (b) b.onclick = load;
     } finally {
@@ -364,8 +373,10 @@
       monthlyBox.innerHTML = `<div class="monthly-wrap"><table class="monthly"><thead>${head}</thead><tbody>${rows}</tbody></table></div><p class="muted">${EN ? `Calculation method: ${method()}${cfg.school === 1 ? ", with Asr calculated by the Hanafi school" : ""}. Hijri dates use the Umm al-Qura calendar. Times may differ by a minute or two from the official local calendar.` : `طريقة الحساب: ${methodName[cfg.method]}${cfg.school === 1 ? "، وتُحسب صلاة العصر بالمذهب الحنفي" : ""}. التاريخ الهجري بتقويم أم القرى. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي المحلي.`}</p>`;
     } catch (e) {
       monthlyFor = "";
-      monthlyBox.innerHTML = EN ? '<p class="muted">Couldn\'t load this month\'s table right now. Close the section and open it again to retry.</p>'
-        : '<p class="muted">تعذّر تحميل جدول الشهر الآن. أغلق القسم وافتحه للمحاولة مرة أخرى.</p>';
+      monthlyBox.innerHTML = EN ? '<p class="muted">Couldn\'t load this month\'s table right now. <button class="link-btn" id="monthlyRetry" type="button">Try again</button></p>'
+        : '<p class="muted">تعذّر تحميل جدول الشهر الآن. <button class="link-btn" id="monthlyRetry" type="button">أعد المحاولة</button></p>';
+      const mb = document.getElementById("monthlyRetry");
+      if (mb) mb.onclick = loadMonthly;
     }
   }
   if (monthlyDetails) monthlyDetails.addEventListener("toggle", () => { if (monthlyDetails.open) loadMonthly(); });

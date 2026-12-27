@@ -308,6 +308,15 @@
 
   function showUpdate(reg) {
     if ($("#sakinaUpdatePrompt")) return;
+    /* HIG Wave 1: never lose the update prompt behind mushaf immersion —
+       defer it until the reader exits (persistent exit already exists). */
+    if (document.body.classList.contains("mr-immersive")) {
+      const mo = new MutationObserver(() => {
+        if (!document.body.classList.contains("mr-immersive")) { mo.disconnect(); showUpdate(reg); }
+      });
+      mo.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+      return;
+    }
     addStyles();
     const box = document.createElement("div"); box.id = "sakinaUpdatePrompt"; box.className = "sakina-ux-update";
     box.setAttribute("role", "region");

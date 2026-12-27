@@ -12,6 +12,8 @@
   --fs-xs:.78rem; --fs-sm:.875rem; --fs-md:1rem; --fs-lg:1.125rem; --fs-xl:1.35rem; --fs-2xl:1.65rem; --fs-3xl:clamp(1.9rem,5.6vw,2.6rem);
   /* shape + space */
   --r-sm:10px; --r-md:14px; --r-lg:20px; --r-pill:999px; --gap:12px; --sec:36px;
+  /* HIG Wave 1 (2026-12-27): one spacing scale, Atlassian 8px base */
+  --space-025:2px; --space-050:4px; --space-075:6px; --space-100:8px; --space-150:12px; --space-200:16px; --space-250:20px; --space-300:24px; --space-400:32px; --space-500:40px; --space-600:48px; --space-800:64px; --space-1000:80px;
   --ease:cubic-bezier(.2,.8,.2,1);
   --dock-h:132px;
   color-scheme:dark;
@@ -153,7 +155,10 @@ select.chip{appearance:none;-webkit-appearance:none;padding-inline-end:32px;
 .group-h:first-child{margin-top:0}
 .letter{font-family:var(--f-display);font-size:var(--fs-lg);color:var(--dim);margin:8px 6px 0;line-height:1}
 .more{display:block;margin:12px auto 0;border:1px solid var(--rule);border-radius:999px;padding:8px 22px;color:var(--gold);background:var(--panel)}
-.empty{text-align:center;color:var(--dim);padding:24px 8px}
+/* HIG Wave 1: spacing tokens + one calm C-motion moment (fade, reduced-motion safe) */
+.empty{text-align:center;color:var(--dim);padding:var(--space-300) var(--space-100)}
+@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .empty{animation:skEmptyIn .32s ease both}}
+@keyframes skEmptyIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .sk{height:62px;border-radius:14px;background:var(--panel);position:relative;overflow:hidden}
 .sk::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--panel-2),transparent);transform:translateX(-100%);animation:sh 1.2s infinite linear}
 @keyframes sh{to{transform:translateX(100%)}}
@@ -506,7 +511,7 @@ header.top .wrap{min-height:68px;padding-block:6px;gap:12px}
 .logo span{display:none}
 .logo img{display:block;width:58px;height:58px;object-fit:contain;border-radius:12px;background:#faf9f3}
 .hd{gap:8px}
-.icon-btn{width:42px;height:42px;background:var(--panel);color:var(--ink)}
+.icon-btn{width:44px;height:44px;background:var(--panel);color:var(--ink)}
 .next-prayer{min-height:40px;display:flex;align-items:center;gap:5px;background:var(--panel);padding:6px 12px}
 .dedication{max-width:690px;padding:0;margin:26px auto 0;border-radius:22px;background:var(--panel);border:1px solid var(--rule);box-shadow:var(--shadow)}
 .dedication-frame{padding:26px clamp(18px,5vw,42px);border:0;border-radius:inherit}
