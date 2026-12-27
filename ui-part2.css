@@ -5245,3 +5245,9 @@ html.read-focus #mxSheet.mx-compact{left:10px!important;right:10px!important;bot
 html:not([data-motion="reduce"]) .mx-compact:not([hidden]) .mx-menu>*:nth-child(2){animation-delay:.035s}
 html:not([data-motion="reduce"]) .mx-compact:not([hidden]) .mx-menu>*:nth-child(3){animation-delay:.07s}}
 @keyframes mxRow{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+
+/* Tafsir options, Dec 27 (Jimmy: overkill): two books in the open, the rest behind «المزيد». */
+#tafsirPanel .tafsir-books [hidden]{display:none!important}
+#tafsirPanel .tafsir-books .tafsir-more{color:var(--gold)!important;font-weight:700}
+#tafsirPanel .tafsir-books .tafsir-more::after{content:" ▾";font-size:.75em}
+#tafsirPanel .tafsir-books .tafsir-more[aria-expanded="true"]::after{content:" ▴"}
