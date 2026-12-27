@@ -728,7 +728,12 @@
     const nm = n => btns[n - 1].textContent.replace(/^[\d\u0660-\u0669]+/, "");
     const mark = () => btns.forEach(b => { const on = +b.dataset.n === cur; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on && !a.paused)); });
     const paintNow = () => { if (!cur) { now.hidden = true; return; } now.hidden = false; now.textContent = (a.paused ? L("متوقف: سورة ", "Paused: Surah ") : L("يُتلى الآن: سورة ", "Now playing: Surah ")) + nm(cur) + " · " + who; playAll.lastElementChild.textContent = a.paused ? L("متابعة", "Resume") : L("إيقاف مؤقت", "Pause"); const ic = playAll.querySelector("svg"); if (ic) ic.innerHTML = a.paused ? '<path d="M7 5v14l11.5-7z"/>' : '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>'; };
+    /* row 72: only the surahs that are this reciter's own recording play; the rest are marked and skipped,
+       since the audio host answers a missing surah with another reciter's recording */
+    const have = box.dataset.have ? new Set(box.dataset.have.split(",").map(Number)) : null;
+    if (have) btns.forEach(b => { if (!have.has(+b.dataset.n)) { b.classList.add("na"); b.disabled = true; b.title = L("غير متاحة بصوت هذا القارئ", "Not recorded by this reciter"); } });
     const start = n => {
+      while (have && n <= 114 && !have.has(n)) n++;
       if (n > 114) { cur = 0; mark(); paintNow(); return; }
       cur = n; a.src = base + ("00" + n).slice(-3) + ".mp3";
       document.querySelectorAll("audio").forEach(x => { if (x !== a && !x.paused) x.pause(); });
@@ -737,6 +742,7 @@
     };
     box.addEventListener("click", e => {
       const b = e.target.closest(".rec-surahs [data-n]");
+      if (b && b.disabled) return;
       if (b) { const n = +b.dataset.n; if (n === cur) { a.paused ? a.play().catch(() => {}) : a.pause(); } else { skips = 0; start(n); } return; }
       if (e.target.closest(".rec-play-all")) { if (!cur) { skips = 0; start(1); } else a.paused ? a.play().catch(() => {}) : a.pause(); }
     });
