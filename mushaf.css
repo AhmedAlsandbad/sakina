@@ -237,3 +237,10 @@ html[data-motion="reduce"] *{animation-duration:.01ms!important;transition-durat
 /* Dec 27: immersive height in svh, not dvh — iOS Safari can report the
    large viewport in dvh while its bars are showing, which pushed the
    page bottom and the floating options bar below the visible area. */
+
+/* Dec 27 v5: in immersive reading the floating tools covered the last
+   line of the page. Reserve their height under the frame so the whole
+   page stays visible above the options, and bias the page upward so
+   tall phones do not open with a large empty band at the top. */
+body.mr-immersive .mr .mr-frame{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+body.mr-immersive .mr-stage img{object-position:50% 32%}
