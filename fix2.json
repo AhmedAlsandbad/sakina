@@ -1,0 +1,37 @@
+{
+ "_bad": [],
+ "from-read": {
+  "audio": true,
+  "reading": false,
+  "rec": true,
+  "n": 114,
+  "bad": [],
+  "sample": [
+   "الانفطار",
+   "الانشقاق",
+   "الدخان"
+  ],
+  "back": {
+   "q": "طاحون",
+   "reading": true,
+   "audio": false
+  }
+ },
+ "from-listen": {
+  "audio": true,
+  "reading": false,
+  "rec": true,
+  "n": 114,
+  "bad": [],
+  "sample": [
+   "الانفطار",
+   "الانشقاق",
+   "الدخان"
+  ],
+  "back": {
+   "q": "طاحون",
+   "reading": false,
+   "audio": true
+  }
+ }
+}
