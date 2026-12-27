@@ -1,0 +1,252 @@
+{
+ "_bad": [
+  "393-light radio gap {'gap': -1570, 'prev': 'hub-note-wrap', 'sw': 393, 'vw': 393}",
+  "393-dark radio gap {'gap': -1570, 'prev': 'hub-note-wrap', 'sw': 393, 'vw': 393}",
+  "320-light radio gap {'gap': -1729, 'prev': 'hub-note-wrap', 'sw': 320, 'vw': 320}",
+  "320-dark radio gap {'gap': -1728, 'prev': 'hub-note-wrap', 'sw': 320, 'vw': 320}",
+  "500-light radio gap {'gap': -1521, 'prev': 'hub-note-wrap', 'sw': 500, 'vw': 500}",
+  "500-dark radio gap {'gap': -1522, 'prev': 'hub-note-wrap', 'sw': 500, 'vw': 500}",
+  "1280-light radio gap {'gap': -1458, 'prev': 'hub-note-wrap', 'sw': 1280, 'vw': 1280}",
+  "1280-dark radio gap {'gap': -1458, 'prev': 'hub-note-wrap', 'sw': 1280, 'vw': 1280}"
+ ],
+ "393-light": {
+  "radio": {
+   "gap": -1570,
+   "prev": "hub-note-wrap",
+   "sw": 393,
+   "vw": 393
+  },
+  "names": null,
+  "open": {
+   "q": "",
+   "searching": false,
+   "recVisible": true,
+   "suras": 114,
+   "name": "أحمد طاحون",
+   "clicked": "أحمد طاحونحفص عن عاصم · ١١٤ سورة مرتل"
+  },
+  "back": {
+   "q": "طاحون",
+   "searching": true,
+   "recHidden": true
+  },
+  "notes": [
+   "تشغيل أالإماراتأبوظبيبث مباشر",
+   "تشغيل شالإماراتالشارقةبث مباشر"
+  ]
+ },
+ "393-dark": {
+  "radio": {
+   "gap": -1570,
+   "prev": "hub-note-wrap",
+   "sw": 393,
+   "vw": 393
+  },
+  "names": null,
+  "open": {
+   "q": "",
+   "searching": false,
+   "recVisible": true,
+   "suras": 114,
+   "name": "أحمد طاحون",
+   "clicked": "أحمد طاحونحفص عن عاصم · ١١٤ سورة مرتل"
+  },
+  "back": {
+   "q": "طاحون",
+   "searching": true,
+   "recHidden": true
+  },
+  "notes": [
+   "تشغيل أالإماراتأبوظبيبث مباشر",
+   "تشغيل شالإماراتالشارقةبث مباشر"
+  ]
+ },
+ "320-light": {
+  "radio": {
+   "gap": -1729,
+   "prev": "hub-note-wrap",
+   "sw": 320,
+   "vw": 320
+  },
+  "names": null
+ },
+ "320-dark": {
+  "radio": {
+   "gap": -1728,
+   "prev": "hub-note-wrap",
+   "sw": 320,
+   "vw": 320
+  },
+  "names": null
+ },
+ "500-light": {
+  "radio": {
+   "gap": -1521,
+   "prev": "hub-note-wrap",
+   "sw": 500,
+   "vw": 500
+  },
+  "names": null
+ },
+ "500-dark": {
+  "radio": {
+   "gap": -1522,
+   "prev": "hub-note-wrap",
+   "sw": 500,
+   "vw": 500
+  },
+  "names": null
+ },
+ "1280-light": {
+  "radio": {
+   "gap": -1458,
+   "prev": "hub-note-wrap",
+   "sw": 1280,
+   "vw": 1280
+  },
+  "names": null
+ },
+ "1280-dark": {
+  "radio": {
+   "gap": -1458,
+   "prev": "hub-note-wrap",
+   "sw": 1280,
+   "vw": 1280
+  },
+  "names": null
+ },
+ "en-390": {
+  "sw": 55,
+  "cw": 42,
+  "w": 44,
+  "cs": "44px"
+ },
+ "cue-390": "اضغط للتشغيل · منذ ١٩٦٤",
+ "en-500": {
+  "sw": 55,
+  "cw": 42,
+  "w": 44,
+  "cs": "44px"
+ },
+ "cue-500": "اضغط للتشغيل · منذ ١٩٦٤",
+ "strip-393x693-0550": {
+  "bottom": 525,
+  "bar": 618,
+  "title": "صباح النور مع القرآن",
+  "btnRows": 1
+ },
+ "strip-393x693-0710": {
+  "bottom": 579,
+  "bar": 618,
+  "title": "لحظة سكينة مع القرآن، كل يوم",
+  "btnRows": 1
+ },
+ "strip-393x693-1010": {
+  "bottom": 579,
+  "bar": 618,
+  "title": "لحظة سكينة مع القرآن، كل يوم",
+  "btnRows": 1
+ },
+ "strip-393x693-1210": {
+  "bottom": 579,
+  "bar": 618,
+  "title": "لحظة سكينة مع القرآن، كل يوم",
+  "btnRows": 1
+ },
+ "strip-393x693-1223": {
+  "bottom": 578,
+  "bar": 618,
+  "title": "استراحة هادية في نص يومك",
+  "btnRows": 1
+ },
+ "strip-393x693-1530": {
+  "bottom": 525,
+  "bar": 618,
+  "title": "دقايق سكينة قبل المغرب",
+  "btnRows": 1
+ },
+ "strip-393x693-1730": {
+  "bottom": 525,
+  "bar": 618,
+  "title": "دقايق سكينة قبل المغرب",
+  "btnRows": 1
+ },
+ "strip-393x693-1840": {
+  "bottom": 526,
+  "bar": 618,
+  "title": "ختام يومك بآية",
+  "btnRows": 1
+ },
+ "strip-393x693-2130": {
+  "bottom": 526,
+  "bar": 618,
+  "title": "ليلة هادية مع القرآن",
+  "btnRows": 1
+ },
+ "strip-393x693-2330": {
+  "bottom": 526,
+  "bar": 618,
+  "title": "ليلة هادية مع القرآن",
+  "btnRows": 1
+ },
+ "strip-390x844-0550": {
+  "bottom": 602,
+  "bar": 769,
+  "title": "صباح النور مع القرآن",
+  "btnRows": 2
+ },
+ "strip-390x844-0710": {
+  "bottom": 598,
+  "bar": 769,
+  "title": "لحظة سكينة مع القرآن، كل يوم",
+  "btnRows": 1
+ },
+ "strip-390x844-1010": {
+  "bottom": 599,
+  "bar": 769,
+  "title": "لحظة سكينة مع القرآن، كل يوم",
+  "btnRows": 1
+ },
+ "strip-390x844-1210": {
+  "bottom": 599,
+  "bar": 769,
+  "title": "لحظة سكينة مع القرآن، كل يوم",
+  "btnRows": 1
+ },
+ "strip-390x844-1223": {
+  "bottom": 654,
+  "bar": 769,
+  "title": "استراحة هادية في نص يومك",
+  "btnRows": 2
+ },
+ "strip-390x844-1530": {
+  "bottom": 601,
+  "bar": 769,
+  "title": "دقايق سكينة قبل المغرب",
+  "btnRows": 2
+ },
+ "strip-390x844-1730": {
+  "bottom": 545,
+  "bar": 769,
+  "title": "دقايق سكينة قبل المغرب",
+  "btnRows": 1
+ },
+ "strip-390x844-1840": {
+  "bottom": 545,
+  "bar": 769,
+  "title": "ختام يومك بآية",
+  "btnRows": 1
+ },
+ "strip-390x844-2130": {
+  "bottom": 545,
+  "bar": 769,
+  "title": "ليلة هادية مع القرآن",
+  "btnRows": 1
+ },
+ "strip-390x844-2330": {
+  "bottom": 545,
+  "bar": 769,
+  "title": "ليلة هادية مع القرآن",
+  "btnRows": 1
+ }
+}
