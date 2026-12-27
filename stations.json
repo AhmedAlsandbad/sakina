@@ -1,0 +1,156 @@
+{
+ "cairo": {
+  "name": "إذاعة القرآن الكريم من القاهرة",
+  "url": "https://stream.radiojar.com/8s5u5tpdtwzuv",
+  "raw": {
+   "ok": true,
+   "why": "65536 bytes audio/mpeg",
+   "ttfb": 1.86,
+   "final": "http://n06.radiojar.com/8s5u5tpdtwzuv?rj-ttl=5&rj-tok=AAABorbkf8sAnal1_wqRJIhClw"
+  },
+  "app": {
+   "state": "playing",
+   "ready": 3,
+   "mediaError": 0,
+   "time": 0.7,
+   "seconds": 2.1
+  }
+ },
+ "riyadh": {
+  "name": "إذاعة القرآن الكريم من الرياض",
+  "url": "https://stream.radiojar.com/0tpy1h0kxtzuv",
+  "raw": {
+   "ok": true,
+   "why": "65536 bytes audio/mpeg",
+   "ttfb": 1.42,
+   "final": "http://n0f.radiojar.com/0tpy1h0kxtzuv?rj-ttl=5&rj-tok=AAABorbkhq4AFXrPu7wseyHr3g"
+  },
+  "app": {
+   "state": "playing",
+   "ready": 3,
+   "mediaError": 0,
+   "time": 0.9,
+   "seconds": 2.1
+  }
+ },
+ "abudhabi": {
+  "name": "إذاعة القرآن الكريم من أبوظبي",
+  "url": "https://admn-radio-cdn-lb.starzplayarabia.com/out/v1/admn_radio_enc/quran/quran_hls_nd/index.m3u8",
+  "raw": {
+   "ok": true,
+   "why": "hls segment 4096 bytes video/MP2T",
+   "ttfb": 0.77,
+   "seg_ttfb": 0.87
+  },
+  "app": {
+   "state": "playing",
+   "ready": 4,
+   "mediaError": 0,
+   "time": 11.5,
+   "seconds": 11.1
+  }
+ },
+ "sharjah": {
+  "name": "إذاعة القرآن الكريم من الشارقة",
+  "url": "https://l3.itworkscdn.net/smcquranlive/quranradiolive/icecast.audio",
+  "raw": {
+   "ok": true,
+   "why": "65536 bytes audio/aac",
+   "ttfb": 1.0,
+   "final": "https://l3.itworkscdn.net/smcquranlive/quranradiolive/icecast.audio"
+  },
+  "app": {
+   "state": "playing",
+   "ready": 4,
+   "mediaError": 0,
+   "time": 0.6,
+   "seconds": 1.6
+  }
+ },
+ "mecca": {
+  "name": "إذاعة القرآن الكريم من مكة المكرمة",
+  "url": "https://stream.radiojar.com/4wqre23fytzuv",
+  "raw": {
+   "ok": true,
+   "why": "65536 bytes audio/mpeg",
+   "ttfb": 1.15,
+   "final": "http://n0f.radiojar.com/4wqre23fytzuv?rj-ttl=5&rj-tok=AAABorbkmPEACJHmMy_VMKrA1g"
+  },
+  "app": {
+   "state": "playing",
+   "ready": 3,
+   "mediaError": 0,
+   "time": 0.9,
+   "seconds": 2.6
+  }
+ },
+ "makkah": {
+  "name": "تلاوات القرآن الكريم المتواصلة",
+  "url": "https://edge.mixlr.com/channel/rwumx",
+  "raw": {
+   "ok": true,
+   "why": "65536 bytes audio/mp3",
+   "ttfb": 3.89,
+   "final": "https://edge.mixlr.com/channel/rwumx"
+  },
+  "app": {
+   "state": "playing",
+   "ready": 3,
+   "mediaError": 0,
+   "time": 0.6,
+   "seconds": 2.5
+  }
+ },
+ "oman": {
+  "name": "إذاعة القرآن الكريم من سلطنة عُمان",
+  "url": "https://partwota.cdn.mgmlcdn.com/quranrdoorg/quranrdo.stream_aac/chunklist.m3u8",
+  "raw": {
+   "ok": true,
+   "why": "hls segment 4096 bytes audio/x-aac",
+   "ttfb": 0.39,
+   "seg_ttfb": 0.16
+  },
+  "app": {
+   "state": "playing",
+   "ready": 4,
+   "mediaError": 0,
+   "time": 0.6,
+   "seconds": 1.0
+  }
+ },
+ "zitouna": {
+  "name": "إذاعة الزيتونة للقرآن الكريم",
+  "url": "https://radio.radiotunisienne.tn/radiozaitouna",
+  "raw": {
+   "ok": true,
+   "why": "65536 bytes audio/mpeg",
+   "ttfb": 1.35,
+   "final": "https://radio.radiotunisienne.tn/radiozaitouna"
+  },
+  "app": {
+   "state": "playing",
+   "ready": 3,
+   "mediaError": 0,
+   "time": 0.9,
+   "seconds": 5.1
+  }
+ },
+ "roqiah": {
+  "name": "إذاعة الرقية الشرعية",
+  "url": "https://backup.qurango.net/radio/roqiah",
+  "raw": {
+   "ok": true,
+   "why": "65536 bytes audio/mpeg",
+   "ttfb": 0.9,
+   "final": "https://backup.qurango.net/radio/roqiah"
+  },
+  "app": {
+   "state": "playing",
+   "ready": 4,
+   "mediaError": 0,
+   "time": 0.6,
+   "seconds": 1.5
+  }
+ },
+ "_browser": "Google Chrome"
+}
