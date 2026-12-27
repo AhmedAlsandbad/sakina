@@ -705,14 +705,14 @@
     var pth = function (t) { var x0 = mx + L * 2, x1 = mx + L * 74, xa = x0 + L * 36, ya = y0 + 22; var u = 1 - t;
       return [u * u * x1 + 2 * u * t * xa + t * t * x0, u * u * (hz + 34) + 2 * u * t * ya + t * t * (y0 + 6)]; };
     var pl = "", pr = "";
-    for (var pi = 0; pi <= 16; pi++) { var tq = pi / 16, P = pth(tq), wdt = 7.5 - 6 * tq; pl += (pi ? "L" : "M") + r1(P[0] - wdt / 2) + " " + r1(P[1]); pr = "L" + r1(P[0] + wdt / 2) + " " + r1(P[1]) + pr; }
+    for (var pi = 0; pi <= 16; pi++) { var tq = pi / 16, P = pth(tq), wdt = 11 - 8.4 * tq; pl += (pi ? "L" : "M") + r1(P[0] - wdt / 2) + " " + r1(P[1]); pr = "L" + r1(P[0] + wdt / 2) + " " + r1(P[1]) + pr; }
     var lamps = "";
-    [.14, .38, .6, .8].forEach(function (tq, i) { var P = pth(tq), px = r1(P[0] - L * (8 - 4 * tq)), py = r1(P[1]), hgt = r1(9 - 4 * tq);
+    [.14, .38, .6, .8].forEach(function (tq, i) { var P = pth(tq), px = r1(P[0] - L * (10 - 5 * tq)), py = r1(P[1]), hgt = r1(12 - 5 * tq);
       lamps += '<g class="ln-lamp" data-i="' + i + '"><circle class="lp-glow" cx="' + px + '" cy="' + r1(py - hgt) + '" r="' + r1(9 - 3 * tq) + '" fill="url(#lnAdG)"/>' +
-        '<path class="lp-post" d="M' + px + " " + py + "v-" + hgt + '"/><rect class="lp-lamp" x="' + r1(px - 1.6) + '" y="' + r1(py - hgt - 3.4) + '" width="3.2" height="3.8" rx="1"/></g>'; });
+        '<path class="lp-post" d="M' + px + " " + py + "v-" + hgt + '"/><rect class="lp-lamp" x="' + r1(px - 2.2) + '" y="' + r1(py - hgt - 4.6) + '" width="4.4" height="5" rx="1.4"/></g>'; });
     var path = '<g class="ln-path"><path class="pa-way" d="' + pl + pr + 'Z"/>' + lamps + "</g>";
     /* the pool on the tree's side of the mosque, holding the sky, with the light of the sun or the moon on it */
-    var pcx = mx + L * 50, pcy = hz + 22;
+    var pcx = mx - L * 60, pcy = hz + 24;
     var pool = '<g class="ln-pool"><ellipse class="po-rim" cx="' + r1(pcx) + '" cy="' + r1(pcy + .8) + '" rx="17" ry="4.6"/><ellipse class="po-water" cx="' + r1(pcx) + '" cy="' + r1(pcy) + '" rx="15.4" ry="3.6"/>' +
       '<ellipse class="po-sun" cx="' + r1(pcx + L * 4) + '" cy="' + r1(pcy - .4) + '" rx="3.6" ry="1"/><ellipse class="po-moon" cx="' + r1(pcx - L * 3) + '" cy="' + r1(pcy - .2) + '" rx="2.6" ry=".8"/>' +
       '<path class="po-ripple" d="M' + r1(pcx - 9) + " " + r1(pcy + 1) + "h5M" + r1(pcx + 3) + " " + r1(pcy + 1.6) + 'h6"/></g>';

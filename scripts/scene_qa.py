@@ -24,7 +24,9 @@ with sync_playwright() as p:
                     lit: sc && sc.classList.contains('lit-win'), mosque: !!document.querySelector('.sc-land .ln-ms'), pool: !!document.querySelector('.sc-land .ln-pool'),
                     sw: document.documentElement.scrollWidth, vw: innerWidth } }""")
                 if res[key]["sw"] > res[key]["vw"]: res["_bad"].append(key + " sideways scroll")
-                if mobile and t == "10:10": pg.screenshot(path=f"{out}/topleft-{key}.png", clip={"x": 0, "y": 0, "width": 200, "height": 160})
+                if mobile and t == "10:10":
+                    res[key]["corner"] = pg.evaluate("() => [[4,2],[10,4],[16,1],[6,8]].map(q => document.elementsFromPoint(q[0], q[1]).slice(0,4).map(e => (e.tagName + '.' + (e.getAttribute('class') || '')).slice(0, 60)))")
+                    pg.screenshot(path=f"{out}/topleft-{key}.png", clip={"x": 0, "y": 0, "width": 200, "height": 160})
             except Exception as e: res[key] = {"error": str(e)[:300]}; res["_bad"].append(key + " error")
             ctx.close()
     b.close()
