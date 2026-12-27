@@ -34,4 +34,32 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
+# Added 2026-12-27: more AI/search agents explicitly allowed, same decision.
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
 Sitemap: https://sakinaquran.net/sitemap.xml

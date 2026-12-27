@@ -387,7 +387,8 @@ def build_surahs(ctx: Ctx) -> list[dict]:
         body='<div class="grid">' + "".join(cards) + "</div>",
         trail=trail, cta=CTA.format(text="Choose any reciter and listen with continuous play and a sleep timer",
                                     href="/#quran"),
-        links=[("/en/", "Sakina Quran"), ("/en/reciters/", "Reciters"), ("/en/quran/", "The Holy Quran")],
+        links=[("/en/", "Sakina Quran"), ("/en/reciters/", "Reciters"), ("/en/quran/", "The Holy Quran"),
+               ("/en/memorization-quiz/", "Memorization quiz"), ("/en/weekly-wird/", "Weekly wird")],
         sitemap=wave_sitemap(ctx, "surahs")))
 
     for s in ctx.reg["surahs"]:
@@ -1078,7 +1079,8 @@ def build_adhkar(ctx: Ctx) -> list[dict]:
               + f'<h2>Duas from the Quran</h2><div class="grid">{quran_cards}</div>'),
         trail=[HOME_TRAIL, (None, "Adhkar")],
         cta=CTA.format(text="The adhkar with a counter and daily reminders", href="/#adhkar"),
-        links=[("/en/", "Sakina Quran"), ("/en/ruqyah/", "Ruqyah"), ("/en/prayer-times/", "Prayer times")],
+        links=[("/en/", "Sakina Quran"), ("/en/ruqyah/", "Ruqyah"), ("/en/prayer-times/", "Prayer times"),
+               ("/en/memorization-quiz/", "Memorization quiz"), ("/en/weekly-wird/", "Weekly wird")],
         sitemap={"lastmod": NEW_LASTMOD, "priority": "0.8"})]
     for a in ctx.reg["adhkar"]:
         if a["slug"] not in names or ctx.adhkar.get(a["slug"], {}).get("source_kind") == "sunnah":
@@ -1487,7 +1489,8 @@ def build_misc(ctx: Ctx) -> list[dict]:
                                 "you choose."}}]}],
         cta=CTA.format(text="Every surah by more than 240 reciters, with a sleep timer", href="/#quran"),
         links=[("/en/adhkar/sleep/", "Sleep adhkar"), ("/en/surahs/al-mulk/", "Surah Al-Mulk"),
-               ("/en/ruqyah/", "Ruqyah"), ("/en/surahs/", "Surahs")],
+               ("/en/ruqyah/", "Ruqyah"), ("/en/surahs/", "Surahs"),
+               ("/en/memorization-quiz/", "Memorization quiz"), ("/en/weekly-wird/", "Weekly wird")],
         sitemap=ar_sitemap(ctx, "quran-before-sleep"))
     sleep_page["head_extra"] = [SLEEP_CSS]
     pages.append(sleep_page)
