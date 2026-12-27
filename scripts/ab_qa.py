@@ -238,6 +238,29 @@ with sync_playwright() as p:
         if res["E-cairo"]["old"]: bad("cairo page still says no schedule")
         ctx.close()
     except Exception as e: res["E"] = str(e)[:300]; bad("E error")
+    # group H: English home
+    try:
+        for w, h in ((500, 900), (390, 844)):
+            ctx = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=2, is_mobile=True, has_touch=True, locale="en", timezone_id="Asia/Dubai")
+            ctx.add_init_script(CLOCK % json.dumps("2026-12-27T10:10:30+04:00")); pg = ctx.new_page()
+            pg.goto(base + "/en/", wait_until="load"); pg.wait_for_timeout(3000)
+            pg.screenshot(path=f"{out}/abH-en-{w}.png", full_page=True)
+            res[f"H-{w}"] = pg.evaluate("() => ({ names: [...document.querySelectorAll('#tuner .tn')].map(e => e.textContent), heads: [...new Set([...document.querySelectorAll('h1,h2')].map(e => getComputedStyle(e).fontFamily.split(',')[0]))] })")
+            if not (res[f"H-{w}"]["names"] and res[f"H-{w}"]["names"][1]): bad("english dial has no names")
+            ctx.close()
+    except Exception as e: res["H"] = str(e)[:300]; bad("H error")
+    # group I: desktop widths
+    try:
+        ctx = mk(b, 1440, 900, "light"); pg = ctx.new_page()
+        widths = {}
+        for nm, url in (("home", "/"), ("prayer", "/#prayer"), ("adhkar", "/#adhkar"), ("contact", "/contact/"), ("tasbih", "/tasbih/")):
+            pg.goto(base + url, wait_until="load"); pg.wait_for_timeout(2500)
+            widths[nm] = pg.evaluate("""() => { const R = s => { const e = document.querySelector(s); if (!e || !e.offsetParent) return null; const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right)]; };
+              return { header: R('header .wrap') || R('header'), main: R('main .view:not([hidden])') || R('main article') || R('main'), sky: R('#v-prayer .p-sky') || R('#v-prayer .prayer-hero'), tiles: R('#times'), search: R('#homeSearch, .home-search, #hubSearch'), hero: R('#hubScene') }; }""")
+            pg.screenshot(path=f"{out}/abI-{nm}-1440.png")
+        res["I-widths"] = widths
+        ctx.close()
+    except Exception as e: res["I"] = str(e)[:300]; bad("I error")
     b.close()
 json.dump(res, open(f"{out}/ab.json", "w"), indent=1, ensure_ascii=False)
 print("ok", res["_bad"])
