@@ -2796,11 +2796,6 @@ async function mountMushafPage(host, number, request) {
       clearTimeout(window.__lrT); if (s0 < 999) window.__lrT = setTimeout(() => { if (number === currentPage) store.set("lastRead", { s: s0, a: a0, p: number, t: Date.now() }); }, 12000);
     } catch (_) {}
     requestAnimationFrame(() => { try { window.__fitRead && window.__fitRead(); } catch (_) {} });
-    requestAnimationFrame(() => { if (number > 2 || !svg.isConnected) return; try {
-      const box = svg.getBBox(), pad = Math.max(box.width, box.height) * .04;
-      if (box.width && box.height) svg.setAttribute("viewBox", [box.x-pad,box.y-pad,box.width+2*pad,box.height+2*pad].join(" "));
-      delete svg.dataset.vb0; window.__fitRead && window.__fitRead();
-    } catch (_) {} });
   } catch(e) { if (request === readingRequest) host.innerHTML = '<p>تعذّر تحميل الصفحة. تحقق من الاتصال.</p><button class="chip mushaf-retry" data-page-retry>إعادة المحاولة</button>'; }
 }
 const SURAH_START_PAGE = [1,2,50,77,106,128,151,177,187,208,221,235,249,255,262,267,282,293,305,312,322,332,342,350,359,367,377,385,396,404,411,415,418,428,434,440,446,453,458,467,477,483,489,496,499,502,507,511,515,518,520,523,526,528,531,534,537,542,545,549,551,553,554,556,558,560,562,564,566,568,570,572,574,575,577,578,580,582,583,585,586,587,587,589,590,591,591,592,593,594,595,595,596,596,597,597,598,598,599,599,600,600,601,601,601,602,602,602,603,603,603,604,604,604];
@@ -2920,16 +2915,12 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
    whole; in full screen the page's own blank margin is trimmed a little (its drawn content box, never less). */
 (() => {
   const fit = () => {
-    const on = document.documentElement.classList.contains("read-focus");
+    /* Dec 27 (Mo, page 2 cropped at ayah 5, empty below): getBBox() on
+       these pages returns a partial box, so trimming viewBox to it cut
+       the page in half. Never trim; always restore the original. */
     document.querySelectorAll("#qReading .mushaf-art").forEach(svg => {
       if (svg.dataset.vb0 === undefined) svg.dataset.vb0 = svg.getAttribute("viewBox") || "";
-      if (!on) { if (svg.dataset.vb0) svg.setAttribute("viewBox", svg.dataset.vb0); return; }
-      try {
-        let b = svg.dataset.bb ? svg.dataset.bb.split(" ").map(Number) : null;
-        if (!b) { const r = svg.getBBox(); if (!r.width || !r.height) return; b = [r.x, r.y, r.width, r.height]; svg.dataset.bb = b.join(" "); }
-        const p = 0.012 * b[2];
-        svg.setAttribute("viewBox", [b[0] - p, b[1] - p, b[2] + 2 * p, b[3] + 2 * p].map(v => v.toFixed(2)).join(" "));
-      } catch (_) {}
+      if (svg.dataset.vb0) svg.setAttribute("viewBox", svg.dataset.vb0);
     });
   };
   window.__fitRead = fit;
@@ -3001,8 +2992,8 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
   }
   /* controls: shown on entering, then step back; one tap on an empty part toggles them */
   function showUI(v) {
-    ui = v; root.classList.toggle("mx-ui", v); clearTimeout(uiT);
-    if (v && sheet.hidden) uiT = setTimeout(() => { if (sheet.hidden) showUI(false); }, 4000);
+    ui = true; root.classList.add("mx-ui"); clearTimeout(uiT);
+    /* Mo: bottom options stay visible — no auto-hide. */
   }
   $("#qReading").addEventListener("click", e => {
     if (!on || e.target.closest(".ayahPolygon, #mxTop, #mxBot, #mxSheet, #ayahBar, .tafsir-panel, button, a, input, select")) return;

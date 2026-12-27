@@ -5186,3 +5186,15 @@ html .st .mini{width:44px;height:44px}
    high and shadda+fatha read as doubled; Readex marks sit tight (hill-climb).
    Quran ayah text (.q without .naskh) keeps Amiri Quran. */
 #v-adhkar .q.naskh{font-family:var(--f-body);font-weight:500;line-height:2.02;letter-spacing:0;text-rendering:optimizeLegibility}
+
+/* Dec 27 (Mo, still cropped on iPhone): the .view entrance animation
+   (fill both) makes Safari treat the section as the containing block for
+   position:fixed children, so #qReading inset:0 ended at the section box
+   (~65% of the screen), cropping the page and hiding the bottom options.
+   Neutralise every ancestor while reading, pin explicit viewport height,
+   and keep top/bottom options always visible. */
+html.read-focus body,html.read-focus main,html.read-focus #v-quran{animation:none!important;transform:none!important;filter:none!important;will-change:auto!important;contain:none!important}
+html.read-focus #qReading{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;height:100svh!important;height:100dvh!important;max-height:none!important}
+html.read-focus .mx-top,html.read-focus .mx-bot{transform:none!important;opacity:1!important;pointer-events:auto!important}
+html.read-focus .mx-bot{bottom:0!important}
+html.read-focus #qReading .mushaf-art{width:min(100%,calc((100svh - 184px)*0.60))!important;height:auto!important;max-height:none!important;margin-inline:auto;display:block}
