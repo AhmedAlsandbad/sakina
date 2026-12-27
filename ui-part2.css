@@ -4959,6 +4959,8 @@ html body #sheet #shFav[aria-pressed="true"] svg [opacity]{opacity:1!important}
 html[data-pv] body #sheet .sh-head{justify-content:center!important;text-align:center!important}
 html[data-pv] body #sheet .sh-meta{flex:1 1 auto;text-align:center!important;min-width:0}
 html[data-pv] body #sheet.sk2 #shEyebrow,html[data-pv] body #sheet.sk2 .eyebrow{text-align:center!important}
+html[data-pv] body #sheet .sh-meta :is(.sheet-title,.dim,#shSub){text-align:center!important;margin-inline:auto!important}
+html[data-pv] body #sheet.sk2 .sleep-quick .chip[aria-pressed="true"]{background:color-mix(in srgb,var(--pl-ctrl) 18%,transparent)!important;border-color:color-mix(in srgb,var(--pl-ctrl) 55%,transparent)!important;color:var(--pl-ink)!important;font-weight:600}
 html[data-pv] body #sheet .sh-acts:not(:has(>:not([hidden]))){display:none!important}
 /* findings 56 and 57: timer, repeat, speed, then «المزيد»; the rest opens under them */
 html body #sheet.sk2 .sk-actions{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:8px!important;max-width:392px!important;margin:2px auto 12px!important;padding:0 4px}
@@ -4967,14 +4969,14 @@ html body #sheet.sk2 .sk-actions>.sk-sleep{order:1}
 html body #sheet.sk2 .sk-actions>#shRepeat{order:2}
 html body #sheet.sk2 .sk-actions>.sk-speed{order:3}
 html body #sheet.sk2 .sk-actions>.sk-more{order:4}
-html body #sheet.sk2 .sk-actions>.sk-brk{order:5;flex:0 0 100%;height:0;display:none}
+html body #sheet.sk2 .sk-actions>.sk-brk{order:5;flex:0 0 100%!important;width:100%!important;max-width:none!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;display:none!important}
 html body #sheet.sk2 .sk-actions>#shTextBtn{order:6}
 html body #sheet.sk2 .sk-actions>.sh-memo{order:7}
 html body #sheet.sk2 .sk-actions>.sh-off{order:8}
 html body #sheet.sk2 .sk-actions>#shStageBtn{order:9}
 html body #sheet.sk2 .sk-actions>:not(.sk-sleep,#shRepeat,.sk-speed,.sk-more,.sk-brk){order:10}
 html body #sheet.sk2:not(.sk-more-open) .sk-actions>:is(#shTextBtn,.sh-memo,.sh-off,#shStageBtn){display:none!important}
-html body #sheet.sk2.sk-more-open .sk-actions>.sk-brk{display:block}
+html body #sheet.sk2.sk-more-open .sk-actions>.sk-brk{display:block!important}
 html body #sheet.sk2 .sk-actions>.sk-more[hidden]{display:none!important}
 html body #sheet.sk2 .sk-actions>.sk-more[aria-expanded="true"] svg{color:var(--pl-ctrl)}
 @media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) body #sheet.sk2.sk-more-open .sk-actions>:is(#shTextBtn,.sh-memo,.sh-off,#shStageBtn){animation:skRise .28s var(--ease-out) both}}

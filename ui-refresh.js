@@ -314,7 +314,7 @@
     const wins = [-20, -8, 8, 20].map(o => [mx + o * s, gy - 7 * s]);
     const stars = []; let seed = 5; const r = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
     for (let i = 0; i < 26; i++) stars.push([r() * W, r() * hz * .78, .6 + r() * 1.1, .4 + r() * .6]);
-    return { far, mid, near, mosque, wins, stars, sun: [W * .2, H * .26], R: Math.max(W, H) * .055, hz };
+    return { far, mid, near, mosque, wins, stars, sun: [W * .16, H * .4], R: Math.max(W, H) * .05, hz };
   }
   function sceneSVG(W, H, sky, nearCls) {
     const P = sceneParts(W, H), c = sky.c, st = sky.st;
@@ -362,8 +362,8 @@
     /* row 61: the home scene for this hour behind the arch, the names on the near hill */
     const sky = skyNow();
     drawSceneCanvas(ctx, 512, 512, sky, "#0d1a16");
-    const veil = ctx.createLinearGradient(0, 300, 0, 512); veil.addColorStop(0, "rgba(9,18,15,0)"); veil.addColorStop(.35, "rgba(9,18,15,.7)"); veil.addColorStop(1, "rgba(9,18,15,.92)");
-    ctx.fillStyle = veil; ctx.fillRect(0, 300, 512, 212);
+    const veil = ctx.createLinearGradient(0, 250, 0, 512); veil.addColorStop(0, "rgba(9,18,15,0)"); veil.addColorStop(.45, "rgba(9,18,15,.7)"); veil.addColorStop(1, "rgba(9,18,15,.92)");
+    ctx.fillStyle = veil; ctx.fillRect(0, 250, 512, 262);
 
     const x = 156, y = 40, w = 200, h = 256;
     ctx.save(); ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 28; ctx.shadowOffsetY = 12;

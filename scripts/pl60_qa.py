@@ -15,7 +15,7 @@ NISA = {"kind": "file", "key": "q:basit:4", "title": "سورة النساء", "s
 FATIHA = {"kind": "file", "key": "q:husary:1", "title": "سورة الفاتحة", "sub": "محمود خليل الحصري", "eyebrow": "حفص عن عاصم", "url": "https://server13.mp3quran.net/husr/001.mp3"}
 M = r"""() => { const s = document.getElementById('sheet'), R = e => e && e.getBoundingClientRect();
   const vis = e => e && !e.hidden && getComputedStyle(e).display !== 'none' && R(e).width > 0;
-  const bar = s.querySelector('.sk-actions'), tools = [...bar.children].filter(vis).map(e => ({ t: (e.querySelector('.sk-pill-t,span') || e).textContent.trim(), top: Math.round(R(e).top), b: Math.round(R(e).bottom), w: Math.round(R(e).width), h: Math.round(R(e).height) }));
+  const bar = s.querySelector('.sk-actions'), tools = [...bar.children].filter(vis).map(e => ({ t: (e.querySelector('.sk-pill-t,span') || e).textContent.trim(), top: Math.round(R(e).top), r: Math.round(R(e).right), b: Math.round(R(e).bottom), w: Math.round(R(e).width), h: Math.round(R(e).height) }));
   const fav = document.getElementById('shFav'), fr = R(fav), sh = R(document.querySelector('#sheet .sk-share'));
   const path = fav && fav.querySelector('svg [opacity]');
   const sc = s.querySelector('.sk-scene'), art = R(s.querySelector('.sk-arch'));
@@ -43,7 +43,7 @@ with sync_playwright() as p:
                 if not r["scene"] or r["scene"]["n"] < 5: bad(key + " no scene")
                 if r["lowest"] > r["vh"]: bad(f"{key} tools below the screen {r['lowest']} > {r['vh']}")
                 if len({x["top"] for x in r["tools"]}) != 1: bad(key + " tools not on one row")
-                labels = [x["t"] for x in r["tools"]]
+                labels = [x["t"] for x in sorted(r["tools"], key=lambda x: -x["r"])]
                 if labels[:1] != ["المؤقت"] or "المزيد" not in labels: bad(key + " tool order " + str(labels))
                 if abs(r["centred"] or 99) > 6: bad(key + " title not centred")
                 if not r["fav"] or not r["fav"]["sameRow"] or r["fav"]["fill"] not in ("0",): bad(key + " heart " + str(r["fav"]))
