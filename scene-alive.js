@@ -115,7 +115,7 @@
     art.insertBefore(arc, sunG);
     mk("path", "arc-all"); mk("path", "arc-done");
     var dots = mk("g", "arc-dots");
-    ORDER.forEach(function (k) { var c = mk("circle", "arc-dot", dots); c.setAttribute("r", "2.6"); c.dataset.p = k; });
+    ORDER.forEach(function (k) { var c = mk("circle", "arc-dot", dots); c.setAttribute("r", "1.7"); c.dataset.p = k; });
     var q = mk("path", "arc-qiyam"); q.setAttribute("d", "M0-4.2L1.1-1.1 4.2 0 1.1 1.1 0 4.2-1.1 1.1-4.2 0-1.1-1.1z");
   }
   /* Point on the arc at 0..1 along it. g is the same moment measured from sunrise (0) to Maghrib (1). */
@@ -164,9 +164,10 @@
   }
   /* The track and its dots never go below the horizon (his iPhone, Dec 25 21:07: the end dots were half
      under the hills and the passed stretch ended in the air). The sun itself still sinks under it. */
-  var arcY = function (y) { return Math.min(y, YH - 7); };
+  /* Dec 27 (row 55): the track eases into the horizon instead of meeting it at a corner, so it reads as one smooth arc */
+  var arcY = function (y) { var c = YH - 7, k = 3.2, x = (c - y) / k; return c - k * (x > 30 ? x : Math.log(1 + Math.exp(x))); };
   function line(n0, n1, map) {
-    var d = "", steps = 40;
+    var d = "", steps = 96;
     for (var i = 0; i <= steps; i++) { var p = map(n0 + (n1 - n0) * i / steps); d += (i ? "L" : "M") + p[0].toFixed(1) + " " + arcY(p[1]).toFixed(1); }
     return d;
   }
@@ -176,17 +177,26 @@
      sunrise at Shurooq, a clear morning, a pale noon, warm Asr, a golden hour just before Maghrib, the
      red of Maghrib, then dusk deepening into night. Birds are out most in the morning and fly home
      at sunset; clouds thin out at night; the stars come out as dusk falls. */
+  /* Dec 27 (row 55): a warm sun with a soft glow that fades out, in place of a pale disc inside a flat ring */
+  (function () { var defs = art && art.querySelector("defs"), gl = art && art.querySelector(".sun-glow"); if (!defs || !gl || art.querySelector("#scSunG")) return;
+    var g = document.createElementNS(NS, "radialGradient"); g.setAttribute("id", "scSunG");
+    [["0", ".95"], [".38", ".45"], [".7", ".14"], ["1", "0"]].forEach(function (q) { var st = document.createElementNS(NS, "stop"); st.setAttribute("offset", q[0]); st.setAttribute("stop-color", "var(--sun)"); st.setAttribute("style", "stop-color:var(--sun)"); st.setAttribute("stop-opacity", q[1]); g.appendChild(st); });
+    defs.appendChild(g); gl.setAttribute("r", "46"); gl.setAttribute("fill", "url(#scSunG)"); gl.classList.add("sun-glow2"); })();
   var PAL = {
     night: ["#0c1730", "#1b2c52", "#384870", "#f3e6c4", "#1c2745", "#141c34", "#0b1122", 1, .07, 0],
     fajr: ["#26345a", "#7b6f9a", "#f0b98a", "#ffd9a8", "#4a4f6e", "#343a58", "#1f2440", .35, .35, .7],
     rise: ["#3a4c7e", "#d98f86", "#ffc98f", "#ffcf8f", "#5d5a72", "#403f5a", "#26263e", .08, .5, 1],
-    morn: ["#3f73a6", "#7eaacd", "#e3d3ab", "#fff4cf", "#6f8f88", "#4e6e67", "#2e4a45", 0, .8, .9],
-    noon: ["#356a9c", "#6f9fc6", "#cfdde0", "#fffbe6", "#6c8b84", "#4b6a63", "#2c4742", 0, .9, .55],
+    morn: ["#3f73a6", "#7eaacd", "#e8d9b0", "#ffd98a", "#86a98f", "#5f8a6d", "#3f6550", 0, .8, .9],
+    noon: ["#356a9c", "#6f9fc6", "#d4e0df", "#ffe7a6", "#83a48c", "#5c8569", "#3d614d", 0, .9, .55],
     asr: ["#5d5486", "#c98a5e", "#f2c47c", "#ffe2a3", "#7d5d4c", "#5b4136", "#3a2a24", 0, .7, .55],
     gold: ["#4f4a80", "#d8875c", "#f7bf75", "#ffc98a", "#6e4c45", "#4e3532", "#2f2022", 0, .6, .9],
     magh: ["#352a52", "#ad5568", "#f19b5c", "#ffb877", "#4d3047", "#35223b", "#1f1527", .25, .45, .9],
     dusk: ["#1e2346", "#4a3a66", "#8a5a72", "#f3e6c4", "#2a2a48", "#1c1d36", "#10122a", .7, .2, 0]
   };
+  (function () { var cl = art && art.querySelector(".clouds"); if (!cl || cl.querySelector(".cl4")) return;
+    var g = document.createElementNS(NS, "g"); g.setAttribute("class", "cl cl4");
+    g.innerHTML = '<path d="M176 38c-5 0-6-6-1-7 1.6-5 8-6 11-2.6 2.6-5 10-4.6 12 .8 4.4-.8 7 3.4 5 6.8 2 1.6 0 3.4-2 3.4-8.6 1-17.6 1-25-1.4z"/>';
+    cl.appendChild(g); })();
   var VARS = ["--s1", "--s2", "--s3", "--sun", "--h1", "--h2", "--h3", "--st", "--cl", "--bd"], tinted = false;
   function hex(c) { return [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)]; }
   function mixC(a, b, f) { var x = hex(a), y = hex(b); return "rgb(" + x.map(function (v, i) { return Math.round(v + (y[i] - v) * f); }).join(",") + ")"; }
@@ -654,23 +664,70 @@
     var sp = Math.max(110, w * 0.3);
     var mid = wave(-10, w + 10, function (x) { var d = (x - mx) / sp; return hz + 24 - 20 * Math.exp(-d * d) + 2.4 * Math.sin(x / w * 9 + 2); }) + "L" + (w + 10) + " " + (h + 2) + "L-10 " + (h + 2) + "Z";
     var near = wave(-10, w + 10, function (x) { return hz + 32 + 3 * Math.sin(x / w * 5.2 + 1.1); }) + "L" + (w + 10) + " " + (h + 2) + "L-10 " + (h + 2) + "Z";
-    var y0 = hz + 5, v = "";
-    v += '<rect class="ln-h2" x="' + (mx - 48) + '" y="' + (y0 - 8) + '" width="13" height="14"/><rect class="ln-h2" x="' + (mx - 34) + '" y="' + (y0 - 12) + '" width="11" height="18"/>';
-    v += '<path class="ln-h2" d="M' + (mx - 35) + " " + (y0 - 12) + "h13v-2h-13z\"/>";
-    v += '<rect class="ln-h2" x="' + (mx - 17) + '" y="' + (y0 - 7) + '" width="34" height="13"/>';
-    v += '<path class="ln-h2" d="M' + (mx - 10) + " " + (y0 - 7) + "a10 10 0 0 1 20 0z\"/><path class=\"ln-h2\" d=\"M" + (mx - .7) + " " + (y0 - 17) + "h1.4v-5h-1.4z\"/>";
-    v += '<path class="ln-h2" d="M' + (mx + 21) + " " + (y0 + 6) + "v-26h-1.4v-2.4h8.8v2.4h-1.4v26z\"/><path class=\"ln-h2\" d=\"M" + (mx + 21.6) + " " + (y0 - 22.4) + "l2.4-5.6 2.4 5.6z\"/><path class=\"ln-h2\" d=\"M" + (mx + 23.4) + " " + (y0 - 28) + "h1.2v-3h-1.2z\"/>";
-    v += '<rect class="ln-h2" x="' + (mx + 31) + '" y="' + (y0 - 7) + '" width="12" height="13"/>';
-    var wins = [[mx - 44.5, y0 - 4.6, 3, 3.6, .5], [mx - 30.5, y0 - 8.6, 3, 3.6, .5], [mx - 30.5, y0 - 2.6, 3, 3.4, .5], [mx - 10.6, y0 - 3.6, 3, 5, 1.5], [mx - 1.5, y0 - 3.6, 3, 5, 1.5], [mx + 7.6, y0 - 3.6, 3, 5, 1.5], [mx + 35.5, y0 - 3.6, 3, 3.6, .5]];
+    /* Dec 27 (rows 55, 57, his ask «فكر اكتر», the scene is the site's signature): the mosque is the heart of the picture,
+       larger and drawn with a hall, arched windows, a door, a dome on its drum and a minaret with a balcony; an original
+       drawing in the scene's own flat style. A path climbs to its door with four small lanterns that light one by one as the
+       next adhan nears (an hour, 40, 20 and 8 minutes before); at the adhan the whole mosque glows. A small still pool
+       beside it holds the sun by day and the moon by night. Two small houses stand on the far side of the minaret. */
+    var y0 = hz + 5, v = "", L = EN ? 1 : -1, X = function (dx) { return r1(mx + L * dx); };
+    var mnx = mx - L * 34;
+    /* hall, side domes, drum, dome, finial */
+    v += '<g class="ln-ms">';
+    v += '<path class="ms-wall" d="M' + (mx - 27) + " " + (y0 + 6) + "V" + (y0 - 19) + "H" + (mx + 27) + "V" + (y0 + 6) + 'Z"/>';
+    v += '<path class="ms-trim" d="M' + (mx - 28) + " " + (y0 - 19) + "h56v-2.4h-56z\"/>";
+    v += '<path class="ms-dome" d="M' + (mx - 25) + " " + (y0 - 21.4) + "a5 5 0 0 1 10 0zM" + (mx + 15) + " " + (y0 - 21.4) + 'a5 5 0 0 1 10 0z"/>';
+    v += '<path class="ms-wall" d="M' + (mx - 14) + " " + (y0 - 21.4) + "V" + (y0 - 26) + "H" + (mx + 14) + "V" + (y0 - 21.4) + 'Z"/>';
+    v += '<path class="ms-dome" d="M' + (mx - 15) + " " + (y0 - 26) + "C" + (mx - 16) + " " + (y0 - 36) + " " + (mx - 6) + " " + (y0 - 42) + " " + mx + " " + (y0 - 48) +
+      "C" + (mx + 6) + " " + (y0 - 42) + " " + (mx + 16) + " " + (y0 - 36) + " " + (mx + 15) + " " + (y0 - 26) + 'Z"/>';
+    v += '<path class="ms-hl" d="M' + (mx - 9) + " " + (y0 - 29) + "C" + (mx - 9) + " " + (y0 - 35) + " " + (mx - 5) + " " + (y0 - 39.5) + " " + (mx - 1.6) + " " + (y0 - 43) + 'C' + (mx - 4) + " " + (y0 - 38) + " " + (mx - 6) + " " + (y0 - 34) + " " + (mx - 6) + " " + (y0 - 29) + 'Z"/>';
+    v += '<path class="ms-fin" d="M' + (mx - .6) + " " + (y0 - 48) + "v-5h1.2v5zM" + mx + " " + (y0 - 58.6) + "a2.6 2.6 0 1 0 2.4 3.6 2 2 0 1 1-2.4-3.6z\"/>";
+    /* door, dark by day */
+    v += '<path class="ms-door" d="M' + (mx - 4) + " " + (y0 + 6) + "V" + (y0 - 3) + "a4 4 0 0 1 8 0V" + (y0 + 6) + 'z"/>';
+    /* minaret: shaft, balcony, upper shaft, cone, finial */
+    v += '<path class="ms-wall" d="M' + (mnx - 3.4) + " " + (y0 + 6) + "V" + (y0 - 38) + "H" + (mnx + 3.4) + "V" + (y0 + 6) + 'Z"/>';
+    v += '<path class="ms-trim" d="M' + (mnx - 5.6) + " " + (y0 - 38) + "h11.2v-2.6h-11.2z\"/>";
+    v += '<path class="ms-wall" d="M' + (mnx - 2.4) + " " + (y0 - 40.6) + "V" + (y0 - 50) + "H" + (mnx + 2.4) + "V" + (y0 - 40.6) + 'Z"/>';
+    v += '<path class="ms-dome" d="M' + (mnx - 3) + " " + (y0 - 50) + "L" + mnx + " " + (y0 - 58) + "L" + (mnx + 3) + " " + (y0 - 50) + 'Z"/>';
+    v += '<path class="ms-fin" d="M' + (mnx - .5) + " " + (y0 - 58) + 'v-3.6h1v3.6z"/>';
+    v += '<path class="ms-door" d="M' + (mnx - 1.1) + " " + (y0 - 30) + "v-4a1.1 1.1 0 0 1 2.2 0v4zM" + (mnx - 1.1) + " " + (y0 - 18) + 'v-4a1.1 1.1 0 0 1 2.2 0v4z"/>';
+    v += "</g>";
+    /* two houses beyond the minaret */
+    var hx = mx - L * 46;
+    v += '<rect class="ln-h2" x="' + r1(L < 0 ? hx : hx - 12) + '" y="' + (y0 - 6) + '" width="12" height="12"/><rect class="ln-h2" x="' + r1(L < 0 ? hx + 13 : hx - 24) + '" y="' + (y0 - 2) + '" width="10" height="8"/>';
+    /* arched windows of the hall (lit after Maghrib and at the adhan), and the houses' windows */
+    var wins = [[mx - 18.5, y0 - 13, 4, 8, 2], [mx - 10.5, y0 - 13, 4, 8, 2], [mx + 6.5, y0 - 13, 4, 8, 2], [mx + 14.5, y0 - 13, 4, 8, 2], [mx - 2, y0 - 24.6, 4, 3, 1.5],
+      [L < 0 ? hx + 4.5 : hx - 7.5, y0 - 3, 3, 3.6, .5], [L < 0 ? hx + 16.5 : hx - 20.5, y0 + 0, 3, 3, .5]];
     var wv = '<g class="ln-win">' + wins.map(function (q, i) { return '<rect x="' + r1(q[0]) + '" y="' + r1(q[1]) + '" width="' + q[2] + '" height="' + q[3] + '" rx="' + q[4] + '" style="--wd:' + (i * .53).toFixed(2) + 's"/>'; }).join("") + "</g>";
-    var ad = '<g class="ln-adhan"><circle cx="' + (mx + 24) + '" cy="' + (y0 - 21) + '" r="12" fill="url(#lnAdG)"/><circle class="ad-core" cx="' + (mx + 24) + '" cy="' + (y0 - 21) + '" r="1.4"/></g>';
+    var ad = '<g class="ln-adhan"><circle cx="' + r1(mnx) + '" cy="' + (y0 - 39) + '" r="12" fill="url(#lnAdG)"/><circle class="ad-core" cx="' + r1(mnx) + '" cy="' + (y0 - 39) + '" r="1.4"/></g>';
+    /* the glow the whole mosque takes on at the adhan */
+    var msg = '<ellipse class="ln-msglow" cx="' + mx + '" cy="' + (y0 - 16) + '" rx="54" ry="40" fill="url(#lnAdG)"/>';
+    /* the path from the foreground to the door, widening toward the viewer, with its lanterns */
+    var pth = function (t) { var x0 = mx + L * 2, x1 = mx + L * 74, xa = x0 + L * 36, ya = y0 + 22; var u = 1 - t;
+      return [u * u * x1 + 2 * u * t * xa + t * t * x0, u * u * (hz + 34) + 2 * u * t * ya + t * t * (y0 + 6)]; };
+    var pl = "", pr = "";
+    for (var pi = 0; pi <= 16; pi++) { var tq = pi / 16, P = pth(tq), wdt = 7.5 - 6 * tq; pl += (pi ? "L" : "M") + r1(P[0] - wdt / 2) + " " + r1(P[1]); pr = "L" + r1(P[0] + wdt / 2) + " " + r1(P[1]) + pr; }
+    var lamps = "";
+    [.14, .38, .6, .8].forEach(function (tq, i) { var P = pth(tq), px = r1(P[0] - L * (8 - 4 * tq)), py = r1(P[1]), hgt = r1(9 - 4 * tq);
+      lamps += '<g class="ln-lamp" data-i="' + i + '"><circle class="lp-glow" cx="' + px + '" cy="' + r1(py - hgt) + '" r="' + r1(9 - 3 * tq) + '" fill="url(#lnAdG)"/>' +
+        '<path class="lp-post" d="M' + px + " " + py + "v-" + hgt + '"/><rect class="lp-lamp" x="' + r1(px - 1.6) + '" y="' + r1(py - hgt - 3.4) + '" width="3.2" height="3.8" rx="1"/></g>'; });
+    var path = '<g class="ln-path"><path class="pa-way" d="' + pl + pr + 'Z"/>' + lamps + "</g>";
+    /* the pool on the tree's side of the mosque, holding the sky, with the light of the sun or the moon on it */
+    var pcx = mx + L * 50, pcy = hz + 22;
+    var pool = '<g class="ln-pool"><ellipse class="po-rim" cx="' + r1(pcx) + '" cy="' + r1(pcy + .8) + '" rx="17" ry="4.6"/><ellipse class="po-water" cx="' + r1(pcx) + '" cy="' + r1(pcy) + '" rx="15.4" ry="3.6"/>' +
+      '<ellipse class="po-sun" cx="' + r1(pcx + L * 4) + '" cy="' + r1(pcy - .4) + '" rx="3.6" ry="1"/><ellipse class="po-moon" cx="' + r1(pcx - L * 3) + '" cy="' + r1(pcy - .2) + '" rx="2.6" ry=".8"/>' +
+      '<path class="po-ripple" d="M' + r1(pcx - 9) + " " + r1(pcy + 1) + "h5M" + r1(pcx + 3) + " " + r1(pcy + 1.6) + 'h6"/></g>';
+    /* by day: small flowers and grass on the far side from the tree, clear of the words */
+    var fls = "", fx0 = EN ? 0 : w;
+    [[28, 40, 0], [44, 36, 1], [62, 44, 2], [80, 39, 0], [102, 46, 1], [124, 41, 2]].forEach(function (q) { var x = r1(fx0 + L * q[0]), y = hz + q[1] * .6 + 8;
+      fls += '<g class="fl-' + q[2] + '"><path class="ln-tuft" d="M' + x + " " + r1(y + 3) + "q-.6-3-2-4.4M" + x + " " + r1(y + 3) + 'q.8-3 2.4-4"/><circle class="fl-p" cx="' + x + '" cy="' + r1(y - 1.2) + '" r="1.5"/><circle class="fl-c" cx="' + x + '" cy="' + r1(y - 1.2) + '" r=".55"/></g>'; });
+    var flowers = '<g class="ln-flowers">' + fls + "</g>";
     var tufts = "";
     [[w - 14, h - 10], [w - 30, h - 4], [24, h - 6], [w - 6, h - 22]].forEach(function (q) { tufts += '<path class="ln-tuft" d="M' + q[0] + " " + q[1] + "q-1-6-4-9M" + (q[0] + 2) + " " + q[1] + "q0-7 2-11M" + (q[0] + 4) + " " + q[1] + 'q2-5 6-7"/>'; });
     g.push('<defs><radialGradient id="lnMistG"><stop offset="0" stop-color="#fff4e6" stop-opacity=".55"/><stop offset="1" stop-color="#fff4e6" stop-opacity="0"/></radialGradient>' +
       '<radialGradient id="lnAdG"><stop offset="0" stop-color="#ffe3a3" stop-opacity=".95"/><stop offset="1" stop-color="#f6cf7e" stop-opacity="0"/></radialGradient></defs>');
     g.push('<g class="ln-far"><path class="ln-h1" d="' + far + '"/></g>');
     g.push('<g class="ln-mist"><ellipse class="ms1" cx="' + r1(w * .3) + '" cy="' + (hz + 10) + '" rx="' + r1(w * .5) + '" ry="12" fill="url(#lnMistG)"/><ellipse class="ms2" cx="' + r1(w * .78) + '" cy="' + (hz + 16) + '" rx="' + r1(w * .42) + '" ry="10" fill="url(#lnMistG)"/></g>');
-    g.push('<g class="ln-mid"><path class="ln-h2" d="' + mid + '"/>' + v + wv + ad + "</g>");
+    g.push('<g class="ln-mid"><path class="ln-h2" d="' + mid + '"/>' + pool + flowers + path + msg + v + wv + ad + "</g>");
     g.push('<g class="ln-near"><path class="ln-h3" d="' + near + '"/>' + tufts + "</g>");
     g.push('<g class="ln-tree"' + (EN ? ' transform="translate(' + w + ' 0) scale(-1 1)"' : "") + ">" + tree.join("") + "</g>");
     var fl = '<g class="ln-flock">'; for (var fi = 0; fi < 5; fi++) fl += '<g class="fl-b" style="--fi:' + fi + '"><g class="fl-s">' + FBIRD + '</g></g>'; fl += '</g>';
@@ -744,8 +801,14 @@
     sc.classList.toggle("is-night", ready && (n >= I || n < F));
     var adhan = ORDER.some(function (k) { var t = T[k]; return t != null && n >= t && n < t + 2; });
     sc.classList.toggle("adhan-now", ready && adhan);
-    var wl = !ready ? 0 : (n >= M + 5 || n < F) ? ((n >= 1410 || n < F) ? .4 : 1) : 0;
-    var win = land && land.querySelector(".ln-win"); if (win) win.style.opacity = wl;
+    /* the lanterns on the path light one by one as the next adhan nears; at the adhan all of them, and the mosque, glow */
+    var lit = 0;
+    if (ready) { var nxt = 1e9; ORDER.forEach(function (k) { var t = T[k]; if (t == null) return; var a = t - n; if (a <= 0) a = k === "Fajr" ? a + 1440 : 1e9; if (a < nxt) nxt = a; });
+      lit = adhan ? 4 : nxt <= 8 ? 4 : nxt <= 20 ? 3 : nxt <= 40 ? 2 : nxt <= 60 ? 1 : 0; }
+    if (land) land.querySelectorAll(".ln-lamp").forEach(function (e) { var on = +e.dataset.i < lit; if (e.classList.contains("on") !== on) e.classList.toggle("on", on); });
+    var wl = !ready ? 0 : adhan ? 1 : (n >= M + 5 || n < F) ? ((n >= 1410 || n < F) ? .4 : 1) : 0;
+    if (sc.classList.contains("lit-win") !== (wl > 0)) sc.classList.toggle("lit-win", wl > 0);
+    if (sc.classList.contains("lit-late") !== (wl > 0 && wl < 1)) sc.classList.toggle("lit-late", wl > 0 && wl < 1);
     var mo = !ready ? 0 : n < F - 20 || n > R + 70 ? 0 : n < F + 20 ? (n - (F - 20)) / 40 : n <= R ? 1 : 1 - (n - R) / 70;
     var ms = land && land.querySelector(".ln-mist"); if (ms) ms.style.opacity = Math.max(0, Math.min(1, mo)).toFixed(2);
     cutArc();
@@ -777,7 +840,7 @@
     clearInterval(flyT); flyT = 0;
     if (!on) return;
     var go = function () { if (document.hidden || flying || sc.classList.contains("sc-offscreen") || !GEO) return; fly(acrossPath(), 3 + Math.floor(Math.random() * 3)); };
-    flyT = setInterval(go, 38000); setTimeout(go, 2500);
+    flyT = setInterval(go, 20000); setTimeout(go, 2500);
   }
   /* the prettiest moment: from the far side they turn back toward the tree, circle once or twice in the sunset sky,
      then settle on the branch one by one */
