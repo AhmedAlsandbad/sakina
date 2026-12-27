@@ -854,7 +854,7 @@
       sleepTotal = sleepUntil ? Math.max(1, sleepUntil - Date.now()) : 0;
       document.querySelectorAll(".sleep-quick [data-sleep]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.sleep === sel.value)));
       drawRing(); labelSleep();
-      if (!sleepUntil && !sleepAtEnd) closeSleepScreen();
+      ssPaint();
     });
     clearInterval(ringTimer);
     ringTimer = setInterval(() => { if (!document.hidden) { drawRing(); if (sleepUntil) labelSleep(); } }, 1000);
@@ -873,41 +873,105 @@
       btn.classList.toggle("sleeping", !!sleepUntil);
       if (sleepUntil) btn.style.setProperty("--sleep-p", (Math.max(0, sleepUntil - Date.now()) / sleepTotal).toFixed(4));
     }
-    const ss = $("#sleepScreen");
-    if (ss && !ss.hidden) ss.querySelector(".ss-left").textContent = leftText() || "بدون مؤقت";
+    ssPaint();
   }
 
-  function openSleepScreen() {
+  /* Dec 27 (row 62 with review finding 62, his ask «قران اثناء النوم كتصميم وشكل البلاير»): the sleep screen is a night
+     view of the home scene (stars, the moon, the hills and the mosque) with the time left, the timer chosen on the screen
+     itself, a quiet play and stop, and a way back. After a few seconds without a touch it dims to the sky; a touch only
+     wakes it. It opens from the timer in the player, from the sleep page's buttons and from the night button at home. With
+     nothing playing, play starts the in-app bedtime wird (Al-Mulk, the last two verses of Al-Baqarah, then the three Quls). */
+  let ssDimT = 0, ssPending = null, ssSwallow = 0;
+  const SS_TIMES = [["15","١٥ دقيقة"],["30","٣٠ دقيقة"],["45","٤٥ دقيقة"],["60","ساعة"],["-1","آخر السورة"],["0","من غير مؤقت"]];
+  const SS_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8a.9.9 0 0 0 1.37.77l10.2-6.4a.9.9 0 0 0 0-1.54L9.37 4.83A.9.9 0 0 0 8 5.6z" fill="currentColor"/></svg>';
+  const SS_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.4" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.4" fill="currentColor"/></svg>';
+  const ssHasItem = () => { const t = (($("#shTitle") || {}).textContent || "").trim(); return !!t && t !== "لم يبدأ التشغيل"; };
+  const ssPlaying = () => { const a = $("#audio"), sh = $("#sheet"); return !!(sh && sh.classList.contains("playing")) || !!(a && !a.paused); };
+  function ssPaint() {
+    const ss = $("#sleepScreen"); if (!ss || ss.hidden) return;
+    const has = ssHasItem(), on = ssPlaying();
+    ss.querySelector(".ss-title").textContent = has ? $("#shTitle").textContent.trim() : "ورد ما قبل النوم";
+    ss.querySelector(".ss-sub").textContent = has ? (($("#shSub") || {}).textContent || "").trim() : "سورة الملك، ثم آخر آيتين من سورة البقرة، ثم الإخلاص والفلق والناس";
+    const left = leftText(), pend = ssPending;
+    ss.querySelector(".ss-left").textContent = left || (pend && pend !== "0" ? (SS_TIMES.find(x => x[0] === pend) || [, ""])[1] : "من غير مؤقت");
+    ss.querySelector(".ss-note").textContent = left ? "ويتوقف التشغيل بعدها" : pend && pend !== "0" ? "يبدأ المؤقت مع التشغيل" : "اختر مدة يتوقف بعدها التشغيل";
+    const sel = $("#sleepSel"), cur = pend != null && !on ? pend : (sel ? sel.value : "0");
+    ss.querySelectorAll("[data-ss]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.ss === cur)));
+    const end = ss.querySelector('[data-ss="-1"]'), t = ss.querySelector(".ss-title").textContent;
+    /* with nothing playing, «من غير مؤقت» already plays the wird to its end, so «آخر السورة» waits for an item */
+    if (end) { end.textContent = /آية/.test(t) ? "آخر الآية" : /^سورة/.test(t) ? "آخر السورة" : "آخر التسجيل"; end.hidden = !has || $("#sheet").dataset.kind === "live"; }
+    const pb = ss.querySelector(".ss-play");
+    if (pb.dataset.on !== String(on)) { pb.dataset.on = String(on); pb.innerHTML = on ? SS_PAUSE : SS_PLAY; }
+    pb.setAttribute("aria-label", on ? "إيقاف التلاوة" : has ? "تشغيل" : "ابدأ ورد النوم");
+  }
+  function ssWake() {
+    const ss = $("#sleepScreen"); if (!ss) return;
+    ss.classList.remove("ss-dim"); clearTimeout(ssDimT);
+    ssDimT = setTimeout(() => { if (!ss.hidden) ss.classList.add("ss-dim"); }, 8000);
+  }
+  function openSleepScreen(opts) {
+    opts = opts || {};
     let ss = $("#sleepScreen");
     if (!ss) {
       ss = document.createElement("div");
-      ss.id = "sleepScreen"; ss.className = "sleep-screen"; ss.hidden = true;
+      ss.id = "sleepScreen"; ss.className = "sleep-screen ss2"; ss.hidden = true;
       ss.setAttribute("role", "dialog"); ss.setAttribute("aria-modal", "true"); ss.setAttribute("aria-label", "شاشة النوم");
-      ss.innerHTML = '<div class="ss-stars"></div><div><div class="ss-moon"></div><p class="ss-title"></p><p class="ss-sub"></p><p class="ss-left"></p>'
-        + '<div class="ss-actions"><button type="button" class="ss-stop">إيقاف التلاوة</button><button type="button" class="ss-back">رجوع</button></div>'
-        + '<p class="ss-hint">اضغط في أي مكان للرجوع</p></div>';
+      ss.innerHTML = '<svg class="ss-scene" viewBox="0 0 400 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"></svg>'
+        + '<div class="ss-ui"><button type="button" class="ss-back" aria-label="رجوع">' + SK_IC.close + '</button>'
+        + '<div class="ss-mid"><p class="ss-title"></p><p class="ss-sub"></p><p class="ss-left" aria-live="polite"></p><p class="ss-note"></p></div>'
+        + '<div class="ss-times" role="group" aria-label="مؤقت النوم">' + SS_TIMES.map(([v, l]) => '<button type="button" class="ss-t" data-ss="' + v + '" aria-pressed="false">' + l + '</button>').join("") + '</div>'
+        + '<button type="button" class="ss-play"></button><p class="ss-hint">تخفت الشاشة وحدها، والمس أي مكان لإظهار الأزرار</p></div>';
       document.body.appendChild(ss);
+      ss.querySelector(".ss-scene").innerHTML = sceneSVG(400, 760, { c: SKY.night.slice(0, 7), st: 1 }, "ss-near");
+      /* a touch on the dimmed screen only wakes it */
+      ss.addEventListener("pointerdown", () => { if (ss.classList.contains("ss-dim")) ssSwallow = Date.now(); ssWake(); }, true);
+      ss.addEventListener("keydown", e => { if (e.key === "Escape") { e.stopPropagation(); closeSleepScreen(); return; } ssWake(); }, true);
       ss.addEventListener("click", e => {
-        if (e.target.closest(".ss-stop")) {
-          const sh = $("#sheet"); if (sh && sh.classList.contains("playing")) $("#shPlay").click();
-          const sel = $("#sleepSel"); if (sel && sel.value !== "0") { sel.value = "0"; sel.dispatchEvent(new Event("change", { bubbles:true })); }
+        if (Date.now() - ssSwallow < 600) { e.preventDefault(); e.stopPropagation(); return; }
+        if (e.target.closest(".ss-back")) { closeSleepScreen(); return; }
+        const t = e.target.closest("[data-ss]");
+        if (t) {
+          const v = t.dataset.ss, sel = $("#sleepSel");
+          if (ssPlaying() && sel) { ssPending = null; sel.value = v; sel.dispatchEvent(new Event("change", { bubbles:true })); }
+          else ssPending = v;
+          ssPaint(); return;
         }
-        closeSleepScreen();
+        if (e.target.closest(".ss-play")) {
+          const on = ssPlaying();
+          if (on) { const p = $("#shPlay"); if (p) p.click(); }
+          else if (ssHasItem()) { const p = $("#shPlay"); if (p) p.click(); }
+          else { const st = $("#sleepTimer"); if (st) st.value = "0"; const w = $("#sleepPlay"); if (w) w.click(); }
+          if (!on && ssPending != null) {
+            const v = ssPending; ssPending = null;
+            const apply = () => { const sel = $("#sleepSel"); if (sel) { sel.value = v; sel.dispatchEvent(new Event("change", { bubbles:true })); } ssPaint(); };
+            const a = $("#audio"); if (a && !a.paused) apply(); else if (a) a.addEventListener("playing", apply, { once:true });
+          }
+          setTimeout(ssPaint, 60);
+        }
       });
-      document.addEventListener("keydown", e => { if (e.key === "Escape") closeSleepScreen(); });
+      const a = $("#audio"); if (a) ["play", "playing", "pause", "ended"].forEach(ev => a.addEventListener(ev, ssPaint));
+      const tt = $("#shTitle"); if (tt) new MutationObserver(ssPaint).observe(tt, { childList:true, characterData:true, subtree:true });
     }
-    ss.querySelector(".ss-title").textContent = ($("#shTitle") && $("#shTitle").textContent) || "سكينة";
-    ss.querySelector(".ss-sub").textContent = ($("#shSub") && $("#shSub").textContent) || "";
-    ss.hidden = false; drawRing();
-    try { ss.querySelector(".ss-back").focus({ preventScroll:true }); } catch (_) {}
+    if (opts.timer != null && !ssPlaying()) ssPending = String(opts.timer);
+    ss.hidden = false; document.documentElement.classList.add("ss-open");
+    ssPaint(); ssWake();
+    try { ss.querySelector(".ss-play").focus({ preventScroll:true }); } catch (_) {}
   }
   function closeSleepScreen() {
     const ss = $("#sleepScreen");
     if (!ss || ss.hidden) return;
-    ss.hidden = true;
+    ss.hidden = true; clearTimeout(ssDimT); ss.classList.remove("ss-dim");
+    document.documentElement.classList.remove("ss-open");
     const p = $("#shPlay"), sh = $("#sheet");
     if (p && sh && !sh.hidden) try { p.focus({ preventScroll:true }); } catch (_) {}
   }
+  window.sakinaSleepScreen = openSleepScreen;
+  /* the night button at home («قرآن قبل النوم») opens the sleep screen here instead of leaving the page */
+  document.addEventListener("click", e => {
+    const l = e.target.closest && e.target.closest('#hubScene a[href="/quran-before-sleep/"]');
+    if (!l || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault(); openSleepScreen();
+  });
 
   function setupTouchFeedback() {
     document.addEventListener("click", e => {

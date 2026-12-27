@@ -3599,7 +3599,9 @@ const deepLink = (() => {
     surah: Number(q.get("surah")) || 0,
     /* a short set of surahs to play in order, e.g. the bedtime pair: ?reciter=123&moshaf=123&surahs=32,67 */
     surahs: (q.get("surahs") || "").split(",").map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= 114).slice(0, 20),
-    t: isFinite(t) && t > 0 && t <= 86400 ? Math.floor(t) : 0
+    t: isFinite(t) && t > 0 && t <= 86400 ? Math.floor(t) : 0,
+    /* Dec 27 (row 62): the sleep page's buttons open the sleep screen, with a timer already chosen when the link has one */
+    sleep: q.has("sleep") ? ([15, 30, 45, 60, 90, -1].includes(Number(q.get("sleep"))) ? Number(q.get("sleep")) : 0) : null
   };
   link.view = link.reciter || link.surah || link.surahs.length ? "quran"
     : link.station || link.radio ? "radio" : "";
@@ -3732,6 +3734,7 @@ if (deepLink.station) {
   const s = STATIONS.find(x => x.id === deepLink.station);
   if (s) { store.set("lastStation", s.id); cueDeepLink(stationItem(s)); }
 } else if (!deepLink.reciter) takeHandoff();
+if (deepLink.sleep != null) { let tries = 0; const go = () => { if (window.sakinaSleepScreen) window.sakinaSleepScreen({ timer: deepLink.sleep || null }); else if (++tries < 60) setTimeout(go, 150); }; go(); }
 idle(() => { loadPrayer(false); });
 })();
 

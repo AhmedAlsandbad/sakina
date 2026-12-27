@@ -4988,3 +4988,34 @@ html body #sheet.sk2 .sleep-quick .chip{min-height:44px!important;padding:8px 14
 html body #sheet.sk2 .sleep-quick .sleep-screen-btn{flex:1 0 100%;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin-top:4px;
   border:0;border-top:1px solid var(--pl-rule,var(--rule));border-radius:0;background:none;color:var(--pl-ink,var(--ink));font:inherit;font-size:.875rem;cursor:pointer}
 html body #sheet.sk2 .sleep-quick .sleep-screen-btn svg{width:18px;height:18px;color:var(--pl-ctrl,var(--gold))}
+/* Dec 27 (row 62, review finding 62): the sleep screen as a night view of the home scene, the timer chosen on the screen,
+   quiet play and back, and the whole screen dimming to the sky after a few seconds without a touch */
+.sleep-screen.ss2{display:block;place-items:initial;text-align:center;background:#0b1122;color:#efe6cc;overflow:hidden}
+.sleep-screen.ss2 .ss-scene{position:absolute;inset:0;width:100%;height:100%;display:block;transition:filter 1.4s ease}
+.sleep-screen.ss2 .ss-near{fill:#070b16}
+.sleep-screen.ss2 .ss-ui{position:relative;z-index:1;box-sizing:border-box;height:100%;display:flex;flex-direction:column;align-items:center;
+  padding:calc(env(safe-area-inset-top,0px) + 16px) 20px calc(env(safe-area-inset-bottom,0px) + 24px);transition:opacity 1.4s ease}
+.sleep-screen.ss2 .ss-back{align-self:flex-start;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#efe6cc;display:grid;place-items:center;cursor:pointer;padding:0}
+.sleep-screen.ss2 .ss-back svg{width:22px;height:22px}
+.sleep-screen.ss2 .ss-mid{margin-top:clamp(8px,8vh,88px);max-width:420px}
+.sleep-screen.ss2 .ss-title{font:600 1.125rem/1.4 var(--f-body);color:#f1e6c6;margin:0 0 4px}
+.sleep-screen.ss2 .ss-sub{font-size:.875rem;line-height:1.5;color:rgba(239,230,204,.68);margin:0 0 24px}
+.sleep-screen.ss2 .ss-left{font-size:clamp(2.5rem,12vw,3.5rem);font-weight:300;line-height:1.15;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#f6e7c1;margin:0}
+.sleep-screen.ss2 .ss-note{font-size:.8125rem;color:rgba(239,230,204,.62);margin:8px 0 0}
+.sleep-screen.ss2 .ss-times{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:400px;margin:28px 0 0}
+.sleep-screen.ss2 .ss-t{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#efe6cc;font:inherit;font-size:.875rem;cursor:pointer}
+.sleep-screen.ss2 .ss-t[aria-pressed="true"]{border-color:rgba(242,213,149,.7);background:rgba(242,213,149,.14);color:#f6e2b0;font-weight:600}
+.sleep-screen.ss2 .ss-t[hidden]{display:none}
+.sleep-screen.ss2 .ss-play{margin-top:auto;width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#efe6cc;display:grid;place-items:center;cursor:pointer;padding:0}
+.sleep-screen.ss2 .ss-play svg{width:26px;height:26px}
+.sleep-screen.ss2 .ss-hint{margin:14px 0 0;font-size:.75rem;color:rgba(239,230,204,.5)}
+.sleep-screen.ss2 :is(.ss-back,.ss-t,.ss-play):focus-visible{outline:2px solid #f2d595;outline-offset:3px}
+.sleep-screen.ss2.ss-dim .ss-ui{opacity:.1}
+.sleep-screen.ss2.ss-dim .ss-scene{filter:brightness(.5)}
+html.ss-open,html.ss-open body{overflow:hidden}
+@media (max-height:600px){.sleep-screen.ss2 .ss-sub{margin-bottom:12px}.sleep-screen.ss2 .ss-times{margin-top:16px}}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) .sleep-screen.ss2 .sk-stars circle{animation:ssTw 5s ease-in-out infinite alternate}
+  html:not([data-motion="reduce"]) .sleep-screen.ss2 .sk-stars circle:nth-child(3n){animation-duration:7s;animation-delay:-2s}
+  html:not([data-motion="reduce"]) .sleep-screen.ss2 .sk-stars circle:nth-child(4n+1){animation-duration:9s;animation-delay:-4s}}
+@keyframes ssTw{from{opacity:.2}to{opacity:.95}}
