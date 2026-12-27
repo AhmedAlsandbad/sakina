@@ -682,9 +682,10 @@
       var today = new Date(), tk = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
       var fsz = Math.max(4.4, Math.min(7.6, Wc * .06));
       SLOTS.slice(0, nF).forEach(function (q, i) {
-        var fx3 = Math.min(CR - 5, cx0 + Wc * q[0]), fy3 = CT + Hc * q[1], ox = fx3 - owx, oy = fy3 - (owy - 16), od = Math.hypot(ox, oy);
-        /* the owl stays clear: a flower that would sit on it moves out to the owl's edge */
-        if (od < 20) { var f2 = 20 / Math.max(od, .5); fx3 = owx + (od < .5 ? 0 : ox * f2); fy3 = owy - 16 + (od < .5 ? -20 : oy * f2); }
+        var fx3 = Math.min(CR - 5, cx0 + Wc * q[0]), fy3 = CT + Hc * q[1];
+        /* the owl stays clear: a flower that would sit on it moves out past the owl's edge (an ellipse round its body) */
+        var erx = 17 + fsz / 2, ery = 21 + fsz / 2, ocy = owy - 14, ox = (fx3 - owx) / erx, oy = (fy3 - ocy) / ery, od = Math.hypot(ox, oy);
+        if (od < 1) { if (od < .01) { ox = 0; oy = -1; od = 1; } fx3 = owx + ox / od * erx; fy3 = ocy + oy / od * ery; }
         var newest = i === nF - 1 && days[days.length - 1] === tk;
         fw += '<use href="#lnFlw" class="tf tf' + (i % 3) + (newest ? " tf-new" : "") + '" x="' + r1(fx3 - fsz / 2) + '" y="' + r1(fy3 - fsz / 2) + '" width="' + r1(fsz) + '" height="' + r1(fsz) + '"/>';
       });

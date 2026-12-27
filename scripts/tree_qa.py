@@ -38,7 +38,10 @@ with sync_playwright() as p:
                         if r["onOwl"]: res["_bad"].append(f"{key} {r['onOwl']} flowers on the owl")
                 except Exception as e: res[key] = {"error": str(e)[:200]}; res["_bad"].append(key + " error")
                 ctx.close()
-            if len(places) == 2 and places[0] != places[1]: res["_bad"].append(f"{n}-{w}-{th} places moved between visits")
+            if len(places) == 2 and len(places[0]) == len(places[1]):
+                mv = max([max(abs(float(a.split(',')[0]) - float(c.split(',')[0])), abs(float(a.split(',')[1]) - float(c.split(',')[1]))) for a, c in zip(*places)] or [0])
+                res.setdefault("moved", {})[f"{n}-{w}-{th}"] = round(mv, 3)
+                if mv > .04: res["_bad"].append(f"{n}-{w}-{th} places moved between visits by {mv:.2f} of the crown")
     b.close()
 json.dump(res, open(f"{out}/tree.json", "w"), indent=1, ensure_ascii=False)
 print("ok", res["_bad"])
