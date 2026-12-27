@@ -1300,6 +1300,7 @@ window.addEventListener("hashchange", () => { document.documentElement.classList
    reload, the player keeps playing). Modifier keys, middle-click and
    right-click still open the real page; links inside .brand-intro keep
    their own handler. */
+window.__sakinaRouterReady = true; /* inline guard in index.html stands down */
 const SECTION_URLS = { "/": "radio", "/radio/": "radio", "/quran/": "quran", "/ruqyah/": "ruqyah", "/adhkar/": "adhkar", "/prayer-times/": "prayer" };
 document.addEventListener("click", e => {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -1311,7 +1312,9 @@ document.addEventListener("click", e => {
   /* Dec 24: the Radio tab (and any /radio/ link) takes you to the stations, not the top of the home page. The logo ("/") still goes to the top. */
   /* Dec 27 (row 54, his word): the five tabs (bottom bar and the desktop top bar) always open their page from the top;
      only other /radio/ links in the page body still take you down to the stations. */
-  const toStations = view === "radio" && link.getAttribute("href") === "/radio/" && !link.closest(".tabs-bottom,.tabs-top");
+  /* Dec 27 (his note): the Radio tab opened the home top once and the /radio/
+     page another time. It now always opens the stations section in the app. */
+  const toStations = view === "radio" && link.getAttribute("href") === "/radio/";
   const goStations = () => { const t = $("#stationsHeading"); if (!t) return; const top = t.getBoundingClientRect().top + scrollY - (($("header.top") || {}).offsetHeight || 64) - 8; window.scrollTo({ top: Math.max(0, top), behavior: scrollBehavior() }); };
   if (location.hash === hash) { if (toStations) goStations(); else window.scrollTo(0, 0); return; }
   if (toStations) window.sakinaToStations = goStations;
@@ -3503,8 +3506,10 @@ function secondsUntil(tz, day, hm) {
 }
 const addDay = day => { const [y,m,d] = day.split("-").map(Number); return new Date(Date.UTC(y,m-1,d+1)).toISOString().slice(0,10); };
 const apiDate = day => day.split("-").reverse().join("-");
-const to12 = hm => { let [h, m] = hm.split(":").map(Number); const s = h < 12 ? "ص" : "م"; h = h % 12 || 12; return ard(h + ":" + String(m).padStart(2, "0")) + " " + s; };
-const mins = hm => { const [h, m] = hm.split(":").map(Number); return h * 60 + m; };
+const validHM = hm => /^\d{1,2}:\d{2}/.test(String(hm || ""));
+const validTimings = t => !!t && ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"].every(k => validHM(t[k]));
+const to12 = hm => { if (!validHM(hm)) return "—"; let [h, m] = String(hm).split(":").map(Number); const s = h < 12 ? "ص" : "م"; h = h % 12 || 12; return ard(h + ":" + String(m).padStart(2, "0")) + " " + s; };
+const mins = hm => { if (!validHM(hm)) return 0; const [h, m] = String(hm).split(":").map(Number); return h * 60 + m; };
 function nowIn(tz) {
   const p = fmtFor(tz, "t").formatToParts(new Date());
   const g = t => +p.find(x => x.type === t).value; return (g("hour") % 24) * 3600 + g("minute") * 60 + g("second");
@@ -3537,6 +3542,10 @@ async function loadPrayer(render) {
   const cacheKey = date => `pt:${selected.id}:${date}:${(+selected.lat).toFixed(2)},${(+selected.lng).toFixed(2)}:m${selected.method}:s${selected.school || 0}`;
   try {
     const [today, next] = await Promise.all([getJSON(url(day), cacheKey(day), 48), getJSON(url(tomorrow), cacheKey(tomorrow), 48).catch(() => null)]);
+    /* Dec 27 (his screenshot): a partial timings payload left Maghrib/Isha as
+       skeleton bars while the first three showed. Never accept a day missing
+       any of the five; fall through to the cached-day fallback below. */
+    if (!validTimings(today && today.data && today.data.timings)) throw new Error("partial timings");
     if (request !== prayerRequest || selected.id !== city.id) return;
     PT = { t: today.data.timings, next: next?.data?.timings || null,
       tz: (selected.id === "geo" && selected.tz) || today.data.meta.timezone || cityTZ(selected),
@@ -3551,6 +3560,25 @@ async function loadPrayer(render) {
     if (render || !$("#v-prayer").hidden) renderPrayer(); else tickPrayer();
   } catch(e) {
     if (request !== prayerRequest) return;
+    /* Fallback (Dec 27): the strip must always show five times. Yesterday's or
+       tomorrow's cached day for this city (a minute or two off), else the last
+       scene times saved by home-polish, beats skeleton bars. Retry in a minute
+       so the real day replaces the fallback by itself. */
+    const subDay = d => { const [y, m, x] = d.split("-").map(Number); return new Date(Date.UTC(y, m - 1, x - 1)).toISOString().slice(0, 10); };
+    let fb = null;
+    for (const d of [subDay(day), tomorrow]) { const c = store.get(cacheKey(d), null); if (c && c.d && c.d.data && validTimings(c.d.data.timings)) { fb = c.d.data; break; } }
+    if (!fb) { const sc = store.get("sceneTimes", null);
+      if (sc && sc.t && ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"].every(k => sc.t[k] != null)) {
+        const hm = m => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+        fb = { timings: Object.fromEntries(["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"].map(k => [k, hm(sc.t[k])])), meta: {}, date: {} };
+      } }
+    clearTimeout(ptTimer); ptTimer = setTimeout(() => loadPrayer(!$("#v-prayer").hidden), 60000);
+    if (fb) {
+      PT = { t: fb.timings, next: null, tz: (selected.id === "geo" && selected.tz) || (fb.meta && fb.meta.timezone) || cityTZ(selected),
+        hijri: (fb.date && fb.date.hijri) || null, greg: (fb.date && fb.date.readable) || "", day, fallback: true };
+      if (render || !$("#v-prayer").hidden) renderPrayer(); else tickPrayer();
+      return;
+    }
     PT = null; $("#nextChip").hidden = true;
     if (render) { $("#pTimes").innerHTML = `<div class="empty">تعذّر تحميل المواقيت. <button class="link-btn" id="ptRetry">إعادة المحاولة</button></div>`; $("#ptRetry").onclick = () => loadPrayer(true); }
   }
@@ -3559,7 +3587,7 @@ function renderPrayer() {
   if (!PT) { loadPrayer(true); return; }
   const h = PT.hijri;
   /* Dec 26 design round: the city lives in the selector above the card only, so the pill carries the Hijri date alone. */
-  $("#pDate").textContent = `${ard(h.day)} ${h.month.ar} ${ard(h.year)} هـ`;
+  $("#pDate").textContent = h ? `${ard(h.day)} ${h.month.ar} ${ard(h.year)} هـ` : city.name;
   const rp = window.SakinaReminders && window.SakinaReminders.getPreferences ? window.SakinaReminders.getPreferences() : null;
   const bellOn = k => !!(rp && rp.enabled && rp.prayers && rp.prayers[k] && "Notification" in window && Notification.permission === "granted");
   const friNow = cityWeekday(PT.tz) === "Fri" || jumuahState(nowIn(PT.tz)) === "eve";
@@ -3632,9 +3660,9 @@ function tickPrayer() {
   if (hp && PT.t.Sunrise && hp.dataset.rise !== String(PT.t.Sunrise).slice(0, 5)) hp.dataset.rise = String(PT.t.Sunrise).slice(0, 5);
   if (hp) hp.querySelectorAll(".hp").forEach(el => {
     /* After Isha the row shows tomorrow's Fajr, so it matches the line above it (his iPhone, Dec 25). */
-    const k = el.dataset.p, t = el.querySelector("span"), v = to12(tomorrow && k === "Fajr" && PT.next && PT.next.Fajr ? PT.next.Fajr : PT.t[k]);
-    if (PT.t[k] && el.dataset.t !== PT.t[k]) el.dataset.t = PT.t[k];
-    if (t.textContent !== v) t.textContent = v;
+    const k = el.dataset.p, t = el.querySelector("span"), raw = tomorrow && k === "Fajr" && PT.next && PT.next.Fajr ? PT.next.Fajr : PT.t[k], v = to12(raw);
+    if (validHM(PT.t[k]) && el.dataset.t !== PT.t[k]) el.dataset.t = PT.t[k];
+    if (validHM(raw) && t.textContent !== v) t.textContent = v;
     const nb = el.querySelector("b"), nm = k === "Dhuhr" ? (cityWeekday(PT.tz) === "Fri" || jm === "eve" ? "الجمعة" : "الظهر") : null;
     if (nb && nm && nb.textContent !== nm) nb.textContent = nm;
     el.classList.toggle("next", tomorrow ? k === "Fajr" : k === nx.k);
@@ -3839,11 +3867,11 @@ window.sakinaApp = {
     addEventListener("hashchange", loadTools, { once: true });
     ["pointerdown", "keydown"].forEach(ev => addEventListener(ev, loadTools, { once: true, passive: true })); } }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=3420e001"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=f04ad900"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=53e37f48"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */
-{ const m = document.createElement("script"); m.src = "/home-polish.js?v=bb64be22"; m.async = true; document.head.appendChild(m); }
+{ const m = document.createElement("script"); m.src = "/home-polish.js?v=99a39de1"; m.async = true; document.head.appendChild(m); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
 { const s = document.createElement("script"); s.src = "/season.js?v=c4fc2cd2"; s.async = true; document.head.appendChild(s); }
 

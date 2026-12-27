@@ -19,6 +19,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: No merge-conflict markers anywhere (Dec 27: app.js shipped with them, app never booted)
+        run: |
+          if grep -rnE '^(<<<<<<<|>>>>>>>) ' --exclude-dir=.git .; then echo 'conflict markers found'; exit 1; fi
       - name: Check home CSS bundle and inlined critical CSS
         run: python scripts/build_css.py --check
       - name: Check pre-rendered station cards
