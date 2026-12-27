@@ -256,11 +256,28 @@ with sync_playwright() as p:
         for nm, url in (("home", "/"), ("prayer", "/#prayer"), ("adhkar", "/#adhkar"), ("contact", "/contact/"), ("tasbih", "/tasbih/")):
             pg.goto(base + url, wait_until="load"); pg.wait_for_timeout(2500)
             widths[nm] = pg.evaluate("""() => { const R = s => { const e = document.querySelector(s); if (!e || !e.offsetParent) return null; const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right)]; };
-              return { header: R('header .wrap') || R('header'), main: R('main .view:not([hidden])') || R('main article') || R('main'), sky: R('#v-prayer .p-sky') || R('#v-prayer .prayer-hero'), tiles: R('#times'), search: R('#homeSearch, .home-search, #hubSearch'), hero: R('#hubScene') }; }""")
+              return { header: R('header .wrap') || R('header'), main: R('main .view:not([hidden])') || R('main article') || R('main'), sky: R('#v-prayer .p-sky') || R('#v-prayer .prayer-hero'), tiles: R('#times'), search: R('#hubSearch'), find: R('#v-radio>.hub-find'), you: R('#hubYou'), hero: R('#hubScene'), phero: R('#pHero') }; }""")
             pg.screenshot(path=f"{out}/abI-{nm}-1440.png")
         res["I-widths"] = widths
+        hw = widths.get("home", {})
+        if hw.get("search") and hw.get("hero") and (abs(hw["search"][0] - hw["hero"][0]) > 2 or abs(hw["search"][1] - hw["hero"][1]) > 2): bad("home search not as wide as the hero " + str(hw))
+        pw = widths.get("prayer", {})
+        if pw.get("phero") and pw.get("main") and pw["phero"][1] - pw["phero"][0] < pw["main"][1] - pw["main"][0] - 4: bad("prayer sky narrower than the tab " + str(pw))
+        if pw.get("main") and hw.get("main") and pw["main"] != hw["main"]: bad("app tab widths differ " + str(pw["main"]) + str(hw["main"]))
         ctx.close()
     except Exception as e: res["I"] = str(e)[:300]; bad("I error")
+    # group J: home cards
+    try:
+        ctx = mk(b, 390, 844, "light"); pg = ctx.new_page()
+        pg.goto(base + "/", wait_until="load"); pg.wait_for_timeout(3500)
+        el = pg.query_selector("#hubYou")
+        if el: el.scroll_into_view_if_needed(); pg.wait_for_timeout(400); el.screenshot(path=f"{out}/abJ-hubyou.png")
+        res["J-cont"] = pg.evaluate("""() => { const c = document.getElementById('sakinaContinue'); if (!c || !c.offsetParent) return null;
+          return [...c.querySelectorAll('small,b,span')].filter(e => e.offsetParent && e.textContent.trim()).map(e => { const r = e.getBoundingClientRect(); return [e.tagName, Math.round(r.right), e.textContent.trim().slice(0, 20)]; }); }""")
+        el = pg.query_selector("#stations")
+        if el: el.scroll_into_view_if_needed(); pg.wait_for_timeout(600); pg.screenshot(path=f"{out}/abJ-stations.png")
+        ctx.close()
+    except Exception as e: res["J"] = str(e)[:300]; bad("J error")
     b.close()
 json.dump(res, open(f"{out}/ab.json", "w"), indent=1, ensure_ascii=False)
 print("ok", res["_bad"])

@@ -595,7 +595,7 @@
     });
     const paintTop = () => {
       const done = boxes.filter(b => b.classList.contains("done")).length;
-      top.querySelector(".txt").textContent = done === boxes.length ? L("أتممتها كلها، تقبّل الله", "All done. May Allah accept it") : L("أتممت ", "Done ") + AR(done) + L(" من ", " of ") + AR(boxes.length);
+      top.querySelector(".txt").textContent = done === boxes.length ? L("أتممتها كلها، تقبّل الله", "All done. May Allah accept it") : (done ? L("أتممت ", "Done ") + AR(done) + L(" من ", " of ") + AR(boxes.length) : L("لسه ما بدأتش · ", "Not started · ") + AR(boxes.length) + L(" ذكر", " adhkar"));
       top.querySelector("i").style.width = (100 * done / boxes.length) + "%";
       /* Dec 25 (design plan): when every dhikr is done, a small gold seal «تمّت» is set on the bar, like the
          mark at the end of a manuscript section. */

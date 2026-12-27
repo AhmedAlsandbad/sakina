@@ -851,7 +851,7 @@
       if (!c) { bearing = null; $(".qb-main", card).textContent = "اختر مدينتك في مواقيت الصلاة أو استخدم موقعك لنحدّد اتجاه القبلة."; $(".qb-sub", card).textContent = ""; rotate(); return; }
       var r = calc(c.lat, c.lng); bearing = r.b;
       $(".qb-main", card).innerHTML = "القبلة على <b>" + ard(Math.round(r.b)) + "°</b> من الشمال، نحو " + DIRS[Math.round(r.b / 45) % 8] + ".";
-      $(".qb-sub", card).textContent = (c.name ? c.name + " · " : "") + "المسافة إلى مكة نحو " + ard(r.km) + " كم";
+      $(".qb-sub", card).textContent = (c.name ? c.name + "، " : "") + "المسافة إلى مكة نحو " + ard(r.km) + " كم";
       rotate();
     }
     function rotate() {

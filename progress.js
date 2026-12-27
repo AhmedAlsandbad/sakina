@@ -131,10 +131,10 @@
   var html = "";
   // Headline: streak + today's quiz goal.
   html += '<section class="prog-card prog-hero"><div class="prog-stats">' +
-    "<div><strong>" + num(quiz.streak || 0) + "</strong><span>" + esc(T.streak) +
+    "<div><strong>" + (quiz.streak ? num(quiz.streak) : (EN ? "Not yet" : "لسه")) + "</strong><span>" + esc(T.streak) +
     (quiz.best ? " · " + esc(T.best) + " " + num(quiz.best) : "") + "</span></div>" +
-    "<div><strong>" + num(dayCount) + (EN ? " / " : " من ") + num(10) + "</strong><span>" + esc(T.goal) + "</span></div>" +
-    "<div><strong>" + num(due.length) + "</strong><span>" + esc(T.due) + "</span></div>" +
+    "<div><strong>" + (dayCount ? num(dayCount) + (EN ? " / " : " من ") + num(10) : (EN ? "0 / 10" : "لسه ما بدأتش")) + "</strong><span>" + esc(T.goal) + "</span></div>" +
+    "<div><strong>" + (due.length ? num(due.length) : (EN ? "None" : "مفيش")) + "</strong><span>" + esc(T.due) + "</span></div>" +
     "</div></section>";
 
   // Weekly wird.
