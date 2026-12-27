@@ -1,7 +1,8 @@
 /* Home prayer strip failure states (Dec 27, his screenshot: Maghrib/Isha were
    skeleton bars, date pill empty, Radio tab inconsistent). Simulates partial
    AlAdhan payload + total API failure with yesterday/scene cache only.
-   Strip must show five real times; date non-empty; Radio tab -> stations. */
+   Strip must show five real times; date non-empty; Radio tab -> top of home
+   (Dec 27 evening: «تفتح فوق الرئيسية مش تحت»). */
 const { chromium } = await import(process.env.PLAYWRIGHT_PATH || "playwright");
 const base = process.argv[2].replace(/\/$/, "");
 const TIMES = { Fajr: "05:41", Sunrise: "07:03", Dhuhr: "12:25", Asr: "15:21", Maghrib: "17:38", Isha: "18:59" };
@@ -39,7 +40,7 @@ for (const [name, mode, seed] of [
     await pg.click(".tabs-bottom a[data-nav='radio']");
     await pg.waitForTimeout(1500);
     res.radio_tab = await pg.evaluate(() => ({ url: location.href, hash: location.hash,
-      stationsTop: Math.round(document.getElementById("stationsHeading").getBoundingClientRect().top) }));
+      stationsTop: Math.round(document.getElementById("stationsHeading").getBoundingClientRect().top), y: Math.round(scrollY) }));
     await pg.screenshot({ path: "prayer-strip-qa.png" });
   }
   await ctx.close();
@@ -52,7 +53,7 @@ for (const n of ["partial", "api-down-yesterday", "api-down-scene"]) {
 }
 if (!res.date || res.date.length < 5) bad.push("date-empty");
 const rt = res.radio_tab || {};
-if (rt.hash !== "#radio" || (rt.url || "").includes("/radio/") || Math.abs(rt.stationsTop ?? 9999) > 220) bad.push("radio-tab");
+if (rt.hash !== "#radio" || (rt.url || "").includes("/radio/") || (rt.y ?? 9999) > 4) bad.push("radio-tab");
 console.log(JSON.stringify(res, null, 1));
 console.log("BAD", bad);
 process.exit(bad.length ? 1 : 0);
