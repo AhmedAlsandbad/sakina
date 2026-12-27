@@ -17,8 +17,15 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 DOMAIN = "https://sakinaquran.net"
 SKIP_DIRS = {".git", ".github", "scripts"}
-# Utility pages intentionally excluded from search. They must stay noindex and out of sitemap.xml.
-NOINDEX_OK = {"/404.html", "/offline.html"}
+# Utility/preview pages intentionally excluded from search. They must stay
+# noindex, stay out of sitemap.xml, and canonicalise to an indexable page.
+# /sakina-v2.html is the isolated noindex design preview (Dec 27): it mirrors
+# the homepage title/canonical on purpose, so duplicate-title/canonical and
+# sitemap/orphan checks must not treat it as an indexable page.
+NOINDEX_OK = {"/404.html", "/offline.html", "/sakina-v2.html"}
+HREFLANG_RE = re.compile(
+    r'<link\s+[^>]*rel=["\']alternate["\'][^>]*hreflang=["\']([^"\']+)["\'][^>]*href=["\']([^"\']+)["\']'
+    r'|<link\s+[^>]*href=["\']([^"\']+)["\'][^>]*hreflang=["\']([^"\']+)["\']', re.I | re.S)
 VERIFICATION_FILE_RE = re.compile(r"^(google[a-z0-9_-]+\.html|BingSiteAuth\.xml)$", re.I)
 
 TITLE_RE = re.compile(r"<title>(.*?)</title>", re.I | re.S)
@@ -124,6 +131,7 @@ def main() -> int:
                       "(run python3 scripts/generate_pages.py)")
     titles: dict[str, str] = {}
     canonicals: dict[str, str] = {}
+    hreflangs: dict[str, dict[str, str]] = {}
     indexable_urls: set[str] = set()
     linked_urls: set[str] = set()
     analytics_pages = 0
@@ -174,12 +182,13 @@ def main() -> int:
             errors.append(f"{rel}: references github.io or plain-http sakinaquran.net (splits indexing signals)")
         if not title:
             errors.append(f"{rel}: missing <title>")
-        elif len(title) > 60:
+        elif len(title) > 60 and rel not in NOINDEX_OK:
             warnings.append(f"{rel}: title is long ({len(title)} chars; Google shows about 60)")
-        if title and title in titles:
-            errors.append(f"{rel}: duplicate title with {titles[title]}: {title}")
-        elif title:
-            titles[title] = rel
+        if title and rel not in NOINDEX_OK:
+            if title in titles:
+                errors.append(f"{rel}: duplicate title with {titles[title]}: {title}")
+            else:
+                titles[title] = rel
 
         if rel not in NOINDEX_OK:
             if not desc:
@@ -226,9 +235,19 @@ def main() -> int:
                 analytics_pages += 1
 
             indexable_urls.add(expected)
+            alts: dict[str, str] = {}
+            for m in HREFLANG_RE.finditer(html):
+                lang = m.group(1) or m.group(4)
+                href = m.group(2) or m.group(3)
+                if lang in alts:
+                    errors.append(f"{rel}: duplicate hreflang=\"{lang}\"")
+                alts[lang] = href
+            hreflangs[expected] = alts
         else:
             if not noindex:
-                warnings.append(f"{rel}: utility noindex page should normally be noindex")
+                errors.append(f"{rel}: utility/preview page must stay noindex")
+            if canonical and not canonical.startswith(DOMAIN + "/") and canonical != DOMAIN + "/":
+                errors.append(f"{rel}: noindex page canonical is outside primary domain: {canonical}")
 
         for i, payload in enumerate(LD_JSON_RE.findall(html), start=1):
             payload = payload.strip()
@@ -256,6 +275,7 @@ def main() -> int:
     if not sitemap_path.exists():
         errors.append("/sitemap.xml: missing")
         sitemap_urls = set()
+        sitemap_alts = {}
     else:
         try:
             tree = ET.parse(sitemap_path)
@@ -265,9 +285,19 @@ def main() -> int:
                 for node in tree.findall(".//s:loc", ns)
                 if (node.text or "").strip().startswith(DOMAIN)
             }
+            xns = {"s": ns["s"], "x": "http://www.w3.org/1999/xhtml"}
+            sitemap_alts: dict[str, dict[str, str]] = {}
+            for url_node in tree.findall(".//s:url", xns):
+                loc = (url_node.findtext("s:loc", default="", namespaces=xns) or "").strip()
+                path = loc.replace(DOMAIN, "", 1) or "/"
+                sitemap_alts[path] = {
+                    link.get("hreflang"): link.get("href")
+                    for link in url_node.findall("x:link", xns)
+                }
         except ET.ParseError as e:
             errors.append(f"/sitemap.xml: invalid XML: {e}")
             sitemap_urls = set()
+            sitemap_alts = {}
 
     missing = sorted(indexable_urls - sitemap_urls)
     extra = sorted(sitemap_urls - indexable_urls)
@@ -275,6 +305,54 @@ def main() -> int:
         errors.append(f"sitemap.xml missing indexable page: {u}")
     for u in extra:
         warnings.append(f"sitemap.xml contains URL without matching HTML page: {u}")
+
+    for u in sorted(NOINDEX_OK & sitemap_urls):
+        errors.append(f"sitemap.xml must not list noindex utility/preview page: {u}")
+
+    # Hreflang: every indexable page declares ar + en + x-default (= ar),
+    # self-references its own locale, its twin reciprocates, and the sitemap
+    # alternates agree with the in-page tags. A one-way hreflang is ignored
+    # by Google, silently losing the EN variant.
+    for url in sorted(indexable_urls):
+        alts = hreflangs.get(url, {})
+        # Paired pages: ar + en + x-default. Arabic-only pages (no EN twin
+        # yet): ar + x-default self-declaration, no en tag.
+        if set(alts) not in ({"ar", "en", "x-default"}, {"ar", "x-default"}):
+            errors.append(f"{url}: hreflang set {sorted(alts)} is not ar+en+x-default or ar+x-default")
+            continue
+        if url.startswith("/en/") and "en" not in alts:
+            errors.append(f"{url}: English page must declare hreflang en")
+            continue
+        self_lang = "en" if url.startswith("/en/") else "ar"
+        if alts[self_lang] != DOMAIN + url:
+            errors.append(f"{url}: hreflang {self_lang} does not self-reference ({alts[self_lang]})")
+        if alts["x-default"] != alts["ar"]:
+            errors.append(f"{url}: hreflang x-default must equal the ar URL")
+        if "en" in alts:
+            twin = alts["en" if self_lang == "ar" else "ar"].replace(DOMAIN, "", 1) or "/"
+            twin_alts = hreflangs.get(twin)
+            if twin_alts is None:
+                errors.append(f"{url}: hreflang twin {twin} is not an indexable page")
+            elif twin_alts.get("ar") != alts["ar"] or twin_alts.get("en") != alts["en"]:
+                errors.append(f"{url}: hreflang not reciprocal with {twin}")
+        if sitemap_alts.get(url) != alts:
+            errors.append(f"{url}: sitemap hreflang alternates differ from in-page hreflang")
+
+    # llms.txt is the canonical fact sheet for AI assistants: every internal
+    # URL it cites must resolve to a real file.
+    llms_path = ROOT / "llms.txt"
+    if not llms_path.exists():
+        errors.append("/llms.txt: missing")
+    else:
+        for link in sorted(set(re.findall(
+                r"https://sakinaquran\.net(/[^\s\)\]]*)",
+                llms_path.read_text(encoding="utf-8", errors="replace")))):
+            path = link.split("#")[0].split("?")[0]
+            target = ROOT / path.lstrip("/")
+            if path.endswith("/"):
+                target = target / "index.html"
+            if not target.exists():
+                errors.append(f"/llms.txt: dead internal link {DOMAIN}{link}")
 
     orphaned = sorted((indexable_urls - {"/"}) - linked_urls)
     for u in orphaned:
