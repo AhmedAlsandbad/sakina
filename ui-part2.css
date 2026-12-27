@@ -4855,3 +4855,65 @@ html body main.seo>.box.faq-visible>h3{margin:16px 0 4px;font-size:1rem}
 html body main.seo>.box.faq-visible>p{margin:0;line-height:1.9}
 html body main.seo>.box.faq-visible>.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 html body main.seo>.box.faq-visible>.links>a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:999px;text-decoration:none}
+/* ===== Home scene, Dec 27 (rows 55 to 57) ===== */
+/* the mosque: a warm facade a step lighter than its hill, dome with a soft highlight, dark door and windows by day */
+.sc-land .ln-ms .ms-wall{fill:color-mix(in srgb,var(--h2) 72%,#f3e3c0)}
+.sc-land .ln-ms .ms-trim{fill:color-mix(in srgb,var(--h2) 55%,#f3e3c0)}
+.sc-land .ln-ms .ms-dome{fill:color-mix(in srgb,var(--h2) 60%,#f6e2b0)}
+.sc-land .ln-ms .ms-hl{fill:#fff6e0;opacity:.32}
+.sc-land .ln-ms .ms-fin{fill:#e6c37a}
+.sc-land .ln-ms .ms-door{fill:color-mix(in srgb,var(--h3) 80%,#000)}
+.sc-land .ln-win rect{fill:color-mix(in srgb,var(--h3) 78%,#000)}
+.sc-land .ln-win{opacity:1!important}
+.sc-land .ln-win rect{transition:fill 1.2s ease}
+.scene.is-night .sc-land .ln-ms :is(.ms-wall,.ms-trim,.ms-dome){filter:brightness(.82)}
+.scene.lit-win .sc-land .ln-win rect,.scene.adhan-now .sc-land .ln-win rect{fill:#ffd88a}
+.sc-land .ln-msglow{opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+.scene.adhan-now .sc-land .ln-msglow{opacity:.85}
+/* the path and its lanterns */
+.sc-land .ln-path .pa-way{fill:color-mix(in srgb,var(--h2) 45%,#efdcae);opacity:.9}
+.scene.is-night .sc-land .ln-path .pa-way{opacity:.55}
+.sc-land .ln-lamp .lp-post{stroke:color-mix(in srgb,var(--h3) 70%,#000);stroke-width:1;fill:none}
+.sc-land .ln-lamp .lp-lamp{fill:color-mix(in srgb,var(--h3) 50%,#c9a35c);transition:fill .8s ease}
+.sc-land .ln-lamp .lp-glow{opacity:0;transition:opacity 1.2s ease}
+.sc-land .ln-lamp.on .lp-lamp{fill:#ffd27a}
+.sc-land .ln-lamp.on .lp-glow{opacity:.95}
+/* the pool: the sky in it, the sun's light by day, the moon's by night */
+.sc-land .ln-pool .po-rim{fill:color-mix(in srgb,var(--h3) 70%,#000);opacity:.45}
+.sc-land .ln-pool .po-water{fill:color-mix(in srgb,var(--s2) 70%,#fff)}
+.scene.is-night .sc-land .ln-pool .po-water{fill:color-mix(in srgb,var(--s2) 85%,#000)}
+.sc-land .ln-pool .po-sun{fill:#fff2c6;opacity:calc(var(--sv,1) * .95)}
+.sc-land .ln-pool .po-moon{fill:#f3e6c4;opacity:0}
+.scene.is-night .sc-land .ln-pool .po-moon{opacity:.85}
+.sc-land .ln-pool .po-ripple{stroke:#fff;stroke-opacity:.35;stroke-width:.6;stroke-linecap:round;fill:none}
+/* flowers by day */
+.sc-land .ln-flowers .fl-p{fill:#f6e7c9}
+.sc-land .ln-flowers .fl-1 .fl-p{fill:#f2c6c0}
+.sc-land .ln-flowers .fl-2 .fl-p{fill:#f3d98c}
+.sc-land .ln-flowers .fl-c{fill:#d9a441}
+.sc-land .ln-flowers{transition:opacity 1.6s ease}
+.scene.is-night .sc-land .ln-flowers{opacity:.3}
+/* sun: warm disc with a faint halo of its own light */
+.scene-art .sun-glow2{opacity:calc((1 - var(--mo,0)) * .85 * var(--sv,1))!important}
+html .scene.arc-fit .scene-art .sun-glow2{scale:.9}
+/* the day's track: small quiet marks, no rings */
+html .scene .sc-arc .arc-dot{fill:rgba(255,248,236,.6);stroke:none!important}
+html .scene .sc-arc .arc-dot.past{fill:var(--arc)}
+html .scene .sc-arc .arc-dot.next{fill:#fff8ec;r:2.3px}
+/* the second cloud drifts slowly across the middle of the sky */
+@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .scene-art .cl4{animation:scDrift 120s linear infinite;animation-delay:-70s}}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) .sc-land .ln-lamp.on .lp-glow{animation:lpGlow 3.6s ease-in-out infinite;animation-delay:calc(var(--i,0) * .4s)}
+  html:not([data-motion="reduce"]) .scene.adhan-now .sc-land .ln-msglow{animation:lpGlow 3s ease-in-out infinite}
+}
+@keyframes lpGlow{0%,100%{opacity:.95}50%{opacity:.6}}
+.scene.sc-paused .sc-land *{animation-play-state:paused!important}
+/* prayer tab: the location bar keeps a 44px tap height (b_qa) */
+@media (max-width:759px){html body #v-prayer .p-loc{min-height:44px!important;height:44px!important}html body #v-prayer .p-loc>select#pCity,html body #v-prayer .p-loc>button#pGeo{min-height:42px!important;height:42px!important}}
+.scene.lit-late:not(.adhan-now) .sc-land .ln-win rect{fill:#c9a25e}
+.scene:not(.lit-win):not(.adhan-now) .sc-land .ln-win rect{animation:none!important}
+.scene-art .sun-glow2{fill:url(#scSunG)!important}
+.sc-land .ln-ms .ms-wall{fill:color-mix(in srgb,var(--h2) 58%,#f3e3c0)}
+.sc-land .ln-ms .ms-trim{fill:color-mix(in srgb,var(--h2) 42%,#f3e3c0)}
+.sc-land .ln-ms .ms-dome{fill:color-mix(in srgb,var(--h2) 48%,#f6e0a8)}
+.sc-land .ln-lamp .lp-post{stroke-width:1.2}

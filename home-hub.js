@@ -219,7 +219,8 @@
       var mns = function (n) { return n === 1 ? "دقيقة" : n === 2 ? "دقيقتين" : n <= 10 ? AR(n) + " دقايق" : AR(n) + " دقيقة"; };
       var nowM = pc ? parseFloat(pc.dataset.now) : NaN, adhan = null;
       if (pc && !isNaN(nowM)) pc.querySelectorAll(".hp").forEach(function (e) { var t = e.dataset.t; if (!t || adhan) return; var q = t.split(":"), tm = +q[0] * 60 + +q[1]; if (nowM >= tm && nowM < tm + 2) adhan = (e.querySelector("b") || {}).textContent; });
-      if (adhan) h = '<b>' + adhan + '</b><span class="in">حان</span><span class="left">وقت الأذان</span>';
+      /* Dec 27 (row 56): at the adhan the line reads «حان الآن وقت الظهر» for its two minutes */
+      if (adhan) h = '<span class="in">حان الآن وقت</span><b>' + adhan + '</b>';
       else if (m) {
         var t = m[2], hh = 0, mm = 0, a = t.match(/([٠-٩0-9]+)\s*س/), b = t.match(/([٠-٩0-9]+)\s*د/);
         if (a) hh = en2(a[1]); if (b) mm = en2(b[1]);
@@ -638,4 +639,4 @@
 })();
 
 /* Dec 24: the home scene, alive (headline by time, sun and moon by the clock, tilt, continue buttons, prayer ring). */
-(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=665ff7d5"; s.defer = true; document.head.appendChild(s); })();
+(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=d7595fb3"; s.defer = true; document.head.appendChild(s); })();
