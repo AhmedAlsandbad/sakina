@@ -1299,6 +1299,25 @@ def validate_en(en: list[dict], data: dict) -> list[str]:
     return errors
 
 
+# Row 72: cdn addresses that redirect to a different reciter. Checked with scripts/cdn_redirects.py.
+WRONG_AUDIO = ("https://cdn.mp3quran.net/audio/hazza-balushi/r1/002.mp3",
+               "https://cdn.mp3quran.net/audio/shaban-sayyad/r1/036.mp3")
+WITHDRAWN = (("reciters/hazza-al-balushi/al-baqarah", "hazza-al-balushi", "هزاع البلوشي", "Hazza Al-Balushi"),
+             ("reciters/shaban-al-sayyad/ya-sin", "shaban-al-sayyad", "شعبان الصياد", "Shaban Al-Sayyad"))
+
+
+def withdrawn_stub(target: str, name: str, en: bool) -> str:
+    """A page that is no longer kept: not indexed, pointing to the reciter's own page."""
+    lang, d = ("en", "ltr") if en else ("ar", "rtl")
+    title = f"{name} | Sakina Quran" if en else f"{name} | سكينة قرآن"
+    text = (f'This recording is not available. <a href="{target}">Listen to {name}</a>.' if en
+            else f'التسجيل ده مش متاح. <a href="{target}">استمع للشيخ {name}</a>.')
+    return (f'<!doctype html>\n<html lang="{lang}" dir="{d}"><head><meta charset="utf-8"><title>{title}</title>'
+            f'<meta name="robots" content="noindex,follow"><link rel="canonical" href="{SITE}{target}">'
+            f'<meta http-equiv="refresh" content="0; url={target}"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            f'</head><body><p>{text}</p></body></html>\n')
+
+
 def main() -> int:
     check = "--check" in sys.argv
     data = json.loads((DATA / "pages.json").read_text(encoding="utf-8"))
@@ -1336,6 +1355,20 @@ def main() -> int:
             errors.append(f"{path}: fadl section repeated off the surah hub")
         if hub not in text:
             errors.append(f"{path}: surah hub link missing from intro")
+    # Row 72 (Dec 27): two cdn addresses redirected to another reciter's recording (Hazza Al-Balushi's Al-Baqarah and
+    # Shaban Al-Sayyad's Ya-Sin both ended at Muhammad Siddiq Al-Minshawi). No true recording is linked, so their pages
+    # are gone and the old addresses lead to the reciter's own page. The build fails if either address comes back.
+    for path, hub, ar_name, en_name in WITHDRAWN:
+        for en_side in (False, True):
+            pre = "en/" if en_side else ""
+            target = f"/{pre}reciters/{hub}/"
+            if f"{pre}{path}/index.html" in outputs:
+                errors.append(f"{pre}{path}: withdrawn page generated again")
+            outputs[f"{pre}{path}/index.html"] = withdrawn_stub(target, en_name if en_side else ar_name, en_side)
+    for rel, text in outputs.items():
+        for bad_url in WRONG_AUDIO:
+            if bad_url in text:
+                errors.append(f"{rel}: audio address that plays another reciter: {bad_url}")
     for rel in ("index.html", "404.html"):
         outputs[rel] = sync_fonts(rel)
 
