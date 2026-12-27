@@ -5049,3 +5049,24 @@ html[data-pv] body #sheet.sk2 #shFav.sk-top-fav{width:40px!important;height:40px
 html[data-pv] body #sheet.sk2 #shFav.sk-top-fav svg{width:24px!important;height:24px!important}
 html[data-pv] body #sheet.sk2 .sk-share{width:40px!important;height:40px!important;box-sizing:border-box}
 html[data-pv] body #sheet.sk2 .sk-share svg{width:22px!important;height:22px!important}
+/* Dec 27 (design review finding 26): stuck under the header, the adhkar progress is a thin line with the count */
+.stick-sen{display:block;height:1px;margin:0 0 -1px;pointer-events:none}
+html body #v-adhkar #adhContent>.stick-sen{order:1}
+html body #v-adhkar .progress-row.is-stuck{grid-template-areas:"count bar"!important;grid-template-columns:auto 1fr!important;row-gap:0!important;padding:6px 14px!important;border-radius:999px!important}
+html body #v-adhkar .progress-row.is-stuck :is(.pr-acts,#adhResume){display:none!important}
+html body #v-adhkar .progress-row.is-stuck #adhProg{font-size:.8125rem}
+.adhkar-progress.is-stuck{padding:4px 14px;font-size:.8125rem}
+.adhkar-progress.is-stuck .fav-filter{display:none}
+/* Dec 27 (design review finding 28): switches read at a glance: on is filled gold with the knob at the end, off is an empty outline */
+html body .switch span{width:48px;height:28px;background:transparent!important;border:1.5px solid color-mix(in srgb,var(--ink) 38%,transparent)!important}
+html body .switch span::after{top:3px;inset-inline-start:3px;width:19px;height:19px;background:color-mix(in srgb,var(--ink) 38%,transparent)}
+html body .switch input:checked+span{background:var(--gold)!important;border-color:var(--gold)!important}
+html body .switch input:checked+span::after{inset-inline-start:23px;background:#fffaf0}
+html body #rTracks .r-who{margin:4px 2px 8px;font-size:.875rem;color:var(--dim)}
+/* Dec 27 (design review finding 51): at 320 the reminder no longer drops alone; both actions take a full row */
+@media (max-width:359px){html body #seasonCard .sc-acts>.sc-act{flex:1 1 100%!important}}
+/* Dec 27 (design review finding 27): adhkar text without justification holes, the ayah number with its last word,
+   and 16px of air before the source line on the web pages */
+.nw{white-space:nowrap}
+html body #adhList .dhikr .q,html body .seo-content section.box .quran{text-align:start!important;text-wrap:pretty}
+html body .seo-content section.box .quran+.muted,html body .seo-content section.box .quran+p.muted{margin-top:16px!important}

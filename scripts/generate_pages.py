@@ -286,6 +286,7 @@ SHARE_ROW_EN = (
     f'<button type="button" class="seo-share-btn" data-share-whatsapp>{WA_ICON}'
     '<span>WhatsApp</span></button></div>')
 
+ADHKAR_DESC_RE = re.compile(r'(<div class="seo-head">.*?</div>)(<p>(?:(?!</p>).)*</p>)(?=<div class="box"><h2>[^<]*(?:مسموعة|audio))', re.S)
 # A page tool right after the page head (tasbih, quiz, weekly wird): the head's intro paragraph moves under the tool.
 TOOL_INTRO_RE = re.compile(r'(<div class="seo-head">(?:(?!</div>).)*?</h1>)(<p>(?:(?!</p>).)*</p>)(</div>)\s*(<div id="\w+App">(?:(?!</div>).)*</div>)', re.S)
 
@@ -1057,12 +1058,18 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
             else:
                 main_html = main_html.replace("</h1>", "</h1>" + share, 1)
             main_html = TOOL_INTRO_RE.sub(lambda m: m.group(1) + m.group(3) + m.group(4) + m.group(2), main_html, count=1)
-        icon = (f'<button type="button" class="seo-share-ic" data-share aria-label="{"Share this page" if en else "مشاركة الصفحة"}">{SHARE_ICON}</button>')
-        main_html = main_html.replace("</h1>", "</h1>" + icon, 1)
         main_html = add_surah_cta(main_html, page["path"], en)
         main_html = add_surah_find(main_html, page["path"], en)
         main_html = add_quran_find(main_html, page["path"], en)
         main_html = fix_reciter_count(main_html, en)
+        icon = (f'<button type="button" class="seo-share-ic" data-share aria-label="{"Share this page" if en else "مشاركة الصفحة"}">{SHARE_ICON}</button>')
+        main_html = main_html.replace("</h1>", "</h1>" + icon, 1)
+        # adhkar pages: the description paragraph between the page head and the recording follows the adhkar list
+        m = ADHKAR_DESC_RE.search(main_html)
+        if m:
+            cut = main_html[:m.start(2)] + main_html[m.end(2):]
+            at = min([i for i in (cut.find('<section class="box faq-visible"'), cut.find('<div class="seo-share seo-share-after">'), cut.rfind("</article>")) if i >= 0] or [-1])
+            if at >= 0: main_html = cut[:at] + m.group(2) + cut[at:]
     return ("\n".join(head) + "\n" + assets + extra + "</head>\n"
             f'<body class="seo-page"{page.get("body_attrs", "")}>\n'
             + (f'<a class="skip-link" href="#main">{"Skip to content" if en else "تخطَّ إلى المحتوى"}</a>\n' if 'id="main"' in main_html and "skip-link" not in header else "")

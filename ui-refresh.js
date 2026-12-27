@@ -1018,6 +1018,15 @@
     e.preventDefault(); openSleepScreen({ wird: true });
   });
 
+  /* Dec 27 (design review finding 26): the adhkar progress card shrinks to a thin line with «٣ من ١٦» once it sticks
+     under the header, so header, card and tab bar no longer take a third of the screen */
+  function setupStickyProgress() {
+    const row = document.querySelector("#v-adhkar .progress-row"); if (!row || !("IntersectionObserver" in window)) return;
+    const sen = document.createElement("i"); sen.className = "stick-sen"; sen.setAttribute("aria-hidden", "true"); row.before(sen);
+    const hh = () => ((document.querySelector("header.top") || {}).offsetHeight || 64) + 4;
+    new IntersectionObserver(es => es.forEach(en => row.classList.toggle("is-stuck", !en.isIntersecting && en.boundingClientRect.top < hh())), { rootMargin: "-" + hh() + "px 0px 0px 0px" }).observe(sen);
+  }
+
   function setupTouchFeedback() {
     document.addEventListener("click", e => {
       const b = e.target.closest && e.target.closest("#heroBtn,#shPlay,#capBtn,.station-play,.sleep-quick .chip");
@@ -1118,6 +1127,7 @@
     setupLivingRadio();
     setupSheetArt();
     setupSleepExtras();
+    setupStickyProgress();
     setupPlayerLayout();
     setupTouchFeedback();
     setDaypart();

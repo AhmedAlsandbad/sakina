@@ -2283,10 +2283,11 @@ INIT.ruqyah = () => {
   renderRTracks(); rLine();
 };
 function renderRTracks() {
-  $("#rTracks").innerHTML = RUQYAH_SURAS.map((s, i) => (s.long && !$("#rBaqara").checked) ? "" : `
+  /* design review finding 28: the reciter's name once above the list, not on every row */
+  $("#rTracks").innerHTML = `<p class="r-who">بصوت ${esc(rRec.name)}</p>` + RUQYAH_SURAS.map((s, i) => (s.long && !$("#rBaqara").checked) ? "" : `
     <button class="item" data-key="r:${s.n}" data-r="${i}">
       <span class="medal">${ard(i + 1)}</span>
-      <span class="t"><b>${s.name}</b><small>${rRec.name}${s.long ? " · تلاوة طويلة" : ""}</small></span>
+      <span class="t"><b>${s.name}</b>${s.long ? "<small>تلاوة طويلة</small>" : ""}</span>
       <span class="ic pi">${IC.play}</span></button>`).join("");
   paint(P.state);
 }
@@ -2425,6 +2426,8 @@ const mergePageCounts = () => { if (!ADH_PAGE[period]) return; const st = store.
 /* a page left open across midnight starts the new day's counters on its own (specialist review) */
 { let adhDay = todayKey(); const roll = () => { const k = todayKey(); if (k === adhDay) return; adhDay = k; const v = $("#v-adhkar"); if (v && !v.hidden) renderAdhkar(); };
   setInterval(roll, 60000); document.addEventListener("visibilitychange", () => { if (!document.hidden) roll(); }); }
+/* design review finding 27 (display only, the text is unchanged): an ayah number stays on the line of its last word */
+const keepAyahNum = t => String(t).replace(/(\S+) (﴿[٠-٩]+﴾)/g, '<span class="nw">$1 $2</span>');
 function renderAdhkar() {
   mergePageCounts();
   const st = store.get(adhKey(), {}), favs = adhFavs();
@@ -2436,7 +2439,7 @@ function renderAdhkar() {
     return `<div class="dhikr-cell"><button class="dhikr${n >= d.c ? " done" : ""}" data-dh="${d.id}">
       <span class="dhikr-heading"><span>الذكر ${ard(index + 1)} من ${ard(adhItems().length)}</span><span>${d.c === 1 ? "مرة واحدة" : d.c === 2 ? "مرتان" : ard(d.c) + (d.c >= 11 ? " مرة" : " مرات")}</span></span>
       ${d.title ? `<span class="ttl">${d.title}</span>` : ""}
-      <p class="${d.q ? "q" : "q naskh"}">${txt}</p>
+      <p class="${d.q ? "q" : "q naskh"}">${keepAyahNum(txt)}</p>
       <span class="dt"><span class="src">${d.q ? "القرآن الكريم · " + d.src : d.src}${d.c > 1 ? ` · ${ard(d.c)} ${d.c >= 11 ? "مرة" : "مرات"}` : ""}</span>
       <span class="ring" style="--p:${n / d.c * 100}"><span>${n >= d.c ? CHECK_ICON : ard(d.c - n)}</span></span></span></button><button type="button" class="dh-fav" data-dfav="${d.id}" aria-pressed="${favs.includes(d.id)}" aria-label="حفظ الذكر في المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button><button type="button" class="dh-share" data-dshare="${d.id}" aria-label="مشاركة الذكر صورة"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>مشاركة</span></button></div>`;
   }).join("");

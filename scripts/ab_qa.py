@@ -112,6 +112,38 @@ with sync_playwright() as p:
             if h: h.screenshot(path=f"{out}/ab-prayer-{th}.png")
         except Exception as e: res["look-" + th] = str(e)[:200]; bad("look error " + th)
         ctx.close()
+    # group F: adhkar progress stuck, ruqyah switches, quiz first visit, season card at 320, weekly wird choices, dhikr text
+    for w, h in ((390, 844), (320, 568)):
+        ctx = mk(b, w, h); pg = ctx.new_page(); key = f"F-{w}"
+        try:
+            pg.goto(base + "/#adhkar", wait_until="load"); pg.wait_for_timeout(2500)
+            pg.evaluate("() => { const b = document.querySelector('#v-adhkar [data-period=\"m\"]'); b && b.click(); }"); pg.wait_for_timeout(1200)
+            pg.screenshot(path=f"{out}/abF-adhkar-{w}.png")
+            pg.evaluate("() => scrollBy(0, 900)"); pg.wait_for_timeout(900)
+            r = pg.evaluate("() => { const r = document.querySelector('#v-adhkar .progress-row'); const b = r.getBoundingClientRect(); return { stuck: r.classList.contains('is-stuck'), h: Math.round(b.height), nw: document.querySelectorAll('#adhList .nw').length, cards: [...document.querySelectorAll('#adhList .dhikr-cell')].slice(0, 2).map(c => { const x = c.getBoundingClientRect(); return [Math.round(x.left), Math.round(x.right)]; }), row: [Math.round(b.left), Math.round(b.right)] } }")
+            res[key + "-adhkar"] = r
+            pg.screenshot(path=f"{out}/abF-adhkar-{w}-stuck.png")
+            if not r["stuck"] or r["h"] > 48: bad(key + " progress not thin when stuck " + str(r))
+            if w == 390:
+                pg.goto(base + "/#ruqyah", wait_until="load"); pg.wait_for_timeout(2500)
+                pg.screenshot(path=f"{out}/abF-ruqyah.png")
+                res["ruqyah"] = pg.evaluate("() => ({ who: (document.querySelector('#rTracks .r-who') || {}).textContent, rowNames: [...document.querySelectorAll('#rTracks .item small')].map(e => e.textContent) })")
+                pg.goto(base + "/memorization-quiz/", wait_until="load"); pg.wait_for_timeout(2500)
+                res["quiz"] = pg.evaluate("() => ({ welcome: !!document.querySelector('.quiz-welcome'), due: !!document.querySelector('.quiz-due'), start: Math.round(document.getElementById('quizStart').getBoundingClientRect().top + scrollY) })")
+                pg.screenshot(path=f"{out}/abF-quiz.png")
+                if res["quiz"]["welcome"] or res["quiz"]["due"]: bad("quiz greets a first visit " + str(res["quiz"]))
+                pg.goto(base + "/weekly-wird/", wait_until="load"); pg.wait_for_timeout(2500)
+                res["wird"] = pg.evaluate("() => [...new Set([...document.querySelectorAll('#wirdApp .quiz-chip')].map(e => Math.round(e.getBoundingClientRect().height)))]")
+                pg.screenshot(path=f"{out}/abF-wird.png")
+                if len(res["wird"]) > 1: bad("wird choices uneven " + str(res["wird"]))
+                pg.goto(base + "/adhkar/evening/", wait_until="load"); pg.wait_for_timeout(2000)
+                res["evening"] = pg.evaluate("() => ({ nw: document.querySelectorAll('.quran .nw').length, first: Math.round(document.querySelector('.seo-content section.box').getBoundingClientRect().top + scrollY), gap: (() => { const q = document.querySelector('.seo-content section.box .quran'), m = q && q.nextElementSibling; return m ? Math.round(m.getBoundingClientRect().top - q.getBoundingClientRect().bottom) : null })() })")
+                pg.screenshot(path=f"{out}/abF-evening.png", full_page=False)
+            else:
+                pg.evaluate("() => scrollTo(0, 0)"); pg.wait_for_timeout(500)
+                res["season320"] = pg.evaluate("() => [...document.querySelectorAll('#seasonCard .sc-acts > .sc-act')].map(e => Math.round(e.getBoundingClientRect().width))")
+        except Exception as e: res[key] = {"error": str(e)[:200]}; bad(key + " error")
+        ctx.close()
     b.close()
 json.dump(res, open(f"{out}/ab.json", "w"), indent=1, ensure_ascii=False)
 print("ok", res["_bad"])

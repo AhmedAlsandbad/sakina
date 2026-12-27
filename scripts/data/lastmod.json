@@ -101,7 +101,7 @@
 },
 "adhkar/evening": {
 "d": "2026-12-27",
-"h": "24e42c41a85424cc"
+"h": "4b7ad47f0d994af0"
 },
 "adhkar/food": {
 "d": "2026-12-27",
@@ -129,7 +129,7 @@
 },
 "adhkar/morning": {
 "d": "2026-12-27",
-"h": "0f6f9dd93e7ac720"
+"h": "181a9a41ee8e2ee9"
 },
 "adhkar/mosque": {
 "d": "2026-12-27",
@@ -1713,459 +1713,459 @@
 },
 "en/surahs/aal-e-imran": {
 "d": "2026-12-27",
-"h": "b39913f4b09dcad1"
+"h": "cd9f2eadc3f0571e"
 },
 "en/surahs/abasa": {
 "d": "2026-12-27",
-"h": "2ed1cfab49240522"
+"h": "c933f1ee2b0c9eea"
 },
 "en/surahs/ad-duha": {
 "d": "2026-12-27",
-"h": "b02156de188ff645"
+"h": "f26c49cb68b02fbc"
 },
 "en/surahs/ad-dukhan": {
 "d": "2026-12-27",
-"h": "08ef4c206a294d94"
+"h": "55756be8a50c5820"
 },
 "en/surahs/adh-dhariyat": {
 "d": "2026-12-27",
-"h": "54a5503352cc706d"
+"h": "be20d7b16178ece3"
 },
 "en/surahs/al-adiyat": {
 "d": "2026-12-27",
-"h": "aa9e3cb4c675b3bf"
+"h": "e07afce0942d603f"
 },
 "en/surahs/al-ahqaf": {
 "d": "2026-12-27",
-"h": "2c9366332659db26"
+"h": "36a8736be460ff33"
 },
 "en/surahs/al-ahzab": {
 "d": "2026-12-27",
-"h": "f678dfc36fdb9f14"
+"h": "a31827c15d243a16"
 },
 "en/surahs/al-ala": {
 "d": "2026-12-27",
-"h": "0b6155c24b486539"
+"h": "7a1b23fea60721c5"
 },
 "en/surahs/al-alaq": {
 "d": "2026-12-27",
-"h": "0428f17a72f4d190"
+"h": "5e12627a2ff86787"
 },
 "en/surahs/al-anam": {
 "d": "2026-12-27",
-"h": "a60808c07df2cb87"
+"h": "29daa9b5e15e57cc"
 },
 "en/surahs/al-anbiya": {
 "d": "2026-12-27",
-"h": "ebd56768ff50460e"
+"h": "71822a470aa8b229"
 },
 "en/surahs/al-anfal": {
 "d": "2026-12-27",
-"h": "facc2d5953a8ac18"
+"h": "96b4edeba667e251"
 },
 "en/surahs/al-ankabut": {
 "d": "2026-12-27",
-"h": "27488ed253ab2526"
+"h": "1b98f25a83eaeca9"
 },
 "en/surahs/al-araf": {
 "d": "2026-12-27",
-"h": "6a6a181561dd7b7b"
+"h": "18ca8743525bceb9"
 },
 "en/surahs/al-asr": {
 "d": "2026-12-27",
-"h": "358671a3116a7674"
+"h": "fa7eb8694d46cac7"
 },
 "en/surahs/al-balad": {
 "d": "2026-12-27",
-"h": "31657dfdb3dfaddd"
+"h": "62fabf3205e72307"
 },
 "en/surahs/al-baqarah": {
 "d": "2026-12-27",
-"h": "0166886e5aeeb90c"
+"h": "62ad2d100caef408"
 },
 "en/surahs/al-bayyinah": {
 "d": "2026-12-27",
-"h": "84ac22106abf1e5b"
+"h": "b501576d8a9e32dd"
 },
 "en/surahs/al-buruj": {
 "d": "2026-12-27",
-"h": "c87d581fabff97bf"
+"h": "64a73405e149d3f9"
 },
 "en/surahs/al-fajr": {
 "d": "2026-12-27",
-"h": "bb5d1a9d7b14dcf5"
+"h": "651bba8eb7707107"
 },
 "en/surahs/al-falaq": {
 "d": "2026-12-27",
-"h": "98fca614a6446e87"
+"h": "bf482f9b21384b10"
 },
 "en/surahs/al-fath": {
 "d": "2026-12-27",
-"h": "702a5149326491d3"
+"h": "6e8c6a4f6f575a85"
 },
 "en/surahs/al-fatiha": {
 "d": "2026-12-27",
-"h": "fc01df325e6514d3"
+"h": "96c04b6d1e7a8859"
 },
 "en/surahs/al-fil": {
 "d": "2026-12-27",
-"h": "645b53062539cff0"
+"h": "881bf2e0804a9565"
 },
 "en/surahs/al-furqan": {
 "d": "2026-12-27",
-"h": "0cabca5f321a551b"
+"h": "164a35ed4896fa23"
 },
 "en/surahs/al-ghashiyah": {
 "d": "2026-12-27",
-"h": "c8ba98e5d443e084"
+"h": "bce95a6377bb7a80"
 },
 "en/surahs/al-hadid": {
 "d": "2026-12-27",
-"h": "b7dbcb1725277430"
+"h": "4628fc5ce8fd7817"
 },
 "en/surahs/al-hajj": {
 "d": "2026-12-27",
-"h": "68398d6bcba0754e"
+"h": "696b83bfd505ab28"
 },
 "en/surahs/al-haqqah": {
 "d": "2026-12-27",
-"h": "b628257000ed3af7"
+"h": "11710c0390179165"
 },
 "en/surahs/al-hashr": {
 "d": "2026-12-27",
-"h": "515fdedde06e5e97"
+"h": "6346dad2623f1f26"
 },
 "en/surahs/al-hijr": {
 "d": "2026-12-27",
-"h": "4c3a1f44c2c7ef44"
+"h": "da01502ffd060bc9"
 },
 "en/surahs/al-hujurat": {
 "d": "2026-12-27",
-"h": "6f1384313c6c8b4d"
+"h": "93bf75ab8484ba97"
 },
 "en/surahs/al-humazah": {
 "d": "2026-12-27",
-"h": "a86b997e34e5f1a7"
+"h": "ac3a03b42c198392"
 },
 "en/surahs/al-ikhlas": {
 "d": "2026-12-27",
-"h": "32de1258d2c80627"
+"h": "c360681bebbb13eb"
 },
 "en/surahs/al-infitar": {
 "d": "2026-12-27",
-"h": "a1d47f224eb4b8b8"
+"h": "fc1eb494867b0d06"
 },
 "en/surahs/al-insan": {
 "d": "2026-12-27",
-"h": "753169a07b9a0c1e"
+"h": "d394cf38e03efa83"
 },
 "en/surahs/al-inshiqaq": {
 "d": "2026-12-27",
-"h": "5707332bfe9f9e69"
+"h": "f7ed4b5dba93f022"
 },
 "en/surahs/al-isra": {
 "d": "2026-12-27",
-"h": "92211a817c72a69e"
+"h": "1a6e093d378d6d40"
 },
 "en/surahs/al-jathiyah": {
 "d": "2026-12-27",
-"h": "4c8b0c32306f0d93"
+"h": "f36beac262e7c5ce"
 },
 "en/surahs/al-jinn": {
 "d": "2026-12-27",
-"h": "2a34227f04dce359"
+"h": "83933a665d10003a"
 },
 "en/surahs/al-jumuah": {
 "d": "2026-12-27",
-"h": "557413818ccd7c17"
+"h": "ff50a3c99f4f0212"
 },
 "en/surahs/al-kafirun": {
 "d": "2026-12-27",
-"h": "cb73962997d13d72"
+"h": "692e1e536ca0ae81"
 },
 "en/surahs/al-kahf": {
 "d": "2026-12-27",
-"h": "323a2a81363c5a08"
+"h": "9c9aaeb18cfa23c2"
 },
 "en/surahs/al-kawthar": {
 "d": "2026-12-27",
-"h": "a012e3dd3ef53eda"
+"h": "82cac4881ecb3d29"
 },
 "en/surahs/al-layl": {
 "d": "2026-12-27",
-"h": "045c167808abd6c7"
+"h": "b54f921e43582dd6"
 },
 "en/surahs/al-maarij": {
 "d": "2026-12-27",
-"h": "83b56d10ee300c38"
+"h": "83f71731d0f63d05"
 },
 "en/surahs/al-maidah": {
 "d": "2026-12-27",
-"h": "c9033f0a8145c810"
+"h": "61de9c9df6b9b9b5"
 },
 "en/surahs/al-masad": {
 "d": "2026-12-27",
-"h": "e2e2b363c0e71b4d"
+"h": "4e3b433c18a8d28e"
 },
 "en/surahs/al-maun": {
 "d": "2026-12-27",
-"h": "209e6517278192f6"
+"h": "44608bfedbb594dd"
 },
 "en/surahs/al-muddaththir": {
 "d": "2026-12-27",
-"h": "9bb72a4e8de88d2c"
+"h": "8ce286dd632b2675"
 },
 "en/surahs/al-mujadila": {
 "d": "2026-12-27",
-"h": "12fe3d670d6f4a92"
+"h": "db9f65f583b84585"
 },
 "en/surahs/al-mulk": {
 "d": "2026-12-27",
-"h": "8fd1ef2e03367991"
+"h": "b0d3f461bae300e5"
 },
 "en/surahs/al-muminun": {
 "d": "2026-12-27",
-"h": "46984d0da81956b2"
+"h": "51cf2acb893402a4"
 },
 "en/surahs/al-mumtahanah": {
 "d": "2026-12-27",
-"h": "7f0b835b28e16c24"
+"h": "7ca62ac03ee4b06a"
 },
 "en/surahs/al-munafiqun": {
 "d": "2026-12-27",
-"h": "d18c5dce44fe6fc9"
+"h": "078017e3f3fae891"
 },
 "en/surahs/al-mursalat": {
 "d": "2026-12-27",
-"h": "d73a460113f04ac5"
+"h": "baceff49eee06e4a"
 },
 "en/surahs/al-mutaffifin": {
 "d": "2026-12-27",
-"h": "ab3279246691b9c1"
+"h": "0194aacca630dd70"
 },
 "en/surahs/al-muzzammil": {
 "d": "2026-12-27",
-"h": "5bc28a8a7e8a06f5"
+"h": "7c311a6c65eb4497"
 },
 "en/surahs/al-qadr": {
 "d": "2026-12-27",
-"h": "964d92571727ad32"
+"h": "0ed7668ce8d9e598"
 },
 "en/surahs/al-qalam": {
 "d": "2026-12-27",
-"h": "908833efe927cd55"
+"h": "dd14fa35e2196258"
 },
 "en/surahs/al-qamar": {
 "d": "2026-12-27",
-"h": "30308f913119154a"
+"h": "2139d47c7de217c3"
 },
 "en/surahs/al-qariah": {
 "d": "2026-12-27",
-"h": "305d71264eb8eca5"
+"h": "0768783bbe221961"
 },
 "en/surahs/al-qasas": {
 "d": "2026-12-27",
-"h": "9205c2b74a91b148"
+"h": "e238a8586aa76cff"
 },
 "en/surahs/al-qiyamah": {
 "d": "2026-12-27",
-"h": "a180c3d37fcc2880"
+"h": "57fbe7d1d93503b1"
 },
 "en/surahs/al-waqiah": {
 "d": "2026-12-27",
-"h": "4f54705798a7be73"
+"h": "3d44e5547ac012fe"
 },
 "en/surahs/an-naba": {
 "d": "2026-12-27",
-"h": "136c87c816f748b0"
+"h": "c3aef3d6876a2141"
 },
 "en/surahs/an-nahl": {
 "d": "2026-12-27",
-"h": "9ce3eff9a4acfd80"
+"h": "992bdeb09a235544"
 },
 "en/surahs/an-najm": {
 "d": "2026-12-27",
-"h": "2a00dafb23a7a1a3"
+"h": "d90b3e187b805809"
 },
 "en/surahs/an-naml": {
 "d": "2026-12-27",
-"h": "791f4791520f2245"
+"h": "1bba9381dfc441cc"
 },
 "en/surahs/an-nas": {
 "d": "2026-12-27",
-"h": "d5db29867eb2b41e"
+"h": "9ca9de3b4c9d99ee"
 },
 "en/surahs/an-nasr": {
 "d": "2026-12-27",
-"h": "3bfb338ea3563a41"
+"h": "c15bf3a23c04724c"
 },
 "en/surahs/an-naziat": {
 "d": "2026-12-27",
-"h": "19e49c513627e77c"
+"h": "76c9f2a712b592f1"
 },
 "en/surahs/an-nisa": {
 "d": "2026-12-27",
-"h": "0f0251cfddc1a908"
+"h": "39adf7b09e786424"
 },
 "en/surahs/an-nur": {
 "d": "2026-12-27",
-"h": "f9fe76eb4710a049"
+"h": "d12f2a44dd28ada3"
 },
 "en/surahs/ar-rad": {
 "d": "2026-12-27",
-"h": "9ecc96141480c884"
+"h": "c1fb449d42843393"
 },
 "en/surahs/ar-rahman": {
 "d": "2026-12-27",
-"h": "860a108be4305a23"
+"h": "e8e6fc65a174ee9f"
 },
 "en/surahs/ar-rum": {
 "d": "2026-12-27",
-"h": "6516ea48b25e9428"
+"h": "2eefceee1df1b7c7"
 },
 "en/surahs/as-saff": {
 "d": "2026-12-27",
-"h": "6dab526f1568526a"
+"h": "cb86f6ac19cbf061"
 },
 "en/surahs/as-saffat": {
 "d": "2026-12-27",
-"h": "455f4a31b6a01dfd"
+"h": "7582d958fc35235f"
 },
 "en/surahs/as-sajdah": {
 "d": "2026-12-27",
-"h": "1cdcac6ff5e8d064"
+"h": "a044d6b552a7ec95"
 },
 "en/surahs/ash-shams": {
 "d": "2026-12-27",
-"h": "773f3bdec5b5201c"
+"h": "049c154e21b3169d"
 },
 "en/surahs/ash-sharh": {
 "d": "2026-12-27",
-"h": "50128b4e76290af9"
+"h": "42a6b2abb2e0c602"
 },
 "en/surahs/ash-shuara": {
 "d": "2026-12-27",
-"h": "5cf0ba8ccc5e45fa"
+"h": "77d1a45e9d577215"
 },
 "en/surahs/ash-shura": {
 "d": "2026-12-27",
-"h": "80cecaa5183ea921"
+"h": "20046245f8c986ec"
 },
 "en/surahs/at-taghabun": {
 "d": "2026-12-27",
-"h": "2d4ac7f7bec2c2e8"
+"h": "fb996fd3f78e5c48"
 },
 "en/surahs/at-tahrim": {
 "d": "2026-12-27",
-"h": "4ba2588c005daa4c"
+"h": "c0d182f168e309e4"
 },
 "en/surahs/at-takathur": {
 "d": "2026-12-27",
-"h": "c0af0735ae23c2e0"
+"h": "ac67210df4204392"
 },
 "en/surahs/at-takwir": {
 "d": "2026-12-27",
-"h": "ed94b929c73f337f"
+"h": "f4509161c7f3318e"
 },
 "en/surahs/at-talaq": {
 "d": "2026-12-27",
-"h": "69ee1aa43d19045b"
+"h": "d0ff9ad0f5ed09c9"
 },
 "en/surahs/at-tariq": {
 "d": "2026-12-27",
-"h": "92685acec8e5badb"
+"h": "278fc78481ab9a6b"
 },
 "en/surahs/at-tawba": {
 "d": "2026-12-27",
-"h": "b48ed797c4303c2a"
+"h": "c606f870a84a0943"
 },
 "en/surahs/at-tin": {
 "d": "2026-12-27",
-"h": "ca6a79aaa2576dfa"
+"h": "69e0d223da5d6853"
 },
 "en/surahs/at-tur": {
 "d": "2026-12-27",
-"h": "39c07d351924ec99"
+"h": "96c8c18e564f9041"
 },
 "en/surahs/az-zalzalah": {
 "d": "2026-12-27",
-"h": "a74df16d53e543bd"
+"h": "964b4d92e4434828"
 },
 "en/surahs/az-zukhruf": {
 "d": "2026-12-27",
-"h": "125838636110c219"
+"h": "55286b66eafc32d8"
 },
 "en/surahs/az-zumar": {
 "d": "2026-12-27",
-"h": "eb18a4d027b22dbb"
+"h": "d565e4c9e31471a8"
 },
 "en/surahs/fatir": {
 "d": "2026-12-27",
-"h": "f198a3654dc6af96"
+"h": "e4f3ff486af413f8"
 },
 "en/surahs/fussilat": {
 "d": "2026-12-27",
-"h": "1cd64bcc0bf460c4"
+"h": "b4a804c57aaec6bf"
 },
 "en/surahs/ghafir": {
 "d": "2026-12-27",
-"h": "643290ae4ce1b82b"
+"h": "96abcff050cde05a"
 },
 "en/surahs/hud": {
 "d": "2026-12-27",
-"h": "e5fc4ac9f74b8a87"
+"h": "cf19c28f95b1c6f7"
 },
 "en/surahs/ibrahim": {
 "d": "2026-12-27",
-"h": "b4f86a849130b9a3"
+"h": "8c1132738c8447c7"
 },
 "en/surahs/luqman": {
 "d": "2026-12-27",
-"h": "aeaaf47cb32f4e77"
+"h": "e707330a5180a7e8"
 },
 "en/surahs/maryam": {
 "d": "2026-12-27",
-"h": "a6f4a8597aa07eeb"
+"h": "cd6d478e824fc6d0"
 },
 "en/surahs/muhammad": {
 "d": "2026-12-27",
-"h": "56de8d2d1e21dd9b"
+"h": "4aac01c37783f63c"
 },
 "en/surahs/nuh": {
 "d": "2026-12-27",
-"h": "0d231a65757ec6bd"
+"h": "d2ce7d279da14968"
 },
 "en/surahs/qaf": {
 "d": "2026-12-27",
-"h": "00a2ff2d9fc3602c"
+"h": "9e6787b579f027e5"
 },
 "en/surahs/quraysh": {
 "d": "2026-12-27",
-"h": "505064894249eb13"
+"h": "2ad3e56b33273c87"
 },
 "en/surahs/saba": {
 "d": "2026-12-27",
-"h": "3db8275f06ed7532"
+"h": "bb5c8594dd1c92df"
 },
 "en/surahs/sad": {
 "d": "2026-12-27",
-"h": "6251b1dbd94b1e3c"
+"h": "ac4e83ad109fc812"
 },
 "en/surahs/taha": {
 "d": "2026-12-27",
-"h": "f343ff2df7a37a0b"
+"h": "82d4b60c037e6b8a"
 },
 "en/surahs/ya-sin": {
 "d": "2026-12-27",
-"h": "3dc37f37006903fe"
+"h": "c42b4421ccbc542f"
 },
 "en/surahs/yunus": {
 "d": "2026-12-27",
-"h": "afc7ef3d821c9872"
+"h": "564377467534aa31"
 },
 "en/surahs/yusuf": {
 "d": "2026-12-27",
-"h": "35b5df5d46559d14"
+"h": "2a6f443fe762ece8"
 },
 "en/tasbih": {
 "d": "2026-12-27",
@@ -3489,459 +3489,459 @@
 },
 "surahs/aal-e-imran": {
 "d": "2026-12-27",
-"h": "7effdcbc65a8e3fd"
+"h": "7b973cb2cda0f26f"
 },
 "surahs/abasa": {
 "d": "2026-12-27",
-"h": "4b1a4ce0ee07756c"
+"h": "f42db327c50e3089"
 },
 "surahs/ad-duha": {
 "d": "2026-12-27",
-"h": "8f5f625119f5428f"
+"h": "3f928c95669ee94d"
 },
 "surahs/ad-dukhan": {
 "d": "2026-12-27",
-"h": "e8e0f24bf4f9b82f"
+"h": "4e517959f7b3c578"
 },
 "surahs/adh-dhariyat": {
 "d": "2026-12-27",
-"h": "503559ec299e9806"
+"h": "6aa6cdd313b8bd16"
 },
 "surahs/al-adiyat": {
 "d": "2026-12-27",
-"h": "2430e47dc18ea8fe"
+"h": "2c4108e4e064c282"
 },
 "surahs/al-ahqaf": {
 "d": "2026-12-27",
-"h": "ffb6d7f9c80cb4e0"
+"h": "d850addda23afa4c"
 },
 "surahs/al-ahzab": {
 "d": "2026-12-27",
-"h": "f203caea6855bc35"
+"h": "7fde318b7d9b4955"
 },
 "surahs/al-ala": {
 "d": "2026-12-27",
-"h": "bd0aa3b0538e32ab"
+"h": "a1188175687312cf"
 },
 "surahs/al-alaq": {
 "d": "2026-12-27",
-"h": "57da53daacaca542"
+"h": "41f6be1e84d8dd92"
 },
 "surahs/al-anam": {
 "d": "2026-12-27",
-"h": "5f3361e6a64c6511"
+"h": "c9580b38fb72f8cf"
 },
 "surahs/al-anbiya": {
 "d": "2026-12-27",
-"h": "0b6a27ccd885d72d"
+"h": "95ffa65b7a45818e"
 },
 "surahs/al-anfal": {
 "d": "2026-12-27",
-"h": "5a75e24d2c8cce37"
+"h": "bdd1fcdcc3e2af30"
 },
 "surahs/al-ankabut": {
 "d": "2026-12-27",
-"h": "023608e87af0c688"
+"h": "1527462f8e6f1070"
 },
 "surahs/al-araf": {
 "d": "2026-12-27",
-"h": "f7c1e04dad93b1e9"
+"h": "131b3869cc1bc50b"
 },
 "surahs/al-asr": {
 "d": "2026-12-27",
-"h": "912bbf1315d66363"
+"h": "fed4c05ca0a9cbf6"
 },
 "surahs/al-balad": {
 "d": "2026-12-27",
-"h": "9e969f2a8fa83d88"
+"h": "ead3a4b7f50c636c"
 },
 "surahs/al-baqarah": {
 "d": "2026-12-27",
-"h": "7952dad5bcdcce86"
+"h": "45cde03d941027a7"
 },
 "surahs/al-bayyinah": {
 "d": "2026-12-27",
-"h": "dc9dd22130526fd8"
+"h": "62b3c96770dba2cf"
 },
 "surahs/al-buruj": {
 "d": "2026-12-27",
-"h": "c6081e44fe3a30a8"
+"h": "a7c4c672e7b4800d"
 },
 "surahs/al-fajr": {
 "d": "2026-12-27",
-"h": "603042a4db16730e"
+"h": "c39d3cfa70fae995"
 },
 "surahs/al-falaq": {
 "d": "2026-12-27",
-"h": "49eb5c906827b17e"
+"h": "c8cf38f9be24d631"
 },
 "surahs/al-fath": {
 "d": "2026-12-27",
-"h": "643af6a990e38387"
+"h": "7fe0cef5fadd38f4"
 },
 "surahs/al-fatiha": {
 "d": "2026-12-27",
-"h": "83053af1c469b89a"
+"h": "49a11a588bb54dd3"
 },
 "surahs/al-fil": {
 "d": "2026-12-27",
-"h": "085e3d65fc193d4c"
+"h": "acc34a8f92cb85a6"
 },
 "surahs/al-furqan": {
 "d": "2026-12-27",
-"h": "9d29f18becafa26e"
+"h": "13ecbe5c0ddcb11c"
 },
 "surahs/al-ghashiyah": {
 "d": "2026-12-27",
-"h": "4df46be6b04f4145"
+"h": "f45b7d6f2354fdbd"
 },
 "surahs/al-hadid": {
 "d": "2026-12-27",
-"h": "9491655c71e7a79b"
+"h": "5d35135225c49e57"
 },
 "surahs/al-hajj": {
 "d": "2026-12-27",
-"h": "94329680ad81ae3f"
+"h": "1df02dd4ccc751f6"
 },
 "surahs/al-haqqah": {
 "d": "2026-12-27",
-"h": "2e547669a737552e"
+"h": "5d78825380346944"
 },
 "surahs/al-hashr": {
 "d": "2026-12-27",
-"h": "8372c6661ff9a5a2"
+"h": "d8340d0500b400fb"
 },
 "surahs/al-hijr": {
 "d": "2026-12-27",
-"h": "da55e5a9a10472fe"
+"h": "d3be80be2dc6df51"
 },
 "surahs/al-hujurat": {
 "d": "2026-12-27",
-"h": "07a79198850a7069"
+"h": "8f622f6b78d90bd1"
 },
 "surahs/al-humazah": {
 "d": "2026-12-27",
-"h": "8b85c867fc486ed8"
+"h": "f47896784c532d58"
 },
 "surahs/al-ikhlas": {
 "d": "2026-12-27",
-"h": "5869b29066f23560"
+"h": "857a964a55178898"
 },
 "surahs/al-infitar": {
 "d": "2026-12-27",
-"h": "8b2fec8c33c1ffda"
+"h": "2a8391f41d8d3937"
 },
 "surahs/al-insan": {
 "d": "2026-12-27",
-"h": "fdf876cc76b4618e"
+"h": "c3d6cc9800dc79f9"
 },
 "surahs/al-inshiqaq": {
 "d": "2026-12-27",
-"h": "7e0a20b93a508174"
+"h": "ed5467ffdd2c1444"
 },
 "surahs/al-isra": {
 "d": "2026-12-27",
-"h": "9a54bde65c514354"
+"h": "ea091d85e5428ad9"
 },
 "surahs/al-jathiyah": {
 "d": "2026-12-27",
-"h": "0c00d93fe49164b7"
+"h": "3d488669987de47d"
 },
 "surahs/al-jinn": {
 "d": "2026-12-27",
-"h": "fa0a63808fd516f9"
+"h": "358a0e3f452453f3"
 },
 "surahs/al-jumuah": {
 "d": "2026-12-27",
-"h": "12f8f1c69bcf85cc"
+"h": "8524fff9f7c354c7"
 },
 "surahs/al-kafirun": {
 "d": "2026-12-27",
-"h": "1c79de3efb48c2b3"
+"h": "7b035d0d364e95f9"
 },
 "surahs/al-kahf": {
 "d": "2026-12-27",
-"h": "57bdd00a94636190"
+"h": "36c93f018b066c81"
 },
 "surahs/al-kawthar": {
 "d": "2026-12-27",
-"h": "bcc54dbd7a161c17"
+"h": "270717fac8d69df1"
 },
 "surahs/al-layl": {
 "d": "2026-12-27",
-"h": "2e67a6bedc09f4a0"
+"h": "ccba10e5bfdb4306"
 },
 "surahs/al-maarij": {
 "d": "2026-12-27",
-"h": "e2e095f2170f9dbb"
+"h": "c9cbfc2efb97388a"
 },
 "surahs/al-maidah": {
 "d": "2026-12-27",
-"h": "af77330ad3c5ea4e"
+"h": "bf09144dbba8256b"
 },
 "surahs/al-masad": {
 "d": "2026-12-27",
-"h": "b19d0bd84f652ca7"
+"h": "c86013eda86b1246"
 },
 "surahs/al-maun": {
 "d": "2026-12-27",
-"h": "05ec3f4ee0edf9ff"
+"h": "54b99bb2c2586288"
 },
 "surahs/al-muddaththir": {
 "d": "2026-12-27",
-"h": "aed9bcad8f1af59a"
+"h": "26bd43253b75c921"
 },
 "surahs/al-mujadila": {
 "d": "2026-12-27",
-"h": "aa08bfaecfab75ea"
+"h": "8e981d87641220c5"
 },
 "surahs/al-mulk": {
 "d": "2026-12-27",
-"h": "7e2145edbc4eac80"
+"h": "30191e1acb3a8873"
 },
 "surahs/al-muminun": {
 "d": "2026-12-27",
-"h": "375b214d5cf9c26e"
+"h": "0122a92de9e134ee"
 },
 "surahs/al-mumtahanah": {
 "d": "2026-12-27",
-"h": "09170cf2a1c37b52"
+"h": "627ca24b0bfe797a"
 },
 "surahs/al-munafiqun": {
 "d": "2026-12-27",
-"h": "30d9ae110656268a"
+"h": "e7e7baaf9e1340c8"
 },
 "surahs/al-mursalat": {
 "d": "2026-12-27",
-"h": "c86c5ee93ee1f162"
+"h": "d6de5203aa905401"
 },
 "surahs/al-mutaffifin": {
 "d": "2026-12-27",
-"h": "ea199cc0aa5d31d4"
+"h": "e499cea18cd4e634"
 },
 "surahs/al-muzzammil": {
 "d": "2026-12-27",
-"h": "6165d8a8f1d8c3fb"
+"h": "e5fb1c1389fd1f82"
 },
 "surahs/al-qadr": {
 "d": "2026-12-27",
-"h": "cf3a378339fe7c43"
+"h": "ce4be0b720304558"
 },
 "surahs/al-qalam": {
 "d": "2026-12-27",
-"h": "ffb3a45a94f07ab0"
+"h": "9395a3dc3a71bc71"
 },
 "surahs/al-qamar": {
 "d": "2026-12-27",
-"h": "3b2ef8898e940379"
+"h": "9a58d535271a879f"
 },
 "surahs/al-qariah": {
 "d": "2026-12-27",
-"h": "ddc5c23fe038f007"
+"h": "fc7154f080cf023b"
 },
 "surahs/al-qasas": {
 "d": "2026-12-27",
-"h": "a06ce17d1f809ff3"
+"h": "b73a201033426b3e"
 },
 "surahs/al-qiyamah": {
 "d": "2026-12-27",
-"h": "55c98258711a712c"
+"h": "5064ea7927b7ad67"
 },
 "surahs/al-waqiah": {
 "d": "2026-12-27",
-"h": "add182eda5a3ff58"
+"h": "8b9ed861670d64ba"
 },
 "surahs/an-naba": {
 "d": "2026-12-27",
-"h": "76bbc13b96069873"
+"h": "98053db6489d603f"
 },
 "surahs/an-nahl": {
 "d": "2026-12-27",
-"h": "eea448a4dc0d6c27"
+"h": "1363d64b64321c82"
 },
 "surahs/an-najm": {
 "d": "2026-12-27",
-"h": "be8b54cc05a8cdda"
+"h": "226fa9fa4385d961"
 },
 "surahs/an-naml": {
 "d": "2026-12-27",
-"h": "c193f1d7c8a97c6f"
+"h": "dc3e907ebd685b7e"
 },
 "surahs/an-nas": {
 "d": "2026-12-27",
-"h": "6715883867cef1ad"
+"h": "e09960f4fd190ca5"
 },
 "surahs/an-nasr": {
 "d": "2026-12-27",
-"h": "bfd77602f06a0b9e"
+"h": "11a6b87f0aeeba5f"
 },
 "surahs/an-naziat": {
 "d": "2026-12-27",
-"h": "0f20829d32e519ae"
+"h": "1a58b22f536179ac"
 },
 "surahs/an-nisa": {
 "d": "2026-12-27",
-"h": "0a7a815c78444d33"
+"h": "2b946e154c995231"
 },
 "surahs/an-nur": {
 "d": "2026-12-27",
-"h": "d38724132340f4fe"
+"h": "c4afdf4addfd2f8b"
 },
 "surahs/ar-rad": {
 "d": "2026-12-27",
-"h": "da55ac1daff3dbe5"
+"h": "a96066473b81b9e7"
 },
 "surahs/ar-rahman": {
 "d": "2026-12-27",
-"h": "db19ccd0f5491e9a"
+"h": "2c0f8b2cf6b8bfc0"
 },
 "surahs/ar-rum": {
 "d": "2026-12-27",
-"h": "33b01371690e1dc3"
+"h": "ef57a5b673e64eb9"
 },
 "surahs/as-saff": {
 "d": "2026-12-27",
-"h": "f16c2d84436456f9"
+"h": "14ebf84db965cc1a"
 },
 "surahs/as-saffat": {
 "d": "2026-12-27",
-"h": "f1d33a271bccbb1d"
+"h": "590084ff85070983"
 },
 "surahs/as-sajdah": {
 "d": "2026-12-27",
-"h": "12ba7c66889c921e"
+"h": "2155a67fdb71a997"
 },
 "surahs/ash-shams": {
 "d": "2026-12-27",
-"h": "0721aaa58d4472d8"
+"h": "b77e85cd77dd9895"
 },
 "surahs/ash-sharh": {
 "d": "2026-12-27",
-"h": "8a80ecb2b658d9c1"
+"h": "5c5c3a64272a2929"
 },
 "surahs/ash-shuara": {
 "d": "2026-12-27",
-"h": "f73d5b896cbd239a"
+"h": "732971b46e3c95e3"
 },
 "surahs/ash-shura": {
 "d": "2026-12-27",
-"h": "742869ee805ec0de"
+"h": "d2e83069cafc829a"
 },
 "surahs/at-taghabun": {
 "d": "2026-12-27",
-"h": "79ad245dc1f03152"
+"h": "534891eea8049fc8"
 },
 "surahs/at-tahrim": {
 "d": "2026-12-27",
-"h": "31fc617e48e55561"
+"h": "d056d94bb71b2b8b"
 },
 "surahs/at-takathur": {
 "d": "2026-12-27",
-"h": "f656e81b4e2bffd8"
+"h": "6052fd8f1658397a"
 },
 "surahs/at-takwir": {
 "d": "2026-12-27",
-"h": "8f39cab425bd4465"
+"h": "c44ed4e2bc8d1d8d"
 },
 "surahs/at-talaq": {
 "d": "2026-12-27",
-"h": "f917294eeaf0cf96"
+"h": "60fe7551b8f30456"
 },
 "surahs/at-tariq": {
 "d": "2026-12-27",
-"h": "2819505926849e66"
+"h": "756818004ba80bdf"
 },
 "surahs/at-tawba": {
 "d": "2026-12-27",
-"h": "8326a31ab23f58e5"
+"h": "c5f885c76cb6b6d6"
 },
 "surahs/at-tin": {
 "d": "2026-12-27",
-"h": "e19e7641fa0133ea"
+"h": "27efb701898c9358"
 },
 "surahs/at-tur": {
 "d": "2026-12-27",
-"h": "84b2e7ea25452db8"
+"h": "46f0294a5b0eef43"
 },
 "surahs/az-zalzalah": {
 "d": "2026-12-27",
-"h": "97440cd99f1c4a5e"
+"h": "3a3726057c0732a0"
 },
 "surahs/az-zukhruf": {
 "d": "2026-12-27",
-"h": "3d2d54f271418d18"
+"h": "d8be8b3fd1f7a462"
 },
 "surahs/az-zumar": {
 "d": "2026-12-27",
-"h": "f15f90bfed2bc823"
+"h": "25dc9025a1a72763"
 },
 "surahs/fatir": {
 "d": "2026-12-27",
-"h": "a0d55ad7d3d7d593"
+"h": "ff72d7c21494df5c"
 },
 "surahs/fussilat": {
 "d": "2026-12-27",
-"h": "3538330a42fc4fb0"
+"h": "46fdbf7047fa76fb"
 },
 "surahs/ghafir": {
 "d": "2026-12-27",
-"h": "a06e2f35b1032608"
+"h": "855b3bfd2a19f726"
 },
 "surahs/hud": {
 "d": "2026-12-27",
-"h": "9c4e1e88f2779c65"
+"h": "84ffde8b64c125cc"
 },
 "surahs/ibrahim": {
 "d": "2026-12-27",
-"h": "9f24571cfec4fd61"
+"h": "d2551b9a561b948c"
 },
 "surahs/luqman": {
 "d": "2026-12-27",
-"h": "b50150dda0e374e4"
+"h": "616fe074583c8782"
 },
 "surahs/maryam": {
 "d": "2026-12-27",
-"h": "88416f220db30ba4"
+"h": "b357d16c9fd4e001"
 },
 "surahs/muhammad": {
 "d": "2026-12-27",
-"h": "ed9b662fbf95a6c4"
+"h": "beac188923627dda"
 },
 "surahs/nuh": {
 "d": "2026-12-27",
-"h": "a124546553ee4ede"
+"h": "077bbb7196ccdeb9"
 },
 "surahs/qaf": {
 "d": "2026-12-27",
-"h": "38f31b968a8376d8"
+"h": "4fc680d3a4cb6a04"
 },
 "surahs/quraysh": {
 "d": "2026-12-27",
-"h": "39b6c17f0c6f06b6"
+"h": "d7ec968b9ca8c268"
 },
 "surahs/saba": {
 "d": "2026-12-27",
-"h": "e37826b4ad67f1d8"
+"h": "049ca5de48ea2063"
 },
 "surahs/sad": {
 "d": "2026-12-27",
-"h": "1e2427639fa9ab81"
+"h": "d0bc6121986e667b"
 },
 "surahs/taha": {
 "d": "2026-12-27",
-"h": "2960fd48535328f9"
+"h": "c94ae3f8f2d54a19"
 },
 "surahs/ya-sin": {
 "d": "2026-12-27",
-"h": "5faa19588844dd3c"
+"h": "ce52ab20c1773bee"
 },
 "surahs/yunus": {
 "d": "2026-12-27",
-"h": "c6813adfae2a6b7b"
+"h": "6413803f7882438c"
 },
 "surahs/yusuf": {
 "d": "2026-12-27",
-"h": "4b360f5275ab42ac"
+"h": "2ed737db03821ff9"
 },
 "tasbih": {
 "d": "2026-12-27",

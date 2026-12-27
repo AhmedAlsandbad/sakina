@@ -533,6 +533,15 @@
     top.innerHTML = '<span class="txt"></span><span class="bar"><i></i></span>' +
       '<button type="button" class="fav-filter" aria-pressed="false">' + L("المفضلة فقط", "Favourites only") + "</button>";
     boxes[0].before(top);
+    /* design review finding 27 (display only, the text is unchanged): an ayah number stays on the line of its last word */
+    document.querySelectorAll(".seo-content .quran").forEach(q => { if (q.children.length || !/﴿[٠-٩]+﴾/.test(q.textContent)) return;
+      const parts = q.textContent.split(/(\S+ ﴿[٠-٩]+﴾)/); q.textContent = "";
+      parts.forEach(t => { if (!t) return; if (/^\S+ ﴿[٠-٩]+﴾$/.test(t)) { const s = document.createElement("span"); s.className = "nw"; s.textContent = t; q.appendChild(s); } else q.appendChild(document.createTextNode(t)); }); });
+    /* Dec 27 (design review finding 26): once the bar sticks under the header it shrinks to a thin line with the count */
+    try { const sen = document.createElement("i"); sen.className = "stick-sen"; sen.setAttribute("aria-hidden", "true"); top.before(sen);
+      const hh = () => ((document.querySelector("header.top, header") || {}).offsetHeight || 64) + 4;
+      new IntersectionObserver(es => es.forEach(en => top.classList.toggle("is-stuck", !en.isIntersecting && en.boundingClientRect.top < hh())), { rootMargin: "-" + hh() + "px 0px 0px 0px" }).observe(sen);
+    } catch (e) {}
     const applyFavFilter = () => {
       boxes.forEach((box, i) => {
         const id = box.id || String(i);
