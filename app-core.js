@@ -2935,6 +2935,7 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
   [["#readingPrev", "›", "السورة السابقة"], ["#readingNext", "‹", "السورة التالية"]].forEach(([id, g, t]) => { const b = $(id); if (b) { b.setAttribute("aria-label", t); b.innerHTML = '<span aria-hidden="true">' + g + '</span><span class="rc-t">' + t.replace("السورة ", "") + "</span>"; } });
   const marks = new Map();
   const place = () => {
+    if (qr.parentNode !== v) return;   /* Dec 27: the reader moves to <body> while reading */
     const reading = !qr.hidden;
     v.classList.toggle("q-reading", reading);
     ["#offlineCard", "#khatmaCard", "#ayahSearch"].forEach(sel => {
@@ -2958,6 +2959,9 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
 (() => {
   const root = document.documentElement, btn = $("#readFocus"), top = $("#mxTop"), bot = $("#mxBot"), sheet = $("#mxSheet"), body = $("#mxSheetBody");
   const bar = $("#ayahBar"), range = $("#mxRange"), out = $("#mxRangeOut"), fsBtn = $("#mxFs");
+  /* Dec 27 (جيمي, reader still cut at ~517px on iPhone): while reading, the
+     reader hangs directly off <body>, so no clipping ancestor can bound it. */
+  const qrEl = $("#qReading"), qrHome = qrEl.parentNode, qrNext = qrEl.nextSibling;
   if (!btn || !top || !bot) return;
   /* Dec 27 (Mo, index sheet ended mid-screen with empty below on iPhone):
      Safari traps position:fixed inside animated/transformed ancestors, and
@@ -3009,6 +3013,12 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
   const canFs = !!(root.requestFullscreen && document.fullscreenEnabled);
   if (fsBtn) fsBtn.hidden = !canFs;
   const set = v => {
+    if (v) { if (qrEl.parentNode !== document.body) document.body.appendChild(qrEl);
+      /* the bars/sheet were portalled to <body> earlier today; the flex column
+         above only lays them out as children of the reader, so bring them in */
+      [top, bot, sheet, bar].forEach(el => { if (el && el.parentNode !== qrEl) qrEl.appendChild(el); }); }
+    else { [top, bot, sheet, bar].forEach(el => { if (el && el.parentNode === qrEl) document.body.appendChild(el); });
+      if (qrHome && qrEl.parentNode === document.body) qrHome.insertBefore(qrEl, qrNext); }
     on = v; root.classList.toggle("read-focus", v); top.hidden = bot.hidden = !v; closeSheet(); closeBar();
     root.classList.toggle("tahajjud", v && !!store.get("tahajjud", false));
     btn.setAttribute("aria-pressed", String(v));

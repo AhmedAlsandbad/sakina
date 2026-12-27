@@ -5203,3 +5203,10 @@ html.read-focus #qReading .mushaf-art{width:min(100%,calc((100svh - 184px)*0.60)
    height to the real bottom (svh + safe-area), list flexes and scrolls. */
 html.read-focus .mx-sheet{bottom:0!important;height:min(76svh,640px);height:min(76dvh,640px);max-height:min(76svh,640px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html.read-focus .mx-sheet-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+html.read-focus body{height:100vh!important;min-height:100vh!important;overflow:hidden!important}
+html.read-focus #qReading#qReading{position:fixed!important;inset:0!important;height:100%!important;display:flex!important;flex-direction:column!important;padding:0!important;overflow:hidden!important}
+html.read-focus #mxTop#mxTop{position:static!important;order:-1!important;flex:0 0 auto!important;transform:none!important;opacity:1!important;pointer-events:auto!important}
+html.read-focus #mxBot#mxBot{position:static!important;order:1!important;flex:0 0 auto!important;transform:none!important;opacity:1!important;pointer-events:auto!important}
+html.read-focus #qReading#qReading .reading-layout{order:0!important;flex:1 1 auto!important;min-height:0!important;overflow:hidden!important;container-type:size;margin:0!important;padding:0!important}
+html.read-focus #qReading#qReading .mushaf-art{width:min(100%,calc((100cqh - 16px)*0.60))!important;height:auto!important;max-height:none!important;margin-inline:auto!important}
+html.read-focus #mxSheet#mxSheet,html.read-focus #ayahBar#ayahBar{position:absolute!important}
