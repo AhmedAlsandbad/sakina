@@ -1070,7 +1070,11 @@ def build_adhkar(ctx: Ctx) -> list[dict]:
               '<a class="card" href="/en/quran-before-sleep/"><b>Quran before sleep</b>'
               '<small>Surahs and verses from the Sunnah, with audio and a sleep timer.</small></a></div>'
               f'<h2>Adhkar and duas from Hisn al-Muslim</h2><div class="grid">{rest}</div>'
-              f'<h2>Duas from the Quran</h2><div class="grid">{quran_cards}</div>'),
+              f'<h2>Duas from the Quran</h2><div class="grid">{quran_cards}</div>'
+              + ('<h2>Comprehensive duas</h2><div class="grid">' + "".join(
+                  adhkar_card(a, "In Arabic with English translation and an honest source breakdown for each part.")
+                  for a in ctx.reg["adhkar"]
+                  if ctx.adhkar[a["slug"]].get("source_kind") == "composite") + '</div>')),
         trail=[HOME_TRAIL, (None, "Adhkar")],
         cta=CTA.format(text="The adhkar with a counter and daily reminders", href="/#adhkar"),
         links=[("/en/", "Sakina Quran"), ("/en/ruqyah/", "Ruqyah"), ("/en/prayer-times/", "Prayer times")],
@@ -1113,6 +1117,11 @@ def build_adhkar(ctx: Ctx) -> list[dict]:
                          'rel="noopener noreferrer">Tanzil Project</a> (CC BY 3.0, unchanged). English translation '
                          'by Mohammed Marmaduke William Pickthall, via Tanzil. A translation gives the meaning; '
                          'it is not a replacement for the Arabic Quran above.</p>')
+        elif cat.get("source_kind") == "composite":
+            boxes.append('<p class="muted">This dua is composed of parts from different sources; it is not a '
+                         'single text from Hisn al-Muslim nor one hadith. The source of each part is stated in '
+                         'the source line above, and what is not established from the Prophet ﷺ is not '
+                         'attributed to him. English translation prepared for Sakina.</p>')
         else:
             boxes.append('<p class="muted">Arabic texts are from Hisn al-Muslim (Fortress of the Muslim) by '
                          'Dr. Said bin Ali bin Wahf Al-Qahtani, with references as given in the book. English '
@@ -1143,7 +1152,8 @@ def build_adhkar(ctx: Ctx) -> list[dict]:
                    "dua-when-difficult": ["distress", "anxiety-sorrow", "istikhara"],
                    "kaffarat-al-majlis": ["istighfar", "salawat", "anger"],
                    "dua-for-parents": ["dua-for-newborn-children", "dua-for-deceased", "dua-for-rizq"],
-                   "dua-for-rizq": ["debt", "dua-for-parents", "entering-market"]}
+                   "dua-for-rizq": ["debt", "dua-for-parents", "entering-market"],
+                   "dua-surrender-overthinking": ["anxiety-sorrow", "distress", "istikhara"]}
         others = [(f"/en/adhkar/{o}/", names[o]) for o in related.get(slug, ADHKAR_MAIN) if o != slug][:3]
         n = len(cat["texts"])
         pages.append(make_page(
