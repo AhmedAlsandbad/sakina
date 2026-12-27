@@ -1530,10 +1530,16 @@ function radioCategory(name) {
 $("#radCategory").onchange = $("#radSort").onchange = () => { radShown = 12; renderRadios(); };
 document.querySelectorAll(".rad-cats [data-cat]").forEach(b => b.addEventListener("click", () => { $("#radCategory").value = b.dataset.cat; radShown = 12; renderRadios(); }));
 $("#radSortBtn").addEventListener("click", e => { const s = $("#radSort"); s.value = s.value === "za" ? "az" : "za"; e.currentTarget.setAttribute("aria-pressed", String(s.value === "za")); radShown = 12; renderRadios(); });
+// Unified search hides the list filters. Preserve their values for when the query clears.
+function unifiedSearchActive(q) {
+  return !!q && $("#v-quran").classList.contains("q-searching");
+}
 function renderRadios() {
   const q = norm($("#radSearch").value);
   const qt = q.replace(/\s+/g, "");
-  const cat = $("#radCategory").value;
+  const globalQuery = unifiedSearchActive(q);
+  const favoritesOnly = radioFavOnly && !globalQuery;
+  const cat = globalQuery ? "all" : $("#radCategory").value;
   document.querySelectorAll(".rad-cats [data-cat]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cat === cat)));
   /* Dec 24 (his ask: reciters and their radios in one place): a reciter radio that is linked to a
      reciter card plays from that card («الإذاعة»), so the plain list leaves it out; search still finds it. */
@@ -1549,14 +1555,14 @@ function renderRadios() {
   let favSmall = favChip.querySelector("small");
   if (!favSmall) { favSmall = document.createElement("small"); favChip.appendChild(favSmall); }
   favSmall.textContent = ard(RADIOS.filter(r => isFavorite("radio", r.id)).length + STATIONS.filter(x => isFavorite("station", x.id)).length);
-  let list = POOL.filter(r => (!radioFavOnly || isFavorite("radio", r.id)) && (cat === "all" || radioCategory(r.name) === cat) && matches(q, r.search || r.name));
+  let list = POOL.filter(r => (!favoritesOnly || isFavorite("radio", r.id)) && (cat === "all" || radioCategory(r.name) === cat) && matches(q, r.search || r.name));
   if (q) list.sort((a,b) => (tight(b.name).startsWith(qt)-tight(a.name).startsWith(qt)) || sortKey(a.name).localeCompare(sortKey(b.name),"ar"));
   else if ($("#radSort").value === "za") list.reverse();
   /* Favourites surface first in the plain list (stable: alphabetical inside
      each group), so a saved radio is one glance away without a filter tap. */
   const favFirst = !q && !radioFavOnly && list.some(r => isFavorite("radio", r.id));
   if (favFirst) list = [...list.filter(r => isFavorite("radio", r.id)), ...list.filter(r => !isFavorite("radio", r.id))];
-  const favoriteStations = (q || radioFavOnly) ? STATIONS.filter(s => (!radioFavOnly || isFavorite("station", s.id)) && matches(q, `${s.full} ${s.name} ${s.tag} ${s.note}`) && (cat === "all" || radioCategory(s.full) === cat)) : [];
+  const favoriteStations = (q || radioFavOnly) ? STATIONS.filter(s => (!favoritesOnly || isFavorite("station", s.id)) && matches(q, `${s.full} ${s.name} ${s.tag} ${s.note}`) && (cat === "all" || radioCategory(s.full) === cat)) : [];
   $("#radCount").textContent = ard(list.length + favoriteStations.length) + " إذاعة";
   const shown = list.slice(0, radShown);
   const stationRows = favoriteStations.map(s => `<div class="fav-row"><button class="item" data-key="st:${esc(s.id)}" data-fav-station="${esc(s.id)}" aria-label="تشغيل ${esc(s.full)}"><span class="t"><b>${esc(s.full)}</b><small><span class="live-dot" aria-hidden="true"></span>${esc(s.tag)} · بث مباشر</small></span><span class="ic pi">${IC.play}</span></button>${favoriteButton("station", s.id, s.full)}</div>`).join("");
@@ -1573,7 +1579,7 @@ function renderRadios() {
     if (restShown.length) rowsHtml += `<div class="group-h">كل الإذاعات</div><div class="rows">` + restShown.map(radioRow).join("") + `</div>`;
   } else rowsHtml = `<div class="rows">` + stationRows + shown.map(radioRow).join("") + `</div>`;
   $("#radList").classList.toggle("no-anim", !!q); /* searching re-renders per keystroke: no entrance replay */
-  $("#radList").innerHTML = (shown.length || stationRows) ? rowsHtml : (norm($("#radSearch").value) && !radioFavOnly) ? "" : `<div class="empty">${radioFavOnly ? "لا توجد إذاعات مفضلة مطابقة." : "لا توجد إذاعة بهذا الاسم"}</div>`;
+  $("#radList").innerHTML = (shown.length || stationRows) ? rowsHtml : (norm($("#radSearch").value) && !favoritesOnly) ? "" : `<div class="empty">${radioFavOnly ? "لا توجد إذاعات مفضلة مطابقة." : "لا توجد إذاعة بهذا الاسم"}</div>`;
   $("#radMore").hidden = list.length <= radShown;
   noteSearchResults("radio", $("#radSearch").value, list.length + favoriteStations.length);
   paint(P.state);
@@ -2152,8 +2158,10 @@ function renderRecs() {
     return;
   }
   updateShelfVisibility();
-  let list = RECITERS.filter(r => (!recFavOnly || isFavorite("reciter", r.id)) && matches(q, r.name)
-    && (recFilter === "all"
+  const globalQuery = unifiedSearchActive(q);
+  const favoritesOnly = recFavOnly && !globalQuery;
+  let list = RECITERS.filter(r => (!favoritesOnly || isFavorite("reciter", r.id)) && matches(q, r.name)
+    && (globalQuery || recFilter === "all"
       || (recFilter === "full" && r.moshaf.some(m => m.list.length >= 114))
       || (recFilter === "clips" && r.moshaf.some(m => m.type === "تلاوات مختارة"))
       || (recFilter === "pioneers" && SHELVES[1].ids.includes(r.id))));
@@ -2191,7 +2199,7 @@ function renderRecs() {
   /* one search box now looks for surahs, reciters and ayahs together, so a
      reciter miss stays silent: the surah or ayah results answer instead */
   if (q && shown.length) html = `<div class="group-h">القرّاء</div>` + html;
-  $("#recList").innerHTML = (fam.length || shown.length || combo.length) ? html : recFavOnly ? `<div class="empty">لا يوجد قراء مفضلون مطابقون.</div>` : "";
+  $("#recList").innerHTML = (fam.length || shown.length || combo.length) ? html : favoritesOnly ? `<div class="empty">لا يوجد قراء مفضلون مطابقون.</div>` : "";
   $("#recMore").hidden = list.length <= recShown;
   noteSearchResults("reciters", q, fam.length + shown.length + combo.length);
 }
@@ -3832,7 +3840,7 @@ window.sakinaApp = {
 { let toolsOn = false;
   const loadTools = () => { if (toolsOn) return; toolsOn = true;
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=2c116ef8"; document.head.appendChild(l);
-    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=55bf89c9"; t.async = true; document.head.appendChild(t); };
+    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=42614cc6"; t.async = true; document.head.appendChild(t); };
   const onHome = !location.hash || location.hash === "#radio";
   if (!onHome) loadTools();
   else { (window.requestIdleCallback || (f => setTimeout(f, 2500)))(loadTools, { timeout: 4000 });

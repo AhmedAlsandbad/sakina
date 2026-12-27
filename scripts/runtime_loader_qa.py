@@ -52,6 +52,12 @@ for path in ("app-core.js", "seo-core.js", "sw-core.js", "media-session.js"):
         errors.append(f"missing preserved core/runtime file: {path}")
 
 index = read("index.html")
+# Merging branches with different cache hashes can duplicate both entry points.
+for path, source, marker in (("index.html", index, 'src="app.js?v='), ("app.js", app_boot, "/app-core.js?v=")):
+    if re.search(r"(?m)^(?:<<<<<<< |=======\s*$|>>>>>>> )", source):
+        errors.append(f"{path}: unresolved merge conflict")
+    if source.count(marker) != 1:
+        errors.append(f"{path}: expected exactly one {marker} reference")
 # Regression guard (2026-12-13): PR #39 referenced #shRepeat in app-core.js
 # without the element in index.html; the null .onclick crashed the whole app
 # boot (empty play icons, stuck skeletons, dead tabs/notifications/prayer).

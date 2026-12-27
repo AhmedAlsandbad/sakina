@@ -293,7 +293,7 @@
     var box, input, status, list, more, surahBox, hits = [], shown = 0, timer = 0, data = null, lastQ = "";
     /* Sakina's own pages (adhkar, prayer cities, tools), from site-index.json built by
        scripts/build_site_index.py. Every typed word must appear in the title or its keywords. */
-    var SITE = null, ALIAS = { "ياسين": 36, "يسن": 36, "تبارك": 67, "عم": 78, "عم يتساءلون": 78, "الحمد": 1, "ام الكتاب": 1, "قل هو الله احد": 112, "قل هو الله": 112, "بني اسرائيل": 17, "الدهر": 76, "المعوذتين": 113, "المعوذات": 113, "قل اعوذ برب الناس": 114, "قل اعوذ برب الفلق": 113 };
+    var SITE = null, ALIAS = { "ياسين": 36, "يسن": 36, "تبارك": 67, "عم": 78, "عم يتساءلون": 78, "الحمد": 1, "ام الكتاب": 1, "قل هو الله احد": 112, "قل هو الله": 112, "بني اسرائيل": 17, "الدهر": 76, "المعوذتان": [113, 114], "المعوذتين": [113, 114], "المعوذات": [112, 113, 114], "قل اعوذ برب الناس": 114, "قل اعوذ برب الفلق": 113 };
     function loadSite() {
       if (SITE) return; SITE = [];
       fetch("/site-index.json").then(function (r) { return r.ok ? r.json() : []; }).then(function (d) {
@@ -325,7 +325,10 @@
         if ((num && num === i) || (nq.length > 1 && normName(nm).indexOf(nq) === 0)) out.push(i);
       }
       /* common names people type for a surah (Dec 25, his audit: search) */
-      var alias = ALIAS[nq]; if (q && alias && out.indexOf(alias) < 0) out.unshift(alias);
+      if (q && Object.prototype.hasOwnProperty.call(ALIAS, nq)) {
+        var targets = [].concat(ALIAS[nq]);
+        out = targets.concat(out.filter(function (n) { return targets.indexOf(n) < 0; }));
+      }
       if (q && out.length < 6 && nq.length > 2) for (var j = 1; j <= 114 && out.length < 6; j++) {
         if (names[j] && out.indexOf(j) < 0 && normName(names[j]).indexOf(nq) > 0) out.push(j);
       }
