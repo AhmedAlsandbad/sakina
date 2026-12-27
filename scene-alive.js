@@ -669,10 +669,10 @@
       var fs = 7, frnd = function () { fs = (fs * 9301 + 49297) % 233280; return fs / 233280; };
       var wts = lobes.map(function (q) { return q[2] * q[3]; }), tot = wts.reduce(function (a, b) { return a + b; }, 0);
       var placed = [], today = new Date(), tk = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
-      var dmin = Math.max(5, Math.min(9, Math.sqrt(LB.reduce(function (a, l) { return a + l[2] * l[3]; }, 0) * 1.9 / nF)));
-      for (var k2 = 0; k2 < 160 && placed.length < nF; k2++) {
+      var dmin = Math.max(3.6, Math.min(9, Math.sqrt(LB.reduce(function (a, l) { return a + l[2] * l[3]; }, 0) * 1.6 / nF))), fsz = Math.max(4.4, Math.min(7.2, dmin * .95));
+      for (var k2 = 0; k2 < 900 && placed.length < nF; k2++) {
         var pick = frnd() * tot, li = 0; while (li < LB.length - 1 && pick > wts[li]) { pick -= wts[li]; li++; }
-        var a = frnd() * Math.PI * 2, rr = Math.sqrt(frnd()) * .8, l = LB[li], fx3 = l[0] + Math.cos(a) * l[2] * rr, fy3 = l[1] + Math.sin(a) * l[3] * rr;
+        var a = frnd() * Math.PI * 2, rr = Math.sqrt(frnd()) * .9, l = LB[li], fx3 = l[0] + Math.cos(a) * l[2] * rr, fy3 = l[1] + Math.sin(a) * l[3] * rr;
         if (fx3 > CR - 6 || fx3 < 4) continue;
         if (Math.hypot(fx3 - owx, fy3 - (owy - 16)) < 22) continue;
         if (fy3 > by - 6 && fy3 < by + 10 && fx3 > tx) continue;
@@ -681,7 +681,7 @@
       }
       placed.forEach(function (q, i) {
         var newest = i === nF - 1 && days[days.length - 1] === tk;
-        fw += '<use href="#lnFlw" class="tf tf' + (i % 3) + (newest ? " tf-new" : "") + '" x="' + r1(q[0] - 3.6) + '" y="' + r1(q[1] - 3.6) + '" width="7.2" height="7.2"/>';
+        fw += '<use href="#lnFlw" class="tf tf' + (i % 3) + (newest ? " tf-new" : "") + '" x="' + r1(q[0] - fsz / 2) + '" y="' + r1(q[1] - fsz / 2) + '" width="' + r1(fsz) + '" height="' + r1(fsz) + '"/>';
       });
     }
     tree.push('<g class="ln-crown"><g class="ln-c1">' + cg[0] + '</g><g class="ln-c3">' + cg[2] + '</g><g class="ln-c2">' + cg[1] + "</g>" + '<g class="ln-hls">' + hl + "</g>" + (fw ? '<g class="ln-tflowers">' + fw + "</g>" : "") + "</g>");

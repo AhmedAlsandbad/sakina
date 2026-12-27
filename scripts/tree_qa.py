@@ -26,7 +26,8 @@ with sync_playwright() as p:
                     pg.goto(base + "/", wait_until="load"); pg.wait_for_timeout(4000)
                     r = pg.evaluate("""() => { const f = [...document.querySelectorAll('.sc-land .ln-tflowers use')], o = document.querySelector('.sc-land .ln-owl');
                       const ob = o ? o.getBoundingClientRect() : null;
-                      return { n: f.length, xy: f.map(e => e.getAttribute('x') + ',' + e.getAttribute('y')), onOwl: ob ? f.filter(e => { const r = e.getBoundingClientRect(); return r.left < ob.right - 4 && r.right > ob.left + 4 && r.top < ob.bottom - 4 && r.bottom > ob.top + 4; }).length : 0,
+                      const cb = document.querySelector('.sc-land .ln-crown').getBBox();
+                      return { n: f.length, xy: f.map(e => [((+e.getAttribute('x') - cb.x) / cb.width).toFixed(2), ((+e.getAttribute('y') - cb.y) / cb.height).toFixed(2)].join(',')), onOwl: ob ? f.filter(e => { const r = e.getBoundingClientRect(); return r.left < ob.right - 4 && r.right > ob.left + 4 && r.top < ob.bottom - 4 && r.bottom > ob.top + 4; }).length : 0,
                         line: (document.querySelector('.qdays-card .qd-tree') || {}).textContent || null } }""")
                     places.append(r["xy"])
                     if visit == 0:
