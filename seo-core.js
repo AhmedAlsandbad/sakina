@@ -384,7 +384,9 @@
     } catch (e) { return false; }
   };
   const flashDone = (btn, label) => {
-    const span = btn.querySelector("span"); if (!span) return;
+    const span = btn.querySelector("span");
+    /* the small share icon beside the title has no label: a short note under it says what happened */
+    if (!span) { btn.dataset.done = label; btn.classList.add("done"); setTimeout(() => btn.classList.remove("done"), 2400); return; }
     const old = span.textContent;
     span.textContent = label; btn.classList.add("done");
     setTimeout(() => { span.textContent = old; btn.classList.remove("done"); }, 2400);

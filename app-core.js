@@ -697,7 +697,9 @@ const sakinaBus = (() => { try { return new BroadcastChannel("sakina-player"); }
 const tabId = Math.random().toString(36).slice(2);
 if (sakinaBus) sakinaBus.onmessage = e => { const d = e.data || {}; if (d.t === "play" && d.from !== tabId && (P.want || !audio.paused)) { savePos(); stop(); } };
 audio.addEventListener("playing", () => { try { sakinaBus && sakinaBus.postMessage({ t: "play", from: tabId }); } catch (e) {} });
-audio.addEventListener("loadedmetadata", () => { if (P.pendingSeek && audio.duration > P.pendingSeek + 5) audio.currentTime = P.pendingSeek; P.pendingSeek = 0; });
+/* (live check, Dec 27: a saved «الفاتحة» resumed near its end and moved on to «البقرة») a recitation that was
+   finished or nearly finished starts again from its beginning */
+audio.addEventListener("loadedmetadata", () => { const d = audio.duration; if (P.pendingSeek && d > P.pendingSeek + 20 && P.pendingSeek < d * .92) audio.currentTime = P.pendingSeek; P.pendingSeek = 0; });
 audio.addEventListener("playing", () => {
   try { sessionStorage.setItem("sakina:played", "1"); } catch (e) {}
   if (document.body.classList.contains("player-idle")) { document.body.classList.remove("player-idle"); const d = $("#dock"); if (d && d.animate && !reducedMotion()) d.animate([{ transform: "translateY(24px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 300, easing: "cubic-bezier(.2,.8,.2,1)" }); }

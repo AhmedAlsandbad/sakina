@@ -146,7 +146,7 @@ def contact(ctx: Ctx) -> dict:
         h1="Contact us",
         intro=("<p>We are glad to hear your feedback on Sakina Quran: a link that does not work, a missing "
                "recitation or an idea to make the site better. There is no contact form on the site; you can reach "
-               "the site owner through the accounts listed below and at the bottom of every page.</p>"),
+               "the site owner through the accounts listed below.</p>"),
         body=body, trail=[HOME_TRAIL, (None, "Contact us")],
         links=[("/en/", "Sakina Quran"), ("/en/about/", "About Sakina"), ("/en/sources/", "Sources and methodology"),
                ("/en/terms/", "Terms of use"), ("/en/sitemap/", "Site guide")],
@@ -221,8 +221,8 @@ def privacy(ctx: Ctx) -> dict:
               "When you use them, your browser may connect to those providers' servers, and how they handle data is "
               "governed by their own policies.</p>")
         + box("Contact and updates",
-              "<p>For privacy questions, contact the site owner through one of the account links at the bottom of "
-              "the page. This page may be updated when the services or the way they are used change.</p>"
+              "<p>For privacy questions, contact the site owner through one of the account links on the "
+              "<a href=\"/en/contact/\">contact page</a>. This page may be updated when the services or the way they are used change.</p>"
               "<p>Last updated: 22 December 2026.</p>"))
     return make_page(
         ctx, path="en/privacy", alt="privacy",

@@ -286,6 +286,9 @@ SHARE_ROW_EN = (
     f'<button type="button" class="seo-share-btn" data-share-whatsapp>{WA_ICON}'
     '<span>WhatsApp</span></button></div>')
 
+# A page tool right after the page head (tasbih, quiz, weekly wird): the head's intro paragraph moves under the tool.
+TOOL_INTRO_RE = re.compile(r'(<div class="seo-head">(?:(?!</div>).)*?</h1>)(<p>(?:(?!</p>).)*</p>)(</div>)\s*(<div id="\w+App">(?:(?!</div>).)*</div>)', re.S)
+
 # Surah hub pages (/surahs/<slug>/ and /en/surahs/<slug>/): two buttons right
 # under the <h1> so a visitor from search reaches the text or the audio in one
 # tap. «اقرأ السورة» -> #text (seo-core.js opens the collapsed text and scrolls
@@ -1045,7 +1048,17 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
             end += len("</section>")
             main_html = main_html[:end] + share.replace('class="seo-share"', 'class="seo-share seo-share-after"', 1) + main_html[end:]
         else:
-            main_html = main_html.replace("</h1>", "</h1>" + share, 1)
+            # Dec 27 (design review finding 2): people come from search for the tool, so the first screen is the title,
+            # one line and the tool. Share is one small icon beside the title; the full share row (copy link, WhatsApp)
+            # moves to the end of the article. A page tool's long intro follows the tool, its words unchanged.
+            end = main_html.rfind("</article>")
+            if end >= 0:
+                main_html = main_html[:end] + share.replace('class="seo-share"', 'class="seo-share seo-share-after"', 1) + main_html[end:]
+            else:
+                main_html = main_html.replace("</h1>", "</h1>" + share, 1)
+            main_html = TOOL_INTRO_RE.sub(lambda m: m.group(1) + m.group(3) + m.group(4) + m.group(2), main_html, count=1)
+        icon = (f'<button type="button" class="seo-share-ic" data-share aria-label="{"Share this page" if en else "مشاركة الصفحة"}">{SHARE_ICON}</button>')
+        main_html = main_html.replace("</h1>", "</h1>" + icon, 1)
         main_html = add_surah_cta(main_html, page["path"], en)
         main_html = add_surah_find(main_html, page["path"], en)
         main_html = add_quran_find(main_html, page["path"], en)

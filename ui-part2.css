@@ -4940,3 +4940,8 @@ html body .qdays-card .qd-tree{display:block;margin-top:4px;font-size:.75rem;lin
 .sc-land .ln-path .pa-way{fill:color-mix(in srgb,var(--h2) 28%,#f4e4bd)!important;opacity:1!important}
 .scene.is-night .sc-land .ln-path .pa-way{opacity:.6!important}
 .sc-land .ln-lamp .lp-lamp{fill:color-mix(in srgb,var(--h3) 30%,#d9b36a)}
+/* Dec 27 (design review finding 39): «ليه سكينة؟» and the site intro close the home tab only; other tabs end with their own content */
+body[data-active-view]:not([data-active-view="radio"]) main>:is(.why-sakina,.brand-intro){display:none!important}
+/* Dec 27 (design review finding 55): at 200% text on a phone the page is about 195px wide; the five tabs keep their
+   icons and their names stay for screen readers, so the labels never run into each other */
+@media (max-width:300px){html body .tabs-bottom a{font-size:0!important;gap:0!important}html body .tabs-bottom a svg{width:26px!important;height:26px!important}}
