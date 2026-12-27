@@ -5170,3 +5170,14 @@ html body #v-adhkar .adh-more h3{margin:0 0 10px;font-size:1.05rem;color:var(--g
 html body #v-adhkar .adh-more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 html body #v-adhkar .adh-more-grid a{display:flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--rule);border-radius:14px;background:var(--panel);color:var(--ink);text-decoration:none;font-size:.9rem}
 html body #v-adhkar .adh-more-grid a:last-child{grid-column:1/-1;justify-content:center;color:var(--gold);border-color:var(--gold)}
+
+/* HIG Wave 1 (2026-12-27): hard 44px touch floor, spacing tokens in touched chrome.
+   Palette/fonts/basics untouched (Mo's limit). */
+html .seo-content .station-card>.station-play{width:44px!important;height:44px!important;min-width:44px;min-height:44px}
+html #v-radio .discover-tools .discover-card>span{min-width:44px;min-height:44px}
+html body #rReader .rq-jump .chip{min-height:44px;padding:var(--space-050,4px) var(--space-200,16px)}
+html #radList .fav-row>.link-chip{min-height:44px;padding:0 var(--space-150,12px)}
+html .rb-btn{min-width:44px;height:44px;padding:0 var(--space-150,12px)}
+html.read-focus .read-bar .rb-btn{min-width:44px;height:44px}
+@media (max-width:374px){html.read-focus .read-bar .rb-btn{min-width:44px}}
+html .st .mini{width:44px;height:44px}
