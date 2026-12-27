@@ -281,7 +281,11 @@
     else window.addEventListener("resize", function () { if (open) refit(); });
     /* Dec 27: iOS Safari shows/hides its bars without always resizing the
        frame, so also refit on visualViewport changes and rotation. */
-    if (window.visualViewport) visualViewport.addEventListener("resize", function () { if (open) refit(); });
+    if (window.visualViewport) {
+      visualViewport.addEventListener("resize", function () { if (open) refit(); });
+      visualViewport.addEventListener("scroll", function () { if (open) sizeFrame(); });
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (open) refit(); });
     window.addEventListener("orientationchange", function () { if (open) setTimeout(refit, 120); });
   }
 
@@ -873,8 +877,21 @@
     stage.classList.toggle("stg-paused", !playing);
   }
 
+  /* Dec 27 v3 (Mo: still cropped on his iPhone): do not trust svh/dvh on
+     iOS Safari — size the stage from the visual viewport itself, which is
+     exactly the area between Safari's bars, and follow its offset. */
+  function sizeFrame() {
+    if (!open || !stage) return;
+    var vv = window.visualViewport;
+    if (!vv) return;
+    stage.style.top = vv.offsetTop + "px";
+    stage.style.bottom = "auto";
+    stage.style.height = vv.height + "px";
+    frame.style.height = vv.height + "px";
+  }
   function refit() {
     if (!open) return;
+    sizeFrame();
     if (cfg.mode === "verse") { fitVerse(); verseGlide(audio.currentTime * 1000); }
     else fitPage();
   }

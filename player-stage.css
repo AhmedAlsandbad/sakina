@@ -258,3 +258,28 @@ html[data-motion="reduce"] .stg-bg i,html[data-motion="reduce"] .stg-in,html[dat
 body.mr-immersive .stg .stg-foot{display:grid!important}
 .stg-hint{max-width:calc(100vw - 32px);white-space:normal;text-align:center;line-height:1.7}
 html.stg-open .dock,html.stg-open .dock-toggle,html.stg-open .tabs-bottom{display:none!important}
+
+/* Dec 27 v3 (Mo): huge empty space at the top on mobile + page still cropped
+   on his iPhone. Compact the mobile header stack, drop the paper header in
+   clean full-screen (the surah banner inside the page already names it),
+   and keep the bottom options compact so the page gets the height. */
+@media (max-width:600px){
+  .stg-frame{padding-top:max(6px,env(safe-area-inset-top))}
+  .stg-bar{min-height:40px}
+  .stg-ic{width:38px;height:38px}
+  .stg-top{padding:6px 0 4px;gap:10px}
+  .stg-disc{width:46px;height:46px}
+  .stg-disc b{width:32px;height:32px;font-size:.85rem}
+  .stg-surah{font-size:1.25rem;line-height:1.35}
+  .stg-rec{font-size:.85rem}
+  .stg-body{padding:4px 0 2px}
+  .stg-note{margin-top:6px;font-size:.76rem;line-height:1.6}
+  .stg-foot{gap:5px;padding-top:4px}
+  .stg-play{width:58px;height:58px}
+  .stg-brand{min-height:22px;margin-top:2px}
+}
+.stg[data-mode="page"].stg-clean .stg-phead{display:none}
+.stg[data-mode="page"].stg-clean .stg-pbox{padding-top:8px}
+.stg[data-mode="page"].stg-clean .stg-foot{padding-top:6px;gap:4px}
+.stg[data-mode="page"].stg-clean .stg-play{width:54px;height:54px}
+.stg[data-mode="page"].stg-clean .stg-ctrl{gap:22px}

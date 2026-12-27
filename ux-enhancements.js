@@ -347,6 +347,16 @@
         if (hadController) showUpdate(reg);
       });
       setTimeout(() => reg.update().catch(() => {}), 5000);
+      /* Dec 27: a page left open across a deploy never re-checks, so fixes
+         look like they never landed (Mo's mushaf fullscreen). Re-check when
+         the tab comes back to the foreground, throttled to 10 minutes. */
+      let lastUpdateCheck = Date.now();
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState !== "visible") return;
+        if (Date.now() - lastUpdateCheck < 10 * 60 * 1000) return;
+        lastUpdateCheck = Date.now();
+        reg.update().catch(() => {});
+      });
     } catch (e) {}
   }
 
