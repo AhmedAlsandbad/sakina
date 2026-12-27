@@ -1,0 +1,326 @@
+{
+ "_bad": [
+  "qibla buttons differ [[44, '16px'], [44, '14px']]"
+ ],
+ "page_tasbih_light": {
+  "icon": true,
+  "sameRow": true,
+  "icW": 44,
+  "toolTop": 282,
+  "shareEnd": true,
+  "rows": 1,
+  "oldHead": false,
+  "h1": "سبحة إلكترونية: عدّاد تسبيح أون لاين"
+ },
+ "page_tasbih_dark": {
+  "icon": true,
+  "sameRow": true,
+  "icW": 44,
+  "toolTop": 282,
+  "shareEnd": true,
+  "rows": 1,
+  "oldHead": false,
+  "h1": "سبحة إلكترونية: عدّاد تسبيح أون لاين"
+ },
+ "page_memorization-quiz_light": {
+  "icon": true,
+  "sameRow": true,
+  "icW": 44,
+  "toolTop": 242,
+  "shareEnd": true,
+  "rows": 1,
+  "oldHead": false,
+  "h1": "اختبار حفظ القرآن الكريم"
+ },
+ "page_memorization-quiz_dark": {
+  "icon": true,
+  "sameRow": true,
+  "icW": 44,
+  "toolTop": 242,
+  "shareEnd": true,
+  "rows": 1,
+  "oldHead": false,
+  "h1": "اختبار حفظ القرآن الكريم"
+ },
+ "page_weekly-wird_light": {
+  "icon": true,
+  "sameRow": true,
+  "icW": 44,
+  "toolTop": 282,
+  "shareEnd": true,
+  "rows": 1,
+  "oldHead": false,
+  "h1": "الورد الأسبوعي للقرآن الكريم"
+ },
+ "page_weekly-wird_dark": {
+  "icon": true,
+  "sameRow": true,
+  "icW": 44,
+  "toolTop": 282,
+  "shareEnd": true,
+  "rows": 1,
+  "oldHead": false,
+  "h1": "الورد الأسبوعي للقرآن الكريم"
+ },
+ "page_adhkar_evening_light": {
+  "icon": true,
+  "sameRow": true,
+  "icW": 44,
+  "toolTop": 844,
+  "shareEnd": true,
+  "rows": 1,
+  "oldHead": false,
+  "h1": "أذكار المساء مكتوبة كاملة"
+ },
+ "page_adhkar_evening_dark": {
+  "icon": true,
+  "sameRow": true,
+  "icW": 44,
+  "toolTop": 844,
+  "shareEnd": true,
+  "rows": 1,
+  "oldHead": false,
+  "h1": "أذكار المساء مكتوبة كاملة"
+ },
+ "page_surahs_al-mulk_light": {
+  "icon": true,
+  "sameRow": true,
+  "icW": 44,
+  "toolTop": 544,
+  "shareEnd": true,
+  "rows": 1,
+  "oldHead": false,
+  "h1": "سورة الملك"
+ },
+ "page_surahs_al-mulk_dark": {
+  "icon": true,
+  "sameRow": true,
+  "icW": 44,
+  "toolTop": 544,
+  "shareEnd": true,
+  "rows": 1,
+  "oldHead": false,
+  "h1": "سورة الملك"
+ },
+ "page_contact_light": {
+  "icon": true,
+  "sameRow": true,
+  "icW": 44,
+  "toolTop": 386,
+  "shareEnd": true,
+  "rows": 1,
+  "oldHead": false,
+  "h1": "تواصل معنا"
+ },
+ "page_contact_dark": {
+  "icon": true,
+  "sameRow": true,
+  "icW": 44,
+  "toolTop": 386,
+  "shareEnd": true,
+  "rows": 1,
+  "oldHead": false,
+  "h1": "تواصل معنا"
+ },
+ "page_en_tasbih_light": {
+  "icon": true,
+  "sameRow": true,
+  "icW": 44,
+  "toolTop": 282,
+  "shareEnd": true,
+  "rows": 1,
+  "oldHead": false,
+  "h1": "Digital Tasbih Counter Online"
+ },
+ "page_en_tasbih_dark": {
+  "icon": true,
+  "sameRow": true,
+  "icW": 44,
+  "toolTop": 282,
+  "shareEnd": true,
+  "rows": 1,
+  "oldHead": false,
+  "h1": "Digital Tasbih Counter Online"
+ },
+ "why": {
+  "#radio": [
+   "radio",
+   "block"
+  ],
+  "#quran": [
+   "quran",
+   "none"
+  ],
+  "#ruqyah": [
+   "ruqyah",
+   "none"
+  ],
+  "#adhkar": [
+   "adhkar",
+   "none"
+  ],
+  "#prayer": [
+   "prayer",
+   "none"
+  ]
+ },
+ "text200-195-light": {
+  "clash": 0,
+  "cover": false,
+  "names": [
+   "الإذاعات",
+   "اقرأ واستمع",
+   "الرقية",
+   "الأذكار",
+   "الصلاة"
+  ]
+ },
+ "text200-195-dark": {
+  "clash": 0,
+  "cover": false,
+  "names": [
+   "الإذاعات",
+   "اقرأ واستمع",
+   "الرقية",
+   "الأذكار",
+   "الصلاة"
+  ]
+ },
+ "text200-320-light": {
+  "clash": 0,
+  "cover": false,
+  "names": [
+   "الإذاعات",
+   "اقرأ واستمع",
+   "الرقية",
+   "الأذكار",
+   "الصلاة"
+  ]
+ },
+ "text200-320-dark": {
+  "clash": 0,
+  "cover": false,
+  "names": [
+   "الإذاعات",
+   "اقرأ واستمع",
+   "الرقية",
+   "الأذكار",
+   "الصلاة"
+  ]
+ },
+ "nearEnd": [
+  "سورة الفاتحة",
+  3
+ ],
+ "heart": [
+  40,
+  40,
+  24,
+  22
+ ],
+ "historyScroll": [
+  0,
+  "سورة الفاتحة"
+ ],
+ "sleepers-light": true,
+ "sleepers-dark": true,
+ "F-390-adhkar": {
+  "stuck": true,
+  "h": 57,
+  "nw": 16,
+  "cards": [
+   [
+    31,
+    359
+   ],
+   [
+    31,
+    359
+   ]
+  ],
+  "row": [
+   31,
+   359
+  ]
+ },
+ "ruqyah": {
+  "who": "بصوت محمود خليل الحصري",
+  "rowNames": []
+ },
+ "quiz": {
+  "welcome": false,
+  "due": false,
+  "start": 737
+ },
+ "wird": [
+  63
+ ],
+ "evening": {
+  "nw": 16,
+  "first": 844,
+  "gap": 16
+ },
+ "F-320-adhkar": {
+  "stuck": true,
+  "h": 57,
+  "nw": 16,
+  "cards": [
+   [
+    31,
+    289
+   ],
+   [
+    31,
+    289
+   ]
+  ],
+  "row": [
+   31,
+   289
+  ]
+ },
+ "season320": [
+  258,
+  258
+ ],
+ "city": {
+  "after": true,
+  "left": "بعد ساعتين و١٣ دقيقة"
+ },
+ "qibla": [
+  [
+   44,
+   "16px"
+  ],
+  [
+   44,
+   "14px"
+  ]
+ ],
+ "ramadan-light": {
+  "week": true,
+  "vis": 7,
+  "seg": "none",
+  "all": true,
+  "witr": "rgb(255, 250, 240)",
+  "order": [
+   "استعد لرمضان",
+   "مواقيت النهارده",
+   "خطة ختمة رمضان",
+   "إمساكية رمضان ٢٠٢٧ (١٤٤٨ هـ)"
+  ]
+ },
+ "ramadan-dark": {
+  "week": true,
+  "vis": 7,
+  "seg": "none",
+  "all": true,
+  "witr": "rgb(42, 29, 5)",
+  "order": [
+   "استعد لرمضان",
+   "مواقيت النهارده",
+   "خطة ختمة رمضان",
+   "إمساكية رمضان ٢٠٢٧ (١٤٤٨ هـ)"
+  ]
+ }
+}
