@@ -1,0 +1,506 @@
+{
+ "_bad": [
+  "393x693-light prayer times under the tab bar {'n': 6, 'lastBottom': 684, 'limit': 618, 'loc': [218, 40], 'hero': 248}",
+  "393x693-dark prayer times under the tab bar {'n': 6, 'lastBottom': 684, 'limit': 618, 'loc': [218, 40], 'hero': 248}"
+ ],
+ "393x693-light": {
+  "adh": {
+   "season": 272,
+   "segTop": 458,
+   "firstDhikrTop": 838,
+   "vh": 693,
+   "sw": 393,
+   "vw": 393
+  },
+  "seg-m": {
+   "name": "rgb(255, 250, 240)",
+   "icon": "rgb(255, 250, 240)",
+   "sel": "true"
+  },
+  "seg-e": {
+   "name": "rgb(255, 250, 240)",
+   "icon": "rgb(255, 250, 240)",
+   "sel": "true"
+  },
+  "seg-sleep": {
+   "name": "rgb(255, 250, 240)",
+   "icon": "rgb(255, 250, 240)",
+   "sel": "true"
+  },
+  "seg-prayer": {
+   "name": "rgb(255, 250, 240)",
+   "icon": "rgb(255, 250, 240)",
+   "sel": "true"
+  },
+  "tab-radio": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "after": "none",
+   "ind": "none"
+  },
+  "tab-quran": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "after": "none",
+   "ind": "none"
+  },
+  "tab-ruqyah": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "after": "none",
+   "ind": "none"
+  },
+  "tab-adhkar": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "after": "none",
+   "ind": "none"
+  },
+  "tab-prayer": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "after": "none",
+   "ind": "none"
+  },
+  "prayer": {
+   "n": 6,
+   "lastBottom": 684,
+   "limit": 618,
+   "loc": [
+    218,
+    40
+   ],
+   "hero": 248
+  },
+  "radio-from-quran": 0,
+  "radio-from-ruqyah": 0,
+  "radio-from-adhkar": 0,
+  "radio-from-prayer": 0,
+  "radio-retap": 0
+ },
+ "393x693-dark": {
+  "adh": {
+   "season": 272,
+   "segTop": 458,
+   "firstDhikrTop": 838,
+   "vh": 693,
+   "sw": 393,
+   "vw": 393
+  },
+  "seg-m": {
+   "name": "rgb(31, 22, 8)",
+   "icon": "rgb(31, 22, 8)",
+   "sel": "true"
+  },
+  "seg-e": {
+   "name": "rgb(31, 22, 8)",
+   "icon": "rgb(31, 22, 8)",
+   "sel": "true"
+  },
+  "seg-sleep": {
+   "name": "rgb(31, 22, 8)",
+   "icon": "rgb(31, 22, 8)",
+   "sel": "true"
+  },
+  "seg-prayer": {
+   "name": "rgb(31, 22, 8)",
+   "icon": "rgb(31, 22, 8)",
+   "sel": "true"
+  },
+  "tab-radio": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "after": "none",
+   "ind": "none"
+  },
+  "tab-quran": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "after": "none",
+   "ind": "none"
+  },
+  "tab-ruqyah": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "after": "none",
+   "ind": "none"
+  },
+  "tab-adhkar": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "after": "none",
+   "ind": "none"
+  },
+  "tab-prayer": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "after": "none",
+   "ind": "none"
+  },
+  "prayer": {
+   "n": 6,
+   "lastBottom": 684,
+   "limit": 618,
+   "loc": [
+    218,
+    40
+   ],
+   "hero": 248
+  },
+  "radio-from-quran": 0,
+  "radio-from-ruqyah": 0,
+  "radio-from-adhkar": 0,
+  "radio-from-prayer": 0,
+  "radio-retap": 0
+ },
+ "390x844-light": {
+  "adh": {
+   "season": 272,
+   "segTop": 458,
+   "firstDhikrTop": 866,
+   "vh": 844,
+   "sw": 390,
+   "vw": 390
+  },
+  "seg-m": {
+   "name": "rgb(255, 250, 240)",
+   "icon": "rgb(255, 250, 240)",
+   "sel": "true"
+  },
+  "seg-e": {
+   "name": "rgb(255, 250, 240)",
+   "icon": "rgb(255, 250, 240)",
+   "sel": "true"
+  },
+  "seg-sleep": {
+   "name": "rgb(255, 250, 240)",
+   "icon": "rgb(255, 250, 240)",
+   "sel": "true"
+  },
+  "seg-prayer": {
+   "name": "rgb(255, 250, 240)",
+   "icon": "rgb(255, 250, 240)",
+   "sel": "true"
+  },
+  "tab-radio": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "after": "none",
+   "ind": "none"
+  },
+  "tab-quran": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "after": "none",
+   "ind": "none"
+  },
+  "tab-ruqyah": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "after": "none",
+   "ind": "none"
+  },
+  "tab-adhkar": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "after": "none",
+   "ind": "none"
+  },
+  "tab-prayer": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "after": "none",
+   "ind": "none"
+  },
+  "prayer": {
+   "n": 6,
+   "lastBottom": 684,
+   "limit": 769,
+   "loc": [
+    218,
+    40
+   ],
+   "hero": 248
+  },
+  "radio-from-quran": 0,
+  "radio-from-ruqyah": 0,
+  "radio-from-adhkar": 0,
+  "radio-from-prayer": 0,
+  "radio-retap": 0
+ },
+ "390x844-dark": {
+  "adh": {
+   "season": 272,
+   "segTop": 458,
+   "firstDhikrTop": 866,
+   "vh": 844,
+   "sw": 390,
+   "vw": 390
+  },
+  "seg-m": {
+   "name": "rgb(31, 22, 8)",
+   "icon": "rgb(31, 22, 8)",
+   "sel": "true"
+  },
+  "seg-e": {
+   "name": "rgb(31, 22, 8)",
+   "icon": "rgb(31, 22, 8)",
+   "sel": "true"
+  },
+  "seg-sleep": {
+   "name": "rgb(31, 22, 8)",
+   "icon": "rgb(31, 22, 8)",
+   "sel": "true"
+  },
+  "seg-prayer": {
+   "name": "rgb(31, 22, 8)",
+   "icon": "rgb(31, 22, 8)",
+   "sel": "true"
+  },
+  "tab-radio": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "after": "none",
+   "ind": "none"
+  },
+  "tab-quran": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "after": "none",
+   "ind": "none"
+  },
+  "tab-ruqyah": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "after": "none",
+   "ind": "none"
+  },
+  "tab-adhkar": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "after": "none",
+   "ind": "none"
+  },
+  "tab-prayer": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "after": "none",
+   "ind": "none"
+  },
+  "prayer": {
+   "n": 6,
+   "lastBottom": 684,
+   "limit": 769,
+   "loc": [
+    218,
+    40
+   ],
+   "hero": 248
+  },
+  "radio-from-quran": 0,
+  "radio-from-ruqyah": 0,
+  "radio-from-adhkar": 0,
+  "radio-from-prayer": 0,
+  "radio-retap": 0
+ },
+ "320x568-light": {
+  "adh": {
+   "season": 272,
+   "segTop": 458,
+   "firstDhikrTop": 902,
+   "vh": 568,
+   "sw": 320,
+   "vw": 320
+  },
+  "seg-m": {
+   "name": "rgb(255, 250, 240)",
+   "icon": "rgb(255, 250, 240)",
+   "sel": "true"
+  },
+  "seg-e": {
+   "name": "rgb(255, 250, 240)",
+   "icon": "rgb(255, 250, 240)",
+   "sel": "true"
+  },
+  "seg-sleep": {
+   "name": "rgb(255, 250, 240)",
+   "icon": "rgb(255, 250, 240)",
+   "sel": "true"
+  },
+  "seg-prayer": {
+   "name": "rgb(255, 250, 240)",
+   "icon": "rgb(255, 250, 240)",
+   "sel": "true"
+  },
+  "tab-radio": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "after": "none",
+   "ind": "none"
+  },
+  "tab-quran": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "after": "none",
+   "ind": "none"
+  },
+  "tab-ruqyah": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "after": "none",
+   "ind": "none"
+  },
+  "tab-adhkar": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "after": "none",
+   "ind": "none"
+  },
+  "tab-prayer": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "after": "none",
+   "ind": "none"
+  },
+  "prayer": {
+   "n": 6,
+   "lastBottom": 676,
+   "limit": 493,
+   "loc": [
+    218,
+    40
+   ],
+   "hero": 240
+  },
+  "radio-from-quran": 0,
+  "radio-from-ruqyah": 0,
+  "radio-from-adhkar": 0,
+  "radio-from-prayer": 0,
+  "radio-retap": 0
+ },
+ "320x568-dark": {
+  "adh": {
+   "season": 272,
+   "segTop": 458,
+   "firstDhikrTop": 902,
+   "vh": 568,
+   "sw": 320,
+   "vw": 320
+  },
+  "seg-m": {
+   "name": "rgb(31, 22, 8)",
+   "icon": "rgb(31, 22, 8)",
+   "sel": "true"
+  },
+  "seg-e": {
+   "name": "rgb(31, 22, 8)",
+   "icon": "rgb(31, 22, 8)",
+   "sel": "true"
+  },
+  "seg-sleep": {
+   "name": "rgb(31, 22, 8)",
+   "icon": "rgb(31, 22, 8)",
+   "sel": "true"
+  },
+  "seg-prayer": {
+   "name": "rgb(31, 22, 8)",
+   "icon": "rgb(31, 22, 8)",
+   "sel": "true"
+  },
+  "tab-radio": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "after": "none",
+   "ind": "none"
+  },
+  "tab-quran": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "after": "none",
+   "ind": "none"
+  },
+  "tab-ruqyah": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "after": "none",
+   "ind": "none"
+  },
+  "tab-adhkar": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "after": "none",
+   "ind": "none"
+  },
+  "tab-prayer": {
+   "bg": "rgba(0, 0, 0, 0)",
+   "after": "none",
+   "ind": "none"
+  },
+  "prayer": {
+   "n": 6,
+   "lastBottom": 676,
+   "limit": 493,
+   "loc": [
+    218,
+    40
+   ],
+   "hero": 240
+  },
+  "radio-from-quran": 0,
+  "radio-from-ruqyah": 0,
+  "radio-from-adhkar": 0,
+  "radio-from-prayer": 0,
+  "radio-retap": 0
+ },
+ "1280x800-light": {
+  "adh": {
+   "season": 208,
+   "segTop": 402,
+   "firstDhikrTop": 764,
+   "vh": 800,
+   "sw": 1280,
+   "vw": 1280
+  },
+  "seg-m": {
+   "name": "rgb(255, 250, 240)",
+   "icon": "rgb(255, 250, 240)",
+   "sel": "true"
+  },
+  "seg-e": {
+   "name": "rgb(255, 250, 240)",
+   "icon": "rgb(255, 250, 240)",
+   "sel": "true"
+  },
+  "seg-sleep": {
+   "name": "rgb(255, 250, 240)",
+   "icon": "rgb(255, 250, 240)",
+   "sel": "true"
+  },
+  "seg-prayer": {
+   "name": "rgb(255, 250, 240)",
+   "icon": "rgb(255, 250, 240)",
+   "sel": "true"
+  },
+  "prayer": {
+   "n": 6,
+   "lastBottom": 720,
+   "limit": 800,
+   "loc": [
+    227,
+    44
+   ],
+   "hero": 336
+  }
+ },
+ "1280x800-dark": {
+  "adh": {
+   "season": 208,
+   "segTop": 402,
+   "firstDhikrTop": 764,
+   "vh": 800,
+   "sw": 1280,
+   "vw": 1280
+  },
+  "seg-m": {
+   "name": "rgb(31, 22, 8)",
+   "icon": "rgb(31, 22, 8)",
+   "sel": "true"
+  },
+  "seg-e": {
+   "name": "rgb(31, 22, 8)",
+   "icon": "rgb(31, 22, 8)",
+   "sel": "true"
+  },
+  "seg-sleep": {
+   "name": "rgb(31, 22, 8)",
+   "icon": "rgb(31, 22, 8)",
+   "sel": "true"
+  },
+  "seg-prayer": {
+   "name": "rgb(31, 22, 8)",
+   "icon": "rgb(31, 22, 8)",
+   "sel": "true"
+  },
+  "prayer": {
+   "n": 6,
+   "lastBottom": 720,
+   "limit": 800,
+   "loc": [
+    227,
+    44
+   ],
+   "hero": 336
+  }
+ }
+}
