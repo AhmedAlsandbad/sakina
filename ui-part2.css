@@ -5019,3 +5019,4 @@ html.ss-open,html.ss-open body{overflow:hidden}
   html:not([data-motion="reduce"]) .sleep-screen.ss2 .sk-stars circle:nth-child(3n){animation-duration:7s;animation-delay:-2s}
   html:not([data-motion="reduce"]) .sleep-screen.ss2 .sk-stars circle:nth-child(4n+1){animation-duration:9s;animation-delay:-4s}}
 @keyframes ssTw{from{opacity:.2}to{opacity:.95}}
+.sleep-screen.ss2 .ss-left.ss-none{font-size:1.5rem;font-weight:500;line-height:1.4}

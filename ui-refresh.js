@@ -298,7 +298,7 @@
     return { c: A0.slice(0, 7).map((x, i) => mixRgb(x, B0[i], f)), st: A0[7] + (B0[7] - A0[7]) * f };
   }
   /* one drawing for both: hills as wave paths, a small mosque on the middle hill, stars and the moon at night, the sun by day */
-  function sceneParts(W, H) {
+  function sceneParts(W, H, o2) {
     const wave = (y0, amp, k, ph, bump) => { let d = "M0 " + H + " L0 " + (y0 + amp * Math.sin(ph)).toFixed(1);
       for (let i = 1; i <= 32; i++) { const x = W * i / 32, u = x / W; d += " L" + x.toFixed(1) + " " + (y0 + amp * Math.sin(u * k + ph) - (bump ? bump(u) : 0)).toFixed(1); }
       return d + " L" + W + " " + H + " Z"; };
@@ -314,18 +314,18 @@
     const wins = [-20, -8, 8, 20].map(o => [mx + o * s, gy - 7 * s]);
     const stars = []; let seed = 5; const r = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
     for (let i = 0; i < 26; i++) stars.push([r() * W, r() * hz * .78, .6 + r() * 1.1, .4 + r() * .6]);
-    return { far, mid, near, mosque, wins, stars, sun: [W * .16, H * .4], R: Math.max(W, H) * .05, hz };
+    return { far, mid, near, mosque, wins, stars, sun: (o2 && o2.sun) || [W * .16, H * .4], R: (o2 && o2.R) || Math.max(W, H) * .05, hz };
   }
-  function sceneSVG(W, H, sky, nearCls) {
-    const P = sceneParts(W, H), c = sky.c, st = sky.st;
-    let o = '<defs><linearGradient id="skSkyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c[0] + '"/><stop offset=".55" stop-color="' + c[1] + '"/><stop offset="1" stop-color="' + c[2] + '"/></linearGradient>'
-      + '<radialGradient id="skSunG"><stop offset="0" stop-color="' + c[3] + '" stop-opacity=".75"/><stop offset="1" stop-color="' + c[3] + '" stop-opacity="0"/></radialGradient></defs>'
-      + '<rect width="' + W + '" height="' + H + '" fill="url(#skSkyG)"/>';
+  function sceneSVG(W, H, sky, nearCls, o2) {
+    const P = sceneParts(W, H, o2), c = sky.c, st = sky.st, id = (o2 && o2.id) || "sk";
+    let o = '<defs><linearGradient id="' + id + 'SkyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c[0] + '"/><stop offset=".55" stop-color="' + c[1] + '"/><stop offset="1" stop-color="' + c[2] + '"/></linearGradient>'
+      + '<radialGradient id="' + id + 'SunG"><stop offset="0" stop-color="' + c[3] + '" stop-opacity=".75"/><stop offset="1" stop-color="' + c[3] + '" stop-opacity="0"/></radialGradient></defs>'
+      + '<rect width="' + W + '" height="' + H + '" fill="url(#' + id + 'SkyG)"/>';
     if (st > .05) o += '<g class="sk-stars" opacity="' + st.toFixed(2) + '">' + P.stars.map(q => '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + q[2].toFixed(2) + '" fill="#fff" opacity="' + q[3].toFixed(2) + '"/>').join("") + "</g>";
     const [sx, sy] = P.sun, R = P.R;
-    o += '<circle cx="' + sx + '" cy="' + sy + '" r="' + (R * 3.2).toFixed(1) + '" fill="url(#skSunG)"/>';
-    if (st > .5) o += '<mask id="skMoonM"><rect width="' + W + '" height="' + H + '" fill="#fff"/><circle cx="' + (sx + R * .45).toFixed(1) + '" cy="' + (sy - R * .25).toFixed(1) + '" r="' + (R * .85).toFixed(1) + '" fill="#000"/></mask>'
-      + '<circle cx="' + sx + '" cy="' + sy + '" r="' + R.toFixed(1) + '" fill="' + c[3] + '" mask="url(#skMoonM)"/>';
+    o += '<circle cx="' + sx + '" cy="' + sy + '" r="' + (R * 3.2).toFixed(1) + '" fill="url(#' + id + 'SunG)"/>';
+    if (st > .5) o += '<mask id="' + id + 'MoonM"><rect width="' + W + '" height="' + H + '" fill="#fff"/><circle cx="' + (sx + R * .45).toFixed(1) + '" cy="' + (sy - R * .25).toFixed(1) + '" r="' + (R * .85).toFixed(1) + '" fill="#000"/></mask>'
+      + '<circle cx="' + sx + '" cy="' + sy + '" r="' + R.toFixed(1) + '" fill="' + c[3] + '" mask="url(#' + id + 'MoonM)"/>';
     else o += '<circle cx="' + sx + '" cy="' + sy + '" r="' + R.toFixed(1) + '" fill="' + c[3] + '"/>';
     o += '<path d="' + P.far + '" fill="' + c[4] + '"/><path d="' + P.mid + '" fill="' + c[5] + '"/><path d="' + P.mosque + '" fill="' + c[6] + '"/>';
     if (st > .4) o += P.wins.map(q => '<rect x="' + (q[0] - 1.6).toFixed(1) + '" y="' + (q[1] - 2.6).toFixed(1) + '" width="3.2" height="5.2" rx="1.6" fill="#f2c46a" opacity=".9"/>').join("");
@@ -885,7 +885,9 @@
   const SS_TIMES = [["15","١٥ دقيقة"],["30","٣٠ دقيقة"],["45","٤٥ دقيقة"],["60","ساعة"],["-1","آخر السورة"],["0","من غير مؤقت"]];
   const SS_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8a.9.9 0 0 0 1.37.77l10.2-6.4a.9.9 0 0 0 0-1.54L9.37 4.83A.9.9 0 0 0 8 5.6z" fill="currentColor"/></svg>';
   const SS_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.4" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.4" fill="currentColor"/></svg>';
-  const ssHasItem = () => { const t = (($("#shTitle") || {}).textContent || "").trim(); return !!t && t !== "لم يبدأ التشغيل"; };
+  /* opened from the night button, the screen offers the bedtime wird even when another surah is waiting in the player */
+  const ssHasItem = () => { const ss = $("#sleepScreen"), t = (($("#shTitle") || {}).textContent || "").trim();
+    if (ss && ss.dataset.wird === "1" && !ssPlaying()) return false; return !!t && t !== "لم يبدأ التشغيل"; };
   const ssPlaying = () => { const a = $("#audio"), sh = $("#sheet"); return !!(sh && sh.classList.contains("playing")) || !!(a && !a.paused); };
   function ssPaint() {
     const ss = $("#sleepScreen"); if (!ss || ss.hidden) return;
@@ -893,7 +895,9 @@
     ss.querySelector(".ss-title").textContent = has ? $("#shTitle").textContent.trim() : "ورد ما قبل النوم";
     ss.querySelector(".ss-sub").textContent = has ? (($("#shSub") || {}).textContent || "").trim() : "سورة الملك، ثم آخر آيتين من سورة البقرة، ثم الإخلاص والفلق والناس";
     const left = leftText(), pend = ssPending;
-    ss.querySelector(".ss-left").textContent = left || (pend && pend !== "0" ? (SS_TIMES.find(x => x[0] === pend) || [, ""])[1] : "من غير مؤقت");
+    const lf = ss.querySelector(".ss-left");
+    lf.textContent = left || (pend && pend !== "0" ? (SS_TIMES.find(x => x[0] === pend) || [, ""])[1] : "من غير مؤقت");
+    lf.classList.toggle("ss-none", !left && !(pend && pend !== "0"));
     ss.querySelector(".ss-note").textContent = left ? "ويتوقف التشغيل بعدها" : pend && pend !== "0" ? "يبدأ المؤقت مع التشغيل" : "اختر مدة يتوقف بعدها التشغيل";
     const sel = $("#sleepSel"), cur = pend != null && !on ? pend : (sel ? sel.value : "0");
     ss.querySelectorAll("[data-ss]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.ss === cur)));
@@ -922,7 +926,7 @@
         + '<div class="ss-times" role="group" aria-label="مؤقت النوم">' + SS_TIMES.map(([v, l]) => '<button type="button" class="ss-t" data-ss="' + v + '" aria-pressed="false">' + l + '</button>').join("") + '</div>'
         + '<button type="button" class="ss-play"></button><p class="ss-hint">تخفت الشاشة وحدها، والمس أي مكان لإظهار الأزرار</p></div>';
       document.body.appendChild(ss);
-      ss.querySelector(".ss-scene").innerHTML = sceneSVG(400, 760, { c: SKY.night.slice(0, 7), st: 1 }, "ss-near");
+      ss.querySelector(".ss-scene").innerHTML = sceneSVG(400, 760, { c: SKY.night.slice(0, 7), st: 1 }, "ss-near", { id: "ss", sun: [76, 150], R: 20 });
       /* a touch on the dimmed screen only wakes it */
       ss.addEventListener("pointerdown", () => { if (ss.classList.contains("ss-dim")) ssSwallow = Date.now(); ssWake(); }, true);
       ss.addEventListener("keydown", e => { if (e.key === "Escape") { e.stopPropagation(); closeSleepScreen(); return; } ssWake(); }, true);
@@ -940,7 +944,7 @@
           const on = ssPlaying();
           if (on) { const p = $("#shPlay"); if (p) p.click(); }
           else if (ssHasItem()) { const p = $("#shPlay"); if (p) p.click(); }
-          else { const st = $("#sleepTimer"); if (st) st.value = "0"; const w = $("#sleepPlay"); if (w) w.click(); }
+          else { delete ss.dataset.wird; const st = $("#sleepTimer"); if (st) st.value = "0"; const w = $("#sleepPlay"); if (w) w.click(); }
           if (!on && ssPending != null) {
             const v = ssPending; ssPending = null;
             const apply = () => { const sel = $("#sleepSel"); if (sel) { sel.value = v; sel.dispatchEvent(new Event("change", { bubbles:true })); } ssPaint(); };
@@ -953,6 +957,7 @@
       const tt = $("#shTitle"); if (tt) new MutationObserver(ssPaint).observe(tt, { childList:true, characterData:true, subtree:true });
     }
     if (opts.timer != null && !ssPlaying()) ssPending = String(opts.timer);
+    if (opts.wird && !ssPlaying()) ss.dataset.wird = "1"; else delete ss.dataset.wird;
     ss.hidden = false; document.documentElement.classList.add("ss-open");
     ssPaint(); ssWake();
     try { ss.querySelector(".ss-play").focus({ preventScroll:true }); } catch (_) {}
@@ -970,7 +975,7 @@
   document.addEventListener("click", e => {
     const l = e.target.closest && e.target.closest('#hubScene a[href="/quran-before-sleep/"]');
     if (!l || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-    e.preventDefault(); openSleepScreen();
+    e.preventDefault(); openSleepScreen({ wird: true });
   });
 
   function setupTouchFeedback() {

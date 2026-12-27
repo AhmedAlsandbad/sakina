@@ -26,7 +26,7 @@ with sync_playwright() as p:
         ctx = ctx_for(b, th=th); pg = ctx.new_page(); key = "home-" + th
         try:
             pg.goto(base + "/", wait_until="load"); pg.wait_for_timeout(3500)
-            had = pg.evaluate("() => { const l = document.querySelector('#hubScene a[href=\"/quran-before-sleep/\"]'); if (l) { l.click(); return true; } window.sakinaSleepScreen(); return false; }")
+            had = pg.evaluate("() => { const l = document.querySelector('#hubScene a[href=\"/quran-before-sleep/\"]'); if (l) { l.click(); return true; } window.sakinaSleepScreen({ wird: true }); return false; }")
             pg.wait_for_timeout(1200)
             r0 = pg.evaluate(S); res[key] = {"button": had, "open": r0}
             pg.screenshot(path=f"{out}/ss-{key}.png")
