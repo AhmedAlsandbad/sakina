@@ -1,7 +1,7 @@
 {
 "/": {
 "d": "2026-12-27",
-"h": "73e110a4ce497a37"
+"h": "13b9927fc51297e4"
 },
 "about": {
 "d": "2026-12-27",
@@ -9,7 +9,7 @@
 },
 "adhkar": {
 "d": "2026-12-27",
-"h": "d50f3b7b1e62ae9e"
+"h": "fc656a021fdd97cd"
 },
 "adhkar/adhan": {
 "d": "2026-12-27",
@@ -90,6 +90,10 @@
 "adhkar/dua-in-sujud": {
 "d": "2026-12-27",
 "h": "312a03fa6bda3227"
+},
+"adhkar/dua-surrender-overthinking": {
+"d": "2026-12-27",
+"h": "89b4a05c1df1f342"
 },
 "adhkar/dua-when-difficult": {
 "d": "2026-12-27",
@@ -217,7 +221,7 @@
 },
 "en/adhkar": {
 "d": "2026-12-27",
-"h": "1b1fb2f55d487201"
+"h": "4b6f8f0453213415"
 },
 "en/adhkar/adhan": {
 "d": "2026-12-27",
@@ -294,6 +298,10 @@
 "en/adhkar/dua-in-sujud": {
 "d": "2026-12-27",
 "h": "8a9a15c54046617e"
+},
+"en/adhkar/dua-surrender-overthinking": {
+"d": "2026-12-27",
+"h": "ca52de384e94757a"
 },
 "en/adhkar/dua-when-difficult": {
 "d": "2026-12-27",
@@ -1693,7 +1701,7 @@
 },
 "en/sitemap": {
 "d": "2026-12-27",
-"h": "d2a37c1c7ed7042b"
+"h": "00a21dfaf88fab1a"
 },
 "en/sources": {
 "d": "2026-12-27",

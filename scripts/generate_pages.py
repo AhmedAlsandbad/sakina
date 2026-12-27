@@ -233,6 +233,12 @@ def render_adhkar_texts(content: dict, slug: str) -> str:
             'rel="noopener noreferrer">sunnah.com</a> كما هو دون تغيير، والعدد كما ورد في الحديث فقط؛ '
             'والنص في انتظار مراجعة أهل العلم. '
             'راجع <a href="/terms/">شروط الاستخدام</a> و<a href="/sources/">المصادر</a>.</p>')
+    elif cat.get("source_kind") == "composite":
+        out.append(
+            '<p class="muted">هذا الدعاء مركّب من مقاطع من مصادر مختلفة، وليس نصًّا واحدًا '
+            'من كتاب «حصن المسلم» ولا حديثًا واحدًا؛ مصدر كل مقطع مبيّن في سطر المصدر أعلاه، '
+            'وما لم يثبت عن النبي ﷺ لم يُنسب إليه. راجع <a href="/terms/">شروط الاستخدام</a> '
+            'و<a href="/sources/">المصادر</a>.</p>')
     else:
         out.append(
             '<p class="muted">النصوص من كتاب «حصن المسلم من أذكار الكتاب والسنة» '

@@ -126,7 +126,8 @@ def cards(registries: dict) -> dict[str, tuple[str, str, str, str]]:
             )
     for a in registries["adhkar"]:
         title = clean_adhkar(a["name"])
-        eyebrow = ("أدعية من القرآن الكريم" if a["slug"] in ("dua-for-parents", "dua-for-rizq")
+        eyebrow = ("دعاء جامع" if a["slug"] == "dua-surrender-overthinking"
+                   else "أدعية من القرآن الكريم" if a["slug"] in ("dua-for-parents", "dua-for-rizq")
                    else "أذكار من السنة الصحيحة" if a["slug"] in ("dua-for-pain", "rooster-donkey")
                    else "أذكار من حصن المسلم")
         out[f"adhkar/{a['slug']}"] = (
