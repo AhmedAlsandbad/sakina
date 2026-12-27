@@ -2959,6 +2959,11 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
   const root = document.documentElement, btn = $("#readFocus"), top = $("#mxTop"), bot = $("#mxBot"), sheet = $("#mxSheet"), body = $("#mxSheetBody");
   const bar = $("#ayahBar"), range = $("#mxRange"), out = $("#mxRangeOut"), fsBtn = $("#mxFs");
   if (!btn || !top || !bot) return;
+  /* Dec 27 (Mo, index sheet ended mid-screen with empty below on iPhone):
+     Safari traps position:fixed inside animated/transformed ancestors, and
+     these bars live inside #qReading inside the .view section. Portal them
+     to <body> so bottom:0 always means the real screen bottom. */
+  [top, bot, sheet, bar].forEach(el => { if (el && el.parentNode !== document.body) document.body.appendChild(el); });
   let on = false, ui = false, uiT = 0, M = null, sel = null;
   const tools = () => window.sakinaTools || {};
   const data = () => M ? Promise.resolve(M) : new Promise(res => {

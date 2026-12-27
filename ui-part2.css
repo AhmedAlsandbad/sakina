@@ -5198,3 +5198,8 @@ html.read-focus #qReading{position:fixed!important;top:0!important;left:0!import
 html.read-focus .mx-top,html.read-focus .mx-bot{transform:none!important;opacity:1!important;pointer-events:auto!important}
 html.read-focus .mx-bot{bottom:0!important}
 html.read-focus #qReading .mushaf-art{width:min(100%,calc((100svh - 184px)*0.60))!important;height:auto!important;max-height:none!important;margin-inline:auto;display:block}
+
+/* Dec 27 (Mo, index sheet ended mid-screen, empty below): explicit sheet
+   height to the real bottom (svh + safe-area), list flexes and scrolls. */
+html.read-focus .mx-sheet{bottom:0!important;height:min(76svh,640px);height:min(76dvh,640px);max-height:min(76svh,640px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html.read-focus .mx-sheet-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
