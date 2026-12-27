@@ -1,4 +1,4 @@
-"""Player with the home scene (Dec 27, rows 60 and 61, review findings 56 to 61 and 63). At 390x669 (his iPhone in the
+"""Player with the home scene (and the prayer card) (Dec 27, rows 60 and 61, review findings 56 to 61 and 63). At 390x669 (his iPhone in the
 in-app browser), 393x852 and 1280x800, Paper and Night, at five hours: the scene's sky behind the photo, the photo, names,
 progress, controls and the three main tools fit without scrolling, «المزيد» opens the rest, the timer chips read in whole
 words with «من غير مؤقت», the heart sits in the top bar (outline when off), the radio's controls do not move while it
