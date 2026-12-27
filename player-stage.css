@@ -283,3 +283,37 @@ html.stg-open .dock,html.stg-open .dock-toggle,html.stg-open .tabs-bottom{displa
 .stg[data-mode="page"].stg-clean .stg-foot{padding-top:6px;gap:4px}
 .stg[data-mode="page"].stg-clean .stg-play{width:54px;height:54px}
 .stg[data-mode="page"].stg-clean .stg-ctrl{gap:22px}
+
+/* Dec 27 v4 (Mo's 16:55 screenshot: page cropped at ~67%, no bottom options,
+   dead patterned space below — on the live build). Root causes found:
+   (1) JS sized the stage from visualViewport.height/offsetTop; on iOS Safari
+   those values are stale/wrong while its bars animate, so the frame could be
+   taller than the visible area and the footer fell below it. CSS svh is the
+   bars-visible height by definition — use it alone, no JS inline sizing.
+   (2) The height chain frame>body>page>paper relied on flex alone while
+   site-wide rules target the same elements (.stg-body is a <main>: min-height
+   60vh and a handoff padding-bottom). Pin every link explicitly so the
+   paper always fills the body and the options always sit under it. */
+.stg{height:100vh;height:100svh}
+.stg-frame{height:100%}
+.stg[data-mode="page"] .stg-body{flex:1 1 0;min-height:0!important;padding:0!important}
+.stg[data-mode="page"] .stg-page{height:100%;min-height:0}
+.stg[data-mode="page"] .stg-paper{height:100%;min-height:0;max-height:100%}
+.stg[data-mode="page"] .stg-pbox{flex:1 1 0;min-height:0}
+.stg[data-mode="page"] .stg-pfoot{flex:none}
+.stg[data-mode="page"].stg-clean .stg-foot{flex:none;position:relative;z-index:2}
+
+/* Hill-climbing result (Dec 27, scored at 440x700 + 440x780: fit 30,
+   options visible 20, top space 10, readability 25, touch 15, minus waste):
+   baseline 93.7 -> compact foot 94.3 -> line-height 1.95 95.1 ->
+   44px page-nav/skip targets 97.1 -> line-height 2.0 97.8 -> wider side
+   padding 97.8 (plateau; adopted for calmer margins). */
+.stg[data-mode="page"].stg-clean .stg-play{width:48px;height:48px}
+.stg[data-mode="page"].stg-clean .stg-foot{padding:4px 16px calc(6px + env(safe-area-inset-bottom));gap:2px}
+.stg[data-mode="page"].stg-clean .stg-pbox{padding:6px 16px 2px}
+.stg[data-mode="page"].stg-clean .stg-ptext{line-height:2}
+.stg[data-mode="page"].stg-clean .stg-pfoot{min-height:44px}
+.stg[data-mode="page"].stg-clean .stg-sban{margin:.1em 0 .2em;line-height:1.65}
+.stg[data-mode="page"].stg-clean .stg-times{font-size:.72rem}
+.stg[data-mode="page"].stg-clean .stg-pnav{width:44px;height:44px}
+.stg[data-mode="page"].stg-clean .stg-skip{width:44px;height:44px}

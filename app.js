@@ -22,7 +22,7 @@
   function loadRuntime() {
     if (window.__sakinaPwaLoader || document.querySelector('script[data-sakina-runtime-loader]')) return;
     var s = document.createElement("script");
-    s.src = "/app-loader.js?v=10f50e45";
+    s.src = "/app-loader.js?v=302c0563";
     s.async = false;
     s.dataset.sakinaRuntimeLoader = "1";
     document.head.appendChild(s);
@@ -44,7 +44,11 @@
     setTimeout(run, 1500);
   }
 
-  afterFirstPaint(function () { appendScript("/app-core.js?v=b8488a50", "app-core", loadRuntime); });
+<<<<<<< HEAD
+  afterFirstPaint(function () { appendScript("/app-core.js?v=12d1e982", "app-core", loadRuntime); });
+=======
+  afterFirstPaint(function () { appendScript("/app-core.js?v=12d1e982", "app-core", loadRuntime); });
+>>>>>>> origin/main
 })();
 
 /* Sadaqa share loop: share Sakina as sadaqa jariya (native share, clipboard fallback). */

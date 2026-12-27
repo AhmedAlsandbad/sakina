@@ -283,7 +283,6 @@
        frame, so also refit on visualViewport changes and rotation. */
     if (window.visualViewport) {
       visualViewport.addEventListener("resize", function () { if (open) refit(); });
-      visualViewport.addEventListener("scroll", function () { if (open) sizeFrame(); });
     }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (open) refit(); });
     window.addEventListener("orientationchange", function () { if (open) setTimeout(refit, 120); });
@@ -877,21 +876,13 @@
     stage.classList.toggle("stg-paused", !playing);
   }
 
-  /* Dec 27 v3 (Mo: still cropped on his iPhone): do not trust svh/dvh on
-     iOS Safari — size the stage from the visual viewport itself, which is
-     exactly the area between Safari's bars, and follow its offset. */
-  function sizeFrame() {
-    if (!open || !stage) return;
-    var vv = window.visualViewport;
-    if (!vv) return;
-    stage.style.top = vv.offsetTop + "px";
-    stage.style.bottom = "auto";
-    stage.style.height = vv.height + "px";
-    frame.style.height = vv.height + "px";
-  }
+  /* Dec 27 v4: sizing is CSS-only (100svh on .stg, height:100% chain in
+     player-stage.css). The v3 visualViewport inline sizing was itself the
+     iOS failure: vv.height/offsetTop go stale while Safari's bars animate,
+     leaving the frame taller than the visible area with the bottom options
+     below it (Mo's 16:55 screenshot). refit only re-fits the page font. */
   function refit() {
     if (!open) return;
-    sizeFrame();
     if (cfg.mode === "verse") { fitVerse(); verseGlide(audio.currentTime * 1000); }
     else fitPage();
   }
