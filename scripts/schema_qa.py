@@ -135,7 +135,11 @@ def main() -> int:
         if path.parent == ROOT and VERIFY_RE.match(path.name):
             continue
         html = path.read_text(encoding="utf-8", errors="replace")
-        if re.search(r'<meta\s+[^>]*name=["\']robots["\'][^>]*content=["\'][^"\']*noindex', html, re.I):
+        # Both attribute orders: 404.html writes content before name, and
+        # counting it as indexable skewed the reported page total.
+        if re.search(r'<meta\s+[^>]*name=["\']robots["\'][^>]*content=["\'][^"\']*noindex'
+                     r'|<meta\s+[^>]*content=["\'][^"\']*noindex[^"\']*["\'][^>]*name=["\']robots["\']',
+                     html, re.I):
             continue
 
         checked += 1

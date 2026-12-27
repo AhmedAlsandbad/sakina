@@ -1024,6 +1024,11 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
         head += [f'<link rel="alternate" hreflang="ar" href="{esc(ar_url)}">',
                  f'<link rel="alternate" hreflang="en" href="{esc(en_url)}">',
                  f'<link rel="alternate" hreflang="x-default" href="{esc(ar_url)}">']
+    else:
+        # Arabic-only page (no EN twin yet): still self-declare ar +
+        # x-default so the locale signal is explicit instead of absent.
+        head += [f'<link rel="alternate" hreflang="ar" href="{esc(ar_url)}">',
+                 f'<link rel="alternate" hreflang="x-default" href="{esc(ar_url)}">']
     # og:type/og:title are required by the Open Graph protocol; fall back to
     # website/<title> rather than omitting them (66 pages shipped without
     # og:type and 40 without og:title before the Phase A sweep).
@@ -1215,6 +1220,10 @@ def render_sitemap(data: dict, en: list[dict] = ()) -> str:
             alts = (f'<xhtml:link rel="alternate" hreflang="ar" href="{ar}"/>'
                     f'<xhtml:link rel="alternate" hreflang="en" href="{en_url}"/>'
                     f'<xhtml:link rel="alternate" hreflang="x-default" href="{ar}"/>')
+        elif "/en/" not in url:
+            # Arabic-only page: mirror the in-page ar + x-default self tags.
+            alts = (f'<xhtml:link rel="alternate" hreflang="ar" href="{url}"/>'
+                    f'<xhtml:link rel="alternate" hreflang="x-default" href="{url}"/>')
         lines.append(f"<url><loc>{url}</loc><lastmod>{entry['lastmod']}</lastmod>"
                      f"{priority}{alts}</url>")
     lines.append("</urlset>")

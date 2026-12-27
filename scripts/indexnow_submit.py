@@ -54,16 +54,28 @@ def changed_urls(before: str, sha: str) -> list[str]:
         files = []
     if "sitemap.xml" in files or not files:
         return sitemap_urls((ROOT / "sitemap.xml").read_text(encoding="utf-8"))
+    # Never submit noindex utility/preview/verification pages to IndexNow:
+    # asking engines to index /sakina-v2.html or /offline.html contradicts
+    # their noindex. Shared shell assets map to the homepage as the
+    # representative URL (a full-sitemap submit happens when sitemap.xml
+    # itself changes, which any generated-page change causes).
+    noindex_pages = {"404.html", "offline.html", "sakina-v2.html"}
+    shared_assets = {"app.js", "app-core.js", "app-loader.js", "data.js",
+                     "seo.js", "seo-core.js", "analytics.js", "appearance.js",
+                     "app.bundle.css", "seo.bundle.css", "ui-part2.css",
+                     "fonts.css", "sw.js", "manifest.webmanifest",
+                     "robots.txt", "llms.txt"}
     urls = set()
     for p in files:
+        if p in noindex_pages or re.fullmatch(r"google[a-z0-9_-]+\.html", p, re.I):
+            continue
         if p == "index.html":
             urls.add(SITE + "/")
         elif p.endswith("/index.html"):
             urls.add(SITE + "/" + p[: -len("index.html")])
-        elif p.endswith(".html") and p != "404.html":
+        elif p.endswith(".html"):
             urls.add(SITE + "/" + p)
-        elif p in {"app.js", "data.js", "styles.css", "sw.js",
-                   "manifest.webmanifest", "robots.txt", "llms.txt"}:
+        elif p in shared_assets:
             urls.add(SITE + "/")
     return sorted(urls) or [SITE + "/"]
 
