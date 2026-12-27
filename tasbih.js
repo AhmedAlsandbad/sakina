@@ -90,7 +90,7 @@
         TARGETS.map(t => '<button type="button" class="tb-chip" data-t="' + t + '">' + (t ? num(t) : L("بلا حد", "Open")) + "</button>").join("") +
       "</div>" +
       '<div class="tb-row">' +
-        '<button type="button" class="tb-chip" id="tbSeq">' + L("تسبيح ما بعد الصلاة ٣٣·٣٣·٣٣", "After-prayer tasbih 33·33·33") + "</button>" +
+        '<button type="button" class="tb-chip" id="tbSeq">' + L("تسبيح ما بعد الصلاة ٣٣ ثم ٣٣ ثم ٣٣", "After-prayer tasbih 33·33·33") + "</button>" +
         '<button type="button" class="tb-chip" id="tbUndo">' + L("تراجع", "Undo") + "</button>" +
         '<button type="button" class="tb-chip" id="tbReset">' + L("تصفير", "Reset") + "</button>" +
         '<button type="button" class="tb-chip" id="tbVib" aria-pressed="true">' + L("الاهتزاز", "Vibration") + "</button>" +

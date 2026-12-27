@@ -2816,11 +2816,11 @@ html .fsn-strip .fsn-done svg{width:24px;height:24px}
 /* Dec 25 site pass (his ask: check every page with the skills). Content pages, prayer section.
    City tiles: the city's name alone, three to a row; the full phrase stays for screen readers and search.
    Next prayer: one quiet mark (ink frame + gold name), no gold glow, same language as the home timeline. */
-main.seo .grid:has(>a.card[href^="/prayer-times/"]){grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
-main.seo .grid>a.card[href^="/prayer-times/"]{min-height:56px!important;padding:12px 8px!important;align-items:center!important;justify-content:center;text-align:center}
-main.seo .grid>a.card[href^="/prayer-times/"]::before,main.seo .grid>a.card[href^="/prayer-times/"]::after{display:none!important}
-main.seo .grid>a.card[href^="/prayer-times/"] b{font-size:.95rem;font-weight:600;line-height:1.35}
-@media (max-width:359px){main.seo .grid:has(>a.card[href^="/prayer-times/"]){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+main.seo .grid:has(>a.card[href^="/prayer-times/"]:not([href="/prayer-times/"])){grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+main.seo .grid>a.card[href^="/prayer-times/"]:not([href="/prayer-times/"]){min-height:56px!important;padding:12px 8px!important;align-items:center!important;justify-content:center;text-align:center}
+main.seo .grid>a.card[href^="/prayer-times/"]:not([href="/prayer-times/"])::before,main.seo .grid>a.card[href^="/prayer-times/"]:not([href="/prayer-times/"])::after{display:none!important}
+main.seo .grid>a.card[href^="/prayer-times/"]:not([href="/prayer-times/"]) b{font-size:.95rem;font-weight:600;line-height:1.35}
+@media (max-width:359px){main.seo .grid:has(>a.card[href^="/prayer-times/"]:not([href="/prayer-times/"])){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 main.seo .time.next{box-shadow:none!important;border:1.5px solid color-mix(in srgb,var(--ink) 55%,transparent)!important;background:var(--panel)!important}
 main.seo .time.next::after{display:none!important;animation:none!important}
 main.seo .time.next b,main.seo .time.next span:first-child{color:var(--gold)!important}
@@ -3316,11 +3316,11 @@ html .seo-head:has(.surah-cta) p a.chip[href^="/mushaf/"]::after{content:" ‹"}
 html[data-motion="reduce"] .seo-head:has(.surah-cta) h1::after{animation:none}
 html[data-theme="dark"] .seo-head:has(.surah-cta) p a.chip[href^="/mushaf/"]{color:#e8c37a}
 /* Prayer-times city index: a quiet list of names on hairlines, not a wall of raised tiles */
-html .seo-content .grid:has(> a.card[href^="/prayer-times/"]){gap:8px}
-html .seo-content .grid > a.card[href^="/prayer-times/"]{min-height:48px;padding:8px 16px;background:transparent;box-shadow:none;
+html .seo-content .grid:has(> a.card[href^="/prayer-times/"]:not([href="/prayer-times/"])){gap:8px}
+html .seo-content .grid > a.card[href^="/prayer-times/"]:not([href="/prayer-times/"]){min-height:48px;padding:8px 16px;background:transparent;box-shadow:none;
   border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:12px;transition:border-color .2s cubic-bezier(.33,1,.68,1),background-color .2s cubic-bezier(.33,1,.68,1),transform .12s cubic-bezier(.33,1,.68,1)}
-html .seo-content .grid > a.card[href^="/prayer-times/"] b{font-weight:600}
-html .seo-content .grid > a.card[href^="/prayer-times/"]:hover{border-color:color-mix(in srgb,var(--gold) 60%,transparent);background:color-mix(in srgb,var(--gold) 6%,transparent)}
+html .seo-content .grid > a.card[href^="/prayer-times/"]:not([href="/prayer-times/"]) b{font-weight:600}
+html .seo-content .grid > a.card[href^="/prayer-times/"]:not([href="/prayer-times/"]):hover{border-color:color-mix(in srgb,var(--gold) 60%,transparent);background:color-mix(in srgb,var(--gold) 6%,transparent)}
 html .seo-content .grid > a.card[href^="/prayer-times/"]:active{transform:scale(.98)}
 
 /* Life in the sky (Dec 25): branch and bird, adhan lantern, windows, mist, Ramadan fanous.
@@ -4940,6 +4940,11 @@ html body .qdays-card .qd-tree{display:block;margin-top:4px;font-size:.75rem;lin
 .sc-land .ln-path .pa-way{fill:color-mix(in srgb,var(--h2) 28%,#f4e4bd)!important;opacity:1!important}
 .scene.is-night .sc-land .ln-path .pa-way{opacity:.6!important}
 .sc-land .ln-lamp .lp-lamp{fill:color-mix(in srgb,var(--h3) 30%,#d9b36a)}
+/* Dec 27 (design review finding 39): «ليه سكينة؟» and the site intro close the home tab only; other tabs end with their own content */
+body[data-active-view]:not([data-active-view="radio"]) main>:is(.why-sakina,.brand-intro){display:none!important}
+/* Dec 27 (design review finding 55): at 200% text on a phone the page is about 195px wide; the five tabs keep their
+   icons and their names stay for screen readers, so the labels never run into each other */
+@media (max-width:300px){html body .tabs-bottom a{font-size:0!important;gap:0!important}html body .tabs-bottom a svg{width:26px!important;height:26px!important}}
 /* Dec 27, rows 60 and 61 with review findings 56 to 61 (his ask «حاجات في الموقع شبه اللوحه … نجربه البلاير»): the full
    player takes the home scene's sky and hills for the hour behind the photo, everything sits on one centred axis, three
    tools in use order with «المزيد» for the rest, and photo, names, progress, controls and timer fit one phone screen. */
@@ -5030,7 +5035,124 @@ html.ss-open,html.ss-open body{overflow:hidden}
 .sleep-screen.ss2 .ss-left.ss-none{font-size:1.5rem;font-weight:500;line-height:1.4}
 /* Dec 27 (with the player work): the prayer card's sky takes the home scene's mosque and minaret on its hill, its windows lit after dark */
 html body #v-prayer #pHero .p-ms{position:absolute!important;z-index:-3;inset-inline-end:4%;bottom:calc(17% - 3px);width:clamp(76px,21%,140px);height:auto;pointer-events:none;display:block}
-html body #v-prayer #pHero .p-msb{fill:var(--h3);transition:fill 1.6s ease}
-html body #v-prayer #pHero .p-win rect{fill:var(--sun);opacity:0;transition:opacity 1.6s ease}
-html body #v-prayer #pHero:is([data-sky="night"],[data-sky="dusk"],[data-sky="fajr"],[data-sky="magh"]) .p-win rect{opacity:.9}
+/* (live check) the home scene's mosque colours: light walls and dome, a gold crescent, dark door, windows lit after dark */
+html body #v-prayer #pHero .p-wall{fill:color-mix(in srgb,var(--h2) 58%,#f3e3c0)}
+html body #v-prayer #pHero .p-dome{fill:color-mix(in srgb,var(--h2) 48%,#f6e0a8)}
+html body #v-prayer #pHero .p-fin{fill:#e6c37a}
+html body #v-prayer #pHero .p-door{fill:color-mix(in srgb,var(--h3) 80%,#000)}
+html body #v-prayer #pHero .p-win path{fill:color-mix(in srgb,var(--h3) 80%,#000);transition:fill 1.6s ease}
+html body #v-prayer #pHero:is([data-sky="night"],[data-sky="dusk"],[data-sky="fajr"],[data-sky="magh"]) .p-win path{fill:#f2c46a}
+html body #v-prayer #pHero:is([data-sky="night"],[data-sky="dusk"],[data-sky="fajr"]) :is(.p-wall,.p-dome){filter:brightness(.82)}
 html body #v-prayer #pHero>:not(.p-sky):not(.p-orb):not(.p-stars):not(.p-ms){position:relative}
+/* (live check) the heart the same size as share beside it */
+html[data-pv] body #sheet.sk2 #shFav.sk-top-fav{width:40px!important;height:40px!important;min-width:40px!important;padding:0!important;box-sizing:border-box}
+html[data-pv] body #sheet.sk2 #shFav.sk-top-fav svg{width:24px!important;height:24px!important}
+html[data-pv] body #sheet.sk2 .sk-share{width:40px!important;height:40px!important;box-sizing:border-box}
+html[data-pv] body #sheet.sk2 .sk-share svg{width:22px!important;height:22px!important}
+/* Dec 27 (design review finding 26): stuck under the header, the adhkar progress is a thin line with the count */
+.stick-sen{display:block;height:1px;margin:0 0 -1px;pointer-events:none}
+html body #v-adhkar #adhContent>.stick-sen{order:1}
+html body #v-adhkar .progress-row.is-stuck{grid-template-areas:"count bar"!important;grid-template-columns:auto 1fr!important;row-gap:0!important;padding:6px 14px!important;border-radius:999px!important}
+html body #v-adhkar .progress-row.is-stuck :is(.pr-acts,#adhResume){display:none!important}
+html body #v-adhkar .progress-row.is-stuck #adhProg{font-size:.8125rem}
+.adhkar-progress.is-stuck{padding:4px 14px;font-size:.8125rem}
+.adhkar-progress.is-stuck .fav-filter{display:none}
+/* Dec 27 (design review finding 28): switches read at a glance: on is filled gold with the knob at the end, off is an empty outline */
+html body .switch span{width:48px;height:28px;background:transparent!important;border:1.5px solid color-mix(in srgb,var(--ink) 38%,transparent)!important}
+html body .switch span::after{top:3px;inset-inline-start:3px;width:19px;height:19px;background:color-mix(in srgb,var(--ink) 38%,transparent)}
+html body .switch input:checked+span{background:var(--gold)!important;border-color:var(--gold)!important}
+html body .switch input:checked+span::after{inset-inline-start:23px;background:#fffaf0}
+html body #rTracks .r-who{margin:4px 2px 8px;font-size:.875rem;color:var(--dim)}
+/* Dec 27 (design review finding 51): at 320 the reminder no longer drops alone; both actions take a full row */
+@media (max-width:359px){html body #seasonCard .sc-acts>.sc-act{flex:1 1 100%!important}}
+/* Dec 27 (design review finding 27): adhkar text without justification holes, the ayah number with its last word,
+   and 16px of air before the source line on the web pages */
+.nw{white-space:nowrap}
+html body #adhList .dhikr .q,html body .seo-content section.box .quran{text-align:start!important;text-wrap:pretty}
+html body .seo-content section.box .quran+.muted,html body .seo-content section.box .quran+p.muted{margin-top:16px!important}
+/* Dec 27 (design review finding 33): the odd nights' number reads on its star in Paper (light on the brown star), Night keeps the dark one */
+html body #rmImsak tr.witr .rm-dn{color:#fffaf0}
+html[data-theme="dark"] body #rmImsak tr.witr .rm-dn{color:#2a1d05}
+@media (prefers-color-scheme:dark){html:not([data-theme]) body #rmImsak tr.witr .rm-dn{color:#2a1d05}}
+/* Dec 27 (design review finding 34): the imsakiya opens on today and the next six days, the whole month one tap away;
+   one city choice for the page; each juz's «افتح» becomes a small book under its square */
+#rmImsak.rm-week:not(.rm-all) tr.rm-far{display:none}
+#rmImsak.rm-one-city .rm-imk-seg{display:none}
+#rmImsak:not(.rm-week) .rm-imk-all{display:none}
+@media print{#rmImsak tr.rm-far{display:table-row!important}}
+.rm-grid .rm-open{font-size:0;color:var(--dim);margin:0 auto}
+.rm-grid .rm-open::before{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z'/%3E%3Cpath d='M12 6.5v13'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z'/%3E%3Cpath d='M12 6.5v13'/%3E%3C/svg%3E") center/contain no-repeat}
+.rm-grid .rm-open:hover{color:var(--gold)}
+/* (finding 27) the dhikr cards keep the same edges as the cards above them */
+html body #v-adhkar #adhList{margin-inline:0!important}
+html body #v-adhkar #adhList .dhikr{padding-inline:16px}
+/* Dec 27 (design review finding 15): edge fades follow the scroll, set by script (fx-s: more toward the start, fx-e: more toward the end) */
+html body :is(.chips,.rec-rail-cards,.calm-rail,.rec-rail,#recFilters){-webkit-mask-image:none!important;mask-image:none!important}
+html[dir="rtl"] body :is(.chips,.rec-rail-cards,.calm-rail,.rec-rail,#recFilters).fx-e{-webkit-mask-image:linear-gradient(to right,transparent,#000 32px)!important;mask-image:linear-gradient(to right,transparent,#000 32px)!important}
+html[dir="rtl"] body :is(.chips,.rec-rail-cards,.calm-rail,.rec-rail,#recFilters).fx-s{-webkit-mask-image:linear-gradient(to left,transparent,#000 32px)!important;mask-image:linear-gradient(to left,transparent,#000 32px)!important}
+html:not([dir="rtl"]) body :is(.chips,.rec-rail-cards,.calm-rail,.rec-rail,#recFilters).fx-e{-webkit-mask-image:linear-gradient(to left,transparent,#000 32px)!important;mask-image:linear-gradient(to left,transparent,#000 32px)!important}
+html:not([dir="rtl"]) body :is(.chips,.rec-rail-cards,.calm-rail,.rec-rail,#recFilters).fx-s{-webkit-mask-image:linear-gradient(to right,transparent,#000 32px)!important;mask-image:linear-gradient(to right,transparent,#000 32px)!important}
+html body :is(.chips,.rec-rail-cards,.calm-rail,.rec-rail,#recFilters).fx-s.fx-e{-webkit-mask-image:linear-gradient(to right,transparent,#000 32px,#000 calc(100% - 32px),transparent)!important;mask-image:linear-gradient(to right,transparent,#000 32px,#000 calc(100% - 32px),transparent)!important}
+/* (finding 16) */
+html body #qPick .list-tools.lt-gone{opacity:0;pointer-events:none;transition:opacity .2s ease}
+/* Dec 27 (design review finding 17): «كل القرّاء» right under the filters, a row with an arrow */
+html body #allRecs{margin:4px 0 16px}
+html body #allRecs::after{content:"";width:10px;height:10px;margin-inline-start:12px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg);opacity:.6;flex:none}
+html[dir="ltr"] body #allRecs::after{transform:rotate(-135deg)}
+html body #allRecs small{margin-inline-start:auto}
+/* Dec 27 (design review finding 18): station tiles are framed cards, so their group has no frame of its own */
+html body #radList .rows{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
+/* (finding 19) */
+html body #qReciter #moshafChips>.chip small{margin-inline-start:6px;opacity:.7;font-size:.78em}
+/* Dec 27 (design review finding 22): previous surah, the surah list and next surah are one joined control; the reciter
+   count belongs to listening, so it hides on the reading tab */
+html body #v-quran.q-reading #recCount{display:none!important}
+html body #qReading .reading-controls{grid-template-columns:44px minmax(0,1fr) 44px auto!important;column-gap:0!important}
+@media (min-width:700px){html body #qReading .reading-controls{grid-template-columns:44px minmax(0,320px) 44px minmax(0,1fr)!important}}
+html body #qReading .reading-controls #readingPrev{grid-column:1!important;border-start-end-radius:0!important;border-end-end-radius:0!important;border-inline-end:0!important}
+html body #qReading .reading-controls #readingSurah{grid-column:2!important;border-radius:0!important;border-inline:1px solid var(--rule)!important;text-align:center;text-align-last:center}
+html body #qReading .reading-controls #readingNext{grid-column:3!important;border-start-start-radius:0!important;border-end-start-radius:0!important;border-inline-start:0!important}
+html body #qReading .reading-controls #readFocus{grid-column:4!important;margin-inline-start:8px}
+html body #qReading .reading-controls :is(#readingPrev,#readingNext):disabled{opacity:.4}
+/* Dec 27 (design review finding 49): the tafsir sheet closes with ×, like the other mushaf sheets */
+html body #tafsirClose{width:44px;min-width:44px;height:44px;padding:0!important;border-radius:50%!important;display:inline-grid;place-items:center}
+/* Dec 27 (design review finding 44): neighbours of the chosen station stay smaller but never look switched off */
+html body #stations>.station-fav:not(.focus){opacity:.94!important;filter:none!important}
+/* Dec 27 (design review finding 50): the reading tab's page has one cover and the drawn page, not three or four frames;
+   the page itself keeps its size */
+html body #qReading .mushaf-page::before{display:none!important}
+html body #qReading .reading-layout,html body #qReading .mushaf-art-host{background:transparent!important;border:0!important;box-shadow:none!important}
+html body #qReading>.hint{margin-bottom:8px}
+/* Dec 27 (design review findings 35, 36, 45): app tabs share the header's width; the prayer sky card spans the tiles with
+   16px above and below; on desktop the home search and the cards under it keep the hero's edges */
+html body #v-prayer,html body #v-adhkar{max-width:none!important}
+@media (min-width:760px){
+  html body #v-prayer #pHero{max-width:none!important;width:auto!important;margin:16px 0!important}
+  html body #v-radio>.hub-find,html body #v-radio>.hub-find #hubSearch{width:100%!important;max-width:none!important;margin-inline:0!important;justify-self:stretch!important;box-sizing:border-box}
+  html body #v-radio>#hubYou{margin-inline:0!important}
+}
+/* (finding 42) the English dial reads Latin digits */
+html[lang="en"] #tuner:has(.tuner-names) .tuner-scale{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%222100%22%20height%3D%2240%22%20viewBox%3D%220%200%202100%2040%22%3E%3Cdefs%3E%3Cpattern%20id%3D%22m%22%20width%3D%2210%22%20height%3D%2240%22%20patternUnits%3D%22userSpaceOnUse%22%20x%3D%2250%22%3E%3Cline%20x1%3D%22.4%22%20y1%3D%226%22%20x2%3D%22.4%22%20y2%3D%2210%22%20stroke%3D%22%232b2a22%22%20stroke-width%3D%22.8%22%20opacity%3D%22.55%22%2F%3E%3C%2Fpattern%3E%3Cpattern%20id%3D%22h%22%20width%3D%2250%22%20height%3D%2240%22%20patternUnits%3D%22userSpaceOnUse%22%20x%3D%2250%22%3E%3Cline%20x1%3D%22.55%22%20y1%3D%224%22%20x2%3D%22.55%22%20y2%3D%2212%22%20stroke%3D%22%232b2a22%22%20stroke-width%3D%221.1%22%20opacity%3D%22.85%22%2F%3E%3C%2Fpattern%3E%3Cpattern%20id%3D%22M%22%20width%3D%22100%22%20height%3D%2240%22%20patternUnits%3D%22userSpaceOnUse%22%20x%3D%2250%22%3E%3Cline%20x1%3D%22.8%22%20y1%3D%222%22%20x2%3D%22.8%22%20y2%3D%2216%22%20stroke%3D%22%232b2a22%22%20stroke-width%3D%221.6%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20x%3D%2250%22%20width%3D%222001%22%20height%3D%2240%22%20fill%3D%22url%28%23m%29%22%2F%3E%3Crect%20x%3D%2250%22%20width%3D%222001%22%20height%3D%2240%22%20fill%3D%22url%28%23h%29%22%2F%3E%3Crect%20x%3D%2250%22%20width%3D%222001%22%20height%3D%2240%22%20fill%3D%22url%28%23M%29%22%2F%3E%3Cg%20fill%3D%22%232b2a22%22%20font-family%3D%22Readex%20Pro%2CTahoma%2Csans-serif%22%20font-size%3D%2210%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%3E%3Ctext%20x%3D%2250%22%20y%3D%2229%22%3E88%3C%2Ftext%3E%3Ctext%20x%3D%22150%22%20y%3D%2229%22%3E89%3C%2Ftext%3E%3Ctext%20x%3D%22250%22%20y%3D%2229%22%3E90%3C%2Ftext%3E%3Ctext%20x%3D%22350%22%20y%3D%2229%22%3E91%3C%2Ftext%3E%3Ctext%20x%3D%22450%22%20y%3D%2229%22%3E92%3C%2Ftext%3E%3Ctext%20x%3D%22550%22%20y%3D%2229%22%3E93%3C%2Ftext%3E%3Ctext%20x%3D%22650%22%20y%3D%2229%22%3E94%3C%2Ftext%3E%3Ctext%20x%3D%22750%22%20y%3D%2229%22%3E95%3C%2Ftext%3E%3Ctext%20x%3D%22850%22%20y%3D%2229%22%3E96%3C%2Ftext%3E%3Ctext%20x%3D%22950%22%20y%3D%2229%22%3E97%3C%2Ftext%3E%3Ctext%20x%3D%221050%22%20y%3D%2229%22%3E98%3C%2Ftext%3E%3Ctext%20x%3D%221150%22%20y%3D%2229%22%3E99%3C%2Ftext%3E%3Ctext%20x%3D%221250%22%20y%3D%2229%22%3E100%3C%2Ftext%3E%3Ctext%20x%3D%221350%22%20y%3D%2229%22%3E101%3C%2Ftext%3E%3Ctext%20x%3D%221450%22%20y%3D%2229%22%3E102%3C%2Ftext%3E%3Ctext%20x%3D%221550%22%20y%3D%2229%22%3E103%3C%2Ftext%3E%3Ctext%20x%3D%221650%22%20y%3D%2229%22%3E104%3C%2Ftext%3E%3Ctext%20x%3D%221750%22%20y%3D%2229%22%3E105%3C%2Ftext%3E%3Ctext%20x%3D%221850%22%20y%3D%2229%22%3E106%3C%2Ftext%3E%3Ctext%20x%3D%221950%22%20y%3D%2229%22%3E107%3C%2Ftext%3E%3Ctext%20x%3D%222050%22%20y%3D%2229%22%3E108%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E")!important}
+:root[lang="en"]:not([data-theme="light"]) #tuner:has(.tuner-names) .tuner-scale{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%222100%22%20height%3D%2240%22%20viewBox%3D%220%200%202100%2040%22%3E%3Cdefs%3E%3Cpattern%20id%3D%22m%22%20width%3D%2210%22%20height%3D%2240%22%20patternUnits%3D%22userSpaceOnUse%22%20x%3D%2250%22%3E%3Cline%20x1%3D%22.4%22%20y1%3D%226%22%20x2%3D%22.4%22%20y2%3D%2210%22%20stroke%3D%22%23e9dcb8%22%20stroke-width%3D%22.8%22%20opacity%3D%22.55%22%2F%3E%3C%2Fpattern%3E%3Cpattern%20id%3D%22h%22%20width%3D%2250%22%20height%3D%2240%22%20patternUnits%3D%22userSpaceOnUse%22%20x%3D%2250%22%3E%3Cline%20x1%3D%22.55%22%20y1%3D%224%22%20x2%3D%22.55%22%20y2%3D%2212%22%20stroke%3D%22%23e9dcb8%22%20stroke-width%3D%221.1%22%20opacity%3D%22.85%22%2F%3E%3C%2Fpattern%3E%3Cpattern%20id%3D%22M%22%20width%3D%22100%22%20height%3D%2240%22%20patternUnits%3D%22userSpaceOnUse%22%20x%3D%2250%22%3E%3Cline%20x1%3D%22.8%22%20y1%3D%222%22%20x2%3D%22.8%22%20y2%3D%2216%22%20stroke%3D%22%23e9dcb8%22%20stroke-width%3D%221.6%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20x%3D%2250%22%20width%3D%222001%22%20height%3D%2240%22%20fill%3D%22url%28%23m%29%22%2F%3E%3Crect%20x%3D%2250%22%20width%3D%222001%22%20height%3D%2240%22%20fill%3D%22url%28%23h%29%22%2F%3E%3Crect%20x%3D%2250%22%20width%3D%222001%22%20height%3D%2240%22%20fill%3D%22url%28%23M%29%22%2F%3E%3Cg%20fill%3D%22%23e9dcb8%22%20font-family%3D%22Readex%20Pro%2CTahoma%2Csans-serif%22%20font-size%3D%2210%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%3E%3Ctext%20x%3D%2250%22%20y%3D%2229%22%3E88%3C%2Ftext%3E%3Ctext%20x%3D%22150%22%20y%3D%2229%22%3E89%3C%2Ftext%3E%3Ctext%20x%3D%22250%22%20y%3D%2229%22%3E90%3C%2Ftext%3E%3Ctext%20x%3D%22350%22%20y%3D%2229%22%3E91%3C%2Ftext%3E%3Ctext%20x%3D%22450%22%20y%3D%2229%22%3E92%3C%2Ftext%3E%3Ctext%20x%3D%22550%22%20y%3D%2229%22%3E93%3C%2Ftext%3E%3Ctext%20x%3D%22650%22%20y%3D%2229%22%3E94%3C%2Ftext%3E%3Ctext%20x%3D%22750%22%20y%3D%2229%22%3E95%3C%2Ftext%3E%3Ctext%20x%3D%22850%22%20y%3D%2229%22%3E96%3C%2Ftext%3E%3Ctext%20x%3D%22950%22%20y%3D%2229%22%3E97%3C%2Ftext%3E%3Ctext%20x%3D%221050%22%20y%3D%2229%22%3E98%3C%2Ftext%3E%3Ctext%20x%3D%221150%22%20y%3D%2229%22%3E99%3C%2Ftext%3E%3Ctext%20x%3D%221250%22%20y%3D%2229%22%3E100%3C%2Ftext%3E%3Ctext%20x%3D%221350%22%20y%3D%2229%22%3E101%3C%2Ftext%3E%3Ctext%20x%3D%221450%22%20y%3D%2229%22%3E102%3C%2Ftext%3E%3Ctext%20x%3D%221550%22%20y%3D%2229%22%3E103%3C%2Ftext%3E%3Ctext%20x%3D%221650%22%20y%3D%2229%22%3E104%3C%2Ftext%3E%3Ctext%20x%3D%221750%22%20y%3D%2229%22%3E105%3C%2Ftext%3E%3Ctext%20x%3D%221850%22%20y%3D%2229%22%3E106%3C%2Ftext%3E%3Ctext%20x%3D%221950%22%20y%3D%2229%22%3E107%3C%2Ftext%3E%3Ctext%20x%3D%222050%22%20y%3D%2229%22%3E108%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E")!important}
+@media (prefers-color-scheme:light){:root[lang="en"]:not([data-theme]) #tuner:has(.tuner-names) .tuner-scale{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%222100%22%20height%3D%2240%22%20viewBox%3D%220%200%202100%2040%22%3E%3Cdefs%3E%3Cpattern%20id%3D%22m%22%20width%3D%2210%22%20height%3D%2240%22%20patternUnits%3D%22userSpaceOnUse%22%20x%3D%2250%22%3E%3Cline%20x1%3D%22.4%22%20y1%3D%226%22%20x2%3D%22.4%22%20y2%3D%2210%22%20stroke%3D%22%232b2a22%22%20stroke-width%3D%22.8%22%20opacity%3D%22.55%22%2F%3E%3C%2Fpattern%3E%3Cpattern%20id%3D%22h%22%20width%3D%2250%22%20height%3D%2240%22%20patternUnits%3D%22userSpaceOnUse%22%20x%3D%2250%22%3E%3Cline%20x1%3D%22.55%22%20y1%3D%224%22%20x2%3D%22.55%22%20y2%3D%2212%22%20stroke%3D%22%232b2a22%22%20stroke-width%3D%221.1%22%20opacity%3D%22.85%22%2F%3E%3C%2Fpattern%3E%3Cpattern%20id%3D%22M%22%20width%3D%22100%22%20height%3D%2240%22%20patternUnits%3D%22userSpaceOnUse%22%20x%3D%2250%22%3E%3Cline%20x1%3D%22.8%22%20y1%3D%222%22%20x2%3D%22.8%22%20y2%3D%2216%22%20stroke%3D%22%232b2a22%22%20stroke-width%3D%221.6%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20x%3D%2250%22%20width%3D%222001%22%20height%3D%2240%22%20fill%3D%22url%28%23m%29%22%2F%3E%3Crect%20x%3D%2250%22%20width%3D%222001%22%20height%3D%2240%22%20fill%3D%22url%28%23h%29%22%2F%3E%3Crect%20x%3D%2250%22%20width%3D%222001%22%20height%3D%2240%22%20fill%3D%22url%28%23M%29%22%2F%3E%3Cg%20fill%3D%22%232b2a22%22%20font-family%3D%22Readex%20Pro%2CTahoma%2Csans-serif%22%20font-size%3D%2210%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%3E%3Ctext%20x%3D%2250%22%20y%3D%2229%22%3E88%3C%2Ftext%3E%3Ctext%20x%3D%22150%22%20y%3D%2229%22%3E89%3C%2Ftext%3E%3Ctext%20x%3D%22250%22%20y%3D%2229%22%3E90%3C%2Ftext%3E%3Ctext%20x%3D%22350%22%20y%3D%2229%22%3E91%3C%2Ftext%3E%3Ctext%20x%3D%22450%22%20y%3D%2229%22%3E92%3C%2Ftext%3E%3Ctext%20x%3D%22550%22%20y%3D%2229%22%3E93%3C%2Ftext%3E%3Ctext%20x%3D%22650%22%20y%3D%2229%22%3E94%3C%2Ftext%3E%3Ctext%20x%3D%22750%22%20y%3D%2229%22%3E95%3C%2Ftext%3E%3Ctext%20x%3D%22850%22%20y%3D%2229%22%3E96%3C%2Ftext%3E%3Ctext%20x%3D%22950%22%20y%3D%2229%22%3E97%3C%2Ftext%3E%3Ctext%20x%3D%221050%22%20y%3D%2229%22%3E98%3C%2Ftext%3E%3Ctext%20x%3D%221150%22%20y%3D%2229%22%3E99%3C%2Ftext%3E%3Ctext%20x%3D%221250%22%20y%3D%2229%22%3E100%3C%2Ftext%3E%3Ctext%20x%3D%221350%22%20y%3D%2229%22%3E101%3C%2Ftext%3E%3Ctext%20x%3D%221450%22%20y%3D%2229%22%3E102%3C%2Ftext%3E%3Ctext%20x%3D%221550%22%20y%3D%2229%22%3E103%3C%2Ftext%3E%3Ctext%20x%3D%221650%22%20y%3D%2229%22%3E104%3C%2Ftext%3E%3Ctext%20x%3D%221750%22%20y%3D%2229%22%3E105%3C%2Ftext%3E%3Ctext%20x%3D%221850%22%20y%3D%2229%22%3E106%3C%2Ftext%3E%3Ctext%20x%3D%221950%22%20y%3D%2229%22%3E107%3C%2Ftext%3E%3Ctext%20x%3D%222050%22%20y%3D%2229%22%3E108%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E")!important}}
+/* Dec 27 (design review finding 41): the English home, one small pass. The swash sits under its own word, the play
+   button's words keep clear of its edge, and headings use one face */
+html:not([dir="rtl"]) body .scene .scene-title em::after{transform-origin:50% 50%!important;left:-6%!important;right:-6%!important;inset-inline:auto}
+html[lang="en"] body .scene .pill{padding-inline:16px 20px!important;gap:8px}
+html[lang="en"] body :is(h2,.sh h2,.group-h,.hub-head h2,.sh-title){font-family:"Readex Pro",var(--f-ui,system-ui),sans-serif!important;font-weight:600!important;letter-spacing:0}
+@media (max-width:560px){html[lang="en"] body .hub-head{flex-wrap:wrap;row-gap:8px}html[lang="en"] body .hub-head h2{white-space:nowrap}}
+/* (row 70) */
+html.air-cap-off body #capsule{display:none!important}
+/* (row 68) a quiet sign from 3 s of loading: the capsule's play button breathes */
+@media (prefers-reduced-motion:no-preference){html[data-slow]:not([data-motion="reduce"]) #capBtn{animation:slowPulse 1.6s ease-in-out infinite}}
+@keyframes slowPulse{50%{opacity:.55}}
+@media (min-width:760px){html body #v-radio>.hub-find{display:block!important;grid-template-columns:none!important}}
+/* Dec 27 (design review finding 38): the scene keeps its lines' room before the clock fills them, so nothing moves on load */
+html body .scene #scNextTx:empty{min-height:1.6em}
+html body .scene .scene-pill{min-height:32px}
+html body .scene #hubDate:empty,html body .scene #hubDate{display:inline-block;min-width:12ch}
+/* (finding 38) the tools keep their room while their script fills them (heights measured at 390 and 1440) */
+html body #tasbihApp:has(>p:only-child){min-height:1180px}
+html body #wirdApp:has(>p:only-child){min-height:460px}
+html body #quizApp:has(>p:only-child){min-height:540px}
+@media (min-width:760px){html body #tasbihApp:has(>p:only-child){min-height:1000px}html body #quizApp:has(>p:only-child){min-height:380px}}

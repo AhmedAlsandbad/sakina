@@ -173,10 +173,22 @@
     found.querySelectorAll("tr.rm-now").forEach(r => { r.classList.remove("rm-now"); r.removeAttribute("aria-current"); });
     const row = found.querySelector(`tr[data-d="${iso}"]`), jump = found.querySelector("[data-today]");
     if (row) { row.classList.add("rm-now"); row.setAttribute("aria-current", "date"); }
+    /* design review finding 34: today and the next six days first, the whole month one tap away («كل الشهر») */
+    const rows = [...found.querySelectorAll("tbody tr")], at = row ? rows.indexOf(row) : (rows[0] && rows[0].dataset.d > iso ? 0 : -1);
+    rows.forEach((r, i) => r.classList.toggle("rm-far", at < 0 ? false : (i < at || i > at + 6)));
+    imsakBox.classList.toggle("rm-week", at >= 0 && rows.length > 7);
     if (jump) { jump.hidden = !row; jump.onclick = e => { e.preventDefault(); if (row) row.scrollIntoView({ block: "center", behavior: (document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches) ? "auto" : "smooth" }); }; }
     return found;
   }
   if (imsakBox) {
+    /* one city choice for the page: the table follows the city picked for today's times */
+    if (picker) imsakBox.classList.add("rm-one-city");
+    const barEl = imsakBox.querySelector(".rm-imk-bar");
+    if (barEl && !imsakBox.querySelector("[data-imk-all]")) {
+      const all = document.createElement("button"); all.type = "button"; all.className = "chip rm-imk-all"; all.setAttribute("data-imk-all", ""); all.setAttribute("aria-expanded", "false");
+      all.textContent = T("كل الشهر", "The whole month"); barEl.insertBefore(all, barEl.firstChild);
+      all.addEventListener("click", () => { const open = !imsakBox.classList.contains("rm-all"); imsakBox.classList.toggle("rm-all", open); all.setAttribute("aria-expanded", String(open)); all.textContent = open ? T("أسبوع فقط", "One week") : T("كل الشهر", "The whole month"); track("ramadan_month", { open }); });
+    }
     imsakBox.addEventListener("click", e => {
       const c = e.target.closest("[data-imk-city]");
       if (c && CITIES[c.dataset.imkCity]) { key = c.dataset.imkCity; store.set("ramadanCity", key); if (picker) picker.value = key; track("ramadan_city", { city: key, from: "imsakiya" }); loadTimes(); return; }

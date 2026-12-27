@@ -63,7 +63,7 @@ def why(ctx: Ctx) -> dict:
             '<a href="/en/radio/sharjah/">Sharjah on 102.7 FM</a>. They broadcast live around the clock and start '
             'with a single tap, the way families used to hear them at home.</p>')
         + box("Calm discovery instead of an endless catalogue",
-              '<p>There are more than 220 reciters, but you reach them through hand-picked shelves: the great '
+              '<p>There are more than 240 reciters, but you reach them through hand-picked shelves: the great '
               'reciters, the early generation of reciters, picks for you, and "Calm voices worth discovering" for '
               'when you want peace before sleep or on the road. You never get lost in a list that goes on '
               'forever.</p>')
@@ -98,7 +98,7 @@ def why(ctx: Ctx) -> dict:
         h1="Why Sakina?",
         intro=("<p>Sakina Quran is a free website with no ads and no account, made as an ongoing charity. It brings "
                "together the heritage live Quran radio stations of Cairo (on air since 1964), Riyadh and Sharjah; "
-               "recitations by more than 220 reciters in the Hafs narration from Asim only; all 604 pages of the "
+               "recitations by more than 240 reciters in the Hafs narration from Asim only; all 604 pages of the "
                "Madinah Mushaf; the surah text in sync with the verse being recited wherever timings exist; calm "
                "discovery shelves such as \"Calm voices worth discovering\"; and the ruqyah, adhkar and prayer "
                "times. You can install it on your home screen as an app (a PWA).</p>"),
@@ -146,7 +146,7 @@ def contact(ctx: Ctx) -> dict:
         h1="Contact us",
         intro=("<p>We are glad to hear your feedback on Sakina Quran: a link that does not work, a missing "
                "recitation or an idea to make the site better. There is no contact form on the site; you can reach "
-               "the site owner through the accounts listed below and at the bottom of every page.</p>"),
+               "the site owner through the accounts listed below.</p>"),
         body=body, trail=[HOME_TRAIL, (None, "Contact us")],
         links=[("/en/", "Sakina Quran"), ("/en/about/", "About Sakina"), ("/en/sources/", "Sources and methodology"),
                ("/en/terms/", "Terms of use"), ("/en/sitemap/", "Site guide")],
@@ -221,8 +221,8 @@ def privacy(ctx: Ctx) -> dict:
               "When you use them, your browser may connect to those providers' servers, and how they handle data is "
               "governed by their own policies.</p>")
         + box("Contact and updates",
-              "<p>For privacy questions, contact the site owner through one of the account links at the bottom of "
-              "the page. This page may be updated when the services or the way they are used change.</p>"
+              "<p>For privacy questions, contact the site owner through one of the account links on the "
+              "<a href=\"/en/contact/\">contact page</a>. This page may be updated when the services or the way they are used change.</p>"
               "<p>Last updated: 22 December 2026.</p>"))
     return make_page(
         ctx, path="en/privacy", alt="privacy",

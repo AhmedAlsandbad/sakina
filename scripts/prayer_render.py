@@ -139,7 +139,8 @@ def apply(data: dict) -> list[str]:
         school_note = "، وتُحسب صلاة العصر بالمذهب الحنفي" if entry.get("school") == 1 else ""
         method_note = (f'<p class="muted">طريقة الحساب: {p["method"]}{school_note}. التاريخ الهجري بتقويم أم القرى. '
                        f'قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي أو أذان المسجد القريب.</p>')
-        body = body[:note.start()] + summary + status + method_note + body[note.end():]
+        # design review finding 32: the times as tiles first, the same times in a sentence under them
+        body = body[:note.start()] + status + summary + method_note + body[note.end():]
         if MONTH_PH in body:  # Makkah and Madinah have no month section
             body = body.replace(MONTH_PH, f'<div id="monthlyTimes" data-month="{dd[3:]}">'
                                           f'{month_table(entry, p["method"], entry.get("school", 0))}</div>', 1)

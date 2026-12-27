@@ -130,6 +130,11 @@
   const row = $("#stations"), dial = $("#tuner");
   if (row && dial) {
     let raf = 0;
+    /* Dec 27 (design review finding 42): the dial carries the station names like the Arabic one, the one in front in red */
+    const names = document.createElement("div"); names.className = "tuner-names"; names.setAttribute("aria-hidden", "true");
+    names.innerHTML = '<span class="tn tn-prev"></span><span class="tn tn-cur"></span><span class="tn tn-next"></span>';
+    dial.appendChild(names);
+    const nameOf = c => { const h = c && c.querySelector("h3"); return h ? h.textContent.trim() : ""; };
     const mark = () => {
       raf = 0;
       const rtl = getComputedStyle(row).direction === "rtl";
@@ -138,6 +143,10 @@
       let best = null, bd = 1e9;
       Array.prototype.forEach.call(row.children, c => { const b = c.getBoundingClientRect(), d = Math.abs((rtl ? b.right : b.left) - edge); if (d < bd) { bd = d; best = c; } });
       Array.prototype.forEach.call(row.children, c => c.classList.toggle("focus", c === best));
+      const kids = Array.prototype.filter.call(row.children, c => c.offsetParent !== null), i = kids.indexOf(best);
+      names.querySelector(".tn-prev").textContent = nameOf(kids[i - 1]);
+      names.querySelector(".tn-cur").textContent = nameOf(best);
+      names.querySelector(".tn-next").textContent = nameOf(kids[i + 1]);
       row.querySelectorAll(".st").forEach(b => { if (!b.querySelector(".st-eq")) { const q = document.createElement("span"); q.className = "st-eq"; q.setAttribute("aria-hidden", "true"); q.innerHTML = "<i></i><i></i><i></i><i></i>"; b.appendChild(q); } });
       dial.classList.toggle("live", !!row.querySelector(".st.on"));
     };

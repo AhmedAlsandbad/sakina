@@ -286,6 +286,11 @@ SHARE_ROW_EN = (
     f'<button type="button" class="seo-share-btn" data-share-whatsapp>{WA_ICON}'
     '<span>WhatsApp</span></button></div>')
 
+ADHKAR_DESC_RE = re.compile(r'(<div class="seo-head">.*?</div>)(<p>(?:(?!</p>).)*</p>)(?=<div class="box"><h2>[^<]*(?:مسموعة|audio))', re.S)
+# A page tool right after the page head (tasbih, quiz, weekly wird): the head's intro paragraph moves under the tool.
+REC_SRC_RE = re.compile(r'(<p class="rec-bio-src">(?:(?!</p>).)*</p>)((?:<p>(?:(?!</p>).)*</p>)+)(</div></div>)', re.S)
+TOOL_INTRO_RE = re.compile(r'(<div class="seo-head">(?:(?!</div>).)*?</h1>)(<p>(?:(?!</p>).)*</p>)(</div>)\s*(<div id="\w+App">(?:(?!</div>).)*</div>)', re.S)
+
 # Surah hub pages (/surahs/<slug>/ and /en/surahs/<slug>/): two buttons right
 # under the <h1> so a visitor from search reaches the text or the audio in one
 # tap. «اقرأ السورة» -> #text (seo-core.js opens the collapsed text and scrolls
@@ -430,6 +435,37 @@ def add_quran_find(main_html: str, path: str, en: bool) -> str:
     if en or path != "quran" or "<section><h2>" not in main_html:
         return main_html
     return main_html.replace("<section><h2>", QURAN_FIND[en] + "<section><h2>", 1)
+
+
+REC_PAGES_RE = re.compile(r'<p class="muted" data-reciter-pages>([^<]*)((?:<a href="[^"]+">[^<]*</a>(?: · )?)+)</p>')
+REC_TOP = ["abdulbasit-abdulsamad", "mahmoud-khalil-al-husary", "muhammad-siddiq-al-minshawi", "mishary-rashid-alafasy", "maher-al-muaiqly",
+           "abdulrahman-al-sudais", "saud-al-shuraim", "saad-al-ghamdi", "yasser-al-dosari", "ahmad-al-ajmi"]
+
+
+def reciter_chips(main_html: str, en: bool) -> str:
+    """Design review finding 24: the surah page's reciter links are six chips, then «كل القرّاء» opens the rest
+    (every link stays in the page)."""
+    def sub(m):
+        links = re.findall(r'<a href="([^"]+)">([^<]*)</a>', m.group(2))
+        def rank(l):
+            slug = l[0].strip("/").split("/")[-2] if l[0].count("/") > 3 else ""
+            return REC_TOP.index(slug) if slug in REC_TOP else len(REC_TOP)
+        links = sorted(links, key=rank)
+        chip = lambda l: f'<a class="chip" href="{l[0]}">{l[1]}</a>'
+        top, rest = links[:6], links[6:]
+        out = f'<div class="rec-links" data-reciter-pages><p class="muted">{m.group(1).strip().rstrip(":")}:</p><div class="rec-chips">' + "".join(map(chip, top)) + "</div>"
+        if rest:
+            lbl = f"All reciters ({len(links)})" if en else f"كل القرّاء ({ar_num(len(links))})"
+            out += f'<details class="rec-more"><summary>{lbl}</summary><div class="rec-chips">' + "".join(map(chip, rest)) + "</div></details>"
+        return out + "</div>"
+    main_html = REC_PAGES_RE.sub(sub, main_html, count=1)
+    # one card in the «أشهر القراء» list was written as a sentence; it reads as the name, like the others
+    i = main_html.find('<section class="box" id="listen">')
+    if i >= 0:
+        j = main_html.find("</section>", i)
+        part = re.sub(r'<b>(?:سورة [^<]*? بصوت|Surah [^<]*? by) ([^<]+)</b>', r'<b>\1</b>', main_html[i:j])
+        main_html = main_html[:i] + part + main_html[j:]
+    return main_html
 
 
 def add_surah_find(main_html: str, path: str, en: bool) -> str:
@@ -1045,11 +1081,30 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
             end += len("</section>")
             main_html = main_html[:end] + share.replace('class="seo-share"', 'class="seo-share seo-share-after"', 1) + main_html[end:]
         else:
-            main_html = main_html.replace("</h1>", "</h1>" + share, 1)
+            # Dec 27 (design review finding 2): people come from search for the tool, so the first screen is the title,
+            # one line and the tool. Share is one small icon beside the title; the full share row (copy link, WhatsApp)
+            # moves to the end of the article. A page tool's long intro follows the tool, its words unchanged.
+            end = main_html.rfind("</article>")
+            if end >= 0:
+                main_html = main_html[:end] + share.replace('class="seo-share"', 'class="seo-share seo-share-after"', 1) + main_html[end:]
+            else:
+                main_html = main_html.replace("</h1>", "</h1>" + share, 1)
+            main_html = TOOL_INTRO_RE.sub(lambda m: m.group(1) + m.group(3) + m.group(4) + m.group(2), main_html, count=1)
+        # design review finding 20: on a reciter page the licence line closes the intro, in small type
+        main_html = REC_SRC_RE.sub(lambda m: m.group(2) + m.group(1) + m.group(3), main_html, count=1)
         main_html = add_surah_cta(main_html, page["path"], en)
         main_html = add_surah_find(main_html, page["path"], en)
+        main_html = reciter_chips(main_html, en)
         main_html = add_quran_find(main_html, page["path"], en)
         main_html = fix_reciter_count(main_html, en)
+        icon = (f'<button type="button" class="seo-share-ic" data-share aria-label="{"Share this page" if en else "مشاركة الصفحة"}">{SHARE_ICON}</button>')
+        main_html = main_html.replace("</h1>", "</h1>" + icon, 1)
+        # adhkar pages: the description paragraph between the page head and the recording follows the adhkar list
+        m = ADHKAR_DESC_RE.search(main_html)
+        if m:
+            cut = main_html[:m.start(2)] + main_html[m.end(2):]
+            at = min([i for i in (cut.find('<section class="box faq-visible"'), cut.find('<div class="seo-share seo-share-after">'), cut.rfind("</article>")) if i >= 0] or [-1])
+            if at >= 0: main_html = cut[:at] + m.group(2) + cut[at:]
     return ("\n".join(head) + "\n" + assets + extra + "</head>\n"
             f'<body class="seo-page"{page.get("body_attrs", "")}>\n'
             + (f'<a class="skip-link" href="#main">{"Skip to content" if en else "تخطَّ إلى المحتوى"}</a>\n' if 'id="main"' in main_html and "skip-link" not in header else "")

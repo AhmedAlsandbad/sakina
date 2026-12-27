@@ -303,14 +303,14 @@
 
   if (/^\/(en\/)?prayer-times\//.test(location.pathname) && document.getElementById("status") && document.getElementById("times")) {
     const s = document.createElement("script");
-    s.src = "/prayer-page.js?v=36c5c1cc";
+    s.src = "/prayer-page.js?v=e84b8d0d";
     s.defer = true;
     document.head.appendChild(s);
   }
 
   if (/^\/ramadan\/?$/.test(location.pathname) && document.getElementById("ramadanApp")) {
     const s = document.createElement("script");
-    s.src = "/ramadan.js?v=de6ccebd";
+    s.src = "/ramadan.js?v=18892f52";
     s.defer = true;
     document.head.appendChild(s);
     const c = document.createElement("script");
@@ -384,11 +384,52 @@
     } catch (e) { return false; }
   };
   const flashDone = (btn, label) => {
-    const span = btn.querySelector("span"); if (!span) return;
+    const span = btn.querySelector("span");
+    /* the small share icon beside the title has no label: a short note under it says what happened */
+    if (!span) { btn.dataset.done = label; btn.classList.add("done"); setTimeout(() => btn.classList.remove("done"), 2400); return; }
     const old = span.textContent;
     span.textContent = label; btn.classList.add("done");
     setTimeout(() => { span.textContent = old; btn.classList.remove("done"); }, 2400);
   };
+  /* Dec 27 (design review finding 15): a scrolling row fades an edge only where there is more to see, so the first
+     chip («الكل», "Alafasy") never looks switched off at rest */
+  (function () {
+    const SEL = ".chips,.rec-rail-cards,.calm-rail,.rec-rail,#recFilters";
+    const fade = el => {
+      const sw = el.scrollWidth, cw = el.clientWidth, pos = Math.abs(el.scrollLeft);
+      const more = sw > cw + 2, s = more && pos > 2, e = more && pos < sw - cw - 2;
+      if (el.classList.contains("fx-s") !== s) el.classList.toggle("fx-s", s);
+      if (el.classList.contains("fx-e") !== e) el.classList.toggle("fx-e", e);
+    };
+    const all = () => document.querySelectorAll(SEL).forEach(fade);
+    document.addEventListener("scroll", ev => { const t = ev.target; if (t && t.matches && t.matches(SEL)) fade(t); }, true);
+    addEventListener("resize", all, { passive: true });
+    [0, 600, 1800, 4000].forEach(ms => setTimeout(all, ms));
+    if ("MutationObserver" in window) { let q = 0; new MutationObserver(() => { if (q) return; q = setTimeout(() => { q = 0; all(); }, 250); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "data-active-view"] }); }
+  })();
+
+  /* Dec 27 (design review finding 25): a station page shows what is on air now from the station's own published
+     schedule, the same line the app shows; with nothing on air in the list the line stays hidden */
+  (function () {
+    var els = document.querySelectorAll("[data-air]"); if (!els.length) return;
+    var en = (document.documentElement.lang || "").indexOf("en") === 0;
+    var hm = function (sec) { try { return new Date(sec * 1000).toLocaleTimeString(en ? "en-GB" : "ar-EG", { hour: "numeric", minute: "2-digit" }); } catch (e) { return ""; } };
+    var paint = function (all) {
+      var t = Date.now() / 1000;
+      els.forEach(function (el) {
+        var l = all && all[el.dataset.air], now = null, next = null;
+        (l || []).forEach(function (x) { if (/^(ربط|انفصال الموجات|التقاء الموجات|الموجات)/.test(x.t)) return; if (x.s <= t && t < x.e) now = x; else if (x.s > t && (!next || x.s < next.s)) next = x; });
+        if (!now && !next) { el.hidden = true; return; }
+        el.textContent = "";
+        var b = document.createElement("b"); b.textContent = now ? (en ? "On air now: " : "على الهواء الآن: ") : (en ? "Next: " : "التالي: ");
+        el.appendChild(b);
+        el.appendChild(document.createTextNode(now ? now.t + (en ? ", until " : "، حتى ") + hm(now.e) : next.t + (en ? " at " : " الساعة ") + hm(next.s)));
+        el.hidden = false;
+      });
+    };
+    var load = function () { fetch("/data/schedules.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.stations) { paint(j.stations); window.__skAir = j.stations; } }).catch(function () {}); };
+    load(); setInterval(function () { if (window.__skAir) paint(window.__skAir); }, 60000); setInterval(load, 30 * 60000);
+  })();
   document.querySelectorAll("[data-share], [data-copy-link], [data-share-whatsapp]").forEach(btn => {
     btn.addEventListener("click", async () => {
       const url = shareUrl();
@@ -531,6 +572,15 @@
     top.innerHTML = '<span class="txt"></span><span class="bar"><i></i></span>' +
       '<button type="button" class="fav-filter" aria-pressed="false">' + L("المفضلة فقط", "Favourites only") + "</button>";
     boxes[0].before(top);
+    /* design review finding 27 (display only, the text is unchanged): an ayah number stays on the line of its last word */
+    document.querySelectorAll(".seo-content .quran").forEach(q => { if (q.children.length || !/﴿[٠-٩]+﴾/.test(q.textContent)) return;
+      const parts = q.textContent.split(/(\S+ ﴿[٠-٩]+﴾)/); q.textContent = "";
+      parts.forEach(t => { if (!t) return; if (/^\S+ ﴿[٠-٩]+﴾$/.test(t)) { const s = document.createElement("span"); s.className = "nw"; s.textContent = t; q.appendChild(s); } else q.appendChild(document.createTextNode(t)); }); });
+    /* Dec 27 (design review finding 26): once the bar sticks under the header it shrinks to a thin line with the count */
+    try { const sen = document.createElement("i"); sen.className = "stick-sen"; sen.setAttribute("aria-hidden", "true"); top.before(sen);
+      const hh = () => ((document.querySelector("header.top, header") || {}).offsetHeight || 64) + 4;
+      new IntersectionObserver(es => es.forEach(en => top.classList.toggle("is-stuck", !en.isIntersecting && en.boundingClientRect.top < hh())), { rootMargin: "-" + hh() + "px 0px 0px 0px" }).observe(sen);
+    } catch (e) {}
     const applyFavFilter = () => {
       boxes.forEach((box, i) => {
         const id = box.id || String(i);
@@ -545,7 +595,7 @@
     });
     const paintTop = () => {
       const done = boxes.filter(b => b.classList.contains("done")).length;
-      top.querySelector(".txt").textContent = done === boxes.length ? L("أتممتها كلها، تقبّل الله", "All done. May Allah accept it") : L("أتممت ", "Done ") + AR(done) + L(" من ", " of ") + AR(boxes.length);
+      top.querySelector(".txt").textContent = done === boxes.length ? L("أتممتها كلها، تقبّل الله", "All done. May Allah accept it") : (done ? L("أتممت ", "Done ") + AR(done) + L(" من ", " of ") + AR(boxes.length) : L("لسه ما بدأتش · ", "Not started · ") + AR(boxes.length) + L(" ذكر", " adhkar"));
       top.querySelector("i").style.width = (100 * done / boxes.length) + "%";
       /* Dec 25 (design plan): when every dhikr is done, a small gold seal «تمّت» is set on the bar, like the
          mark at the end of a manuscript section. */

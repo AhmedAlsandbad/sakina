@@ -418,16 +418,18 @@
         "<p>" + T.dueNone + " " + T.upcoming(state.mistakes.length, nextDue) + "</p>" +
         '<p class="quiz-ref">' + T.srsNote + "</p></div>";
     } else {
-      dueHtml = '<div class="quiz-card quiz-due"><p class="quiz-label">' + T.dueTitle + "</p>" +
-        "<p>" + T.dueNone + '</p><p class="quiz-ref">' + T.srsNote + "</p></div>";
+      /* design review finding 29: an empty review card is left out until there is something to review */
+      dueHtml = "";
     }
     var p = state.prefs;
+    /* a first visit goes straight to choosing; the welcome back, the streak and today's goal appear once there is something in them */
+    var fresh = !state.best && !state.streak && !state.dayCount && !state.mistakes.length;
     root.innerHTML =
-      '<div class="quiz-card quiz-welcome"><p class="quiz-hello">' + T.welcome + '</p>' +
-      '<div class="quiz-stats"><span><strong>' + num(state.streak) + '</strong> ' + T.streak + '</span>' +
-      '<span><strong>' + num(state.best) + '</strong> ' + T.best + "</span></div>" +
+      (fresh ? "" : '<div class="quiz-card quiz-welcome"><p class="quiz-hello">' + T.welcome + '</p>' +
+      (state.streak || state.best ? '<div class="quiz-stats"><span><strong>' + num(state.streak) + '</strong> ' + T.streak + '</span>' +
+      '<span><strong>' + num(state.best) + '</strong> ' + T.best + "</span></div>" : "") +
       '<div class="quiz-goal"><span>' + T.goal + ": " + num(state.dayCount) + (EN ? " / " : " من ") + num(GOAL) + " " + T.questions + "</span>" +
-      '<div class="quiz-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div></div></div>' +
+      '<div class="quiz-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div></div></div>') +
       dueHtml +
       '<div class="quiz-card"><p class="quiz-label">' + T.scope + "</p>" + chips("scope", T.scopes, p.scope) +
       '<div class="quiz-custom" id="quizCustomSurah"' + (p.scope === "surah" ? "" : " hidden") + '>' +

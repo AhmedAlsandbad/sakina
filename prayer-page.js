@@ -127,12 +127,16 @@
     const target = afterIsha && tomorrowFajr ? tomorrowFajr : timings[nk];
     let diff = Math.ceil(minsOf(target) - now); if (diff < 0) diff += 1440;
     const hh = Math.floor(diff / 60), mm = diff % 60;
+    /* design review finding 32: the same words as home («ساعتين و١٣ دقيقة», «٧ ساعات») */
+    const arLeft = (h, m) => { const H = h === 1 ? "ساعة" : h === 2 ? "ساعتين" : h <= 10 ? ard(h) + " ساعات" : ard(h) + " ساعة";
+      const M = m === 1 ? "دقيقة" : m === 2 ? "دقيقتين" : m <= 10 ? ard(m) + " دقايق" : ard(m) + " دقيقة";
+      return h && m ? H + " و" + M : h ? H : M; };
     const leftShort = current ? (EN ? "now" : "حان الآن")
       : EN ? "in " + (hh ? hh + " h " : "") + mm + " min"
       : "بعد " + (hh ? ard(hh) + " س و" : "") + ard(mm) + " د";
     const leftLong = current ? (EN ? "now" : "حان الآن")
       : (afterIsha ? (EN ? "tomorrow · " : "غدًا · ") : "") + (EN ? leftShort
-      : "بعد " + (hh ? ard(hh) + " ساعة و" : "") + ard(mm) + " دقيقة");
+      : "بعد " + arLeft(hh, mm));
     times.querySelectorAll(".time").forEach(el => {
       const k = el.dataset.p, isNext = k === nk;
       el.classList.toggle("next", isNext);

@@ -30,3 +30,6 @@
 @media(max-width:600px){#wirdApp .quiz-chips .quiz-chip:nth-child(3){grid-column:span 2}}
 
 html[data-motion="reduce"] *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+/* Dec 27 (design review finding 52): every choice the same height when a label wraps */
+#wirdApp .quiz-chips{grid-auto-rows:1fr;gap:8px}
+#wirdApp .quiz-chip{display:flex;align-items:center;justify-content:center;min-height:52px;line-height:1.35}

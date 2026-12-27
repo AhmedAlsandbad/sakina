@@ -306,15 +306,42 @@
     const hill = u => { const d = (u - .82) / .16; return H * .05 * Math.exp(-d * d); };
     const far = wave(hz - H * .05, H * .02, 7.2, .4), mid = wave(hz + H * .03, H * .018, 5.1, 2, hill), near = wave(hz + H * .14, H * .012, 4.3, 1.1);
     const gy = hz + H * .03 - H * .05 + 1;
-    const mosque = "M" + (mx - 30 * s) + " " + gy + " v" + (-15 * s) + " h" + (60 * s) + " v" + (15 * s) + " Z"
-      + "M" + (mx - 14 * s) + " " + (gy - 15 * s) + " a" + (14 * s) + " " + (15 * s) + " 0 0 1 " + (28 * s) + " 0 Z"
-      + "M" + (mx - 1 * s) + " " + (gy - 30 * s) + " h" + (2 * s) + " v" + (-6 * s) + " h" + (-2 * s) + " Z"
-      + "M" + (mx - 44 * s) + " " + gy + " v" + (-40 * s) + " l" + (3 * s) + " " + (-6 * s) + " l" + (3 * s) + " " + (6 * s) + " v" + (40 * s) + " Z"
-      + "M" + (mx - 46 * s) + " " + (gy - 32 * s) + " h" + (10 * s) + " v" + (3 * s) + " h" + (-10 * s) + " Z";
-    const wins = [-20, -8, 8, 20].map(o => [mx + o * s, gy - 7 * s]);
+    /* the home scene's mosque (live check: the flat silhouette did not match it): light walls and dome, a gold crescent
+       on the finial, a dark door and arched windows, dark by day and lit after dark */
+    const f = n => (n * s).toFixed(1), X = o => (mx + o * s).toFixed(1), Y = o => (gy - o * s).toFixed(1);
+    const arch = (x0, w, y0, h) => "M" + X(x0) + " " + Y(y0) + " v" + f(-h + w / 2) + " a" + f(w / 2) + " " + f(w / 2) + " 0 0 1 " + f(w) + " 0 v" + f(h - w / 2) + " Z";
+    const walls = "M" + X(-30) + " " + Y(0) + " V" + Y(15) + " H" + X(30) + " V" + Y(0) + " Z"
+      + "M" + X(-12) + " " + Y(15) + " V" + Y(19) + " H" + X(12) + " V" + Y(15) + " Z"
+      + "M" + X(-47) + " " + Y(0) + " V" + Y(40) + " H" + X(-41) + " V" + Y(0) + " Z"
+      + "M" + X(-49) + " " + Y(31) + " H" + X(-39) + " V" + Y(34) + " H" + X(-49) + " Z";
+    const dome = "M" + X(-14) + " " + Y(19) + " a" + f(14) + " " + f(15) + " 0 0 1 " + f(28) + " 0 Z"
+      + "M" + X(-47) + " " + Y(40) + " L" + X(-44) + " " + Y(47) + " L" + X(-41) + " " + Y(40) + " Z";
+    const fin = "M" + X(-.5) + " " + Y(34) + " h" + f(1) + " v" + f(-4) + " h" + f(-1) + " Z";
+    const moonF = [mx, gy - 37.5 * s, 2.6 * s];
+    const door = arch(-3, 6, 0, 9);
+    const winP = [-23, -16, 13, 20].map(o => arch(o, 3.2, 5, 6)).join("");
     const stars = []; let seed = 5; const r = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
     for (let i = 0; i < 26; i++) stars.push([r() * W, r() * hz * .78, .6 + r() * 1.1, .4 + r() * .6]);
-    return { far, mid, near, mosque, wins, stars, sun: (o2 && o2.sun) || [W * .16, H * .4], R: (o2 && o2.R) || Math.max(W, H) * .05, hz };
+    return { far, mid, near, walls, dome, fin, moonF, door, winP, stars, sun: (o2 && o2.sun) || [W * .16, H * .4], R: (o2 && o2.R) || Math.max(W, H) * .05, hz };
+  }
+  /* row 62: on the sleep screen the home tree's owl and two birds sleep on a branch by the hill (eyes closed, heads tucked) */
+  const SLEEPERS = '<g class="ss-tree" aria-hidden="true">'
+    + '<path d="M18 700 C24 650 30 625 34 598 L42 598 C44 630 46 660 52 700 Z" fill="#2a1d14"/>'
+    + '<path d="M36 604 C70 596 104 594 146 600 L146 604 C104 600 70 602 38 610 Z" fill="#2a1d14"/>'
+    + '<path d="M-24 590 C-30 548 2 520 34 530 C46 500 92 506 96 540 C120 546 118 586 90 590 C70 606 6 606 -24 590 Z" fill="#17263c"/>'
+    + '<path d="M120 598 c4-5 11-5 15 0 c-4 5-11 5-15 0z M100 597 c3-5 9-6 13-1 c-4 4-10 5-13 1z" fill="#1f3350"/>'
+    + '<g transform="translate(70 598)"><ellipse cx="0" cy="-15" rx="11" ry="14" fill="#6e4a2e"/><ellipse cx="0" cy="-11" rx="6.6" ry="8.6" fill="#a37b55"/>'
+    + '<path d="M-10-26 l3 6 l3-5 z M10-26 l-3 6 l-3-5 z" fill="#6e4a2e"/><path d="M-7-20 q2.6 2.4 5.2 0 M1.8-20 q2.6 2.4 5.2 0" stroke="#24160c" stroke-width="1.4" fill="none" stroke-linecap="round"/>'
+    + '<path d="M-1.4-16.4 l1.4 2.2 l1.4-2.2 z" fill="#d9a441"/></g>'
+    + '<g transform="translate(103 598)"><ellipse cx="0" cy="-6" rx="8" ry="6.2" fill="#e9dcc0"/><circle cx="5" cy="-10" r="3.8" fill="#e9dcc0"/><path d="M3.6-10.4 q1.4 1.2 2.8 0" stroke="#3a2c1c" stroke-width="1" fill="none" stroke-linecap="round"/></g>'
+    + '<g transform="translate(124 599) scale(-1 1)"><ellipse cx="0" cy="-6" rx="8" ry="6.2" fill="#e2d3b4"/><circle cx="5" cy="-10" r="3.8" fill="#e2d3b4"/><path d="M3.6-10.4 q1.4 1.2 2.8 0" stroke="#3a2c1c" stroke-width="1" fill="none" stroke-linecap="round"/></g>'
+    + '</g>';
+  /* the home scene's mosque colours: its walls and dome are the middle hill's colour lifted toward cream (ui-part2.css),
+     a little darker after dark */
+  function mosqueInk(c, st) {
+    const dim = x => st > .5 ? mixRgb(x, "#000000", .18) : x;
+    return { wall: dim(mixRgb(c[5], "#f3e3c0", .42)), dome: dim(mixRgb(c[5], "#f6e0a8", .52)), fin: "#e6c37a", door: mixRgb(c[6], "#000000", .2),
+      win: st > .4 ? "#f2c46a" : mixRgb(c[6], "#000000", .2) };
   }
   function sceneSVG(W, H, sky, nearCls, o2) {
     const P = sceneParts(W, H, o2), c = sky.c, st = sky.st, id = (o2 && o2.id) || "sk";
@@ -327,8 +354,13 @@
     if (st > .5) o += '<mask id="' + id + 'MoonM"><rect width="' + W + '" height="' + H + '" fill="#fff"/><circle cx="' + (sx + R * .45).toFixed(1) + '" cy="' + (sy - R * .25).toFixed(1) + '" r="' + (R * .85).toFixed(1) + '" fill="#000"/></mask>'
       + '<circle cx="' + sx + '" cy="' + sy + '" r="' + R.toFixed(1) + '" fill="' + c[3] + '" mask="url(#' + id + 'MoonM)"/>';
     else o += '<circle cx="' + sx + '" cy="' + sy + '" r="' + R.toFixed(1) + '" fill="' + c[3] + '"/>';
-    o += '<path d="' + P.far + '" fill="' + c[4] + '"/><path d="' + P.mid + '" fill="' + c[5] + '"/><path d="' + P.mosque + '" fill="' + c[6] + '"/>';
-    if (st > .4) o += P.wins.map(q => '<rect x="' + (q[0] - 1.6).toFixed(1) + '" y="' + (q[1] - 2.6).toFixed(1) + '" width="3.2" height="5.2" rx="1.6" fill="#f2c46a" opacity=".9"/>').join("");
+    const M = mosqueInk(c, st), mf = P.moonF;
+    o += '<path d="' + P.far + '" fill="' + c[4] + '"/><path d="' + P.mid + '" fill="' + c[5] + '"/>'
+      + '<path d="' + P.walls + '" fill="' + M.wall + '"/><path d="' + P.dome + '" fill="' + M.dome + '"/><path d="' + P.fin + '" fill="' + M.fin + '"/>'
+      + '<mask id="' + id + 'FinM"><rect width="' + W + '" height="' + H + '" fill="#fff"/><circle cx="' + (mf[0] + mf[2] * .45).toFixed(1) + '" cy="' + (mf[1] - mf[2] * .2).toFixed(1) + '" r="' + (mf[2] * .82).toFixed(1) + '" fill="#000"/></mask>'
+      + '<circle cx="' + mf[0].toFixed(1) + '" cy="' + mf[1].toFixed(1) + '" r="' + mf[2].toFixed(1) + '" fill="' + M.fin + '" mask="url(#' + id + 'FinM)"/>'
+      + '<path d="' + P.door + '" fill="' + M.door + '"/><path d="' + P.winP + '" fill="' + M.win + '"/>';
+    if (o2 && o2.sleepers) o += SLEEPERS;
     o += '<path class="' + nearCls + '" d="' + P.near + '" fill="' + c[6] + '"/>';
     return o;
   }
@@ -344,8 +376,11 @@
     if (st > .5) { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.arc(sx + R * .45, sy - R * .25, R * .85, 0, Math.PI * 2); ctx.clip("evenodd"); ctx.beginPath(); ctx.arc(sx, sy, R, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
     else { ctx.beginPath(); ctx.arc(sx, sy, R, 0, Math.PI * 2); ctx.fill(); }
     try {
-      ctx.fillStyle = c[4]; ctx.fill(new Path2D(P.far)); ctx.fillStyle = c[5]; ctx.fill(new Path2D(P.mid)); ctx.fillStyle = c[6]; ctx.fill(new Path2D(P.mosque));
-      if (st > .4) { ctx.fillStyle = "rgba(242,196,106,.9)"; P.wins.forEach(q => { ctx.beginPath(); ctx.arc(q[0], q[1], 2.2, 0, Math.PI * 2); ctx.fill(); }); }
+      const M = mosqueInk(c, st), mf = P.moonF;
+      ctx.fillStyle = c[4]; ctx.fill(new Path2D(P.far)); ctx.fillStyle = c[5]; ctx.fill(new Path2D(P.mid));
+      ctx.fillStyle = M.wall; ctx.fill(new Path2D(P.walls)); ctx.fillStyle = M.dome; ctx.fill(new Path2D(P.dome)); ctx.fillStyle = M.fin; ctx.fill(new Path2D(P.fin));
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.arc(mf[0] + mf[2] * .45, mf[1] - mf[2] * .2, mf[2] * .82, 0, Math.PI * 2); ctx.clip("evenodd"); ctx.beginPath(); ctx.arc(mf[0], mf[1], mf[2], 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      ctx.fillStyle = M.door; ctx.fill(new Path2D(P.door)); ctx.fillStyle = M.win; ctx.fill(new Path2D(P.winP));
       ctx.fillStyle = dark || c[6]; ctx.fill(new Path2D(P.near));
     } catch (_) {}
   }
@@ -686,6 +721,10 @@
     if (close) close.insertAdjacentElement("afterend", share);
     /* finding 58: one centred axis; the heart moves up beside share, an outline when off and gold when on */
     const favB = $("#shFav"); if (favB) { share.insertAdjacentElement("afterend", favB); favB.classList.add("sk-top-fav"); }
+    /* (live check) a new item chosen from inside the player («الاستماع الأخير», the queue) brings the photo back into view */
+    const ttlW = $("#shTitle");
+    if (ttlW) { let lastT = ttlW.textContent; new MutationObserver(() => { const t = ttlW.textContent; if (t === lastT) return; lastT = t;
+      if (!sheet.hidden && sheet.scrollTop > 0) try { sheet.scrollTo({ top: 0, behavior: calm() ? "auto" : "smooth" }); } catch (_) { sheet.scrollTop = 0; } }).observe(ttlW, { childList:true, characterData:true, subtree:true }); }
 
     /* In Arabic the seek bar runs right to left, so "earlier" points right and "later" points
        left. The arrows follow the same direction so the row reads as one timeline. */
@@ -926,7 +965,7 @@
         + '<div class="ss-times" role="group" aria-label="مؤقت النوم">' + SS_TIMES.map(([v, l]) => '<button type="button" class="ss-t" data-ss="' + v + '" aria-pressed="false">' + l + '</button>').join("") + '</div>'
         + '<button type="button" class="ss-play"></button><p class="ss-hint">تخفت الشاشة وحدها، والمس أي مكان لإظهار الأزرار</p></div>';
       document.body.appendChild(ss);
-      ss.querySelector(".ss-scene").innerHTML = sceneSVG(400, 760, { c: SKY.night.slice(0, 7), st: 1 }, "ss-near", { id: "ss", sun: [76, 150], R: 20 });
+      ss.querySelector(".ss-scene").innerHTML = sceneSVG(400, 760, { c: SKY.night.slice(0, 7), st: 1 }, "ss-near", { id: "ss", sun: [76, 150], R: 20, sleepers: true });
       /* a touch on the dimmed screen only wakes it */
       ss.addEventListener("pointerdown", () => { if (ss.classList.contains("ss-dim")) ssSwallow = Date.now(); ssWake(); }, true);
       ss.addEventListener("keydown", e => { if (e.key === "Escape") { e.stopPropagation(); closeSleepScreen(); return; } ssWake(); }, true);
@@ -978,6 +1017,42 @@
     if (!l || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
     e.preventDefault(); openSleepScreen({ wird: true });
   });
+
+  /* Dec 27 (design review finding 26): the adhkar progress card shrinks to a thin line with «٣ من ١٦» once it sticks
+     under the header, so header, card and tab bar no longer take a third of the screen */
+  function setupStickyProgress() {
+    const row = document.querySelector("#v-adhkar .progress-row"); if (!row || !("IntersectionObserver" in window)) return;
+    const sen = document.createElement("i"); sen.className = "stick-sen"; sen.setAttribute("aria-hidden", "true"); row.before(sen);
+    const hh = () => ((document.querySelector("header.top") || {}).offsetHeight || 64) + 4;
+    new IntersectionObserver(es => es.forEach(en => row.classList.toggle("is-stuck", !en.isIntersecting && en.boundingClientRect.top < hh())), { rootMargin: "-" + hh() + "px 0px 0px 0px" }).observe(sen);
+  }
+
+  /* Dec 27 (design review finding 15): a scrolling row fades an edge only where there is more to see, so the first
+     chip («الكل», "Alafasy") never looks switched off at rest */
+  (function () {
+    const SEL = ".chips,.rec-rail-cards,.calm-rail,.rec-rail,#recFilters";
+    const fade = el => {
+      const sw = el.scrollWidth, cw = el.clientWidth, pos = Math.abs(el.scrollLeft);
+      const more = sw > cw + 2, s = more && pos > 2, e = more && pos < sw - cw - 2;
+      if (el.classList.contains("fx-s") !== s) el.classList.toggle("fx-s", s);
+      if (el.classList.contains("fx-e") !== e) el.classList.toggle("fx-e", e);
+    };
+    const all = () => document.querySelectorAll(SEL).forEach(fade);
+    document.addEventListener("scroll", ev => { const t = ev.target; if (t && t.matches && t.matches(SEL)) fade(t); }, true);
+    addEventListener("resize", all, { passive: true });
+    [0, 600, 1800, 4000].forEach(ms => setTimeout(all, ms));
+    if ("MutationObserver" in window) { let q = 0; new MutationObserver(() => { if (q) return; q = setTimeout(() => { q = 0; all(); }, 250); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "data-active-view"] }); }
+  })();
+
+  /* Dec 27 (design review finding 16): the reciter search and filters stop following the page when the reciters end,
+     so they never sit on top of «إذاعات متواصلة» and its own filter */
+  function setupRecToolsEnd() {
+    const qp = $("#qPick"), lt = qp && qp.querySelector(".list-tools"), end = $("#radioListHeading");
+    if (!lt || !end || !("IntersectionObserver" in window)) return;
+    const sen = document.createElement("i"); sen.className = "stick-sen"; sen.setAttribute("aria-hidden", "true"); end.before(sen);
+    const top = () => ((document.querySelector("header.top") || {}).offsetHeight || 64) + lt.offsetHeight + 8;
+    new IntersectionObserver(es => es.forEach(en => lt.classList.toggle("lt-gone", !en.isIntersecting && en.boundingClientRect.top < top())), { rootMargin: "-" + top() + "px 0px 0px 0px" }).observe(sen);
+  }
 
   function setupTouchFeedback() {
     document.addEventListener("click", e => {
@@ -1079,6 +1154,8 @@
     setupLivingRadio();
     setupSheetArt();
     setupSleepExtras();
+    setupStickyProgress();
+    setupRecToolsEnd();
     setupPlayerLayout();
     setupTouchFeedback();
     setDaypart();

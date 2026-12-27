@@ -512,7 +512,7 @@ def build_reciters(ctx: Ctx) -> list[dict]:
         h1="Quran Reciters",
         intro="<p>Choose a reciter to listen to their recitations of the Holy Quran in the Hafs narration. "
               "Each reciter has a page with well-known surahs, and the Sakina player has the full Quran by "
-              "more than 220 reciters.</p>",
+              "more than 240 reciters.</p>",
         body='<div class="grid">' + cards + "</div>",
         trail=[HOME_TRAIL, (None, "Reciters")],
         cta=CTA.format(text="Every reciter and every surah, with continuous play and a sleep timer", href="/#quran"),
@@ -981,12 +981,16 @@ def build_radio(ctx: Ctx) -> list[dict]:
         player = audio(src) if not re.search(r"\.m3u8(\?|$)", src) else (
             f'<div class="grid"><div class="card station-card"><a href="/en/radio/"><b>{esc(st["name"])}</b><small>{esc(st["summary"])}</small></a>'
             f'<button class="station-play" type="button" data-play-stream="{esc(src)}" aria-pressed="false" aria-label="Play {esc(st["name"])}">{PLAY_SVG}</button></div></div>')
-        body = (f'<div class="box"><h2>Listen live to {esc(st["name"])}</h2>{player}<p class="note">If the stream stops for a '
+        # design review finding 25: Cairo and Riyadh publish a schedule, so their pages show what is on air now
+        air = f'<p class="st-air" data-air="{slug}" hidden></p>' if slug in ("cairo", "riyadh") else ""
+        body = (f'<div class="box"><h2>Listen live to {esc(st["name"])}</h2>{player}{air}<p class="note">If the stream stops for a '
                 'moment, press play again after a few seconds: it is a live source.</p></div>' + fm
                 + f'<section class="box"><h2>What you hear</h2><p>{esc(st["about"])}</p></section>'
                 '<section class="box"><h2>Questions</h2><h3>Is it a live broadcast?</h3><p>Yes, the player on '
                 'this page uses the station\'s live stream link.</p><h3>Is there a fixed daily schedule?</h3>'
-                '<p>The programme changes from day to day, so this page does not show fixed times.</p>'
+                + ('<p>The programme changes from day to day, so instead of fixed times this page shows what is on air '
+                   'now from the station\'s official schedule.</p>' if air else
+                   '<p>The programme changes from day to day, so this page does not show fixed times.</p>') +
                 '<h3>Does the radio slow down the page?</h3><p>No. Nothing is loaded in advance; the stream only '
                 'connects when you press play.</p></section>')
         others = [(f"/en/radio/{o}/", ctx.en["radio"][o]["short"]) for o in RADIO_ORDER if o != slug][:3]
@@ -1284,9 +1288,9 @@ def build_prayer(ctx: Ctx) -> list[dict]:
                            "calendar or your nearby mosque's adhan.</p>")
         pre = prayer_prerender(slug, city)
         if pre:
-            times_box = (pre["summary"]
-                         + f'<div class="muted" id="status" data-city="{esc(city)}">{esc(pre["status"])}</div>'
-                         + f'<div class="times" id="times" data-date="{pre["dd"]}">{pre["cards"]}</div>')
+            times_box = (f'<div class="muted" id="status" data-city="{esc(city)}">{esc(pre["status"])}</div>'
+                         + f'<div class="times" id="times" data-date="{pre["dd"]}">{pre["cards"]}</div>'
+                         + pre["summary"])
             month_box = pre["month"]
         else:
             times_box = (f'<div class="muted" id="status" data-city="{esc(city)}">'
@@ -1395,7 +1399,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
               '<a href="/en/quran-before-sleep/">Quran before sleep</a>'
               '<a href="/en/radio/cairo/">Holy Quran Radio Cairo, live</a></div></section>'),
         trail=[HOME_TRAIL, (None, "The Holy Quran")],
-        cta=CTA.format(text="The whole Quran by more than 220 reciters, with continuous play", href="/#quran"),
+        cta=CTA.format(text="The whole Quran by more than 240 reciters, with continuous play", href="/#quran"),
         links=[("/en/", "Sakina Quran"), ("/en/surahs/", "Surahs"), ("/en/reciters/", "Reciters")],
         sitemap=wave_sitemap(ctx, "quran")))
 
@@ -1470,7 +1474,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
              "acceptedAnswer": {"@type": "Answer", "text": "Yes. In the Sakina player you pick a surah and a "
                                 "reciter and set the sleep timer, and the sound stops by itself after the time "
                                 "you choose."}}]}],
-        cta=CTA.format(text="Every surah by more than 220 reciters, with a sleep timer", href="/#quran"),
+        cta=CTA.format(text="Every surah by more than 240 reciters, with a sleep timer", href="/#quran"),
         links=[("/en/adhkar/sleep/", "Sleep adhkar"), ("/en/surahs/al-mulk/", "Surah Al-Mulk"),
                ("/en/ruqyah/", "Ruqyah"), ("/en/surahs/", "Surahs")],
         sitemap=ar_sitemap(ctx, "quran-before-sleep"))
@@ -1482,13 +1486,13 @@ def build_misc(ctx: Ctx) -> list[dict]:
         ctx, path="en/about", alt="about", page_type="AboutPage",
         title="About Sakina Quran: a Free Quran Website with No Ads",
         description="Sakina Quran is a free Quran website with no ads and no account: live Quran radio, recitations "
-                    "by more than 220 reciters, ruqyah, adhkar and prayer times.",
+                    "by more than 240 reciters, ruqyah, adhkar and prayer times.",
         h1="About Sakina Quran",
         intro="<p>Sakina Quran is a free website that makes it easy to listen to and read the Holy Quran, live "
               "Quran radio, the ruqyah, the daily adhkar and prayer times, through a simple and fast interface.</p>",
         body=('<section class="box"><h2>What is Sakina Quran?</h2><p>A free website with no ads and no account, '
               'made as an ongoing charity (sadaqa jariya). It brings together the heritage live Quran radio stations '
-              'of Cairo (on air since 1964), Riyadh and Sharjah; recitations by more than 220 reciters in the Hafs '
+              'of Cairo (on air since 1964), Riyadh and Sharjah; recitations by more than 240 reciters in the Hafs '
               'narration from Asim only; the Madinah Mushaf with all 604 pages; the surah text in sync with the verse '
               'being recited where timings are available; and the ruqyah, adhkar with a counter and favourites, a digital tasbih counter, and prayer times with sunrise and qibla direction. It can be '
               'installed as an app on your home screen (PWA).</p></section>'
@@ -1685,10 +1689,6 @@ def build_misc(ctx: Ctx) -> list[dict]:
               '<div class="times" id="rmTimes"></div>'
               '<p class="muted">Times may differ by a minute or two from the official calendar or your local mosque.</p>'
               '<p><a id="rmCityLink" href="/en/prayer-times/dubai/">Full prayer times in Dubai</a></p></section>'
-              '<section class="box rm-imsak" id="rmImsakBox"><h2>Ramadan 2027 timetable (1448 AH)</h2>'
-              '<p class="muted">Ramadan is expected to begin on Monday 8 February 2027 by the Umm al-Qura calendar, '
-              'subject to the moon sighting. Imsak is ten minutes before Fajr as a precaution; fasting begins at dawn. '
-              'Pick the city with the buttons above the table.</p><div id="rmImsak"></div></section>'
               '<section class="box"><h2>Ramadan khatma plan</h2>'
               '<div class="rm-plan" role="group" aria-label="Number of khatmas">'
               '<button type="button" data-plan="1" aria-pressed="true">One khatma · about 21 pages a day</button>'
@@ -1698,6 +1698,10 @@ def build_misc(ctx: Ctx) -> list[dict]:
               '<p class="rm-sum" id="rmSum" aria-live="polite"></p>'
               f'<ol class="rm-grid" id="rmJuz">{juz_links}</ol>'
               '<p><button type="button" class="chip" id="rmReset" hidden>Reset progress</button></p></section>'
+              '<section class="box rm-imsak" id="rmImsakBox"><h2>Ramadan 2027 timetable (1448 AH)</h2>'
+              '<p class="muted">Ramadan is expected to begin on Monday 8 February 2027 by the Umm al-Qura calendar, '
+              'subject to the moon sighting. Imsak is ten minutes before Fajr as a precaution; fasting begins at dawn. '
+              'The table follows the city you picked for today\'s times.</p><div id="rmImsak"></div></section>'
               '<section class="box"><h2>Ramadan adhkar and duas</h2>'
               '<p><a href="/en/adhkar/dua-breaking-fast/">Dua when breaking the fast</a> · '
               '<a href="/en/adhkar/morning/">Morning adhkar</a> · '
@@ -1741,13 +1745,13 @@ def build_misc(ctx: Ctx) -> list[dict]:
                  '<a href="/en/quran-before-sleep/">Quran before sleep</a></div></section>'
                  f'<section class="box"><h2>Well-known reciters</h2><div class="links">{rlinks}</div></section>'
                  '<section class="box"><h2>The Sakina player</h2><p>The full Sakina player has every surah by more '
-                 'than 220 reciters, continuous play, a sleep timer and lock-screen controls. Its interface is in '
+                 'than 240 reciters, continuous play, a sleep timer and lock-screen controls. Its interface is in '
                  'Arabic for now.</p><p><a class="chip primary" data-open-ar="1" href="/#radio">Open the Sakina player</a></p></section>')
     pages.append(make_page(
         ctx, path="en", alt="",
         title="Sakina Quran: Listen to the Quran and Live Quran Radio",
         description="Listen to the Quran free with no ads: live Quran radio from Cairo, Riyadh, Abu Dhabi and more, MP3 "
-                    "surahs by 220+ reciters, ruqyah, adhkar and prayer times.",
+                    "surahs by 240+ reciters, ruqyah, adhkar and prayer times.",
         h1="Sakina Quran: Listen to the Holy Quran",
         intro="<p>A free Quran website with no ads and no account, made as an ongoing charity. Listen to live Quran "
               "radio, recitations by well-known reciters in the Hafs narration, the ruqyah and the daily adhkar, "
