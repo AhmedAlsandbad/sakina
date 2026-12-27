@@ -1,0 +1,271 @@
+{
+ "_bad": [],
+ "393-light-0550": {
+  "line": "الظهربعد٦ ساعات و٣٣ دقيقة",
+  "lamps": 0,
+  "adhan": false,
+  "lit": false,
+  "mosque": true,
+  "pool": true,
+  "sw": 393,
+  "vw": 393
+ },
+ "393-light-0710": {
+  "line": "الظهربعد٥ ساعات و١٣ دقيقة",
+  "lamps": 0,
+  "adhan": false,
+  "lit": false,
+  "mosque": true,
+  "pool": true,
+  "sw": 393,
+  "vw": 393
+ },
+ "393-light-1010": {
+  "line": "الظهربعدساعتين و١٣ دقيقة",
+  "lamps": 0,
+  "adhan": false,
+  "lit": false,
+  "mosque": true,
+  "pool": true,
+  "sw": 393,
+  "vw": 393,
+  "corner": [
+   [
+    "DIV.wrap",
+    "HEADER.top",
+    "DIV.scene has-land ow-day arc-fit tb-away sc-sunup fl-on",
+    "rect."
+   ],
+   [
+    "DIV.wrap",
+    "HEADER.top",
+    "DIV.scene has-land ow-day arc-fit tb-away sc-sunup fl-on",
+    "rect."
+   ],
+   [
+    "DIV.wrap",
+    "HEADER.top",
+    "DIV.scene has-land ow-day arc-fit tb-away sc-sunup fl-on",
+    "rect."
+   ],
+   [
+    "DIV.wrap",
+    "HEADER.top",
+    "DIV.scene has-land ow-day arc-fit tb-away sc-sunup fl-on",
+    "rect."
+   ]
+  ]
+ },
+ "393-light-1135": {
+  "line": "الظهربعد٤٨ دقيقة",
+  "lamps": 1,
+  "adhan": false,
+  "lit": false,
+  "mosque": true,
+  "pool": true,
+  "sw": 393,
+  "vw": 393
+ },
+ "393-light-1210": {
+  "line": "الظهربعد١٣ دقيقة",
+  "lamps": 3,
+  "adhan": false,
+  "lit": false,
+  "mosque": true,
+  "pool": true,
+  "sw": 393,
+  "vw": 393
+ },
+ "393-light-1220": {
+  "line": "الظهربعد٣ دقايق",
+  "lamps": 4,
+  "adhan": false,
+  "lit": false,
+  "mosque": true,
+  "pool": true,
+  "sw": 393,
+  "vw": 393
+ },
+ "393-light-1223": {
+  "line": "حان الآن وقتالظهر",
+  "lamps": 4,
+  "adhan": true,
+  "lit": true,
+  "mosque": true,
+  "pool": true,
+  "sw": 393,
+  "vw": 393
+ },
+ "393-light-1530": {
+  "line": "المغرببعدساعتين و١١ دقيقة",
+  "lamps": 0,
+  "adhan": false,
+  "lit": false,
+  "mosque": true,
+  "pool": true,
+  "sw": 393,
+  "vw": 393
+ },
+ "393-light-1730": {
+  "line": "المغرببعد١١ دقيقة",
+  "lamps": 3,
+  "adhan": false,
+  "lit": false,
+  "mosque": true,
+  "pool": true,
+  "sw": 393,
+  "vw": 393
+ },
+ "393-light-1752": {
+  "line": "العشاءبعدساعة و٨ دقايق",
+  "lamps": 0,
+  "adhan": false,
+  "lit": true,
+  "mosque": true,
+  "pool": true,
+  "sw": 393,
+  "vw": 393
+ },
+ "393-light-1840": {
+  "line": "العشاءبعد٢٠ دقيقة",
+  "lamps": 3,
+  "adhan": false,
+  "lit": true,
+  "mosque": true,
+  "pool": true,
+  "sw": 393,
+  "vw": 393
+ },
+ "393-light-2130": {
+  "line": "الفجربعد٨ ساعات و١٠ دقايق",
+  "lamps": 0,
+  "adhan": false,
+  "lit": true,
+  "mosque": true,
+  "pool": true,
+  "sw": 393,
+  "vw": 393
+ },
+ "393-dark-1010": {
+  "line": "الظهربعدساعتين و١٣ دقيقة",
+  "lamps": 0,
+  "adhan": false,
+  "lit": false,
+  "mosque": true,
+  "pool": true,
+  "sw": 393,
+  "vw": 393,
+  "corner": [
+   [
+    "DIV.wrap",
+    "HEADER.top",
+    "DIV.scene has-land ow-day arc-fit tb-away sc-sunup fl-on",
+    "rect."
+   ],
+   [
+    "DIV.wrap",
+    "HEADER.top",
+    "DIV.scene has-land ow-day arc-fit tb-away sc-sunup fl-on",
+    "rect."
+   ],
+   [
+    "DIV.wrap",
+    "HEADER.top",
+    "DIV.scene has-land ow-day arc-fit tb-away sc-sunup fl-on",
+    "rect."
+   ],
+   [
+    "DIV.wrap",
+    "HEADER.top",
+    "DIV.scene has-land ow-day arc-fit tb-away sc-sunup fl-on",
+    "rect."
+   ]
+  ]
+ },
+ "393-dark-1223": {
+  "line": "حان الآن وقتالظهر",
+  "lamps": 4,
+  "adhan": true,
+  "lit": true,
+  "mosque": true,
+  "pool": true,
+  "sw": 393,
+  "vw": 393
+ },
+ "393-dark-2130": {
+  "line": "الفجربعد٨ ساعات و١٠ دقايق",
+  "lamps": 0,
+  "adhan": false,
+  "lit": true,
+  "mosque": true,
+  "pool": true,
+  "sw": 393,
+  "vw": 393
+ },
+ "1280-light-1010": {
+  "line": "الظهربعدساعتين و١٣ دقيقة",
+  "lamps": 0,
+  "adhan": false,
+  "lit": false,
+  "mosque": true,
+  "pool": true,
+  "sw": 1280,
+  "vw": 1280
+ },
+ "1280-light-1220": {
+  "line": "الظهربعد٣ دقايق",
+  "lamps": 4,
+  "adhan": false,
+  "lit": false,
+  "mosque": true,
+  "pool": true,
+  "sw": 1280,
+  "vw": 1280
+ },
+ "1280-light-2130": {
+  "line": "الفجربعد٨ ساعات و١٠ دقايق",
+  "lamps": 0,
+  "adhan": false,
+  "lit": true,
+  "mosque": true,
+  "pool": true,
+  "sw": 1280,
+  "vw": 1280
+ },
+ "320-light-1010": {
+  "line": "الظهربعدساعتين و١٣ دقيقة",
+  "lamps": 0,
+  "adhan": false,
+  "lit": false,
+  "mosque": true,
+  "pool": true,
+  "sw": 320,
+  "vw": 320,
+  "corner": [
+   [
+    "DIV.wrap",
+    "HEADER.top",
+    "DIV.scene has-land ow-day arc-fit tb-away sc-sunup fl-on",
+    "rect."
+   ],
+   [
+    "DIV.wrap",
+    "HEADER.top",
+    "DIV.scene has-land ow-day arc-fit tb-away sc-sunup fl-on",
+    "rect."
+   ],
+   [
+    "DIV.wrap",
+    "HEADER.top",
+    "DIV.scene has-land ow-day arc-fit tb-away sc-sunup fl-on",
+    "rect."
+   ],
+   [
+    "DIV.wrap",
+    "HEADER.top",
+    "DIV.scene has-land ow-day arc-fit tb-away sc-sunup fl-on",
+    "rect."
+   ]
+  ]
+ }
+}
