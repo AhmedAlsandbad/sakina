@@ -282,10 +282,10 @@ with sync_playwright() as p:
     try:
         CLS = "window.__cls=0;window.__sh=[];new PerformanceObserver(l=>{for(const e of l.getEntries()){if(!e.hadRecentInput){window.__cls+=e.value;window.__sh.push([Math.round(e.value*1000)/1000,(e.sources||[]).map(s=>(s.node?(s.node.id||s.node.className||s.node.nodeName).toString().slice(0,30):'')+' '+Math.round(s.previousRect.y)+'>'+Math.round(s.currentRect.y)+' h'+Math.round(s.previousRect.height)+'>'+Math.round(s.currentRect.height)).slice(0,3)])}}}).observe({type:'layout-shift',buffered:true});"
         cls = {}
-        for nm, url, w, h in (("ramadan-768", "/ramadan/", 768, 1024), ("wird-768", "/weekly-wird/", 768, 1024), ("home-1440", "/", 1440, 900), ("tasbih-1440", "/tasbih/", 1440, 900), ("home-390", "/", 390, 844)):
+        for nm, url, w, h in (("ramadan-768", "/ramadan/", 768, 1024), ("wird-768", "/weekly-wird/", 768, 1024), ("home-1440", "/", 1440, 900), ("tasbih-1440", "/tasbih/", 1440, 900), ("home-390", "/", 390, 844), ("tasbih-390", "/tasbih/", 390, 844), ("quiz-390", "/memorization-quiz/", 390, 844), ("quiz-1440", "/memorization-quiz/", 1440, 900)):
             ctx = mk(b, w, h, "light"); ctx.add_init_script(CLS); pg = ctx.new_page()
             pg.goto(base + url, wait_until="load"); pg.wait_for_timeout(4000)
-            cls[nm] = pg.evaluate("() => [Math.round(window.__cls*1000)/1000, window.__sh.slice(0,6)]")
+            cls[nm] = pg.evaluate("() => [Math.round(window.__cls*1000)/1000, window.__sh.slice(0,6), ['tasbihApp','wirdApp','quizApp'].map(id => { const e = document.getElementById(id); return e ? Math.round(e.getBoundingClientRect().height) : null; })]")
             if cls[nm][0] > 0.1: bad("layout shift " + nm + " " + str(cls[nm][0]))
             ctx.close()
         res["cls"] = cls
