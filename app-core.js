@@ -3050,8 +3050,9 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
     range.addEventListener("change", () => go(+range.value));
   }
   /* sheets */
-  function openSheet(title, html, onClick) {
+  function openSheet(title, html, onClick, compact) {
     $("#mxSheetTitle").textContent = title; body.innerHTML = html; body.onclick = onClick || null;
+    sheet.classList.toggle("mx-compact", !!compact); /* Dec 27 (جيمي): short sheets hug their content, no empty half */
     sheet.hidden = false; showUI(true); clearTimeout(uiT);
     requestAnimationFrame(() => sheet.classList.add("in"));
   }
@@ -3099,25 +3100,36 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
       else { store.set("tahajjud", false); root.classList.remove("tahajjud"); store.set("themeMode", "manual"); store.set("theme", k); root.dataset.theme = k; }
       body.querySelectorAll("[data-th]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
       track("mushaf_look", { theme: k });
-    });
+    }, true);
   }
   let wake = null;
   function moreSheet() {
     const canWake = "wakeLock" in navigator, url = location.origin + "/mushaf/?page=" + currentPage;
+    const ic = d => '<span class="mx-mi" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + d + "</svg></span>";
+    const row = (k, icon, t, sub, extra) => '<button type="button" class="mx-row" data-more="' + k + '"' + (extra || "") + ">" + ic(icon) +
+      '<span class="mx-mc"><b>' + t + "</b>" + (sub ? "<small>" + sub + "</small>" : "") + "</span></button>";
     openSheet("المزيد", '<div class="mx-menu">' +
-      (canWake ? '<button type="button" data-more="wake" aria-pressed="' + !!wake + '">' + (wake ? "الشاشة هتفضل منوّرة ✓" : "خلّي الشاشة منوّرة وانت بتقرا") + "</button>" : "") +
-      '<button type="button" data-more="share">شارك الصفحة</button><button type="button" data-more="copy">انسخ رابط الصفحة</button>' +
-      '<button type="button" data-more="search">ابحث في القرآن</button><button type="button" data-more="exit">اخرج من ملء الشاشة</button></div>', e => {
+      (canWake ? '<div class="mx-group">' + row("wake", '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+        "الشاشة منوّرة", wake ? "هتفضل منوّرة وانت بتقرا" : "متطفاش وانت بتقرا",
+        ' aria-pressed="' + !!wake + '"') .replace("</button>", '<span class="mx-switch" aria-hidden="true"></span></button>') + "</div>" : "") +
+      '<div class="mx-tiles">' +
+      '<button type="button" class="mx-tile" data-more="share">' + ic('<path d="M12 3v13M7.5 7.5 12 3l4.5 4.5"/><path d="M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/>') + "<b>شارك الصفحة</b></button>" +
+      '<button type="button" class="mx-tile" data-more="copy">' + ic('<path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/>') + "<b>انسخ الرابط</b></button></div>" +
+      '<div class="mx-group">' +
+      row("search", '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/>', "ابحث في القرآن", "عن آية أو كلمة") +
+      row("exit", '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/>', "اخرج من ملء الشاشة", "") +
+      "</div></div>", e => {
       const b = e.target.closest("[data-more]"); if (!b) return;
       const k = b.dataset.more;
       if (k === "wake") {
-        if (wake) { wake.release().catch(() => {}); wake = null; b.setAttribute("aria-pressed", "false"); b.textContent = "خلّي الشاشة منوّرة وانت بتقرا"; }
-        else navigator.wakeLock.request("screen").then(l => { wake = l; l.addEventListener("release", () => { wake = null; }); b.setAttribute("aria-pressed", "true"); b.textContent = "الشاشة هتفضل منوّرة ✓"; }).catch(() => toast("المتصفح ده مش بيسمح بكده"));
+        const sub = b.querySelector(".mx-mc small");
+        if (wake) { wake.release().catch(() => {}); wake = null; b.setAttribute("aria-pressed", "false"); if (sub) sub.textContent = "متطفاش وانت بتقرا"; }
+        else navigator.wakeLock.request("screen").then(l => { wake = l; l.addEventListener("release", () => { wake = null; }); b.setAttribute("aria-pressed", "true"); if (sub) sub.textContent = "هتفضل منوّرة وانت بتقرا"; }).catch(() => toast("المتصفح ده مش بيسمح بكده"));
       } else if (k === "share") { if (navigator.share) navigator.share({ title: "مصحف المدينة · صفحة " + ard(currentPage), url }).catch(() => {}); else navigator.clipboard && navigator.clipboard.writeText(url).then(() => toast("اتنسخ رابط الصفحة")); }
       else if (k === "copy") { navigator.clipboard && navigator.clipboard.writeText(url).then(() => toast("اتنسخ رابط الصفحة")); }
       else if (k === "search") { set(false); const i = document.querySelector("#v-quran input[type=search], .hub-search input"); if (i) { i.scrollIntoView({ block: "center" }); i.focus(); } }
       else if (k === "exit") set(false);
-    });
+    }, true);
   }
   document.addEventListener("visibilitychange", () => { if (!document.hidden && wake === null) return; });
   bot.addEventListener("click", e => {
