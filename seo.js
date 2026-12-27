@@ -71,3 +71,25 @@
     } catch (err) {}
   }, true);
 })();
+/* Dec 27 (Mo: duas take long to open): prefetch a same-origin page the moment
+   a finger/pointer lands on its link, so the tap opens from cache. */
+(function () {
+  var done = {};
+  function prefetch(a) {
+    try {
+      var u = new URL(a.getAttribute("href"), location.href);
+      if (u.origin !== location.origin || u.pathname === location.pathname || done[u.pathname]) return;
+      if (navigator.connection && navigator.connection.saveData) return;
+      done[u.pathname] = 1;
+      var l = document.createElement("link");
+      l.rel = "prefetch"; l.href = u.pathname;
+      document.head.appendChild(l);
+    } catch (e) {}
+  }
+  ["touchstart", "pointerover", "focusin"].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="/adhkar/"],a[href^="/en/adhkar/"]');
+      if (a) prefetch(a);
+    }, { passive: true, capture: true });
+  });
+})();
