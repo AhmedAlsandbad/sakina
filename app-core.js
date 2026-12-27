@@ -176,6 +176,66 @@ const audio = $("#audio");
 const P = { cur: null, queue: [], qi: 0, loop: false, want: false, retries: 0, stallT: null, state: "idle", onEnd: null, sleepEnd: 0, sleepT: null, sleepAtEnd: false };
 /* Repeat-one-surah: persisted preference, file playback only (never live radio).
    Shared key with the SEO page player (seo-core.js) so the choice follows the user. */
+
+/* Gapless layer (Dec 27, his ask: no audible interruption at all, not just
+   reconnect-after-silence). While a live station plays, a second muted
+   connection to the same station (the qurango mirror where one exists)
+   runs hot beside it; the moment the main clock stalls or waits, sound
+   crossfades to the standby in ~250 ms while the main connection
+   reconnects underneath, then crossfades back. Cost, honestly: live radio
+   uses roughly double data while it plays (skipped on Data Saver). A total
+   network loss still silences both — nothing can play what never arrives —
+   but a single dropped/flaky connection no longer reaches the ear.
+   For recordings the same element preloads the next surah so the queue
+   advances without a loading gap. */
+const sb = new Audio(); sb.preload = "auto"; sb.playsInline = true; sb.volume = 0;
+let sbAudible = false, sbArmedFor = "", sbArmT = null, sbRampT = null, sbVol = 1;
+let wasPlaying = false, gapStart = 0, lastGapMs = null, sbSwitches = 0, nextPreloaded = "";
+function sbUrl(u) {
+  if (u.includes("backup.qurango.net")) return u.replace("backup.qurango.net", "qurango.net");
+  if (u.includes("://qurango.net")) return u.replace("://qurango.net", "://backup.qurango.net");
+  return u + (u.includes("?") ? "&" : "?") + "sb=1";
+}
+function standbyOff() {
+  clearTimeout(sbArmT); clearInterval(sbRampT); sbAudible = false; sbArmedFor = ""; nextPreloaded = "";
+  try { sb.pause(); sb.removeAttribute("src"); sb.load(); } catch (e) {}
+  sb.volume = 0;
+}
+function armStandby() {
+  if (!P.want || !P.cur || P.cur.kind !== "live") return;
+  try { if (navigator.connection && navigator.connection.saveData) return; } catch (e) {}
+  const key = playbackEpoch + ":" + P.cur.url;
+  if (sbArmedFor === key && !sb.paused) return;
+  sbArmedFor = key; sb.volume = 0; sb.src = sbUrl(P.cur.url);
+  const pr = sb.play(); if (pr) pr.catch(() => {});
+}
+function rampVol(el, to, done) {
+  const from = el.volume, t0 = Date.now();
+  const step = () => { const k = Math.min(1, (Date.now() - t0) / 250);
+    el.volume = Math.max(0, Math.min(1, from + (to - from) * k));
+    if (k < 1) sbRampT = setTimeout(step, 25); else if (done) done(); };
+  step();
+}
+function tryStandbyCover() {
+  if (sbAudible) return true;
+  if (!P.cur || P.cur.kind !== "live" || sb.paused || sb.readyState < 3) { armStandby(); return false; }
+  if (!gapStart) gapStart = Date.now();
+  sbVol = audio.volume || 1; sbAudible = true; sbSwitches++;
+  lastGapMs = Date.now() - gapStart; gapStart = 0;
+  rampVol(sb, sbVol); rampVol(audio, 0);
+  paint("playing");
+  return true;
+}
+function standbyHandBack() {
+  if (!sbAudible) return;
+  sbAudible = false; rampVol(audio, sbVol); rampVol(sb, 0);
+}
+function preloadNext() {
+  if (!P.cur || P.cur.kind !== "file") return;
+  const nx = P.queue[P.qi + 1] || (P.loop && P.queue.length > 1 ? P.queue[0] : null) || surahNeighbour(P.cur, 1);
+  if (!nx || !nx.url || nx.url === nextPreloaded || nx.url === P.cur.url) return;
+  nextPreloaded = nx.url; sb.volume = 0; sb.src = nx.url; try { sb.load(); } catch (e) {}
+}
 let repeatOne = store.get("repeatOne", false) === true;
 function paintRepeat() {
   const b = $("#shRepeat"); if (!b) return;
@@ -289,7 +349,9 @@ function slowLoad(st) {
   slowT.push(setTimeout(() => { document.documentElement.dataset.slow = "3"; say(live ? "التحميل بطيء. لسه بنحاول، أو جرّب إذاعة تانية" : "التحميل بطيء. لسه بنحاول، أو جرّب قارئ تاني"); }, 15000));
 }
 function paint(st) {
+  if (st === "loading" && sbAudible) st = "playing";
   P.state = st;
+  try { if ("mediaSession" in navigator) navigator.mediaSession.playbackState = st === "playing" || st === "loading" ? "playing" : "paused"; } catch (e) {}
   slowLoad(st);
   /* review finding 1 (Dec 27): a shared link cues the item with «اضغط للتشغيل»; once it plays the line is the item's own again */
   if (st !== "idle" && P.cur) { const cs = document.getElementById("capSub"); if (cs && /^اضغط للتشغيل · /.test(cs.textContent)) cs.textContent = P.cur.sub || ""; }
@@ -585,7 +647,7 @@ function start(it) {
   { const k = it.key || "", type = k.startsWith("st:") ? "station" : k.startsWith("rad:") ? "reciter_radio" : k.startsWith("q:") ? "surah"
       : k.startsWith("r:") ? "ruqyah" : k.startsWith("sleep:") ? "sleep" : k.startsWith("fatiha") ? "sadaqa_fatiha" : (it.kind || "other");
     track("play", { content_type: type, item_name: it.title, reciter: it.sub || "", riwaya: it.eyebrow || "" }); }
-  playbackEpoch++; clearTimeout(retryTimer); retryPending = false;
+  playbackEpoch++; clearTimeout(retryTimer); retryPending = false; standbyOff(); wasPlaying = false; gapStart = 0;
   P.cur = it; P.retries = 0; P.hostFallbackTried = false; P.altTried = false; setMeta(it); store.set("lastItem", it);
   if (typeof inited !== "undefined" && inited.quran) { renderContinueCard(); updateShelfVisibility(); }
   load(true);
@@ -601,7 +663,7 @@ function hlsAttach(url, epoch) {
   const go = () => {
     if (epoch !== playbackEpoch) return;
     if (!window.Hls || !window.Hls.isSupported()) { fail(); return; }
-    hlsInst = new window.Hls({ lowLatencyMode: false });
+    hlsInst = new window.Hls({ lowLatencyMode: false, maxBufferLength: 60, maxMaxBufferLength: 120, backBufferLength: 30, liveSyncDurationCount: 6, fragLoadingMaxRetry: 6, manifestLoadingMaxRetry: 6, levelLoadingMaxRetry: 6 });
     hlsInst.on(window.Hls.Events.ERROR, (_, d) => {
       if (!d || !d.fatal || epoch !== playbackEpoch) return;
       /* hls.js can heal most fatal network/media errors in place; only a
@@ -628,6 +690,7 @@ function load(fresh) {
   const local = it.kind === "file" && window.sakinaTools && window.sakinaTools.offlineSrc ? window.sakinaTools.offlineSrc(it.url) : "";
   hlsDetach();
   if (it.kind === "live" && /\.m3u8(\?|$)/.test(it.url) && !audio.canPlayType("application/vnd.apple.mpegurl")) { hlsAttach(it.url, epoch); paint("loading"); return; }
+  audio.preload = "auto";
   audio.src = it.kind === "live" ? it.url + (it.url.includes("?") ? "&" : "?") + "t=" + Date.now() : local || it.url;
   audio.playbackRate = it.kind === "live" ? 1 : +($("#rate").value || 1);
   if (fresh && it.kind === "file") {
@@ -661,6 +724,7 @@ function armStall(ms) {
 }
 function fail() {
   clearTimeout(P.stallT);
+  if (wasPlaying) tryStandbyCover();
   if (!P.want || !P.cur || retryPending) return;
   /* No network (Wi-Fi to mobile data, tunnel, lift): keep the intent and wait for the
      connection instead of spending the retries; the "online" handler resumes. */
@@ -707,7 +771,7 @@ function fail() {
     retryTimer = setTimeout(() => { retryPending = false; if (P.want && epoch === playbackEpoch) load(false); }, delay);
   } else { P.want = false; paint("error"); }
 }
-function stop() { playbackEpoch++; clearTimeout(retryTimer); retryPending = false; P.want = false; P.waitNet = false; clearTimeout(P.stallT); audio.pause(); paint("idle"); }
+function stop() { playbackEpoch++; clearTimeout(retryTimer); retryPending = false; P.want = false; P.waitNet = false; clearTimeout(P.stallT); standbyOff(); wasPlaying = false; gapStart = 0; audio.pause(); paint("idle"); }
 function toggle() {
   if (!P.cur) {
     /* Dec 27 (row 71): a saved station is rebuilt from today's list, so an old line (frequencies) never comes back */
@@ -762,7 +826,8 @@ audio.addEventListener("loadedmetadata", () => { const d = audio.duration; if (P
 audio.addEventListener("playing", () => {
   try { sessionStorage.setItem("sakina:played", "1"); } catch (e) {}
   if (document.body.classList.contains("player-idle")) { document.body.classList.remove("player-idle"); const d = $("#dock"); if (d && d.animate && !reducedMotion()) d.animate([{ transform: "translateY(24px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 300, easing: "cubic-bezier(.2,.8,.2,1)" }); }
-  clearTimeout(P.stallT); clearTimeout(retryTimer); retryPending = false; P.retries = 0; P.waitNet = false; paint("playing");
+  clearTimeout(P.stallT); clearTimeout(retryTimer); retryPending = false; P.retries = 0; P.waitNet = false; wasPlaying = true; gapStart = 0; standbyHandBack(); paint("playing");
+  if (P.cur && P.cur.kind === "live") { clearTimeout(sbArmT); sbArmT = setTimeout(armStandby, 4000); } else preloadNext();
   if (P.want && P.cur && playbackStartedEpoch !== playbackEpoch) {
     playbackStartedEpoch = playbackEpoch;
     const it = P.cur, k = it.key || "";
@@ -773,8 +838,8 @@ audio.addEventListener("playing", () => {
 });
 /* a live stream that stops sending data reconnects after 8 s (a fresh connection is quicker than
    waiting); a surah file gets 15 s to refill its buffer before the retry path */
-audio.addEventListener("waiting", () => { if (!P.want) return; paint("loading"); P.loadAt = Date.now(); armStall(P.cur && P.cur.kind === "live" ? 8000 : P.cur && slowHost(P.cur.url) ? 25000 : 15000); });
-audio.addEventListener("stalled", () => { if (P.want) armStall(P.cur && P.cur.kind === "live" ? 8000 : 15000); });
+audio.addEventListener("waiting", () => { if (!P.want) return; if (wasPlaying && !gapStart) gapStart = Date.now(); if (wasPlaying) tryStandbyCover(); paint("loading"); P.loadAt = Date.now(); armStall(P.cur && P.cur.kind === "live" ? 4000 : P.cur && slowHost(P.cur.url) ? 25000 : 7000); });
+audio.addEventListener("stalled", () => { if (!P.want) return; if (wasPlaying && !gapStart) gapStart = Date.now(); if (wasPlaying) tryStandbyCover(); armStall(P.cur && P.cur.kind === "live" ? 4000 : 7000); });
 /* Frozen-clock watchdog: some drops never fire waiting/error — the element
    just stops advancing (dead socket, iOS lock-screen stall). If the clock
    has not moved while the listener still wants playback, reconnect. The
@@ -784,8 +849,8 @@ let wdTime = 0, wdAt = Date.now();
 setInterval(() => {
   if (!P.want || !P.cur || audio.ended || retryPending) { wdTime = audio.currentTime; wdAt = Date.now(); return; }
   if (Math.abs(audio.currentTime - wdTime) > 0.1) { wdTime = audio.currentTime; wdAt = Date.now(); return; }
-  if (!audio.paused && Date.now() - wdAt > (P.cur.kind === "live" ? 12000 : 20000)) { wdAt = Date.now(); fail(); }
-}, 2000);
+  if (!audio.paused && wasPlaying && Date.now() - wdAt > (P.cur.kind === "live" ? 3000 : 8000)) { if (!gapStart) gapStart = wdAt; wdAt = Date.now(); fail(); }
+}, 500);
 audio.addEventListener("pause", () => {
   if (!P.want && !audio.ended && P.state !== "error") { paint("idle"); return; }
   // paused by the system (call, headphones unplugged, lock-screen control): reflect it
@@ -825,7 +890,7 @@ function savePos() {
 }
 audio.addEventListener("pause", savePos);
 audio.addEventListener("pause", () => { if (typeof inited !== "undefined" && inited.quran && P.cur && P.cur.kind === "file") setTimeout(() => { renderContinueCard(); updateShelfVisibility(); }, 60); });
-document.addEventListener("visibilitychange", () => { if (document.hidden) savePos(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) { savePos(); return; } if (P.want && P.cur && audio.paused && !sbAudible && navigator.onLine && !audio.ended) { const pr = audio.play(); if (pr) pr.catch(() => fail()); } });
 window.addEventListener("pagehide", savePos);
 /* Listening hand-off to the content pages (seo-core.js reads the same
    record): what is playing when the page goes away, kept for a minute. */
@@ -856,6 +921,7 @@ audio.addEventListener("timeupdate", () => {
     if (ds !== lastDurSec || showRemaining) { lastDurSec = ds; tDur.textContent = showRemaining && d ? "-" + fmt(Math.max(0, d - t)) : fmt(d); }
   }
   capProg.style.transform = "scaleX(" + (d ? Math.min(1, t / d) : 0) + ")";
+  if (d && d - t < 120) preloadNext();
   const cc = $("#continueCard");
   if (cc && cc.dataset.ready && P.cur && cc.dataset.key === P.cur.key && d) {
     const bar = cc.querySelector(".continue-bar i");
@@ -933,11 +999,11 @@ const vol = $("#vol"), radioVol = $("#radioVolume"), radioVolBtn = $("#radioVolu
 const iPhoneVolume = /iPhone|iPod|iPad/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 vol.value = store.get("vol", .9); audio.volume = +vol.value;
 function showVolume(value) { const percent = Math.round(value * 100); vol.value = radioVol.value = String(value); radioVolValue.textContent = ard(percent) + "٪"; radioVolBtn.style.setProperty("--radio-angle", (value * 270 - 135) + "deg"); if (!iPhoneVolume) { radioVolBtn.setAttribute("aria-valuenow", String(percent)); radioVolBtn.setAttribute("aria-valuetext", ard(percent) + " بالمئة"); } }
-function setVolume(value) { const v = Math.max(0, Math.min(1, Number(value))); audio.volume = v; store.set("vol", v); showVolume(v); }
+function setVolume(value) { const v = Math.max(0, Math.min(1, Number(value))); sbVol = v; if (sbAudible) sb.volume = v; else audio.volume = v; store.set("vol", v); showVolume(v); }
 showVolume(+vol.value);
 vol.oninput = () => setVolume(vol.value);
 radioVol.oninput = () => setVolume(radioVol.value);
-audio.addEventListener("volumechange", () => { if (!iPhoneVolume) showVolume(audio.volume); });
+audio.addEventListener("volumechange", () => { if (!iPhoneVolume && !sbAudible) showVolume(audio.volume); });
 if (iPhoneVolume) {
   radioVol.hidden = true; radioVolValue.hidden = true; $("#radioVolumeHint").hidden = false;
   /* iOS sets the volume from the phone's own buttons only, so the player shows no volume row there */
@@ -3754,7 +3820,7 @@ window.sakinaApp = {
   toggle,
   pause: () => { if (P.want) stop(); },
   resume: () => { if (!P.want && P.cur) toggle(); },
-  info: () => { const it = P.cur; return { item: it, n: surahNumOf(it), playing: !!(it && P.want), state: P.state, retries: P.retries, recName: it ? it.sub || "" : "" }; },
+  info: () => { const it = P.cur; return { item: it, n: surahNumOf(it), playing: !!(it && P.want), state: P.state, retries: P.retries, recName: it ? it.sub || "" : "", gap: { lastGapMs, switches: sbSwitches, standby: !!sbArmedFor, covered: sbAudible, nextPreloaded } }; },
   onChange: f => { toolWatchers.add(f); return () => toolWatchers.delete(f); },
   loadPlayerText, loadQuranFont,
   openSheet: () => openSheet(true),
