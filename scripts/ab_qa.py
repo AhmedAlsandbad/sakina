@@ -290,6 +290,23 @@ with sync_playwright() as p:
             ctx.close()
         res["cls"] = cls
     except Exception as e: res["cls-err"] = str(e)[:300]; bad("cls error")
+    # row 68: slow start messages; row 70: mini player steps aside under the on-air card
+    try:
+        ctx = mk(b, 390, 844, "light"); pg = ctx.new_page()
+        held = []
+        pg.route("**/*radiojar*/**", lambda route: held.append(route))
+        pg.route("**/*.mp3", lambda route: held.append(route))
+        pg.goto(base + "/", wait_until="load"); pg.wait_for_timeout(2500)
+        pg.evaluate("() => { const b = document.querySelector('#stations .st[data-st=\"cairo\"]'); b && b.click(); }")
+        pg.wait_for_timeout(9000)
+        t9 = pg.evaluate("() => [document.documentElement.dataset.slow || '', (document.getElementById('capSub') || {}).textContent]")
+        pg.wait_for_timeout(7000)
+        t16 = pg.evaluate("() => [document.documentElement.dataset.slow || '', (document.getElementById('capSub') || {}).textContent]")
+        res["slow"] = [t9, t16]
+        if t9[0] != "2" or "بيتحمّل" not in (t9[1] or "") or t16[0] != "3": bad("slow loading messages " + str(res["slow"]))
+        pg.screenshot(path=f"{out}/abR-slow.png")
+        ctx.close()
+    except Exception as e: res["slow-err"] = str(e)[:300]; bad("slow error")
     b.close()
 json.dump(res, open(f"{out}/ab.json", "w"), indent=1, ensure_ascii=False)
 print("ok", res["_bad"])

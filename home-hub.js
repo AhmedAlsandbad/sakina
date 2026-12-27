@@ -288,6 +288,16 @@
     air.innerHTML = '<span class="oa-art" aria-hidden="true"></span><div class="oa-copy"><span class="oa-kick"><i class="oa-dot" aria-hidden="true"></i><b class="oa-state">المحطة المختارة</b><span class="oa-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="oa-count" hidden></span></span><span class="oa-title"></span><small class="oa-sub"></small></div><button type="button" class="oa-go">استمع مباشرًا</button>';
     var head = document.getElementById("stationsHeading"); (head || dial).insertAdjacentElement(head ? "afterend" : "beforebegin", air);
     var focusCard = null, lastFocus = null, userTuned = false; var heard = {};
+    /* Dec 27 (row 70): while a station plays, its name and state showed three times on home. With the «على الهواء» card
+       on screen the mini player steps aside; it comes back as soon as the card scrolls away or another tab opens. */
+    if ("IntersectionObserver" in window) {
+      var airSeen = false, syncCap = function () {
+        var i = app.info(), k = i.item && i.item.key || "", hide = airSeen && k.indexOf("st:") === 0 && document.body.dataset.activeView === "radio";
+        if (document.documentElement.classList.contains("air-cap-off") !== hide) document.documentElement.classList.toggle("air-cap-off", hide);
+      };
+      new IntersectionObserver(function (es) { airSeen = es[0].isIntersecting; syncCap(); }, { threshold: .4 }).observe(air);
+      setInterval(syncCap, 1500);
+    }
     row.addEventListener("pointerdown", function () { userTuned = true; }, { passive: true }); row.addEventListener("wheel", function () { userTuned = true; }, { passive: true });
     function nameOf(c) { var h = c && c.querySelector("h3"); return h ? h.textContent.trim() : ""; }
     function stOf(c) { var b = c && c.querySelector("[data-st]"); return b ? b.dataset.st : ""; }

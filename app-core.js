@@ -269,8 +269,28 @@ if ($("#shFav")) $("#shFav").addEventListener("click", () => {
 });
 
 
+/* Dec 27 (row 68): a slow start says so in steps while loading goes on behind: a quiet sign at 3 s, «بتتحمّل» at 8 s,
+   and at 15 s a hint to try again or pick another reciter */
+let slowT = [], slowKey = "";
+function slowLoad(st) {
+  const k = P.cur ? (P.cur.key || P.cur.url || "") : "";
+  if (st !== "loading" || k !== slowKey) {
+    slowT.forEach(clearTimeout); slowT = []; delete document.documentElement.dataset.slow;
+    const cs = document.getElementById("capSub"), ss = document.getElementById("shSub");
+    [cs, ss].forEach(e => { if (e && e.dataset.slowWas != null) { e.textContent = e.dataset.slowWas; delete e.dataset.slowWas; } });
+    slowKey = "";
+  }
+  if (st !== "loading" || slowKey || !P.cur) return;
+  slowKey = k;
+  const live = P.cur.kind === "live" || /^(st|rad):/.test(k);
+  const say = t => ["capSub", "shSub"].forEach(id => { const e = document.getElementById(id); if (!e) return; if (e.dataset.slowWas == null) e.dataset.slowWas = e.textContent; e.textContent = t; });
+  slowT.push(setTimeout(() => { document.documentElement.dataset.slow = "1"; }, 3000));
+  slowT.push(setTimeout(() => { document.documentElement.dataset.slow = "2"; say(live ? "البث بيتحمّل، لحظات…" : "التلاوة بتتحمّل، لحظات…"); }, 8000));
+  slowT.push(setTimeout(() => { document.documentElement.dataset.slow = "3"; say(live ? "التحميل بطيء. لسه بنحاول، أو جرّب إذاعة تانية" : "التحميل بطيء. لسه بنحاول، أو جرّب قارئ تاني"); }, 15000));
+}
 function paint(st) {
   P.state = st;
+  slowLoad(st);
   /* review finding 1 (Dec 27): a shared link cues the item with «اضغط للتشغيل»; once it plays the line is the item's own again */
   if (st !== "idle" && P.cur) { const cs = document.getElementById("capSub"); if (cs && /^اضغط للتشغيل · /.test(cs.textContent)) cs.textContent = P.cur.sub || ""; }
   if (document.documentElement.dataset.player !== st) document.documentElement.dataset.player = st;
@@ -1974,6 +1994,8 @@ INIT.quran = async () => {
     RECITERS.forEach(r => { if (!REC_PHOTOS[r.id]) for (const m of r.moshaf) { const f = PHOTO_BY_FOLDER[photoFolder(m.server)]; if (f) { REC_PHOTOS[r.id] = f; break; } }
       r.name = (NAME_FIX[r.name.replace(/\s+/g, " ").trim()] || r.name).replace(/\s+/g, " "); const t = tight(r.name); if (!REC_PHOTOS[r.id] && PHOTO_BY_NAME[t]) REC_PHOTOS[r.id] = PHOTO_BY_NAME[t]; r.fam = FAMOUS.findIndex(f => f.every(w => norm(r.name).split(" ").includes(norm(w)))); r.letter = sortKey(r.name)[0] || ""; });
     $("#recCount").textContent = ard(RECITERS.length) + " قارئ";
+    /* row 67: the intro counts the library itself */
+    { const qi = document.querySelector("#v-quran .q-intro"); if (qi && RECITERS.length) qi.innerHTML = qi.innerHTML.replace(/أكثر من [٠-٩]+ قارئًا/, ard(RECITERS.length) + " قارئًا"); }
     $("#recSearch").placeholder = "ابحث عن قارئ أو سورة…";
     renderShelf(); renderSurahShelf(); renderRecs(); listifyRails();
     linksReady = false; ensureRecRadioLinks();
@@ -3715,7 +3737,7 @@ window.sakinaApp = {
     addEventListener("hashchange", loadTools, { once: true });
     ["pointerdown", "keydown"].forEach(ev => addEventListener(ev, loadTools, { once: true, passive: true })); } }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=5200b875"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=3420e001"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=53e37f48"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */

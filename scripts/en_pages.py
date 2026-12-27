@@ -512,7 +512,7 @@ def build_reciters(ctx: Ctx) -> list[dict]:
         h1="Quran Reciters",
         intro="<p>Choose a reciter to listen to their recitations of the Holy Quran in the Hafs narration. "
               "Each reciter has a page with well-known surahs, and the Sakina player has the full Quran by "
-              "more than 220 reciters.</p>",
+              "more than 240 reciters.</p>",
         body='<div class="grid">' + cards + "</div>",
         trail=[HOME_TRAIL, (None, "Reciters")],
         cta=CTA.format(text="Every reciter and every surah, with continuous play and a sleep timer", href="/#quran"),
@@ -1399,7 +1399,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
               '<a href="/en/quran-before-sleep/">Quran before sleep</a>'
               '<a href="/en/radio/cairo/">Holy Quran Radio Cairo, live</a></div></section>'),
         trail=[HOME_TRAIL, (None, "The Holy Quran")],
-        cta=CTA.format(text="The whole Quran by more than 220 reciters, with continuous play", href="/#quran"),
+        cta=CTA.format(text="The whole Quran by more than 240 reciters, with continuous play", href="/#quran"),
         links=[("/en/", "Sakina Quran"), ("/en/surahs/", "Surahs"), ("/en/reciters/", "Reciters")],
         sitemap=wave_sitemap(ctx, "quran")))
 
@@ -1474,7 +1474,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
              "acceptedAnswer": {"@type": "Answer", "text": "Yes. In the Sakina player you pick a surah and a "
                                 "reciter and set the sleep timer, and the sound stops by itself after the time "
                                 "you choose."}}]}],
-        cta=CTA.format(text="Every surah by more than 220 reciters, with a sleep timer", href="/#quran"),
+        cta=CTA.format(text="Every surah by more than 240 reciters, with a sleep timer", href="/#quran"),
         links=[("/en/adhkar/sleep/", "Sleep adhkar"), ("/en/surahs/al-mulk/", "Surah Al-Mulk"),
                ("/en/ruqyah/", "Ruqyah"), ("/en/surahs/", "Surahs")],
         sitemap=ar_sitemap(ctx, "quran-before-sleep"))
@@ -1486,13 +1486,13 @@ def build_misc(ctx: Ctx) -> list[dict]:
         ctx, path="en/about", alt="about", page_type="AboutPage",
         title="About Sakina Quran: a Free Quran Website with No Ads",
         description="Sakina Quran is a free Quran website with no ads and no account: live Quran radio, recitations "
-                    "by more than 220 reciters, ruqyah, adhkar and prayer times.",
+                    "by more than 240 reciters, ruqyah, adhkar and prayer times.",
         h1="About Sakina Quran",
         intro="<p>Sakina Quran is a free website that makes it easy to listen to and read the Holy Quran, live "
               "Quran radio, the ruqyah, the daily adhkar and prayer times, through a simple and fast interface.</p>",
         body=('<section class="box"><h2>What is Sakina Quran?</h2><p>A free website with no ads and no account, '
               'made as an ongoing charity (sadaqa jariya). It brings together the heritage live Quran radio stations '
-              'of Cairo (on air since 1964), Riyadh and Sharjah; recitations by more than 220 reciters in the Hafs '
+              'of Cairo (on air since 1964), Riyadh and Sharjah; recitations by more than 240 reciters in the Hafs '
               'narration from Asim only; the Madinah Mushaf with all 604 pages; the surah text in sync with the verse '
               'being recited where timings are available; and the ruqyah, adhkar with a counter and favourites, a digital tasbih counter, and prayer times with sunrise and qibla direction. It can be '
               'installed as an app on your home screen (PWA).</p></section>'
@@ -1745,13 +1745,13 @@ def build_misc(ctx: Ctx) -> list[dict]:
                  '<a href="/en/quran-before-sleep/">Quran before sleep</a></div></section>'
                  f'<section class="box"><h2>Well-known reciters</h2><div class="links">{rlinks}</div></section>'
                  '<section class="box"><h2>The Sakina player</h2><p>The full Sakina player has every surah by more '
-                 'than 220 reciters, continuous play, a sleep timer and lock-screen controls. Its interface is in '
+                 'than 240 reciters, continuous play, a sleep timer and lock-screen controls. Its interface is in '
                  'Arabic for now.</p><p><a class="chip primary" data-open-ar="1" href="/#radio">Open the Sakina player</a></p></section>')
     pages.append(make_page(
         ctx, path="en", alt="",
         title="Sakina Quran: Listen to the Quran and Live Quran Radio",
         description="Listen to the Quran free with no ads: live Quran radio from Cairo, Riyadh, Abu Dhabi and more, MP3 "
-                    "surahs by 220+ reciters, ruqyah, adhkar and prayer times.",
+                    "surahs by 240+ reciters, ruqyah, adhkar and prayer times.",
         h1="Sakina Quran: Listen to the Holy Quran",
         intro="<p>A free Quran website with no ads and no account, made as an ongoing charity. Listen to live Quran "
               "radio, recitations by well-known reciters in the Hafs narration, the ruqyah and the daily adhkar, "
