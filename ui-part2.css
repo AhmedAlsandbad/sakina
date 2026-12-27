@@ -5035,7 +5035,17 @@ html.ss-open,html.ss-open body{overflow:hidden}
 .sleep-screen.ss2 .ss-left.ss-none{font-size:1.5rem;font-weight:500;line-height:1.4}
 /* Dec 27 (with the player work): the prayer card's sky takes the home scene's mosque and minaret on its hill, its windows lit after dark */
 html body #v-prayer #pHero .p-ms{position:absolute!important;z-index:-3;inset-inline-end:4%;bottom:calc(17% - 3px);width:clamp(76px,21%,140px);height:auto;pointer-events:none;display:block}
-html body #v-prayer #pHero .p-msb{fill:var(--h3);transition:fill 1.6s ease}
-html body #v-prayer #pHero .p-win rect{fill:var(--sun);opacity:0;transition:opacity 1.6s ease}
-html body #v-prayer #pHero:is([data-sky="night"],[data-sky="dusk"],[data-sky="fajr"],[data-sky="magh"]) .p-win rect{opacity:.9}
+/* (live check) the home scene's mosque colours: light walls and dome, a gold crescent, dark door, windows lit after dark */
+html body #v-prayer #pHero .p-wall{fill:color-mix(in srgb,var(--h2) 58%,#f3e3c0)}
+html body #v-prayer #pHero .p-dome{fill:color-mix(in srgb,var(--h2) 48%,#f6e0a8)}
+html body #v-prayer #pHero .p-fin{fill:#e6c37a}
+html body #v-prayer #pHero .p-door{fill:color-mix(in srgb,var(--h3) 80%,#000)}
+html body #v-prayer #pHero .p-win path{fill:color-mix(in srgb,var(--h3) 80%,#000);transition:fill 1.6s ease}
+html body #v-prayer #pHero:is([data-sky="night"],[data-sky="dusk"],[data-sky="fajr"],[data-sky="magh"]) .p-win path{fill:#f2c46a}
+html body #v-prayer #pHero:is([data-sky="night"],[data-sky="dusk"],[data-sky="fajr"]) :is(.p-wall,.p-dome){filter:brightness(.82)}
 html body #v-prayer #pHero>:not(.p-sky):not(.p-orb):not(.p-stars):not(.p-ms){position:relative}
+/* (live check) the heart the same size as share beside it */
+html[data-pv] body #sheet.sk2 #shFav.sk-top-fav{width:40px!important;height:40px!important;min-width:40px!important;padding:0!important;box-sizing:border-box}
+html[data-pv] body #sheet.sk2 #shFav.sk-top-fav svg{width:24px!important;height:24px!important}
+html[data-pv] body #sheet.sk2 .sk-share{width:40px!important;height:40px!important;box-sizing:border-box}
+html[data-pv] body #sheet.sk2 .sk-share svg{width:22px!important;height:22px!important}

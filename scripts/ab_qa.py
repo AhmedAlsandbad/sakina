@@ -1,0 +1,117 @@
+"""Review group B (Dec 27, findings 2, 39, 55) and the #233 live-check items. Inner pages: title with one share icon,
+the tool on the first screen at 390x844, full share row at the end. «ليه سكينة؟» only under the home tab. 200% text
+(a 195px-wide page): tab labels do not run into each other and the on-air button does not cover the station. Live-check:
+a nearly finished surah starts from 0, the heart is the same size as share, choosing from «الاستماع الأخير» scrolls the
+player to the top, the home-style mosque in the player, prayer card, lock picture and sleep screen, sleeping owl and birds."""
+import json, sys, base64
+from playwright.sync_api import sync_playwright
+base, out = sys.argv[1].rstrip("/"), sys.argv[2]
+B = open("scripts/b_qa.py").read()
+SEED = B.split('SEED = """')[1].split('"""')[0]
+CLOCK = B.split('CLOCK = """')[1].split('"""')[0]
+res = {"_bad": []}
+def bad(m): res["_bad"].append(m)
+def mk(b, w, h, th="light", t="10:10"):
+    mobile = w < 1000
+    ctx = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=2 if mobile else 1, is_mobile=mobile, has_touch=mobile, locale="ar", timezone_id="Asia/Dubai")
+    ctx.add_init_script(CLOCK % json.dumps("2026-12-27T" + t + ":30+04:00")); ctx.add_init_script(SEED % th)
+    return ctx
+FATIHA = {"kind": "file", "key": "q:husary:1", "title": "سورة الفاتحة", "sub": "محمود خليل الحصري", "eyebrow": "حفص عن عاصم", "url": "https://server13.mp3quran.net/husr/001.mp3"}
+NISA = {"kind": "file", "key": "q:basit:4", "title": "سورة النساء", "sub": "عبدالباسط عبدالصمد", "eyebrow": "حفص عن عاصم", "url": "https://server7.mp3quran.net/basit/004.mp3", "rec": 51}
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    # finding 2: inner pages
+    for path, tool in (("/tasbih/", "#tasbihApp"), ("/memorization-quiz/", "#quizApp"), ("/weekly-wird/", "#wirdApp"), ("/adhkar/evening/", ".seo-content section.box"), ("/surahs/al-mulk/", "h2"), ("/contact/", "h2"), ("/en/tasbih/", "#tasbihApp")):
+        for th in ("light", "dark"):
+            ctx = mk(b, 390, 844, th); pg = ctx.new_page(); key = "page" + path.replace("/", "_") + th
+            try:
+                pg.goto(base + path, wait_until="load"); pg.wait_for_timeout(1500)
+                r = pg.evaluate("""sel => { const R = e => e && e.getBoundingClientRect(); const h = document.querySelector('h1'), ic = document.querySelector('.seo-share-ic'), t = document.querySelector(sel);
+                  const rows = document.querySelectorAll('.seo-share').length, last = document.querySelector('article > .seo-share:last-child');
+                  return { icon: !!ic, sameRow: ic && h ? Math.abs(R(ic).top - R(h).top) < 24 : false, icW: ic ? Math.round(R(ic).width) : 0, toolTop: t ? Math.round(R(t).top + scrollY) : null, shareEnd: !!last, rows,
+                    oldHead: !!document.querySelector('.seo-head .seo-share'), h1: h && h.textContent } }""", tool)
+                res[key] = r
+                if th == "light": pg.screenshot(path=f"{out}/ab{key}.png")
+                if not r["icon"] or not r["sameRow"] or r["oldHead"] or r["icW"] < 44: bad(key + " head " + str(r))
+                if path in ("/tasbih/", "/memorization-quiz/", "/weekly-wird/") and (r["toolTop"] is None or r["toolTop"] > 600): bad(key + " tool not on the first screen " + str(r["toolTop"]))
+            except Exception as e: res[key] = {"error": str(e)[:200]}; bad(key + " error")
+            ctx.close()
+    # finding 39: «ليه سكينة؟» only on home
+    ctx = mk(b, 390, 844); pg = ctx.new_page()
+    try:
+        out39 = {}
+        for h in ("#radio", "#quran", "#ruqyah", "#adhkar", "#prayer", "#radio"):
+            pg.goto(base + "/" + h, wait_until="load"); pg.wait_for_timeout(1800)
+            out39[h] = pg.evaluate("() => { const w = document.querySelector('.why-sakina'); return [document.body.dataset.activeView, w ? getComputedStyle(w).display : null] }")
+        res["why"] = out39
+        if out39["#radio"][1] == "none" or any(v[1] != "none" for k, v in out39.items() if k != "#radio"): bad("why sakina " + str(out39))
+    except Exception as e: res["why"] = str(e)[:200]; bad("why error")
+    ctx.close()
+    # finding 55: 200% text on a phone (about 195px wide), and 320
+    for w, h in ((195, 422), (320, 568)):
+        for th in ("light", "dark"):
+            ctx = mk(b, w, h, th); pg = ctx.new_page(); key = f"text200-{w}-{th}"
+            try:
+                pg.goto(base + "/", wait_until="load"); pg.wait_for_timeout(3000)
+                r = pg.evaluate("""() => { const R = e => e.getBoundingClientRect(); const tabs = [...document.querySelectorAll('.tabs-bottom a')];
+                  const lab = tabs.map(a => { const rg = document.createRange(); rg.selectNodeContents(a); const t = [...rg.getClientRects()].filter(x => x.width > 0 && x.height > 0 && x.height < 40); return t.length ? [Math.min(...t.map(x => x.left)), Math.max(...t.map(x => x.right))] : null; });
+                  let clash = 0; for (let i = 0; i < lab.length; i++) for (let j = i + 1; j < lab.length; j++) if (lab[i] && lab[j] && lab[i][0] < lab[j][1] - 1 && lab[j][0] < lab[i][1] - 1) clash++;
+                  const go = document.querySelector('#onAir .oa-go'), tt = document.querySelector('#onAir .oa-title');
+                  const cover = go && tt && R(go).width && R(tt).width ? (R(go).left < R(tt).right - 1 && R(tt).left < R(go).right - 1 && R(go).top < R(tt).bottom - 1 && R(tt).top < R(go).bottom - 1) : false;
+                  return { clash, cover, names: tabs.map(a => a.textContent.trim() || a.getAttribute('aria-label')) } }""")
+                res[key] = r
+                pg.screenshot(path=f"{out}/ab-{key}.png")
+                oa = pg.query_selector("#onAir")
+                if oa: oa.scroll_into_view_if_needed(); pg.wait_for_timeout(300); oa.screenshot(path=f"{out}/ab-{key}-onair.png")
+                if r["clash"] or r["cover"]: bad(key + " " + str(r))
+            except Exception as e: res[key] = {"error": str(e)[:200]}; bad(key + " error")
+            ctx.close()
+    # live-check items
+    ctx = mk(b, 390, 669); pg = ctx.new_page()
+    try:
+        pg.add_init_script("try{localStorage.setItem('sakina:pos:https://server13.mp3quran.net/husr/001.mp3','50');localStorage.setItem('sakina:dur:https://server13.mp3quran.net/husr/001.mp3','56')}catch(e){}")
+        pg.goto(base + "/", wait_until="load"); pg.wait_for_timeout(3000)
+        pg.evaluate("it => sakinaApp.playItems([it], 0)", FATIHA); pg.wait_for_timeout(3500)
+        r1 = pg.evaluate("() => [sakinaApp.info().item.title, Math.round(document.querySelector('audio').currentTime)]")
+        res["nearEnd"] = r1
+        if r1[0] != "سورة الفاتحة" or r1[1] > 10: bad("nearly finished surah did not start from 0 " + str(r1))
+        pg.evaluate("it => sakinaApp.playItems([it], 0)", NISA); pg.wait_for_timeout(2500)
+        pg.evaluate("() => sakinaApp.openSheet()"); pg.wait_for_timeout(1200)
+        sz = pg.evaluate("() => { const f = document.getElementById('shFav').getBoundingClientRect(), s = document.querySelector('#sheet .sk-share').getBoundingClientRect(), fi = document.querySelector('#shFav svg').getBoundingClientRect(), si = document.querySelector('#sheet .sk-share svg').getBoundingClientRect(); return [Math.round(f.width), Math.round(s.width), Math.round(fi.width), Math.round(si.width)] }")
+        res["heart"] = sz
+        if sz[0] != sz[1]: bad("heart size " + str(sz))
+        pg.evaluate("() => { const s = document.getElementById('sheet'); s.scrollTop = s.scrollHeight; }"); pg.wait_for_timeout(400)
+        hi = pg.query_selector("#sheet .sakina-history-item")
+        if hi:
+            pg.evaluate("() => { const d = document.querySelector('#sheet .sakina-history'); if (d) d.open = true; }"); pg.wait_for_timeout(300)
+            hi = pg.query_selector("#sheet .sakina-history-item")
+            hi.click(); pg.wait_for_timeout(1800)
+            res["historyScroll"] = pg.evaluate("() => [document.getElementById('sheet').scrollTop, sakinaApp.info().item.title]")
+            if res["historyScroll"][0] > 2: bad("player stayed scrolled after a pick " + str(res["historyScroll"]))
+        else: res["historyScroll"] = "no history item"
+        pg.screenshot(path=f"{out}/ab-player-day.png")
+        art = pg.evaluate("() => { const m = navigator.mediaSession && navigator.mediaSession.metadata; return m ? (m.artwork[0] || {}).src || '' : '' }")
+        if art.startswith("data:image/png;base64,"): open(f"{out}/ab-lock-day.png", "wb").write(base64.b64decode(art.split(",", 1)[1]))
+    except Exception as e: res["live"] = str(e)[:300]; bad("live items error")
+    ctx.close()
+    for th, t in (("light", "10:10"), ("dark", "22:30")):
+        ctx = mk(b, 390, 669, th, t); pg = ctx.new_page()
+        try:
+            pg.goto(base + "/", wait_until="load"); pg.wait_for_timeout(3000)
+            pg.evaluate("it => sakinaApp.playItems([it], 0)", NISA); pg.wait_for_timeout(2500)
+            pg.evaluate("() => sakinaApp.openSheet()"); pg.wait_for_timeout(1200)
+            pg.screenshot(path=f"{out}/ab-player-{th}.png", clip={"x": 0, "y": 0, "width": 390, "height": 360})
+            pg.click("#sheetClose"); pg.wait_for_timeout(500)
+            pg.evaluate("() => window.sakinaSleepScreen({ wird: true })"); pg.wait_for_timeout(1200)
+            pg.screenshot(path=f"{out}/ab-sleep-{th}.png")
+            res["sleepers-" + th] = pg.evaluate("() => !!document.querySelector('#sleepScreen .ss-tree')")
+            if not res["sleepers-" + th]: bad("no sleeping owl " + th)
+            pg.keyboard.press("Escape")
+            pg.goto(base + "/#prayer", wait_until="load"); pg.wait_for_timeout(3000)
+            h = pg.query_selector("#pHero")
+            if h: h.screenshot(path=f"{out}/ab-prayer-{th}.png")
+        except Exception as e: res["look-" + th] = str(e)[:200]; bad("look error " + th)
+        ctx.close()
+    b.close()
+json.dump(res, open(f"{out}/ab.json", "w"), indent=1, ensure_ascii=False)
+print("ok", res["_bad"])
