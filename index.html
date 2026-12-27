@@ -548,7 +548,7 @@
 <audio id="audio" preload="none" playsinline></audio>
 
 <script src="data.js?v=bab79372" defer></script>
-<script src="app.js?v=a8f885c7" defer></script>
+<script src="app.js?v=ac8cc59a" defer></script>
 <script>/* Dec 27 regression guard: date + section tabs work before app-core loads.
    A tap on الإذاعات before the app booted used to leave for the /radio/ SEO page,
    and the date pill stood empty until home-hub ran. Both are settled here, first. */
@@ -560,8 +560,8 @@ el.textContent=[out,g].filter(Boolean).join(" · ");}}catch(e){}
 var S={"/":"radio","/radio/":"radio","/quran/":"quran","/ruqyah/":"ruqyah","/adhkar/":"adhkar","/prayer-times/":"prayer"};
 document.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
 var a=e.target.closest&&e.target.closest("a");if(!a)return;var v=S[a.getAttribute("href")];if(!v||a.closest(".brand-intro"))return;
-if(window.__sakinaRouterReady)return; /* app-core handles it (stations scroll) once booted */
-e.preventDefault();if(v==="radio")window.sakinaToStations=function(){var t=document.getElementById("stationsHeading");if(t)t.scrollIntoView({block:"start"})};
+if(window.__sakinaRouterReady)return; /* app-core handles it once booted; tabs open at top, body /radio/ links go to stations */
+e.preventDefault();if(v==="radio"&&!a.dataset.nav)window.sakinaToStations=function(){var t=document.getElementById("stationsHeading");if(t)t.scrollIntoView({block:"start"})};
 if(location.hash==="#"+v){if(v==="radio"&&window.sakinaToStations){window.sakinaToStations();window.sakinaToStations=null}else scrollTo(0,0)}else location.hash="#"+v;},true);})();</script>
 </body>
 </html>

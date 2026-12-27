@@ -1309,12 +1309,12 @@ document.addEventListener("click", e => {
   if (link.closest(".brand-intro")) return;
   e.preventDefault();
   const hash = "#" + view;
-  /* Dec 24: the Radio tab (and any /radio/ link) takes you to the stations, not the top of the home page. The logo ("/") still goes to the top. */
-  /* Dec 27 (row 54, his word): the five tabs (bottom bar and the desktop top bar) always open their page from the top;
-     only other /radio/ links in the page body still take you down to the stations. */
-  /* Dec 27 (his note): the Radio tab opened the home top once and the /radio/
-     page another time. It now always opens the stations section in the app. */
-  const toStations = view === "radio" && link.getAttribute("href") === "/radio/";
+  /* Dec 27 evening (his word): «الاذاعات لما ادوس عليها تفتح فوق الرئيسية مش تحت» —
+     the five tabs (data-nav: bottom bar + desktop top bar) always open their
+     view from the TOP of the page, Radios included. Only non-tab /radio/
+     links in the page body/footer still take you down to the stations. */
+  const toStations = view === "radio" && link.getAttribute("href") === "/radio/" && !link.dataset.nav;
+  if (!toStations) window.sakinaToStations = null; /* a tab tap cancels any pending stations scroll */
   const goStations = () => { const t = $("#stationsHeading"); if (!t) return; const top = t.getBoundingClientRect().top + scrollY - (($("header.top") || {}).offsetHeight || 64) - 8; window.scrollTo({ top: Math.max(0, top), behavior: scrollBehavior() }); };
   if (location.hash === hash) { if (toStations) goStations(); else window.scrollTo(0, 0); return; }
   if (toStations) window.sakinaToStations = goStations;
