@@ -1,0 +1,4070 @@
+{
+"phone": {
+"log": [
+[
+1056,
+"LCP",
+1036,
+"radio-basmala"
+],
+[
+1605,
+"LCP",
+1588,
+"scene-title"
+],
+[
+2112,
+"SHIFT",
+0.073,
+[
+"scene-acts y467>407 h96>96",
+"hub-hello hub-find y808>748 h15>75",
+"#text y407>340 h46>46",
+"sceneCards y713>653 h20>65",
+"hub-search-tx y0>780 h0>43"
+]
+],
+[
+2608,
+"SHIFT",
+0,
+[
+"#text y341>331 h70>70"
+]
+],
+[
+3792,
+"FONTS",
+"Readex Pro,Aref Ruqaa,Readex Pro,Amiri,Amiri,Amiri Quran,Amiri"
+],
+[
+3803,
+"SHIFT",
+0,
+[
+"#text y86>78 h42>42"
+]
+],
+[
+3843,
+"SHIFT",
+0.001,
+[
+"[object SVGAnimatedString] y764>764 h23>23"
+]
+],
+[
+3859,
+"SHIFT",
+0.009,
+[
+"A y757>757 h58>58",
+"A y757>757 h58>58",
+"[object SVGAnimatedString] y764>764 h23>23"
+]
+],
+[
+3893,
+"SHIFT",
+0,
+[
+"[object SVGAnimatedString] y775>764 h23>23"
+]
+],
+[
+4121,
+"SHIFT",
+0.139,
+[
+"scene-body y283>412 h354>354",
+"sceneCards y655>784 h65>39",
+"hub-hello hub-find y750>0 h73>0",
+"B y794>0 h20>0",
+"B y794>0 h20>0"
+]
+],
+[
+4464,
+"DCL"
+],
+[
+4469,
+"SIZE",
+"hubScene",
+348,
+500
+],
+[
+4469,
+"SIZE",
+"sceneCards",
+348,
+129
+],
+[
+4469,
+"SIZE",
+"scene-body",
+348,
+354
+],
+[
+5033,
+"FONTS",
+"Amiri"
+],
+[
+8704,
+"MUT",
+"attributes",
+"hubPrayers",
+"data-now",
+"851.83"
+],
+[
+8704,
+"MUT",
+"attributes",
+"hubPrayers",
+"data-rise",
+"07:03"
+],
+[
+8704,
+"MUT",
+"attributes",
+"hp past",
+"data-t",
+"05:40"
+],
+[
+8704,
+"MUT",
+"childList",
+"SPAN",
+"",
+""
+],
+[
+8704,
+"MUT",
+"attributes",
+"hp past",
+"class",
+"hp past"
+],
+[
+8704,
+"MUT",
+"attributes",
+"hp past",
+"data-t",
+"12:23"
+],
+[
+8704,
+"MUT",
+"childList",
+"SPAN",
+"",
+""
+],
+[
+8704,
+"MUT",
+"attributes",
+"hp past",
+"class",
+"hp past"
+],
+[
+8704,
+"MUT",
+"attributes",
+"hp next",
+"data-t",
+"15:18"
+],
+[
+8704,
+"MUT",
+"childList",
+"SPAN",
+"",
+""
+],
+[
+8704,
+"MUT",
+"attributes",
+"hp next",
+"class",
+"hp next"
+],
+[
+8704,
+"MUT",
+"attributes",
+"hp",
+"data-t",
+"17:41"
+],
+[
+8704,
+"MUT",
+"childList",
+"SPAN",
+"",
+""
+],
+[
+8704,
+"MUT",
+"attributes",
+"hp",
+"data-t",
+"19:00"
+],
+[
+8704,
+"MUT",
+"childList",
+"SPAN",
+"",
+""
+],
+[
+8704,
+"MUT",
+"attributes",
+"hubPrayers",
+"class",
+"hub-prayers lp-on lp-draw"
+],
+[
+8704,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: 68px; --sy: -54px; --so: 96px 132px; --sk: 1; --sv: 1.00; --bkx: 254px; --"
+],
+[
+8704,
+"MUT",
+"attributes",
+"hubScene",
+"class",
+"scene has-land ow-day sky-now tb-away sc-sunup"
+],
+[
+8704,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: 68px; --sy: -54px; --so: 96px 132px; --sk: 1; --sv: 1.00; --bkx: 254px; --"
+],
+[
+8704,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: 68px; --sy: -54px; --so: 96px 132px; --sk: 1; --sv: 1.00; --bkx: 254px; --"
+],
+[
+8704,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: 68px; --sy: -54px; --so: 96px 132px; --sk: 1; --sv: 1.00; --bkx: 254px; --"
+],
+[
+8704,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: 68px; --sy: -54px; --so: 96px 132px; --sk: 1; --sv: 1.00; --bkx: 254px; --"
+],
+[
+8704,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: 68px; --sy: -54px; --so: 96px 132px; --sk: 1; --sv: 1.00; --bkx: 254px; --"
+],
+[
+8704,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: 68px; --sy: -54px; --so: 96px 132px; --sk: 1; --sv: 1.00; --bkx: 254px; --"
+],
+[
+8704,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: 68px; --sy: -54px; --so: 96px 132px; --sk: 1; --sv: 1.00; --bkx: 254px; --"
+],
+[
+8704,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: 68px; --sy: -54px; --so: 96px 132px; --sk: 1; --sv: 1.00; --bkx: 254px; --"
+],
+[
+8704,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: 68px; --sy: -54px; --so: 96px 132px; --sk: 1; --sv: 1.00; --bkx: 254px; --"
+],
+[
+8704,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: 68px; --sy: -54px; --so: 96px 132px; --sk: 1; --sv: 1.00; --bkx: 254px; --"
+],
+[
+8704,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"d",
+"M330.0 145.0L327.3 145.0L324.6 145.0L321.9 145.0L319.2 145.0L316.5 145.0L313.8 1"
+],
+[
+8704,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"style",
+""
+],
+[
+8704,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cx",
+"330.0"
+],
+[
+8704,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cy",
+"145.0"
+],
+[
+8704,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"style",
+""
+],
+[
+8704,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cx",
+"199.0"
+],
+[
+8704,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cy",
+"66.0"
+],
+[
+8704,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"style",
+""
+],
+[
+8704,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cx",
+"142.2"
+],
+[
+8704,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cy",
+"96.3"
+],
+[
+8704,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"style",
+""
+],
+[
+8704,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cx",
+"95.7"
+],
+[
+8704,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cy",
+"144.7"
+],
+[
+8704,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"style",
+""
+],
+[
+8704,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cx",
+"70.0"
+],
+[
+8704,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cy",
+"145.0"
+],
+[
+8704,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"d",
+"M330.0 145.0L328.3 145.0L326.5 145.0L324.8 145.0L323.1 145.0L321.3 145.0L319.6 1"
+],
+[
+8704,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"class",
+"arc-dot past"
+],
+[
+8704,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"class",
+"arc-dot past"
+],
+[
+8704,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"class",
+"arc-dot next"
+],
+[
+8704,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"viewBox",
+"0 0 384 799"
+],
+[
+8704,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"width",
+"384"
+],
+[
+8704,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"height",
+"799"
+],
+[
+8704,
+"MUT",
+"childList",
+"[object SVGAnimatedString]",
+"",
+""
+],
+[
+8704,
+"MUT",
+"attributes",
+"hubScene",
+"class",
+"scene has-land ow-day sky-now tb-away sc-sunup"
+],
+[
+8704,
+"MUT",
+"attributes",
+"hubScene",
+"class",
+"scene has-land ow-day sky-now tb-away sc-sunup"
+],
+[
+8704,
+"MUT",
+"attributes",
+"hubScene",
+"class",
+"scene has-land ow-day sky-now tb-away sc-sunup"
+],
+[
+8704,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"style",
+"opacity: 0;"
+],
+[
+8704,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"r",
+"0"
+],
+[
+8704,
+"MUT",
+"attributes",
+"hp next",
+"style",
+"--pr: 0.622;"
+],
+[
+8704,
+"MUT",
+"attributes",
+"hubPrayers",
+"class",
+"hub-prayers lp-on lp-draw"
+],
+[
+8704,
+"MUT",
+"attributes",
+"hubPrayers",
+"style",
+"--lp-p: 0.4244; --lp-x: 57.562; --lp-yy: 9.98px;"
+],
+[
+8704,
+"MUT",
+"attributes",
+"hubPrayers",
+"style",
+"--lp-p: 0.4244; --lp-x: 57.562; --lp-yy: 9.98px;"
+],
+[
+8704,
+"MUT",
+"attributes",
+"hubPrayers",
+"style",
+"--lp-p: 0.4244; --lp-x: 57.562; --lp-yy: 9.98px;"
+],
+[
+8704,
+"MUT",
+"attributes",
+"hubPrayers",
+"class",
+"hub-prayers lp-on lp-draw"
+],
+[
+8704,
+"MUT",
+"attributes",
+"pill pill-ghost",
+"href",
+"/ruqyah/"
+],
+[
+8704,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"data-k",
+"ruq"
+],
+[
+8704,
+"MUT",
+"childList",
+"[object SVGAnimatedString]",
+"",
+""
+],
+[
+8704,
+"MUT",
+"characterData",
+"pill pill-ghost",
+"",
+""
+],
+[
+8704,
+"MUT",
+"attributes",
+"pill pill-ghost",
+"class",
+"pill pill-ghost"
+],
+[
+8704,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"d",
+"M100 100a19 19 0 1 0 19 26 17.2 17.2 0 1 1-19-26z"
+],
+[
+8732,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"d",
+"M330.0 145.0L328.3 145.0L326.5 145.0L324.8 145.0L323.1 145.0L321.3 145.0L319.6 1"
+],
+[
+8732,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"viewBox",
+"0 0 384 799"
+],
+[
+8732,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"width",
+"384"
+],
+[
+8732,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"height",
+"799"
+],
+[
+8732,
+"MUT",
+"childList",
+"[object SVGAnimatedString]",
+"",
+""
+],
+[
+8732,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"style",
+"opacity: 0;"
+],
+[
+8732,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"r",
+"0"
+],
+[
+8732,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"d",
+"M330.0 145.0L328.3 145.0L326.5 145.0L324.8 145.0L323.1 145.0L321.3 145.0L319.6 1"
+],
+[
+8732,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"r",
+"0"
+],
+[
+8732,
+"MUT",
+"attributes",
+"pill pill-ghost",
+"class",
+"pill pill-ghost"
+],
+[
+8732,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"d",
+"M100 100a19 19 0 1 0 19 26 17.2 17.2 0 1 1-19-26z"
+],
+[
+8760,
+"MUT",
+"attributes",
+"hubScene",
+"class",
+"scene has-land ow-day tb-away sc-sunup"
+],
+[
+8760,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"d",
+"M330.0 145.0L328.3 145.0L326.5 145.0L324.8 145.0L323.1 145.0L321.3 145.0L319.6 1"
+],
+[
+8760,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"r",
+"0"
+],
+[
+8769,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"d",
+"M330.0 145.0L327.3 145.0L324.6 145.0L321.9 145.0L319.2 145.0L316.5 145.0L313.8 1"
+],
+[
+8769,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cx",
+"330.0"
+],
+[
+8769,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cy",
+"145.0"
+],
+[
+8769,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cx",
+"199.0"
+],
+[
+8769,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cy",
+"66.0"
+],
+[
+8769,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cx",
+"142.2"
+],
+[
+8769,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cy",
+"96.3"
+],
+[
+8769,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cx",
+"95.7"
+],
+[
+8769,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cy",
+"144.7"
+],
+[
+8769,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cx",
+"70.0"
+],
+[
+8769,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cy",
+"145.0"
+],
+[
+8769,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"d",
+"M330.0 145.0L328.3 145.0L326.5 145.0L324.8 145.0L323.1 145.0L321.3 145.0L319.6 1"
+],
+[
+8769,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"r",
+"0"
+],
+[
+8843,
+"SHIFT",
+0.014,
+[
+"dock y714>703 h109>120"
+]
+],
+[
+9259,
+"SHIFT",
+0.233,
+[
+"scene-body y412>149 h253>354",
+"hub-hello hub-find y0>680 h0>124",
+"sceneCards y0>521 h0>129",
+"hub-note-wrap y0>794 h0>29"
+]
+],
+[
+9276,
+"MUT",
+"attributes",
+"pill pill-ghost",
+"class",
+"pill pill-ghost"
+],
+[
+9477,
+"SHIFT",
+0.106,
+[
+"scene-body y149>266 h354>354",
+"sceneCards y521>638 h129>129",
+"hub-hello hub-find y680>797 h124>26",
+"hub-note-wrap y794>0 h29>0"
+]
+],
+[
+9480,
+"MUT",
+"attributes",
+"pill pill-ghost",
+"class",
+"pill pill-ghost"
+],
+[
+10404,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: 104px; --sy: 28px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px;"
+],
+[
+10404,
+"MUT",
+"attributes",
+"hubScene",
+"class",
+"scene has-land ow-day tb-away sc-sunup arc-fit"
+],
+[
+10404,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: 104px; --sy: 28px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px;"
+],
+[
+10404,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: 104px; --sy: 28px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px;"
+],
+[
+10404,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: 104px; --sy: 28px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px;"
+],
+[
+10404,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: 104px; --sy: 28px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px;"
+],
+[
+10404,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"d",
+"M266.6 183.2L265.5 183.2L264.4 183.2L263.3 183.2L262.2 183.2L261.2 183.2L260.1 1"
+],
+[
+10404,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cx",
+"266.6"
+],
+[
+10404,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cy",
+"183.2"
+],
+[
+10404,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cx",
+"213.9"
+],
+[
+10404,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cy",
+"155.1"
+],
+[
+10404,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cx",
+"190.9"
+],
+[
+10404,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cy",
+"167.4"
+],
+[
+10404,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cx",
+"172.2"
+],
+[
+10404,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cy",
+"182.9"
+],
+[
+10404,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cx",
+"161.9"
+],
+[
+10404,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cy",
+"183.2"
+],
+[
+10404,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"d",
+"M266.6 183.2L265.9 183.2L265.2 183.2L264.5 183.2L263.8 183.2L263.1 183.2L262.4 1"
+],
+[
+10404,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"viewBox",
+"0 0 412 648"
+],
+[
+10404,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"width",
+"412"
+],
+[
+10404,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"height",
+"648"
+],
+[
+10404,
+"MUT",
+"childList",
+"[object SVGAnimatedString]",
+"",
+""
+],
+[
+10404,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: 104px; --sy: 28px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px;"
+],
+[
+10404,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: 104px; --sy: 28px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px;"
+],
+[
+10404,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"style",
+"opacity: 0;"
+],
+[
+10404,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"r",
+"0"
+],
+[
+10404,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"d",
+"M266.6 183.2L265.9 183.2L265.2 183.2L264.5 183.2L263.8 183.2L263.1 183.2L262.4 1"
+],
+[
+10404,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"r",
+"0"
+],
+[
+10404,
+"SIZE",
+"hubScene",
+368,
+483
+],
+[
+10404,
+"SIZE",
+"sceneCards",
+368,
+115
+],
+[
+10404,
+"SIZE",
+"scene-body",
+368,
+350
+],
+[
+10469,
+"SHIFT",
+0.016,
+[
+"dock y703>748 h120>75",
+"hd y11>10 h40>44"
+]
+],
+[
+10790,
+"MUT",
+"childList",
+"hubDate",
+"",
+""
+],
+[
+10790,
+"MUT",
+"childList",
+"hubDate",
+"",
+""
+],
+[
+10790,
+"MUT",
+"childList",
+"hubDate",
+"",
+""
+],
+[
+10790,
+"MUT",
+"childList",
+"hubDate",
+"",
+""
+],
+[
+10790,
+"MUT",
+"childList",
+"scNextTx",
+"",
+""
+],
+[
+10790,
+"MUT",
+"childList",
+"sceneListenTx",
+"",
+""
+],
+[
+10790,
+"MUT",
+"childList",
+"[object SVGAnimatedString]",
+"",
+""
+],
+[
+11187,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: 104px; --sy: 26px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px;"
+],
+[
+11187,
+"MUT",
+"attributes",
+"hubScene",
+"class",
+"scene has-land ow-day tb-away sc-sunup arc-fit"
+],
+[
+11187,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: 104px; --sy: 26px; --so: 96px 132px; --sk: 0.56; --sv: 1.00; --bkx: 304px;"
+],
+[
+11187,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"d",
+"M265.9 181.1L264.8 181.1L263.7 181.1L262.7 181.0L261.6 181.0L260.5 181.0L259.4 1"
+],
+[
+11187,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cx",
+"265.9"
+],
+[
+11187,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cy",
+"181.1"
+],
+[
+11187,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cx",
+"213.7"
+],
+[
+11187,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cy",
+"153.5"
+],
+[
+11187,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cx",
+"191.0"
+],
+[
+11187,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cy",
+"165.7"
+],
+[
+11187,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cx",
+"172.5"
+],
+[
+11187,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cy",
+"180.7"
+],
+[
+11187,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cx",
+"162.3"
+],
+[
+11187,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cy",
+"181.1"
+],
+[
+11187,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"d",
+"M265.9 181.1L265.2 181.1L264.5 181.1L263.8 181.1L263.1 181.1L262.4 181.0L261.8 1"
+],
+[
+11187,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"viewBox",
+"0 0 412 655"
+],
+[
+11187,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"width",
+"412"
+],
+[
+11187,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"height",
+"655"
+],
+[
+11187,
+"MUT",
+"childList",
+"[object SVGAnimatedString]",
+"",
+""
+],
+[
+11187,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"style",
+"opacity: 0;"
+],
+[
+11187,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"r",
+"0"
+],
+[
+11187,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"d",
+"M265.9 181.1L265.2 181.1L264.5 181.1L263.8 181.1L263.1 181.1L262.4 181.0L261.8 1"
+],
+[
+11187,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"r",
+"0"
+],
+[
+11187,
+"SIZE",
+"hubScene",
+368,
+490
+],
+[
+11187,
+"SIZE",
+"sceneCards",
+368,
+121
+],
+[
+11292,
+"MUT",
+"attributes",
+"hubPrayers",
+"class",
+"hub-prayers lp-on"
+],
+[
+11292,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"d",
+"M265.9 181.1L265.2 181.1L264.5 181.1L263.8 181.1L263.1 181.1L262.4 181.0L261.8 1"
+],
+[
+11292,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"r",
+"0"
+],
+[
+11292,
+"MUT",
+"attributes",
+"hubPrayers",
+"style",
+"--lp-p: 0.4244; --lp-x: 57.557; --lp-yy: 9.98px;"
+],
+[
+11292,
+"MUT",
+"attributes",
+"pill pill-ghost",
+"class",
+"pill pill-ghost"
+],
+[
+11292,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"d",
+"M100 100a19 19 0 1 0 19 26 17.2 17.2 0 1 1-19-26z"
+],
+[
+11314,
+"SHIFT",
+0,
+[
+"#text y666>673 h17>17"
+]
+],
+[
+11418,
+"MUT",
+"attributes",
+"hubScene",
+"class",
+"scene has-land ow-day tb-away sc-sunup arc-fit fl-on"
+],
+[
+11418,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"style",
+"--fi: 3; opacity: 0;"
+],
+[
+11418,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"style",
+"--fi: 4; opacity: 0;"
+],
+[
+11418,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"d",
+"M265.9 181.1L265.2 181.1L264.5 181.1L263.8 181.1L263.1 181.1L262.4 181.0L261.8 1"
+],
+[
+11418,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"r",
+"0"
+],
+[
+11425,
+"FONTS",
+"El Messiri,Readex Pro,Readex Pro"
+],
+[
+12335,
+"FONTS",
+"Amiri Quran"
+],
+[
+21978,
+"MUT",
+"attributes",
+"hubScene",
+"class",
+"scene has-land ow-day tb-away sc-sunup arc-fit"
+],
+[
+21978,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"style",
+"--fi: 0; opacity: 0;"
+],
+[
+21978,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"style",
+"--fi: 1; opacity: 0;"
+],
+[
+21978,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"style",
+"--fi: 2; opacity: 0;"
+],
+[
+21978,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"d",
+"M265.9 181.1L265.2 181.1L264.5 181.1L263.8 181.1L263.1 181.1L262.4 181.0L261.7 1"
+],
+[
+21978,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"r",
+"0"
+]
+],
+"loaded": [
+[
+"elmessiri-600-arabic.woff2?v=e20c4e05",
+"font"
+],
+[
+"readex-pro-400-arabic.woff2?v=60d93182",
+"font"
+],
+[
+"appearance.js?v=96486945",
+"script"
+],
+[
+"aref-ruqaa-700-arabic-subset.woff2?v=e5b",
+"font"
+],
+[
+"analytics.js?v=e448587e",
+"script"
+],
+[
+"app.bundle.css?v=74fa2ba2",
+"stylesheet"
+],
+[
+"readex-pro-400-latin.woff2?v=9fff99a7",
+"font"
+],
+[
+"ui-part2.css?v=4299ee9b",
+"stylesheet"
+],
+[
+"amiri-700-arabic.woff2?v=d27b5393",
+"font"
+],
+[
+"amiri-700-latin.woff2?v=e87708a1",
+"font"
+],
+[
+"scene-alive.js?v=78ba4b8f",
+"script"
+],
+[
+"amiri-quran-400-latin.woff2?v=1a014fa9",
+"font"
+],
+[
+"amiri-400-arabic.woff2?v=15422c5f",
+"font"
+],
+[
+"app.js?v=73a8618f",
+"script"
+],
+[
+"data.js?v=bab79372",
+"script"
+],
+[
+"amiri-400-latin.woff2?v=277a4d94",
+"font"
+],
+[
+"app-core.js?v=abb981fa",
+"script"
+],
+[
+"motion.js?v=53e37f48",
+"script"
+],
+[
+"app-loader.js?v=2de58e7f",
+"script"
+],
+[
+"home-polish.js?v=bb64be22",
+"script"
+],
+[
+"sakina-tools.css?v=2c116ef8",
+"stylesheet"
+],
+[
+"media-session.js?v=a767f0ba",
+"script"
+],
+[
+"season.js?v=c4fc2cd2",
+"script"
+],
+[
+"push-config.js?v=15781e39",
+"script"
+],
+[
+"home-hub.js?v=8865304e",
+"script"
+],
+[
+"pwa.js?v=9d835665",
+"script"
+],
+[
+"smart-audio-cache.js?v=4218a866",
+"script"
+],
+[
+"sakina-digits-700.woff2?v=c53f8ea9",
+"font"
+],
+[
+"sakina-digits-400.woff2?v=c59d20f3",
+"font"
+],
+[
+"ux-enhancements.js?v=7ebb1f28",
+"script"
+],
+[
+"sakina-tools.js?v=55bf89c9",
+"script"
+],
+[
+"ui-refresh.js?v=ea51a764",
+"script"
+],
+[
+"reminders.js?v=e054a26b",
+"script"
+],
+[
+"amiri-quran-400-arabic.woff2?v=9b208435",
+"font"
+]
+]
+},
+"desktop": {
+"log": [
+[
+147,
+"DCL"
+],
+[
+153,
+"SIZE",
+"hubScene",
+848,
+292
+],
+[
+153,
+"SIZE",
+"sceneCards",
+267,
+129
+],
+[
+153,
+"SIZE",
+"scene-body",
+554,
+194
+],
+[
+159,
+"FONTS",
+"Readex Pro,Readex Pro,Amiri,Aref Ruqaa,Amiri,Amiri,Amiri Quran"
+],
+[
+161,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"d",
+"M330.0 145.0L327.3 145.0L324.6 145.0L321.9 145.0L319.2 145.0L316.5 145.0L313.8 1"
+],
+[
+161,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"d",
+"M330.0 145.0L329.0 145.0L328.0 145.0L327.1 145.0L326.1 145.0L325.1 145.0L324.1 1"
+],
+[
+161,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"r",
+"0"
+],
+[
+239,
+"LCP",
+236,
+"scene-title"
+],
+[
+443,
+"SIZE",
+"sceneCards",
+267,
+107
+],
+[
+443,
+"SIZE",
+"scene-body",
+554,
+268
+],
+[
+463,
+"SHIFT",
+0.002,
+[
+"tabs-top y9>11 h73>50",
+"hd y25>14 h42>44",
+"[object SVGAnimatedString] y22>9 h48>54"
+]
+],
+[
+543,
+"MUT",
+"childList",
+"hubDate",
+"",
+""
+],
+[
+543,
+"MUT",
+"childList",
+"hubDate",
+"",
+""
+],
+[
+543,
+"MUT",
+"childList",
+"hubDate",
+"",
+""
+],
+[
+543,
+"MUT",
+"childList",
+"hubDate",
+"",
+""
+],
+[
+543,
+"MUT",
+"childList",
+"scNextTx",
+"",
+""
+],
+[
+543,
+"MUT",
+"childList",
+"sceneListenTx",
+"",
+""
+],
+[
+543,
+"MUT",
+"childList",
+"[object SVGAnimatedString]",
+"",
+""
+],
+[
+618,
+"SIZE",
+"sceneCards",
+267,
+103
+],
+[
+650,
+"FONTS",
+"El Messiri,Readex Pro,Readex Pro,Amiri"
+],
+[
+761,
+"MUT",
+"childList",
+"sceneListenTx",
+"",
+""
+],
+[
+761,
+"MUT",
+"childList",
+"[object SVGAnimatedString]",
+"",
+""
+],
+[
+799,
+"FONTS",
+"Amiri Quran"
+],
+[
+836,
+"MUT",
+"childList",
+"sceneListenTx",
+"",
+""
+],
+[
+836,
+"MUT",
+"childList",
+"[object SVGAnimatedString]",
+"",
+""
+],
+[
+991,
+"MUT",
+"childList",
+"hubDate",
+"",
+""
+],
+[
+991,
+"MUT",
+"childList",
+"hubDate",
+"",
+""
+],
+[
+991,
+"MUT",
+"childList",
+"hubDate",
+"",
+""
+],
+[
+991,
+"MUT",
+"childList",
+"hubDate",
+"",
+""
+],
+[
+991,
+"MUT",
+"attributes",
+"hubPrayers",
+"data-now",
+"852.10"
+],
+[
+991,
+"MUT",
+"attributes",
+"hubPrayers",
+"data-rise",
+"07:03"
+],
+[
+991,
+"MUT",
+"attributes",
+"hp past",
+"data-t",
+"05:40"
+],
+[
+991,
+"MUT",
+"childList",
+"SPAN",
+"",
+""
+],
+[
+991,
+"MUT",
+"attributes",
+"hp past",
+"class",
+"hp past"
+],
+[
+991,
+"MUT",
+"attributes",
+"hp past",
+"data-t",
+"12:23"
+],
+[
+991,
+"MUT",
+"childList",
+"SPAN",
+"",
+""
+],
+[
+991,
+"MUT",
+"attributes",
+"hp past",
+"class",
+"hp past"
+],
+[
+991,
+"MUT",
+"attributes",
+"hp next",
+"data-t",
+"15:18"
+],
+[
+991,
+"MUT",
+"childList",
+"SPAN",
+"",
+""
+],
+[
+991,
+"MUT",
+"attributes",
+"hp next",
+"class",
+"hp next"
+],
+[
+991,
+"MUT",
+"attributes",
+"hp",
+"data-t",
+"17:41"
+],
+[
+991,
+"MUT",
+"childList",
+"SPAN",
+"",
+""
+],
+[
+991,
+"MUT",
+"attributes",
+"hp",
+"data-t",
+"19:00"
+],
+[
+991,
+"MUT",
+"childList",
+"SPAN",
+"",
+""
+],
+[
+991,
+"MUT",
+"attributes",
+"hubPrayers",
+"class",
+"hub-prayers lp-on lp-draw"
+],
+[
+991,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: 68px; --sy: -54px; --so: 96px 132px; --sk: 1; --sv: 1.00; --bkx: 526px; --"
+],
+[
+991,
+"MUT",
+"attributes",
+"hubScene",
+"class",
+"scene has-land ow-day sky-now tb-away sc-sunup"
+],
+[
+991,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: 68px; --sy: -54px; --so: 96px 132px; --sk: 1; --sv: 1.00; --bkx: 526px; --"
+],
+[
+991,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: 68px; --sy: -54px; --so: 96px 132px; --sk: 1; --sv: 1.00; --bkx: 526px; --"
+],
+[
+991,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: 68px; --sy: -54px; --so: 96px 132px; --sk: 1; --sv: 1.00; --bkx: 526px; --"
+],
+[
+991,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: 68px; --sy: -54px; --so: 96px 132px; --sk: 1; --sv: 1.00; --bkx: 526px; --"
+],
+[
+991,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: 68px; --sy: -54px; --so: 96px 132px; --sk: 1; --sv: 1.00; --bkx: 526px; --"
+],
+[
+991,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: 68px; --sy: -54px; --so: 96px 132px; --sk: 1; --sv: 1.00; --bkx: 526px; --"
+],
+[
+991,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: 68px; --sy: -54px; --so: 96px 132px; --sk: 1; --sv: 1.00; --bkx: 526px; --"
+],
+[
+991,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: 68px; --sy: -54px; --so: 96px 132px; --sk: 1; --sv: 1.00; --bkx: 526px; --"
+],
+[
+991,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: 68px; --sy: -54px; --so: 96px 132px; --sk: 1; --sv: 1.00; --bkx: 526px; --"
+],
+[
+991,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: 68px; --sy: -54px; --so: 96px 132px; --sk: 1; --sv: 1.00; --bkx: 526px; --"
+],
+[
+991,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"d",
+"M330.0 145.0L327.3 145.0L324.6 145.0L321.9 145.0L319.2 145.0L316.5 145.0L313.8 1"
+],
+[
+991,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"style",
+""
+],
+[
+991,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cx",
+"330.0"
+],
+[
+991,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cy",
+"145.0"
+],
+[
+991,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"style",
+""
+],
+[
+991,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cx",
+"199.0"
+],
+[
+991,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cy",
+"66.0"
+],
+[
+991,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"style",
+""
+],
+[
+991,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cx",
+"142.2"
+],
+[
+991,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cy",
+"96.3"
+],
+[
+991,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"style",
+""
+],
+[
+991,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cx",
+"95.7"
+],
+[
+991,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cy",
+"144.7"
+],
+[
+991,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"style",
+""
+],
+[
+991,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cx",
+"70.0"
+],
+[
+991,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cy",
+"145.0"
+],
+[
+991,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"d",
+"M330.0 145.0L328.3 145.0L326.5 145.0L324.8 145.0L323.1 145.0L321.3 145.0L319.6 1"
+],
+[
+991,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"class",
+"arc-dot past"
+],
+[
+991,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"class",
+"arc-dot past"
+],
+[
+991,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"class",
+"arc-dot next"
+],
+[
+991,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"viewBox",
+"0 0 928 360"
+],
+[
+991,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"width",
+"928"
+],
+[
+991,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"height",
+"360"
+],
+[
+991,
+"MUT",
+"childList",
+"[object SVGAnimatedString]",
+"",
+""
+],
+[
+991,
+"MUT",
+"attributes",
+"hubScene",
+"class",
+"scene has-land ow-day sky-now tb-away sc-sunup"
+],
+[
+991,
+"MUT",
+"attributes",
+"hubScene",
+"class",
+"scene has-land ow-day sky-now tb-away sc-sunup"
+],
+[
+991,
+"MUT",
+"attributes",
+"hubScene",
+"class",
+"scene has-land ow-day sky-now tb-away sc-sunup"
+],
+[
+991,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"style",
+"opacity: 0;"
+],
+[
+991,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"r",
+"0"
+],
+[
+991,
+"MUT",
+"attributes",
+"hp next",
+"style",
+"--pr: 0.623;"
+],
+[
+991,
+"MUT",
+"attributes",
+"hubPrayers",
+"class",
+"hub-prayers lp-on lp-draw"
+],
+[
+991,
+"MUT",
+"attributes",
+"hubPrayers",
+"style",
+"--lp-p: 0.4247; --lp-x: 57.531; --lp-yy: 9.98px;"
+],
+[
+991,
+"MUT",
+"attributes",
+"hubPrayers",
+"style",
+"--lp-p: 0.4247; --lp-x: 57.531; --lp-yy: 9.98px;"
+],
+[
+991,
+"MUT",
+"attributes",
+"hubPrayers",
+"style",
+"--lp-p: 0.4247; --lp-x: 57.531; --lp-yy: 9.98px;"
+],
+[
+991,
+"MUT",
+"attributes",
+"hubPrayers",
+"class",
+"hub-prayers lp-on lp-draw"
+],
+[
+991,
+"MUT",
+"attributes",
+"pill pill-ghost",
+"href",
+"/ruqyah/"
+],
+[
+991,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"data-k",
+"ruq"
+],
+[
+991,
+"MUT",
+"childList",
+"[object SVGAnimatedString]",
+"",
+""
+],
+[
+991,
+"MUT",
+"characterData",
+"pill pill-ghost",
+"",
+""
+],
+[
+991,
+"MUT",
+"attributes",
+"pill pill-ghost",
+"class",
+"pill pill-ghost"
+],
+[
+991,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"d",
+"M100 100a19 19 0 1 0 19 26 17.2 17.2 0 1 1-19-26z"
+],
+[
+1011,
+"MUT",
+"childList",
+"scNextTx",
+"",
+""
+],
+[
+1011,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"d",
+"M330.0 145.0L328.3 145.0L326.5 145.0L324.8 145.0L323.1 145.0L321.3 145.0L319.6 1"
+],
+[
+1011,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"r",
+"0"
+],
+[
+1011,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"d",
+"M330.0 145.0L328.3 145.0L326.5 145.0L324.8 145.0L323.1 145.0L321.3 145.0L319.6 1"
+],
+[
+1011,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"r",
+"0"
+],
+[
+1011,
+"MUT",
+"attributes",
+"pill pill-ghost",
+"class",
+"pill pill-ghost"
+],
+[
+1011,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"d",
+"M100 100a19 19 0 1 0 19 26 17.2 17.2 0 1 1-19-26z"
+],
+[
+1021,
+"SIZE",
+"sceneCards",
+267,
+121
+],
+[
+1037,
+"SHIFT",
+0,
+[
+"sceneCards y370>352 h103>121",
+"[object SVGAnimatedString] y394>386 h26>26"
+]
+],
+[
+1056,
+"MUT",
+"attributes",
+"hubScene",
+"class",
+"scene has-land ow-day tb-away sc-sunup"
+],
+[
+1056,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"d",
+"M330.0 145.0L328.3 145.0L326.5 145.0L324.8 145.0L323.1 145.0L321.3 145.0L319.6 1"
+],
+[
+1056,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"r",
+"0"
+],
+[
+1092,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: -15px; --sy: 7px; --so: 96px 132px; --sk: 0.72; --sv: 1.00; --bkx: 273px; "
+],
+[
+1092,
+"MUT",
+"attributes",
+"hubScene",
+"class",
+"scene has-land ow-day tb-away sc-sunup arc-fit"
+],
+[
+1092,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: -15px; --sy: 7px; --so: 96px 132px; --sk: 0.72; --sv: 1.00; --bkx: 273px; "
+],
+[
+1092,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: -15px; --sy: 7px; --so: 96px 132px; --sk: 0.72; --sv: 1.00; --bkx: 273px; "
+],
+[
+1092,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: -15px; --sy: 7px; --so: 96px 132px; --sk: 0.72; --sv: 1.00; --bkx: 273px; "
+],
+[
+1092,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"d",
+"M125.2 170.7L124.5 170.7L123.8 170.7L123.1 170.7L122.4 170.7L121.7 170.7L120.9 1"
+],
+[
+1092,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cx",
+"125.2"
+],
+[
+1092,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cy",
+"170.7"
+],
+[
+1092,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cx",
+"90.8"
+],
+[
+1092,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cy",
+"132.4"
+],
+[
+1092,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cx",
+"75.9"
+],
+[
+1092,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cy",
+"148.4"
+],
+[
+1092,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cx",
+"63.6"
+],
+[
+1092,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cy",
+"170.4"
+],
+[
+1092,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cx",
+"56.9"
+],
+[
+1092,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"cy",
+"170.7"
+],
+[
+1092,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"d",
+"M125.2 170.7L124.8 170.7L124.3 170.7L123.8 170.7L123.4 170.7L122.9 170.7L122.5 1"
+],
+[
+1092,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"viewBox",
+"0 0 928 360"
+],
+[
+1092,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"width",
+"928"
+],
+[
+1092,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"height",
+"360"
+],
+[
+1092,
+"MUT",
+"childList",
+"[object SVGAnimatedString]",
+"",
+""
+],
+[
+1092,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: -15px; --sy: 7px; --so: 96px 132px; --sk: 0.72; --sv: 1.00; --bkx: 273px; "
+],
+[
+1092,
+"MUT",
+"attributes",
+"hubScene",
+"style",
+"--sx: -15px; --sy: 7px; --so: 96px 132px; --sk: 0.72; --sv: 1.00; --bkx: 273px; "
+],
+[
+1092,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"style",
+"opacity: 0;"
+],
+[
+1092,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"r",
+"0"
+],
+[
+1092,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"d",
+"M125.2 170.7L124.8 170.7L124.3 170.7L123.8 170.7L123.4 170.7L122.9 170.7L122.5 1"
+],
+[
+1092,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"r",
+"0"
+],
+[
+2794,
+"MUT",
+"attributes",
+"hubPrayers",
+"class",
+"hub-prayers lp-on"
+],
+[
+2794,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"d",
+"M125.2 170.7L124.8 170.7L124.3 170.7L123.8 170.7L123.4 170.7L122.9 170.7L122.5 1"
+],
+[
+2794,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"r",
+"0"
+],
+[
+2794,
+"MUT",
+"attributes",
+"hp next",
+"style",
+"--pr: 0.624;"
+],
+[
+2794,
+"MUT",
+"attributes",
+"hubPrayers",
+"style",
+"--lp-p: 0.4247; --lp-x: 57.528; --lp-yy: 9.98px;"
+],
+[
+2794,
+"MUT",
+"attributes",
+"pill pill-ghost",
+"class",
+"pill pill-ghost"
+],
+[
+2794,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"d",
+"M100 100a19 19 0 1 0 19 26 17.2 17.2 0 1 1-19-26z"
+],
+[
+3493,
+"MUT",
+"attributes",
+"hubScene",
+"class",
+"scene has-land ow-day tb-away sc-sunup arc-fit fl-on"
+],
+[
+3493,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"d",
+"M125.2 170.7L124.8 170.7L124.3 170.7L123.8 170.7L123.4 170.7L122.9 170.7L122.5 1"
+],
+[
+3493,
+"MUT",
+"attributes",
+"[object SVGAnimatedString]",
+"r",
+"0"
+]
+],
+"loaded": [
+[
+"aref-ruqaa-700-arabic-subset.woff2?v=e5b",
+"font"
+],
+[
+"readex-pro-400-arabic.woff2?v=60d93182",
+"font"
+],
+[
+"elmessiri-600-arabic.woff2?v=e20c4e05",
+"font"
+],
+[
+"amiri-700-arabic.woff2?v=d27b5393",
+"font"
+],
+[
+"appearance.js?v=96486945",
+"script"
+],
+[
+"analytics.js?v=e448587e",
+"script"
+],
+[
+"scene-alive.js?v=78ba4b8f",
+"script"
+],
+[
+"readex-pro-400-latin.woff2?v=9fff99a7",
+"font"
+],
+[
+"amiri-400-arabic.woff2?v=15422c5f",
+"font"
+],
+[
+"amiri-700-latin.woff2?v=e87708a1",
+"font"
+],
+[
+"amiri-quran-400-latin.woff2?v=1a014fa9",
+"font"
+],
+[
+"app.js?v=73a8618f",
+"script"
+],
+[
+"data.js?v=bab79372",
+"script"
+],
+[
+"ui-part2.css?v=4299ee9b",
+"stylesheet"
+],
+[
+"app.bundle.css?v=74fa2ba2",
+"stylesheet"
+],
+[
+"app-core.js?v=abb981fa",
+"script"
+],
+[
+"sakina-digits-400.woff2?v=c59d20f3",
+"font"
+],
+[
+"sakina-digits-700.woff2?v=c53f8ea9",
+"font"
+],
+[
+"amiri-400-latin.woff2?v=277a4d94",
+"font"
+],
+[
+"home-hub.js?v=8865304e",
+"script"
+],
+[
+"motion.js?v=53e37f48",
+"script"
+],
+[
+"season.js?v=c4fc2cd2",
+"script"
+],
+[
+"home-polish.js?v=bb64be22",
+"script"
+],
+[
+"app-loader.js?v=2de58e7f",
+"script"
+],
+[
+"scene-alive.js?v=78ba4b8f",
+"script"
+],
+[
+"pwa.js?v=9d835665",
+"script"
+],
+[
+"media-session.js?v=a767f0ba",
+"script"
+],
+[
+"ui-refresh.js?v=ea51a764",
+"script"
+],
+[
+"amiri-quran-400-arabic.woff2?v=9b208435",
+"font"
+],
+[
+"push-config.js?v=15781e39",
+"script"
+],
+[
+"reminders.js?v=e054a26b",
+"script"
+],
+[
+"sakina-tools.css?v=2c116ef8",
+"stylesheet"
+],
+[
+"smart-audio-cache.js?v=4218a866",
+"script"
+],
+[
+"ux-enhancements.js?v=7ebb1f28",
+"script"
+],
+[
+"sakina-tools.js?v=55bf89c9",
+"script"
+]
+]
+},
+"ramadan-desktop": {
+"log": [
+[
+120,
+"DCL"
+],
+[
+123,
+"SIZE",
+"crumbs",
+828,
+44
+],
+[
+123,
+"SIZE",
+"ramadanApp",
+828,
+4779
+],
+[
+123,
+"SIZE",
+"seo-head",
+824,
+139
+],
+[
+123,
+"SIZE",
+"box rm-times",
+778,
+925
+],
+[
+123,
+"SIZE",
+"H3",
+221,
+27
+],
+[
+123,
+"SIZE",
+"muted rm-card-date",
+221,
+48
+],
+[
+123,
+"SIZE",
+"times",
+221,
+201
+],
+[
+123,
+"SIZE",
+"muted rm-card-method",
+221,
+24
+],
+[
+123,
+"SIZE",
+"rm-card-actions",
+221,
+105
+],
+[
+123,
+"SIZE",
+"H3",
+221,
+27
+],
+[
+123,
+"SIZE",
+"muted rm-card-date",
+221,
+48
+],
+[
+123,
+"SIZE",
+"times",
+221,
+201
+],
+[
+123,
+"SIZE",
+"muted rm-card-method",
+221,
+48
+],
+[
+123,
+"SIZE",
+"rm-card-actions",
+221,
+105
+],
+[
+123,
+"SIZE",
+"H3",
+221,
+27
+],
+[
+123,
+"SIZE",
+"muted rm-card-date",
+221,
+48
+],
+[
+123,
+"SIZE",
+"times",
+221,
+201
+],
+[
+123,
+"SIZE",
+"muted rm-card-method",
+221,
+24
+],
+[
+123,
+"SIZE",
+"rm-card-actions",
+221,
+105
+],
+[
+123,
+"SIZE",
+"box",
+778,
+354
+],
+[
+123,
+"SIZE",
+"rmImsakBox",
+778,
+1886
+],
+[
+123,
+"SIZE",
+"box",
+778,
+311
+],
+[
+123,
+"SIZE",
+"box",
+778,
+240
+],
+[
+123,
+"SIZE",
+"box",
+778,
+399
+],
+[
+123,
+"SIZE",
+"box",
+778,
+74
+],
+[
+123,
+"SIZE",
+"seo-share seo-share-after",
+520,
+44
+],
+[
+123,
+"SIZE",
+"cta",
+790,
+56
+],
+[
+123,
+"SIZE",
+"related",
+828,
+84
+],
+[
+123,
+"SIZE",
+"links",
+828,
+44
+],
+[
+142,
+"FONTS",
+"El Messiri,Amiri,Amiri,Readex Pro,Readex Pro,Readex Pro,Readex Pro"
+],
+[
+156,
+"SIZE",
+"ramadanApp",
+828,
+4818
+],
+[
+156,
+"SIZE",
+"box rm-times",
+778,
+964
+],
+[
+156,
+"SIZE",
+"times",
+221,
+241
+],
+[
+156,
+"SIZE",
+"times",
+221,
+241
+],
+[
+156,
+"SIZE",
+"times",
+221,
+241
+],
+[
+160,
+"SHIFT",
+0.005,
+[
+"time y627>667 h150>150",
+"time y627>667 h150>150",
+"time y627>667 h150>150",
+"time y627>667 h150>150",
+"time y627>667 h150>150"
+]
+],
+[
+173,
+"LCP",
+172,
+"P"
+],
+[
+265,
+"SIZE",
+"ramadanApp",
+828,
+5808
+],
+[
+265,
+"SIZE",
+"box rm-times rm-js rm-one",
+790,
+663
+],
+[
+265,
+"SIZE",
+"H3",
+760,
+27
+],
+[
+265,
+"SIZE",
+"muted rm-card-date",
+760,
+24
+],
+[
+265,
+"SIZE",
+"times",
+760,
+201
+],
+[
+265,
+"SIZE",
+"muted rm-card-method",
+760,
+24
+],
+[
+265,
+"SIZE",
+"rm-card-actions",
+760,
+50
+],
+[
+265,
+"SIZE",
+"H3",
+0,
+0
+],
+[
+265,
+"SIZE",
+"muted rm-card-date",
+0,
+0
+],
+[
+265,
+"SIZE",
+"times",
+0,
+0
+],
+[
+265,
+"SIZE",
+"muted rm-card-method",
+0,
+0
+],
+[
+265,
+"SIZE",
+"rm-card-actions",
+0,
+0
+],
+[
+265,
+"SIZE",
+"H3",
+0,
+0
+],
+[
+265,
+"SIZE",
+"muted rm-card-date",
+0,
+0
+],
+[
+265,
+"SIZE",
+"times",
+0,
+0
+],
+[
+265,
+"SIZE",
+"muted rm-card-method",
+0,
+0
+],
+[
+265,
+"SIZE",
+"rm-card-actions",
+0,
+0
+],
+[
+265,
+"SIZE",
+"box rv",
+790,
+880
+],
+[
+265,
+"SIZE",
+"rmImsakBox",
+790,
+1876
+],
+[
+265,
+"SIZE",
+"box rv",
+790,
+309
+],
+[
+265,
+"SIZE",
+"box rv",
+790,
+238
+],
+[
+265,
+"SIZE",
+"box rv",
+790,
+399
+],
+[
+265,
+"SIZE",
+"box rv",
+790,
+72
+],
+[
+273,
+"SHIFT",
+0.396,
+[
+"box rm-times rm-js rm-one y305>0 h595>0"
+]
+],
+[
+310,
+"SIZE",
+"ramadanApp",
+828,
+4668
+],
+[
+310,
+"SIZE",
+"rmImsakBox",
+790,
+736
+]
+],
+"loaded": [
+[
+"readex-pro-400-arabic.woff2?v=60d93182",
+"font"
+],
+[
+"ui-part2.css?v=4299ee9b",
+"stylesheet"
+],
+[
+"seo.bundle.css?v=e3735600",
+"stylesheet"
+],
+[
+"elmessiri-600-arabic.woff2?v=e20c4e05",
+"font"
+],
+[
+"amiri-700-arabic.woff2?v=d27b5393",
+"font"
+],
+[
+"appearance.js?v=96486945",
+"script"
+],
+[
+"analytics.js?v=e448587e",
+"script"
+],
+[
+"seo.js?v=65a767f1",
+"script"
+],
+[
+"amiri-700-latin.woff2?v=e87708a1",
+"font"
+],
+[
+"sakina-digits-400.woff2?v=c59d20f3",
+"font"
+],
+[
+"sakina-digits-700.woff2?v=c53f8ea9",
+"font"
+],
+[
+"seo-core.js?v=e0389f32",
+"script"
+],
+[
+"season.js?v=c4fc2cd2",
+"script"
+],
+[
+"ramadan.js?v=18892f52",
+"script"
+],
+[
+"app-loader.js?v=2de58e7f",
+"script"
+],
+[
+"pwa.js?v=9d835665",
+"script"
+],
+[
+"push-config.js?v=15781e39",
+"script"
+],
+[
+"reminders.js?v=e054a26b",
+"script"
+]
+]
+},
+"ramadan-phone": {
+"log": [
+[
+4734,
+"LCP",
+4684,
+"P"
+],
+[
+4915,
+"DCL"
+],
+[
+4951,
+"SIZE",
+"crumbs",
+384,
+44
+],
+[
+4951,
+"SIZE",
+"ramadanApp",
+384,
+6408
+],
+[
+4951,
+"SIZE",
+"seo-head",
+380,
+202
+],
+[
+4951,
+"SIZE",
+"box rm-times",
+354,
+1808
+],
+[
+4952,
+"SIZE",
+"H3",
+324,
+27
+],
+[
+4952,
+"SIZE",
+"muted rm-card-date",
+324,
+48
+],
+[
+4952,
+"SIZE",
+"times",
+324,
+201
+],
+[
+4952,
+"SIZE",
+"muted rm-card-method",
+324,
+24
+],
+[
+4952,
+"SIZE",
+"rm-card-actions",
+324,
+50
+],
+[
+4952,
+"SIZE",
+"H3",
+324,
+27
+],
+[
+4952,
+"SIZE",
+"muted rm-card-date",
+324,
+48
+],
+[
+4952,
+"SIZE",
+"times",
+324,
+201
+],
+[
+4952,
+"SIZE",
+"muted rm-card-method",
+324,
+48
+],
+[
+4952,
+"SIZE",
+"rm-card-actions",
+324,
+50
+],
+[
+4952,
+"SIZE",
+"H3",
+324,
+27
+],
+[
+4952,
+"SIZE",
+"muted rm-card-date",
+324,
+48
+],
+[
+4952,
+"SIZE",
+"times",
+324,
+201
+],
+[
+4952,
+"SIZE",
+"muted rm-card-method",
+324,
+24
+],
+[
+4952,
+"SIZE",
+"rm-card-actions",
+324,
+50
+],
+[
+4952,
+"SIZE",
+"box",
+354,
+529
+],
+[
+4952,
+"SIZE",
+"rmImsakBox",
+354,
+1934
+],
+[
+4952,
+"SIZE",
+"box",
+354,
+457
+],
+[
+4952,
+"SIZE",
+"box",
+354,
+334
+],
+[
+4952,
+"SIZE",
+"box",
+354,
+588
+],
+[
+4952,
+"SIZE",
+"box",
+354,
+106
+],
+[
+4952,
+"SIZE",
+"seo-share seo-share-after",
+384,
+44
+],
+[
+4952,
+"SIZE",
+"cta",
+346,
+114
+],
+[
+4952,
+"SIZE",
+"related",
+384,
+84
+],
+[
+4952,
+"SIZE",
+"links",
+384,
+44
+],
+[
+4962,
+"FONTS",
+"El Messiri,Amiri,Readex Pro,Readex Pro,Readex Pro,Readex Pro,Amiri"
+],
+[
+6107,
+"SIZE",
+"ramadanApp",
+384,
+6982
+],
+[
+6107,
+"SIZE",
+"box rv",
+354,
+1110
+],
+[
+6107,
+"SIZE",
+"rmImsakBox",
+354,
+1926
+],
+[
+6274,
+"SIZE",
+"ramadanApp",
+384,
+6785
+],
+[
+6274,
+"SIZE",
+"box rm-times rm-js rm-one",
+346,
+810
+],
+[
+6274,
+"SIZE",
+"H3",
+316,
+27
+],
+[
+6274,
+"SIZE",
+"muted rm-card-date",
+316,
+48
+],
+[
+6274,
+"SIZE",
+"times",
+316,
+201
+],
+[
+6274,
+"SIZE",
+"muted rm-card-method",
+316,
+24
+],
+[
+6274,
+"SIZE",
+"rm-card-actions",
+316,
+50
+],
+[
+6274,
+"SIZE",
+"H3",
+0,
+0
+],
+[
+6274,
+"SIZE",
+"muted rm-card-date",
+0,
+0
+],
+[
+6274,
+"SIZE",
+"times",
+0,
+0
+],
+[
+6274,
+"SIZE",
+"muted rm-card-method",
+0,
+0
+],
+[
+6274,
+"SIZE",
+"rm-card-actions",
+0,
+0
+],
+[
+6274,
+"SIZE",
+"H3",
+0,
+0
+],
+[
+6274,
+"SIZE",
+"muted rm-card-date",
+0,
+0
+],
+[
+6274,
+"SIZE",
+"times",
+0,
+0
+],
+[
+6274,
+"SIZE",
+"muted rm-card-method",
+0,
+0
+],
+[
+6274,
+"SIZE",
+"rm-card-actions",
+0,
+0
+],
+[
+6274,
+"SIZE",
+"box rv",
+346,
+1108
+],
+[
+6274,
+"SIZE",
+"rmImsakBox",
+346,
+1924
+],
+[
+6274,
+"SIZE",
+"box rv",
+346,
+487
+],
+[
+6274,
+"SIZE",
+"box rv",
+346,
+332
+],
+[
+6274,
+"SIZE",
+"box rv",
+346,
+588
+],
+[
+6274,
+"SIZE",
+"box rv",
+346,
+104
+],
+[
+6302,
+"SHIFT",
+0.563,
+[
+"box rm-times rm-js rm-one y360>0 h463>0"
+]
+],
+[
+6347,
+"SIZE",
+"ramadanApp",
+384,
+5645
+],
+[
+6347,
+"SIZE",
+"rmImsakBox",
+346,
+784
+]
+],
+"loaded": [
+[
+"ui-part2.css?v=4299ee9b",
+"stylesheet"
+],
+[
+"seo.bundle.css?v=e3735600",
+"stylesheet"
+],
+[
+"elmessiri-600-arabic.woff2?v=e20c4e05",
+"font"
+],
+[
+"readex-pro-400-arabic.woff2?v=60d93182",
+"font"
+],
+[
+"amiri-700-arabic.woff2?v=d27b5393",
+"font"
+],
+[
+"analytics.js?v=e448587e",
+"script"
+],
+[
+"appearance.js?v=96486945",
+"script"
+],
+[
+"sakina-digits-400.woff2?v=c59d20f3",
+"font"
+],
+[
+"sakina-digits-700.woff2?v=c53f8ea9",
+"font"
+],
+[
+"seo.js?v=65a767f1",
+"script"
+],
+[
+"amiri-700-latin.woff2?v=e87708a1",
+"font"
+],
+[
+"seo-core.js?v=e0389f32",
+"script"
+],
+[
+"app-loader.js?v=2de58e7f",
+"script"
+],
+[
+"ramadan.js?v=18892f52",
+"script"
+],
+[
+"season.js?v=c4fc2cd2",
+"script"
+],
+[
+"push-config.js?v=15781e39",
+"script"
+],
+[
+"pwa.js?v=9d835665",
+"script"
+],
+[
+"reminders.js?v=e054a26b",
+"script"
+]
+]
+}
+}
