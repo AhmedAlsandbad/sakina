@@ -258,6 +258,98 @@
     return p;
   }
 
+  /* Dec 27 (rows 60 and 61, his ask «حاجات في الموقع شبه اللوحه»): the full player and the lock-screen picture share the
+     home scene's sky and hills for the hour of the day. The colours are the home scene's own (scene-alive.js); on the home
+     page they are read from the live scene, elsewhere from this city's sunrise and Maghrib (saved by the prayer times). */
+  const SKY = {
+    night: ["#0c1730", "#1b2c52", "#384870", "#f3e6c4", "#1c2745", "#141c34", "#0b1122", 1],
+    fajr: ["#26345a", "#7b6f9a", "#f0b98a", "#ffd9a8", "#4a4f6e", "#343a58", "#1f2440", .35],
+    rise: ["#3a4c7e", "#d98f86", "#ffc98f", "#ffcf8f", "#5d5a72", "#403f5a", "#26263e", .08],
+    morn: ["#3f73a6", "#7eaacd", "#e8d9b0", "#ffd98a", "#86a98f", "#5f8a6d", "#3f6550", 0],
+    noon: ["#356a9c", "#6f9fc6", "#d4e0df", "#ffe7a6", "#83a48c", "#5c8569", "#3d614d", 0],
+    asr: ["#5d5486", "#c98a5e", "#f2c47c", "#ffe2a3", "#7d5d4c", "#5b4136", "#3a2a24", 0],
+    gold: ["#4f4a80", "#d8875c", "#f7bf75", "#ffc98a", "#6e4c45", "#4e3532", "#2f2022", 0],
+    magh: ["#352a52", "#ad5568", "#f19b5c", "#ffb877", "#4d3047", "#35223b", "#1f1527", .25],
+    dusk: ["#1e2346", "#4a3a66", "#8a5a72", "#f3e6c4", "#2a2a48", "#1c1d36", "#10122a", .7]
+  };
+  const hexRgb = c => { const m = String(c).match(/\d+(\.\d+)?/g); if (/^rgb/.test(c) && m) return m.slice(0, 3).map(Number);
+    return [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)]; };
+  const mixRgb = (a, b, f) => { const x = hexRgb(a), y = hexRgb(b); return "rgb(" + x.map((v, i) => Math.round(v + (y[i] - v) * f)).join(",") + ")"; };
+  function skyNow() {
+    /* home page: the scene is already tinted by the real prayer times */
+    const hs = document.getElementById("hubScene");
+    if (hs && hs.style.getPropertyValue("--s1")) {
+      const v = k => hs.style.getPropertyValue(k).trim();
+      const c = ["--s1", "--s2", "--s3", "--sun", "--h1", "--h2", "--h3"].map(v);
+      if (c.every(Boolean)) return { c, st: +v("--st") || 0 };
+    }
+    let a = 6 * 60 + 40, b = 17 * 60 + 50, tz = "";
+    try { const w = JSON.parse(localStorage.getItem("sakina:dayWindow")); if (w && w.a > 0 && w.b > w.a) { a = w.a; b = w.b; } } catch (_) {}
+    try { tz = JSON.parse(localStorage.getItem("sakina:cityTz")) || ""; } catch (_) {}
+    let n;
+    try { const p = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: tz || undefined }).format(new Date()).split(":"); n = +p[0] * 60 + +p[1]; }
+    catch (_) { const d = new Date(); n = d.getHours() * 60 + d.getMinutes(); }
+    const F = a - 80, D = (a + b) / 2, A = b - 150, I = b + 80;
+    const keys = [[F - 15, "night"], [F + 20, "fajr"], [a, "rise"], [a + 75, "morn"], [D, "noon"], [A, "asr"], [b - 25, "gold"], [b, "magh"], [b + (I - b) / 2, "dusk"], [I, "night"]];
+    for (let j = 1; j < keys.length; j++) if (keys[j][0] <= keys[j - 1][0]) keys[j][0] = keys[j - 1][0] + 1;
+    let p0 = ["", "night"], p1 = p0, f = 0;
+    if (n >= keys[0][0] && n < keys[keys.length - 1][0]) for (let i = 0; i < keys.length - 1; i++) if (n >= keys[i][0] && n < keys[i + 1][0]) { p0 = keys[i]; p1 = keys[i + 1]; f = (n - p0[0]) / (p1[0] - p0[0]); break; }
+    const A0 = SKY[p0[1]], B0 = SKY[p1[1]];
+    return { c: A0.slice(0, 7).map((x, i) => mixRgb(x, B0[i], f)), st: A0[7] + (B0[7] - A0[7]) * f };
+  }
+  /* one drawing for both: hills as wave paths, a small mosque on the middle hill, stars and the moon at night, the sun by day */
+  function sceneParts(W, H) {
+    const wave = (y0, amp, k, ph, bump) => { let d = "M0 " + H + " L0 " + (y0 + amp * Math.sin(ph)).toFixed(1);
+      for (let i = 1; i <= 32; i++) { const x = W * i / 32, u = x / W; d += " L" + x.toFixed(1) + " " + (y0 + amp * Math.sin(u * k + ph) - (bump ? bump(u) : 0)).toFixed(1); }
+      return d + " L" + W + " " + H + " Z"; };
+    const hz = H * .72, mx = W * .82, s = W / 400;
+    const hill = u => { const d = (u - .82) / .16; return H * .05 * Math.exp(-d * d); };
+    const far = wave(hz - H * .05, H * .02, 7.2, .4), mid = wave(hz + H * .03, H * .018, 5.1, 2, hill), near = wave(hz + H * .14, H * .012, 4.3, 1.1);
+    const gy = hz + H * .03 - H * .05 + 1;
+    const mosque = "M" + (mx - 30 * s) + " " + gy + " v" + (-15 * s) + " h" + (60 * s) + " v" + (15 * s) + " Z"
+      + "M" + (mx - 14 * s) + " " + (gy - 15 * s) + " a" + (14 * s) + " " + (15 * s) + " 0 0 1 " + (28 * s) + " 0 Z"
+      + "M" + (mx - 1 * s) + " " + (gy - 30 * s) + " h" + (2 * s) + " v" + (-6 * s) + " h" + (-2 * s) + " Z"
+      + "M" + (mx - 44 * s) + " " + gy + " v" + (-40 * s) + " l" + (3 * s) + " " + (-6 * s) + " l" + (3 * s) + " " + (6 * s) + " v" + (40 * s) + " Z"
+      + "M" + (mx - 46 * s) + " " + (gy - 32 * s) + " h" + (10 * s) + " v" + (3 * s) + " h" + (-10 * s) + " Z";
+    const wins = [-20, -8, 8, 20].map(o => [mx + o * s, gy - 7 * s]);
+    const stars = []; let seed = 5; const r = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    for (let i = 0; i < 26; i++) stars.push([r() * W, r() * hz * .78, .6 + r() * 1.1, .4 + r() * .6]);
+    return { far, mid, near, mosque, wins, stars, sun: [W * .2, H * .26], R: Math.max(W, H) * .055, hz };
+  }
+  function sceneSVG(W, H, sky, nearCls) {
+    const P = sceneParts(W, H), c = sky.c, st = sky.st;
+    let o = '<defs><linearGradient id="skSkyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c[0] + '"/><stop offset=".55" stop-color="' + c[1] + '"/><stop offset="1" stop-color="' + c[2] + '"/></linearGradient>'
+      + '<radialGradient id="skSunG"><stop offset="0" stop-color="' + c[3] + '" stop-opacity=".75"/><stop offset="1" stop-color="' + c[3] + '" stop-opacity="0"/></radialGradient></defs>'
+      + '<rect width="' + W + '" height="' + H + '" fill="url(#skSkyG)"/>';
+    if (st > .05) o += '<g class="sk-stars" opacity="' + st.toFixed(2) + '">' + P.stars.map(q => '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + q[2].toFixed(2) + '" fill="#fff" opacity="' + q[3].toFixed(2) + '"/>').join("") + "</g>";
+    const [sx, sy] = P.sun, R = P.R;
+    o += '<circle cx="' + sx + '" cy="' + sy + '" r="' + (R * 3.2).toFixed(1) + '" fill="url(#skSunG)"/>';
+    if (st > .5) o += '<mask id="skMoonM"><rect width="' + W + '" height="' + H + '" fill="#fff"/><circle cx="' + (sx + R * .45).toFixed(1) + '" cy="' + (sy - R * .25).toFixed(1) + '" r="' + (R * .85).toFixed(1) + '" fill="#000"/></mask>'
+      + '<circle cx="' + sx + '" cy="' + sy + '" r="' + R.toFixed(1) + '" fill="' + c[3] + '" mask="url(#skMoonM)"/>';
+    else o += '<circle cx="' + sx + '" cy="' + sy + '" r="' + R.toFixed(1) + '" fill="' + c[3] + '"/>';
+    o += '<path d="' + P.far + '" fill="' + c[4] + '"/><path d="' + P.mid + '" fill="' + c[5] + '"/><path d="' + P.mosque + '" fill="' + c[6] + '"/>';
+    if (st > .4) o += P.wins.map(q => '<rect x="' + (q[0] - 1.6).toFixed(1) + '" y="' + (q[1] - 2.6).toFixed(1) + '" width="3.2" height="5.2" rx="1.6" fill="#f2c46a" opacity=".9"/>').join("");
+    o += '<path class="' + nearCls + '" d="' + P.near + '" fill="' + c[6] + '"/>';
+    return o;
+  }
+  function drawSceneCanvas(ctx, W, H, sky, dark) {
+    const P = sceneParts(W, H), c = sky.c, st = sky.st;
+    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, c[0]); g.addColorStop(.55, c[1]); g.addColorStop(1, c[2]);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    if (st > .05) { ctx.save(); ctx.globalAlpha = st; ctx.fillStyle = "#fff"; P.stars.forEach(q => { ctx.globalAlpha = st * q[3]; ctx.beginPath(); ctx.arc(q[0], q[1], q[2] * 1.3, 0, Math.PI * 2); ctx.fill(); }); ctx.restore(); }
+    const [sx, sy] = P.sun, R = P.R;
+    const sg = ctx.createRadialGradient(sx, sy, 0, sx, sy, R * 3.2); sg.addColorStop(0, "rgba(" + hexRgb(c[3]).join(",") + ",.75)"); sg.addColorStop(1, "rgba(" + hexRgb(c[3]).join(",") + ",0)");
+    ctx.fillStyle = sg; ctx.fillRect(sx - R * 3.2, sy - R * 3.2, R * 6.4, R * 6.4);
+    ctx.fillStyle = c[3];
+    if (st > .5) { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.arc(sx + R * .45, sy - R * .25, R * .85, 0, Math.PI * 2); ctx.clip("evenodd"); ctx.beginPath(); ctx.arc(sx, sy, R, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+    else { ctx.beginPath(); ctx.arc(sx, sy, R, 0, Math.PI * 2); ctx.fill(); }
+    try {
+      ctx.fillStyle = c[4]; ctx.fill(new Path2D(P.far)); ctx.fillStyle = c[5]; ctx.fill(new Path2D(P.mid)); ctx.fillStyle = c[6]; ctx.fill(new Path2D(P.mosque));
+      if (st > .4) { ctx.fillStyle = "rgba(242,196,106,.9)"; P.wins.forEach(q => { ctx.beginPath(); ctx.arc(q[0], q[1], 2.2, 0, Math.PI * 2); ctx.fill(); }); }
+      ctx.fillStyle = dark || c[6]; ctx.fill(new Path2D(P.near));
+    } catch (_) {}
+  }
+
   /* Reciter photo cover: the photo sits in Sakina's arch (the mihrab of the logo) over the
      night-green background, with the surah and reciter under it, so a lock screen or a
      notification shows who is reciting and not only the app icon. */
@@ -267,14 +359,15 @@
     const ctx = canvas.getContext("2d");
     if (!ctx) return "";
     ctx.direction = "rtl";
-    const bg = ctx.createLinearGradient(0, 0, 0, 512);
-    bg.addColorStop(0, "#15362e"); bg.addColorStop(1, "#06120f");
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, 512, 512);
-    const glow = ctx.createRadialGradient(256, 150, 30, 256, 150, 260);
-    glow.addColorStop(0, "rgba(224,180,94,.26)"); glow.addColorStop(1, "rgba(224,180,94,0)");
-    ctx.fillStyle = glow; ctx.fillRect(0, 0, 512, 512);
+    /* row 61: the home scene for this hour behind the arch, the names on the near hill */
+    const sky = skyNow();
+    drawSceneCanvas(ctx, 512, 512, sky, "#0d1a16");
+    const veil = ctx.createLinearGradient(0, 300, 0, 512); veil.addColorStop(0, "rgba(9,18,15,0)"); veil.addColorStop(.35, "rgba(9,18,15,.7)"); veil.addColorStop(1, "rgba(9,18,15,.92)");
+    ctx.fillStyle = veil; ctx.fillRect(0, 300, 512, 212);
 
-    const x = 151, y = 34, w = 210, h = 268;
+    const x = 156, y = 40, w = 200, h = 256;
+    ctx.save(); ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 28; ctx.shadowOffsetY = 12;
+    archPath(ctx, x, y, w, h, 22); ctx.fillStyle = "#15362e"; ctx.fill(); ctx.restore();
     ctx.save();
     archPath(ctx, x, y, w, h, 22); ctx.clip();
     const s = Math.max(w / img.width, h / img.height);
@@ -286,8 +379,6 @@
     ctx.restore();
     archPath(ctx, x, y, w, h, 22);
     ctx.strokeStyle = "#e0b45e"; ctx.lineWidth = 3; ctx.stroke();
-    archPath(ctx, x - 10, y - 10, w + 20, h + 20, 28);
-    ctx.strokeStyle = "rgba(224,180,94,.28)"; ctx.lineWidth = 1.5; ctx.stroke();
 
     ctx.textAlign = "center";
     const titleText = String(title || "سكينة قرآن").trim();
@@ -315,31 +406,11 @@
     if (!ctx) return "/icon-512.png";
     ctx.direction = "rtl";
 
-    const bg = ctx.createLinearGradient(0, 0, 512, 512);
-    bg.addColorStop(0, "#15362e");
-    bg.addColorStop(.55, "#0b211c");
-    bg.addColorStop(1, "#06120f");
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, 512, 512);
+    /* row 61: the home scene for this hour, softened under the words so they read on any sky */
+    drawSceneCanvas(ctx, 512, 512, skyNow(), "#0d1a16");
+    const veil = ctx.createLinearGradient(0, 0, 0, 512); veil.addColorStop(0, "rgba(9,18,15,.18)"); veil.addColorStop(.3, "rgba(9,18,15,.5)"); veil.addColorStop(1, "rgba(9,18,15,.82)");
+    ctx.fillStyle = veil; ctx.fillRect(0, 0, 512, 512);
 
-    const glow = ctx.createRadialGradient(370, 80, 20, 370, 80, 330);
-    glow.addColorStop(0, "rgba(224,180,94,.22)");
-    glow.addColorStop(1, "rgba(224,180,94,0)");
-    ctx.fillStyle = glow; ctx.fillRect(0, 0, 512, 512);
-
-    ctx.save();
-    ctx.globalAlpha = .08;
-    ctx.strokeStyle = "#e0b45e";
-    ctx.lineWidth = 1;
-    for (let x = -70; x < 590; x += 74) {
-      for (let y = -70; y < 590; y += 74) {
-        ctx.beginPath(); ctx.arc(x, y, 27, 0, Math.PI * 2); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(x - 20, y); ctx.lineTo(x, y - 20); ctx.lineTo(x + 20, y); ctx.lineTo(x, y + 20); ctx.closePath(); ctx.stroke();
-      }
-    }
-    ctx.restore();
-
-    roundedRect(ctx, 26, 26, 460, 460, 36);
-    ctx.strokeStyle = "rgba(224,180,94,.28)"; ctx.lineWidth = 2; ctx.stroke();
 
     ctx.textAlign = "center";
     ctx.fillStyle = "#f2d487";
@@ -399,7 +470,7 @@
     const artist = (subEl.textContent || "سكينة قرآن").trim().replace(/^اضغط لل(?:متابعة|تشغيل)\s*·\s*/, "");
     const eyebrow = ($("#shEyebrow")?.textContent || "").trim();
     const photo = ($("#sheet") && $("#sheet").dataset.photo) || "";
-    const key = title + "|" + artist + "|" + eyebrow + "|" + photo;
+    const key = title + "|" + artist + "|" + eyebrow + "|" + photo + "|" + skyNow().c[0];
     if (key === lockArtKey) return;
     lockArtKey = key;
     const icons = [
@@ -446,6 +517,8 @@
       audio.addEventListener("pause", () => { try { navigator.mediaSession.playbackState = "paused"; } catch (_) {} });
       audio.addEventListener("ended", () => { try { navigator.mediaSession.playbackState = "none"; } catch (_) {} });
       audio.addEventListener("loadedmetadata", scheduleLockscreenArtwork);
+      /* the sky in the picture follows the hour while it plays */
+      setInterval(() => { if (!audio.paused) scheduleLockscreenArtwork(); }, 300000);
     }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleLockscreenArtwork).catch(() => {});
     scheduleLockscreenArtwork();
@@ -571,6 +644,7 @@
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg>',
     share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11"/><path d="m7.5 7.5 4.5-4 4.5 4"/><path d="M5.5 12.5v5.2a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-5.2"/></svg>',
     speed: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16a7.5 7.5 0 1 1 15 0"/><path d="m12 16 3.5-4.5"/><path d="M4.5 19.5h15"/></svg>',
+    more: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18.5" cy="12" r="1.8"/></svg>',
     moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"/></svg>'
   };
 
@@ -589,6 +663,14 @@
     const backdrop = document.createElement("div");
     backdrop.className = "sk-backdrop"; backdrop.setAttribute("aria-hidden", "true");
     sheet.insertBefore(backdrop, sheet.firstChild);
+    /* row 60: the home scene for this hour (sky, stars or sun, hills and a small mosque) behind the photo */
+    backdrop.innerHTML = '<svg class="sk-scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"></svg>';
+    const scn = backdrop.firstChild; let skyKey = "";
+    const paintSky = () => { const sky = skyNow(), k = sky.c.join(); if (k === skyKey) return; skyKey = k; scn.innerHTML = sceneSVG(400, 300, sky, "sk-near"); };
+    paintSky();
+    new MutationObserver(() => { if (!sheet.hidden) paintSky(); }).observe(sheet, { attributes:true, attributeFilter:["hidden"] });
+    document.addEventListener("sakina:sheetopen", paintSky);
+    setInterval(() => { if (!document.hidden && !sheet.hidden) paintSky(); }, 120000);
 
     const close = $("#sheetClose");
     if (close) close.innerHTML = '<span aria-hidden="true"></span>' + SK_IC.close;
@@ -602,6 +684,8 @@
       if (navigator.share) navigator.share({ title, url: location.href }).catch(() => {});
     });
     if (close) close.insertAdjacentElement("afterend", share);
+    /* finding 58: one centred axis; the heart moves up beside share, an outline when off and gold when on */
+    const favB = $("#shFav"); if (favB) { share.insertAdjacentElement("afterend", favB); favB.classList.add("sk-top-fav"); }
 
     /* In Arabic the seek bar runs right to left, so "earlier" points right and "later" points
        left. The arrows follow the same direction so the row reads as one timeline. */
@@ -625,7 +709,7 @@
       const b = $(id); if (!b) return;
       b.removeAttribute("style"); b.classList.remove("chip"); b.classList.add("sk-pill");
       /* one short word under each tool so nothing is cut at 84px; the full name stays as the button's name */
-      const svg = b.querySelector("svg"), full = b.textContent.trim(), label = id === "#shTextBtn" ? "النص" : "العرض";
+      const svg = b.querySelector("svg"), full = b.textContent.trim(), label = id === "#shTextBtn" ? "نص السورة" : "وضع العرض";
       if (!b.getAttribute("aria-label")) b.setAttribute("aria-label", full);
       b.textContent = ""; if (svg) b.appendChild(svg);
       b.insertAdjacentHTML("beforeend", '<span class="sk-pill-t"></span>'); b.querySelector(".sk-pill-t").textContent = label;
@@ -637,7 +721,8 @@
       const sp = pill("sk-speed", SK_IC.speed, "");
       const paintRate = () => {
         const o = rate.options[rate.selectedIndex];
-        sp.querySelector(".sk-pill-t").textContent = o ? o.textContent.trim() : "١×";
+        /* finding 57: «×١» alone said nothing; the tool reads «السرعة» until a speed is chosen */
+        sp.querySelector(".sk-pill-t").textContent = o && rate.value !== "1" ? "السرعة " + o.textContent.trim() : "السرعة";
         sp.setAttribute("aria-label", "سرعة التلاوة " + (o ? o.textContent.trim() : "") + "، اضغط للتغيير");
         sp.classList.toggle("on", rate.value !== "1");
         sp.hidden = !!(rateField && rateField.hidden);
@@ -679,6 +764,26 @@
       });
     }
 
+    /* findings 56 and 57: three tools in use order (timer, repeat, speed) and «المزيد» for the rest (surah text, memorise,
+       save offline, display), so photo, names, progress, controls and the timer fit one screen */
+    const more = pill("sk-more", SK_IC.more, "المزيد");
+    more.setAttribute("aria-expanded", "false");
+    more.addEventListener("click", () => {
+      const open = !sheet.classList.contains("sk-more-open");
+      sheet.classList.toggle("sk-more-open", open); more.setAttribute("aria-expanded", String(open));
+      more.querySelector(".sk-pill-t").textContent = open ? "أقل" : "المزيد";
+    });
+    const brk = document.createElement("i"); brk.className = "sk-brk"; brk.setAttribute("aria-hidden", "true");
+    bar.appendChild(more); bar.appendChild(brk);
+    const SECOND = "#shTextBtn,.sh-memo,.sh-off,#shStageBtn";
+    const syncMore = () => {
+      const n = [...bar.querySelectorAll(SECOND)].filter(e => !e.hidden && e.parentNode === bar).length;
+      if (more.hidden !== !n) more.hidden = !n;
+      if (!n && sheet.classList.contains("sk-more-open")) { sheet.classList.remove("sk-more-open"); more.setAttribute("aria-expanded", "false"); more.querySelector(".sk-pill-t").textContent = "المزيد"; }
+    };
+    new MutationObserver(syncMore).observe(bar, { childList:true, subtree:true, attributes:true, attributeFilter:["hidden"] });
+    syncMore();
+
     ctrl.insertAdjacentElement("afterend", bar);
     const quick = sheet.querySelector(".sleep-quick");
     if (quick) {
@@ -712,11 +817,12 @@
   function setupSleepExtras() {
     const sel = $("#sleepSel"), row = $("#sheet .sheet-row"), play = $("#shPlay");
     if (!sel || !row || !play) return;
-    const opts = [["15","١٥ د"],["30","٣٠ د"],["45","٤٥ د"],["60","ساعة"],["-1","آخر السورة"]];
+    /* finding 61: whole words, a way to turn the timer off, and the sleep screen on its own line under the times */
+    const opts = [["15","١٥ دقيقة"],["30","٣٠ دقيقة"],["45","٤٥ دقيقة"],["60","ساعة"],["-1","آخر السورة"],["0","من غير مؤقت"]];
     const box = document.createElement("div");
     box.className = "sleep-quick"; box.setAttribute("role", "group"); box.setAttribute("aria-label", "مؤقت النوم السريع");
     box.innerHTML = opts.map(([v, l]) => `<button type="button" class="chip" data-sleep="${v}" aria-pressed="false">${l}</button>`).join("")
-      + '<button type="button" class="chip sleep-screen-btn" data-sleep-screen>شاشة النوم</button>';
+      + '<button type="button" class="sleep-screen-btn" data-sleep-screen>' + SK_IC.moon + '<span>شاشة النوم</span></button>';
     row.parentNode.insertBefore(box, row);
     /* what the timer applies to, and an end option named for what is playing (audit 216, specialist review) */
     const forEl = document.createElement("p"); forEl.className = "sleep-for"; forEl.setAttribute("aria-live", "polite");
@@ -734,10 +840,11 @@
     const tt = $("#shTitle"); if (tt) new MutationObserver(labelSleep).observe(tt, { childList: true, characterData: true, subtree: true });
     const shk = $("#sheet"); if (shk) new MutationObserver(labelSleep).observe(shk, { attributes: true, attributeFilter: ["data-kind"] });
     labelSleep();
+    box.querySelectorAll("[data-sleep]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.sleep === (sel.value || "0"))));
     box.addEventListener("click", e => {
       const b = e.target.closest("button"); if (!b) return;
       if (b.hasAttribute("data-sleep-screen")) { openSleepScreen(); return; }
-      const v = b.getAttribute("aria-pressed") === "true" ? "0" : b.dataset.sleep;
+      const v = b.dataset.sleep === "0" || b.getAttribute("aria-pressed") === "true" ? "0" : b.dataset.sleep;
       sel.value = v; sel.dispatchEvent(new Event("change", { bubbles:true }));
     });
     /* The ring is drawn by CSS on the button itself: app-core rewrites the button's icon on every play/pause. */
@@ -745,7 +852,7 @@
       const d = (e && e.detail) || {};
       sleepUntil = d.until || 0; sleepAtEnd = !!d.atEnd;
       sleepTotal = sleepUntil ? Math.max(1, sleepUntil - Date.now()) : 0;
-      document.querySelectorAll(".sleep-quick [data-sleep]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.sleep === sel.value && sel.value !== "0")));
+      document.querySelectorAll(".sleep-quick [data-sleep]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.sleep === sel.value)));
       drawRing(); labelSleep();
       if (!sleepUntil && !sleepAtEnd) closeSleepScreen();
     });
