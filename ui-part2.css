@@ -4838,3 +4838,4 @@ html body #v-adhkar>#seasonCard+.adh-disclosure{margin-top:0!important}
   html body #v-prayer #pTimes .time .p-bell{width:28px!important;height:20px!important}
   html body #v-prayer #pTimes .time .p-sunmark svg{width:18px;height:18px}
 }
+@media (min-width:600px){html body #seasonCard .sc-act.sc-cd{flex:0 1 320px!important}}
