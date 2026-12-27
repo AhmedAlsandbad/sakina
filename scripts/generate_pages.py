@@ -1420,6 +1420,11 @@ def main() -> int:
             if f"{pre}{path}/index.html" in outputs:
                 errors.append(f"{pre}{path}: withdrawn page generated again")
             outputs[f"{pre}{path}/index.html"] = withdrawn_stub(target, en_name if en_side else ar_name, en_side)
+    # Dec 27 (coordinator's live check): a reciter's Arabic bio writes its years in Arabic digits, like the rest of the page.
+    for rel in list(outputs):
+        if rel.startswith("en/") or 'class="rec-bio"' not in outputs[rel]:
+            continue
+        outputs[rel] = re.sub(r'(<p class="rec-bio">)([^<]*)(</p>)', lambda m: m.group(1) + m.group(2).translate(AR_DIGITS) + m.group(3), outputs[rel])
     # Row 72: a reciter page's full-Quran list plays only the surahs that are that reciter's own recording.
     have_map = json.loads((DATA / "cdn-surahs.json").read_text(encoding="utf-8"))["bases"]
     for rel in list(outputs):
@@ -1428,8 +1433,6 @@ def main() -> int:
             continue
         def tag(m, rel=rel):
             base = m.group(1)
-            if base not in have_map and "cdn.mp3quran.net/" not in base:
-                return m.group(0)  # a server folder answers a missing surah with an error, which the player skips
             if base not in have_map:
                 errors.append(f"{rel}: full-Quran list {base} not scanned; run scripts/cdn_redirects.py and update scripts/data/cdn-surahs.json")
                 return m.group(0)
@@ -1441,6 +1444,12 @@ def main() -> int:
             have = set(map(int, m.group(1).split(",")))
             text = re.sub(r'<button type="button" data-n="(\d+)">', lambda b: b.group(0) if int(b.group(1)) in have else
                           f'<button type="button" data-n="{b.group(1)}" class="na" disabled>', text)
+            n_have = len(have)
+            # the page no longer says the whole Quran where the reciter has gaps (title, cards, heading, questions)
+            text = re.sub(r'<h2>المصحف كاملًا بصوت ([^<]+)</h2>', lambda h: f"<h2>السور المتاحة بصوت {h.group(1)} ({ar_num(n_have)} سورة)</h2>", text)
+            text = re.sub(r'<h2>The whole Quran recited by ([^<]+)</h2>', lambda h: f"<h2>Surahs recited by {h.group(1)} ({n_have} available)</h2>", text)
+            text = text.replace("القرآن الكريم كامل بصوت", "القرآن الكريم بصوت")
+            text = re.sub(r'Where can I hear the full Quran by ([^?]+)\?', r'Where can I hear more recitations by \1?', text)
             first = min(have)
             if first != 1:
                 nm = next((x["name"] for x in registries["surahs"] if x["number"] == first), "")

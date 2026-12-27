@@ -5156,3 +5156,11 @@ html body #tasbihApp:has(>p:only-child){min-height:1180px}
 html body #wirdApp:has(>p:only-child){min-height:460px}
 html body #quizApp:has(>p:only-child){min-height:540px}
 @media (min-width:760px){html body #tasbihApp:has(>p:only-child){min-height:1000px}html body #quizApp:has(>p:only-child){min-height:380px}}
+/* Dec 27 (coordinator's live check, row 82): «يستمعون الآن» keeps its own line from the first paint, so it no longer
+   pushes the stations sentence onto a second row or the cards down when the count arrives; the count itself stays */
+html body #stationsHeading #stTotal{display:flex!important;align-items:center;gap:6px;min-height:1.5em;margin-top:4px;font-weight:600;color:#b3321e}
+html body #stationsHeading #stTotal::before{content:"";width:7px;height:7px;border-radius:50%;background:#c0392b;flex:none}
+html body #stationsHeading #stTotal[hidden]{visibility:hidden}
+:root[data-theme="dark"] body #stationsHeading #stTotal{color:#ff9a8a}
+html body #stations .st .st-count{min-height:1.3em}
+html body #stations .st .st-count[hidden]{display:flex!important;visibility:hidden}
