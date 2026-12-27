@@ -4818,3 +4818,23 @@ html body .tabs-bottom a[aria-current="page"]{color:var(--gold)!important;font-w
   html body #v-prayer>#pTimes{margin-top:12px!important;gap:8px!important}
   html body #v-prayer #pTimes .time{min-height:84px!important;padding:10px 6px 6px!important;grid-template-rows:auto auto 24px!important;row-gap:2px}
 }
+/* rows 50/52 pass 2: countdown and reminder on one row; prayer tab fits his iPhone */
+html body #v-adhkar #seasonCard .sc-acts{flex-wrap:nowrap!important}
+html body #seasonCard .sc-act.sc-cd{flex:1 1 0!important;min-width:0}
+html body #seasonCard .sc-act:not(.sc-cd){flex:0 0 auto!important;padding:0 14px!important;font-size:.875rem!important}
+html body #v-adhkar>#seasonCard+.adh-disclosure{margin-top:0!important}
+@media (max-width:340px){html body #v-adhkar #seasonCard .sc-acts{flex-wrap:wrap!important}html body #seasonCard .sc-act.sc-cd{flex:1 1 100%!important}}
+@media (max-width:759px){
+  html body #v-prayer{padding-top:8px!important}
+  html body #v-prayer>.sh{justify-content:flex-start!important;margin:0 0 12px!important;padding-top:0!important}
+  html body #v-prayer #pHero{padding:12px 16px 36px!important}
+  html body #v-prayer #pHero .eyebrow{padding:3px 12px!important;font-size:.75rem!important}
+  html body #v-prayer #pHero .now-title{margin-top:6px!important;font-size:1.5rem!important;line-height:1.35!important}
+  html body #v-prayer #pHero .p-left{font-size:.8rem!important;line-height:1.4!important}
+  html body #v-prayer #pHero .count-big{font-size:2.75rem!important;line-height:1.1!important}
+  html body #v-prayer #pHero .dim{font-size:.875rem!important;line-height:1.5!important}
+  html body #v-prayer #pTimes .time{min-height:72px!important;padding:8px 6px 4px!important;grid-template-rows:auto auto 20px!important;row-gap:0!important}
+  html body #v-prayer #pTimes .time>*{line-height:1.35!important}
+  html body #v-prayer #pTimes .time .p-bell{width:28px!important;height:20px!important}
+  html body #v-prayer #pTimes .time .p-sunmark svg{width:18px;height:18px}
+}
