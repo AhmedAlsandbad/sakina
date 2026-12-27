@@ -5151,3 +5151,8 @@ html.air-cap-off body #capsule{display:none!important}
 html body .scene #scNextTx:empty{min-height:1.6em}
 html body .scene .scene-pill{min-height:32px}
 html body .scene #hubDate:empty,html body .scene #hubDate{display:inline-block;min-width:12ch}
+/* (finding 38) the tools keep their room while their script fills them (heights measured at 390 and 1440) */
+html body #tasbihApp:has(>p:only-child){min-height:1180px}
+html body #wirdApp:has(>p:only-child){min-height:460px}
+html body #quizApp:has(>p:only-child){min-height:540px}
+@media (min-width:760px){html body #tasbihApp:has(>p:only-child){min-height:1000px}html body #quizApp:has(>p:only-child){min-height:380px}}
