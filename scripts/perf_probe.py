@@ -9,6 +9,25 @@ import json, sys, subprocess, statistics, pathlib, gzip, urllib.request
 
 BASE, OUT = sys.argv[1].rstrip("/"), pathlib.Path(sys.argv[2]); OUT.mkdir(parents=True, exist_ok=True)
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+# GitHub Pages sends text files gzipped; the plain test server does not, which would make every file look 4x heavier.
+import http.server, threading, functools
+class GzHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+    def send_head(self):
+        path = self.translate_path(self.path)
+        if pathlib.Path(path).is_dir(): path = str(pathlib.Path(path) / "index.html")
+        typ = self.guess_type(path)
+        if "gzip" in self.headers.get("Accept-Encoding", "") and pathlib.Path(path).is_file() and \
+                any(t in typ for t in ("text", "javascript", "json", "svg", "xml")):
+            data = gzip.compress(pathlib.Path(path).read_bytes(), 6)
+            self.send_response(200); self.send_header("Content-Type", typ); self.send_header("Content-Encoding", "gzip")
+            self.send_header("Content-Length", str(len(data))); self.end_headers()
+            import io; return io.BytesIO(data)
+        return super().send_head()
+srv = http.server.ThreadingHTTPServer(("127.0.0.1", 8010), functools.partial(GzHandler, directory=str(ROOT)))
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+BASE = "http://127.0.0.1:8010"
 LH_PAGES = ["/", "/surahs/al-kahf/", "/adhkar/morning/", "/radio/"]
 CLS_PAGES = ["/", "/ramadan/", "/tasbih/", "/weekly-wird/", "/mushaf/", "/prayer-times/cairo/", "/adhkar/morning/"]
 res = {"lighthouse": {}, "cls": {}, "bytes": {}}

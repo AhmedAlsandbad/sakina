@@ -1004,10 +1004,13 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
         switch = lang_switch(en_url[len(SITE):] if en_url else "/en/", to_en=True)
     head = [
         "<!doctype html>",
-        '<html lang="en" dir="ltr">' if en else '<html lang="ar" dir="rtl">',
+        ('<html lang="en" dir="ltr"' if en else '<html lang="ar" dir="rtl"')
+        + (' class="rm-page">' if page["path"] in ("ramadan", "en/ramadan") else ">"),
         "<head>",
         '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
+        *(['<script>try{var o={};new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{month:"numeric"}).formatToParts(new Date()).forEach(function(x){o[x.type]=x.value});if(+o.month===9)document.documentElement.classList.add("rm-now")}catch(e){}</script>']
+          if page["path"] in ("ramadan", "en/ramadan") else []),
         CSP_META,
         f"<title>{esc(fit_title(page['title']))}</title>",
         f'<meta name="description" content="{esc(page["description"])}">',

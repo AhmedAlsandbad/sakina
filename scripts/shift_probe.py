@@ -5,6 +5,25 @@ network; logs each layout shift with its sources and every attribute or text cha
 import json, sys, pathlib
 from playwright.sync_api import sync_playwright
 BASE, OUT = sys.argv[1].rstrip("/"), pathlib.Path(sys.argv[2]); OUT.mkdir(parents=True, exist_ok=True)
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+# gzip like GitHub Pages, so the slow-network timings are real
+import http.server, threading, functools, gzip, io
+class GzHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+    def send_head(self):
+        path = self.translate_path(self.path.split("?")[0])
+        if pathlib.Path(path).is_dir(): path = str(pathlib.Path(path) / "index.html")
+        typ = self.guess_type(path)
+        if "gzip" in self.headers.get("Accept-Encoding", "") and pathlib.Path(path).is_file() and \
+                any(t in typ for t in ("text", "javascript", "json", "svg", "xml")):
+            data = gzip.compress(pathlib.Path(path).read_bytes(), 6)
+            self.send_response(200); self.send_header("Content-Type", typ); self.send_header("Content-Encoding", "gzip")
+            self.send_header("Content-Length", str(len(data))); self.end_headers()
+            return io.BytesIO(data)
+        return super().send_head()
+srv = http.server.ThreadingHTTPServer(("127.0.0.1", 8011), functools.partial(GzHandler, directory=str(ROOT)))
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+BASE = "http://127.0.0.1:8011"
 INIT = r"""
 window.__log = []; const T = () => Math.round(performance.now());
 new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__log.push([T(), 'SHIFT', Math.round(e.value * 1000) / 1000,
@@ -27,6 +46,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const ro = new ResizeObserver(es => es.forEach(e => window.__log.push([T(), 'SIZE', (e.target.id || e.target.className || e.target.nodeName).toString().slice(0, 40), Math.round(e.contentRect.width), Math.round(e.contentRect.height)])));
   document.querySelectorAll('main > *, article > *, .seo-content > *').forEach(e => ro.observe(e));
 });
+new PerformanceObserver(l => { for (const e of l.getEntries()) if (/\.(css|js)(\?|$)/.test(e.name)) window.__log.push([Math.round(e.responseEnd), 'RES', e.name.split('/').pop().split('?')[0], Math.round(e.startTime)]); })
+  .observe({ type: 'resource', buffered: true });
+document.addEventListener('DOMContentLoaded', () => {
+  new MutationObserver(ms => ms.forEach(m => { const n = m.target; if (n.id === 'hubScene' && m.attributeName === 'style') return;
+    if (m.type === 'attributes' && /^(sc-|fl-|gl-|hp|tb-)/.test((n.getAttribute && n.getAttribute('class')) || '')) return;
+    if (window.__mc = (window.__mc || 0) + 1, window.__mc > 400) return;
+    window.__log.push([T(), 'MUT2', m.type, (n.id || (n.getAttribute && n.getAttribute('class')) || n.nodeName).toString().slice(0, 40), m.attributeName || '', m.type === 'attributes' ? String(n.getAttribute(m.attributeName)).slice(0, 60) : (m.addedNodes[0] ? (m.addedNodes[0].nodeName + '.' + ((m.addedNodes[0].getAttribute && m.addedNodes[0].getAttribute('class')) || '')).slice(0, 50) : '')]); }))
+    .observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'style'], childList: true });
+});
 document.fonts && document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', e => window.__log.push([T(), 'FONTS', e.fontfaces.map(f => f.family).join(',')]));
 """
 res = {}
@@ -41,9 +69,14 @@ with sync_playwright() as p:
             cdp.send("Emulation.setCPUThrottlingRate", {"rate": 4})
         sheets = []
         pg.on("response", lambda r: sheets.append([r.url.split("/")[-1][:40], r.request.resource_type]) if r.request.resource_type in ("stylesheet", "script", "font") else None)
-        pg.goto(BASE + path, wait_until="load", timeout=90000)
-        for k in range(6):
-            pg.wait_for_timeout(1500); pg.screenshot(path=str(OUT / f"shift-{nm}-{k}.png"))
+        pg.goto(BASE + path, wait_until="commit", timeout=90000)
+        t0 = __import__("time").time()
+        for k, at in enumerate((1.6, 2.6, 3.6, 4.6, 6.5, 9.5, 13)):
+            left = at - (__import__("time").time() - t0)
+            if left > 0: pg.wait_for_timeout(int(left * 1000))
+            try: pg.screenshot(path=str(OUT / f"shift-{nm}-{k}.png"), timeout=8000)
+            except Exception: pass
+        pg.wait_for_load_state("load", timeout=90000); pg.wait_for_timeout(2500)
         res[nm] = {"log": pg.evaluate("() => window.__log"), "loaded": sheets}
         ctx.close()
     b.close()
@@ -51,4 +84,4 @@ json.dump(res, open(OUT / "shift.json", "w"), ensure_ascii=False, indent=0)
 for nm, r in res.items():
     print("==", nm)
     for e in r["log"]:
-        if e[1] in ("SHIFT", "LCP", "DCL", "FONTS"): print(e)
+        if e[1] in ("SHIFT", "LCP", "DCL", "FONTS") or (e[1] == "RES" and "css" in e[2]): print(e)
