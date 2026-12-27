@@ -22,12 +22,17 @@ document.addEventListener('DOMContentLoaded', () => {
   ['hubScene', 'sceneCards'].forEach(id => { const e = document.getElementById(id); if (e) ro.observe(e); });
   const b = sc.querySelector('.scene-body'); if (b) ro.observe(b);
 });
+document.addEventListener('DOMContentLoaded', () => {
+  if (document.getElementById('hubScene')) return;
+  const ro = new ResizeObserver(es => es.forEach(e => window.__log.push([T(), 'SIZE', (e.target.id || e.target.className || e.target.nodeName).toString().slice(0, 40), Math.round(e.contentRect.width), Math.round(e.contentRect.height)])));
+  document.querySelectorAll('main > *, article > *, .seo-content > *').forEach(e => ro.observe(e));
+});
 document.fonts && document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', e => window.__log.push([T(), 'FONTS', e.fontfaces.map(f => f.family).join(',')]));
 """
 res = {}
 with sync_playwright() as p:
     b = p.chromium.launch()
-    for nm, w, h in (("phone", 412, 823), ("desktop", 1440, 900)):
+    for nm, w, h, path in (("phone", 412, 823, "/"), ("desktop", 1440, 900, "/"), ("ramadan-desktop", 1440, 900, "/ramadan/"), ("ramadan-phone", 412, 823, "/ramadan/")):
         ctx = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=2 if w < 1000 else 1, is_mobile=w < 1000, has_touch=w < 1000, locale="ar")
         ctx.add_init_script(INIT); pg = ctx.new_page()
         cdp = ctx.new_cdp_session(pg)
@@ -36,7 +41,7 @@ with sync_playwright() as p:
             cdp.send("Emulation.setCPUThrottlingRate", {"rate": 4})
         sheets = []
         pg.on("response", lambda r: sheets.append([r.url.split("/")[-1][:40], r.request.resource_type]) if r.request.resource_type in ("stylesheet", "script", "font") else None)
-        pg.goto(BASE + "/", wait_until="load", timeout=90000)
+        pg.goto(BASE + path, wait_until="load", timeout=90000)
         for k in range(6):
             pg.wait_for_timeout(1500); pg.screenshot(path=str(OUT / f"shift-{nm}-{k}.png"))
         res[nm] = {"log": pg.evaluate("() => window.__log"), "loaded": sheets}
@@ -46,4 +51,4 @@ json.dump(res, open(OUT / "shift.json", "w"), ensure_ascii=False, indent=0)
 for nm, r in res.items():
     print("==", nm)
     for e in r["log"]:
-        if e[1] in ("SHIFT", "LCP", "DCL", "FONTS") or (e[1] == "SIZE"): print(e)
+        if e[1] in ("SHIFT", "LCP", "DCL", "FONTS"): print(e)

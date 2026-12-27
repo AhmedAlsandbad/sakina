@@ -782,6 +782,9 @@
     var w = sc.clientWidth, h = sc.clientHeight; if (!w || !h) return;
     if (!land) {
       land = document.createElementNS(NS, "svg"); land.setAttribute("class", "sc-land"); land.setAttribute("aria-hidden", "true"); land.setAttribute("focusable", "false");
+      /* row 82 (Dec 27): out of the flow from the start. Before the full stylesheet arrived on a slow phone, the drawing
+         sat in the flow, made the scene taller, was redrawn taller, and the scene grew to tens of thousands of pixels */
+      land.style.position = "absolute"; land.style.left = "0"; land.style.top = "0"; land.style.pointerEvents = "none";
       art.parentNode.insertBefore(land, art.nextSibling); sc.classList.add("has-land"); moonHalo();
     }
     var r = sc.getBoundingClientRect(), s = Math.max(w / 400, h / 260), oy = h - 260 * s, ox = (w - 400 * s) / 2;
