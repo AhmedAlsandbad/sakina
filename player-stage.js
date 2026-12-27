@@ -241,6 +241,10 @@
     playBtn = iconBtn("stg-play", "تشغيل", SVG.play, "play");
     ctrl.appendChild(playBtn);
     ctrl.appendChild(iconBtn("stg-ic stg-skip", "تقديم ١٥ ثانية", SVG.fwd, "fwd"));
+    /* Dec 27: a visible way out of full-screen page mode, in the bottom
+       options row — tapping the paper also exits, but nobody should have
+       to guess that. Shown only in clean page mode (player-stage.css). */
+    ctrl.appendChild(iconBtn("stg-ic stg-cleanexit", "الخروج من ملء الشاشة", SVG.expand, "clean-exit"));
     var brand = el("div", "stg-brand");
     var logo = el("img", "", { src: "/sakina-logo.svg", alt: "", width: "22", height: "22" });
     var bt = el("span");
@@ -275,6 +279,10 @@
     }, { passive: true });
     if (window.ResizeObserver) new ResizeObserver(function () { if (open) refit(); }).observe(frame);
     else window.addEventListener("resize", function () { if (open) refit(); });
+    /* Dec 27: iOS Safari shows/hides its bars without always resizing the
+       frame, so also refit on visualViewport changes and rotation. */
+    if (window.visualViewport) visualViewport.addEventListener("resize", function () { if (open) refit(); });
+    window.addEventListener("orientationchange", function () { if (open) setTimeout(refit, 120); });
   }
 
   /* ---------- customise panel ---------- */
@@ -792,7 +800,8 @@
   }
   function fitPage() {
     if (cfg.mode !== "page" || !open) return;
-    var avail = pBox.clientHeight;
+    var cs = getComputedStyle(pBox);
+    var avail = pBox.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
     if (!(avail > 60)) return;
     var w = pBox.clientWidth || 340;
     var max = (clean ? Math.min(w * 0.085, 42) : Math.min(w * 0.075, 34)) * (cfg.scale / 100), min = 11;
@@ -803,6 +812,14 @@
       if (pText.scrollHeight <= avail) { best = mid; lo = mid; } else hi = mid;
     }
     pText.style.fontSize = best + "px";
+    /* Dec 27: never leave the last lines cropped — if the measured fit
+       still overflows (late font swap, iOS bar animation), step down
+       until the whole page is inside the box. */
+    var guard = 0;
+    while (pText.scrollHeight > avail && best > min && guard++ < 12) {
+      best = Math.max(min, best - 1);
+      pText.style.fontSize = best + "px";
+    }
   }
   function flip(d) {
     if (cfg.mode !== "page" || !cur.data) return;
@@ -916,6 +933,8 @@
       try { if (document.fullscreenElement === stage) document.exitFullscreen(); } catch (e) {}
     }
     setTimeout(refit, 60);
+    setTimeout(refit, 320);
+    setTimeout(refit, 800);
   }
   function lockScreen() {
     try {
@@ -940,7 +959,7 @@
   function onClick(e) {
     var b = e.target.closest ? e.target.closest("[data-act]") : null;
     if (clean) {
-      var keep = b && /^(play|back|fwd)$/.test(b.getAttribute("data-act"));
+      var keep = b && /^(play|back|fwd|clean-exit|pprev|pnext)$/.test(b.getAttribute("data-act"));
       if (!keep) {
         e.preventDefault();
         setClean(false);
@@ -963,6 +982,7 @@
     else if (act === "fwd") clickSheet("shFwd");
     else if (act === "mode") setMode(cfg.mode === "page" ? "verse" : "page");
     else if (act === "clean") setClean(true);
+    else if (act === "clean-exit") setClean(false);
     else if (act === "words") { cfg.words = !cfg.words; save(); applyLook(); }
     else if (act === "pprev") flip(-1);
     else if (act === "pnext") flip(1);
