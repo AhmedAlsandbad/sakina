@@ -466,6 +466,11 @@ html body header .hd>a.chip.primary:hover{background:color-mix(in srgb,var(--gol
 .seo-content .adhkar-progress .bar{height:5px}
 .seo-content .adhkar-progress .fav-filter{min-height:44px;padding:4px 12px;border-radius:999px}
 html body .seo-content .adhkar-progress{padding-block:8px!important}
+.seo-content section.box[id^="dhikr-"]{background:linear-gradient(180deg,var(--panel),color-mix(in srgb,var(--panel-2) 55%,var(--panel)));
+  border:1px solid color-mix(in srgb,var(--gold) 32%,var(--rule));box-shadow:0 14px 34px -26px rgba(0,0,0,.55)}
+.seo-content section.box[id^="dhikr-"]>p.dhikr{font-family:var(--f-body);font-weight:500;font-size:1.24rem;line-height:2.05;
+  letter-spacing:0;text-rendering:optimizeLegibility;box-shadow:none!important}
+@media(max-width:560px){.seo-content section.box[id^="dhikr-"]>p.dhikr{font-size:1.18rem;line-height:2.02}}
 :root{--spring:cubic-bezier(.22,1.2,.36,1);--ease-out:cubic-bezier(.16,1,.3,1);--press:scale(.97)}
 html #stations{gap:10px}
 html .tabs-bottom a{position:relative;transition:color .2s ease}

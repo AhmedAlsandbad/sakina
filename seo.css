@@ -370,3 +370,16 @@ html body header .hd>a.chip.primary:hover{background:color-mix(in srgb,var(--gol
 .seo-content .adhkar-progress .bar{height:5px}
 .seo-content .adhkar-progress .fav-filter{min-height:44px;padding:4px 12px;border-radius:999px}
 html body .seo-content .adhkar-progress{padding-block:8px!important}
+
+/* Dec 27 (Mo: tashkeel needs much fixing + card background not the best;
+   hill-climb measured on the dua text at 440px: Amiri marks float high and
+   shadda+fatha read as doubled marks, Amiri Quran the same, Readex Pro marks
+   sit tight on the letters and stay legible). Dhikr body text therefore uses
+   Readex Pro; Quran ayah text (.quran) keeps Amiri Quran. The pale inner
+   rectangle was the generic .dhikr card shadow (seo.bundle line "niche,…")
+   falling from a transparent paragraph: kill shadow/border on the text. */
+.seo-content section.box[id^="dhikr-"]{background:linear-gradient(180deg,var(--panel),color-mix(in srgb,var(--panel-2) 55%,var(--panel)));
+  border:1px solid color-mix(in srgb,var(--gold) 32%,var(--rule));box-shadow:0 14px 34px -26px rgba(0,0,0,.55)}
+.seo-content section.box[id^="dhikr-"]>p.dhikr{font-family:var(--f-body);font-weight:500;font-size:1.24rem;line-height:2.05;
+  letter-spacing:0;text-rendering:optimizeLegibility;box-shadow:none!important}
+@media(max-width:560px){.seo-content section.box[id^="dhikr-"]>p.dhikr{font-size:1.18rem;line-height:2.02}}

@@ -5181,3 +5181,8 @@ html .rb-btn{min-width:44px;height:44px;padding:0 var(--space-150,12px)}
 html.read-focus .read-bar .rb-btn{min-width:44px;height:44px}
 @media (max-width:374px){html.read-focus .read-bar .rb-btn{min-width:44px}}
 html .st .mini{width:44px;height:44px}
+
+/* Dec 27 (Mo: tashkeel): adhkar body text in Readex Pro — Amiri marks float
+   high and shadda+fatha read as doubled; Readex marks sit tight (hill-climb).
+   Quran ayah text (.q without .naskh) keeps Amiri Quran. */
+#v-adhkar .q.naskh{font-family:var(--f-body);font-weight:500;line-height:2.02;letter-spacing:0;text-rendering:optimizeLegibility}
