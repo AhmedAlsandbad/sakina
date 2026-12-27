@@ -201,7 +201,11 @@ const P = { cur: null, queue: [], qi: 0, loop: false, want: false, retries: 0, s
    For recordings the same element preloads the next surah so the queue
    advances without a loading gap. */
 const sb = new Audio(); sb.preload = "auto"; sb.playsInline = true; sb.volume = 0;
-let sbAudible = false, sbArmedFor = "", sbArmT = null, sbRampT = null, sbVol = 1;
+let sbAudible = false, sbArmedFor = "", sbArmT = null, sbVol = 1;
+const ramps = new Map();
+function cancelRamp(el) {
+  clearTimeout(ramps.get(el)); ramps.delete(el);
+}
 let wasPlaying = false, gapStart = 0, lastGapMs = null, sbSwitches = 0, nextPreloaded = "";
 function sbUrl(u) {
   if (u.includes("backup.qurango.net")) return u.replace("backup.qurango.net", "qurango.net");
@@ -209,7 +213,11 @@ function sbUrl(u) {
   return u + (u.includes("?") ? "&" : "?") + "sb=1";
 }
 function standbyOff() {
-  clearTimeout(sbArmT); clearInterval(sbRampT); sbAudible = false; sbArmedFor = ""; nextPreloaded = "";
+  clearTimeout(sbArmT); cancelRamp(sb);
+  const restore = sbAudible || ramps.has(audio);
+  cancelRamp(audio);
+  if (restore) audio.volume = sbVol;
+  sbAudible = false; sbArmedFor = ""; nextPreloaded = "";
   try { sb.pause(); sb.removeAttribute("src"); sb.load(); } catch (e) {}
   sb.volume = 0;
 }
@@ -218,21 +226,26 @@ function armStandby() {
   try { if (navigator.connection && navigator.connection.saveData) return; } catch (e) {}
   const key = playbackEpoch + ":" + P.cur.url;
   if (sbArmedFor === key && !sb.paused) return;
-  sbArmedFor = key; sb.volume = 0; sb.src = sbUrl(P.cur.url);
+  // Do not start another audible stream on devices without scriptable volume.
+  if (sbAudible || ramps.has(sb)) return;
+  sb.volume = 0;
+  if (sb.volume !== 0) return;
+  sbArmedFor = key; sb.src = sbUrl(P.cur.url);
   const pr = sb.play(); if (pr) pr.catch(() => {});
 }
 function rampVol(el, to, done) {
+  cancelRamp(el);
   const from = el.volume, t0 = Date.now();
   const step = () => { const k = Math.min(1, (Date.now() - t0) / 250);
     el.volume = Math.max(0, Math.min(1, from + (to - from) * k));
-    if (k < 1) sbRampT = setTimeout(step, 25); else if (done) done(); };
+    if (k < 1) ramps.set(el, setTimeout(step, 25)); else { ramps.delete(el); if (done) done(); } };
   step();
 }
 function tryStandbyCover() {
   if (sbAudible) return true;
   if (!P.cur || P.cur.kind !== "live" || sb.paused || sb.readyState < 3) { armStandby(); return false; }
   if (!gapStart) gapStart = Date.now();
-  sbVol = audio.volume || 1; sbAudible = true; sbSwitches++;
+  if (!ramps.has(audio)) sbVol = audio.volume; sbAudible = true; sbSwitches++;
   lastGapMs = Date.now() - gapStart; gapStart = 0;
   rampVol(sb, sbVol); rampVol(audio, 0);
   paint("playing");
@@ -780,7 +793,7 @@ function fail() {
     paint("loading");
     retryPending = true; const epoch = playbackEpoch;
     const delay = Math.min(30000, 900 * Math.pow(2, Math.min(P.retries - 1, 5))) + Math.random() * 400;
-    retryTimer = setTimeout(() => { retryPending = false; if (P.want && epoch === playbackEpoch) load(false); }, delay);
+    retryTimer = setTimeout(() => { retryPending = false; if (P.want && !P.waitNet && epoch === playbackEpoch) load(false); }, delay);
   } else { P.want = false; paint("error"); }
 }
 function stop() { playbackEpoch++; clearTimeout(retryTimer); retryPending = false; P.want = false; P.waitNet = false; clearTimeout(P.stallT); standbyOff(); wasPlaying = false; gapStart = 0; audio.pause(); paint("idle"); }
@@ -954,7 +967,9 @@ const playingLocal = () => String(audio.getAttribute("src") || "").startsWith("b
 window.addEventListener("online", () => {
   if (!P.cur) return;
   if (playingLocal() && !audio.paused && P.state !== "error") return;
-  if (P.waitNet || P.state === "error" || (P.want && audio.paused)) { P.waitNet = false; P.retries = 0; if (P.cur.kind === "file") P.pendingSeek = audio.currentTime || P.pendingSeek || 0; P.want = true; load(false); }
+  if (P.waitNet || P.state === "error" || (P.want && audio.paused)) {
+    clearTimeout(retryTimer); retryPending = false;
+    P.waitNet = false; P.retries = 0; if (P.cur.kind === "file") P.pendingSeek = audio.currentTime || P.pendingSeek || 0; P.want = true; load(false); }
 });
 window.addEventListener("offline", () => { if (P.want && P.cur && !playingLocal()) { P.waitNet = true; paint("loading"); } });
 
@@ -1011,7 +1026,7 @@ const vol = $("#vol"), radioVol = $("#radioVolume"), radioVolBtn = $("#radioVolu
 const iPhoneVolume = /iPhone|iPod|iPad/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 vol.value = store.get("vol", .9); audio.volume = +vol.value;
 function showVolume(value) { const percent = Math.round(value * 100); vol.value = radioVol.value = String(value); radioVolValue.textContent = ard(percent) + "٪"; radioVolBtn.style.setProperty("--radio-angle", (value * 270 - 135) + "deg"); if (!iPhoneVolume) { radioVolBtn.setAttribute("aria-valuenow", String(percent)); radioVolBtn.setAttribute("aria-valuetext", ard(percent) + " بالمئة"); } }
-function setVolume(value) { const v = Math.max(0, Math.min(1, Number(value))); sbVol = v; if (sbAudible) sb.volume = v; else audio.volume = v; store.set("vol", v); showVolume(v); }
+function setVolume(value) { const v = Math.max(0, Math.min(1, Number(value))); sbVol = v; cancelRamp(audio); cancelRamp(sb); sb.volume = sbAudible ? v : 0; audio.volume = sbAudible ? 0 : v; store.set("vol", v); showVolume(v); }
 showVolume(+vol.value);
 vol.oninput = () => setVolume(vol.value);
 radioVol.oninput = () => setVolume(radioVol.value);
