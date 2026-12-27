@@ -5147,3 +5147,7 @@ html.air-cap-off body #capsule{display:none!important}
 @media (prefers-reduced-motion:no-preference){html[data-slow]:not([data-motion="reduce"]) #capBtn{animation:slowPulse 1.6s ease-in-out infinite}}
 @keyframes slowPulse{50%{opacity:.55}}
 @media (min-width:760px){html body #v-radio>.hub-find{display:block!important;grid-template-columns:none!important}}
+/* Dec 27 (design review finding 38): the scene keeps its lines' room before the clock fills them, so nothing moves on load */
+html body .scene #scNextTx:empty{min-height:1.6em}
+html body .scene .scene-pill{min-height:32px}
+html body .scene #hubDate:empty,html body .scene #hubDate{display:inline-block;min-width:12ch}
