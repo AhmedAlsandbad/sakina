@@ -648,15 +648,41 @@
       return d + "Z";
     };
     var lobes = [[.3, .64, .38, .4], [.52, .38, .42, .44], [.76, .62, .3, .36], [.3, .26, .34, .32], [.62, .82, .3, .24]], cg = ["", "", ""], hl = "";
+    var LB = [];
     lobes.forEach(function (q, i) {
       var ex = cx0 + Wc * q[0], ey = CT + Hc * q[1], rx = Wc * q[2], ry = Hc * q[3];
       if (ex + rx > CR) rx = Math.max(14, CR - ex);
+      LB.push([ex, ey, rx, ry]);
       cg[i % 3] += '<path class="ln-can' + (i > 2 ? ' ln-can2' : '') + '" d="' + blob(ex, ey, rx, ry, 9 + i, .2) + '"/>';
       hl += '<path class="ln-hl" d="' + blob(ex + rx * .18, ey - ry * .28, rx * .5, ry * .36, 7, .16) + '"/>';
     });
     [[.97, .48, 20], [.88, .16, -34], [.6, .02, -76], [.3, .1, -104], [.76, .9, 64], [.44, .96, 92]].forEach(function (q, i) {
       cg[i % 3] += '<path class="ln-leaf" d="M0 0c3.4-3.6 9-3.6 12.4 0c-3.4 3.6-9 3.6-12.4 0z" transform="translate(' + r1(Math.min(CR - 8, cx0 + Wc * q[0])) + " " + r1(CT + Hc * q[1]) + ") rotate(" + q[2] + ')"/>'; });
-    tree.push('<g class="ln-crown"><g class="ln-c1">' + cg[0] + '</g><g class="ln-c3">' + cg[2] + '</g><g class="ln-c2">' + cg[1] + "</g>" + '<g class="ln-hls">' + hl + "</g></g>");
+    /* «شجرتك» (Dec 27, row 58, his yes): a flower opens on the crown for each day the visitor read their wird, from the reading
+       days the site already keeps for «أيامك مع القرآن» (stored on this device only). A missed day takes nothing away. Each
+       flower has its own place, the same on every visit; the crown holds up to 42, so it stays light and beautiful. A new
+       visitor sees the plain green tree. The flower of today opens softly once (still with reduced motion). */
+    var fw = "", days = (function () { var d = read("qdays"); return Array.isArray(d) ? d : []; })(), nF = Math.min(days.length, 42);
+    if (nF) {
+      var fs = 7, frnd = function () { fs = (fs * 9301 + 49297) % 233280; return fs / 233280; }, area = LB.map(function (l) { return l[2] * l[3]; }), tot = area.reduce(function (a, b) { return a + b; }, 0);
+      var placed = [], today = new Date(), tk = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
+      for (var fi2 = 0; fi2 < 42 && placed.length < nF; fi2++) {
+        for (var tr = 0; tr < 24; tr++) {
+          var pick = frnd() * tot, li = 0; while (li < LB.length - 1 && pick > area[li]) { pick -= area[li]; li++; }
+          var l = LB[li], a = frnd() * Math.PI * 2, rr = Math.sqrt(frnd()) * .78, fx3 = l[0] + Math.cos(a) * l[2] * rr, fy3 = l[1] + Math.sin(a) * l[3] * rr;
+          if (fx3 > CR - 6 || fx3 < 4) continue;
+          var dOw = Math.hypot(fx3 - owx, fy3 - (owy - 16)); if (dOw < 24) continue;
+          if (fy3 > by - 6 && fy3 < by + 10 && fx3 > tx) continue;
+          if (placed.some(function (q) { return Math.hypot(q[0] - fx3, q[1] - fy3) < 9; })) continue;
+          placed.push([fx3, fy3]); break;
+        }
+      }
+      placed.forEach(function (q, i) {
+        var newest = i === nF - 1 && days[days.length - 1] === tk;
+        fw += '<use href="#lnFlw" class="tf tf' + (i % 3) + (newest ? " tf-new" : "") + '" x="' + r1(q[0] - 3.6) + '" y="' + r1(q[1] - 3.6) + '" width="7.2" height="7.2"/>';
+      });
+    }
+    tree.push('<g class="ln-crown"><g class="ln-c1">' + cg[0] + '</g><g class="ln-c3">' + cg[2] + '</g><g class="ln-c2">' + cg[1] + "</g>" + '<g class="ln-hls">' + hl + "</g>" + (fw ? '<g class="ln-tflowers">' + fw + "</g>" : "") + "</g>");
     tree.push(br);
     /* Dec 27 (his note: a leaf behind EN): the falling leaf's animation replaced its place on the tree, so it fell from the
        top-left corner of the sky; it now falls inside a group that holds its place */
@@ -729,6 +755,7 @@
     var tufts = "";
     [[w - 14, h - 10], [w - 30, h - 4], [24, h - 6], [w - 6, h - 22]].forEach(function (q) { tufts += '<path class="ln-tuft" d="M' + q[0] + " " + q[1] + "q-1-6-4-9M" + (q[0] + 2) + " " + q[1] + "q0-7 2-11M" + (q[0] + 4) + " " + q[1] + 'q2-5 6-7"/>'; });
     g.push('<defs><radialGradient id="lnMistG"><stop offset="0" stop-color="#fff4e6" stop-opacity=".55"/><stop offset="1" stop-color="#fff4e6" stop-opacity="0"/></radialGradient>' +
+      '<symbol id="lnFlw" viewBox="-4 -4 8 8"><g fill="currentColor"><circle cx="0" cy="-2" r="1.6"/><circle cx="1.9" cy="-.6" r="1.6"/><circle cx="1.2" cy="1.6" r="1.6"/><circle cx="-1.2" cy="1.6" r="1.6"/><circle cx="-1.9" cy="-.6" r="1.6"/></g><circle r="1" fill="#e0a83f"/></symbol>' +
       '<radialGradient id="lnAdG"><stop offset="0" stop-color="#ffe3a3" stop-opacity=".95"/><stop offset="1" stop-color="#f6cf7e" stop-opacity="0"/></radialGradient></defs>');
     g.push('<g class="ln-far"><path class="ln-h1" d="' + far + '"/></g>');
     g.push('<g class="ln-mist"><ellipse class="ms1" cx="' + r1(w * .3) + '" cy="' + (hz + 10) + '" rx="' + r1(w * .5) + '" ry="12" fill="url(#lnMistG)"/><ellipse class="ms2" cx="' + r1(w * .78) + '" cy="' + (hz + 16) + '" rx="' + r1(w * .42) + '" ry="10" fill="url(#lnMistG)"/></g>');
@@ -760,7 +787,7 @@
     var mx = Math.round(ox + (X0 + X1) / 2 * s);
     var T = times(), F = T.Fajr != null ? T.Fajr : 300, I = T.Isha != null ? T.Isha : 1160, M = T.Maghrib != null ? T.Maghrib : 1080;
     var R = mins(hp && hp.dataset.rise); if (R == null || R <= F || R >= M) R = F + 80;
-    var key = [w, h, hz, top, lb, tb, mx, F, I, M, R, X0, X1, H].join(",");
+    var qd = read("qdays"), key = [w, h, hz, top, lb, tb, mx, F, I, M, R, X0, X1, H, Array.isArray(qd) ? qd.length + (qd[qd.length - 1] || "") : 0].join(",");
     if (key === landKey) return; landKey = key;
     /* every centre the moon and the sun take on the arc, in screen pixels, with their radius */
     var path = [], rad = 20 * SK * s + 4, tox = function (x) { var X = ox + x * s; return EN ? w - X : X; };
