@@ -38,34 +38,39 @@ def raw(url):
 
 res = {i: {"name": n, "url": u, "raw": raw(u)} for i, n, u in st}
 
+def app_run(p, label, launch):
+    try:
+        b = launch()
+    except Exception as e:
+        res["_" + label] = "could not start: " + str(e)[:120]; return
+    for i, n, u in st:
+        ctx = b.new_context(viewport={"width": 390, "height": 844}, locale="ar"); pg = ctx.new_page()
+        try:
+            pg.goto(BASE + "/", wait_until="load"); pg.wait_for_timeout(2500)
+            t0 = time.time(); first = None
+            pg.evaluate("id => { const b = document.querySelector('#stations .st[data-st=\"' + id + '\"]'); if (b) b.click(); }", i)
+            info = ["", -1, 0, 0]
+            while time.time() - t0 < 25:
+                pg.wait_for_timeout(500)
+                info = pg.evaluate("() => { const a = document.getElementById('audio'); const i = window.sakinaApp && sakinaApp.info ? sakinaApp.info() : {}; return [i.state || '', a ? a.readyState : -1, a && a.error ? a.error.code : 0, a ? a.currentTime : 0]; }")
+                if info[0] == "playing" and first is None: first = round(time.time() - t0, 1)
+                if info[0] == "playing" and info[3] > 0.5: break
+            res[i][label] = {"state": info[0], "mediaError": info[2], "playing_after": first, "sound_after": round(time.time() - t0, 1) if info[0] == "playing" else None}
+        except Exception as e:
+            res[i][label] = {"error": str(e)[:160]}
+        ctx.close()
+    b.close()
+
 try:
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        try:
-            b = p.chromium.launch(channel="chrome", args=["--autoplay-policy=no-user-gesture-required"]); res["_browser"] = "Google Chrome"
-        except Exception:
-            b = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"]); res["_browser"] = "Playwright Chromium (no AAC)"
-        for i, n, u in st:
-            ctx = b.new_context(viewport={"width": 390, "height": 844}, locale="ar"); pg = ctx.new_page()
-            try:
-                pg.goto(BASE + "/", wait_until="load"); pg.wait_for_timeout(2500)
-                t0 = time.time()
-                pg.evaluate("id => { const b = document.querySelector('#stations .st[data-st=\"' + id + '\"]'); if (b) b.click(); }", i)
-                state, waited, err = "", 0, ""
-                while time.time() - t0 < 25:
-                    pg.wait_for_timeout(500)
-                    info = pg.evaluate("() => { const a = document.getElementById('audio'); const i = window.sakinaApp && sakinaApp.info ? sakinaApp.info() : {}; return [i.state || '', a ? a.readyState : -1, a && a.error ? a.error.code : 0, a ? a.currentTime : 0]; }")
-                    state = info[0]
-                    if state == "playing" and info[3] > 0.5: break
-                waited = round(time.time() - t0, 1)
-                res[i]["app"] = {"state": state, "ready": info[1], "mediaError": info[2], "time": round(info[3], 1), "seconds": waited}
-            except Exception as e:
-                res[i]["app"] = {"error": str(e)[:160]}
-            ctx.close()
-        b.close()
+        A = ["--autoplay-policy=no-user-gesture-required"]
+        app_run(p, "chrome", lambda: p.chromium.launch(channel="chrome", args=A))
+        app_run(p, "chromium", lambda: p.chromium.launch(args=A))
+        app_run(p, "chromium_no_autoplay_flag", lambda: p.chromium.launch())
 except Exception as e:
     res["_app_error"] = str(e)[:200]
 json.dump(res, open(OUT / "stations.json", "w"), ensure_ascii=False, indent=1)
 for i, r in res.items():
     if i.startswith("_"): print(i, r); continue
-    print(i, "raw", r["raw"].get("ok"), r["raw"].get("why"), r["raw"].get("ttfb"), "| app", r.get("app"))
+    print(i, "raw", r["raw"].get("ok"), r["raw"].get("ttfb"), "|", r.get("chrome"), "|", r.get("chromium"), "|", r.get("chromium_no_autoplay_flag"))
