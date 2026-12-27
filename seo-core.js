@@ -40,7 +40,7 @@
   const SURAH_SLUGS = ["al-fatiha","al-baqarah","aal-e-imran","an-nisa","al-maidah","al-anam","al-araf","al-anfal","at-tawba","yunus","hud","yusuf","ar-rad","ibrahim","al-hijr","an-nahl","al-isra","al-kahf","maryam","taha","al-anbiya","al-hajj","al-muminun","an-nur","al-furqan","ash-shuara","an-naml","al-qasas","al-ankabut","ar-rum","luqman","as-sajdah","al-ahzab","saba","fatir","ya-sin","as-saffat","sad","az-zumar","ghafir","fussilat","ash-shura","az-zukhruf","ad-dukhan","al-jathiyah","al-ahqaf","muhammad","al-fath","al-hujurat","qaf","adh-dhariyat","at-tur","an-najm","al-qamar","ar-rahman","al-waqiah","al-hadid","al-mujadila","al-hashr","al-mumtahanah","as-saff","al-jumuah","al-munafiqun","at-taghabun","at-talaq","at-tahrim","al-mulk","al-qalam","al-haqqah","al-maarij","nuh","al-jinn","al-muzzammil","al-muddaththir","al-qiyamah","al-insan","al-mursalat","an-naba","an-naziat","abasa","at-takwir","al-infitar","al-mutaffifin","al-inshiqaq","al-buruj","at-tariq","al-ala","al-ghashiyah","al-fajr","al-balad","ash-shams","al-layl","ad-duha","ash-sharh","at-tin","al-alaq","al-qadr","al-bayyinah","az-zalzalah","al-adiyat","al-qariah","at-takathur","al-asr","al-humazah","al-fil","quraysh","al-maun","al-kawthar","al-kafirun","an-nasr","al-masad","al-ikhlas","al-falaq","an-nas"];
   let verseCardP = null;
   const loadVerseCard = () => window.sakinaVerseCard ? Promise.resolve(window.sakinaVerseCard) : verseCardP || (verseCardP = new Promise((res, rej) => {
-    const t = document.createElement("script"); t.src = "/verse-card.js?v=8664c954"; t.async = true;
+    const t = document.createElement("script"); t.src = "/verse-card.js?v=a1940818"; t.async = true;
     t.onload = () => window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card"));
     t.onerror = () => { verseCardP = null; rej(new Error("card")); };
     document.head.appendChild(t);
@@ -335,7 +335,7 @@
 
   if (/^\/(en\/)?prayer-times\//.test(location.pathname) && document.getElementById("status") && document.getElementById("times")) {
     const s = document.createElement("script");
-    s.src = "/prayer-page.js?v=e84b8d0d";
+    s.src = "/prayer-page.js?v=8bbe53dc";
     s.defer = true;
     document.head.appendChild(s);
   }
@@ -588,7 +588,7 @@
 
   (function adhkarCounter() {
     const boxes = [...document.querySelectorAll(".seo-content .box")].filter(b => b.querySelector(":scope > .count"));
-    if (boxes.length < 2) return;
+    if (boxes.length < 1) return;
     const AR = n => ard(n);
     const toNum = t => {
       const w = String(t).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
@@ -712,7 +712,7 @@
         /* the check mark draws once, at the moment the count is reached; nothing keeps moving */
         btn.classList.toggle("just-done", saved[id] >= goal);
         if (saved[id] >= goal) {
-          const next = boxes.find(b => !b.hidden && !b.classList.contains("done"));
+          const next = boxes.slice(boxes.indexOf(box) + 1).find(b => !b.hidden && !b.classList.contains("done"));
           if (next) setTimeout(() => next.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }), 260);
         }
       });
@@ -1070,7 +1070,7 @@
   })();
 
   /* Listening inside the text + reading mode (Dec 24, his PDF). */
-  if (document.querySelector(".surah-page")) { const t = document.createElement("script"); t.src = "/surah-listen.js?v=bb77edde"; t.async = true; document.head.appendChild(t); }
+  if (document.querySelector(".surah-page")) { const t = document.createElement("script"); t.src = "/surah-listen.js?v=77338f7d"; t.async = true; document.head.appendChild(t); }
 
   /* Font size for the surah text: A− / A+ in five steps, remembered on the
      device (sakina:surahScale) for every surah page. */

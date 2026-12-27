@@ -990,9 +990,9 @@ def preloads_for(page: dict, en: bool) -> str:
     if en:
         files = ["readex-pro-400-latin.woff2", "amiri-700-latin.woff2"]
     elif page["path"] in ("memorization-quiz", "weekly-wird", "progress"):
-        files = ["readex-pro-400-arabic.woff2", "elmessiri-600-arabic.woff2"]
+        files = ["readex-pro-400-arabic.woff2", "reem-kufi-600-arabic.woff2"]
     else:
-        files = ["readex-pro-400-arabic.woff2", "elmessiri-600-arabic.woff2",
+        files = ["readex-pro-400-arabic.woff2", "reem-kufi-600-arabic.woff2",
                  "amiri-700-arabic.woff2"]
     return "".join(link(f) for f in files)
 
