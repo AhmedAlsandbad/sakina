@@ -665,8 +665,8 @@ def station_cards(ctx: Ctx) -> str:
 HERO_STATIONS = [  # (station id as in data.js, English radio page or None, eyebrow tag, card title, card note, device title)
     ("cairo", "cairo", "Egypt", "Cairo", "Since 1964", "Quran Radio Cairo"),
     ("riyadh", "riyadh", "Saudi Arabia", "Riyadh", "The official station", "Quran Radio Riyadh"),
-    ("abudhabi", "abu-dhabi", "UAE", "Abu Dhabi", "98.1 FM · Dubai 88.2", "Quran Radio Abu Dhabi"),
-    ("sharjah", "sharjah", "UAE", "Sharjah", "102.7 FM", "Quran Radio Sharjah"),
+    ("abudhabi", "abu-dhabi", "UAE", "Abu Dhabi", "Live", "Quran Radio Abu Dhabi"),
+    ("sharjah", "sharjah", "UAE", "Sharjah", "Live", "Quran Radio Sharjah"),
     ("mecca", "makkah-live", "Saudi Arabia", "Makkah", "Live", "Quran Radio Makkah"),
     ("makkah", "makkah", "24/7", "Recitations", "Recitations around the clock", "Quran Recitations"),
     ("oman", "oman", "Oman", "Muscat", "Live", "Quran Radio Oman"),

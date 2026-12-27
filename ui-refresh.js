@@ -295,7 +295,7 @@
     ctx.font = `700 ${size}px "Readex Pro", Arial, sans-serif`;
     ctx.fillStyle = "#fff8e8";
     ctx.fillText(titleText, 256, 372);
-    const artistText = String(artist || "").replace(/^اضغط للمتابعة\s*·\s*/, "").trim();
+    const artistText = String(artist || "").replace(/^اضغط لل(?:متابعة|تشغيل)\s*·\s*/, "").trim();
     ctx.font = '500 26px "Readex Pro", Arial, sans-serif';
     let line = artistText;
     while (line.length > 3 && ctx.measureText(line).width > 420) line = line.slice(0, -1);
@@ -364,7 +364,7 @@
     const baseY = lines.length > 1 ? 222 : 250;
     lines.forEach((line, i) => ctx.fillText(line, 256, baseY + i * (titleSize + 15)));
 
-    const artistText = String(artist || "سكينة قرآن").replace(/^اضغط للمتابعة\s*·\s*/, "").trim();
+    const artistText = String(artist || "سكينة قرآن").replace(/^اضغط لل(?:متابعة|تشغيل)\s*·\s*/, "").trim();
     ctx.font = '500 25px "Readex Pro", Arial, sans-serif';
     let artistLine = artistText;
     while (artistLine.length > 3 && ctx.measureText(artistLine).width > 390) artistLine = artistLine.slice(0, -1);
@@ -396,7 +396,7 @@
     if (!titleEl || !subEl) return;
     const title = (titleEl.textContent || "").trim();
     if (!title || title === "لم يبدأ التشغيل") return;
-    const artist = (subEl.textContent || "سكينة قرآن").trim().replace(/^اضغط للمتابعة\s*·\s*/, "");
+    const artist = (subEl.textContent || "سكينة قرآن").trim().replace(/^اضغط لل(?:متابعة|تشغيل)\s*·\s*/, "");
     const eyebrow = ($("#shEyebrow")?.textContent || "").trim();
     const photo = ($("#sheet") && $("#sheet").dataset.photo) || "";
     const key = title + "|" + artist + "|" + eyebrow + "|" + photo;
