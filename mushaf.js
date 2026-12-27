@@ -597,7 +597,8 @@
     var hide = typeof force === "boolean" ? force : !root.classList.contains("mr-chrome-hidden");
     root.classList.toggle("mr-chrome-hidden", hide);
     clearTimeout(chromeTimer);
-    if (immersive && !hide) chromeTimer = setTimeout(function () { toggleChrome(true); }, 3500);
+    /* Dec 27 (Mo): the bottom options must stay showing in full screen —
+       no auto-hide timer. A tap on the page still toggles them. */
   }
   /* While the page fills the screen, the browser/status bar takes the
      paper colour so the page reads as one sheet from edge to edge. */
