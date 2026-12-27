@@ -28,6 +28,7 @@ jobs:
           case "$MSG" in *"[upd]"*) python scripts/upd_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
           case "$MSG" in *"[sp2]"*) python scripts/sp2_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
           case "$MSG" in *"[tree]"*) python scripts/tree_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
+          case "$MSG" in *"[fix2]"*) python scripts/fix2_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
           case "$MSG" in *"[fix]"*) python scripts/fix_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
           case "$MSG" in *"[scene]"*) python scripts/scene_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
           case "$MSG" in *"[adh]"*) python scripts/adh_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac

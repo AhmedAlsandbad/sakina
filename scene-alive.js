@@ -735,23 +735,23 @@
     var msg = '<ellipse class="ln-msglow" cx="' + mx + '" cy="' + (y0 - 16) + '" rx="54" ry="40" fill="url(#lnAdG)"/>';
     /* the path from the foreground to the door, widening toward the viewer, with its lanterns */
     var pth = function (t) { var x0 = mx + L * 2, x1 = mx + L * 74, xa = x0 + L * 36, ya = y0 + 22; var u = 1 - t;
-      return [u * u * x1 + 2 * u * t * xa + t * t * x0, u * u * (hz + (WIDE ? 16 - lift : 34)) + 2 * u * t * ya + t * t * (y0 + 6)]; };
+      return [u * u * x1 + 2 * u * t * xa + t * t * x0, u * u * (hz + (WIDE ? 16 - lift : 28)) + 2 * u * t * ya + t * t * (y0 + 6)]; };
     var pl = "", pr = "";
     for (var pi = 0; pi <= 16; pi++) { var tq = pi / 16, P = pth(tq), wdt = 11 - 8.4 * tq; pl += (pi ? "L" : "M") + r1(P[0] - wdt / 2) + " " + r1(P[1]); pr = "L" + r1(P[0] + wdt / 2) + " " + r1(P[1]) + pr; }
     var lamps = "";
-    [.14, .38, .6, .8].forEach(function (tq, i) { var P = pth(tq), px = r1(P[0] - L * (10 - 5 * tq)), py = r1(P[1]), hgt = r1(12 - 5 * tq);
+    [.08, .34, .58, .8].forEach(function (tq, i) { var P = pth(tq), px = r1(P[0] - L * (10 - 5 * tq)), py = r1(P[1]), hgt = r1(12 - 5 * tq);
       lamps += '<g class="ln-lamp" data-i="' + i + '"><circle class="lp-glow" cx="' + px + '" cy="' + r1(py - hgt) + '" r="' + r1(9 - 3 * tq) + '" fill="url(#lnAdG)"/>' +
         '<path class="lp-post" d="M' + px + " " + py + "v-" + hgt + '"/><rect class="lp-lamp" x="' + r1(px - 2.2) + '" y="' + r1(py - hgt - 4.6) + '" width="4.4" height="5" rx="1.4"/></g>'; });
     var path = '<g class="ln-path"><path class="pa-way" d="' + pl + pr + 'Z"/>' + lamps + "</g>";
     /* the pool on the tree's side of the mosque, holding the sky, with the light of the sun or the moon on it */
-    var pcx = mx - L * 60, pcy = hz + 24;
+    var pcx = mx - L * 62, pcy = hz + 21;
     /* on wide screens the time-left line sits right under the horizon, so the pool stays out and the path is shorter */
-    var pool = WIDE ? "" : '<g class="ln-pool"><ellipse class="po-rim" cx="' + r1(pcx) + '" cy="' + r1(pcy + .8) + '" rx="17" ry="4.6"/><ellipse class="po-water" cx="' + r1(pcx) + '" cy="' + r1(pcy) + '" rx="15.4" ry="3.6"/>' +
-      '<ellipse class="po-sun" cx="' + r1(pcx + L * 4) + '" cy="' + r1(pcy - .4) + '" rx="3.6" ry="1"/><ellipse class="po-moon" cx="' + r1(pcx - L * 3) + '" cy="' + r1(pcy - .2) + '" rx="2.6" ry=".8"/>' +
+    var pool = WIDE ? "" : '<g class="ln-pool"><ellipse class="po-rim" cx="' + r1(pcx) + '" cy="' + r1(pcy + .8) + '" rx="25" ry="6.2"/><ellipse class="po-water" cx="' + r1(pcx) + '" cy="' + r1(pcy) + '" rx="23" ry="5"/>' +
+      '<ellipse class="po-sun" cx="' + r1(pcx + L * 4) + '" cy="' + r1(pcy - .4) + '" rx="5" ry="1.3"/><ellipse class="po-moon" cx="' + r1(pcx - L * 3) + '" cy="' + r1(pcy - .2) + '" rx="2.6" ry=".8"/>' +
       '<path class="po-ripple" d="M' + r1(pcx - 9) + " " + r1(pcy + 1) + "h5M" + r1(pcx + 3) + " " + r1(pcy + 1.6) + 'h6"/></g>';
     /* by day: small flowers and grass on the far side from the tree, clear of the words */
     var fls = "", fx0 = EN ? 0 : w;
-    [[28, 40, 0], [44, 36, 1], [62, 44, 2], [80, 39, 0], [102, 46, 1], [124, 41, 2]].forEach(function (q) { var x = r1(fx0 + L * q[0]), y = hz + q[1] * .6 + 8;
+    [[28, 40, 0], [44, 36, 1], [62, 44, 2], [80, 39, 0], [102, 46, 1], [124, 41, 2]].forEach(function (q) { var x = r1(fx0 + L * q[0]), y = hz + 12 + q[1] * .18;
       fls += '<g class="fl-' + q[2] + '"><path class="ln-tuft" d="M' + x + " " + r1(y + 3) + "q-.6-3-2-4.4M" + x + " " + r1(y + 3) + 'q.8-3 2.4-4"/><circle class="fl-p" cx="' + x + '" cy="' + r1(y - 1.2) + '" r="1.5"/><circle class="fl-c" cx="' + x + '" cy="' + r1(y - 1.2) + '" r=".55"/></g>'; });
     var flowers = '<g class="ln-flowers">' + fls + "</g>";
     var tufts = "";

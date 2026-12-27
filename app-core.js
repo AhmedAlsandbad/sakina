@@ -670,7 +670,7 @@ function toggle() {
     const saved = store.get("lastItem", null), savedSt = saved && /^st:/.test(saved.key || "") ? STATIONS.find(s => "st:" + s.id === saved.key) : null,
       it = savedSt ? stationItem(savedSt) : (saved || stationItem(STATIONS[0])), lq = store.get("lastQueue", null);
     if (it.moshaf && lq && lq.moshaf === it.moshaf) {
-      const q = lq.list.map(n => ({ kind: "file", key: `q:${lq.moshaf}:${n}`, title: "سورة " + (lq.names[n] || n), sub: lq.recName, eyebrow: it.eyebrow,
+      const q = lq.list.map(n => ({ kind: "file", key: `q:${lq.moshaf}:${n}`, title: "سورة " + (SUWAR[n] || lq.names[n] || n), sub: lq.recName, eyebrow: it.eyebrow,
         url: surahUrl(lq.server, lq.files, n), rec: lq.rec, moshaf: lq.moshaf, n, seekAt: n === it.n ? it.seekAt : 0 }));
       const i = Math.max(0, lq.list.indexOf(it.n)); play(q[i], q, i); return;
     }
@@ -842,7 +842,7 @@ window.sakinaResume = item => {
   }
   const lq = store.get("lastQueue", null);
   if (it.kind === "file" && it.moshaf && lq && lq.moshaf === it.moshaf && Array.isArray(lq.list) && lq.list.includes(it.n)) {
-    const q = lq.list.map(n => ({ kind: "file", key: `q:${lq.moshaf}:${n}`, title: "سورة " + (lq.names[n] || n), sub: lq.recName,
+    const q = lq.list.map(n => ({ kind: "file", key: `q:${lq.moshaf}:${n}`, title: "سورة " + (SUWAR[n] || lq.names[n] || n), sub: lq.recName,
       eyebrow: it.eyebrow, url: surahUrl(lq.server, lq.files, n), rec: lq.rec, moshaf: lq.moshaf, n, seekAt: n === it.n ? it.seekAt : 0 }));
     const i = lq.list.indexOf(it.n);
     play(q[i], q, i); return true;
@@ -1944,8 +1944,9 @@ INIT.quran = async () => {
   }
   if (openReading || store.get("quranMode", "listen") === "read") $("#qRead").click();
   try {
-    const [r, s] = await Promise.all([getJSON(API + "reciters?language=ar", "c:reciters", 24), getJSON(API + "suwar?language=ar", "c:suwar", 240)]);
-    s.suwar.forEach(x => SUWAR[x.id] = x.name);
+    const [r, s] = await Promise.all([getJSON(API + "reciters?language=ar", "c:reciters", 24), Promise.resolve(null)]);
+    /* Dec 27 (row 64): the site's own 114 names stay; the source's list (with «الإنفطار» and a shadda on «الدّخان») is not used */
+    void s;
     RECITERS = r.reciters.map(x => ({ id: x.id, name: x.name.trim(), n: norm(x.name),
       moshaf: x.moshaf.filter(isHafsMoshaf).map(m => ({ id: m.id, rewaya_id: m.rewaya_id, rw: rwKey(m.name), type: mType(m.name), server: m.server, list: m.surah_list.split(",").map(Number) })) }))
       .filter(x => x.moshaf.length).concat(CUSTOM_RECITERS.filter(x => x.moshaf.every(isHafsMoshaf)).map(x => ({ ...x, n: norm(x.name) })))
@@ -2103,6 +2104,8 @@ function openReciter(id, moshafId, fromPop) {
   /* Dec 27 (row 63): a reciter chosen from the search results opens on its surahs; the search is put away and comes back
      when you go back to the list */
   { const aq = document.getElementById("ayahQ"); if (aq && aq.value.trim()) { recFromQuery = aq.value; aq.value = ""; aq.dispatchEvent(new Event("input", { bubbles: true })); } }
+  /* (live check, Dec 27) from «قراءة وتفسير» too: the reciter opens in «استماع للقرّاء», and back returns to the mode it had */
+  { const qa = $("#qAudio"); recFromMode = qa && qa.hidden ? "read" : ""; if (recFromMode) $("#qListen").click(); }
   $("#qPick").hidden = true; $("#qReciter").hidden = false; store.set("quranOpen", true);
   if (!fromPop && !(history.state && history.state.rec)) history.pushState({ rec: id }, "", "#quran");
   /* Same verified photo the player uses (REC_PHOTOS); letter monogram otherwise. */
@@ -2196,8 +2199,9 @@ $("#suraList").addEventListener("click", e => { if (!e.target.closest("#suraAll"
 $("#moshafChips").onclick = e => { const b = e.target.closest("[data-ms]"); if (!b) return; curMoshaf = curRec.moshaf.find(m => m.id === +b.dataset.ms);
   if (curMoshaf) track("moshaf_select", { reciter: curRec.name, riwaya: curMoshaf.rw, moshaf_type: curMoshaf.type || "" });
   $$("#moshafChips .chip").forEach(c => c.setAttribute("aria-pressed", c === b)); saveMode = false; renderSuras(); };
-var recFromQuery = "";
+var recFromQuery = "", recFromMode = "";
 function closeReciter() { saveMode = false; $("#qReciter").hidden = true; $("#qPick").hidden = false; store.set("quranOpen", false); $("#suraSearch").value = ""; refreshShelves();
+  if (recFromMode) { recFromMode = ""; $("#qRead").click(); }
   if (recFromQuery) { const aq = document.getElementById("ayahQ"), q = recFromQuery; recFromQuery = ""; if (aq) { aq.value = q; aq.dispatchEvent(new Event("input", { bubbles: true })); } } }
 if ($("#followRec")) $("#followRec").onclick = () => { if (!curRec) return;
   toggleFavorite("reciter", curRec.id); refreshShelves();
@@ -3676,14 +3680,14 @@ window.sakinaApp = {
 { let toolsOn = false;
   const loadTools = () => { if (toolsOn) return; toolsOn = true;
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=fe898340"; document.head.appendChild(l);
-    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=09d538b1"; t.async = true; document.head.appendChild(t); };
+    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=be68a04f"; t.async = true; document.head.appendChild(t); };
   const onHome = !location.hash || location.hash === "#radio";
   if (!onHome) loadTools();
   else { (window.requestIdleCallback || (f => setTimeout(f, 2500)))(loadTools, { timeout: 4000 });
     addEventListener("hashchange", loadTools, { once: true });
     ["pointerdown", "keydown"].forEach(ev => addEventListener(ev, loadTools, { once: true, passive: true })); } }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=f3dcf70e"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=c29f18b3"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=53e37f48"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */
@@ -3700,6 +3704,8 @@ route();
 const savedLast = store.get("lastItem", null);
 const lastSt = savedLast && /^st:/.test(savedLast.key || "") ? STATIONS.find(s => "st:" + s.id === savedLast.key) : null;
 const last = lastSt ? stationItem(lastSt) : savedLast;
+/* (row 64) a surah saved before the names were unified gets the site's own name back */
+if (last && last.kind === "file" && /^q:[^:]+:(\d+)$/.test(last.key || "") && SUWAR[+RegExp.$1]) last.title = "سورة " + SUWAR[+RegExp.$1];
 if (last) { P.cur = null; setMeta(last); $("#capSub").textContent = last.sub; }
 else document.body.classList.add("player-idle");
 if (!last || last.kind !== "live") { const s = STATIONS.find(x => x.id === store.get("lastStation", "cairo")) || STATIONS[0];

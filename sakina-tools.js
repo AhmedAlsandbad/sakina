@@ -1034,7 +1034,9 @@
   var Offline = (function () {
     var DB = "sakina-offline-v1", ST = "files", MAX_FILE = 400 * 1024 * 1024;
     var dbp = null, urls = {}, jobs = {}, chip = null, card = null;
-    var idx = function () { var l = store.get("offlineSaved", []); return Array.isArray(l) ? l.filter(function (x) { return x && x.url; }) : []; };
+    /* (row 64) a surah saved before the names were unified shows the site's own name */
+    var fixName = function (x) { var m = /^q:[^:]+:(\d+)$/.exec(x.key || ""), nm = m && window.sakinaSurahName && window.sakinaSurahName(+m[1]); if (nm && /^سورة /.test(x.title || "")) x.title = "سورة " + nm; return x; };
+    var idx = function () { var l = store.get("offlineSaved", []); return Array.isArray(l) ? l.filter(function (x) { return x && x.url; }).map(fixName) : []; };
     var setIdx = function (l) { store.set("offlineSaved", l); };
     var isSaved = function (url) { return idx().some(function (x) { return x.url === url; }); };
     function db() {
