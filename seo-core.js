@@ -956,7 +956,7 @@
       if (!shareBar) {
         shareBar = document.createElement("div"); shareBar.className = "ayah-share-bar ayah-sheet"; shareBar.hidden = true;
         shareBar.innerHTML = '<span class="ayah-share-ref" role="status"></span><div class="as-acts">' +
-          '<button type="button" data-as="play">' + IC.play + '<span>' + L("استمع من هنا", "Listen from here") + '</span></button>' +
+          '<button type="button" data-as="play">' + IC.play + '<span>' + L("استمع للآية", "Listen to the ayah") + '</span></button>' +
           '<button type="button" data-as="copy">' + IC.copy + '<span>' + L("نسخ", "Copy") + '</span></button>' +
           '<button type="button" class="ayah-share-btn" data-as="share">' + IC.img + '<span>' + L("صورة للمشاركة", "Share image") + '</span></button>' +
           '<button type="button" data-as="mark" aria-pressed="false">' + IC.mark + '<span>' + L("علامة", "Bookmark") + '</span></button></div>' +
@@ -968,7 +968,7 @@
           if (window.sakinaTrack) window.sakinaTrack("ayah_sheet", { action: act, surah: surahNum, ayah: a });
           if (act === "play") {
             /* Dec 24: the whole surah from this ayah, marked as it is recited (surah-listen.js). */
-            if (window.sakinaSurahListen) { window.sakinaSurahListen.start(a); selected.classList.remove("is-on"); selected = null; paintShareBar(); return; }
+            if (window.sakinaSurahListen) { window.sakinaSurahListen.start(a, false, true); selected.classList.remove("is-on"); selected = null; paintShareBar(); return; }
             b.disabled = true;
             fetch("https://api.alquran.cloud/v1/ayah/" + surahNum + ":" + a + "/ar.alafasy").then(r => r.json()).then(d => {
               const url = d && d.data && d.data.audio; if (!url) throw Error("audio");
@@ -1070,7 +1070,7 @@
   })();
 
   /* Listening inside the text + reading mode (Dec 24, his PDF). */
-  if (document.querySelector(".surah-page")) { const t = document.createElement("script"); t.src = "/surah-listen.js?v=77338f7d"; t.async = true; document.head.appendChild(t); }
+  if (document.querySelector(".surah-page")) { const t = document.createElement("script"); t.src = "/surah-listen.js?v=f0d7e777"; t.async = true; document.head.appendChild(t); }
 
   /* Font size for the surah text: A− / A+ in five steps, remembered on the
      device (sakina:surahScale) for every surah page. */

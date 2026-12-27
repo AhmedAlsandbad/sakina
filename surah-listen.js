@@ -1,5 +1,5 @@
 /* Surah pages: listen inside the text (Dec 24, from his design PDF).
-   Tap an ayah -> «استمع من هنا»: the whole surah plays from that ayah in one of five
+   Tap an ayah -> «استمع للآية»: that ayah only plays (Dec 27, جيمي) in one of five
    voices, the ayah being recited is marked in gold with a side bar, a thin line under
    the header says where it is, and a 2px gold line at the top shows progress. The
    reciter's name is the switcher. Timings: mp3quran v4 ayah-timings for the same file.
@@ -29,7 +29,7 @@
   var reduce = function () { return document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches; };
   var vi = Math.max(0, VOICES.findIndex(function (v) { return v.id === store.get("surahVoice", "husary"); }));
   var audio = new Audio(); audio.preload = "none";
-  var timings = null, cur = 0, startAt = 1, token = 0, userScrolled = 0, want = false, retries = 0, retryT = null, stallT = null, resumePos = 0;
+  var timings = null, cur = 0, startAt = 1, singleAyah = 0, token = 0, userScrolled = 0, want = false, retries = 0, retryT = null, stallT = null, resumePos = 0;
   /* Madina page of each ayah, from the page marks the generator put in the text. */
   var pageOf = (function () { var m = {}, pg = 0; Array.prototype.forEach.call(page.querySelectorAll(".pg-mark, .ayah[id^='ayah-']"), function (el) {
     if (el.classList.contains("pg-mark")) pg = +String((el.querySelector("b") || el).textContent).replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }) || pg;
@@ -59,7 +59,7 @@
   function paintWhere() {
     if (retries && want) { bar.querySelector(".sl-where").textContent = L("انقطع البث، جارٍ إعادة الاتصال (" + ard(retries) + ")… · ", "Connection lost, reconnecting (" + retries + ")… · ");
       bar.querySelector(".sl-pp").classList.toggle("paused", audio.paused); return; }
-    bar.querySelector(".sl-where").textContent = timings ? L("يُسمع من الآية ", "Ayah ") + ard(cur || startAt) + " · " : L("السورة كاملة · ", "Whole surah · ");
+    bar.querySelector(".sl-where").textContent = singleAyah ? L("الآية ", "Ayah ") + ard(singleAyah) + L(" بس · ", " only · ") : (timings ? L("يُسمع من الآية ", "Ayah ") + ard(cur || startAt) + " · " : L("السورة كاملة · ", "Whole surah · "));
     bar.querySelector(".sl-pp").classList.toggle("paused", audio.paused);
     document.documentElement.classList.toggle("sl-paused", audio.paused);
     bar.querySelector(".sl-pp").setAttribute("aria-label", audio.paused ? L("تشغيل", "Play") : L("إيقاف مؤقت", "Pause"));
@@ -106,9 +106,9 @@
     for (var i = 0; i < timings.length; i++) { if (timings[i][1] <= ms + 60) a = timings[i][0]; else break; }
     return a > 0 ? a : (a === 0 ? 1 : 0);
   }
-  function start(a, keepVoice) {
+  function start(a, keepVoice, single) {
     var my = ++token, v = VOICES[vi]; want = true; retries = 0; resumePos = 0; clearTimeout(retryT); retryT = null;
-    startAt = a || 1; timings = null;
+    startAt = a || 1; singleAyah = single ? startAt : 0; timings = null;
     document.querySelectorAll("audio").forEach(function (x) { if (x !== audio && !x.paused) x.pause(); });
     if (window.sakinaMiniPause) try { window.sakinaMiniPause(); } catch (e) {}
     audio.src = "https://cdn.mp3quran.net/audio/" + v.code + "/" + String(n).padStart(3, "0") + ".mp3";
@@ -118,12 +118,13 @@
     var go = function () {
       if (my !== token) return;
       var seek = 0;
-      if (timings && startAt > 1) { var row = timings.find(function (r) { return r[0] === startAt; }); if (row) seek = row[1] / 1000; }
+      if (timings && (startAt > 1 || singleAyah)) { var row = timings.find(function (r) { return r[0] === startAt; }); if (row) seek = row[1] / 1000; }
       try { audio.currentTime = seek; } catch (e) {}
       audio.play().catch(function (e) { if (e && e.name === "NotAllowedError") { want = false; paintWhere(); } else fail(); });
     };
     fetchTimings(v.code).then(function (t) {
       if (my !== token) return; timings = t;
+      if (singleAyah && !t) { want = false; bar.querySelector(".sl-where").textContent = L("توقيت الآية غير متاح دلوقتي · ", "Ayah timing unavailable · "); return; }
       if (audio.readyState >= 1) go(); else { audio.addEventListener("loadedmetadata", go, { once: true }); audio.load(); }
     });
     if (window.sakinaTrack) window.sakinaTrack("surah_listen", { surah: n, ayah: startAt, voice: v.id });
@@ -151,7 +152,7 @@
   function armStall() { clearTimeout(stallT); stallT = setTimeout(function () {
     if (want && (audio.paused || audio.readyState < 3)) fail(); }, 15000); }
   function stop() {
-    want = false; retries = 0; clearTimeout(retryT); retryT = null; clearTimeout(stallT);
+    want = false; singleAyah = 0; retries = 0; clearTimeout(retryT); retryT = null; clearTimeout(stallT);
     token++; audio.pause(); bar.hidden = true; prog.hidden = true; menu.hidden = true;
     var old = cur && document.getElementById("ayah-" + cur); if (old) old.classList.remove("is-playing"); cur = 0;
     document.documentElement.classList.remove("surah-listening");
@@ -162,6 +163,14 @@
     var d = audio.duration; prog.style.transform = "scaleX(" + (d ? Math.min(1, audio.currentTime / d) : 0) + ")";
     bar.querySelector(".sl-time").textContent = mmss(audio.currentTime);
     var a = ayahAt(audio.currentTime); if (a) mark(a);
+    if (singleAyah && timings && !audio.paused) {
+      var row = timings.find(function (r) { return r[0] === singleAyah; });
+      if (row && audio.currentTime * 1000 >= row[2] - 40) {
+        want = false; audio.pause();
+        try { audio.currentTime = row[1] / 1000; } catch (e) {}
+        paintWhere();
+      }
+    }
   });
   ["play", "pause"].forEach(function (ev) { audio.addEventListener(ev, paintWhere); });
   audio.addEventListener("ended", function () { mark(0); paintWhere(); });
@@ -188,7 +197,7 @@
     if (e.target.closest(".sl-x")) { stop(); return; }
     if (e.target.closest(".sl-voice")) { menu.hidden = !menu.hidden; bar.querySelector(".sl-voice").setAttribute("aria-expanded", String(!menu.hidden)); return; }
     var vb = e.target.closest("[data-v]");
-    if (vb) { vi = +vb.dataset.v; store.set("surahVoice", VOICES[vi].id); menu.hidden = true; start(cur || startAt); return; }
+    if (vb) { vi = +vb.dataset.v; store.set("surahVoice", VOICES[vi].id); menu.hidden = true; start(cur || startAt, false, !!singleAyah); return; }
     if (e.target.closest(".sl-more")) { menu.hidden = true; stop(); }
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) menu.hidden = true; });
