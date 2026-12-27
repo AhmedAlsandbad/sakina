@@ -586,9 +586,88 @@
     if (window.sakinaTrack) window.sakinaTrack("listening_handoff", { from: h.from, page: location.pathname, live: !!h.live });
   })();
 
+  // Keep the generated pages readable with JS disabled. Enhance only the adhkar routes.
+  const adhPage = /^(?:\/en)?\/adhkar\//.test(location.pathname) && document.querySelector(".seo-content");
+  if (adhPage) {
+    adhPage.classList.add("wird");
+    const sheet = document.createElement("style");
+    sheet.textContent = `
+      html body main.seo .seo-content.wird .grid.w-daily a.card[hidden],html body main.seo .seo-content.wird .grid a.card[hidden],html body main.seo .seo-content.wird [hidden]{display:none!important}
+      .wird .w-tools,.wird .w-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0}
+      .wird .w-nav{justify-content:space-between}
+      .wird .w-nav span{color:var(--dim);font-size:.88rem}
+      .wird .w-tools button,.wird .w-nav button,.wird .w-reset,.wird input.w-search{
+        border:1px solid var(--rule);border-radius:24px;background:var(--panel);color:var(--ink);
+        min-height:44px;padding:8px 17px;font:inherit;font-size:.9rem;cursor:pointer}
+      .wird input.w-search{width:100%;padding-inline:20px;cursor:text;min-height:50px}
+      .wird input.w-search::placeholder{color:var(--dim)}
+      .wird .w-tools button[aria-pressed=true],.wird .w-nav button:last-child:not(:disabled){background:var(--ink);color:var(--night)}
+      .wird button:disabled{opacity:.53;cursor:default}
+      .wird .w-tools button:last-of-type{margin-inline-start:auto}
+      .wird .w-nav,.wird .w-item{scroll-margin-top:130px}
+      html body main.seo .wird .w-item{padding:clamp(16px,4vw,34px)!important;border-radius:22px!important;
+        background:var(--panel)!important;box-shadow:0 7px 28px #28190709!important;border:1px solid var(--rule)!important}
+      html body main.seo .wird .w-item:is(.done,.fav){border-color:var(--gold)!important}
+      html body main.seo .wird .w-item :is(p.dhikr,p.quran){line-height:2.12!important;margin:20px auto!important;max-width:36em;text-align:start}
+      html body main.seo .wird .w-item .dhikr-tap{display:flex!important;flex-wrap:wrap;gap:8px;
+        border-top:1px solid var(--rule);padding-top:16px;margin-top:22px}
+      .wird .dhikr-tap .bar{order:-1;flex:1 0 100%;height:4px;margin-bottom:6px}
+      html body main.seo .wird .dhikr-tap .count-btn{flex:1 0 115px;min-height:50px;border-radius:28px!important;touch-action:manipulation}
+      .wird .w-reset{min-width:44px;padding:6px;color:var(--dim);font-size:20px}
+      html body main.seo .wird .w-single>h2,.wird .w-single>.count,.wird .w-single .bar,.wird .w-single .dhikr-tap small{display:none!important}
+      .wird .w-single:before{content:"✧";display:block;text-align:center;color:var(--gold);font-size:26px}
+      main.seo .wird .grid.w-daily{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+      html body main.seo .wird .w-daily .card{min-height:98px;padding:16px!important;display:flex!important;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;overflow:hidden;position:relative}
+      html body main.seo .wird .w-daily .card:before,html body main.seo .wird .w-daily .card:after{display:none!important}
+      html body main.seo .wird .w-daily .w-sky{min-height:148px;justify-content:flex-end;color:#fff!important;background:#184e45!important}
+      html body main.seo .wird .w-daily .w-dusk{background:#243750!important}
+      html body main.seo .wird .w-sky :is(b,small){color:#fff!important;position:relative;z-index:1;margin:0;padding:0}
+      .w-sky svg{position:absolute;left:0;top:0;width:100%;height:80px;color:#f4d495}
+      @media(max-width:560px){.wird .w-daily small{display:none!important}html body main.seo .wird .w-daily .card{min-height:68px;padding:12px!important}html body main.seo .wird .w-daily .w-sky{min-height:124px}.wird .w-tools button,.wird .w-nav button{padding:6px 12px}}
+      @media(prefers-reduced-motion:no-preference){
+        html:not([data-motion=reduce]) .wird .w-in{animation:w-enter .21s ease-out}
+        html:not([data-motion=reduce]) .wird .w-daily .card{transition:transform .2s ease}
+        html:not([data-motion=reduce]) .wird .bar i{transition:width .2s ease}
+        @media(hover:hover){html:not([data-motion=reduce]) .wird .w-daily .card:hover{transform:translateY(-3px)}}
+      }
+      @keyframes w-enter{from{opacity:.55;transform:translateY(6px)}to{opacity:1;transform:none}}
+    `;
+    document.head.append(sheet);
+    const grids = [...adhPage.querySelectorAll(":scope > .grid")];
+    if (/^\/(en\/)?adhkar\/(index\.html)?$/.test(location.pathname) && grids.length) {
+      const search = document.createElement("input");
+      search.type = "search"; search.className = "w-search";
+      search.placeholder = L("ابحث عن ذكر أو دعاء…", "Search adhkar and duas…");
+      search.setAttribute("aria-label", search.placeholder);
+      const empty = document.createElement("p");
+      empty.setAttribute("role", "status");
+      grids[0].before(search, empty);
+      grids[0].classList.add("w-daily");
+      grids[0].querySelectorAll("a").forEach(a => {
+        if (!/\/(morning|evening)\/$/.test(a.pathname)) return;
+        const dusk = a.pathname.endsWith("/evening/");
+        a.classList.add("w-sky");
+        a.classList.toggle("w-dusk", dusk);
+        a.insertAdjacentHTML("afterbegin", '<svg aria-hidden="true" viewBox="0 0 200 80" preserveAspectRatio="xMidYMid meet" fill="currentColor">' +
+          (dusk ? '<path d="M49 13a17 17 0 1 0 20 20A19 19 0 0 1 49 13"/><path d="M74 14l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/>' : '<circle cx="56" cy="36" r="15"/><circle cx="56" cy="36" r="23" fill="none" stroke="currentColor" stroke-dasharray="1 5"/>') +
+          '<path d="M0 52Q40 37 92 55T200 46M0 60Q55 39 101 53T200 54" opacity=".55" fill="none" stroke="currentColor" stroke-width=".6"/></svg>');
+      });
+      const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u064b-\u065f\u0670ـ]/g, "").trim();
+      search.oninput = () => {
+        const q = norm(search.value);
+        for (const grid of grids) {
+          grid.querySelectorAll("a").forEach(a => { a.hidden = !norm(a.textContent).includes(q); });
+          grid.hidden = !grid.querySelector("a:not([hidden])");
+          const h = grid.previousElementSibling;
+          if (h && h.tagName === "H2") h.hidden = grid.hidden;
+        }
+        empty.textContent = grids.every(g => g.hidden) ? L("لا توجد نتائج. جرّب كلمة أخرى.", "No matches. Try another word.") : "";
+      };
+    }
+  }
   (function adhkarCounter() {
     const boxes = [...document.querySelectorAll(".seo-content .box")].filter(b => b.querySelector(":scope > .count"));
-    if (boxes.length < 1) return;
+    if (!adhPage || !boxes.length) return;
     const AR = n => ard(n);
     const toNum = t => {
       const w = String(t).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
@@ -640,13 +719,64 @@
       const hh = () => ((document.querySelector("header.top, header") || {}).offsetHeight || 64) + 4;
       new IntersectionObserver(es => es.forEach(en => top.classList.toggle("is-stuck", !en.isIntersecting && en.boundingClientRect.top < hh())), { rootMargin: "-" + hh() + "px 0px 0px 0px" }).observe(sen);
     } catch (e) {}
-    const applyFavFilter = () => {
-      boxes.forEach((box, i) => {
-        const id = box.id || String(i);
-        box.hidden = favOnly && !favs.includes(favKey(id));
-      });
+    if (boxes.length > 1) {
+      const head = adhPage.querySelector(".seo-head");
+      const intro = [...adhPage.querySelectorAll(":scope > .seo-head > p, :scope > .seo-head + p")];
+      const audioBox = adhPage.querySelector(":scope > .box audio")?.closest(".box");
+      if (head && (intro.length || audioBox)) {
+        const details = document.createElement("details"), title = document.createElement("summary");
+        title.textContent = audioBox ? L("الاستماع والتعريف بالأذكار","Listen and learn more") : L("عن هذه الأذكار","About these adhkar");
+        title.style.cssText = "cursor:pointer;color:var(--gold);padding:12px 0;min-height:44px";
+        head.after(details); details.append(title, ...intro);
+        if (audioBox) details.append(audioBox);
+      }
+    }
+    const single = boxes.length === 1 && toNum(boxes[0].querySelector(".count").textContent) === 1;
+    const tools = document.createElement("div"), nav = document.createElement("div");
+    tools.className = "w-tools"; nav.className = "w-nav";
+    const control = (parent, label, fn) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = label; b.onclick = fn; parent.append(b); return b;
     };
-    top.querySelector(".fav-filter").addEventListener("click", e => {
+    let focusMode = false, current = boxes.find(b => b.id && "#" + b.id === location.hash) ||
+      boxes.find(b => !b.classList.contains("done")) || boxes[0];
+    const visible = () => boxes.filter((b,i) => !favOnly || favs.includes(favKey(b.id || String(i))));
+    const list = control(tools, L("القائمة","List"), () => { focusMode = false; applyFavFilter(); });
+    const focus = control(tools, L("ذكر واحد","One at a time"), () => { focusMode = true; applyFavFilter(); });
+    const message = document.createElement("p");
+    message.setAttribute("role","status");
+    if (boxes.length > 1) {
+      top.after(tools, message);
+      tools.append(top.querySelector(".fav-filter"));
+      boxes[boxes.length - 1].after(nav);
+    } else top.hidden = true;
+    function show(b) {
+      current = b;
+      applyFavFilter();
+      b.classList.remove("w-in"); void b.offsetWidth; b.classList.add("w-in");
+      b.tabIndex = -1; b.focus({preventScroll:true});
+      b.scrollIntoView({block:"start",behavior:"instant"});
+    }
+    const prev = control(nav, L("السابق","Previous"), () => show(visible()[visible().indexOf(current)-1]));
+    const position = document.createElement("span");
+    nav.append(position);
+    const next = control(nav, L("التالي","Next"), () => show(visible()[visible().indexOf(current)+1]));
+    const applyFavFilter = () => {
+      const items = visible();
+      if (!items.includes(current)) current = items[0];
+      const i = items.indexOf(current);
+      boxes.forEach(b => { b.hidden = !items.includes(b) || (focusMode && b !== current); });
+      nav.hidden = !focusMode || !items.length;
+      position.textContent = AR(i+1) + " / " + AR(items.length);
+      prev.disabled = i <= 0; next.disabled = i >= items.length - 1;
+      list.setAttribute("aria-pressed", String(!focusMode)); focus.setAttribute("aria-pressed", String(focusMode));
+      message.textContent = items.length ? "" : L("لا توجد مفضلات هنا. اضغط على النجمة لحفظ ذكر.", "No favourites here. Use a star to save one.");
+    };
+    window.addEventListener("hashchange", () => {
+      const b = boxes.find(b => b.id && "#" + b.id === location.hash);
+      if (b) { favOnly = false; tools.querySelector(".fav-filter")?.setAttribute("aria-pressed","false"); show(b); }
+    });
+    (tools.querySelector(".fav-filter") || top.querySelector(".fav-filter")).addEventListener("click", e => {
       favOnly = !favOnly;
       e.currentTarget.setAttribute("aria-pressed", String(favOnly));
       applyFavFilter();
@@ -671,6 +801,21 @@
     boxes.forEach((box, i) => {
       const goal = toNum(box.querySelector(":scope > .count").textContent);
       const id = box.id || String(i);
+      box.classList.add("w-item");
+      if (single && /\/dua-/.test(location.pathname) && /\([١1]\)\s*$/.test(box.querySelector("h2")?.textContent || "")) box.classList.add("w-single");
+      const prose = box.querySelector(":scope > p.dhikr");
+      if (single && prose && !prose.children.length && prose.textContent.length > 360) {
+        // Visual pauses only. Keep a single text source for copy and image sharing.
+        const parts = prose.textContent.split(/\. (?=اللَّهُمَّ|رَبِّ|يَا )/u);
+        if (parts.length > 1) {
+          prose.replaceChildren();
+          parts.forEach((part,j) => {
+            const line = document.createElement("span");
+            line.style.cssText = "display:block;margin-block:0.85em";
+            line.textContent = (j ? " " : "") + part + (j < parts.length - 1 ? "." : ""); prose.append(line);
+          });
+        }
+      }
       const tap = document.createElement("div");
       tap.className = "dhikr-tap";
       tap.innerHTML = '<button type="button" class="count-btn"></button><span class="bar"><i></i></span><small></small>' +
@@ -692,18 +837,27 @@
       });
       paintFav();
       const btn = tap.querySelector("button"), bar = tap.querySelector("i"), lbl = tap.querySelector("small");
+      const reset = control(box,"↺", () => {
+        saved[id] = 0; save(); paint(); paintTop(); btn.classList.remove("just-done"); btn.focus();
+      });
+      reset.className = "w-reset";
+      reset.style.marginBlockStart = "8px";
+      reset.title = L("إعادة العدّ","Reset count"); reset.setAttribute("aria-label",reset.title);
       const paint = () => {
         const n = Math.min(goal, saved[id] || 0), finished = n >= goal;
+        reset.hidden = !finished;
+        btn.disabled = finished;
         box.classList.toggle("done", finished);
         if (finished) btn.innerHTML = '<svg class="dhikr-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>' + L("تمّ", "Done");
-        else btn.textContent = n ? L("اضغط للعدّ", "Tap to count") : L("ابدأ العدّ", "Start counting");
-        btn.setAttribute("aria-label", finished ? L("تمّ هذا الذكر، اضغط للإعادة", "This dhikr is done, tap to reset") : L("عدّ مرة، ", "Count once, ") + AR(n) + L(" من ", " of ") + AR(goal));
+        else btn.textContent = goal === 1 ? L("أتممت القراءة","Mark as read") : n ? L("اضغط للعدّ", "Tap to count") : L("ابدأ العدّ", "Start counting");
+        btn.setAttribute("aria-label", finished ? L("تمّ هذا الذكر", "This dhikr is done") : goal === 1 ? L("أتممت القراءة","Mark as read") : L("عدّ مرة، ", "Count once, ") + AR(n) + L(" من ", " of ") + AR(goal));
         lbl.textContent = AR(n) + L(" من ", " of ") + AR(goal);
         bar.style.width = (100 * n / goal) + "%";
       };
       btn.addEventListener("click", () => {
         const n = saved[id] || 0;
-        saved[id] = n >= goal ? 0 : n + 1; save(); paint(); paintTop();
+        if (n >= goal) return;
+        saved[id] = n + 1; save(); paint(); paintTop();
         const reduce = document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (!reduce) {
           try { if (navigator.vibrate) navigator.vibrate(saved[id] >= goal ? [10, 40, 10] : 8); } catch (e) {}
@@ -713,12 +867,15 @@
         btn.classList.toggle("just-done", saved[id] >= goal);
         if (saved[id] >= goal) {
           const next = boxes.slice(boxes.indexOf(box) + 1).find(b => !b.hidden && !b.classList.contains("done"));
-          if (next) setTimeout(() => next.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }), 260);
+          if (next && !focusMode) setTimeout(() => {
+            if (!focusMode && !next.hidden && saved[id] >= goal) next.scrollIntoView({ behavior: reduce ? "instant" : "smooth", block: "start" });
+          }, 260);
         }
       });
       paint();
     });
-    paintTop();
+    current = boxes.find(b => b.id && "#" + b.id === location.hash) || boxes.find(b => !b.classList.contains("done")) || boxes[0];
+    applyFavFilter(); paintTop();
   })();
 
   /* Adhkar pages: share each dhikr as an image (verse-card.js, loaded on
