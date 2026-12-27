@@ -2843,19 +2843,31 @@ const TAFSIR_BOOKS = [
 let tafsirBook = TAFSIR_BOOKS.some(b => b.id === store.get("tafsirBook", "muyassar")) ? store.get("tafsirBook", "muyassar") : "muyassar";
 let tafsirAt = null;
 const tafsirMem = new Map();
+let tafsirBooksOpen = false;
 function tafsirBooksBar() {
   const panel = $("#tafsirPanel"); let bar = panel.querySelector(".tafsir-books");
   if (!bar) {
     bar = document.createElement("div"); bar.className = "tafsir-books"; bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "اختيار التفسير");
-    bar.innerHTML = TAFSIR_BOOKS.map(b => `<button type="button" class="chip" data-book="${b.id}">${b.name}</button>`).join("");
+    /* Dec 27 (Jimmy: tafsir options are overkill): only al-Muyassar and
+       al-Saadi sit in the open; the four classical books wait behind one
+       «المزيد» so the sheet stays about the ayah, not the catalogue. */
+    bar.innerHTML = TAFSIR_BOOKS.map(b => `<button type="button" class="chip" data-book="${b.id}"${["muyassar", "saadi"].includes(b.id) ? "" : " data-book-more"}>${b.name}</button>`).join("")
+      + `<button type="button" class="chip tafsir-more" data-tafsir-more aria-expanded="false">المزيد</button>`;
     panel.querySelector("h3").after(bar);
     bar.addEventListener("click", e => {
+      if (e.target.closest("[data-tafsir-more]")) { tafsirBooksOpen = !tafsirBooksOpen; tafsirBooksBar(); return; }
       const b = e.target.closest("[data-book]"); if (!b || b.dataset.book === tafsirBook) return;
       tafsirBook = b.dataset.book; store.set("tafsirBook", tafsirBook); track("tafsir_book", { book: tafsirBook });
       if (tafsirAt) loadTafsirText(tafsirAt.surah, tafsirAt.ayah);
     });
   }
-  bar.querySelectorAll("[data-book]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.book === tafsirBook)));
+  bar.querySelectorAll("[data-book]").forEach(b => {
+    b.setAttribute("aria-pressed", String(b.dataset.book === tafsirBook));
+    /* A remembered classical choice stays visible even while collapsed. */
+    b.hidden = b.hasAttribute("data-book-more") && !tafsirBooksOpen && b.dataset.book !== tafsirBook;
+  });
+  const more = bar.querySelector("[data-tafsir-more]");
+  if (more) { more.setAttribute("aria-expanded", String(tafsirBooksOpen)); more.textContent = tafsirBooksOpen ? "أقل" : "المزيد"; }
   const book = TAFSIR_BOOKS.find(b => b.id === tafsirBook);
   panel.querySelector("h3").textContent = book.title;
   const src = panel.querySelector("small");
@@ -2904,6 +2916,7 @@ function openTafsirSheet(surah, ayah, mode) {
   head.textContent = "سورة " + (SUWAR[surah] || surah) + " · الآية " + ard(ayah);
   panel.querySelectorAll(".wbw").forEach(x => x.parentNode.removeChild(x));
   panel.classList.add("tafsir-open");
+  tafsirBooksOpen = false;
   tafsirAt = { surah, ayah };
   if (mode === "words") { const t = window.sakinaTools; if (t && t.wordsInto) t.wordsInto(panel, surah, ayah); }
   else loadTafsirText(surah, ayah);
