@@ -4924,3 +4924,11 @@ html body header.top .lang-switch,html body header.top a.icon-btn.lang-switch,ht
   html:not([lang="en"]) body .scene .scene-acts>*{flex:1 1 auto!important;min-width:0!important;padding-inline:14px!important;white-space:nowrap;font-size:.9375rem!important}
   html:not([lang="en"]) body .scene .scene-acts>* svg{flex:none}}
 @media (max-width:359px){html:not([lang="en"]) body .scene .scene-acts>*{padding-inline:10px!important;font-size:.875rem!important}}
+/* (live check, Dec 27) the path and its lanterns read clearly by day */
+.sc-land .ln-path .pa-way{fill:color-mix(in srgb,var(--h2) 28%,#f4e4bd)!important;opacity:1!important}
+.scene.is-night .sc-land .ln-path .pa-way{opacity:.6!important}
+.sc-land .ln-lamp .lp-lamp{fill:color-mix(in srgb,var(--h3) 30%,#d9b36a)}
+/* (live check, Dec 27) the path and its lanterns read clearly by day */
+.sc-land .ln-path .pa-way{fill:color-mix(in srgb,var(--h2) 28%,#f4e4bd)!important;opacity:1!important}
+.scene.is-night .sc-land .ln-path .pa-way{opacity:.6!important}
+.sc-land .ln-lamp .lp-lamp{fill:color-mix(in srgb,var(--h3) 30%,#d9b36a)}
