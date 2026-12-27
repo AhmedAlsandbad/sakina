@@ -32,9 +32,12 @@
   function hubDate() {
     var d = new Date(), out = "", tz;
     try { tz = JSON.parse(localStorage.getItem("sakina:cityTz") || "null") || undefined; } catch (e) {}
-    try { out = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-arab", { day: "numeric", month: "long", year: "numeric", timeZone: tz }).format(d); } catch (e) { try { out = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-arab", { day: "numeric", month: "long", year: "numeric" }).format(d); } catch (e2) {} }
+    try { out = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-arab", { day: "numeric", month: "long", year: "numeric", timeZone: tz }).format(d); } catch (e) { try { out = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-arab", { day: "numeric", month: "long", year: "numeric" }).format(d); } catch (e2) { try { out = new Intl.DateTimeFormat("ar-u-ca-islamic", { day: "numeric", month: "long", year: "numeric" }).format(d); } catch (e3) {} } }
     var g = "";
     try { g = new Intl.DateTimeFormat("ar-EG-u-nu-arab", { weekday: "long", day: "numeric", month: "long", timeZone: tz }).format(d); } catch (e) { try { g = new Intl.DateTimeFormat("ar-EG-u-nu-arab", { weekday: "long", day: "numeric", month: "long" }).format(d); } catch (e2) {} }
+    /* Dec 27 (his screenshot): the date pill stood empty. It must never be:
+       plain numbers from the device clock are the last resort. */
+    if (!out && !g) g = ard(d.getDate()) + "/" + ard(d.getMonth() + 1) + "/" + ard(d.getFullYear());
     /* Dec 24 (his ask): no calendar name; the Hijri date leads in the naskh face, the weekday and Gregorian date follow, lighter. */
     var el = $("#hubDate");
     if (el) { el.textContent = ""; [[out, "hd-h"], [out && g ? "·" : "", "hd-sep"], [g, "hd-g"]].forEach(function (p) { if (!p[0]) return; var s = document.createElement("span"); s.className = p[1];
@@ -651,4 +654,4 @@
 })();
 
 /* Dec 24: the home scene, alive (headline by time, sun and moon by the clock, tilt, continue buttons, prayer ring). */
-(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=d166d080"; s.defer = true; document.head.appendChild(s); })();
+(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=77fcdaeb"; s.defer = true; document.head.appendChild(s); })();

@@ -2968,9 +2968,9 @@ html .scene .scene-pill .hub-date .hd-h{font-family:"Amiri",var(--f-display);fon
 html .scene .scene-pill .hub-date .hd-g,html .scene .scene-pill .hub-date .hd-sep{opacity:.78}
 #hubPrayers,#scNextTx,.hp-tip,#pTimes,.ramadan-home,.qdays-card,.resume-read,#nextChip,#prayerBarText,.sakina-units,.tb-count,.dhikr-count{font-variant-numeric:tabular-nums}
 /* While the day's times load: quiet bars in place of the dashes, so the row never jumps. */
-html .scene .hub-prayers.hp-wait .hp span{color:transparent!important;position:relative}
-html .scene .hub-prayers.hp-wait .hp span::before{content:"";position:absolute;inset:25% 18%;border-radius:4px;background:rgba(255,248,236,.22)}
-@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .scene .hub-prayers.hp-wait .hp span::before{animation:hpWait 1.6s ease-in-out infinite}}
+html .scene .hub-prayers .hp.hp-empty span{color:transparent!important;position:relative}
+html .scene .hub-prayers .hp.hp-empty span::before{content:"";position:absolute;inset:25% 18%;border-radius:4px;background:rgba(255,248,236,.22)}
+@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .scene .hub-prayers .hp.hp-empty span::before{animation:hpWait 1.6s ease-in-out infinite}}
 @keyframes hpWait{0%,100%{opacity:.5}50%{opacity:1}}
 /* One card shape on home: 20px corners (8px grid), a hairline instead of a heavy frame, soft layered shadow. */
 html body .resume-read,html body .hub-search,html body .qdays-card,html body .ramadan-home{border-radius:20px!important;border:1px solid color-mix(in srgb,var(--rule) 80%,transparent)!important;
