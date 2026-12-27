@@ -681,7 +681,7 @@
   /* listen: the intent surah via selected reciter (app lastQueue) or default.
      While audio plays, the label names the playing surah, not the page's. */
   var audio = new Audio(), listenBtn = $("#mrListen"), listenState = $("#mrListenState");
-  var playingSurah = 0;
+  var playingSurah = 0, want = false, retries = 0, retryT = null, stallT = null, resumePos = 0;
   function reciter() {
     var q = store.get("lastQueue", null);
     if (q && q.server && /^https:\/\//.test(q.server)) {
@@ -697,33 +697,34 @@
     var text = (audio.paused ? T("استمع لسورة ", "Listen to Surah ") : T("إيقاف سورة ", "Stop Surah ")) + surahName(shown);
     if (label) label.textContent = text; else listenBtn.textContent = text;
     listenBtn.setAttribute("aria-pressed", String(!audio.paused));
-    if (!audio.dataset.loading) listenState.textContent = rec.name ? T("بصوت ", "Recited by ") + rec.name : "";
+    if (retries && want) listenState.textContent = T("انقطع البث، جارٍ إعادة الاتصال (" + retries + ")… اضغط للإيقاف", "Connection lost, reconnecting (" + retries + ")… tap to stop");
+    else if (!audio.dataset.loading) listenState.textContent = rec.name ? T("بصوت ", "Recited by ") + rec.name : "";
   }
   listenBtn.onclick = function () {
     /* The label names the PLAYING surah («إيقاف سورة الكهف») even after
        paging to another surah, so a tap while playing must pause — it
        used to start the new page's surah instead. Paused on the same
        surah, resume in place instead of reloading from zero. */
-    if (!audio.paused) { audio.pause(); updateListenLabel(); return; }
+    if (want) { want = false; retries = 0; clearTimeout(retryT); retryT = null; clearTimeout(stallT); delete audio.dataset.loading; audio.pause(); updateListenLabel(); return; }
     var s = intent, rec = reciter();
     if (rec.list && rec.list.indexOf(s) === -1) {
       rec = { server: "https://cdn.mp3quran.net/audio/mahmoud-husary/r1/", name: HUSARY };
     }
     var url = rec.server.replace(/\/?$/, "/") + ((rec.files && rec.files[s]) || String(s).padStart(3, "0") + ".mp3");
     if (audio.dataset.url === url && audio.getAttribute("src") && audio.currentTime > 0) {
-      playingSurah = s;
-      audio.play().then(function () { updateListenLabel(); }).catch(function () {
-        listenState.textContent = T("تعذّر التشغيل، حاول مرة أخرى.", "Couldn't play it. Please try again.");
+      playingSurah = s; want = true; retries = 0;
+      audio.play().then(function () { updateListenLabel(); }).catch(function (e) {
+        if (e && e.name === "NotAllowedError") { want = false; updateListenLabel(); } else fail();
       });
       return;
     }
     audio.dataset.url = url; audio.dataset.loading = "1"; audio.src = url;
-    playingSurah = s;
+    playingSurah = s; want = true; retries = 0; resumePos = 0;
     listenState.textContent = T("جارٍ التحميل… بصوت ", "Loading… recited by ") + (rec.name || "");
     audio.play().then(function () { delete audio.dataset.loading; updateListenLabel(); })
-      .catch(function () {
-        delete audio.dataset.loading;
-        listenState.textContent = T("تعذّر التشغيل، حاول مرة أخرى.", "Couldn't play it. Please try again.");
+      .catch(function (e) {
+        if (e && e.name === "NotAllowedError") { want = false; delete audio.dataset.loading; updateListenLabel(); }
+        else fail();
       });
     if (window.sakinaTrack) window.sakinaTrack("play", { content_type: "mushaf_surah", item_name: surahName(s), reciter: rec.name || "" });
   };
@@ -746,9 +747,40 @@
     };
     try { HOST.onChange(paintHostListen); } catch (e) {}
   }
+  /* Dec 27: a dropped recitation reconnects at the second it dropped
+     (standalone mushaf only; embedded playback is app-core's engine). */
+  function fail() {
+    if (!want || HOST || retryT) return;
+    if (!navigator.onLine) { updateListenLabel(); return; }
+    if (retries >= 10) { want = false; retries = 0; delete audio.dataset.loading;
+      listenState.textContent = T("تعذّر التشغيل، حاول مرة أخرى.", "Couldn't play it. Please try again."); return; }
+    retries++;
+    if (audio.currentTime > 0) resumePos = audio.currentTime;
+    audio.dataset.loading = "1"; updateListenLabel();
+    retryT = setTimeout(function () {
+      retryT = null; if (!want) return;
+      audio.load();
+      if (resumePos > 0) audio.addEventListener("loadedmetadata", function () {
+        if (audio.duration > resumePos + 5) { try { audio.currentTime = resumePos; } catch (e) {} } }, { once: true });
+      armStall();
+      audio.play().catch(function (e) { if (e && e.name === "NotAllowedError") { want = false; delete audio.dataset.loading; updateListenLabel(); } else fail(); });
+    }, Math.min(30000, 900 * Math.pow(2, Math.min(retries - 1, 5))) + Math.random() * 400);
+  }
+  function armStall() { clearTimeout(stallT); stallT = setTimeout(function () {
+    if (want && (audio.paused || audio.readyState < 3)) fail(); }, 15000); }
   audio.addEventListener("pause", updateListenLabel);
-  audio.addEventListener("playing", function () { delete audio.dataset.loading; updateListenLabel(); });
-  audio.addEventListener("ended", updateListenLabel);
+  audio.addEventListener("playing", function () { retries = 0; clearTimeout(stallT); delete audio.dataset.loading; updateListenLabel(); });
+  audio.addEventListener("ended", function () { want = false; updateListenLabel(); });
+  audio.addEventListener("error", function () { if (want && audio.getAttribute("src")) fail(); });
+  audio.addEventListener("waiting", function () { if (want) armStall(); });
+  audio.addEventListener("stalled", function () { if (want) armStall(); });
+  var wdTime = 0, wdAt = Date.now();
+  setInterval(function () {
+    if (!want || HOST || retryT) { wdTime = audio.currentTime; wdAt = Date.now(); return; }
+    if (Math.abs(audio.currentTime - wdTime) > 0.1) { wdTime = audio.currentTime; wdAt = Date.now(); return; }
+    if (!audio.paused && Date.now() - wdAt > 20000) { wdAt = Date.now(); fail(); }
+  }, 2000);
+  window.addEventListener("online", function () { if (want && audio.paused && !retryT) { retries = 0; fail(); } });
 
   /* Daily wird / khatma plan (set up on the home page, sakina-tools.js):
      reading on counts the page as read when it follows the last one read

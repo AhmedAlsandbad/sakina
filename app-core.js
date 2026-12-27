@@ -602,7 +602,16 @@ function hlsAttach(url, epoch) {
     if (epoch !== playbackEpoch) return;
     if (!window.Hls || !window.Hls.isSupported()) { fail(); return; }
     hlsInst = new window.Hls({ lowLatencyMode: false });
-    hlsInst.on(window.Hls.Events.ERROR, (_, d) => { if (d && d.fatal && epoch === playbackEpoch) fail(); });
+    hlsInst.on(window.Hls.Events.ERROR, (_, d) => {
+      if (!d || !d.fatal || epoch !== playbackEpoch) return;
+      /* hls.js can heal most fatal network/media errors in place; only a
+         failure it cannot heal falls through to the reconnect path. */
+      try {
+        if (d.type === window.Hls.ErrorTypes.NETWORK_ERROR) { hlsInst.startLoad(); return; }
+        if (d.type === window.Hls.ErrorTypes.MEDIA_ERROR) { hlsInst.recoverMediaError(); return; }
+      } catch (e) {}
+      fail();
+    });
     hlsInst.loadSource(url); hlsInst.attachMedia(audio);
     const p = audio.play(); if (p) p.catch(err => { if (epoch !== playbackEpoch) return; if (err && err.name === "NotAllowedError") { P.want = false; paint("idle"); } });
   };
@@ -677,12 +686,25 @@ function fail() {
     P.cur.url = P.cur.url.replace("backup.qurango.net", "qurango.net");
     paint("loading"); load(false); return;
   }
-  if (P.retries < 3) {
+  /* Dec 27 (his ask: the stream must not cut and stay cut): a live station
+     reconnects for as long as the listener wants it — backoff grows to a
+     30 s ceiling instead of giving up after three tries. A recording gets
+     ten tries over ~2 minutes (a dead file should not loop forever), and
+     the "online" handler still revives it when the network returns. The
+     qurango mirror is swapped on alternate tries, since either host can be
+     the flaky one on a given day. */
+  const live = P.cur.kind === "live";
+  if (live || P.retries < 10) {
     P.retries++;
-    if (P.cur.kind === "file") P.pendingSeek = audio.currentTime || P.pendingSeek || 0;
+    if (!live) P.pendingSeek = audio.currentTime || P.pendingSeek || 0;
+    if (P.cur.url && P.cur.url.includes("qurango.net") && P.retries % 2 === 0)
+      P.cur.url = P.cur.url.includes("backup.qurango.net")
+        ? P.cur.url.replace("backup.qurango.net", "qurango.net")
+        : P.cur.url.replace("://qurango.net", "://backup.qurango.net");
     paint("loading");
     retryPending = true; const epoch = playbackEpoch;
-    retryTimer = setTimeout(() => { retryPending = false; if (P.want && epoch === playbackEpoch) load(false); }, 900 * P.retries);
+    const delay = Math.min(30000, 900 * Math.pow(2, Math.min(P.retries - 1, 5))) + Math.random() * 400;
+    retryTimer = setTimeout(() => { retryPending = false; if (P.want && epoch === playbackEpoch) load(false); }, delay);
   } else { P.want = false; paint("error"); }
 }
 function stop() { playbackEpoch++; clearTimeout(retryTimer); retryPending = false; P.want = false; P.waitNet = false; clearTimeout(P.stallT); audio.pause(); paint("idle"); }
@@ -752,6 +774,18 @@ audio.addEventListener("playing", () => {
 /* a live stream that stops sending data reconnects after 8 s (a fresh connection is quicker than
    waiting); a surah file gets 15 s to refill its buffer before the retry path */
 audio.addEventListener("waiting", () => { if (!P.want) return; paint("loading"); P.loadAt = Date.now(); armStall(P.cur && P.cur.kind === "live" ? 8000 : P.cur && slowHost(P.cur.url) ? 25000 : 15000); });
+audio.addEventListener("stalled", () => { if (P.want) armStall(P.cur && P.cur.kind === "live" ? 8000 : 15000); });
+/* Frozen-clock watchdog: some drops never fire waiting/error — the element
+   just stops advancing (dead socket, iOS lock-screen stall). If the clock
+   has not moved while the listener still wants playback, reconnect. The
+   advanced-clock check runs first, so a throttled background timer waking
+   late never mistakes healthy background playback for a freeze. */
+let wdTime = 0, wdAt = Date.now();
+setInterval(() => {
+  if (!P.want || !P.cur || audio.ended || retryPending) { wdTime = audio.currentTime; wdAt = Date.now(); return; }
+  if (Math.abs(audio.currentTime - wdTime) > 0.1) { wdTime = audio.currentTime; wdAt = Date.now(); return; }
+  if (!audio.paused && Date.now() - wdAt > (P.cur.kind === "live" ? 12000 : 20000)) { wdAt = Date.now(); fail(); }
+}, 2000);
 audio.addEventListener("pause", () => {
   if (!P.want && !audio.ended && P.state !== "error") { paint("idle"); return; }
   // paused by the system (call, headphones unplugged, lock-screen control): reflect it
@@ -765,6 +799,8 @@ const PAGE_TITLE = document.title;
 audio.addEventListener("playing", () => { if (P.cur && P.cur.title) document.title = "▶ " + P.cur.title + " | سكينة"; });
 ["pause", "ended", "emptied"].forEach(ev => audio.addEventListener(ev, () => { if (document.title !== PAGE_TITLE) document.title = PAGE_TITLE; }));
 audio.addEventListener("ended", () => {
+  /* A live stream that "ends" was dropped by its server, not finished. */
+  if (P.cur && P.cur.kind === "live" && P.want) { fail(); return; }
   if (P.cur && P.cur.kind === "file") store.del("pos:" + P.cur.url);
   if (P.sleepAtEnd) { P.sleepAtEnd = false; setSleep(0); P.want = false; paint("idle"); toast("انتهى مؤقت النوم"); return; }
   /* Repeat-one: restart the same file instead of advancing the queue. start()
@@ -3718,7 +3754,7 @@ window.sakinaApp = {
   toggle,
   pause: () => { if (P.want) stop(); },
   resume: () => { if (!P.want && P.cur) toggle(); },
-  info: () => { const it = P.cur; return { item: it, n: surahNumOf(it), playing: !!(it && P.want), state: P.state, recName: it ? it.sub || "" : "" }; },
+  info: () => { const it = P.cur; return { item: it, n: surahNumOf(it), playing: !!(it && P.want), state: P.state, retries: P.retries, recName: it ? it.sub || "" : "" }; },
   onChange: f => { toolWatchers.add(f); return () => toolWatchers.delete(f); },
   loadPlayerText, loadQuranFont,
   openSheet: () => openSheet(true),
