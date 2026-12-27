@@ -1367,7 +1367,7 @@ function enhanceHub() {
       const row = document.createElement("div"); row.className = "hub-row"; row.setAttribute("role", "listitem"); row.style.setProperty("--i", i);
       a.removeAttribute("role"); a.parentNode.insertBefore(row, a); row.appendChild(a);
       const acts = document.createElement("span"); acts.className = "hub-acts";
-      acts.innerHTML = `<a class="hub-act" href="${a.getAttribute("href")}">المصحف</a>`;
+      acts.innerHTML = `<a class="hub-act" href="${a.getAttribute("href")}">السور</a>`;
       row.appendChild(acts);
       if (i >= 6) row.classList.add("hub-more");
     });
@@ -1442,7 +1442,7 @@ function renderRadios() {
     <div class="fav-row"><button class="item" data-key="rad:${r.id}" data-rad="${r.id}" aria-label="تشغيل إذاعة ${esc(r.search || r.name)}">
       ${recFace(REC_BY_RAD.get(String(r.id)))}
       <span class="t"><b>${esc(r.name)}</b><small><span class="live-dot" aria-hidden="true"></span>${RAD_KIND[radioCategory(r.name)]}${r.variant ? ` <span class="variant">${esc(r.variant)}</span>` : ""}</small></span><span class="ic pi">${IC.play}</span>
-    </button>${REC_BY_RAD.has(String(r.id)) ? `<button type="button" class="link-chip" data-rad-mushaf="${REC_BY_RAD.get(String(r.id))}" aria-label="مصحف ${esc(r.name)} كاملًا">المصحف</button>` : ""}${favoriteButton("radio", r.id, r.search || r.name)}</div>`;
+    </button>${REC_BY_RAD.has(String(r.id)) ? `<button type="button" class="link-chip" data-rad-mushaf="${REC_BY_RAD.get(String(r.id))}" aria-label="كل سور ${esc(r.name)}">السور</button>` : ""}${favoriteButton("radio", r.id, r.search || r.name)}</div>`;
   let rowsHtml = "";
   if (favFirst) {
     const favShown = shown.filter(r => isFavorite("radio", r.id));
@@ -1762,7 +1762,7 @@ function recCard(r, sub) {
     : `<span class="rec-art typo" aria-hidden="true"><span class="typo-arch"></span><span class="typo-mono is-name is-full${r.name.length > 12 ? " is-long" : ""}">${esc(r.name)}</span><span class="typo-rule"></span></span>`;
   /* Mo, Dec 21: the whole card plays (bigger target than the old small
      circle); a separate arrow opens the reciter's page. */
-  return `<div class="rec-cell" role="listitem" style="--h:${avatarHue(r.id)}"><button class="rec-card" data-play-rec="${r.id}" aria-label="تشغيل ${esc(r.name)}">${art}<span class="rec-play-badge" aria-hidden="true">${IC.play}</span><b>${esc(r.name)}</b><small>${sub}</small></button><span class="rec-acts"><button class="rec-open" data-rec="${r.id}" aria-label="صفحة القارئ ${esc(r.name)} وكل السور"><span class="rec-open-ic">${IC.arrow}</span><span class="rec-open-tx">المصحف</span></button>${RAD_BY_REC.has(r.id) ? `<button type="button" class="link-chip rec-radio" data-rec-radio="${RAD_BY_REC.get(r.id).id}" aria-label="تشغيل إذاعة ${esc(r.name)}"><span class="live-dot" aria-hidden="true"></span>الإذاعة</button>` : ""}</span></div>`;
+  return `<div class="rec-cell" role="listitem" style="--h:${avatarHue(r.id)}"><button class="rec-card" data-play-rec="${r.id}" aria-label="تشغيل ${esc(r.name)}">${art}<span class="rec-play-badge" aria-hidden="true">${IC.play}</span><b>${esc(r.name)}</b><small>${sub}</small></button><span class="rec-acts"><button class="rec-open" data-rec="${r.id}" aria-label="صفحة القارئ ${esc(r.name)} وكل السور"><span class="rec-open-ic">${IC.arrow}</span><span class="rec-open-tx">السور</span></button>${RAD_BY_REC.has(r.id) ? `<button type="button" class="link-chip rec-radio" data-rec-radio="${RAD_BY_REC.get(r.id).id}" aria-label="تشغيل إذاعة ${esc(r.name)}"><span class="live-dot" aria-hidden="true"></span>الإذاعة</button>` : ""}</span></div>`;
 }
 /* Play a reciter straight from a card: their last surah if one was heard,
    else the first in their recording. Tapping the reciter already playing
@@ -2145,7 +2145,9 @@ function openReciter(id, moshafId, fromPop) {
   const labelSeen = {};
   $("#moshafChips").innerHTML = r.moshaf.map(m => { const k = m.rw + " · " + m.type; labelSeen[k] = (labelSeen[k] || 0) + 1;
     const dup = labelCounts[k] > 1 ? " " + ard(labelSeen[k]) : "";
-    return `<button class="chip" data-ms="${m.id}" aria-pressed="${m.id === curMoshaf.id}">${esc(m.rw)}${m.type ? " · " + esc(m.type) : ""}${dup}<small>${ard(m.list.length)}</small></button>`; }).join("");
+    /* design review finding 19: the riwayah is said once under the name (#recMeta), so a pill carries only
+       «مرتل» / «مجود», and a count only when the recording is not the whole Quran */
+    return `<button class="chip" data-ms="${m.id}" aria-pressed="${m.id === curMoshaf.id}">${esc(m.type || m.rw)}${dup}${m.list.length < 114 ? `<small>${ard(m.list.length)} سورة</small>` : ""}</button>`; }).join("");
   $("#moshafChips").hidden = r.moshaf.length < 2;
   saveMode = false;
   renderSuras();

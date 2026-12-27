@@ -391,6 +391,23 @@
     span.textContent = label; btn.classList.add("done");
     setTimeout(() => { span.textContent = old; btn.classList.remove("done"); }, 2400);
   };
+  /* Dec 27 (design review finding 15): a scrolling row fades an edge only where there is more to see, so the first
+     chip («الكل», "Alafasy") never looks switched off at rest */
+  (function () {
+    const SEL = ".chips,.rec-rail-cards,.calm-rail,.rec-rail,#recFilters";
+    const fade = el => {
+      const sw = el.scrollWidth, cw = el.clientWidth, pos = Math.abs(el.scrollLeft);
+      const more = sw > cw + 2, s = more && pos > 2, e = more && pos < sw - cw - 2;
+      if (el.classList.contains("fx-s") !== s) el.classList.toggle("fx-s", s);
+      if (el.classList.contains("fx-e") !== e) el.classList.toggle("fx-e", e);
+    };
+    const all = () => document.querySelectorAll(SEL).forEach(fade);
+    document.addEventListener("scroll", ev => { const t = ev.target; if (t && t.matches && t.matches(SEL)) fade(t); }, true);
+    addEventListener("resize", all, { passive: true });
+    [0, 600, 1800, 4000].forEach(ms => setTimeout(all, ms));
+    if ("MutationObserver" in window) { let q = 0; new MutationObserver(() => { if (q) return; q = setTimeout(() => { q = 0; all(); }, 250); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "data-active-view"] }); }
+  })();
+
   document.querySelectorAll("[data-share], [data-copy-link], [data-share-whatsapp]").forEach(btn => {
     btn.addEventListener("click", async () => {
       const url = shareUrl();

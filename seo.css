@@ -332,3 +332,8 @@ html body .seo-share .seo-share-btn{flex:1 1 0;min-width:0;justify-content:cente
 .seo-content>.seo-share.seo-share-after:last-child{margin:24px 0 8px}
 .seo-head>.seo-share-ic{position:relative}
 .seo-head>.seo-share-ic.done::after{content:attr(data-done);position:absolute;top:calc(100% + 6px);inset-inline-end:0;white-space:nowrap;padding:4px 10px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:.75rem;z-index:2}
+/* Dec 27 (design review finding 20): the reciter photo is the same arch as in the app; the licence line is small, at the end */
+.rec-hero-art{width:112px;height:140px;border-radius:56px 56px 18px 18px}
+.rec-hero-art img{border-radius:52px 52px 14px 14px}
+@media(max-width:560px){.rec-hero-art{width:104px;height:130px}}
+.rec-hero .rec-bio-src{margin-top:12px;font-size:.78rem;color:var(--dim)}

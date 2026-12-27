@@ -288,6 +288,7 @@ SHARE_ROW_EN = (
 
 ADHKAR_DESC_RE = re.compile(r'(<div class="seo-head">.*?</div>)(<p>(?:(?!</p>).)*</p>)(?=<div class="box"><h2>[^<]*(?:مسموعة|audio))', re.S)
 # A page tool right after the page head (tasbih, quiz, weekly wird): the head's intro paragraph moves under the tool.
+REC_SRC_RE = re.compile(r'(<p class="rec-bio-src">(?:(?!</p>).)*</p>)((?:<p>(?:(?!</p>).)*</p>)+)(</div></div>)', re.S)
 TOOL_INTRO_RE = re.compile(r'(<div class="seo-head">(?:(?!</div>).)*?</h1>)(<p>(?:(?!</p>).)*</p>)(</div>)\s*(<div id="\w+App">(?:(?!</div>).)*</div>)', re.S)
 
 # Surah hub pages (/surahs/<slug>/ and /en/surahs/<slug>/): two buttons right
@@ -1058,6 +1059,8 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
             else:
                 main_html = main_html.replace("</h1>", "</h1>" + share, 1)
             main_html = TOOL_INTRO_RE.sub(lambda m: m.group(1) + m.group(3) + m.group(4) + m.group(2), main_html, count=1)
+        # design review finding 20: on a reciter page the licence line closes the intro, in small type
+        main_html = REC_SRC_RE.sub(lambda m: m.group(2) + m.group(1) + m.group(3), main_html, count=1)
         main_html = add_surah_cta(main_html, page["path"], en)
         main_html = add_surah_find(main_html, page["path"], en)
         main_html = add_quran_find(main_html, page["path"], en)

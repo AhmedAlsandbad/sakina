@@ -1027,6 +1027,33 @@
     new IntersectionObserver(es => es.forEach(en => row.classList.toggle("is-stuck", !en.isIntersecting && en.boundingClientRect.top < hh())), { rootMargin: "-" + hh() + "px 0px 0px 0px" }).observe(sen);
   }
 
+  /* Dec 27 (design review finding 15): a scrolling row fades an edge only where there is more to see, so the first
+     chip («الكل», "Alafasy") never looks switched off at rest */
+  (function () {
+    const SEL = ".chips,.rec-rail-cards,.calm-rail,.rec-rail,#recFilters";
+    const fade = el => {
+      const sw = el.scrollWidth, cw = el.clientWidth, pos = Math.abs(el.scrollLeft);
+      const more = sw > cw + 2, s = more && pos > 2, e = more && pos < sw - cw - 2;
+      if (el.classList.contains("fx-s") !== s) el.classList.toggle("fx-s", s);
+      if (el.classList.contains("fx-e") !== e) el.classList.toggle("fx-e", e);
+    };
+    const all = () => document.querySelectorAll(SEL).forEach(fade);
+    document.addEventListener("scroll", ev => { const t = ev.target; if (t && t.matches && t.matches(SEL)) fade(t); }, true);
+    addEventListener("resize", all, { passive: true });
+    [0, 600, 1800, 4000].forEach(ms => setTimeout(all, ms));
+    if ("MutationObserver" in window) { let q = 0; new MutationObserver(() => { if (q) return; q = setTimeout(() => { q = 0; all(); }, 250); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "data-active-view"] }); }
+  })();
+
+  /* Dec 27 (design review finding 16): the reciter search and filters stop following the page when the reciters end,
+     so they never sit on top of «إذاعات متواصلة» and its own filter */
+  function setupRecToolsEnd() {
+    const qp = $("#qPick"), lt = qp && qp.querySelector(".list-tools"), end = $("#radioListHeading");
+    if (!lt || !end || !("IntersectionObserver" in window)) return;
+    const sen = document.createElement("i"); sen.className = "stick-sen"; sen.setAttribute("aria-hidden", "true"); end.before(sen);
+    const top = () => ((document.querySelector("header.top") || {}).offsetHeight || 64) + lt.offsetHeight + 8;
+    new IntersectionObserver(es => es.forEach(en => lt.classList.toggle("lt-gone", !en.isIntersecting && en.boundingClientRect.top < top())), { rootMargin: "-" + top() + "px 0px 0px 0px" }).observe(sen);
+  }
+
   function setupTouchFeedback() {
     document.addEventListener("click", e => {
       const b = e.target.closest && e.target.closest("#heroBtn,#shPlay,#capBtn,.station-play,.sleep-quick .chip");
@@ -1128,6 +1155,7 @@
     setupSheetArt();
     setupSleepExtras();
     setupStickyProgress();
+    setupRecToolsEnd();
     setupPlayerLayout();
     setupTouchFeedback();
     setDaypart();

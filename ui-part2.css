@@ -5086,3 +5086,21 @@ html[data-theme="dark"] body #rmImsak tr.witr .rm-dn{color:#2a1d05}
 /* (finding 27) the dhikr cards keep the same edges as the cards above them */
 html body #v-adhkar #adhList{margin-inline:0!important}
 html body #v-adhkar #adhList .dhikr{padding-inline:16px}
+/* Dec 27 (design review finding 15): edge fades follow the scroll, set by script (fx-s: more toward the start, fx-e: more toward the end) */
+html body :is(.chips,.rec-rail-cards,.calm-rail,.rec-rail,#recFilters){-webkit-mask-image:none!important;mask-image:none!important}
+html[dir="rtl"] body :is(.chips,.rec-rail-cards,.calm-rail,.rec-rail,#recFilters).fx-e{-webkit-mask-image:linear-gradient(to right,transparent,#000 32px)!important;mask-image:linear-gradient(to right,transparent,#000 32px)!important}
+html[dir="rtl"] body :is(.chips,.rec-rail-cards,.calm-rail,.rec-rail,#recFilters).fx-s{-webkit-mask-image:linear-gradient(to left,transparent,#000 32px)!important;mask-image:linear-gradient(to left,transparent,#000 32px)!important}
+html:not([dir="rtl"]) body :is(.chips,.rec-rail-cards,.calm-rail,.rec-rail,#recFilters).fx-e{-webkit-mask-image:linear-gradient(to left,transparent,#000 32px)!important;mask-image:linear-gradient(to left,transparent,#000 32px)!important}
+html:not([dir="rtl"]) body :is(.chips,.rec-rail-cards,.calm-rail,.rec-rail,#recFilters).fx-s{-webkit-mask-image:linear-gradient(to right,transparent,#000 32px)!important;mask-image:linear-gradient(to right,transparent,#000 32px)!important}
+html body :is(.chips,.rec-rail-cards,.calm-rail,.rec-rail,#recFilters).fx-s.fx-e{-webkit-mask-image:linear-gradient(to right,transparent,#000 32px,#000 calc(100% - 32px),transparent)!important;mask-image:linear-gradient(to right,transparent,#000 32px,#000 calc(100% - 32px),transparent)!important}
+/* (finding 16) */
+html body #qPick .list-tools.lt-gone{opacity:0;pointer-events:none;transition:opacity .2s ease}
+/* Dec 27 (design review finding 17): «كل القرّاء» right under the filters, a row with an arrow */
+html body #allRecs{margin:4px 0 16px}
+html body #allRecs::after{content:"";width:10px;height:10px;margin-inline-start:12px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg);opacity:.6;flex:none}
+html[dir="ltr"] body #allRecs::after{transform:rotate(-135deg)}
+html body #allRecs small{margin-inline-start:auto}
+/* Dec 27 (design review finding 18): station tiles are framed cards, so their group has no frame of its own */
+html body #radList .rows{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
+/* (finding 19) */
+html body #qReciter #moshafChips>.chip small{margin-inline-start:6px;opacity:.7;font-size:.78em}

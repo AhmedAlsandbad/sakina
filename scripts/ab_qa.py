@@ -168,6 +168,46 @@ with sync_playwright() as p:
             c2.close()
     except Exception as e: res["G"] = str(e)[:300]; bad("G error")
     ctx.close()
+    # group D: listening
+    try:
+        ctx = mk(b, 390, 844, "light"); pg = ctx.new_page()
+        pg.goto(base + "/#quran", wait_until="load"); pg.wait_for_timeout(3500)
+        res["D-rest"] = pg.evaluate("""() => { const f = document.getElementById('recFilters'), a = document.getElementById('allRecs'), sh = document.querySelector('#recShelves .rec-shelf:not([hidden])');
+          return { fadeStart: f && f.classList.contains('fx-s'), fadeEnd: f && f.classList.contains('fx-e'), allTop: a && Math.round(a.getBoundingClientRect().top), shelfTop: sh && Math.round(sh.getBoundingClientRect().top),
+            open: (document.querySelector('.rec-open-tx') || {}).textContent, frame: getComputedStyle(document.querySelector('#radList .rows') || document.body).borderTopWidth }; }""")
+        pg.screenshot(path=f"{out}/abD-listen.png")
+        r = res["D-rest"]
+        if r["fadeStart"]: bad("first filter chip faded at rest")
+        if r["allTop"] is None or (r["shelfTop"] is not None and r["allTop"] > r["shelfTop"]): bad("all reciters not above the shelves " + str(r))
+        if r["open"] and r["open"].strip() != "السور": bad("reciter card button " + str(r["open"]))
+        if r["frame"] not in ("0px", None): bad("stations keep an outer frame " + str(r["frame"]))
+        pg.evaluate("() => { const h = document.getElementById('radioListHeading'); window.scrollTo(0, h.getBoundingClientRect().top + scrollY - 40); }"); pg.wait_for_timeout(900)
+        res["D-ltgone"] = pg.evaluate("() => document.querySelector('#qPick .list-tools').classList.contains('lt-gone')")
+        pg.screenshot(path=f"{out}/abD-stations.png")
+        if not res["D-ltgone"]: bad("reciter filters still stuck over the stations")
+        pg.evaluate("() => window.scrollTo(0, 0)"); pg.wait_for_timeout(400)
+        ob = pg.query_selector(".rec-open")
+        if ob:
+            ob.click(); pg.wait_for_timeout(1500)
+            res["D-chips"] = pg.evaluate("() => ({ meta: (document.getElementById('recMeta') || {}).textContent, chips: [...document.querySelectorAll('#moshafChips .chip')].map(c => c.textContent) })")
+            pg.screenshot(path=f"{out}/abD-reciter.png")
+            if any("حفص" in c for c in res["D-chips"]["chips"]): bad("recording chips repeat the riwayah " + str(res["D-chips"]))
+        ctx.close()
+        ctx = mk(b, 390, 844, "light"); pg = ctx.new_page()
+        pg.goto(base + "/reciters/abdulbasit-abdulsamad/", wait_until="load"); pg.wait_for_timeout(1500)
+        res["D-recpage"] = pg.evaluate("() => { const h = document.querySelector('.rec-hero .seo-head'), ps = h ? [...h.querySelectorAll('p')] : [], a = document.querySelector('.rec-hero-art').getBoundingClientRect(); return { lastIsSrc: !!ps.length && ps[ps.length - 1].classList.contains('rec-bio-src'), w: Math.round(a.width), h: Math.round(a.height) }; }")
+        pg.screenshot(path=f"{out}/abD-recpage.png")
+        if not res["D-recpage"]["lastIsSrc"] or res["D-recpage"]["h"] <= res["D-recpage"]["w"]: bad("reciter page " + str(res["D-recpage"]))
+        hist = [dict(FATIHA, rec=7, moshaf=7, n=1), dict(FATIHA, rec=7, moshaf=7, n=1, key="q:other:1"), dict(NISA, moshaf=51, n=4), {"kind": "live", "key": "st:cairo", "title": "إذاعة القرآن الكريم من القاهرة", "sub": "بث مباشر"},
+                {"kind": "file", "key": "q:x:36", "title": "سورة يس", "sub": "مشاري العفاسي", "rec": 123, "moshaf": 9, "n": 36}, {"kind": "file", "key": "q:x:67", "title": "سورة الملك", "sub": "مشاري العفاسي", "rec": 123, "moshaf": 9, "n": 67}]
+        pg.evaluate("h => localStorage.setItem('sakina:history', JSON.stringify(h))", hist)
+        pg.goto(base + "/progress/", wait_until="load"); pg.wait_for_timeout(1500)
+        res["D-progress"] = pg.evaluate("() => ({ shown: document.querySelectorAll('.prog-listen:not(details .prog-listen) li').length, links: [...document.querySelectorAll('.prog-listen a.prog-go')].map(a => a.getAttribute('href')), more: !!document.querySelector('details.prog-more'), titles: [...document.querySelectorAll('.prog-listen b')].map(b => b.textContent) })")
+        pg.screenshot(path=f"{out}/abD-progress.png", full_page=True)
+        r = res["D-progress"]
+        if r["shown"] != 3 or not r["more"] or len(r["titles"]) != len(set(r["titles"])) or len(r["links"]) < 4: bad("progress listening " + str(r))
+        ctx.close()
+    except Exception as e: res["D"] = str(e)[:300]; bad("D error")
     b.close()
 json.dump(res, open(f"{out}/ab.json", "w"), indent=1, ensure_ascii=False)
 print("ok", res["_bad"])

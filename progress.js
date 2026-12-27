@@ -196,13 +196,35 @@
     html += card(T.adhkar, "<p>" + esc(T.adhkarNone) + "</p>" + link(base + "/adhkar/", T.openAdhkar));
   }
 
+  /* Dec 27 (design review finding 21): each recent item opens where it plays, the same item is listed once,
+     three show and the rest wait behind «المزيد» */
+  function listenHref(it) {
+    var k = String(it.key || "");
+    if (k.indexOf("st:") === 0) return "/?station=" + encodeURIComponent(k.slice(3));
+    if (k.indexOf("rad:") === 0) return "/?radio=" + encodeURIComponent(k.slice(4));
+    if (it.rec && it.moshaf && it.n) return "/?reciter=" + encodeURIComponent(it.rec) + "&moshaf=" + encodeURIComponent(it.moshaf) + "&surah=" + encodeURIComponent(it.n);
+    return "";
+  }
+  function listenList() {
+    var seen = {}, items = [];
+    history.forEach(function (it) {
+      if (!it || !it.title) return;
+      var id = (it.title || "") + "|" + (it.sub || "");
+      if (seen[id]) return; seen[id] = 1; items.push(it);
+    });
+    var row = function (it) {
+      var href = listenHref(it), inner = "<span><b>" + esc(it.title) + "</b>" + (it.sub ? "<small>" + esc(it.sub) + "</small>" : "") + "</span>";
+      return "<li>" + (href ? '<a class="prog-go" href="' + esc(href) + '">' + inner + '<span class="prog-play" aria-hidden="true">▶</span></a>' : inner) + "</li>";
+    };
+    var html = '<ul class="prog-list prog-listen">' + items.slice(0, 3).map(row).join("") + "</ul>";
+    if (items.length > 3) html += '<details class="prog-more"><summary>' + (EN ? "More" : "المزيد") + '</summary><ul class="prog-list prog-listen">' + items.slice(3, 8).map(row).join("") + "</ul></details>";
+    return html;
+  }
+
   // Listening history + mushaf page.
   html += card(T.listening,
     (history.length
-      ? '<ul class="prog-list">' + history.slice(0, 8).map(function (it) {
-          return "<li><span><b>" + esc(it.title || "") + "</b>" +
-            (it.sub ? "<small>" + esc(it.sub) + "</small>" : "") + "</span></li>";
-        }).join("") + "</ul>"
+      ? listenList()
       : "<p>" + esc(T.listeningNone) + "</p>") +
     (mushafPage > 1
       ? "<p>" + esc(T.mushaf) + " · " + esc(T.mushafPage) + ": <strong>" + num(mushafPage) + "</strong></p>" +
