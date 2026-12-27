@@ -104,6 +104,24 @@ with sync_playwright() as p:
         if abs(y1 - y0) > 2: bad(f"radio controls moved {y0} -> {y1}")
     except Exception as e: res["chain"] = {"error": str(e)[:300]}; bad("chain/radio error")
     ctx.close()
+    # the prayer card with the home mosque, by day and at night
+    for th, t in (("light", "10:10"), ("dark", "21:30")):
+        for w, h in ((390, 669), (1280, 800)):
+            mobile = w < 1000
+            ctx = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=2 if mobile else 1, is_mobile=mobile, has_touch=mobile, locale="ar", timezone_id="Asia/Dubai")
+            ctx.add_init_script(CLOCK % json.dumps("2026-12-27T" + t + ":30+04:00")); ctx.add_init_script(SEED % th)
+            pg = ctx.new_page(); key = f"prayer-{w}-{th}"
+            try:
+                pg.goto(base + "/#prayer", wait_until="load"); pg.wait_for_timeout(3500)
+                r = pg.evaluate("""() => { const h = document.getElementById('pHero'), m = h && h.querySelector('.p-ms'); if (!m) return null; const a = m.getBoundingClientRect(), c = h.getBoundingClientRect();
+                  const txt = [...h.querySelectorAll('.now-title,.count-big,.dim,.p-left,.eyebrow')].filter(e => e.getBoundingClientRect().width).map(e => { const r = e.getBoundingClientRect(); const range = document.createRange(); range.selectNodeContents(e); const t = range.getBoundingClientRect(); return [t.left, t.right, t.top, t.bottom]; });
+                  return { inCard: a.left >= c.left && a.right <= c.right && a.bottom <= c.bottom, pos: getComputedStyle(m).position, hit: txt.filter(t => t[0] < a.right && t[1] > a.left && t[2] < a.bottom && t[3] > a.top).length, sky: h.dataset.sky } }""")
+                res[key] = r
+                hero = pg.query_selector("#pHero")
+                if hero: hero.screenshot(path=f"{out}/{key}.png")
+                if not r or not r["inCard"] or r["pos"] != "absolute" or r["hit"]: bad(key + " mosque " + str(r))
+            except Exception as e: res[key] = {"error": str(e)[:200]}; bad(key + " error")
+            ctx.close()
     b.close()
 json.dump(res, open(f"{out}/pl60.json", "w"), indent=1, ensure_ascii=False)
 print("ok", res["_bad"])
