@@ -664,18 +664,20 @@
        visitor sees the plain green tree. The flower of today opens softly once (still with reduced motion). */
     var fw = "", days = (function () { var d = read("qdays"); return Array.isArray(d) ? d : []; })(), nF = Math.min(days.length, 42);
     if (nF) {
-      var fs = 7, frnd = function () { fs = (fs * 9301 + 49297) % 233280; return fs / 233280; }, area = LB.map(function (l) { return l[2] * l[3]; }), tot = area.reduce(function (a, b) { return a + b; }, 0);
+      /* fixed slots: each day's flower has a place given in the crown's own terms (which lobe, which way, how far out), so
+         the same day keeps the same spot on every visit and the flowers grow with the crown on every screen */
+      var fs = 7, frnd = function () { fs = (fs * 9301 + 49297) % 233280; return fs / 233280; };
+      var wts = lobes.map(function (q) { return q[2] * q[3]; }), tot = wts.reduce(function (a, b) { return a + b; }, 0);
       var placed = [], today = new Date(), tk = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
-      for (var fi2 = 0; fi2 < 42 && placed.length < nF; fi2++) {
-        for (var tr = 0; tr < 24; tr++) {
-          var pick = frnd() * tot, li = 0; while (li < LB.length - 1 && pick > area[li]) { pick -= area[li]; li++; }
-          var l = LB[li], a = frnd() * Math.PI * 2, rr = Math.sqrt(frnd()) * .78, fx3 = l[0] + Math.cos(a) * l[2] * rr, fy3 = l[1] + Math.sin(a) * l[3] * rr;
-          if (fx3 > CR - 6 || fx3 < 4) continue;
-          var dOw = Math.hypot(fx3 - owx, fy3 - (owy - 16)); if (dOw < 24) continue;
-          if (fy3 > by - 6 && fy3 < by + 10 && fx3 > tx) continue;
-          if (placed.some(function (q) { return Math.hypot(q[0] - fx3, q[1] - fy3) < 9; })) continue;
-          placed.push([fx3, fy3]); break;
-        }
+      var dmin = Math.max(5, Math.min(9, Math.sqrt(LB.reduce(function (a, l) { return a + l[2] * l[3]; }, 0) * 1.9 / nF)));
+      for (var k2 = 0; k2 < 160 && placed.length < nF; k2++) {
+        var pick = frnd() * tot, li = 0; while (li < LB.length - 1 && pick > wts[li]) { pick -= wts[li]; li++; }
+        var a = frnd() * Math.PI * 2, rr = Math.sqrt(frnd()) * .8, l = LB[li], fx3 = l[0] + Math.cos(a) * l[2] * rr, fy3 = l[1] + Math.sin(a) * l[3] * rr;
+        if (fx3 > CR - 6 || fx3 < 4) continue;
+        if (Math.hypot(fx3 - owx, fy3 - (owy - 16)) < 22) continue;
+        if (fy3 > by - 6 && fy3 < by + 10 && fx3 > tx) continue;
+        if (placed.some(function (q) { return Math.hypot(q[0] - fx3, q[1] - fy3) < dmin; })) continue;
+        placed.push([fx3, fy3]);
       }
       placed.forEach(function (q, i) {
         var newest = i === nF - 1 && days[days.length - 1] === tk;
