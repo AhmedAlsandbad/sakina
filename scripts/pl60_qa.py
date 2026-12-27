@@ -45,7 +45,7 @@ with sync_playwright() as p:
                 if len({x["top"] for x in r["tools"]}) != 1: bad(key + " tools not on one row")
                 labels = [x["t"] for x in sorted(r["tools"], key=lambda x: -x["r"])]
                 if labels[:1] != ["المؤقت"] or "المزيد" not in labels: bad(key + " tool order " + str(labels))
-                if abs(r["centred"] or 99) > 6: bad(key + " title not centred")
+                if r["centred"] is None or abs(r["centred"]) > 6: bad(key + " title not centred")
                 if not r["fav"] or not r["fav"]["sameRow"] or r["fav"]["fill"] not in ("0",): bad(key + " heart " + str(r["fav"]))
                 pg.click("#sheet .sk-more"); pg.wait_for_timeout(500)
                 res[key + "-more"] = pg.evaluate(M)["tools"]

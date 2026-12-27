@@ -960,7 +960,8 @@
     if (opts.wird && !ssPlaying()) ss.dataset.wird = "1"; else delete ss.dataset.wird;
     ss.hidden = false; document.documentElement.classList.add("ss-open");
     ssPaint(); ssWake();
-    try { ss.querySelector(".ss-play").focus({ preventScroll:true }); } catch (_) {}
+    /* focus for keyboards and screen readers, without a bright ring in a dark room */
+    try { ss.querySelector(".ss-play").focus({ preventScroll:true, focusVisible:false }); } catch (_) {}
   }
   function closeSleepScreen() {
     const ss = $("#sleepScreen");
