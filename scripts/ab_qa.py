@@ -278,6 +278,18 @@ with sync_playwright() as p:
         if el: el.scroll_into_view_if_needed(); pg.wait_for_timeout(600); pg.screenshot(path=f"{out}/abJ-stations.png")
         ctx.close()
     except Exception as e: res["J"] = str(e)[:300]; bad("J error")
+    # finding 38: layout shift while loading
+    try:
+        CLS = "window.__cls=0;window.__sh=[];new PerformanceObserver(l=>{for(const e of l.getEntries()){if(!e.hadRecentInput){window.__cls+=e.value;window.__sh.push([Math.round(e.value*1000)/1000,(e.sources||[]).map(s=>s.node?(s.node.id||s.node.className||s.node.nodeName).toString().slice(0,40):'').slice(0,3)])}}}).observe({type:'layout-shift',buffered:true});"
+        cls = {}
+        for nm, url, w, h in (("ramadan-768", "/ramadan/", 768, 1024), ("wird-768", "/weekly-wird/", 768, 1024), ("home-1440", "/", 1440, 900), ("tasbih-1440", "/tasbih/", 1440, 900), ("home-390", "/", 390, 844)):
+            ctx = mk(b, w, h, "light"); ctx.add_init_script(CLS); pg = ctx.new_page()
+            pg.goto(base + url, wait_until="load"); pg.wait_for_timeout(4000)
+            cls[nm] = pg.evaluate("() => [Math.round(window.__cls*1000)/1000, window.__sh.slice(0,6)]")
+            if cls[nm][0] > 0.1: bad("layout shift " + nm + " " + str(cls[nm][0]))
+            ctx.close()
+        res["cls"] = cls
+    except Exception as e: res["cls-err"] = str(e)[:300]; bad("cls error")
     b.close()
 json.dump(res, open(f"{out}/ab.json", "w"), indent=1, ensure_ascii=False)
 print("ok", res["_bad"])
