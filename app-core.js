@@ -3705,7 +3705,7 @@ window.sakinaApp = {
    browser is idle, not on the critical path; any other view, or leaving home, loads them at once. */
 { let toolsOn = false;
   const loadTools = () => { if (toolsOn) return; toolsOn = true;
-    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=0b6122c2"; document.head.appendChild(l);
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=6788ab08"; document.head.appendChild(l);
     const t = document.createElement("script"); t.src = "/sakina-tools.js?v=e5b87f93"; t.async = true; document.head.appendChild(t); };
   const onHome = !location.hash || location.hash === "#radio";
   if (!onHome) loadTools();

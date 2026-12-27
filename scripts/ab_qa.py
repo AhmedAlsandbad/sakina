@@ -164,6 +164,9 @@ with sync_playwright() as p:
             r = p2.evaluate("() => { const box = document.getElementById('rmImsak'); const vis = [...box.querySelectorAll('.rm-imk:not([hidden]) tbody tr')].filter(r => getComputedStyle(r).display !== 'none').length; const w = box.querySelector('tr.witr .rm-dn'); return { week: box.classList.contains('rm-week'), vis, seg: getComputedStyle(box.querySelector('.rm-imk-seg')).display, all: !!box.querySelector('[data-imk-all]'), witr: w ? getComputedStyle(w).color : null, order: [...document.querySelectorAll('.seo-content > section > h2')].map(h => h.textContent).slice(0, 4) } }")
             res["ramadan-" + th] = r
             p2.screenshot(path=f"{out}/abG-ramadan-{th}.png", full_page=True)
+            for sel, nm in (("#rmImsakBox", "imsak"), ("section.box:has(#rmJuz)", "khatma")):
+                el = p2.query_selector(sel)
+                if el: el.scroll_into_view_if_needed(); p2.wait_for_timeout(500); el.screenshot(path=f"{out}/abG-ramadan-{nm}-{th}.png")
             if th == "light" and (not r["week"] or r["vis"] != 7 or r["seg"] != "none"): bad("ramadan week view " + str(r))
             c2.close()
     except Exception as e: res["G"] = str(e)[:300]; bad("G error")
