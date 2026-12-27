@@ -200,3 +200,6 @@ html #sheet .sh-off.on{border-color:var(--gold);color:var(--gold)}
 .off-foot{display:grid;gap:4px;margin-top:10px}
 .off-clear{justify-self:start;min-height:44px;padding:6px 14px;border:1px solid var(--rule);border-radius:12px;background:none;color:#e0697a;font:inherit;cursor:pointer}
 .off-clear:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* Dec 27 (design review finding 31): the letters above the needle with a halo of the card's colour; the two buttons alike */
+.qb-letters text{paint-order:stroke;stroke:var(--panel,#fff);stroke-width:4px;stroke-linejoin:round}
+.qb-acts .chip{min-height:44px!important;padding:8px 16px!important;font-size:.875rem!important;line-height:1.3}

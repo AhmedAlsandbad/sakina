@@ -7,7 +7,7 @@ the HTML on first load instead of behind a loading spinner; ramadan.js still
 refreshes the chosen city live and honours ?city= from shared links.
 
 Each card carries a light WhatsApp share link (wa.me text card) whose URL is
-tagged utm_source=whatsapp&utm_medium=share&utm_campaign=ramadan_test, distinct
+tagged utm_source=whatsapp&utm_medium=share&utm_campaign=ramadan, distinct
 from social tags (utm_medium=social), so the 14-day test in
 docs/ramadan-test-measurement.md can tell the channels apart in GA4.
 
@@ -55,7 +55,7 @@ def city_meta() -> dict:
 def share_url(slug: str, en: bool) -> str:
     base = "https://sakinaquran.net/en/ramadan/" if en else "https://sakinaquran.net/ramadan/"
     return (f"{base}?city={slug}&utm_source=whatsapp&utm_medium=share"
-            f"&utm_campaign=ramadan_test&utm_content={slug}")
+            f"&utm_campaign=ramadan&utm_content={slug}")
 
 
 def card(slug: str, entry: dict, meta: dict, en: bool) -> str:

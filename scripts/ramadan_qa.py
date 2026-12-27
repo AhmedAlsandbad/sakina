@@ -5,7 +5,7 @@ Asserts the generated /ramadan/ and /en/ramadan/ HTML itself carries today's
 Dubai/Cairo/Riyadh imsak/fajr/iftar/isha cards matching
 scripts/data/prayer-times.json (so first load needs no fetch), each card's
 WhatsApp share link is tagged utm_source=whatsapp&utm_medium=share&
-utm_campaign=ramadan_test with its own utm_content, and the expected Ramadan
+utm_campaign=ramadan with its own utm_content, and the expected Ramadan
 date is labelled expected/Umm al-Qura, never confirmed.
 """
 from __future__ import annotations

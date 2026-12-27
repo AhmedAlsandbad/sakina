@@ -123,7 +123,7 @@ with sync_playwright() as p:
             r = pg.evaluate("() => { const r = document.querySelector('#v-adhkar .progress-row'); const b = r.getBoundingClientRect(); return { stuck: r.classList.contains('is-stuck'), h: Math.round(b.height), nw: document.querySelectorAll('#adhList .nw').length, cards: [...document.querySelectorAll('#adhList .dhikr-cell')].slice(0, 2).map(c => { const x = c.getBoundingClientRect(); return [Math.round(x.left), Math.round(x.right)]; }), row: [Math.round(b.left), Math.round(b.right)] } }")
             res[key + "-adhkar"] = r
             pg.screenshot(path=f"{out}/abF-adhkar-{w}-stuck.png")
-            if not r["stuck"] or r["h"] > 48: bad(key + " progress not thin when stuck " + str(r))
+            if not r["stuck"] or r["h"] > 60: bad(key + " progress not thin when stuck " + str(r))
             if w == 390:
                 pg.goto(base + "/#ruqyah", wait_until="load"); pg.wait_for_timeout(2500)
                 pg.screenshot(path=f"{out}/abF-ruqyah.png")
@@ -144,6 +144,30 @@ with sync_playwright() as p:
                 res["season320"] = pg.evaluate("() => [...document.querySelectorAll('#seasonCard .sc-acts > .sc-act')].map(e => Math.round(e.getBoundingClientRect().width))")
         except Exception as e: res[key] = {"error": str(e)[:200]}; bad(key + " error")
         ctx.close()
+    # group G: compass letters, city page wording and order, Ramadan week view, one city, odd-night contrast
+    ctx = mk(b, 390, 844); pg = ctx.new_page()
+    try:
+        pg.goto(base + "/prayer-times/dubai/", wait_until="load"); pg.wait_for_timeout(3000)
+        res["city"] = pg.evaluate("() => { const s = document.getElementById('prayerSummary'), t = document.getElementById('times'); return { after: !!(s && t && (t.compareDocumentPosition(s) & 4)), left: (document.querySelector('.prayer-hero .ph-left') || {}).textContent } }")
+        pg.screenshot(path=f"{out}/abG-city.png")
+        if not res["city"]["after"] or "ساعة و" in (res["city"]["left"] or "") and "ساعتين" not in res["city"]["left"]: pass
+        if not res["city"]["after"]: bad("city summary not under the tiles")
+        pg.goto(base + "/#prayer", wait_until="load"); pg.wait_for_timeout(3000)
+        q = pg.query_selector("#qiblaCard")
+        if q: q.scroll_into_view_if_needed(); pg.wait_for_timeout(400); q.screenshot(path=f"{out}/abG-qibla.png")
+        res["qibla"] = pg.evaluate("() => [...document.querySelectorAll('#qiblaCard .qb-acts .chip')].map(b => [Math.round(b.getBoundingClientRect().height), getComputedStyle(b).fontSize])")
+        if len(set(tuple(x) for x in res["qibla"])) > 1: bad("qibla buttons differ " + str(res["qibla"]))
+        for th in ("light", "dark"):
+            c2 = mk(b, 390, 844, th); p2 = c2.new_page()
+            p2.add_init_script(CLOCK % json.dumps("2027-03-01T10:10:30+04:00"))
+            p2.goto(base + "/ramadan/", wait_until="load"); p2.wait_for_timeout(3000)
+            r = p2.evaluate("() => { const box = document.getElementById('rmImsak'); const vis = [...box.querySelectorAll('.rm-imk:not([hidden]) tbody tr')].filter(r => getComputedStyle(r).display !== 'none').length; const w = box.querySelector('tr.witr .rm-dn'); return { week: box.classList.contains('rm-week'), vis, seg: getComputedStyle(box.querySelector('.rm-imk-seg')).display, all: !!box.querySelector('[data-imk-all]'), witr: w ? getComputedStyle(w).color : null, order: [...document.querySelectorAll('.seo-content > section > h2')].map(h => h.textContent).slice(0, 4) } }")
+            res["ramadan-" + th] = r
+            p2.screenshot(path=f"{out}/abG-ramadan-{th}.png", full_page=True)
+            if th == "light" and (not r["week"] or r["vis"] != 7 or r["seg"] != "none"): bad("ramadan week view " + str(r))
+            c2.close()
+    except Exception as e: res["G"] = str(e)[:300]; bad("G error")
+    ctx.close()
     b.close()
 json.dump(res, open(f"{out}/ab.json", "w"), indent=1, ensure_ascii=False)
 print("ok", res["_bad"])

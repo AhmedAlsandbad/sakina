@@ -1284,9 +1284,9 @@ def build_prayer(ctx: Ctx) -> list[dict]:
                            "calendar or your nearby mosque's adhan.</p>")
         pre = prayer_prerender(slug, city)
         if pre:
-            times_box = (pre["summary"]
-                         + f'<div class="muted" id="status" data-city="{esc(city)}">{esc(pre["status"])}</div>'
-                         + f'<div class="times" id="times" data-date="{pre["dd"]}">{pre["cards"]}</div>')
+            times_box = (f'<div class="muted" id="status" data-city="{esc(city)}">{esc(pre["status"])}</div>'
+                         + f'<div class="times" id="times" data-date="{pre["dd"]}">{pre["cards"]}</div>'
+                         + pre["summary"])
             month_box = pre["month"]
         else:
             times_box = (f'<div class="muted" id="status" data-city="{esc(city)}">'
@@ -1685,10 +1685,6 @@ def build_misc(ctx: Ctx) -> list[dict]:
               '<div class="times" id="rmTimes"></div>'
               '<p class="muted">Times may differ by a minute or two from the official calendar or your local mosque.</p>'
               '<p><a id="rmCityLink" href="/en/prayer-times/dubai/">Full prayer times in Dubai</a></p></section>'
-              '<section class="box rm-imsak" id="rmImsakBox"><h2>Ramadan 2027 timetable (1448 AH)</h2>'
-              '<p class="muted">Ramadan is expected to begin on Monday 8 February 2027 by the Umm al-Qura calendar, '
-              'subject to the moon sighting. Imsak is ten minutes before Fajr as a precaution; fasting begins at dawn. '
-              'Pick the city with the buttons above the table.</p><div id="rmImsak"></div></section>'
               '<section class="box"><h2>Ramadan khatma plan</h2>'
               '<div class="rm-plan" role="group" aria-label="Number of khatmas">'
               '<button type="button" data-plan="1" aria-pressed="true">One khatma · about 21 pages a day</button>'
@@ -1698,6 +1694,10 @@ def build_misc(ctx: Ctx) -> list[dict]:
               '<p class="rm-sum" id="rmSum" aria-live="polite"></p>'
               f'<ol class="rm-grid" id="rmJuz">{juz_links}</ol>'
               '<p><button type="button" class="chip" id="rmReset" hidden>Reset progress</button></p></section>'
+              '<section class="box rm-imsak" id="rmImsakBox"><h2>Ramadan 2027 timetable (1448 AH)</h2>'
+              '<p class="muted">Ramadan is expected to begin on Monday 8 February 2027 by the Umm al-Qura calendar, '
+              'subject to the moon sighting. Imsak is ten minutes before Fajr as a precaution; fasting begins at dawn. '
+              'The table follows the city you picked for today\'s times.</p><div id="rmImsak"></div></section>'
               '<section class="box"><h2>Ramadan adhkar and duas</h2>'
               '<p><a href="/en/adhkar/dua-breaking-fast/">Dua when breaking the fast</a> · '
               '<a href="/en/adhkar/morning/">Morning adhkar</a> · '

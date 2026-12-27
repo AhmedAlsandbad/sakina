@@ -5070,3 +5070,19 @@ html body #rTracks .r-who{margin:4px 2px 8px;font-size:.875rem;color:var(--dim)}
 .nw{white-space:nowrap}
 html body #adhList .dhikr .q,html body .seo-content section.box .quran{text-align:start!important;text-wrap:pretty}
 html body .seo-content section.box .quran+.muted,html body .seo-content section.box .quran+p.muted{margin-top:16px!important}
+/* Dec 27 (design review finding 33): the odd nights' number reads on its star in Paper (light on the brown star), Night keeps the dark one */
+html body #rmImsak tr.witr .rm-dn{color:#fffaf0}
+html[data-theme="dark"] body #rmImsak tr.witr .rm-dn{color:#2a1d05}
+@media (prefers-color-scheme:dark){html:not([data-theme]) body #rmImsak tr.witr .rm-dn{color:#2a1d05}}
+/* Dec 27 (design review finding 34): the imsakiya opens on today and the next six days, the whole month one tap away;
+   one city choice for the page; each juz's «افتح» becomes a small book under its square */
+#rmImsak.rm-week:not(.rm-all) tr.rm-far{display:none}
+#rmImsak.rm-one-city .rm-imk-seg{display:none}
+#rmImsak:not(.rm-week) .rm-imk-all{display:none}
+@media print{#rmImsak tr.rm-far{display:table-row!important}}
+.rm-grid .rm-open{font-size:0;color:var(--dim);margin:0 auto}
+.rm-grid .rm-open::before{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z'/%3E%3Cpath d='M12 6.5v13'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z'/%3E%3Cpath d='M12 6.5v13'/%3E%3C/svg%3E") center/contain no-repeat}
+.rm-grid .rm-open:hover{color:var(--gold)}
+/* (finding 27) the dhikr cards keep the same edges as the cards above them */
+html body #v-adhkar #adhList{margin-inline:0!important}
+html body #v-adhkar #adhList .dhikr{padding-inline:16px}

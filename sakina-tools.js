@@ -832,8 +832,9 @@
       card.innerHTML = '<h3 id="qiblaH">اتجاه القبلة</h3><div class="qb-body">' +
         '<div class="qb-dial" aria-hidden="true"><svg viewBox="0 0 200 200"><g class="qb-rose"><circle cx="100" cy="100" r="92" class="qb-ring" pathLength="1"/>' +
         [0, 45, 90, 135, 180, 225, 270, 315].map(function (a) { return '<line x1="100" y1="12" x2="100" y2="' + (a % 90 ? 20 : 26) + '" transform="rotate(' + a + ' 100 100)"/>'; }).join("") +
-        '<text x="100" y="44" text-anchor="middle">ش</text><text x="100" y="170" text-anchor="middle">ج</text><text x="160" y="106" text-anchor="middle">ق</text><text x="40" y="106" text-anchor="middle">غ</text></g>' +
-        '<g class="qb-needle"><path d="M100 30 L108 100 L100 92 L92 100 Z"/><rect x="92" y="18" width="16" height="16" rx="2"/></g><circle cx="100" cy="100" r="5" class="qb-hub"/></svg></div>' +
+        /* design review finding 31: the letters sit inside the ticks, clear of them, and above the needle with a halo */
+        '</g><g class="qb-needle"><path d="M100 30 L108 100 L100 92 L92 100 Z"/><rect x="92" y="18" width="16" height="16" rx="2"/></g><circle cx="100" cy="100" r="5" class="qb-hub"/>' +
+        '<g class="qb-rose qb-letters"><text x="100" y="58" text-anchor="middle">ش</text><text x="100" y="152" text-anchor="middle">ج</text><text x="150" y="105" text-anchor="middle">ق</text><text x="50" y="105" text-anchor="middle">غ</text></g></svg></div>' +
         '<div class="qb-info"><p class="qb-main"></p><p class="qb-sub dim"></p><div class="qb-acts"><button type="button" class="chip primary" data-compass>تشغيل البوصلة</button><button type="button" class="chip" data-geo>استخدم موقعي</button></div><p class="qb-note dim" aria-live="polite"></p></div></div>';
       times.parentNode.insertBefore(card, times.nextSibling);
       $("[data-compass]", card).onclick = compass;
@@ -854,7 +855,7 @@
     function rotate() {
       if (!card) return;
       var rose = $(".qb-rose", card), needle = $(".qb-needle", card), h = heading == null ? 0 : heading;
-      rose.setAttribute("transform", "rotate(" + (-h) + " 100 100)");
+      card.querySelectorAll(".qb-rose").forEach(function (g) { g.setAttribute("transform", "rotate(" + (-h) + " 100 100)"); });
       needle.setAttribute("transform", "rotate(" + ((bearing == null ? 0 : bearing) - h) + " 100 100)");
       needle.style.opacity = bearing == null ? ".25" : "1";
       if (heading != null && bearing != null) {
