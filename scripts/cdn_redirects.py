@@ -61,3 +61,24 @@ for slug, lst in sorted(by.items()):
 json.dump({"count": len(rows), "bad": bad, "rows": rows, "catalog_error": names.get("_error")}, open(OUT / "cdn.json", "w"), ensure_ascii=False, indent=1)
 print("links", len(rows), "not ok", len(bad))
 for b in bad: print(b["verdict"], b["url"], "->", b["final"], b["folder_name"], "| expected", b["slug_main_name"], "|", len(b["pages"]), "pages")
+
+# Reciter hubs play base + NNN.mp3 for all 114 surahs (seo-core.js recAll). For every base, list the surahs whose
+# address ends in the base's own recording, so the player can skip the rest instead of playing another reciter.
+BASE_RX = re.compile(r'data-server="(https://cdn\.mp3quran\.net/audio/[a-z0-9-]+/r\d+/)"')
+bases = set()
+for p in ROOT.rglob("index.html"):
+    if any(x in p.parts for x in (".git", "out")): continue
+    bases.update(BASE_RX.findall(p.read_text(encoding="utf-8", errors="ignore")))
+jobs = [(b, n) for b in sorted(bases) for n in range(1, 115)]
+def fin(job):
+    b, n = job; u, f, s = final(b + "%03d.mp3" % n); return b, n, f, s
+with cf.ThreadPoolExecutor(16) as ex:
+    out = list(ex.map(fin, jobs))
+have, other = collections.defaultdict(list), collections.defaultdict(list)
+for b, n, f, s in out:
+    own = b.split("/")[4]
+    if f and f.split("/")[4] == own and f.split("/")[5] == b.split("/")[5]: have[b].append(n)
+    else: other[b].append([n, f, str(s)])
+json.dump({"have": {b: sorted(v) for b, v in have.items()}, "other": other, "bases": sorted(bases)}, open(OUT / "cdn-bases.json", "w"), ensure_ascii=False, indent=0)
+print("bases", len(bases), "surah links", len(out))
+for b in sorted(bases): print(b, "own", len(have[b]), "elsewhere", len(other[b]))
