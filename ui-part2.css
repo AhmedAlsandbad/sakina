@@ -4843,3 +4843,15 @@ html body #v-adhkar>#seasonCard+.adh-disclosure{margin-top:0!important}
 html body #v-radio>#hero{margin-top:32px!important}
 html body #v-radio #hero::after{top:-22px!important;height:26px!important}
 html body #hero .radio-front::before{width:18px!important;height:18px!important;top:-40px!important}
+/* review finding 5 (Dec 27): on a short phone screen the sky band above the times gives way first, so the prayer names
+   and times stay above the bottom bar in every state; the strip itself is unchanged */
+@media (max-width:760px){html body .scene .scene-acts{margin-bottom:clamp(104px,min(32vw,100svh - 590px),144px)!important}}
+/* review finding 46 (Dec 27): the bottom bar on the app tabs is solid too, as on the inner pages since row 23 */
+html body .tabs-bottom{background:var(--panel)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 -1px 0 var(--rule),0 -8px 24px -16px rgba(0,0,0,.35)}
+/* review finding 7 (Dec 27): the questions box at the end of the morning and evening adhkar pages takes the article's look */
+html body main.seo>.box.faq-visible{margin:16px 0 0;padding:16px;border:1px solid var(--rule);border-radius:16px;background:var(--panel)}
+html body main.seo>.box.faq-visible>h2{margin:0 0 8px;font:600 1.25rem/1.5 var(--f-display2)}
+html body main.seo>.box.faq-visible>h3{margin:16px 0 4px;font-size:1rem}
+html body main.seo>.box.faq-visible>p{margin:0;line-height:1.9}
+html body main.seo>.box.faq-visible>.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+html body main.seo>.box.faq-visible>.links>a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:999px;text-decoration:none}
