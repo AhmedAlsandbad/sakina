@@ -29,7 +29,7 @@
   var reduce = function () { return document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches; };
   var vi = Math.max(0, VOICES.findIndex(function (v) { return v.id === store.get("surahVoice", "husary"); }));
   var audio = new Audio(); audio.preload = "none";
-  var timings = null, cur = 0, startAt = 1, token = 0, userScrolled = 0;
+  var timings = null, cur = 0, startAt = 1, token = 0, userScrolled = 0, want = false, retries = 0, retryT = null, stallT = null, resumePos = 0;
   /* Madina page of each ayah, from the page marks the generator put in the text. */
   var pageOf = (function () { var m = {}, pg = 0; Array.prototype.forEach.call(page.querySelectorAll(".pg-mark, .ayah[id^='ayah-']"), function (el) {
     if (el.classList.contains("pg-mark")) pg = +String((el.querySelector("b") || el).textContent).replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }) || pg;
@@ -57,6 +57,8 @@
     menu.querySelectorAll("[data-v]").forEach(function (b) { b.setAttribute("aria-checked", String(+b.dataset.v === vi)); });
   }
   function paintWhere() {
+    if (retries && want) { bar.querySelector(".sl-where").textContent = L("انقطع البث، جارٍ إعادة الاتصال (" + ard(retries) + ")… · ", "Connection lost, reconnecting (" + retries + ")… · ");
+      bar.querySelector(".sl-pp").classList.toggle("paused", audio.paused); return; }
     bar.querySelector(".sl-where").textContent = timings ? L("يُسمع من الآية ", "Ayah ") + ard(cur || startAt) + " · " : L("السورة كاملة · ", "Whole surah · ");
     bar.querySelector(".sl-pp").classList.toggle("paused", audio.paused);
     document.documentElement.classList.toggle("sl-paused", audio.paused);
@@ -105,7 +107,7 @@
     return a > 0 ? a : (a === 0 ? 1 : 0);
   }
   function start(a, keepVoice) {
-    var my = ++token, v = VOICES[vi];
+    var my = ++token, v = VOICES[vi]; want = true; retries = 0; resumePos = 0; clearTimeout(retryT); retryT = null;
     startAt = a || 1; timings = null;
     document.querySelectorAll("audio").forEach(function (x) { if (x !== audio && !x.paused) x.pause(); });
     if (window.sakinaMiniPause) try { window.sakinaMiniPause(); } catch (e) {}
@@ -118,7 +120,7 @@
       var seek = 0;
       if (timings && startAt > 1) { var row = timings.find(function (r) { return r[0] === startAt; }); if (row) seek = row[1] / 1000; }
       try { audio.currentTime = seek; } catch (e) {}
-      audio.play().catch(function () { paintWhere(); });
+      audio.play().catch(function (e) { if (e && e.name === "NotAllowedError") { want = false; paintWhere(); } else fail(); });
     };
     fetchTimings(v.code).then(function (t) {
       if (my !== token) return; timings = t;
@@ -127,7 +129,29 @@
     if (window.sakinaTrack) window.sakinaTrack("surah_listen", { surah: n, ayah: startAt, voice: v.id });
     if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title: (document.querySelector(".surah-banner b") || {}).textContent || "", artist: v.name, album: "سكينة" }); } catch (e) {}
   }
+  /* Dec 27: a dropped recitation reconnects at the second it dropped. */
+  function fail() {
+    if (!want || bar.hidden || retryT) return;
+    if (!navigator.onLine) { paintWhere(); return; }
+    if (retries >= 10) { want = false; retries = 0;
+      bar.querySelector(".sl-where").textContent = L("هذه التلاوة غير متاحة الآن · ", "Not available now · "); return; }
+    retries++;
+    if (audio.currentTime > 0) resumePos = audio.currentTime;
+    paintWhere();
+    var my = token;
+    retryT = setTimeout(function () {
+      retryT = null; if (!want || my !== token) return;
+      audio.load();
+      if (resumePos > 0) audio.addEventListener("loadedmetadata", function () {
+        if (audio.duration > resumePos + 5) { try { audio.currentTime = resumePos; } catch (e) {} } }, { once: true });
+      armStall();
+      audio.play().catch(function (e) { if (e && e.name === "NotAllowedError") { want = false; paintWhere(); } else fail(); });
+    }, Math.min(30000, 900 * Math.pow(2, Math.min(retries - 1, 5))) + Math.random() * 400);
+  }
+  function armStall() { clearTimeout(stallT); stallT = setTimeout(function () {
+    if (want && (audio.paused || audio.readyState < 3)) fail(); }, 15000); }
   function stop() {
+    want = false; retries = 0; clearTimeout(retryT); retryT = null; clearTimeout(stallT);
     token++; audio.pause(); bar.hidden = true; prog.hidden = true; menu.hidden = true;
     var old = cur && document.getElementById("ayah-" + cur); if (old) old.classList.remove("is-playing"); cur = 0;
     document.documentElement.classList.remove("surah-listening");
@@ -141,13 +165,26 @@
   });
   ["play", "pause"].forEach(function (ev) { audio.addEventListener(ev, paintWhere); });
   audio.addEventListener("ended", function () { mark(0); paintWhere(); });
-  audio.addEventListener("error", function () { if (bar.hidden) return; bar.querySelector(".sl-where").textContent = L("هذه التلاوة غير متاحة الآن · ", "Not available now · "); });
-  document.addEventListener("play", function (e) { if (e.target !== audio && e.target.tagName === "AUDIO" && !audio.paused) audio.pause(); }, true);
+  audio.addEventListener("error", function () { if (!bar.hidden) fail(); });
+  audio.addEventListener("playing", function () { retries = 0; clearTimeout(stallT); paintWhere(); });
+  audio.addEventListener("waiting", function () { if (want) armStall(); });
+  audio.addEventListener("stalled", function () { if (want) armStall(); });
+  var wdTime = 0, wdAt = Date.now();
+  setInterval(function () {
+    if (!want || retryT || bar.hidden) { wdTime = audio.currentTime; wdAt = Date.now(); return; }
+    if (Math.abs(audio.currentTime - wdTime) > 0.1) { wdTime = audio.currentTime; wdAt = Date.now(); return; }
+    if (!audio.paused && Date.now() - wdAt > 20000) { wdAt = Date.now(); fail(); }
+  }, 2000);
+  window.addEventListener("online", function () { if (want && audio.paused && !retryT) { retries = 0; fail(); } });
+  document.addEventListener("play", function (e) { if (e.target !== audio && e.target.tagName === "AUDIO" && want) { want = false; clearTimeout(retryT); retryT = null; audio.pause(); paintWhere(); } }, true);
   addEventListener("wheel", function () { userScrolled = Date.now(); }, { passive: true });
   addEventListener("touchmove", function () { userScrolled = Date.now(); }, { passive: true });
   addEventListener("resize", placeBar); addEventListener("scroll", function () { if (!bar.hidden) placeBar(); }, { passive: true });
   bar.addEventListener("click", function (e) {
-    if (e.target.closest(".sl-pp")) { if (audio.paused) audio.play().catch(function () {}); else audio.pause(); return; }
+    if (e.target.closest(".sl-pp")) {
+      if (want) { want = false; retries = 0; clearTimeout(retryT); retryT = null; clearTimeout(stallT); audio.pause(); paintWhere(); }
+      else { want = true; audio.play().catch(function () { fail(); }); }
+      return; }
     if (e.target.closest(".sl-x")) { stop(); return; }
     if (e.target.closest(".sl-voice")) { menu.hidden = !menu.hidden; bar.querySelector(".sl-voice").setAttribute("aria-expanded", String(!menu.hidden)); return; }
     var vb = e.target.closest("[data-v]");
