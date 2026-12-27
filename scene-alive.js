@@ -182,6 +182,7 @@
     var g = document.createElementNS(NS, "radialGradient"); g.setAttribute("id", "scSunG");
     [["0", ".95"], [".38", ".45"], [".7", ".14"], ["1", "0"]].forEach(function (q) { var st = document.createElementNS(NS, "stop"); st.setAttribute("offset", q[0]); st.setAttribute("stop-color", "var(--sun)"); st.setAttribute("style", "stop-color:var(--sun)"); st.setAttribute("stop-opacity", q[1]); g.appendChild(st); });
     defs.appendChild(g); gl.setAttribute("r", "46"); gl.setAttribute("fill", "url(#scSunG)"); gl.classList.add("sun-glow2"); })();
+  var SLOTS = null;
   var PAL = {
     night: ["#0c1730", "#1b2c52", "#384870", "#f3e6c4", "#1c2745", "#141c34", "#0b1122", 1, .07, 0],
     fajr: ["#26345a", "#7b6f9a", "#f0b98a", "#ffd9a8", "#4a4f6e", "#343a58", "#1f2440", .35, .35, .7],
@@ -664,24 +665,28 @@
        visitor sees the plain green tree. The flower of today opens softly once (still with reduced motion). */
     var fw = "", days = (function () { var d = read("qdays"); return Array.isArray(d) ? d : []; })(), nF = Math.min(days.length, 42);
     if (nF) {
-      /* fixed slots: each day's flower has a place given in the crown's own terms (which lobe, which way, how far out), so
-         the same day keeps the same spot on every visit and the flowers grow with the crown on every screen */
-      var fs = 7, frnd = function () { fs = (fs * 9301 + 49297) % 233280; return fs / 233280; };
-      var wts = lobes.map(function (q) { return q[2] * q[3]; }), tot = wts.reduce(function (a, b) { return a + b; }, 0);
-      var placed = [], today = new Date(), tk = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
-      var dmin = Math.max(3.6, Math.min(9, Math.sqrt(LB.reduce(function (a, l) { return a + l[2] * l[3]; }, 0) * 1.6 / nF))), fsz = Math.max(4.4, Math.min(7.2, dmin * .95));
-      for (var k2 = 0; k2 < 900 && placed.length < nF; k2++) {
-        var pick = frnd() * tot, li = 0; while (li < LB.length - 1 && pick > wts[li]) { pick -= wts[li]; li++; }
-        var a = frnd() * Math.PI * 2, rr = Math.sqrt(frnd()) * .9, l = LB[li], fx3 = l[0] + Math.cos(a) * l[2] * rr, fy3 = l[1] + Math.sin(a) * l[3] * rr;
-        if (fx3 > CR - 6 || fx3 < 4) continue;
-        if (Math.hypot(fx3 - owx, fy3 - (owy - 16)) < 22) continue;
-        if (fy3 > by - 6 && fy3 < by + 10 && fx3 > tx) continue;
-        if (placed.some(function (q) { return Math.hypot(q[0] - fx3, q[1] - fy3) < dmin; })) continue;
-        placed.push([fx3, fy3]);
+      /* each slot is a point in the crown's own unit box (made once, the same on every screen and visit), so day 1 sits in
+         the same spot whatever the crown's size; the flower grows and shrinks with the crown */
+      if (!SLOTS) {
+        SLOTS = [];
+        var fs = 7, frnd = function () { fs = (fs * 9301 + 49297) % 233280; return fs / 233280; };
+        var wts = lobes.map(function (q) { return q[2] * q[3]; }), tot = wts.reduce(function (a, b) { return a + b; }, 0);
+        for (var k2 = 0; k2 < 4000 && SLOTS.length < 42; k2++) {
+          var pick = frnd() * tot, li = 0; while (li < lobes.length - 1 && pick > wts[li]) { pick -= wts[li]; li++; }
+          var a = frnd() * Math.PI * 2, rr = Math.sqrt(frnd()) * .86, l = lobes[li], u = l[0] + Math.cos(a) * l[2] * rr, v = l[1] + Math.sin(a) * l[3] * rr;
+          if (u < .04 || u > .97 || v < .02 || v > .98) continue;
+          if (SLOTS.some(function (q) { return Math.hypot(q[0] - u, q[1] - v) < .12; })) continue;
+          SLOTS.push([u, v]);
+        }
       }
-      placed.forEach(function (q, i) {
+      var today = new Date(), tk = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
+      var fsz = Math.max(4.4, Math.min(7.6, Wc * .06));
+      SLOTS.slice(0, nF).forEach(function (q, i) {
+        var fx3 = Math.min(CR - 5, cx0 + Wc * q[0]), fy3 = CT + Hc * q[1], ox = fx3 - owx, oy = fy3 - (owy - 16), od = Math.hypot(ox, oy);
+        /* the owl stays clear: a flower that would sit on it moves out to the owl's edge */
+        if (od < 20) { var f2 = 20 / Math.max(od, .5); fx3 = owx + (od < .5 ? 0 : ox * f2); fy3 = owy - 16 + (od < .5 ? -20 : oy * f2); }
         var newest = i === nF - 1 && days[days.length - 1] === tk;
-        fw += '<use href="#lnFlw" class="tf tf' + (i % 3) + (newest ? " tf-new" : "") + '" x="' + r1(q[0] - fsz / 2) + '" y="' + r1(q[1] - fsz / 2) + '" width="' + r1(fsz) + '" height="' + r1(fsz) + '"/>';
+        fw += '<use href="#lnFlw" class="tf tf' + (i % 3) + (newest ? " tf-new" : "") + '" x="' + r1(fx3 - fsz / 2) + '" y="' + r1(fy3 - fsz / 2) + '" width="' + r1(fsz) + '" height="' + r1(fsz) + '"/>';
       });
     }
     tree.push('<g class="ln-crown"><g class="ln-c1">' + cg[0] + '</g><g class="ln-c3">' + cg[2] + '</g><g class="ln-c2">' + cg[1] + "</g>" + '<g class="ln-hls">' + hl + "</g>" + (fw ? '<g class="ln-tflowers">' + fw + "</g>" : "") + "</g>");
