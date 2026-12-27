@@ -12,9 +12,9 @@ d.push(t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.g
 res = {"_bad": []}
 with sync_playwright() as p:
     b = p.chromium.launch()
-    for n in (0, 1, 6, 20, 120):
+    for n in (0, 1, 4, 6, 20, 120):
         for w, h, th, t in ((393, 693, "light", "10:10"), (393, 693, "dark", "21:30"), (1280, 800, "light", "10:10")):
-            if n in (1, 6) and w == 1280: continue
+            if n in (1, 4, 6) and w == 1280: continue
             places = []
             for visit in (0, 1):
                 mobile = w < 1000
@@ -27,7 +27,8 @@ with sync_playwright() as p:
                     r = pg.evaluate("""() => { const f = [...document.querySelectorAll('.sc-land .ln-tflowers use')], o = document.querySelector('.sc-land .ln-owl');
                       const ob = o ? o.getBoundingClientRect() : null;
                       const cb = document.querySelector('.sc-land .ln-crown').getBBox();
-                      return { n: f.length, xy: f.map(e => [((+e.getAttribute('x') - cb.x) / cb.width).toFixed(2), ((+e.getAttribute('y') - cb.y) / cb.height).toFixed(2)].join(',')), onOwl: ob ? f.filter(e => { const r = e.getBoundingClientRect(); return r.left < ob.right - 4 && r.right > ob.left + 4 && r.top < ob.bottom - 4 && r.bottom > ob.top + 4; }).length : 0,
+                      const vw = innerWidth, off = f.filter(e => { const r = e.getBoundingClientRect(); return r.left < 2 || r.right > vw - 2 || r.top < 0; }).length;
+                      return { n: f.length, off, xy: f.map(e => [((+e.getAttribute('x') - cb.x) / cb.width).toFixed(2), ((+e.getAttribute('y') - cb.y) / cb.height).toFixed(2)].join(',')), onOwl: ob ? f.filter(e => { const r = e.getBoundingClientRect(); return r.left < ob.right - 4 && r.right > ob.left + 4 && r.top < ob.bottom - 4 && r.bottom > ob.top + 4; }).length : 0,
                         line: (document.querySelector('.qdays-card .qd-tree') || {}).textContent || null } }""")
                     places.append(r["xy"])
                     if visit == 0:
@@ -36,6 +37,7 @@ with sync_playwright() as p:
                         want = min(n, 42)
                         if r["n"] != want: res["_bad"].append(f"{key} flowers {r['n']} want {want}")
                         if r["onOwl"]: res["_bad"].append(f"{key} {r['onOwl']} flowers on the owl")
+                        if r.get("off"): res["_bad"].append(f"{key} {r['off']} flowers past the screen's edge")
                 except Exception as e: res[key] = {"error": str(e)[:200]}; res["_bad"].append(key + " error")
                 ctx.close()
             if len(places) == 2 and len(places[0]) == len(places[1]):
