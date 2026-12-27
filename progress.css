@@ -36,3 +36,5 @@
 .prog-listen .prog-play{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--gold);font-size:.7rem}
 .prog-more>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--gold);font-weight:600}
 @media (max-width:480px){.prog-listen li{flex-direction:row}}
+.prog-listen{justify-items:stretch}
+.prog-listen li,.prog-listen .prog-go{width:100%;box-sizing:border-box}

@@ -2597,6 +2597,7 @@ $("#qRead").onclick = async () => {
   renderMushaf();
 };
 async function loadReading() {
+  { const pv = $("#readingPrev"), nx = $("#readingNext"), v0 = +readingSelect.value || 1; if (pv) pv.disabled = v0 <= 1; if (nx) nx.disabled = v0 >= 114; } /* finding 22 */
   const n = +readingSelect.value, request = ++readingRequest; if (!n) return;
   store.set("readingSurah", n);
   pageHost.textContent = "جارٍ تحديد صفحة السورة…";
@@ -3705,8 +3706,8 @@ window.sakinaApp = {
    browser is idle, not on the critical path; any other view, or leaving home, loads them at once. */
 { let toolsOn = false;
   const loadTools = () => { if (toolsOn) return; toolsOn = true;
-    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=6788ab08"; document.head.appendChild(l);
-    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=e5b87f93"; t.async = true; document.head.appendChild(t); };
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=2c116ef8"; document.head.appendChild(l);
+    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=ac745ad2"; t.async = true; document.head.appendChild(t); };
   const onHome = !location.hash || location.hash === "#radio";
   if (!onHome) loadTools();
   else { (window.requestIdleCallback || (f => setTimeout(f, 2500)))(loadTools, { timeout: 4000 });

@@ -981,12 +981,16 @@ def build_radio(ctx: Ctx) -> list[dict]:
         player = audio(src) if not re.search(r"\.m3u8(\?|$)", src) else (
             f'<div class="grid"><div class="card station-card"><a href="/en/radio/"><b>{esc(st["name"])}</b><small>{esc(st["summary"])}</small></a>'
             f'<button class="station-play" type="button" data-play-stream="{esc(src)}" aria-pressed="false" aria-label="Play {esc(st["name"])}">{PLAY_SVG}</button></div></div>')
-        body = (f'<div class="box"><h2>Listen live to {esc(st["name"])}</h2>{player}<p class="note">If the stream stops for a '
+        # design review finding 25: Cairo and Riyadh publish a schedule, so their pages show what is on air now
+        air = f'<p class="st-air" data-air="{slug}" hidden></p>' if slug in ("cairo", "riyadh") else ""
+        body = (f'<div class="box"><h2>Listen live to {esc(st["name"])}</h2>{player}{air}<p class="note">If the stream stops for a '
                 'moment, press play again after a few seconds: it is a live source.</p></div>' + fm
                 + f'<section class="box"><h2>What you hear</h2><p>{esc(st["about"])}</p></section>'
                 '<section class="box"><h2>Questions</h2><h3>Is it a live broadcast?</h3><p>Yes, the player on '
                 'this page uses the station\'s live stream link.</p><h3>Is there a fixed daily schedule?</h3>'
-                '<p>The programme changes from day to day, so this page does not show fixed times.</p>'
+                + ('<p>The programme changes from day to day, so instead of fixed times this page shows what is on air '
+                   'now from the station\'s official schedule.</p>' if air else
+                   '<p>The programme changes from day to day, so this page does not show fixed times.</p>') +
                 '<h3>Does the radio slow down the page?</h3><p>No. Nothing is loaded in advance; the stream only '
                 'connects when you press play.</p></section>')
         others = [(f"/en/radio/{o}/", ctx.en["radio"][o]["short"]) for o in RADIO_ORDER if o != slug][:3]

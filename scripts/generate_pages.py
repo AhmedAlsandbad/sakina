@@ -437,6 +437,37 @@ def add_quran_find(main_html: str, path: str, en: bool) -> str:
     return main_html.replace("<section><h2>", QURAN_FIND[en] + "<section><h2>", 1)
 
 
+REC_PAGES_RE = re.compile(r'<p class="muted" data-reciter-pages>([^<]*)((?:<a href="[^"]+">[^<]*</a>(?: · )?)+)</p>')
+REC_TOP = ["abdulbasit-abdulsamad", "mahmoud-khalil-al-husary", "muhammad-siddiq-al-minshawi", "mishary-rashid-alafasy", "maher-al-muaiqly",
+           "abdulrahman-al-sudais", "saud-al-shuraim", "saad-al-ghamdi", "yasser-al-dosari", "ahmad-al-ajmi"]
+
+
+def reciter_chips(main_html: str, en: bool) -> str:
+    """Design review finding 24: the surah page's reciter links are six chips, then «كل القرّاء» opens the rest
+    (every link stays in the page)."""
+    def sub(m):
+        links = re.findall(r'<a href="([^"]+)">([^<]*)</a>', m.group(2))
+        def rank(l):
+            slug = l[0].strip("/").split("/")[-2] if l[0].count("/") > 3 else ""
+            return REC_TOP.index(slug) if slug in REC_TOP else len(REC_TOP)
+        links = sorted(links, key=rank)
+        chip = lambda l: f'<a class="chip" href="{l[0]}">{l[1]}</a>'
+        top, rest = links[:6], links[6:]
+        out = f'<div class="rec-links" data-reciter-pages><p class="muted">{m.group(1).strip().rstrip(":")}:</p><div class="rec-chips">' + "".join(map(chip, top)) + "</div>"
+        if rest:
+            lbl = f"All reciters ({len(links)})" if en else f"كل القرّاء ({ar_num(len(links))})"
+            out += f'<details class="rec-more"><summary>{lbl}</summary><div class="rec-chips">' + "".join(map(chip, rest)) + "</div></details>"
+        return out + "</div>"
+    main_html = REC_PAGES_RE.sub(sub, main_html, count=1)
+    # one card in the «أشهر القراء» list was written as a sentence; it reads as the name, like the others
+    i = main_html.find('<section class="box" id="listen">')
+    if i >= 0:
+        j = main_html.find("</section>", i)
+        part = re.sub(r'<b>(?:سورة [^<]*? بصوت|Surah [^<]*? by) ([^<]+)</b>', r'<b>\1</b>', main_html[i:j])
+        main_html = main_html[:i] + part + main_html[j:]
+    return main_html
+
+
 def add_surah_find(main_html: str, path: str, en: bool) -> str:
     """Search box above the surah index grid (filtered in seo-core.js)."""
     if path not in ("surahs", "en/surahs") or '<div class="grid">' not in main_html:
@@ -1063,6 +1094,7 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
         main_html = REC_SRC_RE.sub(lambda m: m.group(2) + m.group(1) + m.group(3), main_html, count=1)
         main_html = add_surah_cta(main_html, page["path"], en)
         main_html = add_surah_find(main_html, page["path"], en)
+        main_html = reciter_chips(main_html, en)
         main_html = add_quran_find(main_html, page["path"], en)
         main_html = fix_reciter_count(main_html, en)
         icon = (f'<button type="button" class="seo-share-ic" data-share aria-label="{"Share this page" if en else "مشاركة الصفحة"}">{SHARE_ICON}</button>')

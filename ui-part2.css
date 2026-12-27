@@ -5104,3 +5104,15 @@ html body #allRecs small{margin-inline-start:auto}
 html body #radList .rows{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
 /* (finding 19) */
 html body #qReciter #moshafChips>.chip small{margin-inline-start:6px;opacity:.7;font-size:.78em}
+/* Dec 27 (design review finding 22): previous surah, the surah list and next surah are one joined control; the reciter
+   count belongs to listening, so it hides on the reading tab */
+html body #v-quran.q-reading #recCount{display:none!important}
+html body #qReading .reading-controls{grid-template-columns:44px minmax(0,1fr) 44px auto!important;column-gap:0!important}
+@media (min-width:700px){html body #qReading .reading-controls{grid-template-columns:44px minmax(0,320px) 44px minmax(0,1fr)!important}}
+html body #qReading .reading-controls #readingPrev{grid-column:1!important;border-start-end-radius:0!important;border-end-end-radius:0!important;border-inline-end:0!important}
+html body #qReading .reading-controls #readingSurah{grid-column:2!important;border-radius:0!important;border-inline:1px solid var(--rule)!important;text-align:center;text-align-last:center}
+html body #qReading .reading-controls #readingNext{grid-column:3!important;border-start-start-radius:0!important;border-end-start-radius:0!important;border-inline-start:0!important}
+html body #qReading .reading-controls #readFocus{grid-column:4!important;margin-inline-start:8px}
+html body #qReading .reading-controls :is(#readingPrev,#readingNext):disabled{opacity:.4}
+/* Dec 27 (design review finding 49): the tafsir sheet closes with ×, like the other mushaf sheets */
+html body #tafsirClose{width:44px;min-width:44px;height:44px;padding:0!important;border-radius:50%!important;display:inline-grid;place-items:center}

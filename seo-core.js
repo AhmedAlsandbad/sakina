@@ -408,6 +408,28 @@
     if ("MutationObserver" in window) { let q = 0; new MutationObserver(() => { if (q) return; q = setTimeout(() => { q = 0; all(); }, 250); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "data-active-view"] }); }
   })();
 
+  /* Dec 27 (design review finding 25): a station page shows what is on air now from the station's own published
+     schedule, the same line the app shows; with nothing on air in the list the line stays hidden */
+  (function () {
+    var els = document.querySelectorAll("[data-air]"); if (!els.length) return;
+    var en = (document.documentElement.lang || "").indexOf("en") === 0;
+    var hm = function (sec) { try { return new Date(sec * 1000).toLocaleTimeString(en ? "en-GB" : "ar-EG", { hour: "numeric", minute: "2-digit" }); } catch (e) { return ""; } };
+    var paint = function (all) {
+      var t = Date.now() / 1000;
+      els.forEach(function (el) {
+        var l = all && all[el.dataset.air], now = null, next = null;
+        (l || []).forEach(function (x) { if (/^(ربط|انفصال الموجات|التقاء الموجات|الموجات)/.test(x.t)) return; if (x.s <= t && t < x.e) now = x; else if (x.s > t && (!next || x.s < next.s)) next = x; });
+        if (!now && !next) { el.hidden = true; return; }
+        el.textContent = "";
+        var b = document.createElement("b"); b.textContent = now ? (en ? "On air now: " : "على الهواء الآن: ") : (en ? "Next: " : "التالي: ");
+        el.appendChild(b);
+        el.appendChild(document.createTextNode(now ? now.t + (en ? ", until " : "، حتى ") + hm(now.e) : next.t + (en ? " at " : " الساعة ") + hm(next.s)));
+        el.hidden = false;
+      });
+    };
+    var load = function () { fetch("/data/schedules.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.stations) { paint(j.stations); window.__skAir = j.stations; } }).catch(function () {}); };
+    load(); setInterval(function () { if (window.__skAir) paint(window.__skAir); }, 60000); setInterval(load, 30 * 60000);
+  })();
   document.querySelectorAll("[data-share], [data-copy-link], [data-share-whatsapp]").forEach(btn => {
     btn.addEventListener("click", async () => {
       const url = shareUrl();

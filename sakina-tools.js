@@ -407,7 +407,7 @@
         var r = h.row, li = html("li", "qs-item");
         li.dataset.s = r.s; li.dataset.a = r.a;
         li.innerHTML = '<div class="qs-ref">سورة ' + esc(surahName(data, r.s)) + ' · الآية ' + ard(r.a) + '</div><p class="qs-text">' + highlight(r.txt, h.spans) + '</p>' +
-          '<div class="qs-acts"><button type="button" class="chip" data-act="listen">استمع</button><button type="button" class="chip" data-act="mushaf">في المصحف</button><button type="button" class="chip" data-act="memo">كرّر للحفظ</button><button type="button" class="chip" data-act="share">صورة للمشاركة</button></div>';
+          '<div class="qs-acts"><button type="button" class="chip" data-act="listen">استمع</button><button type="button" class="chip" data-act="mushaf">في المصحف</button><button type="button" class="chip qs-more" data-act="more" aria-expanded="false" aria-label="خيارات أكثر للآية">⋯</button><span class="qs-extra" hidden><button type="button" class="chip" data-act="memo">كرّر للحفظ</button><button type="button" class="chip" data-act="share">صورة للمشاركة</button></span></div>';
         frag.appendChild(li);
       });
       shown = Math.min(hits.length, shown + n);
@@ -418,6 +418,8 @@
     function act(e) {
       var b = e.target.closest("[data-act]"); if (!b) return;
       var li = b.closest(".qs-item"), s = +li.dataset.s, a = +li.dataset.a;
+      /* design review finding 23: «استمع» and «في المصحف» show; the rest waits under «⋯» */
+      if (b.dataset.act === "more") { var x = li.querySelector(".qs-extra"), open = x.hidden; x.hidden = !open; b.setAttribute("aria-expanded", String(open)); if (open) b.hidden = true; return; }
       ayahAction(b.dataset.act, s, a);
     }
     return { mount: mount };
