@@ -176,13 +176,11 @@
    "slug": "hazza-al-balushi",
    "name": "هزاع البلوشي",
    "surah_pages": [
-    "al-baqarah",
     "al-kahf",
     "al-mulk",
     "ya-sin"
    ],
    "audio": {
-    "al-baqarah": "https://cdn.mp3quran.net/audio/hazza-balushi/r1/002.mp3",
     "al-kahf": "https://cdn.mp3quran.net/audio/hazza-balushi/r1/018.mp3",
     "al-mulk": "https://cdn.mp3quran.net/audio/hazza-balushi/r1/067.mp3",
     "ya-sin": "https://cdn.mp3quran.net/audio/hazza-balushi/r1/036.mp3"
@@ -626,14 +624,12 @@
    "surah_pages": [
     "al-baqarah",
     "maryam",
-    "al-mulk",
-    "ya-sin"
+    "al-mulk"
    ],
    "audio": {
     "al-baqarah": "https://cdn.mp3quran.net/audio/shaban-sayyad/r1/002.mp3",
     "maryam": "https://cdn.mp3quran.net/audio/shaban-sayyad/r1/019.mp3",
-    "al-mulk": "https://cdn.mp3quran.net/audio/shaban-sayyad/r1/067.mp3",
-    "ya-sin": "https://cdn.mp3quran.net/audio/shaban-sayyad/r1/036.mp3"
+    "al-mulk": "https://cdn.mp3quran.net/audio/shaban-sayyad/r1/067.mp3"
    }
   },
   {

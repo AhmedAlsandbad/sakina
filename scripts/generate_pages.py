@@ -1354,6 +1354,25 @@ def validate_en(en: list[dict], data: dict) -> list[str]:
     return errors
 
 
+# Row 72: cdn addresses that redirect to a different reciter. Checked with scripts/cdn_redirects.py.
+WRONG_AUDIO = ("https://cdn.mp3quran.net/audio/hazza-balushi/r1/002.mp3",
+               "https://cdn.mp3quran.net/audio/shaban-sayyad/r1/036.mp3")
+WITHDRAWN = (("reciters/hazza-al-balushi/al-baqarah", "hazza-al-balushi", "هزاع البلوشي", "Hazza Al-Balushi"),
+             ("reciters/shaban-al-sayyad/ya-sin", "shaban-al-sayyad", "شعبان الصياد", "Shaban Al-Sayyad"))
+
+
+def withdrawn_stub(target: str, name: str, en: bool) -> str:
+    """A page that is no longer kept: not indexed, pointing to the reciter's own page."""
+    lang, d = ("en", "ltr") if en else ("ar", "rtl")
+    title = f"{name} | Sakina Quran" if en else f"{name} | سكينة قرآن"
+    text = (f'This recording is not available. <a href="{target}">Listen to {name}</a>.' if en
+            else f'التسجيل ده مش متاح. <a href="{target}">استمع للشيخ {name}</a>.')
+    return (f'<!doctype html>\n<html lang="{lang}" dir="{d}"><head><meta charset="utf-8"><title>{title}</title>'
+            f'<meta name="robots" content="noindex,follow"><link rel="canonical" href="{SITE}{target}">'
+            f'<meta http-equiv="refresh" content="0; url={target}"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            f'</head><body><p>{text}</p></body></html>\n')
+
+
 def main() -> int:
     check = "--check" in sys.argv
     data = json.loads((DATA / "pages.json").read_text(encoding="utf-8"))
@@ -1391,6 +1410,48 @@ def main() -> int:
             errors.append(f"{path}: fadl section repeated off the surah hub")
         if hub not in text:
             errors.append(f"{path}: surah hub link missing from intro")
+    # Row 72 (Dec 27): two cdn addresses redirected to another reciter's recording (Hazza Al-Balushi's Al-Baqarah and
+    # Shaban Al-Sayyad's Ya-Sin both ended at Muhammad Siddiq Al-Minshawi). No true recording is linked, so their pages
+    # are gone and the old addresses lead to the reciter's own page. The build fails if either address comes back.
+    for path, hub, ar_name, en_name in WITHDRAWN:
+        for en_side in (False, True):
+            pre = "en/" if en_side else ""
+            target = f"/{pre}reciters/{hub}/"
+            if f"{pre}{path}/index.html" in outputs:
+                errors.append(f"{pre}{path}: withdrawn page generated again")
+            outputs[f"{pre}{path}/index.html"] = withdrawn_stub(target, en_name if en_side else ar_name, en_side)
+    # Row 72: a reciter page's full-Quran list plays only the surahs that are that reciter's own recording.
+    have_map = json.loads((DATA / "cdn-surahs.json").read_text(encoding="utf-8"))["bases"]
+    for rel in list(outputs):
+        text = outputs[rel]
+        if 'rec-all" data-server="' not in text:
+            continue
+        def tag(m, rel=rel):
+            base = m.group(1)
+            if base not in have_map and "cdn.mp3quran.net/" not in base:
+                return m.group(0)  # a server folder answers a missing surah with an error, which the player skips
+            if base not in have_map:
+                errors.append(f"{rel}: full-Quran list {base} not scanned; run scripts/cdn_redirects.py and update scripts/data/cdn-surahs.json")
+                return m.group(0)
+            h = have_map[base]
+            return m.group(0) if h == "all" else m.group(0) + f' data-have="{",".join(map(str, h))}"'
+        text = re.sub(r'<section class="box rec-all" data-server="([^"]+)"', tag, text)
+        m = re.search(r'data-have="([^"]+)"', text)
+        if m:
+            have = set(map(int, m.group(1).split(",")))
+            text = re.sub(r'<button type="button" data-n="(\d+)">', lambda b: b.group(0) if int(b.group(1)) in have else
+                          f'<button type="button" data-n="{b.group(1)}" class="na" disabled>', text)
+            first = min(have)
+            if first != 1:
+                nm = next((x["name"] for x in registries["surahs"] if x["number"] == first), "")
+                en_nm = re.search(r'data-n="%d"[^>]*><span class="rec-n">[^<]*</span>([^<]+)</button>' % first, text)
+                text = text.replace("<span>شغّل من الفاتحة</span>", f"<span>شغّل من سورة {nm}</span>").replace(
+                    "<span>Play from Al-Fatiha</span>", f"<span>Play from {en_nm.group(1) if en_nm else nm}</span>")
+        outputs[rel] = text
+    for rel, text in outputs.items():
+        for bad_url in WRONG_AUDIO:
+            if bad_url in text:
+                errors.append(f"{rel}: audio address that plays another reciter: {bad_url}")
     for rel in ("index.html", "404.html"):
         outputs[rel] = sync_fonts(rel)
 
