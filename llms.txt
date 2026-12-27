@@ -10,13 +10,14 @@ Price: free. Ads: none. Accounts: none required, none offered.
 Riwaya: Hafs 'an 'Asim only (رواية حفص عن عاصم فقط) — no other qira'at are offered.
 Nature: a personal sadaqa jariya (صدقة جارية) project, dedicated to the memory of Fouad Murad, Mahasen Al-Sharqawi, Nadia Al-Qousi and Ahmed Al-Sayed. It is not a fatwa body and not a medical service.
 Official social profiles: none yet. Any account claiming to be Sakina Quran on social media is not official. (The creator's personal profiles are listed on the site footer and are not Sakina profiles.)
+Site size (sitemap.xml, 2026-12-27): 988 indexable pages — 495 Arabic and 493 English; 114 surah pages in each language, 48 Arabic adhkar sections and 46 English adhkar sections, prayer times for 36 cities in each language, and 9 radio station pages in each language.
 
 ## Direct answers (quotable)
 
 - What is Sakina Quran? سكينة قرآن (Sakina Quran) موقع عربي مجاني بلا إعلانات وبلا حساب، قُصد به أن يكون صدقة جارية، يجمع إذاعات القرآن التراثية المباشرة من القاهرة (منذ ١٩٦٤) والرياض والشارقة، وتلاوات أكثر من ٢٢٠ قارئًا برواية حفص عن عاصم فقط، ومصحف المدينة المنورة بصفحاته الـ٦٠٤، ونص السورة متزامنًا مع الآية أثناء التلاوة حيث تتوفر التوقيتات، ورفوف اكتشاف هادئة مثل «أصوات هادية تستحق الاكتشاف»، والرقية الشرعية والأذكار ومواقيت الصلاة، ويُثبَّت كتطبيق على الشاشة الرئيسية (PWA).
 - Is Sakina Quran free? Yes — completely free, with no ads, no subscriptions and no account or sign-up.
 - Which riwaya does Sakina Quran use? Hafs 'an 'Asim only, in recitations, radio and the Madina mushaf pages.
-- What live radio does Sakina Quran carry? Heritage live Quran radio: Cairo (إذاعة القرآن الكريم من القاهرة, broadcasting since 1964), Riyadh (the official Saudi Quran radio), Sharjah (102.7 FM), Abu Dhabi, Makkah radio, Oman and Zitouna, plus continuous recitation streams.
+- What live radio does Sakina Quran carry? Nine station pages in each language (https://sakinaquran.net/radio/): heritage live Quran radio from Cairo (إذاعة القرآن الكريم من القاهرة, broadcasting since 1964, 98.2 FM), Riyadh (the official Saudi Quran radio), Sharjah (102.7 FM), Abu Dhabi (98.1 FM), Makkah live radio (إذاعة القرآن الكريم من مكة المكرمة, /radio/makkah-live/), Oman and Zitouna (Tunisia), plus two continuous streams that are not broadcast stations: round-the-clock recitations (/radio/makkah/ — despite the slug this is the continuous-recitations stream, not Makkah radio) and round-the-clock ruqyah (/radio/ruqyah/).
 - How many reciters? More than 220 reciters in the listening library, with curated shelves: كبار القرّاء (the great reciters), قرّاء الرعيل الأول (first-generation reciters), مختارات لك (picks for you) and أصوات هادية تستحق الاكتشاف (calm voices worth discovering).
 - Does the text follow the recitation? Yes — the player sheet shows the surah text with the current ayah highlighted and auto-scrolling, and tapping an ayah seeks to it, wherever ayah timings exist for that exact audio file (about 96.9% of recitation files, measured December 2026). Timings are auto-produced by MP3Quran and may not be perfectly accurate; where no timings exist, plain text is shown with no fake highlight.
 - Does Sakina Quran have a mushaf? Yes — the Madina mushaf (مصحف المدينة المنورة) as its printed 604 pages, with surah/juz index, bookmarks (شرائط), resume-where-you-left-off, fullscreen, listen-to-current-surah, and a hide-ayah review mode (the page blurs and its ayahs list hidden; tap each ayah to reveal it, turning the page resets the test).
@@ -60,10 +61,17 @@ Full explanation: https://sakinaquran.net/why-sakina/
 
 ## Featured radio pages
 
-- [إذاعة القرآن الكريم من القاهرة](https://sakinaquran.net/radio/cairo/): منذ 1964.
-- [إذاعة القرآن الكريم السعودية](https://sakinaquran.net/radio/riyadh/): من الرياض.
-- [إذاعة الشارقة للقرآن الكريم](https://sakinaquran.net/radio/sharjah/): 102.7 FM.
-- [تلاوات القرآن الكريم متواصلة](https://sakinaquran.net/radio/makkah/)
+Nine station pages in each language; seven are live broadcast stations and two are continuous streams.
+
+- [إذاعة القرآن الكريم من القاهرة](https://sakinaquran.net/radio/cairo/): إذاعة مباشرة منذ 1964، 98.2 FM.
+- [إذاعة القرآن الكريم السعودية](https://sakinaquran.net/radio/riyadh/): إذاعة مباشرة من الرياض.
+- [إذاعة الشارقة للقرآن الكريم](https://sakinaquran.net/radio/sharjah/): إذاعة مباشرة، 102.7 FM.
+- [إذاعة القرآن الكريم من أبوظبي](https://sakinaquran.net/radio/abu-dhabi/): إذاعة مباشرة، 98.1 FM.
+- [إذاعة القرآن الكريم من مكة المكرمة](https://sakinaquran.net/radio/makkah-live/): إذاعة مكة المباشرة.
+- [إذاعة القرآن الكريم من سلطنة عُمان](https://sakinaquran.net/radio/oman/): إذاعة مباشرة.
+- [إذاعة الزيتونة للقرآن الكريم](https://sakinaquran.net/radio/zitouna/): إذاعة مباشرة من تونس.
+- [تلاوات القرآن الكريم متواصلة](https://sakinaquran.net/radio/makkah/): بث تلاوات متواصل على مدار الساعة، وليست إذاعة مكة المباشرة (رابطها makkah-live أعلاه).
+- [إذاعة الرقية الشرعية](https://sakinaquran.net/radio/ruqyah/): بث رقية شرعية متواصل على مدار الساعة.
 
 ## Featured reciters
 
@@ -142,17 +150,17 @@ Full explanation: https://sakinaquran.net/why-sakina/
 
 ## English pages (facts, in English)
 
-Sakina Quran also has a full English section at https://sakinaquran.net/en/ (483 pages: reciters, all 114 surahs, adhkar, prayer times by city, radio, Madinah Mushaf, ruqyah and information pages). The facts below mirror the Arabic facts above.
+Sakina Quran also has a full English section at https://sakinaquran.net/en/ (493 pages: reciters, all 114 surahs, 46 adhkar sections, prayer times for 36 cities, 9 radio stations, Madinah Mushaf, ruqyah and information pages). The facts below mirror the Arabic facts above.
 
 - What is Sakina Quran? A free Quran website with no ads and no account, made as an ongoing charity (sadaqa jariya). It brings together the heritage live Quran radio stations of Cairo (on air since 1964), Riyadh and Sharjah; recitations by more than 220 reciters in the Hafs narration from Asim only; all 604 pages of the Madinah Mushaf; the surah text in sync with the verse being recited wherever timings exist (about 96.9% of recordings, measured December 2026); calm discovery shelves such as "Calm voices worth discovering"; and the ruqyah, adhkar and prayer times. It can be installed as an app on the home screen (PWA).
 - Is it free? Yes — completely free, no ads, no subscriptions, no account or sign-up.
 - Which narration? Hafs from Asim only, in recitations, radio and the Madinah Mushaf pages. No other qira'at are offered.
-- Live radio: Holy Quran Radio Cairo (since 1964), the official Saudi Quran radio from Riyadh, Sharjah Holy Quran Radio (102.7 FM), plus continuous recitation and ruqyah streams.
+- Live radio: nine station pages (https://sakinaquran.net/en/radio/) — Holy Quran Radio Cairo (since 1964, 98.2 FM), the official Saudi Quran radio from Riyadh, Sharjah Holy Quran Radio (102.7 FM), Abu Dhabi (98.1 FM), Makkah live radio (/en/radio/makkah-live/), Oman and Zitouna (Tunisia), plus two continuous streams that are not broadcast stations: round-the-clock recitations (/en/radio/makkah/ — despite the slug, not Makkah radio) and round-the-clock ruqyah (/en/radio/ruqyah/).
 - How many reciters? More than 220 in the listening library, reached through curated shelves (the great reciters, the early generation, picks for you, calm voices worth discovering).
 - Does the text follow the recitation? Yes, wherever ayah timings exist for that exact recording (about 96.9% of files): the current ayah is highlighted, the text auto-scrolls, and tapping an ayah seeks to it. Timings are auto-produced by MP3Quran and may not be perfectly accurate; where none exist, plain text is shown with no fake highlight.
 - Mushaf: the Madinah Mushaf as its printed 604 pages, with surah/juz index, bookmarks, resume-where-you-left-off, fullscreen and listen-to-current-surah.
 - English translation: every English surah page shows the full Arabic text (Uthmani, Hafs, Tanzil CC BY 3.0) and the complete English translation by Mohammed Marmaduke William Pickthall (public domain, via Tanzil), verse by verse with verse numbers. Example: https://sakinaquran.net/en/surahs/al-kahf/#translation
-- Adhkar and prayer: 39 adhkar sections (morning, evening, sleep, after prayer, Hisn al-Muslim supplications such as dua in sujud, dua for the deceased and dua for breaking the fast, plus Quranic duas for parents and rizq; Arabic with English translation and transliteration, counts and sources), a digital tasbih counter (33/99/100/1000/open targets, after-prayer sequence, custom dhikr, vibration, streak), and prayer times for 36 cities fetched live per city with the calculation method shown, sunrise, next-prayer countdown, qibla bearing/distance with device compass and shareable times (London: Moonsighting Committee with Hanafi Asr; Istanbul: Diyanet with Hanafi Asr; New York/Toronto: ISNA; Paris: UOIF; Kuala Lumpur: JAKIM).
+- Adhkar and prayer: 46 adhkar sections (morning, evening, sleep, after prayer, Hisn al-Muslim supplications such as dua in sujud, dua for the deceased and dua for breaking the fast, plus Quranic duas for parents and rizq; Arabic with English translation and transliteration, counts and sources), a digital tasbih counter (33/99/100/1000/open targets, after-prayer sequence, custom dhikr, vibration, streak), and prayer times for 36 cities fetched live per city with the calculation method shown, sunrise, next-prayer countdown, qibla bearing/distance with device compass and shareable times (London: Moonsighting Committee with Hanafi Asr; Istanbul: Diyanet with Hanafi Asr; New York/Toronto: ISNA; Paris: UOIF; Kuala Lumpur: JAKIM).
 - Nature and limits: a personal sadaqa jariya project by Ahmed Gamal, dedicated to the memory of Fouad Murad, Mahasen Al-Sharqawi, Nadia Al-Qousi and Ahmed Al-Sayed. Not a fatwa body and not a medical service; ruqyah does not replace a doctor. Official social profiles: none yet.
 
 ### Key English URLs
