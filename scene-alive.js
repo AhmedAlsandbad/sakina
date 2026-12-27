@@ -671,17 +671,20 @@
         SLOTS = [];
         var fs = 7, frnd = function () { fs = (fs * 9301 + 49297) % 233280; return fs / 233280; };
         var wts = lobes.map(function (q) { return q[2] * q[3]; }), tot = wts.reduce(function (a, b) { return a + b; }, 0);
-        for (var k2 = 0; k2 < 4000 && SLOTS.length < 42; k2++) {
+        for (var k2 = 0; k2 < 8000 && SLOTS.length < 96; k2++) {
           var pick = frnd() * tot, li = 0; while (li < lobes.length - 1 && pick > wts[li]) { pick -= wts[li]; li++; }
           var a = frnd() * Math.PI * 2, rr = Math.sqrt(frnd()) * .86, l = lobes[li], u = l[0] + Math.cos(a) * l[2] * rr, v = l[1] + Math.sin(a) * l[3] * rr;
           if (u < .04 || u > .97 || v < .02 || v > .98) continue;
-          if (SLOTS.some(function (q) { return Math.hypot(q[0] - u, q[1] - v) < .12; })) continue;
+          if (SLOTS.some(function (q) { return Math.hypot(q[0] - u, q[1] - v) < .085; })) continue;
           SLOTS.push([u, v]);
         }
       }
       var today = new Date(), tk = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
       var fsz = Math.max(4.4, Math.min(7.6, Wc * .06));
-      SLOTS.slice(0, nF).forEach(function (q, i) {
+      /* (live check, Dec 27: 4 days, 3 flowers seen) only spots on the visible part of the crown count, so the flowers on the
+         screen always match the reading days; part of the crown runs past the screen's edge on a phone */
+      var vis = SLOTS.filter(function (q) { return cx0 + Wc * q[0] >= 8 && CT + Hc * q[1] >= 4; });
+      vis.slice(0, nF).forEach(function (q, i) {
         var fx3 = Math.min(CR - 5, cx0 + Wc * q[0]), fy3 = CT + Hc * q[1];
         /* the owl stays clear: a flower that would sit on it moves out past the owl's edge (an ellipse round its body) */
         var erx = 20 + fsz / 2, ery = 25 + fsz / 2, ocy = owy - 15, ox = (fx3 - owx) / erx, oy = (fy3 - ocy) / ery, od = Math.hypot(ox, oy);

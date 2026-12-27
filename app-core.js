@@ -242,6 +242,8 @@ function sheetFavOf(it) {
   if (it.key.startsWith("st:")) return { kind: "station", id: it.key.slice(3) };
   if (it.key.startsWith("rad:")) return { kind: "radio", id: it.key.slice(4) };
   if (it.rec != null) return { kind: "reciter", id: String(it.rec) };
+  /* finding 58: a surah started from a place that did not carry the reciter's id still gets its heart, found by name */
+  if (it.kind === "file" && it.sub && typeof RECITERS !== "undefined" && RECITERS.length) { const r = RECITERS.find(x => x.name === it.sub); if (r) return { kind: "reciter", id: String(r.id) }; }
   return null;
 }
 function sheetDecor(it) {
@@ -318,8 +320,8 @@ function paint(st) {
   $("#rate").closest(".field").hidden = live || !cur;
   $("#sleepSel option[value=\"-1\"]").disabled = live || !cur;
   if (live && $("#sleepSel").value === "-1") $("#sleepSel").value = "0";
-  $("#shPrev").disabled = !(P.qi > 0 && P.queue.length > 1);
-  $("#shNext").disabled = !(P.qi < P.queue.length - 1 || P.loop);
+  $("#shPrev").disabled = !(P.qi > 0 && P.queue.length > 1) && !surahNeighbour(cur, -1);
+  $("#shNext").disabled = !(P.qi < P.queue.length - 1 || P.loop) && !surahNeighbour(cur, 1);
   if (onStation) { $("#shPrev").disabled = $("#shNext").disabled = false; $("#shPrev").setAttribute("aria-label", "الإذاعة السابقة"); $("#shNext").setAttribute("aria-label", "الإذاعة التالية"); }
   else { $("#shPrev").setAttribute("aria-label", "السابق"); $("#shNext").setAttribute("aria-label", "التالي"); }
   $("#sheet").classList.toggle("on-station", onStation);
@@ -681,14 +683,29 @@ function toggle() {
   if (P.cur.kind === "live" || !audio.getAttribute("src")) load(true);
   else { P.want = true; paint("loading"); const epoch = playbackEpoch; audio.play().catch(() => { if (epoch === playbackEpoch) fail(); }); }
 }
+/* finding 63 (Dec 27): a surah played on its own (from a page, a card or a shared link) still has a next and a previous
+   surah by the same reciter, on the player and on the lock screen. The address keeps the reciter's folder and only the
+   three-digit surah number changes, as every recitation in the library is stored (001.mp3 to 114.mp3). */
+function surahNeighbour(it, d) {
+  const n = surahNumOf(it), m = it && String(it.url || "").match(/^(https:\/\/[^?#]+\/)(\d{3})\.mp3$/);
+  if (!n || !m || +m[2] !== n || n + d < 1 || n + d > 114 || !/^q:/.test(String(it.key || ""))) return null;
+  /* only for a surah that was played on its own (or one reached this way), never past the end of a list someone chose */
+  if (P.queue.length > 1 && !it.chain) return null;
+  const k = n + d, pad = String(k).padStart(3, "0");
+  return Object.assign({}, it, { key: String(it.key).replace(/:\d{1,3}$/, ":" + k), n: k, title: "سورة " + (SUWAR[k] || k), url: m[1] + pad + ".mp3", chain: 1, seekAt: 0 });
+}
 function next() {
   if (P.qi < P.queue.length - 1) { P.qi++; start(P.queue[P.qi]); return true; }
   if (P.loop && P.queue.length) { P.qi = 0; start(P.queue[0]); return true; }
+  const nx = surahNeighbour(P.cur, 1);
+  if (nx && P.qi === P.queue.length - 1) { P.queue.push(nx); P.qi++; start(nx); return true; }
   return false;
 }
 function prev() {
   if (P.cur && P.cur.kind === "file" && audio.currentTime > 5) { audio.currentTime = 0; return; }
-  if (P.qi > 0) { P.qi--; start(P.queue[P.qi]); }
+  if (P.qi > 0) { P.qi--; start(P.queue[P.qi]); return; }
+  const pv = surahNeighbour(P.cur, -1);
+  if (pv) { P.queue.unshift(pv); P.qi = 0; start(pv); }
 }
 
 /* One voice at a time across tabs and installed windows (audit part 3, §33): when this tab
@@ -3582,7 +3599,9 @@ const deepLink = (() => {
     surah: Number(q.get("surah")) || 0,
     /* a short set of surahs to play in order, e.g. the bedtime pair: ?reciter=123&moshaf=123&surahs=32,67 */
     surahs: (q.get("surahs") || "").split(",").map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= 114).slice(0, 20),
-    t: isFinite(t) && t > 0 && t <= 86400 ? Math.floor(t) : 0
+    t: isFinite(t) && t > 0 && t <= 86400 ? Math.floor(t) : 0,
+    /* Dec 27 (row 62): the sleep page's buttons open the sleep screen, with a timer already chosen when the link has one */
+    sleep: q.has("sleep") ? ([15, 30, 45, 60, 90, -1].includes(Number(q.get("sleep"))) ? Number(q.get("sleep")) : 0) : null
   };
   link.view = link.reciter || link.surah || link.surahs.length ? "quran"
     : link.station || link.radio ? "radio" : "";
@@ -3687,7 +3706,7 @@ window.sakinaApp = {
     addEventListener("hashchange", loadTools, { once: true });
     ["pointerdown", "keydown"].forEach(ev => addEventListener(ev, loadTools, { once: true, passive: true })); } }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=cab168ae"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=5200b875"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=53e37f48"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */
@@ -3715,6 +3734,7 @@ if (deepLink.station) {
   const s = STATIONS.find(x => x.id === deepLink.station);
   if (s) { store.set("lastStation", s.id); cueDeepLink(stationItem(s)); }
 } else if (!deepLink.reciter) takeHandoff();
+if (deepLink.sleep != null) { let tries = 0; const go = () => { if (window.sakinaSleepScreen) window.sakinaSleepScreen({ timer: deepLink.sleep || null }); else if (++tries < 60) setTimeout(go, 150); }; go(); }
 idle(() => { loadPrayer(false); });
 })();
 

@@ -4940,3 +4940,97 @@ html body .qdays-card .qd-tree{display:block;margin-top:4px;font-size:.75rem;lin
 .sc-land .ln-path .pa-way{fill:color-mix(in srgb,var(--h2) 28%,#f4e4bd)!important;opacity:1!important}
 .scene.is-night .sc-land .ln-path .pa-way{opacity:.6!important}
 .sc-land .ln-lamp .lp-lamp{fill:color-mix(in srgb,var(--h3) 30%,#d9b36a)}
+/* Dec 27, rows 60 and 61 with review findings 56 to 61 (his ask «حاجات في الموقع شبه اللوحه … نجربه البلاير»): the full
+   player takes the home scene's sky and hills for the hour behind the photo, everything sits on one centred axis, three
+   tools in use order with «المزيد» for the rest, and photo, names, progress, controls and timer fit one phone screen. */
+html[data-pv] body #sheet.sk2{background:var(--pl-bg)!important;--sk-art-w:max(136px,min(220px,54vw,calc((100dvh - 452px) / 1.25)))!important}
+html[data-pv] body #sheet.sk2::before{display:none!important}
+html[data-pv] body #sheet.sk2>.sk-backdrop{position:absolute!important;inset:0 0 auto!important;height:calc(var(--sk-art-w) * 1.25 + 112px)!important;overflow:hidden;-webkit-mask:none!important;mask:none!important;opacity:1!important}
+html[data-pv] body #sheet.sk2 .sk-backdrop::before,html[data-pv] body #sheet.sk2 .sk-backdrop::after{display:none!important}
+html body #sheet.sk2 .sk-scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+html body #sheet.sk2 .sk-scene .sk-near{fill:var(--pl-bg,var(--bg))}
+html[data-pv] body #sheet.sk2 .sheet-art.sk-art::before{display:none}
+/* finding 59: a soft shadow under the photo, no heavy black block */
+html[data-pv] body #sheet.sk2 .sk-arch{box-shadow:0 0 0 1.5px rgba(242,213,149,.75),0 18px 32px -18px rgba(0,0,0,.5)!important}
+/* the buttons over the sky: light glass that reads on every hour */
+html[data-pv] body #sheet.sk2 .grab>svg,html[data-pv] body #sheet.sk2 .sk-share,html[data-pv] body #sheet.sk2 #shFav.sk-top-fav{
+  background:rgba(255,255,255,.16)!important;color:#fff!important;border:1px solid rgba(255,255,255,.24)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html[data-pv] body #sheet.sk2 .grab>span{background:rgba(255,255,255,.55)!important}
+html body #sheet.sk2 #shFav.sk-top-fav{position:absolute;top:14px;inset-inline-end:66px;z-index:5;width:40px;height:40px;min-height:0;margin:0;padding:0;border-radius:50%;display:grid;place-items:center}
+html body #sheet.sk2 #shFav.sk-top-fav[hidden]{display:none!important}
+html body #sheet.sk2 #shFav.sk-top-fav svg{width:22px;height:22px}
+/* finding 58: an outline when off, gold when on */
+html body #sheet #shFav:not([aria-pressed="true"]) svg [opacity]{opacity:0!important}
+html[data-pv] body #sheet.sk2 #shFav.sk-top-fav[aria-pressed="true"]{color:#f2d595!important}
+html body #sheet #shFav[aria-pressed="true"] svg [opacity]{opacity:1!important}
+/* one centred axis for the names */
+html[data-pv] body #sheet .sh-head{justify-content:center!important;text-align:center!important}
+html[data-pv] body #sheet .sh-meta{flex:1 1 auto;text-align:center!important;min-width:0}
+html[data-pv] body #sheet.sk2 #shEyebrow,html[data-pv] body #sheet.sk2 .eyebrow{text-align:center!important}
+html[data-pv] body #sheet .sh-meta :is(.sheet-title,.dim,#shSub){text-align:center!important;margin-inline:auto!important}
+html[data-pv] body #sheet.sk2 .sleep-quick .chip[aria-pressed="true"]{background:color-mix(in srgb,var(--pl-ctrl) 18%,transparent)!important;border-color:color-mix(in srgb,var(--pl-ctrl) 55%,transparent)!important;color:var(--pl-ink)!important;font-weight:600}
+html[data-pv] body #sheet .sh-acts:not(:has(>:not([hidden]))){display:none!important}
+/* findings 56 and 57: timer, repeat, speed, then «المزيد»; the rest opens under them */
+html body #sheet.sk2 .sk-actions{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:8px!important;max-width:392px!important;margin:2px auto 12px!important;padding:0 4px}
+html body #sheet.sk2 .sk-actions>:is(.sk-pill,.sh-memo,.sh-off,.chip){flex:0 0 calc((100% - 24px) / 4)!important;max-width:92px;min-height:64px!important}
+html body #sheet.sk2 .sk-actions>.sk-sleep{order:1}
+html body #sheet.sk2 .sk-actions>#shRepeat{order:2}
+html body #sheet.sk2 .sk-actions>.sk-speed{order:3}
+html body #sheet.sk2 .sk-actions>.sk-more{order:4}
+html body #sheet.sk2 .sk-actions>.sk-brk{order:5;flex:0 0 100%!important;width:100%!important;max-width:none!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;display:none!important}
+html body #sheet.sk2 .sk-actions>#shTextBtn{order:6}
+html body #sheet.sk2 .sk-actions>.sh-memo{order:7}
+html body #sheet.sk2 .sk-actions>.sh-off{order:8}
+html body #sheet.sk2 .sk-actions>#shStageBtn{order:9}
+html body #sheet.sk2 .sk-actions>:not(.sk-sleep,#shRepeat,.sk-speed,.sk-more,.sk-brk){order:10}
+html body #sheet.sk2:not(.sk-more-open) .sk-actions>:is(#shTextBtn,.sh-memo,.sh-off,#shStageBtn){display:none!important}
+html body #sheet.sk2.sk-more-open .sk-actions>.sk-brk{display:block!important}
+html body #sheet.sk2 .sk-actions>.sk-more[hidden]{display:none!important}
+html body #sheet.sk2 .sk-actions>.sk-more[aria-expanded="true"] svg{color:var(--pl-ctrl)}
+@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) body #sheet.sk2.sk-more-open .sk-actions>:is(#shTextBtn,.sh-memo,.sh-off,#shStageBtn){animation:skRise .28s var(--ease-out) both}}
+/* finding 60: the radio's sound wave has its place before it appears, so the controls never move */
+@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) #sheet[data-kind="live"] #shWave[hidden]{display:block!important;visibility:hidden}}
+/* finding 61: the times in whole words, «من غير مؤقت», and the sleep screen on its own line */
+html body #sheet.sk2 .sleep-quick{gap:8px!important}
+html body #sheet.sk2 .sleep-quick .chip{min-height:44px!important;padding:8px 14px!important}
+html body #sheet.sk2 .sleep-quick .sleep-screen-btn{flex:1 0 100%;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin-top:4px;
+  border:0;border-top:1px solid var(--pl-rule,var(--rule));border-radius:0;background:none;color:var(--pl-ink,var(--ink));font:inherit;font-size:.875rem;cursor:pointer}
+html body #sheet.sk2 .sleep-quick .sleep-screen-btn svg{width:18px;height:18px;color:var(--pl-ctrl,var(--gold))}
+/* Dec 27 (row 62, review finding 62): the sleep screen as a night view of the home scene, the timer chosen on the screen,
+   quiet play and back, and the whole screen dimming to the sky after a few seconds without a touch */
+.sleep-screen.ss2{display:block;place-items:initial;text-align:center;background:#0b1122;color:#efe6cc;overflow:hidden}
+.sleep-screen.ss2 .ss-scene{position:absolute;inset:0;width:100%;height:100%;display:block;transition:filter 1.4s ease}
+.sleep-screen.ss2 .ss-near{fill:#070b16}
+.sleep-screen.ss2 .ss-ui{position:relative;z-index:1;box-sizing:border-box;height:100%;display:flex;flex-direction:column;align-items:center;
+  padding:calc(env(safe-area-inset-top,0px) + 16px) 20px calc(env(safe-area-inset-bottom,0px) + 24px);transition:opacity 1.4s ease}
+.sleep-screen.ss2 .ss-back{align-self:flex-start;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#efe6cc;display:grid;place-items:center;cursor:pointer;padding:0}
+.sleep-screen.ss2 .ss-back svg{width:22px;height:22px}
+.sleep-screen.ss2 .ss-mid{margin-top:clamp(8px,8vh,88px);max-width:420px}
+.sleep-screen.ss2 .ss-title{font:600 1.125rem/1.4 var(--f-body);color:#f1e6c6;margin:0 0 4px}
+.sleep-screen.ss2 .ss-sub{font-size:.875rem;line-height:1.5;color:rgba(239,230,204,.68);margin:0 0 24px}
+.sleep-screen.ss2 .ss-left{font-size:clamp(2.5rem,12vw,3.5rem);font-weight:300;line-height:1.15;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#f6e7c1;margin:0}
+.sleep-screen.ss2 .ss-note{font-size:.8125rem;color:rgba(239,230,204,.62);margin:8px 0 0}
+.sleep-screen.ss2 .ss-times{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:400px;margin:28px 0 0}
+.sleep-screen.ss2 .ss-t{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#efe6cc;font:inherit;font-size:.875rem;cursor:pointer}
+.sleep-screen.ss2 .ss-t[aria-pressed="true"]{border-color:rgba(242,213,149,.7);background:rgba(242,213,149,.14);color:#f6e2b0;font-weight:600}
+.sleep-screen.ss2 .ss-t[hidden]{display:none}
+.sleep-screen.ss2 .ss-play{margin-top:auto;width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#efe6cc;display:grid;place-items:center;cursor:pointer;padding:0}
+.sleep-screen.ss2 .ss-play svg{width:26px;height:26px}
+.sleep-screen.ss2 .ss-hint{margin:14px 0 0;font-size:.75rem;color:rgba(239,230,204,.5)}
+.sleep-screen.ss2 :is(.ss-back,.ss-t,.ss-play):focus-visible{outline:2px solid #f2d595;outline-offset:3px}
+.sleep-screen.ss2.ss-dim .ss-ui{opacity:.1}
+.sleep-screen.ss2.ss-dim .ss-scene{filter:brightness(.5)}
+html.ss-open,html.ss-open body{overflow:hidden}
+@media (max-height:600px){.sleep-screen.ss2 .ss-sub{margin-bottom:12px}.sleep-screen.ss2 .ss-times{margin-top:16px}}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) .sleep-screen.ss2 .sk-stars circle{animation:ssTw 5s ease-in-out infinite alternate}
+  html:not([data-motion="reduce"]) .sleep-screen.ss2 .sk-stars circle:nth-child(3n){animation-duration:7s;animation-delay:-2s}
+  html:not([data-motion="reduce"]) .sleep-screen.ss2 .sk-stars circle:nth-child(4n+1){animation-duration:9s;animation-delay:-4s}}
+@keyframes ssTw{from{opacity:.2}to{opacity:.95}}
+.sleep-screen.ss2 .ss-left.ss-none{font-size:1.5rem;font-weight:500;line-height:1.4}
+/* Dec 27 (with the player work): the prayer card's sky takes the home scene's mosque and minaret on its hill, its windows lit after dark */
+html body #v-prayer #pHero .p-ms{position:absolute!important;z-index:-3;inset-inline-end:4%;bottom:calc(17% - 3px);width:clamp(76px,21%,140px);height:auto;pointer-events:none;display:block}
+html body #v-prayer #pHero .p-msb{fill:var(--h3);transition:fill 1.6s ease}
+html body #v-prayer #pHero .p-win rect{fill:var(--sun);opacity:0;transition:opacity 1.6s ease}
+html body #v-prayer #pHero:is([data-sky="night"],[data-sky="dusk"],[data-sky="fajr"],[data-sky="magh"]) .p-win rect{opacity:.9}
+html body #v-prayer #pHero>:not(.p-sky):not(.p-orb):not(.p-stars):not(.p-ms){position:relative}
