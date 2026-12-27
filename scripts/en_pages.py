@@ -1054,7 +1054,7 @@ def build_adhkar(ctx: Ctx) -> list[dict]:
     rest = "".join(adhkar_card(a, "In Arabic with English translation, source and count.")
                    for a in ctx.reg["adhkar"]
                    if a["slug"] not in ADHKAR_MAIN
-                   and ctx.adhkar[a["slug"]].get("source_kind") not in ("quran", "sunnah"))
+                   and ctx.adhkar[a["slug"]].get("source_kind") not in ("quran", "sunnah", "composite"))
     quran_cards = "".join(adhkar_card(a, "Complete verses in Arabic with Pickthall translation, surah and verse number.")
                           for a in ctx.reg["adhkar"]
                           if ctx.adhkar[a["slug"]].get("source_kind") == "quran")
@@ -1071,11 +1071,11 @@ def build_adhkar(ctx: Ctx) -> list[dict]:
               '<a class="card" href="/en/quran-before-sleep/"><b>Quran before sleep</b>'
               '<small>Surahs and verses from the Sunnah, with audio and a sleep timer.</small></a></div>'
               f'<h2>Adhkar and duas from Hisn al-Muslim</h2><div class="grid">{rest}</div>'
-              f'<h2>Duas from the Quran</h2><div class="grid">{quran_cards}</div>'
               + ('<h2>Comprehensive duas</h2><div class="grid">' + "".join(
                   adhkar_card(a, "In Arabic with English translation and an honest source breakdown for each part.")
                   for a in ctx.reg["adhkar"]
-                  if ctx.adhkar[a["slug"]].get("source_kind") == "composite") + '</div>')),
+                  if ctx.adhkar[a["slug"]].get("source_kind") == "composite") + '</div>')
+              + f'<h2>Duas from the Quran</h2><div class="grid">{quran_cards}</div>'),
         trail=[HOME_TRAIL, (None, "Adhkar")],
         cta=CTA.format(text="The adhkar with a counter and daily reminders", href="/#adhkar"),
         links=[("/en/", "Sakina Quran"), ("/en/ruqyah/", "Ruqyah"), ("/en/prayer-times/", "Prayer times")],

@@ -89,7 +89,9 @@
     if (!rr || !last || !last.s || !last.a || !NAMES[last.s - 1]) return;
     /* Nothing real to continue (a surah opened at ayah 1, no reading past it): no card (his screenshots, Dec 24 and 25). */
     if (last.a <= 1) { var mp0 = store.get("mushafPage", 0); if (!(mp0 > 1)) rr.hidden = true; return; }
-    rr.href = byRib ? "/surahs/" + (rib.slug || SLUGS[rib.s - 1]) + "/#ayah-" + rib.a : "/?quran=read#quran"; if (byRib) rr.dataset.rib = "1"; try { localStorage.setItem("sakina:readAt", JSON.stringify({ s: last.s, a: last.a })); } catch (e) {}
+    /* Card promises an ayah, so it opens that ayah (was: mushaf at whatever
+       page it last sat on; sakina:readAt was write-only). */
+    rr.href = "/surahs/" + ((byRib && rib.slug) || SLUGS[last.s - 1]) + "/#ayah-" + last.a; if (byRib) rr.dataset.rib = "1";
     var title = rr.querySelector(".rr-title"), meta = rr.querySelector(".rr-meta"), bar = rr.querySelector(".rr-bar i");
     if (title) title.innerHTML = 'سورة ' + esc(NAMES[last.s - 1]);
     var kick = rr.querySelector(".rr-kicker"); if (kick) kick.textContent = byRib ? "قراءة · من الشريطة" : "قراءة";

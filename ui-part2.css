@@ -5,7 +5,7 @@
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--night:#f4ebd9;--panel:#fbf6e9;--panel-2:#f1e6cc;--rule:#dccfb0;--ink:#1e2b25;--dim:#6a6353;--gold:#8a5f12;--gold-2:#8a5f12;--gold-hi:#c79a47;--gold-ink:#fffaf0}}
 :root[data-theme="light"]{--night:#f4ebd9;--panel:#fbf6e9;--panel-2:#f1e6cc;--rule:#dccfb0;--ink:#1e2b25;--dim:#6a6353;--gold:#8a5f12;--gold-2:#8a5f12;--gold-hi:#c79a47;--gold-ink:#fffaf0}
 /* Type: El Messiri for section headings (Dec 25: warmer and easier to read than Reem Kufi at phone sizes), Amiri for duas and long text, Amiri Quran for ayat, Readex Pro (--f-body) for the interface. */
-:root{--f-display2:"El Messiri","Amiri","Traditional Arabic",serif}
+:root{--f-display2:"Reem Kufi","El Messiri","Amiri","Traditional Arabic",sans-serif}
 /* Shape and space: two radii, an 8px scale. */
 :root{--r-card:12px;--r-pill:999px;--s-1:8px;--s-2:16px;--s-3:24px;--s-4:32px;--s-5:48px}
 /* Motion: press, interface, scene. */
@@ -5156,3 +5156,17 @@ html body #tasbihApp:has(>p:only-child){min-height:1180px}
 html body #wirdApp:has(>p:only-child){min-height:460px}
 html body #quizApp:has(>p:only-child){min-height:540px}
 @media (min-width:760px){html body #tasbihApp:has(>p:only-child){min-height:1000px}html body #quizApp:has(>p:only-child){min-height:380px}}
+
+/* Mo 2026-12-27: adhkar boxes spilling out of their card + duas/hadith
+   not findable in the app tab. Grid tracks get minmax(0,..) so the
+   progress bar and action buttons can never exceed the card. */
+html body #v-adhkar .progress-row{grid-template-columns:minmax(0,1fr) auto!important;max-width:100%;box-sizing:border-box;overflow:hidden}
+html body #v-adhkar .progress-row .pbar{min-width:0!important;width:100%}
+html body #v-adhkar .progress-row #adhProg{min-width:0;overflow-wrap:anywhere}
+html body #v-adhkar .progress-row .pr-acts{min-width:0;flex-wrap:wrap;justify-content:flex-end}
+html body #v-adhkar .adh-disclosure,html body #v-adhkar .dhikr-cell,html body #v-adhkar .dhikr{max-width:100%;box-sizing:border-box}
+html body #v-adhkar .adh-more{margin:14px 0 4px}
+html body #v-adhkar .adh-more h3{margin:0 0 10px;font-size:1.05rem;color:var(--gold)}
+html body #v-adhkar .adh-more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html body #v-adhkar .adh-more-grid a{display:flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--rule);border-radius:14px;background:var(--panel);color:var(--ink);text-decoration:none;font-size:.9rem}
+html body #v-adhkar .adh-more-grid a:last-child{grid-column:1/-1;justify-content:center;color:var(--gold);border-color:var(--gold)}

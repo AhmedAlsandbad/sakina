@@ -34,7 +34,7 @@
   var pageOf = (function () { var m = {}, pg = 0; Array.prototype.forEach.call(page.querySelectorAll(".pg-mark, .ayah[id^='ayah-']"), function (el) {
     if (el.classList.contains("pg-mark")) pg = +String((el.querySelector("b") || el).textContent).replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }) || pg;
     else m[+el.id.slice(5)] = pg; }); return function (a) { return m[a] || 0; }; })();
-  var saveRead = function (a) { store.set("lastRead", { s: n, a: a, p: pageOf(a) || undefined, t: Date.now() }); };
+  var saveRead = function (a) { var p = pageOf(a); store.set("lastRead", { s: n, a: a, p: p || undefined, t: Date.now() }); if (p) store.set("mushafPage", p); };
   var mmss = function (t) { t = Math.max(0, Math.floor(t || 0)); return ard(Math.floor(t / 60)) + ":" + ard(String(t % 60).padStart(2, "0")); };
 
   /* UI: progress line + "now" line under the header. */

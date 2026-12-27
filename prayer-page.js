@@ -99,7 +99,7 @@
     if (!loadedDate || (tomorrowFor === loadedDate && (tomorrowFajr || Date.now() - tomorrowTryAt < 300000))) return;
     tomorrowFor = loadedDate; tomorrowTryAt = Date.now();
     const forDate = loadedDate;
-    fetch(timingsUrl(nextDayStr(forDate)), { headers: { Accept: "application/json" } })
+    fetch(timingsUrl(nextDayStr(forDate)), { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(12000) })
       .then(r => r.ok ? r.json() : null)
       .then(j => { if (j && j.data && j.data.timings && forDate === loadedDate) { tomorrowFajr = j.data.timings.Fajr; markNext(); } })
       .catch(() => {});
@@ -286,7 +286,7 @@
     times.innerHTML = "";
     try {
       const url = timingsUrl(forDate);
-      const r = await fetch(url, { headers: { Accept: "application/json" } });
+      const r = await fetch(url, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(12000) });
       if (!r.ok) throw new Error(String(r.status));
       const j = await r.json();
       if (!j || !j.data || !j.data.timings) throw new Error("invalid-response");
@@ -348,7 +348,7 @@
     try {
       const [, mm, yy] = cityDate().split("-");
       const url = `https://api.aladhan.com/v1/calendar/${yy}/${+mm}?latitude=${cfg.lat}&longitude=${cfg.lng}&method=${cfg.method}&school=${cfg.school || 0}`;
-      const r = await fetch(url, { headers: { Accept: "application/json" } });
+      const r = await fetch(url, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(12000) });
       if (!r.ok) throw new Error(String(r.status));
       const j = await r.json();
       const days = (j && j.data) || [];
