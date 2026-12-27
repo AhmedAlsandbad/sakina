@@ -4760,3 +4760,82 @@ html body #v-quran #qReciter #recAvatar{border-radius:48px 48px 12px 12px!import
 html body #v-quran #qReciter #recAvatar img{border-radius:0!important}
 /* at the narrowest phones the reciter's name had been hidden, leaving the bars alone: keep the name beside them */
 @media (max-width:350px){html body #capsule #capOpen>small{display:block!important;font-size:.6875rem!important}}
+/* ===== Adhkar tab, prayer tab and tab bar from his Dec 27 screenshots (rows 50 to 54) ===== */
+/* season card: compact; the decorative crescent sits whole in the top corner, never behind text */
+html body #v-adhkar #seasonCard{padding:16px!important;margin-bottom:16px!important;overflow:hidden}
+html body #v-adhkar #seasonCard::after{inset-inline-end:16px!important;top:14px!important;width:24px!important;height:24px!important;box-shadow:-6px 4px 0 0 color-mix(in srgb,var(--gold) 45%,transparent)!important;border-radius:50%}
+html body #v-adhkar #seasonCard .sc-top{margin:0 0 8px!important;padding-inline-end:40px}
+html body #v-adhkar #seasonCard .sc-title{margin:0!important;font-size:1.0625rem!important;line-height:1.5}
+html body #v-adhkar #seasonCard .sc-more{margin-top:8px;border-top:1px solid color-mix(in srgb,var(--gold) 20%,var(--rule))}
+html body #v-adhkar #seasonCard .sc-more>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:44px;cursor:pointer;font-size:.875rem;font-weight:600;color:var(--gold)}
+html body #v-adhkar #seasonCard .sc-more>summary::-webkit-details-marker{display:none}
+html body #v-adhkar #seasonCard .sc-more>summary .chev{transition:transform var(--dur-ui) var(--ease-out)}
+html body #v-adhkar #seasonCard .sc-more[open]>summary .chev{transform:rotate(180deg)}
+html body #v-adhkar #seasonCard .sc-more>.sc-q{margin-top:0!important}
+html body #v-adhkar #seasonCard .sc-src{margin:4px 0 0!important;font-size:.75rem!important;line-height:1.7;text-wrap:pretty}
+html body #v-adhkar #seasonCard .sc-tip{margin:8px 0 0!important;line-height:1.8}
+html body #v-adhkar #seasonCard .sc-more>.sc-fast{margin-top:8px!important;padding-top:0!important;border-top:1px dashed color-mix(in srgb,var(--gold) 30%,var(--rule))}
+html body #v-adhkar #seasonCard .sc-fast>p{margin:4px 0!important;line-height:1.8}
+html body #v-adhkar #seasonCard .sc-fast>.sc-src{margin-bottom:8px!important}
+html body #v-adhkar #seasonCard .sc-acts{margin-top:8px!important;gap:8px!important}
+@media (prefers-reduced-motion:no-preference){html body #v-adhkar #seasonCard .sc-more[open]>:not(summary){animation:footIn .3s var(--ease-out) both}}
+/* Ramadan countdown: lantern and crescent, the number large in gold, same family as the home Ramadan card */
+html body #seasonCard .sc-act.sc-cd{flex:1 1 220px;justify-content:flex-start;gap:10px;min-height:56px!important;padding:6px 14px 6px 10px!important;border-radius:16px!important;text-decoration:none;color:var(--ink);border-color:color-mix(in srgb,var(--gold) 50%,var(--rule))!important;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 16%,var(--panel)),var(--panel) 75%)!important}
+html body #seasonCard .sc-cd .cd-art{flex:none;width:40px;height:40px;color:var(--gold)}
+html body #seasonCard .sc-cd .cd-tx{display:flex;flex-direction:column;line-height:1.25;min-width:0;flex:1}
+html body #seasonCard .sc-cd .cd-tx small{font-size:.75rem;color:var(--dim)}
+html body #seasonCard .sc-cd .cd-tx b{font-size:.9375rem;font-weight:600}
+html body #seasonCard .sc-cd .cd-n{font:700 1.5rem/1 var(--f-display2,inherit);color:var(--gold);font-variant-numeric:tabular-nums;vertical-align:-.08em}
+html body #seasonCard .sc-cd .cd-go{color:var(--gold);font-size:1.25rem;line-height:1}
+html body #seasonCard .sc-act:not(.sc-cd){min-height:56px!important;border-radius:16px!important;padding:0 16px!important}
+@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) body #seasonCard .sc-cd .cd-flame{animation:cdFlame 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}}
+@keyframes cdFlame{0%,100%{opacity:.85;transform:scaleY(1)}50%{opacity:.6;transform:scaleY(.9)}}
+/* chosen dhikr set: one light colour for icon and label on the gold fill, soft shadow, Paper and Night */
+html body #v-adhkar .adh-disclosure .seg button[aria-selected="true"]{background:var(--gold)!important;color:var(--gold-ink)!important;box-shadow:0 4px 12px -6px color-mix(in srgb,var(--gold) 70%,transparent)!important;border-color:transparent!important}
+html body #v-adhkar .adh-disclosure .seg button[aria-selected="true"] :is(.period-name,.period-hint){color:var(--gold-ink)!important}
+html body #v-adhkar .adh-disclosure .seg button[aria-selected="true"] .period-ic{background:color-mix(in srgb,var(--gold-ink) 18%,transparent)!important;color:var(--gold-ink)!important}
+html body #v-adhkar .adh-disclosure .seg button[aria-selected="true"] .period-ic svg{stroke:currentColor!important;color:inherit!important}
+html body #v-adhkar .adh-disclosure .seg{box-shadow:none!important}
+/* dhikr card: room around the progress bar */
+html body #v-adhkar #adhContent>.progress-row{row-gap:12px!important;padding:16px!important}
+/* tab bar: one active mark, the soft pill behind the icon with a gold label; no tile, no dot */
+html body .tabs-bottom .tab-ind{display:none!important}
+html body .tabs-bottom a[aria-current="page"]{background:transparent!important;box-shadow:none!important}
+html body .tabs-bottom a[aria-current="page"]::after{content:none!important;display:none!important}
+html body .tabs-bottom a[aria-current="page"]{color:var(--gold)!important;font-weight:600}
+/* prayer tab: tighter heading, slim location pill, shorter sky card and tiles so all six times fit on a phone */
+@media (max-width:759px){
+  html body #v-prayer>.sh{margin:0 0 12px!important;padding-top:4px!important;gap:12px!important;row-gap:12px!important}
+  html body #v-prayer>.sh h2{margin:0!important}
+  html body #v-prayer .p-loc{flex:0 1 auto!important;width:auto!important;max-width:100%;min-height:40px!important;height:40px!important;margin:0!important;align-self:flex-start}
+  html body #v-prayer .p-loc>select#pCity,html body #v-prayer .p-loc>button#pGeo{min-height:38px!important;height:38px!important;font-size:.875rem!important}
+  html body #v-prayer .p-loc>button#pGeo{width:44px}
+  html body #v-prayer #pHero{padding:16px 16px 52px!important;min-height:0!important}
+  html body #v-prayer #pHero .now-title{margin-top:8px!important;font-size:clamp(1.5rem,6vw,1.9rem)!important}
+  html body #v-prayer #pHero .p-left{margin-top:2px!important}
+  html body #v-prayer #pHero .count-big{font-size:clamp(2.5rem,12vw,3.25rem)!important;line-height:1.15!important;margin-top:2px!important}
+  html body #v-prayer #pHero .dim{margin-top:0!important}
+  html body #v-prayer>#pTimes{margin-top:12px!important;gap:8px!important}
+  html body #v-prayer #pTimes .time{min-height:84px!important;padding:10px 6px 6px!important;grid-template-rows:auto auto 24px!important;row-gap:2px}
+}
+/* rows 50/52 pass 2: countdown and reminder on one row; prayer tab fits his iPhone */
+html body #v-adhkar #seasonCard .sc-acts{flex-wrap:nowrap!important}
+html body #seasonCard .sc-act.sc-cd{flex:1 1 0!important;min-width:0}
+html body #seasonCard .sc-act:not(.sc-cd){flex:0 0 auto!important;padding:0 14px!important;font-size:.875rem!important}
+html body #v-adhkar>#seasonCard+.adh-disclosure{margin-top:0!important}
+@media (max-width:340px){html body #v-adhkar #seasonCard .sc-acts{flex-wrap:wrap!important}html body #seasonCard .sc-act.sc-cd{flex:1 1 100%!important}}
+@media (max-width:759px){
+  html body #v-prayer{padding-top:8px!important}
+  html body #v-prayer>.sh{justify-content:flex-start!important;margin:0 0 12px!important;padding-top:0!important}
+  html body #v-prayer #pHero{padding:12px 16px 36px!important}
+  html body #v-prayer #pHero .eyebrow{padding:3px 12px!important;font-size:.75rem!important}
+  html body #v-prayer #pHero .now-title{margin-top:6px!important;font-size:1.5rem!important;line-height:1.35!important}
+  html body #v-prayer #pHero .p-left{font-size:.8rem!important;line-height:1.4!important}
+  html body #v-prayer #pHero .count-big{font-size:2.75rem!important;line-height:1.1!important}
+  html body #v-prayer #pHero .dim{font-size:.875rem!important;line-height:1.5!important}
+  html body #v-prayer #pTimes .time{min-height:72px!important;padding:8px 6px 4px!important;grid-template-rows:auto auto 20px!important;row-gap:0!important}
+  html body #v-prayer #pTimes .time>*{line-height:1.35!important}
+  html body #v-prayer #pTimes .time .p-bell{width:28px!important;height:20px!important}
+  html body #v-prayer #pTimes .time .p-sunmark svg{width:18px;height:18px}
+}
+@media (min-width:600px){html body #seasonCard .sc-act.sc-cd{flex:0 1 320px!important}}

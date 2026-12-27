@@ -1164,7 +1164,9 @@ document.addEventListener("click", e => {
   e.preventDefault();
   const hash = "#" + view;
   /* Dec 24: the Radio tab (and any /radio/ link) takes you to the stations, not the top of the home page. The logo ("/") still goes to the top. */
-  const toStations = view === "radio" && link.getAttribute("href") === "/radio/";
+  /* Dec 27 (row 54, his word): the five tabs (bottom bar and the desktop top bar) always open their page from the top;
+     only other /radio/ links in the page body still take you down to the stations. */
+  const toStations = view === "radio" && link.getAttribute("href") === "/radio/" && !link.closest(".tabs-bottom,.tabs-top");
   const goStations = () => { const t = $("#stationsHeading"); if (!t) return; const top = t.getBoundingClientRect().top + scrollY - (($("header.top") || {}).offsetHeight || 64) - 8; window.scrollTo({ top: Math.max(0, top), behavior: scrollBehavior() }); };
   if (location.hash === hash) { if (toStations) goStations(); else window.scrollTo(0, 0); return; }
   if (toStations) window.sakinaToStations = goStations;
@@ -3678,7 +3680,7 @@ if (document.getElementById("hubClips")) { const h = document.createElement("scr
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */
 { const m = document.createElement("script"); m.src = "/home-polish.js?v=bb64be22"; m.async = true; document.head.appendChild(m); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
-{ const s = document.createElement("script"); s.src = "/season.js?v=64528229"; s.async = true; document.head.appendChild(s); }
+{ const s = document.createElement("script"); s.src = "/season.js?v=c4fc2cd2"; s.async = true; document.head.appendChild(s); }
 
 /* boot */
 /* Don't force "#radio" into a clean URL: radio is the default view, so a
