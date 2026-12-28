@@ -20,6 +20,7 @@ jobs:
         run: |
           python -m http.server 8000 > /tmp/http.log 2>&1 &
           sleep 2; mkdir -p out
+          case "$MSG" in *"[pl]"*) python scripts/pl_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
           case "$MSG" in *"[mp]"*) python scripts/mp_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
           case "$MSG" in *"[shift]"*) python scripts/shift_probe.py http://127.0.0.1:8000 out || true; exit 0;; esac
           case "$MSG" in *"[perf]"*) python scripts/perf_probe.py http://127.0.0.1:8000 out || true; exit 0;; esac

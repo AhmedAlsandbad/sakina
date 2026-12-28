@@ -408,6 +408,8 @@ function paint(st) {
   });
   // sheet controls
   $("#seek").hidden = live || !cur; $("#liveBadge").hidden = !live;
+  /* row 81 (Dec 28): «مباشر» only once the stream plays; while it connects the badge says so */
+  { const lb = $("#liveBadge"), wait = live && st === "loading"; lb.textContent = wait ? (P.retries ? "جارٍ إعادة الاتصال…" : "جارٍ الاتصال…") : "مباشر"; lb.classList.toggle("is-wait", wait); }
   /* a main station can step to the previous or next station from the player */
   const onStation = !!(live && cur && /^st:/.test(cur.key));
   $("#shPrev").hidden = $("#shNext").hidden = (live && !onStation) || !cur;
