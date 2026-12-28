@@ -1,0 +1,16 @@
+/* The site's own pages inside the preview: the radio home, prayer times, reciters, Ramadan, the weekly khatma and the quiz.
+   They run as they are, with the scenery behind them; this file only shows them, passes links on and keeps one sound at a time. */
+"use strict";
+const LIVE = { radio: ["home", "radio", "الإذاعات", "radio"], prayer: ["home", "prayer", "مواقيت الصلاة", "prayer"], reciters: ["reciters", "", "القرّاء", "listen"], ramadan: ["ramadan", "", "رمضان", "radio"], khatma: ["khatma", "", "الورد والختمة", "listen"], quiz: ["quiz", "", "اختبار الحفظ", "listen"] };
+const Frames = { box: $("#lives"), all: {}, now: null, over: Clock.over,
+  get(n, hash) { let f = this.all[n]; if (f) return f; f = this.all[n] = document.createElement("iframe"); f.title = "صفحة الموقع"; f.allow = "autoplay; geolocation; clipboard-write; web-share"; f.dataset.over = Clock.over; f.addEventListener("load", () => f.classList.add("in")); f.src = "site/" + n + ".html" + (hash ? "#" + hash : ""); this.box.append(f); return f; },
+  show(n, hash) { const f = this.get(n, hash); if (f.dataset.over !== String(Clock.over)) this.redo(f, hash); else if (hash && f.contentWindow) { try { const l = f.contentWindow.location; if (l.hash.slice(1) !== hash && (l.hash || hash !== "radio")) l.hash = hash; } catch (e) {} } Object.values(this.all).forEach(x => { x.hidden = x !== f; }); this.now = f; this.hash = hash; this.box.hidden = false; },
+  hide() { this.box.hidden = true; Object.values(this.all).forEach(x => { x.hidden = true; }); this.now = null; },
+  /* the hour of the scenes is a preview tool, so a page is opened again when it changes; the look follows at once */
+  redo(f, hash) { f.dataset.over = String(Clock.over); f.classList.remove("in"); if (P.ext) { P.ext = null; P.emit(); } try { f.contentWindow.location.replace("site/" + Object.keys(this.all).find(k => this.all[k] === f) + ".html?" + Date.now() % 1e6 + (hash ? "#" + hash : "")); } catch (e) {} },
+  sync() { store.set("now-theme", 0); try { localStorage.setItem("sakinapv:now-theme", document.documentElement.dataset.theme); Clock.over == null ? sessionStorage.removeItem("sakinapv:over") : sessionStorage.setItem("sakinapv:over", Clock.over); } catch (e) {}
+    Object.values(this.all).forEach(f => { try { const d = f.contentDocument.documentElement; if (d.dataset.theme !== document.documentElement.dataset.theme) { d.dataset.theme = document.documentElement.dataset.theme; f.contentWindow.localStorage.setItem("sakina:theme", d.dataset.theme); } d.dataset.motion = document.documentElement.dataset.motion || ""; } catch (e) {} });
+    clearTimeout(this.t); if (this.now && this.now.dataset.over !== String(Clock.over)) this.t = setTimeout(() => this.now && this.redo(this.now, this.hash), 700); } };
+/* what a page inside asks of the preview */
+window.sakinaPreview = { nav, time: timeSheet, sound(win, el, on, info) { if (on) { if (P.playing) P.a.pause(); P.ext = { el, win, info }; } P.emit(); } };
+Object.keys(LIVE).forEach(k => { const [n, h, t, tab] = LIVE[k]; Views[k] = { title: t, tab, live: true, open() { Frames.show(n, h); document.body.classList.add("lv"); this.leave = () => { Frames.hide(); document.body.classList.remove("lv"); }; } }; });

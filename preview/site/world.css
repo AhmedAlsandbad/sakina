@@ -81,6 +81,7 @@
 @keyframes w-swing{0%,100%{rotate:-1.7deg}50%{rotate:1.7deg}}
 @keyframes w-turn{to{rotate:360deg}}
 @keyframes w-tw{50%{opacity:.3}}
+:root[class*="wp-"]{background:var(--night)!important}:root[class*="wp-"] body{background:transparent!important}
 .wpg{position:absolute;top:0;left:0;right:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict}.wpg>*{position:absolute;left:0;right:0}.wpg .wtop{overflow:hidden}.wpg .wend{bottom:0;height:200px}.wpg .wend .k-ly{position:absolute}.wpg [hidden]{display:none}
 .wpg .k-ly{will-change:auto}.wpg .wr{left:0;top:0;width:100%}.wendl{position:absolute;bottom:0;left:0}
 .wr0{stop-color:color-mix(in srgb,var(--mw) 88%,var(--s3))}.wr1{stop-color:var(--mw);stop-opacity:0}

@@ -3,11 +3,12 @@ import sys, os, json, io; from PIL import Image; from playwright.sync_api import
 B, O, PART = sys.argv[1:4]; log = []
 def page(b, w, h, theme, t, scale=1.5):
     c = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=scale, has_touch=w < 900, is_mobile=w < 900, locale="ar", timezone_id="Asia/Dubai"); c.add_init_script("try{localStorage.setItem('sakina:tipsSeen','1')}catch(e){}"); p = c.new_page(); p.on("pageerror", lambda e: log.append("ERR " + str(e)[:260])); p.q = f"?t={t}&theme={theme}"; return c, p
+INIT = "try{localStorage.setItem('sakina:wird',JSON.stringify({kind:'juz1',startPage:1,weekStart:'2026-12-26',done:{'2026-12-26':1,'2026-12-27':1,'2026-12-28':1}}))}catch(e){}"
 def go(p, n, h="", wait=3200): p.goto(f"{B}/preview/site/{n}.html{p.q}{h}"); p.wait_for_timeout(wait)
 def full(p, n):
     """the page as it is seen: one screen at a time, joined"""
     vw, vh = p.evaluate("[innerWidth,innerHeight]"); H = p.evaluate("document.documentElement.scrollHeight"); y = 0; parts = []
-    while y < min(H, 9000):
+    while y < min(H, 5200):
         p.evaluate(f"scrollTo({{top:{y},behavior:'instant'}})"); p.wait_for_timeout(420 if y else 900); ry = p.evaluate("scrollY"); im = Image.open(io.BytesIO(p.screenshot(type="png"))); k = im.size[0] / vw
         if y == 0: p.add_style_tag(content="header.top,#dock,.dock,.tabs-bottom{visibility:hidden!important}"); parts.append(im)
         else: parts.append(im.crop((0, round((y - ry) * k), im.size[0], im.size[1])))
@@ -21,7 +22,9 @@ with sync_playwright() as pw:
     b = pw.chromium.launch()
     if PART in ("light", "dark"):
         c, p = page(b, 440, 763, PART, 570 if PART == "light" else 1230)
-        for n, h in [("home", ""), ("home", "#prayer"), ("reciters", ""), ("ramadan", ""), ("khatma", ""), ("quiz", "")]: go(p, n, h); full(p, f"{'prayer' if h else n}-{PART}")
+        for n, h in [("home", ""), ("home", "#prayer"), ("reciters", ""), ("ramadan", ""), ("khatma", ""), ("quiz", "")]:
+            if n == "khatma": p.evaluate(INIT)
+            go(p, n, h); full(p, f"{'prayer' if h else n}-{PART}")
         c.close()
     if PART == "desk":
         for th, t in [("light", 570), ("dark", 1230)]:

@@ -6,9 +6,8 @@ import subprocess; SHA = subprocess.run(["git", "rev-parse", "origin/main"], cwd
 CDN = f"https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@{SHA}/"
 home = (ROOT / "index.html").read_text(); nav = home[home.index('<nav class="tabs-bottom"'):]; nav = nav[:nav.index("</nav>")]
 icon = {m[0]: m[1] for m in re.findall(r'data-nav="(\w+)">(<svg.*?</svg>)', nav, re.S)}
-keep = "القسم ده زي ما هو على الموقع، مش جزء من المعاينة"
 dock = "".join(f'<a href="{h}" data-v="{v}"{x}>{re.sub(chr(32)+"data-ph=.*? ", " ", icon[k])}<span>{t}</span></a>' for k, v, h, t, x in [
-    ("radio", "radio", "#", "الإذاعات", f' data-keep="{keep}"'), ("quran", "listen", "#listen", "اقرأ واستمع", ""), ("ruqyah", "ruqyah", "#ruqyah", "الرقية", ""), ("adhkar", "adhkar", "#adhkar", "الأذكار", ""), ("prayer", "prayer", "#", "الصلاة", f' data-keep="{keep}"')])
+    ("radio", "radio", "#radio", "الإذاعات", ""), ("quran", "listen", "#listen", "اقرأ واستمع", ""), ("ruqyah", "ruqyah", "#ruqyah", "الرقية", ""), ("adhkar", "adhkar", "#adhkar", "الأذكار", ""), ("prayer", "prayer", "#prayer", "الصلاة", "")])
 wm = (ROOT / "logo-wordmark.svg").read_text(); sym = re.search(r'<symbol id="wm".*?</symbol>', wm, re.S)[0]
 u = lambda s: 'url("data:image/svg+xml,' + urllib.parse.quote(s, safe=" ='/:;,()") + '")'
 N = "xmlns='http://www.w3.org/2000/svg'"
@@ -20,14 +19,14 @@ faces = [("Aref Ruqaa", 700, "aref-ruqaa-700-arabic-subset", ""), ("El Messiri",
 ff = "".join(f'@font-face{{font-family:"{n}";font-weight:{w};font-display:swap;src:url({CDN}fonts/{f}.woff2) format("woff2"){";unicode-range:" + r if r else ""}}}' for n, w, f, r in faces)
 vars_ = f':root{{--swash:{u(swash)};--star:{u(star("#dfb463", "none"))};--star-f:{u(star("#dfb463", "#dfb463"))};--chev:{u(chev("#dfb463"))};--bead:{u(bead)}}}:root[data-theme="light"]{{--star:{u(star("#a9762a", "none"))};--star-f:{u(star("#8a5f12", "#8a5f12"))};--chev:{u(chev("#8a5f12"))}}}'
 defs = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="lampG"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".75"/><stop offset=".4" stop-color="#ffd27a" stop-opacity=".25"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient><radialGradient id="rayG" gradientUnits="objectBoundingBox" cx=".5" cy="1" r="1"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/></radialGradient><radialGradient id="lampW" cx=".5" cy=".2" r=".8"><stop offset="0" stop-color="#4c5a3e"/><stop offset=".45" stop-color="#24443a"/><stop offset="1" stop-color="#132a23"/></radialGradient></defs>' + sym + "</svg>"
-views = "".join(f'<main class="view" id="v-{v}" hidden></main>' for v in ["listen", "adhkar", "reader", "dua", "ruqyah", "mushaf", "tasbih", "compare"])
-body = f'''{defs}<header class="hd" id="hd"><a class="logo" href="#listen" aria-label="سكينة"><svg viewBox="0 0 1600 1280" aria-hidden="true"><use href="#wm"/></svg></a><a class="hb now" href="#compare">قبل وبعد</a><button class="hb" id="nowB" aria-label="ضوء المشهد والمظهر"></button></header>
+views = "".join(f'<main class="view" id="v-{v}" hidden></main>' for v in ["listen", "adhkar", "reader", "dua", "ruqyah", "mushaf", "tasbih", "compare", "radio", "prayer", "reciters", "ramadan", "khatma", "quiz"]) + '<div class="lives" id="lives" hidden></div>'
+body = f'''{defs}<header class="hd" id="hd"><a class="logo" href="#radio" aria-label="سكينة"><svg viewBox="0 0 1600 1280" aria-hidden="true"><use href="#wm"/></svg></a><a class="hb now" href="#compare">قبل وبعد</a><button class="hb" id="nowB" aria-label="ضوء المشهد والمظهر"></button></header>
 {views}
 <div class="mini" id="mini" data-off><span class="ph" id="mnP"></span><span class="tx"><b id="mnT"></b><small id="mnS"></small></span><button id="mnX" aria-label="أغلق المشغّل"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button class="pp" id="mnG"></button><span class="bar"><i id="mnBar"></i></span></div>
 <nav class="dock" aria-label="الأقسام">{dock}</nav>
 <div class="scrim" id="scrim"></div><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="grab"><i></i></div><div class="sh"><b id="shT"></b><button class="x" id="shX" aria-label="إغلاق"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="sb" id="shB"></div></div>
 <div class="toast" id="toast" role="status"></div><label class="sr" aria-hidden="true"><input type="checkbox" switch tabindex="-1" id="hapI"><span id="hap"></span></label>'''
-js = "\n".join((S / f).read_text() for f in ["data.js", "kit.js", "scenes.js", "ui.js", "listen.js", "mushaf.js", "adhkar.js", "dua.js", "tasbih.js", "ruqyah.js"])
+js = "\n".join((S / f).read_text() for f in ["data.js", "kit.js", "scenes.js", "ui.js", "listen.js", "mushaf.js", "adhkar.js", "dua.js", "tasbih.js", "live.js", "ruqyah.js"])
 js = js.replace("window.D=", f'const CDN="{CDN}";window.D=', 1)
 html = f'''<!doctype html><html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8"><title>معاينة أقسام سكينة</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c1730"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preload" as="font" type="font/woff2" crossorigin href="{CDN}fonts/aref-ruqaa-700-arabic-subset.woff2"><style>{ff}{vars_}{(S / "app.css").read_text()}</style></head><body>{body}<script>{js.replace("</script", "<\\/script")}</script></body></html>'''
 (R / "index.html").write_text(html); print(len(html) // 1024, "KB", CDN)

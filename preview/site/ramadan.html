@@ -5,7 +5,16 @@ try{localStorage.setItem("sakina:themeMode",'"manual"')}catch(e){}
 var q=new URLSearchParams(location.search),t=q.get("t"),th=q.get("theme");try{th=th||localStorage.getItem("sakinapv:now-theme");t=t||sessionStorage.getItem("sakinapv:over")}catch(e){}
 if(th){try{localStorage.setItem("sakina:theme",th)}catch(e){}document.documentElement.dataset.theme=th}
 if(t){var D=Date,n=new D(),off=(+t-(n.getHours()*60+n.getMinutes()))*6e4;var F=function(){return arguments.length?new (Function.prototype.bind.apply(D,[null].concat([].slice.call(arguments))))():new D(D.now()+off)};F.prototype=D.prototype;F.now=function(){return D.now()+off};F.UTC=D.UTC;F.parse=D.parse;window.Date=F}
-if(P)document.documentElement.classList.add("in-preview")})()</script>
+if(!P||!P.sakinaPreview)return;document.documentElement.classList.add("in-preview");try{localStorage.setItem("sakina:tipsSeen","1")}catch(e){}
+var A=P.sakinaPreview,go={quran:"listen",mushaf:"mushaf",ruqyah:"ruqyah",adhkar:"adhkar",tasbih:"tasbih",reciters:"reciters",ramadan:"ramadan","weekly-wird":"khatma","memorization-quiz":"quiz",prayer:"prayer","prayer-times":"prayer",radio:"radio",duas:"dua","":"radio"};
+addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#themeBtn")){e.preventDefault();e.stopImmediatePropagation();A.time();return}
+var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.hasAttribute("download"))return;var h=a.getAttribute("href"),u;try{u=new URL(h,"https://sakinaquran.net/")}catch(x){return}
+if(h[0]==="#"){var k=h.slice(1);if(go[k]&&k&&k!=="radio"&&k!=="prayer"){e.preventDefault();e.stopImmediatePropagation();A.nav(go[k])}else if(k==="prayer"){e.preventDefault();e.stopImmediatePropagation();A.nav("prayer")}return}
+if(!/^https?:/.test(u.protocol))return;if(u.host==="sakinaquran.net"){var p=u.pathname.replace(/^\/|\/$/g,""),q=u.searchParams.get("page");if(!p&&u.hash)p=u.hash.slice(1);if(go[p]!==undefined){e.preventDefault();e.stopImmediatePropagation();A.nav(go[p]+(p==="mushaf"&&q?"/"+q:""));return}}
+a.target="_blank";a.rel="noopener"},true);
+addEventListener("hashchange",function(){var k=location.hash.slice(1);if(go[k]&&k&&k!=="radio"&&k!=="prayer")A.nav(go[k])});
+var M=HTMLMediaElement.prototype,pl=M.play;M.play=function(){var el=this;if(!el.__pv){el.__pv=1;["play","pause","playing"].forEach(function(v){el.addEventListener(v,function(){if(!el.muted)A.sound(window,el,v!=="pause",info)})})}return pl.apply(el,arguments)};
+function info(){var m=navigator.mediaSession&&navigator.mediaSession.metadata,t=document.querySelector("#onAir .oa-title");return{t:m&&m.title||t&&t.textContent||"إذاعة القرآن الكريم",s:m&&m.artist||"بث مباشر"}}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{var o={};new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{month:"numeric"}).formatToParts(new Date()).forEach(function(x){o[x.type]=x.value});if(+o.month===9)document.documentElement.classList.add("rm-now")}catch(e){}</script>
