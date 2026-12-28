@@ -571,6 +571,8 @@ def mushaf(ctx: Ctx) -> dict:
                "in the Hafs narration from Asim, with a surah and juz index, bookmarks to keep your place, and an "
                "automatic return to the last page you read.</p>"),
         body=body, trail=[HOME_TRAIL, ("/en/quran/", "The Holy Quran"), (None, "Madinah Mushaf")],
+        links=[("/en/surahs/", "Surahs"), ("/en/quran/", "The Holy Quran"),
+               ("/en/memorization-quiz/", "Memorization quiz"), ("/en/weekly-wird/", "Weekly wird")],
         head_extra=['<link rel="stylesheet" href="/mushaf.css?v={{v:/mushaf.css}}">',
                     '<script src="/mushaf-data.js?v={{v:/mushaf-data.js}}" defer></script>',
                     '<script src="/mushaf.js?v={{v:/mushaf.js}}" defer></script>'],

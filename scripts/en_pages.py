@@ -387,7 +387,8 @@ def build_surahs(ctx: Ctx) -> list[dict]:
         body='<div class="grid">' + "".join(cards) + "</div>",
         trail=trail, cta=CTA.format(text="Choose any reciter and listen with continuous play and a sleep timer",
                                     href="/#quran"),
-        links=[("/en/", "Sakina Quran"), ("/en/reciters/", "Reciters"), ("/en/quran/", "The Holy Quran")],
+        links=[("/en/", "Sakina Quran"), ("/en/reciters/", "Reciters"), ("/en/quran/", "The Holy Quran"),
+               ("/en/memorization-quiz/", "Memorization quiz"), ("/en/weekly-wird/", "Weekly wird")],
         sitemap=wave_sitemap(ctx, "surahs")))
 
     for s in ctx.reg["surahs"]:
@@ -947,6 +948,7 @@ def radio_device(ctx: Ctx) -> str:
 
 # English-only touches for the home: the clips sit after the day's ayah, as the Arabic home's order
 # has no place for them; the shortcut tiles take the English labels' width.
+EN_HOME_GUARD = '<script>/* Dec 27 regression guard: date + section tabs work before app-core loads.\n   A tap on الإذاعات before the app booted used to leave for the /radio/ SEO page,\n   and the date pill stood empty until home-hub ran. Both are settled here, first. */\n(function(){try{var el=document.getElementById("hubDate");if(el&&!el.textContent.replace(/\\u200b/g,"").trim()){var d=new Date(),tz=null;try{tz=JSON.parse(localStorage.getItem("sakina:cityTz")||"null")}catch(e){}\nvar out="",g="";try{out=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric",timeZone:tz||undefined}).format(d)}catch(e){try{out=new Intl.DateTimeFormat("en-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(d)}catch(e2){}}\ntry{g=new Intl.DateTimeFormat("en-GB",{weekday:"long",day:"numeric",month:"long",timeZone:tz||undefined}).format(d)}catch(e){}\nif(!out&&!g)g=d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear();\nel.textContent=[out,g].filter(Boolean).join(" · ");}}catch(e){}\nvar S={"/":"radio","/en/radio/":"radio","/en/quran/":"quran","/en/ruqyah/":"ruqyah","/en/adhkar/":"adhkar","/en/prayer-times/":"prayer"};\ndocument.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;\nvar a=e.target.closest&&e.target.closest("a");if(!a)return;var v=S[a.getAttribute("href")];if(!v||a.closest(".brand-intro"))return;\nif(window.__sakinaRouterReady)return; /* app-core handles it once booted; tabs open at top, body /radio/ links go to stations */\ne.preventDefault();if(v==="radio"&&!a.dataset.nav)window.sakinaToStations=function(){var t=document.getElementById("stationsHeading");if(t)t.scrollIntoView({block:"start"})};\nif(location.hash==="#"+v){if(v==="radio"&&window.sakinaToStations){window.sakinaToStations();window.sakinaToStations=null}else scrollTo(0,0)}else location.hash="#"+v;},true);})();</script>'
 EN_HOME_CSS = ('<style id="enHomeCss">#v-radio>#hubClips{order:10}#v-radio>#ayahDay{order:9}'
                '#v-radio .discover-tools .discover-card b{font-size:.82rem;line-height:1.25}'
                'a.hub-search,a.hub-search *{text-decoration:none;color:inherit}a.hub-search small{color:var(--dim)}'
@@ -1053,7 +1055,7 @@ def build_adhkar(ctx: Ctx) -> list[dict]:
     rest = "".join(adhkar_card(a, "In Arabic with English translation, source and count.")
                    for a in ctx.reg["adhkar"]
                    if a["slug"] not in ADHKAR_MAIN
-                   and ctx.adhkar[a["slug"]].get("source_kind") not in ("quran", "sunnah"))
+                   and ctx.adhkar[a["slug"]].get("source_kind") not in ("quran", "sunnah", "composite"))
     quran_cards = "".join(adhkar_card(a, "Complete verses in Arabic with Pickthall translation, surah and verse number.")
                           for a in ctx.reg["adhkar"]
                           if ctx.adhkar[a["slug"]].get("source_kind") == "quran")
@@ -1070,10 +1072,15 @@ def build_adhkar(ctx: Ctx) -> list[dict]:
               '<a class="card" href="/en/quran-before-sleep/"><b>Quran before sleep</b>'
               '<small>Surahs and verses from the Sunnah, with audio and a sleep timer.</small></a></div>'
               f'<h2>Adhkar and duas from Hisn al-Muslim</h2><div class="grid">{rest}</div>'
-              f'<h2>Duas from the Quran</h2><div class="grid">{quran_cards}</div>'),
+              + ('<h2>Comprehensive duas</h2><div class="grid">' + "".join(
+                  adhkar_card(a, "In Arabic with English translation and an honest source breakdown for each part.")
+                  for a in ctx.reg["adhkar"]
+                  if ctx.adhkar[a["slug"]].get("source_kind") == "composite") + '</div>')
+              + f'<h2>Duas from the Quran</h2><div class="grid">{quran_cards}</div>'),
         trail=[HOME_TRAIL, (None, "Adhkar")],
         cta=CTA.format(text="The adhkar with a counter and daily reminders", href="/#adhkar"),
-        links=[("/en/", "Sakina Quran"), ("/en/ruqyah/", "Ruqyah"), ("/en/prayer-times/", "Prayer times")],
+        links=[("/en/", "Sakina Quran"), ("/en/ruqyah/", "Ruqyah"), ("/en/prayer-times/", "Prayer times"),
+               ("/en/memorization-quiz/", "Memorization quiz"), ("/en/weekly-wird/", "Weekly wird")],
         sitemap={"lastmod": NEW_LASTMOD, "priority": "0.8"})]
     for a in ctx.reg["adhkar"]:
         if a["slug"] not in names or ctx.adhkar.get(a["slug"], {}).get("source_kind") == "sunnah":
@@ -1113,6 +1120,11 @@ def build_adhkar(ctx: Ctx) -> list[dict]:
                          'rel="noopener noreferrer">Tanzil Project</a> (CC BY 3.0, unchanged). English translation '
                          'by Mohammed Marmaduke William Pickthall, via Tanzil. A translation gives the meaning; '
                          'it is not a replacement for the Arabic Quran above.</p>')
+        elif cat.get("source_kind") == "composite":
+            boxes.append('<p class="muted">This dua is composed of parts from different sources; it is not a '
+                         'single text from Hisn al-Muslim nor one hadith. The source of each part is stated in '
+                         'the source line above, and what is not established from the Prophet ﷺ is not '
+                         'attributed to him. English translation prepared for Sakina.</p>')
         else:
             boxes.append('<p class="muted">Arabic texts are from Hisn al-Muslim (Fortress of the Muslim) by '
                          'Dr. Said bin Ali bin Wahf Al-Qahtani, with references as given in the book. English '
@@ -1143,7 +1155,8 @@ def build_adhkar(ctx: Ctx) -> list[dict]:
                    "dua-when-difficult": ["distress", "anxiety-sorrow", "istikhara"],
                    "kaffarat-al-majlis": ["istighfar", "salawat", "anger"],
                    "dua-for-parents": ["dua-for-newborn-children", "dua-for-deceased", "dua-for-rizq"],
-                   "dua-for-rizq": ["debt", "dua-for-parents", "entering-market"]}
+                   "dua-for-rizq": ["debt", "dua-for-parents", "entering-market"],
+                   "dua-surrender-overthinking": ["anxiety-sorrow", "distress", "istikhara"]}
         others = [(f"/en/adhkar/{o}/", names[o]) for o in related.get(slug, ADHKAR_MAIN) if o != slug][:3]
         n = len(cat["texts"])
         pages.append(make_page(
@@ -1476,7 +1489,8 @@ def build_misc(ctx: Ctx) -> list[dict]:
                                 "you choose."}}]}],
         cta=CTA.format(text="Every surah by more than 240 reciters, with a sleep timer", href="/#quran"),
         links=[("/en/adhkar/sleep/", "Sleep adhkar"), ("/en/surahs/al-mulk/", "Surah Al-Mulk"),
-               ("/en/ruqyah/", "Ruqyah"), ("/en/surahs/", "Surahs")],
+               ("/en/ruqyah/", "Ruqyah"), ("/en/surahs/", "Surahs"),
+               ("/en/memorization-quiz/", "Memorization quiz"), ("/en/weekly-wird/", "Weekly wird")],
         sitemap=ar_sitemap(ctx, "quran-before-sleep"))
     sleep_page["head_extra"] = [SLEEP_CSS]
     pages.append(sleep_page)
@@ -1746,7 +1760,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
                  f'<section class="box"><h2>Well-known reciters</h2><div class="links">{rlinks}</div></section>'
                  '<section class="box"><h2>The Sakina player</h2><p>The full Sakina player has every surah by more '
                  'than 240 reciters, continuous play, a sleep timer and lock-screen controls. Its interface is in '
-                 'Arabic for now.</p><p><a class="chip primary" data-open-ar="1" href="/#radio">Open the Sakina player</a></p></section>')
+                 'Arabic for now.</p><p><a class="chip primary" data-open-ar="1" href="/#radio">Open the Sakina player</a></p></section>' + EN_HOME_GUARD)
     pages.append(make_page(
         ctx, path="en", alt="",
         title="Sakina Quran: Listen to the Quran and Live Quran Radio",

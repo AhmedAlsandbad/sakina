@@ -20,7 +20,7 @@ html.stg-open,html.stg-open body{overflow:hidden}
   --stg-glow1:rgba(46,150,105,.16);--stg-glow2:rgba(214,160,72,.28);--stg-sil:#d6c19a;--stg-star:#b48a45;--stg-halo:rgba(255,252,244,.55);--stg-btn:rgba(0,0,0,.04);--stg-btnline:rgba(0,0,0,.12);--stg-track:rgba(0,0,0,.1);--stg-paper:#fffbf2}
 .stg{--stg-v:var(--stg-vink,var(--stg-ink));--stg-h:var(--stg-hl,var(--stg-hl-auto));--stg-card:rgba(8,10,10,.38);--stg-card-line:rgba(255,255,255,.09)}
 
-.stg-frame{position:relative;display:flex;flex-direction:column;width:min(100vw,calc(100dvh * 9 / 16));height:100dvh;overflow:hidden;
+.stg-frame{position:relative;display:flex;flex-direction:column;width:min(100vw,calc(100svh * 9 / 16));height:100vh;height:100svh;overflow:hidden;
   padding:max(12px,env(safe-area-inset-top)) 20px max(12px,env(safe-area-inset-bottom));background:linear-gradient(180deg,var(--stg-bg1),var(--stg-bg2))}
 @media (max-aspect-ratio:9/16){.stg-frame{width:100vw}}
 .stg-frame>*{position:relative}
@@ -158,7 +158,7 @@ html.stg-open,html.stg-open body{overflow:hidden}
 .stg-clean{cursor:none}
 /* page mode + hide: the mushaf page itself fills the whole screen, edge to edge */
 .stg[data-mode="page"].stg-clean .stg-frame{width:100vw;padding:0}
-.stg[data-mode="page"].stg-clean .stg-bg,.stg[data-mode="page"].stg-clean .stg-top,.stg[data-mode="page"].stg-clean .stg-foot,.stg[data-mode="page"].stg-clean .stg-brand,.stg[data-mode="page"].stg-clean .stg-note{display:none}
+.stg[data-mode="page"].stg-clean .stg-bg,.stg[data-mode="page"].stg-clean .stg-top,.stg[data-mode="page"].stg-clean .stg-brand,.stg[data-mode="page"].stg-clean .stg-note{display:none}
 .stg[data-mode="page"].stg-clean .stg-bar{position:absolute}
 .stg[data-mode="page"].stg-clean .stg-body{padding:0}
 .stg[data-mode="page"].stg-clean .stg-paper{border-radius:0;box-shadow:none;max-height:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
@@ -235,3 +235,95 @@ html[data-motion="reduce"] .stg-bg i,html[data-motion="reduce"] .stg-in,html[dat
 /* the site's own <footer> look (top rule + tint) leaked into the player controls */
 .stg footer.stg-foot{margin-top:0;border-top:0;background:none}
 .stg:not([data-mode="page"]) .stg-verse::before{display:none}
+
+/* Dec 27 (Mo's iPhone screenshot): in full-screen page mode the page was
+   cropped at the bottom with dead space under it and the bottom options
+   were nowhere to be seen. Two causes: the frame was sized in dvh, which
+   on iOS Safari can report the large viewport while the browser bars are
+   still showing (so the layout is taller than the visible area and the
+   page bottom + controls fall below it), and clean mode hid the footer
+   controls and page nav entirely. The frame now uses svh (the small,
+   bars-visible viewport; identical to full height in true fullscreen),
+   and the bottom options stay visible in flow under the paper, so the
+   paper shrinks to fit above them instead of running underneath. */
+.stg[data-mode="page"].stg-clean .stg-foot{display:grid;flex:none;padding:8px 20px calc(10px + env(safe-area-inset-bottom));
+  background:var(--stg-paper);color:var(--stg-paper-ink);border-top:1px solid var(--stg-paper-line);
+  --stg-ink:#1d2a23;--stg-dim:#6d7a70;--stg-track:rgba(29,42,35,.14)}
+.stg[data-mode="page"].stg-clean .stg-pnav{opacity:1;visibility:visible;pointer-events:auto}
+.stg[data-mode="page"].stg-clean .stg-pfoot{justify-content:space-between}
+.stg-cleanexit{display:none}
+.stg[data-mode="page"].stg-clean .stg-cleanexit{display:grid}
+/* The mushaf reader's immersive rule hides every <footer>; when the stage
+   itself goes fullscreen that also hid the stage controls footer. */
+body.mr-immersive .stg .stg-foot{display:grid!important}
+.stg-hint{max-width:calc(100vw - 32px);white-space:normal;text-align:center;line-height:1.7}
+html.stg-open .dock,html.stg-open .dock-toggle,html.stg-open .tabs-bottom{display:none!important}
+
+/* Dec 27 v3 (Mo): huge empty space at the top on mobile + page still cropped
+   on his iPhone. Compact the mobile header stack, drop the paper header in
+   clean full-screen (the surah banner inside the page already names it),
+   and keep the bottom options compact so the page gets the height. */
+@media (max-width:600px){
+  .stg-frame{padding-top:max(6px,env(safe-area-inset-top))}
+  .stg-bar{min-height:40px}
+  .stg-ic{width:38px;height:38px}
+  .stg-top{padding:6px 0 4px;gap:10px}
+  .stg-disc{width:46px;height:46px}
+  .stg-disc b{width:32px;height:32px;font-size:.85rem}
+  .stg-surah{font-size:1.25rem;line-height:1.35}
+  .stg-rec{font-size:.85rem}
+  .stg-body{padding:4px 0 2px}
+  .stg-note{margin-top:6px;font-size:.76rem;line-height:1.6}
+  .stg-foot{gap:5px;padding-top:4px}
+  .stg-play{width:58px;height:58px}
+  .stg-brand{min-height:22px;margin-top:2px}
+}
+.stg[data-mode="page"].stg-clean .stg-phead{display:none}
+.stg[data-mode="page"].stg-clean .stg-pbox{padding-top:8px}
+.stg[data-mode="page"].stg-clean .stg-foot{padding-top:6px;gap:4px}
+.stg[data-mode="page"].stg-clean .stg-play{width:54px;height:54px}
+.stg[data-mode="page"].stg-clean .stg-ctrl{gap:22px}
+
+/* Dec 27 v4 (Mo's 16:55 screenshot: page cropped at ~67%, no bottom options,
+   dead patterned space below — on the live build). Root causes found:
+   (1) JS sized the stage from visualViewport.height/offsetTop; on iOS Safari
+   those values are stale/wrong while its bars animate, so the frame could be
+   taller than the visible area and the footer fell below it. CSS svh is the
+   bars-visible height by definition — use it alone, no JS inline sizing.
+   (2) The height chain frame>body>page>paper relied on flex alone while
+   site-wide rules target the same elements (.stg-body is a <main>: min-height
+   60vh and a handoff padding-bottom). Pin every link explicitly so the
+   paper always fills the body and the options always sit under it. */
+.stg{height:100vh;height:100svh}
+.stg-frame{height:100%}
+.stg[data-mode="page"] .stg-body{flex:1 1 0;min-height:0!important;padding:0!important}
+.stg[data-mode="page"] .stg-page{height:100%;min-height:0}
+.stg[data-mode="page"] .stg-paper{height:100%;min-height:0;max-height:100%}
+.stg[data-mode="page"] .stg-pbox{flex:1 1 0;min-height:0}
+.stg[data-mode="page"] .stg-pfoot{flex:none}
+.stg[data-mode="page"].stg-clean .stg-foot{flex:none;position:relative;z-index:2}
+
+/* Hill-climbing result (Dec 27, scored at 440x700 + 440x780: fit 30,
+   options visible 20, top space 10, readability 25, touch 15, minus waste):
+   baseline 93.7 -> compact foot 94.3 -> line-height 1.95 95.1 ->
+   44px page-nav/skip targets 97.1 -> line-height 2.0 97.8 -> wider side
+   padding 97.8 (plateau; adopted for calmer margins). */
+.stg[data-mode="page"].stg-clean .stg-play{width:48px;height:48px}
+.stg[data-mode="page"].stg-clean .stg-foot{padding:4px 16px calc(6px + env(safe-area-inset-bottom));gap:2px}
+.stg[data-mode="page"].stg-clean .stg-pbox{padding:6px 16px 2px}
+.stg[data-mode="page"].stg-clean .stg-ptext{line-height:2}
+.stg[data-mode="page"].stg-clean .stg-pfoot{min-height:44px}
+.stg[data-mode="page"].stg-clean .stg-sban{margin:.1em 0 .2em;line-height:1.65}
+.stg[data-mode="page"].stg-clean .stg-times{font-size:.72rem}
+.stg[data-mode="page"].stg-clean .stg-pnav{width:44px;height:44px}
+.stg[data-mode="page"].stg-clean .stg-skip{width:44px;height:44px}
+
+/* Dec 27 v5 (re-check at Mo's ask, iPhone sizes, no Fullscreen API):
+   the page and bottom options now fit, but the first line's upper marks
+   touched the top edge, the swipe hint covered the middle of the page,
+   and the exit target was 38px. Give the text breathing room (fitPage
+   already subtracts the padding), move the hint above the controls,
+   and make exit a full 44px target. */
+.stg[data-mode="page"].stg-clean .stg-pbox{padding-top:16px}
+.stg[data-mode="page"].stg-clean .stg-hint{top:auto;bottom:calc(152px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:.8rem;padding:7px 14px}
+.stg[data-mode="page"].stg-clean .stg-cleanexit{width:44px;height:44px}

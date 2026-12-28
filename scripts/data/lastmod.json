@@ -1,7 +1,7 @@
 {
 "/": {
 "d": "2026-12-28",
-"h": "6328feefea6c2c9a"
+"h": "8b9522f90d4939a9"
 },
 "about": {
 "d": "2026-12-27",
@@ -9,11 +9,11 @@
 },
 "adhkar": {
 "d": "2026-12-27",
-"h": "d50f3b7b1e62ae9e"
+"h": "97fa31cba7d35a04"
 },
 "adhkar/adhan": {
 "d": "2026-12-27",
-"h": "184a7c3fa487e6e1"
+"h": "2f5bc3fde5c091e3"
 },
 "adhkar/after-prayer": {
 "d": "2026-12-27",
@@ -21,143 +21,147 @@
 },
 "adhkar/anger": {
 "d": "2026-12-27",
-"h": "6a98dbb8b1c868ca"
+"h": "b0764305d1ddad1a"
 },
 "adhkar/anxiety-sorrow": {
 "d": "2026-12-27",
-"h": "1e04f63967b6db1d"
+"h": "5be976ade276f00c"
 },
 "adhkar/calamity": {
 "d": "2026-12-27",
-"h": "c129aa4469d4991a"
+"h": "e729999dfdf21ec8"
 },
 "adhkar/clothes": {
 "d": "2026-12-27",
-"h": "f5836a1c3861f0de"
+"h": "ec045ac6b53ff311"
 },
 "adhkar/condolence": {
 "d": "2026-12-27",
-"h": "bcb0d28a52c222da"
+"h": "57c802462b4d0019"
 },
 "adhkar/debt": {
 "d": "2026-12-27",
-"h": "ecd500420e7a74af"
+"h": "5a9f3a731955c75e"
 },
 "adhkar/distress": {
 "d": "2026-12-27",
-"h": "58bd2b4cb0138d3a"
+"h": "6f91bd3d8c2acea6"
 },
 "adhkar/dreams": {
 "d": "2026-12-27",
-"h": "862d2f4c3a9ab5ae"
+"h": "0a5ceead3f6480a5"
 },
 "adhkar/dua-after-tashahhud": {
 "d": "2026-12-27",
-"h": "5d8304b4c7693043"
+"h": "d296ea9e5e734e36"
 },
 "adhkar/dua-breaking-fast": {
 "d": "2026-12-27",
-"h": "443134d62a8e501c"
+"h": "162a709404fbfc70"
 },
 "adhkar/dua-for-deceased": {
 "d": "2026-12-27",
-"h": "4c2f28eb477acb01"
+"h": "182185499355be1d"
 },
 "adhkar/dua-for-marriage": {
 "d": "2026-12-27",
-"h": "7ef856bcbe26ccbb"
+"h": "9cad15dcd57aad89"
 },
 "adhkar/dua-for-newborn-children": {
 "d": "2026-12-27",
-"h": "e17047e389ab0d42"
+"h": "e0278ab30e9ee676"
 },
 "adhkar/dua-for-pain": {
 "d": "2026-12-27",
-"h": "044ddd9201af2c87"
+"h": "9b62fe951b22cfc6"
 },
 "adhkar/dua-for-parents": {
 "d": "2026-12-27",
-"h": "7787b3c45e7c2ea8"
+"h": "14ff471625d22431"
 },
 "adhkar/dua-for-rain-seeking": {
 "d": "2026-12-27",
-"h": "d88b8b95d9a62cca"
+"h": "3a9beccbd73b6b7d"
 },
 "adhkar/dua-for-rizq": {
 "d": "2026-12-27",
-"h": "e65c174cf25df933"
+"h": "7820184030aba9dc"
 },
 "adhkar/dua-in-sujud": {
 "d": "2026-12-27",
-"h": "312a03fa6bda3227"
+"h": "26038550ea205370"
+},
+"adhkar/dua-surrender-overthinking": {
+"d": "2026-12-27",
+"h": "67f58b4afeaed6f0"
 },
 "adhkar/dua-when-difficult": {
 "d": "2026-12-27",
-"h": "7e26eaf54bacc001"
+"h": "b27420951e71a00b"
 },
 "adhkar/entering-market": {
 "d": "2026-12-27",
-"h": "cb61faac0d919896"
+"h": "a9bfddc6430a2bf4"
 },
 "adhkar/evening": {
 "d": "2026-12-27",
-"h": "4b7ad47f0d994af0"
+"h": "24e42c41a85424cc"
 },
 "adhkar/food": {
 "d": "2026-12-27",
-"h": "764edd8f89fe9c85"
+"h": "07dabd4ab67f6e2f"
 },
 "adhkar/hajj-umrah-duas": {
 "d": "2026-12-27",
-"h": "f509880987356273"
+"h": "ad0e36097cbba39d"
 },
 "adhkar/home": {
 "d": "2026-12-27",
-"h": "eb412b25a5f1a638"
+"h": "b067333f0485019d"
 },
 "adhkar/istighfar": {
 "d": "2026-12-27",
-"h": "2b4bc7337da01db3"
+"h": "c84aa6ecf3797681"
 },
 "adhkar/istikhara": {
 "d": "2026-12-27",
-"h": "588e0ac4f44b9972"
+"h": "e92bd7ee9e8d5f61"
 },
 "adhkar/kaffarat-al-majlis": {
 "d": "2026-12-27",
-"h": "c3837601e3ad17dc"
+"h": "df8067d9906b0ce3"
 },
 "adhkar/morning": {
 "d": "2026-12-27",
-"h": "181a9a41ee8e2ee9"
+"h": "0f6f9dd93e7ac720"
 },
 "adhkar/mosque": {
 "d": "2026-12-27",
-"h": "2468086c83a7d415"
+"h": "270cab5ab82b49e9"
 },
 "adhkar/new-moon": {
 "d": "2026-12-27",
-"h": "1542aaaccd998793"
+"h": "acc9d0da23a70c8f"
 },
 "adhkar/opening-dua": {
 "d": "2026-12-27",
-"h": "fcc30c0b7709a1ef"
+"h": "f70b4e155ca0443c"
 },
 "adhkar/qunut-witr": {
 "d": "2026-12-27",
-"h": "e94bf39a35d36ea7"
+"h": "00782b43310af2cc"
 },
 "adhkar/rain": {
 "d": "2026-12-27",
-"h": "7e6c7aafbcdb1caf"
+"h": "4e865db98d01976c"
 },
 "adhkar/rooster-donkey": {
 "d": "2026-12-27",
-"h": "234e06d0d46a2b4d"
+"h": "9c50aa0219c579fe"
 },
 "adhkar/salawat": {
 "d": "2026-12-27",
-"h": "8909cd258e0362db"
+"h": "23d561bfa7e068b9"
 },
 "adhkar/sleep": {
 "d": "2026-12-27",
@@ -165,39 +169,39 @@
 },
 "adhkar/sneezing": {
 "d": "2026-12-27",
-"h": "75b8f8ac0d349470"
+"h": "ce6cf1be8d5a2231"
 },
 "adhkar/toilet": {
 "d": "2026-12-27",
-"h": "b78dad11ea13bf19"
+"h": "e9ccf81f04b7a690"
 },
 "adhkar/travel": {
 "d": "2026-12-27",
-"h": "a3610b34e70e1cdf"
+"h": "873c1f0e73c2e035"
 },
 "adhkar/virtues-of-tasbih": {
 "d": "2026-12-27",
-"h": "86c36dd24a0adba0"
+"h": "e20dc28546d1fd4d"
 },
 "adhkar/visiting-graves": {
 "d": "2026-12-27",
-"h": "837018f9b1ebc5b5"
+"h": "d610a9538b75350a"
 },
 "adhkar/visiting-sick": {
 "d": "2026-12-27",
-"h": "d2ebf80f2aae4c1e"
+"h": "255fe7d0bd435f8c"
 },
 "adhkar/waking-up": {
 "d": "2026-12-27",
-"h": "cb1dc016a5e403f8"
+"h": "31b3f2ac61a6b8f0"
 },
 "adhkar/wind-thunder": {
 "d": "2026-12-27",
-"h": "ec5bc82a1c709148"
+"h": "f49aad69295d6452"
 },
 "adhkar/wudu": {
 "d": "2026-12-27",
-"h": "fb8329c088f1cfb8"
+"h": "ae3f45eb545e1b59"
 },
 "contact": {
 "d": "2026-12-27",
@@ -209,7 +213,7 @@
 },
 "en": {
 "d": "2026-12-27",
-"h": "55b9338f04b8d6e6"
+"h": "7470a56e84c365e0"
 },
 "en/about": {
 "d": "2026-12-27",
@@ -217,7 +221,7 @@
 },
 "en/adhkar": {
 "d": "2026-12-27",
-"h": "1b1fb2f55d487201"
+"h": "174cf35b3b37d9d4"
 },
 "en/adhkar/adhan": {
 "d": "2026-12-27",
@@ -294,6 +298,10 @@
 "en/adhkar/dua-in-sujud": {
 "d": "2026-12-27",
 "h": "8a9a15c54046617e"
+},
+"en/adhkar/dua-surrender-overthinking": {
+"d": "2026-12-27",
+"h": "ca52de384e94757a"
 },
 "en/adhkar/dua-when-difficult": {
 "d": "2026-12-27",
@@ -413,155 +421,155 @@
 },
 "en/mushaf": {
 "d": "2026-12-27",
-"h": "85d95063f2caf927"
+"h": "b7f9b290fdf36f72"
 },
 "en/prayer-times": {
 "d": "2026-12-27",
 "h": "a4b89357754c7e30"
 },
 "en/prayer-times/abu-dhabi": {
-"d": "2026-12-27",
-"h": "32323e68096cc78f"
+"d": "2026-12-28",
+"h": "95adab1515288fb4"
 },
 "en/prayer-times/al-ain": {
-"d": "2026-12-27",
-"h": "300fc9284227b7b4"
+"d": "2026-12-28",
+"h": "26f26a18611fd12b"
 },
 "en/prayer-times/alexandria": {
-"d": "2026-12-27",
-"h": "aaf5b68edd149112"
+"d": "2026-12-28",
+"h": "bc6a8947c4245d14"
 },
 "en/prayer-times/algiers": {
-"d": "2026-12-27",
-"h": "450ddf67698d24c4"
+"d": "2026-12-28",
+"h": "1dec9da0ad38799a"
 },
 "en/prayer-times/amman": {
-"d": "2026-12-27",
-"h": "f8bcd48fbde574cd"
+"d": "2026-12-28",
+"h": "ef3632d062cfc24b"
 },
 "en/prayer-times/baghdad": {
-"d": "2026-12-27",
-"h": "3f21975fc83574ee"
+"d": "2026-12-28",
+"h": "b61e7c6ea0223c1b"
 },
 "en/prayer-times/beirut": {
-"d": "2026-12-27",
-"h": "433d255f73cddfb7"
+"d": "2026-12-28",
+"h": "0ffbb7c5e0746ed6"
 },
 "en/prayer-times/cairo": {
-"d": "2026-12-27",
-"h": "ab08c65b79a1b278"
+"d": "2026-12-28",
+"h": "458516f6ad5f059f"
 },
 "en/prayer-times/casablanca": {
 "d": "2026-12-27",
 "h": "4d38180211296bd7"
 },
 "en/prayer-times/damascus": {
-"d": "2026-12-27",
-"h": "778587d8a30182a5"
+"d": "2026-12-28",
+"h": "0028c9f87c4e75ca"
 },
 "en/prayer-times/dammam": {
-"d": "2026-12-27",
-"h": "7cbe52749c025fe3"
+"d": "2026-12-28",
+"h": "1d822b221f9be7d4"
 },
 "en/prayer-times/doha": {
-"d": "2026-12-27",
-"h": "ca50d68bbfd31120"
+"d": "2026-12-28",
+"h": "80158bce0cdcfe32"
 },
 "en/prayer-times/dubai": {
-"d": "2026-12-27",
-"h": "479680a0550de20b"
+"d": "2026-12-28",
+"h": "cd320fbebeecd62d"
 },
 "en/prayer-times/gaza": {
-"d": "2026-12-27",
-"h": "c81669703f51edf3"
+"d": "2026-12-28",
+"h": "3588649a7c9fa6c5"
 },
 "en/prayer-times/giza": {
-"d": "2026-12-27",
-"h": "1b84389de84bd3a5"
+"d": "2026-12-28",
+"h": "fde1845c06da72bc"
 },
 "en/prayer-times/istanbul": {
-"d": "2026-12-27",
-"h": "2bbb3456a0dd15a9"
+"d": "2026-12-28",
+"h": "4a1edd887492cdca"
 },
 "en/prayer-times/jeddah": {
-"d": "2026-12-27",
-"h": "6317f814ce59529b"
+"d": "2026-12-28",
+"h": "f16fe1761129d9a1"
 },
 "en/prayer-times/jerusalem": {
-"d": "2026-12-27",
-"h": "d23e7696cca13251"
+"d": "2026-12-28",
+"h": "604d7c0e7c63f4d5"
 },
 "en/prayer-times/khartoum": {
-"d": "2026-12-27",
-"h": "65886b69caa64e38"
+"d": "2026-12-28",
+"h": "18e3a2e0ece2b891"
 },
 "en/prayer-times/kuala-lumpur": {
-"d": "2026-12-27",
-"h": "471455aaf7008cdf"
+"d": "2026-12-28",
+"h": "ee76ba2c8b9b2c63"
 },
 "en/prayer-times/kuwait-city": {
-"d": "2026-12-27",
-"h": "4b9432ed18bfa7ca"
+"d": "2026-12-28",
+"h": "61fe9589fa727469"
 },
 "en/prayer-times/london": {
 "d": "2026-12-27",
 "h": "d8070362d7581e83"
 },
 "en/prayer-times/madinah": {
-"d": "2026-12-27",
-"h": "64f65b213aff0d09"
+"d": "2026-12-28",
+"h": "04d74f0e2067fddd"
 },
 "en/prayer-times/makkah": {
-"d": "2026-12-27",
-"h": "1921d99578445ccb"
+"d": "2026-12-28",
+"h": "d66bdd17b6da8880"
 },
 "en/prayer-times/manama": {
-"d": "2026-12-27",
-"h": "465f7a5de454cf1a"
+"d": "2026-12-28",
+"h": "bf85ab22947cdaee"
 },
 "en/prayer-times/mansoura": {
-"d": "2026-12-27",
-"h": "423d3f266a0d6888"
+"d": "2026-12-28",
+"h": "8ec206530a5236c3"
 },
 "en/prayer-times/muscat": {
-"d": "2026-12-27",
-"h": "d35c435c289424e0"
+"d": "2026-12-28",
+"h": "01aaef1b7a24251c"
 },
 "en/prayer-times/new-york": {
 "d": "2026-12-27",
 "h": "1a559a6e0245281c"
 },
 "en/prayer-times/oran": {
-"d": "2026-12-27",
-"h": "a3c006055795d493"
+"d": "2026-12-28",
+"h": "157b3884b36d4aa5"
 },
 "en/prayer-times/paris": {
-"d": "2026-12-27",
-"h": "808212fef0533320"
+"d": "2026-12-28",
+"h": "389119e58857d2bf"
 },
 "en/prayer-times/rabat": {
 "d": "2026-12-27",
 "h": "aa7f94610f0868b3"
 },
 "en/prayer-times/riyadh": {
-"d": "2026-12-27",
-"h": "a8ce1b1a0bed69c0"
+"d": "2026-12-28",
+"h": "935d629bdb822655"
 },
 "en/prayer-times/sharjah": {
-"d": "2026-12-27",
-"h": "183a555c1b297e23"
+"d": "2026-12-28",
+"h": "2a18f2b37f1057cf"
 },
 "en/prayer-times/tanta": {
-"d": "2026-12-27",
-"h": "b63f9129e238f6c6"
+"d": "2026-12-28",
+"h": "9f64db0cebf6a8a7"
 },
 "en/prayer-times/toronto": {
 "d": "2026-12-27",
 "h": "9fc30b424ecd99a2"
 },
 "en/prayer-times/tunis": {
-"d": "2026-12-27",
-"h": "94e013eff5d98ff4"
+"d": "2026-12-28",
+"h": "374680b787023494"
 },
 "en/privacy": {
 "d": "2026-12-27",
@@ -577,7 +585,7 @@
 },
 "en/quran-before-sleep": {
 "d": "2026-12-27",
-"h": "26f3e711222e1117"
+"h": "f9633cd42299eb1a"
 },
 "en/radio": {
 "d": "2026-12-27",
@@ -621,7 +629,7 @@
 },
 "en/ramadan": {
 "d": "2026-12-28",
-"h": "a595c18bca906a63"
+"h": "5dbd7c05d8e0831b"
 },
 "en/reciters": {
 "d": "2026-12-27",
@@ -1693,7 +1701,7 @@
 },
 "en/sitemap": {
 "d": "2026-12-27",
-"h": "d2a37c1c7ed7042b"
+"h": "00a21dfaf88fab1a"
 },
 "en/sources": {
 "d": "2026-12-27",
@@ -1701,7 +1709,7 @@
 },
 "en/surahs": {
 "d": "2026-12-27",
-"h": "9c5efb810ad79621"
+"h": "2afc6bf19891f56d"
 },
 "en/surahs/aal-e-imran": {
 "d": "2026-12-27",
@@ -2181,155 +2189,155 @@
 },
 "mushaf": {
 "d": "2026-12-27",
-"h": "3f63063cd19c03e0"
+"h": "34e1c3df412e3b10"
 },
 "prayer-times": {
 "d": "2026-12-27",
 "h": "06d08a678bb44a6f"
 },
 "prayer-times/abu-dhabi": {
-"d": "2026-12-27",
-"h": "23419398cc622c19"
+"d": "2026-12-28",
+"h": "bdf767de146139f1"
 },
 "prayer-times/al-ain": {
-"d": "2026-12-27",
-"h": "ccf77d86c753a458"
+"d": "2026-12-28",
+"h": "0b20f7acb4da205c"
 },
 "prayer-times/alexandria": {
-"d": "2026-12-27",
-"h": "2707a0c10402e6e9"
+"d": "2026-12-28",
+"h": "ad83706093c17fe1"
 },
 "prayer-times/algiers": {
-"d": "2026-12-27",
-"h": "61dd9605209c4708"
+"d": "2026-12-28",
+"h": "bdd61bce64c7414f"
 },
 "prayer-times/amman": {
-"d": "2026-12-27",
-"h": "271dfc309a3f1b6e"
+"d": "2026-12-28",
+"h": "5b383a8b0c9c5bab"
 },
 "prayer-times/baghdad": {
-"d": "2026-12-27",
-"h": "94dcd2a4c507f75e"
+"d": "2026-12-28",
+"h": "e323d761812c95d6"
 },
 "prayer-times/beirut": {
-"d": "2026-12-27",
-"h": "d2e25a888da1ae7a"
+"d": "2026-12-28",
+"h": "2c83be4d26a400e9"
 },
 "prayer-times/cairo": {
-"d": "2026-12-27",
-"h": "1e1cbc8aea5b9b48"
+"d": "2026-12-28",
+"h": "47d99affc282c724"
 },
 "prayer-times/casablanca": {
 "d": "2026-12-27",
 "h": "f94ba441cf7f5aa3"
 },
 "prayer-times/damascus": {
-"d": "2026-12-27",
-"h": "df040c61bb3f9db3"
+"d": "2026-12-28",
+"h": "1d463eb5c09787bb"
 },
 "prayer-times/dammam": {
-"d": "2026-12-27",
-"h": "a9607d52a4d5f2e0"
+"d": "2026-12-28",
+"h": "111df93c2d151670"
 },
 "prayer-times/doha": {
-"d": "2026-12-27",
-"h": "8b9c1c8510edac86"
+"d": "2026-12-28",
+"h": "5132a655387fdec8"
 },
 "prayer-times/dubai": {
-"d": "2026-12-27",
-"h": "a8d6c312e0b604b4"
+"d": "2026-12-28",
+"h": "1746067b84405a08"
 },
 "prayer-times/gaza": {
-"d": "2026-12-27",
-"h": "1cfbccbfc56f75ec"
+"d": "2026-12-28",
+"h": "95fcc0b9771ea3f1"
 },
 "prayer-times/giza": {
-"d": "2026-12-27",
-"h": "24dfa0f5ba925cb4"
+"d": "2026-12-28",
+"h": "785d2beb5ecabcbe"
 },
 "prayer-times/istanbul": {
-"d": "2026-12-27",
-"h": "c7da0f3e00c2e6b5"
+"d": "2026-12-28",
+"h": "6f2ab0aab8432df3"
 },
 "prayer-times/jeddah": {
-"d": "2026-12-27",
-"h": "fb3cbd0054a1a01e"
+"d": "2026-12-28",
+"h": "d97ae4a69977baf0"
 },
 "prayer-times/jerusalem": {
-"d": "2026-12-27",
-"h": "f93c7a6f4b9cc86c"
+"d": "2026-12-28",
+"h": "cb559a2b63393aea"
 },
 "prayer-times/khartoum": {
-"d": "2026-12-27",
-"h": "df291bf5cddfe475"
+"d": "2026-12-28",
+"h": "c2dfadc79d6c743e"
 },
 "prayer-times/kuala-lumpur": {
-"d": "2026-12-27",
-"h": "760599dbab71510a"
+"d": "2026-12-28",
+"h": "c47f557c16b284f4"
 },
 "prayer-times/kuwait-city": {
-"d": "2026-12-27",
-"h": "c35e7465abab4676"
+"d": "2026-12-28",
+"h": "4339295d7c5cdc89"
 },
 "prayer-times/london": {
 "d": "2026-12-27",
 "h": "ae65bea303e36d5a"
 },
 "prayer-times/madinah": {
-"d": "2026-12-27",
-"h": "852921bfa0730002"
+"d": "2026-12-28",
+"h": "e399c2e9def2fb2e"
 },
 "prayer-times/makkah": {
-"d": "2026-12-27",
-"h": "c9ebb1d96c69fc85"
+"d": "2026-12-28",
+"h": "94b7d5c566de094a"
 },
 "prayer-times/manama": {
-"d": "2026-12-27",
-"h": "15d33c52f3095ca7"
+"d": "2026-12-28",
+"h": "2fd40cb12d6ab6d3"
 },
 "prayer-times/mansoura": {
-"d": "2026-12-27",
-"h": "3e323f852ebde12a"
+"d": "2026-12-28",
+"h": "3159b951baed8955"
 },
 "prayer-times/muscat": {
-"d": "2026-12-27",
-"h": "25cf57e80d18db3e"
+"d": "2026-12-28",
+"h": "b8ec33ddb089bfa4"
 },
 "prayer-times/new-york": {
 "d": "2026-12-27",
 "h": "9e254dcb433e1a64"
 },
 "prayer-times/oran": {
-"d": "2026-12-27",
-"h": "38bc6985272ff13b"
+"d": "2026-12-28",
+"h": "1baeec326d9df473"
 },
 "prayer-times/paris": {
-"d": "2026-12-27",
-"h": "8d893df0590e8a8c"
+"d": "2026-12-28",
+"h": "0374c4a4a42e003f"
 },
 "prayer-times/rabat": {
 "d": "2026-12-27",
 "h": "21f40064c36014ad"
 },
 "prayer-times/riyadh": {
-"d": "2026-12-27",
-"h": "e3d5bf40009a8f72"
+"d": "2026-12-28",
+"h": "63bb11290530b820"
 },
 "prayer-times/sharjah": {
-"d": "2026-12-27",
-"h": "e8b92a4df7763c20"
+"d": "2026-12-28",
+"h": "de891c5e0127df24"
 },
 "prayer-times/tanta": {
-"d": "2026-12-27",
-"h": "45a6d1fc18dbc417"
+"d": "2026-12-28",
+"h": "e1a3dd1477ce8a60"
 },
 "prayer-times/toronto": {
 "d": "2026-12-27",
 "h": "37d83d54b37056b9"
 },
 "prayer-times/tunis": {
-"d": "2026-12-27",
-"h": "63eb11f989598b9c"
+"d": "2026-12-28",
+"h": "aad8ee9a40bf1bf1"
 },
 "privacy": {
 "d": "2026-12-27",
@@ -2345,7 +2353,7 @@
 },
 "quran-before-sleep": {
 "d": "2026-12-27",
-"h": "83430f99d8e369e1"
+"h": "9476c69f6aa0ea4f"
 },
 "radio": {
 "d": "2026-12-27",
@@ -2389,7 +2397,7 @@
 },
 "ramadan": {
 "d": "2026-12-28",
-"h": "a0e42a90079be17b"
+"h": "962938deffd96edd"
 },
 "reciters": {
 "d": "2026-12-27",
@@ -3469,7 +3477,7 @@
 },
 "surahs": {
 "d": "2026-12-27",
-"h": "8cddd868d08450bc"
+"h": "5b841976d2e5f9b5"
 },
 "surahs/aal-e-imran": {
 "d": "2026-12-27",

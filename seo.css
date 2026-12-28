@@ -350,3 +350,36 @@ html body .rec-hero .seo-head p.rec-bio-src{font-size:.78rem!important;line-heig
 /* Dec 27 (design review finding 37): «افتح سكينة» in an inner page's header is a quiet outline, not the loudest thing on the page */
 html body header .hd>a.chip.primary{background:transparent!important;color:var(--gold)!important;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)!important;font-weight:500!important;box-shadow:none!important}
 html body header .hd>a.chip.primary:hover{background:color-mix(in srgb,var(--gold) 10%,transparent)!important}
+/* Dec 27 (Mo: dua design not the best + opens slowly; hill-climb v1):
+   one calm card per dua, no box-in-box, Kufi heading + count chip on one
+   row, generous naskh line-height for diacritics, source as a quiet footer.
+   Lives in seo.css (seo.bundle.css) so adhkar pages no longer render-block
+   on ui-part2.css. */
+.seo-content section.box[id^="dhikr-"]{padding:20px clamp(16px,4vw,28px);border-radius:20px}
+.seo-content section.box[id^="dhikr-"]>h2{font-family:"Reem Kufi",var(--f-display,serif);color:var(--gold);font-size:1.15rem;line-height:1.7;margin:0 0 4px}
+.seo-content section.box[id^="dhikr-"]>.count{margin:0 0 10px}
+.seo-content section.box[id^="dhikr-"]>p.dhikr{background:none;border:0;border-radius:0;padding:0;font-size:1.42rem;line-height:2.18;color:var(--ink)}
+.seo-content section.box[id^="dhikr-"]>p.muted{margin-top:14px;padding-top:10px;border-top:1px dashed var(--rule);font-size:.8rem;line-height:1.8}
+.seo-content .adhkar-intro-after{color:var(--dim);line-height:1.9;max-width:62ch}
+.seo-content .grid .card{padding:14px 16px;min-height:0}
+.seo-content .grid .card b{font-family:"Reem Kufi",var(--f-display,serif);font-size:1.02rem}
+@media(max-width:560px){.seo-content section.box[id^="dhikr-"]>p.dhikr{font-size:1.32rem;line-height:2.12}}
+/* hill-climb v2: the progress pill was a tall empty capsule eating the first
+   screen; compact row, text + thin bar + filter, 44px touch kept. */
+.seo-content .adhkar-progress{padding:8px 14px!important;min-height:44px;border-radius:999px}
+.seo-content .adhkar-progress .bar{height:5px}
+.seo-content .adhkar-progress .fav-filter{min-height:44px;padding:4px 12px;border-radius:999px}
+html body .seo-content .adhkar-progress{padding-block:8px!important}
+
+/* Dec 27 (Mo: tashkeel needs much fixing + card background not the best;
+   hill-climb measured on the dua text at 440px: Amiri marks float high and
+   shadda+fatha read as doubled marks, Amiri Quran the same, Readex Pro marks
+   sit tight on the letters and stay legible). Dhikr body text therefore uses
+   Readex Pro; Quran ayah text (.quran) keeps Amiri Quran. The pale inner
+   rectangle was the generic .dhikr card shadow (seo.bundle line "niche,…")
+   falling from a transparent paragraph: kill shadow/border on the text. */
+.seo-content section.box[id^="dhikr-"]{background:linear-gradient(180deg,var(--panel),color-mix(in srgb,var(--panel-2) 55%,var(--panel)));
+  border:1px solid color-mix(in srgb,var(--gold) 32%,var(--rule));box-shadow:0 14px 34px -26px rgba(0,0,0,.55)}
+.seo-content section.box[id^="dhikr-"]>p.dhikr{font-family:var(--f-body);font-weight:500;font-size:1.24rem;line-height:2.05;
+  letter-spacing:0;text-rendering:optimizeLegibility;box-shadow:none!important}
+@media(max-width:560px){.seo-content section.box[id^="dhikr-"]>p.dhikr{font-size:1.18rem;line-height:2.02}}

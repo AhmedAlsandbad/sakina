@@ -28,7 +28,7 @@
   /* /en/?station=abudhabi (from the English radio page) picks that station. */
   const asked = new URLSearchParams(location.search).get("station");
   let idx = Math.max(0, cards.findIndex(c => c.dataset.st === (asked && cards.some(k => k.dataset.st === asked) ? asked : store.get("enRadio", "cairo"))));
-  let state = "idle", started = false, retries = 0, retryTimer = 0, tuneTimer = 0, wanted = false;
+  let state = "idle", started = false, retries = 0, retryTimer = 0, stallTimer = 0, tuneTimer = 0, wanted = false;
 
   function tune() {
     if (calm()) return;
@@ -55,7 +55,7 @@
     status.className = "status" + (on ? " live" : st === "error" ? " err" : "");
     status.textContent = {
       idle: started ? "Paused" : "Ready",
-      loading: retries ? `Reconnecting (${retries})…` : "Connecting…",
+      loading: retries ? `Connection lost, reconnecting (${retries})… tap to stop` : "Connecting…",
       playing: "On air now",
       error: "Couldn't play. Check your connection."
     }[st];
@@ -79,7 +79,7 @@
   }
 
   function play() {
-    clearTimeout(retryTimer);
+    clearTimeout(retryTimer); retryTimer = 0;
     wanted = true; started = true;
     // Live streams: always reconnect to the live edge instead of resuming old buffer.
     const url = cards[idx].dataset.stream;
@@ -87,7 +87,7 @@
     paint("loading"); meta();
     document.querySelectorAll("audio,video").forEach(m => { if (m !== audio && !m.paused) m.pause(); });
     if (/\.m3u8(\?|$)/.test(url) && !audio.canPlayType("application/vnd.apple.mpegurl")) { hlsAttach(url); return; }
-    audio.src = url;
+    audio.src = url + (url.includes("?") ? "&" : "?") + "t=" + Date.now();
     const p = audio.play();
     if (p && p.catch) p.catch(e => { if (e && e.name === "NotAllowedError") { wanted = false; paint("idle"); } });
   }
@@ -102,7 +102,14 @@
       if (t !== hlsTry || !wanted) return;
       if (!window.Hls || !window.Hls.isSupported()) { wanted = false; paint("error"); return; }
       hls = new window.Hls({ lowLatencyMode: false });
-      hls.on(window.Hls.Events.ERROR, (_, d) => { if (d && d.fatal && t === hlsTry) { wanted = false; paint("error"); } });
+      hls.on(window.Hls.Events.ERROR, (_, d) => {
+        if (!d || !d.fatal || t !== hlsTry) return;
+        try {
+          if (d.type === window.Hls.ErrorTypes.NETWORK_ERROR) { hls.startLoad(); return; }
+          if (d.type === window.Hls.ErrorTypes.MEDIA_ERROR) { hls.recoverMediaError(); return; }
+        } catch (e) {}
+        fail();
+      });
       hls.loadSource(url); hls.attachMedia(audio);
       const p = audio.play();
       if (p && p.catch) p.catch(e => { if (e && e.name === "NotAllowedError") { wanted = false; paint("idle"); } });
@@ -113,11 +120,25 @@
       sc.src = "https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.light.min.js";
       sc.crossOrigin = "anonymous"; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc);
     });
-    hlsLib.then(go, () => { hlsLib = null; if (t === hlsTry) { wanted = false; paint("error"); } });
+    hlsLib.then(go, () => { hlsLib = null; if (t === hlsTry) fail(); });
   }
 
+  /* Dec 27: a dropped station reconnects until the listener stops it. */
+  function fail() {
+    if (!wanted || retryTimer) return;
+    if (!navigator.onLine) { paint("loading"); return; }
+    retries++;
+    const card = cards[idx];
+    if (card.dataset.stream.includes("qurango.net") && retries % 2 === 0)
+      card.dataset.stream = card.dataset.stream.includes("backup.qurango.net")
+        ? card.dataset.stream.replace("backup.qurango.net", "qurango.net")
+        : card.dataset.stream.replace("://qurango.net", "://backup.qurango.net");
+    paint("loading");
+    retryTimer = setTimeout(() => { retryTimer = 0; if (wanted) play(); },
+      Math.min(30000, 900 * Math.pow(2, Math.min(retries - 1, 5))) + Math.random() * 400);
+  }
   function stop() {
-    wanted = false; clearTimeout(retryTimer); retries = 0;
+    wanted = false; clearTimeout(retryTimer); retryTimer = 0; clearTimeout(stallTimer); retries = 0;
     hlsDetach();
     audio.pause(); audio.removeAttribute("src"); audio.load();
     paint("idle");
@@ -136,16 +157,20 @@
     if (r.bottom < 0 || r.top > innerHeight) hero.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "center" });
   }));
 
-  audio.addEventListener("playing", () => { retries = 0; paint("playing"); });
-  audio.addEventListener("waiting", () => { if (wanted) paint("loading"); });
-  audio.addEventListener("pause", () => { if (state === "playing" && !audio.ended) { wanted = false; paint("idle"); } });
-  audio.addEventListener("error", () => {
-    if (!wanted || !audio.getAttribute("src")) return;
-    if (retries < 3) {
-      retries++; paint("loading");
-      retryTimer = setTimeout(() => { if (wanted) play(); }, 1500 * retries);
-    } else { wanted = false; paint("error"); }
-  });
+  audio.addEventListener("playing", () => { retries = 0; clearTimeout(stallTimer); paint("playing"); });
+  const armStall = () => { clearTimeout(stallTimer); stallTimer = setTimeout(() => { if (wanted && (audio.paused || audio.readyState < 3)) fail(); }, 8000); };
+  audio.addEventListener("waiting", () => { if (wanted) { paint("loading"); armStall(); } });
+  audio.addEventListener("stalled", () => { if (wanted) armStall(); });
+  audio.addEventListener("ended", () => { if (wanted) fail(); });
+  audio.addEventListener("error", () => { if (wanted && audio.getAttribute("src")) fail(); });
+  let wdTime = 0, wdAt = Date.now();
+  setInterval(() => {
+    if (!wanted || retryTimer) { wdTime = audio.currentTime; wdAt = Date.now(); return; }
+    if (Math.abs(audio.currentTime - wdTime) > 0.1) { wdTime = audio.currentTime; wdAt = Date.now(); return; }
+    if (!audio.paused && Date.now() - wdAt > 12000) { wdAt = Date.now(); fail(); }
+  }, 2000);
+  window.addEventListener("online", () => { if (wanted && audio.paused && !retryTimer) { retries = 0; fail(); } });
+  window.addEventListener("offline", () => { if (wanted) paint("loading"); });
   // Another player on the page started: the radio steps back.
   document.addEventListener("play", e => { if (e.target !== audio && busy()) stop(); }, true);
 
@@ -348,7 +373,7 @@
           track: (n, p) => { if (window.sakinaTrack) window.sakinaTrack(n, Object.assign({ surah: ay.s, ayah: ay.a, lang: "en" }, p || {})); } });
         const done = () => { img.disabled = false; };
         if (window.sakinaVerseCard) { go(); done(); return; }
-        const t = document.createElement("script"); t.src = "/verse-card.js?v=8664c954"; t.async = true;
+        const t = document.createElement("script"); t.src = "/verse-card.js?v=a1940818"; t.async = true;
         t.onload = () => { done(); if (window.sakinaVerseCard) go(); };
         t.onerror = () => { done(); img.textContent = "Couldn't load it, try again"; };
         document.head.appendChild(t);

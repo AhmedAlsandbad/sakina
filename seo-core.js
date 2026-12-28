@@ -40,7 +40,7 @@
   const SURAH_SLUGS = ["al-fatiha","al-baqarah","aal-e-imran","an-nisa","al-maidah","al-anam","al-araf","al-anfal","at-tawba","yunus","hud","yusuf","ar-rad","ibrahim","al-hijr","an-nahl","al-isra","al-kahf","maryam","taha","al-anbiya","al-hajj","al-muminun","an-nur","al-furqan","ash-shuara","an-naml","al-qasas","al-ankabut","ar-rum","luqman","as-sajdah","al-ahzab","saba","fatir","ya-sin","as-saffat","sad","az-zumar","ghafir","fussilat","ash-shura","az-zukhruf","ad-dukhan","al-jathiyah","al-ahqaf","muhammad","al-fath","al-hujurat","qaf","adh-dhariyat","at-tur","an-najm","al-qamar","ar-rahman","al-waqiah","al-hadid","al-mujadila","al-hashr","al-mumtahanah","as-saff","al-jumuah","al-munafiqun","at-taghabun","at-talaq","at-tahrim","al-mulk","al-qalam","al-haqqah","al-maarij","nuh","al-jinn","al-muzzammil","al-muddaththir","al-qiyamah","al-insan","al-mursalat","an-naba","an-naziat","abasa","at-takwir","al-infitar","al-mutaffifin","al-inshiqaq","al-buruj","at-tariq","al-ala","al-ghashiyah","al-fajr","al-balad","ash-shams","al-layl","ad-duha","ash-sharh","at-tin","al-alaq","al-qadr","al-bayyinah","az-zalzalah","al-adiyat","al-qariah","at-takathur","al-asr","al-humazah","al-fil","quraysh","al-maun","al-kawthar","al-kafirun","an-nasr","al-masad","al-ikhlas","al-falaq","an-nas"];
   let verseCardP = null;
   const loadVerseCard = () => window.sakinaVerseCard ? Promise.resolve(window.sakinaVerseCard) : verseCardP || (verseCardP = new Promise((res, rej) => {
-    const t = document.createElement("script"); t.src = "/verse-card.js?v=8664c954"; t.async = true;
+    const t = document.createElement("script"); t.src = "/verse-card.js?v=a1940818"; t.async = true;
     t.onload = () => window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card"));
     t.onerror = () => { verseCardP = null; rej(new Error("card")); };
     document.head.appendChild(t);
@@ -90,20 +90,50 @@
       wrap.classList.toggle("playing", st === "playing"); if (card) card.classList.toggle("on", st !== "idle");
       const resumeAt = !live && st === "idle" && !a.currentTime ? posGet(src) : 0;
       if (state && resumeAt) { state.textContent = L("كمّل من ", "Resume from ") + fmt(resumeAt); return; }
-      if (state) state.textContent = EN ? { idle: "Tap to listen", loading: "Loading…", playing: live ? "On air now" : "Playing", error: "Couldn't play, please try again" }[st]
+      if (state) state.textContent = st === "loading" && retries
+        ? L("انقطع البث، جارٍ إعادة الاتصال (" + ard(retries) + ")… اضغط للإيقاف", "Connection lost, reconnecting (" + retries + ")… tap to stop")
+        : EN ? { idle: "Tap to listen", loading: "Loading…", playing: live ? "On air now" : "Playing", error: "Couldn't play, please try again" }[st]
         : { idle: "اضغط للاستماع", loading: "جارٍ التحميل…", playing: live ? "على الهواء الآن" : "يتم التشغيل", error: "تعذّر التشغيل، حاول مرة أخرى" }[st];
     };
-    let retried = false;
+    /* Dec 27 (his ask: playback must not cut and stay cut): a live stream
+       reconnects until the listener stops it, backoff capped at 30 s, the
+       qurango mirror swapped on alternate tries; a recording gets ten
+       tries and resumes at the second it dropped. A frozen-clock watchdog
+       catches drops that fire no waiting/error event. */
+    let want = false, retries = 0, retryT = null, stallT = null, resumePos = 0;
+    const armStall = () => { clearTimeout(stallT); stallT = setTimeout(() => { if (want && (a.paused || a.readyState < 3)) retry(); }, live ? 8000 : 15000); };
     const retry = () => {
-      if (retried) { set("error"); return; }
-      retried = true; set("loading");
-      setTimeout(() => { a.src = live ? src + (src.includes("?") ? "&" : "?") + "t=" + Date.now() : src; a.load(); a.play().catch(() => set("error")); }, 600);
+      if (!want || retryT) return;
+      if (!navigator.onLine) { set("loading"); return; }
+      if (!live && retries >= 10) { want = false; set("error"); return; }
+      retries++;
+      if (!live && a.currentTime > 0) resumePos = a.currentTime;
+      if (src.includes("qurango.net") && retries % 2 === 0)
+        src = src.includes("backup.qurango.net") ? src.replace("backup.qurango.net", "qurango.net") : src.replace("://qurango.net", "://backup.qurango.net");
+      set("loading");
+      retryT = setTimeout(() => {
+        retryT = null; if (!want) return;
+        a.src = live ? src + (src.includes("?") ? "&" : "?") + "t=" + Date.now() : src;
+        a.load();
+        if (!live && resumePos > 0) a.addEventListener("loadedmetadata", () => { if (a.duration > resumePos + 5) a.currentTime = resumePos; }, { once: true });
+        armStall();
+        a.play().catch(e => { if (e && e.name === "NotAllowedError") { want = false; set("idle"); } else retry(); });
+      }, Math.min(30000, 900 * Math.pow(2, Math.min(retries - 1, 5))) + Math.random() * 400);
     };
+    let wdTime = 0, wdAt = Date.now();
+    setInterval(() => {
+      if (!want || a.ended || retryT) { wdTime = a.currentTime; wdAt = Date.now(); return; }
+      if (Math.abs(a.currentTime - wdTime) > 0.1) { wdTime = a.currentTime; wdAt = Date.now(); return; }
+      if (!a.paused && Date.now() - wdAt > (live ? 12000 : 20000)) { wdAt = Date.now(); retry(); }
+    }, 2000);
+    window.addEventListener("online", () => { if (want && a.paused && !retryT) { retries = 0; retry(); } });
+    window.addEventListener("offline", () => { if (want) set("loading"); });
+    a.__skStop = () => { want = false; clearTimeout(retryT); retryT = null; clearTimeout(stallT); a.pause(); set("idle"); };
     btn.addEventListener("click", () => {
-      if (!a.paused) { a.pause(); return; }
-      if (current && current !== a) current.pause();
+      if (want) { want = false; clearTimeout(retryT); retryT = null; clearTimeout(stallT); a.pause(); set("idle"); return; }
+      if (current && current !== a) { if (current.__skStop) current.__skStop(); else current.pause(); }
       current = a;
-      retried = false;
+      want = true; retries = 0;
       if (live) a.src = src + (src.includes("?") ? "&" : "?") + "t=" + Date.now();
       else if (a.error || a.networkState === 3 || !a.currentTime) {
         a.src = src; a.load();
@@ -172,8 +202,8 @@
           // canonical (advance swaps audio in place). Hub page always exists.
           a.dataset.sharePath = (EN ? "/en/surahs/" : "/surahs/") + SURAH_SLUGS[n - 1] + "/";
           title = SURAH + (names[n] || ard(n)) + (reciterName ? BY + reciterName : "");
-          next.textContent = NEXT; retried = false;
-          if (current && current !== a) current.pause(); current = a;
+          next.textContent = NEXT; retries = 0; want = true;
+          if (current && current !== a) { if (current.__skStop) current.__skStop(); else current.pause(); } current = a;
           a.pause(); a.src = src; a.load(); update(); set("loading");
           if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title, artist: reciterName, artwork: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
           a.play().catch(() => retry());
@@ -198,10 +228,12 @@
       a.addEventListener("ended", () => posSet(src, 0));
       if (posGet(src)) set("idle");
     }
-    a.addEventListener("playing", () => set("playing"));
-    a.addEventListener("waiting", () => set("loading"));
-    a.addEventListener("pause", () => set("idle"));
-    a.addEventListener("error", () => { if (a.getAttribute("src")) retry(); });
+    a.addEventListener("playing", () => { retries = 0; clearTimeout(stallT); set("playing"); });
+    a.addEventListener("waiting", () => { if (want) { set("loading"); armStall(); } });
+    a.addEventListener("stalled", () => { if (want) armStall(); });
+    a.addEventListener("pause", () => { if (!want) set("idle"); });
+    a.addEventListener("ended", () => { if (live && want) retry(); });
+    a.addEventListener("error", () => { if (want && a.getAttribute("src")) retry(); });
     if (bar) {
       let drag = false;
       a.addEventListener("loadedmetadata", () => { dur.textContent = fmt(a.duration); });
@@ -303,7 +335,7 @@
 
   if (/^\/(en\/)?prayer-times\//.test(location.pathname) && document.getElementById("status") && document.getElementById("times")) {
     const s = document.createElement("script");
-    s.src = "/prayer-page.js?v=e84b8d0d";
+    s.src = "/prayer-page.js?v=4a206b7a";
     s.defer = true;
     document.head.appendChild(s);
   }
@@ -325,7 +357,7 @@
     const stream = new Audio(); stream.preload = "none";
     const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
     const PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
-    let current = null, hls = null, hlsLib = null;
+    let current = null, hls = null, hlsLib = null, retries = 0, retryT = null, stallT = null;
     const loadHls = () => hlsLib || (hlsLib = window.Hls ? Promise.resolve() : new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.light.min.js"; sc.crossOrigin = "anonymous"; sc.onload = res; sc.onerror = () => { hlsLib = null; rej(); }; document.head.appendChild(sc); }));
     const reset = btn => { btn.innerHTML = PLAY; btn.setAttribute("aria-pressed", "false");
       if (btn.dataset.playLabel) btn.setAttribute("aria-label", btn.dataset.playLabel);
@@ -334,28 +366,55 @@
     const note = (btn, msg) => { const card = btn.closest(".station-card") || btn.parentNode; let n = card.nextElementSibling;
       if (!n || !n.classList.contains("station-note")) { if (!msg) return; n = document.createElement("p"); n.className = "station-note"; n.setAttribute("role", "status"); card.after(n); }
       n.textContent = msg || ""; n.hidden = !msg; };
-    const fail = btn => { reset(btn); if (current === btn) current = null;
-      note(btn, document.documentElement.lang === "en" ? "This station's stream isn't reachable from its source right now. Try again later or pick another station." : "بث هذه الإذاعة غير متاح الآن من مصدرها. جرّب بعد قليل أو اختر إذاعة أخرى."); };
+    /* Dec 27: a dropped station reconnects until the listener stops it
+       (backoff to 30 s, qurango mirror swapped on alternate tries), with an
+       honest note under the card instead of silently falling back to Play. */
+    const fail = btn => {
+      if (current !== btn || retryT) return;
+      if (!navigator.onLine) { note(btn, L("انقطع الاتصال، سنعيد الاتصال بالبث عند عودته…", "Connection lost — we'll reconnect when it returns…")); return; }
+      retries++;
+      if (btn.dataset.playStream.includes("qurango.net") && retries % 2 === 0)
+        btn.dataset.playStream = btn.dataset.playStream.includes("backup.qurango.net")
+          ? btn.dataset.playStream.replace("backup.qurango.net", "qurango.net")
+          : btn.dataset.playStream.replace("://qurango.net", "://backup.qurango.net");
+      note(btn, L("انقطع البث، جارٍ إعادة الاتصال (" + ard(retries) + ")… اضغط للإيقاف", "Stream dropped, reconnecting (" + retries + ")… tap to stop"));
+      retryT = setTimeout(() => { retryT = null; if (current === btn) { btn.dataset.reconnecting = "1"; btn.click(); } }, Math.min(30000, 900 * Math.pow(2, Math.min(retries - 1, 5))) + Math.random() * 400);
+    };
     stationBtns.forEach(btn => btn.addEventListener("click", () => {
-      if (current === btn && !stream.paused) { stream.pause(); reset(btn); current = null; return; }
-      if (current && current !== btn) reset(current);
-      if (!/\.m3u8(\?|$)/.test(btn.dataset.playStream) && stream.src !== btn.dataset.playStream) stream.src = btn.dataset.playStream;
+      if (current === btn && (!stream.paused || retryT)) { clearTimeout(retryT); retryT = null; clearTimeout(stallT); stream.pause(); reset(btn); note(btn, ""); current = null; return; }
+      if (current && current !== btn) { reset(current); note(current, ""); }
+      if (btn.dataset.reconnecting) delete btn.dataset.reconnecting; else retries = 0;
+      if (!/\.m3u8(\?|$)/.test(btn.dataset.playStream)) stream.src = btn.dataset.playStream + (btn.dataset.playStream.includes("?") ? "&" : "?") + "t=" + Date.now();
       current = btn;
       if (!btn.dataset.playLabel) btn.dataset.playLabel = btn.getAttribute("aria-label") || "";
       btn.innerHTML = PAUSE; btn.setAttribute("aria-pressed", "true");
       if (btn.dataset.playLabel) btn.setAttribute("aria-label", btn.dataset.playLabel.replace(/^تشغيل /, "إيقاف ").replace(/^Play /, "Pause "));
       btn.closest(".station-card")?.classList.add("playing");
-      note(btn, ""); const go = () => stream.play().catch(e => { if (e && e.name === "AbortError") { reset(btn); if (current === btn) current = null; } else fail(btn); });
+      if (!retries) note(btn, ""); const go = () => stream.play().catch(e => { if (e && e.name === "NotAllowedError") { reset(btn); if (current === btn) current = null; } else if (!e || e.name !== "AbortError") fail(btn); });
       /* HLS stations (Abu Dhabi, Oman): native in Safari/iOS/Android; hls.js elsewhere, loaded on first use. */
       if (/\.m3u8(\?|$)/.test(btn.dataset.playStream) && !stream.canPlayType("application/vnd.apple.mpegurl")) {
-        loadHls().then(() => { if (current !== btn) return; if (hls) hls.destroy(); hls = new window.Hls(); hls.on(window.Hls.Events.ERROR, (ev, d) => { if (d && d.fatal && current === btn) fail(btn); }); hls.loadSource(btn.dataset.playStream); hls.attachMedia(stream); go(); }, () => fail(btn));
+        loadHls().then(() => { if (current !== btn) return; if (hls) hls.destroy(); hls = new window.Hls(); hls.on(window.Hls.Events.ERROR, (ev, d) => { if (!d || !d.fatal || current !== btn) return;
+          try { if (d.type === window.Hls.ErrorTypes.NETWORK_ERROR) { hls.startLoad(); return; }
+            if (d.type === window.Hls.ErrorTypes.MEDIA_ERROR) { hls.recoverMediaError(); return; } } catch (e) {}
+          fail(btn); }); hls.loadSource(btn.dataset.playStream); hls.attachMedia(stream); go(); }, () => fail(btn));
         return;
       }
       if (hls) { hls.destroy(); hls = null; stream.src = btn.dataset.playStream; }
       go();
     }));
     stream.addEventListener("error", () => { if (current) fail(current); });
-    stream.addEventListener("pause", () => { if (current && stream.paused) { const b = current; current = null; reset(b); } });
+    stream.addEventListener("ended", () => { if (current) fail(current); });
+    stream.addEventListener("playing", () => { retries = 0; clearTimeout(stallT); if (current) note(current, ""); });
+    const armStall = () => { clearTimeout(stallT); stallT = setTimeout(() => { if (current && (stream.paused || stream.readyState < 3)) fail(current); }, 8000); };
+    stream.addEventListener("waiting", () => { if (current) armStall(); });
+    stream.addEventListener("stalled", () => { if (current) armStall(); });
+    let wdTime = 0, wdAt = Date.now();
+    setInterval(() => {
+      if (!current || retryT) { wdTime = stream.currentTime; wdAt = Date.now(); return; }
+      if (Math.abs(stream.currentTime - wdTime) > 0.1) { wdTime = stream.currentTime; wdAt = Date.now(); return; }
+      if (!stream.paused && Date.now() - wdAt > 12000) { wdAt = Date.now(); fail(current); }
+    }, 2000);
+    window.addEventListener("online", () => { if (current && stream.paused && !retryT) { retries = 0; fail(current); } });
   }
 
   /* Phase C share: the button row under the h1 (generator template) shares
@@ -529,7 +588,7 @@
 
   (function adhkarCounter() {
     const boxes = [...document.querySelectorAll(".seo-content .box")].filter(b => b.querySelector(":scope > .count"));
-    if (boxes.length < 2) return;
+    if (boxes.length < 1) return;
     const AR = n => ard(n);
     const toNum = t => {
       const w = String(t).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
@@ -653,7 +712,7 @@
         /* the check mark draws once, at the moment the count is reached; nothing keeps moving */
         btn.classList.toggle("just-done", saved[id] >= goal);
         if (saved[id] >= goal) {
-          const next = boxes.find(b => !b.hidden && !b.classList.contains("done"));
+          const next = boxes.slice(boxes.indexOf(box) + 1).find(b => !b.hidden && !b.classList.contains("done"));
           if (next) setTimeout(() => next.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }), 260);
         }
       });
@@ -897,7 +956,7 @@
       if (!shareBar) {
         shareBar = document.createElement("div"); shareBar.className = "ayah-share-bar ayah-sheet"; shareBar.hidden = true;
         shareBar.innerHTML = '<span class="ayah-share-ref" role="status"></span><div class="as-acts">' +
-          '<button type="button" data-as="play">' + IC.play + '<span>' + L("استمع من هنا", "Listen from here") + '</span></button>' +
+          '<button type="button" data-as="play">' + IC.play + '<span>' + L("استمع للآية", "Listen to the ayah") + '</span></button>' +
           '<button type="button" data-as="copy">' + IC.copy + '<span>' + L("نسخ", "Copy") + '</span></button>' +
           '<button type="button" class="ayah-share-btn" data-as="share">' + IC.img + '<span>' + L("صورة للمشاركة", "Share image") + '</span></button>' +
           '<button type="button" data-as="mark" aria-pressed="false">' + IC.mark + '<span>' + L("علامة", "Bookmark") + '</span></button></div>' +
@@ -909,7 +968,7 @@
           if (window.sakinaTrack) window.sakinaTrack("ayah_sheet", { action: act, surah: surahNum, ayah: a });
           if (act === "play") {
             /* Dec 24: the whole surah from this ayah, marked as it is recited (surah-listen.js). */
-            if (window.sakinaSurahListen) { window.sakinaSurahListen.start(a); selected.classList.remove("is-on"); selected = null; paintShareBar(); return; }
+            if (window.sakinaSurahListen) { window.sakinaSurahListen.start(a, false, true); selected.classList.remove("is-on"); selected = null; paintShareBar(); return; }
             b.disabled = true;
             fetch("https://api.alquran.cloud/v1/ayah/" + surahNum + ":" + a + "/ar.alafasy").then(r => r.json()).then(d => {
               const url = d && d.data && d.data.audio; if (!url) throw Error("audio");
@@ -1011,7 +1070,7 @@
   })();
 
   /* Listening inside the text + reading mode (Dec 24, his PDF). */
-  if (document.querySelector(".surah-page")) { const t = document.createElement("script"); t.src = "/surah-listen.js?v=ce176e86"; t.async = true; document.head.appendChild(t); }
+  if (document.querySelector(".surah-page")) { const t = document.createElement("script"); t.src = "/surah-listen.js?v=f0d7e777"; t.async = true; document.head.appendChild(t); }
 
   /* Font size for the surah text: A− / A+ in five steps, remembered on the
      device (sakina:surahScale) for every surah page. */

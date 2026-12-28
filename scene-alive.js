@@ -458,7 +458,14 @@
   }
 
   /* Quiet bars while the times load (no dashes jumping to numbers). */
-  function waiting() { if (hp) hp.classList.toggle("hp-wait", !hp.querySelector(".hp[data-t]")); }
+  function waiting() { if (!hp) return;
+    /* Dec 27 (his screenshot): the skeleton hid every time, even ones already
+       filled from cache, while Maghrib/Isha stayed bars. Skeleton is per
+       prayer now: only a slot with no real time text gets the bar. */
+    var any = false;
+    hp.querySelectorAll(".hp").forEach(function (el) { var sp = el.querySelector("span"), has = !!el.dataset.t || /[0-9٠-٩]/.test(sp ? sp.textContent : ""); el.classList.toggle("hp-empty", !has); if (has) any = true; });
+    hp.classList.toggle("hp-wait", !any);
+  }
   /* Ramadan (Dec 25, his ask to build it now): from the first night of Ramadan the crescent in the sky
      is tonight's real moon, growing night by night, and a fine garland of small 8-point stars hangs
      across the top of the sky. A new Hijri day starts at Maghrib, so after Maghrib it is already the

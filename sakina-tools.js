@@ -190,7 +190,57 @@
   }
   var entryOf = function (tm, a) { if (!tm) return null; for (var i = 0; i < tm.length; i++) if (tm[i][0] === a) return tm[i]; return null; };
 
-  function listenFrom(s, a) {
+  /* Dec 27 (جيمي): tapping an ayah played the whole surah. «استمع» on an
+     ayah now plays that ayah only and pauses at its end (seeking back to its
+     start, so play replays the same ayah). Page-level listening keeps the
+     old continue-from-here behaviour via listenPageFrom below. */
+  var single = null, singleIv = 0;
+  function cancelSingle() { single = null; clearInterval(singleIv); }
+  function armSingle(key, s, a, startMs, endMs) {
+    cancelSingle();
+    single = { key: key, s: s, a: a, startMs: startMs, endMs: endMs };
+    singleIv = setInterval(function () {
+      if (!single) return;
+      var inf = app.info();
+      if (!inf.item || inf.item.key !== single.key) { cancelSingle(); return; }
+      if (!inf.playing) return;
+      var au = app.audio, t = au.currentTime * 1000, end = single.endMs;
+      if (au.duration && isFinite(au.duration)) end = Math.min(end, au.duration * 1000 - 250);
+      /* the listener seeked away from this ayah: hand playback back to them */
+      if (t < single.startMs - 1500) { cancelSingle(); return; }
+      if (t < end - 40) return;
+      var done = single; cancelSingle();
+      app.pause();
+      try { au.currentTime = done.startMs / 1000; } catch (e) {}
+      toast("خلصت الآية " + ard(done.a) + " — اضغط تشغيل لسماعها تاني");
+    }, 80);
+  }
+  function listenAyah(s, a) {
+    toast("جارٍ التشغيل…");
+    if (typeof Memo !== "undefined" && Memo.stop) Memo.stop(false);
+    timingsFor(s).then(function (r) {
+      var e = entryOf(r.timings, a);
+      if (e) {
+        app.playSurah(s, { atMs: e[1] });
+        armSingle(r.item.key, s, a, e[1], e[2]);
+        toast("الآية " + ard(a) + " بس");
+        track("ayah_listen", { surah: s, ayah: a, timed: true, single: true });
+        return;
+      }
+      /* no timings for this voice: never fall back to the whole surah —
+         play the one ayah in Husary's timed voice instead, and say so */
+      return timingsFor(s, { husary: true }).then(function (h) {
+        var he = entryOf(h.timings, a);
+        if (!he) { toast("توقيت الآية غير متاح دلوقتي"); return; }
+        app.playSurah(s, { atMs: he[1], husary: true });
+        armSingle(h.item.key, s, a, he[1], he[2]);
+        toast("الآية " + ard(a) + " بس، بصوت الحصري عشان توقيتها متاح");
+        track("ayah_listen", { surah: s, ayah: a, timed: true, single: true, husary: true });
+      });
+    }).catch(function () { toast("تعذّر تشغيل الآية، تحقّق من الاتصال"); });
+  }
+  function listenPageFrom(s, a) {
+    cancelSingle();
     toast("جارٍ التشغيل…");
     timingsFor(s).then(function (r) {
       var e = entryOf(r.timings, a);
@@ -425,7 +475,8 @@
     return { mount: mount };
   })();
   function ayahAction(kind, s, a) {
-    if (kind === "listen") listenFrom(s, a);
+    if (kind === "listen") listenAyah(s, a);
+    else if (kind === "listenPage") listenPageFrom(s, a);
     else if (kind === "mushaf") Mushaf.openAt("surah=" + s + "&ayah=" + a);
     else if (kind === "memo") Memo.open(s, a, a);
     else if (kind === "share") AyahImage.open(s, a);
@@ -519,7 +570,7 @@
     function start(husary) {
       clamp();
       var s = +form.s.value, from = +form.from.value, to = +form.to.value, times = +form.times.value, gap = +form.gap.value;
-      stop(false);
+      stop(false); cancelSingle();
       $(".mz-status", form).textContent = "جارٍ تجهيز التكرار…";
       $(".mz-note", form).hidden = true;
       timingsFor(s, husary ? { husary: true } : null).then(function (r) {
@@ -932,7 +983,7 @@
     function loadCard() {
       if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
       return new Promise(function (res, rej) {
-        var sc = document.createElement("script"); sc.src = "/verse-card.js?v=8664c954"; sc.async = true;
+        var sc = document.createElement("script"); sc.src = "/verse-card.js?v=a1940818"; sc.async = true;
         sc.onload = function () { window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card")); }; sc.onerror = rej;
         document.head.appendChild(sc);
       });

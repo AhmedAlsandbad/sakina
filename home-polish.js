@@ -186,7 +186,7 @@
   if (sc && hp) {
     var save = function () {
       var t = {}; hp.querySelectorAll(".hp").forEach(function (el) { var m = /^(\d{1,2}):(\d{2})/.exec(el.dataset.t || ""); if (m) t[el.dataset.p] = +m[1] * 60 + +m[2]; });
-      if (t.Maghrib == null) return;
+      if (!["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"].every(function (k) { return t[k] != null; })) return; /* Dec 27: a partial save hid Maghrib/Isha on the next visit */
       var d = new Date();
       ls.set("sakina:sceneTimes", JSON.stringify({ d: d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(), at: Date.now(), t: t, j: de.dataset.jumuah || "" }));
     };

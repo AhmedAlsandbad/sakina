@@ -91,7 +91,7 @@ body.mr-immersive .crumbs,body.mr-immersive .seo-head,body.mr-immersive .prayer-
 body.mr-immersive .seo-content>section:not(.mr){display:none!important}
 body.mr-immersive .mr,.mr:fullscreen{--mr-paper:#f8f2df;position:fixed;inset:0;z-index:90;max-width:none;margin:0;
   display:flex;flex-direction:column;overflow:hidden;background:var(--mr-paper);
-  height:100vh;height:100dvh;padding:0;overscroll-behavior:none}
+  height:100vh;height:100svh;padding:0;overscroll-behavior:none}
 html[data-theme="dark"] body.mr-immersive .mr,html[data-theme="dark"] .mr:fullscreen{--mr-paper:#e9dcbc}
 @media(prefers-color-scheme:dark){html:not([data-theme]) body.mr-immersive .mr,html:not([data-theme]) .mr:fullscreen{--mr-paper:#e9dcbc}}
 .mr:fullscreen::backdrop{background:#f8f2df}
@@ -233,3 +233,14 @@ html[data-motion="reduce"] *{animation-duration:.01ms!important;transition-durat
 /* Dec 25: room for the finger page turn (mushaf.js) to tilt in depth without spilling over the bar. */
 .mr-stage{perspective:1400px;overflow:hidden}
 .mr-zoomed .mr-stage,body.mr-immersive .mr-zoomed .mr-stage{overflow:auto}
+
+/* Dec 27: immersive height in svh, not dvh — iOS Safari can report the
+   large viewport in dvh while its bars are showing, which pushed the
+   page bottom and the floating options bar below the visible area. */
+
+/* Dec 27 v5: in immersive reading the floating tools covered the last
+   line of the page. Reserve their height under the frame so the whole
+   page stays visible above the options, and bias the page upward so
+   tall phones do not open with a large empty band at the top. */
+body.mr-immersive .mr .mr-frame{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+body.mr-immersive .mr-stage img{object-position:50% 32%}

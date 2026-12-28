@@ -17,7 +17,7 @@
     s.id = "sakinaUxStyles";
     s.textContent = `
       .sakina-ux-toast{position:fixed;z-index:100006;left:50%;bottom:calc(var(--dock-h,76px) + 16px + env(safe-area-inset-bottom));transform:translate(-50%,18px);opacity:0;pointer-events:none;background:#10251f;color:#fff;border:1px solid rgba(226,184,92,.38);border-radius:999px;padding:10px 16px;font:13px "Readex Pro",system-ui,sans-serif;transition:.2s ease;max-width:92vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:rtl}.sakina-ux-toast.show{opacity:1;transform:translate(-50%,0)}
-      .sakina-ux-update{position:relative;width:calc(100% - 28px);max-width:520px;margin:10px auto;box-sizing:border-box;background:#0c211c;color:#fff;border:1px solid rgba(226,184,92,.38);border-radius:18px;padding:14px 15px;box-shadow:0 18px 48px rgba(0,0,0,.34);font:13px "Readex Pro",system-ui,sans-serif;direction:rtl}.sakina-ux-update b{display:block;font-size:15px;margin-bottom:4px}.sakina-ux-update p{margin:0;color:#cfdbd7;line-height:1.65}.sakina-ux-update-actions{display:flex;gap:8px;margin-top:11px}.sakina-ux-update button,.sakina-ux-action{border:0;border-radius:11px;padding:9px 12px;min-height:44px;font:inherit;cursor:pointer}.sakina-ux-update .primary,.sakina-ux-action.primary{background:#e2b85c;color:#12251f;font-weight:700}.sakina-ux-update .secondary,.sakina-ux-action.secondary{background:rgba(255,255,255,.09);color:#fff;border:1px solid rgba(255,255,255,.12)}
+      .sakina-ux-update{position:fixed;z-index:100007;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:calc(100% - 28px);max-width:520px;margin:0;box-sizing:border-box;background:#0c211c;color:#fff;border:1px solid rgba(226,184,92,.38);border-radius:18px;padding:14px 15px;box-shadow:0 18px 48px rgba(0,0,0,.34);font:13px "Readex Pro",system-ui,sans-serif;direction:rtl}.sakina-ux-update b{display:block;font-size:15px;margin-bottom:4px}.sakina-ux-update p{margin:0;color:#cfdbd7;line-height:1.65}.sakina-ux-update-actions{display:flex;gap:8px;margin-top:11px}.sakina-ux-update button,.sakina-ux-action{border:0;border-radius:11px;padding:9px 12px;min-height:44px;font:inherit;cursor:pointer}.sakina-ux-update .primary,.sakina-ux-action.primary{background:#e2b85c;color:#12251f;font-weight:700}.sakina-ux-update .secondary,.sakina-ux-action.secondary{background:rgba(255,255,255,.09);color:#fff;border:1px solid rgba(255,255,255,.12)}
       .sakina-continue{margin:10px 0 18px;border:1px solid rgba(226,184,92,.2);background:rgba(226,184,92,.06);border-radius:16px;padding:13px 14px;display:flex;align-items:center;gap:12px;direction:rtl}.sakina-continue-copy{flex:1;min-width:0}.sakina-continue small{display:block;opacity:.7;margin-bottom:3px}.sakina-continue b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sakina-continue span{display:block;font-size:12px;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sakina-continue button{flex:0 0 auto}
       .sakina-player-tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}.sakina-player-tools button,.sakina-reader-tools button{border:1px solid rgba(226,184,92,.25);background:rgba(255,255,255,.05);color:inherit;border-radius:11px;padding:9px 12px;min-height:44px;font:inherit;cursor:pointer}.sakina-reader-tools{display:flex;justify-content:flex-start;gap:8px;flex-wrap:wrap;margin:10px 0 16px}.sakina-reader-tools button.on{background:#e2b85c;color:#12251f;border-color:#e2b85c}
       body[data-active-view="quran"] #sakinaContinue{display:none!important}
@@ -308,6 +308,15 @@
 
   function showUpdate(reg) {
     if ($("#sakinaUpdatePrompt")) return;
+    /* HIG Wave 1: never lose the update prompt behind mushaf immersion —
+       defer it until the reader exits (persistent exit already exists). */
+    if (document.body.classList.contains("mr-immersive")) {
+      const mo = new MutationObserver(() => {
+        if (!document.body.classList.contains("mr-immersive")) { mo.disconnect(); showUpdate(reg); }
+      });
+      mo.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+      return;
+    }
     addStyles();
     const box = document.createElement("div"); box.id = "sakinaUpdatePrompt"; box.className = "sakina-ux-update";
     box.setAttribute("role", "region");
@@ -316,8 +325,7 @@
     const [yes, no] = box.querySelectorAll("button");
     yes.addEventListener("click", () => { reloadOnControllerChange = true; markUpdated(); if (reg && reg.waiting) reg.waiting.postMessage({ type: "SKIP_WAITING" }); else location.reload(); });
     no.addEventListener("click", () => box.remove());
-    const main = $("main");
-    if (main) main.before(box); else document.body.prepend(box);
+    document.body.appendChild(box);
   }
 
   /* One message per state (Dec 23): «تحديث جاهز» with «حدّث دلوقتي» while the new version waits
@@ -343,10 +351,35 @@
       });
       navigator.serviceWorker.addEventListener("controllerchange", () => {
         if (reloadOnControllerChange) { location.reload(); return; }
-        // the new version took over by itself; this page still runs the old code until a reload
-        if (hadController) showUpdate(reg);
+        if (!hadController) return;
+        /* Dec 27: the prompt sat in page flow, invisible behind the
+           full-screen stage, so fixes looked like they never landed on
+           Mo's iPhone. Apply the update by itself when nothing is playing
+           and the stage is closed (once per 10 min, no reload loop);
+           otherwise show the prompt fixed above everything. */
+        const audio = $("#audio");
+        const busy = (audio && !audio.paused) || document.documentElement.classList.contains("stg-open");
+        let lastAuto = 0;
+        try { lastAuto = Number(sessionStorage.getItem("sakina:auto-reloaded-at") || 0); } catch (e) {}
+        if (!busy && Date.now() - lastAuto > 10 * 60 * 1000) {
+          try { sessionStorage.setItem("sakina:auto-reloaded-at", String(Date.now())); } catch (e) {}
+          markUpdated();
+          location.reload();
+          return;
+        }
+        showUpdate(reg);
       });
       setTimeout(() => reg.update().catch(() => {}), 5000);
+      /* Dec 27: a page left open across a deploy never re-checks, so fixes
+         look like they never landed (Mo's mushaf fullscreen). Re-check when
+         the tab comes back to the foreground, throttled to 10 minutes. */
+      let lastUpdateCheck = Date.now();
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState !== "visible") return;
+        if (Date.now() - lastUpdateCheck < 10 * 60 * 1000) return;
+        lastUpdateCheck = Date.now();
+        reg.update().catch(() => {});
+      });
     } catch (e) {}
   }
 

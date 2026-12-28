@@ -99,8 +99,20 @@ const idle = f => ("requestIdleCallback" in window ? requestIdleCallback(f, { ti
 const todayKey = () => { const d = new Date(); let tz = null; try { tz = JSON.parse(localStorage.getItem("sakina:cityTz") || "null"); } catch (e) {}
   if (tz) try { const p = {}; new Intl.DateTimeFormat("en-US", { timeZone: tz, year: "numeric", month: "numeric", day: "numeric" }).formatToParts(d).forEach(x => { p[x.type] = x.value; }); if (p.year) return p.year + "-" + (+p.month) + "-" + (+p.day); } catch (e) {}
   return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
-let toastT;
-function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2400); }
+let toastT, toastQueued = null;
+/* HIG Wave 1: #toast is hidden behind mushaf immersion, so a toast raised
+   there was lost. Queue the latest one and show it on exit instead. */
+function toast(msg) {
+  if (document.body.classList.contains("mr-immersive")) { toastQueued = msg; return; }
+  const t = $("#toast"); if (!t) return;
+  t.textContent = msg; t.classList.add("show"); clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove("show"), 2400);
+}
+new MutationObserver(() => {
+  if (toastQueued && !document.body.classList.contains("mr-immersive")) {
+    const m = toastQueued; toastQueued = null; toast(m);
+  }
+}).observe(document.body, { attributes: true, attributeFilter: ["class"] });
 
 const favs = store.get("favorites", {});
 let radioFavOnly = false, recFavOnly = false, recFilter = "all";
@@ -176,6 +188,66 @@ const audio = $("#audio");
 const P = { cur: null, queue: [], qi: 0, loop: false, want: false, retries: 0, stallT: null, state: "idle", onEnd: null, sleepEnd: 0, sleepT: null, sleepAtEnd: false };
 /* Repeat-one-surah: persisted preference, file playback only (never live radio).
    Shared key with the SEO page player (seo-core.js) so the choice follows the user. */
+
+/* Gapless layer (Dec 27, his ask: no audible interruption at all, not just
+   reconnect-after-silence). While a live station plays, a second muted
+   connection to the same station (the qurango mirror where one exists)
+   runs hot beside it; the moment the main clock stalls or waits, sound
+   crossfades to the standby in ~250 ms while the main connection
+   reconnects underneath, then crossfades back. Cost, honestly: live radio
+   uses roughly double data while it plays (skipped on Data Saver). A total
+   network loss still silences both — nothing can play what never arrives —
+   but a single dropped/flaky connection no longer reaches the ear.
+   For recordings the same element preloads the next surah so the queue
+   advances without a loading gap. */
+const sb = new Audio(); sb.preload = "auto"; sb.playsInline = true; sb.volume = 0;
+let sbAudible = false, sbArmedFor = "", sbArmT = null, sbRampT = null, sbVol = 1;
+let wasPlaying = false, gapStart = 0, lastGapMs = null, sbSwitches = 0, nextPreloaded = "";
+function sbUrl(u) {
+  if (u.includes("backup.qurango.net")) return u.replace("backup.qurango.net", "qurango.net");
+  if (u.includes("://qurango.net")) return u.replace("://qurango.net", "://backup.qurango.net");
+  return u + (u.includes("?") ? "&" : "?") + "sb=1";
+}
+function standbyOff() {
+  clearTimeout(sbArmT); clearInterval(sbRampT); sbAudible = false; sbArmedFor = ""; nextPreloaded = "";
+  try { sb.pause(); sb.removeAttribute("src"); sb.load(); } catch (e) {}
+  sb.volume = 0;
+}
+function armStandby() {
+  if (!P.want || !P.cur || P.cur.kind !== "live") return;
+  try { if (navigator.connection && navigator.connection.saveData) return; } catch (e) {}
+  const key = playbackEpoch + ":" + P.cur.url;
+  if (sbArmedFor === key && !sb.paused) return;
+  sbArmedFor = key; sb.volume = 0; sb.src = sbUrl(P.cur.url);
+  const pr = sb.play(); if (pr) pr.catch(() => {});
+}
+function rampVol(el, to, done) {
+  const from = el.volume, t0 = Date.now();
+  const step = () => { const k = Math.min(1, (Date.now() - t0) / 250);
+    el.volume = Math.max(0, Math.min(1, from + (to - from) * k));
+    if (k < 1) sbRampT = setTimeout(step, 25); else if (done) done(); };
+  step();
+}
+function tryStandbyCover() {
+  if (sbAudible) return true;
+  if (!P.cur || P.cur.kind !== "live" || sb.paused || sb.readyState < 3) { armStandby(); return false; }
+  if (!gapStart) gapStart = Date.now();
+  sbVol = audio.volume || 1; sbAudible = true; sbSwitches++;
+  lastGapMs = Date.now() - gapStart; gapStart = 0;
+  rampVol(sb, sbVol); rampVol(audio, 0);
+  paint("playing");
+  return true;
+}
+function standbyHandBack() {
+  if (!sbAudible) return;
+  sbAudible = false; rampVol(audio, sbVol); rampVol(sb, 0);
+}
+function preloadNext() {
+  if (!P.cur || P.cur.kind !== "file") return;
+  const nx = P.queue[P.qi + 1] || (P.loop && P.queue.length > 1 ? P.queue[0] : null) || surahNeighbour(P.cur, 1);
+  if (!nx || !nx.url || nx.url === nextPreloaded || nx.url === P.cur.url) return;
+  nextPreloaded = nx.url; sb.volume = 0; sb.src = nx.url; try { sb.load(); } catch (e) {}
+}
 let repeatOne = store.get("repeatOne", false) === true;
 function paintRepeat() {
   const b = $("#shRepeat"); if (!b) return;
@@ -289,7 +361,9 @@ function slowLoad(st) {
   slowT.push(setTimeout(() => { document.documentElement.dataset.slow = "3"; say(live ? "التحميل بطيء. لسه بنحاول، أو جرّب إذاعة تانية" : "التحميل بطيء. لسه بنحاول، أو جرّب قارئ تاني"); }, 15000));
 }
 function paint(st) {
+  if (st === "loading" && sbAudible) st = "playing";
   P.state = st;
+  try { if ("mediaSession" in navigator) navigator.mediaSession.playbackState = st === "playing" || st === "loading" ? "playing" : "paused"; } catch (e) {}
   slowLoad(st);
   /* review finding 1 (Dec 27): a shared link cues the item with «اضغط للتشغيل»; once it plays the line is the item's own again */
   if (st !== "idle" && P.cur) { const cs = document.getElementById("capSub"); if (cs && /^اضغط للتشغيل · /.test(cs.textContent)) cs.textContent = P.cur.sub || ""; }
@@ -585,7 +659,7 @@ function start(it) {
   { const k = it.key || "", type = k.startsWith("st:") ? "station" : k.startsWith("rad:") ? "reciter_radio" : k.startsWith("q:") ? "surah"
       : k.startsWith("r:") ? "ruqyah" : k.startsWith("sleep:") ? "sleep" : k.startsWith("fatiha") ? "sadaqa_fatiha" : (it.kind || "other");
     track("play", { content_type: type, item_name: it.title, reciter: it.sub || "", riwaya: it.eyebrow || "" }); }
-  playbackEpoch++; clearTimeout(retryTimer); retryPending = false;
+  playbackEpoch++; clearTimeout(retryTimer); retryPending = false; standbyOff(); wasPlaying = false; gapStart = 0;
   P.cur = it; P.retries = 0; P.hostFallbackTried = false; P.altTried = false; setMeta(it); store.set("lastItem", it);
   if (typeof inited !== "undefined" && inited.quran) { renderContinueCard(); updateShelfVisibility(); }
   load(true);
@@ -601,8 +675,17 @@ function hlsAttach(url, epoch) {
   const go = () => {
     if (epoch !== playbackEpoch) return;
     if (!window.Hls || !window.Hls.isSupported()) { fail(); return; }
-    hlsInst = new window.Hls({ lowLatencyMode: false });
-    hlsInst.on(window.Hls.Events.ERROR, (_, d) => { if (d && d.fatal && epoch === playbackEpoch) fail(); });
+    hlsInst = new window.Hls({ lowLatencyMode: false, maxBufferLength: 60, maxMaxBufferLength: 120, backBufferLength: 30, liveSyncDurationCount: 6, fragLoadingMaxRetry: 6, manifestLoadingMaxRetry: 6, levelLoadingMaxRetry: 6 });
+    hlsInst.on(window.Hls.Events.ERROR, (_, d) => {
+      if (!d || !d.fatal || epoch !== playbackEpoch) return;
+      /* hls.js can heal most fatal network/media errors in place; only a
+         failure it cannot heal falls through to the reconnect path. */
+      try {
+        if (d.type === window.Hls.ErrorTypes.NETWORK_ERROR) { hlsInst.startLoad(); return; }
+        if (d.type === window.Hls.ErrorTypes.MEDIA_ERROR) { hlsInst.recoverMediaError(); return; }
+      } catch (e) {}
+      fail();
+    });
     hlsInst.loadSource(url); hlsInst.attachMedia(audio);
     const p = audio.play(); if (p) p.catch(err => { if (epoch !== playbackEpoch) return; if (err && err.name === "NotAllowedError") { P.want = false; paint("idle"); } });
   };
@@ -619,6 +702,7 @@ function load(fresh) {
   const local = it.kind === "file" && window.sakinaTools && window.sakinaTools.offlineSrc ? window.sakinaTools.offlineSrc(it.url) : "";
   hlsDetach();
   if (it.kind === "live" && /\.m3u8(\?|$)/.test(it.url) && !audio.canPlayType("application/vnd.apple.mpegurl")) { hlsAttach(it.url, epoch); paint("loading"); return; }
+  audio.preload = "auto";
   audio.src = it.kind === "live" ? it.url + (it.url.includes("?") ? "&" : "?") + "t=" + Date.now() : local || it.url;
   audio.playbackRate = it.kind === "live" ? 1 : +($("#rate").value || 1);
   if (fresh && it.kind === "file") {
@@ -652,6 +736,7 @@ function armStall(ms) {
 }
 function fail() {
   clearTimeout(P.stallT);
+  if (wasPlaying) tryStandbyCover();
   if (!P.want || !P.cur || retryPending) return;
   /* No network (Wi-Fi to mobile data, tunnel, lift): keep the intent and wait for the
      connection instead of spending the retries; the "online" handler resumes. */
@@ -677,15 +762,28 @@ function fail() {
     P.cur.url = P.cur.url.replace("backup.qurango.net", "qurango.net");
     paint("loading"); load(false); return;
   }
-  if (P.retries < 3) {
+  /* Dec 27 (his ask: the stream must not cut and stay cut): a live station
+     reconnects for as long as the listener wants it — backoff grows to a
+     30 s ceiling instead of giving up after three tries. A recording gets
+     ten tries over ~2 minutes (a dead file should not loop forever), and
+     the "online" handler still revives it when the network returns. The
+     qurango mirror is swapped on alternate tries, since either host can be
+     the flaky one on a given day. */
+  const live = P.cur.kind === "live";
+  if (live || P.retries < 10) {
     P.retries++;
-    if (P.cur.kind === "file") P.pendingSeek = audio.currentTime || P.pendingSeek || 0;
+    if (!live) P.pendingSeek = audio.currentTime || P.pendingSeek || 0;
+    if (P.cur.url && P.cur.url.includes("qurango.net") && P.retries % 2 === 0)
+      P.cur.url = P.cur.url.includes("backup.qurango.net")
+        ? P.cur.url.replace("backup.qurango.net", "qurango.net")
+        : P.cur.url.replace("://qurango.net", "://backup.qurango.net");
     paint("loading");
     retryPending = true; const epoch = playbackEpoch;
-    retryTimer = setTimeout(() => { retryPending = false; if (P.want && epoch === playbackEpoch) load(false); }, 900 * P.retries);
+    const delay = Math.min(30000, 900 * Math.pow(2, Math.min(P.retries - 1, 5))) + Math.random() * 400;
+    retryTimer = setTimeout(() => { retryPending = false; if (P.want && epoch === playbackEpoch) load(false); }, delay);
   } else { P.want = false; paint("error"); }
 }
-function stop() { playbackEpoch++; clearTimeout(retryTimer); retryPending = false; P.want = false; P.waitNet = false; clearTimeout(P.stallT); audio.pause(); paint("idle"); }
+function stop() { playbackEpoch++; clearTimeout(retryTimer); retryPending = false; P.want = false; P.waitNet = false; clearTimeout(P.stallT); standbyOff(); wasPlaying = false; gapStart = 0; audio.pause(); paint("idle"); }
 function toggle() {
   if (!P.cur) {
     /* Dec 27 (row 71): a saved station is rebuilt from today's list, so an old line (frequencies) never comes back */
@@ -740,7 +838,8 @@ audio.addEventListener("loadedmetadata", () => { const d = audio.duration; if (P
 audio.addEventListener("playing", () => {
   try { sessionStorage.setItem("sakina:played", "1"); } catch (e) {}
   if (document.body.classList.contains("player-idle")) { document.body.classList.remove("player-idle"); const d = $("#dock"); if (d && d.animate && !reducedMotion()) d.animate([{ transform: "translateY(24px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 300, easing: "cubic-bezier(.2,.8,.2,1)" }); }
-  clearTimeout(P.stallT); clearTimeout(retryTimer); retryPending = false; P.retries = 0; P.waitNet = false; paint("playing");
+  clearTimeout(P.stallT); clearTimeout(retryTimer); retryPending = false; P.retries = 0; P.waitNet = false; wasPlaying = true; gapStart = 0; standbyHandBack(); paint("playing");
+  if (P.cur && P.cur.kind === "live") { clearTimeout(sbArmT); sbArmT = setTimeout(armStandby, 4000); } else preloadNext();
   if (P.want && P.cur && playbackStartedEpoch !== playbackEpoch) {
     playbackStartedEpoch = playbackEpoch;
     const it = P.cur, k = it.key || "";
@@ -751,7 +850,19 @@ audio.addEventListener("playing", () => {
 });
 /* a live stream that stops sending data reconnects after 8 s (a fresh connection is quicker than
    waiting); a surah file gets 15 s to refill its buffer before the retry path */
-audio.addEventListener("waiting", () => { if (!P.want) return; paint("loading"); P.loadAt = Date.now(); armStall(P.cur && P.cur.kind === "live" ? 8000 : P.cur && slowHost(P.cur.url) ? 25000 : 15000); });
+audio.addEventListener("waiting", () => { if (!P.want) return; if (wasPlaying && !gapStart) gapStart = Date.now(); if (wasPlaying) tryStandbyCover(); paint("loading"); P.loadAt = Date.now(); armStall(P.cur && P.cur.kind === "live" ? 4000 : P.cur && slowHost(P.cur.url) ? 25000 : 7000); });
+audio.addEventListener("stalled", () => { if (!P.want) return; if (wasPlaying && !gapStart) gapStart = Date.now(); if (wasPlaying) tryStandbyCover(); armStall(P.cur && P.cur.kind === "live" ? 4000 : 7000); });
+/* Frozen-clock watchdog: some drops never fire waiting/error — the element
+   just stops advancing (dead socket, iOS lock-screen stall). If the clock
+   has not moved while the listener still wants playback, reconnect. The
+   advanced-clock check runs first, so a throttled background timer waking
+   late never mistakes healthy background playback for a freeze. */
+let wdTime = 0, wdAt = Date.now();
+setInterval(() => {
+  if (!P.want || !P.cur || audio.ended || retryPending) { wdTime = audio.currentTime; wdAt = Date.now(); return; }
+  if (Math.abs(audio.currentTime - wdTime) > 0.1) { wdTime = audio.currentTime; wdAt = Date.now(); return; }
+  if (!audio.paused && wasPlaying && Date.now() - wdAt > (P.cur.kind === "live" ? 3000 : 8000)) { if (!gapStart) gapStart = wdAt; wdAt = Date.now(); fail(); }
+}, 500);
 audio.addEventListener("pause", () => {
   if (!P.want && !audio.ended && P.state !== "error") { paint("idle"); return; }
   // paused by the system (call, headphones unplugged, lock-screen control): reflect it
@@ -765,6 +876,8 @@ const PAGE_TITLE = document.title;
 audio.addEventListener("playing", () => { if (P.cur && P.cur.title) document.title = "▶ " + P.cur.title + " | سكينة"; });
 ["pause", "ended", "emptied"].forEach(ev => audio.addEventListener(ev, () => { if (document.title !== PAGE_TITLE) document.title = PAGE_TITLE; }));
 audio.addEventListener("ended", () => {
+  /* A live stream that "ends" was dropped by its server, not finished. */
+  if (P.cur && P.cur.kind === "live" && P.want) { fail(); return; }
   if (P.cur && P.cur.kind === "file") store.del("pos:" + P.cur.url);
   if (P.sleepAtEnd) { P.sleepAtEnd = false; setSleep(0); P.want = false; paint("idle"); toast("انتهى مؤقت النوم"); return; }
   /* Repeat-one: restart the same file instead of advancing the queue. start()
@@ -789,7 +902,7 @@ function savePos() {
 }
 audio.addEventListener("pause", savePos);
 audio.addEventListener("pause", () => { if (typeof inited !== "undefined" && inited.quran && P.cur && P.cur.kind === "file") setTimeout(() => { renderContinueCard(); updateShelfVisibility(); }, 60); });
-document.addEventListener("visibilitychange", () => { if (document.hidden) savePos(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) { savePos(); return; } if (P.want && P.cur && audio.paused && !sbAudible && navigator.onLine && !audio.ended) { const pr = audio.play(); if (pr) pr.catch(() => fail()); } });
 window.addEventListener("pagehide", savePos);
 /* Listening hand-off to the content pages (seo-core.js reads the same
    record): what is playing when the page goes away, kept for a minute. */
@@ -820,6 +933,7 @@ audio.addEventListener("timeupdate", () => {
     if (ds !== lastDurSec || showRemaining) { lastDurSec = ds; tDur.textContent = showRemaining && d ? "-" + fmt(Math.max(0, d - t)) : fmt(d); }
   }
   capProg.style.transform = "scaleX(" + (d ? Math.min(1, t / d) : 0) + ")";
+  if (d && d - t < 120) preloadNext();
   const cc = $("#continueCard");
   if (cc && cc.dataset.ready && P.cur && cc.dataset.key === P.cur.key && d) {
     const bar = cc.querySelector(".continue-bar i");
@@ -897,11 +1011,11 @@ const vol = $("#vol"), radioVol = $("#radioVolume"), radioVolBtn = $("#radioVolu
 const iPhoneVolume = /iPhone|iPod|iPad/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 vol.value = store.get("vol", .9); audio.volume = +vol.value;
 function showVolume(value) { const percent = Math.round(value * 100); vol.value = radioVol.value = String(value); radioVolValue.textContent = ard(percent) + "٪"; radioVolBtn.style.setProperty("--radio-angle", (value * 270 - 135) + "deg"); if (!iPhoneVolume) { radioVolBtn.setAttribute("aria-valuenow", String(percent)); radioVolBtn.setAttribute("aria-valuetext", ard(percent) + " بالمئة"); } }
-function setVolume(value) { const v = Math.max(0, Math.min(1, Number(value))); audio.volume = v; store.set("vol", v); showVolume(v); }
+function setVolume(value) { const v = Math.max(0, Math.min(1, Number(value))); sbVol = v; if (sbAudible) sb.volume = v; else audio.volume = v; store.set("vol", v); showVolume(v); }
 showVolume(+vol.value);
 vol.oninput = () => setVolume(vol.value);
 radioVol.oninput = () => setVolume(radioVol.value);
-audio.addEventListener("volumechange", () => { if (!iPhoneVolume) showVolume(audio.volume); });
+audio.addEventListener("volumechange", () => { if (!iPhoneVolume && !sbAudible) showVolume(audio.volume); });
 if (iPhoneVolume) {
   radioVol.hidden = true; radioVolValue.hidden = true; $("#radioVolumeHint").hidden = false;
   /* iOS sets the volume from the phone's own buttons only, so the player shows no volume row there */
@@ -1083,7 +1197,7 @@ const loadPlayerText = () => {
     }
     playerTextLoading = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-text.js?v=6d5dc5a3"; s.dataset.sakinaPlayerText = "1";
+      s.src = "/player-text.js?v=d49dc248"; s.dataset.sakinaPlayerText = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     }).catch(e => { playerTextLoading = null; throw e; });
@@ -1104,12 +1218,12 @@ $("#shStageBtn").onclick = () => {
   if (!playerStageLoading) {
     if (!document.querySelector('link[data-sakina-player-stage]')) {
       const l = document.createElement("link");
-      l.rel = "stylesheet"; l.href = "/player-stage.css?v=6ce21fa7"; l.dataset.sakinaPlayerStage = "1";
+      l.rel = "stylesheet"; l.href = "/player-stage.css?v=9ca5d6e5"; l.dataset.sakinaPlayerStage = "1";
       document.head.appendChild(l);
     }
     playerStageLoading = loadPlayerText().then(() => new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-stage.js?v=0369b760"; s.dataset.sakinaPlayerStage = "1";
+      s.src = "/player-stage.js?v=7a317ef5"; s.dataset.sakinaPlayerStage = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     })).catch(() => { playerStageLoading = null; toast("تعذّر فتح وضع العرض"); });
@@ -1198,6 +1312,7 @@ window.addEventListener("hashchange", () => { document.documentElement.classList
    reload, the player keeps playing). Modifier keys, middle-click and
    right-click still open the real page; links inside .brand-intro keep
    their own handler. */
+window.__sakinaRouterReady = true; /* inline guard in index.html stands down */
 const SECTION_URLS = { "/": "radio", "/radio/": "radio", "/quran/": "quran", "/ruqyah/": "ruqyah", "/adhkar/": "adhkar", "/prayer-times/": "prayer" };
 document.addEventListener("click", e => {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -1206,10 +1321,12 @@ document.addEventListener("click", e => {
   if (link.closest(".brand-intro")) return;
   e.preventDefault();
   const hash = "#" + view;
-  /* Dec 24: the Radio tab (and any /radio/ link) takes you to the stations, not the top of the home page. The logo ("/") still goes to the top. */
-  /* Dec 27 (row 54, his word): the five tabs (bottom bar and the desktop top bar) always open their page from the top;
-     only other /radio/ links in the page body still take you down to the stations. */
-  const toStations = view === "radio" && link.getAttribute("href") === "/radio/" && !link.closest(".tabs-bottom,.tabs-top");
+  /* Dec 27 evening (his word): «الاذاعات لما ادوس عليها تفتح فوق الرئيسية مش تحت» —
+     the five tabs (data-nav: bottom bar + desktop top bar) always open their
+     view from the TOP of the page, Radios included. Only non-tab /radio/
+     links in the page body/footer still take you down to the stations. */
+  const toStations = view === "radio" && link.getAttribute("href") === "/radio/" && !link.dataset.nav;
+  if (!toStations) window.sakinaToStations = null; /* a tab tap cancels any pending stations scroll */
   const goStations = () => { const t = $("#stationsHeading"); if (!t) return; const top = t.getBoundingClientRect().top + scrollY - (($("header.top") || {}).offsetHeight || 64) - 8; window.scrollTo({ top: Math.max(0, top), behavior: scrollBehavior() }); };
   if (location.hash === hash) { if (toStations) goStations(); else window.scrollTo(0, 0); return; }
   if (toStations) window.sakinaToStations = goStations;
@@ -2365,7 +2482,7 @@ $$("#v-ruqyah .seg button").forEach(tb => tb.onclick = () => {
 
 /* quran font + size */
 let qFont = false;
-function loadQuranFont() { if (qFont) return; qFont = true; const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/fonts.css?v=333ddcd2"; document.head.appendChild(l); }
+function loadQuranFont() { if (qFont) return; qFont = true; const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/fonts.css?v=18bd6d95"; document.head.appendChild(l); }
 let qs = store.get("qs", 1.7);
 const setQs = v => { qs = Math.min(2.6, Math.max(1.2, v)); document.documentElement.style.setProperty("--qs", qs); store.set("qs", qs); };
 setQs(qs);
@@ -2455,13 +2572,14 @@ const keepAyahNum = t => String(t).replace(/(\S+) (﴿[٠-٩]+﴾)/g, '<span cla
 function renderAdhkar() {
   mergePageCounts();
   const st = store.get(adhKey(), {}), favs = adhFavs();
-  /* starred adhkar come first (Dec 23), the rest keep their order */
-  const items = adhItems().filter(d => !adhFavOnly || favs.includes(d.id)).map((d, i) => [d, i]).sort((x, y) => (favs.includes(y[0].id) - favs.includes(x[0].id)) || x[1] - y[1]).map(x => x[0]);
+  /* original order always (Mo 2026-12-27: favorites jumping first read as
+     broken ordering); favorites are a filter, not a re-sort */
+  const items = adhItems().filter(d => !adhFavOnly || favs.includes(d.id));
   if (!items.length) { $("#adhList").innerHTML = `<div class="adh-empty">لا أذكار مفضلة في هذا الوقت بعد — اضغط النجمة على أي ذكر لحفظه هنا.</div>`; adhProgress(st); return; }
   $("#adhList").innerHTML = items.map((d, index) => {
     const n = Math.min(st[d.id] || 0, d.c), txt = period === "e" && d.e ? d.e : d.m;
     return `<div class="dhikr-cell"><button class="dhikr${n >= d.c ? " done" : ""}" data-dh="${d.id}">
-      <span class="dhikr-heading"><span>الذكر ${ard(index + 1)} من ${ard(adhItems().length)}</span><span>${d.c === 1 ? "مرة واحدة" : d.c === 2 ? "مرتان" : ard(d.c) + (d.c >= 11 ? " مرة" : " مرات")}</span></span>
+      <span class="dhikr-heading"><span>الذكر ${ard(index + 1)} من ${ard(items.length)}</span><span>${d.c === 1 ? "مرة واحدة" : d.c === 2 ? "مرتان" : ard(d.c) + (d.c >= 11 ? " مرة" : " مرات")}</span></span>
       ${d.title ? `<span class="ttl">${d.title}</span>` : ""}
       <p class="${d.q ? "q" : "q naskh"}">${keepAyahNum(txt)}</p>
       <span class="dt"><span class="src">${d.q ? "القرآن الكريم · " + d.src : d.src}${d.c > 1 ? ` · ${ard(d.c)} ${d.c >= 11 ? "مرة" : "مرات"}` : ""}</span>
@@ -2488,7 +2606,7 @@ let verseCardP = null;
 function verseCard() {
   if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
   return verseCardP || (verseCardP = new Promise((res, rej) => {
-    const t = document.createElement("script"); t.src = "/verse-card.js?v=8664c954"; t.async = true;
+    const t = document.createElement("script"); t.src = "/verse-card.js?v=a1940818"; t.async = true;
     t.onload = () => window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card"));
     t.onerror = () => { verseCardP = null; rej(new Error("card")); };
     document.head.appendChild(t);
@@ -2678,11 +2796,6 @@ async function mountMushafPage(host, number, request) {
       clearTimeout(window.__lrT); if (s0 < 999) window.__lrT = setTimeout(() => { if (number === currentPage) store.set("lastRead", { s: s0, a: a0, p: number, t: Date.now() }); }, 12000);
     } catch (_) {}
     requestAnimationFrame(() => { try { window.__fitRead && window.__fitRead(); } catch (_) {} });
-    requestAnimationFrame(() => { if (number > 2 || !svg.isConnected) return; try {
-      const box = svg.getBBox(), pad = Math.max(box.width, box.height) * .04;
-      if (box.width && box.height) svg.setAttribute("viewBox", [box.x-pad,box.y-pad,box.width+2*pad,box.height+2*pad].join(" "));
-      delete svg.dataset.vb0; window.__fitRead && window.__fitRead();
-    } catch (_) {} });
   } catch(e) { if (request === readingRequest) host.innerHTML = '<p>تعذّر تحميل الصفحة. تحقق من الاتصال.</p><button class="chip mushaf-retry" data-page-retry>إعادة المحاولة</button>'; }
 }
 const SURAH_START_PAGE = [1,2,50,77,106,128,151,177,187,208,221,235,249,255,262,267,282,293,305,312,322,332,342,350,359,367,377,385,396,404,411,415,418,428,434,440,446,453,458,467,477,483,489,496,499,502,507,511,515,518,520,523,526,528,531,534,537,542,545,549,551,553,554,556,558,560,562,564,566,568,570,572,574,575,577,578,580,582,583,585,586,587,587,589,590,591,591,592,593,594,595,595,596,596,597,597,598,598,599,599,600,600,601,601,601,602,602,602,603,603,603,604,604,604];
@@ -2730,19 +2843,31 @@ const TAFSIR_BOOKS = [
 let tafsirBook = TAFSIR_BOOKS.some(b => b.id === store.get("tafsirBook", "muyassar")) ? store.get("tafsirBook", "muyassar") : "muyassar";
 let tafsirAt = null;
 const tafsirMem = new Map();
+let tafsirBooksOpen = false;
 function tafsirBooksBar() {
   const panel = $("#tafsirPanel"); let bar = panel.querySelector(".tafsir-books");
   if (!bar) {
     bar = document.createElement("div"); bar.className = "tafsir-books"; bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "اختيار التفسير");
-    bar.innerHTML = TAFSIR_BOOKS.map(b => `<button type="button" class="chip" data-book="${b.id}">${b.name}</button>`).join("");
+    /* Dec 27 (Jimmy: tafsir options are overkill): only al-Muyassar and
+       al-Saadi sit in the open; the four classical books wait behind one
+       «المزيد» so the sheet stays about the ayah, not the catalogue. */
+    bar.innerHTML = TAFSIR_BOOKS.map(b => `<button type="button" class="chip" data-book="${b.id}"${["muyassar", "saadi"].includes(b.id) ? "" : " data-book-more"}>${b.name}</button>`).join("")
+      + `<button type="button" class="chip tafsir-more" data-tafsir-more aria-expanded="false">المزيد</button>`;
     panel.querySelector("h3").after(bar);
     bar.addEventListener("click", e => {
+      if (e.target.closest("[data-tafsir-more]")) { tafsirBooksOpen = !tafsirBooksOpen; tafsirBooksBar(); return; }
       const b = e.target.closest("[data-book]"); if (!b || b.dataset.book === tafsirBook) return;
       tafsirBook = b.dataset.book; store.set("tafsirBook", tafsirBook); track("tafsir_book", { book: tafsirBook });
       if (tafsirAt) loadTafsirText(tafsirAt.surah, tafsirAt.ayah);
     });
   }
-  bar.querySelectorAll("[data-book]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.book === tafsirBook)));
+  bar.querySelectorAll("[data-book]").forEach(b => {
+    b.setAttribute("aria-pressed", String(b.dataset.book === tafsirBook));
+    /* A remembered classical choice stays visible even while collapsed. */
+    b.hidden = b.hasAttribute("data-book-more") && !tafsirBooksOpen && b.dataset.book !== tafsirBook;
+  });
+  const more = bar.querySelector("[data-tafsir-more]");
+  if (more) { more.setAttribute("aria-expanded", String(tafsirBooksOpen)); more.textContent = tafsirBooksOpen ? "أقل" : "المزيد"; }
   const book = TAFSIR_BOOKS.find(b => b.id === tafsirBook);
   panel.querySelector("h3").textContent = book.title;
   const src = panel.querySelector("small");
@@ -2791,6 +2916,7 @@ function openTafsirSheet(surah, ayah, mode) {
   head.textContent = "سورة " + (SUWAR[surah] || surah) + " · الآية " + ard(ayah);
   panel.querySelectorAll(".wbw").forEach(x => x.parentNode.removeChild(x));
   panel.classList.add("tafsir-open");
+  tafsirBooksOpen = false;
   tafsirAt = { surah, ayah };
   if (mode === "words") { const t = window.sakinaTools; if (t && t.wordsInto) t.wordsInto(panel, surah, ayah); }
   else loadTafsirText(surah, ayah);
@@ -2802,16 +2928,12 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
    whole; in full screen the page's own blank margin is trimmed a little (its drawn content box, never less). */
 (() => {
   const fit = () => {
-    const on = document.documentElement.classList.contains("read-focus");
+    /* Dec 27 (Mo, page 2 cropped at ayah 5, empty below): getBBox() on
+       these pages returns a partial box, so trimming viewBox to it cut
+       the page in half. Never trim; always restore the original. */
     document.querySelectorAll("#qReading .mushaf-art").forEach(svg => {
       if (svg.dataset.vb0 === undefined) svg.dataset.vb0 = svg.getAttribute("viewBox") || "";
-      if (!on) { if (svg.dataset.vb0) svg.setAttribute("viewBox", svg.dataset.vb0); return; }
-      try {
-        let b = svg.dataset.bb ? svg.dataset.bb.split(" ").map(Number) : null;
-        if (!b) { const r = svg.getBBox(); if (!r.width || !r.height) return; b = [r.x, r.y, r.width, r.height]; svg.dataset.bb = b.join(" "); }
-        const p = 0.012 * b[2];
-        svg.setAttribute("viewBox", [b[0] - p, b[1] - p, b[2] + 2 * p, b[3] + 2 * p].map(v => v.toFixed(2)).join(" "));
-      } catch (_) {}
+      if (svg.dataset.vb0) svg.setAttribute("viewBox", svg.dataset.vb0);
     });
   };
   window.__fitRead = fit;
@@ -2826,6 +2948,7 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
   [["#readingPrev", "›", "السورة السابقة"], ["#readingNext", "‹", "السورة التالية"]].forEach(([id, g, t]) => { const b = $(id); if (b) { b.setAttribute("aria-label", t); b.innerHTML = '<span aria-hidden="true">' + g + '</span><span class="rc-t">' + t.replace("السورة ", "") + "</span>"; } });
   const marks = new Map();
   const place = () => {
+    if (qr.parentNode !== v) return;   /* Dec 27: the reader moves to <body> while reading */
     const reading = !qr.hidden;
     v.classList.toggle("q-reading", reading);
     ["#offlineCard", "#khatmaCard", "#ayahSearch"].forEach(sel => {
@@ -2849,7 +2972,15 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
 (() => {
   const root = document.documentElement, btn = $("#readFocus"), top = $("#mxTop"), bot = $("#mxBot"), sheet = $("#mxSheet"), body = $("#mxSheetBody");
   const bar = $("#ayahBar"), range = $("#mxRange"), out = $("#mxRangeOut"), fsBtn = $("#mxFs");
+  /* Dec 27 (جيمي, reader still cut at ~517px on iPhone): while reading, the
+     reader hangs directly off <body>, so no clipping ancestor can bound it. */
+  const qrEl = $("#qReading"), qrHome = qrEl.parentNode, qrNext = qrEl.nextSibling;
   if (!btn || !top || !bot) return;
+  /* Dec 27 (Mo, index sheet ended mid-screen with empty below on iPhone):
+     Safari traps position:fixed inside animated/transformed ancestors, and
+     these bars live inside #qReading inside the .view section. Portal them
+     to <body> so bottom:0 always means the real screen bottom. */
+  [top, bot, sheet, bar].forEach(el => { if (el && el.parentNode !== document.body) document.body.appendChild(el); });
   let on = false, ui = false, uiT = 0, M = null, sel = null;
   const tools = () => window.sakinaTools || {};
   const data = () => M ? Promise.resolve(M) : new Promise(res => {
@@ -2883,8 +3014,8 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
   }
   /* controls: shown on entering, then step back; one tap on an empty part toggles them */
   function showUI(v) {
-    ui = v; root.classList.toggle("mx-ui", v); clearTimeout(uiT);
-    if (v && sheet.hidden) uiT = setTimeout(() => { if (sheet.hidden) showUI(false); }, 4000);
+    ui = true; root.classList.add("mx-ui"); clearTimeout(uiT);
+    /* Mo: bottom options stay visible — no auto-hide. */
   }
   $("#qReading").addEventListener("click", e => {
     if (!on || e.target.closest(".ayahPolygon, #mxTop, #mxBot, #mxSheet, #ayahBar, .tafsir-panel, button, a, input, select")) return;
@@ -2895,6 +3026,12 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
   const canFs = !!(root.requestFullscreen && document.fullscreenEnabled);
   if (fsBtn) fsBtn.hidden = !canFs;
   const set = v => {
+    if (v) { if (qrEl.parentNode !== document.body) document.body.appendChild(qrEl);
+      /* the bars/sheet were portalled to <body> earlier today; the flex column
+         above only lays them out as children of the reader, so bring them in */
+      [top, bot, sheet, bar].forEach(el => { if (el && el.parentNode !== qrEl) qrEl.appendChild(el); }); }
+    else { [top, bot, sheet, bar].forEach(el => { if (el && el.parentNode === qrEl) document.body.appendChild(el); });
+      if (qrHome && qrEl.parentNode === document.body) qrHome.insertBefore(qrEl, qrNext); }
     on = v; root.classList.toggle("read-focus", v); top.hidden = bot.hidden = !v; closeSheet(); closeBar();
     root.classList.toggle("tahajjud", v && !!store.get("tahajjud", false));
     btn.setAttribute("aria-pressed", String(v));
@@ -2926,8 +3063,9 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
     range.addEventListener("change", () => go(+range.value));
   }
   /* sheets */
-  function openSheet(title, html, onClick) {
+  function openSheet(title, html, onClick, compact) {
     $("#mxSheetTitle").textContent = title; body.innerHTML = html; body.onclick = onClick || null;
+    sheet.classList.toggle("mx-compact", !!compact); /* Dec 27 (جيمي): short sheets hug their content, no empty half */
     sheet.hidden = false; showUI(true); clearTimeout(uiT);
     requestAnimationFrame(() => sheet.classList.add("in"));
   }
@@ -2961,7 +3099,7 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
     data().then(() => { const p = pageOf(m.s, m.a); if (p) { go(p); toast("الشريطة: سورة " + surahName(m.s) + "، الآية " + ard(m.a)); } });
   }
   function listenPage() {
-    data().then(() => { const r = M && M.pages[currentPage - 1]; if (!r || !tools().ayahAction) return; tools().ayahAction("listen", r[0], r[1]); });
+    data().then(() => { const r = M && M.pages[currentPage - 1]; if (!r || !tools().ayahAction) return; tools().ayahAction("listenPage", r[0], r[1]); });
   }
   function lookSheet() {
     const th = root.classList.contains("tahajjud") ? "tahajjud" : (root.dataset.theme === "dark" ? "dark" : "light");
@@ -2975,25 +3113,36 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
       else { store.set("tahajjud", false); root.classList.remove("tahajjud"); store.set("themeMode", "manual"); store.set("theme", k); root.dataset.theme = k; }
       body.querySelectorAll("[data-th]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
       track("mushaf_look", { theme: k });
-    });
+    }, true);
   }
   let wake = null;
   function moreSheet() {
     const canWake = "wakeLock" in navigator, url = location.origin + "/mushaf/?page=" + currentPage;
+    const ic = d => '<span class="mx-mi" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + d + "</svg></span>";
+    const row = (k, icon, t, sub, extra) => '<button type="button" class="mx-row" data-more="' + k + '"' + (extra || "") + ">" + ic(icon) +
+      '<span class="mx-mc"><b>' + t + "</b>" + (sub ? "<small>" + sub + "</small>" : "") + "</span></button>";
     openSheet("المزيد", '<div class="mx-menu">' +
-      (canWake ? '<button type="button" data-more="wake" aria-pressed="' + !!wake + '">' + (wake ? "الشاشة هتفضل منوّرة ✓" : "خلّي الشاشة منوّرة وانت بتقرا") + "</button>" : "") +
-      '<button type="button" data-more="share">شارك الصفحة</button><button type="button" data-more="copy">انسخ رابط الصفحة</button>' +
-      '<button type="button" data-more="search">ابحث في القرآن</button><button type="button" data-more="exit">اخرج من ملء الشاشة</button></div>', e => {
+      (canWake ? '<div class="mx-group">' + row("wake", '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+        "الشاشة منوّرة", wake ? "هتفضل منوّرة وانت بتقرا" : "متطفاش وانت بتقرا",
+        ' aria-pressed="' + !!wake + '"') .replace("</button>", '<span class="mx-switch" aria-hidden="true"></span></button>') + "</div>" : "") +
+      '<div class="mx-tiles">' +
+      '<button type="button" class="mx-tile" data-more="share">' + ic('<path d="M12 3v13M7.5 7.5 12 3l4.5 4.5"/><path d="M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/>') + "<b>شارك الصفحة</b></button>" +
+      '<button type="button" class="mx-tile" data-more="copy">' + ic('<path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/>') + "<b>انسخ الرابط</b></button></div>" +
+      '<div class="mx-group">' +
+      row("search", '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/>', "ابحث في القرآن", "عن آية أو كلمة") +
+      row("exit", '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/>', "اخرج من ملء الشاشة", "") +
+      "</div></div>", e => {
       const b = e.target.closest("[data-more]"); if (!b) return;
       const k = b.dataset.more;
       if (k === "wake") {
-        if (wake) { wake.release().catch(() => {}); wake = null; b.setAttribute("aria-pressed", "false"); b.textContent = "خلّي الشاشة منوّرة وانت بتقرا"; }
-        else navigator.wakeLock.request("screen").then(l => { wake = l; l.addEventListener("release", () => { wake = null; }); b.setAttribute("aria-pressed", "true"); b.textContent = "الشاشة هتفضل منوّرة ✓"; }).catch(() => toast("المتصفح ده مش بيسمح بكده"));
+        const sub = b.querySelector(".mx-mc small");
+        if (wake) { wake.release().catch(() => {}); wake = null; b.setAttribute("aria-pressed", "false"); if (sub) sub.textContent = "متطفاش وانت بتقرا"; }
+        else navigator.wakeLock.request("screen").then(l => { wake = l; l.addEventListener("release", () => { wake = null; }); b.setAttribute("aria-pressed", "true"); if (sub) sub.textContent = "هتفضل منوّرة وانت بتقرا"; }).catch(() => toast("المتصفح ده مش بيسمح بكده"));
       } else if (k === "share") { if (navigator.share) navigator.share({ title: "مصحف المدينة · صفحة " + ard(currentPage), url }).catch(() => {}); else navigator.clipboard && navigator.clipboard.writeText(url).then(() => toast("اتنسخ رابط الصفحة")); }
       else if (k === "copy") { navigator.clipboard && navigator.clipboard.writeText(url).then(() => toast("اتنسخ رابط الصفحة")); }
       else if (k === "search") { set(false); const i = document.querySelector("#v-quran input[type=search], .hub-search input"); if (i) { i.scrollIntoView({ block: "center" }); i.focus(); } }
       else if (k === "exit") set(false);
-    });
+    }, true);
   }
   document.addEventListener("visibilitychange", () => { if (!document.hidden && wake === null) return; });
   bot.addEventListener("click", e => {
@@ -3401,8 +3550,10 @@ function secondsUntil(tz, day, hm) {
 }
 const addDay = day => { const [y,m,d] = day.split("-").map(Number); return new Date(Date.UTC(y,m-1,d+1)).toISOString().slice(0,10); };
 const apiDate = day => day.split("-").reverse().join("-");
-const to12 = hm => { let [h, m] = hm.split(":").map(Number); const s = h < 12 ? "ص" : "م"; h = h % 12 || 12; return ard(h + ":" + String(m).padStart(2, "0")) + " " + s; };
-const mins = hm => { const [h, m] = hm.split(":").map(Number); return h * 60 + m; };
+const validHM = hm => /^\d{1,2}:\d{2}/.test(String(hm || ""));
+const validTimings = t => !!t && ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"].every(k => validHM(t[k]));
+const to12 = hm => { if (!validHM(hm)) return "—"; let [h, m] = String(hm).split(":").map(Number); const s = h < 12 ? "ص" : "م"; h = h % 12 || 12; return ard(h + ":" + String(m).padStart(2, "0")) + " " + s; };
+const mins = hm => { if (!validHM(hm)) return 0; const [h, m] = String(hm).split(":").map(Number); return h * 60 + m; };
 function nowIn(tz) {
   const p = fmtFor(tz, "t").formatToParts(new Date());
   const g = t => +p.find(x => x.type === t).value; return (g("hour") % 24) * 3600 + g("minute") * 60 + g("second");
@@ -3435,6 +3586,10 @@ async function loadPrayer(render) {
   const cacheKey = date => `pt:${selected.id}:${date}:${(+selected.lat).toFixed(2)},${(+selected.lng).toFixed(2)}:m${selected.method}:s${selected.school || 0}`;
   try {
     const [today, next] = await Promise.all([getJSON(url(day), cacheKey(day), 48), getJSON(url(tomorrow), cacheKey(tomorrow), 48).catch(() => null)]);
+    /* Dec 27 (his screenshot): a partial timings payload left Maghrib/Isha as
+       skeleton bars while the first three showed. Never accept a day missing
+       any of the five; fall through to the cached-day fallback below. */
+    if (!validTimings(today && today.data && today.data.timings)) throw new Error("partial timings");
     if (request !== prayerRequest || selected.id !== city.id) return;
     PT = { t: today.data.timings, next: next?.data?.timings || null,
       tz: (selected.id === "geo" && selected.tz) || today.data.meta.timezone || cityTZ(selected),
@@ -3449,6 +3604,25 @@ async function loadPrayer(render) {
     if (render || !$("#v-prayer").hidden) renderPrayer(); else tickPrayer();
   } catch(e) {
     if (request !== prayerRequest) return;
+    /* Fallback (Dec 27): the strip must always show five times. Yesterday's or
+       tomorrow's cached day for this city (a minute or two off), else the last
+       scene times saved by home-polish, beats skeleton bars. Retry in a minute
+       so the real day replaces the fallback by itself. */
+    const subDay = d => { const [y, m, x] = d.split("-").map(Number); return new Date(Date.UTC(y, m - 1, x - 1)).toISOString().slice(0, 10); };
+    let fb = null;
+    for (const d of [subDay(day), tomorrow]) { const c = store.get(cacheKey(d), null); if (c && c.d && c.d.data && validTimings(c.d.data.timings)) { fb = c.d.data; break; } }
+    if (!fb) { const sc = store.get("sceneTimes", null);
+      if (sc && sc.t && ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"].every(k => sc.t[k] != null)) {
+        const hm = m => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+        fb = { timings: Object.fromEntries(["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"].map(k => [k, hm(sc.t[k])])), meta: {}, date: {} };
+      } }
+    clearTimeout(ptTimer); ptTimer = setTimeout(() => loadPrayer(!$("#v-prayer").hidden), 60000);
+    if (fb) {
+      PT = { t: fb.timings, next: null, tz: (selected.id === "geo" && selected.tz) || (fb.meta && fb.meta.timezone) || cityTZ(selected),
+        hijri: (fb.date && fb.date.hijri) || null, greg: (fb.date && fb.date.readable) || "", day, fallback: true };
+      if (render || !$("#v-prayer").hidden) renderPrayer(); else tickPrayer();
+      return;
+    }
     PT = null; $("#nextChip").hidden = true;
     if (render) { $("#pTimes").innerHTML = `<div class="empty">تعذّر تحميل المواقيت. <button class="link-btn" id="ptRetry">إعادة المحاولة</button></div>`; $("#ptRetry").onclick = () => loadPrayer(true); }
   }
@@ -3457,7 +3631,7 @@ function renderPrayer() {
   if (!PT) { loadPrayer(true); return; }
   const h = PT.hijri;
   /* Dec 26 design round: the city lives in the selector above the card only, so the pill carries the Hijri date alone. */
-  $("#pDate").textContent = `${ard(h.day)} ${h.month.ar} ${ard(h.year)} هـ`;
+  $("#pDate").textContent = h ? `${ard(h.day)} ${h.month.ar} ${ard(h.year)} هـ` : city.name;
   const rp = window.SakinaReminders && window.SakinaReminders.getPreferences ? window.SakinaReminders.getPreferences() : null;
   const bellOn = k => !!(rp && rp.enabled && rp.prayers && rp.prayers[k] && "Notification" in window && Notification.permission === "granted");
   const friNow = cityWeekday(PT.tz) === "Fri" || jumuahState(nowIn(PT.tz)) === "eve";
@@ -3530,9 +3704,9 @@ function tickPrayer() {
   if (hp && PT.t.Sunrise && hp.dataset.rise !== String(PT.t.Sunrise).slice(0, 5)) hp.dataset.rise = String(PT.t.Sunrise).slice(0, 5);
   if (hp) hp.querySelectorAll(".hp").forEach(el => {
     /* After Isha the row shows tomorrow's Fajr, so it matches the line above it (his iPhone, Dec 25). */
-    const k = el.dataset.p, t = el.querySelector("span"), v = to12(tomorrow && k === "Fajr" && PT.next && PT.next.Fajr ? PT.next.Fajr : PT.t[k]);
-    if (PT.t[k] && el.dataset.t !== PT.t[k]) el.dataset.t = PT.t[k];
-    if (t.textContent !== v) t.textContent = v;
+    const k = el.dataset.p, t = el.querySelector("span"), raw = tomorrow && k === "Fajr" && PT.next && PT.next.Fajr ? PT.next.Fajr : PT.t[k], v = to12(raw);
+    if (validHM(PT.t[k]) && el.dataset.t !== PT.t[k]) el.dataset.t = PT.t[k];
+    if (validHM(raw) && t.textContent !== v) t.textContent = v;
     const nb = el.querySelector("b"), nm = k === "Dhuhr" ? (cityWeekday(PT.tz) === "Fri" || jm === "eve" ? "الجمعة" : "الظهر") : null;
     if (nb && nm && nb.textContent !== nm) nb.textContent = nm;
     el.classList.toggle("next", tomorrow ? k === "Fajr" : k === nx.k);
@@ -3718,7 +3892,7 @@ window.sakinaApp = {
   toggle,
   pause: () => { if (P.want) stop(); },
   resume: () => { if (!P.want && P.cur) toggle(); },
-  info: () => { const it = P.cur; return { item: it, n: surahNumOf(it), playing: !!(it && P.want), state: P.state, recName: it ? it.sub || "" : "" }; },
+  info: () => { const it = P.cur; return { item: it, n: surahNumOf(it), playing: !!(it && P.want), state: P.state, retries: P.retries, recName: it ? it.sub || "" : "", gap: { lastGapMs, switches: sbSwitches, standby: !!sbArmedFor, covered: sbAudible, nextPreloaded } }; },
   onChange: f => { toolWatchers.add(f); return () => toolWatchers.delete(f); },
   loadPlayerText, loadQuranFont,
   openSheet: () => openSheet(true),
@@ -3730,18 +3904,18 @@ window.sakinaApp = {
 { let toolsOn = false;
   const loadTools = () => { if (toolsOn) return; toolsOn = true;
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=2c116ef8"; document.head.appendChild(l);
-    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=55bf89c9"; t.async = true; document.head.appendChild(t); };
+    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=0cdf4fc0"; t.async = true; document.head.appendChild(t); };
   const onHome = !location.hash || location.hash === "#radio";
   if (!onHome) loadTools();
   else { (window.requestIdleCallback || (f => setTimeout(f, 2500)))(loadTools, { timeout: 4000 });
     addEventListener("hashchange", loadTools, { once: true });
     ["pointerdown", "keydown"].forEach(ev => addEventListener(ev, loadTools, { once: true, passive: true })); } }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=8865304e"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=6b3ff72a"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=53e37f48"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */
-{ const m = document.createElement("script"); m.src = "/home-polish.js?v=bb64be22"; m.async = true; document.head.appendChild(m); }
+{ const m = document.createElement("script"); m.src = "/home-polish.js?v=99a39de1"; m.async = true; document.head.appendChild(m); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
 { const s = document.createElement("script"); s.src = "/season.js?v=c0b2f37d"; s.async = true; document.head.appendChild(s); }
 

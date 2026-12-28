@@ -77,7 +77,7 @@ HEAD_ASSETS = """<meta name="color-scheme" content="light dark">
 <link rel="manifest" href="/manifest.webmanifest">
 {preconnect}{preloads}{fonts}
 <link rel="stylesheet" href="/seo.bundle.css?v={{v:/seo.bundle.css}}" data-sakina-ui-refresh="1">
-{styles_extra}<link rel="stylesheet" href="/ui-part2.css?v={{v:/ui-part2.css}}">
+{styles_extra}{ui_part2}
 <script src="/analytics.js?v={{v:/analytics.js}}" defer></script>
 <script src="/appearance.js?v={{v:/appearance.js}}" defer></script>
 <script>try{var t=localStorage.getItem("sakina:theme"),mr=localStorage.getItem("sakina:themeMode"),mode=mr?JSON.parse(mr):(t?"manual":"time");if(mode==="time"){var w=JSON.parse(localStorage.getItem("sakina:dayWindow")||"null")||{a:360,b:1065};if(w){var d=new Date(),n=d.getHours()*60+d.getMinutes();document.documentElement.dataset.theme=(n>=w.a&&n<w.b)?"light":"dark"}}else if(t)document.documentElement.dataset.theme=JSON.parse(t);var z=JSON.parse(localStorage.getItem("sakina:textSize")||"null");if(z==="lg"||z==="xl")document.documentElement.dataset.text=z;if(JSON.parse(localStorage.getItem("sakina:reduceMotion")||"false"))document.documentElement.dataset.motion="reduce"}catch(e){}</script>
@@ -233,6 +233,12 @@ def render_adhkar_texts(content: dict, slug: str) -> str:
             'rel="noopener noreferrer">sunnah.com</a> كما هو دون تغيير، والعدد كما ورد في الحديث فقط؛ '
             'والنص في انتظار مراجعة أهل العلم. '
             'راجع <a href="/terms/">شروط الاستخدام</a> و<a href="/sources/">المصادر</a>.</p>')
+    elif cat.get("source_kind") == "composite":
+        out.append(
+            '<p class="muted">هذا الدعاء مركّب من مقاطع من مصادر مختلفة، وليس نصًّا واحدًا '
+            'من كتاب «حصن المسلم» ولا حديثًا واحدًا؛ مصدر كل مقطع مبيّن في سطر المصدر أعلاه، '
+            'وما لم يثبت عن النبي ﷺ لم يُنسب إليه. راجع <a href="/terms/">شروط الاستخدام</a> '
+            'و<a href="/sources/">المصادر</a>.</p>')
     else:
         out.append(
             '<p class="muted">النصوص من كتاب «حصن المسلم من أذكار الكتاب والسنة» '
@@ -286,7 +292,7 @@ SHARE_ROW_EN = (
     f'<button type="button" class="seo-share-btn" data-share-whatsapp>{WA_ICON}'
     '<span>WhatsApp</span></button></div>')
 
-ADHKAR_DESC_RE = re.compile(r'(<div class="seo-head">.*?</div>)(<p>(?:(?!</p>).)*</p>)(?=<div class="box"><h2>[^<]*(?:مسموعة|audio))', re.S)
+ADHKAR_DESC_RE = re.compile(r'(<div class="seo-head">.*?</div>)(<p>(?:(?!</p>).)*</p>)(?=<div class="box"><h2>[^<]*(?:مسموعة|audio)|<section class="box" id="dhikr-)', re.S)
 # A page tool right after the page head (tasbih, quiz, weekly wird): the head's intro paragraph moves under the tool.
 REC_SRC_RE = re.compile(r'(<p class="rec-bio-src">(?:(?!</p>).)*</p>)((?:<p>(?:(?!</p>).)*</p>)+)(</div></div>)', re.S)
 TOOL_INTRO_RE = re.compile(r'(<div class="seo-head">(?:(?!</div>).)*?</h1>)(<p>(?:(?!</p>).)*</p>)(</div>)\s*(<div id="\w+App">(?:(?!</div>).)*</div>)', re.S)
@@ -983,10 +989,10 @@ def preloads_for(page: dict, en: bool) -> str:
                 'as="font" type="font/woff2" crossorigin>\n')
     if en:
         files = ["readex-pro-400-latin.woff2", "amiri-700-latin.woff2"]
-    elif page["path"] in ("memorization-quiz", "weekly-wird", "progress"):
-        files = ["readex-pro-400-arabic.woff2", "elmessiri-600-arabic.woff2"]
+    elif page["path"] in ("memorization-quiz", "weekly-wird", "progress") or page["path"].startswith("adhkar"):
+        files = ["readex-pro-400-arabic.woff2", "reem-kufi-600-arabic.woff2"]
     else:
-        files = ["readex-pro-400-arabic.woff2", "elmessiri-600-arabic.woff2",
+        files = ["readex-pro-400-arabic.woff2", "reem-kufi-600-arabic.woff2",
                  "amiri-700-arabic.woff2"]
     return "".join(link(f) for f in files)
 
@@ -1020,6 +1026,11 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
     if en_url:
         head += [f'<link rel="alternate" hreflang="ar" href="{esc(ar_url)}">',
                  f'<link rel="alternate" hreflang="en" href="{esc(en_url)}">',
+                 f'<link rel="alternate" hreflang="x-default" href="{esc(ar_url)}">']
+    else:
+        # Arabic-only page (no EN twin yet): still self-declare ar +
+        # x-default so the locale signal is explicit instead of absent.
+        head += [f'<link rel="alternate" hreflang="ar" href="{esc(ar_url)}">',
                  f'<link rel="alternate" hreflang="x-default" href="{esc(ar_url)}">']
     # og:type/og:title are required by the Open Graph protocol; fall back to
     # website/<title> rather than omitting them (66 pages shipped without
@@ -1059,7 +1070,17 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
         f'<link rel="preconnect" href="{href}"{" crossorigin" if cors else ""}>\n'
         for href, cors in page["preconnect"])
     styles_extra = "".join(line + "\n" for line in page.get("styles_extra", ()))
-    assets = fill(HEAD_ASSETS.replace("{preconnect}", preconnect).replace("{styles_extra}", styles_extra).replace("{preloads}", preloads_for(page, en))).replace("{fonts}", fonts_inline()).replace("{lang_js}", LANG_JS)
+    # Dec 27 (Mo: duas open slowly): ui-part2.css is 569KB raw / ~127KB gz and
+    # render-blocked every adhkar page. The dua design now lives in seo.css
+    # (inside seo.bundle.css), so adhkar pages load ui-part2 deferred; it only
+    # polishes below-the-fold chrome there. Other pages keep it blocking.
+    if page["path"].startswith("adhkar"):
+        ui_part2 = ('<link rel="stylesheet" href="/ui-part2.css?v={{v:/ui-part2.css}}" '
+                    'media="print" onload="this.media=\'all\'">\n'
+                    '<noscript><link rel="stylesheet" href="/ui-part2.css?v={{v:/ui-part2.css}}"></noscript>\n')
+    else:
+        ui_part2 = '<link rel="stylesheet" href="/ui-part2.css?v={{v:/ui-part2.css}}">\n'
+    assets = fill(HEAD_ASSETS.replace("{preconnect}", preconnect).replace("{styles_extra}", styles_extra).replace("{ui_part2}", ui_part2).replace("{preloads}", preloads_for(page, en))).replace("{fonts}", fonts_inline()).replace("{lang_js}", LANG_JS)
     extra = "".join(fill(line) + "\n" for line in page["head_extra"])
     header = add_switch(mark_current(fill(shell["headers"][page["shell"]["header"]]), page["path"]), switch)
     footer = fill(shell["footers"][page["shell"]["footer"]])
@@ -1108,12 +1129,16 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
         main_html = fix_reciter_count(main_html, en)
         icon = (f'<button type="button" class="seo-share-ic" data-share aria-label="{"Share this page" if en else "مشاركة الصفحة"}">{SHARE_ICON}</button>')
         main_html = main_html.replace("</h1>", "</h1>" + icon, 1)
-        # adhkar pages: the description paragraph between the page head and the recording follows the adhkar list
-        m = ADHKAR_DESC_RE.search(main_html)
-        if m:
-            cut = main_html[:m.start(2)] + main_html[m.end(2):]
-            at = min([i for i in (cut.find('<section class="box faq-visible"'), cut.find('<div class="seo-share seo-share-after">'), cut.rfind("</article>")) if i >= 0] or [-1])
-            if at >= 0: main_html = cut[:at] + m.group(2) + cut[at:]
+        # adhkar/dua pages (Mo, Dec 27: design + slow opening): the dua itself
+        # is the tool, so the long intro paragraph leaves the head and follows
+        # the adhkar list, words unchanged. First screen = title + the text.
+        if page["path"].startswith("adhkar"):
+            m = re.search(r'(<div class="seo-head">.*?</h1>(?:<button[^>]*class="seo-share-ic".*?</button>)?)(<p>(?:(?!</p>).)*</p>)(</div>)', main_html, re.S)
+            if m and ('id="dhikr-' in main_html or 'class="grid"' in main_html):
+                intro = m.group(2).replace("<p>", '<p class="adhkar-intro-after">', 1)
+                cut = main_html[:m.start(2)] + main_html[m.end(2):]
+                at = min([i for i in (cut.find('<section class="box faq-visible"'), cut.find('<div class="seo-share seo-share-after">'), cut.rfind("</article>")) if i >= 0] or [-1])
+                if at >= 0: main_html = cut[:at] + intro + cut[at:]
     return ("\n".join(head) + "\n" + assets + extra + "</head>\n"
             f'<body class="seo-page"{page.get("body_attrs", "")}>\n'
             + (f'<a class="skip-link" href="#main">{"Skip to content" if en else "تخطَّ إلى المحتوى"}</a>\n' if 'id="main"' in main_html and "skip-link" not in header else "")
@@ -1204,6 +1229,10 @@ def render_sitemap(data: dict, en: list[dict] = ()) -> str:
             alts = (f'<xhtml:link rel="alternate" hreflang="ar" href="{ar}"/>'
                     f'<xhtml:link rel="alternate" hreflang="en" href="{en_url}"/>'
                     f'<xhtml:link rel="alternate" hreflang="x-default" href="{ar}"/>')
+        elif "/en/" not in url:
+            # Arabic-only page: mirror the in-page ar + x-default self tags.
+            alts = (f'<xhtml:link rel="alternate" hreflang="ar" href="{url}"/>'
+                    f'<xhtml:link rel="alternate" hreflang="x-default" href="{url}"/>')
         lines.append(f"<url><loc>{url}</loc><lastmod>{entry['lastmod']}</lastmod>"
                      f"{priority}{alts}</url>")
     lines.append("</urlset>")

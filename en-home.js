@@ -82,9 +82,9 @@
     const ORDER = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
     const get = day => {
       const key = "enpt:" + (+city.lat).toFixed(2) + "," + (+city.lng).toFixed(2) + ":m" + city.method + ":s" + (city.school || 0) + ":" + day;
-      const hit = store.get(key, null); if (hit && hit.Fajr) return Promise.resolve(hit);
+      const hit = store.get(key, null); if (hit && ORDER.every(p => /^\d{1,2}:\d{2}/.test(String(hit[p] || "")))) return Promise.resolve(hit);
       const url = "https://api.aladhan.com/v1/timings/" + day.split("-").reverse().join("-") + "?latitude=" + city.lat + "&longitude=" + city.lng + "&method=" + city.method + "&school=" + (city.school || 0);
-      return fetch(url).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => { const t = j && j.data && j.data.timings; if (!t || !t.Fajr) throw 0; /* Auto theme (Dec 25): paper from Shurooq to Maghrib, by this city's times. */ try { const hm = x => { const [h, m] = String(x || "").split(":").map(Number); return h * 60 + m; }; const a = hm(t.Sunrise), b = hm(t.Maghrib); if (a > 0 && b > a) { localStorage.setItem("sakina:dayWindow", JSON.stringify({ a, b })); const tm = localStorage.getItem("sakina:themeMode"), mode = tm ? JSON.parse(tm) : (localStorage.getItem("sakina:theme") ? "manual" : "time"); if (mode === "time") { const d = new Date(), n = d.getHours() * 60 + d.getMinutes(), th = n >= a && n < b ? "light" : "dark"; if (document.documentElement.dataset.theme !== th) { document.documentElement.classList.add("theme-anim"); setTimeout(() => document.documentElement.classList.remove("theme-anim"), 450); document.documentElement.dataset.theme = th; } } } } catch (e) {} const k = {}; ORDER.forEach(p => { k[p] = String(t[p]).slice(0, 5); }); store.set(key, k); return k; });
+      return fetch(url).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => { const t = j && j.data && j.data.timings; if (!t || !ORDER.every(p => /^\d{1,2}:\d{2}/.test(String(t[p] || "")))) throw 0; /* Dec 27: never a partial day (Maghrib/Isha bars) */ /* Auto theme (Dec 25): paper from Shurooq to Maghrib, by this city's times. */ try { const hm = x => { const [h, m] = String(x || "").split(":").map(Number); return h * 60 + m; }; const a = hm(t.Sunrise), b = hm(t.Maghrib); if (a > 0 && b > a) { localStorage.setItem("sakina:dayWindow", JSON.stringify({ a, b })); const tm = localStorage.getItem("sakina:themeMode"), mode = tm ? JSON.parse(tm) : (localStorage.getItem("sakina:theme") ? "manual" : "time"); if (mode === "time") { const d = new Date(), n = d.getHours() * 60 + d.getMinutes(), th = n >= a && n < b ? "light" : "dark"; if (document.documentElement.dataset.theme !== th) { document.documentElement.classList.add("theme-anim"); setTimeout(() => document.documentElement.classList.remove("theme-anim"), 450); document.documentElement.dataset.theme = th; } } } } catch (e) {} const k = {}; ORDER.forEach(p => { k[p] = String(t[p]).slice(0, 5); }); store.set(key, k); return k; });
     };
     let T = null, N = null, day = "";
     const txt = $("#scNextTx");
@@ -118,7 +118,12 @@
     };
     const load = () => {
       day = dayIn(city.tz);
-      Promise.all([get(day), get(addDay(day)).catch(() => null)]).then(([a, b]) => { T = a; N = b; tick(); }).catch(() => {});
+      Promise.all([get(day), get(addDay(day)).catch(() => null)]).then(([a, b]) => { T = a; N = b; tick(); }).catch(() => {
+        /* Fallback: yesterday's cached day beats skeleton bars; retry in a minute. */
+        const q = day.split("-").map(Number), y = new Date(Date.UTC(q[0], q[1] - 1, q[2] - 1)).toISOString().slice(0, 10);
+        get(y).then(a => { T = a; N = null; tick(); }).catch(() => {});
+        setTimeout(load, 60000);
+      });
     };
     load();
     setInterval(() => { if (!document.hidden) tick(); }, 30000);
@@ -159,4 +164,4 @@
 })();
 
 /* Dec 24: the home scene, alive (headline by time, sun and moon by the clock, tilt, continue buttons, prayer ring). */
-(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=78ba4b8f"; s.defer = true; document.head.appendChild(s); })();
+(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=77fcdaeb"; s.defer = true; document.head.appendChild(s); })();

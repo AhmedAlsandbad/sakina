@@ -6,7 +6,7 @@
   function loadRuntime() {
     if (window.__sakinaPwaLoader || document.querySelector('script[data-sakina-runtime-loader]')) return;
     var runtime = document.createElement("script");
-    runtime.src = "/app-loader.js?v=2de58e7f";
+    runtime.src = "/app-loader.js?v=2a52cbfd";
     runtime.async = false;
     runtime.dataset.sakinaRuntimeLoader = "1";
     document.head.appendChild(runtime);
@@ -50,7 +50,7 @@
       return;
     }
     var core = document.createElement("script");
-    core.src = "/seo-core.js?v=a6c3d846";
+    core.src = "/seo-core.js?v=033586d2";
     core.async = false;
     core.dataset.sakinaSeoCore = "1";
     core.onload = loadRuntime;
@@ -70,4 +70,26 @@
       a.href = u.pathname + u.search + u.hash;
     } catch (err) {}
   }, true);
+})();
+/* Dec 27 (Mo: duas take long to open): prefetch a same-origin page the moment
+   a finger/pointer lands on its link, so the tap opens from cache. */
+(function () {
+  var done = {};
+  function prefetch(a) {
+    try {
+      var u = new URL(a.getAttribute("href"), location.href);
+      if (u.origin !== location.origin || u.pathname === location.pathname || done[u.pathname]) return;
+      if (navigator.connection && navigator.connection.saveData) return;
+      done[u.pathname] = 1;
+      var l = document.createElement("link");
+      l.rel = "prefetch"; l.href = u.pathname;
+      document.head.appendChild(l);
+    } catch (e) {}
+  }
+  ["touchstart", "pointerover", "focusin"].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="/adhkar/"],a[href^="/en/adhkar/"]');
+      if (a) prefetch(a);
+    }, { passive: true, capture: true });
+  });
 })();

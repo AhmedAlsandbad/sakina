@@ -32,9 +32,12 @@
   function hubDate() {
     var d = new Date(), out = "", tz;
     try { tz = JSON.parse(localStorage.getItem("sakina:cityTz") || "null") || undefined; } catch (e) {}
-    try { out = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-arab", { day: "numeric", month: "long", year: "numeric", timeZone: tz }).format(d); } catch (e) { try { out = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-arab", { day: "numeric", month: "long", year: "numeric" }).format(d); } catch (e2) {} }
+    try { out = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-arab", { day: "numeric", month: "long", year: "numeric", timeZone: tz }).format(d); } catch (e) { try { out = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-arab", { day: "numeric", month: "long", year: "numeric" }).format(d); } catch (e2) { try { out = new Intl.DateTimeFormat("ar-u-ca-islamic", { day: "numeric", month: "long", year: "numeric" }).format(d); } catch (e3) {} } }
     var g = "";
     try { g = new Intl.DateTimeFormat("ar-EG-u-nu-arab", { weekday: "long", day: "numeric", month: "long", timeZone: tz }).format(d); } catch (e) { try { g = new Intl.DateTimeFormat("ar-EG-u-nu-arab", { weekday: "long", day: "numeric", month: "long" }).format(d); } catch (e2) {} }
+    /* Dec 27 (his screenshot): the date pill stood empty. It must never be:
+       plain numbers from the device clock are the last resort. */
+    if (!out && !g) g = ard(d.getDate()) + "/" + ard(d.getMonth() + 1) + "/" + ard(d.getFullYear());
     /* Dec 24 (his ask): no calendar name; the Hijri date leads in the naskh face, the weekday and Gregorian date follow, lighter. */
     var el = $("#hubDate");
     if (el) { el.textContent = ""; [[out, "hd-h"], [out && g ? "·" : "", "hd-sep"], [g, "hd-g"]].forEach(function (p) { if (!p[0]) return; var s = document.createElement("span"); s.className = p[1];
@@ -86,7 +89,9 @@
     if (!rr || !last || !last.s || !last.a || !NAMES[last.s - 1]) return;
     /* Nothing real to continue (a surah opened at ayah 1, no reading past it): no card (his screenshots, Dec 24 and 25). */
     if (last.a <= 1) { var mp0 = store.get("mushafPage", 0); if (!(mp0 > 1)) rr.hidden = true; return; }
-    rr.href = byRib ? "/surahs/" + (rib.slug || SLUGS[rib.s - 1]) + "/#ayah-" + rib.a : "/?quran=read#quran"; if (byRib) rr.dataset.rib = "1"; try { localStorage.setItem("sakina:readAt", JSON.stringify({ s: last.s, a: last.a })); } catch (e) {}
+    /* Card promises an ayah, so it opens that ayah (was: mushaf at whatever
+       page it last sat on; sakina:readAt was write-only). */
+    rr.href = "/surahs/" + ((byRib && rib.slug) || SLUGS[last.s - 1]) + "/#ayah-" + last.a; if (byRib) rr.dataset.rib = "1";
     var title = rr.querySelector(".rr-title"), meta = rr.querySelector(".rr-meta"), bar = rr.querySelector(".rr-bar i");
     if (title) title.innerHTML = 'سورة ' + esc(NAMES[last.s - 1]);
     var kick = rr.querySelector(".rr-kicker"); if (kick) kick.textContent = byRib ? "قراءة · من الشريطة" : "قراءة";
@@ -651,4 +656,4 @@
 })();
 
 /* Dec 24: the home scene, alive (headline by time, sun and moon by the clock, tilt, continue buttons, prayer ring). */
-(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=78ba4b8f"; s.defer = true; document.head.appendChild(s); })();
+(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=77fcdaeb"; s.defer = true; document.head.appendChild(s); })();

@@ -23,25 +23,56 @@
     play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l11.5-7z"/></svg>',
     pause: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>'
   };
-  let all = [], shown = 24, current = null;
+  let all = [], shown = 24, current = null, want = false, retries = 0, retryT = null, stallT = null;
   const audio = document.createElement("audio");
   audio.preload = "none"; audio.hidden = true; document.body.appendChild(audio);
   /* Any other player on the page pauses this one, and this one pauses them. */
   document.addEventListener("play", e => {
     if (e.target === audio) document.querySelectorAll("audio,video").forEach(a => { if (a !== audio && !a.paused) a.pause(); });
-    else if (!audio.paused) audio.pause();
+    else if (want) { want = false; clearTimeout(retryT); retryT = null; audio.pause(); paint(); }
   }, true);
-  ["playing", "pause", "error", "waiting"].forEach(ev => audio.addEventListener(ev, paint));
+  /* Dec 27: a dropped station reconnects until the listener stops it. */
+  function fail() {
+    if (!want || !current || retryT) return;
+    if (!navigator.onLine) { paint(); return; }
+    retries++;
+    if (current.url.includes("qurango.net") && retries % 2 === 0)
+      current = { ...current, url: current.url.includes("backup.qurango.net")
+        ? current.url.replace("backup.qurango.net", "qurango.net")
+        : current.url.replace("://qurango.net", "://backup.qurango.net") };
+    paint();
+    retryT = setTimeout(() => { retryT = null; if (want && current) startCurrent(); },
+      Math.min(30000, 900 * Math.pow(2, Math.min(retries - 1, 5))) + Math.random() * 400);
+  }
+  function startCurrent() {
+    audio.src = current.url + (current.url.includes("?") ? "&" : "?") + "t=" + Date.now();
+    audio.play().catch(e => { if (e && e.name === "NotAllowedError") { want = false; paint(); } else if (!e || e.name !== "AbortError") fail(); });
+    paint();
+  }
+  audio.addEventListener("playing", () => { retries = 0; clearTimeout(stallT); paint(); });
+  audio.addEventListener("pause", paint);
+  audio.addEventListener("error", () => { if (want) fail(); else paint(); });
+  audio.addEventListener("ended", () => { if (want) fail(); });
+  const armStall = () => { clearTimeout(stallT); stallT = setTimeout(() => { if (want && (audio.paused || audio.readyState < 3)) fail(); }, 8000); };
+  audio.addEventListener("waiting", () => { if (want) armStall(); paint(); });
+  audio.addEventListener("stalled", () => { if (want) armStall(); });
+  let wdTime = 0, wdAt = Date.now();
+  setInterval(() => {
+    if (!want || retryT) { wdTime = audio.currentTime; wdAt = Date.now(); return; }
+    if (Math.abs(audio.currentTime - wdTime) > 0.1) { wdTime = audio.currentTime; wdAt = Date.now(); return; }
+    if (!audio.paused && Date.now() - wdAt > 12000) { wdAt = Date.now(); fail(); }
+  }, 2000);
+  window.addEventListener("online", () => { if (want && audio.paused && !retryT) { retries = 0; fail(); } });
 
   function paint() {
     list.querySelectorAll(".enx-row").forEach(row => {
-      const on = current && row.dataset.url === current.url;
+      const on = current && row.dataset.name === current.name;
       const btn = row.querySelector(".enx-play");
       const live = on && !audio.paused;
       row.classList.toggle("is-on", !!on);
       btn.innerHTML = live ? IC.pause : IC.play;
       btn.setAttribute("aria-label", (live ? "Pause " : "Play ") + row.dataset.name);
-      row.querySelector(".enx-state").textContent = !on ? kindOf(row.dataset.name) : audio.error ? "Could not connect, try again" : audio.paused ? "Paused" : audio.readyState < 3 ? "Connecting…" : "Live now";
+      row.querySelector(".enx-state").textContent = !on ? kindOf(row.dataset.name) : retries ? "Connection lost, reconnecting (" + retries + ")… tap to stop" : audio.paused ? "Paused" : audio.readyState < 3 ? "Connecting…" : "Live now";
     });
   }
   /* audit A9: not every station is a reciter radio; each row says what it plays */
@@ -69,10 +100,9 @@
     if (!row) return;
     const r = all.find(x => x.url === row.dataset.url);
     if (!r) return;
-    if (current && current.url === r.url && !audio.paused) { audio.pause(); return; }
-    if (!current || current.url !== r.url) { current = r; audio.src = r.url; }
-    audio.play().catch(() => paint());
-    paint();
+    if (current && current.name === r.name && want) { want = false; clearTimeout(retryT); retryT = null; clearTimeout(stallT); retries = 0; audio.pause(); paint(); return; }
+    current = r; want = true; retries = 0;
+    startCurrent();
   });
   q.addEventListener("input", render);
   more.addEventListener("click", () => { shown += 36; render(); });
