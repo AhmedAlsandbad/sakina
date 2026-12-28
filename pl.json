@@ -1,0 +1,1449 @@
+{
+ "_bad": [
+  "390x669-light error Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#sheet .sk-sleep\")\n    - locator resolved to <button type=\"button\" aria-expanded=\"true\" aria-label=\"مؤقت النوم\" class=\"sk-pi",
+  "390x669-dark error Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#sheet .sk-sleep\")\n    - locator resolved to <button type=\"button\" aria-expanded=\"true\" aria-label=\"مؤقت النوم\" class=\"sk-pi",
+  "393x852-light error Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#sheet .sk-sleep\")\n    - locator resolved to <button type=\"button\" aria-expanded=\"true\" aria-label=\"مؤقت النوم\" class=\"sk-pi",
+  "393x852-dark error Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#sheet .sk-sleep\")\n    - locator resolved to <button type=\"button\" aria-expanded=\"true\" aria-label=\"مؤقت النوم\" class=\"sk-pi",
+  "1280x800-light error Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#sheet .sk-sleep\")\n    - locator resolved to <button type=\"button\" aria-expanded=\"true\" aria-label=\"مؤقت النوم\" class=\"sk-pi"
+ ],
+ "390x669-light surah": {
+  "vh": 669,
+  "scroll": 0,
+  "sheetH": 669,
+  "art": [
+   20,
+   72,
+   370,
+   289
+  ],
+  "title": [
+   31,
+   331,
+   360,
+   362
+  ],
+  "ctrl": [
+   20,
+   448,
+   370,
+   520
+  ],
+  "play": [
+   159,
+   448,
+   231,
+   520
+  ],
+  "acts": [
+   20,
+   536,
+   370,
+   600
+  ],
+  "pills": [
+   [
+    "c-sm",
+    "تكرار",
+    [
+     199,
+     536,
+     279,
+     600
+    ]
+   ],
+   [
+    "sk-speed",
+    "السرعة",
+    [
+     112,
+     536,
+     191,
+     600
+    ]
+   ],
+   [
+    "sk-sleep",
+    "المؤقت",
+    [
+     287,
+     536,
+     366,
+     600
+    ]
+   ],
+   [
+    "sk-more",
+    "المزيد",
+    [
+     24,
+     536,
+     104,
+     600
+    ]
+   ]
+  ],
+  "quick": null,
+  "quickOn": false,
+  "moreOn": false,
+  "fav": [
+   66,
+   14,
+   110,
+   58
+  ],
+  "share": [
+   14,
+   14,
+   58,
+   58
+  ],
+  "close": [
+   14,
+   0,
+   376,
+   64
+  ],
+  "favSvg": [
+   77,
+   25,
+   99,
+   47
+  ],
+  "shareSvg": [
+   25,
+   25,
+   47,
+   47
+  ],
+  "closeSvg": [
+   332,
+   14,
+   376,
+   58
+  ],
+  "live": [
+   true,
+   "مباشر"
+  ],
+  "kind": "file",
+  "mosque": true,
+  "extras": [
+   [
+    "نص السورة",
+    null
+   ],
+   [
+    "وضع العرض",
+    null
+   ],
+   [
+    "تكرار للحفظ",
+    null
+   ],
+   [
+    "حفظ بدون نت",
+    null
+   ]
+  ]
+ },
+ "390x669-light timer": {
+  "vh": 669,
+  "scroll": 0,
+  "sheetH": 669,
+  "art": [
+   20,
+   72,
+   370,
+   289
+  ],
+  "title": [
+   31,
+   331,
+   360,
+   362
+  ],
+  "ctrl": [
+   20,
+   448,
+   370,
+   520
+  ],
+  "play": [
+   159,
+   448,
+   231,
+   520
+  ],
+  "acts": [
+   20,
+   536,
+   370,
+   600
+  ],
+  "pills": [
+   [
+    "c-sm",
+    "تكرار",
+    [
+     199,
+     536,
+     279,
+     600
+    ]
+   ],
+   [
+    "sk-speed",
+    "السرعة",
+    [
+     112,
+     536,
+     191,
+     600
+    ]
+   ],
+   [
+    "sk-sleep",
+    "المؤقت",
+    [
+     287,
+     536,
+     366,
+     600
+    ]
+   ],
+   [
+    "sk-more",
+    "المزيد",
+    [
+     24,
+     536,
+     104,
+     600
+    ]
+   ]
+  ],
+  "quick": [
+   12,
+   427,
+   378,
+   657
+  ],
+  "quickOn": true,
+  "moreOn": false,
+  "fav": [
+   66,
+   14,
+   110,
+   58
+  ],
+  "share": [
+   14,
+   14,
+   58,
+   58
+  ],
+  "close": [
+   14,
+   0,
+   376,
+   64
+  ],
+  "favSvg": [
+   77,
+   25,
+   99,
+   47
+  ],
+  "shareSvg": [
+   25,
+   25,
+   47,
+   47
+  ],
+  "closeSvg": [
+   332,
+   14,
+   376,
+   58
+  ],
+  "live": [
+   true,
+   "مباشر"
+  ],
+  "kind": "file",
+  "mosque": true,
+  "extras": [
+   [
+    "نص السورة",
+    null
+   ],
+   [
+    "وضع العرض",
+    null
+   ],
+   [
+    "تكرار للحفظ",
+    null
+   ],
+   [
+    "حفظ بدون نت",
+    null
+   ]
+  ]
+ },
+ "390x669-light": {
+  "error": "Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#sheet .sk-sleep\")\n    - locator resolved to <button type=\"button\" aria-expanded=\"true\" aria-label=\"مؤقت النوم\" class=\"sk-pill sk-sleep\" aria-controls=\"skSleepPanel\">…</button>\n  - attempting click action\n    2 × waiting for"
+ },
+ "390x669-dark surah": {
+  "vh": 669,
+  "scroll": 0,
+  "sheetH": 669,
+  "art": [
+   20,
+   72,
+   370,
+   289
+  ],
+  "title": [
+   31,
+   331,
+   360,
+   362
+  ],
+  "ctrl": [
+   20,
+   448,
+   370,
+   520
+  ],
+  "play": [
+   159,
+   448,
+   231,
+   520
+  ],
+  "acts": [
+   20,
+   536,
+   370,
+   600
+  ],
+  "pills": [
+   [
+    "c-sm",
+    "تكرار",
+    [
+     199,
+     536,
+     279,
+     600
+    ]
+   ],
+   [
+    "sk-speed",
+    "السرعة",
+    [
+     112,
+     536,
+     191,
+     600
+    ]
+   ],
+   [
+    "sk-sleep",
+    "المؤقت",
+    [
+     287,
+     536,
+     366,
+     600
+    ]
+   ],
+   [
+    "sk-more",
+    "المزيد",
+    [
+     24,
+     536,
+     104,
+     600
+    ]
+   ]
+  ],
+  "quick": null,
+  "quickOn": false,
+  "moreOn": false,
+  "fav": [
+   66,
+   14,
+   110,
+   58
+  ],
+  "share": [
+   14,
+   14,
+   58,
+   58
+  ],
+  "close": [
+   14,
+   0,
+   376,
+   64
+  ],
+  "favSvg": [
+   77,
+   25,
+   99,
+   47
+  ],
+  "shareSvg": [
+   25,
+   25,
+   47,
+   47
+  ],
+  "closeSvg": [
+   332,
+   14,
+   376,
+   58
+  ],
+  "live": [
+   true,
+   "مباشر"
+  ],
+  "kind": "file",
+  "mosque": true,
+  "extras": [
+   [
+    "نص السورة",
+    null
+   ],
+   [
+    "وضع العرض",
+    null
+   ],
+   [
+    "تكرار للحفظ",
+    null
+   ],
+   [
+    "حفظ بدون نت",
+    null
+   ]
+  ]
+ },
+ "390x669-dark timer": {
+  "vh": 669,
+  "scroll": 0,
+  "sheetH": 669,
+  "art": [
+   20,
+   72,
+   370,
+   289
+  ],
+  "title": [
+   31,
+   331,
+   360,
+   362
+  ],
+  "ctrl": [
+   20,
+   448,
+   370,
+   520
+  ],
+  "play": [
+   159,
+   448,
+   231,
+   520
+  ],
+  "acts": [
+   20,
+   536,
+   370,
+   600
+  ],
+  "pills": [
+   [
+    "c-sm",
+    "تكرار",
+    [
+     199,
+     536,
+     279,
+     600
+    ]
+   ],
+   [
+    "sk-speed",
+    "السرعة",
+    [
+     112,
+     536,
+     191,
+     600
+    ]
+   ],
+   [
+    "sk-sleep",
+    "المؤقت",
+    [
+     287,
+     536,
+     366,
+     600
+    ]
+   ],
+   [
+    "sk-more",
+    "المزيد",
+    [
+     24,
+     536,
+     104,
+     600
+    ]
+   ]
+  ],
+  "quick": [
+   12,
+   427,
+   378,
+   657
+  ],
+  "quickOn": true,
+  "moreOn": false,
+  "fav": [
+   66,
+   14,
+   110,
+   58
+  ],
+  "share": [
+   14,
+   14,
+   58,
+   58
+  ],
+  "close": [
+   14,
+   0,
+   376,
+   64
+  ],
+  "favSvg": [
+   77,
+   25,
+   99,
+   47
+  ],
+  "shareSvg": [
+   25,
+   25,
+   47,
+   47
+  ],
+  "closeSvg": [
+   332,
+   14,
+   376,
+   58
+  ],
+  "live": [
+   true,
+   "مباشر"
+  ],
+  "kind": "file",
+  "mosque": true,
+  "extras": [
+   [
+    "نص السورة",
+    null
+   ],
+   [
+    "وضع العرض",
+    null
+   ],
+   [
+    "تكرار للحفظ",
+    null
+   ],
+   [
+    "حفظ بدون نت",
+    null
+   ]
+  ]
+ },
+ "390x669-dark": {
+  "error": "Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#sheet .sk-sleep\")\n    - locator resolved to <button type=\"button\" aria-expanded=\"true\" aria-label=\"مؤقت النوم\" class=\"sk-pill sk-sleep\" aria-controls=\"skSleepPanel\">…</button>\n  - attempting click action\n    2 × waiting for"
+ },
+ "393x852-light surah": {
+  "vh": 852,
+  "scroll": 0,
+  "sheetH": 852,
+  "art": [
+   20,
+   72,
+   373,
+   337
+  ],
+  "title": [
+   31,
+   379,
+   362,
+   411
+  ],
+  "ctrl": [
+   20,
+   496,
+   373,
+   568
+  ],
+  "play": [
+   161,
+   496,
+   233,
+   568
+  ],
+  "acts": [
+   20,
+   584,
+   373,
+   648
+  ],
+  "pills": [
+   [
+    "c-sm",
+    "تكرار",
+    [
+     201,
+     584,
+     281,
+     648
+    ]
+   ],
+   [
+    "sk-speed",
+    "السرعة",
+    [
+     112,
+     584,
+     193,
+     648
+    ]
+   ],
+   [
+    "sk-sleep",
+    "المؤقت",
+    [
+     289,
+     584,
+     369,
+     648
+    ]
+   ],
+   [
+    "sk-more",
+    "المزيد",
+    [
+     24,
+     584,
+     104,
+     648
+    ]
+   ]
+  ],
+  "quick": null,
+  "quickOn": false,
+  "moreOn": false,
+  "fav": [
+   66,
+   14,
+   110,
+   58
+  ],
+  "share": [
+   14,
+   14,
+   58,
+   58
+  ],
+  "close": [
+   14,
+   0,
+   379,
+   64
+  ],
+  "favSvg": [
+   77,
+   25,
+   99,
+   47
+  ],
+  "shareSvg": [
+   25,
+   25,
+   47,
+   47
+  ],
+  "closeSvg": [
+   335,
+   14,
+   379,
+   58
+  ],
+  "live": [
+   true,
+   "مباشر"
+  ],
+  "kind": "file",
+  "mosque": true,
+  "extras": [
+   [
+    "نص السورة",
+    null
+   ],
+   [
+    "وضع العرض",
+    null
+   ],
+   [
+    "تكرار للحفظ",
+    null
+   ],
+   [
+    "حفظ بدون نت",
+    null
+   ]
+  ]
+ },
+ "393x852-light timer": {
+  "vh": 852,
+  "scroll": 0,
+  "sheetH": 852,
+  "art": [
+   20,
+   72,
+   373,
+   337
+  ],
+  "title": [
+   31,
+   379,
+   362,
+   411
+  ],
+  "ctrl": [
+   20,
+   496,
+   373,
+   568
+  ],
+  "play": [
+   161,
+   496,
+   233,
+   568
+  ],
+  "acts": [
+   20,
+   584,
+   373,
+   648
+  ],
+  "pills": [
+   [
+    "c-sm",
+    "تكرار",
+    [
+     201,
+     584,
+     281,
+     648
+    ]
+   ],
+   [
+    "sk-speed",
+    "السرعة",
+    [
+     112,
+     584,
+     193,
+     648
+    ]
+   ],
+   [
+    "sk-sleep",
+    "المؤقت",
+    [
+     289,
+     584,
+     369,
+     648
+    ]
+   ],
+   [
+    "sk-more",
+    "المزيد",
+    [
+     24,
+     584,
+     104,
+     648
+    ]
+   ]
+  ],
+  "quick": [
+   12,
+   610,
+   381,
+   840
+  ],
+  "quickOn": true,
+  "moreOn": false,
+  "fav": [
+   66,
+   14,
+   110,
+   58
+  ],
+  "share": [
+   14,
+   14,
+   58,
+   58
+  ],
+  "close": [
+   14,
+   0,
+   379,
+   64
+  ],
+  "favSvg": [
+   77,
+   25,
+   99,
+   47
+  ],
+  "shareSvg": [
+   25,
+   25,
+   47,
+   47
+  ],
+  "closeSvg": [
+   335,
+   14,
+   379,
+   58
+  ],
+  "live": [
+   true,
+   "مباشر"
+  ],
+  "kind": "file",
+  "mosque": true,
+  "extras": [
+   [
+    "نص السورة",
+    null
+   ],
+   [
+    "وضع العرض",
+    null
+   ],
+   [
+    "تكرار للحفظ",
+    null
+   ],
+   [
+    "حفظ بدون نت",
+    null
+   ]
+  ]
+ },
+ "393x852-light": {
+  "error": "Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#sheet .sk-sleep\")\n    - locator resolved to <button type=\"button\" aria-expanded=\"true\" aria-label=\"مؤقت النوم\" class=\"sk-pill sk-sleep\" aria-controls=\"skSleepPanel\">…</button>\n  - attempting click action\n    2 × waiting for"
+ },
+ "393x852-dark surah": {
+  "vh": 852,
+  "scroll": 0,
+  "sheetH": 852,
+  "art": [
+   20,
+   72,
+   373,
+   337
+  ],
+  "title": [
+   31,
+   379,
+   362,
+   411
+  ],
+  "ctrl": [
+   20,
+   496,
+   373,
+   568
+  ],
+  "play": [
+   161,
+   496,
+   233,
+   568
+  ],
+  "acts": [
+   20,
+   584,
+   373,
+   648
+  ],
+  "pills": [
+   [
+    "c-sm",
+    "تكرار",
+    [
+     201,
+     584,
+     281,
+     648
+    ]
+   ],
+   [
+    "sk-speed",
+    "السرعة",
+    [
+     112,
+     584,
+     193,
+     648
+    ]
+   ],
+   [
+    "sk-sleep",
+    "المؤقت",
+    [
+     289,
+     584,
+     369,
+     648
+    ]
+   ],
+   [
+    "sk-more",
+    "المزيد",
+    [
+     24,
+     584,
+     104,
+     648
+    ]
+   ]
+  ],
+  "quick": null,
+  "quickOn": false,
+  "moreOn": false,
+  "fav": [
+   66,
+   14,
+   110,
+   58
+  ],
+  "share": [
+   14,
+   14,
+   58,
+   58
+  ],
+  "close": [
+   14,
+   0,
+   379,
+   64
+  ],
+  "favSvg": [
+   77,
+   25,
+   99,
+   47
+  ],
+  "shareSvg": [
+   25,
+   25,
+   47,
+   47
+  ],
+  "closeSvg": [
+   335,
+   14,
+   379,
+   58
+  ],
+  "live": [
+   true,
+   "مباشر"
+  ],
+  "kind": "file",
+  "mosque": true,
+  "extras": [
+   [
+    "نص السورة",
+    null
+   ],
+   [
+    "وضع العرض",
+    null
+   ],
+   [
+    "تكرار للحفظ",
+    null
+   ],
+   [
+    "حفظ بدون نت",
+    null
+   ]
+  ]
+ },
+ "393x852-dark timer": {
+  "vh": 852,
+  "scroll": 0,
+  "sheetH": 852,
+  "art": [
+   20,
+   72,
+   373,
+   337
+  ],
+  "title": [
+   31,
+   379,
+   362,
+   411
+  ],
+  "ctrl": [
+   20,
+   496,
+   373,
+   568
+  ],
+  "play": [
+   161,
+   496,
+   233,
+   568
+  ],
+  "acts": [
+   20,
+   584,
+   373,
+   648
+  ],
+  "pills": [
+   [
+    "c-sm",
+    "تكرار",
+    [
+     201,
+     584,
+     281,
+     648
+    ]
+   ],
+   [
+    "sk-speed",
+    "السرعة",
+    [
+     112,
+     584,
+     193,
+     648
+    ]
+   ],
+   [
+    "sk-sleep",
+    "المؤقت",
+    [
+     289,
+     584,
+     369,
+     648
+    ]
+   ],
+   [
+    "sk-more",
+    "المزيد",
+    [
+     24,
+     584,
+     104,
+     648
+    ]
+   ]
+  ],
+  "quick": [
+   12,
+   610,
+   381,
+   840
+  ],
+  "quickOn": true,
+  "moreOn": false,
+  "fav": [
+   66,
+   14,
+   110,
+   58
+  ],
+  "share": [
+   14,
+   14,
+   58,
+   58
+  ],
+  "close": [
+   14,
+   0,
+   379,
+   64
+  ],
+  "favSvg": [
+   77,
+   25,
+   99,
+   47
+  ],
+  "shareSvg": [
+   25,
+   25,
+   47,
+   47
+  ],
+  "closeSvg": [
+   335,
+   14,
+   379,
+   58
+  ],
+  "live": [
+   true,
+   "مباشر"
+  ],
+  "kind": "file",
+  "mosque": true,
+  "extras": [
+   [
+    "نص السورة",
+    null
+   ],
+   [
+    "وضع العرض",
+    null
+   ],
+   [
+    "تكرار للحفظ",
+    null
+   ],
+   [
+    "حفظ بدون نت",
+    null
+   ]
+  ]
+ },
+ "393x852-dark": {
+  "error": "Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#sheet .sk-sleep\")\n    - locator resolved to <button type=\"button\" aria-expanded=\"true\" aria-label=\"مؤقت النوم\" class=\"sk-pill sk-sleep\" aria-controls=\"skSleepPanel\">…</button>\n  - attempting click action\n    2 × waiting for"
+ },
+ "1280x800-light surah": {
+  "vh": 800,
+  "scroll": 0,
+  "sheetH": 762,
+  "art": [
+   381,
+   121,
+   899,
+   396
+  ],
+  "title": [
+   397,
+   438,
+   883,
+   469
+  ],
+  "ctrl": [
+   381,
+   555,
+   899,
+   627
+  ],
+  "play": [
+   604,
+   555,
+   676,
+   627
+  ],
+  "acts": [
+   444,
+   643,
+   836,
+   707
+  ],
+  "pills": [
+   [
+    "c-sm",
+    "تكرار",
+    [
+     644,
+     643,
+     734,
+     707
+    ]
+   ],
+   [
+    "sk-speed",
+    "السرعة",
+    [
+     546,
+     643,
+     636,
+     707
+    ]
+   ],
+   [
+    "sk-sleep",
+    "المؤقت",
+    [
+     742,
+     643,
+     832,
+     707
+    ]
+   ],
+   [
+    "sk-more",
+    "المزيد",
+    [
+     448,
+     643,
+     538,
+     707
+    ]
+   ]
+  ],
+  "quick": null,
+  "quickOn": false,
+  "moreOn": false,
+  "fav": [
+   427,
+   63,
+   471,
+   107
+  ],
+  "share": [
+   375,
+   63,
+   419,
+   107
+  ],
+  "close": [
+   375,
+   49,
+   905,
+   113
+  ],
+  "favSvg": [
+   438,
+   74,
+   460,
+   96
+  ],
+  "shareSvg": [
+   386,
+   74,
+   408,
+   96
+  ],
+  "closeSvg": [
+   861,
+   63,
+   905,
+   107
+  ],
+  "live": [
+   true,
+   "مباشر"
+  ],
+  "kind": "file",
+  "mosque": true,
+  "extras": [
+   [
+    "نص السورة",
+    null
+   ],
+   [
+    "وضع العرض",
+    null
+   ],
+   [
+    "تكرار للحفظ",
+    null
+   ],
+   [
+    "حفظ بدون نت",
+    null
+   ]
+  ]
+ },
+ "1280x800-light timer": {
+  "vh": 800,
+  "scroll": 0,
+  "sheetH": 762,
+  "art": [
+   381,
+   121,
+   899,
+   396
+  ],
+  "title": [
+   397,
+   438,
+   883,
+   469
+  ],
+  "ctrl": [
+   381,
+   555,
+   899,
+   627
+  ],
+  "play": [
+   604,
+   555,
+   676,
+   627
+  ],
+  "acts": [
+   444,
+   643,
+   836,
+   707
+  ],
+  "pills": [
+   [
+    "c-sm",
+    "تكرار",
+    [
+     644,
+     643,
+     734,
+     707
+    ]
+   ],
+   [
+    "sk-speed",
+    "السرعة",
+    [
+     546,
+     643,
+     636,
+     707
+    ]
+   ],
+   [
+    "sk-sleep",
+    "المؤقت",
+    [
+     742,
+     643,
+     832,
+     707
+    ]
+   ],
+   [
+    "sk-more",
+    "المزيد",
+    [
+     448,
+     643,
+     538,
+     707
+    ]
+   ]
+  ],
+  "quick": [
+   373,
+   509,
+   907,
+   739
+  ],
+  "quickOn": true,
+  "moreOn": false,
+  "fav": [
+   427,
+   63,
+   471,
+   107
+  ],
+  "share": [
+   375,
+   63,
+   419,
+   107
+  ],
+  "close": [
+   375,
+   49,
+   905,
+   113
+  ],
+  "favSvg": [
+   438,
+   74,
+   460,
+   96
+  ],
+  "shareSvg": [
+   386,
+   74,
+   408,
+   96
+  ],
+  "closeSvg": [
+   861,
+   63,
+   905,
+   107
+  ],
+  "live": [
+   true,
+   "مباشر"
+  ],
+  "kind": "file",
+  "mosque": true,
+  "extras": [
+   [
+    "نص السورة",
+    null
+   ],
+   [
+    "وضع العرض",
+    null
+   ],
+   [
+    "تكرار للحفظ",
+    null
+   ],
+   [
+    "حفظ بدون نت",
+    null
+   ]
+  ]
+ },
+ "1280x800-light": {
+  "error": "Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#sheet .sk-sleep\")\n    - locator resolved to <button type=\"button\" aria-expanded=\"true\" aria-label=\"مؤقت النوم\" class=\"sk-pill sk-sleep\" aria-controls=\"skSleepPanel\">…</button>\n  - attempting click action\n    2 × waiting for"
+ }
+}
