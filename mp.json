@@ -1,0 +1,552 @@
+{
+ "_bad": [],
+ "393-light read al-fatiha:1": [
+  "ayah-1",
+  "إيقاف",
+  true,
+  true,
+  1,
+  true
+ ],
+ "393-light read al-fatiha:1 buttons": [
+  [
+   "play",
+   true
+  ],
+  [
+   "tafsir",
+   true
+  ],
+  [
+   "mark",
+   true
+  ],
+  [
+   "copy",
+   true
+  ],
+  [
+   "share",
+   true
+  ]
+ ],
+ "393-light read al-fatiha:7": [
+  "ayah-7",
+  "إيقاف",
+  true,
+  true,
+  1,
+  true
+ ],
+ "393-light read al-fatiha:7 buttons": [
+  [
+   "play",
+   true
+  ],
+  [
+   "tafsir",
+   true
+  ],
+  [
+   "mark",
+   true
+  ],
+  [
+   "copy",
+   true
+  ],
+  [
+   "share",
+   true
+  ]
+ ],
+ "393-light read al-kahf:21": [
+  "ayah-21",
+  "إيقاف",
+  true,
+  true,
+  1,
+  true
+ ],
+ "393-light read al-kahf:21 buttons": [
+  [
+   "play",
+   true
+  ],
+  [
+   "tafsir",
+   true
+  ],
+  [
+   "mark",
+   true
+  ],
+  [
+   "copy",
+   true
+  ],
+  [
+   "share",
+   true
+  ]
+ ],
+ "393-light read an-nas:6": [
+  "ayah-6",
+  "إيقاف",
+  true,
+  true,
+  1,
+  true
+ ],
+ "393-light read an-nas:6 buttons": [
+  [
+   "play",
+   true
+  ],
+  [
+   "tafsir",
+   true
+  ],
+  [
+   "mark",
+   true
+  ],
+  [
+   "copy",
+   true
+  ],
+  [
+   "share",
+   true
+  ]
+ ],
+ "393-light read al-baqarah:286": [
+  "ayah-286",
+  "استمع للآية",
+  true,
+  true,
+  1,
+  true
+ ],
+ "393-light read al-baqarah:286 buttons": [
+  [
+   "play",
+   true
+  ],
+  [
+   "tafsir",
+   true
+  ],
+  [
+   "mark",
+   true
+  ],
+  [
+   "copy",
+   true
+  ],
+  [
+   "share",
+   true
+  ]
+ ],
+ "393-light mushaf ribbon": [
+  true,
+  true,
+  true
+ ],
+ "393-light full ribbon": [
+  true,
+  true,
+  true,
+  "block"
+ ],
+ "393-light mushaf tap": [
+  "سورة الكهف",
+  true,
+  "الآية ٢٢ بس",
+  "إيقاف",
+  true
+ ],
+ "393-light ribbon drop": [
+  true,
+  true,
+  "ribDrop"
+ ],
+ "393-light home links": [
+  "http://127.0.0.1:8000/?ribbon=1#quran",
+  ""
+ ],
+ "393-light ribbon link lands": [
+  true,
+  true,
+  "",
+  296
+ ],
+ "393-dark read al-fatiha:1": [
+  "ayah-1",
+  "إيقاف",
+  true,
+  true,
+  1,
+  true
+ ],
+ "393-dark read al-fatiha:1 buttons": [
+  [
+   "play",
+   true
+  ],
+  [
+   "tafsir",
+   true
+  ],
+  [
+   "mark",
+   true
+  ],
+  [
+   "copy",
+   true
+  ],
+  [
+   "share",
+   true
+  ]
+ ],
+ "393-dark read al-fatiha:7": [
+  "ayah-7",
+  "إيقاف",
+  true,
+  true,
+  1,
+  true
+ ],
+ "393-dark read al-fatiha:7 buttons": [
+  [
+   "play",
+   true
+  ],
+  [
+   "tafsir",
+   true
+  ],
+  [
+   "mark",
+   true
+  ],
+  [
+   "copy",
+   true
+  ],
+  [
+   "share",
+   true
+  ]
+ ],
+ "393-dark read al-kahf:21": [
+  "ayah-21",
+  "إيقاف",
+  true,
+  true,
+  1,
+  true
+ ],
+ "393-dark read al-kahf:21 buttons": [
+  [
+   "play",
+   true
+  ],
+  [
+   "tafsir",
+   true
+  ],
+  [
+   "mark",
+   true
+  ],
+  [
+   "copy",
+   true
+  ],
+  [
+   "share",
+   true
+  ]
+ ],
+ "393-dark read an-nas:6": [
+  "ayah-6",
+  "إيقاف",
+  true,
+  true,
+  1,
+  true
+ ],
+ "393-dark read an-nas:6 buttons": [
+  [
+   "play",
+   true
+  ],
+  [
+   "tafsir",
+   true
+  ],
+  [
+   "mark",
+   true
+  ],
+  [
+   "copy",
+   true
+  ],
+  [
+   "share",
+   true
+  ]
+ ],
+ "393-dark read al-baqarah:286": [
+  "ayah-286",
+  "استمع للآية",
+  true,
+  true,
+  1,
+  true
+ ],
+ "393-dark read al-baqarah:286 buttons": [
+  [
+   "play",
+   true
+  ],
+  [
+   "tafsir",
+   true
+  ],
+  [
+   "mark",
+   true
+  ],
+  [
+   "copy",
+   true
+  ],
+  [
+   "share",
+   true
+  ]
+ ],
+ "393-dark mushaf ribbon": [
+  true,
+  true,
+  true
+ ],
+ "393-dark full ribbon": [
+  true,
+  true,
+  true,
+  "block"
+ ],
+ "393-dark mushaf tap": [
+  "سورة الكهف",
+  true,
+  "الآية ٢٢ بس",
+  "إيقاف",
+  true
+ ],
+ "393-dark ribbon drop": [
+  true,
+  true,
+  "ribDrop"
+ ],
+ "393-dark home links": [
+  "http://127.0.0.1:8000/?ribbon=1#quran",
+  ""
+ ],
+ "393-dark ribbon link lands": [
+  true,
+  true,
+  "",
+  296
+ ],
+ "1280-light read al-fatiha:1": [
+  "ayah-1",
+  "إيقاف",
+  true,
+  true,
+  1,
+  true
+ ],
+ "1280-light read al-fatiha:1 buttons": [
+  [
+   "play",
+   true
+  ],
+  [
+   "tafsir",
+   true
+  ],
+  [
+   "mark",
+   true
+  ],
+  [
+   "copy",
+   true
+  ],
+  [
+   "share",
+   true
+  ]
+ ],
+ "1280-light read al-fatiha:7": [
+  "ayah-7",
+  "إيقاف",
+  true,
+  true,
+  1,
+  true
+ ],
+ "1280-light read al-fatiha:7 buttons": [
+  [
+   "play",
+   true
+  ],
+  [
+   "tafsir",
+   true
+  ],
+  [
+   "mark",
+   true
+  ],
+  [
+   "copy",
+   true
+  ],
+  [
+   "share",
+   true
+  ]
+ ],
+ "1280-light read al-kahf:21": [
+  "ayah-21",
+  "إيقاف",
+  true,
+  true,
+  1,
+  true
+ ],
+ "1280-light read al-kahf:21 buttons": [
+  [
+   "play",
+   true
+  ],
+  [
+   "tafsir",
+   true
+  ],
+  [
+   "mark",
+   true
+  ],
+  [
+   "copy",
+   true
+  ],
+  [
+   "share",
+   true
+  ]
+ ],
+ "1280-light read an-nas:6": [
+  "ayah-6",
+  "إيقاف",
+  true,
+  true,
+  1,
+  true
+ ],
+ "1280-light read an-nas:6 buttons": [
+  [
+   "play",
+   true
+  ],
+  [
+   "tafsir",
+   true
+  ],
+  [
+   "mark",
+   true
+  ],
+  [
+   "copy",
+   true
+  ],
+  [
+   "share",
+   true
+  ]
+ ],
+ "1280-light read al-baqarah:286": [
+  "ayah-286",
+  "استمع للآية",
+  true,
+  true,
+  1,
+  true
+ ],
+ "1280-light read al-baqarah:286 buttons": [
+  [
+   "play",
+   true
+  ],
+  [
+   "tafsir",
+   true
+  ],
+  [
+   "mark",
+   true
+  ],
+  [
+   "copy",
+   true
+  ],
+  [
+   "share",
+   true
+  ]
+ ],
+ "1280-light mushaf ribbon": [
+  true,
+  true,
+  true
+ ],
+ "1280-light full ribbon": [
+  true,
+  true,
+  true,
+  "block"
+ ],
+ "1280-light mushaf tap": [
+  "سورة الكهف",
+  true,
+  "الآية ٢٢ بس",
+  "إيقاف",
+  true
+ ],
+ "1280-light ribbon drop": [
+  true,
+  true,
+  "ribDrop"
+ ],
+ "1280-light home links": [
+  "http://127.0.0.1:8000/?ribbon=1#quran",
+  ""
+ ],
+ "1280-light ribbon link lands": [
+  true,
+  true,
+  "",
+  296
+ ]
+}
