@@ -33,6 +33,14 @@ with sync_playwright() as p:
             pg.evaluate("it => sakinaApp.playItems([it], 0)", FATIHA); pg.wait_for_timeout(2500)
             pg.evaluate("() => sakinaApp.openSheet()"); pg.wait_for_timeout(1200)
             r = pg.evaluate(M); res[tag + " surah"] = r; pg.screenshot(path=f"{out}/pl-{tag}-surah.png")
+            res[tag + " names"] = pg.evaluate("() => ({ sub: (document.getElementById('shSub') || {}).textContent, cap: (document.getElementById('capSub') || {}).textContent, pioneers: [...document.querySelectorAll('#pioneersRail .rec-card, #pioneersShelf [aria-label]')].map(x => x.getAttribute('aria-label')).slice(0, 30) })")
+            if tag == "393x852-light":
+                import os
+                arch = pg.locator("#sheet .sk-arch")
+                for f in sorted(os.listdir("reciters/photos")):
+                    if not f.endswith(".webp"): continue
+                    pg.evaluate("src => { const a = document.querySelector('#sheet .sk-arch'), i = a.querySelector('img.sk-photo'); i.hidden = false; i.src = src; a.classList.add('has-photo'); }", "/reciters/photos/" + f)
+                    pg.wait_for_timeout(350); arch.screenshot(path=f"{out}/face-{f[:-5]}.png")
             for k in ("fav", "share", "close"):
                 if not r[k]: bad(f"{tag} {k} missing")
             if r["fav"] and r["share"] and abs((r["fav"][2] - r["fav"][0]) - (r["share"][2] - r["share"][0])) > 2: bad(f"{tag} heart {r['fav']} vs share {r['share']}")
