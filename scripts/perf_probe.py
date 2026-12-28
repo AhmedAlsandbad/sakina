@@ -29,22 +29,13 @@ srv = http.server.ThreadingHTTPServer(("127.0.0.1", 8010), functools.partial(GzH
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 BASE = "http://127.0.0.1:8010"
 LH_PAGES = ["/", "/surahs/al-kahf/", "/adhkar/morning/", "/radio/"]
-# A/B for the home stylesheet loader: the old one (each sheet on as it arrives) as /perf-v1.html, 5 runs each
-import re as _re, os as _os
-if _os.environ.get("PERF_AB") or True:
-    _h = (ROOT / "index.html").read_text(encoding="utf-8")
-    _m = _re.search(r'function run\(\)\{if\(done\)return;done=1;/\*.*?setTimeout\(function\(\)\{n=1;on\(\)\},8000\)\}', _h, _re.S)
-    if _m:
-        _a = _re.search(r'l\.href="(/app\.bundle\.css\?v=[0-9a-f]+)"', _m.group(0)).group(1); _b = _re.search(r'l2\.href="(/ui-part2\.css\?v=[0-9a-f]+)"', _m.group(0)).group(1)
-        _old = ('function run(){if(done)return;done=1;var l=d.createElement("link");l.rel="stylesheet";l.href="' + _a + '";l.setAttribute("data-sakina-player-ui","1");l.setAttribute("data-sakina-ui-refresh","1");d.head.appendChild(l);var l2=d.createElement("link");l2.rel="stylesheet";l2.href="' + _b + '";d.head.appendChild(l2)}')
-        (ROOT / "perf-v1.html").write_text(_h[:_m.start()] + _old + _h[_m.end():], encoding="utf-8")
-        LH_PAGES = ["/", "/perf-v1.html"] + LH_PAGES[1:]
+
 CLS_PAGES = ["/", "/ramadan/", "/tasbih/", "/weekly-wird/", "/mushaf/", "/prayer-times/cairo/", "/adhkar/morning/"]
 res = {"lighthouse": {}, "cls": {}, "bytes": {}}
 
 for path in LH_PAGES:
     runs = []
-    for k in range(5 if path in ("/", "/perf-v1.html") else 3):
+    for k in range(3):
         f = OUT / f"lh{path.replace('/', '_')}{k}.json"
         subprocess.run(["npx", "--yes", "lighthouse@12", BASE + path, "--quiet", "--only-categories=performance",
                         "--output=json", f"--output-path={f}", "--chrome-flags=--headless=new --no-sandbox"],
