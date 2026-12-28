@@ -27,6 +27,25 @@ var q=new URLSearchParams(location.search),t=q.get("t"),th=q.get("theme");try{th
 if(th){try{localStorage.setItem("sakina:theme",th)}catch(e){}document.documentElement.dataset.theme=th}
 if(t){var D=Date,n=new D(),off=(+t-(n.getHours()*60+n.getMinutes()))*6e4;var F=function(){return arguments.length?new (Function.prototype.bind.apply(D,[null].concat([].slice.call(arguments))))():new D(D.now()+off)};F.prototype=D.prototype;F.now=function(){return D.now()+off};F.UTC=D.UTC;F.parse=D.parse;window.Date=F}
 if(P)document.documentElement.classList.add("in-preview")})()</script>"""
+KEEP = re.compile(r"^(\.world|\.h[123]\b|\.k-|\.is-(dark|night|up)|\.lit\b|\.ms-|\.pl-|\.en[12p-]|\.end\b|\.lm-|\.tr-|\.mh-(ab|gl|pat|o)\b|\.cl-|\.sh-)")
+def shared_css():
+    """the drawings' own colours and motion, taken from the preview's sheet and kept inside .wscene"""
+    s = re.sub(r"/\*.*?\*/", "", (R / "src/app.css").read_text(), flags=re.S); out = []
+    pal = [m for m in re.findall(r"--wall:[^}]*?--rim:[^;]*;", s)][:2]; out.append(".wscene{--gold-hi:#f3d79b;" + pal[0] + '}:root[data-theme="light"] .wscene{--gold-hi:#c79a47;' + pal[1] + "}")
+    kf = set(); i = 0; depth0 = []
+    for m in re.finditer(r"([^{}@]+)\{([^{}]*)\}", s):
+        sel = [x.strip() for x in m[1].split(",")]
+        if not all(KEEP.match(x) for x in sel): continue
+        body = m[2]; body = re.sub(r"(animation:)([a-z]+)", lambda a: (kf.add(a[2]), a[1] + "w-" + a[2])[1], body) if "animation:none" not in body else body
+        out.append(",".join(x.replace(".world", ".wscene") if x.startswith(".world") else (".wscene" + x if x.startswith(".is-") else ".wscene " + x) for x in sel) + "{" + body + "}")
+    kf |= {"glow", "swing"}
+    for k in sorted(kf):
+        a = s.index("@keyframes " + k + "{"); d = 0
+        for j in range(a, len(s)):
+            d += (s[j] == "{") - (s[j] == "}")
+            if s[j] == "}" and d == 0: break
+        out.append(s[a:j + 1].replace("@keyframes ", "@keyframes w-"))
+    return "\n".join(out) + "\n"
 def build():
     if OUT.exists(): shutil.rmtree(OUT)
     A.mkdir(parents=True)
@@ -49,6 +68,6 @@ def build():
     pt = json.loads((ROOT / "scripts/data/prayer-times.json").read_text())["cities"]["dubai"]["days"]; d = next(x for x in pt if x["date"] == "2026-12-28")
     parts = "\n".join((R / "src" / f).read_text().replace('"use strict";', "") for f in ["kit.js", "scenes.js", "world.js"])
     (OUT / "world.js").write_text('(function(){"use strict";const D={times:' + json.dumps(d["timings"]) + "};\n" + parts + "\n})();")
-    (OUT / "world.css").write_text((R / "src/world.css").read_text())
+    (OUT / "world.css").write_text(shared_css() + (R / "src/world.css").read_text())
     print(len(done), "files", sum(f.stat().st_size for f in OUT.rglob("*") if f.is_file()) // 1024, "KB")
 if __name__ == "__main__": build()
