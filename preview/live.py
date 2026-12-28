@@ -36,7 +36,7 @@ a.target="_blank";a.rel="noopener"},true);
 addEventListener("hashchange",function(){var k=location.hash.slice(1);if(go[k]&&k&&k!=="radio"&&k!=="prayer")A.nav(go[k])});
 var M=HTMLMediaElement.prototype,pl=M.play;M.play=function(){var el=this;if(!el.__pv){el.__pv=1;["play","pause","playing"].forEach(function(v){el.addEventListener(v,function(){if(!el.muted)A.sound(window,el,v!=="pause",info)})})}return pl.apply(el,arguments)};
 function info(){var m=navigator.mediaSession&&navigator.mediaSession.metadata,t=document.querySelector("#onAir .oa-title");return{t:m&&m.title||t&&t.textContent||"إذاعة القرآن الكريم",s:m&&m.artist||"بث مباشر"}}})()</script>"""
-KEEP = re.compile(r"^(\.world|\.h[123]\b|\.k-|\.is-(dark|night|up)|\.lit\b|\.ms-|\.pl-|\.en[12p-]|\.end\b|\.lm-|\.tr-|\.mh-(ab|gl|pat|o)\b|\.cl-|\.sh-)")
+KEEP = re.compile(r"^(\.world|\.h[123]\b|\.k-|\.is-(dark|night|up)|\.lit\b|\.ms-|\.pl-|\.en[12p-]|\.end\b|\.lm-|\.tr-|\.mh-(ab|gl|pat|o)\b|\.cl-|\.sh-|\.lts?\b)")
 def shared_css():
     """the drawings' own colours and motion, taken from the preview's sheet and kept inside .wscene"""
     s = re.sub(r"/\*.*?\*/", "", (R / "src/app.css").read_text(), flags=re.S); out = []

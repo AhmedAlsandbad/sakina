@@ -48,6 +48,6 @@ html:root body #v-radio>#ayahDay.ayah-day .hub-head{align-items:center;text-alig
 .in-preview .tabs-bottom,.in-preview #dock{display:none!important}
 .wscene .en1{fill:color-mix(in srgb,var(--mg) 46%,var(--stone))}.wscene .en2{fill:color-mix(in srgb,var(--mg) 74%,var(--stone))}:root[data-theme="dark"] .wscene .en1{fill:#12302a}:root[data-theme="dark"] .wscene .en2{fill:#0d241e}
 html[data-theme="light"] body #v-radio #onAir :is(.oa-sub,.oa-till,.oa-kick,.oa-count){color:#54441f!important}html[data-theme="dark"] body #v-radio #onAir :is(.oa-sub,.oa-till){color:#d8c8a0!important}
-:root.wp-reciters main.seo .seo-head>p,:root.wp-reciters main.seo .crumbs,:root.wp-reciters main.seo .crumbs *{color:color-mix(in srgb,var(--ink) 88%,var(--gold))!important}.wp-reciters #directoryTitle{margin-top:30px!important}
+:root.wp-reciters main.seo .seo-head>p,:root.wp-reciters main.seo .crumbs,:root.wp-reciters main.seo .crumbs *{color:color-mix(in srgb,var(--ink) 88%,var(--gold))!important}:root.wp-reciters main.seo #directoryTitle{margin-top:52px!important}
 @media(min-width:900px){html:root body #v-radio>#ayahDay.ayah-day{width:min(640px,100%);margin-inline:auto!important}}
 :root.wp-reciters[data-theme="light"] #directoryTitle{color:#6f4b0c!important}
