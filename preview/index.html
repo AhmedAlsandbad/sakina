@@ -197,7 +197,7 @@ details.more>summary{list-style:none;cursor:pointer;min-height:44px;display:flex
 #v-reader .fog::before{inset-inline:-60vw}
 
 /* pages of the site shown inside the preview */
-.lives{position:fixed;inset:0;z-index:5;background:linear-gradient(var(--l1,#26406b),var(--l2,#5d7fa6) 62%,var(--l3,#a9b8bd))}.lives iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .35s}.lives iframe.in{opacity:1}.lv{overflow:hidden}.lv .view{min-height:0;padding:0}.lv .mini{display:none}.lv .world{display:none}
+.lives{position:fixed;inset:0;z-index:5;background:linear-gradient(var(--l1,#26406b),var(--l2,#5d7fa6) 62%,var(--l3,#a9b8bd))}.lives iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .35s}.lives iframe.in{opacity:1}.lv{overflow:hidden}.lv .view{min-height:0;padding:0}.lv.own .mini{display:none}.lv .world{display:none}
 
 /* round two */
 .taf .bd>*{animation:fade .35s both}.taf .bd .tx{animation-delay:.06s}
@@ -804,14 +804,17 @@ const sizeOf = t => { const n = strip(t).length; return n <= 44 ? " xs" : n <= 1
 "use strict";
 const LIVE = { radio: ["home", "radio", "الإذاعات", "radio"], prayer: ["home", "prayer", "مواقيت الصلاة", "prayer"], reciters: ["reciters", "", "القرّاء", "listen"], ramadan: ["ramadan", "", "رمضان", "radio"], khatma: ["khatma", "", "الورد والختمة", "listen"], quiz: ["quiz", "", "اختبار الحفظ", "listen"] };
 const Frames = { box: $("#lives"), all: {}, now: null, over: Clock.over,
-  get(n, hash) { let f = this.all[n]; if (f) return f; f = this.all[n] = document.createElement("iframe"); f.title = "صفحة الموقع"; f.allow = "autoplay; geolocation; clipboard-write; web-share"; f.dataset.over = Clock.over; f.addEventListener("load", () => f.classList.add("in")); f.src = "site/" + n + ".html" + (hash ? "#" + hash : ""); this.box.append(f); return f; },
-  show(n, hash) { const f = this.get(n, hash); if (f.dataset.over !== String(Clock.over)) this.redo(f, hash); else if (hash && f.contentWindow) { try { const l = f.contentWindow.location; if (l.hash.slice(1) !== hash && (l.hash || hash !== "radio")) l.hash = hash; } catch (e) {} } Object.values(this.all).forEach(x => { x.hidden = x !== f; }); this.now = f; this.hash = hash; this.box.hidden = false; const k = skyAt(Clock.now()).vars; ["--s1", "--s2", "--s3"].forEach((v, i) => this.box.style.setProperty("--l" + (i + 1), k[v])); },
+  get(n, hash) { let f = this.all[n]; if (f) return f; f = this.all[n] = document.createElement("iframe"); f.title = "صفحة الموقع"; f.allow = "autoplay; geolocation; clipboard-write; web-share"; f.dataset.over = Clock.over; f.addEventListener("load", () => { f.classList.add("in"); this.own(); }); f.src = "site/" + n + ".html" + (hash ? "#" + hash : ""); this.box.append(f); return f; },
+  show(n, hash) { const f = this.get(n, hash); if (f.dataset.over !== String(Clock.over)) this.redo(f, hash); else if (hash && f.contentWindow) { try { const l = f.contentWindow.location; if (l.hash.slice(1) !== hash && (l.hash || hash !== "radio")) l.hash = hash; } catch (e) {} } Object.values(this.all).forEach(x => { x.hidden = x !== f; }); this.now = f; this.hash = hash; this.box.hidden = false; const k = skyAt(Clock.now()).vars; ["--s1", "--s2", "--s3"].forEach((v, i) => this.box.style.setProperty("--l" + (i + 1), k[v])); this.own(); },
+  /* the small player stays in reach on every page but the one the sound comes from, which has its own */
+  own() { const f = this.now; if (!f) return; const o = !!P.ext && P.ext.win === f.contentWindow; document.body.classList.toggle("own", o); try { f.contentDocument.documentElement.classList.toggle("pm", !o && document.documentElement.classList.contains("has-mini")); } catch (e) {} },
   hide() { this.box.hidden = true; Object.values(this.all).forEach(x => { x.hidden = true; }); this.now = null; },
   /* the hour of the scenes is a preview tool, so a page is opened again when it changes; the look follows at once */
   redo(f, hash) { f.dataset.over = String(Clock.over); f.classList.remove("in"); if (P.ext) { P.ext = null; P.emit(); } try { f.contentWindow.location.replace("site/" + Object.keys(this.all).find(k => this.all[k] === f) + ".html?" + Date.now() % 1e6 + (hash ? "#" + hash : "")); } catch (e) {} },
   sync() { store.set("now-theme", 0); try { localStorage.setItem("sakinapv:now-theme", document.documentElement.dataset.theme); Clock.over == null ? sessionStorage.removeItem("sakinapv:over") : sessionStorage.setItem("sakinapv:over", Clock.over); } catch (e) {}
     Object.values(this.all).forEach(f => { try { const d = f.contentDocument.documentElement; if (d.dataset.theme !== document.documentElement.dataset.theme) { d.dataset.theme = document.documentElement.dataset.theme; f.contentWindow.localStorage.setItem("sakina:theme", d.dataset.theme); } d.dataset.motion = document.documentElement.dataset.motion || ""; } catch (e) {} });
     clearTimeout(this.t); if (this.now && this.now.dataset.over !== String(Clock.over)) this.t = setTimeout(() => this.now && this.redo(this.now, this.hash), 700); } };
+P.on.push(() => Frames.own());
 /* what a page inside asks of the preview */
 window.sakinaPreview = { nav, time: timeSheet, sound(win, el, on, info) { if (on) { if (P.playing) P.a.pause(); P.ext = { el, win, info }; } P.emit(); } };
 Object.keys(LIVE).forEach(k => { const [n, h, t, tab] = LIVE[k]; Views[k] = { title: t, tab, live: true, open() { Frames.show(n, h); document.body.classList.add("lv"); this.leave = () => { Frames.hide(); document.body.classList.remove("lv"); }; } }; });

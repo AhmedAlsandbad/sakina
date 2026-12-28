@@ -151,3 +151,4 @@ html:root.wp-home body #hero .radio-console{margin:0}html:root.wp-home body #her
 html:root.wp-home body #hero :is(.radio-volume-panel,#retryBtn){grid-column:1/-1}html:root.wp-home body #hero #retryBtn{color:#fff1d2}
 :root.wp-home #stationsHeading>p{max-width:min(58%,560px);text-wrap:balance}
 .in-preview #warn{display:none!important}
+.in-preview.pm body{padding-bottom:calc(var(--dock-h,72px) + 96px)}
