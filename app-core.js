@@ -200,8 +200,11 @@ const P = { cur: null, queue: [], qi: 0, loop: false, want: false, retries: 0, s
    but a single dropped/flaky connection no longer reaches the ear.
    For recordings the same element preloads the next surah so the queue
    advances without a loading gap. */
-const sb = new Audio(); sb.preload = "auto"; sb.playsInline = true; sb.volume = 0;
-let sbAudible = false, sbArmedFor = "", sbArmT = null, sbRampT = null, sbVol = 1;
+/* Dec 29 echo fix: iOS Safari IGNORES volume (read-only, hardware buttons only),
+   so volume=0 left the standby fully audible on iPhone = echo. muted is the
+   only reliable silence there. Exactly one element is ever unmuted. */
+const sb = new Audio(); sb.preload = "auto"; sb.playsInline = true; sb.volume = 0; sb.muted = true;
+let sbAudible = false, sbArmedFor = "", sbArmT = null, sbRampT = null, sbVol = 1, sbRaceWon = false, lastConnectMs = null;
 let wasPlaying = false, gapStart = 0, lastGapMs = null, sbSwitches = 0, nextPreloaded = "";
 function sbUrl(u) {
   if (u.includes("backup.qurango.net")) return u.replace("backup.qurango.net", "qurango.net");
@@ -209,16 +212,17 @@ function sbUrl(u) {
   return u + (u.includes("?") ? "&" : "?") + "sb=1";
 }
 function standbyOff() {
-  clearTimeout(sbArmT); clearInterval(sbRampT); sbAudible = false; sbArmedFor = ""; nextPreloaded = "";
+  clearTimeout(sbArmT); clearInterval(sbRampT); sbAudible = false; sbRaceWon = false; sbArmedFor = ""; nextPreloaded = "";
+  sb.muted = true; sb.volume = 0;
   try { sb.pause(); sb.removeAttribute("src"); sb.load(); } catch (e) {}
-  sb.volume = 0;
+  if (audio.muted && !P.userMuted) audio.muted = false;
 }
 function armStandby() {
   if (!P.want || !P.cur || P.cur.kind !== "live") return;
   try { if (navigator.connection && navigator.connection.saveData) return; } catch (e) {}
   const key = playbackEpoch + ":" + P.cur.url;
   if (sbArmedFor === key && !sb.paused) return;
-  sbArmedFor = key; sb.volume = 0; sb.src = sbUrl(P.cur.url);
+  sbArmedFor = key; sb.muted = !sbAudible; sb.volume = sbAudible ? sbVol : 0; sb.src = sbUrl(P.cur.url);
   const pr = sb.play(); if (pr) pr.catch(() => {});
 }
 function rampVol(el, to, done) {
@@ -232,22 +236,32 @@ function tryStandbyCover() {
   if (sbAudible) return true;
   if (!P.cur || P.cur.kind !== "live" || sb.paused || sb.readyState < 3) { armStandby(); return false; }
   if (!gapStart) gapStart = Date.now();
-  sbVol = audio.volume || 1; sbAudible = true; sbSwitches++;
+  sbVol = audio.volume || sbVol || 1; sbAudible = true; sbSwitches++;
   lastGapMs = Date.now() - gapStart; gapStart = 0;
-  rampVol(sb, sbVol); rampVol(audio, 0);
+  /* instant muted swap, never a crossfade: two audible copies = echo */
+  audio.muted = true; sb.volume = sbVol; sb.muted = !!P.userMuted;
   paint("playing");
   return true;
 }
 function standbyHandBack() {
-  if (!sbAudible) return;
-  sbAudible = false; rampVol(audio, sbVol); rampVol(sb, 0);
+  if (!sbAudible || sbRaceWon) return;
+  sbAudible = false; sb.muted = true; sb.volume = 0; audio.muted = !!P.userMuted; audio.volume = sbVol;
 }
 function preloadNext() {
   if (!P.cur || P.cur.kind !== "file") return;
   const nx = P.queue[P.qi + 1] || (P.loop && P.queue.length > 1 ? P.queue[0] : null) || surahNeighbour(P.cur, 1);
   if (!nx || !nx.url || nx.url === nextPreloaded || nx.url === P.cur.url) return;
-  nextPreloaded = nx.url; sb.volume = 0; sb.src = nx.url; try { sb.load(); } catch (e) {}
+  nextPreloaded = nx.url; sb.muted = true; sb.volume = 0; sb.src = nx.url; try { sb.load(); } catch (e) {}
 }
+function raceCheck() {
+  if (!P.want || !P.cur || P.cur.kind !== "live" || sbAudible || wasPlaying) return;
+  if (!sb.paused && sb.readyState >= 3 && (audio.paused || audio.readyState < 3)) {
+    sbRaceWon = true; wasPlaying = true;
+    lastConnectMs = Date.now() - (P.loadAt || Date.now());
+    tryStandbyCover(); paint("playing");
+  }
+}
+sb.addEventListener("playing", () => { if (Date.now() - (P.loadAt || 0) > 1500) raceCheck(); });
 let repeatOne = store.get("repeatOne", false) === true;
 function paintRepeat() {
   const b = $("#shRepeat"); if (!b) return;
@@ -576,59 +590,35 @@ document.addEventListener("click", e => {
    Cost: a second stream while the sheet is open, so it stops on close/pause,
    respects reduced-motion and Save-Data. */
 const Wave = (() => {
-  let ctx = null, analyser = null, clone = null, raf = 0, url = "", failed = "";
+  /* Dec 29 echo fix: the waveform used to open a SECOND stream clone of the
+     same broadcast. On iPhone that clone could be heard delayed (echo) and it
+     doubled bandwidth, starving the real stream. No second connection now:
+     calm ambient bars while playing, zero extra network, zero echo risk. */
+  let raf = 0;
   const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches ||
     document.documentElement.dataset.motion === "reduce" ||
     (navigator.connection && navigator.connection.saveData);
-  function stop() {
-    cancelAnimationFrame(raf); raf = 0;
-    if (clone) { try { clone.pause(); clone.removeAttribute("src"); clone.load(); } catch (e) {} clone = null; }
-    url = "";
-    const c = $("#shWave"); if (c) c.hidden = true;
-  }
-  function draw() {
+  function stop() { cancelAnimationFrame(raf); raf = 0; const c = $("#shWave"); if (c) c.hidden = true; }
+  function draw(t) {
     raf = requestAnimationFrame(draw);
-    const c = $("#shWave"); if (!c || !analyser) return;
+    const c = $("#shWave"); if (!c) return;
     const g = c.getContext("2d"), W = c.width, H = c.height;
-    const data = new Uint8Array(analyser.fftSize);
-    analyser.getByteTimeDomainData(data);
     g.clearRect(0, 0, W, H);
-    const gold = getComputedStyle(document.documentElement).getPropertyValue("--gold").trim() || "#c9a227";
-    g.fillStyle = gold;
-    const bars = 36, bw = W / bars, seg = Math.floor(data.length / bars);
+    g.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--gold").trim() || "#c9a227";
+    const bars = 36, bw = W / bars;
     for (let i = 0; i < bars; i++) {
-      let peak = 0;
-      for (let j = i * seg; j < (i + 1) * seg; j++) peak = Math.max(peak, Math.abs(data[j] - 128) / 128);
-      const v = Math.min(1, peak * 6);
-      const h = Math.max(6, v * (H - 6));
-      g.globalAlpha = 0.55 + v * 0.45;
+      const v = 0.35 + 0.3 * Math.abs(Math.sin(t / 700 + i * 0.55)) + 0.2 * Math.abs(Math.sin(t / 430 + i * 1.3));
+      const h = Math.max(6, Math.min(1, v) * (H - 6));
+      g.globalAlpha = 0.5 + Math.min(1, v) * 0.5;
       g.beginPath(); g.roundRect(i * bw + bw * 0.22, (H - h) / 2, bw * 0.56, h, 3); g.fill();
     }
     g.globalAlpha = 1;
   }
   function sync() {
-    const sheetOpen = !$("#sheet").hidden;
-    const want = sheetOpen && P.cur && P.cur.kind === "live" && P.state === "playing" && !reduced() && failed !== (P.cur && P.cur.url);
-    if (!want) { if (clone) stop(); return; }
-    if (clone && url === P.cur.url) return;
-    stop();
-    try {
-      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-      if (ctx.state === "suspended") ctx.resume();
-      clone = new Audio();
-      /* Not muted: Chrome feeds a muted element's graph silence. A zero-gain
-         node after the analyser keeps it inaudible while data still flows. */
-      clone.crossOrigin = "anonymous"; clone.preload = "auto";
-      url = P.cur.url;
-      clone.src = url + (url.includes("?") ? "&" : "?") + "wave=1";
-      const src = ctx.createMediaElementSource(clone);
-      analyser = ctx.createAnalyser(); analyser.fftSize = 1024; analyser.smoothingTimeConstant = 0.82;
-      const mute = ctx.createGain(); mute.gain.value = 0;
-      src.connect(analyser); analyser.connect(mute); mute.connect(ctx.destination);
-      clone.addEventListener("error", () => { failed = url; stop(); }, { once: true });
-      clone.play().then(() => { const c = $("#shWave"); if (c) c.hidden = false; if (!raf) draw(); })
-        .catch(() => { failed = url; stop(); });
-    } catch (e) { failed = P.cur.url; stop(); }
+    const want = !$("#sheet").hidden && P.cur && P.cur.kind === "live" && P.state === "playing" && !reduced();
+    if (!want) { if (raf) stop(); return; }
+    const c = $("#shWave"); if (c) c.hidden = false;
+    if (!raf) raf = requestAnimationFrame(draw);
   }
   return { sync, stop };
 })();
@@ -714,10 +704,14 @@ function load(fresh) {
     P.pendingSeek = pos > 0 ? pos : 0;
   }
   paint("loading");
+  P.loadAt = Date.now(); P.slow = false;
   const p = audio.play();
   if (p) p.catch(err => { if (epoch !== playbackEpoch) return; if (err && err.name === "NotAllowedError") { P.want = false; paint("idle"); } else fail(); });
-  P.loadAt = Date.now(); P.slow = false;
-  armStall(it.kind === "live" ? (slowHost(it.url) ? 20000 : 12000) : slowHost(it.url) ? 25000 : 15000);
+  /* Dec 29 fast connect: race the mirror in parallel from the first moment
+     (muted), instead of arming it 4 s after playback starts. Whichever
+     connection produces audio first is heard; the other stays muted. */
+  if (it.kind === "live") { armStandby(); setTimeout(() => { if (epoch === playbackEpoch) raceCheck(); }, 1600); }
+  armStall(it.kind === "live" ? (slowHost(it.url) ? 10000 : 6000) : slowHost(it.url) ? 25000 : 15000);
 }
 /* audit A3: hosts known to answer slowly on the first request (third-party archive.org items) */
 function slowHost(u) { return /archive\.org|quranicaudio\.com|radiotunisienne\.tn/.test(String(u || "")); }
@@ -779,11 +773,11 @@ function fail() {
         : P.cur.url.replace("://qurango.net", "://backup.qurango.net");
     paint("loading");
     retryPending = true; const epoch = playbackEpoch;
-    const delay = Math.min(30000, 900 * Math.pow(2, Math.min(P.retries - 1, 5))) + Math.random() * 400;
+    const delay = Math.min(live ? 15000 : 30000, 300 * Math.pow(2, Math.min(P.retries - 1, 5))) + Math.random() * 200;
     retryTimer = setTimeout(() => { retryPending = false; if (P.want && epoch === playbackEpoch) load(false); }, delay);
   } else { P.want = false; paint("error"); }
 }
-function stop() { playbackEpoch++; clearTimeout(retryTimer); retryPending = false; P.want = false; P.waitNet = false; clearTimeout(P.stallT); standbyOff(); wasPlaying = false; gapStart = 0; audio.pause(); paint("idle"); }
+function stop() { playbackEpoch++; clearTimeout(retryTimer); retryPending = false; P.want = false; P.waitNet = false; clearTimeout(P.stallT); standbyOff(); try { Wave.stop(); } catch (e) {} wasPlaying = false; gapStart = 0; audio.pause(); paint("idle"); }
 function toggle() {
   if (!P.cur) {
     /* Dec 27 (row 71): a saved station is rebuilt from today's list, so an old line (frequencies) never comes back */
@@ -838,8 +832,8 @@ audio.addEventListener("loadedmetadata", () => { const d = audio.duration; if (P
 audio.addEventListener("playing", () => {
   try { sessionStorage.setItem("sakina:played", "1"); } catch (e) {}
   if (document.body.classList.contains("player-idle")) { document.body.classList.remove("player-idle"); const d = $("#dock"); if (d && d.animate && !reducedMotion()) d.animate([{ transform: "translateY(24px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 300, easing: "cubic-bezier(.2,.8,.2,1)" }); }
-  clearTimeout(P.stallT); clearTimeout(retryTimer); retryPending = false; P.retries = 0; P.waitNet = false; wasPlaying = true; gapStart = 0; standbyHandBack(); paint("playing");
-  if (P.cur && P.cur.kind === "live") { clearTimeout(sbArmT); sbArmT = setTimeout(armStandby, 4000); } else preloadNext();
+  clearTimeout(P.stallT); clearTimeout(retryTimer); retryPending = false; P.retries = 0; P.waitNet = false; if (!wasPlaying && P.loadAt) lastConnectMs = Date.now() - P.loadAt; wasPlaying = true; gapStart = 0; standbyHandBack(); paint("playing");
+  if (P.cur && P.cur.kind === "live") armStandby(); else preloadNext();
   if (P.want && P.cur && playbackStartedEpoch !== playbackEpoch) {
     playbackStartedEpoch = playbackEpoch;
     const it = P.cur, k = it.key || "";
@@ -859,7 +853,7 @@ audio.addEventListener("stalled", () => { if (!P.want) return; if (wasPlaying &&
    late never mistakes healthy background playback for a freeze. */
 let wdTime = 0, wdAt = Date.now();
 setInterval(() => {
-  if (!P.want || !P.cur || audio.ended || retryPending) { wdTime = audio.currentTime; wdAt = Date.now(); return; }
+  if (!P.want || !P.cur || audio.ended || retryPending || (sbAudible && !sb.paused)) { wdTime = audio.currentTime; wdAt = Date.now(); return; }
   if (Math.abs(audio.currentTime - wdTime) > 0.1) { wdTime = audio.currentTime; wdAt = Date.now(); return; }
   if (!audio.paused && wasPlaying && Date.now() - wdAt > (P.cur.kind === "live" ? 3000 : 8000)) { if (!gapStart) gapStart = wdAt; wdAt = Date.now(); fail(); }
 }, 500);
@@ -1102,7 +1096,7 @@ document.addEventListener("keydown", e => {
   const file = P.cur.kind === "file";
   if (file && (e.key === "ArrowRight" || e.key.toLowerCase() === "l")) { e.preventDefault(); audio.currentTime = Math.min((audio.duration || 0) - 1, audio.currentTime + 15); }
   else if (file && (e.key === "ArrowLeft" || e.key.toLowerCase() === "j")) { e.preventDefault(); audio.currentTime = Math.max(0, audio.currentTime - 15); }
-  else if (e.key.toLowerCase() === "m") { audio.muted = !audio.muted; toast(audio.muted ? "كُتم الصوت" : "عاد الصوت"); }
+  else if (e.key.toLowerCase() === "m") { P.userMuted = !P.userMuted; audio.muted = sbAudible ? true : P.userMuted; sb.muted = sbAudible ? P.userMuted : true; toast(P.userMuted ? "كُتم الصوت" : "عاد الصوت"); }
   else if (e.key.toLowerCase() === "n" && !$("#shNext").disabled && !$("#shNext").hidden) $("#shNext").click();
   else if (e.key.toLowerCase() === "p" && !$("#shPrev").disabled && !$("#shPrev").hidden) $("#shPrev").click();
 });
@@ -3935,7 +3929,7 @@ window.sakinaApp = {
   toggle,
   pause: () => { if (P.want) stop(); },
   resume: () => { if (!P.want && P.cur) toggle(); },
-  info: () => { const it = P.cur; return { item: it, n: surahNumOf(it), playing: !!(it && P.want), state: P.state, retries: P.retries, recName: it ? it.sub || "" : "", gap: { lastGapMs, switches: sbSwitches, standby: !!sbArmedFor, covered: sbAudible, nextPreloaded } }; },
+  info: () => { const it = P.cur; return { item: it, n: surahNumOf(it), playing: !!(it && P.want), state: P.state, retries: P.retries, recName: it ? it.sub || "" : "", gap: { lastGapMs, switches: sbSwitches, standby: !!sbArmedFor, covered: sbAudible, nextPreloaded, connectMs: lastConnectMs } }; },
   onChange: f => { toolWatchers.add(f); return () => toolWatchers.delete(f); },
   loadPlayerText, loadQuranFont,
   openSheet: () => openSheet(true),
