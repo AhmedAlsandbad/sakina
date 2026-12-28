@@ -1,0 +1,271 @@
+{
+ "_bad": [],
+ "393-light-0550": {
+  "line": "مواقيت الصلاة",
+  "lamps": 0,
+  "adhan": false,
+  "lit": false,
+  "mosque": true,
+  "pool": true,
+  "sw": 393,
+  "vw": 393
+ },
+ "393-light-0710": {
+  "line": "مواقيت الصلاة",
+  "lamps": 0,
+  "adhan": false,
+  "lit": false,
+  "mosque": true,
+  "pool": true,
+  "sw": 393,
+  "vw": 393
+ },
+ "393-light-1010": {
+  "line": "مواقيت الصلاة",
+  "lamps": 0,
+  "adhan": false,
+  "lit": false,
+  "mosque": true,
+  "pool": true,
+  "sw": 393,
+  "vw": 393,
+  "corner": [
+   [
+    "DIV.wrap",
+    "HEADER.top",
+    "DIV.scene has-land ow-day arc-fit",
+    "rect."
+   ],
+   [
+    "DIV.wrap",
+    "HEADER.top",
+    "DIV.scene has-land ow-day arc-fit",
+    "rect."
+   ],
+   [
+    "DIV.wrap",
+    "HEADER.top",
+    "DIV.scene has-land ow-day arc-fit",
+    "rect."
+   ],
+   [
+    "DIV.wrap",
+    "HEADER.top",
+    "DIV.scene has-land ow-day arc-fit",
+    "rect."
+   ]
+  ]
+ },
+ "393-light-1135": {
+  "line": "مواقيت الصلاة",
+  "lamps": 0,
+  "adhan": false,
+  "lit": false,
+  "mosque": true,
+  "pool": true,
+  "sw": 393,
+  "vw": 393
+ },
+ "393-light-1210": {
+  "line": "مواقيت الصلاة",
+  "lamps": 0,
+  "adhan": false,
+  "lit": false,
+  "mosque": true,
+  "pool": true,
+  "sw": 393,
+  "vw": 393
+ },
+ "393-light-1220": {
+  "line": "مواقيت الصلاة",
+  "lamps": 0,
+  "adhan": false,
+  "lit": false,
+  "mosque": true,
+  "pool": true,
+  "sw": 393,
+  "vw": 393
+ },
+ "393-light-1223": {
+  "line": "مواقيت الصلاة",
+  "lamps": 0,
+  "adhan": false,
+  "lit": false,
+  "mosque": true,
+  "pool": true,
+  "sw": 393,
+  "vw": 393
+ },
+ "393-light-1530": {
+  "line": "مواقيت الصلاة",
+  "lamps": 0,
+  "adhan": false,
+  "lit": false,
+  "mosque": true,
+  "pool": true,
+  "sw": 393,
+  "vw": 393
+ },
+ "393-light-1730": {
+  "line": "مواقيت الصلاة",
+  "lamps": 0,
+  "adhan": false,
+  "lit": false,
+  "mosque": true,
+  "pool": true,
+  "sw": 393,
+  "vw": 393
+ },
+ "393-light-1752": {
+  "line": "مواقيت الصلاة",
+  "lamps": 0,
+  "adhan": false,
+  "lit": false,
+  "mosque": true,
+  "pool": true,
+  "sw": 393,
+  "vw": 393
+ },
+ "393-light-1840": {
+  "line": "مواقيت الصلاة",
+  "lamps": 0,
+  "adhan": false,
+  "lit": false,
+  "mosque": true,
+  "pool": true,
+  "sw": 393,
+  "vw": 393
+ },
+ "393-light-2130": {
+  "line": "مواقيت الصلاة",
+  "lamps": 0,
+  "adhan": false,
+  "lit": false,
+  "mosque": true,
+  "pool": true,
+  "sw": 393,
+  "vw": 393
+ },
+ "393-dark-1010": {
+  "line": "مواقيت الصلاة",
+  "lamps": 0,
+  "adhan": false,
+  "lit": false,
+  "mosque": true,
+  "pool": true,
+  "sw": 393,
+  "vw": 393,
+  "corner": [
+   [
+    "DIV.wrap",
+    "HEADER.top",
+    "DIV.scene has-land ow-day arc-fit",
+    "rect."
+   ],
+   [
+    "DIV.wrap",
+    "HEADER.top",
+    "DIV.scene has-land ow-day arc-fit",
+    "rect."
+   ],
+   [
+    "DIV.wrap",
+    "HEADER.top",
+    "DIV.scene has-land ow-day arc-fit",
+    "rect."
+   ],
+   [
+    "DIV.wrap",
+    "HEADER.top",
+    "DIV.scene has-land ow-day arc-fit",
+    "rect."
+   ]
+  ]
+ },
+ "393-dark-1223": {
+  "line": "مواقيت الصلاة",
+  "lamps": 0,
+  "adhan": false,
+  "lit": false,
+  "mosque": true,
+  "pool": true,
+  "sw": 393,
+  "vw": 393
+ },
+ "393-dark-2130": {
+  "line": "مواقيت الصلاة",
+  "lamps": 0,
+  "adhan": false,
+  "lit": false,
+  "mosque": true,
+  "pool": true,
+  "sw": 393,
+  "vw": 393
+ },
+ "1280-light-1010": {
+  "line": "مواقيت الصلاة",
+  "lamps": 0,
+  "adhan": false,
+  "lit": false,
+  "mosque": true,
+  "pool": false,
+  "sw": 1280,
+  "vw": 1280
+ },
+ "1280-light-1220": {
+  "line": "مواقيت الصلاة",
+  "lamps": 0,
+  "adhan": false,
+  "lit": false,
+  "mosque": true,
+  "pool": false,
+  "sw": 1280,
+  "vw": 1280
+ },
+ "1280-light-2130": {
+  "line": "مواقيت الصلاة",
+  "lamps": 0,
+  "adhan": false,
+  "lit": false,
+  "mosque": true,
+  "pool": false,
+  "sw": 1280,
+  "vw": 1280
+ },
+ "320-light-1010": {
+  "line": "مواقيت الصلاة",
+  "lamps": 0,
+  "adhan": false,
+  "lit": false,
+  "mosque": true,
+  "pool": true,
+  "sw": 320,
+  "vw": 320,
+  "corner": [
+   [
+    "DIV.wrap",
+    "HEADER.top",
+    "DIV.scene has-land ow-day arc-fit",
+    "rect."
+   ],
+   [
+    "DIV.wrap",
+    "HEADER.top",
+    "DIV.scene has-land ow-day arc-fit",
+    "rect."
+   ],
+   [
+    "DIV.wrap",
+    "HEADER.top",
+    "DIV.scene has-land ow-day arc-fit",
+    "rect."
+   ],
+   [
+    "DIV.wrap",
+    "HEADER.top",
+    "DIV.scene has-land ow-day arc-fit",
+    "rect."
+   ]
+  ]
+ }
+}
