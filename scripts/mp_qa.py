@@ -78,6 +78,11 @@ with sync_playwright() as p:
         if not info[1]: bad(f"{tag} mushaf tap did not play {info}")
         if info[3] != "إيقاف": bad(f"{tag} mushaf listen button not «إيقاف» {info[3]}")
         pg.screenshot(path=f"{out}/mp-full-tap-{tag}.png")
+        lay = pg.evaluate("() => { const R = e => e && e.getClientRects().length ? e.getBoundingClientRect() : null; const b = R(document.getElementById('ayahBar')), t = R(document.getElementById('mxBot'));"
+                          " const ic = document.querySelector('#ayahBar [data-ab=listen] svg'); return [b ? Math.round(b.bottom) : null, t ? Math.round(t.top) : null, ic ? ic.querySelectorAll('rect').length : -1]; }")
+        res[f"{tag} bar layout"] = lay
+        if lay[0] is not None and lay[1] is not None and lay[0] > lay[1] + 1: bad(f"{tag} ayah bar over the mushaf tools {lay}")
+        if lay[2] < 2: bad(f"{tag} «إيقاف» without a pause icon {lay}")
         # put the ribbon on ayah 22: it moves there and falls in
         try:
             pg.locator('#ayahBar [data-ab="ribbon"]').click(timeout=4000); pg.wait_for_timeout(150)
@@ -87,6 +92,21 @@ with sync_playwright() as p:
             if not (d[0] and d[1] and d[2] == "ribDrop"): bad(f"{tag} ribbon did not fall in {d}")
             pg.wait_for_timeout(300); pg.screenshot(path=f"{out}/mp-drop-{tag}.png")
         except Exception as e: bad(f"{tag} ribbon button {e}"[:160])
+        if th == "light" and w < 1000:
+            for how in ("plain", "ribbon"):
+                pg.evaluate("() => sakinaApp.pause()"); pg.wait_for_timeout(500)
+                pg.locator('#qReading .ayahPolygon[surah="18"][ayah="25"]').first.click(force=True); pg.wait_for_timeout(1200)
+                if how == "ribbon":
+                    try: pg.locator('#ayahBar [data-ab="ribbon"]').click(timeout=4000)
+                    except Exception: pass
+                seen, end = [], None
+                for _ in range(120):
+                    pg.wait_for_timeout(500)
+                    i = pg.evaluate("() => { const i = sakinaApp.info(); const r = document.querySelector('#qReading .ayahPolygon.is-recited'); return [!!i.playing, r ? +r.getAttribute('ayah') : 0, Math.round(sakinaApp.audio.currentTime)]; }")
+                    if i[1]: seen.append(i[1])
+                    if not i[0] and seen: end = i; break
+                res[f"{tag} stop after 25 {how}"] = [sorted(set(seen)), end]; print(tag, "stop 25", how, sorted(set(seen)), end)
+                if not end or any(a != 25 for a in seen): bad(f"{tag} ayah 25 ({how}) did not stop at its end: heard {sorted(set(seen))} end {end}")
         c.close()
         # 3. home: the ribbon line opens the mushaf on its page
         c = ctx_new(1); pg = c.new_page()
