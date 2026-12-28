@@ -248,12 +248,17 @@
     ["remind", T("تشغيل تنبيهات الصيام والسحور", "Turn on fasting and suhoor reminders")]
   ];
   function ramadanPage() {
-    var root = document.getElementById("ramadanApp"); if (!root || document.getElementById("rmCountdown")) return;
+    var root = document.getElementById("ramadanApp"), box = document.getElementById("rmCountdown");
+    if (!root || (box && box.dataset.on)) return;
     var info = ramadanInfo(), head = root.querySelector("h1") ? root.querySelector("h1").closest("div") || root.firstElementChild : root.firstElementChild;
-    var box = document.createElement("section");
-    box.id = "rmCountdown"; box.className = "sakina-cd";
-    var anchor = head && head.parentNode === root ? head.nextSibling : root.firstElementChild;
-    root.insertBefore(box, anchor);
+    /* row 87 (Dec 27): the page now carries both sections empty, with their room kept, so filling them moves nothing */
+    if (!box) {
+      box = document.createElement("section");
+      box.id = "rmCountdown"; box.className = "sakina-cd";
+      var anchor = head && head.parentNode === root ? head.nextSibling : root.firstElementChild;
+      root.insertBefore(box, anchor);
+    }
+    box.dataset.on = "1";
     /* Row 22 (his notes, Dec 26): the page wears Ramadan from top to bottom (ui-part2.css, html.rm-page). The hero is
        the home card's own scene (one string, one crescent, one lantern) instead of the moon disc, and the count is the
        same single number the home card shows (calendar days to 1 Ramadan, Umm al-Qura). */
@@ -283,14 +288,15 @@
     var plan = root.querySelector("[aria-label='عدد الختمات'], [role='group']");
     var planSec = plan && plan.closest("section, div"); if (planSec && !planSec.id) planSec.id = "rmPlan";
     var done = store.get("ramadanPrep", {});
-    var prep = document.createElement("section");
-    prep.className = "sakina-prep"; prep.id = "rmPrep";
+    var prep = document.getElementById("rmPrep"), made = !prep;
+    if (made) { prep = document.createElement("section"); prep.className = "sakina-prep"; prep.id = "rmPrep"; }
     prep.innerHTML = "<h2>" + T("استعد لرمضان", "Get ready for Ramadan") + '</h2><p class="sakina-prep-sub">' + T("علّم على اللي خلصته، ويتحفظ على جهازك بس.", "Tick what you have done; it stays on this device only.") + "</p><ul>" +
       PREP.map(function (x) {
         return '<li><button type="button" class="sakina-prep-item" data-prep="' + x[0] + '" aria-pressed="' + (!!done[x[0]]) + '"><span class="sakina-prep-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>' + esc(x[1]) + "</span></button>" +
           (x[2] ? '<a class="sakina-prep-go" href="' + x[2] + '">' + T("افتح", "Open") + "</a>" : x[0] === "remind" ? '<button type="button" class="sakina-prep-go" data-prep-remind>' + T("التنبيهات", "Reminders") + "</button>" : "") + "</li>";
       }).join("") + "</ul>" + (themeAvailable() ? '<button type="button" class="sakina-prep-theme" data-prep-theme>' + (document.documentElement.classList.contains("sakina-ramadan-theme") ? T("إيقاف ثيم رمضان", "Turn off the Ramadan theme") : T("تشغيل ثيم رمضان", "Turn on the Ramadan theme")) + "</button>" : "");
-    box.insertAdjacentElement("afterend", prep);
+    if (made) box.insertAdjacentElement("afterend", prep);
+    box.classList.remove("rm-ph"); prep.classList.remove("rm-ph");
     prep.addEventListener("click", function (e) {
       var b = e.target.closest("[data-prep]");
       if (b) { var k = b.dataset.prep; done[k] = !done[k]; store.set("ramadanPrep", done); b.setAttribute("aria-pressed", String(!!done[k])); track("ramadan_prep", { item: k, done: !!done[k] }); return; }

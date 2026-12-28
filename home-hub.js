@@ -633,7 +633,7 @@
         /* Audit L2: «١ يستمع الآن» reads weak (often it is you), so a count shows from ٢. */
         sp.hidden = n < 2; sp.textContent = n >= 2 ? ard(n) + " " + word(n) : "";
       });
-      var t = $("#stTotal"); if (t) { t.hidden = total < 2; t.textContent = total >= 2 ? "· " + ard(total) + " " + word(total) : ""; }
+      var t = $("#stTotal"); if (t) { t.hidden = total < 2; t.textContent = total >= 2 ? ard(total) + " " + word(total) : ""; }
       /* Dec 24 (his ask): the playing station's count on the player too, not only on the home cards. */
       var st = curStation(), n = st && counts ? (counts[st] || 0) : 0;
       ["#capSub", "#shSub"].forEach(function (q) { var e = $(q); if (!e) return; if (n >= 2) e.dataset.live = "· " + ard(n) + " " + word(n); else delete e.dataset.live; });
@@ -656,4 +656,4 @@
 })();
 
 /* Dec 24: the home scene, alive (headline by time, sun and moon by the clock, tilt, continue buttons, prayer ring). */
-(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=77fcdaeb"; s.defer = true; document.head.appendChild(s); })();
+(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=cf0b57a4"; s.defer = true; document.head.appendChild(s); })();
