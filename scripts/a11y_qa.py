@@ -54,6 +54,8 @@ with sync_playwright() as p:
             pg.keyboard.press("Tab"); pg.wait_for_timeout(60)
             seq.append(pg.evaluate("() => { const a = document.activeElement; const s = document.getElementById('sheet'); return [a ? (a.id || a.className || a.tagName) : '', !!(s && s.contains(a)), a ? (a.getAttribute('aria-label') || a.textContent || '').trim().slice(0, 30) : '', a ? getComputedStyle(a).outlineStyle + ' ' + getComputedStyle(a).boxShadow.slice(0, 20) : ''] }"))
         res["player tab"] = seq
+        ids = [x[0] for x in seq]
+        if "sk-pill sk-sleep" in ids and "shRepeat" in ids and ids.index("sk-pill sk-sleep") > ids.index("shRepeat"): bad("player: timer comes after repeat by keyboard")
         out = [x for x in seq if not x[1]]
         if out: bad(f"player: focus left the sheet {out[:3]}")
         pg.keyboard.press("Escape"); pg.wait_for_timeout(600)

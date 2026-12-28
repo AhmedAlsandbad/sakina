@@ -792,12 +792,14 @@
     const sel = $("#sleepSel");
     if (sel) {
       const sl = pill("sk-sleep", SK_IC.moon, "المؤقت");
-      sl.setAttribute("aria-label", "مؤقت النوم");
+      /* row 88: the spoken name starts with the visible word, so voice control and screen readers agree */
+      sl.setAttribute("aria-label", "المؤقت، مؤقت النوم");
       sl.setAttribute("aria-expanded", "false");
       const paintSleep = () => {
         const left = leftText();
         sl.classList.toggle("on", !!left);
         sl.querySelector(".sk-pill-t").textContent = left || "المؤقت";
+        sl.setAttribute("aria-label", left ? left + "، مؤقت النوم" : "المؤقت، مؤقت النوم");
       };
       sl.addEventListener("click", () => {
         const open = !sheet.classList.contains("sk-sleep-open");
@@ -808,7 +810,8 @@
       document.addEventListener("sakina:sleepchange", () => setTimeout(paintSleep, 0));
       setInterval(() => { if (!document.hidden && !sheet.hidden) paintSleep(); }, 1000);
       paintSleep();
-      bar.appendChild(sl);
+      /* row 88: first in the keyboard order too, as it is first on screen */
+      bar.insertBefore(sl, bar.firstChild);
       /* choosing a duration closes the panel again */
       sheet.addEventListener("click", e => {
         if (e.target.closest(".sleep-quick [data-sleep]")) setTimeout(() => { sheet.classList.remove("sk-sleep-open"); sl.setAttribute("aria-expanded", "false"); paintSleep(); }, 220);
