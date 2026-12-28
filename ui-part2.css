@@ -5286,3 +5286,8 @@ html:not([data-motion="reduce"]) .mx-compact:not([hidden]) .mx-menu>*:nth-child(
 .ayah-sheet .as-acts button[aria-expanded="true"]{border-color:var(--gold);color:var(--gold)}
 /* Row 99: the ribbon shows in full screen too (the full-screen page hid every decoration on the sheet) */
 html.read-focus #qReading .mushaf-sheet.has-ribbon::after{display:block!important}
+/* Row 99 (coordinator's live check, Dec 28): the ribbon covered the end of the first line. It now hangs from the top edge
+   of the page, out over the margin above it, and never reaches the text */
+#qReading .mushaf-sheet.has-ribbon::after{top:-22px;height:26px;clip-path:polygon(0 0,100% 0,100% 100%,50% 70%,0 100%)}
+html:not(.read-focus) #qReading .reading-layout{overflow:visible}
+html.read-focus #qReading#qReading .reading-layout{padding-top:22px!important}
