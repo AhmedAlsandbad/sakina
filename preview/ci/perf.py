@@ -11,7 +11,7 @@ with sync_playwright() as pw:
             for _ in range(3):
                 c = b.new_context(viewport={"width": 412, "height": 823}, device_scale_factor=1.75, is_mobile=True, has_touch=True, locale="ar"); c.add_init_script(OBS); p = c.new_page(); s = c.new_cdp_session(p); s.send("Emulation.setCPUThrottlingRate", {"rate": 6}); s.send("Network.enable"); s.send("Network.emulateNetworkConditions", {"offline": False, "latency": 150, "downloadThroughput": 200000, "uploadThroughput": 90000})
                 if w == "without": p.route("**/world.*", lambda r: r.abort())
-                p.goto(f"{B}/preview/site/{page}.html?t=570&theme=light", wait_until="load"); p.wait_for_timeout(3500); m = p.evaluate("M"); s.send("Emulation.setCPUThrottlingRate", {"rate": 4}); f = p.evaluate(FR); m["cls2"] = p.evaluate("M.cls"); runs.append([round(m["lcp"]), round(m["cls"], 4), round(m["long"]), round(f[0], 1), round(f[1], 1), round(m["cls2"], 4), sorted(m.get("s", []), key=lambda q: -q[0])[:7]]); c.close()
+                p.goto(f"{B}/preview/site/{page}.html?t=570&theme=light", wait_until="load"); p.wait_for_timeout(5500); m = p.evaluate("M"); s.send("Emulation.setCPUThrottlingRate", {"rate": 4}); f = p.evaluate(FR); m["cls2"] = p.evaluate("M.cls"); runs.append([round(m["lcp"]), round(m["cls"], 4), round(m["long"]), round(f[0], 1), round(f[1], 1), round(m["cls2"], 4), sorted(m.get("s", []), key=lambda q: -q[0])[:7]]); c.close()
             runs.sort(key=lambda r: r[0]); res[page + " " + w] = dict(zip(["lcp", "cls", "blocking", "frame", "frame95", "cls_after_scroll", "shifts"], runs[1]))
     b.close()
 print(json.dumps(res, ensure_ascii=False, indent=1))

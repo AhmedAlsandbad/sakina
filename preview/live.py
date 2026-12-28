@@ -36,6 +36,8 @@ a.target="_blank";a.rel="noopener"},true);
 addEventListener("hashchange",function(){var k=location.hash.slice(1);if(go[k]&&k&&k!=="radio"&&k!=="prayer")A.nav(go[k])});
 var M=HTMLMediaElement.prototype,pl=M.play;M.play=function(){var el=this;if(!el.__pv){el.__pv=1;["play","pause","playing"].forEach(function(v){el.addEventListener(v,function(){if(!el.muted)A.sound(window,el,v!=="pause",info)})})}return pl.apply(el,arguments)};
 function info(){var m=navigator.mediaSession&&navigator.mediaSession.metadata,t=document.querySelector("#onAir .oa-title");return{t:m&&m.title||t&&t.textContent||"إذاعة القرآن الكريم",s:m&&m.artist||"بث مباشر"}}})()</script>"""
+# home opens on its own sky, so the scenery further down waits for the page and its fonts to settle
+LATE = '<script>addEventListener("load",()=>{const f=document.fonts?document.fonts.ready:Promise.resolve();Promise.race([f,new Promise(r=>setTimeout(r,2500))]).then(()=>{const s=document.createElement("script");s.src="world.js";s.dataset.page="home";document.body.append(s)})})</script></body>'
 KEEP = re.compile(r"^(\.world|\.h[123]\b|\.k-|\.is-(dark|night|up)|\.lit\b|\.ms-|\.pl-|\.en[12p-]|\.end\b|\.lm-|\.tr-|\.mh-(ab|gl|pat|o)\b|\.cl-|\.sh-|\.lts?\b)")
 def shared_css():
     """the drawings' own colours and motion, taken from the preview's sheet and kept inside .wscene"""
@@ -66,7 +68,7 @@ def build():
         out.append(fix(s[pos:])); s = "".join(out)
         s = re.sub(r"<html([^>]*?)>", lambda m: "<html" + (re.sub(r'class="', 'class="wp-' + name + " ", m[1]) if 'class="' in m[1] else m[1] + ' class="wp-' + name + '"') + ">", s, count=1)
         s = s.replace("<head>", '<head><meta name="robots" content="noindex,nofollow">' + SHIM.replace("@PATH@", "/" + src.replace("index.html", "")), 1)
-        s = s.replace("</head>", '<link rel="stylesheet" href="world.css"></head>', 1).replace("</body>", f'<script src="world.js" data-page="{name}" defer></script></body>', 1)
+        s = s.replace("</head>", '<link rel="stylesheet" href="world.css"></head>', 1).replace("</body>", (f'<script src="world.js" data-page="{name}" defer></script></body>' if name != "home" else LATE), 1)
         (OUT / f"{name}.html").write_text(s)
     done = set()
     while used - done:

@@ -576,5 +576,5 @@ var a=e.target.closest&&e.target.closest("a");if(!a)return;var v=S[a.getAttribut
 if(window.__sakinaRouterReady)return; /* app-core handles it once booted; tabs open at top, body /radio/ links go to stations */
 e.preventDefault();if(v==="radio"&&!a.dataset.nav)window.sakinaToStations=function(){var t=document.getElementById("stationsHeading");if(t)t.scrollIntoView({block:"start"})};
 if(location.hash==="#"+v){if(v==="radio"&&window.sakinaToStations){window.sakinaToStations();window.sakinaToStations=null}else scrollTo(0,0)}else location.hash="#"+v;},true);})();</script>
-<script src="world.js" data-page="home" defer></script></body>
+<script>addEventListener("load",()=>{const f=document.fonts?document.fonts.ready:Promise.resolve();Promise.race([f,new Promise(r=>setTimeout(r,2500))]).then(()=>{const s=document.createElement("script");s.src="world.js";s.dataset.page="home";document.body.append(s)})})</script></body>
 </html>

@@ -219,3 +219,5 @@ details.more>summary{list-style:none;cursor:pointer;min-height:44px;display:flex
 .spread .pg:first-child{border-radius:0 6px 6px 0;box-shadow:3px 0 0 var(--edge),4px 0 0 rgba(0,0,0,.16),7px 0 0 var(--edge),8px 0 0 rgba(0,0,0,.16),11px 0 0 var(--edge),18px 8px 40px 4px rgba(0,0,0,.42)}.spread .pg+.pg{border-radius:6px 0 0 6px;box-shadow:-3px 0 0 var(--edge),-4px 0 0 rgba(0,0,0,.16),-7px 0 0 var(--edge),-8px 0 0 rgba(0,0,0,.16),-11px 0 0 var(--edge),-18px 8px 40px 4px rgba(0,0,0,.42)}
 #shB .pgin{position:sticky;top:0;z-index:2;background:var(--panel);padding-bottom:8px;margin:0 -4px;padding-inline:4px}
 [data-theme="light"] .sets [aria-selected="true"]{color:#6a470b}[data-theme="dark"] .season .q{color:#f0d28e}
+/* a sheet on its way out never swallows a swipe */
+.taf:not(.on),.ab:not(.on){pointer-events:none}
