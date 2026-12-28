@@ -5164,3 +5164,9 @@ html body #stationsHeading #stTotal[hidden]{visibility:hidden}
 :root[data-theme="dark"] body #stationsHeading #stTotal{color:#ff9a8a}
 html body #stations .st .st-count{min-height:1.3em}
 html body #stations .st .st-count[hidden]{display:flex!important;visibility:hidden}
+/* Row 87 (Dec 27): the Ramadan page prints the countdown and the "get ready" list empty; their room is kept until
+   season.js fills them, so the timetable under them no longer jumps down after the page shows */
+html.rm-page #rmCountdown.rm-ph{min-height:305px}
+html.rm-page #rmPrep.rm-ph{min-height:391px}
+@media (max-width:400px){html.rm-page #rmPrep.rm-ph{min-height:480px}}
+@media (max-width:370px){html.rm-page #rmCountdown.rm-ph{min-height:340px}html.rm-page #rmPrep.rm-ph{min-height:509px}}

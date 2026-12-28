@@ -55,6 +55,9 @@ document.addEventListener('DOMContentLoaded', () => {
     window.__log.push([T(), 'MUT2', m.type, (n.id || (n.getAttribute && n.getAttribute('class')) || n.nodeName).toString().slice(0, 40), m.attributeName || '', m.type === 'attributes' ? String(n.getAttribute(m.attributeName)).slice(0, 60) : (m.addedNodes[0] ? (m.addedNodes[0].nodeName + '.' + ((m.addedNodes[0].getAttribute && m.addedNodes[0].getAttribute('class')) || '')).slice(0, 50) : '')]); }))
     .observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'style'], childList: true });
 });
+(function () { const Q = ['header.top', '.radio-basmala', '#hubScene', '.scene-body', '.scene-pill', '#hubDate', '.scene-title', '.scene-acts', '#sceneCards', '.hub-find', '#hubPrayers'], last = {};
+  let n = 0; (function f() { if (++n > 900) return; Q.forEach(q => { const e = document.querySelector(q); if (!e) return; const r = e.getBoundingClientRect(), k = Math.round(r.top) + ',' + Math.round(r.height);
+    if (last[q] !== k) { last[q] = k; window.__log.push([T(), 'BOX', q, k, (getComputedStyle(e).fontFamily || '').slice(0, 30)]); } }); requestAnimationFrame(f); })(); })();
 document.fonts && document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', e => window.__log.push([T(), 'FONTS', e.fontfaces.map(f => f.family).join(',')]));
 """
 res = {}
