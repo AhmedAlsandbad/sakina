@@ -302,8 +302,8 @@
     const wave = (y0, amp, k, ph, bump) => { let d = "M0 " + H + " L0 " + (y0 + amp * Math.sin(ph)).toFixed(1);
       for (let i = 1; i <= 32; i++) { const x = W * i / 32, u = x / W; d += " L" + x.toFixed(1) + " " + (y0 + amp * Math.sin(u * k + ph) - (bump ? bump(u) : 0)).toFixed(1); }
       return d + " L" + W + " " + H + " Z"; };
-    const hz = H * .72, mx = W * .82, s = W / 400;
-    const hill = u => { const d = (u - .82) / .16; return H * .05 * Math.exp(-d * d); };
+    const hz = H * .72, mx = W * .74, s = W / 400;
+    const hill = u => { const d = (u - .74) / .16; return H * .05 * Math.exp(-d * d); };
     const far = wave(hz - H * .05, H * .02, 7.2, .4), mid = wave(hz + H * .03, H * .018, 5.1, 2, hill), near = wave(hz + H * .14, H * .012, 4.3, 1.1);
     const gy = hz + H * .03 - H * .05 + 1;
     /* the home scene's mosque (live check: the flat silhouette did not match it): light walls and dome, a gold crescent
