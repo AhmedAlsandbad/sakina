@@ -27,7 +27,9 @@ with sync_playwright() as pw:
             p.click("#tfN"); wait(700); ok("next ayah tafsir", "١٥٨" in p.inner_text("#tfT")); p.click("#tfX"); wait(500)
         step("tools", t2)
         def t3():
-            drag(120, 400, 330, 400); wait(900); ok("swipe right = next", ev("Mus.page") == 171, ev("Mus.page")); drag(330, 400, 120, 400); wait(900); drag(330, 400, 120, 400); wait(900); ok("swipe left = back", ev("Mus.page") == 169, ev("Mus.page"))
+            
+            [drag(120, 400, 330, 400, 5) or wait(130) for _ in range(6)]; wait(2500); ok("six quick swipes = six pages", ev("Mus.page") == 176, ev("Mus.page")); [drag(330, 400, 120, 400, 5) or wait(130) for _ in range(6)]; wait(2500); ok("and six back", ev("Mus.page") == 170, ev("Mus.page"))
+            t0 = time.time(); drag(120, 400, 330, 400); p.wait_for_function("Mus.page==171", timeout=6000); ok("swipe right = next", True, f"{time.time()-t0:.1f}s"); wait(300); drag(330, 400, 120, 400); wait(900); drag(330, 400, 120, 400); wait(900); ok("swipe left = back", ev("Mus.page") == 169, ev("Mus.page"))
             ok("rtag shown", ev("!!document.querySelector('.leaf2[aria-hidden=\"false\"] .rtag')")); p.click('.leaf2[aria-hidden="false"] .rtag'); wait(1200); ok("back to ribbon", ev("Mus.page") == 170)
         step("swipe", t3)
         def t4():
