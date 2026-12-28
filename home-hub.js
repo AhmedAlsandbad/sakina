@@ -91,7 +91,8 @@
     if (last.a <= 1) { var mp0 = store.get("mushafPage", 0); if (!(mp0 > 1)) rr.hidden = true; return; }
     /* Card promises an ayah, so it opens that ayah (was: mushaf at whatever
        page it last sat on; sakina:readAt was write-only). */
-    rr.href = "/surahs/" + ((byRib && rib.slug) || SLUGS[last.s - 1]) + "/#ayah-" + last.a; if (byRib) rr.dataset.rib = "1";
+    /* row 99 (Dec 28): the ribbon opens in the mushaf, on its page, with the marked ayah glowing */
+    rr.href = byRib ? "/?ribbon=1#quran" : "/surahs/" + SLUGS[last.s - 1] + "/#ayah-" + last.a; if (byRib) rr.dataset.rib = "1";
     var title = rr.querySelector(".rr-title"), meta = rr.querySelector(".rr-meta"), bar = rr.querySelector(".rr-bar i");
     if (title) title.innerHTML = 'سورة ' + esc(NAMES[last.s - 1]);
     var kick = rr.querySelector(".rr-kicker"); if (kick) kick.textContent = byRib ? "قراءة · من الشريطة" : "قراءة";
@@ -145,7 +146,7 @@
     var list = store.get("ayahMarks", []); if (!Array.isArray(list)) return;
     var m = list.find(function (x) { return x && x.k === "stop"; }); if (!m || !m.s || !m.a || !NAMES[m.s - 1]) return;
     var a = document.createElement("a"); a.id = "stopMark"; a.className = "stop-mark";
-    a.href = "/surahs/" + (m.slug || SLUGS[m.s - 1]) + "/#ayah-" + m.a;
+    a.href = "/?ribbon=1#quran";
     a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5h8v19l-4-3.6-4 3.6z" fill="currentColor"/></svg><span>شريطة العلامة: سورة ' + esc(NAMES[m.s - 1]) + '، الآية ' + ard(m.a) + '</span>';
     rr.insertAdjacentElement("afterend", a);
     a.addEventListener("click", function () { app.track && app.track("stop_mark_open", { from: "home" }); });
