@@ -165,7 +165,8 @@
       b.setAttribute("aria-pressed", String(playing));
       const title = document.createElement("b"); title.textContent = item.title || "تلاوة";
       const sub = document.createElement("small");
-      sub.textContent = playing ? "يُشغَّل الآن · " + (item.sub || "") : (item.sub || "");
+      const nm = String(item.sub || "").replace(/(^|[\s،·(])عبد(?=ال)/g, "$1عبد "); /* row 84: «عبد الباسط» with its space */
+      sub.textContent = playing ? "يُشغَّل الآن · " + nm : nm;
       b.append(title, sub);
       b.addEventListener("click", () => {
         const n = playerNow();
