@@ -78,6 +78,7 @@ with sync_playwright() as p:
         if not info[1]: bad(f"{tag} mushaf tap did not play {info}")
         if info[3] != "إيقاف": bad(f"{tag} mushaf listen button not «إيقاف» {info[3]}")
         pg.screenshot(path=f"{out}/mp-full-tap-{tag}.png")
+        pg.wait_for_timeout(600)
         lay = pg.evaluate("() => { const R = e => e && e.getClientRects().length ? e.getBoundingClientRect() : null; const b = R(document.getElementById('ayahBar')), t = R(document.getElementById('mxBot'));"
                           " const ic = document.querySelector('#ayahBar [data-ab=listen] svg'); return [b ? Math.round(b.bottom) : null, t ? Math.round(t.top) : null, ic ? ic.querySelectorAll('rect').length : -1]; }")
         res[f"{tag} bar layout"] = lay

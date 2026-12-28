@@ -3177,7 +3177,7 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
     if (on) showUI(false);
     /* row 98 (Dec 28, his ask «لما ادوس علي الايه الايه الي تشتغل»): the tap itself plays that ayah, and stops at its end */
     if (tools().ayahAction) { tools().ayahAction("listen", su, ay); paintListen(true); }
-    liftBar();
+    liftBar(); requestAnimationFrame(liftBar); setTimeout(liftBar, 350);
   }
   /* (coordinator's live check, Dec 28) the bar sits above the mushaf tools, the mini player and the tabs, never over them */
   function liftBar() {
@@ -3186,6 +3186,7 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
       if (r.height && getComputedStyle(el).display !== "none" && r.bottom > innerHeight - 6 && r.top < top) top = r.top; });
     bar.style.bottom = top < innerHeight - 1 ? Math.round(innerHeight - top + 8) + "px" : "";
   }
+  if (window.ResizeObserver && bot) new ResizeObserver(() => { if (!bar.hidden) liftBar(); }).observe(bot);
   const PAUSE_IC = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1"/><rect x="13.9" y="5" width="3.6" height="14" rx="1"/></svg>';
   let playIc = null;
   setTimeout(() => { if (window.sakinaApp && sakinaApp.onChange) sakinaApp.onChange(() => { if (bar && !bar.hidden) { const i = sakinaApp.info(); paintListen(!!(i && i.playing)); } }); }, 0);
