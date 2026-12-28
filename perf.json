@@ -1,0 +1,553 @@
+{
+ "lighthouse": {
+  "/": {
+   "median": {
+    "score": 76,
+    "lcp": 3454,
+    "tbt": 480,
+    "cls": 0.0,
+    "bootup": 512,
+    "mainthread": 6014
+   },
+   "runs": [
+    {
+     "score": 71,
+     "lcp": 3380,
+     "tbt": 810,
+     "cls": 0.022,
+     "lcp_el": "<h2 class=\"scene-title\">",
+     "bootup": 712,
+     "mainthread": 7548
+    },
+    {
+     "score": 77,
+     "lcp": 3456,
+     "tbt": 434,
+     "cls": 0.0,
+     "lcp_el": "<h2 class=\"scene-title\">",
+     "bootup": 428,
+     "mainthread": 6400
+    },
+    {
+     "score": 76,
+     "lcp": 3454,
+     "tbt": 480,
+     "cls": 0.0,
+     "lcp_el": "<h2 class=\"scene-title\">",
+     "bootup": 512,
+     "mainthread": 6014
+    },
+    {
+     "score": 77,
+     "lcp": 3455,
+     "tbt": 453,
+     "cls": 0.0,
+     "lcp_el": "<h2 class=\"scene-title\">",
+     "bootup": 482,
+     "mainthread": 5719
+    },
+    {
+     "score": 76,
+     "lcp": 3380,
+     "tbt": 486,
+     "cls": 0.022,
+     "lcp_el": "<h2 class=\"scene-title\">",
+     "bootup": 541,
+     "mainthread": 5947
+    }
+   ]
+  },
+  "/perf-v1.html": {
+   "median": {
+    "score": 84,
+    "lcp": 3454,
+    "tbt": 226,
+    "cls": 0.001,
+    "bootup": 530,
+    "mainthread": 6339
+   },
+   "runs": [
+    {
+     "score": 84,
+     "lcp": 3454,
+     "tbt": 200,
+     "cls": 0.0,
+     "lcp_el": "<h2 class=\"scene-title\">",
+     "bootup": 494,
+     "mainthread": 5946
+    },
+    {
+     "score": 84,
+     "lcp": 3455,
+     "tbt": 217,
+     "cls": 0.0,
+     "lcp_el": "<h2 class=\"scene-title\">",
+     "bootup": 563,
+     "mainthread": 6112
+    },
+    {
+     "score": 83,
+     "lcp": 3454,
+     "tbt": 234,
+     "cls": 0.001,
+     "lcp_el": "<h2 class=\"scene-title\">",
+     "bootup": 532,
+     "mainthread": 6339
+    },
+    {
+     "score": 83,
+     "lcp": 3453,
+     "tbt": 242,
+     "cls": 0.001,
+     "lcp_el": "<h2 class=\"scene-title\">",
+     "bootup": 494,
+     "mainthread": 6582
+    },
+    {
+     "score": 85,
+     "lcp": 3308,
+     "tbt": 226,
+     "cls": 0.023,
+     "lcp_el": "<h2 class=\"scene-title\">",
+     "bootup": 530,
+     "mainthread": 7047
+    }
+   ]
+  },
+  "/surahs/al-kahf/": {
+   "median": {
+    "score": 87,
+    "lcp": 3378,
+    "tbt": 152,
+    "cls": 0.017,
+    "bootup": 94,
+    "mainthread": 1972
+   },
+   "runs": [
+    {
+     "score": 87,
+     "lcp": 3378,
+     "tbt": 152,
+     "cls": 0.018,
+     "lcp_el": "<p>",
+     "bootup": 94,
+     "mainthread": 1942
+    },
+    {
+     "score": 87,
+     "lcp": 3379,
+     "tbt": 153,
+     "cls": 0.017,
+     "lcp_el": "<p>",
+     "bootup": 92,
+     "mainthread": 2039
+    },
+    {
+     "score": 87,
+     "lcp": 3378,
+     "tbt": 139,
+     "cls": 0.017,
+     "lcp_el": "<p>",
+     "bootup": 96,
+     "mainthread": 1972
+    }
+   ]
+  },
+  "/adhkar/morning/": {
+   "median": {
+    "score": 85,
+    "lcp": 3683,
+    "tbt": 14,
+    "cls": 0.059,
+    "bootup": 60,
+    "mainthread": 1188
+   },
+   "runs": [
+    {
+     "score": 85,
+     "lcp": 3682,
+     "tbt": 28,
+     "cls": 0.053,
+     "lcp_el": "<p>",
+     "bootup": 60,
+     "mainthread": 1336
+    },
+    {
+     "score": 85,
+     "lcp": 3686,
+     "tbt": 10,
+     "cls": 0.059,
+     "lcp_el": "<p>",
+     "bootup": 58,
+     "mainthread": 1152
+    },
+    {
+     "score": 85,
+     "lcp": 3683,
+     "tbt": 14,
+     "cls": 0.059,
+     "lcp_el": "<p>",
+     "bootup": 66,
+     "mainthread": 1188
+    }
+   ]
+  },
+  "/radio/": {
+   "median": {
+    "score": 93,
+    "lcp": 3003,
+    "tbt": 0,
+    "cls": 0,
+    "bootup": 18,
+    "mainthread": 757
+   },
+   "runs": [
+    {
+     "score": 93,
+     "lcp": 3003,
+     "tbt": 0,
+     "cls": 0,
+     "lcp_el": "<p>",
+     "bootup": 18,
+     "mainthread": 787
+    },
+    {
+     "score": 93,
+     "lcp": 3002,
+     "tbt": 0,
+     "cls": 0,
+     "lcp_el": "<p>",
+     "bootup": 19,
+     "mainthread": 754
+    },
+    {
+     "score": 93,
+     "lcp": 3003,
+     "tbt": 0,
+     "cls": 0,
+     "lcp_el": "<p>",
+     "bootup": 18,
+     "mainthread": 757
+    }
+   ]
+  }
+ },
+ "cls": {
+  "/ 390": {
+   "median": 0,
+   "runs": [
+    0,
+    0,
+    0
+   ],
+   "worst_sources": []
+  },
+  "/ramadan/ 390": {
+   "median": 0,
+   "runs": [
+    0,
+    0,
+    0
+   ],
+   "worst_sources": []
+  },
+  "/tasbih/ 390": {
+   "median": 0,
+   "runs": [
+    0,
+    0,
+    0
+   ],
+   "worst_sources": []
+  },
+  "/weekly-wird/ 390": {
+   "median": 0,
+   "runs": [
+    0,
+    0,
+    0
+   ],
+   "worst_sources": []
+  },
+  "/mushaf/ 390": {
+   "median": 0,
+   "runs": [
+    0,
+    0,
+    0
+   ],
+   "worst_sources": []
+  },
+  "/prayer-times/cairo/ 390": {
+   "median": 0,
+   "runs": [
+    0,
+    0,
+    0
+   ],
+   "worst_sources": []
+  },
+  "/adhkar/morning/ 390": {
+   "median": 0,
+   "runs": [
+    0,
+    0,
+    0
+   ],
+   "worst_sources": []
+  },
+  "/ 768": {
+   "median": 0,
+   "runs": [
+    0,
+    0,
+    0
+   ],
+   "worst_sources": []
+  },
+  "/ramadan/ 768": {
+   "median": 0,
+   "runs": [
+    0,
+    0,
+    0
+   ],
+   "worst_sources": []
+  },
+  "/tasbih/ 768": {
+   "median": 0,
+   "runs": [
+    0,
+    0,
+    0
+   ],
+   "worst_sources": []
+  },
+  "/weekly-wird/ 768": {
+   "median": 0,
+   "runs": [
+    0,
+    0,
+    0
+   ],
+   "worst_sources": []
+  },
+  "/mushaf/ 768": {
+   "median": 0,
+   "runs": [
+    0,
+    0,
+    0
+   ],
+   "worst_sources": []
+  },
+  "/prayer-times/cairo/ 768": {
+   "median": 0,
+   "runs": [
+    0,
+    0,
+    0
+   ],
+   "worst_sources": []
+  },
+  "/adhkar/morning/ 768": {
+   "median": 0,
+   "runs": [
+    0,
+    0,
+    0
+   ],
+   "worst_sources": []
+  },
+  "/ 1440": {
+   "median": 0.003,
+   "runs": [
+    0.003,
+    0.003,
+    0.002
+   ],
+   "worst_sources": [
+    [
+     0.001,
+     [
+      "#text 736>727 h47>47",
+      "radio-brand 878>873 h22>27"
+     ]
+    ],
+    [
+     0.002,
+     [
+      "tabs-top 9>11 h73>50",
+      "hd 25>14 h42>44",
+      "[object SVGAnimatedString] 22>9 h48>54"
+     ]
+    ]
+   ]
+  },
+  "/ramadan/ 1440": {
+   "median": 0,
+   "runs": [
+    0,
+    0,
+    0
+   ],
+   "worst_sources": []
+  },
+  "/tasbih/ 1440": {
+   "median": 0,
+   "runs": [
+    0,
+    0,
+    0
+   ],
+   "worst_sources": [
+    [
+     0,
+     [
+      "#text 669>653 h57>57",
+      "tb-dhikr 660>653 h44>57",
+      "tb-n 706>706 h52>52"
+     ]
+    ]
+   ]
+  },
+  "/weekly-wird/ 1440": {
+   "median": 0.002,
+   "runs": [
+    0.002,
+    0.002,
+    0.002
+   ],
+   "worst_sources": [
+    [
+     0.002,
+     [
+      "box 770>787 h130>113",
+      "#text 159>150 h49>49",
+      "P 728>744 h31>31"
+     ]
+    ]
+   ]
+  },
+  "/mushaf/ 1440": {
+   "median": 0.068,
+   "runs": [
+    0.068,
+    0,
+    0.068
+   ],
+   "worst_sources": [
+    [
+     0.068,
+     [
+      "mrFrame 464>421 h436>479",
+      "mrIndexBtn 346>346 h45>45",
+      "mrZoom 346>346 h45>45"
+     ]
+    ]
+   ]
+  },
+  "/prayer-times/cairo/ 1440": {
+   "median": 0.038,
+   "runs": [
+    0.038,
+    0.038,
+    0.038
+   ],
+   "worst_sources": [
+    [
+     0.001,
+     [
+      "#text 612>612 h50>50",
+      "#text 378>378 h15>15",
+      "#text 453>453 h25>25"
+     ]
+    ],
+    [
+     0.037,
+     [
+      "times 390>472 h255>281",
+      "prayerSummary 606>773 h63>63",
+      "box 813>0 h87>0"
+     ]
+    ]
+   ]
+  },
+  "/adhkar/morning/ 1440": {
+   "median": 0.047,
+   "runs": [
+    0.047,
+    0.047,
+    0.045
+   ],
+   "worst_sources": [
+    [
+     0.005,
+     [
+      "tabs-top 9>11 h73>50",
+      " 472>472 h32>32",
+      "hd 24>14 h44>44"
+     ]
+    ],
+    [
+     0.042,
+     [
+      "kursi 578>773 h310>127",
+      "muted 524>555 h24>24",
+      "ikhlas 872>0 h28>0"
+     ]
+    ]
+   ]
+  }
+ },
+ "bytes": {
+  "index.html": [
+   190006,
+   50032
+  ],
+  "ui-part2.css": [
+   578558,
+   128977
+  ],
+  "app-core.js": [
+   346004,
+   105156
+  ],
+  "app.bundle.css": [
+   130730,
+   26475
+  ],
+  "seo.bundle.css": [
+   110644,
+   21940
+  ],
+  "styles.css": [
+   64637,
+   14225
+  ],
+  "app-feel.css": [
+   32450,
+   8251
+  ],
+  "home-hub.js": [
+   57277,
+   19165
+  ],
+  "scene-alive.js": [
+   84408,
+   28917
+  ],
+  "ui-refresh.js": [
+   76682,
+   23339
+  ],
+  "seo-core.js": [
+   99501,
+   30775
+  ],
+  "data.js": [
+   21521,
+   6420
+  ]
+ }
+}
