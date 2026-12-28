@@ -946,8 +946,17 @@
       play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l11.5-7z"/></svg>',
       copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
       img: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>',
-      mark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg>'
+      mark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg>',
+      pause: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
+      book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 5.5v14c-2.5-1.5-5.5-1.5-8 0zM20 5.5C17.5 4 14.5 4 12 5.5v14c2.5-1.5 5.5-1.5 8 0z"/></svg>'
     };
+    /* row 98 (Dec 28): the tap plays the ayah; the sheet's first button stops it or plays it again */
+    const listening = () => !!(window.sakinaSurahListen && window.sakinaSurahListen.playing());
+    const paintPlay = on => { const b = shareBar && shareBar.querySelector('[data-as="play"]'); if (!b) return;
+      b.innerHTML = (on ? IC.pause : IC.play) + "<span>" + (on ? L("إيقاف", "Stop") : L("استمع للآية", "Listen to the ayah")) + "</span>"; };
+    setInterval(() => { if (shareBar && !shareBar.hidden) { const b = shareBar.querySelector('[data-as="play"] span'), on = listening();
+      if (b && (b.textContent === L("إيقاف", "Stop")) !== on) paintPlay(on); } }, 800);
+    const playAyah = a => { if (!window.sakinaSurahListen) return false; window.sakinaSurahListen.start(a, false, true); paintPlay(true); return true; };
     const marks = () => { try { return JSON.parse(localStorage.getItem("sakina:ayahMarks") || "[]"); } catch (e) { return []; } };
     const tafsirMem = {};
     let sheetAudio = null;
@@ -959,16 +968,19 @@
           '<button type="button" data-as="play">' + IC.play + '<span>' + L("استمع للآية", "Listen to the ayah") + '</span></button>' +
           '<button type="button" data-as="copy">' + IC.copy + '<span>' + L("نسخ", "Copy") + '</span></button>' +
           '<button type="button" class="ayah-share-btn" data-as="share">' + IC.img + '<span>' + L("صورة للمشاركة", "Share image") + '</span></button>' +
-          '<button type="button" data-as="mark" aria-pressed="false">' + IC.mark + '<span>' + L("علامة", "Bookmark") + '</span></button></div>' +
+          '<button type="button" data-as="mark" aria-pressed="false">' + IC.mark + '<span>' + L("علامة", "Bookmark") + '</span></button>' +
+          (EN ? "" : '<button type="button" data-as="tafsir" aria-expanded="false">' + IC.book + '<span>التفسير</span></button>') + '</div>' +
           (EN ? "" : '<p class="as-tafsir" hidden></p>');
         box.appendChild(shareBar);
         shareBar.addEventListener("click", e => {
           const b = e.target.closest("[data-as]"); if (!b || !selected) return;
           const a = +selected.id.replace("ayah-", ""), act = b.dataset.as;
           if (window.sakinaTrack) window.sakinaTrack("ayah_sheet", { action: act, surah: surahNum, ayah: a });
+          if (act === "tafsir") { const tf = shareBar.querySelector(".as-tafsir"); const open = b.getAttribute("aria-expanded") !== "true";
+            b.setAttribute("aria-expanded", String(open)); shareBar.classList.toggle("taf-open", open); if (open) paintTafsir(a); else if (tf) tf.hidden = true; return; }
           if (act === "play") {
-            /* Dec 24: the whole surah from this ayah, marked as it is recited (surah-listen.js). */
-            if (window.sakinaSurahListen) { window.sakinaSurahListen.start(a, false, true); selected.classList.remove("is-on"); selected = null; paintShareBar(); return; }
+            if (listening()) { window.sakinaSurahListen.stop(); paintPlay(false); return; }
+            if (playAyah(a)) return;
             b.disabled = true;
             fetch("https://api.alquran.cloud/v1/ayah/" + surahNum + ":" + a + "/ar.alafasy").then(r => r.json()).then(d => {
               const url = d && d.data && d.data.audio; if (!url) throw Error("audio");
@@ -1011,7 +1023,12 @@
       shareBar.querySelector(".ayah-share-ref").textContent = L("الآية ", "Ayah ") + ard(a);
       const mk = shareBar.querySelector('[data-as="mark"]');
       mk.setAttribute("aria-pressed", String(marks().some(m => m.k === surahNum + ":" + a)));
-      const tf = shareBar.querySelector(".as-tafsir");
+      const tb = shareBar.querySelector('[data-as="tafsir"]'); if (tb) tb.setAttribute("aria-expanded", "false");
+      shareBar.classList.remove("taf-open"); const tf0 = shareBar.querySelector(".as-tafsir"); if (tf0) tf0.hidden = true;
+      paintPlay(listening());
+    };
+    const paintTafsir = a => {
+      const tf = shareBar && shareBar.querySelector(".as-tafsir");
       if (tf) {
         const show = t => { if (+selected.id.replace("ayah-", "") !== a) return; tf.hidden = !t; tf.innerHTML = ""; if (!t) return;
           tf.appendChild(document.createTextNode(t)); const sm = document.createElement("small"); sm.textContent = "التفسير الميسّر · مجمع الملك فهد"; tf.appendChild(sm); };
@@ -1063,6 +1080,9 @@
       const on = !a.classList.contains("is-on");
       mark(on ? a : null); selected = on ? a : null; paintShareBar();
       if (!on) a.classList.remove("is-on");
+      if (on) playAyah(+a.id.replace("ayah-", "")); else if (window.sakinaSurahListen) { window.sakinaSurahListen.stop(); }
+      if (on && shareBar && !shareBar.hidden) requestAnimationFrame(() => { const r = a.getBoundingClientRect(), t = shareBar.getBoundingClientRect().top;
+        if (r.bottom > t - 8) scrollBy({ top: Math.min(r.top - 96, r.bottom - t + 24), behavior: smooth() }); });
       try { history.replaceState(null, "", on ? "#" + a.id : "#text"); } catch (err) {}
     });
     fromHash();
