@@ -790,6 +790,7 @@
       };
       sl.addEventListener("click", () => {
         const open = !sheet.classList.contains("sk-sleep-open");
+        if (open && sheet.classList.contains("sk-more-open") && typeof setMore === "function") setMore(false);
         sheet.classList.toggle("sk-sleep-open", open);
         sl.setAttribute("aria-expanded", String(open));
       });
@@ -807,27 +808,54 @@
        save offline, display), so photo, names, progress, controls and the timer fit one screen */
     const more = pill("sk-more", SK_IC.more, "المزيد");
     more.setAttribute("aria-expanded", "false");
-    more.addEventListener("click", () => {
-      const open = !sheet.classList.contains("sk-more-open");
+    /* row 81 (Dec 28, review on a 390x669 phone): «المزيد» opened a second row under the tools, off the bottom of a short
+       screen. Its tools now open in their own small sheet over the bottom of the player; photo and controls stay put. */
+    const morePanel = document.createElement("div");
+    morePanel.className = "sk-panel sk-more-panel"; morePanel.id = "skMorePanel"; morePanel.setAttribute("role", "group"); morePanel.setAttribute("aria-label", "المزيد");
+    morePanel.innerHTML = '<div class="sk-panel-h"><b>المزيد</b><button type="button" class="sk-panel-x" aria-label="إغلاق">' + SK_IC.close + '</button></div><div class="sk-panel-b"></div>';
+    more.setAttribute("aria-controls", morePanel.id);
+    const setMore = open => {
+      const box = morePanel.querySelector(".sk-panel-b");
+      if (open) [...bar.querySelectorAll(SECOND)].forEach(e => box.appendChild(e));
+      else [...box.children].forEach(e => bar.insertBefore(e, more));
       sheet.classList.toggle("sk-more-open", open); more.setAttribute("aria-expanded", String(open));
-      more.querySelector(".sk-pill-t").textContent = open ? "أقل" : "المزيد";
-    });
+      more.querySelector(".sk-pill-t").textContent = "المزيد";
+      if (open) { sheet.classList.remove("sk-sleep-open"); const sl = bar.querySelector(".sk-sleep"); if (sl) sl.setAttribute("aria-expanded", "false"); }
+    };
+    more.addEventListener("click", () => setMore(!sheet.classList.contains("sk-more-open")));
+    morePanel.querySelector(".sk-panel-x").addEventListener("click", () => { setMore(false); more.focus(); });
+    /* a tool chosen from the small sheet closes it */
+    morePanel.addEventListener("click", e => { if (e.target.closest(".sk-panel-b button")) setTimeout(() => setMore(false), 200); });
     const brk = document.createElement("i"); brk.className = "sk-brk"; brk.setAttribute("aria-hidden", "true");
     bar.appendChild(more); bar.appendChild(brk);
     const SECOND = "#shTextBtn,.sh-memo,.sh-off,#shStageBtn";
     const syncMore = () => {
-      const n = [...bar.querySelectorAll(SECOND)].filter(e => !e.hidden && e.parentNode === bar).length;
+      const n = [...bar.querySelectorAll(SECOND), ...morePanel.querySelectorAll(SECOND)].filter(e => !e.hidden).length;
       if (more.hidden !== !n) more.hidden = !n;
-      if (!n && sheet.classList.contains("sk-more-open")) { sheet.classList.remove("sk-more-open"); more.setAttribute("aria-expanded", "false"); more.querySelector(".sk-pill-t").textContent = "المزيد"; }
+      if (!n && sheet.classList.contains("sk-more-open")) setMore(false);
     };
     new MutationObserver(syncMore).observe(bar, { childList:true, subtree:true, attributes:true, attributeFilter:["hidden"] });
+    new MutationObserver(syncMore).observe(morePanel, { childList:true, subtree:true, attributes:true, attributeFilter:["hidden"] });
     syncMore();
+    sheet.appendChild(morePanel);
 
     ctrl.insertAdjacentElement("afterend", bar);
     const quick = sheet.querySelector(".sleep-quick");
     if (quick) {
       bar.insertAdjacentElement("afterend", quick);
       if (!quick.id) quick.id = "skSleepPanel";
+      /* row 81: the timer opens in the same kind of small sheet as «المزيد», over the bottom of the player */
+      quick.classList.add("sk-panel");
+      if (!quick.querySelector(".sk-panel-h")) {
+        quick.insertAdjacentHTML("afterbegin", '<div class="sk-panel-h"><b>مؤقت النوم</b><button type="button" class="sk-panel-x" aria-label="إغلاق">' + SK_IC.close + '</button></div>');
+        quick.querySelector(".sk-panel-x").addEventListener("click", e => { e.stopPropagation(); sheet.classList.remove("sk-sleep-open"); const s2 = bar.querySelector(".sk-sleep"); if (s2) { s2.setAttribute("aria-expanded", "false"); s2.focus(); } });
+      }
+      sheet.addEventListener("click", e => {
+        if (!sheet.classList.contains("sk-sleep-open") && !sheet.classList.contains("sk-more-open")) return;
+        if (e.target.closest(".sk-panel, .sk-sleep, .sk-more")) return;
+        if (sheet.classList.contains("sk-more-open")) setMore(false);
+        if (sheet.classList.contains("sk-sleep-open")) { sheet.classList.remove("sk-sleep-open"); const s2 = bar.querySelector(".sk-sleep"); if (s2) s2.setAttribute("aria-expanded", "false"); }
+      });
       const sl = bar.querySelector(".sk-sleep");
       if (sl) {
         sl.setAttribute("aria-controls", quick.id);

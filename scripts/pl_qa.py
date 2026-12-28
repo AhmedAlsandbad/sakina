@@ -9,14 +9,14 @@ B = open("scripts/b_qa.py").read()
 SEED = B.split('SEED = """')[1].split('"""')[0]
 CLOCK = B.split('CLOCK = """')[1].split('"""')[0]
 A = ["--autoplay-policy=no-user-gesture-required"]
-FATIHA = {"kind": "file", "key": "q:husary:1", "title": "سورة الفاتحة", "sub": "محمود خليل الحصري", "eyebrow": "حفص عن عاصم", "url": "https://server13.mp3quran.net/husr/001.mp3"}
+FATIHA = {"kind": "file", "key": "q:basit:4", "title": "سورة النساء", "sub": "عبدالباسط عبدالصمد", "eyebrow": "حفص عن عاصم", "url": "https://server7.mp3quran.net/basit/004.mp3", "rec": 51}
 M = r"""() => { const R = e => { if (!e || !e.getClientRects().length) return null; const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)]; };
   const q = s => document.querySelector(s), sh = q('#sheet');
   return { vh: innerHeight, scroll: sh ? Math.round(sh.scrollTop) : 0, sheetH: sh ? Math.round(sh.scrollHeight) : 0,
     art: R(q('#sheet .sheet-art')), title: R(q('#shTitle')), ctrl: R(q('#sheet .ctrl')), play: R(q('#shPlay')), acts: R(q('#sheet .sk-actions')),
     pills: [...document.querySelectorAll('#sheet .sk-actions .sk-pill')].filter(b => !b.hidden && b.getClientRects().length).map(b => [b.className.replace('sk-pill ', '').split(' ')[0], (b.querySelector('.sk-pill-t') || b).textContent.trim(), R(b)]),
     quick: R(q('#sheet .sleep-quick')), quickOn: sh && sh.classList.contains('sk-sleep-open'), moreOn: sh && sh.classList.contains('sk-more-open'),
-    fav: R(q('#shFav')), share: R(q('#sheet .sk-share')), close: R(q('#sheetClose')), favSvg: R(q('#shFav svg')), shareSvg: R(q('#sheet .sk-share svg')), closeSvg: R(q('#sheetClose svg')),
+    fav: R(q('#shFav')), share: R(q('#sheet .sk-share')), close: R(q('#sheetClose')), favSvg: R(q('#shFav svg')), shareSvg: R(q('#sheet .sk-share svg')), closeSvg: R(q('#sheetClose > svg')),
     live: q('#liveBadge') ? [q('#liveBadge').hidden, q('#liveBadge').textContent] : null, kind: sh && sh.dataset.kind,
     mosque: !!q('#sheet .sk-scene'), extras: [...document.querySelectorAll('#sheet #shTextBtn, #sheet .sh-memo, #sheet .sh-off, #sheet #shStageBtn')].filter(e => !e.hidden).map(e => [e.textContent.trim().slice(0, 20), R(e)]) } }"""
 res = {"_bad": []}
@@ -36,6 +36,7 @@ with sync_playwright() as p:
             for k in ("fav", "share", "close"):
                 if not r[k]: bad(f"{tag} {k} missing")
             if r["fav"] and r["share"] and abs((r["fav"][2] - r["fav"][0]) - (r["share"][2] - r["share"][0])) > 2: bad(f"{tag} heart {r['fav']} vs share {r['share']}")
+            if r["closeSvg"] and r["share"] and abs((r["closeSvg"][2] - r["closeSvg"][0]) - (r["share"][2] - r["share"][0])) > 2: bad(f"{tag} close {r['closeSvg']} vs share {r['share']}")
             if r["favSvg"] and r["shareSvg"] and abs((r["favSvg"][2] - r["favSvg"][0]) - (r["shareSvg"][2] - r["shareSvg"][0])) > 2: bad(f"{tag} heart icon {r['favSvg']} vs share icon {r['shareSvg']}")
             # timer
             t = pg.locator("#sheet .sk-sleep"); t.click(); pg.wait_for_timeout(700)
@@ -55,8 +56,8 @@ with sync_playwright() as p:
             # radio: loading then playing
             pg.evaluate("() => { const s = document.getElementById('sheetClose'); s && s.click(); }"); pg.wait_for_timeout(600)
             pg.route("**/*", lambda route: route.abort() if route.request.resource_type == "media" and "hang" in route.request.url else route.continue_())
-            st = pg.locator("button[aria-label^='تشغيل مصر']").first
-            st.click(timeout=5000); pg.wait_for_timeout(300)
+            pg.evaluate("() => { const b = [...document.querySelectorAll('button')].find(x => /^تشغيل مصر/.test(x.getAttribute('aria-label') || '') || /^تشغيل مصر/.test(x.textContent.trim())); if (b) { b.scrollIntoView(); b.click(); } else throw Error('no station'); }")
+            pg.wait_for_timeout(300)
             pg.evaluate("() => sakinaApp.openSheet()"); pg.wait_for_timeout(250)
             r4 = pg.evaluate(M); res[tag + " radio loading"] = r4; pg.screenshot(path=f"{out}/pl-{tag}-radio-loading.png")
             info = pg.evaluate("() => sakinaApp.info().state")

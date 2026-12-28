@@ -120,6 +120,14 @@ with sync_playwright() as p:
         res[f"{tag} ribbon link lands"] = st3; print(tag, "lands", st3)
         if not (st3[0] and st3[1] and st3[3] == 296): bad(f"{tag} ribbon link did not land {st3}")
         pg.screenshot(path=f"{out}/mp-land-{tag}.png")
+        # fresh page, first play: the bar moves above the mini player once it appears, and the ayah stays clear of the bar
+        pg.locator('#qReading .ayahPolygon[surah="18"][ayah="25"]').first.click(force=True); pg.wait_for_timeout(7000)
+        fr = pg.evaluate("() => { const R = e => e && e.getClientRects().length ? e.getBoundingClientRect() : null; const b = R(document.getElementById('ayahBar')), d = R(document.getElementById('dock')),"
+                         " a = R(document.querySelector('#qReading .ayahPolygon[surah=\"18\"][ayah=\"25\"]')); return [b && Math.round(b.top), b && Math.round(b.bottom), d && Math.round(d.top), a && Math.round(a.bottom), a && Math.round(a.top)]; }")
+        res[f"{tag} first play bar"] = fr; print(tag, "first play", fr)
+        if fr[1] is not None and fr[2] is not None and fr[1] > fr[2] + 1: bad(f"{tag} first play: bar over the mini player {fr}")
+        if fr[0] is not None and fr[3] is not None and fr[3] > fr[0] + 4 and fr[4] > 90: bad(f"{tag} first play: bar covers the tapped ayah {fr}")
+        pg.screenshot(path=f"{out}/mp-first-{tag}.png")
         c.close()
     b.close()
 json.dump(res, open(out + "/mp.json", "w"), ensure_ascii=False, indent=1)

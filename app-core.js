@@ -3179,7 +3179,7 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
     if (on) showUI(false);
     /* row 98 (Dec 28, his ask «لما ادوس علي الايه الايه الي تشتغل»): the tap itself plays that ayah, and stops at its end */
     if (tools().ayahAction) { tools().ayahAction("listen", su, ay); paintListen(true); }
-    liftBar(); requestAnimationFrame(liftBar); setTimeout(liftBar, 350);
+    liftBar(); requestAnimationFrame(liftBar); setTimeout(() => { liftBar(); clearAyah(); }, 350); setTimeout(() => { liftBar(); clearAyah(); }, 1500);
   }
   /* (coordinator's live check, Dec 28) the bar sits above the mushaf tools, the mini player and the tabs, never over them */
   function liftBar() {
@@ -3189,6 +3189,14 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
     bar.style.bottom = top < innerHeight - 1 ? Math.round(innerHeight - top + 8) + "px" : "";
   }
   if (window.ResizeObserver && bot) new ResizeObserver(() => { if (!bar.hidden) liftBar(); }).observe(bot);
+  /* (coordinator's live check, Dec 28) the mini player appears in the dock a moment after the first play: follow it, and
+     keep the tapped ayah clear of the bar by scrolling the page a little (normal view only; full screen keeps the page still) */
+  { const dk = document.getElementById("dock"); if (window.ResizeObserver && dk) new ResizeObserver(() => { if (!bar.hidden) { liftBar(); clearAyah(); } }).observe(dk); }
+  function clearAyah() {
+    if (on || !sel || !sel.shape || bar.hidden) return;
+    const r = sel.shape.getBoundingClientRect(), t = bar.getBoundingClientRect().top;
+    if (r.bottom > t - 8 && r.top > 80) scrollBy({ top: Math.min(r.bottom - t + 16, r.top - 80), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
   const PAUSE_IC = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1"/><rect x="13.9" y="5" width="3.6" height="14" rx="1"/></svg>';
   let playIc = null;
   setTimeout(() => { if (window.sakinaApp && sakinaApp.onChange) sakinaApp.onChange(() => { if (bar && !bar.hidden) { const i = sakinaApp.info(); paintListen(!!(i && i.playing)); } }); }, 0);
