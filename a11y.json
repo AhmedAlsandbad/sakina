@@ -1,0 +1,265 @@
+{
+ "_bad": [],
+ "light / axe": [],
+ "light / live": [],
+ "light /surahs/al-kahf/ axe": [],
+ "light /surahs/al-kahf/ live": [],
+ "light /ramadan/ axe": [],
+ "light /ramadan/ live": [],
+ "light /prayer-times/cairo/ axe": [],
+ "light /prayer-times/cairo/ live": [],
+ "dark / axe": [],
+ "dark / live": [],
+ "dark /surahs/al-kahf/ axe": [],
+ "dark /surahs/al-kahf/ live": [],
+ "dark /ramadan/ axe": [],
+ "dark /ramadan/ live": [],
+ "dark /prayer-times/cairo/ axe": [],
+ "dark /prayer-times/cairo/ live": [],
+ "player tab": [
+  [
+   "sk-share",
+   true,
+   "مشاركة ما يُشغَّل الآن",
+   "solid color(srgb 0.109804 "
+  ],
+  [
+   "shFav",
+   true,
+   "إضافة سورة النساء إلى المفضلة",
+   "solid none"
+  ],
+  [
+   "seekBar",
+   true,
+   "موضع التلاوة",
+   "solid none"
+  ],
+  [
+   "tDur",
+   true,
+   "١:٢٨:٠٣",
+   "solid none"
+  ],
+  [
+   "shPrev",
+   true,
+   "السابق",
+   "solid none"
+  ],
+  [
+   "shBack",
+   true,
+   "رجوع ١٥ ثانية",
+   "solid none"
+  ],
+  [
+   "shPlay",
+   true,
+   "إيقاف",
+   "solid color(srgb 0.878431 "
+  ],
+  [
+   "shFwd",
+   true,
+   "تقديم ١٥ ثانية",
+   "solid none"
+  ],
+  [
+   "shNext",
+   true,
+   "التالي",
+   "solid none"
+  ],
+  [
+   "sk-pill sk-sleep",
+   true,
+   "المؤقت، مؤقت النوم",
+   "solid none"
+  ],
+  [
+   "shRepeat",
+   true,
+   "تكرار السورة",
+   "solid none"
+  ],
+  [
+   "sk-pill sk-speed",
+   true,
+   "سرعة التلاوة ١×، اضغط للتغيير",
+   "solid none"
+  ],
+  [
+   "sk-pill sk-more",
+   true,
+   "المزيد",
+   "solid none"
+  ],
+  [
+   "vol",
+   true,
+   "",
+   "solid none"
+  ],
+  [
+   "sheetClose",
+   true,
+   "إغلاق المشغل",
+   "none none"
+  ],
+  [
+   "sk-share",
+   true,
+   "مشاركة ما يُشغَّل الآن",
+   "solid color(srgb 0.109804 "
+  ],
+  [
+   "shFav",
+   true,
+   "إضافة سورة النساء إلى المفضلة",
+   "solid none"
+  ],
+  [
+   "seekBar",
+   true,
+   "موضع التلاوة",
+   "solid none"
+  ],
+  [
+   "tDur",
+   true,
+   "١:٢٨:٠٣",
+   "solid none"
+  ],
+  [
+   "shPrev",
+   true,
+   "السابق",
+   "solid none"
+  ],
+  [
+   "shBack",
+   true,
+   "رجوع ١٥ ثانية",
+   "solid none"
+  ],
+  [
+   "shPlay",
+   true,
+   "إيقاف",
+   "solid color(srgb 0.878431 "
+  ],
+  [
+   "shFwd",
+   true,
+   "تقديم ١٥ ثانية",
+   "solid none"
+  ],
+  [
+   "shNext",
+   true,
+   "التالي",
+   "solid none"
+  ],
+  [
+   "sk-pill sk-sleep",
+   true,
+   "المؤقت، مؤقت النوم",
+   "solid none"
+  ],
+  [
+   "shRepeat",
+   true,
+   "تكرار السورة",
+   "solid none"
+  ],
+  [
+   "sk-pill sk-speed",
+   true,
+   "سرعة التلاوة ١×، اضغط للتغيير",
+   "solid none"
+  ],
+  [
+   "sk-pill sk-more",
+   true,
+   "المزيد",
+   "solid none"
+  ],
+  [
+   "vol",
+   true,
+   "",
+   "solid none"
+  ],
+  [
+   "sheetClose",
+   true,
+   "إغلاق المشغل",
+   "none none"
+  ],
+  [
+   "sk-share",
+   true,
+   "مشاركة ما يُشغَّل الآن",
+   "solid color(srgb 0.109804 "
+  ],
+  [
+   "shFav",
+   true,
+   "إضافة سورة النساء إلى المفضلة",
+   "solid none"
+  ],
+  [
+   "seekBar",
+   true,
+   "موضع التلاوة",
+   "solid none"
+  ],
+  [
+   "tDur",
+   true,
+   "١:٢٨:٠٣",
+   "solid none"
+  ],
+  [
+   "shPrev",
+   true,
+   "السابق",
+   "solid none"
+  ],
+  [
+   "shBack",
+   true,
+   "رجوع ١٥ ثانية",
+   "solid none"
+  ],
+  [
+   "shPlay",
+   true,
+   "إيقاف",
+   "solid color(srgb 0.878431 "
+  ],
+  [
+   "shFwd",
+   true,
+   "تقديم ١٥ ثانية",
+   "solid none"
+  ],
+  [
+   "shNext",
+   true,
+   "التالي",
+   "solid none"
+  ],
+  [
+   "sk-pill sk-sleep",
+   true,
+   "المؤقت، مؤقت النوم",
+   "solid none"
+  ]
+ ],
+ "player esc": [
+  true,
+  ""
+ ]
+}
