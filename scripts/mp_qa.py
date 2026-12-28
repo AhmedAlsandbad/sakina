@@ -44,6 +44,10 @@ with sync_playwright() as p:
                     if got[0] != "ayah-%d" % a: bad(f"{tag} {slug}:{a} heard {got[0]!r}")
                     if got[3] and got[4] == -1: bad(f"{tag} {slug}:{a} sheet covers the ayah")
                     if got[5] is False: bad(f"{tag} {slug}:{a} tafsir open without asking")
+                    vis = pg.evaluate("() => { const d = document.getElementById('dock') || document.querySelector('.dock'); const top = d && getComputedStyle(d).display !== 'none' ? d.getBoundingClientRect().top : innerHeight;"
+                                      " return [...document.querySelectorAll('.ayah-share-bar [data-as]')].map(b => { const r = b.getBoundingClientRect(); return [b.dataset.as, Math.round(r.bottom) <= Math.round(top) + 1]; }); }")
+                    res[f"{tag} read {slug}:{a} buttons"] = vis
+                    if not all(v for _, v in vis): bad(f"{tag} {slug}:{a} a sheet button sits under the bottom bar {vis}")
                     pg.screenshot(path=f"{out}/mp-read-{tag}-{slug}-{a}.png")
                     el.click(); pg.wait_for_timeout(600)
                     if pg.evaluate("() => !!(window.sakinaSurahListen && sakinaSurahListen.playing())"): bad(f"{tag} {slug}:{a} second tap did not stop")
@@ -58,9 +62,9 @@ with sync_playwright() as p:
         fsb = pg.locator("#mxFs, button:has-text('ملء الشاشة')").first
         try: fsb.click(timeout=4000); pg.wait_for_timeout(1500)
         except Exception as e: bad(f"{tag} no full screen button")
-        st2 = pg.evaluate("() => { const q = document.querySelector('#qReading .ayahPolygon[surah=\"18\"][ayah=\"21\"]'); return [!!q, q && q.classList.contains('is-stop'), document.documentElement.classList.contains('read-focus')]; }")
+        st2 = pg.evaluate("() => { const q = document.querySelector('#qReading .ayahPolygon[surah=\"18\"][ayah=\"21\"]'); const sh = q && q.closest('.mushaf-sheet'); return [!!q, q && q.classList.contains('is-stop'), document.documentElement.classList.contains('read-focus'), sh ? getComputedStyle(sh, '::after').display : '']; }")
         res[f"{tag} full ribbon"] = st2; print(tag, "full ribbon", st2)
-        if not (st2[0] and st2[1] and st2[2]): bad(f"{tag} ribbon missing in full screen {st2}")
+        if not (st2[0] and st2[1] and st2[2] and st2[3] not in ("none", "")): bad(f"{tag} ribbon missing in full screen {st2}")
         pg.screenshot(path=f"{out}/mp-full-{tag}.png")
         # tap ayah 22: plays that ayah
         pg.locator('#qReading .ayahPolygon[surah="18"][ayah="22"]').first.click(force=True); pg.wait_for_timeout(500)

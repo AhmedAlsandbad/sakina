@@ -966,10 +966,10 @@
         shareBar = document.createElement("div"); shareBar.className = "ayah-share-bar ayah-sheet"; shareBar.hidden = true;
         shareBar.innerHTML = '<span class="ayah-share-ref" role="status"></span><div class="as-acts">' +
           '<button type="button" data-as="play">' + IC.play + '<span>' + L("استمع للآية", "Listen to the ayah") + '</span></button>' +
-          '<button type="button" data-as="copy">' + IC.copy + '<span>' + L("نسخ", "Copy") + '</span></button>' +
-          '<button type="button" class="ayah-share-btn" data-as="share">' + IC.img + '<span>' + L("صورة للمشاركة", "Share image") + '</span></button>' +
+          (EN ? "" : '<button type="button" data-as="tafsir" aria-expanded="false">' + IC.book + '<span>التفسير</span></button>') +
           '<button type="button" data-as="mark" aria-pressed="false">' + IC.mark + '<span>' + L("علامة", "Bookmark") + '</span></button>' +
-          (EN ? "" : '<button type="button" data-as="tafsir" aria-expanded="false">' + IC.book + '<span>التفسير</span></button>') + '</div>' +
+          '<button type="button" data-as="copy">' + IC.copy + '<span>' + L("نسخ", "Copy") + '</span></button>' +
+          '<button type="button" class="ayah-share-btn" data-as="share">' + IC.img + '<span>' + L("صورة", "Image") + '</span></button></div>' +
           (EN ? "" : '<p class="as-tafsir" hidden></p>');
         box.appendChild(shareBar);
         shareBar.addEventListener("click", e => {
