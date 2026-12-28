@@ -64,6 +64,7 @@ def build():
         out = []; pos = 0
         for m in re.finditer(r"(<script(?![^>]*\bsrc=)[^>]*>)(.*?)(</script>)", s, re.S): out += [fix(s[pos:m.start()]), m[1], js(m[2]), m[3]]; pos = m.end()
         out.append(fix(s[pos:])); s = "".join(out)
+        s = re.sub(r"<html([^>]*?)>", lambda m: "<html" + (re.sub(r'class="', 'class="wp-' + name + " ", m[1]) if 'class="' in m[1] else m[1] + ' class="wp-' + name + '"') + ">", s, count=1)
         s = s.replace("<head>", '<head><meta name="robots" content="noindex,nofollow">' + SHIM.replace("@PATH@", "/" + src.replace("index.html", "")), 1)
         s = s.replace("</head>", '<link rel="stylesheet" href="world.css"></head>', 1).replace("</body>", f'<script src="world.js" data-page="{name}" defer></script></body>', 1)
         (OUT / f"{name}.html").write_text(s)

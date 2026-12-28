@@ -22,7 +22,7 @@ const Scenes = {
   /* الأذكار: a quiet room by a window. The view outside is the hour of the chosen adhkar */
   adhkar(w, H) {
     const W = wide(w), ww = W ? 640 : Math.min(w - 76, 420), x0 = (w - ww) / 2, x1 = x0 + ww, yt = W ? 88 : 76, yb = W ? 470 : 452, ys = yt + (W ? 190 : 156), hz = yb - 84, vh = yb - yt;
-    this.host.parentNode.style.setProperty("--hero", yb + "px"); this.host.parentNode.style.setProperty("--ww", ww + "px"); this.arc = { x0: ww * .84, x1: ww * .16, y: hz - yt - 4, h: (hz - yt) * .52 };
+    this.host.parentNode.style.setProperty("--hero", yb + "px"); this.host.parentNode.style.setProperty("--ww", ww + "px"); this.arc = { x0: ww * .84, x1: ww * .16, y: hz - yt - 4, h: (hz - yt) * .2 };
     const a = Draw.arch(x0, x1, yt, ys, yb), o = 11, ab = Draw.arch(x0 - o, x1 + o, yt - o * 1.25, ys, yb), out = Draw.arch(x0 - 24, x1 + 24, yt - 29, ys, yb);
     const hy = hz - yt, far = wave(ww, x => hy + 6 - 18 * Math.exp(-(((x - ww * .3) / (ww * .3)) ** 2)) + 2 * Math.sin(x / 31), vh), near = wave(ww, x => hy + 36 + 5 * Math.sin(x / ww * 5 + 1), vh);
     const beads = []; for (let i = 0; i < 25; i++) { const t = i / 24, bx = x1 - 66 + Math.sin(t * Math.PI) * 26 * (t < .5 ? -1 : -1) + (t - .5) * 34, by = yb + 24 + Math.sin(t * Math.PI) * 92; beads.push([bx, by]); }
@@ -51,7 +51,7 @@ const Scenes = {
   },
   /* الرقية: a garden with a stream that runs the whole length of the page and turns between its parts */
   ruqyah(w, H) {
-    const W = wide(w), hh = W ? 560 : 520, hz = W ? 268 : 250; this.host.parentNode.style.setProperty("--hero", hh + "px"); this.arc = { x0: w * .47, x1: w * .09, y: hz - 8, h: hz - 8 - 128 };
+    const W = wide(w), hh = W ? 560 : 520, hz = W ? 268 : 250; this.host.parentNode.style.setProperty("--hero", hh + "px"); this.arc = { x0: w * .47, x1: w * .09, y: hz - 6, h: 62 };
     const far = wave(w, x => hz + 2 - 20 * Math.sin(x / w * 3 + .4), hh), mid = wave(w, x => hz + 34 - 9 * Math.sin(x / w * 5 + 2), hh), near = wave(w, x => hz + 78 + 8 * Math.sin(x / w * 4 + .6), hh);
     const bends = $$(".bend", this.host.parentNode).map(b => b.offsetTop + b.offsetHeight / 2), side = i => i % 2 ? w - 9 : 9, sw = W ? 54 : 34;
     /* the stream comes from the far hill, widens to the foreground, then follows the page */

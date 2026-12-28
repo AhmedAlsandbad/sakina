@@ -211,5 +211,5 @@ details.more>summary{list-style:none;cursor:pointer;min-height:44px;display:flex
 .k-lamp.nudge{animation:nudge 2.6s var(--soft)}@keyframes nudge{0%{rotate:0deg}18%{rotate:calc(var(--nd,1)*5deg)}42%{rotate:calc(var(--nd,1)*-3.4deg)}66%{rotate:calc(var(--nd,1)*1.8deg)}100%{rotate:0deg}}
 /* the words over a sky keep their light: the same soft shade as the home scene, stronger where the title stands */
 .world .k-sky::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,12,28,.5),rgba(8,12,28,.42) 44%,transparent 82%)}#v-reader .k-sky::after{background:linear-gradient(rgba(8,12,28,.4),transparent 26%)}
-[data-theme="dark"] .rm-light{opacity:.3}
+[data-theme="dark"] .rm-light{opacity:calc(var(--warm)*.12)}
 [data-theme="light"] #v-ruqyah .stn h3{color:#6a470b}[data-theme="light"] #v-ruqyah .stn h3 small{color:#4d4637}[data-theme="light"] #v-dua .list .h{color:#7a5310!important}
