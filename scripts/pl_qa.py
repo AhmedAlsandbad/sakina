@@ -44,14 +44,17 @@ with sync_playwright() as p:
             if r2["art"] and r["art"] and (r2["art"][1] != r["art"][1] or r2["scroll"] != r["scroll"]): bad(f"{tag} timer moves the photo {r['art']} -> {r2['art']} scroll {r2['scroll']}")
             if r2["play"] and r["play"] and r2["play"][1] != r["play"][1]: bad(f"{tag} timer moves the controls")
             if r2["quick"] and r2["quick"][3] > r2["vh"]: bad(f"{tag} timer choices below the screen {r2['quick']}")
-            t.click(); pg.wait_for_timeout(400)
+            pg.locator("#sheet .sleep-quick .sk-panel-x").click(); pg.wait_for_timeout(400)
+            if pg.evaluate("() => document.getElementById('sheet').classList.contains('sk-sleep-open')"): bad(f"{tag} timer sheet did not close")
             mo = pg.locator("#sheet .sk-more")
             if mo.count() and mo.is_visible():
                 mo.click(); pg.wait_for_timeout(700)
                 r3 = pg.evaluate(M); res[tag + " more"] = r3; pg.screenshot(path=f"{out}/pl-{tag}-more.png")
                 if any(e[1] and e[1][3] > r3["vh"] for e in r3["extras"]): bad(f"{tag} «المزيد» items below the screen {r3['extras']}")
                 if r3["play"] and r["play"] and r3["play"][1] != r["play"][1]: bad(f"{tag} «المزيد» moves the controls")
-                mo.click(); pg.wait_for_timeout(300)
+                pg.locator("#sheet .sk-more-panel .sk-panel-x").click(); pg.wait_for_timeout(300)
+                r3b = pg.evaluate(M)
+                if r3b["moreOn"] or any(e[1] for e in r3b["extras"]): bad(f"{tag} «المزيد» did not close cleanly {r3b['extras']}")
             else: res[tag + " more"] = "no more button"
             # radio: loading then playing
             pg.evaluate("() => { const s = document.getElementById('sheetClose'); s && s.click(); }"); pg.wait_for_timeout(600)
