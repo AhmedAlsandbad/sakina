@@ -6,7 +6,7 @@ def step(n, f):
     try: f()
     except Exception as e: R.append("FAIL " + n + " " + str(e).split("\n")[0][:200])
 with sync_playwright() as pw:
-    b = getattr(pw, ENG).launch(); c = b.new_context(viewport={"width": 440, "height": 763}, has_touch=True, locale="ar", timezone_id="Asia/Dubai"); p = c.new_page(); errs = []
+    b = getattr(pw, ENG).launch(); c = b.new_context(viewport={"width": 440, "height": 763}, has_touch=True, locale="ar", timezone_id="Asia/Dubai"); p = c.new_page(); errs = []; ENG == "chromium" and c.grant_permissions(["clipboard-read", "clipboard-write"])
     p.on("pageerror", lambda e: errs.append(str(e)[:200])); bad = []; p.on("requestfailed", lambda r: bad.append(r.url[:120] + " " + str(r.failure)[:60])); p.on("response", lambda r: r.status >= 400 and bad.append(f"{r.status} {r.url[:120]}"))
     def go(r, w=900): p.goto("about:blank"); p.goto(U + "#" + r); p.wait_for_function("document.documentElement.classList.contains('ready')"); p.wait_for_timeout(w)
     ev = p.evaluate; wait = p.wait_for_timeout
@@ -52,7 +52,7 @@ with sync_playwright() as pw:
             go("radio", 3500); f = fr("home"); f.wait_for_selector("#onAir .oa-go", timeout=20000); ok("radio is the first page", p.is_visible("#lives iframe")); ok("one bar only", f.evaluate("getComputedStyle(document.querySelector('.tabs-bottom')||document.body).display") == "none"); f.evaluate("document.querySelector('#onAir').scrollIntoView({block:'center'})"); wait(700); f.click("#onAir .oa-go")
             try: p.wait_for_function("P.ext&&!P.ext.el.paused&&P.ext.el.currentTime>.3", timeout=30000); ok("a station plays", True, ev("P.ext.info()"))
             except Exception: ok("a station plays", False, ev("P.ext&&[P.ext.el.src,P.ext.el.readyState,P.ext.el.error&&P.ext.el.error.code]"))
-            wait(600); ok("the dial is lit", f.evaluate("document.querySelector('.wradio').classList.contains('live')")); p.screenshot(path=f"{O}/test-{ENG}-radio.jpg", type="jpeg", quality=80)
+            wait(600); ok("volume and change stay with the radio", f.is_visible("#radioNext") and f.is_visible("#radioVolumeBtn")); ok("the dial is lit", f.evaluate("document.querySelector('.wradio').classList.contains('live')")); p.screenshot(path=f"{O}/test-{ENG}-radio.jpg", type="jpeg", quality=80)
             p.click('.dock a[href="#adhkar"]'); wait(900); ok("player follows to another section", not ev("document.querySelector('#mini').hasAttribute('data-off')"), p.inner_text("#mnT")); p.click("#mnG"); wait(700); ok("pause from there", ev("P.ext.el.paused")); p.click("#mnG"); wait(1500); p.click('.dock a[href="#listen"]'); wait(700); p.click('#sur .row[data-n="1"]'); playing("a surah takes over"); ok("the station stops", ev("P.ext===null")); p.click("#mnX")
         step("radio", l1)
         def l2():
@@ -64,7 +64,10 @@ with sync_playwright() as pw:
             go("radio", 3000); f = fr("home"); f.click("#themeBtn"); wait(600); ok("look sheet from inside", p.is_visible("#shB .seg")); p.click('[data-th="dark"]'); wait(500); ok("the page inside goes dark too", f.evaluate("document.documentElement.dataset.theme") == "dark"); p.click('[data-th="light"]'); p.click("#shX"); wait(500)
             f.evaluate("[...document.querySelectorAll('a')].find(a=>/weekly-wird\\/$/.test(a.href)).click()"); wait(3500); ok("khatma opens inside", "khatma" in p.url, p.url[-20:]); k = fr("khatma"); k.click("#wirdApp .quiz-start"); wait(900); ok("a week starts", k.locator(".wird-day").count() == 7); k.evaluate("(()=>{const b=[...document.querySelectorAll('#wirdApp button')].find(b=>/أنجزت|علّم|تم/.test(b.textContent));b&&b.click();return b&&b.textContent})()"); wait(900); ok("a lamp for the day", k.evaluate("document.querySelectorAll('.wtop .wpost.on').length") == 1, k.evaluate("document.querySelectorAll('.wtop .wpost.on').length"))
             for h in ["reciters", "ramadan", "quiz"]: p.evaluate("h=>nav(h)", h); wait(2600); q = fr(h); ok(h + " shows", q.evaluate("document.querySelector('.wtop').innerHTML.length") > 2000); ok(h + " no sideways scroll", q.evaluate("document.documentElement.scrollWidth<=innerWidth+1"))
-            ok("ramadan sections are filled", fr("ramadan").evaluate("document.querySelector('#rmCountdown').textContent.length") > 20); q = fr("quiz"); p.evaluate("nav('quiz')"); wait(500); q.click(".quiz-start"); wait(1500); ok("quiz asks", q.locator(".quiz-option").count() >= 2)
+            ok("ramadan sections are filled", fr("ramadan").evaluate("document.querySelector('#rmCountdown').textContent.length") > 20); q = fr("quiz"); p.evaluate("nav('quiz')"); wait(500); q.evaluate("document.querySelector('.quiz-start').click()")
+            try: q.wait_for_selector(".quiz-option", timeout=15000)
+            except Exception: pass
+            ok("quiz asks", q.locator(".quiz-option").count() >= 2, q.inner_text("#quizApp")[:80])
         step("pages", l3)
     else:
         go("listen")

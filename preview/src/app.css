@@ -197,7 +197,7 @@ details.more>summary{list-style:none;cursor:pointer;min-height:44px;display:flex
 #v-reader .fog::before{inset-inline:-60vw}
 
 /* pages of the site shown inside the preview */
-.lives{position:fixed;inset:0;z-index:5;background:var(--night)}.lives iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .35s}.lives iframe.in{opacity:1}.lv{overflow:hidden}.lv .mini{display:none}.lv .world{display:none}
+.lives{position:fixed;inset:0;z-index:5;background:linear-gradient(var(--l1,#26406b),var(--l2,#5d7fa6) 62%,var(--l3,#a9b8bd))}.lives iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .35s}.lives iframe.in{opacity:1}.lv{overflow:hidden}.lv .view{min-height:0;padding:0}.lv .mini{display:none}.lv .world{display:none}
 
 /* round two */
 .taf .bd>*{animation:fade .35s both}.taf .bd .tx{animation-delay:.06s}
