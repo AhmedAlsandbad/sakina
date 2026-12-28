@@ -5312,3 +5312,15 @@ html[data-pv] body #sheet.sk2 .grab>svg{width:44px!important;height:44px!importa
 html[data-pv] body #sheet.sk2 .sk-share,html[data-pv] body #sheet.sk2 #shFav.sk-top-fav{width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;box-sizing:border-box}
 html[data-pv] body #sheet.sk2 .sk-share svg,html[data-pv] body #sheet.sk2 #shFav.sk-top-fav svg{width:22px!important;height:22px!important}
 html body #sheet.sk2 #shFav.sk-top-fav{inset-inline-end:66px}
+/* Row 16 (his note, still too tall on Dec 26): the floating dhikr card is shorter: smaller icon, the label line tighter,
+   the dhikr always shown whole, a little tighter, less padding */
+@media (max-width:859px){
+  html body .dz{gap:8px;padding:7px 8px 9px 10px;border-radius:18px}
+  html body .dz-ic{width:32px;height:32px;border-radius:11px}
+  html body .dz-ic svg{width:18px;height:18px}
+  html body .dz-meta{min-height:16px;gap:6px}
+  html body .dz-body small{font-size:.66rem;line-height:1.2}
+  html body .dz-tx{font-size:.97rem;line-height:1.5}
+  html body .dz-next,html body .dz-x{width:36px;height:36px}
+  html body .dz-bar{bottom:3px}
+}

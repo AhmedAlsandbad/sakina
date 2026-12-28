@@ -59,7 +59,7 @@ with sync_playwright() as p:
             # radio: loading then playing
             pg.evaluate("() => { const s = document.getElementById('sheetClose'); s && s.click(); }"); pg.wait_for_timeout(600)
             pg.route("**/*", lambda route: route.abort() if route.request.resource_type == "media" and "hang" in route.request.url else route.continue_())
-            pg.evaluate("() => { const b = [...document.querySelectorAll('button')].find(x => /^تشغيل مصر/.test(x.getAttribute('aria-label') || '') || /^تشغيل مصر/.test(x.textContent.trim())); if (b) { b.scrollIntoView(); b.click(); } else throw Error('no station'); }")
+            pg.evaluate("() => { const b = document.querySelector('#stations .st[data-st]'); if (b) b.click(); else throw Error('no station'); }")
             pg.wait_for_timeout(300)
             pg.evaluate("() => sakinaApp.openSheet()"); pg.wait_for_timeout(250)
             r4 = pg.evaluate(M); res[tag + " radio loading"] = r4; pg.screenshot(path=f"{out}/pl-{tag}-radio-loading.png")
