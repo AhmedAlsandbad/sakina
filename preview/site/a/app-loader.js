@@ -37,7 +37,7 @@
       hb.title = INSTALL_TITLE;
       hb.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>';
       hb.addEventListener("click", function () {
-        try { if (window.sakinaTrack) window.sakinaTrack("pwa_install_shortcut_click", { page_path: location.pathname }); } catch (e) {}
+        try { if (window.sakinaTrack) window.sakinaTrack("pwa_install_shortcut_click", { page_path: (window.__path||location.pathname) }); } catch (e) {}
         if (window.SakinaPWA && window.SakinaPWA.showInstallPrompt) window.SakinaPWA.showInstallPrompt();
       });
       hd.insertBefore(hb, hd.firstChild);
@@ -59,7 +59,7 @@
     fallback.title = INSTALL_TITLE;
     fallback.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>';
     fallback.addEventListener("click", function () {
-      try { if (window.sakinaTrack) window.sakinaTrack("pwa_install_shortcut_click", { page_path: location.pathname }); } catch (e) {}
+      try { if (window.sakinaTrack) window.sakinaTrack("pwa_install_shortcut_click", { page_path: (window.__path||location.pathname) }); } catch (e) {}
       if (window.SakinaPWA && window.SakinaPWA.showInstallPrompt) window.SakinaPWA.showInstallPrompt();
     });
     document.body.appendChild(fallback);

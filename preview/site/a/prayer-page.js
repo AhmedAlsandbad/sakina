@@ -47,7 +47,7 @@
     "al-ain": { name: "العين", lat: 24.2248697, lng: 55.7452211, method: 16, tz: "Asia/Dubai" },
   };
 
-  const parts = location.pathname.split("/").filter(Boolean);
+  const parts = (window.__path||location.pathname).split("/").filter(Boolean);
   const key = parts[parts.indexOf("prayer-times") + 1] || "";
   // English pages (/en/prayer-times/...) reuse this script with English labels.
   const EN = document.documentElement.lang === "en";
@@ -245,7 +245,7 @@
       } catch (err) { note.textContent = EN ? "Compass is not available here." : "البوصلة غير متاحة هنا."; }
     } else if ("DeviceOrientationEvent" in window) begin();
     else note.textContent = EN ? "This device has no compass; use the bearing above." : "لا بوصلة في هذا الجهاز؛ استخدم الدرجة أعلاه.";
-    if (window.sakinaTrack) window.sakinaTrack("qibla_compass", { page_path: location.pathname });
+    if (window.sakinaTrack) window.sakinaTrack("qibla_compass", { page_path: (window.__path||location.pathname) });
   });
   /* Share only today's times (audit 182): the summary goes out only when it was written for the
      city's date today and nothing is loading; otherwise the share carries the city page alone, so
@@ -254,7 +254,7 @@
   tools.querySelector("#shareTimes").addEventListener("click", async () => {
     const fresh = summary && summary.textContent && !summary.hidden && summaryFor === cityDate() && !loading;
     const text = fresh ? summary.textContent : (EN ? "Prayer times in " + cityName : "مواقيت الصلاة في " + cfg.name);
-    const url = location.href.split("?")[0], ev = n => window.sakinaTrack && window.sakinaTrack(n, { page_path: location.pathname, content: "prayer_times", with_times: !!fresh });
+    const url = location.href.split("?")[0], ev = n => window.sakinaTrack && window.sakinaTrack(n, { page_path: (window.__path||location.pathname), content: "prayer_times", with_times: !!fresh });
     ev("share_opened");
     try {
       if (navigator.share) { await navigator.share({ title: document.title, text, url }); ev("share_resolved"); }

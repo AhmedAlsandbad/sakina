@@ -52,7 +52,7 @@
     card.setAttribute("aria-label", "إضافة سكينة إلى الشاشة الرئيسية");
     if (created) card.innerHTML = '<span class="sakina-home-install-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg></span><span class="sakina-home-install-copy"><b>خلّي سكينة على شاشتك الرئيسية</b><small>افتح القرآن والإذاعات والأذكار بسرعة كأنه تطبيق على الموبايل.</small></span><button type="button">إضافة الآن</button>';
     card.querySelector("button").addEventListener("click", () => {
-      if (window.sakinaTrack) window.sakinaTrack("home_install_cta", { page_path: location.pathname });
+      if (window.sakinaTrack) window.sakinaTrack("home_install_cta", { page_path: (window.__path||location.pathname) });
       if (window.SakinaPWA && window.SakinaPWA.showInstallPrompt) window.SakinaPWA.showInstallPrompt();
       else {
         const btn = $("#installBtn");
@@ -69,7 +69,7 @@
     }
     close.addEventListener("click", () => {
       lsSet("sakina:installClosed", String(Date.now())); card.hidden = true;
-      if (window.sakinaTrack) window.sakinaTrack("home_install_close", { page_path: location.pathname });
+      if (window.sakinaTrack) window.sakinaTrack("home_install_close", { page_path: (window.__path||location.pathname) });
     });
     if (created) hero.insertAdjacentElement("afterend", card);
     card.hidden = false;

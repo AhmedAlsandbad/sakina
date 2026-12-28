@@ -69,12 +69,12 @@
       const rb = document.createElement("button");
       rb.type = "button"; rb.className = "sp-repeat"; rb.innerHTML = REPEAT_ICON;
       rb.setAttribute("aria-pressed", String(repeatOne));
-      rb.setAttribute("aria-label", /\/adhkar\//.test(location.pathname) ? L("تكرار الأذكار", "Repeat these adhkar") : L("تكرار السورة الحالية", "Repeat this recitation")); rb.title = rb.getAttribute("aria-label");
+      rb.setAttribute("aria-label", /\/adhkar\//.test((window.__path||location.pathname)) ? L("تكرار الأذكار", "Repeat these adhkar") : L("تكرار السورة الحالية", "Repeat this recitation")); rb.title = rb.getAttribute("aria-label");
       rb.addEventListener("click", () => {
         repeatOne = !repeatOne;
         try { localStorage.setItem("sakina:repeatOne", JSON.stringify(repeatOne)); } catch (e) {}
         paintRepeatButtons();
-        if (window.sakinaTrack) window.sakinaTrack("repeat_one_toggle", { enabled: repeatOne, page_path: location.pathname });
+        if (window.sakinaTrack) window.sakinaTrack("repeat_one_toggle", { enabled: repeatOne, page_path: (window.__path||location.pathname) });
       });
       wrap.appendChild(rb);
     }
@@ -141,14 +141,14 @@
         if (at) a.addEventListener("loadedmetadata", () => { if (a.duration > at + 10 && !a.currentTime) a.currentTime = at; }, { once: true });
       }
       set("loading"); a.play().catch(() => retry());
-      if (window.sakinaTrack) window.sakinaTrack("play", { content_type: live ? "station_page" : "surah_page", item_name: title, page: location.pathname });
+      if (window.sakinaTrack) window.sakinaTrack("play", { content_type: live ? "station_page" : "surah_page", item_name: title, page: (window.__path||location.pathname) });
       if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title, artist: SITE_NAME, artwork: [{ src: "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
     });
 
     /* On an individual reciter/surah page, use the provider's actual surah list.
        Keep the original page and reciter while advancing audio in place. */
     const match = src.match(/^(https:\/\/cdn\.mp3quran\.net\/audio\/[^/]+\/r\d+\/)(\d{3})\.mp3$/i);
-    const detailPage = /^\/(en\/)?reciters\/[^/]+\/[^/]+\/$/.test(location.pathname);
+    const detailPage = /^\/(en\/)?reciters\/[^/]+\/[^/]+\/$/.test((window.__path||location.pathname));
     if (match && detailPage) {
       a.dataset.sequenced = "1";
       const base = match[1]; let number = +match[2], list = [], names = {}, reciterName = "", loadingList = null, listFailed = false, advancing = false;
@@ -333,14 +333,14 @@
     paint();
   })();
 
-  if (/^\/(en\/)?prayer-times\//.test(location.pathname) && document.getElementById("status") && document.getElementById("times")) {
+  if (/^\/(en\/)?prayer-times\//.test((window.__path||location.pathname)) && document.getElementById("status") && document.getElementById("times")) {
     const s = document.createElement("script");
     s.src = "a/prayer-page.js";
     s.defer = true;
     document.head.appendChild(s);
   }
 
-  if (/^\/ramadan\/?$/.test(location.pathname) && document.getElementById("ramadanApp")) {
+  if (/^\/ramadan\/?$/.test((window.__path||location.pathname)) && document.getElementById("ramadanApp")) {
     const s = document.createElement("script");
     s.src = "a/ramadan.js";
     s.defer = true;
@@ -426,7 +426,7 @@
   const shareUrl = () => {
     const canonical = document.querySelector('link[rel="canonical"]');
     const sharePath = fileAudios.length === 1 && fileAudios[0].dataset.sharePath;
-    const url = new URL(sharePath || (canonical ? canonical.href : location.pathname), location.origin);
+    const url = new URL(sharePath || (canonical ? canonical.href : (window.__path||location.pathname)), location.origin);
     if (fileAudios.length === 1 && fileAudios[0].currentTime >= 5) {
       url.searchParams.set("t", String(Math.floor(fileAudios[0].currentTime)));
     }
@@ -497,19 +497,19 @@
       if (btn.hasAttribute("data-share-whatsapp")) {
         const msg = text + "\n" + url;
         window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
-        if (window.sakinaTrack) window.sakinaTrack("share", { method: "whatsapp", item_name: title, page_path: location.pathname });
+        if (window.sakinaTrack) window.sakinaTrack("share", { method: "whatsapp", item_name: title, page_path: (window.__path||location.pathname) });
         return;
       }
       if (btn.hasAttribute("data-share") && navigator.share) {
         try {
           await navigator.share({ title, text, url });
-          if (window.sakinaTrack) window.sakinaTrack("share", { method: "native", item_name: title, page_path: location.pathname });
+          if (window.sakinaTrack) window.sakinaTrack("share", { method: "native", item_name: title, page_path: (window.__path||location.pathname) });
           return;
         } catch (e) { if (e && e.name === "AbortError") return; }
       }
       const ok = await copyText(text + "\n" + url);
       flashDone(btn, ok ? L("تم نسخ الرابط", "Link copied") : L("تعذّر النسخ", "Couldn't copy"));
-      if (ok && window.sakinaTrack) window.sakinaTrack("share", { method: "clipboard", item_name: title, page_path: location.pathname });
+      if (ok && window.sakinaTrack) window.sakinaTrack("share", { method: "clipboard", item_name: title, page_path: (window.__path||location.pathname) });
     });
   });
   /* ?t=<seconds> deep link: cue the single file player at that position. */
@@ -543,11 +543,11 @@
       const a = playing(); if (!a) return;
       const src = a.currentSrc || a.src, live = isLive(src);
       const info = a === ho ? hoInfo : { title: titleFor(a), sub: (document.querySelector("h1") || {}).textContent || "" };
-      try { sessionStorage.setItem(KEY, JSON.stringify({ src: live ? src.replace(/([?&])t=\d+&?/, "$1").replace(/[?&]$/, "") : src, t: live ? 0 : a.currentTime, live, title: info.title, sub: (info.sub || "").trim().slice(0, 80), from: location.pathname, at: Date.now() })); } catch (e) {}
+      try { sessionStorage.setItem(KEY, JSON.stringify({ src: live ? src.replace(/([?&])t=\d+&?/, "$1").replace(/[?&]$/, "") : src, t: live ? 0 : a.currentTime, live, title: info.title, sub: (info.sub || "").trim().slice(0, 80), from: (window.__path||location.pathname), at: Date.now() })); } catch (e) {}
     });
     let h = null;
     try { h = JSON.parse(sessionStorage.getItem(KEY)); sessionStorage.removeItem(KEY); } catch (e) {}
-    if (!h || !/^https:\/\//.test(h.src || "") || Date.now() - (+h.at || 0) > 90e3 || h.from === location.pathname) return;
+    if (!h || !/^https:\/\//.test(h.src || "") || Date.now() - (+h.at || 0) > 90e3 || h.from === (window.__path||location.pathname)) return;
     hoInfo = h;
     ho = new Audio(); ho.preload = "auto";
     const bar = document.createElement("div");
@@ -583,7 +583,7 @@
     paint("idle");
     if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title: h.title || SITE_NAME, artist: SITE_NAME, artwork: [{ src: "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
     go().catch(() => paint("idle"));
-    if (window.sakinaTrack) window.sakinaTrack("listening_handoff", { from: h.from, page: location.pathname, live: !!h.live });
+    if (window.sakinaTrack) window.sakinaTrack("listening_handoff", { from: h.from, page: (window.__path||location.pathname), live: !!h.live });
   })();
 
   (function adhkarCounter() {
@@ -601,13 +601,13 @@
     const _d = new Date(), _pad = n => String(n).padStart(2, "0");
     const day = _d.getFullYear() + "-" + _pad(_d.getMonth() + 1) + "-" + _d.getDate();
     const utcDay = _d.toISOString().slice(0, 10);
-    const key = "sakina:seoAdhkar:" + location.pathname;
+    const key = "sakina:seoAdhkar:" + (window.__path||location.pathname);
     let saved = {};
     try { const v = JSON.parse(localStorage.getItem(key) || "{}"); if (v.day === day || v.day === utcDay) saved = v.c || {}; } catch (e) {}
     /* morning, evening, sleep and after-prayer share one progress store with the app, in both languages
        (specialist review): the app's key for the prayer city's day; today's page counts join it once,
        taking the larger count, never the sum */
-    const GROUP = { morning: "m", evening: "e", sleep: "sleep", "after-prayer": "prayer" }[(location.pathname.match(/^\/(?:en\/)?adhkar\/([a-z-]+)\/$/) || [])[1]] || "";
+    const GROUP = { morning: "m", evening: "e", sleep: "sleep", "after-prayer": "prayer" }[((window.__path||location.pathname).match(/^\/(?:en\/)?adhkar\/([a-z-]+)\/$/) || [])[1]] || "";
     const cityDay = () => { let tz = null; try { tz = JSON.parse(localStorage.getItem("sakina:cityTz") || "null"); } catch (e) {}
       if (tz) try { const p = {}; new Intl.DateTimeFormat("en-US", { timeZone: tz, year: "numeric", month: "numeric", day: "numeric" }).formatToParts(new Date()).forEach(x => { p[x.type] = x.value; }); if (p.year) return p.year + "-" + (+p.month) + "-" + (+p.day); } catch (e) {}
       const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
@@ -618,12 +618,12 @@
        Stored on-device across pages (sakina:adhkarFav = ["<path>#<id>", …]). */
     let favs = [];
     try { favs = JSON.parse(localStorage.getItem("sakina:adhkarFav") || "[]"); if (!Array.isArray(favs)) favs = []; } catch (e) { favs = []; }
-    const favKey = id => location.pathname + "#" + id;
+    const favKey = id => (window.__path||location.pathname) + "#" + id;
     /* the app's favourites (ids) count here too, and a star here is saved for the app as well */
     let appFavs = []; try { appFavs = GROUP ? (JSON.parse(localStorage.getItem("sakina:adhFav") || "[]") || []) : []; } catch (e) { appFavs = []; }
     if (GROUP) appFavs.forEach(id => { if (!favs.includes(favKey(id)) && document.getElementById(id)) favs.push(favKey(id)); });
     const saveFavs = () => { try { localStorage.setItem("sakina:adhkarFav", JSON.stringify(favs));
-      if (GROUP) { const mine = favs.filter(k => k.startsWith(location.pathname + "#")).map(k => k.split("#")[1]);
+      if (GROUP) { const mine = favs.filter(k => k.startsWith((window.__path||location.pathname) + "#")).map(k => k.split("#")[1]);
         const ids = boxes.map(b => b.id); appFavs = appFavs.filter(id => !ids.includes(id)).concat(mine); localStorage.setItem("sakina:adhFav", JSON.stringify(appFavs)); } } catch (e) {} };
     let favOnly = false;
     const top = document.createElement("div");
@@ -650,7 +650,7 @@
       favOnly = !favOnly;
       e.currentTarget.setAttribute("aria-pressed", String(favOnly));
       applyFavFilter();
-      if (window.sakinaTrack) window.sakinaTrack("adhkar_fav_filter", { page_path: location.pathname, on: favOnly });
+      if (window.sakinaTrack) window.sakinaTrack("adhkar_fav_filter", { page_path: (window.__path||location.pathname), on: favOnly });
     });
     const paintTop = () => {
       const done = boxes.filter(b => b.classList.contains("done")).length;
@@ -688,7 +688,7 @@
         const k = favKey(id), at = favs.indexOf(k);
         if (at >= 0) favs.splice(at, 1); else favs.push(k);
         saveFavs(); paintFav(); applyFavFilter();
-        if (window.sakinaTrack) window.sakinaTrack("adhkar_fav_toggle", { page_path: location.pathname, dhikr: id, on: at < 0 });
+        if (window.sakinaTrack) window.sakinaTrack("adhkar_fav_toggle", { page_path: (window.__path||location.pathname), dhikr: id, on: at < 0 });
       });
       paintFav();
       const btn = tap.querySelector("button"), bar = tap.querySelector("i"), lbl = tap.querySelector("small");
@@ -725,7 +725,7 @@
      the first tap), and on the morning/evening pages share a link to the
      full recording's page on IslamHouse (Ahmed's pick, 2026-12-21). */
   (function adhkarShare() {
-    if (!/\/adhkar\/./.test(location.pathname)) return;
+    if (!/\/adhkar\/./.test((window.__path||location.pathname))) return;
     const SHARE_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
     const LINK_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
     const card = loadVerseCard;
@@ -746,15 +746,15 @@
         const enP = EN ? [...box.querySelectorAll(":scope > p")].find(p => !p.className && !p.querySelector("a")) : null;
         const quran = tx.classList.contains("quran");
         btn.disabled = true;
-        card().then(c => c.open({ kind: "dhikr", lang: EN ? "en" : "ar", url: location.origin + location.pathname + (box.id ? "#" + box.id : ""), title: h2 || pageTitle, text: clean(tx), quran,
+        card().then(c => c.open({ kind: "dhikr", lang: EN ? "en" : "ar", url: location.origin + (window.__path||location.pathname) + (box.id ? "#" + box.id : ""), title: h2 || pageTitle, text: clean(tx), quran,
           count: count && !/^(مرة واحدة|Once)$/i.test(count) ? count : "", note: enP ? clean(enP) : "",
           ref: [src, pageTitle].filter(Boolean).join(" · "), file: "sakina-" + (box.id || "dhikr"),
-          track: (n, p) => { if (window.sakinaTrack) window.sakinaTrack(n, Object.assign({ page_path: location.pathname, dhikr: box.id || h2 }, p || {})); } }))
+          track: (n, p) => { if (window.sakinaTrack) window.sakinaTrack(n, Object.assign({ page_path: (window.__path||location.pathname), dhikr: box.id || h2 }, p || {})); } }))
           .catch(() => {}).finally(() => { btn.disabled = false; });
       });
     });
     const REC = { morning: "https://islamhouse.com/ar/audios/92368/", evening: "https://islamhouse.com/ar/audios/327603/" };
-    const which = (location.pathname.match(/\/adhkar\/(morning|evening)\/?(?:index\.html)?$/) || [])[1];
+    const which = ((window.__path||location.pathname).match(/\/adhkar\/(morning|evening)\/?(?:index\.html)?$/) || [])[1];
     const audioBox = which && [...document.querySelectorAll(".seo-content .box")].find(b => b.querySelector("audio[src*='islamhouse']"));
     if (audioBox) {
       const b = document.createElement("button");
@@ -764,7 +764,7 @@
       b.addEventListener("click", async () => {
         const name = which === "morning" ? L("أذكار الصباح", "the morning adhkar") : L("أذكار المساء", "the evening adhkar");
         const title = L("", "Listen to ") + (EN ? name : "استمع إلى " + name) + L(" بصوت مشاري العفاسي", ", recited by Mishary Alafasy"), url = REC[which];
-        if (window.sakinaTrack) window.sakinaTrack("adhkar_recording_share", { page_path: location.pathname });
+        if (window.sakinaTrack) window.sakinaTrack("adhkar_recording_share", { page_path: (window.__path||location.pathname) });
         if (navigator.share) { try { await navigator.share({ title, text: title, url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
         const ok = await copyText(title + "\n" + url);
         flashDone(b, ok ? L("تم نسخ الرابط", "Link copied") : L("تعذّر النسخ", "Couldn't copy"));
@@ -912,7 +912,7 @@
       try { document.fonts.load('400 1em "Amiri Quran"', "\u0628\u0633\u0645").catch(() => {}); } catch (e) {}
     }
     const smooth = () => document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-    const track = action => { if (window.sakinaTrack) window.sakinaTrack("surah_cta", { action, page_path: location.pathname }); };
+    const track = action => { if (window.sakinaTrack) window.sakinaTrack("surah_cta", { action, page_path: (window.__path||location.pathname) }); };
     const openTo = (target, behavior) => {
       if (!details) return;
       details.open = true;
@@ -936,7 +936,7 @@
     }));
     /* Tap an ayah -> share bar: card image / WhatsApp / X / copy, deep link
        to this exact ayah. Text is read from the page itself (Tanzil). */
-    const slug = (location.pathname.match(/\/surahs\/([^/]+)\//) || [])[1];
+    const slug = ((window.__path||location.pathname).match(/\/surahs\/([^/]+)\//) || [])[1];
     const surahNum = SURAH_SLUGS.indexOf(slug) + 1;
     let shareBar = null, selected = null;
     const ayahText = el => { const c = el.cloneNode(true); c.querySelectorAll(".ayah-num,.basmala").forEach(x => x.remove()); return c.textContent.replace(/\s+/g, " ").trim(); };
@@ -978,7 +978,7 @@
             }).catch(() => {}).finally(() => { b.disabled = false; });
           } else if (act === "copy") {
             const banner = (box.querySelector(".surah-banner b") || {}).textContent || "";
-            const t = ayahText(selected) + " ﴿" + ard(a) + "﴾\n" + banner.trim() + L(" · الآية ", " · ayah ") + ard(a) + "\n" + location.origin + location.pathname + "#ayah-" + a;
+            const t = ayahText(selected) + " ﴿" + ard(a) + "﴾\n" + banner.trim() + L(" · الآية ", " · ayah ") + ard(a) + "\n" + location.origin + (window.__path||location.pathname) + "#ayah-" + a;
             (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => {
               const sp = b.querySelector("span"), was = sp.textContent; sp.textContent = L("اتنسخت", "Copied"); setTimeout(() => { sp.textContent = was; }, 1600);
             }).catch(() => {});
@@ -1234,7 +1234,7 @@
 /* «أبلغ عن خطأ» (audit part 3, §34): a quiet link at the end of each content page.
    It opens the contact page with this page's address ready to copy; no form, no server. */
 (function reportMistake() {
-  var EN = document.documentElement.lang === "en", path = location.pathname;
+  var EN = document.documentElement.lang === "en", path = (window.__path||location.pathname);
   var isContact = /^\/(en\/)?contact\/?$/.test(path);
   if (!isContact) {
     var foot = document.querySelector("body > footer, footer"); if (!foot || document.getElementById("reportMistake")) return;

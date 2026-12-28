@@ -17,7 +17,7 @@
       var key = type + "|" + msg + "|" + source + "|" + line;
       if (errorsSent >= 3 || seenErrors[key]) return;
       seenErrors[key] = 1; errorsSent++;
-      window.sakinaTrack("js_error", { error_type: type, error_message: msg, error_source: source || "", error_line: line || 0, page_path: location.pathname, non_interaction: true });
+      window.sakinaTrack("js_error", { error_type: type, error_message: msg, error_source: source || "", error_line: line || 0, page_path: (window.__path||location.pathname), non_interaction: true });
     } catch (e) {}
   };
   window.addEventListener("error", function (e) {
@@ -58,7 +58,7 @@
        carry tokens), deduped per host+code for 60s, max 5 per page load —
        the players retry, so one outage must not flood events. */
   function contentType(a) {
-    var p = location.pathname;
+    var p = (window.__path||location.pathname);
     if (a.id === "audio") {
       try {
         var last = JSON.parse(localStorage.getItem("sakina:lastItem") || "null"), k = last && last.key || "";
@@ -93,7 +93,7 @@
     if (!a || a.tagName !== "AUDIO" || a.id === "audio") return;
     if (played && played.has(a)) return;
     if (played) played.add(a);
-    window.sakinaTrack("audio_play", { content_type: contentType(a), language: /^\/en(\/|$)/.test(location.pathname) ? "en" : "ar", item_name: itemLabel(a), page_path: location.pathname });
+    window.sakinaTrack("audio_play", { content_type: contentType(a), language: /^\/en(\/|$)/.test((window.__path||location.pathname)) ? "en" : "ar", item_name: itemLabel(a), page_path: (window.__path||location.pathname) });
   }, true);
 
   var listenState = typeof WeakMap === "function" ? new WeakMap() : null;
@@ -129,7 +129,7 @@
     var covPct = st.cov && st.cov.length ? st.covN / st.cov.length * 100 : null;
     st.lastSent = now;
     window.sakinaTrack("audio_listen", {
-      content_type: contentType(a), language: /^\/en(\/|$)/.test(location.pathname) ? "en" : "ar", item_name: itemLabel(a), page_path: location.pathname,
+      content_type: contentType(a), language: /^\/en(\/|$)/.test((window.__path||location.pathname)) ? "en" : "ar", item_name: itemLabel(a), page_path: (window.__path||location.pathname),
       listened_bucket: bucketSeconds(st.listened), completion_bucket: bucketCompletion(pct),
       wall_bucket: bucketSeconds(st.wall / 1000), coverage_bucket: bucketCompletion(covPct), seeks_bucket: bucketSeeks(st.seeks),
       end_type: ended ? (covPct != null && covPct < 50 ? "skipped_to_end" : "natural") : (leaving ? "left_page" : "paused"),
@@ -181,8 +181,8 @@
     if (audioErrorSeen[key] && now - audioErrorSeen[key] < 60000) return;
     audioErrorSeen[key] = now; audioErrorsSent++;
     window.sakinaTrack("audio_error", {
-      content_type: contentType(a), language: /^\/en(\/|$)/.test(location.pathname) ? "en" : "ar", source_host: host, error_code: code,
-      page_path: location.pathname, non_interaction: true
+      content_type: contentType(a), language: /^\/en(\/|$)/.test((window.__path||location.pathname)) ? "en" : "ar", source_host: host, error_code: code,
+      page_path: (window.__path||location.pathname), non_interaction: true
     });
   }, true);
   if (!/^G-[A-Z0-9]{6,}$/.test(GA_ID) || GA_ID === "G-XXXXXXXXXX") return;

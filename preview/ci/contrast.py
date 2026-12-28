@@ -17,7 +17,7 @@ def look(p, name):
         vals.sort(); v = vals[len(vals) // 10]; need = 3 if fs >= 24 or (fs >= 18.6 and fw >= 700) else 4.5
         if v < need and (t not in worst or v < worst[t][0]): worst[t] = (round(v, 2), need, round(fs), round(y))
     for t, r in worst.items(): out.append([name, r[0], r[1], r[2], r[3], t])
-HOURS = {"day": [(330, "dark"), (430, "light"), (570, "light"), (745, "light"), (930, "light")], "eve": [(1050, "light"), (1064, "dark"), (1100, "dark"), (1230, "dark"), (1230, "light"), (745, "dark")]}[PART.split("-")[0]]
+HOURS = {"a": [(330, "dark"), (430, "light"), (570, "light")], "b": [(745, "light"), (930, "light"), (745, "dark")], "c": [(1050, "light"), (1064, "dark"), (1100, "dark")], "d": [(1230, "dark"), (1230, "light"), (1064, "light")]}[PART[0]]
 APP = ["listen", "adhkar", "reader/m:5", "reader/e:9", "reader/s:2", "reader/p:1", "dua/distress", "ruqyah", "tasbih"]; PAGES = ["home", "home#prayer", "reciters", "ramadan", "khatma", "quiz"]
 with sync_playwright() as pw:
     b = pw.chromium.launch()
@@ -26,7 +26,7 @@ with sync_playwright() as pw:
         for r in (APP if PART.endswith("app") else PAGES):
             n, _, h = r.partition("#"); u = f"{B}/preview/index.html?t={t}&theme={th}#{r}" if PART.endswith("app") else f"{B}/preview/site/{n}.html?t={t}&theme={th}" + ("#" + h if h else "")
             for k in range(3 if r in ("listen", "adhkar", "dua/distress", "ruqyah") or not PART.endswith("app") else 1):
-                p.goto("about:blank"); p.goto(u); p.wait_for_timeout(1500 if PART.endswith("app") else 2300); p.evaluate(f"scrollTo({{top:{k * 640},behavior:'instant'}})"); p.wait_for_timeout(350)
+                p.goto("about:blank"); p.goto(u); p.wait_for_timeout(1100 if PART.endswith("app") else 2000); p.evaluate(f"scrollTo({{top:{k * 640},behavior:'instant'}})"); p.wait_for_timeout(350)
                 try: look(p, f"{r}@{t}{th[0]}+{k}")
                 except Exception as e: out.append([r, 0, 0, 0, 0, "ERR " + str(e)[:120]])
         c.close()

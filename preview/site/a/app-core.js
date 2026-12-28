@@ -908,7 +908,7 @@ window.addEventListener("pagehide", savePos);
    record): what is playing when the page goes away, kept for a minute. */
 window.addEventListener("pagehide", () => {
   const it = P.cur; if (!it || audio.paused || !it.url) return;
-  try { sessionStorage.setItem("sakina:handoff", JSON.stringify({ src: it.url, t: it.kind === "file" ? audio.currentTime : 0, live: it.kind === "live", title: it.title || "", sub: it.sub || "", rec: it.rec, from: location.pathname + location.hash, at: Date.now() })); } catch (e) {}
+  try { sessionStorage.setItem("sakina:handoff", JSON.stringify({ src: it.url, t: it.kind === "file" ? audio.currentTime : 0, live: it.kind === "live", title: it.title || "", sub: it.sub || "", rec: it.rec, from: (window.__path||location.pathname) + location.hash, at: Date.now() })); } catch (e) {}
 });
 let lastSave = 0;
 const capProg = $("#capProg"), seekBar = $("#seekBar"), tCur = $("#tCur"), tDur = $("#tDur");
@@ -3823,12 +3823,12 @@ function takeHandoff() {
   let h = null;
   try { h = JSON.parse(sessionStorage.getItem("sakina:handoff")); sessionStorage.removeItem("sakina:handoff"); } catch (e) {}
   if (!h || !/^https:\/\//.test(h.src || "") || Date.now() - (+h.at || 0) > 90e3 || P.cur) return;
-  if (String(h.from || "").split("#")[0] === location.pathname) return;
+  if (String(h.from || "").split("#")[0] === (window.__path||location.pathname)) return;
   const it = { kind: h.live ? "live" : "file", key: "handoff:" + h.src, title: h.title || "التلاوة", sub: h.sub || "سكينة قرآن", eyebrow: "تابع الاستماع", url: h.src, seekAt: h.live ? 0 : +h.t || 0 };
   if (Number.isFinite(+h.rec) && h.rec !== null && h.rec !== "") it.rec = +h.rec;
   play(it, [it], 0);
   setTimeout(() => { if (P.cur === it && !P.want) toast("اضغط تشغيل لتكمل «" + it.title + "»"); }, 900);
-  track("listening_handoff", { from: h.from, page: location.pathname, live: !!h.live });
+  track("listening_handoff", { from: h.from, page: (window.__path||location.pathname), live: !!h.live });
 }
 function cueDeepLink(it, queue, qi) {
   P.cur = it; P.queue = queue || [it]; P.qi = qi || 0; P.want = false;

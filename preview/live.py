@@ -20,8 +20,8 @@ def fix(s, js=False):
         q, path = m[1], m[2]; n = one(path); return q + n if n else m[0]
     s = re.sub(r"""(["'`(]|=)(/(?!/)[A-Za-z0-9_][^"'`)<>\s]*)""", r, s) if not js else re.sub(r"""(["'`])(/(?!/)[A-Za-z0-9_][^"'`<>\s$]*)(?=["'`$])""", r, s)
     return s
-def js(s): return fix(s, True).replace("serviceWorker", "xserviceWorker").replace("https://jwkqgjhvblgocgqisdsi.supabase.co", "https://preview.invalid")
-SHIM = r"""<script>(function(){var P=null;try{if(parent!==window)P=parent}catch(e){}
+def js(s): return re.sub(r"(?<![\w.])(window\.)?location\.pathname", "(window.__path||location.pathname)", fix(s, True)).replace("serviceWorker", "xserviceWorker").replace("https://jwkqgjhvblgocgqisdsi.supabase.co", "https://preview.invalid")
+SHIM = r"""<script>window.__path="@PATH@";(function(){var P=null;try{if(parent!==window)P=parent}catch(e){}
 try{localStorage.setItem("sakina:themeMode",'"manual"')}catch(e){}
 var q=new URLSearchParams(location.search),t=q.get("t"),th=q.get("theme");try{th=th||localStorage.getItem("sakinapv:now-theme");t=t||sessionStorage.getItem("sakinapv:over")}catch(e){}
 if(th){try{localStorage.setItem("sakina:theme",th)}catch(e){}document.documentElement.dataset.theme=th}
@@ -64,7 +64,7 @@ def build():
         out = []; pos = 0
         for m in re.finditer(r"(<script(?![^>]*\bsrc=)[^>]*>)(.*?)(</script>)", s, re.S): out += [fix(s[pos:m.start()]), m[1], js(m[2]), m[3]]; pos = m.end()
         out.append(fix(s[pos:])); s = "".join(out)
-        s = s.replace("<head>", '<head><meta name="robots" content="noindex,nofollow">' + SHIM, 1)
+        s = s.replace("<head>", '<head><meta name="robots" content="noindex,nofollow">' + SHIM.replace("@PATH@", "/" + src.replace("index.html", "")), 1)
         s = s.replace("</head>", '<link rel="stylesheet" href="world.css"></head>', 1).replace("</body>", f'<script src="world.js" data-page="{name}" defer></script></body>', 1)
         (OUT / f"{name}.html").write_text(s)
     done = set()

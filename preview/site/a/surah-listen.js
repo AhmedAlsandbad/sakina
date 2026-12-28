@@ -253,7 +253,7 @@
      k "stop"; the automatic resume point (sakina:lastRead) is left alone. The place control turns itself off after one
      mark so taps work as before. */
   var RIB_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5h8v19l-4-3.6-4 3.6z" fill="currentColor" opacity=".9"/><path d="M9.6 2.5v15.6M14.4 2.5v15.6" stroke="#fff" stroke-opacity=".35" stroke-width=".7" stroke-dasharray="1.2 1.2" fill="none"/></svg>';
-  var SLUG = location.pathname.replace(/\/$/, "").split("/").pop();
+  var SLUG = (window.__path||location.pathname).replace(/\/$/, "").split("/").pop();
   var bannerName = function () { var b = page.querySelector(".surah-banner b"); return b ? b.textContent.trim() : ""; };
   var readMarks = function () { var l = store.get("ayahMarks", []); return Array.isArray(l) ? l : []; };
   var stopMark = function () { return readMarks().find(function (m) { return m && m.k === "stop"; }) || null; };

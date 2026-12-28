@@ -78,7 +78,7 @@
   function prefetch(a) {
     try {
       var u = new URL(a.getAttribute("href"), location.href);
-      if (u.origin !== location.origin || u.pathname === location.pathname || done[u.pathname]) return;
+      if (u.origin !== location.origin || u.pathname === (window.__path||location.pathname) || done[u.pathname]) return;
       if (navigator.connection && navigator.connection.saveData) return;
       done[u.pathname] = 1;
       var l = document.createElement("link");
