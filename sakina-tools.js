@@ -206,7 +206,10 @@
       if (!inf.playing) return;
       var au = app.audio, t = au.currentTime * 1000, end = single.endMs;
       if (au.duration && isFinite(au.duration)) end = Math.min(end, au.duration * 1000 - 250);
-      /* the listener seeked away from this ayah: hand playback back to them */
+      /* the listener seeked away from this ayah: hand playback back to them. Only once playback has reached the ayah:
+         right after the tap the file still sits at 0 while it seeks, which used to cancel the stop, so the
+         recitation ran on into the next ayat (row 98, coordinator's live check Dec 28) */
+      if (!single.seen) { if (t >= single.startMs - 400 && t <= single.endMs) single.seen = true; else return; }
       if (t < single.startMs - 1500) { cancelSingle(); return; }
       if (t < end - 40) return;
       var done = single; cancelSingle();
