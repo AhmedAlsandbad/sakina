@@ -2,7 +2,7 @@
 import sys, os, json; from playwright.sync_api import sync_playwright
 B, O = sys.argv[1], sys.argv[2]; os.makedirs(O, exist_ok=True)
 SEL = set(filter(None, os.environ.get("ONLY", "").split(",")))
-ROUTES = {"listen": "listen", "adhkar": "adhkar", "dhikr": "reader/m:5", "dhikrlong": "reader/m:0", "dhikre": "reader/e:9", "dhikrs": "reader/s:2", "dhikrp": "reader/p:1", "dua": "dua/distress", "dualong": "dua/qunut-witr", "ruqyah": "ruqyah", "mushaf170": "mushaf/170", "mushaf1": "mushaf/1", "mushaf604": "mushaf/604"}
+ROUTES = {"listen": "listen", "adhkar": "adhkar", "dhikr": "reader/m:5", "dhikrlong": "reader/m:0", "dhikre": "reader/e:9", "dhikrs": "reader/s:2", "dhikrp": "reader/p:1", "dua": "dua/distress", "dualong": "dua/qunut-witr", "ruqyah": "ruqyah", "tasbih": "tasbih", "mushaf170": "mushaf/170", "mushaf1": "mushaf/1", "mushaf604": "mushaf/604"}
 log = []
 def page(b, w, h, theme, t, touch=True, scale=2):
     c = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=scale, has_touch=touch, locale="ar", timezone_id="Asia/Dubai"); p = c.new_page()
@@ -26,7 +26,7 @@ with sync_playwright() as pw:
         for n in ["listen", "adhkar", "dua", "ruqyah"]: go(p, ROUTES[n], 700); p.evaluate("document.querySelector('.dock').style.position='absolute'"); shot(p, f"full-{n}-{theme}", True)
         c.close()
         c, p = page(b, 1440, 900, theme, t, False, 1)
-        for n in ["listen", "adhkar", "dhikr", "dua", "ruqyah", "mushaf170"]: go(p, ROUTES[n]); shot(p, f"desk-{n}-{theme}"); over(p, "desk " + n)
+        for n in ["listen", "adhkar", "dhikr", "dua", "ruqyah", "tasbih", "mushaf170"]: go(p, ROUTES[n]); shot(p, f"desk-{n}-{theme}"); over(p, "desk " + n)
         c.close()
     for t, n in [(330, "fajr"), (430, "rise"), (745, "noon"), (930, "asr"), (1050, "gold"), (1064, "magh"), (1100, "dusk"), (150, "late")] if PART == "hours" else []:
         th = "dark" if t < 423 or t >= 1061 else "light"; c, p = page(b, 440, 763, th, t, scale=1)
@@ -44,6 +44,6 @@ with sync_playwright() as pw:
         go(p, "reader/m:0"); [p.click("#rdK") or p.wait_for_timeout(900) for _ in range(3)]; shot(p, "r-count"); p.click("#rdL"); p.wait_for_timeout(600); shot(p, "r-list")
         p.evaluate("(()=>{const s={d:today(),c:D.sets.m.map(d=>d.c),i:15};s.c[15]--;store.set('s:m',s);store.set('rlist',false)})()"); go(p, "reader/m"); p.click("#rdK"); p.wait_for_timeout(2600); shot(p, "r-fin")
         go(p, "adhkar"); p.click('[data-set="s"]'); p.wait_for_timeout(700); shot(p, "a-lapse"); p.wait_for_timeout(2500); shot(p, "a-sleep"); go(p, "dua/distress"); p.click('[data-k="focus"]'); p.wait_for_timeout(700); shot(p, "d-focus")
-        go(p, "ruqyah"); p.click("#rqO"); p.wait_for_timeout(700); shot(p, "q-opts"); p.click("#shX"); p.click("#nowB"); p.wait_for_timeout(700); shot(p, "time"); go(p, "listen", 2700); shot(p, "l-leaf"); go(p, "compare"); shot(p, "cmp")
+        go(p, "ruqyah"); p.click("#rqO"); p.wait_for_timeout(700); shot(p, "q-opts"); p.click("#shX"); p.click("#nowB"); p.wait_for_timeout(700); shot(p, "time"); go(p, 'tasbih'); [p.mouse.click(220,330) or p.wait_for_timeout(120) for _ in range(7)]; p.wait_for_timeout(500); shot(p, 'ts-7'); go(p, "listen", 2700); shot(p, "l-leaf"); go(p, "compare"); shot(p, "cmp")
     b.close()
 log = sorted(set(log)); json.dump(log, open(O + f"/log-{PART}.json", "w"), ensure_ascii=False, indent=1); print("\n".join(log))

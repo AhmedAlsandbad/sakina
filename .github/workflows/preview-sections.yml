@@ -26,7 +26,7 @@ jobs:
           case "$MSG" in *"[before]"*) python preview/ci/before.py http://127.0.0.1:8000 out > out/before.log 2>&1 || true;; esac
           case "$MSG" in *"[pages]"*) python preview/ci/pages.py out > out/pages.log 2>&1 || true;; esac
           case "$MSG" in *"[shots]"*) for k in light dark hours states; do python preview/ci/shots.py http://127.0.0.1:8000 out $k > out/shots-$k.log 2>&1 & done; sleep 1; wait $(jobs -p | tail -4);; esac
-          case "$MSG" in *"[test]"*) python preview/ci/test.py http://127.0.0.1:8000 out > out/test.log 2>&1 || true;; esac
+          case "$MSG" in *"[test]"*) for e in chromium webkit; do for k in mushaf rest; do timeout 400 python preview/ci/test.py http://127.0.0.1:8000 out $e $k > out/test-$e-$k.log 2>&1 & done; done; sleep 1; wait $(jobs -p | tail -4);; esac
       - name: Publish
         if: always()
         run: |
