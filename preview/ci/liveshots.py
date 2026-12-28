@@ -3,7 +3,7 @@ import sys, os, json, io; from PIL import Image; from playwright.sync_api import
 B, O, PART = sys.argv[1:4]; log = []
 def page(b, w, h, theme, t, scale=1.5):
     c = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=scale, has_touch=w < 900, is_mobile=w < 900, locale="ar", timezone_id="Asia/Dubai"); c.add_init_script("try{localStorage.setItem('sakina:tipsSeen','1')}catch(e){}"); p = c.new_page(); p.on("pageerror", lambda e: log.append("ERR " + str(e)[:260])); p.q = f"?t={t}&theme={theme}"; return c, p
-INIT = "try{localStorage.setItem('sakina:wird',JSON.stringify({kind:'juz1',startPage:1,weekStart:'2026-12-26',done:{'2026-12-26':1,'2026-12-27':1,'2026-12-28':1}}))}catch(e){}"
+INIT = "try{localStorage.setItem('sakina:wird',JSON.stringify({kind:'juz1',startPage:1,weekStart:'2026-12-26',counter:{},done:{'2026-12-26':1,'2026-12-27':1,'2026-12-28':1}}))}catch(e){}"
 def go(p, n, h="", wait=3200): p.goto(f"{B}/preview/site/{n}.html{p.q}{h}"); p.wait_for_timeout(wait)
 def full(p, n):
     """the page as it is seen: one screen at a time, joined"""

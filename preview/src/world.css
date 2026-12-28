@@ -46,3 +46,4 @@ html:root body #v-radio #ayahDay.ayah-day.warched .hub-head{align-items:center;t
 .wscene.paused *,.wscene .paused *,.wscene :is(.wr,.wend).paused *,.tab-off .wscene *{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.wscene *{animation:none!important}}html[data-motion="reduce"] .wscene *{animation:none!important}
 .in-preview .tabs-bottom,.in-preview #dock{display:none!important}
+.wscene .en1{fill:color-mix(in srgb,var(--mg) 46%,var(--stone))}.wscene .en2{fill:color-mix(in srgb,var(--mg) 74%,var(--stone))}:root[data-theme="dark"] .wscene .en1{fill:#12302a}:root[data-theme="dark"] .wscene .en2{fill:#0d241e}

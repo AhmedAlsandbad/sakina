@@ -73,10 +73,12 @@
 .wscene .cl-h{fill:#fff;opacity:.2}
 .wscene .cl-c{fill:color-mix(in srgb,var(--stone) 84%,#fff)}
 .wscene.tl,.wscene.tl .k-orb{transition:none!important}
+.wscene .k-lamp.nudge{animation:w-nudge 2.6s var(--soft)}
 @keyframes w-drift{from{transform:translateX(-26px)}to{transform:translateX(34px)}}
 @keyframes w-flame{40%{transform:scale(.9,1.14)}70%{transform:scale(1.06,.94)}}
 @keyframes w-fly{0%{transform:translate(-70px,calc(var(--by) + 16px))}50%{transform:translate(48vw,calc(var(--by) - 34px))}100%{transform:translate(112vw,calc(var(--by) - 8px))}}
 @keyframes w-glow{50%{opacity:.72}}
+@keyframes w-nudge{0%{rotate:0deg}18%{rotate:calc(var(--nd,1)*5deg)}42%{rotate:calc(var(--nd,1)*-3.4deg)}66%{rotate:calc(var(--nd,1)*1.8deg)}100%{rotate:0deg}}
 @keyframes w-sway{0%,100%{rotate:-1.6deg}50%{rotate:2deg}}
 @keyframes w-swing{0%,100%{rotate:-1.7deg}50%{rotate:1.7deg}}
 @keyframes w-turn{to{rotate:360deg}}
@@ -129,3 +131,4 @@ html:root body #v-radio #ayahDay.ayah-day.warched .hub-head{align-items:center;t
 .wscene.paused *,.wscene .paused *,.wscene :is(.wr,.wend).paused *,.tab-off .wscene *{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.wscene *{animation:none!important}}html[data-motion="reduce"] .wscene *{animation:none!important}
 .in-preview .tabs-bottom,.in-preview #dock{display:none!important}
+.wscene .en1{fill:color-mix(in srgb,var(--mg) 46%,var(--stone))}.wscene .en2{fill:color-mix(in srgb,var(--mg) 74%,var(--stone))}:root[data-theme="dark"] .wscene .en1{fill:#12302a}:root[data-theme="dark"] .wscene .en2{fill:#0d241e}

@@ -28,6 +28,7 @@ jobs:
           case "$MSG" in *"[shots]"*) for k in light dark hours states; do python preview/ci/shots.py http://127.0.0.1:8000 out $k > out/shots-$k.log 2>&1 & done; sleep 1; wait $(jobs -p | tail -4);; esac
           case "$MSG" in *"[test]"*) for e in chromium webkit; do for k in mushaf rest; do timeout 400 python preview/ci/test.py http://127.0.0.1:8000 out $e $k > out/test-$e-$k.log 2>&1 & done; done; sleep 1; wait $(jobs -p | tail -4);; esac
           case "$MSG" in *"[live]"*) for k in light dark desk hours; do timeout 300 python preview/ci/liveshots.py http://127.0.0.1:8000 out $k > out/live-$k.log 2>&1 & done; sleep 1; wait $(jobs -p | tail -4);; esac
+          case "$MSG" in *"[contrast]"*) for k in day-app eve-app day-site eve-site; do timeout 300 python preview/ci/contrast.py http://127.0.0.1:8000 out $k > out/contrast-$k.log 2>&1 & done; sleep 1; wait $(jobs -p | tail -4);; esac
       - name: Publish
         if: always()
         run: |
