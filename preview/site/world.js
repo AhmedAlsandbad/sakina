@@ -276,7 +276,7 @@ const at = e => { const r = e.getBoundingClientRect(); return { t: r.top + scrol
 const cap = e => e.closest(".sh") || e;
 let mk = "";
 function anchors() { const a = []; const add = (s, v) => { const e = $(s); if (seen(e)) a.push([at(cap(e)).b, v]); };
-  if (PG === "home") { if (isP()) { add("#v-prayer .sh", "none"); } else { add("#stationsHeading", "palms"); } add(".why-sakina .sh", "town"); add("#v-radio .why-grid~.sh", "grove"); $$("main .sh").filter(e => seen(e) && !e.closest("#v-radio .hub") && !/stationsHeading|whyTitle/.test(e.innerHTML + e.id)).slice(-1).forEach(e => !e.closest(".why-sakina") && !e.querySelector("#pCity") && a.push([at(e).b, "grove"])); }
+  if (PG === "home") { if (isP()) { add("#v-prayer .sh", "none"); } else { add("#stationsHeading", "palms"); } add(".why-sakina .sh", "town"); add("#v-radio .why-grid~.sh", "grove"); $$("main .sh").filter(e => seen(e) && !e.closest("#v-radio .hub") && !/stationsHeading|whyTitle/.test(e.innerHTML + e.id)).slice(-1).forEach(e => { const h = $("h2", e) || e; if (!e.closest(".why-sakina") && !e.querySelector("#pCity")) a.push([at(h).b + 8, "grove"]); }); }
   if (PG === "reciters") $$(".seo-content>h2,.seo-content>section>h2").slice(1).filter(seen).forEach((e, i) => a.push([at(e).b, "lamps"]));
   return a; }
 function place() {
@@ -303,7 +303,7 @@ function sky() { light(host, Clock.now()); if (hub && PG === "home") { const c =
 const eye = new IntersectionObserver(es => es.forEach(e => { if (e.target === topEl) e.isIntersecting ? T.on() : T.off(); else e.target.classList.toggle("paused", !e.isIntersecting); }), { rootMargin: "60px" });
 let pr = 0; const again = () => { if (!pr) pr = requestAnimationFrame(() => { pr = 0; place(); }); };
 place(); sky(); eye.observe(topEl); eye.observe(endEl); cab && eye.observe(cab); again();
-new ResizeObserver(() => { again(); if (cab && !cab.dataset.o) { cab.dataset.o = 1; eye.observe(cab); sky(); } }).observe($("main")); addEventListener("resize", again); addEventListener("hashchange", () => setTimeout(again, 60)); addEventListener("load", again);
+new ResizeObserver(() => { again(); if (cab && !cab.dataset.o) { cab.dataset.o = 1; eye.observe(cab); sky(); } }).observe($("main")); hub && new ResizeObserver(again).observe(hub); $(".seo-head") && new ResizeObserver(again).observe($(".seo-head")); document.fonts && document.fonts.ready.then(again); [400, 1200, 2600].forEach(t => setTimeout(again, t)); addEventListener("resize", again); addEventListener("hashchange", () => setTimeout(again, 60)); addEventListener("load", again);
 hub && new MutationObserver(sky).observe(hub, { attributes: true, attributeFilter: ["style", "data-sky"] }); setInterval(() => { if (!document.hidden) sky(); }, 60000);
 new MutationObserver(() => { again(); sky(); }).observe(root, { attributes: true, attributeFilter: ["data-theme", "data-text"] });
 if (PG === "khatma") { const a = $("#wirdApp"); a && new MutationObserver(() => T.live && T.build()).observe(a, { childList: true, subtree: true }); }

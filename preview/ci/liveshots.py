@@ -1,14 +1,22 @@
 """The site's own pages inside the preview, with the scenery behind them: phone and desktop, Paper and Night, several hours."""
-import sys, os, json; from playwright.sync_api import sync_playwright
+import sys, os, json, io; from PIL import Image; from playwright.sync_api import sync_playwright
 B, O, PART = sys.argv[1:4]; log = []
 def page(b, w, h, theme, t, scale=1.5):
-    c = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=scale, has_touch=w < 900, is_mobile=w < 900, locale="ar", timezone_id="Asia/Dubai"); p = c.new_page(); p.on("pageerror", lambda e: log.append("ERR " + str(e)[:260])); p.q = f"?t={t}&theme={theme}"; return c, p
+    c = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=scale, has_touch=w < 900, is_mobile=w < 900, locale="ar", timezone_id="Asia/Dubai"); c.add_init_script("try{localStorage.setItem('sakina:tipsSeen','1')}catch(e){}"); p = c.new_page(); p.on("pageerror", lambda e: log.append("ERR " + str(e)[:260])); p.q = f"?t={t}&theme={theme}"; return c, p
 def go(p, n, h="", wait=3200): p.goto(f"{B}/preview/site/{n}.html{p.q}{h}"); p.wait_for_timeout(wait)
 def full(p, n):
-    H = p.evaluate("document.documentElement.scrollHeight"); y = 0
-    while y < H: p.evaluate(f"scrollTo(0,{y})"); p.wait_for_timeout(180); y += 700
-    p.evaluate("scrollTo(0,0);document.querySelectorAll('#dock,.dock,.tabs-bottom').forEach(e=>e.style.visibility='hidden')"); p.wait_for_timeout(500); p.screenshot(path=f"{O}/live-{n}.jpg", type="jpeg", quality=80, full_page=True)
+    """the page as it is seen: one screen at a time, joined"""
+    vw, vh = p.evaluate("[innerWidth,innerHeight]"); H = p.evaluate("document.documentElement.scrollHeight"); y = 0; parts = []
+    while y < min(H, 9000):
+        p.evaluate(f"scrollTo({{top:{y},behavior:'instant'}})"); p.wait_for_timeout(420 if y else 900); ry = p.evaluate("scrollY"); im = Image.open(io.BytesIO(p.screenshot(type="png"))); k = im.size[0] / vw
+        if y == 0: p.add_style_tag(content="header.top,#dock,.dock,.tabs-bottom{visibility:hidden!important}"); parts.append(im)
+        else: parts.append(im.crop((0, round((y - ry) * k), im.size[0], im.size[1])))
+        y += vh; H = p.evaluate("document.documentElement.scrollHeight")
+    out = Image.new("RGB", (parts[0].size[0], sum(q.size[1] for q in parts))); yy = 0
+    for q in parts: out.paste(q, (0, yy)); yy += q.size[1]
+    out.save(f"{O}/live-{n}.jpg", quality=80)
     r = p.evaluate("[document.documentElement.scrollWidth,innerWidth]"); r[0] > r[1] + 1 and log.append(f"overflow {n} {r}")
+    log.append(n + " " + p.evaluate("""(()=>{const t=document.querySelector('.wtop'),r=t.getBoundingClientRect();return JSON.stringify([r.top+scrollY,r.height,t.innerHTML.length,t.className,document.documentElement.className.slice(0,80),getComputedStyle(document.querySelector('main')).backgroundColor])})()"""))
 with sync_playwright() as pw:
     b = pw.chromium.launch()
     if PART in ("light", "dark"):
