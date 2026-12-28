@@ -1072,6 +1072,12 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
         # Reciter×surah pages carry no FAQ at all (schema stripped above).
         main_html = add_visible_faq(main_html, page, en)
     main_html = add_cluster_content(add_daily_links(main_html, page, en), page, en, content)
+    if page["path"] in ("ramadan", "en/ramadan"):
+        # Row 87 (Dec 27): season.js fills these two; printing them here, with their room kept, stops the page jumping
+        main_html = main_html.replace('<section class="box rm-times">',
+                                      '<section id="rmCountdown" class="sakina-cd rm-ph"></section>'
+                                      '<section class="sakina-prep rm-ph" id="rmPrep"></section>'
+                                      '<section class="box rm-times">', 1)
     if not en:
         main_html = FACTS_RE.sub(lambda m: m.group(0).translate(AR_DIGITS), main_html)
     if main_html.count("</h1>") == 1:

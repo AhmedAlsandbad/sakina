@@ -78,6 +78,12 @@ with sync_playwright() as p:
             except Exception: pass
         pg.wait_for_load_state("load", timeout=90000); pg.wait_for_timeout(2500)
         res[nm] = {"log": pg.evaluate("() => window.__log"), "loaded": sheets}
+        if "ramadan" in nm:
+            for vw in (360, 390, 412, 600, 768, 1024, 1440):
+                pg.set_viewport_size({"width": vw, "height": h}); pg.wait_for_timeout(400)
+                res[nm].setdefault("rmh", []).append([vw, pg.evaluate("""() => { const a = document.getElementById('ramadanApp'), c = document.getElementById('rmCountdown'), q = document.getElementById('rmPrep');
+                  return [c && Math.round(c.getBoundingClientRect().height), q && Math.round(q.getBoundingClientRect().height), getComputedStyle(a).display, getComputedStyle(a).rowGap,
+                    q && Math.round(q.getBoundingClientRect().top - c.getBoundingClientRect().bottom)]; }""")])
         ctx.close()
     b.close()
 json.dump(res, open(OUT / "shift.json", "w"), ensure_ascii=False, indent=0)
