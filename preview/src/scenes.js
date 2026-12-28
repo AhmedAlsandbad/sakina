@@ -7,8 +7,8 @@ const layer = (w, h, d, body, cls = "", x) => '<div class="k-ly ' + cls + '" dat
 const Scenes = {
   /* اقرأ واستمع: a terrace at the edge of the land, where the open mushaf stands on its rehal and gives its own light */
   listen(w, H) {
-    const hh = wide(w) ? 600 : 548, hz = wide(w) ? 372 : 356, c = w / 2; this.host.style.setProperty("--hero", hh + "px");
-    this.arc = { x0: w * .86, x1: w * .14, y: hz - 6, h: hz - 120 };
+    const hh = wide(w) ? 600 : 548, hz = wide(w) ? 372 : 356, c = w / 2; this.host.parentNode.style.setProperty("--hero", hh + "px");
+    this.arc = { x0: w * .86, x1: w * .14, y: hz - 6, h: hz - 6 - (wide(w) ? 176 : 196) };
     const far = wave(w, x => hz + 4 - 26 * Math.exp(-(((x - w * .8) / (w * .24)) ** 2)) - 16 * Math.exp(-(((x - w * .12) / (w * .2)) ** 2)) + 3 * Math.sin(x / 47), hh), mid = wave(w, x => hz + 34 - 12 * Math.sin(x / w * 4.2 + .7), hh);
     const py = hz + 74, st = [];
     for (let i = 0, n = Math.ceil(w / 44) + 1, bw = w / (n - 1); i < n; i++) st.push('<path class="tr-b" d="' + Draw.arch(R1(i * bw - 13), R1(i * bw + 13), py + 9, py + 22, py + 40) + '"/>');
@@ -17,12 +17,12 @@ const Scenes = {
       layer(w, hh, .18, '<path class="h2" d="' + mid + '"/>' + Draw.palm(w * .09, hz + 40, 1.25, 0) + Draw.palm(w * .165, hz + 46, .9, 2) + Draw.cypress(w * .93, hz + 44, .9) + Draw.cypress(w * .965, hz + 46, .7), "", 22) +
       '<div class="k-halo" style="left:' + c + "px;top:" + (hz - 40) + 'px"></div>' +
       layer(w, hh + 40, 0, '<defs>' + Draw.lattice("ltA", 30) + '</defs><rect class="tr-f" y="' + (py + 6) + '" width="' + w + '" height="60"/><rect class="tr-t" y="' + (py - 4) + '" width="' + w + '" height="12"/>' + st.join("") + '<rect class="tr-t" y="' + (py + 42) + '" width="' + w + '" height="6"/>', "", 0) +
-      '<div class="tr-floor" style="top:' + (py + 46) + 'px"></div>' + closing.hills(w, H);
+      '<div class="tr-floor" style="top:' + (py + 46) + 'px"><svg class="tr-l" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path d="' + [14, 34, 62, 100, 152, 224].map(y => "M0 " + y + "H400").join("") + [-900, -620, -400, -230, -100, 0, 100, 200, 300, 400, 500, 630, 800, 1020, 1300].map(x => "M" + R1(200 + (x - 200) * .32) + " 0L" + x + " 300").join("") + '"/></svg></div>' + closing.hills(w, H);
   },
   /* الأذكار: a quiet room by a window. The view outside is the hour of the chosen adhkar */
   adhkar(w, H) {
     const W = wide(w), ww = W ? 640 : Math.min(w - 76, 420), x0 = (w - ww) / 2, x1 = x0 + ww, yt = W ? 88 : 76, yb = W ? 470 : 452, ys = yt + (W ? 190 : 156), hz = yb - 84, vh = yb - yt;
-    this.host.style.setProperty("--hero", yb + "px"); this.host.style.setProperty("--ww", ww + "px"); this.arc = { x0: ww * .84, x1: ww * .16, y: hz - yt - 4, h: (hz - yt) * .52 };
+    this.host.parentNode.style.setProperty("--hero", yb + "px"); this.host.parentNode.style.setProperty("--ww", ww + "px"); this.arc = { x0: ww * .84, x1: ww * .16, y: hz - yt - 4, h: (hz - yt) * .52 };
     const a = Draw.arch(x0, x1, yt, ys, yb), o = 11, ab = Draw.arch(x0 - o, x1 + o, yt - o * 1.25, ys, yb), out = Draw.arch(x0 - 24, x1 + 24, yt - 29, ys, yb);
     const hy = hz - yt, far = wave(ww, x => hy + 6 - 18 * Math.exp(-(((x - ww * .3) / (ww * .3)) ** 2)) + 2 * Math.sin(x / 31), vh), near = wave(ww, x => hy + 36 + 5 * Math.sin(x / ww * 5 + 1), vh);
     const beads = []; for (let i = 0; i < 25; i++) { const t = i / 24, bx = x1 - 66 + Math.sin(t * Math.PI) * 26 * (t < .5 ? -1 : -1) + (t - .5) * 34, by = yb + 24 + Math.sin(t * Math.PI) * 92; beads.push([bx, by]); }
@@ -40,7 +40,7 @@ const Scenes = {
   },
   /* الدعاء: a mihrab as tall as the page, lit by one lamp; the dua is read inside it */
   dua(w, H) {
-    const W = wide(w), m = W ? Math.max(40, (w - 860) / 2) : 14, x0 = m + 16, x1 = w - x0, yt = 76, ys = W ? 300 : 246, c = w / 2, yb = H - 118; this.host.style.setProperty("--in", x0 + "px"); this.arc = { x0: w * .8, x1: w * .2, y: 300, h: 180 };
+    const W = wide(w), m = W ? Math.max(40, (w - 860) / 2) : 14, x0 = m + 16, x1 = w - x0, yt = 76, ys = W ? 300 : 246, c = w / 2, yb = H - 118; this.host.parentNode.style.setProperty("--in", x0 + "px"); this.arc = { x0: w * .8, x1: w * .2, y: 300, h: 180 };
     const inn = Draw.arch(x0 + 9, x1 - 9, yt + 16, ys + 4, yb);
     const col = x => '<rect class="cl-s" x="' + (x - 8) + '" y="' + (ys + 22) + '" width="16" height="' + (yb - ys - 48) + '"/><rect class="cl-h" x="' + (x - 4) + '" y="' + (ys + 24) + '" width="3" height="' + (yb - ys - 52) + '"/><path class="cl-c" d="M' + (x - 13) + " " + (ys + 2) + "h26l-3 9c-2 5-3 7-3 12h-14c0-5-1-7-3-12z\"/><path class=\"cl-c\" d=\"M" + (x - 9) + " " + (yb - 26) + "h18l4 14v14h-26v-14z\"/>";
     return '<div class="mh-wall"></div>' + layer(w, ys + 420, 0, "<defs>" + Draw.lattice("ltM", 40) + '</defs><rect width="' + w + '" height="' + (ys + 40) + '" fill="url(#ltM)" class="mh-pat"/>', "", 4) +
@@ -51,7 +51,7 @@ const Scenes = {
   },
   /* الرقية: a garden with a stream that runs the whole length of the page and turns between its parts */
   ruqyah(w, H) {
-    const W = wide(w), hh = W ? 560 : 520, hz = W ? 268 : 250; this.host.style.setProperty("--hero", hh + "px"); this.arc = { x0: w * .84, x1: w * .16, y: hz - 8, h: hz - 90 };
+    const W = wide(w), hh = W ? 560 : 520, hz = W ? 268 : 250; this.host.parentNode.style.setProperty("--hero", hh + "px"); this.arc = { x0: w * .47, x1: w * .09, y: hz - 8, h: hz - 8 - 128 };
     const far = wave(w, x => hz + 2 - 20 * Math.sin(x / w * 3 + .4), hh), mid = wave(w, x => hz + 34 - 9 * Math.sin(x / w * 5 + 2), hh), near = wave(w, x => hz + 78 + 8 * Math.sin(x / w * 4 + .6), hh);
     const bends = $$(".bend", this.host.parentNode).map(b => b.offsetTop + b.offsetHeight / 2), side = i => i % 2 ? w - 9 : 9, sw = W ? 54 : 34;
     /* the stream comes from the far hill, widens to the foreground, then follows the page */
@@ -65,17 +65,17 @@ const Scenes = {
     return skyLayer(hz + 120) + layer(w, hz + 30, .4, Draw.stars(w, hz - 50, W ? 60 : 30, 11) + Draw.orb(17, "ru") + Draw.clouds(w, 104, W ? 1.4 : .95) + Draw.birds(w * .24, 170, .85), "ly-sky", 8) +
       layer(w, hh, .26, '<path class="h1" d="' + far + '"/>' + [.05, .11, .16, .87, .93, .98].map((q, i) => Draw.cypress(w * q, hz + 18, .7 + (i % 3) * .16)).join(""), "", 14) +
       layer(w, hh, .13, '<path class="h2" d="' + mid + '"/>' + bush(w * .02, hz + 52, 1.2) + bush(w * .22, hz + 50, .8) + bush(w * .8, hz + 52, 1) + bush(w * .98, hz + 56, 1.35) + Draw.palm(w * .9, hz + 62, 1.15, 1), "", 20) +
-      '<div class="gd-ground" style="top:' + (hz + 74) + 'px"></div>' +
-      '<div class="k-ly" data-d="0">' + svg(w, H, '<path class="gd-near" d="' + near.replace(/L[\d.-]+ [\d.-]+L-20 [\d.-]+Z$/, "L" + (w + 20) + " " + (hh + 30) + "L-20 " + (hh + 30) + "Z") + '" opacity="0"/>' + streamTop(w, hz, y1) + '<path class="wt-r" stroke-width="' + (sw + 8) + '" d="' + bodyOf(line, y1) + '"/><path class="wt" stroke-width="' + sw + '" d="' + bodyOf(line, y1) + '"/><path class="wt-l" d="' + bodyOf(line, y1) + '"/><path class="wt-l two" d="' + bodyOf(line, y1) + '"/>' + lily + bank.join("") + pond(w, end)) + "</div>" +
+      '<div class="gd-ground" style="top:' + (hz + 98) + 'px"></div>' +
+      '<div class="k-ly" data-d="0">' + svg(w, H, '<path class="gd-near" d="' + near.replace(/L[\d.-]+ [\d.-]+L-20 [\d.-]+Z$/, "L" + (w + 20) + " " + (hz + 99) + "L-20 " + (hz + 99) + "Z") + '"/>' + streamTop(w, hz, y1) + '<path class="wt-r" stroke-width="' + (sw + 8) + '" d="' + bodyOf(line, y1) + '"/><path class="wt" stroke-width="' + sw + '" d="' + bodyOf(line, y1) + '"/><path class="wt-l" d="' + bodyOf(line, y1) + '"/><path class="wt-l two" d="' + bodyOf(line, y1) + '"/>' + lily + bank.join("") + pond(w, end)) + "</div>" +
       layer(w, hh + 30, -.05, reeds(w * .07, hh - 6, 1.1) + reeds(w * .12, hh + 4, .8) + Draw.tuft(w * .9, hh - 30, 1.5) + Draw.flower(w * .84, hh - 44, 0) + Draw.flower(w * .9, hh - 60, 1) + Draw.flower(w * .95, hh - 40, 2) + Draw.flower(w * .24, hh - 78, 1), "", 34) + '<div class="ripples"></div>';
     function streamTop() { return '<path class="wt-r2" d="' + ribbon(w, hz, y1, 5) + '"/><path class="wt-s" d="' + ribbon(w, hz, y1, 0) + '"/><g class="glints">' + [[.5, 70, 12], [.4, 104, 22], [.52, 140, 30], [.66, 168, 34], [.52, 200, 40], [.3, 232, 46]].map((q, i) => '<path style="--i:' + i + '" d="M' + R1(w * q[0] - q[2] / 2) + " " + (hz + q[1]) + "h" + q[2] + '"/>').join("") + "</g>"; }
   },
   /* the reading room for one dhikr: a still place whose light is the time of that set */
   reader(w, H) {
     const k = this.kind || "m", W = wide(w), hz = H - (W ? 210 : 232), T = { m: TT.R + 26, e: TT.M - 6, s: TT.I + 170, p: null }[k]; this.time = () => T == null ? Clock.now() : T; this.fixed = true;
-    const sky = skyLayer(H, 0) + layer(w, H, 0, Draw.stars(w, hz - 60, W ? 70 : 40, 9) + (k === "m" ? rays(w * .74, hz) : "") + Draw.orb(k === "s" ? 26 : 22, "re") + Draw.clouds(w, k === "s" ? 118 : 96, W ? 1.6 : 1.1) + (k === "m" ? Draw.birds(w * .2, 150, 1) + Draw.birds(w * .5, 96, .7) : ""), "ly-sky", 10);
-    if (k === "m") { this.arc = { x0: w * .74, x1: w * .74, y: hz + 2, h: 0 }; return sky + layer(w, H, 0, '<path class="h1" d="' + wave(w, x => hz - 14 * Math.exp(-(((x - w * .25) / 120) ** 2)) + 4 * Math.sin(x / 50), H) + '"/>', "", 14) + layer(w, H, 0, '<path class="h2" d="' + wave(w, x => hz + 40 - 10 * Math.sin(x / w * 4), H) + '"/>' + Draw.palm(w * .1, hz + 46, 1.2, 0) + Draw.palm(w * .18, hz + 52, .8, 2), "", 22) + layer(w, H, 0, '<path class="h3" d="' + wave(w, x => hz + 92 + 6 * Math.sin(x / w * 5 + 1), H) + '"/>' + [.06, .2, .84, .95].map(q => Draw.tuft(w * q, hz + 100, 1.4)).join(""), "", 32); }
-    if (k === "e") { this.arc = { x0: w * .3, x1: w * .3, y: hz + 6, h: 0 }; return sky + layer(w, H, 0, '<path class="h1" d="' + wave(w, x => hz + 2 - 18 * Math.exp(-(((x - w * .72) / 110) ** 2)) + 3 * Math.sin(x / 44), H) + '"/>' + Draw.mosque(w * .72, hz - 12, W ? 1.5 : 1.25, 1) + Draw.houses(w * .5, hz + 2, 1.1), "lit", 14) + layer(w, H, 0, '<path class="h2" d="' + wave(w, x => hz + 44 + 8 * Math.sin(x / w * 5), H) + '"/>' + Draw.cypress(w * .06, hz + 56, 1.1) + Draw.cypress(w * .12, hz + 58, .85), "", 22) + layer(w, H, 0, '<path class="h3" d="' + wave(w, x => hz + 96 + 5 * Math.sin(x / w * 6), H) + '"/>', "", 32); }
+    const sky = skyLayer(H, 0) + layer(w, H, 0, Draw.stars(w, hz - 60, W ? 70 : 40, 9) + (k === "m" ? rays(w * .8, hz - 34) : "") + Draw.orb(k === "s" ? 26 : 22, "re") + Draw.clouds(w, k === "s" ? 118 : 96, W ? 1.6 : 1.1) + (k === "m" ? Draw.birds(w * .2, 150, 1) + Draw.birds(w * .5, 96, .7) : ""), "ly-sky", 10);
+    if (k === "m") { this.arc = { x0: w * .8, x1: w * .8, y: hz - 34, h: 0 }; return sky + layer(w, H, 0, '<path class="h1" d="' + wave(w, x => hz - 14 * Math.exp(-(((x - w * .25) / 120) ** 2)) + 4 * Math.sin(x / 50), H) + '"/>', "", 14) + layer(w, H, 0, '<path class="h2" d="' + wave(w, x => hz + 40 - 10 * Math.sin(x / w * 4), H) + '"/>' + Draw.palm(w * .1, hz + 46, 1.2, 0) + Draw.palm(w * .18, hz + 52, .8, 2), "", 22) + layer(w, H, 0, '<path class="h3" d="' + wave(w, x => hz + 92 + 6 * Math.sin(x / w * 5 + 1), H) + '"/>' + [.06, .2, .84, .95].map(q => Draw.tuft(w * q, hz + 100, 1.4)).join(""), "", 32); }
+    if (k === "e") { this.arc = { x0: w * .2, x1: w * .2, y: hz - 26, h: 0 }; return sky + layer(w, H, 0, '<path class="h1" d="' + wave(w, x => hz + 2 - 18 * Math.exp(-(((x - w * .72) / 110) ** 2)) + 3 * Math.sin(x / 44), H) + '"/>' + Draw.mosque(w * .72, hz - 12, W ? 1.5 : 1.25, 1) + Draw.houses(w * .5, hz + 2, 1.1), "lit", 14) + layer(w, H, 0, '<path class="h2" d="' + wave(w, x => hz + 44 + 8 * Math.sin(x / w * 5), H) + '"/>' + Draw.cypress(w * .06, hz + 56, 1.1) + Draw.cypress(w * .12, hz + 58, .85), "", 22) + layer(w, H, 0, '<path class="h3" d="' + wave(w, x => hz + 96 + 5 * Math.sin(x / w * 6), H) + '"/>', "", 32); }
     if (k === "s") { this.arc = { x0: w * .26, x1: w * .26, y: 176, h: 0 }; const roof = '<path class="h2" d="M-20 ' + (hz + 60) + "H" + w * .16 + "V" + (hz + 34) + "H" + w * .34 + "V" + (hz + 52) + "H" + w * .5 + "V" + (hz + 22) + "H" + w * .74 + "V" + (hz + 44) + "H" + (w + 20) + "V" + (H + 20) + 'H-20z"/><g class="ms-win rl"><rect x="' + w * .22 + '" y="' + (hz + 52) + '" width="13" height="18" rx="6"/><rect x="' + w * .58 + '" y="' + (hz + 42) + '" width="14" height="20" rx="7" style="--i:2"/></g><path class="ms-d" d="M' + (w * .62 - 22) + " " + (hz + 22) + 'a22 20 0 0 1 44 0z"/>';
       return sky + layer(w, H, 0, '<path class="h1" d="' + wave(w, x => hz + 14 + 6 * Math.sin(x / 60), H) + '"/>', "", 14) + layer(w, H, 0, roof, "lit", 22) + layer(w, H, 0, '<path class="h3" d="' + wave(w, x => hz + 100 + 5 * Math.sin(x / w * 5), H) + '"/>', "", 32); }
     /* after prayer: the prayer hall, its niche and one lamp */
