@@ -1,0 +1,493 @@
+{
+ "lighthouse": {
+  "/": {
+   "median": {
+    "score": 65,
+    "lcp": 3082,
+    "tbt": 1491,
+    "cls": 0.022,
+    "bootup": 900,
+    "mainthread": 11371
+   },
+   "runs": [
+    {
+     "score": 64,
+     "lcp": 2525,
+     "tbt": 4098,
+     "cls": 0.0,
+     "lcp_el": "<h2 class=\"scene-title\">",
+     "bootup": 2362,
+     "mainthread": 16774
+    },
+    {
+     "score": 66,
+     "lcp": 3309,
+     "tbt": 1178,
+     "cls": 0.022,
+     "lcp_el": "<h2 class=\"scene-title\">",
+     "bootup": 753,
+     "mainthread": 9757
+    },
+    {
+     "score": 65,
+     "lcp": 3082,
+     "tbt": 1491,
+     "cls": 0.022,
+     "lcp_el": "<h2 class=\"scene-title\">",
+     "bootup": 900,
+     "mainthread": 11371
+    }
+   ]
+  },
+  "/surahs/al-kahf/": {
+   "median": {
+    "score": 83,
+    "lcp": 3305,
+    "tbt": 292,
+    "cls": 0.017,
+    "bootup": 116,
+    "mainthread": 2905
+   },
+   "runs": [
+    {
+     "score": 83,
+     "lcp": 3305,
+     "tbt": 294,
+     "cls": 0.017,
+     "lcp_el": "<p>",
+     "bootup": 119,
+     "mainthread": 2905
+    },
+    {
+     "score": 86,
+     "lcp": 3306,
+     "tbt": 185,
+     "cls": 0.017,
+     "lcp_el": "<p>",
+     "bootup": 113,
+     "mainthread": 2914
+    },
+    {
+     "score": 83,
+     "lcp": 3303,
+     "tbt": 292,
+     "cls": 0.017,
+     "lcp_el": "<p>",
+     "bootup": 116,
+     "mainthread": 2819
+    }
+   ]
+  },
+  "/adhkar/morning/": {
+   "median": {
+    "score": 84,
+    "lcp": 3607,
+    "tbt": 39,
+    "cls": 0.096,
+    "bootup": 80,
+    "mainthread": 1326
+   },
+   "runs": [
+    {
+     "score": 84,
+     "lcp": 3605,
+     "tbt": 38,
+     "cls": 0.096,
+     "lcp_el": "<p class=\"quran\">",
+     "bootup": 80,
+     "mainthread": 1326
+    },
+    {
+     "score": 84,
+     "lcp": 3607,
+     "tbt": 39,
+     "cls": 0.096,
+     "lcp_el": "<p class=\"quran\">",
+     "bootup": 82,
+     "mainthread": 1350
+    },
+    {
+     "score": 83,
+     "lcp": 3679,
+     "tbt": 40,
+     "cls": 0.096,
+     "lcp_el": "<p class=\"quran\">",
+     "bootup": 73,
+     "mainthread": 1250
+    }
+   ]
+  },
+  "/radio/": {
+   "median": {
+    "score": 95,
+    "lcp": 2703,
+    "tbt": 0,
+    "cls": 0,
+    "bootup": 48,
+    "mainthread": 1087
+   },
+   "runs": [
+    {
+     "score": 95,
+     "lcp": 2703,
+     "tbt": 0,
+     "cls": 0,
+     "lcp_el": "<p>",
+     "bootup": 48,
+     "mainthread": 1061
+    },
+    {
+     "score": 95,
+     "lcp": 2704,
+     "tbt": 0,
+     "cls": 0,
+     "lcp_el": "<p>",
+     "bootup": 49,
+     "mainthread": 1087
+    },
+    {
+     "score": 96,
+     "lcp": 2703,
+     "tbt": 0,
+     "cls": 0,
+     "lcp_el": "<p>",
+     "bootup": 48,
+     "mainthread": 1125
+    }
+   ]
+  }
+ },
+ "cls": {
+  "/ 390": {
+   "median": 0,
+   "runs": [
+    0,
+    0,
+    0
+   ],
+   "worst_sources": []
+  },
+  "/ramadan/ 390": {
+   "median": 0,
+   "runs": [
+    0,
+    0,
+    0
+   ],
+   "worst_sources": []
+  },
+  "/tasbih/ 390": {
+   "median": 0,
+   "runs": [
+    0,
+    0,
+    0
+   ],
+   "worst_sources": []
+  },
+  "/weekly-wird/ 390": {
+   "median": 0,
+   "runs": [
+    0,
+    0,
+    0
+   ],
+   "worst_sources": []
+  },
+  "/mushaf/ 390": {
+   "median": 0,
+   "runs": [
+    0,
+    0,
+    0
+   ],
+   "worst_sources": []
+  },
+  "/prayer-times/cairo/ 390": {
+   "median": 0,
+   "runs": [
+    0,
+    0,
+    0
+   ],
+   "worst_sources": []
+  },
+  "/adhkar/morning/ 390": {
+   "median": 0,
+   "runs": [
+    0,
+    0,
+    0
+   ],
+   "worst_sources": []
+  },
+  "/ 768": {
+   "median": 0,
+   "runs": [
+    0,
+    0,
+    0
+   ],
+   "worst_sources": []
+  },
+  "/ramadan/ 768": {
+   "median": 0,
+   "runs": [
+    0,
+    0,
+    0
+   ],
+   "worst_sources": []
+  },
+  "/tasbih/ 768": {
+   "median": 0,
+   "runs": [
+    0,
+    0,
+    0
+   ],
+   "worst_sources": []
+  },
+  "/weekly-wird/ 768": {
+   "median": 0,
+   "runs": [
+    0,
+    0,
+    0
+   ],
+   "worst_sources": []
+  },
+  "/mushaf/ 768": {
+   "median": 0,
+   "runs": [
+    0,
+    0,
+    0
+   ],
+   "worst_sources": []
+  },
+  "/prayer-times/cairo/ 768": {
+   "median": 0,
+   "runs": [
+    0,
+    0,
+    0
+   ],
+   "worst_sources": []
+  },
+  "/adhkar/morning/ 768": {
+   "median": 0,
+   "runs": [
+    0,
+    0,
+    0
+   ],
+   "worst_sources": []
+  },
+  "/ 1440": {
+   "median": 0.004,
+   "runs": [
+    0.004,
+    0.004,
+    0.004
+   ],
+   "worst_sources": [
+    [
+     0.002,
+     [
+      "sceneCards 430>366 h65>129",
+      "#text 736>727 h47>47",
+      "radio-brand 878>873 h22>27"
+     ]
+    ],
+    [
+     0.002,
+     [
+      "tabs-top 9>11 h73>50",
+      "hd 25>14 h42>44",
+      "[object SVGAnimatedString] 22>9 h48>54"
+     ]
+    ]
+   ]
+  },
+  "/ramadan/ 1440": {
+   "median": 0,
+   "runs": [
+    0,
+    0,
+    0
+   ],
+   "worst_sources": []
+  },
+  "/tasbih/ 1440": {
+   "median": 0,
+   "runs": [
+    0,
+    0,
+    0
+   ],
+   "worst_sources": [
+    [
+     0,
+     [
+      "#text 669>653 h57>57",
+      "tb-dhikr 660>653 h44>57",
+      "tb-n 706>706 h52>52"
+     ]
+    ]
+   ]
+  },
+  "/weekly-wird/ 1440": {
+   "median": 0.002,
+   "runs": [
+    0.002,
+    0.002,
+    0
+   ],
+   "worst_sources": [
+    [
+     0.002,
+     [
+      "box 770>787 h130>113",
+      "#text 159>150 h49>49",
+      "P 728>744 h31>31"
+     ]
+    ]
+   ]
+  },
+  "/mushaf/ 1440": {
+   "median": 0.075,
+   "runs": [
+    0.075,
+    0.075,
+    0.075
+   ],
+   "worst_sources": [
+    [
+     0.075,
+     [
+      "mrFrame 464>421 h436>479",
+      "#text 150>150 h49>49",
+      "mrIndexBtn 346>346 h45>45"
+     ]
+    ]
+   ]
+  },
+  "/prayer-times/cairo/ 1440": {
+   "median": 0.045,
+   "runs": [
+    0.045,
+    0.045,
+    0.045
+   ],
+   "worst_sources": [
+    [
+     0.001,
+     [
+      "#text 612>612 h50>50",
+      "#text 378>378 h15>15",
+      "#text 453>453 h25>25"
+     ]
+    ],
+    [
+     0.026,
+     [
+      "box 813>669 h87>231",
+      "prayerSummary 606>463 h63>63",
+      "muted 679>535 h48>48"
+     ]
+    ],
+    [
+     0.018,
+     [
+      "box 669>699 h231>201",
+      "prayer-tools 417>519 h46>46",
+      "muted 535>565 h48>48"
+     ]
+    ]
+   ]
+  },
+  "/adhkar/morning/ 1440": {
+   "median": 0.066,
+   "runs": [
+    0.066,
+    0.066,
+    0.066
+   ],
+   "worst_sources": [
+    [
+     0.001,
+     [
+      " 391>391 h32>32"
+     ]
+    ],
+    [
+     0.014,
+     [
+      "#text 608>594 h133>133",
+      "ikhlas 831>791 h69>109",
+      "muted 777>737 h24>24"
+     ]
+    ],
+    [
+     0.051,
+     [
+      "kursi 498>692 h310>208",
+      "ikhlas 791>0 h109>0",
+      "muted 443>474 h24>24"
+     ]
+    ]
+   ]
+  }
+ },
+ "bytes": {
+  "index.html": [
+   185793,
+   48356
+  ],
+  "ui-part2.css": [
+   569240,
+   126630
+  ],
+  "app-core.js": [
+   333510,
+   100880
+  ],
+  "app.bundle.css": [
+   130184,
+   26297
+  ],
+  "seo.bundle.css": [
+   56494,
+   12212
+  ],
+  "styles.css": [
+   64005,
+   14000
+  ],
+  "app-feel.css": [
+   32450,
+   8251
+  ],
+  "home-hub.js": [
+   56878,
+   19037
+  ],
+  "scene-alive.js": [
+   83953,
+   28749
+  ],
+  "ui-refresh.js": [
+   76682,
+   23339
+  ],
+  "seo-core.js": [
+   94406,
+   29617
+  ],
+  "data.js": [
+   21521,
+   6420
+  ]
+ }
+}
