@@ -23,10 +23,10 @@ with sync_playwright() as pw:
     for theme, t in ([("light", 450)] if PART == "light" else [("dark", 1230)] if PART == "dark" else []):
         c, p = page(b, 440, 763, theme, t)
         for n, r in ROUTES.items(): go(p, r); shot(p, f"after-{n}-{theme}"); over(p, n)
-        for n in ["listen", "adhkar", "dua", "ruqyah"]: go(p, ROUTES[n], 700); p.evaluate("document.querySelector('.dock').style.position='absolute'"); shot(p, f"full-{n}-{theme}", True)
+        for n in ["listen", "adhkar", "dua", "ruqyah"]: go(p, ROUTES[n], 700); p.evaluate("document.querySelector('.dock').style.display='none'"); shot(p, f"full-{n}-{theme}", True)
         c.close()
         c, p = page(b, 1440, 900, theme, t, False, 1)
-        for n in ["listen", "adhkar", "dhikr", "dua", "ruqyah", "tasbih", "mushaf170"]: go(p, ROUTES[n]); shot(p, f"desk-{n}-{theme}"); over(p, "desk " + n)
+        for n in ["listen", "adhkar", "dhikr", "dua", "ruqyah", "tasbih", "mushaf170"]: go(p, ROUTES[n]); shot(p, f"desk-{n}-{theme}"); over(p, "desk " + n); n in ("listen", "adhkar", "ruqyah") and theme == "light" and shot(p, f"deskfull-{n}", True)
         c.close()
     for t, n in [(330, "fajr"), (430, "rise"), (745, "noon"), (930, "asr"), (1050, "gold"), (1064, "magh"), (1100, "dusk"), (150, "late")] if PART == "hours" else []:
         th = "dark" if t < 423 or t >= 1061 else "light"; c, p = page(b, 440, 763, th, t, scale=1)
