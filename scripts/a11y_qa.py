@@ -26,7 +26,7 @@ with sync_playwright() as p:
     for th in ("light", "dark"):
         for path in PAGES:
             tag = f"{th} {path}"
-            ctx = b.new_context(viewport={"width": 393, "height": 852}, device_scale_factor=2, is_mobile=True, has_touch=True, locale="ar", timezone_id="Africa/Cairo")
+            ctx = b.new_context(viewport={"width": 393, "height": 852}, device_scale_factor=2, is_mobile=True, has_touch=True, locale="ar", timezone_id="Africa/Cairo", bypass_csp=True)
             ctx.add_init_script(SEED % (json.dumps(th), json.dumps(th)))
             pg = ctx.new_page()
             try:
