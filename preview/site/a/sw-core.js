@@ -1,5 +1,5 @@
 // Sakina Quran service worker: app shell, Web Push and reminder checks.
-const V = "sakina-aedad518";
+const V = "sakina-1222cc65";
 // Runtime and font caches keep their names across releases so a deploy does not wipe them.
 const RT = "sakina-rt";
 const RT_MAX = 150;
@@ -13,7 +13,7 @@ const PREF_URL = "/__sakina/reminder-settings";
 const STATE_URL = "/__sakina/reminder-state";
 const SHELL = [
   "/",
-  "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/offline.html",
+  "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/offline.html",
   "a/app.bundle.css",
   "a/seo.bundle.css",
   "a/ui-part2.css",
@@ -27,13 +27,13 @@ const SHELL = [
   "a/pwa.js",
   "a/reminders.js",
   "a/push-config.js",
-  "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/fonts/readex-pro-400-arabic.woff2",
-  "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/fonts/aref-ruqaa-700-arabic-subset.woff2",
-  "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/manifest.webmanifest",
-  "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/icon.svg",
-  "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/favicon.svg",
-  "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/badge-96.png",
-  "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/icon-192.png"
+  "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/fonts/readex-pro-400-arabic.woff2",
+  "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/fonts/aref-ruqaa-700-arabic-subset.woff2",
+  "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/manifest.webmanifest",
+  "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/icon.svg",
+  "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/favicon.svg",
+  "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/badge-96.png",
+  "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/icon-192.png"
 ];
 
 // Install-time icons (icon-512, maskable, apple-touch) are deliberately not precached:
@@ -47,7 +47,7 @@ const SHELL = [
 // (fonts, icons, analytics, reminders, enhancements) degrades gracefully: a failure is
 // logged, install still succeeds, and the runtime cache fills the gap on next use.
 const CRITICAL_PATHS = new Set([
-  "/", "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/offline.html",
+  "/", "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/offline.html",
   "a/app.bundle.css", "a/ui-part2.css", "a/seo.bundle.css",
   "a/data.js", "a/app.js", "a/app-core.js", "a/app-loader.js",
   "a/seo.js", "a/seo-core.js"
@@ -147,15 +147,15 @@ self.addEventListener("fetch", event => {
              cached app shell when offline; the page keeps its own URL, so the parameters still
              apply, and the app shows that live radio needs a connection. */
           const cached = await caches.match(request)
-            || ((url.pathname === "/" || url.pathname === "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/index.html") ? await caches.match("/") : undefined);
-          return cached || caches.match("https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/offline.html");
+            || ((url.pathname === "/" || url.pathname === "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/index.html") ? await caches.match("/") : undefined);
+          return cached || caches.match("https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/offline.html");
         })
     );
     return;
   }
 
   // The stations' programme lists change through the day: always from the network, never kept.
-  if (url.pathname === "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/data/schedules.json") return;
+  if (url.pathname === "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/data/schedules.json") return;
 
   const isMushafPage = url.pathname.startsWith("https://sakinaquran.net/mushaf/pages/");
   event.respondWith(
@@ -189,8 +189,8 @@ self.addEventListener("push", event => {
   const title = data.title || "سكينة قرآن";
   const options = {
     body: data.body || "لديك تذكير جديد من سكينة قرآن.",
-    icon: data.icon || "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/icon-192.png",
-    badge: data.badge || "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/badge-96.png",
+    icon: data.icon || "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/icon-192.png",
+    badge: data.badge || "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/badge-96.png",
     image: data.image || undefined,
     tag: data.tag || "sakina-quran",
     renotify: !!data.renotify,
@@ -444,8 +444,8 @@ async function showReminder(event) {
   if (event.prayerAt) { const r = prayerTextNow(event, Date.now(), event.lang === "en"); if (!r) return { shown: false, skipped: true }; event = r; }
   const result = await calmShow(event.title, {
     body: event.body,
-    icon: "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/icon-192.png",
-    badge: "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/badge-96.png",
+    icon: "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/icon-192.png",
+    badge: "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/badge-96.png",
     tag: event.tag,
     renotify: false,
     dir: event.lang === "en" ? "ltr" : "rtl",
@@ -555,7 +555,7 @@ self.addEventListener("message", event => {
   if (data.type === "SHOW_NOTIFICATION") {
     const p = data.payload || {};
     event.waitUntil(self.registration.showNotification(p.title || "سكينة قرآن", {
-      body: p.body || "", icon: p.icon || "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/icon-192.png", badge: p.badge || "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/badge-96.png", tag: p.tag || "sakina-local", dir: "rtl", lang: "ar", data: { url: p.url || "/" }
+      body: p.body || "", icon: p.icon || "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/icon-192.png", badge: p.badge || "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/badge-96.png", tag: p.tag || "sakina-local", dir: "rtl", lang: "ar", data: { url: p.url || "/" }
     }));
   }
 });

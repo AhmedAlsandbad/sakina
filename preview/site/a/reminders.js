@@ -393,7 +393,7 @@
     el.innerHTML = `
       <div class="sakina-reminder-card">
         <div class="sakina-reminder-head">
-          <svg class="sk-wm" viewBox="0 0 1600 1280" width="56" height="45" aria-hidden="true" focusable="false"><use href="https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/logo-wordmark.svg" width="1600" height="1280"/></svg>
+          <svg class="sk-wm" viewBox="0 0 1600 1280" width="56" height="45" aria-hidden="true" focusable="false"><use href="https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/logo-wordmark.svg" width="1600" height="1280"/></svg>
           <div class="sakina-reminder-title"><h2>${T("تنبيهات الصلاة والأذكار", "Prayer and adhkar reminders")}</h2><p>${T("اختر ما تريد أن يذكّرك به سكينة على هذا الجهاز.", "Choose what Sakina reminds you about on this device.")}</p></div>
           <button type="button" class="sakina-reminder-close" aria-label="${T("إغلاق", "Close")}">${IC.close}</button>
         </div>
@@ -584,8 +584,8 @@
     if (!reg) return toast(T("تعذّر الوصول إلى خدمة الإشعارات الآن.", "Could not reach the notification service right now."));
     await reg.showNotification(T("سكينة قرآن · اختبار التنبيهات", "Sakina · Test reminder"), {
       body: T("الإشعارات تعمل على هذا الجهاز. يمكنك الآن حفظ مواعيد الصلاة والأذكار.", "Notifications work on this device. You can now save your prayer and adhkar times."),
-      icon: "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/icon-192.png",
-      badge: "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/badge-96.png",
+      icon: "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/icon-192.png",
+      badge: "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/badge-96.png",
       tag: "sakina-reminder-test",
       dir: EN ? "ltr" : "rtl",
       lang: PAGE_LANG,
@@ -791,7 +791,7 @@
   // a dismissal). Without a reachable worker, show the notification directly.
   function showThroughWorker(reg, event) {
     const direct = () => reg.showNotification(event.title, {
-      body: event.body, icon: "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/icon-192.png", badge: "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/badge-96.png", tag: event.tag, renotify: false,
+      body: event.body, icon: "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/icon-192.png", badge: "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/badge-96.png", tag: event.tag, renotify: false,
       dir: event.lang === "en" ? "ltr" : "rtl", lang: event.lang === "en" ? "en" : "ar", timestamp: event.at, data: { url: event.url, ...(event.data || {}) },
       actions: event.actions || []
     }).then(() => ({ shown: true }), () => null);

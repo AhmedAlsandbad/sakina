@@ -160,7 +160,7 @@ async function getJSON(url, cacheKey, maxAgeH) {
 const monogram = name => (name.replace(/^(ال)/, "").trim()[0] || "");
 /* A real face when we have a verified photo, otherwise nothing: the single-letter circles read
    as a template (Dec 23, «مفيش فيه روح»). */
-const recFace = id => (id && REC_PHOTOS[id]) ? `<span class="medal av av-photo"><img src="https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/reciters/photos/${REC_PHOTOS[id]}.webp" alt="" loading="lazy" decoding="async" width="44" height="44"></span>` : "";
+const recFace = id => (id && REC_PHOTOS[id]) ? `<span class="medal av av-photo"><img src="https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/reciters/photos/${REC_PHOTOS[id]}.webp" alt="" loading="lazy" decoding="async" width="44" height="44"></span>` : "";
 const avatarHue = id => [152, 168, 38, 196, 130, 24, 180, 46][Math.abs(+id || 0) % 8];
 const CHECK_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="اكتمل"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 const IC = {
@@ -276,14 +276,14 @@ function setMeta(it) {
      the titles change so their observers see the new photo. REC_PHOTOS is declared further
      down; a deep link that plays during start-up must not trip on it. */
   let photo = "";
-  try { const slug = it.rec != null && REC_PHOTOS[it.rec]; if (slug) photo = "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/reciters/photos/" + slug + ".webp"; } catch (e) {}
+  try { const slug = it.rec != null && REC_PHOTOS[it.rec]; if (slug) photo = "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/reciters/photos/" + slug + ".webp"; } catch (e) {}
   /* Row 34 (Dec 26): items made without a reciter id (adhkar by العفاسي, the sleep wird, Friday's الكهف, a queue saved
      before ids were kept) still get the reciter's photo, found by the reciter's name. */
   if (!photo && it.sub) try {
     const t = tight(it.sub), r = RECITERS.find(x => tight(x.name) === t);
     if (!PHOTO_BY_NAME) PHOTO_BY_NAME = Object.fromEntries(PHOTO_BY_NAME_LIST.map(([n, f]) => [tight(n), f]));
     const slug = (r && REC_PHOTOS[r.id]) || PHOTO_BY_NAME[t];
-    if (slug) photo = "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/reciters/photos/" + slug + ".webp";
+    if (slug) photo = "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/reciters/photos/" + slug + ".webp";
   } catch (e) {}
   const sh = $("#sheet"); if (photo) sh.dataset.photo = photo; else delete sh.dataset.photo;
   $("#capTitle").textContent = it.title;
@@ -1895,7 +1895,7 @@ function shortName(n) {
 function recCard(r, sub) {
   const slug = REC_PHOTOS[r.id];
   const art = slug
-    ? `<span class="rec-art" data-photo="${slug}"><img src="https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/reciters/photos/${slug}.webp" alt="صورة القارئ ${esc(r.name)}" width="320" height="400" loading="lazy" decoding="async"></span>`
+    ? `<span class="rec-art" data-photo="${slug}"><img src="https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/reciters/photos/${slug}.webp" alt="صورة القارئ ${esc(r.name)}" width="320" height="400" loading="lazy" decoding="async"></span>`
     : `<span class="rec-art typo" aria-hidden="true"><span class="typo-arch"></span><span class="typo-mono is-name is-full${r.name.length > 12 ? " is-long" : ""}">${esc(r.name)}</span><span class="typo-rule"></span></span>`;
   /* Mo, Dec 21: the whole card plays (bigger target than the old small
      circle); a separate arrow opens the reciter's page. */
@@ -2199,7 +2199,7 @@ function renderRecs() {
   }
   const combo = q ? comboHits(q) : [];
   if (combo.length) html = `<div class="group-h">السورة بصوت القارئ</div><div class="rows">` + combo.map(c => `<button class="item" data-combo="${c.r.id}:${c.m.id}:${c.n}" aria-label="تشغيل سورة ${esc(SUWAR[c.n])} بصوت ${esc(c.r.name)}"><span class="medal">${ard(c.n)}</span><span class="t"><b>سورة ${esc(SUWAR[c.n])}</b><small>بصوت ${esc(c.r.name)}</small></span>${IC.arrow}</button>`).join("") + `</div>` + html;
-  if (fam.length) html += `<div class="group-h">الأشهر</div><div class="rec-rail" role="list">` + fam.map(r => `<button class="rail-item" role="listitem" data-rec="${r.id}" style="--h:${avatarHue(r.id)}">${REC_PHOTOS[r.id] ? `<span class="av av-photo"><img src="https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/reciters/photos/${REC_PHOTOS[r.id]}.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span>` : `<span class="av av-name${shortName(r.name).length > 6 ? " is-long" : ""}" aria-hidden="true">${esc(shortName(r.name))}</span>`}<b>${esc(r.name)}</b></button>`).join("") + `</div><div class="group-h">كل القرّاء أبجديًا</div>`;
+  if (fam.length) html += `<div class="group-h">الأشهر</div><div class="rec-rail" role="list">` + fam.map(r => `<button class="rail-item" role="listitem" data-rec="${r.id}" style="--h:${avatarHue(r.id)}">${REC_PHOTOS[r.id] ? `<span class="av av-photo"><img src="https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/reciters/photos/${REC_PHOTOS[r.id]}.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span>` : `<span class="av av-name${shortName(r.name).length > 6 ? " is-long" : ""}" aria-hidden="true">${esc(shortName(r.name))}</span>`}<b>${esc(r.name)}</b></button>`).join("") + `</div><div class="group-h">كل القرّاء أبجديًا</div>`;
   const groups = [];
   shown.forEach(r => { const key = q ? "" : r.letter; if (!groups.length || groups[groups.length - 1].k !== key) groups.push({ k: key, rows: [] }); groups[groups.length - 1].rows.push(r); });
   html += groups.map(g => `<section class="rgroup">${g.k ? `<div class="letter">${esc(g.k)}</div>` : ""}<div class="rows">${g.rows.map(row).join("")}</div></section>`).join("");
@@ -2269,7 +2269,7 @@ function openReciter(id, moshafId, fromPop) {
   /* Same verified photo the player uses (REC_PHOTOS); letter monogram otherwise. */
   const av = $("#recAvatar"), avSlug = REC_PHOTOS[r.id];
   av.style.setProperty("--h", avatarHue(r.id)); av.classList.toggle("has-photo", !!avSlug);
-  if (avSlug) av.innerHTML = `<img src="https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/reciters/photos/${avSlug}.webp" alt="صورة القارئ ${esc(r.name)}" width="96" height="96" decoding="async">`;
+  if (avSlug) av.innerHTML = `<img src="https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/reciters/photos/${avSlug}.webp" alt="صورة القارئ ${esc(r.name)}" width="96" height="96" decoding="async">`;
   else av.textContent = monogram(r.name);
   $("#recName").textContent = r.name;
   const fb = $("#followRec");
@@ -2786,6 +2786,9 @@ async function mountMushafPage(host, number, request) {
     if (request !== readingRequest) return;
     const svg = validatePage(text);
     host.replaceChildren(svg);
+    /* row 99 (Dec 28): the ribbon and the recited ayah are drawn once the page itself is in place (the page event
+       came before the drawing arrived, so the ribbon never showed) */
+    try { document.dispatchEvent(new CustomEvent("sakina:mushafready", { detail: { page: number } })); } catch (e) {}
     if (number === currentPage) try {
       /* the surah picked in the list wins when it is on the page (page 293 opens Al-Kahf, not the end of Al-Isra) */
       const first = {}; svg.querySelectorAll(".ayahPolygon").forEach(pg => { const sv = +pg.getAttribute("surah"), av = +pg.getAttribute("ayah"); if (sv && av && !(first[sv] <= av)) first[sv] = av; });
@@ -3004,14 +3007,21 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
   }
   document.addEventListener("sakina:mushafpage", () => { if (on) paint(); else markRibbon(); });
   /* the ribbon shows on the page that holds it */
-  function markRibbon() {
+  function markRibbon(how) {
     const m = stopMark();
     $$("#qReading .mushaf-sheet").forEach(sh => sh.classList.remove("has-ribbon"));
     $$("#qReading .ayahPolygon.is-stop").forEach(pg => { pg.classList.remove("is-stop"); });
     if (!m) return;
     const pg = document.querySelector('#qReading .ayahPolygon[surah="' + m.s + '"][ayah="' + m.a + '"]');
-    if (pg) { pg.classList.add("is-stop"); const sh = pg.closest(".mushaf-sheet"); if (sh) sh.classList.add("has-ribbon"); }
+    if (pg) { pg.classList.add("is-stop"); const sh = pg.closest(".mushaf-sheet"); if (sh) sh.classList.add("has-ribbon");
+      /* row 99: the ribbon falls into place when it is put down, and the ayah glows when you come back to it
+         (no movement with reduced motion: the CSS keeps both still) */
+      if (how) { void pg.getBoundingClientRect(); pg.classList.add("rib-here"); if (how === "drop" && sh) sh.classList.add("rib-drop");
+        clearTimeout(markRibbon.t); markRibbon.t = setTimeout(() => { pg.classList.remove("rib-here"); if (sh) sh.classList.remove("rib-drop"); }, 2200); } }
+    return pg;
   }
+  document.addEventListener("sakina:mushafready", () => { markRibbon(ribWant); ribWant = ""; });
+  let ribWant = "";
   /* controls: shown on entering, then step back; one tap on an empty part toggles them */
   function showUI(v) {
     ui = true; root.classList.add("mx-ui"); clearTimeout(uiT);
@@ -3096,8 +3106,17 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
   function ribbonGo() {
     const m = stopMark();
     if (!m) { toast("اضغط على أي آية واختار «الشريطة» عشان تحطها"); return; }
-    data().then(() => { const p = pageOf(m.s, m.a); if (p) { go(p); toast("الشريطة: سورة " + surahName(m.s) + "، الآية " + ard(m.a)); } });
+    data().then(() => { const p = pageOf(m.s, m.a); if (!p) return;
+      if (p === currentPage) markRibbon("here"); else { ribWant = "here"; go(p); }
+      toast("الشريطة: سورة " + surahName(m.s) + "، الآية " + ard(m.a)); });
   }
+  /* row 99: home's ribbon line and card open here (/?ribbon=1#quran), on the marked ayah's page */
+  if (/[?&]ribbon=1(&|$)/.test(location.search)) setTimeout(async () => {
+    try { history.replaceState(null, "", (window.__path||location.pathname) + location.hash); } catch (e) {}
+    if ($("#qReading").hidden && $("#qRead").onclick) await $("#qRead").onclick();
+    $("#qReading").scrollIntoView({ block: "start" });
+    ribbonGo();
+  }, 300);
   function listenPage() {
     data().then(() => { const r = M && M.pages[currentPage - 1]; if (!r || !tools().ayahAction) return; tools().ayahAction("listenPage", r[0], r[1]); });
   }
@@ -3156,6 +3175,26 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
     $("#ayahBarRef").textContent = "سورة " + (surahName(su) || SUWAR[su] || "") + " · الآية " + ard(ay);
     bar.hidden = false; requestAnimationFrame(() => bar.classList.add("in"));
     if (on) showUI(false);
+    /* row 98 (Dec 28, his ask «لما ادوس علي الايه الايه الي تشتغل»): the tap itself plays that ayah, and stops at its end */
+    if (tools().ayahAction) { tools().ayahAction("listen", su, ay); paintListen(true); }
+    liftBar(); requestAnimationFrame(liftBar); setTimeout(liftBar, 350);
+  }
+  /* (coordinator's live check, Dec 28) the bar sits above the mushaf tools, the mini player and the tabs, never over them */
+  function liftBar() {
+    let top = innerHeight;
+    [on ? bot : null, document.getElementById("dock")].forEach(el => { if (!el || el.hidden) return; const r = el.getBoundingClientRect();
+      if (r.height && getComputedStyle(el).display !== "none" && r.bottom > innerHeight - 6 && r.top < top) top = r.top; });
+    bar.style.bottom = top < innerHeight - 1 ? Math.round(innerHeight - top + 8) + "px" : "";
+  }
+  if (window.ResizeObserver && bot) new ResizeObserver(() => { if (!bar.hidden) liftBar(); }).observe(bot);
+  const PAUSE_IC = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1"/><rect x="13.9" y="5" width="3.6" height="14" rx="1"/></svg>';
+  let playIc = null;
+  setTimeout(() => { if (window.sakinaApp && sakinaApp.onChange) sakinaApp.onChange(() => { if (bar && !bar.hidden) { const i = sakinaApp.info(); paintListen(!!(i && i.playing)); } }); }, 0);
+  function paintListen(playing) {
+    const btn = bar && bar.querySelector('[data-ab="listen"]'); if (!btn) return;
+    const svg = btn.querySelector("svg"); if (playIc === null && svg) playIc = svg.outerHTML;
+    if (svg && playIc) svg.outerHTML = playing ? PAUSE_IC : playIc;
+    const b = btn.querySelector("span"); if (b) b.textContent = playing ? "إيقاف" : "استمع للآية";
   }
   function closeBar() {
     if (!bar || bar.hidden) return; bar.classList.remove("in"); bar.hidden = true;
@@ -3165,13 +3204,16 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
   bar.addEventListener("click", e => {
     const b = e.target.closest("[data-ab]"); if (!b || !sel) return;
     const k = b.dataset.ab, su = sel.s, ay = sel.a; track("ayah_bar", { act: k });
+    if (k === "listen") { const i = window.sakinaApp && sakinaApp.info();
+      if (i && i.playing) { sakinaApp.pause(); paintListen(false); } else if (tools().ayahAction) { tools().ayahAction("listen", su, ay); paintListen(true); }
+      return; }
     if (k === "tafsir") { openTafsirSheet(su, ay, "tafsir"); closeBar(); }
     else if (k === "words") { openTafsirSheet(su, ay, "words"); closeBar(); }
     else if (k === "ribbon") {
       let l = store.get("ayahMarks", []); if (!Array.isArray(l)) l = [];
       l = l.filter(x => !(x && x.k === "stop"));
       l.push({ k: "stop", stop: 1, s: su, a: ay, slug: SURAH_SLUGS[su - 1], name: surahName(su) || SUWAR[su], t: Date.now() });
-      store.set("ayahMarks", l); markRibbon(); closeBar(); toast("حطيت الشريطة على الآية " + ard(ay));
+      store.set("ayahMarks", l); markRibbon("drop"); closeBar(); toast("حطيت الشريطة على الآية " + ard(ay));
     } else if (tools().ayahAction) { closeBar(); tools().ayahAction(k, su, ay); }
   });
   document.addEventListener("click", e => { if (!bar.hidden && !e.target.closest("#ayahBar, .ayahPolygon")) closeBar(); }, true);
@@ -3189,6 +3231,7 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
     else if (Date.now() - manualAt > 20000) data().then(() => { const p = pageOf(rec.surah, rec.ayah); if (p) go(p); });
   };
   document.addEventListener("sakina:recitedayah", e => { rec = e.detail; light(); });
+  document.addEventListener("sakina:mushafready", light);
   document.addEventListener("sakina:mushafpage", () => setTimeout(light, 400));
   /* a slim play/pause with the controls while something plays */
   const pp = document.createElement("button"); pp.type = "button"; pp.className = "mx-pp"; pp.hidden = true;

@@ -2370,7 +2370,7 @@ html body footer{position:relative;margin-top:var(--sp-7);padding:var(--sp-6) 0 
   background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--gold) 6%,var(--panel)) 40%);border-top:1px solid color-mix(in srgb,var(--gold) 28%,var(--rule));border-radius:28px 28px 0 0}
 html body footer::before{content:"";position:absolute;top:-6px;left:50%;width:11px;height:11px;margin-left:-5.5px;transform:rotate(45deg);background:var(--gold);border-radius:2px;box-shadow:0 0 0 4px var(--bg,var(--panel))}
 html body footer>.wrap{display:grid;gap:var(--sp-4);justify-items:center;text-align:center}
-html body footer>.wrap::before{content:"";display:block;width:84px;height:66px;background:var(--gold);-webkit-mask:url(https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/logo-wordmark-night.svg) center/contain no-repeat;mask:url(https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/logo-wordmark-night.svg) center/contain no-repeat;opacity:.92;pointer-events:none}
+html body footer>.wrap::before{content:"";display:block;width:84px;height:66px;background:var(--gold);-webkit-mask:url(https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/logo-wordmark-night.svg) center/contain no-repeat;mask:url(https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/logo-wordmark-night.svg) center/contain no-repeat;opacity:.92;pointer-events:none}
 html body footer details{width:100%;max-width:680px}
 html body footer details>summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:44px;padding:0 var(--sp-5);
   border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 30%,var(--rule));background:var(--panel);color:var(--ink);font-weight:600;cursor:pointer}
@@ -4228,8 +4228,8 @@ html body #sakinaUpdatePrompt button.secondary{background:transparent!important;
 /* Digits (Dec 26, rows 17 and 43): the UI font's own Arabic-Indic digits drawn with normal spacing between them
    («٢٦» drew as one joined shape on iPhone; Amiri's digits were a different style and too far apart). Same Readex
    shapes, a digits-only copy with even side space; Quran text keeps its own font. */
-@font-face{font-family:'Readex Pro';font-style:normal;font-weight:100 550;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/fonts/sakina-digits-400.woff2) format('woff2');unicode-range:U+0660-0669,U+066B-066C}
-@font-face{font-family:'Readex Pro';font-style:normal;font-weight:551 900;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/fonts/sakina-digits-700.woff2) format('woff2');unicode-range:U+0660-0669,U+066B-066C}
+@font-face{font-family:'Readex Pro';font-style:normal;font-weight:100 550;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/fonts/sakina-digits-400.woff2) format('woff2');unicode-range:U+0660-0669,U+066B-066C}
+@font-face{font-family:'Readex Pro';font-style:normal;font-weight:551 900;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/fonts/sakina-digits-700.woff2) format('woff2');unicode-range:U+0660-0669,U+066B-066C}
 /* A2/B1: no star divider between the station cards and «آية اليوم»; the section gap is the heading's own */
 html body #v-radio>.sk-rule.rb{display:none!important}
 html body #v-radio>#ayahDay{margin-top:calc(var(--sp-section) - var(--sp-group))!important}
@@ -5265,3 +5265,29 @@ html:not([data-motion="reduce"]) .mx-compact:not([hidden]) .mx-menu>*:nth-child(
 #tafsirPanel .tafsir-books .tafsir-more{color:var(--gold)!important;font-weight:700}
 #tafsirPanel .tafsir-books .tafsir-more::after{content:" ▾";font-size:.75em}
 #tafsirPanel .tafsir-books .tafsir-more[aria-expanded="true"]::after{content:" ▴"}
+/* Row 99 (Dec 28, his note: the green ribbon has no animation and does not show in the mushaf). The page holds its
+   ribbon (it had no positioned box, so the ribbon sat outside it), a little longer, falling into place when it is put
+   down; the marked ayah carries a clear gold tint and glows when you come back to it. Still with reduced motion. */
+#qReading .mushaf-sheet{position:relative}
+#qReading .mushaf-sheet.has-ribbon::after{top:0;width:14px;height:44px;transform-origin:50% 0}
+#qReading .ayahPolygon.is-stop{fill:#c9a24f;fill-opacity:.22}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) #qReading .mushaf-sheet.has-ribbon.rib-drop::after{animation:ribDrop .9s cubic-bezier(.22,1.2,.36,1) both}
+  html:not([data-motion="reduce"]) #qReading .ayahPolygon.is-stop.rib-here{animation:ribGlow 1.8s ease-out both}
+}
+@keyframes ribDrop{0%{transform:scaleY(.05)}70%{transform:scaleY(1.08)}100%{transform:scaleY(1)}}
+@keyframes ribGlow{0%{fill-opacity:.5}100%{fill-opacity:.22}}
+/* Row 98 (Dec 28): the ayah sheet on the surah pages sits above the bottom bar (its third row was hidden under it),
+   one row of tools that scrolls sideways if it must; the tafsir opens from its own button */
+.ayah-share-bar.ayah-sheet{bottom:calc(var(--dock-h,0px) + 10px + env(safe-area-inset-bottom,0px));padding:10px 10px 8px;gap:6px}
+.ayah-sheet .as-acts{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.ayah-sheet .as-acts::-webkit-scrollbar{display:none}
+.ayah-sheet .as-acts button{flex:none;min-height:44px}
+.ayah-sheet .as-acts button[aria-expanded="true"]{border-color:var(--gold);color:var(--gold)}
+/* Row 99: the ribbon shows in full screen too (the full-screen page hid every decoration on the sheet) */
+html.read-focus #qReading .mushaf-sheet.has-ribbon::after{display:block!important}
+/* Row 99 (coordinator's live check, Dec 28): the ribbon covered the end of the first line. It now hangs from the top edge
+   of the page, out over the margin above it, and never reaches the text */
+#qReading .mushaf-sheet.has-ribbon::after{top:-22px;height:26px;clip-path:polygon(0 0,100% 0,100% 100%,50% 70%,0 100%)}
+html:not(.read-focus) #qReading .reading-layout{overflow:visible}
+html.read-focus #qReading#qReading .reading-layout{padding-top:22px!important}

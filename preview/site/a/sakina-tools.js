@@ -27,7 +27,7 @@
   var quranP = null;
   function quran() {
     if (!quranP) {
-      quranP = fetch("https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/quran-text/all.json")
+      quranP = fetch("https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/quran-text/all.json")
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then(function (d) {
           if (!d || !Array.isArray(d.ayahs) || d.ayahs.length !== 114 || !Array.isArray(d.names)) throw new Error("bad");
@@ -206,7 +206,10 @@
       if (!inf.playing) return;
       var au = app.audio, t = au.currentTime * 1000, end = single.endMs;
       if (au.duration && isFinite(au.duration)) end = Math.min(end, au.duration * 1000 - 250);
-      /* the listener seeked away from this ayah: hand playback back to them */
+      /* the listener seeked away from this ayah: hand playback back to them. Only once playback has reached the ayah:
+         right after the tap the file still sits at 0 while it seeks, which used to cancel the stop, so the
+         recitation ran on into the next ayat (row 98, coordinator's live check Dec 28) */
+      if (!single.seen) { if (t >= single.startMs - 400 && t <= single.endMs) single.seen = true; else return; }
       if (t < single.startMs - 1500) { cancelSingle(); return; }
       if (t < end - 40) return;
       var done = single; cancelSingle();
@@ -346,7 +349,7 @@
     var SITE = null, ALIAS = { "ياسين": 36, "يسن": 36, "تبارك": 67, "عم": 78, "عم يتساءلون": 78, "الحمد": 1, "ام الكتاب": 1, "قل هو الله احد": 112, "قل هو الله": 112, "بني اسرائيل": 17, "الدهر": 76, "المعوذتين": 113, "المعوذات": 113, "قل اعوذ برب الناس": 114, "قل اعوذ برب الفلق": 113 };
     function loadSite() {
       if (SITE) return; SITE = [];
-      fetch("https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/site-index.json").then(function (r) { return r.ok ? r.json() : []; }).then(function (d) {
+      fetch("https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/site-index.json").then(function (r) { return r.ok ? r.json() : []; }).then(function (d) {
         SITE = (d || []).map(function (e) { e.n = normName(e.t + " " + (e.w || "")).replace(/(^| )ال/g, "$1"); return e; });
         if (input && input.value.trim()) live();
       }).catch(function () {});

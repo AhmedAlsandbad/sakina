@@ -166,7 +166,7 @@
   function fetchSurah(n) {
     if (cache[n]) return Promise.resolve(cache[n]);
     var p = ("00" + n).slice(-3);
-    return fetch("https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/quran-text/" + p + ".json").then(function (r) {
+    return fetch("https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/quran-text/" + p + ".json").then(function (r) {
       if (!r.ok) throw new Error(r.status);
       return r.json();
     }).then(function (d) {
@@ -230,7 +230,7 @@
   var mutaCache = null;
   function makeMutashabihat(forced, bounds) {
     var load = mutaCache ? Promise.resolve(mutaCache)
-      : fetch("https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/mutashabihat.json").then(function (r) {
+      : fetch("https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/mutashabihat.json").then(function (r) {
           if (!r.ok) throw new Error(r.status); return r.json();
         }).then(function (d) { mutaCache = d.groups; return mutaCache; });
     return load.then(function (groups) {

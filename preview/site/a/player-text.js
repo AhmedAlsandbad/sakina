@@ -247,7 +247,7 @@
 
   function fetchText(n) {
     if (textCache.has(n)) return Promise.resolve(textCache.get(n));
-    var url = "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/quran-text/" + String(n).padStart(3, "0") + ".json?v=1";
+    var url = "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/quran-text/" + String(n).padStart(3, "0") + ".json?v=1";
     return fetch(url, { signal: AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) {

@@ -438,7 +438,7 @@
     const canvas = document.createElement("canvas");
     canvas.width = canvas.height = 512;
     const ctx = canvas.getContext("2d");
-    if (!ctx) return "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/icon-512.png";
+    if (!ctx) return "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/icon-512.png";
     ctx.direction = "rtl";
 
     /* row 61: the home scene for this hour, softened under the words so they read on any sky */
@@ -488,7 +488,7 @@
     ctx.fillText("استمع بهدوء", 256, 462);
 
     try { return canvas.toDataURL("image/png"); }
-    catch (_) { return "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/icon-512.png"; }
+    catch (_) { return "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/icon-512.png"; }
   }
 
   function lockAlbum(title, eyebrow) {
@@ -509,8 +509,8 @@
     if (key === lockArtKey) return;
     lockArtKey = key;
     const icons = [
-      { src: new URL("https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/icon-512.png", location.origin).href, sizes: "512x512", type: "image/png" },
-      { src: new URL("https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/icon-192.png", location.origin).href, sizes: "192x192", type: "image/png" }
+      { src: new URL("https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/icon-512.png", location.origin).href, sizes: "512x512", type: "image/png" },
+      { src: new URL("https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/icon-192.png", location.origin).href, sizes: "192x192", type: "image/png" }
     ];
     const write = art => {
       if (key !== lockArtKey) return; /* a newer track won the race */

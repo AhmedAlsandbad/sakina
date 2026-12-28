@@ -246,7 +246,7 @@
        to guess that. Shown only in clean page mode (player-stage.css). */
     ctrl.appendChild(iconBtn("stg-ic stg-cleanexit", "الخروج من ملء الشاشة", SVG.expand, "clean-exit"));
     var brand = el("div", "stg-brand");
-    var logo = el("img", "", { src: "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/sakina-logo.svg", alt: "", width: "22", height: "22" });
+    var logo = el("img", "", { src: "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/sakina-logo.svg", alt: "", width: "22", height: "22" });
     var bt = el("span");
     bt.innerHTML = "<b>سكينة قرآن</b> · <span dir=\"ltr\">sakinaquran.net</span>";
     brand.appendChild(logo);

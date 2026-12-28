@@ -110,8 +110,8 @@
         artist: info.artist,
         album: info.album,
         artwork: [
-          { src: location.origin + "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/icon-192.png", sizes: "192x192", type: "image/png" },
-          { src: location.origin + "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/icon-512.png", sizes: "512x512", type: "image/png" }
+          { src: location.origin + "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/icon-192.png", sizes: "192x192", type: "image/png" },
+          { src: location.origin + "https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/icon-512.png", sizes: "512x512", type: "image/png" }
         ]
       });
     } catch (e) {}

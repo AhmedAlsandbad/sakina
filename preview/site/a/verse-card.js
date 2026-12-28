@@ -687,7 +687,7 @@
     var c = cur;
     if (!c || c.lang === "en" || !(c.surah >= 1 && c.ayah >= 1) || c._trans) return Promise.resolve();
     var n = c.surah, a = c.ayah;
-    if (!transCache[n]) transCache[n] = fetch("https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@19c22d243416966ece863e22526f9ab80d3cccfe/quran-text-en/" + String(n).padStart(3, "0") + ".json")
+    if (!transCache[n]) transCache[n] = fetch("https://cdn.jsdelivr.net/gh/AhmedAlsandbad/sakina@693dc9d2ccf5d26148d5ff8446864146eeca16e7/quran-text-en/" + String(n).padStart(3, "0") + ".json")
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .catch(function () { delete transCache[n]; return null; });
     return transCache[n].then(function (d) {
