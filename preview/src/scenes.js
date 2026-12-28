@@ -94,7 +94,7 @@ function ribbon(w, hz, y1, g) { const W = w > 900, p = (W ? [[.63, 40, 3], [.6, 
   /* on a phone the banks step sideways; on a wide page the stream runs across, so they step along its own normal, flattened by the view */
   const off = (q, i, s) => { if (!W) return [q[0] + s * q[2], q[1] + s * q[2] * .1]; const a = p[Math.max(0, i - 1)], b = p[Math.min(p.length - 1, i + 1)], x = b[0] - a[0], y = b[1] - a[1], n = Math.hypot(x, y); return [q[0] + s * q[2] * y / n * 1.3, q[1] - s * q[2] * x / n * .5]; };
   const L = p.map((q, i) => off(q, i, -1)), R = p.map((q, i) => off(q, i, 1)).reverse(); return "M" + R1(L[0][0]) + " " + R1(L[0][1]) + cr(L) + "L" + R1(R[0][0]) + " " + R1(R[0][1]) + cr(R) + "Z"; }
-function bodyOf(line, y1) { const i = line.indexOf(" " + (y1 + 60)); return "M9 " + (y1 + 8) + "V" + line.slice(i + 1); }
+function bodyOf(line, y1) { const k = " 9 " + (y1 + 60), i = line.indexOf(k); return "M9 " + (y1 + 8) + "V" + line.slice(i + 3); }
 function pond(w, y) { return '<ellipse class="wt-r2" cx="' + w * .5 + '" cy="' + (y + 62) + '" rx="' + Math.min(w * .42, 340) + '" ry="42"/><ellipse class="wt-s" cx="' + w * .5 + '" cy="' + (y + 61) + '" rx="' + (Math.min(w * .42, 340) - 7) + '" ry="37"/><g class="glints"><path d="M' + w * .4 + " " + (y + 52) + 'h40"/><path style="--i:2" d="M' + w * .52 + " " + (y + 70) + 'h56"/><path style="--i:4" d="M' + w * .34 + " " + (y + 78) + 'h34"/></g>'; }
 /* every page closes with its own quiet piece of the scene, so the last line still stands inside the picture */
 const closing = {
