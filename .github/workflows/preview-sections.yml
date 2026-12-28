@@ -1,0 +1,35 @@
+name: Preview sections shots
+on:
+  push:
+    branches: ['preview-sections']
+permissions:
+  contents: write
+concurrency:
+  group: preview-sections
+  cancel-in-progress: true
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install playwright pillow && python -m playwright install --with-deps chromium webkit
+      - name: Run
+        env:
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          python -m http.server 8000 > /tmp/http.log 2>&1 &
+          sleep 2; mkdir -p out
+          case "$MSG" in *"[before]"*) python preview/ci/before.py http://127.0.0.1:8000 out > out/before.log 2>&1 || true;; esac
+          case "$MSG" in *"[pages]"*) python preview/ci/pages.py out > out/pages.log 2>&1 || true;; esac
+          case "$MSG" in *"[shots]"*) python preview/ci/shots.py http://127.0.0.1:8000 out > out/shots.log 2>&1 || true;; esac
+          case "$MSG" in *"[test]"*) python preview/ci/test.py http://127.0.0.1:8000 out > out/test.log 2>&1 || true;; esac
+      - name: Publish
+        if: always()
+        run: |
+          cd out && git init -q && git checkout -q -b r && git add -A
+          git -c user.name=qa -c user.email=qa@example.com commit -qm "preview shots ${{ github.sha }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" r:preview-sections-shots
