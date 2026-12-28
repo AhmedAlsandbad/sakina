@@ -436,7 +436,7 @@
         const n = counts && counts[b.dataset.st] || 0;
         sp.hidden = n < 2; sp.textContent = n >= 2 ? word(n) : "";
       });
-      const t = $("#stTotal"); if (t) { t.hidden = total < 2; t.textContent = total >= 2 ? "· " + word(total) : ""; }
+      const t = $("#stTotal"); if (t) { t.hidden = total < 2; t.textContent = total >= 2 ? word(total) : ""; }
     }
     function ping() {
       clearTimeout(timer);
