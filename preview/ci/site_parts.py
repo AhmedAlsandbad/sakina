@@ -19,6 +19,10 @@ def part_test(pw, eng):
     def ok(n, v, x=""): out.write(("ok   " if v else "FAIL ") + n + (" " + str(x) if x != "" and not v else "") + "\n"); out.flush()
     b = getattr(pw, eng).launch(); p = page(b, "light", 0); p.on("pageerror", lambda e: errs.append(str(e)))
     p.goto(A + "/", wait_until="load"); settle(p); ev = p.evaluate
+    import time; t0 = time.time()
+    try: p.wait_for_selector(".wpg:not([hidden]) .wtop svg", state="attached", timeout=6000)
+    except Exception: pass
+    out.write("info drawn after settle +%.1fs %s\n" % (time.time() - t0, ev("[performance.getEntriesByType('resource').filter(r=>/scenery/.test(r.name)).map(r=>r.name.slice(-22)+' '+Math.round(r.responseEnd)),Math.round(performance.now()),document.querySelector('.wtop')&&document.querySelector('.wtop').getBoundingClientRect().top]")))
     ok("scenery on the radio tab", ev("!!document.querySelector('.wpg:not([hidden]) .wtop svg')&&document.documentElement.classList.contains('wp-home')"))
     ok("no sideways scroll", ev("document.documentElement.scrollWidth<=innerWidth"))
     ok("ayah text as served", ev("document.querySelector('#ayahDayText').textContent.trim().length>10"))
@@ -28,7 +32,7 @@ def part_test(pw, eng):
         ev("document.querySelector('.oa-go').scrollIntoView({block:'center',behavior:'instant'})"); p.wait_for_timeout(500); p.click(".oa-go")
         try: p.wait_for_selector("#onAir[data-state=live]", timeout=20000); ok("a station plays", True)
         except Exception: ok("a station plays", False, ev("document.querySelector('#onAir').outerHTML.slice(0,200)"))
-        p.wait_for_timeout(900); ok("one radio, with change and volume", p.is_visible("#radioNext") and p.is_visible("#radioVolumeBtn") and not p.is_visible("#heroTitle")); ok("all still inside the radio", ev("(()=>{const c=document.querySelector('.wradio .wbody').getBoundingClientRect();return['#onAir','#tuner','.tuner-panel'].every(q=>{const r=document.querySelector(q).getBoundingClientRect();return r.top>=c.top-1&&r.bottom<=c.bottom+1&&r.left>=c.left&&r.right<=c.right})})()")); ok("dial lit", ev("document.querySelector('.wradio').classList.contains('live')")); p.screenshot(path=f"{O}/site-play.jpg", type="jpeg", quality=80)
+        p.wait_for_timeout(900); ok("one radio, with change and volume", p.is_visible("#radioNext") and p.is_visible("#radioVolumeBtn") and not p.is_visible("#heroTitle")); out.write("info "+str(ev("['.wbody','#onAir','#hero','#tuner','.tuner-panel'].map(q=>{const r=document.querySelector(q).getBoundingClientRect();return q+' '+Math.round(r.top)+'-'+Math.round(r.bottom)})"))+"\n"); p.wait_for_timeout(700); ok("all still inside the radio", ev("(()=>{const c=document.querySelector('.wradio .wbody').getBoundingClientRect();return['#onAir','#tuner','.tuner-panel'].every(q=>{const r=document.querySelector(q).getBoundingClientRect();return r.top>=c.top-1&&r.bottom<=c.bottom+1&&r.left>=c.left&&r.right<=c.right})})()")); ok("dial lit", ev("document.querySelector('.wradio').classList.contains('live')")); p.screenshot(path=f"{O}/site-play.jpg", type="jpeg", quality=80)
         t = ev("document.querySelector('#heroTitle').textContent"); p.click("#radioNext"); p.wait_for_timeout(2500); ok("change station", ev("document.querySelector('#heroTitle').textContent") != t)
         for s in ("[role=group] button", ): pass
         p.wait_for_timeout(3000); ev("(document.querySelector('.oa-go')).click()"); p.wait_for_timeout(900); ok("inside after stopping", ev("(()=>{const c=document.querySelector('.wradio .wbody').getBoundingClientRect();return['#onAir','#tuner','.tuner-panel'].every(q=>{const r=document.querySelector(q).getBoundingClientRect();return r.top>=c.top-1&&r.bottom<=c.bottom+1&&r.left>=c.left&&r.right<=c.right})})()")); ok("stop", ev("[...document.querySelectorAll('audio')].every(a=>a.paused||a.muted)"))
