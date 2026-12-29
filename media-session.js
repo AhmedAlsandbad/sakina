@@ -127,7 +127,9 @@
 
   audio.addEventListener("play", function () { refreshMetadata(); syncPlaybackState("playing"); syncPosition(true); });
   audio.addEventListener("playing", function () { refreshMetadata(); syncPlaybackState("playing"); });
-  audio.addEventListener("pause", function () { syncPlaybackState(audio.ended ? "none" : "paused"); syncPosition(true); });
+  /* row 108: a reconnect pauses the element for a moment while the listener still wants the station; keep «playing» */
+  audio.addEventListener("pause", function () { var i = null; try { i = window.sakinaApp && window.sakinaApp.info && window.sakinaApp.info(); } catch (e) {}
+    syncPlaybackState(audio.ended ? "none" : (i && i.playing ? "playing" : "paused")); syncPosition(true); });
   audio.addEventListener("ended", function () { syncPlaybackState("none"); });
   audio.addEventListener("loadedmetadata", function () { refreshMetadata(); syncPosition(true); });
   audio.addEventListener("durationchange", function () { refreshMetadata(); syncPosition(true); });

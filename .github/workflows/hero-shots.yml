@@ -13,13 +13,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install playwright pillow && python -m playwright install --with-deps chromium && (case "$(git log -1 --pretty=%s)" in *"[h3]"*) python -m playwright install --with-deps webkit;; esac)
+      - run: python -m pip install playwright pillow && python -m playwright install --with-deps chromium && (case "$(git log -1 --pretty=%s)" in *"[h3]"*|*"[radio]"*) python -m playwright install --with-deps webkit;; esac)
       - name: Shots
         env:
           MSG: ${{ github.event.head_commit.message }}
         run: |
           python -m http.server 8000 > /tmp/http.log 2>&1 &
           sleep 2; mkdir -p out
+          case "$MSG" in *"[radio]"*) python scripts/radio_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
           case "$MSG" in *"[mp]"*) python scripts/mp_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
           case "$MSG" in *"[shift]"*) python scripts/shift_probe.py http://127.0.0.1:8000 out || true; exit 0;; esac
           case "$MSG" in *"[perf]"*) python scripts/perf_probe.py http://127.0.0.1:8000 out || true; exit 0;; esac
