@@ -1,0 +1,788 @@
+{
+ "_bad": [
+  "light 390 /radio/: 170 pixels differ in (76, 21, 98, 43)",
+  "light 390 /quran/: 170 pixels differ in (73, 18, 158, 54)",
+  "light 390 /surahs/al-kahf/: 170 pixels differ in (76, 21, 98, 43)",
+  "light 390 /adhkar/: 170 pixels differ in (76, 21, 98, 43)",
+  "light 390 /adhkar/morning/: 170 pixels differ in (22, 18, 109, 54)",
+  "light 390 /reciters/: 170 pixels differ in (22, 18, 207, 54)",
+  "light 390 /reciters/abdulbasit-abdulsamad/: 170 pixels differ in (76, 21, 98, 43)",
+  "light 390 /prayer-times/cairo/: 170 pixels differ in (76, 21, 98, 43)",
+  "light 390 /ramadan/ height differs 6751 vs 6755",
+  "light 390 /tasbih/: 170 pixels differ in (73, 18, 158, 54)",
+  "light 390 /mushaf/: 170 pixels differ in (73, 18, 207, 54)",
+  "light 390 /weekly-wird/: 170 pixels differ in (76, 21, 98, 43)",
+  "light 390 /ruqyah/: 170 pixels differ in (76, 21, 98, 43)",
+  "light 390 /en/radio/ height differs 3583 vs 4530",
+  "light 390 /en/surahs/al-kahf/: 170 pixels differ in (269, 21, 291, 43)",
+  "light 390 /progress/: 170 pixels differ in (76, 21, 98, 43)",
+  "light 390 /memorization-quiz/: 170 pixels differ in (76, 21, 98, 43)",
+  "light 390 /why-sakina/: 170 pixels differ in (76, 21, 98, 43)",
+  "light 390 /radio/cairo/: 170 pixels differ in (76, 21, 98, 43)",
+  "light 1280 /radio/: 170 pixels differ in (230, 25, 252, 47)",
+  "light 1280 /quran/: 170 pixels differ in (62, 25, 143, 58)",
+  "light 1280 /surahs/al-kahf/: 170 pixels differ in (118, 25, 140, 47)",
+  "light 1280 /adhkar/: 170 pixels differ in (118, 25, 140, 47)",
+  "light 1280 /adhkar/morning/: 170 pixels differ in (115, 25, 245, 58)",
+  "light 1280 /reciters/: 170 pixels differ in (62, 25, 143, 58)",
+  "light 1280 /reciters/abdulbasit-abdulsamad/: 170 pixels differ in (118, 25, 140, 47)",
+  "light 1280 /prayer-times/cairo/: 170 pixels differ in (118, 25, 140, 47)",
+  "light 1280 /ramadan/ height differs 5404 vs 5409",
+  "light 1280 /tasbih/: 170 pixels differ in (62, 25, 143, 58)",
+  "light 1280 /mushaf/: 170 pixels differ in (115, 25, 194, 58)",
+  "light 1280 /weekly-wird/: 170 pixels differ in (118, 25, 140, 47)",
+  "light 1280 /ruqyah/: 170 pixels differ in (118, 25, 140, 47)",
+  "light 1280 /en/radio/ height differs 2664 vs 3673",
+  "light 1280 /en/surahs/al-kahf/: 170 pixels differ in (1242, 25, 1264, 47)",
+  "light 1280 /progress/: 170 pixels differ in (118, 25, 140, 47)",
+  "light 1280 /memorization-quiz/: 170 pixels differ in (118, 25, 140, 47)",
+  "light 1280 /why-sakina/: 170 pixels differ in (118, 25, 140, 47)",
+  "light 1280 /radio/cairo/: 170 pixels differ in (118, 25, 140, 47)",
+  "dark 390 /radio/: 170 pixels differ in (76, 21, 98, 43)",
+  "dark 390 /quran/: 170 pixels differ in (73, 18, 158, 54)",
+  "dark 390 /surahs/al-kahf/: 170 pixels differ in (76, 21, 98, 43)",
+  "dark 390 /adhkar/: 170 pixels differ in (76, 21, 98, 43)",
+  "dark 390 /adhkar/morning/: 170 pixels differ in (22, 18, 109, 54)",
+  "dark 390 /reciters/: 170 pixels differ in (22, 18, 207, 54)",
+  "dark 390 /reciters/abdulbasit-abdulsamad/: 170 pixels differ in (76, 21, 98, 43)",
+  "dark 390 /prayer-times/cairo/: 170 pixels differ in (76, 21, 98, 43)",
+  "dark 390 /ramadan/ height differs 6751 vs 6755",
+  "dark 390 /tasbih/: 170 pixels differ in (73, 18, 158, 54)",
+  "dark 390 /mushaf/: 170 pixels differ in (73, 18, 207, 54)",
+  "dark 390 /weekly-wird/: 170 pixels differ in (76, 21, 98, 43)",
+  "dark 390 /ruqyah/: 170 pixels differ in (76, 21, 98, 43)",
+  "dark 390 /en/radio/ height differs 3583 vs 4530",
+  "dark 390 /en/surahs/al-kahf/: 170 pixels differ in (269, 21, 291, 43)",
+  "dark 390 /progress/: 170 pixels differ in (76, 21, 98, 43)",
+  "dark 390 /memorization-quiz/: 170 pixels differ in (76, 21, 98, 43)",
+  "dark 390 /why-sakina/: 170 pixels differ in (76, 21, 98, 43)",
+  "dark 390 /radio/cairo/: 170 pixels differ in (76, 21, 98, 43)",
+  "dark 1280 /radio/: 170 pixels differ in (230, 25, 252, 47)",
+  "dark 1280 /quran/: 170 pixels differ in (62, 25, 244, 431)",
+  "dark 1280 /surahs/al-kahf/: 170 pixels differ in (118, 25, 140, 47)",
+  "dark 1280 /adhkar/: 170 pixels differ in (118, 25, 140, 47)",
+  "dark 1280 /adhkar/morning/: 170 pixels differ in (115, 25, 245, 58)",
+  "dark 1280 /reciters/: 170 pixels differ in (62, 25, 143, 58)",
+  "dark 1280 /reciters/abdulbasit-abdulsamad/: 170 pixels differ in (118, 25, 140, 47)",
+  "dark 1280 /prayer-times/cairo/: 170 pixels differ in (118, 25, 140, 47)",
+  "dark 1280 /ramadan/ height differs 5404 vs 5409",
+  "dark 1280 /tasbih/: 170 pixels differ in (62, 25, 143, 58)",
+  "dark 1280 /mushaf/: 170 pixels differ in (62, 25, 194, 58)",
+  "dark 1280 /weekly-wird/: 170 pixels differ in (118, 25, 140, 47)",
+  "dark 1280 /ruqyah/: 170 pixels differ in (118, 25, 140, 47)",
+  "dark 1280 /en/radio/ height differs 2664 vs 3673",
+  "dark 1280 /en/surahs/al-kahf/: 170 pixels differ in (1242, 25, 1264, 47)",
+  "dark 1280 /progress/: 170 pixels differ in (118, 25, 140, 47)",
+  "dark 1280 /memorization-quiz/: 170 pixels differ in (118, 25, 140, 47)",
+  "dark 1280 /why-sakina/: 170 pixels differ in (118, 25, 140, 47)",
+  "dark 1280 /radio/cairo/: 170 pixels differ in (118, 25, 140, 47)"
+ ],
+ "light 390 /radio/": {
+  "diff_px": 170,
+  "bbox": [
+   76,
+   21,
+   98,
+   43
+  ]
+ },
+ "light 390 /quran/": {
+  "diff_px": 170,
+  "bbox": [
+   73,
+   18,
+   158,
+   54
+  ]
+ },
+ "light 390 /surahs/al-kahf/": {
+  "diff_px": 170,
+  "bbox": [
+   76,
+   21,
+   98,
+   43
+  ]
+ },
+ "light 390 /adhkar/": {
+  "diff_px": 170,
+  "bbox": [
+   76,
+   21,
+   98,
+   43
+  ]
+ },
+ "light 390 /adhkar/morning/": {
+  "diff_px": 170,
+  "bbox": [
+   22,
+   18,
+   109,
+   54
+  ]
+ },
+ "light 390 /reciters/": {
+  "diff_px": 170,
+  "bbox": [
+   22,
+   18,
+   207,
+   54
+  ]
+ },
+ "light 390 /reciters/abdulbasit-abdulsamad/": {
+  "diff_px": 170,
+  "bbox": [
+   76,
+   21,
+   98,
+   43
+  ]
+ },
+ "light 390 /prayer-times/cairo/": {
+  "diff_px": 170,
+  "bbox": [
+   76,
+   21,
+   98,
+   43
+  ]
+ },
+ "light 390 /ramadan/": {
+  "size": [
+   [
+    390,
+    6751
+   ],
+   [
+    390,
+    6755
+   ]
+  ]
+ },
+ "light 390 /tasbih/": {
+  "diff_px": 170,
+  "bbox": [
+   73,
+   18,
+   158,
+   54
+  ]
+ },
+ "light 390 /mushaf/": {
+  "diff_px": 170,
+  "bbox": [
+   73,
+   18,
+   207,
+   54
+  ]
+ },
+ "light 390 /weekly-wird/": {
+  "diff_px": 170,
+  "bbox": [
+   76,
+   21,
+   98,
+   43
+  ]
+ },
+ "light 390 /ruqyah/": {
+  "diff_px": 170,
+  "bbox": [
+   76,
+   21,
+   98,
+   43
+  ]
+ },
+ "light 390 /en/radio/": {
+  "size": [
+   [
+    390,
+    3583
+   ],
+   [
+    390,
+    4530
+   ]
+  ]
+ },
+ "light 390 /en/surahs/al-kahf/": {
+  "diff_px": 170,
+  "bbox": [
+   269,
+   21,
+   291,
+   43
+  ]
+ },
+ "light 390 /progress/": {
+  "diff_px": 170,
+  "bbox": [
+   76,
+   21,
+   98,
+   43
+  ]
+ },
+ "light 390 /memorization-quiz/": {
+  "diff_px": 170,
+  "bbox": [
+   76,
+   21,
+   98,
+   43
+  ]
+ },
+ "light 390 /why-sakina/": {
+  "diff_px": 170,
+  "bbox": [
+   76,
+   21,
+   98,
+   43
+  ]
+ },
+ "light 390 /radio/cairo/": {
+  "diff_px": 170,
+  "bbox": [
+   76,
+   21,
+   98,
+   43
+  ]
+ },
+ "light 1280 /radio/": {
+  "diff_px": 170,
+  "bbox": [
+   230,
+   25,
+   252,
+   47
+  ]
+ },
+ "light 1280 /quran/": {
+  "diff_px": 170,
+  "bbox": [
+   62,
+   25,
+   143,
+   58
+  ]
+ },
+ "light 1280 /surahs/al-kahf/": {
+  "diff_px": 170,
+  "bbox": [
+   118,
+   25,
+   140,
+   47
+  ]
+ },
+ "light 1280 /adhkar/": {
+  "diff_px": 170,
+  "bbox": [
+   118,
+   25,
+   140,
+   47
+  ]
+ },
+ "light 1280 /adhkar/morning/": {
+  "diff_px": 170,
+  "bbox": [
+   115,
+   25,
+   245,
+   58
+  ]
+ },
+ "light 1280 /reciters/": {
+  "diff_px": 170,
+  "bbox": [
+   62,
+   25,
+   143,
+   58
+  ]
+ },
+ "light 1280 /reciters/abdulbasit-abdulsamad/": {
+  "diff_px": 170,
+  "bbox": [
+   118,
+   25,
+   140,
+   47
+  ]
+ },
+ "light 1280 /prayer-times/cairo/": {
+  "diff_px": 170,
+  "bbox": [
+   118,
+   25,
+   140,
+   47
+  ]
+ },
+ "light 1280 /ramadan/": {
+  "size": [
+   [
+    1280,
+    5404
+   ],
+   [
+    1280,
+    5409
+   ]
+  ]
+ },
+ "light 1280 /tasbih/": {
+  "diff_px": 170,
+  "bbox": [
+   62,
+   25,
+   143,
+   58
+  ]
+ },
+ "light 1280 /mushaf/": {
+  "diff_px": 170,
+  "bbox": [
+   115,
+   25,
+   194,
+   58
+  ]
+ },
+ "light 1280 /weekly-wird/": {
+  "diff_px": 170,
+  "bbox": [
+   118,
+   25,
+   140,
+   47
+  ]
+ },
+ "light 1280 /ruqyah/": {
+  "diff_px": 170,
+  "bbox": [
+   118,
+   25,
+   140,
+   47
+  ]
+ },
+ "light 1280 /en/radio/": {
+  "size": [
+   [
+    1351,
+    2664
+   ],
+   [
+    1351,
+    3673
+   ]
+  ]
+ },
+ "light 1280 /en/surahs/al-kahf/": {
+  "diff_px": 170,
+  "bbox": [
+   1242,
+   25,
+   1264,
+   47
+  ]
+ },
+ "light 1280 /progress/": {
+  "diff_px": 170,
+  "bbox": [
+   118,
+   25,
+   140,
+   47
+  ]
+ },
+ "light 1280 /memorization-quiz/": {
+  "diff_px": 170,
+  "bbox": [
+   118,
+   25,
+   140,
+   47
+  ]
+ },
+ "light 1280 /why-sakina/": {
+  "diff_px": 170,
+  "bbox": [
+   118,
+   25,
+   140,
+   47
+  ]
+ },
+ "light 1280 /radio/cairo/": {
+  "diff_px": 170,
+  "bbox": [
+   118,
+   25,
+   140,
+   47
+  ]
+ },
+ "dark 390 /radio/": {
+  "diff_px": 170,
+  "bbox": [
+   76,
+   21,
+   98,
+   43
+  ]
+ },
+ "dark 390 /quran/": {
+  "diff_px": 170,
+  "bbox": [
+   73,
+   18,
+   158,
+   54
+  ]
+ },
+ "dark 390 /surahs/al-kahf/": {
+  "diff_px": 170,
+  "bbox": [
+   76,
+   21,
+   98,
+   43
+  ]
+ },
+ "dark 390 /adhkar/": {
+  "diff_px": 170,
+  "bbox": [
+   76,
+   21,
+   98,
+   43
+  ]
+ },
+ "dark 390 /adhkar/morning/": {
+  "diff_px": 170,
+  "bbox": [
+   22,
+   18,
+   109,
+   54
+  ]
+ },
+ "dark 390 /reciters/": {
+  "diff_px": 170,
+  "bbox": [
+   22,
+   18,
+   207,
+   54
+  ]
+ },
+ "dark 390 /reciters/abdulbasit-abdulsamad/": {
+  "diff_px": 170,
+  "bbox": [
+   76,
+   21,
+   98,
+   43
+  ]
+ },
+ "dark 390 /prayer-times/cairo/": {
+  "diff_px": 170,
+  "bbox": [
+   76,
+   21,
+   98,
+   43
+  ]
+ },
+ "dark 390 /ramadan/": {
+  "size": [
+   [
+    390,
+    6751
+   ],
+   [
+    390,
+    6755
+   ]
+  ]
+ },
+ "dark 390 /tasbih/": {
+  "diff_px": 170,
+  "bbox": [
+   73,
+   18,
+   158,
+   54
+  ]
+ },
+ "dark 390 /mushaf/": {
+  "diff_px": 170,
+  "bbox": [
+   73,
+   18,
+   207,
+   54
+  ]
+ },
+ "dark 390 /weekly-wird/": {
+  "diff_px": 170,
+  "bbox": [
+   76,
+   21,
+   98,
+   43
+  ]
+ },
+ "dark 390 /ruqyah/": {
+  "diff_px": 170,
+  "bbox": [
+   76,
+   21,
+   98,
+   43
+  ]
+ },
+ "dark 390 /en/radio/": {
+  "size": [
+   [
+    390,
+    3583
+   ],
+   [
+    390,
+    4530
+   ]
+  ]
+ },
+ "dark 390 /en/surahs/al-kahf/": {
+  "diff_px": 170,
+  "bbox": [
+   269,
+   21,
+   291,
+   43
+  ]
+ },
+ "dark 390 /progress/": {
+  "diff_px": 170,
+  "bbox": [
+   76,
+   21,
+   98,
+   43
+  ]
+ },
+ "dark 390 /memorization-quiz/": {
+  "diff_px": 170,
+  "bbox": [
+   76,
+   21,
+   98,
+   43
+  ]
+ },
+ "dark 390 /why-sakina/": {
+  "diff_px": 170,
+  "bbox": [
+   76,
+   21,
+   98,
+   43
+  ]
+ },
+ "dark 390 /radio/cairo/": {
+  "diff_px": 170,
+  "bbox": [
+   76,
+   21,
+   98,
+   43
+  ]
+ },
+ "dark 1280 /radio/": {
+  "diff_px": 170,
+  "bbox": [
+   230,
+   25,
+   252,
+   47
+  ]
+ },
+ "dark 1280 /quran/": {
+  "diff_px": 170,
+  "bbox": [
+   62,
+   25,
+   244,
+   431
+  ]
+ },
+ "dark 1280 /surahs/al-kahf/": {
+  "diff_px": 170,
+  "bbox": [
+   118,
+   25,
+   140,
+   47
+  ]
+ },
+ "dark 1280 /adhkar/": {
+  "diff_px": 170,
+  "bbox": [
+   118,
+   25,
+   140,
+   47
+  ]
+ },
+ "dark 1280 /adhkar/morning/": {
+  "diff_px": 170,
+  "bbox": [
+   115,
+   25,
+   245,
+   58
+  ]
+ },
+ "dark 1280 /reciters/": {
+  "diff_px": 170,
+  "bbox": [
+   62,
+   25,
+   143,
+   58
+  ]
+ },
+ "dark 1280 /reciters/abdulbasit-abdulsamad/": {
+  "diff_px": 170,
+  "bbox": [
+   118,
+   25,
+   140,
+   47
+  ]
+ },
+ "dark 1280 /prayer-times/cairo/": {
+  "diff_px": 170,
+  "bbox": [
+   118,
+   25,
+   140,
+   47
+  ]
+ },
+ "dark 1280 /ramadan/": {
+  "size": [
+   [
+    1280,
+    5404
+   ],
+   [
+    1280,
+    5409
+   ]
+  ]
+ },
+ "dark 1280 /tasbih/": {
+  "diff_px": 170,
+  "bbox": [
+   62,
+   25,
+   143,
+   58
+  ]
+ },
+ "dark 1280 /mushaf/": {
+  "diff_px": 170,
+  "bbox": [
+   62,
+   25,
+   194,
+   58
+  ]
+ },
+ "dark 1280 /weekly-wird/": {
+  "diff_px": 170,
+  "bbox": [
+   118,
+   25,
+   140,
+   47
+  ]
+ },
+ "dark 1280 /ruqyah/": {
+  "diff_px": 170,
+  "bbox": [
+   118,
+   25,
+   140,
+   47
+  ]
+ },
+ "dark 1280 /en/radio/": {
+  "size": [
+   [
+    1351,
+    2664
+   ],
+   [
+    1351,
+    3673
+   ]
+  ]
+ },
+ "dark 1280 /en/surahs/al-kahf/": {
+  "diff_px": 170,
+  "bbox": [
+   1242,
+   25,
+   1264,
+   47
+  ]
+ },
+ "dark 1280 /progress/": {
+  "diff_px": 170,
+  "bbox": [
+   118,
+   25,
+   140,
+   47
+  ]
+ },
+ "dark 1280 /memorization-quiz/": {
+  "diff_px": 170,
+  "bbox": [
+   118,
+   25,
+   140,
+   47
+  ]
+ },
+ "dark 1280 /why-sakina/": {
+  "diff_px": 170,
+  "bbox": [
+   118,
+   25,
+   140,
+   47
+  ]
+ },
+ "dark 1280 /radio/cairo/": {
+  "diff_px": 170,
+  "bbox": [
+   118,
+   25,
+   140,
+   47
+  ]
+ }
+}
