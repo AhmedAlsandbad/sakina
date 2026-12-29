@@ -850,7 +850,7 @@ def verses(n: int) -> str:
 def hub_blocks(ctx: Ctx) -> str:
     rail = "".join(
         f'<a class="hub-rec" role="listitem" href="/en/reciters/{r}/"><span class="hub-ring">'
-        + (f'<img src="/reciters/photos/{r}.webp" alt="" width="72" height="72" loading="lazy" decoding="async">'
+        + (f'<img src="/reciters/photos/{r}.webp" alt="Photo of {esc(ctx.rname(r))}" width="72" height="72" loading="lazy" decoding="async">'
            if reciter_photo(r) else f'<span class="hub-mono is-name">{esc(ctx.rname(r).split()[-1])}</span>')
         + f'</span><span>{esc(ctx.rname(r))}</span></a>' for r in HUB_RECITERS)
     ayat = []
@@ -995,7 +995,7 @@ def build_radio(ctx: Ctx) -> list[dict]:
                    '<p>The programme changes from day to day, so this page does not show fixed times.</p>') +
                 '<h3>Does the radio slow down the page?</h3><p>No. Nothing is loaded in advance; the stream only '
                 'connects when you press play.</p></section>')
-        others = [(f"/en/radio/{o}/", ctx.en["radio"][o]["short"]) for o in RADIO_ORDER if o != slug][:3]
+        others = [(f"/en/radio/{o}/", ctx.en["radio"][o]["short"]) for o in RADIO_ORDER if o != slug][:4]
         pages.append(make_page(
             ctx, path=f"en/radio/{slug}", alt=f"radio/{slug}",
             title=f"{st['name']} Live Stream | Sakina",
@@ -1134,12 +1134,12 @@ def build_adhkar(ctx: Ctx) -> list[dict]:
                    "sleep": ["evening", "dreams", "waking-up"], "after-prayer": ["morning", "evening", "istighfar"],
                    "anxiety-sorrow": ["distress", "istighfar", "sleep"], "distress": ["anxiety-sorrow", "debt", "istighfar"],
                    "debt": ["distress", "anxiety-sorrow", "istighfar"], "istighfar": ["salawat", "morning", "evening"],
-                   "salawat": ["istighfar", "adhan", "after-prayer"], "waking-up": ["morning", "sleep", "wudu"],
+                   "salawat": ["istighfar", "adhan", "after-prayer"], "waking-up": ["morning", "clothes", "rooster-donkey", "wudu"],
                    "wudu": ["mosque", "adhan", "after-prayer"], "mosque": ["adhan", "wudu", "home"],
-                   "adhan": ["mosque", "after-prayer", "salawat"], "home": ["travel", "mosque", "entering-market"],
+                   "adhan": ["mosque", "after-prayer", "salawat"], "home": ["travel", "clothes", "toilet", "rooster-donkey"],
                    "travel": ["home", "entering-market", "rain"], "food": ["home", "travel", "istighfar"],
-                   "rain": ["travel", "istighfar", "morning"], "visiting-sick": ["condolence", "distress", "istighfar"],
-                   "condolence": ["visiting-sick", "distress", "istighfar"], "anger": ["istighfar", "anxiety-sorrow", "salawat"],
+                   "rain": ["wind-thunder", "dua-for-rain-seeking", "new-moon"], "visiting-sick": ["dua-for-pain", "sneezing", "condolence"],
+                   "condolence": ["calamity", "visiting-graves", "dua-for-deceased"], "anger": ["istighfar", "anxiety-sorrow", "salawat"],
                    "dreams": ["sleep", "evening", "istighfar"], "qunut-witr": ["sleep", "istighfar", "after-prayer"],
                    "istikhara": ["distress", "anxiety-sorrow", "istighfar"], "entering-market": ["travel", "home", "debt"],
                    "opening-dua": ["dua-in-sujud", "dua-after-tashahhud", "adhan"],
@@ -1147,8 +1147,8 @@ def build_adhkar(ctx: Ctx) -> list[dict]:
                    "dua-after-tashahhud": ["dua-in-sujud", "istighfar", "after-prayer"],
                    "dua-for-newborn-children": ["dua-for-parents", "dua-for-marriage", "morning"],
                    "dua-for-marriage": ["dua-for-newborn-children", "dua-for-parents", "istikhara"],
-                   "dua-for-deceased": ["condolence", "dua-for-parents", "istighfar"],
-                   "dua-breaking-fast": ["food", "rain", "morning"],
+                   "dua-for-deceased": ["visiting-graves", "condolence", "dua-for-parents"],
+                   "dua-breaking-fast": ["food", "new-moon", "rain"],
                    "dua-for-rain-seeking": ["rain", "istighfar", "distress"],
                    "virtues-of-tasbih": ["salawat", "istighfar", "morning"],
                    "hajj-umrah-duas": ["travel", "dua-for-parents", "istighfar"],
@@ -1156,8 +1156,17 @@ def build_adhkar(ctx: Ctx) -> list[dict]:
                    "kaffarat-al-majlis": ["istighfar", "salawat", "anger"],
                    "dua-for-parents": ["dua-for-newborn-children", "dua-for-deceased", "dua-for-rizq"],
                    "dua-for-rizq": ["debt", "dua-for-parents", "entering-market"],
-                   "dua-surrender-overthinking": ["anxiety-sorrow", "distress", "istikhara"]}
-        others = [(f"/en/adhkar/{o}/", names[o]) for o in related.get(slug, ADHKAR_MAIN) if o != slug][:3]
+                   "dua-surrender-overthinking": ["anxiety-sorrow", "distress", "istikhara"],
+                   "dua-for-pain": ["visiting-sick", "distress", "anxiety-sorrow"],
+                   "rooster-donkey": ["waking-up", "home", "morning"],
+                   "clothes": ["waking-up", "home", "morning"],
+                   "toilet": ["home", "wudu", "waking-up"],
+                   "wind-thunder": ["rain", "dua-for-rain-seeking", "travel"],
+                   "new-moon": ["rain", "dua-breaking-fast", "morning"],
+                   "sneezing": ["visiting-sick", "food", "kaffarat-al-majlis"],
+                   "calamity": ["condolence", "dua-for-deceased", "istighfar"],
+                   "visiting-graves": ["dua-for-deceased", "condolence", "istighfar"]}
+        others = [(f"/en/adhkar/{o}/", names[o]) for o in related.get(slug, ADHKAR_MAIN) if o != slug and o in names][:4]
         n = len(cat["texts"])
         pages.append(make_page(
             ctx, path=f"en/adhkar/{slug}", alt=f"adhkar/{slug}",

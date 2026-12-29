@@ -857,14 +857,14 @@ def add_cluster_content(main_html: str, page: dict, en: bool, content: dict) -> 
         # while English twins carry curated related links (en_pages.py).
         # Mirror that map with Arabic anchors from the registry names.
         related = {"sleep": ["evening", "dreams", "waking-up"], "after-prayer": ["morning", "evening", "kaffarat-al-majlis"],
-                   "anxiety-sorrow": ["distress", "istighfar", "sleep"], "distress": ["anxiety-sorrow", "debt", "dua-when-difficult"],
+                   "anxiety-sorrow": ["distress", "istighfar", "sleep"], "distress": ["anxiety-sorrow", "dua-for-pain", "debt", "dua-when-difficult"],
                    "debt": ["distress", "anxiety-sorrow", "istighfar"], "istighfar": ["salawat", "morning", "evening"],
-                   "salawat": ["istighfar", "adhan", "after-prayer"], "waking-up": ["morning", "sleep", "wudu"],
+                   "salawat": ["istighfar", "adhan", "after-prayer"], "waking-up": ["morning", "clothes", "rooster-donkey", "wudu"],
                    "wudu": ["mosque", "adhan", "after-prayer"], "mosque": ["adhan", "wudu", "home"],
-                   "adhan": ["mosque", "after-prayer", "salawat"], "home": ["travel", "mosque", "entering-market"],
+                   "adhan": ["mosque", "after-prayer", "salawat"], "home": ["travel", "clothes", "toilet", "rooster-donkey"],
                    "travel": ["home", "hajj-umrah-duas", "rain"], "food": ["home", "travel", "dua-breaking-fast"],
-                   "rain": ["travel", "dua-for-rain-seeking", "morning"], "visiting-sick": ["condolence", "distress", "istighfar"],
-                   "condolence": ["visiting-sick", "distress", "istighfar"], "anger": ["istighfar", "anxiety-sorrow", "salawat"],
+                   "rain": ["wind-thunder", "dua-for-rain-seeking", "new-moon"], "visiting-sick": ["dua-for-pain", "sneezing", "condolence"],
+                   "condolence": ["calamity", "visiting-graves", "dua-for-deceased"], "anger": ["istighfar", "anxiety-sorrow", "salawat"],
                    "dreams": ["sleep", "evening", "istighfar"], "qunut-witr": ["sleep", "istighfar", "after-prayer"],
                    "istikhara": ["distress", "anxiety-sorrow", "istighfar"], "entering-market": ["travel", "home", "debt"],
                    "opening-dua": ["dua-in-sujud", "dua-after-tashahhud", "adhan"],
@@ -872,8 +872,8 @@ def add_cluster_content(main_html: str, page: dict, en: bool, content: dict) -> 
                    "dua-after-tashahhud": ["dua-in-sujud", "istighfar", "after-prayer"],
                    "dua-for-newborn-children": ["dua-for-parents", "dua-for-marriage", "morning"],
                    "dua-for-marriage": ["dua-for-newborn-children", "dua-for-parents", "istikhara"],
-                   "dua-for-deceased": ["condolence", "dua-for-parents", "istighfar"],
-                   "dua-breaking-fast": ["food", "rain", "morning"],
+                   "dua-for-deceased": ["visiting-graves", "condolence", "dua-for-parents"],
+                   "dua-breaking-fast": ["food", "new-moon", "rain"],
                    "dua-for-rain-seeking": ["rain", "istighfar", "distress"],
                    "virtues-of-tasbih": ["salawat", "istighfar", "morning"],
                    "hajj-umrah-duas": ["travel", "dua-for-parents", "istighfar"],
@@ -882,7 +882,14 @@ def add_cluster_content(main_html: str, page: dict, en: bool, content: dict) -> 
                    "dua-for-parents": ["dua-for-newborn-children", "dua-for-deceased", "dua-for-rizq"],
                    "dua-for-rizq": ["debt", "dua-for-parents", "entering-market"],
                    "dua-for-pain": ["visiting-sick", "distress", "anxiety-sorrow"],
-                   "rooster-donkey": ["home", "morning", "istighfar"]}
+                   "rooster-donkey": ["waking-up", "home", "morning"],
+                   "clothes": ["waking-up", "home", "morning"],
+                   "toilet": ["home", "wudu", "waking-up"],
+                   "wind-thunder": ["rain", "dua-for-rain-seeking", "travel"],
+                   "new-moon": ["rain", "dua-breaking-fast", "morning"],
+                   "sneezing": ["visiting-sick", "food", "kaffarat-al-majlis"],
+                   "calamity": ["condolence", "dua-for-deceased", "istighfar"],
+                   "visiting-graves": ["dua-for-deceased", "condolence", "istighfar"]}
         slug = seg.split("/", 1)[1]
         names = {a["slug"]: a["name"] for a in
                  json.loads((DATA / "registries.json").read_text(encoding="utf-8"))["adhkar"]}

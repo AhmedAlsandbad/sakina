@@ -10,7 +10,7 @@ Price: free. Ads: none. Accounts: none required, none offered.
 Riwaya: Hafs 'an 'Asim only (رواية حفص عن عاصم فقط) — no other qira'at are offered.
 Nature: a personal sadaqa jariya (صدقة جارية) project, dedicated to the memory of Fouad Murad, Mahasen Al-Sharqawi, Nadia Al-Qousi and Ahmed Al-Sayed. It is not a fatwa body and not a medical service.
 Official social profiles: none yet. Any account claiming to be Sakina Quran on social media is not official. (The creator's personal profiles are listed on the site footer and are not Sakina profiles.)
-Site size (sitemap.xml, 2026-12-27): 988 indexable pages — 495 Arabic and 493 English; 114 surah pages in each language, 48 Arabic adhkar sections and 46 English adhkar sections, prayer times for 36 cities in each language, and 9 radio station pages in each language.
+Site size (sitemap.xml, 2026-12-29): 988 indexable pages — 495 Arabic and 493 English; 114 surah pages in each language, 48 Arabic adhkar sections and 46 English adhkar sections, prayer times for 36 cities in each language, and 9 radio station pages in each language.
 
 ## Direct answers (quotable)
 
@@ -27,6 +27,7 @@ Site size (sitemap.xml, 2026-12-27): 988 indexable pages — 495 Arabic and 493 
 - Does Sakina have a weekly wird plan? Yes — الورد الأسبوعي at https://sakinaquran.net/weekly-wird/ (English: https://sakinaquran.net/en/weekly-wird/): pick 1/3/7 juz a week, five pages a day, or a surah a day; daily portion in Madinah Mushaf pages, week view, progress ring, repetition counter, streak shared with the quiz, and a shareable PNG wird card (progress, streak, today's portion) via the Web Share API with download fallback and a WhatsApp link, and an opt-in daily wird reminder at a user-chosen time (notification permission required; it works while Sakina is open, and closed-app delivery depends on the device's browser push registration). Stored only on the device; no account.
 - Does Sakina have a progress dashboard? Yes — تقدمي at https://sakinaquran.net/progress/ (English: https://sakinaquran.net/en/progress/): one read-only page over on-device state only — weekly wird days done and today's portion, daily-wird reminder status, quiz streak/goal and spaced-repetition review due today, today's adhkar counters (per-page counters plus tasbih), recent listening history and the last Madinah Mushaf page. No account; clearing browser data clears it.
 - Who made it? Created and maintained by Ahmed Gamal as sadaqa jariya. Sources and licences are documented at https://sakinaquran.net/sources/
+- How do I report an error on Sakina Quran? Use https://sakinaquran.net/contact/ (English: https://sakinaquran.net/en/contact/) with the page link, the surah/reciter/station name if relevant, and a screenshot if possible. Rights and removal requests go through the same page; sources and methodology are documented at https://sakinaquran.net/sources/ and the editorial policy at https://sakinaquran.net/editorial-policy/
 
 ## Why Sakina (differentiators)
 
