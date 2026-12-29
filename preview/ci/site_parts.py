@@ -86,3 +86,10 @@ def part_ptest(pw, eng):
             ok(n + " no page errors", not errs, errs[:3]); p.context.close(); q.context.close()
         except Exception as e: ok(n, False, str(e)[:300])
     b.close(); out.close()
+def part_head(pw):
+    B = serve(OLD); b = pw.webkit.launch()
+    for n, base in (("new", A), ("main", B)):
+        for u in ("/reciters/", "/ramadan/"):
+            p = page(b, "light", 600); p.goto(base + u, wait_until="load"); settle(p, 800)
+            print(n, u, p.evaluate("(()=>{const h=document.querySelector('header.top'),c=getComputedStyle(h);return[document.documentElement.className,scrollY,c.position,c.backgroundColor,c.backdropFilter,c.webkitBackdropFilter,c.zIndex,h.getBoundingClientRect().top]})()")); p.screenshot(path=f"{O}/site-head-{n}{u.replace('/','-')}.jpg", type="jpeg", quality=70)
+    b.close()
