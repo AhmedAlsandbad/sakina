@@ -97,3 +97,18 @@ def part_head(pw):
             p = page(b, "light", 600); p.goto(base + u, wait_until="load"); settle(p, 800)
             print(n, u, p.evaluate("(()=>{const h=document.querySelector('header.top'),c=getComputedStyle(h);return[document.documentElement.className,scrollY,c.position,c.backgroundColor,c.backdropFilter,c.webkitBackdropFilter,c.zIndex,h.getBoundingClientRect().top]})()")); p.screenshot(path=f"{O}/site-head-{n}{u.replace('/','-')}.jpg", type="jpeg", quality=70)
     b.close()
+RM = {"quran": "/#quran", "adhkar": "/#adhkar", "ruqyah": "/#ruqyah", "p-quran": "/quran/", "p-adhkar": "/adhkar/", "p-morning": "/adhkar/morning/", "p-sleep": "/adhkar/sleep/", "p-ruqyah": "/ruqyah/", "p-dua": "/adhkar/distress/"}
+def part_rooms(pw, theme, names=""):
+    b = pw.webkit.launch()
+    for n, u in RM.items():
+        if names and n not in names.split(","): continue
+        for w, h, m in ((402, 874, 600 if theme == "light" else 1290), (1280, 900, 600 if theme == "light" else 1290)):
+            p = page(b, theme, m, w, h); p.goto(A + u, wait_until="load"); settle(p)
+            try: p.wait_for_selector(".wroom:not([hidden]) svg", state="attached", timeout=8000)
+            except Exception: print("no room", n)
+            p.wait_for_timeout(600); p.screenshot(path=f"{O}/site-r-{n}-{theme}-{w}-0.jpg", type="jpeg", quality=80)
+            if w < 900:
+                p.evaluate("scrollTo({top:760,behavior:'instant'})"); p.wait_for_timeout(1300); p.screenshot(path=f"{O}/site-r-{n}-{theme}-{w}-1.jpg", type="jpeg", quality=80)
+                p.evaluate("scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})"); p.wait_for_timeout(1300); p.screenshot(path=f"{O}/site-r-{n}-{theme}-{w}-2.jpg", type="jpeg", quality=80)
+            p.context.close()
+    b.close()
