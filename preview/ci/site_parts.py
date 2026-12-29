@@ -97,9 +97,37 @@ def part_head(pw):
             p = page(b, "light", 600); p.goto(base + u, wait_until="load"); settle(p, 800)
             print(n, u, p.evaluate("(()=>{const h=document.querySelector('header.top'),c=getComputedStyle(h);return[document.documentElement.className,scrollY,c.position,c.backgroundColor,c.backdropFilter,c.webkitBackdropFilter,c.zIndex,h.getBoundingClientRect().top]})()")); p.screenshot(path=f"{O}/site-head-{n}{u.replace('/','-')}.jpg", type="jpeg", quality=70)
     b.close()
-RM = {"quran": "/#quran", "adhkar": "/#adhkar", "ruqyah": "/#ruqyah", "p-quran": "/quran/", "p-adhkar": "/adhkar/", "p-morning": "/adhkar/morning/", "p-sleep": "/adhkar/sleep/", "p-ruqyah": "/ruqyah/", "p-dua": "/adhkar/distress/"}
+RM = {"quran": "/#quran", "adhkar": "/#adhkar", "ruqyah": "/#ruqyah", "p-quran": "/quran/", "p-adhkar": "/adhkar/", "p-morning": "/adhkar/morning/", "p-sleep": "/adhkar/sleep/", "p-ruqyah": "/ruqyah/", "p-dua": "/adhkar/distress/", "p-istikhara": "/adhkar/istikhara/", "p-after": "/adhkar/after-prayer/"}
+def part_deck(pw, eng="chromium"):
+    """one dua at a time: the arrows, a swipe, the count, the list, a link to one of them, the reading view, and the same words as the live page"""
+    B = serve(OLD); b = getattr(pw, eng).launch(); NOW = "document.querySelector('.dk-now')?.id"; VIS = "[...document.querySelectorAll('.seo-content>.box:has(>.count):has(>.dhikr,>.quran)')].filter(e=>e.offsetParent).map(e=>e.id)"
+    WORDS = "[...document.querySelectorAll('.seo-content>.box:has(>.count):has(>.dhikr,>.quran)')].map(e=>[...e.children].filter(c=>c.matches('h2,p,.count')).map(c=>c.textContent).join('|'))"
+    def ok(n, v, *x): print("ok  " if v else "FAIL", eng, n, *([] if v else x), flush=True)
+    for u in ("/adhkar/distress/", "/adhkar/morning/", "/adhkar/after-prayer/", "/adhkar/istikhara/"):
+        try:
+            p = page(b, "light", 600); errs = []; p.on("pageerror", lambda e: errs.append(str(e)))
+            p.goto(A + u, wait_until="load"); settle(p); ev = p.evaluate; n = ev("document.querySelectorAll('.seo-content>.box:has(>.count):has(>.dhikr,>.quran)').length")
+            q = page(b, "light", 600); q.goto(B + u, wait_until="load"); settle(q); w0, w1 = q.evaluate(WORDS), ev(WORDS); ok(u + " same words", w0 == w1, len(w0), len(w1)); q.context.close()
+            ok(u + " no sideways scroll", ev("document.documentElement.scrollWidth<=innerWidth"), ev("document.documentElement.scrollWidth"))
+            ok(u + " counters there", ev("document.querySelectorAll('.dhikr-tap .count-btn').length") >= 1)
+            o = p.locator(".dk-open:visible").first; o.scroll_into_view_if_needed(); o.click(); p.wait_for_timeout(500); ok(u + " reading view", p.is_visible(".dk-read")); t = ev("document.querySelector('.dk-read>p:not(.dk-hint)').textContent"); ok(u + " reading same words", t.strip() == ev("(document.querySelector('.dk-now')||document.querySelector('XXSelector(':scope>.dhikr,:scope>.quran').textContent").strip())
+            p.mouse.click(200, 400); p.wait_for_timeout(500); p.screenshot(path=f"{O}/site-deck-{eng}-read{u.replace('/','-')}.jpg", type="jpeg", quality=80); p.keyboard.press("Escape"); p.wait_for_timeout(300); ok(u + " reading closes", ev("!document.querySelector('.dk-read')"))
+            if n > 1:
+                ok(u + " one shown", len(ev(VIS)) == 1, ev(VIS)); a0 = ev(NOW); p.locator('.dk-go[data-d="1"]').click(); p.wait_for_timeout(700); a1 = ev(NOW); ok(u + " next", a0 != a1 and ev(VIS) == [a1], a0, a1)
+                p.locator('.dk-go[data-d="-1"]').click(); p.wait_for_timeout(700); ok(u + " back", ev(NOW) == a0)
+                ev("""(()=>{const b=document.querySelector('.dk-now'),r=b.getBoundingClientRect(),y=Math.max(120,r.top+60);const f=(t,x)=>{const T=new Touch({identifier:1,target:b,clientX:x,clientY:y});b.dispatchEvent(new TouchEvent(t,{bubbles:true,cancelable:true,touches:t=='touchend'?[]:[T],changedTouches:[T]}))};f('touchstart',90);f('touchmove',130);f('touchmove',240);f('touchend',240)})()""") if eng == "chromium" else p.keyboard.press("ArrowLeft")
+                p.wait_for_timeout(800); ok(u + " swipe or key", ev(NOW) == a1, ev(NOW)); p.keyboard.press("ArrowRight"); p.wait_for_timeout(700)
+                left = 0
+                while ev(NOW) == a0 and left < 110: p.locator(".dk-now .count-btn").first.click(); left += 1; p.wait_for_timeout(60)
+                p.wait_for_timeout(1500); ok(u + " done goes on", ev(NOW) == a1, ev(NOW), left)
+                p.reload(wait_until="load"); settle(p); p.wait_for_timeout(500); ok(u + " opens on the unfinished", ev(NOW) == a1, ev(NOW))
+                p.locator(".dk-all").click(); p.wait_for_timeout(500); ok(u + " whole list", len(ev(VIS)) == n, len(ev(VIS)), n); p.locator(".dk-all").click(); p.wait_for_timeout(400); ok(u + " one again", len(ev(VIS)) == 1)
+                lid = ev("[...document.querySelectorAll('.dk-b')].pop().id"); p.goto("about:blank"); p.goto(A + u + "#" + lid, wait_until="load"); settle(p); p.wait_for_timeout(400); ok(u + " link to the last", ev(VIS) == [lid], ev(VIS))
+            ok(u + " no page errors", not errs, errs[:3]); p.context.close()
+        except Exception as e: ok(u, False, str(e)[:300])
+    b.close()
 def part_rooms(pw, theme, names=""):
-    b = pw.webkit.launch()
+    b = pw.chromium.launch()  # the Linux build of WebKit drops the dots of these typefaces (the live prayer page too), so pictures are Chromium's
     for n, u in RM.items():
         if names and n not in names.split(","): continue
         for w, h, m in ((402, 874, 600 if theme == "light" else 1290), (1280, 900, 600 if theme == "light" else 1290)):
