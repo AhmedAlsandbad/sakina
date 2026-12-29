@@ -5291,3 +5291,5 @@ html.read-focus #qReading .mushaf-sheet.has-ribbon::after{display:block!importan
 #qReading .mushaf-sheet.has-ribbon::after{top:-22px;height:26px;clip-path:polygon(0 0,100% 0,100% 100%,50% 70%,0 100%)}
 html:not(.read-focus) #qReading .reading-layout{overflow:visible}
 html.read-focus #qReading#qReading .reading-layout{padding-top:22px!important}
+/* Dec 29 (live check): the live bars keep a clear 16px from the play button's ring */
+html body #sheet.sk2 #shWave{margin-bottom:16px!important}
