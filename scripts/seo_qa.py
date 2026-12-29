@@ -309,6 +309,18 @@ def main() -> int:
     for u in sorted(NOINDEX_OK & sitemap_urls):
         errors.append(f"sitemap.xml must not list noindex utility/preview page: {u}")
 
+    # Internal search index must cover every Arabic adhkar/prayer page in the
+    # sitemap (Dec 29 audit: 10 adhkar pages missing, search could not find
+    # published content). Regenerate with scripts/build_site_index.py.
+    try:
+        import json as _json
+        _idx = {e.get("u") for e in _json.loads((ROOT / "site-index.json").read_text(encoding="utf-8"))}
+        for u in sorted(sitemap_urls):
+            if (u.startswith("/adhkar/") or u.startswith("/prayer-times/")) and u.count("/") == 3 and u not in _idx:
+                errors.append(f"site-index.json missing searchable page: {u} (run scripts/build_site_index.py)")
+    except Exception as e:
+        errors.append(f"site-index.json unreadable: {e}")
+
     # Hreflang: every indexable page declares ar + en + x-default (= ar),
     # self-references its own locale, its twin reciprocates, and the sitemap
     # alternates agree with the in-page tags. A one-way hreflang is ignored
