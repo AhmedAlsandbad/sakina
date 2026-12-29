@@ -189,26 +189,7 @@
     return { label:"تلاوة قرآنية", live:false };
   }
 
-  function roundedRect(ctx, x, y, w, h, r) {
-    r = Math.min(r, w / 2, h / 2);
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r);
-    ctx.arcTo(x, y, x + w, y, r);
-    ctx.closePath();
-  }
 
-  function fitFont(ctx, text, maxWidth, start, min) {
-    let size = start;
-    while (size > min) {
-      ctx.font = `700 ${size}px "Readex Pro", Arial, sans-serif`;
-      if (ctx.measureText(text).width <= maxWidth) break;
-      size -= 2;
-    }
-    return size;
-  }
 
   function wrapLines(ctx, text, maxWidth, maxLines) {
     const words = String(text || "").trim().split(/\s+/).filter(Boolean);
@@ -231,32 +212,7 @@
     return lines.slice(0, maxLines);
   }
 
-  function archPath(ctx, x, y, w, h, r) {
-    const rr = w / 2, br = Math.min(r || 18, w / 4);
-    ctx.beginPath();
-    ctx.moveTo(x, y + rr);
-    ctx.arc(x + rr, y + rr, rr, Math.PI, 0);
-    ctx.lineTo(x + w, y + h - br);
-    ctx.arcTo(x + w, y + h, x + w - br, y + h, br);
-    ctx.lineTo(x + br, y + h);
-    ctx.arcTo(x, y + h, x, y + h - br, br);
-    ctx.closePath();
-  }
 
-  const lockImgs = new Map();
-  function loadLockImage(src) {
-    if (!src) return Promise.resolve(null);
-    if (lockImgs.has(src)) return lockImgs.get(src);
-    const p = new Promise(res => {
-      const img = new Image();
-      img.decoding = "async";
-      img.onload = () => res(img);
-      img.onerror = () => res(null);
-      img.src = src;
-    });
-    lockImgs.set(src, p);
-    return p;
-  }
 
   /* Dec 27 (rows 60 and 61, his ask «حاجات في الموقع شبه اللوحه»): the full player and the lock-screen picture share the
      home scene's sky and hills for the hour of the day. The colours are the home scene's own (scene-alive.js); on the home
@@ -375,132 +331,11 @@
     o += '<path class="' + nearCls + '" d="' + P.near + '" fill="' + c[6] + '"/>';
     return o;
   }
-  function drawSceneCanvas(ctx, W, H, sky, dark) {
-    const P = sceneParts(W, H), c = sky.c, st = sky.st;
-    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, c[0]); g.addColorStop(.55, c[1]); g.addColorStop(1, c[2]);
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    if (st > .05) { ctx.save(); ctx.globalAlpha = st; ctx.fillStyle = "#fff"; P.stars.forEach(q => { ctx.globalAlpha = st * q[3]; ctx.beginPath(); ctx.arc(q[0], q[1], q[2] * 1.3, 0, Math.PI * 2); ctx.fill(); }); ctx.restore(); }
-    const [sx, sy] = P.sun, R = P.R;
-    const sg = ctx.createRadialGradient(sx, sy, 0, sx, sy, R * 3.2); sg.addColorStop(0, "rgba(" + hexRgb(c[3]).join(",") + ",.75)"); sg.addColorStop(1, "rgba(" + hexRgb(c[3]).join(",") + ",0)");
-    ctx.fillStyle = sg; ctx.fillRect(sx - R * 3.2, sy - R * 3.2, R * 6.4, R * 6.4);
-    ctx.fillStyle = c[3];
-    if (st > .5) { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.arc(sx + R * .45, sy - R * .25, R * .85, 0, Math.PI * 2); ctx.clip("evenodd"); ctx.beginPath(); ctx.arc(sx, sy, R, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
-    else { ctx.beginPath(); ctx.arc(sx, sy, R, 0, Math.PI * 2); ctx.fill(); }
-    try {
-      const M = mosqueInk(c, st), mf = P.moonF;
-      ctx.fillStyle = c[4]; ctx.fill(new Path2D(P.far)); ctx.fillStyle = c[5]; ctx.fill(new Path2D(P.mid));
-      ctx.fillStyle = M.wall; ctx.fill(new Path2D(P.walls)); ctx.fillStyle = M.dome; ctx.fill(new Path2D(P.dome)); ctx.fillStyle = M.fin; ctx.fill(new Path2D(P.fin));
-      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.arc(mf[0] + mf[2] * .45, mf[1] - mf[2] * .2, mf[2] * .82, 0, Math.PI * 2); ctx.clip("evenodd"); ctx.beginPath(); ctx.arc(mf[0], mf[1], mf[2], 0, Math.PI * 2); ctx.fill(); ctx.restore();
-      ctx.fillStyle = M.door; ctx.fill(new Path2D(P.door)); ctx.fillStyle = M.win; ctx.fill(new Path2D(P.winP));
-      ctx.fillStyle = dark || c[6]; ctx.fill(new Path2D(P.near));
-    } catch (_) {}
-  }
 
   /* Reciter photo cover: the photo sits in Sakina's arch (the mihrab of the logo) over the
      night-green background, with the surah and reciter under it, so a lock screen or a
      notification shows who is reciting and not only the app icon. */
-  function createPhotoArtwork(title, artist, img) {
-    const canvas = document.createElement("canvas");
-    canvas.width = canvas.height = 512;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return "";
-    ctx.direction = "rtl";
-    /* row 61: the home scene for this hour behind the arch, the names on the near hill */
-    const sky = skyNow();
-    drawSceneCanvas(ctx, 512, 512, sky, "#0d1a16");
-    const veil = ctx.createLinearGradient(0, 250, 0, 512); veil.addColorStop(0, "rgba(9,18,15,0)"); veil.addColorStop(.45, "rgba(9,18,15,.7)"); veil.addColorStop(1, "rgba(9,18,15,.92)");
-    ctx.fillStyle = veil; ctx.fillRect(0, 250, 512, 262);
 
-    const x = 156, y = 40, w = 200, h = 256;
-    ctx.save(); ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 28; ctx.shadowOffsetY = 12;
-    archPath(ctx, x, y, w, h, 22); ctx.fillStyle = "#15362e"; ctx.fill(); ctx.restore();
-    ctx.save();
-    archPath(ctx, x, y, w, h, 22); ctx.clip();
-    const s = Math.max(w / img.width, h / img.height);
-    const iw = img.width * s, ih = img.height * s;
-    ctx.drawImage(img, x + (w - iw) / 2, y + (h - ih) / 2.6, iw, ih);
-    const shade = ctx.createLinearGradient(0, y + h * .6, 0, y + h);
-    shade.addColorStop(0, "rgba(6,18,15,0)"); shade.addColorStop(1, "rgba(6,18,15,.45)");
-    ctx.fillStyle = shade; ctx.fillRect(x, y, w, h);
-    ctx.restore();
-    archPath(ctx, x, y, w, h, 22);
-    ctx.strokeStyle = "#e0b45e"; ctx.lineWidth = 3; ctx.stroke();
-
-    ctx.textAlign = "center";
-    const titleText = String(title || "سكينة قرآن").trim();
-    const size = fitFont(ctx, titleText, 440, 46, 28);
-    ctx.font = `700 ${size}px "Readex Pro", Arial, sans-serif`;
-    ctx.fillStyle = "#fff8e8";
-    ctx.fillText(titleText, 256, 372);
-    const artistText = String(artist || "").replace(/^اضغط لل(?:متابعة|تشغيل)\s*·\s*/, "").trim();
-    ctx.font = '500 26px "Readex Pro", Arial, sans-serif';
-    let line = artistText;
-    while (line.length > 3 && ctx.measureText(line).width > 420) line = line.slice(0, -1);
-    if (line !== artistText) line = line.trim() + "…";
-    ctx.fillStyle = "#c9d8cf";
-    ctx.fillText(line, 256, 420);
-    ctx.fillStyle = "#e0b45e";
-    ctx.font = '600 24px "El Messiri", "Readex Pro", Arial, sans-serif';
-    ctx.fillText("سكينة قرآن", 256, 478);
-    try { return canvas.toDataURL("image/png"); } catch (_) { return ""; }
-  }
-
-  function createLockArtwork(title, artist, eyebrow) {
-    const canvas = document.createElement("canvas");
-    canvas.width = canvas.height = 512;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return "/icon-512.png";
-    ctx.direction = "rtl";
-
-    /* row 61: the home scene for this hour, softened under the words so they read on any sky */
-    drawSceneCanvas(ctx, 512, 512, skyNow(), "#0d1a16");
-    const veil = ctx.createLinearGradient(0, 0, 0, 512); veil.addColorStop(0, "rgba(9,18,15,.18)"); veil.addColorStop(.3, "rgba(9,18,15,.5)"); veil.addColorStop(1, "rgba(9,18,15,.82)");
-    ctx.fillStyle = veil; ctx.fillRect(0, 0, 512, 512);
-
-
-    ctx.textAlign = "center";
-    ctx.fillStyle = "#f2d487";
-    ctx.font = '600 30px "El Messiri", "Readex Pro", Arial, sans-serif';
-    ctx.fillText("سكينة قرآن", 256, 72);
-
-    const type = lockContentType(title, eyebrow);
-    ctx.font = '600 17px "Readex Pro", Arial, sans-serif';
-    const badgeW = Math.max(96, ctx.measureText(type.label).width + 44);
-    roundedRect(ctx, (512 - badgeW) / 2, 98, badgeW, 38, 19);
-    ctx.fillStyle = type.live ? "rgba(255,107,87,.16)" : "rgba(224,180,94,.12)"; ctx.fill();
-    ctx.strokeStyle = type.live ? "rgba(255,107,87,.55)" : "rgba(224,180,94,.34)"; ctx.lineWidth = 1; ctx.stroke();
-    if (type.live) { ctx.fillStyle = "#ff7967"; ctx.beginPath(); ctx.arc(256 + badgeW / 2 - 24, 117, 4.5, 0, Math.PI * 2); ctx.fill(); }
-    ctx.fillStyle = type.live ? "#ff9b8f" : "#e8c77f";
-    ctx.fillText(type.label, 256 - (type.live ? 5 : 0), 123);
-
-    const titleText = String(title || "سكينة قرآن").replace(/^إذاعة\s+/, "إذاعة ").trim();
-    let titleSize = fitFont(ctx, titleText, 410, 52, 34);
-    ctx.font = `700 ${titleSize}px "Readex Pro", Arial, sans-serif`;
-    const lines = wrapLines(ctx, titleText, 410, 2);
-    ctx.fillStyle = "#fff8e8";
-    const baseY = lines.length > 1 ? 222 : 250;
-    lines.forEach((line, i) => ctx.fillText(line, 256, baseY + i * (titleSize + 15)));
-
-    const artistText = String(artist || "سكينة قرآن").replace(/^اضغط لل(?:متابعة|تشغيل)\s*·\s*/, "").trim();
-    ctx.font = '500 25px "Readex Pro", Arial, sans-serif';
-    let artistLine = artistText;
-    while (artistLine.length > 3 && ctx.measureText(artistLine).width > 390) artistLine = artistLine.slice(0, -1);
-    if (artistLine !== artistText) artistLine = artistLine.trim() + "…";
-    ctx.fillStyle = "#b8c9c0";
-    ctx.fillText(artistLine || "سكينة قرآن", 256, 365);
-
-    ctx.strokeStyle = "rgba(224,180,94,.26)"; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(116, 404); ctx.lineTo(396, 404); ctx.stroke();
-
-    ctx.fillStyle = "#e0b45e";
-    ctx.beginPath(); ctx.arc(256, 431, 5, 0, Math.PI * 2); ctx.fill();
-    ctx.font = '500 16px "Readex Pro", Arial, sans-serif';
-    ctx.fillStyle = "#8fa69b";
-    ctx.fillText("استمع بهدوء", 256, 462);
-
-    try { return canvas.toDataURL("image/png"); }
-    catch (_) { return "/icon-512.png"; }
-  }
 
   function lockAlbum(title, eyebrow) {
     const type = lockContentType(title, eyebrow);
@@ -523,20 +358,15 @@
       { src: new URL("/icon-512.png", location.origin).href, sizes: "512x512", type: "image/png" },
       { src: new URL("/icon-192.png", location.origin).href, sizes: "192x192", type: "image/png" }
     ];
-    const write = art => {
-      if (key !== lockArtKey) return; /* a newer track won the race */
-      try {
-        navigator.mediaSession.metadata = new MediaMetadata({
-          title, artist, album: lockAlbum(title, eyebrow),
-          artwork: [{ src: art, sizes: "512x512", type: "image/png" }].concat(icons)
-        });
-      } catch (_) {}
-    };
-    write(createLockArtwork(title, artist, eyebrow));
-    if (photo) loadLockImage(new URL(photo, location.origin).href).then(img => {
-      const art = img && createPhotoArtwork(title, artist, img);
-      if (art) write(art);
-    });
+    /* rows 106 and 108 (his iPhone: the lock screen "not right"): iOS shows a picture from a plain https address in PNG
+       or JPEG; the canvas picture (a data: address) was not reliably shown there. Each reciter with a photo has a square
+       512 px JPEG made at build time (scripts/build_lock_art.py), the rest show the Sakina mark as a full-square PNG. */
+    const slug = (String(photo).match(/\/reciters\/photos\/([a-z0-9-]+)\./) || [])[1];
+    const art = slug ? { src: new URL("/reciters/lock/" + slug + ".jpg", location.origin).href, sizes: "512x512", type: "image/jpeg" }
+      : { src: new URL("/reciters/lock/sakina.png", location.origin).href, sizes: "512x512", type: "image/png" };
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({ title, artist, album: lockAlbum(title, eyebrow), artwork: [art].concat(icons) });
+    } catch (_) {}
   }
 
   function scheduleLockscreenArtwork() {
@@ -556,11 +386,14 @@
     const sheet = $("#sheet");
     if (sheet) observer.observe(sheet, { attributes:true, attributeFilter:["data-photo"] });
     if (audio) {
+      /* iOS can drop the lock screen's details when the source changes, so they are written again on every start */
       audio.addEventListener("playing", () => {
         try { navigator.mediaSession.playbackState = "playing"; } catch (_) {}
-        scheduleLockscreenArtwork();
+        lockArtKey = ""; scheduleLockscreenArtwork();
       });
-      audio.addEventListener("pause", () => { try { navigator.mediaSession.playbackState = "paused"; } catch (_) {} });
+      /* a station reconnecting pauses the element for a moment while the listener still wants it: the lock screen stays
+         on «playing» then, and only a real stop shows paused */
+      audio.addEventListener("pause", () => { try { const i = window.sakinaApp && sakinaApp.info && sakinaApp.info(); navigator.mediaSession.playbackState = i && i.playing ? "playing" : "paused"; } catch (_) {} });
       audio.addEventListener("ended", () => { try { navigator.mediaSession.playbackState = "none"; } catch (_) {} });
       audio.addEventListener("loadedmetadata", scheduleLockscreenArtwork);
       /* the sky in the picture follows the hour while it plays */

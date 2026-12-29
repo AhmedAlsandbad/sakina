@@ -206,6 +206,13 @@ const P = { cur: null, queue: [], qi: 0, loop: false, want: false, retries: 0, s
 /* Dec 29 echo fix: iOS Safari IGNORES volume (read-only, hardware buttons only),
    so volume=0 left the standby fully audible on iPhone = echo. muted is the
    only reliable silence there. Exactly one element is ever unmuted. */
+/* Dec 29 (row 107, his iPhone: echo then drop-outs): on iPhone and iPad (Safari and the installed app) the station plays
+   on ONE connection. A second element started by script without his tap can be paused by iOS the moment it is unmuted,
+   and two streams at once halve a weak phone connection; both showed up as drop-outs. There a stall waits longer and
+   reconnects the one stream instead. Elsewhere the muted standby stays, armed only after the station has played a few
+   seconds, and never on Save-Data or a slow connection. */
+const IOS_AUDIO = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const slowNet = () => { try { const c = navigator.connection; return !!(c && (c.saveData || /(^|-)2g|3g/.test(c.effectiveType || ""))); } catch (e) { return false; } };
 const sb = new Audio(); sb.preload = "auto"; sb.playsInline = true; sb.volume = 0; sb.muted = true;
 let sbAudible = false, sbArmedFor = "", sbArmT = null, sbRampT = null, sbVol = 1, sbRaceWon = false, lastConnectMs = null;
 let wasPlaying = false, gapStart = 0, lastGapMs = null, sbSwitches = 0, nextPreloaded = "";
@@ -221,8 +228,7 @@ function standbyOff() {
   if (audio.muted && !P.userMuted) audio.muted = false;
 }
 function armStandby() {
-  if (!P.want || !P.cur || P.cur.kind !== "live") return;
-  try { if (navigator.connection && navigator.connection.saveData) return; } catch (e) {}
+  if (!P.want || !P.cur || P.cur.kind !== "live" || IOS_AUDIO || slowNet()) return;
   const key = playbackEpoch + ":" + P.cur.url;
   if (sbArmedFor === key && !sb.paused) return;
   sbArmedFor = key; sb.muted = !sbAudible; sb.volume = sbAudible ? sbVol : 0; sb.src = sbUrl(P.cur.url);
@@ -237,7 +243,7 @@ function rampVol(el, to, done) {
 }
 function tryStandbyCover() {
   if (sbAudible) return true;
-  if (!P.cur || P.cur.kind !== "live" || sb.paused || sb.readyState < 3) { armStandby(); return false; }
+  if (!P.cur || P.cur.kind !== "live" || IOS_AUDIO || sb.paused || sb.readyState < 3) { armStandby(); return false; }
   if (!gapStart) gapStart = Date.now();
   sbVol = audio.volume || sbVol || 1; sbAudible = true; sbSwitches++;
   lastGapMs = Date.now() - gapStart; gapStart = 0;
@@ -264,7 +270,7 @@ function raceCheck() {
     tryStandbyCover(); paint("playing");
   }
 }
-sb.addEventListener("playing", () => { if (Date.now() - (P.loadAt || 0) > 1500) raceCheck(); });
+/* row 107: the backup no longer races the station from the first second, so it never "wins" and keeps the main one out */
 let repeatOne = store.get("repeatOne", false) === true;
 function paintRepeat() {
   const b = $("#shRepeat"); if (!b) return;
@@ -715,8 +721,8 @@ function load(fresh) {
   /* Dec 29 fast connect: race the mirror in parallel from the first moment
      (muted), instead of arming it 4 s after playback starts. Whichever
      connection produces audio first is heard; the other stays muted. */
-  if (it.kind === "live") { armStandby(); setTimeout(() => { if (epoch === playbackEpoch) raceCheck(); }, 1600); }
-  armStall(it.kind === "live" ? (slowHost(it.url) ? 10000 : 6000) : slowHost(it.url) ? 25000 : 15000);
+  /* row 107: one connection while a station connects (no second stream racing it); a slow phone gets 12 s, not 6 */
+  armStall(it.kind === "live" ? (slowHost(it.url) ? 20000 : 12000) : slowHost(it.url) ? 25000 : 15000);
 }
 /* audit A3: hosts known to answer slowly on the first request (third-party archive.org items) */
 function slowHost(u) { return /archive\.org|quranicaudio\.com|radiotunisienne\.tn/.test(String(u || "")); }
@@ -838,7 +844,7 @@ audio.addEventListener("playing", () => {
   try { sessionStorage.setItem("sakina:played", "1"); } catch (e) {}
   if (document.body.classList.contains("player-idle")) { document.body.classList.remove("player-idle"); const d = $("#dock"); if (d && d.animate && !reducedMotion()) d.animate([{ transform: "translateY(24px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 300, easing: "cubic-bezier(.2,.8,.2,1)" }); }
   clearTimeout(P.stallT); clearTimeout(retryTimer); retryPending = false; P.retries = 0; P.waitNet = false; if (!wasPlaying && P.loadAt) lastConnectMs = Date.now() - P.loadAt; wasPlaying = true; gapStart = 0; standbyHandBack(); paint("playing");
-  if (P.cur && P.cur.kind === "live") armStandby(); else preloadNext();
+  if (P.cur && P.cur.kind === "live") { clearTimeout(sbArmT); sbArmT = setTimeout(armStandby, 4000); } else preloadNext();
   if (P.want && P.cur && playbackStartedEpoch !== playbackEpoch) {
     playbackStartedEpoch = playbackEpoch;
     const it = P.cur, k = it.key || "";
@@ -849,8 +855,11 @@ audio.addEventListener("playing", () => {
 });
 /* a live stream that stops sending data reconnects after 8 s (a fresh connection is quicker than
    waiting); a surah file gets 15 s to refill its buffer before the retry path */
-audio.addEventListener("waiting", () => { if (!P.want) return; if (wasPlaying && !gapStart) gapStart = Date.now(); if (wasPlaying) tryStandbyCover(); paint("loading"); P.loadAt = Date.now(); armStall(P.cur && P.cur.kind === "live" ? 4000 : P.cur && slowHost(P.cur.url) ? 25000 : 7000); });
-audio.addEventListener("stalled", () => { if (!P.want) return; if (wasPlaying && !gapStart) gapStart = Date.now(); if (wasPlaying) tryStandbyCover(); armStall(P.cur && P.cur.kind === "live" ? 4000 : 7000); });
+/* row 107: how long a playing station may rebuffer before it reconnects; a reconnect throws the buffer away, so on one
+   connection (iPhone) or a slow one it waits longer */
+const LIVE_WAIT = () => IOS_AUDIO || slowNet() ? 9000 : 6000;
+audio.addEventListener("waiting", () => { if (!P.want) return; if (wasPlaying && !gapStart) gapStart = Date.now(); if (wasPlaying) tryStandbyCover(); paint("loading"); P.loadAt = Date.now(); armStall(P.cur && P.cur.kind === "live" ? LIVE_WAIT() : P.cur && slowHost(P.cur.url) ? 25000 : 7000); });
+audio.addEventListener("stalled", () => { if (!P.want) return; if (wasPlaying && !gapStart) gapStart = Date.now(); if (wasPlaying) tryStandbyCover(); armStall(P.cur && P.cur.kind === "live" ? LIVE_WAIT() : 7000); });
 /* Frozen-clock watchdog: some drops never fire waiting/error — the element
    just stops advancing (dead socket, iOS lock-screen stall). If the clock
    has not moved while the listener still wants playback, reconnect. The
@@ -860,7 +869,7 @@ let wdTime = 0, wdAt = Date.now();
 setInterval(() => {
   if (!P.want || !P.cur || audio.ended || retryPending || (sbAudible && !sb.paused)) { wdTime = audio.currentTime; wdAt = Date.now(); return; }
   if (Math.abs(audio.currentTime - wdTime) > 0.1) { wdTime = audio.currentTime; wdAt = Date.now(); return; }
-  if (!audio.paused && wasPlaying && Date.now() - wdAt > (P.cur.kind === "live" ? 3000 : 8000)) { if (!gapStart) gapStart = wdAt; wdAt = Date.now(); fail(); }
+  if (!audio.paused && wasPlaying && Date.now() - wdAt > (P.cur.kind === "live" ? LIVE_WAIT() : 8000)) { if (!gapStart) gapStart = wdAt; wdAt = Date.now(); fail(); }
 }, 500);
 audio.addEventListener("pause", () => {
   if (!P.want && !audio.ended && P.state !== "error") { paint("idle"); return; }
