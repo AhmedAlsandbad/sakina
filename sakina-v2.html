@@ -113,7 +113,7 @@
 </style>
 <script>/* Full stylesheet (scripts/build_css.py bundle) is applied after the first paint; the inlined critical CSS above styles the first screen (the radio view). Deep links/saved views other than radio load it render-blocking as before. */(function(){var d=document,done=0;d.documentElement.setAttribute("data-sakina-css-bundle","1");var view=location.hash.slice(1);if(/^(quran|ruqyah|adhkar|prayer)$/.test(view)){done=1;d.write('<link rel="stylesheet" href="/app.bundle.css?v=573d2cde" data-sakina-player-ui="1" data-sakina-ui-refresh="1">');d.write('<link rel="stylesheet" href="/ui-part2.css?v=32155344">');return}function run(){if(done)return;done=1;var l=d.createElement("link");l.rel="stylesheet";l.href="/app.bundle.css?v=573d2cde";l.setAttribute("data-sakina-player-ui","1");l.setAttribute("data-sakina-ui-refresh","1");d.head.appendChild(l);var l2=d.createElement("link");l2.rel="stylesheet";l2.href="/ui-part2.css?v=32155344";d.head.appendChild(l2)}try{if(d.visibilityState==="hidden"||performance.getEntriesByName("first-contentful-paint").length)run();else new PerformanceObserver(function(x,o){if(x.getEntriesByName("first-contentful-paint").length){o.disconnect();run()}}).observe({type:"paint",buffered:true})}catch(e){run()}setTimeout(run,1500)})()</script>
 <noscript></noscript>
-<script src="/analytics.js?v=e448587e" defer></script>
+<script src="/analytics.js?v=88539d42" defer></script>
 <script src="/appearance.js?v=96486945" defer></script>
 <!-- the scene script runs as soon as the page is parsed, so the sky, headline and buttons take their final look before they are seen (it no longer waits for the app) -->
 <script src="/scene-alive.js?v=cf0b57a4" defer></script>
@@ -557,7 +557,7 @@
 <audio id="audio" preload="none" playsinline></audio>
 
 <script src="data.js?v=bab79372" defer></script>
-<script src="app.js?v=f4ff2e14" defer></script>
+<script src="app.js?v=97884931" defer></script>
 <script>/* Dec 27 regression guard: date + section tabs work before app-core loads.
    A tap on الإذاعات before the app booted used to leave for the /radio/ SEO page,
    and the date pill stood empty until home-hub ran. Both are settled here, first. */
