@@ -97,7 +97,7 @@ def part_head(pw):
             p = page(b, "light", 600); p.goto(base + u, wait_until="load"); settle(p, 800)
             print(n, u, p.evaluate("(()=>{const h=document.querySelector('header.top'),c=getComputedStyle(h);return[document.documentElement.className,scrollY,c.position,c.backgroundColor,c.backdropFilter,c.webkitBackdropFilter,c.zIndex,h.getBoundingClientRect().top]})()")); p.screenshot(path=f"{O}/site-head-{n}{u.replace('/','-')}.jpg", type="jpeg", quality=70)
     b.close()
-RM = {"quran": "/#quran", "adhkar": "/#adhkar", "ruqyah": "/#ruqyah", "p-quran": "/quran/", "p-adhkar": "/adhkar/", "p-morning": "/adhkar/morning/", "p-sleep": "/adhkar/sleep/", "p-ruqyah": "/ruqyah/", "p-dua": "/adhkar/distress/", "p-istikhara": "/adhkar/istikhara/", "p-after": "/adhkar/after-prayer/"}
+RM = {"quran": "/#quran", "adhkar": "/#adhkar", "ruqyah": "/#ruqyah", "p-quran": "/quran/", "p-adhkar": "/adhkar/", "p-morning": "/adhkar/morning/", "p-sleep": "/adhkar/sleep/", "p-ruqyah": "/ruqyah/", "p-dua": "/adhkar/distress/", "p-istikhara": "/adhkar/istikhara/", "p-after": "/adhkar/after-prayer/", "p-tasbih": "/tasbih/"}
 def part_deck(pw, eng="chromium"):
     """one dua at a time: the arrows, a swipe, the count, the list, a link to one of them, the reading view, and the same words as the live page"""
     B = serve(OLD); b = getattr(pw, eng).launch(); NOW = "document.querySelector('.dk-now')?.id"; VIS = "[...document.querySelectorAll('.seo-content>.box:has(>.count):has(>.dhikr,>.quran)')].filter(e=>e.offsetParent).map(e=>e.id)"
@@ -110,7 +110,7 @@ def part_deck(pw, eng="chromium"):
             q = page(b, "light", 600); q.goto(B + u, wait_until="load"); settle(q); w0, w1 = q.evaluate(WORDS), ev(WORDS); ok(u + " same words", w0 == w1, len(w0), len(w1)); q.context.close()
             ok(u + " no sideways scroll", ev("document.documentElement.scrollWidth<=innerWidth"), ev("document.documentElement.scrollWidth"))
             ok(u + " counters there", ev("document.querySelectorAll('.dhikr-tap .count-btn').length") >= 1)
-            o = p.locator(".dk-open:visible").first; o.scroll_into_view_if_needed(); o.click(); p.wait_for_timeout(500); ok(u + " reading view", p.is_visible(".dk-read")); t = ev("document.querySelector('.dk-read>p:not(.dk-hint)').textContent"); ok(u + " reading same words", t.strip() == ev("(document.querySelector('.dk-now')||document.querySelector('XXSelector(':scope>.dhikr,:scope>.quran').textContent").strip())
+            o = p.locator(".dk-open:visible").first; o.scroll_into_view_if_needed(); o.click(); p.wait_for_timeout(500); ok(u + " reading view", p.is_visible(".dk-read")); t = ev("document.querySelector('.dk-read>p:not(.dk-hint)').textContent"); ok(u + " reading same words", t.strip() == ev("(document.querySelector('.dk-now')||document.querySelector('.dk-b')).querySelector(':scope>.dhikr,:scope>.quran').textContent").strip())
             p.mouse.click(200, 400); p.wait_for_timeout(500); p.screenshot(path=f"{O}/site-deck-{eng}-read{u.replace('/','-')}.jpg", type="jpeg", quality=80); p.keyboard.press("Escape"); p.wait_for_timeout(300); ok(u + " reading closes", ev("!document.querySelector('.dk-read')"))
             if n > 1:
                 ok(u + " one shown", len(ev(VIS)) == 1, ev(VIS)); a0 = ev(NOW); p.locator('.dk-go[data-d="1"]').click(); p.wait_for_timeout(700); a1 = ev(NOW); ok(u + " next", a0 != a1 and ev(VIS) == [a1], a0, a1)
