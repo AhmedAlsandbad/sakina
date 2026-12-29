@@ -1258,7 +1258,8 @@
   var isContact = /^\/(en\/)?contact\/?$/.test(path);
   if (!isContact) {
     var foot = document.querySelector("body > footer, footer"); if (!foot || document.getElementById("reportMistake")) return;
-    var p = document.createElement("p"); p.id = "reportMistake"; p.className = "report-mistake";
+    /* row 88: its own small landmark, so screen readers reach it like the page's other parts */
+    var p = document.createElement("aside"); p.id = "reportMistake"; p.className = "report-mistake"; p.setAttribute("aria-label", EN ? "Report a mistake" : "الإبلاغ عن خطأ");
     var a = document.createElement("a"); a.href = (EN ? "/en/contact/" : "/contact/") + "?page=" + encodeURIComponent(path + location.hash);
     a.textContent = EN ? "Report a mistake on this page" : "أبلغ عن خطأ في هذه الصفحة";
     p.appendChild(a); foot.parentNode.insertBefore(p, foot); return;

@@ -258,27 +258,37 @@
     const wave = (y0, amp, k, ph, bump) => { let d = "M0 " + H + " L0 " + (y0 + amp * Math.sin(ph)).toFixed(1);
       for (let i = 1; i <= 32; i++) { const x = W * i / 32, u = x / W; d += " L" + x.toFixed(1) + " " + (y0 + amp * Math.sin(u * k + ph) - (bump ? bump(u) : 0)).toFixed(1); }
       return d + " L" + W + " " + H + " Z"; };
-    const hz = H * .72, mx = W * .82, s = W / 400;
-    const hill = u => { const d = (u - .82) / .16; return H * .05 * Math.exp(-d * d); };
+    const hz = H * .72, mx = W * .74, s = W / 400;
+    const hill = u => { const d = (u - .74) / .16; return H * .05 * Math.exp(-d * d); };
     const far = wave(hz - H * .05, H * .02, 7.2, .4), mid = wave(hz + H * .03, H * .018, 5.1, 2, hill), near = wave(hz + H * .14, H * .012, 4.3, 1.1);
     const gy = hz + H * .03 - H * .05 + 1;
     /* the home scene's mosque (live check: the flat silhouette did not match it): light walls and dome, a gold crescent
        on the finial, a dark door and arched windows, dark by day and lit after dark */
     const f = n => (n * s).toFixed(1), X = o => (mx + o * s).toFixed(1), Y = o => (gy - o * s).toFixed(1);
     const arch = (x0, w, y0, h) => "M" + X(x0) + " " + Y(y0) + " v" + f(-h + w / 2) + " a" + f(w / 2) + " " + f(w / 2) + " 0 0 1 " + f(w) + " 0 v" + f(h - w / 2) + " Z";
-    const walls = "M" + X(-30) + " " + Y(0) + " V" + Y(15) + " H" + X(30) + " V" + Y(0) + " Z"
-      + "M" + X(-12) + " " + Y(15) + " V" + Y(19) + " H" + X(12) + " V" + Y(15) + " Z"
-      + "M" + X(-47) + " " + Y(0) + " V" + Y(40) + " H" + X(-41) + " V" + Y(0) + " Z"
-      + "M" + X(-49) + " " + Y(31) + " H" + X(-39) + " V" + Y(34) + " H" + X(-49) + " Z";
-    const dome = "M" + X(-14) + " " + Y(19) + " a" + f(14) + " " + f(15) + " 0 0 1 " + f(28) + " 0 Z"
-      + "M" + X(-47) + " " + Y(40) + " L" + X(-44) + " " + Y(47) + " L" + X(-41) + " " + Y(40) + " Z";
-    const fin = "M" + X(-.5) + " " + Y(34) + " h" + f(1) + " v" + f(-4) + " h" + f(-1) + " Z";
-    const moonF = [mx, gy - 37.5 * s, 2.6 * s];
-    const door = arch(-3, 6, 0, 9);
-    const winP = [-23, -16, 13, 20].map(o => arch(o, 3.2, 5, 6)).join("");
+    /* Row 60 (live check Dec 27: the player's mosque read flatter than home's): the same drawing as the home scene, a hall
+       with a trim, two small side domes, a drum, the onion dome with its highlight, the crescent finial, arched windows and
+       the minaret with its balcony on the same side as at home */
+    const R2 = (x0, x1, y0, y1) => "M" + X(x0) + " " + Y(y0) + " V" + Y(y1) + " H" + X(x1) + " V" + Y(y0) + " Z";
+    const mn = 34;
+    const walls = R2(-27, 27, 0, 25) + R2(-14, 14, 27.4, 32) + R2(mn - 3.4, mn + 3.4, 0, 44) + R2(mn - 2.4, mn + 2.4, 46.6, 56);
+    const trim = R2(-28, 28, 25, 27.4) + R2(mn - 5.6, mn + 5.6, 44, 46.6);
+    const dome = "M" + X(-25) + " " + Y(27.4) + " a" + f(5) + " " + f(5) + " 0 0 1 " + f(10) + " 0 Z"
+      + "M" + X(15) + " " + Y(27.4) + " a" + f(5) + " " + f(5) + " 0 0 1 " + f(10) + " 0 Z"
+      + "M" + X(-15) + " " + Y(32) + " C" + X(-16) + " " + Y(42) + " " + X(-6) + " " + Y(48) + " " + X(0) + " " + Y(54)
+      + " C" + X(6) + " " + Y(48) + " " + X(16) + " " + Y(42) + " " + X(15) + " " + Y(32) + " Z"
+      + "M" + X(mn - 3) + " " + Y(56) + " L" + X(mn) + " " + Y(64) + " L" + X(mn + 3) + " " + Y(56) + " Z";
+    const hl = "M" + X(-9) + " " + Y(35) + " C" + X(-9) + " " + Y(41) + " " + X(-5) + " " + Y(45.5) + " " + X(-1.6) + " " + Y(49)
+      + " C" + X(-4) + " " + Y(44) + " " + X(-6) + " " + Y(40) + " " + X(-6) + " " + Y(35) + " Z";
+    const fin = "M" + X(-.6) + " " + Y(54) + " h" + f(1.2) + " v" + f(-5) + " h" + f(-1.2) + " Z"
+      + "M" + X(mn - .5) + " " + Y(64) + " h" + f(1) + " v" + f(-3.6) + " h" + f(-1) + " Z";
+    const moonF = [mx, gy - 62 * s, 2.6 * s];
+    const door = "M" + X(-4) + " " + Y(0) + " V" + Y(9) + " a" + f(4) + " " + f(4) + " 0 0 1 " + f(8) + " 0 V" + Y(0) + " Z"
+      + arch(mn - 1.1, 2.2, 36, 4) + arch(mn - 1.1, 2.2, 24, 4);
+    const winP = [-18.5, -10.5, 6.5, 14.5].map(o => arch(o, 4, 11, 8)).join("");
     const stars = []; let seed = 5; const r = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
     for (let i = 0; i < 26; i++) stars.push([r() * W, r() * hz * .78, .6 + r() * 1.1, .4 + r() * .6]);
-    return { far, mid, near, walls, dome, fin, moonF, door, winP, stars, sun: (o2 && o2.sun) || [W * .16, H * .4], R: (o2 && o2.R) || Math.max(W, H) * .05, hz };
+    return { far, mid, near, walls, trim, hl, dome, fin, moonF, door, winP, stars, sun: (o2 && o2.sun) || [W * .16, H * .4], R: (o2 && o2.R) || Math.max(W, H) * .05, hz };
   }
   /* row 62: on the sleep screen the home tree's owl and two birds sleep on a branch by the hill (eyes closed, heads tucked) */
   const SLEEPERS = '<g class="ss-tree" aria-hidden="true">'
@@ -296,23 +306,24 @@
      a little darker after dark */
   function mosqueInk(c, st) {
     const dim = x => st > .5 ? mixRgb(x, "#000000", .18) : x;
-    return { wall: dim(mixRgb(c[5], "#f3e3c0", .42)), dome: dim(mixRgb(c[5], "#f6e0a8", .52)), fin: "#e6c37a", door: mixRgb(c[6], "#000000", .2),
+    return { wall: dim(mixRgb(c[5], "#f3e3c0", .42)), trim: dim(mixRgb(c[5], "#f3e3c0", .3)), dome: dim(mixRgb(c[5], "#f6e0a8", .52)), fin: "#e6c37a", door: mixRgb(c[6], "#000000", .2),
       win: st > .4 ? "#f2c46a" : mixRgb(c[6], "#000000", .2) };
   }
   function sceneSVG(W, H, sky, nearCls, o2) {
     const P = sceneParts(W, H, o2), c = sky.c, st = sky.st, id = (o2 && o2.id) || "sk";
     let o = '<defs><linearGradient id="' + id + 'SkyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c[0] + '"/><stop offset=".55" stop-color="' + c[1] + '"/><stop offset="1" stop-color="' + c[2] + '"/></linearGradient>'
-      + '<radialGradient id="' + id + 'SunG"><stop offset="0" stop-color="' + c[3] + '" stop-opacity=".75"/><stop offset="1" stop-color="' + c[3] + '" stop-opacity="0"/></radialGradient></defs>'
+      + '<radialGradient id="' + id + 'SunG"><stop offset="0" stop-color="' + c[3] + '" stop-opacity=".42"/><stop offset="1" stop-color="' + c[3] + '" stop-opacity="0"/></radialGradient></defs>'
       + '<rect width="' + W + '" height="' + H + '" fill="url(#' + id + 'SkyG)"/>';
     if (st > .05) o += '<g class="sk-stars" opacity="' + st.toFixed(2) + '">' + P.stars.map(q => '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + q[2].toFixed(2) + '" fill="#fff" opacity="' + q[3].toFixed(2) + '"/>').join("") + "</g>";
     const [sx, sy] = P.sun, R = P.R;
-    o += '<circle cx="' + sx + '" cy="' + sy + '" r="' + (R * 3.2).toFixed(1) + '" fill="url(#' + id + 'SunG)"/>';
+    o += '<circle cx="' + sx + '" cy="' + sy + '" r="' + (R * 2.6).toFixed(1) + '" fill="url(#' + id + 'SunG)"/>';
     if (st > .5) o += '<mask id="' + id + 'MoonM"><rect width="' + W + '" height="' + H + '" fill="#fff"/><circle cx="' + (sx + R * .45).toFixed(1) + '" cy="' + (sy - R * .25).toFixed(1) + '" r="' + (R * .85).toFixed(1) + '" fill="#000"/></mask>'
       + '<circle cx="' + sx + '" cy="' + sy + '" r="' + R.toFixed(1) + '" fill="' + c[3] + '" mask="url(#' + id + 'MoonM)"/>';
     else o += '<circle cx="' + sx + '" cy="' + sy + '" r="' + R.toFixed(1) + '" fill="' + c[3] + '"/>';
     const M = mosqueInk(c, st), mf = P.moonF;
     o += '<path d="' + P.far + '" fill="' + c[4] + '"/><path d="' + P.mid + '" fill="' + c[5] + '"/>'
-      + '<path d="' + P.walls + '" fill="' + M.wall + '"/><path d="' + P.dome + '" fill="' + M.dome + '"/><path d="' + P.fin + '" fill="' + M.fin + '"/>'
+      + '<path d="' + P.walls + '" fill="' + M.wall + '"/><path d="' + P.trim + '" fill="' + M.trim + '"/><path d="' + P.dome + '" fill="' + M.dome + '"/>'
+      + '<path d="' + P.hl + '" fill="#fff6e0" opacity=".32"/><path d="' + P.fin + '" fill="' + M.fin + '"/>'
       + '<mask id="' + id + 'FinM"><rect width="' + W + '" height="' + H + '" fill="#fff"/><circle cx="' + (mf[0] + mf[2] * .45).toFixed(1) + '" cy="' + (mf[1] - mf[2] * .2).toFixed(1) + '" r="' + (mf[2] * .82).toFixed(1) + '" fill="#000"/></mask>'
       + '<circle cx="' + mf[0].toFixed(1) + '" cy="' + mf[1].toFixed(1) + '" r="' + mf[2].toFixed(1) + '" fill="' + M.fin + '" mask="url(#' + id + 'FinM)"/>'
       + '<path d="' + P.door + '" fill="' + M.door + '"/><path d="' + P.winP + '" fill="' + M.win + '"/>';
@@ -614,22 +625,26 @@
     const sel = $("#sleepSel");
     if (sel) {
       const sl = pill("sk-sleep", SK_IC.moon, "المؤقت");
-      sl.setAttribute("aria-label", "مؤقت النوم");
+      /* row 88: the spoken name starts with the visible word, so voice control and screen readers agree */
+      sl.setAttribute("aria-label", "المؤقت، مؤقت النوم");
       sl.setAttribute("aria-expanded", "false");
       const paintSleep = () => {
         const left = leftText();
         sl.classList.toggle("on", !!left);
         sl.querySelector(".sk-pill-t").textContent = left || "المؤقت";
+        sl.setAttribute("aria-label", left ? left + "، مؤقت النوم" : "المؤقت، مؤقت النوم");
       };
       sl.addEventListener("click", () => {
         const open = !sheet.classList.contains("sk-sleep-open");
+        if (open && sheet.classList.contains("sk-more-open") && typeof setMore === "function") setMore(false);
         sheet.classList.toggle("sk-sleep-open", open);
         sl.setAttribute("aria-expanded", String(open));
       });
       document.addEventListener("sakina:sleepchange", () => setTimeout(paintSleep, 0));
       setInterval(() => { if (!document.hidden && !sheet.hidden) paintSleep(); }, 1000);
       paintSleep();
-      bar.appendChild(sl);
+      /* row 88: first in the keyboard order too, as it is first on screen */
+      bar.insertBefore(sl, bar.firstChild);
       /* choosing a duration closes the panel again */
       sheet.addEventListener("click", e => {
         if (e.target.closest(".sleep-quick [data-sleep]")) setTimeout(() => { sheet.classList.remove("sk-sleep-open"); sl.setAttribute("aria-expanded", "false"); paintSleep(); }, 220);
@@ -640,27 +655,54 @@
        save offline, display), so photo, names, progress, controls and the timer fit one screen */
     const more = pill("sk-more", SK_IC.more, "المزيد");
     more.setAttribute("aria-expanded", "false");
-    more.addEventListener("click", () => {
-      const open = !sheet.classList.contains("sk-more-open");
+    /* row 81 (Dec 28, review on a 390x669 phone): «المزيد» opened a second row under the tools, off the bottom of a short
+       screen. Its tools now open in their own small sheet over the bottom of the player; photo and controls stay put. */
+    const morePanel = document.createElement("div");
+    morePanel.className = "sk-panel sk-more-panel"; morePanel.id = "skMorePanel"; morePanel.setAttribute("role", "group"); morePanel.setAttribute("aria-label", "المزيد");
+    morePanel.innerHTML = '<div class="sk-panel-h"><b>المزيد</b><button type="button" class="sk-panel-x" aria-label="إغلاق">' + SK_IC.close + '</button></div><div class="sk-panel-b"></div>';
+    more.setAttribute("aria-controls", morePanel.id);
+    const setMore = open => {
+      const box = morePanel.querySelector(".sk-panel-b");
+      if (open) [...bar.querySelectorAll(SECOND)].forEach(e => box.appendChild(e));
+      else [...box.children].forEach(e => bar.insertBefore(e, more));
       sheet.classList.toggle("sk-more-open", open); more.setAttribute("aria-expanded", String(open));
-      more.querySelector(".sk-pill-t").textContent = open ? "أقل" : "المزيد";
-    });
+      more.querySelector(".sk-pill-t").textContent = "المزيد";
+      if (open) { sheet.classList.remove("sk-sleep-open"); const sl = bar.querySelector(".sk-sleep"); if (sl) sl.setAttribute("aria-expanded", "false"); }
+    };
+    more.addEventListener("click", () => setMore(!sheet.classList.contains("sk-more-open")));
+    morePanel.querySelector(".sk-panel-x").addEventListener("click", () => { setMore(false); more.focus(); });
+    /* a tool chosen from the small sheet closes it */
+    morePanel.addEventListener("click", e => { if (e.target.closest(".sk-panel-b button")) setTimeout(() => setMore(false), 200); });
     const brk = document.createElement("i"); brk.className = "sk-brk"; brk.setAttribute("aria-hidden", "true");
     bar.appendChild(more); bar.appendChild(brk);
     const SECOND = "#shTextBtn,.sh-memo,.sh-off,#shStageBtn";
     const syncMore = () => {
-      const n = [...bar.querySelectorAll(SECOND)].filter(e => !e.hidden && e.parentNode === bar).length;
+      const n = [...bar.querySelectorAll(SECOND), ...morePanel.querySelectorAll(SECOND)].filter(e => !e.hidden).length;
       if (more.hidden !== !n) more.hidden = !n;
-      if (!n && sheet.classList.contains("sk-more-open")) { sheet.classList.remove("sk-more-open"); more.setAttribute("aria-expanded", "false"); more.querySelector(".sk-pill-t").textContent = "المزيد"; }
+      if (!n && sheet.classList.contains("sk-more-open")) setMore(false);
     };
     new MutationObserver(syncMore).observe(bar, { childList:true, subtree:true, attributes:true, attributeFilter:["hidden"] });
+    new MutationObserver(syncMore).observe(morePanel, { childList:true, subtree:true, attributes:true, attributeFilter:["hidden"] });
     syncMore();
+    sheet.appendChild(morePanel);
 
     ctrl.insertAdjacentElement("afterend", bar);
     const quick = sheet.querySelector(".sleep-quick");
     if (quick) {
       bar.insertAdjacentElement("afterend", quick);
       if (!quick.id) quick.id = "skSleepPanel";
+      /* row 81: the timer opens in the same kind of small sheet as «المزيد», over the bottom of the player */
+      quick.classList.add("sk-panel");
+      if (!quick.querySelector(".sk-panel-h")) {
+        quick.insertAdjacentHTML("afterbegin", '<div class="sk-panel-h"><b>مؤقت النوم</b><button type="button" class="sk-panel-x" aria-label="إغلاق">' + SK_IC.close + '</button></div>');
+        quick.querySelector(".sk-panel-x").addEventListener("click", e => { e.stopPropagation(); sheet.classList.remove("sk-sleep-open"); const s2 = bar.querySelector(".sk-sleep"); if (s2) { s2.setAttribute("aria-expanded", "false"); s2.focus(); } });
+      }
+      sheet.addEventListener("click", e => {
+        if (!sheet.classList.contains("sk-sleep-open") && !sheet.classList.contains("sk-more-open")) return;
+        if (e.target.closest(".sk-panel, .sk-sleep, .sk-more")) return;
+        if (sheet.classList.contains("sk-more-open")) setMore(false);
+        if (sheet.classList.contains("sk-sleep-open")) { sheet.classList.remove("sk-sleep-open"); const s2 = bar.querySelector(".sk-sleep"); if (s2) s2.setAttribute("aria-expanded", "false"); }
+      });
       const sl = bar.querySelector(".sk-sleep");
       if (sl) {
         sl.setAttribute("aria-controls", quick.id);
@@ -679,6 +721,16 @@
     if (seek) {
       const fill = () => seek.style.setProperty("--p", (Math.max(0, Math.min(1000, +seek.value || 0)) / 10) + "%");
       seek.addEventListener("input", fill);
+      /* Row 84: while the bar is dragged, the time it will jump to shows over the thumb */
+      const wrap = seek.closest(".seek-wrap"), cur = $("#tCur");
+      if (wrap && cur) {
+        const tip = document.createElement("span"); tip.className = "sk-seektip"; tip.setAttribute("aria-hidden", "true"); wrap.appendChild(tip);
+        const show = () => { const f = Math.max(0, Math.min(1, (+seek.value || 0) / 1000)), rtl = getComputedStyle(seek).direction === "rtl";
+          tip.textContent = cur.textContent; tip.style.left = ((rtl ? 1 - f : f) * 100) + "%"; wrap.classList.add("is-drag"); };
+        const hide = () => wrap.classList.remove("is-drag");
+        seek.addEventListener("input", () => requestAnimationFrame(show));
+        ["change", "pointerup", "pointercancel", "touchend", "blur"].forEach(ev => seek.addEventListener(ev, () => setTimeout(hide, 250)));
+      }
       if (audio) ["timeupdate", "loadedmetadata", "emptied", "seeked"].forEach(ev => audio.addEventListener(ev, () => requestAnimationFrame(fill)));
       fill();
     }

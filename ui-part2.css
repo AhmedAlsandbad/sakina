@@ -5291,3 +5291,76 @@ html.read-focus #qReading .mushaf-sheet.has-ribbon::after{display:block!importan
 #qReading .mushaf-sheet.has-ribbon::after{top:-22px;height:26px;clip-path:polygon(0 0,100% 0,100% 100%,50% 70%,0 100%)}
 html:not(.read-focus) #qReading .reading-layout{overflow:visible}
 html.read-focus #qReading#qReading .reading-layout{padding-top:22px!important}
+/* Row 81 (Dec 28, review at 390x669): the timer and «المزيد» open in their own small sheet over the bottom of the player,
+   so the photo, the names and the controls never move and nothing falls off a short screen */
+html body #sheet.sk2 .sk-panel{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:30;max-width:560px;margin:0 auto;
+  display:none;flex-wrap:wrap;gap:8px;padding:6px 14px 16px;border-radius:24px;border:1px solid var(--pl-rule,var(--rule));
+  background:color-mix(in srgb,var(--pl-bg,var(--panel)) 97%,transparent);color:var(--pl-ink,var(--ink));box-shadow:0 24px 60px -18px rgba(0,0,0,.5);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html body #sheet.sk2.sk-sleep-open .sleep-quick.sk-panel,html body #sheet.sk2.sk-more-open .sk-more-panel{display:flex}
+html body #sheet.sk2 .sk-panel-h{flex:1 0 100%;display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-bottom:2px}
+html body #sheet.sk2 .sk-panel-h b{font-family:var(--f-display2,inherit);font-weight:600;font-size:1.0625rem}
+html body #sheet.sk2 .sk-panel-x{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:0;background:var(--pl-chip,rgba(0,0,0,.05));color:inherit;cursor:pointer}
+html body #sheet.sk2 .sk-panel-x svg{width:18px;height:18px}
+html body #sheet.sk2 .sk-more-panel .sk-panel-b{flex:1 0 100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+html body #sheet.sk2 .sk-more-panel .sk-panel-b>*{display:flex!important;width:auto!important;min-width:0}
+html body #sheet.sk2 .sk-more-panel .sk-panel-b>[hidden]{display:none!important}
+@media (min-width:760px){html body #sheet.sk2 .sk-panel{position:absolute;left:12px;right:12px;bottom:12px}}
+@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) body #sheet.sk2.sk-more-open .sk-more-panel{animation:skRise .28s var(--ease-out,ease-out) both}}
+/* Row 81: close, share and the heart are one size (44px circles, 22px icons); the heart sat smaller than the other two */
+html[data-pv] body #sheet.sk2 .grab>svg{width:44px!important;height:44px!important;padding:11px!important;box-sizing:border-box}
+html[data-pv] body #sheet.sk2 .sk-share,html[data-pv] body #sheet.sk2 #shFav.sk-top-fav{width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;box-sizing:border-box}
+html[data-pv] body #sheet.sk2 .sk-share svg,html[data-pv] body #sheet.sk2 #shFav.sk-top-fav svg{width:22px!important;height:22px!important}
+html body #sheet.sk2 #shFav.sk-top-fav{inset-inline-end:66px}
+/* Row 16 (his note, still too tall on Dec 26): the floating dhikr card is shorter: smaller icon, the label line tighter,
+   the dhikr always shown whole, a little tighter, less padding */
+@media (max-width:859px){
+  html body .dz{gap:8px;padding:7px 8px 9px 10px;border-radius:18px}
+  html body .dz-ic{width:32px;height:32px;border-radius:11px}
+  html body .dz-ic svg{width:18px;height:18px}
+  html body .dz-meta{min-height:16px;gap:6px}
+  html body .dz-body small{font-size:.66rem;line-height:1.2}
+  html body .dz-tx{font-size:.97rem;line-height:1.5}
+  html body .dz-next,html body .dz-x{width:36px;height:36px}
+  html body .dz-bar{bottom:3px}
+}
+html body #sheet.sk2 .sk-more-panel .sk-pill-t{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25;text-align:center}
+/* Row 84 (review, Dec 27): every reciter photo in the full player puts the face at the same place (centred, 40% down).
+   Crop only: each photo is moved and zoomed at most 1.25x inside its arch, never altered. Face boxes measured by hand. */
+html body #sheet .sheet-art img.sk-photo{transform-origin:0 0}
+html body #sheet .sheet-art img.sk-photo[src*="/abdulbasit-abdulsamad."]{transform:translate(-3.6%,-7.1%) scale(1.071)}
+html body #sheet .sheet-art img.sk-photo[src*="/abdullah-al-juhani."]{transform:translate(-2.3%,-0.0%) scale(1.026)}
+html body #sheet .sheet-art img.sk-photo[src*="/abdulrahman-al-sudais."]{transform:translate(-15.0%,-5.0%) scale(1.250)}
+html body #sheet .sheet-art img.sk-photo[src*="/adel-al-kalbani."]{transform:translate(-10.0%,0.0%) scale(1.250)}
+html body #sheet .sheet-art img.sk-photo[src*="/ahmad-al-ajmi."]{transform:translate(-19.0%,-11.2%) scale(1.190)}
+html body #sheet .sheet-art img.sk-photo[src*="/ahmad-naina."]{transform:translate(-1.2%,0.0%) scale(1.250)}
+html body #sheet .sheet-art img.sk-photo[src*="/ali-al-hudhaifi."]{transform:translate(-9.4%,0.0%) scale(1.143)}
+html body #sheet .sheet-art img.sk-photo[src*="/bandar-balila."]{transform:translate(-10.8%,-3.8%) scale(1.216)}
+html body #sheet .sheet-art img.sk-photo[src*="/hajjaj-al-hindawi."]{transform:translate(0.0%,-3.7%) scale(1.250)}
+html body #sheet .sheet-art img.sk-photo[src*="/hazza-al-balushi."]{transform:translate(-2.1%,0.0%) scale(1.212)}
+html body #sheet .sheet-art img.sk-photo[src*="/islam-sobhi."]{transform:translate(-25.0%,0.0%) scale(1.250)}
+html body #sheet .sheet-art img.sk-photo[src*="/kamel-yusuf-al-bahtimi."]{transform:translate(-22.0%,-13.7%) scale(1.220)}
+html body #sheet .sheet-art img.sk-photo[src*="/maher-al-muaiqly."]{transform:translate(-2.8%,-20.0%) scale(1.200)}
+html body #sheet .sheet-art img.sk-photo[src*="/mahmoud-ali-al-banna."]{transform:translate(-8.7%,-6.7%) scale(1.087)}
+html body #sheet .sheet-art img.sk-photo[src*="/mahmoud-khalil-al-husary."]{transform:translate(-10.0%,-20.0%) scale(1.200)}
+html body #sheet .sheet-art img.sk-photo[src*="/mishary-rashid-alafasy."]{transform:translate(0.0%,-12.5%) scale(1.250)}
+html body #sheet .sheet-art img.sk-photo[src*="/mostafa-ismail."]{transform:translate(-5.0%,-10.0%) scale(1.100)}
+html body #sheet .sheet-art img.sk-photo[src*="/muhammad-jibreel."]{transform:translate(-25.0%,-3.7%) scale(1.250)}
+html body #sheet .sheet-art img.sk-photo[src*="/muhammad-refaat."]{transform:translate(-0.7%,-3.4%) scale(1.034)}
+html body #sheet .sheet-art img.sk-photo[src*="/muhammad-siddiq-al-minshawi."]{transform:translate(0.0%,-5.0%) scale(1.250)}
+html body #sheet .sheet-art img.sk-photo[src*="/nasser-al-qatami."]{transform:translate(-11.3%,0.0%) scale(1.250)}
+html body #sheet .sheet-art img.sk-photo[src*="/raad-al-kurdi."]{transform:translate(0.0%,0.0%) scale(1.250)}
+html body #sheet .sheet-art img.sk-photo[src*="/ragheb-ghalwash."]{transform:translate(-19.0%,-11.2%) scale(1.190)}
+html body #sheet .sheet-art img.sk-photo[src*="/saad-al-ghamdi."]{transform:translate(-1.6%,0.0%) scale(1.053)}
+html body #sheet .sheet-art img.sk-photo[src*="/saud-al-shuraim."]{transform:translate(-20.0%,0.0%) scale(1.250)}
+html body #sheet .sheet-art img.sk-photo[src*="/yasser-al-dosari."]{transform:translate(-5.3%,-17.6%) scale(1.176)}
+/* Row 84: a lighter gold line round the photo, lighter borders on the second buttons, one icon weight in the player,
+   and the scene's bottom edge melting into the page instead of a hard line (both themes, softest at night) */
+html[data-pv] body #sheet.sk2 .sk-arch{box-shadow:0 0 0 1px rgba(242,213,149,.45),0 18px 32px -18px rgba(0,0,0,.45)!important}
+html[data-pv] body #sheet.sk2 :is(.sk-actions,.sk-panel) :is(.sk-pill,.chip,button){border-color:color-mix(in srgb,var(--pl-rule) 60%,transparent)!important}
+html body #sheet.sk2 :is(.sk-actions,.sk-panel,.ctrl,.grab,.sk-share,#shFav,.sk-panel-x) svg :is(path,circle,rect,line,polyline,polygon,ellipse)[stroke]:not([stroke="none"]){stroke-width:1.75}
+html body #sheet.sk2 :is(.sk-actions,.sk-panel,.ctrl,.grab,.sk-share,#shFav,.sk-panel-x) svg[stroke]:not([stroke="none"]){stroke-width:1.75}
+html[data-pv] body #sheet.sk2>.sk-backdrop{-webkit-mask:linear-gradient(#000 calc(100% - 26px),transparent)!important;mask:linear-gradient(#000 calc(100% - 26px),transparent)!important}
+html body .seek-wrap{position:relative}
+html body .seek-wrap .sk-seektip{position:absolute;bottom:calc(100% + 8px);transform:translateX(-50%);padding:3px 9px;border-radius:999px;background:var(--pl-ctrl,var(--gold));color:var(--pl-bg,#fff);font:600 .8125rem/1.3 var(--f-ui,system-ui);font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s}
+html body .seek-wrap.is-drag .sk-seektip{opacity:1}
