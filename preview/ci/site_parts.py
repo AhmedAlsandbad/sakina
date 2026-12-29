@@ -118,13 +118,96 @@ def part_deck(pw, eng="chromium"):
                 ev("""(()=>{const b=document.querySelector('.dk-now'),r=b.getBoundingClientRect(),y=Math.max(120,r.top+60);const f=(t,x)=>{const T=new Touch({identifier:1,target:b,clientX:x,clientY:y});b.dispatchEvent(new TouchEvent(t,{bubbles:true,cancelable:true,touches:t=='touchend'?[]:[T],changedTouches:[T]}))};f('touchstart',90);f('touchmove',130);f('touchmove',240);f('touchend',240)})()""") if eng == "chromium" else p.keyboard.press("ArrowLeft")
                 p.wait_for_timeout(800); ok(u + " swipe or key", ev(NOW) == a1, ev(NOW)); p.keyboard.press("ArrowRight"); p.wait_for_timeout(700)
                 left = 0
-                while ev(NOW) == a0 and left < 110: p.locator(".dk-now .count-btn").first.click(); left += 1; p.wait_for_timeout(60)
+                while not ev("document.querySelector('.dk-now').classList.contains('done')") and left < 110: p.locator(".dk-now .count-btn").first.click(); left += 1; p.wait_for_timeout(60)
                 p.wait_for_timeout(1500); ok(u + " done goes on", ev(NOW) == a1, ev(NOW), left)
                 p.reload(wait_until="load"); settle(p); p.wait_for_timeout(500); ok(u + " opens on the unfinished", ev(NOW) == a1, ev(NOW))
                 p.locator(".dk-all").click(); p.wait_for_timeout(500); ok(u + " whole list", len(ev(VIS)) == n, len(ev(VIS)), n); p.locator(".dk-all").click(); p.wait_for_timeout(400); ok(u + " one again", len(ev(VIS)) == 1)
                 lid = ev("[...document.querySelectorAll('.dk-b')].pop().id"); p.goto("about:blank"); p.goto(A + u + "#" + lid, wait_until="load"); settle(p); p.wait_for_timeout(400); ok(u + " link to the last", ev(VIS) == [lid], ev(VIS))
             ok(u + " no page errors", not errs, errs[:3]); p.context.close()
         except Exception as e: ok(u, False, str(e)[:300])
+    b.close()
+def part_tabs(pw, eng="chromium"):
+    """the three tabs and their own pages: every word is the live one, and what worked still works, with the scene behind it"""
+    B = serve(OLD); b = getattr(pw, eng).launch()
+    def ok(n, v, *x): print("ok  " if v else "FAIL", eng, n, *([] if v else x), flush=True)
+    W = "s=>[...document.querySelectorAll(s+' :is(h1,h2,h3,h4,p,button,a,label,option,li,strong,span)')].filter(e=>!e.children.length&&e.textContent.trim()&&!/count|listen|time|clock/i.test(e.id+e.className)&&!e.closest('.dk-nav,.dk-open')).map(e=>e.textContent.trim()).join('|').replace(/[0-9٠-٩:]+/g,'#')"
+    COV = "s=>[...document.querySelectorAll(s+' :is(button,a,select,input)')].filter(e=>{const r=e.getBoundingClientRect();if(!e.offsetParent||r.width<8||r.height<8||e.disabled)return 0;e.scrollIntoView({block:'center',behavior:'instant'});const q=e.getClientRects()[0],t=document.elementFromPoint(q.left+q.width/2,q.top+q.height/2);return t&&!(e.contains(t)||t.contains(e)||t.closest('label')?.contains(e))&&!t.closest('.dock,header,.player,.toast')}).map(e=>(e.id||e.className||e.textContent).slice(0,40))"
+    p = page(b, "light", 600); errs = []; p.on("pageerror", lambda e: errs.append(str(e))); p.goto(A + "/", wait_until="load"); settle(p); ev = p.evaluate
+    q = page(b, "light", 600); q.goto(B + "/", wait_until="load"); settle(q)
+    for t in ("quran", "ruqyah", "adhkar"):
+        try:
+            for z in (p, q): z.evaluate("t=>{location.hash='#'+t}", t); z.wait_for_timeout(2500)
+            a, c = q.evaluate(W, "#v-" + t), ev(W, "#v-" + t); ok(t + " same words", a == c, [(x, y) for x, y in zip(a.split("|"), c.split("|")) if x != y][:4], len(a), len(c))
+            ok(t + " scene", ev("!!document.querySelector('.wroom:not([hidden]) svg')")); ok(t + " no sideways scroll", ev("document.documentElement.scrollWidth<=innerWidth")); cov = ev(COV, "#v-" + t); cv0 = q.evaluate(COV, "#v-" + t); ok(t + " nothing covered", len(cov) <= len(cv0), cov[:6]); ev("scrollTo({top:0,behavior:'instant'})")
+            if t == "quran":
+                i = p.locator("#v-quran input[type=search]:visible").first; i.fill("الحصري"); p.wait_for_timeout(1500); ok("quran search", ev("document.querySelector('#v-quran').innerText.includes('الحصري')")); i.fill(""); p.wait_for_timeout(700)
+                p.locator("#v-quran .seg button").nth(1).click(); p.wait_for_timeout(2500); ok("quran reading opens", p.is_visible("#qReading")); p.screenshot(path=f"{O}/site-tabs-{eng}-reading.jpg", type="jpeg", quality=80); p.locator("#v-quran .seg button").nth(0).click(); p.wait_for_timeout(900)
+                r = p.locator("#recList button:visible,#recList a:visible,#recList [role=button]:visible").first; r.scroll_into_view_if_needed(); r.click(); p.wait_for_timeout(2500); ok("a reciter opens", p.is_visible("#qReciter")); p.screenshot(path=f"{O}/site-tabs-{eng}-reciter.jpg", type="jpeg", quality=80); p.click("#qBack"); p.wait_for_timeout(700)
+            if t == "ruqyah":
+                p.locator("#v-ruqyah .seg button").nth(1).click(); p.wait_for_timeout(1500); ok("ruqyah text", len(ev("document.querySelector('#r-text').innerText")) > 400); p.screenshot(path=f"{O}/site-tabs-{eng}-rtext.jpg", type="jpeg", quality=80); p.locator("#v-ruqyah .seg button").nth(0).click(); p.wait_for_timeout(500); p.click("#rPlay"); p.wait_for_timeout(2500); ok("ruqyah plays", ev("[...document.querySelectorAll('audio')].some(a=>a.src||a.currentSrc)||!!document.querySelector('.player:not([hidden])')")); p.screenshot(path=f"{O}/site-tabs-{eng}-rplay.jpg", type="jpeg", quality=80)
+            if t == "adhkar":
+                for k in ("e", "sleep", "prayer", "m"):
+                    p.click(f"#v-adhkar [data-period={k}]"); p.wait_for_timeout(1500); s = ev("[document.querySelector('#adhTitle').textContent,document.querySelectorAll('#adhList .dhikr').length,getComputedStyle(document.querySelector('.wroom:not([hidden])')).getPropertyValue('--s1')]"); print("info", eng, k, s); q.click(f"#v-adhkar [data-period={k}]"); q.wait_for_timeout(700); ok("adhkar set " + k, s[:2] == q.evaluate("[document.querySelector('#adhTitle').textContent,document.querySelectorAll('#adhList .dhikr').length]"))
+                x = ev("document.querySelector('#adhProg').textContent"); d = p.locator("#adhList .dhikr").first; d.scroll_into_view_if_needed(); d.locator("button.count-btn,.ring,button").first.click(); p.wait_for_timeout(900); ok("adhkar count", ev("document.querySelector('#adhProg').textContent") != x or ev("!!document.querySelector('#adhList .dhikr.done')"), x)
+        except Exception as e: ok(t, False, str(e)[:300])
+    ok("tabs no page errors", not errs, errs[:3]); p.context.close(); q.context.close()
+    for u in ("/quran/", "/adhkar/", "/adhkar/morning/", "/adhkar/sleep/", "/ruqyah/", "/tasbih/", "/adhkar/distress/"):
+        try:
+            p = page(b, "light", 600); errs = []; p.on("pageerror", lambda e: errs.append(str(e))); p.goto(A + u, wait_until="load"); settle(p); q = page(b, "light", 600); q.goto(B + u, wait_until="load"); settle(q)
+            a, c = q.evaluate(W, "main"), p.evaluate(W, "main"); ok(u + " same words", a == c, [(x, y) for x, y in zip(a.split("|"), c.split("|")) if x != y][:3], len(a), len(c)); ok(u + " same title", p.title() == q.title()); ok(u + " no sideways scroll", p.evaluate("document.documentElement.scrollWidth<=innerWidth")); cov = p.evaluate(COV, "main"); ok(u + " nothing covered", len(cov) <= len(q.evaluate(COV, "main")), cov[:6])
+            if u == "/tasbih/":
+                N = "[document.querySelector('.tb-n').textContent,document.querySelector('[data-st=today]').textContent]"; p.evaluate("scrollTo(0,0)"); p.click("#tbTap"); p.wait_for_timeout(300); n1 = p.evaluate(N); ok("tasbih tap", n1 == ["١", "١"], n1)
+                r = p.locator("#tbTap").bounding_box(); x, y = r["x"] + r["width"] / 2, r["y"] + r["height"] / 2; p.mouse.move(x, y); p.mouse.down(); [p.mouse.move(x + k * 8, y) for k in range(1, 18)]; p.screenshot(path=f"{O}/site-tabs-{eng}-tasbih.jpg", type="jpeg", quality=80); p.mouse.up(); p.wait_for_timeout(500); n2 = p.evaluate(N); ok("tasbih pull counts three", n2 == ["٤", "٤"], n2); p.keyboard.press("Space"); p.wait_for_timeout(200); ok("tasbih space", p.evaluate(N)[0] == "٥"); p.click("#tbUndo"); ok("tasbih undo", p.evaluate(N)[0] == "٤")
+            ok(u + " no page errors", not errs, errs[:3]); p.context.close(); q.context.close()
+        except Exception as e: ok(u, False, str(e)[:300])
+    b.close()
+def part_mushaf(pw, eng="chromium"):
+    """row 112: the way back to the ayah, the turn, and everything the mushaf did before"""
+    b = getattr(pw, eng).launch()
+    def ok(n, v, *x): print("ok  " if v else "FAIL", eng, n, *([] if v else x), flush=True)
+    PGN = "+(document.querySelector('#readingVerses>.mushaf-spread:not(.mt-wait)')||{dataset:{}}).dataset.page"; ONE = "document.querySelectorAll('#readingVerses>.mushaf-spread').length"; ART = "!!document.querySelector('#readingVerses svg.mushaf-art')"
+    GL = "[...document.querySelectorAll('#qReading .is-place')].map(e=>e.getAttribute('surah')+':'+e.getAttribute('ayah'))[0]||''"; LR = "JSON.parse(localStorage.getItem('sakina:lastRead')||'null')"
+    shot = lambda p, n: p.screenshot(path=f"{O}/site-mushaf-{eng}-{n}.jpg", type="jpeg", quality=80)
+    def swipe(p, dx, hold=None, quick=False):
+        p.evaluate("""async([dx,quick])=>{const b=document.querySelector('#readingVerses'),y=innerHeight*.45,x0=dx>0?60:innerWidth-60;window.__t=(t,x)=>{const T=new Touch({identifier:1,target:b,clientX:x,clientY:y});b.dispatchEvent(new TouchEvent(t,{bubbles:true,cancelable:true,touches:t=='touchend'?[]:[T],changedTouches:[T]}))};window.__x=x0+dx;__t('touchstart',x0);for(let i=1;i<=8;i++){__t('touchmove',x0+dx*i/8);await new Promise(r=>setTimeout(r,quick?8:24))}}""", [dx, quick])
+        if hold: p.wait_for_timeout(120); shot(p, hold)
+        if not quick: p.wait_for_timeout(120); p.evaluate("__t('touchmove',__x)")
+        p.evaluate("__t('touchend',__x)")
+    try:
+        p = page(b, "light", 600); errs = []; p.on("pageerror", lambda e: errs.append(str(e))); ev = p.evaluate
+        p.goto(A + "/", wait_until="load"); settle(p); ev("localStorage.setItem('sakina:lastRead',JSON.stringify({s:18,a:50,p:299,t:Date.now()}));localStorage.setItem('sakina:mushafPage','120')"); p.reload(wait_until="load"); settle(p)
+        ok("home card names the ayah", ev("(document.querySelector('#resumeRead')||{}).innerText||''").count("٥٠") > 0, ev("document.querySelector('#resumeRead').innerText")); p.locator("#resumeRead").scroll_into_view_if_needed(); shot(p, "card"); p.click("#resumeRead"); p.wait_for_timeout(2600)
+        ok("card opens the page", ev(PGN) == 299, ev(PGN)); ok("the ayah is lit", ev(GL) == "18:50", ev(GL)); ok("full screen", ev("document.documentElement.classList.contains('read-focus')")); ok("no reload", ev("performance.getEntriesByType('navigation').length==1&&location.hash=='#quran'")); shot(p, "place")
+        p.wait_for_timeout(3000); ok("light goes", ev(GL) == ""); shot(p, "page")
+        for i in range(1): p.keyboard.press("ArrowLeft"); p.wait_for_timeout(170); shot(p, "turn"); p.wait_for_timeout(1500)
+        ok("next page", ev(PGN) == 300 and ev(ONE) == 1 and ev(ART), ev(PGN), ev(ONE)); p.keyboard.press("ArrowRight"); p.wait_for_timeout(1500); ok("page before", ev(PGN) == 299 and ev(ONE) == 1)
+        [p.keyboard.press("ArrowLeft") for _ in range(6)]; p.wait_for_timeout(3500); ok("six quick turns", ev(PGN) == 305 and ev(ONE) == 1 and ev(ART), ev(PGN), ev(ONE)); [p.keyboard.press("ArrowRight") for _ in range(6)]; p.wait_for_timeout(3000); ok("six back", ev(PGN) == 299 and ev(ART), ev(PGN))
+        if eng == "chromium":
+            p.wait_for_timeout(1200); swipe(p, 230, "drag"); p.wait_for_timeout(1200); ok("finger to the right is next", ev(PGN) == 300 and ev(ONE) == 1, ev(PGN), ev(ONE)); swipe(p, -230, "dragback"); p.wait_for_timeout(1200); ok("finger to the left is back", ev(PGN) == 299 and ev(ONE) == 1, ev(PGN)); swipe(p, 60); p.wait_for_timeout(900); ok("a small move lays it back", ev(PGN) == 299 and ev(ONE) == 1 and ev("document.querySelector('#readingVerses>.mushaf-spread').style.transform") == "", ev(PGN), ev(ONE))
+            for _ in range(5): swipe(p, 120, quick=True); p.wait_for_timeout(90)
+            p.wait_for_timeout(2500); ok("five quick flicks", ev(PGN) == 304 and ev(ONE) == 1 and ev(ART), ev(PGN), ev(ONE)); [p.keyboard.press("ArrowRight") for _ in range(5)]; p.wait_for_timeout(2500)
+        # an ayah: bar, tafsir, ribbon
+        ev("document.querySelector('#qReading .ayahPolygon[surah=\\"18\\"][ayah=\\"52\\"]').dispatchEvent(new MouseEvent('click',{bubbles:true}))"); p.wait_for_timeout(900); ok("ayah bar", p.is_visible("#ayahBar")); shot(p, "ayah"); ev("document.querySelector('[data-ab=ribbon]').click()"); p.wait_for_timeout(1200); ok("ribbon placed", ev("!!document.querySelector('.has-ribbon')")); shot(p, "ribbon")
+        # jump away, and back
+        p.click("[data-mx=index]"); p.wait_for_timeout(600); shot(p, "index"); p.locator("#mxSheet [data-go='562']").first.click(); p.wait_for_timeout(2200); ok("index goes", ev(PGN) == 562, ev(PGN)); ok("way back shows", ev("[...document.querySelectorAll('.mx-back')].some(e=>e.offsetParent)")); shot(p, "away"); p.locator("#mxBot .mx-back").click(); p.wait_for_timeout(1900); ok("way back works", ev(PGN) == 299 and ev(GL) == "18:52", ev(PGN), ev(GL)); ok("way back leaves", not ev("[...document.querySelectorAll('.mx-back')].some(e=>e.offsetParent)"))
+        # reading on: page kept by itself
+        p.keyboard.press("ArrowLeft"); p.wait_for_timeout(13500); r = ev(LR); ok("page kept after a while", r and r["p"] == 300, r); p.keyboard.press("ArrowLeft"); p.wait_for_timeout(5600); r = ev(LR); ok("kept sooner while reading on", r and r["p"] == 301, r)
+        p.click("[data-mx=ribbon]"); p.wait_for_timeout(700); ok("two places, a choice", ev("document.querySelectorAll('[data-place]').length") == 2); shot(p, "choice"); p.click("[data-place=ribbon]"); p.wait_for_timeout(1800); ok("ribbon place", ev(PGN) == 299 and ev(GL) == "18:52", ev(PGN), ev(GL))
+        p.goto(A + "/", wait_until="load"); settle(p); t = ev("document.querySelector('#resumeRead').innerText"); p.click("#resumeRead"); p.wait_for_timeout(2600); ok("after closing the site, the newest place", ev(PGN) == 301 and ev(GL) != "", ev(PGN), ev(GL), t); p.click("#readExit"); p.wait_for_timeout(700); ok("way out", not ev("document.documentElement.classList.contains('read-focus')") and p.is_visible("#qReading")); shot(p, "normal")
+        p.locator("#pageNext").scroll_into_view_if_needed(); p.click("#pageNext"); p.wait_for_timeout(1500); ok("normal view turns", ev(PGN) == 302 and ev(ONE) == 1); ok("no sideways scroll", ev("document.documentElement.scrollWidth<=innerWidth"))
+        p.select_option("#readingSurah", "2"); p.wait_for_timeout(2200); ok("surah list", ev(PGN) == 2 and ev(ART), ev(PGN)); ok("way back under the page", ev("[...document.querySelectorAll('.mushaf-page>.mx-back')].some(e=>e.offsetParent)")); p.locator(".mushaf-page>.mx-back").click(); p.wait_for_timeout(1800); ok("back from the list", ev(PGN) in (301, 302), ev(PGN))
+        p.goto(A + "/?ribbon=1#quran", wait_until="load"); p.wait_for_timeout(5000); ok("old ribbon address", ev(PGN) == 299 and ev("!!document.querySelector('.has-ribbon')"), ev(PGN))
+        ok("no page errors", not errs, errs[:3]); p.context.close()
+        p = page(b, "dark", 1290, reduced_motion="reduce"); p.goto(A + "/", wait_until="load"); settle(p); p.evaluate("localStorage.setItem('sakina:lastRead',JSON.stringify({s:2,a:255,p:42,t:Date.now()}))"); p.goto(A + "/?place=1#quran", wait_until="load"); p.wait_for_timeout(5000); ok("night, reduced motion", p.evaluate(PGN) == 42 and p.evaluate(GL) == "2:255", p.evaluate(PGN), p.evaluate(GL)); shot(p, "night"); p.keyboard.press("ArrowLeft"); p.wait_for_timeout(1200); ok("still turn", p.evaluate(PGN) == 43 and p.evaluate(ONE) == 1); p.context.close()
+        p = page(b, "light", 600, 1280, 900); p.goto(A + "/", wait_until="load"); settle(p); p.evaluate("localStorage.setItem('sakina:lastRead',JSON.stringify({s:18,a:50,p:299,t:Date.now()}))"); p.goto(A + "/?place=1#quran", wait_until="load"); p.wait_for_timeout(5000); ok("wide: two pages", p.evaluate("document.querySelectorAll('.mushaf-sheet').length") == 2 and p.evaluate(GL) == "18:50", p.evaluate(GL)); shot(p, "wide"); p.keyboard.press("ArrowLeft"); p.wait_for_timeout(200); shot(p, "wideturn"); p.wait_for_timeout(1500); ok("wide turn", p.evaluate(PGN) == 301, p.evaluate(PGN)); p.context.close()
+    except Exception as e: ok("mushaf", False, str(e)[:400])
+    b.close()
+def part_gaps(pw, w="390"):
+    """empty bands between things, in px, on the new pages and on today's"""
+    B = serve(OLD); b = pw.chromium.launch(); J = """()=>{const M=document.querySelector('main')||document.body,R=[];for(const e of M.querySelectorAll('*')){if(e.closest('.wscene,.scene,[hidden],svg')&&e.tagName!=='svg')continue;const c=getComputedStyle(e);if(c.visibility==='hidden'||c.display==='none'||!e.getClientRects().length)continue;const r=e.getBoundingClientRect();if(r.height<4||r.width<4||c.position==='fixed')continue;const own=[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()),box=(c.backgroundColor!=='rgba(0, 0, 0, 0)'||c.borderTopWidth!=='0px'||c.boxShadow!=='none')&&r.height<900;if(own||box||/^(IMG|svg|INPUT|SELECT|BUTTON|HR)$/i.test(e.tagName))R.push([r.top+scrollY,r.bottom+scrollY,(e.id?'#'+e.id:'')+'.'+String(e.className&&e.className.baseVal===undefined?e.className:'').split(' ')[0]+' '+(e.textContent||'').trim().slice(0,22)])}R.sort((a,b)=>a[0]-b[0]);const out=[];let end=R.length?R[0][1]:0,last=R[0];for(const r of R){if(r[0]-end>33)out.push([Math.round(r[0]-end),Math.round(end),last[2],r[2]]);if(r[1]>end){end=r[1];last=r}}return[out,document.documentElement.scrollHeight]}"""
+    for u in ("/#radio", "/#quran", "/#ruqyah", "/#adhkar", "/#prayer", "/reciters/", "/ramadan/", "/weekly-wird/", "/memorization-quiz/", "/quran/", "/adhkar/", "/adhkar/morning/", "/adhkar/distress/", "/ruqyah/", "/tasbih/"):
+        for n, base in (("new", A), ("main", B)):
+            p = page(b, "light", 600, int(w), 844); p.goto(base + (u if u != "/#radio" else "/"), wait_until="load"); settle(p); p.evaluate("(async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=600){scrollTo({top:y,behavior:'instant'});await new Promise(r=>setTimeout(r,120))}scrollTo({top:0,behavior:'instant'})})()"); p.wait_for_timeout(6000 if u == "/#radio" else 1500); r = p.evaluate(J); print(u, n, "height", r[1], *(["\\n     " + str(x) for x in r[0]])); p.context.close()
     b.close()
 def part_rooms(pw, theme, names=""):
     b = pw.chromium.launch()  # the Linux build of WebKit drops the dots of these typefaces (the live prayer page too), so pictures are Chromium's
