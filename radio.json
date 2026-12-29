@@ -1,0 +1,1602 @@
+{
+ "_bad": [
+  "chrome-iphone abudhabi: 39 stream requests on the one-connection path"
+ ],
+ "chrome-iphone": {
+  "normal cairo": {
+   "first_sound_s": 2,
+   "frozen_s": 0,
+   "max_heard_at_once": 1,
+   "stream_requests": 2,
+   "retries": {
+    "lastGapMs": null,
+    "switches": 0,
+    "standby": false,
+    "covered": false,
+    "nextPreloaded": "",
+    "connectMs": 1575
+   },
+   "back_after_cut_s": null,
+   "lock": {
+    "title": "إذاعة القرآن الكريم من القاهرة",
+    "artist": "منذ ١٩٦٤",
+    "art": [
+     "http://127.0.0.1:8000/reciters/lock/sakina.png image/png",
+     "http://127.0.0.1:8000/icon-512.png image/png",
+     "http://127.0.0.1:8000/icon-192.png image/png"
+    ]
+   },
+   "lockState": "playing",
+   "series": [
+    [
+     1,
+     0,
+     "loading",
+     1,
+     1
+    ],
+    [
+     6,
+     4.4,
+     "playing",
+     1,
+     1
+    ],
+    [
+     11,
+     9.4,
+     "playing",
+     1,
+     1
+    ],
+    [
+     16,
+     14.4,
+     "playing",
+     1,
+     1
+    ],
+    [
+     21,
+     19.5,
+     "playing",
+     1,
+     1
+    ],
+    [
+     26,
+     24.5,
+     "playing",
+     1,
+     1
+    ],
+    [
+     31,
+     29.5,
+     "playing",
+     1,
+     1
+    ],
+    [
+     36,
+     34.5,
+     "playing",
+     1,
+     1
+    ],
+    [
+     41,
+     39.5,
+     "playing",
+     1,
+     1
+    ],
+    [
+     46,
+     44.5,
+     "playing",
+     1,
+     1
+    ],
+    [
+     51,
+     49.5,
+     "playing",
+     1,
+     1
+    ],
+    [
+     56,
+     54.6,
+     "playing",
+     1,
+     1
+    ],
+    [
+     61,
+     59.6,
+     "playing",
+     1,
+     1
+    ],
+    [
+     66,
+     64.6,
+     "playing",
+     1,
+     1
+    ],
+    [
+     71,
+     69.6,
+     "playing",
+     1,
+     1
+    ]
+   ]
+  },
+  "normal riyadh": {
+   "first_sound_s": 2,
+   "frozen_s": 0,
+   "max_heard_at_once": 1,
+   "stream_requests": 2,
+   "retries": {
+    "lastGapMs": null,
+    "switches": 0,
+    "standby": false,
+    "covered": false,
+    "nextPreloaded": "",
+    "connectMs": 650
+   },
+   "back_after_cut_s": null,
+   "lock": {
+    "title": "إذاعة القرآن الكريم من الرياض",
+    "artist": "الإذاعة الرسمية",
+    "art": [
+     "http://127.0.0.1:8000/reciters/lock/sakina.png image/png",
+     "http://127.0.0.1:8000/icon-512.png image/png",
+     "http://127.0.0.1:8000/icon-192.png image/png"
+    ]
+   },
+   "lockState": "playing",
+   "series": [
+    [
+     1,
+     0.2,
+     "playing",
+     1,
+     1
+    ],
+    [
+     6,
+     5.2,
+     "playing",
+     1,
+     1
+    ],
+    [
+     11,
+     10.3,
+     "playing",
+     1,
+     1
+    ],
+    [
+     16,
+     15.3,
+     "playing",
+     1,
+     1
+    ],
+    [
+     21,
+     20.3,
+     "playing",
+     1,
+     1
+    ],
+    [
+     26,
+     25.3,
+     "playing",
+     1,
+     1
+    ],
+    [
+     31,
+     30.4,
+     "playing",
+     1,
+     1
+    ],
+    [
+     36,
+     35.4,
+     "playing",
+     1,
+     1
+    ],
+    [
+     41,
+     40.4,
+     "playing",
+     1,
+     1
+    ],
+    [
+     46,
+     45.4,
+     "playing",
+     1,
+     1
+    ],
+    [
+     51,
+     50.4,
+     "playing",
+     1,
+     1
+    ],
+    [
+     56,
+     55.4,
+     "playing",
+     1,
+     1
+    ],
+    [
+     61,
+     60.4,
+     "playing",
+     1,
+     1
+    ],
+    [
+     66,
+     65.5,
+     "playing",
+     1,
+     1
+    ],
+    [
+     71,
+     70.5,
+     "playing",
+     1,
+     1
+    ]
+   ]
+  },
+  "normal abudhabi": {
+   "first_sound_s": 4,
+   "frozen_s": 0,
+   "max_heard_at_once": 1,
+   "stream_requests": 39,
+   "retries": {
+    "lastGapMs": null,
+    "switches": 0,
+    "standby": false,
+    "covered": false,
+    "nextPreloaded": "",
+    "connectMs": 2751
+   },
+   "back_after_cut_s": null,
+   "lock": {
+    "title": "إذاعة القرآن الكريم من أبوظبي",
+    "artist": "بث مباشر",
+    "art": [
+     "http://127.0.0.1:8000/reciters/lock/sakina.png image/png",
+     "http://127.0.0.1:8000/icon-512.png image/png",
+     "http://127.0.0.1:8000/icon-192.png image/png"
+    ]
+   },
+   "lockState": "playing",
+   "series": [
+    [
+     1,
+     0,
+     "loading",
+     1,
+     1
+    ],
+    [
+     6,
+     4.3,
+     "playing",
+     1,
+     1
+    ],
+    [
+     11,
+     9.4,
+     "playing",
+     1,
+     1
+    ],
+    [
+     16,
+     14.4,
+     "playing",
+     1,
+     1
+    ],
+    [
+     21,
+     19.4,
+     "playing",
+     1,
+     1
+    ],
+    [
+     26,
+     24.4,
+     "playing",
+     1,
+     1
+    ],
+    [
+     31,
+     29.4,
+     "playing",
+     1,
+     1
+    ],
+    [
+     36,
+     34.4,
+     "playing",
+     1,
+     1
+    ],
+    [
+     41,
+     39.5,
+     "playing",
+     1,
+     1
+    ],
+    [
+     46,
+     44.5,
+     "playing",
+     1,
+     1
+    ],
+    [
+     51,
+     49.5,
+     "playing",
+     1,
+     1
+    ],
+    [
+     56,
+     54.5,
+     "playing",
+     1,
+     1
+    ],
+    [
+     61,
+     59.5,
+     "playing",
+     1,
+     1
+    ],
+    [
+     66,
+     64.5,
+     "playing",
+     1,
+     1
+    ],
+    [
+     71,
+     69.6,
+     "playing",
+     1,
+     1
+    ]
+   ]
+  },
+  "slow cairo": {
+   "first_sound_s": 2,
+   "frozen_s": 0,
+   "max_heard_at_once": 1,
+   "stream_requests": 4,
+   "retries": {
+    "lastGapMs": null,
+    "switches": 0,
+    "standby": false,
+    "covered": false,
+    "nextPreloaded": "",
+    "connectMs": 1643
+   },
+   "back_after_cut_s": 0.0,
+   "lock": {
+    "title": "إذاعة القرآن الكريم من القاهرة",
+    "artist": "منذ ١٩٦٤",
+    "art": [
+     "http://127.0.0.1:8000/reciters/lock/sakina.png image/png",
+     "http://127.0.0.1:8000/icon-512.png image/png",
+     "http://127.0.0.1:8000/icon-192.png image/png"
+    ]
+   },
+   "lockState": "playing",
+   "series": [
+    [
+     1,
+     0,
+     "loading",
+     1,
+     1
+    ],
+    [
+     6,
+     4.3,
+     "playing",
+     1,
+     1
+    ],
+    [
+     11,
+     9.3,
+     "playing",
+     1,
+     1
+    ],
+    [
+     16,
+     14.4,
+     "playing",
+     1,
+     1
+    ],
+    [
+     21,
+     19.4,
+     "playing",
+     1,
+     1
+    ],
+    [
+     26,
+     24.4,
+     "playing",
+     1,
+     1
+    ],
+    [
+     31,
+     29.4,
+     "playing",
+     1,
+     1
+    ],
+    [
+     36,
+     34.4,
+     "loading",
+     1,
+     1
+    ],
+    [
+     41,
+     0.7,
+     "playing",
+     1,
+     1
+    ],
+    [
+     46,
+     5.8,
+     "playing",
+     1,
+     1
+    ],
+    [
+     51,
+     10.8,
+     "playing",
+     1,
+     1
+    ],
+    [
+     56,
+     15.8,
+     "playing",
+     1,
+     1
+    ],
+    [
+     61,
+     20.8,
+     "playing",
+     1,
+     1
+    ],
+    [
+     66,
+     25.8,
+     "playing",
+     1,
+     1
+    ],
+    [
+     71,
+     30.8,
+     "playing",
+     1,
+     1
+    ],
+    [
+     76,
+     35.8,
+     "playing",
+     1,
+     1
+    ],
+    [
+     81,
+     40.8,
+     "playing",
+     1,
+     1
+    ],
+    [
+     86,
+     45.9,
+     "playing",
+     1,
+     1
+    ]
+   ]
+  },
+  "after stop": {
+   "audible": 0,
+   "playing": 0,
+   "lockState": "paused",
+   "standby": false
+  },
+  "surah": {
+   "lock": {
+    "title": "سورة النساء",
+    "artist": "عبدالباسط عبدالصمد",
+    "art": [
+     "http://127.0.0.1:8000/reciters/lock/abdulbasit-abdulsamad.jpg image/jpeg",
+     "http://127.0.0.1:8000/icon-512.png image/png",
+     "http://127.0.0.1:8000/icon-192.png image/png"
+    ]
+   },
+   "lockState": "playing",
+   "state": "playing"
+  },
+  "ayah": {
+   "lock": {
+    "title": "سورة الكهف",
+    "artist": "محمود خليل الحصري",
+    "art": [
+     "http://127.0.0.1:8000/reciters/lock/mahmoud-khalil-al-husary.jpg image/jpeg",
+     "http://127.0.0.1:8000/icon-512.png image/png",
+     "http://127.0.0.1:8000/icon-192.png image/png"
+    ]
+   },
+   "lockState": "playing",
+   "state": "playing"
+  }
+ },
+ "chrome-desktop": {
+  "normal cairo": {
+   "first_sound_s": 3,
+   "frozen_s": 0,
+   "max_heard_at_once": 1,
+   "stream_requests": 4,
+   "retries": {
+    "lastGapMs": null,
+    "switches": 0,
+    "standby": true,
+    "covered": false,
+    "nextPreloaded": "",
+    "connectMs": 1713
+   },
+   "back_after_cut_s": null,
+   "lock": {
+    "title": "إذاعة القرآن الكريم من القاهرة",
+    "artist": "منذ ١٩٦٤",
+    "art": [
+     "http://127.0.0.1:8000/reciters/lock/sakina.png image/png",
+     "http://127.0.0.1:8000/icon-512.png image/png",
+     "http://127.0.0.1:8000/icon-192.png image/png"
+    ]
+   },
+   "lockState": "playing",
+   "series": [
+    [
+     1,
+     0,
+     "loading",
+     1,
+     1
+    ],
+    [
+     6,
+     4.3,
+     "playing",
+     1,
+     2
+    ],
+    [
+     11,
+     9.3,
+     "playing",
+     1,
+     2
+    ],
+    [
+     16,
+     14.3,
+     "playing",
+     1,
+     2
+    ],
+    [
+     21,
+     19.3,
+     "playing",
+     1,
+     2
+    ],
+    [
+     26,
+     24.3,
+     "playing",
+     1,
+     2
+    ],
+    [
+     31,
+     29.3,
+     "playing",
+     1,
+     2
+    ],
+    [
+     36,
+     34.4,
+     "playing",
+     1,
+     2
+    ],
+    [
+     41,
+     39.4,
+     "playing",
+     1,
+     2
+    ],
+    [
+     46,
+     44.4,
+     "playing",
+     1,
+     2
+    ],
+    [
+     51,
+     49.4,
+     "playing",
+     1,
+     2
+    ],
+    [
+     56,
+     54.4,
+     "playing",
+     1,
+     2
+    ],
+    [
+     61,
+     59.4,
+     "playing",
+     1,
+     2
+    ],
+    [
+     66,
+     64.5,
+     "playing",
+     1,
+     2
+    ],
+    [
+     71,
+     69.5,
+     "playing",
+     1,
+     2
+    ]
+   ]
+  },
+  "normal riyadh": {
+   "first_sound_s": 2,
+   "frozen_s": 0,
+   "max_heard_at_once": 1,
+   "stream_requests": 4,
+   "retries": {
+    "lastGapMs": null,
+    "switches": 0,
+    "standby": true,
+    "covered": false,
+    "nextPreloaded": "",
+    "connectMs": 750
+   },
+   "back_after_cut_s": null,
+   "lock": {
+    "title": "إذاعة القرآن الكريم من الرياض",
+    "artist": "الإذاعة الرسمية",
+    "art": [
+     "http://127.0.0.1:8000/reciters/lock/sakina.png image/png",
+     "http://127.0.0.1:8000/icon-512.png image/png",
+     "http://127.0.0.1:8000/icon-192.png image/png"
+    ]
+   },
+   "lockState": "playing",
+   "series": [
+    [
+     1,
+     0.2,
+     "playing",
+     1,
+     1
+    ],
+    [
+     6,
+     5.2,
+     "playing",
+     1,
+     2
+    ],
+    [
+     11,
+     10.2,
+     "playing",
+     1,
+     2
+    ],
+    [
+     16,
+     15.2,
+     "playing",
+     1,
+     2
+    ],
+    [
+     21,
+     20.2,
+     "playing",
+     1,
+     2
+    ],
+    [
+     26,
+     25.2,
+     "playing",
+     1,
+     2
+    ],
+    [
+     31,
+     30.3,
+     "playing",
+     1,
+     2
+    ],
+    [
+     36,
+     35.3,
+     "playing",
+     1,
+     2
+    ],
+    [
+     41,
+     40.3,
+     "playing",
+     1,
+     2
+    ],
+    [
+     46,
+     45.3,
+     "playing",
+     1,
+     2
+    ],
+    [
+     51,
+     50.4,
+     "playing",
+     1,
+     2
+    ],
+    [
+     56,
+     55.4,
+     "playing",
+     1,
+     2
+    ],
+    [
+     61,
+     60.4,
+     "playing",
+     1,
+     2
+    ],
+    [
+     66,
+     65.4,
+     "playing",
+     1,
+     2
+    ],
+    [
+     71,
+     70.4,
+     "playing",
+     1,
+     2
+    ]
+   ]
+  },
+  "normal abudhabi": {
+   "first_sound_s": 5,
+   "frozen_s": 0,
+   "max_heard_at_once": 1,
+   "stream_requests": 64,
+   "retries": {
+    "lastGapMs": 0,
+    "switches": 1,
+    "standby": true,
+    "covered": true,
+    "nextPreloaded": "",
+    "connectMs": 3311
+   },
+   "back_after_cut_s": null,
+   "lock": {
+    "title": "إذاعة القرآن الكريم من أبوظبي",
+    "artist": "بث مباشر",
+    "art": [
+     "http://127.0.0.1:8000/reciters/lock/sakina.png image/png",
+     "http://127.0.0.1:8000/icon-512.png image/png",
+     "http://127.0.0.1:8000/icon-192.png image/png"
+    ]
+   },
+   "lockState": "playing",
+   "series": [
+    [
+     1,
+     0,
+     "loading",
+     1,
+     1
+    ],
+    [
+     6,
+     3.9,
+     "playing",
+     1,
+     2
+    ],
+    [
+     11,
+     8.9,
+     "playing",
+     1,
+     2
+    ],
+    [
+     16,
+     14.0,
+     "playing",
+     1,
+     2
+    ],
+    [
+     21,
+     19.0,
+     "playing",
+     1,
+     2
+    ],
+    [
+     26,
+     24.0,
+     "playing",
+     1,
+     2
+    ],
+    [
+     31,
+     29.0,
+     "playing",
+     1,
+     2
+    ],
+    [
+     36,
+     34.0,
+     "playing",
+     1,
+     2
+    ],
+    [
+     41,
+     39.0,
+     "playing",
+     1,
+     2
+    ],
+    [
+     46,
+     44.1,
+     "playing",
+     1,
+     2
+    ],
+    [
+     51,
+     49.1,
+     "playing",
+     1,
+     2
+    ],
+    [
+     56,
+     54.1,
+     "playing",
+     1,
+     2
+    ],
+    [
+     61,
+     59.1,
+     "playing",
+     1,
+     2
+    ],
+    [
+     66,
+     64.1,
+     "playing",
+     1,
+     2
+    ],
+    [
+     71,
+     69.1,
+     "playing",
+     1,
+     2
+    ]
+   ]
+  },
+  "slow cairo": {
+   "first_sound_s": 2,
+   "frozen_s": 0,
+   "max_heard_at_once": 1,
+   "stream_requests": 4,
+   "retries": {
+    "lastGapMs": 0,
+    "switches": 1,
+    "standby": false,
+    "covered": false,
+    "nextPreloaded": "",
+    "connectMs": 1638
+   },
+   "back_after_cut_s": 0.0,
+   "lock": {
+    "title": "إذاعة القرآن الكريم من القاهرة",
+    "artist": "منذ ١٩٦٤",
+    "art": [
+     "http://127.0.0.1:8000/reciters/lock/sakina.png image/png",
+     "http://127.0.0.1:8000/icon-512.png image/png",
+     "http://127.0.0.1:8000/icon-192.png image/png"
+    ]
+   },
+   "lockState": "playing",
+   "series": [
+    [
+     1,
+     0,
+     "loading",
+     1,
+     1
+    ],
+    [
+     6,
+     4.3,
+     "playing",
+     1,
+     1
+    ],
+    [
+     11,
+     9.3,
+     "playing",
+     1,
+     1
+    ],
+    [
+     16,
+     14.4,
+     "playing",
+     1,
+     1
+    ],
+    [
+     21,
+     19.4,
+     "playing",
+     1,
+     1
+    ],
+    [
+     26,
+     24.4,
+     "playing",
+     1,
+     1
+    ],
+    [
+     31,
+     29.4,
+     "playing",
+     1,
+     1
+    ],
+    [
+     36,
+     34.4,
+     "loading",
+     1,
+     1
+    ],
+    [
+     41,
+     0.3,
+     "playing",
+     1,
+     1
+    ],
+    [
+     46,
+     5.3,
+     "playing",
+     1,
+     1
+    ],
+    [
+     51,
+     10.3,
+     "playing",
+     1,
+     1
+    ],
+    [
+     56,
+     15.3,
+     "playing",
+     1,
+     1
+    ],
+    [
+     61,
+     20.4,
+     "playing",
+     1,
+     1
+    ],
+    [
+     66,
+     25.4,
+     "playing",
+     1,
+     1
+    ],
+    [
+     71,
+     30.4,
+     "playing",
+     1,
+     1
+    ],
+    [
+     76,
+     35.4,
+     "playing",
+     1,
+     1
+    ],
+    [
+     81,
+     40.4,
+     "playing",
+     1,
+     1
+    ],
+    [
+     86,
+     45.4,
+     "playing",
+     1,
+     1
+    ]
+   ]
+  },
+  "after stop": {
+   "audible": 0,
+   "playing": 0,
+   "lockState": "paused",
+   "standby": false
+  },
+  "surah": {
+   "lock": {
+    "title": "سورة النساء",
+    "artist": "عبدالباسط عبدالصمد",
+    "art": [
+     "http://127.0.0.1:8000/reciters/lock/abdulbasit-abdulsamad.jpg image/jpeg",
+     "http://127.0.0.1:8000/icon-512.png image/png",
+     "http://127.0.0.1:8000/icon-192.png image/png"
+    ]
+   },
+   "lockState": "playing",
+   "state": "playing"
+  },
+  "ayah": {
+   "lock": {
+    "title": "سورة الكهف",
+    "artist": "محمود خليل الحصري",
+    "art": [
+     "http://127.0.0.1:8000/reciters/lock/mahmoud-khalil-al-husary.jpg image/jpeg",
+     "http://127.0.0.1:8000/icon-512.png image/png",
+     "http://127.0.0.1:8000/icon-192.png image/png"
+    ]
+   },
+   "lockState": "playing",
+   "state": "playing"
+  }
+ },
+ "webkit-iphone": {
+  "normal cairo": {
+   "first_sound_s": 2,
+   "frozen_s": 0,
+   "max_heard_at_once": 1,
+   "stream_requests": 3,
+   "retries": {
+    "lastGapMs": null,
+    "switches": 0,
+    "standby": false,
+    "covered": false,
+    "nextPreloaded": "",
+    "connectMs": 916
+   },
+   "back_after_cut_s": null,
+   "lock": {
+    "title": "إذاعة القرآن الكريم من القاهرة",
+    "artist": "منذ ١٩٦٤",
+    "art": [
+     "http://127.0.0.1:8000/reciters/lock/sakina.png image/png",
+     "http://127.0.0.1:8000/icon-512.png image/png",
+     "http://127.0.0.1:8000/icon-192.png image/png"
+    ]
+   },
+   "lockState": "playing",
+   "series": [
+    [
+     1,
+     0.1,
+     "playing",
+     1,
+     1
+    ],
+    [
+     6,
+     5.1,
+     "playing",
+     1,
+     1
+    ],
+    [
+     11,
+     10.1,
+     "playing",
+     1,
+     1
+    ],
+    [
+     16,
+     15.1,
+     "playing",
+     1,
+     1
+    ],
+    [
+     21,
+     20.1,
+     "playing",
+     1,
+     1
+    ],
+    [
+     26,
+     25.1,
+     "playing",
+     1,
+     1
+    ],
+    [
+     31,
+     30.2,
+     "playing",
+     1,
+     1
+    ],
+    [
+     36,
+     35.2,
+     "playing",
+     1,
+     1
+    ],
+    [
+     41,
+     40.2,
+     "playing",
+     1,
+     1
+    ],
+    [
+     46,
+     45.2,
+     "playing",
+     1,
+     1
+    ],
+    [
+     51,
+     50.3,
+     "playing",
+     1,
+     1
+    ],
+    [
+     56,
+     55.3,
+     "playing",
+     1,
+     1
+    ],
+    [
+     61,
+     60.3,
+     "playing",
+     1,
+     1
+    ],
+    [
+     66,
+     65.3,
+     "playing",
+     1,
+     1
+    ],
+    [
+     71,
+     70.4,
+     "playing",
+     1,
+     1
+    ]
+   ]
+  },
+  "normal riyadh": {
+   "first_sound_s": 2,
+   "frozen_s": 0,
+   "max_heard_at_once": 1,
+   "stream_requests": 3,
+   "retries": {
+    "lastGapMs": null,
+    "switches": 0,
+    "standby": false,
+    "covered": false,
+    "nextPreloaded": "",
+    "connectMs": 1421
+   },
+   "back_after_cut_s": null,
+   "lock": {
+    "title": "إذاعة القرآن الكريم من الرياض",
+    "artist": "الإذاعة الرسمية",
+    "art": [
+     "http://127.0.0.1:8000/reciters/lock/sakina.png image/png",
+     "http://127.0.0.1:8000/icon-512.png image/png",
+     "http://127.0.0.1:8000/icon-192.png image/png"
+    ]
+   },
+   "lockState": "playing",
+   "series": [
+    [
+     1,
+     0,
+     "loading",
+     1,
+     1
+    ],
+    [
+     6,
+     4.6,
+     "playing",
+     1,
+     1
+    ],
+    [
+     11,
+     9.6,
+     "playing",
+     1,
+     1
+    ],
+    [
+     16,
+     14.6,
+     "playing",
+     1,
+     1
+    ],
+    [
+     21,
+     19.6,
+     "playing",
+     1,
+     1
+    ],
+    [
+     26,
+     24.7,
+     "playing",
+     1,
+     1
+    ],
+    [
+     31,
+     29.7,
+     "playing",
+     1,
+     1
+    ],
+    [
+     36,
+     34.8,
+     "playing",
+     1,
+     1
+    ],
+    [
+     41,
+     39.8,
+     "playing",
+     1,
+     1
+    ],
+    [
+     46,
+     44.8,
+     "playing",
+     1,
+     1
+    ],
+    [
+     51,
+     49.8,
+     "playing",
+     1,
+     1
+    ],
+    [
+     56,
+     54.9,
+     "playing",
+     1,
+     1
+    ],
+    [
+     61,
+     59.9,
+     "playing",
+     1,
+     1
+    ],
+    [
+     66,
+     64.9,
+     "playing",
+     1,
+     1
+    ],
+    [
+     71,
+     69.9,
+     "playing",
+     1,
+     1
+    ]
+   ]
+  },
+  "normal abudhabi": {
+   "first_sound_s": 1,
+   "frozen_s": 0,
+   "max_heard_at_once": 1,
+   "stream_requests": 20,
+   "retries": {
+    "lastGapMs": null,
+    "switches": 0,
+    "standby": false,
+    "covered": false,
+    "nextPreloaded": "",
+    "connectMs": 785
+   },
+   "back_after_cut_s": null,
+   "lock": {
+    "title": "إذاعة القرآن الكريم من أبوظبي",
+    "artist": "بث مباشر",
+    "art": [
+     "http://127.0.0.1:8000/reciters/lock/sakina.png image/png",
+     "http://127.0.0.1:8000/icon-512.png image/png",
+     "http://127.0.0.1:8000/icon-192.png image/png"
+    ]
+   },
+   "lockState": "playing",
+   "series": [
+    [
+     1,
+     37.6,
+     "playing",
+     1,
+     1
+    ],
+    [
+     6,
+     42.6,
+     "playing",
+     1,
+     1
+    ],
+    [
+     11,
+     47.7,
+     "playing",
+     1,
+     1
+    ],
+    [
+     16,
+     52.7,
+     "playing",
+     1,
+     1
+    ],
+    [
+     21,
+     57.7,
+     "playing",
+     1,
+     1
+    ],
+    [
+     26,
+     62.7,
+     "playing",
+     1,
+     1
+    ],
+    [
+     31,
+     67.7,
+     "playing",
+     1,
+     1
+    ],
+    [
+     36,
+     72.8,
+     "playing",
+     1,
+     1
+    ],
+    [
+     41,
+     77.8,
+     "playing",
+     1,
+     1
+    ],
+    [
+     46,
+     82.8,
+     "playing",
+     1,
+     1
+    ],
+    [
+     51,
+     87.8,
+     "playing",
+     1,
+     1
+    ],
+    [
+     56,
+     92.8,
+     "playing",
+     1,
+     1
+    ],
+    [
+     61,
+     97.9,
+     "playing",
+     1,
+     1
+    ],
+    [
+     66,
+     102.9,
+     "playing",
+     1,
+     1
+    ],
+    [
+     71,
+     107.9,
+     "playing",
+     1,
+     1
+    ]
+   ]
+  },
+  "slow": "no network control in this browser",
+  "after stop": {
+   "audible": 0,
+   "playing": 0,
+   "lockState": "paused",
+   "standby": false
+  },
+  "surah": {
+   "lock": {
+    "title": "سورة النساء",
+    "artist": "عبدالباسط عبدالصمد",
+    "art": [
+     "http://127.0.0.1:8000/reciters/lock/abdulbasit-abdulsamad.jpg image/jpeg",
+     "http://127.0.0.1:8000/icon-512.png image/png",
+     "http://127.0.0.1:8000/icon-192.png image/png"
+    ]
+   },
+   "lockState": "playing",
+   "state": "playing"
+  },
+  "ayah": {
+   "lock": {
+    "title": "سورة الكهف",
+    "artist": "محمود خليل الحصري",
+    "art": [
+     "http://127.0.0.1:8000/reciters/lock/mahmoud-khalil-al-husary.jpg image/jpeg",
+     "http://127.0.0.1:8000/icon-512.png image/png",
+     "http://127.0.0.1:8000/icon-192.png image/png"
+    ]
+   },
+   "lockState": "playing",
+   "state": "playing"
+  }
+ }
+}
