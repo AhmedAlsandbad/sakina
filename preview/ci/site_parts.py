@@ -47,3 +47,42 @@ def part_perf(pw, path="/"):
             p.goto(base + path, wait_until="load"); p.wait_for_timeout(6000); m = p.evaluate("M"); f = p.evaluate(FR); runs[n].append([round(m["lcp"]), round(m["cls"], 4), round(m["long"]), round(f[0], 1), round(f[1], 1), sorted(m["s"], key=lambda q: -q[0])[:4]]); p.context.close()
     for n, r in runs.items(): res[n] = dict(lcp=st.median(x[0] for x in r), cls=st.median(x[1] for x in r), blocking=st.median(x[2] for x in r), frame=st.median(x[3] for x in r), frame95=st.median(x[4] for x in r), shifts=r[0][5])
     b.close(); print(json.dumps(res, ensure_ascii=False, indent=1))
+def part_gap(pw):
+    B = serve(OLD); b = pw.webkit.launch()
+    for n, base in (("new", A), ("main", B)):
+        p = page(b, "light", 600); p.goto(base + "/", wait_until="load"); settle(p)
+        for y in (1200, 1580, 1580): p.evaluate("y=>scrollTo({top:y,behavior:'instant'})", y); p.wait_for_timeout(1200)
+        p.screenshot(path=f"{O}/site-gap-{n}.jpg", type="jpeg", quality=80)
+        print(n, p.evaluate("(()=>{const e=document.querySelector('#ayahDay'),r=e.getBoundingClientRect(),c=getComputedStyle(e);return[r.top,r.height,c.opacity,c.filter,c.visibility,c.contentVisibility,e.className,e.hidden,document.querySelector('#ayahDayText').textContent.slice(0,60),getComputedStyle(document.querySelector('#ayahDayText')).webkitMaskImage]})()"))
+        p.wait_for_timeout(2500); p.screenshot(path=f"{O}/site-gap-{n}-late.jpg", type="jpeg", quality=80); print(p.evaluate("getComputedStyle(document.querySelector('#ayahDay')).opacity"))
+    b.close()
+
+PG = {"reciters": "/reciters/", "ramadan": "/ramadan/", "khatma": "/weekly-wird/", "quiz": "/memorization-quiz/"}
+def part_pages(pw, theme):
+    b = pw.webkit.launch()
+    for n, u in PG.items():
+        for w, h, m in ((402, 874, 600 if theme == "light" else 1290), (402, 874, 1005 if theme == "light" else 1080), (1280, 900, 600 if theme == "light" else 1290)):
+            p = page(b, theme, m, w, h); p.goto(A + u, wait_until="load"); settle(p); p.screenshot(path=f"{O}/site-{n}-{theme}-{w}-{m}-0.jpg", type="jpeg", quality=80)
+            if w < 900 and m in (600, 1290):
+                p.evaluate("scrollTo({top:780,behavior:'instant'})"); p.wait_for_timeout(1300); p.screenshot(path=f"{O}/site-{n}-{theme}-{w}-{m}-1.jpg", type="jpeg", quality=80)
+                p.evaluate("scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})"); p.wait_for_timeout(1300); p.screenshot(path=f"{O}/site-{n}-{theme}-{w}-{m}-2.jpg", type="jpeg", quality=80)
+            p.context.close()
+    b.close()
+def part_ptest(pw, eng):
+    B = serve(OLD); out = open(f"{O}/site-ptest-{eng}.txt", "w"); b = getattr(pw, eng).launch()
+    def ok(n, v, x=""): out.write(("ok   " if v else "FAIL ") + n + (" " + str(x) if x != "" and not v else "") + "\n"); out.flush()
+    for n, u in PG.items():
+        try:
+            errs = []; p = page(b, "light", 600); p.on("pageerror", lambda e: errs.append(str(e))); p.goto(A + u, wait_until="load"); settle(p); ev = p.evaluate
+            q = page(b, "light", 600); q.goto(B + u, wait_until="load"); settle(q); T = "document.querySelector('main').innerText.replace(/[\\s\\d٠-٩:]+/g,' ')"
+            ok(n + " picture drawn", ev("!!document.querySelector('.wtop svg')")); ok(n + " same words as main", ev(T) == q.evaluate(T), (len(ev(T)), len(q.evaluate(T)))); ok(n + " no sideways scroll", ev("document.documentElement.scrollWidth<=innerWidth"))
+            ok(n + " nothing covered", ev("(()=>{const bad=[];for(const e of document.querySelectorAll('header a,header button,main a[href],main button,main select')){if(!e.offsetParent)continue;if(bad.length>5)break;e.scrollIntoView({block:'center',behavior:'instant'});const r=e.getBoundingClientRect(),x=r.left+r.width/2,q=document.elementFromPoint(x,r.top+r.height/2);if(x<0||x>innerWidth||r.width<2)continue;if(q&&!e.contains(q)&&!q.contains(e))bad.push((e.id||e.className||e.textContent.trim().slice(0,20))+'<'+(q.id||q.className))}window.BAD=bad;return !bad.length})()"), ev("window.BAD"))
+            if n == "khatma":
+                ev("scrollTo(0,0)"); p.click("text=ابدأ هذا الأسبوع"); p.wait_for_timeout(800); p.click("text=أنجزت ورد اليوم"); p.wait_for_timeout(1200); ok("khatma day done", p.is_visible("text=إلغاء الإنجاز"))
+            if n == "quiz":
+                p.click("#quizStart"); p.wait_for_selector(".quiz-option", timeout=15000); ok("quiz asks", p.locator(".quiz-option").count() >= 2); p.locator(".quiz-option").first.click(); p.wait_for_timeout(700); ok("quiz answers", p.is_visible("#quizNext"))
+            if n == "reciters":
+                p.fill("main input", "الحصري"); p.wait_for_timeout(900); ok("reciter search", ev("[...document.querySelectorAll('.directory-card')].filter(e=>e.offsetParent).every(e=>/الحصري/.test(e.textContent))"))
+            ok(n + " no page errors", not errs, errs[:3]); p.context.close(); q.context.close()
+        except Exception as e: ok(n, False, str(e)[:300])
+    b.close(); out.close()
