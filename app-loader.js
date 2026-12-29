@@ -90,7 +90,7 @@
     if (!document.getElementById("audio") || !("mediaSession" in navigator)) return;
     if (document.querySelector('script[data-sakina-media-session]')) return;
     var m = document.createElement("script");
-    m.src = "/media-session.js?v=a767f0ba";
+    m.src = "/media-session.js?v=3aab95ae";
     m.defer = true;
     m.dataset.sakinaMediaSession = "1";
     document.head.appendChild(m);
@@ -115,7 +115,7 @@
     // same gating pattern as smart-audio (#audio) and media-session above.
     var isHome = !!document.getElementById("sheet");
     if (!document.querySelector('script[data-sakina-pwa]')) queueScript("/pwa.js?v=9d835665", "sakinaPwa");
-    if (isHome && !document.querySelector('script[data-sakina-ui-refresh]')) queueScript("/ui-refresh.js?v=ea51a764", "sakinaUiRefresh");
+    if (isHome && !document.querySelector('script[data-sakina-ui-refresh]')) queueScript("/ui-refresh.js?v=4e613b26", "sakinaUiRefresh");
     // Non-critical modules (reminders, UX extras, smart audio cache) wait for
     // idle time or first interaction so they never compete with first paint
     // or with the audio stream on slow connections.
