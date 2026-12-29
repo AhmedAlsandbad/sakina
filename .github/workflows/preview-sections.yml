@@ -30,6 +30,7 @@ jobs:
           case "$MSG" in *"[live]"*) for k in light dark desk hours; do timeout 300 python preview/ci/liveshots.py http://127.0.0.1:8000 out $k > out/live-$k.log 2>&1 & done; sleep 1; wait $(jobs -p | tail -4);; esac
           case "$MSG" in *"[pairs]"*) timeout 200 python preview/ci/pairs.py http://127.0.0.1:8000 out > out/pairs.log 2>&1 || true;; esac
           case "$MSG" in *"[perf]"*) for k in home reciters,khatma; do timeout 240 python preview/ci/perf.py http://127.0.0.1:8000 out $k > out/perf-${k%%,*}.log 2>&1 & done; sleep 1; wait $(jobs -p | tail -2);; esac
+          case "$MSG" in *"[site:"*) BR=$(echo "$MSG" | grep -o "\[site:[^]]*" | head -1 | cut -c7-); git clone -q --depth 1 -b "$BR" "https://github.com/${{ github.repository }}.git" /tmp/new; git clone -q --depth 1 -b main "https://github.com/${{ github.repository }}.git" /tmp/main; P=$(echo "$MSG" | grep -o "\[parts:[^]]*" | head -1 | cut -c8-); for k in $P; do timeout 280 python preview/ci/site.py /tmp/new /tmp/main out $k > "out/site-${k//[:\/]/-}.log" 2>&1 & done; wait $(jobs -p | tail -n +2);; esac
           case "$MSG" in *"[dbg]"*) timeout 120 python preview/ci/dbg.py http://127.0.0.1:8000 out > out/dbg.log 2>&1 || true;; esac
           case "$MSG" in *"[contrast]"*) for k in a-app b-app c-app d-app a-site b-site c-site d-site; do timeout 240 python preview/ci/contrast.py http://127.0.0.1:8000 out $k > out/contrast-$k.log 2>&1 & done; sleep 1; wait $(jobs -p | tail -8);; esac
       - name: Publish
