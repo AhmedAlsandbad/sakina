@@ -47,16 +47,16 @@
     reg.addEventListener("updatefound", function () { watch(reg.installing); });
     return reg;
   };
-  /* ---- audio engagement events (all pages, incl. the app player) ----
-     audio_play: first play per element (app player excluded: app-core sends
-       play/play_started for it).
-     audio_listen: how long a segment was actually listened to + how far into
-       the file playback got, sent on pause (only if >=10s listened and >=30s
-       since the last send for that element) and on ended (>=5s or >=90%
-       complete). Seconds and completion are bucketed, never exact.
-     audio_error: source HOST + MediaError code only (no path/query, which can
-       carry tokens), deduped per host+code for 60s, max 5 per page load —
-       the players retry, so one outage must not flood events. */
+  /* ---- unified audio events (Dec 29 audit §7: one definition per event, no double count) ----
+     audio_play_attempt: playback requested (play event / player hook), once per source until pause/error.
+     audio_play_success: first audible "playing" after that attempt (connect_ms = attempt->audible).
+     audio_start_failed: error before first success. audio_reconnect_attempt: waiting/stalled after
+     success (once until it resolves); audio_reconnect_success / audio_reconnect_failed resolve it.
+     audio_station_switch: an attempt for a different item while another was active.
+     audio_handoff_success: a cross-page handoff actually became audible (subset of success, not a play).
+     audio_listen (below) stays the listened-duration event. Legacy audio_play / play / play_started /
+     audio_error are retired so a start is never counted twice. Detached players (station directory,
+     handoff, mushaf) register via sakinaAudioWatch; DOM players are caught by capture listeners. */
   function contentType(a) {
     var p = location.pathname;
     if (a.id === "audio") {
@@ -69,7 +69,7 @@
       } catch (e) {}
       return "audio";
     }
-    p = p.replace(/^\/en(?=\/)/, ""); /* the English pages count the same as the Arabic ones; language goes in its own field */
+    p = p.replace(/^\/en(?=\/)/, "");
     return p.indexOf("/radio/") === 0 ? "radio"
       : p.indexOf("/surahs/") === 0 ? "surah"
       : p.indexOf("/reciters/") === 0 ? "reciter_surah"
@@ -87,13 +87,89 @@
     if (!label) { var h1 = document.querySelector("h1"); label = h1 ? h1.textContent.trim() : document.title; }
     return label;
   }
-  var played = typeof WeakSet === "function" ? new WeakSet() : null;
-  document.addEventListener("play", function (e) {
+  var audioState = typeof WeakMap === "function" ? new WeakMap() : null;
+  var lastActiveItem = "";
+  function aState(a) {
+    var st = audioState && audioState.get(a);
+    if (!st) { st = { phase: "idle", src: "", meta: null, attemptAt: 0, reconnectAt: 0, fails: 0 }; if (audioState) audioState.set(a, st); }
+    return st;
+  }
+  function aParams(a, st, extra) {
+    var m = st.meta || {};
+    var out = { content_type: m.content_type || contentType(a), language: /^\/en(\/|$)/.test(location.pathname) ? "en" : "ar",
+      item_name: m.item_name || itemLabel(a), page_path: location.pathname, non_interaction: true };
+    if (m.reciter) out.reciter = m.reciter;
+    if (extra) for (var k in extra) out[k] = extra[k];
+    return out;
+  }
+  function hostOf(a) { try { return new URL(a.currentSrc || a.src || "", location.href).hostname; } catch (e) { return ""; } }
+  function audioAttempt(a, meta) {
+    if (!a || a.muted) return;
+    var st = aState(a), src = a.currentSrc || a.src || "";
+    if (meta) st.meta = meta;
+    if ((st.phase === "attempting" || st.phase === "playing" || st.phase === "reconnecting") && st.src === src && src) return;
+    var item = (st.meta && st.meta.item_name) || itemLabel(a);
+    if (lastActiveItem && item && lastActiveItem !== item)
+      window.sakinaTrack("audio_station_switch", aParams(a, st, { from_item: lastActiveItem, to_item: item }));
+    lastActiveItem = item || lastActiveItem;
+    st.phase = "attempting"; st.src = src; st.attemptAt = Date.now();
+    window.sakinaTrack("audio_play_attempt", aParams(a, st));
+  }
+  function audioPlaying(a) {
+    if (!a || a.muted) return;
+    var st = aState(a);
+    if (st.phase === "reconnecting") {
+      st.phase = "playing";
+      window.sakinaTrack("audio_reconnect_success", aParams(a, st, { recovery_ms: Date.now() - st.reconnectAt }));
+    } else if (st.phase === "attempting") {
+      st.phase = "playing";
+      window.sakinaTrack("audio_play_success", aParams(a, st, { connect_ms: Date.now() - st.attemptAt }));
+      if (st.meta && st.meta.handoff) { st.meta.handoff = false; window.sakinaTrack("audio_handoff_success", aParams(a, st, { from_page: st.meta.from_page || "" })); }
+    }
+  }
+  function audioWaiting(a) {
+    if (!a || a.muted) return;
+    var st = aState(a);
+    if (st.phase !== "playing") return;
+    st.phase = "reconnecting"; st.reconnectAt = Date.now();
+    window.sakinaTrack("audio_reconnect_attempt", aParams(a, st));
+  }
+  function audioFailed(a) {
+    if (!a || a.muted) return;
+    var st = aState(a);
+    if (st.phase !== "attempting" && st.phase !== "reconnecting") return;
+    if (++st.fails > 5) { st.phase = "idle"; return; }
+    var name = st.phase === "reconnecting" ? "audio_reconnect_failed" : "audio_start_failed";
+    st.phase = "idle";
+    window.sakinaTrack(name, aParams(a, st, { source_host: hostOf(a), error_code: a.error && a.error.code ? a.error.code : 0 }));
+  }
+  /* Players call this before play() so the attempt carries the right item even
+     when the DOM label has not updated yet; the capture listener then dedupes. */
+  window.sakinaAudioAttempt = audioAttempt;
+  window.sakinaAudioWatch = function (a, meta) {
+    if (!a) return a;
+    var st = aState(a); if (meta) st.meta = meta;
+    if (!a.__sakinaWatched) {
+      a.__sakinaWatched = true;
+      a.addEventListener("play", function () { audioAttempt(a); });
+      a.addEventListener("playing", function () { audioPlaying(a); });
+      a.addEventListener("waiting", function () { audioWaiting(a); });
+      a.addEventListener("stalled", function () { audioWaiting(a); });
+      a.addEventListener("error", function () { audioFailed(a); });
+      a.addEventListener("pause", function () { var s = aState(a); if (s.phase === "playing") s.phase = "idle"; });
+    }
+    return a;
+  };
+  [["play", audioAttempt], ["playing", audioPlaying], ["waiting", audioWaiting], ["stalled", audioWaiting], ["error", audioFailed]]
+    .forEach(function (pair) {
+      document.addEventListener(pair[0], function (e) {
+        var a = e.target;
+        if (a && a.tagName === "AUDIO" && !a.__sakinaWatched) pair[1](a);
+      }, true);
+    });
+  document.addEventListener("pause", function (e) {
     var a = e.target;
-    if (!a || a.tagName !== "AUDIO" || a.id === "audio") return;
-    if (played && played.has(a)) return;
-    if (played) played.add(a);
-    window.sakinaTrack("audio_play", { content_type: contentType(a), language: /^\/en(\/|$)/.test(location.pathname) ? "en" : "ar", item_name: itemLabel(a), page_path: location.pathname });
+    if (a && a.tagName === "AUDIO" && !a.__sakinaWatched) { var st = aState(a); if (st.phase === "playing") st.phase = "idle"; }
   }, true);
 
   var listenState = typeof WeakMap === "function" ? new WeakMap() : null;
@@ -168,23 +244,6 @@
     if (a && a.tagName === "AUDIO") sendListen(a, true);
   }, true);
 
-  var audioErrorsSent = 0, audioErrorSeen = {};
-  document.addEventListener("error", function (e) {
-    var a = e.target;
-    if (!a || a.tagName !== "AUDIO") return;
-    var src = a.currentSrc || a.src || "";
-    if (!src || audioErrorsSent >= 5) return;
-    var host = "";
-    try { host = new URL(src, location.href).hostname; } catch (err) { return; }
-    var code = a.error && a.error.code ? a.error.code : 0;
-    var key = host + "|" + code, now = Date.now();
-    if (audioErrorSeen[key] && now - audioErrorSeen[key] < 60000) return;
-    audioErrorSeen[key] = now; audioErrorsSent++;
-    window.sakinaTrack("audio_error", {
-      content_type: contentType(a), language: /^\/en(\/|$)/.test(location.pathname) ? "en" : "ar", source_host: host, error_code: code,
-      page_path: location.pathname, non_interaction: true
-    });
-  }, true);
   if (!/^G-[A-Z0-9]{6,}$/.test(GA_ID) || GA_ID === "G-XXXXXXXXXX") return;
   if (location.hostname !== "sakinaquran.net" && location.hostname !== "www.sakinaquran.net") return;
 

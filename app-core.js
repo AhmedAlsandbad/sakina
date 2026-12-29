@@ -659,7 +659,7 @@ let playbackEpoch = 0, playbackStartedEpoch = -1, retryTimer = null, retryPendin
 function start(it) {
   { const k = it.key || "", type = k.startsWith("st:") ? "station" : k.startsWith("rad:") ? "reciter_radio" : k.startsWith("q:") ? "surah"
       : k.startsWith("r:") ? "ruqyah" : k.startsWith("sleep:") ? "sleep" : k.startsWith("fatiha") ? "sadaqa_fatiha" : (it.kind || "other");
-    track("play", { content_type: type, item_name: it.title, reciter: it.sub || "", riwaya: it.eyebrow || "" }); }
+    if (window.sakinaAudioAttempt) window.sakinaAudioAttempt(audio, { content_type: type, item_name: it.title, reciter: it.sub || "" }); }
   playbackEpoch++; clearTimeout(retryTimer); retryPending = false; standbyOff(); wasPlaying = false; gapStart = 0;
   P.cur = it; P.retries = 0; P.hostFallbackTried = false; P.altTried = false; setMeta(it); store.set("lastItem", it);
   if (typeof inited !== "undefined" && inited.quran) { renderContinueCard(); updateShelfVisibility(); }
@@ -845,13 +845,7 @@ audio.addEventListener("playing", () => {
   if (document.body.classList.contains("player-idle")) { document.body.classList.remove("player-idle"); const d = $("#dock"); if (d && d.animate && !reducedMotion()) d.animate([{ transform: "translateY(24px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 300, easing: "cubic-bezier(.2,.8,.2,1)" }); }
   clearTimeout(P.stallT); clearTimeout(retryTimer); retryPending = false; P.retries = 0; P.waitNet = false; if (!wasPlaying && P.loadAt) lastConnectMs = Date.now() - P.loadAt; wasPlaying = true; gapStart = 0; standbyHandBack(); paint("playing");
   if (P.cur && P.cur.kind === "live") { clearTimeout(sbArmT); sbArmT = setTimeout(armStandby, 4000); } else preloadNext();
-  if (P.want && P.cur && playbackStartedEpoch !== playbackEpoch) {
-    playbackStartedEpoch = playbackEpoch;
-    const it = P.cur, k = it.key || "";
-    const type = k.startsWith("st:") ? "station" : k.startsWith("rad:") ? "reciter_radio" : k.startsWith("q:") ? "surah"
-      : k.startsWith("r:") ? "ruqyah" : k.startsWith("sleep:") ? "sleep" : k.startsWith("fatiha") ? "sadaqa_fatiha" : (it.kind || "other");
-    track("play_started", { content_type: type, item_name: it.title, reciter: it.sub || "", riwaya: it.eyebrow || "" });
-  }
+  /* audio_play_success is sent by analytics.js on this same "playing" event */
 });
 /* a live stream that stops sending data reconnects after 8 s (a fresh connection is quicker than
    waiting); a surah file gets 15 s to refill its buffer before the retry path */
@@ -3888,7 +3882,7 @@ function takeHandoff() {
   if (Number.isFinite(+h.rec) && h.rec !== null && h.rec !== "") it.rec = +h.rec;
   play(it, [it], 0);
   setTimeout(() => { if (P.cur === it && !P.want) toast("اضغط تشغيل لتكمل «" + it.title + "»"); }, 900);
-  track("listening_handoff", { from: h.from, page: location.pathname, live: !!h.live });
+  if (window.sakinaAudioWatch) window.sakinaAudioWatch(audio, { content_type: h.live ? "radio" : "audio", item_name: it.title, handoff: true, from_page: h.from || "" });
 }
 function cueDeepLink(it, queue, qi) {
   P.cur = it; P.queue = queue || [it]; P.qi = qi || 0; P.want = false;

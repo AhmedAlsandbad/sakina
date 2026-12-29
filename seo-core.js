@@ -141,7 +141,7 @@
         if (at) a.addEventListener("loadedmetadata", () => { if (a.duration > at + 10 && !a.currentTime) a.currentTime = at; }, { once: true });
       }
       set("loading"); a.play().catch(() => retry());
-      if (window.sakinaTrack) window.sakinaTrack("play", { content_type: live ? "station_page" : "surah_page", item_name: title, page: location.pathname });
+      if (window.sakinaAudioAttempt) window.sakinaAudioAttempt(a, { content_type: live ? "radio" : "reciter_surah", item_name: title });
       if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title, artist: SITE_NAME, artwork: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
     });
 
@@ -200,7 +200,7 @@
           number = n; src = base + String(n).padStart(3, "0") + ".mp3";
           // Share must follow the surah actually playing, not the page's
           // canonical (advance swaps audio in place). Hub page always exists.
-          a.dataset.sharePath = (EN ? "/en/surahs/" : "/surahs/") + SURAH_SLUGS[n - 1] + "/";
+          a.dataset.sharePath = location.pathname.replace(/[^/]+\/$/, SURAH_SLUGS[n - 1] + "/"); /* keep this reciter, not the surah hub */
           title = SURAH + (names[n] || ard(n)) + (reciterName ? BY + reciterName : "");
           next.textContent = NEXT; retries = 0; want = true;
           if (current && current !== a) { if (current.__skStop) current.__skStop(); else current.pause(); } current = a;
@@ -355,6 +355,7 @@
   const stationBtns = document.querySelectorAll("[data-play-stream]");
   if (stationBtns.length) {
     const stream = new Audio(); stream.preload = "none";
+    if (window.sakinaAudioWatch) window.sakinaAudioWatch(stream, { content_type: "radio" });
     const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
     const PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
     let current = null, hls = null, hlsLib = null, retries = 0, retryT = null, stallT = null;
@@ -386,6 +387,7 @@
       if (btn.dataset.reconnecting) delete btn.dataset.reconnecting; else retries = 0;
       if (!/\.m3u8(\?|$)/.test(btn.dataset.playStream)) stream.src = btn.dataset.playStream + (btn.dataset.playStream.includes("?") ? "&" : "?") + "t=" + Date.now();
       current = btn;
+      if (window.sakinaAudioAttempt) window.sakinaAudioAttempt(stream, { content_type: "radio", item_name: (btn.closest(".station-card")?.querySelector("b,h2,h3")?.textContent || btn.dataset.playLabel || "").trim() });
       if (!btn.dataset.playLabel) btn.dataset.playLabel = btn.getAttribute("aria-label") || "";
       btn.innerHTML = PAUSE; btn.setAttribute("aria-pressed", "true");
       if (btn.dataset.playLabel) btn.setAttribute("aria-label", btn.dataset.playLabel.replace(/^تشغيل /, "إيقاف ").replace(/^Play /, "Pause "));
@@ -430,6 +432,12 @@
     if (fileAudios.length === 1 && fileAudios[0].currentTime >= 5) {
       url.searchParams.set("t", String(Math.floor(fileAudios[0].currentTime)));
     }
+    /* Mushaf: the shared link must open the same page (canonical stays clean in <head>). */
+    if (/\/(en\/)?mushaf\/$/.test(location.pathname)) {
+      const pg = new URLSearchParams(location.search).get("page");
+      if (pg && /^\d{1,3}$/.test(pg)) url.searchParams.set("page", pg);
+    }
+    if (/^#ayah-\d+$/.test(location.hash)) url.hash = location.hash;
     return url.href;
   };
   const copyText = async text => {
@@ -550,6 +558,7 @@
     if (!h || !/^https:\/\//.test(h.src || "") || Date.now() - (+h.at || 0) > 90e3 || h.from === location.pathname) return;
     hoInfo = h;
     ho = new Audio(); ho.preload = "auto";
+    if (window.sakinaAudioWatch) window.sakinaAudioWatch(ho, { content_type: h.live ? "radio" : "audio", item_name: h.title || "", handoff: true, from_page: h.from || "" });
     const bar = document.createElement("div");
     bar.className = "handoff"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", L("متابعة الاستماع", "Continue listening"));
     bar.innerHTML = `<button class="ho-btn" type="button">${IC.play}</button><span class="ho-copy"><small>${L("تابع الاستماع", "Continue listening")}</small><b></b></span><a class="ho-back" href="">${L("الصفحة", "Page")}</a><button class="ho-x" type="button" aria-label="${L("إغلاق", "Close")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
@@ -583,7 +592,6 @@
     paint("idle");
     if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title: h.title || SITE_NAME, artist: SITE_NAME, artwork: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
     go().catch(() => paint("idle"));
-    if (window.sakinaTrack) window.sakinaTrack("listening_handoff", { from: h.from, page: location.pathname, live: !!h.live });
   })();
 
   (function adhkarCounter() {
@@ -1260,7 +1268,7 @@
     var foot = document.querySelector("body > footer, footer"); if (!foot || document.getElementById("reportMistake")) return;
     /* row 88: its own small landmark, so screen readers reach it like the page's other parts */
     var p = document.createElement("aside"); p.id = "reportMistake"; p.className = "report-mistake"; p.setAttribute("aria-label", EN ? "Report a mistake" : "الإبلاغ عن خطأ");
-    var a = document.createElement("a"); a.href = (EN ? "/en/contact/" : "/contact/") + "?page=" + encodeURIComponent(path + location.hash);
+    var a = document.createElement("a"); a.href = (EN ? "/en/contact/" : "/contact/") + "?page=" + encodeURIComponent(path + location.search + location.hash);
     a.textContent = EN ? "Report a mistake on this page" : "أبلغ عن خطأ في هذه الصفحة";
     p.appendChild(a); foot.parentNode.insertBefore(p, foot); return;
   }
@@ -1268,7 +1276,18 @@
   if (!page || !/^\/[^\s<>"']*$/.test(page) || page.indexOf("//") === 0) return;
   var main = document.querySelector("main h1"); if (!main) return;
   var url = "https://sakinaquran.net" + page;
-  var msg = (EN ? "Note about Sakina Quran\nPage: " : "ملاحظة على سكينة قرآن\nالصفحة: ") + url + (EN ? "\nWhat is wrong: " : "\nالخطأ: ");
+  /* Context derived from the address itself (mushaf page, surah, ayah, reciter, station):
+     nothing is sent anywhere until the visitor copies and sends the text themselves. */
+  var ctx = [], pm = page.match(/^\/(?:en\/)?mushaf\/?(?:\?page=(\d{1,3}))?/), sm = page.match(/^\/(?:en\/)?surahs\/([a-z-]+)\//),
+      rm = page.match(/^\/(?:en\/)?reciters\/([a-z0-9-]+)\/([a-z-]+)\//), stm = page.match(/^\/(?:en\/)?radio\/([a-z-]+)\//),
+      am = page.match(/#ayah-(\d+)$/);
+  if (pm && pm[1]) ctx.push((EN ? "Mushaf page: " : "صفحة المصحف: ") + pm[1]);
+  if (rm) { ctx.push((EN ? "Reciter: " : "القارئ: ") + rm[1]); ctx.push((EN ? "Surah: " : "السورة: ") + rm[2]); }
+  else if (sm) ctx.push((EN ? "Surah: " : "السورة: ") + sm[1]);
+  if (stm) ctx.push((EN ? "Station: " : "الإذاعة: ") + stm[1]);
+  if (am) ctx.push((EN ? "Ayah: " : "الآية: ") + am[1]);
+  var msg = (EN ? "Note about Sakina Quran\nPage: " : "ملاحظة على سكينة قرآن\nالصفحة: ") + url +
+    (ctx.length ? "\n" + ctx.join("\n") : "") + (EN ? "\nWhat is wrong: " : "\nالخطأ: ");
   var box = document.createElement("div"); box.className = "report-box"; box.setAttribute("role", "region");
   box.setAttribute("aria-label", EN ? "Your report" : "بلاغك");
   var t = document.createElement("p"); t.textContent = EN ? "Copy this text, add what you noticed, and send it through any account below." : "انسخ هذا النص وأضف ما لاحظته، ثم أرسله عبر أي حساب من الحسابات بالأسفل.";
