@@ -1,0 +1,1398 @@
+{
+ "lighthouse": {
+  "live /": {
+   "median": {
+    "score": 73,
+    "fcp": 1753,
+    "lcp": 2508,
+    "tbt": 912,
+    "si": 5022,
+    "ttfb": 214
+   },
+   "detail": {
+    "lcp_el": "<h2 class=\"scene-title\">",
+    "phases": [
+     [
+      "TTFB",
+      697
+     ],
+     [
+      "Load Delay",
+      0
+     ],
+     [
+      "Load Time",
+      0
+     ],
+     [
+      "Render Delay",
+      1812
+     ]
+    ],
+    "blocking": [],
+    "scripts": [
+     [
+      "",
+      5969
+     ],
+     [
+      "scene-alive.js?v=cf0b57a4",
+      1010
+     ],
+     [
+      "motion.js?v=53e37f48",
+      985
+     ],
+     [
+      "app-core.js?v=b15ed72f",
+      605
+     ],
+     [
+      "Unattributable",
+      490
+     ],
+     [
+      "home-hub.js?v=44f533b3",
+      409
+     ],
+     [
+      "ui-refresh.js?v=755e56c1",
+      399
+     ],
+     [
+      "js?id=G-5VX3Y4M3FV",
+      261
+     ]
+    ],
+    "fonts": [
+     "readex-pro-400-arabic.woff2?v=60d93182",
+     "reem-kufi-600-arabic.woff2?v=71b89239",
+     "aref-ruqaa-700-arabic-subset.woff2?v=e5b",
+     "amiri-400-arabic.woff2?v=15422c5f",
+     "readex-pro-400-latin.woff2?v=9fff99a7",
+     "amiri-700-arabic.woff2?v=d27b5393",
+     "amiri-quran-400-latin.woff2?v=1a014fa9",
+     "amiri-700-latin.woff2?v=e87708a1",
+     "amiri-400-latin.woff2?v=277a4d94",
+     "sakina-digits-700.woff2?v=c53f8ea9",
+     "sakina-digits-400.woff2?v=c59d20f3",
+     "amiri-quran-400-arabic.woff2?v=9b208435"
+    ],
+    "bytes": {
+     "total": [
+      72,
+      1602
+     ],
+     "script": [
+      20,
+      467
+     ],
+     "font": [
+      12,
+      350
+     ],
+     "other": [
+      19,
+      349
+     ],
+     "image": [
+      17,
+      222
+     ],
+     "stylesheet": [
+      3,
+      163
+     ],
+     "document": [
+      1,
+      50
+     ],
+     "media": [
+      0,
+      0
+     ],
+     "third-party": [
+      13,
+      209
+     ]
+    }
+   }
+  },
+  "live /quran/": {
+   "median": {
+    "score": 97,
+    "fcp": 1738,
+    "lcp": 2488,
+    "tbt": 44,
+    "si": 1738,
+    "ttfb": 78
+   },
+   "detail": {
+    "lcp_el": "<p>",
+    "phases": [
+     [
+      "TTFB",
+      688
+     ],
+     [
+      "Load Delay",
+      0
+     ],
+     [
+      "Load Time",
+      0
+     ],
+     [
+      "Render Delay",
+      1800
+     ]
+    ],
+    "blocking": [
+     [
+      "seo.bundle.css?v=3ee9f74a",
+      300
+     ],
+     [
+      "ui-part2.css?v=32155344",
+      600
+     ]
+    ],
+    "scripts": [
+     [
+      "",
+      442
+     ],
+     [
+      "Unattributable",
+      349
+     ],
+     [
+      "js?id=G-5VX3Y4M3FV",
+      204
+     ]
+    ],
+    "fonts": [
+     "readex-pro-400-arabic.woff2?v=60d93182",
+     "reem-kufi-600-arabic.woff2?v=71b89239",
+     "amiri-700-arabic.woff2?v=d27b5393",
+     "amiri-700-latin.woff2?v=e87708a1",
+     "sakina-digits-400.woff2?v=c59d20f3"
+    ],
+    "bytes": {
+     "total": [
+      23,
+      559
+     ],
+     "script": [
+      9,
+      254
+     ],
+     "stylesheet": [
+      2,
+      154
+     ],
+     "font": [
+      5,
+      134
+     ],
+     "document": [
+      1,
+      9
+     ],
+     "other": [
+      5,
+      6
+     ],
+     "image": [
+      1,
+      3
+     ],
+     "media": [
+      0,
+      0
+     ],
+     "third-party": [
+      2,
+      182
+     ]
+    }
+   }
+  },
+  "live /surahs/al-kahf/": {
+   "median": {
+    "score": 86,
+    "fcp": 1942,
+    "lcp": 2958,
+    "tbt": 310,
+    "si": 1942,
+    "ttfb": 102
+   },
+   "detail": {
+    "lcp_el": "<p>",
+    "phases": [
+     [
+      "TTFB",
+      677
+     ],
+     [
+      "Load Delay",
+      0
+     ],
+     [
+      "Load Time",
+      0
+     ],
+     [
+      "Render Delay",
+      2281
+     ]
+    ],
+    "blocking": [
+     [
+      "ui-part2.css?v=32155344",
+      626
+     ],
+     [
+      "seo.bundle.css?v=3ee9f74a",
+      313
+     ]
+    ],
+    "scripts": [
+     [
+      "",
+      1359
+     ],
+     [
+      "surah-listen.js?v=f0d7e777",
+      629
+     ],
+     [
+      "Unattributable",
+      240
+     ],
+     [
+      "js?id=G-5VX3Y4M3FV",
+      233
+     ],
+     [
+      "seo-core.js?v=df3894d8",
+      128
+     ]
+    ],
+    "fonts": [
+     "readex-pro-400-arabic.woff2?v=60d93182",
+     "reem-kufi-600-arabic.woff2?v=71b89239",
+     "amiri-700-arabic.woff2?v=d27b5393",
+     "sakina-digits-700.woff2?v=c53f8ea9",
+     "sakina-digits-400.woff2?v=c59d20f3",
+     "amiri-quran-400-arabic.woff2?v=9b208435",
+     "amiri-quran-400-latin.woff2?v=1a014fa9",
+     "amiri-700-latin.woff2?v=e87708a1",
+     "amiri-400-arabic.woff2?v=15422c5f",
+     "amiri-400-latin.woff2?v=277a4d94"
+    ],
+    "bytes": {
+     "total": [
+      29,
+      738
+     ],
+     "font": [
+      10,
+      291
+     ],
+     "script": [
+      10,
+      264
+     ],
+     "stylesheet": [
+      2,
+      154
+     ],
+     "document": [
+      1,
+      20
+     ],
+     "other": [
+      5,
+      6
+     ],
+     "image": [
+      1,
+      3
+     ],
+     "media": [
+      0,
+      0
+     ],
+     "third-party": [
+      2,
+      182
+     ]
+    }
+   }
+  },
+  "live /adhkar/": {
+   "median": {
+    "score": 93,
+    "fcp": 2009,
+    "lcp": 2940,
+    "tbt": 67,
+    "si": 2009,
+    "ttfb": 13
+   },
+   "detail": {
+    "lcp_el": "<h1>",
+    "phases": [
+     [
+      "TTFB",
+      602
+     ],
+     [
+      "Load Delay",
+      0
+     ],
+     [
+      "Load Time",
+      0
+     ],
+     [
+      "Render Delay",
+      2338
+     ]
+    ],
+    "blocking": [
+     [
+      "seo.bundle.css?v=3ee9f74a",
+      155
+     ]
+    ],
+    "scripts": [
+     [
+      "",
+      1232
+     ],
+     [
+      "js?id=G-5VX3Y4M3FV",
+      221
+     ],
+     [
+      "Unattributable",
+      210
+     ],
+     [
+      "seo-core.js?v=df3894d8",
+      148
+     ]
+    ],
+    "fonts": [
+     "readex-pro-400-arabic.woff2?v=60d93182",
+     "reem-kufi-600-arabic.woff2?v=71b89239",
+     "amiri-700-arabic.woff2?v=d27b5393",
+     "amiri-700-latin.woff2?v=e87708a1",
+     "amiri-400-latin.woff2?v=277a4d94",
+     "amiri-400-arabic.woff2?v=15422c5f"
+    ],
+    "bytes": {
+     "total": [
+      24,
+      656
+     ],
+     "script": [
+      9,
+      254
+     ],
+     "font": [
+      6,
+      231
+     ],
+     "stylesheet": [
+      2,
+      154
+     ],
+     "document": [
+      1,
+      9
+     ],
+     "other": [
+      5,
+      6
+     ],
+     "image": [
+      1,
+      3
+     ],
+     "media": [
+      0,
+      0
+     ],
+     "third-party": [
+      2,
+      182
+     ]
+    }
+   }
+  },
+  "live /radio/": {
+   "median": {
+    "score": 94,
+    "fcp": 1850,
+    "lcp": 2844,
+    "tbt": 50,
+    "si": 1850,
+    "ttfb": 149
+   },
+   "detail": {
+    "lcp_el": "<p>",
+    "phases": [
+     [
+      "TTFB",
+      669
+     ],
+     [
+      "Load Delay",
+      0
+     ],
+     [
+      "Load Time",
+      0
+     ],
+     [
+      "Render Delay",
+      2175
+     ]
+    ],
+    "blocking": [
+     [
+      "seo.bundle.css?v=3ee9f74a",
+      300
+     ],
+     [
+      "ui-part2.css?v=32155344",
+      600
+     ]
+    ],
+    "scripts": [
+     [
+      "",
+      571
+     ],
+     [
+      "js?id=G-5VX3Y4M3FV",
+      238
+     ],
+     [
+      "Unattributable",
+      172
+     ],
+     [
+      "seo-core.js?v=df3894d8",
+      55
+     ]
+    ],
+    "fonts": [
+     "readex-pro-400-arabic.woff2?v=60d93182",
+     "reem-kufi-600-arabic.woff2?v=71b89239",
+     "amiri-700-arabic.woff2?v=d27b5393",
+     "amiri-700-latin.woff2?v=e87708a1",
+     "amiri-400-latin.woff2?v=277a4d94"
+    ],
+    "bytes": {
+     "total": [
+      23,
+      571
+     ],
+     "script": [
+      9,
+      254
+     ],
+     "stylesheet": [
+      2,
+      154
+     ],
+     "font": [
+      5,
+      146
+     ],
+     "document": [
+      1,
+      8
+     ],
+     "other": [
+      5,
+      6
+     ],
+     "image": [
+      1,
+      3
+     ],
+     "media": [
+      0,
+      0
+     ],
+     "third-party": [
+      2,
+      182
+     ]
+    }
+   }
+  },
+  "build /": {
+   "median": {
+    "score": 77,
+    "fcp": 2405,
+    "lcp": 3380,
+    "tbt": 450,
+    "si": 3541,
+    "ttfb": 5
+   },
+   "detail": {
+    "lcp_el": "<h2 class=\"scene-title\">",
+    "phases": [
+     [
+      "TTFB",
+      452
+     ],
+     [
+      "Load Delay",
+      0
+     ],
+     [
+      "Load Time",
+      0
+     ],
+     [
+      "Render Delay",
+      2927
+     ]
+    ],
+    "blocking": [],
+    "scripts": [
+     [
+      "",
+      5134
+     ],
+     [
+      "scene-alive.js?v=cf0b57a4",
+      1055
+     ],
+     [
+      "app-core.js?v=f2fb5038",
+      1018
+     ],
+     [
+      "motion.js?v=53e37f48",
+      599
+     ],
+     [
+      "Unattributable",
+      588
+     ],
+     [
+      "home-hub.js?v=44f533b3",
+      373
+     ],
+     [
+      "ui-refresh.js?v=4e613b26",
+      339
+     ]
+    ],
+    "fonts": [
+     "readex-pro-400-arabic.woff2?v=60d93182",
+     "reem-kufi-600-arabic.woff2?v=71b89239",
+     "aref-ruqaa-700-arabic-subset.woff2?v=e5b",
+     "amiri-400-arabic.woff2?v=15422c5f",
+     "readex-pro-400-latin.woff2?v=9fff99a7",
+     "amiri-700-arabic.woff2?v=d27b5393",
+     "amiri-quran-400-latin.woff2?v=1a014fa9",
+     "amiri-700-latin.woff2?v=e87708a1",
+     "amiri-400-latin.woff2?v=277a4d94",
+     "sakina-digits-700.woff2?v=c53f8ea9",
+     "sakina-digits-400.woff2?v=c59d20f3",
+     "amiri-quran-400-arabic.woff2?v=9b208435"
+    ],
+    "bytes": {
+     "total": [
+      71,
+      1020
+     ],
+     "font": [
+      12,
+      305
+     ],
+     "script": [
+      20,
+      249
+     ],
+     "image": [
+      17,
+      222
+     ],
+     "stylesheet": [
+      3,
+      154
+     ],
+     "document": [
+      1,
+      49
+     ],
+     "other": [
+      18,
+      41
+     ],
+     "media": [
+      0,
+      0
+     ],
+     "third-party": [
+      11,
+      26
+     ]
+    }
+   }
+  },
+  "build /quran/": {
+   "median": {
+    "score": 94,
+    "fcp": 1953,
+    "lcp": 2853,
+    "tbt": 0,
+    "si": 1953,
+    "ttfb": 1
+   },
+   "detail": {
+    "lcp_el": "<p>",
+    "phases": [
+     [
+      "TTFB",
+      452
+     ],
+     [
+      "Load Delay",
+      0
+     ],
+     [
+      "Load Time",
+      0
+     ],
+     [
+      "Render Delay",
+      2402
+     ]
+    ],
+    "blocking": [
+     [
+      "ui-part2.css?v=0bfcdf8a",
+      1352
+     ],
+     [
+      "seo.bundle.css?v=3ee9f74a",
+      452
+     ]
+    ],
+    "scripts": [
+     [
+      "",
+      456
+     ],
+     [
+      "Unattributable",
+      291
+     ]
+    ],
+    "fonts": [
+     "readex-pro-400-arabic.woff2?v=60d93182",
+     "reem-kufi-600-arabic.woff2?v=71b89239",
+     "amiri-700-arabic.woff2?v=d27b5393",
+     "amiri-700-latin.woff2?v=e87708a1",
+     "sakina-digits-400.woff2?v=c59d20f3"
+    ],
+    "bytes": {
+     "total": [
+      21,
+      370
+     ],
+     "stylesheet": [
+      2,
+      149
+     ],
+     "font": [
+      5,
+      134
+     ],
+     "script": [
+      8,
+      71
+     ],
+     "document": [
+      1,
+      9
+     ],
+     "other": [
+      4,
+      5
+     ],
+     "image": [
+      1,
+      3
+     ],
+     "media": [
+      0,
+      0
+     ],
+     "third-party": [
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "build /surahs/al-kahf/": {
+   "median": {
+    "score": 85,
+    "fcp": 2554,
+    "lcp": 3379,
+    "tbt": 193,
+    "si": 2554,
+    "ttfb": 3
+   },
+   "detail": {
+    "lcp_el": "<p>",
+    "phases": [
+     [
+      "TTFB",
+      452
+     ],
+     [
+      "Load Delay",
+      0
+     ],
+     [
+      "Load Time",
+      0
+     ],
+     [
+      "Render Delay",
+      2927
+     ]
+    ],
+    "blocking": [
+     [
+      "ui-part2.css?v=0bfcdf8a",
+      1802
+     ],
+     [
+      "seo.bundle.css?v=3ee9f74a",
+      602
+     ]
+    ],
+    "scripts": [
+     [
+      "",
+      1203
+     ],
+     [
+      "surah-listen.js?v=f0d7e777",
+      662
+     ],
+     [
+      "Unattributable",
+      346
+     ],
+     [
+      "seo-core.js?v=015e1b93",
+      129
+     ]
+    ],
+    "fonts": [
+     "readex-pro-400-arabic.woff2?v=60d93182",
+     "reem-kufi-600-arabic.woff2?v=71b89239",
+     "amiri-700-arabic.woff2?v=d27b5393",
+     "sakina-digits-700.woff2?v=c53f8ea9",
+     "sakina-digits-400.woff2?v=c59d20f3",
+     "amiri-quran-400-arabic.woff2?v=9b208435",
+     "amiri-quran-400-latin.woff2?v=1a014fa9",
+     "amiri-700-latin.woff2?v=e87708a1",
+     "amiri-400-latin.woff2?v=277a4d94",
+     "amiri-400-arabic.woff2?v=15422c5f"
+    ],
+    "bytes": {
+     "total": [
+      27,
+      548
+     ],
+     "font": [
+      10,
+      290
+     ],
+     "stylesheet": [
+      2,
+      149
+     ],
+     "script": [
+      9,
+      81
+     ],
+     "document": [
+      1,
+      20
+     ],
+     "other": [
+      4,
+      5
+     ],
+     "image": [
+      1,
+      3
+     ],
+     "media": [
+      0,
+      0
+     ],
+     "third-party": [
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "build /adhkar/": {
+   "median": {
+    "score": 90,
+    "fcp": 2104,
+    "lcp": 3309,
+    "tbt": 12,
+    "si": 2104,
+    "ttfb": 2
+   },
+   "detail": {
+    "lcp_el": "<h1>",
+    "phases": [
+     [
+      "TTFB",
+      452
+     ],
+     [
+      "Load Delay",
+      0
+     ],
+     [
+      "Load Time",
+      0
+     ],
+     [
+      "Render Delay",
+      2857
+     ]
+    ],
+    "blocking": [
+     [
+      "seo.bundle.css?v=3ee9f74a",
+      752
+     ]
+    ],
+    "scripts": [
+     [
+      "",
+      1357
+     ],
+     [
+      "Unattributable",
+      173
+     ],
+     [
+      "seo-core.js?v=015e1b93",
+      144
+     ]
+    ],
+    "fonts": [
+     "readex-pro-400-arabic.woff2?v=60d93182",
+     "reem-kufi-600-arabic.woff2?v=71b89239",
+     "amiri-700-arabic.woff2?v=d27b5393",
+     "amiri-700-latin.woff2?v=e87708a1",
+     "amiri-400-latin.woff2?v=277a4d94",
+     "amiri-400-arabic.woff2?v=15422c5f"
+    ],
+    "bytes": {
+     "total": [
+      22,
+      467
+     ],
+     "font": [
+      6,
+      231
+     ],
+     "stylesheet": [
+      2,
+      149
+     ],
+     "script": [
+      8,
+      71
+     ],
+     "document": [
+      1,
+      9
+     ],
+     "other": [
+      4,
+      5
+     ],
+     "image": [
+      1,
+      3
+     ],
+     "media": [
+      0,
+      0
+     ],
+     "third-party": [
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "build /radio/": {
+   "median": {
+    "score": 93,
+    "fcp": 1953,
+    "lcp": 3003,
+    "tbt": 0,
+    "si": 1953,
+    "ttfb": 1
+   },
+   "detail": {
+    "lcp_el": "<p>",
+    "phases": [
+     [
+      "TTFB",
+      451
+     ],
+     [
+      "Load Delay",
+      0
+     ],
+     [
+      "Load Time",
+      0
+     ],
+     [
+      "Render Delay",
+      2551
+     ]
+    ],
+    "blocking": [
+     [
+      "ui-part2.css?v=0bfcdf8a",
+      1351
+     ],
+     [
+      "seo.bundle.css?v=3ee9f74a",
+      601
+     ]
+    ],
+    "scripts": [
+     [
+      "",
+      565
+     ],
+     [
+      "Unattributable",
+      237
+     ],
+     [
+      "seo-core.js?v=015e1b93",
+      55
+     ]
+    ],
+    "fonts": [
+     "readex-pro-400-arabic.woff2?v=60d93182",
+     "reem-kufi-600-arabic.woff2?v=71b89239",
+     "amiri-700-arabic.woff2?v=d27b5393",
+     "amiri-700-latin.woff2?v=e87708a1",
+     "amiri-400-latin.woff2?v=277a4d94"
+    ],
+    "bytes": {
+     "total": [
+      21,
+      382
+     ],
+     "stylesheet": [
+      2,
+      149
+     ],
+     "font": [
+      5,
+      146
+     ],
+     "script": [
+      8,
+      71
+     ],
+     "document": [
+      1,
+      8
+     ],
+     "other": [
+      4,
+      5
+     ],
+     "image": [
+      1,
+      3
+     ],
+     "media": [
+      0,
+      0
+     ],
+     "third-party": [
+      0,
+      0
+     ]
+    }
+   }
+  }
+ },
+ "visits": {
+  "live /": [
+   {
+    "first": {
+     "fcp": 620,
+     "lcp": 620,
+     "load": 6464,
+     "net_requests": 46,
+     "net_kb": 932
+    },
+    "return": {
+     "fcp": 356,
+     "lcp": 440,
+     "load": 2587,
+     "net_requests": 5,
+     "net_kb": 186
+    }
+   },
+   {
+    "first": {
+     "fcp": 576,
+     "lcp": 576,
+     "load": 6518,
+     "net_requests": 46,
+     "net_kb": 931
+    },
+    "return": {
+     "fcp": 352,
+     "lcp": 420,
+     "load": 2889,
+     "net_requests": 5,
+     "net_kb": 186
+    }
+   }
+  ],
+  "live /quran/": [
+   {
+    "first": {
+     "fcp": 2036,
+     "lcp": 2036,
+     "load": 3681,
+     "net_requests": 20,
+     "net_kb": 552
+    },
+    "return": {
+     "fcp": 292,
+     "lcp": 292,
+     "load": 297,
+     "net_requests": 2,
+     "net_kb": 183
+    }
+   },
+   {
+    "first": {
+     "fcp": 2012,
+     "lcp": 2012,
+     "load": 3692,
+     "net_requests": 20,
+     "net_kb": 552
+    },
+    "return": {
+     "fcp": 248,
+     "lcp": 248,
+     "load": 243,
+     "net_requests": 2,
+     "net_kb": 183
+    }
+   }
+  ],
+  "live /surahs/al-kahf/": [
+   {
+    "first": {
+     "fcp": 2112,
+     "lcp": 2112,
+     "load": 4727,
+     "net_requests": 26,
+     "net_kb": 729
+    },
+    "return": {
+     "fcp": 348,
+     "lcp": 348,
+     "load": 532,
+     "net_requests": 2,
+     "net_kb": 183
+    }
+   },
+   {
+    "first": {
+     "fcp": 2132,
+     "lcp": 2132,
+     "load": 4756,
+     "net_requests": 26,
+     "net_kb": 729
+    },
+    "return": {
+     "fcp": 364,
+     "lcp": 364,
+     "load": 569,
+     "net_requests": 2,
+     "net_kb": 183
+    }
+   }
+  ],
+  "live /adhkar/": [
+   {
+    "first": {
+     "fcp": 856,
+     "lcp": 856,
+     "load": 4051,
+     "net_requests": 20,
+     "net_kb": 646
+    },
+    "return": {
+     "fcp": 240,
+     "lcp": 240,
+     "load": 242,
+     "net_requests": 2,
+     "net_kb": 183
+    }
+   },
+   {
+    "first": {
+     "fcp": 840,
+     "lcp": 840,
+     "load": 4066,
+     "net_requests": 20,
+     "net_kb": 646
+    },
+    "return": {
+     "fcp": 248,
+     "lcp": 248,
+     "load": 246,
+     "net_requests": 2,
+     "net_kb": 183
+    }
+   }
+  ],
+  "live /radio/": [
+   {
+    "first": {
+     "fcp": 2068,
+     "lcp": 2068,
+     "load": 3812,
+     "net_requests": 20,
+     "net_kb": 563
+    },
+    "return": {
+     "fcp": 260,
+     "lcp": 260,
+     "load": 267,
+     "net_requests": 2,
+     "net_kb": 183
+    }
+   },
+   {
+    "first": {
+     "fcp": 2032,
+     "lcp": 2032,
+     "load": 3755,
+     "net_requests": 20,
+     "net_kb": 563
+    },
+    "return": {
+     "fcp": 236,
+     "lcp": 236,
+     "load": 241,
+     "net_requests": 2,
+     "net_kb": 183
+    }
+   }
+  ],
+  "build /": [
+   {
+    "first": {
+     "fcp": 488,
+     "lcp": 488,
+     "load": 5350,
+     "net_requests": 42,
+     "net_kb": 741
+    },
+    "return": {
+     "fcp": 296,
+     "lcp": 368,
+     "load": 2752,
+     "net_requests": 1,
+     "net_kb": 3
+    }
+   },
+   {
+    "first": {
+     "fcp": 520,
+     "lcp": 520,
+     "load": 5759,
+     "net_requests": 43,
+     "net_kb": 785
+    },
+    "return": {
+     "fcp": 312,
+     "lcp": 376,
+     "load": 2660,
+     "net_requests": 1,
+     "net_kb": 3
+    }
+   }
+  ],
+  "build /quran/": [
+   {
+    "first": {
+     "fcp": 1936,
+     "lcp": 1936,
+     "load": 2889,
+     "net_requests": 18,
+     "net_kb": 365
+    },
+    "return": {
+     "fcp": 188,
+     "lcp": 188,
+     "load": 189,
+     "net_requests": 0,
+     "net_kb": 0
+    }
+   },
+   {
+    "first": {
+     "fcp": 1940,
+     "lcp": 1940,
+     "load": 2891,
+     "net_requests": 18,
+     "net_kb": 365
+    },
+    "return": {
+     "fcp": 208,
+     "lcp": 208,
+     "load": 205,
+     "net_requests": 0,
+     "net_kb": 0
+    }
+   }
+  ],
+  "build /surahs/al-kahf/": [
+   {
+    "first": {
+     "fcp": 2000,
+     "lcp": 2000,
+     "load": 4205,
+     "net_requests": 24,
+     "net_kb": 542
+    },
+    "return": {
+     "fcp": 316,
+     "lcp": 316,
+     "load": 529,
+     "net_requests": 0,
+     "net_kb": 0
+    }
+   },
+   {
+    "first": {
+     "fcp": 2044,
+     "lcp": 2044,
+     "load": 3904,
+     "net_requests": 24,
+     "net_kb": 542
+    },
+    "return": {
+     "fcp": 284,
+     "lcp": 284,
+     "load": 509,
+     "net_requests": 0,
+     "net_kb": 0
+    }
+   }
+  ],
+  "build /adhkar/": [
+   {
+    "first": {
+     "fcp": 824,
+     "lcp": 824,
+     "load": 2916,
+     "net_requests": 18,
+     "net_kb": 460
+    },
+    "return": {
+     "fcp": 200,
+     "lcp": 200,
+     "load": 254,
+     "net_requests": 0,
+     "net_kb": 0
+    }
+   },
+   {
+    "first": {
+     "fcp": 812,
+     "lcp": 812,
+     "load": 2898,
+     "net_requests": 18,
+     "net_kb": 460
+    },
+    "return": {
+     "fcp": 212,
+     "lcp": 212,
+     "load": 215,
+     "net_requests": 0,
+     "net_kb": 0
+    }
+   }
+  ],
+  "build /radio/": [
+   {
+    "first": {
+     "fcp": 1964,
+     "lcp": 1964,
+     "load": 2979,
+     "net_requests": 18,
+     "net_kb": 377
+    },
+    "return": {
+     "fcp": 224,
+     "lcp": 224,
+     "load": 231,
+     "net_requests": 0,
+     "net_kb": 0
+    }
+   },
+   {
+    "first": {
+     "fcp": 1980,
+     "lcp": 1980,
+     "load": 3001,
+     "net_requests": 18,
+     "net_kb": 377
+    },
+    "return": {
+     "fcp": 236,
+     "lcp": 236,
+     "load": 249,
+     "net_requests": 0,
+     "net_kb": 0
+    }
+   }
+  ]
+ }
+}
