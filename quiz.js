@@ -133,7 +133,9 @@
   function touchDay() {
     var t = today();
     if (state.day !== t) { state.day = t; state.dayCount = 0; }
-    if (state.lastDay !== t) {
+    /* the weekly wird writes the same streak; compare by day number so
+       2027-1-2 and 2027-01-02 are one day (it used to reset to 1) */
+    if (dayNum(state.lastDay) !== dayNum(t)) {
       state.streak = dayNum(state.lastDay) === dayNum(t) - 1 ? state.streak + 1 : 1;
       state.best = Math.max(state.best, state.streak);
       state.lastDay = t;
@@ -468,7 +470,8 @@
   }
 
   function start(prefs) {
-    touchDay();
+    /* the day counts once a question is answered, not on opening (a failed
+       load or an empty session used to keep the streak alive) */
     var bounds = boundsFor(prefs.scope, prefs);
     // Due mistakes inside the chosen scope come first (up to 3), as before;
     // not-yet-due mistakes stay on their schedule.
@@ -480,7 +483,6 @@
     nextQuestion();
   }
   function startReview() {
-    touchDay();
     var queue = dueMistakes().slice(0, 20);
     if (!queue.length) { renderHome(); return; }
     session = { scope: "all", mode: "mixed", bounds: boundsFor("all", state.prefs),
@@ -548,6 +550,7 @@
       if (state.mistakes.length > 100) state.mistakes = state.mistakes.slice(-100);
       srsLine = T.backTomorrow;
     }
+    touchDay();
     state.dayCount++;
     save();
     var fb = root.querySelector(".quiz-feedback");
