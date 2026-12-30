@@ -5562,3 +5562,8 @@ html[data-theme="light"] body footer .credit .by{color:var(--ink)}
 /* Keyboard focus shows on any ground, also on the sky in Paper: a gold ring with a thin band of the page colour
    inside it, so the ring is seen on the night sky and on paper alike (was 1.1 to 2.6:1 on the sky). */
 html body :focus-visible:not(input):not(textarea):not(select){outline-width:2px;outline-style:solid;outline-offset:2px;box-shadow:0 0 0 2px var(--night)}
+/* Row 136 (his Dec 30 note «الخط في بتقي علي الصلاه»): the whole time-left line in one face. The prayer stays in gold
+   Aref Ruqaa as the headline; «بعد» and the time left now take the same Ruqaa, cream, a step smaller, Arabic digits */
+html:not([lang="en"]) body .scene #scNextTx .in,html:not([lang="en"]) body .scene #scNextTx .left{font-family:"Aref Ruqaa",var(--f-body)!important;font-weight:700!important;font-size:clamp(1.1875rem,5.4vw,1.375rem)!important;line-height:1.15;letter-spacing:0;font-variant-numeric:normal}
+html:not([lang="en"]) body .scene #scNextTx .in{color:rgba(255,248,236,.86)!important}
+html:not([lang="en"]) body .scene #scNextTx .left{color:#fff8ec}
