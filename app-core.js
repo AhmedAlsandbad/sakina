@@ -2100,7 +2100,7 @@ const rwKey = name => name.split(" - ")[0].replace(/^برواية\s+/, "").repla
 /* Type is everything after the first " - " (e.g. "القصر - المصحف المعلم",
    "تسجيل عام 1387 هـ - 1967م"); taking only segment [1] truncated those. */
 const mType = name => name.split(" - ").slice(1).join(" - ").trim();
-INIT.quran = async () => {
+INIT.quran = async (retryCatalog = false) => {
   const url = new URL(location.href);
   const openReading = url.searchParams.get("quran") === "read";
   if (openReading) {
@@ -2109,10 +2109,20 @@ INIT.quran = async () => {
   }
   if (openReading || store.get("quranMode", "listen") === "read") $("#qRead").click();
   try {
-    const [r, s] = await Promise.all([getJSON(API + "reciters?language=ar", "c:reciters", 24), Promise.resolve(null)]);
-    /* Dec 27 (row 64): the site's own 114 names stay; the source's list (with «الإنفطار» and a shadda on «الدّخان») is not used */
-    void s;
-    RECITERS = r.reciters.map(x => ({ id: x.id, name: x.name.trim(), n: norm(x.name),
+    // The bundled Hafs catalogue remains usable if the external directory is unavailable.
+    const remote = await getJSON(API + "reciters?language=ar", "c:reciters", 24).catch(() => null);
+    const rows = Array.isArray(remote?.reciters) ? remote.reciters : [];
+    $("#catalogRetry")?.remove();
+    if (!rows.length) {
+      const retry = document.createElement("button");
+      retry.id = "catalogRetry";
+      retry.className = "link-btn";
+      retry.type = "button";
+      retry.textContent = "بعض القرّاء غير متاحين حاليًا. إعادة تحميل القائمة";
+      retry.onclick = () => { retry.disabled = true; INIT.quran(true); };
+      $("#qPick").prepend(retry);
+    }
+    RECITERS = rows.map(x => ({ id: x.id, name: x.name.trim(), n: norm(x.name),
       moshaf: x.moshaf.filter(isHafsMoshaf).map(m => ({ id: m.id, rewaya_id: m.rewaya_id, rw: rwKey(m.name), type: mType(m.name), server: m.server, list: m.surah_list.split(",").map(Number) })) }))
       .filter(x => x.moshaf.length).concat(CUSTOM_RECITERS.filter(x => x.moshaf.every(isHafsMoshaf)).map(x => ({ ...x, n: norm(x.name) })))
       .sort((a, b) => sortKey(a.name).localeCompare(sortKey(b.name), "ar"));
@@ -2121,10 +2131,11 @@ INIT.quran = async () => {
       r.name = (NAME_FIX[r.name.replace(/\s+/g, " ").trim()] || r.name).replace(/\s+/g, " "); const t = tight(r.name); if (!REC_PHOTOS[r.id] && PHOTO_BY_NAME[t]) REC_PHOTOS[r.id] = PHOTO_BY_NAME[t]; r.fam = FAMOUS.findIndex(f => f.every(w => norm(r.name).split(" ").includes(norm(w)))); r.letter = sortKey(r.name)[0] || ""; });
     $("#recCount").textContent = ard(RECITERS.length) + " قارئ";
     /* row 67: the intro counts the library itself */
-    { const qi = document.querySelector("#v-quran .q-intro"); if (qi && RECITERS.length) qi.innerHTML = qi.innerHTML.replace(/أكثر من [٠-٩]+ قارئًا/, ard(RECITERS.length) + " قارئًا"); }
+    { const qi = document.querySelector("#v-quran .q-intro"); if (qi && RECITERS.length) qi.innerHTML = qi.innerHTML.replace(/(?:أكثر من )?[٠-٩]+ قارئًا/, ard(RECITERS.length) + " قارئًا"); }
     $("#recSearch").placeholder = "ابحث عن قارئ أو سورة…";
     renderShelf(); renderSurahShelf(); renderRecs(); listifyRails();
     linksReady = false; ensureRecRadioLinks();
+    if (retryCatalog) return; // Keep the current search instead of reopening a previous link.
     const last = store.get("lastRec", null);
     if (deepLink.reciter && RECITERS.some(x => x.id === deepLink.reciter)) {
       openReciter(deepLink.reciter, deepLink.moshaf || undefined);
@@ -2206,7 +2217,8 @@ function renderRecs() {
     if (surahHits.length) html += `<div class="group-h">السور</div><div class="rows">` +
       surahHits.map(n => `<button class="item" data-sura-search="${n}" aria-label="تشغيل سورة ${esc(SUWAR[n])}"><span class="medal">${ard(n)}</span><span class="t"><b>سورة ${esc(SUWAR[n])}</b><small>استمع بصوت قارئك الأخير أو أشهر القراء</small></span>${IC.play}</button>`).join("") + `</div>`;
   }
-  const combo = q ? comboHits(q) : [];
+  // A full reciter name such as محمد عبادة is not a request for surah Muhammad.
+  const combo = q && !list.some(r => tight(r.name) === tight(q)) ? comboHits(q) : [];
   if (combo.length) html = `<div class="group-h">السورة بصوت القارئ</div><div class="rows">` + combo.map(c => `<button class="item" data-combo="${c.r.id}:${c.m.id}:${c.n}" aria-label="تشغيل سورة ${esc(SUWAR[c.n])} بصوت ${esc(c.r.name)}"><span class="medal">${ard(c.n)}</span><span class="t"><b>سورة ${esc(SUWAR[c.n])}</b><small>بصوت ${esc(c.r.name)}</small></span>${IC.arrow}</button>`).join("") + `</div>` + html;
   if (fam.length) html += `<div class="group-h">الأشهر</div><div class="rec-rail" role="list">` + fam.map(r => `<button class="rail-item" role="listitem" data-rec="${r.id}" style="--h:${avatarHue(r.id)}">${REC_PHOTOS[r.id] ? `<span class="av av-photo"><img src="/reciters/photos/${REC_PHOTOS[r.id]}.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span>` : `<span class="av av-name${shortName(r.name).length > 6 ? " is-long" : ""}" aria-hidden="true">${esc(shortName(r.name))}</span>`}<b>${esc(spName(r.name))}</b></button>`).join("") + `</div><div class="group-h">كل القرّاء أبجديًا</div>`;
   const groups = [];
