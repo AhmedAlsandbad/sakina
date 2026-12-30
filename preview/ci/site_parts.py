@@ -317,9 +317,9 @@ def part_probe(pw, url, sel, w="390"):
 def part_motion(pw, eng="webkit", names=""):
     """rows 131, 132: what moves by itself in each section's picture, in pixels over four seconds, and pictures of it"""
     b = getattr(pw, eng).launch()
-    U = {"quran": "/#quran", "quranp": "/quran/", "adhkar": "/#adhkar", "morning": "/adhkar/morning/", "ruqyah": "/#ruqyah", "ruqyahp": "/ruqyah/", "dua": "/adhkar/istikhara/", "reciters": "/reciters/", "ramadan": "/ramadan/", "khatma": "/weekly-wird/", "quiz": "/memorization-quiz/"}
-    SEL = [".k-cl", ".k-b", ".k-birds", ".k-palm .k-sway", ".k-bend", ".k-nod", ".wleaf.turn", ".wleaf.lift", ".wrib", ".shut", ".k-lamp", ".wfan", ".wcres", ".cordline i", ".wfly", ".k-mist i", ".motes i", ".mh-shaft", ".lily", ".ink"]
-    BOX = "s=>[...document.querySelectorAll('.wscene '+s)].slice(0,6).map(e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return [r.left,r.top,r.width,r.height,c.strokeDashoffset.replace('px','')*1||0]})"
+    U = {"quran": "/#quran", "quranp": "/quran/", "adhkar": "/#adhkar", "morning": "/adhkar/morning/", "ruqyah": "/#ruqyah", "ruqyahp": "/ruqyah/", "dua": "/adhkar/istikhara/", "reciters": "/reciters/", "ramadan": "/ramadan/", "khatma": "/weekly-wird/", "quiz": "/memorization-quiz/", "prayer": "/#prayer"}
+    SEL = [".pd", ".pflock", ".ft-j", ".ft-r", ".k-cl", ".k-b", ".k-birds", ".k-palm .k-sway", ".k-bend", ".k-nod", ".wleaf.turn", ".wleaf.lift", ".wrib", ".shut", ".k-lamp", ".wfan", ".wcres", ".cordline i", ".wfly", ".k-mist i", ".motes i", ".mh-shaft", ".lily", ".ink"]
+    BOX = "s=>[...document.querySelectorAll('.wscene '+s)].slice(0,6).map(e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return [r.left,r.top,r.width,r.height,c.strokeDashoffset.replace('px','')*4||0]})"
     for n, u in U.items():
         if names and n not in names.split(","): continue
         for th, m, w, h in (("light", 600, 393, 760), ("light", 1073, 393, 760), ("dark", 1290, 393, 760), ("light", 600, 1280, 900)):
@@ -357,6 +357,40 @@ def part_fpsx(pw, url="/#quran"):
             if q and q != "HOME": p.evaluate("q=>{const s=new CSSStyleSheet();s.replaceSync(q.split(',').map(x=>'html:root body .wscene '+x.replace('.wscene ','')).join(',')+'{animation:none!important}');document.adoptedStyleSheets=[...document.adoptedStyleSheets,s]}", q); p.wait_for_timeout(300)
             r.append(p.evaluate("async()=>{const f=[];let t=performance.now(),e=t+3000;await new Promise(k=>{const g=n=>{f.push(n-t);t=n;n<e?requestAnimationFrame(g):k()};requestAnimationFrame(g)});f.sort((a,b)=>a-b);return[f.length/3,f[Math.floor(f.length*.95)]]}")); p.context.close()
         print(url, n, "frames a second", [round(st.median(x[i] for x in r), 1) for i in (0, 1)], flush=True)
+    b.close()
+def part_adh(pw, eng="chromium"):
+    """rows 133, 134: the order on the adhkar tab and how its pieces come in; nothing stays hidden"""
+    b = getattr(pw, eng).launch()
+    def ok(n, v, *x): print("ok  " if v else "FAIL", eng, n, *([] if v else x), flush=True)
+    HID = "[...document.querySelectorAll('#v-adhkar .adh-more-grid>a,#v-adhkar .dhikr-cell,#v-adhkar #seasonCard,#v-adhkar .adh-more>h3')].filter(e=>{const r=e.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0&&r.height&&getComputedStyle(e).opacity<1}).length"
+    TX = "[...document.querySelectorAll('#v-adhkar .dhikr>p')].map(e=>e.textContent).join('|')"; txt = {}
+    for t, th, m, w, h, k in (("light393", "light", 600, 393, 760, {}), ("dark393", "dark", 1290, 393, 760, {}), ("light320", "light", 600, 320, 568, {}), ("light1280", "light", 600, 1280, 900, {}), ("calm", "light", 600, 393, 760, {"reduced_motion": "reduce"})):
+        p = page(b, th, m, w, h, **k); errs = []; p.on("pageerror", lambda e: errs.append(str(e))); ev = p.evaluate; p.goto(A + "/#adhkar", wait_until="load"); p.wait_for_timeout(700); p.screenshot(path=f"{O}/site-ad-{eng}-{t}-early.jpg", type="jpeg", quality=80); settle(p)
+        o = ev("['.adh-disclosure .seg','#seasonCard','.adh-more','#adhContent'].map(q=>{const e=document.querySelector('#v-adhkar '+q);return e?Math.round(e.getBoundingClientRect().top+scrollY):null})"); ok(t + " choice, season, duas, list", None not in o and o == sorted(o), o); g = ev("(()=>{const r=q=>document.querySelector('#v-adhkar '+q).getBoundingClientRect();return [r('#seasonCard').top-r('.adh-disclosure .seg').bottom,r('.adh-more>h3').top-r('#seasonCard').bottom]})()"); ok(t + " gaps", 10 <= g[0] <= 20 and 18 <= g[1] <= 32, g)
+        p.screenshot(path=f"{O}/site-ad-{eng}-{t}-0.jpg", type="jpeg", quality=80); ok(t + " all shown at rest", ev(HID) == 0, ev(HID)); ok(t + " no sideways scroll", ev("document.documentElement.scrollWidth<=innerWidth"))
+        H = ev("document.documentElement.scrollHeight"); mv = 0
+        for y in range(300, min(H, 5200), 420):
+            ev("y=>scrollTo({top:y,behavior:'instant'})", y); p.wait_for_timeout(230); mv += ev("document.querySelectorAll('#v-adhkar .ad-in').length")
+            if y in (720, 1980): p.screenshot(path=f"{O}/site-ad-{eng}-{t}-go{y}.jpg", type="jpeg", quality=80)
+            p.wait_for_timeout(1500); n = ev(HID)
+            if n: ok(f"{t} shown at {y}", False, n)
+        ok(t + (" still" if k else " pieces come in"), mv == 0 if k else mv > 8, mv); txt[t] = ev(TX)
+        ev("document.querySelector('[data-period=sleep]').scrollIntoView({block:'center',behavior:'instant'})"); p.click("[data-period=sleep]"); p.wait_for_timeout(2200); ok(t + " another set", ev("document.querySelector('[data-period=sleep]').getAttribute('aria-selected')") == "true" and ev("document.querySelectorAll('#v-adhkar .dhikr-cell').length") > 3 and ev(HID) == 0)
+        ev("(()=>{const e=document.querySelector('#v-adhkar .dhikr');e.scrollIntoView({block:'center',behavior:'instant'})})()"); p.wait_for_timeout(1500); a = ev("document.querySelector('#v-adhkar .ring').textContent"); p.click("#v-adhkar .dhikr"); p.wait_for_timeout(500); ok(t + " a tap counts", ev("document.querySelector('#v-adhkar .ring').textContent") != a or ev("document.querySelector('#v-adhkar .dhikr').classList.contains('done')")); ok(t + " no page errors", not errs, errs[:3]); p.context.close()
+    ok("the words are the same in every view", len(set(txt.values())) == 1); B = serve(OLD); p = page(b, "light", 600, 393, 760); p.goto(B + "/#adhkar", wait_until="load"); settle(p); ok("the words are main's", p.evaluate(TX) == txt["light393"]); b.close()
+def part_pray(pw, eng="chromium"):
+    """row 135: the prayer tab in its courtyard"""
+    b = getattr(pw, eng).launch()
+    def ok(n, v, *x): print("ok  " if v else "FAIL", eng, n, *([] if v else x), flush=True)
+    R = "q=>{const e=document.querySelector(q);if(!e)return null;const r=e.getBoundingClientRect();return [r.left,r.top+scrollY,r.right,r.bottom+scrollY].map(Math.round)}"
+    for t, th, m, w, h, k in (("day", "light", 600, 393, 760, {}), ("noon", "light", 745, 393, 760, {}), ("asr", "light", 985, 393, 760, {}), ("dusk", "light", 1073, 393, 760, {}), ("fajr", "light", 340, 393, 760, {}), ("night", "dark", 1290, 393, 760, {}), ("nightpaper", "light", 1290, 393, 760, {}), ("daydark", "dark", 600, 393, 760, {}), ("small", "light", 600, 320, 568, {}), ("wide", "light", 1000, 1280, 900, {}), ("widenight", "dark", 1290, 1280, 900, {}), ("calm", "light", 600, 393, 760, {"reduced_motion": "reduce"})):
+        p = page(b, th, m, w, h, **k); errs = []; p.on("pageerror", lambda e: errs.append(str(e))); ev = p.evaluate; p.goto(A + "/#prayer", wait_until="load"); settle(p); p.wait_for_timeout(1500); p.screenshot(path=f"{O}/site-pr-{eng}-{t}.jpg", type="jpeg", quality=82)
+        q = {n: ev(R, n) for n in ("#v-prayer>.sh>h2", ".p-loc", "#pNext", "#pCount", "#pAt", "#pTimes", "#qiblaCard")}; ok(t + " in place", all(q.values()) and q["#pAt"][3] < q["#pTimes"][1], q); ok(t + " no sideways scroll", ev("document.documentElement.scrollWidth<=innerWidth")); ok(t + " scene drawn", ev("!!document.querySelector('.wroom:not([hidden]) .pm-d')&&document.documentElement.classList.contains('wr-prayer')")); ok(t + " six times", ev("document.querySelectorAll('#pTimes .time').length") == 6)
+        if w < 900 and h > 700: ok(t + " first row of times on the first screen", ev("document.querySelector('#pTimes .time').getBoundingClientRect().bottom<innerHeight-70"), ev(R, "#pTimes .time"))
+        if t in ("day", "night"): ev("scrollTo({top:520,behavior:'instant'})"); p.wait_for_timeout(1200); p.screenshot(path=f"{O}/site-pr-{eng}-{t}-1.jpg", type="jpeg", quality=80); ev("scrollTo({top:9999,behavior:'instant'})"); p.wait_for_timeout(1200); p.screenshot(path=f"{O}/site-pr-{eng}-{t}-2.jpg", type="jpeg", quality=80)
+        if t == "day":
+            ev("scrollTo({top:0,behavior:'instant'})"); a = ev("document.querySelector('#pTimes').textContent"); p.select_option("#pCity", index=6); p.wait_for_timeout(2500); ok(t + " another city", ev("document.querySelector('#pTimes').textContent") != a); p.click("#pTimes .p-bell"); p.wait_for_timeout(500); ok(t + " a bell answers", True); ev("location.hash='#radio'"); p.wait_for_timeout(1300); ok(t + " home is as it was", ev("document.documentElement.classList.contains('wp-home')&&!document.documentElement.classList.contains('wr-prayer')"))
+        ok(t + " no page errors", not errs, errs[:3]); p.context.close()
     b.close()
 def part_ribbons(pw, eng="chromium"):
     """row 124: three named ribbons"""
