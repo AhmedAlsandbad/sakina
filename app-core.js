@@ -3278,7 +3278,7 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
   }
   let wake = null;
   function moreSheet() {
-    const canWake = "wakeLock" in navigator, url = location.origin + "/mushaf/?page=" + currentPage;
+    const canWake = "wakeLock" in navigator, r0 = M && M.pages[currentPage - 1], url = location.origin + (r0 ? "/mushaf/?surah=" + r0[0] + "&ayah=" + r0[1] : "/mushaf/?page=" + currentPage); /* row 130: by ayah, since the Madani pages are another edition */
     const ic = d => '<span class="mx-mi" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + d + "</svg></span>";
     const row = (k, icon, t, sub, extra) => '<button type="button" class="mx-row" data-more="' + k + '"' + (extra || "") + ">" + ic(icon) +
       '<span class="mx-mc"><b>' + t + "</b>" + (sub ? "<small>" + sub + "</small>" : "") + "</span></button>";
@@ -3401,6 +3401,28 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
   document.addEventListener("sakina:recitedayah", e => { rec = e.detail; light(); });
   document.addEventListener("sakina:mushafready", light);
   document.addEventListener("sakina:mushafpage", () => setTimeout(light, 400));
+  /* Row 130 (Dec 30): one mushaf in the app. Search results, «المصحف» on an ayah, the khatma's «اقرأ» and links to /mushaf/
+     open this reader at the right page with the ayah lit, in place of the old Madani reader in a dialog. The Madani pages
+     stay for search engines and links from outside. */
+  let goTo = null, goToT = 0;
+  document.addEventListener("sakina:mushafready", () => {
+    if (!goTo) return; const m = goTo, all = $$('#qReading .ayahPolygon[surah="' + m.s + '"][ayah="' + m.a + '"]'); if (!all.length) return; goTo = null;
+    $$("#qReading .is-place").forEach(e => e.classList.remove("is-place")); void all[0].getBoundingClientRect(); all.forEach(e => e.classList.add("is-place"));
+    clearTimeout(goToT); goToT = setTimeout(() => $$("#qReading .is-place").forEach(e => e.classList.remove("is-place")), 3400);
+    if (!on) { const r = all[0].getBoundingClientRect(); if (r.top < 90 || r.bottom > innerHeight - 170) scrollBy({ top: r.top - innerHeight * .34, behavior: reducedMotion() ? "auto" : "smooth" }); }
+    toast(nameOf(m));
+  });
+  async function mushafAt(s, a, p) {
+    await data(); s = +s || 0; a = +a || 0; p = +p || 0;
+    const m = s && a ? { s, a } : null, to = p || (m ? pageFor(m) : s ? SURAH_START_PAGE[s - 1] : 0);
+    if (to && !shown(to)) leave();
+    goTo = m; if (to) currentPage = Math.max(1, Math.min(604, to));
+    if (location.hash !== "#quran") { location.hash = "#quran"; await new Promise(r => setTimeout(r, 60)); }
+    if ($("#qReading").hidden) await $("#qRead").onclick(); else renderMushaf();
+    if (!on) $("#qReading").scrollIntoView({ block: "start" });
+    backPaint(); return true;
+  }
+  window.sakinaMushafAt = mushafAt;
   /* a slim play/pause with the controls while something plays */
   const pp = document.createElement("button"); pp.type = "button"; pp.className = "mx-pp"; pp.hidden = true;
   /* Dec 30 (row 121): the tool «استمع» is the one control; it reads «إيقاف» while something plays,
@@ -4136,14 +4158,14 @@ window.sakinaApp = {
 { let toolsOn = false;
   const loadTools = () => { if (toolsOn) return; toolsOn = true;
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=2c116ef8"; document.head.appendChild(l);
-    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=1de6cf1f"; t.async = true; document.head.appendChild(t); };
+    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=5e43d75f"; t.async = true; document.head.appendChild(t); };
   const onHome = !location.hash || location.hash === "#radio";
   if (!onHome) loadTools();
   else { (window.requestIdleCallback || (f => setTimeout(f, 2500)))(loadTools, { timeout: 4000 });
     addEventListener("hashchange", loadTools, { once: true });
     ["pointerdown", "keydown"].forEach(ev => addEventListener(ev, loadTools, { once: true, passive: true })); } }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=40351042"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=28adad08"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=7ddec937"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */
