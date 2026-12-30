@@ -85,7 +85,7 @@
      last ayah they opened (tafsir / reading view) or the last mushaf page. */
   document.addEventListener("sakina:ayahselect", function (e) {
     var d = e.detail || {}; if (!d.surah || !d.ayah) return;
-    store.set("lastRead", { s: +d.surah, a: +d.ayah, t: Date.now() });
+    store.set("lastRead", { s: +d.surah, a: +d.ayah, x: 1, p: store.get("mushafPage", 0) || undefined, t: Date.now() });
     if (window.sakinaMarkDay) window.sakinaMarkDay();
   });
   (function resumeRead() {
@@ -95,18 +95,19 @@
     var rr = document.getElementById("resumeRead"), last = store.get("lastRead", null);
     /* Dec 26: the ribbon bookmark wins when it is newer than the auto-saved spot; the card then opens the ribbon's ayah. */
     var marks = store.get("ayahMarks", []), rib = Array.isArray(marks) ? marks.find(function (x) { return x && x.k === "stop" && x.s && x.a; }) : null, byRib = false;
-    if (rib && (!last || !last.t || (rib.t || 0) > last.t)) { last = { s: rib.s, a: rib.a, t: rib.t }; byRib = true; }
+    if (rib && (!last || !last.t || (rib.t || 0) > last.t || (last.s === rib.s && last.a === rib.a))) { last = { s: rib.s, a: rib.a, t: rib.t }; byRib = true; }
     if (!rr || !last || !last.s || !last.a || !NAMES[last.s - 1]) return;
     /* Nothing real to continue (a surah opened at ayah 1, no reading past it): no card (his screenshots, Dec 24 and 25). */
-    if (last.a <= 1) { var mp0 = store.get("mushafPage", 0); if (!(mp0 > 1)) rr.hidden = true; return; }
+    if (last.a <= 1 && !(last.p > 1)) { var mp0 = store.get("mushafPage", 0); if (!(mp0 > 1)) rr.hidden = true; return; }
     /* Card promises an ayah, so it opens that ayah (was: mushaf at whatever
        page it last sat on; sakina:readAt was write-only). */
     /* row 99 (Dec 28): the ribbon opens in the mushaf, on its page, with the marked ayah glowing */
-    rr.href = byRib ? "/?ribbon=1#quran" : "/surahs/" + SLUGS[last.s - 1] + "/#ayah-" + last.a; if (byRib) rr.dataset.rib = "1";
+    /* Dec 29 (row 112): the card opens the mushaf on that page with the ayah lit; a surah read as text goes on as text */
+    rr.href = byRib ? "/?ribbon=1#quran" : last.v === "text" ? "/surahs/" + SLUGS[last.s - 1] + "/#ayah-" + last.a : "/?place=1#quran"; if (byRib) rr.dataset.rib = "1";
     var title = rr.querySelector(".rr-title"), meta = rr.querySelector(".rr-meta"), bar = rr.querySelector(".rr-bar i");
     if (title) title.innerHTML = 'سورة ' + esc(NAMES[last.s - 1]);
     var kick = rr.querySelector(".rr-kicker"); if (kick) kick.textContent = byRib ? "قراءة · من الشريطة" : "قراءة";
-    if (meta) meta.textContent = 'من الآية ' + ard(last.a);
+    if (meta) meta.textContent = 'وقفت عند الآية ' + ard(last.a) + (last.p > 1 && last.v !== "text" ? ' · صفحة ' + ard(last.p) : '');
     if (bar) bar.style.width = (last.s / 114 * 100).toFixed(1) + "%";
     rr.setAttribute("aria-label", "كمّل سورة " + NAMES[last.s - 1] + " من الآية " + ard(last.a));
     rr.hidden = false;
