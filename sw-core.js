@@ -138,7 +138,9 @@ self.addEventListener("fetch", event => {
             const copy = response.clone();
             // The app shell "/" stays in the versioned shell cache; other pages go to the capped runtime cache.
             if (url.pathname === "/" && !url.search) caches.open(V).then(cache => cache.put(request, copy));
-            else keepAlive(putCapped(RT, RT_MAX, request, copy));
+            /* a page is kept under its path alone: ?page=300, utm_* or fbclid would
+               otherwise each take a slot and push real pages out (Dec 29 audit) */
+            else keepAlive(putCapped(RT, RT_MAX, url.search ? url.origin + url.pathname : request, copy));
           }
           return response;
         })
@@ -146,7 +148,11 @@ self.addEventListener("fetch", event => {
           /* The app itself with extra parameters (/?station=…, /#…, /index.html) opens from the
              cached app shell when offline; the page keeps its own URL, so the parameters still
              apply, and the app shows that live radio needs a connection. */
+          /* the pages are the same HTML whatever the query (the page reads it
+             itself), so /mushaf/?page=1 or a utm_ link opens the saved page
+             offline instead of the offline notice; the URL keeps its query */
           const cached = await caches.match(request)
+            || (url.search ? (await caches.match(url.origin + url.pathname)) || (await caches.match(request, { ignoreSearch: true })) : undefined)
             || ((url.pathname === "/" || url.pathname === "/index.html") ? await caches.match("/") : undefined);
           return cached || caches.match("/offline.html");
         })
