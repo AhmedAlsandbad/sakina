@@ -1161,8 +1161,11 @@ function sleepLabel() {
   b.classList.add("on"); t.textContent = ard(Math.max(0, Math.ceil((P.sleepEnd - Date.now()) / 60000))) + "د";
 }
 /* Dec 29 (live check): the timer buttons outside the player open the player with its timer sheet already open */
-$("#sleepBtn").onclick = () => { openSheet(true); setTimeout(() => { const sh = $("#sheet"), pill = sh && sh.querySelector(".sk-sleep");
-  if (pill && !sh.classList.contains("sk-sleep-open")) pill.click(); else { const s = $("#sleepSel"); if (s) s.focus(); } }, 80); };
+/* S8 (Dec 30): the player's timer pill is built when the player first opens, so on the first tap it may not be there
+   after 80 ms; wait for it (up to about a second) instead of falling back to the plain select */
+$("#sleepBtn").onclick = () => { openSheet(true); let n = 0; const go = () => { const sh = $("#sheet"), pill = sh && sh.querySelector(".sk-sleep");
+  if (pill) { if (!sh.classList.contains("sk-sleep-open")) pill.click(); return; }
+  if (++n < 20) return setTimeout(go, 50); const s = $("#sleepSel"); if (s) s.focus(); }; setTimeout(go, 80); };
 $("#sleepSel").onchange = e => setSleep(+e.target.value);
 // Label refresh is display-only; sleepCheck() (timeupdate + its own 1s tick) still enforces the timer while hidden.
 setInterval(() => { if (!document.hidden) sleepLabel(); }, 20000);
