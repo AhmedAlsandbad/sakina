@@ -5526,7 +5526,8 @@ html.read-focus:not(.mx-ui) #qReading#qReading>.reading-layout{display:flex!impo
 .toast.show.has-act{pointer-events:auto}.toast.has-act{width:max-content}.toast:not(.show) .toast-act{display:none}.toast-act{min-height:44px;margin:-10px 0;margin-inline-start:6px;padding:0 10px;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 /* with the tools out, the page starts just low enough for its ribbons to show under the top bar; and a message shows over the full screen */
 html.read-focus.mx-ui #qReading#qReading .reading-layout:has(.has-ribbon,.rib2){padding-top:26px!important}
-/* under the ayah bar and the sheets, over the page and its tools */
+/* a message shows over the page and its tools, never over the open ayah bar or a sheet */
+html.read-focus:is(:has(#ayahBar:not([hidden])),:has(#mxSheet:not([hidden]))) .toast{visibility:hidden}
 html.read-focus .toast{z-index:73;bottom:calc(env(safe-area-inset-bottom,0px) + 24px)}html.read-focus.mx-ui .toast{bottom:calc(var(--mx-bot,110px) + 12px)}
 /* at night the page is drawn inverted, so a colour laid on it is given as its opposite: each ayah then shows in its ribbon's own colour */
 :is(html.tahajjud,:root[data-theme="dark"]) #qReading .ayahPolygon.is-recited{fill:#826897}
