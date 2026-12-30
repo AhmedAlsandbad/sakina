@@ -164,3 +164,7 @@ html:root.wp-home body #v-radio>#ayahDay{animation:none!important;opacity:1!impo
 html:root.wp-home body #v-radio>#stations.stations{margin-top:16px!important;padding-bottom:18px!important}
 html:root.wp-home body #v-radio>#ayahDay.ayah-day{margin-top:-2px!important}
 html:root.wp-home body #v-radio>.hub-note-wrap{margin-top:2px!important}html:root.wp-home body #v-radio>.hub-note-wrap>.hub-note{margin-top:8px!important}
+/* visible edge to visible edge: about 30 before a heading, whether text or a card stands above it */
+html:root:is(.wp-reciters,.wp-ramadan,.wp-khatma,.wp-quiz,.wroom-on) main.seo .seo-content>:is(div,form,ul,nav,.grid)+h2,html:root:is(.wp-reciters,.wp-ramadan,.wp-khatma,.wp-quiz,.wroom-on) main.seo .seo-content>:is(form,div,section:has(>div:last-child))+section:not(.box)>h2{margin-top:29px!important}
+html:root:is(.wp-reciters,.wp-ramadan,.wp-khatma,.wp-quiz,.wroom-on) main.seo .related{margin-top:26px!important}
+html:root.wp-reciters main.seo .reciter-directory{margin-bottom:0!important}html:root.wp-reciters main.seo .reciter-directory+h2{margin-top:22px!important}
