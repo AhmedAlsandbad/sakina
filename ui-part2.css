@@ -5453,5 +5453,5 @@ html body>footer,html body footer.mo-rise{margin-top:24px}
 html body footer .wrap{padding-top:24px}
 html body footer .credit{margin-top:8px;padding-top:16px}
 /* read and listen: every shelf begins 30 px under the one before it, visible edge to visible edge (his note: the gaps are too large) */
-html body #v-quran #recShelves>.rec-shelf>.group-h{margin-top:20px!important}html body #v-quran #recShelves>.surah-shelf+.rec-shelf>.group-h,html body #v-quran #recShelves>#pioneersShelf>.group-h{margin-top:22px!important}
+html body #v-quran #recShelves>.rec-shelf>.group-h{margin-top:20px!important}html body #v-quran #recShelves>#surahShelf.rec-shelf>.group-h{margin-top:30px!important}html body #v-quran #recShelves>#pioneersShelf.rec-shelf>.group-h{margin-top:22px!important}
 html body #v-quran #hubClips.hub-clips-quran{margin-top:20px!important}html body #v-quran #radioListHeading.sh{margin-top:20px!important}
