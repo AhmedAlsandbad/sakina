@@ -95,6 +95,34 @@ FONTS_BLOCK_RE = re.compile(
     r'|<style id="sakina-fonts">.*?</style>', re.S)
 
 
+# Pages with their own picture behind them (scenery.js), and the picture's name there
+SCENERY = {"reciters": "reciters", "ramadan": "ramadan", "weekly-wird": "khatma", "memorization-quiz": "quiz"}
+
+
+def scenery_inline(name: str) -> str:
+    """The rules of scenery-page.css that this page's picture uses, inlined: no extra request before the first paint."""
+    from build_css import _parse_rules, _split_selector_list
+    plain = name in ("reciters", "ramadan", "khatma", "quiz")
+
+    def other(sel):  # a rule for another page's picture, or for the one-at-a-time view this page does not have
+        used = re.findall(r"\.w[pr]-(\w+)", sel)
+        if used:
+            return name not in used
+        return ".wroom-on" in sel and plain or ".dk" in sel and (plain or name in ("listen", "ruqyah"))
+
+    def pick(css):
+        out = []
+        for pre, body in _parse_rules(css):
+            if pre.startswith("@"):
+                inner = pick(body)
+                out += [pre + "{" + inner + "}"] if inner else []
+            else:
+                keep = [x for x in _split_selector_list(pre) if not other(x)]
+                out += [",".join(keep) + "{" + body + "}"] if keep else []
+        return "".join(out)
+    return '<style id="scenery-page">' + pick((ROOT / "scenery-page.css").read_text(encoding="utf-8")).strip() + "</style>\n"
+
+
 def fonts_inline() -> str:
     css = (ROOT / "fonts.css").read_text(encoding="utf-8")
     css = re.sub(r"/\*.*?\*/", "", css, flags=re.S).strip()
@@ -1009,6 +1037,8 @@ def preloads_for(page: dict, en: bool) -> str:
     else:
         files = ["readex-pro-400-arabic.woff2", "reem-kufi-600-arabic.woff2",
                  "amiri-700-arabic.woff2"]
+    if not en and page["path"] in SCENERY and "amiri-700-arabic.woff2" in files:
+        files = ["aref-ruqaa-700-arabic-subset.woff2"] + files[:-1]  # the title over the picture is in Aref Ruqaa: half the size of the font it replaces
     return "".join(link(f) for f in files)
 
 
@@ -1026,7 +1056,9 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
     head = [
         "<!doctype html>",
         ('<html lang="en" dir="ltr"' if en else '<html lang="ar" dir="rtl"')
-        + (' class="rm-page">' if page["path"] in ("ramadan", "en/ramadan") else ">"),
+        + (f' class="{html_cls}">' if (html_cls := " ".join(filter(None, [
+            "rm-page" if page["path"] in ("ramadan", "en/ramadan") else "",
+            "wp-" + SCENERY[page["path"]] if page["path"] in SCENERY else ""]))) else ">"),
         "<head>",
         '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
@@ -1100,6 +1132,13 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
         ui_part2 = f'<link rel="stylesheet" href="{p2}?v={{{{v:{p2}}}}}">\n'
     assets = fill(HEAD_ASSETS.replace("{preconnect}", preconnect).replace("{styles_extra}", styles_extra).replace("{ui_part2}", ui_part2).replace("{preloads}", preloads_for(page, en))).replace("{fonts}", fonts_inline()).replace("{lang_js}", LANG_JS)
     extra = "".join(fill(line) + "\n" for line in page["head_extra"])
+    if page["path"] in SCENERY:
+        # the words are placed by scenery-page.css (only this page's rules, inlined); the picture's own styles and drawing come after the page has loaded
+        extra += fill(scenery_inline(SCENERY[page["path"]]) +
+                      '<script>(function(d){var r=d.documentElement,s=function(){r.classList.toggle("wscr",scrollY>24)};addEventListener("scroll",s,{passive:true});'
+                      'addEventListener("load",function(){s();var c=navigator.connection;if(c&&c.saveData)return;var l=d.createElement("link"),j=d.createElement("script");'
+                      'j.src="/scenery.js?v={{v:/scenery.js}}";j.dataset.page="'+SCENERY[page["path"]]+'";l.rel="stylesheet";l.href="/scenery.css?v={{v:/scenery.css}}";'
+                      'l.onload=function(){d.body.appendChild(j)};d.head.appendChild(l)})})(document)</script>\n')
     header = add_switch(mark_current(fill(shell["headers"][page["shell"]["header"]]), page["path"]), switch)
     footer = fill(shell["footers"][page["shell"]["footer"]])
     dock_html = shell["dock_en"] if en else shell["dock"]

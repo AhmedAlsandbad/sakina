@@ -422,6 +422,37 @@ def seo_part2_text() -> str:
 
 
 # ---------------------------------------------------------------------------
+# scenery-page.css: the part of scenery.css that places the words of a sub-page with a picture behind it (heights, titles,
+# header, the one-at-a-time view). It comes with the page; the whole scenery.css and the drawing come after the first paint.
+SCENERY_PAGE = "scenery-page.css"
+_SCENERY_KEEP = re.compile(r"main\.seo|\.seo-|\.directory|#directory|\.dk\b|\.dk-|^:root|^html:root|^\.wr-")
+_SCENERY_DROP = re.compile(r"#v-|#hero|#onAir|#ayahDay|#stationsHeading|#reminderLead|#tuner|\.wscene|\.wpg|\.wradio|\.wframe|\.wroom(?!-)|\.wfire|\.wp\{|\.wp$|\.wtop|\.wm\d|\.k-|:root\.wp-home")
+
+
+def scenery_page_text() -> str:
+    path = ROOT / "scenery.css"
+    if not path.is_file():
+        return ""
+
+    def pick(css: str) -> list[str]:
+        out = []
+        for prelude, body in _parse_rules(css):
+            if body is None:
+                continue
+            if prelude.lower().startswith(("@media", "@supports")):
+                inner = pick(body)
+                if inner:
+                    out.append(prelude + "{" + "".join(inner) + "}")
+            elif not prelude.startswith("@"):
+                keep = [x for x in _split_selector_list(prelude) if _SCENERY_KEEP.search(x) and not _SCENERY_DROP.search(x)]
+                if keep:
+                    out.append(",".join(keep) + "{" + body + "}")
+        return out
+
+    return minify_css("\n".join(pick(_strip_comments(path.read_text(encoding="utf-8")))))
+
+
+# ---------------------------------------------------------------------------
 # en-radio.css: the vintage radio of the Arabic home (index.html #v-radio) for
 # the English home, which carries the same DOM between <!--en-radio--> markers
 # (scripts/en_pages.py radio_device). The device is kept out of the seo.bundle
@@ -868,8 +899,12 @@ def main() -> int:
     en_radio_want = en_radio_text()
     part2_path = ROOT / SEO_PART2
     part2_want = seo_part2_text()
+    scenery_path = ROOT / SCENERY_PAGE
+    scenery_want = scenery_page_text()
     if "--check" in sys.argv:
         problems = []
+        if scenery_want and (not scenery_path.exists() or scenery_path.read_text(encoding="utf-8") != scenery_want):
+            problems.append(f"{SCENERY_PAGE} is out of date with scenery.css")
         if not part2_path.exists() or part2_path.read_text(encoding="utf-8") != part2_want:
             problems.append(f"{SEO_PART2} is out of date with ui-part2.css or the sub-page DOM corpus")
         if not en_radio_path.exists() or en_radio_path.read_text(encoding="utf-8") != en_radio_want:
@@ -902,6 +937,9 @@ def main() -> int:
     if not seo_path.exists() or seo_path.read_text(encoding="utf-8") != seo_want:
         seo_path.write_text(seo_want, encoding="utf-8")
         print(f"{SEO_BUNDLE} rebuilt ({len(seo_want.encode('utf-8'))} bytes).")
+    if scenery_want and (not scenery_path.exists() or scenery_path.read_text(encoding="utf-8") != scenery_want):
+        scenery_path.write_text(scenery_want, encoding="utf-8")
+        print(f"{SCENERY_PAGE} rebuilt ({len(scenery_want.encode('utf-8'))} bytes).")
     if not part2_path.exists() or part2_path.read_text(encoding="utf-8") != part2_want:
         part2_path.write_text(part2_want, encoding="utf-8")
         print(f"{SEO_PART2} rebuilt ({len(part2_want.encode('utf-8'))} bytes).")

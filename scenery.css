@@ -154,10 +154,22 @@ html:root.wp-home body #hero :is(.radio-volume-panel,#retryBtn){grid-column:1/-1
 @media(max-width:430px){html:root.wp-home body #onAir{flex-wrap:wrap}html:root.wp-home body #onAir .oa-copy{flex:1 1 0;min-width:0}html:root.wp-home body #onAir .oa-go{flex:1 0 100%;order:9}}
 /* the arch has its own quiet arrival (the text), so the card itself is simply there */
 html:root.wp-home body #v-radio>#ayahDay{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+/* four lines of introduction stay above the string of lanterns; the header's own link stays readable on the evening sky */
+@media(max-width:899px){:root.wp-ramadan main.seo .seo-head{min-height:386px}}:root:is(.wp-ramadan,.wp-khatma,.wp-quiz):not(.wscr) header.top a.chip{color:#f6dca4!important;border-color:rgba(246,220,164,.5)!important}
+/* a page's drawing comes after its words are painted: until then a plain sky holds its place, and the picture fades in over it */
+:root:is(.wp-ramadan,.wp-khatma,.wp-quiz):not(.wdone){background:linear-gradient(#1d3350,#3f5a7b 58%,transparent) 50% 0/100% 400px no-repeat,var(--night)!important}
+@media(prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]):not(.wdone)>body>:is(.wpg,.wroom){animation:w-in .6s ease-out both}}
+@keyframes w-in{from{opacity:0}}
 /* visible edge to visible edge (his note: the gaps are too large): 16 under the radio's feet, 30 above the arch and 30 under it */
 html:root.wp-home body #v-radio>#stations.stations{margin-top:16px!important;padding-bottom:18px!important}
 html:root.wp-home body #v-radio>#ayahDay.ayah-day{margin-top:-2px!important}
 html:root.wp-home body #v-radio>.hub-note-wrap{margin-top:2px!important}html:root.wp-home body #v-radio>.hub-note-wrap>.hub-note{margin-top:8px!important}
+/* visible edge to visible edge: about 30 before a heading, whether text or a card stands above it */
+html:root:is(.wp-reciters,.wp-ramadan,.wp-khatma,.wp-quiz,.wroom-on) main.seo .seo-content>:is(div,form,ul,nav,.grid)+h2,html:root:is(.wp-reciters,.wp-ramadan,.wp-khatma,.wp-quiz,.wroom-on) main.seo .seo-content>:is(form,div,section:has(>div:last-child))+section:not(.box)>h2{margin-top:29px!important}
+html:root:is(.wp-reciters,.wp-ramadan,.wp-khatma,.wp-quiz,.wroom-on) main.seo .related{margin-top:26px!important}
+html:root.wp-reciters main.seo .reciter-directory{margin-bottom:0!important}html:root.wp-reciters main.seo .reciter-directory+h2{margin-top:22px!important}
 
 /* Dec 30: the wooden cabinet starts 20 px above «المحطة المختارة», so it covered the listener count line under the heading («٤ يستمعون الآن»); 20 px more room keeps the count clear and 12 px from the wood */
 html:root.wp-home body #v-radio>#onAir{margin-top:20px!important}
+html:root.wp-reciters main.seo .reciter-directory>p:last-child{margin-top:12px!important}
+.seo-content .directory-card:has(>small){display:grid;grid-template-columns:1fr auto;gap:0 8px}.directory-card>small{grid-row:2;justify-self:start;font-size:.72rem;line-height:1.3}.seo-content .directory-card:has(>small) .directory-arrow{grid-row:1/3;grid-column:2}
