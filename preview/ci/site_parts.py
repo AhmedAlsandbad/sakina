@@ -380,6 +380,7 @@ def part_adh(pw, eng="chromium"):
     ok("the words are the same in every view", len({v for k, v in txt.items() if not k.startswith("dark")}) == 1); B = serve(OLD); p = page(b, "light", 600, 393, 760); p.goto(B + "/#adhkar", wait_until="load"); settle(p); ok("the words are main's", p.evaluate(TX) == txt["light393"]); b.close()
 def part_pray(pw, eng="chromium"):
     """row 135: the prayer tab in its courtyard"""
+    import time
     b = getattr(pw, eng).launch()
     def ok(n, v, *x): print("ok  " if v else "FAIL", eng, n, *([] if v else x), flush=True)
     R = "q=>{const e=document.querySelector(q);if(!e)return null;const r=e.getBoundingClientRect();return [r.left,r.top+scrollY,r.right,r.bottom+scrollY].map(Math.round)}"
