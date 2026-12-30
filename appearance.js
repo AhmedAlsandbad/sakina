@@ -12,12 +12,18 @@
   function set(k, v) { try { localStorage.setItem("sakina:" + k, JSON.stringify(v)); } catch (e) {} }
   function mode() { var m = get("themeMode", null); if (m) return m === "time" ? "auto" : (get("theme", null) === "light" ? "paper" : get("theme", null) === "dark" ? "night" : "auto"); return get("theme", null) ? (get("theme") === "light" ? "paper" : "night") : "auto"; }
   function fade() { root.classList.add("theme-anim"); setTimeout(function () { root.classList.remove("theme-anim"); }, 450); }
+  /* Row 126 (Dec 30): Auto never falls back to the phone's own setting. Until the city's Shurooq and Maghrib are
+     known it uses the same hours as the first paint of every page (06:00 to 17:45), so the look does not jump after
+     a minute, and every page (not only home) turns to Night at Maghrib and to Paper at Shurooq while it is open. */
+  function dayWin() { var w = get("dayWindow", null); return w && w.a > 0 && w.b > w.a ? w : { a: 360, b: 1065 }; }
   function applyAuto() {
-    var w = get("dayWindow", null);
-    if (!w) { delete root.dataset.theme; return; }
-    var d = new Date(), n = d.getHours() * 60 + d.getMinutes();
-    root.dataset.theme = n >= w.a && n < w.b ? "light" : "dark";
+    var w = dayWin(), d = new Date(), n = d.getHours() * 60 + d.getMinutes(), t = n >= w.a && n < w.b ? "light" : "dark";
+    if (root.dataset.theme && root.dataset.theme !== t && !root.classList.contains("tahajjud")) fade();
+    if (!root.classList.contains("tahajjud")) root.dataset.theme = t;
   }
+  function tick() { if (!document.hidden && mode() === "auto") applyAuto(); }
+  setInterval(tick, 60000);
+  document.addEventListener("visibilitychange", tick);
   function choose(m) {
     fade();
     if (m === "auto") { set("themeMode", "time"); applyAuto(); }
