@@ -5556,3 +5556,10 @@ html.read-focus.has-wird{--mx-top:calc(env(safe-area-inset-top,0px) + 76px)}
 .mx-recall[hidden]{display:none}.mx-recall .chip{min-height:44px}.mx-recall [data-rc=end]{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
 html.mx-ui .mx-recall{bottom:calc(var(--mx-bot) + 8px)}
 html.read-focus.mx-recalling:not(.mx-ui) #qReading#qReading .reading-layout{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 72px)!important}
+/* Row 124: the page that moves by itself: a small bar, and a thin line of the time left at the very bottom */
+.mx-auto{position:fixed;z-index:73;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 12px);display:flex;align-items:center;gap:6px;max-width:calc(100% - 16px);padding:4px 6px;border-radius:999px;white-space:nowrap;
+  background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--rule);box-shadow:0 10px 26px -14px rgba(0,0,0,.5);color:var(--ink)}
+.mx-auto[hidden],.mx-autoline[hidden]{display:none}.mx-auto .chip{min-height:44px;min-width:72px;justify-content:center}.mx-auto .mx-ic{width:44px;height:44px}
+.mx-autoline{position:fixed;z-index:73;left:0;right:0;bottom:0;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:100% 50%}.mx-autoline.is-held{opacity:.4}
+html.mx-ui .mx-auto{bottom:calc(var(--mx-bot) + 8px)}html.mx-ui .mx-autoline{bottom:var(--mx-bot)}
+html.read-focus.mx-autoing:not(.mx-ui) #qReading#qReading .reading-layout{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 72px)!important}
