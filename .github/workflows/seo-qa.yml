@@ -1,10 +1,8 @@
 name: SEO QA
 
+# Manual only (Dec 30): it ran and mailed on every push. Run it from the Actions tab when needed.
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -19,7 +17,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: No merge-conflict markers anywhere (Dec 27: app.js shipped with them, app never booted)
+      - name: Check for unresolved merge conflict markers
         run: |
           if grep -rnE '^(<<<<<<<|>>>>>>>) ' --exclude-dir=.git .; then echo 'conflict markers found'; exit 1; fi
       - name: Check home CSS bundle and inlined critical CSS
@@ -40,6 +38,10 @@ jobs:
         run: python scripts/ramadan_qa.py
       - name: Share card translation checks
         run: node scripts/test_verse_card.js
+      - name: Check repeated-ayah list the quiz uses
+        run: python scripts/build_quiz_repeats.py --check
+      - name: Wird, progress, quiz and tasbih logic checks
+        run: sh scripts/logic_qa/run_all.sh
       - name: Run static SEO checks
         run: python scripts/seo_qa.py
       - name: Check duplicate structured data
