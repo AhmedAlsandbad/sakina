@@ -1,10 +1,8 @@
 name: SEO QA
 
+# Manual only (Dec 30): it ran and mailed on every push. Run it from the Actions tab when needed.
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
