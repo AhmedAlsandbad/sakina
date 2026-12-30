@@ -135,7 +135,7 @@ html:root body #v-radio>#ayahDay.ayah-day .hub-head{align-items:center;text-alig
    scenery keeps its earlier, slower motion. Reduced motion, a hidden tab and a scene that rests stop all of it (rules above and below). */
 .wscene .k-met,.wscene .k-mist i,.wfly{opacity:0}.wscene .k-met{fill:none;stroke:#fff6dc;stroke-width:1.5;stroke-linecap:round}
 .wscene .wleaf{opacity:0}.wscene .k-mist{position:absolute;inset-inline:0;height:70px;overflow:hidden;pointer-events:none}.wscene .k-mist i{position:absolute;top:0;left:-20%;width:90%;height:100%;background:radial-gradient(closest-side,color-mix(in srgb,var(--s3) 62%,#fff),transparent)}.wscene .k-mist i+i{left:40%;top:16px;width:80%}
-.wfly{position:absolute;width:18px;height:14px;pointer-events:none}.wfly b,.wfly i{position:absolute;display:block}.wfly b{inset:0}.wfly i{top:0;width:9px;height:12px;left:0;border-radius:80% 20% 60% 40%;background:#f7d38a;transform-origin:100% 60%}.wfly i+i{left:9px;border-radius:20% 80% 40% 60%;transform-origin:0 60%}.wfly.two i{background:#f3b9c0}.is-dark .wfly{display:none}
+.wfly{position:absolute;width:15px;height:12px;pointer-events:none}.wfly b,.wfly i{position:absolute;display:block}.wfly b{inset:0}.wfly b::after{content:"";position:absolute;left:7px;top:2px;width:1.500px;height:8px;border-radius:2px;background:#6b4a2a}.wfly i{top:0;left:0;width:7.500px;height:9px;border-radius:70% 12% 50% 62%;background:linear-gradient(#f3c766 60%,#d99a3e);transform-origin:100% 60%}.wfly i+i{left:7.500px;border-radius:12% 70% 62% 50%;transform-origin:0 60%}.wfly.two i{background:linear-gradient(#f6efe0 60%,#d8c7a4)}.is-dark .wfly{display:none}
 @media(prefers-reduced-motion:no-preference){
 html:not([data-motion="reduce"]):not(.wp-home) .wscene .k-cl{animation:w-cross var(--t,80s) var(--o,0s) linear infinite}
 html:not([data-motion="reduce"]):not(.wp-home) .wscene .k-b{transform-box:fill-box;transform-origin:50% 60%;animation:w-flap 2.8s calc(var(--i)*-.37s) ease-in-out infinite}
@@ -270,8 +270,8 @@ html:root.wp-home body #v-radio>#ayahDay{animation:none!important;opacity:1!impo
 .wscene .sl-f{fill:var(--wood)}
 .wscene .sl-s{fill:var(--shade);opacity:.7}
 .wscene .pt-l{fill:color-mix(in srgb,#4b8a55 82%,var(--h3))}.wscene .pt-p{fill:#b5653d}.wscene .pt-r{fill:#c97b50}
-.wscene .rm-light{-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent);filter:blur(10px);opacity:calc(var(--warm)*.34);transform:skewX(calc(var(--lean,0)*-34deg));transform-box:fill-box;transform-origin:50% 0;transition:opacity 1.2s,transform 1.6s var(--soft)}
-.wscene .rm-light path{fill:var(--sun)}
+.wscene .rm-light{-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent);opacity:calc(var(--warm)*.4);transform:skewX(calc(var(--lean,0)*-34deg));transform-box:fill-box;transform-origin:50% 0;transition:opacity 1.2s,transform 1.6s var(--soft)}
+.wscene .rm-light path{fill:url(#rmG)}.wscene .rm0{stop-color:var(--sun);stop-opacity:0}.wscene .rm1{stop-color:var(--sun)}
 .wscene{--bead:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 20'%3E%3Cdefs%3E%3CradialGradient id='b' cx='.35' cy='.3' r='.75'%3E%3Cstop offset='0' stop-color='%23fff0c8'/%3E%3Cstop offset='.45' stop-color='%23dba94f'/%3E%3Cstop offset='1' stop-color='%237a4f16'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='7' cy='10' r='5.6' fill='url(%23b)'/%3E%3C/svg%3E")}
 .wscene .cordline{position:absolute;left:3px;top:calc(var(--hero) + 40px);bottom:190px;width:14px;overflow:hidden}
 .wscene .cordline::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:1.6px;background:var(--gold)}
