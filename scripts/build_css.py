@@ -184,8 +184,10 @@ def _corpus(js_names=None, strip_en_radio: bool = True, skip_pages=(), drop_ids=
         text = path.read_text(encoding="utf-8", errors="ignore")
         if loose:
             # every word inside a JS string can be a class handed to a helper (svg("sun", "ph-sun")), so keep them all
-            for m in re.finditer(r'"([^"\n]{1,200})"|\'([^\'\n]{1,200})\'|`([^`]{1,400})`', text):
-                add_class_attr(next(g for g in m.groups() if g is not None))
+            for m in re.finditer(r'"((?:[^"\\\n]|\\.){1,400})"|\'((?:[^\'\\\n]|\\.){1,400})\'|`([^`]{1,600})`', text):
+                for tok in re.findall(r"[A-Za-z_][\w-]*", next(g for g in m.groups() if g is not None)):
+                    if re.fullmatch(_IDENT, tok):
+                        classes.add(tok)
         for m in re.finditer(r'class\s*=\s*"([^"]*)"|class\s*=\s*\'([^\']*)\'|class\s*=\s*`([^`]*)`', text):
             add_class_attr(next(g for g in m.groups() if g is not None))
         for m in re.finditer(r'className\s*(?:=[^=;]*?)?=\s*"([^"]*)"|className\s*\+=\s*"([^"]*)"'
