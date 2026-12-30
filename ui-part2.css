@@ -5671,3 +5671,5 @@ html body #v-adhkar .adh-disclosure>.adh-more,html body #v-adhkar .adh-disclosur
 html body #v-quran>#qNow{order:1}html body #v-quran #qPick .list-tools{position:static!important}html body #v-quran #qPick .list-tools.lt-gone{opacity:1;pointer-events:auto}
 html body #v-quran .q-h>.group-h{font-family:var(--f-display2)!important;font-size:1.25rem!important;font-weight:600!important;line-height:1.4;color:var(--gold)!important}
 html body #v-quran .q-h+*{margin-top:12px}
+html body #v-adhkar #adhList .dhikr>p{text-align:center!important}html body #v-adhkar #adhReset[hidden]{display:none!important}
+@media(min-width:700px){html body #v-adhkar #adhList.adh-one{display:block!important;max-width:720px;margin-inline:auto!important}html body #v-adhkar #adhContent>.adh-nav{width:100%;max-width:720px;align-self:center}}
