@@ -1,0 +1,332 @@
+{
+ "_bad": [],
+ "light 390 /radio/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "light 390 /quran/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "light 390 /surahs/al-kahf/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "light 390 /adhkar/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "light 390 /adhkar/morning/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "light 390 /reciters/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "light 390 /reciters/abdulbasit-abdulsamad/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "light 390 /prayer-times/cairo/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "light 390 /ramadan/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "light 390 /tasbih/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "light 390 /mushaf/": {
+  "diff_px": 0,
+  "bbox": [
+   171,
+   441,
+   377,
+   482
+  ]
+ },
+ "light 390 /weekly-wird/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "light 390 /ruqyah/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "light 390 /en/radio/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "light 390 /en/surahs/al-kahf/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "light 390 /progress/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "light 390 /memorization-quiz/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "light 390 /why-sakina/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "light 390 /radio/cairo/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "light 1280 /radio/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "light 1280 /quran/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "light 1280 /surahs/al-kahf/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "light 1280 /adhkar/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "light 1280 /adhkar/morning/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "light 1280 /reciters/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "light 1280 /reciters/abdulbasit-abdulsamad/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "light 1280 /prayer-times/cairo/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "light 1280 /ramadan/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "light 1280 /tasbih/": {
+  "diff_px": 0,
+  "bbox": [
+   115,
+   55,
+   194,
+   58
+  ]
+ },
+ "light 1280 /mushaf/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "light 1280 /weekly-wird/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "light 1280 /ruqyah/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "light 1280 /en/radio/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "light 1280 /en/surahs/al-kahf/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "light 1280 /progress/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "light 1280 /memorization-quiz/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "light 1280 /why-sakina/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "light 1280 /radio/cairo/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "dark 390 /radio/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "dark 390 /quran/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "dark 390 /surahs/al-kahf/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "dark 390 /adhkar/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "dark 390 /adhkar/morning/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "dark 390 /reciters/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "dark 390 /reciters/abdulbasit-abdulsamad/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "dark 390 /prayer-times/cairo/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "dark 390 /ramadan/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "dark 390 /tasbih/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "dark 390 /mushaf/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "dark 390 /weekly-wird/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "dark 390 /ruqyah/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "dark 390 /en/radio/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "dark 390 /en/surahs/al-kahf/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "dark 390 /progress/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "dark 390 /memorization-quiz/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "dark 390 /why-sakina/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "dark 390 /radio/cairo/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "dark 1280 /radio/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "dark 1280 /quran/": {
+  "diff_px": 0,
+  "bbox": [
+   226,
+   651,
+   244,
+   699
+  ]
+ },
+ "dark 1280 /surahs/al-kahf/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "dark 1280 /adhkar/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "dark 1280 /adhkar/morning/": {
+  "diff_px": 0,
+  "bbox": [
+   115,
+   11,
+   391,
+   61
+  ]
+ },
+ "dark 1280 /reciters/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "dark 1280 /reciters/abdulbasit-abdulsamad/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "dark 1280 /prayer-times/cairo/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "dark 1280 /ramadan/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "dark 1280 /tasbih/": {
+  "diff_px": 0,
+  "bbox": [
+   115,
+   55,
+   272,
+   209
+  ]
+ },
+ "dark 1280 /mushaf/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "dark 1280 /weekly-wird/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "dark 1280 /ruqyah/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "dark 1280 /en/radio/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "dark 1280 /en/surahs/al-kahf/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "dark 1280 /progress/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "dark 1280 /memorization-quiz/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "dark 1280 /why-sakina/": {
+  "diff_px": 0,
+  "bbox": null
+ },
+ "dark 1280 /radio/cairo/": {
+  "diff_px": 0,
+  "bbox": null
+ }
+}
