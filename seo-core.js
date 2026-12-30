@@ -1112,6 +1112,26 @@
         if (r.bottom > t - 8) scrollBy({ top: Math.min(r.top - 96, r.bottom - t + 24), behavior: smooth() }); });
       try { history.replaceState(null, "", on ? "#" + a.id : "#text"); } catch (err) {}
     });
+    /* keyboard (Dec 29 audit): one ayah is in the Tab order at a time; arrows
+       move between ayat (left = next in Arabic, right = next in English),
+       Home/End jump, Enter or Space does what a tap does */
+    if (details) {
+      const ays = [...details.querySelectorAll(".surah-text .ayah[id^='ayah-']")];
+      ays.forEach((a, i) => a.setAttribute("tabindex", i ? "-1" : "0"));
+      const go = (from, to) => { if (!ays[to]) return; from.setAttribute("tabindex", "-1"); ays[to].setAttribute("tabindex", "0"); ays[to].focus(); };
+      details.addEventListener("keydown", e => {
+        const a = e.target.closest && e.target.closest(".surah-text .ayah[id^='ayah-']"); if (!a) return;
+        const i = ays.indexOf(a); if (i < 0) return;
+        const next = EN ? "ArrowRight" : "ArrowLeft", prev = EN ? "ArrowLeft" : "ArrowRight";
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); a.click(); }
+        else if (e.key === next || e.key === "ArrowDown") { e.preventDefault(); go(a, i + 1); }
+        else if (e.key === prev || e.key === "ArrowUp") { e.preventDefault(); go(a, i - 1); }
+        else if (e.key === "Home") { e.preventDefault(); go(a, 0); }
+        else if (e.key === "End") { e.preventDefault(); go(a, ays.length - 1); }
+      });
+      details.addEventListener("focusin", e => { const a = e.target.closest && e.target.closest(".surah-text .ayah[id^='ayah-']");
+        if (a && ays.includes(a)) ays.forEach(x => x.setAttribute("tabindex", x === a ? "0" : "-1")); });
+    }
     fromHash();
     addEventListener("hashchange", fromHash);
   })();

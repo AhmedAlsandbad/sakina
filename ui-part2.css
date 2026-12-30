@@ -5366,3 +5366,7 @@ html body .seek-wrap .sk-seektip{position:absolute;bottom:calc(100% + 8px);trans
 html body .seek-wrap.is-drag .sk-seektip{opacity:1}
 /* Dec 29 (live check): the live bars keep a clear 16px from the play button's ring */
 html body #sheet.sk2 #shWave{margin-bottom:16px!important}
+
+/* Dec 30 (audit): keyboard focus on an ayah is visible; the text itself is unchanged */
+.surah-text .ayah:focus{outline:none}
+.surah-text .ayah:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:6px}
