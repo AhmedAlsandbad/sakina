@@ -1,0 +1,70 @@
+{
+ "221": {
+  "clicked": [
+   "st:cairo",
+   "st:riyadh",
+   "st:abudhabi",
+   "st:sharjah",
+   "st:mecca"
+  ],
+  "playing": "st:mecca",
+  "last_wins": true,
+  "stuck_backdrops": [],
+  "sheet_open_after_escapes": false
+ },
+ "214": {
+  "input": true,
+  "focused": "INPUT",
+  "inputTop": 582,
+  "inputBottom": 638,
+  "vvH": 480,
+  "inputVisible": false,
+  "firstResultTop": null
+ },
+ "209": {
+  "homeMinutes": 1262.2,
+  "dubaiMinutes": 1262,
+  "deviceMinutes": 122,
+  "usesCity": true
+ },
+ "210": {
+  "disable_button": true,
+  "stored": {
+   "key": "sakina:reminders",
+   "enabled": false
+  },
+  "bell": "off"
+ },
+ "226": {
+  "morning": {
+   "mode": "morning",
+   "head": "آية اليوم",
+   "go": "أذكار الصباح → /?period=morning#adhkar",
+   "ayah": true
+  },
+  "day": {
+   "mode": "ayah",
+   "head": "آية اليوم",
+   "go": null,
+   "ayah": true
+  },
+  "evening": {
+   "mode": "evening",
+   "head": "آية اليوم",
+   "go": "أذكار المساء → /?period=evening#adhkar",
+   "ayah": true
+  },
+  "night": {
+   "mode": "sleep",
+   "head": "آية اليوم",
+   "go": "أذكار النوم → /?period=sleep#adhkar",
+   "ayah": true
+  },
+  "friday": {
+   "mode": "kahf",
+   "head": "آية اليوم",
+   "go": "اقرأ سورة الكهف → /surahs/al-kahf/",
+   "ayah": true
+  }
+ }
+}
