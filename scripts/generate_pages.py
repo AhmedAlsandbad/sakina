@@ -1112,9 +1112,12 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
     assets = fill(HEAD_ASSETS.replace("{preconnect}", preconnect).replace("{styles_extra}", styles_extra).replace("{ui_part2}", ui_part2).replace("{preloads}", preloads_for(page, en))).replace("{fonts}", fonts_inline()).replace("{lang_js}", LANG_JS)
     extra = "".join(fill(line) + "\n" for line in page["head_extra"])
     if scenery_of(page["path"]):
-        # the picture is the first thing on these pages, so its styles come with the page (6KB) and its drawing with the parse
-        extra += fill('<link rel="stylesheet" href="/scenery.css?v={{v:/scenery.css}}">\n'
-                      f'<script src="/scenery.js?v={{{{v:/scenery.js}}}}" data-page="{scenery_of(page["path"])}" defer></script>\n')
+        # the words are placed by scenery-page.css (3 to 9KB); the picture's own styles and drawing come after the page has loaded
+        extra += fill('<link rel="stylesheet" href="/scenery-page.css?v={{v:/scenery-page.css}}">\n'
+                      '<script>(function(d){var r=d.documentElement,s=function(){r.classList.toggle("wscr",scrollY>24)};addEventListener("scroll",s,{passive:true});'
+                      'addEventListener("load",function(){s();var c=navigator.connection;if(c&&c.saveData)return;var l=d.createElement("link"),j=d.createElement("script");'
+                      'j.src="/scenery.js?v={{v:/scenery.js}}";j.dataset.page="'+scenery_of(page["path"])+'";l.rel="stylesheet";l.href="/scenery.css?v={{v:/scenery.css}}";'
+                      'l.onload=function(){d.body.appendChild(j)};d.head.appendChild(l)})})(document)</script>\n')
         if page["path"].startswith("adhkar/"):
             extra += fill('<script src="/dhikr-deck.js?v={{v:/dhikr-deck.js}}" defer></script>\n')
     header = add_switch(mark_current(fill(shell["headers"][page["shell"]["header"]]), page["path"]), switch)

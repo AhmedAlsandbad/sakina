@@ -268,3 +268,9 @@ html:root.wroom-on main.seo #tasbihApp+p{margin-top:12px!important}html:root.wro
 .wscene .mh-shaft.two{left:20%;width:64px;opacity:.7;animation-duration:23s;animation-direction:alternate-reverse}
 [data-theme="dark"] .wscene .mh-shaft{opacity:.38}
 @keyframes w-shaft{from{transform:rotate(10deg)}to{transform:rotate(18deg)}}
+/* a page's drawing comes after its words are painted: until then a plain sky holds its place, and the picture fades in over it */
+:root:is(.wp-ramadan,.wp-khatma,.wp-quiz):not(.wdone){background:linear-gradient(#1d3350,#3f5a7b 58%,transparent) 50% 0/100% 400px no-repeat,var(--night)!important}
+@media(prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]):not(.wdone)>body>:is(.wpg,.wroom){animation:w-in .6s ease-out both}}
+@keyframes w-in{from{opacity:0}}
+:root:is(.wr-listen,.wr-ruqyah):not(.wdone):has(main.seo){background:linear-gradient(#1d3350,#3f5a7b 62%,transparent) 50% 0/100% var(--hero) no-repeat,var(--night)!important}
+:root:is(.wr-adhkar,.wr-morning,.wr-evening,.wr-sleep):not(.wdone):has(main.seo){background:linear-gradient(#1d3350,#3f5a7b) 50% 150px/min(calc(100% - 76px),600px) calc(var(--hero) - 150px) no-repeat,var(--night)!important}
