@@ -4069,6 +4069,16 @@ window.sakinaApp = {
   onChange: f => { toolWatchers.add(f); return () => toolWatchers.delete(f); },
   loadPlayerText, loadQuranFont,
   openSheet: () => openSheet(true),
+  /* the home search (sakina-tools.js) lists the reciters and opens one in «اقرأ واستمع» */
+  reciters: () => {
+    if (RECITERS.length) return RECITERS;
+    /* before «اقرأ واستمع» has opened: the list warmed on home (c:reciters), Hafs only, as there */
+    try { const c = store.get("c:reciters", null), l = c && (c.reciters || (c.d && c.d.reciters));
+      if (Array.isArray(l)) return l.filter(x => (x.moshaf || []).some(isHafsMoshaf)).map(x => ({ id: x.id, name: String(x.name).trim() })).concat(CUSTOM_RECITERS.map(x => ({ id: x.id, name: x.name }))); } catch (e) {}
+    return CUSTOM_RECITERS.map(x => ({ id: x.id, name: x.name }));
+  },
+  openReciter: id => { if (location.hash !== "#quran") location.hash = "#quran";
+    let tries = 0; const go = () => { if (RECITERS.some(x => x.id === id)) openReciter(id); else if (++tries < 80) setTimeout(go, 100); }; setTimeout(go, 60); },
   surahStartPage: SURAH_START_PAGE,
   suwar: () => SUWAR
 };
@@ -4077,14 +4087,14 @@ window.sakinaApp = {
 { let toolsOn = false;
   const loadTools = () => { if (toolsOn) return; toolsOn = true;
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=2c116ef8"; document.head.appendChild(l);
-    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=73addf91"; t.async = true; document.head.appendChild(t); };
+    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=ad70adbf"; t.async = true; document.head.appendChild(t); };
   const onHome = !location.hash || location.hash === "#radio";
   if (!onHome) loadTools();
   else { (window.requestIdleCallback || (f => setTimeout(f, 2500)))(loadTools, { timeout: 4000 });
     addEventListener("hashchange", loadTools, { once: true });
     ["pointerdown", "keydown"].forEach(ev => addEventListener(ev, loadTools, { once: true, passive: true })); } }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=3ff59432"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=40351042"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=7ddec937"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */

@@ -42,13 +42,26 @@
   const cityLink = document.getElementById("rmCityLink");
   let key = new URLSearchParams(location.search).get("city") || store.get("ramadanCity", "dubai");
   if (!CITIES[key]) key = "dubai";
-  let timings = null, timer = 0, hijri = null;
+  let timings = null, timer = 0, hijri = null, loadSeq = 0, loadedDay = "";
+  /* the address follows the chosen city, so a refresh or a shared link keeps
+     it (?city=doha used to win over the city picked after it) */
+  function keepCityInUrl() {
+    try { const u = new URL(location.href); u.searchParams.set("city", key); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (e) { /* old browser */ }
+  }
 
   /* Row 22 (his notes, Dec 26): today's times show once. The page carries printed cards for Dubai, Cairo and Riyadh;
      the picker shows the chosen city's card when there is one, and the live times only for the other cities. */
+  /* the printed card counts only for the city's own date today; a card left
+     from an earlier day gives way to the live times (Dec 29 audit) */
+  const cityDate = cfg => { const p = partsOf(cfg); return p.year + "-" + p.month + "-" + p.day; };
+  function partsOf(cfg) {
+    return new Intl.DateTimeFormat("en-GB", { timeZone: cfg.tz, day: "2-digit", month: "2-digit", year: "numeric" })
+      .formatToParts(new Date()).reduce((o, x) => (o[x.type] = x.value, o), {});
+  }
   function syncCards() {
     const sec = picker && picker.closest(".rm-times"); if (!sec) return;
-    const card = sec.querySelector(`.rm-city-card[data-city="${key}"]`);
+    let card = sec.querySelector(`.rm-city-card[data-city="${key}"]`);
+    if (card && card.dataset.date && card.dataset.date !== cityDate(CITIES[key])) card = null;
     sec.classList.toggle("rm-one", !!card);
     sec.querySelectorAll(".rm-city-card").forEach(c => c.classList.toggle("on", c === card));
   }
@@ -60,6 +73,7 @@
     picker.addEventListener("change", () => {
       key = picker.value; store.set("ramadanCity", key);
       track("ramadan_city", { city: key });
+      keepCityInUrl();
       syncCards();
       loadTimes();
     });
@@ -91,11 +105,24 @@
       left.textContent = EN ? "in " + (hh ? hh + " h " : "") + mm + " min" : "بعد " + (hh ? ar(hh) + " س و" : "") + ar(mm) + " د";
     });
     timer = setTimeout(markNext, 30000);
+    newDayCheck();
   }
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) markNext(); });
+  /* a page left open past midnight (or brought back the next day) fetches the
+     new day: times, Hijri day, fasting slots and today's wird */
+  function newDayCheck() {
+    if (!loadedDay || cityDate(CITIES[key]) === loadedDay) return;
+    loadedDay = "";
+    syncCards();
+    loadTimes();
+  }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { markNext(); newDayCheck(); } });
 
   async function loadTimes() {
-    const cfg = CITIES[key];
+    /* only the newest request may draw: on a slow line an older city's answer
+       arrived last and showed Doha's times under Makkah (Dec 29 audit) */
+    const my = ++loadSeq, k = key;
+    const cfg = CITIES[k];
+    loadImsakiya();
     if (cityLink) { cityLink.href = (EN ? "/en/prayer-times/" : "/prayer-times/") + key + "/"; cityLink.textContent = EN ? "Full prayer times in " + cfg.nameEn : "مواقيت الصلاة كاملة في " + cfg.name; }
     status.textContent = T("جارٍ تحميل مواعيد اليوم…", "Loading today's times…");
     times.innerHTML = "";
@@ -104,10 +131,13 @@
       const p = cityParts(cfg);
       const url = `https://api.aladhan.com/v1/timings/${p.day}-${p.month}-${p.year}?latitude=${cfg.lat}&longitude=${cfg.lng}&method=${cfg.method}`;
       const r = await fetch(url, { headers: { Accept: "application/json" } });
+      if (my !== loadSeq) return;
       if (!r.ok) throw new Error(String(r.status));
       const j = await r.json();
+      if (my !== loadSeq) return;
       const d = j && j.data;
       if (!d || !d.timings) throw new Error("invalid-response");
+      loadedDay = cityDate(cfg);
       hijri = d.date && d.date.hijri;
       SLOTS = hijri && hijri.month && +hijri.month.number === 9 ? FAST_SLOTS : DAY_SLOTS;
       const hText = hijri ? (EN ? `${hijri.day} ${hijri.month && hijri.month.en ? hijri.month.en : ""} ${hijri.year} AH (Umm al-Qura calendar)` : `${ar(hijri.day)} ${hijri.month && hijri.month.ar ? hijri.month.ar : ""} ${ar(hijri.year)} هـ (تقويم أم القرى)`) : "";
@@ -117,8 +147,8 @@
       timings = d.timings;
       markNext();
       renderToday();
-      loadImsakiya();
     } catch (e) {
+      if (my !== loadSeq) return;
       status.textContent = T("تعذّر تحميل المواعيد الآن.", "Couldn't load the times right now.");
       times.innerHTML = EN ? '<div class="empty">Check your connection, then <button class="link-btn" id="rmRetry" type="button">try again</button></div>' : '<div class="empty">تحقق من الاتصال ثم <button class="link-btn" id="rmRetry" type="button">أعد المحاولة</button></div>';
       const b = document.getElementById("rmRetry");
@@ -191,7 +221,7 @@
     }
     imsakBox.addEventListener("click", e => {
       const c = e.target.closest("[data-imk-city]");
-      if (c && CITIES[c.dataset.imkCity]) { key = c.dataset.imkCity; store.set("ramadanCity", key); if (picker) picker.value = key; track("ramadan_city", { city: key, from: "imsakiya" }); loadTimes(); return; }
+      if (c && CITIES[c.dataset.imkCity]) { key = c.dataset.imkCity; store.set("ramadanCity", key); if (picker) picker.value = key; track("ramadan_city", { city: key, from: "imsakiya" }); keepCityInUrl(); syncCards(); loadTimes(); return; }
       if (e.target.closest("[data-imk-print]")) { track("ramadan_print", { city: key }); window.print(); }
     });
   }
@@ -296,8 +326,14 @@
     }
     const a = cut(day - 1, st.plan) + 1, b = cut(day, st.plan), from = wrapPg(a), to = wrapPg(b);
     const due = new Set(); for (let x = a; x <= b; x++) due.add(juzOf(wrapPg(x)));
-    let t = EN ? `Day ${day} of Ramadan: your wird is pages ${from} to ${to} (${b - a + 1} pages).`
-      : `اليوم ${ar(day)} رمضان: وِردك من صفحة ${ar(from)} إلى صفحة ${ar(to)} (${ar(b - a + 1)} صفحة).`;
+    /* across the end of the mushaf (two khatmas) the wird is two stretches,
+       not «من صفحة ٥٨٤ إلى صفحة ٢١» */
+    const wraps = to < from;
+    let t = wraps
+      ? (EN ? `Day ${day} of Ramadan: your wird is ${b - a + 1} pages, pages ${from} to ${PAGES} to finish this khatma, then pages 1 to ${to} of the next.`
+        : `اليوم ${ar(day)} رمضان: وِردك ${ar(b - a + 1)} صفحة، من صفحة ${ar(from)} إلى ${ar(PAGES)} لتختم، ثم من صفحة ${ar(1)} إلى ${ar(to)} من الختمة التالية.`)
+      : (EN ? `Day ${day} of Ramadan: your wird is pages ${from} to ${to} (${b - a + 1} pages).`
+        : `اليوم ${ar(day)} رمضان: وِردك من صفحة ${ar(from)} إلى صفحة ${ar(to)} (${ar(b - a + 1)} صفحة).`);
     /* an early word when the ticked juz fall behind the plan, with what keeps the goal in reach */
     const read = Math.min(st.plan, st.round) * PAGES + st.done.reduce((s, j) => s + JUZ_LEN[j - 1], 0);
     const expected = cut(day - 1, st.plan);
