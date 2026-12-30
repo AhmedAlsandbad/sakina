@@ -200,7 +200,7 @@ const V = { /* the little places beside a heading, on its free side */
   palms: (w, b) => Draw.palm(w * .1, b(w * .1) + 4, 1.45, 0) + Draw.palm(w * .2, b(w * .2) + 4, 1, 2) + Draw.tuft(w * .145, b(w * .145) + 3, 1.1) + Draw.tuft(w * .26, b(w * .26) + 3, .9) + Draw.flower(w * .3, b(w * .3) - 3, 1),
   town: (w, b) => Draw.mosque(w * .2, b(w * .2) - 1, .74, 1) + Draw.houses(w * .06, b(w * .06) + 2, 1) + Draw.cypress(w * .335, b(w * .335) + 3, .74) + Draw.cypress(w * .375, b(w * .375) + 3, .54),
   grove: (w, b) => Draw.cypress(w * .06, b(w * .06) + 4, 1.05) + Draw.cypress(w * .11, b(w * .11) + 4, .8) + bush(w * .2, b(w * .2), .9) + Draw.flower(w * .29, b(w * .29) - 3, 0) + Draw.flower(w * .32, b(w * .32) - 3, 2) + Draw.tuft(w * .345, b(w * .345) + 2, 1),
-  lamps: (w, b) => post(w * .07, b(w * .07) + 2, 1.1, 0) + post(w * .16, b(w * .16) + 2, .86, 1) + post(w * .23, b(w * .23) + 2, .68, 2) + Draw.tuft(w * .11, b(w * .11) + 3, 1),
+  lamps: (w, b) => post(w * .07, b(w * .07) + 2, 1.1, 0) + post(w * .16, b(w * .16) + 2, .86, 1) + (w > 560 ? post(w * .23, b(w * .23) + 2, .68, 2) : "") /* on a phone the title needs that room */ + Draw.tuft(w * .11, b(w * .11) + 3, 1),
   none: () => ""
 };
 const Tops = {
