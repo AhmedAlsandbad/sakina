@@ -1,0 +1,443 @@
+{
+"390": {
+"rows": [
+{
+"s": "#hubScene",
+"n": "div#hubScene.scene",
+"t": -0.0,
+"b": 634,
+"x": "/* the night sky run"
+},
+{
+"s": ".hub-find",
+"n": "div.hub-hello",
+"t": 650,
+"b": 702,
+"x": "ابحث عن سورة، قارئ، "
+},
+{
+"s": "#hubYou",
+"n": "section#hubYou.hub-you",
+"t": 714,
+"b": 1020,
+"x": "استماعسورة النساءعبد"
+},
+{
+"s": "#ramadanHome",
+"n": "a#ramadanHome.ramadan-home",
+"t": 1032,
+"b": 1147,
+"x": "رمضان بعد ٤٠ يومًا ب"
+},
+{
+"s": "section.discover",
+"n": "section.discover",
+"t": 1169,
+"b": 1260,
+"x": "وصول سريع الإذاعات ا"
+},
+{
+"s": "#stationsHeading",
+"n": "div#stationsHeading.sh",
+"t": 1282,
+"b": 1400,
+"x": "إذاعات القرآن الكريم"
+},
+{
+"s": "#onAir",
+"n": "div#onAir.on-air",
+"t": 1439,
+"b": 1570,
+"x": "المحطة المختارةالمصح"
+},
+{
+"s": "#tuner",
+"n": "div#tuner.tuner",
+"t": 1582,
+"b": 1666,
+"x": "القاهرةالرياض"
+},
+{
+"s": ".tuner-panel",
+"n": "div.tuner-panel",
+"t": 1666,
+"b": 1714,
+"x": "تثبيتمشاركةمؤقت"
+},
+{
+"s": "#stations",
+"n": "div#stations.stations",
+"t": 1742,
+"b": 1937,
+"x": "تشغيل قمصرالقاهرةمنذ"
+},
+{
+"s": "#ayahDay",
+"n": "section#ayahDay.hub-block",
+"t": 1987,
+"b": 2462,
+"x": "آية اليومسورة الكهف "
+},
+{
+"s": ".hub-note-wrap",
+"n": "p.hub-note-wrap",
+"t": 2505,
+"b": 2585,
+"x": "عملت سكينة صدقة جاري"
+},
+{
+"s": "section.sadaqa",
+"n": "section.sadaqa",
+"t": 2599,
+"b": 2957,
+"x": "هذا الموقع صدقة جاري"
+},
+{
+"s": ".why-sakina",
+"n": "section.why-sakina",
+"t": 2982,
+"b": 3599,
+"x": "ليه سكينة؟من غير إعل"
+},
+{
+"s": ".brand-intro",
+"n": "section.brand-intro",
+"t": 3627,
+"b": 3913,
+"x": "سكينة قرآنالقرآن الك"
+},
+{
+"s": "footer",
+"n": "footer.mo-rise",
+"t": 3951,
+"b": 4774,
+"x": "المظهر والحركةالمظهر"
+},
+{
+"s": "footer .wrap > *",
+"n": "details.foot-sadaqa",
+"t": 4100,
+"b": 4774,
+"x": "روابط الموقع القرآن "
+},
+{
+"s": "footer .wrap > *",
+"n": "div.credit",
+"t": 4186,
+"b": 4281,
+"x": "إعداد وتصميم: أحمد ج"
+},
+{
+"s": "footer .credit > *",
+"n": "span.by",
+"t": 4206,
+"b": 4221,
+"x": "إعداد وتصميم: أحمد ج"
+},
+{
+"s": "footer .credit > *",
+"n": "nav.social",
+"t": 4237,
+"b": 4281,
+"x": ""
+}
+],
+"H": 4439,
+"dock": 75,
+"dockSel": "dock"
+},
+"500": {
+"rows": [
+{
+"s": "#hubScene",
+"n": "div#hubScene.scene",
+"t": -0.0,
+"b": 691,
+"x": "/* the night sky run"
+},
+{
+"s": ".hub-find",
+"n": "div.hub-hello",
+"t": 707,
+"b": 759,
+"x": "ابحث عن سورة، قارئ، "
+},
+{
+"s": "#hubYou",
+"n": "section#hubYou.hub-you",
+"t": 771,
+"b": 1037,
+"x": "استماعسورة النساءعبد"
+},
+{
+"s": "#ramadanHome",
+"n": "a#ramadanHome.ramadan-home",
+"t": 1049,
+"b": 1145,
+"x": "رمضان بعد ٤٠ يومًا ب"
+},
+{
+"s": "section.discover",
+"n": "section.discover",
+"t": 1167,
+"b": 1259,
+"x": "وصول سريع الإذاعات ا"
+},
+{
+"s": "#stationsHeading",
+"n": "div#stationsHeading.sh",
+"t": 1281,
+"b": 1377,
+"x": "إذاعات القرآن الكريم"
+},
+{
+"s": "#onAir",
+"n": "div#onAir.on-air",
+"t": 1416,
+"b": 1551,
+"x": "المحطة المختارةالمصح"
+},
+{
+"s": "#tuner",
+"n": "div#tuner.tuner",
+"t": 1563,
+"b": 1647,
+"x": "القاهرةالرياض"
+},
+{
+"s": ".tuner-panel",
+"n": "div.tuner-panel",
+"t": 1647,
+"b": 1695,
+"x": "تثبيتمشاركةمؤقت"
+},
+{
+"s": "#stations",
+"n": "div#stations.stations",
+"t": 1723,
+"b": 1918,
+"x": "تشغيل قمصرالقاهرةمنذ"
+},
+{
+"s": "#ayahDay",
+"n": "section#ayahDay.hub-block",
+"t": 1968,
+"b": 2389,
+"x": "آية اليومسورة الكهف "
+},
+{
+"s": ".hub-note-wrap",
+"n": "p.hub-note-wrap",
+"t": 2434,
+"b": 2514,
+"x": "عملت سكينة صدقة جاري"
+},
+{
+"s": "section.sadaqa",
+"n": "section.sadaqa",
+"t": 2528,
+"b": 2892,
+"x": "هذا الموقع صدقة جاري"
+},
+{
+"s": ".why-sakina",
+"n": "section.why-sakina",
+"t": 2917,
+"b": 3486,
+"x": "ليه سكينة؟من غير إعل"
+},
+{
+"s": ".brand-intro",
+"n": "section.brand-intro",
+"t": 3514,
+"b": 3760,
+"x": "سكينة قرآنالقرآن الك"
+},
+{
+"s": "footer",
+"n": "footer.mo-rise",
+"t": 3798,
+"b": 4583,
+"x": "المظهر والحركةالمظهر"
+},
+{
+"s": "footer .wrap > *",
+"n": "details.foot-sadaqa",
+"t": 3947,
+"b": 4583,
+"x": "روابط الموقع القرآن "
+},
+{
+"s": "footer .wrap > *",
+"n": "div.credit",
+"t": 4033,
+"b": 4129,
+"x": "إعداد وتصميم: أحمد ج"
+},
+{
+"s": "footer .credit > *",
+"n": "span.by",
+"t": 4053,
+"b": 4068,
+"x": "إعداد وتصميم: أحمد ج"
+},
+{
+"s": "footer .credit > *",
+"n": "nav.social",
+"t": 4085,
+"b": 4129,
+"x": ""
+}
+],
+"H": 4287,
+"dock": 75,
+"dockSel": "dock"
+},
+"1440": {
+"rows": [
+{
+"s": "#hubScene",
+"n": "div#hubScene.scene",
+"t": 147,
+"b": 507,
+"x": "/* the night sky run"
+},
+{
+"s": ".hub-find",
+"n": "div.hub-hello",
+"t": 523,
+"b": 575,
+"x": "ابحث عن سورة، قارئ، "
+},
+{
+"s": "#hubYou",
+"n": "section#hubYou.hub-you",
+"t": 587,
+"b": 835,
+"x": "استماعسورة النساءعبد"
+},
+{
+"s": "#ramadanHome",
+"n": "a#ramadanHome.ramadan-home",
+"t": 847,
+"b": 943,
+"x": "رمضان بعد ٤٠ يومًا ب"
+},
+{
+"s": "section.discover",
+"n": "section.discover",
+"t": 965,
+"b": 1056,
+"x": "وصول سريع الإذاعات ا"
+},
+{
+"s": "#stationsHeading",
+"n": "div#stationsHeading.sh",
+"t": 1078,
+"b": 1168,
+"x": "إذاعات القرآن الكريم"
+},
+{
+"s": "#onAir",
+"n": "div#onAir.on-air",
+"t": 1208,
+"b": 1319,
+"x": "المحطة المختارةالمصح"
+},
+{
+"s": "#tuner",
+"n": "div#tuner.tuner",
+"t": 1331,
+"b": 1415,
+"x": "القاهرةالرياض"
+},
+{
+"s": ".tuner-panel",
+"n": "div.tuner-panel",
+"t": 1415,
+"b": 1463,
+"x": "تثبيتمشاركةمؤقت"
+},
+{
+"s": "#stations",
+"n": "div#stations.stations",
+"t": 1491,
+"b": 1693,
+"x": "تشغيل قمصرالقاهرةمنذ"
+},
+{
+"s": "#ayahDay",
+"n": "section#ayahDay.hub-block",
+"t": 1743,
+"b": 2112,
+"x": "آية اليومسورة الكهف "
+},
+{
+"s": ".hub-note-wrap",
+"n": "p.hub-note-wrap",
+"t": 2157,
+"b": 2237,
+"x": "عملت سكينة صدقة جاري"
+},
+{
+"s": "section.sadaqa",
+"n": "section.sadaqa",
+"t": 2251,
+"b": 2628,
+"x": "هذا الموقع صدقة جاري"
+},
+{
+"s": ".why-sakina",
+"n": "section.why-sakina",
+"t": 2661,
+"b": 2987,
+"x": "ليه سكينة؟من غير إعل"
+},
+{
+"s": ".brand-intro",
+"n": "section.brand-intro",
+"t": 3023,
+"b": 3208,
+"x": "سكينة قرآنالقرآن الك"
+},
+{
+"s": "footer",
+"n": "footer.mo-rise",
+"t": 3246,
+"b": 3875,
+"x": "المظهر والحركةالمظهر"
+},
+{
+"s": "footer .wrap > *",
+"n": "details.foot-sadaqa",
+"t": 3395,
+"b": 3875,
+"x": "روابط الموقع القرآن "
+},
+{
+"s": "footer .wrap > *",
+"n": "div.credit",
+"t": 3481,
+"b": 3577,
+"x": "إعداد وتصميم: أحمد ج"
+},
+{
+"s": "footer .credit > *",
+"n": "span.by",
+"t": 3501,
+"b": 3516,
+"x": "إعداد وتصميم: أحمد ج"
+},
+{
+"s": "footer .credit > *",
+"n": "nav.social",
+"t": 3533,
+"b": 3577,
+"x": ""
+}
+],
+"H": 3643,
+"dock": 14,
+"dockSel": "dock"
+}
+}
