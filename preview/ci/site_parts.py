@@ -41,7 +41,7 @@ def part_test(pw, eng):
     ev("location.hash='#radio'"); p.wait_for_timeout(1300); ok("back on the radio tab", ev("!document.querySelector('.wpg').hidden&&document.querySelector('.wpg .wtop svg')!==null"))
     p2 = page(b, "dark", 1290, reduced_motion="reduce"); p2.goto(A + "/", wait_until="load"); settle(p2); ok("still with reduced motion", p2.evaluate("document.getAnimations().filter(a=>a.effect.target&&a.effect.target.closest('.wscene')&&a.playState==='running').length===0"))
     ok("no page errors", not errs, errs[:4]); b.close(); out.close()
-OBS = "window.M={cls:0,lcp:0,long:0,s:[]};new PerformanceObserver(l=>l.getEntries().forEach(e=>{if(!e.hadRecentInput){M.cls+=e.value;M.s.push([+e.value.toFixed(4),Math.round(e.startTime),e.sources.map(q=>(q.node&&(q.node.id||q.node.className||q.node.nodeName)||'')+' '+Math.round(q.previousRect.top)+'>'+Math.round(q.currentRect.top)).join(' | ')])}})).observe({type:'layout-shift',buffered:true});new PerformanceObserver(l=>l.getEntries().forEach(e=>M.lcp=e.startTime)).observe({type:'largest-contentful-paint',buffered:true});new PerformanceObserver(l=>l.getEntries().forEach(e=>M.long+=Math.max(0,e.duration-50))).observe({type:'longtask',buffered:true})"
+OBS = "window.M={cls:0,lcp:0,long:0,s:[]};new PerformanceObserver(l=>l.getEntries().forEach(e=>{if(!e.hadRecentInput){M.cls+=e.value;M.s.push([+e.value.toFixed(4),Math.round(e.startTime),e.sources.map(q=>(q.node&&(q.node.id||q.node.className||q.node.nodeName)||'')+' '+Math.round(q.previousRect.top)+'>'+Math.round(q.currentRect.top)).join(' | ')])}})).observe({type:'layout-shift',buffered:true});new PerformanceObserver(l=>l.getEntries().forEach(e=>{M.lcp=e.startTime;(M.w=M.w||[]).push(Math.round(e.startTime)+' '+(e.element?e.element.tagName+'.'+(e.element.id||e.element.className):'')+' '+Math.round(e.size))})).observe({type:'largest-contentful-paint',buffered:true});new PerformanceObserver(l=>l.getEntries().forEach(e=>M.long+=Math.max(0,e.duration-50))).observe({type:'longtask',buffered:true})"
 FR = "async()=>{const f=[];let t=performance.now(),run=true;const tick=n=>{f.push(n-t);t=n;run&&requestAnimationFrame(tick)};requestAnimationFrame(tick);const H=document.documentElement.scrollHeight;for(let y=0;y<Math.min(H,4200);y+=28){scrollTo({top:y,behavior:'instant'});await new Promise(r=>requestAnimationFrame(r))}run=false;f.sort((a,b)=>a-b);return[f[f.length>>1],f[Math.floor(f.length*.95)]]}"
 def part_perf(pw, path="/"):
     B = serve(OLD); b = pw.chromium.launch(); res = {}; runs = {"new": [], "main": []}
@@ -239,4 +239,16 @@ def part_early(pw):
         for th in ("light", "dark"):
             p = page(b, th, 600, 402, 874); p.route("**/scenery.js*", lambda r: r.abort()); p.goto(A + u, wait_until="load"); p.wait_for_timeout(1500); p.screenshot(path=f"{O}/site-early-{n}-{th}.jpg", type="jpeg", quality=80)
             print("ok" if p.evaluate("document.documentElement.scrollWidth<=innerWidth") else "FAIL", n, th); p.context.close()
+    b.close()
+
+def part_perfs(pw, *paths):
+    """the pages one after the other in one job, nothing running beside them; the paint times and what was painted"""
+    B = serve(OLD); b = pw.chromium.launch()
+    for path in paths[0].split(","):
+        R = {"new": [], "main": []}
+        for _ in range(5):
+            for n, base in (("new", A), ("main", B)):
+                p = page(b, "light", 0, 412, 823, is_mobile=True); p.add_init_script(OBS); s = p.context.new_cdp_session(p); s.send("Emulation.setCPUThrottlingRate", {"rate": 4}); s.send("Network.enable"); s.send("Network.emulateNetworkConditions", {"offline": False, "latency": 150, "downloadThroughput": 200000, "uploadThroughput": 90000})
+                p.goto(base + path, wait_until="load"); p.wait_for_timeout(5000); m = p.evaluate("M"); f = p.evaluate("Math.round((performance.getEntriesByName('first-contentful-paint')[0]||{}).startTime)"); R[n].append((round(m["lcp"]), f, round(m["cls"], 3), round(m["long"]), m.get("w"))); p.context.close()
+        for n, r in R.items(): print(path, n, "lcp", st.median(x[0] for x in r), "fcp", st.median(x[1] for x in r), "cls", st.median(x[2] for x in r), "long", st.median(x[3] for x in r), r[2][4], flush=True)
     b.close()
