@@ -1681,6 +1681,7 @@ const NAME_FIX = { "القارئ ياسين": "ياسين الجزائري", "ش
 const isHafsMoshaf = m => m.rewaya_id === 1;
 /* Same recording on a second host (checked on CI Dec 26: all 114 lengths match within a second). */
 const ALT_SOURCES = {
+  "https://archive.org/download/mohammed-abada/": "https://ia801403.us.archive.org/24/items/mohammed-abada/",
   "https://download.quranicaudio.com/quran/hamad_sinan/": "https://archive.org/download/hamadsnan/",
   "https://download.quranicaudio.com/quran/abdulmun3im_abdulmubdi2/": "https://archive.org/download/abdalmonaim_abdallmobdiae/"
 };
@@ -1825,7 +1826,7 @@ const CUSTOM_RECITERS = [
     server: "https://archive.org/download/ahmed-kasab/",
     list: Array.from({ length: 114 }, (_, i) => i + 1) }] },
   /* Full Hafs recording, 001–114 verified against the archive.org manifest. */
-  { id: -125, name: "محمد عبادة", moshaf: [{ id: -1251, rewaya_id: 1, rw: "حفص عن عاصم", type: "مرتل",
+  { id: -125, name: "محمد عبادة", aliases: "Mohamed Obada Mohammed Abada Muhammad Obada Mohamed Ebada", moshaf: [{ id: -1251, rewaya_id: 1, rw: "حفص عن عاصم", type: "مرتل",
     server: "https://archive.org/download/mohammed-abada/",
     list: Array.from({ length: 114 }, (_, i) => i + 1) }] },
 ];
@@ -1851,7 +1852,7 @@ window.sakinaSurahName = n => SURAH_NAMES_AR[n - 1] || "";
 const SURAH_SLUGS = ["al-fatiha", "al-baqarah", "aal-e-imran", "an-nisa", "al-maidah", "al-anam", "al-araf", "al-anfal", "at-tawba", "yunus", "hud", "yusuf", "ar-rad", "ibrahim", "al-hijr", "an-nahl", "al-isra", "al-kahf", "maryam", "taha", "al-anbiya", "al-hajj", "al-muminun", "an-nur", "al-furqan", "ash-shuara", "an-naml", "al-qasas", "al-ankabut", "ar-rum", "luqman", "as-sajdah", "al-ahzab", "saba", "fatir", "ya-sin", "as-saffat", "sad", "az-zumar", "ghafir", "fussilat", "ash-shura", "az-zukhruf", "ad-dukhan", "al-jathiyah", "al-ahqaf", "muhammad", "al-fath", "al-hujurat", "qaf", "adh-dhariyat", "at-tur", "an-najm", "al-qamar", "ar-rahman", "al-waqiah", "al-hadid", "al-mujadila", "al-hashr", "al-mumtahanah", "as-saff", "al-jumuah", "al-munafiqun", "at-taghabun", "at-talaq", "at-tahrim", "al-mulk", "al-qalam", "al-haqqah", "al-maarij", "nuh", "al-jinn", "al-muzzammil", "al-muddaththir", "al-qiyamah", "al-insan", "al-mursalat", "an-naba", "an-naziat", "abasa", "at-takwir", "al-infitar", "al-mutaffifin", "al-inshiqaq", "al-buruj", "at-tariq", "al-ala", "al-ghashiyah", "al-fajr", "al-balad", "ash-shams", "al-layl", "ad-duha", "ash-sharh", "at-tin", "al-alaq", "al-qadr", "al-bayyinah", "az-zalzalah", "al-adiyat", "al-qariah", "at-takathur", "al-asr", "al-humazah", "al-fil", "quraysh", "al-maun", "al-kawthar", "al-kafirun", "an-nasr", "al-masad", "al-ikhlas", "al-falaq", "an-nas"];
 /* offline save list state (row 27; used by renderSuras, declared early so a restored reciter can paint). */
 var saveMode = false;
-var saveOK = {};
+
 var SV_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
 var SV_DONE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="var(--panel,#fff)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 let calmIds = new Set();let RECITERS = [], SUWAR = Object.fromEntries(SURAH_NAMES_AR.map((n, i) => [i + 1, n])), recShown = 25, curRec = null, curMoshaf = null;
@@ -1862,7 +1863,7 @@ let calmIds = new Set();let RECITERS = [], SUWAR = Object.fromEntries(SURAH_NAME
    default view: shelf members (curated + calm + picks) are excluded from
    the «الأشهر» rail and the alphabetical list, while search and the
    favorites filter still find them there. */
-const REC_PHOTOS = { 54: "abdulrahman-al-sudais", 31: "saud-al-shuraim", 102: "maher-al-muaiqly",
+const REC_PHOTOS = { "-125": "mohamed-obada", 54: "abdulrahman-al-sudais", 31: "saud-al-shuraim", 102: "maher-al-muaiqly",
   92: "yasser-al-dosari", 86: "nasser-al-qatami", 74: "ali-al-hudhaifi", 62: "abdullah-al-juhani",
   217: "bandar-balila", 221: "raad-al-kurdi", 253: "islam-sobhi", 51: "abdulbasit-abdulsamad",
   /* Dec 26 (his ask: the photos that exist, free licences only): Commons, credited on /sources/#reciter-photos. */
@@ -1877,7 +1878,7 @@ const PHOTO_BY_FOLDER = { "mahmoud-husary": "mahmoud-khalil-al-husary", "muhamma
   "adel-kalbani": "adel-al-kalbani", "bna": "mahmoud-ali-al-banna", "muhammad-jibreel": "muhammad-jibreel" };
 /* Fallback by name, for a reciter whose audio sits in another folder than
    the one above (e.g. a second mp3quran id for the same voice). */
-const PHOTO_BY_NAME_LIST = [["محمود علي البنا", "mahmoud-ali-al-banna"], ["محمود خليل الحصري", "mahmoud-khalil-al-husary"],
+const PHOTO_BY_NAME_LIST = [["محمد عبادة", "mohamed-obada"], ["محمود علي البنا", "mahmoud-ali-al-banna"], ["محمود خليل الحصري", "mahmoud-khalil-al-husary"],
   ["محمد صديق المنشاوي", "muhammad-siddiq-al-minshawi"], ["مصطفى إسماعيل", "mostafa-ismail"], ["أحمد نعينع", "ahmad-naina"]];
 let PHOTO_BY_NAME = null;
 function photoFolder(server) {
@@ -2165,7 +2166,7 @@ function comboHits(q) {
   for (let k = 1; k < words.length; k++) for (const [sp, rp] of [[words.slice(0, k), words.slice(k)], [words.slice(-k), words.slice(0, words.length - k)]]) {
     const n = surahOf(sp.join(" ")); if (!n) continue;
     const rq = rp.join(" ");
-    RECITERS.filter(r => matches(rq, r.name)).sort((a, b) => ((a.fam < 0 ? 99 : a.fam) - (b.fam < 0 ? 99 : b.fam))).forEach(r => {
+    RECITERS.filter(r => matches(rq, r.name + " " + (r.aliases || ""))).sort((a, b) => ((a.fam < 0 ? 99 : a.fam) - (b.fam < 0 ? 99 : b.fam))).forEach(r => {
       const m = r.moshaf.filter(x => x.list.includes(n)).sort((a, b) => b.list.length - a.list.length)[0];
       if (m && !seen.has(r.id + ":" + n) && out.length < 4) { seen.add(r.id + ":" + n); out.push({ r, m, n }); } });
   }
@@ -2187,7 +2188,7 @@ function renderRecs() {
     return;
   }
   updateShelfVisibility();
-  let list = RECITERS.filter(r => (!recFavOnly || isFavorite("reciter", r.id)) && matches(q, r.name)
+  let list = RECITERS.filter(r => (!recFavOnly || isFavorite("reciter", r.id)) && matches(q, r.name + " " + (r.aliases || ""))
     && (recFilter === "all"
       || (recFilter === "full" && r.moshaf.some(m => m.list.length >= 114))
       || (recFilter === "clips" && r.moshaf.some(m => m.type === "تلاوات مختارة"))
@@ -2332,13 +2333,12 @@ function renderSuras() {
 }
 /* Row 27 (his ask, Dec 26: «الحفظ بدون نت زي ساوند كلاود»): save surahs from the reciter's list. «حفظ بدون نت» turns the
    list into a save list: a tap saves that surah on this device (sakina-tools.js keeps the file), a second tap removes it.
-   Saved surahs carry a small mark in the normal list too. Offered only when the recording's server lets the browser keep
-   its files (a CORS check), so nobody is shown a button that can't work. */
+   Saved surahs carry a small mark in the normal list too. */
 function offTools() { const t = window.sakinaTools; return t && t.offlineSave && t.offlineSaved && "indexedDB" in window ? t : null; }
 function paintSaved() {
   const t = offTools(), m = curMoshaf, rec = curRec, btn = $("#saveMode"), hint = $("#saveHint");
   if (!btn || !hint) return;
-  btn.hidden = !t || !m || saveOK[m && m.server] === false;
+  btn.hidden = !t || !m;
   if (btn.hidden) saveMode = false;
   $("#qReciter").classList.toggle("save-mode", saveMode);
   btn.setAttribute("aria-pressed", String(saveMode));
@@ -2355,24 +2355,14 @@ function paintSaved() {
   const idx = store.get("offlineSaved", []);
   (Array.isArray(idx) ? idx : []).forEach(x => { if (x && x.moshaf === m.id) { n++; bytes += +x.size || 0; } });
   hint.hidden = !saveMode;
-  if (saveMode) hint.textContent = "اضغط على السورة لحفظها على هذا الجهاز وسماعها من غير نت، واضغط مرة تانية لحذفها." +
+  if (saveMode) hint.textContent = "اختر السورة وانتظر علامة ✓، ثم اخرج من وضع الحفظ لتشغيلها. الضغط على سورة محفوظة هنا يحذفها." +
     (n ? ` المحفوظ عند ${rec.name}: ${ard(n)} ${n === 1 ? "سورة" : n === 2 ? "سورتين" : n <= 10 ? "سور" : "سورة"} · ${ard(Math.max(1, Math.round(bytes / 1048576)))} م.ب` : "");
 }
-function checkSaveSource(m) {
-  if (!m || saveOK[m.server] !== undefined) return Promise.resolve(m ? saveOK[m.server] : false);
-  return fetch(surahUrl(m.server, m.files, m.list[0]), { method: "HEAD", mode: "cors", credentials: "omit", cache: "no-store" })
-    .then(r => { saveOK[m.server] = !!r.ok; }, () => { saveOK[m.server] = false; }).then(() => saveOK[m.server]);
-}
+// A failed HEAD request does not tell us whether a particular surah can be downloaded.
 if ($("#saveMode")) $("#saveMode").onclick = () => {
-  if (saveMode) { saveMode = false; paintSaved(); return; }
-  if (!navigator.onLine) { saveMode = true; paintSaved(); return; }
-  const m = curMoshaf, b = $("#saveMode"); b.setAttribute("aria-busy", "true");
-  checkSaveSource(m).then(ok => {
-    b.removeAttribute("aria-busy");
-    if (m !== curMoshaf) return;
-    if (!ok) { saveMode = false; paintSaved(); toast("هذا التسجيل لا يسمح مصدره بالحفظ على الجهاز، جرّب رواية أو قارئًا آخر"); return; }
-    saveMode = true; paintSaved(); track("offline_mode_open", { reciter: curRec ? curRec.name : "" });
-  });
+  saveMode = !saveMode;
+  paintSaved();
+  if (saveMode) track("offline_mode_open", { reciter: curRec ? curRec.name : "" });
 };
 document.addEventListener("sakina:offlinechange", () => { if (!$("#qReciter").hidden) paintSaved(); });
 $("#suraSearch").addEventListener("input", debounce(renderSuras, 120));
@@ -3062,10 +3052,11 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
   [top, bot, sheet, bar].forEach(el => { if (el && el.parentNode !== document.body) document.body.appendChild(el); });
   let on = false, ui = false, uiT = 0, M = null, sel = null;
   const tools = () => window.sakinaTools || {};
-  const data = () => M ? Promise.resolve(M) : new Promise(res => {
-    if (window.SAKINA_MUSHAF) return res(M = window.SAKINA_MUSHAF);
-    const s = document.createElement("script"); s.src = "/mushaf-data.js"; s.async = true;
-    s.onload = () => res(M = window.SAKINA_MUSHAF || null); s.onerror = () => res(null); document.head.appendChild(s);
+  /* Row 127: this reader draws the 1441H page art, so ayah-to-page lookups use that edition's boundaries
+     (mushaf-1441.js). mushaf-data.js (1405H) still gives the surah names and stays as it is for /mushaf/. */
+  const load = (src, ok) => new Promise(res => { if (ok()) return res(true); const s = document.createElement("script"); s.src = src; s.async = true; s.onload = () => res(ok()); s.onerror = () => res(false); document.head.appendChild(s); });
+  const data = () => M ? Promise.resolve(M) : Promise.all([load("/mushaf-data.js", () => !!window.SAKINA_MUSHAF), load("/mushaf-1441.js?v=8567fd3d", () => !!window.SAKINA_PAGES_1441)]).then(() => {
+    const D = window.SAKINA_MUSHAF, P = window.SAKINA_PAGES_1441; if (!D || !P) return null; return M = M || { names: D.names, pages: P };
   });
   const pageOf = (su, ay) => { if (!M) return 0; for (let i = 0; i < M.pages.length; i++) { const p = M.pages[i]; if ((su > p[0] || (su === p[0] && ay >= p[1])) && (su < p[2] || (su === p[2] && ay <= p[3]))) return i + 1; } return 0; };
   const surahName = n => (M && M.names[n - 1]) || (SUWAR && SUWAR[n]) || "";
@@ -4084,6 +4075,10 @@ const notifyTools = () => toolWatchers.forEach(f => { try { f(); } catch (e) { t
 ["play", "playing", "pause", "ended", "waiting", "error"].forEach(ev => audio.addEventListener(ev, notifyTools));
 document.addEventListener("sakina:trackchange", notifyTools);
 window.sakinaApp = {
+  alternateAudio(url) {
+    const prefix = Object.keys(ALT_SOURCES).find(k => url.startsWith(k));
+    return prefix ? ALT_SOURCES[prefix] + url.slice(prefix.length) : "";
+  },
   store, toast, ard, esc, track,
   audio,
   playSurah: playSurahN,
@@ -4101,8 +4096,8 @@ window.sakinaApp = {
     if (RECITERS.length) return RECITERS;
     /* before «اقرأ واستمع» has opened: the list warmed on home (c:reciters), Hafs only, as there */
     try { const c = store.get("c:reciters", null), l = c && (c.reciters || (c.d && c.d.reciters));
-      if (Array.isArray(l)) return l.filter(x => (x.moshaf || []).some(isHafsMoshaf)).map(x => ({ id: x.id, name: String(x.name).trim() })).concat(CUSTOM_RECITERS.map(x => ({ id: x.id, name: x.name }))); } catch (e) {}
-    return CUSTOM_RECITERS.map(x => ({ id: x.id, name: x.name }));
+      if (Array.isArray(l)) return l.filter(x => (x.moshaf || []).some(isHafsMoshaf)).map(x => ({ id: x.id, name: String(x.name).trim() })).concat(CUSTOM_RECITERS.map(x => ({ id: x.id, name: x.name, aliases: x.aliases }))); } catch (e) {}
+    return CUSTOM_RECITERS.map(x => ({ id: x.id, name: x.name, aliases: x.aliases }));
   },
   openReciter: id => { if (location.hash !== "#quran") location.hash = "#quran";
     let tries = 0; const go = () => { if (RECITERS.some(x => x.id === id)) openReciter(id); else if (++tries < 80) setTimeout(go, 100); }; setTimeout(go, 60); },
@@ -4114,7 +4109,7 @@ window.sakinaApp = {
 { let toolsOn = false;
   const loadTools = () => { if (toolsOn) return; toolsOn = true;
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=2c116ef8"; document.head.appendChild(l);
-    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=28f0976a"; t.async = true; document.head.appendChild(t); };
+    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=1de6cf1f"; t.async = true; document.head.appendChild(t); };
   const onHome = !location.hash || location.hash === "#radio";
   if (!onHome) loadTools();
   else { (window.requestIdleCallback || (f => setTimeout(f, 2500)))(loadTools, { timeout: 4000 });

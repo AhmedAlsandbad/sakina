@@ -536,8 +536,8 @@
 "h": "ae6eef4e91988342"
 },
 "en/prayer-times/new-york": {
-"d": "2026-12-29",
-"h": "b9a639c1aa4dc8ef"
+"d": "2026-12-30",
+"h": "ddc52506bce2d99e"
 },
 "en/prayer-times/oran": {
 "d": "2026-12-30",
@@ -564,8 +564,8 @@
 "h": "a34eeb308bcce329"
 },
 "en/prayer-times/toronto": {
-"d": "2026-12-29",
-"h": "4aab635e0ea18830"
+"d": "2026-12-30",
+"h": "dd0b58d248e09be5"
 },
 "en/prayer-times/tunis": {
 "d": "2026-12-30",
@@ -632,8 +632,8 @@
 "h": "8537e5f7e0860266"
 },
 "en/reciters": {
-"d": "2026-12-27",
-"h": "1753a942f36ff51a"
+"d": "2026-12-30",
+"h": "34b35231e2e7c0dd"
 },
 "en/reciters/abdulbari-al-thubaiti": {
 "d": "2026-12-27",
@@ -1335,6 +1335,10 @@
 "d": "2026-12-27",
 "h": "81cc087381094fce"
 },
+"en/reciters/mohamed-obada": {
+"d": "2026-12-30",
+"h": "0d5cbc436247b43f"
+},
 "en/reciters/mostafa-ismail": {
 "d": "2026-12-27",
 "h": "8400e873e2b6335d"
@@ -1700,8 +1704,8 @@
 "h": "d90ed9b35c6768a2"
 },
 "en/sitemap": {
-"d": "2026-12-27",
-"h": "00a21dfaf88fab1a"
+"d": "2026-12-30",
+"h": "d86d7a4a455e3288"
 },
 "en/sources": {
 "d": "2026-12-30",
@@ -2304,8 +2308,8 @@
 "h": "ab48d6ce559b21aa"
 },
 "prayer-times/new-york": {
-"d": "2026-12-29",
-"h": "ad6be4947332bfe0"
+"d": "2026-12-30",
+"h": "f9292e6d4b1fb499"
 },
 "prayer-times/oran": {
 "d": "2026-12-30",
@@ -2332,8 +2336,8 @@
 "h": "c4771a975e94bf6e"
 },
 "prayer-times/toronto": {
-"d": "2026-12-29",
-"h": "8546d258f0185cb9"
+"d": "2026-12-30",
+"h": "f274cbee7421f519"
 },
 "prayer-times/tunis": {
 "d": "2026-12-30",
@@ -2400,8 +2404,8 @@
 "h": "ff72b6c28dff2fd4"
 },
 "reciters": {
-"d": "2026-12-27",
-"h": "1908e59c7db4c34c"
+"d": "2026-12-30",
+"h": "4f46efe1412e8d3c"
 },
 "reciters/abdulbari-al-thubaiti": {
 "d": "2026-12-27",
@@ -3102,6 +3106,10 @@
 "reciters/mohamed-mahmoud-al-tablawi/ya-sin": {
 "d": "2026-12-27",
 "h": "513e1a52106cbd34"
+},
+"reciters/mohamed-obada": {
+"d": "2026-12-30",
+"h": "4059b4d92f823dfa"
 },
 "reciters/mostafa-ismail": {
 "d": "2026-12-27",

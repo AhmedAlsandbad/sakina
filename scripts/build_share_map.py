@@ -43,6 +43,8 @@ def build_block() -> str:
     surah_number = {s["slug"]: s["number"] for s in registries["surahs"]}
     detail: dict[str, list] = {}
     for r in registries["reciters"]:
+        if not r["surah_pages"]:  # Full-mushaf profiles use the app deep link.
+            continue
         keys = {base_key(u) for u in r["audio"].values()}
         if len(keys) != 1:
             raise SystemExit(f"reciter {r['slug']}: multiple audio bases {keys}")
