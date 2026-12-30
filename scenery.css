@@ -160,3 +160,7 @@ html:root.wp-home body #v-radio>#ayahDay{animation:none!important;opacity:1!impo
 :root:is(.wp-ramadan,.wp-khatma,.wp-quiz):not(.wdone){background:linear-gradient(#1d3350,#3f5a7b 58%,transparent) 50% 0/100% 400px no-repeat,var(--night)!important}
 @media(prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]):not(.wdone)>body>:is(.wpg,.wroom){animation:w-in .6s ease-out both}}
 @keyframes w-in{from{opacity:0}}
+/* visible edge to visible edge (his note: the gaps are too large): 16 under the radio's feet, 30 above the arch and 30 under it */
+html:root.wp-home body #v-radio>#stations.stations{margin-top:16px!important;padding-bottom:18px!important}
+html:root.wp-home body #v-radio>#ayahDay.ayah-day{margin-top:-2px!important}
+html:root.wp-home body #v-radio>.hub-note-wrap{margin-top:2px!important}html:root.wp-home body #v-radio>.hub-note-wrap>.hub-note{margin-top:8px!important}
