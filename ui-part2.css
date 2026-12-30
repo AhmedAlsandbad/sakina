@@ -5574,3 +5574,5 @@ html.read-focus #qReading#qReading>.mx-recall:not([hidden]){display:flex!importa
 html body .scene #scNextTx .in{font-family:var(--f-body)!important;font-size:clamp(1.0625rem,4.6vw,1.25rem)!important;font-weight:600!important;color:rgba(255,248,236,.9)!important;letter-spacing:0}
 /* the date pill: space on both sides of the dot between the Hijri and the Gregorian date (the pill is inline-block, so no gap) */
 html body .scene #hubDate .hd-sep{margin-inline:6px}
+/* phone on its side, in this mode only: the page takes the width so its words can be read, and it is what glides down */
+@media (orientation:landscape) and (max-height:500px){html.read-focus.mx-autoing #qReading#qReading#qReading .mushaf-art{width:min(100%,760px)!important}}
