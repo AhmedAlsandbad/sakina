@@ -1160,7 +1160,9 @@ function sleepLabel() {
   if (!P.sleepEnd) { b.classList.remove("on"); t.textContent = ""; return; }
   b.classList.add("on"); t.textContent = ard(Math.max(0, Math.ceil((P.sleepEnd - Date.now()) / 60000))) + "د";
 }
-$("#sleepBtn").onclick = () => { openSheet(true); $("#sleepSel").focus(); };
+/* Dec 29 (live check): the timer buttons outside the player open the player with its timer sheet already open */
+$("#sleepBtn").onclick = () => { openSheet(true); setTimeout(() => { const sh = $("#sheet"), pill = sh && sh.querySelector(".sk-sleep");
+  if (pill && !sh.classList.contains("sk-sleep-open")) pill.click(); else { const s = $("#sleepSel"); if (s) s.focus(); } }, 80); };
 $("#sleepSel").onchange = e => setSleep(+e.target.value);
 // Label refresh is display-only; sleepCheck() (timeupdate + its own 1s tick) still enforces the timer while hidden.
 setInterval(() => { if (!document.hidden) sleepLabel(); }, 20000);
@@ -3965,9 +3967,9 @@ window.sakinaApp = {
     addEventListener("hashchange", loadTools, { once: true });
     ["pointerdown", "keydown"].forEach(ev => addEventListener(ev, loadTools, { once: true, passive: true })); } }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=44f533b3"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=bcbf401f"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
-{ const m = document.createElement("script"); m.src = "/motion.js?v=53e37f48"; m.async = true; document.head.appendChild(m); }
+{ const m = document.createElement("script"); m.src = "/motion.js?v=7ddec937"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */
 { const m = document.createElement("script"); m.src = "/home-polish.js?v=99a39de1"; m.async = true; document.head.appendChild(m); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
