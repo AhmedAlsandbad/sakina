@@ -5677,7 +5677,7 @@ html body #v-ruqyah .r-panel>:is(.r-faces,.r-reps,.wide){grid-column:1/-1}html b
 .r-face{display:block;width:56px;height:56px;border-radius:50%;padding:3px;box-shadow:inset 0 0 0 1px var(--rule)}.r-face img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;opacity:.82}
 .r-faces [aria-pressed="true"]{color:var(--ink);font-weight:600}.r-faces [aria-pressed="true"] .r-face{box-shadow:inset 0 0 0 2.500px var(--gold),0 8px 20px -10px var(--gold)}.r-faces [aria-pressed="true"] img{opacity:1}
 html body #v-ruqyah #rPlay{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:999px;font-size:1.125rem!important}
-html body #v-ruqyah #rPlay::before{content:"";width:18px;height:18px;flex:none;background:currentColor;clip-path:polygon(82% 50%,14% 8%,14% 92%);transform:scaleX(-1)}html body #v-ruqyah #rPlay[aria-pressed="true"]::before{clip-path:polygon(12% 8%,38% 8%,38% 92%,62% 92%,62% 8%,88% 8%,88% 92%,12% 92%)}
+html body #v-ruqyah #rPlay::before{content:"";width:18px;height:18px;flex:none;background:currentColor;clip-path:polygon(82% 50%,14% 8%,14% 92%)}html body #v-ruqyah #rPlay[aria-pressed="true"]::before{clip-path:polygon(12% 8%,38% 8%,38% 92%,62% 92%,62% 8%,88% 8%,88% 92%,12% 92%)}
 .r-reps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:16px;background:color-mix(in srgb,var(--gold) 10%,transparent)}
 .r-reps button{min-height:44px;padding:0 2px;border:0;border-radius:12px;background:none;color:var(--ink);font:500 .875rem/1.4 var(--f-body);cursor:pointer}.r-reps [aria-pressed="true"]{background:var(--gold);color:var(--gold-ink);font-weight:600}
 :is(.r-faces,.r-reps) button:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:12px}
@@ -5707,3 +5707,4 @@ html body #v-adhkar #adhList .dhikr>p{text-align:center!important}html body #v-a
 @media(min-width:700px){html body #v-adhkar #adhList.adh-one{display:block!important;max-width:720px;margin-inline:auto!important}html body #v-adhkar #adhContent>.adh-nav{width:100%;max-width:720px;align-self:center}}
 html body #v-quran :is(.list-tools,.rad-filters,.rad-cats){-webkit-mask:none!important;mask:none!important}
 html:not([data-motion="reduce"]) #v-adhkar #adhList.adh-one .dhikr-cell.ad-in .dhikr>p{-webkit-mask:none;mask:none;animation:none}
+html body #rReader .part h3.rq-head span.rq-t{font:700 1.625rem/1.5 "Aref Ruqaa",Tahoma,sans-serif!important;color:var(--gold)}
