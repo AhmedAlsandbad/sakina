@@ -2738,18 +2738,22 @@ async function sleepVerses(r) {
   catch (e) { if (own === "ar.alafasy") throw e; return { urls: await tryEd("ar.alafasy"), sub: "مشاري العفاسي" }; }
 }
 $("#sleepPlay").onclick = () => {
-  if (P.cur && String(P.cur.key).startsWith("sleep:")) { toggle(); return; }
   const r = RUQYAH_RECITERS.find(x => x.id === $("#sleepReader").value); if (!r) return;
-  const q = SLEEP_SURAS.map(([n, title]) => ({kind:"file", key:"sleep:"+n, title, sub:r.name, eyebrow:"ورد ما قبل النوم", url:r.base + String(n).padStart(3,"0") + ".mp3"}));
+  /* row 76 (Dec 30): a paused wird resumes only when it is the reciter now chosen, and resuming applies the timer now
+     chosen; another reciter starts the wird again in that voice */
+  if (P.cur && String(P.cur.key).startsWith("sleep:") && P.cur.wr === r.id) { const resume = !P.want; toggle(); if (resume) setSleep(+$("#sleepTimer").value); return; }
+  const q = SLEEP_SURAS.map(([n, title]) => ({kind:"file", key:"sleep:"+n, title, sub:r.name, wr:r.id, eyebrow:"ورد ما قبل النوم", url:r.base + String(n).padStart(3,"0") + ".mp3"}));
   play(q[0], q, 0); const mins = +$("#sleepTimer").value; setSleep(mins);
   track("sleep_routine_start", { reciter: r.name, timer: mins });
   sleepVerses(r).then(({ urls, sub }) => {
     if (P.queue !== q) return;
-    const verses = urls.map((url, i) => ({kind:"file", key:"sleep:2:" + (285 + i), title: i ? "سورة البقرة · الآية ٢٨٦" : "سورة البقرة · الآية ٢٨٥", sub, eyebrow:"ورد ما قبل النوم", url}));
+    const verses = urls.map((url, i) => ({kind:"file", key:"sleep:2:" + (285 + i), title: i ? "سورة البقرة · الآية ٢٨٦" : "سورة البقرة · الآية ٢٨٥", sub, wr:r.id, eyebrow:"ورد ما قبل النوم", url}));
     q.splice(1, 0, ...verses);
     if (P.qi > 0) P.qi += verses.length;
   }).catch(() => {});
 };
+/* row 76: a timer chosen while the wird plays applies at once */
+$("#sleepTimer").addEventListener("change", () => { if (P.cur && String(P.cur.key).startsWith("sleep:") && P.want) setSleep(+$("#sleepTimer").value); });
 $("#adhReset").onclick = () => { store.del(adhKey()); renderAdhkar(); toast("تم تصفير العدّاد"); };
 
 $("#dockToggle").onclick = () => { const compact = $("#dock").classList.toggle("compact"); $("#dockToggle").setAttribute("aria-expanded", String(!compact)); $("#dockToggle").setAttribute("aria-label", compact ? "إظهار المشغل" : "تصغير المشغل"); };
