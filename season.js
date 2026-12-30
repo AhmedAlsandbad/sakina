@@ -310,6 +310,33 @@
 
   window.SakinaSeason = { hijri: hijri, now: now, fastReasons: fastReasons, nextFast: nextFast, ramadanInfo: ramadanInfo, season: season, applyTheme: applyTheme, setTheme: setTheme };
 
+  /* Row 77 (Dec 30): a page left open across midnight, or brought back from the background on a new day,
+     refreshes the Hijri date, the Ramadan countdown and the fasting line. An open «اقرأ المزيد» stays open. */
+  function homeTitle() {
+    var el = document.getElementById("ramadanHome"), t = document.getElementById("ramadanHomeTitle"); if (!el || !t || EN) return;
+    var h = hijri(now()), info = ramadanInfo(now());
+    if (h.m === 9) { t.textContent = "رمضان كريم · اليوم " + ard(h.d) + " من رمضان"; el.classList.remove("rh-count"); el.hidden = false; return; }
+    if (h.m === 10 && h.d <= 3) { t.textContent = "عيد مبارك، تقبّل الله منا ومنكم"; el.classList.remove("rh-count"); el.hidden = false; return; }
+    if ((h.m !== 7 && h.m !== 8) || !info || !info.days) { el.hidden = true; return; }
+    if (info.days === 1) t.textContent = "رمضان يبدأ غدًا بإذن الله";
+    else { t.textContent = ""; var nb = document.createElement("span"); nb.className = "rh-n"; nb.textContent = ard(info.days); t.append("رمضان بعد ", nb, (info.days <= 10 ? " أيام" : " يومًا") + " بإذن الله"); }
+    el.classList.add("rh-count"); el.hidden = false;
+  }
+  var dayKey = function () { var d = now(), k = d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate(), tz;
+    /* the home date follows the chosen city's clock, so its midnight counts too */
+    try { tz = JSON.parse(localStorage.getItem("sakina:cityTz") || "null") || undefined; if (tz) k += "|" + new Intl.DateTimeFormat("en-CA", { timeZone: tz }).format(d); } catch (e) {}
+    return k; }, lastDay = dayKey();
+  function newDay() {
+    var k = dayKey(); if (k === lastDay) return; lastDay = k;
+    try { homeTitle(); homeCard(); } catch (e) {}
+    var c = document.getElementById("seasonCard"), open = c ? [].map.call(c.querySelectorAll("details"), function (d) { return d.open; }) : [];
+    if (c) { seasonCard(); var c2 = document.getElementById("seasonCard"); if (c2) [].forEach.call(c2.querySelectorAll("details"), function (d, i) { if (open[i]) d.open = true; }); }
+    try { document.dispatchEvent(new CustomEvent("sakina:newday")); } catch (e) {}
+  }
+  setInterval(function () { if (!document.hidden) newDay(); }, 60000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) newDay(); });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) newDay(); });
+
   function init() {
     applyTheme();
     homeCard();
