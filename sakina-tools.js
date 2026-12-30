@@ -773,10 +773,22 @@
     var SEQ = [["سبحان الله", 33], ["الحمد لله", 33], ["الله أكبر", 33], ["لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير", 1]];
     function load() {
       S = store.get("tasbih", null) || {};
-      if (S.date !== todayKey()) { S.date = todayKey(); S.total = 0; S.count = 0; S.seq = null; }
+      if (S.date !== todayKey()) { S.date = todayKey(); S.total = 0; S.count = 0; S.seq = null; S.undo = []; }
       if (!S.dhikr) S.dhikr = PRESETS[0];
       if (S.target == null) S.target = 33;
+      if (!S.byDhikr || typeof S.byDhikr !== "object") S.byDhikr = {};
+      if (S.lifetime == null) S.lifetime = S.total || 0;
+      if (!Array.isArray(S.undo)) S.undo = [];
     }
+    /* same day streak rule as the /tasbih/ page, which shares this record */
+    function markDay() {
+      var t = todayKey(), y = new Date(); y.setDate(y.getDate() - 1);
+      var yk = y.getFullYear() + "-" + String(y.getMonth() + 1).padStart(2, "0") + "-" + String(y.getDate()).padStart(2, "0");
+      if (S.lastDay === t) return;
+      S.streak = S.lastDay === yk ? (S.streak || 0) + 1 : 1; S.lastDay = t;
+    }
+    /* the /tasbih/ page's vibration switch counts here too */
+    function buzz(p) { if (S.vibrate === false) return; vibrate(p); }
     function save() { store.set("tasbih", S); }
     var beadsN = 0;
     function build() {
@@ -793,8 +805,9 @@
       btn.addEventListener("click", tap);
       m.body.addEventListener("click", function (e) {
         var b = e.target.closest("button"); if (!b || b === btn) return;
-        if (b.dataset.p) { S.dhikr = PRESETS[+b.dataset.p]; S.count = 0; S.seq = null; }
-        else if (b.dataset.t != null) { S.target = +b.dataset.t; S.seq = null; }
+        load();
+        if (b.dataset.p) { if (S.seq != null || S.dhikr !== PRESETS[+b.dataset.p]) { S.dhikr = PRESETS[+b.dataset.p]; S.count = 0; S.seq = null; } }
+        else if (b.dataset.t != null) { S.target = +b.dataset.t; S.seq = null; if (S.target && S.count >= S.target) S.count = 0; }
         else if (b.hasAttribute("data-reset")) { S.count = 0; if (S.seq) S.seq = 0; }
         else if (b.hasAttribute("data-seq")) { S.seq = 0; S.count = 0; }
         else return;
@@ -815,17 +828,23 @@
     function cur() { if (S.seq != null && SEQ[S.seq]) return { d: SEQ[S.seq][0], t: SEQ[S.seq][1] }; return { d: S.dhikr, t: S.target }; }
     function flash(cls) { var b = $(".tb-btn", m.body); b.classList.remove(cls); void b.offsetWidth; b.classList.add(cls); }
     function tap() {
-      if (S.date !== todayKey()) load();
+      /* start from what is saved now (another tab or the /tasbih/ page may have
+         counted), and keep lifetime, per-dhikr, streak and undo in step with
+         that page, which shares this record (Dec 29 audit) */
+      load();
       var c = cur(), done = false;
+      S.undo.push({ d: c.d, s: S.seq, c: S.count || 0, k: S.dhikr });
+      if (S.undo.length > 60) S.undo = S.undo.slice(-60);
       S.count++; S.total = (S.total || 0) + 1;
+      S.lifetime = (S.lifetime || 0) + 1; S.byDhikr[c.d] = (S.byDhikr[c.d] || 0) + 1; markDay();
       if (c.t && S.count >= c.t) {
-        vibrate([40, 60, 120]); done = true;
+        buzz([40, 60, 120]); done = true;
         if (S.seq != null) {
           if (S.seq < SEQ.length - 1) { S.seq++; S.count = 0; }
           else { S.seq = null; S.count = 0; toast("أتممتَ تسبيح ما بعد الصلاة، تقبّل الله"); }
         } else { toast("أتممتَ " + ard(c.t) + "، بارك الله فيك"); S.count = 0; }
-      } else if (!c.t && S.count % 33 === 0) { vibrate([20, 40, 20]); done = true; }
-      else vibrate(10);
+      } else if (!c.t && S.count % 33 === 0) { buzz([20, 40, 20]); done = true; }
+      else buzz(10);
       save(); paint(true);
       if (done) flash("tb-done");
     }
@@ -847,7 +866,7 @@
       $("[data-seq]", b).setAttribute("aria-pressed", String(S.seq != null));
       var steps = $(".tb-steps", b); steps.hidden = S.seq == null;
       steps.querySelectorAll("li").forEach(function (li) { var k = +li.dataset.s; li.className = S.seq == null ? "" : k < S.seq ? "done" : k === S.seq ? "cur" : ""; });
-      if (!fromTap || S.total % 10 === 0) $(".tb-total", b).textContent = "مجموع أذكارك في السبحة اليوم: " + ard(S.total || 0);
+      $(".tb-total", b).textContent = "مجموع أذكارك في السبحة اليوم: " + ard(S.total || 0);
       if (fromTap) { var nn = $(".tb-n", b); nn.classList.remove("pop"); void nn.offsetWidth; nn.classList.add("pop"); }
     }
     function open() { load(); if (!m) build(); paint(); m.open(); track("tasbih_open"); }

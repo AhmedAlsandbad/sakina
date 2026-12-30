@@ -210,18 +210,42 @@
   const paintNeedle = () => {
     needle.style.transform = "rotate(" + (qibla.bearing - (heading || 0)) + "deg)";
   };
-  tools.querySelector("#qiblaCompass").addEventListener("click", async e => {
+  /* Dec 29 audit: only a true-north heading (iOS webkitCompassHeading, or an
+     absolute orientation event) may move the needle and say "you are facing
+     the qibla"; a relative reading points anywhere. The button is kept before
+     the permission await (currentTarget is null after it, which showed
+     "not available" on iPhone after allowing), the screen rotation is taken
+     into account, and a second tap turns the compass off instead of adding
+     listeners. */
+  let compassOn = false, onOrient = null, relTimer = 0;
+  const compassBtn = tools.querySelector("#qiblaCompass");
+  const btnIdle = compassBtn.textContent;
+  const stopCompass = () => {
+    if (onOrient) {
+      window.removeEventListener("deviceorientationabsolute", onOrient, true);
+      window.removeEventListener("deviceorientation", onOrient, true);
+    }
+    clearTimeout(relTimer);
+    onOrient = null; compassOn = false; heading = null;
+    compassBtn.textContent = btnIdle;
+    paintNeedle();
+  };
+  compassBtn.addEventListener("click", async () => {
     const note = tools.querySelector("#ptNote");
+    const btn = compassBtn;
+    if (compassOn) { stopCompass(); note.textContent = ""; return; }
     const begin = () => {
-      let sawAbsolute = false, aligned = false, sx = null, sy = null;
-      const onOrient = ev => {
-        /* Absolute and relative alpha disagree; once absolute arrives,
-           ignore the relative stream instead of flipping between them. */
-        if (ev.type === "deviceorientationabsolute") sawAbsolute = true;
-        else if (sawAbsolute && ev.webkitCompassHeading == null) return;
-        const h = ev.webkitCompassHeading != null ? ev.webkitCompassHeading
-          : (ev.alpha != null ? 360 - ev.alpha : null);
+      let aligned = false, sx = null, sy = null, trusted = false;
+      compassOn = true;
+      onOrient = ev => {
+        let h = null;
+        if (ev.webkitCompassHeading != null && Number.isFinite(ev.webkitCompassHeading)) h = ev.webkitCompassHeading;
+        else if ((ev.type === "deviceorientationabsolute" || ev.absolute === true) && ev.alpha != null) h = 360 - ev.alpha;
         if (h == null || !Number.isFinite(h)) return;
+        trusted = true;
+        const turn = (screen.orientation && typeof screen.orientation.angle === "number") ? screen.orientation.angle
+          : (typeof window.orientation === "number" ? window.orientation : 0);
+        h = (h + turn + 360) % 360;
         /* Circular EMA: raw sensor heading jittered the needle every event. */
         const rad = h * Math.PI / 180, a = 0.15;
         sx = sx == null ? Math.sin(rad) : sx + a * (Math.sin(rad) - sx);
@@ -238,14 +262,20 @@
       };
       window.addEventListener("deviceorientationabsolute", onOrient, true);
       window.addEventListener("deviceorientation", onOrient, true);
-      e.currentTarget.textContent = EN ? "Compass on — turn until the needle points up" : "البوصلة تعمل — أدر الهاتف حتى يشير السهم لأعلى";
+      btn.textContent = EN ? "Compass on — turn until the needle points up (tap to stop)" : "البوصلة تعمل — أدر الهاتف حتى يشير السهم لأعلى (اضغط للإيقاف)";
+      relTimer = setTimeout(() => {
+        if (!trusted && compassOn) {
+          stopCompass();
+          note.textContent = EN ? "This browser gives no true-north reading; use the bearing above." : "هذا المتصفح لا يعطي اتجاه الشمال الحقيقي؛ استخدم الدرجة أعلاه.";
+        }
+      }, 2500);
     };
     if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
-      try {
-        const s = await DeviceOrientationEvent.requestPermission();
-        if (s === "granted") begin();
-        else note.textContent = EN ? "Compass permission was not granted." : "لم يُسمح باستخدام البوصلة.";
-      } catch (err) { note.textContent = EN ? "Compass is not available here." : "البوصلة غير متاحة هنا."; }
+      let s = "denied";
+      try { s = await DeviceOrientationEvent.requestPermission(); }
+      catch (err) { note.textContent = EN ? "Compass is not available here." : "البوصلة غير متاحة هنا."; return; }
+      if (s === "granted") begin();
+      else note.textContent = EN ? "Compass permission was not granted." : "لم يُسمح باستخدام البوصلة.";
     } else if ("DeviceOrientationEvent" in window) begin();
     else note.textContent = EN ? "This device has no compass; use the bearing above." : "لا بوصلة في هذا الجهاز؛ استخدم الدرجة أعلاه.";
     if (window.sakinaTrack) window.sakinaTrack("qibla_compass", { page_path: location.pathname });
