@@ -104,6 +104,7 @@ class World {
 const skyLayer = (h, d = .45) => '<div class="k-sky" data-d="' + d + '" style="height:' + h + 'px"></div>';
 const layer = (w, h, d, body, cls = "", x) => '<div class="k-ly ' + cls + '" data-d="' + d + '"' + (x != null ? ' data-x="' + x + '"' : "") + ">" + svg(w, h, body) + "</div>";
 function bush(x, y, s) { return '<g class="k-bush k-sway" style="--i:1" transform="translate(' + R1(x) + " " + R1(y) + ") scale(" + s + ')"><path d="M-34 4C-42-10-30-22-20-20C-18-34 2-38 8-26C20-34 36-22 30-10C40-6 38 4 32 4z"/><path class="hl" d="M-18-14C-14-24 0-26 4-18C-2-20-12-20-18-14z"/></g>'; }
+const wide = w => w >= 900;
 /* every page closes with its own quiet piece of the scene, so the last line still stands inside the picture */
 const closing = {
   hills(w, H) { return '<div class="k-ly end" style="top:auto;bottom:0">' + svg(w, 190, '<path class="en1" d="' + wave(w, x => 74 - 26 * Math.exp(-(((x - w * .2) / (w * .22)) ** 2)) + 5 * Math.sin(x / 40), 190) + '"/><g class="en-p">' + Draw.palm(w * .8, 120, 1.05, 1) + Draw.palm(w * .87, 126, .75, 2) + '</g><path class="en2" d="' + wave(w, x => 118 + 8 * Math.sin(x / w * 6 + 1), 190) + '"/>') + "</div>"; }
@@ -113,6 +114,84 @@ const host = document.createElement("div"); host.className = "wscene wpg"; host.
 host.innerHTML = '<svg width="0" height="0" style="position:absolute"><defs><radialGradient id="lampG"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".75"/><stop offset=".45" stop-color="#ffd488" stop-opacity=".22"/><stop offset="1" stop-color="#ffd488" stop-opacity="0"/></radialGradient><linearGradient id="wrg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="wr0"/><stop offset="1" class="wr1"/></linearGradient><linearGradient id="wsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--s1)"/><stop offset=".62" style="stop-color:var(--s2)"/><stop offset="1" style="stop-color:var(--s3)"/></linearGradient></defs></svg><div class="wtop"></div><div class="wmid"></div><div class="wend"></div>';
 document.body.prepend(host); if (PG !== "home") root.classList.add("wp-" + PG);
 const topEl = $(".wtop", host), mid = $(".wmid", host), endEl = $(".wend", host), hub = $("#hubScene"), W2 = () => innerWidth >= 900;
+/* whole-page scenes for a section: each is one place in the same world */
+const Scenes = {
+  /* اقرأ واستمع: a terrace at the edge of the land, where the open mushaf stands on its rehal and gives its own light */
+  listen(w, H) {
+    const dn = PG === "home" || wide(w) ? 0 : 202, hh = (wide(w) ? 560 : 488) + dn, hz = (wide(w) ? 332 : 296) + dn, c = w / 2; 
+    this.arc = { x0: w * .86, x1: w * .14, y: hz - 6, h: hz - 6 - (wide(w) ? 156 : 150) };
+    const far = wave(w, x => hz + 4 - 26 * Math.exp(-(((x - w * .8) / (w * .24)) ** 2)) - 16 * Math.exp(-(((x - w * .12) / (w * .2)) ** 2)) + 3 * Math.sin(x / 47), hh), mid = wave(w, x => hz + 34 - 12 * Math.sin(x / w * 4.2 + .7), hh);
+    const py = hz + 74, st = [];
+    for (let i = 0, n = Math.ceil(w / 44) + 1, bw = w / (n - 1); i < n; i++) st.push('<path class="tr-b" d="' + Draw.arch(R1(i * bw - 13), R1(i * bw + 13), py + 9, py + 22, py + 40) + '"/>');
+    return skyLayer(hh + 60) + layer(w, hz + 40, .42, Draw.stars(w, hz - 40, wide(w) ? 60 : 32) + Draw.orb(18, "li") + Draw.clouds(w, 120, wide(w) ? 1.5 : 1) + Draw.birds(w * .2, 210, .9), "ly-sky", 8) +
+      layer(w, hh, .3, '<path class="h1" d="' + far + '"/>' + Draw.mosque(w * .83, hz - 14, .62, -1) + Draw.houses(w * .9, hz - 8, .7), "", 14) +
+      layer(w, hh, .18, '<path class="h2" d="' + mid + '"/>' + Draw.palm(w * .09, hz + 40, 1.25, 0) + Draw.palm(w * .165, hz + 46, .9, 2) + Draw.cypress(w * .93, hz + 44, .9) + Draw.cypress(w * .965, hz + 46, .7), "", 22) +
+      '<div class="k-halo" style="left:' + c + "px;top:" + (hz - 40) + 'px"></div>' +
+      layer(w, hh + 40, 0, '<defs>' + Draw.lattice("ltA", 30) + '</defs><rect class="tr-f" y="' + (py + 6) + '" width="' + w + '" height="60"/><rect class="tr-t" y="' + (py - 4) + '" width="' + w + '" height="12"/>' + st.join("") + '<rect class="tr-t" y="' + (py + 42) + '" width="' + w + '" height="6"/>', "", 0) +
+      '<div class="tr-floor" style="top:' + (py + 46) + 'px"><svg class="tr-l" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path d="' + [14, 34, 62, 100, 152, 224].map(y => "M0 " + y + "H400").join("") + [-900, -620, -400, -230, -100, 0, 100, 200, 300, 400, 500, 630, 800, 1020, 1300].map(x => "M" + R1(200 + (x - 200) * .32) + " 0L" + x + " 300").join("") + '"/></svg></div>' + layer(w, hh, 0, '<ellipse class="wsh" cx="' + c + '" cy="' + (hh - 64) + '" rx="' + (wide(w) ? 150 : 116) + '" ry="11"/>' + rehal(c, hh - 68, wide(w) ? 1.7 : 1.34, .4), "", 30) + closing.hills(w, H);
+  },
+  /* الأذكار: a quiet room by a window. The view outside is the hour of the chosen adhkar */
+  adhkar(w, H) {
+    const W = wide(w), ww = W ? 640 : Math.min(w - 76, 420), x0 = (w - ww) / 2, x1 = x0 + ww, dn = PG === "home" ? 0 : 60, yt = (W ? 88 : 76) + dn, yb = (W ? 420 : 352) + dn, ys = yt + (W ? 170 : 128), hz = yb - 84, vh = yb - yt;
+      this.arc = { x0: ww * .84, x1: ww * .16, y: hz - yt - 4, h: (hz - yt) * .2 };
+    const a = Draw.arch(x0, x1, yt, ys, yb), o = 11, ab = Draw.arch(x0 - o, x1 + o, yt - o * 1.25, ys, yb), out = Draw.arch(x0 - 24, x1 + 24, yt - 29, ys, yb);
+    const hy = hz - yt, far = wave(ww, x => hy + 6 - 18 * Math.exp(-(((x - ww * .3) / (ww * .3)) ** 2)) + 2 * Math.sin(x / 31), vh), near = wave(ww, x => hy + 36 + 5 * Math.sin(x / ww * 5 + 1), vh);
+    const beads = []; for (let i = 0; i < 25; i++) { const t = i / 24, bx = x1 - 66 + Math.sin(t * Math.PI) * 26 * (t < .5 ? -1 : -1) + (t - .5) * 34, by = yb + 24 + Math.sin(t * Math.PI) * 92; beads.push([bx, by]); }
+    return '<div class="rm-wall"></div>' + layer(w, yb + 420, 0, "<defs>" + Draw.lattice("ltW", 34) + Draw.lattice("ltS", 13, "lt lts") + '<radialGradient id="rvG" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>' +
+        '<path class="wn-sh" d="' + out + 'Z" transform="translate(0 7)"/><path class="wn-o" d="' + out + 'Z"/><path class="wn-ab" d="' + ab + '"/><path class="wn-g" d="' + out + '"/><path class="wn-r" d="' + a + 'Z"/>', "", 0) +
+      '<div class="win" style="left:' + x0 + "px;top:" + yt + "px;width:" + ww + "px;height:" + vh + "px;clip-path:path('" + Draw.arch(0, ww, 0, ys - yt, vh) + "Z')\">" +
+        '<div class="k-sky" style="height:' + vh + 'px"></div>' + layer(ww, vh, .1, Draw.stars(ww, hy - 20, W ? 40 : 24, 5) + Draw.orb(17, "wi") + Draw.clouds(ww, 74, .9, [[.0, 120, .8, 0], [.82, 104, .7, 1], [.7, 142, .5, 2]]) + Draw.birds(ww * .16, 142, .85), "ly-sky", 10) +
+        layer(ww, vh, .06, '<path class="h1" d="' + far + '"/>' + Draw.mosque(ww * .3, hy - 8, W ? 1 : .86, -1) + Draw.houses(ww * .46, hy + 2, .9), "", 16) +
+        layer(ww, vh, .02, '<path class="h2" d="' + near + '"/>' + Draw.palm(ww * .88, hy + 44, 1.05, 1) + Draw.palm(ww * .8, hy + 48, .75, 3) + '<path class="h3" d="' + wave(ww, x => hy + 62 + 4 * Math.sin(x / 60), vh) + '"/>', "", 26) + '<div class="win-in"></div></div>' +
+      layer(w, yb + 420, 0, shutter(x0 - 24, yt + 96, yb, W ? 74 : 24, -1) + shutter(x1 + 24, yt + 96, yb, W ? 74 : 24, 1) +
+        '<path class="sl-s" d="M' + (x0 - 34) + " " + (yb + 40) + "h" + (ww + 68) + "l-10 14h-" + (ww + 48) + 'z"/><rect class="sl-t" x="' + (x0 - 38) + '" y="' + yb + '" width="' + (ww + 76) + '" height="13" rx="2"/><rect class="sl-f" x="' + (x0 - 32) + '" y="' + (yb + 13) + '" width="' + (ww + 64) + '" height="27"/><rect x="' + (x0 - 32) + '" y="' + (yb + 13) + '" width="' + (ww + 64) + '" height="27" fill="url(#ltS)"/>' +
+        '<g class="rm-light"><path d="M' + (x0 + 26) + " " + (yb + 70) + "H" + (x1 - 26) + "L" + (x1 + 10) + " " + (yb + 330) + "H" + (x0 - 10) + 'Z"/></g>', "", 0) +
+      '<div class="k-ly" data-d="0">' + svg(w, yb + 40, Draw.plant(x0 + (W ? 40 : 26), yb + 1, W ? 1 : .86)) + "</div>" +
+      '<div class="cordline"><i></i></div>';
+  },
+  /* الدعاء: a mihrab as tall as the page, lit by one lamp; the dua is read inside it */
+  dua(w, H) {
+    const W = wide(w), m = W ? Math.max(40, (w - 860) / 2) : 14, x0 = m + 16, x1 = w - x0, yt = 140, ys = W ? 364 : 304, c = w / 2, yb = H - 146;  this.arc = { x0: w * .8, x1: w * .2, y: 300, h: 180 };
+    const inn = Draw.arch(x0 + 9, x1 - 9, yt + 16, ys + 4, yb);
+    const col = x => '<rect class="cl-s" x="' + (x - 8) + '" y="' + (ys + 22) + '" width="16" height="' + (yb - ys - 48) + '"/><rect class="cl-h" x="' + (x - 4) + '" y="' + (ys + 24) + '" width="3" height="' + (yb - ys - 52) + '"/><path class="cl-c" d="M' + (x - 13) + " " + (ys + 2) + "h26l-3 9c-2 5-3 7-3 12h-14c0-5-1-7-3-12z\"/><path class=\"cl-c\" d=\"M" + (x - 9) + " " + (yb - 26) + "h18l4 14v14h-26v-14z\"/>";
+    return '<div class="mh-wall"></div>' + layer(w, ys + 420, 0, "<defs>" + Draw.lattice("ltM", 40) + '</defs><rect width="' + w + '" height="' + (ys + 40) + '" fill="url(#ltM)" class="mh-pat"/>', "", 4) +
+      '<div class="mh-in" style="left:' + (x0 + 8) + "px;right:" + (x0 + 8) + "px;top:" + (yt + 15) + "px;height:" + (yb - yt - 15) + "px;clip-path:path('" + Draw.arch(0, x1 - x0 - 16, 0, ys - yt - 11, yb - yt - 15) + "Z')\"><div class=\"mh-shaft\"></div><div class=\"mh-shaft two\"></div></div>" +
+      '<div class="k-ly" data-d="0">' + svg(w, H, '<path class="mh-o" d="' + Draw.arch(x0 - 4, x1 + 4, yt - 4, ys, ys + 26) + '"/><path class="mh-ab" d="' + Draw.arch(x0 + 3, x1 - 3, yt + 7, ys + 2, ys + 12) + '"/><path class="mh-gl" d="' + inn + '"/>' + col(x0) + col(x1) +
+        '<path class="mh-base" d="M0 ' + yb + "H" + w + "V" + H + 'H0z"/><rect class="tr-t" y="' + yb + '" width="' + w + '" height="9"/>') + "</div>" +
+      '<div class="k-ly lamply" data-d="-.03" data-x="6">' + svg(w, 260, Draw.lamp(c, yt + 62, W ? 1.1 : .92, 46)) + "</div>" + '<div class="motes" style="height:96px;left:' + (c - 110) + "px;top:" + (yt + 40) + 'px">' + "<i></i>".repeat(9) + "</div>";
+  },
+  /* الرقية: a garden with a stream that runs the whole length of the page and turns between its parts */
+  ruqyah(w, H) {
+    const W = wide(w), hh = W ? 560 : 520, hz = W ? 268 : 250;  this.arc = { x0: w * .47, x1: w * .09, y: hz - 6, h: 62 };
+    const far = wave(w, x => hz + 2 - 20 * Math.sin(x / w * 3 + .4), hh), mid = wave(w, x => hz + 34 - 9 * Math.sin(x / w * 5 + 2), hh), near = wave(w, x => hz + 78 + 8 * Math.sin(x / w * 4 + .6), hh);
+    const bends = $$(".bend", this.host.parentNode).map(b => b.offsetTop + b.offsetHeight / 2), side = i => i % 2 ? w - 9 : 9, sw = W ? 54 : 34;
+    /* the stream comes from the far hill, widens to the foreground, then follows the page */
+    const sx = w * .56, y1 = hh - 16; let line = "M" + R1(sx) + " " + (hz + 40) + "C" + R1(sx + 40) + " " + (hz + 70) + " " + R1(w * .3) + " " + (hz + 92) + " " + R1(w * .42) + " " + (hz + 128) + "S" + R1(w * .86) + " " + (hz + 170) + " " + R1(w * .5) + " " + (hz + 214) + "S9 " + (y1 - 30) + " 9 " + (y1 + 60), y = y1 + 60;
+    bends.forEach((b, i) => { const f = side(i), t = side(i + 1), g = W ? 60 : 44; line += "V" + R1(Math.max(y, b - g - 22)) + "C" + f + " " + R1(b - 4) + " " + R1(lerp(f, t, .16)) + " " + R1(b) + " " + R1(w / 2) + " " + R1(b) + "S" + t + " " + R1(b + 4) + " " + t + " " + R1(b + g + 22); y = b + g + 22; });
+    const end = H - 128, ls = side(bends.length); line += "V" + R1(Math.max(y, end - 70)) + "C" + ls + " " + (end - 20) + " " + R1(w * .5) + " " + (end - 30) + " " + R1(w * .5) + " " + (end + 40);
+    const top = [], pts = [[hz + 40, 5], [hz + 92, 13], [hz + 128, 20], [hz + 170, 27], [hz + 214, 34], [y1, 40]];
+    const bank = []; reseed(21); const legs = [y1 + 40].concat(bends); legs.forEach((ly, i) => { const s = side(i), dir = i % 2 ? -1 : 1, ey = i < bends.length ? bends[i] - 70 : end - 60; for (let yy = ly + 74; yy < ey; yy += 92 + rnd() * 60) { const q = rnd(), bx = s + dir * (sw / 2 + 5); bank.push(q < .38 ? Draw.tuft(bx, yy, .9) : q < .72 ? Draw.flower(bx + dir * 2, yy, Math.floor(rnd() * 3)) : '<ellipse class="st" cx="' + R1(bx) + '" cy="' + R1(yy) + '" rx="' + R1(5 + rnd() * 5) + '" ry="' + R1(3.500 + rnd() * 2) + '"/>'); } });
+    const lily = bends.map((b, i) => '<g class="lily" style="--i:' + i + '" transform="translate(' + R1(w * (i % 2 ? .3 : .68)) + " " + R1(b + 1) + ')"><ellipse class="ll" rx="12" ry="4.600"/><path class="ll-f" d="M0-1c-6-1-7-6-6-8 3 0 5 2 6 5 1-3 3-5 6-5 1 2 0 7-6 8zM0-1c-2-3-2-8 0-11 2 3 2 8 0 11z"/></g>').join("");
+    const reeds = (x, y, s) => '<g class="k-sway" style="--i:2" transform="translate(' + x + " " + y + ") scale(" + s + ')"><path class="rd" d="M0 0C-2-20-1-40 3-62M6 0C6-18 9-36 16-52M-6 0C-8-16-12-30-18-42"/><path class="rd-h" d="M2-62c2-6 4-9 3-14c-4 2-6 9-3 14zM15-52c3-5 6-7 6-12c-5 1-7 7-6 12z"/></g>';
+    return skyLayer(hz + 120) + layer(w, hz + 30, .4, Draw.stars(w, hz - 50, W ? 60 : 30, 11) + Draw.orb(17, "ru") + Draw.clouds(w, 104, W ? 1.4 : .95) + Draw.birds(w * .24, 170, .85), "ly-sky", 8) +
+      layer(w, hh, .26, '<path class="h1" d="' + far + '"/>' + [.05, .11, .16, .87, .93, .98].map((q, i) => Draw.cypress(w * q, hz + 18, .7 + (i % 3) * .16)).join(""), "", 14) +
+      layer(w, hh, .13, '<path class="h2" d="' + mid + '"/>' + bush(w * .02, hz + 52, 1.2) + bush(w * .22, hz + 50, .8) + bush(w * .8, hz + 52, 1) + bush(w * .98, hz + 56, 1.35) + Draw.palm(w * .9, hz + 62, 1.15, 1), "", 20) +
+      '<div class="gd-ground" style="top:' + (hz + 98) + 'px"></div>' +
+      '<div class="k-ly" data-d="0">' + svg(w, H, '<path class="gd-near" d="' + near.replace(/L[\d.-]+ [\d.-]+L-20 [\d.-]+Z$/, "L" + (w + 20) + " " + (hz + 99) + "L-20 " + (hz + 99) + "Z") + '"/>' + streamTop(w, hz, y1) + '<path class="wt-r" stroke-width="' + (sw + 8) + '" d="' + bodyOf(line, y1) + '"/><path class="wt" stroke-width="' + sw + '" d="' + bodyOf(line, y1) + '"/><path class="wt-l" d="' + bodyOf(line, y1) + '"/><path class="wt-l two" d="' + bodyOf(line, y1) + '"/>' + lily + bank.join("") + pond(w, end)) + "</div>" +
+      layer(w, hh + 30, -.05, reeds(w * .07, hh - 6, 1.1) + reeds(w * .12, hh + 4, .8) + Draw.tuft(w * .9, hh - 30, 1.5) + Draw.flower(w * .84, hh - 44, 0) + Draw.flower(w * .9, hh - 60, 1) + Draw.flower(w * .95, hh - 40, 2) + Draw.flower(w * .24, hh - 78, 1), "", 34) + '<div class="ripples"></div>';
+    function streamTop() { return '<path class="wt-r2" d="' + ribbon(w, hz, y1, 5) + '"/><path class="wt-s" d="' + ribbon(w, hz, y1, 0) + '"/><g class="glints">' + (W ? [[.565, 82, 20], [.505, 124, 30], [.42, 164, 44], [.3, 199, 52], [.16, 232, 60]] : [[.5, 70, 12], [.4, 104, 22], [.52, 140, 30], [.66, 168, 34], [.52, 200, 40], [.3, 232, 46]]).map((q, i) => '<path style="--i:' + i + '" d="M' + R1(w * q[0] - q[2] / 2) + " " + (hz + q[1]) + "h" + q[2] + '"/>').join("") + "</g>"; }
+  }
+};
+function shutter(x, y0, y1, w, dir) { const s = w * dir, k = 10; return '<g class="shut"><path class="sh-p" d="M' + x + " " + y0 + "L" + (x + s) + " " + (y0 + k) + "V" + (y1 - 8) + "L" + x + " " + y1 + 'Z"/><path d="M' + (x + s * .14) + " " + (y0 + 8) + "L" + (x + s * .86) + " " + (y0 + k + 6) + "V" + (y1 - 16) + "L" + (x + s * .14) + " " + (y1 - 9) + 'Z" fill="url(#ltS)"/><path class="sh-e" d="M' + (x + s) + " " + (y0 + k) + "V" + (y1 - 8) + '"/></g>'; }
+function rays(x, y) { let o = '<g class="k-rays" style="transform-origin:' + x + "px " + y + 'px">'; for (let i = 0; i < 12; i++) o += '<path transform="rotate(' + i * 30 + " " + x + " " + y + ')" d="M' + (x - 5) + " " + (y - 70) + "L" + (x - 34) + " " + (y - 520) + "H" + (x + 34) + "L" + (x + 5) + " " + (y - 70) + 'Z"/>'; return o + "</g>"; }
+/* the near part of the stream drawn as a shape, so it widens toward the viewer */
+function ribbon(w, hz, y1, g) { const W = w > 900, p = (W ? [[.63, 40, 3], [.6, 62, 7], [.545, 92, 13], [.5, 126, 19], [.43, 160, 26], [.32, 194, 33], [.18, 226, 40], [.06, 262, 44], [.0, y1 - hz + 34, 46]] : [[.56, 40, 3], [.53, 66, 7], [.41, 100, 13], [.45, 132, 19], [.62, 162, 25], [.52, 196, 32], [.26, 230, 38], [.02, y1 - hz + 30, 34]]).map(q => [w * q[0], hz + q[1], q[2] + g]);
+  const cr = (a) => { let d = ""; for (let i = 0; i < a.length - 1; i++) { const p0 = a[i - 1] || a[i], p1 = a[i], p2 = a[i + 1], p3 = a[i + 2] || p2; d += "C" + [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6, p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, p2[0], p2[1]].map(R1).join(" "); } return d; };
+  /* on a phone the banks step sideways; on a wide page the stream runs across, so they step along its own normal, flattened by the view */
+  const off = (q, i, s) => { if (!W) return [q[0] + s * q[2], q[1] + s * q[2] * .1]; const a = p[Math.max(0, i - 1)], b = p[Math.min(p.length - 1, i + 1)], x = b[0] - a[0], y = b[1] - a[1], n = Math.hypot(x, y); return [q[0] + s * q[2] * y / n * 1.3, q[1] - s * q[2] * x / n * .5]; };
+  const L = p.map((q, i) => off(q, i, -1)), R = p.map((q, i) => off(q, i, 1)).reverse(); return "M" + R1(L[0][0]) + " " + R1(L[0][1]) + cr(L) + "L" + R1(R[0][0]) + " " + R1(R[0][1]) + cr(R) + "Z"; }
+function bodyOf(line, y1) { const k = " 9 " + (y1 + 60), i = line.indexOf(k); return "M9 " + (y1 + 8) + "V" + line.slice(i + 3); }
+function pond(w, y) { return '<ellipse class="wt-r2" cx="' + w * .5 + '" cy="' + (y + 62) + '" rx="' + Math.min(w * .42, 340) + '" ry="42"/><ellipse class="wt-s" cx="' + w * .5 + '" cy="' + (y + 61) + '" rx="' + (Math.min(w * .42, 340) - 7) + '" ry="37"/><g class="glints"><path d="M' + w * .4 + " " + (y + 52) + 'h40"/><path style="--i:2" d="M' + w * .52 + " " + (y + 70) + 'h56"/><path style="--i:4" d="M' + w * .34 + " " + (y + 78) + 'h34"/></g>'; }
 /* small drawings used only here */
 const post = (x, y, s = 1, i = 0, on = 1) => '<g class="wpost' + (on ? " on" : "") + '" style="--i:' + i + '" transform="translate(' + R1(x) + " " + R1(y) + ") scale(" + s + ')"><circle class="wg" cy="-46" r="26"/><path class="wk" d="M-1.500 0V-38h3V0zM-5-38h10l-1.500-3h-7z"/><path class="wl" d="M-4.500-41h9l1.500-9h-12z"/><path class="wk" d="M-7-50h14l-7-7z"/></g>';
 const fan = (x, y, s = 1, i = 0, len = 20) => '<g class="wfan" style="--i:' + i + ";transform-origin:" + R1(x) + "px " + R1(y) + 'px"><path class="wc" d="M' + R1(x) + " " + R1(y) + "v" + len + '"/><g transform="translate(' + R1(x) + " " + R1(y + len) + ") scale(" + s + ')"><circle class="wg" cy="22" r="40"/><path class="wk" d="M-9 8C-8 0-3-2 0-8C3-2 8 0 9 8zM-10 8h20v3h-20zM-8 36h16l3 5h-22z"/><path class="wl" d="M-9 11h18l3 12-4 13H-8l-4-13z"/><path class="wk2" d="M0 11v25M-9 11l5 25M9 11l-5 25M-12 23h24"/></g></g>';
@@ -171,8 +250,9 @@ function anchors() { const a = []; const add = (s, v) => { const e = $(s); if (s
   return a; }
 /* on the home page the scenery belongs to the radio tab; the other tabs stay as they are */
 const tab = $("#v-radio"), away = () => PG === "home" && (!tab || tab.hidden);
-if (tab && PG === "home") new MutationObserver(() => { mk = ""; again(); }).observe(tab, { attributes: true, attributeFilter: ["hidden"] });
+if (PG === "home") $$("main>.view").forEach(v => new MutationObserver(() => { mk = ""; again(); }).observe(v, { attributes: true, attributeFilter: ["hidden"] }));
 function place() {
+  if (room() && PG !== "home") { host.hidden = true; return; }
   if (PG === "home") { const off = away(); root.classList.toggle("wp-home", !off); if (host.hidden !== off) host.hidden = off; if (cab) cab.hidden = off; if (off) { T.off(); return; } }
   const w = root.clientWidth, H = Math.max(document.body.scrollHeight, innerHeight); host.style.height = document.body.offsetHeight + "px";
   let y0 = 0, hh = 340; if (PG === "home") { if (seen(hub)) { y0 = at(hub).b - (W2() ? 96 : 29); } else hh = 0; } else { const sh = $(".seo-head"); hh = at(sh).b + 34; }
@@ -192,8 +272,30 @@ let fr, fk = "";
 function frame() { const s = $("#ayahDay"); if (!s || !seen(s) || PG !== "home") return; if (!fr) { fr = document.createElement("span"); fr.className = "wframe wscene"; fr.setAttribute("aria-hidden", "true"); s.prepend(fr); new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { s.classList.add("seen"); o.disconnect(); } }, { threshold: .25 }).observe($("#ayahDayText")); }
   const w = s.clientWidth, h = s.clientHeight, k = w + "x" + h; if (k === fk) return; fk = k; const m = 11, ys = Math.min(170, w * .36);
   fr.innerHTML = svg(w, h, "<defs>" + Draw.lattice("ltF", 30) + '</defs><path class="wfsh" transform="translate(0 9)" d="' + Draw.arch(1, w - 1, 3, ys, h - 4) + 'Z"/><path class="wfs" d="' + Draw.arch(1, w - 1, 3, ys, h - 4) + 'Z"/><path fill="url(#ltF)" class="mh-pat" d="' + Draw.arch(1, w - 1, 3, ys, h - 4) + 'Z"/><path class="wfi" d="' + Draw.arch(m + 5, w - m - 5, 22, ys + 5, h - 16) + 'Z"/><path class="wfa" d="' + Draw.arch(m, w - m, 14, ys + 2, ys + 12) + '"/><path class="mh-gl" d="' + Draw.arch(m + 5, w - m - 5, 22, ys + 5, h - 16) + 'Z"/>') + '<svg width="120" height="130" style="left:' + R1(w / 2 - 60) + 'px" aria-hidden="true">' + Draw.lamp(60, 62, .62, 38) + "</svg>"; eye.observe(fr); }
+/* a section that stands in one whole-page scene. On the home page it follows the open tab; on a page of its own it is the page's */
+const ROOM = { listen: "listen", adhkar: "adhkar", morning: "adhkar", evening: "adhkar", sleep: "adhkar", dua: "dua", ruqyah: "ruqyah" };
+const TABS = { quran: "listen", ruqyah: "ruqyah", adhkar: "adhkar" }, rooms = {}; let here = null;
+const roomNow = () => { if (PG !== "home") return ROOM[PG] ? PG : null; const v = $("main>.view:not([hidden])"); return v && TABS[v.dataset.view] || null; };
+/* the window of the adhkar shows the hour of the set that is chosen */
+const setHour = () => { const t = $('#v-adhkar [data-period][aria-selected="true"]'), h = hours(); return { m: h.R + 26, morning: h.R + 26, e: h.M - 6, evening: h.M - 6, sleep: (h.I + 170) % 1440 }[t ? t.dataset.period : PG]; };
+function room() {
+  const n = roomNow();
+  if (n !== here) { if (here) { rooms[here].off(); rooms[here].box.hidden = true; root.classList.remove("wr-" + here); } here = n; root.classList.toggle("wroom-on", !!n); if (n) root.classList.add("wr-" + n); }
+  if (!n) return false;
+  let r = rooms[n];
+  if (!r) {
+    const box = document.createElement("div"); box.className = "wscene wroom"; box.setAttribute("aria-hidden", "true"); box.innerHTML = "<div></div>"; document.body.prepend(box);
+    r = rooms[n] = new World(box.firstChild, Scenes[ROOM[n]]); r.box = box;
+    if (ROOM[n] === "adhkar") r.time = () => { const t = setHour(); return t == null ? Clock.now() : t; };
+  }
+  r.box.hidden = false;
+  { const H = Math.max(document.body.offsetHeight, innerHeight); if (Math.abs((r.hh || 0) - H) > 7) { r.hh = H; r.box.style.height = H + "px"; } }
+  if (r.live) r.build(); else r.on();
+  return true;
+}
+if ($("#v-adhkar")) new MutationObserver(() => here === "adhkar" && rooms.adhkar.relight()).observe($("#v-adhkar"), { subtree: true, attributes: true, attributeFilter: ["aria-selected"] });
 /* light, life and rest */
-function sky() { light(host, Clock.now()); if (hub && PG === "home") { const c = getComputedStyle(hub); for (const v of ["--h1", "--h2", "--h3"]) { const q = c.getPropertyValue(v).trim(); if (q) host.style.setProperty(v, q); } } [cab, fr].forEach(e => { if (e) { for (const v of SKY_VARS) e.style.setProperty(v, host.style.getPropertyValue(v)); e.classList.toggle("is-dark", host.classList.contains("is-dark")); } }); T.relight(); }
+function sky() { light(host, Clock.now()); if (hub && PG === "home") { const c = getComputedStyle(hub); for (const v of ["--h1", "--h2", "--h3"]) { const q = c.getPropertyValue(v).trim(); if (q) host.style.setProperty(v, q); } } [cab, fr].forEach(e => { if (e) { for (const v of SKY_VARS) e.style.setProperty(v, host.style.getPropertyValue(v)); e.classList.toggle("is-dark", host.classList.contains("is-dark")); } }); T.relight(); if (here) rooms[here].relight(); }
 const eye = new IntersectionObserver(es => es.forEach(e => { if (e.target === topEl) e.isIntersecting ? T.on() : T.off(); else e.target.classList.toggle("paused", !e.isIntersecting); }), { rootMargin: "320px" });
 let pr = 0; const again = () => { if (!pr) pr = requestAnimationFrame(() => { pr = 0; place(); }); };
 place(); sky(); { const r = topEl.getBoundingClientRect(); if (r.height && r.top < innerHeight + 320) T.on(); } /* on a slow phone the observer below can be seconds late */ eye.observe(topEl); eye.observe(endEl); cab && eye.observe(cab); again();

@@ -181,7 +181,22 @@
     n.classList.remove("pop"); void n.offsetWidth; n.classList.add("pop");
   }
 
-  tapBtn.addEventListener("click", tap);
+  /* a bead can also be pulled along its thread: every bead's width of a sideways pull is one count. Up and down stays the page's scroll */
+  const string = root.querySelector(".tb-beads"), calm = () => document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let from = null, pulled = false;
+  const turn = (deg, ease) => { if (calm()) return; string.style.transition = ease ? "transform .26s cubic-bezier(.2,.9,.3,1.2)" : "none"; string.style.transform = deg ? "rotate(" + deg.toFixed(2) + "deg)" : ""; };
+  tapBtn.addEventListener("pointerdown", e => { if (e.button) return; from = e.clientX; pulled = false; });
+  addEventListener("pointermove", e => {
+    if (from == null) return;
+    let d = e.clientX - from;
+    if (!pulled && Math.abs(d) < 12) return;
+    if (!pulled) { pulled = true; from += d; d = 0; }
+    while (Math.abs(d) >= 40) { tap(); from += Math.sign(d) * 40; d = e.clientX - from; }
+    turn(d / 40 * 360 / 33);
+  }, { passive: true });
+  const letGo = () => { if (from == null) return; from = null; if (pulled) turn(0, true); };
+  addEventListener("pointerup", letGo); addEventListener("pointercancel", letGo);
+  tapBtn.addEventListener("click", e => { if (pulled && e.detail) { pulled = false; return; } pulled = false; tap(); });
   document.addEventListener("keydown", e => {
     if (e.code !== "Space" && e.key !== " ") return;
     const t = e.target;

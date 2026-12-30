@@ -5364,3 +5364,19 @@ html[data-pv] body #sheet.sk2>.sk-backdrop{-webkit-mask:linear-gradient(#000 cal
 html body .seek-wrap{position:relative}
 html body .seek-wrap .sk-seektip{position:absolute;bottom:calc(100% + 8px);transform:translateX(-50%);padding:3px 9px;border-radius:999px;background:var(--pl-ctrl,var(--gold));color:var(--pl-bg,#fff);font:600 .8125rem/1.3 var(--f-ui,system-ui);font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s}
 html body .seek-wrap.is-drag .sk-seektip{opacity:1}
+/* Dec 30 (audit note): at 320 the English pages' header was wider than the screen and «العربية» was cut. The logo gives up
+   some width and the gaps close; every button stays 44 high and at least 44 wide. The mushaf's title line keeps juz and page */
+@media (max-width:359px){
+  html body header.top .wrap{padding-inline:10px!important;gap:6px!important}
+  html body header.top .hd{gap:2px!important;flex:none}
+  html[lang="en"] body header.top .logo{flex:none;width:56px;overflow:visible}
+  html[lang="en"] body header.top .logo svg{width:56px!important;height:auto!important}
+  html[lang="en"] body header.top .hd .icon-btn.lang-switch[lang="ar"]{padding:0 2px!important;font-size:12px!important}
+  .tabs-bottom a{white-space:nowrap;letter-spacing:-.01em}
+  .mx-title{min-width:0;flex:1 1 auto}#mxMeta{font-size:.6875rem;white-space:nowrap}
+}
+/* Dec 30: on the short dua pages the related links stood outside the content column, glued to each other in one line */
+main.seo>.cluster-links{margin-top:28px}
+main.seo>.cluster-links h2{font-size:1rem;margin:0 0 8px;text-align:start}
+main.seo>.cluster-links .links{display:flex;flex-wrap:wrap;gap:8px}
+main.seo>.cluster-links .links a{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border:1px solid var(--rule);border-radius:999px;background:var(--panel);color:var(--ink);font-size:.875rem;text-decoration:none!important}

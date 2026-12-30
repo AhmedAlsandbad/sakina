@@ -96,7 +96,20 @@ FONTS_BLOCK_RE = re.compile(
 
 
 # Pages with their own picture behind them (scenery.js), and the picture's name there
-SCENERY = {"reciters": "reciters", "ramadan": "ramadan", "weekly-wird": "khatma", "memorization-quiz": "quiz"}
+SCENERY = {"reciters": "reciters", "ramadan": "ramadan", "weekly-wird": "khatma", "memorization-quiz": "quiz",
+           "quran": "listen", "adhkar": "adhkar", "adhkar/morning": "morning", "adhkar/evening": "evening", "adhkar/sleep": "sleep",
+           "ruqyah": "ruqyah", "tasbih": "adhkar"}
+# every dua page of the Arabic site stands in the mihrab; pages that hold several texts show them one at a time (dhikr-deck.js)
+
+
+def scenery_of(path):
+    if path in SCENERY:
+        return SCENERY[path]
+    if path == "adhkar/after-prayer":
+        return "adhkar"
+    return "dua" if path.startswith("adhkar/") else None
+
+
 
 
 def fonts_inline() -> str:
@@ -1024,7 +1037,7 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
         ('<html lang="en" dir="ltr"' if en else '<html lang="ar" dir="rtl"')
         + (f' class="{html_cls}">' if (html_cls := " ".join(filter(None, [
             "rm-page" if page["path"] in ("ramadan", "en/ramadan") else "",
-            "wp-" + SCENERY[page["path"]] if page["path"] in SCENERY else ""]))) else ">"),
+            ("wp-" if scenery_of(page["path"]) in ("reciters", "ramadan", "khatma", "quiz") else "wroom-on wr-") + scenery_of(page["path"]) if scenery_of(page["path"]) else ""]))) else ">"),
         "<head>",
         '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
@@ -1095,10 +1108,12 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
         ui_part2 = '<link rel="stylesheet" href="/ui-part2.css?v={{v:/ui-part2.css}}">\n'
     assets = fill(HEAD_ASSETS.replace("{preconnect}", preconnect).replace("{styles_extra}", styles_extra).replace("{ui_part2}", ui_part2).replace("{preloads}", preloads_for(page, en))).replace("{fonts}", fonts_inline()).replace("{lang_js}", LANG_JS)
     extra = "".join(fill(line) + "\n" for line in page["head_extra"])
-    if page["path"] in SCENERY:
+    if scenery_of(page["path"]):
         # the picture is the first thing on these pages, so its styles come with the page (6KB) and its drawing with the parse
         extra += fill('<link rel="stylesheet" href="/scenery.css?v={{v:/scenery.css}}">\n'
-                      f'<script src="/scenery.js?v={{{{v:/scenery.js}}}}" data-page="{SCENERY[page["path"]]}" defer></script>\n')
+                      f'<script src="/scenery.js?v={{{{v:/scenery.js}}}}" data-page="{scenery_of(page["path"])}" defer></script>\n')
+        if page["path"].startswith("adhkar/"):
+            extra += fill('<script src="/dhikr-deck.js?v={{v:/dhikr-deck.js}}" defer></script>\n')
     header = add_switch(mark_current(fill(shell["headers"][page["shell"]["header"]]), page["path"]), switch)
     footer = fill(shell["footers"][page["shell"]["footer"]])
     dock_html = shell["dock_en"] if en else shell["dock"]
