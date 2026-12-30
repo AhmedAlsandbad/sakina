@@ -823,6 +823,17 @@
     "al-mulk": "https://archive.org/download/hajjaj-alhindawi/067.mp3",
     "ya-sin": "https://archive.org/download/hajjaj-alhindawi/036.mp3"
    }
+  },
+  {
+   "slug": "mohamed-obada",
+   "name": "محمد عبادة",
+   "surah_pages": [],
+   "audio": {
+    "al-fatiha": "https://archive.org/download/mohammed-abada/001.mp3"
+   },
+   "player": "/?reciter=-125&amp;moshaf=-1251#quran",
+   "aliases": "Mohammed Abada Muhammad Obada Mohamed Ebada",
+   "channel": "https://www.youtube.com/channel/UCIjFCjIAimrtdHLQsPCI6Dg"
   }
  ],
  "surahs": [

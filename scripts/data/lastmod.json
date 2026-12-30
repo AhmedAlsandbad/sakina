@@ -632,8 +632,8 @@
 "h": "8537e5f7e0860266"
 },
 "en/reciters": {
-"d": "2026-12-27",
-"h": "1753a942f36ff51a"
+"d": "2026-12-30",
+"h": "34b35231e2e7c0dd"
 },
 "en/reciters/abdulbari-al-thubaiti": {
 "d": "2026-12-27",
@@ -1335,6 +1335,10 @@
 "d": "2026-12-27",
 "h": "81cc087381094fce"
 },
+"en/reciters/mohamed-obada": {
+"d": "2026-12-30",
+"h": "0d5cbc436247b43f"
+},
 "en/reciters/mostafa-ismail": {
 "d": "2026-12-27",
 "h": "8400e873e2b6335d"
@@ -1700,8 +1704,8 @@
 "h": "d90ed9b35c6768a2"
 },
 "en/sitemap": {
-"d": "2026-12-27",
-"h": "00a21dfaf88fab1a"
+"d": "2026-12-30",
+"h": "d86d7a4a455e3288"
 },
 "en/sources": {
 "d": "2026-12-30",
@@ -2400,8 +2404,8 @@
 "h": "ff72b6c28dff2fd4"
 },
 "reciters": {
-"d": "2026-12-27",
-"h": "1908e59c7db4c34c"
+"d": "2026-12-30",
+"h": "4f46efe1412e8d3c"
 },
 "reciters/abdulbari-al-thubaiti": {
 "d": "2026-12-27",
@@ -3102,6 +3106,10 @@
 "reciters/mohamed-mahmoud-al-tablawi/ya-sin": {
 "d": "2026-12-27",
 "h": "513e1a52106cbd34"
+},
+"reciters/mohamed-obada": {
+"d": "2026-12-30",
+"h": "4059b4d92f823dfa"
 },
 "reciters/mostafa-ismail": {
 "d": "2026-12-27",
