@@ -193,7 +193,7 @@ html:not([data-motion="reduce"]):not(.wp-home) .wscene .ink{stroke-dasharray:36;
 .wscene .pd path{fill:#fbf6ea}.wscene .pd .pd-w{fill:#cfc6b4}.wscene .pd-l{fill:none;stroke:#c98a63;stroke-width:1.2}.wscene.is-dark .pd path{fill:#c9c4bd}.wscene.is-night .pd,.wscene.is-night .pd-l{opacity:0}
 .wscene .pflock{position:absolute;width:70px;height:40px;margin:-20px 0 0 -35px;opacity:var(--bd)}
 .wr-prayer .wroom .k-sky::after{background:linear-gradient(rgba(8,12,28,.46),rgba(8,12,28,.4) 58%,transparent 86%)}
-:root.wr-prayer{--hero:560px}@media(min-width:900px){:root.wr-prayer{--hero:682px}}.wr-prayer .wroom .k-clouds{opacity:calc(var(--cl)*.8)}
+:root.wr-prayer{--hero:560px}@media(min-width:900px){:root.wr-prayer{--hero:698px}}.wr-prayer .wroom .k-clouds{opacity:calc(var(--cl)*.8)}
 :root.wr-prayer:not(.wscr) header.top :is(.icon-btn,.lang-switch){background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,248,236,.28)!important;color:#fff3d6!important}:root.wr-prayer:not(.wscr) header.top :is(.logo,.logo .logo-wm){color:#f0cf86!important}
 html:root.wr-prayer body #v-prayer{padding-top:0!important}
 html:root.wr-prayer body #v-prayer>.sh{display:grid!important;grid-template:auto auto/minmax(0,1fr)!important;justify-items:center;gap:6px!important;margin:-14px 0 0!important;padding:0!important;border:0!important;background:none!important}

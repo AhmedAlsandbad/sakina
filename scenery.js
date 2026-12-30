@@ -153,7 +153,7 @@ const Scenes = {
   /* الصلاة: the courtyard of a mosque at the hour it is in the city: the hall and its dome, two minarets, a fountain for wudu
      and the doves around it. The words and the times are the page's own; they stand on this sky and on this floor. */
   prayer(w, H) {
-    const W = wide(w), s = W ? 1.28 : Math.min(.96, w / 400), c = w / 2, hz = W ? 640 : 506, mx = W ? 226 : Math.min(152 * s, c - 34), hh = hz + 90;
+    const W = wide(w), s = W ? 1.28 : Math.min(.96, w / 400), c = w / 2, hz = W ? 656 : 506, mx = W ? 226 : Math.min(152 * s, c - 34), hh = hz + 90;
     this.arc = { x0: w * .88, x1: w * .12, y: hz - 44, h: W ? 96 : 66, n: W ? { x0: w * .84, x1: w * .72, y: 330, h: 130 } : { x0: w * .9, x1: w * .8, y: 286, h: 54 } };
     const far = wave(w, x => hz - 26 - 22 * Math.exp(-(((x - w * .16) / (w * .22)) ** 2)) - 14 * Math.exp(-(((x - w * .86) / (w * .2)) ** 2)) + 3 * Math.sin(x / 43), hh);
     const bay = W ? 40 : 27, rq = []; for (let x = c + 104 * s + bay / 2; x < w + bay; x += bay) for (const q of [x, w - x]) rq.push('<path class="pm-o" d="' + Draw.arch(R1(q - bay * .33), R1(q + bay * .33), hz - bay * 1.02, hz - bay * .62, hz) + 'Z"/>');
