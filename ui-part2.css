@@ -5667,3 +5667,7 @@ html body #v-adhkar #adhList .dh-src{margin:0;padding:0 20px 18px;text-align:cen
 .adh-nav button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 html body #v-adhkar .adh-disclosure>.adh-more,html body #v-adhkar .adh-disclosure>#seasonCard{margin-top:30px!important}html body #v-adhkar .adh-disclosure>#seasonCard+.adh-more{margin-top:30px!important}
 @media(prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) :is(.adh-nav .an-go,.dh-acts>button){transition:transform .14s cubic-bezier(.2,.7,.3,1),background-color .2s,color .2s}html:not([data-motion="reduce"]) :is(.adh-nav .an-go,.dh-acts>button):active{transform:scale(.92)}}
+/* the first row of the listening side stands first; the radios' own filters stay with the radios, no longer over the shelves under them */
+html body #v-quran>#qNow{order:1}html body #v-quran #qPick .list-tools{position:static!important}html body #v-quran #qPick .list-tools.lt-gone{opacity:1;pointer-events:auto}
+html body #v-quran .q-h>.group-h{font-family:var(--f-display2)!important;font-size:1.25rem!important;font-weight:600!important;line-height:1.4;color:var(--gold)!important}
+html body #v-quran .q-h+*{margin-top:12px}
