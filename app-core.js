@@ -3322,7 +3322,7 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
           .then(j => toast(j.stop && j.done < j.total ? "وقّفت التحميل، واللي نزل محفوظ" : set.n + ": محفوظ على جهازك"), err => toast(err && err.message === "room" ? "المساحة على جهازك مش كفاية للحفظ ده" : err && err.message === "old" ? "المتصفح ده بيحفظ جزء أو سورة، مش المصحف كله" : "النت قطع، واللي نزل محفوظ. كمّل لما يرجع"));
       } else if (k === "drop" && set) { await P.drop(set.p); offPaint(P); }
       else if (k === "wipe") { if (b.dataset.sure) { P.stop(); await P.drop(); toast("اتمسح المحفوظ من الجهاز"); offPaint(P); } else { b.dataset.sure = "1"; b.textContent = "متأكد؟ اضغط تاني للمسح"; } }
-    });
+    }, true);
     offOpen = true; offPaint(P);
   }
   async function offPaint(P) {
@@ -3332,7 +3332,7 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
     const html = offSets().map(x => { const have = x.p.filter(n => st.pinned.has(n)).length, full = have === x.p.length, here = job && job.id === x.id, done = here ? job.done : have;
       return '<div class="mx-oset"><span class="mx-mc"><b>' + x.n + "</b><small>" + (here ? "بينزل: " + ard(done) + " من " + ard(x.p.length) : full ? "محفوظ على جهازك" : have ? "محفوظ منه " + ard(have) + " من " + ard(x.p.length) + " صفحة" : ard(x.p.length) + " صفحة، حوالي " + offMb(x.p.length * 199000)) + "</small></span>" +
         '<button type="button" class="chip" data-set="' + x.id + '" data-off="' + (here ? "stop" : full ? "drop" : "save") + '"' + (job && !here ? " disabled" : "") + ">" + (here ? "وقّف" : full ? "امسح" : have ? "كمّل" : "احفظ") + "</button>" +
-        (here || (have && !full) ? '<i class="mx-obar" style="--p:' + Math.round(done / x.p.length * 100) + '%"></i>' : "") + "</div>"; }).join("") +
+        (here || (have && !full) ? '<i class="mx-obar" style="--got:' + Math.round(done / x.p.length * 100) + '%"></i>' : "") + "</div>"; }).join("") +
       '<p class="mx-onote" role="status">' + (st.pages.size ? "على جهازك دلوقتي " + ard(st.pages.size) + " صفحة، " + offMb(st.bytes) + ". " : "") + "آخر ٤٠ صفحة تفتحها بتتحفظ لوحدها. المتصفح ممكن يمسح المحفوظ لو المساحة قلّت أو بعد غياب طويل، خصوصًا على آيفون لو الموقع مش مضاف للشاشة الرئيسية.</p>" +
       (st.pages.size ? '<button type="button" class="chip mx-owipe" data-off="wipe">امسح كل المحفوظ</button>' : "");
     const act = document.activeElement && box.contains(document.activeElement) ? document.activeElement.dataset.set : ""; box.innerHTML = html; if (act) { const f = box.querySelector('[data-set="' + act + '"]'); if (f) f.focus({ preventScroll: true }); }
@@ -4199,7 +4199,7 @@ window.sakinaApp = {
 { let toolsOn = false;
   const loadTools = () => { if (toolsOn) return; toolsOn = true;
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=2c116ef8"; document.head.appendChild(l);
-    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=1de6cf1f"; t.async = true; document.head.appendChild(t); };
+    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=5da7e2a8"; t.async = true; document.head.appendChild(t); };
   const onHome = !location.hash || location.hash === "#radio";
   if (!onHome) loadTools();
   else { (window.requestIdleCallback || (f => setTimeout(f, 2500)))(loadTools, { timeout: 4000 });
