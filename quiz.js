@@ -146,6 +146,26 @@
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function norm(s) { return s.replace(/[ً-ٰٟۖ-ۭ]/g, "").replace(/\s+/g, " ").trim(); }
+  /* stronger form used for "is this the same wording" checks (alef/ya/ta
+     forms unified), matching scripts/build_quiz_repeats.py */
+  function norm2(s) { return norm(String(s || "")).replace(/[ٱإأآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه"); }
+  /* positions of ayahs with identical wording elsewhere (same surah or
+     another), so a question never has a second right answer (Dec 29 audit) */
+  var repIndex = null;
+  function loadRepeats() {
+    if (repIndex) return Promise.resolve(repIndex);
+    return fetch("/quiz-repeats.json").then(function (r) {
+      if (!r.ok) throw new Error(r.status); return r.json();
+    }).then(function (d) {
+      repIndex = {};
+      (d.groups || []).forEach(function (g) { g.forEach(function (o) { repIndex[o[0] + ":" + o[1]] = g; }); });
+      return repIndex;
+    }).catch(function () { repIndex = {}; return repIndex; });
+  }
+  function repeatsOf(s, a) {
+    var g = repIndex && repIndex[s + ":" + a];
+    return g ? g.filter(function (o) { return !(o[0] === s && o[1] === a); }) : [];
+  }
   function surahLabel(n) { return EN ? SURAH_EN[n - 1] : SURAH_AR[n - 1]; }
   function modeLabel(mode) {
     for (var i = 0; i < T.modes.length; i++) if (T.modes[i][0] === mode) return T.modes[i][1];
@@ -272,7 +292,7 @@
   // Distractors from other surahs when this surah is too short to supply
   // three (e.g. next-ayah in Al-Ikhlas): keeps the question in scope
   // instead of silently switching type/surah. hide>0 = last-N-words form.
-  function fillOptions(options, answer, hide, bounds) {
+  function fillOptions(options, answer, hide, bounds, skip) {
     if (options.length >= 3) return Promise.resolve(options);
     var lo = bounds.toS - bounds.fromS >= 3 ? bounds.fromS : 1;
     var hi = bounds.toS - bounds.fromS >= 3 ? bounds.toS : 114;
@@ -281,14 +301,16 @@
       var pool = shuffle(d.ayahs.slice(1));
       for (var i = 0; i < pool.length && options.length < 3; i++) {
         var cand = pool[i];
+        var full = cand;
         if (hide) {
           var w = cand.split(/\s+/);
           if (w.length < 2) continue;
           cand = w.slice(w.length - hide).join(" ");
         }
+        if (skip && skip(full, cand)) continue;
         if (norm(cand) !== norm(answer) && options.indexOf(cand) < 0) options.push(cand);
       }
-      return fillOptions(options, answer, hide, bounds);
+      return fillOptions(options, answer, hide, bounds, skip);
     });
   }
 
@@ -309,7 +331,7 @@
       : bounds.custom ? pickInBounds(bounds, m)
       : { s: bounds.fromS + Math.floor(Math.random() * (bounds.toS - bounds.fromS + 1)), idx: null };
     var n = spot.s;
-    return fetchSurah(n).then(function (d) {
+    return loadRepeats().then(function () { return fetchSurah(n); }).then(function (d) {
       var ayahs = d.ayahs;
       var idx;
       if (spot.idx !== null && spot.idx >= 1 && spot.idx < ayahs.length) idx = spot.idx;
@@ -326,9 +348,14 @@
         // whole Quran so the question stays answerable.
         var poolLo = bounds.toS - bounds.fromS >= 3 ? bounds.fromS : 1;
         var poolHi = bounds.toS - bounds.fromS >= 3 ? bounds.toS : 114;
+        /* a surah where the same ayah also occurs is another right answer:
+           never offer it («الم» opens six surahs) */
+        var excl = {}; repeatsOf(n, idx + 1).forEach(function (o) { excl[o[0]] = 1; });
+        var free = 0; for (var k = poolLo; k <= poolHi; k++) if (k !== n && !excl[k]) free++;
+        if (free < 3) { poolLo = 1; poolHi = 114; }
         while (options.length < 3) {
           var other = poolLo + Math.floor(Math.random() * (poolHi - poolLo + 1));
-          if (other === n) continue;
+          if (other === n || excl[other]) continue;
           var nm = EN ? SURAH_EN[other - 1] : null;
           if (nm && !seen[nm]) { seen[nm] = 1; options.push(nm); }
           else if (!EN && !seen["#" + other]) { seen["#" + other] = 1; options.push("#" + other); }
@@ -346,29 +373,53 @@
         var words = ayahs[idx].split(/\s+/);
         if (words.length < 4) return makeQuestion(scope, "next", null, bounds);
         var hide = Math.min(3, Math.max(1, Math.floor(words.length / 3)));
-        prompt = words.slice(0, words.length - hide).join(" ") + " …";
-        answer = words.slice(words.length - hide).join(" ");
+        var keep = words.length - hide, head = norm2(words.slice(0, keep).join(" "));
+        prompt = words.slice(0, keep).join(" ") + " …";
+        answer = words.slice(keep).join(" ");
+        /* another ayah that starts with the same words would make its ending a
+           second right answer: never offer it */
+        var sameStart = function (full, cand) {
+          var fw = String(full).split(/\s+/);
+          return fw.length > keep && norm2(fw.slice(0, keep).join(" ")) === head &&
+            (norm2(fw.slice(keep).join(" ")) === norm2(cand) || norm2(fw.slice(fw.length - hide).join(" ")) === norm2(cand));
+        };
         var pool = shuffle(ayahs.slice()).slice(0, 8);
         for (var i = 0; i < pool.length && options.length < 3; i++) {
           var w = pool[i].split(/\s+/);
           if (w.length < 2) continue;
           var cand = w.slice(w.length - hide).join(" ");
+          if (sameStart(pool[i], cand)) continue;
           if (norm(cand) !== norm(answer) && options.indexOf(cand) < 0) options.push(cand);
         }
-        return fillOptions(options, answer, hide, bounds).then(function (opts) {
+        return fillOptions(options, answer, hide, bounds, sameStart).then(function (opts) {
           return { q: T.completeQ, prompt: prompt, answer: answer,
                    options: shuffle(opts.concat([answer])), meta: meta, data: d };
         });
       }
       prompt = ayahs[idx];
       answer = ayahs[idx + 1];
-      var cands = shuffle(ayahs.filter(function (_, i) { return i !== idx + 1 && i > 0; }));
-      for (var j = 0; j < cands.length && options.length < 3; j++) {
-        if (norm(cands[j]) !== norm(answer) && options.indexOf(cands[j]) < 0) options.push(cands[j]);
-      }
-      return fillOptions(options, answer, 0, bounds).then(function (opts) {
-        return { q: T.nextQ, prompt: prompt, answer: answer,
-                 options: shuffle(opts.concat([answer])), meta: meta, data: d };
+      /* the same ayah elsewhere (al-Kafirun 3 and 5) has its own next ayah,
+         which would be a second right answer: drop those from the options and
+         name the position in the question */
+      var others = repeatsOf(n, idx + 1);
+      return Promise.all(others.map(function (o) {
+        return fetchSurah(o[0]).then(function (od) { return od.ayahs[o[1]] || ""; }).catch(function () { return ""; });
+      })).then(function (alts) {
+        var bad = {};
+        alts.forEach(function (t) { if (t && norm2(t) !== norm2(answer)) bad[norm2(t)] = 1; });
+        var skipAlt = function (full) { return !!bad[norm2(full)]; };
+        var cands = shuffle(ayahs.filter(function (_, i) { return i !== idx + 1 && i > 0; }));
+        for (var j = 0; j < cands.length && options.length < 3; j++) {
+          if (skipAlt(cands[j])) continue;
+          if (norm(cands[j]) !== norm(answer) && options.indexOf(cands[j]) < 0) options.push(cands[j]);
+        }
+        return fillOptions(options, answer, 0, bounds, skipAlt).then(function (opts) {
+          var qText = others.length
+            ? T.nextQ + " (" + (EN ? SURAH_EN[n - 1] : d.name) + " · " + T.ayah + " " + num(idx + 1) + ")"
+            : T.nextQ;
+          return { q: qText, prompt: prompt, answer: answer,
+                   options: shuffle(opts.concat([answer])), meta: meta, data: d };
+        });
       });
     });
   }
@@ -494,7 +545,27 @@
     root.innerHTML = '<div class="quiz-card"><p class="quiz-loading">' + T.loading + "</p></div>";
     scrollToQuiz();
     var forced = session.queue.length ? session.queue.shift() : null;
-    makeQuestion(session.scope, session.mode, forced, session.bounds).then(renderQuestion).catch(function () {
+    /* no question twice in one session: try another, and when a short
+       surah has run out of different questions, end with what was asked
+       (al-Kawthar used to ask the same question five times) */
+    session.seen = session.seen || {};
+    var tries = 0;
+    function qKey(q) { return q.meta.s + ":" + q.meta.a + ":" + q.meta.mode + ":" + norm2(q.prompt); }
+    function attempt() {
+      return makeQuestion(session.scope, session.mode, forced, session.bounds).then(function (q) {
+        if (forced || !session.seen[qKey(q)]) return q;
+        if (++tries < 12) return attempt();
+        return null;
+      });
+    }
+    attempt().then(function (q) {
+      if (!q) {
+        if (session.i > 0) { session.total = session.i; renderResult(); return; }
+        throw new Error("no question");
+      }
+      session.seen[qKey(q)] = 1;
+      renderQuestion(q);
+    }).catch(function () {
       root.innerHTML = '<div class="quiz-card"><p>' + T.error + '</p>' +
         '<button type="button" class="quiz-start" id="quizRetry">' + T.again + "</button></div>";
       document.getElementById("quizRetry").addEventListener("click", renderHome);
