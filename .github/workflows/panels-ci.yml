@@ -1,0 +1,37 @@
+name: Panels CI shots
+on:
+  push:
+    branches: ['wip/panels-ci']
+permissions:
+  contents: write
+concurrency:
+  group: panels-ci
+  cancel-in-progress: true
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install playwright pillow && python -m playwright install --with-deps chromium webkit
+      - name: Run
+        env:
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          mkdir -p out
+          BR=$(echo "$MSG" | grep -o "\[site:[^]]*" | head -1 | cut -c7-)
+          git clone -q --depth 1 -b "$BR" "https://github.com/${{ github.repository }}.git" /tmp/site
+          (cd /tmp/site && python -m http.server 8000 > /tmp/http.log 2>&1 &)
+          sleep 2
+          P=$(echo "$MSG" | grep -o "\[parts:[^]]*" | head -1 | cut -c8-)
+          for k in $P; do timeout 600 python ci/shots.py http://127.0.0.1:8000 out $k > "out/log-${k//[:\/,]/-}.txt" 2>&1 & done
+          wait
+      - name: Publish
+        if: always()
+        run: |
+          cd out && git init -q && git checkout -q -b r && git add -A
+          git -c user.name=qa -c user.email=qa@example.com commit -qm "panels shots ${{ github.sha }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" r:panels-ci-shots
