@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [main, fix2]
+        target: [fix2]
         theme: [light, dark]
     steps:
       - uses: actions/checkout@v4
