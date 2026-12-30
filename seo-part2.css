@@ -972,4 +972,4 @@ html body.seo-page main progress::-webkit-progress-bar{background:var(--rule);bo
 html body.seo-page main progress::-webkit-progress-value{background:var(--gold);border-radius:99px}
 html body.seo-page main progress::-moz-progress-bar{background:var(--gold);border-radius:99px}
 html body :focus-visible:not(input):not(textarea):not(select){outline-width:2px;outline-style:solid;outline-offset:2px;box-shadow:0 0 0 2px var(--night)}
-@media(prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) :is(.adh-nav .an-go,.dh-acts>button){transition:transform .14s cubic-bezier(.2,.7,.3,1),background-color .2s,color .2s}html:not([data-motion="reduce"]) :is(.adh-nav .an-go,.dh-acts>button):active{transform:scale(.92)}}
+@media(prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) :is(.adh-nav .an-go,.dh-acts>button){transition:transform .14s cubic-bezier(.2,.7,.3,1),background-color .2s,color .2s}html:not([data-motion="reduce"]) :is(.adh-nav .an-go,.dh-acts>button):active{transform:scale(.92)}}:is(.r-faces,.r-reps) button:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:12px}

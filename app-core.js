@@ -2462,16 +2462,32 @@ INIT.ruqyah = () => {
   const rqLabel = v => v.h === "من السنة" ? "دعاء " + ard(++duaN) : v.h.replace(/^سورة /, "");
   const labels = RUQYAH_TEXT.map(rqLabel);
   $("#rReader").innerHTML = `<div class="rq-jump" role="group" aria-label="أقسام الرقية">${labels.map((l, i) => `<button type="button" class="chip" data-rq="${i}">${l}</button>`).join("")}</div>` +
-    RUQYAH_TEXT.map((v, i) => `<section class="part rq-part" id="rq-${i}"><h3 class="rq-head"><span class="rq-num">${ard(i + 1)}</span><span class="rq-t">${v.h === "من السنة" ? "من الأدعية النبوية" : v.h}</span>${/ثلاث/.test(v.s) ? "" : `<span class="rq-s">${v.s}</span>`}${/ثلاث/.test(v.s) ? '<span class="rq-x" aria-label="ثلاث مرات">×٣</span>' : ""}</h3><p class="q">${v.q}</p></section>`).join("");
+    RUQYAH_TEXT.map((v, i) => `<section class="part rq-part" id="rq-${i}"><h3 class="rq-head"><span class="rq-num">${ard(i + 1)}</span><span class="rq-t">${v.h === "من السنة" ? "من الأدعية النبوية" : v.h}</span>${/ثلاث/.test(v.s) ? '<span class="rq-x" aria-label="ثلاث مرات">×٣</span>' : ""}</h3><p class="q">${v.q}</p>${/ثلاث/.test(v.s) ? "" : `<div class="rq-src"><button type="button" class="dh-srcb" data-rsrc aria-expanded="false">المصدر</button><span hidden>${v.s}</span></div>`}</section>`).join("");
   $("#rReader .rq-jump").onclick = e => { const b = e.target.closest("[data-rq]"); if (b) $("#rq-" + b.dataset.rq).scrollIntoView({ behavior: scrollBehavior(), block: "start" }); };
-  renderRTracks(); rLine();
+  $$("#rReader [data-rsrc]").forEach(b => b.onclick = () => { const s = b.nextElementSibling; s.hidden = !s.hidden; b.setAttribute("aria-expanded", String(!s.hidden)); });
+  /* the chip of the part being read stays lit, and in view */
+  if ("IntersectionObserver" in window) { const bar = $("#rReader .rq-jump"), io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const n = e.target.id.slice(3); bar.querySelectorAll("button").forEach(c => { const on = c.dataset.rq === n; c.classList.toggle("here", on); if (on) { c.setAttribute("aria-current", "true"); const r = c.getBoundingClientRect(), w = bar.getBoundingClientRect(); bar.scrollBy({ left: r.left + r.width / 2 - w.left - w.width / 2, behavior: scrollBehavior() }); } else c.removeAttribute("aria-current"); }); }), { rootMargin: "-32% 0px -62% 0px" }); $$("#rReader .rq-part").forEach(x => io.observe(x)); }
+  renderRTracks(); rPicks(); rLine();
 };
+/* row 146: the reciters by their faces and the repeat at a touch; the two lists behind them stay the one record of the choice */
+const R_FACE = { husary: "mahmoud-khalil-al-husary", minshawi: "muhammad-siddiq-al-minshawi", basit: "abdulbasit-abdulsamad", afasy: "mishary-rashid-alafasy", maher: "maher-al-muaiqly" };
+function rPicks() {
+  const f = $("#rFaces"), t = $("#rReps");
+  if (!f.children.length) {
+    f.innerHTML = RUQYAH_RECITERS.map(r => `<button type="button" data-rf="${r.id}"><span class="r-face"><img src="/reciters/photos/${R_FACE[r.id]}.webp" alt="" loading="lazy" decoding="async" width="64" height="64"></span><b>${esc(r.name)}</b></button>`).join("");
+    t.innerHTML = [...$("#rTimes").options].map(o => `<button type="button" data-rt="${o.value}">${o.textContent}</button>`).join("");
+    const pick = (el, v) => { if (el.value === v) return; el.value = v; el.dispatchEvent(new Event("change", { bubbles: true })); rPicks(); };
+    f.onclick = e => { const b = e.target.closest("[data-rf]"); if (b) pick($("#rRec"), b.dataset.rf); }; t.onclick = e => { const b = e.target.closest("[data-rt]"); if (b) pick($("#rTimes"), b.dataset.rt); };
+  }
+  f.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.rf === rRec.id))); t.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.rt === $("#rTimes").value)));
+}
 function renderRTracks() {
   /* design review finding 28: the reciter's name once above the list, not on every row */
-  $("#rTracks").innerHTML = `<p class="r-who">بصوت ${esc(rRec.name)}</p>` + RUQYAH_SURAS.map((s, i) => (s.long && !$("#rBaqara").checked) ? "" : `
+  const thrice = $("#rTriple").checked;
+  $("#rTracks").innerHTML = RUQYAH_SURAS.map((s, i) => (s.long && !$("#rBaqara").checked) ? "" : `
     <button class="item" data-key="r:${s.n}" data-r="${i}">
       <span class="medal">${ard(i + 1)}</span>
-      <span class="t"><b>${s.name}</b>${s.long ? "<small>تلاوة طويلة</small>" : ""}</span>
+      <span class="t"><b>${s.name}</b>${s.long ? "<small>تلاوة طويلة</small>" : ""}</span>${s.triple && thrice ? '<span class="rq-x" aria-label="ثلاث مرات">×٣</span>' : ""}
       <span class="ic pi">${IC.play}</span></button>`).join("");
   paint(P.state);
 }
@@ -2516,7 +2532,7 @@ $("#rTracks").onclick = e => { const b = e.target.closest("[data-r]"); if (!b) r
   if (P.cur && P.cur.key === "r:" + s.n && !P.cur.ctx) { toggle(); return; } play(rItem(s)); };
 $("#rRec").onchange = e => { rRec = RUQYAH_RECITERS.find(r => r.id === e.target.value); track("ruqyah_reciter_select", { reciter: rRec.name }); store.set("rRec", rRec.id); renderRTracks(); rLine(); };
 $("#rTimes").onchange = e => { store.set("rTimes", +e.target.value); rLine(); };
-$("#rTriple").onchange = e => store.set("rTriple", e.target.checked);
+$("#rTriple").onchange = e => { store.set("rTriple", e.target.checked); renderRTracks(); };
 $("#rBaqara").onchange = e => { store.set("rBaqara", e.target.checked); renderRTracks(); };
 $$("#v-ruqyah .seg button").forEach(tb => tb.onclick = () => {
   $$("#v-ruqyah .seg button").forEach(x => { x.setAttribute("aria-selected", x === tb); $("#" + x.getAttribute("aria-controls")).hidden = x !== tb; });

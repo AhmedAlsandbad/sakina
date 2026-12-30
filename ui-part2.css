@@ -5667,3 +5667,35 @@ html body #v-adhkar #adhList .dh-src{margin:0;padding:0 20px 18px;text-align:cen
 .adh-nav button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 html body #v-adhkar .adh-disclosure>.adh-more,html body #v-adhkar .adh-disclosure>#seasonCard{margin-top:30px!important}html body #v-adhkar .adh-disclosure>#seasonCard+.adh-more{margin-top:30px!important}
 @media(prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) :is(.adh-nav .an-go,.dh-acts>button){transition:transform .14s cubic-bezier(.2,.7,.3,1),background-color .2s,color .2s}html:not([data-motion="reduce"]) :is(.adh-nav .an-go,.dh-acts>button):active{transform:scale(.92)}}
+/* Dec 30 (his note, row 146): Ruqyah. To listen: the voices by their faces, one play button, how many times, then what
+   will be recited as stops along the stream. To read: one quiet page, a part after another, the source at a touch */
+html body #v-ruqyah .r-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;padding:18px 16px;border-radius:24px;margin:0!important}
+html body #v-ruqyah .r-panel>:is(.r-faces,.r-reps,.wide){grid-column:1/-1}html body #v-ruqyah .r-panel>.r-line{margin-top:-6px!important}
+.r-faces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.r-faces button{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;padding:4px 0;border:0;background:none;color:var(--dim);font:500 .75rem/1.45 var(--f-body);cursor:pointer}
+.r-faces b{font-weight:inherit;text-wrap:balance;max-width:100%}
+.r-face{display:block;width:56px;height:56px;border-radius:50%;padding:3px;box-shadow:inset 0 0 0 1px var(--rule)}.r-face img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;opacity:.82}
+.r-faces [aria-pressed="true"]{color:var(--ink);font-weight:600}.r-faces [aria-pressed="true"] .r-face{box-shadow:inset 0 0 0 2.500px var(--gold),0 8px 20px -10px var(--gold)}.r-faces [aria-pressed="true"] img{opacity:1}
+html body #v-ruqyah #rPlay{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:999px;font-size:1.125rem!important}
+html body #v-ruqyah #rPlay::before{content:"";width:18px;height:18px;flex:none;background:currentColor;clip-path:polygon(82% 50%,14% 8%,14% 92%);transform:scaleX(-1)}html body #v-ruqyah #rPlay[aria-pressed="true"]::before{clip-path:polygon(12% 8%,38% 8%,38% 92%,62% 92%,62% 8%,88% 8%,88% 92%,12% 92%)}
+.r-reps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:16px;background:color-mix(in srgb,var(--gold) 10%,transparent)}
+.r-reps button{min-height:44px;padding:0 2px;border:0;border-radius:12px;background:none;color:var(--ink);font:500 .875rem/1.4 var(--f-body);cursor:pointer}.r-reps [aria-pressed="true"]{background:var(--gold);color:var(--gold-ink);font-weight:600}
+:is(.r-faces,.r-reps) button:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:12px}
+html body #v-ruqyah .r-panel .switch{min-height:44px;font-size:.875rem;line-height:1.45;gap:8px}
+html body #v-ruqyah #rTracks{position:relative;display:block;margin-top:30px;padding:0}
+html body #v-ruqyah #rTracks::before{content:"";position:absolute;inset-block:30px;inset-inline-start:35px;width:2px;background:linear-gradient(var(--gold),color-mix(in srgb,var(--gold) 20%,transparent));opacity:.5}
+html body #v-ruqyah #rTracks .item{position:relative;min-height:60px;margin:0;padding:8px 16px!important;border:0!important;border-radius:18px;background:none!important;box-shadow:none!important}
+html body #v-ruqyah #rTracks .item.on{background:var(--panel)!important}html body #v-ruqyah #rTracks .medal{position:relative;border-radius:50%;clip-path:none;background:var(--panel);box-shadow:inset 0 0 0 1.500px var(--gold);color:var(--gold)}html body #v-ruqyah #rTracks .item.on .medal{background:var(--gold);color:var(--gold-ink)}
+html body :is(#rTracks,#rReader) .rq-x{flex:none;padding:2px 9px;border:0;border-radius:999px;background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--gold);font:600 .8125rem/1.5 var(--f-body)}
+html body #v-ruqyah #r-text .mushaf{padding:0;border-radius:24px}html body #v-ruqyah #r-text .mushaf-in{border:0;padding:8px 18px 20px}
+html body #v-ruqyah #r-text .fs::before{content:none}html body #v-ruqyah #r-text .fs{justify-content:flex-end;margin:0;gap:4px}html body #v-ruqyah #r-text .fs button{border:0;background:none;color:var(--gold);font-size:1.25rem}
+html body #rReader .rq-jump{margin:0 -18px 8px;padding:8px 18px;border:0;gap:4px}html body #rReader .rq-jump .chip{border:0;background:none;color:var(--dim);font-size:.875rem;white-space:nowrap}html body #rReader .rq-jump .chip.here{background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--ink);font-weight:600}
+html body #rReader .rq-part{margin:0!important;padding:24px 0 20px}html body #rReader .rq-part+.rq-part{border-top:1px solid var(--rule)}
+html body #rReader .rq-head{justify-content:center;margin:0 0 12px;padding:0;border:0;background:none;color:var(--gold);font:700 1.5rem/1.5 "Aref Ruqaa",Tahoma,sans-serif}html body #rReader .rq-head .rq-num{display:none!important}html body #rReader .part h3.rq-head span.rq-t{flex:none}
+html body #rReader .rq-part .q{padding:0;border:0;text-align:center;text-align-last:auto;text-wrap:pretty}
+.rq-src{display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;margin-top:8px;color:var(--dim);font-size:.875rem}.rq-src .dh-srcb{min-height:44px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--dim);font:500 .875rem/1.4 var(--f-body);cursor:pointer}.rq-src .dh-srcb[aria-expanded="true"]{color:var(--gold)}.rq-src .dh-srcb:focus-visible{outline:2px solid var(--gold)}
+html body #v-ruqyah>.note{margin:24px 0 0!important;text-align:center;font-size:.8125rem}
+@media(min-width:900px){html body #v-ruqyah :is(#r-audio,#r-text){max-width:760px;margin-inline:auto}.r-face{width:72px;height:72px}.r-faces button{font-size:.875rem}html body #v-ruqyah #r-text .mushaf-in{padding:16px 40px 32px}}
+@media(max-width:359px){.r-reps{grid-template-columns:repeat(2,minmax(0,1fr))}.r-face{width:48px;height:48px}.r-faces button{font-size:.6875rem}html body #v-ruqyah .r-panel>.switch{grid-column:1/-1}}
+@media(prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .r-face{transition:box-shadow .3s,transform .3s cubic-bezier(.3,1.35,.5,1)}html:not([data-motion="reduce"]) .r-faces [aria-pressed="true"] .r-face{transform:scale(1.06)}html:not([data-motion="reduce"]) .r-reps button{transition:background-color .25s,color .25s}
+html:not([data-motion="reduce"]) #rTracks .item.on .medal{animation:rqDrop 2.4s ease-out infinite}@keyframes rqDrop{0%{outline:2px solid color-mix(in srgb,var(--gold) 60%,transparent);outline-offset:0}80%,100%{outline:2px solid transparent;outline-offset:10px}}}
