@@ -11,7 +11,7 @@ localStorage.setItem('sakina:onboarded',JSON.stringify(true));}catch(e){}})(%s);
 res = {"_bad": []}
 def bad(m): res["_bad"].append(m); print("BAD", m)
 CASES = [("الكهف", "السور"), ("2:255", "انتقل إلى"), ("البقرة ٢٥٥", "انتقل إلى"), ("صفحة 300", "انتقل إلى"), ("جزء ١٥", "انتقل إلى"),
-         ("الحصري", "القرّاء"), ("القاهرة", "الإذاعات"), ("أذكار الصباح", "في سكينة"), ("الرحمن علم القرآن", "الآيات")]
+         ("الحصري", "القرّاء"), ("القاهرة", "الإذاعات"), ("أذكار الصباح", "في سكينة"), ("ملك يوم الدين", "الآيات")]
 with sync_playwright() as p:
     b = p.chromium.launch(channel="chrome")
     for th in ("light", "dark"):
@@ -42,7 +42,7 @@ with sync_playwright() as p:
     c = b.new_context(viewport={"width": 393, "height": 852}, is_mobile=True, has_touch=True, locale="ar"); c.add_init_script(SEED % json.dumps("light"))
     pg = c.new_page(); pg.goto(base + "/#quran", wait_until="load"); pg.wait_for_timeout(3500)
     pg.fill("#ayahQ", "ززززقق"); pg.wait_for_timeout(2500)
-    pg.fill("#ayahQ", "الرحمن علم القرآن"); pg.wait_for_timeout(2500)
+    pg.fill("#ayahQ", "ملك يوم الدين"); pg.wait_for_timeout(2500)
     v = pg.evaluate("() => { const h = document.getElementById('ayahHits'); return { hidden: h ? h.hidden : null, n: document.querySelectorAll('#ayahHits .qs-item').length }; }")
     res["quran-after-empty"] = v
     if v["hidden"] or not v["n"]: bad(f"«اقرأ واستمع»: found ayat hidden after an empty search {v}")

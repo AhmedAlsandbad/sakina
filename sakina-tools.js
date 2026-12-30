@@ -1357,7 +1357,7 @@
     }
     function group(h, rows) { return rows ? '<div class="group-h">' + h + "</div>" + rows : ""; }
     function paint() {
-      var q = input.value.trim(); if (q === q0 && res.innerHTML) return; q0 = q;
+      var q = input.value.trim(), key = q + (data ? "|d" : ""); if (key === q0 && res.innerHTML) return; q0 = key;
       if (!q) { res.innerHTML = ""; return; }
       var nn = Search.normName, nq = nn(q), names = (app.suwar && app.suwar()) || {}, o = "";
       var ref = parseRef(q, Search.alias, data);

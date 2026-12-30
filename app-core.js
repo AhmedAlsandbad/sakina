@@ -3953,8 +3953,15 @@ window.sakinaApp = {
   loadPlayerText, loadQuranFont,
   openSheet: () => openSheet(true),
   /* the home search (sakina-tools.js) lists the reciters and opens one in «اقرأ واستمع» */
-  reciters: () => RECITERS,
-  openReciter: id => { if (location.hash !== "#quran") location.hash = "#quran"; setTimeout(() => openReciter(id), 60); },
+  reciters: () => {
+    if (RECITERS.length) return RECITERS;
+    /* before «اقرأ واستمع» has opened: the list warmed on home (c:reciters), Hafs only, as there */
+    try { const c = store.get("c:reciters", null), l = c && (c.reciters || (c.d && c.d.reciters));
+      if (Array.isArray(l)) return l.filter(x => (x.moshaf || []).some(isHafsMoshaf)).map(x => ({ id: x.id, name: String(x.name).trim() })).concat(CUSTOM_RECITERS.map(x => ({ id: x.id, name: x.name }))); } catch (e) {}
+    return CUSTOM_RECITERS.map(x => ({ id: x.id, name: x.name }));
+  },
+  openReciter: id => { if (location.hash !== "#quran") location.hash = "#quran";
+    let tries = 0; const go = () => { if (RECITERS.some(x => x.id === id)) openReciter(id); else if (++tries < 80) setTimeout(go, 100); }; setTimeout(go, 60); },
   surahStartPage: SURAH_START_PAGE,
   suwar: () => SUWAR
 };
@@ -3963,7 +3970,7 @@ window.sakinaApp = {
 { let toolsOn = false;
   const loadTools = () => { if (toolsOn) return; toolsOn = true;
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=2c116ef8"; document.head.appendChild(l);
-    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=1ad62150"; t.async = true; document.head.appendChild(t); };
+    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=f0928b50"; t.async = true; document.head.appendChild(t); };
   const onHome = !location.hash || location.hash === "#radio";
   if (!onHome) loadTools();
   else { (window.requestIdleCallback || (f => setTimeout(f, 2500)))(loadTools, { timeout: 4000 });
