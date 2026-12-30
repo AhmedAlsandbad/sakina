@@ -12,7 +12,7 @@ for (const kind of ['juz1','juz3','juz7','pages5']) {
 { const e=makeEnv('2027-01-01T10:00:00',{'sakina:wird':JSON.stringify({kind:'juz1',startPage:582,weekStart:'2027-1-1',done:{},counter:{}})},'en'); run(F,e);
   const s=smalls(e.root.innerHTML); console.log(s.join(' | ')); A(s.join(',')==='582–585,586–589,590–592,593–595,596–598,599–601,602–604','juz30 balanced'); }
 // all 30 juz x juz1: no gaps/overlaps
-for (let j=0;j<30;j++){ const JP=[1,22,42,63,82,102,122,142,162,182,202,222,242,262,282,302,322,342,362,382,402,422,442,462,482,503,522,542,562,582];
+for (let j=0;j<30;j++){ const JP=[1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];
   for (const kind of ['juz1','juz3','juz7','pages5','pages10','pages20']) {
   const e=makeEnv('2027-01-01T10:00:00',{'sakina:wird':JSON.stringify({kind,startPage:JP[j],weekStart:'2027-1-1',done:{},counter:{}})},'en'); run(F,e);
   const s=smalls(e.root.innerHTML).map(x=>x.split('–').map(Number)); if(s.length!==7||s.some(a=>a.length!==2)) continue;
