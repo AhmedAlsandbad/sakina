@@ -1356,7 +1356,7 @@ window.addEventListener("popstate", e => {
    scripts/prerender_stations.py applies the same rule to the pre-rendered cards. */
 const stEmblem = n => (n.startsWith("ال") && n.length > 3 ? n.slice(2) : n).slice(0, 1);
 const stationItem = s => ({ kind: "live", key: "st:" + s.id, title: s.full, sub: s.note, eyebrow: "بث مباشر · " + s.tag, url: s.url, down: !!s.down });
-let RADIOS = [], radShown = 12;
+let RADIOS = [], radShown = 6;
 const INIT = {};
 INIT.radio = () => {
   $("#stations").innerHTML = STATIONS.map(s => `
@@ -1572,6 +1572,9 @@ function renderRadios() {
   let list = POOL.filter(r => (!radioFavOnly || isFavorite("radio", r.id)) && (cat === "all" || radioCategory(r.name) === cat) && matches(q, r.search || r.name));
   if (q) list.sort((a,b) => (tight(b.name).startsWith(qt)-tight(a.name).startsWith(qt)) || sortKey(a.name).localeCompare(sortKey(b.name),"ar"));
   else if ($("#radSort").value === "za") list.reverse();
+  else if (cat === "all" && !radioFavOnly) { /* row 143: the first cards are the ones most asked for, the adhkar by the hour; the rest stays in its order */
+    const hr = new Date().getHours(), first = ["ايات السكينه", hr >= 15 || hr < 3 ? "اذكار المساء" : "اذكار الصباح", "تلاوات خاشعه", "سوره الملك", "سوره البقره", "تراتيل قصيره"].map(norm), at = r => { const n = norm(r.name), i = first.findIndex(x => n.includes(x)); return i < 0 ? 99 : i; };
+    list = list.map((r, i) => [at(r), i, r]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]); }
   /* Favourites surface first in the plain list (stable: alphabetical inside
      each group), so a saved radio is one glance away without a filter tap. */
   const favFirst = !q && !radioFavOnly && list.some(r => isFavorite("radio", r.id));
@@ -2238,7 +2241,9 @@ $("#recSearch").addEventListener("input", debounce(() => { recShown = 25; if (no
 $("#recSearch").addEventListener("input", debounce(e => { const q = e.target.value.trim(); if (q.length > 1) track("search", { area: "reciters" }); }, 1500));
 $("#recMore").onclick = () => { recShown += 60; renderRecs(); };
 $("#allRecs").onclick = () => { $("#qPick").classList.add("q-all"); $("#allRecs").setAttribute("aria-expanded", "true"); $("#allRecs").hidden = true; track("all_reciters_open", {});
-  const t = $("#pioneersShelf"); if (t && !t.hidden) t.scrollIntoView({ behavior: scrollBehavior(), block: "start" }); };
+  const t = $("#recList"); if (t) t.scrollIntoView({ behavior: scrollBehavior(), block: "start" }); };
+/* the four doors of the listening side: each goes to its part of the page */
+$("#qGo").onclick = e => { const b = e.target.closest("[data-go]"); if (!b) return; const t = document.getElementById(b.dataset.go); if (!t) return; track("listen_jump", { to: b.dataset.go }); t.scrollIntoView({ behavior: scrollBehavior(), block: "start" }); };
 $("#recList").onclick = e => {
   const rr = e.target.closest("[data-rec-radio]");
   if (rr) { playRadio(RADIOS.find(x => String(x.id) === rr.dataset.recRadio)); return; }
@@ -2259,7 +2264,7 @@ $("#recList").onclick = e => {
 $("#calmRail").onclick = e => { const rr = e.target.closest("[data-rec-radio]"); if (rr) { playRadio(RADIOS.find(x => String(x.id) === rr.dataset.recRadio)); return; } const pb = e.target.closest("[data-play-rec]"); if (pb) { quickPlayReciter(+pb.dataset.playRec, "calm_shelf"); return; }
   const b = e.target.closest("[data-rec]"); if (!b) return;
   const r = RECITERS.find(x => x.id === +b.dataset.rec); if (r) track("reciter_select", { reciter: r.name, riwaya: "حفص عن عاصم", source: "calm_shelf" }); openReciter(+b.dataset.rec); };
-$("#recShelves").onclick = e => {
+$("#recShelves").onclick = $("#recShelves2").onclick = $("#continueCard").onclick = e => {
   if (e.target.closest(".continue-btn")) {
     const item = store.get("lastItem", null);
     if (item && P.cur && P.cur.key === item.key && P.want) { toggle(); return; }
@@ -2729,7 +2734,7 @@ const pageHost = $("#readingVerses");
 const sourceBase = "https://cdn.quran.ws/svg/pages/v1.1.1/hafs-kfqc/";
 const wideReader = matchMedia("(min-width: 1000px)");
 /* Dec 26 (his note «ليه مقاطع مختارة في صفحة القراءة»): the clips are audio, so they live with «استماع للقرّاء». */
-(() => { const hc = document.getElementById("hubClips"), shelves = document.getElementById("recShelves"); if (hc && shelves && shelves.parentNode && !shelves.parentNode.contains(hc)) shelves.parentNode.insertBefore(hc, shelves.nextSibling); })();
+(() => { const hc = document.getElementById("hubClips"), shelves = document.getElementById("recShelves2"); if (hc && shelves && shelves.parentNode && !shelves.parentNode.contains(hc)) shelves.parentNode.insertBefore(hc, shelves.nextSibling); })();
 /* the home button «تلاوة قصيرة» opens the listening tab at the clips */
 if (new URLSearchParams(location.search).get("clips") === "1") setTimeout(() => { const q = document.getElementById("qListen"); if (q) q.click(); const hc = document.getElementById("hubClips"); if (hc) hc.scrollIntoView({ block: "start" }); try { history.replaceState(null, "", "/#quran"); } catch (e) {} }, 700);
 $("#qListen").onclick = () => { store.set("quranMode", "listen"); track("quran_mode_select", { mode: "listen" }); $("#qAudio").hidden = false; $("#qReading").hidden = true; $("#qListen").setAttribute("aria-pressed", "true"); $("#qRead").setAttribute("aria-pressed", "false"); };
@@ -3012,7 +3017,7 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
    it; the surah row is one compact line with equal previous/next and a clear full-screen button. Nothing removed. */
 (() => {
   const v = $("#v-quran"), qr = $("#qReading"), qa = $("#qAudio"); if (!v || !qr) return;
-  const hc = $("#hubClips"), shelves = $("#recShelves");
+  const hc = $("#hubClips"), shelves = $("#recShelves2");
   if (hc && shelves && shelves.parentNode) shelves.parentNode.insertBefore(hc, shelves.nextSibling);
   [["#readingPrev", "›", "السورة السابقة"], ["#readingNext", "‹", "السورة التالية"]].forEach(([id, g, t]) => { const b = $(id); if (b) { b.setAttribute("aria-label", t); b.innerHTML = '<span aria-hidden="true">' + g + '</span><span class="rc-t">' + t.replace("السورة ", "") + "</span>"; } });
   const marks = new Map();
@@ -4131,7 +4136,7 @@ window.sakinaApp = {
 { let toolsOn = false;
   const loadTools = () => { if (toolsOn) return; toolsOn = true;
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=2c116ef8"; document.head.appendChild(l);
-    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=5e43d75f"; t.async = true; document.head.appendChild(t); };
+    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=0e6434ac"; t.async = true; document.head.appendChild(t); };
   const onHome = !location.hash || location.hash === "#radio";
   if (!onHome) loadTools();
   else { (window.requestIdleCallback || (f => setTimeout(f, 2500)))(loadTools, { timeout: 4000 });

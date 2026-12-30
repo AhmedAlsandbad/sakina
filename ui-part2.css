@@ -4091,7 +4091,7 @@ html .scene #scNextTx{text-shadow:0 1px 2px rgba(0,0,0,.25)!important}
 @keyframes lpDraw{from{transform:scaleX(0)}}
 /* row 24 (his audit, Dec 26): while there is text in the Quran search, everything but the results steps aside, so the
    matches (surahs, ayahs, reciters, stations) sit right under the box, even when a reciter or the reading tab was open. */
-html body #v-quran.q-searching :is(#qOpenMushaf,.mushaf-entry,.q-mode,#recFilters,#recShelves,#calmShelf,#allRecs,#hubClips,#continueCard,#qReading,#khatmaCard,#offlineCard,#qReciter,#shelfCredits){display:none!important}
+html body #v-quran.q-searching :is(#qNow,#qGo,#recShelves2,#qOpenMushaf,.mushaf-entry,.q-mode,#recFilters,#recShelves,#calmShelf,#allRecs,#hubClips,#continueCard,#qReading,#khatmaCard,#offlineCard,#qReciter,#shelfCredits){display:none!important}
 html body #v-quran.q-searching :is(#qAudio,#qPick){display:block!important}
 /* row 6 (his ask, Dec 26): a card with one button centres it; name cards carry the name once, in the site's calligraphic
    face inside the arch (the plain line under it stays for screen readers only). */
@@ -5470,7 +5470,7 @@ html body>footer,html body footer.mo-rise{margin-top:24px}
 html body footer .wrap{padding-top:24px}
 html body footer .credit{margin-top:8px;padding-top:16px}
 /* read and listen: every shelf begins 30 px under the one before it, visible edge to visible edge (his note: the gaps are too large) */
-html body #v-quran #recShelves>.rec-shelf>.group-h{margin-top:20px!important}html body #v-quran #recShelves>#surahShelf.rec-shelf>.group-h{margin-top:30px!important}html body #v-quran #recShelves>#pioneersShelf.rec-shelf>.group-h{margin-top:22px!important}
+html body #v-quran :is(#recShelves,#recShelves2)>.rec-shelf>.group-h{margin-top:20px!important}html body #v-quran :is(#recShelves,#recShelves2)>#surahShelf.rec-shelf>.group-h{margin-top:30px!important}html body #v-quran :is(#recShelves,#recShelves2)>#pioneersShelf.rec-shelf>.group-h{margin-top:22px!important}
 html body #v-quran #hubClips.hub-clips-quran{margin-top:20px!important}html body #v-quran #radioListHeading.sh{margin-top:20px!important}
 /* row 111, part two (Dec 30): home gaps read from the visible edge of one block to the next. Station cards to
    «آية اليوم» was 50 (the shelf's own 18 px bottom padding plus 32), «آية اليوم» to «عملت سكينة» 43 (the line box
@@ -5582,3 +5582,37 @@ html:not([lang="en"]) body .scene #scNextTx .in,html:not([lang="en"]) body .scen
 html:not([lang="en"]) body .scene #scNextTx .in{color:rgba(255,248,236,.86)!important}
 html:not([lang="en"]) body .scene #scNextTx .left{color:#fff8ec}
 html:root.wr-adhkar body #v-adhkar #adhContent{margin-top:16px}
+/* Dec 30 (his notes, rows 141 and 143): the listening side starts with where you stopped, then four doors, then the reciters
+   and the radios; the shelves come after them */
+html body #v-quran .q-now{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0 0 16px}
+html body #v-quran .q-now:has(>#qOpenMushaf~#continueCard:not([hidden])){grid-template-columns:repeat(2,minmax(0,1fr))}
+html body #v-quran .q-now>*{margin:0!important;min-width:0}
+html body #v-quran:has(#qReading:not([hidden]))>.q-now,html body #v-quran:has(#qReciter:not([hidden]))>.q-now{display:none}
+html body #v-quran .q-now:has(>#continueCard:not([hidden])) .q-open{position:relative;flex-direction:column;align-items:flex-start;gap:12px;min-height:148px;padding:16px!important;border-radius:20px}
+html body #v-quran .q-now:has(>#continueCard:not([hidden])) .q-open-go{position:absolute;top:18px;inset-inline-end:16px}
+html body #v-quran .q-now:has(>#continueCard:not([hidden])) .q-open-tx{margin-top:auto;flex:none;width:100%}
+html body #v-quran .q-now .q-open-tx small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.6}
+html body #v-quran .q-now .continue-btn{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;width:100%;height:100%;min-height:148px;margin:0!important;padding:16px!important;border-radius:20px;overflow:hidden;text-align:start}
+html body #v-quran .q-now .continue-play{width:44px;height:44px;flex:none}
+html body #v-quran .q-now .continue-copy{margin-top:auto;width:100%;min-width:0;display:grid;gap:2px}
+html body #v-quran .q-now .continue-copy :is(b,.continue-meta){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #v-quran .q-now .continue-bar{position:absolute;inset-inline:0;bottom:0;height:4px;margin:0;border-radius:0}
+html body #v-quran .q-now .continue-eq{position:absolute;top:26px;inset-inline-end:16px}
+.q-go{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 4px}
+.q-go button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:84px;padding:12px 4px;border:1px solid var(--rule);border-radius:20px;background:var(--panel);color:var(--ink);font:inherit;font-size:.875rem;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.q-go svg{color:var(--gold);width:28px;height:28px}
+.q-go button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+html body #v-quran .q-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 0}
+html body #v-quran .q-h>.group-h{margin:0!important}
+html body #v-quran .q-h>.all-recs{width:auto;min-height:44px;margin:0;padding:8px 14px;gap:8px;border-radius:999px;font-size:.875rem;white-space:nowrap}
+html body #v-quran :is(#radioListHeading,#surahShelf,#pioneersShelf,#hubClips,#recList){scroll-margin-top:calc(var(--header-h,64px) + 12px)}
+@media(max-width:359px){.q-go button{min-height:76px;font-size:.8125rem}}
+@media(min-width:900px){html body #v-quran .q-now:has(>#qOpenMushaf~#continueCard:not([hidden])) :is(.q-open,.continue-btn){min-height:132px}.q-go button{flex-direction:row;gap:12px;min-height:64px;font-size:1rem}}
+@media(prefers-reduced-motion:no-preference){
+html:not([data-motion="reduce"]) .q-go button{transition:transform .14s cubic-bezier(.2,.7,.3,1),background-color .2s,border-color .2s}
+html:not([data-motion="reduce"]) .q-go button svg{transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
+html:not([data-motion="reduce"]) .q-go button:active{transform:scale(.95);border-color:var(--gold)}
+html:not([data-motion="reduce"]) .q-go button:active svg{transform:scale(1.14) rotate(-5deg)}
+html:not([data-motion="reduce"]) #v-quran .q-now .q-open-ic svg{animation:qPage 5s ease-in-out infinite}
+@keyframes qPage{0%,72%,100%{transform:none}80%{transform:rotate(-7deg) scale(1.06)}90%{transform:rotate(4deg)}}
+}
