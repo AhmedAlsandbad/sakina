@@ -1,0 +1,15 @@
+/quran/
+/surahs/
+/surahs/al-kahf/ - sheet,play
+/adhkar/
+/adhkar/morning/
+/adhkar/istikhara/
+/adhkar/dua-for-parents/
+/ruqyah/
+/tasbih/
+/en/quran/
+/en/surahs/al-kahf/
+/en/adhkar/
+/en/adhkar/morning/
+/en/ruqyah/
+/en/tasbih/

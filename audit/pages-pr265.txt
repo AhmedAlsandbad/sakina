@@ -1,0 +1,9 @@
+/reciters/
+/reciters/mishary-rashid-alafasy/ - sheet,play
+/ramadan/
+/memorization-quiz/
+/weekly-wird/
+/en/reciters/
+/en/ramadan/
+/en/memorization-quiz/
+/en/weekly-wird/

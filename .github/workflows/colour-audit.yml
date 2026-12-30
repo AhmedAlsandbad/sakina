@@ -1,0 +1,55 @@
+name: Colour audit
+
+# Row 126 (Dec 30): text, icon, field and focus contrast on every kind of page, Paper and Night,
+# phone and desktop, for main and the two open redesign PRs. Report only; nothing is deployed.
+on:
+  push:
+    branches: ['qa/colour-audit']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [main, pr265, pr283]
+        theme: [light, dark]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tool
+      - name: Site at target
+        run: |
+          case "${{ matrix.target }}" in
+            main) REF=refs/heads/main ;;
+            pr265) REF=refs/pull/265/head ;;
+            pr283) REF=refs/pull/283/head ;;
+          esac
+          git init -q site && cd site
+          git fetch -q --depth 1 "https://github.com/${{ github.repository }}.git" "$REF"
+          git checkout -q FETCH_HEAD
+          echo "SITE_SHA=$(git rev-parse --short HEAD)" >> $GITHUB_ENV
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install
+        run: |
+          cd tool/audit && npm init -y >/dev/null && npm i -s playwright@1.49.1 pngjs@7
+          npx playwright install --with-deps chromium
+      - name: Audit
+        run: |
+          (cd site && python3 -m http.server 8000 > /tmp/http.log 2>&1 &) ; sleep 2
+          P=tool/audit/pages-main.txt; [ "${{ matrix.target }}" != main ] && P=tool/audit/pages-${{ matrix.target }}.txt
+          node tool/audit/colour_audit.mjs --base http://127.0.0.1:8000 --theme ${{ matrix.theme }} --pages $P --out out
+          echo "${{ matrix.target }} $SITE_SHA" > out/target.txt
+      - name: Publish
+        if: always()
+        run: |
+          cd out && git init -q && git checkout -q -b qa-colour/${{ matrix.target }}-${{ matrix.theme }} && git add -A
+          git -c user.name="colour-audit" -c user.email="colour-audit@users.noreply.github.com" commit -qm "colour audit ${{ matrix.target }} ${{ matrix.theme }} $SITE_SHA"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:qa-colour/${{ matrix.target }}-${{ matrix.theme }}

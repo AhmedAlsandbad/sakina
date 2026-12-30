@@ -1,0 +1,56 @@
+/ 06:45 sheet,search
+/ 12:00 sheet,search
+/ 17:50 sheet
+/ 21:30 sheet,search
+/radio/ - sheet,play
+/radio/cairo/
+/quran/
+/surahs/
+/surahs/al-kahf/ - sheet,play
+/mushaf/
+/reciters/
+/reciters/mishary-rashid-alafasy/ - sheet,play
+/reciters/mishary-rashid-alafasy/al-kahf/
+/adhkar/
+/adhkar/morning/
+/adhkar/istikhara/
+/ruqyah/
+/tasbih/
+/prayer-times/
+/prayer-times/dubai/
+/ramadan/
+/memorization-quiz/
+/progress/
+/weekly-wird/
+/quran-before-sleep/
+/about/
+/contact/
+/privacy/
+/terms/
+/sources/
+/why-sakina/
+/editorial-policy/
+/sitemap/
+/404.html
+/offline.html
+/en/
+/en/radio/
+/en/quran/
+/en/surahs/al-kahf/
+/en/mushaf/
+/en/reciters/
+/en/reciters/mishary-rashid-alafasy/
+/en/adhkar/
+/en/adhkar/morning/
+/en/ruqyah/
+/en/tasbih/
+/en/prayer-times/
+/en/prayer-times/dubai/
+/en/ramadan/
+/en/memorization-quiz/
+/en/progress/
+/en/weekly-wird/
+/en/quran-before-sleep/
+/en/about/
+/en/sources/
+/en/sitemap/
