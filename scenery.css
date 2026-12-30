@@ -168,3 +168,6 @@ html:root.wp-home body #v-radio>.hub-note-wrap{margin-top:2px!important}html:roo
 html:root:is(.wp-reciters,.wp-ramadan,.wp-khatma,.wp-quiz,.wroom-on) main.seo .seo-content>:is(div,form,ul,nav,.grid)+h2,html:root:is(.wp-reciters,.wp-ramadan,.wp-khatma,.wp-quiz,.wroom-on) main.seo .seo-content>:is(form,div,section:has(>div:last-child))+section:not(.box)>h2{margin-top:29px!important}
 html:root:is(.wp-reciters,.wp-ramadan,.wp-khatma,.wp-quiz,.wroom-on) main.seo .related{margin-top:26px!important}
 html:root.wp-reciters main.seo .reciter-directory{margin-bottom:0!important}html:root.wp-reciters main.seo .reciter-directory+h2{margin-top:22px!important}
+
+/* Dec 30: the wooden cabinet starts 20 px above «المحطة المختارة», so it covered the listener count line under the heading («٤ يستمعون الآن»); 20 px more room keeps the count clear and 12 px from the wood */
+html:root.wp-home body #v-radio>#onAir{margin-top:20px!important}
