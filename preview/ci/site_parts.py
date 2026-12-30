@@ -440,18 +440,18 @@ def part_auto(pw, eng="chromium"):
     """row 124: the page that moves by itself (the pace is set to a few seconds here)"""
     b = getattr(pw, eng).launch()
     def ok(n, v, *x): print("ok  " if v else "FAIL", eng, n, *([] if v else x), flush=True)
-    PGN = "+(document.querySelector('#readingVerses>.mushaf-spread:not(.mt-wait)')||{dataset:{}}).dataset.page"; HOLD = "document.querySelector('[data-au=hold]').textContent"; TOP = "Math.round(document.querySelector('#qReading').scrollTop)"
+    PGN = "+(document.querySelector('#readingVerses>.mushaf-spread:not(.mt-wait)')||{dataset:{}}).dataset.page"; HOLD = "document.querySelector('[data-au=hold]').textContent"; TOP = "Math.round(document.querySelector('#qReading .reading-layout').scrollTop)"
     try:
         for t, th, m, w, h, k in (("up", "light", 600, 390, 844, {}), ("side", "light", 600, 844, 390, {}), ("sidecalm", "dark", 1290, 844, 390, {"reduced_motion": "reduce"}), ("wide", "light", 600, 1280, 900, {})):
             p = page(b, th, m, w, h, **k); errs = []; p.on("pageerror", lambda e: errs.append(str(e))); ev = p.evaluate; shot = lambda n: p.screenshot(path=f"{O}/site-au-{eng}-{t}-{n}.jpg", type="jpeg", quality=80)
             tools = lambda: None if p.is_visible("[data-mx=more]") else (p.mouse.click(w / 2, h - 5), p.wait_for_timeout(500))
             def start(): tools(); p.click("[data-mx=more]"); p.wait_for_timeout(400); p.click("[data-more=auto]"); p.wait_for_timeout(300)
             p.goto(A + "/", wait_until="load"); settle(p); ev("localStorage.setItem('sakina:lastRead',JSON.stringify({s:18,a:50,p:299,x:1,t:Date.now()}));localStorage.setItem('sakina:mushafPace','0.12')"); p.goto(A + "/?place=1#quran", wait_until="load"); p.wait_for_selector(".is-place", state="attached", timeout=15000); p.wait_for_timeout(2500); step = 2 if t == "wide" else 1; span = 7200 * step; n0 = ev(PGN)
-            start(); p.wait_for_timeout(int(span * .5)); ok(t + " runs", p.is_visible(".mx-auto") and not p.is_visible("#mxBot") and ev(HOLD) == "استنى", ev(HOLD)); y = ev(TOP); far = ev("document.querySelector('#qReading').scrollHeight-document.querySelector('#qReading').clientHeight"); shot("run")
+            start(); p.wait_for_timeout(int(span * .5)); ok(t + " runs", p.is_visible(".mx-auto") and not p.is_visible("#mxBot") and ev(HOLD) == "استنى", ev(HOLD)); y = ev(TOP); far = ev("document.querySelector('#qReading .reading-layout').scrollHeight-document.querySelector('#qReading .reading-layout').clientHeight"); shot("run")
             if t.startswith("side"): ok(t + " a tall page comes down", far > 100 and 20 < y < far, y, far)
             else: ok(t + " a whole page stays still", y < 25, y, far)
             p.wait_for_timeout(int(span * .5) + 1800); ok(t + " turns by itself", ev(PGN) == n0 + step, ev(PGN)); ok(t + " starts from the top", ev(TOP) < max(40, far * .35), ev(TOP))
-            p.mouse.click(w / 2, h * .3); p.wait_for_timeout(600); a = ev(PGN); ok(t + " a touch holds it", ev(HOLD) == "كمّل"); p.keyboard.press("Escape") if p.is_visible("#ayahBar") else None; ev("sakinaApp.pause()"); p.wait_for_timeout(span + 1500); ok(t + " and it waits", ev(PGN) == a and p.is_visible(".mx-auto"), ev(PGN)); shot("held")
+            p.mouse.click(w / 2, h * .3); p.wait_for_timeout(600); a = ev(PGN); ok(t + " a touch holds it, and only that", ev(HOLD) == "كمّل" and not p.is_visible("#ayahBar")); p.wait_for_timeout(span + 1500); ok(t + " and it waits", ev(PGN) == a and p.is_visible(".mx-auto"), ev(PGN)); shot("held")
             p.click("[data-au=hold]"); p.wait_for_timeout(span + 1800); ok(t + " goes on when asked", ev(PGN) == a + step, ev(PGN))
             ev("localStorage.setItem('sakina:mushafPace','2')"); p.click("[data-au=pace]"); p.wait_for_timeout(200); ok(t + " pace", "٣ دقايق" in ev("document.querySelector('[data-au=pace]').textContent"), ev("document.querySelector('[data-au=pace]').textContent")); p.click("[data-au=end]"); p.wait_for_timeout(300); ok(t + " ends", not p.is_visible(".mx-auto") and not p.is_visible(".mx-autoline"))
             bx = None
