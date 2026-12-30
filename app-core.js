@@ -1832,6 +1832,13 @@ const CUSTOM_RECITERS = [
   { id: -125, name: "محمد عبادة", aliases: "Mohamed Obada Mohammed Abada Muhammad Obada Mohamed Ebada", moshaf: [{ id: -1251, rewaya_id: 1, rw: "حفص عن عاصم", type: "مرتل",
     server: "https://archive.org/download/mohammed-abada/",
     list: Array.from({ length: 114 }, (_, i) => i + 1) }] },
+  /* Full Hafs recordings from QuranicAudio, catalogue entries 61 and 90. */
+  { id: -126, name: "صدقات علي", aliases: "Sadaqat Ali Sadaqat Alee", moshaf: [{ id: -1261, rewaya_id: 1, rw: "حفص عن عاصم", type: "مرتل",
+    server: "https://download.quranicaudio.com/quran/sadaqat_ali/",
+    list: Array.from({ length: 114 }, (_, i) => i + 1) }] },
+  { id: -127, name: "محمد سليمان باتل", aliases: "Muhammad Sulaiman Patel Mohamed Suleiman Patel محمد سليمان باتيل", moshaf: [{ id: -1271, rewaya_id: 1, rw: "حفص عن عاصم", type: "مرتل",
+    server: "https://download.quranicaudio.com/quran/muhammad_patel/",
+    list: Array.from({ length: 114 }, (_, i) => i + 1) }] },
 ];
 /* A clip moshaf from { surah: file name without .mp3 }: the sorted surah
    list plus the URL-encoded file for each surah. */
@@ -1866,7 +1873,17 @@ let calmIds = new Set();let RECITERS = [], SUWAR = Object.fromEntries(SURAH_NAME
    default view: shelf members (curated + calm + picks) are excluded from
    the «الأشهر» rail and the alphabetical list, while search and the
    favorites filter still find them there. */
-const REC_PHOTOS = { "-125": "mohamed-obada", 54: "abdulrahman-al-sudais", 31: "saud-al-shuraim", 102: "maher-al-muaiqly",
+const REC_PHOTOS = {
+  55: "abdulaziz-al-ahmad",
+  67: "abdulmuhsin-al-qasim",
+  205: "ahmad-al-hudhaify",
+  43: "salah-al-budair",
+  6: "ahmad-al-hawashi",
+  41: "saleh-al-talib",
+  38: "sherzad-taher",
+  254: "badr-al-turki",
+  13: "al-zain-mohamed-ahmed",
+  "-125": "mohamed-obada", 54: "abdulrahman-al-sudais", 31: "saud-al-shuraim", 102: "maher-al-muaiqly",
   92: "yasser-al-dosari", 86: "nasser-al-qatami", 74: "ali-al-hudhaifi", 62: "abdullah-al-juhani",
   217: "bandar-balila", 221: "raad-al-kurdi", 253: "islam-sobhi", 51: "abdulbasit-abdulsamad",
   /* Dec 26 (his ask: the photos that exist, free licences only): Commons, credited on /sources/#reciter-photos. */
@@ -1881,13 +1898,23 @@ const PHOTO_BY_FOLDER = { "mahmoud-husary": "mahmoud-khalil-al-husary", "muhamma
   "adel-kalbani": "adel-al-kalbani", "bna": "mahmoud-ali-al-banna", "muhammad-jibreel": "muhammad-jibreel" };
 /* Fallback by name, for a reciter whose audio sits in another folder than
    the one above (e.g. a second mp3quran id for the same voice). */
-const PHOTO_BY_NAME_LIST = [["محمد عبادة", "mohamed-obada"], ["محمود علي البنا", "mahmoud-ali-al-banna"], ["محمود خليل الحصري", "mahmoud-khalil-al-husary"],
+const PHOTO_BY_NAME_LIST = [
+  ["عبد العزيز الأحمد", "abdulaziz-al-ahmad"],
+  ["عبد المحسن القاسم", "abdulmuhsin-al-qasim"],
+  ["أحمد الحذيفي", "ahmad-al-hudhaify"],
+  ["صلاح البدير", "salah-al-budair"],
+  ["أحمد الحواشي", "ahmad-al-hawashi"],
+  ["صالح آل طالب", "saleh-al-talib"],
+  ["شيرزاد عبد الرحمن طاهر", "sherzad-taher"],
+  ["بدر التركي", "badr-al-turki"],
+  ["الزين محمد أحمد", "al-zain-mohamed-ahmed"],
+  ["محمد عبادة", "mohamed-obada"], ["محمود علي البنا", "mahmoud-ali-al-banna"], ["محمود خليل الحصري", "mahmoud-khalil-al-husary"],
   ["محمد صديق المنشاوي", "muhammad-siddiq-al-minshawi"], ["مصطفى إسماعيل", "mostafa-ismail"], ["أحمد نعينع", "ahmad-naina"]];
 let PHOTO_BY_NAME = null;
 function photoFolder(server) {
   try { const seg = new URL(server).pathname.split("/").filter(Boolean); return seg[0] === "audio" ? seg[1] : seg[0]; } catch (e) { return ""; }
 }
-/* Photo cards use ONLY the verified Wikimedia Commons photos credited in
+/* Photo cards use verified photos credited in
    /sources/#reciter-photos. Everyone else gets the typographic card in the
    same frame, so the mix reads as one design, not missing images. */
 const SHELVES = [
