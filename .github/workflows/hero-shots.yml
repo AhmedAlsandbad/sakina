@@ -20,6 +20,8 @@ jobs:
         run: |
           python -m http.server 8000 > /tmp/http.log 2>&1 &
           sleep 2; mkdir -p out
+          case "$MSG" in *"[p2diff]"*) python scripts/part2_diff.py http://127.0.0.1:8000 out || true; exit 0;; esac
+          case "$MSG" in *"[speed]"*) python scripts/speed_probe.py http://127.0.0.1:8000 out || true; exit 0;; esac
           case "$MSG" in *"[radio]"*) python scripts/radio_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
           case "$MSG" in *"[a11y]"*) python scripts/a11y_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
           case "$MSG" in *"[pl]"*) python scripts/pl_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac

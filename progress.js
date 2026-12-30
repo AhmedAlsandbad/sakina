@@ -142,7 +142,11 @@
     var _wa = String(wird.weekStart || "").split("-").map(Number);
     var start = _wa.length === 3 && _wa[0] ? new Date(_wa[0], _wa[1] - 1, _wa[2]) : new Date(NaN);
     var doneCount = 0;
-    if (!isNaN(start)) {
+    /* the wird page rolls a finished week over only when opened; here a
+       week that has ended counts as a new week with nothing done yet */
+    var today0 = new Date(now); today0.setHours(0, 0, 0, 0);
+    var ended = !isNaN(start) && today0 - start >= 604800000;
+    if (!isNaN(start) && !ended) {
       for (var d = 0; d < 7; d++) {
         var day = new Date(start); day.setDate(day.getDate() + d);
         if (wird.done && wird.done[wirdDay(day)]) doneCount++;
