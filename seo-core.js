@@ -349,14 +349,14 @@
 
   if (/^\/(en\/)?prayer-times\//.test(location.pathname) && document.getElementById("status") && document.getElementById("times")) {
     const s = document.createElement("script");
-    s.src = "/prayer-page.js?v=7638148c";
+    s.src = "/prayer-page.js?v=64237860";
     s.defer = true;
     document.head.appendChild(s);
   }
 
   if (/^\/ramadan\/?$/.test(location.pathname) && document.getElementById("ramadanApp")) {
     const s = document.createElement("script");
-    s.src = "/ramadan.js?v=18892f52";
+    s.src = "/ramadan.js?v=0ab458b6";
     s.defer = true;
     document.head.appendChild(s);
     const c = document.createElement("script");
@@ -625,7 +625,11 @@
     const utcDay = _d.toISOString().slice(0, 10);
     const key = "sakina:seoAdhkar:" + location.pathname;
     let saved = {};
-    try { const v = JSON.parse(localStorage.getItem(key) || "{}"); if (v.day === day || v.day === utcDay) saved = v.c || {}; } catch (e) {}
+    /* the old UTC-dated record counts only while the UTC date is still the
+       local date: it kept yesterday's counts until 04:00 Dubai (Dec 29 audit) */
+    const localIso = _d.getFullYear() + "-" + _pad(_d.getMonth() + 1) + "-" + _pad(_d.getDate());
+    const isToday = v => v && (v.day === day || (v.day === utcDay && utcDay === localIso));
+    try { const v = JSON.parse(localStorage.getItem(key) || "{}"); if (isToday(v)) saved = v.c || {}; } catch (e) {}
     /* morning, evening, sleep and after-prayer share one progress store with the app, in both languages
        (specialist review): the app's key for the prayer city's day; today's page counts join it once,
        taking the larger count, never the sum */
@@ -635,17 +639,26 @@
       const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
     const appKey = GROUP ? "sakina:adh:" + cityDay() + ":" + GROUP : "";
     if (appKey) { try { const a = JSON.parse(localStorage.getItem(appKey) || "{}") || {}; Object.keys(saved).forEach(id => { a[id] = Math.max(a[id] || 0, saved[id] || 0); }); saved = a; localStorage.setItem(appKey, JSON.stringify(saved)); localStorage.removeItem(key); } catch (e) {} }
-    const save = () => { try { if (appKey) localStorage.setItem(appKey, JSON.stringify(saved)); else localStorage.setItem(key, JSON.stringify({ day, c: saved })); } catch (e) {} };
+    /* write only the dhikr that changed, on top of what is saved now, so a
+       second tab's counts are never overwritten (Dec 29 audit) */
+    const readNow = () => { try { if (appKey) return JSON.parse(localStorage.getItem(appKey) || "{}") || {};
+      const v = JSON.parse(localStorage.getItem(key) || "{}"); return isToday(v) ? (v.c || {}) : {}; } catch (e) { return {}; } };
+    const save = id => { try { const now = readNow(); if (id != null) now[id] = saved[id]; saved = Object.assign(now, id != null ? { [id]: saved[id] } : {});
+      if (appKey) localStorage.setItem(appKey, JSON.stringify(saved)); else localStorage.setItem(key, JSON.stringify({ day, c: saved })); } catch (e) {} };
     /* Favourites: star any dhikr, then filter the page to favourites only.
        Stored on-device across pages (sakina:adhkarFav = ["<path>#<id>", …]). */
     let favs = [];
     try { favs = JSON.parse(localStorage.getItem("sakina:adhkarFav") || "[]"); if (!Array.isArray(favs)) favs = []; } catch (e) { favs = []; }
-    const favKey = id => location.pathname + "#" + id;
+    /* one key for both languages (same dhikr ids), so a star removed in
+       English is removed in Arabic too; old /en/ keys are folded in once */
+    const favPath = location.pathname.replace(/^\/en\//, "/");
+    const favKey = id => favPath + "#" + id;
+    favs = favs.map(k => String(k).replace(/^\/en\//, "/")).filter((k, i, a) => a.indexOf(k) === i);
     /* the app's favourites (ids) count here too, and a star here is saved for the app as well */
     let appFavs = []; try { appFavs = GROUP ? (JSON.parse(localStorage.getItem("sakina:adhFav") || "[]") || []) : []; } catch (e) { appFavs = []; }
     if (GROUP) appFavs.forEach(id => { if (!favs.includes(favKey(id)) && document.getElementById(id)) favs.push(favKey(id)); });
     const saveFavs = () => { try { localStorage.setItem("sakina:adhkarFav", JSON.stringify(favs));
-      if (GROUP) { const mine = favs.filter(k => k.startsWith(location.pathname + "#")).map(k => k.split("#")[1]);
+      if (GROUP) { const mine = favs.filter(k => k.startsWith(favPath + "#")).map(k => k.split("#")[1]);
         const ids = boxes.map(b => b.id); appFavs = appFavs.filter(id => !ids.includes(id)).concat(mine); localStorage.setItem("sakina:adhFav", JSON.stringify(appFavs)); } } catch (e) {} };
     let favOnly = false;
     const top = document.createElement("div");
@@ -690,6 +703,7 @@
         top.prepend(seal);
       } else if (!all && seal) seal.remove();
     };
+    const paints = [];
     boxes.forEach((box, i) => {
       const goal = toNum(box.querySelector(":scope > .count").textContent);
       const id = box.id || String(i);
@@ -707,6 +721,7 @@
         box.classList.toggle("fav", on);
       };
       favBtn.addEventListener("click", () => {
+        try { const now = JSON.parse(localStorage.getItem("sakina:adhkarFav") || "[]"); if (Array.isArray(now)) favs = now.map(k => String(k).replace(/^\/en\//, "/")).filter((k, i, a) => a.indexOf(k) === i); } catch (e) {}
         const k = favKey(id), at = favs.indexOf(k);
         if (at >= 0) favs.splice(at, 1); else favs.push(k);
         saveFavs(); paintFav(); applyFavFilter();
@@ -723,9 +738,11 @@
         lbl.textContent = AR(n) + L(" من ", " of ") + AR(goal);
         bar.style.width = (100 * n / goal) + "%";
       };
+      paints.push(paint);
       btn.addEventListener("click", () => {
+        saved = readNow();
         const n = saved[id] || 0;
-        saved[id] = n >= goal ? 0 : n + 1; save(); paint(); paintTop();
+        saved[id] = n >= goal ? 0 : n + 1; save(id); paint(); paintTop();
         const reduce = document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (!reduce) {
           try { if (navigator.vibrate) navigator.vibrate(saved[id] >= goal ? [10, 40, 10] : 8); } catch (e) {}
@@ -741,6 +758,8 @@
       paint();
     });
     paintTop();
+    /* another tab counted: show it here */
+    window.addEventListener("storage", e => { if (e.key !== (appKey || key)) return; saved = readNow(); paints.forEach(f => f()); paintTop(); });
   })();
 
   /* Adhkar pages: share each dhikr as an image (verse-card.js, loaded on
@@ -1107,6 +1126,26 @@
         if (r.bottom > t - 8) scrollBy({ top: Math.min(r.top - 96, r.bottom - t + 24), behavior: smooth() }); });
       try { history.replaceState(null, "", on ? "#" + a.id : "#text"); } catch (err) {}
     });
+    /* keyboard (Dec 29 audit): one ayah is in the Tab order at a time; arrows
+       move between ayat (left = next in Arabic, right = next in English),
+       Home/End jump, Enter or Space does what a tap does */
+    if (details) {
+      const ays = [...details.querySelectorAll(".surah-text .ayah[id^='ayah-']")];
+      ays.forEach((a, i) => a.setAttribute("tabindex", i ? "-1" : "0"));
+      const go = (from, to) => { if (!ays[to]) return; from.setAttribute("tabindex", "-1"); ays[to].setAttribute("tabindex", "0"); ays[to].focus(); };
+      details.addEventListener("keydown", e => {
+        const a = e.target.closest && e.target.closest(".surah-text .ayah[id^='ayah-']"); if (!a) return;
+        const i = ays.indexOf(a); if (i < 0) return;
+        const next = EN ? "ArrowRight" : "ArrowLeft", prev = EN ? "ArrowLeft" : "ArrowRight";
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); a.click(); }
+        else if (e.key === next || e.key === "ArrowDown") { e.preventDefault(); go(a, i + 1); }
+        else if (e.key === prev || e.key === "ArrowUp") { e.preventDefault(); go(a, i - 1); }
+        else if (e.key === "Home") { e.preventDefault(); go(a, 0); }
+        else if (e.key === "End") { e.preventDefault(); go(a, ays.length - 1); }
+      });
+      details.addEventListener("focusin", e => { const a = e.target.closest && e.target.closest(".surah-text .ayah[id^='ayah-']");
+        if (a && ays.includes(a)) ays.forEach(x => x.setAttribute("tabindex", x === a ? "0" : "-1")); });
+    }
     fromHash();
     addEventListener("hashchange", fromHash);
   })();

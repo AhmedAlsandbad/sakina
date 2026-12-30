@@ -40,6 +40,8 @@ jobs:
         run: python scripts/ramadan_qa.py
       - name: Share card translation checks
         run: node scripts/test_verse_card.js
+      - name: Check repeated-ayah list the quiz uses
+        run: python scripts/build_quiz_repeats.py --check
       - name: Wird, progress, quiz and tasbih logic checks
         run: sh scripts/logic_qa/run_all.sh
       - name: Run static SEO checks
