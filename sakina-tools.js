@@ -1104,7 +1104,7 @@
      (word-meanings/, built by scripts/build_word_meanings.py). Not shown to visitors until a scholar has gone over
      them: MEANINGS_LIVE turns them on for all, and /?meanings=1 on one device for the review (0 turns it off). */
   var MEANINGS_LIVE = false, MEANINGS_V = "1", meanKept = {};
-  try { var mq = /[?&]meanings=([01])/.exec(location.search); if (mq) { if (mq[1] === "1") localStorage.setItem("sakina:meanings", "1"); else localStorage.removeItem("sakina:meanings"); } } catch (e) {}
+  try { var mq = /[?&]meanings=([01])/.exec(((performance.getEntriesByType("navigation")[0] || {}).name || "") + location.search); /* the address may be cleaned before this file loads */ if (mq) { if (mq[1] === "1") localStorage.setItem("sakina:meanings", "1"); else localStorage.removeItem("sakina:meanings"); } } catch (e) {}
   tools.meaningsOn = MEANINGS_LIVE || (function () { try { return localStorage.getItem("sakina:meanings") === "1"; } catch (e) { return false; } })();
   tools.meanings = function (s) {
     return meanKept[s] || (meanKept[s] = fetch("/word-meanings/" + String(s).padStart(3, "0") + ".json?v=" + MEANINGS_V)
