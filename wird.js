@@ -70,34 +70,58 @@
   }
   function save(w) { try { localStorage.setItem("sakina:wird", JSON.stringify(w)); } catch (e) {} }
   var wird = load();
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  /* one day format for the streak shared with the quiz (sakina:quiz): padded
+     YYYY-MM-DD, compared by day number so old unpadded values still match */
+  function iso(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+  function dayNo(str) { var d = parseDay(str); return isNaN(d) ? null : Math.round(d.getTime() / 86400000); }
   /* Auto-rollover: returning after the week ends used to show day 7 forever
      and ticking wrote dates outside the week. Advance whole elapsed weeks
-     (start page moves on, done clears, streak/counter history kept). */
-  if (wird && wird.weekStart) {
+     (start page moves on, done clears, streak/counter history kept).
+     Runs after JUZ_N/weekTotal exist (it ran before them and the page hung
+     on «جارٍ تجهيز الورد…» from the second week on), and again when the page
+     comes back after midnight. */
+  function rollover() {
+    if (!wird || !wird.weekStart) return false;
     var _ws = parseDay(wird.weekStart), _now = new Date();
     _now.setHours(0, 0, 0, 0);
+    if (isNaN(_ws)) return false;
     var _weeks = Math.floor((_now - _ws) / 604800000);
-    if (_weeks >= 1 && !isNaN(_ws)) {
-      for (var _w = 0; _w < _weeks; _w++) { var _total = weekTotal(); if (!_total) break; wird.startPage = ((wird.startPage - 1 + _total) % 604) + 1; }
-      _ws.setDate(_ws.getDate() + _weeks * 7);
-      wird.weekStart = dstr(_ws); wird.done = {};
-      save(wird);
-    }
+    if (_weeks < 1) return false;
+    for (var _w = 0; _w < _weeks; _w++) { var _total = weekTotal(); if (!_total) break; wird.startPage = ((wird.startPage - 1 + _total) % 604) + 1; }
+    _ws.setDate(_ws.getDate() + _weeks * 7);
+    wird.weekStart = dstr(_ws); wird.done = {};
+    save(wird);
+    return true;
   }
 
   function touchStreak() {
     try {
       var s = JSON.parse(localStorage.getItem("sakina:quiz") || "{}");
-      var t = dstr(new Date());
-      if (s.lastDay !== t) {
-        var y = new Date(); y.setDate(y.getDate() - 1);
-        s.streak = s.lastDay === dstr(y) ? (s.streak || 0) + 1 : 1;
+      var now = new Date(), t = iso(now), tn = dayNo(t);
+      if (dayNo(s.lastDay) !== tn) {
+        var prev = { streak: s.streak || 0, best: s.best || 0, lastDay: s.lastDay || "", day: t };
+        s.streak = dayNo(s.lastDay) === tn - 1 ? (s.streak || 0) + 1 : 1;
         s.best = Math.max(s.best || 0, s.streak);
         s.lastDay = t;
+        s.wirdPrev = prev;
         localStorage.setItem("sakina:quiz", JSON.stringify(s));
       }
       return s.streak || 0;
     } catch (e) { return 0; }
+  }
+  /* unticking today takes back the streak day the tick added, unless the
+     quiz was also answered today (then the day still counts) */
+  function untouchStreak() {
+    try {
+      var s = JSON.parse(localStorage.getItem("sakina:quiz") || "{}");
+      var t = iso(new Date());
+      var p = s.wirdPrev;
+      if (!p || p.day !== t || dayNo(s.lastDay) !== dayNo(t)) return;
+      if (dayNo(s.day) === dayNo(t) && s.dayCount > 0) return;
+      s.streak = p.streak; s.best = p.best; s.lastDay = p.lastDay; delete s.wirdPrev;
+      localStorage.setItem("sakina:quiz", JSON.stringify(s));
+    } catch (e) {}
   }
   function streakNow() {
     try { return JSON.parse(localStorage.getItem("sakina:quiz") || "{}").streak || 0; }
@@ -127,14 +151,19 @@
   // 7 daily portions starting at wird.weekStart (a date string)
   function portions() {
     var out = [], start = parseDay(wird.weekStart);
-    var total = weekTotal(), per = Math.ceil(total / 7);
+    /* balanced split: the remainder goes one page each to the first days, so
+       juz 30 (23 pages) is 4,4,3,3,3,3,3 and day 7 no longer reads «2–604» */
+    var total = weekTotal(), base = Math.floor(total / 7), extra = total % 7, off = 0;
     for (var i = 0; i < 7; i++) {
       var d = new Date(start); d.setDate(d.getDate() + i);
       if (wird.kind === "surahs") {
         out.push({ date: dstr(d), day: d.getDay(), surah: SURAHS[i] });
       } else {
-        var from = ((wird.startPage - 1 + i * per) % 604) + 1;
-        var to = ((wird.startPage - 1 + Math.min(total, (i + 1) * per) - 1) % 604) + 1;
+        var len = base + (i < extra ? 1 : 0);
+        if (len < 1) len = 1;
+        var from = ((wird.startPage - 1 + off) % 604) + 1;
+        var to = ((wird.startPage - 1 + off + len - 1) % 604) + 1;
+        off += len;
         out.push({ date: dstr(d), day: d.getDay(), from: from, to: to });
       }
     }
@@ -181,15 +210,17 @@
   }
 
   function renderSetup() {
-    var juzOpts = "";
+    var juzOpts = "", curJ = 1, curKind = wird && wird.kind;
+    if (wird && wird.startPage) for (var k = 0; k < 30; k++) if (JUZ_PAGE[k] <= wird.startPage) curJ = k + 1;
+    var hasKind = PLANS.some(function (p) { return p[0] === curKind; });
     for (var j = 1; j <= 30; j++)
-      juzOpts += '<option value="' + j + '"' + (j === 1 ? " selected" : "") + ">" + num(j) + "</option>";
+      juzOpts += '<option value="' + j + '"' + (j === curJ ? " selected" : "") + ">" + num(j) + "</option>";
     root.innerHTML =
       '<div class="quiz-card"><p class="quiz-label">' + T.pick + "</p>" +
       '<div class="quiz-chips" role="radiogroup" aria-label="' + esc(T.pick) + '">' +
       PLANS.map(function (p, i) {
         return '<button type="button" class="quiz-chip" data-plan="' + p[0] +
-          '" role="radio" aria-checked="' + (i === 0) + '">' + esc(p[1]) + "</button>";
+          '" role="radio" aria-checked="' + (hasKind ? p[0] === curKind : i === 0) + '">' + esc(p[1]) + "</button>";
       }).join("") + "</div>" +
       '<p class="quiz-label"><label for="wirdJuz">' + T.startJuz + '</label></p>' +
       '<select id="wirdJuz" class="wird-select">' + juzOpts + "</select>" +
@@ -206,8 +237,11 @@
     document.getElementById("wirdCreate").addEventListener("click", function () {
       var kind = root.querySelector('[data-plan][aria-checked="true"]').dataset.plan;
       var juz = +document.getElementById("wirdJuz").value;
+      /* changing the plan keeps the ticks and the repeat counter already
+         recorded (they were wiped with no warning); only the plan restarts today */
+      var old = wird || {};
       wird = { kind: kind, startPage: JUZ_PAGE[juz - 1], weekStart: dstr(new Date()),
-               done: {}, counter: {} };
+               done: old.done || {}, counter: old.counter || {} };
       save(wird); renderWeek();
     });
   }
@@ -272,7 +306,9 @@
 
     bindReminder();
     function toggle(date) {
-      if (wird.done[date]) delete wird.done[date];
+      /* the page may have stayed open past midnight: never record on the old day */
+      if (dstr(new Date()) !== today) { rollover(); renderWeek(); return; }
+      if (wird.done[date]) { delete wird.done[date]; if (date === today) untouchStreak(); }
       else { wird.done[date] = 1; if (date === today) touchStreak(); }
       save(wird); renderWeek();
     }
@@ -281,6 +317,7 @@
     });
     document.getElementById("wirdDone").addEventListener("click", function () { toggle(today); });
     document.getElementById("wirdCounter").addEventListener("click", function () {
+      if (dstr(new Date()) !== today) { rollover(); renderWeek(); return; }
       wird.counter[today] = (wird.counter[today] || 0) + 1;
       save(wird);
       document.getElementById("wirdCounterN").textContent = num(wird.counter[today]);
@@ -316,5 +353,18 @@
     });
   }
 
+  rollover();
   if (wird && wird.kind) renderWeek(); else renderSetup();
+  /* back from the background on a new day: roll the week and redraw today */
+  var shownDay = dstr(new Date());
+  function recheckDay() {
+    if (document.visibilityState === "hidden") return;
+    var d = dstr(new Date());
+    if (d === shownDay) return;
+    shownDay = d;
+    if (wird && wird.kind && document.getElementById("wirdDone")) { rollover(); renderWeek(); }
+  }
+  document.addEventListener("visibilitychange", recheckDay);
+  window.addEventListener("pageshow", recheckDay);
+  window.addEventListener("focus", recheckDay);
 })();
