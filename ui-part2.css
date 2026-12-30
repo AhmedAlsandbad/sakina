@@ -5566,3 +5566,6 @@ html.read-focus .toast{width:max-content;max-width:calc(100% - 32px)}html.read-f
 html body .scene #scNextTx .in{font-family:var(--f-body)!important;font-size:clamp(1.0625rem,4.6vw,1.25rem)!important;font-weight:600!important;color:rgba(255,248,236,.9)!important;letter-spacing:0}
 /* the date pill: space on both sides of the dot between the Hijri and the Gregorian date (the pill is inline-block, so no gap) */
 html body .scene #hubDate .hd-sep{margin-inline:6px}
+/* the page is drawn through a filter at night, which lifts it over plain neighbours: the covers and numbers are lifted higher */
+#qReading .mushaf-art-host>.mx-cover{position:relative;z-index:1}#qReading .mushaf-art-host>.mx-nums{position:relative;z-index:2}
+html.mx-ui:has(.mx-pills>.mx-back:not([hidden])) .mx-recall{bottom:calc(var(--mx-bot) + 60px)}
