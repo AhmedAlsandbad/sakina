@@ -951,11 +951,12 @@ html body footer .foot-sadaqa{margin-bottom:0}
 html.kb-open body .dock,html.kb-open body #dock,html.kb-open body #capsule,html.kb-open body .handoff{display:none!important}
 :root{accent-color:var(--gold)}
 ::placeholder{color:var(--dim);opacity:1}
-html body main.seo .sp-btn{background:var(--gold)!important;color:var(--gold-ink)!important}
-html body main.seo .dhikr-tap .count-btn{background:var(--gold)!important;color:var(--gold-ink)!important}
-html body main.seo .seo-content .box.done .dhikr-tap .count-btn,html body main.seo .box.done .dhikr-tap .count-btn{background:transparent!important;color:var(--ok,#3c9)!important;border:1px solid currentColor!important}
+html body main.seo .sp-btn.sp-btn.sp-btn{background:var(--gold)!important;color:var(--gold-ink)!important}
+html body main.seo .dhikr-tap .count-btn.count-btn.count-btn{background:var(--gold)!important;color:var(--gold-ink)!important}
+html body main.seo .box.done .dhikr-tap .count-btn.count-btn.count-btn.count-btn{background:transparent!important;color:var(--ok,#3c9)!important;border:1px solid currentColor!important}
 html body main.seo .box>p>a[href^="/#"]:only-child{background:color-mix(in srgb,var(--gold) 10%,transparent);border-color:color-mix(in srgb,var(--gold) 40%,var(--rule))}
-html body .seo-content .station-card{--tile:var(--gold)}
+html body .seo-content .station-card.station-card{--tile:var(--gold)!important}
+.enx-play{color:var(--gold-ink)}
 html body .seo-content .station-card::after{background:var(--gold-ink)}
 html body .seo-content .station-card>.station-play{color:var(--gold-ink)!important}
 html body.seo-page main :is(input:not([type]),input[type=text],input[type=search],input[type=number],input[type=email],input[type=tel],input[type=url],select,textarea){border-color:var(--field-line)!important;border-width:1px!important;border-style:solid!important;background-color:var(--panel)!important;color:var(--ink)}
