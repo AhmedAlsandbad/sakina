@@ -266,3 +266,21 @@ def part_why(pw, w="390", *pages):
             p = page(b, "light", 600, int(w), 844); p.goto(base + u, wait_until="load"); settle(p); p.evaluate("(async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=600){scrollTo({top:y,behavior:'instant'});await new Promise(r=>setTimeout(r,90))}scrollTo({top:0,behavior:'instant'})})()"); p.wait_for_timeout(1500); r = p.evaluate(J)
             print("##", u, n, *(["\n   %d at %d  %s\n        %s\n        %s\n        %s" % tuple(x) for x in r]), flush=True); p.context.close()
     b.close()
+
+def part_edge(pw, w="390", names="", shots=""):
+    """visible edge to visible edge: every step before a heading or a card, new against today's, on a flat list; and pictures of the whole page"""
+    B = serve(OLD); b = pw.chromium.launch()
+    J = """()=>{const M=document.querySelector('main')||document.body,R=[],bgv=c=>c!=='rgba(0, 0, 0, 0)'&&c!=='transparent';for(const e of M.querySelectorAll('*')){if(e.closest('.wscene,.scene,[hidden]')||e.closest('svg')&&e.tagName!=='svg')continue;const c=getComputedStyle(e);if(c.visibility==='hidden'||c.display==='none'||!e.getClientRects().length)continue;const r=e.getBoundingClientRect();if(r.height<4||r.width<4||c.position==='fixed'||c.position==='absolute')continue;const box=bgv(c.backgroundColor)||c.backgroundImage!=='none'||c.borderTopWidth!=='0px'&&c.borderBottomWidth!=='0px'&&c.borderTopStyle!=='none'||c.boxShadow!=='none';let t=r.top,q=r.bottom,own=[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());if(!box&&own){const g=document.createRange();g.selectNodeContents(e);const h=g.getBoundingClientRect();t=h.top;q=h.bottom}if(own||box||/^(IMG|svg|CANVAS|INPUT|SELECT|BUTTON|HR)$/i.test(e.tagName))R.push([Math.max(t,r.top)+scrollY,Math.min(q,r.bottom)+scrollY,e,box])}
+    R.sort((a,b)=>a[0]-b[0]||b[1]-a[1]);const N=e=>(e.id?'#'+e.id:e.tagName.toLowerCase())+(typeof e.className==='string'&&e.className?'.'+e.className.trim().split(/\\s+/).slice(0,2).join('.'):''),out=[];let end=0,last=null;
+    for(const [t,bt,e,box] of R){if(last&&t-end>=9){const head=e.matches('h2,h3,.group-h,.group-h *,.sh *,.hub-head *'),in_=[...document.querySelectorAll('x')];out.push([Math.round(t-end),Math.round(end),head?'HEAD':box?'card':'text',N(last)+' > '+N(e),(last.textContent||'').trim().slice(0,16)+' | '+(e.textContent||'').trim().slice(0,16)])}if(bt>end){end=bt;last=e}}
+    return out}"""
+    ALL = {"home": "/", "quran": "/#quran", "ruqyah": "/#ruqyah", "adhkar": "/#adhkar", "reciters": "/reciters/", "ramadan": "/ramadan/", "wird": "/weekly-wird/", "quiz": "/memorization-quiz/", "p-quran": "/quran/", "p-adhkar": "/adhkar/", "p-morning": "/adhkar/morning/", "p-distress": "/adhkar/distress/", "p-after": "/adhkar/after-prayer/", "p-ruqyah": "/ruqyah/", "p-tasbih": "/tasbih/"}
+    for k in (names.split(",") if names else ALL):
+        u = ALL[k]; res = {}
+        for n, base in (("new", A), ("main", B)) if not shots else (("new", A),):
+            p = page(b, "light", 600, int(w), 844); p.goto(base + u, wait_until="load"); settle(p); p.evaluate("(async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=700){scrollTo({top:y,behavior:'instant'});await new Promise(r=>setTimeout(r,60))}scrollTo({top:0,behavior:'instant'})})()"); p.wait_for_timeout(900); r = p.evaluate(J)
+            bad = [x for x in r if x[0] > 32 or x[2] == "HEAD" and x[0] < 26 and x[0] > 16]
+            print("##", u, n, "steps", len(r), *(["\n   %4d at %d %s  %s   %s" % tuple(x) for x in bad]), flush=True)
+            if n == "new": p.screenshot(path=f"{O}/site-edge-{k}.jpg", type="jpeg", quality=60, full_page=True)
+            p.context.close()
+    b.close()
