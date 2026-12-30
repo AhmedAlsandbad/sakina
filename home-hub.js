@@ -263,9 +263,18 @@
         now.setAttribute("aria-label", (on ? "إيقاف " : "تشغيل ") + tx.textContent);
       }
       var busy = !on && document.documentElement.dataset.player === "loading" && btn && btn.getAttribute("aria-busy") === "true";
-      if (lt) lt.textContent = on ? "إيقاف الإذاعة" : busy ? "بيتصل…" : "شغّل الإذاعة";
-      var slp = document.getElementById("sceneListen"); if (slp) slp.classList.toggle("loading", !!busy);
-      var lsv = lt && lt.previousElementSibling; if (lsv && lsv.tagName.toLowerCase() === "svg") lsv.innerHTML = on ? '<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>' : '<path d="M7 5v14l11.5-7z"/>';
+      /* Row 129 (Dec 30, his motion reference): the sky's radio button shows the connection as it really is. While the
+         station connects, two pairs of signal arcs close in on the dial's dot; when sound arrives they meet, the button
+         springs once and the label slides to «إيقاف الإذاعة». It never says live before the player plays. Our own
+         drawing and code; no motion with reduced motion. */
+      var st = on ? "live" : busy ? "loading" : "idle", slp = document.getElementById("sceneListen"), prev = slp && slp.dataset.conn;
+      if (slp && prev !== st) {
+        slp.dataset.conn = st; slp.classList.toggle("loading", st === "loading");
+        if (lt) { lt.textContent = on ? "إيقاف الإذاعة" : busy ? "بيتصل…" : "شغّل الإذاعة"; if (prev) { lt.classList.remove("sl-in"); void lt.offsetWidth; lt.classList.add("sl-in"); } }
+        var lsv = lt && lt.previousElementSibling;
+        if (lsv && lsv.tagName.toLowerCase() === "svg") lsv.innerHTML = on ? '<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>' : busy ? '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="sl-a sl-l" d="M8.6 9.2a4.6 4.6 0 0 0 0 6.6"/><path class="sl-a sl-r" d="M15.4 9.2a4.6 4.6 0 0 1 0 6.6"/><path class="sl-a sl-l sl-2" d="M5.4 6.6a8.6 8.6 0 0 0 0 11.8"/><path class="sl-a sl-r sl-2" d="M18.6 6.6a8.6 8.6 0 0 1 0 11.8"/></g><circle class="sl-dot" cx="12" cy="12.5" r="2.1"/>' : '<path d="M7 5v14l11.5-7z"/>';
+        if (prev === "loading" && st === "live") { slp.classList.remove("sl-snap"); void slp.offsetWidth; slp.classList.add("sl-snap"); clearTimeout(radio.t); radio.t = setTimeout(function () { slp.classList.remove("sl-snap"); }, 800); }
+      }
     }
     if (hero) {
       radio();
