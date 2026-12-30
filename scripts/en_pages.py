@@ -1110,6 +1110,8 @@ def build_adhkar(ctx: Ctx) -> list[dict]:
                 extra += f'<p class="muted"><i>{esc(en["transliteration"])}</i></p>'
             if en.get("translation"):
                 extra += f'<p>{esc(en["translation"])}</p>'
+            elif cat.get("source_kind") != "quran":
+                extra += '<p class="muted">English translation not added yet.</p>'
             boxes.append(f'<section class="box" id="{esc(sid)}"><h2>{title}</h2>'
                          f'<p class="count">{count_en(t["count"])}</p>'
                          f'<p class="{t.get("cls", "dhikr")}" lang="ar" dir="rtl">{text}</p>{extra}'
@@ -1168,25 +1170,42 @@ def build_adhkar(ctx: Ctx) -> list[dict]:
                    "visiting-graves": ["dua-for-deceased", "condolence", "istighfar"]}
         others = [(f"/en/adhkar/{o}/", names[o]) for o in related.get(slug, ADHKAR_MAIN) if o != slug and o in names][:4]
         n = len(cat["texts"])
+        # Dec 29 audit: titles and intros promised a translation and transliteration
+        # that some pages lack (e.g. Wearing Clothes), and composite duas were
+        # introduced as "from Hisn al-Muslim". Say only what the page has.
+        n_tr = sum(1 for e in en_items if e.get("translation"))
+        n_tl = sum(1 for e in en_items if e.get("transliteration"))
+        if n_tr == n and n_tl == n:
+            has = "with English translation and transliteration"
+        elif n_tr == n:
+            has = "with English translation"
+        elif n_tr:
+            has = f"with English translation for {n_tr} of {n}"
+        else:
+            has = "(English translation not added yet)"
+        from_hisn = (not main_cat and cat.get("source_kind") not in ("quran", "sunnah", "composite"))
+        titles = ((f"{name} with Counter and Translation | Sakina",
+                   f"{name} in Arabic with English Translation | Sakina",
+                   f"{name} with English Translation | Sakina", f"{name} | Sakina")
+                  if n_tr == n else
+                  (f"{name} in Arabic with Counter | Sakina", f"{name} in Arabic | Sakina", f"{name} | Sakina"))
         pages.append(make_page(
             ctx, path=f"en/adhkar/{slug}", alt=f"adhkar/{slug}",
-            title=(f"{name} with Counter and Translation | Sakina",
-                   f"{name} in Arabic with English Translation | Sakina",
-                   f"{name} with English Translation | Sakina", f"{name} | Sakina"),
+            title=titles,
             description=((f"{name}: {n} complete verses of the Quran in Arabic with Pickthall's English "
                           "translation, each with its surah and verse number. Free, with no ads.",
                           f"{name}: {n} complete Quranic verses in Arabic with Pickthall's English translation.")
                          if cat.get("source_kind") == "quran" else
-                         (f"{name}: {n} {'dhikr' if n == 1 else 'adhkar'} in Arabic with English translation and "
-                          "transliteration, each with count, source, a counter and favourites. Free, no ads.",
-                          f"{name}: {n} {'dhikr' if n == 1 else 'adhkar'} in Arabic with English translation, "
+                         (f"{name}: {n} {'dhikr' if n == 1 else 'adhkar'} in Arabic {has}, "
+                          "each with count, source, a counter and favourites. Free, no ads.",
+                          f"{name}: {n} {'dhikr' if n == 1 else 'adhkar'} in Arabic {has}, "
                           "count and source.")),
             h1=name,
             intro=(f"<p>{n} complete verses of the Quran in their original Arabic with Pickthall's English "
                    "translation, each with its surah and verse number, to read and make dua with.</p>"
                    if cat.get("source_kind") == "quran" else
-                   f"<p>{n} {'dhikr' if n == 1 else 'adhkar'} {'from Hisn al-Muslim ' if not main_cat else ''}in their original Arabic with English "
-                   "translation and transliteration, each with how many times to say it and its source. Tap the "
+                   f"<p>{n} {'dhikr' if n == 1 else 'adhkar'} {'from Hisn al-Muslim ' if from_hisn else ''}in their original Arabic {has}, "
+                   "each with how many times to say it and its source. Tap the "
                    "counter under each one; your progress is kept for today.</p>"),
             body="".join(boxes), trail=[HOME_TRAIL, ("/en/adhkar/", "Adhkar"), (None, name)],
             cta=CTA.format(text="The adhkar with a counter and daily reminders", href="/#adhkar"),

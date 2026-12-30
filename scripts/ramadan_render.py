@@ -122,7 +122,7 @@ def card(slug: str, entry: dict, meta: dict, en: bool) -> str:
         full_href = f"/prayer-times/{slug}/"
         method_line = f"طريقة الحساب: {method} · {meta['timezone']}"
     wa = "https://wa.me/?text=" + urllib.parse.quote(text)
-    return (f'<article class="rm-city-card" data-city="{slug}">'
+    return (f'<article class="rm-city-card" data-city="{slug}" data-date="{g.isoformat()}">'
             f'<h3>{html.escape(name)}</h3>'
             f'<p class="muted rm-card-date">{html.escape(date_line)}</p>'
             f'<div class="times">{times_html}</div>'
