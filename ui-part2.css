@@ -5556,3 +5556,5 @@ html.read-focus.has-wird{--mx-top:calc(env(safe-area-inset-top,0px) + 76px)}
 .mx-recall[hidden]{display:none}.mx-recall .chip{min-height:44px}.mx-recall [data-rc=end]{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
 html.mx-ui .mx-recall{bottom:calc(var(--mx-bot) + 8px)}
 html.read-focus.mx-recalling:not(.mx-ui) #qReading#qReading .reading-layout{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 72px)!important}
+/* the note on a page that could not open reads in every look (it was dark on dark at night) */
+#qReading#qReading .mushaf-art-host>p,#qReading#qReading .mushaf-art-host>[data-page-near]{color:var(--ink)!important}#qReading .mushaf-art-host>p{line-height:1.8;padding-inline:12px;text-align:center}
