@@ -232,3 +232,11 @@ def part_rooms(pw, theme, names=""):
                 p.evaluate("scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})"); p.wait_for_timeout(1300); p.screenshot(path=f"{O}/site-r-{n}-{theme}-{w}-2.jpg", type="jpeg", quality=80)
             p.context.close()
     b.close()
+def part_early(pw):
+    """how a page looks before its picture has arrived, and on a data-saving connection"""
+    b = pw.chromium.launch()
+    for n, u in {"quran": "/quran/", "adhkar": "/adhkar/", "dua": "/adhkar/distress/", "ramadan": "/ramadan/"}.items():
+        for th in ("light", "dark"):
+            p = page(b, th, 600, 402, 874); p.route("**/scenery.js*", lambda r: r.abort()); p.goto(A + u, wait_until="load"); p.wait_for_timeout(1500); p.screenshot(path=f"{O}/site-early-{n}-{th}.jpg", type="jpeg", quality=80)
+            print("ok" if p.evaluate("document.documentElement.scrollWidth<=innerWidth") else "FAIL", n, th); p.context.close()
+    b.close()
