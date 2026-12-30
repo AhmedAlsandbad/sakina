@@ -2598,11 +2598,34 @@ function renderAdhkar() {
       <span class="dhikr-heading"><span>الذكر ${ard(index + 1)} من ${ard(items.length)}</span><span>${d.c === 1 ? "مرة واحدة" : d.c === 2 ? "مرتان" : ard(d.c) + (d.c >= 11 ? " مرة" : " مرات")}</span></span>
       ${d.title ? `<span class="ttl">${d.title}</span>` : ""}
       <p class="${d.q ? "q" : "q naskh"}">${keepAyahNum(txt)}</p>
-      <span class="dt"><span class="src">${d.q ? "القرآن الكريم · " + d.src : d.src}${d.c > 1 ? ` · ${ard(d.c)} ${d.c >= 11 ? "مرة" : "مرات"}` : ""}</span>
-      <span class="ring" style="--p:${n / d.c * 100}"><span>${n >= d.c ? CHECK_ICON : ard(d.c - n)}</span></span></span></button><button type="button" class="dh-fav" data-dfav="${d.id}" aria-pressed="${favs.includes(d.id)}" aria-label="حفظ الذكر في المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button><button type="button" class="dh-share" data-dshare="${d.id}" aria-label="مشاركة الذكر صورة"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>مشاركة</span></button></div>`;
+      <span class="dt"><span class="ring" style="--p:${n / d.c * 100}"><span>${n >= d.c ? CHECK_ICON : ard(d.c - n)}</span></span></span></button><div class="dh-acts"><button type="button" class="dh-fav" data-dfav="${d.id}" aria-pressed="${favs.includes(d.id)}" aria-label="حفظ الذكر في المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button><button type="button" class="dh-share" data-dshare="${d.id}" aria-label="مشاركة الذكر صورة"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>مشاركة</span></button><button type="button" class="dh-srcb" data-dsrc aria-expanded="false">المصدر</button></div><p class="dh-src" hidden>${d.q ? "القرآن الكريم · " + d.src : d.src}</p></div>`;
   }).join("");
-  adhProgress(st);
+  adhProgress(st); adhShow(Math.max(0, [...$$("#adhList .dhikr")].findIndex(x => !x.classList.contains("done"))), 0);
 }
+/* row 144: one dhikr at a time, as on the adhkar pages; «اعرضهم كلهم» brings the list back, and both remember the same choice */
+let adhAt = 0, adhAll = +store.get("dhikrAll", 0) === 1;
+function adhShow(i, dir) {
+  const list = $("#adhList"), cells = [...list.querySelectorAll(".dhikr-cell")], nav = $("#adhNav"); nav.hidden = cells.length < 2; if (!cells.length) { list.classList.remove("adh-one"); return; }
+  adhAt = Math.max(0, Math.min(i, cells.length - 1)); list.classList.toggle("adh-one", !adhAll); cells.forEach((c, k) => c.classList.toggle("now", k === adhAt));
+  $("#adhAt").textContent = adhAll ? "" : ard(adhAt + 1) + " من " + ard(cells.length); $("#adhAllBtn").textContent = adhAll ? "واحد واحد" : "اعرضهم كلهم"; nav.classList.toggle("is-all", adhAll);
+  nav.querySelector('[data-an="-1"]').disabled = adhAt < 1; nav.querySelector('[data-an="1"]').disabled = adhAt > cells.length - 2;
+  if (!dir || adhAll) return; const c = cells[adhAt], y = c.getBoundingClientRect().top, off = document.querySelector("header.top").offsetHeight + 76;
+  if (y < off - 40 || y > innerHeight * .55) scrollTo({ top: Math.max(0, y + scrollY - off), behavior: scrollBehavior() });
+  if (c.animate && !reducedMotion()) c.animate([{ transform: "translateX(" + -dir * 64 + "px)", opacity: .1 }, { transform: "none", opacity: 1 }], { duration: 320, easing: "cubic-bezier(.2,.8,.2,1)" });
+}
+$("#adhNav").onclick = e => { const b = e.target.closest("button"); if (!b) return; clearTimeout(adhMoveTimer);
+  if (b.dataset.an) { adhShow(adhAt + +b.dataset.an, +b.dataset.an); track("dhikr_step", { page_path: "/#adhkar" }); return; }
+  adhAll = !adhAll; store.set("dhikrAll", adhAll ? 1 : 0); adhShow(adhAt, 0); const c = $("#adhList .dhikr-cell.now"); if (c) c.scrollIntoView({ block: "center", behavior: "auto" }); };
+/* a sideways move of the finger turns to the next one, which comes from the left as in an Arabic book; up and down stays the page's */
+{ let s = null; const l = $("#adhList"); l.addEventListener("touchstart", e => { s = !adhAll && e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY, Date.now()] : null; }, { passive: true });
+  l.addEventListener("touchend", e => { if (!s) return; const t = e.changedTouches[0], x = t.clientX - s[0], y = t.clientY - s[1], quick = Math.abs(x) > 36 && Date.now() - s[2] < 260; s = null; if (Math.abs(x) < Math.abs(y) * 1.5 || !(Math.abs(x) > 70 || quick)) return;
+    e.preventDefault(); const d = x > 0 ? 1 : -1, n = $$("#adhList .dhikr-cell").length; if (adhAt + d < 0 || adhAt + d >= n) return; clearTimeout(adhMoveTimer); adhShow(adhAt + d, d); }, { passive: false }); }
+/* the duas (row 147): typing opens the groups that hold a match and hides the rest; emptying the field folds them again */
+(() => { const q = $("#duaFind"), gr = $("#duaGroups"); if (!q || !gr) return; const all = [...gr.querySelectorAll("details")];
+  q.addEventListener("input", debounce(() => { const v = norm(q.value); let n = 0; $("#duaFirst").hidden = !!v;
+    all.forEach(d => { if (v) d.removeAttribute("name"); let k = 0; d.querySelectorAll("a").forEach(a => { const hit = !v || norm(a.textContent).includes(v); a.hidden = !hit; if (hit) k++; });
+      d.hidden = !k; d.open = !!v && k > 0; n += k; }); if (!v) all.forEach(d => d.setAttribute("name", "dua"));
+    $("#duaNone").hidden = n > 0; if (v.length > 1) track("dua_search", {}); }, 160)); })();
 function adhProgress(st) {
   const items = adhItems(); let done = 0, total = 0, full = 0;
   items.forEach(d => { const n = Math.min(st[d.id] || 0, d.c); done += n; total += d.c; if (n >= d.c) full++; });
@@ -2614,6 +2637,7 @@ function adhProgress(st) {
 $("#adhResume").onclick = () => {
   const next = $("#adhList .dhikr:not(.done)");
   if (!next) return;
+  if (!adhAll) { adhShow([...$$("#adhList .dhikr")].indexOf(next), 1); next.focus({ preventScroll: true }); return; }
   next.scrollIntoView({ block: "start", behavior: "instant" });
   next.focus({ preventScroll: true });
 };
@@ -2655,6 +2679,7 @@ $("#adhList").onclick = e => {
     setAdhFav(fv.dataset.dfav, i < 0); track("adhkar_fav_toggle", { on: i < 0 });
     if (adhFavOnly) renderAdhkar(); else fv.setAttribute("aria-pressed", i < 0);
     return; }
+  const sb = e.target.closest("[data-dsrc]"); if (sb) { const p = sb.closest(".dhikr-cell").querySelector(".dh-src"); p.hidden = !p.hidden; sb.setAttribute("aria-expanded", String(!p.hidden)); return; }
   const sh = e.target.closest("[data-dshare]"); if (sh) { shareDhikr(sh.dataset.dshare); return; }
   const b = e.target.closest("[data-dh]"); if (!b) return;
   const d = adhItems().find(x => x.id === b.dataset.dh), st = store.get(adhKey(), {});
@@ -2677,7 +2702,7 @@ $("#adhList").onclick = e => {
     if (nextEl) {
       const cancel = () => clearTimeout(adhMoveTimer);
       ["wheel", "touchstart"].forEach(ev => addEventListener(ev, cancel, { once: true, passive: true }));
-      adhMoveTimer = setTimeout(() => nextEl.scrollIntoView({ behavior: scrollBehavior(), block: "center" }), 280);
+      adhMoveTimer = setTimeout(() => adhAll ? nextEl.scrollIntoView({ behavior: scrollBehavior(), block: "center" }) : adhShow(cards.indexOf(nextEl), 1), adhAll ? 280 : 700);
     } else if (!undone.length) { toast("أتممت " + adhLabels[period] + "، تقبّل الله"); track("adhkar_complete", { period: adhLabels[period] }); }
     else if (adhFavOnly && !cards.some(x => !x.classList.contains("done"))) { toast("أتممت أذكارك المفضلة، تقبّل الله"); track("adhkar_fav_complete", { period: adhLabels[period] }); }
     else toast("باقي " + ard(undone.length) + " من " + adhLabels[period] + " لم تكتمل");
@@ -4145,7 +4170,7 @@ window.sakinaApp = {
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
 if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=28adad08"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
-{ const m = document.createElement("script"); m.src = "/motion.js?v=b19b0995"; m.async = true; document.head.appendChild(m); }
+{ const m = document.createElement("script"); m.src = "/motion.js?v=f861dc3a"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */
 { const m = document.createElement("script"); m.src = "/home-polish.js?v=99a39de1"; m.async = true; document.head.appendChild(m); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */

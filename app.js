@@ -44,7 +44,7 @@
     setTimeout(run, 1500);
   }
 
-  afterFirstPaint(function () { appendScript("/app-core.js?v=f1cfc559", "app-core", loadRuntime); });
+  afterFirstPaint(function () { appendScript("/app-core.js?v=b7c4944c", "app-core", loadRuntime); });
 })();
 
 /* Sadaqa share loop: share Sakina as sadaqa jariya (native share, clipboard fallback). */

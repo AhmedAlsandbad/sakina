@@ -5616,3 +5616,54 @@ html:not([data-motion="reduce"]) .q-go button:active svg{transform:scale(1.14) r
 html:not([data-motion="reduce"]) #v-quran .q-now .q-open-ic svg{animation:qPage 5s ease-in-out infinite}
 @keyframes qPage{0%,72%,100%{transform:none}80%{transform:rotate(-7deg) scale(1.06)}90%{transform:rotate(4deg)}}
 }
+/* Dec 30 (his note, row 147): the duas are neither a wall nor hidden: the most asked for, then groups that open one at a time */
+html body #v-adhkar .dua-find{margin:0 0 12px}
+html body #v-adhkar .adh-more-grid#duaFirst a{grid-column:auto;justify-content:flex-start;min-height:56px;padding:10px 14px;border-radius:50% 50% 14px 14px/16px 16px 14px 14px;border-color:var(--rule);color:var(--ink);font-weight:600;line-height:1.5}
+html body #v-adhkar #duaFirst[hidden],html body #v-adhkar .dua-groups [hidden]{display:none!important}
+html body #v-adhkar .dua-groups{display:grid;gap:8px;margin:12px 0 0}
+html body #v-adhkar .dua-groups details{border:1px solid var(--rule);border-radius:18px;background:var(--panel);overflow:hidden}
+html body #v-adhkar .dua-groups summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 14px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+html body #v-adhkar .dua-groups summary::-webkit-details-marker{display:none}
+html body #v-adhkar .dua-groups summary svg{flex:none;box-sizing:content-box;padding:9px;border-radius:50% 50% 10px 10px/14px 14px 10px 10px;color:var(--gold);background:color-mix(in srgb,var(--gold) 13%,transparent)}
+html body #v-adhkar .dua-groups summary b{flex:1;min-width:0;font-size:1rem}
+html body #v-adhkar .dua-groups summary small{color:var(--dim);font-size:.8125rem;white-space:nowrap}
+html body #v-adhkar .dua-groups summary::after{content:"";flex:none;width:8px;height:8px;margin-inline-start:2px;border:solid var(--gold);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
+html body #v-adhkar .dua-groups details[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+html body #v-adhkar .dua-groups details[open]{border-color:color-mix(in srgb,var(--gold) 55%,var(--rule))}
+html body #v-adhkar .dua-groups summary:focus-visible{outline:2px solid var(--gold);outline-offset:-3px;border-radius:18px}
+html body #v-adhkar .dua-list{display:grid;padding:0 14px 8px}
+html body #v-adhkar .dua-list a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 2px;border-top:1px solid var(--rule);color:var(--ink);text-decoration:none;line-height:1.6}
+html body #v-adhkar .dua-list a::after{content:"\2039";color:var(--gold);font-size:1.25rem}
+html body #v-adhkar .dua-none{margin:12px 0;color:var(--dim)}
+@media(min-width:900px){html body #v-adhkar .adh-more-grid#duaFirst{grid-template-columns:repeat(3,minmax(0,1fr))}html body #v-adhkar .dua-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}}
+@media(prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) #v-adhkar .dua-groups summary::after{transition:transform .22s}
+html:not([data-motion="reduce"]) #v-adhkar .dua-groups details[open]>.dua-list>a{animation:duaIn .34s cubic-bezier(.2,.8,.2,1) both}
+html:not([data-motion="reduce"]) #v-adhkar .dua-groups details[open]>.dua-list>a:nth-child(n+2){animation-delay:.05s}html:not([data-motion="reduce"]) #v-adhkar .dua-groups details[open]>.dua-list>a:nth-child(n+4){animation-delay:.1s}
+@keyframes duaIn{from{opacity:0;transform:translateY(8px)}}}
+/* Dec 30 (his notes, rows 144 and 149): a dhikr is read alone: its words in the middle, the counter under them, and the small
+   things (keep, share, source) in one quiet row; the source opens at a touch */
+html body #v-adhkar #adhContent>.adh-nav{order:4;margin-top:12px}html body #v-adhkar #adhContent>#adhAudio{order:5;margin-top:24px!important}html body #v-adhkar #adhContent>#sleepAudio{order:5;margin-top:24px!important}
+html body #v-adhkar #adhList.adh-one .dhikr-cell:not(.now){display:none!important}
+html body #v-adhkar #adhList .dhikr-cell{border:1px solid var(--rule);border-radius:24px;background:var(--panel);box-shadow:0 18px 40px -30px rgba(40,26,8,.5);overflow:hidden}
+html body #v-adhkar #adhList .dhikr{padding:20px 20px 8px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;text-align:center}
+html body #v-adhkar #adhList .dhikr.done{opacity:1}
+html body #v-adhkar #adhList .dhikr-heading{border:0!important;margin-bottom:8px;padding:0;font-size:.875rem}
+html body #v-adhkar #adhList.adh-one .dhikr-heading{justify-content:center}html body #v-adhkar #adhList.adh-one .dhikr-heading>span:first-child{display:none}
+html body #v-adhkar #adhList .dhikr .ttl{display:block;text-align:center;margin-bottom:8px}
+html body #v-adhkar #adhList .dhikr>p{text-align:center;text-wrap:pretty;margin:0}
+html body #v-adhkar #adhList .dhikr .dt{justify-content:center;min-height:0;margin:20px 0 8px}
+html body #v-adhkar #adhList .ring{width:84px;height:84px;font-size:1.625rem;font-weight:600}
+html body #v-adhkar #adhList .dh-acts{display:flex;align-items:center;justify-content:center;gap:8px;padding:4px 16px 16px}
+html body #v-adhkar #adhList .dh-acts>button{position:static!important;inset:auto!important;display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;min-width:44px;height:auto;min-height:44px;padding:0 14px;border:0!important;border-radius:999px;background:transparent;box-shadow:none!important;color:var(--dim);font:500 .875rem/1.4 var(--f-body);cursor:pointer}
+html body #v-adhkar #adhList .dh-acts>.dh-fav[aria-pressed="true"]{color:var(--gold)}
+html body #v-adhkar #adhList .dh-acts>button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+html body #v-adhkar #adhList .dh-srcb[aria-expanded="true"]{color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent)}
+html body #v-adhkar #adhList .dh-src{margin:0;padding:0 20px 18px;text-align:center;color:var(--dim);font-size:.875rem;line-height:1.8}
+.adh-nav{display:grid;grid-template-columns:52px 1fr 52px;grid-template-areas:"p at n" "all all all";align-items:center;gap:4px 12px}
+.adh-nav[hidden]{display:none}.adh-nav .an-go[data-an="-1"]{grid-area:p}.adh-nav .an-go[data-an="1"]{grid-area:n}.adh-nav .an-at{grid-area:at;text-align:center;color:var(--ink);font-weight:600}
+.adh-nav .an-go{display:grid;place-items:center;width:52px;height:52px;padding:0;border:1px solid var(--rule);border-radius:50%;background:var(--panel);color:var(--gold);cursor:pointer}.adh-nav .an-go:disabled{opacity:.35;cursor:default}
+.adh-nav .an-all{grid-area:all;justify-self:center;min-height:44px;padding:0 16px;border:0;background:none;color:var(--gold);font:600 .875rem/1.4 var(--f-body);cursor:pointer}
+.adh-nav.is-all{grid-template-areas:"all all all"}.adh-nav.is-all :is(.an-go,.an-at){display:none}
+.adh-nav button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+html body #v-adhkar .adh-disclosure>.adh-more,html body #v-adhkar .adh-disclosure>#seasonCard{margin-top:30px!important}html body #v-adhkar .adh-disclosure>#seasonCard+.adh-more{margin-top:30px!important}
+@media(prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) :is(.adh-nav .an-go,.dh-acts>button){transition:transform .14s cubic-bezier(.2,.7,.3,1),background-color .2s,color .2s}html:not([data-motion="reduce"]) :is(.adh-nav .an-go,.dh-acts>button):active{transform:scale(.92)}}

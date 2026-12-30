@@ -53,7 +53,7 @@
   /* Dec 30 (row 134, his note: the duas and hadiths did not move): on the adhkar tab each piece comes in when it is really
      in view, one after another, and the words of a dhikr open from the top. The words themselves are not touched; a piece
      is shown again after its motion ends, whatever happens, so nothing can stay hidden. */
-  var ADH = "#v-adhkar .adh-more>h3,#v-adhkar .adh-more-grid>a,#v-adhkar #seasonCard,#v-adhkar .adh-audio,#v-adhkar .sleep-listen,#v-adhkar .dhikr-cell,#v-adhkar #tasbihCard";
+  var ADH = "#v-adhkar .adh-more>h3,#v-adhkar .adh-more-grid>a,#v-adhkar .dua-groups>details,#v-adhkar #seasonCard,#v-adhkar .adh-audio,#v-adhkar .sleep-listen,#v-adhkar .dhikr-cell,#v-adhkar #tasbihCard";
   if ("IntersectionObserver" in window && document.getElementById("v-adhkar")) {
     var adh = document.getElementById("v-adhkar"), had = new WeakSet(), turn = 0, turnT = 0;
     var near = new IntersectionObserver(function (es) {
