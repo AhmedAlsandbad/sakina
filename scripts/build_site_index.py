@@ -10,12 +10,24 @@ def h1(path):
     m = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S)
     return re.sub(r"<[^>]+>", "", m.group(1)).strip() if m else ""
 
+KEYWORDS = {
+    "dua-surrender-overthinking": "تفويض تفكير هم حمل",
+    "dua-for-pain": "الم وجع مرض شفاء",
+    "clothes": "لبس ثوب ملابس جديد",
+    "toilet": "خلاء حمام دخول خروج",
+    "wind-thunder": "ريح رعد مطر برق",
+    "new-moon": "هلال شهر جديد",
+    "sneezing": "عطاس عطس يرحمك",
+    "calamity": "مصيبه ابتلاء انا لله",
+    "visiting-graves": "قبور مقابر زياره ميت",
+    "rooster-donkey": "ديك حمار صياح نهيق",
+}
 out = []
 for d in sorted((ROOT / "adhkar").iterdir()):
     f = d / "index.html"
     if d.is_dir() and f.exists():
         t = re.sub(r"\s*(مكتوبة كاملة|مكتوبة|كاملة)\s*$", "", h1(f)).split(":")[0].strip()
-        if t: out.append({"t": t, "u": "/adhkar/%s/" % d.name, "k": "ذكر", "w": ""})
+        if t: out.append({"t": t, "u": "/adhkar/%s/" % d.name, "k": "ذكر", "w": KEYWORDS.get(d.name, "")})
 for d in sorted((ROOT / "prayer-times").iterdir()):
     f = d / "index.html"
     if d.is_dir() and f.exists():

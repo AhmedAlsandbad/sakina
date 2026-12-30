@@ -343,7 +343,7 @@
   }
 
   var Search = (function () {
-    var box, input, status, list, more, surahBox, hits = [], shown = 0, timer = 0, data = null, lastQ = "";
+    var box, input, status, list, more, surahBox, hits = [], shown = 0, timer = 0, data = null, lastQ = "", refinements = 0, started = false;
     /* Sakina's own pages (adhkar, prayer cities, tools), from site-index.json built by
        scripts/build_site_index.py. Every typed word must appear in the title or its keywords. */
     var SITE = null, ALIAS = { "ياسين": 36, "يسن": 36, "تبارك": 67, "عم": 78, "عم يتساءلون": 78, "الحمد": 1, "ام الكتاب": 1, "قل هو الله احد": 112, "قل هو الله": 112, "بني اسرائيل": 17, "الدهر": 76, "المعوذتين": 113, "المعوذات": 113, "قل اعوذ برب الناس": 114, "قل اعوذ برب الفلق": 113 };
@@ -420,7 +420,10 @@
       try { var u = new URL(location.href), q0 = (u.searchParams.get("q") || "").trim().slice(0, 80);
         if (q0) { input.value = q0; prime(); live(); go(); u.searchParams.delete("q"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } } catch (e) {}
       surahBox.addEventListener("click", function (e) {
+        var pg = e.target.closest(".qs-page");
+        if (pg) { track("search_result_click", { area: "unified", kind: "page", refinements: refinements }); return; }
         var b = e.target.closest("[data-sq]"); if (!b) return;
+        track("search_result_click", { area: "unified", kind: "surah", refinements: refinements });
         var n = +b.dataset.s;
         if (b.dataset.sq === "listen") { app.playSurah(n); track("unified_search_pick", { kind: "surah_listen", surah: n }); }
         else { Mushaf.openAt("surah=" + n); track("unified_search_pick", { kind: "surah_read", surah: n }); }
@@ -436,8 +439,11 @@
     function syncEmpty() { var hb = $("#ayahHits"); if (hb && lastQ && !hits.length) hb.hidden = otherHits(); }
     function prime() { loadSite(); try { app.loadQuranFont(); } catch (e) {} quran().then(function (d) { data = d; }).catch(function () {}); }
     function go() {
-      var q = input.value.trim();
-      if (q === lastQ) return; lastQ = q;
+      var q = input.value.trim(), t0 = performance.now();
+      if (q === lastQ) return;
+      if (lastQ && q) { refinements++; track("search_refinement", { area: "unified", query_length: q.length, refinements: refinements }); }
+      if (q && !started) { started = true; track("search_started", { area: "unified" }); }
+      lastQ = q;
       list.innerHTML = ""; more.hidden = true; hits = []; shown = 0;
       if (!q) { status.textContent = ""; return; }
       if (!queryRe(q, false)) { status.textContent = ""; $("#ayahHits").hidden = true; return; }
@@ -451,7 +457,10 @@
         status.textContent = hits.length ? (hits.length === 1 ? "آية واحدة" : ard(hits.length) + " آية") + " فيها «" + q + "»"
           : "مفيش نتايج لـ«" + q + "». جرّب كلمة أقصر أو اكتبها من غير همزات وتشكيل.";
         render(30);
-        track("ayah_search", { query: q.slice(0, 40), results: hits.length });
+        /* Privacy (Dec 29 audit P0): never send the raw query — a search can
+           hold a personal dua. Length/counts/timing only, per privacy policy. */
+        track("search_quality", { area: "ayah", query_length: q.length, results_count: hits.length, has_results: hits.length > 0, response_ms: Math.round(performance.now() - t0), refinements: refinements });
+        if (!hits.length) track("search_zero_results", { area: "ayah", query_length: q.length, refinements: refinements });
       }).catch(function () { status.textContent = "تعذّر تحميل نص القرآن. تحقّق من الاتصال وحاول مرة أخرى."; lastQ = ""; });
     }
     function render(n) {
@@ -471,6 +480,7 @@
     function act(e) {
       var b = e.target.closest("[data-act]"); if (!b) return;
       var li = b.closest(".qs-item"), s = +li.dataset.s, a = +li.dataset.a;
+      if (b.dataset.act !== "more") track("search_result_click", { area: "ayah", kind: b.dataset.act, refinements: refinements });
       /* design review finding 23: «استمع» and «في المصحف» show; the rest waits under «⋯» */
       if (b.dataset.act === "more") { var x = li.querySelector(".qs-extra"), open = x.hidden; x.hidden = !open; b.setAttribute("aria-expanded", String(open)); if (open) b.hidden = true; return; }
       ayahAction(b.dataset.act, s, a);

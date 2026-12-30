@@ -680,7 +680,7 @@
 
   /* listen: the intent surah via selected reciter (app lastQueue) or default.
      While audio plays, the label names the playing surah, not the page's. */
-  var audio = new Audio(), listenBtn = $("#mrListen"), listenState = $("#mrListenState");
+  var audio = new Audio(); if (window.sakinaAudioWatch) window.sakinaAudioWatch(audio, { content_type: "mushaf_surah" }); var listenBtn = $("#mrListen"), listenState = $("#mrListenState");
   var playingSurah = 0, want = false, retries = 0, retryT = null, stallT = null, resumePos = 0;
   function reciter() {
     var q = store.get("lastQueue", null);
@@ -726,7 +726,6 @@
         if (e && e.name === "NotAllowedError") { want = false; delete audio.dataset.loading; updateListenLabel(); }
         else fail();
       });
-    if (window.sakinaTrack) window.sakinaTrack("play", { content_type: "mushaf_surah", item_name: surahName(s), reciter: rec.name || "" });
   };
   /* Embedded: the home player plays; this button only names and toggles it. */
   function hostInfo() { try { return HOST.info(); } catch (e) { return { n: 0, playing: false, recName: "" }; } }
@@ -743,7 +742,6 @@
       var st = hostInfo();
       if (st.playing && st.n >= 1) { HOST.toggle(); return; }
       HOST.playSurah(intent, { names: NAMES_AR });
-      if (window.sakinaTrack) window.sakinaTrack("play", { content_type: "mushaf_surah", item_name: surahName(intent), embedded: true });
     };
     try { HOST.onChange(paintHostListen); } catch (e) {}
   }

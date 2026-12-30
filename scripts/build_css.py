@@ -148,7 +148,7 @@ SEO_SAFELIST_CLASSES = {"playing", "on", "show", "open", "active", "live", "next
 _IDENT = r"-?[_a-zA-Z][\w-]*"
 
 
-def _corpus(js_names=None, strip_en_radio: bool = True, skip_pages=(), drop_ids=()) -> dict[str, set[str]]:
+def _corpus(js_names=None, strip_en_radio: bool = True, skip_pages=(), drop_ids=(), loose: bool = False) -> dict[str, set[str]]:
     classes: set[str] = set()
     ids: set[str] = set()
     tags: set[str] = set()
@@ -182,6 +182,10 @@ def _corpus(js_names=None, strip_en_radio: bool = True, skip_pages=(), drop_ids=
         if not path.is_file():
             continue
         text = path.read_text(encoding="utf-8", errors="ignore")
+        if loose:
+            # every word inside a JS string can be a class handed to a helper (svg("sun", "ph-sun")), so keep them all
+            for m in re.finditer(r'"([^"\n]{1,200})"|\'([^\'\n]{1,200})\'|`([^`]{1,400})`', text):
+                add_class_attr(next(g for g in m.groups() if g is not None))
         for m in re.finditer(r'class\s*=\s*"([^"]*)"|class\s*=\s*\'([^\']*)\'|class\s*=\s*`([^`]*)`', text):
             add_class_attr(next(g for g in m.groups() if g is not None))
         for m in re.finditer(r'className\s*(?:=[^=;]*?)?=\s*"([^"]*)"|className\s*\+=\s*"([^"]*)"'
@@ -342,8 +346,8 @@ def _selector_can_match(selector: str, corpus: dict[str, set[str]]) -> bool:
     return True
 
 
-def seo_bundle_text(sources=None, js_names=None, strip_en_radio: bool = True, skip_pages=(), drop_ids=()) -> str:
-    corpus = _corpus(js_names, strip_en_radio, skip_pages, drop_ids)
+def seo_bundle_text(sources=None, js_names=None, strip_en_radio: bool = True, skip_pages=(), drop_ids=(), loose: bool = False) -> str:
+    corpus = _corpus(js_names, strip_en_radio, skip_pages, drop_ids, loose)
     used_animations: set[str] = set()
     for name in (js_names or SEO_RUNTIME_JS):
         path = ROOT / name
@@ -406,13 +410,13 @@ def seo_bundle_text(sources=None, js_names=None, strip_en_radio: bool = True, sk
 SEO_PART2 = "seo-part2.css"
 SEO_PART2_JS = SEO_RUNTIME_JS + ["appearance.js", "surah-listen.js", "verse-card.js", "share-card.js", "wird.js", "tasbih.js",
                                  "quiz.js", "progress.js", "mushaf.js", "mushaf-data.js", "season.js", "en-search.js",
-                                 "data/schedules.js", "offline-audio.js"]
+                                 "data/schedules.js", "offline-audio.js", "en-stations.js"]
 SEO_PART2_SKIP = ("en/index.html", "sakina-v2.html")
 SEO_PART2_DROP_IDS = ("sheet", "v-radio", "v-prayer", "v-adhkar", "v-quran", "v-ruqyah", "capsule", "dock", "stations", "tuner")
 
 
 def seo_part2_text() -> str:
-    return seo_bundle_text(["ui-part2.css"], SEO_PART2_JS, True, SEO_PART2_SKIP, SEO_PART2_DROP_IDS)
+    return seo_bundle_text(["ui-part2.css"], SEO_PART2_JS, True, SEO_PART2_SKIP, SEO_PART2_DROP_IDS, loose=True)
 
 
 # ---------------------------------------------------------------------------
