@@ -335,7 +335,7 @@
 
   if (/^\/(en\/)?prayer-times\//.test(location.pathname) && document.getElementById("status") && document.getElementById("times")) {
     const s = document.createElement("script");
-    s.src = "/prayer-page.js?v=9b83d8fa";
+    s.src = "/prayer-page.js?v=64237860";
     s.defer = true;
     document.head.appendChild(s);
   }

@@ -378,7 +378,15 @@
         answer = words.slice(keep).join(" ");
         /* another ayah that starts with the same words would make its ending a
            second right answer: never offer it */
+        /* endings of every ayah in this surah that starts with the same words: any of them, from whichever ayah it is
+           taken («القارعة» from «ما القارعة»), completes the prompt too (Dec 30, a test run found it at 101:10) */
+        var badEnd = {};
+        ayahs.forEach(function (t, i) {
+          if (i === idx || !t) return; var tw = String(t).split(/\s+/);
+          if (tw.length > keep && norm2(tw.slice(0, keep).join(" ")) === head) badEnd[norm2(tw.slice(keep).join(" "))] = 1;
+        });
         var sameStart = function (full, cand) {
+          if (badEnd[norm2(cand)]) return true;
           var fw = String(full).split(/\s+/);
           return fw.length > keep && norm2(fw.slice(0, keep).join(" ")) === head &&
             (norm2(fw.slice(keep).join(" ")) === norm2(cand) || norm2(fw.slice(fw.length - hide).join(" ")) === norm2(cand));
