@@ -93,3 +93,14 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", label); else label();
 })();
+
+/* Dec 30 (his iPhone): while a text field has the keyboard, the tab bar and the mini player step aside instead of
+   standing over the page above the keyboard; --vvh is the height left above the keyboard, for lists that scroll there. */
+(function () {
+  var r = document.documentElement, t = 0;
+  if (!window.matchMedia || !matchMedia("(pointer: coarse)").matches) return;
+  var field = function (e) { return !!e && (e.tagName === "TEXTAREA" || e.isContentEditable || (e.tagName === "INPUT" && !/^(checkbox|radio|range|button|submit|reset|file|color|image|hidden)$/i.test(e.type || ""))); };
+  document.addEventListener("focusin", function (e) { if (field(e.target)) { clearTimeout(t); r.classList.add("kb-open"); } });
+  document.addEventListener("focusout", function (e) { if (field(e.target)) { clearTimeout(t); t = setTimeout(function () { if (!field(document.activeElement)) r.classList.remove("kb-open"); }, 150); } });
+  var vv = window.visualViewport; if (vv) { var f = function () { r.style.setProperty("--vvh", Math.round(vv.height) + "px"); }; vv.addEventListener("resize", f); f(); }
+})();
