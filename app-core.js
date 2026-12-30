@@ -1824,6 +1824,10 @@ const CUSTOM_RECITERS = [
   { id: -124, name: "أحمد كاسب", moshaf: [{ id: -1241, rewaya_id: 1, rw: "حفص عن عاصم", type: "مرتل",
     server: "https://archive.org/download/ahmed-kasab/",
     list: Array.from({ length: 114 }, (_, i) => i + 1) }] },
+  /* Full Hafs recording, 001–114 verified against the archive.org manifest. */
+  { id: -125, name: "محمد عبادة", moshaf: [{ id: -1251, rewaya_id: 1, rw: "حفص عن عاصم", type: "مرتل",
+    server: "https://archive.org/download/mohammed-abada/",
+    list: Array.from({ length: 114 }, (_, i) => i + 1) }] },
 ];
 /* A clip moshaf from { surah: file name without .mp3 }: the sorted surah
    list plus the URL-encoded file for each surah. */
