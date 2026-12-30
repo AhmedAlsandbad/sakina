@@ -254,7 +254,7 @@
 
   /* ---------- Khatma ---------- */
   // First mushaf page of each juz, from mushaf-data.js (Tanzil metadata).
-  const JUZ_PAGE = [1, 22, 42, 63, 82, 102, 122, 142, 162, 182, 202, 222, 242, 262, 282, 302, 322, 342, 362, 382, 402, 422, 442, 462, 482, 503, 522, 542, 562, 582];
+  const JUZ_PAGE = [1, 22, 42, 62, 82, 102, 121, 142, 162, 182, 201, 222, 242, 262, 282, 302, 322, 342, 362, 382, 402, 422, 442, 462, 482, 502, 522, 542, 562, 582];
   const grid = document.getElementById("rmJuz");
   const bar = document.getElementById("rmBar");
   const sum = document.getElementById("rmSum");

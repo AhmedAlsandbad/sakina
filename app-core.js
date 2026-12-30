@@ -1228,7 +1228,7 @@ $("#shStageBtn").onclick = () => {
     }
     playerStageLoading = loadPlayerText().then(() => new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-stage.js?v=7a317ef5"; s.dataset.sakinaPlayerStage = "1";
+      s.src = "/player-stage.js?v=63d15a23"; s.dataset.sakinaPlayerStage = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     })).catch(() => { playerStageLoading = null; toast("تعذّر فتح وضع العرض"); });
@@ -3223,7 +3223,7 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
   const backs = [];
   function backPaint() { const b = store.get("readBack", null), l = place(), far = m => { const p = m && pageFor(m); return p && !shown(p) && Math.abs(p - currentPage) > 2 ? p : 0; };
     const m = b && far(b) && Date.now() - b.t < 6048e5 ? b : (M && far(l) ? l : null);
-    backs.forEach(x => { x.hidden = !m; if (m) { x.dataset.kind = m === b ? "back" : ""; x.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 6 6"/></svg><span>ارجع لمكانك · ' + surahName(m.s) + " " + ard(m.a) + "</span>"; } }); }
+    backs.forEach(x => { x.hidden = !m; if (m) { x.dataset.kind = m === b ? "back" : ""; x.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 6 6"/></svg><span>' + (m === b ? "ارجع إلى " : "ارجع لمكانك · ") + surahName(m.s) + " " + ard(m.a) + "</span>"; } }); }
   { const mk = () => { const b = document.createElement("button"); b.type = "button"; b.className = "mx-pp mx-back"; b.hidden = true; b.onclick = () => openPlace(b.dataset.kind || undefined); backs.push(b); return b; };
     const pills = document.createElement("div"); pills.className = "mx-pills"; pills.append(mk()); bot.insertBefore(pills, bot.firstChild); const nav = $("#pageNavigation"); if (nav) nav.insertAdjacentElement("beforebegin", mk()); }
   document.addEventListener("sakina:mushafpage", () => { const b = store.get("readBack", null); if (b && M && shown(pageFor(b))) store.del("readBack"); if (M) backPaint(); else if (!$("#qReading").hidden) data().then(backPaint); });
@@ -4087,7 +4087,7 @@ window.sakinaApp = {
 { let toolsOn = false;
   const loadTools = () => { if (toolsOn) return; toolsOn = true;
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=2c116ef8"; document.head.appendChild(l);
-    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=ad70adbf"; t.async = true; document.head.appendChild(t); };
+    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=62a3d824"; t.async = true; document.head.appendChild(t); };
   const onHome = !location.hash || location.hash === "#radio";
   if (!onHome) loadTools();
   else { (window.requestIdleCallback || (f => setTimeout(f, 2500)))(loadTools, { timeout: 4000 });

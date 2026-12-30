@@ -137,9 +137,11 @@ class Ctx:
         self.reciters = {r["slug"]: r for r in registries["reciters"]}
         mushaf = json.loads((DATA / "mushaf-pages.json").read_text(encoding="utf-8"))["pages"]
         self.mushaf_page, self.juz = {}, {}
+        import sys as _sys; _sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from quran_divisions import juz_of  # Dec 30: each ayah's own juz, not its page's first ayah's
+        for su in registries["surahs"]:
+            self.juz[su["number"]] = {juz_of(su["number"], a) for a in range(1, su["verses"] + 1)}
         for pg in mushaf:
-            for s in pg["surahs"]:
-                self.juz.setdefault(s, set()).add(pg["juz"])
             for s in pg["starts"]:
                 self.mushaf_page.setdefault(s, pg["p"])
         # The juz of the page holding a surah's first ayah counts even when the
@@ -1719,9 +1721,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
     # Ramadan (English twin of /ramadan/ so hreflang pairs both ways)
     juz_links = "".join(
         f'<li><a href="/en/mushaf/?page={pg}">Juz {i + 1}</a></li>'
-        for i, pg in enumerate([1, 22, 42, 63, 82, 102, 122, 142, 162, 182, 202, 222,
-                                242, 262, 282, 302, 322, 342, 362, 382, 402, 422, 442,
-                                462, 482, 503, 522, 542, 562, 582]))
+        for i, pg in enumerate([1, 22, 42, 62, 82, 102, 121, 142, 162, 182, 201, 222, 242, 262, 282, 302, 322, 342, 362, 382, 402, 422, 442, 462, 482, 502, 522, 542, 562, 582]))
     pages.append(make_page(
         ctx, path="en/ramadan", alt="ramadan",
         title="Ramadan 2027 Timetable (1448 AH) and Khatma Plan | Sakina",
