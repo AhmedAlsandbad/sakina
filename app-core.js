@@ -2649,10 +2649,10 @@ function renderAdhkar() {
 var adhAt = 0, adhAll = +store.get("dhikrAll", 0) === 1;
 function adhShow(i, dir) {
   const list = $("#adhList"), cells = [...list.querySelectorAll(".dhikr-cell")], nav = $("#adhNav"); nav.hidden = cells.length < 2; if (!cells.length) { list.classList.remove("adh-one"); return; }
-  adhAt = Math.max(0, Math.min(i, cells.length - 1)); list.classList.toggle("adh-one", !adhAll); cells.forEach((c, k) => c.classList.toggle("now", k === adhAt));
+  adhAt = Math.max(0, Math.min(i, cells.length - 1)); list.classList.toggle("adh-one", !adhAll); cells.forEach((c, k) => c.classList.toggle("now", k === adhAt)); adhProgress(store.get(adhKey(), {}));
   $("#adhAt").textContent = adhAll ? "" : ard(adhAt + 1) + " من " + ard(cells.length); $("#adhAllBtn").textContent = adhAll ? "واحد واحد" : "اعرضهم كلهم"; nav.classList.toggle("is-all", adhAll);
   nav.querySelector('[data-an="-1"]').disabled = adhAt < 1; nav.querySelector('[data-an="1"]').disabled = adhAt > cells.length - 2;
-  if (!dir || adhAll) return; const c = cells[adhAt], y = c.getBoundingClientRect().top, off = document.querySelector("header.top").offsetHeight + 76;
+  if (!dir || adhAll) return; const c = cells[adhAt], row = $("#v-adhkar .progress-row"), pin = row.classList.contains("is-stuck"), off = document.querySelector("header.top").offsetHeight + 68, y = c.getBoundingClientRect().top - (pin ? 0 : Math.max(0, row.offsetHeight - 48)); /* the counter's box folds once it is pinned */
   if (y < off - 40 || y > innerHeight * .55) scrollTo({ top: Math.max(0, y + scrollY - off), behavior: scrollBehavior() });
   if (c.animate && !reducedMotion()) c.animate([{ transform: "translateX(" + -dir * 64 + "px)", opacity: .1 }, { transform: "none", opacity: 1 }], { duration: 320, easing: "cubic-bezier(.2,.8,.2,1)" });
 }
@@ -2675,7 +2675,7 @@ function adhProgress(st) {
   $("#adhBar").style.transform = "scaleX(" + (total ? done / total : 0) + ")";
   /* design review finding 3: an empty counter says so in words, since the Arabic zero reads as a dot */
   $("#adhProg").textContent = full ? `${ard(full)} من ${ard(items.length)}` : `لسه ما بدأتش · ${ard(items.length)} ذكر`;
-  $("#adhResume").hidden = done === 0 || full === items.length;
+  $("#adhResume").hidden = done === 0 || full === items.length || (!adhAll && $("#adhList .dhikr-cell.now .dhikr:not(.done)") != null); $("#adhReset").hidden = done === 0;
 }
 $("#adhResume").onclick = () => {
   const next = $("#adhList .dhikr:not(.done)");
