@@ -1401,7 +1401,11 @@
           + (hits.length > 4 ? '<button type="button" class="more hs-all" data-h="allAyat">كل الآيات (' + ard(hits.length) + ')</button>' : "");
       }
       o += group("الآيات", ay);
-      res.innerHTML = o || '<p class="hs-none">مفيش نتايج لـ«' + esc(q) + '». جرّب كلمة أقصر، أو رقم سورة وآية زي ٢:٢٥٥.</p>';
+      /* Dec 30 (his iPhone, a reciter not on the site yet): words that read like a name get the reciters list, a number the 2:255 hint */
+      var looksName = !/[0-9٠-٩:]/.test(q) && q.replace(/\s+/g, "").length > 2;
+      res.innerHTML = o || '<p class="hs-none">مفيش نتايج لـ«' + esc(q) + '».' + (looksName
+        ? ' لو بتدوّر على قارئ:</p><a class="hs-row hs-ref" data-h="page" href="/reciters/?q=' + encodeURIComponent(q.slice(0, 60)) + '"><b>دوّر على «' + esc(q) + '» في كل القرّاء</b><small>قائمة القرّاء</small></a>'
+        : ' جرّب كلمة أقصر، أو رقم سورة وآية زي ٢:٢٥٥.</p>');
       track("search_quality", { area: "home", query_length: q.length, has_results: !!o });
     }
     return { open: open };
