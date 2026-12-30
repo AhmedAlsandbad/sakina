@@ -5535,3 +5535,8 @@ html.read-focus .toast{z-index:73;bottom:calc(env(safe-area-inset-bottom,0px) + 
 :is(html.tahajjud,:root[data-theme="dark"]) #qReading .ayahPolygon.is-hifz{fill:#b07954;fill-opacity:.26}
 :is(html.tahajjud,:root[data-theme="dark"]) #qReading .ayahPolygon.is-stop{fill:#365db0;fill-opacity:.24}
 :is(html.tahajjud,:root[data-theme="dark"]) #qReading .ayahPolygon.is-place{fill:#365db0!important}
+/* Row 128 (his Dec 30 iPhone screenshot): in «العصر بعد ١٩ دقيقة» the «بعد» was thin and faded in another weight, so the line
+   read as three pieces. It now takes the time's own face, weight and size, a touch softer in colour, on the same baseline */
+html body .scene #scNextTx .in{font-family:var(--f-body)!important;font-size:clamp(1.0625rem,4.6vw,1.25rem)!important;font-weight:600!important;color:rgba(255,248,236,.9)!important;letter-spacing:0}
+/* the date pill: space on both sides of the dot between the Hijri and the Gregorian date (the pill is inline-block, so no gap) */
+html body .scene #hubDate .hd-sep{margin-inline:6px}
