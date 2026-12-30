@@ -613,7 +613,9 @@ def style_surah_text(main_html: str, slug: str) -> str:
 # Remembers the language picked with the EN / ع switch (sakina:lang) so the
 # whole site follows it: an Arabic page with an English twin opens the twin,
 # and the other way round. Only a click on the switch sets it, so search
-# engines (no stored value) always get the page they asked for. A link that
+# engines (no stored value) always get the page they asked for. Since Dec 30
+# the redirect keeps the query (?page=300, utm_*) and the #ayah, and a visit
+# that comes straight from a search engine stays on the language it clicked. A link that
 # deliberately opens the other language (the Arabic player from an English
 # page) is let through once. index.html carries the same script by hand.
 LANG_JS = (
@@ -622,7 +624,7 @@ LANG_JS = (
     'else if(L&&L!==h){var a=d.querySelector(\'link[rel="alternate"][hreflang="\'+L+\'"]\'),u=a&&a.href,'
     'm={"#radio":"radio/","#quran":"quran/","#ruqyah":"ruqyah/","#adhkar":"adhkar/","#prayer":"prayer-times/"};'
     'if(u&&L==="en"&&/\\/en\\/$/.test(u)&&m[location.hash])u+=m[location.hash];'
-    'if(u&&u!==location.href.split(/[?#]/)[0])location.replace(u)}'
+    'if(u&&u!==location.href.split(/[?#]/)[0]&&!/(^|\\.)(google|bing|duckduckgo|yahoo|yandex|baidu|ecosia|search\\.brave)\\./.test(d.referrer.split("/")[2]||""))location.replace(u+location.search+(u!==a.href?"":location.hash))}'
     'd.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[hreflang],a[data-open-ar]");if(!a)return;if(a.hasAttribute("data-open-ar")){try{s.setItem("sakina:langOnce","ar")}catch(x){}return}'
     'try{if(a.classList.contains("lang-switch"))localStorage.setItem("sakina:lang",a.hreflang);'
     'else if(a.hreflang!==h)s.setItem("sakina:langOnce",a.hreflang)}catch(x){}})})()}catch(e){}</script>')

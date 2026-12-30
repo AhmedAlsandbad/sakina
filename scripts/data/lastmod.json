@@ -1,7 +1,7 @@
 {
 "/": {
 "d": "2026-12-30",
-"h": "54156d1f8bf26349"
+"h": "c2197b0478bc8fe6"
 },
 "about": {
 "d": "2026-12-27",
@@ -220,12 +220,12 @@
 "h": "08a8b4eca90d8cbb"
 },
 "en/adhkar": {
-"d": "2026-12-27",
-"h": "174cf35b3b37d9d4"
+"d": "2026-12-30",
+"h": "619045639661c358"
 },
 "en/adhkar/adhan": {
-"d": "2026-12-27",
-"h": "b48cf7e1041323b0"
+"d": "2026-12-30",
+"h": "d76d2bdaeb52c398"
 },
 "en/adhkar/after-prayer": {
 "d": "2026-12-27",
@@ -240,12 +240,12 @@
 "h": "c0a3cf950144c707"
 },
 "en/adhkar/calamity": {
-"d": "2026-12-29",
-"h": "95eb2cf0c3051f1e"
+"d": "2026-12-30",
+"h": "c2a33381a760c9e8"
 },
 "en/adhkar/clothes": {
-"d": "2026-12-29",
-"h": "ebcb26918a777e6c"
+"d": "2026-12-30",
+"h": "c9329555eff762bf"
 },
 "en/adhkar/condolence": {
 "d": "2026-12-29",
@@ -260,28 +260,28 @@
 "h": "0f58958be03daeef"
 },
 "en/adhkar/dreams": {
-"d": "2026-12-27",
-"h": "c3cf3c9f82889d82"
+"d": "2026-12-30",
+"h": "f3c9695b2b287eac"
 },
 "en/adhkar/dua-after-tashahhud": {
-"d": "2026-12-27",
-"h": "2c59fb9cdacfb350"
+"d": "2026-12-30",
+"h": "22cb8f8140035b56"
 },
 "en/adhkar/dua-breaking-fast": {
-"d": "2026-12-29",
-"h": "2c69794e39b883ea"
+"d": "2026-12-30",
+"h": "6a4b9511c93c6006"
 },
 "en/adhkar/dua-for-deceased": {
-"d": "2026-12-29",
-"h": "37c8173ea514f639"
+"d": "2026-12-30",
+"h": "e64a60c72677435f"
 },
 "en/adhkar/dua-for-marriage": {
-"d": "2026-12-27",
-"h": "d4d42d69e17cb4d5"
+"d": "2026-12-30",
+"h": "961c279c78c0c47b"
 },
 "en/adhkar/dua-for-newborn-children": {
-"d": "2026-12-27",
-"h": "2fca784d77a4804a"
+"d": "2026-12-30",
+"h": "d47cca6ec176d10b"
 },
 "en/adhkar/dua-for-parents": {
 "d": "2026-12-27",
@@ -300,60 +300,60 @@
 "h": "8a9a15c54046617e"
 },
 "en/adhkar/dua-surrender-overthinking": {
-"d": "2026-12-27",
-"h": "ca52de384e94757a"
+"d": "2026-12-30",
+"h": "737f667ffc3cf521"
 },
 "en/adhkar/dua-when-difficult": {
-"d": "2026-12-27",
-"h": "d30e210ac7eaf277"
+"d": "2026-12-30",
+"h": "ba673b6cd672110f"
 },
 "en/adhkar/entering-market": {
 "d": "2026-12-27",
 "h": "9d55e5413312ec6b"
 },
 "en/adhkar/evening": {
-"d": "2026-12-27",
-"h": "7e2da1d58d610bda"
+"d": "2026-12-30",
+"h": "f657830b18da9099"
 },
 "en/adhkar/food": {
 "d": "2026-12-27",
 "h": "396b7e49249f5b47"
 },
 "en/adhkar/hajj-umrah-duas": {
-"d": "2026-12-27",
-"h": "fdb2c5d74d53fef9"
+"d": "2026-12-30",
+"h": "5ef33a4fc7980eb4"
 },
 "en/adhkar/home": {
 "d": "2026-12-29",
 "h": "37a5f9fe6f255714"
 },
 "en/adhkar/istighfar": {
-"d": "2026-12-27",
-"h": "923bfa65ccf64601"
+"d": "2026-12-30",
+"h": "7e44605748990f22"
 },
 "en/adhkar/istikhara": {
 "d": "2026-12-27",
 "h": "89b59d7878fdeff7"
 },
 "en/adhkar/kaffarat-al-majlis": {
-"d": "2026-12-27",
-"h": "8b033ceedbf1dbfa"
+"d": "2026-12-30",
+"h": "88bffc305bae843f"
 },
 "en/adhkar/morning": {
-"d": "2026-12-27",
-"h": "1ddecb25f291404a"
+"d": "2026-12-30",
+"h": "99153eaa9caafedd"
 },
 "en/adhkar/mosque": {
-"d": "2026-12-27",
-"h": "8ad73603a567abed"
+"d": "2026-12-30",
+"h": "974e979ea424b323"
 },
 "en/adhkar/new-moon": {
-"d": "2026-12-29",
-"h": "c6220394963cc46c"
+"d": "2026-12-30",
+"h": "7d5eaadbbd2123f2"
 },
 "en/adhkar/opening-dua": {
-"d": "2026-12-27",
-"h": "a5790fd31f513149"
+"d": "2026-12-30",
+"h": "44442f9572486a11"
 },
 "en/adhkar/qunut-witr": {
 "d": "2026-12-27",
@@ -364,32 +364,32 @@
 "h": "8d4ffd7bec165ae7"
 },
 "en/adhkar/salawat": {
-"d": "2026-12-27",
-"h": "1346cd01230a7c89"
+"d": "2026-12-30",
+"h": "8e87f66ca93255d5"
 },
 "en/adhkar/sleep": {
-"d": "2026-12-27",
-"h": "03aeb6ebb79b4c28"
+"d": "2026-12-30",
+"h": "8484260f7eda8599"
 },
 "en/adhkar/sneezing": {
-"d": "2026-12-29",
-"h": "3c3178e1958d1d66"
+"d": "2026-12-30",
+"h": "ade3b8819f3f5fd8"
 },
 "en/adhkar/toilet": {
-"d": "2026-12-29",
-"h": "1351203735bba117"
+"d": "2026-12-30",
+"h": "534b9eadc7b4f62f"
 },
 "en/adhkar/travel": {
-"d": "2026-12-27",
-"h": "d6f7e841ff39562e"
+"d": "2026-12-30",
+"h": "e23769e986580529"
 },
 "en/adhkar/virtues-of-tasbih": {
-"d": "2026-12-27",
-"h": "6be031706695a283"
+"d": "2026-12-30",
+"h": "359a2ea24e883e33"
 },
 "en/adhkar/visiting-graves": {
-"d": "2026-12-29",
-"h": "5a3d981a0ccd94ec"
+"d": "2026-12-30",
+"h": "730ecca6f63ce8a5"
 },
 "en/adhkar/visiting-sick": {
 "d": "2026-12-29",
@@ -400,8 +400,8 @@
 "h": "c466292252836612"
 },
 "en/adhkar/wind-thunder": {
-"d": "2026-12-29",
-"h": "87edb30a5686857f"
+"d": "2026-12-30",
+"h": "f776249916d37a8b"
 },
 "en/adhkar/wudu": {
 "d": "2026-12-27",
@@ -629,7 +629,7 @@
 },
 "en/ramadan": {
 "d": "2026-12-30",
-"h": "658f357cceab515d"
+"h": "38902a50cd3b7e15"
 },
 "en/reciters": {
 "d": "2026-12-27",
@@ -2397,7 +2397,7 @@
 },
 "ramadan": {
 "d": "2026-12-30",
-"h": "f13e9da12d1b9c0c"
+"h": "cfebb6db4708c1a9"
 },
 "reciters": {
 "d": "2026-12-27",
