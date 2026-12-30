@@ -1159,7 +1159,7 @@
         var r = indexedDB.open(DB, 1);
         r.onupgradeneeded = function () { r.result.createObjectStore(ST, { keyPath: "url" }); };
         r.onsuccess = function () { res(r.result); };
-        r.onerror = function () { rej(r.error); };
+        r.onerror = function () { dbp = null; rej(r.error); };
       });
       return dbp;
     }
@@ -1191,39 +1191,59 @@
       var job = jobs[it.url] = { got: 0, total: 0, ctl: "AbortController" in window ? new AbortController() : null };
       paintAll();
       try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
-      fetch(it.url, { mode: "cors", credentials: "omit", signal: job.ctl ? job.ctl.signal : undefined }).then(function (r) {
-        if (!r.ok || r.type === "opaque") throw new Error("http");
+      function download(url) {
+        return fetch(url, { mode: "cors", credentials: "omit", cache: "no-store", signal: job.ctl ? job.ctl.signal : undefined }).then(function (r) {
+          var type = r.headers.get("content-type") || "";
+          if (r.status !== 200 || r.type === "opaque" || /^(text\/|application\/(json|xml))/i.test(type)) throw new Error("http");
+          return r;
+        });
+      }
+      download(it.url).catch(function (err) {
+        var alt = app.alternateAudio && app.alternateAudio(it.url);
+        if (!alt || err.name === "AbortError") throw err;
+        return download(alt);
+      }).then(function (r) {
         job.total = +r.headers.get("content-length") || 0;
         if (job.total > MAX_FILE) throw new Error("big");
         var room = navigator.storage && navigator.storage.estimate ? navigator.storage.estimate() : Promise.resolve(null);
-        return room.then(function (e) {
+        return room.catch(function () { return null; }).then(function (e) {
           if (e && e.quota && job.total && e.quota - e.usage < job.total * 1.2) throw new Error("room");
           if (!r.body || !r.body.getReader) return r.blob();
           var rd = r.body.getReader(), parts = [];
           var pump = function () {
             return rd.read().then(function (x) {
               if (x.done) return new Blob(parts, { type: r.headers.get("content-type") || "audio/mpeg" });
-              parts.push(x.value); job.got += x.value.length; paintAll(); return pump();
+              parts.push(x.value); job.got += x.value.length;
+              if (job.got > MAX_FILE) { rd.cancel(); throw new Error("big"); }
+              if (!job.lastPaint || Date.now() - job.lastPaint > 250) { job.lastPaint = Date.now(); paintAll(); }
+              return pump();
             });
           };
           return pump();
         });
       }).then(function (blob) {
-        if (!blob || blob.size < 1024) throw new Error("empty");
+        if (!blob || blob.size < 1024 || (job.total && blob.size < job.total)) throw new Error("empty");
+        if (blob.size > MAX_FILE) throw new Error("big");
         return tx("readwrite", function (s) { return s.put({ url: it.url, blob: blob }); }).then(function () {
           urls[it.url] = URL.createObjectURL(blob);
           var keep = { kind: "file", url: it.url, key: it.key || "", title: it.title || "تلاوة", sub: it.sub || "", eyebrow: it.eyebrow || "",
             rec: it.rec, moshaf: it.moshaf, n: it.n, size: blob.size, at: Date.now() };
           setIdx(idx().filter(function (x) { return x.url !== it.url; }).concat([keep]));
+          if (!isSaved(it.url)) {
+            URL.revokeObjectURL(urls[it.url]); delete urls[it.url];
+            return tx("readwrite", function (s) { return s.delete(it.url); }).then(function () { throw new Error("index"); });
+          }
           toast("حُفظت " + (it.title || "التلاوة") + "، وتعمل الآن بدون إنترنت");
           track("offline_save", { item_name: it.title || "", reciter: it.sub || "", size_mb: Math.round(blob.size / 1048576) });
         });
       }).catch(function (e) {
         var m = e && e.message;
         if (e && e.name === "AbortError") toast("أُلغي الحفظ");
-        else if (m === "room") toast("لا توجد مساحة كافية على الجهاز");
+        else if (m === "room" || e.name === "QuotaExceededError") toast("لا توجد مساحة كافية على الجهاز");
         else if (m === "big") toast("الملف كبير جدًا للحفظ");
-        else toast("تعذّر حفظ هذه التلاوة، جرّب قارئًا آخر أو حاول لاحقًا");
+        else if (!navigator.onLine) toast("انقطع الاتصال. اتصل بالإنترنت ثم اضغط على السورة لإعادة الحفظ");
+        else if (m === "index" || m === "idb" || /^(SecurityError|InvalidStateError|UnknownError|DataCloneError)$/.test(e.name)) toast("تعذّر التخزين على الجهاز. تأكد من السماح للموقع بحفظ البيانات");
+        else toast("لم يكتمل تنزيل السورة. اضغط عليها لإعادة المحاولة أو استمع عبر الإنترنت");
         track("offline_save_failed", { reason: m || (e && e.name) || "failed" });
       }).then(function () { delete jobs[it.url]; paintAll(); });
     }
@@ -1378,7 +1398,7 @@
       /* reciters (the app's own list, as in «اقرأ واستمع») */
       var recs = (app.reciters && app.reciters()) || [], rq = nq.replace(/^ال/, "");
       if (rq.length > 1) {
-        var rr = recs.filter(function (r) { var rn = nn(r.name); return rn.split(" ").some(function (w) { return w.replace(/^ال/, "").indexOf(rq) === 0; }) || rn.indexOf(nq) === 0; }).slice(0, 5);
+        var rr = recs.filter(function (r) { var rn = nn(r.name); if (r.aliases && r.aliases.toLowerCase().includes(nq.toLowerCase())) return true; return rn.split(" ").some(function (w) { return w.replace(/^ال/, "").indexOf(rq) === 0; }) || rn.indexOf(nq) === 0; }).slice(0, 5);
         o += group("القرّاء", rr.map(function (r) { return '<a class="hs-row" href="#quran" data-h="rec" data-id="' + r.id + '"><b>' + esc(r.name) + '</b><small>افتح القارئ</small></a>'; }).join(""));
       }
       /* stations */
