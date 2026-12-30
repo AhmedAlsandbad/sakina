@@ -3321,6 +3321,10 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
         (here || (have && !full) ? '<i class="mx-obar" style="--got:' + Math.round(done / x.p.length * 100) + '%"></i>' : "") + "</div>"; }).join("") +
       '<p class="mx-onote" role="status">' + (st.pages.size ? "على جهازك دلوقتي " + ard(st.pages.size) + " صفحة، " + offMb(st.bytes) + ". " : "") + "آخر ٤٠ صفحة تفتحها بتتحفظ لوحدها. المتصفح ممكن يمسح المحفوظ لو المساحة قلّت أو بعد غياب طويل، خصوصًا على آيفون لو الموقع مش مضاف للشاشة الرئيسية.</p>" +
       (st.pages.size ? '<button type="button" class="chip mx-owipe" data-off="wipe">امسح كل المحفوظ</button>' : "");
+    /* while pages come in, only the numbers and the line change: a button is never replaced under the finger */
+    const next = document.createElement("div"); next.innerHTML = html; const sig = [...next.querySelectorAll("button")].map(b => b.dataset.off + (b.dataset.set || "") + b.disabled).join() + next.querySelectorAll("i").length;
+    if (box.dataset.sig === sig) { const now = box.querySelectorAll("small,i,.mx-onote"); next.querySelectorAll("small,i,.mx-onote").forEach((e, i) => { if (e.localName === "i") now[i].style.cssText = e.style.cssText; else if (now[i].textContent !== e.textContent) now[i].textContent = e.textContent; }); return; }
+    box.dataset.sig = sig;
     const act = document.activeElement && box.contains(document.activeElement) ? document.activeElement.dataset.set : ""; box.innerHTML = html; if (act) { const f = box.querySelector('[data-set="' + act + '"]'); if (f) f.focus({ preventScroll: true }); }
   }
   function moreSheet() {
