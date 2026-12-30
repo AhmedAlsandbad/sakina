@@ -1,0 +1,182 @@
+[
+ {
+  "label": "/quran/ 12:00 m",
+  "items": 405,
+  "docH": 4761,
+  "errs": []
+ },
+ {
+  "label": "/quran/ 12:00 d",
+  "items": 431,
+  "docH": 2880,
+  "errs": []
+ },
+ {
+  "label": "/surahs/ 12:00 m",
+  "items": 386,
+  "docH": 8207,
+  "errs": []
+ },
+ {
+  "label": "/surahs/ 12:00 d",
+  "items": 417,
+  "docH": 7547,
+  "errs": []
+ },
+ {
+  "label": "/surahs/al-kahf/ 12:00 m",
+  "items": 387,
+  "docH": 13048,
+  "errs": []
+ },
+ {
+  "label": "/surahs/al-kahf/ 12:00 d",
+  "items": 497,
+  "docH": 8029,
+  "errs": []
+ },
+ {
+  "label": "/adhkar/ 12:00 m",
+  "items": 348,
+  "docH": 6909,
+  "errs": []
+ },
+ {
+  "label": "/adhkar/ 12:00 d",
+  "items": 449,
+  "docH": 4270,
+  "errs": []
+ },
+ {
+  "label": "/adhkar/morning/ 12:00 m",
+  "items": 250,
+  "docH": 3224,
+  "errs": []
+ },
+ {
+  "label": "/adhkar/morning/ 12:00 d",
+  "items": 235,
+  "docH": 2610,
+  "errs": []
+ },
+ {
+  "label": "/adhkar/istikhara/ 12:00 m",
+  "items": 218,
+  "docH": 3119,
+  "errs": []
+ },
+ {
+  "label": "/adhkar/istikhara/ 12:00 d",
+  "items": 212,
+  "docH": 2116,
+  "errs": []
+ },
+ {
+  "label": "/adhkar/dua-for-parents/ 12:00 m",
+  "items": 209,
+  "docH": 2438,
+  "errs": []
+ },
+ {
+  "label": "/adhkar/dua-for-parents/ 12:00 d",
+  "items": 210,
+  "docH": 1702,
+  "errs": []
+ },
+ {
+  "label": "/ruqyah/ 12:00 m",
+  "items": 234,
+  "docH": 5026,
+  "errs": []
+ },
+ {
+  "label": "/ruqyah/ 12:00 d",
+  "items": 276,
+  "docH": 3789,
+  "errs": []
+ },
+ {
+  "label": "/tasbih/ 12:00 m",
+  "items": 284,
+  "docH": 3961,
+  "errs": []
+ },
+ {
+  "label": "/tasbih/ 12:00 d",
+  "items": 267,
+  "docH": 3109,
+  "errs": []
+ },
+ {
+  "label": "/en/quran/ 12:00 m",
+  "items": 318,
+  "docH": 2915,
+  "errs": []
+ },
+ {
+  "label": "/en/quran/ 12:00 d",
+  "items": 287,
+  "docH": 1753,
+  "errs": []
+ },
+ {
+  "label": "/en/surahs/al-kahf/ 12:00 m",
+  "items": 323,
+  "docH": 3885,
+  "errs": []
+ },
+ {
+  "label": "/en/surahs/al-kahf/ 12:00 d",
+  "items": 321,
+  "docH": 2870,
+  "errs": []
+ },
+ {
+  "label": "/en/adhkar/ 12:00 m",
+  "items": 339,
+  "docH": 6557,
+  "errs": []
+ },
+ {
+  "label": "/en/adhkar/ 12:00 d",
+  "items": 412,
+  "docH": 3433,
+  "errs": []
+ },
+ {
+  "label": "/en/adhkar/morning/ 12:00 m",
+  "items": 291,
+  "docH": 12111,
+  "errs": []
+ },
+ {
+  "label": "/en/adhkar/morning/ 12:00 d",
+  "items": 336,
+  "docH": 8340,
+  "errs": []
+ },
+ {
+  "label": "/en/ruqyah/ 12:00 m",
+  "items": 267,
+  "docH": 3908,
+  "errs": []
+ },
+ {
+  "label": "/en/ruqyah/ 12:00 d",
+  "items": 197,
+  "docH": 2748,
+  "errs": []
+ },
+ {
+  "label": "/en/tasbih/ 12:00 m",
+  "items": 272,
+  "docH": 4306,
+  "errs": []
+ },
+ {
+  "label": "/en/tasbih/ 12:00 d",
+  "items": 253,
+  "docH": 2852,
+  "errs": []
+ }
+]
