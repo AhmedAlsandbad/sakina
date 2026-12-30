@@ -67,5 +67,41 @@ with sync_playwright() as p:
                     ctx, pg, errs = page(vw, vh, theme, "asr", path="/" + path.strip("/") + "/" if path != "home" else "/")
                     pg.screenshot(path=f"{OUT}/page-{path.replace('/', '_')}-{eng}-{vw}-{theme}.png", full_page=True)
                     say("page", path, vw, theme, "errors", errs[:3]); ctx.close()
+    elif name == "card":
+        import base64
+        tz = json.load(open("/tmp/site/scripts/data/quran-text-uthmani.json"))
+        def ay(su, n): return [a for a in tz["surahs"][su - 1]["ayahs"] if a["n"] == n][0]["text"]
+        cases = [("short", 112, 1, "الإخلاص"), ("mid", 30, 22, "الروم"), ("long", 2, 255, "البقرة")]
+        looks = (arg or "tree,garden,dawn,night,dusk,emerald,dawnlight,minimal,mushaf").split(",")
+        AR = "٠١٢٣٤٥٦٧٨٩"
+        ard = lambda x: "".join(AR[int(c)] for c in str(x))
+        for lk in looks:
+            for sz in ["square", "post", "story"]:
+                ctx, pg, errs = page(390, 844, "dark", "noon", extra={"sakinaVerseCard2": json.dumps({"look": lk, "size": sz})}, scale=1)
+                pg.add_script_tag(url="/verse-card.js")
+                pg.wait_for_function("()=>!!window.sakinaVerseCard")
+                pg.evaluate("""()=>new Promise(r=>{var l=document.createElement('link');l.rel='stylesheet';l.href='/fonts.css';l.onload=r;document.head.appendChild(l)})""")
+                for key, su, n, nm in cases:
+                    if sz != "post" and key == "mid": pass
+                    t = ay(su, n)
+                    pg.evaluate("""async(t)=>{await document.fonts.load('500 48px "Scheherazade New"',t);await document.fonts.load('700 40px "Aref Ruqaa"','سورة البقرة');await document.fonts.load('700 40px "Amiri"','بسم');await document.fonts.load('40px "Amiri"','بسم');}""", t)
+                    data = pg.evaluate("""(c)=>window.sakinaVerseCard.draw(c).toDataURL('image/png')""", {"kind": "ayah", "lang": "ar", "surah": su, "ayah": n, "title": "سورة " + nm, "text": t, "num": n, "ref": nm + " · الآية " + ard(n), "quran": True})
+                    open(f"{OUT}/card-{lk}-{sz}-{key}.png", "wb").write(base64.b64decode(data.split(",")[1]))
+                if sz == "post":
+                    data = pg.evaluate("""(c)=>window.sakinaVerseCard.draw(c).toDataURL('image/png')""", {"kind": "ayah", "lang": "en", "surah": 30, "ayah": 22, "title": "Ar-Rum", "text": ay(30, 22), "num": 22, "ref": "Ar-Rum 30:22", "quran": True, "note": "And of His signs is the creation of the heavens and the earth, and the difference of your languages and colours. Lo! herein indeed are portents for men of knowledge."})
+                    open(f"{OUT}/card-{lk}-{sz}-en.png", "wb").write(base64.b64decode(data.split(",")[1]))
+                fl = pg.evaluate("""()=>['500 48px "Scheherazade New"','700 40px "Aref Ruqaa"'].map(f=>f+':'+document.fonts.check(f,'بسم')).join(' ')""")
+                say("card", lk, sz, fl, "errors", [e for e in errs if "supabase" not in e][:3]); ctx.close()
+    elif name == "sheet":
+        for theme in ["light", "dark"]:
+            ctx, pg, errs = page(390, 844, theme, "noon", scale=2)
+            pg.add_script_tag(url="/verse-card.js"); pg.wait_for_function("()=>!!window.sakinaVerseCard")
+            pg.evaluate("""()=>window.sakinaVerseCard.open({kind:'ayah',lang:'ar',surah:30,ayah:22,title:'سورة الروم',text:'وَمِنْ ءَايَٰتِهِۦ خَلْقُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ',num:22,ref:'الروم · الآية ٢٢',quran:true})""")
+            pg.wait_for_timeout(4000)
+            pg.screenshot(path=f"{OUT}/sheet-{theme}.png")
+            n = pg.evaluate("()=>document.querySelectorAll('[data-look]').length")
+            pg.locator('[data-look="garden"]').first.click(); pg.wait_for_timeout(2500)
+            pg.screenshot(path=f"{OUT}/sheet-{theme}-garden.png")
+            say("sheet", theme, "looks", n, "errors", [e for e in errs if "supabase" not in e][:3]); ctx.close()
     br.close()
 log.close()
