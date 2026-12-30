@@ -74,7 +74,7 @@
     if (!("mediaSession" in navigator)) return;
     try {
       navigator.mediaSession.metadata = new MediaMetadata({ title: cards[idx].dataset.title, artist: "Sakina Quran",
-        artwork: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "/icon-512.png", sizes: "512x512", type: "image/png" }] });
+        artwork: window.sakinaLockArt ? window.sakinaLockArt() : [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }] });
     } catch (e) {}
   }
 
