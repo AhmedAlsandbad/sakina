@@ -1,0 +1,30 @@
+{
+ "_bad": [],
+ "art-station-light-1030": "http://127.0.0.1:8000/reciters/lock/scene-noon.jpg",
+ "arch-station-light-1030": "hidden",
+ "art-husary-light-1030": "http://127.0.0.1:8000/reciters/lock/mahmoud-khalil-al-husary-day.jpg",
+ "arch-husary-light-1030": "visible",
+ "art-station-light-1740": "http://127.0.0.1:8000/reciters/lock/scene-magh.jpg",
+ "arch-station-light-1740": "hidden",
+ "art-husary-light-1740": "http://127.0.0.1:8000/reciters/lock/mahmoud-khalil-al-husary-day.jpg",
+ "arch-husary-light-1740": "visible",
+ "timer-shown-light-2130": [
+  "sk-pill-t"
+ ],
+ "art-station-light-2130": "http://127.0.0.1:8000/reciters/lock/scene-night.jpg",
+ "arch-station-light-2130": "hidden",
+ "art-husary-light-2130": "http://127.0.0.1:8000/reciters/lock/mahmoud-khalil-al-husary-night.jpg",
+ "arch-husary-light-2130": "visible",
+ "art-station-dark-1030": "http://127.0.0.1:8000/reciters/lock/scene-noon.jpg",
+ "arch-station-dark-1030": "hidden",
+ "art-husary-dark-1030": "http://127.0.0.1:8000/reciters/lock/mahmoud-khalil-al-husary-day.jpg",
+ "arch-husary-dark-1030": "visible",
+ "art-station-dark-1740": "http://127.0.0.1:8000/reciters/lock/scene-magh.jpg",
+ "arch-station-dark-1740": "hidden",
+ "art-husary-dark-1740": "http://127.0.0.1:8000/reciters/lock/mahmoud-khalil-al-husary-day.jpg",
+ "arch-husary-dark-1740": "visible",
+ "art-station-dark-2130": "http://127.0.0.1:8000/reciters/lock/scene-night.jpg",
+ "arch-station-dark-2130": "hidden",
+ "art-husary-dark-2130": "http://127.0.0.1:8000/reciters/lock/mahmoud-khalil-al-husary-night.jpg",
+ "arch-husary-dark-2130": "visible"
+}
