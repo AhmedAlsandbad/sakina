@@ -613,7 +613,7 @@ html.ens-open{overflow:hidden}
 #rmImsak .rm-imk-t th:first-child{width:34%}
 #rmImsak .rm-imk-t thead th{position:sticky;top:calc(66px + env(safe-area-inset-top,0px));z-index:2;padding:10px 4px 8px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:color-mix(in srgb,var(--panel) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:.75rem;font-weight:600;color:var(--dim);text-align:center;line-height:1.2}
 #rmImsak .rm-imk-t thead th:first-child{text-align:start;padding-inline-start:16px}
-#rmImsak .rm-imk-t thead th small{display:block;margin-top:2px;font-size:.6875rem;font-weight:400;opacity:.75}
+#rmImsak .rm-imk-t thead th small{display:block;margin-top:2px;font-size:.6875rem;font-weight:400;color:var(--dim)}
 #rmImsak .rm-imk-t thead th.k{color:var(--ink)}
 #rmImsak .rm-imk-t tbody th,#rmImsak .rm-imk-t td{padding:10px 4px;border-top:1px solid color-mix(in srgb,var(--rule) 60%,transparent)}
 #rmImsak .rm-imk-t tbody tr:first-child th,#rmImsak .rm-imk-t tbody tr:first-child td{border-top:0}
