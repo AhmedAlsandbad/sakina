@@ -20,6 +20,7 @@ jobs:
         run: |
           python -m http.server 8000 > /tmp/http.log 2>&1 &
           sleep 2; mkdir -p out
+          case "$MSG" in *"[sp5]"*) python scripts/sp5_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
           case "$MSG" in *"[sp4]"*) python scripts/sp4_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
           case "$MSG" in *"[search]"*) python scripts/search_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
           case "$MSG" in *"[cards]"*) python scripts/cards_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
