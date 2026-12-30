@@ -2128,6 +2128,11 @@ const rwKey = name => name.split(" - ")[0].replace(/^برواية\s+/, "").repla
 /* Type is everything after the first " - " (e.g. "القصر - المصحف المعلم",
    "تسجيل عام 1387 هـ - 1967م"); taking only segment [1] truncated those. */
 const mType = name => name.split(" - ").slice(1).join(" - ").trim();
+/* Row 75 (Dec 30): in mp3quran's Minshawi 1967 edition (server r4) these surahs redirect to the
+   ordinary murattal files (r1), checked by opening each address. They are left out of that edition,
+   so it never plays the murattal under the 1967 name; the murattal edition still has them. */
+const MOSHAF_GAPS = { "muhammad-minshawi/r4/": [16, 23, 24, 34, 35] };
+const surahList = m => { const g = Object.entries(MOSHAF_GAPS).find(([k]) => String(m.server || "").endsWith(k)); const l = String(m.surah_list).split(",").map(Number); return g ? l.filter(n => !g[1].includes(n)) : l; };
 INIT.quran = async (retryCatalog = false) => {
   const url = new URL(location.href);
   const openReading = url.searchParams.get("quran") === "read";
@@ -2151,7 +2156,7 @@ INIT.quran = async (retryCatalog = false) => {
       $("#qPick").prepend(retry);
     }
     RECITERS = rows.map(x => ({ id: x.id, name: x.name.trim(), n: norm(x.name),
-      moshaf: x.moshaf.filter(isHafsMoshaf).map(m => ({ id: m.id, rewaya_id: m.rewaya_id, rw: rwKey(m.name), type: mType(m.name), server: m.server, list: m.surah_list.split(",").map(Number) })) }))
+      moshaf: x.moshaf.filter(isHafsMoshaf).map(m => ({ id: m.id, rewaya_id: m.rewaya_id, rw: rwKey(m.name), type: mType(m.name), server: m.server, list: surahList(m) })) }))
       .filter(x => x.moshaf.length).concat(CUSTOM_RECITERS.filter(x => x.moshaf.every(isHafsMoshaf)).map(x => ({ ...x, n: norm(x.name) })))
       .sort((a, b) => sortKey(a.name).localeCompare(sortKey(b.name), "ar"));
     if (!PHOTO_BY_NAME) PHOTO_BY_NAME = Object.fromEntries(PHOTO_BY_NAME_LIST.map(([n, f]) => [tight(n), f]));
@@ -4165,7 +4170,7 @@ window.sakinaApp = {
     addEventListener("hashchange", loadTools, { once: true });
     ["pointerdown", "keydown"].forEach(ev => addEventListener(ev, loadTools, { once: true, passive: true })); } }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=28adad08"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=e2369073"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=b19b0995"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */

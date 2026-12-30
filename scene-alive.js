@@ -306,11 +306,7 @@
       rest = ahead > 0 ? (EN ? "in " + dur(ahead) : "باقي " + dur(ahead)) : (EN ? dur(-ahead) + " ago" : "عدّى عليها " + dur(-ahead));
     }
     tip.innerHTML = "<b></b><span></span><small></small><a></a>";
-    var ic = { Fajr: '<path d="M3 17h18M6 17a6 6 0 0 1 12 0M12 7v2M5.6 10.6l1.4 1.4M18.4 10.6 17 12"/>',
-      Dhuhr: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>',
-      Asr: '<path d="M3 19h18"/><circle cx="12" cy="13" r="3.5"/><path d="M12 5v2M5.5 9.5 7 11M18.5 9.5 17 11"/>',
-      Maghrib: '<path d="M3 17h18M7 17a5 5 0 0 1 10 0M12 13V7M9.5 9.5 12 7l2.5 2.5"/>',
-      Isha: '<path d="M16.5 15.5A7 7 0 0 1 9 6a7 7 0 1 0 7.5 9.5z"/>' }[k];
+    var ic = LP_ICON[k]; /* row 139: the same five drawings as on the strip (the tip had older ones), one identity */
     tip.querySelector("b").textContent = name;
     if (ic) tip.querySelector("b").insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 24 24" aria-hidden="true">' + ic + "</svg>"); tip.querySelector("span").textContent = at;
     if (sc.classList.contains("ramadan-now") && (k === "Maghrib" || k === "Fajr")) rest = (k === "Maghrib" ? (EN ? "Iftar · " : "الإفطار · ") : (EN ? "Suhoor ends · " : "الإمساك · ")) + rest;
@@ -400,12 +396,16 @@
      along the lit part. The next prayer is the largest, with a soft halo that warms in its last ten minutes. After
      Isha the path rests, dim, and the light waits at Isha until Fajr. Transform and opacity only; still with reduced
      motion; paused off screen. Times, the city and the tap to the prayer page are unchanged. */
+  /* Dec 30 (row 138, his pick «حلو الايقونات الحيه»): each drawing has a quiet life of its own, in CSS (ui-part2.css,
+     «the five drawings breathe»): the dawn rays glow one after another, the noon rays turn slowly, the afternoon
+     shadow comes and goes, the setting sun's light shimmers on the ground, the crescent glows and its star twinkles.
+     Same drawings, sizes and places as before; the parts only carry a class. */
   var LP_ICON = {
-    Fajr: '<path d="M3 17h18"/><path d="M7.5 17a4.5 4.5 0 0 1 9 0"/><path d="M12 8.5v2M7.2 11l1.2 1M16.8 11l-1.2 1" stroke-dasharray="1.6 1.8"/>',
-    Dhuhr: '<circle cx="12" cy="12" r="4"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M6 18l1.4-1.4M16.6 7.4 18 6"/>',
-    Asr: '<circle cx="9" cy="10" r="3.6"/><path d="M3 18.5h18"/><path d="M10 18.5 20 15.5" opacity=".55"/>',
-    Maghrib: '<path d="M3 15.5h18"/><path d="M7 15.5a5 5 0 0 1 10 0z" fill="currentColor" fill-opacity=".35"/><path d="M6 19h12M9 22h6" opacity=".55"/>',
-    Isha: '<path d="M16.5 15.8A6.3 6.3 0 0 1 9.6 6a6.3 6.3 0 1 0 6.9 9.8z"/><path d="M18.5 5.5v2.6M17.2 6.8h2.6"/>'
+    Fajr: '<path d="M3 17h18"/><path class="ic-rise" d="M7.5 17a4.5 4.5 0 0 1 9 0"/><path class="ic-ray" d="M12 8.5v2" stroke-dasharray="1.6 1.8"/><path class="ic-ray" style="--k:1" d="M7.2 11l1.2 1" stroke-dasharray="1.6 1.8"/><path class="ic-ray" style="--k:2" d="M16.8 11l-1.2 1" stroke-dasharray="1.6 1.8"/>',
+    Dhuhr: '<circle class="ic-core" cx="12" cy="12" r="4"/><path class="ic-spin" d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M6 18l1.4-1.4M16.6 7.4 18 6"/>',
+    Asr: '<circle class="ic-core" cx="9" cy="10" r="3.6"/><path d="M3 18.5h18"/><path class="ic-shade" d="M10 18.5 20 15.5" opacity=".55"/>',
+    Maghrib: '<path d="M3 15.5h18"/><path class="ic-sink" d="M7 15.5a5 5 0 0 1 10 0z" fill="currentColor" fill-opacity=".35"/><path class="ic-wave" d="M6 19h12" opacity=".55"/><path class="ic-wave" style="--k:1" d="M9 22h6" opacity=".55"/>',
+    Isha: '<path class="ic-moon" d="M16.5 15.8A6.3 6.3 0 0 1 9.6 6a6.3 6.3 0 1 0 6.9 9.8z"/><path class="ic-star" d="M18.5 5.5v2.6M17.2 6.8h2.6"/>'
   };
   var LP_Y = [15, 11, 9.5, 11, 15]; /* the curve's height under each prayer, in px from the top of the path */
   function lpY(t) { /* t from 0 (Fajr) to 1 (Isha): a smooth curve through the five points */
