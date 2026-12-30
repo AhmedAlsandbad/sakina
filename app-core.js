@@ -3320,7 +3320,7 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
         track("mushaf_offline_save", { set: set.id.split(":")[0] });
         P.save(set.id, set.p, async n => { const t = await pageNet(n).catch(() => new Promise(done => setTimeout(done, 700)).then(() => pageNet(n))); validatePage(t); return t; })
           .then(j => toast(j.stop && j.done < j.total ? "وقّفت التحميل، واللي نزل محفوظ" : set.n + ": محفوظ على جهازك"), err => toast(err && err.message === "room" ? "المساحة على جهازك مش كفاية للحفظ ده" : err && err.message === "old" ? "المتصفح ده بيحفظ جزء أو سورة، مش المصحف كله" : "النت قطع، واللي نزل محفوظ. كمّل لما يرجع"));
-      } else if (k === "drop" && set) { await P.drop(set.p); offPaint(P); }
+      } else if (k === "drop" && set) { if (b.dataset.sure) { await P.drop(set.p); offPaint(P); } else { b.dataset.sure = "1"; b.textContent = "متأكد؟"; } } /* «وقّف» turns into «امسح» the moment a download ends: a late tap must not erase it */
       else if (k === "wipe") { if (b.dataset.sure) { P.stop(); await P.drop(); toast("اتمسح المحفوظ من الجهاز"); offPaint(P); } else { b.dataset.sure = "1"; b.textContent = "متأكد؟ اضغط تاني للمسح"; } }
     }, true);
     offOpen = true; offPaint(P);
