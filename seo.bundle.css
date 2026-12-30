@@ -829,7 +829,7 @@ html body header .hd>a.chip.primary:hover{background:color-mix(in srgb,var(--gol
 @media(max-width:560px){.seo-content section.box[id^="dhikr-"]>p.dhikr{font-size:1.32rem;line-height:2.12}}
 .seo-content .adhkar-progress{padding:8px 14px!important;min-height:44px;border-radius:999px}
 .seo-content .adhkar-progress .bar{height:5px}
-.seo-content .adhkar-progress .fav-filter{min-height:44px;padding:4px 12px;border-radius:999px}
+.seo-content .adhkar-progress .fav-filter{margin:0;min-height:44px;padding:4px 12px;border-radius:999px}
 html body .seo-content .adhkar-progress{padding-block:8px!important}
 .seo-content section.box[id^="dhikr-"]{background:linear-gradient(180deg,var(--panel),color-mix(in srgb,var(--panel-2) 55%,var(--panel)));
   border:1px solid color-mix(in srgb,var(--gold) 32%,var(--rule));box-shadow:0 14px 34px -26px rgba(0,0,0,.55)}
