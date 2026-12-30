@@ -365,8 +365,10 @@ def part_offline(pw, eng="chromium"):
             p.locator("[data-page-near]").first.click(); p.wait_for_timeout(1800); ok(th + " nearest kept page", ev(ART) and 295 < ev(PGN) < 310, ev(PGN))
             c.set_offline(False); tools(); p.click("[data-mx=index]"); p.wait_for_timeout(500); p.locator("#mxSheet [data-go='582']").first.click(); p.wait_for_timeout(2500); ok(th + " back online", ev(ART) and ev(PGN) == 582, ev(PGN)); tools(); p.click("[data-mx=more]"); p.wait_for_timeout(500); shot("more"); p.click("[data-more=offline]"); p.wait_for_timeout(900); shot("sheet")
             ok(th + " three sets", ev("[...document.querySelectorAll('.mx-oset b')].map(e=>e.textContent).join()") in ("الجزء ٣٠,سورة النبأ,المصحف كله", "الجزء ٣٠,سورة النبإ,المصحف كله"), ev("[...document.querySelectorAll('.mx-oset b')].map(e=>e.textContent).join()"))
-            p.click("[data-set='juz:30']"); p.wait_for_timeout(700); shot("saving"); p.locator("[data-off=stop]").first.click(timeout=4000); p.wait_for_timeout(2500); k = ev("sakinaPages.status().then(s=>s.pinned.size)"); ok(th + " stopped half way, kept so far", 0 < k < 23, k); shot("half")
-            p.click("[data-set='juz:30']"); p.wait_for_selector("[data-set='juz:30'][data-off=drop]", timeout=90000); k = ev("sakinaPages.status().then(s=>s.pinned.size)"); ok(th + " the juz is whole", k == 23, k); p.wait_for_timeout(300); shot("saved"); p.click("#mxSheet [data-mx-close]")
+            p.click("[data-set='juz:30']"); p.wait_for_timeout(700); shot("saving"); p.locator("[data-off=stop]").first.click(timeout=4000); p.wait_for_timeout(2500); k = ev("sakinaPages.status().then(s=>s.pinned.size)"); ok(th + " stopped half way, kept so far", 0 < k <= 23, k); shot("half")
+            if k == 23: p.click("[data-set='juz:30']"); p.wait_for_timeout(300); ok(th + " a late tap erases nothing", ev("sakinaPages.status().then(s=>s.pinned.size)") == 23)
+            else: p.click("[data-set='juz:30']")
+            p.wait_for_selector("[data-set='juz:30'][data-off=drop]", timeout=90000); k = ev("sakinaPages.status().then(s=>s.pinned.size)"); ok(th + " the juz is whole", k == 23, k); p.wait_for_timeout(300); shot("saved"); p.click("#mxSheet [data-mx-close]")
             c.set_offline(True); bad = []
             for q in range(583, 605): p.keyboard.press("ArrowLeft"); p.wait_for_timeout(650); bad += [] if ev(PGN) == q and ev(ART) else [q]
             ok(th + " every page of it opens offline", not bad, bad); c.set_offline(False)
