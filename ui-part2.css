@@ -5620,3 +5620,4 @@ html:not([data-motion="reduce"]) #v-quran .q-now .q-open-ic svg{animation:qPage 
 html body #v-quran>#qNow{order:1}html body #v-quran #qPick .list-tools{position:static!important}html body #v-quran #qPick .list-tools.lt-gone{opacity:1;pointer-events:auto}
 html body #v-quran .q-h>.group-h{font-family:var(--f-display2)!important;font-size:1.25rem!important;font-weight:600!important;line-height:1.4;color:var(--gold)!important}
 html body #v-quran .q-h+*{margin-top:12px}
+html body #v-quran :is(.list-tools,.rad-filters,.rad-cats){-webkit-mask:none!important;mask:none!important}
