@@ -283,6 +283,7 @@
     var names = document.createElement("div"); names.className = "tuner-names"; names.setAttribute("aria-hidden", "true");
     names.innerHTML = '<span class="tn tn-prev"></span><span class="tn tn-cur"></span><span class="tn tn-next"></span>';
     dial.appendChild(names);
+    var stat = document.createElement("i"); stat.className = "tuner-static"; stat.setAttribute("aria-hidden", "true"); dial.appendChild(stat);
     var panel = document.createElement("div"); panel.className = "tuner-panel"; panel.setAttribute("role", "group"); panel.setAttribute("aria-label", "أدوات الإذاعة");
     /* Dec 24 (his ask): the tools get icons and a pressed look; pinned and timer show when they're on. */
     var IC = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
@@ -404,6 +405,8 @@
           lastFocus = best; dial.dataset.st = stOf(best); air.dataset.st = stOf(best);
           dial.setAttribute("aria-valuenow", String(i + 1)); dial.setAttribute("aria-valuetext", nameOf(best));
           dial.classList.remove("tick"); void dial.offsetWidth; dial.classList.add("tick");
+          /* a light tick on the phone for each station the needle passes while the dial is held */
+          if (drag && drag.moved && !calm()) { try { if (navigator.vibrate) navigator.vibrate(6); } catch (er) {} }
         }
         paintAir();
       }
@@ -421,7 +424,23 @@
       var d = rtl ? (b.right - (r.right - 16)) : (b.left - (r.left + 16));
       row.scrollTo({ left: row.scrollLeft + d, behavior: smooth && !(document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches) ? "smooth" : "auto" });
     }
-    function step(n) { var kids = Array.prototype.slice.call(row.children), i = kids.indexOf(focusCard); settle(kids[Math.max(0, Math.min(kids.length - 1, i + n))], true); }
+    /* row 117 (Dec 29, his note: moving the dial did not change the station, no motion, no effects): the dial tunes for
+       real. When it settles on another station while the radio plays, that station plays; the needle sweeps, the scale
+       flickers like a radio finding a signal and the phone ticks once for each station passed. Nothing starts when the
+       radio was off: the dial then only picks which station «استمع مباشرًا» plays. */
+    var tuneT = 0;
+    function tuneSoon(wait) {
+      clearTimeout(tuneT);
+      tuneT = setTimeout(function () {
+        mark(); var on = playing(), st = stOf(focusCard);
+        if (!on || !st || st === on) return;
+        dial.classList.remove("tuning"); void dial.offsetWidth; dial.classList.add("tuning");
+        setTimeout(function () { dial.classList.remove("tuning"); }, 900);
+        var b = focusCard.querySelector("[data-st]"); if (b) b.click();
+        app.track && app.track("tuner_switch", { st: st });
+      }, wait);
+    }
+    function step(n) { var kids = Array.prototype.slice.call(row.children), i = kids.indexOf(focusCard); settle(kids[Math.max(0, Math.min(kids.length - 1, i + n))], true); tuneSoon(650); }
     dial.tabIndex = 0; dial.removeAttribute("aria-hidden"); dial.setAttribute("role", "slider"); dial.setAttribute("aria-label", "اختار المحطة");
     dial.setAttribute("aria-valuemin", "1"); dial.setAttribute("aria-valuemax", String(row.children.length));
     var drag = null;
@@ -440,7 +459,7 @@
       if (!drag) return; var d = drag; drag = null;
       dial.classList.remove("grab"); row.style.scrollSnapType = "";
       if (!d.moved && d.tn) step(d.tn.classList.contains("tn-next") ? 1 : -1);
-      else { mark(); settle(focusCard, true); }
+      else { mark(); settle(focusCard, true); if (d.moved) tuneSoon(420); }
       app.track && app.track("tuner_drag", { moved: d.moved });
     }
     dial.addEventListener("pointerup", end); dial.addEventListener("pointercancel", end);

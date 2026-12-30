@@ -55,6 +55,24 @@ with sync_playwright() as p:
         res[f"hls_{key}"] = [want, src]
         if src != want: bad(f"native HLS {key}: player address {src!r}, card {want!r}")
         c.close()
+    # row 117: the home dial tunes for real while the radio plays, and starts nothing when it is off
+    c = ctx(); pg = c.new_page()
+    pg.goto(base + "/", wait_until="load"); pg.wait_for_timeout(2500)
+    pg.evaluate("() => { const t = document.getElementById('tuner'); t.scrollIntoView({ block: 'center' }); t.focus(); }")
+    pg.keyboard.press("ArrowLeft"); pg.wait_for_timeout(1500)
+    k0 = pg.evaluate("() => { const i = window.sakinaApp.info(); return [i.item && i.item.key || '', i.playing]; }")
+    res["dial_off"] = k0
+    if k0[1]: bad(f"the dial started the radio while it was off: {k0}")
+    pg.evaluate("() => document.querySelector('#stations .st[data-st=\"cairo\"]').click()"); pg.wait_for_timeout(3000)
+    pg.evaluate("() => { const t = document.getElementById('tuner'); t.focus(); }")
+    before = pg.evaluate("() => window.sakinaApp.info().item.key")
+    pg.keyboard.press("ArrowLeft"); pg.wait_for_timeout(250); pg.screenshot(path=f"{out}/cards-dial-tuning.png")
+    pg.wait_for_timeout(2500)
+    after = pg.evaluate("() => { const i = window.sakinaApp.info(); return [i.item && i.item.key || '', i.playing, document.getElementById('tuner').dataset.st]; }")
+    res["dial_on"] = [before, after]
+    if after[0] == before or not after[1] or after[0] != "st:" + after[2]: bad(f"the dial did not switch the playing station: {before} -> {after}")
+    pg.screenshot(path=f"{out}/cards-dial-after.png")
+    c.close()
     b.close()
 json.dump(res, open(f"{out}/cards.json", "w"), ensure_ascii=False, indent=1)
 print("bad:", len(res["_bad"]))
