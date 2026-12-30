@@ -168,7 +168,9 @@
   function seasonCard() {
     var host = document.getElementById("v-adhkar");
     if (!host || EN) return;
-    var old = document.getElementById("seasonCard"); if (old) old.remove();
+    /* row 77: drawn again (a new day, the theme button), the card keeps any «اقرأ المزيد» that was open */
+    var old = document.getElementById("seasonCard"), wasOpen = old ? [].map.call(old.querySelectorAll("details"), function (d) { return d.open; }) : [];
+    if (old) old.remove();
     var t = now(), h = hijri(t), s = season(h), today = fastReasons(noon(t)), next = nextFast(addDays(t, 1), 1), info = ramadanInfo(t);
     var html = '<div class="sc-top"><span class="sc-chip">' + (s ? "موسم" : "اليوم") + '</span><span class="sc-date">' + hijriText(h) + '</span></div>';
     /* Dec 27 (row 50): the card is compact so the adhkar come first. The title and the Ramadan countdown stay in view;
@@ -198,6 +200,7 @@
     var el = document.createElement("section");
     el.id = "seasonCard"; el.className = "season-card"; el.setAttribute("aria-label", s ? s.title : "صيام الأيام دي");
     el.innerHTML = html;
+    [].forEach.call(el.querySelectorAll("details"), function (d, i) { if (wasOpen[i]) d.open = true; });
     /* Dec 30 (row 133, his note): the choice of the set comes first, then the season, then the duas */
     var more = host.querySelector(".adh-disclosure>.adh-more");
     if (more) more.parentNode.insertBefore(el, more); else host.insertBefore(el, host.firstElementChild);
@@ -329,8 +332,7 @@
   function newDay() {
     var k = dayKey(); if (k === lastDay) return; lastDay = k;
     try { homeTitle(); homeCard(); } catch (e) {}
-    var c = document.getElementById("seasonCard"), open = c ? [].map.call(c.querySelectorAll("details"), function (d) { return d.open; }) : [];
-    if (c) { seasonCard(); var c2 = document.getElementById("seasonCard"); if (c2) [].forEach.call(c2.querySelectorAll("details"), function (d, i) { if (open[i]) d.open = true; }); }
+    if (document.getElementById("seasonCard")) seasonCard();
     try { document.dispatchEvent(new CustomEvent("sakina:newday")); } catch (e) {}
   }
   setInterval(function () { if (!document.hidden) newDay(); }, 60000);
