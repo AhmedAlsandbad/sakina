@@ -158,3 +158,6 @@ html:root.wp-home body #v-radio>#ayahDay{animation:none!important;opacity:1!impo
 html:root.wp-home body #v-radio>#stations.stations{margin-top:16px!important;padding-bottom:18px!important}
 html:root.wp-home body #v-radio>#ayahDay.ayah-day{margin-top:-2px!important}
 html:root.wp-home body #v-radio>.hub-note-wrap{margin-top:2px!important}html:root.wp-home body #v-radio>.hub-note-wrap>.hub-note{margin-top:8px!important}
+
+/* Dec 30: the wooden cabinet starts 20 px above «المحطة المختارة», so it covered the listener count line under the heading («٤ يستمعون الآن»); 20 px more room keeps the count clear and 12 px from the wood */
+html:root.wp-home body #v-radio>#onAir{margin-top:20px!important}
