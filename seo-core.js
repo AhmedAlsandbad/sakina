@@ -360,7 +360,7 @@
     s.defer = true;
     document.head.appendChild(s);
     const c = document.createElement("script");
-    c.src = "/season.js?v=c0b2f37d";
+    c.src = "/season.js?v=a6ac38d7";
     c.defer = true;
     document.head.appendChild(c);
   }

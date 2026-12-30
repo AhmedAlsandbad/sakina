@@ -16,7 +16,7 @@
   /* 1. Rise-in on scroll. Only what starts below the fold is held back, so the first screen
      paints as it always did; each element is shown once and then left alone. */
   var SEL = [".view > section", ".view > .box", ".view .box", ".shelf li", ".rec-card", "#stations > *",
-    ".rm-city-card", ".dhikr", ".adh-card", ".ruq-card", ".pt-card", ".qs-surah", "#ayahDay", ".sadaqa", "#fridayCard", "#whySakina .why-item", "body > footer"].join(",");
+    ".rm-city-card", ".adh-card", ".ruq-card", ".pt-card", ".qs-surah", "#ayahDay", ".sadaqa", "#fridayCard", "#whySakina .why-item", "body > footer"].join(",");
   var io = null, seen = new WeakSet();
   /* row 105 (Dec 29, slow first visit on his iPhone): every position is read first and every class written after,
      in two passes, so the page is laid out once per scan instead of once per card (it cost ~1 s on a phone). */
@@ -48,6 +48,28 @@
       .observe(document.getElementById("main") || document.body, { childList: true, subtree: true });
     addEventListener("hashchange", function () { setTimeout(scan, 30); });
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { scan(); }); else scan();
+  }
+
+  /* Dec 30 (row 134, his note: the duas and hadiths did not move): on the adhkar tab each piece comes in when it is really
+     in view, one after another, and the words of a dhikr open from the top. The words themselves are not touched; a piece
+     is shown again after its motion ends, whatever happens, so nothing can stay hidden. */
+  var ADH = "#v-adhkar .adh-more>h3,#v-adhkar .adh-more-grid>a,#v-adhkar #seasonCard,#v-adhkar .adh-audio,#v-adhkar .sleep-listen,#v-adhkar .dhikr-cell,#v-adhkar #tasbihCard";
+  if ("IntersectionObserver" in window && document.getElementById("v-adhkar")) {
+    var adh = document.getElementById("v-adhkar"), had = new WeakSet(), turn = 0, turnT = 0;
+    var near = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return; var t = e.target; near.unobserve(t);
+        var n = performance.now(); if (n - turnT > 240) turn = 0; turnT = n;
+        t.style.setProperty("--ad", Math.min(turn++, 7) * 70 + "ms"); t.classList.add("ad-in");
+        setTimeout(function () { t.classList.remove("ad-wait", "ad-in"); t.style.removeProperty("--ad"); }, 1700);
+      });
+    }, { rootMargin: "0px 0px -5% 0px", threshold: 0.02 });
+    var bring = function () {
+      if (adh.hidden || reduced()) return;
+      adh.querySelectorAll(ADH).forEach(function (el) { if (had.has(el)) return; had.add(el); el.classList.add("ad-wait"); near.observe(el); });
+    };
+    var bt = 0, again = function () { if (!bt) bt = requestAnimationFrame(function () { bt = 0; bring(); }); };
+    new MutationObserver(again).observe(adh, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] }); bring();
   }
 
   /* 2. Header depth follows the scroll (0 at the top, full after 160px). */

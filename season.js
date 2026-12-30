@@ -198,7 +198,9 @@
     var el = document.createElement("section");
     el.id = "seasonCard"; el.className = "season-card"; el.setAttribute("aria-label", s ? s.title : "صيام الأيام دي");
     el.innerHTML = html;
-    host.insertBefore(el, host.firstElementChild);
+    /* Dec 30 (row 133, his note): the choice of the set comes first, then the season, then the duas */
+    var more = host.querySelector(".adh-disclosure>.adh-more");
+    if (more) more.parentNode.insertBefore(el, more); else host.insertBefore(el, host.firstElementChild);
     el.addEventListener("click", function (e) {
       if (e.target.closest("[data-sc-remind]")) { track("season_remind_open"); window.SakinaReminders.showSettings(); }
       else if (e.target.closest("[data-sc-theme]")) { setTheme(!document.documentElement.classList.contains("sakina-ramadan-theme")); seasonCard(); }
