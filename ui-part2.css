@@ -5482,3 +5482,28 @@ html body footer .wrap{padding-top:20px;padding-bottom:0}
 html body footer .foot-sadaqa{margin-bottom:0}
 html body footer .credit{margin-top:8px}
 @media(max-width:859px){html body:has(#v-radio) footer{margin-bottom:-17px}}
+/* Dec 30 (row 123, his iPhone): the home search sits on its own card, readable over the hills at any hour; its
+   results scroll between the field and the keyboard; the tab bar and the mini player step aside while typing. */
+html body .hs-panel{background:var(--panel);border:1px solid var(--rule);border-radius:20px;padding:12px;box-shadow:0 12px 32px -14px rgba(0,0,0,.35);color:var(--ink)}
+html body .hs-panel .hs-row{background:var(--panel-2,var(--panel))}
+html body .hs-panel .hs-none{color:var(--dim);margin:8px 4px 4px}
+html body .hs-panel .hs-res{max-height:calc(var(--vvh,100dvh) - 200px);-webkit-overflow-scrolling:touch}
+html.kb-open body .dock,html.kb-open body #dock,html.kb-open body #capsule,html.kb-open body .handoff{display:none!important}
+/* Dec 30 (row 122, his iPhone at 393): «لسه ما بدأتش · ١٦ ذكر» ran under «البدء من جديد»; on a phone the count takes
+   its own line and the two buttons go under it, also with large text. A last odd dua spans the row instead of standing
+   beside an empty half. */
+html body #v-adhkar .progress-row:not(.is-stuck) #adhProg{white-space:normal}
+@media(max-width:560px){html body #v-adhkar .progress-row:not(.is-stuck){grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"bar" "count" "acts"!important}
+html body #v-adhkar .progress-row:not(.is-stuck) .pr-acts{grid-area:acts;justify-content:flex-start}}
+html body .adh-more-grid>a:nth-child(odd):nth-last-child(2){grid-column:1/-1}
+/* Dec 30 (row 121, his iPhone in Chrome): an iPhone tab cannot hide the browser's own bars (only video can take the
+   whole screen there; installed from the home screen it opens without them). So the reader gives the page all it can:
+   a tap on an empty part puts the bars away and the page grows to the full height or width with thin margins; with
+   the bars shown, the empty bands above and below the frame go and the bars are a little slimmer. The page art and
+   its proportions are not changed. */
+html.read-focus:not(.mx-ui) #mxTop#mxTop,html.read-focus:not(.mx-ui) #mxBot#mxBot{display:none!important}
+html.read-focus #qReading#qReading .reading-layout{padding-top:6px!important;padding-bottom:6px!important}
+html.read-focus:not(.mx-ui) #qReading#qReading .reading-layout{padding-top:calc(env(safe-area-inset-top,0px) + 6px)!important;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 6px)!important}
+html.read-focus .mx-bot{padding-top:6px;gap:2px}
+html.read-focus .mx-tools button{min-height:48px;padding:2px}
+html.read-focus #qReading .mushaf-page{padding:0 4px!important}

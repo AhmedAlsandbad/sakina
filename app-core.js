@@ -3087,8 +3087,10 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
   document.addEventListener("sakina:mushafready", () => markRibbon());
   /* controls: shown on entering, then step back; one tap on an empty part toggles them */
   function showUI(v) {
-    ui = true; root.classList.add("mx-ui"); clearTimeout(uiT);
-    /* Mo: bottom options stay visible — no auto-hide. */
+    /* Mo: bottom options stay visible — no auto-hide. Dec 30 (row 121, his iPhone): they still stay on entering and
+       never hide by themselves, but a tap on an empty part of the page now puts them away so the page grows to the
+       whole screen, and the next tap brings them back. */
+    ui = v !== false; root.classList.toggle("mx-ui", ui); clearTimeout(uiT);
   }
   /* a tap on the very edge of the page turns it: left is next, right is the one before */
   pageHost.addEventListener("click", e => { if (!on || !bar.hidden || !e.detail || e.target.closest("button,a")) return; const w = innerWidth, x = e.clientX, k = Math.min(26, w * .06); if (x > k && x < w - k) return;
@@ -3105,7 +3107,8 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
     if (v) { if (qrEl.parentNode !== document.body) document.body.appendChild(qrEl);
       /* the bars/sheet were portalled to <body> earlier today; the flex column
          above only lays them out as children of the reader, so bring them in */
-      [top, bot, sheet, bar].forEach(el => { if (el && el.parentNode !== qrEl) qrEl.appendChild(el); }); }
+      [top, bot, sheet, bar].forEach(el => { if (el && el.parentNode !== qrEl) qrEl.appendChild(el); });
+      if (!store.get("mxTapTip", false)) { store.set("mxTapTip", true); setTimeout(() => toast("المس نص الصفحة يخفي الأدوات وتكبر الصفحة، ولمسة تانية ترجّعها"), 1400); } }
     else { [top, bot, sheet, bar].forEach(el => { if (el && el.parentNode === qrEl) document.body.appendChild(el); });
       if (qrHome && qrEl.parentNode === document.body) qrHome.insertBefore(qrEl, qrNext); }
     on = v; root.classList.toggle("read-focus", v); top.hidden = bot.hidden = !v; closeSheet(); closeBar();
@@ -3288,7 +3291,9 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
   bot.addEventListener("click", e => {
     const b = e.target.closest("[data-mx]"); if (!b) return;
     const k = b.dataset.mx; track("mushaf_tool", { tool: k });
-    if (k === "index") indexSheet("s"); else if (k === "ribbon") placeTool(); else if (k === "listen") listenPage(); else if (k === "look") lookSheet(); else if (k === "more") moreSheet();
+    if (k === "index") indexSheet("s"); else if (k === "ribbon") placeTool(); else if (k === "look") lookSheet(); else if (k === "more") moreSheet();
+    else if (k === "listen") { /* one listen control: pause what plays, else listen from this page */
+      const i = window.sakinaApp && sakinaApp.info(); if (i && i.item && i.playing) sakinaApp.pause(); else listenPage(); }
   });
   /* the ayah action bar (normal view and full screen) */
   function openBar(su, ay, shape) {
@@ -3368,7 +3373,13 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
   document.addEventListener("sakina:mushafpage", () => setTimeout(light, 400));
   /* a slim play/pause with the controls while something plays */
   const pp = document.createElement("button"); pp.type = "button"; pp.className = "mx-pp"; pp.hidden = true;
-  const ppPaint = () => { const i = window.sakinaApp && sakinaApp.info(); const has = !!(i && i.item); pp.hidden = !has; if (!has) return;
+  /* Dec 30 (row 121): the tool «استمع» is the one control; it reads «إيقاف» while something plays,
+     so the slim pill above the slider stays away and the page keeps that height */
+  const lt = bot.querySelector('[data-mx="listen"]'), PLAY = '<path d="M7 4.5v15l12-7.5z"/>', PAUSE = '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>';
+  const ltPaint = () => { if (!lt) return; const i = window.sakinaApp && sakinaApp.info(), has = !!(i && i.item), on = has && i.playing;
+    const sv = lt.querySelector("svg"), sp = lt.querySelector("span"); if (sv) sv.innerHTML = on ? PAUSE : PLAY; if (sp) sp.textContent = on ? "إيقاف" : "استمع";
+    lt.setAttribute("aria-pressed", on ? "true" : "false"); lt.setAttribute("aria-label", on ? "إيقاف مؤقت: " + (i.item.title || "") + (i.recName ? " · " + i.recName : "") : "استمع لهذه الصفحة"); };
+  const ppPaint = () => { ltPaint(); const i = window.sakinaApp && sakinaApp.info(); const has = !!(i && i.item); pp.hidden = true; if (!has) return;
     pp.setAttribute("aria-label", (i.playing ? "إيقاف مؤقت: " : "تشغيل: ") + (i.item.title || "") + (i.recName ? " · " + i.recName : ""));
     pp.innerHTML = (i.playing ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>' : '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>') + '<span>' + esc(i.item.title || "") + "</span>"; };
   pp.onclick = () => { const i = window.sakinaApp && sakinaApp.info(); if (!i || !i.item) return; if (i.playing) sakinaApp.pause(); else sakinaApp.resume(); setTimeout(ppPaint, 200); };
@@ -4091,7 +4102,7 @@ window.sakinaApp = {
 { let toolsOn = false;
   const loadTools = () => { if (toolsOn) return; toolsOn = true;
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=2c116ef8"; document.head.appendChild(l);
-    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=62a3d824"; t.async = true; document.head.appendChild(t); };
+    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=28f0976a"; t.async = true; document.head.appendChild(t); };
   const onHome = !location.hash || location.hash === "#radio";
   if (!onHome) loadTools();
   else { (window.requestIdleCallback || (f => setTimeout(f, 2500)))(loadTools, { timeout: 4000 });
