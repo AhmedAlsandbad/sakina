@@ -1100,12 +1100,15 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
     # render-blocked every adhkar page. The dua design now lives in seo.css
     # (inside seo.bundle.css), so adhkar pages load ui-part2 deferred; it only
     # polishes below-the-fold chrome there. Other pages keep it blocking.
+    # Dec 29 (row 105): sub-pages load seo-part2.css, ui-part2.css pruned to what sub-pages can show (~27KB gz in
+    # place of ~130KB, scripts/build_css.py); the English home carries the app's radio and keeps the whole file.
+    p2 = "/ui-part2.css" if page["path"] == "en" else "/seo-part2.css"
     if page["path"].startswith("adhkar"):
-        ui_part2 = ('<link rel="stylesheet" href="/ui-part2.css?v={{v:/ui-part2.css}}" '
+        ui_part2 = (f'<link rel="stylesheet" href="{p2}?v={{{{v:{p2}}}}}" '
                     'media="print" onload="this.media=\'all\'">\n'
-                    '<noscript><link rel="stylesheet" href="/ui-part2.css?v={{v:/ui-part2.css}}"></noscript>\n')
+                    f'<noscript><link rel="stylesheet" href="{p2}?v={{{{v:{p2}}}}}"></noscript>\n')
     else:
-        ui_part2 = '<link rel="stylesheet" href="/ui-part2.css?v={{v:/ui-part2.css}}">\n'
+        ui_part2 = f'<link rel="stylesheet" href="{p2}?v={{{{v:{p2}}}}}">\n'
     assets = fill(HEAD_ASSETS.replace("{preconnect}", preconnect).replace("{styles_extra}", styles_extra).replace("{ui_part2}", ui_part2).replace("{preloads}", preloads_for(page, en))).replace("{fonts}", fonts_inline()).replace("{lang_js}", LANG_JS)
     extra = "".join(fill(line) + "\n" for line in page["head_extra"])
     if scenery_of(page["path"]):

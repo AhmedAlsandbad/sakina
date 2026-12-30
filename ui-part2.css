@@ -5380,3 +5380,10 @@ main.seo>.cluster-links{margin-top:28px}
 main.seo>.cluster-links h2{font-size:1rem;margin:0 0 8px;text-align:start}
 main.seo>.cluster-links .links{display:flex;flex-wrap:wrap;gap:8px}
 main.seo>.cluster-links .links a{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border:1px solid var(--rule);border-radius:999px;background:var(--panel);color:var(--ink);font-size:.875rem;text-decoration:none!important}
+/* Dec 29 (live check): the live bars keep a clear 16px from the play button's ring */
+html body #sheet.sk2 #shWave{margin-bottom:16px!important}
+
+/* rows 118 and 119 (Dec 30, his screenshot): no photo, no arch. The arch keeps its place so nothing moves, and the scene
+   behind it shows the mosque in the middle, larger (ui-refresh.js paintSky); the timer line sits inside the timer sheet */
+html body #sheet.sk2:not([data-photo]) .sk-arch,html body #sheet.sk2[data-photo=""] .sk-arch{visibility:hidden;animation:none!important;box-shadow:none!important}
+html body #sheet.sk2 .sleep-quick .sleep-for{flex:1 0 100%;margin:4px 0 0;text-align:start;color:var(--pl-mute,var(--dim))}

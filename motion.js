@@ -18,20 +18,21 @@
   var SEL = [".view > section", ".view > .box", ".view .box", ".shelf li", ".rec-card", "#stations > *",
     ".rm-city-card", ".dhikr", ".adh-card", ".ruq-card", ".pt-card", ".qs-surah", "#ayahDay", ".sadaqa", "#fridayCard", "#whySakina .why-item", "body > footer"].join(",");
   var io = null, seen = new WeakSet();
-  function hold(el, i) {
-    if (seen.has(el) || el.closest(".scene,#sheet,.dock,.st-modal")) return;
-    seen.add(el);
-    var r = el.getBoundingClientRect();
-    if (r.top < innerHeight * 0.92 && r.bottom > 0) return; /* already on screen: leave it */
-    el.classList.add("mo-rise");
-    el.style.setProperty("--mo-d", ((i % 6) * 60) + "ms");
-    io.observe(el);
-  }
+  /* row 105 (Dec 29, slow first visit on his iPhone): every position is read first and every class written after,
+     in two passes, so the page is laid out once per scan instead of once per card (it cost ~1 s on a phone). */
   function scan(root) {
     if (!io || reduced()) return;
-    var list = (root || document).querySelectorAll(SEL), groups = new Map();
+    var list = (root || document).querySelectorAll(SEL), groups = new Map(), todo = [];
     Array.prototype.forEach.call(list, function (el) {
-      var p = el.parentNode, n = groups.get(p) || 0; groups.set(p, n + 1); hold(el, n);
+      var p = el.parentNode, n = groups.get(p) || 0; groups.set(p, n + 1);
+      if (seen.has(el) || el.closest(".scene,#sheet,.dock,.st-modal")) return;
+      seen.add(el); todo.push([el, n]);
+    });
+    if (!todo.length) return;
+    var h = innerHeight * 0.92, off = todo.map(function (t) { var r = t[0].getBoundingClientRect(); return !(r.top < h && r.bottom > 0); });
+    todo.forEach(function (t, k) {
+      if (!off[k]) return; /* already on screen: leave it */
+      t[0].classList.add("mo-rise"); t[0].style.setProperty("--mo-d", ((t[1] % 6) * 60) + "ms"); io.observe(t[0]);
     });
   }
   if ("IntersectionObserver" in window) {
