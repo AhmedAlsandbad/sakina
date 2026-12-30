@@ -3200,7 +3200,7 @@ html .scene .scene-art .sc-glow{pointer-events:none;transition:opacity 1.2s cubi
 #rmImsak .rm-imk-t th:first-child{width:34%}
 #rmImsak .rm-imk-t thead th{position:sticky;top:calc(66px + env(safe-area-inset-top,0px));z-index:2;padding:10px 4px 8px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:color-mix(in srgb,var(--panel) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:.75rem;font-weight:600;color:var(--dim);text-align:center;line-height:1.2}
 #rmImsak .rm-imk-t thead th:first-child{text-align:start;padding-inline-start:16px}
-#rmImsak .rm-imk-t thead th small{display:block;margin-top:2px;font-size:.6875rem;font-weight:400;opacity:.75}
+#rmImsak .rm-imk-t thead th small{display:block;margin-top:2px;font-size:.6875rem;font-weight:400;color:var(--dim)} /* row 126: full soft ink, was 75% (3.3:1 in Paper) */
 #rmImsak .rm-imk-t thead th.k{color:var(--ink)}
 #rmImsak .rm-imk-t tbody th,#rmImsak .rm-imk-t td{padding:10px 4px;border-top:1px solid color-mix(in srgb,var(--rule) 60%,transparent)}
 #rmImsak .rm-imk-t tbody tr:first-child th,#rmImsak .rm-imk-t tbody tr:first-child td{border-top:0}
@@ -5571,6 +5571,26 @@ html body .scene #hubDate .hd-sep{margin-inline:6px}
 /* the page is drawn through a filter at night, which lifts it over plain neighbours: the covers and numbers are lifted higher */
 #qReading .mushaf-art-host>.mx-cover{position:relative;z-index:1}#qReading .mushaf-art-host>.mx-nums{position:relative;z-index:2}
 html.mx-ui:has(.mx-pills>.mx-back:not([hidden])) .mx-recall{bottom:calc(var(--mx-bot) + 60px)}
+/* Row 129 (Dec 30): the sky's radio button while it connects: signal arcs close in on the dial's dot in place of the
+   spinner, the label slides when the state changes, and the button springs once when the sound arrives */
+html .scene #sceneListen.loading::before{content:none}
+html .scene #sceneListen.loading>svg{display:inline-block;opacity:1}
+html .scene #sceneListen svg .sl-a,html .scene #sceneListen svg .sl-dot{transform-box:fill-box;transform-origin:center}
+html .scene #sceneListen #sceneListenTx{display:inline-block}
+@keyframes slArcL{0%{transform:translateX(-2.6px);opacity:.2}55%{opacity:1}100%{transform:translateX(1.4px);opacity:.15}}
+@keyframes slArcR{0%{transform:translateX(2.6px);opacity:.2}55%{opacity:1}100%{transform:translateX(-1.4px);opacity:.15}}
+@keyframes slDot{0%,100%{transform:scale(1)}50%{transform:scale(.78)}}
+@keyframes slTx{from{transform:translateY(55%);opacity:0}to{transform:none;opacity:1}}
+@keyframes slSpring{0%{transform:scale(.94)}45%{transform:scale(1.05)}72%{transform:scale(.99)}100%{transform:none}}
+@keyframes slRing{0%{box-shadow:0 0 0 0 rgba(246,216,150,.6),0 8px 22px -8px rgba(0,0,0,.4)}100%{box-shadow:0 0 0 14px rgba(246,216,150,0),0 8px 22px -8px rgba(0,0,0,.4)}}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) .scene #sceneListen[data-conn="loading"] .sl-l{animation:slArcL 1.1s cubic-bezier(.45,0,.55,1) infinite}
+  html:not([data-motion="reduce"]) .scene #sceneListen[data-conn="loading"] .sl-r{animation:slArcR 1.1s cubic-bezier(.45,0,.55,1) infinite}
+  html:not([data-motion="reduce"]) .scene #sceneListen[data-conn="loading"] .sl-2{animation-delay:.2s}
+  html:not([data-motion="reduce"]) .scene #sceneListen[data-conn="loading"] .sl-dot{animation:slDot 1.1s ease-in-out infinite}
+  html:not([data-motion="reduce"]) .scene #sceneListen .sl-in{animation:slTx .32s cubic-bezier(.2,.9,.3,1)}
+  html:not([data-motion="reduce"]) .scene #sceneListen.sl-snap{animation:slSpring .6s cubic-bezier(.3,1.5,.5,1),slRing .75s ease-out}
+}
 /* Row 126 (Dec 30): colours that hold in Paper and Night on every page (design audit findings 9, 12 and 13).
    Play and the main action of a card are gold everywhere, green is kept for "done". Fields, lists and the browser's own
    controls take the site's colours, and the hint text in a field is the site's soft ink, not the browser's grey.
@@ -5597,3 +5617,8 @@ html[data-theme="light"] body footer .credit .by{color:var(--ink)}
 /* Keyboard focus shows on any ground, also on the sky in Paper: a gold ring with a thin band of the page colour
    inside it, so the ring is seen on the night sky and on paper alike (was 1.1 to 2.6:1 on the sky). */
 html body :focus-visible:not(input):not(textarea):not(select){outline-width:2px;outline-style:solid;outline-offset:2px;box-shadow:0 0 0 2px var(--night)}
+/* Row 136 (his Dec 30 note «الخط في بتقي علي الصلاه»): the whole time-left line in one face. The prayer stays in gold
+   Aref Ruqaa as the headline; «بعد» and the time left now take the same Ruqaa, cream, a step smaller, Arabic digits */
+html:not([lang="en"]) body .scene #scNextTx .in,html:not([lang="en"]) body .scene #scNextTx .left{font-family:"Aref Ruqaa",var(--f-body)!important;font-weight:700!important;font-size:clamp(1.1875rem,5.4vw,1.375rem)!important;line-height:1.15;letter-spacing:0;font-variant-numeric:normal}
+html:not([lang="en"]) body .scene #scNextTx .in{color:rgba(255,248,236,.86)!important}
+html:not([lang="en"]) body .scene #scNextTx .left{color:#fff8ec}

@@ -289,3 +289,16 @@ html:root.wp-reciters main.seo .reciter-directory>p:last-child{margin-top:12px!i
 /* the strip above the duas, inside the arch: the count and the filter on one row, the line of progress under them */
 .wr-dua main.seo .adhkar-progress{margin-bottom:26px!important}
 @media(max-width:480px){.wr-dua main.seo .adhkar-progress:not(.is-stuck){flex-wrap:wrap;justify-content:space-between;row-gap:4px;padding-inline:18px 10px!important;border-radius:24px}.wr-dua main.seo .adhkar-progress:not(.is-stuck) .bar{order:3;flex:1 0 100%;margin-bottom:4px}}
+/* Row 126 (Dec 30): the words over the section scenes read on every sky, by day and by night, in Paper and Night.
+   Over an arch the path line sits on a small band of the page colour, so the tip of the arch passes behind it and never
+   through the words; on the open skies the title gets a closer shade and the line under it a thin glass band
+   (as text over pictures does on Apple's own screens), so the picture itself stays as drawn. */
+html:root:is(.wr-adhkar,.wr-morning,.wr-evening,.wr-sleep) main.seo .crumbs{position:relative;z-index:3;width:fit-content;max-width:100%;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--night) 90%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html:root:is(.wr-listen,.wr-ruqyah,.wr-adhkar,.wr-morning,.wr-evening,.wr-sleep) main.seo .seo-head h1{text-shadow:0 0 2px rgba(8,12,28,.55),0 1px 4px rgba(8,12,28,.6),0 2px 22px rgba(8,12,28,.6)!important}
+html:root:is(.wr-listen,.wr-ruqyah) main.seo .seo-head>p{width:fit-content;max-width:100%;margin-inline:auto;padding:6px 14px;border-radius:16px;background:rgba(8,12,28,.34);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html:root:is(.wr-listen,.wr-ruqyah) main.seo .crumbs{width:fit-content;max-width:100%;padding:4px 12px;border-radius:999px;background:rgba(8,12,28,.26);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html:root:is(.wr-adhkar,.wr-morning,.wr-evening,.wr-sleep) main.seo .seo-head>p{color:color-mix(in srgb,var(--ink) 78%,var(--dim))!important}
+html:root:is(.wr-listen,.wr-ruqyah) main.seo .seo-share-ic{background:rgba(8,12,28,.3)!important;border-color:rgba(255,248,236,.3)!important;color:#fff6e4!important}
+/* home's adhkar room on phones: the window sits 12px lower so its tip stays clear of the header buttons; the title and the
+   card under the sill move with it */
+@media(max-width:899px){:root:is(.wr-adhkar,.wr-morning,.wr-evening,.wr-sleep):not(:has(main.seo)){--hero:364px}html:root.wr-adhkar body #v-adhkar #adhTitle{top:108px}}
