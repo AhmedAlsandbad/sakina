@@ -305,3 +305,11 @@ def part_themes(pw, names="reciters,ramadan,wird,quiz", w="390"):
             p = page(b, th, m, int(w), 844); p.goto(A + U[n], wait_until="load"); settle(p); p.wait_for_timeout(700); print("##", n, th, *["\n   " + x for x in p.evaluate(J)], flush=True)
             p.evaluate("(async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=700){scrollTo({top:y,behavior:'instant'});await new Promise(r=>setTimeout(r,50))}scrollTo({top:0,behavior:'instant'})})()"); p.wait_for_timeout(500); p.screenshot(path=f"{O}/site-th-{n}-{th}.jpg", type="jpeg", quality=60, full_page=True); p.context.close()
     b.close()
+
+def part_probe(pw, url, sel, w="390"):
+    """box, spacing and matching rules of an element and its children, new against today's"""
+    B = serve(OLD); b = pw.chromium.launch()
+    J = """s=>{const T=document.querySelector(s);if(!T)return ['none'];const o=[];for(const e of [T,...T.children]){const c=getComputedStyle(e),r=e.getBoundingClientRect(),m=[];for(const h of document.styleSheets){let R;try{R=h.cssRules}catch(_){continue}const walk=L=>{for(const x of L){if(x.cssRules&&x.conditionText!==undefined){if(!x.media||matchMedia(x.conditionText).matches)walk(x.cssRules)}else if(x.selectorText){try{if(e.matches(x.selectorText)&&/height|padding|margin|flex|align|line|grid|display|width|gap/.test(x.cssText))m.push(x.cssText.slice(0,230))}catch(_){}}}};walk(R)}o.push(e.tagName+'.'+e.className+' '+[r.left,r.top,r.width,r.height].map(Math.round)+' disp '+c.display+' ai '+c.alignItems+' lh '+c.lineHeight+' mb '+c.margin+' pad '+c.padding+' minh '+c.minHeight+'\\n    '+m.join('\\n    '))}return o}"""
+    for n, base in (("new", A), ("main", B)):
+        p = page(b, "light", 600, int(w), 844); p.goto(base + url, wait_until="load"); settle(p); p.wait_for_timeout(900); print("##", n, *["\n" + x for x in p.evaluate(J, sel)], flush=True); p.context.close()
+    b.close()
