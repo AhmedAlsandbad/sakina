@@ -136,13 +136,13 @@ def part_tabs(pw, eng="chromium"):
     q = page(b, "light", 600); q.goto(B + "/", wait_until="load"); settle(q)
     for t in ("quran", "ruqyah", "adhkar"):
         try:
-            for z in (p, q): z.evaluate("t=>{location.hash='#'+t}", t); z.wait_for_timeout(2500)
+            for z in (p, q): z.evaluate("t=>{location.hash='#'+t}", t); z.wait_for_timeout(3500)
             a, c = q.evaluate(W, "#v-" + t), ev(W, "#v-" + t); ok(t + " same words", a == c, [(x, y) for x, y in zip(a.split("|"), c.split("|")) if x != y][:4], len(a), len(c))
             ok(t + " scene", ev("!!document.querySelector('.wroom:not([hidden]) svg')")); ok(t + " no sideways scroll", ev("document.documentElement.scrollWidth<=innerWidth")); cov = ev(COV, "#v-" + t); cv0 = q.evaluate(COV, "#v-" + t); ok(t + " nothing covered", len(cov) <= len(cv0), cov[:6]); ev("scrollTo({top:0,behavior:'instant'})")
             if t == "quran":
                 i = p.locator("#v-quran input[type=search]:visible").first; i.fill("الحصري"); p.wait_for_timeout(1500); ok("quran search", ev("document.querySelector('#v-quran').innerText.includes('الحصري')")); i.fill(""); p.wait_for_timeout(700)
                 p.locator("#v-quran .seg button").nth(1).click(); p.wait_for_timeout(2500); ok("quran reading opens", p.is_visible("#qReading")); p.screenshot(path=f"{O}/site-tabs-{eng}-reading.jpg", type="jpeg", quality=80); p.locator("#v-quran .seg button").nth(0).click(); p.wait_for_timeout(900)
-                r = p.locator("#recList button:visible,#recList a:visible,#recList [role=button]:visible").first; r.scroll_into_view_if_needed(); r.click(); p.wait_for_timeout(2500); ok("a reciter opens", p.is_visible("#qReciter")); p.screenshot(path=f"{O}/site-tabs-{eng}-reciter.jpg", type="jpeg", quality=80); p.click("#qBack"); p.wait_for_timeout(700)
+                p.wait_for_timeout(1500); r = p.locator("#v-quran .rec-open:visible").first; r.scroll_into_view_if_needed(); r.click(); p.wait_for_timeout(2500); ok("a reciter opens", p.is_visible("#qReciter")); p.screenshot(path=f"{O}/site-tabs-{eng}-reciter.jpg", type="jpeg", quality=80); p.click("#qBack"); p.wait_for_timeout(700)
             if t == "ruqyah":
                 p.locator("#v-ruqyah .seg button").nth(1).click(); p.wait_for_timeout(1500); ok("ruqyah text", len(ev("document.querySelector('#r-text').innerText")) > 400); p.screenshot(path=f"{O}/site-tabs-{eng}-rtext.jpg", type="jpeg", quality=80); p.locator("#v-ruqyah .seg button").nth(0).click(); p.wait_for_timeout(500); p.click("#rPlay"); p.wait_for_timeout(2500); ok("ruqyah plays", ev("[...document.querySelectorAll('audio')].some(a=>a.src||a.currentSrc)||!!document.querySelector('.player:not([hidden])')")); p.screenshot(path=f"{O}/site-tabs-{eng}-rplay.jpg", type="jpeg", quality=80)
             if t == "adhkar":
