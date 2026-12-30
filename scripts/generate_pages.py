@@ -96,7 +96,20 @@ FONTS_BLOCK_RE = re.compile(
 
 
 # Pages with their own picture behind them (scenery.js), and the picture's name there
-SCENERY = {"reciters": "reciters", "ramadan": "ramadan", "weekly-wird": "khatma", "memorization-quiz": "quiz"}
+SCENERY = {"reciters": "reciters", "ramadan": "ramadan", "weekly-wird": "khatma", "memorization-quiz": "quiz",
+           "quran": "listen", "adhkar": "adhkar", "adhkar/morning": "morning", "adhkar/evening": "evening", "adhkar/sleep": "sleep",
+           "ruqyah": "ruqyah", "tasbih": "adhkar"}
+# every dua page of the Arabic site stands in the mihrab; pages that hold several texts show them one at a time (dhikr-deck.js)
+
+
+def scenery_of(path):
+    if path in SCENERY:
+        return SCENERY[path]
+    if path == "adhkar/after-prayer":
+        return "adhkar"
+    return "dua" if path.startswith("adhkar/") else None
+
+
 
 
 def scenery_inline(name: str) -> str:
@@ -1037,7 +1050,7 @@ def preloads_for(page: dict, en: bool) -> str:
     else:
         files = ["readex-pro-400-arabic.woff2", "reem-kufi-600-arabic.woff2",
                  "amiri-700-arabic.woff2"]
-    if not en and page["path"] in SCENERY and "amiri-700-arabic.woff2" in files:
+    if not en and scenery_of(page["path"]) and "amiri-700-arabic.woff2" in files:
         files = ["aref-ruqaa-700-arabic-subset.woff2"] + files[:-1]  # the title over the picture is in Aref Ruqaa: half the size of the font it replaces
     return "".join(link(f) for f in files)
 
@@ -1058,7 +1071,7 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
         ('<html lang="en" dir="ltr"' if en else '<html lang="ar" dir="rtl"')
         + (f' class="{html_cls}">' if (html_cls := " ".join(filter(None, [
             "rm-page" if page["path"] in ("ramadan", "en/ramadan") else "",
-            "wp-" + SCENERY[page["path"]] if page["path"] in SCENERY else ""]))) else ">"),
+            ("wp-" if scenery_of(page["path"]) in ("reciters", "ramadan", "khatma", "quiz") else "wroom-on wr-") + scenery_of(page["path"]) if scenery_of(page["path"]) else ""]))) else ">"),
         "<head>",
         '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
@@ -1132,13 +1145,15 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
         ui_part2 = f'<link rel="stylesheet" href="{p2}?v={{{{v:{p2}}}}}">\n'
     assets = fill(HEAD_ASSETS.replace("{preconnect}", preconnect).replace("{styles_extra}", styles_extra).replace("{ui_part2}", ui_part2).replace("{preloads}", preloads_for(page, en))).replace("{fonts}", fonts_inline()).replace("{lang_js}", LANG_JS)
     extra = "".join(fill(line) + "\n" for line in page["head_extra"])
-    if page["path"] in SCENERY:
+    if scenery_of(page["path"]):
         # the words are placed by scenery-page.css (only this page's rules, inlined); the picture's own styles and drawing come after the page has loaded
-        extra += fill(scenery_inline(SCENERY[page["path"]]) +
+        extra += fill(scenery_inline(scenery_of(page["path"])) +
                       '<script>(function(d){var r=d.documentElement,s=function(){r.classList.toggle("wscr",scrollY>24)};addEventListener("scroll",s,{passive:true});'
                       'addEventListener("load",function(){s();var c=navigator.connection;if(c&&c.saveData)return;var l=d.createElement("link"),j=d.createElement("script");'
-                      'j.src="/scenery.js?v={{v:/scenery.js}}";j.dataset.page="'+SCENERY[page["path"]]+'";l.rel="stylesheet";l.href="/scenery.css?v={{v:/scenery.css}}";'
+                      'j.src="/scenery.js?v={{v:/scenery.js}}";j.dataset.page="'+scenery_of(page["path"])+'";l.rel="stylesheet";l.href="/scenery.css?v={{v:/scenery.css}}";'
                       'l.onload=function(){d.body.appendChild(j)};d.head.appendChild(l)})})(document)</script>\n')
+        if page["path"].startswith("adhkar/"):
+            extra += fill('<script src="/dhikr-deck.js?v={{v:/dhikr-deck.js}}" defer></script>\n')
     header = add_switch(mark_current(fill(shell["headers"][page["shell"]["header"]]), page["path"]), switch)
     footer = fill(shell["footers"][page["shell"]["footer"]])
     dock_html = shell["dock_en"] if en else shell["dock"]
