@@ -10,7 +10,7 @@ const BASE = args.base, THEME = args.theme, OUT = args.out;
 const PAGES = fs.readFileSync(args.pages, 'utf8').split('\n').map(s => s.trim()).filter(s => s && !s.startsWith('#'));
 const VIEWPORTS = (args.vp || 'm,d').split(',').map(k => k === 'm' ? { k, width: 390, height: 844, mobile: true } : { k, width: 1280, height: 800, mobile: false });
 const MAX_SLICES = +(args.slices || 6);
-fs.mkdirSync(path.join(OUT, 'shots'), { recursive: true });
+fs.mkdirSync(path.join(OUT, 'shots'), { recursive: true }); fs.mkdirSync(path.join(OUT, 'crops'), { recursive: true });
 
 const lum = ([r, g, b]) => { const f = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
 const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
@@ -68,7 +68,9 @@ function collect() {
     if (tag === 'svg') {
       const r = el.getBoundingClientRect();
       if (r.width >= 10 && r.width <= 64 && r.height >= 10 && r.height <= 64 && inVp(r) && hitOk(el.parentElement || el, r)) {
-        const shape = el.querySelector('path,circle,rect,line,polyline,polygon,ellipse') || el;
+        const shapes = [...el.querySelectorAll('path,circle,rect,line,polyline,polygon,ellipse')];
+        const solid = s => { const c = getComputedStyle(s); return +c.opacity >= 0.5 && (c.stroke !== 'none' && parseFloat(c.strokeWidth) > 0 && +c.strokeOpacity >= 0.5 || c.fill !== 'none' && +c.fillOpacity >= 0.5) && !s.getAttribute('opacity'); };
+        const shape = shapes.find(solid) || shapes[0] || el;
         const sc = getComputedStyle(shape);
         let c = sc.stroke !== 'none' && parseFloat(sc.strokeWidth) > 0 ? sc.stroke : sc.fill;
         if (/url\(/.test(c)) c = cs.color;
@@ -131,14 +133,24 @@ function score(it, at) {
   return it;
 }
 
+const CROPS = new Set(); let cropN = 0;
+function saveCrop(png, r, name) {
+  const pad = 24, x = Math.max(0, Math.floor(r[0] - pad)), y = Math.max(0, Math.floor(r[1] - pad));
+  const w = Math.min(png.width - x, Math.ceil(r[2] + pad * 2)), h = Math.min(png.height - y, Math.ceil(r[3] + pad * 2));
+  if (w < 4 || h < 4) return;
+  const out = new PNG({ width: w, height: h }); PNG.bitblt(png, out, x, y, w, h, 0, 0);
+  fs.writeFileSync(path.join(OUT, 'crops', name), PNG.sync.write(out));
+}
 async function measureSlice(page, label, results) {
   const snap = await page.evaluate(collect);
+  const png0 = PNG.sync.read(await page.screenshot({ type: 'png' }));
   await page.addStyleTag({ content: HIDE }).then(h => h.evaluate(n => n.id = 'ca-hide'));
   await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
   const png = PNG.sync.read(await page.screenshot({ type: 'png' }));
   await page.evaluate(() => { document.getElementById('ca-hide')?.remove(); document.querySelectorAll('[data-ca-ic],[data-ca-pic]').forEach(e => { e.removeAttribute('data-ca-ic'); e.removeAttribute('data-ca-pic'); }); });
   const at = sampler(png);
-  for (const it of snap.items) { const s = score(it, at); if (s) { s.at = label; results.push(s); } }
+  for (const it of snap.items) { const s = score(it, at); if (s) { s.at = label; results.push(s);
+    if (s.fail && !/logo-wm/.test(s.key)) { const ck = label.split(' ')[0] + '|' + label.split(' ')[2] + '|' + s.key; if (!CROPS.has(ck) && cropN < 400) { CROPS.add(ck); cropN++; s.crop = `c${cropN}.png`; const rr = s.ring || s.rects[0]; saveCrop(png0, [rr[0], rr[1], Math.min(rr[2], 700), Math.min(rr[3], 300)], s.crop); } } } }
   return snap;
 }
 
