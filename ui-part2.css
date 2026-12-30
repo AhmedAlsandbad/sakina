@@ -2838,7 +2838,7 @@ main.seo .sp-btn{background:#1f6b4a!important;color:#fff!important;box-shadow:0 
 /* Dec 25 site pass 2 (adhkar, ruqyah, links into the app). One main action per card in calm green;
    secondary actions are small outline circles with their name kept for screen readers. */
 main.seo .dhikr-tap .count-btn{background:#1f6b4a!important;color:#fff!important;border:0!important;box-shadow:0 1px 2px rgba(0,0,0,.18)!important}
-:root:not([data-theme="light"]) main.seo .dhikr-tap .count-btn{background:#2f8a62!important}
+:root:not([data-theme="light"]) main.seo .dhikr-tap .count-btn{background:#2b8159!important}
 @media (prefers-color-scheme:light){:root:not([data-theme]) main.seo .dhikr-tap .count-btn{background:#1f6b4a!important}}
 main.seo .dhikr-tap .fav-btn,main.seo .dhikr-share-btn{width:44px!important;min-width:44px;height:44px!important;min-height:44px!important;padding:0!important;border-radius:999px!important;display:inline-grid!important;place-items:center;background:transparent!important;border:1px solid var(--rule)!important;color:var(--dim)!important;box-shadow:none!important}
 main.seo .dhikr-share-btn>span{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
