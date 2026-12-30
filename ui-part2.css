@@ -4570,7 +4570,7 @@ html body #v-quran .rec-cell>.rec-card>small{margin-top:2px!important}
    station keep a readable line length. */
 @media (max-width:379px){html body #onAir{flex-wrap:wrap}html body #onAir .oa-copy{flex:1 1 0;min-width:0}html body #onAir .oa-go{flex:1 0 100%;order:9}}
 html body #onAir .oa-till{white-space:nowrap}
-html.read-focus #v-quran>*:not(#qReading),html.read-focus #qReading>*:not(.reading-layout):not(#mxTop):not(#mxBot):not(#mxSheet):not(#ayahBar){display:none!important}
+html.read-focus #v-quran>*:not(#qReading),html.read-focus #qReading>*:not(.reading-layout):not(#mxTop):not(#mxBot):not(#mxSheet):not(#ayahBar):not(.mx-recall){display:none!important}
 /* ===== Mushaf full screen and ayah bar (Dec 26, his ask: a professional mushaf with its options inside) ===== */
 html.read-focus #qReading{position:fixed!important;inset:0!important;z-index:70;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
   background:var(--rp-bg)!important;padding:calc(env(safe-area-inset-top,0px) + 6px) 0 calc(env(safe-area-inset-bottom,0px) + 6px)!important;margin:0!important}
@@ -5560,7 +5560,7 @@ html.read-focus.mx-recalling:not(.mx-ui) #qReading#qReading .reading-layout{padd
 #qReading#qReading .mushaf-art-host>p,#qReading#qReading .mushaf-art-host>[data-page-near]{color:var(--ink)!important}#qReading .mushaf-art-host>p{line-height:1.8;padding-inline:12px;text-align:center}
 /* messages in full screen take one line where they can, and stand above the way back */
 html.read-focus .toast{width:max-content;max-width:calc(100% - 32px)}html.read-focus.mx-ui:has(.mx-pills>.mx-back:not([hidden])) .toast{bottom:calc(var(--mx-bot,110px) + 64px)}
-html.read-focus #qReading#qReading>.mx-recall:not([hidden]){display:flex!important}#qReading .ayahPolygon:focus{outline:none}
+#qReading .ayahPolygon:focus{outline:none}
 /* Row 128 (his Dec 30 iPhone screenshot): in «العصر بعد ١٩ دقيقة» the «بعد» was thin and faded in another weight, so the line
    read as three pieces. It now takes the time's own face, weight and size, a touch softer in colour, on the same baseline */
 html body .scene #scNextTx .in{font-family:var(--f-body)!important;font-size:clamp(1.0625rem,4.6vw,1.25rem)!important;font-weight:600!important;color:rgba(255,248,236,.9)!important;letter-spacing:0}
