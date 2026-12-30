@@ -5397,3 +5397,10 @@ html.read-focus #qReading .mushaf-page>.mx-back{display:none!important}
 .mx-pills .mx-pp{min-height:44px;min-width:0;flex:0 1 auto}.mx-pills .mx-back{flex:none;max-width:100%}.mx-back span{max-width:none!important}
 html.read-focus #readingVerses{transition:transform .32s cubic-bezier(.2,.8,.2,1)}
 @media (prefers-reduced-motion:reduce){html.read-focus #readingVerses{transition:none}}
+/* Dec 29 (live check): the live bars keep a clear 16px from the play button's ring */
+html body #sheet.sk2 #shWave{margin-bottom:16px!important}
+
+/* rows 118 and 119 (Dec 30, his screenshot): no photo, no arch. The arch keeps its place so nothing moves, and the scene
+   behind it shows the mosque in the middle, larger (ui-refresh.js paintSky); the timer line sits inside the timer sheet */
+html body #sheet.sk2:not([data-photo]) .sk-arch,html body #sheet.sk2[data-photo=""] .sk-arch{visibility:hidden;animation:none!important;box-shadow:none!important}
+html body #sheet.sk2 .sleep-quick .sleep-for{flex:1 0 100%;margin:4px 0 0;text-align:start;color:var(--pl-mute,var(--dim))}

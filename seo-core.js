@@ -6,6 +6,20 @@
   /* iPhone Safari only shows :active press styles when the page has a touch listener. */
   document.addEventListener("touchstart", () => {}, { passive: true });
   const SITE_NAME = L("سكينة قرآن", "Sakina Quran");
+  /* rows 118 and 119 (Dec 30): the lock screen shows the home scene for this hour, never the bare logo. Same nine
+     pictures as the app (scripts/build_lock_art.py); a page with a reciter photo shows that photo in the arch. */
+  window.sakinaLockArt = withPhoto => {
+    let a = 400, b = 1070;
+    try { const w = JSON.parse(localStorage.getItem("sakina:dayWindow")); if (w && w.a > 0 && w.b > w.a) { a = w.a; b = w.b; } } catch (e) {}
+    const d = new Date(), n = d.getHours() * 60 + d.getMinutes(), F = a - 80, I = b + 80;
+    const keys = [[F - 15, "night"], [F + 20, "fajr"], [a, "rise"], [a + 75, "morn"], [(a + b) / 2, "noon"], [b - 150, "asr"], [b - 25, "gold"], [b, "magh"], [b + (I - b) / 2, "dusk"], [I, "night"], [F - 15 + 1440, "night"]];
+    let ph = "night", best = 1e9; keys.forEach(k => { const dd = Math.abs(n - k[0]); if (dd < best) { best = dd; ph = k[1]; } });
+    const img = withPhoto ? document.querySelector('img[src*="/reciters/photos/"]') : null;
+    const slug = img && (img.getAttribute("src").match(/\/reciters\/photos\/([a-z0-9-]+)\./) || [])[1];
+    const night = /night|dusk/.test(ph);
+    return [{ src: location.origin + "/reciters/lock/" + (slug ? slug + "-" + (night ? "night" : "day") : "scene-" + ph) + ".jpg", sizes: "512x512", type: "image/jpeg" },
+      { src: location.origin + "/icon-512.png", sizes: "512x512", type: "image/png" }];
+  };
   const AR = "٠١٢٣٤٥٦٧٨٩", ard = s => EN ? String(s) : String(s).replace(/\d/g, d => AR[d]);
   // Same localStorage cache as app-core.js getJSON ("sakina:" + key -> {t, d}), so subpages and the app share it.
   const cachedJSON = (url, key, maxAgeH) => {
@@ -142,7 +156,7 @@
       }
       set("loading"); a.play().catch(() => retry());
       if (window.sakinaAudioAttempt) window.sakinaAudioAttempt(a, { content_type: live ? "radio" : "reciter_surah", item_name: title });
-      if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title, artist: SITE_NAME, artwork: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
+      if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title, artist: SITE_NAME, artwork: window.sakinaLockArt(!live) }); } catch (e) {}
     });
 
     /* On an individual reciter/surah page, use the provider's actual surah list.
@@ -205,7 +219,7 @@
           next.textContent = NEXT; retries = 0; want = true;
           if (current && current !== a) { if (current.__skStop) current.__skStop(); else current.pause(); } current = a;
           a.pause(); a.src = src; a.load(); update(); set("loading");
-          if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title, artist: reciterName, artwork: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
+          if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title, artist: reciterName, artwork: window.sakinaLockArt(true) }); } catch (e) {}
           a.play().catch(() => retry());
         } finally { advancing = false; }
       }
@@ -590,7 +604,7 @@
     document.body.appendChild(bar);
     requestAnimationFrame(() => bar.classList.add("in"));
     paint("idle");
-    if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title: h.title || SITE_NAME, artist: SITE_NAME, artwork: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
+    if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title: h.title || SITE_NAME, artist: SITE_NAME, artwork: window.sakinaLockArt() }); } catch (e) {}
     go().catch(() => paint("idle"));
   })();
 
@@ -1098,7 +1112,7 @@
   })();
 
   /* Listening inside the text + reading mode (Dec 24, his PDF). */
-  if (document.querySelector(".surah-page")) { const t = document.createElement("script"); t.src = "/surah-listen.js?v=eafa04a5"; t.async = true; document.head.appendChild(t); }
+  if (document.querySelector(".surah-page")) { const t = document.createElement("script"); t.src = "/surah-listen.js?v=5f3ba91b"; t.async = true; document.head.appendChild(t); }
 
   /* Font size for the surah text: A− / A+ in five steps, remembered on the
      device (sakina:surahScale) for every surah page. */

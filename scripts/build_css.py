@@ -148,7 +148,7 @@ SEO_SAFELIST_CLASSES = {"playing", "on", "show", "open", "active", "live", "next
 _IDENT = r"-?[_a-zA-Z][\w-]*"
 
 
-def _corpus() -> dict[str, set[str]]:
+def _corpus(js_names=None, strip_en_radio: bool = True, skip_pages=(), drop_ids=(), loose: bool = False) -> dict[str, set[str]]:
     classes: set[str] = set()
     ids: set[str] = set()
     tags: set[str] = set()
@@ -165,7 +165,11 @@ def _corpus() -> dict[str, set[str]]:
             continue  # home page DOM is not part of the sub-page corpus
         if page.name.startswith("google") and len(rel.parts) == 1:
             continue  # Search Console verification file, not a page
-        text = EN_RADIO_RE.sub(" ", page.read_text(encoding="utf-8", errors="ignore"))
+        if str(rel) in skip_pages:
+            continue
+        text = page.read_text(encoding="utf-8", errors="ignore")
+        if strip_en_radio:
+            text = EN_RADIO_RE.sub(" ", text)
         for m in re.finditer(r'class\s*=\s*"([^"]*)"|class\s*=\s*\'([^\']*)\'', text):
             add_class_attr(m.group(1) or m.group(2) or "")
         ids.update(re.findall(r'id\s*=\s*"([\w-]+)"', text))
@@ -173,11 +177,17 @@ def _corpus() -> dict[str, set[str]]:
             tags.add(tag.group(1).lower())
             attrs.update(a.lower() for a in re.findall(r"\s([a-zA-Z][\w-]*)(?:\s*=|\s|/?>)", tag.group(2)))
 
-    for name in SEO_RUNTIME_JS:
+    for name in (js_names or SEO_RUNTIME_JS):
         path = ROOT / name
         if not path.is_file():
             continue
         text = path.read_text(encoding="utf-8", errors="ignore")
+        if loose:
+            # every word inside a JS string can be a class handed to a helper (svg("sun", "ph-sun")), so keep them all
+            for m in re.finditer(r'"((?:[^"\\\n]|\\.){1,400})"|\'((?:[^\'\\\n]|\\.){1,400})\'|`([^`]{1,600})`', text):
+                for tok in re.findall(r"[A-Za-z_][\w-]*", next(g for g in m.groups() if g is not None)):
+                    if re.fullmatch(_IDENT, tok):
+                        classes.add(tok)
         for m in re.finditer(r'class\s*=\s*"([^"]*)"|class\s*=\s*\'([^\']*)\'|class\s*=\s*`([^`]*)`', text):
             add_class_attr(next(g for g in m.groups() if g is not None))
         for m in re.finditer(r'className\s*(?:=[^=;]*?)?=\s*"([^"]*)"|className\s*\+=\s*"([^"]*)"'
@@ -201,6 +211,7 @@ def _corpus() -> dict[str, set[str]]:
             classes.update(re.findall(r"\.(" + _IDENT + r")", sel))
             ids.update(re.findall(r"#([\w-]+)", sel))
             attrs.update(a.lower() for a in re.findall(r"\[([\w-]+)", sel))
+    ids.difference_update(drop_ids)
     tags.update({"html", "body", "head"})
     attrs.update({"class", "id", "hidden", "open", "checked", "disabled", "href", "src",
                   "type", "role", "dir", "lang", "data-theme", "data-motion"})
@@ -337,10 +348,10 @@ def _selector_can_match(selector: str, corpus: dict[str, set[str]]) -> bool:
     return True
 
 
-def seo_bundle_text() -> str:
-    corpus = _corpus()
+def seo_bundle_text(sources=None, js_names=None, strip_en_radio: bool = True, skip_pages=(), drop_ids=(), loose: bool = False) -> str:
+    corpus = _corpus(js_names, strip_en_radio, skip_pages, drop_ids, loose)
     used_animations: set[str] = set()
-    for name in SEO_RUNTIME_JS:
+    for name in (js_names or SEO_RUNTIME_JS):
         path = ROOT / name
         if path.is_file():
             used_animations.update(re.findall(r"animation(?:-name)?\s*:\s*([\w-]+)",
@@ -373,7 +384,7 @@ def seo_bundle_text() -> str:
         return out
 
     kept: list[tuple[str, str]] = []
-    for name in SEO_SOURCES:
+    for name in (sources or SEO_SOURCES):
         kept.extend(prune((ROOT / name).read_text(encoding="utf-8")))
     parts = []
     for kind, text in kept:
@@ -390,6 +401,24 @@ def seo_bundle_text() -> str:
                 continue
         parts.append(text)
     return minify_css("\n".join(parts))
+
+
+# ---------------------------------------------------------------------------
+# seo-part2.css (row 105, Dec 29: pages open slowly on his iPhone): ui-part2.css is ~580KB raw / ~130KB gz and
+# render-blocked every sub-page, about 0.6 s of the first paint on a phone. Sub-pages now load this copy of it,
+# pruned with the same rules as seo.bundle.css against the sub-page corpus plus every script a sub-page can load
+# in the same place in the cascade. The Arabic and English home pages keep the whole file. The app's view ids
+# (#sheet, #v-radio, ...) appear on sub-pages only as presence checks in shared scripts, so they are left out.
+SEO_PART2 = "seo-part2.css"
+SEO_PART2_JS = SEO_RUNTIME_JS + ["appearance.js", "surah-listen.js", "verse-card.js", "share-card.js", "wird.js", "tasbih.js",
+                                 "quiz.js", "progress.js", "mushaf.js", "mushaf-data.js", "season.js", "en-search.js",
+                                 "data/schedules.js", "offline-audio.js", "en-stations.js"]
+SEO_PART2_SKIP = ("en/index.html", "sakina-v2.html")
+SEO_PART2_DROP_IDS = ("sheet", "v-radio", "v-prayer", "v-adhkar", "v-quran", "v-ruqyah", "capsule", "dock", "stations", "tuner")
+
+
+def seo_part2_text() -> str:
+    return seo_bundle_text(["ui-part2.css"], SEO_PART2_JS, True, SEO_PART2_SKIP, SEO_PART2_DROP_IDS, loose=True)
 
 
 # ---------------------------------------------------------------------------
@@ -837,8 +866,12 @@ def main() -> int:
     index = ROOT / "index.html"
     en_radio_path = ROOT / EN_RADIO
     en_radio_want = en_radio_text()
+    part2_path = ROOT / SEO_PART2
+    part2_want = seo_part2_text()
     if "--check" in sys.argv:
         problems = []
+        if not part2_path.exists() or part2_path.read_text(encoding="utf-8") != part2_want:
+            problems.append(f"{SEO_PART2} is out of date with ui-part2.css or the sub-page DOM corpus")
         if not en_radio_path.exists() or en_radio_path.read_text(encoding="utf-8") != en_radio_want:
             problems.append(f"{EN_RADIO} is out of date with {', '.join(SOURCES)} or the {EN_RADIO_PAGE} radio")
         if not bundle_path.exists() or bundle_path.read_text(encoding="utf-8") != want:
@@ -869,6 +902,9 @@ def main() -> int:
     if not seo_path.exists() or seo_path.read_text(encoding="utf-8") != seo_want:
         seo_path.write_text(seo_want, encoding="utf-8")
         print(f"{SEO_BUNDLE} rebuilt ({len(seo_want.encode('utf-8'))} bytes).")
+    if not part2_path.exists() or part2_path.read_text(encoding="utf-8") != part2_want:
+        part2_path.write_text(part2_want, encoding="utf-8")
+        print(f"{SEO_PART2} rebuilt ({len(part2_want.encode('utf-8'))} bytes).")
     if not en_radio_path.exists() or en_radio_path.read_text(encoding="utf-8") != en_radio_want:
         en_radio_path.write_text(en_radio_want, encoding="utf-8")
         print(f"{EN_RADIO} rebuilt ({len(en_radio_want.encode('utf-8'))} bytes).")

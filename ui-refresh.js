@@ -237,8 +237,12 @@
     if (hs && hs.style.getPropertyValue("--s1")) {
       const v = k => hs.style.getPropertyValue(k).trim();
       const c = ["--s1", "--s2", "--s3", "--sun", "--h1", "--h2", "--h3"].map(v);
-      if (c.every(Boolean)) return { c, st: +v("--st") || 0 };
+      if (c.every(Boolean)) return { c, st: +v("--st") || 0, ph: timeSky().ph };
     }
+    return timeSky();
+  }
+  /* the sky for this city's hour; ph is the nearest of the nine keys, which names the lock-screen picture */
+  function timeSky() {
     let a = 6 * 60 + 40, b = 17 * 60 + 50, tz = "";
     try { const w = JSON.parse(localStorage.getItem("sakina:dayWindow")); if (w && w.a > 0 && w.b > w.a) { a = w.a; b = w.b; } } catch (_) {}
     try { tz = JSON.parse(localStorage.getItem("sakina:cityTz")) || ""; } catch (_) {}
@@ -251,15 +255,16 @@
     let p0 = ["", "night"], p1 = p0, f = 0;
     if (n >= keys[0][0] && n < keys[keys.length - 1][0]) for (let i = 0; i < keys.length - 1; i++) if (n >= keys[i][0] && n < keys[i + 1][0]) { p0 = keys[i]; p1 = keys[i + 1]; f = (n - p0[0]) / (p1[0] - p0[0]); break; }
     const A0 = SKY[p0[1]], B0 = SKY[p1[1]];
-    return { c: A0.slice(0, 7).map((x, i) => mixRgb(x, B0[i], f)), st: A0[7] + (B0[7] - A0[7]) * f };
+    return { c: A0.slice(0, 7).map((x, i) => mixRgb(x, B0[i], f)), st: A0[7] + (B0[7] - A0[7]) * f, ph: f < .5 ? p0[1] : p1[1] };
   }
   /* one drawing for both: hills as wave paths, a small mosque on the middle hill, stars and the moon at night, the sun by day */
   function sceneParts(W, H, o2) {
     const wave = (y0, amp, k, ph, bump) => { let d = "M0 " + H + " L0 " + (y0 + amp * Math.sin(ph)).toFixed(1);
       for (let i = 1; i <= 32; i++) { const x = W * i / 32, u = x / W; d += " L" + x.toFixed(1) + " " + (y0 + amp * Math.sin(u * k + ph) - (bump ? bump(u) : 0)).toFixed(1); }
       return d + " L" + W + " " + H + " Z"; };
-    const hz = H * .72, mx = W * .74, s = W / 400;
-    const hill = u => { const d = (u - .74) / .16; return H * .05 * Math.exp(-d * d); };
+    /* o2.mx / o2.ms (Dec 30, rows 118 and 119): with no photo the mosque stands in the middle, larger, as the picture itself */
+    const mxf = (o2 && o2.mx) || .74, hz = H * .72, mx = W * mxf, s = W / 400 * ((o2 && o2.ms) || 1);
+    const hill = u => { const d = (u - mxf) / .16; return H * .05 * Math.exp(-d * d); };
     const far = wave(hz - H * .05, H * .02, 7.2, .4), mid = wave(hz + H * .03, H * .018, 5.1, 2, hill), near = wave(hz + H * .14, H * .012, 4.3, 1.1);
     const gy = hz + H * .03 - H * .05 + 1;
     /* the home scene's mosque (live check: the flat silhouette did not match it): light walls and dome, a gold crescent
@@ -351,7 +356,7 @@
     const artist = (subEl.textContent || "سكينة قرآن").trim().replace(/^اضغط لل(?:متابعة|تشغيل)\s*·\s*/, "");
     const eyebrow = ($("#shEyebrow")?.textContent || "").trim();
     const photo = ($("#sheet") && $("#sheet").dataset.photo) || "";
-    const key = title + "|" + artist + "|" + eyebrow + "|" + photo + "|" + skyNow().c[0];
+    const sky = timeSky(), key = title + "|" + artist + "|" + eyebrow + "|" + photo + "|" + sky.ph;
     if (key === lockArtKey) return;
     lockArtKey = key;
     const icons = [
@@ -362,8 +367,11 @@
        or JPEG; the canvas picture (a data: address) was not reliably shown there. Each reciter with a photo has a square
        512 px JPEG made at build time (scripts/build_lock_art.py), the rest show the Sakina mark as a full-square PNG. */
     const slug = (String(photo).match(/\/reciters\/photos\/([a-z0-9-]+)\./) || [])[1];
-    const art = slug ? { src: new URL("/reciters/lock/" + slug + ".jpg", location.origin).href, sizes: "512x512", type: "image/jpeg" }
-      : { src: new URL("/reciters/lock/sakina.png", location.origin).href, sizes: "512x512", type: "image/png" };
+    /* rows 118 and 119 (Dec 30, his fourth ask: one flat logo on an empty square): the picture is the home scene for
+       this hour (scripts/build_lock_art.py draws it from sceneSVG above): the reciter's photo in the arch over the day or
+       night sky, and with no photo (stations, single ayat) the mosque under that hour's sky, moon or sun */
+    const art = { src: new URL("/reciters/lock/" + (slug ? slug + "-" + (sky.st > .5 ? "night" : "day") : "scene-" + sky.ph) + ".jpg", location.origin).href,
+      sizes: "512x512", type: "image/jpeg" };
     try {
       navigator.mediaSession.metadata = new MediaMetadata({ title, artist, album: lockAlbum(title, eyebrow), artwork: [art].concat(icons) });
     } catch (_) {}
@@ -545,8 +553,13 @@
     /* row 60: the home scene for this hour (sky, stars or sun, hills and a small mosque) behind the photo */
     backdrop.innerHTML = '<svg class="sk-scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"></svg>';
     const scn = backdrop.firstChild; let skyKey = "";
-    const paintSky = () => { const sky = skyNow(), k = sky.c.join(); if (k === skyKey) return; skyKey = k; scn.innerHTML = sceneSVG(400, 300, sky, "sk-near"); };
+    /* rows 118 and 119 (Dec 30, his screenshot: an empty green arch with a small icon hid half the mosque): with no photo
+       (stations, reciters without one) there is no arch; the mosque stands in the middle of the scene, larger, as the
+       picture, the same drawing as the lock screen */
+    const paintSky = () => { const sky = skyNow(), hero = !sheet.dataset.photo, k = sky.c.join() + hero; if (k === skyKey) return; skyKey = k;
+      scn.innerHTML = sceneSVG(400, 300, sky, "sk-near", hero ? { mx: .5, ms: 1.7, sun: [74, 84], R: 15 } : undefined); };
     paintSky();
+    new MutationObserver(paintSky).observe(sheet, { attributes:true, attributeFilter:["data-photo"] });
     new MutationObserver(() => { if (!sheet.hidden) paintSky(); }).observe(sheet, { attributes:true, attributeFilter:["hidden"] });
     document.addEventListener("sakina:sheetopen", paintSky);
     setInterval(() => { if (!document.hidden && !sheet.hidden) paintSky(); }, 120000);
@@ -749,8 +762,10 @@
       + '<button type="button" class="sleep-screen-btn" data-sleep-screen>' + SK_IC.moon + '<span>شاشة النوم</span></button>';
     row.parentNode.insertBefore(box, row);
     /* what the timer applies to, and an end option named for what is playing (audit 216, specialist review) */
-    const forEl = document.createElement("p"); forEl.className = "sleep-for"; forEl.setAttribute("aria-live", "polite");
-    box.parentNode.insertBefore(forEl, box);
+    /* Dec 30 (his screenshot: the time written twice, in the pill and in a line under it): the line lives inside the timer
+       sheet now, under the choices, and only the pill shows the time on the player; no live region, the pill's name says it */
+    const forEl = document.createElement("p"); forEl.className = "sleep-for";
+    box.appendChild(forEl);
     const endBtn = box.querySelector('[data-sleep="-1"]');
     const labelSleep = () => {
       const sh = $("#sheet"), kind = sh && sh.dataset.kind, t = (($("#shTitle") || {}).textContent || "").trim();
