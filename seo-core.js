@@ -1057,7 +1057,7 @@
             else list.unshift({ k: key, s: surahNum, a, slug, name: (box.querySelector(".surah-banner b") || {}).textContent?.trim() || "", t: Date.now() });
             try { localStorage.setItem("sakina:ayahMarks", JSON.stringify(list.slice(0, 50)));
               /* Removing a bookmark must not move the continue-reading point. */
-              if (i < 0) localStorage.setItem("sakina:lastRead", JSON.stringify({ s: surahNum, a, t: Date.now() })); } catch (err) {}
+              if (i < 0) localStorage.setItem("sakina:lastRead", JSON.stringify({ s: surahNum, a, v: "text", t: Date.now() })); } catch (err) {}
             b.setAttribute("aria-pressed", String(i < 0));
           } else if (act === "share") {
             const banner = (box.querySelector(".surah-banner b") || {}).textContent || "";
@@ -1167,7 +1167,7 @@
   })();
 
   /* Listening inside the text + reading mode (Dec 24, his PDF). */
-  if (document.querySelector(".surah-page")) { const t = document.createElement("script"); t.src = "/surah-listen.js?v=3fcbfaf2"; t.async = true; document.head.appendChild(t); }
+  if (document.querySelector(".surah-page")) { const t = document.createElement("script"); t.src = "/surah-listen.js?v=5f3ba91b"; t.async = true; document.head.appendChild(t); }
 
   /* Font size for the surah text: A− / A+ in five steps, remembered on the
      device (sakina:surahScale) for every surah page. */
