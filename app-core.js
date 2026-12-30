@@ -3052,10 +3052,11 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
   [top, bot, sheet, bar].forEach(el => { if (el && el.parentNode !== document.body) document.body.appendChild(el); });
   let on = false, ui = false, uiT = 0, M = null, sel = null;
   const tools = () => window.sakinaTools || {};
-  const data = () => M ? Promise.resolve(M) : new Promise(res => {
-    if (window.SAKINA_MUSHAF) return res(M = window.SAKINA_MUSHAF);
-    const s = document.createElement("script"); s.src = "/mushaf-data.js"; s.async = true;
-    s.onload = () => res(M = window.SAKINA_MUSHAF || null); s.onerror = () => res(null); document.head.appendChild(s);
+  /* Row 127: this reader draws the 1441H page art, so ayah-to-page lookups use that edition's boundaries
+     (mushaf-1441.js). mushaf-data.js (1405H) still gives the surah names and stays as it is for /mushaf/. */
+  const load = (src, ok) => new Promise(res => { if (ok()) return res(true); const s = document.createElement("script"); s.src = src; s.async = true; s.onload = () => res(ok()); s.onerror = () => res(false); document.head.appendChild(s); });
+  const data = () => M ? Promise.resolve(M) : Promise.all([load("/mushaf-data.js", () => !!window.SAKINA_MUSHAF), load("/mushaf-1441.js?v=8567fd3d", () => !!window.SAKINA_PAGES_1441)]).then(() => {
+    const D = window.SAKINA_MUSHAF, P = window.SAKINA_PAGES_1441; if (!D || !P) return null; return M = M || { names: D.names, pages: P };
   });
   const pageOf = (su, ay) => { if (!M) return 0; for (let i = 0; i < M.pages.length; i++) { const p = M.pages[i]; if ((su > p[0] || (su === p[0] && ay >= p[1])) && (su < p[2] || (su === p[2] && ay <= p[3]))) return i + 1; } return 0; };
   const surahName = n => (M && M.names[n - 1]) || (SUWAR && SUWAR[n]) || "";
