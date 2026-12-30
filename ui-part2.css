@@ -5560,3 +5560,4 @@ html.read-focus.mx-recalling:not(.mx-ui) #qReading#qReading .reading-layout{padd
 #qReading#qReading .mushaf-art-host>p,#qReading#qReading .mushaf-art-host>[data-page-near]{color:var(--ink)!important}#qReading .mushaf-art-host>p{line-height:1.8;padding-inline:12px;text-align:center}
 /* messages in full screen take one line where they can, and stand above the way back */
 html.read-focus .toast{width:max-content;max-width:calc(100% - 32px)}html.read-focus.mx-ui:has(.mx-pills>.mx-back:not([hidden])) .toast{bottom:calc(var(--mx-bot,110px) + 64px)}
+html.read-focus #qReading#qReading>.mx-recall:not([hidden]){display:flex!important}#qReading .ayahPolygon:focus{outline:none}
