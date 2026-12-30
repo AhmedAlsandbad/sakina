@@ -8,7 +8,8 @@ import path from 'path';
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, v, i, arr) => (v.startsWith('--') ? a.concat([[v.slice(2), arr[i + 1]]]) : a), []));
 const BASE = args.base, THEME = args.theme, OUT = args.out;
 const PAGES = fs.readFileSync(args.pages, 'utf8').split('\n').map(s => s.trim()).filter(s => s && !s.startsWith('#'));
-const VIEWPORTS = (args.vp || 'm,d').split(',').map(k => k === 'm' ? { k, width: 390, height: 844, mobile: true } : { k, width: 1280, height: 800, mobile: false });
+const VPS = { m: { width: 390, height: 844, mobile: true }, w: { width: 500, height: 900, mobile: true }, d: { width: 1280, height: 800, mobile: false } };
+const VIEWPORTS = (args.vp || 'm,d').split(',').map(k => ({ k, ...VPS[k] }));
 const MAX_SLICES = +(args.slices || 6);
 fs.mkdirSync(path.join(OUT, 'shots'), { recursive: true }); fs.mkdirSync(path.join(OUT, 'crops'), { recursive: true });
 
@@ -17,7 +18,7 @@ const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) +
 const over = (fg, a, bg) => [0, 1, 2].map(i => fg[i] * a + bg[i] * (1 - a));
 const hex = c => '#' + c.slice(0, 3).map(v => Math.round(v).toString(16).padStart(2, '0')).join('') + (c[3] !== undefined && c[3] < 0.999 ? Math.round(c[3] * 255).toString(16).padStart(2, '0') : '');
 
-const HIDE = `*,*::before,*::after,*::placeholder{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;caret-color:transparent!important;text-decoration-color:transparent!important;transition:none!important}
+const HIDE = `*,*::before,*::after,*::placeholder{color:transparent!important;-webkit-text-fill-color:transparent!important;${args.shadow === '1' ? '' : 'text-shadow:none!important;'}caret-color:transparent!important;text-decoration-color:transparent!important;transition:none!important}
 [data-ca-ic]{visibility:hidden!important}[data-ca-pic]::before,[data-ca-pic]::after{visibility:hidden!important}[data-ca-focus]{outline:none!important;box-shadow:none!important}`;
 const CALM = `*,*::before,*::after{transition:none!important;animation-play-state:paused!important;scroll-behavior:auto!important}`;
 

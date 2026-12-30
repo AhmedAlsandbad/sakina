@@ -1,0 +1,19 @@
+/#adhkar 12:00 sheet
+/#adhkar 21:30 sheet
+/tasbih/
+/adhkar/
+/adhkar/morning/
+/adhkar/evening/
+/adhkar/sleep/
+/adhkar/istikhara/
+/ruqyah/
+/quran/
+/ramadan/
+/memorization-quiz/
+/weekly-wird/
+/reciters/
+/en/tasbih/
+/en/adhkar/morning/
+/en/ruqyah/
+/en/quran/
+/en/ramadan/
