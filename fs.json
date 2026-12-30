@@ -1,0 +1,1989 @@
+{
+ "chrome-ios-ui": {
+  "vw": 393,
+  "vh": 695,
+  "ui": true,
+  "focus": true,
+  "art": [
+   40,
+   64,
+   353,
+   564
+  ],
+  "sheet": [
+   4,
+   59,
+   389,
+   569
+  ],
+  "page": [
+   0,
+   59,
+   393,
+   569
+  ],
+  "top": [
+   0,
+   0,
+   393,
+   53
+  ],
+  "bot": [
+   0,
+   604,
+   393,
+   695
+  ],
+  "pill": "hidden",
+  "slider": [
+   48,
+   611,
+   379,
+   639
+  ],
+  "listen": "استمع",
+  "listenCls": "",
+  "meta": "الجزء ٢١ · الحزب ٤١ · صفحة ٤٠٥",
+  "lay": [
+   [
+    "#qReading",
+    0,
+    695,
+    "flex",
+    "column",
+    "normal",
+    "normal",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "695px",
+    "0px"
+   ],
+   [
+    "#qReading>.reading-layout",
+    53,
+    604,
+    "block",
+    "row",
+    "normal",
+    "start",
+    "0px",
+    "0px",
+    "6px",
+    "6px",
+    "551px",
+    "0px"
+   ],
+   [
+    "#qReading .mushaf-stage, #qReading .mushaf-view",
+    null
+   ],
+   [
+    "#qReading .mushaf-art-host",
+    64,
+    564,
+    "flex",
+    "column",
+    "center",
+    "center",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "500.25px",
+    "0px"
+   ]
+  ]
+ },
+ "chrome-ios-quiet": {
+  "vw": 393,
+  "vh": 695,
+  "ui": true,
+  "focus": true,
+  "art": [
+   40,
+   64,
+   353,
+   564
+  ],
+  "sheet": [
+   4,
+   59,
+   389,
+   569
+  ],
+  "page": [
+   0,
+   59,
+   393,
+   569
+  ],
+  "top": [
+   0,
+   0,
+   393,
+   53
+  ],
+  "bot": [
+   0,
+   604,
+   393,
+   695
+  ],
+  "pill": "hidden",
+  "slider": [
+   48,
+   611,
+   379,
+   639
+  ],
+  "listen": "استمع",
+  "listenCls": "",
+  "meta": "الجزء ٢١ · الحزب ٤١ · صفحة ٤٠٥",
+  "lay": [
+   [
+    "#qReading",
+    0,
+    695,
+    "flex",
+    "column",
+    "normal",
+    "normal",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "695px",
+    "0px"
+   ],
+   [
+    "#qReading>.reading-layout",
+    53,
+    604,
+    "block",
+    "row",
+    "normal",
+    "start",
+    "0px",
+    "0px",
+    "6px",
+    "6px",
+    "551px",
+    "0px"
+   ],
+   [
+    "#qReading .mushaf-stage, #qReading .mushaf-view",
+    null
+   ],
+   [
+    "#qReading .mushaf-art-host",
+    64,
+    564,
+    "flex",
+    "column",
+    "center",
+    "center",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "500.25px",
+    "0px"
+   ]
+  ]
+ },
+ "chrome-ios-tap": {
+  "vw": 393,
+  "vh": 695,
+  "ui": false,
+  "focus": true,
+  "art": [
+   9,
+   49,
+   384,
+   646
+  ],
+  "sheet": [
+   4,
+   44,
+   389,
+   651
+  ],
+  "page": [
+   0,
+   44,
+   393,
+   651
+  ],
+  "top": "hidden",
+  "bot": "hidden",
+  "pill": "hidden",
+  "slider": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "listen": "استمع",
+  "listenCls": "",
+  "meta": "الجزء ٢١ · الحزب ٤١ · صفحة ٤٠٥",
+  "lay": [
+   [
+    "#qReading",
+    0,
+    695,
+    "flex",
+    "column",
+    "normal",
+    "normal",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "695px",
+    "0px"
+   ],
+   [
+    "#qReading>.reading-layout",
+    0,
+    695,
+    "flex",
+    "column",
+    "center",
+    "stretch",
+    "0px",
+    "0px",
+    "6px",
+    "6px",
+    "695px",
+    "0px"
+   ],
+   [
+    "#qReading .mushaf-stage, #qReading .mushaf-view",
+    null
+   ],
+   [
+    "#qReading .mushaf-art-host",
+    49,
+    646,
+    "flex",
+    "column",
+    "center",
+    "center",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "597.812px",
+    "0px"
+   ]
+  ]
+ },
+ "chrome-ios-tap2": {
+  "vw": 393,
+  "vh": 695,
+  "ui": true,
+  "focus": true,
+  "art": [
+   40,
+   64,
+   353,
+   564
+  ],
+  "sheet": [
+   4,
+   59,
+   389,
+   569
+  ],
+  "page": [
+   0,
+   59,
+   393,
+   569
+  ],
+  "top": [
+   0,
+   0,
+   393,
+   53
+  ],
+  "bot": [
+   0,
+   604,
+   393,
+   695
+  ],
+  "pill": "hidden",
+  "slider": [
+   48,
+   611,
+   379,
+   639
+  ],
+  "listen": "استمع",
+  "listenCls": "",
+  "meta": "الجزء ٢١ · الحزب ٤١ · صفحة ٤٠٥",
+  "lay": [
+   [
+    "#qReading",
+    0,
+    695,
+    "flex",
+    "column",
+    "normal",
+    "normal",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "695px",
+    "0px"
+   ],
+   [
+    "#qReading>.reading-layout",
+    53,
+    604,
+    "block",
+    "row",
+    "normal",
+    "start",
+    "0px",
+    "0px",
+    "6px",
+    "6px",
+    "551px",
+    "0px"
+   ],
+   [
+    "#qReading .mushaf-stage, #qReading .mushaf-view",
+    null
+   ],
+   [
+    "#qReading .mushaf-art-host",
+    64,
+    564,
+    "flex",
+    "column",
+    "center",
+    "center",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "500.25px",
+    "0px"
+   ]
+  ]
+ },
+ "chrome-ios-playing": {
+  "vw": 393,
+  "vh": 695,
+  "ui": true,
+  "focus": true,
+  "art": [
+   40,
+   64,
+   353,
+   564
+  ],
+  "sheet": [
+   4,
+   59,
+   389,
+   569
+  ],
+  "page": [
+   0,
+   59,
+   393,
+   569
+  ],
+  "top": [
+   0,
+   0,
+   393,
+   53
+  ],
+  "bot": [
+   0,
+   604,
+   393,
+   695
+  ],
+  "pill": "hidden",
+  "slider": [
+   48,
+   611,
+   379,
+   639
+  ],
+  "listen": "إيقاف",
+  "listenCls": "",
+  "meta": "الجزء ٢١ · الحزب ٤١ · صفحة ٤٠٥",
+  "lay": [
+   [
+    "#qReading",
+    0,
+    695,
+    "flex",
+    "column",
+    "normal",
+    "normal",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "695px",
+    "0px"
+   ],
+   [
+    "#qReading>.reading-layout",
+    53,
+    604,
+    "block",
+    "row",
+    "normal",
+    "start",
+    "0px",
+    "0px",
+    "6px",
+    "6px",
+    "551px",
+    "0px"
+   ],
+   [
+    "#qReading .mushaf-stage, #qReading .mushaf-view",
+    null
+   ],
+   [
+    "#qReading .mushaf-art-host",
+    64,
+    564,
+    "flex",
+    "column",
+    "center",
+    "center",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "500.25px",
+    "0px"
+   ]
+  ]
+ },
+ "safari-ui": {
+  "vw": 393,
+  "vh": 659,
+  "ui": true,
+  "focus": true,
+  "art": [
+   50,
+   64,
+   343,
+   530
+  ],
+  "sheet": [
+   4,
+   59,
+   389,
+   535
+  ],
+  "page": [
+   0,
+   59,
+   393,
+   535
+  ],
+  "top": [
+   0,
+   0,
+   393,
+   53
+  ],
+  "bot": [
+   0,
+   568,
+   393,
+   659
+  ],
+  "pill": "hidden",
+  "slider": [
+   48,
+   575,
+   379,
+   603
+  ],
+  "listen": "استمع",
+  "listenCls": "",
+  "meta": "الجزء ٢١ · الحزب ٤١ · صفحة ٤٠٥",
+  "lay": [
+   [
+    "#qReading",
+    0,
+    659,
+    "flex",
+    "column",
+    "normal",
+    "normal",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "659px",
+    "0px"
+   ],
+   [
+    "#qReading>.reading-layout",
+    53,
+    568,
+    "block",
+    "row",
+    "normal",
+    "start",
+    "0px",
+    "0px",
+    "6px",
+    "6px",
+    "515px",
+    "0px"
+   ],
+   [
+    "#qReading .mushaf-stage, #qReading .mushaf-view",
+    null
+   ],
+   [
+    "#qReading .mushaf-art-host",
+    64,
+    530,
+    "flex",
+    "column",
+    "center",
+    "center",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "465.797px",
+    "0px"
+   ]
+  ]
+ },
+ "safari-quiet": {
+  "vw": 393,
+  "vh": 659,
+  "ui": true,
+  "focus": true,
+  "art": [
+   50,
+   64,
+   343,
+   530
+  ],
+  "sheet": [
+   4,
+   59,
+   389,
+   535
+  ],
+  "page": [
+   0,
+   59,
+   393,
+   535
+  ],
+  "top": [
+   0,
+   0,
+   393,
+   53
+  ],
+  "bot": [
+   0,
+   568,
+   393,
+   659
+  ],
+  "pill": "hidden",
+  "slider": [
+   48,
+   575,
+   379,
+   603
+  ],
+  "listen": "استمع",
+  "listenCls": "",
+  "meta": "الجزء ٢١ · الحزب ٤١ · صفحة ٤٠٥",
+  "lay": [
+   [
+    "#qReading",
+    0,
+    659,
+    "flex",
+    "column",
+    "normal",
+    "normal",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "659px",
+    "0px"
+   ],
+   [
+    "#qReading>.reading-layout",
+    53,
+    568,
+    "block",
+    "row",
+    "normal",
+    "start",
+    "0px",
+    "0px",
+    "6px",
+    "6px",
+    "515px",
+    "0px"
+   ],
+   [
+    "#qReading .mushaf-stage, #qReading .mushaf-view",
+    null
+   ],
+   [
+    "#qReading .mushaf-art-host",
+    64,
+    530,
+    "flex",
+    "column",
+    "center",
+    "center",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "465.797px",
+    "0px"
+   ]
+  ]
+ },
+ "safari-tap": {
+  "vw": 393,
+  "vh": 659,
+  "ui": false,
+  "focus": true,
+  "art": [
+   9,
+   31,
+   384,
+   628
+  ],
+  "sheet": [
+   4,
+   26,
+   389,
+   633
+  ],
+  "page": [
+   0,
+   26,
+   393,
+   633
+  ],
+  "top": "hidden",
+  "bot": "hidden",
+  "pill": "hidden",
+  "slider": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "listen": "استمع",
+  "listenCls": "",
+  "meta": "الجزء ٢١ · الحزب ٤١ · صفحة ٤٠٥",
+  "lay": [
+   [
+    "#qReading",
+    0,
+    659,
+    "flex",
+    "column",
+    "normal",
+    "normal",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "659px",
+    "0px"
+   ],
+   [
+    "#qReading>.reading-layout",
+    0,
+    659,
+    "flex",
+    "column",
+    "center",
+    "stretch",
+    "0px",
+    "0px",
+    "6px",
+    "6px",
+    "659px",
+    "0px"
+   ],
+   [
+    "#qReading .mushaf-stage, #qReading .mushaf-view",
+    null
+   ],
+   [
+    "#qReading .mushaf-art-host",
+    31,
+    628,
+    "flex",
+    "column",
+    "center",
+    "center",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "597.812px",
+    "0px"
+   ]
+  ]
+ },
+ "safari-tap2": {
+  "vw": 393,
+  "vh": 659,
+  "ui": true,
+  "focus": true,
+  "art": [
+   50,
+   64,
+   343,
+   530
+  ],
+  "sheet": [
+   4,
+   59,
+   389,
+   535
+  ],
+  "page": [
+   0,
+   59,
+   393,
+   535
+  ],
+  "top": [
+   0,
+   0,
+   393,
+   53
+  ],
+  "bot": [
+   0,
+   568,
+   393,
+   659
+  ],
+  "pill": "hidden",
+  "slider": [
+   48,
+   575,
+   379,
+   603
+  ],
+  "listen": "استمع",
+  "listenCls": "",
+  "meta": "الجزء ٢١ · الحزب ٤١ · صفحة ٤٠٥",
+  "lay": [
+   [
+    "#qReading",
+    0,
+    659,
+    "flex",
+    "column",
+    "normal",
+    "normal",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "659px",
+    "0px"
+   ],
+   [
+    "#qReading>.reading-layout",
+    53,
+    568,
+    "block",
+    "row",
+    "normal",
+    "start",
+    "0px",
+    "0px",
+    "6px",
+    "6px",
+    "515px",
+    "0px"
+   ],
+   [
+    "#qReading .mushaf-stage, #qReading .mushaf-view",
+    null
+   ],
+   [
+    "#qReading .mushaf-art-host",
+    64,
+    530,
+    "flex",
+    "column",
+    "center",
+    "center",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "465.797px",
+    "0px"
+   ]
+  ]
+ },
+ "installed-ui": {
+  "vw": 393,
+  "vh": 852,
+  "ui": true,
+  "focus": true,
+  "art": [
+   9,
+   64,
+   384,
+   662
+  ],
+  "sheet": [
+   4,
+   59,
+   389,
+   667
+  ],
+  "page": [
+   0,
+   59,
+   393,
+   667
+  ],
+  "top": [
+   0,
+   0,
+   393,
+   53
+  ],
+  "bot": [
+   0,
+   761,
+   393,
+   852
+  ],
+  "pill": "hidden",
+  "slider": [
+   48,
+   768,
+   379,
+   796
+  ],
+  "listen": "استمع",
+  "listenCls": "",
+  "meta": "الجزء ٢١ · الحزب ٤١ · صفحة ٤٠٥",
+  "lay": [
+   [
+    "#qReading",
+    0,
+    852,
+    "flex",
+    "column",
+    "normal",
+    "normal",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "852px",
+    "0px"
+   ],
+   [
+    "#qReading>.reading-layout",
+    53,
+    761,
+    "block",
+    "row",
+    "normal",
+    "start",
+    "0px",
+    "0px",
+    "6px",
+    "6px",
+    "708px",
+    "0px"
+   ],
+   [
+    "#qReading .mushaf-stage, #qReading .mushaf-view",
+    null
+   ],
+   [
+    "#qReading .mushaf-art-host",
+    64,
+    662,
+    "flex",
+    "column",
+    "center",
+    "center",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "597.812px",
+    "0px"
+   ]
+  ]
+ },
+ "installed-quiet": {
+  "vw": 393,
+  "vh": 852,
+  "ui": true,
+  "focus": true,
+  "art": [
+   9,
+   64,
+   384,
+   662
+  ],
+  "sheet": [
+   4,
+   59,
+   389,
+   667
+  ],
+  "page": [
+   0,
+   59,
+   393,
+   667
+  ],
+  "top": [
+   0,
+   0,
+   393,
+   53
+  ],
+  "bot": [
+   0,
+   761,
+   393,
+   852
+  ],
+  "pill": "hidden",
+  "slider": [
+   48,
+   768,
+   379,
+   796
+  ],
+  "listen": "استمع",
+  "listenCls": "",
+  "meta": "الجزء ٢١ · الحزب ٤١ · صفحة ٤٠٥",
+  "lay": [
+   [
+    "#qReading",
+    0,
+    852,
+    "flex",
+    "column",
+    "normal",
+    "normal",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "852px",
+    "0px"
+   ],
+   [
+    "#qReading>.reading-layout",
+    53,
+    761,
+    "block",
+    "row",
+    "normal",
+    "start",
+    "0px",
+    "0px",
+    "6px",
+    "6px",
+    "708px",
+    "0px"
+   ],
+   [
+    "#qReading .mushaf-stage, #qReading .mushaf-view",
+    null
+   ],
+   [
+    "#qReading .mushaf-art-host",
+    64,
+    662,
+    "flex",
+    "column",
+    "center",
+    "center",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "597.812px",
+    "0px"
+   ]
+  ]
+ },
+ "installed-tap": {
+  "vw": 393,
+  "vh": 852,
+  "ui": false,
+  "focus": true,
+  "art": [
+   9,
+   127,
+   384,
+   725
+  ],
+  "sheet": [
+   4,
+   122,
+   389,
+   730
+  ],
+  "page": [
+   0,
+   122,
+   393,
+   730
+  ],
+  "top": "hidden",
+  "bot": "hidden",
+  "pill": "hidden",
+  "slider": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "listen": "استمع",
+  "listenCls": "",
+  "meta": "الجزء ٢١ · الحزب ٤١ · صفحة ٤٠٥",
+  "lay": [
+   [
+    "#qReading",
+    0,
+    852,
+    "flex",
+    "column",
+    "normal",
+    "normal",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "852px",
+    "0px"
+   ],
+   [
+    "#qReading>.reading-layout",
+    0,
+    852,
+    "flex",
+    "column",
+    "center",
+    "stretch",
+    "0px",
+    "0px",
+    "6px",
+    "6px",
+    "852px",
+    "0px"
+   ],
+   [
+    "#qReading .mushaf-stage, #qReading .mushaf-view",
+    null
+   ],
+   [
+    "#qReading .mushaf-art-host",
+    127,
+    725,
+    "flex",
+    "column",
+    "center",
+    "center",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "597.812px",
+    "0px"
+   ]
+  ]
+ },
+ "installed-tap2": {
+  "vw": 393,
+  "vh": 852,
+  "ui": true,
+  "focus": true,
+  "art": [
+   9,
+   64,
+   384,
+   662
+  ],
+  "sheet": [
+   4,
+   59,
+   389,
+   667
+  ],
+  "page": [
+   0,
+   59,
+   393,
+   667
+  ],
+  "top": [
+   0,
+   0,
+   393,
+   53
+  ],
+  "bot": [
+   0,
+   761,
+   393,
+   852
+  ],
+  "pill": "hidden",
+  "slider": [
+   48,
+   768,
+   379,
+   796
+  ],
+  "listen": "استمع",
+  "listenCls": "",
+  "meta": "الجزء ٢١ · الحزب ٤١ · صفحة ٤٠٥",
+  "lay": [
+   [
+    "#qReading",
+    0,
+    852,
+    "flex",
+    "column",
+    "normal",
+    "normal",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "852px",
+    "0px"
+   ],
+   [
+    "#qReading>.reading-layout",
+    53,
+    761,
+    "block",
+    "row",
+    "normal",
+    "start",
+    "0px",
+    "0px",
+    "6px",
+    "6px",
+    "708px",
+    "0px"
+   ],
+   [
+    "#qReading .mushaf-stage, #qReading .mushaf-view",
+    null
+   ],
+   [
+    "#qReading .mushaf-art-host",
+    64,
+    662,
+    "flex",
+    "column",
+    "center",
+    "center",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "597.812px",
+    "0px"
+   ]
+  ]
+ },
+ "small-ui": {
+  "vw": 375,
+  "vh": 600,
+  "ui": true,
+  "focus": true,
+  "art": [
+   59,
+   64,
+   316,
+   473
+  ],
+  "sheet": [
+   4,
+   59,
+   371,
+   478
+  ],
+  "page": [
+   0,
+   59,
+   375,
+   478
+  ],
+  "top": [
+   0,
+   0,
+   375,
+   53
+  ],
+  "bot": [
+   0,
+   509,
+   375,
+   600
+  ],
+  "pill": "hidden",
+  "slider": [
+   48,
+   516,
+   361,
+   544
+  ],
+  "listen": "استمع",
+  "listenCls": "",
+  "meta": "الجزء ٢١ · الحزب ٤١ · صفحة ٤٠٥",
+  "lay": [
+   [
+    "#qReading",
+    0,
+    600,
+    "flex",
+    "column",
+    "normal",
+    "normal",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "600px",
+    "0px"
+   ],
+   [
+    "#qReading>.reading-layout",
+    53,
+    509,
+    "block",
+    "row",
+    "normal",
+    "start",
+    "0px",
+    "0px",
+    "6px",
+    "6px",
+    "456px",
+    "0px"
+   ],
+   [
+    "#qReading .mushaf-stage, #qReading .mushaf-view",
+    null
+   ],
+   [
+    "#qReading .mushaf-art-host",
+    64,
+    473,
+    "flex",
+    "column",
+    "center",
+    "center",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "409.375px",
+    "0px"
+   ]
+  ]
+ },
+ "small-quiet": {
+  "vw": 375,
+  "vh": 600,
+  "ui": true,
+  "focus": true,
+  "art": [
+   59,
+   64,
+   316,
+   473
+  ],
+  "sheet": [
+   4,
+   59,
+   371,
+   478
+  ],
+  "page": [
+   0,
+   59,
+   375,
+   478
+  ],
+  "top": [
+   0,
+   0,
+   375,
+   53
+  ],
+  "bot": [
+   0,
+   509,
+   375,
+   600
+  ],
+  "pill": "hidden",
+  "slider": [
+   48,
+   516,
+   361,
+   544
+  ],
+  "listen": "استمع",
+  "listenCls": "",
+  "meta": "الجزء ٢١ · الحزب ٤١ · صفحة ٤٠٥",
+  "lay": [
+   [
+    "#qReading",
+    0,
+    600,
+    "flex",
+    "column",
+    "normal",
+    "normal",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "600px",
+    "0px"
+   ],
+   [
+    "#qReading>.reading-layout",
+    53,
+    509,
+    "block",
+    "row",
+    "normal",
+    "start",
+    "0px",
+    "0px",
+    "6px",
+    "6px",
+    "456px",
+    "0px"
+   ],
+   [
+    "#qReading .mushaf-stage, #qReading .mushaf-view",
+    null
+   ],
+   [
+    "#qReading .mushaf-art-host",
+    64,
+    473,
+    "flex",
+    "column",
+    "center",
+    "center",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "409.375px",
+    "0px"
+   ]
+  ]
+ },
+ "small-tap": {
+  "vw": 375,
+  "vh": 600,
+  "ui": false,
+  "focus": true,
+  "art": [
+   16,
+   26,
+   359,
+   574
+  ],
+  "sheet": [
+   4,
+   21,
+   371,
+   579
+  ],
+  "page": [
+   0,
+   21,
+   375,
+   579
+  ],
+  "top": "hidden",
+  "bot": "hidden",
+  "pill": "hidden",
+  "slider": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "listen": "استمع",
+  "listenCls": "",
+  "meta": "الجزء ٢١ · الحزب ٤١ · صفحة ٤٠٥",
+  "lay": [
+   [
+    "#qReading",
+    0,
+    600,
+    "flex",
+    "column",
+    "normal",
+    "normal",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "600px",
+    "0px"
+   ],
+   [
+    "#qReading>.reading-layout",
+    0,
+    600,
+    "flex",
+    "column",
+    "center",
+    "stretch",
+    "0px",
+    "0px",
+    "6px",
+    "6px",
+    "600px",
+    "0px"
+   ],
+   [
+    "#qReading .mushaf-stage, #qReading .mushaf-view",
+    null
+   ],
+   [
+    "#qReading .mushaf-art-host",
+    26,
+    574,
+    "flex",
+    "column",
+    "center",
+    "center",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "547.109px",
+    "0px"
+   ]
+  ]
+ },
+ "small-tap2": {
+  "vw": 375,
+  "vh": 600,
+  "ui": true,
+  "focus": true,
+  "art": [
+   59,
+   64,
+   316,
+   473
+  ],
+  "sheet": [
+   4,
+   59,
+   371,
+   478
+  ],
+  "page": [
+   0,
+   59,
+   375,
+   478
+  ],
+  "top": [
+   0,
+   0,
+   375,
+   53
+  ],
+  "bot": [
+   0,
+   509,
+   375,
+   600
+  ],
+  "pill": "hidden",
+  "slider": [
+   48,
+   516,
+   361,
+   544
+  ],
+  "listen": "استمع",
+  "listenCls": "",
+  "meta": "الجزء ٢١ · الحزب ٤١ · صفحة ٤٠٥",
+  "lay": [
+   [
+    "#qReading",
+    0,
+    600,
+    "flex",
+    "column",
+    "normal",
+    "normal",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "600px",
+    "0px"
+   ],
+   [
+    "#qReading>.reading-layout",
+    53,
+    509,
+    "block",
+    "row",
+    "normal",
+    "start",
+    "0px",
+    "0px",
+    "6px",
+    "6px",
+    "456px",
+    "0px"
+   ],
+   [
+    "#qReading .mushaf-stage, #qReading .mushaf-view",
+    null
+   ],
+   [
+    "#qReading .mushaf-art-host",
+    64,
+    473,
+    "flex",
+    "column",
+    "center",
+    "center",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "409.375px",
+    "0px"
+   ]
+  ]
+ },
+ "c500-ui": {
+  "vw": 500,
+  "vh": 900,
+  "ui": true,
+  "focus": true,
+  "art": [
+   32,
+   64,
+   468,
+   760
+  ],
+  "sheet": [
+   4,
+   59,
+   496,
+   765
+  ],
+  "page": [
+   0,
+   59,
+   500,
+   765
+  ],
+  "top": [
+   0,
+   0,
+   500,
+   53
+  ],
+  "bot": [
+   0,
+   809,
+   500,
+   900
+  ],
+  "pill": "hidden",
+  "slider": [
+   48,
+   816,
+   486,
+   844
+  ],
+  "listen": "استمع",
+  "listenCls": "",
+  "meta": "الجزء ٢١ · الحزب ٤١ · صفحة ٤٠٥",
+  "lay": [
+   [
+    "#qReading",
+    0,
+    900,
+    "flex",
+    "column",
+    "normal",
+    "normal",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "900px",
+    "0px"
+   ],
+   [
+    "#qReading>.reading-layout",
+    53,
+    809,
+    "block",
+    "row",
+    "normal",
+    "start",
+    "0px",
+    "0px",
+    "6px",
+    "6px",
+    "756px",
+    "0px"
+   ],
+   [
+    "#qReading .mushaf-stage, #qReading .mushaf-view",
+    null
+   ],
+   [
+    "#qReading .mushaf-art-host",
+    64,
+    760,
+    "flex",
+    "column",
+    "center",
+    "center",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "696.328px",
+    "0px"
+   ]
+  ]
+ },
+ "c500-quiet": {
+  "vw": 500,
+  "vh": 900,
+  "ui": true,
+  "focus": true,
+  "art": [
+   32,
+   64,
+   468,
+   760
+  ],
+  "sheet": [
+   4,
+   59,
+   496,
+   765
+  ],
+  "page": [
+   0,
+   59,
+   500,
+   765
+  ],
+  "top": [
+   0,
+   0,
+   500,
+   53
+  ],
+  "bot": [
+   0,
+   809,
+   500,
+   900
+  ],
+  "pill": "hidden",
+  "slider": [
+   48,
+   816,
+   486,
+   844
+  ],
+  "listen": "استمع",
+  "listenCls": "",
+  "meta": "الجزء ٢١ · الحزب ٤١ · صفحة ٤٠٥",
+  "lay": [
+   [
+    "#qReading",
+    0,
+    900,
+    "flex",
+    "column",
+    "normal",
+    "normal",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "900px",
+    "0px"
+   ],
+   [
+    "#qReading>.reading-layout",
+    53,
+    809,
+    "block",
+    "row",
+    "normal",
+    "start",
+    "0px",
+    "0px",
+    "6px",
+    "6px",
+    "756px",
+    "0px"
+   ],
+   [
+    "#qReading .mushaf-stage, #qReading .mushaf-view",
+    null
+   ],
+   [
+    "#qReading .mushaf-art-host",
+    64,
+    760,
+    "flex",
+    "column",
+    "center",
+    "center",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "696.328px",
+    "0px"
+   ]
+  ]
+ },
+ "c500-tap": {
+  "vw": 500,
+  "vh": 900,
+  "ui": false,
+  "focus": true,
+  "art": [
+   9,
+   66,
+   491,
+   834
+  ],
+  "sheet": [
+   4,
+   61,
+   496,
+   839
+  ],
+  "page": [
+   0,
+   61,
+   500,
+   839
+  ],
+  "top": "hidden",
+  "bot": "hidden",
+  "pill": "hidden",
+  "slider": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "listen": "استمع",
+  "listenCls": "",
+  "meta": "الجزء ٢١ · الحزب ٤١ · صفحة ٤٠٥",
+  "lay": [
+   [
+    "#qReading",
+    0,
+    900,
+    "flex",
+    "column",
+    "normal",
+    "normal",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "900px",
+    "0px"
+   ],
+   [
+    "#qReading>.reading-layout",
+    0,
+    900,
+    "flex",
+    "column",
+    "center",
+    "stretch",
+    "0px",
+    "0px",
+    "6px",
+    "6px",
+    "900px",
+    "0px"
+   ],
+   [
+    "#qReading .mushaf-stage, #qReading .mushaf-view",
+    null
+   ],
+   [
+    "#qReading .mushaf-art-host",
+    66,
+    834,
+    "flex",
+    "column",
+    "center",
+    "center",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "768.391px",
+    "0px"
+   ]
+  ]
+ },
+ "c500-tap2": {
+  "vw": 500,
+  "vh": 900,
+  "ui": true,
+  "focus": true,
+  "art": [
+   32,
+   64,
+   468,
+   760
+  ],
+  "sheet": [
+   4,
+   59,
+   496,
+   765
+  ],
+  "page": [
+   0,
+   59,
+   500,
+   765
+  ],
+  "top": [
+   0,
+   0,
+   500,
+   53
+  ],
+  "bot": [
+   0,
+   809,
+   500,
+   900
+  ],
+  "pill": "hidden",
+  "slider": [
+   48,
+   816,
+   486,
+   844
+  ],
+  "listen": "استمع",
+  "listenCls": "",
+  "meta": "الجزء ٢١ · الحزب ٤١ · صفحة ٤٠٥",
+  "lay": [
+   [
+    "#qReading",
+    0,
+    900,
+    "flex",
+    "column",
+    "normal",
+    "normal",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "900px",
+    "0px"
+   ],
+   [
+    "#qReading>.reading-layout",
+    53,
+    809,
+    "block",
+    "row",
+    "normal",
+    "start",
+    "0px",
+    "0px",
+    "6px",
+    "6px",
+    "756px",
+    "0px"
+   ],
+   [
+    "#qReading .mushaf-stage, #qReading .mushaf-view",
+    null
+   ],
+   [
+    "#qReading .mushaf-art-host",
+    64,
+    760,
+    "flex",
+    "column",
+    "center",
+    "center",
+    "0px",
+    "0px",
+    "0px",
+    "0px",
+    "696.328px",
+    "0px"
+   ]
+  ]
+ }
+}
