@@ -265,8 +265,11 @@
     s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
     document.head.appendChild(s);
   }
-  if ("requestIdleCallback" in window) requestIdleCallback(loadGtag, { timeout: 3000 });
-  else setTimeout(loadGtag, 3000);
+  /* row 105 (Dec 29): only after the page has finished loading and settled, so it never competes with the
+     first screen on a slow phone; a tap or key still loads it at once */
+  var idle = function () { if ("requestIdleCallback" in window) requestIdleCallback(loadGtag, { timeout: 4000 }); else setTimeout(loadGtag, 1500); };
+  if (document.readyState === "complete") setTimeout(idle, 3000);
+  else addEventListener("load", function () { setTimeout(idle, 3000); }, { once: true });
   ["pointerdown", "keydown"].forEach(function (ev) {
     addEventListener(ev, loadGtag, { once: true, passive: true });
   });

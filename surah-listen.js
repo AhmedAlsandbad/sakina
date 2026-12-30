@@ -128,7 +128,7 @@
       if (audio.readyState >= 1) go(); else { audio.addEventListener("loadedmetadata", go, { once: true }); audio.load(); }
     });
     if (window.sakinaTrack) window.sakinaTrack("surah_listen", { surah: n, ayah: startAt, voice: v.id });
-    if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title: (document.querySelector(".surah-banner b") || {}).textContent || "", artist: v.name, album: "سكينة" }); } catch (e) {}
+    if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title: (document.querySelector(".surah-banner b") || {}).textContent || "", artist: v.name, album: "سكينة", artwork: window.sakinaLockArt ? window.sakinaLockArt() : undefined }); } catch (e) {}
   }
   /* Dec 27: a dropped recitation reconnects at the second it dropped. */
   function fail() {
