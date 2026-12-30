@@ -2840,7 +2840,7 @@ main.seo .sp-btn{background:#1f6b4a!important;color:#fff!important;box-shadow:0 
 /* Dec 25 site pass 2 (adhkar, ruqyah, links into the app). One main action per card in calm green;
    secondary actions are small outline circles with their name kept for screen readers. */
 main.seo .dhikr-tap .count-btn{background:#1f6b4a!important;color:#fff!important;border:0!important;box-shadow:0 1px 2px rgba(0,0,0,.18)!important}
-:root:not([data-theme="light"]) main.seo .dhikr-tap .count-btn{background:#2f8a62!important}
+:root:not([data-theme="light"]) main.seo .dhikr-tap .count-btn{background:#2b8159!important}
 @media (prefers-color-scheme:light){:root:not([data-theme]) main.seo .dhikr-tap .count-btn{background:#1f6b4a!important}}
 main.seo .dhikr-tap .fav-btn,main.seo .dhikr-share-btn{width:44px!important;min-width:44px;height:44px!important;min-height:44px!important;padding:0!important;border-radius:999px!important;display:inline-grid!important;place-items:center;background:transparent!important;border:1px solid var(--rule)!important;color:var(--dim)!important;box-shadow:none!important}
 main.seo .dhikr-share-btn>span{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -5366,6 +5366,22 @@ html[data-pv] body #sheet.sk2>.sk-backdrop{-webkit-mask:linear-gradient(#000 cal
 html body .seek-wrap{position:relative}
 html body .seek-wrap .sk-seektip{position:absolute;bottom:calc(100% + 8px);transform:translateX(-50%);padding:3px 9px;border-radius:999px;background:var(--pl-ctrl,var(--gold));color:var(--pl-bg,#fff);font:600 .8125rem/1.3 var(--f-ui,system-ui);font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s}
 html body .seek-wrap.is-drag .sk-seektip{opacity:1}
+/* Dec 30 (audit note): at 320 the English pages' header was wider than the screen and «العربية» was cut. The logo gives up
+   some width and the gaps close; every button stays 44 high and at least 44 wide. The mushaf's title line keeps juz and page */
+@media (max-width:359px){
+  html body header.top .wrap{padding-inline:10px!important;gap:6px!important}
+  html body header.top .hd{gap:2px!important;flex:none}
+  html[lang="en"] body header.top .logo{flex:none;width:56px;overflow:visible}
+  html[lang="en"] body header.top .logo svg{width:56px!important;height:auto!important}
+  html[lang="en"] body header.top .hd .icon-btn.lang-switch[lang="ar"]{padding:0 2px!important;font-size:12px!important}
+  .tabs-bottom a{white-space:nowrap;letter-spacing:-.01em}
+  .mx-title{min-width:0;flex:1 1 auto}#mxMeta{font-size:.6875rem;white-space:nowrap}
+}
+/* Dec 30: on the short dua pages the related links stood outside the content column, glued to each other in one line */
+main.seo>.cluster-links{margin-top:28px}
+main.seo>.cluster-links h2{font-size:1rem;margin:0 0 8px;text-align:start}
+main.seo>.cluster-links .links{display:flex;flex-wrap:wrap;gap:8px}
+main.seo>.cluster-links .links a{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border:1px solid var(--rule);border-radius:999px;background:var(--panel);color:var(--ink);font-size:.875rem;text-decoration:none!important}
 /* Row 112 (Dec 29): the mushaf turns like a page in the hand, and one way leads back to the ayah you stopped at.
    While a page turns, the two sheets lie on each other; the drawing of the page itself is never changed. */
 #qReading #readingVerses{touch-action:pan-y pinch-zoom}
@@ -5495,6 +5511,11 @@ html.read-focus .mx-tools button{min-height:48px;padding:2px}
 html.read-focus #qReading .mushaf-page{padding:0 4px!important}
 /* Row 121 follow-up: with the mushaf tools hidden, the page sits in the middle of the height instead of at the top (no crop, no stretch) */
 html.read-focus:not(.mx-ui) #qReading#qReading>.reading-layout{display:flex!important;flex-direction:column;justify-content:center;align-items:stretch!important;min-height:100%}
+/* Row 128 (his Dec 30 iPhone screenshot): in «العصر بعد ١٩ دقيقة» the «بعد» was thin and faded in another weight, so the line
+   read as three pieces. It now takes the time's own face, weight and size, a touch softer in colour, on the same baseline */
+html body .scene #scNextTx .in{font-family:var(--f-body)!important;font-size:clamp(1.0625rem,4.6vw,1.25rem)!important;font-weight:600!important;color:rgba(255,248,236,.9)!important;letter-spacing:0}
+/* the date pill: space on both sides of the dot between the Hijri and the Gregorian date (the pill is inline-block, so no gap) */
+html body .scene #hubDate .hd-sep{margin-inline:6px}
 /* Row 126 (Dec 30): colours that hold in Paper and Night on every page (design audit findings 9, 12 and 13).
    Play and the main action of a card are gold everywhere, green is kept for "done". Fields, lists and the browser's own
    controls take the site's colours, and the hint text in a field is the site's soft ink, not the browser's grey.

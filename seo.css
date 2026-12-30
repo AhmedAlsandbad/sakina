@@ -368,7 +368,7 @@ html body header .hd>a.chip.primary:hover{background:color-mix(in srgb,var(--gol
    screen; compact row, text + thin bar + filter, 44px touch kept. */
 .seo-content .adhkar-progress{padding:8px 14px!important;min-height:44px;border-radius:999px}
 .seo-content .adhkar-progress .bar{height:5px}
-.seo-content .adhkar-progress .fav-filter{min-height:44px;padding:4px 12px;border-radius:999px}
+.seo-content .adhkar-progress .fav-filter{margin:0;min-height:44px;padding:4px 12px;border-radius:999px}
 html body .seo-content .adhkar-progress{padding-block:8px!important}
 
 /* Dec 27 (Mo: tashkeel needs much fixing + card background not the best;
