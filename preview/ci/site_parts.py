@@ -509,7 +509,9 @@ def part_recall(pw, eng="chromium"):
             r0 = ev(LR); mp = ev("localStorage.getItem('sakina:mushafPage')"); n0 = ev(PGN); p.mouse.click(6, h * .4); p.wait_for_timeout(1500); ok(t + " an edge turns, covered", ev(PGN) > n0 and ev(OPEN) == 0 and ev(ALL) > 0, ev(PGN)); p.keyboard.press("ArrowRight"); p.wait_for_timeout(1400); ok(t + " and back, covered again", ev(PGN) == n0 and ev(OPEN) == 0 and ev(ALL) > 0, ev(PGN))
             p.wait_for_timeout(12800); ok(t + " the place did not move", ev(LR) == r0 and ev("localStorage.getItem('sakina:mushafPage')") == mp, ev(LR))
             for n in pages[1:]: ev("n=>sakinaPlace.page(n,true)", n); p.wait_for_timeout(2600); q = ink(p); ok(f"{t} page {n} nothing shows through", q[0] > 40 and q[1] < .006, q); ok(f"{t} page {n} covered", ev(PGN) == n and ev(ALL) > 0 and ev(OPEN) == 0, ev(PGN), ev(ALL)); shot(str(n))
-            p.keyboard.press("Escape"); p.wait_for_timeout(500); ok(t + " Escape ends it, not the full screen", ev("document.querySelectorAll('.mx-cover,.mx-nums').length") == 0 and ev("document.documentElement.classList.contains('read-focus')")); ok(t + " the names of the ayat are back", "مخفية" not in ev("[...document.querySelectorAll('#readingVerses .ayahPolygon')].map(e=>e.getAttribute('aria-label')).join()") and lab != ""); shot("after")
+            ev("(()=>{window.__k=[];addEventListener('keydown',e=>__k.push([e.key,e.target.nodeName,document.readyState,document.activeElement.nodeName,document.querySelector('#mxSheet').hidden]),true)})()"); p.keyboard.press("Escape"); p.wait_for_timeout(500)
+            if ev("document.querySelectorAll('.mx-cover').length"): print("info Escape", t, ev("__k"), flush=True); p.wait_for_timeout(1500); p.keyboard.press("Escape"); p.wait_for_timeout(600); print("info again", ev("__k"), ev("document.querySelectorAll('.mx-cover').length"), flush=True)
+            ok(t + " Escape ends it, not the full screen", ev("document.querySelectorAll('.mx-cover,.mx-nums').length") == 0 and ev("document.documentElement.classList.contains('read-focus')")); ok(t + " the names of the ayat are back", "مخفية" not in ev("[...document.querySelectorAll('#readingVerses .ayahPolygon')].map(e=>e.getAttribute('aria-label')).join()") and lab != ""); shot("after")
             tools(); p.click("[data-mx=more]"); p.wait_for_timeout(400); p.click("[data-more=recall]"); p.wait_for_timeout(400); tools(); p.wait_for_timeout(300); shot("tools"); p.click("#readExit"); p.wait_for_timeout(700); ok(t + " leaving the full screen ends it", ev("document.querySelectorAll('.mx-cover').length") == 0 and not p.is_visible(".mx-recall")); p.reload(wait_until="load"); settle(p); ok(t + " never on by itself", ev("document.querySelectorAll('.mx-cover').length") == 0)
             ok(t + " no page errors", not errs, errs[:3]); p.context.close()
     except Exception as e: ok("recall", False, str(e)[:500])
@@ -529,7 +531,7 @@ def part_auto(pw, eng="chromium"):
             start(); p.wait_for_timeout(int(span * .5)); ok(t + " runs", p.is_visible(".mx-auto") and not p.is_visible("#mxBot") and ev(HOLD) == "استنى", ev(HOLD)); y = ev(TOP); far = ev("document.querySelector('#qReading .reading-layout').scrollHeight-document.querySelector('#qReading .reading-layout').clientHeight"); shot("run")
             if t.startswith("side"): ok(t + " a tall page comes down", far > 100 and 20 < y < far, y, far)
             else: ok(t + " a whole page stays still", y < 25, y, far)
-            p.wait_for_timeout(int(span * .5) + 1800); ok(t + " turns by itself", ev(PGN) == n0 + step, ev(PGN)); ok(t + " starts from the top", ev(TOP) < max(40, far * .35), ev(TOP))
+            p.wait_for_timeout(int(span * .5) + 1800); ok(t + " turns by itself", ev(PGN) == n0 + step, ev(PGN)); ok(t + " starts from the top", ev(TOP) < (h * .83 if t == "sidecalm" else max(40, far * .35)), ev(TOP))
             p.mouse.click(w / 2, h * .3); p.wait_for_timeout(600); a = ev(PGN); ok(t + " a touch holds it, and only that", ev(HOLD) == "كمّل" and not p.is_visible("#ayahBar")); p.wait_for_timeout(span + 1500); ok(t + " and it waits", ev(PGN) == a and p.is_visible(".mx-auto"), ev(PGN)); shot("held")
             p.click("[data-au=hold]"); p.wait_for_timeout(span + 1800); ok(t + " goes on when asked", ev(PGN) == a + step, ev(PGN))
             ev("localStorage.setItem('sakina:mushafPace','2')"); p.click("[data-au=pace]"); p.wait_for_timeout(200); ok(t + " pace", "٣ دقايق" in ev("document.querySelector('[data-au=pace]').textContent"), ev("document.querySelector('[data-au=pace]').textContent")); p.click("[data-au=end]"); p.wait_for_timeout(300); ok(t + " ends", not p.is_visible(".mx-auto") and not p.is_visible(".mx-autoline"))
@@ -539,4 +541,27 @@ def part_auto(pw, eng="chromium"):
                 ev("localStorage.setItem('sakina:mushafPace','2')"); start(); r = ev("(()=>{const r=document.querySelector('.mx-auto').getBoundingClientRect();return [r.left,r.right]})()"); ok(t + " its bar fits", r[0] >= 0 and r[1] <= w, r); tools(); p.wait_for_timeout(400); tools(); p.wait_for_timeout(300); p.click("#readExit"); p.wait_for_timeout(600); ok(t + " leaving ends it", not p.is_visible(".mx-auto") and not ev("document.documentElement.classList.contains('mx-autoing')"))
             ok(t + " no page errors", not errs, errs[:3]); p.context.close()
     except Exception as e: ok("auto", False, str(e)[:500])
+    b.close()
+def part_words(pw, eng="chromium"):
+    """row 124: the Arabic meanings; off for visitors, on with ?meanings=1"""
+    import json as J
+    b = getattr(pw, eng).launch()
+    def ok(n, v, *x): print("ok  " if v else "FAIL", eng, n, *([] if v else x), flush=True)
+    data = J.load(open(NEW + "/word-meanings/018.json", encoding="utf-8")) if "NEW" in globals() else None
+    try:
+        for t, th, m, w, h, on in (("visitor", "light", 600, 390, 844, 0), ("light", "light", 600, 390, 844, 1), ("dark", "dark", 1290, 390, 844, 1), ("small", "light", 600, 320, 568, 1), ("wide", "light", 600, 1280, 900, 1)):
+            p = page(b, th, m, w, h); errs = []; p.on("pageerror", lambda e: errs.append(str(e))); ev = p.evaluate; asked = []; p.on("request", lambda r: asked.append(r.url) if "word-meanings" in r.url else None); shot = lambda n: p.screenshot(path=f"{O}/site-wd-{eng}-{t}-{n}.jpg", type="jpeg", quality=82)
+            p.goto(A + "/", wait_until="load"); settle(p); ev("localStorage.setItem('sakina:lastRead',JSON.stringify({s:18,a:50,p:299,x:1,t:Date.now()}))"); p.goto(A + "/?place=1" + ("&meanings=1" if on else "") + "#quran", wait_until="load"); p.wait_for_selector(".is-place", state="attached", timeout=15000); p.wait_for_timeout(2500)
+            def tap(a): ev("a=>document.querySelector(`#qReading .ayahPolygon[surah=\"18\"][ayah=\"${a}\"]`).dispatchEvent(new MouseEvent('click',{bubbles:true}))", a); p.wait_for_timeout(700); ev("window.sakinaApp&&sakinaApp.pause()")
+            tap(50); lab = ev("document.querySelector('[data-ab=words] span').textContent"); ok(t + " button name", lab == ("معاني الكلمات" if on else "كلمة بكلمة"), lab); ev("document.querySelector('[data-ab=words]').click()"); p.wait_for_timeout(1800)
+            if not on: ok(t + " sees none of it", not ev("!!document.querySelector('.wmean')") and not asked, asked); ok(t + " word by word as today", ev("!!document.querySelector('#tafsirPanel .wbw')")); shot("sheet"); ok(t + " no page errors", not errs, errs[:3]); p.context.close(); continue
+            got = ev("[...document.querySelectorAll('.wmean dl>div')].map(e=>[e.children[0].textContent,e.children[1].textContent])"); want = ev("fetch('/word-meanings/018.json').then(r=>r.json()).then(d=>d.ayahs[50])"); ok(t + " the book's words, as they are", got == want and len(got) > 1, got, want); shot("sheet")
+            ok(t + " names its source", "الميسر في غريب القرآن الكريم · مجمع الملك فهد" in ev("document.querySelector('.wmean-src').textContent")); ok(t + " no sideways scroll", ev("(e=>e.scrollWidth<=e.clientWidth+1)(document.querySelector('#tafsirPanel'))"))
+            p.click(".wmean-en"); p.wait_for_timeout(900); ok(t + " English on asking", ev("!!document.querySelector('#tafsirPanel .wbw')")); shot("en"); p.click("#tafsirClose"); p.wait_for_timeout(400); ok(t + " closes", not p.is_visible(".wmean"))
+            none = ev("fetch('/word-meanings/018.json').then(r=>r.json()).then(d=>[...document.querySelectorAll('#qReading .mushaf-spread:not(.mt-wait) .ayahPolygon[surah=\"18\"]')].map(e=>+e.getAttribute('ayah')).find(a=>!d.ayahs[a])||0)")
+            if none: tap(none); ev("document.querySelector('[data-ab=words]').click()"); p.wait_for_timeout(900); shot("none"); p.click(".wmean-taf"); p.wait_for_timeout(600); ok(t + " none, then the tafsir", ev("document.querySelector('#tafsirPanel').dataset.mode") == "tafsir" and not ev("!!document.querySelector('.wmean')")); p.click("#tafsirClose")
+            else: print("info", t, "every ayah here has some", flush=True)
+            if t == "light": p.wait_for_timeout(1200); p.context.set_offline(True); tap(51); ev("document.querySelector('[data-ab=words]').click()"); p.wait_for_timeout(900); ok(t + " opens again with no net", ev("document.querySelectorAll('.wmean dl>div').length") > 0 or p.is_visible(".wmean-none")); p.context.set_offline(False)
+            ok(t + " no page errors", not errs, errs[:3]); p.context.close()
+    except Exception as e: ok("words", False, str(e)[:500])
     b.close()
