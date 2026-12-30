@@ -1043,7 +1043,7 @@ def preloads_for(page: dict, en: bool) -> str:
         files = ["readex-pro-400-arabic.woff2", "reem-kufi-600-arabic.woff2",
                  "amiri-700-arabic.woff2"]
     if not en and scenery_of(page["path"]) and "amiri-700-arabic.woff2" in files:
-        files[-1] = "aref-ruqaa-700-arabic-subset.woff2"  # the title over the picture is in Aref Ruqaa: half the size of the font it replaces
+        files = ["aref-ruqaa-700-arabic-subset.woff2"] + files[:-1]  # the title over the picture is in Aref Ruqaa: half the size of the font it replaces
     return "".join(link(f) for f in files)
 
 
