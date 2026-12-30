@@ -252,3 +252,17 @@ def part_perfs(pw, *paths):
                 p.goto(base + path, wait_until="load"); p.wait_for_timeout(5000); m = p.evaluate("M"); f = p.evaluate("Math.round((performance.getEntriesByName('first-contentful-paint')[0]||{}).startTime)"); R[n].append((round(m["lcp"]), f, round(m["cls"], 3), round(m["long"]), m.get("w"))); p.context.close()
         for n, r in R.items(): print(path, n, "lcp", st.median(x[0] for x in r), "fcp", st.median(x[1] for x in r), "cls", st.median(x[2] for x in r), "long", st.median(x[3] for x in r), r[2][4], flush=True)
     b.close()
+
+def part_why(pw, w="390", *pages):
+    """every empty band over 32 px, with the margins, paddings and gaps that make it, new against today's"""
+    B = serve(OLD); b = pw.chromium.launch()
+    J = """()=>{const M=document.querySelector('main')||document.body,R=[];for(const e of M.querySelectorAll('*')){if(e.closest('.wscene,.scene,[hidden]')||e.closest('svg')&&e.tagName!=='svg')continue;const c=getComputedStyle(e);if(c.visibility==='hidden'||c.display==='none'||!e.getClientRects().length)continue;const r=e.getBoundingClientRect();if(r.height<4||r.width<4||c.position==='fixed')continue;const own=[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()),box=(c.backgroundColor!=='rgba(0, 0, 0, 0)'||c.borderTopWidth!=='0px'||c.boxShadow!=='none')&&r.height<900;if(own||box||/^(IMG|svg|INPUT|SELECT|BUTTON|HR)$/i.test(e.tagName))R.push([r.top+scrollY,r.bottom+scrollY,e])}
+    R.sort((a,b)=>a[0]-b[0]);const N=e=>(e.id?'#'+e.id:e.tagName.toLowerCase())+(typeof e.className==='string'&&e.className?'.'+e.className.trim().split(/\\s+/).slice(0,2).join('.'):''),out=[];let end=R[0]?R[0][1]:0,last=R[0]&&R[0][2];
+    const chain=(e,top,o)=>{const a=[];for(let x=e;x&&x!==M.parentElement&&a.length<6&&!x.contains(o);x=x.parentElement){const c=getComputedStyle(x),s=top?['marginTop','paddingTop']:['marginBottom','paddingBottom'];const m=s.map(k=>parseFloat(c[k])||0);a.push(N(x)+(m[0]||m[1]?' m'+Math.round(m[0])+' p'+Math.round(m[1]):''))}return a.join(' < ')};
+    for(const [t,bt,e] of R){if(t-end>32){let p=last;while(p&&!p.contains(e))p=p.parentElement;out.push([Math.round(t-end),Math.round(end),(last.textContent||'').trim().slice(0,20)+' | '+(e.textContent||'').trim().slice(0,20),'up: '+chain(last,0,e),'down: '+chain(e,1,last),'in: '+N(p)+' gap '+getComputedStyle(p).rowGap])}if(bt>end){end=bt;last=e}}
+    return out}"""
+    for u in ("/", "/#quran", "/#ruqyah", "/#adhkar", "/reciters/", "/ramadan/", "/weekly-wird/", "/memorization-quiz/", "/quran/", "/adhkar/", "/adhkar/morning/", "/adhkar/distress/", "/adhkar/istikhara/", "/adhkar/after-prayer/", "/ruqyah/", "/tasbih/"):
+        for n, base in (("new", A), ("main", B)):
+            p = page(b, "light", 600, int(w), 844); p.goto(base + u, wait_until="load"); settle(p); p.evaluate("(async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=600){scrollTo({top:y,behavior:'instant'});await new Promise(r=>setTimeout(r,90))}scrollTo({top:0,behavior:'instant'})})()"); p.wait_for_timeout(1500); r = p.evaluate(J)
+            print("##", u, n, *(["\n   %d at %d  %s\n        %s\n        %s\n        %s" % tuple(x) for x in r]), flush=True); p.context.close()
+    b.close()
