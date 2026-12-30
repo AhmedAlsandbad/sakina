@@ -282,3 +282,4 @@ html:root.wp-home body #v-radio>.hub-note-wrap{margin-top:2px!important}html:roo
 html:root:is(.wp-reciters,.wp-ramadan,.wp-khatma,.wp-quiz,.wroom-on) main.seo .seo-content>:is(div,form,ul,nav,.grid)+h2,html:root:is(.wp-reciters,.wp-ramadan,.wp-khatma,.wp-quiz,.wroom-on) main.seo .seo-content>:is(form,div,section:has(>div:last-child))+section:not(.box)>h2{margin-top:29px!important}
 html:root:is(.wp-reciters,.wp-ramadan,.wp-khatma,.wp-quiz,.wroom-on) main.seo .related{margin-top:26px!important}
 html:root.wp-reciters main.seo .reciter-directory{margin-bottom:0!important}html:root.wp-reciters main.seo .reciter-directory+h2{margin-top:22px!important}
+html:root.wroom-on main.seo p:has(+.adhkar-intro-after){margin-bottom:0!important}
