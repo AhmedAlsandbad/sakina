@@ -2603,7 +2603,7 @@ function renderAdhkar() {
   adhProgress(st); adhShow(Math.max(0, [...$$("#adhList .dhikr")].findIndex(x => !x.classList.contains("done"))), 0);
 }
 /* row 144: one dhikr at a time, as on the adhkar pages; «اعرضهم كلهم» brings the list back, and both remember the same choice */
-let adhAt = 0, adhAll = +store.get("dhikrAll", 0) === 1;
+var adhAt = 0, adhAll = +store.get("dhikrAll", 0) === 1;
 function adhShow(i, dir) {
   const list = $("#adhList"), cells = [...list.querySelectorAll(".dhikr-cell")], nav = $("#adhNav"); nav.hidden = cells.length < 2; if (!cells.length) { list.classList.remove("adh-one"); return; }
   adhAt = Math.max(0, Math.min(i, cells.length - 1)); list.classList.toggle("adh-one", !adhAll); cells.forEach((c, k) => c.classList.toggle("now", k === adhAt));
