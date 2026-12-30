@@ -565,3 +565,18 @@ def part_words(pw, eng="chromium"):
             ok(t + " no page errors", not errs, errs[:3]); p.context.close()
     except Exception as e: ok("words", False, str(e)[:500])
     b.close()
+def part_starts(pw, eng="chromium"):
+    """row 142: how far down the first thing to use is, on every inner page at his phone's size; and the gaps under it"""
+    b = getattr(pw, eng).launch(); U = "/#quran /#ruqyah /#adhkar /#prayer /ruqyah/ /surah/al-kahf/ /reciters/ /adhkar/morning/ /adhkar/evening/ /duas/ /khatma/ /quiz/ /tasbih/ /weekly-wird/ /ramadan/ /radio/ /prayer-times/ /prayer-times/dubai/ /reciters/minshawi/ /friday-kahf/ /search/ /mushaf/".split()
+    J = """()=>{const v=document.querySelector('main.seo')||document.querySelector('.view:not([hidden])');if(!v)return null;const vis=e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return r.width>40&&r.height>10&&c.visibility!='hidden'&&!e.closest('[aria-hidden=true],.crumbs')};
+      const act=[...v.querySelectorAll('button,a,input,select')].filter(e=>vis(e)&&!e.closest('.seo-share-ic,.crumbs')&&!e.matches('.seo-share-ic'));const y=e=>Math.round(e.getBoundingClientRect().top+scrollY);act.sort((a,b)=>y(a)-y(b));const h=v.querySelector('h1,h2');
+      const kids=[...((v.querySelector('.seo-body')||v).children)].filter(vis).map(e=>{const r=e.getBoundingClientRect();return [(e.id?'#'+e.id:'.'+(e.className||e.nodeName).toString().split(' ')[0]).slice(0,18),Math.round(r.top+scrollY),Math.round(r.bottom+scrollY)]});
+      return {first:act[0]&&y(act[0]),what:act[0]&&(act[0].textContent||act[0].placeholder||'').trim().slice(0,24),title:h&&Math.round(h.getBoundingClientRect().bottom+scrollY),kids:kids.slice(0,7)}}"""
+    p = page(b, "light", 600, 393, 660, is_mobile=True)
+    for u in U:
+        try:
+            r = p.goto(A + u, wait_until="load"); 
+            if u.startswith("/#"): p.reload(wait_until="load")
+            settle(p); p.wait_for_timeout(900); q = p.evaluate(J); print("info", u, r and r.status, q and [q["title"], q["first"], q["what"]], q and " ".join(f"{k[0]}:{k[1]}-{k[2]}" for k in q["kids"]), flush=True); p.screenshot(path=f"{O}/site-st-{(u.strip('/#').replace('/','-').replace('#','') or 'home')+('-tab' if '#' in u else '')}.jpg", type="jpeg", quality=78)
+        except Exception as e: print("info", u, "ERR", str(e)[:120], flush=True)
+    b.close()
