@@ -6,7 +6,7 @@
   function loadRuntime() {
     if (window.__sakinaPwaLoader || document.querySelector('script[data-sakina-runtime-loader]')) return;
     var runtime = document.createElement("script");
-    runtime.src = "/app-loader.js?v=8613db5f";
+    runtime.src = "/AhmedAlsandbad/sakina/preview-dec29-quiz/app-loader.js?v=8613db5f";
     runtime.async = false;
     runtime.dataset.sakinaRuntimeLoader = "1";
     document.head.appendChild(runtime);
@@ -50,7 +50,7 @@
       return;
     }
     var core = document.createElement("script");
-    core.src = "/seo-core.js?v=e883ab26";
+    core.src = "/AhmedAlsandbad/sakina/preview-dec29-quiz/seo-core.js?v=e883ab26";
     core.async = false;
     core.dataset.sakinaSeoCore = "1";
     core.onload = loadRuntime;
@@ -88,7 +88,7 @@
   }
   ["touchstart", "pointerover", "focusin"].forEach(function (ev) {
     document.addEventListener(ev, function (e) {
-      var a = e.target.closest && e.target.closest('a[href^="/adhkar/"],a[href^="/en/adhkar/"]');
+      var a = e.target.closest && e.target.closest('a[href^="/AhmedAlsandbad/sakina/preview-dec29-quiz/adhkar/"],a[href^="/AhmedAlsandbad/sakina/preview-dec29-quiz/en/adhkar/"]');
       if (a) prefetch(a);
     }, { passive: true, capture: true });
   });

@@ -19,7 +19,7 @@
      the whole ayah and glides a long one upward.
    - «صفحة المصحف»: the Madina-mushaf page that holds the recited ayah (page
      boundaries, juz and page number from Tanzil quran-data, CC BY 3.0, as in
-     /mushaf/), set as text on a paper card with the recited ayah highlighted;
+     /AhmedAlsandbad/sakina/preview-dec29-quiz/mushaf/), set as text on a paper card with the recited ayah highlighted;
      the page turns by itself when the recitation moves to the next page.
 
    Text and timings come from player-text.js (Tanzil Uthmani verbatim; mp3quran
@@ -246,7 +246,7 @@
        to guess that. Shown only in clean page mode (player-stage.css). */
     ctrl.appendChild(iconBtn("stg-ic stg-cleanexit", "الخروج من ملء الشاشة", SVG.expand, "clean-exit"));
     var brand = el("div", "stg-brand");
-    var logo = el("img", "", { src: "/sakina-logo.svg", alt: "", width: "22", height: "22" });
+    var logo = el("img", "", { src: "/AhmedAlsandbad/sakina/preview-dec29-quiz/sakina-logo.svg", alt: "", width: "22", height: "22" });
     var bt = el("span");
     bt.innerHTML = "<b>سكينة قرآن</b> · <span dir=\"ltr\">sakinaquran.net</span>";
     brand.appendChild(logo);
@@ -512,7 +512,7 @@
   function loadVerseCard() {
     if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
     return cardP || (cardP = new Promise(function (res, rej) {
-      var t = document.createElement("script"); t.src = "/verse-card.js?v=a1940818"; t.async = true;
+      var t = document.createElement("script"); t.src = "/AhmedAlsandbad/sakina/preview-dec29-quiz/verse-card.js?v=a1940818"; t.async = true;
       t.onload = function () { window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card")); };
       t.onerror = function () { cardP = null; rej(new Error("card")); };
       document.head.appendChild(t);
@@ -908,7 +908,7 @@
     if (!mushafLoading) {
       mushafLoading = new Promise(function (resolve, reject) {
         var s = document.createElement("script");
-        s.src = "/mushaf-data.js?v=60f2622b";
+        s.src = "/AhmedAlsandbad/sakina/preview-dec29-quiz/mushaf-data.js?v=60f2622b";
         s.onload = resolve;
         s.onerror = function () { mushafLoading = null; reject(new Error("mushaf-data")); };
         document.head.appendChild(s);

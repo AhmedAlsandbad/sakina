@@ -1,4 +1,4 @@
-/* Sakina unified progress dashboard (/progress/, /en/progress/).
+/* Sakina unified progress dashboard (/AhmedAlsandbad/sakina/preview-dec29-quiz/progress/, /AhmedAlsandbad/sakina/preview-dec29-quiz/en/progress/).
    Read-only view over what already lives on this device — weekly wird
    (sakina:wird), memorization quiz + SRS (sakina:quiz), adhkar counters
    (sakina:seoAdhkar:<path> per page, sakina:tasbih), listening history
@@ -46,7 +46,7 @@
     plans: { juz1: "جزء في الأسبوع", juz3: "٣ أجزاء في الأسبوع", juz7: "٧ أجزاء في الأسبوع", pages: "٥ صفحات يوميًا", surahs: "سورة كل يوم" },
     adhkarPages: { morning: "أذكار الصباح", evening: "أذكار المساء", sleep: "أذكار النوم", "after-prayer": "أذكار بعد الصلاة" }
   };
-  var base = EN ? "/en" : "";
+  var base = EN ? "/AhmedAlsandbad/sakina/preview-dec29-quiz/en" : "";
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>\"]/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
@@ -104,7 +104,7 @@
     Object.keys(v).forEach(function (id) { sum += Math.max(0, +v[id] || 0); });
     if (!sum) return;
     var path = base + "/adhkar/" + pr[1] + "/";
-    var row = adhkarRows.filter(function (r) { return r.path === path || r.path === "/adhkar/" + pr[1] + "/"; })[0];
+    var row = adhkarRows.filter(function (r) { return r.path === path || r.path === "/AhmedAlsandbad/sakina/preview-dec29-quiz/adhkar/" + pr[1] + "/"; })[0];
     if (row) row.sum += sum;
     else adhkarRows.push({ path: path, label: T.adhkarPages[pr[1]] || pr[1], sum: sum });
     adhkarTotal += sum;
@@ -256,7 +256,7 @@
       window.SakinaReminders.showSettings();
     } else {
       // Reminders module loads lazily; the home page opens the same modal.
-      location.href = (EN ? "/en/" : "/") + "?reminders=1";
+      location.href = (EN ? "/AhmedAlsandbad/sakina/preview-dec29-quiz/en/" : "/") + "?reminders=1";
     }
   });
 })();

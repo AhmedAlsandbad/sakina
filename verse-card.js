@@ -10,7 +10,7 @@
    balanced lines with room for its marks, then the reference and the brand.
    An English card adds the translation under the Arabic; an Arabic ayah card
    can add the tafsir or the Pickthall English translation (fetched per surah
-   from /quran-text-en/, only when the chip is turned on), and the reciter's
+   from /AhmedAlsandbad/sakina/preview-dec29-quiz/quran-text-en/, only when the chip is turned on), and the reciter's
    name when the caller knows it. Seven looks (scenery dawn/night/dusk, the
    mushaf page, emerald green-and-gold, dawn light, minimal) and three sizes
    (square, post 4:5, story 9:16 with platform safe zones); the choice is
@@ -38,7 +38,7 @@
   function deepUrl(c) {
     if (c.url) return c.url;
     if (c.surah >= 1 && c.surah <= 114 && c.ayah >= 1)
-      return "https://sakinaquran.net" + (c.lang === "en" ? "/en" : "") + "/surahs/" + SLUGS[c.surah - 1] + "/#ayah-" + c.ayah;
+      return "https://sakinaquran.net" + (c.lang === "en" ? "/AhmedAlsandbad/sakina/preview-dec29-quiz/en" : "") + "/surahs/" + SLUGS[c.surah - 1] + "/#ayah-" + c.ayah;
     return "https://sakinaquran.net";
   }
   function shareText(c) {
@@ -678,7 +678,7 @@
     if (tr) tr.setAttribute("aria-pressed", String(pref.trans));
   }
   /* Pickthall translation, one small JSON per surah, fetched only when the
-     chip is on (public domain via Tanzil; see /sources/). */
+     chip is on (public domain via Tanzil; see /AhmedAlsandbad/sakina/preview-dec29-quiz/sources/). */
   var transCache = {};
   /* Each answer is tied to the card, surah and ayah that asked for it: a late answer for a card
      that was closed or replaced is dropped, so a card never gets another ayah's translation
@@ -687,7 +687,7 @@
     var c = cur;
     if (!c || c.lang === "en" || !(c.surah >= 1 && c.ayah >= 1) || c._trans) return Promise.resolve();
     var n = c.surah, a = c.ayah;
-    if (!transCache[n]) transCache[n] = fetch("/quran-text-en/" + String(n).padStart(3, "0") + ".json")
+    if (!transCache[n]) transCache[n] = fetch("/AhmedAlsandbad/sakina/preview-dec29-quiz/quran-text-en/" + String(n).padStart(3, "0") + ".json")
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .catch(function () { delete transCache[n]; return null; });
     return transCache[n].then(function (d) {
@@ -838,7 +838,7 @@
     if (sheetP) return sheetP;
     sheetP = new Promise(function (res) {
       var l = document.createElement("link"); l.rel = "stylesheet";
-      l.href = "/fonts.css?v=18bd6d95";
+      l.href = "/AhmedAlsandbad/sakina/preview-dec29-quiz/fonts.css?v=18bd6d95";
       l.onload = res; l.onerror = res; document.head.appendChild(l);
     });
     return sheetP;
