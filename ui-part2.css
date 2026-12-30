@@ -5542,3 +5542,5 @@ html.read-focus .toast{z-index:73;bottom:calc(env(safe-area-inset-bottom,0px) + 
 .mx-obar{grid-column:1/-1;height:4px;border-radius:4px;background:linear-gradient(to left,var(--gold) var(--got,0%),color-mix(in srgb,var(--rule) 70%,transparent) var(--got,0%))}
 .mx-onote{margin:4px 2px 0;color:var(--dim);font-size:.8125rem;line-height:1.8}.mx-owipe{justify-self:start;min-height:44px}
 #readingVerses [data-page-near]{margin-top:8px}
+/* the note on a page that could not open reads in every look (it was dark on dark at night) */
+#qReading#qReading .mushaf-art-host>p,#qReading#qReading .mushaf-art-host>[data-page-near]{color:var(--ink)!important}#qReading .mushaf-art-host>p{line-height:1.8;padding-inline:12px;text-align:center}
