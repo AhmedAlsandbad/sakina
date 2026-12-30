@@ -52,6 +52,16 @@
   var hs = $("#hubSearch");
   if (hs) hs.onclick = function () {
     app.track && app.track("hub_search");
+    /* row 115 (Dec 29): the search opens right here on home (sakina-tools.js); the tools load on the first tap, so wait
+       for them a moment, and only if they cannot load fall back to the search in «اقرأ واستمع» */
+    if (window.sakinaTools && window.sakinaTools.homeSearch && window.sakinaTools.homeSearch()) return;
+    var waited = 0; (function wait() {
+      if (window.sakinaTools && window.sakinaTools.homeSearch) { if (window.sakinaTools.homeSearch()) return; }
+      else if ((waited += 100) < 3000) { setTimeout(wait, 100); return; }
+      oldSearch();
+    })();
+  };
+  var oldSearch = function () {
     if (location.hash !== "#quran") location.hash = "#quran";
     var tries = 0;
     (function focus() {

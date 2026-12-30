@@ -342,6 +342,30 @@
     return h + esc(txt.slice(at));
   }
 
+  /* Search by reference (Dec 30, review report): «2:255», «البقرة 255», «صفحة 300», «جزء 15» (and page 300, juz 15)
+     go straight to that place. The juz start pages are the weekly wird's own (wird.js JUZ_PAGE). */
+  var JUZ_PAGE = [1, 22, 42, 63, 82, 102, 122, 142, 162, 182, 202, 222, 242, 262, 282, 302, 322, 342, 362, 382, 402, 422, 442, 462, 482, 503, 522, 542, 562, 582];
+  var refNorm = function (t) { return String(t || "").replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+    .replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[،,؛:：\/\-]+/g, ":").replace(/\s*:\s*/g, ":").replace(/\s+/g, " ").trim().toLowerCase(); };
+  function parseRef(q, aliases, data) {
+    var t = refNorm(q), m, names = (app.suwar && app.suwar()) || {};
+    var count = function (s) { return data && data.ayahs && data.ayahs[s - 1] ? data.ayahs[s - 1].length : 286; };
+    var surahRef = function (s, a) { if (!(s >= 1 && s <= 114) || !(a >= 1 && a <= count(s))) return null;
+      return { kind: "ayah", s: s, a: a, label: "سورة " + names[s] + "، الآية " + ard(a), q: "surah=" + s + "&ayah=" + a }; };
+    if ((m = /^(\d{1,3}):(\d{1,3})$/.exec(t))) return surahRef(+m[1], +m[2]);
+    if ((m = /^(?:صفحه|الصفحه|ص|page|p)\s*:?\s*(\d{1,3})$/.exec(t)) && +m[1] >= 1 && +m[1] <= 604)
+      return { kind: "page", p: +m[1], label: "صفحة " + ard(+m[1]) + " في المصحف", q: "page=" + m[1] };
+    if ((m = /^(?:جزء|الجزء|ج|juz|juzz|para)\s*:?\s*(\d{1,2})$/.exec(t)) && +m[1] >= 1 && +m[1] <= 30)
+      return { kind: "juz", j: +m[1], label: "الجزء " + ard(+m[1]) + "، من صفحة " + ard(JUZ_PAGE[m[1] - 1]), q: "page=" + JUZ_PAGE[m[1] - 1] };
+    if ((m = /^(?:سوره\s+)?(.+?)\s*:?\s*(\d{1,3})$/.exec(t))) {
+      var nm = m[1].trim().replace(/^ال/, ""), want = +m[2], hit = 0;
+      if (aliases && aliases[m[1].trim()]) hit = aliases[m[1].trim()];
+      for (var i = 1; i <= 114 && !hit; i++) { var n2 = refNorm(names[i] || "").replace(/^ال/, ""); if (n2 && n2 === nm) hit = i; }
+      if (hit) return surahRef(hit, want);
+    }
+    return null;
+  }
+
   var Search = (function () {
     var box, input, status, list, more, surahBox, hits = [], shown = 0, timer = 0, data = null, lastQ = "", refinements = 0, started = false;
     /* Sakina's own pages (adhkar, prayer cities, tools), from site-index.json built by
@@ -382,9 +406,9 @@
       if (q && out.length < 6 && nq.length > 2) for (var j = 1; j <= 114 && out.length < 6; j++) {
         if (names[j] && out.indexOf(j) < 0 && normName(names[j]).indexOf(nq) > 0) out.push(j);
       }
-      var pg = pages(nq);
-      surahBox.hidden = !out.length && !pg.length;
-      surahBox.innerHTML = (out.length ? '<div class="group-h">السور</div>' + out.map(function (n) {
+      var pg = pages(nq), ref = q ? parseRef(q, ALIAS, data) : null;
+      surahBox.hidden = !out.length && !pg.length && !ref;
+      surahBox.innerHTML = (ref ? '<div class="group-h">انتقل إلى</div><a class="qs-page qs-ref" href="/mushaf/?' + esc(ref.q) + '"><b>' + esc(ref.label) + '</b><small>في المصحف</small></a>' : "") + (out.length ? '<div class="group-h">السور</div>' + out.map(function (n) {
         return '<div class="qs-surah"><span class="qs-num">' + ard(n) + '</span><b>سورة ' + esc(names[n]) + '</b><button type="button" class="chip" data-sq="listen" data-s="' + n + '">استمع</button><button type="button" class="chip" data-sq="read" data-s="' + n + '">اقرأ</button></div>';
       }).join("") : "") + (pg.length ? '<div class="group-h">في سكينة</div><div class="qs-pages">' + pg.map(function (e) {
         return '<a class="qs-page" href="' + esc(e.u) + '"><b>' + esc(e.t) + '</b><small>' + esc(e.k) + '</small></a>';
@@ -453,6 +477,9 @@
         data = d; buildIndex(d);
         if (input.value.trim() !== q) return;
         hits = runSearch(q);
+        /* review report: a found ayah stayed hidden when the search before it had none (the list was hidden then and
+           nothing showed it again) */
+        if (hits.length) $("#ayahHits").hidden = false;
         syncEmpty();
         status.textContent = hits.length ? (hits.length === 1 ? "آية واحدة" : ard(hits.length) + " آية") + " فيها «" + q + "»"
           : "مفيش نتايج لـ«" + q + "». جرّب كلمة أقصر أو اكتبها من غير همزات وتشكيل.";
@@ -485,7 +512,7 @@
       if (b.dataset.act === "more") { var x = li.querySelector(".qs-extra"), open = x.hidden; x.hidden = !open; b.setAttribute("aria-expanded", String(open)); if (open) b.hidden = true; return; }
       ayahAction(b.dataset.act, s, a);
     }
-    return { mount: mount };
+    return { mount: mount, normName: normName, alias: ALIAS, loadSite: loadSite, pages: function (nq) { return pages(nq); } };
   })();
   function ayahAction(kind, s, a) {
     if (kind === "listen") listenAyah(s, a);
@@ -1285,6 +1312,98 @@
   tools.offlineJob = Offline.job;
 
   /* ---------- mount ---------- */
+  /* =========================================================
+     Home search in place (row 115, Dec 29 his note: the home search sent him to «اقرأ واستمع» to search again)
+     The card on home opens into a field with the results right under it: places by reference, surahs, reciters,
+     stations, Sakina's pages and ayat; each result opens straight away.
+     ========================================================= */
+  var HomeSearch = (function () {
+    var card, panel, input, res, timer = 0, data = null, q0 = "";
+    function open() {
+      card = $("#hubSearch"); if (!card) return false;
+      if (!panel) build();
+      card.hidden = true; panel.hidden = false;
+      try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
+      Search.loadSite(); quran().then(function (d) { data = d; if (input.value.trim()) paint(); }).catch(function () {});
+      track("hub_search_open");
+      return true;
+    }
+    function close() { if (!panel) return; panel.hidden = true; card.hidden = false; input.value = ""; res.innerHTML = ""; try { card.focus({ preventScroll: true }); } catch (e) {} }
+    function build() {
+      panel = html("section", "hs-panel"); panel.setAttribute("role", "search"); panel.setAttribute("aria-label", "ابحث في سكينة");
+      panel.innerHTML = '<div class="search hs-field">' + IC.search + '<input id="hubQ" type="search" placeholder="سورة، قارئ، آية، إذاعة، ذكر… أو ٢:٢٥٥" autocomplete="off" enterkeyhint="search" aria-label="ابحث عن سورة أو قارئ أو آية أو إذاعة أو ذكر">'
+        + '<button type="button" class="hs-x" aria-label="إغلاق البحث"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>'
+        + '<div class="hs-res" aria-live="polite"></div>';
+      card.insertAdjacentElement("afterend", panel);
+      input = $("#hubQ", panel); res = $(".hs-res", panel);
+      input.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(paint, 160); });
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") { close(); return; }
+        if (e.key === "Enter") { var f = res.querySelector("a,button"); if (f) f.click(); }
+      });
+      $(".hs-x", panel).onclick = close;
+      res.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-h]"); if (!b) return;
+        var k = b.dataset.h; track("search_result_click", { area: "home", kind: k });
+        if (k === "page" || k === "ref" || k === "read" || k === "ayah") return; /* plain links; /mushaf/ links open the overlay */
+        e.preventDefault();
+        if (k === "listen") app.playSurah(+b.dataset.s);
+        else if (k === "ayahListen") listenAyah(+b.dataset.s, +b.dataset.a);
+        else if (k === "rec" && app.openReciter) app.openReciter(+b.dataset.id);
+        else if (k === "st") { var st = document.querySelector('#stations .st[data-st="' + b.dataset.st + '"]'); if (st) st.click(); }
+        else if (k === "allAyat") { var qq = input.value.trim(); location.hash = "#quran";
+          var tries = 0; (function fill() { var i = $("#ayahQ"); if (i && $("#v-quran") && !$("#v-quran").hidden) { i.value = qq; i.dispatchEvent(new Event("input", { bubbles: true })); return; } if (++tries < 40) setTimeout(fill, 100); })(); }
+      });
+    }
+    function group(h, rows) { return rows ? '<div class="group-h">' + h + "</div>" + rows : ""; }
+    function paint() {
+      var q = input.value.trim(); if (q === q0 && res.innerHTML) return; q0 = q;
+      if (!q) { res.innerHTML = ""; return; }
+      var nn = Search.normName, nq = nn(q), names = (app.suwar && app.suwar()) || {}, o = "";
+      var ref = parseRef(q, Search.alias, data);
+      if (ref) o += group("انتقل إلى", '<a class="hs-row hs-ref" data-h="ref" href="/mushaf/?' + esc(ref.q) + '"><b>' + esc(ref.label) + '</b><small>افتحها في المصحف</small></a>');
+      /* surahs by name, number or the names people use */
+      var num = +q.replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }), out = [];
+      var al = Search.alias[nq]; if (al) out.push(al);
+      for (var i = 1; i <= 114 && out.length < 4; i++) { var nm = names[i]; if (!nm || out.indexOf(i) >= 0) continue;
+        var n2 = nn(nm); if ((num && num === i && !ref) || (nq.length > 1 && (n2.indexOf(nq) === 0 || n2.replace(/^ال/, "").indexOf(nq.replace(/^ال/, "")) === 0))) out.push(i); }
+      o += group("السور", out.map(function (n) {
+        return '<div class="hs-row hs-surah"><a href="/mushaf/?surah=' + n + '" data-h="read" data-s="' + n + '"><span class="qs-num">' + ard(n) + '</span><b>سورة ' + esc(names[n]) + '</b></a>'
+          + '<button type="button" class="chip" data-h="listen" data-s="' + n + '">استمع</button></div>';
+      }).join(""));
+      /* reciters (the app's own list, as in «اقرأ واستمع») */
+      var recs = (app.reciters && app.reciters()) || [], rq = nq.replace(/^ال/, "");
+      if (rq.length > 1) {
+        var rr = recs.filter(function (r) { var rn = nn(r.name); return rn.split(" ").some(function (w) { return w.replace(/^ال/, "").indexOf(rq) === 0; }) || rn.indexOf(nq) === 0; }).slice(0, 5);
+        o += group("القرّاء", rr.map(function (r) { return '<a class="hs-row" href="#quran" data-h="rec" data-id="' + r.id + '"><b>' + esc(r.name) + '</b><small>افتح القارئ</small></a>'; }).join(""));
+      }
+      /* stations */
+      var sts = (window.SAKINA && SAKINA.STATIONS) || [];
+      if (nq.length > 1) {
+        var ss = sts.filter(function (x) { var t = nn((x.name || "") + " " + (x.full || "") + " " + (x.tag || "")); return t.split(" ").some(function (w) { return w.replace(/^ال/, "").indexOf(rq) === 0; }); }).slice(0, 3);
+        o += group("الإذاعات", ss.map(function (x) { return '<a class="hs-row" href="#radio" data-h="st" data-st="' + esc(x.id) + '"><b>' + esc(x.full || x.name) + '</b><small>استمع مباشرًا</small></a>'; }).join(""));
+      }
+      /* Sakina's pages (adhkar, prayer times, tools) */
+      var pg = Search.pages(nq.replace(/(^| )ال/g, "$1"));
+      o += group("في سكينة", pg.map(function (e) { return '<a class="hs-row" data-h="page" href="' + esc(e.u) + '"><b>' + esc(e.t) + '</b><small>' + esc(e.k) + '</small></a>'; }).join(""));
+      /* ayat */
+      var ay = "";
+      if (data && queryRe(q, false)) {
+        buildIndex(data);
+        var hits = runSearch(q);
+        ay = hits.slice(0, 4).map(function (h) { var r = h.row;
+          return '<div class="hs-row hs-ayah"><a href="/mushaf/?surah=' + r.s + '&ayah=' + r.a + '" data-h="ayah" data-s="' + r.s + '" data-a="' + r.a + '"><p class="qs-text">' + highlight(r.txt, h.spans) + '</p><small>سورة ' + esc(names[r.s] || "") + ' · الآية ' + ard(r.a) + '</small></a>'
+            + '<button type="button" class="chip" data-h="ayahListen" data-s="' + r.s + '" data-a="' + r.a + '">استمع</button></div>'; }).join("")
+          + (hits.length > 4 ? '<button type="button" class="more hs-all" data-h="allAyat">كل الآيات (' + ard(hits.length) + ')</button>' : "");
+      }
+      o += group("الآيات", ay);
+      res.innerHTML = o || '<p class="hs-none">مفيش نتايج لـ«' + esc(q) + '». جرّب كلمة أقصر، أو رقم سورة وآية زي ٢:٢٥٥.</p>';
+      track("search_quality", { area: "home", query_length: q.length, has_results: !!o });
+    }
+    return { open: open };
+  })();
+  tools.homeSearch = HomeSearch.open;
+
   function mountAll() { Search.mount(); Khatma.mount(); Memo.mountSheet(); Offline.mount(); Tasbih.mount(); Qibla.mount(); }
   /* home shortcut «القبلة»: open the prayer tab and bring the qibla card into view */
   document.addEventListener("click", function (e) {
