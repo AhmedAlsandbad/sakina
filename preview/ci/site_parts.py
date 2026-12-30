@@ -212,6 +212,12 @@ def part_gaps(pw, w="390"):
         for n, base in (("new", A), ("main", B)):
             p = page(b, "light", 600, int(w), 844); p.goto(base + (u if u != "/#radio" else "/"), wait_until="load"); settle(p); p.evaluate("(async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=600){scrollTo({top:y,behavior:'instant'});await new Promise(r=>setTimeout(r,120))}scrollTo({top:0,behavior:'instant'})})()"); p.wait_for_timeout(6000 if u == "/#radio" else 1500); r = p.evaluate(J); print(u, n, "height", r[1], *(["\n     " + str(x) for x in r[0]])); p.context.close()
     b.close()
+def part_narrow(pw):
+    b = pw.chromium.launch()
+    for u in ("/", "/#adhkar", "/adhkar/morning/", "/en/adhkar/morning/", "/en/", "/quran/", "/ruqyah/", "/tasbih/", "/adhkar/distress/", "/reciters/", "/ramadan/"):
+        p = page(b, "light", 600, 320, 640); p.goto(A + u, wait_until="load"); settle(p); w = p.evaluate("[document.documentElement.scrollWidth,[...document.querySelectorAll('header.top button,header.top a')].filter(e=>e.offsetParent).map(e=>{const r=e.getBoundingClientRect();return[(e.id||e.className).slice(0,14),Math.round(r.left),Math.round(r.right),Math.round(r.height)]}),[...document.querySelectorAll('main *')].filter(e=>e.offsetParent&&e.getBoundingClientRect().right>322).slice(0,4).map(e=>e.className||e.id||e.tagName)]")
+        print("ok  " if w[0] <= 320 and all(x[1] >= 0 and x[2] <= 320 and x[3] >= 44 for x in w[1]) else "FAIL", u, w); p.screenshot(path=f"{O}/site-narrow{u.replace('/', '-').replace('#', '')}.jpg", type="jpeg", quality=80); p.context.close()
+    b.close()
 def part_rooms(pw, theme, names=""):
     b = pw.chromium.launch()  # the Linux build of WebKit drops the dots of these typefaces (the live prayer page too), so pictures are Chromium's
     for n, u in RM.items():
