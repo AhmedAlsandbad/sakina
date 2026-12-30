@@ -31,6 +31,8 @@
     }
   }
   input.closest(".directory-search").hidden = false;
+  /* Dec 30: the home search sends a name it did not find here, as ?q= */
+  const q0 = new URLSearchParams(location.search).get("q"); if (q0) input.value = q0.slice(0, 60);
   input.addEventListener("input", filter);
   filter();
 })();
