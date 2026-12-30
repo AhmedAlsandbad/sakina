@@ -5370,3 +5370,7 @@ html body #sheet.sk2 #shWave{margin-bottom:16px!important}
 /* Dec 30 (audit): keyboard focus on an ayah is visible; the text itself is unchanged */
 .surah-text .ayah:focus{outline:none}
 .surah-text .ayah:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:6px}
+/* rows 118 and 119 (Dec 30, his screenshot): no photo, no arch. The arch keeps its place so nothing moves, and the scene
+   behind it shows the mosque in the middle, larger (ui-refresh.js paintSky); the timer line sits inside the timer sheet */
+html body #sheet.sk2:not([data-photo]) .sk-arch,html body #sheet.sk2[data-photo=""] .sk-arch{visibility:hidden;animation:none!important;box-shadow:none!important}
+html body #sheet.sk2 .sleep-quick .sleep-for{flex:1 0 100%;margin:4px 0 0;text-align:start;color:var(--pl-mute,var(--dim))}
