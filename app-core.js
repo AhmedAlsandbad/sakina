@@ -3950,9 +3950,9 @@ const themeMode = () => store.get("themeMode", store.get("theme", null) ? "manua
 function updateAutoTheme() {
   if (themeMode() !== "time") return;
   /* Dec 25 (his yes): Auto is paper from Shurooq and night after Maghrib, by the chosen city's times
-     (saved when prayer times load). Until those are known it follows the phone's own setting. */
-  const d = new Date(), n = d.getHours() * 60 + d.getMinutes(), w = store.get("dayWindow", null);
-  if (!w) { delete document.documentElement.dataset.theme; return; }
+     (saved when prayer times load). */
+  /* row 126 (Dec 30): until the city's times are known, the same hours as the first paint (06:00 to 17:45), never the phone's setting */
+  const d = new Date(), n = d.getHours() * 60 + d.getMinutes(), sw = store.get("dayWindow", null), w = sw && sw.a > 0 && sw.b > sw.a ? sw : { a: 360, b: 1065 };
   const theme = n >= w.a && n < w.b ? "light" : "dark";
   if (document.documentElement.dataset.theme !== theme) { document.documentElement.classList.add("theme-anim"); setTimeout(() => document.documentElement.classList.remove("theme-anim"), 450); }
   document.documentElement.dataset.theme = theme;

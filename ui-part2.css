@@ -1,9 +1,11 @@
 /* ===== Sakina tokens: the one place for colour, type, shape, space and motion (design plan, Dec 25).
    Night is the default; day ("paper and ink") follows the device or the header switch.
-   One gold per mode: #dfb463 at night (8:1 on night), #8a5f12 by day (5:1 on paper). ===== */
-:root,:root[data-theme="dark"]{--night:#07110e;--panel:#0e211c;--panel-2:#14302a;--rule:#23443b;--ink:#f2ebd9;--dim:#a6b4aa;--gold:#dfb463;--gold-2:#f3d79b;--gold-hi:#f3d79b;--gold-ink:#1f1608}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--night:#f4ebd9;--panel:#fbf6e9;--panel-2:#f1e6cc;--rule:#dccfb0;--ink:#1e2b25;--dim:#6a6353;--gold:#8a5f12;--gold-2:#8a5f12;--gold-hi:#c79a47;--gold-ink:#fffaf0}}
-:root[data-theme="light"]{--night:#f4ebd9;--panel:#fbf6e9;--panel-2:#f1e6cc;--rule:#dccfb0;--ink:#1e2b25;--dim:#6a6353;--gold:#8a5f12;--gold-2:#8a5f12;--gold-hi:#c79a47;--gold-ink:#fffaf0}
+   One gold per mode: #dfb463 at night (8:1 on night), #7a530e by day (row 126, Dec 30: 4.6:1 or more on every paper tint,
+   so small gold labels on tinted cards read too; it was #8a5f12, 3.8:1 there). Soft ink by day is #5f5849 (was #6a6353)
+   for the same reason: source lines and hints on tinted or textured cards stay at 4.5:1 or more. ===== */
+:root,:root[data-theme="dark"]{--night:#07110e;--panel:#0e211c;--panel-2:#14302a;--rule:#23443b;--ink:#f2ebd9;--dim:#a6b4aa;--gold:#dfb463;--gold-2:#f3d79b;--gold-hi:#f3d79b;--gold-ink:#1f1608;--field-line:#6c7c74;--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23dfb463' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--night:#f4ebd9;--panel:#fbf6e9;--panel-2:#f1e6cc;--rule:#dccfb0;--ink:#1e2b25;--dim:#5f5849;--gold:#7a530e;--gold-2:#7a530e;--gold-hi:#c79a47;--gold-ink:#fffaf0;--field-line:#878071;--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237a530e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}}
+:root[data-theme="light"]{--night:#f4ebd9;--panel:#fbf6e9;--panel-2:#f1e6cc;--rule:#dccfb0;--ink:#1e2b25;--dim:#5f5849;--gold:#7a530e;--gold-2:#7a530e;--gold-hi:#c79a47;--gold-ink:#fffaf0;--field-line:#878071;--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237a530e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 /* Type: El Messiri for section headings (Dec 25: warmer and easier to read than Reem Kufi at phone sizes), Amiri for duas and long text, Amiri Quran for ayat, Readex Pro (--f-body) for the interface. */
 :root{--f-display2:"Reem Kufi","El Messiri","Amiri","Traditional Arabic",sans-serif}
 /* Shape and space: two radii, an 8px scale. */
@@ -5493,3 +5495,28 @@ html.read-focus .mx-tools button{min-height:48px;padding:2px}
 html.read-focus #qReading .mushaf-page{padding:0 4px!important}
 /* Row 121 follow-up: with the mushaf tools hidden, the page sits in the middle of the height instead of at the top (no crop, no stretch) */
 html.read-focus:not(.mx-ui) #qReading#qReading>.reading-layout{display:flex!important;flex-direction:column;justify-content:center;align-items:stretch!important;min-height:100%}
+/* Row 126 (Dec 30): colours that hold in Paper and Night on every page (design audit findings 9, 12 and 13).
+   Play and the main action of a card are gold everywhere, green is kept for "done". Fields, lists and the browser's own
+   controls take the site's colours, and the hint text in a field is the site's soft ink, not the browser's grey.
+   Measured on the pages themselves: field edges 3:1 or more, hint text 4.5:1 or more, in both looks. */
+:root{accent-color:var(--gold)}
+::placeholder{color:var(--dim);opacity:1}
+html body main.seo .sp-btn{background:var(--gold)!important;color:var(--gold-ink)!important}
+html body main.seo .dhikr-tap .count-btn{background:var(--gold)!important;color:var(--gold-ink)!important}
+html body main.seo .seo-content .box.done .dhikr-tap .count-btn,html body main.seo .box.done .dhikr-tap .count-btn{background:transparent!important;color:var(--ok,#3c9)!important;border:1px solid currentColor!important}
+html body main.seo .box>p>a[href^="/#"]:only-child{background:color-mix(in srgb,var(--gold) 10%,transparent);border-color:color-mix(in srgb,var(--gold) 40%,var(--rule))}
+html body .seo-content .station-card{--tile:var(--gold)}
+html body .seo-content .station-card::after{background:var(--gold-ink)}
+html body .seo-content .station-card>.station-play{color:var(--gold-ink)!important}
+html body.seo-page main :is(input:not([type]),input[type=text],input[type=search],input[type=number],input[type=email],input[type=tel],input[type=url],select,textarea){border-color:var(--field-line)!important;border-width:1px!important;border-style:solid!important;background-color:var(--panel)!important;color:var(--ink)}
+html body.seo-page main select:not(.chip){-webkit-appearance:none;appearance:none;background-image:var(--chev)!important;background-repeat:no-repeat!important;background-position:left 14px center!important;background-size:12px 8px!important;padding-inline-end:36px!important}
+html[dir="ltr"] body.seo-page main select:not(.chip),html[lang="en"] body.seo-page main select:not(.chip){background-position:right 14px center!important}
+html body.seo-page main progress{-webkit-appearance:none;appearance:none;height:8px;border:0;border-radius:99px;background:var(--rule);overflow:hidden;color:var(--gold)}
+html body.seo-page main progress::-webkit-progress-bar{background:var(--rule);border-radius:99px}
+html body.seo-page main progress::-webkit-progress-value{background:var(--gold);border-radius:99px}
+html body.seo-page main progress::-moz-progress-bar{background:var(--gold);border-radius:99px}
+/* his credit on the home footer sits on the hills in Paper: full ink there (was 2.9:1) */
+html[data-theme="light"] body footer .credit .by{color:var(--ink)}
+/* Keyboard focus shows on any ground, also on the sky in Paper: a gold ring with a thin band of the page colour
+   inside it, so the ring is seen on the night sky and on paper alike (was 1.1 to 2.6:1 on the sky). */
+html body :focus-visible:not(input):not(textarea):not(select){outline-width:2px;outline-style:solid;outline-offset:2px;box-shadow:0 0 0 2px var(--night)}
