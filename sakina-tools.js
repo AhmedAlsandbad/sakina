@@ -1324,6 +1324,10 @@
       if (!panel) build();
       card.hidden = true; panel.hidden = false;
       try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
+      /* the field moves to the top of the screen, under the header, so the results have the room under it */
+      var hd = document.querySelector(".site-header, header"), off = hd ? hd.getBoundingClientRect().height + 8 : 72;
+      var y = panel.getBoundingClientRect().top + window.scrollY - off;
+      window.scrollTo({ top: Math.max(0, y), behavior: document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       Search.loadSite(); quran().then(function (d) { data = d; if (input.value.trim()) paint(); }).catch(function () {});
       track("hub_search_open");
       return true;

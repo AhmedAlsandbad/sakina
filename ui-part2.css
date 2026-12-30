@@ -5410,3 +5410,6 @@ html #tuner>.tuner-static{position:absolute;inset:6px 4px;border-radius:8px;poin
 .hs-ayah mark{background:color-mix(in srgb,var(--gold) 28%,transparent);color:inherit;border-radius:4px}
 .hs-all{justify-self:center;margin-top:4px}
 .hs-none{margin:8px 4px;color:var(--dim);font-size:.9rem}
+.hs-panel .hs-field input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.hs-panel .hs-x svg{display:block;width:18px;height:18px;position:static;margin:0;transform:none;color:inherit}
+.hs-panel .hs-res{max-height:calc(100dvh - 230px)}
