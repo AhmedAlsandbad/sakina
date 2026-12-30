@@ -112,6 +112,8 @@
     }
     function src(q) { return "/mushaf/?embed=1" + (q ? "&" + q : ""); }
     function openAt(q) {
+      /* row 130: in the app the main mushaf takes these; the dialog stays only where that reader is missing */
+      if (window.sakinaMushafAt) { var g = function (k) { var m = new RegExp("(?:^|&)" + k + "=(\\d+)").exec(q || ""); return m ? +m[1] : 0; }; window.sakinaMushafAt(g("surah"), g("ayah"), g("page")); return; }
       if (!ov) build();
       var page = /(?:^|&)page=(\d+)/.exec(q || "");
       if (!frame) {
