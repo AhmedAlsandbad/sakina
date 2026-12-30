@@ -310,6 +310,15 @@ def terms(ctx: Ctx) -> dict:
 # Sources
 # --------------------------------------------------------------------------
 PHOTOS = [  # (reciter, photographer, licence label, licence url, file)
+    ('Abdulaziz Al-Ahmad', 'Ayman dhū alghiná', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', '%D8%B5%D9%88%D8%B1%D8%A9_%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2_%D8%A7%D9%84%D8%A3%D8%AD%D9%85%D8%AF.jpg'),
+    ('Abdul Muhsin Al-Qasim', 'IbrahimRuzi', 'CC0', 'https://creativecommons.org/publicdomain/zero/1.0/deed.en', '%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%85%D8%AD%D8%B3%D9%86_%D8%A7%D9%84%D9%82%D8%A7%D8%B3%D9%85.jpg'),
+    ('Ahmad Al-Hudhaify', 'Lectures from Al-Masjid Al-Haram', 'CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0', 'Ahmad_Ali_al-Hudhaify_2.png'),
+    ('Salah Al-Budair', 'Salah Al Budair', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'Salah_Ibn_Mohammed_Al_Budair.jpg'),
+    ('Ahmad Al-Hawashi', 'aiman_titi', 'CC BY-SA 2.0', 'https://creativecommons.org/licenses/by-sa/2.0', 'Alhawashi.jpg'),
+    ('Saleh Al-Talib', 'Ayman dhū alghiná', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', '%D8%B5%D9%88%D8%B1%D8%A9_%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9_%D8%B5%D8%A7%D9%84%D8%AD_%D8%A2%D9%84_%D8%B7%D8%A7%D9%84%D8%A8.jpg'),
+    ('Sherzad Abdurrahman Taher', 'Sherzaad1', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', '%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D8%A7%D9%84%D9%85%D9%82%D8%B1%D8%A6_%D8%B4%D9%8A%D8%B1%D8%B2%D8%A7%D8%AF_%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86_%D8%B7%D8%A7%D9%87%D8%B1_%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D9%86_%D8%A7%D9%84%D8%B9%D8%A7%D9%85_%D9%84%D9%85%D8%AC%D9%85%D8%B9_%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D9%86_%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85_%D8%A8%D8%A7%D9%84%D8%B4%D8%A7%D8%B1%D9%82%D8%A9.jpg'),
+    ('Badr Al-Turki', 'Abo.ibrahim0', 'CC0', 'https://creativecommons.org/publicdomain/zero/1.0/deed.en', 'Photo_of_badr_al-turki_in_2023.jpg'),
+    ('Al-Zain Mohamed Ahmed', 'Hammam haom', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', '%D8%A7%D9%84%D8%B2%D9%8A%D9%86_%D9%85%D8%AD%D9%85%D8%AF_%D8%A3%D8%AD%D9%85%D8%AF.png'),
     ("Maher Al-Muaiqly", "Waleed Ayoub", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/",
      "Maher_Al_Mueaqly.png"),
     ("Abdul Rahman Al-Sudais", "Prime Minister's Office (Government of India)", "GODL-India",
@@ -390,7 +399,7 @@ def sources(ctx: Ctx) -> dict:
             'Archive whose uploader stated no licence. All three are selected clips: each file is a passage of the '
             'surah, not the whole surah. They are shown unchanged and credited to their source, and we remove any '
             'file at once if its rights holder asks.</p>'
-            '<p>The full Hafs recitations by Ahmad Tahoun, Farman Shawani, Asim Abdul Aleem, Aziz Alili, Hamad Sinan '
+            '<p>The full Hafs recitations by Ahmad Tahoun, Farman Shawani, Asim Abdul Aleem, Aziz Alili, Sadaqat Ali, Muhammad Sulaiman Patel, Hamad Sinan '
             f'and Abdul-Mun\'im Abdul-Mubdi\' are served from {a("https://quranicaudio.com/", "QuranicAudio")}, which allows '
             'free non-commercial use and states no licence for playing its files on other sites. Sakina sells nothing; '
             'the files are shown as they are from the source, and we remove any file at once if its rights holder asks.</p>'
@@ -453,7 +462,7 @@ def sources(ctx: Ctx) -> dict:
               f'{a("https://tanzil.net/docs/quran_metadata", "the Tanzil Project metadata")} under CC BY 3.0, and '
               'they match these pages\' numbering (we checked pages including 1, 121, 293 and 604).</p>')
         + box("Reciter photos on the Mushaf shelves",
-              '<p>The photos on the reciter cards ("The great reciters" and "The early generation") come only from '
+              '<p>Mohamed Obada’s photo comes from <a href="https://www.youtube.com/channel/UCIjFCjIAimrtdHLQsPCI6Dg" rel="noopener noreferrer">his YouTube channel</a>. No free licence is stated. We remove it on request from the rights holder.</p><p>The photos listed below come from '
               f'{a("https://commons.wikimedia.org/", "Wikimedia Commons")} under documented free licences; we never '
               'use photos from competing sites or search engines. Each photo was cropped, resized and converted to '
               'WebP to fit the card (that is the only change), and the cropped versions of CC BY-SA photos are '
