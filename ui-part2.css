@@ -5568,3 +5568,4 @@ html.read-focus.mx-autoing:not(.mx-ui) #qReading#qReading .reading-layout{paddin
 /* messages in full screen take one line where they can, and stand above the way back */
 html.read-focus .toast{width:max-content;max-width:calc(100% - 32px)}html.read-focus.mx-ui:has(.mx-pills>.mx-back:not([hidden])) .toast{bottom:calc(var(--mx-bot,110px) + 64px)}
 html.read-focus #qReading#qReading>.mx-recall:not([hidden]){display:flex!important}#qReading .ayahPolygon:focus{outline:none}
+html.read-focus #qReading#qReading>.mx-auto:not([hidden]){display:flex!important}html.read-focus #qReading#qReading>.mx-autoline:not([hidden]){display:block!important}
