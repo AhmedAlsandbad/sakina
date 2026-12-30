@@ -1,0 +1,26 @@
+{
+ "light-no-preference": {
+  "seen": true,
+  "scenery": "home",
+  "mask": "linear-gradient(rgb(0, 0, 0) 120%, rgba(0, 0, 0, 0) 145%)",
+  "rv": "120%",
+  "text": "ٱلْمَالُ وَٱلْبَنُونَ زِينَةُ ",
+  "op": "1"
+ },
+ "dark-no-preference": {
+  "seen": true,
+  "scenery": "home",
+  "mask": "linear-gradient(rgb(0, 0, 0) 120%, rgba(0, 0, 0, 0) 145%)",
+  "rv": "120%",
+  "text": "ٱلْمَالُ وَٱلْبَنُونَ زِينَةُ ",
+  "op": "1"
+ },
+ "light-reduce": {
+  "seen": true,
+  "scenery": "home",
+  "mask": "none",
+  "rv": "120%",
+  "text": "ٱلْمَالُ وَٱلْبَنُونَ زِينَةُ ",
+  "op": "1"
+ }
+}
