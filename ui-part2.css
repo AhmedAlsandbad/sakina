@@ -5545,3 +5545,14 @@ html.read-focus .toast{z-index:73;bottom:calc(env(safe-area-inset-bottom,0px) + 
 /* Row 124: the day's reading, one quiet line under the surah's name in full screen */
 .mx-title .mx-wird{font-size:.75rem;color:var(--gold);line-height:1.5}.mx-title .mx-wird[hidden]{display:none}
 html.read-focus.has-wird{--mx-top:calc(env(safe-area-inset-top,0px) + 76px)}
+/* Row 124: «اختبر حفظك». The covers and the ayah numbers lie over the page, each on a sheet of its own the same size */
+.mx-recalling #qReading#qReading .mushaf-art-host:not(.is-wait){display:grid!important;align-items:start}
+.mx-recalling #qReading .mushaf-art-host>svg{grid-area:1/1}
+#qReading#qReading .mx-cover{filter:none!important;pointer-events:none}#qReading .mx-nums{pointer-events:none}
+.mx-cover .cv{fill:var(--rp-bg,var(--panel));stroke:var(--rp-bg,var(--panel));stroke-width:1.2;opacity:1}.mx-cover .cv.open{opacity:0}
+@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .mx-cover .cv{transition:opacity .28s ease-out}}
+.mx-recall{position:fixed;z-index:73;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);display:flex;align-items:center;gap:8px;max-width:calc(100% - 16px);padding:6px 14px 6px 6px;border-radius:999px;white-space:nowrap;
+  background:color-mix(in srgb,var(--panel) 96%,transparent);border:1px solid var(--rule);box-shadow:0 10px 26px -14px rgba(0,0,0,.5);font-size:.875rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.mx-recall[hidden]{display:none}.mx-recall .chip{min-height:44px}.mx-recall [data-rc=end]{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+html.mx-ui .mx-recall{bottom:calc(var(--mx-bot) + 8px)}
+html.read-focus.mx-recalling:not(.mx-ui) #qReading#qReading .reading-layout{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 72px)!important}
