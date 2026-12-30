@@ -745,7 +745,10 @@
         if (prefs.kahf.enabled) {
           events.push({ id: `kahf:${day}`, at: zonedTimeToEpoch(day, cleanTime(prefs.kahf.time) || "09:00", tz), ...reminderCopy(lang, "kahf"), lang, tag: `sakina-kahf-${day}`, actions: KAHF_ACTIONS, data: { kind: "kahf", day } });
         }
-        if (later && later.day === day && (!maghribAt || later.at < maghribAt)) {
+        /* the "read later" Kahf reminder only while Kahf reminders are on, and
+           only when Maghrib is known and still ahead (its text says "before
+           Maghrib"); turning them off drops a pending one (Dec 29 audit) */
+        if (prefs.kahf.enabled && later && later.day === day && maghribAt && later.at < maghribAt) {
           events.push({ id: `kahf-later:${day}:${later.at}`, at: later.at, ...reminderCopy(lang, "kahfLater"), lang, tag: `sakina-kahf-${day}`, actions: KAHF_ACTIONS.slice(0, 1), data: { kind: "kahf", day } });
         }
       }
