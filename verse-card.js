@@ -11,7 +11,7 @@
    An English card adds the translation under the Arabic; an Arabic ayah card
    can add the tafsir or the Pickthall English translation (fetched per surah
    from /quran-text-en/, only when the chip is turned on), and the reciter's
-   name when the caller knows it. Seven looks (scenery dawn/night/dusk, the
+   name when the caller knows it. Nine looks (the home tree by night and by day, scenery dawn/night/dusk, the
    mushaf page, emerald green-and-gold, dawn light, minimal) and three sizes
    (square, post 4:5, story 9:16 with platform safe zones); the choice is
    remembered and previewed live in the sheet before sharing.
@@ -46,6 +46,10 @@
       (c.lang === "en" && c.note ? "\n\n" + c.note : "") + "\n" + (c.ref ? "[" + c.ref + "]\n" : "") + deepUrl(c);
   }
   var LOOKS = {
+    /* row 140 (Dec 30, «هل في تصميمات وخطوط شكلها احلي ؟»): two looks drawn from Sakina's own home scene, the tree with
+       its owl and sleeping birds by night, and the same tree in a green garden by day */
+    tree: { sw: "linear-gradient(135deg,#120c2a,#4a3463 60%,#2e4c3b)", ar: "الشجرة", en: "Tree", scene: true, tree: true, moon: true, sky: [[0, "#100b26"], [.5, "#251b45"], [.86, "#46315f"], [1, "#5b406e"]], stars: 240, haze: "rgba(210,160,200,.2)", hills: ["#2c2245", "#201936", "#151024"], accent: "#f0c878", ink: "#fff8ec", leaf: ["#2e4c3b", "#43684f"], bark: "#3a2a20" },
+    garden: { sw: "linear-gradient(135deg,#cfe6ee,#f3ecd6 55%,#4f8147)", ar: "الحديقة", en: "Garden", scene: true, tree: true, day: true, sky: [[0, "#b9dbe8"], [.55, "#e4efe6"], [.9, "#f5ecd5"], [1, "#f7e8c8"]], stars: 0, haze: "rgba(255,248,230,.55)", hills: ["#a9c795", "#86ad74", "#5e8a50"], accent: "#8a5a1c", ink: "#1e2a1b", leaf: ["#4f8147", "#6fa25d"], bark: "#6b4a33" },
     dawn: { sw: "linear-gradient(135deg,#16244a,#f2bf8c)", ar: "فجر", en: "Dawn", scene: true, sky: [[0, "#16244a"], [.42, "#40558f"], [.7, "#c98d8e"], [.86, "#f2bf8c"], [1, "#f8dcac"]], stars: 40, sunX: .62, sun: "rgba(255,236,190,.95)", sunMid: "rgba(255,200,150,.45)", sunR: 58, disc: "#fff1cf", haze: "rgba(255,226,196,.45)", hills: ["#7b6f97", "#4f4a77", "#26284a"], ink: "#fffdf6", accent: "#ffe3ae" },
     night: { sw: "linear-gradient(135deg,#040816,#2c4678)", ar: "ليل", en: "Night", scene: true, moon: true, sky: [[0, "#040816"], [.45, "#0c1838"], [.8, "#1d3264"], [1, "#2c4678"]], stars: 320, haze: "rgba(120,150,210,.28)", hills: ["#1c2c55", "#121f42", "#080f26"], ink: "#fffdf6", accent: "#f2d595" },
     dusk: { sw: "linear-gradient(135deg,#24183f,#ec8d56)", ar: "غروب", en: "Dusk", scene: true, sky: [[0, "#24183f"], [.38, "#5e3468"], [.64, "#bb5a5c"], [.8, "#ec8d56"], [1, "#f6bd73"]], stars: 25, sunX: .38, sun: "rgba(255,220,160,.95)", sunMid: "rgba(255,150,100,.45)", sunR: 80, disc: "#ffd89a", haze: "rgba(255,180,140,.4)", hills: ["#80425f", "#532a4b", "#2a1530"], ink: "#fffdf6", accent: "#ffd79c" },
@@ -164,6 +168,113 @@
     ctx.beginPath(); ctx.arc(x, y, h * .09, 0, Math.PI * 2); ctx.fill(); ctx.restore();
   }
 
+
+  /* row 140: the ayah number in an eight-point star, as the mushaf marks the end of an ayah: a light fill, a fine gold
+     outline, an inner ring and the number in the middle */
+  function ayahMark(ctx, cx, cy, mr, accent, ink, num, NF) {
+    var r = mr * .98, k, ang, rr;
+    ctx.save(); ctx.beginPath();
+    for (k = 0; k < 16; k++) { ang = Math.PI / 8 * k - Math.PI / 2; rr = k % 2 ? r * .8 : r; ctx[k ? "lineTo" : "moveTo"](cx + Math.cos(ang) * rr, cy + Math.sin(ang) * rr); }
+    ctx.closePath(); ctx.globalAlpha = .16; ctx.fillStyle = accent; ctx.fill(); ctx.globalAlpha = 1;
+    ctx.lineJoin = "round"; ctx.lineWidth = Math.max(2, mr * .075); ctx.strokeStyle = accent; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, r * .6, 0, Math.PI * 2); ctx.lineWidth = Math.max(1.2, mr * .045); ctx.globalAlpha = .75; ctx.stroke(); ctx.globalAlpha = 1;
+    ctx.shadowColor = "transparent"; ctx.direction = "rtl"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = ink;
+    ctx.font = "700 " + Math.round(mr * (num.length > 2 ? .56 : .72)) + "px " + NF; ctx.fillText(num, cx, cy + mr * .07);
+    ctx.restore();
+  }
+  /* the owl and the birds of the home scene (the same drawings as scene-alive.js), drawn on the canvas from their
+     small SVG: paths, ellipses and circles, each part with its own colour */
+  var OWL = '<g class="ow-body-g"><path class="ow-wing ow-wl" d="M-8.6-19.6C-12.4-14-12-6.6-8.4-2.2c2-1.4 3.2-4.4 3-7.6-.2-4-1.4-7.6-3.2-9.8z"/>' +
+    '<path class="ow-wing ow-wr" d="M8.6-19.6C12.4-14 12-6.6 8.4-2.2c-2-1.4-3.2-4.4-3-7.6.2-4 1.4-7.6 3.2-9.8z"/>' +
+    '<ellipse class="ow-body" cx="0" cy="-12" rx="9" ry="11.6"/><path class="ow-belly" d="M-5.6-5.4c1.6 4.6 9.6 4.6 11.2 0 .4-4.4-1.6-8.6-5.6-9.6-4 1-6 5.2-5.6 9.6z"/>' +
+    '<path class="ow-mark" d="M-3.2-9.4l1 .9 1-.9M1.2-9.4l1 .9 1-.9M-1-6.4l1 .9 1-.9"/>' +
+    '<path class="ow-feet" d="M-3.8-.4v-1.6M-2-.4v-1.6M2-.4v-1.6M3.8-.4v-1.6"/></g>' +
+    '<g class="ow-head"><path class="ow-tuft" d="M-8.4-28.6-10.4-34.6l5.4 3.4zM8.4-28.6l2-6-5.4 3.4z"/>' +
+    '<path class="ow-skull" d="M-10.6-23.2c0-6.6 4.6-10 10.6-10s10.6 3.4 10.6 10c0 5.4-4.6 8.2-10.6 8.2s-10.6-2.8-10.6-8.2z"/>' +
+    '<ellipse class="ow-face" cx="-4.4" cy="-23" rx="4.9" ry="4.7"/><ellipse class="ow-face" cx="4.4" cy="-23" rx="4.9" ry="4.7"/>' +
+    '<g class="ow-eye ow-el"><circle class="ow-iris" cx="-4.4" cy="-23" r="3.3"/><circle class="ow-pup" cx="-4.2" cy="-22.8" r="1.7"/><circle class="ow-hl" cx="-3.4" cy="-23.8" r=".7"/>' +
+    '<ellipse class="ow-lid ow-ll" cx="-4.4" cy="-23" rx="3.7" ry="3.7"/></g>' +
+    '<g class="ow-eye ow-er"><circle class="ow-iris" cx="4.4" cy="-23" r="3.3"/><circle class="ow-pup" cx="4.6" cy="-22.8" r="1.7"/><circle class="ow-hl" cx="5.4" cy="-23.8" r=".7"/>' +
+    '<ellipse class="ow-lid ow-lr" cx="4.4" cy="-23" rx="3.7" ry="3.7"/></g>' +
+    '<path class="ow-beak" d="M-1.2-20.2 0-17l1.2-3.2z"/></g>';
+  var BIRD = '<g class="b-sleep"><path class="bd" d="M-6.4-4.6-14.6-1.4l1.4-1.6-2.2-.2L-6-2.4z"/><ellipse class="bd" cx="0" cy="-6.4" rx="7.6" ry="6.2"/>' +
+    '<path class="bl" d="M-5.6-7.6C-2.6-4.4 2.2-3.6 5.6-5.6"/><circle class="bd" cx="4.8" cy="-11" r="4"/><path class="bl" d="M4.2-11.6q1.3 1 2.6 0"/>' +
+    '<path class="bk" d="M8.4-10.6l2 .6-2 .7z"/><path class="bf" d="M-1.6-.4v-1.6M1.8-.4v-1.6M-3 0h2.6M.4 0h2.8"/></g>' +
+    '<g class="b-awake"><g class="b-hop"><path class="bd" d="M-6-5.4-14.4-8.2l1-1.4-2.4.6L-5.6-3z"/><ellipse class="bd" cx="-.4" cy="-6.2" rx="7" ry="5.4" transform="rotate(-14 -.4 -6.2)"/>' +
+    '<path class="bl" d="M-5.4-7.8C-2.4-5 1.6-4.4 4.6-6.4"/><g class="b-head"><circle class="bd" cx="5.4" cy="-12.6" r="3.7"/><circle class="be" cx="6.5" cy="-13.3" r=".8"/>' +
+    '<path class="bk" d="M8.8-13.4l3 .8-3 .9z"/></g><path class="bf" d="M-1.4-.4v-2M1.8-.4v-2M-2.8 0h2.6M.4 0h2.8"/></g></g>' +
+    '<g class="b-fly"><path class="bw" d="M-10-7q5-6 10 0q5-6 10 0"/><ellipse class="bd" cx="0" cy="-6.4" rx="4" ry="2.6"/><circle class="bd" cx="3.8" cy="-7.6" r="1.9"/></g>';
+  var PART = { "ow-wing": ["#7a5236", "#2c1d12"], "ow-body": ["#7a5236", "#2c1d12"], "ow-skull": ["#7a5236", "#2c1d12"], "ow-tuft": ["#6a4630"], "ow-belly": ["#c49a68"],
+    "ow-mark": [null, "#5a3a22"], "ow-face": ["#ecd5a8", "#a77d50"], "ow-iris": ["#f2bf4a"], "ow-pup": ["#24170c"], "ow-hl": ["#fffaf0"], "ow-beak": ["#d79a42"],
+    "ow-feet": [null, "#d79a42"], bd: ["#f3e4c0", "rgba(58,45,32,.6)"], bl: [null, "rgba(58,45,32,.55)"], bk: ["#e2a649"], be: ["#241a10"], bf: [null, "#c19055"] };
+  function sprite(ctx, svg, x, y, sc, flip, only) {
+    if (typeof Path2D === "undefined") return;
+    if (only) { var a = svg.indexOf('<g class="' + only + '">'), b = svg.indexOf('<g class="b-', a + 12); while (b > 0 && /^<g class="b-(hop|head)"/.test(svg.slice(b, b + 20))) b = svg.indexOf('<g class="b-', b + 12); if (a >= 0) svg = svg.slice(a, b > 0 ? b : undefined); }
+    ctx.save(); ctx.translate(x, y); ctx.scale(sc * (flip ? -1 : 1), sc); ctx.lineCap = "round"; ctx.lineJoin = "round";
+    svg.replace(/<(path|ellipse|circle)\b([^>]*)\/>/g, function (m, tag, at) {
+      var g = function (n) { var q = at.match(new RegExp(" " + n + '="([^"]*)"')); return q ? q[1] : null; };
+      var cls = (g("class") || "").split(" "), col = null;
+      for (var i = 0; i < cls.length && !col; i++) col = PART[cls[i]];
+      if (!col || /ow-lid/.test(at)) return m;
+      var pth;
+      if (tag === "path") pth = new Path2D(g("d"));
+      else { pth = new Path2D(); var cx = +g("cx"), cy = +g("cy"), rx = +(g("rx") || g("r")), ry = +(g("ry") || g("r")), rot = (g("transform") || "").match(/rotate\((-?[\d.]+)/); pth.ellipse(cx, cy, rx, ry, rot ? rot[1] * Math.PI / 180 : 0, 0, Math.PI * 2); }
+      if (col[0]) { ctx.fillStyle = col[0]; ctx.fill(pth); }
+      if (col[1]) { ctx.strokeStyle = col[1]; ctx.lineWidth = col[0] ? .6 : .8; ctx.stroke(pth); }
+      return m;
+    });
+    ctx.restore();
+  }
+  /* the tree of the home scene on the card's left edge: a tapering trunk on its roots, a full crown of scalloped lobes lit
+     from the sky side, one branch with the owl near the trunk and two birds further out (asleep by night). Returns the top
+     of the crown, so the words stay above it. */
+  function treeArt(ctx, W, hz, ground, L) {
+    var s = W / 1080, seed = 23, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    var blob = function (cx, cy, rx, ry, n) {
+      var p = [], k, d = new Path2D();
+      for (k = 0; k <= n; k++) { var a = -Math.PI / 2 + k / n * Math.PI * 2, j = k === n ? p[0][2] : 1 + (rnd() - .5) * .14; p.push([cx + Math.cos(a) * rx * j, cy + Math.sin(a) * ry * j, j]); }
+      d.moveTo(p[0][0], p[0][1]);
+      for (k = 1; k <= n; k++) { var am = -Math.PI / 2 + (k - .5) / n * Math.PI * 2, jm = (p[k - 1][2] + p[k][2]) / 2 * 1.2; d.quadraticCurveTo(cx + Math.cos(am) * rx * jm, cy + Math.sin(am) * ry * jm, p[k][0], p[k][1]); }
+      d.closePath(); return d;
+    };
+    var tx = 118 * s, ty = hz - 30 * s, bx = 96 * s;
+    /* trunk and roots */
+    ctx.beginPath(); ctx.moveTo(bx - 34 * s, ground);
+    ctx.bezierCurveTo(bx - 26 * s, ground - (ground - ty) * .3, tx - 30 * s, ty + (ground - ty) * .5, tx - 15 * s, ty);
+    ctx.lineTo(tx + 15 * s, ty); ctx.bezierCurveTo(tx + 9 * s, ty + (ground - ty) * .45, bx + 32 * s, ground - (ground - ty) * .35, bx + 36 * s, ground);
+    ctx.closePath(); ctx.fillStyle = L.bark; ctx.fill();
+    ctx.beginPath(); ctx.ellipse(bx, ground + 4 * s, 78 * s, 13 * s, 0, 0, Math.PI * 2); ctx.fill();
+    /* crown */
+    var cx = 100 * s, cy = hz - 120 * s, RX = 210 * s, RY = 120 * s, top = 1e9;
+    var lobes = [[-.5, .2, .5, .5], [-.05, -.18, .56, .6], [.42, .16, .42, .46], [-.22, -.6, .44, .4], [.24, -.5, .4, .38], [.1, .52, .44, .34]];
+    lobes.forEach(function (q, i) {
+      var ex = cx + RX * q[0], ey = cy + RY * q[1], rx = RX * q[2], ry = RY * q[3];
+      top = Math.min(top, ey - ry * 1.1);
+      ctx.fillStyle = i > 2 ? L.leaf[0] : L.leaf[0]; ctx.globalAlpha = 1; ctx.fill(blob(ex, ey, rx, ry, 9 + i));
+    });
+    lobes.forEach(function (q) {
+      var ex = cx + RX * q[0], ey = cy + RY * q[1], rx = RX * q[2], ry = RY * q[3];
+      ctx.globalAlpha = L.day ? .75 : .6; ctx.fillStyle = L.leaf[1]; ctx.fill(blob(ex + rx * .2, ey - ry * .3, rx * .5, ry * .38, 7));
+    });
+    ctx.globalAlpha = 1;
+    /* the branch, under the crown, reaching right; the owl near the trunk, two birds toward the tip */
+    var by = cy + RY * .82, bx2 = 400 * s, bend = by + 10 * s;
+    ctx.beginPath(); ctx.moveTo(tx, by - 8 * s);
+    ctx.bezierCurveTo(tx + (bx2 - tx) * .35, by - 8 * s, tx + (bx2 - tx) * .7, by - 2 * s, bx2, bend);
+    ctx.bezierCurveTo(tx + (bx2 - tx) * .7, by + 4 * s, tx + (bx2 - tx) * .35, by + 8 * s, tx, by + 10 * s);
+    ctx.closePath(); ctx.fillStyle = L.bark; ctx.fill();
+    ctx.fillStyle = L.leaf[0];
+    [[bx2 - 4 * s, bend - 16 * s, -24], [bx2 + 2 * s, bend - 2 * s, 18], [bx2 - 40 * s, by - 16 * s, -50]].forEach(function (q) {
+      ctx.save(); ctx.translate(q[0], q[1]); ctx.rotate(q[2] * Math.PI / 180); ctx.scale(2.6 * s, 2.6 * s);
+      ctx.fill(new Path2D("M0 0c3.4-3.6 9-3.6 12.4 0c-3.4 3.6-9 3.6-12.4 0z")); ctx.restore();
+    });
+    var on = function (x) { return by + (bend - by) * (x - tx) / (bx2 - tx) - 6 * s; };
+    var birdPart = L.day ? "b-awake" : "b-sleep";
+    sprite(ctx, BIRD, 345 * s, on(345 * s), 3.1 * s, true, birdPart);
+    sprite(ctx, BIRD, 292 * s, on(292 * s), 2.9 * s, false, birdPart);
+    sprite(ctx, OWL, 196 * s, on(196 * s) + 2 * s, 3.6 * s, false);
+    return top;
+  }
   /* ---------- flat elegant looks (emerald / dawn light / minimal) ----------
      One calm composition, no scenery: an arch outline, the title, the text
      auto-fit to the safe zone, an optional note block, then reference,
@@ -174,7 +285,7 @@
   }
   function drawFlat(c, L, S) {
     var en = c.lang === "en", W = S.w, H = S.h, sz = safeZone(S);
-    var QF = '"Amiri Quran","Amiri",serif', NF = '"Amiri","Traditional Arabic",serif', EF = 'Georgia,"Times New Roman",serif';
+    var QF = '"Scheherazade New","Amiri Quran","Amiri",serif', RF = '"Aref Ruqaa","Amiri",serif', NF = '"Amiri","Traditional Arabic",serif', EF = 'Georgia,"Times New Roman",serif';
     var cv = document.createElement("canvas"), ctx = cv.getContext("2d"), i;
     cv.width = W; cv.height = H;
     var g = ctx.createLinearGradient(0, 0, W * .3, H);
@@ -207,7 +318,7 @@
     var meas = ctx.measureText.bind(ctx);
     /* title */
     ctx.direction = en && /^[\x00-\x7f]/.test(c.title) ? "ltr" : "rtl";
-    ctx.font = "700 42px " + (ctx.direction === "ltr" ? EF : NF); ctx.fillStyle = L.accent;
+    ctx.font = ctx.direction === "ltr" ? "700 42px " + EF : "700 58px " + RF; ctx.fillStyle = L.accent; /* row 140: larger, in Ruqaa */
     ctx.fillText(c.title, W / 2, sz.top + 6);
     var tw = meas(c.title).width;
     if (!L.minimal) {
@@ -216,7 +327,7 @@
       ctx.moveTo(W / 2 + tw / 2 + 28, sz.top + 6); ctx.lineTo(W / 2 + tw / 2 + 104, sz.top + 6); ctx.stroke(); ctx.globalAlpha = 1;
     }
     /* text + note auto-fit: shrink font, then line-height, until it fits */
-    var top = sz.top + 64, bottom = sz.bottom - 118, maxW = W - 2 * sz.side;
+    var top = sz.top + 80, bottom = sz.bottom - 118, maxW = W - 2 * sz.side;
     var NUM = "\u2063#", num = c.num ? ard(c.num) : "";
     var arWords = words(c.text); if (num) arWords[arWords.length - 1] += "\u00A0" + NUM;
     var showNote = !!c._showNote, noteEn = !!c._noteEn;
@@ -255,9 +366,7 @@
       if (l.indexOf(NUM) < 0) { ctx.fillText(l, W / 2, ly); return; }
       var t = l.replace(/\u00A0?\u2063#/, ""), lw = meas(t).width, full = lw + mr * 2.4, cx = W / 2 - full / 2 + mr;
       ctx.textAlign = "right"; ctx.fillText(t, W / 2 + full / 2, ly); ctx.textAlign = "center";
-      ctx.beginPath(); ctx.arc(cx, ly, mr * .8, 0, Math.PI * 2); ctx.strokeStyle = L.accent; ctx.lineWidth = Math.max(2, mr * .07); ctx.stroke();
-      for (var q = 0; q < 8; q++) { var a = Math.PI / 4 * q; ctx.beginPath(); ctx.arc(cx + Math.cos(a) * mr * .98, ly + Math.sin(a) * mr * .98, mr * .07, 0, Math.PI * 2); ctx.fillStyle = L.accent; ctx.fill(); }
-      ctx.fillStyle = L.ink; ctx.font = "700 " + Math.round(mr * (num.length > 2 ? .62 : .8)) + "px " + NF; ctx.fillText(num, cx, ly + mr * .06);
+      ayahMark(ctx, cx, ly, mr, L.accent, L.ink, num, NF);
       ctx.font = fs + "px " + font;
     });
     var yy = y0 + lines.length * lh;
@@ -287,12 +396,12 @@
     if (c.ref) {
       var ltr = /^[\x00-\x7f]/.test(c.ref), rs = 34; ctx.direction = ltr ? "ltr" : "rtl";
       do { ctx.font = "700 " + rs + "px " + (ltr ? EF : NF); rs -= 2; } while (meas(c.ref).width > W - 192 && rs > 22);
-      ctx.fillStyle = ink; ctx.fillText(c.ref, W / 2, y); y += 46;
+      ctx.fillStyle = ink; ctx.fillText(c.ref, W / 2, y); y += 54; /* row 140: a little more air between the footer's lines */
     }
     if (c.reciter && pref.reciter) {
       var rt = (en ? "Recited by " : "بصوت ") + c.reciter;
       ctx.direction = en ? "ltr" : "rtl"; ctx.font = "30px " + (en ? EF : NF); ctx.fillStyle = sub;
-      ctx.fillText(rt, W / 2, y); y += 44;
+      ctx.fillText(rt, W / 2, y); y += 50;
     }
     ctx.font = "26px " + EF; var ut = "sakinaquran.net", uw = meas(ut).width, gp = 18;
     if (markW(50) && typeof Path2D !== "undefined") {
@@ -307,8 +416,8 @@
       ctx.direction = "ltr"; ctx.font = "26px " + EF; ctx.fillText(ut, bx2 - 30 - gp - bww - gp, y);
     }
     ctx.textAlign = "center"; ctx.direction = en ? "ltr" : "rtl";
-    ctx.font = "700 24px " + NF; ctx.fillStyle = accent;
-    ctx.fillText(en ? "Sadaqah jariyah · share it" : "صدقة جارية · شاركها", W / 2, y + 42);
+    ctx.font = "700 24px " + NF; ctx.fillStyle = accent; ctx.globalAlpha = .9;
+    ctx.fillText(en ? "Sadaqah jariyah · share it" : "صدقة جارية · شاركها", W / 2, y + 50); ctx.globalAlpha = 1;
   }
   /* ---------- calm scenery (Ahmed's pick, 2026-12-21) ----------
      A sky drawn in code (dawn, night or dusk), soft hills and a small mosque
@@ -340,7 +449,7 @@
   }
   function drawScene(c, L, S) {
     var en = c.lang === "en", W = S.w, H = S.h, story = H > W * 1.5;
-    var QF = '"Amiri Quran","Amiri",serif', NF = '"Amiri","Traditional Arabic",serif', EF = 'Georgia,"Times New Roman",serif';
+    var QF = '"Scheherazade New","Amiri Quran","Amiri",serif', RF = '"Aref Ruqaa","Amiri",serif', NF = '"Amiri","Traditional Arabic",serif', EF = 'Georgia,"Times New Roman",serif';
     var cv = document.createElement("canvas"), ctx = cv.getContext("2d"), i;
     cv.width = W; cv.height = H;
     var meas = ctx.measureText.bind(ctx);
@@ -359,7 +468,13 @@
     }
     ctx.globalAlpha = 1;
     /* the light: a crescent by night, the sun at the horizon by dawn or dusk */
-    if (L.moon) {
+    if (L.day) {
+      /* a high sun in a clear day sky (the garden) */
+      var dx = W * .8, dy = H * (story ? .11 : .13), dg = ctx.createRadialGradient(dx, dy, 20, dx, dy, W * .5);
+      dg.addColorStop(0, "rgba(255,246,214,.95)"); dg.addColorStop(.12, "rgba(255,240,200,.55)"); dg.addColorStop(1, "rgba(255,240,200,0)");
+      ctx.fillStyle = dg; ctx.fillRect(0, 0, W, hz);
+      ctx.beginPath(); ctx.arc(dx, dy, 40, 0, Math.PI * 2); ctx.fillStyle = "#fff7df"; ctx.fill();
+    } else if (L.moon) {
       var mx = W * .78, my = H * (story ? .1 : .12), mr = 44;
       var mg = ctx.createRadialGradient(mx, my, mr * .5, mx, my, mr * 5); mg.addColorStop(0, "rgba(255,240,200,.28)"); mg.addColorStop(1, "rgba(255,240,200,0)");
       ctx.fillStyle = mg; ctx.fillRect(mx - mr * 5, my - mr * 5, mr * 10, mr * 10);
@@ -379,26 +494,28 @@
     hillPath(ctx, W, H, hz + 10, 34, 2.2, 5.1, .4); ctx.fillStyle = L.hills[0]; ctx.fill();
     hillPath(ctx, W, H, hz + 58, 26, 1.6, 3.7, 2.1); ctx.fillStyle = L.hills[1]; ctx.fill();
     var near = hz + 118;
-    mosque(ctx, W * .24, near + 6, story ? 1.05 : .9, L.hills[2]);
+    mosque(ctx, W * (L.tree ? .78 : .24), near + 6, story ? 1.05 : .9, L.hills[2]);
     hillPath(ctx, W, H, near, 18, 1.2, 2.9, 4.2); ctx.fillStyle = L.hills[2]; ctx.fill();
+    var crownTop = L.tree ? treeArt(ctx, W, hz, near + 14, L) : 1e9;
     /* grain and a gentle vignette */
-    ctx.fillStyle = "rgba(255,255,255,.025)"; for (i = 0; i < 2200; i++) ctx.fillRect(rnd() * W, rnd() * H, 2, 2);
+    ctx.fillStyle = L.day ? "rgba(255,255,255,.05)" : "rgba(255,255,255,.025)"; for (i = 0; i < 2200; i++) ctx.fillRect(rnd() * W, rnd() * H, 2, 2);
     var vg = ctx.createRadialGradient(W / 2, H * .42, Math.min(W, H) * .35, W / 2, H * .45, Math.max(W, H) * .85);
-    vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.35)"); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+    vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, L.day ? "rgba(60,50,20,.12)" : "rgba(0,0,0,.35)"); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
     /* a fine frame */
-    rrect(ctx, 30, 30, W - 60, H - 60, 34); ctx.strokeStyle = "rgba(255,255,255,.28)"; ctx.lineWidth = 2; ctx.stroke();
+    rrect(ctx, 30, 30, W - 60, H - 60, 34); ctx.strokeStyle = L.day ? "rgba(60,50,30,.22)" : "rgba(255,255,255,.28)"; ctx.lineWidth = 2; ctx.stroke();
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
     /* title, small and spaced, between two short rules */
     var ty = story ? 250 : 120; /* story safe zone: clear of platform UI */
     ctx.direction = en && /^[\x00-\x7f]/.test(c.title) ? "ltr" : "rtl";
-    ctx.font = "700 40px " + (ctx.direction === "ltr" ? EF : NF); ctx.fillStyle = L.accent;
+    /* row 140: the surah's name larger, in the site's Ruqaa (the headline's lettering), so it leads the card */
+    ctx.font = ctx.direction === "ltr" ? "700 42px " + EF : "700 60px " + RF; ctx.fillStyle = L.accent;
     var tw = meas(c.title).width;
     ctx.fillText(c.title, W / 2, ty);
     ctx.strokeStyle = L.accent; ctx.globalAlpha = .7; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(W / 2 - tw / 2 - 30, ty); ctx.lineTo(W / 2 - tw / 2 - 110, ty); ctx.moveTo(W / 2 + tw / 2 + 30, ty); ctx.lineTo(W / 2 + tw / 2 + 110, ty); ctx.stroke(); ctx.globalAlpha = 1;
     star(ctx, W / 2 - tw / 2 - 120, ty, 7, L.accent); star(ctx, W / 2 + tw / 2 + 120, ty, 7, L.accent);
     /* the text block, above the hills */
-    var top = ty + 70, bottom = hz - 36, maxW = W - 2 * 96;
+    var top = ty + 84, bottom = Math.min(hz - 36, crownTop - 30), maxW = W - 2 * 96;
     var NUM = "\u2063#", num = c.num ? ard(c.num) : "";
     var arWords = words(c.text); if (num) arWords[arWords.length - 1] += "\u00A0" + NUM;
     var showNote = !!c._showNote, noteEn = !!c._noteEn;
@@ -431,35 +548,33 @@
     }
     ctx.measureText = meas;
     var y0 = top + Math.max(0, (bottom - top - total) * .5);
-    ctx.save(); ctx.shadowColor = "rgba(0,0,0,.45)"; ctx.shadowBlur = 22; ctx.shadowOffsetY = 3;
+    ctx.save(); ctx.shadowColor = L.day ? "rgba(255,252,240,.85)" : "rgba(0,0,0,.45)"; ctx.shadowBlur = L.day ? 18 : 22; ctx.shadowOffsetY = L.day ? 0 : 3;
     ctx.direction = "rtl"; ctx.fillStyle = L.ink; ctx.font = fs + "px " + font;
     lines.forEach(function (l, k) {
       var ly = y0 + lh * (k + .5);
       if (l.indexOf(NUM) < 0) { ctx.fillText(l, W / 2, ly); return; }
       var t = l.replace(/\u00A0?\u2063#/, ""), lw = meas(t).width, full = lw + mr * 2.4, cx = W / 2 - full / 2 + mr;
       ctx.textAlign = "right"; ctx.fillText(t, W / 2 + full / 2, ly); ctx.textAlign = "center";
-      ctx.beginPath(); ctx.arc(cx, ly, mr * .8, 0, Math.PI * 2); ctx.strokeStyle = L.accent; ctx.lineWidth = Math.max(2, mr * .07); ctx.stroke();
-      for (var p = 0; p < 8; p++) { var a = Math.PI / 4 * p; ctx.beginPath(); ctx.arc(cx + Math.cos(a) * mr * .98, ly + Math.sin(a) * mr * .98, mr * .07, 0, Math.PI * 2); ctx.fillStyle = L.accent; ctx.fill(); }
-      ctx.fillStyle = L.ink; ctx.font = "700 " + Math.round(mr * (num.length > 2 ? .62 : .8)) + "px " + NF; ctx.fillText(num, cx, ly + mr * .06);
+      ayahMark(ctx, cx, ly, mr, L.accent, L.ink, num, NF);
       ctx.font = fs + "px " + font;
     });
     ctx.restore();
     var yy = y0 + lines.length * lh;
     if (c.count) {
       ctx.direction = "rtl"; ctx.font = "700 34px " + NF; var cw = meas(c.count).width + 80, cy = yy + pillH / 2 + 4;
-      rrect(ctx, W / 2 - cw / 2, cy - 28, cw, 56, 28); ctx.fillStyle = "rgba(255,255,255,.14)"; ctx.fill(); ctx.strokeStyle = "rgba(255,255,255,.45)"; ctx.lineWidth = 1.5; ctx.stroke();
+      rrect(ctx, W / 2 - cw / 2, cy - 28, cw, 56, 28); ctx.fillStyle = L.day ? "rgba(255,255,255,.5)" : "rgba(255,255,255,.14)"; ctx.fill(); ctx.strokeStyle = L.day ? "rgba(60,50,30,.3)" : "rgba(255,255,255,.45)"; ctx.lineWidth = 1.5; ctx.stroke();
       ctx.fillStyle = L.ink; ctx.fillText(c.count, W / 2, cy + 2);
       yy += pillH;
     }
     if (showNote) {
       yy += gap;
       var nh = nlines.length * nlh + 2 * pad;
-      rrect(ctx, 96 - 8, yy, W - 2 * 88, nh, 26); ctx.fillStyle = "rgba(0,0,0,.24)"; ctx.fill(); ctx.strokeStyle = "rgba(255,255,255,.18)"; ctx.lineWidth = 1.2; ctx.stroke();
-      ctx.direction = noteEn ? "ltr" : "rtl"; ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.font = (noteEn ? "italic " : "") + nfs + "px " + (noteEn ? EF : NF);
+      rrect(ctx, 96 - 8, yy, W - 2 * 88, nh, 26); ctx.fillStyle = L.day ? "rgba(255,255,255,.55)" : "rgba(0,0,0,.24)"; ctx.fill(); ctx.strokeStyle = L.day ? "rgba(60,50,30,.18)" : "rgba(255,255,255,.18)"; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.direction = noteEn ? "ltr" : "rtl"; ctx.fillStyle = L.day ? "rgba(30,40,25,.9)" : "rgba(255,255,255,.9)"; ctx.font = (noteEn ? "italic " : "") + nfs + "px " + (noteEn ? EF : NF);
       nlines.forEach(function (l, k) { ctx.fillText(l, W / 2, yy + pad + nlh * (k + .5)); });
     }
     /* footer on the dark ridge, inside the safe zone */
-    footer(ctx, c, { ink: "rgba(255,255,255,.94)", sub: "rgba(255,255,255,.8)", accent: L.accent }, W, H - (story ? 150 : 84), meas, NF, EF);
+    footer(ctx, c, L.day ? { ink: "rgba(255,255,255,.97)", sub: "rgba(255,255,255,.86)", accent: "#fbe3a6" } : { ink: "rgba(255,255,255,.94)", sub: "rgba(255,255,255,.8)", accent: L.accent }, W, H - (story ? 166 : 102), meas, NF, EF);
     return cv;
   }
   function draw(c0) {
@@ -473,7 +588,7 @@
     else { c._showNote = !!(c.note && pref.note); c._noteEn = false; }
     if (L.flat) return drawFlat(c, L, S);
     if (L.scene) return drawScene(c, L, S);
-    var QF = '"Amiri Quran","Amiri",serif', NF = '"Amiri","Traditional Arabic",serif', EF = 'Georgia,"Times New Roman",serif';
+    var QF = '"Scheherazade New","Amiri Quran","Amiri",serif', RF = '"Aref Ruqaa","Amiri",serif', NF = '"Amiri","Traditional Arabic",serif', EF = 'Georgia,"Times New Roman",serif';
     var cv = document.createElement("canvas"), ctx = cv.getContext("2d"), W = S.w, H = S.h, i;
     cv.width = W; cv.height = H;
     /* paper, with a lighter heart where the text sits */
@@ -838,7 +953,7 @@
     if (sheetP) return sheetP;
     sheetP = new Promise(function (res) {
       var l = document.createElement("link"); l.rel = "stylesheet";
-      l.href = "/fonts.css?v=18bd6d95";
+      l.href = "/fonts.css?v=7f573567";
       l.onload = res; l.onerror = res; document.head.appendChild(l);
     });
     return sheetP;
@@ -1086,8 +1201,8 @@
     lastFocus = document.activeElement;
     stopVideo();
     cur = c; build(c);
-    var fonts = sheet().then(function () { return document.fonts && document.fonts.load ? Promise.all([document.fonts.load('48px "Amiri Quran"', c.quran ? String(c.text).slice(0, 40) : "بسم"), document.fonts.load('700 40px "Amiri"', c.title), document.fonts.load('40px "Amiri"', "بسم")]) : null; });
-    var faceOk = function () { try { return !document.fonts || (document.fonts.check('48px "Amiri Quran"', "بسم") && document.fonts.check('40px "Amiri"', "بسم")); } catch (e) { return true; } };
+    var fonts = sheet().then(function () { return document.fonts && document.fonts.load ? Promise.all([document.fonts.load('48px "Amiri Quran"', c.quran ? String(c.text).slice(0, 40) : "بسم"), document.fonts.load('500 48px "Scheherazade New"', c.quran ? String(c.text).slice(0, 40) : "بسم"), document.fonts.load('700 40px "Aref Ruqaa"', c.title || "سورة"), document.fonts.load('700 40px "Amiri"', c.title), document.fonts.load('40px "Amiri"', "بسم")]) : null; });
+    var faceOk = function () { try { return !document.fonts || (document.fonts.check('48px "Amiri Quran"', "بسم") && document.fonts.check('500 48px "Scheherazade New"', "بسم") && document.fonts.check('40px "Amiri"', "بسم")); } catch (e) { return true; } };
     fontsOk = false;
     fonts.then(function () { if (!fontsOk) { fontsOk = true; if (ov && cur === c) render(); } }, function () {});
     setTimeout(function () { if (!fontsOk && ov && cur === c) { fontsOk = true; if (!drawing) setActs(true); } }, 12000);
