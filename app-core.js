@@ -3298,7 +3298,7 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
   async function offSheet() {
     const [, P] = await Promise.all([data(), pagesLib()]); if (!M || !P) { toast("الحفظ محتاج النت أول مرة"); return; }
     if (!offSheet.on) { offSheet.on = 1; P.on(job => { if (offOpen) offPaint(P); }); }
-    openSheet("اقرأ من غير نت", '<div class="mx-off" id="mxOff"></div>', async e => {
+    openSheet("اقرأ من غير نت", '<div class="mx-off"></div>', async e => {
       const b = e.target.closest("[data-off]"); if (!b) return; const k = b.dataset.off, set = offSets().find(x => x.id === b.dataset.set);
       if (k === "stop") P.stop();
       else if (k === "save" && set) {
@@ -3312,7 +3312,7 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
     offOpen = true; offPaint(P);
   }
   async function offPaint(P) {
-    const box = $("#mxOff"); if (!box) { offOpen = false; return; }
+    const box = body.querySelector(".mx-off"); if (!box) { offOpen = false; return; }
     const st = await P.status().catch(() => null); if (!st || !box.isConnected) { if (box.isConnected) box.innerHTML = "<p>المتصفح ده مش بيسمح بالحفظ على الجهاز.</p>"; return; }
     const job = P.job();
     const html = offSets().map(x => { const have = x.p.filter(n => st.pinned.has(n)).length, full = have === x.p.length, here = job && job.id === x.id, done = here ? job.done : have;
