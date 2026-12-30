@@ -1,0 +1,44 @@
+{
+ "live": {
+  "counts": {},
+  "total": 0
+ },
+ "real": {
+  "total": {
+   "hidden": true,
+   "text": "",
+   "disp": "flex",
+   "vis": "hidden",
+   "op": "1",
+   "h": 19
+  },
+  "card": {
+   "hidden": true,
+   "text": "",
+   "disp": "flex",
+   "vis": "hidden",
+   "op": "1",
+   "h": 16
+  },
+  "scenery": "home"
+ },
+ "mock": {
+  "total": {
+   "hidden": false,
+   "text": "٤ يستمعون الآن",
+   "disp": "flex",
+   "vis": "visible",
+   "op": "1",
+   "h": 22
+  },
+  "card": {
+   "hidden": false,
+   "text": "٣ يستمعون الآن",
+   "disp": "block",
+   "vis": "visible",
+   "op": "1",
+   "h": 21
+  },
+  "scenery": "home"
+ }
+}
