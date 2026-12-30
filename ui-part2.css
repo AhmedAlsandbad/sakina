@@ -5491,3 +5491,5 @@ html.read-focus:not(.mx-ui) #qReading#qReading .reading-layout{padding-top:calc(
 html.read-focus .mx-bot{padding-top:6px;gap:2px}
 html.read-focus .mx-tools button{min-height:48px;padding:2px}
 html.read-focus #qReading .mushaf-page{padding:0 4px!important}
+/* Row 121 follow-up: with the mushaf tools hidden, the page sits in the middle of the height instead of at the top (no crop, no stretch) */
+html.read-focus:not(.mx-ui) #qReading#qReading>.reading-layout{display:flex!important;flex-direction:column;justify-content:center;align-items:stretch!important;min-height:100%}
