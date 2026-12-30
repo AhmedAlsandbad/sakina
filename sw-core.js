@@ -1,5 +1,5 @@
 // Sakina Quran service worker: app shell, Web Push and reminder checks.
-const V = "sakina-e51916f1";
+const V = "sakina-94664464";
 // Runtime and font caches keep their names across releases so a deploy does not wipe them.
 const RT = "sakina-rt";
 const RT_MAX = 150;
@@ -8,6 +8,8 @@ const FONTS_MAX = 40;
 // Mushaf page images: never precached (604 pages); runtime cache-first, capped.
 const MUSHAF = "sakina-mushaf";
 const MUSHAF_MAX = 60;
+// The meanings of the words, one small file per surah: kept as they are opened, or with a saved part of the mushaf.
+const WORDS = "sakina-words";
 const PREF_CACHE = "sakina-reminders-v1";
 const PREF_URL = "/__sakina/reminder-settings";
 const STATE_URL = "/__sakina/reminder-state";
@@ -16,12 +18,12 @@ const SHELL = [
   "/offline.html",
   "/app.bundle.css?v=573d2cde",
   "/seo.bundle.css?v=e948c977",
-  "/ui-part2.css?v=059c7bb7",
+  "/ui-part2.css?v=c82e606b",
   "/seo-part2.css?v=8c4b9f9c",
-  "/sakina-tools.js?v=1546ebcf", "/sakina-tools.css?v=2c116ef8",
+  "/sakina-tools.js?v=90bfc2da", "/sakina-tools.css?v=2c116ef8",
   "/data.js?v=bab79372",
-  "/app.js?v=6c24cd52",
-  "/app-core.js?v=42fa91ca",
+  "/app.js?v=0465af10",
+  "/app-core.js?v=afa9da32",
   "/app-loader.js?v=456bf397",
   "/seo.js?v=9dba6a6b",
   "/seo-core.js?v=679f747f",
@@ -92,7 +94,7 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(key => ![V, PREF_CACHE, RT, FONTS, MUSHAF].includes(key)).map(key => caches.delete(key))))
+      .then(keys => Promise.all(keys.filter(key => ![V, PREF_CACHE, RT, FONTS, MUSHAF, WORDS].includes(key)).map(key => caches.delete(key))))
       .then(dropStalePages)
       .then(() => self.clients.claim())
   );
@@ -170,6 +172,10 @@ self.addEventListener("fetch", event => {
     caches.match(request).then(cached => cached || fetch(request).then(response => {
       if (isMushafPage && response.ok && response.type === "basic") {
         keepAlive(putCapped(MUSHAF, MUSHAF_MAX, request, response.clone()));
+        return response;
+      }
+      if (url.pathname.startsWith("/word-meanings/")) {
+        if (response.ok && response.type === "basic") keepAlive(putCapped(WORDS, 120, request, response.clone()));
         return response;
       }
       if (isFont) {

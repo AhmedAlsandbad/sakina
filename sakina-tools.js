@@ -1100,10 +1100,38 @@
       if (a && a !== lastA) { lastA = a; try { document.dispatchEvent(new CustomEvent("sakina:recitedayah", { detail: { surah: i.n, ayah: a } })); } catch (e) {} }
     }, 700);
   })();
-  tools.wordsInto = function (panel, s, a) {
+  /* Dec 30 (row 124): the Arabic meanings of an ayah's words, word for word from «الميسر في غريب القرآن الكريم»
+     (word-meanings/, built by scripts/build_word_meanings.py). Not shown to visitors until a scholar has gone over
+     them: MEANINGS_LIVE turns them on for all, and /?meanings=1 on one device for the review (0 turns it off). */
+  var MEANINGS_LIVE = false, MEANINGS_V = "1", meanKept = {};
+  try { var mq = /[?&]meanings=([01])/.exec(location.search); if (mq) { if (mq[1] === "1") localStorage.setItem("sakina:meanings", "1"); else localStorage.removeItem("sakina:meanings"); } } catch (e) {}
+  tools.meaningsOn = MEANINGS_LIVE || (function () { try { return localStorage.getItem("sakina:meanings") === "1"; } catch (e) { return false; } })();
+  tools.meanings = function (s) {
+    return meanKept[s] || (meanKept[s] = fetch("/word-meanings/" + String(s).padStart(3, "0") + ".json?v=" + MEANINGS_V)
+      .then(function (r) { if (!r.ok) throw Error("meanings"); return r.json(); }).catch(function (e) { delete meanKept[s]; throw e; }));
+  };
+  function meaningsInto(panel, anchor, s, a, tafsir) {
+    var old = $(".wmean", panel); if (old) old.remove();
+    var box = html("div", "wmean", '<p class="wbw-note dim" role="status">جارٍ تحميل المعاني…</p>'); anchor.before(box);
+    var btn = anchor.querySelector("button"); btn.hidden = false; btn.className = "chip wmean-en"; btn.textContent = "كلمة بكلمة بالإنجليزي"; btn.setAttribute("aria-expanded", "false");
+    btn.onclick = function () { Words.toggle(panel, btn, s, a); };
+    tools.meanings(s).then(function (d) {
+      if (!box.isConnected) return; var list = d.ayahs[a];
+      box.innerHTML = (list ? "<dl>" + list.map(function (x) { return '<div><dt lang="ar">' + esc(x[0]) + "</dt><dd>" + esc(x[1]) + "</dd></div>"; }).join("") + "</dl>"
+        : '<p class="wmean-none">مفيش كلمات مشروحة للآية دي في «الميسر في غريب القرآن».</p><button type="button" class="chip wmean-taf">افتح التفسير</button>') +
+        '<p class="wmean-src">المصدر: ' + esc(d.source) + (MEANINGS_LIVE ? "" : ". نسخة للمراجعة") + "</p>";
+      var t = $(".wmean-taf", box); if (t) t.onclick = tafsir;
+      track("word_meanings", { surah: s, ayah: a });
+    }).catch(function () {
+      if (!box.isConnected) return;
+      box.innerHTML = '<p class="wbw-note">' + (navigator.onLine === false ? "المعاني محتاجة النت أول مرة." : "تعذّر تحميل المعاني.") + '</p><button type="button" class="chip">جرّب تاني</button>';
+      $("button", box).onclick = function () { meaningsInto(panel, anchor, s, a, tafsir); };
+    });
+  }
+  tools.wordsInto = function (panel, s, a, tafsir) {
     var anchor = $(".tp-words-anchor", panel);
     if (!anchor) { anchor = html("div", "tp-words-anchor"); anchor.innerHTML = '<button type="button" data-act="words" hidden></button>'; var txt = $("#tafsirText", panel); panel.insertBefore(anchor, txt ? txt : null); }
-    Words.close(panel); Words.toggle(panel, anchor.querySelector("button"), s, a);
+    Words.close(panel); if (tools.meaningsOn) meaningsInto(panel, anchor, s, a, tafsir); else Words.toggle(panel, anchor.querySelector("button"), s, a);
   };
 
   /* Word by word (Quran.com API): tap a word to hear it (audio.qurancdn.com)

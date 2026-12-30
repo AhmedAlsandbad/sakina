@@ -3015,11 +3015,11 @@ function openTafsirSheet(surah, ayah, mode) {
   let head = panel.querySelector(".tp-ref");
   if (!head) { head = document.createElement("p"); head.className = "tp-ref"; panel.querySelector("h3").before(head); }
   head.textContent = "سورة " + (SUWAR[surah] || surah) + " · الآية " + ard(ayah);
-  panel.querySelectorAll(".wbw").forEach(x => x.parentNode.removeChild(x));
+  panel.querySelectorAll(".wbw,.wmean,.tp-words-anchor").forEach(x => x.parentNode.removeChild(x));
   panel.classList.add("tafsir-open");
   tafsirBooksOpen = false;
   tafsirAt = { surah, ayah };
-  if (mode === "words") { const t = window.sakinaTools; if (t && t.wordsInto) t.wordsInto(panel, surah, ayah); }
+  if (mode === "words") { const t = window.sakinaTools; if (t && t.wordsInto) t.wordsInto(panel, surah, ayah, () => openTafsirSheet(surah, ayah, "tafsir")); panel.classList.toggle("has-mean", !!(t && t.meaningsOn)); }
   else loadTafsirText(surah, ayah);
   setTimeout(() => { const c = $("#tafsirClose"); if (c) c.focus({ preventScroll: true }); }, 60);
 }
@@ -3338,6 +3338,7 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
         if (P.job()) { toast("استنى التحميل الحالي يخلص، أو وقّفه"); return; }
         track("mushaf_offline_save", { set: set.id.split(":")[0] });
         P.save(set.id, set.p, async n => { const t = await pageNet(n).catch(() => new Promise(done => setTimeout(done, 700)).then(() => pageNet(n))); validatePage(t); return t; })
+          .then(j => { if (!j.stop && tools().meaningsOn) { const su = new Set(); set.p.forEach(x => { for (let q = M.pages[x - 1][0]; q <= M.pages[x - 1][2]; q++) su.add(q); }); [...su].reduce((w, q) => w.then(() => tools().meanings(q).catch(() => {})), Promise.resolve()); } return j; })
           .then(j => toast(j.stop && j.done < j.total ? "وقّفت التحميل، واللي نزل محفوظ" : set.n + ": محفوظ على جهازك"), err => toast(err && err.message === "room" ? "المساحة على جهازك مش كفاية للحفظ ده" : err && err.message === "old" ? "المتصفح ده بيحفظ جزء أو سورة، مش المصحف كله" : "النت قطع، واللي نزل محفوظ. كمّل لما يرجع"));
       } else if (k === "drop" && set) { if (b.dataset.sure) { await P.drop(set.p); offPaint(P); } else { b.dataset.sure = "1"; b.textContent = "متأكد؟"; } } /* «وقّف» turns into «امسح» the moment a download ends: a late tap must not erase it */
       else if (k === "wipe") { if (b.dataset.sure) { P.stop(); await P.drop(); toast("اتمسح المحفوظ من الجهاز"); offPaint(P); } else { b.dataset.sure = "1"; b.textContent = "متأكد؟ اضغط تاني للمسح"; } }
@@ -3458,6 +3459,7 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
     sel = { s: su, a: ay, shape };
     const here = RIBS.filter(r => { const m = ribMark(r.k); return m && m.s === +su && m.a === +ay; }).map(r => r.n);
     $("#ayahBarRef").textContent = "سورة " + (surahName(su) || SUWAR[su] || "") + " · الآية " + ard(ay) + (here.length ? " · شريطة ال" + here.join(" وال") : "");
+    if (tools().meaningsOn) bar.querySelector('[data-ab="words"] span').textContent = "معاني الكلمات";
     ribRow(false);
     bar.hidden = false; requestAnimationFrame(() => bar.classList.add("in"));
     if (on) showUI(false);
@@ -4299,7 +4301,7 @@ window.sakinaApp = {
 { let toolsOn = false;
   const loadTools = () => { if (toolsOn) return; toolsOn = true;
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=2c116ef8"; document.head.appendChild(l);
-    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=1546ebcf"; t.async = true; document.head.appendChild(t); };
+    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=90bfc2da"; t.async = true; document.head.appendChild(t); };
   const onHome = !location.hash || location.hash === "#radio";
   if (!onHome) loadTools();
   else { (window.requestIdleCallback || (f => setTimeout(f, 2500)))(loadTools, { timeout: 4000 });
