@@ -5539,6 +5539,6 @@ html.read-focus .toast{z-index:73;bottom:calc(env(safe-area-inset-bottom,0px) + 
 .mx-off{display:grid;gap:12px;padding-bottom:8px}.mx-oset{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 12px;padding:12px 14px;border:1px solid var(--rule);border-radius:16px}
 .mx-oset .mx-mc b{display:block;font-weight:600}.mx-oset .mx-mc small{display:block;color:var(--dim);font-size:.8125rem;margin-top:2px;font-variant-numeric:tabular-nums}
 .mx-oset .chip{min-height:44px;min-width:76px;justify-content:center}.mx-oset .chip:disabled{opacity:.45}
-.mx-obar{grid-column:1/-1;height:4px;border-radius:4px;background:linear-gradient(to left,var(--gold) var(--p),color-mix(in srgb,var(--rule) 70%,transparent) var(--p))}
+.mx-obar{grid-column:1/-1;height:4px;border-radius:4px;background:linear-gradient(to left,var(--gold) var(--got,0%),color-mix(in srgb,var(--rule) 70%,transparent) var(--got,0%))}
 .mx-onote{margin:4px 2px 0;color:var(--dim);font-size:.8125rem;line-height:1.8}.mx-owipe{justify-self:start;min-height:44px}
 #readingVerses [data-page-near]{margin-top:8px}
