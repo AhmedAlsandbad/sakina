@@ -355,15 +355,15 @@
     if (key === lockArtKey) return;
     lockArtKey = key;
     const icons = [
-      { src: new URL("/icon-512.png", location.origin).href, sizes: "512x512", type: "image/png" },
-      { src: new URL("/icon-192.png", location.origin).href, sizes: "192x192", type: "image/png" }
+      { src: new URL("/AhmedAlsandbad/sakina/preview-dec29-wird/icon-512.png", location.origin).href, sizes: "512x512", type: "image/png" },
+      { src: new URL("/AhmedAlsandbad/sakina/preview-dec29-wird/icon-192.png", location.origin).href, sizes: "192x192", type: "image/png" }
     ];
     /* rows 106 and 108 (his iPhone: the lock screen "not right"): iOS shows a picture from a plain https address in PNG
        or JPEG; the canvas picture (a data: address) was not reliably shown there. Each reciter with a photo has a square
        512 px JPEG made at build time (scripts/build_lock_art.py), the rest show the Sakina mark as a full-square PNG. */
     const slug = (String(photo).match(/\/reciters\/photos\/([a-z0-9-]+)\./) || [])[1];
-    const art = slug ? { src: new URL("/reciters/lock/" + slug + ".jpg", location.origin).href, sizes: "512x512", type: "image/jpeg" }
-      : { src: new URL("/reciters/lock/sakina.png", location.origin).href, sizes: "512x512", type: "image/png" };
+    const art = slug ? { src: new URL("/AhmedAlsandbad/sakina/preview-dec29-wird/reciters/lock/" + slug + ".jpg", location.origin).href, sizes: "512x512", type: "image/jpeg" }
+      : { src: new URL("/AhmedAlsandbad/sakina/preview-dec29-wird/reciters/lock/sakina.png", location.origin).href, sizes: "512x512", type: "image/png" };
     try {
       navigator.mediaSession.metadata = new MediaMetadata({ title, artist, album: lockAlbum(title, eyebrow), artwork: [art].concat(icons) });
     } catch (_) {}
@@ -898,7 +898,7 @@
   window.sakinaSleepScreen = openSleepScreen;
   /* the night button at home («قرآن قبل النوم») opens the sleep screen here instead of leaving the page */
   document.addEventListener("click", e => {
-    const l = e.target.closest && e.target.closest('#hubScene a[href="/quran-before-sleep/"]');
+    const l = e.target.closest && e.target.closest('#hubScene a[href="/AhmedAlsandbad/sakina/preview-dec29-wird/quran-before-sleep/"]');
     if (!l || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
     e.preventDefault(); openSleepScreen({ wird: true });
   });

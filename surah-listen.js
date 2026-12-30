@@ -320,7 +320,7 @@
       hint('<span>' + L("اترفعت الشريطة", "Ribbon removed") + '</span><button type="button" data-pen-undo>' + L("تراجع", "Undo") + '</button>', 6000); return; }
     if (e.target.closest(".sf-pen-go")) { var m = stopMark(); if (!m) return; sheet.hidden = true;
       if (m.s === n) { var el = document.getElementById("ayah-" + m.a); if (el) { el.scrollIntoView({ block: "center", behavior: reduce() ? "auto" : "smooth" }); glow(el); } }
-      else location.href = (EN ? "/en" : "") + "/surahs/" + (m.slug || "") + "/#ayah-" + m.a; }
+      else location.href = (EN ? "/AhmedAlsandbad/sakina/preview-dec29-wird/en" : "") + "/surahs/" + (m.slug || "") + "/#ayah-" + m.a; }
   });
   penHint.addEventListener("click", function (e) {
     if (e.target.closest("[data-pen-cancel]")) { setPen(false); return; }

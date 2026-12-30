@@ -1,7 +1,7 @@
 /* Content pages: styled audio players (progressive enhancement over <audio controls>) + theme toggle */
 "use strict";
 (() => {
-  // English pages (<html lang="en">, under /en/) use the same runtime with English labels and Latin digits.
+  // English pages (<html lang="en">, under /AhmedAlsandbad/sakina/preview-dec29-wird/en/) use the same runtime with English labels and Latin digits.
   const EN = document.documentElement.lang === "en", L = (ar, en) => EN ? en : ar;
   /* iPhone Safari only shows :active press styles when the page has a touch listener. */
   document.addEventListener("touchstart", () => {}, { passive: true });
@@ -40,7 +40,7 @@
   const SURAH_SLUGS = ["al-fatiha","al-baqarah","aal-e-imran","an-nisa","al-maidah","al-anam","al-araf","al-anfal","at-tawba","yunus","hud","yusuf","ar-rad","ibrahim","al-hijr","an-nahl","al-isra","al-kahf","maryam","taha","al-anbiya","al-hajj","al-muminun","an-nur","al-furqan","ash-shuara","an-naml","al-qasas","al-ankabut","ar-rum","luqman","as-sajdah","al-ahzab","saba","fatir","ya-sin","as-saffat","sad","az-zumar","ghafir","fussilat","ash-shura","az-zukhruf","ad-dukhan","al-jathiyah","al-ahqaf","muhammad","al-fath","al-hujurat","qaf","adh-dhariyat","at-tur","an-najm","al-qamar","ar-rahman","al-waqiah","al-hadid","al-mujadila","al-hashr","al-mumtahanah","as-saff","al-jumuah","al-munafiqun","at-taghabun","at-talaq","at-tahrim","al-mulk","al-qalam","al-haqqah","al-maarij","nuh","al-jinn","al-muzzammil","al-muddaththir","al-qiyamah","al-insan","al-mursalat","an-naba","an-naziat","abasa","at-takwir","al-infitar","al-mutaffifin","al-inshiqaq","al-buruj","at-tariq","al-ala","al-ghashiyah","al-fajr","al-balad","ash-shams","al-layl","ad-duha","ash-sharh","at-tin","al-alaq","al-qadr","al-bayyinah","az-zalzalah","al-adiyat","al-qariah","at-takathur","al-asr","al-humazah","al-fil","quraysh","al-maun","al-kawthar","al-kafirun","an-nasr","al-masad","al-ikhlas","al-falaq","an-nas"];
   let verseCardP = null;
   const loadVerseCard = () => window.sakinaVerseCard ? Promise.resolve(window.sakinaVerseCard) : verseCardP || (verseCardP = new Promise((res, rej) => {
-    const t = document.createElement("script"); t.src = "/verse-card.js?v=a1940818"; t.async = true;
+    const t = document.createElement("script"); t.src = "/AhmedAlsandbad/sakina/preview-dec29-wird/verse-card.js?v=a1940818"; t.async = true;
     t.onload = () => window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card"));
     t.onerror = () => { verseCardP = null; rej(new Error("card")); };
     document.head.appendChild(t);
@@ -142,7 +142,7 @@
       }
       set("loading"); a.play().catch(() => retry());
       if (window.sakinaAudioAttempt) window.sakinaAudioAttempt(a, { content_type: live ? "radio" : "reciter_surah", item_name: title });
-      if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title, artist: SITE_NAME, artwork: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
+      if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title, artist: SITE_NAME, artwork: [{ src: "/AhmedAlsandbad/sakina/preview-dec29-wird/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
     });
 
     /* On an individual reciter/surah page, use the provider's actual surah list.
@@ -205,7 +205,7 @@
           next.textContent = NEXT; retries = 0; want = true;
           if (current && current !== a) { if (current.__skStop) current.__skStop(); else current.pause(); } current = a;
           a.pause(); a.src = src; a.load(); update(); set("loading");
-          if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title, artist: reciterName, artwork: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
+          if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title, artist: reciterName, artwork: [{ src: "/AhmedAlsandbad/sakina/preview-dec29-wird/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
           a.play().catch(() => retry());
         } finally { advancing = false; }
       }
@@ -335,23 +335,23 @@
 
   if (/^\/(en\/)?prayer-times\//.test(location.pathname) && document.getElementById("status") && document.getElementById("times")) {
     const s = document.createElement("script");
-    s.src = "/prayer-page.js?v=4a206b7a";
+    s.src = "/AhmedAlsandbad/sakina/preview-dec29-wird/prayer-page.js?v=4a206b7a";
     s.defer = true;
     document.head.appendChild(s);
   }
 
   if (/^\/ramadan\/?$/.test(location.pathname) && document.getElementById("ramadanApp")) {
     const s = document.createElement("script");
-    s.src = "/ramadan.js?v=18892f52";
+    s.src = "/AhmedAlsandbad/sakina/preview-dec29-wird/ramadan.js?v=18892f52";
     s.defer = true;
     document.head.appendChild(s);
     const c = document.createElement("script");
-    c.src = "/season.js?v=c0b2f37d";
+    c.src = "/AhmedAlsandbad/sakina/preview-dec29-wird/season.js?v=c0b2f37d";
     c.defer = true;
     document.head.appendChild(c);
   }
 
-  // Station cards on /radio/: one shared live-stream player, toggled per card.
+  // Station cards on /AhmedAlsandbad/sakina/preview-dec29-wird/radio/: one shared live-stream player, toggled per card.
   const stationBtns = document.querySelectorAll("[data-play-stream]");
   if (stationBtns.length) {
     const stream = new Audio(); stream.preload = "none";
@@ -494,7 +494,7 @@
         el.hidden = false;
       });
     };
-    var load = function () { fetch("/data/schedules.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.stations) { paint(j.stations); window.__skAir = j.stations; } }).catch(function () {}); };
+    var load = function () { fetch("/AhmedAlsandbad/sakina/preview-dec29-wird/data/schedules.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.stations) { paint(j.stations); window.__skAir = j.stations; } }).catch(function () {}); };
     load(); setInterval(function () { if (window.__skAir) paint(window.__skAir); }, 60000); setInterval(load, 30 * 60000);
   })();
   document.querySelectorAll("[data-share], [data-copy-link], [data-share-whatsapp]").forEach(btn => {
@@ -590,7 +590,7 @@
     document.body.appendChild(bar);
     requestAnimationFrame(() => bar.classList.add("in"));
     paint("idle");
-    if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title: h.title || SITE_NAME, artist: SITE_NAME, artwork: [{ src: "/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
+    if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title: h.title || SITE_NAME, artist: SITE_NAME, artwork: [{ src: "/AhmedAlsandbad/sakina/preview-dec29-wird/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
     go().catch(() => paint("idle"));
   })();
 
@@ -1098,7 +1098,7 @@
   })();
 
   /* Listening inside the text + reading mode (Dec 24, his PDF). */
-  if (document.querySelector(".surah-page")) { const t = document.createElement("script"); t.src = "/surah-listen.js?v=f0d7e777"; t.async = true; document.head.appendChild(t); }
+  if (document.querySelector(".surah-page")) { const t = document.createElement("script"); t.src = "/AhmedAlsandbad/sakina/preview-dec29-wird/surah-listen.js?v=f0d7e777"; t.async = true; document.head.appendChild(t); }
 
   /* Font size for the surah text: A− / A+ in five steps, remembered on the
      device (sakina:surahScale) for every surah page. */
@@ -1268,7 +1268,7 @@
     var foot = document.querySelector("body > footer, footer"); if (!foot || document.getElementById("reportMistake")) return;
     /* row 88: its own small landmark, so screen readers reach it like the page's other parts */
     var p = document.createElement("aside"); p.id = "reportMistake"; p.className = "report-mistake"; p.setAttribute("aria-label", EN ? "Report a mistake" : "الإبلاغ عن خطأ");
-    var a = document.createElement("a"); a.href = (EN ? "/en/contact/" : "/contact/") + "?page=" + encodeURIComponent(path + location.search + location.hash);
+    var a = document.createElement("a"); a.href = (EN ? "/AhmedAlsandbad/sakina/preview-dec29-wird/en/contact/" : "/AhmedAlsandbad/sakina/preview-dec29-wird/contact/") + "?page=" + encodeURIComponent(path + location.search + location.hash);
     a.textContent = EN ? "Report a mistake on this page" : "أبلغ عن خطأ في هذه الصفحة";
     p.appendChild(a); foot.parentNode.insertBefore(p, foot); return;
   }
