@@ -5576,3 +5576,6 @@ html body .scene #scNextTx .in{font-family:var(--f-body)!important;font-size:cla
 html body .scene #hubDate .hd-sep{margin-inline:6px}
 /* phone on its side, in this mode only: the page takes the width so its words can be read, and it is what glides down */
 @media (orientation:landscape) and (max-height:500px){html.read-focus.mx-autoing #qReading#qReading#qReading .mushaf-art{width:min(100%,760px)!important}}
+/* the page is drawn through a filter at night, which lifts it over plain neighbours: the covers and numbers are lifted higher */
+#qReading .mushaf-art-host>.mx-cover{position:relative;z-index:1}#qReading .mushaf-art-host>.mx-nums{position:relative;z-index:2}
+html.mx-ui:has(.mx-pills>.mx-back:not([hidden])) .mx-recall{bottom:calc(var(--mx-bot) + 60px)}
