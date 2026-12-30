@@ -5545,3 +5545,5 @@ html.read-focus .toast{z-index:73;bottom:calc(env(safe-area-inset-bottom,0px) + 
 /* Row 124: the day's reading, one quiet line under the surah's name in full screen */
 .mx-title .mx-wird{font-size:.75rem;color:var(--gold);line-height:1.5}.mx-title .mx-wird[hidden]{display:none}
 html.read-focus.has-wird{--mx-top:calc(env(safe-area-inset-top,0px) + 76px)}
+/* the note on a page that could not open reads in every look (it was dark on dark at night) */
+#qReading#qReading .mushaf-art-host>p,#qReading#qReading .mushaf-art-host>[data-page-near]{color:var(--ink)!important}#qReading .mushaf-art-host>p{line-height:1.8;padding-inline:12px;text-align:center}
