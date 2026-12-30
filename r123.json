@@ -1,0 +1,94 @@
+{
+ "light-محمد عباد": {
+  "kb": true,
+  "dock": "none",
+  "bg": "rgb(251, 246, 233)",
+  "none": "مفيش نتايج لـ«محمد عباد». لو بتدوّر على قارئ:",
+  "rec": "http://127.0.0.1:8000/reciters/?q=%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A8%D8%A7%D8%AF",
+  "rows": 1,
+  "resMax": "495px"
+ },
+ "light-الكهف": {
+  "kb": true,
+  "dock": "none",
+  "bg": "rgb(251, 246, 233)",
+  "none": "",
+  "rec": "",
+  "rows": 5,
+  "resMax": "495px"
+ },
+ "light-blur": {
+  "kb": false,
+  "dock": "block"
+ },
+ "dark-محمد عباد": {
+  "kb": true,
+  "dock": "none",
+  "bg": "rgb(14, 33, 28)",
+  "none": "مفيش نتايج لـ«محمد عباد». لو بتدوّر على قارئ:",
+  "rec": "http://127.0.0.1:8000/reciters/?q=%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A8%D8%A7%D8%AF",
+  "rows": 1,
+  "resMax": "495px"
+ },
+ "dark-الكهف": {
+  "kb": true,
+  "dock": "none",
+  "bg": "rgb(14, 33, 28)",
+  "none": "",
+  "rec": "",
+  "rows": 5,
+  "resMax": "495px"
+ },
+ "dark-blur": {
+  "kb": false,
+  "dock": "block"
+ },
+ "adhkar-bigFalse": {
+  "prog": [
+   48,
+   911,
+   345,
+   939
+  ],
+  "acts": [
+   48,
+   951,
+   345,
+   995
+  ],
+  "overlap": false,
+  "progText": "لسه ما بدأتش · ١٦ ذكر",
+  "ist": [
+   31,
+   768,
+   362,
+   812
+  ],
+  "gridW": 331,
+  "sx": 0
+ },
+ "adhkar-bigTrue": {
+  "prog": [
+   48,
+   994,
+   345,
+   1029
+  ],
+  "acts": [
+   48,
+   1041,
+   345,
+   1085
+  ],
+  "overlap": false,
+  "progText": "لسه ما بدأتش · ١٦ ذكر",
+  "ist": [
+   31,
+   840,
+   362,
+   890
+  ],
+  "gridW": 331,
+  "sx": 0
+ }
+}
