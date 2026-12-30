@@ -536,7 +536,7 @@ def part_auto(pw, eng="chromium"):
             bx = None
             if t == "up":
                 ev("localStorage.setItem('sakina:mushafPace','0.05')"); ev("sakinaPlace.page(603,true)"); p.wait_for_timeout(1800); start(); p.wait_for_timeout(9500); ok(t + " stops at the last page", ev(PGN) == 604 and not p.is_visible(".mx-auto"), ev(PGN))
-                ev("localStorage.setItem('sakina:mushafPace','2')"); start(); r = ev("(()=>{const r=document.querySelector('.mx-auto').getBoundingClientRect();return [r.left,r.right]})()"); ok(t + " its bar fits", r[0] >= 0 and r[1] <= w, r); tools(); p.wait_for_timeout(300); p.click("#readExit"); p.wait_for_timeout(600); ok(t + " leaving ends it", not p.is_visible(".mx-auto") and not ev("document.documentElement.classList.contains('mx-autoing')"))
+                ev("localStorage.setItem('sakina:mushafPace','2')"); start(); r = ev("(()=>{const r=document.querySelector('.mx-auto').getBoundingClientRect();return [r.left,r.right]})()"); ok(t + " its bar fits", r[0] >= 0 and r[1] <= w, r); tools(); p.wait_for_timeout(400); tools(); p.wait_for_timeout(300); p.click("#readExit"); p.wait_for_timeout(600); ok(t + " leaving ends it", not p.is_visible(".mx-auto") and not ev("document.documentElement.classList.contains('mx-autoing')"))
             ok(t + " no page errors", not errs, errs[:3]); p.context.close()
     except Exception as e: ok("auto", False, str(e)[:500])
     b.close()
