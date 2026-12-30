@@ -5,7 +5,7 @@
    - Adhkar tab (#v-adhkar): a season card with an authentic text and its
      source, «صيام الأيام دي», the Ramadan countdown and the theme switch.
    - Home (#ramadanHome): tonight's moon and the next fasting day.
-   - /ramadan/ (#ramadanApp): a large countdown with a crescent and a
+   - /AhmedAlsandbad/sakina/preview-dec29-keys/ramadan/ (#ramadanApp): a large countdown with a crescent and a
      «استعد لرمضان» checklist kept on this device.
    - The Ramadan theme (html.sakina-ramadan-theme) from 15 Sha'ban to 3
      Shawwal, unless switched off (sakina:ramadanTheme = "off").
@@ -131,7 +131,7 @@
     var on = f === "ramadan" || (f !== "off" && themeWindow(hijri(now())) && store.get("ramadanTheme", "on") !== "off");
     document.documentElement.classList.toggle("sakina-ramadan-theme", on);
     if (on && !document.querySelector(".sakina-lantern")) {
-      var hd = document.querySelector("header.top .brand, header.top a[href='/'], header.top a[href='/en/']");
+      var hd = document.querySelector("header.top .brand, header.top a[href='/AhmedAlsandbad/sakina/preview-dec29-keys/'], header.top a[href='/AhmedAlsandbad/sakina/preview-dec29-keys/en/']");
       if (hd) {
         var l = document.createElement("span");
         l.className = "sakina-lantern"; l.setAttribute("aria-hidden", "true");
@@ -190,8 +190,8 @@
     } else if (s) html += '<details class="sc-more"><summary><span>اقرأ المزيد</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="m6 9 6 6 6-6"/></svg></summary>' + more + "</details>";
     var acts = [];
     /* Dec 27 (row 51): the countdown looks like Ramadan: a small lantern and crescent, and the number in large gold */
-    if (info && info.days) acts.push('<a class="sc-act sc-cd" href="/ramadan/">' + CD_ART + '<span class="cd-tx"><small>رمضان بعد</small><b><span class="cd-n">' + ard(info.days) + "</span> " + (info.days <= 10 ? "أيام" : "يومًا") + '</b></span><span class="cd-go" aria-hidden="true">‹</span></a>');
-    else if (info && info.inRamadan) acts.push('<a class="sc-act" href="/ramadan/">صفحة رمضان: الإمساكية والختمة</a>');
+    if (info && info.days) acts.push('<a class="sc-act sc-cd" href="/AhmedAlsandbad/sakina/preview-dec29-keys/ramadan/">' + CD_ART + '<span class="cd-tx"><small>رمضان بعد</small><b><span class="cd-n">' + ard(info.days) + "</span> " + (info.days <= 10 ? "أيام" : "يومًا") + '</b></span><span class="cd-go" aria-hidden="true">‹</span></a>');
+    else if (info && info.inRamadan) acts.push('<a class="sc-act" href="/AhmedAlsandbad/sakina/preview-dec29-keys/ramadan/">صفحة رمضان: الإمساكية والختمة</a>');
     if (window.SakinaReminders && window.SakinaReminders.showSettings) acts.push('<button type="button" class="sc-act" data-sc-remind>تذكير بالصيام</button>');
     if (themeAvailable()) acts.push('<button type="button" class="sc-act" data-sc-theme>' + (document.documentElement.classList.contains("sakina-ramadan-theme") ? "إيقاف ثيم رمضان" : "تشغيل ثيم رمضان") + "</button>");
     if (acts.length) html += '<div class="sc-acts">' + acts.join("") + "</div>";
@@ -239,11 +239,11 @@
     }
   }
 
-  /* ---------- /ramadan/ page ---------- */
+  /* ---------- /AhmedAlsandbad/sakina/preview-dec29-keys/ramadan/ page ---------- */
   var PREP = [
     ["qada", T("قضاء الأيام اللي عليّ من رمضان اللي فات", "Make up any fasts I owe from last Ramadan")],
     ["habit", T("صيام الاثنين والخميس للتعوّد", "Fast Mondays and Thursdays to get used to it")],
-    ["wird", T("ورد يومي من القرآن من الآن", "A daily Quran portion from now"), "/weekly-wird/"],
+    ["wird", T("ورد يومي من القرآن من الآن", "A daily Quran portion from now"), "/AhmedAlsandbad/sakina/preview-dec29-keys/weekly-wird/"],
     ["plan", T("اختيار خطة ختمة رمضان", "Choose a Ramadan khatma plan"), "#rmPlan"],
     ["remind", T("تشغيل تنبيهات الصيام والسحور", "Turn on fasting and suhoor reminders")]
   ];

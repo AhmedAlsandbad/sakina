@@ -779,8 +779,8 @@ html[data-motion="reduce"] .time.next::after{animation:none!important}
 .report-copy{min-height:44px;padding:0 24px;border-radius:999px;border:1px solid var(--rule,currentColor);background:transparent;color:inherit;font:inherit;cursor:pointer}
 .station-note{grid-column:1/-1;margin:8px 0 0;padding:8px 12px;border-radius:12px;border:1px solid var(--rule,#ddcfac);background:color-mix(in srgb,var(--live,#b3321e) 6%,transparent);color:var(--ink,#1c2a24);font-size:.9rem;line-height:1.6}
 .station-note[hidden]{display:none}
-@font-face{font-family:'Readex Pro';font-style:normal;font-weight:100 550;font-display:swap;src:url(/fonts/sakina-digits-400.woff2?v=c59d20f3) format('woff2');unicode-range:U+0660-0669,U+066B-066C}
-@font-face{font-family:'Readex Pro';font-style:normal;font-weight:551 900;font-display:swap;src:url(/fonts/sakina-digits-700.woff2?v=c53f8ea9) format('woff2');unicode-range:U+0660-0669,U+066B-066C}
+@font-face{font-family:'Readex Pro';font-style:normal;font-weight:100 550;font-display:swap;src:url(/AhmedAlsandbad/sakina/preview-dec29-keys/fonts/sakina-digits-400.woff2?v=c59d20f3) format('woff2');unicode-range:U+0660-0669,U+066B-066C}
+@font-face{font-family:'Readex Pro';font-style:normal;font-weight:551 900;font-display:swap;src:url(/AhmedAlsandbad/sakina/preview-dec29-keys/fonts/sakina-digits-700.woff2?v=c53f8ea9) format('woff2');unicode-range:U+0660-0669,U+066B-066C}
 .seo-content .box>p>a:not(:only-child),.seo-content p.note a,.seo-content p:has(>a~a)>a{display:inline!important;min-height:0!important;padding-block:10px;padding-inline:0;line-height:inherit}
 html body .daily-links{margin-top:28px!important}
 .seo-content h3{margin:24px 0 8px}

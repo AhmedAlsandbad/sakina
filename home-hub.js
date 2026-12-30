@@ -92,7 +92,7 @@
     /* Card promises an ayah, so it opens that ayah (was: mushaf at whatever
        page it last sat on; sakina:readAt was write-only). */
     /* row 99 (Dec 28): the ribbon opens in the mushaf, on its page, with the marked ayah glowing */
-    rr.href = byRib ? "/?ribbon=1#quran" : "/surahs/" + SLUGS[last.s - 1] + "/#ayah-" + last.a; if (byRib) rr.dataset.rib = "1";
+    rr.href = byRib ? "/?ribbon=1#quran" : "/AhmedAlsandbad/sakina/preview-dec29-keys/surahs/" + SLUGS[last.s - 1] + "/#ayah-" + last.a; if (byRib) rr.dataset.rib = "1";
     var title = rr.querySelector(".rr-title"), meta = rr.querySelector(".rr-meta"), bar = rr.querySelector(".rr-bar i");
     if (title) title.innerHTML = 'سورة ' + esc(NAMES[last.s - 1]);
     var kick = rr.querySelector(".rr-kicker"); if (kick) kick.textContent = byRib ? "قراءة · من الشريطة" : "قراءة";
@@ -314,7 +314,7 @@
        then reads programme first, then the station. */
     var SCHED = null;
     function loadSched() {
-      fetch("/data/schedules.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; })
+      fetch("/AhmedAlsandbad/sakina/preview-dec29-keys/data/schedules.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; })
         .then(function (j) { if (j && j.stations) { SCHED = j.stations; ask(); } }).catch(function () {});
     }
     function nowProg(st) {
@@ -493,8 +493,8 @@
     var day = (function () { var tz = null; try { tz = JSON.parse(localStorage.getItem("sakina:cityTz") || "null"); } catch (e) {} try { var p = new Intl.DateTimeFormat("en-CA", { timeZone: tz || undefined, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()).split("-"); var d = Math.floor(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5); if (d > 0) return d; } catch (e) {} return Math.floor((Date.now() - new Date().getTimezoneOffset() * 60e3) / 864e5); })();
     var ref = AYAT[day % AYAT.length], s = ref[0], a = ref[1], name = NAMES[s - 1];
     $("#ayahDayRef").textContent = "سورة " + name + " · الآية " + ard(a);
-    var read = $("#ayahDayRead"); read.href = "/surahs/" + SLUGS[s - 1] + "/#ayah-" + a;
-    getJSON("/quran-text/" + pad(s) + ".json", "qt" + s, 720).then(function (d) {
+    var read = $("#ayahDayRead"); read.href = "/AhmedAlsandbad/sakina/preview-dec29-keys/surahs/" + SLUGS[s - 1] + "/#ayah-" + a;
+    getJSON("/AhmedAlsandbad/sakina/preview-dec29-keys/quran-text/" + pad(s) + ".json", "qt" + s, 720).then(function (d) {
       var t = d.ayahs[a - 1] || "";
       if (a === 1 && s !== 1) t = t.replace(/^بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\s*/, "");
       $("#ayahDayText").textContent = t + " ﴿" + ard(a) + "﴾";
@@ -538,8 +538,8 @@
       morning: ["حان وقت أذكار الصباح", "أذكار الصباح", "/?period=morning#adhkar"],
       evening: ["حان وقت أذكار المساء", "أذكار المساء", "/?period=evening#adhkar"],
       sleep: ["قبل أن تنام", "أذكار النوم", "/?period=sleep#adhkar"],
-      kahf: ["سورة الكهف يوم الجمعة", "اقرأ سورة الكهف", "/surahs/al-kahf/"],
-      wird: ["وردك في رمضان", "ورد اليوم", "/weekly-wird/"]
+      kahf: ["سورة الكهف يوم الجمعة", "اقرأ سورة الكهف", "/AhmedAlsandbad/sakina/preview-dec29-keys/surahs/al-kahf/"],
+      wird: ["وردك في رمضان", "ورد اليوم", "/AhmedAlsandbad/sakina/preview-dec29-keys/weekly-wird/"]
     };
     var mins = function (k) { var el = hp.querySelector('[data-p="' + k + '"]'), t = el && el.dataset.t; if (!t) return NaN; var m = /^(\d+):(\d+)/.exec(t); return m ? +m[1] * 60 + +m[2] : NaN; };
     function mode() {
@@ -657,4 +657,4 @@
 })();
 
 /* Dec 24: the home scene, alive (headline by time, sun and moon by the clock, tilt, continue buttons, prayer ring). */
-(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=cf0b57a4"; s.defer = true; document.head.appendChild(s); })();
+(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/AhmedAlsandbad/sakina/preview-dec29-keys/scene-alive.js?v=cf0b57a4"; s.defer = true; document.head.appendChild(s); })();
