@@ -3166,7 +3166,7 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
   if (fsBtn) fsBtn.onclick = () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else root.requestFullscreen({ navigationUI: "hide" }).catch(() => {}); };
   document.addEventListener("keydown", e => {
     if (!on) return;
-    if (e.key === "Escape") { if (!sheet.hidden) closeSheet(); else if (!bar.hidden) closeBar(); else if (Recall.on) setRecall(false); else set(false); }
+    if (e.key === "Escape") { if (!sheet.hidden) closeSheet(); else if (Recall.on) setRecall(false); else if (!bar.hidden) closeBar(); else set(false); }
     else if (e.key === "ArrowLeft" && !e.target.closest("input")) { manualAt = Date.now(); const b = $("#pageNext"); if (!b.disabled) b.click(); }
     else if (e.key === "ArrowRight" && !e.target.closest("input")) { manualAt = Date.now(); const b = $("#pagePrev"); if (!b.disabled) b.click(); }
   });
