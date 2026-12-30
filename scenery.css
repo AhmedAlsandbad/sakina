@@ -386,3 +386,7 @@ html:root:is(.wr-listen,.wr-ruqyah) main.seo .seo-share-ic{background:rgba(8,12,
 /* home's adhkar room on phones: the window sits 12px lower so its tip stays clear of the header buttons; the title and the
    card under the sill move with it */
 @media(max-width:899px){:root:is(.wr-adhkar,.wr-morning,.wr-evening,.wr-sleep):not(:has(main.seo)){--hero:364px}html:root.wr-adhkar body #v-adhkar #adhTitle{top:108px}}
+/* Dec 30 (his note, row 142): on a phone the picture over a tab is short, so what there is to do starts high */
+@media(max-width:899px){html:root.wr-listen:not(:has(main.seo)):not(:has(#v-quran.q-reading)){--hero:308px}html:root.wr-ruqyah:not(:has(main.seo)){--hero:424px}html:root.wr-ruqyah body #v-ruqyah>.sh{min-height:262px}html:root.wr-adhkar:not(:has(main.seo)){--hero:250px}html:root.wr-adhkar body #v-adhkar #adhTitle{top:62px}
+html:root:is(.wr-adhkar,.wr-morning,.wr-evening,.wr-sleep):has(main.seo){--hero:328px}html:root.wr-ruqyah main.seo .seo-head{min-height:246px}
+html:root:is(.wp-khatma,.wp-quiz) main.seo .seo-head{min-height:276px}html:root.wp-reciters main.seo .seo-head{min-height:262px}html:root.wp-ramadan main.seo .seo-head{min-height:334px}}
