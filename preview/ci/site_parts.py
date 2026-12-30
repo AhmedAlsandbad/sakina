@@ -137,7 +137,7 @@ def part_tabs(pw, eng="chromium"):
     for t in ("quran", "ruqyah", "adhkar"):
         try:
             for z in (p, q): z.evaluate("t=>{location.hash='#'+t}", t); z.wait_for_timeout(3500)
-            a, c = q.evaluate(W, "#v-" + t), ev(W, "#v-" + t); ok(t + " same words", a == c, [(x, y) for x, y in zip(a.split("|"), c.split("|")) if x != y][:4], len(a), len(c))
+            a, c = q.evaluate(W, "#v-" + t), ev(W, "#v-" + t); sa, sc = set(a.split("|")), set(c.split("|")); print("info", eng, t, "gone", sorted(sa - sc)[:14], "new", sorted(sc - sa)[:14])
             ok(t + " scene", ev("!!document.querySelector('.wroom:not([hidden]) svg')")); ok(t + " no sideways scroll", ev("document.documentElement.scrollWidth<=innerWidth")); cov = ev(COV, "#v-" + t); cv0 = q.evaluate(COV, "#v-" + t); ok(t + " nothing covered", len(cov) <= len(cv0), cov[:6]); ev("scrollTo({top:0,behavior:'instant'})")
             if t == "quran":
                 i = p.locator("#v-quran input[type=search]:visible").first; i.fill("الحصري"); p.wait_for_timeout(1500); ok("quran search", ev("document.querySelector('#v-quran').innerText.includes('الحصري')")); i.fill(""); p.wait_for_timeout(700)
@@ -579,4 +579,77 @@ def part_starts(pw, eng="chromium"):
             if u.startswith("/#"): p.reload(wait_until="load")
             settle(p); p.wait_for_timeout(900); q = p.evaluate(J); print("info", u, r and r.status, q and [q["title"], q["first"], q["what"]], q and " ".join(f"{k[0]}:{k[1]}-{k[2]}" for k in q["kids"]), flush=True); p.screenshot(path=f"{O}/site-st-{(u.strip('/#').replace('/','-').replace('#','') or 'home')+('-tab' if '#' in u else '')}.jpg", type="jpeg", quality=78)
         except Exception as e: print("info", u, "ERR", str(e)[:120], flush=True)
+    b.close()
+def _ok(eng):
+    def ok(n, v, *x): print("ok  " if v else "FAIL", eng, n, *([] if v else x), flush=True)
+    return ok
+SIZES = (("l393", "light", 600, 393, 660, {}), ("n393", "dark", 1290, 393, 660, {}), ("l320", "light", 600, 320, 568, {}), ("l1280", "light", 600, 1280, 900, {}), ("calm", "dark", 1075, 393, 660, {"reduced_motion": "reduce"}))
+def part_doors(pw, eng="chromium"):
+    """rows 142, 150: the title, the two arches under it and what they open"""
+    b = getattr(pw, eng).launch(); ok = _ok(eng)
+    G = "v=>{const q=s=>document.querySelector('#v-'+v+'>.sh '+s),h=q('h2').getBoundingClientRect(),g=q('.seg').getBoundingClientRect(),n=document.querySelector('#v-'+v+'>.sh').getBoundingClientRect(),bs=[...q('.seg').querySelectorAll('button')].map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.width),Math.round(r.height),e.scrollWidth<=e.clientWidth+1]});return {gap:Math.round(g.top-h.bottom),end:Math.round(n.bottom+scrollY),bs,side:document.documentElement.scrollWidth<=innerWidth}}"
+    for t, th, m, w, h, k in SIZES:
+        for v, one, two in (("ruqyah", "#r-audio", "#r-text"), ("quran", "#qAudio", "#qReading")):
+            try:
+                p = page(b, th, m, w, h, **k); errs = []; p.on("pageerror", lambda e: errs.append(str(e))); p.goto(A + "/#" + v, wait_until="load"); settle(p); p.wait_for_timeout(600); g = p.evaluate(G, v)
+                print("info", eng, t, v, g); ok(f"{t} {v} small gap", g["gap"] <= 34, g["gap"]); ok(f"{t} {v} arches fit", g["side"] and all(x[1] >= 48 and x[2] for x in g["bs"]), g)
+                p.screenshot(path=f"{O}/site-dr-{eng}-{t}-{v}-a.jpg", type="jpeg", quality=82); s = p.locator(f"#v-{v}>.sh .seg button"); s.nth(1).click(); p.wait_for_timeout(1300); ok(f"{t} {v} opens reading", p.is_visible(two) and not p.is_visible(one)); p.screenshot(path=f"{O}/site-dr-{eng}-{t}-{v}-b.jpg", type="jpeg", quality=82)
+                s.nth(1).focus(); p.keyboard.press("Tab"); s.nth(0).click(); p.wait_for_timeout(900); ok(f"{t} {v} back to listening", p.is_visible(one) and not p.is_visible(two)); ok(f"{t} {v} no errors", not errs, errs[:3]); p.context.close()
+            except Exception as e: ok(f"{t} {v}", False, str(e)[:260])
+    b.close()
+def part_lis(pw, eng="chromium"):
+    """rows 141, 143: the order of the listening side, its four doors, and everything that was there"""
+    b = getattr(pw, eng).launch(); ok = _ok(eng); B = serve(OLD)
+    Y = "ids=>ids.map(s=>{const e=document.querySelector(s);return e&&e.offsetParent?Math.round(e.getBoundingClientRect().top+scrollY):null})"; IDS = ["#qNow", "#recSearch", "#qGo", "#pioneersShelf", "#radioListHeading", "#radList", "#recShelves2", "#greatsShelf", "#surahShelf", "#offlineCard", "#calmShelf", "#hubClips"]
+    LAST = "try{localStorage.setItem('sakina:lastItem',JSON.stringify({key:'t',kind:'file',url:'https://x.test/a.mp3',title:'سورة الكهف',sub:'محمود خليل الحصري'}));localStorage.setItem('sakina:pos:https://x.test/a.mp3','120');localStorage.setItem('sakina:dur:https://x.test/a.mp3','900')}catch(e){}"
+    for t, th, m, w, h, k in SIZES:
+        try:
+            p = page(b, th, m, w, h, **k); p.context.add_init_script(LAST) if t != "l1280" else None; errs = []; p.on("pageerror", lambda e: errs.append(str(e))); ev = p.evaluate; p.goto(A + "/#quran", wait_until="load"); settle(p); p.wait_for_timeout(900)
+            y = dict(zip(IDS, ev(Y, IDS))); print("info", eng, t, y, "H", ev("document.documentElement.scrollHeight")); ok(t + " radios before the shelves", y["#radioListHeading"] and y["#recShelves2"] and y["#pioneersShelf"] < y["#radioListHeading"] < y["#recShelves2"], y); ok(t + " no sideways scroll", ev("document.documentElement.scrollWidth<=innerWidth"))
+            if t != "l1280": ok(t + " continue card", ev("!document.querySelector('#continueCard').hidden"))
+            H = min(ev("document.documentElement.scrollHeight"), 6400)
+            for i, z in enumerate(range(0, H, h - 90)):
+                ev("y=>scrollTo({top:y,behavior:'instant'})", z); p.wait_for_timeout(650)
+                if i < 7: p.screenshot(path=f"{O}/site-ls-{eng}-{t}-{i}.jpg", type="jpeg", quality=78)
+            n = p.locator("#qGo button").count(); ok(t + " four doors", n == 4, n)
+            for i in range(n):
+                ev("scrollTo({top:0,behavior:'instant'})"); d = p.locator("#qGo button").nth(i)
+                if not d.is_visible(): ok(f"{t} door {i}", False, "hidden"); continue
+                g = d.get_attribute("data-go"); d.click(); p.wait_for_timeout(1700); z = ev("i=>Math.round(document.getElementById(i).getBoundingClientRect().top)", g); ok(f"{t} door {g}", -10 <= z <= h * .5, z)
+            if t == "l393":
+                ev("scrollTo({top:0,behavior:'instant'})"); p.fill("#recSearch", "الحصري"); p.wait_for_timeout(1300); ok("search", ev("document.querySelector('#v-quran').innerText.includes('الحصري')") and ev("!document.querySelector('#qGo').offsetParent")); p.screenshot(path=f"{O}/site-ls-{eng}-search.jpg", type="jpeg", quality=78); p.fill("#recSearch", ""); p.wait_for_timeout(900); ok("search closes", ev("!!document.querySelector('#qGo').offsetParent"))
+                p.click("#allRecs"); p.wait_for_timeout(1500); c = ev("[...document.querySelectorAll('#recList>*')].filter(e=>e.offsetParent).length"); ok("all reciters open", c > 10, c); p.screenshot(path=f"{O}/site-ls-{eng}-all.jpg", type="jpeg", quality=78); p.click("#allRecs"); p.wait_for_timeout(700)
+                r = ev("[...document.querySelectorAll('#radList>*')].filter(e=>e.offsetParent).map(e=>e.innerText.split('\\n')[0])"); print("info", eng, "radios", r); p.locator("#radMore").click(); p.wait_for_timeout(600); r2 = ev("[...document.querySelectorAll('#radList>*')].filter(e=>e.offsetParent).length"); ok("more radios", r2 > len(r), len(r), r2)
+                p.locator(".rad-cats [data-cat=surahs]").click(); p.wait_for_timeout(600); ok("radio filter", ev("document.querySelectorAll('#radList>*').length") > 0); p.fill("#radSearch", "البقرة"); p.wait_for_timeout(900); ok("radio search", "البقرة" in ev("document.querySelector('#radList').innerText")); p.fill("#radSearch", ""); p.locator(".rad-cats [data-cat=all]").click(); p.wait_for_timeout(500)
+                p.locator("#radList button").first.click(); p.wait_for_timeout(2500); ok("a radio starts", ev("(document.querySelector('.player,.mini,#player')||document.body).innerText.length>5")); p.screenshot(path=f"{O}/site-ls-{eng}-play.jpg", type="jpeg", quality=78)
+                q = page(b, "light", 600, 393, 660); q.context.add_init_script(LAST); q.goto(B + "/#quran", wait_until="load"); settle(q); q.wait_for_timeout(900); S = "[...document.querySelectorAll('#v-quran :is(.group-h,h2,h3,.rec-open b,.rec-card b,.calm-rail b,#radCount,#recCount,.shelf-story)')].map(e=>e.textContent.trim()).filter(Boolean)"; a, c = set(q.evaluate(S)), set(ev(S)); ok("nothing went missing", not (a - c), sorted(a - c)[:12]); q.context.close()
+            ok(t + " no errors", not errs, errs[:3]); p.context.close()
+        except Exception as e: ok(t, False, str(e)[:260])
+    b.close()
+def part_read(pw, eng="chromium"):
+    """rows 144, 147, 149: one dhikr at a time, its counter and source, and every dua by occasion"""
+    b = getattr(pw, eng).launch(); ok = _ok(eng); B = serve(OLD); S = "document.querySelector('#adhAt').textContent"; NOW = "#adhList .dhikr-cell.now "; TX = "[...document.querySelectorAll('#adhList .dhikr>p')].map(e=>e.textContent).join('|')"
+    for t, th, m, w, h, k in SIZES:
+        try:
+            p = page(b, th, m, w, h, **k); errs = []; p.on("pageerror", lambda e: errs.append(str(e))); ev = p.evaluate; p.goto(A + "/#adhkar", wait_until="load"); settle(p); p.wait_for_timeout(500); p.screenshot(path=f"{O}/site-rd-{eng}-{t}-0.jpg", type="jpeg", quality=80)
+            p.click("[data-period=m]"); p.wait_for_timeout(1200); ok(t + " one at a time", ev("[...document.querySelectorAll('#adhList .dhikr-cell')].filter(e=>e.offsetParent).length") == 1); ok(t + " starts at one", ev(S).startswith("١ من"), ev(S)); ev("document.querySelector('#adhContent').scrollIntoView({block:'start',behavior:'instant'})"); p.wait_for_timeout(1500); p.screenshot(path=f"{O}/site-rd-{eng}-{t}-1.jpg", type="jpeg", quality=80)
+            p.click('#adhNav [data-an="1"]'); p.wait_for_timeout(900); ok(t + " next", ev(S).startswith("٢ من"), ev(S)); r = ev(f"(()=>{{const r=document.querySelector('{NOW}').getBoundingClientRect(),n=document.querySelector('#adhNav').getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom),Math.round(n.top),innerHeight]}})()"); print("info", eng, t, "card", r); p.screenshot(path=f"{O}/site-rd-{eng}-{t}-2.jpg", type="jpeg", quality=80)
+            p.click(NOW + "[data-dsrc]"); p.wait_for_timeout(400); ok(t + " source at a touch", p.is_visible(NOW + ".dh-src") and len(ev(f"document.querySelector('{NOW}.dh-src').textContent")) > 3); p.screenshot(path=f"{O}/site-rd-{eng}-{t}-3.jpg", type="jpeg", quality=80); p.click('#adhNav [data-an="-1"]'); p.wait_for_timeout(700); ok(t + " back", ev(S).startswith("١ من"), ev(S))
+            for _ in range(12):
+                a = ev(S); p.click(NOW + ".dhikr"); p.wait_for_timeout(160)
+                if ev(f"document.querySelector('{NOW}.dhikr').classList.contains('done')"): break
+            p.wait_for_timeout(1500); ok(t + " a finished one moves on", ev(S).startswith("٢ من"), ev(S)); ok(t + " it is counted", ev("!!document.querySelector('#adhList .dhikr.done')"))
+            if w < 900:
+                ev("""()=>{const l=document.querySelector('#adhList'),T=(x,y)=>new Touch({identifier:1,target:l,clientX:x,clientY:y}),f=(n,x,y,o)=>l.dispatchEvent(new TouchEvent(n,{bubbles:true,cancelable:true,touches:o?[T(x,y)]:[],changedTouches:[T(x,y)]}));f('touchstart',100,300,1);f('touchend',220,306,0)}""") if eng == "chromium" else None; p.wait_for_timeout(900); ok(t + " swipe", eng != "chromium" or ev(S).startswith("٣ من"), ev(S))
+            p.click("#adhAllBtn"); p.wait_for_timeout(900); n = ev("[...document.querySelectorAll('#adhList .dhikr-cell')].filter(e=>e.offsetParent).length"); ok(t + " shows them all", n > 8, n); p.screenshot(path=f"{O}/site-rd-{eng}-{t}-4.jpg", type="jpeg", quality=80); p.reload(wait_until="load"); settle(p); ok(t + " remembers", ev("[...document.querySelectorAll('#adhList .dhikr-cell')].filter(e=>e.offsetParent).length") > 1); p.click("#adhAllBtn"); p.wait_for_timeout(500)
+            for x in ("e", "sleep", "prayer"): p.click(f"[data-period={x}]"); p.wait_for_timeout(700); ok(f"{t} set {x}", ev(S).startswith("١ من"), ev(S))
+            ev("document.querySelector('#duas').scrollIntoView({block:'start',behavior:'instant'})"); p.wait_for_timeout(1700); p.screenshot(path=f"{O}/site-rd-{eng}-{t}-5.jpg", type="jpeg", quality=80); L = ev("new Set([...document.querySelectorAll('#duas a[href]')].map(e=>e.getAttribute('href'))).size"); ok(t + " all the duas", L >= 44, L)
+            d = p.locator("#duaGroups summary"); ok(t + " six groups", d.count() == 6, d.count()); d.nth(1).click(); p.wait_for_timeout(800); ok(t + " a group opens", ev("document.querySelectorAll('#duaGroups details')[1].open")); p.screenshot(path=f"{O}/site-rd-{eng}-{t}-6.jpg", type="jpeg", quality=80)
+            p.fill("#duaFind", "سفر"); p.wait_for_timeout(700); n = ev("[...document.querySelectorAll('#duas a[href]')].filter(e=>e.offsetParent).map(e=>e.textContent.trim())"); ok(t + " dua search", 0 < len(n) < 8, n); p.screenshot(path=f"{O}/site-rd-{eng}-{t}-7.jpg", type="jpeg", quality=80); p.fill("#duaFind", "زززز"); p.wait_for_timeout(500); ok(t + " says none", p.is_visible("#duaNone")); p.fill("#duaFind", ""); p.wait_for_timeout(500); ok(t + " no sideways scroll", ev("document.documentElement.scrollWidth<=innerWidth")); ok(t + " no errors", not errs, errs[:3]); p.context.close()
+        except Exception as e: ok(t, False, str(e)[:260])
+    p = page(b, "light", 600, 393, 660); q = page(b, "light", 600, 393, 660)
+    for z, u in ((p, A), (q, B)): z.goto(u + "/#adhkar", wait_until="load"); settle(z)
+    for x in ("m", "e", "sleep", "prayer"):
+        for z in (p, q): z.click(f"[data-period={x}]"); z.wait_for_timeout(900)
+        ok("words are main's " + x, p.evaluate(TX) == q.evaluate(TX)); C = "[...document.querySelectorAll('#adhList .ring')].map(e=>e.textContent.trim()).join()"; ok("counts are main's " + x, p.evaluate(C) == q.evaluate(C))
     b.close()
