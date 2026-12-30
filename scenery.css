@@ -24,7 +24,6 @@
 .wscene.is-dark .k-cl{fill:#cfd8ff}
 .wscene .k-birds{opacity:var(--bd);animation:w-fly 34s linear infinite;transition:opacity 1s}
 .wscene .k-b{fill:none;stroke:#1c2436;stroke-width:1.6;stroke-linecap:round;opacity:.7}
-.wscene .k-b{animation:none}
 .wscene .ms-w{fill:color-mix(in srgb,#d8c7a4 58%,var(--h2))}
 .wscene .ms-t{fill:color-mix(in srgb,#f0dcae 60%,var(--h2))}
 .wscene .ms-d{fill:color-mix(in srgb,#c9a75e 62%,var(--h2))}
@@ -132,6 +131,60 @@ html:root body #v-radio>#ayahDay.ayah-day .hub-head{align-items:center;text-alig
 .wframe .wfs{fill:var(--stone)}.wframe .wfi{fill:var(--panel)}.wframe .wfa{fill:none;stroke:var(--ab2);stroke-width:7;stroke-dasharray:11 11;opacity:.85}
 @property --rv{syntax:'<percentage>';inherits:false;initial-value:120%}
 @media(prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) #ayahDay:not(.seen) #ayahDayText{--rv:-25%}html:not([data-motion="reduce"]) #ayahDay #ayahDayText{-webkit-mask:linear-gradient(#000 var(--rv),transparent calc(var(--rv) + 25%));mask:linear-gradient(#000 var(--rv),transparent calc(var(--rv) + 25%));transition:--rv 2.6s cubic-bezier(.3,.6,.4,1)}}
+/* Dec 30 (rows 131, 132): each section keeps its own picture; its parts now move by themselves, enough to be seen. The home tab's
+   scenery keeps its earlier, slower motion. Reduced motion, a hidden tab and a scene that rests stop all of it (rules above and below). */
+.wscene .k-met,.wscene .k-mist i,.wfly{opacity:0}.wscene .k-met{fill:none;stroke:#fff6dc;stroke-width:1.5;stroke-linecap:round}
+.wscene .wleaf{opacity:0}.wscene .k-mist{position:absolute;inset-inline:0;height:70px;overflow:hidden;pointer-events:none}.wscene .k-mist i{position:absolute;top:0;left:-20%;width:90%;height:100%;background:radial-gradient(closest-side,color-mix(in srgb,var(--s3) 62%,#fff),transparent)}.wscene .k-mist i+i{left:40%;top:16px;width:80%}
+.wfly{position:absolute;width:15px;height:12px;pointer-events:none}.wfly b,.wfly i{position:absolute;display:block}.wfly b{inset:0}.wfly b::after{content:"";position:absolute;left:7px;top:2px;width:1.500px;height:8px;border-radius:2px;background:#6b4a2a}.wfly i{top:0;left:0;width:7.500px;height:9px;border-radius:70% 12% 50% 62%;background:linear-gradient(#f3c766 60%,#d99a3e);transform-origin:100% 60%}.wfly i+i{left:7.500px;border-radius:12% 70% 62% 50%;transform-origin:0 60%}.wfly.two i{background:linear-gradient(#f6efe0 60%,#d8c7a4)}.is-dark .wfly{display:none}
+@media(prefers-reduced-motion:no-preference){
+html:not([data-motion="reduce"]):not(.wp-home) .wscene .k-cl{animation:w-cross var(--t,80s) var(--o,0s) linear infinite}
+html:not([data-motion="reduce"]):not(.wp-home) .wscene .k-b{transform-box:fill-box;transform-origin:50% 60%;animation:w-flap 2.8s calc(var(--i)*-.37s) ease-in-out infinite}
+html:not([data-motion="reduce"]):not(.wp-home) .wscene .k-birds{animation-duration:26s}
+html:not([data-motion="reduce"]):not(.wp-home) .wscene .k-stars circle{animation-duration:3.4s}
+html:not([data-motion="reduce"]):not(.wp-home) .wscene .k-met{animation:w-met 13s 3s linear infinite}html:not([data-motion="reduce"]):not(.wp-home) .wscene .k-met.two{animation-duration:19s;animation-delay:9s}
+html:not([data-motion="reduce"]):not(.wp-home) .wscene .k-sway{animation:w-sway2 5.2s calc(var(--i,0)*-1.3s) ease-in-out infinite}
+html:not([data-motion="reduce"]):not(.wp-home) .wscene .k-bend{transform-box:fill-box;transform-origin:50% 100%;animation:w-bend 6.8s calc(var(--i,0)*-1.7s) ease-in-out infinite}
+html:not([data-motion="reduce"]):not(.wp-home) .wscene .k-nod{transform-box:fill-box;transform-origin:50% 100%;animation:w-nod 4.4s calc(var(--i,0)*-.9s) ease-in-out infinite}
+html:not([data-motion="reduce"]):not(.wp-home) .wscene .k-mist i{animation:w-mist 24s ease-in-out infinite alternate}html:not([data-motion="reduce"]):not(.wp-home) .wscene .k-mist i+i{animation-duration:31s;animation-direction:alternate-reverse}
+html:not([data-motion="reduce"]):not(.wp-home) .wscene .k-halo{animation:w-halo 6s ease-in-out infinite}
+html:not([data-motion="reduce"]):not(.wp-home) .wscene .k-lamp{animation:w-swing2 6s ease-in-out infinite}html:not([data-motion="reduce"]):not(.wp-home) .wscene .lm-glow{animation:w-glow2 3.8s ease-in-out infinite}
+html:not([data-motion="reduce"]):not(.wp-home) .wscene .wfan{animation:w-swing2 5.6s calc(var(--i)*-1.7s) ease-in-out infinite}
+html:not([data-motion="reduce"]):not(.wp-home) .wscene .wcres{transform-box:fill-box;transform-origin:50% -40%;animation:w-cres 8s ease-in-out infinite}
+html:not([data-motion="reduce"]):not(.wp-home) .wscene .wrib{animation:w-rib 4.6s ease-in-out infinite}
+html:not([data-motion="reduce"]):not(.wp-home) .wscene .wleaf.turn{animation:w-leaf-t 11s ease-in-out infinite}html:not([data-motion="reduce"]):not(.wp-home) .wscene .wleaf.lift{animation:w-leaf-l 5.5s -2s ease-in-out infinite}
+html:not([data-motion="reduce"]):not(.wp-home) .wscene .shut{transform-box:fill-box;animation:w-shut 9s ease-in-out infinite}html:not([data-motion="reduce"]):not(.wp-home) .wscene .shut.l{--sk:-2deg;transform-origin:100% 50%}html:not([data-motion="reduce"]):not(.wp-home) .wscene .shut.r{transform-origin:0 50%;animation-delay:-4s}
+html:not([data-motion="reduce"]):not(.wp-home) .wscene .rm-light{animation:w-light 9s ease-in-out infinite}
+html:not([data-motion="reduce"]):not(.wp-home) .wscene .cordline i{animation:w-bead 5s linear infinite}
+html:not([data-motion="reduce"]):not(.wp-home) .wscene .mh-shaft{animation-name:w-shaft2;animation-duration:12s}html:not([data-motion="reduce"]):not(.wp-home) .wscene .mh-shaft.two{animation-duration:16s}
+html:not([data-motion="reduce"]):not(.wp-home) .wscene .wt-l{opacity:.55;animation-duration:5.4s}html:not([data-motion="reduce"]):not(.wp-home) .wscene .wt-l.two{opacity:.42;animation-duration:8s}html:not([data-motion="reduce"]):not(.wp-home) .wscene .glints path{animation-duration:3.6s}
+html:not([data-motion="reduce"]):not(.wp-home) .wscene .lily{animation:w-lily 5s calc(var(--i)*-1.4s) ease-in-out infinite}
+html:not([data-motion="reduce"]):not(.wp-home) .wfly{opacity:.95;animation:w-roam 17s ease-in-out infinite}html:not([data-motion="reduce"]):not(.wp-home) .wfly.two{animation-duration:21s;animation-delay:-8s}html:not([data-motion="reduce"]):not(.wp-home) .wfly i{animation:w-wing .34s ease-in-out infinite alternate}
+html:not([data-motion="reduce"]):not(.wp-home) .wscene .ink{stroke-dasharray:36;animation:w-ink 16s calc(var(--i)*.9s) linear infinite both}
+}
+@keyframes w-cross{from{transform:translateX(var(--a,-40px))}to{transform:translateX(var(--b,40px))}}
+@keyframes w-flap{0%,7%,14%,21%{scale:1 1}3.500%,10.500%,17.500%{scale:1 -.35}28%,100%{scale:1 .82}}
+@keyframes w-met{0%,86%{opacity:0;transform:translate(46px,-16px)}88%{opacity:.95}95%,100%{opacity:0;transform:translate(-150px,52px)}}
+@keyframes w-sway2{0%,100%{rotate:-4deg}50%{rotate:4.500deg}}
+@keyframes w-bend{0%,100%{rotate:-1.100deg}50%{rotate:1.500deg}}
+@keyframes w-nod{0%,100%{rotate:-9deg}50%{rotate:11deg}}
+@keyframes w-mist{0%{opacity:.16;transform:translateX(-12%)}50%{opacity:.34}100%{opacity:.16;transform:translateX(16%)}}
+@keyframes w-halo{0%,100%{opacity:1;scale:1}50%{opacity:.62;scale:.93}}
+@keyframes w-glow2{50%{opacity:.5}}
+@keyframes w-swing2{0%,100%{rotate:-3.200deg}50%{rotate:3.200deg}}
+@keyframes w-cres{0%,100%{rotate:-6deg}50%{rotate:6deg}}
+@keyframes w-rib{0%,100%{rotate:-5deg}50%{rotate:7deg}}
+/* the leaf that turns: it lifts at its edge, stands up over the spine and comes down on the other side; at rest it lies exactly on the page */
+@keyframes w-leaf-t{0%,46%{opacity:1;transform:none}56%{transform:scaleX(.82) skewY(-9deg)}65%{transform:scaleX(.3) skewY(-27deg)}71%{transform:scaleX(-.3) skewY(-27deg)}80%{transform:scaleX(-.8) skewY(-10deg)}90%,99%{opacity:1;transform:scaleX(-1)}100%{opacity:0;transform:scaleX(-1)}}
+@keyframes w-leaf-l{0%,30%,100%{opacity:1;transform:scaleX(-1)}48%{transform:scaleX(-.93) skewY(-6deg)}62%{transform:scaleX(-.98) skewY(-2deg)}74%{transform:scaleX(-.95) skewY(-4.500deg)}}
+@keyframes w-shut{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.8) skewY(var(--sk,2deg))}}
+@keyframes w-light{50%{opacity:calc(var(--warm)*.2)}}
+@keyframes w-bead{to{transform:translateY(20px)}}
+@keyframes w-shaft2{from{transform:rotate(7deg)}to{transform:rotate(20deg)}}
+@keyframes w-lily{0%,100%{translate:0 0}50%{translate:3px 2px}}
+@keyframes w-wing{from{transform:rotateY(8deg)}to{transform:rotateY(74deg)}}
+@keyframes w-roam{0%,100%{transform:translate(0,0) rotate(-12deg)}20%{transform:translate(-34px,-30px) rotate(16deg)}38%{transform:translate(-8px,-58px) rotate(-8deg)}56%{transform:translate(40px,-34px) rotate(20deg)}72%{transform:translate(26px,4px) rotate(-6deg)}86%{transform:translate(4px,6px) rotate(4deg)}}
+@keyframes w-ink{0%,4%{stroke-dashoffset:36}12%,92%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+.wroom.rest *{animation-play-state:paused!important}
 .wscene.paused *,.wscene .paused *,.wscene :is(.wr,.wend).paused *,.tab-off .wscene *{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.wscene *{animation:none!important}}html[data-motion="reduce"] .wscene *{animation:none!important}
 .wscene .en1{fill:color-mix(in srgb,var(--mg) 46%,var(--stone))}.wscene .en2{fill:color-mix(in srgb,var(--mg) 74%,var(--stone))}:root[data-theme="dark"] .wscene .en1{fill:#12302a}:root[data-theme="dark"] .wscene .en2{fill:#0d241e}
@@ -186,8 +239,8 @@ html:root.wp-home body #v-radio>#ayahDay{animation:none!important;opacity:1!impo
 .wscene .sl-f{fill:var(--wood)}
 .wscene .sl-s{fill:var(--shade);opacity:.7}
 .wscene .pt-l{fill:color-mix(in srgb,#4b8a55 82%,var(--h3))}.wscene .pt-p{fill:#b5653d}.wscene .pt-r{fill:#c97b50}
-.wscene .rm-light{-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent);filter:blur(10px);opacity:calc(var(--warm)*.34);transform:skewX(calc(var(--lean,0)*-34deg));transform-box:fill-box;transform-origin:50% 0;transition:opacity 1.2s,transform 1.6s var(--soft)}
-.wscene .rm-light path{fill:var(--sun)}
+.wscene .rm-light{-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent);opacity:calc(var(--warm)*.4);transform:skewX(calc(var(--lean,0)*-34deg));transform-box:fill-box;transform-origin:50% 0;transition:opacity 1.2s,transform 1.6s var(--soft)}
+.wscene .rm-light path{fill:url(#rmG)}.wscene .rm0{stop-color:var(--sun);stop-opacity:0}.wscene .rm1{stop-color:var(--sun)}
 .wscene{--bead:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 20'%3E%3Cdefs%3E%3CradialGradient id='b' cx='.35' cy='.3' r='.75'%3E%3Cstop offset='0' stop-color='%23fff0c8'/%3E%3Cstop offset='.45' stop-color='%23dba94f'/%3E%3Cstop offset='1' stop-color='%237a4f16'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='7' cy='10' r='5.6' fill='url(%23b)'/%3E%3C/svg%3E")}
 .wscene .cordline{position:absolute;left:3px;top:calc(var(--hero) + 40px);bottom:190px;width:14px;overflow:hidden}
 .wscene .cordline::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:1.6px;background:var(--gold)}
