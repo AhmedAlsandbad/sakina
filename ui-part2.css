@@ -5579,3 +5579,4 @@ html body .scene #hubDate .hd-sep{margin-inline:6px}
 /* the page is drawn through a filter at night, which lifts it over plain neighbours: the covers and numbers are lifted higher */
 #qReading .mushaf-art-host>.mx-cover{position:relative;z-index:1}#qReading .mushaf-art-host>.mx-nums{position:relative;z-index:2}
 html.mx-ui:has(.mx-pills>.mx-back:not([hidden])) .mx-recall{bottom:calc(var(--mx-bot) + 60px)}
+html.mx-ui:has(.mx-pills>.mx-back:not([hidden])) .mx-auto{bottom:calc(var(--mx-bot) + 60px)}
