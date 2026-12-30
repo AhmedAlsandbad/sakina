@@ -567,7 +567,7 @@ def part_words(pw, eng="chromium"):
     b.close()
 def part_starts(pw, eng="chromium"):
     """row 142: how far down the first thing to use is, on every inner page at his phone's size; and the gaps under it"""
-    b = getattr(pw, eng).launch(); U = "/#quran /#ruqyah /#adhkar /#prayer /ruqyah/ /surah/al-kahf/ /reciters/ /adhkar/morning/ /adhkar/evening/ /duas/ /khatma/ /quiz/ /tasbih/ /weekly-wird/ /ramadan/ /radio/ /prayer-times/ /prayer-times/dubai/ /reciters/minshawi/ /friday-kahf/ /search/ /mushaf/".split()
+    b = getattr(pw, eng).launch(); U = "/#quran /#ruqyah /#adhkar /#prayer /ruqyah/ /surahs/al-kahf/ /quran/ /reciters/ /adhkar/morning/ /adhkar/ /adhkar/dua-in-sujud/ /tasbih/ /weekly-wird/ /ramadan/ /memorization-quiz/ /radio/".split()
     J = """()=>{const v=document.querySelector('main.seo')||document.querySelector('.view:not([hidden])');if(!v)return null;const vis=e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return r.width>40&&r.height>10&&c.visibility!='hidden'&&!e.closest('[aria-hidden=true],.crumbs')};
       const act=[...v.querySelectorAll('button,a,input,select')].filter(e=>vis(e)&&!e.closest('.seo-share-ic,.crumbs')&&!e.matches('.seo-share-ic'));const y=e=>Math.round(e.getBoundingClientRect().top+scrollY);act.sort((a,b)=>y(a)-y(b));const h=v.querySelector('h1,h2');
       const kids=[...((v.querySelector('.seo-body')||v).children)].filter(vis).map(e=>{const r=e.getBoundingClientRect();return [(e.id?'#'+e.id:'.'+(e.className||e.nodeName).toString().split(' ')[0]).slice(0,18),Math.round(r.top+scrollY),Math.round(r.bottom+scrollY)]});
