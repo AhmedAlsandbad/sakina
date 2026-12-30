@@ -3200,7 +3200,7 @@ html .scene .scene-art .sc-glow{pointer-events:none;transition:opacity 1.2s cubi
 #rmImsak .rm-imk-t th:first-child{width:34%}
 #rmImsak .rm-imk-t thead th{position:sticky;top:calc(66px + env(safe-area-inset-top,0px));z-index:2;padding:10px 4px 8px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:color-mix(in srgb,var(--panel) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:.75rem;font-weight:600;color:var(--dim);text-align:center;line-height:1.2}
 #rmImsak .rm-imk-t thead th:first-child{text-align:start;padding-inline-start:16px}
-#rmImsak .rm-imk-t thead th small{display:block;margin-top:2px;font-size:.6875rem;font-weight:400;opacity:.75}
+#rmImsak .rm-imk-t thead th small{display:block;margin-top:2px;font-size:.6875rem;font-weight:400;color:var(--dim)} /* row 126: full soft ink, was 75% (3.3:1 in Paper) */
 #rmImsak .rm-imk-t thead th.k{color:var(--ink)}
 #rmImsak .rm-imk-t tbody th,#rmImsak .rm-imk-t td{padding:10px 4px;border-top:1px solid color-mix(in srgb,var(--rule) 60%,transparent)}
 #rmImsak .rm-imk-t tbody tr:first-child th,#rmImsak .rm-imk-t tbody tr:first-child td{border-top:0}
@@ -5594,3 +5594,8 @@ html[data-theme="light"] body footer .credit .by{color:var(--ink)}
 /* Keyboard focus shows on any ground, also on the sky in Paper: a gold ring with a thin band of the page colour
    inside it, so the ring is seen on the night sky and on paper alike (was 1.1 to 2.6:1 on the sky). */
 html body :focus-visible:not(input):not(textarea):not(select){outline-width:2px;outline-style:solid;outline-offset:2px;box-shadow:0 0 0 2px var(--night)}
+/* Row 136 (his Dec 30 note «الخط في بتقي علي الصلاه»): the whole time-left line in one face. The prayer stays in gold
+   Aref Ruqaa as the headline; «بعد» and the time left now take the same Ruqaa, cream, a step smaller, Arabic digits */
+html:not([lang="en"]) body .scene #scNextTx .in,html:not([lang="en"]) body .scene #scNextTx .left{font-family:"Aref Ruqaa",var(--f-body)!important;font-weight:700!important;font-size:clamp(1.1875rem,5.4vw,1.375rem)!important;line-height:1.15;letter-spacing:0;font-variant-numeric:normal}
+html:not([lang="en"]) body .scene #scNextTx .in{color:rgba(255,248,236,.86)!important}
+html:not([lang="en"]) body .scene #scNextTx .left{color:#fff8ec}
