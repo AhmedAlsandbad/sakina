@@ -133,7 +133,7 @@ const Scenes = {
   },
   /* الأذكار: a quiet room by a window. The view outside is the hour of the chosen adhkar */
   adhkar(w, H) {
-    const W = wide(w), ww = W ? 640 : Math.min(w - 76, 420), x0 = (w - ww) / 2, x1 = x0 + ww, dn = PG === "home" ? 0 : 60, yt = (W ? 88 : 76) + dn, yb = (W ? 420 : 352) + dn, ys = yt + (W ? 170 : 128), hz = yb - 84, vh = yb - yt;
+    const W = wide(w), ww = W ? 640 : Math.min(w - 76, 420), x0 = (w - ww) / 2, x1 = x0 + ww, dn = PG === "home" ? (W ? 0 : 12) : 60 /* row 126: on phones the arch tip clears the header buttons */, yt = (W ? 88 : 76) + dn, yb = (W ? 420 : 352) + dn, ys = yt + (W ? 170 : 128), hz = yb - 84, vh = yb - yt;
       this.arc = { x0: ww * .84, x1: ww * .16, y: hz - yt - 4, h: (hz - yt) * .2 };
     const a = Draw.arch(x0, x1, yt, ys, yb), o = 11, ab = Draw.arch(x0 - o, x1 + o, yt - o * 1.25, ys, yb), out = Draw.arch(x0 - 24, x1 + 24, yt - 29, ys, yb);
     const hy = hz - yt, far = wave(ww, x => hy + 6 - 18 * Math.exp(-(((x - ww * .3) / (ww * .3)) ** 2)) + 2 * Math.sin(x / 31), vh), near = wave(ww, x => hy + 36 + 5 * Math.sin(x / ww * 5 + 1), vh);
