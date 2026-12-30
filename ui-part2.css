@@ -5511,9 +5511,9 @@ html.read-focus #qReading .mushaf-page{padding:0 4px!important}
 html.read-focus:not(.mx-ui) #qReading#qReading>.reading-layout{display:flex!important;flex-direction:column;justify-content:center;align-items:stretch!important;min-height:100%}
 /* Row 124 (Dec 30, his «ضيف الستة كلهم»): three ribbons with names: ورد (the green one he has), حفظ and مراجعة. Each has its own
    place in the margin, its own colour and its own end, so colour is never the only sign. */
-#qReading .rib2{display:block!important;position:absolute;top:-22px;inset-inline-end:34px;width:14px;height:26px;background:linear-gradient(#b07d23,#87601a);box-shadow:0 2px 4px rgba(0,0,0,.25);z-index:2;pointer-events:none;transform-origin:50% 0}
+#qReading .rib2{display:block!important;position:absolute;top:-22px;inset-inline-end:34px;width:14px;height:26px;background:linear-gradient(#3a6a8c,#284d68);box-shadow:0 2px 4px rgba(0,0,0,.25);z-index:2;pointer-events:none;transform-origin:50% 0}
 #qReading .rib-rev{inset-inline-end:54px;background:linear-gradient(#a3502f,#7d3b21);clip-path:polygon(0 0,100% 0,100% 74%,50% 100%,0 74%)}
-#qReading .ayahPolygon.is-rev{fill:#b5653d;fill-opacity:.2}#qReading .ayahPolygon.is-hifz{fill:#5f8a4a;fill-opacity:.2}#qReading .ayahPolygon.is-stop{fill:#c9a24f;fill-opacity:.22}
+#qReading .ayahPolygon.is-rev{fill:#b5653d;fill-opacity:.2}#qReading .ayahPolygon.is-hifz{fill:#4f86ab;fill-opacity:.2}#qReading .ayahPolygon.is-stop{fill:#c9a24f;fill-opacity:.22}
 @media (prefers-reduced-motion:no-preference){
   html:not([data-motion="reduce"]) #qReading .mushaf-sheet.has-ribbon.rib-drop:not(.drop-ribbon)::after{animation:none}
   html:not([data-motion="reduce"]) #qReading :is(.drop-hifz .rib-hifz,.drop-rev .rib-rev){animation:ribDrop .9s cubic-bezier(.22,1.2,.36,1) both}
@@ -5524,3 +5524,6 @@ html.read-focus:not(.mx-ui) #qReading#qReading>.reading-layout{display:flex!impo
 .ab-ribs button[aria-pressed="true"]{background:color-mix(in srgb,var(--gold) 14%,transparent)}
 .mx-prow{display:flex;align-items:stretch}.mx-prow>[data-place]{flex:1;min-width:0}.mx-list .mx-lift{display:grid;grid-template-columns:none;place-items:center;flex:none;width:48px;padding:0;color:var(--dim)}
 .toast.has-act{pointer-events:auto}.toast-act{min-height:44px;margin:-10px 0;margin-inline-start:6px;padding:0 10px;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+/* with the tools out, the page starts just low enough for its ribbons to show under the top bar; and a message shows over the full screen */
+html.read-focus.mx-ui #qReading#qReading .reading-layout:has(.has-ribbon,.rib2){padding-top:26px!important}
+html.read-focus .toast{z-index:90;bottom:calc(env(safe-area-inset-bottom,0px) + 24px)}html.read-focus.mx-ui .toast{bottom:calc(var(--mx-bot,110px) + 12px)}

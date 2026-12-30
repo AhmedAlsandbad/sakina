@@ -3063,7 +3063,7 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
   const surahName = n => (M && M.names[n - 1]) || (SUWAR && SUWAR[n]) || "";
   /* Dec 30 (row 124, his «ضيف الستة كلهم»): three ribbons, each with its name. The one people already have is «ورد», under its
      old key, so nothing has to be moved; it alone answers «كمّل» and home's card. The other two never move the reading place. */
-  const RIBS = [{ k: "stop", id: "ribbon", n: "ورد", c: "is-stop", f: "#2f6b4f" }, { k: "stop-hifz", id: "hifz", n: "حفظ", c: "is-hifz", f: "#b07d23" }, { k: "stop-rev", id: "rev", n: "مراجعة", c: "is-rev", f: "#a3502f" }];
+  const RIBS = [{ k: "stop", id: "ribbon", n: "ورد", c: "is-stop", f: "#2f6b4f" }, { k: "stop-hifz", id: "hifz", n: "حفظ", c: "is-hifz", f: "#3a6a8c" }, { k: "stop-rev", id: "rev", n: "مراجعة", c: "is-rev", f: "#a3502f" }];
   const isRib = x => !!x && RIBS.some(r => r.k === x.k), allMarks = () => { const l = store.get("ayahMarks", []); return Array.isArray(l) ? l.filter(Boolean) : []; };
   const ribMark = k => allMarks().find(x => x.k === k && x.s && x.a) || null, stopMark = () => ribMark("stop");
   const ribIcon = (r, z) => '<svg viewBox="0 0 24 24" width="' + z + '" height="' + z + '" aria-hidden="true"><path d="M8 2.5h8v19' + (r.id === "hifz" ? "l-4-0-4 0z" : r.id === "rev" ? "-3.600l-4 3.600-4-3.600z" : "l-4-3.600-4 3.600z") + '" fill="' + r.f + '"/></svg>';
