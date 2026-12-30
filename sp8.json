@@ -1,0 +1,1076 @@
+{
+"390-light-reciters": {
+"rows": [
+{
+"s": ".crumbs",
+"n": "nav.crumbs",
+"t": 101,
+"b": 116,
+"x": "سكينة قرآن‹القرّاء"
+},
+{
+"s": ".seo-head",
+"n": "div.seo-head",
+"t": 149,
+"b": 233,
+"x": "قرّاء القرآن الكريما"
+},
+{
+"s": ".seo-content > *",
+"n": "div.seo-head",
+"t": 149,
+"b": 233,
+"x": "قرّاء القرآن الكريما"
+},
+{
+"s": ".seo-content > *",
+"n": "section.reciter-directory",
+"t": 528,
+"b": 2176,
+"x": "القرّاء ابحث باسم ال"
+},
+{
+"s": ".seo-content > *",
+"n": "h2.",
+"t": 2201,
+"b": 2240,
+"x": "استماع مباشر حسب الق"
+},
+{
+"s": ".seo-content > *",
+"n": "div.grid",
+"t": 2255,
+"b": 6198,
+"x": "سورة البقرة بصوت عبد"
+},
+{
+"s": ".seo-content > *",
+"n": "div.seo-share",
+"t": 6210,
+"b": 6254,
+"x": "مشاركةنسخ الرابطواتس"
+},
+{
+"s": "main > nav.related",
+"n": "nav.related",
+"t": 6479,
+"b": 6560,
+"x": "صفحات ذات صلةسكينة ق"
+},
+{
+"s": ".seo-content > *",
+"n": "div.links",
+"t": 6516,
+"b": 6560,
+"x": "سكينة قرآنالقرآن الك"
+},
+{
+"s": "#reportMistake",
+"n": "aside#reportMistake.report-mistake",
+"t": 6606,
+"b": 6622,
+"x": "أبلغ عن خطأ في هذه ا"
+},
+{
+"s": "footer",
+"n": "footer.",
+"t": 6660,
+"b": 7318,
+"x": "روابط الموقع القرآن "
+}
+],
+"H": 6913,
+"dock": 74,
+"dockSel": "dock seo-dock",
+"errs": [],
+"sx": 0
+},
+"390-light-ramadan": {
+"rows": [
+{
+"s": ".crumbs",
+"n": "nav.crumbs",
+"t": 101,
+"b": 116,
+"x": "سكينة قرآن‹رمضان"
+},
+{
+"s": ".seo-head",
+"n": "div.seo-head",
+"t": 149,
+"b": 327,
+"x": "رمضان في سكينةمواقيت"
+},
+{
+"s": ".seo-content > *",
+"n": "div.seo-head",
+"t": 149,
+"b": 327,
+"x": "رمضان في سكينةمواقيت"
+},
+{
+"s": ".seo-content > *",
+"n": "section#rmCountdown.sakina-cd",
+"t": 547,
+"b": 852,
+"x": "العد التنازلي لرمضان"
+},
+{
+"s": ".seo-content > *",
+"n": "section#rmPrep.sakina-prep",
+"t": 868,
+"b": 1347,
+"x": "استعد لرمضانعلّم على"
+},
+{
+"s": ".seo-content > *",
+"n": "section#rmImsakBox.box",
+"t": 1363,
+"b": 2237,
+"x": "إمساكية رمضان ٢٠٢٧ ("
+},
+{
+"s": ".seo-content > *",
+"n": "section.box",
+"t": 2253,
+"b": 3427,
+"x": "خطة ختمة رمضانختمة و"
+},
+{
+"s": ".seo-content > *",
+"n": "section.box",
+"t": 3443,
+"b": 4350,
+"x": "مواقيت النهاردهدي مو"
+},
+{
+"s": ".seo-content > *",
+"n": "section.box",
+"t": 4366,
+"b": 4895,
+"x": "أذكار وأدعية رمضاندع"
+},
+{
+"s": ".seo-content > *",
+"n": "section.box",
+"t": 4911,
+"b": 5285,
+"x": "فضل صيام رمضان وقيام"
+},
+{
+"s": ".seo-content > *",
+"n": "section.box",
+"t": 5301,
+"b": 5962,
+"x": "أسئلة شائعةهل أحتاج "
+},
+{
+"s": ".seo-content > *",
+"n": "section.box",
+"t": 5978,
+"b": 6124,
+"x": "القرآن في رمضانالمصح"
+},
+{
+"s": ".seo-content > *",
+"n": "div.seo-share",
+"t": 6140,
+"b": 6184,
+"x": "مشاركةنسخ الرابطواتس"
+},
+{
+"s": "main > nav.related",
+"n": "nav.related",
+"t": 6381,
+"b": 6462,
+"x": "صفحات ذات صلةسكينة ق"
+},
+{
+"s": ".seo-content > *",
+"n": "div.links",
+"t": 6418,
+"b": 6462,
+"x": "سكينة قرآنمواقيت الص"
+},
+{
+"s": "#reportMistake",
+"n": "aside#reportMistake.report-mistake",
+"t": 6508,
+"b": 6524,
+"x": "أبلغ عن خطأ في هذه ا"
+},
+{
+"s": "footer",
+"n": "footer.",
+"t": 6562,
+"b": 7220,
+"x": "روابط الموقع القرآن "
+}
+],
+"H": 6815,
+"dock": 74,
+"dockSel": "dock seo-dock",
+"errs": [],
+"sx": 0
+},
+"390-light-weekly-wird": {
+"rows": [
+{
+"s": ".crumbs",
+"n": "nav.crumbs",
+"t": 101,
+"b": 116,
+"x": "سكينة قرآن‹الورد الأ"
+},
+{
+"s": ".seo-head",
+"n": "div.seo-head",
+"t": 149,
+"b": 245,
+"x": "الورد الأسبوعي للقرآ"
+},
+{
+"s": ".seo-content > *",
+"n": "div.seo-head",
+"t": 149,
+"b": 245,
+"x": "الورد الأسبوعي للقرآ"
+},
+{
+"s": ".seo-content > *",
+"n": "div#wirdApp.",
+"t": 523,
+"b": 1032,
+"x": "اختر وردك الأسبوعيجز"
+},
+{
+"s": ".seo-content > *",
+"n": "p.",
+"t": 1056,
+"b": 1138,
+"x": "خطة ورد أسبوعية بسيط"
+},
+{
+"s": ".seo-content > *",
+"n": "section.box",
+"t": 1162,
+"b": 2074,
+"x": "كيف يعمل الورد الأسب"
+},
+{
+"s": ".seo-content > *",
+"n": "div.seo-share",
+"t": 2086,
+"b": 2130,
+"x": "مشاركةنسخ الرابطواتس"
+},
+{
+"s": "#reportMistake",
+"n": "aside#reportMistake.report-mistake",
+"t": 2188,
+"b": 2204,
+"x": "أبلغ عن خطأ في هذه ا"
+},
+{
+"s": "footer",
+"n": "footer.",
+"t": 2242,
+"b": 2900,
+"x": "روابط الموقع القرآن "
+}
+],
+"H": 2495,
+"dock": 74,
+"dockSel": "dock seo-dock",
+"errs": [],
+"sx": 0
+},
+"390-light-memorization-quiz": {
+"rows": [
+{
+"s": ".crumbs",
+"n": "nav.crumbs",
+"t": 101,
+"b": 116,
+"x": "سكينة قرآن‹اختبار ال"
+},
+{
+"s": ".seo-head",
+"n": "div.seo-head",
+"t": 149,
+"b": 193,
+"x": "اختبار حفظ القرآن ال"
+},
+{
+"s": ".seo-content > *",
+"n": "div.seo-head",
+"t": 149,
+"b": 193,
+"x": "اختبار حفظ القرآن ال"
+},
+{
+"s": ".seo-content > *",
+"n": "div#quizApp.",
+"t": 523,
+"b": 1085,
+"x": "النطاقجزء عمّ (٧٨–١١"
+},
+{
+"s": ".seo-content > *",
+"n": "p.",
+"t": 1109,
+"b": 1159,
+"x": "اختبر حفظك برواية حف"
+},
+{
+"s": ".seo-content > *",
+"n": "section.box",
+"t": 1184,
+"b": 2295,
+"x": "كيف يعمل اختبار الحف"
+},
+{
+"s": ".seo-content > *",
+"n": "div.seo-share",
+"t": 2307,
+"b": 2351,
+"x": "مشاركةنسخ الرابطواتس"
+},
+{
+"s": "#reportMistake",
+"n": "aside#reportMistake.report-mistake",
+"t": 2408,
+"b": 2424,
+"x": "أبلغ عن خطأ في هذه ا"
+},
+{
+"s": "footer",
+"n": "footer.",
+"t": 2463,
+"b": 3121,
+"x": "روابط الموقع القرآن "
+}
+],
+"H": 2716,
+"dock": 74,
+"dockSel": "dock seo-dock",
+"errs": [],
+"sx": 0
+},
+"390-dark-reciters": {
+"rows": [
+{
+"s": ".crumbs",
+"n": "nav.crumbs",
+"t": 101,
+"b": 116,
+"x": "سكينة قرآن‹القرّاء"
+},
+{
+"s": ".seo-head",
+"n": "div.seo-head",
+"t": 149,
+"b": 233,
+"x": "قرّاء القرآن الكريما"
+},
+{
+"s": ".seo-content > *",
+"n": "div.seo-head",
+"t": 149,
+"b": 233,
+"x": "قرّاء القرآن الكريما"
+},
+{
+"s": ".seo-content > *",
+"n": "section.reciter-directory",
+"t": 528,
+"b": 2176,
+"x": "القرّاء ابحث باسم ال"
+},
+{
+"s": ".seo-content > *",
+"n": "h2.",
+"t": 2201,
+"b": 2240,
+"x": "استماع مباشر حسب الق"
+},
+{
+"s": ".seo-content > *",
+"n": "div.grid",
+"t": 2255,
+"b": 6198,
+"x": "سورة البقرة بصوت عبد"
+},
+{
+"s": ".seo-content > *",
+"n": "div.seo-share",
+"t": 6210,
+"b": 6254,
+"x": "مشاركةنسخ الرابطواتس"
+},
+{
+"s": "main > nav.related",
+"n": "nav.related",
+"t": 6479,
+"b": 6560,
+"x": "صفحات ذات صلةسكينة ق"
+},
+{
+"s": ".seo-content > *",
+"n": "div.links",
+"t": 6516,
+"b": 6560,
+"x": "سكينة قرآنالقرآن الك"
+},
+{
+"s": "#reportMistake",
+"n": "aside#reportMistake.report-mistake",
+"t": 6606,
+"b": 6622,
+"x": "أبلغ عن خطأ في هذه ا"
+},
+{
+"s": "footer",
+"n": "footer.",
+"t": 6660,
+"b": 7318,
+"x": "روابط الموقع القرآن "
+}
+],
+"H": 6913,
+"dock": 74,
+"dockSel": "dock seo-dock",
+"errs": [],
+"sx": 0
+},
+"390-dark-ramadan": {
+"rows": [
+{
+"s": ".crumbs",
+"n": "nav.crumbs",
+"t": 101,
+"b": 116,
+"x": "سكينة قرآن‹رمضان"
+},
+{
+"s": ".seo-head",
+"n": "div.seo-head",
+"t": 149,
+"b": 327,
+"x": "رمضان في سكينةمواقيت"
+},
+{
+"s": ".seo-content > *",
+"n": "div.seo-head",
+"t": 149,
+"b": 327,
+"x": "رمضان في سكينةمواقيت"
+},
+{
+"s": ".seo-content > *",
+"n": "section#rmCountdown.sakina-cd",
+"t": 547,
+"b": 852,
+"x": "العد التنازلي لرمضان"
+},
+{
+"s": ".seo-content > *",
+"n": "section#rmPrep.sakina-prep",
+"t": 868,
+"b": 1347,
+"x": "استعد لرمضانعلّم على"
+},
+{
+"s": ".seo-content > *",
+"n": "section#rmImsakBox.box",
+"t": 1363,
+"b": 2237,
+"x": "إمساكية رمضان ٢٠٢٧ ("
+},
+{
+"s": ".seo-content > *",
+"n": "section.box",
+"t": 2253,
+"b": 3427,
+"x": "خطة ختمة رمضانختمة و"
+},
+{
+"s": ".seo-content > *",
+"n": "section.box",
+"t": 3443,
+"b": 4350,
+"x": "مواقيت النهاردهدي مو"
+},
+{
+"s": ".seo-content > *",
+"n": "section.box",
+"t": 4366,
+"b": 4895,
+"x": "أذكار وأدعية رمضاندع"
+},
+{
+"s": ".seo-content > *",
+"n": "section.box",
+"t": 4911,
+"b": 5285,
+"x": "فضل صيام رمضان وقيام"
+},
+{
+"s": ".seo-content > *",
+"n": "section.box",
+"t": 5301,
+"b": 5962,
+"x": "أسئلة شائعةهل أحتاج "
+},
+{
+"s": ".seo-content > *",
+"n": "section.box",
+"t": 5978,
+"b": 6124,
+"x": "القرآن في رمضانالمصح"
+},
+{
+"s": ".seo-content > *",
+"n": "div.seo-share",
+"t": 6140,
+"b": 6184,
+"x": "مشاركةنسخ الرابطواتس"
+},
+{
+"s": "main > nav.related",
+"n": "nav.related",
+"t": 6381,
+"b": 6462,
+"x": "صفحات ذات صلةسكينة ق"
+},
+{
+"s": ".seo-content > *",
+"n": "div.links",
+"t": 6418,
+"b": 6462,
+"x": "سكينة قرآنمواقيت الص"
+},
+{
+"s": "#reportMistake",
+"n": "aside#reportMistake.report-mistake",
+"t": 6508,
+"b": 6524,
+"x": "أبلغ عن خطأ في هذه ا"
+},
+{
+"s": "footer",
+"n": "footer.",
+"t": 6562,
+"b": 7220,
+"x": "روابط الموقع القرآن "
+}
+],
+"H": 6815,
+"dock": 74,
+"dockSel": "dock seo-dock",
+"errs": [],
+"sx": 0
+},
+"390-dark-weekly-wird": {
+"rows": [
+{
+"s": ".crumbs",
+"n": "nav.crumbs",
+"t": 101,
+"b": 116,
+"x": "سكينة قرآن‹الورد الأ"
+},
+{
+"s": ".seo-head",
+"n": "div.seo-head",
+"t": 149,
+"b": 245,
+"x": "الورد الأسبوعي للقرآ"
+},
+{
+"s": ".seo-content > *",
+"n": "div.seo-head",
+"t": 149,
+"b": 245,
+"x": "الورد الأسبوعي للقرآ"
+},
+{
+"s": ".seo-content > *",
+"n": "div#wirdApp.",
+"t": 523,
+"b": 1032,
+"x": "اختر وردك الأسبوعيجز"
+},
+{
+"s": ".seo-content > *",
+"n": "p.",
+"t": 1056,
+"b": 1138,
+"x": "خطة ورد أسبوعية بسيط"
+},
+{
+"s": ".seo-content > *",
+"n": "section.box",
+"t": 1162,
+"b": 2074,
+"x": "كيف يعمل الورد الأسب"
+},
+{
+"s": ".seo-content > *",
+"n": "div.seo-share",
+"t": 2086,
+"b": 2130,
+"x": "مشاركةنسخ الرابطواتس"
+},
+{
+"s": "#reportMistake",
+"n": "aside#reportMistake.report-mistake",
+"t": 2188,
+"b": 2204,
+"x": "أبلغ عن خطأ في هذه ا"
+},
+{
+"s": "footer",
+"n": "footer.",
+"t": 2242,
+"b": 2900,
+"x": "روابط الموقع القرآن "
+}
+],
+"H": 2495,
+"dock": 74,
+"dockSel": "dock seo-dock",
+"errs": [],
+"sx": 0
+},
+"390-dark-memorization-quiz": {
+"rows": [
+{
+"s": ".crumbs",
+"n": "nav.crumbs",
+"t": 101,
+"b": 116,
+"x": "سكينة قرآن‹اختبار ال"
+},
+{
+"s": ".seo-head",
+"n": "div.seo-head",
+"t": 149,
+"b": 193,
+"x": "اختبار حفظ القرآن ال"
+},
+{
+"s": ".seo-content > *",
+"n": "div.seo-head",
+"t": 149,
+"b": 193,
+"x": "اختبار حفظ القرآن ال"
+},
+{
+"s": ".seo-content > *",
+"n": "div#quizApp.",
+"t": 523,
+"b": 1085,
+"x": "النطاقجزء عمّ (٧٨–١١"
+},
+{
+"s": ".seo-content > *",
+"n": "p.",
+"t": 1109,
+"b": 1159,
+"x": "اختبر حفظك برواية حف"
+},
+{
+"s": ".seo-content > *",
+"n": "section.box",
+"t": 1184,
+"b": 2295,
+"x": "كيف يعمل اختبار الحف"
+},
+{
+"s": ".seo-content > *",
+"n": "div.seo-share",
+"t": 2307,
+"b": 2351,
+"x": "مشاركةنسخ الرابطواتس"
+},
+{
+"s": "#reportMistake",
+"n": "aside#reportMistake.report-mistake",
+"t": 2408,
+"b": 2424,
+"x": "أبلغ عن خطأ في هذه ا"
+},
+{
+"s": "footer",
+"n": "footer.",
+"t": 2463,
+"b": 3121,
+"x": "روابط الموقع القرآن "
+}
+],
+"H": 2716,
+"dock": 74,
+"dockSel": "dock seo-dock",
+"errs": [],
+"sx": 0
+},
+"1440-light-reciters": {
+"rows": [
+{
+"s": ".crumbs",
+"n": "nav.crumbs",
+"t": 109,
+"b": 124,
+"x": "سكينة قرآن‹القرّاء"
+},
+{
+"s": ".seo-head",
+"n": "div.seo-head",
+"t": 157,
+"b": 262,
+"x": "قرّاء القرآن الكريما"
+},
+{
+"s": ".seo-content > *",
+"n": "div.seo-head",
+"t": 157,
+"b": 262,
+"x": "قرّاء القرآن الكريما"
+},
+{
+"s": ".seo-content > *",
+"n": "section.reciter-directory",
+"t": 536,
+"b": 1473,
+"x": "القرّاء ابحث باسم ال"
+},
+{
+"s": ".seo-content > *",
+"n": "h2.",
+"t": 1499,
+"b": 1538,
+"x": "استماع مباشر حسب الق"
+},
+{
+"s": ".seo-content > *",
+"n": "div.grid",
+"t": 1553,
+"b": 3303,
+"x": "سورة البقرة بصوت عبد"
+},
+{
+"s": ".seo-content > *",
+"n": "div.seo-share",
+"t": 3315,
+"b": 3359,
+"x": "مشاركةنسخ الرابطواتس"
+},
+{
+"s": "main > nav.related",
+"n": "nav.related",
+"t": 3498,
+"b": 3579,
+"x": "صفحات ذات صلةسكينة ق"
+},
+{
+"s": ".seo-content > *",
+"n": "div.links",
+"t": 3535,
+"b": 3579,
+"x": "سكينة قرآنالقرآن الك"
+},
+{
+"s": "#reportMistake",
+"n": "aside#reportMistake.report-mistake",
+"t": 3625,
+"b": 3641,
+"x": "أبلغ عن خطأ في هذه ا"
+},
+{
+"s": "footer",
+"n": "footer.",
+"t": 3679,
+"b": 4168,
+"x": "روابط الموقع القرآن "
+}
+],
+"H": 3856,
+"dock": 0,
+"dockSel": "dock seo-dock",
+"errs": [],
+"sx": 0
+},
+"1440-light-ramadan": {
+"rows": [
+{
+"s": ".crumbs",
+"n": "nav.crumbs",
+"t": 109,
+"b": 124,
+"x": "سكينة قرآن‹رمضان"
+},
+{
+"s": ".seo-head",
+"n": "div.seo-head",
+"t": 157,
+"b": 294,
+"x": "رمضان في سكينةمواقيت"
+},
+{
+"s": ".seo-content > *",
+"n": "div.seo-head",
+"t": 157,
+"b": 294,
+"x": "رمضان في سكينةمواقيت"
+},
+{
+"s": ".seo-content > *",
+"n": "section#rmCountdown.sakina-cd",
+"t": 525,
+"b": 830,
+"x": "العد التنازلي لرمضان"
+},
+{
+"s": ".seo-content > *",
+"n": "section#rmPrep.sakina-prep",
+"t": 846,
+"b": 1236,
+"x": "استعد لرمضانعلّم على"
+},
+{
+"s": ".seo-content > *",
+"n": "section#rmImsakBox.box",
+"t": 1252,
+"b": 2030,
+"x": "إمساكية رمضان ٢٠٢٧ ("
+},
+{
+"s": ".seo-content > *",
+"n": "section.box",
+"t": 2046,
+"b": 2969,
+"x": "خطة ختمة رمضانختمة و"
+},
+{
+"s": ".seo-content > *",
+"n": "section.box",
+"t": 2985,
+"b": 3690,
+"x": "مواقيت النهاردهدي مو"
+},
+{
+"s": ".seo-content > *",
+"n": "section.box",
+"t": 3706,
+"b": 4057,
+"x": "أذكار وأدعية رمضاندع"
+},
+{
+"s": ".seo-content > *",
+"n": "section.box",
+"t": 4073,
+"b": 4353,
+"x": "فضل صيام رمضان وقيام"
+},
+{
+"s": ".seo-content > *",
+"n": "section.box",
+"t": 4369,
+"b": 4810,
+"x": "أسئلة شائعةهل أحتاج "
+},
+{
+"s": ".seo-content > *",
+"n": "section.box",
+"t": 4826,
+"b": 4940,
+"x": "القرآن في رمضانالمصح"
+},
+{
+"s": ".seo-content > *",
+"n": "div.seo-share",
+"t": 4956,
+"b": 5000,
+"x": "مشاركةنسخ الرابطواتس"
+},
+{
+"s": "main > nav.related",
+"n": "nav.related",
+"t": 5139,
+"b": 5221,
+"x": "صفحات ذات صلةسكينة ق"
+},
+{
+"s": ".seo-content > *",
+"n": "div.links",
+"t": 5177,
+"b": 5221,
+"x": "سكينة قرآنمواقيت الص"
+},
+{
+"s": "#reportMistake",
+"n": "aside#reportMistake.report-mistake",
+"t": 5266,
+"b": 5282,
+"x": "أبلغ عن خطأ في هذه ا"
+},
+{
+"s": "footer",
+"n": "footer.",
+"t": 5321,
+"b": 5810,
+"x": "روابط الموقع القرآن "
+}
+],
+"H": 5498,
+"dock": 0,
+"dockSel": "dock seo-dock",
+"errs": [],
+"sx": 0
+},
+"1440-light-weekly-wird": {
+"rows": [
+{
+"s": ".crumbs",
+"n": "nav.crumbs",
+"t": 109,
+"b": 124,
+"x": "سكينة قرآن‹الورد الأ"
+},
+{
+"s": ".seo-head",
+"n": "div.seo-head",
+"t": 157,
+"b": 220,
+"x": "الورد الأسبوعي للقرآ"
+},
+{
+"s": ".seo-content > *",
+"n": "div.seo-head",
+"t": 157,
+"b": 220,
+"x": "الورد الأسبوعي للقرآ"
+},
+{
+"s": ".seo-content > *",
+"n": "div#wirdApp.",
+"t": 531,
+"b": 1008,
+"x": "اختر وردك الأسبوعيجز"
+},
+{
+"s": ".seo-content > *",
+"n": "p.",
+"t": 1032,
+"b": 1051,
+"x": "خطة ورد أسبوعية بسيط"
+},
+{
+"s": ".seo-content > *",
+"n": "section.box",
+"t": 1075,
+"b": 1586,
+"x": "كيف يعمل الورد الأسب"
+},
+{
+"s": ".seo-content > *",
+"n": "div.seo-share",
+"t": 1598,
+"b": 1642,
+"x": "مشاركةنسخ الرابطواتس"
+},
+{
+"s": "#reportMistake",
+"n": "aside#reportMistake.report-mistake",
+"t": 1700,
+"b": 1716,
+"x": "أبلغ عن خطأ في هذه ا"
+},
+{
+"s": "footer",
+"n": "footer.",
+"t": 1754,
+"b": 2243,
+"x": "روابط الموقع القرآن "
+}
+],
+"H": 1931,
+"dock": 0,
+"dockSel": "dock seo-dock",
+"errs": [],
+"sx": 0
+},
+"1440-light-memorization-quiz": {
+"rows": [
+{
+"s": ".crumbs",
+"n": "nav.crumbs",
+"t": 109,
+"b": 124,
+"x": "سكينة قرآن‹اختبار ال"
+},
+{
+"s": ".seo-head",
+"n": "div.seo-head",
+"t": 157,
+"b": 220,
+"x": "اختبار حفظ القرآن ال"
+},
+{
+"s": ".seo-content > *",
+"n": "div.seo-head",
+"t": 157,
+"b": 220,
+"x": "اختبار حفظ القرآن ال"
+},
+{
+"s": ".seo-content > *",
+"n": "div#quizApp.",
+"t": 531,
+"b": 926,
+"x": "النطاقجزء عمّ (٧٨–١١"
+},
+{
+"s": ".seo-content > *",
+"n": "p.",
+"t": 950,
+"b": 969,
+"x": "اختبر حفظك برواية حف"
+},
+{
+"s": ".seo-content > *",
+"n": "section.box",
+"t": 994,
+"b": 1609,
+"x": "كيف يعمل اختبار الحف"
+},
+{
+"s": ".seo-content > *",
+"n": "div.seo-share",
+"t": 1621,
+"b": 1665,
+"x": "مشاركةنسخ الرابطواتس"
+},
+{
+"s": "#reportMistake",
+"n": "aside#reportMistake.report-mistake",
+"t": 1723,
+"b": 1739,
+"x": "أبلغ عن خطأ في هذه ا"
+},
+{
+"s": "footer",
+"n": "footer.",
+"t": 1777,
+"b": 2266,
+"x": "روابط الموقع القرآن "
+}
+],
+"H": 1954,
+"dock": 0,
+"dockSel": "dock seo-dock",
+"errs": [],
+"sx": 0
+}
+}
