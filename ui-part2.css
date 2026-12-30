@@ -5523,7 +5523,7 @@ html.read-focus:not(.mx-ui) #qReading#qReading>.reading-layout{display:flex!impo
 .ab-ribs button{font-size:.875rem;font-weight:600}.ab-ribs small{font-weight:400;font-size:.75rem;color:var(--dim)}
 .ab-ribs button[aria-pressed="true"]{background:color-mix(in srgb,var(--gold) 14%,transparent)}
 .mx-prow{display:flex;align-items:stretch}.mx-prow>[data-place]{flex:1;min-width:0}.mx-list .mx-lift{display:grid;grid-template-columns:none;place-items:center;flex:none;width:48px;padding:0;color:var(--dim)}
-.toast.has-act{pointer-events:auto}.toast-act{min-height:44px;margin:-10px 0;margin-inline-start:6px;padding:0 10px;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.toast.show.has-act{pointer-events:auto}.toast:not(.show) .toast-act{display:none}.toast-act{min-height:44px;margin:-10px 0;margin-inline-start:6px;padding:0 10px;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 /* with the tools out, the page starts just low enough for its ribbons to show under the top bar; and a message shows over the full screen */
 html.read-focus.mx-ui #qReading#qReading .reading-layout:has(.has-ribbon,.rib2){padding-top:26px!important}
 html.read-focus .toast{z-index:90;bottom:calc(env(safe-area-inset-bottom,0px) + 24px)}html.read-focus.mx-ui .toast{bottom:calc(var(--mx-bot,110px) + 12px)}
