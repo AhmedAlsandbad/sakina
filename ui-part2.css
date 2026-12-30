@@ -5673,3 +5673,4 @@ html body #v-quran .q-h>.group-h{font-family:var(--f-display2)!important;font-si
 html body #v-quran .q-h+*{margin-top:12px}
 html body #v-adhkar #adhList .dhikr>p{text-align:center!important}html body #v-adhkar #adhReset[hidden]{display:none!important}
 @media(min-width:700px){html body #v-adhkar #adhList.adh-one{display:block!important;max-width:720px;margin-inline:auto!important}html body #v-adhkar #adhContent>.adh-nav{width:100%;max-width:720px;align-self:center}}
+html body #v-quran :is(.list-tools,.rad-filters,.rad-cats){-webkit-mask:none!important;mask:none!important}
