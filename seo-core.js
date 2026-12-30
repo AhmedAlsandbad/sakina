@@ -369,6 +369,7 @@
   const stationBtns = document.querySelectorAll("[data-play-stream]");
   if (stationBtns.length) {
     const stream = new Audio(); stream.preload = "none";
+    (window.__skAudios = window.__skAudios || []).push(stream);
     if (window.sakinaAudioWatch) window.sakinaAudioWatch(stream, { content_type: "radio" });
     const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
     const PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
@@ -393,13 +394,23 @@
           ? btn.dataset.playStream.replace("backup.qurango.net", "qurango.net")
           : btn.dataset.playStream.replace("://qurango.net", "://backup.qurango.net");
       note(btn, L("انقطع البث، جارٍ إعادة الاتصال (" + ard(retries) + ")… اضغط للإيقاف", "Stream dropped, reconnecting (" + retries + ")… tap to stop"));
-      retryT = setTimeout(() => { retryT = null; if (current === btn) { btn.dataset.reconnecting = "1"; btn.click(); } }, Math.min(30000, 900 * Math.pow(2, Math.min(retries - 1, 5))) + Math.random() * 400);
+      /* Dec 30 (third audit report, P0): the reconnect calls start() itself. It used to press the card's button, which
+         reads as Stop whenever the stalled stream was not paused, so a drop that the watchdog caught ended the radio */
+      retryT = setTimeout(() => { retryT = null; if (current === btn) start(btn, true); }, Math.min(30000, 900 * Math.pow(2, Math.min(retries - 1, 5))) + Math.random() * 400);
     };
     stationBtns.forEach(btn => btn.addEventListener("click", () => {
       if (current === btn && (!stream.paused || retryT)) { clearTimeout(retryT); retryT = null; clearTimeout(stallT); stream.pause(); reset(btn); note(btn, ""); current = null; return; }
+      start(btn, false);
+    }));
+    function start(btn, reconnecting) {
       if (current && current !== btn) { reset(current); note(current, ""); }
-      if (btn.dataset.reconnecting) delete btn.dataset.reconnecting; else retries = 0;
-      if (!/\.m3u8(\?|$)/.test(btn.dataset.playStream)) stream.src = btn.dataset.playStream + (btn.dataset.playStream.includes("?") ? "&" : "?") + "t=" + Date.now();
+      if (!reconnecting) retries = 0;
+      const m3u8 = /\.m3u8(\?|$)/.test(btn.dataset.playStream);
+      if (!m3u8) stream.src = btn.dataset.playStream + (btn.dataset.playStream.includes("?") ? "&" : "?") + "t=" + Date.now();
+      /* what the page hand-off and the lock screen read: the station's own address and name (an HLS stream plays from a
+         blob: address under hls.js) */
+      stream.__skSrc = btn.dataset.playStream;
+      stream.__skTitle = (btn.closest(".station-card")?.querySelector("b,h2,h3")?.textContent || "").trim();
       current = btn;
       if (window.sakinaAudioAttempt) window.sakinaAudioAttempt(stream, { content_type: "radio", item_name: (btn.closest(".station-card")?.querySelector("b,h2,h3")?.textContent || btn.dataset.playLabel || "").trim() });
       if (!btn.dataset.playLabel) btn.dataset.playLabel = btn.getAttribute("aria-label") || "";
@@ -415,9 +426,12 @@
           fail(btn); }); hls.loadSource(btn.dataset.playStream); hls.attachMedia(stream); go(); }, () => fail(btn));
         return;
       }
-      if (hls) { hls.destroy(); hls = null; stream.src = btn.dataset.playStream; }
+      /* Dec 30 (third audit report, P0): Safari, iPhone and Android play HLS (Abu Dhabi, Oman) themselves, and this path
+         never set the address, so the card showed playing with no sound, or the station before it kept playing */
+      if (hls) { hls.destroy(); hls = null; }
+      if (m3u8) stream.src = btn.dataset.playStream;
       go();
-    }));
+    }
     stream.addEventListener("error", () => { if (current) fail(current); });
     stream.addEventListener("ended", () => { if (current) fail(current); });
     stream.addEventListener("playing", () => { retries = 0; clearTimeout(stallT); if (current) note(current, ""); });
@@ -560,11 +574,13 @@
   (function handoff() {
     const KEY = "sakina:handoff";
     let ho = null, hoInfo = null;
-    const playing = () => [...document.querySelectorAll("audio")].concat(ho ? [ho] : []).find(a => !a.paused && !a.ended && (a.currentSrc || a.src));
+    /* Dec 30 (third audit report, P0): players made with new Audio() (the station cards on /radio/) are not in the page,
+       so leaving the page lost the radio; they register in window.__skAudios */
+    const playing = () => [...document.querySelectorAll("audio")].concat(window.__skAudios || [], ho ? [ho] : []).find(a => !a.paused && !a.ended && (a.__skSrc || a.currentSrc || a.src));
     addEventListener("pagehide", () => {
       const a = playing(); if (!a) return;
-      const src = a.currentSrc || a.src, live = isLive(src);
-      const info = a === ho ? hoInfo : { title: titleFor(a), sub: (document.querySelector("h1") || {}).textContent || "" };
+      const src = a.__skSrc || a.currentSrc || a.src, live = a.__skSrc ? true : isLive(src);
+      const info = a === ho ? hoInfo : { title: a.__skTitle || titleFor(a), sub: (document.querySelector("h1") || {}).textContent || "" };
       try { sessionStorage.setItem(KEY, JSON.stringify({ src: live ? src.replace(/([?&])t=\d+&?/, "$1").replace(/[?&]$/, "") : src, t: live ? 0 : a.currentTime, live, title: info.title, sub: (info.sub || "").trim().slice(0, 80), from: location.pathname, at: Date.now() })); } catch (e) {}
     });
     let h = null;
