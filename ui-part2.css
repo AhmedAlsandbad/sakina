@@ -5429,4 +5429,4 @@ html body footer{padding-top:0;padding-bottom:0}
 html body footer .wrap{padding-top:20px;padding-bottom:0}
 html body footer .foot-sadaqa{margin-bottom:0}
 html body footer .credit{margin-top:8px}
-@media(max-width:859px){html body footer{margin-bottom:-17px}}
+@media(max-width:859px){html body:has(#v-radio) footer{margin-bottom:-17px}}
