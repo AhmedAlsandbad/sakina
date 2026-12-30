@@ -269,6 +269,7 @@
          drawing and code; no motion with reduced motion. */
       var st = on ? "live" : busy ? "loading" : "idle", slp = document.getElementById("sceneListen"), prev = slp && slp.dataset.conn;
       if (slp && prev !== st) {
+        slp.style.minWidth = st === "loading" ? Math.round(slp.getBoundingClientRect().width) + "px" : ""; /* the button keeps its width while it connects */
         slp.dataset.conn = st; slp.classList.toggle("loading", st === "loading");
         if (lt) { lt.textContent = on ? "إيقاف الإذاعة" : busy ? "بيتصل…" : "شغّل الإذاعة"; if (prev) { lt.classList.remove("sl-in"); void lt.offsetWidth; lt.classList.add("sl-in"); } }
         var lsv = lt && lt.previousElementSibling;
