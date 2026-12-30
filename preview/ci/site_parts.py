@@ -314,6 +314,39 @@ def part_probe(pw, url, sel, w="390"):
         p = page(b, "light", 600, int(w), 844); p.goto(base + url, wait_until="load"); settle(p); p.wait_for_timeout(900); print("##", n, *["\n" + x for x in p.evaluate(J, sel)], flush=True); p.context.close()
     b.close()
 
+def part_motion(pw, eng="webkit", names=""):
+    """rows 131, 132: what moves by itself in each section's picture, in pixels over four seconds, and pictures of it"""
+    b = getattr(pw, eng).launch()
+    U = {"quran": "/#quran", "quranp": "/quran/", "adhkar": "/#adhkar", "morning": "/adhkar/morning/", "ruqyah": "/#ruqyah", "ruqyahp": "/ruqyah/", "dua": "/adhkar/istikhara/", "reciters": "/reciters/", "ramadan": "/ramadan/", "khatma": "/weekly-wird/", "quiz": "/memorization-quiz/"}
+    SEL = [".k-cl", ".k-b", ".k-birds", ".k-palm .k-sway", ".k-bend", ".k-nod", ".wleaf.turn", ".wleaf.lift", ".wrib", ".shut", ".k-lamp", ".wfan", ".wcres", ".cordline i", ".wfly", ".k-mist i", ".motes i", ".mh-shaft", ".lily", ".ink"]
+    BOX = "s=>[...document.querySelectorAll('.wscene '+s)].slice(0,6).map(e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return [r.left,r.top,r.width,r.height,c.strokeDashoffset.replace('px','')*1||0]})"
+    for n, u in U.items():
+        if names and n not in names.split(","): continue
+        for th, m, w, h in (("light", 600, 393, 760), ("light", 1073, 393, 760), ("dark", 1290, 393, 760), ("light", 600, 1280, 900)):
+            p = page(b, th, m, w, h); errs = []; p.on("pageerror", lambda e: errs.append(str(e))); p.goto(A + u, wait_until="load"); settle(p); t = f"{n} {th} {m} {w}"
+            top = {}; seen = {q: p.evaluate(BOX, q) for q in SEL}
+            for i in range(5):
+                p.wait_for_timeout(800)
+                for q in SEL:
+                    for a, z in zip(seen[q], p.evaluate(BOX, q)): top[q] = max(top.get(q, 0), max(abs(x - y) for x, y in zip(a, z)))
+            still = [q for q, v in top.items() if v < 1.5]; print("ok  " if top and not still and not errs else "FAIL", eng, t, {q: round(v, 1) for q, v in top.items()}, "STILL" if still else "", still or "", errs[:2] or "", flush=True)
+            p.screenshot(path=f"{O}/site-mo-{n}-{th}-{m}-{w}.jpg", type="jpeg", quality=80)
+            if n == "quran" and m == 600 and w < 900:
+                for i in range(12): p.screenshot(path=f"{O}/site-leaf-{i:02d}.jpg", type="jpeg", quality=80, clip={"x": 60, "y": 230, "width": 273, "height": 200}); p.wait_for_timeout(700)
+            p.context.close()
+        p = page(b, "light", 600, 393, 760, reduced_motion="reduce"); p.goto(A + u, wait_until="load"); settle(p); r = p.evaluate("document.getAnimations().filter(a=>a.effect.target&&a.effect.target.closest('.wscene')&&a.playState==='running').length"); print("ok  " if r == 0 else "FAIL", eng, n, "still with reduced motion", r, flush=True); p.screenshot(path=f"{O}/site-mo-{n}-calm.jpg", type="jpeg", quality=70); p.context.close()
+    b.close()
+def part_fps(pw, *paths):
+    """frames while the picture moves by itself, this branch against main, on a slowed processor"""
+    B = serve(OLD); b = pw.chromium.launch()
+    for u in paths or ("/#quran", "/#ruqyah", "/#adhkar"):
+        for n, base in (("new", A), ("main", B)):
+            r = []
+            for _ in range(3):
+                p = page(b, "light", 600, 393, 760, is_mobile=True); s = p.context.new_cdp_session(p); s.send("Emulation.setCPUThrottlingRate", {"rate": 4}); p.goto(base + u, wait_until="load"); p.wait_for_timeout(5000)
+                r.append(p.evaluate("async()=>{const f=[];let t=performance.now(),e=t+4000;await new Promise(k=>{const g=n=>{f.push(n-t);t=n;n<e?requestAnimationFrame(g):k()};requestAnimationFrame(g)});f.sort((a,b)=>a-b);return[f[f.length>>1],f[Math.floor(f.length*.95)]]}")); p.context.close()
+            print(u, n, [round(st.median(x[i] for x in r), 1) for i in (0, 1)], flush=True)
+    b.close()
 def part_ribbons(pw, eng="chromium"):
     """row 124: three named ribbons"""
     b = getattr(pw, eng).launch()
