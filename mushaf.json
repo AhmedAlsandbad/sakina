@@ -1,0 +1,5029 @@
+{
+ "320x568-p1-normal": {
+  "vw": 320,
+  "vh": 568,
+  "sw": 320,
+  "pages": [
+   {
+    "l": 40,
+    "r": 280,
+    "t": 304,
+    "b": 686,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": null,
+  "sheet": null,
+  "ui": false,
+  "title": "",
+  "meta": "",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "320x568-p1-full-ui": {
+  "vw": 320,
+  "vh": 568,
+  "sw": 320,
+  "pages": [
+   {
+    "l": 47,
+    "r": 273,
+    "t": 80,
+    "b": 442,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 320
+  },
+  "bot": {
+   "op": 1,
+   "t": 469,
+   "b": 568,
+   "l": 0,
+   "r": 320
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الفاتحة",
+  "meta": "الجزء ١ · الحزب ١ · صفحة ١",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "320x568-p1-full-quiet": {
+  "vw": 320,
+  "vh": 568,
+  "sw": 320,
+  "pages": [
+   {
+    "l": 47,
+    "r": 273,
+    "t": 80,
+    "b": 442,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 320
+  },
+  "bot": {
+   "op": 1,
+   "t": 469,
+   "b": 568,
+   "l": 0,
+   "r": 320
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الفاتحة",
+  "meta": "الجزء ١ · الحزب ١ · صفحة ١",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "320x568-p1-exit": {
+  "focus": false,
+  "scrollW": 320,
+  "vw": 320
+ },
+ "320x568-p77-normal": {
+  "vw": 320,
+  "vh": 568,
+  "sw": 320,
+  "pages": [
+   {
+    "l": 40,
+    "r": 280,
+    "t": 304,
+    "b": 686,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": null,
+  "sheet": null,
+  "ui": false,
+  "title": "",
+  "meta": "",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "320x568-p77-full-ui": {
+  "vw": 320,
+  "vh": 568,
+  "sw": 320,
+  "pages": [
+   {
+    "l": 47,
+    "r": 273,
+    "t": 80,
+    "b": 442,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 320
+  },
+  "bot": {
+   "op": 1,
+   "t": 469,
+   "b": 568,
+   "l": 0,
+   "r": 320
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "320x568-p77-full-quiet": {
+  "vw": 320,
+  "vh": 568,
+  "sw": 320,
+  "pages": [
+   {
+    "l": 47,
+    "r": 273,
+    "t": 80,
+    "b": 442,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 320
+  },
+  "bot": {
+   "op": 1,
+   "t": 469,
+   "b": 568,
+   "l": 0,
+   "r": 320
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "320x568-p77-bar": {
+  "vw": 320,
+  "vh": 568,
+  "sw": 320,
+  "pages": [
+   {
+    "l": 61,
+    "r": 259,
+    "t": 57,
+    "b": 373,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 320
+  },
+  "bot": {
+   "op": 1,
+   "t": 421,
+   "b": 568,
+   "l": 0,
+   "r": 320
+  },
+  "bar": {
+   "op": 1,
+   "t": 256,
+   "b": 413,
+   "l": 8,
+   "r": 312
+  },
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "320x568-p77-tafsir": {
+  "vw": 320,
+  "vh": 568,
+  "sw": 320,
+  "pages": [
+   {
+    "l": 61,
+    "r": 259,
+    "t": 80,
+    "b": 396,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 320
+  },
+  "bot": {
+   "op": 1,
+   "t": 421,
+   "b": 568,
+   "l": 0,
+   "r": 320
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": {
+   "t": 125,
+   "b": 568,
+   "pos": "fixed",
+   "ref": "سورة النساء · الآية ٣",
+   "refTop": 126,
+   "closeVisible": true,
+   "mode": "tafsir"
+  }
+ },
+ "320x568-p77-tafsir-text": {
+  "start": "وإن خفتم ألا تعدلوا في يتامى النساء اللا",
+  "lit": [
+   "4:3"
+  ]
+ },
+ "320x568-p77-ribbon": {
+  "sheet": true,
+  "stored": "[{\"k\":\"stop\",\"stop\":1,\"s\":4,\"a\":3,\"slug\":\"an-nisa\",\"name\":\"النساء\",\"t\":1798619717811}]"
+ },
+ "320x568-p77-tap-ui": true,
+ "320x568-p77-index": {
+  "vw": 320,
+  "vh": 568,
+  "sw": 320,
+  "pages": [
+   {
+    "l": 61,
+    "r": 259,
+    "t": 80,
+    "b": 396,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 320
+  },
+  "bot": {
+   "op": 1,
+   "t": 421,
+   "b": 568,
+   "l": 0,
+   "r": 320
+  },
+  "bar": null,
+  "sheet": {
+   "op": 1,
+   "t": 136,
+   "b": 568,
+   "l": 0,
+   "r": 320
+  },
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "320x568-p77-after-index": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+ "320x568-p77-swipe": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+ "320x568-p77-exit": {
+  "focus": false,
+  "scrollW": 320,
+  "vw": 320
+ },
+ "320x568-p604-normal": {
+  "vw": 320,
+  "vh": 568,
+  "sw": 320,
+  "pages": [
+   {
+    "l": 40,
+    "r": 280,
+    "t": 304,
+    "b": 686,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": null,
+  "sheet": null,
+  "ui": false,
+  "title": "",
+  "meta": "",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "320x568-p604-full-ui": {
+  "vw": 320,
+  "vh": 568,
+  "sw": 320,
+  "pages": [
+   {
+    "l": 47,
+    "r": 273,
+    "t": 80,
+    "b": 442,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 320
+  },
+  "bot": {
+   "op": 1,
+   "t": 469,
+   "b": 568,
+   "l": 0,
+   "r": 320
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الإخلاص",
+  "meta": "الجزء ٣٠ · الحزب ٦٠ · صفحة ٦٠٤",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "320x568-p604-full-quiet": {
+  "vw": 320,
+  "vh": 568,
+  "sw": 320,
+  "pages": [
+   {
+    "l": 47,
+    "r": 273,
+    "t": 80,
+    "b": 442,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 320
+  },
+  "bot": {
+   "op": 1,
+   "t": 469,
+   "b": 568,
+   "l": 0,
+   "r": 320
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الإخلاص",
+  "meta": "الجزء ٣٠ · الحزب ٦٠ · صفحة ٦٠٤",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "320x568-p604-exit": {
+  "focus": false,
+  "scrollW": 320,
+  "vw": 320
+ },
+ "320x640-p1-normal": {
+  "vw": 320,
+  "vh": 640,
+  "sw": 320,
+  "pages": [
+   {
+    "l": 40,
+    "r": 280,
+    "t": 304,
+    "b": 686,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": null,
+  "sheet": null,
+  "ui": false,
+  "title": "",
+  "meta": "",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "320x640-p1-full-ui": {
+  "vw": 320,
+  "vh": 640,
+  "sw": 320,
+  "pages": [
+   {
+    "l": 25,
+    "r": 295,
+    "t": 80,
+    "b": 510,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 320
+  },
+  "bot": {
+   "op": 1,
+   "t": 541,
+   "b": 640,
+   "l": 0,
+   "r": 320
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الفاتحة",
+  "meta": "الجزء ١ · الحزب ١ · صفحة ١",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "320x640-p1-full-quiet": {
+  "vw": 320,
+  "vh": 640,
+  "sw": 320,
+  "pages": [
+   {
+    "l": 25,
+    "r": 295,
+    "t": 80,
+    "b": 510,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 320
+  },
+  "bot": {
+   "op": 1,
+   "t": 541,
+   "b": 640,
+   "l": 0,
+   "r": 320
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الفاتحة",
+  "meta": "الجزء ١ · الحزب ١ · صفحة ١",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "320x640-p1-exit": {
+  "focus": false,
+  "scrollW": 320,
+  "vw": 320
+ },
+ "320x640-p77-normal": {
+  "vw": 320,
+  "vh": 640,
+  "sw": 320,
+  "pages": [
+   {
+    "l": 40,
+    "r": 280,
+    "t": 304,
+    "b": 686,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": null,
+  "sheet": null,
+  "ui": false,
+  "title": "",
+  "meta": "",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "320x640-p77-full-ui": {
+  "vw": 320,
+  "vh": 640,
+  "sw": 320,
+  "pages": [
+   {
+    "l": 25,
+    "r": 295,
+    "t": 80,
+    "b": 510,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 320
+  },
+  "bot": {
+   "op": 1,
+   "t": 541,
+   "b": 640,
+   "l": 0,
+   "r": 320
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "320x640-p77-full-quiet": {
+  "vw": 320,
+  "vh": 640,
+  "sw": 320,
+  "pages": [
+   {
+    "l": 25,
+    "r": 295,
+    "t": 80,
+    "b": 510,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 320
+  },
+  "bot": {
+   "op": 1,
+   "t": 541,
+   "b": 640,
+   "l": 0,
+   "r": 320
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "320x640-p77-bar": {
+  "vw": 320,
+  "vh": 640,
+  "sw": 320,
+  "pages": [
+   {
+    "l": 39,
+    "r": 281,
+    "t": 80,
+    "b": 465,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 320
+  },
+  "bot": {
+   "op": 1,
+   "t": 493,
+   "b": 640,
+   "l": 0,
+   "r": 320
+  },
+  "bar": {
+   "op": 1,
+   "t": 328,
+   "b": 485,
+   "l": 8,
+   "r": 312
+  },
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "320x640-p77-tafsir": {
+  "vw": 320,
+  "vh": 640,
+  "sw": 320,
+  "pages": [
+   {
+    "l": 39,
+    "r": 281,
+    "t": 80,
+    "b": 465,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 320
+  },
+  "bot": {
+   "op": 1,
+   "t": 493,
+   "b": 640,
+   "l": 0,
+   "r": 320
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": {
+   "t": 154,
+   "b": 640,
+   "pos": "fixed",
+   "ref": "سورة النساء · الآية ٣",
+   "refTop": 155,
+   "closeVisible": true,
+   "mode": "tafsir"
+  }
+ },
+ "320x640-p77-tafsir-text": {
+  "start": "وإن خفتم ألا تعدلوا في يتامى النساء اللا",
+  "lit": [
+   "4:3"
+  ]
+ },
+ "320x640-p77-ribbon": {
+  "sheet": true,
+  "stored": "[{\"k\":\"stop\",\"stop\":1,\"s\":4,\"a\":3,\"slug\":\"an-nisa\",\"name\":\"النساء\",\"t\":1798619750278}]"
+ },
+ "320x640-p77-tap-ui": true,
+ "320x640-p77-index": {
+  "vw": 320,
+  "vh": 640,
+  "sw": 320,
+  "pages": [
+   {
+    "l": 39,
+    "r": 281,
+    "t": 80,
+    "b": 465,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 320
+  },
+  "bot": {
+   "op": 1,
+   "t": 493,
+   "b": 640,
+   "l": 0,
+   "r": 320
+  },
+  "bar": null,
+  "sheet": {
+   "op": 1,
+   "t": 154,
+   "b": 640,
+   "l": 0,
+   "r": 320
+  },
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "320x640-p77-after-index": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+ "320x640-p77-swipe": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+ "320x640-p77-exit": {
+  "focus": false,
+  "scrollW": 320,
+  "vw": 320
+ },
+ "320x640-p604-normal": {
+  "vw": 320,
+  "vh": 640,
+  "sw": 320,
+  "pages": [
+   {
+    "l": 40,
+    "r": 280,
+    "t": 304,
+    "b": 686,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": null,
+  "sheet": null,
+  "ui": false,
+  "title": "",
+  "meta": "",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "320x640-p604-full-ui": {
+  "vw": 320,
+  "vh": 640,
+  "sw": 320,
+  "pages": [
+   {
+    "l": 25,
+    "r": 295,
+    "t": 80,
+    "b": 510,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 320
+  },
+  "bot": {
+   "op": 1,
+   "t": 541,
+   "b": 640,
+   "l": 0,
+   "r": 320
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الإخلاص",
+  "meta": "الجزء ٣٠ · الحزب ٦٠ · صفحة ٦٠٤",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "320x640-p604-full-quiet": {
+  "vw": 320,
+  "vh": 640,
+  "sw": 320,
+  "pages": [
+   {
+    "l": 25,
+    "r": 295,
+    "t": 80,
+    "b": 510,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 320
+  },
+  "bot": {
+   "op": 1,
+   "t": 541,
+   "b": 640,
+   "l": 0,
+   "r": 320
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الإخلاص",
+  "meta": "الجزء ٣٠ · الحزب ٦٠ · صفحة ٦٠٤",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "320x640-p604-exit": {
+  "focus": false,
+  "scrollW": 320,
+  "vw": 320
+ },
+ "375x640-p1-normal": {
+  "vw": 375,
+  "vh": 640,
+  "sw": 375,
+  "pages": [
+   {
+    "l": 40,
+    "r": 335,
+    "t": 304,
+    "b": 774,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": null,
+  "sheet": null,
+  "ui": false,
+  "title": "",
+  "meta": "",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "375x640-p1-full-ui": {
+  "vw": 375,
+  "vh": 640,
+  "sw": 375,
+  "pages": [
+   {
+    "l": 53,
+    "r": 323,
+    "t": 80,
+    "b": 510,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 375
+  },
+  "bot": {
+   "op": 1,
+   "t": 541,
+   "b": 640,
+   "l": 0,
+   "r": 375
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الفاتحة",
+  "meta": "الجزء ١ · الحزب ١ · صفحة ١",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "375x640-p1-full-quiet": {
+  "vw": 375,
+  "vh": 640,
+  "sw": 375,
+  "pages": [
+   {
+    "l": 53,
+    "r": 323,
+    "t": 80,
+    "b": 510,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 375
+  },
+  "bot": {
+   "op": 1,
+   "t": 541,
+   "b": 640,
+   "l": 0,
+   "r": 375
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الفاتحة",
+  "meta": "الجزء ١ · الحزب ١ · صفحة ١",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "375x640-p1-exit": {
+  "focus": false,
+  "scrollW": 375,
+  "vw": 375
+ },
+ "375x640-p77-normal": {
+  "vw": 375,
+  "vh": 640,
+  "sw": 375,
+  "pages": [
+   {
+    "l": 40,
+    "r": 335,
+    "t": 304,
+    "b": 774,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": null,
+  "sheet": null,
+  "ui": false,
+  "title": "",
+  "meta": "",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "375x640-p77-full-ui": {
+  "vw": 375,
+  "vh": 640,
+  "sw": 375,
+  "pages": [
+   {
+    "l": 53,
+    "r": 323,
+    "t": 80,
+    "b": 510,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 375
+  },
+  "bot": {
+   "op": 1,
+   "t": 541,
+   "b": 640,
+   "l": 0,
+   "r": 375
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "375x640-p77-full-quiet": {
+  "vw": 375,
+  "vh": 640,
+  "sw": 375,
+  "pages": [
+   {
+    "l": 53,
+    "r": 323,
+    "t": 80,
+    "b": 510,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 375
+  },
+  "bot": {
+   "op": 1,
+   "t": 541,
+   "b": 640,
+   "l": 0,
+   "r": 375
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "375x640-p77-bar": {
+  "vw": 375,
+  "vh": 640,
+  "sw": 375,
+  "pages": [
+   {
+    "l": 67,
+    "r": 308,
+    "t": 80,
+    "b": 465,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 375
+  },
+  "bot": {
+   "op": 1,
+   "t": 493,
+   "b": 640,
+   "l": 0,
+   "r": 375
+  },
+  "bar": {
+   "op": 1,
+   "t": 386,
+   "b": 485,
+   "l": 8,
+   "r": 367
+  },
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "375x640-p77-tafsir": {
+  "vw": 375,
+  "vh": 640,
+  "sw": 375,
+  "pages": [
+   {
+    "l": 67,
+    "r": 308,
+    "t": 80,
+    "b": 465,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 375
+  },
+  "bot": {
+   "op": 1,
+   "t": 493,
+   "b": 640,
+   "l": 0,
+   "r": 375
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": {
+   "t": 184,
+   "b": 640,
+   "pos": "fixed",
+   "ref": "سورة النساء · الآية ٣",
+   "refTop": 185,
+   "closeVisible": true,
+   "mode": "tafsir"
+  }
+ },
+ "375x640-p77-tafsir-text": {
+  "start": "وإن خفتم ألا تعدلوا في يتامى النساء اللا",
+  "lit": [
+   "4:3"
+  ]
+ },
+ "375x640-p77-ribbon": {
+  "sheet": true,
+  "stored": "[{\"k\":\"stop\",\"stop\":1,\"s\":4,\"a\":3,\"slug\":\"an-nisa\",\"name\":\"النساء\",\"t\":1798619782654}]"
+ },
+ "375x640-p77-tap-ui": true,
+ "375x640-p77-index": {
+  "vw": 375,
+  "vh": 640,
+  "sw": 375,
+  "pages": [
+   {
+    "l": 67,
+    "r": 308,
+    "t": 80,
+    "b": 465,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 375
+  },
+  "bot": {
+   "op": 1,
+   "t": 493,
+   "b": 640,
+   "l": 0,
+   "r": 375
+  },
+  "bar": null,
+  "sheet": {
+   "op": 1,
+   "t": 154,
+   "b": 640,
+   "l": 0,
+   "r": 375
+  },
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "375x640-p77-after-index": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+ "375x640-p77-swipe": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+ "375x640-p77-exit": {
+  "focus": false,
+  "scrollW": 375,
+  "vw": 375
+ },
+ "375x640-p604-normal": {
+  "vw": 375,
+  "vh": 640,
+  "sw": 375,
+  "pages": [
+   {
+    "l": 40,
+    "r": 335,
+    "t": 304,
+    "b": 774,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": null,
+  "sheet": null,
+  "ui": false,
+  "title": "",
+  "meta": "",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "375x640-p604-full-ui": {
+  "vw": 375,
+  "vh": 640,
+  "sw": 375,
+  "pages": [
+   {
+    "l": 53,
+    "r": 323,
+    "t": 80,
+    "b": 510,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 375
+  },
+  "bot": {
+   "op": 1,
+   "t": 541,
+   "b": 640,
+   "l": 0,
+   "r": 375
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الإخلاص",
+  "meta": "الجزء ٣٠ · الحزب ٦٠ · صفحة ٦٠٤",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "375x640-p604-full-quiet": {
+  "vw": 375,
+  "vh": 640,
+  "sw": 375,
+  "pages": [
+   {
+    "l": 53,
+    "r": 323,
+    "t": 80,
+    "b": 510,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 375
+  },
+  "bot": {
+   "op": 1,
+   "t": 541,
+   "b": 640,
+   "l": 0,
+   "r": 375
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الإخلاص",
+  "meta": "الجزء ٣٠ · الحزب ٦٠ · صفحة ٦٠٤",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "375x640-p604-exit": {
+  "focus": false,
+  "scrollW": 375,
+  "vw": 375
+ },
+ "390x664-p1-normal": {
+  "vw": 390,
+  "vh": 664,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 40,
+    "r": 350,
+    "t": 304,
+    "b": 798,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": null,
+  "sheet": null,
+  "ui": false,
+  "title": "",
+  "meta": "",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x664-p1-full-ui": {
+  "vw": 390,
+  "vh": 664,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 53,
+    "r": 337,
+    "t": 80,
+    "b": 533,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 390
+  },
+  "bot": {
+   "op": 1,
+   "t": 565,
+   "b": 664,
+   "l": 0,
+   "r": 390
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الفاتحة",
+  "meta": "الجزء ١ · الحزب ١ · صفحة ١",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x664-p1-full-quiet": {
+  "vw": 390,
+  "vh": 664,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 53,
+    "r": 337,
+    "t": 80,
+    "b": 533,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 390
+  },
+  "bot": {
+   "op": 1,
+   "t": 565,
+   "b": 664,
+   "l": 0,
+   "r": 390
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الفاتحة",
+  "meta": "الجزء ١ · الحزب ١ · صفحة ١",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x664-p1-exit": {
+  "focus": false,
+  "scrollW": 390,
+  "vw": 390
+ },
+ "390x664-p2-normal": {
+  "vw": 390,
+  "vh": 664,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 40,
+    "r": 350,
+    "t": 304,
+    "b": 798,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": null,
+  "sheet": null,
+  "ui": false,
+  "title": "",
+  "meta": "",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x664-p2-full-ui": {
+  "vw": 390,
+  "vh": 664,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 53,
+    "r": 337,
+    "t": 80,
+    "b": 533,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 390
+  },
+  "bot": {
+   "op": 1,
+   "t": 565,
+   "b": 664,
+   "l": 0,
+   "r": 390
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة البقرة",
+  "meta": "الجزء ١ · الحزب ١ · صفحة ٢",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x664-p2-full-quiet": {
+  "vw": 390,
+  "vh": 664,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 53,
+    "r": 337,
+    "t": 80,
+    "b": 533,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 390
+  },
+  "bot": {
+   "op": 1,
+   "t": 565,
+   "b": 664,
+   "l": 0,
+   "r": 390
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة البقرة",
+  "meta": "الجزء ١ · الحزب ١ · صفحة ٢",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x664-p2-exit": {
+  "focus": false,
+  "scrollW": 390,
+  "vw": 390
+ },
+ "390x664-p77-normal": {
+  "vw": 390,
+  "vh": 664,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 40,
+    "r": 350,
+    "t": 304,
+    "b": 798,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": null,
+  "sheet": null,
+  "ui": false,
+  "title": "",
+  "meta": "",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x664-p77-full-ui": {
+  "vw": 390,
+  "vh": 664,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 53,
+    "r": 337,
+    "t": 80,
+    "b": 533,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 390
+  },
+  "bot": {
+   "op": 1,
+   "t": 565,
+   "b": 664,
+   "l": 0,
+   "r": 390
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x664-p77-full-quiet": {
+  "vw": 390,
+  "vh": 664,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 53,
+    "r": 337,
+    "t": 80,
+    "b": 533,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 390
+  },
+  "bot": {
+   "op": 1,
+   "t": 565,
+   "b": 664,
+   "l": 0,
+   "r": 390
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x664-p77-bar": {
+  "vw": 390,
+  "vh": 664,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 67,
+    "r": 323,
+    "t": 80,
+    "b": 487,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 390
+  },
+  "bot": {
+   "op": 1,
+   "t": 517,
+   "b": 664,
+   "l": 0,
+   "r": 390
+  },
+  "bar": {
+   "op": 1,
+   "t": 410,
+   "b": 509,
+   "l": 8,
+   "r": 382
+  },
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x664-p77-tafsir": {
+  "vw": 390,
+  "vh": 664,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 67,
+    "r": 323,
+    "t": 80,
+    "b": 487,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 390
+  },
+  "bot": {
+   "op": 1,
+   "t": 517,
+   "b": 664,
+   "l": 0,
+   "r": 390
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": {
+   "t": 239,
+   "b": 664,
+   "pos": "fixed",
+   "ref": "سورة النساء · الآية ٣",
+   "refTop": 240,
+   "closeVisible": true,
+   "mode": "tafsir"
+  }
+ },
+ "390x664-p77-tafsir-text": {
+  "start": "وإن خفتم ألا تعدلوا في يتامى النساء اللا",
+  "lit": [
+   "4:3"
+  ]
+ },
+ "390x664-p77-ribbon": {
+  "sheet": true,
+  "stored": "[{\"k\":\"stop\",\"stop\":1,\"s\":4,\"a\":3,\"slug\":\"an-nisa\",\"name\":\"النساء\",\"t\":1798619822892}]"
+ },
+ "390x664-p77-tap-ui": true,
+ "390x664-p77-index": {
+  "vw": 390,
+  "vh": 664,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 67,
+    "r": 323,
+    "t": 80,
+    "b": 487,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 390
+  },
+  "bot": {
+   "op": 1,
+   "t": 517,
+   "b": 664,
+   "l": 0,
+   "r": 390
+  },
+  "bar": null,
+  "sheet": {
+   "op": 1,
+   "t": 159,
+   "b": 664,
+   "l": 0,
+   "r": 390
+  },
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x664-p77-after-index": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+ "390x664-p77-swipe": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+ "390x664-p77-exit": {
+  "focus": false,
+  "scrollW": 390,
+  "vw": 390
+ },
+ "390x664-p77-normal-bar": {
+  "vw": 390,
+  "vh": 664,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 40,
+    "r": 350,
+    "t": 115,
+    "b": 609,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": {
+   "op": 1,
+   "t": 387,
+   "b": 486,
+   "l": 8,
+   "r": 382
+  },
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x664-p77-words": {
+  "vw": 390,
+  "vh": 664,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 40,
+    "r": 350,
+    "t": 77,
+    "b": 571,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": {
+   "t": 194,
+   "b": 664,
+   "pos": "fixed",
+   "ref": "سورة النساء · الآية ٣",
+   "refTop": 195,
+   "closeVisible": true,
+   "mode": "words"
+  }
+ },
+ "390x664-p78-normal": {
+  "vw": 390,
+  "vh": 664,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 40,
+    "r": 350,
+    "t": 304,
+    "b": 798,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": null,
+  "sheet": null,
+  "ui": false,
+  "title": "",
+  "meta": "",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x664-p78-full-ui": {
+  "vw": 390,
+  "vh": 664,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 53,
+    "r": 337,
+    "t": 80,
+    "b": 533,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 390
+  },
+  "bot": {
+   "op": 1,
+   "t": 565,
+   "b": 664,
+   "l": 0,
+   "r": 390
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٨",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x664-p78-full-quiet": {
+  "vw": 390,
+  "vh": 664,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 53,
+    "r": 337,
+    "t": 80,
+    "b": 533,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 390
+  },
+  "bot": {
+   "op": 1,
+   "t": 565,
+   "b": 664,
+   "l": 0,
+   "r": 390
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٨",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x664-p78-exit": {
+  "focus": false,
+  "scrollW": 390,
+  "vw": 390
+ },
+ "390x664-p604-normal": {
+  "vw": 390,
+  "vh": 664,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 40,
+    "r": 350,
+    "t": 304,
+    "b": 798,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": null,
+  "sheet": null,
+  "ui": false,
+  "title": "",
+  "meta": "",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x664-p604-full-ui": {
+  "vw": 390,
+  "vh": 664,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 53,
+    "r": 337,
+    "t": 80,
+    "b": 533,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 390
+  },
+  "bot": {
+   "op": 1,
+   "t": 565,
+   "b": 664,
+   "l": 0,
+   "r": 390
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الإخلاص",
+  "meta": "الجزء ٣٠ · الحزب ٦٠ · صفحة ٦٠٤",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x664-p604-full-quiet": {
+  "vw": 390,
+  "vh": 664,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 53,
+    "r": 337,
+    "t": 80,
+    "b": 533,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 390
+  },
+  "bot": {
+   "op": 1,
+   "t": 565,
+   "b": 664,
+   "l": 0,
+   "r": 390
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الإخلاص",
+  "meta": "الجزء ٣٠ · الحزب ٦٠ · صفحة ٦٠٤",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x664-p604-exit": {
+  "focus": false,
+  "scrollW": 390,
+  "vw": 390
+ },
+ "390x844-p1-normal": {
+  "vw": 390,
+  "vh": 844,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 40,
+    "r": 350,
+    "t": 304,
+    "b": 798,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": null,
+  "sheet": null,
+  "ui": false,
+  "title": "",
+  "meta": "",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x844-p1-full-ui": {
+  "vw": 390,
+  "vh": 844,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 9,
+    "r": 381,
+    "t": 80,
+    "b": 673,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 390
+  },
+  "bot": {
+   "op": 1,
+   "t": 745,
+   "b": 844,
+   "l": 0,
+   "r": 390
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الفاتحة",
+  "meta": "الجزء ١ · الحزب ١ · صفحة ١",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x844-p1-full-quiet": {
+  "vw": 390,
+  "vh": 844,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 9,
+    "r": 381,
+    "t": 80,
+    "b": 673,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 390
+  },
+  "bot": {
+   "op": 1,
+   "t": 745,
+   "b": 844,
+   "l": 0,
+   "r": 390
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الفاتحة",
+  "meta": "الجزء ١ · الحزب ١ · صفحة ١",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x844-p1-exit": {
+  "focus": false,
+  "scrollW": 390,
+  "vw": 390
+ },
+ "390x844-p2-normal": {
+  "vw": 390,
+  "vh": 844,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 40,
+    "r": 350,
+    "t": 304,
+    "b": 798,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": null,
+  "sheet": null,
+  "ui": false,
+  "title": "",
+  "meta": "",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x844-p2-full-ui": {
+  "vw": 390,
+  "vh": 844,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 9,
+    "r": 381,
+    "t": 80,
+    "b": 673,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 390
+  },
+  "bot": {
+   "op": 1,
+   "t": 745,
+   "b": 844,
+   "l": 0,
+   "r": 390
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة البقرة",
+  "meta": "الجزء ١ · الحزب ١ · صفحة ٢",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x844-p2-full-quiet": {
+  "vw": 390,
+  "vh": 844,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 9,
+    "r": 381,
+    "t": 80,
+    "b": 673,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 390
+  },
+  "bot": {
+   "op": 1,
+   "t": 745,
+   "b": 844,
+   "l": 0,
+   "r": 390
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة البقرة",
+  "meta": "الجزء ١ · الحزب ١ · صفحة ٢",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x844-p2-exit": {
+  "focus": false,
+  "scrollW": 390,
+  "vw": 390
+ },
+ "390x844-p77-normal": {
+  "vw": 390,
+  "vh": 844,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 40,
+    "r": 350,
+    "t": 304,
+    "b": 798,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": null,
+  "sheet": null,
+  "ui": false,
+  "title": "",
+  "meta": "",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x844-p77-full-ui": {
+  "vw": 390,
+  "vh": 844,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 9,
+    "r": 381,
+    "t": 80,
+    "b": 673,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 390
+  },
+  "bot": {
+   "op": 1,
+   "t": 745,
+   "b": 844,
+   "l": 0,
+   "r": 390
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x844-p77-full-quiet": {
+  "vw": 390,
+  "vh": 844,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 9,
+    "r": 381,
+    "t": 80,
+    "b": 673,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 390
+  },
+  "bot": {
+   "op": 1,
+   "t": 745,
+   "b": 844,
+   "l": 0,
+   "r": 390
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x844-p77-bar": {
+  "vw": 390,
+  "vh": 844,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 13,
+    "r": 377,
+    "t": 80,
+    "b": 660,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 390
+  },
+  "bot": {
+   "op": 1,
+   "t": 697,
+   "b": 844,
+   "l": 0,
+   "r": 390
+  },
+  "bar": {
+   "op": 1,
+   "t": 590,
+   "b": 689,
+   "l": 8,
+   "r": 382
+  },
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x844-p77-tafsir": {
+  "vw": 390,
+  "vh": 844,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 13,
+    "r": 377,
+    "t": 80,
+    "b": 660,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 390
+  },
+  "bot": {
+   "op": 1,
+   "t": 697,
+   "b": 844,
+   "l": 0,
+   "r": 390
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": {
+   "t": 419,
+   "b": 844,
+   "pos": "fixed",
+   "ref": "سورة النساء · الآية ٣",
+   "refTop": 420,
+   "closeVisible": true,
+   "mode": "tafsir"
+  }
+ },
+ "390x844-p77-tafsir-text": {
+  "start": "وإن خفتم ألا تعدلوا في يتامى النساء اللا",
+  "lit": [
+   "4:3"
+  ]
+ },
+ "390x844-p77-ribbon": {
+  "sheet": true,
+  "stored": "[{\"k\":\"stop\",\"stop\":1,\"s\":4,\"a\":3,\"slug\":\"an-nisa\",\"name\":\"النساء\",\"t\":1798619874932}]"
+ },
+ "390x844-p77-tap-ui": true,
+ "390x844-p77-index": {
+  "vw": 390,
+  "vh": 844,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 13,
+    "r": 377,
+    "t": 80,
+    "b": 660,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 390
+  },
+  "bot": {
+   "op": 1,
+   "t": 697,
+   "b": 844,
+   "l": 0,
+   "r": 390
+  },
+  "bar": null,
+  "sheet": {
+   "op": 1,
+   "t": 204,
+   "b": 844,
+   "l": 0,
+   "r": 390
+  },
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x844-p77-after-index": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+ "390x844-p77-swipe": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+ "390x844-p77-exit": {
+  "focus": false,
+  "scrollW": 390,
+  "vw": 390
+ },
+ "390x844-p77-normal-bar": {
+  "vw": 390,
+  "vh": 844,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 40,
+    "r": 350,
+    "t": 257,
+    "b": 751,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": {
+   "op": 1,
+   "t": 567,
+   "b": 666,
+   "l": 8,
+   "r": 382
+  },
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x844-p77-words": {
+  "vw": 390,
+  "vh": 844,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 40,
+    "r": 350,
+    "t": 257,
+    "b": 751,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": {
+   "t": 374,
+   "b": 844,
+   "pos": "fixed",
+   "ref": "سورة النساء · الآية ٣",
+   "refTop": 375,
+   "closeVisible": true,
+   "mode": "words"
+  }
+ },
+ "390x844-p78-normal": {
+  "vw": 390,
+  "vh": 844,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 40,
+    "r": 350,
+    "t": 304,
+    "b": 798,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": null,
+  "sheet": null,
+  "ui": false,
+  "title": "",
+  "meta": "",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x844-p78-full-ui": {
+  "vw": 390,
+  "vh": 844,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 9,
+    "r": 381,
+    "t": 80,
+    "b": 673,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 390
+  },
+  "bot": {
+   "op": 1,
+   "t": 745,
+   "b": 844,
+   "l": 0,
+   "r": 390
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٨",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x844-p78-full-quiet": {
+  "vw": 390,
+  "vh": 844,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 9,
+    "r": 381,
+    "t": 80,
+    "b": 673,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 390
+  },
+  "bot": {
+   "op": 1,
+   "t": 745,
+   "b": 844,
+   "l": 0,
+   "r": 390
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٨",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x844-p78-exit": {
+  "focus": false,
+  "scrollW": 390,
+  "vw": 390
+ },
+ "390x844-p604-normal": {
+  "vw": 390,
+  "vh": 844,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 40,
+    "r": 350,
+    "t": 304,
+    "b": 798,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": null,
+  "sheet": null,
+  "ui": false,
+  "title": "",
+  "meta": "",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x844-p604-full-ui": {
+  "vw": 390,
+  "vh": 844,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 9,
+    "r": 381,
+    "t": 80,
+    "b": 673,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 390
+  },
+  "bot": {
+   "op": 1,
+   "t": 745,
+   "b": 844,
+   "l": 0,
+   "r": 390
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الإخلاص",
+  "meta": "الجزء ٣٠ · الحزب ٦٠ · صفحة ٦٠٤",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x844-p604-full-quiet": {
+  "vw": 390,
+  "vh": 844,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 9,
+    "r": 381,
+    "t": 80,
+    "b": 673,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 390
+  },
+  "bot": {
+   "op": 1,
+   "t": 745,
+   "b": 844,
+   "l": 0,
+   "r": 390
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الإخلاص",
+  "meta": "الجزء ٣٠ · الحزب ٦٠ · صفحة ٦٠٤",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "390x844-p604-exit": {
+  "focus": false,
+  "scrollW": 390,
+  "vw": 390
+ },
+ "393x640-p1-normal": {
+  "vw": 393,
+  "vh": 640,
+  "sw": 393,
+  "pages": [
+   {
+    "l": 40,
+    "r": 353,
+    "t": 304,
+    "b": 803,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": null,
+  "sheet": null,
+  "ui": false,
+  "title": "",
+  "meta": "",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "393x640-p1-full-ui": {
+  "vw": 393,
+  "vh": 640,
+  "sw": 393,
+  "pages": [
+   {
+    "l": 62,
+    "r": 332,
+    "t": 80,
+    "b": 510,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 393
+  },
+  "bot": {
+   "op": 1,
+   "t": 541,
+   "b": 640,
+   "l": 0,
+   "r": 393
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الفاتحة",
+  "meta": "الجزء ١ · الحزب ١ · صفحة ١",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "393x640-p1-full-quiet": {
+  "vw": 393,
+  "vh": 640,
+  "sw": 393,
+  "pages": [
+   {
+    "l": 62,
+    "r": 332,
+    "t": 80,
+    "b": 510,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 393
+  },
+  "bot": {
+   "op": 1,
+   "t": 541,
+   "b": 640,
+   "l": 0,
+   "r": 393
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الفاتحة",
+  "meta": "الجزء ١ · الحزب ١ · صفحة ١",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "393x640-p1-exit": {
+  "focus": false,
+  "scrollW": 393,
+  "vw": 393
+ },
+ "393x640-p77-normal": {
+  "vw": 393,
+  "vh": 640,
+  "sw": 393,
+  "pages": [
+   {
+    "l": 40,
+    "r": 353,
+    "t": 304,
+    "b": 803,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": null,
+  "sheet": null,
+  "ui": false,
+  "title": "",
+  "meta": "",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "393x640-p77-full-ui": {
+  "vw": 393,
+  "vh": 640,
+  "sw": 393,
+  "pages": [
+   {
+    "l": 62,
+    "r": 332,
+    "t": 80,
+    "b": 510,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 393
+  },
+  "bot": {
+   "op": 1,
+   "t": 541,
+   "b": 640,
+   "l": 0,
+   "r": 393
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "393x640-p77-full-quiet": {
+  "vw": 393,
+  "vh": 640,
+  "sw": 393,
+  "pages": [
+   {
+    "l": 62,
+    "r": 332,
+    "t": 80,
+    "b": 510,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 393
+  },
+  "bot": {
+   "op": 1,
+   "t": 541,
+   "b": 640,
+   "l": 0,
+   "r": 393
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "393x640-p77-bar": {
+  "vw": 393,
+  "vh": 640,
+  "sw": 393,
+  "pages": [
+   {
+    "l": 76,
+    "r": 317,
+    "t": 80,
+    "b": 465,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 393
+  },
+  "bot": {
+   "op": 1,
+   "t": 493,
+   "b": 640,
+   "l": 0,
+   "r": 393
+  },
+  "bar": {
+   "op": 1,
+   "t": 386,
+   "b": 485,
+   "l": 8,
+   "r": 385
+  },
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "393x640-p77-tafsir": {
+  "vw": 393,
+  "vh": 640,
+  "sw": 393,
+  "pages": [
+   {
+    "l": 76,
+    "r": 317,
+    "t": 80,
+    "b": 465,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 393
+  },
+  "bot": {
+   "op": 1,
+   "t": 493,
+   "b": 640,
+   "l": 0,
+   "r": 393
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": {
+   "t": 215,
+   "b": 640,
+   "pos": "fixed",
+   "ref": "سورة النساء · الآية ٣",
+   "refTop": 216,
+   "closeVisible": true,
+   "mode": "tafsir"
+  }
+ },
+ "393x640-p77-tafsir-text": {
+  "start": "وإن خفتم ألا تعدلوا في يتامى النساء اللا",
+  "lit": [
+   "4:3"
+  ]
+ },
+ "393x640-p77-ribbon": {
+  "sheet": true,
+  "stored": "[{\"k\":\"stop\",\"stop\":1,\"s\":4,\"a\":3,\"slug\":\"an-nisa\",\"name\":\"النساء\",\"t\":1798619919136}]"
+ },
+ "393x640-p77-tap-ui": true,
+ "393x640-p77-index": {
+  "vw": 393,
+  "vh": 640,
+  "sw": 393,
+  "pages": [
+   {
+    "l": 76,
+    "r": 317,
+    "t": 80,
+    "b": 465,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 393
+  },
+  "bot": {
+   "op": 1,
+   "t": 493,
+   "b": 640,
+   "l": 0,
+   "r": 393
+  },
+  "bar": null,
+  "sheet": {
+   "op": 1,
+   "t": 154,
+   "b": 640,
+   "l": 0,
+   "r": 393
+  },
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "393x640-p77-after-index": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+ "393x640-p77-swipe": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+ "393x640-p77-exit": {
+  "focus": false,
+  "scrollW": 393,
+  "vw": 393
+ },
+ "393x640-p604-normal": {
+  "vw": 393,
+  "vh": 640,
+  "sw": 393,
+  "pages": [
+   {
+    "l": 40,
+    "r": 353,
+    "t": 304,
+    "b": 803,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": null,
+  "sheet": null,
+  "ui": false,
+  "title": "",
+  "meta": "",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "393x640-p604-full-ui": {
+  "vw": 393,
+  "vh": 640,
+  "sw": 393,
+  "pages": [
+   {
+    "l": 62,
+    "r": 332,
+    "t": 80,
+    "b": 510,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 393
+  },
+  "bot": {
+   "op": 1,
+   "t": 541,
+   "b": 640,
+   "l": 0,
+   "r": 393
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الإخلاص",
+  "meta": "الجزء ٣٠ · الحزب ٦٠ · صفحة ٦٠٤",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "393x640-p604-full-quiet": {
+  "vw": 393,
+  "vh": 640,
+  "sw": 393,
+  "pages": [
+   {
+    "l": 62,
+    "r": 332,
+    "t": 80,
+    "b": 510,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 393
+  },
+  "bot": {
+   "op": 1,
+   "t": 541,
+   "b": 640,
+   "l": 0,
+   "r": 393
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الإخلاص",
+  "meta": "الجزء ٣٠ · الحزب ٦٠ · صفحة ٦٠٤",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "393x640-p604-exit": {
+  "focus": false,
+  "scrollW": 393,
+  "vw": 393
+ },
+ "430x740-p1-normal": {
+  "vw": 430,
+  "vh": 740,
+  "sw": 430,
+  "pages": [
+   {
+    "l": 40,
+    "r": 390,
+    "t": 304,
+    "b": 862,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": null,
+  "sheet": null,
+  "ui": false,
+  "title": "",
+  "meta": "",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "430x740-p1-full-ui": {
+  "vw": 430,
+  "vh": 740,
+  "sw": 430,
+  "pages": [
+   {
+    "l": 50,
+    "r": 380,
+    "t": 80,
+    "b": 606,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 430
+  },
+  "bot": {
+   "op": 1,
+   "t": 641,
+   "b": 740,
+   "l": 0,
+   "r": 430
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الفاتحة",
+  "meta": "الجزء ١ · الحزب ١ · صفحة ١",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "430x740-p1-full-quiet": {
+  "vw": 430,
+  "vh": 740,
+  "sw": 430,
+  "pages": [
+   {
+    "l": 50,
+    "r": 380,
+    "t": 80,
+    "b": 606,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 430
+  },
+  "bot": {
+   "op": 1,
+   "t": 641,
+   "b": 740,
+   "l": 0,
+   "r": 430
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الفاتحة",
+  "meta": "الجزء ١ · الحزب ١ · صفحة ١",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "430x740-p1-exit": {
+  "focus": false,
+  "scrollW": 430,
+  "vw": 430
+ },
+ "430x740-p77-normal": {
+  "vw": 430,
+  "vh": 740,
+  "sw": 430,
+  "pages": [
+   {
+    "l": 40,
+    "r": 390,
+    "t": 304,
+    "b": 862,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": null,
+  "sheet": null,
+  "ui": false,
+  "title": "",
+  "meta": "",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "430x740-p77-full-ui": {
+  "vw": 430,
+  "vh": 740,
+  "sw": 430,
+  "pages": [
+   {
+    "l": 50,
+    "r": 380,
+    "t": 80,
+    "b": 606,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 430
+  },
+  "bot": {
+   "op": 1,
+   "t": 641,
+   "b": 740,
+   "l": 0,
+   "r": 430
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "430x740-p77-full-quiet": {
+  "vw": 430,
+  "vh": 740,
+  "sw": 430,
+  "pages": [
+   {
+    "l": 50,
+    "r": 380,
+    "t": 80,
+    "b": 606,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 430
+  },
+  "bot": {
+   "op": 1,
+   "t": 641,
+   "b": 740,
+   "l": 0,
+   "r": 430
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "430x740-p77-bar": {
+  "vw": 430,
+  "vh": 740,
+  "sw": 430,
+  "pages": [
+   {
+    "l": 64,
+    "r": 366,
+    "t": 80,
+    "b": 560,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 430
+  },
+  "bot": {
+   "op": 1,
+   "t": 593,
+   "b": 740,
+   "l": 0,
+   "r": 430
+  },
+  "bar": {
+   "op": 1,
+   "t": 486,
+   "b": 585,
+   "l": 8,
+   "r": 422
+  },
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "430x740-p77-tafsir": {
+  "vw": 430,
+  "vh": 740,
+  "sw": 430,
+  "pages": [
+   {
+    "l": 64,
+    "r": 366,
+    "t": 80,
+    "b": 560,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 430
+  },
+  "bot": {
+   "op": 1,
+   "t": 593,
+   "b": 740,
+   "l": 0,
+   "r": 430
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": {
+   "t": 315,
+   "b": 740,
+   "pos": "fixed",
+   "ref": "سورة النساء · الآية ٣",
+   "refTop": 316,
+   "closeVisible": true,
+   "mode": "tafsir"
+  }
+ },
+ "430x740-p77-tafsir-text": {
+  "start": "وإن خفتم ألا تعدلوا في يتامى النساء اللا",
+  "lit": [
+   "4:3"
+  ]
+ },
+ "430x740-p77-ribbon": {
+  "sheet": true,
+  "stored": "[{\"k\":\"stop\",\"stop\":1,\"s\":4,\"a\":3,\"slug\":\"an-nisa\",\"name\":\"النساء\",\"t\":1798619951585}]"
+ },
+ "430x740-p77-tap-ui": true,
+ "430x740-p77-index": {
+  "vw": 430,
+  "vh": 740,
+  "sw": 430,
+  "pages": [
+   {
+    "l": 64,
+    "r": 366,
+    "t": 80,
+    "b": 560,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 430
+  },
+  "bot": {
+   "op": 1,
+   "t": 593,
+   "b": 740,
+   "l": 0,
+   "r": 430
+  },
+  "bar": null,
+  "sheet": {
+   "op": 1,
+   "t": 178,
+   "b": 740,
+   "l": 0,
+   "r": 430
+  },
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "430x740-p77-after-index": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+ "430x740-p77-swipe": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+ "430x740-p77-exit": {
+  "focus": false,
+  "scrollW": 430,
+  "vw": 430
+ },
+ "430x740-p604-normal": {
+  "vw": 430,
+  "vh": 740,
+  "sw": 430,
+  "pages": [
+   {
+    "l": 40,
+    "r": 390,
+    "t": 304,
+    "b": 862,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": null,
+  "sheet": null,
+  "ui": false,
+  "title": "",
+  "meta": "",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "430x740-p604-full-ui": {
+  "vw": 430,
+  "vh": 740,
+  "sw": 430,
+  "pages": [
+   {
+    "l": 50,
+    "r": 380,
+    "t": 80,
+    "b": 606,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 430
+  },
+  "bot": {
+   "op": 1,
+   "t": 641,
+   "b": 740,
+   "l": 0,
+   "r": 430
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الإخلاص",
+  "meta": "الجزء ٣٠ · الحزب ٦٠ · صفحة ٦٠٤",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "430x740-p604-full-quiet": {
+  "vw": 430,
+  "vh": 740,
+  "sw": 430,
+  "pages": [
+   {
+    "l": 50,
+    "r": 380,
+    "t": 80,
+    "b": 606,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 430
+  },
+  "bot": {
+   "op": 1,
+   "t": 641,
+   "b": 740,
+   "l": 0,
+   "r": 430
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الإخلاص",
+  "meta": "الجزء ٣٠ · الحزب ٦٠ · صفحة ٦٠٤",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "430x740-p604-exit": {
+  "focus": false,
+  "scrollW": 430,
+  "vw": 430
+ },
+ "844x390-p1-normal": {
+  "vw": 844,
+  "vh": 390,
+  "sw": 844,
+  "pages": [
+   {
+    "l": 45,
+    "r": 799,
+    "t": 248,
+    "b": 1451,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": null,
+  "sheet": null,
+  "ui": false,
+  "title": "",
+  "meta": "",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "844x390-p1-full-ui": {
+  "vw": 844,
+  "vh": 390,
+  "sw": 844,
+  "pages": [
+   {
+    "l": 362,
+    "r": 482,
+    "t": 80,
+    "b": 271,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 844
+  },
+  "bot": {
+   "op": 1,
+   "t": 291,
+   "b": 390,
+   "l": 0,
+   "r": 844
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الفاتحة",
+  "meta": "الجزء ١ · الحزب ١ · صفحة ١",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "844x390-p1-full-quiet": {
+  "vw": 844,
+  "vh": 390,
+  "sw": 844,
+  "pages": [
+   {
+    "l": 362,
+    "r": 482,
+    "t": 80,
+    "b": 271,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 844
+  },
+  "bot": {
+   "op": 1,
+   "t": 291,
+   "b": 390,
+   "l": 0,
+   "r": 844
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الفاتحة",
+  "meta": "الجزء ١ · الحزب ١ · صفحة ١",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "844x390-p1-exit": {
+  "focus": false,
+  "scrollW": 844,
+  "vw": 844
+ },
+ "844x390-p2-normal": {
+  "vw": 844,
+  "vh": 390,
+  "sw": 844,
+  "pages": [
+   {
+    "l": 45,
+    "r": 799,
+    "t": 248,
+    "b": 1451,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": null,
+  "sheet": null,
+  "ui": false,
+  "title": "",
+  "meta": "",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "844x390-p2-full-ui": {
+  "vw": 844,
+  "vh": 390,
+  "sw": 844,
+  "pages": [
+   {
+    "l": 362,
+    "r": 482,
+    "t": 80,
+    "b": 271,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 844
+  },
+  "bot": {
+   "op": 1,
+   "t": 291,
+   "b": 390,
+   "l": 0,
+   "r": 844
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة البقرة",
+  "meta": "الجزء ١ · الحزب ١ · صفحة ٢",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "844x390-p2-full-quiet": {
+  "vw": 844,
+  "vh": 390,
+  "sw": 844,
+  "pages": [
+   {
+    "l": 362,
+    "r": 482,
+    "t": 80,
+    "b": 271,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 844
+  },
+  "bot": {
+   "op": 1,
+   "t": 291,
+   "b": 390,
+   "l": 0,
+   "r": 844
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة البقرة",
+  "meta": "الجزء ١ · الحزب ١ · صفحة ٢",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "844x390-p2-exit": {
+  "focus": false,
+  "scrollW": 844,
+  "vw": 844
+ },
+ "844x390-p77-normal": {
+  "vw": 844,
+  "vh": 390,
+  "sw": 844,
+  "pages": [
+   {
+    "l": 45,
+    "r": 799,
+    "t": 248,
+    "b": 1451,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": null,
+  "sheet": null,
+  "ui": false,
+  "title": "",
+  "meta": "",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "844x390-p77-full-ui": {
+  "vw": 844,
+  "vh": 390,
+  "sw": 844,
+  "pages": [
+   {
+    "l": 362,
+    "r": 482,
+    "t": 80,
+    "b": 271,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 844
+  },
+  "bot": {
+   "op": 1,
+   "t": 291,
+   "b": 390,
+   "l": 0,
+   "r": 844
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "844x390-p77-full-quiet": {
+  "vw": 844,
+  "vh": 390,
+  "sw": 844,
+  "pages": [
+   {
+    "l": 362,
+    "r": 482,
+    "t": 80,
+    "b": 271,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 844
+  },
+  "bot": {
+   "op": 1,
+   "t": 291,
+   "b": 390,
+   "l": 0,
+   "r": 844
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "844x390-p77-bar": {
+  "vw": 844,
+  "vh": 390,
+  "sw": 844,
+  "pages": [
+   {
+    "l": 376,
+    "r": 468,
+    "t": 40,
+    "b": 186,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 844
+  },
+  "bot": {
+   "op": 1,
+   "t": 243,
+   "b": 390,
+   "l": 0,
+   "r": 844
+  },
+  "bar": {
+   "op": 1,
+   "t": 136,
+   "b": 235,
+   "l": 142,
+   "r": 702
+  },
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "844x390-p77-tafsir": {
+  "vw": 844,
+  "vh": 390,
+  "sw": 844,
+  "pages": [
+   {
+    "l": 376,
+    "r": 468,
+    "t": 80,
+    "b": 225,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 844
+  },
+  "bot": {
+   "op": 1,
+   "t": 243,
+   "b": 390,
+   "l": 0,
+   "r": 844
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": {
+   "t": 86,
+   "b": 390,
+   "pos": "fixed",
+   "ref": "سورة النساء · الآية ٣",
+   "refTop": 87,
+   "closeVisible": true,
+   "mode": "tafsir"
+  }
+ },
+ "844x390-p77-tafsir-text": {
+  "start": "وإن خفتم ألا تعدلوا في يتامى النساء اللا",
+  "lit": [
+   "4:3"
+  ]
+ },
+ "844x390-p77-ribbon": {
+  "sheet": true,
+  "stored": "[{\"k\":\"stop\",\"stop\":1,\"s\":4,\"a\":3,\"slug\":\"an-nisa\",\"name\":\"النساء\",\"t\":1798619991798}]"
+ },
+ "844x390-p77-tap-ui": true,
+ "844x390-p77-index": {
+  "vw": 844,
+  "vh": 390,
+  "sw": 844,
+  "pages": [
+   {
+    "l": 376,
+    "r": 468,
+    "t": 80,
+    "b": 225,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 844
+  },
+  "bot": {
+   "op": 1,
+   "t": 243,
+   "b": 390,
+   "l": 0,
+   "r": 844
+  },
+  "bar": null,
+  "sheet": {
+   "op": 1,
+   "t": 94,
+   "b": 390,
+   "l": 102,
+   "r": 742
+  },
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "844x390-p77-after-index": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+ "844x390-p77-swipe": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+ "844x390-p77-exit": {
+  "focus": false,
+  "scrollW": 844,
+  "vw": 844
+ },
+ "844x390-p78-normal": {
+  "vw": 844,
+  "vh": 390,
+  "sw": 844,
+  "pages": [
+   {
+    "l": 45,
+    "r": 799,
+    "t": 248,
+    "b": 1451,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": null,
+  "sheet": null,
+  "ui": false,
+  "title": "",
+  "meta": "",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "844x390-p78-full-ui": {
+  "vw": 844,
+  "vh": 390,
+  "sw": 844,
+  "pages": [
+   {
+    "l": 362,
+    "r": 482,
+    "t": 80,
+    "b": 271,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 844
+  },
+  "bot": {
+   "op": 1,
+   "t": 291,
+   "b": 390,
+   "l": 0,
+   "r": 844
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٨",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "844x390-p78-full-quiet": {
+  "vw": 844,
+  "vh": 390,
+  "sw": 844,
+  "pages": [
+   {
+    "l": 362,
+    "r": 482,
+    "t": 80,
+    "b": 271,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 844
+  },
+  "bot": {
+   "op": 1,
+   "t": 291,
+   "b": 390,
+   "l": 0,
+   "r": 844
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٨",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "844x390-p78-exit": {
+  "focus": false,
+  "scrollW": 844,
+  "vw": 844
+ },
+ "844x390-p604-normal": {
+  "vw": 844,
+  "vh": 390,
+  "sw": 844,
+  "pages": [
+   {
+    "l": 45,
+    "r": 799,
+    "t": 248,
+    "b": 1451,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": null,
+  "sheet": null,
+  "ui": false,
+  "title": "",
+  "meta": "",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "844x390-p604-full-ui": {
+  "vw": 844,
+  "vh": 390,
+  "sw": 844,
+  "pages": [
+   {
+    "l": 362,
+    "r": 482,
+    "t": 80,
+    "b": 271,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 844
+  },
+  "bot": {
+   "op": 1,
+   "t": 291,
+   "b": 390,
+   "l": 0,
+   "r": 844
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الإخلاص",
+  "meta": "الجزء ٣٠ · الحزب ٦٠ · صفحة ٦٠٤",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "844x390-p604-full-quiet": {
+  "vw": 844,
+  "vh": 390,
+  "sw": 844,
+  "pages": [
+   {
+    "l": 362,
+    "r": 482,
+    "t": 80,
+    "b": 271,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 844
+  },
+  "bot": {
+   "op": 1,
+   "t": 291,
+   "b": 390,
+   "l": 0,
+   "r": 844
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الإخلاص",
+  "meta": "الجزء ٣٠ · الحزب ٦٠ · صفحة ٦٠٤",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "844x390-p604-exit": {
+  "focus": false,
+  "scrollW": 844,
+  "vw": 844
+ },
+ "1280x800-p1-normal": {
+  "vw": 1280,
+  "vh": 800,
+  "sw": 1280,
+  "pages": [
+   {
+    "l": 656,
+    "r": 1072,
+    "t": 256,
+    "b": 919,
+    "inX": true,
+    "contentInBox": true
+   },
+   {
+    "l": 208,
+    "r": 624,
+    "t": 256,
+    "b": 919,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": null,
+  "sheet": null,
+  "ui": false,
+  "title": "",
+  "meta": "",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "1280x800-p1-full-ui": {
+  "vw": 1280,
+  "vh": 800,
+  "sw": 1280,
+  "pages": [
+   {
+    "l": 777,
+    "r": 1143,
+    "t": 80,
+    "b": 663,
+    "inX": true,
+    "contentInBox": true
+   },
+   {
+    "l": 137,
+    "r": 503,
+    "t": 80,
+    "b": 663,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 1280
+  },
+  "bot": {
+   "op": 1,
+   "t": 701,
+   "b": 800,
+   "l": 0,
+   "r": 1280
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الفاتحة",
+  "meta": "الجزء ١ · الحزب ١ · صفحة ١",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "1280x800-p1-full-quiet": {
+  "vw": 1280,
+  "vh": 800,
+  "sw": 1280,
+  "pages": [
+   {
+    "l": 777,
+    "r": 1143,
+    "t": 80,
+    "b": 663,
+    "inX": true,
+    "contentInBox": true
+   },
+   {
+    "l": 137,
+    "r": 503,
+    "t": 80,
+    "b": 663,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 1280
+  },
+  "bot": {
+   "op": 1,
+   "t": 701,
+   "b": 800,
+   "l": 0,
+   "r": 1280
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الفاتحة",
+  "meta": "الجزء ١ · الحزب ١ · صفحة ١",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "1280x800-p1-exit": {
+  "focus": false,
+  "scrollW": 1280,
+  "vw": 1280
+ },
+ "1280x800-p77-normal": {
+  "vw": 1280,
+  "vh": 800,
+  "sw": 1280,
+  "pages": [
+   {
+    "l": 656,
+    "r": 1072,
+    "t": 256,
+    "b": 919,
+    "inX": true,
+    "contentInBox": true
+   },
+   {
+    "l": 208,
+    "r": 624,
+    "t": 256,
+    "b": 919,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": null,
+  "sheet": null,
+  "ui": false,
+  "title": "",
+  "meta": "",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "1280x800-p77-full-ui": {
+  "vw": 1280,
+  "vh": 800,
+  "sw": 1280,
+  "pages": [
+   {
+    "l": 777,
+    "r": 1143,
+    "t": 80,
+    "b": 663,
+    "inX": true,
+    "contentInBox": true
+   },
+   {
+    "l": 137,
+    "r": 503,
+    "t": 80,
+    "b": 663,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 1280
+  },
+  "bot": {
+   "op": 1,
+   "t": 701,
+   "b": 800,
+   "l": 0,
+   "r": 1280
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "1280x800-p77-full-quiet": {
+  "vw": 1280,
+  "vh": 800,
+  "sw": 1280,
+  "pages": [
+   {
+    "l": 777,
+    "r": 1143,
+    "t": 80,
+    "b": 663,
+    "inX": true,
+    "contentInBox": true
+   },
+   {
+    "l": 137,
+    "r": 503,
+    "t": 80,
+    "b": 663,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 1280
+  },
+  "bot": {
+   "op": 1,
+   "t": 701,
+   "b": 800,
+   "l": 0,
+   "r": 1280
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "1280x800-p77-bar": {
+  "vw": 1280,
+  "vh": 800,
+  "sw": 1280,
+  "pages": [
+   {
+    "l": 791,
+    "r": 1129,
+    "t": 80,
+    "b": 618,
+    "inX": true,
+    "contentInBox": true
+   },
+   {
+    "l": 151,
+    "r": 489,
+    "t": 80,
+    "b": 618,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 1280
+  },
+  "bot": {
+   "op": 1,
+   "t": 653,
+   "b": 800,
+   "l": 0,
+   "r": 1280
+  },
+  "bar": {
+   "op": 1,
+   "t": 546,
+   "b": 645,
+   "l": 360,
+   "r": 920
+  },
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "1280x800-p77-tafsir": {
+  "vw": 1280,
+  "vh": 800,
+  "sw": 1280,
+  "pages": [
+   {
+    "l": 791,
+    "r": 1129,
+    "t": 80,
+    "b": 618,
+    "inX": true,
+    "contentInBox": true
+   },
+   {
+    "l": 151,
+    "r": 489,
+    "t": 80,
+    "b": 618,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 1280
+  },
+  "bot": {
+   "op": 1,
+   "t": 653,
+   "b": 800,
+   "l": 0,
+   "r": 1280
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": {
+   "t": 436,
+   "b": 800,
+   "pos": "fixed",
+   "ref": "سورة النساء · الآية ٣",
+   "refTop": 437,
+   "closeVisible": true,
+   "mode": "tafsir"
+  }
+ },
+ "1280x800-p77-tafsir-text": {
+  "start": "وإن خفتم ألا تعدلوا في يتامى النساء اللا",
+  "lit": [
+   "4:3"
+  ]
+ },
+ "1280x800-p77-ribbon": {
+  "sheet": true,
+  "stored": "[{\"k\":\"stop\",\"stop\":1,\"s\":4,\"a\":3,\"slug\":\"an-nisa\",\"name\":\"النساء\",\"t\":1798620033287}]"
+ },
+ "1280x800-p77-tap-ui": true,
+ "1280x800-p77-index": {
+  "vw": 1280,
+  "vh": 800,
+  "sw": 1280,
+  "pages": [
+   {
+    "l": 791,
+    "r": 1129,
+    "t": 80,
+    "b": 618,
+    "inX": true,
+    "contentInBox": true
+   },
+   {
+    "l": 151,
+    "r": 489,
+    "t": 80,
+    "b": 618,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 1280
+  },
+  "bot": {
+   "op": 1,
+   "t": 653,
+   "b": 800,
+   "l": 0,
+   "r": 1280
+  },
+  "bar": null,
+  "sheet": {
+   "op": 1,
+   "t": 192,
+   "b": 800,
+   "l": 320,
+   "r": 960
+  },
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "1280x800-p77-after-index": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+ "1280x800-p77-exit": {
+  "focus": false,
+  "scrollW": 1280,
+  "vw": 1280
+ },
+ "1280x800-p604-normal": {
+  "vw": 1280,
+  "vh": 800,
+  "sw": 1280,
+  "pages": [
+   {
+    "l": 656,
+    "r": 1072,
+    "t": 256,
+    "b": 919,
+    "inX": true,
+    "contentInBox": true
+   },
+   {
+    "l": 208,
+    "r": 624,
+    "t": 256,
+    "b": 919,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": null,
+  "bot": null,
+  "bar": null,
+  "sheet": null,
+  "ui": false,
+  "title": "",
+  "meta": "",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "1280x800-p604-full-ui": {
+  "vw": 1280,
+  "vh": 800,
+  "sw": 1280,
+  "pages": [
+   {
+    "l": 777,
+    "r": 1143,
+    "t": 80,
+    "b": 663,
+    "inX": true,
+    "contentInBox": true
+   },
+   {
+    "l": 137,
+    "r": 503,
+    "t": 80,
+    "b": 663,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 1280
+  },
+  "bot": {
+   "op": 1,
+   "t": 701,
+   "b": 800,
+   "l": 0,
+   "r": 1280
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الكافرون",
+  "meta": "الجزء ٣٠ · الحزب ٦٠ · صفحة ٦٠٣",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "1280x800-p604-full-quiet": {
+  "vw": 1280,
+  "vh": 800,
+  "sw": 1280,
+  "pages": [
+   {
+    "l": 777,
+    "r": 1143,
+    "t": 80,
+    "b": 663,
+    "inX": true,
+    "contentInBox": true
+   },
+   {
+    "l": 137,
+    "r": 503,
+    "t": 80,
+    "b": 663,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 1280
+  },
+  "bot": {
+   "op": 1,
+   "t": 701,
+   "b": 800,
+   "l": 0,
+   "r": 1280
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة الكافرون",
+  "meta": "الجزء ٣٠ · الحزب ٦٠ · صفحة ٦٠٣",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "1280x800-p604-exit": {
+  "focus": false,
+  "scrollW": 1280,
+  "vw": 1280
+ },
+ "theme-dark": {
+  "vw": 390,
+  "vh": 664,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 53,
+    "r": 337,
+    "t": 80,
+    "b": 533,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 390
+  },
+  "bot": {
+   "op": 1,
+   "t": 565,
+   "b": 664,
+   "l": 0,
+   "r": 390
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "theme-tahajjud": {
+  "vw": 390,
+  "vh": 664,
+  "sw": 390,
+  "pages": [
+   {
+    "l": 53,
+    "r": 337,
+    "t": 80,
+    "b": 533,
+    "inX": true,
+    "contentInBox": true
+   }
+  ],
+  "top": {
+   "op": 1,
+   "t": 0,
+   "b": 53,
+   "l": 0,
+   "r": 390
+  },
+  "bot": {
+   "op": 1,
+   "t": 565,
+   "b": 664,
+   "l": 0,
+   "r": 390
+  },
+  "bar": null,
+  "sheet": null,
+  "ui": true,
+  "title": "سورة النساء",
+  "meta": "الجزء ٤ · الحزب ٨ · صفحة ٧٧",
+  "barCut": [],
+  "toolCut": [],
+  "tafsir": null
+ },
+ "photo-no-rec": "/reciters/photos/mishary-rashid-alafasy.webp",
+ "_bad": []
+}
