@@ -259,8 +259,12 @@ def render_adhkar_texts(content: dict, slug: str) -> str:
                       f'<a href="{href}">سورة {esc(sr["name"])} • الآية {ar_num(n)}</a>')
         out.append(
             f'<section class="box" id="dhikr-{i}"><h2>{h2}</h2>' + (f'<p class="count">{count}</p>' if count else '') +
-            f'<p class="dhikr">{esc(t["text_ar"])}</p>'
-            f'<p class="muted">المصدر: {esc(t["reference_ar"].translate(AR_DIGITS))}</p></section>')
+            f'<p class="dhikr">{esc(t["text_ar"])}</p>' + (
+                # Row 149 (Dec 30): pages added for scholar review keep the reference behind a small tap
+                f'<details class="dhikr-src"><summary>المصدر</summary><p class="muted">المصدر: '
+                f'{esc(t["reference_ar"].translate(AR_DIGITS))}</p></details></section>'
+                if cat.get("held_for_review") else
+                f'<p class="muted">المصدر: {esc(t["reference_ar"].translate(AR_DIGITS))}</p></section>'))
     if cat.get("source_kind") == "quran":
         out.append(
             '<p class="muted">الآيات كاملة بالنص العثماني برواية حفص عن عاصم، مصدرها '
@@ -1281,7 +1285,8 @@ def stamp_lastmod(data: dict, en: list, outputs: dict, write: bool) -> None:
 
 def render_sitemap(data: dict, en: list[dict] = ()) -> str:
     entries = [(data["home_sitemap"], SITE + "/")]
-    entries += [(p["sitemap"], SITE + "/" + p["path"] + "/") for p in list(data["pages"]) + list(en)]
+    # Pages held for a scholar's review (row 148) stay out until they are released.
+    entries += [(p["sitemap"], SITE + "/" + p["path"] + "/") for p in list(data["pages"]) + list(en) if not p.get("held")]
     # Arabic and English twins list each other (and x-default = Arabic), the
     # same pairs as the hreflang links in each page's head.
     pairs = {}
@@ -1439,6 +1444,13 @@ def validate(data: dict, registries: dict) -> list[str]:
     for a in registries["adhkar"]:
         if f"adhkar/{a['slug']}" not in pages:
             errors.append(f"adhkar {a['slug']}: page missing")
+    held = {a["slug"] for a in registries["adhkar"]}
+    for p in data["pages"]:
+        if p.get("held"):
+            if "noindex" not in p["robots"]:
+                errors.append(f"{p['path']}: held for review but indexable")
+            if p["path"].removeprefix("adhkar/") in held:
+                errors.append(f"{p['path']}: held for review but listed in the adhkar registry")
     for c in registries["prayer_cities"]:
         if f"prayer-times/{c['slug']}" not in pages:
             errors.append(f"prayer {c['slug']}: page missing")

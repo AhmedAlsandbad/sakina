@@ -19,6 +19,18 @@
 "d": "2026-12-27",
 "h": "01f504dddfa419cb"
 },
+"adhkar/after-prayer-more": {
+"d": "2026-12-30",
+"h": "e36e8293c11000cf"
+},
+"adhkar/after-sin": {
+"d": "2026-12-30",
+"h": "bba42e019c584234"
+},
+"adhkar/after-witr": {
+"d": "2026-12-30",
+"h": "60ff06ce0423f636"
+},
 "adhkar/anger": {
 "d": "2026-12-27",
 "h": "b0764305d1ddad1a"
@@ -27,9 +39,25 @@
 "d": "2026-12-27",
 "h": "5be976ade276f00c"
 },
+"adhkar/before-intimacy": {
+"d": "2026-12-30",
+"h": "2af2097f85c5d491"
+},
+"adhkar/between-two-sujud": {
+"d": "2026-12-30",
+"h": "843a7464eafe6a34"
+},
+"adhkar/burial": {
+"d": "2026-12-30",
+"h": "2fe013db504dbad4"
+},
 "adhkar/calamity": {
 "d": "2026-12-29",
 "h": "4b8277ed4f724db1"
+},
+"adhkar/clear-weather": {
+"d": "2026-12-30",
+"h": "7ac5e64b3d5c2105"
 },
 "adhkar/clothes": {
 "d": "2026-12-29",
@@ -39,6 +67,10 @@
 "d": "2026-12-29",
 "h": "5d0ee122368a0cda"
 },
+"adhkar/dajjal": {
+"d": "2026-12-30",
+"h": "e20f34f82a1acb8a"
+},
 "adhkar/debt": {
 "d": "2026-12-27",
 "h": "5a9f3a731955c75e"
@@ -46,6 +78,10 @@
 "adhkar/distress": {
 "d": "2026-12-29",
 "h": "949260dcd47ae492"
+},
+"adhkar/dogs-barking": {
+"d": "2026-12-30",
+"h": "865d2168ef533a8b"
 },
 "adhkar/dreams": {
 "d": "2026-12-27",
@@ -87,6 +123,10 @@
 "d": "2026-12-27",
 "h": "7820184030aba9dc"
 },
+"adhkar/dua-in-ruku": {
+"d": "2026-12-30",
+"h": "6d2a2068a3c3a67c"
+},
 "adhkar/dua-in-sujud": {
 "d": "2026-12-27",
 "h": "26038550ea205370"
@@ -107,9 +147,41 @@
 "d": "2026-12-27",
 "h": "24e42c41a85424cc"
 },
+"adhkar/evening-more": {
+"d": "2026-12-30",
+"h": "5e2247ce9a83fec9"
+},
+"adhkar/fasting-manners": {
+"d": "2026-12-30",
+"h": "6816f5b33c7edd64"
+},
+"adhkar/fear-of-enemy": {
+"d": "2026-12-30",
+"h": "1e29b9b552ee6dd5"
+},
 "adhkar/food": {
 "d": "2026-12-27",
 "h": "07dabd4ab67f6e2f"
+},
+"adhkar/general-manners": {
+"d": "2026-12-30",
+"h": "4af8306a534a235e"
+},
+"adhkar/good-news": {
+"d": "2026-12-30",
+"h": "3afa9640a69de879"
+},
+"adhkar/greetings": {
+"d": "2026-12-30",
+"h": "0e138a704616bc43"
+},
+"adhkar/guest-and-drink": {
+"d": "2026-12-30",
+"h": "f193b30612b96c0a"
+},
+"adhkar/hajj-takbir": {
+"d": "2026-12-30",
+"h": "c871ec3cde3cb47c"
 },
 "adhkar/hajj-umrah-duas": {
 "d": "2026-12-27",
@@ -135,6 +207,10 @@
 "d": "2026-12-27",
 "h": "0f6f9dd93e7ac720"
 },
+"adhkar/morning-more": {
+"d": "2026-12-30",
+"h": "83af8b4bd2400c98"
+},
 "adhkar/mosque": {
 "d": "2026-12-27",
 "h": "270cab5ab82b49e9"
@@ -143,9 +219,25 @@
 "d": "2026-12-29",
 "h": "f4de5b0e21cbb835"
 },
+"adhkar/night-fear": {
+"d": "2026-12-30",
+"h": "92b211768258990c"
+},
+"adhkar/omens-evil-eye": {
+"d": "2026-12-30",
+"h": "5b6c59c8bf79147f"
+},
 "adhkar/opening-dua": {
 "d": "2026-12-27",
 "h": "f70b4e155ca0443c"
+},
+"adhkar/praise-and-insult": {
+"d": "2026-12-30",
+"h": "5db827c32ecdf309"
+},
+"adhkar/prophet-tasbih": {
+"d": "2026-12-30",
+"h": "c5b748d2e6e701ed"
 },
 "adhkar/qunut-witr": {
 "d": "2026-12-27",
@@ -163,13 +255,41 @@
 "d": "2026-12-27",
 "h": "23d561bfa7e068b9"
 },
+"adhkar/seeing-afflicted": {
+"d": "2026-12-30",
+"h": "fa198ea3878fde81"
+},
+"adhkar/sick-and-dying": {
+"d": "2026-12-30",
+"h": "1b7913ac919b38a9"
+},
+"adhkar/slaughter": {
+"d": "2026-12-30",
+"h": "203d79ccac02ebe4"
+},
 "adhkar/sleep": {
 "d": "2026-12-27",
 "h": "a2700cb140f48b87"
 },
+"adhkar/sleep-more": {
+"d": "2026-12-30",
+"h": "995109c92e2a9f2f"
+},
 "adhkar/sneezing": {
 "d": "2026-12-29",
 "h": "af9d8d3e56190534"
+},
+"adhkar/sujud-tilawa": {
+"d": "2026-12-30",
+"h": "ee328da0b79f20e1"
+},
+"adhkar/tashahhud": {
+"d": "2026-12-30",
+"h": "cdbec875a2ae31dc"
+},
+"adhkar/thanking-people": {
+"d": "2026-12-30",
+"h": "6e2d24ad9840e87c"
 },
 "adhkar/toilet": {
 "d": "2026-12-29",
@@ -178,6 +298,10 @@
 "adhkar/travel": {
 "d": "2026-12-27",
 "h": "873c1f0e73c2e035"
+},
+"adhkar/travel-more": {
+"d": "2026-12-30",
+"h": "36ac6c0252d4c0a0"
 },
 "adhkar/virtues-of-tasbih": {
 "d": "2026-12-27",
@@ -194,6 +318,10 @@
 "adhkar/waking-up": {
 "d": "2026-12-29",
 "h": "d7947b36802e4501"
+},
+"adhkar/waswasa": {
+"d": "2026-12-30",
+"h": "64a02378c070e925"
 },
 "adhkar/wind-thunder": {
 "d": "2026-12-29",
