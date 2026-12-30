@@ -5581,3 +5581,4 @@ html:not([data-motion="reduce"]) #v-adhkar .dhikr-cell.ad-in .dhikr>p{-webkit-ma
 html:not([lang="en"]) body .scene #scNextTx .in,html:not([lang="en"]) body .scene #scNextTx .left{font-family:"Aref Ruqaa",var(--f-body)!important;font-weight:700!important;font-size:clamp(1.1875rem,5.4vw,1.375rem)!important;line-height:1.15;letter-spacing:0;font-variant-numeric:normal}
 html:not([lang="en"]) body .scene #scNextTx .in{color:rgba(255,248,236,.86)!important}
 html:not([lang="en"]) body .scene #scNextTx .left{color:#fff8ec}
+html:root.wr-adhkar body #v-adhkar #adhContent{margin-top:16px}
