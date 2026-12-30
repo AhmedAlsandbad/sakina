@@ -344,7 +344,7 @@
 
   /* Search by reference (Dec 30, review report): «2:255», «البقرة 255», «صفحة 300», «جزء 15» (and page 300, juz 15)
      go straight to that place. The juz start pages are the weekly wird's own (wird.js JUZ_PAGE). */
-  var JUZ_PAGE = [1, 22, 42, 63, 82, 102, 122, 142, 162, 182, 202, 222, 242, 262, 282, 302, 322, 342, 362, 382, 402, 422, 442, 462, 482, 503, 522, 542, 562, 582];
+  var JUZ_PAGE = [1, 22, 42, 62, 82, 102, 121, 142, 162, 182, 201, 222, 242, 262, 282, 302, 322, 342, 362, 382, 402, 422, 442, 462, 482, 502, 522, 542, 562, 582];
   var refNorm = function (t) { return String(t || "").replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(/[\u064B-\u065F\u0670\u0640]/g, "")
     .replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[،,؛:：\/\-]+/g, ":").replace(/\s*:\s*/g, ":").replace(/\s+/g, " ").trim().toLowerCase(); };
   function parseRef(q, aliases, data) {

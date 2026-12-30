@@ -356,7 +356,7 @@
 
   if (/^\/ramadan\/?$/.test(location.pathname) && document.getElementById("ramadanApp")) {
     const s = document.createElement("script");
-    s.src = "/ramadan.js?v=0ab458b6";
+    s.src = "/ramadan.js?v=ed1d1462";
     s.defer = true;
     document.head.appendChild(s);
     const c = document.createElement("script");

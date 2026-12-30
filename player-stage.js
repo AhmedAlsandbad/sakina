@@ -908,7 +908,7 @@
     if (!mushafLoading) {
       mushafLoading = new Promise(function (resolve, reject) {
         var s = document.createElement("script");
-        s.src = "/mushaf-data.js?v=60f2622b";
+        s.src = "/mushaf-data.js?v=471a7a15";
         s.onload = resolve;
         s.onerror = function () { mushafLoading = null; reject(new Error("mushaf-data")); };
         document.head.appendChild(s);
