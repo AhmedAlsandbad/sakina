@@ -5413,3 +5413,9 @@ html #tuner>.tuner-static{position:absolute;inset:6px 4px;border-radius:8px;poin
 .hs-panel .hs-field input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
 .hs-panel .hs-x svg{display:block;width:18px;height:18px;position:static;margin:0;transform:none;color:inherit}
 .hs-panel .hs-res{max-height:calc(100dvh - 230px)}
+/* row 111 (Dec 30): the end of every page kept 48 px between «أبلغ عن خطأ» and the footer and 48 above the credit;
+   one 24 px step instead, so the last section, the report link and the footer read as one close group. */
+html body .report-mistake{margin:24px auto 0}
+html body>footer,html body footer.mo-rise{margin-top:24px}
+html body footer .wrap{padding-top:24px}
+html body footer .credit{margin-top:8px;padding-top:16px}
