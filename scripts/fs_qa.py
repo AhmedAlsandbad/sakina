@@ -22,7 +22,9 @@ with sync_playwright() as p:
         res[name + "-ui"] = pg.evaluate(M); pg.screenshot(path=f"{out}/fs-{name}-ui.png")
         pg.wait_for_timeout(5500); res[name + "-quiet"] = pg.evaluate(M); pg.screenshot(path=f"{out}/fs-{name}-quiet.png")
         pg.evaluate("() => document.getElementById('qReading').dispatchEvent(new MouseEvent('click', { bubbles: true }))"); pg.wait_for_timeout(700)
-        res[name + "-tap"] = pg.evaluate(M)
+        res[name + "-tap"] = pg.evaluate(M); pg.screenshot(path=f"{out}/fs-{name}-tap.png")
+        pg.evaluate("() => document.getElementById('qReading').dispatchEvent(new MouseEvent('click', { bubbles: true }))"); pg.wait_for_timeout(700)
+        res[name + "-tap2"] = pg.evaluate(M)
         if name == "chrome-ios":
             pg.evaluate("() => { const b = document.querySelector('#mxBot [data-mx=\"listen\"]'); if (b) b.click(); }"); pg.wait_for_timeout(3000)
             res[name + "-playing"] = pg.evaluate(M); pg.screenshot(path=f"{out}/fs-{name}-playing.png")
