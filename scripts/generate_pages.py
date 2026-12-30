@@ -95,6 +95,10 @@ FONTS_BLOCK_RE = re.compile(
     r'|<style id="sakina-fonts">.*?</style>', re.S)
 
 
+# Pages with their own picture behind them (scenery.js), and the picture's name there
+SCENERY = {"reciters": "reciters", "ramadan": "ramadan", "weekly-wird": "khatma", "memorization-quiz": "quiz"}
+
+
 def fonts_inline() -> str:
     css = (ROOT / "fonts.css").read_text(encoding="utf-8")
     css = re.sub(r"/\*.*?\*/", "", css, flags=re.S).strip()
@@ -1018,7 +1022,9 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
     head = [
         "<!doctype html>",
         ('<html lang="en" dir="ltr"' if en else '<html lang="ar" dir="rtl"')
-        + (' class="rm-page">' if page["path"] in ("ramadan", "en/ramadan") else ">"),
+        + (f' class="{html_cls}">' if (html_cls := " ".join(filter(None, [
+            "rm-page" if page["path"] in ("ramadan", "en/ramadan") else "",
+            "wp-" + SCENERY[page["path"]] if page["path"] in SCENERY else ""]))) else ">"),
         "<head>",
         '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
@@ -1089,6 +1095,10 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
         ui_part2 = '<link rel="stylesheet" href="/ui-part2.css?v={{v:/ui-part2.css}}">\n'
     assets = fill(HEAD_ASSETS.replace("{preconnect}", preconnect).replace("{styles_extra}", styles_extra).replace("{ui_part2}", ui_part2).replace("{preloads}", preloads_for(page, en))).replace("{fonts}", fonts_inline()).replace("{lang_js}", LANG_JS)
     extra = "".join(fill(line) + "\n" for line in page["head_extra"])
+    if page["path"] in SCENERY:
+        # the picture is the first thing on these pages, so its styles come with the page (6KB) and its drawing with the parse
+        extra += fill('<link rel="stylesheet" href="/scenery.css?v={{v:/scenery.css}}">\n'
+                      f'<script src="/scenery.js?v={{{{v:/scenery.js}}}}" data-page="{SCENERY[page["path"]]}" defer></script>\n')
     header = add_switch(mark_current(fill(shell["headers"][page["shell"]["header"]]), page["path"]), switch)
     footer = fill(shell["footers"][page["shell"]["footer"]])
     dock_html = shell["dock_en"] if en else shell["dock"]

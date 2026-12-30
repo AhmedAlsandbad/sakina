@@ -154,3 +154,5 @@ html:root.wp-home body #hero :is(.radio-volume-panel,#retryBtn){grid-column:1/-1
 @media(max-width:430px){html:root.wp-home body #onAir{flex-wrap:wrap}html:root.wp-home body #onAir .oa-copy{flex:1 1 0;min-width:0}html:root.wp-home body #onAir .oa-go{flex:1 0 100%;order:9}}
 /* the arch has its own quiet arrival (the text), so the card itself is simply there */
 html:root.wp-home body #v-radio>#ayahDay{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+/* four lines of introduction stay above the string of lanterns; the header's own link stays readable on the evening sky */
+@media(max-width:899px){:root.wp-ramadan main.seo .seo-head{min-height:386px}}:root:is(.wp-ramadan,.wp-khatma,.wp-quiz):not(.wscr) header.top a.chip{color:#f6dca4!important;border-color:rgba(246,220,164,.5)!important}
