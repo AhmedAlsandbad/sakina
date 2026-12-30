@@ -142,11 +142,11 @@
   }
 
   function cardText(doneCount, pct) {
-    var url = "sakinaquran.net" + (EN ? "/en/weekly-wird/" : "/weekly-wird/");
+    var url = "sakinaquran.net" + (EN ? "/AhmedAlsandbad/sakina/preview-dec29-adhkar/en/weekly-wird/" : "/AhmedAlsandbad/sakina/preview-dec29-adhkar/weekly-wird/");
     return T.cardText(doneCount, pct) + " — https://" + url;
   }
   function cardOpts(doneCount, pct, todayP) {
-    var url = "sakinaquran.net" + (EN ? "/en/weekly-wird/" : "/weekly-wird/");
+    var url = "sakinaquran.net" + (EN ? "/AhmedAlsandbad/sakina/preview-dec29-adhkar/en/weekly-wird/" : "/AhmedAlsandbad/sakina/preview-dec29-adhkar/weekly-wird/");
     var portion = todayP.surah ? (EN ? todayP.surah[2] : todayP.surah[1])
       : T.pages + " " + todayP.from + "–" + todayP.to;
     return {
@@ -166,7 +166,7 @@
   function reminderHtml() {
     return '<div class="quiz-actions"><button type="button" class="quiz-repeat" id="wirdReminder">' +
       T.reminder + '</button><a class="quiz-repeat quiz-wa" href="' +
-      (EN ? "/en/progress/" : "/progress/") + '">' + T.progress + "</a></div>";
+      (EN ? "/AhmedAlsandbad/sakina/preview-dec29-adhkar/en/progress/" : "/AhmedAlsandbad/sakina/preview-dec29-adhkar/progress/") + '">' + T.progress + "</a></div>";
   }
   function bindReminder() {
     var b = document.getElementById("wirdReminder");
@@ -175,7 +175,7 @@
       if (window.SakinaReminders && window.SakinaReminders.showSettings) {
         window.SakinaReminders.showSettings();
       } else {
-        location.href = (EN ? "/en/" : "/") + "?reminders=1";
+        location.href = (EN ? "/AhmedAlsandbad/sakina/preview-dec29-adhkar/en/" : "/") + "?reminders=1";
       }
     });
   }
@@ -214,9 +214,9 @@
 
   function portionHtml(p) {
     if (p.surah) {
-      var href = (EN ? "/en/surahs/" : "/surahs/") + p.surah[0] + "/";
+      var href = (EN ? "/AhmedAlsandbad/sakina/preview-dec29-adhkar/en/surahs/" : "/AhmedAlsandbad/sakina/preview-dec29-adhkar/surahs/") + p.surah[0] + "/";
       if (p.surah[0] === "al-ikhlas") {
-        var base = EN ? "/en/surahs/" : "/surahs/";
+        var base = EN ? "/AhmedAlsandbad/sakina/preview-dec29-adhkar/en/surahs/" : "/AhmedAlsandbad/sakina/preview-dec29-adhkar/surahs/";
         return "<strong>" + esc(EN ? p.surah[2] : p.surah[1]) + "</strong> · " +
           [["al-ikhlas", "الإخلاص", "Al-Ikhlas"], ["al-falaq", "الفلق", "Al-Falaq"], ["an-nas", "الناس", "An-Nas"]]
             .map(function (x) { return '<a href="' + base + x[0] + '/">' + esc(EN ? x[2] : x[1]) + "</a>"; }).join(" · ");
@@ -225,7 +225,7 @@
         href + '">' + T.readSurah + "</a>";
     }
     return "<strong>" + T.pages + " " + num(p.from) + "–" + num(p.to) + '</strong> · <a href="' +
-      (EN ? "/en/mushaf/" : "/mushaf/") + "?page=" + p.from + '">' + T.open + "</a>";
+      (EN ? "/AhmedAlsandbad/sakina/preview-dec29-adhkar/en/mushaf/" : "/AhmedAlsandbad/sakina/preview-dec29-adhkar/mushaf/") + "?page=" + p.from + '">' + T.open + "</a>";
   }
 
   function renderWeek() {

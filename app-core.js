@@ -163,7 +163,7 @@ async function getJSON(url, cacheKey, maxAgeH) {
 const monogram = name => (name.replace(/^(ال)/, "").trim()[0] || "");
 /* A real face when we have a verified photo, otherwise nothing: the single-letter circles read
    as a template (Dec 23, «مفيش فيه روح»). */
-const recFace = id => (id && REC_PHOTOS[id]) ? `<span class="medal av av-photo"><img src="/reciters/photos/${REC_PHOTOS[id]}.webp" alt="" loading="lazy" decoding="async" width="44" height="44"></span>` : "";
+const recFace = id => (id && REC_PHOTOS[id]) ? `<span class="medal av av-photo"><img src="/AhmedAlsandbad/sakina/preview-dec29-adhkar/reciters/photos/${REC_PHOTOS[id]}.webp" alt="" loading="lazy" decoding="async" width="44" height="44"></span>` : "";
 const avatarHue = id => [152, 168, 38, 196, 130, 24, 180, 46][Math.abs(+id || 0) % 8];
 const CHECK_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="اكتمل"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 const IC = {
@@ -299,14 +299,14 @@ function setMeta(it) {
      the titles change so their observers see the new photo. REC_PHOTOS is declared further
      down; a deep link that plays during start-up must not trip on it. */
   let photo = "";
-  try { const slug = it.rec != null && REC_PHOTOS[it.rec]; if (slug) photo = "/reciters/photos/" + slug + ".webp"; } catch (e) {}
+  try { const slug = it.rec != null && REC_PHOTOS[it.rec]; if (slug) photo = "/AhmedAlsandbad/sakina/preview-dec29-adhkar/reciters/photos/" + slug + ".webp"; } catch (e) {}
   /* Row 34 (Dec 26): items made without a reciter id (adhkar by العفاسي, the sleep wird, Friday's الكهف, a queue saved
      before ids were kept) still get the reciter's photo, found by the reciter's name. */
   if (!photo && it.sub) try {
     const t = tight(it.sub), r = RECITERS.find(x => tight(x.name) === t);
     if (!PHOTO_BY_NAME) PHOTO_BY_NAME = Object.fromEntries(PHOTO_BY_NAME_LIST.map(([n, f]) => [tight(n), f]));
     const slug = (r && REC_PHOTOS[r.id]) || PHOTO_BY_NAME[t];
-    if (slug) photo = "/reciters/photos/" + slug + ".webp";
+    if (slug) photo = "/AhmedAlsandbad/sakina/preview-dec29-adhkar/reciters/photos/" + slug + ".webp";
   } catch (e) {}
   const sh = $("#sheet"); if (photo) sh.dataset.photo = photo; else delete sh.dataset.photo;
   $("#capTitle").textContent = it.title;
@@ -1195,12 +1195,12 @@ const loadPlayerText = () => {
   if (!playerTextLoading) {
     if (!document.querySelector('link[data-sakina-player-text]')) {
       const l = document.createElement("link");
-      l.rel = "stylesheet"; l.href = "/player-text.css?v=d91190e4"; l.dataset.sakinaPlayerText = "1";
+      l.rel = "stylesheet"; l.href = "/AhmedAlsandbad/sakina/preview-dec29-adhkar/player-text.css?v=d91190e4"; l.dataset.sakinaPlayerText = "1";
       document.head.appendChild(l);
     }
     playerTextLoading = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-text.js?v=d49dc248"; s.dataset.sakinaPlayerText = "1";
+      s.src = "/AhmedAlsandbad/sakina/preview-dec29-adhkar/player-text.js?v=d49dc248"; s.dataset.sakinaPlayerText = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     }).catch(e => { playerTextLoading = null; throw e; });
@@ -1221,12 +1221,12 @@ $("#shStageBtn").onclick = () => {
   if (!playerStageLoading) {
     if (!document.querySelector('link[data-sakina-player-stage]')) {
       const l = document.createElement("link");
-      l.rel = "stylesheet"; l.href = "/player-stage.css?v=9ca5d6e5"; l.dataset.sakinaPlayerStage = "1";
+      l.rel = "stylesheet"; l.href = "/AhmedAlsandbad/sakina/preview-dec29-adhkar/player-stage.css?v=9ca5d6e5"; l.dataset.sakinaPlayerStage = "1";
       document.head.appendChild(l);
     }
     playerStageLoading = loadPlayerText().then(() => new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-stage.js?v=7a317ef5"; s.dataset.sakinaPlayerStage = "1";
+      s.src = "/AhmedAlsandbad/sakina/preview-dec29-adhkar/player-stage.js?v=7a317ef5"; s.dataset.sakinaPlayerStage = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     })).catch(() => { playerStageLoading = null; toast("تعذّر فتح وضع العرض"); });
@@ -1310,13 +1310,13 @@ function route() {
 }
 // The first view paints without the entry animation (it delayed LCP); later switches animate.
 window.addEventListener("hashchange", () => { document.documentElement.classList.add("views-ready"); route(); });
-/* SEO nav: header/footer links use real page URLs (/radio/, /quran/, …) so
+/* SEO nav: header/footer links use real page URLs (/AhmedAlsandbad/sakina/preview-dec29-adhkar/radio/, /AhmedAlsandbad/sakina/preview-dec29-adhkar/quran/, …) so
    Google can follow them, but a plain left-click stays inside the app (no
    reload, the player keeps playing). Modifier keys, middle-click and
    right-click still open the real page; links inside .brand-intro keep
    their own handler. */
 window.__sakinaRouterReady = true; /* inline guard in index.html stands down */
-const SECTION_URLS = { "/": "radio", "/radio/": "radio", "/quran/": "quran", "/ruqyah/": "ruqyah", "/adhkar/": "adhkar", "/prayer-times/": "prayer" };
+const SECTION_URLS = { "/": "radio", "/AhmedAlsandbad/sakina/preview-dec29-adhkar/radio/": "radio", "/AhmedAlsandbad/sakina/preview-dec29-adhkar/quran/": "quran", "/AhmedAlsandbad/sakina/preview-dec29-adhkar/ruqyah/": "ruqyah", "/AhmedAlsandbad/sakina/preview-dec29-adhkar/adhkar/": "adhkar", "/AhmedAlsandbad/sakina/preview-dec29-adhkar/prayer-times/": "prayer" };
 document.addEventListener("click", e => {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const link = e.target.closest("a"); if (!link) return;
@@ -1326,9 +1326,9 @@ document.addEventListener("click", e => {
   const hash = "#" + view;
   /* Dec 27 evening (his word): «الاذاعات لما ادوس عليها تفتح فوق الرئيسية مش تحت» —
      the five tabs (data-nav: bottom bar + desktop top bar) always open their
-     view from the TOP of the page, Radios included. Only non-tab /radio/
+     view from the TOP of the page, Radios included. Only non-tab /AhmedAlsandbad/sakina/preview-dec29-adhkar/radio/
      links in the page body/footer still take you down to the stations. */
-  const toStations = view === "radio" && link.getAttribute("href") === "/radio/" && !link.dataset.nav;
+  const toStations = view === "radio" && link.getAttribute("href") === "/AhmedAlsandbad/sakina/preview-dec29-adhkar/radio/" && !link.dataset.nav;
   if (!toStations) window.sakinaToStations = null; /* a tab tap cancels any pending stations scroll */
   const goStations = () => { const t = $("#stationsHeading"); if (!t) return; const top = t.getBoundingClientRect().top + scrollY - (($("header.top") || {}).offsetHeight || 64) - 8; window.scrollTo({ top: Math.max(0, top), behavior: scrollBehavior() }); };
   if (location.hash === hash) { if (toStations) goStations(); else window.scrollTo(0, 0); return; }
@@ -1602,7 +1602,7 @@ $(".discover-grid").addEventListener("click", e => {
   const type = b.dataset.discover;
   if (type === "stations") { showRadioSection("#stationsHeading"); return; }
   if (type === "reciters") { openReciterList("", false); return; }
-  if (type === "surahs") { location.href = "/surahs/"; return; }
+  if (type === "surahs") { location.href = "/AhmedAlsandbad/sakina/preview-dec29-adhkar/surahs/"; return; }
   if (type === "favorites") { const panel = $("#favoriteChoices"); panel.hidden = !panel.hidden; b.setAttribute("aria-expanded", String(!panel.hidden)); return; }
   radioFavOnly = type === "favorites"; $("#radFavOnly").setAttribute("aria-pressed", String(radioFavOnly));
   $("#radCategory").value = type === "reciters" || type === "surahs" ? type : "all";
@@ -1636,10 +1636,10 @@ $("#quickRadioSearch").addEventListener("keydown", e => {
 $(".brand-intro").addEventListener("click", e => {
   const link = e.target.closest("a"); if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const dest = link.getAttribute("href");
-  if (dest === "/quran/") { e.preventDefault(); location.hash = "#quran"; }
-  else if (dest === "/reciters/") { e.preventDefault(); openReciterList("", false); }
-  else if (dest === "/radio/") { e.preventDefault(); showRadioSection("#stationsHeading"); }
-  else if (dest === "/adhkar/") { e.preventDefault(); location.hash = "#adhkar"; }
+  if (dest === "/AhmedAlsandbad/sakina/preview-dec29-adhkar/quran/") { e.preventDefault(); location.hash = "#quran"; }
+  else if (dest === "/AhmedAlsandbad/sakina/preview-dec29-adhkar/reciters/") { e.preventDefault(); openReciterList("", false); }
+  else if (dest === "/AhmedAlsandbad/sakina/preview-dec29-adhkar/radio/") { e.preventDefault(); showRadioSection("#stationsHeading"); }
+  else if (dest === "/AhmedAlsandbad/sakina/preview-dec29-adhkar/adhkar/") { e.preventDefault(); location.hash = "#adhkar"; }
 });
 $("#radSearch").addEventListener("input", e => { $("#quickRadioSearch").value = e.target.value; });
 $("#radSearch").addEventListener("input", debounce(() => { radShown = 12; renderRadios(); }, 150));
@@ -1665,7 +1665,7 @@ $("#radList").onclick = e => { const mu = e.target.closest("[data-rad-mushaf]");
    QURAN
    ========================================================= */
 /* best-known reciters shown first, in this order (matched on name words).
-   Same order as the /reciters/ directory page, so the site reads as one. */
+   Same order as the /AhmedAlsandbad/sakina/preview-dec29-adhkar/reciters/ directory page, so the site reads as one. */
 const FAMOUS = [["العفاسي"], ["عبدالباسط"], ["المنشاوي"], ["الحصري"], ["السديس"], ["المعيقلي"], ["سعد", "الغامدي"], ["ياسر", "الدوسري"], ["الشريم"], ["الشاطري"], ["القطامي"],
   ["العجمي"], ["فارس", "عباد"], ["الطبلاوي"], ["مصطفي", "اسماعيل"], ["محمد", "رفعت"], ["البنا"], ["علي", "الحذيفي"], ["محمد", "ايوب"], ["علي", "جابر"], ["صلاح", "البدير"], ["ادريس", "ابكر"], ["محمد", "جبريل"], ["اسلام", "صبحي"], ["عبدالله", "الجهني"], ["رعد", "الكردي"], ["بندر", "بليله"], ["خالد", "الجليل"], ["عمر", "ضياء"], ["عبدالرحمن", "مسعد"], ["البلوشي"], ["محمد", "اللحيدان"], ["احمد", "نعينع"], ["عمر", "القزابري"], ["ياسين", "الجزائري"]]
   .map(a => a.map(w => w.replace(/[أإآ]/g, "ا").replace(/ى/g, "ي")));
@@ -1695,7 +1695,7 @@ const CUSTOM_RECITERS = [
   /* Added 2026-12-13 after sequential verification of all 114 files each
      (range request per surah, 114/114 audio) on archive.org. Rights caveat:
      third-party uploads with no license stated by the uploader — flagged
-     on /sources/; remove on any rights-holder request. */
+     on /AhmedAlsandbad/sakina/preview-dec29-adhkar/sources/; remove on any rights-holder request. */
   { id: -103, name: "الشحات محمد أنور", moshaf: [{ id: -1031, rewaya_id: 1, rw: "حفص عن عاصم", type: "مرتل",
     server: "https://archive.org/download/al-shahat-muhammad-anwar/",
     list: Array.from({ length: 114 }, (_, i) => i + 1) }] },
@@ -1708,12 +1708,12 @@ const CUSTOM_RECITERS = [
   /* Added 2026-12-16 at Mo's request. The archive.org item (third-party
      upload, no license stated) holds 20 Hafs files; only the 14 complete
      surahs are listed. 009/017/019/020/034/035 are partial excerpts and are
-     left out so a surah never stops midway. Flagged on /sources/. */
+     left out so a surah never stops midway. Flagged on /AhmedAlsandbad/sakina/preview-dec29-adhkar/sources/. */
   { id: -106, name: "محمد أحمد حسن", moshaf: [{ id: -1061, rewaya_id: 1, rw: "حفص عن عاصم", type: "تلاوات مختارة",
     server: "https://archive.org/download/muhammad-ahmad-hassan/",
     list: [1, 36, 47, 48, 49, 55, 56, 58, 67, 69, 75, 87, 89, 92] }] },
   /* Added 2026-12-16 at Mo's request (pioneers shelf). Both are third-party
-     archive.org uploads with no license stated; flagged on /sources/.
+     archive.org uploads with no license stated; flagged on /AhmedAlsandbad/sakina/preview-dec29-adhkar/sources/.
      Al-Ruzaiqi: all 114 files checked against each surah's length, full mushaf.
      Hassan: the item holds 113 files; 004/006/007/083 are short excerpts and
      070 is missing, so those five are left out. Most files carry a suffix
@@ -1733,7 +1733,7 @@ const CUSTOM_RECITERS = [
      «مختارة». Only files whose names state the surah and ayat are used.
      Al-Bahtimi and Shu'aisha: «التلاوات الإذاعية … الجزء الثالث» on
      archive.org, CC BY-NC-ND 4.0. Ghalwash: the «eza3a» radio collection,
-     no license stated. All flagged on /sources/. Ghalwash plays the archive's
+     no license stated. All flagged on /AhmedAlsandbad/sakina/preview-dec29-adhkar/sources/. Ghalwash plays the archive's
      _64kb.mp3 copies: two of the original 2008 uploads (Al-Baqarah, Al-Waqi'ah)
      do not decode in Chrome (audio check 2026-12-19). */
   { id: -109, name: "كامل يوسف البهتيمي", moshaf: [{ id: -1091, rewaya_id: 1, rw: "حفص عن عاصم", type: "تلاوات مختارة",
@@ -1757,7 +1757,7 @@ const CUSTOM_RECITERS = [
       47: "محمد 1-24 نسخة أخرى", 54: "القمر 1-40", 60: "الممتحنة 1-12 نسخة كاملة" }) }] },
   /* Added 2026-12-21 at Mo's request. archive.org item "hamza-moaz":
      114 files 001-114.mp3, Hafs murattal, third-party upload with no
-     license stated; flagged on /sources/, removed on any rights request. */
+     license stated; flagged on /AhmedAlsandbad/sakina/preview-dec29-adhkar/sources/, removed on any rights request. */
   { id: -112, name: "حمزة معاذ", moshaf: [{ id: -1121, rewaya_id: 1, rw: "حفص عن عاصم", type: "مرتل",
     server: "https://archive.org/download/hamza-moaz/",
     list: Array.from({ length: 114 }, (_, i) => i + 1) }] },
@@ -1766,7 +1766,7 @@ const CUSTOM_RECITERS = [
      Domain Mark by its uploader; some files are passages (002 = al-Baqarah
      94-105, 024 = short an-Nur passage), so the card says «مختارة».
      Muhammad al-Naqib (26 surahs) and Muhammad al-Ghazali (13): no license
-     stated; flagged on /sources/. */
+     stated; flagged on /AhmedAlsandbad/sakina/preview-dec29-adhkar/sources/. */
   { id: -113, name: "فاتح سفرجيك", moshaf: [{ id: -1131, rewaya_id: 1, rw: "حفص عن عاصم", type: "تلاوات مختارة",
     server: "https://archive.org/download/20240427_20240427_1544/",
     list: [2, 4, 18, 19, 24, 25, 29, 30, 32, 34, 35, 36, 38],
@@ -1783,7 +1783,7 @@ const CUSTOM_RECITERS = [
      Mushaf"), so the server is archive.org/download/ and each file carries its
      item (file names have two spaces after «سورة»). Mishari al-Baghli: 47 whole surahs from item
      055_20191aaaaaaaaaaaaaaaaaaaaaa125 (Tareeq al-Islam murattal). Both are
-     third-party uploads with no license stated; flagged on /sources/. */
+     third-party uploads with no license stated; flagged on /AhmedAlsandbad/sakina/preview-dec29-adhkar/sources/. */
   { id: -116, name: "سعيد الخطيب", moshaf: [{ id: -1161, rewaya_id: 1, rw: "حفص عن عاصم", type: "مرتل",
     server: "https://archive.org/download/",
     list: Array.from({ length: 114 }, (_, i) => i + 1),
@@ -1795,7 +1795,7 @@ const CUSTOM_RECITERS = [
   /* Added 2026-12-26 at his request, from QuranicAudio (section "Recitations", Hafs). Checked on CI:
      all 114 files exist for each, durations match a full mushaf (no excerpts), byte ranges and CORS work.
      Not in the mp3quran catalogue or this list (by Arabic/English name and server). QuranicAudio allows
-     free non-commercial use and names no license for streaming elsewhere; flagged on /sources/,
+     free non-commercial use and names no license for streaming elsewhere; flagged on /AhmedAlsandbad/sakina/preview-dec29-adhkar/sources/,
      removed on any rights-holder request. */
   { id: -118, name: "أحمد طاحون", moshaf: [{ id: -1181, rewaya_id: 1, rw: "حفص عن عاصم", type: "مرتل",
     server: "https://download.quranicaudio.com/quran/ahmad_tahoun/mp3/",
@@ -1818,7 +1818,7 @@ const CUSTOM_RECITERS = [
   /* Added 2026-12-26 at his request. archive.org item "ahmed-kasab" (third-party upload, no license
      stated): 114 files, every length in line with a full mushaf (no excerpts). Not in the mp3quran
      catalogue or this list. The item doesn't name the riwayah; his other uploads say Hafs features
-     (توسط المنفصل). Flagged on /sources/; removed on any rights-holder request. */
+     (توسط المنفصل). Flagged on /AhmedAlsandbad/sakina/preview-dec29-adhkar/sources/; removed on any rights-holder request. */
   { id: -124, name: "أحمد كاسب", moshaf: [{ id: -1241, rewaya_id: 1, rw: "حفص عن عاصم", type: "مرتل",
     server: "https://archive.org/download/ahmed-kasab/",
     list: Array.from({ length: 114 }, (_, i) => i + 1) }] },
@@ -1859,10 +1859,10 @@ let calmIds = new Set();let RECITERS = [], SUWAR = Object.fromEntries(SURAH_NAME
 const REC_PHOTOS = { 54: "abdulrahman-al-sudais", 31: "saud-al-shuraim", 102: "maher-al-muaiqly",
   92: "yasser-al-dosari", 86: "nasser-al-qatami", 74: "ali-al-hudhaifi", 62: "abdullah-al-juhani",
   217: "bandar-balila", 221: "raad-al-kurdi", 253: "islam-sobhi", 51: "abdulbasit-abdulsamad",
-  /* Dec 26 (his ask: the photos that exist, free licences only): Commons, credited on /sources/#reciter-photos. */
+  /* Dec 26 (his ask: the photos that exist, free licences only): Commons, credited on /AhmedAlsandbad/sakina/preview-dec29-adhkar/sources/#reciter-photos. */
   241: "muhammad-refaat", "-105": "hajjaj-al-hindawi", "-109": "kamel-yusuf-al-bahtimi", "-110": "ragheb-ghalwash", "-111": "abu-al-ainain-shuaisha" };
 /* Photos added 2026-12-19 (same rule: Wikimedia Commons, credited on
-   /sources/#reciter-photos), matched by the reciter's audio folder so no
+   /AhmedAlsandbad/sakina/preview-dec29-adhkar/sources/#reciter-photos), matched by the reciter's audio folder so no
    catalogue id has to be looked up. Filled into REC_PHOTOS when the
    catalogue loads. */
 const PHOTO_BY_FOLDER = { "mahmoud-husary": "mahmoud-khalil-al-husary", "muhammad-minshawi": "muhammad-siddiq-al-minshawi",
@@ -1878,7 +1878,7 @@ function photoFolder(server) {
   try { const seg = new URL(server).pathname.split("/").filter(Boolean); return seg[0] === "audio" ? seg[1] : seg[0]; } catch (e) { return ""; }
 }
 /* Photo cards use ONLY the verified Wikimedia Commons photos credited in
-   /sources/#reciter-photos. Everyone else gets the typographic card in the
+   /AhmedAlsandbad/sakina/preview-dec29-adhkar/sources/#reciter-photos. Everyone else gets the typographic card in the
    same frame, so the mix reads as one design, not missing images. */
 const SHELVES = [
   { key: "greats", rail: "#greatsRail", shelf: "#greatsShelf",
@@ -1898,7 +1898,7 @@ function shortName(n) {
 function recCard(r, sub) {
   const slug = REC_PHOTOS[r.id];
   const art = slug
-    ? `<span class="rec-art" data-photo="${slug}"><img src="/reciters/photos/${slug}.webp" alt="صورة القارئ ${esc(spName(r.name))}" width="320" height="400" loading="lazy" decoding="async"></span>`
+    ? `<span class="rec-art" data-photo="${slug}"><img src="/AhmedAlsandbad/sakina/preview-dec29-adhkar/reciters/photos/${slug}.webp" alt="صورة القارئ ${esc(spName(r.name))}" width="320" height="400" loading="lazy" decoding="async"></span>`
     : `<span class="rec-art typo" aria-hidden="true"><span class="typo-arch"></span><span class="typo-mono is-name is-full${r.name.length > 12 ? " is-long" : ""}">${esc(spName(r.name))}</span><span class="typo-rule"></span></span>`;
   /* Mo, Dec 21: the whole card plays (bigger target than the old small
      circle); a separate arrow opens the reciter's page. */
@@ -2164,7 +2164,7 @@ function renderRecs() {
       .filter(([n, name]) => norm(name).includes(q) || String(n) === q.replace(/[٠-٩]/g, d => AR.indexOf(d)))
       .slice(0, 8);
     if (hits.length) $("#recList").innerHTML = `<div class="group-h">السور</div><div class="rows">` +
-      hits.map(([n, name]) => `<a class="item" href="/surahs/${SURAH_SLUGS[n - 1]}/" aria-label="فتح سورة ${esc(name)}"><span class="medal">${ard(n)}</span><span class="t"><b>سورة ${esc(name)}</b><small>اقرأ واستمع في صفحة السورة</small></span>${IC.arrow}</a>`).join("") +
+      hits.map(([n, name]) => `<a class="item" href="/AhmedAlsandbad/sakina/preview-dec29-adhkar/surahs/${SURAH_SLUGS[n - 1]}/" aria-label="فتح سورة ${esc(name)}"><span class="medal">${ard(n)}</span><span class="t"><b>سورة ${esc(name)}</b><small>اقرأ واستمع في صفحة السورة</small></span>${IC.arrow}</a>`).join("") +
       `</div><div class="empty">تعذّر تحميل القرّاء. <button class="link-btn" id="recRetry">إعادة المحاولة</button></div>`;
     const rb = $("#recRetry"); if (rb) rb.onclick = () => { inited.quran = false; INIT.quran(); };
     return;
@@ -2202,7 +2202,7 @@ function renderRecs() {
   }
   const combo = q ? comboHits(q) : [];
   if (combo.length) html = `<div class="group-h">السورة بصوت القارئ</div><div class="rows">` + combo.map(c => `<button class="item" data-combo="${c.r.id}:${c.m.id}:${c.n}" aria-label="تشغيل سورة ${esc(SUWAR[c.n])} بصوت ${esc(c.r.name)}"><span class="medal">${ard(c.n)}</span><span class="t"><b>سورة ${esc(SUWAR[c.n])}</b><small>بصوت ${esc(c.r.name)}</small></span>${IC.arrow}</button>`).join("") + `</div>` + html;
-  if (fam.length) html += `<div class="group-h">الأشهر</div><div class="rec-rail" role="list">` + fam.map(r => `<button class="rail-item" role="listitem" data-rec="${r.id}" style="--h:${avatarHue(r.id)}">${REC_PHOTOS[r.id] ? `<span class="av av-photo"><img src="/reciters/photos/${REC_PHOTOS[r.id]}.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span>` : `<span class="av av-name${shortName(r.name).length > 6 ? " is-long" : ""}" aria-hidden="true">${esc(shortName(r.name))}</span>`}<b>${esc(spName(r.name))}</b></button>`).join("") + `</div><div class="group-h">كل القرّاء أبجديًا</div>`;
+  if (fam.length) html += `<div class="group-h">الأشهر</div><div class="rec-rail" role="list">` + fam.map(r => `<button class="rail-item" role="listitem" data-rec="${r.id}" style="--h:${avatarHue(r.id)}">${REC_PHOTOS[r.id] ? `<span class="av av-photo"><img src="/AhmedAlsandbad/sakina/preview-dec29-adhkar/reciters/photos/${REC_PHOTOS[r.id]}.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span>` : `<span class="av av-name${shortName(r.name).length > 6 ? " is-long" : ""}" aria-hidden="true">${esc(shortName(r.name))}</span>`}<b>${esc(spName(r.name))}</b></button>`).join("") + `</div><div class="group-h">كل القرّاء أبجديًا</div>`;
   const groups = [];
   shown.forEach(r => { const key = q ? "" : r.letter; if (!groups.length || groups[groups.length - 1].k !== key) groups.push({ k: key, rows: [] }); groups[groups.length - 1].rows.push(r); });
   html += groups.map(g => `<section class="rgroup">${g.k ? `<div class="letter">${esc(g.k)}</div>` : ""}<div class="rows">${g.rows.map(row).join("")}</div></section>`).join("");
@@ -2272,7 +2272,7 @@ function openReciter(id, moshafId, fromPop) {
   /* Same verified photo the player uses (REC_PHOTOS); letter monogram otherwise. */
   const av = $("#recAvatar"), avSlug = REC_PHOTOS[r.id];
   av.style.setProperty("--h", avatarHue(r.id)); av.classList.toggle("has-photo", !!avSlug);
-  if (avSlug) av.innerHTML = `<img src="/reciters/photos/${avSlug}.webp" alt="صورة القارئ ${esc(spName(r.name))}" width="96" height="96" decoding="async">`;
+  if (avSlug) av.innerHTML = `<img src="/AhmedAlsandbad/sakina/preview-dec29-adhkar/reciters/photos/${avSlug}.webp" alt="صورة القارئ ${esc(spName(r.name))}" width="96" height="96" decoding="async">`;
   else av.textContent = monogram(r.name);
   $("#recName").textContent = r.name;
   const fb = $("#followRec");
@@ -2485,7 +2485,7 @@ $$("#v-ruqyah .seg button").forEach(tb => tb.onclick = () => {
 
 /* quran font + size */
 let qFont = false;
-function loadQuranFont() { if (qFont) return; qFont = true; const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/fonts.css?v=18bd6d95"; document.head.appendChild(l); }
+function loadQuranFont() { if (qFont) return; qFont = true; const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/AhmedAlsandbad/sakina/preview-dec29-adhkar/fonts.css?v=18bd6d95"; document.head.appendChild(l); }
 let qs = store.get("qs", 1.7);
 const setQs = v => { qs = Math.min(2.6, Math.max(1.2, v)); document.documentElement.style.setProperty("--qs", qs); store.set("qs", qs); };
 setQs(qs);
@@ -2552,7 +2552,7 @@ function setPeriod(p) {
 let adhFavOnly = false;
 /* one favourites list for the app and the adhkar pages, Arabic and English (specialist review): the app keeps
    ids in sakina:adhFav, the pages keep "path#id" in sakina:adhkarFav; both are read and both are written */
-const ADH_PAGE = { m: "/adhkar/morning/", e: "/adhkar/evening/", sleep: "/adhkar/sleep/", prayer: "/adhkar/after-prayer/" };
+const ADH_PAGE = { m: "/AhmedAlsandbad/sakina/preview-dec29-adhkar/adhkar/morning/", e: "/AhmedAlsandbad/sakina/preview-dec29-adhkar/adhkar/evening/", sleep: "/AhmedAlsandbad/sakina/preview-dec29-adhkar/adhkar/sleep/", prayer: "/AhmedAlsandbad/sakina/preview-dec29-adhkar/adhkar/after-prayer/" };
 const ADH_PAGE_RE = /^\/(?:en\/)?adhkar\/(morning|evening|sleep|after-prayer)\/#(.+)$/;
 const pageFavs = () => { try { const v = JSON.parse(localStorage.getItem("sakina:adhkarFav") || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
 const adhFavs = () => [...new Set([...store.get("adhFav", []), ...pageFavs().map(x => (x.match(ADH_PAGE_RE) || [])[2]).filter(Boolean)])];
@@ -2562,7 +2562,7 @@ const setAdhFav = (id, on) => {
   try { localStorage.setItem("sakina:adhkarFav", JSON.stringify(pf)); } catch (e) {} };
 /* counts made on the adhkar page today (older pages kept their own key) join the app's, never added twice */
 const mergePageCounts = () => { if (!ADH_PAGE[period]) return; const st = store.get(adhKey(), {}); let changed = false;
-  [ADH_PAGE[period], "/en" + ADH_PAGE[period]].forEach(path => { try { const v = JSON.parse(localStorage.getItem("sakina:seoAdhkar:" + path) || "null");
+  [ADH_PAGE[period], "/AhmedAlsandbad/sakina/preview-dec29-adhkar/en" + ADH_PAGE[period]].forEach(path => { try { const v = JSON.parse(localStorage.getItem("sakina:seoAdhkar:" + path) || "null");
     if (!v || !v.c) return; const d = new Date(), pad = n => String(n).padStart(2, "0");
     if (![d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + d.getDate(), d.toISOString().slice(0, 10)].includes(v.day)) return;
     Object.keys(v.c).forEach(id => { if ((v.c[id] || 0) > (st[id] || 0)) { st[id] = v.c[id]; changed = true; } }); } catch (e) {} });
@@ -2609,7 +2609,7 @@ let verseCardP = null;
 function verseCard() {
   if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
   return verseCardP || (verseCardP = new Promise((res, rej) => {
-    const t = document.createElement("script"); t.src = "/verse-card.js?v=a1940818"; t.async = true;
+    const t = document.createElement("script"); t.src = "/AhmedAlsandbad/sakina/preview-dec29-adhkar/verse-card.js?v=a1940818"; t.async = true;
     t.onload = () => window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card"));
     t.onerror = () => { verseCardP = null; rej(new Error("card")); };
     document.head.appendChild(t);
@@ -2991,7 +2991,7 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
   const tools = () => window.sakinaTools || {};
   const data = () => M ? Promise.resolve(M) : new Promise(res => {
     if (window.SAKINA_MUSHAF) return res(M = window.SAKINA_MUSHAF);
-    const s = document.createElement("script"); s.src = "/mushaf-data.js"; s.async = true;
+    const s = document.createElement("script"); s.src = "/AhmedAlsandbad/sakina/preview-dec29-adhkar/mushaf-data.js"; s.async = true;
     s.onload = () => res(M = window.SAKINA_MUSHAF || null); s.onerror = () => res(null); document.head.appendChild(s);
   });
   const pageOf = (su, ay) => { if (!M) return 0; for (let i = 0; i < M.pages.length; i++) { const p = M.pages[i]; if ((su > p[0] || (su === p[0] && ay >= p[1])) && (su < p[2] || (su === p[2] && ay <= p[3]))) return i + 1; } return 0; };
@@ -3126,7 +3126,7 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
   function lookSheet() {
     const th = root.classList.contains("tahajjud") ? "tahajjud" : (root.dataset.theme === "dark" ? "dark" : "light");
     const r = M && M.pages[currentPage - 1], su = r ? r[0] : +readingSelect.value, ay = r ? r[1] : 1;
-    const link = "/surahs/" + SURAH_SLUGS[su - 1] + "/#ayah-" + ay;
+    const link = "/AhmedAlsandbad/sakina/preview-dec29-adhkar/surahs/" + SURAH_SLUGS[su - 1] + "/#ayah-" + ay;
     openSheet("المظهر", '<div class="mx-seg" role="group" aria-label="المظهر">' + [["light", "ورق"], ["dark", "ليل"], ["tahajjud", "تهجّد"]].map(([k, t]) => '<button type="button" data-th="' + k + '" aria-pressed="' + (k === th) + '">' + t + "</button>").join("") + "</div>" +
       '<p class="mx-note">صفحة المصحف على قد عرض الشاشة عشان كل سطر يفضل كامل. لو عايز خط أكبر، اقرأ نص السورة نفسه وكبّره براحتك.</p><a class="chip mx-wide" href="' + link + '">اقرأ نص السورة بخط أكبر</a>', e => {
       const b = e.target.closest("[data-th]"); if (!b) return;
@@ -3834,7 +3834,7 @@ $("#themeBtn").onclick = () => { const r = document.documentElement;
 let deferred = null;
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; $("#installBtn").hidden = false; });
 $("#installBtn").onclick = async () => { if (!deferred) return; deferred.prompt(); const choice = await deferred.userChoice; track("pwa_install", { outcome: choice && choice.outcome ? choice.outcome : "unknown" }); deferred = null; $("#installBtn").hidden = true; };
-if ("serviceWorker" in navigator && (location.protocol === "https:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) { let hadController = !!navigator.serviceWorker.controller; /* the update message lives in ux-enhancements.js alone (one prompt, then «تم التحديث») */ navigator.serviceWorker.addEventListener("controllerchange", () => { hadController = true; }); const registerSw = () => navigator.serviceWorker.register("sw.js").then(reg => { if (window.sakinaWatchSw) window.sakinaWatchSw(reg); }).catch(e => { if (window.sakinaReportError) window.sakinaReportError("sw_register", e && e.message, "sw.js", 0); }); if (document.readyState === "complete") registerSw(); else addEventListener("load", registerSw, { once: true }); }
+if ("serviceWorker" in navigator && (false || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) { let hadController = !!navigator.serviceWorker.controller; /* the update message lives in ux-enhancements.js alone (one prompt, then «تم التحديث») */ navigator.serviceWorker.addEventListener("controllerchange", () => { hadController = true; }); const registerSw = () => navigator.serviceWorker.register("sw.js").then(reg => { if (window.sakinaWatchSw) window.sakinaWatchSw(reg); }).catch(e => { if (window.sakinaReportError) window.sakinaReportError("sw_register", e && e.message, "sw.js", 0); }); if (document.readyState === "complete") registerSw(); else addEventListener("load", registerSw, { once: true }); }
 
 /* Keep the skip link within the current section instead of changing the route. */
 $(".skip-link").addEventListener("click", e => { e.preventDefault(); const main = $("#main"); main.setAttribute("tabindex", "-1"); main.focus(); main.scrollIntoView({ block: "start" }); });
@@ -3957,21 +3957,21 @@ window.sakinaApp = {
    browser is idle, not on the critical path; any other view, or leaving home, loads them at once. */
 { let toolsOn = false;
   const loadTools = () => { if (toolsOn) return; toolsOn = true;
-    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=2c116ef8"; document.head.appendChild(l);
-    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=73addf91"; t.async = true; document.head.appendChild(t); };
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/AhmedAlsandbad/sakina/preview-dec29-adhkar/sakina-tools.css?v=2c116ef8"; document.head.appendChild(l);
+    const t = document.createElement("script"); t.src = "/AhmedAlsandbad/sakina/preview-dec29-adhkar/sakina-tools.js?v=73addf91"; t.async = true; document.head.appendChild(t); };
   const onHome = !location.hash || location.hash === "#radio";
   if (!onHome) loadTools();
   else { (window.requestIdleCallback || (f => setTimeout(f, 2500)))(loadTools, { timeout: 4000 });
     addEventListener("hashchange", loadTools, { once: true });
     ["pointerdown", "keydown"].forEach(ev => addEventListener(ev, loadTools, { once: true, passive: true })); } }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=44f533b3"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/AhmedAlsandbad/sakina/preview-dec29-adhkar/home-hub.js?v=44f533b3"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
-{ const m = document.createElement("script"); m.src = "/motion.js?v=53e37f48"; m.async = true; document.head.appendChild(m); }
+{ const m = document.createElement("script"); m.src = "/AhmedAlsandbad/sakina/preview-dec29-adhkar/motion.js?v=53e37f48"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */
-{ const m = document.createElement("script"); m.src = "/home-polish.js?v=99a39de1"; m.async = true; document.head.appendChild(m); }
+{ const m = document.createElement("script"); m.src = "/AhmedAlsandbad/sakina/preview-dec29-adhkar/home-polish.js?v=99a39de1"; m.async = true; document.head.appendChild(m); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
-{ const s = document.createElement("script"); s.src = "/season.js?v=c0b2f37d"; s.async = true; document.head.appendChild(s); }
+{ const s = document.createElement("script"); s.src = "/AhmedAlsandbad/sakina/preview-dec29-adhkar/season.js?v=c0b2f37d"; s.async = true; document.head.appendChild(s); }
 
 /* boot */
 /* Don't force "#radio" into a clean URL: radio is the default view, so a
