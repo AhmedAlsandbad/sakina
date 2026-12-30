@@ -342,3 +342,36 @@ def part_ribbons(pw, eng="chromium"):
             ok(t + " no page errors", not errs, errs[:3]); p.context.close()
     except Exception as e: ok("ribbons", False, str(e)[:400])
     b.close()
+
+def part_offline(pw, eng="chromium"):
+    """row 124: the mushaf with no internet"""
+    b = getattr(pw, eng).launch()
+    def ok(n, v, *x): print("ok  " if v else "FAIL", eng, n, *([] if v else x), flush=True)
+    PGN = "+(document.querySelector('#readingVerses>.mushaf-spread:not(.mt-wait)')||{dataset:{}}).dataset.page"; ART = "!!document.querySelector('#readingVerses svg.mushaf-art')"
+    try:
+        for th, m in (("light", 600), ("dark", 1290)):
+            sw = "allow" if eng == "chromium" else "block"; c = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, has_touch=True, locale="ar", timezone_id="Asia/Dubai", service_workers=sw); c.add_init_script(init(th, m)); p = c.new_page()
+            errs = []; p.on("pageerror", lambda e: errs.append(str(e))); ev = p.evaluate; shot = lambda n: p.screenshot(path=f"{O}/site-off-{eng}-{th}-{n}.jpg", type="jpeg", quality=80)
+            tools = lambda: None if p.is_visible("[data-mx=more]") else (p.mouse.click(195, 838), p.wait_for_timeout(500))
+            def turn(k, n): [(p.keyboard.press(k), p.wait_for_timeout(1500)) for _ in range(n)]
+            p.goto(A + "/", wait_until="load"); settle(p); ev("localStorage.setItem('sakina:lastRead',JSON.stringify({s:18,a:50,p:299,x:1,t:Date.now()}))"); p.goto(A + "/?place=1#quran", wait_until="load"); p.wait_for_selector(".is-place", state="attached", timeout=15000)
+            turn("ArrowLeft", 4); ok(th + " online reading", ev(PGN) == 303 and ev(ART), ev(PGN)); p.wait_for_timeout(1200); n = ev("sakinaPages.status().then(s=>s.pages.size)"); ok(th + " read pages are kept", n >= 5, n)
+            same = ev("(async()=>{const a=await sakinaPages.get(303),b=await (await fetch('https://cdn.quran.ws/svg/pages/v1.1.1/hafs-kfqc/303.svg')).text();return a===b&&a.length>1000})()"); ok(th + " kept exactly as received", same)
+            c.set_offline(True)
+            if sw == "allow":
+                p.goto(A + "/?place=1#quran", wait_until="load"); p.wait_for_timeout(4500)
+                ok(th + " opens with no internet", ev(ART) and ev(PGN) >= 299, ev(PGN)); turn("ArrowRight" if ev(PGN) > 299 else "ArrowLeft", 3); ok(th + " turns with no internet", ev(ART), ev(PGN)); shot("read")
+            tools(); p.click("[data-mx=index]"); p.wait_for_timeout(500); p.locator("#mxSheet [data-go='562']").first.click(); p.wait_for_timeout(5500); ok(th + " says a page is not kept", "مش محفوظة" in ev("document.querySelector('#readingVerses').innerText"), ev("document.querySelector('#readingVerses').innerText")); shot("missing")
+            p.locator("[data-page-near]").first.click(); p.wait_for_timeout(1800); ok(th + " nearest kept page", ev(ART) and 295 < ev(PGN) < 310, ev(PGN))
+            c.set_offline(False); tools(); p.click("[data-mx=index]"); p.wait_for_timeout(500); p.locator("#mxSheet [data-go='582']").first.click(); p.wait_for_timeout(2500); ok(th + " back online", ev(ART) and ev(PGN) == 582, ev(PGN)); tools(); p.click("[data-mx=more]"); p.wait_for_timeout(500); shot("more"); p.click("[data-more=offline]"); p.wait_for_timeout(900); shot("sheet")
+            ok(th + " three sets", ev("[...document.querySelectorAll('.mx-oset b')].map(e=>e.textContent).join()") in ("الجزء ٣٠,سورة النبأ,المصحف كله", "الجزء ٣٠,سورة النبإ,المصحف كله"), ev("[...document.querySelectorAll('.mx-oset b')].map(e=>e.textContent).join()"))
+            p.click("[data-set='juz:30']"); p.wait_for_timeout(700); shot("saving"); p.locator("[data-off=stop]").first.click(timeout=4000); p.wait_for_timeout(2500); k = ev("sakinaPages.status().then(s=>s.pinned.size)"); ok(th + " stopped half way, kept so far", 0 < k < 23, k); shot("half")
+            p.click("[data-set='juz:30']"); p.wait_for_function("document.querySelector('[data-set=\"juz:30\"]').dataset.off=='drop'", timeout=60000); k = ev("sakinaPages.status().then(s=>s.pinned.size)"); ok(th + " the juz is whole", k == 23, k); p.wait_for_timeout(300); shot("saved"); p.click("#mxSheet [data-mx-close]")
+            c.set_offline(True); bad = []
+            for q in range(583, 605): p.keyboard.press("ArrowLeft"); p.wait_for_timeout(650); bad += [] if ev(PGN) == q and ev(ART) else [q]
+            ok(th + " every page of it opens offline", not bad, bad); c.set_offline(False)
+            r = ev("(async()=>{for(let n=1;n<=50;n++)await sakinaPages.keep(n,'<svg>'+n+'</svg>');const s=await sakinaPages.status();return [s.pages.size,s.pinned.size,s.pages.has(50),s.pages.has(1)]})()"); ok(th + " forty recent pages, the saved ones untouched", r == [63, 23, True, False], r)
+            tools(); p.click("[data-mx=more]"); p.wait_for_timeout(400); p.click("[data-more=offline]"); p.wait_for_timeout(700); p.click("[data-off=wipe]"); p.click("[data-off=wipe]"); p.wait_for_timeout(700); ok(th + " wiped", ev("sakinaPages.status().then(s=>s.pages.size)") == 0)
+            ok(th + " no page errors", not errs, errs[:3]); c.close()
+    except Exception as e: ok("offline", False, str(e)[:500])
+    b.close()
