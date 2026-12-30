@@ -1,0 +1,344 @@
+[
+ {
+  "label": "/#adhkar 12:00 m",
+  "items": 336,
+  "docH": 7413,
+  "errs": []
+ },
+ {
+  "label": "/#adhkar 12:00 w",
+  "items": 349,
+  "docH": 6734,
+  "errs": []
+ },
+ {
+  "label": "/#adhkar 12:00 d",
+  "items": 438,
+  "docH": 4672,
+  "errs": []
+ },
+ {
+  "label": "/#adhkar 21:30 m",
+  "items": 336,
+  "docH": 6895,
+  "errs": []
+ },
+ {
+  "label": "/#adhkar 21:30 w",
+  "items": 349,
+  "docH": 6256,
+  "errs": []
+ },
+ {
+  "label": "/#adhkar 21:30 d",
+  "items": 426,
+  "docH": 4393,
+  "errs": []
+ },
+ {
+  "label": "/tasbih/ 12:00 m",
+  "items": 284,
+  "docH": 3961,
+  "errs": []
+ },
+ {
+  "label": "/tasbih/ 12:00 w",
+  "items": 251,
+  "docH": 3547,
+  "errs": []
+ },
+ {
+  "label": "/tasbih/ 12:00 d",
+  "items": 267,
+  "docH": 3109,
+  "errs": []
+ },
+ {
+  "label": "/adhkar/ 12:00 m",
+  "items": 348,
+  "docH": 6909,
+  "errs": []
+ },
+ {
+  "label": "/adhkar/ 12:00 w",
+  "items": 360,
+  "docH": 6657,
+  "errs": []
+ },
+ {
+  "label": "/adhkar/ 12:00 d",
+  "items": 449,
+  "docH": 4270,
+  "errs": []
+ },
+ {
+  "label": "/adhkar/morning/ 12:00 m",
+  "items": 250,
+  "docH": 3224,
+  "errs": []
+ },
+ {
+  "label": "/adhkar/morning/ 12:00 w",
+  "items": 225,
+  "docH": 2890,
+  "errs": []
+ },
+ {
+  "label": "/adhkar/morning/ 12:00 d",
+  "items": 235,
+  "docH": 2610,
+  "errs": []
+ },
+ {
+  "label": "/adhkar/evening/ 12:00 m",
+  "items": 250,
+  "docH": 3224,
+  "errs": []
+ },
+ {
+  "label": "/adhkar/evening/ 12:00 w",
+  "items": 225,
+  "docH": 2890,
+  "errs": []
+ },
+ {
+  "label": "/adhkar/evening/ 12:00 d",
+  "items": 235,
+  "docH": 2610,
+  "errs": []
+ },
+ {
+  "label": "/adhkar/sleep/ 12:00 m",
+  "items": 208,
+  "docH": 2572,
+  "errs": []
+ },
+ {
+  "label": "/adhkar/sleep/ 12:00 w",
+  "items": 180,
+  "docH": 2256,
+  "errs": []
+ },
+ {
+  "label": "/adhkar/sleep/ 12:00 d",
+  "items": 186,
+  "docH": 2057,
+  "errs": []
+ },
+ {
+  "label": "/adhkar/istikhara/ 12:00 m",
+  "items": 218,
+  "docH": 3127,
+  "errs": []
+ },
+ {
+  "label": "/adhkar/istikhara/ 12:00 w",
+  "items": 188,
+  "docH": 2964,
+  "errs": []
+ },
+ {
+  "label": "/adhkar/istikhara/ 12:00 d",
+  "items": 212,
+  "docH": 2124,
+  "errs": []
+ },
+ {
+  "label": "/ruqyah/ 12:00 m",
+  "items": 234,
+  "docH": 5026,
+  "errs": []
+ },
+ {
+  "label": "/ruqyah/ 12:00 w",
+  "items": 254,
+  "docH": 4435,
+  "errs": []
+ },
+ {
+  "label": "/ruqyah/ 12:00 d",
+  "items": 276,
+  "docH": 3789,
+  "errs": []
+ },
+ {
+  "label": "/quran/ 12:00 m",
+  "items": 405,
+  "docH": 4761,
+  "errs": []
+ },
+ {
+  "label": "/quran/ 12:00 w",
+  "items": 441,
+  "docH": 4083,
+  "errs": []
+ },
+ {
+  "label": "/quran/ 12:00 d",
+  "items": 431,
+  "docH": 2880,
+  "errs": []
+ },
+ {
+  "label": "/ramadan/ 12:00 m",
+  "items": 435,
+  "docH": 6815,
+  "errs": []
+ },
+ {
+  "label": "/ramadan/ 12:00 w",
+  "items": 452,
+  "docH": 6247,
+  "errs": []
+ },
+ {
+  "label": "/ramadan/ 12:00 d",
+  "items": 471,
+  "docH": 5468,
+  "errs": []
+ },
+ {
+  "label": "/memorization-quiz/ 12:00 m",
+  "items": 172,
+  "docH": 2716,
+  "errs": []
+ },
+ {
+  "label": "/memorization-quiz/ 12:00 w",
+  "items": 179,
+  "docH": 2507,
+  "errs": []
+ },
+ {
+  "label": "/memorization-quiz/ 12:00 d",
+  "items": 151,
+  "docH": 1954,
+  "errs": []
+ },
+ {
+  "label": "/weekly-wird/ 12:00 m",
+  "items": 169,
+  "docH": 2495,
+  "errs": []
+ },
+ {
+  "label": "/weekly-wird/ 12:00 w",
+  "items": 131,
+  "docH": 2310,
+  "errs": []
+ },
+ {
+  "label": "/weekly-wird/ 12:00 d",
+  "items": 136,
+  "docH": 1931,
+  "errs": []
+ },
+ {
+  "label": "/reciters/ 12:00 m",
+  "items": 369,
+  "docH": 6946,
+  "errs": []
+ },
+ {
+  "label": "/reciters/ 12:00 w",
+  "items": 380,
+  "docH": 6880,
+  "errs": []
+ },
+ {
+  "label": "/reciters/ 12:00 d",
+  "items": 529,
+  "docH": 3892,
+  "errs": []
+ },
+ {
+  "label": "/en/tasbih/ 12:00 m",
+  "items": 272,
+  "docH": 4306,
+  "errs": []
+ },
+ {
+  "label": "/en/tasbih/ 12:00 w",
+  "items": 247,
+  "docH": 3602,
+  "errs": []
+ },
+ {
+  "label": "/en/tasbih/ 12:00 d",
+  "items": 253,
+  "docH": 2852,
+  "errs": []
+ },
+ {
+  "label": "/en/adhkar/morning/ 12:00 m",
+  "items": 293,
+  "docH": 12111,
+  "errs": []
+ },
+ {
+  "label": "/en/adhkar/morning/ 12:00 w",
+  "items": 316,
+  "docH": 10650,
+  "errs": []
+ },
+ {
+  "label": "/en/adhkar/morning/ 12:00 d",
+  "items": 336,
+  "docH": 8340,
+  "errs": []
+ },
+ {
+  "label": "/en/ruqyah/ 12:00 m",
+  "items": 267,
+  "docH": 3908,
+  "errs": []
+ },
+ {
+  "label": "/en/ruqyah/ 12:00 w",
+  "items": 239,
+  "docH": 3461,
+  "errs": []
+ },
+ {
+  "label": "/en/ruqyah/ 12:00 d",
+  "items": 197,
+  "docH": 2748,
+  "errs": []
+ },
+ {
+  "label": "/en/quran/ 12:00 m",
+  "items": 318,
+  "docH": 2915,
+  "errs": []
+ },
+ {
+  "label": "/en/quran/ 12:00 w",
+  "items": 307,
+  "docH": 2414,
+  "errs": []
+ },
+ {
+  "label": "/en/quran/ 12:00 d",
+  "items": 287,
+  "docH": 1753,
+  "errs": []
+ },
+ {
+  "label": "/en/ramadan/ 12:00 m",
+  "items": 452,
+  "docH": 5273,
+  "errs": []
+ },
+ {
+  "label": "/en/ramadan/ 12:00 w",
+  "items": 492,
+  "docH": 4745,
+  "errs": []
+ },
+ {
+  "label": "/en/ramadan/ 12:00 d",
+  "items": 488,
+  "docH": 4144,
+  "errs": []
+ }
+]
