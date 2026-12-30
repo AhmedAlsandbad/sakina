@@ -42,14 +42,23 @@
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   };
 
+  /* Dec 29 audit: every change starts from what is saved now, so a second tab
+     (or the counter inside «الأذكار») can't wipe counts this tab didn't see;
+     each tap is kept in a short undo list (dhikr, step, count before it), so
+     undo works after a goal is reached, across the after-prayer steps, and
+     never takes the count from another dhikr. */
   let S = {};
-  try { S = JSON.parse(localStorage.getItem("sakina:tasbih") || "{}") || {}; } catch (e) { S = {}; }
-  if (S.date !== todayKey()) { S.date = todayKey(); S.total = 0; S.count = 0; S.seq = null; }
-  if (!S.dhikr) S.dhikr = PRESETS[0][0];
-  if (S.target == null) S.target = 33;
-  if (!S.byDhikr || typeof S.byDhikr !== "object") S.byDhikr = {};
-  if (S.lifetime == null) S.lifetime = S.total || 0;
-  if (S.vibrate == null) S.vibrate = true;
+  function load() {
+    try { S = JSON.parse(localStorage.getItem("sakina:tasbih") || "{}") || {}; } catch (e) { S = {}; }
+    if (S.date !== todayKey()) { S.date = todayKey(); S.total = 0; S.count = 0; S.seq = null; S.undo = []; }
+    if (!S.dhikr) S.dhikr = PRESETS[0][0];
+    if (S.target == null) S.target = 33;
+    if (!S.byDhikr || typeof S.byDhikr !== "object") S.byDhikr = {};
+    if (S.lifetime == null) S.lifetime = S.total || 0;
+    if (S.vibrate == null) S.vibrate = true;
+    if (!Array.isArray(S.undo)) S.undo = [];
+  }
+  load();
   const save = () => { try { localStorage.setItem("sakina:tasbih", JSON.stringify(S)); } catch (e) {} };
   const track = (n, p) => { if (window.sakinaTrack) window.sakinaTrack(n, Object.assign({ page_path: location.pathname }, p || {})); };
 
@@ -151,8 +160,10 @@
   }
 
   function tap() {
-    if (S.date !== todayKey()) { S.date = todayKey(); S.total = 0; S.count = 0; S.seq = null; }
+    load();
     const c = cur();
+    S.undo.push({ d: c.d, s: S.seq, c: S.count || 0, k: S.dhikr });
+    if (S.undo.length > 60) S.undo = S.undo.slice(-60);
     S.count = (S.count || 0) + 1;
     S.total = (S.total || 0) + 1;
     S.lifetime = (S.lifetime || 0) + 1;
@@ -187,6 +198,8 @@
     const t = e.target;
     if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
     if (t === tapBtn) return; // native button activation already taps
+    /* Space on another focused button (vibration, a chip) is that button's, not a tap */
+    if (t && t.closest && t.closest("button, a[href], summary, [role=button], [role=radio]")) return;
     e.preventDefault();
     tap();
   });
@@ -194,17 +207,27 @@
   root.addEventListener("click", e => {
     const b = e.target.closest("button");
     if (!b || b === tapBtn) return;
+    load();
     if (b.dataset.p != null) {
       const p = PRESETS[+b.dataset.p];
-      S.dhikr = p[0]; S.target = p[2]; S.count = 0; S.seq = null;
-    } else if (b.dataset.t != null) { S.target = +b.dataset.t; S.seq = null; }
+      /* the dhikr already chosen keeps its count */
+      if (S.seq != null || S.dhikr !== p[0]) { S.dhikr = p[0]; S.target = p[2]; S.count = 0; S.seq = null; }
+      doneEl.textContent = "";
+    } else if (b.dataset.t != null) {
+      S.target = +b.dataset.t; S.seq = null; doneEl.textContent = "";
+      /* a lower goal than the count so far (65, then 33) closes that round */
+      if (S.target && (S.count || 0) >= S.target) S.count = 0;
+    }
     else if (b.id === "tbSeq") { S.seq = 0; S.count = 0; doneEl.textContent = ""; track("tasbih_seq_start"); }
     else if (b.id === "tbUndo") {
-      if ((S.count || 0) > 0) {
-        const c = cur();
-        S.count--; S.total = Math.max(0, (S.total || 0) - 1);
+      const h = S.undo.pop();
+      if (h) {
+        S.seq = h.s; S.count = h.c;
+        if (h.s == null && h.k) S.dhikr = h.k;
+        S.total = Math.max(0, (S.total || 0) - 1);
         S.lifetime = Math.max(0, (S.lifetime || 0) - 1);
-        S.byDhikr[c.d] = Math.max(0, (S.byDhikr[c.d] || 0) - 1);
+        S.byDhikr[h.d] = Math.max(0, (S.byDhikr[h.d] || 0) - 1);
+        doneEl.textContent = "";
       }
     } else if (b.id === "tbReset") { S.count = 0; if (S.seq != null) S.seq = 0; doneEl.textContent = ""; }
     else if (b.id === "tbVib") { S.vibrate = !S.vibrate; if (S.vibrate) buzz(15); }
@@ -240,12 +263,15 @@
     const v = $("#tbCustomText").value.trim().slice(0, 120);
     /* an empty «استخدمه» used to do nothing: point to the box instead */
     if (!v) { const inp = $("#tbCustomText"); inp.focus(); inp.placeholder = L("اكتب الذكر هنا الأول", "Write the dhikr here first"); inp.classList.remove("tb-nudge"); void inp.offsetWidth; inp.classList.add("tb-nudge"); return; }
-    S.dhikr = v; S.count = 0; S.seq = null;
+    load();
+    S.dhikr = v; S.count = 0; S.seq = null; doneEl.textContent = "";
     $("#tbCustomText").value = "";
     save(); paint(); tapBtn.focus();
     track("tasbih_custom");
   });
 
+  /* another tab or the «الأذكار» counter saved: show it here */
+  window.addEventListener("storage", e => { if (e.key === "sakina:tasbih") { load(); paint(); } });
   save(); paint();
   track("tasbih_page_open");
 })();
