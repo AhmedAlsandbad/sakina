@@ -12,7 +12,7 @@
   more.className = "directory-more";
   more.hidden = true;
   status.after(more);
-  const entries = cards.map(card => ({ card, name: normalize(card.querySelector("b").textContent) }));
+  const entries = cards.map(card => ({ card, name: normalize(card.textContent + (card.pathname.endsWith("/mohamed-obada/") ? " Mohammed Abada Muhammad Obada Mohamed Ebada" : "")) }));
   function filter() {
     const query = normalize(input.value);
     let visible = 0;

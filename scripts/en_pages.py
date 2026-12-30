@@ -505,8 +505,8 @@ def build_reciters(ctx: Ctx) -> list[dict]:
     pages = []
     directory = ctx.pages["reciters"]["main_html"]
     order = re.findall(r'directory-card" href="/reciters/([^/]+)/">', directory)
-    cards = "".join(f'<a class="card" href="/en/reciters/{r}/"><b>{esc(ctx.rname(r))}</b>'
-                    f'<small>{len(ctx.reciters[r]["surah_pages"])} dedicated surah pages</small></a>' for r in order)
+    cards = "".join(f'<a class="card" href="/en/reciters/{r}/"><b>{esc(ctx.rname(r))}</b>' +
+                    (f'<small>{len(ctx.reciters[r]["surah_pages"])} dedicated surah pages</small></a>' if ctx.reciters[r]["surah_pages"] else '<small>Full Quran · 114 surahs</small></a>') for r in order)
     pages.append(make_page(
         ctx, path="en/reciters", alt="reciters", page_type="CollectionPage",
         title="Quran Reciters: Listen to Quran Recitations MP3 | Sakina",
@@ -545,7 +545,7 @@ def build_reciters(ctx: Ctx) -> list[dict]:
                 f'<h3>Where can I hear the full Quran by {esc(rn)}?</h3><p>In the Sakina player, which has every '
                 'surah available for this reciter, with continuous play and a sleep timer.</p></section>')
         pre = sorted({re.match(r"https://[^/]+", src).group(0) for _, src in ctx.reciter_cards(rslug)}) or \
-            ["https://cdn.mp3quran.net"]
+            [re.match(r"https://[^/]+", next(iter(r["audio"].values()))).group(0)]
         person = {"@type": "Person", "@id": url + "#person", "name": rn, "alternateName": [r["name"]]}
         pages.append(make_page(
             ctx, path=path, alt=f"reciters/{rslug}", page_type="ProfilePage",
@@ -560,12 +560,15 @@ def build_reciters(ctx: Ctx) -> list[dict]:
                    "when you press play, so the page stays fast.</p>"),
             body=body, trail=[HOME_TRAIL, ("/en/reciters/", "Reciters"), (None, rn)],
             main_entity=person,
-            cta=CTA.format(text="Every surah by this reciter, with continuous play and a sleep timer", href="/#quran"),
+            cta=CTA.format(text="Every surah by this reciter, with continuous play and a sleep timer", href=r.get("player", "/#quran")),
             links=[("/en/", "Sakina Quran"), ("/en/quran/", "The Holy Quran"), ("/en/reciters/", "Reciters"),
                    ("/en/surahs/", "Surahs")],
             preconnect=[(p, False) for p in pre], sitemap=ar_sitemap(ctx, f"reciters/{rslug}")))
         pages[-1]["main_html"] = reciter_hero(pages[-1]["main_html"], rslug, rn)
 
+        if r.get("channel"):
+            note = f'<p>Hafs from Asim · 114 surahs · <a href="{esc(r["channel"])}" rel="noopener">Photo from the reciter’s channel</a></p>'
+            pages[-1]["main_html"] = pages[-1]["main_html"].replace("</h1>", "</h1>" + note, 1)
         for sslug in r["surah_pages"]:
             s, sn = ctx.surahs[sslug], ctx.sname(sslug)
             src = r["audio"][sslug]
@@ -1842,7 +1845,7 @@ def search_index(data: dict, registries: dict, pages: list[dict]) -> str:
     for r in registries["reciters"]:
         slug = r["slug"]
         if f"en/reciters/{slug}" in have:
-            out.append({"k": "r", "t": ctx.rname(slug), "a": r["name"], "u": f"/en/reciters/{slug}/"})
+            out.append({"k": "r", "t": ctx.rname(slug), "a": (r["name"] + " " + r.get("aliases", "")).strip(), "u": f"/en/reciters/{slug}/"})
     skip = re.compile(r"^en/(surahs|reciters)/|^en/(privacy|terms|sitemap|contact|editorial-policy|sources)$|^en$")
     for p in pages:
         if skip.search(p["path"]):
