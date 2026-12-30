@@ -375,3 +375,55 @@ def part_offline(pw, eng="chromium"):
             ok(th + " no page errors", not errs, errs[:3]); c.close()
     except Exception as e: ok("offline", False, str(e)[:500])
     b.close()
+
+def part_khatma(pw, eng="chromium"):
+    """row 124: the plan moves with reading in the main mushaf"""
+    b = getattr(pw, eng).launch()
+    def ok(n, v, *x): print("ok  " if v else "FAIL", eng, n, *([] if v else x), flush=True)
+    PGN = "+(document.querySelector('#readingVerses>.mushaf-spread:not(.mt-wait)')||{dataset:{}}).dataset.page"; K = "JSON.parse(localStorage.getItem('sakina:khatma')||'null')"; TD = "(()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())})()"; W = "(e=>e&&!e.hidden?e.textContent:'')(document.querySelector('.mx-wird'))"
+    try:
+        for th, m, w, h in (("light", 600, 390, 844), ("dark", 1290, 390, 844), ("light", 600, 1280, 900)):
+            t = f"{th}{w}"; step = 2 if w > 1000 else 1; p = page(b, th, m, w, h); errs = []; p.on("pageerror", lambda e: errs.append(str(e))); ev = p.evaluate; shot = lambda n: p.screenshot(path=f"{O}/site-kh-{eng}-{t}-{n}.jpg", type="jpeg", quality=80)
+            p.goto(A + "/#quran", wait_until="load"); settle(p); ok(t + " no plan, no line", ev(W) == "")
+            ev("localStorage.setItem('sakina:khatma',JSON.stringify({start:1,days:100,from:" + TD + ",done:0}))"); p.reload(wait_until="load"); settle(p); p.locator("#khatmaCard").scroll_into_view_if_needed(); shot("card"); p.click("#khatmaCard [data-k=read]"); p.wait_for_timeout(2600)
+            ok(t + " opens the main mushaf at the first page", ev(PGN) == 1 and ev("document.documentElement.classList.contains('read-focus')"), ev(PGN)); ok(t + " the line", "باقي ٧ صفحات" in ev(W), ev(W)); shot("line")
+            p.wait_for_timeout(11500); ok(t + " a page read counts", ev(K + ".done") == step, ev(K)); p.keyboard.press("ArrowLeft"); p.wait_for_timeout(6500); ok(t + " and the next, sooner", ev(K + ".done") == 2 * step, ev(K)); ok(t + " the line follows", ev(W) != "" and "باقي ٧" not in ev(W), ev(W))
+            if step == 1:
+                p.keyboard.press("ArrowLeft"); p.wait_for_timeout(800); p.keyboard.press("ArrowLeft"); p.wait_for_timeout(13500); ok(t + " one page skipped still counts", ev(K + ".done") == 4, ev(K))
+                ev("sakinaPlace.page(300,true)"); p.wait_for_timeout(14000); ok(t + " a look elsewhere changes nothing", ev(PGN) == 300 and ev(K + ".done") == 4, ev(K))
+                ev("sakinaPlace.page(6,true)"); p.wait_for_timeout(13500); p.keyboard.press("ArrowLeft"); p.wait_for_timeout(5200); ok(t + " the day is done", ev(K + ".done") == 7 and "أتممت ورد اليوم" in ev(W), ev(K), ev(W)); shot("done")
+                p.click("#readExit") if p.is_visible("#readExit") else (p.mouse.click(195, 838), p.wait_for_timeout(400), p.click("#readExit")); p.wait_for_timeout(700); p.locator("#khatmaCard").scroll_into_view_if_needed(); ok(t + " the card agrees", "أتممتَ ورد اليوم" in ev("document.querySelector('#khatmaCard').innerText"), ev("document.querySelector('#khatmaCard').innerText")); shot("carddone")
+                ev("localStorage.setItem('sakina:khatma',JSON.stringify({start:1,days:30,from:(()=>{const d=new Date(Date.now()-10*864e5),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())})(),done:0,on:'2020-01-01',at:0}))"); p.reload(wait_until="load"); settle(p); x = ev("document.querySelector('#khatmaCard').innerText"); ok(t + " missed days are spread", "وزّعنا ما فات" in x and "٣١ صفحة" in x, x); p.locator("#khatmaCard").scroll_into_view_if_needed(); shot("spread")
+                p.click("#khatmaCard [data-k=mark]"); p.wait_for_timeout(300); a = ev(K + ".done"); p.click("#khatmaCard [data-k=unmark]"); p.wait_for_timeout(300); ok(t + " from paper, and undo", a == 31 and ev(K + ".done") == 0, a, ev(K))
+                p.goto(A + "/mushaf/?page=1", wait_until="load"); p.wait_for_timeout(2500); ok(t + " the old pages agree", ev(K + ".done") == 1 and "٣٠" in ev("(document.querySelector('.mr-wird')||{}).textContent||''"), ev("(document.querySelector('.mr-wird')||{}).textContent||''"))
+                ev("localStorage.setItem('sakina:khatma',JSON.stringify({start:1,days:30,from:" + TD + ",done:603,on:" + TD + ",at:590}))"); p.goto(A + "/#quran", wait_until="load"); settle(p); p.click("#khatmaCard [data-k=read]"); p.wait_for_timeout(14500); ok(t + " the last page ends it", ev(K + ".done") == 604 and "الختمة" in ev(W), ev(K), ev(W))
+            ok(t + " no page errors", not errs, errs[:3]); p.context.close()
+    except Exception as e: ok("khatma", False, str(e)[:500])
+    b.close()
+
+def part_recall(pw, eng="chromium"):
+    """row 124: the covered page"""
+    b = getattr(pw, eng).launch()
+    def ok(n, v, *x): print("ok  " if v else "FAIL", eng, n, *([] if v else x), flush=True)
+    PGN = "+(document.querySelector('#readingVerses>.mushaf-spread:not(.mt-wait)')||{dataset:{}}).dataset.page"; OPEN = "new Set([...document.querySelectorAll('.mushaf-spread:not(.mt-wait) .cv.open')].map(e=>e.dataset.k)).size"; ALL = "new Set([...document.querySelectorAll('.mushaf-spread:not(.mt-wait) .cv')].map(e=>e.dataset.k)).size"
+    BAR = "document.querySelector('.mx-recall').innerText"; LR = "localStorage.getItem('sakina:lastRead')"
+    try:
+        for th, m, w, h, pages in (("light", 600, 390, 844, (293, 1, 2, 50, 604)), ("dark", 1290, 390, 844, (293, 604)), ("light", 600, 1280, 900, (293,)), ("light", 600, 320, 568, (293,))):
+            t = f"{th}{w}"; p = page(b, th, m, w, h, **({"reduced_motion": "reduce"} if th == "dark" else {})); errs = []; p.on("pageerror", lambda e: errs.append(str(e))); ev = p.evaluate; shot = lambda n: p.screenshot(path=f"{O}/site-rc-{eng}-{t}-{n}.jpg", type="jpeg", quality=82)
+            tools = lambda: None if p.is_visible("[data-mx=more]") else (p.mouse.click(w / 2, h - 90 if ev("document.documentElement.classList.contains('mx-recalling')") else h - 5), p.wait_for_timeout(500))
+            p.goto(A + "/", wait_until="load"); settle(p); ev("localStorage.setItem('sakina:lastRead',JSON.stringify({s:17,a:105,p:293,x:1,t:Date.now()}));localStorage.setItem('sakina:ayahMarks',JSON.stringify([{k:'stop',s:17,a:106,t:1}]))"); p.goto(A + "/?place=1#quran", wait_until="load"); p.wait_for_selector(".is-place", state="attached", timeout=15000); p.wait_for_timeout(3600)
+            lab = ev("document.querySelector('#readingVerses .ayahPolygon').getAttribute('aria-label')"); tools(); p.click("[data-mx=more]"); p.wait_for_timeout(400); p.click("[data-more=recall]"); p.wait_for_timeout(900); shot("293")
+            ok(t + " covered", ev(ALL) >= 5 and ev(OPEN) == 0, ev(ALL)); ok(t + " a cover for every ayah", ev("[...document.querySelectorAll('.mushaf-spread:not(.mt-wait) svg.mushaf-art:not(.mx-cover):not(.mx-nums) .ayahPolygon')].length") == ev("document.querySelectorAll('.mushaf-spread:not(.mt-wait) .cv').length"))
+            ok(t + " cover lies exactly on the page", ev("[...document.querySelectorAll('.mushaf-spread:not(.mt-wait) .mushaf-art-host')].every(h=>{const r=[...h.querySelectorAll('svg')].map(e=>{const q=e.getBoundingClientRect();return [q.left,q.top,q.width,q.height].map(Math.round).join()});return r.length==3&&new Set(r).size==1})")); ok(t + " numbers in sight", ev("document.querySelectorAll('.mx-nums .ayah-mark').length") >= 5)
+            c = ev("(()=>{const e=document.querySelector('#readingVerses .ayahPolygon[surah=\"17\"][ayah=\"107\"]').getBoundingClientRect();return [e.left+e.width/2,e.top+e.height/2]})()"); p.mouse.click(*c); p.wait_for_timeout(500)
+            ok(t + " a tap shows one", ev(OPEN) == 1 and "١" in ev(BAR), ev(OPEN), ev(BAR)); ok(t + " no bar, no sound", not p.is_visible("#ayahBar") and not ev("!!(window.sakinaApp&&sakinaApp.info()&&sakinaApp.info().playing)")); shot("one"); p.mouse.click(*c); p.wait_for_timeout(400); ok(t + " and hides it", ev(OPEN) == 0)
+            p.focus("#readingVerses .ayahPolygon[ayah='106']"); p.keyboard.press("Enter"); p.wait_for_timeout(200); ok(t + " by keyboard, and said", ev(OPEN) == 1 and "ظاهرة" in ev("document.querySelector('#readingVerses .ayahPolygon[ayah=\"106\"]').getAttribute('aria-label')"))
+            p.click("[data-rc=all]"); p.wait_for_timeout(400); ok(t + " show all", ev(OPEN) == ev(ALL)); p.click("[data-rc=all]"); p.wait_for_timeout(400); ok(t + " hide all", ev(OPEN) == 0); bx = ev("(()=>{const r=document.querySelector('.mx-recall').getBoundingClientRect();return [r.left,r.right,r.bottom]})()"); ok(t + " its bar fits", bx[0] >= 0 and bx[1] <= w and bx[2] <= h, bx)
+            r0 = ev(LR); mp = ev("localStorage.getItem('sakina:mushafPage')"); n0 = ev(PGN); p.mouse.click(6, h * .4); p.wait_for_timeout(1500); ok(t + " an edge turns, covered", ev(PGN) > n0 and ev(OPEN) == 0 and ev(ALL) > 0, ev(PGN)); p.keyboard.press("ArrowRight"); p.wait_for_timeout(1400); ok(t + " and back, covered again", ev(PGN) == n0 and ev(OPEN) == 0 and ev(ALL) > 0, ev(PGN))
+            p.wait_for_timeout(12800); ok(t + " the place did not move", ev(LR) == r0 and ev("localStorage.getItem('sakina:mushafPage')") == mp, ev(LR))
+            for n in pages[1:]: ev("n=>sakinaPlace.page(n,true)", n); p.wait_for_timeout(2600); ok(f"{t} page {n} covered", ev(PGN) == n and ev(ALL) > 0 and ev(OPEN) == 0, ev(PGN), ev(ALL)); shot(str(n))
+            p.keyboard.press("Escape"); p.wait_for_timeout(500); ok(t + " Escape ends it, not the full screen", ev("document.querySelectorAll('.mx-cover,.mx-nums').length") == 0 and ev("document.documentElement.classList.contains('read-focus')")); ok(t + " the names of the ayat are back", "مخفية" not in ev("[...document.querySelectorAll('#readingVerses .ayahPolygon')].map(e=>e.getAttribute('aria-label')).join()") and lab != ""); shot("after")
+            tools(); p.click("[data-mx=more]"); p.wait_for_timeout(400); p.click("[data-more=recall]"); p.wait_for_timeout(400); tools(); p.wait_for_timeout(300); shot("tools"); p.click("#readExit"); p.wait_for_timeout(700); ok(t + " leaving the full screen ends it", ev("document.querySelectorAll('.mx-cover').length") == 0 and not p.is_visible(".mx-recall")); p.reload(wait_until="load"); settle(p); ok(t + " never on by itself", ev("document.querySelectorAll('.mx-cover').length") == 0)
+            ok(t + " no page errors", not errs, errs[:3]); p.context.close()
+    except Exception as e: ok("recall", False, str(e)[:500])
+    b.close()
