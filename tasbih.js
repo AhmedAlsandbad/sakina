@@ -197,7 +197,7 @@
   let from = null, pulled = false;
   const turn = (deg, ease) => { if (calm()) return; string.style.transition = ease ? "transform .26s cubic-bezier(.2,.9,.3,1.2)" : "none"; string.style.transform = deg ? "rotate(" + deg.toFixed(2) + "deg)" : ""; };
   tapBtn.addEventListener("pointerdown", e => { if (e.button) return; from = e.clientX; pulled = false; });
-  addEventListener("pointermove", e => {
+  document.addEventListener("pointermove", e => {
     if (from == null) return;
     let d = e.clientX - from;
     if (!pulled && Math.abs(d) < 12) return;
@@ -206,7 +206,7 @@
     turn(d / 40 * 360 / 33);
   }, { passive: true });
   const letGo = () => { if (from == null) return; from = null; if (pulled) turn(0, true); };
-  addEventListener("pointerup", letGo); addEventListener("pointercancel", letGo);
+  document.addEventListener("pointerup", letGo); document.addEventListener("pointercancel", letGo);
   tapBtn.addEventListener("click", e => { if (pulled && e.detail) { pulled = false; return; } pulled = false; tap(); });
   document.addEventListener("keydown", e => {
     if (e.code !== "Space" && e.key !== " ") return;
