@@ -1,0 +1,110 @@
+[
+ {
+  "label": "/reciters/ 21:30 m",
+  "items": 363,
+  "docH": 6925,
+  "errs": []
+ },
+ {
+  "label": "/reciters/ 21:30 d",
+  "items": 512,
+  "docH": 3868,
+  "errs": []
+ },
+ {
+  "label": "/reciters/mishary-rashid-alafasy/ 21:30 m",
+  "items": 503,
+  "docH": 4021,
+  "errs": []
+ },
+ {
+  "label": "/reciters/mishary-rashid-alafasy/ 21:30 d",
+  "items": 634,
+  "docH": 3160,
+  "errs": []
+ },
+ {
+  "label": "/ramadan/ 21:30 m",
+  "items": 429,
+  "docH": 6815,
+  "errs": []
+ },
+ {
+  "label": "/ramadan/ 21:30 d",
+  "items": 465,
+  "docH": 5468,
+  "errs": []
+ },
+ {
+  "label": "/memorization-quiz/ 21:30 m",
+  "items": 168,
+  "docH": 2716,
+  "errs": []
+ },
+ {
+  "label": "/memorization-quiz/ 21:30 d",
+  "items": 148,
+  "docH": 1954,
+  "errs": []
+ },
+ {
+  "label": "/weekly-wird/ 21:30 m",
+  "items": 165,
+  "docH": 2495,
+  "errs": []
+ },
+ {
+  "label": "/weekly-wird/ 21:30 d",
+  "items": 133,
+  "docH": 1931,
+  "errs": []
+ },
+ {
+  "label": "/en/reciters/ 21:30 m",
+  "items": 380,
+  "docH": 5205,
+  "errs": []
+ },
+ {
+  "label": "/en/reciters/ 21:30 d",
+  "items": 417,
+  "docH": 2415,
+  "errs": []
+ },
+ {
+  "label": "/en/ramadan/ 21:30 m",
+  "items": 446,
+  "docH": 5273,
+  "errs": []
+ },
+ {
+  "label": "/en/ramadan/ 21:30 d",
+  "items": 482,
+  "docH": 4144,
+  "errs": []
+ },
+ {
+  "label": "/en/memorization-quiz/ 21:30 m",
+  "items": 235,
+  "docH": 2928,
+  "errs": []
+ },
+ {
+  "label": "/en/memorization-quiz/ 21:30 d",
+  "items": 170,
+  "docH": 1857,
+  "errs": []
+ },
+ {
+  "label": "/en/weekly-wird/ 21:30 m",
+  "items": 192,
+  "docH": 2514,
+  "errs": []
+ },
+ {
+  "label": "/en/weekly-wird/ 21:30 d",
+  "items": 159,
+  "docH": 1834,
+  "errs": []
+ }
+]
