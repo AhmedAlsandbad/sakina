@@ -228,8 +228,8 @@
   /* the tree of the home scene on the card's left edge: a tapering trunk on its roots, a full crown of scalloped lobes lit
      from the sky side, one branch with the owl near the trunk and two birds further out (asleep by night). Returns the top
      of the crown, so the words stay above it. */
-  function treeArt(ctx, W, hz, ground, L) {
-    var s = W / 1080, seed = 23, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  function treeArt(ctx, W, hz, ground, L, H) {
+    var s = Math.min(W, H * .8) / 1080, /* smaller on the square card, so the words keep their room */ seed = 23, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
     var blob = function (cx, cy, rx, ry, n) {
       var p = [], k, d = new Path2D();
       for (k = 0; k <= n; k++) { var a = -Math.PI / 2 + k / n * Math.PI * 2, j = k === n ? p[0][2] : 1 + (rnd() - .5) * .14; p.push([cx + Math.cos(a) * rx * j, cy + Math.sin(a) * ry * j, j]); }
@@ -245,7 +245,7 @@
     ctx.closePath(); ctx.fillStyle = L.bark; ctx.fill();
     ctx.beginPath(); ctx.ellipse(bx, ground + 4 * s, 78 * s, 13 * s, 0, 0, Math.PI * 2); ctx.fill();
     /* crown */
-    var cx = 100 * s, cy = hz - 120 * s, RX = 210 * s, RY = 120 * s, top = 1e9;
+    var cx = 96 * s, cy = hz - 96 * s, RX = 206 * s, RY = 110 * s, top = 1e9;
     var lobes = [[-.5, .2, .5, .5], [-.05, -.18, .56, .6], [.42, .16, .42, .46], [-.22, -.6, .44, .4], [.24, -.5, .4, .38], [.1, .52, .44, .34]];
     lobes.forEach(function (q, i) {
       var ex = cx + RX * q[0], ey = cy + RY * q[1], rx = RX * q[2], ry = RY * q[3];
@@ -496,7 +496,7 @@
     var near = hz + 118;
     mosque(ctx, W * (L.tree ? .78 : .24), near + 6, story ? 1.05 : .9, L.hills[2]);
     hillPath(ctx, W, H, near, 18, 1.2, 2.9, 4.2); ctx.fillStyle = L.hills[2]; ctx.fill();
-    var crownTop = L.tree ? treeArt(ctx, W, hz, near + 14, L) : 1e9;
+    var crownTop = L.tree ? treeArt(ctx, W, hz, near + 14, L, H) : 1e9;
     /* grain and a gentle vignette */
     ctx.fillStyle = L.day ? "rgba(255,255,255,.05)" : "rgba(255,255,255,.025)"; for (i = 0; i < 2200; i++) ctx.fillRect(rnd() * W, rnd() * H, 2, 2);
     var vg = ctx.createRadialGradient(W / 2, H * .42, Math.min(W, H) * .35, W / 2, H * .45, Math.max(W, H) * .85);
@@ -515,7 +515,7 @@
     ctx.beginPath(); ctx.moveTo(W / 2 - tw / 2 - 30, ty); ctx.lineTo(W / 2 - tw / 2 - 110, ty); ctx.moveTo(W / 2 + tw / 2 + 30, ty); ctx.lineTo(W / 2 + tw / 2 + 110, ty); ctx.stroke(); ctx.globalAlpha = 1;
     star(ctx, W / 2 - tw / 2 - 120, ty, 7, L.accent); star(ctx, W / 2 + tw / 2 + 120, ty, 7, L.accent);
     /* the text block, above the hills */
-    var top = ty + 84, bottom = Math.min(hz - 36, crownTop - 30), maxW = W - 2 * 96;
+    var top = ty + 84, bottom = Math.min(hz - 36, crownTop - 16), maxW = W - 2 * 96;
     var NUM = "\u2063#", num = c.num ? ard(c.num) : "";
     var arWords = words(c.text); if (num) arWords[arWords.length - 1] += "\u00A0" + NUM;
     var showNote = !!c._showNote, noteEn = !!c._noteEn;
