@@ -3388,7 +3388,7 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
   const autoSpan = () => pace() * 6e4 * (document.querySelectorAll("#readingVerses>.mushaf-spread:not(.mt-wait)>.mushaf-sheet").length || 1);
   function autoPaint() { if (!A.on) return; const p = PACES.find(x => x[0] === pace()); auto.querySelector('[data-au="hold"]').textContent = A.held ? "كمّل" : "استنى"; const b = auto.querySelector('[data-au="pace"]'); b.textContent = p ? p[1] + " للصفحة" : "السرعة"; b.setAttribute("aria-label", "السرعة: " + (p ? p[1] : "") + " للصفحة. اضغط لتغييرها"); autoLine.classList.toggle("is-held", A.held); }
   function autoTick(now) {
-    if (!A.on || A.held) return; const box = $("#qReading"), dt = A.last ? Math.min(250, now - A.last) : 0; A.last = now;
+    if (!A.on || A.held) return; const box = $("#qReading .reading-layout"), dt = A.last ? Math.min(250, now - A.last) : 0; A.last = now;
     const i = window.sakinaApp && sakinaApp.info(); if (i && i.playing) { autoHold(true); toast("التلاوة شغالة. اضغط «كمّل» لما تخلص"); return; }
     if (!A.wait) {
       A.at = Math.min(1, A.at + dt / autoSpan()); autoLine.style.transform = "scaleX(" + A.at.toFixed(4) + ")";
@@ -3401,15 +3401,16 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
   function autoHold(v) { if (!A.on || A.held === v) return; A.held = v; A.last = 0; cancelAnimationFrame(A.raf); autoWake(!v); if (!v) { closeBar(); closeSheet(); showUI(false); A.raf = requestAnimationFrame(autoTick); } autoPaint(); }
   function autoWake(v) { if (A.lock) { A.lock.release().catch(() => {}); A.lock = null; } if (v && "wakeLock" in navigator) navigator.wakeLock.request("screen").then(l => { if (A.on && !A.held) A.lock = l; else l.release(); }).catch(() => {}); }
   function setAuto(v) {
-    if (A.on === v) return; A.on = v; A.held = false; A.wait = false; A.at = 0; A.last = 0; auto.hidden = autoLine.hidden = !v; root.classList.toggle("mx-autoing", v); cancelAnimationFrame(A.raf); autoWake(v); autoLine.style.transform = "scaleX(0)";
-    if (v) { setRecall(false); closeBar(); showUI(false); $("#qReading").scrollTop = 0; track("mushaf_auto", { pace: pace() }); autoPaint(); A.raf = requestAnimationFrame(autoTick); }
+    if (A.on === v) return; A.on = v; A.held = false; A.wait = false; A.at = 0; A.last = 0; auto.hidden = autoLine.hidden = !v; root.classList.toggle("mx-autoing", v); cancelAnimationFrame(A.raf); autoWake(v); autoLine.style.transform = "scaleX(0)"; if (!v) $("#qReading .reading-layout").scrollTop = 0;
+    if (v) { setRecall(false); closeBar(); showUI(false); $("#qReading .reading-layout").scrollTop = 0; track("mushaf_auto", { pace: pace() }); autoPaint(); A.raf = requestAnimationFrame(autoTick); }
   }
   auto.addEventListener("click", e => { const b = e.target.closest("[data-au]"); if (!b) return; const k = b.dataset.au;
     if (k === "end") setAuto(false); else if (k === "hold") autoHold(!A.held); else { const i = PACES.findIndex(x => x[0] === pace()); store.set("mushafPace", PACES[(i + 1) % PACES.length][0]); autoPaint(); } });
-  const autoTouch = e => { if (A.on && !A.held && !(e.target.closest && e.target.closest(".mx-auto"))) autoHold(true); };
+  const autoTouch = e => { if (e.type === "pointerdown") A.eat = false; if (A.on && !A.held && !(e.target.closest && e.target.closest(".mx-auto"))) { autoHold(true); A.eat = e.type === "pointerdown"; } };
+  addEventListener("click", e => { if (!A.eat) return; A.eat = false; if (A.on && e.detail && !e.target.closest(".mx-auto,#mxTop,#mxBot,#mxSheet,#ayahBar")) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   ["pointerdown", "touchstart", "wheel", "keydown"].forEach(t => document.addEventListener(t, autoTouch, { capture: true, passive: true }));
   document.addEventListener("visibilitychange", () => { if (document.hidden) autoHold(true); });
-  document.addEventListener("sakina:mushafready", () => { if (A.on && A.wait) { A.wait = false; A.last = 0; $("#qReading").scrollTop = 0; } });
+  document.addEventListener("sakina:mushafready", () => { if (A.on && A.wait) { A.wait = false; A.last = 0; $("#qReading .reading-layout").scrollTop = 0; } });
   function moreSheet() {
     const canWake = "wakeLock" in navigator, url = location.origin + "/mushaf/?page=" + currentPage;
     const ic = d => '<span class="mx-mi" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + d + "</svg></span>";
