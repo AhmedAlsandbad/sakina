@@ -579,20 +579,26 @@ def style_surah_text(main_html: str, slug: str) -> str:
     body = AYAH_NUM_RE.sub(lambda m: m.group(1) + '<span class="an-b">﴿</span><span class="an-d" data-d="' + str(len(m.group(2))) + '">' + m.group(2) + '</span><span class="an-b">﴾</span></span>', body)
     body = body.replace("۞", '<span class="hizb">۞</span>')
     starts = surah_page_starts(s["number"])
-    juz = sorted({j for _, _, j in starts})
+    # Dec 30: juz from each ayah's own place (quran_divisions.py), not from the page's first ayah, which put al-Ahqaf
+    # in juz 25 too and marked a juz's start one page late
+    from quran_divisions import juz_of, starts as div_starts
+    juz = sorted({juz_of(s["number"], a) for a in range(1, s["verses"] + 1)})
     juz_txt = ("الجزء " + ar_num(juz[0])) if len(juz) == 1 else ("الأجزاء " + ar_num(juz[0]) + "–" + ar_num(juz[-1])) if juz else ""
     banner = (f'<div class="surah-banner" aria-hidden="true"><b>سورة {esc(s["name"])}</b>'
               f'<small>{ar_num(s["verses"])} {ayah_word(s["verses"])} · {esc(s["revelation"])}'
               + (f' · {juz_txt}' if juz_txt else "") + '</small></div>')
-    # A small gold page number where each Madina page starts, and the juz where one starts.
-    prev_juz = None
+    # A small gold page number where each Madina page starts, and the juz at the very ayah where one starts.
+    juz_at = {a: k for k, ((su, a), _) in div_starts("juz").items() if su == s["number"] and a > 1}
     for pg, a, j in starts:
-        label = f'<b>{ar_num(pg)}</b>' + (f'<i>الجزء {ar_num(j)}</i>' if prev_juz is not None and j != prev_juz else "")
-        prev_juz = j
+        label = f'<b>{ar_num(pg)}</b>' + (f'<i>الجزء {ar_num(juz_at.pop(a))}</i>' if a in juz_at else "")
         m_tag = re.search(rf'<span class="ayah(?: sajda)?" id="ayah-{a}">', body)
         k = m_tag.start() if m_tag else -1
         if k >= 0:
             body = body[:k] + f'<span class="pg-mark" title="صفحة {ar_num(pg)} في مصحف المدينة">{label}</span>' + body[k:]
+    for a, k in juz_at.items():  # a juz that starts inside a page, not at its top
+        m_tag = re.search(rf'<span class="ayah(?: sajda)?" id="ayah-{a}">', body)
+        if m_tag:
+            body = body[:m_tag.start()] + f'<span class="pg-mark"><i>الجزء {ar_num(k)}</i></span>' + body[m_tag.start():]
     return (main_html[:start] + f'<div class="surah-page" data-surah="{s["number"]}">' + banner + body
             + "</p></div>" + main_html[end + len("</p>"):])
 
