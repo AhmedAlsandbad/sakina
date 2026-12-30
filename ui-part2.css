@@ -4098,6 +4098,12 @@ html .scene #scNextTx{text-shadow:0 1px 2px rgba(0,0,0,.25)!important}
 html .scene .hub-prayers .lp-ic :is(.ic-ray,.ic-spin,.ic-rise,.ic-sink,.ic-star,.ic-moon,.ic-wave,.ic-shade){transform-box:fill-box;transform-origin:center}
 html .scene .hub-prayers .lp-ic .ic-rise,html .scene .hub-prayers .lp-ic .ic-sink{transform-origin:50% 100%}
 html .hp-tip svg{color:#f6d79a}
+/* row 139 (Apple HIG feedback, Emil Kowalski's press rule): a tap on a prayer shows at once, the drawing gives a little
+   under the finger and comes back (the tip opens as before) */
+html .scene .hub-prayers .lp-ic svg{transition:transform 160ms cubic-bezier(.33,1,.68,1)}
+html .scene .hub-prayers .hp:active .lp-ic svg{transform:scale(.86);transition-duration:90ms}
+@media (prefers-reduced-motion:reduce){html .scene .hub-prayers .hp:active .lp-ic svg{transform:none}}
+html[data-motion="reduce"] .scene .hub-prayers .hp:active .lp-ic svg{transform:none}
 @media (prefers-reduced-motion:no-preference){
   html:not([data-motion="reduce"]) .scene .hub-prayers.lp-on .lp-ic .ic-ray{animation:icRay 3.6s ease-in-out calc(var(--k,0) * .6s) infinite}
   html:not([data-motion="reduce"]) .scene .hub-prayers.lp-on .lp-ic .ic-rise{animation:icRise 7s ease-in-out infinite}
