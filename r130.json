@@ -1,0 +1,87 @@
+{
+ "_bad": [],
+ "393-search-٨٧:١٤": {
+  "overlay": false,
+  "hash": "#quran",
+  "page": 592,
+  "lit": true,
+  "reader": true
+ },
+ "393-search-2:255": {
+  "overlay": false,
+  "hash": "#quran",
+  "page": 42,
+  "lit": true,
+  "reader": true
+ },
+ "393-searchname-الكهف": {
+  "overlay": false,
+  "hash": "#quran",
+  "page": 293,
+  "lit": null,
+  "reader": true
+ },
+ "393-action-55": {
+  "overlay": false,
+  "hash": "#quran",
+  "page": 531,
+  "lit": true,
+  "reader": true
+ },
+ "393-khatma-0": {
+  "overlay": false,
+  "hash": "#quran",
+  "page": 100,
+  "lit": null,
+  "reader": true
+ },
+ "393-link-0": {
+  "overlay": false,
+  "hash": "#quran",
+  "page": 5,
+  "lit": null,
+  "reader": true
+ },
+ "1440-search-٨٧:١٤": {
+  "overlay": false,
+  "hash": "#quran",
+  "page": 591,
+  "lit": true,
+  "reader": true
+ },
+ "1440-search-2:255": {
+  "overlay": false,
+  "hash": "#quran",
+  "page": 41,
+  "lit": true,
+  "reader": true
+ },
+ "1440-searchname-الكهف": {
+  "overlay": false,
+  "hash": "#quran",
+  "page": 293,
+  "lit": null,
+  "reader": true
+ },
+ "1440-action-55": {
+  "overlay": false,
+  "hash": "#quran",
+  "page": 531,
+  "lit": true,
+  "reader": true
+ },
+ "1440-khatma-0": {
+  "overlay": false,
+  "hash": "#quran",
+  "page": 99,
+  "lit": null,
+  "reader": true
+ },
+ "1440-link-0": {
+  "overlay": false,
+  "hash": "#quran",
+  "page": 5,
+  "lit": null,
+  "reader": true
+ }
+}
