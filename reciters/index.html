@@ -61,8 +61,8 @@
 <script>try{(function(){var d=document,s=sessionStorage,h=d.documentElement.lang,L=localStorage.getItem("sakina:lang");if(s.getItem("sakina:langOnce")===h){s.removeItem("sakina:langOnce")}else if(L&&L!==h){var a=d.querySelector('link[rel="alternate"][hreflang="'+L+'"]'),u=a&&a.href,m={"#radio":"radio/","#quran":"quran/","#ruqyah":"ruqyah/","#adhkar":"adhkar/","#prayer":"prayer-times/"};if(u&&L==="en"&&/\/en\/$/.test(u)&&m[location.hash])u+=m[location.hash];if(u&&u!==location.href.split(/[?#]/)[0])location.replace(u)}d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[hreflang],a[data-open-ar]");if(!a)return;if(a.hasAttribute("data-open-ar")){try{s.setItem("sakina:langOnce","ar")}catch(x){}return}try{if(a.classList.contains("lang-switch"))localStorage.setItem("sakina:lang",a.hreflang);else if(a.hreflang!==h)s.setItem("sakina:langOnce",a.hreflang)}catch(x){}})})()}catch(e){}</script>
 <link rel="stylesheet" href="/reciters/directory.css?v=148c3143">
 <script src="/reciters/directory.js?v=75b6a5ce" defer></script>
-<link rel="stylesheet" href="/scenery.css?v=710e54d9">
-<script src="/scenery.js?v=f5d9eec1" data-page="reciters" defer></script>
+<link rel="stylesheet" href="/scenery-page.css?v=ac621d75">
+<script>(function(d){var r=d.documentElement,s=function(){r.classList.toggle("wscr",scrollY>24)};addEventListener("scroll",s,{passive:true});addEventListener("load",function(){s();var c=navigator.connection;if(c&&c.saveData)return;var l=d.createElement("link"),j=d.createElement("script");j.src="/scenery.js?v=e26eea1d";j.dataset.page="reciters";l.rel="stylesheet";l.href="/scenery.css?v=fbb0f51d";l.onload=function(){d.body.appendChild(j)};d.head.appendChild(l)})})(document)</script>
 </head>
 <body class="seo-page">
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
