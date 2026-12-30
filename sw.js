@@ -1,3 +1,3 @@
 /* Sakina service-worker bootstrap.
    The stable worker logic is kept in sw-core.js so this wrapper can force a clean update. */
-importScripts("/sw-core.js?v=63ee1481");
+importScripts("/sw-core.js?v=b83fbc1f");
