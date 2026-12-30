@@ -5364,3 +5364,7 @@ html[data-pv] body #sheet.sk2>.sk-backdrop{-webkit-mask:linear-gradient(#000 cal
 html body .seek-wrap{position:relative}
 html body .seek-wrap .sk-seektip{position:absolute;bottom:calc(100% + 8px);transform:translateX(-50%);padding:3px 9px;border-radius:999px;background:var(--pl-ctrl,var(--gold));color:var(--pl-bg,#fff);font:600 .8125rem/1.3 var(--f-ui,system-ui);font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s}
 html body .seek-wrap.is-drag .sk-seektip{opacity:1}
+
+/* Dec 30 (audit): keyboard focus on an ayah is visible; the text itself is unchanged */
+.surah-text .ayah:focus{outline:none}
+.surah-text .ayah:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:6px}
