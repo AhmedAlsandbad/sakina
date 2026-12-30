@@ -1,0 +1,94 @@
+{
+ "light-محمد عباد": {
+  "kb": true,
+  "dock": "none",
+  "bg": "rgb(251, 246, 233)",
+  "none": "",
+  "rec": "",
+  "rows": 1,
+  "resMax": "495px"
+ },
+ "light-الكهف": {
+  "kb": true,
+  "dock": "none",
+  "bg": "rgb(251, 246, 233)",
+  "none": "",
+  "rec": "",
+  "rows": 5,
+  "resMax": "495px"
+ },
+ "light-blur": {
+  "kb": false,
+  "dock": "block"
+ },
+ "dark-محمد عباد": {
+  "kb": true,
+  "dock": "none",
+  "bg": "rgb(14, 33, 28)",
+  "none": "",
+  "rec": "",
+  "rows": 1,
+  "resMax": "495px"
+ },
+ "dark-الكهف": {
+  "kb": true,
+  "dock": "none",
+  "bg": "rgb(14, 33, 28)",
+  "none": "",
+  "rec": "",
+  "rows": 5,
+  "resMax": "495px"
+ },
+ "dark-blur": {
+  "kb": false,
+  "dock": "block"
+ },
+ "adhkar-bigFalse": {
+  "prog": [
+   48,
+   1208,
+   345,
+   1236
+  ],
+  "acts": [
+   48,
+   1248,
+   345,
+   1292
+  ],
+  "overlap": false,
+  "progText": "لسه ما بدأتش · ١٤ ذكر",
+  "ist": [
+   31,
+   1065,
+   362,
+   1109
+  ],
+  "gridW": 331,
+  "sx": 0
+ },
+ "adhkar-bigTrue": {
+  "prog": [
+   48,
+   1280,
+   345,
+   1315
+  ],
+  "acts": [
+   48,
+   1327,
+   345,
+   1371
+  ],
+  "overlap": false,
+  "progText": "لسه ما بدأتش · ١٤ ذكر",
+  "ist": [
+   31,
+   1126,
+   362,
+   1176
+  ],
+  "gridW": 331,
+  "sx": 0
+ }
+}
