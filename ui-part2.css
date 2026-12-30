@@ -5509,3 +5509,8 @@ html.read-focus .mx-tools button{min-height:48px;padding:2px}
 html.read-focus #qReading .mushaf-page{padding:0 4px!important}
 /* Row 121 follow-up: with the mushaf tools hidden, the page sits in the middle of the height instead of at the top (no crop, no stretch) */
 html.read-focus:not(.mx-ui) #qReading#qReading>.reading-layout{display:flex!important;flex-direction:column;justify-content:center;align-items:stretch!important;min-height:100%}
+/* Row 128 (his Dec 30 iPhone screenshot): in «العصر بعد ١٩ دقيقة» the «بعد» was thin and faded in another weight, so the line
+   read as three pieces. It now takes the time's own face, weight and size, a touch softer in colour, on the same baseline */
+html body .scene #scNextTx .in{font-family:var(--f-body)!important;font-size:clamp(1.0625rem,4.6vw,1.25rem)!important;font-weight:600!important;color:rgba(255,248,236,.9)!important;letter-spacing:0}
+/* the date pill: space on both sides of the dot between the Hijri and the Gregorian date (the pill is inline-block, so no gap) */
+html body .scene #hubDate .hd-sep{margin-inline:6px}
