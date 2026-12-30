@@ -10,11 +10,11 @@ SAFE = "document.documentElement.style.setProperty('--qa-safe','1')"
 M = """() => { const r = s => { const e = document.querySelector(s); if (!e) return null; const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0) return 'hidden'; const b = e.getBoundingClientRect(); return [Math.round(b.left), Math.round(b.top), Math.round(b.right), Math.round(b.bottom)]; };
   return { vw: innerWidth, vh: innerHeight, ui: document.documentElement.classList.contains('mx-ui'), focus: document.documentElement.classList.contains('read-focus'),
     art: r('#qReading .mushaf-art'), sheet: r('#qReading .mushaf-sheet'), page: r('#qReading .mushaf-page'), top: r('#mxTop'), bot: r('#mxBot'), pill: r('#mxBot .mx-pills, .mx-pp'), slider: r('#mxBot input[type=range]'),
-    listen: (document.querySelector('#mxBot [data-mx="listen"]') || {}).textContent, listenCls: (document.querySelector('#mxBot [data-mx="listen"]') || {}).className, meta: (document.getElementById('mxMeta') || {}).textContent }; }"""
+    listen: (document.querySelector('#mxBot [data-mx="listen"]') || {}).textContent, listenCls: (document.querySelector('#mxBot [data-mx="listen"]') || {}).className, meta: (document.getElementById('mxMeta') || {}).textContent, lay: [ '#qReading', '#qReading>.reading-layout', '#qReading .mushaf-stage, #qReading .mushaf-view', '#qReading .mushaf-art-host' ].map(s => { const e = document.querySelector(s); if (!e) return [s, null]; const b = e.getBoundingClientRect(), c = getComputedStyle(e); return [s, Math.round(b.top), Math.round(b.bottom), c.display, c.flexDirection, c.justifyContent, c.alignItems, c.marginTop, c.marginBottom, c.paddingTop, c.paddingBottom, c.height, c.minHeight]; }) }; }"""
 res = {}
 with sync_playwright() as p:
     b = p.chromium.launch()
-    for name, w, h in (("chrome-ios", 393, 695), ("safari", 393, 659), ("installed", 393, 852), ("small", 375, 600)):
+    for name, w, h in (("chrome-ios", 393, 695), ("safari", 393, 659), ("installed", 393, 852), ("small", 375, 600), ("c500", 500, 900)):
         ctx = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=2, is_mobile=True, has_touch=True, locale="ar", timezone_id="Asia/Dubai")
         ctx.add_init_script(INIT); pg = ctx.new_page()
         pg.goto(base + "/?quran=read#quran", wait_until="load"); pg.wait_for_selector("#qReading .mushaf-art", timeout=25000); pg.wait_for_timeout(1200)
