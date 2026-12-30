@@ -174,7 +174,7 @@ html:not([data-motion="reduce"]):not(.wp-home) .wscene .ink{stroke-dasharray:36;
 @keyframes w-cres{0%,100%{rotate:-6deg}50%{rotate:6deg}}
 @keyframes w-rib{0%,100%{rotate:-5deg}50%{rotate:7deg}}
 /* the leaf that turns: it lifts at its edge, stands up over the spine and comes down on the other side; at rest it lies exactly on the page */
-@keyframes w-leaf-t{0%,46%{opacity:1;transform:none}56%{transform:scaleX(.82) skewY(-9deg)}66%{transform:scaleX(.16) skewY(-34deg)}69%{transform:scaleX(-.1) skewY(-38deg)}80%{transform:scaleX(-.8) skewY(-10deg)}90%,99%{opacity:1;transform:scaleX(-1)}100%{opacity:0;transform:scaleX(-1)}}
+@keyframes w-leaf-t{0%,46%{opacity:1;transform:none}56%{transform:scaleX(.82) skewY(-9deg)}65%{transform:scaleX(.3) skewY(-27deg)}71%{transform:scaleX(-.3) skewY(-27deg)}80%{transform:scaleX(-.8) skewY(-10deg)}90%,99%{opacity:1;transform:scaleX(-1)}100%{opacity:0;transform:scaleX(-1)}}
 @keyframes w-leaf-l{0%,30%,100%{opacity:1;transform:scaleX(-1)}48%{transform:scaleX(-.93) skewY(-6deg)}62%{transform:scaleX(-.98) skewY(-2deg)}74%{transform:scaleX(-.95) skewY(-4.500deg)}}
 @keyframes w-shut{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.8) skewY(var(--sk,2deg))}}
 @keyframes w-light{50%{opacity:calc(var(--warm)*.2)}}
