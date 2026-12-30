@@ -284,3 +284,11 @@ def part_edge(pw, w="390", names="", shots=""):
             if n == "new": p.screenshot(path=f"{O}/site-edge-{k}.jpg", type="jpeg", quality=60, full_page=True)
             p.context.close()
     b.close()
+def part_prog(pw):
+    """the adhkar count row, at rest and stuck, with text cut or covered (his note 122)"""
+    b = pw.chromium.launch(); C = "()=>{const r=document.querySelector('#v-adhkar .progress-row'),o=[];for(const e of r.querySelectorAll('*')){if(!e.getClientRects().length||![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const q=e.getBoundingClientRect(),h=document.elementFromPoint(q.left+3,q.top+q.height/2),k=document.elementFromPoint(q.right-3,q.top+q.height/2);o.push([e.textContent.trim().slice(0,30),Math.round(q.left),Math.round(q.right),e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline'?'CUT':'',e.contains(h)&&e.contains(k)?'':'COVERED '+((h&&!e.contains(h)?h:k)||{}).className])}return [r.className,o]}"
+    for w in (360, 390, 440):
+        p = page(b, "light", 600, w, 800); p.goto(A + "/#adhkar", wait_until="load"); settle(p); p.wait_for_timeout(1500)
+        p.evaluate("()=>{const r=document.querySelector('#v-adhkar .progress-row');scrollTo({top:r.getBoundingClientRect().top+scrollY-300,behavior:'instant'})}"); p.wait_for_timeout(500); print(w, "rest", p.evaluate(C)); p.screenshot(path=f"{O}/site-prog-{w}-0.jpg", type="jpeg", quality=80)
+        p.evaluate("()=>{const r=document.querySelector('#v-adhkar .progress-row');scrollTo({top:scrollY+900,behavior:'instant'})}"); p.wait_for_timeout(700); print(w, "stuck", p.evaluate(C)); p.screenshot(path=f"{O}/site-prog-{w}-1.jpg", type="jpeg", quality=80); p.context.close()
+    b.close()
