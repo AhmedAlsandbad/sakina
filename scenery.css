@@ -154,3 +154,7 @@ html:root.wp-home body #hero :is(.radio-volume-panel,#retryBtn){grid-column:1/-1
 @media(max-width:430px){html:root.wp-home body #onAir{flex-wrap:wrap}html:root.wp-home body #onAir .oa-copy{flex:1 1 0;min-width:0}html:root.wp-home body #onAir .oa-go{flex:1 0 100%;order:9}}
 /* the arch has its own quiet arrival (the text), so the card itself is simply there */
 html:root.wp-home body #v-radio>#ayahDay{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+/* visible edge to visible edge (his note: the gaps are too large): 16 under the radio's feet, 30 above the arch and 30 under it */
+html:root.wp-home body #v-radio>#stations.stations{margin-top:16px!important;padding-bottom:18px!important}
+html:root.wp-home body #v-radio>#ayahDay.ayah-day{margin-top:-2px!important}
+html:root.wp-home body #v-radio>.hub-note-wrap{margin-top:2px!important}html:root.wp-home body #v-radio>.hub-note-wrap>.hub-note{margin-top:8px!important}
