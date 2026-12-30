@@ -5455,3 +5455,14 @@ html body footer .credit{margin-top:8px;padding-top:16px}
 /* read and listen: every shelf begins 30 px under the one before it, visible edge to visible edge (his note: the gaps are too large) */
 html body #v-quran #recShelves>.rec-shelf>.group-h{margin-top:20px!important}html body #v-quran #recShelves>#surahShelf.rec-shelf>.group-h{margin-top:30px!important}html body #v-quran #recShelves>#pioneersShelf.rec-shelf>.group-h{margin-top:22px!important}
 html body #v-quran #hubClips.hub-clips-quran{margin-top:20px!important}html body #v-quran #radioListHeading.sh{margin-top:20px!important}
+/* row 111, part two (Dec 30): home gaps read from the visible edge of one block to the next. Station cards to
+   «آية اليوم» was 50 (the shelf's own 18 px bottom padding plus 32), «آية اليوم» to «عملت سكينة» 43 (the line box
+   adds about 12); both now about 32. Footer: diamond to logo 56, links button to the thin line 42, social icons
+   to the tab bar 83; all now 24. The hero, the prayer strip and the scene are not touched. */
+html body #v-radio>#ayahDay{margin-top:2px!important}
+html body #v-radio>.hub-note-wrap{margin-top:6px!important}
+html body footer{padding-top:0;padding-bottom:0}
+html body footer .wrap{padding-top:20px;padding-bottom:0}
+html body footer .foot-sadaqa{margin-bottom:0}
+html body footer .credit{margin-top:8px}
+@media(max-width:859px){html body:has(#v-radio) footer{margin-bottom:-17px}}
