@@ -247,8 +247,49 @@
       }).join("") + "</ul>"
     : "<p>" + esc(T.marksNone) + "</p>");
 
+  /* Row 35 (Dec 31): move your progress to another device. A file with what Sakina keeps on this device (settings,
+     wird, quiz, counters, favourites, history), without the caches it can fetch again; restoring it adds those
+     entries back on the new device. Nothing leaves the device unless you send the file yourself. */
+  var B = EN ? { t: "Move your progress to another device", p: "Save a file with everything Sakina keeps on this device, then open it here on the other device. Nothing is uploaded; the file stays with you.",
+      save: "Save a backup file", load: "Restore from a file", ok: "Restored. The page will reload.", bad: "This file is not a Sakina backup.", ask: "Replace the progress on this device with the one in this file?" }
+    : { t: "انقل تقدّمك إلى جهاز آخر", p: "احفظ ملفًا فيه كل ما تحفظه سكينة على هذا الجهاز، ثم افتحه من هنا على الجهاز الآخر. لا يُرفع شيء إلى أي مكان، ويبقى الملف معك.",
+      save: "احفظ نسخة من تقدّمك", load: "استرجع نسخة من ملف", ok: "تمت الاستعادة، وستُحدَّث الصفحة الآن.", bad: "هذا الملف ليس نسخة من سكينة.", ask: "هل تستبدل تقدّم هذا الجهاز بما في الملف؟" };
+  html += card(B.t, "<p>" + esc(B.p) + '</p><p class="prog-backup"><button type="button" class="chip" id="progBackup">' + esc(B.save) +
+    '</button> <button type="button" class="chip" id="progRestore">' + esc(B.load) + '</button><input type="file" id="progRestoreFile" accept="application/json,.json" hidden></p>' +
+    '<p class="muted" id="progBackupMsg" role="status"></p>');
+
   html += '<p class="prog-note">' + esc(T.note) + "</p>";
   root.innerHTML = html;
+
+  (function backup() {
+    var skip = function (k) { return /^sakina:(c:|lru:)/.test(k); };
+    var mine = function (k) { return typeof k === "string" && /^sakina[:\-]/.test(k) && !skip(k); };
+    var msg = document.getElementById("progBackupMsg"), file = document.getElementById("progRestoreFile");
+    var save = document.getElementById("progBackup"), load = document.getElementById("progRestore");
+    if (!save || !load || !file) return;
+    save.addEventListener("click", function () {
+      var data = {};
+      try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (mine(k)) data[k] = localStorage.getItem(k); } } catch (e) {}
+      var d = new Date(), day = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+      var blob = new Blob([JSON.stringify({ app: "sakina", v: 1, saved: d.toISOString(), data: data })], { type: "application/json" });
+      var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "sakina-backup-" + day + ".json";
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    });
+    load.addEventListener("click", function () { file.value = ""; file.click(); });
+    file.addEventListener("change", function () {
+      var f = file.files && file.files[0]; if (!f) return;
+      var r = new FileReader();
+      r.onload = function () {
+        var o = null; try { o = JSON.parse(r.result); } catch (e) {}
+        var keys = o && o.app === "sakina" && o.data && typeof o.data === "object" ? Object.keys(o.data).filter(function (k) { return mine(k) && typeof o.data[k] === "string"; }) : [];
+        if (!keys.length) { msg.textContent = B.bad; return; }
+        if (!confirm(B.ask)) return;
+        keys.forEach(function (k) { try { localStorage.setItem(k, o.data[k]); } catch (e) {} });
+        msg.textContent = B.ok; setTimeout(function () { location.reload(); }, 900);
+      };
+      r.readAsText(f);
+    });
+  })();
 
   var btn = document.getElementById("progReminderBtn");
   if (btn) btn.addEventListener("click", function () {

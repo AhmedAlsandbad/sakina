@@ -579,6 +579,62 @@ def add_quiz_link(main_html: str, path: str, en: bool) -> str:
     a = (f'<a href="/en/memorization-quiz/?surah={s["number"]}">Test your memorization of Surah {esc(en_names.get(slug, slug))}</a>' if en
          else f'<a href="/memorization-quiz/?surah={s["number"]}">اختبر حفظك لسورة {esc(s["name"])}</a>')
     return main_html[:at] + a + main_html[at:]
+_CONTENT = None
+
+
+def _content() -> dict:
+    global _CONTENT
+    if _CONTENT is None:
+        _CONTENT = load_content()
+    return _CONTENT
+
+
+def add_surah_opening(main_html: str, page: dict, en: bool, content: dict) -> str:
+    """Row 28 (thin reciter x surah pages, T-20): each page also shows the opening ayahs of the surah, verbatim from the
+    Tanzil Uthmani text the surah pages use, and where the surah sits in the Madina mushaf, with links to read it."""
+    if not re.fullmatch(r"(en/)?reciters/[a-z0-9-]+/[a-z0-9-]+", page["path"].strip("/")) or 'class="box rs-open"' in main_html \
+            or 'data-related="surah"' not in main_html:
+        return main_html
+    slug = page["path"].rstrip("/").rsplit("/", 1)[-1]
+    by_slug, _, en_names = surah_nav_data()
+    reg = by_slug.get(slug)
+    if not reg:
+        return main_html
+    n = reg["number"]; s = content["surahs"][n]
+    picked, words = [], 0
+    for a in s["ayahs"]:
+        picked.append(a); words += len(a["text"].split())
+        if words >= 24 or len(picked) == 5:
+            break
+    text = " ".join(f'{esc(a["text"])} <span class="ayah-num">﴿{ar_num(a["n"])}﴾</span>' for a in picked)
+    if n not in (1, 9):  # the basmala on a line of its own, as on the surah page; the text itself is unchanged
+        m = re.match(r"(\S+ \S+ \S+ \S+) ", text)
+        if m and HARAKAT_RE.sub("", m.group(1)) == BASMALA_BARE:
+            text = '<span class="basmala">' + m.group(1) + "</span> " + text[m.end():]
+    pages = [p for p, _, _ in surah_page_starts(n)]
+    name = esc(s["name_ar"]) if not en else esc(en_names.get(slug) or s["name_translit"])
+    hub = f'/en/surahs/{slug}/' if en else f'/surahs/{slug}/'
+    mus = f'/mushaf/?surah={n}'
+    if en:
+        where = (f"In the Madina mushaf, Surah {name} is on page {pages[0]}." if len(pages) == 1 else
+                 f"In the Madina mushaf, Surah {name} runs from page {pages[0]} to page {pages[-1]}.") if pages else ""
+        head = f"Text of Surah {name}" if len(picked) == len(s["ayahs"]) else f"Opening of Surah {name}"
+        box = (f'<section class="box rs-open"><h2>{head}</h2>'
+               f'<p class="quran" lang="ar" dir="rtl">{text}</p>'
+               f'<p>{where} <a href="{hub}#text">Read the whole surah</a> · <a href="{mus}">Open it in the mushaf</a></p>'
+               '<p class="muted">Quran text in the Uthmani script, Hafs from Asim, from the Tanzil Project (CC BY 3.0), unchanged.</p></section>')
+    else:
+        where = (f"تقع سورة {name} في مصحف المدينة في الصفحة {ar_num(pages[0])}." if len(pages) == 1 else
+                 f"تقع سورة {name} في مصحف المدينة من الصفحة {ar_num(pages[0])} إلى الصفحة {ar_num(pages[-1])}.") if pages else ""
+        head = f"نص سورة {name}" if len(picked) == len(s["ayahs"]) else f"مطلع سورة {name}"
+        box = (f'<section class="box rs-open"><h2>{head}</h2>'
+               f'<p class="quran" lang="ar">{text}</p>'
+               f'<p>{where} <a href="{hub}#text">اقرأ السورة كاملة</a> · <a href="{mus}">افتحها في المصحف</a></p>'
+               '<p class="muted">النص القرآني بالرسم العثماني برواية حفص عن عاصم، من مشروع تنزيل (CC BY 3.0) دون تغيير.</p></section>')
+    at = main_html.find('<section class="box" data-related="surah">')
+    if at < 0:
+        at = main_html.rfind("</article>")
+    return main_html if at < 0 else main_html[:at] + box + main_html[at:]
 
 
 BASMALA_RE = re.compile(r'(<span class="ayah" id="ayah-1">)(\S+ \S+ \S+ \S+) ')
@@ -1233,6 +1289,7 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
         main_html = add_quran_find(main_html, page["path"], en)
         main_html = fix_reciter_count(main_html, en)
         main_html = add_quiz_link(main_html, page["path"], en)
+        main_html = add_surah_opening(main_html, page, en, _content())
         icon = (f'<button type="button" class="seo-share-ic" data-share aria-label="{"Share this page" if en else "مشاركة الصفحة"}">{SHARE_ICON}</button>')
         main_html = main_html.replace("</h1>", "</h1>" + icon, 1)
         # adhkar/dua pages (Mo, Dec 27: design + slow opening): the dua itself
