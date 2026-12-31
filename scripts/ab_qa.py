@@ -175,7 +175,7 @@ with sync_playwright() as p:
     try:
         ctx = mk(b, 390, 844, "light"); pg = ctx.new_page()
         pg.goto(base + "/#quran", wait_until="load"); pg.wait_for_timeout(3500)
-        res["D-rest"] = pg.evaluate("""() => { const f = document.getElementById('recFilters'), a = document.getElementById('allRecs'), sh = document.querySelector('#recShelves .rec-shelf:not([hidden])');
+        res["D-rest"] = pg.evaluate("""() => { const f = document.getElementById('recFilters'), a = document.getElementById('recsHead'), sh = document.querySelector('#recShelves .rec-shelf:not([hidden])');
           return { fadeStart: f && f.classList.contains('fx-s'), fadeEnd: f && f.classList.contains('fx-e'), allTop: a && Math.round(a.getBoundingClientRect().top), shelfTop: sh && Math.round(sh.getBoundingClientRect().top),
             open: (document.querySelector('.rec-open-tx') || {}).textContent, frame: getComputedStyle(document.querySelector('#radList .rows') || document.body).borderTopWidth }; }""")
         pg.screenshot(path=f"{out}/abD-listen.png")
