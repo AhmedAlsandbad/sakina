@@ -95,9 +95,14 @@
      (it changes with the player, the tabs and the phone), so the last lines and the footer
      are never covered (Dec 24, his note). */
   var dock = document.getElementById("dock") || document.querySelector(".seo-dock");
-  if (dock && "ResizeObserver" in window) new ResizeObserver(function () {
-    var h = dock.getBoundingClientRect().height; if (h > 20) de.style.setProperty("--dock-h", Math.round(h + 8) + "px");
-  }).observe(dock);
+  /* row 36 (Dec 31): article pages only; on the app, app-core.js is the one writer of --dock-h. */
+  if (dock && dock.id !== "dock" && "ResizeObserver" in window) {
+    var dockLast = "";
+    new ResizeObserver(function () {
+      var h = dock.getBoundingClientRect().height, v = h > 20 ? Math.round(h + 8) + "px" : "";
+      if (v && v !== dockLast) { dockLast = v; de.style.setProperty("--dock-h", v); }
+    }).observe(dock);
+  }
 
   /* Bottom tabs: one soft pill that slides to the tab you open (instead of jumping). */
   var tabs = document.querySelector(".tabs-bottom");
