@@ -4603,7 +4603,7 @@ html body #v-quran .rec-cell>.rec-card>small{margin-top:2px!important}
    station keep a readable line length. */
 @media (max-width:379px){html body #onAir{flex-wrap:wrap}html body #onAir .oa-copy{flex:1 1 0;min-width:0}html body #onAir .oa-go{flex:1 0 100%;order:9}}
 html body #onAir .oa-till{white-space:nowrap}
-html.read-focus #v-quran>*:not(#qReading),html.read-focus #qReading>*:not(.reading-layout):not(#mxTop):not(#mxBot):not(#mxSheet):not(#ayahBar){display:none!important}
+html.read-focus #v-quran>*:not(#qReading),html.read-focus #qReading>*:not(.reading-layout):not(#mxTop):not(#mxBot):not(#mxSheet):not(#ayahBar):not(.mx-recall):not(.mx-auto):not(.mx-autoline){display:none!important}
 /* ===== Mushaf full screen and ayah bar (Dec 26, his ask: a professional mushaf with its options inside) ===== */
 html.read-focus #qReading{position:fixed!important;inset:0!important;z-index:70;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
   background:var(--rp-bg)!important;padding:calc(env(safe-area-inset-top,0px) + 6px) 0 calc(env(safe-area-inset-bottom,0px) + 6px)!important;margin:0!important}
@@ -5542,11 +5542,77 @@ html.read-focus .mx-tools button{min-height:48px;padding:2px}
 html.read-focus #qReading .mushaf-page{padding:0 4px!important}
 /* Row 121 follow-up: with the mushaf tools hidden, the page sits in the middle of the height instead of at the top (no crop, no stretch) */
 html.read-focus:not(.mx-ui) #qReading#qReading>.reading-layout{display:flex!important;flex-direction:column;justify-content:center;align-items:stretch!important;min-height:100%}
+/* Row 124 (Dec 30, his «ضيف الستة كلهم»): three ribbons with names: ورد (the green one he has), حفظ and مراجعة. Each has its own
+   place in the margin, its own colour and its own end, so colour is never the only sign. */
+#qReading .rib2{display:block!important;position:absolute;top:-22px;inset-inline-end:34px;width:14px;height:26px;background:linear-gradient(#3a6a8c,#284d68);box-shadow:0 2px 4px rgba(0,0,0,.25);z-index:2;pointer-events:none;transform-origin:50% 0}
+#qReading .rib-rev{inset-inline-end:54px;background:linear-gradient(#a3502f,#7d3b21);clip-path:polygon(0 0,100% 0,100% 74%,50% 100%,0 74%)}
+#qReading .ayahPolygon.is-rev{fill:#b5653d;fill-opacity:.2}#qReading .ayahPolygon.is-hifz{fill:#4f86ab;fill-opacity:.2}#qReading .ayahPolygon.is-stop{fill:#c9a24f;fill-opacity:.22}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) #qReading .mushaf-sheet.has-ribbon.rib-drop:not(.drop-ribbon)::after{animation:none}
+  html:not([data-motion="reduce"]) #qReading :is(.drop-hifz .rib-hifz,.drop-rev .rib-rev){animation:ribDrop .9s cubic-bezier(.22,1.2,.36,1) both}
+  html:not([data-motion="reduce"]) #qReading .ayahPolygon:is(.is-hifz,.is-rev).rib-here{animation:ribGlow 1.8s ease-out both}
+}
+.ab-row[hidden]{display:none}.ab-ribs{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}
+.ab-ribs button{font-size:.875rem;font-weight:600}.ab-ribs small{font-weight:400;font-size:.75rem;color:var(--dim)}
+.ab-ribs button[aria-pressed="true"]{background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.mx-prow{display:flex;align-items:stretch}.mx-prow>[data-place]{flex:1;min-width:0}.mx-list .mx-lift{display:grid;grid-template-columns:none;place-items:center;flex:none;width:48px;padding:0;color:var(--dim)}
+/* with the tools out, the page starts just low enough for its ribbons to show under the top bar; and a message shows over the full screen */
+html.read-focus.mx-ui #qReading#qReading .reading-layout:has(.has-ribbon,.rib2){padding-top:26px!important}
+/* a message shows over the page and its tools, never over the open ayah bar or a sheet */
+html.read-focus:is(:has(#ayahBar:not([hidden])),:has(#mxSheet:not([hidden]))) .toast{visibility:hidden}
+html.read-focus .toast{z-index:73;bottom:calc(env(safe-area-inset-bottom,0px) + 24px)}html.read-focus.mx-ui .toast{bottom:calc(var(--mx-bot,110px) + 12px)}
+/* at night the page is drawn inverted, so a colour laid on it is given as its opposite: each ayah then shows in its ribbon's own colour */
+:is(html.tahajjud,:root[data-theme="dark"]) #qReading .ayahPolygon.is-recited{fill:#826897}
+:is(html.tahajjud,:root[data-theme="dark"]) #qReading .ayahPolygon.is-rev{fill:#4a9ac2;fill-opacity:.26}
+:is(html.tahajjud,:root[data-theme="dark"]) #qReading .ayahPolygon.is-hifz{fill:#b07954;fill-opacity:.26}
+:is(html.tahajjud,:root[data-theme="dark"]) #qReading .ayahPolygon.is-stop{fill:#365db0;fill-opacity:.24}
+:is(html.tahajjud,:root[data-theme="dark"]) #qReading .ayahPolygon.is-place{fill:#365db0!important}
+/* Row 124: the sheet that keeps pages for reading with no internet */
+.mx-off{display:grid;gap:12px;padding-bottom:8px}.mx-oset{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 12px;padding:12px 14px;border:1px solid var(--rule);border-radius:16px}
+.mx-oset .mx-mc b{display:block;font-weight:600}.mx-oset .mx-mc small{display:block;color:var(--dim);font-size:.8125rem;margin-top:2px;font-variant-numeric:tabular-nums}
+.mx-oset .chip{min-height:44px;min-width:76px;justify-content:center}.mx-oset .chip:disabled{opacity:.45}
+.mx-obar{grid-column:1/-1;height:4px;border-radius:4px;background:linear-gradient(to left,var(--gold) var(--got,0%),color-mix(in srgb,var(--rule) 70%,transparent) var(--got,0%))}
+.mx-onote{margin:4px 2px 0;color:var(--dim);font-size:.8125rem;line-height:1.8}.mx-owipe{justify-self:start;min-height:44px}
+#readingVerses [data-page-near]{margin-top:8px}
+/* Row 124: the day's reading, one quiet line under the surah's name in full screen */
+.mx-title .mx-wird{font-size:.75rem;color:var(--gold);line-height:1.5}.mx-title .mx-wird[hidden]{display:none}
+html.read-focus.has-wird{--mx-top:calc(env(safe-area-inset-top,0px) + 76px)}
+/* Row 124: «اختبر حفظك». The covers and the ayah numbers lie over the page, each on a sheet of its own the same size */
+.mx-recalling #qReading#qReading .mushaf-art-host:not(.is-wait){display:grid!important;align-items:start}
+.mx-recalling #qReading .mushaf-art-host>svg{grid-area:1/1}
+#qReading#qReading .mx-cover{filter:none!important;pointer-events:none}#qReading .mx-nums{pointer-events:none}
+.mx-cover .cv{fill:var(--rp-bg,var(--panel));stroke:var(--rp-bg,var(--panel));stroke-width:1.2;opacity:1}.mx-cover .cv.open{opacity:0}
+@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .mx-cover .cv{transition:opacity .28s ease-out}}
+.mx-recall{position:fixed;z-index:73;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);display:flex;align-items:center;gap:8px;max-width:calc(100% - 16px);padding:6px 14px 6px 6px;border-radius:999px;white-space:nowrap;
+  background:color-mix(in srgb,var(--panel) 96%,transparent);border:1px solid var(--rule);box-shadow:0 10px 26px -14px rgba(0,0,0,.5);font-size:.875rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.mx-recall[hidden]{display:none}.mx-recall .chip{min-height:44px}.mx-recall [data-rc=end]{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+html.mx-ui .mx-recall{bottom:calc(var(--mx-bot) + 8px)}
+html.read-focus.mx-recalling:not(.mx-ui) #qReading#qReading .reading-layout{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 72px)!important}
+/* Row 124: the page that moves by itself: a small bar, and a thin line of the time left at the very bottom */
+.mx-auto{position:fixed;z-index:73;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 12px);display:flex;align-items:center;gap:6px;max-width:calc(100% - 16px);padding:4px 6px;border-radius:999px;white-space:nowrap;
+  background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--rule);box-shadow:0 10px 26px -14px rgba(0,0,0,.5);color:var(--ink)}
+.mx-auto[hidden],.mx-autoline[hidden]{display:none}.mx-auto .chip{min-height:44px;min-width:72px;justify-content:center}.mx-auto .mx-ic{width:44px;height:44px}
+.mx-autoline{position:fixed;z-index:73;left:0;right:0;bottom:0;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:100% 50%}.mx-autoline.is-held{opacity:.4}
+html.mx-ui .mx-auto{bottom:calc(var(--mx-bot) + 8px)}html.mx-ui .mx-autoline{bottom:var(--mx-bot)}
+html.read-focus.mx-autoing:not(.mx-ui) #qReading#qReading .reading-layout{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 72px)!important}
+/* the note on a page that could not open reads in every look (it was dark on dark at night) */
+#qReading#qReading .mushaf-art-host>p,#qReading#qReading .mushaf-art-host>[data-page-near]{color:var(--ink)!important}#qReading .mushaf-art-host>p{line-height:1.8;padding-inline:12px;text-align:center}
+/* messages in full screen take one line where they can, and stand above the way back */
+html.read-focus .toast{width:max-content;max-width:calc(100% - 32px)}html.read-focus.mx-ui:has(.mx-pills>.mx-back:not([hidden])) .toast{bottom:calc(var(--mx-bot,110px) + 64px)}
+html.read-focus #qReading#qReading>.mx-recall:not([hidden]){display:flex!important}#qReading .ayahPolygon:focus{outline:none}
+#qReading .ayahPolygon:focus{outline:none}
 /* Row 128 (his Dec 30 iPhone screenshot): in «العصر بعد ١٩ دقيقة» the «بعد» was thin and faded in another weight, so the line
    read as three pieces. It now takes the time's own face, weight and size, a touch softer in colour, on the same baseline */
 html body .scene #scNextTx .in{font-family:var(--f-body)!important;font-size:clamp(1.0625rem,4.6vw,1.25rem)!important;font-weight:600!important;color:rgba(255,248,236,.9)!important;letter-spacing:0}
 /* the date pill: space on both sides of the dot between the Hijri and the Gregorian date (the pill is inline-block, so no gap) */
 html body .scene #hubDate .hd-sep{margin-inline:6px}
+/* phone on its side, in this mode only: the page takes the width so its words can be read, and it is what glides down */
+@media (orientation:landscape) and (max-height:500px){html.read-focus.mx-autoing #qReading#qReading#qReading .mushaf-art{width:min(100%,760px)!important}html.read-focus.mx-autoing #qReading#qReading#qReading>.reading-layout{overflow-y:auto!important;justify-content:flex-start!important}}
+html.read-focus:is(:has(#ayahBar:not([hidden])),:has(#mxSheet:not([hidden]))) .mx-auto{visibility:hidden}
+/* the page is drawn through a filter at night, which lifts it over plain neighbours: the covers and numbers are lifted higher */
+#qReading .mushaf-art-host>.mx-cover{position:relative;z-index:1}#qReading .mushaf-art-host>.mx-nums{position:relative;z-index:2}
+html.mx-ui:has(.mx-pills>.mx-back:not([hidden])) .mx-recall{bottom:calc(var(--mx-bot) + 60px)}
+html.mx-ui:has(.mx-pills>.mx-back:not([hidden])) .mx-auto{bottom:calc(var(--mx-bot) + 60px)}
 /* Row 129 (Dec 30): the sky's radio button while it connects: signal arcs close in on the dial's dot in place of the
    spinner, the label slides when the state changes, and the button springs once when the sound arrives */
 html .scene #sceneListen.loading::before{content:none}
@@ -5740,3 +5806,27 @@ html body #v-adhkar #adhList .dhikr>p{text-align:center!important}html body #v-a
 html body #v-quran :is(.list-tools,.rad-filters,.rad-cats){-webkit-mask:none!important;mask:none!important}
 html:not([data-motion="reduce"]) #v-adhkar #adhList.adh-one .dhikr-cell.ad-in .dhikr>p{-webkit-mask:none;mask:none;animation:none}
 html body #rReader .part h3.rq-head span.rq-t{font:700 1.625rem/1.5 "Aref Ruqaa",Tahoma,sans-serif!important;color:var(--gold)}
+
+/* S8: the timer panel says what it will stop; the line shrinks with an ellipsis, the title never does */
+html body #sheet.sk2 .sk-panel-h{gap:8px}
+html body #sheet.sk2 .sk-panel-h .sk-panel-for{flex:1 1 0!important;width:0;min-width:0!important;text-align:center;font-size:.8125rem;opacity:.72;white-space:nowrap;overflow:hidden!important;text-overflow:ellipsis}
+html body #sheet.sk2 .sk-panel-h .sk-panel-for:empty{display:none}
+html body #sheet.sk2 .sk-panel-h b{white-space:nowrap;flex:0 0 auto}
+/* rows 73 and 83: a search ignores the reciter filter and says so */
+.rec-filter-note{margin:4px 0 12px;font-size:.875rem;line-height:1.5;color:var(--dim)}
+
+/* design finding 11 (Dec 30): the reminders sheet title was the last title still in the old Naskh face; it joins the one heading face */
+html body .sakina-reminder-title h2{font-family:var(--f-display2);font-weight:600}
+/* row 85 (Dec 30): the player's small menus (timer, «المزيد») open in 200 ms, inside the 180 to 220 ms the motion plan gives menus.
+   Presses (120 ms), the player (320 ms), the photo crossfade, swipe-down and the pause when the page is hidden were already in place. */
+@keyframes skPanelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) body #sheet.sk2.sk-sleep-open .sleep-quick.sk-panel,html:not([data-motion="reduce"]) body #sheet.sk2.sk-more-open .sk-more-panel{animation:skPanelIn 200ms cubic-bezier(.33,1,.68,1) both}}
+/* row 86: «تراجع» inside a toast */
+html .toast.has-undo{pointer-events:auto;display:inline-flex;white-space:nowrap;width:max-content;align-items:center;gap:12px;padding-inline:18px 8px}
+html .toast .toast-undo{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:color-mix(in srgb,var(--night) 14%,transparent);color:inherit;font:inherit;font-weight:700;cursor:pointer}
+
+/* row 28 (Dec 31): opening ayahs on reciter x surah pages, in the Quran face like the surah page */
+html body .seo-content section.box.rs-open .quran{font-family:var(--f-quran);font-size:1.3rem;line-height:2.15;text-align:center!important;text-wrap:balance;margin-bottom:16px}
+html body .seo-content section.box.rs-open .basmala{display:block;color:var(--gold)}
+html body .seo-content section.box.rs-open .ayah-num{font-size:.85em;color:var(--gold);white-space:nowrap}
+html.read-focus .toast.has-undo{white-space:normal;text-align:start}html .toast .toast-undo{flex:none;min-height:44px;white-space:nowrap}

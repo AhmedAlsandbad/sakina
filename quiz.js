@@ -78,6 +78,18 @@
   var cache = {};
   var state = load();
   var session = null;
+  /* row 35 (Dec 31): links can open the quiz already set up, e.g. /memorization-quiz/?surah=67 or ?juz=29&mode=next&count=5.
+     Only known values are taken; the choice is kept like any other pick. */
+  (function deepLink() {
+    try {
+      var q = new URLSearchParams(location.search), P = state.prefs, n;
+      if ((n = parseInt(q.get("surah"), 10)) >= 1 && n <= 114) { P.scope = "surah"; P.surah = n; }
+      else if ((n = parseInt(q.get("juz"), 10)) >= 1 && n <= 30) { P.scope = "juz"; P.juz = n; }
+      else if (["amma", "short", "all"].indexOf(q.get("scope")) >= 0) P.scope = q.get("scope");
+      if (["mixed", "next", "complete", "which", "mutashabihat"].indexOf(q.get("mode")) >= 0) P.mode = q.get("mode");
+      if ([5, 10, 20].indexOf(parseInt(q.get("count"), 10)) >= 0) P.count = parseInt(q.get("count"), 10);
+    } catch (e) {}
+  })();
 
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   var ARD = "٠١٢٣٤٥٦٧٨٩";

@@ -36,16 +36,23 @@
         if (!db.objectStoreNames.contains(TRACKS)) db.createObjectStore(TRACKS, { keyPath: "url" });
         if (!db.objectStoreNames.contains(META)) db.createObjectStore(META, { keyPath: "url" });
       };
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => reject(req.error || new Error("idb_open_failed"));
+      /* row 78 (Dec 30): a failed open or a connection the browser closed (iOS does this in the background) is
+         not kept for the whole visit: the next use opens the database again */
+      req.onsuccess = () => { const db = req.result; db.onclose = () => { dbPromise = null; }; db.onversionchange = () => { db.close(); dbPromise = null; }; resolve(db); };
+      req.onerror = () => { dbPromise = null; reject(req.error || new Error("idb_open_failed")); };
     });
     return dbPromise;
   }
+  async function getTx(stores, mode) {
+    for (let i = 0; ; i++) {
+      const db = await openDB();
+      try { return db.transaction(stores, mode); } catch (e) { dbPromise = null; if (i) throw e; }
+    }
+  }
 
   async function dbGet(storeName, key) {
-    const db = await openDB();
+    const tx = await getTx(storeName, "readonly");
     return new Promise((resolve, reject) => {
-      const tx = db.transaction(storeName, "readonly");
       const req = tx.objectStore(storeName).get(key);
       req.onsuccess = () => resolve(req.result || null);
       req.onerror = () => reject(req.error || new Error("idb_get_failed"));
@@ -53,9 +60,8 @@
   }
 
   async function dbGetAll(storeName) {
-    const db = await openDB();
+    const tx = await getTx(storeName, "readonly");
     return new Promise((resolve, reject) => {
-      const tx = db.transaction(storeName, "readonly");
       const req = tx.objectStore(storeName).getAll();
       req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
       req.onerror = () => reject(req.error || new Error("idb_getall_failed"));
@@ -63,9 +69,8 @@
   }
 
   async function dbPutTrack(record, meta) {
-    const db = await openDB();
+    const tx = await getTx([TRACKS, META], "readwrite");
     return new Promise((resolve, reject) => {
-      const tx = db.transaction([TRACKS, META], "readwrite");
       tx.objectStore(TRACKS).put(record);
       tx.objectStore(META).put(meta);
       tx.oncomplete = () => resolve(true);
@@ -75,9 +80,8 @@
   }
 
   async function dbTouch(meta) {
-    const db = await openDB();
+    const tx = await getTx(META, "readwrite");
     return new Promise((resolve, reject) => {
-      const tx = db.transaction(META, "readwrite");
       tx.objectStore(META).put(meta);
       tx.oncomplete = () => resolve(true);
       tx.onerror = () => reject(tx.error || new Error("idb_touch_failed"));
@@ -85,9 +89,8 @@
   }
 
   async function dbDelete(url) {
-    const db = await openDB();
+    const tx = await getTx([TRACKS, META], "readwrite");
     return new Promise((resolve, reject) => {
-      const tx = db.transaction([TRACKS, META], "readwrite");
       tx.objectStore(TRACKS).delete(url);
       tx.objectStore(META).delete(url);
       tx.oncomplete = () => resolve(true);
@@ -164,6 +167,7 @@
     if (!audio.paused && !audio.ended) return false;
 
     busy = true;
+    let ctl = null, stall = 0;
     try {
       const existing = await dbGet(META, item.url);
       if (existing) {
@@ -182,7 +186,9 @@
       }
 
       await makeRoom(size, item.url);
-      const response = await fetch(item.url, { method: "GET", mode: "cors", cache: "force-cache", credentials: "omit" });
+      /* row 78: a download that hangs is cut after three minutes, so it cannot hold the cache busy for the rest of the visit */
+      ctl = "AbortController" in window ? new AbortController() : null; stall = setTimeout(() => { if (ctl) ctl.abort(); }, 180000);
+      const response = await fetch(item.url, { method: "GET", mode: "cors", cache: "force-cache", credentials: "omit", signal: ctl ? ctl.signal : undefined });
       if (!response.ok || response.type === "opaque") throw new Error("audio_cache_fetch_failed");
       const blob = await response.blob();
       const finalSize = Number(blob.size || size);
@@ -196,6 +202,7 @@
       track("smart_audio_cache_skip", { reason: String(e && e.message || "failed").slice(0, 60) });
       return false;
     } finally {
+      clearTimeout(stall);
       busy = false;
     }
   }
