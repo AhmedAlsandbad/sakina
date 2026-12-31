@@ -5839,4 +5839,6 @@ html body #v-quran #recList .rail-item{flex-basis:92px;gap:10px}html body #v-qur
 html body #v-radio>.hub-find{position:relative;z-index:2;margin-top:-20px!important}
 html body #v-radio>#stationsHeading{margin-top:18px!important}
 html body #v-radio>#hubYou{order:16}html body #v-radio>#ramadanHome{order:17!important}html body #v-radio>.sakina-home-install{order:18}html body #v-radio>.discover{order:19}
-html body #v-radio>:is(#hubYou,#ramadanHome,.sakina-home-install,.discover){margin-top:18px!important}
+html body #v-radio>:is(#hubYou,#ramadanHome,.sakina-home-install,.discover,#ayahDay){margin-top:18px!important}
+/* the heading now stands on the meadow: deep green ink on it by day */
+html[data-theme="light"] body #v-radio>#stationsHeading :is(h2,p){color:#12281b!important;text-shadow:0 1px 0 rgba(255,255,255,.18)}html[data-theme="light"] body #v-radio>#stationsHeading #stTotal{color:#6b1408!important}html[data-theme="light"] body #v-radio>#stationsHeading #stTotal::before{background:#8f1d0e}
