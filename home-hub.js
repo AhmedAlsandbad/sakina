@@ -380,7 +380,7 @@
         air.querySelector(".oa-title").textContent = pg.t;
         var sub = air.querySelector(".oa-sub"), till = document.createElement("span");
         till.className = "oa-till"; till.textContent = "حتى " + hm(pg.e);
-        sub.textContent = (full || nameOf(card)) + " · "; sub.appendChild(till);
+        sub.textContent = (full || nameOf(card)) + " "; sub.appendChild(till); /* the dot between them is drawn by CSS, only where both stand on one line */
       }
       var go = air.querySelector(".oa-go"); go.textContent = live ? "إيقاف" : load ? "إلغاء" : err ? "إعادة المحاولة" : paused ? "كمّل" : "استمع مباشرًا"; go.setAttribute("aria-pressed", String(live || load));
     }

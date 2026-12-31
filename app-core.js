@@ -1356,7 +1356,7 @@ document.addEventListener("click", e => {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const link = e.target.closest("a"); if (!link) return;
   const view = SECTION_URLS[link.getAttribute("href")]; if (!view) return;
-  if (link.closest(".brand-intro")) return;
+  if (link.closest(".brand-intro,.go-strip")) return;
   e.preventDefault();
   const hash = "#" + view;
   /* Dec 27 evening (his word): «الاذاعات لما ادوس عليها تفتح فوق الرئيسية مش تحت» —
@@ -2311,6 +2311,8 @@ function renderRecs() {
 $("#recSearch").addEventListener("input", debounce(() => { recShown = 25; if (norm($("#recSearch").value) && !$("#qReciter").hidden) closeReciter(); renderRecs(); }, 150));
 $("#recSearch").addEventListener("input", debounce(e => { const q = e.target.value.trim(); if (q.length > 1) track("search", { area: "reciters" }); }, 1500));
 $("#recMore").onclick = () => { recShown += 60; renderRecs(); };
+/* the short row of pages inside each tab (row 160): a button in it goes to a part of the same tab */
+document.addEventListener("click", e => { const b = e.target.closest("[data-strip-to]"); if (!b) return; const t = document.getElementById(b.dataset.stripTo); if (!t) return; track("strip_jump", { to: b.dataset.stripTo }); t.scrollIntoView({ behavior: scrollBehavior(), block: "start" }); });
 /* the four doors of the listening side: each goes to its part of the page */
 $("#qGo").onclick = e => { const b = e.target.closest("[data-go]"); if (!b) return; const t = document.getElementById(b.dataset.go); if (!t) return; track("listen_jump", { to: b.dataset.go }); t.scrollIntoView({ behavior: scrollBehavior(), block: "start" }); };
 $("#recList").onclick = e => {
@@ -4422,20 +4424,20 @@ window.sakinaApp = {
 { let toolsOn = false;
   const loadTools = () => { if (toolsOn) return; toolsOn = true;
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=2c116ef8"; document.head.appendChild(l);
-    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=5a7c6262"; t.async = true; document.head.appendChild(t); };
+    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=9a1cb745"; t.async = true; document.head.appendChild(t); };
   const onHome = !location.hash || location.hash === "#radio";
   if (!onHome) loadTools();
   else { (window.requestIdleCallback || (f => setTimeout(f, 2500)))(loadTools, { timeout: 4000 });
     addEventListener("hashchange", loadTools, { once: true });
     ["pointerdown", "keydown"].forEach(ev => addEventListener(ev, loadTools, { once: true, passive: true })); } }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=14f0b402"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=1e8d18c8"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=4eaa03a0"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */
 { const m = document.createElement("script"); m.src = "/home-polish.js?v=99a39de1"; m.async = true; document.head.appendChild(m); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
-{ const s = document.createElement("script"); s.src = "/season.js?v=b4a01f15"; s.async = true; document.head.appendChild(s); }
+{ const s = document.createElement("script"); s.src = "/season.js?v=40c2a8b4"; s.async = true; document.head.appendChild(s); }
 
 /* boot */
 /* Don't force "#radio" into a clean URL: radio is the default view, so a

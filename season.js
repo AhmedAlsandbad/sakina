@@ -320,6 +320,7 @@
     var h = hijri(now()), info = ramadanInfo(now());
     if (h.m === 9) { t.textContent = "رمضان كريم · اليوم " + ard(h.d) + " من رمضان"; el.classList.remove("rh-count"); el.hidden = false; return; }
     if (h.m === 10 && h.d <= 3) { t.textContent = "عيد مبارك، تقبّل الله منا ومنكم"; el.classList.remove("rh-count"); el.hidden = false; return; }
+    { var tile = document.getElementById("rmTile"), on = (h.m === 7 || h.m === 8) && info && info.days; if (tile) { tile.hidden = !on; tile.textContent = on ? ard(info.days) + (info.days <= 10 ? " أيام" : " يوم") : ""; } }
     if ((h.m !== 7 && h.m !== 8) || !info || !info.days) { el.hidden = true; return; }
     if (info.days === 1) t.textContent = "رمضان يبدأ غدًا بإذن الله";
     else { t.textContent = ""; var nb = document.createElement("span"); nb.className = "rh-n"; nb.textContent = ard(info.days); t.append("رمضان بعد ", nb, (info.days <= 10 ? " أيام" : " يومًا") + " بإذن الله"); }
