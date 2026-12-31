@@ -4087,8 +4087,15 @@ function nowIn(tz) {
   const p = fmtFor(tz, "t").formatToParts(new Date());
   const g = t => +p.find(x => x.type === t).value; return (g("hour") % 24) * 3600 + g("minute") * 60 + g("second");
 }
+/* the place pill is as wide as the chosen name, not as the longest city in the list (his note, Dec 31) */
+function fitCity() {
+  const e = $("#pCity"), o = e && e.selectedOptions[0]; if (!o) return;
+  try { const c = fitCity.c || (fitCity.c = document.createElement("canvas").getContext("2d")), f = getComputedStyle(e); c.font = `${f.fontWeight} ${f.fontSize} ${f.fontFamily}`; e.style.setProperty("--w", Math.ceil(c.measureText(o.textContent).width) + 4 + "px"); } catch (x) {}
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCity).catch(() => {});
 INIT.prayer = () => {
   $("#pCity").innerHTML = (ensureCity().id === "geo" ? `<option value="geo" selected>موقعك الحالي</option>` : "") + CITIES.map(c => `<option value="${c.id}"${c.id === ensureCity().id ? " selected" : ""}>${c.name}</option>`).join("");
+  fitCity();
   renderPrayer();
 };
 $("#pGeo").onclick = () => {
@@ -4102,7 +4109,7 @@ $("#pGeo").onclick = () => {
     PT = null; INIT.prayer(); track("prayer_geolocation", {});
   }, err => toast(err && err.code === 1 ? "لم يُسمح بالوصول إلى موقعك. اختر مدينتك من القائمة." : "تعذّر تحديد موقعك الآن. اختر مدينتك من القائمة."), { timeout: 10000 });
 };
-$("#pCity").onchange = e => { city = e.target.value === "geo" ? geoCity(store.get("geo", {}) || {}) : CITIES.find(c => c.id === e.target.value); if (!city) return; track("prayer_city", { city: city.name }); store.set("city", city.id); PT = null; $("#nextChip").hidden = true; if ($("#prayerBarText")) $("#prayerBarText").textContent = "مواقيت الصلاة"; $("#pTimes").textContent = "جارٍ تحميل المواقيت…"; $("#pDate").textContent = city.name; $("#pNext").textContent = "جارٍ التحميل…"; $("#pCount").textContent = ""; $("#pAt").textContent = ""; loadPrayer(true); };
+$("#pCity").onchange = e => { fitCity(); city = e.target.value === "geo" ? geoCity(store.get("geo", {}) || {}) : CITIES.find(c => c.id === e.target.value); if (!city) return; track("prayer_city", { city: city.name }); store.set("city", city.id); PT = null; $("#nextChip").hidden = true; if ($("#prayerBarText")) $("#prayerBarText").textContent = "مواقيت الصلاة"; $("#pTimes").textContent = "جارٍ تحميل المواقيت…"; $("#pDate").textContent = city.name; $("#pNext").textContent = "جارٍ التحميل…"; $("#pCount").textContent = ""; $("#pAt").textContent = ""; loadPrayer(true); };
 /* Coordinates endpoint for every city (data.js carries real points): the
    by-city endpoint's meta coordinates are placeholders, and its name
    geocoding has returned a wrong time zone before. */
