@@ -1066,13 +1066,12 @@ html[dir="ltr"] #recFilters{-webkit-mask-image:linear-gradient(to right,#000 cal
 #v-adhkar .adh-empty{text-align:center;color:var(--dim);padding:34px 16px;border:1px dashed var(--rule);border-radius:20px}
 /* calm entrance: cards rise once, staggered, transform/opacity only */
 @media (prefers-reduced-motion:no-preference){
-  html:not([data-motion="reduce"]) #v-prayer .time,
-  html:not([data-motion="reduce"]) #v-adhkar .dhikr-cell{animation:cornerIn .38s var(--ease-out,ease-out) both}
-  html:not([data-motion="reduce"]) #v-prayer .time:nth-child(2),html:not([data-motion="reduce"]) #v-adhkar .dhikr-cell:nth-child(2){animation-delay:.04s}
-  html:not([data-motion="reduce"]) #v-prayer .time:nth-child(3),html:not([data-motion="reduce"]) #v-adhkar .dhikr-cell:nth-child(3){animation-delay:.08s}
-  html:not([data-motion="reduce"]) #v-prayer .time:nth-child(4),html:not([data-motion="reduce"]) #v-adhkar .dhikr-cell:nth-child(4){animation-delay:.12s}
-  html:not([data-motion="reduce"]) #v-prayer .time:nth-child(5),html:not([data-motion="reduce"]) #v-adhkar .dhikr-cell:nth-child(5){animation-delay:.16s}
-  html:not([data-motion="reduce"]) #v-prayer .time:nth-child(6),html:not([data-motion="reduce"]) #v-adhkar .dhikr-cell:nth-child(6){animation-delay:.2s}
+  html:not([data-motion="reduce"]) #v-prayer .time{animation:cornerIn .38s var(--ease-out,ease-out) both}
+  html:not([data-motion="reduce"]) #v-prayer .time:nth-child(2){animation-delay:.04s}
+  html:not([data-motion="reduce"]) #v-prayer .time:nth-child(3){animation-delay:.08s}
+  html:not([data-motion="reduce"]) #v-prayer .time:nth-child(4){animation-delay:.12s}
+  html:not([data-motion="reduce"]) #v-prayer .time:nth-child(5){animation-delay:.16s}
+  html:not([data-motion="reduce"]) #v-prayer .time:nth-child(6){animation-delay:.2s}
   html:not([data-motion="reduce"]) #adhList .dh-fav{transition:transform var(--t-press,120ms) var(--ease-out,ease),color var(--t-ui,320ms),border-color var(--t-ui,320ms)}
   html:not([data-motion="reduce"]) #adhList .dh-fav:active{transform:scale(.9)}
 }
@@ -4090,6 +4089,38 @@ html .scene #scNextTx{text-shadow:0 1px 2px rgba(0,0,0,.25)!important}
 @keyframes lpHalo{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 @keyframes lpArrive{0%{transform:scale(1)}35%{transform:scale(1.3)}100%{transform:scale(1)}}
 @keyframes lpDraw{from{transform:scaleX(0)}}
+/* Dec 30 (row 138, his pick «حلو الايقونات الحيه»): the five drawings breathe, each in its own way and slowly, so the
+   strip feels alive without changing its look: dawn rays glow one after another, the noon rays turn (a full turn in
+   40 s), the afternoon shadow comes and goes, the setting sun's light shimmers on the ground, the crescent glows and
+   its small star twinkles. Inside the drawing only (layout, sizes, colours and text unchanged); transform and opacity;
+   still with reduced motion; paused off screen with the rest of the strip (.lp-off). */
+html .scene .hub-prayers .lp-ic :is(.ic-ray,.ic-spin,.ic-rise,.ic-sink,.ic-star,.ic-moon,.ic-wave,.ic-shade){transform-box:fill-box;transform-origin:center}
+html .scene .hub-prayers .lp-ic .ic-rise,html .scene .hub-prayers .lp-ic .ic-sink{transform-origin:50% 100%}
+html .hp-tip svg{color:#f6d79a}
+/* row 139 (Apple HIG feedback, Emil Kowalski's press rule): a tap on a prayer shows at once, the drawing gives a little
+   under the finger and comes back (the tip opens as before) */
+html .scene .hub-prayers .lp-ic svg{transition:transform 160ms cubic-bezier(.33,1,.68,1)}
+html .scene .hub-prayers .hp:active .lp-ic svg{transform:scale(.86);transition-duration:90ms}
+@media (prefers-reduced-motion:reduce){html .scene .hub-prayers .hp:active .lp-ic svg{transform:none}}
+html[data-motion="reduce"] .scene .hub-prayers .hp:active .lp-ic svg{transform:none}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) .scene .hub-prayers.lp-on .lp-ic .ic-ray{animation:icRay 3.6s ease-in-out calc(var(--k,0) * .6s) infinite}
+  html:not([data-motion="reduce"]) .scene .hub-prayers.lp-on .lp-ic .ic-rise{animation:icRise 7s ease-in-out infinite}
+  html:not([data-motion="reduce"]) .scene .hub-prayers.lp-on .lp-ic .ic-spin{animation:icSpin 40s linear infinite}
+  html:not([data-motion="reduce"]) .scene .hub-prayers.lp-on .lp-ic .ic-shade{animation:icShade 6s ease-in-out infinite}
+  html:not([data-motion="reduce"]) .scene .hub-prayers.lp-on .lp-ic .ic-sink{animation:icSink 7s ease-in-out infinite}
+  html:not([data-motion="reduce"]) .scene .hub-prayers.lp-on .lp-ic .ic-wave{animation:icWave 4s ease-in-out calc(var(--k,0) * .9s) infinite}
+  html:not([data-motion="reduce"]) .scene .hub-prayers.lp-on .lp-ic .ic-moon{animation:icMoon 5s ease-in-out infinite}
+  html:not([data-motion="reduce"]) .scene .hub-prayers.lp-on .lp-ic .ic-star{animation:icStar 3.2s ease-in-out 1s infinite}
+}
+@keyframes icRay{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes icRise{0%,100%{transform:translateY(.6px)}50%{transform:translateY(-.4px)}}
+@keyframes icSpin{to{transform:rotate(360deg)}}
+@keyframes icShade{0%,100%{opacity:.3}50%{opacity:.7}}
+@keyframes icSink{0%,100%{transform:translateY(0)}50%{transform:translateY(.7px)}}
+@keyframes icWave{0%,100%{opacity:.3;transform:scaleX(.82)}50%{opacity:.8;transform:scaleX(1)}}
+@keyframes icMoon{0%,100%{opacity:.82}50%{opacity:1}}
+@keyframes icStar{0%,100%{opacity:.35;transform:scale(.7) rotate(0)}45%{opacity:1;transform:scale(1.15) rotate(45deg)}60%{opacity:1;transform:scale(1) rotate(45deg)}}
 /* row 24 (his audit, Dec 26): while there is text in the Quran search, everything but the results steps aside, so the
    matches (surahs, ayahs, reciters, stations) sit right under the box, even when a reciter or the reading tab was open. */
 html body #v-quran.q-searching :is(#qOpenMushaf,.mushaf-entry,.q-mode,#recFilters,#recShelves,#calmShelf,#allRecs,#hubClips,#continueCard,#qReading,#khatmaCard,#offlineCard,#qReciter,#shelfCredits){display:none!important}
@@ -5525,7 +5556,6 @@ html.read-focus:not(.mx-ui) #qReading#qReading>.reading-layout{display:flex!impo
 .ab-ribs button{font-size:.875rem;font-weight:600}.ab-ribs small{font-weight:400;font-size:.75rem;color:var(--dim)}
 .ab-ribs button[aria-pressed="true"]{background:color-mix(in srgb,var(--gold) 14%,transparent)}
 .mx-prow{display:flex;align-items:stretch}.mx-prow>[data-place]{flex:1;min-width:0}.mx-list .mx-lift{display:grid;grid-template-columns:none;place-items:center;flex:none;width:48px;padding:0;color:var(--dim)}
-.toast.show.has-act{pointer-events:auto}.toast.has-act{width:max-content}.toast:not(.show) .toast-act{display:none}.toast-act{min-height:44px;margin:-10px 0;margin-inline-start:6px;padding:0 10px;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 /* with the tools out, the page starts just low enough for its ribbons to show under the top bar; and a message shows over the full screen */
 html.read-focus.mx-ui #qReading#qReading .reading-layout:has(.has-ribbon,.rib2){padding-top:26px!important}
 /* a message shows over the page and its tools, never over the open ayah bar or a sheet */
@@ -5629,6 +5659,21 @@ html[data-theme="light"] body footer .credit .by{color:var(--ink)}
 /* Keyboard focus shows on any ground, also on the sky in Paper: a gold ring with a thin band of the page colour
    inside it, so the ring is seen on the night sky and on paper alike (was 1.1 to 2.6:1 on the sky). */
 html body :focus-visible:not(input):not(textarea):not(select){outline-width:2px;outline-style:solid;outline-offset:2px;box-shadow:0 0 0 2px var(--night)}
+/* Dec 30 (row 133): the season's card stands inside the adhkar card, after the choice of the set */
+html body #v-adhkar .adh-disclosure>#seasonCard{margin:14px 0 0!important;box-shadow:none!important;border-radius:20px!important}
+html body #v-adhkar .adh-disclosure>#seasonCard+.adh-more{margin-top:22px}
+html:root.wr-adhkar body #v-adhkar>.adh-disclosure{margin-top:0!important}
+/* Dec 30 (row 134): the pieces of the adhkar tab come in as they are reached (motion.js) */
+@media (prefers-reduced-motion:no-preference){
+html:not([data-motion="reduce"]) #v-adhkar .ad-wait:not(.ad-in){opacity:0}
+html:not([data-motion="reduce"]) #v-adhkar .ad-in{animation:adIn .62s var(--ad,0ms) cubic-bezier(.22,1,.36,1) both}
+html:not([data-motion="reduce"]) #v-adhkar .adh-more-grid>.ad-in{position:relative;overflow:hidden}
+html:not([data-motion="reduce"]) #v-adhkar .adh-more-grid>.ad-in::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 34%,color-mix(in srgb,var(--gold) 30%,transparent) 50%,transparent 66%);transform:translateX(110%);animation:adGlint .9s calc(var(--ad,0ms) + .3s) ease-out both;pointer-events:none}
+html:not([data-motion="reduce"]) #v-adhkar .dhikr-cell.ad-in .dhikr>p{-webkit-mask:linear-gradient(#000 var(--rv),transparent calc(var(--rv) + 25%));mask:linear-gradient(#000 var(--rv),transparent calc(var(--rv) + 25%));animation:adWords 1.1s calc(var(--ad,0ms) + .12s) cubic-bezier(.3,.6,.4,1) both}
+}
+@keyframes adIn{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes adGlint{to{transform:translateX(-110%)}}
+@keyframes adWords{from{--rv:-25%}to{--rv:120%}}
 /* Row 136 (his Dec 30 note «الخط في بتقي علي الصلاه»): the whole time-left line in one face. The prayer stays in gold
    Aref Ruqaa as the headline; «بعد» and the time left now take the same Ruqaa, cream, a step smaller, Arabic digits */
 html:not([lang="en"]) body .scene #scNextTx .in,html:not([lang="en"]) body .scene #scNextTx .left{font-family:"Aref Ruqaa",var(--f-body)!important;font-weight:700!important;font-size:clamp(1.1875rem,5.4vw,1.375rem)!important;line-height:1.15;letter-spacing:0;font-variant-numeric:normal}
@@ -5645,3 +5690,28 @@ html:not([lang="en"]) body .scene #scNextTx .left{color:#fff8ec}
 .wmean-none{margin:12px 0;line-height:1.8}
 .wmean-taf,.wmean>.wbw-note+.chip{min-height:44px;margin-bottom:12px}
 .wmean-en{min-height:44px;margin:0 0 8px}
+html:root.wr-adhkar body #v-adhkar #adhContent{margin-top:16px}
+
+/* S8: the timer panel says what it will stop; the line shrinks with an ellipsis, the title never does */
+html body #sheet.sk2 .sk-panel-h{gap:8px}
+html body #sheet.sk2 .sk-panel-h .sk-panel-for{flex:1 1 0!important;width:0;min-width:0!important;text-align:center;font-size:.8125rem;opacity:.72;white-space:nowrap;overflow:hidden!important;text-overflow:ellipsis}
+html body #sheet.sk2 .sk-panel-h .sk-panel-for:empty{display:none}
+html body #sheet.sk2 .sk-panel-h b{white-space:nowrap;flex:0 0 auto}
+/* rows 73 and 83: a search ignores the reciter filter and says so */
+.rec-filter-note{margin:4px 0 12px;font-size:.875rem;line-height:1.5;color:var(--dim)}
+
+/* design finding 11 (Dec 30): the reminders sheet title was the last title still in the old Naskh face; it joins the one heading face */
+html body .sakina-reminder-title h2{font-family:var(--f-display2);font-weight:600}
+/* row 85 (Dec 30): the player's small menus (timer, «المزيد») open in 200 ms, inside the 180 to 220 ms the motion plan gives menus.
+   Presses (120 ms), the player (320 ms), the photo crossfade, swipe-down and the pause when the page is hidden were already in place. */
+@keyframes skPanelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) body #sheet.sk2.sk-sleep-open .sleep-quick.sk-panel,html:not([data-motion="reduce"]) body #sheet.sk2.sk-more-open .sk-more-panel{animation:skPanelIn 200ms cubic-bezier(.33,1,.68,1) both}}
+/* row 86: «تراجع» inside a toast */
+html .toast.has-undo{pointer-events:auto;display:inline-flex;white-space:nowrap;width:max-content;align-items:center;gap:12px;padding-inline:18px 8px}
+html .toast .toast-undo{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:color-mix(in srgb,var(--night) 14%,transparent);color:inherit;font:inherit;font-weight:700;cursor:pointer}
+
+/* row 28 (Dec 31): opening ayahs on reciter x surah pages, in the Quran face like the surah page */
+html body .seo-content section.box.rs-open .quran{font-family:var(--f-quran);font-size:1.3rem;line-height:2.15;text-align:center!important;text-wrap:balance;margin-bottom:16px}
+html body .seo-content section.box.rs-open .basmala{display:block;color:var(--gold)}
+html body .seo-content section.box.rs-open .ayah-num{font-size:.85em;color:var(--gold);white-space:nowrap}
+html.read-focus .toast.has-undo{white-space:normal;text-align:start}html .toast .toast-undo{flex:none;min-height:44px;white-space:nowrap}
