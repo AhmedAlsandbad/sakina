@@ -209,7 +209,7 @@ def render_surah_tafsir(s: dict, number: int) -> str:
     return (
         f'<section class="box surah-tafsir" id="tafsir"><h2>تفسير سورة {name} (التفسير الميسّر)</h2>'
         f'<p>معنى آيات سورة {name} بكلام قريب وواضح، آية آية، من التفسير الميسّر. '
-        'وتقدر تضغط على أي آية في النص فوق عشان يظهر تفسيرها تحتها على طول.</p>'
+        'ويمكنك الضغط على أي آية في النص أعلاه ليظهر تفسيرها تحتها مباشرة.</p>'
         f'<details class="surah-tafsir-details" data-surah="{number}">'
         f'<summary>اعرض تفسير الآيات ({ar_num(s["ayah_count"])} {ayah_word(s["ayah_count"])})</summary>'
         '<p class="muted surah-tafsir-status" aria-live="polite"></p>'
@@ -443,7 +443,7 @@ QURAN_FIND = {
 }
 
 
-RECITER_COUNT_RE = re.compile(r"بصوت ([٠-٩0-9]+) من أشهر القرّاء، ومعاها روابط لتلاواتها بصوت [٠-٩0-9]+ (?:قارئًا|قارئ|قرّاء) تانيين")
+RECITER_COUNT_RE = re.compile(r"بصوت ([٠-٩0-9]+) من أشهر القرّاء، (?:ومعاها|ومعها) روابط لتلاواتها بصوت [٠-٩0-9]+ (?:قارئًا|قارئ|قرّاء) (?:تانيين|آخرين)")
 
 
 def fix_reciter_count(main_html: str, en: bool) -> str:
@@ -464,13 +464,13 @@ def fix_reciter_count(main_html: str, en: bool) -> str:
     if others <= 0:
         tail = ""
     elif others == 1:
-        tail = "، ومعاها رابط لتلاوتها بصوت قارئ واحد تاني"
+        tail = "، ومعها رابط لتلاوتها بصوت قارئ آخر"
     elif others == 2:
-        tail = "، ومعاها روابط لتلاواتها بصوت قارئين تانيين"
+        tail = "، ومعها روابط لتلاواتها بصوت قارئين آخرين"
     elif others <= 10:
-        tail = f"، ومعاها روابط لتلاواتها بصوت {ar(others)} قرّاء تانيين"
+        tail = f"، ومعها روابط لتلاواتها بصوت {ar(others)} قرّاء آخرين"
     else:
-        tail = f"، ومعاها روابط لتلاواتها بصوت {ar(others)} قارئًا تانيين"
+        tail = f"، ومعها روابط لتلاواتها بصوت {ar(others)} قارئًا آخرين"
     lead = f"بصوت {ar(n)} من أشهر القرّاء" if n > 2 else ("بصوت قارئين من أشهر القرّاء" if n == 2 else "بصوت واحد من أشهر القرّاء")
     return main_html[:m.start()] + lead + tail + main_html[m.end():]
 
