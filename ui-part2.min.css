@@ -4386,7 +4386,7 @@ html:not([data-motion="reduce"]) body #v-adhkar .adh-disclosure .seg button:acti
 @keyframes lnkPop{from{opacity:0;transform:scale(.5)}}
 html body #v-prayer .p-days{display:flex;align-items:center;gap:4px;margin:12px 0 0;padding:4px;border:1px solid var(--rule);border-radius:18px;background:color-mix(in srgb,var(--panel) 92%,transparent);box-shadow:var(--kit-sh);position:relative}
 html body #v-prayer .p-days button{min-height:48px;min-width:48px;border:0;border-radius:14px;background:none;color:var(--ink);font:500 .875rem/1.5 "Readex Pro",Tahoma,sans-serif;display:grid;place-items:center;align-content:center;padding:0 12px;box-shadow:none}
-html body #v-prayer .p-days svg{width:20px;height:20px;color:var(--gold-ink,var(--gold))}
+html body #v-prayer .p-days svg{width:20px;height:20px;color:var(--gold);fill:none;stroke:currentColor}
 html body #v-prayer .p-days button:disabled{opacity:.35}
 html body #v-prayer #pDay{flex:1;min-width:0;padding:0 4px;color:var(--ink)}
 html body #v-prayer #pDay b{font-size:.9375rem;font-weight:600}
@@ -4396,4 +4396,4 @@ html body #v-prayer #pClock{border-inline-start:1px solid var(--rule);border-rad
 html[dir="rtl"] body #v-prayer #pClock{border-radius:14px 0 0 14px}
 @media(hover:hover){html body #v-prayer .p-days button:not(:disabled):hover{background:color-mix(in srgb,var(--gold) 12%,transparent)}}
 html:not([data-motion="reduce"]) body #v-prayer .p-days button{transition:background .2s,transform .16s}
-html:not([data-motion="reduce"]) body #v-prayer .p-days button:active{transform:scale(.95)}
+html:not([data-motion="reduce"]) body #v-prayer .p-days button:active{transform:scale(.95)}@media(max-width:859px){html body #v-prayer .p-days{margin:-4px 0 0}html body #v-prayer #pStrip,html body #v-prayer #pStrip+#qiblaCard{margin-top:12px!important}}
