@@ -5850,9 +5850,9 @@ html[data-theme="dark"]{--kit-hi:rgba(255,240,210,.07);--kit-sh:inset 0 1px 0 va
 /* section headings */
 html body :is(#v-quran #qPick .group-h:not(#recList .group-h),#v-quran #radioListHeading h2,#v-quran #hubClips h2,#v-adhkar .adh-more>h3,#v-prayer #qiblaCard>h3){font-family:var(--f-display2,"Reem Kufi")!important;font-weight:600!important;font-size:var(--kit-h)!important;line-height:1.5!important;color:var(--gold)!important}
 /* names of cards */
-html body :is(#v-quran .q-open-tx b,#v-quran .continue-btn b,#v-adhkar .dua-groups summary b,#v-adhkar #seasonCard .sc-title,#v-adhkar #adhAudioTitle,#v-adhkar #tasbihCard b,#v-quran .surah-set b){font-family:var(--f-display2,"Reem Kufi")!important;font-weight:600!important;font-size:var(--kit-t)!important;line-height:1.5!important}
+html body :is(#v-quran .q-open-tx b,#v-quran .continue-btn b,#v-adhkar .dua-groups summary b,#v-adhkar #adhAudioTitle,#v-adhkar #tasbihCard b,#v-quran .surah-set b){font-family:var(--f-display2,"Reem Kufi")!important;font-weight:600!important;font-size:var(--kit-t)!important;line-height:1.5!important}
 /* nothing smaller than the labels of the stations */
-html body :is(#v-quran #recList .item small,#v-quran #recList .variant,#v-quran .rec-card small,#v-quran .rec-cell .link-chip,#v-quran .count,#v-adhkar .adh-audio p,#v-adhkar #seasonCard .sc-tag){font-size:var(--kit-s)!important}
+html body :is(#v-quran #recList .item small,#v-quran #recList .variant,#v-quran .rec-card small,#v-quran .rec-cell .link-chip,#v-quran .count,#v-adhkar .adh-audio p){font-size:var(--kit-s)!important}
 /* the icon box */
 html body :is(.q-go button>svg,#v-adhkar .dua-groups summary>svg){box-sizing:border-box;flex:none;width:42px;height:48px;padding:10px 9px 12px;border-radius:21px 21px 12px 12px!important;color:#fff8e8!important;background:var(--arch,#a66a1c)!important;box-shadow:inset 0 -6px 12px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.25),0 6px 14px -8px var(--arch,#a66a1c)}
 html body :is(.q-open-ic,#tasbihCard .st-launch-ic){width:44px!important;height:50px!important;border-radius:22px 22px 12px 12px!important}html body #tasbihCard .st-launch-ic{background:#5b5a2e!important;color:#fff8e8!important;border:0!important;box-shadow:inset 0 -6px 12px rgba(0,0,0,.18),0 6px 14px -8px #5b5a2e}
@@ -5870,7 +5870,7 @@ html body #v-quran>#qStrip{order:2;margin:14px 0 0}html body #v-quran:is(.q-read
 html body #v-adhkar #aStrip{margin:12px 0 0!important}html body #v-adhkar #seasonCard+#aStrip{margin-top:16px!important}html body #v-prayer #pStrip{margin:28px 0 0!important;position:relative}html body #v-prayer #pStrip+#qiblaCard{margin-top:28px!important}html body #v-ruqyah #rStrip{margin:28px 0 0!important;position:relative}
 /* six shortcuts on the home page, two quiet rows */
 html body #v-radio .discover-tools{gap:8px!important}html body #v-radio .discover-tools .discover-card{position:relative;box-shadow:var(--kit-sh)!important}
-.dc-n{font-style:normal;font-weight:600;color:var(--gold);white-space:nowrap}.dc-n::before{content:" · ";color:var(--dim)}.dc-n[hidden]{display:none}
+
 /* ruqyah: the voices, the play and what will be heard are one panel standing by the water */
 html body #v-ruqyah #r-audio{position:relative;border:1px solid color-mix(in srgb,var(--gold) 34%,var(--rule));border-radius:36px 36px 24px 24px;background:linear-gradient(color-mix(in srgb,var(--panel) 97%,transparent),color-mix(in srgb,var(--panel) 92%,transparent));box-shadow:var(--kit-sh),0 24px 44px -30px rgba(10,30,30,.6);overflow:hidden}
 html body #v-ruqyah #r-audio::before{content:"";position:absolute;inset:6px;border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);border-radius:30px 30px 19px 19px;pointer-events:none}
@@ -5894,4 +5894,3 @@ html:not([data-motion="reduce"]) body :is(.q-go button,#v-adhkar .adh-more-grid>
 html body #v-quran #hubClips .hub-head{flex-wrap:wrap;gap:10px 12px}html body #v-quran #hubClips .hub-head h2{flex:1 0 100%;white-space:nowrap}html body #v-quran #hubClips .hub-clip-voices{flex:1 1 100%;min-width:0}
 /* the smallest phones: the play button of the ruqyah stays above the tabs */
 @media(max-width:340px){html body #v-ruqyah #r-audio>.r-panel{padding-top:14px!important;gap:12px}}
-html body #v-radio>#ramadanHome#ramadanHome{margin-inline:0!important}
