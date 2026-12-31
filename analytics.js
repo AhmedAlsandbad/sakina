@@ -181,9 +181,9 @@
   }
   function stateFor(a) {
     var st = listenState && listenState.get(a);
-    if (!st) { st = { listened: 0, wall: 0, lastT: null, lastW: 0, maxPos: 0, lastSent: 0, src: "", seeks: 0, cov: null, covN: 0 }; if (listenState) listenState.set(a, st); }
+    if (!st) { st = { listened: 0, wall: 0, lastT: null, lastW: 0, maxPos: 0, lastSent: 0, src: "", seeks: 0, cov: null, covN: 0, tot: 0, m5: false }; if (listenState) listenState.set(a, st); }
     var src = a.currentSrc || a.src || "";
-    if (src !== st.src) { st.src = src; resetSeg(st); st.cov = null; st.covN = 0; }
+    if (src !== st.src) { st.src = src; resetSeg(st); st.cov = null; st.covN = 0; st.tot = 0; st.m5 = false; }
     return st;
   }
   /* audit 200/201: real time listened (wall clock, so 1.5x speed doesn't inflate it), media seconds heard,
@@ -222,7 +222,10 @@
     var w = performance.now();
     if (st.lastT != null && !a.paused) {
       var delta = t - st.lastT;
-      if (delta > 0 && delta < 2 * Math.max(1, a.playbackRate || 1)) { st.listened += delta; cover(st, a, st.lastT, t); if (st.lastW && w - st.lastW < 3000) st.wall += w - st.lastW; }
+      if (delta > 0 && delta < 2 * Math.max(1, a.playbackRate || 1)) { st.listened += delta; cover(st, a, st.lastT, t); if (st.lastW && w - st.lastW < 3000) { st.wall += w - st.lastW; st.tot += w - st.lastW; } }
+      /* row 92 (Dec 30): one event when five real minutes of the same recording or station have been heard */
+      if (!st.m5 && st.tot >= 300000) { st.m5 = true;
+        window.sakinaTrack("audio_listen_5min", { content_type: contentType(a), language: /^\/en(\/|$)/.test(location.pathname) ? "en" : "ar", item_name: itemLabel(a), page_path: location.pathname, non_interaction: true }); }
     }
     st.lastT = t; st.lastW = a.paused ? 0 : w;
     if (t > st.maxPos) st.maxPos = t;
