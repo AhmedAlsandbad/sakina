@@ -356,6 +356,14 @@ def main() -> int:
     if not llms_path.exists():
         errors.append("/llms.txt: missing")
     else:
+        # row 93: its counts and per-city facts come from the site (scripts/build_llms.py)
+        try:
+            sys.path.insert(0, str(ROOT / "scripts"))
+            import build_llms
+            if build_llms.build(llms_path.read_text(encoding="utf-8")) != llms_path.read_text(encoding="utf-8"):
+                errors.append("/llms.txt: counts or city facts out of date; run python3 scripts/build_llms.py")
+        except SystemExit as e:
+            errors.append(f"/llms.txt: {e}")
         for link in sorted(set(re.findall(
                 r"https://sakinaquran\.net(/[^\s\)\]]*)",
                 llms_path.read_text(encoding="utf-8", errors="replace")))):
