@@ -2141,7 +2141,8 @@ function listifyRails() {
 const rwKey = name => name.split(" - ")[0].replace(/^برواية\s+/, "").replace(/\s+/g, " ").replace(/\s*-[^-]*-\s*$/, "").trim();
 /* Type is everything after the first " - " (e.g. "القصر - المصحف المعلم",
    "تسجيل عام 1387 هـ - 1967م"); taking only segment [1] truncated those. */
-const mType = name => name.split(" - ").slice(1).join(" - ").trim();
+/* design finding 47 (Dec 30): the edition name keeps one kind of digit, so «1387 هـ - 1967م» reads «١٣٨٧ هـ - ١٩٦٧م» */
+const mType = name => name.split(" - ").slice(1).join(" - ").trim().replace(/\d/g, d => AR[d]);
 /* Row 75 (Dec 30): in mp3quran's Minshawi 1967 edition (server r4) these surahs redirect to the
    ordinary murattal files (r1), checked by opening each address. They are left out of that edition,
    so it never plays the murattal under the 1967 name; the murattal edition still has them. */
