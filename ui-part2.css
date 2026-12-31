@@ -5632,3 +5632,8 @@ html body .sakina-reminder-title h2{font-family:var(--f-display2);font-weight:60
 /* row 86: «تراجع» inside a toast */
 html .toast.has-undo{pointer-events:auto;display:inline-flex;white-space:nowrap;width:max-content;align-items:center;gap:12px;padding-inline:18px 8px}
 html .toast .toast-undo{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:color-mix(in srgb,var(--night) 14%,transparent);color:inherit;font:inherit;font-weight:700;cursor:pointer}
+
+/* row 28 (Dec 31): opening ayahs on reciter x surah pages, in the Quran face like the surah page */
+html body .seo-content section.box.rs-open .quran{font-family:var(--f-quran);font-size:1.3rem;line-height:2.15;text-align:center!important;text-wrap:balance;margin-bottom:16px}
+html body .seo-content section.box.rs-open .basmala{display:block;color:var(--gold)}
+html body .seo-content section.box.rs-open .ayah-num{font-size:.85em;color:var(--gold);white-space:nowrap}
