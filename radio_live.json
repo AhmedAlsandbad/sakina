@@ -1,0 +1,43 @@
+{
+ "_bad": [
+  "bar does not show القاهرة: ",
+  "bar does not show أبوظبي: ",
+  "bar does not show مكة المكرمة: "
+ ],
+ "steps": [
+  {
+   "clicked": "القاهرة",
+   "bar": "",
+   "dial": "القاهرة",
+   "playing": [
+    "القاهرة"
+   ],
+   "focus": [
+    "القاهرة"
+   ]
+  },
+  {
+   "clicked": "أبوظبي",
+   "bar": "",
+   "dial": "أبوظبي",
+   "playing": [
+    "أبوظبي"
+   ],
+   "focus": [
+    "أبوظبي"
+   ]
+  },
+  {
+   "clicked": "مكة المكرمة",
+   "bar": "",
+   "dial": "مكة المكرمة",
+   "playing": [
+    "مكة المكرمة"
+   ],
+   "focus": [
+    "مكة المكرمة"
+   ]
+  }
+ ],
+ "cards": 9
+}
