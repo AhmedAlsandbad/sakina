@@ -4201,7 +4201,7 @@ window.sakinaApp = {
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
 if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=7305bcc8"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
-{ const m = document.createElement("script"); m.src = "/motion.js?v=b19b0995"; m.async = true; document.head.appendChild(m); }
+{ const m = document.createElement("script"); m.src = "/motion.js?v=ab87a9fd"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */
 { const m = document.createElement("script"); m.src = "/home-polish.js?v=99a39de1"; m.async = true; document.head.appendChild(m); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
@@ -4333,14 +4333,16 @@ document.addEventListener("click", e => {
    the end of a surah or a list sat under it. The real dock height is measured instead (its
    safe-area padding left out, since the page rules add that themselves) and kept current as
    the dock changes; slide-away transforms don't change it, so scrolling never shifts the page. */
+/* row 36 (Dec 31, one source for the bottom bar height): on the app this is the one writer of --dock-h (motion.js had a
+   second one with another formula and the two overwrote each other; it now only serves article pages). Same values the
+   page ended with before: the bar's height + 8 while it shows, 0 while it is hidden. Writes only on a change. */
 (function dockFit() {
-  var d = document.getElementById("dock") || document.querySelector(".dock");
-  if (!d || !window.ResizeObserver) return;
-  var root = document.documentElement, last = -1;
+  var d = document.getElementById("dock"); if (!d || !window.ResizeObserver) return;
+  var root = document.documentElement, last = "";
   function fit() {
-    var cs = getComputedStyle(d), h = 0;
-    if (cs.display !== "none" && cs.visibility !== "hidden") h = Math.max(0, Math.round(d.offsetHeight - (parseFloat(cs.paddingBottom) || 0)));
-    if (h !== last) { last = h; root.style.setProperty("--dock-h", h + "px"); }
+    var cs = getComputedStyle(d), h = d.getBoundingClientRect().height;
+    var v = cs.display !== "none" && cs.visibility !== "hidden" && h > 20 ? Math.round(h + 8) + "px" : "0px";
+    if (v !== last) { last = v; root.style.setProperty("--dock-h", v); }
   }
   new ResizeObserver(fit).observe(d);
   new MutationObserver(fit).observe(d, { attributes: true, attributeFilter: ["class", "hidden", "style"] });
