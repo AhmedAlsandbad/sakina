@@ -5617,3 +5617,6 @@ html:root.wr-adhkar body #v-adhkar #adhContent{margin-top:16px}
 
 /* rows 73 and 83: a search ignores the reciter filter and says so */
 .rec-filter-note{margin:4px 0 12px;font-size:.875rem;line-height:1.5;color:var(--dim)}
+
+/* design finding 11 (Dec 30): the reminders sheet title was the last title still in the old Naskh face; it joins the one heading face */
+html body .sakina-reminder-title h2{font-family:var(--f-display2);font-weight:600}
