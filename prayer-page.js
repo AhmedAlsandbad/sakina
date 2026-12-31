@@ -199,7 +199,7 @@
     '<circle cx="24" cy="24" r="2.4" fill="var(--gold)"/></svg>' +
     '<span class="pt-info">' + (EN
       ? "Qibla from " + cityName + ": " + qibla.bearing + "° from north · " + qibla.km.toLocaleString("en") + " km to the Kaaba"
-      : "اتجاه القبلة من " + cfg.name + ": " + ard(qibla.bearing) + "° من الشمال · " + ard(qibla.km.toLocaleString("en")) + " كم إلى الكعبة") + "</span>" +
+      : "اتجاه القبلة من " + cfg.name + ": " + ard(qibla.bearing) + "° من الشمال · " + ard(qibla.km >= 10000 ? qibla.km.toLocaleString("en").replace(/,/g, "٬") : String(qibla.km)) + " كم إلى الكعبة") + "</span>" +
     '<button type="button" class="pt-btn" id="qiblaCompass">' + (EN ? "Use compass" : "استخدم البوصلة") + "</button>" +
     '<button type="button" class="pt-btn" id="shareTimes">' + (EN ? "Share times" : "مشاركة المواقيت") + "</button>" +
     '<span class="pt-info" id="ptNote" aria-live="polite"></span>';
