@@ -1,0 +1,920 @@
+{
+ "totals_ms": {
+  "UpdateLayoutTree": 4910,
+  "EvaluateScript": 2282,
+  "FunctionCall": 1842,
+  "Layout": 819,
+  "Layerize": 708,
+  "Paint": 663,
+  "FireAnimationFrame": 599,
+  "TimerFire": 445,
+  "PrePaint": 379,
+  "ParseHTML": 244,
+  "EventDispatch": 143,
+  "ParseAuthorStyleSheet": 28
+ },
+ "counts": {
+  "ParseHTML": 306,
+  "EventDispatch": 241,
+  "UpdateLayoutTree": 316,
+  "Layout": 302,
+  "EvaluateScript": 35,
+  "PrePaint": 358,
+  "Paint": 1227,
+  "Layerize": 182,
+  "FunctionCall": 334,
+  "ParseAuthorStyleSheet": 4,
+  "TimerFire": 97,
+  "FireAnimationFrame": 37
+ },
+ "big": [
+  {
+   "t": 83,
+   "name": "EvaluateScript",
+   "ms": 53,
+   "elements": null,
+   "url": "http://127.0.0.1:8000/",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 98,
+   "name": "Layout",
+   "ms": 38,
+   "elements": null,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "@http://127.0.0.1:8000/:151",
+    "@http://127.0.0.1:8000/:151"
+   ]
+  },
+  {
+   "t": 167,
+   "name": "EvaluateScript",
+   "ms": 53,
+   "elements": null,
+   "url": "http://127.0.0.1:8000/",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 342,
+   "name": "Layout",
+   "ms": 53,
+   "elements": null,
+   "url": "",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 491,
+   "name": "UpdateLayoutTree",
+   "ms": 138,
+   "elements": 587,
+   "url": "",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 630,
+   "name": "Layout",
+   "ms": 116,
+   "elements": null,
+   "url": "",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 817,
+   "name": "EvaluateScript",
+   "ms": 97,
+   "elements": null,
+   "url": "http://127.0.0.1:8000/appearance.js?v=c58c0abb",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 819,
+   "name": "UpdateLayoutTree",
+   "ms": 62,
+   "elements": 584,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "f@:8000/appearance.js?v=c58c0abb:111",
+    "@:8000/appearance.js?v=c58c0abb:111",
+    "@:8000/appearance.js?v=c58c0abb:112"
+   ]
+  },
+  {
+   "t": 881,
+   "name": "Layout",
+   "ms": 33,
+   "elements": null,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "f@:8000/appearance.js?v=c58c0abb:111",
+    "@:8000/appearance.js?v=c58c0abb:111",
+    "@:8000/appearance.js?v=c58c0abb:112"
+   ]
+  },
+  {
+   "t": 918,
+   "name": "UpdateLayoutTree",
+   "ms": 65,
+   "elements": 583,
+   "url": "",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 1012,
+   "name": "EvaluateScript",
+   "ms": 476,
+   "elements": null,
+   "url": "http://127.0.0.1:8000/scene-alive.js?v=646deb83",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 1020,
+   "name": "UpdateLayoutTree",
+   "ms": 56,
+   "elements": 637,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "refit@8000/scene-alive.js?v=646deb83:155",
+    "place@8000/scene-alive.js?v=646deb83:222",
+    "place@8000/scene-alive.js?v=646deb83:940",
+    "all@8000/scene-alive.js?v=646deb83:941"
+   ]
+  },
+  {
+   "t": 1089,
+   "name": "UpdateLayoutTree",
+   "ms": 57,
+   "elements": 652,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "placeLand@8000/scene-alive.js?v=646deb83:789",
+    "life@8000/scene-alive.js?v=646deb83:827",
+    "place@8000/scene-alive.js?v=646deb83:940",
+    "all@8000/scene-alive.js?v=646deb83:941"
+   ]
+  },
+  {
+   "t": 1150,
+   "name": "UpdateLayoutTree",
+   "ms": 51,
+   "elements": 658,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "placeLand@8000/scene-alive.js?v=646deb83:797",
+    "life@8000/scene-alive.js?v=646deb83:827",
+    "place@8000/scene-alive.js?v=646deb83:940",
+    "all@8000/scene-alive.js?v=646deb83:941"
+   ]
+  },
+  {
+   "t": 1232,
+   "name": "UpdateLayoutTree",
+   "ms": 67,
+   "elements": 939,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "cutArc@8000/scene-alive.js?v=646deb83:922",
+    "life@8000/scene-alive.js?v=646deb83:867",
+    "place@8000/scene-alive.js?v=646deb83:940",
+    "all@8000/scene-alive.js?v=646deb83:941"
+   ]
+  },
+  {
+   "t": 1313,
+   "name": "UpdateLayoutTree",
+   "ms": 66,
+   "elements": 982,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "atTop@8000/scene-alive.js?v=646deb83:969",
+    "@8000/scene-alive.js?v=646deb83:970",
+    "@8000/scene-alive.js?v=646deb83:979"
+   ]
+  },
+  {
+   "t": 1393,
+   "name": "UpdateLayoutTree",
+   "ms": 91,
+   "elements": 967,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "skyUp@8000/scene-alive.js?v=646deb83:964",
+    "@8000/scene-alive.js?v=646deb83:971",
+    "@8000/scene-alive.js?v=646deb83:979"
+   ]
+  },
+  {
+   "t": 1507,
+   "name": "FunctionCall",
+   "ms": 118,
+   "elements": null,
+   "url": "http://127.0.0.1:8000/scene-alive.js?v=646deb83",
+   "fn": "",
+   "stack": []
+  },
+  {
+   "t": 1510,
+   "name": "UpdateLayoutTree",
+   "ms": 32,
+   "elements": 512,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "placeLand@8000/scene-alive.js?v=646deb83:789",
+    "life@8000/scene-alive.js?v=646deb83:827",
+    "place@8000/scene-alive.js?v=646deb83:940",
+    "@8000/scene-alive.js?v=646deb83:973"
+   ]
+  },
+  {
+   "t": 1559,
+   "name": "UpdateLayoutTree",
+   "ms": 61,
+   "elements": 982,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "cutArc@8000/scene-alive.js?v=646deb83:922",
+    "life@8000/scene-alive.js?v=646deb83:867",
+    "place@8000/scene-alive.js?v=646deb83:940",
+    "@8000/scene-alive.js?v=646deb83:973"
+   ]
+  },
+  {
+   "t": 1731,
+   "name": "EvaluateScript",
+   "ms": 312,
+   "elements": null,
+   "url": "http://127.0.0.1:8000/app-core.js?v=9c63546d",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 1754,
+   "name": "UpdateLayoutTree",
+   "ms": 82,
+   "elements": 973,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "dhikrSchedule@.1:8000/app-core.js?v=9c63546d:3590",
+    "showReminder@.1:8000/app-core.js?v=9c63546d:3618",
+    "updateFridayReminder@.1:8000/app-core.js?v=9c63546d:3651",
+    "@.1:8000/app-core.js?v=9c63546d:3675"
+   ]
+  },
+  {
+   "t": 1877,
+   "name": "UpdateLayoutTree",
+   "ms": 59,
+   "elements": 1000,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "scan@.1:8000/app-core.js?v=9c63546d:4252",
+    "revealOnScroll@.1:8000/app-core.js?v=9c63546d:4263",
+    "@.1:8000/app-core.js?v=9c63546d:4266"
+   ]
+  },
+  {
+   "t": 1991,
+   "name": "UpdateLayoutTree",
+   "ms": 48,
+   "elements": 1001,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "fit@.1:8000/app-core.js?v=9c63546d:4342",
+    "dockFit@.1:8000/app-core.js?v=9c63546d:4348",
+    "@.1:8000/app-core.js?v=9c63546d:4349"
+   ]
+  },
+  {
+   "t": 2095,
+   "name": "UpdateLayoutTree",
+   "ms": 59,
+   "elements": 1001,
+   "url": "",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 2175,
+   "name": "EvaluateScript",
+   "ms": 131,
+   "elements": null,
+   "url": "http://127.0.0.1:8000/motion.js?v=b19b0995",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 2206,
+   "name": "UpdateLayoutTree",
+   "ms": 39,
+   "elements": 243,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "depth@.0.1:8000/motion.js?v=b19b0995:79",
+    "@.0.1:8000/motion.js?v=b19b0995:83",
+    "@.0.1:8000/motion.js?v=b19b0995:185"
+   ]
+  },
+  {
+   "t": 2249,
+   "name": "UpdateLayoutTree",
+   "ms": 53,
+   "elements": 1002,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "moveInd@.0.1:8000/motion.js?v=b19b0995:109",
+    "@.0.1:8000/motion.js?v=b19b0995:118",
+    "@.0.1:8000/motion.js?v=b19b0995:185"
+   ]
+  },
+  {
+   "t": 2309,
+   "name": "UpdateLayoutTree",
+   "ms": 50,
+   "elements": 1002,
+   "url": "",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 2384,
+   "name": "EvaluateScript",
+   "ms": 205,
+   "elements": null,
+   "url": "http://127.0.0.1:8000/home-hub.js?v=7305bcc8",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 2395,
+   "name": "UpdateLayoutTree",
+   "ms": 70,
+   "elements": 1048,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "tuner@.1:8000/home-hub.js?v=7305bcc8:500",
+    "@.1:8000/home-hub.js?v=7305bcc8:528",
+    "@.1:8000/home-hub.js?v=7305bcc8:699"
+   ]
+  },
+  {
+   "t": 2491,
+   "name": "UpdateLayoutTree",
+   "ms": 70,
+   "elements": 1049,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "mark@.1:8000/home-hub.js?v=7305bcc8:430",
+    "tuner@.1:8000/home-hub.js?v=7305bcc8:527",
+    "@.1:8000/home-hub.js?v=7305bcc8:528",
+    "@.1:8000/home-hub.js?v=7305bcc8:699"
+   ]
+  },
+  {
+   "t": 2591,
+   "name": "FireAnimationFrame",
+   "ms": 85,
+   "elements": null,
+   "url": "",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 2591,
+   "name": "FunctionCall",
+   "ms": 84,
+   "elements": null,
+   "url": "http://127.0.0.1:8000/motion.js?v=b19b0995",
+   "fn": "",
+   "stack": []
+  },
+  {
+   "t": 2596,
+   "name": "UpdateLayoutTree",
+   "ms": 68,
+   "elements": 1044,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "scan@.0.1:8000/motion.js?v=b19b0995:32",
+    "@.0.1:8000/motion.js?v=b19b0995:47"
+   ]
+  },
+  {
+   "t": 2678,
+   "name": "UpdateLayoutTree",
+   "ms": 48,
+   "elements": 1060,
+   "url": "",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 2800,
+   "name": "FireAnimationFrame",
+   "ms": 64,
+   "elements": null,
+   "url": "",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 2800,
+   "name": "FunctionCall",
+   "ms": 64,
+   "elements": null,
+   "url": "http://127.0.0.1:8000/home-polish.js?v=99a39de1",
+   "fn": "edges",
+   "stack": []
+  },
+  {
+   "t": 2800,
+   "name": "UpdateLayoutTree",
+   "ms": 57,
+   "elements": 1060,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "edges@8000/home-polish.js?v=99a39de1:115"
+   ]
+  },
+  {
+   "t": 2986,
+   "name": "EvaluateScript",
+   "ms": 306,
+   "elements": null,
+   "url": "http://127.0.0.1:8000/ui-refresh.js?v=bb75b9f7",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 2991,
+   "name": "UpdateLayoutTree",
+   "ms": 116,
+   "elements": 1062,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "setupLockscreenArtwork@:8000/ui-refresh.js?v=bb75b9f7:410",
+    "init@:8000/ui-refresh.js?v=bb75b9f7:1056",
+    "@:8000/ui-refresh.js?v=bb75b9f7:1072",
+    "@:8000/ui-refresh.js?v=bb75b9f7:1073"
+   ]
+  },
+  {
+   "t": 3118,
+   "name": "UpdateLayoutTree",
+   "ms": 49,
+   "elements": 1060,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "hh@:8000/ui-refresh.js?v=bb75b9f7:929",
+    "setupStickyProgress@:8000/ui-refresh.js?v=bb75b9f7:930",
+    "init@:8000/ui-refresh.js?v=bb75b9f7:1060",
+    "@:8000/ui-refresh.js?v=bb75b9f7:1072"
+   ]
+  },
+  {
+   "t": 3170,
+   "name": "UpdateLayoutTree",
+   "ms": 47,
+   "elements": 1060,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "top@:8000/ui-refresh.js?v=bb75b9f7:956",
+    "setupRecToolsEnd@:8000/ui-refresh.js?v=bb75b9f7:957",
+    "init@:8000/ui-refresh.js?v=bb75b9f7:1061",
+    "@:8000/ui-refresh.js?v=bb75b9f7:1072"
+   ]
+  },
+  {
+   "t": 3237,
+   "name": "FunctionCall",
+   "ms": 53,
+   "elements": null,
+   "url": "http://127.0.0.1:8000/app-core.js?v=9c63546d",
+   "fn": "MutationObserver.observe.childList",
+   "stack": []
+  },
+  {
+   "t": 3237,
+   "name": "UpdateLayoutTree",
+   "ms": 50,
+   "elements": 1060,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "@.1:8000/app-core.js?v=9c63546d:4360",
+    "set@.1:8000/app-core.js?v=9c63546d:4360",
+    "attach@.1:8000/app-core.js?v=9c63546d:4358",
+    "MutationObserver.observe.childList@.1:8000/app-core.js?v=9c63546d:4362"
+   ]
+  },
+  {
+   "t": 3293,
+   "name": "FunctionCall",
+   "ms": 54,
+   "elements": null,
+   "url": "http://127.0.0.1:8000/home-hub.js?v=7305bcc8",
+   "fn": "row.addEventListener.passive",
+   "stack": []
+  },
+  {
+   "t": 3294,
+   "name": "UpdateLayoutTree",
+   "ms": 51,
+   "elements": 1060,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "row.addEventListener.passive@.1:8000/home-hub.js?v=7305bcc8:503"
+   ]
+  },
+  {
+   "t": 3359,
+   "name": "UpdateLayoutTree",
+   "ms": 62,
+   "elements": 1060,
+   "url": "",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 3454,
+   "name": "FunctionCall",
+   "ms": 76,
+   "elements": null,
+   "url": "http://127.0.0.1:8000/",
+   "fn": "",
+   "stack": []
+  },
+  {
+   "t": 3454,
+   "name": "UpdateLayoutTree",
+   "ms": 63,
+   "elements": 1044,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "@http://127.0.0.1:8000/:566"
+   ]
+  },
+  {
+   "t": 3723,
+   "name": "FireAnimationFrame",
+   "ms": 99,
+   "elements": null,
+   "url": "",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 3723,
+   "name": "FunctionCall",
+   "ms": 99,
+   "elements": null,
+   "url": "http://127.0.0.1:8000/app-core.js?v=9c63546d",
+   "fn": "set",
+   "stack": []
+  },
+  {
+   "t": 3723,
+   "name": "UpdateLayoutTree",
+   "ms": 94,
+   "elements": 1066,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "@.1:8000/app-core.js?v=9c63546d:4360",
+    "set@.1:8000/app-core.js?v=9c63546d:4360"
+   ]
+  },
+  {
+   "t": 3885,
+   "name": "UpdateLayoutTree",
+   "ms": 63,
+   "elements": 1067,
+   "url": "",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 4250,
+   "name": "FireAnimationFrame",
+   "ms": 75,
+   "elements": null,
+   "url": "",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 4250,
+   "name": "FunctionCall",
+   "ms": 74,
+   "elements": null,
+   "url": "http://127.0.0.1:8000/home-hub.js?v=7305bcc8",
+   "fn": "mark",
+   "stack": []
+  },
+  {
+   "t": 4250,
+   "name": "UpdateLayoutTree",
+   "ms": 65,
+   "elements": 1085,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "mark@.1:8000/home-hub.js?v=7305bcc8:409"
+   ]
+  },
+  {
+   "t": 4326,
+   "name": "UpdateLayoutTree",
+   "ms": 60,
+   "elements": 1085,
+   "url": "",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 4509,
+   "name": "UpdateLayoutTree",
+   "ms": 133,
+   "elements": 1067,
+   "url": "",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 4718,
+   "name": "FunctionCall",
+   "ms": 215,
+   "elements": null,
+   "url": "http://127.0.0.1:8000/scene-alive.js?v=646deb83",
+   "fn": "MutationObserver.observe.subtree",
+   "stack": []
+  },
+  {
+   "t": 4718,
+   "name": "UpdateLayoutTree",
+   "ms": 85,
+   "elements": 1081,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "refit@8000/scene-alive.js?v=646deb83:155",
+    "place@8000/scene-alive.js?v=646deb83:222",
+    "place@8000/scene-alive.js?v=646deb83:940",
+    "MutationObserver.observe.subtree@8000/scene-alive.js?v=646deb83:944"
+   ]
+  },
+  {
+   "t": 4819,
+   "name": "UpdateLayoutTree",
+   "ms": 86,
+   "elements": 1081,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "placeLand@8000/scene-alive.js?v=646deb83:789",
+    "life@8000/scene-alive.js?v=646deb83:827",
+    "place@8000/scene-alive.js?v=646deb83:940",
+    "MutationObserver.observe.subtree@8000/scene-alive.js?v=646deb83:944"
+   ]
+  },
+  {
+   "t": 4938,
+   "name": "FunctionCall",
+   "ms": 122,
+   "elements": null,
+   "url": "http://127.0.0.1:8000/scene-alive.js?v=646deb83",
+   "fn": "MutationObserver.observe.attributes",
+   "stack": []
+  },
+  {
+   "t": 4940,
+   "name": "UpdateLayoutTree",
+   "ms": 88,
+   "elements": 1064,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "refit@8000/scene-alive.js?v=646deb83:155",
+    "place@8000/scene-alive.js?v=646deb83:222",
+    "place@8000/scene-alive.js?v=646deb83:940",
+    "MutationObserver.observe.attributes@8000/scene-alive.js?v=646deb83:943"
+   ]
+  },
+  {
+   "t": 5060,
+   "name": "FunctionCall",
+   "ms": 77,
+   "elements": null,
+   "url": "http://127.0.0.1:8000/scene-alive.js?v=646deb83",
+   "fn": "MutationObserver.observe.subtree",
+   "stack": []
+  },
+  {
+   "t": 5060,
+   "name": "UpdateLayoutTree",
+   "ms": 66,
+   "elements": 1086,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "refit@8000/scene-alive.js?v=646deb83:155",
+    "place@8000/scene-alive.js?v=646deb83:222",
+    "place@8000/scene-alive.js?v=646deb83:940",
+    "MutationObserver.observe.subtree@8000/scene-alive.js?v=646deb83:944"
+   ]
+  },
+  {
+   "t": 5226,
+   "name": "EvaluateScript",
+   "ms": 555,
+   "elements": null,
+   "url": "http://127.0.0.1:8000/scenery.js?v=0294c0a6",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 5230,
+   "name": "UpdateLayoutTree",
+   "ms": 78,
+   "elements": 1104,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "place@0.1:8000/scenery.js?v=0294c0a6:286",
+    "@0.1:8000/scenery.js?v=0294c0a6:330",
+    "@0.1:8000/scenery.js?v=0294c0a6:336"
+   ]
+  },
+  {
+   "t": 5330,
+   "name": "UpdateLayoutTree",
+   "ms": 85,
+   "elements": 1249,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "seen@0.1:8000/scenery.js?v=0294c0a6:273",
+    "radio@0.1:8000/scenery.js?v=0294c0a6:296",
+    "place@0.1:8000/scenery.js?v=0294c0a6:292",
+    "@0.1:8000/scenery.js?v=0294c0a6:330"
+   ]
+  },
+  {
+   "t": 5440,
+   "name": "UpdateLayoutTree",
+   "ms": 88,
+   "elements": 1260,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "at@0.1:8000/scenery.js?v=0294c0a6:273",
+    "radio@0.1:8000/scenery.js?v=0294c0a6:298",
+    "place@0.1:8000/scenery.js?v=0294c0a6:292",
+    "@0.1:8000/scenery.js?v=0294c0a6:330"
+   ]
+  },
+  {
+   "t": 5533,
+   "name": "UpdateLayoutTree",
+   "ms": 63,
+   "elements": 1261,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "frame@0.1:8000/scenery.js?v=0294c0a6:302",
+    "place@0.1:8000/scenery.js?v=0294c0a6:292",
+    "@0.1:8000/scenery.js?v=0294c0a6:330",
+    "@0.1:8000/scenery.js?v=0294c0a6:336"
+   ]
+  },
+  {
+   "t": 5605,
+   "name": "UpdateLayoutTree",
+   "ms": 70,
+   "elements": 1281,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "sky@0.1:8000/scenery.js?v=0294c0a6:327",
+    "@0.1:8000/scenery.js?v=0294c0a6:330",
+    "@0.1:8000/scenery.js?v=0294c0a6:336"
+   ]
+  },
+  {
+   "t": 5695,
+   "name": "UpdateLayoutTree",
+   "ms": 78,
+   "elements": 1324,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "move@0.1:8000/scenery.js?v=0294c0a6:91",
+    "build@0.1:8000/scenery.js?v=0294c0a6:89",
+    "on@0.1:8000/scenery.js?v=0294c0a6:92",
+    "@0.1:8000/scenery.js?v=0294c0a6:330"
+   ]
+  },
+  {
+   "t": 5926,
+   "name": "UpdateLayoutTree",
+   "ms": 49,
+   "elements": 352,
+   "url": "",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 6042,
+   "name": "FireAnimationFrame",
+   "ms": 108,
+   "elements": null,
+   "url": "",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 6042,
+   "name": "FunctionCall",
+   "ms": 108,
+   "elements": null,
+   "url": "http://127.0.0.1:8000/app-core.js?v=9c63546d",
+   "fn": "set",
+   "stack": []
+  },
+  {
+   "t": 6042,
+   "name": "UpdateLayoutTree",
+   "ms": 103,
+   "elements": 1325,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "@.1:8000/app-core.js?v=9c63546d:4360",
+    "set@.1:8000/app-core.js?v=9c63546d:4360"
+   ]
+  },
+  {
+   "t": 6217,
+   "name": "TimerFire",
+   "ms": 105,
+   "elements": null,
+   "url": "",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 6217,
+   "name": "FunctionCall",
+   "ms": 105,
+   "elements": null,
+   "url": "http://127.0.0.1:8000/ui-refresh.js?v=bb75b9f7",
+   "fn": "",
+   "stack": []
+  },
+  {
+   "t": 6220,
+   "name": "UpdateLayoutTree",
+   "ms": 97,
+   "elements": 1325,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "fade@:8000/ui-refresh.js?v=bb75b9f7:938",
+    "all@:8000/ui-refresh.js?v=bb75b9f7:943",
+    "@:8000/ui-refresh.js?v=bb75b9f7:947"
+   ]
+  }
+ ]
+}
