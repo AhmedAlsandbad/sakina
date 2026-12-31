@@ -563,6 +563,22 @@ def add_surah_cta(main_html: str, path: str, en: bool) -> str:
     return main_html.replace("</h1>", "</h1>" + surah_cta(en), 1)
 
 
+def add_quiz_link(main_html: str, path: str, en: bool) -> str:
+    """Row 35 (quiz deep links): each surah page links to the memorization quiz set to that surah."""
+    if not SURAH_HUB_RE.fullmatch(path.strip("/")) or "memorization-quiz/?surah=" in main_html:
+        return main_html
+    by_slug, _, en_names = surah_nav_data()
+    slug = path.strip("/").rsplit("/", 1)[-1]; s = by_slug.get(slug)
+    at = main_html.find('<nav class="related"')
+    if not s or at < 0:
+        return main_html
+    at = main_html.find('<div class="links">', at)
+    if at < 0:
+        return main_html
+    at += len('<div class="links">')
+    a = (f'<a href="/en/memorization-quiz/?surah={s["number"]}">Test your memorization of Surah {esc(en_names.get(slug, slug))}</a>' if en
+         else f'<a href="/memorization-quiz/?surah={s["number"]}">اختبر حفظك لسورة {esc(s["name"])}</a>')
+    return main_html[:at] + a + main_html[at:]
 _CONTENT = None
 
 
@@ -1272,6 +1288,7 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
         main_html = reciter_chips(main_html, en)
         main_html = add_quran_find(main_html, page["path"], en)
         main_html = fix_reciter_count(main_html, en)
+        main_html = add_quiz_link(main_html, page["path"], en)
         main_html = add_surah_opening(main_html, page, en, _content())
         icon = (f'<button type="button" class="seo-share-ic" data-share aria-label="{"Share this page" if en else "مشاركة الصفحة"}">{SHARE_ICON}</button>')
         main_html = main_html.replace("</h1>", "</h1>" + icon, 1)
