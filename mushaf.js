@@ -788,9 +788,11 @@
     if (!k || !(k.start >= 1) || !(k.days >= 1) || !k.from) return null;
     var p = String(k.from).split("-").map(Number), d0 = Date.UTC(p[0], p[1] - 1, p[2]);
     var n = new Date(), d1 = Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
-    var day = Math.max(0, Math.min(k.days - 1, Math.floor((d1 - d0) / 864e5)));
-    var per = Math.ceil((605 - k.start) / k.days);
-    return { k: k, target: Math.min(604, k.start - 1 + per * (day + 1)) };
+    var raw = Math.floor((d1 - d0) / 864e5), day = Math.max(0, Math.min(k.days - 1, raw)), done = +k.done || k.start - 1;
+    /* the same rule as sakina-tools.js (Khatma): what is left is shared over the days left, once a day */
+    var today = n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0");
+    if (k.on !== today) { k.at = k.on ? done : Math.min(done, Math.min(604, k.start - 1 + Math.ceil((605 - k.start) / k.days) * day)); k.on = today; delete k.back; store.set("khatma", k); }
+    return { k: k, target: Math.min(604, k.at + Math.ceil((604 - k.at) / Math.max(1, k.days - raw))) };
   }
   var wirdEl = null;
   function trackWird() {
