@@ -53,7 +53,7 @@
   /* Dec 30 (row 134, his note: the duas and hadiths did not move): on the adhkar tab each piece comes in when it is really
      in view, one after another, and the words of a dhikr open from the top. The words themselves are not touched; a piece
      is shown again after its motion ends, whatever happens, so nothing can stay hidden. */
-  var ADH = "#v-adhkar .adh-more>h3,#v-adhkar .adh-more-grid>a,#v-adhkar #seasonCard,#v-adhkar .adh-audio,#v-adhkar .sleep-listen,#v-adhkar .dhikr-cell,#v-adhkar #tasbihCard";
+  var ADH = "#v-adhkar .adh-more>h3,#v-adhkar .adh-more-grid>a,#v-adhkar .dua-groups>details,#v-adhkar #seasonCard,#v-adhkar .adh-audio,#v-adhkar .sleep-listen,#v-adhkar .dhikr-cell,#v-adhkar #tasbihCard";
   if ("IntersectionObserver" in window && document.getElementById("v-adhkar")) {
     var adh = document.getElementById("v-adhkar"), had = new WeakSet(), turn = 0, turnT = 0;
     var near = new IntersectionObserver(function (es) {
@@ -95,9 +95,14 @@
      (it changes with the player, the tabs and the phone), so the last lines and the footer
      are never covered (Dec 24, his note). */
   var dock = document.getElementById("dock") || document.querySelector(".seo-dock");
-  if (dock && "ResizeObserver" in window) new ResizeObserver(function () {
-    var h = dock.getBoundingClientRect().height; if (h > 20) de.style.setProperty("--dock-h", Math.round(h + 8) + "px");
-  }).observe(dock);
+  /* row 36 (Dec 31): article pages only; on the app, app-core.js is the one writer of --dock-h. */
+  if (dock && dock.id !== "dock" && "ResizeObserver" in window) {
+    var dockLast = "";
+    new ResizeObserver(function () {
+      var h = dock.getBoundingClientRect().height, v = h > 20 ? Math.round(h + 8) + "px" : "";
+      if (v && v !== dockLast) { dockLast = v; de.style.setProperty("--dock-h", v); }
+    }).observe(dock);
+  }
 
   /* Bottom tabs: one soft pill that slides to the tab you open (instead of jumping). */
   var tabs = document.querySelector(".tabs-bottom");

@@ -1815,7 +1815,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
         preconnect=[("https://stream.radiojar.com", False)],
         schema_extra=[
             {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/",
-             "name": "Sakina Quran", "alternateName": ["سكينة قرآن", "Sakina", "SakinaQuran"],
+             "name": "Sakina Quran", "alternateName": ["سكينة قرآن", "Sakina", "Sakinah Quran", "Sakina Al Quran", "SakinaQuran", "sakinaquran.net"],
              "inLanguage": ["ar", "en"],
              "description": "A free Quran website with no ads: live Quran radio, recitations, the Madinah Mushaf, ruqyah, adhkar and prayer times."},
             {"@type": "WebApplication", "@id": SITE + "/#app", "url": SITE + "/",
@@ -1860,6 +1860,37 @@ def build(data: dict, registries: dict) -> list[dict]:
     import en_info
     pages = (build_misc(ctx) + en_info.build_info(ctx) + build_surahs(ctx) + build_reciters(ctx)
              + build_radio(ctx) + build_adhkar(ctx) + build_prayer(ctx))
+    # Widgets for other sites (audit Dec 31: embeddable widgets, optional attribution)
+    def _snip(path, height, title):
+        code = (f'<iframe src="https://sakinaquran.net{path}" width="100%" height="{height}" '
+                f'style="border:0" loading="lazy" title="{title}"></iframe>')
+        return f'<pre dir="ltr" style="overflow:auto"><code>{esc(code)}</code></pre>'
+    wbody = (
+        '<section class="box"><h2>Ayah of the day widget</h2>'
+        '<p>A new Quranic verse every day with its surah name and ayah number, Hafs narration.</p>'
+        '<iframe src="/widgets/embed/ayah/?lang=en" width="100%" height="220" style="border:0" loading="lazy" title="Ayah of the day from Sakina Quran"></iframe>'
+        + _snip("/widgets/embed/ayah/?lang=en", 220, "Ayah of the day from Sakina Quran") + '</section>'
+        '<section class="box"><h2>Live Quran radio widget</h2>'
+        '<p>Holy Quran Radio from Cairo, live inside your site. Audio only starts when a visitor presses play.</p>'
+        '<iframe src="/widgets/embed/radio/?lang=en" width="100%" height="180" style="border:0" loading="lazy" title="Holy Quran Radio Cairo live"></iframe>'
+        + _snip("/widgets/embed/radio/?lang=en", 180, "Holy Quran Radio Cairo live") + '</section>'
+        '<section class="box"><h2>Prayer times widget</h2>'
+        '<p>Today\'s five prayer times and sunrise for your city — change city and country in the code.</p>'
+        '<iframe src="/widgets/embed/prayer/?city=Cairo&country=Egypt&lang=en" width="100%" height="260" style="border:0" loading="lazy" title="Prayer times today"></iframe>'
+        + _snip("/widgets/embed/prayer/?city=Cairo&country=Egypt&lang=en", 260, "Prayer times today") + '</section>'
+        '<section class="box"><h2>Customise</h2>'
+        '<p>Add theme=dark for dark mode, lang=ar for Arabic, and credit=0 to hide the small '
+        '“from Sakina Quran” line. Attribution is entirely optional; no link is required in exchange for using a widget.</p></section>')
+    pages.append(make_page(
+        ctx, path="en/widgets", alt="widgets",
+        title="Free Quran Widgets for Your Website | Sakina",
+        description="Free Quran widgets for your website: ayah of the day, live Quran radio and prayer times. One iframe snippet, no ads, no account, attribution optional.",
+        h1="Free Quran Widgets for Your Website",
+        intro="<p>Add a Sakina Quran widget to your site or blog with one iframe snippet: ayah of the day, live Quran radio from Cairo, or prayer times for your city. Lightweight, mobile-friendly, no ads and no account.</p>",
+        body=wbody, trail=[HOME_TRAIL, (None, "Widgets")],
+        cta=CTA.format(text="Listen to live Quran radio and daily adhkar on Sakina", href="/en/radio/cairo/"),
+        links=[("/en/", "Sakina Quran"), ("/en/radio/cairo/", "Quran Radio Cairo live"), ("/en/prayer-times/", "Prayer times"), ("/en/why-sakina/", "Why Sakina?")],
+        sitemap=ar_sitemap(ctx, "widgets")))
     pages.append(en_info.sitemap_page(ctx, pages))
     for i, p in enumerate(pages):
         p["sitemap"]["order"] = 100000 + i

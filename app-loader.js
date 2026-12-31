@@ -115,7 +115,7 @@
     // same gating pattern as smart-audio (#audio) and media-session above.
     var isHome = !!document.getElementById("sheet");
     if (!document.querySelector('script[data-sakina-pwa]')) queueScript("/pwa.js?v=9d835665", "sakinaPwa");
-    if (isHome && !document.querySelector('script[data-sakina-ui-refresh]')) queueScript("/ui-refresh.js?v=c6825d54", "sakinaUiRefresh");
+    if (isHome && !document.querySelector('script[data-sakina-ui-refresh]')) queueScript("/ui-refresh.js?v=bb75b9f7", "sakinaUiRefresh");
     // Non-critical modules (reminders, UX extras, smart audio cache) wait for
     // idle time or first interaction so they never compete with first paint
     // or with the audio stream on slow connections.
@@ -126,7 +126,7 @@
       if (!document.querySelector('script[data-sakina-reminders]')) queueScript("/reminders.js?v=22ac6f36", "sakinaReminders");
       if (isHome && !document.querySelector('script[data-sakina-ux]')) queueScript("/ux-enhancements.js?v=15234552", "sakinaUx");
       if (document.getElementById("audio") && !document.querySelector('script[data-sakina-smart-audio]')) {
-        queueScript("/smart-audio-cache.js?v=4218a866", "sakinaSmartAudio");
+        queueScript("/smart-audio-cache.js?v=7c26d050", "sakinaSmartAudio");
       }
     }
     if ("requestIdleCallback" in window) requestIdleCallback(loadDeferred, { timeout: 3000 });

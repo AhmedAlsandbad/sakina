@@ -54,7 +54,7 @@
   const SURAH_SLUGS = ["al-fatiha","al-baqarah","aal-e-imran","an-nisa","al-maidah","al-anam","al-araf","al-anfal","at-tawba","yunus","hud","yusuf","ar-rad","ibrahim","al-hijr","an-nahl","al-isra","al-kahf","maryam","taha","al-anbiya","al-hajj","al-muminun","an-nur","al-furqan","ash-shuara","an-naml","al-qasas","al-ankabut","ar-rum","luqman","as-sajdah","al-ahzab","saba","fatir","ya-sin","as-saffat","sad","az-zumar","ghafir","fussilat","ash-shura","az-zukhruf","ad-dukhan","al-jathiyah","al-ahqaf","muhammad","al-fath","al-hujurat","qaf","adh-dhariyat","at-tur","an-najm","al-qamar","ar-rahman","al-waqiah","al-hadid","al-mujadila","al-hashr","al-mumtahanah","as-saff","al-jumuah","al-munafiqun","at-taghabun","at-talaq","at-tahrim","al-mulk","al-qalam","al-haqqah","al-maarij","nuh","al-jinn","al-muzzammil","al-muddaththir","al-qiyamah","al-insan","al-mursalat","an-naba","an-naziat","abasa","at-takwir","al-infitar","al-mutaffifin","al-inshiqaq","al-buruj","at-tariq","al-ala","al-ghashiyah","al-fajr","al-balad","ash-shams","al-layl","ad-duha","ash-sharh","at-tin","al-alaq","al-qadr","al-bayyinah","az-zalzalah","al-adiyat","al-qariah","at-takathur","al-asr","al-humazah","al-fil","quraysh","al-maun","al-kawthar","al-kafirun","an-nasr","al-masad","al-ikhlas","al-falaq","an-nas"];
   let verseCardP = null;
   const loadVerseCard = () => window.sakinaVerseCard ? Promise.resolve(window.sakinaVerseCard) : verseCardP || (verseCardP = new Promise((res, rej) => {
-    const t = document.createElement("script"); t.src = "/verse-card.js?v=a1940818"; t.async = true;
+    const t = document.createElement("script"); t.src = "/verse-card.js?v=fb911774"; t.async = true;
     t.onload = () => window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card"));
     t.onerror = () => { verseCardP = null; rej(new Error("card")); };
     document.head.appendChild(t);
@@ -349,7 +349,7 @@
 
   if (/^\/(en\/)?prayer-times\//.test(location.pathname) && document.getElementById("status") && document.getElementById("times")) {
     const s = document.createElement("script");
-    s.src = "/prayer-page.js?v=64237860";
+    s.src = "/prayer-page.js?v=c3c496da";
     s.defer = true;
     document.head.appendChild(s);
   }
@@ -360,7 +360,7 @@
     s.defer = true;
     document.head.appendChild(s);
     const c = document.createElement("script");
-    c.src = "/season.js?v=a6ac38d7";
+    c.src = "/season.js?v=b4a01f15";
     c.defer = true;
     document.head.appendChild(c);
   }
@@ -1055,7 +1055,7 @@
             const list = marks(), key = surahNum + ":" + a, i = list.findIndex(m => m.k === key);
             if (i >= 0) list.splice(i, 1);
             else list.unshift({ k: key, s: surahNum, a, slug, name: (box.querySelector(".surah-banner b") || {}).textContent?.trim() || "", t: Date.now() });
-            try { localStorage.setItem("sakina:ayahMarks", JSON.stringify(list.slice(0, 50)));
+            try { localStorage.setItem("sakina:ayahMarks", JSON.stringify(list.filter(m => /^stop/.test((m && m.k) || "")).concat(list.filter(m => m && !/^stop/.test(m.k || "")).slice(0, 50))));
               /* Removing a bookmark must not move the continue-reading point. */
               if (i < 0) localStorage.setItem("sakina:lastRead", JSON.stringify({ s: surahNum, a, v: "text", t: Date.now() })); } catch (err) {}
             b.setAttribute("aria-pressed", String(i < 0));
@@ -1167,7 +1167,7 @@
   })();
 
   /* Listening inside the text + reading mode (Dec 24, his PDF). */
-  if (document.querySelector(".surah-page")) { const t = document.createElement("script"); t.src = "/surah-listen.js?v=5f3ba91b"; t.async = true; document.head.appendChild(t); }
+  if (document.querySelector(".surah-page")) { const t = document.createElement("script"); t.src = "/surah-listen.js?v=bdc61d2b"; t.async = true; document.head.appendChild(t); }
 
   /* Font size for the surah text: A− / A+ in five steps, remembered on the
      device (sakina:surahScale) for every surah page. */
@@ -1355,8 +1355,17 @@
   else if (sm) ctx.push((EN ? "Surah: " : "السورة: ") + sm[1]);
   if (stm) ctx.push((EN ? "Station: " : "الإذاعة: ") + stm[1]);
   if (am) ctx.push((EN ? "Ayah: " : "الآية: ") + am[1]);
-  var msg = (EN ? "Note about Sakina Quran\nPage: " : "ملاحظة على سكينة قرآن\nالصفحة: ") + url +
-    (ctx.length ? "\n" + ctx.join("\n") : "") + (EN ? "\nWhat is wrong: " : "\nالخطأ: ");
+  /* row 35 (Dec 31): what kind of note it is, so it reaches the right fix faster; picked from the page when it can be */
+  var TYPES = EN ? ["Quran text or ayah", "Recitation missing or not playing", "Radio station", "Prayer times", "Technical problem", "Suggestion"]
+                 : ["نص أو آية", "تلاوة ناقصة أو لا تعمل", "بث إذاعة", "مواقيت الصلاة", "مشكلة تقنية", "اقتراح"];
+  var kind = rm ? 1 : stm ? 2 : /^\/(en\/)?prayer-times\//.test(page) ? 3 : (pm || sm || am) ? 0 : -1;
+  var msg = "";
+  var build = function () {
+    msg = (EN ? "Note about Sakina Quran\nPage: " : "ملاحظة على سكينة قرآن\nالصفحة: ") + url +
+      (kind >= 0 ? (EN ? "\nType: " : "\nنوع الملاحظة: ") + TYPES[kind] : "") +
+      (ctx.length ? "\n" + ctx.join("\n") : "") + (EN ? "\nWhat is wrong: " : "\nالخطأ: ");
+  };
+  build();
   var box = document.createElement("div"); box.className = "report-box"; box.setAttribute("role", "region");
   box.setAttribute("aria-label", EN ? "Your report" : "بلاغك");
   var t = document.createElement("p"); t.textContent = EN ? "Copy this text, add what you noticed, and send it through any account below." : "انسخ هذا النص وأضف ما لاحظته، ثم أرسله عبر أي حساب من الحسابات بالأسفل.";
@@ -1364,6 +1373,13 @@
   var b = document.createElement("button"); b.type = "button"; b.className = "report-copy"; b.textContent = EN ? "Copy the report" : "نسخ نص البلاغ";
   b.onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(msg) : Promise.reject()).then(function () { b.textContent = EN ? "Copied" : "تم النسخ"; }, function () {
     var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }); };
-  box.appendChild(t); box.appendChild(pre); box.appendChild(b);
+  var types = document.createElement("p"); types.className = "report-types"; types.setAttribute("role", "group"); types.setAttribute("aria-label", EN ? "Type of note" : "نوع الملاحظة");
+  TYPES.forEach(function (name, i) {
+    var c = document.createElement("button"); c.type = "button"; c.className = "chip"; c.textContent = name; c.setAttribute("aria-pressed", String(i === kind));
+    c.onclick = function () { kind = i; build(); pre.textContent = msg; b.textContent = EN ? "Copy the report" : "نسخ نص البلاغ";
+      Array.prototype.forEach.call(types.children, function (x, j) { x.setAttribute("aria-pressed", String(j === i)); }); };
+    types.appendChild(c); types.appendChild(document.createTextNode(" "));
+  });
+  box.appendChild(t); box.appendChild(types); box.appendChild(pre); box.appendChild(b);
   main.parentNode.insertBefore(box, main.nextSibling);
 })();

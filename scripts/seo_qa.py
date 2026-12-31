@@ -22,7 +22,10 @@ SKIP_DIRS = {".git", ".github", "scripts"}
 # /sakina-v2.html is the isolated noindex design preview (Dec 27): it mirrors
 # the homepage title/canonical on purpose, so duplicate-title/canonical and
 # sitemap/orphan checks must not treat it as an indexable page.
-NOINDEX_OK = {"/404.html", "/offline.html", "/sakina-v2.html"}
+# /widgets/embed/* are iframe endpoints for other sites (Dec 31): noindex,
+# out of the sitemap, canonicalising to the /widgets/ landing page.
+NOINDEX_OK = {"/404.html", "/offline.html", "/sakina-v2.html",
+              "/widgets/embed/ayah/index.html", "/widgets/embed/radio/index.html", "/widgets/embed/prayer/index.html"}
 # Adhkar pages held for a scholar's review (row 148, Dec 30): noindex, out of the
 # sitemap and the search index until released; same rules as the utility pages.
 try:
@@ -365,6 +368,14 @@ def main() -> int:
     if not llms_path.exists():
         errors.append("/llms.txt: missing")
     else:
+        # row 93: its counts and per-city facts come from the site (scripts/build_llms.py)
+        try:
+            sys.path.insert(0, str(ROOT / "scripts"))
+            import build_llms
+            if build_llms.build(llms_path.read_text(encoding="utf-8")) != llms_path.read_text(encoding="utf-8"):
+                errors.append("/llms.txt: counts or city facts out of date; run python3 scripts/build_llms.py")
+        except SystemExit as e:
+            errors.append(f"/llms.txt: {e}")
         for link in sorted(set(re.findall(
                 r"https://sakinaquran\.net(/[^\s\)\]]*)",
                 llms_path.read_text(encoding="utf-8", errors="replace")))):
