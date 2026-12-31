@@ -11,7 +11,7 @@
 
   var store = app.store, ard = app.ard, esc = app.esc;
   var $ = function (s, r) { return (r || document).querySelector(s); };
-  var toast = function (m) { try { app.toast(m); } catch (e) {} };
+  var toast = function (m, undo) { try { app.toast(m, undo); } catch (e) {} };
   var track = function (n, p) { try { app.track(n, p || {}); } catch (e) {} };
   var vibrate = function (ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} };
   var todayKey = function () { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
@@ -1290,13 +1290,24 @@
         track("offline_save_failed", { reason: m || (e && e.name) || "failed" });
       }).then(function () { delete jobs[it.url]; paintAll(); });
     }
-    function remove(url) {
+    function remove(url, quiet) {
       if (jobs[url] && jobs[url].ctl) { jobs[url].ctl.abort(); return; }
+      var entry = idx().filter(function (x) { return x.url === url; })[0];
       setIdx(idx().filter(function (x) { return x.url !== url; }));
-      /* Keep the object URL alive if it is playing now; the file goes from storage. */
-      if (urls[url] && app.audio.getAttribute("src") !== urls[url]) { URL.revokeObjectURL(urls[url]); delete urls[url]; }
-      tx("readwrite", function (s) { return s.delete(url); }).catch(function () {});
-      toast("حُذفت من المحفوظة"); paintAll();
+      /* row 86 (Dec 30): the file is read before it goes, so «تراجع» can put it back for a few seconds */
+      tx("readonly", function (s) { return s.get(url); }).catch(function () { return null; }).then(function (rec) {
+        /* Keep the object URL alive if it is playing now; the file goes from storage. */
+        if (urls[url] && app.audio.getAttribute("src") !== urls[url]) { URL.revokeObjectURL(urls[url]); delete urls[url]; }
+        tx("readwrite", function (s) { return s.delete(url); }).catch(function () {});
+        if (quiet) return;
+        toast("حُذفت من المحفوظة", rec && rec.blob && entry ? function () {
+          tx("readwrite", function (s) { return s.put({ url: url, blob: rec.blob }); }).then(function () {
+            if (!urls[url]) urls[url] = URL.createObjectURL(rec.blob);
+            setIdx(idx().filter(function (x) { return x.url !== url; }).concat([entry])); paintAll();
+          }).catch(function () { toast("تعذّر الرجوع، احفظها تاني"); });
+        } : null);
+      });
+      paintAll();
     }
     function cur() { var i = app.info(); return i.item && i.item.kind === "file" && i.n ? i.item : null; }
     function paintChip() {
@@ -1349,7 +1360,7 @@
         after.parentNode.insertBefore(card, after.nextSibling);
         card.addEventListener("click", function (e) {
           var l = idx(), p = e.target.closest("[data-play]"), d = e.target.closest("[data-del]");
-          if (e.target.closest("[data-clear]")) { idx().slice().forEach(function (x) { remove(x.url); }); return; }
+          if (e.target.closest("[data-clear]")) { idx().slice().forEach(function (x) { remove(x.url, true); }); toast("حُذفت كل المحفوظة"); return; }
           if (p) { var i = +p.dataset.play; app.playItems(l.map(function (x) { return Object.assign({}, x); }), i); }
           else if (d) { var x = l[+d.dataset.del]; if (x) remove(x.url); }
         });
