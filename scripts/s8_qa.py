@@ -6,7 +6,7 @@ base, out = sys.argv[1].rstrip("/"), sys.argv[2]
 INIT = "try{localStorage.setItem('sakina:tipsSeen','true');localStorage.setItem('sakina:dhikrFloat','false');}catch(e){}"
 ST = """() => { const sh = document.getElementById('sheet'); const f = sh && sh.querySelector('.sk-panel-for'); const q = sh && sh.querySelector('.sleep-quick'), b = sh && sh.querySelector('.sk-panel-h b'); const qr = q && q.getBoundingClientRect(), br = b && b.getBoundingClientRect();
   return { open: !!(sh && !sh.hidden && sh.classList.contains('sk-sleep-open')), for: f ? f.textContent : null, item: (window.sakinaApp.info().item || {}).title || null,
-    titleInside: !!(qr && br && br.right <= qr.right - 8 && br.left >= qr.left), titleR: br ? Math.round(br.right) : null, panelR: qr ? Math.round(qr.right) : null }; }"""
+    titleInside: !!(qr && br && br.right <= qr.right - 12 && br.left >= qr.left), titleR: br ? Math.round(br.right) : null, panelR: qr ? Math.round(qr.right) : null }; }"""
 res = {"_bad": []}
 with sync_playwright() as p:
     b = p.chromium.launch()
