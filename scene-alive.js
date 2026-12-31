@@ -38,7 +38,7 @@
   /* Friday (Dec 24, his ask): from Thursday's Maghrib to Friday's Maghrib the scene is warmer, with
      a little bakhoor smoke, and the headline speaks of Friday. */
   var FRI = EN ? {
-    eve: "Friday <em>eve</em>, with al-Kahf",
+    eve: "Friday <em>eve</em>⁠, with al-Kahf",
     day: "Jumu'ah <em>Mubarak</em>",
     asr: "The <em>hour</em> of dua, before Maghrib"
   } : {

@@ -543,3 +543,5 @@ html[lang="en"]:root.wr-prayer main.seo .seo-share-ic{background:rgba(255,255,25
 html[dir="ltr"] .wroom>div{transform:scaleX(-1)}
 html[lang="en"]:root:is(.wr-listen,.wr-ruqyah,.wr-prayer) main.seo .seo-head{position:relative}html[lang="en"]:root:is(.wr-listen,.wr-ruqyah,.wr-prayer) main.seo .seo-head .seo-share-ic{position:absolute!important;top:0;right:0}
 html[lang="en"]:root:is(.wr-listen,.wr-ruqyah,.wr-prayer) main.seo .seo-head h1{padding-inline:52px!important}
+/* the path line is one height over every picture */
+html:root:is(.wr-listen,.wr-ruqyah,.wr-prayer) main.seo .crumbs{min-height:0!important;padding:0 12px!important;line-height:1.5}html:root:is(.wr-listen,.wr-ruqyah,.wr-prayer) main.seo .crumbs :is(a,span){min-height:32px!important;display:inline-flex;align-items:center}
