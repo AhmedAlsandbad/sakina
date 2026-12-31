@@ -2264,7 +2264,11 @@ function renderRecs() {
     && (flt === "all"
       || (flt === "full" && r.moshaf.some(m => m.list.length >= 114))
       || (flt === "clips" && r.moshaf.some(m => m.type === "تلاوات مختارة"))
+      || (flt === "greats" && SHELVES[0].ids.includes(r.id))
       || (flt === "pioneers" && SHELVES[1].ids.includes(r.id))));
+  /* row 161: the two chosen shelves show as equal square tiles, in the shelf's own order */
+  const shelfTiles = !q && !recFavOnly && (flt === "greats" || flt === "pioneers");
+  if (shelfTiles) { const ids = SHELVES[flt === "greats" ? 0 : 1].ids; list.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id)); }
   $("#recCount").textContent = ard(list.length) + " قارئ";
   /* row 152 (Dec 31, his ask): the section opens on all the reciters, so the list leaves no one out; it starts short, and
      the radios stay near */
@@ -2272,8 +2276,8 @@ function renderRecs() {
   const cap = !q && !filtered && recShown === 25 ? 6 : recShown;
   let fam = [];
   if (q) list.sort((a, b) => (tight(b.name).startsWith(q.replace(/\s+/g, "")) - tight(a.name).startsWith(q.replace(/\s+/g, ""))) || ((a.fam < 0 ? 99 : a.fam) - (b.fam < 0 ? 99 : b.fam)));
-  else { fam = list.filter(r => r.fam >= 0).sort((a, b) => a.fam - b.fam).slice(0, 12); const featured = new Set(fam.map(r => r.id)); list = list.filter(r => !featured.has(r.id)); }
-  const shown = list.slice(0, cap);
+  else if (!shelfTiles) { fam = list.filter(r => r.fam >= 0).sort((a, b) => a.fam - b.fam).slice(0, 12); const featured = new Set(fam.map(r => r.id)); list = list.filter(r => !featured.has(r.id)); }
+  const shown = shelfTiles ? [] : list.slice(0, cap);
   const row = r => {
     const ms = r.moshaf;
     const types = [...new Set(ms.map(m => m.type).filter(Boolean))];
@@ -2293,7 +2297,9 @@ function renderRecs() {
   // A full reciter name such as محمد عبادة is not a request for surah Muhammad.
   const combo = q && !list.some(r => tight(r.name) === tight(q)) ? comboHits(q) : [];
   if (combo.length) html = `<div class="group-h">السورة بصوت القارئ</div><div class="rows">` + combo.map(c => `<button class="item" data-combo="${c.r.id}:${c.m.id}:${c.n}" aria-label="تشغيل سورة ${esc(SUWAR[c.n])} بصوت ${esc(c.r.name)}"><span class="medal">${ard(c.n)}</span><span class="t"><b>سورة ${esc(SUWAR[c.n])}</b><small>بصوت ${esc(c.r.name)}</small></span>${IC.arrow}</button>`).join("") + `</div>` + html;
-  if (fam.length) html += `<div class="group-h">الأشهر</div><div class="rec-rail" role="list">` + fam.map(r => `<button class="rail-item" role="listitem" data-rec="${r.id}" style="--h:${avatarHue(r.id)}">${REC_PHOTOS[r.id] ? `<span class="av av-photo"><img src="/reciters/photos/${REC_PHOTOS[r.id]}.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span>` : `<span class="av av-name${shortName(r.name).length > 6 ? " is-long" : ""}" aria-hidden="true">${esc(shortName(r.name))}</span>`}<b>${esc(spName(r.name))}</b></button>`).join("") + `</div><div class="group-h">كل القرّاء أبجديًا</div>`;
+  const tile = r => `<button class="rail-item" role="listitem" data-rec="${r.id}" style="--h:${avatarHue(r.id)}">${REC_PHOTOS[r.id] ? `<span class="av av-photo"><img src="/reciters/photos/${REC_PHOTOS[r.id]}.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span>` : `<span class="av av-name${shortName(r.name).length > 6 ? " is-long" : ""}" aria-hidden="true">${esc(shortName(r.name))}</span>`}<b>${esc(spName(r.name))}</b></button>`;
+  if (shelfTiles) html += `<div class="rec-tiles" role="list">${list.map(tile).join("")}</div>`;
+  if (fam.length) html += `<div class="group-h">الأشهر</div><div class="rec-rail" role="list">` + fam.map(tile).join("") + `</div><div class="group-h">كل القرّاء أبجديًا</div>`;
   const groups = [];
   shown.forEach(r => { const key = q ? "" : r.letter; if (!groups.length || groups[groups.length - 1].k !== key) groups.push({ k: key, rows: [] }); groups[groups.length - 1].rows.push(r); });
   html += groups.map(g => `<section class="rgroup">${g.k ? `<div class="letter">${esc(g.k)}</div>` : ""}<div class="rows">${g.rows.map(row).join("")}</div></section>`).join("");
@@ -2301,9 +2307,9 @@ function renderRecs() {
      reciter miss stays silent: the surah or ayah results answer instead */
   if (q && shown.length) html = `<div class="group-h">القرّاء</div>` + (filtered ? `<p class="rec-filter-note">بندوّر في كل القرّاء، والتصفية ترجع لما تمسح البحث.</p>` : "") + html;
   const clearBtn = `<button type="button" class="link-btn" data-rec-clear>مسح التصفية</button>`;
-  $("#recList").innerHTML = (fam.length || shown.length || combo.length) ? html
+  $("#recList").innerHTML = (fam.length || shown.length || combo.length || (shelfTiles && list.length)) ? html
     : !q && filtered ? `<div class="empty">${recFavOnly ? "مفيش قرّاء في المفضلة لسه" : "مفيش قرّاء في التصفية دي"}. ${clearBtn}</div>` : "";
-  $("#recMore").hidden = list.length <= cap;
+  $("#recMore").hidden = shelfTiles || list.length <= cap;
   noteSearchResults("reciters", q, fam.length + shown.length + combo.length);
 }
 /* row 24 (his audit): typing in the search while a reciter is open showed nothing, because the results go to the list
@@ -2989,8 +2995,8 @@ function buildSpread(first) {
 const Turn = {
   raf: 0, end: null,
   pose(top, under, x, W) {
-    const p = Math.max(0, Math.min(1, x / W)), lean = Math.sin(Math.PI * p) * 7;
-    top.style.transform = "perspective(1700px) translate3d(" + x.toFixed(1) + "px,0,0) rotateY(" + (-lean).toFixed(2) + "deg)";
+    const p = Math.max(0, Math.min(1, x / W)), lean = Math.sin(Math.PI * p) * 13;
+    top.style.setProperty("--curl", Math.sin(Math.PI * p).toFixed(3)); top.style.transform = "perspective(1500px) translate3d(" + x.toFixed(1) + "px,0,0) rotateY(" + (-lean).toFixed(2) + "deg)";
     under.style.transform = "translate3d(" + (-.22 * W * (1 - p)).toFixed(1) + "px,0,0)";
     let d = under.querySelector(":scope>.mt-dim"); if (!d) { d = document.createElement("i"); d.className = "mt-dim"; d.setAttribute("aria-hidden", "true"); under.append(d); }
     d.style.opacity = ((1 - p) * .34).toFixed(3);
@@ -2999,7 +3005,7 @@ const Turn = {
   clean(keep) {
     cancelAnimationFrame(this.raf); this.raf = 0; this.end = null; pageHost.classList.remove("mt");
     [...pageHost.children].forEach(el => { if (el === keep) return; el.dead = true; el.remove(); });
-    if (keep) { keep.classList.remove("mt-top", "mt-under", "mt-wait", "mt-fade"); keep.style.transform = ""; const d = keep.querySelector(":scope>.mt-dim"); if (d) d.remove(); }
+    if (keep) { keep.classList.remove("mt-top", "mt-under", "mt-wait", "mt-fade"); keep.style.transform = ""; keep.style.removeProperty("--curl"); const d = keep.querySelector(":scope>.mt-dim"); if (d) d.remove(); }
   },
   /* finish at once whatever is moving, before anything new starts */
   settle() { if (this.end) { const f = this.end; this.end = null; f(); } },
@@ -3226,6 +3232,12 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
   /* ribbons stay in front of the plain bookmarks, so a long list of bookmarks can never push one out */
   const setRib = (k, m) => { const l = allMarks().filter(x => x.k !== k); if (m) l.push(m); store.set("ayahMarks", l.filter(isRib).concat(l.filter(x => !isRib(x)))); };
   const go = p => { p = Math.max(1, Math.min(604, p | 0)); if (p === currentPage) return; currentPage = p; renderMushaf(); };
+  /* the ruler of the thirty juz (row 161): the mark under the knob is a juz, the small sign over it names the place */
+  function ruler(p) {
+    if (!range || !out) return; const row = M && M.pages[p - 1], slide = range.parentNode; slide.style.setProperty("--at", ((p - 1) / 603).toFixed(4));
+    out.textContent = row ? "الجزء " + ard(row[4]) + " · " + surahName(row[0]) + " · " + ard(p) : ard(p);
+    range.setAttribute("aria-valuetext", (row ? "الجزء " + ard(row[4]) + "، سورة " + surahName(row[0]) + "، " : "") + "صفحة " + ard(p));
+  }
   /* titles */
   function paint() {
     const p = currentPage, row = M && M.pages[p - 1];
@@ -3233,8 +3245,8 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
     $("#mxSurah").textContent = "سورة " + (row ? surahName(row[0]) : (opt ? opt.textContent.replace(/^[^·]*·\s*/, "") : ""));
     $("#mxMeta").textContent = (row ? "الجزء " + ard(row[4]) + " · الحزب " + ard(row[5]) + " · " : "") + "صفحة " + ard(p);
     wirdLine();
-    if (range && document.activeElement !== range) range.value = String(p);
-    if (out) out.textContent = ard(p);
+    if (range && !range.matches(":active")) range.value = String(p);
+    ruler(p);
     markRibbon();
   }
   document.addEventListener("sakina:mushafpage", () => { if (on) paint(); else markRibbon(); });
@@ -3319,8 +3331,10 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
     pageHost.addEventListener("touchend", up, { passive: true }); pageHost.addEventListener("touchcancel", up, { passive: true }); }
   /* page slider (right to left, like the page order) */
   if (range) {
-    range.addEventListener("input", () => { if (out) out.textContent = ard(+range.value); showUI(true); });
-    range.addEventListener("change", () => { leave(); go(+range.value); });
+    let tip = 0, juz = 0; const slide = range.parentNode, sign = v => { clearTimeout(tip); if (v) slide.classList.add("on"); else tip = setTimeout(() => slide.classList.remove("on"), 500); };
+    range.addEventListener("input", () => { const p = +range.value, j = M && M.pages[p - 1] ? M.pages[p - 1][4] : 0; ruler(p); sign(true); showUI(true); if (juz && j && j !== juz && navigator.vibrate && !reducedMotion()) { try { navigator.vibrate(4); } catch (e) {} } juz = j; });
+    range.addEventListener("change", () => { sign(false); juz = 0; leave(); go(+range.value); });
+    ["pointerup", "pointercancel", "blur"].forEach(n => range.addEventListener(n, () => sign(false)));
   }
   /* sheets */
   function openSheet(title, html, onClick, compact) {
@@ -4417,14 +4431,24 @@ window.sakinaApp = {
   openReciter: id => { if (location.hash !== "#quran") location.hash = "#quran";
     let tries = 0; const go = () => { if (RECITERS.some(x => x.id === id)) openReciter(id); else if (++tries < 80) setTimeout(go, 100); }; setTimeout(go, 60); },
   surahStartPage: SURAH_START_PAGE,
-  suwar: () => SUWAR
+  suwar: () => SUWAR,
+  /* one surah with one reciter, as the reciter cards choose the recording (living.js: «تلاوة اليوم») */
+  recItem: (id, n) => { const q = recSurah(id, n); return q ? q.queue[q.i] : null; },
+  playRec: (id, n) => { const q = recSurah(id, n); if (!q) return; if (P.cur && P.cur.key === q.queue[q.i].key) { toggle(); return; } play(q.queue[q.i], q.queue, q.i); },
+  isFav: isFavorite,
+  toggleFav: (kind, id) => { toggleFavorite(kind, id); try { refreshShelves(); renderRecs(); } catch (e) {} }
 };
+function recSurah(id, n) {
+  const r = RECITERS.find(x => x.id === id); if (!r || !r.moshaf) return null;
+  const m = r.moshaf.filter(x => x.list.includes(n)).sort((a, b) => (b.list.length - a.list.length) || ((b.type === "مرتل") - (a.type === "مرتل")))[0]; if (!m) return null;
+  return { queue: m.list.map(x => suraItem(m, r, x)), i: m.list.indexOf(n) };
+}
 /* Release v1 (performance): on the home view the tools (search, wird, saved list) load when the
    browser is idle, not on the critical path; any other view, or leaving home, loads them at once. */
 { let toolsOn = false;
   const loadTools = () => { if (toolsOn) return; toolsOn = true;
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=2c116ef8"; document.head.appendChild(l);
-    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=9a1cb745"; t.async = true; document.head.appendChild(t); };
+    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=8d14c7aa"; t.async = true; document.head.appendChild(t); };
   const onHome = !location.hash || location.hash === "#radio";
   if (!onHome) loadTools();
   else { (window.requestIdleCallback || (f => setTimeout(f, 2500)))(loadTools, { timeout: 4000 });
@@ -4434,6 +4458,8 @@ window.sakinaApp = {
 if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=1e8d18c8"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=4eaa03a0"; m.async = true; document.head.appendChild(m); }
+/* Row 161: the Ramadan card in points of light, «تلاوة اليوم», the recited ayah in the small player (living.js), once the browser is idle. */
+{ const go = () => { const m = document.createElement("script"); m.src = "/living.js?v=e1219d5e"; m.async = true; document.head.appendChild(m); }; (window.requestIdleCallback || (f => setTimeout(f, 1800)))(go, { timeout: 3500 }); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */
 { const m = document.createElement("script"); m.src = "/home-polish.js?v=99a39de1"; m.async = true; document.head.appendChild(m); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
