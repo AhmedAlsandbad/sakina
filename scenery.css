@@ -539,3 +539,7 @@ html[lang="en"]:root.wr-prayer main.seo :is(.seo-head>p,.crumbs,.crumbs *){color
 html[lang="en"]:root.wr-prayer main.seo .seo-head>p{width:fit-content;max-width:100%;margin-inline:auto;padding:6px 14px;border-radius:16px;background:rgba(8,12,28,.34)}
 html[lang="en"]:root.wr-prayer main.seo .crumbs{width:fit-content;max-width:100%;padding:4px 12px;border-radius:999px;background:rgba(8,12,28,.26)}
 html[lang="en"]:root.wr-prayer main.seo .seo-share-ic{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,248,236,.28)!important;color:#fff3d6!important}
+/* left to right: the picture is the other way round, so its beads and its stream stay on the side where lines end */
+html[dir="ltr"] .wroom>div{transform:scaleX(-1)}
+html[lang="en"]:root:is(.wr-listen,.wr-ruqyah,.wr-prayer) main.seo .seo-head{position:relative}html[lang="en"]:root:is(.wr-listen,.wr-ruqyah,.wr-prayer) main.seo .seo-head .seo-share-ic{position:absolute!important;top:0;right:0}
+html[lang="en"]:root:is(.wr-listen,.wr-ruqyah,.wr-prayer) main.seo .seo-head h1{padding-inline:52px!important}

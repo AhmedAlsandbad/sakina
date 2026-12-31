@@ -1339,6 +1339,8 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
                                       '<section id="rmCountdown" class="sakina-cd rm-ph"></section>'
                                       '<section class="sakina-prep rm-ph" id="rmPrep"></section>'
                                       '<section class="box rm-times">', 1)
+    if en:
+        main_html = main_html.replace('href="/mushaf/?surah=', 'href="/en/mushaf/?surah=')  # the English mushaf reader exists; stay on the English site
     if not en:
         main_html = FACTS_RE.sub(lambda m: m.group(0).translate(AR_DIGITS), main_html)
     if main_html.count("</h1>") == 1:
