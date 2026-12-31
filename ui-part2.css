@@ -5830,3 +5830,6 @@ html body .seo-content section.box.rs-open .quran{font-family:var(--f-quran);fon
 html body .seo-content section.box.rs-open .basmala{display:block;color:var(--gold)}
 html body .seo-content section.box.rs-open .ayah-num{font-size:.85em;color:var(--gold);white-space:nowrap}
 html.read-focus .toast.has-undo{white-space:normal;text-align:start}html .toast .toast-undo{flex:none;min-height:44px;white-space:nowrap}
+/* row 152: all the reciters first */
+html body #v-quran #recsHead{scroll-margin-top:calc(var(--header-h,64px) + 12px)}html body #v-quran.q-searching #recsHead{display:none!important}
+html body #v-quran #recList>.group-h:first-child{margin-top:12px!important}
