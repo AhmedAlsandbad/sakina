@@ -2220,11 +2220,14 @@ function renderRecs() {
     return;
   }
   updateShelfVisibility();
-  let list = RECITERS.filter(r => (!recFavOnly || isFavorite("reciter", r.id)) && matches(q, r.name + " " + (r.aliases || ""))
-    && (recFilter === "all"
-      || (recFilter === "full" && r.moshaf.some(m => m.list.length >= 114))
-      || (recFilter === "clips" && r.moshaf.some(m => m.type === "تلاوات مختارة"))
-      || (recFilter === "pioneers" && SHELVES[1].ids.includes(r.id))));
+  /* rows 73 and 83 (Dec 30): a search looks through the whole library, whatever filter is on; the filter itself stays
+     set and comes back when the search is cleared */
+  const favOnly = recFavOnly && !q, flt = q ? "all" : recFilter, filtered = recFavOnly || recFilter !== "all";
+  let list = RECITERS.filter(r => (!favOnly || isFavorite("reciter", r.id)) && matches(q, r.name + " " + (r.aliases || ""))
+    && (flt === "all"
+      || (flt === "full" && r.moshaf.some(m => m.list.length >= 114))
+      || (flt === "clips" && r.moshaf.some(m => m.type === "تلاوات مختارة"))
+      || (flt === "pioneers" && SHELVES[1].ids.includes(r.id))));
   $("#recCount").textContent = ard(list.length) + " قارئ";
   /* shelf members live on their shelf in the default view (no visible
      duplication in the rail or the list); search and favorites still
@@ -2259,8 +2262,10 @@ function renderRecs() {
   html += groups.map(g => `<section class="rgroup">${g.k ? `<div class="letter">${esc(g.k)}</div>` : ""}<div class="rows">${g.rows.map(row).join("")}</div></section>`).join("");
   /* one search box now looks for surahs, reciters and ayahs together, so a
      reciter miss stays silent: the surah or ayah results answer instead */
-  if (q && shown.length) html = `<div class="group-h">القرّاء</div>` + html;
-  $("#recList").innerHTML = (fam.length || shown.length || combo.length) ? html : recFavOnly ? `<div class="empty">لا يوجد قراء مفضلون مطابقون.</div>` : "";
+  if (q && shown.length) html = `<div class="group-h">القرّاء</div>` + (filtered ? `<p class="rec-filter-note">بندوّر في كل القرّاء، والتصفية ترجع لما تمسح البحث.</p>` : "") + html;
+  const clearBtn = `<button type="button" class="link-btn" data-rec-clear>مسح التصفية</button>`;
+  $("#recList").innerHTML = (fam.length || shown.length || combo.length) ? html
+    : !q && filtered ? `<div class="empty">${recFavOnly ? "مفيش قرّاء في المفضلة لسه" : "مفيش قرّاء في التصفية دي"}. ${clearBtn}</div>` : "";
   $("#recMore").hidden = list.length <= recShown;
   noteSearchResults("reciters", q, fam.length + shown.length + combo.length);
 }
@@ -2272,6 +2277,11 @@ $("#recMore").onclick = () => { recShown += 60; renderRecs(); };
 $("#allRecs").onclick = () => { $("#qPick").classList.add("q-all"); $("#allRecs").setAttribute("aria-expanded", "true"); $("#allRecs").hidden = true; track("all_reciters_open", {});
   const t = $("#pioneersShelf"); if (t && !t.hidden) t.scrollIntoView({ behavior: scrollBehavior(), block: "start" }); };
 $("#recList").onclick = e => {
+  if (e.target.closest("[data-rec-clear]")) {
+    recFavOnly = false; recFilter = "all"; $("#recFavOnly").setAttribute("aria-pressed", "false");
+    $$("#recFilters .chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.recFilter === "all")));
+    recShown = 25; renderRecs(); track("reciter_filter", { filter: "cleared" }); return;
+  }
   const rr = e.target.closest("[data-rec-radio]");
   if (rr) { playRadio(RADIOS.find(x => String(x.id) === rr.dataset.recRadio)); return; }
   const cb = e.target.closest("[data-combo]");
@@ -4167,7 +4177,7 @@ window.sakinaApp = {
 { let toolsOn = false;
   const loadTools = () => { if (toolsOn) return; toolsOn = true;
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=2c116ef8"; document.head.appendChild(l);
-    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=5e43d75f"; t.async = true; document.head.appendChild(t); };
+    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=9aba028c"; t.async = true; document.head.appendChild(t); };
   const onHome = !location.hash || location.hash === "#radio";
   if (!onHome) loadTools();
   else { (window.requestIdleCallback || (f => setTimeout(f, 2500)))(loadTools, { timeout: 4000 });
