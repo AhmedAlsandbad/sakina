@@ -105,12 +105,15 @@ const todayKey = () => { const d = new Date(); let tz = null; try { tz = JSON.pa
 let toastT, toastQueued = null;
 /* HIG Wave 1: #toast is hidden behind mushaf immersion, so a toast raised
    there was lost. Queue the latest one and show it on exit instead. */
-function toast(msg, act, onAct) {
+/* row 86 (Dec 30): a toast can carry «تراجع»; it then stays a little longer and takes taps */
+function toast(msg, undo) {
   if (document.body.classList.contains("mr-immersive")) { toastQueued = msg; return; }
   const t = $("#toast"); if (!t) return;
-  t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); t.classList.toggle("has-act", !!act);
-  if (act) { const b = document.createElement("button"); b.type = "button"; b.className = "toast-act"; b.textContent = act; b.onclick = () => { t.classList.remove("show"); onAct(); }; t.append(" ", b); }
-  toastT = setTimeout(() => t.classList.remove("show"), act ? 6000 : 2400);
+  t.textContent = msg; t.classList.toggle("has-undo", !!undo);
+  if (undo) { const b = document.createElement("button"); b.type = "button"; b.className = "toast-undo"; b.textContent = "تراجع";
+    b.onclick = () => { clearTimeout(toastT); t.classList.remove("show", "has-undo"); try { undo(); } catch (e) {} }; t.append(" ", b); }
+  t.classList.add("show"); clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove("show", "has-undo"), undo ? 5000 : 2400);
 }
 new MutationObserver(() => {
   if (toastQueued && !document.body.classList.contains("mr-immersive")) {
@@ -125,10 +128,17 @@ function favoriteButton(kind, id, name) {
   const on = isFavorite(kind, id);
   return `<button class="fav-btn" data-fav-kind="${kind}" data-fav-id="${esc(id)}" aria-pressed="${on}" aria-label="${on ? "إزالة" : "إضافة"} ${esc(name)} ${on ? "من" : "إلى"} المفضلة" title="${on ? "إزالة من المفضلة" : "إضافة للمفضلة"}"><svg viewBox="0 0 24 24" width="20" height="20" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.6 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>`;
 }
-function toggleFavorite(kind, id) {
-  const items = Array.isArray(favs[kind]) ? favs[kind] : [];
-  favs[kind] = items.includes(String(id)) ? items.filter(x => x !== String(id)) : [...items, String(id)];
+function toggleFavorite(kind, id, quiet) {
+  const items = Array.isArray(favs[kind]) ? favs[kind] : [], was = items.includes(String(id));
+  favs[kind] = was ? items.filter(x => x !== String(id)) : [...items, String(id)];
   store.set("favorites", favs);
+  /* row 86: taking something out of the favourites can be undone for a few seconds */
+  if (was && !quiet) toast("اتشالت من المفضلة", () => {
+    if (!isFavorite(kind, id)) toggleFavorite(kind, id, true);
+    document.querySelectorAll(`[data-fav-kind="${kind}"][data-fav-id="${String(id).replace(/"/g, "")}"]`).forEach(b => b.setAttribute("aria-pressed", "true"));
+    try { refreshShelves(); renderRecs(); } catch (e) {}
+    document.dispatchEvent(new CustomEvent("sakina:favchange", { detail: { kind, id } }));
+  });
 }
 /* Cached JSON. A stale copy is returned at once and refreshed in the
    background for next time, so the reciters and radios lists open instantly
@@ -1162,8 +1172,11 @@ function sleepLabel() {
   b.classList.add("on"); t.textContent = ard(Math.max(0, Math.ceil((P.sleepEnd - Date.now()) / 60000))) + "د";
 }
 /* Dec 29 (live check): the timer buttons outside the player open the player with its timer sheet already open */
-$("#sleepBtn").onclick = () => { openSheet(true); setTimeout(() => { const sh = $("#sheet"), pill = sh && sh.querySelector(".sk-sleep");
-  if (pill && !sh.classList.contains("sk-sleep-open")) pill.click(); else { const s = $("#sleepSel"); if (s) s.focus(); } }, 80); };
+/* S8 (Dec 30): the player's timer pill is built when the player first opens, so on the first tap it may not be there
+   after 80 ms; wait for it (up to about a second) instead of falling back to the plain select */
+$("#sleepBtn").onclick = () => { openSheet(true); let n = 0; const go = () => { const sh = $("#sheet"), pill = sh && sh.querySelector(".sk-sleep");
+  if (pill) { if (!sh.classList.contains("sk-sleep-open")) pill.click(); return; }
+  if (++n < 20) return setTimeout(go, 50); const s = $("#sleepSel"); if (s) s.focus(); }; setTimeout(go, 80); };
 $("#sleepSel").onchange = e => setSleep(+e.target.value);
 // Label refresh is display-only; sleepCheck() (timeupdate + its own 1s tick) still enforces the timer while hidden.
 setInterval(() => { if (!document.hidden) sleepLabel(); }, 20000);
@@ -1294,15 +1307,23 @@ if ("mediaSession" in navigator) try {
 document.addEventListener("touchstart", () => {}, { passive: true });
 const VIEWS = ["radio", "quran", "ruqyah", "adhkar", "prayer"];
 const inited = {};
+/* row 36 (Dec 31, scroll memory): each section remembers how far down you were, so going back to a tab you already
+   opened puts you where you left it, like an app's tab bar; a section opened for the first time starts at the top. */
+const scrollMem = {}; let lastView = null;
 function route() {
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "radio";
+  if (lastView && lastView !== v) scrollMem[lastView] = window.scrollY;
+  const backTo = lastView && lastView !== v && inited[v] ? (scrollMem[v] || 0) : 0;
+  lastView = v;
   document.body.dataset.activeView = v;
   const swap = () => {
     $$(".view").forEach(s => { s.hidden = s.dataset.view !== v; });
     $$("[data-nav]").forEach(a => a.dataset.nav === v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   };
   swap();
-  { const h = document.documentElement; h.style.scrollBehavior = "auto"; window.scrollTo(0, 0); h.style.scrollBehavior = ""; }
+  { const h = document.documentElement; h.style.scrollBehavior = "auto"; window.scrollTo(0, backTo); h.style.scrollBehavior = "";
+    /* a section that grows as it refreshes gets the position again once it has drawn */
+    if (backTo) requestAnimationFrame(() => { if (document.body.dataset.activeView === v && Math.abs(window.scrollY - backTo) > 2) { h.style.scrollBehavior = "auto"; window.scrollTo(0, backTo); h.style.scrollBehavior = ""; } }); }
   if (!inited[v]) { inited[v] = true; INIT[v](); }
   else if (v === "adhkar") applyAdhkarAuto();
   else if (v === "quran") refreshShelves();
@@ -1830,6 +1851,13 @@ const CUSTOM_RECITERS = [
   { id: -125, name: "محمد عبادة", aliases: "Mohamed Obada Mohammed Abada Muhammad Obada Mohamed Ebada", moshaf: [{ id: -1251, rewaya_id: 1, rw: "حفص عن عاصم", type: "مرتل",
     server: "https://archive.org/download/mohammed-abada/",
     list: Array.from({ length: 114 }, (_, i) => i + 1) }] },
+  /* Full Hafs recordings from QuranicAudio, catalogue entries 61 and 90. */
+  { id: -126, name: "صدقات علي", aliases: "Sadaqat Ali Sadaqat Alee", moshaf: [{ id: -1261, rewaya_id: 1, rw: "حفص عن عاصم", type: "مرتل",
+    server: "https://download.quranicaudio.com/quran/sadaqat_ali/",
+    list: Array.from({ length: 114 }, (_, i) => i + 1) }] },
+  { id: -127, name: "محمد سليمان باتل", aliases: "Muhammad Sulaiman Patel Mohamed Suleiman Patel محمد سليمان باتيل", moshaf: [{ id: -1271, rewaya_id: 1, rw: "حفص عن عاصم", type: "مرتل",
+    server: "https://download.quranicaudio.com/quran/muhammad_patel/",
+    list: Array.from({ length: 114 }, (_, i) => i + 1) }] },
 ];
 /* A clip moshaf from { surah: file name without .mp3 }: the sorted surah
    list plus the URL-encoded file for each surah. */
@@ -1864,7 +1892,17 @@ let calmIds = new Set();let RECITERS = [], SUWAR = Object.fromEntries(SURAH_NAME
    default view: shelf members (curated + calm + picks) are excluded from
    the «الأشهر» rail and the alphabetical list, while search and the
    favorites filter still find them there. */
-const REC_PHOTOS = { "-125": "mohamed-obada", 54: "abdulrahman-al-sudais", 31: "saud-al-shuraim", 102: "maher-al-muaiqly",
+const REC_PHOTOS = {
+  55: "abdulaziz-al-ahmad",
+  67: "abdulmuhsin-al-qasim",
+  205: "ahmad-al-hudhaify",
+  43: "salah-al-budair",
+  6: "ahmad-al-hawashi",
+  41: "saleh-al-talib",
+  38: "sherzad-taher",
+  254: "badr-al-turki",
+  13: "al-zain-mohamed-ahmed",
+  "-125": "mohamed-obada", 54: "abdulrahman-al-sudais", 31: "saud-al-shuraim", 102: "maher-al-muaiqly",
   92: "yasser-al-dosari", 86: "nasser-al-qatami", 74: "ali-al-hudhaifi", 62: "abdullah-al-juhani",
   217: "bandar-balila", 221: "raad-al-kurdi", 253: "islam-sobhi", 51: "abdulbasit-abdulsamad",
   /* Dec 26 (his ask: the photos that exist, free licences only): Commons, credited on /sources/#reciter-photos. */
@@ -1879,13 +1917,23 @@ const PHOTO_BY_FOLDER = { "mahmoud-husary": "mahmoud-khalil-al-husary", "muhamma
   "adel-kalbani": "adel-al-kalbani", "bna": "mahmoud-ali-al-banna", "muhammad-jibreel": "muhammad-jibreel" };
 /* Fallback by name, for a reciter whose audio sits in another folder than
    the one above (e.g. a second mp3quran id for the same voice). */
-const PHOTO_BY_NAME_LIST = [["محمد عبادة", "mohamed-obada"], ["محمود علي البنا", "mahmoud-ali-al-banna"], ["محمود خليل الحصري", "mahmoud-khalil-al-husary"],
+const PHOTO_BY_NAME_LIST = [
+  ["عبد العزيز الأحمد", "abdulaziz-al-ahmad"],
+  ["عبد المحسن القاسم", "abdulmuhsin-al-qasim"],
+  ["أحمد الحذيفي", "ahmad-al-hudhaify"],
+  ["صلاح البدير", "salah-al-budair"],
+  ["أحمد الحواشي", "ahmad-al-hawashi"],
+  ["صالح آل طالب", "saleh-al-talib"],
+  ["شيرزاد عبد الرحمن طاهر", "sherzad-taher"],
+  ["بدر التركي", "badr-al-turki"],
+  ["الزين محمد أحمد", "al-zain-mohamed-ahmed"],
+  ["محمد عبادة", "mohamed-obada"], ["محمود علي البنا", "mahmoud-ali-al-banna"], ["محمود خليل الحصري", "mahmoud-khalil-al-husary"],
   ["محمد صديق المنشاوي", "muhammad-siddiq-al-minshawi"], ["مصطفى إسماعيل", "mostafa-ismail"], ["أحمد نعينع", "ahmad-naina"]];
 let PHOTO_BY_NAME = null;
 function photoFolder(server) {
   try { const seg = new URL(server).pathname.split("/").filter(Boolean); return seg[0] === "audio" ? seg[1] : seg[0]; } catch (e) { return ""; }
 }
-/* Photo cards use ONLY the verified Wikimedia Commons photos credited in
+/* Photo cards use verified photos credited in
    /sources/#reciter-photos. Everyone else gets the typographic card in the
    same frame, so the mix reads as one design, not missing images. */
 const SHELVES = [
@@ -2101,7 +2149,13 @@ function listifyRails() {
 const rwKey = name => name.split(" - ")[0].replace(/^برواية\s+/, "").replace(/\s+/g, " ").replace(/\s*-[^-]*-\s*$/, "").trim();
 /* Type is everything after the first " - " (e.g. "القصر - المصحف المعلم",
    "تسجيل عام 1387 هـ - 1967م"); taking only segment [1] truncated those. */
-const mType = name => name.split(" - ").slice(1).join(" - ").trim();
+/* design finding 47 (Dec 30): the edition name keeps one kind of digit, so «1387 هـ - 1967م» reads «١٣٨٧ هـ - ١٩٦٧م» */
+const mType = name => name.split(" - ").slice(1).join(" - ").trim().replace(/\d/g, d => AR[d]);
+/* Row 75 (Dec 30): in mp3quran's Minshawi 1967 edition (server r4) these surahs redirect to the
+   ordinary murattal files (r1), checked by opening each address. They are left out of that edition,
+   so it never plays the murattal under the 1967 name; the murattal edition still has them. */
+const MOSHAF_GAPS = { "muhammad-minshawi/r4/": [16, 23, 24, 34, 35] };
+const surahList = m => { const g = Object.entries(MOSHAF_GAPS).find(([k]) => String(m.server || "").endsWith(k)); const l = String(m.surah_list).split(",").map(Number); return g ? l.filter(n => !g[1].includes(n)) : l; };
 INIT.quran = async (retryCatalog = false) => {
   const url = new URL(location.href);
   const openReading = url.searchParams.get("quran") === "read";
@@ -2125,7 +2179,7 @@ INIT.quran = async (retryCatalog = false) => {
       $("#qPick").prepend(retry);
     }
     RECITERS = rows.map(x => ({ id: x.id, name: x.name.trim(), n: norm(x.name),
-      moshaf: x.moshaf.filter(isHafsMoshaf).map(m => ({ id: m.id, rewaya_id: m.rewaya_id, rw: rwKey(m.name), type: mType(m.name), server: m.server, list: m.surah_list.split(",").map(Number) })) }))
+      moshaf: x.moshaf.filter(isHafsMoshaf).map(m => ({ id: m.id, rewaya_id: m.rewaya_id, rw: rwKey(m.name), type: mType(m.name), server: m.server, list: surahList(m) })) }))
       .filter(x => x.moshaf.length).concat(CUSTOM_RECITERS.filter(x => x.moshaf.every(isHafsMoshaf)).map(x => ({ ...x, n: norm(x.name) })))
       .sort((a, b) => sortKey(a.name).localeCompare(sortKey(b.name), "ar"));
     if (!PHOTO_BY_NAME) PHOTO_BY_NAME = Object.fromEntries(PHOTO_BY_NAME_LIST.map(([n, f]) => [tight(n), f]));
@@ -2189,11 +2243,14 @@ function renderRecs() {
     return;
   }
   updateShelfVisibility();
-  let list = RECITERS.filter(r => (!recFavOnly || isFavorite("reciter", r.id)) && matches(q, r.name + " " + (r.aliases || ""))
-    && (recFilter === "all"
-      || (recFilter === "full" && r.moshaf.some(m => m.list.length >= 114))
-      || (recFilter === "clips" && r.moshaf.some(m => m.type === "تلاوات مختارة"))
-      || (recFilter === "pioneers" && SHELVES[1].ids.includes(r.id))));
+  /* rows 73 and 83 (Dec 30): a search looks through the whole library, whatever filter is on; the filter itself stays
+     set and comes back when the search is cleared */
+  const favOnly = recFavOnly && !q, flt = q ? "all" : recFilter, filtered = recFavOnly || recFilter !== "all";
+  let list = RECITERS.filter(r => (!favOnly || isFavorite("reciter", r.id)) && matches(q, r.name + " " + (r.aliases || ""))
+    && (flt === "all"
+      || (flt === "full" && r.moshaf.some(m => m.list.length >= 114))
+      || (flt === "clips" && r.moshaf.some(m => m.type === "تلاوات مختارة"))
+      || (flt === "pioneers" && SHELVES[1].ids.includes(r.id))));
   $("#recCount").textContent = ard(list.length) + " قارئ";
   /* shelf members live on their shelf in the default view (no visible
      duplication in the rail or the list); search and favorites still
@@ -2228,8 +2285,10 @@ function renderRecs() {
   html += groups.map(g => `<section class="rgroup">${g.k ? `<div class="letter">${esc(g.k)}</div>` : ""}<div class="rows">${g.rows.map(row).join("")}</div></section>`).join("");
   /* one search box now looks for surahs, reciters and ayahs together, so a
      reciter miss stays silent: the surah or ayah results answer instead */
-  if (q && shown.length) html = `<div class="group-h">القرّاء</div>` + html;
-  $("#recList").innerHTML = (fam.length || shown.length || combo.length) ? html : recFavOnly ? `<div class="empty">لا يوجد قراء مفضلون مطابقون.</div>` : "";
+  if (q && shown.length) html = `<div class="group-h">القرّاء</div>` + (filtered ? `<p class="rec-filter-note">بندوّر في كل القرّاء، والتصفية ترجع لما تمسح البحث.</p>` : "") + html;
+  const clearBtn = `<button type="button" class="link-btn" data-rec-clear>مسح التصفية</button>`;
+  $("#recList").innerHTML = (fam.length || shown.length || combo.length) ? html
+    : !q && filtered ? `<div class="empty">${recFavOnly ? "مفيش قرّاء في المفضلة لسه" : "مفيش قرّاء في التصفية دي"}. ${clearBtn}</div>` : "";
   $("#recMore").hidden = list.length <= recShown;
   noteSearchResults("reciters", q, fam.length + shown.length + combo.length);
 }
@@ -2241,6 +2300,11 @@ $("#recMore").onclick = () => { recShown += 60; renderRecs(); };
 $("#allRecs").onclick = () => { $("#qPick").classList.add("q-all"); $("#allRecs").setAttribute("aria-expanded", "true"); $("#allRecs").hidden = true; track("all_reciters_open", {});
   const t = $("#pioneersShelf"); if (t && !t.hidden) t.scrollIntoView({ behavior: scrollBehavior(), block: "start" }); };
 $("#recList").onclick = e => {
+  if (e.target.closest("[data-rec-clear]")) {
+    recFavOnly = false; recFilter = "all"; $("#recFavOnly").setAttribute("aria-pressed", "false");
+    $$("#recFilters .chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.recFilter === "all")));
+    recShown = 25; renderRecs(); track("reciter_filter", { filter: "cleared" }); return;
+  }
   const rr = e.target.closest("[data-rec-radio]");
   if (rr) { playRadio(RADIOS.find(x => String(x.id) === rr.dataset.recRadio)); return; }
   const cb = e.target.closest("[data-combo]");
@@ -2707,18 +2771,22 @@ async function sleepVerses(r) {
   catch (e) { if (own === "ar.alafasy") throw e; return { urls: await tryEd("ar.alafasy"), sub: "مشاري العفاسي" }; }
 }
 $("#sleepPlay").onclick = () => {
-  if (P.cur && String(P.cur.key).startsWith("sleep:")) { toggle(); return; }
   const r = RUQYAH_RECITERS.find(x => x.id === $("#sleepReader").value); if (!r) return;
-  const q = SLEEP_SURAS.map(([n, title]) => ({kind:"file", key:"sleep:"+n, title, sub:r.name, eyebrow:"ورد ما قبل النوم", url:r.base + String(n).padStart(3,"0") + ".mp3"}));
+  /* row 76 (Dec 30): a paused wird resumes only when it is the reciter now chosen, and resuming applies the timer now
+     chosen; another reciter starts the wird again in that voice */
+  if (P.cur && String(P.cur.key).startsWith("sleep:") && P.cur.wr === r.id) { const resume = !P.want; toggle(); if (resume) setSleep(+$("#sleepTimer").value); return; }
+  const q = SLEEP_SURAS.map(([n, title]) => ({kind:"file", key:"sleep:"+n, title, sub:r.name, wr:r.id, eyebrow:"ورد ما قبل النوم", url:r.base + String(n).padStart(3,"0") + ".mp3"}));
   play(q[0], q, 0); const mins = +$("#sleepTimer").value; setSleep(mins);
   track("sleep_routine_start", { reciter: r.name, timer: mins });
   sleepVerses(r).then(({ urls, sub }) => {
     if (P.queue !== q) return;
-    const verses = urls.map((url, i) => ({kind:"file", key:"sleep:2:" + (285 + i), title: i ? "سورة البقرة · الآية ٢٨٦" : "سورة البقرة · الآية ٢٨٥", sub, eyebrow:"ورد ما قبل النوم", url}));
+    const verses = urls.map((url, i) => ({kind:"file", key:"sleep:2:" + (285 + i), title: i ? "سورة البقرة · الآية ٢٨٦" : "سورة البقرة · الآية ٢٨٥", sub, wr:r.id, eyebrow:"ورد ما قبل النوم", url}));
     q.splice(1, 0, ...verses);
     if (P.qi > 0) P.qi += verses.length;
   }).catch(() => {});
 };
+/* row 76: a timer chosen while the wird plays applies at once */
+$("#sleepTimer").addEventListener("change", () => { if (P.cur && String(P.cur.key).startsWith("sleep:") && P.want) setSleep(+$("#sleepTimer").value); });
 $("#adhReset").onclick = () => { store.del(adhKey()); renderAdhkar(); toast("تم تصفير العدّاد"); };
 
 $("#dockToggle").onclick = () => { const compact = $("#dock").classList.toggle("compact"); $("#dockToggle").setAttribute("aria-expanded", String(!compact)); $("#dockToggle").setAttribute("aria-label", compact ? "إظهار المشغل" : "تصغير المشغل"); };
@@ -3287,7 +3355,7 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
         const b = e.target.closest("[data-place]"); if (b) { closeSheet(); openPlace(b.dataset.place); } }, true); });
   }
   /* a ribbon can be taken off, and put back for a few seconds */
-  function lift(r) { const was = ribMark(r.k); if (!was) return; setRib(r.k, null); markRibbon(); backPaint(); toast("رفعت شريطة ال" + r.n, "تراجع", () => { setRib(r.k, was); markRibbon("drop", r.k); backPaint(); }); }
+  function lift(r) { const was = ribMark(r.k); if (!was) return; setRib(r.k, null); markRibbon(); backPaint(); toast("رفعت شريطة ال" + r.n, () => { setRib(r.k, was); markRibbon("drop", r.k); backPaint(); }); }
   /* the small way back, among the tools and under the page: only when you are away from your place */
   const backs = [];
   function backPaint() { const b = store.get("readBack", null), l = place(), far = m => { const p = m && pageFor(m); return p && !shown(p) && Math.abs(p - currentPage) > 2 ? p : 0; };
@@ -3485,7 +3553,7 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
       if (was && was.s === +su && was.a === +ay) { lift(r); return; }
       setRib(r.k, { k: r.k, stop: 1, s: su, a: ay, slug: SURAH_SLUGS[su - 1], name: surahName(su) || SUWAR[su], t: Date.now() });
       if (r.k === "stop") store.del("readBack"); markRibbon("drop", r.k); backPaint();
-      toast("حطيت شريطة ال" + r.n + " على الآية " + ard(ay) + (r.k === "stop" ? "، و«كمّل» هيرجّعك ليها" : ""), "تراجع", () => { setRib(r.k, was); markRibbon(was ? "drop" : "", r.k); backPaint(); });
+      toast("حطيت شريطة ال" + r.n + " على الآية " + ard(ay) + (r.k === "stop" ? "، و«كمّل» هيرجّعك ليها" : ""), () => { setRib(r.k, was); markRibbon(was ? "drop" : "", r.k); backPaint(); });
     } else if (tools().ayahAction) { closeBar(); tools().ayahAction(k, su, ay); }
   });
   document.addEventListener("click", e => { if (!bar.hidden && !e.target.closest("#ayahBar, .ayahPolygon")) closeBar(); }, true);
@@ -4263,20 +4331,20 @@ window.sakinaApp = {
 { let toolsOn = false;
   const loadTools = () => { if (toolsOn) return; toolsOn = true;
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=2c116ef8"; document.head.appendChild(l);
-    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=1546ebcf"; t.async = true; document.head.appendChild(t); };
+    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=7bcf2b6e"; t.async = true; document.head.appendChild(t); };
   const onHome = !location.hash || location.hash === "#radio";
   if (!onHome) loadTools();
   else { (window.requestIdleCallback || (f => setTimeout(f, 2500)))(loadTools, { timeout: 4000 });
     addEventListener("hashchange", loadTools, { once: true });
     ["pointerdown", "keydown"].forEach(ev => addEventListener(ev, loadTools, { once: true, passive: true })); } }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=28adad08"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=7305bcc8"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
-{ const m = document.createElement("script"); m.src = "/motion.js?v=7ddec937"; m.async = true; document.head.appendChild(m); }
+{ const m = document.createElement("script"); m.src = "/motion.js?v=ab87a9fd"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */
 { const m = document.createElement("script"); m.src = "/home-polish.js?v=99a39de1"; m.async = true; document.head.appendChild(m); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
-{ const s = document.createElement("script"); s.src = "/season.js?v=c0b2f37d"; s.async = true; document.head.appendChild(s); }
+{ const s = document.createElement("script"); s.src = "/season.js?v=18f25652"; s.async = true; document.head.appendChild(s); }
 
 /* boot */
 /* Don't force "#radio" into a clean URL: radio is the default view, so a
@@ -4404,14 +4472,16 @@ document.addEventListener("click", e => {
    the end of a surah or a list sat under it. The real dock height is measured instead (its
    safe-area padding left out, since the page rules add that themselves) and kept current as
    the dock changes; slide-away transforms don't change it, so scrolling never shifts the page. */
+/* row 36 (Dec 31, one source for the bottom bar height): on the app this is the one writer of --dock-h (motion.js had a
+   second one with another formula and the two overwrote each other; it now only serves article pages). Same values the
+   page ended with before: the bar's height + 8 while it shows, 0 while it is hidden. Writes only on a change. */
 (function dockFit() {
-  var d = document.getElementById("dock") || document.querySelector(".dock");
-  if (!d || !window.ResizeObserver) return;
-  var root = document.documentElement, last = -1;
+  var d = document.getElementById("dock"); if (!d || !window.ResizeObserver) return;
+  var root = document.documentElement, last = "";
   function fit() {
-    var cs = getComputedStyle(d), h = 0;
-    if (cs.display !== "none" && cs.visibility !== "hidden") h = Math.max(0, Math.round(d.offsetHeight - (parseFloat(cs.paddingBottom) || 0)));
-    if (h !== last) { last = h; root.style.setProperty("--dock-h", h + "px"); }
+    var cs = getComputedStyle(d), h = d.getBoundingClientRect().height;
+    var v = cs.display !== "none" && cs.visibility !== "hidden" && h > 20 ? Math.round(h + 8) + "px" : "0px";
+    if (v !== last) { last = v; root.style.setProperty("--dock-h", v); }
   }
   new ResizeObserver(fit).observe(d);
   new MutationObserver(fit).observe(d, { attributes: true, attributeFilter: ["class", "hidden", "style"] });

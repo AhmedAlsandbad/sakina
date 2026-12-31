@@ -834,6 +834,76 @@
    "player": "/?reciter=-125&amp;moshaf=-1251#quran",
    "aliases": "Mohammed Abada Muhammad Obada Mohamed Ebada",
    "channel": "https://www.youtube.com/channel/UCIjFCjIAimrtdHLQsPCI6Dg"
+  },
+  {
+   "slug": "muhammad-patel",
+   "name": "محمد سليمان باتل",
+   "surah_pages": [],
+   "audio": {
+    "al-fatiha": "https://download.quranicaudio.com/quran/muhammad_patel/001.mp3"
+   },
+   "player": "/?reciter=-127&amp;moshaf=-1271#quran",
+   "aliases": "Muhammad Sulaiman Patel"
+  },
+  {
+   "slug": "sadaqat-ali",
+   "name": "صدقات علي",
+   "surah_pages": [],
+   "audio": {
+    "al-fatiha": "https://download.quranicaudio.com/quran/sadaqat_ali/001.mp3"
+   },
+   "player": "/?reciter=-126&amp;moshaf=-1261#quran",
+   "aliases": "Sadaqat Ali"
+  },
+  {
+   "slug": "ahmed-kasab",
+   "name": "أحمد كاسب",
+   "surah_pages": [],
+   "audio": {
+    "al-fatiha": "https://archive.org/download/ahmed-kasab/001.mp3"
+   },
+   "player": "/?reciter=-124&amp;moshaf=-1241#quran",
+   "aliases": "Ahmed Kasab"
+  },
+  {
+   "slug": "abdulmunim-abdulmubdi",
+   "name": "عبد المنعم عبد المبدئ",
+   "surah_pages": [],
+   "audio": {
+    "al-fatiha": "https://download.quranicaudio.com/quran/abdulmun3im_abdulmubdi2/001.mp3"
+   },
+   "player": "/?reciter=-123&amp;moshaf=-1231#quran",
+   "aliases": "Abdulmun'im Abdulmubdi"
+  },
+  {
+   "slug": "hamad-sinan",
+   "name": "حمد سنان",
+   "surah_pages": [],
+   "audio": {
+    "al-fatiha": "https://download.quranicaudio.com/quran/hamad_sinan/001.mp3"
+   },
+   "player": "/?reciter=-122&amp;moshaf=-1221#quran",
+   "aliases": "Hamad Sinan"
+  },
+  {
+   "slug": "aziz-alili",
+   "name": "عزيز عليلي",
+   "surah_pages": [],
+   "audio": {
+    "al-fatiha": "https://download.quranicaudio.com/quran/aziz_alili/001.mp3"
+   },
+   "player": "/?reciter=-121&amp;moshaf=-1211#quran",
+   "aliases": "Aziz Alili"
+  },
+  {
+   "slug": "asim-abdulaleem",
+   "name": "عاصم عبد العليم",
+   "surah_pages": [],
+   "audio": {
+    "al-fatiha": "https://download.quranicaudio.com/quran/asim_abdulaleem/001.mp3"
+   },
+   "player": "/?reciter=-120&amp;moshaf=-1201#quran",
+   "aliases": "Asim Abdulaleem"
   }
  ],
  "surahs": [
