@@ -869,3 +869,21 @@ def part_days(pw, eng="chromium"):
             ok(t + " no sideways scroll", ev("document.documentElement.scrollWidth<=innerWidth")); ok(t + " no errors", not errs, errs[:3]); p.context.close()
         except Exception as e: ok(t, False, str(e)[:300]); shot("err")
     b.close()
+
+def part_eng(pw, eng="chromium"):
+    """row 164: the English pages in the same pictures"""
+    b = getattr(pw, eng).launch(); ok = _ok(eng)
+    P = ("/en/", "/en/quran/", "/en/ruqyah/", "/en/adhkar/", "/en/adhkar/morning/", "/en/adhkar/dua-for-anxiety/", "/en/prayer-times/", "/en/prayer-times/cairo/", "/en/tasbih/", "/en/reciters/", "/en/ramadan/", "/en/weekly-wird/", "/en/memorization-quiz/", "/en/radio/", "/en/surahs/al-kahf/", "/en/progress/")
+    for w, h, th, m, pp in ((440, 774, "light", 690, P), (440, 774, "dark", 1200, P[:11]), (320, 568, "light", 690, P[1:8]), (1280, 900, "light", 690, P[:12])):
+        for u in pp:
+            n = u.strip("/").replace("/", "_"); t = f"eng {w} {th} {n}"
+            try:
+                p = page(b, th, m, w, h); errs = []; p.on("pageerror", lambda e: errs.append(str(e))); ev = p.evaluate; r = p.goto(A + u, wait_until="load"); settle(p); p.wait_for_timeout(900); p.screenshot(path=f"{O}/site-en-{eng}-{n}-{w}-{th}.jpg", type="jpeg", quality=80)
+                ok(t + " there", r.status == 200, r.status); ok(t + " no sideways scroll", ev("document.documentElement.scrollWidth<=innerWidth"), ev("document.documentElement.scrollWidth")); ok(t + " no errors", not errs, errs[:2])
+                q = ev("(()=>{const w=document.createTreeWalker(document.body,4),o=[];for(let n;n=w.nextNode();){const e=n.parentElement;if(!e||e.closest('[lang=ar],script,style,noscript,.lang-switch')||!/[\\u0621-\\u064a]{3}/.test(n.data)||!e.offsetHeight)continue;o.push(n.data.trim().slice(0,40)+' <'+e.tagName+'.'+String(e.className).slice(0,20))}return o})()"); print("info arabic", t, len(q), q[:6])
+                if u == "/en/adhkar/morning/" and w == 440:
+                    a = ev("document.querySelector('.dk-at').textContent"); p.click(".dk-go[data-d='1']"); p.wait_for_timeout(900); z = ev("document.querySelector('.dk-at').textContent"); ok(t + " next", " of " in a and a != z and z.startswith("2"), [a, z]); p.keyboard.press("ArrowLeft"); p.wait_for_timeout(700); ok(t + " left arrow goes back", ev("document.querySelector('.dk-at').textContent").startswith("1")); ev("document.querySelector('.dk-nav').scrollIntoView({block:'center',behavior:'instant'})"); p.wait_for_timeout(500); p.screenshot(path=f"{O}/site-en-{eng}-{n}-deck-{w}-{th}.jpg", type="jpeg", quality=80)
+                if w == 440 and th == "light": ev("scrollTo({top:620,behavior:'instant'})"); p.wait_for_timeout(700); p.screenshot(path=f"{O}/site-en-{eng}-{n}-2-{w}-{th}.jpg", type="jpeg", quality=80)
+                p.context.close()
+            except Exception as e: ok(t, False, str(e)[:250])
+    b.close()
