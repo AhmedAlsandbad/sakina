@@ -1,49 +1,11 @@
-/* Sakina living pieces (row 161, Dec 31): the Ramadan card drawn with points of light, «تلاوة اليوم» in «اقرأ واستمع», and the
-   ayah being recited in the small player. Loaded when the browser is idle; nothing on the first screen waits for it. */
+/* Sakina living pieces (row 161, Dec 31): «تلاوة اليوم» in «اقرأ واستمع», and the ayah being recited in
+   the small player. Loaded when the browser is idle; nothing on the first screen waits for it. */
 "use strict";
 (function () {
   if (/^en/i.test(document.documentElement.lang || "")) return;
   var app = window.sakinaApp; if (!app) return;
   var $ = function (s, r) { return (r || document).querySelector(s); }, ard = app.ard, esc = app.esc;
   var calm = function () { return document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches; };
-
-  /* ---------- the Ramadan card: one string, one lantern, one crescent, in points of light ---------- */
-  function dots() {
-    var card = $("#ramadanHome"); if (!card || card.hidden || $(".rh-dots", card)) return;
-    var W = Math.round(card.clientWidth), H = Math.round(card.clientHeight); if (W < 200) return;
-    card.classList.add("rh-lit"); H = Math.round(card.clientHeight);
-    var k = Math.min(2, devicePixelRatio || 1), box = document.createElement("span"); box.className = "rh-dots"; box.setAttribute("aria-hidden", "true");
-    var seed = 7, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-    var g = [0, 1, 2].map(function (i) { var c = document.createElement("canvas"); c.width = W * k; c.height = H * k; c.className = "rd" + i; box.appendChild(c); var x = c.getContext("2d"); x.scale(k, k); return x; });
-    var lamp = document.createElement("canvas"), LW = 72, LH = 122; lamp.width = LW * k; lamp.height = LH * k; lamp.className = "rd-lamp"; box.appendChild(lamp); var l = lamp.getContext("2d"); l.scale(k, k);
-    var dot = function (x, y, r, c, a, on) { var t = on || g[(rnd() * 3) | 0]; t.globalAlpha = Math.min(1, a); t.fillStyle = c; t.beginPath(); t.arc(x, y, r * 1.22, 0, 6.283); t.fill(); };
-    var line = function (pts, c, gap, r, a, on) { for (var i = 1; i < pts.length; i++) { var p = pts[i - 1], q = pts[i], n = Math.max(1, Math.round(Math.hypot(q[0] - p[0], q[1] - p[1]) / gap)); for (var j = 0; j < n; j++) dot(p[0] + (q[0] - p[0]) * j / n + (rnd() - .5) * .8, p[1] + (q[1] - p[1]) * j / n + (rnd() - .5) * .8, r, c, a * (.6 + rnd() * .4), on); } };
-    var fill = function (test, x0, y0, x1, y1, step, c, r, a, on) { for (var y = y0; y < y1; y += step) for (var x = x0; x < x1; x += step) { var px = x + (rnd() - .5) * step * .7, py = y + (rnd() - .5) * step * .7, s = test(px, py); if (s) dot(px, py, r * (.7 + rnd() * .5), Array.isArray(c) ? c[(rnd() * c.length) | 0] : c, a * s * (.55 + rnd() * .45), on); } };
-    /* far points in the air */
-    for (var i = 0; i < W * H / 420; i++) dot(rnd() * W, rnd() * H, .5 + rnd() * .5, "#f3dfae", .22 + rnd() * .4);
-    /* the old street below: a minaret, domes and two lit windows, faint */
-    var base = H - 64, mx = W * .27, sky = "#d9b06a";
-    line([[0, base - 20], [W * .12, base - 20], [W * .12, base - 34], [W * .2, base - 34], [W * .2, base - 16], [W, base - 16]], sky, 2.6, .75, .85);
-    fill(function (x, y) { var h = base - 16; return Math.hypot((x - W * .46) / 26, (y - h) / 22) < 1 && y < h ? .8 : 0; }, W * .46 - 28, base - 40, W * .46 + 28, base - 16, 3, sky, .75, .85);
-    line([[mx - 6, base], [mx - 6, base - 62], [mx - 9, base - 62], [mx - 9, base - 66], [mx + 9, base - 66], [mx + 9, base - 62], [mx + 6, base - 62], [mx + 6, base]], sky, 2.3, .75, .95); line([[mx - 4, base - 66], [mx - 4, base - 78], [mx, base - 90], [mx + 4, base - 78], [mx + 4, base - 66]], sky, 2.1, .75, .95);
-    fill(function () { return 1; }, W * .135, base - 31, W * .185, base - 19, 2.6, "#ffd27a", .85, 1); fill(function () { return 1; }, mx - 2.5, base - 52, mx + 3, base - 42, 2.2, "#ffd27a", .85, 1);
-    /* the one string, and the small flags on it */
-    var sag = function (x) { return 9 + 15 * Math.sin(Math.PI * x / W); }, st = []; for (var x = 0; x <= W; x += 12) st.push([x, sag(x)]); line(st, "#e6c37c", 2.6, .75, .8);
-    var cols = ["#4fa37d", "#d7694f", "#5b8fc4", "#e5b252"]; for (x = 20, i = 0; x < W - 12; x += 34, i++) (function (x, c) { var y = sag(x) + 1; fill(function (px, py) { var t = (py - y) / 12; return t >= 0 && t < 1 && Math.abs(px - x) < 6 * (1 - t) ? 1 : 0; }, x - 7, y, x + 7, y + 13, 1.9, c, .72, .85); })(x, cols[i % 4]);
-    /* the one crescent */
-    var cx = W - 128, cy = 60, R = 15; if (W < 360) cx = W - 116;
-    fill(function (px, py) { return Math.hypot(px - cx, py - cy) < R && Math.hypot(px - cx + 6.5, py - cy + 3) > R - 2.200 ? 1 : 0; }, cx - R, cy - R, cx + R, cy + R, 1.7, ["#fff4d6", "#ffe0a0"], .95, 1.3);
-    /* the one lantern, on its own sheet so it can turn */
-    var lx = LW / 2, w = function (y) { return y < 34 ? 4 + (y - 22) * .9 : y < 42 ? 17 : y < 84 ? 17 + 5 * Math.sin((y - 42) / 42 * Math.PI) : y < 92 ? 15 : 0; };
-    line([[lx, 0], [lx, 18]], "#e6c37c", 2, .7, .9, l); fill(function (px, py) { return Math.abs(px - lx) < w(py) ? 1 : 0; }, 6, 20, LW - 6, 40, 1.9, "#d9a94f", .75, .95, l);
-    fill(function (px, py) { return Math.abs(px - lx) < w(py) ? 1 : 0; }, 6, 42, LW - 6, 85, 2, ["#ffd98a", "#ffe9b8", "#f8bd5a"], .8, .8, l);
-    [-13, 0, 13].forEach(function (d, j) { var c = ["#3f9a78", "#d65c45", "#4a83bd"][j]; fill(function (px, py) { return Math.pow((px - lx - d) / (j === 1 ? 6 : 4.500), 2) + Math.pow((py - 63) / 14, 2) < 1 ? 1 : 0; }, 6, 46, LW - 6, 80, 1.7, c, .85, 1, l); });
-    [42, 84].forEach(function (y) { line([[lx - w(y - .1), y], [lx + w(y - .1), y]], "#f0cd84", 1.6, .8, 1, l); }); fill(function (px, py) { return Math.abs(px - lx) < 15 - (py - 86) * .8 ? 1 : 0; }, 6, 86, LW - 6, 97, 1.9, "#d9a94f", .75, .95, l); line([[lx, 98], [lx, 106]], "#e6c37c", 1.8, .8, .9, l);
-    card.insertBefore(box, card.firstChild);
-  }
-  var rt = 0, lastW = 0, redo = function () { var c = $("#ramadanHome"); if (!c || c.clientWidth === lastW) return; lastW = c.clientWidth; var o = $(".rh-dots", c); if (o) o.remove(); dots(); };
-  redo(); addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(redo, 250); });
-  if ($("#ramadanHome")) new MutationObserver(redo).observe($("#ramadanHome"), { attributes: true, attributeFilter: ["hidden"] });
 
   /* ---------- «تلاوة اليوم»: three recitations a day, the same for everyone, from what the site already plays ---------- */
   var VOICES = [118, 51, 112, 125, 121, 54, 102, 123, 31, 30], SURAHS = [55, 18, 36, 67, 19, 56, 12, 20, 50, 76, 24, 25, 31, 32, 14, 39, 57, 73];

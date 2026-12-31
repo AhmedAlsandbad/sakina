@@ -315,13 +315,6 @@
 
   /* Row 77 (Dec 30): a page left open across midnight, or brought back from the background on a new day,
      refreshes the Hijri date, the Ramadan countdown and the fasting line. An open «اقرأ المزيد» stays open. */
-  /* the days on the «رمضان» shortcut, in Rajab and Sha'ban only (row 160) */
-  function ramadanTile() {
-    var tile = document.getElementById("rmTile"); if (!tile) return;
-    var h = hijri(now()), info = ramadanInfo(now()), n = (h.m === 7 || h.m === 8) && info ? info.days : 0;
-    tile.hidden = !n; tile.textContent = n ? (n === 1 ? "غدًا" : n === 2 ? "يومان" : ard(n) + (n <= 10 ? " أيام" : " يومًا")) : "";
-  }
-  try { ramadanTile(); } catch (e) {}
   function homeTitle() {
     var el = document.getElementById("ramadanHome"), t = document.getElementById("ramadanHomeTitle"); if (!el || !t || EN) return;
     var h = hijri(now()), info = ramadanInfo(now());
@@ -338,7 +331,7 @@
     return k; }, lastDay = dayKey();
   function newDay() {
     var k = dayKey(); if (k === lastDay) return; lastDay = k;
-    try { ramadanTile(); homeTitle(); homeCard(); } catch (e) {}
+    try { homeTitle(); homeCard(); } catch (e) {}
     if (document.getElementById("seasonCard")) seasonCard();
     try { document.dispatchEvent(new CustomEvent("sakina:newday")); } catch (e) {}
   }

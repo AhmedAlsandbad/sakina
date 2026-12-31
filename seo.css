@@ -295,8 +295,8 @@ html[data-motion="reduce"] .time.next::after{animation:none!important}
 .station-note[hidden]{display:none}
 /* ===== Spacing pass (Dec 26, sakina-spacing-audit.md section A) ===== */
 /* digits: the UI font's own Arabic-Indic shapes with even spacing (same as the app pages) */
-@font-face{font-family:'Readex Pro';font-style:normal;font-weight:100 550;font-display:swap;src:url(/fonts/sakina-digits-400.woff2?v=c59d20f3) format('woff2');unicode-range:U+0660-0669,U+066B-066C}
-@font-face{font-family:'Readex Pro';font-style:normal;font-weight:551 900;font-display:swap;src:url(/fonts/sakina-digits-700.woff2?v=c53f8ea9) format('woff2');unicode-range:U+0660-0669,U+066B-066C}
+@font-face{font-family:'Readex Pro';font-style:normal;font-weight:100 550;font-display:swap;src:url(/fonts/sakina-digits-400.woff2?v=dab3aba1) format('woff2');unicode-range:U+0660-0669,U+066B-066C}
+@font-face{font-family:'Readex Pro';font-style:normal;font-weight:551 900;font-display:swap;src:url(/fonts/sakina-digits-700.woff2?v=6da077fa) format('woff2');unicode-range:U+0660-0669,U+066B-066C}
 /* A3: links inside running text stay inline (no 44px boxes breaking the line height); the padding keeps a full touch area */
 .seo-content .box>p>a:not(:only-child),.seo-content p.note a,.seo-content p:has(>a~a)>a{display:inline!important;min-height:0!important;padding-block:10px;padding-inline:0;line-height:inherit}
 /* A4: group labels sit with the group below them */

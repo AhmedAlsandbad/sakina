@@ -1683,7 +1683,7 @@ $(".brand-intro").addEventListener("click", e => {
 $("#radSearch").addEventListener("input", e => { $("#quickRadioSearch").value = e.target.value; });
 $("#radSearch").addEventListener("input", debounce(() => { radShown = 12; renderRadios(); }, 150));
 $("#radSearch").addEventListener("input", debounce(e => { const q = e.target.value.trim(); if (q.length > 1) track("search", { area: "radio" }); }, 1500));
-$("#radMore").onclick = () => { radShown += 60; renderRadios(); };
+$("#radMore").onclick = () => { const n = $$("#radList .fav-row").length; radShown += 60; renderRadios(); riseIn($$("#radList .fav-row"), n); };
 $("#radFavOnly").onclick = e => { radioFavOnly = !radioFavOnly; e.currentTarget.setAttribute("aria-pressed", radioFavOnly); radShown = 12; renderRadios(); };
 $("#recFavOnly").onclick = e => { recFavOnly = !recFavOnly; e.currentTarget.setAttribute("aria-pressed", recFavOnly); recShown = 25; renderRecs(); animateRecList(); };
 if ($("#recFilters")) $("#recFilters").onclick = e => { const b = e.target.closest("[data-rec-filter]"); if (!b) return;
@@ -2316,7 +2316,9 @@ function renderRecs() {
    behind the open reciter; a query now brings the list back so the results show. */
 $("#recSearch").addEventListener("input", debounce(() => { recShown = 25; if (norm($("#recSearch").value) && !$("#qReciter").hidden) closeReciter(); renderRecs(); }, 150));
 $("#recSearch").addEventListener("input", debounce(e => { const q = e.target.value.trim(); if (q.length > 1) track("search", { area: "reciters" }); }, 1500));
-$("#recMore").onclick = () => { recShown += 60; renderRecs(); };
+$("#recMore").onclick = () => { const n = $$("#recList .fav-row").length; recShown += 60; renderRecs(); riseIn($$("#recList .fav-row"), n); };
+/* what «عرض المزيد» brings comes in one after the other (row 162) */
+function riseIn(rows, from) { if (reducedMotion()) return; rows.slice(from, from + 14).forEach((e, i) => { if (e.animate) e.animate([{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 380, delay: i * 38, easing: "cubic-bezier(.2,.8,.3,1)", fill: "backwards" }); }); }
 /* the short row of pages inside each tab (row 160): a button in it goes to a part of the same tab */
 document.addEventListener("click", e => { const b = e.target.closest("[data-strip-to]"); if (!b) return; const t = document.getElementById(b.dataset.stripTo); if (!t) return; track("strip_jump", { to: b.dataset.stripTo }); t.scrollIntoView({ behavior: scrollBehavior(), block: "start" }); });
 /* the four doors of the listening side: each goes to its part of the page */
@@ -3724,8 +3726,11 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
   const sub = $("#qOpenSub");
   const paint = () => {
     const last = window.sakinaPlace ? sakinaPlace.get() : store.get("lastRead", null), pg = +store.get("mushafPage", 0);
-    if (last && last.s && last.a && SUWAR[last.s]) sub.textContent = (last.rib ? "من الشريطة: سورة " : "كمّل سورة ") + SUWAR[last.s] + " من الآية " + ard(last.a);
-    else if (pg > 1) sub.textContent = "كمّل من صفحة " + ard(pg);
+    /* row 162 (his note: «افتح المصحف» و«قراءة وتفسير» مكررين): the arch is the way into the mushaf; this card stands only when
+       there is a place to go back to, and says which */
+    const has = !!(last && last.s && last.a && SUWAR[last.s]); open.hidden = !has && !(pg > 1);
+    if (has) sub.textContent = (last.rib ? "من الشريطة: سورة " : "سورة ") + SUWAR[last.s] + " من الآية " + ard(last.a);
+    else if (pg > 1) sub.textContent = "من صفحة " + ard(pg);
   };
   paint();
   open.onclick = async () => {
@@ -3734,7 +3739,7 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
     await $("#qRead").onclick();
     $("#qReading").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
   };
-  addEventListener("hashchange", paint);
+  addEventListener("hashchange", paint); document.addEventListener("sakina:mushafpage", paint);
 })();
 $("#tafsirClose").onclick = () => { ++tafsirRequest; $("#tafsirPanel").classList.remove("tafsir-open"); $$(".ayahPolygon").forEach(p => p.setAttribute("fill-opacity", "0")); };
 readingSelect.onchange = loadReading;
@@ -4458,12 +4463,12 @@ function recSurah(id, n) {
 if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=1e8d18c8"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=4eaa03a0"; m.async = true; document.head.appendChild(m); }
-/* Row 161: the Ramadan card in points of light, «تلاوة اليوم», the recited ayah in the small player (living.js), once the browser is idle. */
-{ const go = () => { const m = document.createElement("script"); m.src = "/living.js?v=dfd18350"; m.async = true; document.head.appendChild(m); }; (window.requestIdleCallback || (f => setTimeout(f, 1800)))(go, { timeout: 3500 }); }
+/* Row 161: «تلاوة اليوم», the recited ayah in the small player (living.js), once the browser is idle. */
+{ const go = () => { const m = document.createElement("script"); m.src = "/living.js?v=d03dcee2"; m.async = true; document.head.appendChild(m); }; (window.requestIdleCallback || (f => setTimeout(f, 1800)))(go, { timeout: 3500 }); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */
 { const m = document.createElement("script"); m.src = "/home-polish.js?v=99a39de1"; m.async = true; document.head.appendChild(m); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
-{ const s = document.createElement("script"); s.src = "/season.js?v=676d0e5b"; s.async = true; document.head.appendChild(s); }
+{ const s = document.createElement("script"); s.src = "/season.js?v=88a0a12b"; s.async = true; document.head.appendChild(s); }
 
 /* boot */
 /* Don't force "#radio" into a clean URL: radio is the default view, so a
