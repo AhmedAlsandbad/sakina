@@ -20,7 +20,23 @@ document.querySelector('.card').appendChild(c);}
 const city=p.get('city')||'Cairo',country=p.get('country')||'Egypt';
 document.getElementById('h').textContent=(en?'Prayer times today — ':'مواقيت الصلاة اليوم — ')+city;
 const names=en?{Fajr:'Fajr',Sunrise:'Sunrise',Dhuhr:'Dhuhr',Asr:'Asr',Maghrib:'Maghrib',Isha:'Isha'}:{Fajr:'الفجر',Sunrise:'الشروق',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء'};
-fetch('https://api.aladhan.com/v1/timingsByCity?city='+encodeURIComponent(city)+'&country='+encodeURIComponent(country))
-.then(r=>r.json()).then(j=>{const t=j.data.timings;
-document.getElementById('rows').innerHTML=Object.keys(names).map(k=>'<tr><td>'+names[k]+'</td><td>'+(t[k]||'').slice(0,5)+'</td></tr>').join('');})
-.catch(()=>{document.getElementById('rows').innerHTML='<tr><td>'+(en?'Times unavailable right now':'المواقيت غير متاحة حاليًا')+'</td></tr>';});</script></body></html>
+/* CX audit Dec 31 (05, 06): a city that has its own Sakina page uses that page's point, method and Asr school, so the widget and the page agree.
+   The times are asked for the city's own date and asked again when that date changes (midnight there, or coming back to the tab), so yesterday's
+   times never stay under "today". A failed request offers a retry and a link to the city's page. Other cities keep the by-name lookup. */
+const C={"cairo":["cairo",30.04439,31.23573,5,0,"Africa/Cairo"],"alexandria":["alexandria",31.19918,29.89517,5,0,"Africa/Cairo"],"dubai":["dubai",25.07428,55.18856,16,0,"Asia/Dubai"],"sharjah":["sharjah",25.3463,55.4209,16,0,"Asia/Dubai"],"abu dhabi":["abu-dhabi",24.45384,54.3774,16,0,"Asia/Dubai"],"riyadh":["riyadh",24.63892,46.71601,4,0,"Asia/Riyadh"],"makkah":["makkah",21.42085,39.82687,4,0,"Asia/Riyadh"],"medina":["madinah",24.47115,39.61112,4,0,"Asia/Riyadh"],"jeddah":["jeddah",21.55044,39.17424,4,0,"Asia/Riyadh"],"doha":["doha",25.31088,51.50818,10,0,"Asia/Qatar"],"kuwait city":["kuwait-city",29.37965,47.97342,9,0,"Asia/Kuwait"],"amman":["amman",31.95157,35.92396,23,0,"Asia/Amman"],"giza":["giza",29.98708,31.21181,5,0,"Africa/Cairo"],"mansoura":["mansoura",31.04078,31.35813,5,0,"Africa/Cairo"],"dammam":["dammam",26.43678,50.104,4,0,"Asia/Riyadh"],"muscat":["muscat",23.61236,58.59381,3,0,"Asia/Muscat"],"manama":["manama",26.2235,50.58224,3,0,"Asia/Bahrain"],"beirut":["beirut",33.88923,35.50256,5,0,"Asia/Beirut"],"damascus":["damascus",33.51307,36.30958,5,0,"Asia/Damascus"],"baghdad":["baghdad",33.30617,44.38722,5,0,"Asia/Baghdad"],"jerusalem":["jerusalem",31.77885,35.22579,5,0,"Asia/Jerusalem"],"casablanca":["casablanca",33.59451,-7.62003,21,0,"Africa/Casablanca"],"algiers":["algiers",36.77293,3.05884,19,0,"Africa/Algiers"],"tunis":["tunis",36.80021,10.18578,18,0,"Africa/Tunis"],"london":["london",51.50745,-0.12777,15,1,"Europe/London"],"new york":["new-york",40.71273,-74.00602,2,0,"America/New_York"],"toronto":["toronto",43.65348,-79.38393,2,0,"America/Toronto"],"paris":["paris",48.8535,2.34839,12,0,"Europe/Paris"],"istanbul":["istanbul",41.00638,28.97587,13,1,"Europe/Istanbul"],"kuala lumpur":["kuala-lumpur",3.1517,101.69424,17,0,"Asia/Kuala_Lumpur"],"rabat":["rabat",34.02185,-6.84089,21,0,"Africa/Casablanca"],"oran":["oran",35.70444,-0.6503,19,0,"Africa/Algiers"],"khartoum":["khartoum",15.5636,32.53491,5,0,"Africa/Khartoum"],"gaza":["gaza",31.52205,34.45132,5,0,"Asia/Gaza"],"tanta":["tanta",30.78337,30.99825,5,0,"Africa/Cairo"],"al ain":["al-ain",24.22487,55.74522,16,0,"Asia/Dubai"]};
+const known=C[city.trim().toLowerCase()],rows=document.getElementById('rows');
+let tz=known?known[5]:'',day='',busy=0;
+const cityDay=()=>{try{const f=new Intl.DateTimeFormat('en-GB',{timeZone:tz||undefined,day:'2-digit',month:'2-digit',year:'numeric'}).formatToParts(new Date()),g=t=>f.find(x=>x.type===t).value;return g('day')+'-'+g('month')+'-'+g('year');}catch(e){const n=new Date();return ('0'+n.getDate()).slice(-2)+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+n.getFullYear();}};
+const page=known?'https://sakinaquran.net/'+(en?'en/':'')+'prayer-times/'+known[0]+'/':'';
+function fail(){rows.innerHTML='<tr><td colspan="2">'+(en?'Times unavailable right now':'المواقيت غير متاحة حاليًا')+' <button type="button" id="again" style="font-size:13px;padding:4px 14px">'+(en?'Try again':'جرّب تاني')+'</button>'+(page?' · <a href="'+page+'" target="_blank" rel="noopener">'+(en?'City page':'صفحة المدينة')+'</a>':'')+'</td></tr>';
+const a=document.getElementById('again');if(a)a.onclick=()=>load(true);}
+function load(force){if(busy)return;const want=cityDay();if(!force&&want===day)return;busy=1;
+const q=known?'https://api.aladhan.com/v1/timings/'+want+'?latitude='+known[1]+'&longitude='+known[2]+'&method='+known[3]+'&school='+known[4]
+:'https://api.aladhan.com/v1/timingsByCity/'+want+'?city='+encodeURIComponent(city)+'&country='+encodeURIComponent(country);
+const ctl='AbortController' in window?new AbortController():null,to=setTimeout(()=>ctl&&ctl.abort(),12000);
+fetch(q,ctl?{signal:ctl.signal}:{}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(j=>{const t=j.data.timings;
+if(!known&&j.data.meta&&j.data.meta.timezone&&j.data.meta.timezone!==tz){tz=j.data.meta.timezone;if(cityDay()!==want){busy=0;clearTimeout(to);return load(true);}}
+day=want;rows.innerHTML=Object.keys(names).map(k=>'<tr><td>'+names[k]+'</td><td>'+(t[k]||'').slice(0,5)+'</td></tr>').join('');})
+.catch(fail).then(()=>{busy=0;clearTimeout(to);});}
+load(true);setInterval(()=>load(false),60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load(false);});</script></body></html>
