@@ -47,6 +47,8 @@
   }
   hubDate();
   document.addEventListener("sakina:ptready", hubDate);
+  /* row 77: a new day while the page stays open (season.js watches the clock) */
+  document.addEventListener("sakina:newday", hubDate);
 
   /* 2. Search card and section cards. */
   var hs = $("#hubSearch");
