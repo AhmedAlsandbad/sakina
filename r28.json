@@ -1,0 +1,39 @@
+{
+ "_bad": [],
+ "/reciters/salah-al-budair/al-waqiah/light": {
+  "w": 365,
+  "h": 412.21875,
+  "font": "\"Amiri Quran\", Amiri, \"Traditional Arabic\", serif",
+  "ow": 393
+ },
+ "/en/reciters/salah-al-budair/al-waqiah/light": {
+  "w": 365,
+  "h": 445.21875,
+  "font": "\"Amiri Quran\", Amiri, \"Traditional Arabic\", serif",
+  "ow": 393
+ },
+ "/reciters/mishary-rashid-alafasy/al-ikhlas/light": {
+  "w": 365,
+  "h": 367.515625,
+  "font": "\"Amiri Quran\", Amiri, \"Traditional Arabic\", serif",
+  "ow": 393
+ },
+ "/reciters/salah-al-budair/al-waqiah/dark": {
+  "w": 365,
+  "h": 412.21875,
+  "font": "\"Amiri Quran\", Amiri, \"Traditional Arabic\", serif",
+  "ow": 393
+ },
+ "/en/reciters/salah-al-budair/al-waqiah/dark": {
+  "w": 365,
+  "h": 445.21875,
+  "font": "\"Amiri Quran\", Amiri, \"Traditional Arabic\", serif",
+  "ow": 393
+ },
+ "/reciters/mishary-rashid-alafasy/al-ikhlas/dark": {
+  "w": 365,
+  "h": 367.515625,
+  "font": "\"Amiri Quran\", Amiri, \"Traditional Arabic\", serif",
+  "ow": 393
+ }
+}
