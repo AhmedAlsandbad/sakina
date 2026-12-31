@@ -1357,6 +1357,7 @@ document.addEventListener("click", e => {
   const goStations = () => { const t = $("#stationsHeading"); if (!t) return; const top = t.getBoundingClientRect().top + scrollY - (($("header.top") || {}).offsetHeight || 64) - 8; window.scrollTo({ top: Math.max(0, top), behavior: scrollBehavior() }); };
   if (location.hash === hash) { if (toStations) goStations(); else { if (view === "quran" && !$("#qReciter").hidden) $("#qBack").click(); window.scrollTo(0, 0); } return; }
   if (toStations) window.sakinaToStations = goStations;
+  if (view === "quran" && !$("#qReciter").hidden) closeReciter(); /* row 152 */
   location.hash = hash;
 });
 { const fixScroll = () => { if (location.hash === "#radio" && window.scrollY > 0 && window.scrollY < 160) requestAnimationFrame(() => window.scrollTo(0, 0)); };
