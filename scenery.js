@@ -117,6 +117,8 @@ document.body.prepend(host); if (PG !== "home") root.classList.add("wp-" + PG);
 const topEl = $(".wtop", host), mid = $(".wmid", host), endEl = $(".wend", host), hub = $("#hubScene"), W2 = () => innerWidth >= 900;
 /* row 156: where the words of the prayer tab end and where its six times begin; the courtyard is drawn between the two */
 const court = () => { const t = $("#pTimes"), b = $("#pAt"), y = e => e.getBoundingClientRect(); if (PG !== "home" || !t || !b) return null; const a = Math.round(y(t).top + scrollY), z = Math.round(y(b).bottom + scrollY); return a > 200 && z > 100 && a > z ? { t: a, b: z } : null; };
+/* row 155: the window ends where the panel of the adhkar begins, so a small phone gets a smaller window */
+const sill = () => { const e = $("#v-adhkar .adh-disclosure"), t = e ? Math.round(e.getBoundingClientRect().top + scrollY) - 47 : 0; return t > 200 && t < 400 ? t : 0; };
 /* whole-page scenes for a section: each is one place in the same world */
 const Scenes = {
   /* اقرأ واستمع: a terrace at the edge of the land, where the open mushaf stands on its rehal and gives its own light */
@@ -136,7 +138,7 @@ const Scenes = {
   },
   /* الأذكار: a quiet room by a window. The view outside is the hour of the chosen adhkar */
   adhkar(w, H) {
-    const W = wide(w), ww = W ? 640 : Math.min(w - 76, 420), x0 = (w - ww) / 2, x1 = x0 + ww, dn = PG === "home" ? (W ? 0 : 12) : 60 /* row 126: on phones the arch tip clears the header buttons */, S = !W, yt = (W ? 88 : 76) + dn, yb = (W ? 420 : S ? 268 : 352) + dn, ys = yt + (W ? 170 : S ? 96 : 128), hz = yb - (S ? 66 : 84), vh = yb - yt;
+    const W = wide(w), ww = W ? 640 : Math.min(w - 76, 420), x0 = (w - ww) / 2, x1 = x0 + ww, dn = PG === "home" ? (W ? 0 : 12) : 60 /* row 126: on phones the arch tip clears the header buttons */, S = !W, yt = (W ? 88 : 76) + dn, yb = !W && PG === "home" && sill() || (W ? 420 : S ? 268 : 352) + dn, ys = yt + (W ? 170 : S ? 96 : 128), hz = yb - (S ? 66 : 84), vh = yb - yt;
       this.arc = { x0: ww * .84, x1: ww * .16, y: hz - yt - 4, h: (hz - yt) * .2 };
     const a = Draw.arch(x0, x1, yt, ys, yb), o = 11, ab = Draw.arch(x0 - o, x1 + o, yt - o * 1.25, ys, yb), out = Draw.arch(x0 - 24, x1 + 24, yt - 29, ys, yb);
     const hy = hz - yt, far = wave(ww, x => hy + 6 - 18 * Math.exp(-(((x - ww * .3) / (ww * .3)) ** 2)) + 2 * Math.sin(x / 31), vh), near = wave(ww, x => hy + 36 + 5 * Math.sin(x / ww * 5 + 1), vh);
@@ -157,7 +159,7 @@ const Scenes = {
      and the doves around it. The words and the times are the page's own; they stand on this sky and on this floor. */
   prayer(w, H) {
     const W = wide(w), c = w / 2, q = W ? null : court(), k = q ? clamp((q.t - q.b) / 238, .72, 1) : 1, hz = W ? 656 : q ? Math.round(q.t - 70 * k) : 506, dy = hz - 506,
-      s = W ? 1.28 : Math.min(.96, w / 400, q ? Math.max(.58, (hz - q.b - 2) / 164) : 1), mx = W ? 226 : Math.min(Math.max(152 * s, 126), c - 34), hh = hz + 90;
+      s = W ? 1.28 : Math.min(.96, w / 400, q ? Math.max(.46, (hz - q.b - 2) / 164) : 1), mx = W ? 226 : Math.min(Math.max(152 * s, 126), c - 34), hh = hz + 90;
     this.arc = { x0: w * .88, x1: w * .12, y: hz - 44, h: W ? 96 : 66, n: W ? { x0: w * .84, x1: w * .72, y: 330, h: 130 } : { x0: w * .9, x1: w * .8, y: 286 + dy, h: 54 } };
     const far = wave(w, x => hz - 26 - 22 * Math.exp(-(((x - w * .16) / (w * .22)) ** 2)) - 14 * Math.exp(-(((x - w * .86) / (w * .2)) ** 2)) + 3 * Math.sin(x / 43), hh);
     const bay = W ? 40 : 27, rq = []; for (let x = c + 104 * s + bay / 2; x < w + bay; x += bay) for (const q of [x, w - x]) rq.push('<path class="pm-o" d="' + Draw.arch(R1(q - bay * .33), R1(q + bay * .33), hz - bay * 1.02, hz - bay * .62, hz) + 'Z"/>');
@@ -322,6 +324,7 @@ function room() {
     const box = document.createElement("div"); box.className = "wscene wroom"; box.setAttribute("aria-hidden", "true"); box.innerHTML = "<div></div>"; document.body.prepend(box);
     r = rooms[n] = new World(box.firstChild, Scenes[ROOM[n]]); r.box = box;
     if (ROOM[n] === "prayer") r.extra = () => { const q = wide(innerWidth) ? null : court(); return q ? "|" + q.t + "|" + q.b : ""; };
+    if (ROOM[n] === "adhkar") r.extra = () => wide(innerWidth) || PG !== "home" ? "" : "|" + sill();
     if (ROOM[n] === "adhkar") r.time = () => { const t = setHour(); return t == null ? Clock.now() : t; };
   }
   r.box.hidden = false;

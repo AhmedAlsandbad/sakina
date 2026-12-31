@@ -424,13 +424,27 @@ html:root body #v-prayer #pDate{display:none!important}
 @supports(height:1svh){:root.wr-prayer{--pk:clamp(0px,calc(100svh - 662px),112px);--ph:calc(100svh - 434px)}}
 html:root.wr-prayer body #v-prayer>.sh{gap:calc(2px + var(--pk)*.036)!important}
 html:root.wr-prayer body #v-prayer>.sh>h2{font-size:calc(1.75rem + var(--pk)*.09)!important;line-height:1.32!important}
-html:root.wr-prayer body #v-prayer #pHero{min-height:clamp(210px,calc(var(--ph) - var(--pk)*.4 - env(safe-area-inset-bottom,0px)),372px)!important}
+html:root.wr-prayer body #v-prayer #pHero{min-height:clamp(210px,calc(var(--ph) - var(--pk)*.2 - env(safe-area-inset-bottom,0px)),372px)!important}
 html:root.wr-prayer body #v-prayer #pHero .now-title{font-size:calc(1.375rem + var(--pk)*.039)!important;line-height:1.32!important;margin-top:calc(4px + var(--pk)*.03)!important}
 html:root.wr-prayer body #v-prayer #pHero .count-big{font-size:calc(2.4rem + var(--pk)*.05)!important;min-height:1.1em}
 html:root.wr-prayer body #v-prayer #pHero .dim{min-height:1.5em}
 html:root.wr-prayer body #v-prayer>#pTimes{margin-top:10px!important;gap:8px!important}
 html:root.wr-prayer body #v-prayer #pTimes .time{min-height:calc(64px + var(--pk)*.12)!important;padding:calc(7px + var(--pk)*.04) 6px 3px!important}
 }
+/* row 155: the window, the four sets and the whole season card on the first screen of a phone. --ak: the height over a small one */
+@media(max-width:899px){
+html:root.wr-adhkar{--ak:clamp(0px,calc(100vh - 662px),90px)}
+@supports(height:1svh){html:root.wr-adhkar{--ak:clamp(0px,calc(100svh - 662px),90px)}}
+html:root.wr-adhkar:not(:has(main.seo)){--hero:calc(210px + var(--ak)*.445)}
+html:root.wr-adhkar body #v-adhkar .adh-disclosure>.sh .seg button{padding:calc(2px + var(--ak)*.045) 2px!important}
+html:root.wr-adhkar body #v-adhkar .adh-disclosure>.sh .seg button .period-ic{width:calc(26px + var(--ak)*.067);height:calc(26px + var(--ak)*.067)}
+html:root.wr-adhkar body #v-adhkar .adh-disclosure>#seasonCard{margin-top:12px!important;padding:calc(10px + var(--ak)*.067) 16px!important}
+html:root.wr-adhkar body #v-adhkar #seasonCard .sc-act{min-height:calc(48px + var(--ak)*.09)!important}
+html:root.wr-adhkar body #v-adhkar #seasonCard :is(.sc-top,.sc-more,.sc-acts){margin-bottom:0!important}html:root.wr-adhkar body #v-adhkar #seasonCard :is(.sc-more,.sc-acts){margin-top:calc(4px + var(--ak)*.045)!important}
+/* the two arches of «اقرأ واستمع» stay under the finger when the side changes */
+html:root.wr-listen:not(:has(main.seo)):has(#v-quran.q-reading){--hero:308px}
+}
+html:root.wr-adhkar body #v-adhkar .adh-disclosure>#seasonCard+#adhContent{margin-top:22px}
 /* row 155: the breeze through the window of the adhkar, plain to see on a phone */
 .win .curt{position:absolute;top:0}.win .curt.l{left:0;transform-origin:0 0}.win .curt.r{right:0;transform-origin:100% 0}.curt svg{display:block;overflow:visible}
 .cu-a{fill:color-mix(in srgb,#fff4dc 82%,var(--h2));fill-opacity:.84}.cu-f{fill:none;stroke:color-mix(in srgb,#b98a3c 60%,var(--h2));stroke-width:1.6;opacity:.34}

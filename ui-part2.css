@@ -5833,3 +5833,4 @@ html.read-focus .toast.has-undo{white-space:normal;text-align:start}html .toast 
 /* row 152: all the reciters first */
 html body #v-quran #recsHead{scroll-margin-top:calc(var(--header-h,64px) + 12px)}html body #v-quran.q-searching #recsHead{display:none!important}
 html body #v-quran #recList>.group-h:first-child{margin-top:12px!important}
+html body #v-quran #recList .rail-item{flex-basis:92px;gap:10px}html body #v-quran #recList .rail-item .av{width:84px;height:100px;border-radius:50% 50% 14px 14px/42px 42px 14px 14px!important;overflow:hidden;border:1.5px solid color-mix(in srgb,var(--gold) 62%,var(--rule));box-shadow:0 10px 20px -14px rgba(60,40,10,.7)!important}html body #v-quran #recList .rail-item .av img{border-radius:0!important}
