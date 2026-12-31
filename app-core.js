@@ -420,7 +420,9 @@ function paint(st) {
   $("#heroBtn").setAttribute("aria-label", heroOn && st === "playing" ? "إيقاف الإذاعة" : "تشغيل الإذاعة");
   $("#heroAction").textContent = heroOn && st === "playing" ? "إيقاف الإذاعة" : heroOn && st === "loading" ? "جارٍ الاتصال…" : "تشغيل الإذاعة";
   $("#heroBtn").setAttribute("aria-busy", heroOn && st === "loading" ? "true" : "false");
-  $("#hero").classList.toggle("playing", heroOn && st === "playing");
+  /* Dec 31 review: the radio set stays while a playing station reconnects or switches to the next one, so the
+     station arrows don't vanish mid-switch and the box doesn't jump; it still leaves on stop, error or a surah */
+  $("#hero").classList.toggle("playing", heroOn && (st === "playing" || (st === "loading" && $("#hero").classList.contains("playing"))));
   const hs = $("#heroStatus");
   if (heroOn) {
     hs.className = "status" + (st === "playing" ? " live" : st === "error" ? " err" : "");
@@ -4384,7 +4386,7 @@ window.sakinaApp = {
     addEventListener("hashchange", loadTools, { once: true });
     ["pointerdown", "keydown"].forEach(ev => addEventListener(ev, loadTools, { once: true, passive: true })); } }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=7305bcc8"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=14f0b402"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=ab87a9fd"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */
