@@ -11,7 +11,7 @@
 
   var store = app.store, ard = app.ard, esc = app.esc;
   var $ = function (s, r) { return (r || document).querySelector(s); };
-  var toast = function (m) { try { app.toast(m); } catch (e) {} };
+  var toast = function (m, undo) { try { app.toast(m, undo); } catch (e) {} };
   var track = function (n, p) { try { app.track(n, p || {}); } catch (e) {} };
   var vibrate = function (ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} };
   var todayKey = function () { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
@@ -373,6 +373,32 @@
     /* Sakina's own pages (adhkar, prayer cities, tools), from site-index.json built by
        scripts/build_site_index.py. Every typed word must appear in the title or its keywords. */
     var SITE = null, ALIAS = { "ياسين": 36, "يسن": 36, "تبارك": 67, "عم": 78, "عم يتساءلون": 78, "الحمد": 1, "ام الكتاب": 1, "قل هو الله احد": 112, "قل هو الله": 112, "بني اسرائيل": 17, "الدهر": 76, "المعوذتين": 113, "المعوذات": 113, "قل اعوذ برب الناس": 114, "قل اعوذ برب الفلق": 113 };
+    /* Row 74 (Dec 30): names people type for a group of surahs or ayat. A group shows first, with
+       one button that plays the whole group in order. Keys are normName() forms (no hamza, ة as ه). */
+    var BAQ_END = { label: "آخر آيتين من سورة البقرة: الآيتان ٢٨٥ و٢٨٦", s: 2, a: 285, toEnd: true },
+      KURSI = { label: "آية الكرسي: سورة البقرة، الآية ٢٥٥", s: 2, a: 255 },
+      MU2 = { label: "المعوذتان: الفلق والناس", surahs: [113, 114] },
+      MU3 = { label: "المعوذات: الإخلاص والفلق والناس", surahs: [112, 113, 114] };
+    var GROUPS = { "المعوذتين": MU2, "المعوذتان": MU2, "معوذتين": MU2, "المعوذات": MU3, "معوذات": MU3, "المعوذات الثلاث": MU3,
+      "ايه الكرسي": KURSI, "ايت الكرسي": KURSI, "الكرسي": KURSI,
+      "اخر ايتين من البقره": BAQ_END, "اخر ايتين في البقره": BAQ_END, "اخر ايتين البقره": BAQ_END, "اخر ايتين من سوره البقره": BAQ_END,
+      "اخر ايتين في سوره البقره": BAQ_END, "خواتيم البقره": BAQ_END, "خواتيم سوره البقره": BAQ_END, "اواخر البقره": BAQ_END, "امن الرسول": BAQ_END };
+    function playGroup(g) {
+      if (g.surahs) {
+        var items = g.surahs.map(function (n) { return app.surahItem(n); }).filter(Boolean);
+        if (items.length) app.playItems(items, 0);
+      } else if (g.toEnd) {
+        /* only these ayat: the surah alone from ayah a to its end, so it stops after ٢٨٦ instead of going on to Al Imran */
+        toast("جارٍ التشغيل…");
+        timingsFor(g.s).then(function (r) {
+          var e = entryOf(r.timings, g.a), it = r.item; if (!it) return;
+          if (e) it.seekAt = Math.max(0.01, e[1] / 1000);
+          app.playItems([it], 0);
+          toast(e ? "يبدأ من الآية " + ard(g.a) : "توقيت الآيات غير متاح لهذا القارئ، فيبدأ من أول السورة");
+        }).catch(function () { var it = app.surahItem(g.s); if (it) app.playItems([it], 0); });
+      } else listenAyah(g.s, g.a);
+    }
+    function groupHref(g) { return "/mushaf/?surah=" + (g.surahs ? g.surahs[0] : g.s) + (g.a ? "&ayah=" + g.a : ""); }
     function loadSite() {
       if (SITE) return; SITE = [];
       fetch("/site-index.json").then(function (r) { return r.ok ? r.json() : []; }).then(function (d) {
@@ -405,12 +431,17 @@
       }
       /* common names people type for a surah (Dec 25, his audit: search) */
       var alias = ALIAS[nq]; if (q && alias && out.indexOf(alias) < 0) out.unshift(alias);
+      var grp = q ? GROUPS[nq] : null;
+      if (grp && grp.surahs) out = grp.surahs.concat(out.filter(function (n) { return grp.surahs.indexOf(n) < 0; })).slice(0, 6);
       if (q && out.length < 6 && nq.length > 2) for (var j = 1; j <= 114 && out.length < 6; j++) {
         if (names[j] && out.indexOf(j) < 0 && normName(names[j]).indexOf(nq) > 0) out.push(j);
       }
       var pg = pages(nq), ref = q ? parseRef(q, ALIAS, data) : null;
-      surahBox.hidden = !out.length && !pg.length && !ref;
-      surahBox.innerHTML = (ref ? '<div class="group-h">انتقل إلى</div><a class="qs-page qs-ref" href="/mushaf/?' + esc(ref.q) + '"><b>' + esc(ref.label) + '</b><small>في المصحف</small></a>' : "") + (out.length ? '<div class="group-h">السور</div>' + out.map(function (n) {
+      surahBox.hidden = !out.length && !pg.length && !ref && !grp;
+      var grpRow = grp ? '<div class="group-h">مجموعة</div><div class="qs-surah qs-group"><b>' + esc(grp.label) + '</b>' +
+        '<button type="button" class="chip" data-sq="group-listen">' + (grp.surahs ? "استمع للكل" : "استمع") + '</button>' +
+        '<button type="button" class="chip" data-sq="group-read">اقرأ</button></div>' : "";
+      surahBox.innerHTML = grpRow + (ref ? '<div class="group-h">انتقل إلى</div><a class="qs-page qs-ref" href="/mushaf/?' + esc(ref.q) + '"><b>' + esc(ref.label) + '</b><small>في المصحف</small></a>' : "") + (out.length ? '<div class="group-h">السور</div>' + out.map(function (n) {
         return '<div class="qs-surah"><span class="qs-num">' + ard(n) + '</span><b>سورة ' + esc(names[n]) + '</b><button type="button" class="chip" data-sq="listen" data-s="' + n + '">استمع</button><button type="button" class="chip" data-sq="read" data-s="' + n + '">اقرأ</button></div>';
       }).join("") : "") + (pg.length ? '<div class="group-h">في سكينة</div><div class="qs-pages">' + pg.map(function (e) {
         return '<a class="qs-page" href="' + esc(e.u) + '"><b>' + esc(e.t) + '</b><small>' + esc(e.k) + '</small></a>';
@@ -449,6 +480,14 @@
         var pg = e.target.closest(".qs-page");
         if (pg) { track("search_result_click", { area: "unified", kind: "page", refinements: refinements }); return; }
         var b = e.target.closest("[data-sq]"); if (!b) return;
+        if (b.dataset.sq === "group-listen" || b.dataset.sq === "group-read") {
+          var g = GROUPS[normName(input.value.trim())]; if (!g) return;
+          track("search_result_click", { area: "unified", kind: "group", refinements: refinements });
+          if (b.dataset.sq === "group-read") Mushaf.openAt(groupHref(g).replace("/mushaf/?", ""));
+          else playGroup(g);
+          track("unified_search_pick", { kind: "group_" + (b.dataset.sq === "group-read" ? "read" : "listen"), label: g.label });
+          return;
+        }
         track("search_result_click", { area: "unified", kind: "surah", refinements: refinements });
         var n = +b.dataset.s;
         if (b.dataset.sq === "listen") { app.playSurah(n); track("unified_search_pick", { kind: "surah_listen", surah: n }); }
@@ -514,7 +553,7 @@
       if (b.dataset.act === "more") { var x = li.querySelector(".qs-extra"), open = x.hidden; x.hidden = !open; b.setAttribute("aria-expanded", String(open)); if (open) b.hidden = true; return; }
       ayahAction(b.dataset.act, s, a);
     }
-    return { mount: mount, normName: normName, alias: ALIAS, loadSite: loadSite, pages: function (nq) { return pages(nq); } };
+    return { mount: mount, normName: normName, alias: ALIAS, groups: GROUPS, playGroup: playGroup, groupHref: groupHref, loadSite: loadSite, pages: function (nq) { return pages(nq); } };
   })();
   function ayahAction(kind, s, a) {
     if (kind === "listen") listenAyah(s, a);
@@ -1173,15 +1212,17 @@
         if (!("indexedDB" in window)) return rej(new Error("no_idb"));
         var r = indexedDB.open(DB, 1);
         r.onupgradeneeded = function () { r.result.createObjectStore(ST, { keyPath: "url" }); };
-        r.onsuccess = function () { res(r.result); };
+        /* row 78: a connection the browser closed is not kept for the whole visit */
+        r.onsuccess = function () { var d = r.result; d.onclose = function () { dbp = null; }; d.onversionchange = function () { d.close(); dbp = null; }; res(d); };
         r.onerror = function () { dbp = null; rej(r.error); };
       });
       return dbp;
     }
-    function tx(mode, fn) {
+    function tx(mode, fn, again) {
       return db().then(function (d) {
+        var t; try { t = d.transaction(ST, mode); } catch (e) { dbp = null; if (again) throw e; return tx(mode, fn, true); }
         return new Promise(function (res, rej) {
-          var t = d.transaction(ST, mode), out = fn(t.objectStore(ST));
+          var out = fn(t.objectStore(ST));
           t.oncomplete = function () { res(out && out.result); };
           t.onerror = t.onabort = function () { rej(t.error || new Error("idb")); };
         });
@@ -1262,13 +1303,24 @@
         track("offline_save_failed", { reason: m || (e && e.name) || "failed" });
       }).then(function () { delete jobs[it.url]; paintAll(); });
     }
-    function remove(url) {
+    function remove(url, quiet) {
       if (jobs[url] && jobs[url].ctl) { jobs[url].ctl.abort(); return; }
+      var entry = idx().filter(function (x) { return x.url === url; })[0];
       setIdx(idx().filter(function (x) { return x.url !== url; }));
-      /* Keep the object URL alive if it is playing now; the file goes from storage. */
-      if (urls[url] && app.audio.getAttribute("src") !== urls[url]) { URL.revokeObjectURL(urls[url]); delete urls[url]; }
-      tx("readwrite", function (s) { return s.delete(url); }).catch(function () {});
-      toast("حُذفت من المحفوظة"); paintAll();
+      /* row 86 (Dec 30): the file is read before it goes, so «تراجع» can put it back for a few seconds */
+      tx("readonly", function (s) { return s.get(url); }).catch(function () { return null; }).then(function (rec) {
+        /* Keep the object URL alive if it is playing now; the file goes from storage. */
+        if (urls[url] && app.audio.getAttribute("src") !== urls[url]) { URL.revokeObjectURL(urls[url]); delete urls[url]; }
+        tx("readwrite", function (s) { return s.delete(url); }).catch(function () {});
+        if (quiet) return;
+        toast("حُذفت من المحفوظة", rec && rec.blob && entry ? function () {
+          tx("readwrite", function (s) { return s.put({ url: url, blob: rec.blob }); }).then(function () {
+            if (!urls[url]) urls[url] = URL.createObjectURL(rec.blob);
+            setIdx(idx().filter(function (x) { return x.url !== url; }).concat([entry])); paintAll();
+          }).catch(function () { toast("تعذّر الرجوع، احفظها تاني"); });
+        } : null);
+      });
+      paintAll();
     }
     function cur() { var i = app.info(); return i.item && i.item.kind === "file" && i.n ? i.item : null; }
     function paintChip() {
@@ -1321,7 +1373,7 @@
         after.parentNode.insertBefore(card, after.nextSibling);
         card.addEventListener("click", function (e) {
           var l = idx(), p = e.target.closest("[data-play]"), d = e.target.closest("[data-del]");
-          if (e.target.closest("[data-clear]")) { idx().slice().forEach(function (x) { remove(x.url); }); return; }
+          if (e.target.closest("[data-clear]")) { idx().slice().forEach(function (x) { remove(x.url, true); }); toast("حُذفت كل المحفوظة"); return; }
           if (p) { var i = +p.dataset.play; app.playItems(l.map(function (x) { return Object.assign({}, x); }), i); }
           else if (d) { var x = l[+d.dataset.del]; if (x) remove(x.url); }
         });
@@ -1387,6 +1439,7 @@
         if (k === "page" || k === "ref" || k === "read" || k === "ayah") return; /* plain links; /mushaf/ links open the overlay */
         e.preventDefault();
         if (k === "listen") app.playSurah(+b.dataset.s);
+        else if (k === "group") { var g = Search.groups[Search.normName(input.value.trim())]; if (g) Search.playGroup(g); }
         else if (k === "ayahListen") listenAyah(+b.dataset.s, +b.dataset.a);
         else if (k === "rec" && app.openReciter) app.openReciter(+b.dataset.id);
         else if (k === "st") { var st = document.querySelector('#stations .st[data-st="' + b.dataset.st + '"]'); if (st) st.click(); }
@@ -1403,7 +1456,10 @@
       if (ref) o += group("انتقل إلى", '<a class="hs-row hs-ref" data-h="ref" href="/mushaf/?' + esc(ref.q) + '"><b>' + esc(ref.label) + '</b><small>افتحها في المصحف</small></a>');
       /* surahs by name, number or the names people use */
       var num = +q.replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }), out = [];
-      var al = Search.alias[nq]; if (al) out.push(al);
+      var grp = Search.groups[nq];
+      if (grp) { o = group("مجموعة", '<div class="hs-row hs-surah hs-group"><a href="' + Search.groupHref(grp) + '" data-h="read"><b>' + esc(grp.label) + '</b></a>'
+        + '<button type="button" class="chip" data-h="group">' + (grp.surahs ? "استمع للكل" : "استمع") + '</button></div>') + o; if (grp.surahs) out = grp.surahs.slice(0, 4); }
+      var al = Search.alias[nq]; if (al && out.indexOf(al) < 0) out.push(al);
       for (var i = 1; i <= 114 && out.length < 4; i++) { var nm = names[i]; if (!nm || out.indexOf(i) >= 0) continue;
         var n2 = nn(nm); if ((num && num === i && !ref) || (nq.length > 1 && (n2.indexOf(nq) === 0 || n2.replace(/^ال/, "").indexOf(nq.replace(/^ال/, "")) === 0))) out.push(i); }
       o += group("السور", out.map(function (n) {

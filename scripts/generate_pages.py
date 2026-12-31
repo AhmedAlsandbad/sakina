@@ -209,7 +209,7 @@ def render_surah_tafsir(s: dict, number: int) -> str:
     return (
         f'<section class="box surah-tafsir" id="tafsir"><h2>تفسير سورة {name} (التفسير الميسّر)</h2>'
         f'<p>معنى آيات سورة {name} بكلام قريب وواضح، آية آية، من التفسير الميسّر. '
-        'وتقدر تضغط على أي آية في النص فوق عشان يظهر تفسيرها تحتها على طول.</p>'
+        'ويمكنك الضغط على أي آية في النص أعلاه ليظهر تفسيرها تحتها مباشرة.</p>'
         f'<details class="surah-tafsir-details" data-surah="{number}">'
         f'<summary>اعرض تفسير الآيات ({ar_num(s["ayah_count"])} {ayah_word(s["ayah_count"])})</summary>'
         '<p class="muted surah-tafsir-status" aria-live="polite"></p>'
@@ -443,7 +443,7 @@ QURAN_FIND = {
 }
 
 
-RECITER_COUNT_RE = re.compile(r"بصوت ([٠-٩0-9]+) من أشهر القرّاء، ومعاها روابط لتلاواتها بصوت [٠-٩0-9]+ (?:قارئًا|قارئ|قرّاء) تانيين")
+RECITER_COUNT_RE = re.compile(r"بصوت ([٠-٩0-9]+) من أشهر القرّاء، (?:ومعاها|ومعها) روابط لتلاواتها بصوت [٠-٩0-9]+ (?:قارئًا|قارئ|قرّاء) (?:تانيين|آخرين)")
 
 
 def fix_reciter_count(main_html: str, en: bool) -> str:
@@ -464,13 +464,13 @@ def fix_reciter_count(main_html: str, en: bool) -> str:
     if others <= 0:
         tail = ""
     elif others == 1:
-        tail = "، ومعاها رابط لتلاوتها بصوت قارئ واحد تاني"
+        tail = "، ومعها رابط لتلاوتها بصوت قارئ آخر"
     elif others == 2:
-        tail = "، ومعاها روابط لتلاواتها بصوت قارئين تانيين"
+        tail = "، ومعها روابط لتلاواتها بصوت قارئين آخرين"
     elif others <= 10:
-        tail = f"، ومعاها روابط لتلاواتها بصوت {ar(others)} قرّاء تانيين"
+        tail = f"، ومعها روابط لتلاواتها بصوت {ar(others)} قرّاء آخرين"
     else:
-        tail = f"، ومعاها روابط لتلاواتها بصوت {ar(others)} قارئًا تانيين"
+        tail = f"، ومعها روابط لتلاواتها بصوت {ar(others)} قارئًا آخرين"
     lead = f"بصوت {ar(n)} من أشهر القرّاء" if n > 2 else ("بصوت قارئين من أشهر القرّاء" if n == 2 else "بصوت واحد من أشهر القرّاء")
     return main_html[:m.start()] + lead + tail + main_html[m.end():]
 
@@ -561,6 +561,80 @@ def add_surah_cta(main_html: str, path: str, en: bool) -> str:
         main_html = main_html[:end] + surah_pager(path.rsplit("/", 1)[-1], en) + main_html[end:]
     main_html = style_surah_text(main_html, path.rsplit("/", 1)[-1])
     return main_html.replace("</h1>", "</h1>" + surah_cta(en), 1)
+
+
+def add_quiz_link(main_html: str, path: str, en: bool) -> str:
+    """Row 35 (quiz deep links): each surah page links to the memorization quiz set to that surah."""
+    if not SURAH_HUB_RE.fullmatch(path.strip("/")) or "memorization-quiz/?surah=" in main_html:
+        return main_html
+    by_slug, _, en_names = surah_nav_data()
+    slug = path.strip("/").rsplit("/", 1)[-1]; s = by_slug.get(slug)
+    at = main_html.find('<nav class="related"')
+    if not s or at < 0:
+        return main_html
+    at = main_html.find('<div class="links">', at)
+    if at < 0:
+        return main_html
+    at += len('<div class="links">')
+    a = (f'<a href="/en/memorization-quiz/?surah={s["number"]}">Test your memorization of Surah {esc(en_names.get(slug, slug))}</a>' if en
+         else f'<a href="/memorization-quiz/?surah={s["number"]}">اختبر حفظك لسورة {esc(s["name"])}</a>')
+    return main_html[:at] + a + main_html[at:]
+_CONTENT = None
+
+
+def _content() -> dict:
+    global _CONTENT
+    if _CONTENT is None:
+        _CONTENT = load_content()
+    return _CONTENT
+
+
+def add_surah_opening(main_html: str, page: dict, en: bool, content: dict) -> str:
+    """Row 28 (thin reciter x surah pages, T-20): each page also shows the opening ayahs of the surah, verbatim from the
+    Tanzil Uthmani text the surah pages use, and where the surah sits in the Madina mushaf, with links to read it."""
+    if not re.fullmatch(r"(en/)?reciters/[a-z0-9-]+/[a-z0-9-]+", page["path"].strip("/")) or 'class="box rs-open"' in main_html \
+            or 'data-related="surah"' not in main_html:
+        return main_html
+    slug = page["path"].rstrip("/").rsplit("/", 1)[-1]
+    by_slug, _, en_names = surah_nav_data()
+    reg = by_slug.get(slug)
+    if not reg:
+        return main_html
+    n = reg["number"]; s = content["surahs"][n]
+    picked, words = [], 0
+    for a in s["ayahs"]:
+        picked.append(a); words += len(a["text"].split())
+        if words >= 24 or len(picked) == 5:
+            break
+    text = " ".join(f'{esc(a["text"])} <span class="ayah-num">﴿{ar_num(a["n"])}﴾</span>' for a in picked)
+    if n not in (1, 9):  # the basmala on a line of its own, as on the surah page; the text itself is unchanged
+        m = re.match(r"(\S+ \S+ \S+ \S+) ", text)
+        if m and HARAKAT_RE.sub("", m.group(1)) == BASMALA_BARE:
+            text = '<span class="basmala">' + m.group(1) + "</span> " + text[m.end():]
+    pages = [p for p, _, _ in surah_page_starts(n)]
+    name = esc(s["name_ar"]) if not en else esc(en_names.get(slug) or s["name_translit"])
+    hub = f'/en/surahs/{slug}/' if en else f'/surahs/{slug}/'
+    mus = f'/mushaf/?surah={n}'
+    if en:
+        where = (f"In the Madina mushaf, Surah {name} is on page {pages[0]}." if len(pages) == 1 else
+                 f"In the Madina mushaf, Surah {name} runs from page {pages[0]} to page {pages[-1]}.") if pages else ""
+        head = f"Text of Surah {name}" if len(picked) == len(s["ayahs"]) else f"Opening of Surah {name}"
+        box = (f'<section class="box rs-open"><h2>{head}</h2>'
+               f'<p class="quran" lang="ar" dir="rtl">{text}</p>'
+               f'<p>{where} <a href="{hub}#text">Read the whole surah</a> · <a href="{mus}">Open it in the mushaf</a></p>'
+               '<p class="muted">Quran text in the Uthmani script, Hafs from Asim, from the Tanzil Project (CC BY 3.0), unchanged.</p></section>')
+    else:
+        where = (f"تقع سورة {name} في مصحف المدينة في الصفحة {ar_num(pages[0])}." if len(pages) == 1 else
+                 f"تقع سورة {name} في مصحف المدينة من الصفحة {ar_num(pages[0])} إلى الصفحة {ar_num(pages[-1])}.") if pages else ""
+        head = f"نص سورة {name}" if len(picked) == len(s["ayahs"]) else f"مطلع سورة {name}"
+        box = (f'<section class="box rs-open"><h2>{head}</h2>'
+               f'<p class="quran" lang="ar">{text}</p>'
+               f'<p>{where} <a href="{hub}#text">اقرأ السورة كاملة</a> · <a href="{mus}">افتحها في المصحف</a></p>'
+               '<p class="muted">النص القرآني بالرسم العثماني برواية حفص عن عاصم، من مشروع تنزيل (CC BY 3.0) دون تغيير.</p></section>')
+    at = main_html.find('<section class="box" data-related="surah">')
+    if at < 0:
+        at = main_html.rfind("</article>")
+    return main_html if at < 0 else main_html[:at] + box + main_html[at:]
 
 
 BASMALA_RE = re.compile(r'(<span class="ayah" id="ayah-1">)(\S+ \S+ \S+ \S+) ')
@@ -939,11 +1013,26 @@ def add_cluster_content(main_html: str, page: dict, en: bool, content: dict) -> 
                    "sneezing": ["visiting-sick", "food", "kaffarat-al-majlis"],
                    "calamity": ["condolence", "dua-for-deceased", "istighfar"],
                    "visiting-graves": ["dua-for-deceased", "condolence", "istighfar"]}
+        # Row 89 (Dec 30): thirteen pages had only the hub and their twin linking to them. Add them where they belong,
+        # on the pages of the same need, so each has at least four real links in.
+        more = {"anxiety-sorrow": ["anger", "dua-surrender-overthinking"], "istighfar": ["anger", "virtues-of-tasbih", "dua-for-rizq"],
+                "distress": ["calamity", "dua-surrender-overthinking"], "dua-when-difficult": ["calamity"],
+                "waking-up": ["dreams"], "istikhara": ["dua-for-marriage", "dua-surrender-overthinking"],
+                "dua-for-rizq": ["dua-for-marriage"], "debt": ["dua-for-rizq", "dua-when-difficult"],
+                "entering-market": ["dua-for-rizq"], "calamity": ["dua-when-difficult"], "food": ["entering-market", "sneezing"],
+                "mosque": ["hajj-umrah-duas"], "salawat": ["hajj-umrah-duas", "virtues-of-tasbih"], "kaffarat-al-majlis": ["sneezing"],
+                "wudu": ["toilet"], "clothes": ["toilet"], "after-prayer": ["virtues-of-tasbih"],
+                "new-moon": ["wind-thunder"], "travel": ["wind-thunder", "entering-market"],
+                "dua-surrender-overthinking": ["anxiety-sorrow", "distress", "istikhara"], "dreams": ["anxiety-sorrow"]}
+        for k, v in more.items():
+            related[k] = related.get(k, []) + [o for o in v if o not in related.get(k, [])]
         slug = seg.split("/", 1)[1]
         names = {a["slug"]: a["name"] for a in
                  json.loads((DATA / "registries.json").read_text(encoding="utf-8"))["adhkar"]}
         links = [f'<a href="/adhkar/{o}/">{esc(names[o])}</a>'
                  for o in related.get(slug, []) if o in names and o != slug]
+        if slug in ("dua-for-pain", "visiting-sick"):  # row 89: pain and visiting the sick go with the ruqyah page
+            links.append('<a href="/ruqyah/">الرقية الشرعية من القرآن والسنة</a>')
         links.append('<a href="/tasbih/">سبحة إلكترونية وعدّاد تسبيح</a>')
         block = ('<section class="box cluster-links"><h2>أذكار وأدعية ذات صلة</h2><div class="links">'
                  + "".join(links) + "</div></section>")
@@ -1199,6 +1288,8 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
         main_html = reciter_chips(main_html, en)
         main_html = add_quran_find(main_html, page["path"], en)
         main_html = fix_reciter_count(main_html, en)
+        main_html = add_quiz_link(main_html, page["path"], en)
+        main_html = add_surah_opening(main_html, page, en, _content())
         icon = (f'<button type="button" class="seo-share-ic" data-share aria-label="{"Share this page" if en else "مشاركة الصفحة"}">{SHARE_ICON}</button>')
         main_html = main_html.replace("</h1>", "</h1>" + icon, 1)
         # adhkar/dua pages (Mo, Dec 27: design + slow opening): the dua itself
@@ -1532,9 +1623,12 @@ def main() -> int:
             outputs[f"{pre}{path}/index.html"] = withdrawn_stub(target, en_name if en_side else ar_name, en_side)
     # Dec 27 (coordinator's live check): a reciter's Arabic bio writes its years in Arabic digits, like the rest of the page.
     for rel in list(outputs):
-        if rel.startswith("en/") or 'class="rec-bio"' not in outputs[rel]:
+        if rel.startswith("en/") or ('class="rec-bio"' not in outputs[rel] and 'class="box rec-about"' not in outputs[rel]):
             continue
         outputs[rel] = re.sub(r'(<p class="rec-bio">)([^<]*)(</p>)', lambda m: m.group(1) + m.group(2).translate(AR_DIGITS) + m.group(3), outputs[rel])
+        # design finding 47 (Dec 30): the short bio on reciter × surah pages too (plain text paragraphs only)
+        outputs[rel] = re.sub(r'<section class="box rec-about">.*?</section>', lambda sec: re.sub(
+            r'(<p>)([^<]*)(</p>)', lambda m: m.group(1) + m.group(2).translate(AR_DIGITS) + m.group(3), sec.group(0)), outputs[rel], flags=re.S)
     # Row 72: a reciter page's full-Quran list plays only the surahs that are that reciter's own recording.
     have_map = json.loads((DATA / "cdn-surahs.json").read_text(encoding="utf-8"))["bases"]
     for rel in list(outputs):
@@ -1597,6 +1691,13 @@ def main() -> int:
         return 1 if (changed or errors) else 0
     print(f"generate_pages: wrote {len(changed)} changed file(s) "
           f"of {len(outputs)} generated")
+    # row 93: the fact sheet's counts follow the sitemap just written
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import build_llms
+        build_llms.main()
+    except SystemExit as e:
+        errors.append(f"llms.txt: {e}")
     return 1 if errors else 0
 
 
