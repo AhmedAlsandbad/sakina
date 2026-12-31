@@ -630,7 +630,7 @@ def part_lis(pw, eng="chromium"):
                 p.locator("#recList [data-rec]").first.click(); p.wait_for_timeout(1500); ok("a reciter opens", ev(PICK) == [False, False, True], ev(PICK)); p.screenshot(path=f"{O}/site-ls-{eng}-reciter.jpg", type="jpeg", quality=78)
                 p.reload(wait_until="load"); settle(p); p.wait_for_timeout(900); ok("a reload opens on all the reciters", ev(PICK) == HOME, ev(PICK))
                 p.locator("#recList [data-rec]").first.click(); p.wait_for_timeout(1200); ev("location.hash='#radio'"); p.wait_for_timeout(900); ev("location.hash='#quran'"); p.wait_for_timeout(1200); print("info", eng, "away and back", ev(PICK))
-                if ev(PICK) != HOME: p.locator("a[href='#quran'],a[data-nav=quran],nav a[href='/quran/']").first.click(); p.wait_for_timeout(1200)
+                if ev(PICK) != HOME: [a.click() for a in p.locator('a[data-nav=quran]').all() if a.is_visible()][:1]; p.wait_for_timeout(1200)
                 ok("the tab leads to all the reciters", ev(PICK) == HOME, ev(PICK))
                 p.locator("#recList [data-rec]").first.click(); p.wait_for_timeout(1200); p.go_back(); p.wait_for_timeout(1200); ok("back leads to all the reciters", ev(PICK) == HOME, ev(PICK)); p.go_forward(); p.wait_for_timeout(1200); ok("forward opens the reciter again", ev(PICK)[2], ev(PICK)); p.go_back(); p.wait_for_timeout(1000)
                 q = p.context.new_page(); q.goto(p.url.split("#")[0].split("?")[0] + "#quran", wait_until="load"); settle(q); q.wait_for_timeout(900); ok("the next visit opens on all the reciters", q.evaluate(PICK) == HOME, q.evaluate(PICK)); q.close(); ev("scrollTo({top:0,behavior:'instant'})")
