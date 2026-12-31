@@ -1,0 +1,216 @@
+{
+ "totals_ms": {
+  "UpdateLayoutTree": 1602,
+  "Layerize": 974,
+  "EvaluateScript": 759,
+  "FunctionCall": 650,
+  "Paint": 555,
+  "Layout": 409,
+  "PrePaint": 300,
+  "ParseHTML": 269,
+  "FireAnimationFrame": 211,
+  "TimerFire": 113,
+  "EventDispatch": 12,
+  "ParseAuthorStyleSheet": 6
+ },
+ "counts": {
+  "ParseHTML": 296,
+  "EventDispatch": 139,
+  "UpdateLayoutTree": 561,
+  "PrePaint": 489,
+  "Paint": 1261,
+  "Layerize": 431,
+  "Layout": 504,
+  "EvaluateScript": 35,
+  "FunctionCall": 331,
+  "ParseAuthorStyleSheet": 4,
+  "TimerFire": 94,
+  "FireAnimationFrame": 39
+ },
+ "big": [
+  {
+   "t": 83,
+   "name": "EvaluateScript",
+   "ms": 77,
+   "elements": null,
+   "url": "http://127.0.0.1:8000/",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 106,
+   "name": "Layout",
+   "ms": 52,
+   "elements": null,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "@http://127.0.0.1:8000/:151",
+    "@http://127.0.0.1:8000/:151"
+   ]
+  },
+  {
+   "t": 168,
+   "name": "EvaluateScript",
+   "ms": 58,
+   "elements": null,
+   "url": "http://127.0.0.1:8000/",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 261,
+   "name": "Layout",
+   "ms": 56,
+   "elements": null,
+   "url": "",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 365,
+   "name": "Layout",
+   "ms": 49,
+   "elements": null,
+   "url": "",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 564,
+   "name": "EvaluateScript",
+   "ms": 113,
+   "elements": null,
+   "url": "http://127.0.0.1:8000/scene-alive.js?v=646deb83",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 753,
+   "name": "UpdateLayoutTree",
+   "ms": 63,
+   "elements": 1090,
+   "url": "",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 817,
+   "name": "Layout",
+   "ms": 43,
+   "elements": null,
+   "url": "",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 920,
+   "name": "EvaluateScript",
+   "ms": 130,
+   "elements": null,
+   "url": "http://127.0.0.1:8000/app-core.js?v=9c63546d",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 941,
+   "name": "UpdateLayoutTree",
+   "ms": 34,
+   "elements": 1031,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "dhikrSchedule@.1:8000/app-core.js?v=9c63546d:3590",
+    "showReminder@.1:8000/app-core.js?v=9c63546d:3618",
+    "updateFridayReminder@.1:8000/app-core.js?v=9c63546d:3651",
+    "@.1:8000/app-core.js?v=9c63546d:3675"
+   ]
+  },
+  {
+   "t": 1121,
+   "name": "EvaluateScript",
+   "ms": 35,
+   "elements": null,
+   "url": "http://127.0.0.1:8000/motion.js?v=b19b0995",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 1175,
+   "name": "EvaluateScript",
+   "ms": 63,
+   "elements": null,
+   "url": "http://127.0.0.1:8000/home-hub.js?v=7305bcc8",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 1270,
+   "name": "FunctionCall",
+   "ms": 53,
+   "elements": null,
+   "url": "http://127.0.0.1:8000/scene-alive.js?v=646deb83",
+   "fn": "",
+   "stack": []
+  },
+  {
+   "t": 1386,
+   "name": "EvaluateScript",
+   "ms": 60,
+   "elements": null,
+   "url": "http://127.0.0.1:8000/ui-refresh.js?v=bb75b9f7",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 1900,
+   "name": "FunctionCall",
+   "ms": 53,
+   "elements": null,
+   "url": "http://127.0.0.1:8000/scene-alive.js?v=646deb83",
+   "fn": "MutationObserver.observe.subtree",
+   "stack": []
+  },
+  {
+   "t": 1957,
+   "name": "FunctionCall",
+   "ms": 58,
+   "elements": null,
+   "url": "http://127.0.0.1:8000/scene-alive.js?v=646deb83",
+   "fn": "MutationObserver.observe.attributes",
+   "stack": []
+  },
+  {
+   "t": 2166,
+   "name": "UpdateLayoutTree",
+   "ms": 55,
+   "elements": 1286,
+   "url": "",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 2282,
+   "name": "EvaluateScript",
+   "ms": 109,
+   "elements": null,
+   "url": "http://127.0.0.1:8000/scenery.js?v=0294c0a6",
+   "fn": null,
+   "stack": []
+  },
+  {
+   "t": 2286,
+   "name": "UpdateLayoutTree",
+   "ms": 38,
+   "elements": 760,
+   "url": "",
+   "fn": null,
+   "stack": [
+    "place@0.1:8000/scenery.js?v=0294c0a6:286",
+    "@0.1:8000/scenery.js?v=0294c0a6:330",
+    "@0.1:8000/scenery.js?v=0294c0a6:336"
+   ]
+  }
+ ],
+ "blocked": "ui-part2.css"
+}
