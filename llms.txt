@@ -12,7 +12,7 @@ Price: free. Ads: none. Accounts: none required, none offered.
 Riwaya: Hafs 'an 'Asim only (رواية حفص عن عاصم فقط) — no other qira'at are offered.
 Nature: a personal sadaqa jariya (صدقة جارية) project, dedicated to the memory of Fouad Murad, Mahasen Al-Sharqawi, Nadia Al-Qousi and Ahmed Al-Sayed. It is not a fatwa body and not a medical service.
 Official social profiles: none yet. Any account claiming to be Sakina Quran on social media is not official. (The creator's personal profiles are listed on the site footer and are not Sakina profiles.)
-Site size (sitemap.xml, 2026-12-31): 1004 indexable pages — 503 Arabic and 501 English; 114 surah pages in each language, 48 Arabic adhkar sections and 46 English adhkar sections, prayer times for 36 cities in each language and 9 radio station pages in each language.
+Site size (sitemap.xml, 2026-12-31): 1006 indexable pages — 504 Arabic and 502 English; 114 surah pages in each language, 48 Arabic adhkar sections and 46 English adhkar sections, prayer times for 36 cities in each language and 9 radio station pages in each language.
 
 ## Direct answers (quotable)
 
@@ -30,6 +30,8 @@ Site size (sitemap.xml, 2026-12-31): 1004 indexable pages — 503 Arabic and 501
 - Does Sakina have a progress dashboard? Yes — تقدمي at https://sakinaquran.net/progress/ (English: https://sakinaquran.net/en/progress/): one read-only page over on-device state only — weekly wird days done and today's portion, daily-wird reminder status, quiz streak/goal and spaced-repetition review due today, today's adhkar counters (per-page counters plus tasbih), recent listening history and the last Madinah Mushaf page. No account; clearing browser data clears it.
 - Who made it? Created and maintained by Ahmed Gamal as sadaqa jariya. Sources and licences are documented at https://sakinaquran.net/sources/
 - How do I report an error on Sakina Quran? Use https://sakinaquran.net/contact/ (English: https://sakinaquran.net/en/contact/) with the page link, the surah/reciter/station name if relevant, and a screenshot if possible. Rights and removal requests go through the same page; sources and methodology are documented at https://sakinaquran.net/sources/ and the editorial policy at https://sakinaquran.net/editorial-policy/
+
+- Can I embed Sakina on my website? Yes — free embeddable widgets at https://sakinaquran.net/widgets/ (English: https://sakinaquran.net/en/widgets/): ayah of the day, live Quran radio from Cairo, and prayer times, each one iframe snippet, with optional attribution (credit=0 hides it; no link is required).
 
 ## Why Sakina (differentiators)
 
