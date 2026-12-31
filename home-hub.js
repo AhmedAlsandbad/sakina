@@ -336,13 +336,14 @@
        (misrquran.gov.eg) and Riyadh (Saudi Radio+) publish one; Abu Dhabi's official page lists the whole day as one
        block, so it shows the station only. data/schedules.json is refreshed a few times a day by a job. The card
        then reads programme first, then the station. */
-    var SCHED = null;
+    var SCHED = null, SCHED_AT = 0;
     function loadSched() {
       fetch("/data/schedules.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (j) { if (j && j.stations) { SCHED = j.stations; ask(); } }).catch(function () {});
+        .then(function (j) { if (j && j.stations) { SCHED = j.stations; SCHED_AT = +j.updated || 0; ask(); } }).catch(function () {});
     }
     function nowProg(st) {
-      var l = SCHED && SCHED[st], t = Date.now() / 1000; if (!l) return null;
+      /* CX audit Dec 31 (14): a schedule not refreshed for 12 hours is not trusted; the card then shows the station only */
+      var l = SCHED && SCHED[st], t = Date.now() / 1000; if (!l || (SCHED_AT && t - SCHED_AT > 12 * 3600)) return null;
       /* technical slots in the Cairo list (wave links and switches, a minute or two) mean nothing to a listener:
          during those the card shows the station only; titles are never changed */
       for (var i = 0; i < l.length; i++) if (l[i].s <= t && t < l[i].e) return /^(ربط|انفصال الموجات|التقاء الموجات|الموجات)/.test(l[i].t) ? null : l[i];
@@ -379,7 +380,9 @@
       if (pg && slow < 2) {
         air.querySelector(".oa-title").textContent = pg.t;
         var sub = air.querySelector(".oa-sub"), till = document.createElement("span");
-        till.className = "oa-till"; till.textContent = "حتى " + hm(pg.e);
+        /* CX audit Dec 31 (14): the programme is what the station's own schedule says, and the card says so */
+        till.className = "oa-till"; till.textContent = "حتى " + hm(pg.e) + " حسب جدول الإذاعة";
+        if (SCHED_AT) till.title = "آخر تحديث للجدول " + hm(SCHED_AT);
         sub.textContent = (full || nameOf(card)) + " · "; sub.appendChild(till);
       }
       var go = air.querySelector(".oa-go"); go.textContent = live ? "إيقاف" : load ? "إلغاء" : err ? "إعادة المحاولة" : paused ? "كمّل" : "استمع مباشرًا"; go.setAttribute("aria-pressed", String(live || load));
