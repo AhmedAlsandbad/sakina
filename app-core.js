@@ -2841,11 +2841,20 @@ function validatePage(text) {
 /* Dec 29 (row 112): a page is fetched and checked once and stays ready for a few turns, with its neighbours prepared ahead
    while you read, so turning never shows an empty sheet. The drawing itself is never changed. */
 const pageArt = new Map();
+/* Dec 30 (row 124): pages already read, or saved on purpose, open from the device (mushaf-pages.js), with or without internet */
+const pagesLib = () => pagesLib.job || (pagesLib.job = new Promise(done => { if (window.sakinaPages) return done(sakinaPages); const s = document.createElement("script"); s.src = "/mushaf-pages.js?v=bebcb920"; s.async = true;
+  s.onload = () => done(window.sakinaPages ? sakinaPages.use("v1.1.1/hafs-kfqc") : null); s.onerror = () => { pagesLib.job = null; done(null); }; document.head.appendChild(s); }));
+const pageNet = async number => { const r = await fetch(sourceBase + String(number).padStart(3, "0") + ".svg"); if (!r.ok) throw Error("page unavailable"); return r.text(); };
+const pageKept = (number, wait) => Promise.race([pagesLib().then(P => P && P.get(number).then(t => { if (t) P.touch(number); return t; })), new Promise(done => setTimeout(done, wait))]).catch(() => null);
 function artOf(number) {
   let job = pageArt.get(number);
   if (job) { pageArt.delete(number); pageArt.set(number, job); return job; }
-  const url = sourceBase + String(number).padStart(3, "0") + ".svg", get = async () => { const r = await fetch(url); if (!r.ok) throw Error("page unavailable"); return r.text(); };
-  job = get().catch(() => new Promise(done => setTimeout(done, 500)).then(get)).then(text => (job.node = validatePage(text)));
+  /* from the device first; the net starts a moment later if the device has not answered (twice if it fails); and with no net,
+     the device again without hurry */
+  const kept = pageKept(number, 400), net = () => pageNet(number).catch(e => navigator.onLine === false ? Promise.reject(e) : new Promise(done => setTimeout(done, 500)).then(() => pageNet(number)))
+    .then(text => { const art = validatePage(text); pagesLib().then(P => P && P.keep(number, text)); return art; });
+  job = new Promise((ok, no) => { let sent = false; const go = () => { if (!sent) { sent = true; net().then(ok, err => pageKept(number, 4000).then(t => { if (!t) throw err; ok(validatePage(t)); }).catch(no)); } };
+    kept.then(t => { if (t) ok(validatePage(t)); else go(); }).catch(go); setTimeout(() => kept.done || go(), 120); kept.then(t => { kept.done = !!t; }); }).then(art => (job.node = art));
   pageArt.set(number, job); job.catch(() => { if (pageArt.get(number) === job) pageArt.delete(number); });
   while (pageArt.size > 7) pageArt.delete(pageArt.keys().next().value);
   return job;
@@ -2857,7 +2866,10 @@ async function mountMushafPage(host, number, list) {
     svg.querySelectorAll(".ayahPolygon").forEach(p => { p.setAttribute("fill-opacity", "0"); p.classList.remove("is-stop", "is-hifz", "is-rev", "is-recited", "rib-here", "is-place"); });
     host.classList.remove("is-wait"); host.replaceChildren(svg);
     requestAnimationFrame(() => { try { window.__fitRead && window.__fitRead(); } catch (_) {} });
-  } catch(e) { if (!list.dead) { host.classList.remove("is-wait"); host.innerHTML = '<p>تعذّر تحميل الصفحة. تحقق من الاتصال.</p><button class="chip mushaf-retry" data-page-retry>إعادة المحاولة</button>'; } }
+  } catch(e) { if (list.dead) return; host.classList.remove("is-wait"); const off = navigator.onLine === false;
+    host.innerHTML = '<p>' + (off ? "الصفحة دي مش محفوظة على جهازك. افتحها مرة والنت شغال، أو احفظ الجزء من «المزيد»." : "تعذّر تحميل الصفحة. تحقق من الاتصال.") + '</p><button class="chip mushaf-retry" data-page-retry>إعادة المحاولة</button>';
+    const P = await pagesLib(), st = P && await P.status().catch(() => null), near = st && [...st.pages].sort((a, b) => Math.abs(a - number) - Math.abs(b - number))[0];
+    if (off && near && !list.dead && host.querySelector("[data-page-retry]")) host.insertAdjacentHTML("beforeend", ' <button class="chip" data-page-near="' + near + '">افتح أقرب صفحة محفوظة: ' + ard(near) + "</button>"); }
 }
 const onPage = m => !!(m && m.s && m.a && document.querySelector('#readingVerses>.mushaf-spread:not(.mt-wait) .ayahPolygon[surah="' + m.s + '"][ayah="' + m.a + '"]'));
 const bestOnPage = first => { const l = store.get("ayahMarks", []), r = Array.isArray(l) ? l.find(x => x && x.k === "stop") : null, lr = store.get("lastRead", null);
@@ -3345,6 +3357,44 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
     }, true);
   }
   let wake = null;
+  /* Dec 30 (row 124): reading with no internet. A juz, a surah or the whole mushaf is kept on purpose; what was kept stays if
+     the download is stopped, and goes on from there. */
+  let offOpen = false;
+  const offSets = () => { const row = M.pages[currentPage - 1], all = M.pages.map((r, i) => i + 1), j = row[4], su = row[0];
+    return [{ id: "juz:" + j, n: "الجزء " + ard(j), p: all.filter(x => M.pages[x - 1][4] === j) }, { id: "surah:" + su, n: "سورة " + surahName(su), p: all.filter(x => M.pages[x - 1][0] <= su && M.pages[x - 1][2] >= su) }, { id: "all", n: "المصحف كله", p: all }]; };
+  const offMb = b => ard(Math.max(1, Math.round(b / 1048576))) + " ميجا";
+  async function offSheet() {
+    const [, P] = await Promise.all([data(), pagesLib()]); if (!M || !P) { toast("الحفظ محتاج النت أول مرة"); return; }
+    if (!offSheet.on) { offSheet.on = 1; P.on(job => { if (offOpen) offPaint(P); }); }
+    openSheet("اقرأ من غير نت", '<div class="mx-off"></div>', async e => {
+      const b = e.target.closest("[data-off]"); if (!b) return; const k = b.dataset.off, set = offSets().find(x => x.id === b.dataset.set);
+      if (k === "stop") P.stop();
+      else if (k === "save" && set) {
+        if (P.job()) { toast("استنى التحميل الحالي يخلص، أو وقّفه"); return; }
+        track("mushaf_offline_save", { set: set.id.split(":")[0] });
+        P.save(set.id, set.p, async n => { const t = await pageNet(n).catch(() => new Promise(done => setTimeout(done, 700)).then(() => pageNet(n))); validatePage(t); return t; })
+          .then(j => toast(j.stop && j.done < j.total ? "وقّفت التحميل، واللي نزل محفوظ" : set.n + ": محفوظ على جهازك"), err => toast(err && err.message === "room" ? "المساحة على جهازك مش كفاية للحفظ ده" : err && err.message === "old" ? "المتصفح ده بيحفظ جزء أو سورة، مش المصحف كله" : "النت قطع، واللي نزل محفوظ. كمّل لما يرجع"));
+      } else if (k === "drop" && set) { if (b.dataset.sure) { await P.drop(set.p); offPaint(P); } else { b.dataset.sure = "1"; b.textContent = "متأكد؟"; } } /* «وقّف» turns into «امسح» the moment a download ends: a late tap must not erase it */
+      else if (k === "wipe") { if (b.dataset.sure) { P.stop(); await P.drop(); toast("اتمسح المحفوظ من الجهاز"); offPaint(P); } else { b.dataset.sure = "1"; b.textContent = "متأكد؟ اضغط تاني للمسح"; } }
+    }, true);
+    offOpen = true; offPaint(P);
+  }
+  async function offPaint(P) {
+    const box = body.querySelector(".mx-off"); if (!box) { offOpen = false; return; }
+    const st = await P.status().catch(() => null); if (!st || !box.isConnected) { if (box.isConnected) box.innerHTML = "<p>المتصفح ده مش بيسمح بالحفظ على الجهاز.</p>"; return; }
+    const job = P.job();
+    const html = offSets().map(x => { const have = x.p.filter(n => st.pinned.has(n)).length, full = have === x.p.length, here = job && job.id === x.id, done = here ? job.done : have;
+      return '<div class="mx-oset"><span class="mx-mc"><b>' + x.n + "</b><small>" + (here ? "بينزل: " + ard(done) + " من " + ard(x.p.length) : full ? "محفوظ على جهازك" : have ? "محفوظ منه " + ard(have) + " من " + ard(x.p.length) + " صفحة" : ard(x.p.length) + " صفحة، حوالي " + offMb(x.p.length * 199000)) + "</small></span>" +
+        '<button type="button" class="chip" data-set="' + x.id + '" data-off="' + (here ? "stop" : full ? "drop" : "save") + '"' + (job && !here ? " disabled" : "") + ">" + (here ? "وقّف" : full ? "امسح" : have ? "كمّل" : "احفظ") + "</button>" +
+        (here || (have && !full) ? '<i class="mx-obar" style="--got:' + Math.round(done / x.p.length * 100) + '%"></i>' : "") + "</div>"; }).join("") +
+      '<p class="mx-onote" role="status">' + (st.pages.size ? "على جهازك دلوقتي " + ard(st.pages.size) + " صفحة، " + offMb(st.bytes) + ". " : "") + "آخر ٤٠ صفحة تفتحها بتتحفظ لوحدها. المتصفح ممكن يمسح المحفوظ لو المساحة قلّت أو بعد غياب طويل، خصوصًا على آيفون لو الموقع مش مضاف للشاشة الرئيسية.</p>" +
+      (st.pages.size ? '<button type="button" class="chip mx-owipe" data-off="wipe">امسح كل المحفوظ</button>' : "");
+    /* while pages come in, only the numbers and the line change: a button is never replaced under the finger */
+    const next = document.createElement("div"); next.innerHTML = html; const sig = [...next.querySelectorAll("button")].map(b => b.dataset.off + (b.dataset.set || "") + b.disabled).join() + next.querySelectorAll("i").length;
+    if (box.dataset.sig === sig) { const now = box.querySelectorAll("small,i,.mx-onote"); next.querySelectorAll("small,i,.mx-onote").forEach((e, i) => { if (e.localName === "i") now[i].style.cssText = e.style.cssText; else if (now[i].textContent !== e.textContent) now[i].textContent = e.textContent; }); return; }
+    box.dataset.sig = sig;
+    const act = document.activeElement && box.contains(document.activeElement) ? document.activeElement.dataset.set : ""; box.innerHTML = html; if (act) { const f = box.querySelector('[data-set="' + act + '"]'); if (f) f.focus({ preventScroll: true }); }
+  }
   function moreSheet() {
     const canWake = "wakeLock" in navigator, r0 = M && M.pages[currentPage - 1], url = location.origin + (r0 ? "/mushaf/?surah=" + r0[0] + "&ayah=" + r0[1] : "/mushaf/?page=" + currentPage); /* row 130: by ayah, since the Madani pages are another edition */
     const ic = d => '<span class="mx-mi" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + d + "</svg></span>";
@@ -3358,6 +3408,7 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
       '<button type="button" class="mx-tile" data-more="share">' + ic('<path d="M12 3v13M7.5 7.5 12 3l4.5 4.5"/><path d="M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/>') + "<b>شارك الصفحة</b></button>" +
       '<button type="button" class="mx-tile" data-more="copy">' + ic('<path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/>') + "<b>انسخ الرابط</b></button></div>" +
       '<div class="mx-group">' +
+      row("offline", '<path d="M12 3v11M8 10.500l4 4 4-4"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>', "اقرأ من غير نت", "احفظ جزء أو سورة أو المصحف كله") +
       row("search", '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/>', "ابحث في القرآن", "عن آية أو كلمة") +
       row("exit", '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/>', "اخرج من ملء الشاشة", "") +
       "</div></div>", e => {
@@ -3367,7 +3418,8 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
         const sub = b.querySelector(".mx-mc small");
         if (wake) { wake.release().catch(() => {}); wake = null; b.setAttribute("aria-pressed", "false"); if (sub) sub.textContent = "متطفاش وانت بتقرا"; }
         else navigator.wakeLock.request("screen").then(l => { wake = l; l.addEventListener("release", () => { wake = null; }); b.setAttribute("aria-pressed", "true"); if (sub) sub.textContent = "هتفضل منوّرة وانت بتقرا"; }).catch(() => toast("المتصفح ده مش بيسمح بكده"));
-      } else if (k === "share") { if (navigator.share) navigator.share({ title: "مصحف المدينة · صفحة " + ard(currentPage), url }).catch(() => {}); else navigator.clipboard && navigator.clipboard.writeText(url).then(() => toast("اتنسخ رابط الصفحة")); }
+      } else if (k === "offline") offSheet();
+      else if (k === "share") { if (navigator.share) navigator.share({ title: "مصحف المدينة · صفحة " + ard(currentPage), url }).catch(() => {}); else navigator.clipboard && navigator.clipboard.writeText(url).then(() => toast("اتنسخ رابط الصفحة")); }
       else if (k === "copy") { navigator.clipboard && navigator.clipboard.writeText(url).then(() => toast("اتنسخ رابط الصفحة")); }
       else if (k === "search") { set(false); const i = document.querySelector("#v-quran input[type=search], .hub-search input"); if (i) { i.scrollIntoView({ block: "center" }); i.focus(); } }
       else if (k === "exit") set(false);
@@ -3532,6 +3584,7 @@ $("#readingNext").onclick = () => { if (+readingSelect.value < 114) { readingSel
 pageHost.onclick = e => {
   if (e.target.closest("#readingRetry")) { loadReading(); return; }
   if (e.target.closest("[data-page-retry]")) { renderMushaf(); return; }
+  { const b = e.target.closest("[data-page-near]"); if (b) { currentPage = +b.dataset.pageNear; renderMushaf(); return; } }
   const p = e.target.closest(".ayahPolygon"); if (p) showTafsir(+p.getAttribute("surah"), +p.getAttribute("ayah"), p);
 };
 pageHost.onkeydown = e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("ayahPolygon")) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent("click", {bubbles:true})); } };
