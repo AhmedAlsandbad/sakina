@@ -873,7 +873,7 @@ def part_days(pw, eng="chromium"):
 def part_eng(pw, eng="chromium"):
     """row 164: the English pages in the same pictures"""
     b = getattr(pw, eng).launch(); ok = _ok(eng)
-    P = ("/en/", "/en/quran/", "/en/ruqyah/", "/en/adhkar/", "/en/adhkar/morning/", "/en/adhkar/dua-for-anxiety/", "/en/prayer-times/", "/en/prayer-times/cairo/", "/en/tasbih/", "/en/reciters/", "/en/ramadan/", "/en/weekly-wird/", "/en/memorization-quiz/", "/en/radio/", "/en/surahs/al-kahf/", "/en/progress/")
+    P = ("/en/", "/en/quran/", "/en/ruqyah/", "/en/adhkar/", "/en/adhkar/morning/", "/en/adhkar/anxiety-sorrow/", "/en/prayer-times/", "/en/prayer-times/cairo/", "/en/tasbih/", "/en/reciters/", "/en/ramadan/", "/en/weekly-wird/", "/en/memorization-quiz/", "/en/radio/", "/en/surahs/al-kahf/", "/en/progress/")
     for w, h, th, m, pp in ((440, 774, "light", 690, P), (440, 774, "dark", 1200, P[:11]), (320, 568, "light", 690, P[1:8]), (1280, 900, "light", 690, P[:12])):
         for u in pp:
             n = u.strip("/").replace("/", "_"); t = f"eng {w} {th} {n}"
