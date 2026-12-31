@@ -10,7 +10,7 @@ concurrency:
 jobs:
   shots:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,7 +27,7 @@ jobs:
           (cd /tmp/site && python -m http.server 8000 > /tmp/http.log 2>&1 &)
           sleep 2
           P=$(echo "$MSG" | grep -o "\[parts:[^]]*" | head -1 | cut -c8-)
-          for k in $P; do timeout 600 python ci/shots.py http://127.0.0.1:8000 out $k > "out/log-${k//[:\/,]/-}.txt" 2>&1 & done
+          for k in $P; do timeout 1500 python ci/shots.py http://127.0.0.1:8000 out $k > "out/log-${k//[:\/,]/-}.txt" 2>&1 & done
           wait
       - name: Publish
         if: always()

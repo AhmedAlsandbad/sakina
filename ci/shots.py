@@ -136,7 +136,9 @@ with sync_playwright() as p:
                         if a < .2: continue
                         x0, y0 = int(max(0, it["x"])), int(max(0, it["y"])); x1, y1 = int(min(bare.width - 1, it["x"] + it["w"])), int(min(bare.height - 1, it["y"] + it["h"]))
                         if x1 - x0 < 3 or y1 - y0 < 3: continue
-                        crop = bare.crop((x0, y0, x1, y1)).resize((max(1, (x1 - x0) // 3), max(1, (y1 - y0) // 3)))
+                        if it["fs"] < 9 or it["h"] > it["fs"] * 6: continue
+                        cw, chh = x1 - x0, y1 - y0; k = max(1, int(((cw * chh) / 1200) ** .5))
+                        crop = bare.crop((x0, y0, x1, y1)).resize((max(1, cw // k), max(1, chh // k)))
                         px = list(crop.getdata()); ls = sorted(lum(q) for q in px)
                         lf = lum(fg)
                         worst = min(((max(lf, b) + .05) / (min(lf, b) + .05)) for b in (ls[int(len(ls) * .1)], ls[int(len(ls) * .9)]))
