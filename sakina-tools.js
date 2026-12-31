@@ -461,7 +461,7 @@
       box = html("section", "qs qs-top");
       box.id = "ayahSearch"; box.setAttribute("aria-label", "البحث في القرآن: سورة أو قارئ أو آية");
       box.innerHTML = '<div class="search">' + IC.search + '<input id="ayahQ" type="search" placeholder="ابحث عن سورة أو قارئ أو آية أو ذكر" autocomplete="off" enterkeyhint="search" aria-label="ابحث عن سورة أو قارئ أو آية أو ذكر أو مدينة" aria-describedby="ayahQStatus"></div><div class="qs-surahs" hidden></div>';
-      view.insertBefore(box, view.firstElementChild && view.firstElementChild.nextElementSibling);
+      var now = $("#qNow", view); view.insertBefore(box, now ? now.nextSibling : view.firstElementChild && view.firstElementChild.nextElementSibling);
       var hitsBox = html("section", "qs qs-hits");
       hitsBox.id = "ayahHits"; hitsBox.hidden = true; hitsBox.setAttribute("aria-label", "الآيات");
       hitsBox.innerHTML = '<div class="group-h">الآيات</div><p class="qs-status" id="ayahQStatus" aria-live="polite"></p><ol class="qs-list"></ol><button type="button" class="more qs-more" hidden>عرض المزيد</button>';
@@ -762,7 +762,7 @@
     var quranNames = null;
     quran().then(function (d) { quranNames = d.names; paint(); }).catch(function () {});
     function mount() {
-      var view = $("#v-quran"), entry = view && ($(".mushaf-entry", view) || $("#qOpenMushaf", view));
+      var view = $("#v-quran"), entry = view && ($(".mushaf-entry", view) || $("#ayahSearch", view) || $("#qNow", view) || $("#qOpenMushaf", view));
       if (!entry || $("#khatmaCard")) return;
       card = html("section", "st-card kh");
       card.id = "khatmaCard"; card.setAttribute("aria-label", "خطة الختمة والورد اليومي");
@@ -1371,7 +1371,7 @@
         ref.parentNode.insertBefore(chip, ref.nextSibling);
         chip.onclick = function () { var it = cur(); if (!it) return; if (jobs[it.url] || isSaved(it.url)) remove(it.url); else save(it); };
       }
-      var view = $("#v-quran"), after = view && ($("#khatmaCard", view) || $(".mushaf-entry", view) || $("#qOpenMushaf", view));
+      var view = $("#v-quran"), after = view && ($("#radMore", view) || $("#khatmaCard", view) || $(".mushaf-entry", view) || $("#qOpenMushaf", view)); /* what was saved is sound, so it lives in the listening side, after the radios */
       if (after && !$("#offlineCard")) {
         card = html("section", "st-card off"); card.id = "offlineCard"; card.setAttribute("aria-label", "التلاوات المحفوظة للاستماع بدون إنترنت");
         after.parentNode.insertBefore(card, after.nextSibling);

@@ -1366,8 +1366,9 @@ document.addEventListener("click", e => {
   const toStations = view === "radio" && link.getAttribute("href") === "/radio/" && !link.dataset.nav;
   if (!toStations) window.sakinaToStations = null; /* a tab tap cancels any pending stations scroll */
   const goStations = () => { const t = $("#stationsHeading"); if (!t) return; const top = t.getBoundingClientRect().top + scrollY - (($("header.top") || {}).offsetHeight || 64) - 8; window.scrollTo({ top: Math.max(0, top), behavior: scrollBehavior() }); };
-  if (location.hash === hash) { if (toStations) goStations(); else window.scrollTo(0, 0); return; }
+  if (location.hash === hash) { if (toStations) goStations(); else { if (view === "quran" && !$("#qReciter").hidden) $("#qBack").click(); window.scrollTo(0, 0); } return; }
   if (toStations) window.sakinaToStations = goStations;
+  if (view === "quran" && !$("#qReciter").hidden) closeReciter(); /* row 152 */
   location.hash = hash;
 });
 { const fixScroll = () => { if (location.hash === "#radio" && window.scrollY > 0 && window.scrollY < 160) requestAnimationFrame(() => window.scrollTo(0, 0)); };
@@ -1389,7 +1390,7 @@ window.addEventListener("popstate", e => {
    scripts/prerender_stations.py applies the same rule to the pre-rendered cards. */
 const stEmblem = n => (n.startsWith("ال") && n.length > 3 ? n.slice(2) : n).slice(0, 1);
 const stationItem = s => ({ kind: "live", key: "st:" + s.id, title: s.full, sub: s.note, eyebrow: "بث مباشر · " + s.tag, url: s.url, down: !!s.down });
-let RADIOS = [], radShown = 12;
+let RADIOS = [], radShown = 6;
 const INIT = {};
 INIT.radio = () => {
   $("#stations").innerHTML = STATIONS.map(s => `
@@ -1605,6 +1606,9 @@ function renderRadios() {
   let list = POOL.filter(r => (!radioFavOnly || isFavorite("radio", r.id)) && (cat === "all" || radioCategory(r.name) === cat) && matches(q, r.search || r.name));
   if (q) list.sort((a,b) => (tight(b.name).startsWith(qt)-tight(a.name).startsWith(qt)) || sortKey(a.name).localeCompare(sortKey(b.name),"ar"));
   else if ($("#radSort").value === "za") list.reverse();
+  else if (cat === "all" && !radioFavOnly) { /* row 143: the first cards are the ones most asked for, the adhkar by the hour; the rest stays in its order */
+    const hr = new Date().getHours(), first = ["ايات السكينه", hr >= 15 || hr < 3 ? "اذكار المساء" : "اذكار الصباح", "تلاوات خاشعه", "سوره الملك", "سوره البقره", "تراتيل قصيره"].map(norm), at = r => { const n = norm(r.name), i = first.findIndex(x => n.includes(x)); return i < 0 ? 99 : i; };
+    list = list.map((r, i) => [at(r), i, r]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]); }
   /* Favourites surface first in the plain list (stable: alphabetical inside
      each group), so a saved radio is one glance away without a filter tap. */
   const favFirst = !q && !radioFavOnly && list.some(r => isFavorite("radio", r.id));
@@ -2000,8 +2004,6 @@ function updateShelfVisibility() {
   /* Lighter first screen (Mo, Dec 21): only the great reciters show until
      «كل القرّاء» is pressed; search and favorites always show the full list. */
   const qp = $("#qPick"); qp.classList.toggle("q-searching", searching);
-  const allBtn = $("#allRecs");
-  if (allBtn) { allBtn.hidden = searching || qp.classList.contains("q-all"); $("#allRecsCount").textContent = RECITERS.length ? ard(RECITERS.length) + " قارئ" : ""; }
   SHELVES.forEach(s => { $(s.shelf).hidden = searching || !$(s.rail).children.length; });
   $("#picksShelf").hidden = searching || !$("#picksRail").children.length;
   if ($("#newShelf")) $("#newShelf").hidden = searching || !$("#newRail").children.length;
@@ -2203,7 +2205,6 @@ INIT.quran = async (retryCatalog = false) => {
     renderShelf(); renderSurahShelf(); renderRecs(); listifyRails();
     linksReady = false; ensureRecRadioLinks();
     if (retryCatalog) return; // Keep the current search instead of reopening a previous link.
-    const last = store.get("lastRec", null);
     if (deepLink.reciter && RECITERS.some(x => x.id === deepLink.reciter)) {
       openReciter(deepLink.reciter, deepLink.moshaf || undefined);
       const set = curMoshaf ? deepLink.surahs.filter(x => curMoshaf.list.includes(x)) : [];
@@ -2219,7 +2220,7 @@ INIT.quran = async (retryCatalog = false) => {
         it.seekAt = deepLink.t;
         cueDeepLink(it, queue, curMoshaf.list.indexOf(deepLink.surah));
       }
-    }
+    } else if (history.state && history.state.rec) history.replaceState(null, "", location.href); /* row 152: a reload opens on all the reciters, not on the last one seen; «استكمل الاستماع» leads back to it */
     /* Dec 31 (his ask «اقرا واستمع يفتح تلقائي علي كل القراء»): a fresh visit opens on the list of all reciters, not on
        the reciter left open last time; that reciter and the followed ones stay one tap away on the list's own shelves. */
   } catch (e) { $("#recList").innerHTML = `<div class="empty">تعذّر تحميل القرّاء. <button class="link-btn" id="recRetry">إعادة المحاولة</button></div>`; $("#recRetry").onclick = () => { inited.quran = false; INIT.quran(); }; }
@@ -2265,14 +2266,14 @@ function renderRecs() {
       || (flt === "clips" && r.moshaf.some(m => m.type === "تلاوات مختارة"))
       || (flt === "pioneers" && SHELVES[1].ids.includes(r.id))));
   $("#recCount").textContent = ard(list.length) + " قارئ";
-  /* shelf members live on their shelf in the default view (no visible
-     duplication in the rail or the list); search and favorites still
-     find them in the list */
-  if (!q && !recFavOnly && recFilter === "all") list = list.filter(r => !calmIds.has(r.id) && !shelfIds.has(r.id) && !picksIds.has(r.id));
+  /* row 152 (Dec 31, his ask): the section opens on all the reciters, so the list leaves no one out; it starts short, and
+     the radios stay near */
+  { const t = $("#recsHead .group-h"), on = recFavOnly ? null : $(`#recFilters [data-rec-filter="${recFilter}"]`); if (t) t.textContent = recFavOnly ? "القرّاء المفضلون" : recFilter === "all" || !on ? "كل القرّاء" : on.textContent.trim(); }
+  const cap = !q && !filtered && recShown === 25 ? 6 : recShown;
   let fam = [];
   if (q) list.sort((a, b) => (tight(b.name).startsWith(q.replace(/\s+/g, "")) - tight(a.name).startsWith(q.replace(/\s+/g, ""))) || ((a.fam < 0 ? 99 : a.fam) - (b.fam < 0 ? 99 : b.fam)));
   else { fam = list.filter(r => r.fam >= 0).sort((a, b) => a.fam - b.fam).slice(0, 12); const featured = new Set(fam.map(r => r.id)); list = list.filter(r => !featured.has(r.id)); }
-  const shown = list.slice(0, recShown);
+  const shown = list.slice(0, cap);
   const row = r => {
     const ms = r.moshaf;
     const types = [...new Set(ms.map(m => m.type).filter(Boolean))];
@@ -2302,7 +2303,7 @@ function renderRecs() {
   const clearBtn = `<button type="button" class="link-btn" data-rec-clear>مسح التصفية</button>`;
   $("#recList").innerHTML = (fam.length || shown.length || combo.length) ? html
     : !q && filtered ? `<div class="empty">${recFavOnly ? "مفيش قرّاء في المفضلة لسه" : "مفيش قرّاء في التصفية دي"}. ${clearBtn}</div>` : "";
-  $("#recMore").hidden = list.length <= recShown;
+  $("#recMore").hidden = list.length <= cap;
   noteSearchResults("reciters", q, fam.length + shown.length + combo.length);
 }
 /* row 24 (his audit): typing in the search while a reciter is open showed nothing, because the results go to the list
@@ -2310,8 +2311,8 @@ function renderRecs() {
 $("#recSearch").addEventListener("input", debounce(() => { recShown = 25; if (norm($("#recSearch").value) && !$("#qReciter").hidden) closeReciter(); renderRecs(); }, 150));
 $("#recSearch").addEventListener("input", debounce(e => { const q = e.target.value.trim(); if (q.length > 1) track("search", { area: "reciters" }); }, 1500));
 $("#recMore").onclick = () => { recShown += 60; renderRecs(); };
-$("#allRecs").onclick = () => { $("#qPick").classList.add("q-all"); $("#allRecs").setAttribute("aria-expanded", "true"); $("#allRecs").hidden = true; track("all_reciters_open", {});
-  const t = $("#pioneersShelf"); if (t && !t.hidden) t.scrollIntoView({ behavior: scrollBehavior(), block: "start" }); };
+/* the four doors of the listening side: each goes to its part of the page */
+$("#qGo").onclick = e => { const b = e.target.closest("[data-go]"); if (!b) return; const t = document.getElementById(b.dataset.go); if (!t) return; track("listen_jump", { to: b.dataset.go }); t.scrollIntoView({ behavior: scrollBehavior(), block: "start" }); };
 $("#recList").onclick = e => {
   if (e.target.closest("[data-rec-clear]")) {
     recFavOnly = false; recFilter = "all"; $("#recFavOnly").setAttribute("aria-pressed", "false");
@@ -2337,7 +2338,7 @@ $("#recList").onclick = e => {
 $("#calmRail").onclick = e => { const rr = e.target.closest("[data-rec-radio]"); if (rr) { playRadio(RADIOS.find(x => String(x.id) === rr.dataset.recRadio)); return; } const pb = e.target.closest("[data-play-rec]"); if (pb) { quickPlayReciter(+pb.dataset.playRec, "calm_shelf"); return; }
   const b = e.target.closest("[data-rec]"); if (!b) return;
   const r = RECITERS.find(x => x.id === +b.dataset.rec); if (r) track("reciter_select", { reciter: r.name, riwaya: "حفص عن عاصم", source: "calm_shelf" }); openReciter(+b.dataset.rec); };
-$("#recShelves").onclick = e => {
+$("#recShelves").onclick = $("#recShelves2").onclick = $("#continueCard").onclick = e => {
   if (e.target.closest(".continue-btn")) {
     const item = store.get("lastItem", null);
     if (item && P.cur && P.cur.key === item.key && P.want) { toggle(); return; }
@@ -2511,16 +2512,32 @@ INIT.ruqyah = () => {
   const rqLabel = v => v.h === "من السنة" ? "دعاء " + ard(++duaN) : v.h.replace(/^سورة /, "");
   const labels = RUQYAH_TEXT.map(rqLabel);
   $("#rReader").innerHTML = `<div class="rq-jump" role="group" aria-label="أقسام الرقية">${labels.map((l, i) => `<button type="button" class="chip" data-rq="${i}">${l}</button>`).join("")}</div>` +
-    RUQYAH_TEXT.map((v, i) => `<section class="part rq-part" id="rq-${i}"><h3 class="rq-head"><span class="rq-num">${ard(i + 1)}</span><span class="rq-t">${v.h === "من السنة" ? "من الأدعية النبوية" : v.h}</span>${/ثلاث/.test(v.s) ? "" : `<span class="rq-s">${v.s}</span>`}${/ثلاث/.test(v.s) ? '<span class="rq-x" aria-label="ثلاث مرات">×٣</span>' : ""}</h3><p class="q">${v.q}</p></section>`).join("");
+    RUQYAH_TEXT.map((v, i) => `<section class="part rq-part" id="rq-${i}"><h3 class="rq-head"><span class="rq-num">${ard(i + 1)}</span><span class="rq-t">${v.h === "من السنة" ? "من الأدعية النبوية" : v.h}</span>${/ثلاث/.test(v.s) ? '<span class="rq-x" aria-label="ثلاث مرات">×٣</span>' : ""}</h3><p class="q">${v.q}</p>${/ثلاث/.test(v.s) ? "" : `<div class="rq-src"><button type="button" class="dh-srcb" data-rsrc aria-expanded="false">المصدر</button><span hidden>${v.s}</span></div>`}</section>`).join("");
   $("#rReader .rq-jump").onclick = e => { const b = e.target.closest("[data-rq]"); if (b) $("#rq-" + b.dataset.rq).scrollIntoView({ behavior: scrollBehavior(), block: "start" }); };
-  renderRTracks(); rLine();
+  $$("#rReader [data-rsrc]").forEach(b => b.onclick = () => { const s = b.nextElementSibling; s.hidden = !s.hidden; b.setAttribute("aria-expanded", String(!s.hidden)); });
+  /* the chip of the part being read stays lit, and in view */
+  if ("IntersectionObserver" in window) { const bar = $("#rReader .rq-jump"), io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const n = e.target.id.slice(3); bar.querySelectorAll("button").forEach(c => { const on = c.dataset.rq === n; c.classList.toggle("here", on); if (on) { c.setAttribute("aria-current", "true"); const r = c.getBoundingClientRect(), w = bar.getBoundingClientRect(); bar.scrollBy({ left: r.left + r.width / 2 - w.left - w.width / 2, behavior: scrollBehavior() }); } else c.removeAttribute("aria-current"); }); }), { rootMargin: "-32% 0px -62% 0px" }); $$("#rReader .rq-part").forEach(x => io.observe(x)); }
+  renderRTracks(); rPicks(); rLine();
 };
+/* row 146: the reciters by their faces and the repeat at a touch; the two lists behind them stay the one record of the choice */
+const R_FACE = { husary: "mahmoud-khalil-al-husary", minshawi: "muhammad-siddiq-al-minshawi", basit: "abdulbasit-abdulsamad", afasy: "mishary-rashid-alafasy", maher: "maher-al-muaiqly" };
+function rPicks() {
+  const f = $("#rFaces"), t = $("#rReps");
+  if (!f.children.length) {
+    f.innerHTML = RUQYAH_RECITERS.map(r => `<button type="button" data-rf="${r.id}"><span class="r-face"><img src="/reciters/photos/${R_FACE[r.id]}.webp" alt="" loading="lazy" decoding="async" width="64" height="64"></span><b>${esc(r.name)}</b></button>`).join("");
+    t.innerHTML = [...$("#rTimes").options].map(o => `<button type="button" data-rt="${o.value}">${o.textContent}</button>`).join("");
+    const pick = (el, v) => { if (el.value === v) return; el.value = v; el.dispatchEvent(new Event("change", { bubbles: true })); rPicks(); };
+    f.onclick = e => { const b = e.target.closest("[data-rf]"); if (b) pick($("#rRec"), b.dataset.rf); }; t.onclick = e => { const b = e.target.closest("[data-rt]"); if (b) pick($("#rTimes"), b.dataset.rt); };
+  }
+  f.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.rf === rRec.id))); t.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.rt === $("#rTimes").value)));
+}
 function renderRTracks() {
   /* design review finding 28: the reciter's name once above the list, not on every row */
-  $("#rTracks").innerHTML = `<p class="r-who">بصوت ${esc(rRec.name)}</p>` + RUQYAH_SURAS.map((s, i) => (s.long && !$("#rBaqara").checked) ? "" : `
+  const thrice = $("#rTriple").checked;
+  $("#rTracks").innerHTML = RUQYAH_SURAS.map((s, i) => (s.long && !$("#rBaqara").checked) ? "" : `
     <button class="item" data-key="r:${s.n}" data-r="${i}">
       <span class="medal">${ard(i + 1)}</span>
-      <span class="t"><b>${s.name}</b>${s.long ? "<small>تلاوة طويلة</small>" : ""}</span>
+      <span class="t"><b>${s.name}</b>${s.long ? "<small>تلاوة طويلة</small>" : ""}</span>${s.triple && thrice ? '<span class="rq-x" aria-label="ثلاث مرات">×٣</span>' : ""}
       <span class="ic pi">${IC.play}</span></button>`).join("");
   paint(P.state);
 }
@@ -2565,7 +2582,7 @@ $("#rTracks").onclick = e => { const b = e.target.closest("[data-r]"); if (!b) r
   if (P.cur && P.cur.key === "r:" + s.n && !P.cur.ctx) { toggle(); return; } play(rItem(s)); };
 $("#rRec").onchange = e => { rRec = RUQYAH_RECITERS.find(r => r.id === e.target.value); track("ruqyah_reciter_select", { reciter: rRec.name }); store.set("rRec", rRec.id); renderRTracks(); rLine(); };
 $("#rTimes").onchange = e => { store.set("rTimes", +e.target.value); rLine(); };
-$("#rTriple").onchange = e => store.set("rTriple", e.target.checked);
+$("#rTriple").onchange = e => { store.set("rTriple", e.target.checked); renderRTracks(); };
 $("#rBaqara").onchange = e => { store.set("rBaqara", e.target.checked); renderRTracks(); };
 $$("#v-ruqyah .seg button").forEach(tb => tb.onclick = () => {
   $$("#v-ruqyah .seg button").forEach(x => { x.setAttribute("aria-selected", x === tb); $("#" + x.getAttribute("aria-controls")).hidden = x !== tb; });
@@ -2674,22 +2691,46 @@ function renderAdhkar() {
       <span class="dhikr-heading"><span>الذكر ${ard(index + 1)} من ${ard(items.length)}</span><span>${d.c === 1 ? "مرة واحدة" : d.c === 2 ? "مرتان" : ard(d.c) + (d.c >= 11 ? " مرة" : " مرات")}</span></span>
       ${d.title ? `<span class="ttl">${d.title}</span>` : ""}
       <p class="${d.q ? "q" : "q naskh"}">${keepAyahNum(txt)}</p>
-      <span class="dt"><span class="src">${d.q ? "القرآن الكريم · " + d.src : d.src}${d.c > 1 ? ` · ${ard(d.c)} ${d.c >= 11 ? "مرة" : "مرات"}` : ""}</span>
-      <span class="ring" style="--p:${n / d.c * 100}"><span>${n >= d.c ? CHECK_ICON : ard(d.c - n)}</span></span></span></button><button type="button" class="dh-fav" data-dfav="${d.id}" aria-pressed="${favs.includes(d.id)}" aria-label="حفظ الذكر في المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button><button type="button" class="dh-share" data-dshare="${d.id}" aria-label="مشاركة الذكر صورة"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>مشاركة</span></button></div>`;
+      <span class="dt"><span class="ring" style="--p:${n / d.c * 100}"><span>${n >= d.c ? CHECK_ICON : ard(d.c - n)}</span></span></span></button><div class="dh-acts"><button type="button" class="dh-fav" data-dfav="${d.id}" aria-pressed="${favs.includes(d.id)}" aria-label="حفظ الذكر في المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button><button type="button" class="dh-share" data-dshare="${d.id}" aria-label="مشاركة الذكر صورة"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>مشاركة</span></button><button type="button" class="dh-srcb" data-dsrc aria-expanded="false">المصدر</button></div><p class="dh-src" hidden>${d.q ? "القرآن الكريم · " + d.src : d.src}</p></div>`;
   }).join("");
-  adhProgress(st);
+  adhProgress(st); adhShow(Math.max(0, [...$$("#adhList .dhikr")].findIndex(x => !x.classList.contains("done"))), 0);
 }
+/* row 144: one dhikr at a time, as on the adhkar pages; «اعرضهم كلهم» brings the list back, and both remember the same choice */
+var adhFix = 0, adhAt = 0, adhAll = +store.get("dhikrAll", 0) === 1;
+function adhShow(i, dir) {
+  const list = $("#adhList"), cells = [...list.querySelectorAll(".dhikr-cell")], nav = $("#adhNav"); nav.hidden = cells.length < 2; if (!cells.length) { list.classList.remove("adh-one"); return; }
+  adhAt = Math.max(0, Math.min(i, cells.length - 1)); list.classList.toggle("adh-one", !adhAll); cells.forEach((c, k) => c.classList.toggle("now", k === adhAt)); adhProgress(store.get(adhKey(), {}));
+  $("#adhAt").textContent = adhAll ? "" : ard(adhAt + 1) + " من " + ard(cells.length); $("#adhAllBtn").textContent = adhAll ? "واحد واحد" : "اعرضهم كلهم"; nav.classList.toggle("is-all", adhAll);
+  nav.querySelector('[data-an="-1"]').disabled = adhAt < 1; nav.querySelector('[data-an="1"]').disabled = adhAt > cells.length - 2;
+  if (!dir || adhAll) return; const c = cells[adhAt], row = $("#v-adhkar .progress-row"), pin = row.classList.contains("is-stuck"), off = document.querySelector("header.top").offsetHeight + 68, y = c.getBoundingClientRect().top - (pin ? 0 : Math.max(0, row.offsetHeight - 48)); /* the counter's box folds once it is pinned */
+  if (y < off - 40 || y > innerHeight * .55) scrollTo({ top: Math.max(0, y + scrollY - off), behavior: scrollBehavior() }), clearTimeout(adhFix), adhFix = setTimeout(() => { const d = c.getBoundingClientRect().top - off; if (Math.abs(d) > 24 && adhAt === i && c.isConnected) scrollBy({ top: d, behavior: scrollBehavior() }); }, 620);
+  if (c.animate && !reducedMotion()) c.animate([{ transform: "translateX(" + -dir * 64 + "px)", opacity: .1 }, { transform: "none", opacity: 1 }], { duration: 320, easing: "cubic-bezier(.2,.8,.2,1)" });
+}
+$("#adhNav").onclick = e => { const b = e.target.closest("button"); if (!b) return; clearTimeout(adhMoveTimer);
+  if (b.dataset.an) { adhShow(adhAt + +b.dataset.an, +b.dataset.an); track("dhikr_step", { page_path: "/#adhkar" }); return; }
+  adhAll = !adhAll; store.set("dhikrAll", adhAll ? 1 : 0); adhShow(adhAt, 0); const c = $("#adhList .dhikr-cell.now"); if (c) c.scrollIntoView({ block: "center", behavior: "auto" }); };
+/* a sideways move of the finger turns to the next one, which comes from the left as in an Arabic book; up and down stays the page's */
+{ let s = null; const l = $("#adhList"); l.addEventListener("touchstart", e => { s = !adhAll && e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY, Date.now()] : null; }, { passive: true });
+  l.addEventListener("touchend", e => { if (!s) return; const t = e.changedTouches[0], x = t.clientX - s[0], y = t.clientY - s[1], quick = Math.abs(x) > 36 && Date.now() - s[2] < 260; s = null; if (Math.abs(x) < Math.abs(y) * 1.5 || !(Math.abs(x) > 70 || quick)) return;
+    e.preventDefault(); const d = x > 0 ? 1 : -1, n = $$("#adhList .dhikr-cell").length; if (adhAt + d < 0 || adhAt + d >= n) return; clearTimeout(adhMoveTimer); adhShow(adhAt + d, d); }, { passive: false }); }
+/* the duas (row 147): typing opens the groups that hold a match and hides the rest; emptying the field folds them again */
+(() => { const q = $("#duaFind"), gr = $("#duaGroups"); if (!q || !gr) return; const all = [...gr.querySelectorAll("details")];
+  q.addEventListener("input", debounce(() => { const v = norm(q.value); let n = 0; $("#duaFirst").hidden = !!v;
+    all.forEach(d => { if (v) d.removeAttribute("name"); let k = 0; d.querySelectorAll("a").forEach(a => { const hit = !v || norm(a.textContent).includes(v); a.hidden = !hit; if (hit) k++; });
+      d.hidden = !k; d.open = !!v && k > 0; n += k; }); if (!v) all.forEach(d => d.setAttribute("name", "dua"));
+    $("#duaNone").hidden = n > 0; if (v.length > 1) track("dua_search", {}); }, 160)); })();
 function adhProgress(st) {
   const items = adhItems(); let done = 0, total = 0, full = 0;
   items.forEach(d => { const n = Math.min(st[d.id] || 0, d.c); done += n; total += d.c; if (n >= d.c) full++; });
   $("#adhBar").style.transform = "scaleX(" + (total ? done / total : 0) + ")";
   /* design review finding 3: an empty counter says so in words, since the Arabic zero reads as a dot */
   $("#adhProg").textContent = full ? `${ard(full)} من ${ard(items.length)}` : `لسه ما بدأتش · ${ard(items.length)} ذكر`;
-  $("#adhResume").hidden = done === 0 || full === items.length;
+  $("#adhResume").hidden = done === 0 || full === items.length || (!adhAll && $("#adhList .dhikr-cell.now .dhikr:not(.done)") != null); $("#adhReset").hidden = done === 0;
 }
 $("#adhResume").onclick = () => {
   const next = $("#adhList .dhikr:not(.done)");
   if (!next) return;
+  if (!adhAll) { adhShow([...$$("#adhList .dhikr")].indexOf(next), 1); next.focus({ preventScroll: true }); return; }
   next.scrollIntoView({ block: "start", behavior: "instant" });
   next.focus({ preventScroll: true });
 };
@@ -2731,6 +2772,7 @@ $("#adhList").onclick = e => {
     setAdhFav(fv.dataset.dfav, i < 0); track("adhkar_fav_toggle", { on: i < 0 });
     if (adhFavOnly) renderAdhkar(); else fv.setAttribute("aria-pressed", i < 0);
     return; }
+  const sb = e.target.closest("[data-dsrc]"); if (sb) { const p = sb.closest(".dhikr-cell").querySelector(".dh-src"); p.hidden = !p.hidden; sb.setAttribute("aria-expanded", String(!p.hidden)); return; }
   const sh = e.target.closest("[data-dshare]"); if (sh) { shareDhikr(sh.dataset.dshare); return; }
   const b = e.target.closest("[data-dh]"); if (!b) return;
   const d = adhItems().find(x => x.id === b.dataset.dh), st = store.get(adhKey(), {});
@@ -2753,7 +2795,7 @@ $("#adhList").onclick = e => {
     if (nextEl) {
       const cancel = () => clearTimeout(adhMoveTimer);
       ["wheel", "touchstart"].forEach(ev => addEventListener(ev, cancel, { once: true, passive: true }));
-      adhMoveTimer = setTimeout(() => nextEl.scrollIntoView({ behavior: scrollBehavior(), block: "center" }), 280);
+      adhMoveTimer = setTimeout(() => adhAll ? nextEl.scrollIntoView({ behavior: scrollBehavior(), block: "center" }) : adhShow(cards.indexOf(nextEl), 1), adhAll ? 280 : 700);
     } else if (!undone.length) { toast("أتممت " + adhLabels[period] + "، تقبّل الله"); track("adhkar_complete", { period: adhLabels[period] }); }
     else if (adhFavOnly && !cards.some(x => !x.classList.contains("done"))) { toast("أتممت أذكارك المفضلة، تقبّل الله"); track("adhkar_fav_complete", { period: adhLabels[period] }); }
     else toast("باقي " + ard(undone.length) + " من " + adhLabels[period] + " لم تكتمل");
@@ -2814,7 +2856,7 @@ const pageHost = $("#readingVerses");
 const sourceBase = "https://cdn.quran.ws/svg/pages/v1.1.1/hafs-kfqc/";
 const wideReader = matchMedia("(min-width: 1000px)");
 /* Dec 26 (his note «ليه مقاطع مختارة في صفحة القراءة»): the clips are audio, so they live with «استماع للقرّاء». */
-(() => { const hc = document.getElementById("hubClips"), shelves = document.getElementById("recShelves"); if (hc && shelves && shelves.parentNode && !shelves.parentNode.contains(hc)) shelves.parentNode.insertBefore(hc, shelves.nextSibling); })();
+(() => { const hc = document.getElementById("hubClips"), shelves = document.getElementById("recShelves2"); if (hc && shelves && shelves.parentNode && !shelves.parentNode.contains(hc)) shelves.parentNode.insertBefore(hc, shelves.nextSibling); })();
 /* the home button «تلاوة قصيرة» opens the listening tab at the clips */
 if (new URLSearchParams(location.search).get("clips") === "1") setTimeout(() => { const q = document.getElementById("qListen"); if (q) q.click(); const hc = document.getElementById("hubClips"); if (hc) hc.scrollIntoView({ block: "start" }); try { history.replaceState(null, "", "/#quran"); } catch (e) {} }, 700);
 $("#qListen").onclick = () => { store.set("quranMode", "listen"); track("quran_mode_select", { mode: "listen" }); $("#qAudio").hidden = false; $("#qReading").hidden = true; $("#qListen").setAttribute("aria-pressed", "true"); $("#qRead").setAttribute("aria-pressed", "false"); };
@@ -3128,7 +3170,7 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
    it; the surah row is one compact line with equal previous/next and a clear full-screen button. Nothing removed. */
 (() => {
   const v = $("#v-quran"), qr = $("#qReading"), qa = $("#qAudio"); if (!v || !qr) return;
-  const hc = $("#hubClips"), shelves = $("#recShelves");
+  const hc = $("#hubClips"), shelves = $("#recShelves2");
   if (hc && shelves && shelves.parentNode) shelves.parentNode.insertBefore(hc, shelves.nextSibling);
   [["#readingPrev", "›", "السورة السابقة"], ["#readingNext", "‹", "السورة التالية"]].forEach(([id, g, t]) => { const b = $(id); if (b) { b.setAttribute("aria-label", t); b.innerHTML = '<span aria-hidden="true">' + g + '</span><span class="rc-t">' + t.replace("السورة ", "") + "</span>"; } });
   const marks = new Map();
@@ -4383,7 +4425,7 @@ window.sakinaApp = {
 { let toolsOn = false;
   const loadTools = () => { if (toolsOn) return; toolsOn = true;
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=2c116ef8"; document.head.appendChild(l);
-    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=c64f9562"; t.async = true; document.head.appendChild(t); };
+    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=b46f466f"; t.async = true; document.head.appendChild(t); };
   const onHome = !location.hash || location.hash === "#radio";
   if (!onHome) loadTools();
   else { (window.requestIdleCallback || (f => setTimeout(f, 2500)))(loadTools, { timeout: 4000 });
@@ -4392,11 +4434,11 @@ window.sakinaApp = {
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
 if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=48f1e729"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
-{ const m = document.createElement("script"); m.src = "/motion.js?v=ab87a9fd"; m.async = true; document.head.appendChild(m); }
+{ const m = document.createElement("script"); m.src = "/motion.js?v=4eaa03a0"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */
 { const m = document.createElement("script"); m.src = "/home-polish.js?v=99a39de1"; m.async = true; document.head.appendChild(m); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
-{ const s = document.createElement("script"); s.src = "/season.js?v=18f25652"; s.async = true; document.head.appendChild(s); }
+{ const s = document.createElement("script"); s.src = "/season.js?v=b4a01f15"; s.async = true; document.head.appendChild(s); }
 
 /* boot */
 /* Don't force "#radio" into a clean URL: radio is the default view, so a
