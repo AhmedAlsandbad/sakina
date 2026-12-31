@@ -632,8 +632,8 @@
 "h": "8537e5f7e0860266"
 },
 "en/reciters": {
-"d": "2026-12-30",
-"h": "34b35231e2e7c0dd"
+"d": "2026-12-31",
+"h": "7fe6c76620a6b41b"
 },
 "en/reciters/abdulbari-al-thubaiti": {
 "d": "2026-12-27",
@@ -754,6 +754,10 @@
 "en/reciters/abdullah-khayyat/ya-sin": {
 "d": "2026-12-27",
 "h": "f64e994f69eadb1a"
+},
+"en/reciters/abdulmunim-abdulmubdi": {
+"d": "2026-12-31",
+"h": "caa6a3a5bec7c398"
 },
 "en/reciters/abdulrahman-al-sudais": {
 "d": "2026-12-27",
@@ -907,6 +911,10 @@
 "d": "2026-12-27",
 "h": "b9aacf97ef351102"
 },
+"en/reciters/ahmed-kasab": {
+"d": "2026-12-31",
+"h": "4c3b347cc37c4c49"
+},
 "en/reciters/al-shahat-muhammad-anwar": {
 "d": "2026-12-27",
 "h": "157b54b89388ec51"
@@ -987,6 +995,14 @@
 "d": "2026-12-27",
 "h": "2a7694e7d8ceb086"
 },
+"en/reciters/asim-abdulaleem": {
+"d": "2026-12-31",
+"h": "f2695a448811ad40"
+},
+"en/reciters/aziz-alili": {
+"d": "2026-12-31",
+"h": "4dd227bcc00f5945"
+},
 "en/reciters/bandar-balila": {
 "d": "2026-12-27",
 "h": "66a92b050e8a85d5"
@@ -1046,6 +1062,10 @@
 "en/reciters/hajjaj-al-hindawi/ya-sin": {
 "d": "2026-12-27",
 "h": "c69dcfd837636232"
+},
+"en/reciters/hamad-sinan": {
+"d": "2026-12-31",
+"h": "59a1435154255e1e"
 },
 "en/reciters/hazza-al-balushi": {
 "d": "2026-12-27",
@@ -1439,6 +1459,10 @@
 "d": "2026-12-27",
 "h": "98433d31e9d0a441"
 },
+"en/reciters/muhammad-patel": {
+"d": "2026-12-31",
+"h": "4a830c54655827a7"
+},
 "en/reciters/muhammad-refaat": {
 "d": "2026-12-27",
 "h": "c33d1accf229df39"
@@ -1579,6 +1603,10 @@
 "d": "2026-12-27",
 "h": "4d369afc769924b9"
 },
+"en/reciters/sadaqat-ali": {
+"d": "2026-12-31",
+"h": "c0cabcc724fa42ee"
+},
 "en/reciters/salah-al-budair": {
 "d": "2026-12-30",
 "h": "70d6e6dbd410bf9e"
@@ -1704,8 +1732,8 @@
 "h": "d90ed9b35c6768a2"
 },
 "en/sitemap": {
-"d": "2026-12-30",
-"h": "d86d7a4a455e3288"
+"d": "2026-12-31",
+"h": "408ec98e834b6db9"
 },
 "en/sources": {
 "d": "2026-12-30",
@@ -2404,8 +2432,8 @@
 "h": "ff72b6c28dff2fd4"
 },
 "reciters": {
-"d": "2026-12-30",
-"h": "4f46efe1412e8d3c"
+"d": "2026-12-31",
+"h": "905c928ac37884bb"
 },
 "reciters/abdulbari-al-thubaiti": {
 "d": "2026-12-27",
@@ -2526,6 +2554,10 @@
 "reciters/abdullah-khayyat/ya-sin": {
 "d": "2026-12-27",
 "h": "c5b0b62eb59a11c3"
+},
+"reciters/abdulmunim-abdulmubdi": {
+"d": "2026-12-31",
+"h": "b8ae5facc5b9ecad"
 },
 "reciters/abdulrahman-al-sudais": {
 "d": "2026-12-27",
@@ -2679,6 +2711,10 @@
 "d": "2026-12-27",
 "h": "9cc19e1fe09e24b2"
 },
+"reciters/ahmed-kasab": {
+"d": "2026-12-31",
+"h": "1aa8391b5be886ba"
+},
 "reciters/al-shahat-muhammad-anwar": {
 "d": "2026-12-27",
 "h": "97e4ebc57189e9a5"
@@ -2759,6 +2795,14 @@
 "d": "2026-12-27",
 "h": "d6c616b9f3a1fc81"
 },
+"reciters/asim-abdulaleem": {
+"d": "2026-12-31",
+"h": "40f360dbcc81a91e"
+},
+"reciters/aziz-alili": {
+"d": "2026-12-31",
+"h": "07bad157bd059f18"
+},
 "reciters/bandar-balila": {
 "d": "2026-12-27",
 "h": "d25a420bf08dc01f"
@@ -2818,6 +2862,10 @@
 "reciters/hajjaj-al-hindawi/ya-sin": {
 "d": "2026-12-27",
 "h": "240c9f77c50cd751"
+},
+"reciters/hamad-sinan": {
+"d": "2026-12-31",
+"h": "9e0c2f8cbf41f989"
 },
 "reciters/hazza-al-balushi": {
 "d": "2026-12-27",
@@ -3211,6 +3259,10 @@
 "d": "2026-12-27",
 "h": "eb7140f6b216f4b2"
 },
+"reciters/muhammad-patel": {
+"d": "2026-12-31",
+"h": "9d46f35911fe568e"
+},
 "reciters/muhammad-refaat": {
 "d": "2026-12-27",
 "h": "f1449d40ad2b02d4"
@@ -3350,6 +3402,10 @@
 "reciters/saad-al-ghamdi/ya-sin": {
 "d": "2026-12-27",
 "h": "6382c6d5192a062e"
+},
+"reciters/sadaqat-ali": {
+"d": "2026-12-31",
+"h": "0e2917a71ff4a997"
 },
 "reciters/salah-al-budair": {
 "d": "2026-12-30",
