@@ -17,7 +17,9 @@
     return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .replace(/[\u064b-\u065f\u0670\u0640]/g, "").replace(/[إأآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي")
       .replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); })
-      .replace(/['’`ʿʾ\-.,:()]/g, "").replace(/\s+/g, " ").trim();
+      .replace(/['’`ʿʾ\-.,:()]/g, "").replace(/\s+/g, " ").trim()
+      /* CX audit Dec 31 (07): English spellings of one Arabic word meet (Yaseen/Ya-Sin, Azkar/Adhkar, Surah/Sura) */
+      .replace(/dh/g, "z").replace(/ee|ii/g, "i").replace(/oo|ou/g, "u").replace(/aa/g, "a").replace(/([a-z]{3})h\b/g, "$1");
   }
   function tight(s) { return fold(s).replace(/\s+/g, "").replace(/^(al|an|ar|as|at|ad|adh|az|ash)(?=[a-z]{3})/, ""); }
   function load() {
@@ -35,8 +37,20 @@
     q.split(" ").forEach(function (w) { if (w && x._f.indexOf(w) > -1) s += 10; else s -= 100; });
     return s;
   }
+  /* CX audit Dec 31 (08): a verse reference like 2:255 or 2 255 opens that verse on its surah page */
+  function ref(q) {
+    var m = /^\s*(\d{1,3})\s*[:.\s]\s*(\d{1,3})\s*$/.exec(String(q).replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }));
+    if (!m) return null;
+    var n = +m[1], a = +m[2], x = null;
+    data.forEach(function (y) { if (y.k === "s" && y.n === n) x = y; });
+    if (!x) return null;
+    if (a < 1 || a > x.v) return { bad: x };
+    return { k: "s", n: n, t: x.t + ", verse " + a, m: x.m, a: x.a, v: x.v, u: x.u + "#ayah-" + a, ref: 1 };
+  }
   function find(q) {
-    var f = fold(q), qt = tight(q), g = { s: [], r: [], o: [] };
+    var f = fold(q), qt = tight(q), g = { s: [], r: [], o: [] }, r = ref(q);
+    if (r && !r.bad) { g.s.push(r); return g; }
+    if (r && r.bad) { g.bad = r.bad; return g; }
     if (!f) return g;
     data.forEach(function (x) { var s = score(x, f, qt); if (s > 0) (x.k === "s" ? g.s : x.k === "r" ? g.r : g.o).push([s, x]); });
     function top(a, n) { return a.sort(function (a, b) { return b[0] - a[0] || (a[1].n || 0) - (b[1].n || 0); }).slice(0, n).map(function (p) { return p[1]; }); }
@@ -44,7 +58,7 @@
   }
   function row(x) {
     var mark = x.k === "s" ? '<span class="ens-num">' + x.n + "</span>" : '<span class="ens-ic">' + (x.k === "r" ? MIC : x.k === "p" ? SUN : PAGE) + "</span>";
-    var sub = x.k === "s" ? esc(x.m) + " · " + x.v + " verses" : x.k === "r" ? "Reciter" : x.k === "p" ? "Prayer times" : x.k === "d" ? "Adhkar and duas" : "Sakina";
+    var sub = x.ref ? esc(x.m) + " · open this verse" : x.k === "s" ? esc(x.m) + " · " + x.v + " verses" : x.k === "r" ? "Reciter" : x.k === "p" ? "Prayer times" : x.k === "d" ? "Adhkar and duas" : "Sakina";
     var ar = x.a ? '<span class="ens-ar" lang="ar" dir="rtl">' + esc(x.a) + "</span>" : "";
     return '<li><a class="ens-row" href="' + esc(x.u) + '">' + mark + '<span class="ens-tx"><b>' + esc(x.t) + "</b><small>" + sub + "</small></span>" + ar + "</a></li>";
   }
@@ -58,7 +72,8 @@
       html += '<section class="ens-g"><h3>' + p[1] + '</h3><ol style="--i0:' + i + '">' + g[p[0]].map(function (x) { return row(x); }).join("") + "</ol></section>";
       i += g[p[0]].length;
     });
-    out.innerHTML = html || '<p class="ens-hint">Nothing found for “' + esc(q.trim()) + '”. Try a shorter word or a different spelling.</p>';
+    out.innerHTML = html || (g.bad ? '<p class="ens-hint">' + esc(g.bad.t) + " has " + g.bad.v + " verses. Try a verse number from 1 to " + g.bad.v + ".</p>"
+      : '<p class="ens-hint">Nothing found for “' + esc(q.trim()) + '”. Try a shorter word or a different spelling.</p>');
     /* rows rise in once per opening; while typing they just swap, so the list never flickers */
     out.classList.toggle("ens-still", !!shownOnce);
     if (html) { Array.prototype.forEach.call(out.querySelectorAll(".ens-row"), function (a, n) { a.style.setProperty("--d", Math.min(n, 8) * 45 + "ms"); }); shownOnce = true; }

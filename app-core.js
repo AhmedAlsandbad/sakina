@@ -2430,13 +2430,13 @@ function paintSaved() {
     b.classList.toggle("saved", saved); b.classList.toggle("saving", !!job);
     const ic = b.querySelector(".sv-ic");
     if (ic) ic.innerHTML = job ? `<span class="sv-pc">${job.total ? ard(Math.min(99, Math.floor(job.got * 100 / job.total))) + "٪" : "…"}</span>` : saved ? SV_DONE : SV_ICON;
-    if (saveMode) b.setAttribute("aria-label", (job ? "إلغاء حفظ " : saved ? "حذف من المحفوظة: " : "حفظ بدون نت: ") + it.title);
+    if (saveMode) b.setAttribute("aria-label", (job ? "إلغاء حفظ " : saved ? "تشغيل المحفوظة: " : "حفظ بدون نت: ") + it.title);
     else b.removeAttribute("aria-label");
   });
   const idx = store.get("offlineSaved", []);
   (Array.isArray(idx) ? idx : []).forEach(x => { if (x && x.moshaf === m.id) { n++; bytes += +x.size || 0; } });
   hint.hidden = !saveMode;
-  if (saveMode) hint.textContent = "اختر السورة وانتظر علامة ✓، ثم اخرج من وضع الحفظ لتشغيلها. الضغط على سورة محفوظة هنا يحذفها." +
+  if (saveMode) hint.textContent = "اختر السورة وانتظر علامة ✓. الضغط على سورة محفوظة يشغّلها، وحذفها من زر الحذف في «محفوظة للاستماع بدون نت»." +
     (n ? ` المحفوظ عند ${rec.name}: ${ard(n)} ${n === 1 ? "سورة" : n === 2 ? "سورتين" : n <= 10 ? "سور" : "سورة"} · ${ard(Math.max(1, Math.round(bytes / 1048576)))} م.ب` : "");
 }
 // A failed HEAD request does not tell us whether a particular surah can be downloaded.
@@ -2489,7 +2489,10 @@ P.onTrack = it => { if (it.moshaf) { store.set("lastQ:" + it.moshaf, it.n); stor
 $("#suraList").onclick = e => { const b = e.target.closest("[data-sura]"); if (!b) return;
   const t = offTools();
   if (saveMode && t) { const it = suraItem(curMoshaf, curRec, +b.dataset.sura);
-    if (t.offlineSaved(it.url) || (t.offlineJob && t.offlineJob(it.url))) t.offlineRemove(it.url); else t.offlineSave(it);
+    /* CX audit Dec 31 (13): a saved surah tapped in save mode plays, so checking that it saved never deletes it.
+       Deleting stays on the bin button in «محفوظة للاستماع بدون نت»; a tap during the download still cancels it. */
+    if (t.offlineSaved(it.url)) { playSura(+b.dataset.sura); return; }
+    if (t.offlineJob && t.offlineJob(it.url)) t.offlineRemove(it.url); else t.offlineSave(it);
     setTimeout(paintSaved, 50); return; }
   playSura(+b.dataset.sura); };
 $("#playFrom1").onclick = () => playSura(curMoshaf.list[0]);
@@ -4424,14 +4427,14 @@ window.sakinaApp = {
 { let toolsOn = false;
   const loadTools = () => { if (toolsOn) return; toolsOn = true;
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=2c116ef8"; document.head.appendChild(l);
-    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=9a1cb745"; t.async = true; document.head.appendChild(t); };
+    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=6c92ba69"; t.async = true; document.head.appendChild(t); };
   const onHome = !location.hash || location.hash === "#radio";
   if (!onHome) loadTools();
   else { (window.requestIdleCallback || (f => setTimeout(f, 2500)))(loadTools, { timeout: 4000 });
     addEventListener("hashchange", loadTools, { once: true });
     ["pointerdown", "keydown"].forEach(ev => addEventListener(ev, loadTools, { once: true, passive: true })); } }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=1e8d18c8"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=79875cc1"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=4eaa03a0"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */
