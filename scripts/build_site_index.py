@@ -33,6 +33,14 @@ for d in sorted((ROOT / "prayer-times").iterdir()):
     if d.is_dir() and f.exists():
         t = h1(f).replace("اليوم ", "").strip()
         if t: out.append({"t": t, "u": "/prayer-times/%s/" % d.name, "k": "مواقيت", "w": "صلاه اذان"})
+# CX audit Dec 31 (09): the reciters that have their own page, so home search still finds them when the
+# full reciters list (fetched from the audio source) cannot load. Shown only in that case, under «القرّاء».
+for d in sorted((ROOT / "reciters").iterdir()):
+    f = d / "index.html"
+    if d.is_dir() and f.exists():
+        m = re.search(r"<title>([^<|]+)", f.read_text(encoding="utf-8"))
+        t = m.group(1).strip() if m else ""
+        if t: out.append({"t": t, "u": "/reciters/%s/" % d.name, "k": "قارئ", "w": ""})
 FIXED = [
     ("الأذكار اليومية", "/adhkar/", "ذكر", "اذكار ادعيه دعاء adhkar azkar athkar"),
     ("الرقية الشرعية", "/ruqyah/", "رقية", "رقيه شرعيه عين حسد سحر ruqyah roqya ruqya"),
