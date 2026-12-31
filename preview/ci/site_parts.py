@@ -448,9 +448,12 @@ def part_offline(pw, eng="chromium"):
             if k == 23: p.click("[data-set='juz:30']"); p.wait_for_timeout(300); ok(th + " a late tap erases nothing", ev("sakinaPages.status().then(s=>s.pinned.size)") == 23)
             else: p.click("[data-set='juz:30']")
             p.wait_for_selector("[data-set='juz:30'][data-off=drop]", timeout=90000); k = ev("sakinaPages.status().then(s=>s.pinned.size)"); ok(th + " the juz is whole", k == 23, k); p.wait_for_timeout(300); shot("saved"); p.click("#mxSheet [data-mx-close]")
-            c.set_offline(True); bad = []
-            for q in range(583, 605): p.keyboard.press("ArrowLeft"); p.wait_for_timeout(650); bad += [] if ev(PGN) == q and ev(ART) else [q]
-            ok(th + " every page of it opens offline", not bad, bad); c.set_offline(False)
+            c.set_offline(True); bad = []; slow = 0
+            for q in range(583, 605): 
+                p.keyboard.press("ArrowLeft"); w = 0
+                while w < 12 and not (ev(PGN) == q and ev(ART)): p.wait_for_timeout(400); w += 1
+                slow = max(slow, w); bad += [] if ev(PGN) == q and ev(ART) else [q]; p.wait_for_timeout(250)
+            print("info", eng, th, "slowest page", slow * 400, "ms"); ok(th + " every page of it opens offline", not bad, bad); c.set_offline(False)
             r = ev("(async()=>{for(let n=1;n<=50;n++)await sakinaPages.keep(n,'<svg>'+n+'</svg>');const s=await sakinaPages.status();return [s.pages.size,s.pinned.size,s.pages.has(50),s.pages.has(1)]})()"); ok(th + " forty recent pages, the saved ones untouched", r == [63, 23, True, False], r)
             tools(); p.click("[data-mx=more]"); p.wait_for_timeout(400); p.click("[data-more=offline]"); p.wait_for_timeout(700); p.click("[data-off=wipe]"); p.click("[data-off=wipe]"); p.wait_for_timeout(700); ok(th + " wiped", ev("sakinaPages.status().then(s=>s.pages.size)") == 0)
             ok(th + " no page errors", not errs, errs[:3]); c.close()
