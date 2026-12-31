@@ -1355,8 +1355,17 @@
   else if (sm) ctx.push((EN ? "Surah: " : "السورة: ") + sm[1]);
   if (stm) ctx.push((EN ? "Station: " : "الإذاعة: ") + stm[1]);
   if (am) ctx.push((EN ? "Ayah: " : "الآية: ") + am[1]);
-  var msg = (EN ? "Note about Sakina Quran\nPage: " : "ملاحظة على سكينة قرآن\nالصفحة: ") + url +
-    (ctx.length ? "\n" + ctx.join("\n") : "") + (EN ? "\nWhat is wrong: " : "\nالخطأ: ");
+  /* row 35 (Dec 31): what kind of note it is, so it reaches the right fix faster; picked from the page when it can be */
+  var TYPES = EN ? ["Quran text or ayah", "Recitation missing or not playing", "Radio station", "Prayer times", "Technical problem", "Suggestion"]
+                 : ["نص أو آية", "تلاوة ناقصة أو لا تعمل", "بث إذاعة", "مواقيت الصلاة", "مشكلة تقنية", "اقتراح"];
+  var kind = rm ? 1 : stm ? 2 : /^\/(en\/)?prayer-times\//.test(page) ? 3 : (pm || sm || am) ? 0 : -1;
+  var msg = "";
+  var build = function () {
+    msg = (EN ? "Note about Sakina Quran\nPage: " : "ملاحظة على سكينة قرآن\nالصفحة: ") + url +
+      (kind >= 0 ? (EN ? "\nType: " : "\nنوع الملاحظة: ") + TYPES[kind] : "") +
+      (ctx.length ? "\n" + ctx.join("\n") : "") + (EN ? "\nWhat is wrong: " : "\nالخطأ: ");
+  };
+  build();
   var box = document.createElement("div"); box.className = "report-box"; box.setAttribute("role", "region");
   box.setAttribute("aria-label", EN ? "Your report" : "بلاغك");
   var t = document.createElement("p"); t.textContent = EN ? "Copy this text, add what you noticed, and send it through any account below." : "انسخ هذا النص وأضف ما لاحظته، ثم أرسله عبر أي حساب من الحسابات بالأسفل.";
@@ -1364,6 +1373,13 @@
   var b = document.createElement("button"); b.type = "button"; b.className = "report-copy"; b.textContent = EN ? "Copy the report" : "نسخ نص البلاغ";
   b.onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(msg) : Promise.reject()).then(function () { b.textContent = EN ? "Copied" : "تم النسخ"; }, function () {
     var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }); };
-  box.appendChild(t); box.appendChild(pre); box.appendChild(b);
+  var types = document.createElement("p"); types.className = "report-types"; types.setAttribute("role", "group"); types.setAttribute("aria-label", EN ? "Type of note" : "نوع الملاحظة");
+  TYPES.forEach(function (name, i) {
+    var c = document.createElement("button"); c.type = "button"; c.className = "chip"; c.textContent = name; c.setAttribute("aria-pressed", String(i === kind));
+    c.onclick = function () { kind = i; build(); pre.textContent = msg; b.textContent = EN ? "Copy the report" : "نسخ نص البلاغ";
+      Array.prototype.forEach.call(types.children, function (x, j) { x.setAttribute("aria-pressed", String(j === i)); }); };
+    types.appendChild(c); types.appendChild(document.createTextNode(" "));
+  });
+  box.appendChild(t); box.appendChild(types); box.appendChild(pre); box.appendChild(b);
   main.parentNode.insertBefore(box, main.nextSibling);
 })();
