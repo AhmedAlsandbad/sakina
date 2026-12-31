@@ -413,7 +413,11 @@
       /* row 29 (his audit): «يس» matched «باريس»; a typed word now has to start a word of the title or keywords */
       return SITE.filter(function (e) { var tk = e.tk || (e.tk = e.n.split(" ")); return words.every(function (w) { return tk.some(function (t) { return t.indexOf(w) === 0; }); }); }).slice(0, 5);
     }
-    var normName = function (t) { return String(t || "").replace(/[\u064B-\u065F\u0670\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/^سوره\s+/, "").replace(/\s+/g, " ").trim(); };
+    /* Dec 31 brand audit: common misspellings people type (قرءان، سكنية، Koran, Azkar,
+       Roqya) fold to the canonical word, so internal search finds the right page.
+       Titles stay correctly spelled; only the query/index keys are folded. */
+    var SPELL = { "قرءان": "قران", "قراءن": "قران", "سكنيه": "سكينه", "koran": "quran", "quraan": "quran", "azkar": "adhkar", "athkar": "adhkar", "roqya": "ruqyah", "ruqya": "ruqyah", "sakinah": "sakina" };
+    var normName = function (t) { return String(t || "").toLowerCase().replace(/['\u2019]/g, "").replace(/[\u064B-\u065F\u0670\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/^سوره\s+/, "").replace(/\s+/g, " ").trim().split(" ").map(function (w) { return SPELL[w] || w; }).join(" "); };
     function live() {
       var q = input.value.trim(), view = $("#v-quran");
       view.classList.toggle("q-searching", !!q);
@@ -1096,7 +1100,7 @@
     function loadCard() {
       if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
       return new Promise(function (res, rej) {
-        var sc = document.createElement("script"); sc.src = "/verse-card.js?v=a1940818"; sc.async = true;
+        var sc = document.createElement("script"); sc.src = "/verse-card.js?v=fb911774"; sc.async = true;
         sc.onload = function () { window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card")); }; sc.onerror = rej;
         document.head.appendChild(sc);
       });

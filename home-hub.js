@@ -370,10 +370,13 @@
       air.dataset.state = state;
       air.querySelector(".oa-state").textContent = { live: "على الهواء الآن", loading: "جارٍ الاتصال…", error: "انقطع البث", paused: "متوقفة مؤقتًا", idle: cued ? "جاهزة للتشغيل" : "المحطة المختارة" }[state];
       oc.hidden = !txt || state !== "live";
-      air.querySelector(".oa-sub").textContent = { live: "تسمعها الآن بثًا مباشرًا", loading: "بنوصّل بالبث، لحظات", error: "تعذّر الوصول للبث، جرّب تاني", paused: "اضغط «كمّل» علشان ترجع للبث", idle: "اضغط «استمع» علشان تشغّلها" }[state];
+      /* Dec 31 review: while this card is on screen the mini player steps aside (row 70), so the slow-start lines of
+         row 68 («بيتحمّل» at 8 s, «جرّب إذاعة تانية» at 15 s) are said here too; before they only reached the hidden bar */
+      var slow = state === "loading" ? +(document.documentElement.dataset.slow || 0) : 0;
+      air.querySelector(".oa-sub").textContent = slow >= 3 ? "التحميل بطيء. لسه بنحاول، أو جرّب إذاعة تانية" : slow >= 2 ? "البث بيتحمّل، لحظات…" : { live: "تسمعها الآن بثًا مباشرًا", loading: "بنوصّل بالبث، لحظات", error: "تعذّر الوصول للبث، جرّب تاني", paused: "اضغط «كمّل» علشان ترجع للبث", idle: "اضغط «استمع» علشان تشغّلها" }[state];
       var pg = nowProg(stOf(card));
       air.classList.toggle("has-prog", !!pg);
-      if (pg) {
+      if (pg && slow < 2) {
         air.querySelector(".oa-title").textContent = pg.t;
         var sub = air.querySelector(".oa-sub"), till = document.createElement("span");
         till.className = "oa-till"; till.textContent = "حتى " + hm(pg.e);
@@ -522,6 +525,20 @@
     addEventListener("resize", ask, { passive: true });
     new MutationObserver(ask).observe(row, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "aria-pressed", "hidden"], characterData: true });
     app.onChange(ask);
+    new MutationObserver(ask).observe(document.documentElement, { attributes: true, attributeFilter: ["data-slow"] });
+    /* Dec 31 review: the dial and the «على الهواء» picture follow the station that plays. A station started from the
+       arrows, a card, the lock screen or a link used to leave the needle on the old one (it read «القاهرة» while
+       Riyadh played). Only when the playing station changes, never while the dial is held, and nothing is started. */
+    var followed = "";
+    function follow() {
+      var on = playing(); if (!on) { followed = ""; return; } if (on === followed || drag) return;
+      if (!row.getClientRects().length) return; /* radio tab hidden: tried again when it shows */
+      followed = on; if (stOf(focusCard) === on) return;
+      var c = row.querySelector('[data-st="' + on + '"]'); while (c && c.parentElement !== row) c = c.parentElement;
+      if (c) settle(c, true);
+    }
+    app.onChange(follow);
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { if (es[0].isIntersecting) follow(); }).observe(row);
     document.addEventListener("sakina:sleepchange", ask);
     var sbtn = document.getElementById("sleepBtn"); if (sbtn) new MutationObserver(ask).observe(sbtn, { attributes: true, attributeFilter: ["class"] });
     mark();

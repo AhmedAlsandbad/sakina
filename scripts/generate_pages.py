@@ -75,6 +75,10 @@ HEAD_ASSETS = """<meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg?v={{v:/favicon.svg}}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v={{v:/apple-touch-icon.png}}">
 <link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="{app_title}">
 {preconnect}{preloads}{fonts}
 <link rel="stylesheet" href="/seo.bundle.css?v={{v:/seo.bundle.css}}" data-sakina-ui-refresh="1">
 {styles_extra}{ui_part2}
@@ -1267,7 +1271,7 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
                     f'<noscript><link rel="stylesheet" href="{p2}?v={{{{v:{p2}}}}}"></noscript>\n')
     else:
         ui_part2 = f'<link rel="stylesheet" href="{p2}?v={{{{v:{p2}}}}}">\n'
-    assets = fill(HEAD_ASSETS.replace("{preconnect}", preconnect).replace("{styles_extra}", styles_extra).replace("{ui_part2}", ui_part2).replace("{preloads}", preloads_for(page, en))).replace("{fonts}", fonts_inline()).replace("{lang_js}", LANG_JS)
+    assets = fill(HEAD_ASSETS.replace("{app_title}", "Sakina" if en else "سكينة").replace("{preconnect}", preconnect).replace("{styles_extra}", styles_extra).replace("{ui_part2}", ui_part2).replace("{preloads}", preloads_for(page, en))).replace("{fonts}", fonts_inline()).replace("{lang_js}", LANG_JS)
     extra = "".join(fill(line) + "\n" for line in page["head_extra"])
     if scenery_of(page["path"]):
         # the words are placed by scenery-page.css (only this page's rules, inlined); the picture's own styles and drawing come after the page has loaded

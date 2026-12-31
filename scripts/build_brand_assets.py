@@ -4,7 +4,7 @@
 Outputs:
 - og-image.jpg (1200x630): the generic Open Graph card wired on the home page
   and the static pages (about/contact/privacy/…, see scripts/generate_og.py).
-- splash/apple-splash-*.png: the 12 iOS `apple-touch-startup-image` sizes
+- splash/apple-splash-*.png: the 14 iOS `apple-touch-startup-image` sizes
   linked from index.html.
 
 Both used to be one-off exports with no generator, so when the logo changed
@@ -38,7 +38,7 @@ TAGLINE = "قرآن وإذاعات وأذكار ومواقيت صلاة، مجا
 
 SPLASH_SIZES = [
     (640, 1136), (750, 1334), (828, 1792), (1125, 2436), (1170, 2532),
-    (1179, 2556), (1242, 2688), (1284, 2778), (1290, 2796),
+    (1179, 2556), (1206, 2622), (1242, 2688), (1284, 2778), (1290, 2796), (1320, 2868),
     (1536, 2048), (1668, 2388), (2048, 2732),
 ]
 
