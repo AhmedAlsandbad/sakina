@@ -676,3 +676,16 @@ def part_ruq(pw, eng="chromium"):
     X = "[...document.querySelectorAll('#rReader .q')].map(e=>e.textContent).join('|')"; o = []
     for u in (A, B): p = page(b, "light", 600, 393, 660); p.goto(u + "/#ruqyah", wait_until="load"); settle(p); o.append(p.evaluate(X))
     ok("the words are main's", o[0] == o[1] and len(o[0]) > 900, len(o[0])); b.close()
+def part_mix(pw, eng="chromium"):
+    """what main added meanwhile, inside the reworked sections: the reciter filter (rows 73, 83) and the bedtime wird (row 76)"""
+    b = getattr(pw, eng).launch(); ok = _ok(eng); p = page(b, "light", 600, 393, 760); errs = []; p.on("pageerror", lambda e: errs.append(str(e))); ev = p.evaluate
+    try:
+        p.goto(A + "/#quran", wait_until="load"); settle(p); p.wait_for_timeout(900)
+        p.click("#recFavOnly"); p.wait_for_timeout(700); ok("an empty filter says so", ev("!!document.querySelector('[data-rec-clear]')?.offsetParent")); p.locator("#recFavOnly").scroll_into_view_if_needed(); p.screenshot(path=f"{O}/site-mx-{eng}-empty.jpg", type="jpeg", quality=80)
+        p.locator("#ayahSearch input").first.fill("الحصري"); p.wait_for_timeout(1800); ok("the search still finds everyone", "الحصري" in ev("document.querySelector('#v-quran').innerText")); p.screenshot(path=f"{O}/site-mx-{eng}-found.jpg", type="jpeg", quality=80); p.locator("#ayahSearch input").first.fill(""); p.wait_for_timeout(900)
+        p.locator("[data-rec-clear]").first.click(); p.wait_for_timeout(700); ok("cleared", ev("document.querySelector('#recFavOnly').getAttribute('aria-pressed')") == "false" and ev("!!document.querySelector('#pioneersShelf').offsetParent"))
+        p.locator("#recFilters .chip").nth(1).click(); p.wait_for_timeout(900); ok("a filter lists reciters", ev("document.querySelectorAll('#recList .item, #recList [data-rec]').length") > 5); p.screenshot(path=f"{O}/site-mx-{eng}-full.jpg", type="jpeg", quality=80)
+        p.goto(A + "/#adhkar", wait_until="load"); p.wait_for_timeout(2500); p.click("[data-period=sleep]"); p.wait_for_timeout(1500); s = p.locator("#sleepAudio"); s.scroll_into_view_if_needed(); p.wait_for_timeout(900); ok("the bedtime wird is there", p.is_visible("#sleepPlay")); p.screenshot(path=f"{O}/site-mx-{eng}-sleep.jpg", type="jpeg", quality=80)
+        p.click("#sleepPlay"); p.wait_for_timeout(2200); ok("it starts", ev("document.querySelector('#sleepPlay').textContent") != "تشغيل السور", ev("document.querySelector('#sleepPlay').textContent")); p.screenshot(path=f"{O}/site-mx-{eng}-sleep2.jpg", type="jpeg", quality=80); ok("no errors", not errs, errs[:3])
+    except Exception as e: ok("mix", False, str(e)[:300])
+    b.close()
