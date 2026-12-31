@@ -123,7 +123,7 @@ with sync_playwright() as p:
                 url = "/" if path == "home" else "/" + path.strip("/") + "/"
                 ctx, pg, errs = page(vw, vh, theme, at, path=url, scale=1)
                 try:
-                    pg.wait_for_timeout(1500)
+                    pg.evaluate("""async()=>{for(let y=0;y<document.body.scrollHeight;y+=400){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0);await new Promise(r=>setTimeout(r,800))}""")
                     items = pg.evaluate(JS)
                     full = pg.screenshot(full_page=True)
                     pg.add_style_tag(content=HIDE); pg.wait_for_timeout(300)
@@ -139,9 +139,9 @@ with sync_playwright() as p:
                         if it["fs"] < 9 or it["h"] > it["fs"] * 6: continue
                         cw, chh = x1 - x0, y1 - y0; k = max(1, int(((cw * chh) / 1200) ** .5))
                         crop = bare.crop((x0, y0, x1, y1)).resize((max(1, cw // k), max(1, chh // k)))
-                        px = list(crop.getdata()); ls = sorted(lum(q) for q in px)
+                        px = list(crop.getdata()); lv = sorted(lum(q) for q in px)
                         lf = lum(fg)
-                        worst = min(((max(lf, b) + .05) / (min(lf, b) + .05)) for b in (ls[int(len(ls) * .1)], ls[int(len(ls) * .9)]))
+                        worst = min(((max(lf, b) + .05) / (min(lf, b) + .05)) for b in (lv[int(len(lv) * .1)], lv[int(len(lv) * .9)]))
                         large = it["fs"] >= 24 or (it["fs"] >= 18.66 and it["fw"] >= 700)
                         need = 3 if large else 4.5
                         if worst < need:
