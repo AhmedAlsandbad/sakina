@@ -1,0 +1,144 @@
+{
+ "_bad": [],
+ "light-no-preference": {
+  "idle": {
+   "conn": "idle",
+   "tx": "شغّل الإذاعة",
+   "arcs": 0,
+   "pause": false,
+   "snap": false,
+   "w": 143,
+   "anims": 0
+  },
+  "loading": {
+   "conn": "loading",
+   "tx": "بيتصل…",
+   "arcs": 4,
+   "pause": false,
+   "snap": false,
+   "w": 143,
+   "anims": 5
+  },
+  "live": {
+   "conn": "live",
+   "tx": "إيقاف الإذاعة",
+   "arcs": 0,
+   "pause": true,
+   "snap": true,
+   "w": 160,
+   "anims": 3
+  },
+  "after": {
+   "conn": "live",
+   "tx": "إيقاف الإذاعة",
+   "arcs": 0,
+   "pause": true,
+   "snap": false,
+   "w": 151,
+   "anims": 0
+  },
+  "stop": {
+   "conn": "idle",
+   "tx": "شغّل الإذاعة",
+   "arcs": 0,
+   "pause": false,
+   "snap": false,
+   "w": 143,
+   "anims": 0
+  }
+ },
+ "dark-no-preference": {
+  "idle": {
+   "conn": "idle",
+   "tx": "شغّل الإذاعة",
+   "arcs": 0,
+   "pause": false,
+   "snap": false,
+   "w": 143,
+   "anims": 0
+  },
+  "loading": {
+   "conn": "loading",
+   "tx": "بيتصل…",
+   "arcs": 4,
+   "pause": false,
+   "snap": false,
+   "w": 143,
+   "anims": 5
+  },
+  "live": {
+   "conn": "live",
+   "tx": "إيقاف الإذاعة",
+   "arcs": 0,
+   "pause": true,
+   "snap": true,
+   "w": 160,
+   "anims": 3
+  },
+  "after": {
+   "conn": "live",
+   "tx": "إيقاف الإذاعة",
+   "arcs": 0,
+   "pause": true,
+   "snap": false,
+   "w": 151,
+   "anims": 0
+  },
+  "stop": {
+   "conn": "idle",
+   "tx": "شغّل الإذاعة",
+   "arcs": 0,
+   "pause": false,
+   "snap": false,
+   "w": 143,
+   "anims": 0
+  }
+ },
+ "light-reduce": {
+  "idle": {
+   "conn": "idle",
+   "tx": "شغّل الإذاعة",
+   "arcs": 0,
+   "pause": false,
+   "snap": false,
+   "w": 143,
+   "anims": 0
+  },
+  "loading": {
+   "conn": "loading",
+   "tx": "بيتصل…",
+   "arcs": 4,
+   "pause": false,
+   "snap": false,
+   "w": 143,
+   "anims": 0
+  },
+  "live": {
+   "conn": "live",
+   "tx": "إيقاف الإذاعة",
+   "arcs": 0,
+   "pause": true,
+   "snap": true,
+   "w": 151,
+   "anims": 0
+  },
+  "after": {
+   "conn": "live",
+   "tx": "إيقاف الإذاعة",
+   "arcs": 0,
+   "pause": true,
+   "snap": false,
+   "w": 151,
+   "anims": 0
+  },
+  "stop": {
+   "conn": "idle",
+   "tx": "شغّل الإذاعة",
+   "arcs": 0,
+   "pause": false,
+   "snap": false,
+   "w": 143,
+   "anims": 0
+  }
+ }
+}
