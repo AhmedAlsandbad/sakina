@@ -4,7 +4,9 @@ import json, sys
 from playwright.sync_api import sync_playwright
 base, out = sys.argv[1].rstrip("/"), sys.argv[2]
 INIT = "try{localStorage.setItem('sakina:tipsSeen','true');localStorage.setItem('sakina:dhikrFloat','false');}catch(e){}"
-ST = "() => { const sh = document.getElementById('sheet'); const f = sh && sh.querySelector('.sk-panel-for'); return { open: !!(sh && !sh.hidden && sh.classList.contains('sk-sleep-open')), for: f ? f.textContent : null, item: (window.sakinaApp.info().item || {}).title || null }; }"
+ST = "() => { const sh = document.getElementById('sheet'); const f = sh && sh.querySelector('.sk-panel-for'); const q = sh && sh.querySelector('.sleep-quick'), b = sh && sh.querySelector('.sk-panel-h b'); const qr = q && q.getBoundingClientRect(), br = b && b.getBoundingClientRect();
+  return { open: !!(sh && !sh.hidden && sh.classList.contains('sk-sleep-open')), for: f ? f.textContent : null, item: (window.sakinaApp.info().item || {}).title || null,
+    titleInside: !!(qr && br && br.right <= qr.right - 8 && br.left >= qr.left), titleR: br ? Math.round(br.right) : null, panelR: qr ? Math.round(qr.right) : null }; }"
 res = {"_bad": []}
 with sync_playwright() as p:
     b = p.chromium.launch()
@@ -28,6 +30,7 @@ with sync_playwright() as p:
                 r = pg.evaluate(ST); res[k] = r
                 if not r["open"]: res["_bad"].append(k + " timer choices not open on the first tap")
                 if r["open"] and r["item"] and not r["for"]: res["_bad"].append(k + " panel does not say what it stops")
+                if r["open"] and not r.get("titleInside"): res["_bad"].append(k + f" title outside the panel {r.get('titleR')} vs {r.get('panelR')}")
                 if w == 393: pg.screenshot(path=f"{out}/s8-{how}.png")
             except Exception as e: res[k] = {"error": str(e)[:300]}; res["_bad"].append(k + " error")
             ctx.close()
