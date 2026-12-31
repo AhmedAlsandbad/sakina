@@ -485,6 +485,76 @@ def add_related_reciters(main_html: str, path: str, en: bool) -> str:
     return main_html[:at] + block + main_html[at:] if at >= 0 else main_html + block
 
 
+# Phase 2 (Dec 31 audit): quotable answers + cross-cluster internal links +
+# English spelling variants in BODY copy only. No title/description changes
+# (measured until Jan 19 verdict). Ruqyah copy reuses existing sourced
+# content, makes no medical promises.
+SURAH_VARIANTS = {
+ "ya-sin": ("Yaseen", "Yasin", "Ya Sin"), "al-baqarah": ("Al-Baqara", "Baqarah"),
+ "al-mulk": ("Tabarak", "Al-Mulk"), "al-waqiah": ("Al-Waqi'ah", "Waqiah"),
+ "al-kahf": ("Al-Kahf", "Kahf"), "ar-rahman": ("Ar-Rahman", "Rahman"),
+ "al-fatihah": ("Al-Fatiha", "Fatihah"), "al-ikhlas": ("Al-Ikhlas", "Ikhlas"),
+}
+def add_phase2(main_html: str, path: str, en: bool) -> str:
+    if 'class="box phase2"' in main_html:
+        return main_html
+    path = path.strip("/")
+    block = ""
+    m = re.fullmatch(r"(en/)?surahs/([a-z0-9-]+)", path)
+    if m and m.group(2) in SURAH_VARIANTS:
+        slug = m.group(2); vars_ = ", ".join(SURAH_VARIANTS[slug])
+        if en:
+            block = ('<section class="box phase2"><h2>Read and listen</h2>'
+              f'<p>This surah is also searched as {vars_}. You can read the full Arabic text with '
+              'diacritics and English translation on this page, listen to it recited by the reciters '
+              'linked above, or open it in the <a href="/en/mushaf/">Madina mushaf</a>. '
+              'Continue with <a href="/en/adhkar/morning/">morning adhkar</a>, '
+              '<a href="/en/ruqyah/">ruqyah</a> and <a href="/en/prayer-times/">prayer times</a> — '
+              'free, with no ads and no account.</p></section>')
+        else:
+            block = ('<section class="box phase2"><h2>اقرأ واستمع</h2>'
+              '<p>نص السورة كاملًا بالتشكيل في هذه الصفحة، واستماعها بأصوات القرّاء في الروابط أعلاه، '
+              'أو افتحها في <a href="/mushaf/">المصحف المدني</a>. وأكمل يومك مع '
+              '<a href="/adhkar/morning/">أذكار الصباح</a> و<a href="/ruqyah/">الرقية الشرعية</a> '
+              'و<a href="/prayer-times/">مواقيت الصلاة</a> — مجانًا من غير إعلانات ومن غير حساب.</p></section>')
+    elif path in ("ruqyah", "en/ruqyah"):
+        if en:
+            block = ('<section class="box phase2"><h2>What is ruqyah?</h2>'
+              '<p>Ruqyah is reciting verses of the Quran and authentic supplications over oneself or '
+              'another person, seeking Allah\'s protection and healing. On Sakina Quran you can read '
+              'the ruqyah verses written in full above and listen to them with your choice of reciter '
+              'and repetition, or hear the <a href="/en/radio/ruqyah/">live ruqyah radio</a>. '
+              'See also <a href="/en/adhkar/morning/">morning adhkar</a>, '
+              '<a href="/en/adhkar/evening/">evening adhkar</a> and '
+              '<a href="/en/ayat-al-sakina/">the verses of Sakina (tranquility)</a>. '
+              'Ruqyah does not replace medical care when it is needed.</p></section>')
+        else:
+            block = ('<section class="box phase2"><h2>ما الرقية الشرعية؟</h2>'
+              '<p>الرقية الشرعية هي قراءة آيات من القرآن الكريم وأدعية مأثورة على النفس أو على الغير '
+              'طلبًا لحفظ الله وشفائه. في سكينة قرآن تقرأ آيات الرقية مكتوبة كاملة أعلاه وتستمع إليها '
+              'باختيار القارئ وعدد مرات التكرار، أو تسمع <a href="/radio/ruqyah/">إذاعة الرقية الشرعية '
+              'بث مباشر</a>. وانظر أيضًا <a href="/adhkar/morning/">أذكار الصباح</a> و'
+              '<a href="/adhkar/evening/">أذكار المساء</a> و<a href="/ayat-al-sakina/">آيات السكينة</a>. '
+              'والرقية لا تغني عن العلاج الطبي عند الحاجة إليه.</p></section>')
+    elif re.fullmatch(r"(en/)?adhkar/[a-z0-9-]+", path):
+        if en:
+            block = ('<section class="box phase2"><h2>Complete your day</h2><p>'
+              '<a href="/en/tasbih/">Digital tasbih counter</a> · '
+              '<a href="/en/prayer-times/">Prayer times and qibla</a> · '
+              '<a href="/en/ruqyah/">Ruqyah written and audio</a> · '
+              '<a href="/en/surahs/al-kahf/">Surah Al-Kahf</a></p></section>')
+        else:
+            block = ('<section class="box phase2"><h2>أكمل يومك</h2><p>'
+              '<a href="/tasbih/">سبحة إلكترونية بعدّاد</a> · '
+              '<a href="/prayer-times/">مواقيت الصلاة والقبلة</a> · '
+              '<a href="/ruqyah/">الرقية الشرعية مكتوبة ومسموعة</a> · '
+              '<a href="/surahs/al-kahf/">سورة الكهف</a></p></section>')
+    if not block:
+        return main_html
+    at = main_html.rfind("</article>")
+    return main_html[:at] + block + main_html[at:] if at >= 0 else main_html + block
+
+
 def fix_reciter_count(main_html: str, en: bool) -> str:
     """Surah intros: the "other reciters" count is the distinct reciters linked on the page minus the
     featured ones (it used to be written by hand and counted the featured ones twice, audit Dec 26)."""
@@ -1363,6 +1433,7 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
         main_html = add_quran_find(main_html, page["path"], en)
         main_html = fix_reciter_count(main_html, en)
         main_html = add_related_reciters(main_html, page["path"], en)
+        main_html = add_phase2(main_html, page["path"], en)
         main_html = add_quiz_link(main_html, page["path"], en)
         main_html = add_surah_opening(main_html, page, en, _content())
         icon = (f'<button type="button" class="seo-share-ic" data-share aria-label="{"Share this page" if en else "مشاركة الصفحة"}">{SHARE_ICON}</button>')
