@@ -741,3 +741,21 @@ def part_home(pw, eng="webkit"):
             ok(t + " scene and strip as before", sc[0] == sc[1], sc)
         except Exception as e: ok(t, False, str(e)[:260])
     b.close()
+def part_kit(pw, eng="chromium", pics="1"):
+    """row 160: the type, the icon boxes and the spacing of every section beside the radio page, and pictures of each whole page"""
+    b = getattr(pw, eng).launch()
+    TX = """()=>{const o={};const v=document.querySelector('main>.view:not([hidden])')||document.body;for(const e of v.querySelectorAll('h2,h3,h4,b,strong,.group-h,summary,button,a.chip,label,small,p,span')){if(!e.offsetParent||e.closest('.scene,.wscene'))continue;const t=[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent.trim()).join(' ').trim();if(!t)continue;const c=getComputedStyle(e),k=[/^H\\d$/.test(e.tagName)?e.tagName:/group-h/.test(e.className)?'GH':e.tagName==='B'||e.tagName==='STRONG'?'B':e.closest('button,a.chip,summary')?'BTN':'T',c.fontFamily.split(',')[0].replace(/["']/g,''),c.fontSize,c.fontWeight].join(' ');(o[k]=o[k]||[0,t.slice(0,26)])[0]++}return Object.entries(o).sort().map(([k,a])=>k+' x'+a[0]+' «'+a[1]+'»')}"""
+    IC = """()=>{const o={};const v=document.querySelector('main>.view:not([hidden])')||document.body;for(const s of v.querySelectorAll('svg')){if(!s.offsetParent&&!s.getBoundingClientRect().width||s.closest('.scene,.wscene'))continue;let e=s.parentElement;for(let i=0;i<2&&e;i++,e=e.parentElement){const r=e.getBoundingClientRect(),c=getComputedStyle(e);if(r.width>=22&&r.width<=72&&Math.abs(r.width-r.height)<14&&(c.backgroundColor!=='rgba(0, 0, 0, 0)'||c.backgroundImage!=='none'||parseFloat(c.borderTopWidth))){const k=[(e.id&&'#'+e.id)||'.'+String(e.className).split(' ').slice(0,2).join('.'),Math.round(r.width)+'x'+Math.round(r.height),'r'+c.borderTopLeftRadius,'svg'+Math.round(s.getBoundingClientRect().width),'sw'+c.strokeWidth].join(' ');o[k]=(o[k]||0)+1;break}}}return Object.entries(o).map(([k,n])=>k+' x'+n)}"""
+    GP = """()=>{const v=document.querySelector('main>.view:not([hidden])');const L=[];const w=(p,d)=>{let last=null;for(const e of [...p.children].filter(e=>e.offsetHeight>2&&getComputedStyle(e).position!=='absolute').map(e=>[e,e.getBoundingClientRect()]).sort((a,b)=>a[1].top-b[1].top)){const n=(e[0].id?'#'+e[0].id:'.'+String(e[0].className).split(' ')[0]);L.push('-'.repeat(d)+n+' '+Math.round(e[1].height)+(last!==null?' gap '+Math.round(e[1].top-last):''));last=e[1].bottom;if(d<2&&/qAudio|qPick|recShelves|adhContent|adh-disclosure|r-audio|r-read|duas|rListen|rRead/.test(n))w(e[0],d+1)}};w(v,0);return L}"""
+    for n in ("", "quran", "ruqyah", "adhkar", "prayer"):
+        for th, m in (("light", 690), ("dark", 1200)):
+            p = page(b, th, m, 440, 774, reduced_motion="reduce"); p.goto(A + "/" + ("#" + n if n else ""), wait_until="load"); settle(p); p.wait_for_timeout(1200)
+            H = p.evaluate("document.documentElement.scrollHeight")
+            for y in range(0, H, 700): p.evaluate("y=>scrollTo(0,y)", y); p.wait_for_timeout(120)
+            p.evaluate("scrollTo(0,0)"); p.wait_for_timeout(500)
+            if th == "light":
+                for q, J in (("type", TX), ("icons", IC), ("gaps", GP)):
+                    print("==", n or "radio", q)
+                    for l in p.evaluate(J): print("  ", l)
+            p.add_style_tag(content=".tabs-bottom{visibility:hidden!important}header.top{position:absolute!important}"); p.screenshot(path=f"{O}/site-kt-{n or 'radio'}-{th}.jpg", type="jpeg", quality=70, full_page=True, scale="css"); p.context.close()
+    b.close()
