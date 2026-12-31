@@ -2883,7 +2883,7 @@ function savePlace() {
   const r = readAt; if (!r || r.number !== currentPage || $("#qReading").hidden) return;
   const lr = store.get("lastRead", null), m = bestOnPage(r);
   store.set("lastRead", { s: m.s, a: m.a, p: r.number, t: Date.now(), x: onPage(lr) && lr.x && lr.s === m.s && lr.a === m.a ? 1 : undefined });
-  try { document.dispatchEvent(new CustomEvent("sakina:placesaved")); } catch (e) {}
+  try { document.dispatchEvent(new CustomEvent("sakina:placesaved", { detail: { page: r.number, last: Math.min(604, r.number + (wideReader.matches ? 1 : 0)) } })); } catch (e) {}
 }
 function pageRead(number, svg) {
   clearTimeout(window.__lrT); readAt = null;
@@ -2891,7 +2891,7 @@ function pageRead(number, svg) {
     /* the surah picked in the list wins when it is on the page (page 293 opens Al-Kahf, not the end of Al-Isra) */
     const first = {}; svg.querySelectorAll(".ayahPolygon").forEach(pg => { const sv = +pg.getAttribute("surah"), av = +pg.getAttribute("ayah"); if (sv && av && !(first[sv] <= av)) first[sv] = av; });
     const keys = Object.keys(first).map(Number).sort((x, y) => x - y), pick = +readingSelect.value, s0 = first[pick] ? pick : keys[0]; if (!s0) return;
-    const lr = store.get("lastRead", null), flow = !!(lr && lr.p && Math.abs(number - lr.p) === 1);
+    const lr = store.get("lastRead", null), flow = !!(lr && lr.p && Math.abs(number - lr.p) >= 1 && Math.abs(number - lr.p) <= (wideReader.matches ? 2 : 1));
     readAt = { s: s0, a: first[s0], number, t: Date.now(), flow }; window.__lrT = setTimeout(savePlace, flow ? 4000 : 12000);
   } catch (_) {}
 }
@@ -3156,6 +3156,7 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
     const opt = readingSelect.options[readingSelect.selectedIndex];
     $("#mxSurah").textContent = "سورة " + (row ? surahName(row[0]) : (opt ? opt.textContent.replace(/^[^·]*·\s*/, "") : ""));
     $("#mxMeta").textContent = (row ? "الجزء " + ard(row[4]) + " · الحزب " + ard(row[5]) + " · " : "") + "صفحة " + ard(p);
+    wirdLine();
     if (range && document.activeElement !== range) range.value = String(p);
     if (out) out.textContent = ard(p);
     markRibbon();
@@ -3309,7 +3310,20 @@ $("#pageNext").onclick = () => { currentPage = Math.min(604, currentPage + (wide
     if (full && !on) set(true); else if (!on) $("#qReading").scrollIntoView({ block: "start" });
     backPaint(); return !!m;
   }
-  window.sakinaPlace = { get: place, open: openPlace, leave };
+  /* a page by its number (the day's reading opens here), keeping the way back to where you were */
+  async function openPage(n, full) {
+    leave(); currentPage = Math.max(1, Math.min(604, +n || 1)); if (location.hash !== "#quran") location.hash = "#quran";
+    if ($("#qReading").hidden) await $("#qRead").onclick(); else renderMushaf();
+    if (full && !on) set(true); else if (!on) $("#qReading").scrollIntoView({ block: "start" });
+  }
+  window.sakinaPlace = { get: place, open: openPlace, leave, page: openPage };
+  /* the khatma plan, in the reader: one quiet line under the surah's name, only for those who have a plan */
+  const wird = document.createElement("small"); wird.className = "mx-wird"; wird.hidden = true; wird.setAttribute("role", "status"); $("#mxMeta").after(wird);
+  function wirdLine(w) {
+    w = w || (window.sakinaKhatma && sakinaKhatma.state()); root.classList.toggle("has-wird", !!w); wird.hidden = !w; if (!w) return;
+    const left = w.target - w.done; wird.textContent = w.done >= 604 ? "أتممت الختمة، تقبّل الله منك" : left <= 0 ? "أتممت ورد اليوم، تقبّل الله منك" : left === 1 ? "باقي صفحة من ورد اليوم" : left === 2 ? "باقي صفحتين من ورد اليوم" : "باقي " + ard(left) + (left < 11 ? " صفحات" : " صفحة") + " من ورد اليوم";
+  }
+  document.addEventListener("sakina:placesaved", e => { const d = e.detail || {}, w = window.sakinaKhatma && sakinaKhatma.read(d.page, d.last); if (w) { wirdLine(w); if (w.finished) toast(w.done >= 604 ? "أتممت الختمة، تقبّل الله منك" : "أتممت ورد اليوم، تقبّل الله منك"); } });
   function placeTool() {
     data().then(() => { const l = readMark(), ribs = RIBS.map(r => { const m = place(r.id); return m && { r, m }; }).filter(Boolean);
       if (!l && !ribs.length) { toast("كمّل قراءة شوية، ومكانك يتحفظ لوحده"); return; }
@@ -4279,7 +4293,7 @@ window.sakinaApp = {
 { let toolsOn = false;
   const loadTools = () => { if (toolsOn) return; toolsOn = true;
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=2c116ef8"; document.head.appendChild(l);
-    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=a9c12343"; t.async = true; document.head.appendChild(t); };
+    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=7bcf2b6e"; t.async = true; document.head.appendChild(t); };
   const onHome = !location.hash || location.hash === "#radio";
   if (!onHome) loadTools();
   else { (window.requestIdleCallback || (f => setTimeout(f, 2500)))(loadTools, { timeout: 4000 });

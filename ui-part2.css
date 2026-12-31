@@ -5574,8 +5574,13 @@ html.read-focus .toast{z-index:73;bottom:calc(env(safe-area-inset-bottom,0px) + 
 .mx-obar{grid-column:1/-1;height:4px;border-radius:4px;background:linear-gradient(to left,var(--gold) var(--got,0%),color-mix(in srgb,var(--rule) 70%,transparent) var(--got,0%))}
 .mx-onote{margin:4px 2px 0;color:var(--dim);font-size:.8125rem;line-height:1.8}.mx-owipe{justify-self:start;min-height:44px}
 #readingVerses [data-page-near]{margin-top:8px}
+/* Row 124: the day's reading, one quiet line under the surah's name in full screen */
+.mx-title .mx-wird{font-size:.75rem;color:var(--gold);line-height:1.5}.mx-title .mx-wird[hidden]{display:none}
+html.read-focus.has-wird{--mx-top:calc(env(safe-area-inset-top,0px) + 76px)}
 /* the note on a page that could not open reads in every look (it was dark on dark at night) */
 #qReading#qReading .mushaf-art-host>p,#qReading#qReading .mushaf-art-host>[data-page-near]{color:var(--ink)!important}#qReading .mushaf-art-host>p{line-height:1.8;padding-inline:12px;text-align:center}
+/* messages in full screen take one line where they can, and stand above the way back */
+html.read-focus .toast{width:max-content;max-width:calc(100% - 32px)}html.read-focus.mx-ui:has(.mx-pills>.mx-back:not([hidden])) .toast{bottom:calc(var(--mx-bot,110px) + 64px)}
 /* Row 128 (his Dec 30 iPhone screenshot): in «العصر بعد ١٩ دقيقة» the «بعد» was thin and faded in another weight, so the line
    read as three pieces. It now takes the time's own face, weight and size, a touch softer in colour, on the same baseline */
 html body .scene #scNextTx .in{font-family:var(--f-body)!important;font-size:clamp(1.0625rem,4.6vw,1.25rem)!important;font-weight:600!important;color:rgba(255,248,236,.9)!important;letter-spacing:0}
