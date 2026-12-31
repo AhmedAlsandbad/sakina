@@ -819,6 +819,10 @@ html .sf-pen-hint button{min-height:40px;padding:0 16px;border-radius:999px;bord
 html body #remindersBtn[data-bell="off"]::after{width:22px!important;height:1.6px!important;box-shadow:none!important;background:currentColor!important;opacity:.9}
 .sakina-reminder-card .sk-wm{flex:none;width:56px;height:45px;color:var(--gold)}
 html body header.top .lang-switch[lang="ar"]{width:auto!important;min-width:44px;padding:0 12px!important;white-space:nowrap}
+html body :is(.why-card,.discover-card,.qdays-card,.ramadan-home,.season-card,.hub-block){box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 2px rgba(60,40,10,.06),0 10px 24px -16px rgba(60,40,10,.22)!important}
+html[data-theme="dark"] body :is(.why-card,.discover-card,.qdays-card,.ramadan-home,.season-card,.hub-block){box-shadow:inset 0 1px 0 rgba(255,240,210,.07),0 1px 2px rgba(0,0,0,.25),0 12px 26px -16px rgba(0,0,0,.6)!important}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) body :is(.why-card,.discover-card,.qdays-card){transition:transform 200ms cubic-bezier(.33,1,.68,1),box-shadow 200ms cubic-bezier(.33,1,.68,1)}
+html:not([data-motion="reduce"]) body :is(.why-card,.discover-card,.qdays-card):hover{transform:translateY(-2px)}}
 :root{--sp-group:12px;--sp-section:32px;--sp-head:8px;--sp-intro:12px;--sp-card:16px;--sp-row:12px}
 @font-face{font-family:'Readex Pro';font-style:normal;font-weight:100 550;font-display:swap;src:url(/fonts/sakina-digits-400.woff2?v=cc2925b6) format('woff2');unicode-range:U+0660-0669,U+066B-066C}
 @font-face{font-family:'Readex Pro';font-style:normal;font-weight:551 900;font-display:swap;src:url(/fonts/sakina-digits-700.woff2?v=c67a8f6c) format('woff2');unicode-range:U+0660-0669,U+066B-066C}

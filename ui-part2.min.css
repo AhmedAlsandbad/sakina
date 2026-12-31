@@ -2791,6 +2791,11 @@ html .scene .hub-prayers.lp-off *{animation-play-state:paused!important}}
 html .scene .hub-prayers .lp-ic :is(.ic-ray,.ic-spin,.ic-rise,.ic-sink,.ic-star,.ic-moon,.ic-wave,.ic-shade){transform-box:fill-box;transform-origin:center}
 html .scene .hub-prayers .lp-ic .ic-rise,html .scene .hub-prayers .lp-ic .ic-sink{transform-origin:50% 100%}
 html .hp-tip svg{color:#f6d79a}
+html body .scene:is([data-sky="duha"],[data-sky="day"],[data-sky="asr"]) .scene-acts .pill-ghost{background:rgba(24,36,58,.38);border-color:rgba(255,255,255,.5);text-shadow:0 1px 2px rgba(0,0,0,.25)}
+html body :is(.why-card,.discover-card,.qdays-card,.ramadan-home,.season-card,.hub-block){box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 2px rgba(60,40,10,.06),0 10px 24px -16px rgba(60,40,10,.22)!important}
+html[data-theme="dark"] body :is(.why-card,.discover-card,.qdays-card,.ramadan-home,.season-card,.hub-block){box-shadow:inset 0 1px 0 rgba(255,240,210,.07),0 1px 2px rgba(0,0,0,.25),0 12px 26px -16px rgba(0,0,0,.6)!important}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) body :is(.why-card,.discover-card,.qdays-card){transition:transform 200ms cubic-bezier(.33,1,.68,1),box-shadow 200ms cubic-bezier(.33,1,.68,1)}
+html:not([data-motion="reduce"]) body :is(.why-card,.discover-card,.qdays-card):hover{transform:translateY(-2px)}}
 html .scene .hub-prayers .lp-ic svg{transition:transform 160ms cubic-bezier(.33,1,.68,1)}
 html .scene .hub-prayers .hp:active .lp-ic svg{transform:scale(.86);transition-duration:90ms}
 @media (prefers-reduced-motion:reduce){html .scene .hub-prayers .hp:active .lp-ic svg{transform:none}}
@@ -4396,4 +4401,10 @@ html body #v-prayer #pClock{border-inline-start:1px solid var(--rule);border-rad
 html[dir="rtl"] body #v-prayer #pClock{border-radius:14px 0 0 14px}
 @media(hover:hover){html body #v-prayer .p-days button:not(:disabled):hover{background:color-mix(in srgb,var(--gold) 12%,transparent)}}
 html:not([data-motion="reduce"]) body #v-prayer .p-days button{transition:background .2s,transform .16s}
-html:not([data-motion="reduce"]) body #v-prayer .p-days button:active{transform:scale(.95)}@media(max-width:859px){html body #v-prayer .p-days{margin:-4px 0 0}html body #v-prayer #pStrip,html body #v-prayer #pStrip+#qiblaCard{margin-top:12px!important}}
+html:not([data-motion="reduce"]) body #v-prayer .p-days button:active{transform:scale(.95)}
+@media(max-width:859px){html body #v-prayer .p-days{margin:-4px 0 0}
+html body #v-prayer #pStrip,html body #v-prayer #pStrip+#qiblaCard{margin-top:12px!important}}
+html:root body #v-prayer .sh .p-loc{width:auto!important;min-width:0;max-width:min(230px,100%);height:34px!important;min-height:34px!important;margin:5px auto!important}
+html:root body #v-prayer .sh .p-loc>select#pCity{width:calc(var(--w,92px) + 58px)!important;height:44px!important;min-height:44px!important;margin-block:-5px;padding-inline:32px 26px!important;font-size:.8125rem!important;line-height:44px}
+html:root body #v-prayer .sh .p-loc>button#pGeo{width:38px;height:34px!important;min-height:34px!important;position:relative}
+html:root body #v-prayer .sh .p-loc>button#pGeo::after{content:"";position:absolute;inset:-5px -6px -5px 0}html:root body #v-prayer .sh .p-loc-pin{width:15px;height:15px;margin-inline:12px -27px}html:root body #v-prayer .sh .p-loc-chev{width:13px;height:13px;margin-inline:-22px 9px}html:root body #v-prayer .sh .p-loc>button#pGeo svg{width:16px;height:16px}
