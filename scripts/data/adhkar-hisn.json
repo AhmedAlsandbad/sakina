@@ -18,7 +18,8 @@
   },
   "expansion_2026_12_20": "12 Hisn categories added from the same HisnElMuslim transcription + 2 Quranic categories (dua-for-parents, dua-for-rizq: full ayahs verbatim from the Tanzil Uthmani text in this repo, source_kind=quran; Hisn al-Muslim has no parents/rizq chapter).",
   "expansion_2026_12_26": "2 categories (dua-for-pain, rooster-donkey) with exact Arabic from sunnah.com (Muslim 2202, Bukhari 3303), source_kind=sunnah, marked needs_review for a human scholar.",
-  "expansion_2026_12_30": "32 categories (the rest of the book's 133 chapters in this transcription, except 125 which dua-for-pain covers with the sunnah.com text of the same hadith) added from the same HisnElMuslim transcription, text/count/reference copied verbatim, every text needs_review. held_for_review=true: page is noindex, out of sitemap, search index and registries/links until a scholar signs off. dua-in-ruku repeats 3 texts that dua-in-sujud already shows, as the book lists them under both chapters. morning-more, evening-more, sleep-more and after-prayer-more hold the items of chapters 27, 28, 29 and 25 that the live daily pages do not show (hisn_item = item number inside the chapter); they are meant to join those pages after review."
+  "expansion_2026_12_30": "32 categories (the rest of the book's 133 chapters in this transcription, except 125 which dua-for-pain covers with the sunnah.com text of the same hadith) added from the same HisnElMuslim transcription, text/count/reference copied verbatim, every text needs_review. held_for_review=true: page is noindex, out of sitemap, search index and registries/links until a scholar signs off. dua-in-ruku repeats 3 texts that dua-in-sujud already shows, as the book lists them under both chapters. morning-more, evening-more, sleep-more and after-prayer-more hold the items of chapters 27, 28, 29 and 25 that the live daily pages do not show (hisn_item = item number inside the chapter); they are meant to join those pages after review.",
+  "release_2026_12_31": "Ahmed (Dec 31): show the added texts that are from Hisn al-Muslim. Shown: texts whose letters (tashkeel, punctuation, hamza seats unified) appear word for word in an independent digitisation (rn0x/hisn_almuslim_json, used only to check, nothing copied from it) and whose reference numbers appear in its footnotes (hisn_crosscheck). Others carry held=true: not rendered, kept for the scholar. Pages with no shown text keep held_for_review. source_fold puts the reference behind a small «من حصن المسلم» tap."
  },
  "categories": [
   {
@@ -1484,7 +1485,6 @@
     18
    ],
    "source_kind": "hisn",
-   "held_for_review": true,
    "added": "2026-12-30",
    "texts": [
     {
@@ -1495,7 +1495,8 @@
      "hisn_chapter": 17,
      "hisn_item": 1,
      "title_ar": "دُعَاءُ الرُّكُوعِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "سُبْحَانَكَ اللَّهُمَّ رَبَّنَا وَبِحَمْدِكَ، اللَّهُمَّ اغْفِرْ لِي",
@@ -1505,7 +1506,8 @@
      "hisn_chapter": 17,
      "hisn_item": 2,
      "title_ar": "دُعَاءُ الرُّكُوعِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "سُبُّوحٌ، قُدُّوسٌ، رَبُّ المَلَائِكَةِ وَالرُّوحِ",
@@ -1515,7 +1517,8 @@
      "hisn_chapter": 17,
      "hisn_item": 3,
      "title_ar": "دُعَاءُ الرُّكُوعِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "اللَّهُمَّ لَكَ رَكَعْتُ، وَبِكَ آمَنْتُ، وَلَكَ أَسْلَمْتُ، خَشَعَ لَكَ سَمْعِي وَبَصَرِي وَمُخِّي وَعَظْمِي وَعَصَبِي، وَمَا اسْتَقَلَّ بِهِ قَدَمِي",
@@ -1525,7 +1528,8 @@
      "hisn_chapter": 17,
      "hisn_item": 4,
      "title_ar": "دُعَاءُ الرُّكُوعِ",
-     "needs_review": true
+     "needs_review": true,
+     "held": true
     },
     {
      "text_ar": "سُبْحَانَ ذِي الجَبَرُوتِ وَالمَلَكُوتِ وَالكِبْرِيَاءِ وَالعَظَمَةِ",
@@ -1535,7 +1539,8 @@
      "hisn_chapter": 17,
      "hisn_item": 5,
      "title_ar": "دُعَاءُ الرُّكُوعِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ",
@@ -1545,7 +1550,8 @@
      "hisn_chapter": 18,
      "hisn_item": 1,
      "title_ar": "دُعَاءُ الرَّفْعِ مِنَ الرُّكُوعِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "رَبَّنَا وَلَكَ الحَمْدُ، حَمْدًا كَثِيرًا طَيِّبًا مُبَارَكًا فِيهِ",
@@ -1555,7 +1561,8 @@
      "hisn_chapter": 18,
      "hisn_item": 2,
      "title_ar": "دُعَاءُ الرَّفْعِ مِنَ الرُّكُوعِ",
-     "needs_review": true
+     "needs_review": true,
+     "held": true
     },
     {
      "text_ar": "مِلْءَ السَّمَوَاتِ وَمِلْءَ الأَرْضِ وَمَا بَيْنَهُمَا، وَمِلْءَ مَا شِئْتَ مِنْ شَيْءٍ بَعْدُ. أَهْلَ الثَّنَاءِ وَالمَجْدِ، أَحَقُّ مَا قَالَ العَبْدُ، وَكُلُّنَا لَكَ عَبْدٌ، اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ وَلَا مُعْطِيَ لِمَا مَنَعْتَ وَلَا يَنْفَعُ ذَا الجَدِّ مِنْكَ الجَدُّ",
@@ -1565,9 +1572,11 @@
      "hisn_chapter": 18,
      "hisn_item": 3,
      "title_ar": "دُعَاءُ الرَّفْعِ مِنَ الرُّكُوعِ",
-     "needs_review": true
+     "needs_review": true,
+     "held": true
     }
-   ]
+   ],
+   "source_fold": true
   },
   {
    "slug": "between-two-sujud",
@@ -1576,7 +1585,6 @@
     20
    ],
    "source_kind": "hisn",
-   "held_for_review": true,
    "added": "2026-12-30",
    "texts": [
     {
@@ -1587,7 +1595,8 @@
      "hisn_chapter": 20,
      "hisn_item": 1,
      "title_ar": "دُعَاءُ الجَلْسَةِ بَيْنَ السَّجْدَتَيْنِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "اللَّهُمَّ اغْفِرْ لِي، وَارْحَمْنِي، وَاهْدِنِي، وَاجْبُرْنِي، وَعَافِنِي، وَارْزُقْنِي، وَارْفَعْنِي",
@@ -1597,9 +1606,11 @@
      "hisn_chapter": 20,
      "hisn_item": 2,
      "title_ar": "دُعَاءُ الجَلْسَةِ بَيْنَ السَّجْدَتَيْنِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     }
-   ]
+   ],
+   "source_fold": true
   },
   {
    "slug": "sujud-tilawa",
@@ -1608,7 +1619,6 @@
     21
    ],
    "source_kind": "hisn",
-   "held_for_review": true,
    "added": "2026-12-30",
    "texts": [
     {
@@ -1619,7 +1629,8 @@
      "hisn_chapter": 21,
      "hisn_item": 1,
      "title_ar": "دُعَاءُ سُجُودِ التِّلَاوَةِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "اللَّهُمَّ أُكْتُبْ لِي بِهَا عِنْدَكَ أَجْرًا، وَضَعْ عَنِّي بِهَا وِزْرًا، وَاجْعَلْهَا لِي عِنْدَكَ ذُخْرًا، وَتَقَبَّلْهَا مِنِّي كَمَا تَقَبَّلْتَهَا مِنْ عَبْدِكَ دَاوُدْ",
@@ -1629,9 +1640,11 @@
      "hisn_chapter": 21,
      "hisn_item": 2,
      "title_ar": "دُعَاءُ سُجُودِ التِّلَاوَةِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     }
-   ]
+   ],
+   "source_fold": true
   },
   {
    "slug": "tashahhud",
@@ -1641,7 +1654,6 @@
     23
    ],
    "source_kind": "hisn",
-   "held_for_review": true,
    "added": "2026-12-30",
    "texts": [
     {
@@ -1652,7 +1664,8 @@
      "hisn_chapter": 22,
      "hisn_item": 1,
      "title_ar": "التَّشَهُّدُ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى  إِبْرَاهِيمَ، وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ، وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ",
@@ -1662,7 +1675,8 @@
      "hisn_chapter": 23,
      "hisn_item": 1,
      "title_ar": "الصَّلَاةُ عَلَى النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ بَعْدَ التَّشَهُّدِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى أَزْوَاجِهِ وَذُرِّيَتِهِ، كَمَا صَلَّيْتَ عَلَى آلِ إِبْرَاهِيمَ، وَبَارِكْ عَلَى مُحَمَّدٍ وَعَلَى أَزْوَاجِهِ وَذُرِّيَتِهِ كَمَا بَارَكْتَ عَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ",
@@ -1672,9 +1686,11 @@
      "hisn_chapter": 23,
      "hisn_item": 2,
      "title_ar": "الصَّلَاةُ عَلَى النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ بَعْدَ التَّشَهُّدِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     }
-   ]
+   ],
+   "source_fold": true
   },
   {
    "slug": "after-witr",
@@ -1694,9 +1710,11 @@
      "hisn_chapter": 34,
      "hisn_item": 1,
      "title_ar": "الذِّكْرُ عَقِبَ السَّلَامِ مِنَ الوِتْرِ",
-     "needs_review": true
+     "needs_review": true,
+     "held": true
     }
-   ]
+   ],
+   "source_fold": true
   },
   {
    "slug": "night-fear",
@@ -1707,7 +1725,6 @@
     127
    ],
    "source_kind": "hisn",
-   "held_for_review": true,
    "added": "2026-12-30",
    "texts": [
     {
@@ -1718,7 +1735,8 @@
      "hisn_chapter": 30,
      "hisn_item": 1,
      "title_ar": "الدُّعَاءُ إِذَا تَقَلَّبَ لَيْلًا",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ غَضَبِهِ وَعِقَابِهِ، وَشَرِّ عِبَادِهِ، وَمِنْ هَمَزَاتِ الشَّيَاطِينِ وَأَنْ يَحْضُرُونِ",
@@ -1728,7 +1746,8 @@
      "hisn_chapter": 31,
      "hisn_item": 1,
      "title_ar": "دُعَاءُ الفَزَعِ فِي النَّوْمِ وَمَنْ بُلِيَ بِالوَحْشَةِ",
-     "needs_review": true
+     "needs_review": true,
+     "held": true
     },
     {
      "text_ar": "لَا إِلَهَ إِلَّا اللَّهُ",
@@ -1738,13 +1757,15 @@
      "hisn_chapter": 127,
      "hisn_item": 1,
      "title_ar": "مَا يُقَالُ عِنْدَ الفَزَعِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     }
-   ]
+   ],
+   "source_fold": true
   },
   {
    "slug": "fear-of-enemy",
-   "name_ar": "أدعية لقاء العدو والخوف من الظلم",
+   "name_ar": "أدعية لقاء العدو ومن خاف قومًا",
    "hisn_chapters_in_source_file": [
     37,
     38,
@@ -1752,7 +1773,6 @@
     40
    ],
    "source_kind": "hisn",
-   "held_for_review": true,
    "added": "2026-12-30",
    "texts": [
     {
@@ -1763,7 +1783,8 @@
      "hisn_chapter": 37,
      "hisn_item": 1,
      "title_ar": "دُعَاءُ لِقَاءِ العَدُّوِّ وَذِي السُّلْطَانِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "اللَّهُمَّ أَنْتَ عَضُدِي، وَأَنْتَ نَصِيرِي، بِكَ أَجُولُ، وَبِكَ أَصُولُ، وَبِكَ أُقَاتِلُ",
@@ -1773,7 +1794,8 @@
      "hisn_chapter": 37,
      "hisn_item": 2,
      "title_ar": "دُعَاءُ لِقَاءِ العَدُّوِّ وَذِي السُّلْطَانِ",
-     "needs_review": true
+     "needs_review": true,
+     "held": true
     },
     {
      "text_ar": "حَسْبُنَا اللَّهُ وَنِعْمَ الوَكِيلُ",
@@ -1783,7 +1805,8 @@
      "hisn_chapter": 37,
      "hisn_item": 3,
      "title_ar": "دُعَاءُ لِقَاءِ العَدُّوِّ وَذِي السُّلْطَانِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "اللَّهُمَّ رَبَّ السَّمَاوَاتِ السَّبْعِ، وَرَبَّ العَرْشِ العَظِيمِ، كُنْ لِي جَارًا مِنْ فُلَانٍ بْنِ فُلَانٍ، وَأَحْزَابِهِ مِنْ خَلَائِقِكَ، أَنْ يَفْرُطَ عَلَيَّ أَحَدٌ مِنْهُمْ أَوْ يَطْغَى، عَزَّ جَارُكَ، وَجَلَّ ثَنَاؤُكَ، وَلَا إِلَهَ إِلَّا أَنْتَ",
@@ -1793,7 +1816,8 @@
      "hisn_chapter": 38,
      "hisn_item": 1,
      "title_ar": "دُعَاءُ مَنْ خَافَ ظُلْمَ السُّلْطَانِ",
-     "needs_review": true
+     "needs_review": true,
+     "held": true
     },
     {
      "text_ar": "اللَّهُ أَكْبَرُ، اللَّهُ أَعَزُّ مِنْ خَلْقِهِ جَمِيعًا، اللَّهُ أَعَزُّ مِمَّا أَخَافُ وَأَحْذَرُ، أَعُوذُ بِاللَّهِ الذِي لَا إِلَهَ إِلَّا هُوَ، المُمْسِكِ السَّمَاوَاتِ السَّبْعِ أَنْ يَقَعْنَ عَلَى الأَرْضِ إِلَّا بِإِذْنِهِ، مِنْ شَرِّ عَبْدِكَ فُلَانٍ، وَجُنُودِهِ وَأَتْبَاعِهِ وَأَشْيَاعِهِ، مِنَّ الجِنِّ وَالإِنْسِ، اللَّهُمَّ كُنْ لِي جَارًا مِنْ شَرِّهِمْ، جَلَّ ثَنَاؤُكَ وَعَزَّ جَارُكَ، وَتَبَارَكَ اِسْمُكَ، وَلَا إِلَهَ غَيْرُكَ",
@@ -1803,7 +1827,8 @@
      "hisn_chapter": 38,
      "hisn_item": 2,
      "title_ar": "دُعَاءُ مَنْ خَافَ ظُلْمَ السُّلْطَانِ",
-     "needs_review": true
+     "needs_review": true,
+     "held": true
     },
     {
      "text_ar": "اللَّهُمَّ مُنْزِلَ الكِتَابِ، سَرِيعَ الحِسَابِ، اِهْزِمْ الأَحْزَابَ، اللَّهُمَّ اِهْزِمْهُمْ وَزَلْزِلْهُمْ",
@@ -1813,7 +1838,8 @@
      "hisn_chapter": 39,
      "hisn_item": 1,
      "title_ar": "الدُّعَاءُ عَلَى العَدُوِّ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "اللَّهُمَّ اِكْفِنِيهُمْ بِمَا شِئْتَ",
@@ -1823,13 +1849,15 @@
      "hisn_chapter": 40,
      "hisn_item": 1,
      "title_ar": "مَا يَقُولُ مَنْ خَافَ قَوْمًا",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     }
-   ]
+   ],
+   "source_fold": true
   },
   {
    "slug": "waswasa",
-   "name_ar": "أدعية الوسوسة والشك وطرد الشيطان",
+   "name_ar": "أدعية الشك في الإيمان وطرد الشيطان",
    "hisn_chapters_in_source_file": [
     41,
     43,
@@ -1837,7 +1865,6 @@
     129
    ],
    "source_kind": "hisn",
-   "held_for_review": true,
    "added": "2026-12-30",
    "texts": [
     {
@@ -1848,7 +1875,8 @@
      "hisn_chapter": 41,
      "hisn_item": 1,
      "title_ar": "دُعَاءُ مَنْ أَصَابَهُ شَكٌّ فِي الِإيمَانِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "يَنْتَهِي عَمَّا شَكَّ فِيهِ",
@@ -1858,7 +1886,8 @@
      "hisn_chapter": 41,
      "hisn_item": 2,
      "title_ar": "دُعَاءُ مَنْ أَصَابَهُ شَكٌّ فِي الِإيمَانِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "يَقُولُ: آمَنْتُ بِاللَّهِ وَرُسُلِهِ",
@@ -1868,7 +1897,8 @@
      "hisn_chapter": 41,
      "hisn_item": 3,
      "title_ar": "دُعَاءُ مَنْ أَصَابَهُ شَكٌّ فِي الِإيمَانِ",
-     "needs_review": true
+     "needs_review": true,
+     "held": true
     },
     {
      "text_ar": "يَقْرَأُ قَوْلَهُ تَعَالَى: {هُوَ الْأَوَّلُ وَالْآخِرُ وَالظَّاهِرُ وَالْبَاطِنُ وَهُوَ بِكُلِّ شَيْءٍ عَلِيمٌ}",
@@ -1878,7 +1908,8 @@
      "hisn_chapter": 41,
      "hisn_item": 4,
      "title_ar": "دُعَاءُ مَنْ أَصَابَهُ شَكٌّ فِي الِإيمَانِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "يَقُولُ: (أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ)، وَيَتْفُلْ عَلَى يَسَارِهِ",
@@ -1888,7 +1919,8 @@
      "hisn_chapter": 43,
      "hisn_item": 1,
      "title_ar": "دُعَاءُ الوَسْوَسَةِ فِي الصَّلَاةِ وَالقِرَاءَةِ",
-     "needs_review": true
+     "needs_review": true,
+     "held": true
     },
     {
      "text_ar": "الاِسْتِعَاذَةُ بِاللَّهِ مِنْهُ",
@@ -1898,7 +1930,8 @@
      "hisn_chapter": 46,
      "hisn_item": 1,
      "title_ar": "دُعَاءُ طَرْدِ الشَّيْطَانِ وَوَسَاوِسِهِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "الأَذَانُ",
@@ -1908,7 +1941,8 @@
      "hisn_chapter": 46,
      "hisn_item": 2,
      "title_ar": "دُعَاءُ طَرْدِ الشَّيْطَانِ وَوَسَاوِسِهِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "الأَذْكَارُ وَقِرَاءَةُ القُرْآنِ",
@@ -1918,7 +1952,8 @@
      "hisn_chapter": 46,
      "hisn_item": 3,
      "title_ar": "دُعَاءُ طَرْدِ الشَّيْطَانِ وَوَسَاوِسِهِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ التِي لَا يُجَاوِزُهُنَّ بَرٌّ وَلَا فَاجِرٌ مِنْ شَرِّ مَا خَلَقَ، وَبَرَأَ وَذَرَأَ، وَمِنْ شَرِّ مَا يَنْزِلُ مِنَ السَّمَاءِ، وَمِنْ شَرِّ مَا يَعْرُجُ فِيهَا، وَمِنْ شَرِّ مَا ذَرَأَ فِي الأَرْضِ، وَمِنْ شَرِّ مَا يَخْرُجُ مِنْهَا، وَمِنْ شَرِّ فِتَنِ اللَّيْلِ وَالنَّهَارِ، وَمِنْ شَرِّ كُلِّ طَارِقٍ إِلَّا طَارِقًا يَطْرُقُ بِخَيْرً يَا رَحْمَانُ",
@@ -1928,19 +1963,20 @@
      "hisn_chapter": 129,
      "hisn_item": 1,
      "title_ar": "مَا يَقُولُ لِرَدِّ كَيْدِ مَرَدَةِ الشَّيَاطِينِ",
-     "needs_review": true
+     "needs_review": true,
+     "held": true
     }
-   ]
+   ],
+   "source_fold": true
   },
   {
    "slug": "after-sin",
-   "name_ar": "ما يقول من أذنب ومن خاف الشرك",
+   "name_ar": "ما يقول ويفعل من أذنب ذنبًا",
    "hisn_chapters_in_source_file": [
     45,
     93
    ],
    "source_kind": "hisn",
-   "held_for_review": true,
    "added": "2026-12-30",
    "texts": [
     {
@@ -1951,7 +1987,8 @@
      "hisn_chapter": 45,
      "hisn_item": 1,
      "title_ar": "مَا يَقُولُ وَيَفْعَلُ مَنْ أَذْنَبَ ذَنْبًا",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أُشْرِكَ بِكَ وَأَنَا أَعْلَمُ، وَأَسْتَغْفِرُكَ لِمَا لَا أَعْلَمُ",
@@ -1961,13 +1998,15 @@
      "hisn_chapter": 93,
      "hisn_item": 1,
      "title_ar": "دُعَاءُ الخَوْفِ مِنَ الشِّرْكِ",
-     "needs_review": true
+     "needs_review": true,
+     "held": true
     }
-   ]
+   ],
+   "source_fold": true
   },
   {
    "slug": "sick-and-dying",
-   "name_ar": "أدعية المريض والمحتضر",
+   "name_ar": "فضل عيادة المريض ودعاء المريض",
    "hisn_chapters_in_source_file": [
     51,
     52,
@@ -1975,7 +2014,6 @@
     55
    ],
    "source_kind": "hisn",
-   "held_for_review": true,
    "added": "2026-12-30",
    "texts": [
     {
@@ -1986,7 +2024,8 @@
      "hisn_chapter": 51,
      "hisn_item": 1,
      "title_ar": "فَضْلُ عِيَادَةِ المَرِيضِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "اللَّهُمَّ اِغْفِرْ لِي وَاِرْحَمْنِي وَأَلْحِقْنِي بِالرَّفِيقِ الأَعْلَى",
@@ -1996,7 +2035,8 @@
      "hisn_chapter": 52,
      "hisn_item": 1,
      "title_ar": "دُعَاءُ المَرِيضِ الذِي يَئِسَ مِنْ حَيَاتِهِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "جَعَلَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ عِنْدَ مَوْتِهِ يُدْخِلُ يَدَيْهِ فِي المَاءِ فَيَمْسَحُ بِهِمَا وَجْهَهُ وَيَقُولُ: لَا إِلَهَ إِلَّا اللَّهُ إِنَّ لِلْمَوْتِ لَسَكَرَاتٌ",
@@ -2006,7 +2046,8 @@
      "hisn_chapter": 52,
      "hisn_item": 2,
      "title_ar": "دُعَاءُ المَرِيضِ الذِي يَئِسَ مِنْ حَيَاتِهِ",
-     "needs_review": true
+     "needs_review": true,
+     "held": true
     },
     {
      "text_ar": "لَا إِلَهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ، لَاإِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَا إِلَهَ إِلَّا اللَّهُ لَهُ المُلْكُ وَلَهُ الحَمْدُ، لَا إِلَهَ إِلَّا اللَّهُ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
@@ -2016,7 +2057,8 @@
      "hisn_chapter": 52,
      "hisn_item": 3,
      "title_ar": "دُعَاءُ المَرِيضِ الذِي يَئِسَ مِنْ حَيَاتِهِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "مَنْ كَانَ آخِرُ كَلَامِهِ (لَا إِلَهَ إِلَّا اللَّهُ) دَخَلَ الجَنَّةَ",
@@ -2026,7 +2068,8 @@
      "hisn_chapter": 53,
      "hisn_item": 1,
      "title_ar": "تَلْقِينُ المُحْتَضِرِ",
-     "needs_review": true
+     "needs_review": true,
+     "held": true
     },
     {
      "text_ar": "اللَّهُمَّ اِغْفِرْ لِفُلَانٍ - بِاِسْمِهِ - وَاِرْفَعْ دَرَجَتَهُ فِي المَهْدِيِّينَ، وَاخْلُفْهُ فِي عَقِبِهِ فِي الغَابِرِينَ، وَاِغْفِرْ لَنَا وَلَهُ يَا رَبَّ العَالَمِينَ، وَاِفْسَحْ لَهُ فِي قَبْرِهِ وَنَوِّرْ لَهُ فِيهِ",
@@ -2036,9 +2079,11 @@
      "hisn_chapter": 55,
      "hisn_item": 1,
      "title_ar": "الدُّعَاءُ عِنْدَ إِغْمَاضِ المَيِّتِ",
-     "needs_review": true
+     "needs_review": true,
+     "held": true
     }
-   ]
+   ],
+   "source_fold": true
   },
   {
    "slug": "burial",
@@ -2048,7 +2093,6 @@
     60
    ],
    "source_kind": "hisn",
-   "held_for_review": true,
    "added": "2026-12-30",
    "texts": [
     {
@@ -2059,7 +2103,8 @@
      "hisn_chapter": 59,
      "hisn_item": 1,
      "title_ar": "الدُّعَاءُ عِنْدَ إِدْخَالِ المَيِّتِ القَبْرَ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "اللَّهُمَّ اِغْفِرْ لَهُ، اللَّهُمَّ ثَبِّتْهُ",
@@ -2069,9 +2114,11 @@
      "hisn_chapter": 60,
      "hisn_item": 1,
      "title_ar": "الدُّعَاءُ بَعْدَ دَفْنِ المَيِّتِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     }
-   ]
+   ],
+   "source_fold": true
   },
   {
    "slug": "clear-weather",
@@ -2080,7 +2127,6 @@
     67
    ],
    "source_kind": "hisn",
-   "held_for_review": true,
    "added": "2026-12-30",
    "texts": [
     {
@@ -2091,20 +2137,21 @@
      "hisn_chapter": 67,
      "hisn_item": 1,
      "title_ar": "مِنْ أَدْعِيَةِ الاسْتِصْحَاءِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     }
-   ]
+   ],
+   "source_fold": true
   },
   {
-   "slug": "guest-and-drink",
-   "name_ar": "دعاء الضيف ومن سقاك وباكورة الثمر",
+   "slug": "first-fruits",
+   "name_ar": "الدعاء عند رؤية باكورة الثمر",
    "hisn_chapters_in_source_file": [
     72,
     73,
     77
    ],
    "source_kind": "hisn",
-   "held_for_review": true,
    "added": "2026-12-30",
    "texts": [
     {
@@ -2115,7 +2162,8 @@
      "hisn_chapter": 72,
      "hisn_item": 1,
      "title_ar": "دُعَاءُ الضَّيْفِ لِصَاحِبِ الطَّعَامِ",
-     "needs_review": true
+     "needs_review": true,
+     "held": true
     },
     {
      "text_ar": "اللَّهُمَّ أَطْعِمْ مَنْ أَطْعَمَنِي وَاسْقِ مَنْ سَقَانِي",
@@ -2125,7 +2173,8 @@
      "hisn_chapter": 73,
      "hisn_item": 1,
      "title_ar": "الدُّعَاءُ لِمَنْ سَقَاهُ أَوْ إِذَا أَرَادَ ذَلِكَ",
-     "needs_review": true
+     "needs_review": true,
+     "held": true
     },
     {
      "text_ar": "اللَّهُمَّ بَارِكْ لَنَا فِي ثَمَرِنَا، وبَارِكْ لَنَا فِي مَدِينَتِنَا وبَارِكْ لَنَا فِي صَاعِنَا، وبَارِكْ لَنَا فِي مُدِّنَا",
@@ -2135,9 +2184,11 @@
      "hisn_chapter": 77,
      "hisn_item": 1,
      "title_ar": "الدُّعَاءُ عِنْدَ رُؤْيَةِ بَاكُورَةِ الثَّمَرِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     }
-   ]
+   ],
+   "source_fold": true
   },
   {
    "slug": "fasting-manners",
@@ -2147,7 +2198,6 @@
     76
    ],
    "source_kind": "hisn",
-   "held_for_review": true,
    "added": "2026-12-30",
    "texts": [
     {
@@ -2158,7 +2208,8 @@
      "hisn_chapter": 75,
      "hisn_item": 1,
      "title_ar": "دُعَاءُ الصَّائِمِ إِذَا حَضَرَ الطَّعَامُ وَلَمْ يُفْطِرْ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "إِنِّي صَائِمٌ، إِنِّي صَائِمٌ",
@@ -2168,9 +2219,11 @@
      "hisn_chapter": 76,
      "hisn_item": 1,
      "title_ar": "مَا يَقُولُ الصَّائِمُ إِذَا سَابَّهُ أَحَدٌ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     }
-   ]
+   ],
+   "source_fold": true
   },
   {
    "slug": "before-intimacy",
@@ -2179,7 +2232,6 @@
     82
    ],
    "source_kind": "hisn",
-   "held_for_review": true,
    "added": "2026-12-30",
    "texts": [
     {
@@ -2190,9 +2242,11 @@
      "hisn_chapter": 82,
      "hisn_item": 1,
      "title_ar": "الدُّعَاءُ قَبْلَ إِتُيَانِ الزَّوْجَةِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     }
-   ]
+   ],
+   "source_fold": true
   },
   {
    "slug": "seeing-afflicted",
@@ -2201,7 +2255,6 @@
     84
    ],
    "source_kind": "hisn",
-   "held_for_review": true,
    "added": "2026-12-30",
    "texts": [
     {
@@ -2212,9 +2265,11 @@
      "hisn_chapter": 84,
      "hisn_item": 1,
      "title_ar": "دُعَاءُ مَنْ رَأَى مُبْتَلًى",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     }
-   ]
+   ],
+   "source_fold": true
   },
   {
    "slug": "thanking-people",
@@ -2228,7 +2283,6 @@
     94
    ],
    "source_kind": "hisn",
-   "held_for_review": true,
    "added": "2026-12-30",
    "texts": [
     {
@@ -2239,7 +2293,8 @@
      "hisn_chapter": 87,
      "hisn_item": 1,
      "title_ar": "الدُّعَاءُ لِمَنْ قَالَ غَفَرَ اللَّهُ لَكَ",
-     "needs_review": true
+     "needs_review": true,
+     "held": true
     },
     {
      "text_ar": "جَزَاكَ اللَّهُ خَيْرًا",
@@ -2249,7 +2304,8 @@
      "hisn_chapter": 88,
      "hisn_item": 1,
      "title_ar": "الدُّعَاءُ لِمَنْ صَنَعَ إِلَيْكَ مَعْرُوفًا",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "أَحَبَّكَ الذِي أَحْبَبْتَنِي لَهُ",
@@ -2259,7 +2315,8 @@
      "hisn_chapter": 90,
      "hisn_item": 1,
      "title_ar": "الدُّعَاءُ لِمَنْ قَالَ إِنِّي أُحِبُّكَ فِي اللَّهِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "بَارَكَ اللَّهُ لَكَ فِي أَهْلِكَ وَمَالِكَ",
@@ -2269,7 +2326,8 @@
      "hisn_chapter": 91,
      "hisn_item": 1,
      "title_ar": "الدُّعَاءُ لِمَنْ عَرَضَ عَلَيْكَ مَالَهُ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "بَارَكَ اللَّهُ لَكَ فِي أَهْلِكَ وَمَالِكَ، إِنَّمَا جَزَاءُ السَّلَفِ الحَمْدُ وَالأَدَاءُ",
@@ -2279,7 +2337,8 @@
      "hisn_chapter": 92,
      "hisn_item": 1,
      "title_ar": "الدُّعَاءُ لِمَنْ أَقْرَضَ عِنْدَ القَضَاءِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "وَفِيكَ بَارَكَ اللَّهُ",
@@ -2289,9 +2348,11 @@
      "hisn_chapter": 94,
      "hisn_item": 1,
      "title_ar": "الدُّعَاءُ لِمَنْ قَالَ بَارَكَ اللَّهُ فِيكَ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     }
-   ]
+   ],
+   "source_fold": true
   },
   {
    "slug": "greetings",
@@ -2302,7 +2363,6 @@
     110
    ],
    "source_kind": "hisn",
-   "held_for_review": true,
    "added": "2026-12-30",
    "texts": [
     {
@@ -2313,7 +2373,8 @@
      "hisn_chapter": 109,
      "hisn_item": 1,
      "title_ar": "إِفْشَاءُ السَّلَامِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "ثَلَاثٌ مَنْ جَمَعَهُنَّ فَقَدْ جَمَعَ الإِيمَانَ: (الإِنْصَافُ مِنْ نَفْسِكَ، وَبَذْلُ السَّلَامِ لِلْعَالَمِ، وَالإِنْفَاقُ مِنَ الإِقْتَارِ)",
@@ -2323,7 +2384,8 @@
      "hisn_chapter": 109,
      "hisn_item": 2,
      "title_ar": "إِفْشَاءُ السَّلَامِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "وَعَنْ عَبْدِاللَّهِ بْنِ عُمَرَ رَضِيَ اللَّهُ عَنْهُمَا: أَنَّ رَجُلًا سَأَلَ النَّبِيَّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: أَيُّ الإِسْلَامِ خَيْرٌ؟ قَالَ: (تُطْعِمُ الطَّعَامَ، وَتَقْرَأُ السَّلَامَ عَلَى مَنْ عَرَفْتَ وَمَنْ لَمْ تَعْرِفْ)",
@@ -2333,7 +2395,8 @@
      "hisn_chapter": 109,
      "hisn_item": 3,
      "title_ar": "إِفْشَاءُ السَّلَامِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "إِذَا سَلَّمَ عَلَيْكُمْ أَهْلُ الكِتَابِ فَقُولُوا: (وَعَلَيْكُمْ)",
@@ -2343,7 +2406,8 @@
      "hisn_chapter": 110,
      "hisn_item": 1,
      "title_ar": "كَيْفَ يَرُدُّ السَّلَامُ عَلَى الكَافِرِ إِذَا سَلَّمَ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "يَهْدِيكُمْ اللَّهُ وَيُصْلِحُ بَالَكُمْ",
@@ -2353,9 +2417,11 @@
      "hisn_chapter": 79,
      "hisn_item": 1,
      "title_ar": "مَا يُقَالُ لِلْكَافِرِ إِذَا عَطَسَ فَحَمِدَ اللَّهَ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     }
-   ]
+   ],
+   "source_fold": true
   },
   {
    "slug": "praise-and-insult",
@@ -2366,7 +2432,6 @@
     115
    ],
    "source_kind": "hisn",
-   "held_for_review": true,
    "added": "2026-12-30",
    "texts": [
     {
@@ -2377,7 +2442,8 @@
      "hisn_chapter": 113,
      "hisn_item": 1,
      "title_ar": "الدُّعَاءُ لِمَنْ سَبَبْتَهُ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "قَالَ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: (إِذَا كَانَ أَحَدُكُمُ مَادِحًا صَاحِبَهُ لَا مَحَالَةَ، فَلْيَقُلْ: أَحْسَبُ فُلَانًا وَاللَّهُ حَسِيبُهُ، وَلَا أُزَكِّي عَلَى اللَّهِ أَحَدًا، أَحْسِبُهُ - إِنْ كَانَ يَعْلَمُ ذَاكَ - كَذَا وَكَذَا)",
@@ -2387,7 +2453,8 @@
      "hisn_chapter": 114,
      "hisn_item": 1,
      "title_ar": "مَا يَقُولُ المُسْلِمُ إِذَا مَدَحَ المُسْلِمَ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "اللَّهُمَّ لَا تُؤَاخِذْنِي بِمَا يَقُولُونَ، وَاِغْفِرْ لِي مَا لَا يَعْلَمُونَ [وَاِجْعَلْنِي خَيْرًا مِمَّا يَظُنُّونَ]",
@@ -2397,9 +2464,11 @@
      "hisn_chapter": 115,
      "hisn_item": 1,
      "title_ar": "مَا يَقُولُ المُسْلِمُ إِذَا زُكِّيَ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     }
-   ]
+   ],
+   "source_fold": true
   },
   {
    "slug": "dajjal",
@@ -2408,7 +2477,6 @@
     89
    ],
    "source_kind": "hisn",
-   "held_for_review": true,
    "added": "2026-12-30",
    "texts": [
     {
@@ -2419,7 +2487,8 @@
      "hisn_chapter": 89,
      "hisn_item": 1,
      "title_ar": "مَا يَعْصِمُ اللَّهُ بِهِ مِنَ الدَّجَّالِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "وَالاِسْتِعَاذَةُ بِاللَّهِ مِنْ فِتْنَتِهِ عَقِبَ التَّشَهُّدِ الأَخِيرِ مِنْ كُلِّ صَلَاةٍ",
@@ -2429,19 +2498,20 @@
      "hisn_chapter": 89,
      "hisn_item": 2,
      "title_ar": "مَا يَعْصِمُ اللَّهُ بِهِ مِنَ الدَّجَّالِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     }
-   ]
+   ],
+   "source_fold": true
   },
   {
-   "slug": "omens-evil-eye",
-   "name_ar": "دعاء كراهية الطيرة ومن خشي أن يصيب بعينه",
+   "slug": "evil-eye",
+   "name_ar": "دعاء من خشي أن يصيب شيئًا بعينه",
    "hisn_chapters_in_source_file": [
     95,
     126
    ],
    "source_kind": "hisn",
-   "held_for_review": true,
    "added": "2026-12-30",
    "texts": [
     {
@@ -2452,7 +2522,8 @@
      "hisn_chapter": 95,
      "hisn_item": 1,
      "title_ar": "دُعَاءُ كَرَاهِيَّةِ الطِّيرَةِ",
-     "needs_review": true
+     "needs_review": true,
+     "held": true
     },
     {
      "text_ar": "إِذَا رَأَى أَحَدُكُمْ مِنْ أَخِيهِ، أَوْ مِنْ نَفْسِهِ، أَوْ مِنْ مَالِهِ مَا يُعْجِبُهُ [فَلْيَدْعُ لَهُ بِالبَرَكَةِ] فَإِنَّ العَيْنَ حَقٌّ",
@@ -2462,9 +2533,11 @@
      "hisn_chapter": 126,
      "hisn_item": 1,
      "title_ar": "دُعَاءُ مَنْ خَشِيَ أَنْ يُصِيبَ شَيْئًا بِعَيْنِهِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     }
-   ]
+   ],
+   "source_fold": true
   },
   {
    "slug": "travel-more",
@@ -2478,7 +2551,6 @@
     105
    ],
    "source_kind": "hisn",
-   "held_for_review": true,
    "added": "2026-12-30",
    "texts": [
     {
@@ -2489,7 +2561,8 @@
      "hisn_chapter": 98,
      "hisn_item": 1,
      "title_ar": "دُعَاءُ دُخُولِ القَرْيَةِ أَو البَلْدَةِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "أَسْتَوْدِعُكُمُ اللَّهَ الذِي لَا تَضِيعُ وَدَائِعُهُ",
@@ -2499,7 +2572,8 @@
      "hisn_chapter": 101,
      "hisn_item": 1,
      "title_ar": "دُعَاءُ المُسَافِرِ لِلْمُقِيمِ",
-     "needs_review": true
+     "needs_review": true,
+     "held": true
     },
     {
      "text_ar": "أَسْتَوْدِعُ اللَّهَ دِينَكَ، وَأَمَانَتَكَ، وَخَوَاتِيمَ عَمَلِكَ",
@@ -2509,7 +2583,8 @@
      "hisn_chapter": 102,
      "hisn_item": 1,
      "title_ar": "دُعَاءُ المُقِيمِ لِلْمُسَافِرِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "زَوَّدَكَ اللَّهُ التَّقْوَى، وَغَفَرَ ذَنْبَكَ، وَيَسَّرَ لَكَ الخَيْرَ حَيْثُ مَا كُنْتَ",
@@ -2519,7 +2594,8 @@
      "hisn_chapter": 102,
      "hisn_item": 2,
      "title_ar": "دُعَاءُ المُقِيمِ لِلْمُسَافِرِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "قَالَ جَابِرٌ رَضِيَ اللَّهُ عَنْهُ: (كُنَّا إِذَا صَعَدْنَا كَبَّرْنَا، وَإِذَا نَزَلْنَا سَبَّحْنَا)",
@@ -2529,7 +2605,8 @@
      "hisn_chapter": 103,
      "hisn_item": 1,
      "title_ar": "التَّكْبِيرُ وَالتَّسْبِيحُ فِي سَيْرِ السَّفَرِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "سَمَّـِعَ سَامِعٌ بِحَمْدِ اللَّهِ، وَحُسْنِ بَلَائِهِ عَلَيْنَا. رَبَّنَا صَاحِبْنَا، وَأَفْضِلْ عَلَيْنَا عَائِذًا بِاللَّهِ مِنَ النَّارِ",
@@ -2539,7 +2616,8 @@
      "hisn_chapter": 104,
      "hisn_item": 1,
      "title_ar": "دُعَاءُ المُسَافِرِ إِذَا أَسْحَرَ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَاتِ مِنْ شَرِّ مَا خَلَقَ",
@@ -2549,20 +2627,21 @@
      "hisn_chapter": 105,
      "hisn_item": 1,
      "title_ar": "الدُّعَاءُ إِذَا نَزَلَ مَنْزِلًا فِي سَفَرٍ أَوْ غَيْرِهِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     }
-   ]
+   ],
+   "source_fold": true
   },
   {
    "slug": "good-news",
-   "name_ar": "ما يقول عند الأمر السار أو المكروه",
+   "name_ar": "ما يقول عند الأمر السار والتعجب",
    "hisn_chapters_in_source_file": [
     107,
     123,
     124
    ],
    "source_kind": "hisn",
-   "held_for_review": true,
    "added": "2026-12-30",
    "texts": [
     {
@@ -2573,7 +2652,8 @@
      "hisn_chapter": 107,
      "hisn_item": 1,
      "title_ar": "مَا يَقُولُ مَنْ أَتَاهُ أَمْرٌ يَسُرُّهُ أَوْ يَكْرَهُهُ",
-     "needs_review": true
+     "needs_review": true,
+     "held": true
     },
     {
      "text_ar": "سُبْحَانَ اللَّهِ",
@@ -2583,7 +2663,8 @@
      "hisn_chapter": 123,
      "hisn_item": 1,
      "title_ar": "دُعَاءُ التَّعَجُّبِ وَالأَمْرِ السَّارِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "اللَّهُ أَكْبَرُ",
@@ -2593,7 +2674,8 @@
      "hisn_chapter": 123,
      "hisn_item": 2,
      "title_ar": "دُعَاءُ التَّعَجُّبِ وَالأَمْرِ السَّارِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "كَانَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ إِذَا أَتَاهُ أَمْرٌ يَسُرُّهُ أَوْ يُسَرُّ بِهِ خَرَّ سَاجِدًا شُكْرًا لِلَّهِ تَبَارَكَ وَتَعَالَى",
@@ -2603,9 +2685,11 @@
      "hisn_chapter": 124,
      "hisn_item": 1,
      "title_ar": "مَا يَفْعَلُ مَنْ أَتَاهُ أَمْرٌ يَسُرُّهُ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     }
-   ]
+   ],
+   "source_fold": true
   },
   {
    "slug": "hajj-takbir",
@@ -2615,7 +2699,6 @@
     122
    ],
    "source_kind": "hisn",
-   "held_for_review": true,
    "added": "2026-12-30",
    "texts": [
     {
@@ -2626,7 +2709,8 @@
      "hisn_chapter": 117,
      "hisn_item": 1,
      "title_ar": "التَّكْبِيرُ إِذَا أَتَى الرُّكْنَ الأَسْوَدَ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "يُكَبِّرُ كُلَّمَا رَمَى بِحَصَاةٍ عِنْدَ الجِمَارِ الثَّلَاثِ، ثُمَّ يَتَقَدَّمُ، وَيَقِفُ يَدْعُو مُسْتَقْبِلَ القِبْلَةِ، رَافِعًا يَدَيْهِ بَعْدَ الجَمْرَةِ الأُولَى وَالثَّانِيَةِ. أَمَّا جَمْرَةُ العَقَبَةِ فَيَرْمِيهَا وَيُكَبِّرُ عِنْدَ كُلِّ حَصَاةٍ وَيَنْصَرِفُ وَلَا يَقِفُ عِنْدَهَا",
@@ -2636,9 +2720,11 @@
      "hisn_chapter": 122,
      "hisn_item": 1,
      "title_ar": "التَّكْبِيرُ عِنْدَ رَمْيِ الجِمَارِ مَعَ كُلِّ حَصَاةٍ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     }
-   ]
+   ],
+   "source_fold": true
   },
   {
    "slug": "dogs-barking",
@@ -2658,9 +2744,11 @@
      "hisn_chapter": 112,
      "hisn_item": 1,
      "title_ar": "الدُّعَاءُ عِنْدَ سَمَاعِ نُبَاحِ الكِلَابِ بِاللَّيْلِ",
-     "needs_review": true
+     "needs_review": true,
+     "held": true
     }
-   ]
+   ],
+   "source_fold": true
   },
   {
    "slug": "slaughter",
@@ -2669,7 +2757,6 @@
     128
    ],
    "source_kind": "hisn",
-   "held_for_review": true,
    "added": "2026-12-30",
    "texts": [
     {
@@ -2680,9 +2767,11 @@
      "hisn_chapter": 128,
      "hisn_item": 1,
      "title_ar": "مَا يَقُولُ عِنْدَ الذَّبْحِ أَوْ النَّحْرِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     }
-   ]
+   ],
+   "source_fold": true
   },
   {
    "slug": "prophet-tasbih",
@@ -2691,7 +2780,6 @@
     132
    ],
    "source_kind": "hisn",
-   "held_for_review": true,
    "added": "2026-12-30",
    "texts": [
     {
@@ -2702,9 +2790,11 @@
      "hisn_chapter": 132,
      "hisn_item": 1,
      "title_ar": "كَيْفَ كَانَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يُسَبِّحُ؟",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     }
-   ]
+   ],
+   "source_fold": true
   },
   {
    "slug": "general-manners",
@@ -2724,9 +2814,11 @@
      "hisn_chapter": 133,
      "hisn_item": 1,
      "title_ar": "مِنْ أَنْوَاعِ الخَيْرِ وَالآدَابِ الجَامِعَةِ",
-     "needs_review": true
+     "needs_review": true,
+     "held": true
     }
-   ]
+   ],
+   "source_fold": true
   },
   {
    "slug": "after-prayer-more",
@@ -2735,7 +2827,6 @@
     25
    ],
    "source_kind": "hisn",
-   "held_for_review": true,
    "added": "2026-12-30",
    "texts": [
     {
@@ -2746,7 +2837,8 @@
      "hisn_chapter": 25,
      "hisn_item": 2,
      "title_ar": "الأَذْكَارُ بَعْدَ السَّلَامِ مِنَ الصَّلَاةِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ المُلْكُ وَلَهُ الحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ، لَا إِلَهَ إِلَّا اللَّهُ، وَلَا نَعْبُدُ إِلَّا إِيَّاهُ، لَهُ النِّعْمَةُ وَلَهُ الفَضْلُ، وَلَهُ الثَّنَاءُ الحَسَنُ، لَا إِلَهَ إِلَّا اللَّهُ مُخْلِصِينَ لَهُ الدِّينَ وَلَوْ كَرِهَ الكَافِرُونَ",
@@ -2756,7 +2848,8 @@
      "hisn_chapter": 25,
      "hisn_item": 3,
      "title_ar": "الأَذْكَارُ بَعْدَ السَّلَامِ مِنَ الصَّلَاةِ",
-     "needs_review": true
+     "needs_review": true,
+     "held": true
     },
     {
      "text_ar": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ\n{قُلْ هُوَ اللَّهُ أَحَدٌ * اللَّهُ الصَّمَدُ * لَمْ يَلِدْ وَلَمْ يُولَدْ * وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ}\n\nبِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ\n{قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ * مِن شَرِّ مَا خَلَقَ * وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ * وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ * وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ}\n\nبِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ\n{قُلْ أَعُوذُ بِرَبِّ النَّاسِ * مَلِكِ النَّاسِ * إِلَهِ النَّاسِ * مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ * الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ * مِنَ الْجِنَّةِ وَالنَّاسِ}",
@@ -2766,7 +2859,8 @@
      "hisn_chapter": 25,
      "hisn_item": 5,
      "title_ar": "الأَذْكَارُ بَعْدَ السَّلَامِ مِنَ الصَّلَاةِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ\n{اللّهُ لاَ إِلَـهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ}",
@@ -2776,7 +2870,8 @@
      "hisn_chapter": 25,
      "hisn_item": 6,
      "title_ar": "الأَذْكَارُ بَعْدَ السَّلَامِ مِنَ الصَّلَاةِ",
-     "needs_review": true
+     "needs_review": true,
+     "held": true
     },
     {
      "text_ar": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ المُلْكُ وَلَهُ الحَمْدُ، يُحْيِي وَيُمِيتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ\n(بَعْدَ صَلَاةِ المَغْرِبِ وَالصُّبْحِ)",
@@ -2786,7 +2881,8 @@
      "hisn_chapter": 25,
      "hisn_item": 7,
      "title_ar": "الأَذْكَارُ بَعْدَ السَّلَامِ مِنَ الصَّلَاةِ",
-     "needs_review": true
+     "needs_review": true,
+     "held": true
     },
     {
      "text_ar": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وعَمَلًا مُتَقَبَّلًا\n(بَعْدَ السَّلَامِ مِنْ صَلَاةِ الفَجْرِ)",
@@ -2796,9 +2892,11 @@
      "hisn_chapter": 25,
      "hisn_item": 8,
      "title_ar": "الأَذْكَارُ بَعْدَ السَّلَامِ مِنَ الصَّلَاةِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     }
-   ]
+   ],
+   "source_fold": true
   },
   {
    "slug": "morning-more",
@@ -2807,7 +2905,6 @@
     27
    ],
    "source_kind": "hisn",
-   "held_for_review": true,
    "added": "2026-12-30",
    "texts": [
     {
@@ -2818,7 +2915,8 @@
      "hisn_chapter": 27,
      "hisn_item": 1,
      "title_ar": "أَذْكَارُ الصَّبَاحِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ",
@@ -2828,7 +2926,8 @@
      "hisn_chapter": 27,
      "hisn_item": 7,
      "title_ar": "أَذْكَارُ الصَّبَاحِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الحَمْدُ وَلَكَ الشُّكْرُ",
@@ -2838,7 +2937,8 @@
      "hisn_chapter": 27,
      "hisn_item": 8,
      "title_ar": "أَذْكَارُ الصَّبَاحِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ العَرْشِ العَظِيمِ",
@@ -2848,7 +2948,8 @@
      "hisn_chapter": 27,
      "hisn_item": 10,
      "title_ar": "أَذْكَارُ الصَّبَاحِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "اللَّهُمَّ عَالِمَ الغَيْبِ وَالشَّهَادَةِ، فَاطِرَ السَّمَوَاتِ وَالأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ",
@@ -2858,7 +2959,8 @@
      "hisn_chapter": 27,
      "hisn_item": 12,
      "title_ar": "أَذْكَارُ الصَّبَاحِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "أَصْبَحْنَا وَأَصْبَحَ المُلْكُ لِلَّهِ رَبِّ العَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذَا اليَوْمِ: فَتْحَهُ، وَنَصْرَهُ، وَنُورَهُ، وَبَرَكَتَهُ، وَهُدَاهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ",
@@ -2868,7 +2970,8 @@
      "hisn_chapter": 27,
      "hisn_item": 16,
      "title_ar": "أَذْكَارُ الصَّبَاحِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "أَصْبَحْنَا عَلَى فِطْرَةِ الإِسْلَامِ وَعَلَى كَلِمَةِ الإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ المُشْرِكِينَ",
@@ -2878,7 +2981,8 @@
      "hisn_chapter": 27,
      "hisn_item": 17,
      "title_ar": "أَذْكَارُ الصَّبَاحِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ المُلْكُ وَلَهُ الحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
@@ -2888,7 +2992,8 @@
      "hisn_chapter": 27,
      "hisn_item": 19,
      "title_ar": "أَذْكَارُ الصَّبَاحِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا",
@@ -2898,7 +3003,8 @@
      "hisn_chapter": 27,
      "hisn_item": 22,
      "title_ar": "أَذْكَارُ الصَّبَاحِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ",
@@ -2908,9 +3014,11 @@
      "hisn_chapter": 27,
      "hisn_item": 24,
      "title_ar": "أَذْكَارُ الصَّبَاحِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     }
-   ]
+   ],
+   "source_fold": true
   },
   {
    "slug": "evening-more",
@@ -2919,7 +3027,6 @@
     28
    ],
    "source_kind": "hisn",
-   "held_for_review": true,
    "added": "2026-12-30",
    "texts": [
     {
@@ -2930,7 +3037,8 @@
      "hisn_chapter": 28,
      "hisn_item": 1,
      "title_ar": "أَذْكَارُ المَسَاءِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ",
@@ -2940,7 +3048,8 @@
      "hisn_chapter": 28,
      "hisn_item": 7,
      "title_ar": "أَذْكَارُ المَسَاءِ",
-     "needs_review": true
+     "needs_review": true,
+     "held": true
     },
     {
      "text_ar": "اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الحَمْدُ وَلَكَ الشُّكْرُ",
@@ -2950,7 +3059,8 @@
      "hisn_chapter": 28,
      "hisn_item": 8,
      "title_ar": "أَذْكَارُ المَسَاءِ",
-     "needs_review": true
+     "needs_review": true,
+     "held": true
     },
     {
      "text_ar": "حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ العَرْشِ العَظِيمِ",
@@ -2960,7 +3070,8 @@
      "hisn_chapter": 28,
      "hisn_item": 10,
      "title_ar": "أَذْكَارُ المَسَاءِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "اللَّهُمَّ عَالِمَ الغَيْبِ وَالشَّهَادَةِ، فَاطِرَ السَّمَوَاتِ وَالأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ",
@@ -2970,7 +3081,8 @@
      "hisn_chapter": 28,
      "hisn_item": 12,
      "title_ar": "أَذْكَارُ المَسَاءِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "أَمْسَيْنَا وَأَمْسَى المُلْكُ لِلَّهِ رَبِّ العَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذِهِ اللَّيْلَةِ: فَتْحَهَا، وَنَصْرَهَا، وَنُورَهَا، وَبَرَكَتَهَا، وَهُدَاهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهَا وَشَرِّ مَا بَعْدَهَا",
@@ -2980,7 +3092,8 @@
      "hisn_chapter": 28,
      "hisn_item": 16,
      "title_ar": "أَذْكَارُ المَسَاءِ",
-     "needs_review": true
+     "needs_review": true,
+     "held": true
     },
     {
      "text_ar": "أَمْسَيْنَا عَلَى فِطْرَةِ الإِسْلَامِ وَعَلَى كَلِمَةِ الإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ المُشْرِكِينَ",
@@ -2990,7 +3103,8 @@
      "hisn_chapter": 28,
      "hisn_item": 17,
      "title_ar": "أَذْكَارُ المَسَاءِ",
-     "needs_review": true
+     "needs_review": true,
+     "held": true
     },
     {
      "text_ar": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ المُلْكُ وَلَهُ الحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
@@ -3000,7 +3114,8 @@
      "hisn_chapter": 28,
      "hisn_item": 19,
      "title_ar": "أَذْكَارُ المَسَاءِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",
@@ -3010,7 +3125,8 @@
      "hisn_chapter": 28,
      "hisn_item": 20,
      "title_ar": "أَذْكَارُ المَسَاءِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ",
@@ -3020,9 +3136,11 @@
      "hisn_chapter": 28,
      "hisn_item": 22,
      "title_ar": "أَذْكَارُ المَسَاءِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     }
-   ]
+   ],
+   "source_fold": true
   },
   {
    "slug": "sleep-more",
@@ -3031,7 +3149,6 @@
     29
    ],
    "source_kind": "hisn",
-   "held_for_review": true,
    "added": "2026-12-30",
    "texts": [
     {
@@ -3042,7 +3159,8 @@
      "hisn_chapter": 29,
      "hisn_item": 4,
      "title_ar": "أَذْكَارُ النَّوْمِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "اللَّهُمَّ إِنَّكَ خَلَقْتَ نَفْسِي وَأَنْتَ تَوَفَّاهَا، لَكَ مَمَاتُهَا وَمَحْيَاهَا، إِنْ أَحْيَيْتَهَا فَاحْفَظْهَا، وَإِنْ أَمَتَّهَا فَاغْفِرْ لَهَا، اللَّهُمَّ إِنِّي أَسْأَلُكَ العَافِيَةَ",
@@ -3052,7 +3170,8 @@
      "hisn_chapter": 29,
      "hisn_item": 5,
      "title_ar": "أَذْكَارُ النَّوْمِ",
-     "needs_review": true
+     "needs_review": true,
+     "held": true
     },
     {
      "text_ar": "اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ",
@@ -3062,7 +3181,8 @@
      "hisn_chapter": 29,
      "hisn_item": 6,
      "title_ar": "أَذْكَارُ النَّوْمِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "سُبْحَانَ اللَّهِ",
@@ -3072,7 +3192,8 @@
      "hisn_chapter": 29,
      "hisn_item": 8,
      "title_ar": "أَذْكَارُ النَّوْمِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "الحَمْدُ لِلَّهِ",
@@ -3082,7 +3203,8 @@
      "hisn_chapter": 29,
      "hisn_item": 9,
      "title_ar": "أَذْكَارُ النَّوْمِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "اللَّهُ أَكْبَرُ",
@@ -3092,7 +3214,8 @@
      "hisn_chapter": 29,
      "hisn_item": 10,
      "title_ar": "أَذْكَارُ النَّوْمِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "اللَّهُمَّ رَبَّ السَّمَوَاتِ السَّبْعِ وَرَبَّ الأَرْضِ، وَرَبَّ العَرْشِ العَظِيمِ، رَبَّنَا وَرَبَّ كُلَّ شَيْءٍ، فَالِقَ الحَبِّ وَالنَّوَى، وَمُنْزِلَ التَّوْرَاةِ وَالِإنْجِيلِ، وَالفُرْقَانِ، أَعُوذُ بِكَ مِنْ شَرِّ كُلِّ شَيْءٍ أَنْتَ آخِذٌ بِنَاصِيَتِهِ، اللَّهُمَّ أَنْتَ الأَوَّلُ فَلَيْسَ قَبْلَكَ شَيْءٌ، وَأَنْتَ الآخِرُ فَلَيْسَ بَعْدَكَ شَيْءٌ، وَأَنْتَ الظَّاهِرُ فَلَيْسَ فَوْقَكَ شَيْءٌ، وَأَنْتَ البَاطِنُ فَلَيْسَ دُونَكَ شَيْءٌ، اقْضِ عَنَّا الدَّيْنَ وَاغْنِنَا مِنَ الفَقْرِ",
@@ -3102,7 +3225,8 @@
      "hisn_chapter": 29,
      "hisn_item": 11,
      "title_ar": "أَذْكَارُ النَّوْمِ",
-     "needs_review": true
+     "needs_review": true,
+     "held": true
     },
     {
      "text_ar": "الحَمْدُ لِلَّهِ الذِي أَطْعَمَنَا وَسَقَانَا وَكَفَانَا وَآوَانَا فَكَمْ مِمَّنْ لَا كَافِيَ لَهُ وَلَا مُؤْوِي",
@@ -3112,7 +3236,8 @@
      "hisn_chapter": 29,
      "hisn_item": 12,
      "title_ar": "أَذْكَارُ النَّوْمِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "اللَّهُمَّ عَالِمَ الغَيْبِ وَالشَّهَادَةِ، فَاطِرَ السَّمَوَاتِ وَالأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشَرَكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّه إِلَى مُسْلِمٍ",
@@ -3122,7 +3247,8 @@
      "hisn_chapter": 29,
      "hisn_item": 13,
      "title_ar": "أَذْكَارُ النَّوْمِ",
-     "needs_review": true
+     "needs_review": true,
+     "hisn_crosscheck": "letters match rn0x/hisn_almuslim_json, reference numbers in its footnotes (2026-12-31)"
     },
     {
      "text_ar": "يَقْرَأُ {ألم * تَنْزِيل ...} (سُورَةُ السَّجْدَة)\nوَ{تَبَارَكَ الذِي بِيَدِهِ المُلْكُ ...} (سُورَةُ المُلْكِ)",
@@ -3132,9 +3258,11 @@
      "hisn_chapter": 29,
      "hisn_item": 14,
      "title_ar": "أَذْكَارُ النَّوْمِ",
-     "needs_review": true
+     "needs_review": true,
+     "held": true
     }
-   ]
+   ],
+   "source_fold": true
   }
  ]
 }

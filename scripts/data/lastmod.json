@@ -8,8 +8,8 @@
 "h": "4326894d0caf66b9"
 },
 "adhkar": {
-"d": "2026-12-27",
-"h": "97fa31cba7d35a04"
+"d": "2026-12-31",
+"h": "1357a001b1bc296d"
 },
 "adhkar/adhan": {
 "d": "2026-12-27",
@@ -20,16 +20,12 @@
 "h": "7cf34250d7207b0e"
 },
 "adhkar/after-prayer-more": {
-"d": "2026-12-30",
-"h": "e36e8293c11000cf"
+"d": "2026-12-31",
+"h": "9ceaa466c25eda78"
 },
 "adhkar/after-sin": {
-"d": "2026-12-30",
-"h": "bba42e019c584234"
-},
-"adhkar/after-witr": {
-"d": "2026-12-30",
-"h": "60ff06ce0423f636"
+"d": "2026-12-31",
+"h": "d76df5a4742c5cf5"
 },
 "adhkar/anger": {
 "d": "2026-12-27",
@@ -40,24 +36,24 @@
 "h": "6443b25a7623370d"
 },
 "adhkar/before-intimacy": {
-"d": "2026-12-30",
-"h": "2af2097f85c5d491"
+"d": "2026-12-31",
+"h": "56b425c5aa84bc9e"
 },
 "adhkar/between-two-sujud": {
-"d": "2026-12-30",
-"h": "843a7464eafe6a34"
+"d": "2026-12-31",
+"h": "4a3e6fa537154719"
 },
 "adhkar/burial": {
-"d": "2026-12-30",
-"h": "2fe013db504dbad4"
+"d": "2026-12-31",
+"h": "51a37d907b250ad4"
 },
 "adhkar/calamity": {
 "d": "2026-12-31",
 "h": "1e42b271a7b1195c"
 },
 "adhkar/clear-weather": {
-"d": "2026-12-30",
-"h": "7ac5e64b3d5c2105"
+"d": "2026-12-31",
+"h": "8b20a36f2395b1e5"
 },
 "adhkar/clothes": {
 "d": "2026-12-31",
@@ -68,8 +64,8 @@
 "h": "5d0ee122368a0cda"
 },
 "adhkar/dajjal": {
-"d": "2026-12-30",
-"h": "e20f34f82a1acb8a"
+"d": "2026-12-31",
+"h": "437a546825e6c66b"
 },
 "adhkar/debt": {
 "d": "2026-12-31",
@@ -78,10 +74,6 @@
 "adhkar/distress": {
 "d": "2026-12-31",
 "h": "445dcb8a06368eca"
-},
-"adhkar/dogs-barking": {
-"d": "2026-12-30",
-"h": "865d2168ef533a8b"
 },
 "adhkar/dreams": {
 "d": "2026-12-31",
@@ -124,8 +116,8 @@
 "h": "c2e26065caca39c7"
 },
 "adhkar/dua-in-ruku": {
-"d": "2026-12-30",
-"h": "6d2a2068a3c3a67c"
+"d": "2026-12-31",
+"h": "95899ef23197f407"
 },
 "adhkar/dua-in-sujud": {
 "d": "2026-12-27",
@@ -148,40 +140,40 @@
 "h": "eae38f7705318207"
 },
 "adhkar/evening-more": {
-"d": "2026-12-30",
-"h": "5e2247ce9a83fec9"
+"d": "2026-12-31",
+"h": "d39f116ea76b769f"
+},
+"adhkar/evil-eye": {
+"d": "2026-12-31",
+"h": "34c74e7c053f5acb"
 },
 "adhkar/fasting-manners": {
-"d": "2026-12-30",
-"h": "6816f5b33c7edd64"
+"d": "2026-12-31",
+"h": "907a8f873797b762"
 },
 "adhkar/fear-of-enemy": {
-"d": "2026-12-30",
-"h": "1e29b9b552ee6dd5"
+"d": "2026-12-31",
+"h": "eb82384e78b01b5b"
+},
+"adhkar/first-fruits": {
+"d": "2026-12-31",
+"h": "c8b1c7a1576265c8"
 },
 "adhkar/food": {
 "d": "2026-12-31",
 "h": "93af944247384aa2"
 },
-"adhkar/general-manners": {
-"d": "2026-12-30",
-"h": "4af8306a534a235e"
-},
 "adhkar/good-news": {
-"d": "2026-12-30",
-"h": "3afa9640a69de879"
+"d": "2026-12-31",
+"h": "227c15ad5d5d2436"
 },
 "adhkar/greetings": {
-"d": "2026-12-30",
-"h": "0e138a704616bc43"
-},
-"adhkar/guest-and-drink": {
-"d": "2026-12-30",
-"h": "f193b30612b96c0a"
+"d": "2026-12-31",
+"h": "81fbe047cc10d70c"
 },
 "adhkar/hajj-takbir": {
-"d": "2026-12-30",
-"h": "c871ec3cde3cb47c"
+"d": "2026-12-31",
+"h": "2fe7a04022a9c601"
 },
 "adhkar/hajj-umrah-duas": {
 "d": "2026-12-27",
@@ -208,8 +200,8 @@
 "h": "211c37c227f7004f"
 },
 "adhkar/morning-more": {
-"d": "2026-12-30",
-"h": "83af8b4bd2400c98"
+"d": "2026-12-31",
+"h": "c3710ad7f2ce4d01"
 },
 "adhkar/mosque": {
 "d": "2026-12-31",
@@ -220,24 +212,20 @@
 "h": "b3dacc3a3f6d36ee"
 },
 "adhkar/night-fear": {
-"d": "2026-12-30",
-"h": "92b211768258990c"
-},
-"adhkar/omens-evil-eye": {
-"d": "2026-12-30",
-"h": "5b6c59c8bf79147f"
+"d": "2026-12-31",
+"h": "693b4a9c046f6d3e"
 },
 "adhkar/opening-dua": {
 "d": "2026-12-27",
 "h": "f70b4e155ca0443c"
 },
 "adhkar/praise-and-insult": {
-"d": "2026-12-30",
-"h": "5db827c32ecdf309"
+"d": "2026-12-31",
+"h": "6309915ddc0abbea"
 },
 "adhkar/prophet-tasbih": {
-"d": "2026-12-30",
-"h": "c5b748d2e6e701ed"
+"d": "2026-12-31",
+"h": "05514069d77347c0"
 },
 "adhkar/qunut-witr": {
 "d": "2026-12-27",
@@ -256,40 +244,40 @@
 "h": "84fc86ac961e3d71"
 },
 "adhkar/seeing-afflicted": {
-"d": "2026-12-30",
-"h": "fa198ea3878fde81"
+"d": "2026-12-31",
+"h": "ef6b8e2819d4f65a"
 },
 "adhkar/sick-and-dying": {
-"d": "2026-12-30",
-"h": "1b7913ac919b38a9"
+"d": "2026-12-31",
+"h": "648263ea29b38994"
 },
 "adhkar/slaughter": {
-"d": "2026-12-30",
-"h": "203d79ccac02ebe4"
+"d": "2026-12-31",
+"h": "e68834d79ef4b943"
 },
 "adhkar/sleep": {
 "d": "2026-12-27",
 "h": "a2700cb140f48b87"
 },
 "adhkar/sleep-more": {
-"d": "2026-12-30",
-"h": "995109c92e2a9f2f"
+"d": "2026-12-31",
+"h": "16c3539911e94286"
 },
 "adhkar/sneezing": {
 "d": "2026-12-29",
 "h": "af9d8d3e56190534"
 },
 "adhkar/sujud-tilawa": {
-"d": "2026-12-30",
-"h": "ee328da0b79f20e1"
+"d": "2026-12-31",
+"h": "751fcf8371bc295d"
 },
 "adhkar/tashahhud": {
-"d": "2026-12-30",
-"h": "cdbec875a2ae31dc"
+"d": "2026-12-31",
+"h": "7c221d714d08644c"
 },
 "adhkar/thanking-people": {
-"d": "2026-12-30",
-"h": "6e2d24ad9840e87c"
+"d": "2026-12-31",
+"h": "432bb46006fda149"
 },
 "adhkar/toilet": {
 "d": "2026-12-29",
@@ -300,8 +288,8 @@
 "h": "378ed522066edc70"
 },
 "adhkar/travel-more": {
-"d": "2026-12-30",
-"h": "36ac6c0252d4c0a0"
+"d": "2026-12-31",
+"h": "884d506d4255664c"
 },
 "adhkar/virtues-of-tasbih": {
 "d": "2026-12-27",
@@ -320,8 +308,8 @@
 "h": "8a4a021a031fdc4f"
 },
 "adhkar/waswasa": {
-"d": "2026-12-30",
-"h": "64a02378c070e925"
+"d": "2026-12-31",
+"h": "b57360758fb571fc"
 },
 "adhkar/wind-thunder": {
 "d": "2026-12-29",
@@ -348,8 +336,8 @@
 "h": "08a8b4eca90d8cbb"
 },
 "en/adhkar": {
-"d": "2026-12-30",
-"h": "619045639661c358"
+"d": "2026-12-31",
+"h": "a7f3d62a2e4c2d79"
 },
 "en/adhkar/adhan": {
 "d": "2026-12-30",
@@ -359,6 +347,14 @@
 "d": "2026-12-27",
 "h": "7628c13087732cdf"
 },
+"en/adhkar/after-prayer-more": {
+"d": "2026-12-31",
+"h": "d2b5c41c525f9c79"
+},
+"en/adhkar/after-sin": {
+"d": "2026-12-31",
+"h": "ead74fe477571827"
+},
 "en/adhkar/anger": {
 "d": "2026-12-27",
 "h": "89bffd211115c7d3"
@@ -367,9 +363,25 @@
 "d": "2026-12-27",
 "h": "c0a3cf950144c707"
 },
+"en/adhkar/before-intimacy": {
+"d": "2026-12-31",
+"h": "9cb46cbf687908f0"
+},
+"en/adhkar/between-two-sujud": {
+"d": "2026-12-31",
+"h": "0ba51b795d627d37"
+},
+"en/adhkar/burial": {
+"d": "2026-12-31",
+"h": "d58b7bafb37c4481"
+},
 "en/adhkar/calamity": {
 "d": "2026-12-30",
 "h": "c2a33381a760c9e8"
+},
+"en/adhkar/clear-weather": {
+"d": "2026-12-31",
+"h": "490e51182af500a9"
 },
 "en/adhkar/clothes": {
 "d": "2026-12-30",
@@ -378,6 +390,10 @@
 "en/adhkar/condolence": {
 "d": "2026-12-29",
 "h": "b664f8e69de5e634"
+},
+"en/adhkar/dajjal": {
+"d": "2026-12-31",
+"h": "71a9ceb975cfa38c"
 },
 "en/adhkar/debt": {
 "d": "2026-12-27",
@@ -423,6 +439,10 @@
 "d": "2026-12-27",
 "h": "4a21d28dce7b3d08"
 },
+"en/adhkar/dua-in-ruku": {
+"d": "2026-12-31",
+"h": "cdfa161ea954d535"
+},
 "en/adhkar/dua-in-sujud": {
 "d": "2026-12-27",
 "h": "8a9a15c54046617e"
@@ -443,9 +463,41 @@
 "d": "2026-12-30",
 "h": "f657830b18da9099"
 },
+"en/adhkar/evening-more": {
+"d": "2026-12-31",
+"h": "9aa197af63f4ee9f"
+},
+"en/adhkar/evil-eye": {
+"d": "2026-12-31",
+"h": "b9180fa7ef63ff35"
+},
+"en/adhkar/fasting-manners": {
+"d": "2026-12-31",
+"h": "f6f33eb3ac732bb2"
+},
+"en/adhkar/fear-of-enemy": {
+"d": "2026-12-31",
+"h": "542c1a92f67e9183"
+},
+"en/adhkar/first-fruits": {
+"d": "2026-12-31",
+"h": "3a19fab9cb4422b1"
+},
 "en/adhkar/food": {
 "d": "2026-12-27",
 "h": "396b7e49249f5b47"
+},
+"en/adhkar/good-news": {
+"d": "2026-12-31",
+"h": "f90578904230769d"
+},
+"en/adhkar/greetings": {
+"d": "2026-12-31",
+"h": "ef80928e3d478b70"
+},
+"en/adhkar/hajj-takbir": {
+"d": "2026-12-31",
+"h": "958d2f1dd8f904bd"
 },
 "en/adhkar/hajj-umrah-duas": {
 "d": "2026-12-30",
@@ -471,6 +523,10 @@
 "d": "2026-12-30",
 "h": "99153eaa9caafedd"
 },
+"en/adhkar/morning-more": {
+"d": "2026-12-31",
+"h": "ac9d34ae1cbf711a"
+},
 "en/adhkar/mosque": {
 "d": "2026-12-30",
 "h": "974e979ea424b323"
@@ -479,9 +535,21 @@
 "d": "2026-12-30",
 "h": "7d5eaadbbd2123f2"
 },
+"en/adhkar/night-fear": {
+"d": "2026-12-31",
+"h": "838ca5d613586473"
+},
 "en/adhkar/opening-dua": {
 "d": "2026-12-30",
 "h": "44442f9572486a11"
+},
+"en/adhkar/praise-and-insult": {
+"d": "2026-12-31",
+"h": "e0ed37c3097d4483"
+},
+"en/adhkar/prophet-tasbih": {
+"d": "2026-12-31",
+"h": "fdc2fbb5a38923b0"
 },
 "en/adhkar/qunut-witr": {
 "d": "2026-12-27",
@@ -495,13 +563,41 @@
 "d": "2026-12-30",
 "h": "8e87f66ca93255d5"
 },
+"en/adhkar/seeing-afflicted": {
+"d": "2026-12-31",
+"h": "1a4018aace827345"
+},
+"en/adhkar/sick-and-dying": {
+"d": "2026-12-31",
+"h": "4807ac10771558ea"
+},
+"en/adhkar/slaughter": {
+"d": "2026-12-31",
+"h": "f653837b9b37fa32"
+},
 "en/adhkar/sleep": {
 "d": "2026-12-30",
 "h": "8484260f7eda8599"
 },
+"en/adhkar/sleep-more": {
+"d": "2026-12-31",
+"h": "67111e03944a31ea"
+},
 "en/adhkar/sneezing": {
 "d": "2026-12-30",
 "h": "ade3b8819f3f5fd8"
+},
+"en/adhkar/sujud-tilawa": {
+"d": "2026-12-31",
+"h": "f7536395e5776559"
+},
+"en/adhkar/tashahhud": {
+"d": "2026-12-31",
+"h": "c65aff32c4d427c2"
+},
+"en/adhkar/thanking-people": {
+"d": "2026-12-31",
+"h": "eddae38ed209b84b"
 },
 "en/adhkar/toilet": {
 "d": "2026-12-30",
@@ -510,6 +606,10 @@
 "en/adhkar/travel": {
 "d": "2026-12-30",
 "h": "e23769e986580529"
+},
+"en/adhkar/travel-more": {
+"d": "2026-12-31",
+"h": "c3589f3c2745663a"
 },
 "en/adhkar/virtues-of-tasbih": {
 "d": "2026-12-30",
@@ -526,6 +626,10 @@
 "en/adhkar/waking-up": {
 "d": "2026-12-29",
 "h": "c466292252836612"
+},
+"en/adhkar/waswasa": {
+"d": "2026-12-31",
+"h": "d368bc21e6c3067d"
 },
 "en/adhkar/wind-thunder": {
 "d": "2026-12-30",
@@ -1861,7 +1965,7 @@
 },
 "en/sitemap": {
 "d": "2026-12-31",
-"h": "9de3f93a995edd39"
+"h": "26b824a8e4dc9d16"
 },
 "en/sources": {
 "d": "2026-12-30",

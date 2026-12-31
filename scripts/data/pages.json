@@ -633,7 +633,7 @@
     "footer": "full",
     "dock": true
    },
-   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">الأذكار</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>الأذكار اليومية: الصباح والمساء والنوم</h1><p>اقرأ الأذكار اليومية داخل سكينة مع عداد يساعدك على متابعة عدد مرات الذكر وحفظ تقدمك خلال اليوم.</p></div><div class=\"grid\"><a class=\"card\" href=\"/adhkar/morning/\"><b>أذكار الصباح</b><small>اقرأ أذكار الصباح مع عدد مرات تكرار كل ذكر.</small></a><a class=\"card\" href=\"/adhkar/evening/\"><b>أذكار المساء مكتوبة</b><small>آية الكرسي والمعوذات وسيد الاستغفار، مع عدد مرات التكرار.</small></a><a class=\"card\" href=\"/adhkar/sleep/\"><b>أذكار النوم</b><small>أذكار قبل النوم مع الاستماع للسور المتاحة.</small></a><a class=\"card\" href=\"/quran-before-sleep/\"><b>القرآن قبل النوم</b><small>سور وآيات من السنة مع الاستماع ومؤقت للنوم.</small></a><a class=\"card\" href=\"/tasbih/\"><b>السبحة الإلكترونية</b><small>عدّاد تسبيح واستغفار بهدف واهتزاز، ومجموع يومك محفوظ.</small></a><a class=\"card\" href=\"/adhkar/after-prayer/\"><b>أذكار بعد الصلاة</b><small>اقرأ الأذكار المخصصة لما بعد الصلاة.</small></a></div><h2>أذكار وأدعية من حصن المسلم</h2><div class=\"grid\"><a class=\"card\" href=\"/adhkar/waking-up/\"><b>أذكار الاستيقاظ من النوم</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/wudu/\"><b>أذكار الوضوء</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/home/\"><b>أذكار دخول المنزل والخروج منه</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/mosque/\"><b>أدعية الذهاب إلى المسجد ودخوله والخروج منه</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/adhan/\"><b>أذكار الأذان</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/istikhara/\"><b>دعاء صلاة الاستخارة</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/anxiety-sorrow/\"><b>دعاء الهم والحزن</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/distress/\"><b>دعاء الكرب</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/debt/\"><b>دعاء قضاء الدين</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/food/\"><b>أدعية الطعام</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/travel/\"><b>أدعية السفر والركوب والرجوع</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/entering-market/\"><b>دعاء دخول السوق</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/rain/\"><b>أدعية نزول المطر وبعده</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/visiting-sick/\"><b>الدعاء للمريض في عيادته</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-for-pain/\"><b>دعاء الألم في الجسد</b><small>من صحيح مسلم، بالتشكيل مع العدد كما ورد.</small></a><a class=\"card\" href=\"/adhkar/rooster-donkey/\"><b>عند صياح الديك ونهيق الحمار</b><small>نص الحديث من صحيح البخاري بالتشكيل.</small></a><a class=\"card\" href=\"/adhkar/condolence/\"><b>دعاء التعزية</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/anger/\"><b>دعاء الغضب</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/clothes/\"><b>أدعية لبس الثوب</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/toilet/\"><b>دعاء دخول الخلاء والخروج منه</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/wind-thunder/\"><b>دعاء الريح والرعد</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/new-moon/\"><b>دعاء رؤية الهلال</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/sneezing/\"><b>دعاء العطاس</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/calamity/\"><b>دعاء من أصيب بمصيبة</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/visiting-graves/\"><b>دعاء زيارة القبور</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dreams/\"><b>ما يفعل من رأى الرؤيا أو الحلم</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/qunut-witr/\"><b>دعاء قنوت الوتر</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/salawat/\"><b>فضل الصلاة على النبي ﷺ</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/istighfar/\"><b>الاستغفار والتوبة</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/opening-dua/\"><b>دعاء الاستفتاح</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-in-sujud/\"><b>دعاء السجود</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-after-tashahhud/\"><b>الدعاء بعد التشهد الأخير وقبل السلام</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-for-newborn-children/\"><b>الدعاء للمولود وتحصين الأولاد</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-for-marriage/\"><b>الدعاء للمتزوج</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-for-deceased/\"><b>الدعاء للميت في الصلاة عليه</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-breaking-fast/\"><b>دعاء الإفطار</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-for-rain-seeking/\"><b>أدعية الاستسقاء</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/virtues-of-tasbih/\"><b>فضل التسبيح والتحميد والتهليل والتكبير</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/hajj-umrah-duas/\"><b>أدعية الحج والعمرة</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-when-difficult/\"><b>دعاء من استصعب عليه أمر</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/kaffarat-al-majlis/\"><b>كفارة المجلس</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a></div><h2>أدعية جامعة</h2><div class=\"grid\"><a class=\"card\" href=\"/adhkar/dua-surrender-overthinking/\"><b>دعاء التفويض ورفع حمل التفكير</b><small>مكتوب كاملًا بالتشكيل مع تفكيك مصدر كل مقطع.</small></a></div><h2>أدعية من القرآن الكريم</h2><div class=\"grid\"><a class=\"card\" href=\"/adhkar/dua-for-parents/\"><b>الدعاء للوالدين من القرآن</b><small>آيات كاملة بالنص العثماني مع السورة ورقم الآية.</small></a><a class=\"card\" href=\"/adhkar/dua-for-rizq/\"><b>دعاء الرزق من القرآن</b><small>آيات كاملة بالنص العثماني مع السورة ورقم الآية.</small></a></div><p><a href=\"/#adhkar\">افتح قسم الأذكار الكامل داخل سكينة ←</a></p>\n<section class=\"box\"><h2>أسئلة شائعة</h2>\n<h3>هل الأذكار اليومية مكتوبة كاملة على سكينة قرآن؟</h3>\n<p>نعم، صفحات أذكار الصباح والمساء والنوم وما بعد الصلاة تعرض الأذكار مكتوبة مع عدد مرات تكرار كل ذكر.</p><h3>كيف يعمل عداد الأذكار؟</h3>\n<p>يوجد عداد لكل ذكر يساعدك على متابعة عدد مرات التكرار، ويحفظ تقدمك خلال اليوم.</p><h3>هل أحتاج إلى إنشاء حساب لقراءة الأذكار؟</h3>\n<p>لا، الأذكار متاحة مجانًا من المتصفح مباشرة دون حساب.</p></section>\n</article>\n<div class=\"cta\"><div><b>اذكر مع عدّاد سكينة</b><span>عدّاد لكل ذكر يحفظ تقدمك طوال اليوم</span></div><a class=\"chip primary\" href=\"/#adhkar\">افتح العدّاد</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/quran/\">القرآن</a><a href=\"/radio/\">الإذاعات</a><a href=\"/ruqyah/\">الرقية</a><a href=\"/tasbih/\">السبحة الإلكترونية</a><a href=\"/ramadan/\">رمضان</a><a href=\"/memorization-quiz/\">اختبار حفظ القرآن</a><a href=\"/weekly-wird/\">الورد الأسبوعي</a></div></div></nav>\n</main>\n",
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">الأذكار</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>الأذكار اليومية: الصباح والمساء والنوم</h1><p>اقرأ الأذكار اليومية داخل سكينة مع عداد يساعدك على متابعة عدد مرات الذكر وحفظ تقدمك خلال اليوم.</p></div><div class=\"grid\"><a class=\"card\" href=\"/adhkar/morning/\"><b>أذكار الصباح</b><small>اقرأ أذكار الصباح مع عدد مرات تكرار كل ذكر.</small></a><a class=\"card\" href=\"/adhkar/evening/\"><b>أذكار المساء مكتوبة</b><small>آية الكرسي والمعوذات وسيد الاستغفار، مع عدد مرات التكرار.</small></a><a class=\"card\" href=\"/adhkar/sleep/\"><b>أذكار النوم</b><small>أذكار قبل النوم مع الاستماع للسور المتاحة.</small></a><a class=\"card\" href=\"/quran-before-sleep/\"><b>القرآن قبل النوم</b><small>سور وآيات من السنة مع الاستماع ومؤقت للنوم.</small></a><a class=\"card\" href=\"/tasbih/\"><b>السبحة الإلكترونية</b><small>عدّاد تسبيح واستغفار بهدف واهتزاز، ومجموع يومك محفوظ.</small></a><a class=\"card\" href=\"/adhkar/after-prayer/\"><b>أذكار بعد الصلاة</b><small>اقرأ الأذكار المخصصة لما بعد الصلاة.</small></a></div><h2>أذكار وأدعية من حصن المسلم</h2><div class=\"grid\"><a class=\"card\" href=\"/adhkar/waking-up/\"><b>أذكار الاستيقاظ من النوم</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/wudu/\"><b>أذكار الوضوء</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/home/\"><b>أذكار دخول المنزل والخروج منه</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/mosque/\"><b>أدعية الذهاب إلى المسجد ودخوله والخروج منه</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/adhan/\"><b>أذكار الأذان</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/istikhara/\"><b>دعاء صلاة الاستخارة</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/anxiety-sorrow/\"><b>دعاء الهم والحزن</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/distress/\"><b>دعاء الكرب</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/debt/\"><b>دعاء قضاء الدين</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/food/\"><b>أدعية الطعام</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/travel/\"><b>أدعية السفر والركوب والرجوع</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/entering-market/\"><b>دعاء دخول السوق</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/rain/\"><b>أدعية نزول المطر وبعده</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/visiting-sick/\"><b>الدعاء للمريض في عيادته</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-for-pain/\"><b>دعاء الألم في الجسد</b><small>من صحيح مسلم، بالتشكيل مع العدد كما ورد.</small></a><a class=\"card\" href=\"/adhkar/rooster-donkey/\"><b>عند صياح الديك ونهيق الحمار</b><small>نص الحديث من صحيح البخاري بالتشكيل.</small></a><a class=\"card\" href=\"/adhkar/condolence/\"><b>دعاء التعزية</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/anger/\"><b>دعاء الغضب</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/clothes/\"><b>أدعية لبس الثوب</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/toilet/\"><b>دعاء دخول الخلاء والخروج منه</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/wind-thunder/\"><b>دعاء الريح والرعد</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/new-moon/\"><b>دعاء رؤية الهلال</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/sneezing/\"><b>دعاء العطاس</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/calamity/\"><b>دعاء من أصيب بمصيبة</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/visiting-graves/\"><b>دعاء زيارة القبور</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dreams/\"><b>ما يفعل من رأى الرؤيا أو الحلم</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/qunut-witr/\"><b>دعاء قنوت الوتر</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/salawat/\"><b>فضل الصلاة على النبي ﷺ</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/istighfar/\"><b>الاستغفار والتوبة</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/opening-dua/\"><b>دعاء الاستفتاح</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-in-sujud/\"><b>دعاء السجود</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-after-tashahhud/\"><b>الدعاء بعد التشهد الأخير وقبل السلام</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-for-newborn-children/\"><b>الدعاء للمولود وتحصين الأولاد</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-for-marriage/\"><b>الدعاء للمتزوج</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-for-deceased/\"><b>الدعاء للميت في الصلاة عليه</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-breaking-fast/\"><b>دعاء الإفطار</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-for-rain-seeking/\"><b>أدعية الاستسقاء</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/virtues-of-tasbih/\"><b>فضل التسبيح والتحميد والتهليل والتكبير</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/hajj-umrah-duas/\"><b>أدعية الحج والعمرة</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-when-difficult/\"><b>دعاء من استصعب عليه أمر</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/kaffarat-al-majlis/\"><b>كفارة المجلس</b><small>مكتوبة بالتشكيل مع المصدر وعدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dua-in-ruku/\"><b>دعاء الركوع والرفع منه</b><small>من حصن المسلم، بالتشكيل مع عدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/between-two-sujud/\"><b>دعاء الجلسة بين السجدتين</b><small>من حصن المسلم، بالتشكيل مع عدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/sujud-tilawa/\"><b>دعاء سجود التلاوة</b><small>من حصن المسلم، بالتشكيل مع عدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/tashahhud/\"><b>التشهد والصلاة على النبي ﷺ بعده</b><small>من حصن المسلم، بالتشكيل مع عدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/night-fear/\"><b>أدعية التقلّب ليلًا والفزع</b><small>من حصن المسلم، بالتشكيل مع عدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/fear-of-enemy/\"><b>أدعية لقاء العدو ومن خاف قومًا</b><small>من حصن المسلم، بالتشكيل مع عدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/waswasa/\"><b>أدعية الشك في الإيمان وطرد الشيطان</b><small>من حصن المسلم، بالتشكيل مع عدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/after-sin/\"><b>ما يقول ويفعل من أذنب ذنبًا</b><small>من حصن المسلم، بالتشكيل مع عدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/sick-and-dying/\"><b>فضل عيادة المريض ودعاء المريض</b><small>من حصن المسلم، بالتشكيل مع عدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/burial/\"><b>أدعية دفن الميت</b><small>من حصن المسلم، بالتشكيل مع عدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/clear-weather/\"><b>دعاء الاستصحاء</b><small>من حصن المسلم، بالتشكيل مع عدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/first-fruits/\"><b>الدعاء عند رؤية باكورة الثمر</b><small>من حصن المسلم، بالتشكيل مع عدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/fasting-manners/\"><b>ما يقول الصائم إذا حضر الطعام أو سابّه أحد</b><small>من حصن المسلم، بالتشكيل مع عدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/before-intimacy/\"><b>الدعاء قبل إتيان الزوجة</b><small>من حصن المسلم، بالتشكيل مع عدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/seeing-afflicted/\"><b>دعاء من رأى مبتلى</b><small>من حصن المسلم، بالتشكيل مع عدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/thanking-people/\"><b>الدعاء لمن أحسن إليك</b><small>من حصن المسلم، بالتشكيل مع عدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/greetings/\"><b>إفشاء السلام والرد على غير المسلم</b><small>من حصن المسلم، بالتشكيل مع عدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/praise-and-insult/\"><b>ما يقال عند المدح والتزكية ولمن سببته</b><small>من حصن المسلم، بالتشكيل مع عدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/dajjal/\"><b>ما يعصم الله به من الدجال</b><small>من حصن المسلم، بالتشكيل مع عدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/evil-eye/\"><b>دعاء من خشي أن يصيب شيئًا بعينه</b><small>من حصن المسلم، بالتشكيل مع عدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/travel-more/\"><b>أدعية الوداع والنزول ودخول البلدة في السفر</b><small>من حصن المسلم، بالتشكيل مع عدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/good-news/\"><b>ما يقول عند الأمر السار والتعجب</b><small>من حصن المسلم، بالتشكيل مع عدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/hajj-takbir/\"><b>التكبير عند الحجر الأسود ورمي الجمار</b><small>من حصن المسلم، بالتشكيل مع عدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/slaughter/\"><b>ما يقول عند الذبح</b><small>من حصن المسلم، بالتشكيل مع عدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/prophet-tasbih/\"><b>كيف كان النبي ﷺ يسبّح</b><small>من حصن المسلم، بالتشكيل مع عدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/after-prayer-more/\"><b>بقية الأذكار بعد السلام من الصلاة</b><small>من حصن المسلم، بالتشكيل مع عدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/morning-more/\"><b>بقية أذكار الصباح من حصن المسلم</b><small>من حصن المسلم، بالتشكيل مع عدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/evening-more/\"><b>بقية أذكار المساء من حصن المسلم</b><small>من حصن المسلم، بالتشكيل مع عدد التكرار.</small></a><a class=\"card\" href=\"/adhkar/sleep-more/\"><b>بقية أذكار النوم من حصن المسلم</b><small>من حصن المسلم، بالتشكيل مع عدد التكرار.</small></a></div><h2>أدعية جامعة</h2><div class=\"grid\"><a class=\"card\" href=\"/adhkar/dua-surrender-overthinking/\"><b>دعاء التفويض ورفع حمل التفكير</b><small>مكتوب كاملًا بالتشكيل مع تفكيك مصدر كل مقطع.</small></a></div><h2>أدعية من القرآن الكريم</h2><div class=\"grid\"><a class=\"card\" href=\"/adhkar/dua-for-parents/\"><b>الدعاء للوالدين من القرآن</b><small>آيات كاملة بالنص العثماني مع السورة ورقم الآية.</small></a><a class=\"card\" href=\"/adhkar/dua-for-rizq/\"><b>دعاء الرزق من القرآن</b><small>آيات كاملة بالنص العثماني مع السورة ورقم الآية.</small></a></div><p><a href=\"/#adhkar\">افتح قسم الأذكار الكامل داخل سكينة ←</a></p>\n<section class=\"box\"><h2>أسئلة شائعة</h2>\n<h3>هل الأذكار اليومية مكتوبة كاملة على سكينة قرآن؟</h3>\n<p>نعم، صفحات أذكار الصباح والمساء والنوم وما بعد الصلاة تعرض الأذكار مكتوبة مع عدد مرات تكرار كل ذكر.</p><h3>كيف يعمل عداد الأذكار؟</h3>\n<p>يوجد عداد لكل ذكر يساعدك على متابعة عدد مرات التكرار، ويحفظ تقدمك خلال اليوم.</p><h3>هل أحتاج إلى إنشاء حساب لقراءة الأذكار؟</h3>\n<p>لا، الأذكار متاحة مجانًا من المتصفح مباشرة دون حساب.</p></section>\n</article>\n<div class=\"cta\"><div><b>اذكر مع عدّاد سكينة</b><span>عدّاد لكل ذكر يحفظ تقدمك طوال اليوم</span></div><a class=\"chip primary\" href=\"/#adhkar\">افتح العدّاد</a></div>\n<nav class=\"related\" aria-label=\"صفحات ذات صلة\"><h2>صفحات ذات صلة</h2><div class=\"seo-content\"><div class=\"links\"><a href=\"/\">سكينة قرآن</a><a href=\"/quran/\">القرآن</a><a href=\"/radio/\">الإذاعات</a><a href=\"/ruqyah/\">الرقية</a><a href=\"/tasbih/\">السبحة الإلكترونية</a><a href=\"/ramadan/\">رمضان</a><a href=\"/memorization-quiz/\">اختبار حفظ القرآن</a><a href=\"/weekly-wird/\">الورد الأسبوعي</a></div></div></nav>\n</main>\n",
    "sitemap": {
     "order": 62,
     "lastmod": "2026-12-22",
@@ -64396,19 +64396,19 @@
    "path": "adhkar/dua-in-ruku",
    "type": "adhkar-category",
    "title": "دعاء الركوع والرفع منه | سكينة قرآن",
-   "description": "دعاء الركوع والرفع منه من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-   "robots": "noindex,nofollow",
+   "description": "دعاء الركوع والرفع منه من حصن المسلم، بالتشكيل مع عدد المرات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/adhkar/dua-in-ruku/",
    "og": {
     "type": "website",
     "title": "دعاء الركوع والرفع منه | سكينة قرآن",
-    "description": "دعاء الركوع والرفع منه من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "دعاء الركوع والرفع منه من حصن المسلم، بالتشكيل مع عدد المرات.",
     "url": "https://sakinaquran.net/adhkar/dua-in-ruku/",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "twitter": {
     "title": "دعاء الركوع والرفع منه | سكينة قرآن",
-    "description": "دعاء الركوع والرفع منه من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "دعاء الركوع والرفع منه من حصن المسلم، بالتشكيل مع عدد المرات.",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "preconnect": [],
@@ -64456,26 +64456,25 @@
       ]
      }
     ]
-   },
-   "held": "scholar-review"
+   }
   },
   {
    "path": "adhkar/between-two-sujud",
    "type": "adhkar-category",
    "title": "دعاء الجلسة بين السجدتين | سكينة قرآن",
-   "description": "دعاء الجلسة بين السجدتين من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-   "robots": "noindex,nofollow",
+   "description": "دعاء الجلسة بين السجدتين من حصن المسلم، بالتشكيل مع عدد المرات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/adhkar/between-two-sujud/",
    "og": {
     "type": "website",
     "title": "دعاء الجلسة بين السجدتين | سكينة قرآن",
-    "description": "دعاء الجلسة بين السجدتين من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "دعاء الجلسة بين السجدتين من حصن المسلم، بالتشكيل مع عدد المرات.",
     "url": "https://sakinaquran.net/adhkar/between-two-sujud/",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "twitter": {
     "title": "دعاء الجلسة بين السجدتين | سكينة قرآن",
-    "description": "دعاء الجلسة بين السجدتين من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "دعاء الجلسة بين السجدتين من حصن المسلم، بالتشكيل مع عدد المرات.",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "preconnect": [],
@@ -64523,26 +64522,25 @@
       ]
      }
     ]
-   },
-   "held": "scholar-review"
+   }
   },
   {
    "path": "adhkar/sujud-tilawa",
    "type": "adhkar-category",
    "title": "دعاء سجود التلاوة | سكينة قرآن",
-   "description": "دعاء سجود التلاوة من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-   "robots": "noindex,nofollow",
+   "description": "دعاء سجود التلاوة من حصن المسلم، بالتشكيل مع عدد المرات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/adhkar/sujud-tilawa/",
    "og": {
     "type": "website",
     "title": "دعاء سجود التلاوة | سكينة قرآن",
-    "description": "دعاء سجود التلاوة من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "دعاء سجود التلاوة من حصن المسلم، بالتشكيل مع عدد المرات.",
     "url": "https://sakinaquran.net/adhkar/sujud-tilawa/",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "twitter": {
     "title": "دعاء سجود التلاوة | سكينة قرآن",
-    "description": "دعاء سجود التلاوة من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "دعاء سجود التلاوة من حصن المسلم، بالتشكيل مع عدد المرات.",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "preconnect": [],
@@ -64590,26 +64588,25 @@
       ]
      }
     ]
-   },
-   "held": "scholar-review"
+   }
   },
   {
    "path": "adhkar/tashahhud",
    "type": "adhkar-category",
    "title": "التشهد والصلاة على النبي ﷺ بعده | سكينة قرآن",
-   "description": "التشهد والصلاة على النبي ﷺ بعده من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-   "robots": "noindex,nofollow",
+   "description": "التشهد والصلاة على النبي ﷺ بعده من حصن المسلم، بالتشكيل مع عدد المرات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/adhkar/tashahhud/",
    "og": {
     "type": "website",
     "title": "التشهد والصلاة على النبي ﷺ بعده | سكينة قرآن",
-    "description": "التشهد والصلاة على النبي ﷺ بعده من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "التشهد والصلاة على النبي ﷺ بعده من حصن المسلم، بالتشكيل مع عدد المرات.",
     "url": "https://sakinaquran.net/adhkar/tashahhud/",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "twitter": {
     "title": "التشهد والصلاة على النبي ﷺ بعده | سكينة قرآن",
-    "description": "التشهد والصلاة على النبي ﷺ بعده من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "التشهد والصلاة على النبي ﷺ بعده من حصن المسلم، بالتشكيل مع عدد المرات.",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "preconnect": [],
@@ -64657,93 +64654,25 @@
       ]
      }
     ]
-   },
-   "held": "scholar-review"
-  },
-  {
-   "path": "adhkar/after-witr",
-   "type": "adhkar-category",
-   "title": "الذكر بعد السلام من الوتر | سكينة قرآن",
-   "description": "الذكر بعد السلام من الوتر من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-   "robots": "noindex,nofollow",
-   "canonical": "https://sakinaquran.net/adhkar/after-witr/",
-   "og": {
-    "type": "website",
-    "title": "الذكر بعد السلام من الوتر | سكينة قرآن",
-    "description": "الذكر بعد السلام من الوتر من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-    "url": "https://sakinaquran.net/adhkar/after-witr/",
-    "image": "https://sakinaquran.net/og-image.jpg"
-   },
-   "twitter": {
-    "title": "الذكر بعد السلام من الوتر | سكينة قرآن",
-    "description": "الذكر بعد السلام من الوتر من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-    "image": "https://sakinaquran.net/og-image.jpg"
-   },
-   "preconnect": [],
-   "head_extra": [],
-   "shell": {
-    "header": "full",
-    "footer": "full",
-    "dock": true
-   },
-   "sitemap": {
-    "order": 497,
-    "lastmod": "2026-12-30",
-    "priority": null
-   },
-   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">الذكر بعد السلام من الوتر</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>الذكر بعد السلام من الوتر</h1></div>{{adhkar_texts:after-witr}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n</main>\n",
-   "schema": {
-    "@context": "https://schema.org",
-    "@graph": [
-     {
-      "@type": "WebPage",
-      "name": "الذكر بعد السلام من الوتر",
-      "url": "https://sakinaquran.net/adhkar/after-witr/",
-      "inLanguage": "ar",
-      "isPartOf": {
-       "@type": "WebSite",
-       "name": "سكينة قرآن",
-       "url": "https://sakinaquran.net/"
-      }
-     },
-     {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-       {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "سكينة قرآن",
-        "item": "https://sakinaquran.net/"
-       },
-       {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "الذكر بعد السلام من الوتر",
-        "item": "https://sakinaquran.net/adhkar/after-witr/"
-       }
-      ]
-     }
-    ]
-   },
-   "held": "scholar-review"
+   }
   },
   {
    "path": "adhkar/night-fear",
    "type": "adhkar-category",
    "title": "أدعية التقلّب ليلًا والفزع | سكينة قرآن",
-   "description": "أدعية التقلّب ليلًا والفزع من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-   "robots": "noindex,nofollow",
+   "description": "أدعية التقلّب ليلًا والفزع من حصن المسلم، بالتشكيل مع عدد المرات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/adhkar/night-fear/",
    "og": {
     "type": "website",
     "title": "أدعية التقلّب ليلًا والفزع | سكينة قرآن",
-    "description": "أدعية التقلّب ليلًا والفزع من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "أدعية التقلّب ليلًا والفزع من حصن المسلم، بالتشكيل مع عدد المرات.",
     "url": "https://sakinaquran.net/adhkar/night-fear/",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "twitter": {
     "title": "أدعية التقلّب ليلًا والفزع | سكينة قرآن",
-    "description": "أدعية التقلّب ليلًا والفزع من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "أدعية التقلّب ليلًا والفزع من حصن المسلم، بالتشكيل مع عدد المرات.",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "preconnect": [],
@@ -64791,26 +64720,25 @@
       ]
      }
     ]
-   },
-   "held": "scholar-review"
+   }
   },
   {
    "path": "adhkar/fear-of-enemy",
    "type": "adhkar-category",
-   "title": "أدعية لقاء العدو والخوف من الظلم | سكينة قرآن",
-   "description": "أدعية لقاء العدو والخوف من الظلم من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-   "robots": "noindex,nofollow",
+   "title": "أدعية لقاء العدو ومن خاف قومًا | سكينة قرآن",
+   "description": "أدعية لقاء العدو ومن خاف قومًا من حصن المسلم، بالتشكيل مع عدد المرات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/adhkar/fear-of-enemy/",
    "og": {
     "type": "website",
-    "title": "أدعية لقاء العدو والخوف من الظلم | سكينة قرآن",
-    "description": "أدعية لقاء العدو والخوف من الظلم من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "title": "أدعية لقاء العدو ومن خاف قومًا | سكينة قرآن",
+    "description": "أدعية لقاء العدو ومن خاف قومًا من حصن المسلم، بالتشكيل مع عدد المرات.",
     "url": "https://sakinaquran.net/adhkar/fear-of-enemy/",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "twitter": {
-    "title": "أدعية لقاء العدو والخوف من الظلم | سكينة قرآن",
-    "description": "أدعية لقاء العدو والخوف من الظلم من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "title": "أدعية لقاء العدو ومن خاف قومًا | سكينة قرآن",
+    "description": "أدعية لقاء العدو ومن خاف قومًا من حصن المسلم، بالتشكيل مع عدد المرات.",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "preconnect": [],
@@ -64825,13 +64753,13 @@
     "lastmod": "2026-12-30",
     "priority": null
    },
-   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">أدعية لقاء العدو والخوف من الظلم</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>أدعية لقاء العدو والخوف من الظلم</h1></div>{{adhkar_texts:fear-of-enemy}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n</main>\n",
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">أدعية لقاء العدو ومن خاف قومًا</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>أدعية لقاء العدو ومن خاف قومًا</h1></div>{{adhkar_texts:fear-of-enemy}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n</main>\n",
    "schema": {
     "@context": "https://schema.org",
     "@graph": [
      {
       "@type": "WebPage",
-      "name": "أدعية لقاء العدو والخوف من الظلم",
+      "name": "أدعية لقاء العدو ومن خاف قومًا",
       "url": "https://sakinaquran.net/adhkar/fear-of-enemy/",
       "inLanguage": "ar",
       "isPartOf": {
@@ -64852,32 +64780,31 @@
        {
         "@type": "ListItem",
         "position": 2,
-        "name": "أدعية لقاء العدو والخوف من الظلم",
+        "name": "أدعية لقاء العدو ومن خاف قومًا",
         "item": "https://sakinaquran.net/adhkar/fear-of-enemy/"
        }
       ]
      }
     ]
-   },
-   "held": "scholar-review"
+   }
   },
   {
    "path": "adhkar/waswasa",
    "type": "adhkar-category",
-   "title": "أدعية الوسوسة والشك وطرد الشيطان | سكينة قرآن",
-   "description": "أدعية الوسوسة والشك وطرد الشيطان من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-   "robots": "noindex,nofollow",
+   "title": "أدعية الشك في الإيمان وطرد الشيطان | سكينة قرآن",
+   "description": "أدعية الشك في الإيمان وطرد الشيطان من حصن المسلم، بالتشكيل مع عدد المرات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/adhkar/waswasa/",
    "og": {
     "type": "website",
-    "title": "أدعية الوسوسة والشك وطرد الشيطان | سكينة قرآن",
-    "description": "أدعية الوسوسة والشك وطرد الشيطان من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "title": "أدعية الشك في الإيمان وطرد الشيطان | سكينة قرآن",
+    "description": "أدعية الشك في الإيمان وطرد الشيطان من حصن المسلم، بالتشكيل مع عدد المرات.",
     "url": "https://sakinaquran.net/adhkar/waswasa/",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "twitter": {
-    "title": "أدعية الوسوسة والشك وطرد الشيطان | سكينة قرآن",
-    "description": "أدعية الوسوسة والشك وطرد الشيطان من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "title": "أدعية الشك في الإيمان وطرد الشيطان | سكينة قرآن",
+    "description": "أدعية الشك في الإيمان وطرد الشيطان من حصن المسلم، بالتشكيل مع عدد المرات.",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "preconnect": [],
@@ -64892,13 +64819,13 @@
     "lastmod": "2026-12-30",
     "priority": null
    },
-   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">أدعية الوسوسة والشك وطرد الشيطان</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>أدعية الوسوسة والشك وطرد الشيطان</h1></div>{{adhkar_texts:waswasa}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n</main>\n",
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">أدعية الشك في الإيمان وطرد الشيطان</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>أدعية الشك في الإيمان وطرد الشيطان</h1></div>{{adhkar_texts:waswasa}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n</main>\n",
    "schema": {
     "@context": "https://schema.org",
     "@graph": [
      {
       "@type": "WebPage",
-      "name": "أدعية الوسوسة والشك وطرد الشيطان",
+      "name": "أدعية الشك في الإيمان وطرد الشيطان",
       "url": "https://sakinaquran.net/adhkar/waswasa/",
       "inLanguage": "ar",
       "isPartOf": {
@@ -64919,32 +64846,31 @@
        {
         "@type": "ListItem",
         "position": 2,
-        "name": "أدعية الوسوسة والشك وطرد الشيطان",
+        "name": "أدعية الشك في الإيمان وطرد الشيطان",
         "item": "https://sakinaquran.net/adhkar/waswasa/"
        }
       ]
      }
     ]
-   },
-   "held": "scholar-review"
+   }
   },
   {
    "path": "adhkar/after-sin",
    "type": "adhkar-category",
-   "title": "ما يقول من أذنب ومن خاف الشرك | سكينة قرآن",
-   "description": "ما يقول من أذنب ومن خاف الشرك من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-   "robots": "noindex,nofollow",
+   "title": "ما يقول ويفعل من أذنب ذنبًا | سكينة قرآن",
+   "description": "ما يقول ويفعل من أذنب ذنبًا من حصن المسلم، بالتشكيل مع عدد المرات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/adhkar/after-sin/",
    "og": {
     "type": "website",
-    "title": "ما يقول من أذنب ومن خاف الشرك | سكينة قرآن",
-    "description": "ما يقول من أذنب ومن خاف الشرك من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "title": "ما يقول ويفعل من أذنب ذنبًا | سكينة قرآن",
+    "description": "ما يقول ويفعل من أذنب ذنبًا من حصن المسلم، بالتشكيل مع عدد المرات.",
     "url": "https://sakinaquran.net/adhkar/after-sin/",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "twitter": {
-    "title": "ما يقول من أذنب ومن خاف الشرك | سكينة قرآن",
-    "description": "ما يقول من أذنب ومن خاف الشرك من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "title": "ما يقول ويفعل من أذنب ذنبًا | سكينة قرآن",
+    "description": "ما يقول ويفعل من أذنب ذنبًا من حصن المسلم، بالتشكيل مع عدد المرات.",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "preconnect": [],
@@ -64959,13 +64885,13 @@
     "lastmod": "2026-12-30",
     "priority": null
    },
-   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">ما يقول من أذنب ومن خاف الشرك</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>ما يقول من أذنب ومن خاف الشرك</h1></div>{{adhkar_texts:after-sin}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n</main>\n",
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">ما يقول ويفعل من أذنب ذنبًا</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>ما يقول ويفعل من أذنب ذنبًا</h1></div>{{adhkar_texts:after-sin}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n</main>\n",
    "schema": {
     "@context": "https://schema.org",
     "@graph": [
      {
       "@type": "WebPage",
-      "name": "ما يقول من أذنب ومن خاف الشرك",
+      "name": "ما يقول ويفعل من أذنب ذنبًا",
       "url": "https://sakinaquran.net/adhkar/after-sin/",
       "inLanguage": "ar",
       "isPartOf": {
@@ -64986,32 +64912,31 @@
        {
         "@type": "ListItem",
         "position": 2,
-        "name": "ما يقول من أذنب ومن خاف الشرك",
+        "name": "ما يقول ويفعل من أذنب ذنبًا",
         "item": "https://sakinaquran.net/adhkar/after-sin/"
        }
       ]
      }
     ]
-   },
-   "held": "scholar-review"
+   }
   },
   {
    "path": "adhkar/sick-and-dying",
    "type": "adhkar-category",
-   "title": "أدعية المريض والمحتضر | سكينة قرآن",
-   "description": "أدعية المريض والمحتضر من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-   "robots": "noindex,nofollow",
+   "title": "فضل عيادة المريض ودعاء المريض | سكينة قرآن",
+   "description": "فضل عيادة المريض ودعاء المريض من حصن المسلم، بالتشكيل مع عدد المرات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/adhkar/sick-and-dying/",
    "og": {
     "type": "website",
-    "title": "أدعية المريض والمحتضر | سكينة قرآن",
-    "description": "أدعية المريض والمحتضر من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "title": "فضل عيادة المريض ودعاء المريض | سكينة قرآن",
+    "description": "فضل عيادة المريض ودعاء المريض من حصن المسلم، بالتشكيل مع عدد المرات.",
     "url": "https://sakinaquran.net/adhkar/sick-and-dying/",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "twitter": {
-    "title": "أدعية المريض والمحتضر | سكينة قرآن",
-    "description": "أدعية المريض والمحتضر من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "title": "فضل عيادة المريض ودعاء المريض | سكينة قرآن",
+    "description": "فضل عيادة المريض ودعاء المريض من حصن المسلم، بالتشكيل مع عدد المرات.",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "preconnect": [],
@@ -65026,13 +64951,13 @@
     "lastmod": "2026-12-30",
     "priority": null
    },
-   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">أدعية المريض والمحتضر</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>أدعية المريض والمحتضر</h1></div>{{adhkar_texts:sick-and-dying}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n</main>\n",
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">فضل عيادة المريض ودعاء المريض</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>فضل عيادة المريض ودعاء المريض</h1></div>{{adhkar_texts:sick-and-dying}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n</main>\n",
    "schema": {
     "@context": "https://schema.org",
     "@graph": [
      {
       "@type": "WebPage",
-      "name": "أدعية المريض والمحتضر",
+      "name": "فضل عيادة المريض ودعاء المريض",
       "url": "https://sakinaquran.net/adhkar/sick-and-dying/",
       "inLanguage": "ar",
       "isPartOf": {
@@ -65053,32 +64978,31 @@
        {
         "@type": "ListItem",
         "position": 2,
-        "name": "أدعية المريض والمحتضر",
+        "name": "فضل عيادة المريض ودعاء المريض",
         "item": "https://sakinaquran.net/adhkar/sick-and-dying/"
        }
       ]
      }
     ]
-   },
-   "held": "scholar-review"
+   }
   },
   {
    "path": "adhkar/burial",
    "type": "adhkar-category",
    "title": "أدعية دفن الميت | سكينة قرآن",
-   "description": "أدعية دفن الميت من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-   "robots": "noindex,nofollow",
+   "description": "أدعية دفن الميت من حصن المسلم، بالتشكيل مع عدد المرات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/adhkar/burial/",
    "og": {
     "type": "website",
     "title": "أدعية دفن الميت | سكينة قرآن",
-    "description": "أدعية دفن الميت من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "أدعية دفن الميت من حصن المسلم، بالتشكيل مع عدد المرات.",
     "url": "https://sakinaquran.net/adhkar/burial/",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "twitter": {
     "title": "أدعية دفن الميت | سكينة قرآن",
-    "description": "أدعية دفن الميت من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "أدعية دفن الميت من حصن المسلم، بالتشكيل مع عدد المرات.",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "preconnect": [],
@@ -65126,26 +65050,25 @@
       ]
      }
     ]
-   },
-   "held": "scholar-review"
+   }
   },
   {
    "path": "adhkar/clear-weather",
    "type": "adhkar-category",
    "title": "دعاء الاستصحاء | سكينة قرآن",
-   "description": "دعاء الاستصحاء من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-   "robots": "noindex,nofollow",
+   "description": "دعاء الاستصحاء من حصن المسلم، بالتشكيل مع عدد المرات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/adhkar/clear-weather/",
    "og": {
     "type": "website",
     "title": "دعاء الاستصحاء | سكينة قرآن",
-    "description": "دعاء الاستصحاء من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "دعاء الاستصحاء من حصن المسلم، بالتشكيل مع عدد المرات.",
     "url": "https://sakinaquran.net/adhkar/clear-weather/",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "twitter": {
     "title": "دعاء الاستصحاء | سكينة قرآن",
-    "description": "دعاء الاستصحاء من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "دعاء الاستصحاء من حصن المسلم، بالتشكيل مع عدد المرات.",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "preconnect": [],
@@ -65193,26 +65116,25 @@
       ]
      }
     ]
-   },
-   "held": "scholar-review"
+   }
   },
   {
-   "path": "adhkar/guest-and-drink",
+   "path": "adhkar/first-fruits",
    "type": "adhkar-category",
-   "title": "دعاء الضيف ومن سقاك وباكورة الثمر | سكينة قرآن",
-   "description": "دعاء الضيف ومن سقاك وباكورة الثمر من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-   "robots": "noindex,nofollow",
-   "canonical": "https://sakinaquran.net/adhkar/guest-and-drink/",
+   "title": "الدعاء عند رؤية باكورة الثمر | سكينة قرآن",
+   "description": "الدعاء عند رؤية باكورة الثمر من حصن المسلم، بالتشكيل مع عدد المرات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/adhkar/first-fruits/",
    "og": {
     "type": "website",
-    "title": "دعاء الضيف ومن سقاك وباكورة الثمر | سكينة قرآن",
-    "description": "دعاء الضيف ومن سقاك وباكورة الثمر من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-    "url": "https://sakinaquran.net/adhkar/guest-and-drink/",
+    "title": "الدعاء عند رؤية باكورة الثمر | سكينة قرآن",
+    "description": "الدعاء عند رؤية باكورة الثمر من حصن المسلم، بالتشكيل مع عدد المرات.",
+    "url": "https://sakinaquran.net/adhkar/first-fruits/",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "twitter": {
-    "title": "دعاء الضيف ومن سقاك وباكورة الثمر | سكينة قرآن",
-    "description": "دعاء الضيف ومن سقاك وباكورة الثمر من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "title": "الدعاء عند رؤية باكورة الثمر | سكينة قرآن",
+    "description": "الدعاء عند رؤية باكورة الثمر من حصن المسلم، بالتشكيل مع عدد المرات.",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "preconnect": [],
@@ -65227,14 +65149,14 @@
     "lastmod": "2026-12-30",
     "priority": null
    },
-   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">دعاء الضيف ومن سقاك وباكورة الثمر</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>دعاء الضيف ومن سقاك وباكورة الثمر</h1></div>{{adhkar_texts:guest-and-drink}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n</main>\n",
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">الدعاء عند رؤية باكورة الثمر</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>الدعاء عند رؤية باكورة الثمر</h1></div>{{adhkar_texts:first-fruits}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n</main>\n",
    "schema": {
     "@context": "https://schema.org",
     "@graph": [
      {
       "@type": "WebPage",
-      "name": "دعاء الضيف ومن سقاك وباكورة الثمر",
-      "url": "https://sakinaquran.net/adhkar/guest-and-drink/",
+      "name": "الدعاء عند رؤية باكورة الثمر",
+      "url": "https://sakinaquran.net/adhkar/first-fruits/",
       "inLanguage": "ar",
       "isPartOf": {
        "@type": "WebSite",
@@ -65254,32 +65176,31 @@
        {
         "@type": "ListItem",
         "position": 2,
-        "name": "دعاء الضيف ومن سقاك وباكورة الثمر",
-        "item": "https://sakinaquran.net/adhkar/guest-and-drink/"
+        "name": "الدعاء عند رؤية باكورة الثمر",
+        "item": "https://sakinaquran.net/adhkar/first-fruits/"
        }
       ]
      }
     ]
-   },
-   "held": "scholar-review"
+   }
   },
   {
    "path": "adhkar/fasting-manners",
    "type": "adhkar-category",
    "title": "ما يقول الصائم إذا حضر الطعام أو سابّه أحد | سكينة قرآن",
-   "description": "ما يقول الصائم إذا حضر الطعام أو سابّه أحد من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-   "robots": "noindex,nofollow",
+   "description": "ما يقول الصائم إذا حضر الطعام أو سابّه أحد من حصن المسلم، بالتشكيل مع عدد المرات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/adhkar/fasting-manners/",
    "og": {
     "type": "website",
     "title": "ما يقول الصائم إذا حضر الطعام أو سابّه أحد | سكينة قرآن",
-    "description": "ما يقول الصائم إذا حضر الطعام أو سابّه أحد من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "ما يقول الصائم إذا حضر الطعام أو سابّه أحد من حصن المسلم، بالتشكيل مع عدد المرات.",
     "url": "https://sakinaquran.net/adhkar/fasting-manners/",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "twitter": {
     "title": "ما يقول الصائم إذا حضر الطعام أو سابّه أحد | سكينة قرآن",
-    "description": "ما يقول الصائم إذا حضر الطعام أو سابّه أحد من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "ما يقول الصائم إذا حضر الطعام أو سابّه أحد من حصن المسلم، بالتشكيل مع عدد المرات.",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "preconnect": [],
@@ -65327,26 +65248,25 @@
       ]
      }
     ]
-   },
-   "held": "scholar-review"
+   }
   },
   {
    "path": "adhkar/before-intimacy",
    "type": "adhkar-category",
    "title": "الدعاء قبل إتيان الزوجة | سكينة قرآن",
-   "description": "الدعاء قبل إتيان الزوجة من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-   "robots": "noindex,nofollow",
+   "description": "الدعاء قبل إتيان الزوجة من حصن المسلم، بالتشكيل مع عدد المرات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/adhkar/before-intimacy/",
    "og": {
     "type": "website",
     "title": "الدعاء قبل إتيان الزوجة | سكينة قرآن",
-    "description": "الدعاء قبل إتيان الزوجة من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "الدعاء قبل إتيان الزوجة من حصن المسلم، بالتشكيل مع عدد المرات.",
     "url": "https://sakinaquran.net/adhkar/before-intimacy/",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "twitter": {
     "title": "الدعاء قبل إتيان الزوجة | سكينة قرآن",
-    "description": "الدعاء قبل إتيان الزوجة من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "الدعاء قبل إتيان الزوجة من حصن المسلم، بالتشكيل مع عدد المرات.",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "preconnect": [],
@@ -65394,26 +65314,25 @@
       ]
      }
     ]
-   },
-   "held": "scholar-review"
+   }
   },
   {
    "path": "adhkar/seeing-afflicted",
    "type": "adhkar-category",
    "title": "دعاء من رأى مبتلى | سكينة قرآن",
-   "description": "دعاء من رأى مبتلى من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-   "robots": "noindex,nofollow",
+   "description": "دعاء من رأى مبتلى من حصن المسلم، بالتشكيل مع عدد المرات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/adhkar/seeing-afflicted/",
    "og": {
     "type": "website",
     "title": "دعاء من رأى مبتلى | سكينة قرآن",
-    "description": "دعاء من رأى مبتلى من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "دعاء من رأى مبتلى من حصن المسلم، بالتشكيل مع عدد المرات.",
     "url": "https://sakinaquran.net/adhkar/seeing-afflicted/",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "twitter": {
     "title": "دعاء من رأى مبتلى | سكينة قرآن",
-    "description": "دعاء من رأى مبتلى من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "دعاء من رأى مبتلى من حصن المسلم، بالتشكيل مع عدد المرات.",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "preconnect": [],
@@ -65461,26 +65380,25 @@
       ]
      }
     ]
-   },
-   "held": "scholar-review"
+   }
   },
   {
    "path": "adhkar/thanking-people",
    "type": "adhkar-category",
    "title": "الدعاء لمن أحسن إليك | سكينة قرآن",
-   "description": "الدعاء لمن أحسن إليك من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-   "robots": "noindex,nofollow",
+   "description": "الدعاء لمن أحسن إليك من حصن المسلم، بالتشكيل مع عدد المرات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/adhkar/thanking-people/",
    "og": {
     "type": "website",
     "title": "الدعاء لمن أحسن إليك | سكينة قرآن",
-    "description": "الدعاء لمن أحسن إليك من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "الدعاء لمن أحسن إليك من حصن المسلم، بالتشكيل مع عدد المرات.",
     "url": "https://sakinaquran.net/adhkar/thanking-people/",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "twitter": {
     "title": "الدعاء لمن أحسن إليك | سكينة قرآن",
-    "description": "الدعاء لمن أحسن إليك من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "الدعاء لمن أحسن إليك من حصن المسلم، بالتشكيل مع عدد المرات.",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "preconnect": [],
@@ -65528,26 +65446,25 @@
       ]
      }
     ]
-   },
-   "held": "scholar-review"
+   }
   },
   {
    "path": "adhkar/greetings",
    "type": "adhkar-category",
    "title": "إفشاء السلام والرد على غير المسلم | سكينة قرآن",
-   "description": "إفشاء السلام والرد على غير المسلم من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-   "robots": "noindex,nofollow",
+   "description": "إفشاء السلام والرد على غير المسلم من حصن المسلم، بالتشكيل مع عدد المرات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/adhkar/greetings/",
    "og": {
     "type": "website",
     "title": "إفشاء السلام والرد على غير المسلم | سكينة قرآن",
-    "description": "إفشاء السلام والرد على غير المسلم من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "إفشاء السلام والرد على غير المسلم من حصن المسلم، بالتشكيل مع عدد المرات.",
     "url": "https://sakinaquran.net/adhkar/greetings/",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "twitter": {
     "title": "إفشاء السلام والرد على غير المسلم | سكينة قرآن",
-    "description": "إفشاء السلام والرد على غير المسلم من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "إفشاء السلام والرد على غير المسلم من حصن المسلم، بالتشكيل مع عدد المرات.",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "preconnect": [],
@@ -65595,26 +65512,25 @@
       ]
      }
     ]
-   },
-   "held": "scholar-review"
+   }
   },
   {
    "path": "adhkar/praise-and-insult",
    "type": "adhkar-category",
    "title": "ما يقال عند المدح والتزكية ولمن سببته | سكينة قرآن",
-   "description": "ما يقال عند المدح والتزكية ولمن سببته من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-   "robots": "noindex,nofollow",
+   "description": "ما يقال عند المدح والتزكية ولمن سببته من حصن المسلم، بالتشكيل مع عدد المرات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/adhkar/praise-and-insult/",
    "og": {
     "type": "website",
     "title": "ما يقال عند المدح والتزكية ولمن سببته | سكينة قرآن",
-    "description": "ما يقال عند المدح والتزكية ولمن سببته من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "ما يقال عند المدح والتزكية ولمن سببته من حصن المسلم، بالتشكيل مع عدد المرات.",
     "url": "https://sakinaquran.net/adhkar/praise-and-insult/",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "twitter": {
     "title": "ما يقال عند المدح والتزكية ولمن سببته | سكينة قرآن",
-    "description": "ما يقال عند المدح والتزكية ولمن سببته من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "ما يقال عند المدح والتزكية ولمن سببته من حصن المسلم، بالتشكيل مع عدد المرات.",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "preconnect": [],
@@ -65662,26 +65578,25 @@
       ]
      }
     ]
-   },
-   "held": "scholar-review"
+   }
   },
   {
    "path": "adhkar/dajjal",
    "type": "adhkar-category",
    "title": "ما يعصم الله به من الدجال | سكينة قرآن",
-   "description": "ما يعصم الله به من الدجال من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-   "robots": "noindex,nofollow",
+   "description": "ما يعصم الله به من الدجال من حصن المسلم، بالتشكيل مع عدد المرات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/adhkar/dajjal/",
    "og": {
     "type": "website",
     "title": "ما يعصم الله به من الدجال | سكينة قرآن",
-    "description": "ما يعصم الله به من الدجال من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "ما يعصم الله به من الدجال من حصن المسلم، بالتشكيل مع عدد المرات.",
     "url": "https://sakinaquran.net/adhkar/dajjal/",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "twitter": {
     "title": "ما يعصم الله به من الدجال | سكينة قرآن",
-    "description": "ما يعصم الله به من الدجال من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "ما يعصم الله به من الدجال من حصن المسلم، بالتشكيل مع عدد المرات.",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "preconnect": [],
@@ -65729,26 +65644,25 @@
       ]
      }
     ]
-   },
-   "held": "scholar-review"
+   }
   },
   {
-   "path": "adhkar/omens-evil-eye",
+   "path": "adhkar/evil-eye",
    "type": "adhkar-category",
-   "title": "دعاء كراهية الطيرة ومن خشي أن يصيب بعينه | سكينة قرآن",
-   "description": "دعاء كراهية الطيرة ومن خشي أن يصيب بعينه من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-   "robots": "noindex,nofollow",
-   "canonical": "https://sakinaquran.net/adhkar/omens-evil-eye/",
+   "title": "دعاء من خشي أن يصيب شيئًا بعينه | سكينة قرآن",
+   "description": "دعاء من خشي أن يصيب شيئًا بعينه من حصن المسلم، بالتشكيل مع عدد المرات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+   "canonical": "https://sakinaquran.net/adhkar/evil-eye/",
    "og": {
     "type": "website",
-    "title": "دعاء كراهية الطيرة ومن خشي أن يصيب بعينه | سكينة قرآن",
-    "description": "دعاء كراهية الطيرة ومن خشي أن يصيب بعينه من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-    "url": "https://sakinaquran.net/adhkar/omens-evil-eye/",
+    "title": "دعاء من خشي أن يصيب شيئًا بعينه | سكينة قرآن",
+    "description": "دعاء من خشي أن يصيب شيئًا بعينه من حصن المسلم، بالتشكيل مع عدد المرات.",
+    "url": "https://sakinaquran.net/adhkar/evil-eye/",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "twitter": {
-    "title": "دعاء كراهية الطيرة ومن خشي أن يصيب بعينه | سكينة قرآن",
-    "description": "دعاء كراهية الطيرة ومن خشي أن يصيب بعينه من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "title": "دعاء من خشي أن يصيب شيئًا بعينه | سكينة قرآن",
+    "description": "دعاء من خشي أن يصيب شيئًا بعينه من حصن المسلم، بالتشكيل مع عدد المرات.",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "preconnect": [],
@@ -65763,14 +65677,14 @@
     "lastmod": "2026-12-30",
     "priority": null
    },
-   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">دعاء كراهية الطيرة ومن خشي أن يصيب بعينه</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>دعاء كراهية الطيرة ومن خشي أن يصيب بعينه</h1></div>{{adhkar_texts:omens-evil-eye}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n</main>\n",
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">دعاء من خشي أن يصيب شيئًا بعينه</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>دعاء من خشي أن يصيب شيئًا بعينه</h1></div>{{adhkar_texts:evil-eye}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n</main>\n",
    "schema": {
     "@context": "https://schema.org",
     "@graph": [
      {
       "@type": "WebPage",
-      "name": "دعاء كراهية الطيرة ومن خشي أن يصيب بعينه",
-      "url": "https://sakinaquran.net/adhkar/omens-evil-eye/",
+      "name": "دعاء من خشي أن يصيب شيئًا بعينه",
+      "url": "https://sakinaquran.net/adhkar/evil-eye/",
       "inLanguage": "ar",
       "isPartOf": {
        "@type": "WebSite",
@@ -65790,32 +65704,31 @@
        {
         "@type": "ListItem",
         "position": 2,
-        "name": "دعاء كراهية الطيرة ومن خشي أن يصيب بعينه",
-        "item": "https://sakinaquran.net/adhkar/omens-evil-eye/"
+        "name": "دعاء من خشي أن يصيب شيئًا بعينه",
+        "item": "https://sakinaquran.net/adhkar/evil-eye/"
        }
       ]
      }
     ]
-   },
-   "held": "scholar-review"
+   }
   },
   {
    "path": "adhkar/travel-more",
    "type": "adhkar-category",
    "title": "أدعية الوداع والنزول ودخول البلدة في السفر | سكينة قرآن",
-   "description": "أدعية الوداع والنزول ودخول البلدة في السفر من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-   "robots": "noindex,nofollow",
+   "description": "أدعية الوداع والنزول ودخول البلدة في السفر من حصن المسلم، بالتشكيل مع عدد المرات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/adhkar/travel-more/",
    "og": {
     "type": "website",
     "title": "أدعية الوداع والنزول ودخول البلدة في السفر | سكينة قرآن",
-    "description": "أدعية الوداع والنزول ودخول البلدة في السفر من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "أدعية الوداع والنزول ودخول البلدة في السفر من حصن المسلم، بالتشكيل مع عدد المرات.",
     "url": "https://sakinaquran.net/adhkar/travel-more/",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "twitter": {
     "title": "أدعية الوداع والنزول ودخول البلدة في السفر | سكينة قرآن",
-    "description": "أدعية الوداع والنزول ودخول البلدة في السفر من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "أدعية الوداع والنزول ودخول البلدة في السفر من حصن المسلم، بالتشكيل مع عدد المرات.",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "preconnect": [],
@@ -65863,26 +65776,25 @@
       ]
      }
     ]
-   },
-   "held": "scholar-review"
+   }
   },
   {
    "path": "adhkar/good-news",
    "type": "adhkar-category",
-   "title": "ما يقول عند الأمر السار أو المكروه | سكينة قرآن",
-   "description": "ما يقول عند الأمر السار أو المكروه من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-   "robots": "noindex,nofollow",
+   "title": "ما يقول عند الأمر السار والتعجب | سكينة قرآن",
+   "description": "ما يقول عند الأمر السار والتعجب من حصن المسلم، بالتشكيل مع عدد المرات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/adhkar/good-news/",
    "og": {
     "type": "website",
-    "title": "ما يقول عند الأمر السار أو المكروه | سكينة قرآن",
-    "description": "ما يقول عند الأمر السار أو المكروه من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "title": "ما يقول عند الأمر السار والتعجب | سكينة قرآن",
+    "description": "ما يقول عند الأمر السار والتعجب من حصن المسلم، بالتشكيل مع عدد المرات.",
     "url": "https://sakinaquran.net/adhkar/good-news/",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "twitter": {
-    "title": "ما يقول عند الأمر السار أو المكروه | سكينة قرآن",
-    "description": "ما يقول عند الأمر السار أو المكروه من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "title": "ما يقول عند الأمر السار والتعجب | سكينة قرآن",
+    "description": "ما يقول عند الأمر السار والتعجب من حصن المسلم، بالتشكيل مع عدد المرات.",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "preconnect": [],
@@ -65897,13 +65809,13 @@
     "lastmod": "2026-12-30",
     "priority": null
    },
-   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">ما يقول عند الأمر السار أو المكروه</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>ما يقول عند الأمر السار أو المكروه</h1></div>{{adhkar_texts:good-news}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n</main>\n",
+   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">ما يقول عند الأمر السار والتعجب</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>ما يقول عند الأمر السار والتعجب</h1></div>{{adhkar_texts:good-news}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n</main>\n",
    "schema": {
     "@context": "https://schema.org",
     "@graph": [
      {
       "@type": "WebPage",
-      "name": "ما يقول عند الأمر السار أو المكروه",
+      "name": "ما يقول عند الأمر السار والتعجب",
       "url": "https://sakinaquran.net/adhkar/good-news/",
       "inLanguage": "ar",
       "isPartOf": {
@@ -65924,32 +65836,31 @@
        {
         "@type": "ListItem",
         "position": 2,
-        "name": "ما يقول عند الأمر السار أو المكروه",
+        "name": "ما يقول عند الأمر السار والتعجب",
         "item": "https://sakinaquran.net/adhkar/good-news/"
        }
       ]
      }
     ]
-   },
-   "held": "scholar-review"
+   }
   },
   {
    "path": "adhkar/hajj-takbir",
    "type": "adhkar-category",
    "title": "التكبير عند الحجر الأسود ورمي الجمار | سكينة قرآن",
-   "description": "التكبير عند الحجر الأسود ورمي الجمار من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-   "robots": "noindex,nofollow",
+   "description": "التكبير عند الحجر الأسود ورمي الجمار من حصن المسلم، بالتشكيل مع عدد المرات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/adhkar/hajj-takbir/",
    "og": {
     "type": "website",
     "title": "التكبير عند الحجر الأسود ورمي الجمار | سكينة قرآن",
-    "description": "التكبير عند الحجر الأسود ورمي الجمار من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "التكبير عند الحجر الأسود ورمي الجمار من حصن المسلم، بالتشكيل مع عدد المرات.",
     "url": "https://sakinaquran.net/adhkar/hajj-takbir/",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "twitter": {
     "title": "التكبير عند الحجر الأسود ورمي الجمار | سكينة قرآن",
-    "description": "التكبير عند الحجر الأسود ورمي الجمار من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "التكبير عند الحجر الأسود ورمي الجمار من حصن المسلم، بالتشكيل مع عدد المرات.",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "preconnect": [],
@@ -65997,93 +65908,25 @@
       ]
      }
     ]
-   },
-   "held": "scholar-review"
-  },
-  {
-   "path": "adhkar/dogs-barking",
-   "type": "adhkar-category",
-   "title": "الدعاء عند سماع نباح الكلاب ليلًا | سكينة قرآن",
-   "description": "الدعاء عند سماع نباح الكلاب ليلًا من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-   "robots": "noindex,nofollow",
-   "canonical": "https://sakinaquran.net/adhkar/dogs-barking/",
-   "og": {
-    "type": "website",
-    "title": "الدعاء عند سماع نباح الكلاب ليلًا | سكينة قرآن",
-    "description": "الدعاء عند سماع نباح الكلاب ليلًا من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-    "url": "https://sakinaquran.net/adhkar/dogs-barking/",
-    "image": "https://sakinaquran.net/og-image.jpg"
-   },
-   "twitter": {
-    "title": "الدعاء عند سماع نباح الكلاب ليلًا | سكينة قرآن",
-    "description": "الدعاء عند سماع نباح الكلاب ليلًا من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-    "image": "https://sakinaquran.net/og-image.jpg"
-   },
-   "preconnect": [],
-   "head_extra": [],
-   "shell": {
-    "header": "full",
-    "footer": "full",
-    "dock": true
-   },
-   "sitemap": {
-    "order": 517,
-    "lastmod": "2026-12-30",
-    "priority": null
-   },
-   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">الدعاء عند سماع نباح الكلاب ليلًا</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>الدعاء عند سماع نباح الكلاب ليلًا</h1></div>{{adhkar_texts:dogs-barking}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n</main>\n",
-   "schema": {
-    "@context": "https://schema.org",
-    "@graph": [
-     {
-      "@type": "WebPage",
-      "name": "الدعاء عند سماع نباح الكلاب ليلًا",
-      "url": "https://sakinaquran.net/adhkar/dogs-barking/",
-      "inLanguage": "ar",
-      "isPartOf": {
-       "@type": "WebSite",
-       "name": "سكينة قرآن",
-       "url": "https://sakinaquran.net/"
-      }
-     },
-     {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-       {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "سكينة قرآن",
-        "item": "https://sakinaquran.net/"
-       },
-       {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "الدعاء عند سماع نباح الكلاب ليلًا",
-        "item": "https://sakinaquran.net/adhkar/dogs-barking/"
-       }
-      ]
-     }
-    ]
-   },
-   "held": "scholar-review"
+   }
   },
   {
    "path": "adhkar/slaughter",
    "type": "adhkar-category",
    "title": "ما يقول عند الذبح | سكينة قرآن",
-   "description": "ما يقول عند الذبح من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-   "robots": "noindex,nofollow",
+   "description": "ما يقول عند الذبح من حصن المسلم، بالتشكيل مع عدد المرات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/adhkar/slaughter/",
    "og": {
     "type": "website",
     "title": "ما يقول عند الذبح | سكينة قرآن",
-    "description": "ما يقول عند الذبح من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "ما يقول عند الذبح من حصن المسلم، بالتشكيل مع عدد المرات.",
     "url": "https://sakinaquran.net/adhkar/slaughter/",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "twitter": {
     "title": "ما يقول عند الذبح | سكينة قرآن",
-    "description": "ما يقول عند الذبح من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "ما يقول عند الذبح من حصن المسلم، بالتشكيل مع عدد المرات.",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "preconnect": [],
@@ -66131,26 +65974,25 @@
       ]
      }
     ]
-   },
-   "held": "scholar-review"
+   }
   },
   {
    "path": "adhkar/prophet-tasbih",
    "type": "adhkar-category",
    "title": "كيف كان النبي ﷺ يسبّح | سكينة قرآن",
-   "description": "كيف كان النبي ﷺ يسبّح من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-   "robots": "noindex,nofollow",
+   "description": "كيف كان النبي ﷺ يسبّح من حصن المسلم، بالتشكيل مع عدد المرات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/adhkar/prophet-tasbih/",
    "og": {
     "type": "website",
     "title": "كيف كان النبي ﷺ يسبّح | سكينة قرآن",
-    "description": "كيف كان النبي ﷺ يسبّح من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "كيف كان النبي ﷺ يسبّح من حصن المسلم، بالتشكيل مع عدد المرات.",
     "url": "https://sakinaquran.net/adhkar/prophet-tasbih/",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "twitter": {
     "title": "كيف كان النبي ﷺ يسبّح | سكينة قرآن",
-    "description": "كيف كان النبي ﷺ يسبّح من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "كيف كان النبي ﷺ يسبّح من حصن المسلم، بالتشكيل مع عدد المرات.",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "preconnect": [],
@@ -66198,93 +66040,25 @@
       ]
      }
     ]
-   },
-   "held": "scholar-review"
-  },
-  {
-   "path": "adhkar/general-manners",
-   "type": "adhkar-category",
-   "title": "من أنواع الخير والآداب الجامعة | سكينة قرآن",
-   "description": "من أنواع الخير والآداب الجامعة من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-   "robots": "noindex,nofollow",
-   "canonical": "https://sakinaquran.net/adhkar/general-manners/",
-   "og": {
-    "type": "website",
-    "title": "من أنواع الخير والآداب الجامعة | سكينة قرآن",
-    "description": "من أنواع الخير والآداب الجامعة من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-    "url": "https://sakinaquran.net/adhkar/general-manners/",
-    "image": "https://sakinaquran.net/og-image.jpg"
-   },
-   "twitter": {
-    "title": "من أنواع الخير والآداب الجامعة | سكينة قرآن",
-    "description": "من أنواع الخير والآداب الجامعة من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-    "image": "https://sakinaquran.net/og-image.jpg"
-   },
-   "preconnect": [],
-   "head_extra": [],
-   "shell": {
-    "header": "full",
-    "footer": "full",
-    "dock": true
-   },
-   "sitemap": {
-    "order": 520,
-    "lastmod": "2026-12-30",
-    "priority": null
-   },
-   "main_html": "\n<main class=\"wrap seo\" id=\"main\">\n<nav class=\"crumbs\" aria-label=\"مسار التنقل\"><a href=\"/\">سكينة قرآن</a><span class=\"sep\" aria-hidden=\"true\">‹</span><a href=\"/adhkar/\">الأذكار</a><span class=\"sep\" aria-hidden=\"true\">‹</span><span aria-current=\"page\">من أنواع الخير والآداب الجامعة</span></nav>\n<article class=\"seo-content\">\n<div class=\"seo-head\"><h1>من أنواع الخير والآداب الجامعة</h1></div>{{adhkar_texts:general-manners}}<p><a href=\"/adhkar/\">كل الأذكار اليومية ←</a></p>\n</article>\n</main>\n",
-   "schema": {
-    "@context": "https://schema.org",
-    "@graph": [
-     {
-      "@type": "WebPage",
-      "name": "من أنواع الخير والآداب الجامعة",
-      "url": "https://sakinaquran.net/adhkar/general-manners/",
-      "inLanguage": "ar",
-      "isPartOf": {
-       "@type": "WebSite",
-       "name": "سكينة قرآن",
-       "url": "https://sakinaquran.net/"
-      }
-     },
-     {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-       {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "سكينة قرآن",
-        "item": "https://sakinaquran.net/"
-       },
-       {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "من أنواع الخير والآداب الجامعة",
-        "item": "https://sakinaquran.net/adhkar/general-manners/"
-       }
-      ]
-     }
-    ]
-   },
-   "held": "scholar-review"
+   }
   },
   {
    "path": "adhkar/after-prayer-more",
    "type": "adhkar-category",
    "title": "بقية الأذكار بعد السلام من الصلاة | سكينة قرآن",
-   "description": "بقية الأذكار بعد السلام من الصلاة من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-   "robots": "noindex,nofollow",
+   "description": "بقية الأذكار بعد السلام من الصلاة من حصن المسلم، بالتشكيل مع عدد المرات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/adhkar/after-prayer-more/",
    "og": {
     "type": "website",
     "title": "بقية الأذكار بعد السلام من الصلاة | سكينة قرآن",
-    "description": "بقية الأذكار بعد السلام من الصلاة من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "بقية الأذكار بعد السلام من الصلاة من حصن المسلم، بالتشكيل مع عدد المرات.",
     "url": "https://sakinaquran.net/adhkar/after-prayer-more/",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "twitter": {
     "title": "بقية الأذكار بعد السلام من الصلاة | سكينة قرآن",
-    "description": "بقية الأذكار بعد السلام من الصلاة من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "بقية الأذكار بعد السلام من الصلاة من حصن المسلم، بالتشكيل مع عدد المرات.",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "preconnect": [],
@@ -66332,26 +66106,25 @@
       ]
      }
     ]
-   },
-   "held": "scholar-review"
+   }
   },
   {
    "path": "adhkar/morning-more",
    "type": "adhkar-category",
    "title": "بقية أذكار الصباح من حصن المسلم | سكينة قرآن",
-   "description": "بقية أذكار الصباح من حصن المسلم من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-   "robots": "noindex,nofollow",
+   "description": "بقية أذكار الصباح من حصن المسلم من حصن المسلم، بالتشكيل مع عدد المرات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/adhkar/morning-more/",
    "og": {
     "type": "website",
     "title": "بقية أذكار الصباح من حصن المسلم | سكينة قرآن",
-    "description": "بقية أذكار الصباح من حصن المسلم من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "بقية أذكار الصباح من حصن المسلم من حصن المسلم، بالتشكيل مع عدد المرات.",
     "url": "https://sakinaquran.net/adhkar/morning-more/",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "twitter": {
     "title": "بقية أذكار الصباح من حصن المسلم | سكينة قرآن",
-    "description": "بقية أذكار الصباح من حصن المسلم من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "بقية أذكار الصباح من حصن المسلم من حصن المسلم، بالتشكيل مع عدد المرات.",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "preconnect": [],
@@ -66399,26 +66172,25 @@
       ]
      }
     ]
-   },
-   "held": "scholar-review"
+   }
   },
   {
    "path": "adhkar/evening-more",
    "type": "adhkar-category",
    "title": "بقية أذكار المساء من حصن المسلم | سكينة قرآن",
-   "description": "بقية أذكار المساء من حصن المسلم من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-   "robots": "noindex,nofollow",
+   "description": "بقية أذكار المساء من حصن المسلم من حصن المسلم، بالتشكيل مع عدد المرات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/adhkar/evening-more/",
    "og": {
     "type": "website",
     "title": "بقية أذكار المساء من حصن المسلم | سكينة قرآن",
-    "description": "بقية أذكار المساء من حصن المسلم من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "بقية أذكار المساء من حصن المسلم من حصن المسلم، بالتشكيل مع عدد المرات.",
     "url": "https://sakinaquran.net/adhkar/evening-more/",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "twitter": {
     "title": "بقية أذكار المساء من حصن المسلم | سكينة قرآن",
-    "description": "بقية أذكار المساء من حصن المسلم من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "بقية أذكار المساء من حصن المسلم من حصن المسلم، بالتشكيل مع عدد المرات.",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "preconnect": [],
@@ -66466,26 +66238,25 @@
       ]
      }
     ]
-   },
-   "held": "scholar-review"
+   }
   },
   {
    "path": "adhkar/sleep-more",
    "type": "adhkar-category",
    "title": "بقية أذكار النوم من حصن المسلم | سكينة قرآن",
-   "description": "بقية أذكار النوم من حصن المسلم من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
-   "robots": "noindex,nofollow",
+   "description": "بقية أذكار النوم من حصن المسلم من حصن المسلم، بالتشكيل مع عدد المرات.",
+   "robots": "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
    "canonical": "https://sakinaquran.net/adhkar/sleep-more/",
    "og": {
     "type": "website",
     "title": "بقية أذكار النوم من حصن المسلم | سكينة قرآن",
-    "description": "بقية أذكار النوم من حصن المسلم من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "بقية أذكار النوم من حصن المسلم من حصن المسلم، بالتشكيل مع عدد المرات.",
     "url": "https://sakinaquran.net/adhkar/sleep-more/",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "twitter": {
     "title": "بقية أذكار النوم من حصن المسلم | سكينة قرآن",
-    "description": "بقية أذكار النوم من حصن المسلم من كتاب حصن المسلم، مكتوب بالتشكيل مع عدد المرات.",
+    "description": "بقية أذكار النوم من حصن المسلم من حصن المسلم، بالتشكيل مع عدد المرات.",
     "image": "https://sakinaquran.net/og-image.jpg"
    },
    "preconnect": [],
@@ -66533,8 +66304,7 @@
       ]
      }
     ]
-   },
-   "held": "scholar-review"
+   }
   }
  ]
 }

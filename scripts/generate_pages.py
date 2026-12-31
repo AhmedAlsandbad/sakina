@@ -171,7 +171,8 @@ def load_content() -> dict:
     return {
         "surahs": {s["number"]: s for s in quran["surahs"]},
         "fadl": {e["slug"]: e for e in fadl["entries"]},
-        "adhkar": {c["slug"]: c for c in adhkar["categories"]},
+        # texts marked held stay out of every page until a scholar confirms them (Dec 31)
+        "adhkar": {c["slug"]: dict(c, texts=[t for t in c["texts"] if not t.get("held")]) for c in adhkar["categories"]},
         "surahs_reg": json.loads((DATA / "registries.json").read_text(encoding="utf-8"))["surahs"],
     }
 
@@ -264,10 +265,10 @@ def render_adhkar_texts(content: dict, slug: str) -> str:
         out.append(
             f'<section class="box" id="dhikr-{i}"><h2>{h2}</h2>' + (f'<p class="count">{count}</p>' if count else '') +
             f'<p class="dhikr">{esc(t["text_ar"])}</p>' + (
-                # Row 149 (Dec 30): pages added for scholar review keep the reference behind a small tap
-                f'<details class="dhikr-src"><summary>المصدر</summary><p class="muted">المصدر: '
+                # Row 149 (Dec 30/31): the reference sits behind a small «من حصن المسلم» tap, not a full line
+                f'<details class="dhikr-src"><summary>من حصن المسلم</summary><p class="muted">المصدر: '
                 f'{esc(t["reference_ar"].translate(AR_DIGITS))}</p></details></section>'
-                if cat.get("held_for_review") else
+                if cat.get("source_fold") else
                 f'<p class="muted">المصدر: {esc(t["reference_ar"].translate(AR_DIGITS))}</p></section>'))
     if cat.get("source_kind") == "quran":
         out.append(
