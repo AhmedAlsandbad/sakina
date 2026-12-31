@@ -1547,9 +1547,12 @@ def main() -> int:
             outputs[f"{pre}{path}/index.html"] = withdrawn_stub(target, en_name if en_side else ar_name, en_side)
     # Dec 27 (coordinator's live check): a reciter's Arabic bio writes its years in Arabic digits, like the rest of the page.
     for rel in list(outputs):
-        if rel.startswith("en/") or 'class="rec-bio"' not in outputs[rel]:
+        if rel.startswith("en/") or ('class="rec-bio"' not in outputs[rel] and 'class="box rec-about"' not in outputs[rel]):
             continue
         outputs[rel] = re.sub(r'(<p class="rec-bio">)([^<]*)(</p>)', lambda m: m.group(1) + m.group(2).translate(AR_DIGITS) + m.group(3), outputs[rel])
+        # design finding 47 (Dec 30): the short bio on reciter × surah pages too (plain text paragraphs only)
+        outputs[rel] = re.sub(r'<section class="box rec-about">.*?</section>', lambda sec: re.sub(
+            r'(<p>)([^<]*)(</p>)', lambda m: m.group(1) + m.group(2).translate(AR_DIGITS) + m.group(3), sec.group(0)), outputs[rel], flags=re.S)
     # Row 72: a reciter page's full-Quran list plays only the surahs that are that reciter's own recording.
     have_map = json.loads((DATA / "cdn-surahs.json").read_text(encoding="utf-8"))["bases"]
     for rel in list(outputs):
@@ -1612,6 +1615,13 @@ def main() -> int:
         return 1 if (changed or errors) else 0
     print(f"generate_pages: wrote {len(changed)} changed file(s) "
           f"of {len(outputs)} generated")
+    # row 93: the fact sheet's counts follow the sitemap just written
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import build_llms
+        build_llms.main()
+    except SystemExit as e:
+        errors.append(f"llms.txt: {e}")
     return 1 if errors else 0
 
 

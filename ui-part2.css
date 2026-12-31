@@ -5615,8 +5615,20 @@ html:not([lang="en"]) body .scene #scNextTx .in{color:rgba(255,248,236,.86)!impo
 html:not([lang="en"]) body .scene #scNextTx .left{color:#fff8ec}
 html:root.wr-adhkar body #v-adhkar #adhContent{margin-top:16px}
 
+/* S8: the timer panel says what it will stop; the line shrinks with an ellipsis, the title never does */
+html body #sheet.sk2 .sk-panel-h{gap:8px}
+html body #sheet.sk2 .sk-panel-h .sk-panel-for{flex:1 1 0!important;width:0;min-width:0!important;text-align:center;font-size:.8125rem;opacity:.72;white-space:nowrap;overflow:hidden!important;text-overflow:ellipsis}
+html body #sheet.sk2 .sk-panel-h .sk-panel-for:empty{display:none}
+html body #sheet.sk2 .sk-panel-h b{white-space:nowrap;flex:0 0 auto}
 /* rows 73 and 83: a search ignores the reciter filter and says so */
 .rec-filter-note{margin:4px 0 12px;font-size:.875rem;line-height:1.5;color:var(--dim)}
 
 /* design finding 11 (Dec 30): the reminders sheet title was the last title still in the old Naskh face; it joins the one heading face */
 html body .sakina-reminder-title h2{font-family:var(--f-display2);font-weight:600}
+/* row 85 (Dec 30): the player's small menus (timer, «المزيد») open in 200 ms, inside the 180 to 220 ms the motion plan gives menus.
+   Presses (120 ms), the player (320 ms), the photo crossfade, swipe-down and the pause when the page is hidden were already in place. */
+@keyframes skPanelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) body #sheet.sk2.sk-sleep-open .sleep-quick.sk-panel,html:not([data-motion="reduce"]) body #sheet.sk2.sk-more-open .sk-more-panel{animation:skPanelIn 200ms cubic-bezier(.33,1,.68,1) both}}
+/* row 86: «تراجع» inside a toast */
+html .toast.has-undo{pointer-events:auto;display:inline-flex;white-space:nowrap;width:max-content;align-items:center;gap:12px;padding-inline:18px 8px}
+html .toast .toast-undo{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:color-mix(in srgb,var(--night) 14%,transparent);color:inherit;font:inherit;font-weight:700;cursor:pointer}
