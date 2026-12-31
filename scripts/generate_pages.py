@@ -939,11 +939,26 @@ def add_cluster_content(main_html: str, page: dict, en: bool, content: dict) -> 
                    "sneezing": ["visiting-sick", "food", "kaffarat-al-majlis"],
                    "calamity": ["condolence", "dua-for-deceased", "istighfar"],
                    "visiting-graves": ["dua-for-deceased", "condolence", "istighfar"]}
+        # Row 89 (Dec 30): thirteen pages had only the hub and their twin linking to them. Add them where they belong,
+        # on the pages of the same need, so each has at least four real links in.
+        more = {"anxiety-sorrow": ["anger", "dua-surrender-overthinking"], "istighfar": ["anger", "virtues-of-tasbih", "dua-for-rizq"],
+                "distress": ["calamity", "dua-surrender-overthinking"], "dua-when-difficult": ["calamity"],
+                "waking-up": ["dreams"], "istikhara": ["dua-for-marriage", "dua-surrender-overthinking"],
+                "dua-for-rizq": ["dua-for-marriage"], "debt": ["dua-for-rizq", "dua-when-difficult"],
+                "entering-market": ["dua-for-rizq"], "calamity": ["dua-when-difficult"], "food": ["entering-market", "sneezing"],
+                "mosque": ["hajj-umrah-duas"], "salawat": ["hajj-umrah-duas", "virtues-of-tasbih"], "kaffarat-al-majlis": ["sneezing"],
+                "wudu": ["toilet"], "clothes": ["toilet"], "after-prayer": ["virtues-of-tasbih"],
+                "new-moon": ["wind-thunder"], "travel": ["wind-thunder", "entering-market"],
+                "dua-surrender-overthinking": ["anxiety-sorrow", "distress", "istikhara"], "dreams": ["anxiety-sorrow"]}
+        for k, v in more.items():
+            related[k] = related.get(k, []) + [o for o in v if o not in related.get(k, [])]
         slug = seg.split("/", 1)[1]
         names = {a["slug"]: a["name"] for a in
                  json.loads((DATA / "registries.json").read_text(encoding="utf-8"))["adhkar"]}
         links = [f'<a href="/adhkar/{o}/">{esc(names[o])}</a>'
                  for o in related.get(slug, []) if o in names and o != slug]
+        if slug in ("dua-for-pain", "visiting-sick"):  # row 89: pain and visiting the sick go with the ruqyah page
+            links.append('<a href="/ruqyah/">الرقية الشرعية من القرآن والسنة</a>')
         links.append('<a href="/tasbih/">سبحة إلكترونية وعدّاد تسبيح</a>')
         block = ('<section class="box cluster-links"><h2>أذكار وأدعية ذات صلة</h2><div class="links">'
                  + "".join(links) + "</div></section>")
