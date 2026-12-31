@@ -834,14 +834,15 @@ def part_live(pw, eng="chromium"):
         except Exception as e: ok(t, False, str(e)[:300]); shot("err")
     b.close()
 
-def part_slim(pw, eng="chromium"):
+def part_slim2(pw, eng="chromium"): part_slim(pw, eng, 1)
+def part_slim(pw, eng="chromium", wide=0):
     """row 79: the light stylesheet must give every element exactly what the whole one gives"""
     b = getattr(pw, eng).launch(); ok = _ok(eng)
     SNAP = """()=>{const o=[];for(const e of document.body.querySelectorAll('*')){if(e.closest('script,style,noscript,template'))continue;for(const q of [null,'::before','::after']){const c=getComputedStyle(e,q);if(q&&(c.content==='none'||c.content==='normal')){o.push('');continue}let t='';for(let i=0;i<c.length;i++)t+=c.getPropertyValue(c[i])+'|';o.push(t)}}return (window.__s=window.__s||[]).push(o)}"""
     SWAP = """(to)=>new Promise(r=>{const l=[...document.querySelectorAll('link[rel=stylesheet]')].find(x=>/\\/(ui-part2(\\.min)?|seo-part2)\\.css/.test(x.href));const n=document.createElement('link');n.rel='stylesheet';window.__h=window.__h||l.href;n.href=to||window.__h;n.onload=()=>{l.remove();setTimeout(r,500)};l.after(n)})"""
     DIFF = """()=>{const [a,f,c]=window.__s,els=[...document.body.querySelectorAll('*')].filter(e=>!e.closest('script,style,noscript,template'));if(a.length!==f.length||a.length!==c.length)return {n:-1,l:[a.length,f.length,c.length]};const out=[];let moving=0;for(let i=0;i<a.length;i++){if(a[i]!==c[i]){moving++;continue}if(a[i]!==f[i]){const e=els[i/3|0],cs=getComputedStyle(e),x=a[i].split('|'),y=f[i].split('|');const d=[];x.forEach((v,k)=>{if(v!==y[k])d.push(cs[k]+': '+v.slice(0,50)+' / '+(y[k]||'').slice(0,50))});out.push((e.id?'#'+e.id:e.tagName+'.'+String(e.className.baseVal||e.className).slice(0,40))+['','::before','::after'][i%3]+' '+d.slice(0,3).join('; '))}}return {n:out.length,all:a.length/3,moving,out:out.slice(0,6)}}"""
-    for w, h, th, m in ((440, 774, "light", 690), (440, 774, "dark", 1200), (1280, 900, "light", 690)):
-        for u in ("/#radio", "/#quran", "/#adhkar", "/#ruqyah", "/#prayer", "mushaf", "/en/", "/404.html", "/surahs/al-kahf/", "/tasbih/", "/adhkar/morning/", "/reciters/", "/prayer-times/cairo/", "/ramadan/", "/radio/", "/mushaf/"):
+    for w, h, th, m in (((1280, 900, "light", 690), (820, 1100, "dark", 1200)) if wide else ((440, 774, "light", 690),)):
+        for u in ("/#radio", "/#quran", "/#adhkar", "/#ruqyah", "/#prayer", "mushaf", "/surahs/al-kahf/", "/tasbih/", "/ramadan/") if wide else ("/#radio", "/#quran", "/#adhkar", "/#ruqyah", "/#prayer", "mushaf", "/en/", "/404.html", "/surahs/al-kahf/", "/tasbih/", "/adhkar/morning/", "/reciters/", "/prayer-times/cairo/", "/ramadan/", "/radio/", "/mushaf/"):
             try:
                 p = page(b, th, m, w, h, reduced_motion="reduce"); p.goto(A + ("/#quran" if u == "mushaf" else u), wait_until="load"); settle(p)
                 if u == "mushaf": p.click("#qRead"); p.wait_for_timeout(300); p.evaluate("(document.querySelector('#readFocus')||{click(){}}).click()"); p.wait_for_timeout(4000)
