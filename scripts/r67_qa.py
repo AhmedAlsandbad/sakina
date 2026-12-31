@@ -11,12 +11,14 @@ with sync_playwright() as p:
         for pre in ("", "en/"):
             pg = ctx.new_page(); k = pre + s
             try:
+                reqs = []
                 r = pg.goto(f"{base}/{pre}reciters/{s}/", wait_until="load"); pg.wait_for_timeout(800)
                 info = pg.evaluate("() => ({ h1: (document.querySelector('h1') || {}).textContent, n: document.querySelectorAll('.rec-surahs button:not([disabled])').length, server: (document.querySelector('.rec-all') || {dataset:{}}).dataset.server })")
                 info["status"] = r.status if r else None
                 if pre == "":
-                    btn = pg.query_selector(".rec-play-all")
-                    if btn: btn.click(); pg.wait_for_timeout(1500); info["src"] = pg.evaluate("() => { const a = [...document.querySelectorAll('audio')].find(x => x.src); return a ? a.src : null; }")
+                    reqs = []; pg.on("request", lambda q: reqs.append(q.url) if ".mp3" in q.url else None)
+                    pg.click('.rec-surahs [data-n="1"]'); pg.wait_for_timeout(1500)
+                    info["src"] = reqs[0] if reqs else None; info["now"] = pg.evaluate("() => (document.querySelector('.rec-now') || {}).textContent")
                     if not info.get("src") or not info["src"].startswith(info["server"] or "x"): res["_bad"].append(k + f" play-all src {info.get('src')}")
                     if pre == "" and s == "sadaqat-ali": pg.screenshot(path=f"{out}/r67-{s}.png", full_page=False)
                 if info["status"] != 200: res["_bad"].append(k + f" status {info['status']}")
