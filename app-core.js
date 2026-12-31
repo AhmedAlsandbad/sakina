@@ -2318,7 +2318,7 @@ $("#recSearch").addEventListener("input", debounce(() => { recShown = 25; if (no
 $("#recSearch").addEventListener("input", debounce(e => { const q = e.target.value.trim(); if (q.length > 1) track("search", { area: "reciters" }); }, 1500));
 $("#recMore").onclick = () => { const n = $$("#recList .fav-row").length; recShown += 60; renderRecs(); riseIn($$("#recList .fav-row"), n); };
 /* what «عرض المزيد» brings comes in one after the other (row 162) */
-function riseIn(rows, from) { if (reducedMotion()) return; rows.slice(from, from + 14).forEach((e, i) => { if (e.animate) e.animate([{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 380, delay: i * 38, easing: "cubic-bezier(.2,.8,.3,1)", fill: "backwards" }); }); }
+function riseIn(rows, from) { if (reducedMotion()) return; Array.from(rows).slice(from, from + 14).forEach((e, i) => { if (e.animate) e.animate([{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 380, delay: i * 38, easing: "cubic-bezier(.2,.8,.3,1)", fill: "backwards" }); }); }
 /* the short row of pages inside each tab (row 160): a button in it goes to a part of the same tab */
 document.addEventListener("click", e => { const b = e.target.closest("[data-strip-to]"); if (!b) return; const t = document.getElementById(b.dataset.stripTo); if (!t) return; track("strip_jump", { to: b.dataset.stripTo }); t.scrollIntoView({ behavior: scrollBehavior(), block: "start" }); });
 /* the four doors of the listening side: each goes to its part of the page */

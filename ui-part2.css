@@ -4261,8 +4261,8 @@ html body #sakinaUpdatePrompt button.secondary{background:transparent!important;
 /* Digits (Dec 26, rows 17 and 43): the UI font's own Arabic-Indic digits drawn with normal spacing between them
    («٢٦» drew as one joined shape on iPhone; Amiri's digits were a different style and too far apart). Same Readex
    shapes, a digits-only copy with even side space; Quran text keeps its own font. */
-@font-face{font-family:'Readex Pro';font-style:normal;font-weight:100 550;font-display:swap;src:url(/fonts/sakina-digits-400.woff2?v=dab3aba1) format('woff2');unicode-range:U+0660-0669,U+066B-066C}
-@font-face{font-family:'Readex Pro';font-style:normal;font-weight:551 900;font-display:swap;src:url(/fonts/sakina-digits-700.woff2?v=6da077fa) format('woff2');unicode-range:U+0660-0669,U+066B-066C}
+@font-face{font-family:'Readex Pro';font-style:normal;font-weight:100 550;font-display:swap;src:url(/fonts/sakina-digits-400.woff2?v=cc2925b6) format('woff2');unicode-range:U+0660-0669,U+066B-066C}
+@font-face{font-family:'Readex Pro';font-style:normal;font-weight:551 900;font-display:swap;src:url(/fonts/sakina-digits-700.woff2?v=c67a8f6c) format('woff2');unicode-range:U+0660-0669,U+066B-066C}
 /* A2/B1: no star divider between the station cards and «آية اليوم»; the section gap is the heading's own */
 html body #v-radio>.sk-rule.rb{display:none!important}
 html body #v-radio>#ayahDay{margin-top:calc(var(--sp-section) - var(--sp-group))!important}
@@ -5951,8 +5951,8 @@ html:not([data-motion="reduce"]) .mx-tools button[data-mx="listen"][aria-pressed
 html body #v-quran #recList .rec-rail{scroll-snap-type:x proximity;scroll-padding-inline:16px}
 /* ===== Dec 31 (row 162, his notes on the live site) ===== */
 /* the digits: one hand for every number (Vazirmatn's, OFL, inside sakina-digits), also where a heading face holds the line; equal widths only where a number ticks */
-@font-face{font-family:'Reem Kufi';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/sakina-digits-700.woff2?v=6da077fa) format('woff2');unicode-range:U+0660-0669,U+066B-066C}
-@font-face{font-family:'El Messiri';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/sakina-digits-700.woff2?v=6da077fa) format('woff2');unicode-range:U+0660-0669,U+066B-066C}
+@font-face{font-family:'Reem Kufi';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/sakina-digits-700.woff2?v=c67a8f6c) format('woff2');unicode-range:U+0660-0669,U+066B-066C}
+@font-face{font-family:'El Messiri';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/sakina-digits-700.woff2?v=c67a8f6c) format('woff2');unicode-range:U+0660-0669,U+066B-066C}
 html body :is(#pHero,#pHero *,#hubPrayers *,.sh-left,#tCur,#tDur,.tb-n,.tb-stats strong,output,time){font-variant-numeric:tabular-nums}
 /* «اقرأ واستمع»: the number of reciters on its own dark glass, clear on any sky */
 html:root.wr-listen body #v-quran>.sh>#recCount{display:inline-flex!important;position:relative;top:-8px;align-items:center;min-height:28px;padding:2px 14px!important;border-radius:999px;background:rgba(9,26,38,.62)!important;border:1px solid rgba(255,240,210,.3)!important;color:#fff6e0!important;font-weight:600!important;font-size:.875rem!important;line-height:1.5;opacity:1!important;text-shadow:none!important;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}html:root.wr-listen body #v-quran>.sh>#recCount:empty{display:none!important}
