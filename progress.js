@@ -239,11 +239,15 @@
   var SLUGS = ["al-fatiha","al-baqarah","aal-e-imran","an-nisa","al-maidah","al-anam","al-araf","al-anfal","at-tawba","yunus","hud","yusuf","ar-rad","ibrahim","al-hijr","an-nahl","al-isra","al-kahf","maryam","taha","al-anbiya","al-hajj","al-muminun","an-nur","al-furqan","ash-shuara","an-naml","al-qasas","al-ankabut","ar-rum","luqman","as-sajdah","al-ahzab","saba","fatir","ya-sin","as-saffat","sad","az-zumar","ghafir","fussilat","ash-shura","az-zukhruf","ad-dukhan","al-jathiyah","al-ahqaf","muhammad","al-fath","al-hujurat","qaf","adh-dhariyat","at-tur","an-najm","al-qamar","ar-rahman","al-waqiah","al-hadid","al-mujadila","al-hashr","al-mumtahanah","as-saff","al-jumuah","al-munafiqun","at-taghabun","at-talaq","at-tahrim","al-mulk","al-qalam","al-haqqah","al-maarij","nuh","al-jinn","al-muzzammil","al-muddaththir","al-qiyamah","al-insan","al-mursalat","an-naba","an-naziat","abasa","at-takwir","al-infitar","al-mutaffifin","al-inshiqaq","al-buruj","at-tariq","al-ala","al-ghashiyah","al-fajr","al-balad","ash-shams","al-layl","ad-duha","ash-sharh","at-tin","al-alaq","al-qadr","al-bayyinah","az-zalzalah","al-adiyat","al-qariah","at-takathur","al-asr","al-humazah","al-fil","quraysh","al-maun","al-kawthar","al-kafirun","an-nasr","al-masad","al-ikhlas","al-falaq","an-nas"];
   var marks = read("sakina:ayahMarks", []);
   if (!Array.isArray(marks)) marks = [];
+  marks = marks.filter(function (m) { return m && m.s && m.a; });
+  var RIB = { "stop": ["شريطة الورد", "Daily reading ribbon", "1"], "stop-hifz": ["شريطة الحفظ", "Memorising ribbon", "hifz"], "stop-rev": ["شريطة المراجعة", "Review ribbon", "rev"] };
   html += card(T.marks, marks.length
     ? '<ul class="prog-list">' + marks.slice(0, 20).map(function (m) {
         var slug = m.slug || SLUGS[(m.s || 1) - 1] || "";
         var label = (m.name || (T.surahN + " " + num(m.s))) + " · " + T.ayah + " " + num(m.a);
-        return '<li><a href="' + base + "/surahs/" + esc(slug) + "/#ayah-" + (+m.a || 1) + '">' + esc(label) + "</a></li>";
+        /* the three ribbons go by their names, and open in the mushaf */
+        var rib = RIB[m.k]; if (rib) label = rib[EN ? 1 : 0] + " · " + label;
+        return '<li><a href="' + (rib && !EN ? "/?ribbon=" + rib[2] + "#quran" : base + "/surahs/" + esc(slug) + "/#ayah-" + (+m.a || 1)) + '">' + esc(label) + "</a></li>";
       }).join("") + "</ul>"
     : "<p>" + esc(T.marksNone) + "</p>");
 

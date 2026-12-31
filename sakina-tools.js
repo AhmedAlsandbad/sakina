@@ -742,11 +742,13 @@
       var p = String(k.from).split("-").map(Number), d0 = Date.UTC(p[0], p[1] - 1, p[2]);
       var n = new Date(), d1 = Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
       var rawDay = Math.floor((d1 - d0) / 864e5), day = Math.max(0, Math.min(k.days - 1, rawDay));
-      var per = Math.ceil((605 - k.start) / k.days);
-      var done = +k.done || k.start - 1;
-      var target = Math.min(604, k.start - 1 + per * (day + 1));
-      var prevTarget = Math.min(604, k.start - 1 + per * day);
-      return { k: k, per: per, day: day, rawDay: rawDay, done: done, target: target, prevTarget: prevTarget };
+      var done = +k.done || k.start - 1, first = Math.ceil((605 - k.start) / k.days), today = todayKey();
+      /* The day's share (row 124). At the first look of each day the pages still to read are shared over the days left, so missed days
+         spread out instead of piling up, and reading ahead makes the next days lighter. k.on and k.at keep the day and where it
+         began; plans made before this (without them) go on from where they are. The same rule is in mushaf.js (wirdState). */
+      if (k.on !== today) { k.at = k.on ? done : Math.min(done, Math.min(604, k.start - 1 + first * day)); k.on = today; delete k.back; store.set("khatma", k); }
+      var left = Math.max(1, k.days - rawDay), per = Math.ceil((604 - k.at) / left), target = Math.min(604, k.at + per);
+      return { k: k, per: per, first: first, day: day, rawDay: rawDay, done: done, target: target };
     }
     function range(a, b) {
       var s1 = surahAtPage(a), s2 = surahAtPage(b), n = quranNames;
@@ -794,13 +796,12 @@
       if (w.done >= w.target) { msg = "أتممتَ ورد اليوم، تقبّل الله. ورد الغد: " + range(from, Math.min(604, w.target + w.per)) + "."; cls = "ok"; to = Math.min(604, from + w.per - 1); }
       else {
         msg = "ورد اليوم: " + range(from, to) + ".";
-        var behind = w.prevTarget - w.done;
-        if (behind > 0) { msg += " عليك " + ard(behind) + " صفحة من الأيام الماضية."; cls = "late"; }
+        if (w.per > w.first) msg += " وزّعنا ما فات على الأيام الباقية، فالورد الآن " + ard(w.per) + " صفحة.";
         if (w.rawDay >= k.days) { msg = "انتهت مدة الخطة، وبقي " + ard(604 - w.done) + " صفحة: " + range(from, 604) + "."; cls = "late"; }
       }
       card.innerHTML = head + '<p class="kh-msg ' + cls + '">' + msg + '</p>' +
         '<div class="kh-acts"><button type="button" class="chip primary" data-k="read" data-p="' + from + '">اقرأ ورد اليوم</button>' +
-        (w.done < w.target ? '<button type="button" class="chip" data-k="mark">أتممت ورد اليوم</button>' : '') +
+        (w.done < w.target ? '<button type="button" class="chip" data-k="mark">أتممت ورد اليوم</button>' : k.back >= 0 ? '<button type="button" class="link-btn" data-k="unmark">تراجع عن الإتمام</button>' : '') +
         '<button type="button" class="link-btn" data-k="reset">إلغاء الخطة</button></div>';
     }
     function onClick(e) {
@@ -817,8 +818,9 @@
         track("khatma_start", { days: setupDays, start: setupFrom });
         return;
       }
-      if (k === "read") { Mushaf.openAt("page=" + b.dataset.p); return; }
-      if (k === "mark" && w) { w.k.done = w.target; store.set("khatma", w.k); paint(); toast("تقبّل الله منك"); track("khatma_wird_done", { day: w.day + 1 }); return; }
+      if (k === "read") { if (window.sakinaPlace && sakinaPlace.page) sakinaPlace.page(+b.dataset.p, true); else Mushaf.openAt("page=" + b.dataset.p); return; }
+      if (k === "unmark" && w && w.k.back >= 0) { w.k.done = w.k.back; delete w.k.back; store.set("khatma", w.k); paint(); return; }
+      if (k === "mark" && w) { w.k.back = w.done; w.k.done = w.target; store.set("khatma", w.k); paint(); toast("تقبّل الله منك"); track("khatma_wird_done", { day: w.day + 1 }); return; }
       if (k === "reset") { if (confirmInline(b, "تأكيد الإلغاء")) { store.set("khatma", null); paint(); } }
     }
     function confirmInline(b, txt) {
@@ -827,6 +829,17 @@
       setTimeout(function () { if (b.isConnected) { delete b.dataset.armed; b.textContent = old; } }, 3500);
       return false;
     }
+    /* the main mushaf moves the plan by itself: a page counts when it follows the last one read (one skipped page allowed), once
+       the reader has counted it as read. A look elsewhere changes nothing. */
+    function read(first, last) {
+      var w = state(); if (!w || !(first > 0)) return null;
+      if (last > w.done && first <= w.done + 2 && last >= w.k.start) {
+        var was = w.done; w.k.done = Math.min(604, last); delete w.k.back; store.set("khatma", w.k); w = state(); paint();
+        w.finished = was < w.target && w.done >= w.target; if (w.finished) track("khatma_wird_done", { day: w.day + 1, by: "reading" });
+      }
+      return w;
+    }
+    window.sakinaKhatma = { state: state, read: read };
     window.addEventListener("storage", function (e) { if (e.key === "sakina:khatma") paint(); });
     document.addEventListener("visibilitychange", function () { if (!document.hidden) paint(); });
     window.addEventListener("hashchange", function () { if (location.hash === "#quran") paint(); });
