@@ -442,6 +442,7 @@ html:root.wr-adhkar body #v-adhkar .adh-disclosure>#seasonCard{margin-top:12px!i
 html:root.wr-adhkar body #v-adhkar #seasonCard .sc-act{min-height:calc(48px + var(--ak)*.09)!important}
 html:root.wr-adhkar body #v-adhkar #seasonCard :is(.sc-top,.sc-more,.sc-acts){margin-bottom:0!important}html:root.wr-adhkar body #v-adhkar #seasonCard :is(.sc-more,.sc-acts){margin-top:calc(4px + var(--ak)*.045)!important}
 /* the two arches of «اقرأ واستمع» stay under the finger when the side changes */
+html:root.wr-listen body #v-quran>.sh>h2{grid-row:1}html:root.wr-listen body #v-quran>.sh>.count{grid-row:2}html:root.wr-listen body #v-quran>.sh>.seg{grid-row:3}
 html:root.wr-listen:not(:has(main.seo)):has(#v-quran.q-reading){--hero:308px}
 }
 html:root.wr-adhkar body #v-adhkar .adh-disclosure>#seasonCard+#adhContent{margin-top:22px}

@@ -159,8 +159,8 @@ const Scenes = {
      and the doves around it. The words and the times are the page's own; they stand on this sky and on this floor. */
   prayer(w, H) {
     const W = wide(w), c = w / 2, q = W ? null : court(), k = q ? clamp((q.t - q.b) / 238, .72, 1) : 1, hz = W ? 656 : q ? Math.round(q.t - 70 * k) : 506, dy = hz - 506,
-      s = W ? 1.28 : Math.min(.96, w / 400, q ? Math.max(.46, (hz - q.b - 2) / 164) : 1), mx = W ? 226 : Math.min(Math.max(152 * s, 126), c - 34), hh = hz + 90;
-    this.arc = { x0: w * .88, x1: w * .12, y: hz - 44, h: W ? 96 : 66, n: W ? { x0: w * .84, x1: w * .72, y: 330, h: 130 } : { x0: w * .9, x1: w * .8, y: 286 + dy, h: 54 } };
+      s = W ? 1.28 : Math.min(.96, w / 400, q ? Math.max(.4, (hz - q.b - 4) / 164) : 1), mx = W ? 226 : Math.min(Math.max(152 * s, 126), c - 34), hh = hz + 90;
+    this.arc = { x0: w * .88, x1: w * .12, y: hz - 44, h: W ? 96 : q ? clamp((hz - q.b) * .4, 8, 66) : 66, n: W ? { x0: w * .84, x1: w * .72, y: 330, h: 130 } : { x0: w * .9, x1: w * .8, y: 286 + dy, h: 54 } };
     const far = wave(w, x => hz - 26 - 22 * Math.exp(-(((x - w * .16) / (w * .22)) ** 2)) - 14 * Math.exp(-(((x - w * .86) / (w * .2)) ** 2)) + 3 * Math.sin(x / 43), hh);
     const bay = W ? 40 : 27, rq = []; for (let x = c + 104 * s + bay / 2; x < w + bay; x += bay) for (const q of [x, w - x]) rq.push('<path class="pm-o" d="' + Draw.arch(R1(q - bay * .33), R1(q + bay * .33), hz - bay * 1.02, hz - bay * .62, hz) + 'Z"/>');
     const win = (x, y, a, b, i) => '<path class="pm-l" style="--i:' + i + '" d="' + Draw.arch(x - a, x + a, y - b, y - b * .52, y) + 'Z"/>';
