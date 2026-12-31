@@ -5542,6 +5542,31 @@ html.read-focus .mx-tools button{min-height:48px;padding:2px}
 html.read-focus #qReading .mushaf-page{padding:0 4px!important}
 /* Row 121 follow-up: with the mushaf tools hidden, the page sits in the middle of the height instead of at the top (no crop, no stretch) */
 html.read-focus:not(.mx-ui) #qReading#qReading>.reading-layout{display:flex!important;flex-direction:column;justify-content:center;align-items:stretch!important;min-height:100%}
+/* Row 124 (Dec 30, his «ضيف الستة كلهم»): three ribbons with names: ورد (the green one he has), حفظ and مراجعة. Each has its own
+   place in the margin, its own colour and its own end, so colour is never the only sign. */
+#qReading .rib2{display:block!important;position:absolute;top:-22px;inset-inline-end:34px;width:14px;height:26px;background:linear-gradient(#3a6a8c,#284d68);box-shadow:0 2px 4px rgba(0,0,0,.25);z-index:2;pointer-events:none;transform-origin:50% 0}
+#qReading .rib-rev{inset-inline-end:54px;background:linear-gradient(#a3502f,#7d3b21);clip-path:polygon(0 0,100% 0,100% 74%,50% 100%,0 74%)}
+#qReading .ayahPolygon.is-rev{fill:#b5653d;fill-opacity:.2}#qReading .ayahPolygon.is-hifz{fill:#4f86ab;fill-opacity:.2}#qReading .ayahPolygon.is-stop{fill:#c9a24f;fill-opacity:.22}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduce"]) #qReading .mushaf-sheet.has-ribbon.rib-drop:not(.drop-ribbon)::after{animation:none}
+  html:not([data-motion="reduce"]) #qReading :is(.drop-hifz .rib-hifz,.drop-rev .rib-rev){animation:ribDrop .9s cubic-bezier(.22,1.2,.36,1) both}
+  html:not([data-motion="reduce"]) #qReading .ayahPolygon:is(.is-hifz,.is-rev).rib-here{animation:ribGlow 1.8s ease-out both}
+}
+.ab-row[hidden]{display:none}.ab-ribs{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}
+.ab-ribs button{font-size:.875rem;font-weight:600}.ab-ribs small{font-weight:400;font-size:.75rem;color:var(--dim)}
+.ab-ribs button[aria-pressed="true"]{background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.mx-prow{display:flex;align-items:stretch}.mx-prow>[data-place]{flex:1;min-width:0}.mx-list .mx-lift{display:grid;grid-template-columns:none;place-items:center;flex:none;width:48px;padding:0;color:var(--dim)}
+/* with the tools out, the page starts just low enough for its ribbons to show under the top bar; and a message shows over the full screen */
+html.read-focus.mx-ui #qReading#qReading .reading-layout:has(.has-ribbon,.rib2){padding-top:26px!important}
+/* a message shows over the page and its tools, never over the open ayah bar or a sheet */
+html.read-focus:is(:has(#ayahBar:not([hidden])),:has(#mxSheet:not([hidden]))) .toast{visibility:hidden}
+html.read-focus .toast{z-index:73;bottom:calc(env(safe-area-inset-bottom,0px) + 24px)}html.read-focus.mx-ui .toast{bottom:calc(var(--mx-bot,110px) + 12px)}
+/* at night the page is drawn inverted, so a colour laid on it is given as its opposite: each ayah then shows in its ribbon's own colour */
+:is(html.tahajjud,:root[data-theme="dark"]) #qReading .ayahPolygon.is-recited{fill:#826897}
+:is(html.tahajjud,:root[data-theme="dark"]) #qReading .ayahPolygon.is-rev{fill:#4a9ac2;fill-opacity:.26}
+:is(html.tahajjud,:root[data-theme="dark"]) #qReading .ayahPolygon.is-hifz{fill:#b07954;fill-opacity:.26}
+:is(html.tahajjud,:root[data-theme="dark"]) #qReading .ayahPolygon.is-stop{fill:#365db0;fill-opacity:.24}
+:is(html.tahajjud,:root[data-theme="dark"]) #qReading .ayahPolygon.is-place{fill:#365db0!important}
 /* Row 128 (his Dec 30 iPhone screenshot): in «العصر بعد ١٩ دقيقة» the «بعد» was thin and faded in another weight, so the line
    read as three pieces. It now takes the time's own face, weight and size, a touch softer in colour, on the same baseline */
 html body .scene #scNextTx .in{font-family:var(--f-body)!important;font-size:clamp(1.0625rem,4.6vw,1.25rem)!important;font-weight:600!important;color:rgba(255,248,236,.9)!important;letter-spacing:0}
@@ -5637,3 +5662,4 @@ html .toast .toast-undo{min-height:36px;padding:0 14px;border:0;border-radius:99
 html body .seo-content section.box.rs-open .quran{font-family:var(--f-quran);font-size:1.3rem;line-height:2.15;text-align:center!important;text-wrap:balance;margin-bottom:16px}
 html body .seo-content section.box.rs-open .basmala{display:block;color:var(--gold)}
 html body .seo-content section.box.rs-open .ayah-num{font-size:.85em;color:var(--gold);white-space:nowrap}
+html.read-focus .toast.has-undo{white-space:normal;text-align:start}html .toast .toast-undo{flex:none;min-height:44px;white-space:nowrap}

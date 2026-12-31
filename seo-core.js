@@ -1055,7 +1055,7 @@
             const list = marks(), key = surahNum + ":" + a, i = list.findIndex(m => m.k === key);
             if (i >= 0) list.splice(i, 1);
             else list.unshift({ k: key, s: surahNum, a, slug, name: (box.querySelector(".surah-banner b") || {}).textContent?.trim() || "", t: Date.now() });
-            try { localStorage.setItem("sakina:ayahMarks", JSON.stringify(list.slice(0, 50)));
+            try { localStorage.setItem("sakina:ayahMarks", JSON.stringify(list.filter(m => /^stop/.test((m && m.k) || "")).concat(list.filter(m => m && !/^stop/.test(m.k || "")).slice(0, 50))));
               /* Removing a bookmark must not move the continue-reading point. */
               if (i < 0) localStorage.setItem("sakina:lastRead", JSON.stringify({ s: surahNum, a, v: "text", t: Date.now() })); } catch (err) {}
             b.setAttribute("aria-pressed", String(i < 0));
@@ -1167,7 +1167,7 @@
   })();
 
   /* Listening inside the text + reading mode (Dec 24, his PDF). */
-  if (document.querySelector(".surah-page")) { const t = document.createElement("script"); t.src = "/surah-listen.js?v=5f3ba91b"; t.async = true; document.head.appendChild(t); }
+  if (document.querySelector(".surah-page")) { const t = document.createElement("script"); t.src = "/surah-listen.js?v=bdc61d2b"; t.async = true; document.head.appendChild(t); }
 
   /* Font size for the surah text: A− / A+ in five steps, remembered on the
      device (sakina:surahScale) for every surah page. */
