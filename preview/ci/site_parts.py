@@ -757,7 +757,7 @@ def part_kit(pw, eng="chromium", pics="1"):
                 for q, J in (("type", TX), ("icons", IC), ("gaps", GP)):
                     print("==", n or "radio", q)
                     for l in p.evaluate(J): print("  ", l)
-            p.add_style_tag(content=".tabs-bottom{visibility:hidden!important}header.top{position:absolute!important}"); p.screenshot(path=f"{O}/site-kt-{n or 'radio'}-{th}.jpg", type="jpeg", quality=70, full_page=True, scale="css"); p.context.close()
+            p.add_style_tag(content=".tabs-bottom{visibility:hidden!important}header.top{position:absolute!important}*{content-visibility:visible!important}"); p.wait_for_timeout(500); p.screenshot(path=f"{O}/site-kt-{n or 'radio'}-{th}.jpg", type="jpeg", quality=70, full_page=True, scale="css"); p.context.close()
     b.close()
 def part_taps(pw, eng="chromium"):
     """row 160: what a touch does to each picture, the station cards, the strips and the six shortcuts"""
