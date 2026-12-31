@@ -1815,7 +1815,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
         preconnect=[("https://stream.radiojar.com", False)],
         schema_extra=[
             {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/",
-             "name": "Sakina Quran", "alternateName": ["سكينة قرآن", "Sakina", "SakinaQuran"],
+             "name": "Sakina Quran", "alternateName": ["سكينة قرآن", "Sakina", "Sakinah Quran", "Sakina Al Quran", "SakinaQuran", "sakinaquran.net"],
              "inLanguage": ["ar", "en"],
              "description": "A free Quran website with no ads: live Quran radio, recitations, the Madinah Mushaf, ruqyah, adhkar and prayer times."},
             {"@type": "WebApplication", "@id": SITE + "/#app", "url": SITE + "/",
