@@ -5615,7 +5615,8 @@ html:not([lang="en"]) body .scene #scNextTx .in{color:rgba(255,248,236,.86)!impo
 html:not([lang="en"]) body .scene #scNextTx .left{color:#fff8ec}
 html:root.wr-adhkar body #v-adhkar #adhContent{margin-top:16px}
 
-/* S8: the timer panel says what it will stop */
-html body #sheet.sk2 .sk-panel-h .sk-panel-for{flex:1 1 auto;min-width:0;margin-inline:10px;font-size:.8125rem;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* S8: the timer panel says what it will stop; the line shrinks with an ellipsis, the title never does */
+html body #sheet.sk2 .sk-panel-h{gap:8px}
+html body #sheet.sk2 .sk-panel-h .sk-panel-for{flex:0 1 auto!important;min-width:0!important;max-width:56%!important;margin-inline:auto;font-size:.8125rem;opacity:.72;white-space:nowrap;overflow:hidden!important;text-overflow:ellipsis}
 html body #sheet.sk2 .sk-panel-h .sk-panel-for:empty{display:none}
-html body #sheet.sk2 .sk-panel-h b{white-space:nowrap;flex:0 0 auto;padding-inline:4px 2px}
+html body #sheet.sk2 .sk-panel-h b{white-space:nowrap;flex:0 0 auto}
