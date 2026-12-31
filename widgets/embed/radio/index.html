@@ -18,6 +18,16 @@ if(p.get('credit')!=='0'){const c=document.createElement('div');c.className='cre
 c.innerHTML=(en?'from ':'من ')+'<a href="https://sakinaquran.net/'+(en?'en/':'')+'?utm_source=widget&utm_medium=embed" target="_blank" rel="noopener">سكينة قرآن</a>';
 document.querySelector('.card').appendChild(c);}
 document.getElementById('h').textContent=en?'Holy Quran Radio — Cairo, live':'إذاعة القرآن الكريم من القاهرة بث مباشر';
-const b=document.getElementById('btn'),au=document.getElementById('au');
-b.textContent=en?'▶ Listen live':'▶ استمع مباشر';
-b.onclick=()=>{if(au.paused){au.src='https://stream.radiojar.com/8s5u5tpdtwzuv';au.play();b.textContent=en?'⏸ Stop':'⏸ إيقاف';}else{au.pause();au.removeAttribute('src');au.load();b.textContent=en?'▶ Listen live':'▶ استمع مباشر';}};</script></body></html>
+const b=document.getElementById('btn'),au=document.getElementById('au'),SRC='https://stream.radiojar.com/8s5u5tpdtwzuv';
+/* CX audit Dec 31 (04): the button follows the sound itself. «إيقاف» shows only once audio is playing; a stream that fails or is refused says so and the next tap retries once, with one audio element. */
+const L=en?{idle:'▶ Listen live',wait:'… Connecting',stop:'⏸ Stop',bad:'↻ Could not connect, tap to retry'}:{idle:'▶ استمع مباشر',wait:'… جارٍ الاتصال',stop:'⏸ إيقاف',bad:'↻ تعذّر الاتصال، اضغط للمحاولة تاني'};
+let st='idle',tm=0;const set=s=>{st=s;b.textContent=L[s];b.setAttribute('aria-busy',s==='wait'?'true':'false');};
+const halt=()=>{clearTimeout(tm);au.pause();au.removeAttribute('src');au.load();};
+const fail=()=>{if(st==='wait'||st==='stop'){halt();set('bad');}};
+au.addEventListener('playing',()=>{clearTimeout(tm);if(st==='wait'||st==='stop')set('stop');});
+au.addEventListener('error',()=>{if(au.getAttribute('src'))fail();});
+au.addEventListener('stalled',()=>{if(st==='wait'){clearTimeout(tm);tm=setTimeout(fail,15000);}});
+b.onclick=()=>{if(st==='wait'||st==='stop'){halt();set('idle');return;}
+halt();set('wait');au.src=SRC;tm=setTimeout(fail,20000);
+const p=au.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name==='AbortError')return;fail();});};
+set('idle');</script></body></html>
