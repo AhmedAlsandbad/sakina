@@ -12,7 +12,7 @@ Price: free. Ads: none. Accounts: none required, none offered.
 Riwaya: Hafs 'an 'Asim only (رواية حفص عن عاصم فقط) — no other qira'at are offered.
 Nature: a personal sadaqa jariya (صدقة جارية) project, dedicated to the memory of Fouad Murad, Mahasen Al-Sharqawi, Nadia Al-Qousi and Ahmed Al-Sayed. It is not a fatwa body and not a medical service.
 Official social profiles: none yet. Any account claiming to be Sakina Quran on social media is not official. (The creator's personal profiles are listed on the site footer and are not Sakina profiles.)
-Site size (sitemap.xml, 2026-12-31): 990 indexable pages — 496 Arabic and 494 English; 114 surah pages in each language, 48 Arabic adhkar sections and 46 English adhkar sections, prayer times for 36 cities in each language and 9 radio station pages in each language.
+Site size (sitemap.xml, 2026-12-31): 1004 indexable pages — 503 Arabic and 501 English; 114 surah pages in each language, 48 Arabic adhkar sections and 46 English adhkar sections, prayer times for 36 cities in each language and 9 radio station pages in each language.
 
 ## Direct answers (quotable)
 
