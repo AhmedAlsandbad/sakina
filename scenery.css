@@ -464,3 +464,8 @@ html:not([data-motion="reduce"]):not(.wp-home) .wscene .win .k-sway{animation:w-
 @keyframes w-petal{0%{transform:translate(0,0) rotate(0);opacity:0}8%,86%{opacity:.95}50%{transform:translate(190px,34px) rotate(260deg)}100%{transform:translate(420px,96px) rotate(560deg);opacity:0}}
 @keyframes w-fly2{0%{transform:translate(-60px,calc(var(--by) + 12px))}50%{transform:translate(190px,calc(var(--by) - 16px))}100%{transform:translate(460px,calc(var(--by) - 4px))}}
 @keyframes w-sway3{0%,100%{rotate:-7deg}50%{rotate:8deg}}@keyframes w-bend2{0%,100%{rotate:-1.6deg}50%{rotate:3deg}}
+/* row 158: the two arches are as wide as their words need, not a bar across the page */
+html:root body #v-ruqyah>.sh .seg{max-width:304px!important}html:root body #v-quran>.sh .seg{max-width:356px!important}
+html:root body :is(#v-quran,#v-ruqyah)>.sh .seg>button{min-height:62px!important}
+/* the clouds of the prayer tab stay faint behind the count at night */
+@media(max-width:899px){.wr-prayer .wroom:has(.is-dark) .k-clouds,.wr-prayer .wroom.is-dark .k-clouds{opacity:calc(var(--cl)*.26)}}

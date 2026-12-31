@@ -5834,3 +5834,9 @@ html.read-focus .toast.has-undo{white-space:normal;text-align:start}html .toast 
 html body #v-quran #recsHead{scroll-margin-top:calc(var(--header-h,64px) + 12px)}html body #v-quran.q-searching #recsHead{display:none!important}
 html body #v-quran #recList>.group-h:first-child{margin-top:12px!important}
 html body #v-quran #recList .rail-item{flex-basis:92px;gap:10px}html body #v-quran #recList .rail-item .av{width:84px;height:100px;border-radius:50% 50% 14px 14px/42px 42px 14px 14px!important;overflow:hidden;border:1.5px solid color-mix(in srgb,var(--gold) 62%,var(--rule));box-shadow:0 10px 20px -14px rgba(60,40,10,.7)!important}html body #v-quran #recList .rail-item .av img{border-radius:0!important}
+/* Dec 31 (row 158, his note): on the home page the radio comes right after the search; then what you were on, the days to Ramadan and
+   the shortcuts. Every part stands about 30px from the next; the search sits on the edge of the meadow, close to the prayer strip */
+html body #v-radio>.hub-find{position:relative;z-index:2;margin-top:-20px!important}
+html body #v-radio>#stationsHeading{margin-top:18px!important}
+html body #v-radio>#hubYou{order:16}html body #v-radio>#ramadanHome{order:17!important}html body #v-radio>.sakina-home-install{order:18}html body #v-radio>.discover{order:19}
+html body #v-radio>:is(#hubYou,#ramadanHome,.sakina-home-install,.discover){margin-top:18px!important}
