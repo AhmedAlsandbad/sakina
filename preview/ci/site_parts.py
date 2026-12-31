@@ -759,3 +759,31 @@ def part_kit(pw, eng="chromium", pics="1"):
                     for l in p.evaluate(J): print("  ", l)
             p.add_style_tag(content=".tabs-bottom{visibility:hidden!important}header.top{position:absolute!important}"); p.screenshot(path=f"{O}/site-kt-{n or 'radio'}-{th}.jpg", type="jpeg", quality=70, full_page=True, scale="css"); p.context.close()
     b.close()
+def part_taps(pw, eng="chromium"):
+    """row 160: what a touch does to each picture, the station cards, the strips and the six shortcuts"""
+    b = getattr(pw, eng).launch(); ok = _ok(eng)
+    for w, h, th, m in ((440, 774, "light", 690), (440, 774, "dark", 1200), (1280, 900, "light", 690)):
+        for n in ("quran", "ruqyah", "adhkar", "prayer"):
+            t = f"tap {n} {w} {th}"
+            try:
+                p = page(b, th, m, w, h); errs = []; p.on("pageerror", lambda e: errs.append(str(e))); ev = p.evaluate; p.goto(A + "/#" + n, wait_until="load"); settle(p)
+                p.screenshot(path=f"{O}/site-tp-{eng}-{n}-{w}-{th}.jpg", type="jpeg", quality=80)
+                T = ev("""()=>[...document.querySelectorAll('[data-tap]')].map(q=>{const r=q.getBoundingClientRect();for(const fy of [.5,.25,.75,.1,.9])for(const fx of [.5,.25,.75,.1,.9]){const x=r.left+r.width*fx,y=r.top+r.height*fy;if(x<1||y<1||x>innerWidth-1||y>innerHeight-80)continue;const e=document.elementFromPoint(x,y);if(e&&!e.closest('a,button,input,select,summary,[role=button]'))return [q.dataset.tap,Math.round(x),Math.round(y),Math.round(r.width),Math.round(r.height)]}return [q.dataset.tap,-1,-1,Math.round(r.width),Math.round(r.height)]})"""); print("info", eng, t, T)
+                done = {}
+                for k, x, y, *_ in T:
+                    if x < 0 or k in done: continue
+                    p.mouse.click(x, y); p.wait_for_timeout(420); hit = ev("[...document.querySelectorAll('[data-tap].hit')].map(e=>e.dataset.tap)"); done[k] = hit
+                    p.screenshot(path=f"{O}/site-tp-{eng}-{n}-{w}-{th}-{k}.jpg", type="jpeg", quality=78); p.wait_for_timeout(300)
+                ok(t + " things answer", done and all(done.values()), done); ok(t + " still on its page", ev("location.hash") in ("#" + n, ""), ev("location.hash"))
+                s = ev("(()=>{const e=document.querySelector('main>.view:not([hidden]) .go-strip');if(!e)return null;const r=e.getBoundingClientRect();return [Math.round(r.top+scrollY),Math.round(r.height),[...e.children].map(c=>[c.innerText.trim(),c.scrollWidth<=c.clientWidth+1,Math.round(c.getBoundingClientRect().height)])]})()"); ok(t + " strip", s and all(c[1] and c[2] >= 44 for c in s[2]), s); print("info", eng, t, "strip", s)
+                bt = p.locator("main>.view:not([hidden]) .go-strip button")
+                if bt.count(): bt.first.click(); p.wait_for_timeout(1200); q = bt.first.get_attribute("data-strip-to"); y = ev("q=>document.getElementById(q).getBoundingClientRect().top", q); ok(t + " the strip goes there", -5 < y < h * .8, y); p.screenshot(path=f"{O}/site-tp-{eng}-{n}-{w}-{th}-jump.jpg", type="jpeg", quality=78)
+                ok(t + " no errors", not errs, errs[:3]); ok(t + " no sideways scroll", ev("document.documentElement.scrollWidth<=innerWidth")); p.context.close()
+            except Exception as e: ok(t, False, str(e)[:260])
+        try:
+            p = page(b, th, m, w, h); ev = p.evaluate; p.goto(A + "/", wait_until="load"); settle(p); ev("document.querySelector('#stations').scrollIntoView({block:'center',behavior:'instant'})"); p.wait_for_timeout(1500)
+            c = ev("[...document.querySelectorAll('#stations .st')].map(e=>{const r=e.getBoundingClientRect(),q=s=>{const x=e.querySelector(s);return x?Math.round(x.getBoundingClientRect().top-r.top):null};return [Math.round(r.height),Math.round(r.top),q('h3'),q('.flag'),q('small'),(e.querySelector('.mini')?Math.round(e.querySelector('.mini').getBoundingClientRect().top-r.top):null)]})"); print("info", eng, w, th, "stations", c)
+            ok(f"stations {w} {th} one height, one place", len(set(map(str, c))) == 1 or (w > 900 and len({str([x[0], *x[2:]]) for x in c}) == 1), c); p.screenshot(path=f"{O}/site-tp-{eng}-st-{w}-{th}.jpg", type="jpeg", quality=80)
+            ev("document.querySelector('.discover-tools').scrollIntoView({block:'center',behavior:'instant'})"); p.wait_for_timeout(1200); p.screenshot(path=f"{O}/site-tp-{eng}-six-{w}-{th}.jpg", type="jpeg", quality=80); d = ev("[...document.querySelectorAll('.discover-tools .discover-card')].map(e=>[e.innerText.trim(),Math.round(e.getBoundingClientRect().height)])"); ok(f"six shortcuts {w} {th}", len(d) == 6 and len({x[1] for x in d}) == 1, d); print("info", d); p.context.close()
+        except Exception as e: ok("stations", False, str(e)[:260])
+    b.close()
