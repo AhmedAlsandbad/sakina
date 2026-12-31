@@ -152,5 +152,19 @@ with sync_playwright() as p:
                 except Exception as e:
                     say("FAIL", path, vw, theme, at, e)
                 ctx.close()
+    elif name == "cards":
+        for vw, vh in [(390, 844), (1280, 860)]:
+            for theme in ["light", "dark"]:
+                ctx, pg, errs = page(vw, vh, theme, "asr", scale=2)
+                pg.evaluate("""async()=>{for(let y=0;y<document.body.scrollHeight;y+=300){scrollTo(0,y);await new Promise(r=>setTimeout(r,150))}}""")
+                pg.wait_for_timeout(1200)
+                for sel in [".discover-tools", ".why-grid", ".ramadan-home", ".qdays-card"]:
+                    loc = pg.locator(sel).first
+                    try:
+                        if loc.count() and loc.is_visible():
+                            loc.scroll_into_view_if_needed(); pg.wait_for_timeout(700)
+                            loc.screenshot(path=f"{OUT}/card-{sel.strip('.')}-{vw}-{theme}.png")
+                    except Exception as e: say("skip", sel, e)
+                say("cards", vw, theme, [e for e in errs if "supabase" not in e][:2]); ctx.close()
     br.close()
 log.close()
