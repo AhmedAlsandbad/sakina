@@ -446,6 +446,41 @@ QURAN_FIND = {
 RECITER_COUNT_RE = re.compile(r"بصوت ([٠-٩0-9]+) من أشهر القرّاء، (?:ومعاها|ومعها) روابط لتلاواتها بصوت [٠-٩0-9]+ (?:قارئًا|قارئ|قرّاء) (?:تانيين|آخرين)")
 
 
+RECITER_HUB_RE = re.compile(r"^(en/)?reciters/([a-z0-9-]+)$")
+_REL_RECITERS = None
+
+def add_related_reciters(main_html: str, path: str, en: bool) -> str:
+    """Audit Dec 31: 8 Arabic reciter hubs had only 2 inbound internal links
+    (Al-Muaiqly 130 vs Mohamed Obada 2). Every reciter hub now links the next
+    eight reciters in registry order (wrapping), so each hub gains exactly
+    eight inbound links from sibling hubs in each language. Titles untouched."""
+    global _REL_RECITERS
+    m = RECITER_HUB_RE.fullmatch(path.strip("/"))
+    if not m or 'class="related-reciters"' in main_html:
+        return main_html
+    if _REL_RECITERS is None:
+        reg = json.loads((DATA / "registries.json").read_text(encoding="utf-8"))["reciters"]
+        en_names = json.loads((DATA / "en.json").read_text(encoding="utf-8"))["reciters"]
+        _REL_RECITERS = [(r["slug"], r["name"], en_names.get(r["slug"], r["name"])) for r in reg]
+    slugs = [s for s, _, _ in _REL_RECITERS]
+    if m.group(2) not in slugs:
+        return main_html
+    i = slugs.index(m.group(2))
+    picks = [_REL_RECITERS[(i + k) % len(slugs)] for k in range(1, 9)]
+    if en:
+        links = "".join(f'<a href="/en/reciters/{s}/">{html.escape(en_name)}</a>' for s, _, en_name in picks)
+        block = ('<section class="box related-reciters"><h2>More reciters you may like</h2>'
+                 f'<div class="links">{links}</div>'
+                 '<p><a href="/en/reciters/">All Quran reciters</a></p></section>')
+    else:
+        links = "".join(f'<a href="/reciters/{s}/">القرآن الكريم بصوت {html.escape(name)}</a>' for s, name, _ in picks)
+        block = ('<section class="box related-reciters"><h2>قرّاء آخرون قد يعجبونك</h2>'
+                 f'<div class="links">{links}</div>'
+                 '<p><a href="/reciters/">كل قرّاء القرآن الكريم</a></p></section>')
+    at = main_html.rfind("</article>")
+    return main_html[:at] + block + main_html[at:] if at >= 0 else main_html + block
+
+
 def fix_reciter_count(main_html: str, en: bool) -> str:
     """Surah intros: the "other reciters" count is the distinct reciters linked on the page minus the
     featured ones (it used to be written by hand and counted the featured ones twice, audit Dec 26)."""
@@ -1288,6 +1323,7 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
         main_html = reciter_chips(main_html, en)
         main_html = add_quran_find(main_html, page["path"], en)
         main_html = fix_reciter_count(main_html, en)
+        main_html = add_related_reciters(main_html, page["path"], en)
         main_html = add_quiz_link(main_html, page["path"], en)
         main_html = add_surah_opening(main_html, page, en, _content())
         icon = (f'<button type="button" class="seo-share-ic" data-share aria-label="{"Share this page" if en else "مشاركة الصفحة"}">{SHARE_ICON}</button>')

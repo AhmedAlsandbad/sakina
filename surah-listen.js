@@ -257,7 +257,7 @@
   var bannerName = function () { var b = page.querySelector(".surah-banner b"); return b ? b.textContent.trim() : ""; };
   var readMarks = function () { var l = store.get("ayahMarks", []); return Array.isArray(l) ? l : []; };
   var stopMark = function () { return readMarks().find(function (m) { return m && m.k === "stop"; }) || null; };
-  var writeStop = function (m) { var l = readMarks().filter(function (x) { return x && x.k !== "stop"; }); if (m) l.unshift(m); store.set("ayahMarks", l.slice(0, 51)); };
+  var writeStop = function (m) { var l = readMarks().filter(function (x) { return x && x.k !== "stop"; }); if (m) l.unshift(m); var rb = function (x) { return /^stop/.test(x.k || ""); }; store.set("ayahMarks", l.filter(rb).concat(l.filter(function (x) { return !rb(x); }).slice(0, 50))); };
   var penOn = false, undoPrev = null, toastT = 0;
   /* the ribbon itself: body with a woven texture and stitched edges, a fold where it leaves the frame, a swallowtail end */
   var rib = document.createElement("div"); rib.className = "sk-ribbon"; rib.setAttribute("aria-hidden", "true"); rib.hidden = true;

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://sakinaquran.net/widgets/">
+<title>مواقيت الصلاة اليوم | سكينة قرآن</title><style>body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;background:#f7f3e8;color:#123528}
+.card{box-sizing:border-box;min-height:100vh;padding:18px 20px;border:1px solid #d9c98a;border-radius:14px;background:linear-gradient(160deg,#fdfaf2,#f3ecd7);display:flex;flex-direction:column;justify-content:center;gap:10px}
+body.dark{background:#0a1f18;color:#ede9dd}.dark .card{background:linear-gradient(160deg,#0e2a20,#0a1f18);border-color:#8a6d2f}
+h1{font-size:15px;margin:0;color:#8a6d2f}.dark h1{color:#d9a83c}
+.ayah{font-size:22px;line-height:2;text-align:center;margin:0}
+.ref{text-align:center;font-size:13px;opacity:.85}
+.credit{font-size:11px;text-align:center;opacity:.75}.credit a{color:inherit}
+button{align-self:center;background:#14532d;color:#fff;border:0;border-radius:999px;padding:10px 26px;font-size:16px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:15px}td{padding:5px 4px;border-bottom:1px solid rgba(138,109,47,.25)}td:last-child{text-align:end;font-variant-numeric:tabular-nums}</style></head>
+<body><div class="card"><h1 id="h">مواقيت الصلاة اليوم</h1><table><tbody id="rows"><tr><td>…</td></tr></tbody></table></div><script>const p=new URLSearchParams(location.search);if(p.get('theme')==='dark')document.body.classList.add('dark');
+const en=p.get('lang')==='en';if(en){document.documentElement.lang='en';document.documentElement.dir='ltr';}
+if(p.get('credit')!=='0'){const c=document.createElement('div');c.className='credit';
+c.innerHTML=(en?'from ':'من ')+'<a href="https://sakinaquran.net/'+(en?'en/':'')+'?utm_source=widget&utm_medium=embed" target="_blank" rel="noopener">سكينة قرآن</a>';
+document.querySelector('.card').appendChild(c);}
+const city=p.get('city')||'Cairo',country=p.get('country')||'Egypt';
+document.getElementById('h').textContent=(en?'Prayer times today — ':'مواقيت الصلاة اليوم — ')+city;
+const names=en?{Fajr:'Fajr',Sunrise:'Sunrise',Dhuhr:'Dhuhr',Asr:'Asr',Maghrib:'Maghrib',Isha:'Isha'}:{Fajr:'الفجر',Sunrise:'الشروق',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء'};
+fetch('https://api.aladhan.com/v1/timingsByCity?city='+encodeURIComponent(city)+'&country='+encodeURIComponent(country))
+.then(r=>r.json()).then(j=>{const t=j.data.timings;
+document.getElementById('rows').innerHTML=Object.keys(names).map(k=>'<tr><td>'+names[k]+'</td><td>'+(t[k]||'').slice(0,5)+'</td></tr>').join('');})
+.catch(()=>{document.getElementById('rows').innerHTML='<tr><td>'+(en?'Times unavailable right now':'المواقيت غير متاحة حاليًا')+'</td></tr>';});</script></body></html>
