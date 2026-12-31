@@ -55,6 +55,14 @@ function evictCaches(prefixes) {
   prefixes.forEach(prefix => { lsKeys(prefix).forEach(k => { try { localStorage.removeItem("sakina:" + k); } catch (e) {} });
     try { localStorage.removeItem("sakina:lru:" + prefix); } catch (e) {} });
 }
+/* Dec 31 (his ask: each visitor keeps their own followed reciters, ribbons and place on their phone): everything lives
+   in this browser's localStorage. The first time something of theirs is saved, ask the browser to keep the site's
+   storage when space runs low (granted quietly where it can be, e.g. an installed app or a site used often). */
+const KEEP_KEYS = /^(favorites|ayahMarks|lastRead|mushafPage|lastRec|lastQueue|lastItem|qdays|adhFav|readBack|history)/;
+function askKeep() {
+  if (askKeep.done) return; askKeep.done = 1;
+  try { const s = navigator.storage; if (s && s.persisted && s.persist) s.persisted().then(p => { if (!p) s.persist().catch(() => {}); }).catch(() => {}); } catch (e) {}
+}
 const store = {
   get(k, d) { try { const v = localStorage.getItem("sakina:" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) {
@@ -72,7 +80,7 @@ const store = {
         try { ok = put(); } catch (e3) { return; }
       }
     }
-    if (ok) lruTouch(k);
+    if (ok) { lruTouch(k); if (KEEP_KEYS.test(k)) askKeep(); }
   },
   del(k) { try { localStorage.removeItem("sakina:" + k); } catch (e) {} }
 };
@@ -2208,7 +2216,9 @@ INIT.quran = async (retryCatalog = false) => {
         it.seekAt = deepLink.t;
         cueDeepLink(it, queue, curMoshaf.list.indexOf(deepLink.surah));
       }
-    } else if (location.hash === "#quran" && last && store.get("quranOpen", false)) openReciter(last.rec, last.moshaf);
+    }
+    /* Dec 31 (his ask «اقرا واستمع يفتح تلقائي علي كل القراء»): a fresh visit opens on the list of all reciters, not on
+       the reciter left open last time; that reciter and the followed ones stay one tap away on the list's own shelves. */
   } catch (e) { $("#recList").innerHTML = `<div class="empty">تعذّر تحميل القرّاء. <button class="link-btn" id="recRetry">إعادة المحاولة</button></div>`; $("#recRetry").onclick = () => { inited.quran = false; INIT.quran(); }; }
 };
 /* combined search (his review, Dec 26): «الكهف الحصري», «البقرة مشاري» = a surah and a reciter in one query */
