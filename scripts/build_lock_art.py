@@ -98,6 +98,10 @@ def main():
     for f in sorted((ROOT / "reciters" / "photos").glob("*.webp")):
         k = f.stem; cx, cy, fw = FACE.get(k, (.5, .4, .45))
         ph = Image.open(f).convert("RGB")
+        # Square source portraits need the same aspect ratio as the arch.
+        if ph.width == ph.height:
+            inset = ph.width // 10
+            ph = ph.crop((inset, 0, ph.width - inset, ph.height))
         sc = max(1.0, min(1.25, .45 / fw)); pw, phh = round(W * sc), round(H * sc)
         ph = ph.resize((pw, phh), Image.LANCZOS)
         ox = min(0, max(W - pw, round(W * .5 - cx * pw))); oy = min(0, max(H - phh, round(H * .40 - cy * phh)))

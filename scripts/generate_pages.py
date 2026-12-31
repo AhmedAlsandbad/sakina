@@ -1188,6 +1188,41 @@ def preloads_for(page: dict, en: bool) -> str:
     return "".join(link(f) for f in files)
 
 
+# Portraits are approved assets in reciters/photos. Match exact slugs in both
+# languages. The initials are decorative and must not change directory search.
+PORTRAIT_CSS = """<style>
+html body main .seo-content a.card:has(>.reader-face){position:relative;padding-inline-start:62px;min-height:68px}
+html body main .seo-content a.card:has(>.reader-face)::before{display:none}
+.reader-face{position:absolute;inset-inline-start:10px;top:50%;transform:translateY(-50%);width:42px;height:48px;border-radius:24px 24px 9px 9px;overflow:hidden;display:grid;place-items:center;background:var(--panel);color:var(--gold);box-shadow:0 0 0 1px var(--rule);font-size:19px;font-weight:700}
+.reader-face::before{content:attr(data-letter)}
+.reader-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%}
+@media(max-width:540px){html body main .seo-content a.directory-card:has(>.reader-face){padding-inline:47px 6px;gap:4px}
+.directory-card .reader-face{width:34px;height:41px;inset-inline-start:7px}}
+</style>"""
+
+
+def with_reciter_photos(markup: str, path: str) -> str:
+    photos = ROOT / "reciters" / "photos"
+    if path in ("reciters", "en/reciters"):
+        def portrait(m):
+            link, slug, name = m.groups()
+            image = (f'<img src="/reciters/photos/{slug}.webp" width="42" height="48" '
+                     'alt="" loading="lazy" decoding="async" onerror="this.remove()">'
+                     if (photos / (slug + ".webp")).is_file() else "")
+            initial = html.escape(html.unescape(name).strip()[:1])
+            return (link + f'<span class="reader-face" data-letter="{initial}" aria-hidden="true">'
+                    + image + '</span><b>' + name + '</b>')
+        return re.sub(r'(<a class="card(?: directory-card)?" href="/(?:en/)?reciters/([a-z0-9-]+)/">)<b>([^<]+)</b>',
+                      portrait, markup)
+    hub = RECITER_HUB_RE.fullmatch(path)
+    if hub and (photos / (hub[2] + ".webp")).is_file():
+        # The adjacent heading already supplies the full reciter name.
+        return re.sub(r'<span class="rec-hero-art rec-hero-mono" aria-hidden="true">[^<]*</span>',
+                      f'<span class="rec-hero-art"><img src="/reciters/photos/{hub[2]}.webp" '
+                      'width="320" height="400" alt="" decoding="async"></span>', markup, count=1)
+    return markup
+
+
 def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = frozenset()) -> str:
     og, tw = page["og"], page["twitter"]
     en = page.get("lang") == "en"
@@ -1347,6 +1382,9 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
                 cut = main_html[:m.start(2)] + main_html[m.end(2):]
                 at = min([i for i in (cut.find('<section class="box faq-visible"'), cut.find('<div class="seo-share seo-share-after">'), cut.rfind("</article>")) if i >= 0] or [-1])
                 if at >= 0: main_html = cut[:at] + intro + cut[at:]
+    main_html = with_reciter_photos(main_html, page["path"])
+    if page["path"] in ("reciters", "en/reciters"):
+        extra += PORTRAIT_CSS
     return ("\n".join(head) + "\n" + assets + extra + "</head>\n"
             f'<body class="seo-page"{page.get("body_attrs", "")}>\n'
             + (f'<a class="skip-link" href="#main">{"Skip to content" if en else "تخطَّ إلى المحتوى"}</a>\n' if 'id="main"' in main_html and "skip-link" not in header else "")
@@ -1720,6 +1758,17 @@ def main() -> int:
                 errors.append(f"{rel}: audio address that plays another reciter: {bad_url}")
     for rel in ("index.html", "404.html"):
         outputs[rel] = sync_fonts(rel)
+
+    # Both players derive their media artwork URLs from the portrait slug.
+    for photo in (ROOT / "reciters/photos").glob("*.webp"):
+        for light in ("day", "night"):
+            cover = ROOT / "reciters/lock" / f"{photo.stem}-{light}.jpg"
+            if not cover.is_file() or not cover.stat().st_size:
+                errors.append(f"Missing artwork {cover.name}. Run scripts/build_lock_art.py")
+        for lang in ("", "en/"):
+            profile = f"{lang}reciters/{photo.stem}/index.html"
+            if profile in outputs and f'/reciters/photos/{photo.name}' not in outputs[profile]:
+                errors.append(f"{profile}: missing available portrait {photo.name}")
 
     changed = []
     for rel, text in sorted(outputs.items()):
