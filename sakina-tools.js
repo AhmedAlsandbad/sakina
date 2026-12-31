@@ -406,12 +406,12 @@
         if (input && input.value.trim()) live();
       }).catch(function () {});
     }
-    function pages(nq) {
+    function pages(nq, rec) {
       if (!SITE || !nq || nq.length < 2) return [];
       var words = nq.split(" ").map(function (w) { return w.replace(/^ال(?=..)/, ""); }).filter(function (w) { return w.length > 1; });
       if (!words.length) return [];
       /* row 29 (his audit): «يس» matched «باريس»; a typed word now has to start a word of the title or keywords */
-      return SITE.filter(function (e) { var tk = e.tk || (e.tk = e.n.split(" ")); return words.every(function (w) { return tk.some(function (t) { return t.indexOf(w) === 0; }); }); }).slice(0, 5);
+      return SITE.filter(function (e) { if ((e.k === "قارئ") !== !!rec) return false; var tk = e.tk || (e.tk = e.n.split(" ")); return words.every(function (w) { return tk.some(function (t) { return t.indexOf(w) === 0; }); }); }).slice(0, 5);
     }
     var normName = function (t) { return String(t || "").replace(/[\u064B-\u065F\u0670\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/^سوره\s+/, "").replace(/\s+/g, " ").trim(); };
     function live() {
@@ -553,7 +553,7 @@
       if (b.dataset.act === "more") { var x = li.querySelector(".qs-extra"), open = x.hidden; x.hidden = !open; b.setAttribute("aria-expanded", String(open)); if (open) b.hidden = true; return; }
       ayahAction(b.dataset.act, s, a);
     }
-    return { mount: mount, normName: normName, alias: ALIAS, groups: GROUPS, playGroup: playGroup, groupHref: groupHref, loadSite: loadSite, pages: function (nq) { return pages(nq); } };
+    return { mount: mount, normName: normName, alias: ALIAS, groups: GROUPS, playGroup: playGroup, groupHref: groupHref, loadSite: loadSite, pages: function (nq) { return pages(nq); }, reciterPages: function (nq) { return pages(nq, true); } };
   })();
   function ayahAction(kind, s, a) {
     if (kind === "listen") listenAyah(s, a);
@@ -1471,6 +1471,8 @@
       if (rq.length > 1) {
         var rr = recs.filter(function (r) { var rn = nn(r.name); if (r.aliases && r.aliases.toLowerCase().includes(nq.toLowerCase())) return true; return rn.split(" ").some(function (w) { return w.replace(/^ال/, "").indexOf(rq) === 0; }) || rn.indexOf(nq) === 0; }).slice(0, 5);
         o += group("القرّاء", rr.map(function (r) { return '<a class="hs-row" href="#quran" data-h="rec" data-id="' + r.id + '"><b>' + esc(r.name) + '</b><small>افتح القارئ</small></a>'; }).join(""));
+        /* CX audit Dec 31 (09): when the full reciters list could not load, the reciters with their own page still show */
+        if (!recs.length) o += group("القرّاء", Search.reciterPages(nq.replace(/(^| )ال/g, "$1")).map(function (e) { return '<a class="hs-row" data-h="page" href="' + esc(e.u) + '"><b>' + esc(e.t) + '</b><small>صفحة القارئ</small></a>'; }).join(""));
       }
       /* stations */
       var sts = (window.SAKINA && SAKINA.STATIONS) || [];
@@ -1491,7 +1493,8 @@
             + '<button type="button" class="chip" data-h="ayahListen" data-s="' + r.s + '" data-a="' + r.a + '">استمع</button></div>'; }).join("")
           + (hits.length > 4 ? '<button type="button" class="more hs-all" data-h="allAyat">كل الآيات (' + ard(hits.length) + ')</button>' : "");
       }
-      o += group("الآيات", ay);
+      /* CX audit Dec 31 (10): the heading says these are words found in the Quran's ayat, so a search for «أحاديث» does not read as hadith */
+      o += group("في آيات القرآن", ay);
       /* Dec 30 (his iPhone, a reciter not on the site yet): words that read like a name get the reciters list, a number the 2:255 hint */
       var looksName = !/[0-9٠-٩:]/.test(q) && q.replace(/\s+/g, "").length > 2;
       res.innerHTML = o || '<p class="hs-none">مفيش نتايج لـ«' + esc(q) + '».' + (looksName
