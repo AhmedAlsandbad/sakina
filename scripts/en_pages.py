@@ -1891,6 +1891,34 @@ def build(data: dict, registries: dict) -> list[dict]:
         cta=CTA.format(text="Listen to live Quran radio and daily adhkar on Sakina", href="/en/radio/cairo/"),
         links=[("/en/", "Sakina Quran"), ("/en/radio/cairo/", "Quran Radio Cairo live"), ("/en/prayer-times/", "Prayer times"), ("/en/why-sakina/", "Why Sakina?")],
         sitemap=ar_sitemap(ctx, "widgets")))
+
+    # Ayat as-Sakina (Dec 31 GEO: AI Overview disambiguation, six verses)
+    _refs=[(2,248,"al-baqarah"),(9,26,"at-tawba"),(9,40,"at-tawba"),(48,4,"al-fath"),(48,18,"al-fath"),(48,26,"al-fath")]
+    _secs=""
+    for _s,_a,_slug in _refs:
+        _ar=ctx.quran[_s]["ayahs"][_a-1]["text"]
+        _en=ctx.translation[_s]["ayahs"][_a-1]["text"]
+        _secs+=(f'<section class="box"><h2>Surah {esc(ctx.sname(_slug))} — verse {_a} ({_s}:{_a})</h2>'
+                f'<p class="quran" lang="ar" dir="rtl">{esc(_ar)} ﴿{_a}﴾</p><p>{esc(_en)}</p>'
+                f'<p><a href="/en/surahs/{_slug}/#ayah-{_a}">Read and listen to Surah {esc(ctx.sname(_slug))}</a></p></section>')
+    _body=('<section class="box"><h2>What are Ayat as-Sakina?</h2><p>Ayat as-Sakina are the six verses of the Quran that contain the word '
+           'as-sakina (tranquillity): Al-Baqarah 248, At-Tawba 26 and 40, and Al-Fath 4, 18 and 26. They are often read when seeking '
+           'calm and reassurance in times of anxiety or hardship.</p></section>'+_secs+
+           '<section class="box"><h2>Sakina Quran — the website</h2><p>Sakina Quran (سكينة قرآن) is also the name of this website, '
+           'sakinaquran.net: a free Quran website with no ads and no account — read and listen to the Quran, live Quran radio, the Madina '
+           'mushaf, adhkar, ruqyah and prayer times. Its official Facebook Page is «سكينة قرآن».</p></section>'
+           '<p class="muted">Arabic text: Uthmani script, Hafs narration, from the <a href="https://tanzil.net/" target="_blank" '
+           'rel="noopener noreferrer">Tanzil Project</a> (CC BY 3.0, unchanged). English meaning: Pickthall translation via Tanzil.</p>')
+    pages.append(make_page(
+        ctx, path="en/ayat-al-sakina", alt="ayat-al-sakina",
+        title="Ayat as-Sakina: The Six Verses of Tranquillity | Sakina",
+        description="Ayat as-Sakina — the six Quranic verses of tranquillity (2:248, 9:26, 9:40, 48:4, 48:18, 48:26) in Arabic with Pickthall translation, free on Sakina Quran.",
+        h1="Ayat as-Sakina: The Six Verses of Tranquillity",
+        intro="<p>The six verses of the Quran containing the word as-sakina (tranquillity), in full Arabic with English translation.</p>",
+        body=_body, trail=[HOME_TRAIL, (None, "Ayat as-Sakina")],
+        cta=CTA.format(text="Listen to live Quran radio on Sakina", href="/en/radio/cairo/"),
+        links=[("/en/", "Sakina Quran"), ("/en/surahs/al-baqarah/", "Surah Al-Baqarah"), ("/en/adhkar/", "Adhkar"), ("/en/why-sakina/", "Why Sakina?")],
+        sitemap=ar_sitemap(ctx, "ayat-al-sakina")))
     pages.append(en_info.sitemap_page(ctx, pages))
     for i, p in enumerate(pages):
         p["sitemap"]["order"] = 100000 + i
