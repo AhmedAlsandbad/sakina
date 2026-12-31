@@ -1612,6 +1612,13 @@ def main() -> int:
         return 1 if (changed or errors) else 0
     print(f"generate_pages: wrote {len(changed)} changed file(s) "
           f"of {len(outputs)} generated")
+    # row 93: the fact sheet's counts follow the sitemap just written
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import build_llms
+        build_llms.main()
+    except SystemExit as e:
+        errors.append(f"llms.txt: {e}")
     return 1 if errors else 0
 
 
