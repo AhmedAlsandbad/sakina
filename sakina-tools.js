@@ -1199,15 +1199,17 @@
         if (!("indexedDB" in window)) return rej(new Error("no_idb"));
         var r = indexedDB.open(DB, 1);
         r.onupgradeneeded = function () { r.result.createObjectStore(ST, { keyPath: "url" }); };
-        r.onsuccess = function () { res(r.result); };
+        /* row 78: a connection the browser closed is not kept for the whole visit */
+        r.onsuccess = function () { var d = r.result; d.onclose = function () { dbp = null; }; d.onversionchange = function () { d.close(); dbp = null; }; res(d); };
         r.onerror = function () { dbp = null; rej(r.error); };
       });
       return dbp;
     }
-    function tx(mode, fn) {
+    function tx(mode, fn, again) {
       return db().then(function (d) {
+        var t; try { t = d.transaction(ST, mode); } catch (e) { dbp = null; if (again) throw e; return tx(mode, fn, true); }
         return new Promise(function (res, rej) {
-          var t = d.transaction(ST, mode), out = fn(t.objectStore(ST));
+          var out = fn(t.objectStore(ST));
           t.oncomplete = function () { res(out && out.result); };
           t.onerror = t.onabort = function () { rej(t.error || new Error("idb")); };
         });

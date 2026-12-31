@@ -5614,3 +5614,6 @@ html:not([lang="en"]) body .scene #scNextTx .in,html:not([lang="en"]) body .scen
 html:not([lang="en"]) body .scene #scNextTx .in{color:rgba(255,248,236,.86)!important}
 html:not([lang="en"]) body .scene #scNextTx .left{color:#fff8ec}
 html:root.wr-adhkar body #v-adhkar #adhContent{margin-top:16px}
+
+/* rows 73 and 83: a search ignores the reciter filter and says so */
+.rec-filter-note{margin:4px 0 12px;font-size:.875rem;line-height:1.5;color:var(--dim)}
