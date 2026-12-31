@@ -4459,7 +4459,7 @@ if (document.getElementById("hubClips")) { const h = document.createElement("scr
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=4eaa03a0"; m.async = true; document.head.appendChild(m); }
 /* Row 161: the Ramadan card in points of light, «تلاوة اليوم», the recited ayah in the small player (living.js), once the browser is idle. */
-{ const go = () => { const m = document.createElement("script"); m.src = "/living.js?v=e1219d5e"; m.async = true; document.head.appendChild(m); }; (window.requestIdleCallback || (f => setTimeout(f, 1800)))(go, { timeout: 3500 }); }
+{ const go = () => { const m = document.createElement("script"); m.src = "/living.js?v=dfd18350"; m.async = true; document.head.appendChild(m); }; (window.requestIdleCallback || (f => setTimeout(f, 1800)))(go, { timeout: 3500 }); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */
 { const m = document.createElement("script"); m.src = "/home-polish.js?v=99a39de1"; m.async = true; document.head.appendChild(m); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
