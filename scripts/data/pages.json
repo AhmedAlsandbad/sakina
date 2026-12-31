@@ -17,12 +17,12 @@
     "title": "عن سكينة قرآن",
     "description": "سكينة قرآن موقع عربي مجاني للقرآن الكريم والاستماع والإذاعات والرقية والأذكار.",
     "url": "https://sakinaquran.net/about/",
-    "image": "https://sakinaquran.net/og-image.jpg"
+    "image": "https://sakinaquran.net/og/about.webp"
    },
    "twitter": {
     "title": "عن سكينة قرآن",
     "description": "سكينة قرآن موقع عربي مجاني للقرآن الكريم والاستماع والإذاعات والرقية والأذكار.",
-    "image": "https://sakinaquran.net/og-image.jpg"
+    "image": "https://sakinaquran.net/og/about.webp"
    },
    "schema": {
     "@context": "https://schema.org",
@@ -153,12 +153,12 @@
     "title": "ليه سكينة؟ | ما يميّز سكينة قرآن",
     "description": "إذاعات تراثية مباشرة، أصوات هادية، نص متزامن مع الآية، مصحف المدينة ٦٠٤ صفحات — مجاني بلا إعلانات وبلا حساب.",
     "url": "https://sakinaquran.net/why-sakina/",
-    "image": "https://sakinaquran.net/og-image.jpg"
+    "image": "https://sakinaquran.net/og/why-sakina.webp"
    },
    "twitter": {
     "title": "ليه سكينة؟ | ما يميّز سكينة قرآن",
     "description": "إذاعات تراثية مباشرة، أصوات هادية، نص متزامن مع الآية، مصحف المدينة ٦٠٤ صفحات — مجاني بلا إعلانات وبلا حساب.",
-    "image": "https://sakinaquran.net/og-image.jpg"
+    "image": "https://sakinaquran.net/og/why-sakina.webp"
    },
    "schema": {
     "@context": "https://schema.org",
@@ -1012,12 +1012,12 @@
     "title": "تواصل معنا",
     "description": "تواصل مع سكينة قرآن عبر حسابات صاحب الموقع للإبلاغ عن رابط لا يعمل أو تلاوة ناقصة أو طلب يتعلق بالحقوق والإزالة.",
     "url": "https://sakinaquran.net/contact/",
-    "image": "https://sakinaquran.net/og-image.jpg"
+    "image": "https://sakinaquran.net/og/contact.webp"
    },
    "twitter": {
     "title": "تواصل معنا",
     "description": "تواصل مع سكينة قرآن عبر حسابات صاحب الموقع للإبلاغ عن رابط لا يعمل أو تلاوة ناقصة أو طلب يتعلق بالحقوق والإزالة.",
-    "image": "https://sakinaquran.net/og-image.jpg"
+    "image": "https://sakinaquran.net/og/contact.webp"
    },
    "schema": {
     "@context": "https://schema.org",
@@ -1148,12 +1148,12 @@
     "title": "سياسة المحتوى والتحرير | سكينة قرآن",
     "description": "سياسة المحتوى والتحرير في سكينة قرآن: الدقة، تحديث المعلومات المتغيرة، وضوح المحتوى، والتمييز بين المحتوى الديني العام والمشورة المتخصصة.",
     "url": "https://sakinaquran.net/editorial-policy/",
-    "image": "https://sakinaquran.net/og-image.jpg"
+    "image": "https://sakinaquran.net/og/editorial-policy.webp"
    },
    "twitter": {
     "title": "سياسة المحتوى والتحرير | سكينة قرآن",
     "description": "سياسة المحتوى والتحرير في سكينة قرآن: الدقة، تحديث المعلومات المتغيرة، وضوح المحتوى، والتمييز بين المحتوى الديني العام والمشورة المتخصصة.",
-    "image": "https://sakinaquran.net/og-image.jpg"
+    "image": "https://sakinaquran.net/og/editorial-policy.webp"
    },
    "schema": {
     "@context": "https://schema.org",
@@ -2565,12 +2565,12 @@
     "title": "سياسة الخصوصية",
     "description": "تعرف على استخدام سكينة قرآن للتحليلات والتخزين المحلي والخدمات الخارجية.",
     "url": "https://sakinaquran.net/privacy/",
-    "image": "https://sakinaquran.net/og-image.jpg"
+    "image": "https://sakinaquran.net/og/privacy.webp"
    },
    "twitter": {
     "title": "سياسة الخصوصية",
     "description": "تعرف على استخدام سكينة قرآن للتحليلات والتخزين المحلي والخدمات الخارجية.",
-    "image": "https://sakinaquran.net/og-image.jpg"
+    "image": "https://sakinaquran.net/og/privacy.webp"
    },
    "schema": {
     "@context": "https://schema.org",
@@ -29290,12 +29290,12 @@
     "title": "دليل صفحات سكينة قرآن | القرآن والقراء والسور والإذاعات",
     "description": "دليل صفحات سكينة قرآن: القرآن والقراء والسور وإذاعات القرآن والرقية والأذكار ومواقيت الصلاة واختبار الحفظ والورد الأسبوعي ورمضان.",
     "url": "https://sakinaquran.net/sitemap/",
-    "image": "https://sakinaquran.net/og-image.jpg"
+    "image": "https://sakinaquran.net/og/sitemap.webp"
    },
    "twitter": {
     "title": "دليل صفحات سكينة قرآن | القرآن والقراء والسور والإذاعات",
     "description": "دليل صفحات سكينة قرآن: القرآن والقراء والسور وإذاعات القرآن والرقية والأذكار ومواقيت الصلاة واختبار الحفظ والورد الأسبوعي ورمضان.",
-    "image": "https://sakinaquran.net/og-image.jpg"
+    "image": "https://sakinaquran.net/og/sitemap.webp"
    },
    "schema": {
     "@context": "https://schema.org",
@@ -29356,12 +29356,12 @@
     "title": "مصادر سكينة قرآن ومنهجية البيانات",
     "description": "مصادر التلاوات ومواقيت الصلاة ومنهجية تحديث البيانات داخل سكينة قرآن.",
     "url": "https://sakinaquran.net/sources/",
-    "image": "https://sakinaquran.net/og-image.jpg"
+    "image": "https://sakinaquran.net/og/sources.webp"
    },
    "twitter": {
     "title": "مصادر سكينة قرآن ومنهجية البيانات",
     "description": "مصادر التلاوات ومواقيت الصلاة ومنهجية تحديث البيانات داخل سكينة قرآن.",
-    "image": "https://sakinaquran.net/og-image.jpg"
+    "image": "https://sakinaquran.net/og/sources.webp"
    },
    "schema": {
     "@context": "https://schema.org",
@@ -36693,12 +36693,12 @@
     "title": "شروط الاستخدام",
     "description": "شروط استخدام سكينة قرآن: موقع مجاني صدقة جارية، مصادر التلاوات وحقوق أصحابها، رواية حفص فقط، وطريقة طلبات الإزالة.",
     "url": "https://sakinaquran.net/terms/",
-    "image": "https://sakinaquran.net/og-image.jpg"
+    "image": "https://sakinaquran.net/og/terms.webp"
    },
    "twitter": {
     "title": "شروط الاستخدام",
     "description": "شروط استخدام سكينة قرآن: موقع مجاني صدقة جارية، مصادر التلاوات وحقوق أصحابها، رواية حفص فقط، وطريقة طلبات الإزالة.",
-    "image": "https://sakinaquran.net/og-image.jpg"
+    "image": "https://sakinaquran.net/og/terms.webp"
    },
    "schema": {
     "@context": "https://schema.org",
