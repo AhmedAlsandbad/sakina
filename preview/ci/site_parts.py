@@ -722,3 +722,22 @@ def part_first(pw, eng="webkit"):
     for u in ("/adhkar/morning/", "/adhkar/evening/"):
         p = page(b, "light", 600, 393, 760); p.goto(A + u, wait_until="load"); settle(p); p.wait_for_timeout(900); p.screenshot(path=f"{O}/site-fs-{eng}-pg{u.split('/')[2]}.jpg", type="jpeg", quality=80); p.context.close()
     b.close()
+def part_home(pw, eng="webkit"):
+    """row 158: the home page, part by part: where each stands and the clear space before it; the scene and the strip as on main"""
+    b = getattr(pw, eng).launch(); ok = _ok(eng); B = serve(OLD)
+    J = "()=>{const v=[...document.querySelectorAll('#v-radio>*')].filter(e=>e.offsetHeight>2&&getComputedStyle(e).display!=='none').map(e=>{const r=e.getBoundingClientRect();return [e.id||e.className.split(' ')[0]||e.tagName,Math.round(r.top+scrollY),Math.round(r.bottom+scrollY)]}).sort((a,c)=>a[1]-c[1]);return v}"
+    SC = "()=>['#hubScene','#hubPrayers','#scNextTx','.scene-title','.scene-acts'].map(s=>{const e=document.querySelector(s);if(!e)return null;const r=e.getBoundingClientRect();return [Math.round(r.left),Math.round(r.top+scrollY),Math.round(r.width),Math.round(r.height)]})"
+    ME = "try{localStorage.setItem('sakina:lastRead',JSON.stringify({s:18,a:25,p:296}));localStorage.setItem('sakina:lastItem',JSON.stringify({key:'t',kind:'file',url:'https://x.test/a.mp3',title:'سورة الكهف',sub:'محمود خليل الحصري'}));localStorage.setItem('sakina:pos:https://x.test/a.mp3','120');localStorage.setItem('sakina:dur:https://x.test/a.mp3','900')}catch(e){}"
+    for w, h, th, m, me in ((440, 774, "light", 600, 0), (440, 774, "dark", 1200, 1), (390, 662, "light", 600, 1), (1280, 900, "light", 600, 1)):
+        t = f"home {w} {th} {me}"
+        try:
+            sc = []
+            for u in (B, A):
+                p = page(b, th, m, w, h); errs = []; p.on("pageerror", lambda e: errs.append(str(e))); p.context.add_init_script(ME) if me else None; p.goto(u + "/", wait_until="load"); settle(p); p.wait_for_timeout(1800); sc.append(p.evaluate(SC))
+                v = p.evaluate(J); print("info", eng, t, "main" if u == B else "new", [(n, y, (y - v[i - 1][2]) if i else 0) for i, (n, y, z) in enumerate(v)])
+                if u == A:
+                    p.screenshot(path=f"{O}/site-hm-{eng}-{w}-{th}-{me}.jpg", type="jpeg", quality=80, full_page=True) if w < 900 else p.screenshot(path=f"{O}/site-hm-{eng}-{w}.jpg", type="jpeg", quality=80); p.screenshot(path=f"{O}/site-hm-{eng}-{w}-{th}-{me}-top.jpg", type="jpeg", quality=80); y = {n: z for n, z, _ in v}; ok(t + " radio after the search", y["hub-find"] < y["stationsHeading"] < min(y.get(k, 9e9) for k in ("hubYou", "ramadanHome", "discover")), y); ok(t + " no errors", not errs, errs[:3]); ok(t + " no sideways scroll", p.evaluate("document.documentElement.scrollWidth<=innerWidth"))
+                p.context.close()
+            ok(t + " scene and strip as before", sc[0] == sc[1], sc)
+        except Exception as e: ok(t, False, str(e)[:260])
+    b.close()
