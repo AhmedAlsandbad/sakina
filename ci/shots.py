@@ -103,5 +103,52 @@ with sync_playwright() as p:
             pg.locator('[data-look="garden"]').first.click(); pg.wait_for_timeout(2500)
             pg.screenshot(path=f"{OUT}/sheet-{theme}-garden.png")
             say("sheet", theme, "looks", n, "errors", [e for e in errs if "supabase" not in e][:3]); ctx.close()
+    elif name == "contrast":
+        from PIL import Image
+        import io, statistics
+        HIDE = "*{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;caret-color:transparent!important}"
+        JS = """()=>{const out=[];const vh=innerHeight*3;document.querySelectorAll('body *').forEach(el=>{if(el.closest('svg,canvas,.sr-only,[hidden],[aria-hidden=true] svg'))return;let t='';el.childNodes.forEach(n=>{if(n.nodeType===3)t+=n.textContent});t=t.trim();if(!t)return;const cs=getComputedStyle(el);if(cs.visibility!=='visible'||+cs.opacity===0)return;const r=el.getBoundingClientRect();if(r.width<4||r.height<4||r.bottom<0||r.top>vh)return;out.push({t:t.slice(0,40),c:cs.color,fs:parseFloat(cs.fontSize),fw:+cs.fontWeight||400,x:r.left+scrollX,y:r.top+scrollY,w:r.width,h:r.height,cls:(el.className&&el.className.baseVal===undefined?el.className:'')+'',tag:el.tagName})});return out}"""
+        def lum(rgb):
+            def ch(v):
+                v = v / 255
+                return v / 12.92 if v <= .03928 else ((v + .055) / 1.055) ** 2.4
+            return .2126 * ch(rgb[0]) + .7152 * ch(rgb[1]) + .0722 * ch(rgb[2])
+        def parse(c):
+            import re
+            m = re.findall(r"[\d.]+", c); v = [float(x) for x in m]
+            return v[:3], (v[3] if len(v) > 3 else 1)
+        paths = arg.split(",")
+        for path in paths:
+            for vw, vh, theme, at in [(390, 844, "light", "noon"), (390, 844, "light", "magh"), (390, 844, "dark", "night"), (390, 844, "dark", "fajr"), (1280, 860, "light", "asr"), (1280, 860, "dark", "night")]:
+                url = "/" if path == "home" else "/" + path.strip("/") + "/"
+                ctx, pg, errs = page(vw, vh, theme, at, path=url, scale=1)
+                try:
+                    pg.wait_for_timeout(1500)
+                    items = pg.evaluate(JS)
+                    full = pg.screenshot(full_page=True)
+                    pg.add_style_tag(content=HIDE); pg.wait_for_timeout(300)
+                    bare = Image.open(io.BytesIO(pg.screenshot(full_page=True))).convert("RGB")
+                    tag = f"{path.replace('/','_')}-{vw}-{theme}-{at}"
+                    open(f"{OUT}/c-{tag}.png", "wb").write(full)
+                    bad = []
+                    for it in items:
+                        fg, a = parse(it["c"])
+                        if a < .2: continue
+                        x0, y0 = int(max(0, it["x"])), int(max(0, it["y"])); x1, y1 = int(min(bare.width - 1, it["x"] + it["w"])), int(min(bare.height - 1, it["y"] + it["h"]))
+                        if x1 - x0 < 3 or y1 - y0 < 3: continue
+                        crop = bare.crop((x0, y0, x1, y1)).resize((max(1, (x1 - x0) // 3), max(1, (y1 - y0) // 3)))
+                        px = list(crop.getdata()); ls = sorted(lum(q) for q in px)
+                        lf = lum(fg)
+                        worst = min(((max(lf, b) + .05) / (min(lf, b) + .05)) for b in (ls[int(len(ls) * .1)], ls[int(len(ls) * .9)]))
+                        large = it["fs"] >= 24 or (it["fs"] >= 18.66 and it["fw"] >= 700)
+                        need = 3 if large else 4.5
+                        if worst < need:
+                            bad.append((round(worst, 2), it["t"], it["c"], it["fs"], it["tag"], it["cls"][:40], int(it["y"])))
+                    bad.sort()
+                    say("contrast", tag, "texts", len(items), "below", len(bad))
+                    for b in bad[:25]: say("   ", b)
+                except Exception as e:
+                    say("FAIL", path, vw, theme, at, e)
+                ctx.close()
     br.close()
 log.close()
