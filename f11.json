@@ -1,0 +1,32 @@
+{
+ "_bad": [
+  "light-reminders: 1 title(s) in the old face",
+  "dark-reminders: 1 title(s) in the old face"
+ ],
+ "light-home": [],
+ "light-#quran": [],
+ "light-#adhkar": [],
+ "light-#prayer": [],
+ "light-#ruqyah": [],
+ "light-#radio": [],
+ "light-reminders": [
+  {
+   "sel": "h2",
+   "font": "Amiri",
+   "text": "تنبيهات الصلاة والأذكار"
+  }
+ ],
+ "dark-home": [],
+ "dark-#quran": [],
+ "dark-#adhkar": [],
+ "dark-#prayer": [],
+ "dark-#ruqyah": [],
+ "dark-#radio": [],
+ "dark-reminders": [
+  {
+   "sel": "h2",
+   "font": "Amiri",
+   "text": "تنبيهات الصلاة والأذكار"
+  }
+ ]
+}
