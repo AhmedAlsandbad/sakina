@@ -44,6 +44,11 @@ jobs:
           open('qa-out/critical.html','w',encoding='utf-8').write(m.group(0) if m else '')
           print('critical bytes', len(m.group(0).encode()) if m else 0)
           PY
+      - name: File sizes against budget and main (warnings only)
+        if: always()
+        run: |
+          git fetch --depth=1 origin main:refs/remotes/origin/main 2>/dev/null || true
+          python scripts/size_budget.py --base origin/main || true
       - name: Content accuracy (Quran text, recitation files, sources, prayer times)
         if: always()
         run: mkdir -p qa-out && python scripts/content_qa.py || true
