@@ -62,7 +62,7 @@ def changed_urls(before: str, sha: str) -> list[str]:
     noindex_pages = {"404.html", "offline.html", "sakina-v2.html"}
     shared_assets = {"app.js", "app-core.js", "app-loader.js", "data.js",
                      "seo.js", "seo-core.js", "analytics.js", "appearance.js",
-                     "app.bundle.css", "seo.bundle.css", "ui-part2.css",
+                     "app.bundle.css", "seo.bundle.css", "ui-part2.css", "ui-part2.min.css",
                      "fonts.css", "sw.js", "manifest.webmanifest",
                      "robots.txt", "llms.txt"}
     urls = set()
