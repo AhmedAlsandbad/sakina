@@ -383,3 +383,7 @@ html body .seo-content .adhkar-progress{padding-block:8px!important}
 .seo-content section.box[id^="dhikr-"]>p.dhikr{font-family:var(--f-body);font-weight:500;font-size:1.24rem;line-height:2.05;
   letter-spacing:0;text-rendering:optimizeLegibility;box-shadow:none!important}
 @media(max-width:560px){.seo-content section.box[id^="dhikr-"]>p.dhikr{font-size:1.18rem;line-height:2.02}}
+
+/* row 35 (Dec 31): type of note on the report box */
+.report-types{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px!important}
+.report-types .chip[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink,#1b1408);border-color:var(--gold)}
