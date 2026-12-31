@@ -1355,7 +1355,7 @@ document.addEventListener("click", e => {
   const toStations = view === "radio" && link.getAttribute("href") === "/radio/" && !link.dataset.nav;
   if (!toStations) window.sakinaToStations = null; /* a tab tap cancels any pending stations scroll */
   const goStations = () => { const t = $("#stationsHeading"); if (!t) return; const top = t.getBoundingClientRect().top + scrollY - (($("header.top") || {}).offsetHeight || 64) - 8; window.scrollTo({ top: Math.max(0, top), behavior: scrollBehavior() }); };
-  if (location.hash === hash) { if (toStations) goStations(); else window.scrollTo(0, 0); return; }
+  if (location.hash === hash) { if (toStations) goStations(); else { if (view === "quran" && !$("#qReciter").hidden) $("#qBack").click(); window.scrollTo(0, 0); } return; }
   if (toStations) window.sakinaToStations = goStations;
   location.hash = hash;
 });
@@ -1992,8 +1992,6 @@ function updateShelfVisibility() {
   /* Lighter first screen (Mo, Dec 21): only the great reciters show until
      «كل القرّاء» is pressed; search and favorites always show the full list. */
   const qp = $("#qPick"); qp.classList.toggle("q-searching", searching);
-  const allBtn = $("#allRecs");
-  if (allBtn) { allBtn.hidden = searching || qp.classList.contains("q-all"); $("#allRecsCount").textContent = RECITERS.length ? ard(RECITERS.length) + " قارئ" : ""; }
   SHELVES.forEach(s => { $(s.shelf).hidden = searching || !$(s.rail).children.length; });
   $("#picksShelf").hidden = searching || !$("#picksRail").children.length;
   if ($("#newShelf")) $("#newShelf").hidden = searching || !$("#newRail").children.length;
@@ -2195,7 +2193,6 @@ INIT.quran = async (retryCatalog = false) => {
     renderShelf(); renderSurahShelf(); renderRecs(); listifyRails();
     linksReady = false; ensureRecRadioLinks();
     if (retryCatalog) return; // Keep the current search instead of reopening a previous link.
-    const last = store.get("lastRec", null);
     if (deepLink.reciter && RECITERS.some(x => x.id === deepLink.reciter)) {
       openReciter(deepLink.reciter, deepLink.moshaf || undefined);
       const set = curMoshaf ? deepLink.surahs.filter(x => curMoshaf.list.includes(x)) : [];
@@ -2211,7 +2208,7 @@ INIT.quran = async (retryCatalog = false) => {
         it.seekAt = deepLink.t;
         cueDeepLink(it, queue, curMoshaf.list.indexOf(deepLink.surah));
       }
-    } else if (location.hash === "#quran" && last && store.get("quranOpen", false)) openReciter(last.rec, last.moshaf);
+    } else if (history.state && history.state.rec) history.replaceState(null, "", location.href); /* row 152: a reload opens on all the reciters, not on the last one seen; «استكمل الاستماع» leads back to it */
   } catch (e) { $("#recList").innerHTML = `<div class="empty">تعذّر تحميل القرّاء. <button class="link-btn" id="recRetry">إعادة المحاولة</button></div>`; $("#recRetry").onclick = () => { inited.quran = false; INIT.quran(); }; }
 };
 /* combined search (his review, Dec 26): «الكهف الحصري», «البقرة مشاري» = a surah and a reciter in one query */
@@ -2255,14 +2252,14 @@ function renderRecs() {
       || (flt === "clips" && r.moshaf.some(m => m.type === "تلاوات مختارة"))
       || (flt === "pioneers" && SHELVES[1].ids.includes(r.id))));
   $("#recCount").textContent = ard(list.length) + " قارئ";
-  /* shelf members live on their shelf in the default view (no visible
-     duplication in the rail or the list); search and favorites still
-     find them in the list */
-  if (!q && !recFavOnly && recFilter === "all") list = list.filter(r => !calmIds.has(r.id) && !shelfIds.has(r.id) && !picksIds.has(r.id));
+  /* row 152 (Dec 31, his ask): the section opens on all the reciters, so the list leaves no one out; it starts short, and
+     the radios stay near */
+  { const t = $("#recsHead .group-h"), on = recFavOnly ? null : $(`#recFilters [data-rec-filter="${recFilter}"]`); if (t) t.textContent = recFavOnly ? "القرّاء المفضلون" : recFilter === "all" || !on ? "كل القرّاء" : on.textContent.trim(); }
+  const cap = !q && !filtered && recShown === 25 ? 6 : recShown;
   let fam = [];
   if (q) list.sort((a, b) => (tight(b.name).startsWith(q.replace(/\s+/g, "")) - tight(a.name).startsWith(q.replace(/\s+/g, ""))) || ((a.fam < 0 ? 99 : a.fam) - (b.fam < 0 ? 99 : b.fam)));
   else { fam = list.filter(r => r.fam >= 0).sort((a, b) => a.fam - b.fam).slice(0, 12); const featured = new Set(fam.map(r => r.id)); list = list.filter(r => !featured.has(r.id)); }
-  const shown = list.slice(0, recShown);
+  const shown = list.slice(0, cap);
   const row = r => {
     const ms = r.moshaf;
     const types = [...new Set(ms.map(m => m.type).filter(Boolean))];
@@ -2292,7 +2289,7 @@ function renderRecs() {
   const clearBtn = `<button type="button" class="link-btn" data-rec-clear>مسح التصفية</button>`;
   $("#recList").innerHTML = (fam.length || shown.length || combo.length) ? html
     : !q && filtered ? `<div class="empty">${recFavOnly ? "مفيش قرّاء في المفضلة لسه" : "مفيش قرّاء في التصفية دي"}. ${clearBtn}</div>` : "";
-  $("#recMore").hidden = list.length <= recShown;
+  $("#recMore").hidden = list.length <= cap;
   noteSearchResults("reciters", q, fam.length + shown.length + combo.length);
 }
 /* row 24 (his audit): typing in the search while a reciter is open showed nothing, because the results go to the list
@@ -2300,8 +2297,6 @@ function renderRecs() {
 $("#recSearch").addEventListener("input", debounce(() => { recShown = 25; if (norm($("#recSearch").value) && !$("#qReciter").hidden) closeReciter(); renderRecs(); }, 150));
 $("#recSearch").addEventListener("input", debounce(e => { const q = e.target.value.trim(); if (q.length > 1) track("search", { area: "reciters" }); }, 1500));
 $("#recMore").onclick = () => { recShown += 60; renderRecs(); };
-$("#allRecs").onclick = () => { $("#qPick").classList.add("q-all"); $("#allRecs").setAttribute("aria-expanded", "true"); $("#allRecs").hidden = true; track("all_reciters_open", {});
-  const t = $("#recList"); if (t) t.scrollIntoView({ behavior: scrollBehavior(), block: "start" }); };
 /* the four doors of the listening side: each goes to its part of the page */
 $("#qGo").onclick = e => { const b = e.target.closest("[data-go]"); if (!b) return; const t = document.getElementById(b.dataset.go); if (!t) return; track("listen_jump", { to: b.dataset.go }); t.scrollIntoView({ behavior: scrollBehavior(), block: "start" }); };
 $("#recList").onclick = e => {
