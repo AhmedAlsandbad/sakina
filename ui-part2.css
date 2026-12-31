@@ -4123,7 +4123,7 @@ html[data-motion="reduce"] .scene .hub-prayers .hp:active .lp-ic svg{transform:n
 @keyframes icStar{0%,100%{opacity:.35;transform:scale(.7) rotate(0)}45%{opacity:1;transform:scale(1.15) rotate(45deg)}60%{opacity:1;transform:scale(1) rotate(45deg)}}
 /* row 24 (his audit, Dec 26): while there is text in the Quran search, everything but the results steps aside, so the
    matches (surahs, ayahs, reciters, stations) sit right under the box, even when a reciter or the reading tab was open. */
-html body #v-quran.q-searching :is(#qOpenMushaf,.mushaf-entry,.q-mode,#recFilters,#recShelves,#calmShelf,#allRecs,#hubClips,#continueCard,#qReading,#khatmaCard,#offlineCard,#qReciter,#shelfCredits){display:none!important}
+html body #v-quran.q-searching :is(#qNow,#qGo,#recShelves2,#qOpenMushaf,.mushaf-entry,.q-mode,#recFilters,#recShelves,#calmShelf,#allRecs,#hubClips,#continueCard,#qReading,#khatmaCard,#offlineCard,#qReciter,#shelfCredits){display:none!important}
 html body #v-quran.q-searching :is(#qAudio,#qPick){display:block!important}
 /* row 6 (his ask, Dec 26): a card with one button centres it; name cards carry the name once, in the site's calligraphic
    face inside the arch (the plain line under it stays for screen readers only). */
@@ -5502,7 +5502,7 @@ html body>footer,html body footer.mo-rise{margin-top:24px}
 html body footer .wrap{padding-top:24px}
 html body footer .credit{margin-top:8px;padding-top:16px}
 /* read and listen: every shelf begins 30 px under the one before it, visible edge to visible edge (his note: the gaps are too large) */
-html body #v-quran #recShelves>.rec-shelf>.group-h{margin-top:20px!important}html body #v-quran #recShelves>#surahShelf.rec-shelf>.group-h{margin-top:30px!important}html body #v-quran #recShelves>#pioneersShelf.rec-shelf>.group-h{margin-top:22px!important}
+html body #v-quran :is(#recShelves,#recShelves2)>.rec-shelf>.group-h{margin-top:20px!important}html body #v-quran :is(#recShelves,#recShelves2)>#surahShelf.rec-shelf>.group-h{margin-top:30px!important}html body #v-quran :is(#recShelves,#recShelves2)>#pioneersShelf.rec-shelf>.group-h{margin-top:22px!important}
 html body #v-quran #hubClips.hub-clips-quran{margin-top:20px!important}html body #v-quran #radioListHeading.sh{margin-top:20px!important}
 /* row 111, part two (Dec 30): home gaps read from the visible edge of one block to the next. Station cards to
    «آية اليوم» was 50 (the shelf's own 18 px bottom padding plus 32), «آية اليوم» to «عملت سكينة» 43 (the line box
@@ -5680,6 +5680,132 @@ html:not([lang="en"]) body .scene #scNextTx .in,html:not([lang="en"]) body .scen
 html:not([lang="en"]) body .scene #scNextTx .in{color:rgba(255,248,236,.86)!important}
 html:not([lang="en"]) body .scene #scNextTx .left{color:#fff8ec}
 html:root.wr-adhkar body #v-adhkar #adhContent{margin-top:16px}
+/* Dec 30 (his notes, rows 141 and 143): the listening side starts with where you stopped, then four doors, then the reciters
+   and the radios; the shelves come after them */
+html body #v-quran .q-now{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0 0 16px}
+html body #v-quran .q-now:has(>#qOpenMushaf~#continueCard:not([hidden])){grid-template-columns:repeat(2,minmax(0,1fr))}
+html body #v-quran .q-now>*{margin:0!important;min-width:0}
+html body #v-quran:has(#qReading:not([hidden]))>.q-now,html body #v-quran:has(#qReciter:not([hidden]))>.q-now{display:none}
+html body #v-quran .q-now:has(>#continueCard:not([hidden])) .q-open{position:relative;flex-direction:column;align-items:flex-start;gap:12px;min-height:148px;padding:16px!important;border-radius:20px}
+html body #v-quran .q-now:has(>#continueCard:not([hidden])) .q-open-go{position:absolute;top:18px;inset-inline-end:16px}
+html body #v-quran .q-now:has(>#continueCard:not([hidden])) .q-open-tx{margin-top:auto;flex:none;width:100%}
+html body #v-quran .q-now .q-open-tx small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.6}
+html body #v-quran .q-now .continue-btn{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;width:100%;height:100%;min-height:148px;margin:0!important;padding:16px!important;border-radius:20px;overflow:hidden;text-align:start}
+html body #v-quran .q-now .continue-play{width:44px;height:44px;flex:none}
+html body #v-quran .q-now .continue-copy{margin-top:auto;width:100%;min-width:0;display:grid;gap:2px}
+html body #v-quran .q-now .continue-copy :is(b,.continue-meta){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #v-quran .q-now .continue-bar{position:absolute;inset-inline:0;bottom:0;height:4px;margin:0;border-radius:0}
+html body #v-quran .q-now .continue-eq{position:absolute;top:26px;inset-inline-end:16px}
+.q-go{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 4px}
+.q-go button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:84px;padding:12px 4px;border:1px solid var(--rule);border-radius:20px;background:var(--panel);color:var(--ink);font:inherit;font-size:.875rem;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.q-go svg{color:var(--gold);width:28px;height:28px}
+.q-go button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+html body #v-quran .q-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 0}
+html body #v-quran .q-h>.group-h{margin:0!important}
+html body #v-quran .q-h>.all-recs{width:auto;min-height:44px;margin:0;padding:8px 14px;gap:8px;border-radius:999px;font-size:.875rem;white-space:nowrap}
+html body #v-quran :is(#radioListHeading,#surahShelf,#pioneersShelf,#hubClips,#recList){scroll-margin-top:calc(var(--header-h,64px) + 12px)}
+@media(max-width:359px){.q-go button{min-height:76px;font-size:.8125rem}}
+@media(min-width:900px){html body #v-quran .q-now:has(>#qOpenMushaf~#continueCard:not([hidden])) :is(.q-open,.continue-btn){min-height:132px}.q-go button{flex-direction:row;gap:12px;min-height:64px;font-size:1rem}}
+@media(prefers-reduced-motion:no-preference){
+html:not([data-motion="reduce"]) .q-go button{transition:transform .14s cubic-bezier(.2,.7,.3,1),background-color .2s,border-color .2s}
+html:not([data-motion="reduce"]) .q-go button svg{transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
+html:not([data-motion="reduce"]) .q-go button:active{transform:scale(.95);border-color:var(--gold)}
+html:not([data-motion="reduce"]) .q-go button:active svg{transform:scale(1.14) rotate(-5deg)}
+html:not([data-motion="reduce"]) #v-quran .q-now .q-open-ic svg{animation:qPage 5s ease-in-out infinite}
+@keyframes qPage{0%,72%,100%{transform:none}80%{transform:rotate(-7deg) scale(1.06)}90%{transform:rotate(4deg)}}
+}
+/* Dec 30 (his note, row 147): the duas are neither a wall nor hidden: the most asked for, then groups that open one at a time */
+html body #v-adhkar .dua-find{margin:0 0 12px}
+html body #v-adhkar .adh-more-grid#duaFirst a{grid-column:auto;justify-content:flex-start;min-height:56px;padding:10px 14px;border-radius:50% 50% 14px 14px/16px 16px 14px 14px;border-color:var(--rule);color:var(--ink);font-weight:600;line-height:1.5}
+html body #v-adhkar #duaFirst[hidden],html body #v-adhkar .dua-groups [hidden]{display:none!important}
+html body #v-adhkar .dua-groups{display:grid;gap:8px;margin:12px 0 0}
+html body #v-adhkar .dua-groups details{border:1px solid var(--rule);border-radius:18px;background:var(--panel);overflow:hidden}
+html body #v-adhkar .dua-groups summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 14px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+html body #v-adhkar .dua-groups summary::-webkit-details-marker{display:none}
+html body #v-adhkar .dua-groups summary svg{flex:none;box-sizing:content-box;padding:9px;border-radius:50% 50% 10px 10px/14px 14px 10px 10px;color:var(--gold);background:color-mix(in srgb,var(--gold) 13%,transparent)}
+html body #v-adhkar .dua-groups summary b{flex:1;min-width:0;font-size:1rem}
+html body #v-adhkar .dua-groups summary small{color:var(--dim);font-size:.8125rem;white-space:nowrap}
+html body #v-adhkar .dua-groups summary::after{content:"";flex:none;width:8px;height:8px;margin-inline-start:2px;border:solid var(--gold);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
+html body #v-adhkar .dua-groups details[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+html body #v-adhkar .dua-groups details[open]{border-color:color-mix(in srgb,var(--gold) 55%,var(--rule))}
+html body #v-adhkar .dua-groups summary:focus-visible{outline:2px solid var(--gold);outline-offset:-3px;border-radius:18px}
+html body #v-adhkar .dua-list{display:grid;padding:0 14px 8px}
+html body #v-adhkar .dua-list a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 2px;border-top:1px solid var(--rule);color:var(--ink);text-decoration:none;line-height:1.6}
+html body #v-adhkar .dua-list a::after{content:"\2039";color:var(--gold);font-size:1.25rem}
+html body #v-adhkar .dua-none{margin:12px 0;color:var(--dim)}
+@media(min-width:900px){html body #v-adhkar .adh-more-grid#duaFirst{grid-template-columns:repeat(3,minmax(0,1fr))}html body #v-adhkar .dua-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}}
+@media(prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) #v-adhkar .dua-groups summary::after{transition:transform .22s}
+html:not([data-motion="reduce"]) #v-adhkar .dua-groups details[open]>.dua-list>a{animation:duaIn .34s cubic-bezier(.2,.8,.2,1) both}
+html:not([data-motion="reduce"]) #v-adhkar .dua-groups details[open]>.dua-list>a:nth-child(n+2){animation-delay:.05s}html:not([data-motion="reduce"]) #v-adhkar .dua-groups details[open]>.dua-list>a:nth-child(n+4){animation-delay:.1s}
+@keyframes duaIn{from{opacity:0;transform:translateY(8px)}}}
+/* Dec 30 (his notes, rows 144 and 149): a dhikr is read alone: its words in the middle, the counter under them, and the small
+   things (keep, share, source) in one quiet row; the source opens at a touch */
+html body #v-adhkar #adhContent>.adh-nav{order:4;margin-top:12px}html body #v-adhkar #adhContent>#adhAudio{order:5;margin-top:24px!important}html body #v-adhkar #adhContent>#sleepAudio{order:5;margin-top:24px!important}
+html body #v-adhkar #adhList.adh-one .dhikr-cell:not(.now){display:none!important}
+html body #v-adhkar #adhList .dhikr-cell{border:1px solid var(--rule);border-radius:24px;background:var(--panel);box-shadow:0 18px 40px -30px rgba(40,26,8,.5);overflow:hidden}
+html body #v-adhkar #adhList .dhikr{padding:20px 20px 8px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;text-align:center}
+html body #v-adhkar #adhList .dhikr.done{opacity:1}
+html body #v-adhkar #adhList .dhikr-heading{border:0!important;margin-bottom:8px;padding:0;font-size:.875rem}
+html body #v-adhkar #adhList.adh-one .dhikr-heading{justify-content:center}html body #v-adhkar #adhList.adh-one .dhikr-heading>span:first-child{display:none}
+html body #v-adhkar #adhList .dhikr .ttl{display:block;text-align:center;margin-bottom:8px}
+html body #v-adhkar #adhList .dhikr>p{text-align:center;text-wrap:pretty;margin:0}
+html body #v-adhkar #adhList .dhikr .dt{justify-content:center;min-height:0;margin:20px 0 8px}
+html body #v-adhkar #adhList .ring{width:84px;height:84px;font-size:1.625rem;font-weight:600}
+html body #v-adhkar #adhList .dh-acts{display:flex;align-items:center;justify-content:center;gap:8px;padding:4px 16px 16px}
+html body #v-adhkar #adhList .dh-acts>button{position:static!important;inset:auto!important;display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;min-width:44px;height:auto;min-height:44px;padding:0 14px;border:0!important;border-radius:999px;background:transparent;box-shadow:none!important;color:var(--dim);font:500 .875rem/1.4 var(--f-body);cursor:pointer}
+html body #v-adhkar #adhList .dh-acts>.dh-fav[aria-pressed="true"]{color:var(--gold)}
+html body #v-adhkar #adhList .dh-acts>button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+html body #v-adhkar #adhList .dh-srcb[aria-expanded="true"]{color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent)}
+html body #v-adhkar #adhList .dh-src{margin:0;padding:0 20px 18px;text-align:center;color:var(--dim);font-size:.875rem;line-height:1.8}
+.adh-nav{display:grid;grid-template-columns:52px 1fr 52px;grid-template-areas:"p at n" "all all all";align-items:center;gap:4px 12px}
+.adh-nav[hidden]{display:none}.adh-nav .an-go[data-an="-1"]{grid-area:p}.adh-nav .an-go[data-an="1"]{grid-area:n}.adh-nav .an-at{grid-area:at;text-align:center;color:var(--ink);font-weight:600}
+.adh-nav .an-go{display:grid;place-items:center;width:52px;height:52px;padding:0;border:1px solid var(--rule);border-radius:50%;background:var(--panel);color:var(--gold);cursor:pointer}.adh-nav .an-go:disabled{opacity:.35;cursor:default}
+.adh-nav .an-all{grid-area:all;justify-self:center;min-height:44px;padding:0 16px;border:0;background:none;color:var(--gold);font:600 .875rem/1.4 var(--f-body);cursor:pointer}
+.adh-nav.is-all{grid-template-areas:"all all all"}.adh-nav.is-all :is(.an-go,.an-at){display:none}
+.adh-nav button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+html body #v-adhkar .adh-disclosure>.adh-more,html body #v-adhkar .adh-disclosure>#seasonCard{margin-top:30px!important}html body #v-adhkar .adh-disclosure>#seasonCard+.adh-more{margin-top:30px!important}
+@media(prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) :is(.adh-nav .an-go,.dh-acts>button){transition:transform .14s cubic-bezier(.2,.7,.3,1),background-color .2s,color .2s}html:not([data-motion="reduce"]) :is(.adh-nav .an-go,.dh-acts>button):active{transform:scale(.92)}}
+/* Dec 30 (his note, row 146): Ruqyah. To listen: the voices by their faces, one play button, how many times, then what
+   will be recited as stops along the stream. To read: one quiet page, a part after another, the source at a touch */
+html body #v-ruqyah .r-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;padding:18px 16px;border-radius:24px;margin:0!important}
+html body #v-ruqyah .r-panel>:is(.r-faces,.r-reps,.wide){grid-column:1/-1}html body #v-ruqyah .r-panel>.r-line{margin-top:-6px!important}
+.r-faces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.r-faces button{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;padding:4px 0;border:0;background:none;color:var(--dim);font:500 .75rem/1.45 var(--f-body);cursor:pointer}
+.r-faces b{font-weight:inherit;text-wrap:balance;max-width:100%}
+.r-face{display:block;width:56px;height:56px;border-radius:50%;padding:3px;box-shadow:inset 0 0 0 1px var(--rule)}.r-face img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;opacity:.82}
+.r-faces [aria-pressed="true"]{color:var(--ink);font-weight:600}.r-faces [aria-pressed="true"] .r-face{box-shadow:inset 0 0 0 2.500px var(--gold),0 8px 20px -10px var(--gold)}.r-faces [aria-pressed="true"] img{opacity:1}
+html body #v-ruqyah #rPlay{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:999px;font-size:1.125rem!important}
+html body #v-ruqyah #rPlay::before{content:"";width:18px;height:18px;flex:none;background:currentColor;clip-path:polygon(82% 50%,14% 8%,14% 92%)}html body #v-ruqyah #rPlay[aria-pressed="true"]::before{clip-path:polygon(12% 8%,38% 8%,38% 92%,62% 92%,62% 8%,88% 8%,88% 92%,12% 92%)}
+.r-reps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:16px;background:color-mix(in srgb,var(--gold) 10%,transparent)}
+.r-reps button{min-height:44px;padding:0 2px;border:0;border-radius:12px;background:none;color:var(--ink);font:500 .875rem/1.4 var(--f-body);cursor:pointer}.r-reps [aria-pressed="true"]{background:var(--gold);color:var(--gold-ink);font-weight:600}
+:is(.r-faces,.r-reps) button:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:12px}
+html body #v-ruqyah .r-panel .switch{min-height:44px;font-size:.875rem;line-height:1.45;gap:8px}
+html body #v-ruqyah #rTracks{position:relative;display:block;margin-top:30px;padding:0}
+html body #v-ruqyah #rTracks::before{content:"";position:absolute;inset-block:30px;inset-inline-start:35px;width:2px;background:linear-gradient(var(--gold),color-mix(in srgb,var(--gold) 20%,transparent));opacity:.5}
+html body #v-ruqyah #rTracks .item{position:relative;min-height:60px;margin:0;padding:8px 16px!important;border:0!important;border-radius:18px;background:none!important;box-shadow:none!important}
+html body #v-ruqyah #rTracks .item.on{background:var(--panel)!important}html body #v-ruqyah #rTracks .medal{position:relative;border-radius:50%;clip-path:none;background:var(--panel);box-shadow:inset 0 0 0 1.500px var(--gold);color:var(--gold)}html body #v-ruqyah #rTracks .item.on .medal{background:var(--gold);color:var(--gold-ink)}
+html body :is(#rTracks,#rReader) .rq-x{flex:none;padding:2px 9px;border:0;border-radius:999px;background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--gold);font:600 .8125rem/1.5 var(--f-body)}
+html body #v-ruqyah #r-text .mushaf{padding:0;border-radius:24px}html body #v-ruqyah #r-text .mushaf-in{border:0;padding:8px 18px 20px}
+html body #v-ruqyah #r-text .fs::before{content:none}html body #v-ruqyah #r-text .fs{justify-content:flex-end;margin:0;gap:4px}html body #v-ruqyah #r-text .fs button{border:0;background:none;color:var(--gold);font-size:1.25rem}
+html body #rReader .rq-jump{margin:0 -18px 8px;padding:8px 18px;border:0;gap:4px}html body #rReader .rq-jump .chip{border:0;background:none;color:var(--dim);font-size:.875rem;white-space:nowrap}html body #rReader .rq-jump .chip.here{background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--ink);font-weight:600}
+html body #rReader .rq-part{margin:0!important;padding:24px 0 20px}html body #rReader .rq-part+.rq-part{border-top:1px solid var(--rule)}
+html body #rReader .rq-head{justify-content:center;margin:0 0 12px;padding:0;border:0;background:none;color:var(--gold);font:700 1.5rem/1.5 "Aref Ruqaa",Tahoma,sans-serif}html body #rReader .rq-head .rq-num{display:none!important}html body #rReader .part h3.rq-head span.rq-t{flex:none}
+html body #rReader .rq-part .q{padding:0;border:0;text-align:center;text-align-last:auto;text-wrap:pretty}
+.rq-src{display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;margin-top:8px;color:var(--dim);font-size:.875rem}.rq-src .dh-srcb{min-height:44px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--dim);font:500 .875rem/1.4 var(--f-body);cursor:pointer}.rq-src .dh-srcb[aria-expanded="true"]{color:var(--gold)}.rq-src .dh-srcb:focus-visible{outline:2px solid var(--gold)}
+html body #v-ruqyah>.note{margin:24px 0 0!important;text-align:center;font-size:.8125rem}
+@media(min-width:900px){html body #v-ruqyah :is(#r-audio,#r-text){max-width:760px;margin-inline:auto}.r-face{width:72px;height:72px}.r-faces button{font-size:.875rem}html body #v-ruqyah #r-text .mushaf-in{padding:16px 40px 32px}}
+@media(max-width:359px){.r-reps{grid-template-columns:repeat(2,minmax(0,1fr))}.r-face{width:48px;height:48px}.r-faces button{font-size:.6875rem}html body #v-ruqyah .r-panel>.switch{grid-column:1/-1}}
+@media(prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .r-face{transition:box-shadow .3s,transform .3s cubic-bezier(.3,1.35,.5,1)}html:not([data-motion="reduce"]) .r-faces [aria-pressed="true"] .r-face{transform:scale(1.06)}html:not([data-motion="reduce"]) .r-reps button{transition:background-color .25s,color .25s}
+html:not([data-motion="reduce"]) #rTracks .item.on .medal{animation:rqDrop 2.4s ease-out infinite}@keyframes rqDrop{0%{outline:2px solid color-mix(in srgb,var(--gold) 60%,transparent);outline-offset:0}80%,100%{outline:2px solid transparent;outline-offset:10px}}}
+/* the first row of the listening side stands first; the radios' own filters stay with the radios, no longer over the shelves under them */
+html body #v-quran>#qNow{order:1}html body #v-quran #qPick .list-tools{position:static!important}html body #v-quran #qPick .list-tools.lt-gone{opacity:1;pointer-events:auto}
+html body #v-quran .q-h>.group-h{font-family:var(--f-display2)!important;font-size:1.25rem!important;font-weight:600!important;line-height:1.4;color:var(--gold)!important}
+html body #v-quran .q-h+*{margin-top:12px}
+html body #v-adhkar #adhList .dhikr>p{text-align:center!important}html body #v-adhkar #adhReset[hidden]{display:none!important}
+@media(min-width:700px){html body #v-adhkar #adhList.adh-one{display:block!important;max-width:720px;margin-inline:auto!important}html body #v-adhkar #adhContent>.adh-nav{width:100%;max-width:720px;align-self:center}}
+html body #v-quran :is(.list-tools,.rad-filters,.rad-cats){-webkit-mask:none!important;mask:none!important}
+html:not([data-motion="reduce"]) #v-adhkar #adhList.adh-one .dhikr-cell.ad-in .dhikr>p{-webkit-mask:none;mask:none;animation:none}
+html body #rReader .part h3.rq-head span.rq-t{font:700 1.625rem/1.5 "Aref Ruqaa",Tahoma,sans-serif!important;color:var(--gold)}
 
 /* S8: the timer panel says what it will stop; the line shrinks with an ellipsis, the title never does */
 html body #sheet.sk2 .sk-panel-h{gap:8px}
@@ -5704,3 +5830,15 @@ html body .seo-content section.box.rs-open .quran{font-family:var(--f-quran);fon
 html body .seo-content section.box.rs-open .basmala{display:block;color:var(--gold)}
 html body .seo-content section.box.rs-open .ayah-num{font-size:.85em;color:var(--gold);white-space:nowrap}
 html.read-focus .toast.has-undo{white-space:normal;text-align:start}html .toast .toast-undo{flex:none;min-height:44px;white-space:nowrap}
+/* row 152: all the reciters first */
+html body #v-quran #recsHead{scroll-margin-top:calc(var(--header-h,64px) + 12px)}html body #v-quran.q-searching #recsHead{display:none!important}
+html body #v-quran #recList>.group-h:first-child{margin-top:12px!important}
+html body #v-quran #recList .rail-item{flex-basis:92px;gap:10px}html body #v-quran #recList .rail-item .av{width:84px;height:100px;border-radius:50% 50% 14px 14px/42px 42px 14px 14px!important;overflow:hidden;border:1.5px solid color-mix(in srgb,var(--gold) 62%,var(--rule));box-shadow:0 10px 20px -14px rgba(60,40,10,.7)!important}html body #v-quran #recList .rail-item .av img{border-radius:0!important}
+/* Dec 31 (row 158, his note): on the home page the radio comes right after the search; then what you were on, the days to Ramadan and
+   the shortcuts. Every part stands about 30px from the next; the search sits on the edge of the meadow, close to the prayer strip */
+html body #v-radio>.hub-find{position:relative;z-index:2;margin-top:-20px!important}
+html body #v-radio>#stationsHeading{margin-top:18px!important}
+html body #v-radio>#hubYou{order:16}html body #v-radio>#ramadanHome{order:17!important}html body #v-radio>.sakina-home-install{order:18}html body #v-radio>.discover{order:19}
+html body #v-radio>:is(#hubYou,#ramadanHome,.sakina-home-install,.discover,#ayahDay){margin-top:18px!important}
+/* the heading now stands on the meadow: deep green ink on it by day */
+html[data-theme="light"] body #v-radio>#stationsHeading :is(h2,p){color:#12281b!important;text-shadow:0 1px 0 rgba(255,255,255,.18)}html[data-theme="light"] body #v-radio>#stationsHeading #stTotal{color:#6b1408!important}html[data-theme="light"] body #v-radio>#stationsHeading #stTotal::before{background:#8f1d0e}
