@@ -1,0 +1,4 @@
+cards 390 light ['console: Prefetch request denied: URL must be secure (HTTPS)', 'console: Prefetch request denied: URL must be secure (HTTPS)']
+cards 390 dark ['console: Prefetch request denied: URL must be secure (HTTPS)', 'console: Prefetch request denied: URL must be secure (HTTPS)']
+cards 1280 light ['console: Prefetch request denied: URL must be secure (HTTPS)', 'console: Prefetch request denied: URL must be secure (HTTPS)']
+cards 1280 dark ['console: Prefetch request denied: URL must be secure (HTTPS)', 'console: Prefetch request denied: URL must be secure (HTTPS)']

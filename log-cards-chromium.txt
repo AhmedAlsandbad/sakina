@@ -1,0 +1,4 @@
+cards 390 light ['console: Failed to load resource: net::ERR_FAILED']
+cards 390 dark ['console: Failed to load resource: net::ERR_FAILED']
+cards 1280 light ['console: Failed to load resource: net::ERR_FAILED']
+cards 1280 dark ['console: Failed to load resource: net::ERR_FAILED']
