@@ -1,0 +1,102 @@
+{
+ "_bad": [
+  "muhammad-patel play-all src None",
+  "sadaqat-ali play-all src None",
+  "ahmed-kasab play-all src None",
+  "abdulmunim-abdulmubdi play-all src None",
+  "hamad-sinan play-all src None",
+  "aziz-alili play-all src None",
+  "asim-abdulaleem play-all src None"
+ ],
+ "muhammad-patel": {
+  "h1": "القرآن الكريم بصوت محمد سليمان باتل",
+  "n": 114,
+  "server": "https://download.quranicaudio.com/quran/muhammad_patel/",
+  "status": 200,
+  "src": null
+ },
+ "en/muhammad-patel": {
+  "h1": "The Holy Quran recited by Muhammad Sulaiman Patel",
+  "n": 114,
+  "server": "https://download.quranicaudio.com/quran/muhammad_patel/",
+  "status": 200
+ },
+ "sadaqat-ali": {
+  "h1": "القرآن الكريم بصوت صدقات علي",
+  "n": 114,
+  "server": "https://download.quranicaudio.com/quran/sadaqat_ali/",
+  "status": 200,
+  "src": null
+ },
+ "en/sadaqat-ali": {
+  "h1": "The Holy Quran recited by Sadaqat Ali",
+  "n": 114,
+  "server": "https://download.quranicaudio.com/quran/sadaqat_ali/",
+  "status": 200
+ },
+ "ahmed-kasab": {
+  "h1": "القرآن الكريم بصوت أحمد كاسب",
+  "n": 114,
+  "server": "https://archive.org/download/ahmed-kasab/",
+  "status": 200,
+  "src": null
+ },
+ "en/ahmed-kasab": {
+  "h1": "The Holy Quran recited by Ahmed Kasab",
+  "n": 114,
+  "server": "https://archive.org/download/ahmed-kasab/",
+  "status": 200
+ },
+ "abdulmunim-abdulmubdi": {
+  "h1": "القرآن الكريم بصوت عبد المنعم عبد المبدئ",
+  "n": 114,
+  "server": "https://download.quranicaudio.com/quran/abdulmun3im_abdulmubdi2/",
+  "status": 200,
+  "src": null
+ },
+ "en/abdulmunim-abdulmubdi": {
+  "h1": "The Holy Quran recited by Abdulmun'im Abdulmubdi",
+  "n": 114,
+  "server": "https://download.quranicaudio.com/quran/abdulmun3im_abdulmubdi2/",
+  "status": 200
+ },
+ "hamad-sinan": {
+  "h1": "القرآن الكريم بصوت حمد سنان",
+  "n": 114,
+  "server": "https://download.quranicaudio.com/quran/hamad_sinan/",
+  "status": 200,
+  "src": null
+ },
+ "en/hamad-sinan": {
+  "h1": "The Holy Quran recited by Hamad Sinan",
+  "n": 114,
+  "server": "https://download.quranicaudio.com/quran/hamad_sinan/",
+  "status": 200
+ },
+ "aziz-alili": {
+  "h1": "القرآن الكريم بصوت عزيز عليلي",
+  "n": 114,
+  "server": "https://download.quranicaudio.com/quran/aziz_alili/",
+  "status": 200,
+  "src": null
+ },
+ "en/aziz-alili": {
+  "h1": "The Holy Quran recited by Aziz Alili",
+  "n": 114,
+  "server": "https://download.quranicaudio.com/quran/aziz_alili/",
+  "status": 200
+ },
+ "asim-abdulaleem": {
+  "h1": "القرآن الكريم بصوت عاصم عبد العليم",
+  "n": 114,
+  "server": "https://download.quranicaudio.com/quran/asim_abdulaleem/",
+  "status": 200,
+  "src": null
+ },
+ "en/asim-abdulaleem": {
+  "h1": "The Holy Quran recited by Asim Abdulaleem",
+  "n": 114,
+  "server": "https://download.quranicaudio.com/quran/asim_abdulaleem/",
+  "status": 200
+ }
+}
