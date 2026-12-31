@@ -24,7 +24,7 @@ SKIP_DIRS = {".git", ".github", "scripts"}
 # sitemap/orphan checks must not treat it as an indexable page.
 # /widgets/embed/* are iframe endpoints for other sites (Dec 31): noindex,
 # out of the sitemap, canonicalising to the /widgets/ landing page.
-NOINDEX_OK = {"/404.html", "/offline.html", "/sakina-v2.html",
+NOINDEX_OK = {"/404.html", "/offline.html",
               "/widgets/embed/ayah/index.html", "/widgets/embed/radio/index.html", "/widgets/embed/prayer/index.html"}
 HREFLANG_RE = re.compile(
     r'<link\s+[^>]*rel=["\']alternate["\'][^>]*hreflang=["\']([^"\']+)["\'][^>]*href=["\']([^"\']+)["\']'

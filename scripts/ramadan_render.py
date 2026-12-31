@@ -26,7 +26,7 @@ from pathlib import Path
 import prayer_render
 
 DATA = Path(__file__).resolve().parent / "data"
-CITIES = ("dubai", "cairo", "riyadh")
+CITIES = ("dubai", "abu-dhabi", "cairo", "riyadh")
 PLACEHOLDER = '<div id="rmCitiesStatic"></div>'
 RAMADAN_START = Date(2027, 2, 8)  # 1 Ramadan 1448, Umm al-Qura (see docstring)
 RAMADAN_END = Date(2027, 3, 9)    # 30 Ramadan 1448 at the latest, same calendar
