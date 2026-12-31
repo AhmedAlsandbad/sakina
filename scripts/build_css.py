@@ -413,7 +413,7 @@ SEO_PART2 = "seo-part2.css"
 SEO_PART2_JS = SEO_RUNTIME_JS + ["appearance.js", "surah-listen.js", "verse-card.js", "share-card.js", "wird.js", "tasbih.js",
                                  "quiz.js", "progress.js", "mushaf.js", "mushaf-data.js", "season.js", "en-search.js",
                                  "data/schedules.js", "offline-audio.js", "en-stations.js"]
-SEO_PART2_SKIP = ("en/index.html", "sakina-v2.html")
+SEO_PART2_SKIP = ("en/index.html",)
 SEO_PART2_DROP_IDS = ("sheet", "v-radio", "v-prayer", "v-adhkar", "v-quran", "v-ruqyah", "capsule", "dock", "stations", "tuner")
 
 

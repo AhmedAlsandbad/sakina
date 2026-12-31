@@ -27,7 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 YEAR = 1448
 OUT = ROOT / "scripts" / "data" / f"ramadan-{YEAR}.json"
-CITIES = ("dubai", "cairo", "riyadh")
+CITIES = ("dubai", "abu-dhabi", "cairo", "riyadh")
 API = "https://api.aladhan.com/v1/hijriCalendar/{y}/9?latitude={lat}&longitude={lng}&method={method}"
 HHMM = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
 DMY = re.compile(r"^\d{2}-\d{2}-\d{4}$")

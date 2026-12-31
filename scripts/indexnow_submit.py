@@ -59,7 +59,7 @@ def changed_urls(before: str, sha: str) -> list[str]:
     # their noindex. Shared shell assets map to the homepage as the
     # representative URL (a full-sitemap submit happens when sitemap.xml
     # itself changes, which any generated-page change causes).
-    noindex_pages = {"404.html", "offline.html", "sakina-v2.html"}
+    noindex_pages = {"404.html", "offline.html"}
     shared_assets = {"app.js", "app-core.js", "app-loader.js", "data.js",
                      "seo.js", "seo-core.js", "analytics.js", "appearance.js",
                      "app.bundle.css", "seo.bundle.css", "ui-part2.css",

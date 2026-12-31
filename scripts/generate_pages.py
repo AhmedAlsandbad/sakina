@@ -1008,6 +1008,13 @@ def slim_reciter_surah(main_html: str, page: dict, en: bool) -> str:
     # Audit Dec 25 (H1): pages for one surah by different reciters shared most of their text. Each
     # one now carries what is true of this reciter only: the sourced bio from the reciter's own page
     # (Wikipedia, CC BY-SA, with its credit line) and where this recording is hosted. Nothing generated.
+    if en:
+        rslug = page["path"].split("/")[2]
+        bios_en = json.loads((DATA / "reciter-bios-en.json").read_text(encoding="utf-8"))
+        if rslug in bios_en and 'class="box rec-about"' not in main_html:
+            name_en, bio_en = bios_en[rslug]
+            about = (f'<section class="box rec-about"><h2>About {esc(name_en)}</h2><p>{esc(bio_en)}</p></section>')
+            main_html = re.sub(r'(<section class="box" data-related=)', about + r'\1', main_html, count=1)
     if not en:
         rslug = page["path"].split("/")[1]
         bio = reciter_bio_ar(rslug)
