@@ -55,6 +55,14 @@ function evictCaches(prefixes) {
   prefixes.forEach(prefix => { lsKeys(prefix).forEach(k => { try { localStorage.removeItem("sakina:" + k); } catch (e) {} });
     try { localStorage.removeItem("sakina:lru:" + prefix); } catch (e) {} });
 }
+/* Dec 31 (his ask: each visitor keeps their own followed reciters, ribbons and place on their phone): everything lives
+   in this browser's localStorage. The first time something of theirs is saved, ask the browser to keep the site's
+   storage when space runs low (granted quietly where it can be, e.g. an installed app or a site used often). */
+const KEEP_KEYS = /^(favorites|ayahMarks|lastRead|mushafPage|lastRec|lastQueue|lastItem|qdays|adhFav|readBack|history)/;
+function askKeep() {
+  if (askKeep.done) return; askKeep.done = 1;
+  try { const s = navigator.storage; if (s && s.persisted && s.persist) s.persisted().then(p => { if (!p) s.persist().catch(() => {}); }).catch(() => {}); } catch (e) {}
+}
 const store = {
   get(k, d) { try { const v = localStorage.getItem("sakina:" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) {
@@ -72,7 +80,7 @@ const store = {
         try { ok = put(); } catch (e3) { return; }
       }
     }
-    if (ok) lruTouch(k);
+    if (ok) { lruTouch(k); if (KEEP_KEYS.test(k)) askKeep(); }
   },
   del(k) { try { localStorage.removeItem("sakina:" + k); } catch (e) {} }
 };
@@ -1216,7 +1224,7 @@ const loadPlayerText = () => {
     }
     playerTextLoading = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-text.js?v=d49dc248"; s.dataset.sakinaPlayerText = "1";
+      s.src = "/player-text.js?v=e962ed17"; s.dataset.sakinaPlayerText = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     }).catch(e => { playerTextLoading = null; throw e; });
@@ -1242,7 +1250,7 @@ $("#shStageBtn").onclick = () => {
     }
     playerStageLoading = loadPlayerText().then(() => new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-stage.js?v=63d15a23"; s.dataset.sakinaPlayerStage = "1";
+      s.src = "/player-stage.js?v=3aadb9bf"; s.dataset.sakinaPlayerStage = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     })).catch(() => { playerStageLoading = null; toast("تعذّر فتح وضع العرض"); });
@@ -2210,6 +2218,8 @@ INIT.quran = async (retryCatalog = false) => {
         cueDeepLink(it, queue, curMoshaf.list.indexOf(deepLink.surah));
       }
     } else if (history.state && history.state.rec) history.replaceState(null, "", location.href); /* row 152: a reload opens on all the reciters, not on the last one seen; «استكمل الاستماع» leads back to it */
+    /* Dec 31 (his ask «اقرا واستمع يفتح تلقائي علي كل القراء»): a fresh visit opens on the list of all reciters, not on
+       the reciter left open last time; that reciter and the followed ones stay one tap away on the list's own shelves. */
   } catch (e) { $("#recList").innerHTML = `<div class="empty">تعذّر تحميل القرّاء. <button class="link-btn" id="recRetry">إعادة المحاولة</button></div>`; $("#recRetry").onclick = () => { inited.quran = false; INIT.quran(); }; }
 };
 /* combined search (his review, Dec 26): «الكهف الحصري», «البقرة مشاري» = a surah and a reciter in one query */
@@ -2575,7 +2585,7 @@ $$("#v-ruqyah .seg button").forEach(tb => tb.onclick = () => {
 
 /* quran font + size */
 let qFont = false;
-function loadQuranFont() { if (qFont) return; qFont = true; const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/fonts.css?v=18bd6d95"; document.head.appendChild(l); }
+function loadQuranFont() { if (qFont) return; qFont = true; const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/fonts.css?v=7f573567"; document.head.appendChild(l); }
 let qs = store.get("qs", 1.7);
 const setQs = v => { qs = Math.min(2.6, Math.max(1.2, v)); document.documentElement.style.setProperty("--qs", qs); store.set("qs", qs); };
 setQs(qs);
@@ -2723,7 +2733,7 @@ let verseCardP = null;
 function verseCard() {
   if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
   return verseCardP || (verseCardP = new Promise((res, rej) => {
-    const t = document.createElement("script"); t.src = "/verse-card.js?v=a1940818"; t.async = true;
+    const t = document.createElement("script"); t.src = "/verse-card.js?v=fb911774"; t.async = true;
     t.onload = () => window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card"));
     t.onerror = () => { verseCardP = null; rej(new Error("card")); };
     document.head.appendChild(t);
@@ -4409,7 +4419,7 @@ window.sakinaApp = {
 { let toolsOn = false;
   const loadTools = () => { if (toolsOn) return; toolsOn = true;
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=2c116ef8"; document.head.appendChild(l);
-    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=4930ae28"; t.async = true; document.head.appendChild(t); };
+    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=b2e3e9e8"; t.async = true; document.head.appendChild(t); };
   const onHome = !location.hash || location.hash === "#radio";
   if (!onHome) loadTools();
   else { (window.requestIdleCallback || (f => setTimeout(f, 2500)))(loadTools, { timeout: 4000 });
