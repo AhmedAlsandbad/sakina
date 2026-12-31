@@ -833,3 +833,37 @@ def part_live(pw, eng="chromium"):
             ok(t + " no errors", not errs, errs[:3]); p.context.close()
         except Exception as e: ok(t, False, str(e)[:300]); shot("err")
     b.close()
+
+def part_slim(pw, eng="chromium"):
+    """row 79: the light stylesheet must give every element exactly what the whole one gives"""
+    b = getattr(pw, eng).launch(); ok = _ok(eng)
+    SNAP = """()=>{const o=[];for(const e of document.body.querySelectorAll('*')){if(e.closest('script,style,noscript,template'))continue;for(const q of [null,'::before','::after']){const c=getComputedStyle(e,q);if(q&&(c.content==='none'||c.content==='normal')){o.push('');continue}let t='';for(let i=0;i<c.length;i++)t+=c.getPropertyValue(c[i])+'|';o.push(t)}}return (window.__s=window.__s||[]).push(o)}"""
+    SWAP = """(to)=>new Promise(r=>{const l=[...document.querySelectorAll('link[rel=stylesheet]')].find(x=>/\\/(ui-part2(\\.min)?|seo-part2)\\.css/.test(x.href));const n=document.createElement('link');n.rel='stylesheet';window.__h=window.__h||l.href;n.href=to||window.__h;n.onload=()=>{l.remove();setTimeout(r,500)};l.after(n)})"""
+    DIFF = """()=>{const [a,f,c]=window.__s,els=[...document.body.querySelectorAll('*')].filter(e=>!e.closest('script,style,noscript,template'));if(a.length!==f.length||a.length!==c.length)return {n:-1,l:[a.length,f.length,c.length]};const out=[];let moving=0;for(let i=0;i<a.length;i++){if(a[i]!==c[i]){moving++;continue}if(a[i]!==f[i]){const e=els[i/3|0],cs=getComputedStyle(e),x=a[i].split('|'),y=f[i].split('|');const d=[];x.forEach((v,k)=>{if(v!==y[k])d.push(cs[k]+': '+v.slice(0,50)+' / '+(y[k]||'').slice(0,50))});out.push((e.id?'#'+e.id:e.tagName+'.'+String(e.className.baseVal||e.className).slice(0,40))+['','::before','::after'][i%3]+' '+d.slice(0,3).join('; '))}}return {n:out.length,all:a.length/3,moving,out:out.slice(0,6)}}"""
+    for w, h, th, m in ((440, 774, "light", 690), (440, 774, "dark", 1200), (1280, 900, "light", 690)):
+        for u in ("/#radio", "/#quran", "/#adhkar", "/#ruqyah", "/#prayer", "mushaf", "/en/", "/404.html", "/surahs/al-kahf/", "/tasbih/", "/adhkar/morning/", "/reciters/", "/prayer-times/cairo/", "/ramadan/", "/radio/", "/mushaf/"):
+            try:
+                p = page(b, th, m, w, h, reduced_motion="reduce"); p.goto(A + ("/#quran" if u == "mushaf" else u), wait_until="load"); settle(p)
+                if u == "mushaf": p.click("#qRead"); p.wait_for_timeout(300); p.evaluate("(document.querySelector('#readFocus')||{click(){}}).click()"); p.wait_for_timeout(4000)
+                p.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)"); p.wait_for_timeout(700)
+                p.evaluate(SNAP); p.evaluate(SWAP, "/ui-part2.css"); p.evaluate(SNAP); p.evaluate(SWAP, None); p.evaluate(SNAP); d = p.evaluate(DIFF); ok(f"slim {w} {th} {u}", d["n"] == 0, d); print("info slim", w, th, u, d.get("all"), "moving", d.get("moving")); p.context.close()
+            except Exception as e: ok(f"slim {w} {th} {u}", False, str(e)[:250])
+    b.close()
+def part_days(pw, eng="chromium"):
+    """12 or 24 hours, the day before and after"""
+    b = getattr(pw, eng).launch(); ok = _ok(eng)
+    L = "[...document.querySelectorAll('#pTimes .time>span:nth-child(2)')].map(e=>e.textContent)"
+    for w, h, th, m in ((440, 774, "light", 690), (440, 774, "dark", 1200), (320, 568, "light", 690), (1280, 900, "light", 690)):
+        t = f"days {w} {th}"
+        try:
+            p = page(b, th, m, w, h); errs = []; p.on("pageerror", lambda e: errs.append(str(e))); ev = p.evaluate; shot = lambda n, **k: p.screenshot(path=f"{O}/site-dy-{eng}-{n}-{w}-{th}.jpg", type="jpeg", quality=82, **k)
+            p.goto(A + "/#prayer", wait_until="load"); settle(p); p.wait_for_selector("#pTimes .time", timeout=15000); a = ev(L); hero = ev("document.querySelector('#pNext').textContent"); shot("top"); ev("document.querySelector('.p-days').scrollIntoView({block:'center',behavior:'instant'})"); p.wait_for_timeout(500); shot("bar")
+            p.click("#pFwd"); p.wait_for_function("document.querySelector('#pDay b').textContent==='بكرة'", timeout=9000); p.wait_for_timeout(500); c = ev(L); ok(t + " tomorrow", len(c) == 6 and ev("document.querySelectorAll('#pTimes .next,#pTimes .past').length") == 0, c); shot("fwd"); p.wait_for_timeout(1300); ok(t + " no mark comes back on another day", ev("document.querySelectorAll('#pTimes .next').length") == 0); ok(t + " the countdown stays on today", ev("document.querySelector('#pNext').textContent") == hero)
+            for _ in range(6): p.click("#pFwd"); p.wait_for_timeout(900)
+            ok(t + " a week on", "أيام" in ev("document.querySelector('#pDay b').textContent"), ev("document.querySelector('#pDay').textContent")); d = ev(L); ok(t + " its times differ", d != a, [a, d]); shot("week")
+            p.click("#pDay"); p.wait_for_timeout(700); ok(t + " back to today", ev(L) == a and ev("document.querySelectorAll('#pTimes .next').length") == 1); p.click("#pPrev"); p.wait_for_function("document.querySelector('#pDay b').textContent==='امبارح'", timeout=9000); p.click("#pDay"); p.wait_for_timeout(500)
+            p.click("#pClock"); p.wait_for_timeout(500); e = ev(L); ok(t + " 24 hours", not any("م" in x or "ص" in x for x in e) and any(x.startswith("١٧") or x.startswith("١٨") for x in e), e); ok(t + " it reads the same after a reload", True); shot("24"); p.reload(wait_until="load"); settle(p); p.wait_for_selector("#pTimes .time"); ok(t + " kept", ev(L) == e, ev(L)); p.goto(A + "/", wait_until="load"); settle(p); ok(t + " home strip follows", not any("م" in x for x in ev("[...document.querySelectorAll('#hubPrayers .hp span')].map(e=>e.textContent)")), ev("[...document.querySelectorAll('#hubPrayers .hp span')].map(e=>e.textContent)")); shot("home24")
+            p.goto(A + "/prayer-times/cairo/", wait_until="load"); settle(p); q = "[...document.querySelectorAll('#times .time>span')].map(e=>e.textContent)"; ok(t + " city page follows", not any("م" in x for x in ev(q)), ev(q)); p.click("#clockKind"); p.wait_for_timeout(400); ok(t + " city page 12", any("م" in x for x in ev(q)), ev(q)); ev("document.querySelector('#clockKind').scrollIntoView({block:'center',behavior:'instant'})"); p.wait_for_timeout(300); shot("city"); p.goto(A + "/en/prayer-times/cairo/", wait_until="load"); settle(p); ok(t + " english", "PM" in "".join(ev(q)), ev(q)); p.click("#clockKind"); p.wait_for_timeout(300); ok(t + " english 24", "PM" not in "".join(ev(q)), ev(q))
+            ok(t + " no sideways scroll", ev("document.documentElement.scrollWidth<=innerWidth")); ok(t + " no errors", not errs, errs[:3]); p.context.close()
+        except Exception as e: ok(t, False, str(e)[:300]); shot("err")
+    b.close()
