@@ -1,0 +1,98 @@
+{
+ "393 /": {
+  "load": [
+   "83px",
+   "116px",
+   75
+  ],
+  "scrolled": [
+   "83px",
+   "116px",
+   75
+  ]
+ },
+ "393 /#quran": {
+  "load": [
+   "83px",
+   "116px",
+   75
+  ],
+  "scrolled": [
+   "83px",
+   "116px",
+   75
+  ]
+ },
+ "393 /#adhkar": {
+  "load": [
+   "83px",
+   "116px",
+   75
+  ],
+  "scrolled": [
+   "83px",
+   "116px",
+   75
+  ]
+ },
+ "393 /surahs/al-waqiah/": {
+  "load": [
+   "74px",
+   "96px",
+   74
+  ],
+  "scrolled": [
+   "74px",
+   "96px",
+   74
+  ]
+ },
+ "1440 /": {
+  "load": [
+   "0px",
+   "20px",
+   14
+  ],
+  "scrolled": [
+   "0px",
+   "20px",
+   14
+  ]
+ },
+ "1440 /#quran": {
+  "load": [
+   "0px",
+   "20px",
+   14
+  ],
+  "scrolled": [
+   "0px",
+   "20px",
+   14
+  ]
+ },
+ "1440 /#adhkar": {
+  "load": [
+   "0px",
+   "20px",
+   14
+  ],
+  "scrolled": [
+   "0px",
+   "20px",
+   14
+  ]
+ },
+ "1440 /surahs/al-waqiah/": {
+  "load": [
+   "0px",
+   "20px",
+   0
+  ],
+  "scrolled": [
+   "0px",
+   "20px",
+   0
+  ]
+ }
+}
