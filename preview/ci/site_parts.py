@@ -714,7 +714,7 @@ def part_first(pw, eng="webkit"):
                 if n == "prayer": ok(t + " no date", "#pDate" not in r)
                 if n == "quran" and w == 440:
                     s = p.locator("#v-quran .seg button"); s.nth(1).click()
-                    for i in range(4): p.wait_for_timeout(110); p.screenshot(path=f"{O}/site-fs-{eng}-seg-{i}.jpg", type="jpeg", quality=80, clip={"x": 0, "y": 200, "width": 440, "height": 330})
+                    for i in range(4): p.wait_for_timeout(110); p.screenshot(path=f"{O}/site-fs-{eng}-seg-{i}.jpg", type="jpeg", quality=80, clip={"x": 0, "y": 60, "width": 440, "height": 420}); ok(t + " the arches stay in place", abs(p.evaluate("Math.round(document.querySelector('#v-quran .seg').getBoundingClientRect().top)") - r[".seg"][0]) < 3)
                 if n == "adhkar" and w in (440, 402):
                     for i in range(5): p.wait_for_timeout(1000); p.screenshot(path=f"{O}/site-fs-{eng}-air-{w}-{i}.jpg", type="jpeg", quality=80, clip={"x": 0, "y": 0, "width": w, "height": 330})
                 ok(t + " no errors", not errs, errs[:3]); ok(t + " no sideways scroll", p.evaluate("document.documentElement.scrollWidth<=innerWidth")); p.context.close()
