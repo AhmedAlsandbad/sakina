@@ -1307,15 +1307,23 @@ if ("mediaSession" in navigator) try {
 document.addEventListener("touchstart", () => {}, { passive: true });
 const VIEWS = ["radio", "quran", "ruqyah", "adhkar", "prayer"];
 const inited = {};
+/* row 36 (Dec 31, scroll memory): each section remembers how far down you were, so going back to a tab you already
+   opened puts you where you left it, like an app's tab bar; a section opened for the first time starts at the top. */
+const scrollMem = {}; let lastView = null;
 function route() {
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "radio";
+  if (lastView && lastView !== v) scrollMem[lastView] = window.scrollY;
+  const backTo = lastView && lastView !== v && inited[v] ? (scrollMem[v] || 0) : 0;
+  lastView = v;
   document.body.dataset.activeView = v;
   const swap = () => {
     $$(".view").forEach(s => { s.hidden = s.dataset.view !== v; });
     $$("[data-nav]").forEach(a => a.dataset.nav === v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   };
   swap();
-  { const h = document.documentElement; h.style.scrollBehavior = "auto"; window.scrollTo(0, 0); h.style.scrollBehavior = ""; }
+  { const h = document.documentElement; h.style.scrollBehavior = "auto"; window.scrollTo(0, backTo); h.style.scrollBehavior = "";
+    /* a section that grows as it refreshes gets the position again once it has drawn */
+    if (backTo) requestAnimationFrame(() => { if (document.body.dataset.activeView === v && Math.abs(window.scrollY - backTo) > 2) { h.style.scrollBehavior = "auto"; window.scrollTo(0, backTo); h.style.scrollBehavior = ""; } }); }
   if (!inited[v]) { inited[v] = true; INIT[v](); }
   else if (v === "adhkar") applyAdhkarAuto();
   else if (v === "quran") refreshShelves();
