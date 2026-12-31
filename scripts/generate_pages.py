@@ -107,6 +107,11 @@ SCENERY = {"reciters": "reciters", "ramadan": "ramadan", "weekly-wird": "khatma"
 
 
 def scenery_of(path):
+    """The English pages stand in the same pictures as their Arabic twins (Dec 31, his note: English felt like another site).
+    Their prayer page is what the prayer tab opens there, so it has the courtyard too."""
+    if path == "en/prayer-times":
+        return "prayer"
+    path = path[3:] if path.startswith("en/") else path
     if path in SCENERY:
         return SCENERY[path]
     if path == "adhkar/after-prayer":
@@ -777,7 +782,7 @@ def add_switch(header: str, switch: str) -> str:
 # Reciter pages deliberately mark no dock tab: the dock has no reciters tab,
 # and highlighting "القرآن" there read as the wrong section. The top nav
 # still marks القرّاء.
-DOCK_SECTION = {"radio": "radio", "quran": "quran", "mushaf": "quran",
+DOCK_SECTION = {"": "radio", "radio": "radio", "quran": "quran", "mushaf": "quran",
                 "surahs": "quran", "ruqyah": "ruqyah",
                 "adhkar": "adhkar", "prayer-times": "prayer"}
 TOP_SECTION = {"mushaf": "quran", "surahs": "surahs", "reciters": "reciters"}
@@ -1315,7 +1320,7 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
                       'addEventListener("load",function(){s();var c=navigator.connection;if(c&&c.saveData)return;var l=d.createElement("link"),j=d.createElement("script");'
                       'j.src="/scenery.js?v={{v:/scenery.js}}";j.dataset.page="'+scenery_of(page["path"])+'";l.rel="stylesheet";l.href="/scenery.css?v={{v:/scenery.css}}";'
                       'l.onload=function(){d.body.appendChild(j)};d.head.appendChild(l)})})(document)</script>\n')
-        if page["path"].startswith("adhkar/"):
+        if page["path"].removeprefix("en/").startswith("adhkar/"):
             extra += fill('<script src="/dhikr-deck.js?v={{v:/dhikr-deck.js}}" defer></script>\n')
     header = add_switch(mark_current(fill(shell["headers"][page["shell"]["header"]]), page["path"]), switch)
     footer = fill(shell["footers"][page["shell"]["footer"]])
