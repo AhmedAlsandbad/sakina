@@ -652,6 +652,9 @@
         if (open && sheet.classList.contains("sk-more-open") && typeof setMore === "function") setMore(false);
         sheet.classList.toggle("sk-sleep-open", open);
         sl.setAttribute("aria-expanded", String(open));
+        /* S8: the timer says what it will stop */
+        const f = sheet.querySelector(".sk-panel-for"), it = window.sakinaApp && window.sakinaApp.info().item;
+        if (f) f.textContent = open && it && it.title ? "يوقف «" + it.title + "»" : "";
       });
       document.addEventListener("sakina:sleepchange", () => setTimeout(paintSleep, 0));
       setInterval(() => { if (!document.hidden && !sheet.hidden) paintSleep(); }, 1000);
@@ -707,7 +710,7 @@
       /* row 81: the timer opens in the same kind of small sheet as «المزيد», over the bottom of the player */
       quick.classList.add("sk-panel");
       if (!quick.querySelector(".sk-panel-h")) {
-        quick.insertAdjacentHTML("afterbegin", '<div class="sk-panel-h"><b>مؤقت النوم</b><button type="button" class="sk-panel-x" aria-label="إغلاق">' + SK_IC.close + '</button></div>');
+        quick.insertAdjacentHTML("afterbegin", '<div class="sk-panel-h"><b>مؤقت النوم</b><small class="sk-panel-for"></small><button type="button" class="sk-panel-x" aria-label="إغلاق">' + SK_IC.close + '</button></div>');
         quick.querySelector(".sk-panel-x").addEventListener("click", e => { e.stopPropagation(); sheet.classList.remove("sk-sleep-open"); const s2 = bar.querySelector(".sk-sleep"); if (s2) { s2.setAttribute("aria-expanded", "false"); s2.focus(); } });
       }
       sheet.addEventListener("click", e => {

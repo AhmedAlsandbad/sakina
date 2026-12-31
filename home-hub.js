@@ -47,6 +47,8 @@
   }
   hubDate();
   document.addEventListener("sakina:ptready", hubDate);
+  /* row 77: a new day while the page stays open (season.js watches the clock) */
+  document.addEventListener("sakina:newday", hubDate);
 
   /* 2. Search card and section cards. */
   var hs = $("#hubSearch");
@@ -697,4 +699,4 @@
 })();
 
 /* Dec 24: the home scene, alive (headline by time, sun and moon by the clock, tilt, continue buttons, prayer ring). */
-(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=cf0b57a4"; s.defer = true; document.head.appendChild(s); })();
+(function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=646deb83"; s.defer = true; document.head.appendChild(s); })();
