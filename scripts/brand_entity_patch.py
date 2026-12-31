@@ -24,7 +24,7 @@ website = {
     "@id": "https://sakinaquran.net/#website",
     "url": "https://sakinaquran.net/",
     "name": "سكينة قرآن",
-    "alternateName": ["سكينة", "Sakina Quran", "SakinaQuran"],
+    "alternateName": ["سكينة", "Sakina", "Sakina Quran", "Sakinah Quran", "Sakina Al Quran", "SakinaQuran", "sakinaquran.net", "سكينة للقرآن الكريم"],
     "inLanguage": "ar",
     "description": "موقع عربي مجاني للاستماع إلى القرآن الكريم وإذاعات القرآن والمصحف والرقية الشرعية والأذكار ومواقيت الصلاة.",
     "image": {"@id": "https://sakinaquran.net/#logo"},

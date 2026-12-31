@@ -89,7 +89,8 @@ const ard = s => String(s).replace(/\d/g, d => AR[d]);
 const fmt = s => { if (!isFinite(s) || s < 0) s = 0; s = Math.floor(s);
   const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
   return ard((h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(x).padStart(2, "0")); };
-const norm = s => (s || "").replace(/[ً-ٰٟـ]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, " ").trim().toLowerCase();
+const SPELL = { "قرءان": "قران", "قراءن": "قران", "سكنيه": "سكينه", "koran": "quran", "quraan": "quran", "azkar": "adhkar", "athkar": "adhkar", "roqya": "ruqyah", "ruqya": "ruqyah", "sakinah": "sakina" };
+const norm = s => (s || "").toLowerCase().replace(/['\u2019]/g, "").replace(/[ً-ٰٟـ]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, " ").trim().split(" ").map(w => SPELL[w] || w).join(" ");
 const tight = s => norm(s).replace(/\s+/g, "");
 /* Row 84 (review, Dec 27): names from the audio library come joined («عبدالباسط عبدالصمد»); shown with the space
    people write («عبد الباسط عبد الصمد»). Display only: matching and saved data keep the library's spelling. */
@@ -4382,7 +4383,7 @@ window.sakinaApp = {
 { let toolsOn = false;
   const loadTools = () => { if (toolsOn) return; toolsOn = true;
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=2c116ef8"; document.head.appendChild(l);
-    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=21b07904"; t.async = true; document.head.appendChild(t); };
+    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=c64f9562"; t.async = true; document.head.appendChild(t); };
   const onHome = !location.hash || location.hash === "#radio";
   if (!onHome) loadTools();
   else { (window.requestIdleCallback || (f => setTimeout(f, 2500)))(loadTools, { timeout: 4000 });
