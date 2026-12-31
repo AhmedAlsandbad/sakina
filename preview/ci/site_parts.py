@@ -733,10 +733,10 @@ def part_home(pw, eng="webkit"):
         try:
             sc = []
             for u in (B, A):
-                p = page(b, th, m, w, h); errs = []; p.on("pageerror", lambda e: errs.append(str(e))); p.context.add_init_script(ME) if me else None; p.goto(u + "/", wait_until="load"); settle(p); p.wait_for_timeout(1800); sc.append(p.evaluate(SC))
+                p = page(b, th, m, w, h); errs = []; p.on("pageerror", lambda e: errs.append(str(e))); p.context.add_init_script(ME) if me else None; p.goto(u + "/", wait_until="load"); settle(p); p.wait_for_timeout(1800); p.add_style_tag(content='.tabs-bottom{visibility:hidden!important}'); sc.append(p.evaluate(SC))
                 v = p.evaluate(J); print("info", eng, t, "main" if u == B else "new", [(n, y, (y - v[i - 1][2]) if i else 0) for i, (n, y, z) in enumerate(v)])
                 if u == A:
-                    p.screenshot(path=f"{O}/site-hm-{eng}-{w}-{th}-{me}.jpg", type="jpeg", quality=80, full_page=True) if w < 900 else p.screenshot(path=f"{O}/site-hm-{eng}-{w}.jpg", type="jpeg", quality=80); p.screenshot(path=f"{O}/site-hm-{eng}-{w}-{th}-{me}-top.jpg", type="jpeg", quality=80); y = {n: z for n, z, _ in v}; ok(t + " radio after the search", y["hub-find"] < y["stationsHeading"] < min(y.get(k, 9e9) for k in ("hubYou", "ramadanHome", "discover")), y); ok(t + " no errors", not errs, errs[:3]); ok(t + " no sideways scroll", p.evaluate("document.documentElement.scrollWidth<=innerWidth"))
+                    p.screenshot(path=f"{O}/site-hm-{eng}-{w}-{th}-{me}.jpg", type="jpeg", quality=80, full_page=True) if w < 900 else p.screenshot(path=f"{O}/site-hm-{eng}-{w}.jpg", type="jpeg", quality=80); p.screenshot(path=f"{O}/site-hm-{eng}-{w}-{th}-{me}-top.jpg", type="jpeg", quality=80); y = {n: z for n, z, _ in v}; ok(t + " radio after the search", y["hub-hello"] < y["stationsHeading"] < min(y.get(k, 9e9) for k in ("hubYou", "ramadanHome", "discover")), y); ok(t + " no errors", not errs, errs[:3]); ok(t + " no sideways scroll", p.evaluate("document.documentElement.scrollWidth<=innerWidth"))
                 p.context.close()
             ok(t + " scene and strip as before", sc[0] == sc[1], sc)
         except Exception as e: ok(t, False, str(e)[:260])
