@@ -1,0 +1,85 @@
+{
+ "_bad": [],
+ "393": {
+  "favEmpty": {
+   "n": 0,
+   "note": false,
+   "clear": true,
+   "names": []
+  },
+  "favSearch": {
+   "n": 1,
+   "note": true,
+   "clear": false,
+   "names": [
+    "محمد صديق المنشاوي"
+   ]
+  },
+  "back": {
+   "n": 0,
+   "note": false,
+   "clear": true,
+   "names": []
+  },
+  "cleared": {
+   "n": 18,
+   "note": false,
+   "clear": false,
+   "names": [
+    "إبراهيم الأخضر",
+    "إبراهيم الجبرين",
+    "إبراهيم الجرمي"
+   ],
+   "fav": "false"
+  },
+  "fullSearch": {
+   "n": 1,
+   "note": true,
+   "clear": false,
+   "names": [
+    "محمد عبادة"
+   ]
+  }
+ },
+ "1440": {
+  "favEmpty": {
+   "n": 0,
+   "note": false,
+   "clear": true,
+   "names": []
+  },
+  "favSearch": {
+   "n": 1,
+   "note": true,
+   "clear": false,
+   "names": [
+    "محمد صديق المنشاوي"
+   ]
+  },
+  "back": {
+   "n": 0,
+   "note": false,
+   "clear": true,
+   "names": []
+  },
+  "cleared": {
+   "n": 18,
+   "note": false,
+   "clear": false,
+   "names": [
+    "إبراهيم الأخضر",
+    "إبراهيم الجبرين",
+    "إبراهيم الجرمي"
+   ],
+   "fav": "false"
+  },
+  "fullSearch": {
+   "n": 1,
+   "note": true,
+   "clear": false,
+   "names": [
+    "محمد عبادة"
+   ]
+  }
+ }
+}

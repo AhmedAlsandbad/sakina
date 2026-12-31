@@ -1,0 +1,13 @@
+{
+ "_bad": [],
+ "saved_keys": [
+  "sakina:favorites",
+  "sakina:mushafPage",
+  "sakina:page-views"
+ ],
+ "after": [
+  "42",
+  "{\"radio\":[\"x\"]}"
+ ],
+ "badmsg": "هذا الملف ليس نسخة من سكينة."
+}
