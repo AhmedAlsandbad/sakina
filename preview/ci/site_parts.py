@@ -697,3 +697,28 @@ def part_mix(pw, eng="chromium"):
         p.click("#sleepPlay"); p.wait_for_timeout(2200); ok("it starts", ev("document.querySelector('#sleepPlay').textContent") != "تشغيل السور", ev("document.querySelector('#sleepPlay').textContent")); p.screenshot(path=f"{O}/site-mx-{eng}-sleep2.jpg", type="jpeg", quality=80); ok("no errors", not errs, errs[:3])
     except Exception as e: ok("mix", False, str(e)[:300])
     b.close()
+def part_first(pw, eng="webkit"):
+    """rows 154 to 156: what the first screen holds above the tab bar, on his phone and on small ones, and the breeze in the window"""
+    b = getattr(pw, eng).launch(); ok = _ok(eng)
+    J = "ids=>{const nav=[...document.querySelectorAll('nav,.tabs,.tabbar,.bottom-nav')].filter(e=>getComputedStyle(e).position==='fixed'&&e.offsetHeight&&e.getBoundingClientRect().bottom>innerHeight-40)[0];const o={H:innerHeight,tab:nav?Math.round(nav.getBoundingClientRect().top):null};for(const s of ids){const e=document.querySelector(s);if(e&&e.offsetParent){const r=e.getBoundingClientRect();o[s]=[Math.round(r.top),Math.round(r.bottom)]}}return o}"
+    LAST = "try{localStorage.setItem('sakina:lastItem',JSON.stringify({key:'t',kind:'file',url:'https://x.test/a.mp3',title:'سورة الكهف',sub:'محمود خليل الحصري'}));localStorage.setItem('sakina:pos:https://x.test/a.mp3','120');localStorage.setItem('sakina:dur:https://x.test/a.mp3','900')}catch(e){}"
+    SEC = {"quran": ["#v-quran>.sh", ".seg", "#ayahSearch", "#qNow", "#qOpenMushaf", "#khatmaCard", "#qGo"], "adhkar": ["#adhTitle", "#v-adhkar .seg", "#seasonCard", "#seasonCard .sc-acts", "#adhContent"], "prayer": ["#v-prayer>.sh", "#v-prayer .p-loc", "#pHero", "#pNext", "#pCount", "#pAt", "#pTimes", "#pTimes .time:nth-child(6)", "#pNote", "#pDate"], "ruqyah": ["#v-ruqyah>.sh", "#v-ruqyah .seg", "#rReps", "#rPicks"]}
+    KEY = {"quran": "#qNow", "adhkar": "#seasonCard", "prayer": "#pTimes"}
+    for w, h, th, m in ((440, 774, "light", 495), (390, 662, "light", 495), (402, 707, "dark", 1200), (375, 600, "light", 900), (1280, 900, "light", 600)):
+        for n, ids in SEC.items():
+            t = f"{n} {w}x{h}"
+            try:
+                p = page(b, th, m, w, h); errs = []; p.on("pageerror", lambda e: errs.append(str(e))); p.context.add_init_script(LAST) if n == "quran" and w in (440, 375) else None
+                p.goto(A + "/#" + n, wait_until="load"); settle(p); p.wait_for_timeout(1500); r = p.evaluate(J, ids); print("info", eng, t, r); p.screenshot(path=f"{O}/site-fs-{eng}-{n}-{w}.jpg", type="jpeg", quality=82)
+                if n in KEY and w < 900: ok(t + " fits above the tabs", r.get(KEY[n]) and r[KEY[n]][1] <= (r["tab"] or h) + 2, r.get(KEY[n]), r["tab"])
+                if n == "prayer": ok(t + " no date", "#pDate" not in r)
+                if n == "quran" and w == 440:
+                    s = p.locator("#v-quran .seg button"); s.nth(1).click()
+                    for i in range(4): p.wait_for_timeout(110); p.screenshot(path=f"{O}/site-fs-{eng}-seg-{i}.jpg", type="jpeg", quality=80, clip={"x": 0, "y": 200, "width": 440, "height": 330})
+                if n == "adhkar" and w in (440, 402):
+                    for i in range(5): p.wait_for_timeout(1000); p.screenshot(path=f"{O}/site-fs-{eng}-air-{w}-{i}.jpg", type="jpeg", quality=80, clip={"x": 0, "y": 0, "width": w, "height": 330})
+                ok(t + " no errors", not errs, errs[:3]); ok(t + " no sideways scroll", p.evaluate("document.documentElement.scrollWidth<=innerWidth")); p.context.close()
+            except Exception as e: ok(t, False, str(e)[:260])
+    for u in ("/adhkar/morning/", "/adhkar/evening/"):
+        p = page(b, "light", 600, 393, 760); p.goto(A + u, wait_until="load"); settle(p); p.wait_for_timeout(900); p.screenshot(path=f"{O}/site-fs-{eng}-pg{u.split('/')[2]}.jpg", type="jpeg", quality=80); p.context.close()
+    b.close()
