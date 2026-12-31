@@ -105,11 +105,15 @@ const todayKey = () => { const d = new Date(); let tz = null; try { tz = JSON.pa
 let toastT, toastQueued = null;
 /* HIG Wave 1: #toast is hidden behind mushaf immersion, so a toast raised
    there was lost. Queue the latest one and show it on exit instead. */
-function toast(msg) {
+/* row 86 (Dec 30): a toast can carry «تراجع»; it then stays a little longer and takes taps */
+function toast(msg, undo) {
   if (document.body.classList.contains("mr-immersive")) { toastQueued = msg; return; }
   const t = $("#toast"); if (!t) return;
-  t.textContent = msg; t.classList.add("show"); clearTimeout(toastT);
-  toastT = setTimeout(() => t.classList.remove("show"), 2400);
+  t.textContent = msg; t.classList.toggle("has-undo", !!undo);
+  if (undo) { const b = document.createElement("button"); b.type = "button"; b.className = "toast-undo"; b.textContent = "تراجع";
+    b.onclick = () => { clearTimeout(toastT); t.classList.remove("show", "has-undo"); try { undo(); } catch (e) {} }; t.append(" ", b); }
+  t.classList.add("show"); clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove("show", "has-undo"), undo ? 5000 : 2400);
 }
 new MutationObserver(() => {
   if (toastQueued && !document.body.classList.contains("mr-immersive")) {
@@ -124,10 +128,17 @@ function favoriteButton(kind, id, name) {
   const on = isFavorite(kind, id);
   return `<button class="fav-btn" data-fav-kind="${kind}" data-fav-id="${esc(id)}" aria-pressed="${on}" aria-label="${on ? "إزالة" : "إضافة"} ${esc(name)} ${on ? "من" : "إلى"} المفضلة" title="${on ? "إزالة من المفضلة" : "إضافة للمفضلة"}"><svg viewBox="0 0 24 24" width="20" height="20" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.6 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>`;
 }
-function toggleFavorite(kind, id) {
-  const items = Array.isArray(favs[kind]) ? favs[kind] : [];
-  favs[kind] = items.includes(String(id)) ? items.filter(x => x !== String(id)) : [...items, String(id)];
+function toggleFavorite(kind, id, quiet) {
+  const items = Array.isArray(favs[kind]) ? favs[kind] : [], was = items.includes(String(id));
+  favs[kind] = was ? items.filter(x => x !== String(id)) : [...items, String(id)];
   store.set("favorites", favs);
+  /* row 86: taking something out of the favourites can be undone for a few seconds */
+  if (was && !quiet) toast("اتشالت من المفضلة", () => {
+    if (!isFavorite(kind, id)) toggleFavorite(kind, id, true);
+    document.querySelectorAll(`[data-fav-kind="${kind}"][data-fav-id="${String(id).replace(/"/g, "")}"]`).forEach(b => b.setAttribute("aria-pressed", "true"));
+    try { refreshShelves(); renderRecs(); } catch (e) {}
+    document.dispatchEvent(new CustomEvent("sakina:favchange", { detail: { kind, id } }));
+  });
 }
 /* Cached JSON. A stale copy is returned at once and refreshed in the
    background for next time, so the reciters and radios lists open instantly
@@ -4177,7 +4188,7 @@ window.sakinaApp = {
 { let toolsOn = false;
   const loadTools = () => { if (toolsOn) return; toolsOn = true;
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=2c116ef8"; document.head.appendChild(l);
-    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=d3276da1"; t.async = true; document.head.appendChild(t); };
+    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=a9c12343"; t.async = true; document.head.appendChild(t); };
   const onHome = !location.hash || location.hash === "#radio";
   if (!onHome) loadTools();
   else { (window.requestIdleCallback || (f => setTimeout(f, 2500)))(loadTools, { timeout: 4000 });
