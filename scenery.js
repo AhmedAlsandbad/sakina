@@ -200,7 +200,7 @@ const Scenes = {
   },
   /* الرقية: a garden with a stream that runs the whole length of the page and turns between its parts */
   ruqyah(w, H) {
-    const W = wide(w), S = !W && PG === "home", hh = W ? 560 : S ? 424 : 520, hz = W ? 268 : S ? 150 : 250; this.arc = S ? { x0: w * .97, x1: w * .78, y: hz, h: 46 } : { x0: w * .47, x1: w * .09, y: hz - 6, h: 62 };
+    const W = wide(w), S = !W && PG === "home", hh = W ? 560 : S ? 424 : 520, hz = W ? 268 : S ? 150 : 250; this.arc = S ? { x0: w * .97, x1: w * .78, y: hz, h: 46, n: { x0: w * .88, x1: w * .82, y: hz - 34, h: 34 } } : { x0: w * .47, x1: w * .09, y: hz - 6, h: 62 };
     const far = wave(w, x => hz + 2 - 20 * Math.sin(x / w * 3 + .4), hh), mid = wave(w, x => hz + 34 - 9 * Math.sin(x / w * 5 + 2), hh), near = wave(w, x => hz + 78 + 8 * Math.sin(x / w * 4 + .6), hh);
     const bends = $$(".bend", this.host.parentNode).map(b => b.offsetTop + b.offsetHeight / 2), side = i => i % 2 ? w - 9 : 9, sw = W ? 54 : 34;
     /* the stream comes from the far hill, widens to the foreground, then follows the page */
