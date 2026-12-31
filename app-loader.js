@@ -126,7 +126,7 @@
       if (!document.querySelector('script[data-sakina-reminders]')) queueScript("/reminders.js?v=22ac6f36", "sakinaReminders");
       if (isHome && !document.querySelector('script[data-sakina-ux]')) queueScript("/ux-enhancements.js?v=15234552", "sakinaUx");
       if (document.getElementById("audio") && !document.querySelector('script[data-sakina-smart-audio]')) {
-        queueScript("/smart-audio-cache.js?v=4218a866", "sakinaSmartAudio");
+        queueScript("/smart-audio-cache.js?v=7c26d050", "sakinaSmartAudio");
       }
     }
     if ("requestIdleCallback" in window) requestIdleCallback(loadDeferred, { timeout: 3000 });

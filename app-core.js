@@ -2223,11 +2223,14 @@ function renderRecs() {
     return;
   }
   updateShelfVisibility();
-  let list = RECITERS.filter(r => (!recFavOnly || isFavorite("reciter", r.id)) && matches(q, r.name + " " + (r.aliases || ""))
-    && (recFilter === "all"
-      || (recFilter === "full" && r.moshaf.some(m => m.list.length >= 114))
-      || (recFilter === "clips" && r.moshaf.some(m => m.type === "تلاوات مختارة"))
-      || (recFilter === "pioneers" && SHELVES[1].ids.includes(r.id))));
+  /* rows 73 and 83 (Dec 30): a search looks through the whole library, whatever filter is on; the filter itself stays
+     set and comes back when the search is cleared */
+  const favOnly = recFavOnly && !q, flt = q ? "all" : recFilter, filtered = recFavOnly || recFilter !== "all";
+  let list = RECITERS.filter(r => (!favOnly || isFavorite("reciter", r.id)) && matches(q, r.name + " " + (r.aliases || ""))
+    && (flt === "all"
+      || (flt === "full" && r.moshaf.some(m => m.list.length >= 114))
+      || (flt === "clips" && r.moshaf.some(m => m.type === "تلاوات مختارة"))
+      || (flt === "pioneers" && SHELVES[1].ids.includes(r.id))));
   $("#recCount").textContent = ard(list.length) + " قارئ";
   /* shelf members live on their shelf in the default view (no visible
      duplication in the rail or the list); search and favorites still
@@ -2262,8 +2265,10 @@ function renderRecs() {
   html += groups.map(g => `<section class="rgroup">${g.k ? `<div class="letter">${esc(g.k)}</div>` : ""}<div class="rows">${g.rows.map(row).join("")}</div></section>`).join("");
   /* one search box now looks for surahs, reciters and ayahs together, so a
      reciter miss stays silent: the surah or ayah results answer instead */
-  if (q && shown.length) html = `<div class="group-h">القرّاء</div>` + html;
-  $("#recList").innerHTML = (fam.length || shown.length || combo.length) ? html : recFavOnly ? `<div class="empty">لا يوجد قراء مفضلون مطابقون.</div>` : "";
+  if (q && shown.length) html = `<div class="group-h">القرّاء</div>` + (filtered ? `<p class="rec-filter-note">بندوّر في كل القرّاء، والتصفية ترجع لما تمسح البحث.</p>` : "") + html;
+  const clearBtn = `<button type="button" class="link-btn" data-rec-clear>مسح التصفية</button>`;
+  $("#recList").innerHTML = (fam.length || shown.length || combo.length) ? html
+    : !q && filtered ? `<div class="empty">${recFavOnly ? "مفيش قرّاء في المفضلة لسه" : "مفيش قرّاء في التصفية دي"}. ${clearBtn}</div>` : "";
   $("#recMore").hidden = list.length <= recShown;
   noteSearchResults("reciters", q, fam.length + shown.length + combo.length);
 }
@@ -2275,6 +2280,11 @@ $("#recMore").onclick = () => { recShown += 60; renderRecs(); };
 $("#allRecs").onclick = () => { $("#qPick").classList.add("q-all"); $("#allRecs").setAttribute("aria-expanded", "true"); $("#allRecs").hidden = true; track("all_reciters_open", {});
   const t = $("#pioneersShelf"); if (t && !t.hidden) t.scrollIntoView({ behavior: scrollBehavior(), block: "start" }); };
 $("#recList").onclick = e => {
+  if (e.target.closest("[data-rec-clear]")) {
+    recFavOnly = false; recFilter = "all"; $("#recFavOnly").setAttribute("aria-pressed", "false");
+    $$("#recFilters .chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.recFilter === "all")));
+    recShown = 25; renderRecs(); track("reciter_filter", { filter: "cleared" }); return;
+  }
   const rr = e.target.closest("[data-rec-radio]");
   if (rr) { playRadio(RADIOS.find(x => String(x.id) === rr.dataset.recRadio)); return; }
   const cb = e.target.closest("[data-combo]");
@@ -2741,18 +2751,22 @@ async function sleepVerses(r) {
   catch (e) { if (own === "ar.alafasy") throw e; return { urls: await tryEd("ar.alafasy"), sub: "مشاري العفاسي" }; }
 }
 $("#sleepPlay").onclick = () => {
-  if (P.cur && String(P.cur.key).startsWith("sleep:")) { toggle(); return; }
   const r = RUQYAH_RECITERS.find(x => x.id === $("#sleepReader").value); if (!r) return;
-  const q = SLEEP_SURAS.map(([n, title]) => ({kind:"file", key:"sleep:"+n, title, sub:r.name, eyebrow:"ورد ما قبل النوم", url:r.base + String(n).padStart(3,"0") + ".mp3"}));
+  /* row 76 (Dec 30): a paused wird resumes only when it is the reciter now chosen, and resuming applies the timer now
+     chosen; another reciter starts the wird again in that voice */
+  if (P.cur && String(P.cur.key).startsWith("sleep:") && P.cur.wr === r.id) { const resume = !P.want; toggle(); if (resume) setSleep(+$("#sleepTimer").value); return; }
+  const q = SLEEP_SURAS.map(([n, title]) => ({kind:"file", key:"sleep:"+n, title, sub:r.name, wr:r.id, eyebrow:"ورد ما قبل النوم", url:r.base + String(n).padStart(3,"0") + ".mp3"}));
   play(q[0], q, 0); const mins = +$("#sleepTimer").value; setSleep(mins);
   track("sleep_routine_start", { reciter: r.name, timer: mins });
   sleepVerses(r).then(({ urls, sub }) => {
     if (P.queue !== q) return;
-    const verses = urls.map((url, i) => ({kind:"file", key:"sleep:2:" + (285 + i), title: i ? "سورة البقرة · الآية ٢٨٦" : "سورة البقرة · الآية ٢٨٥", sub, eyebrow:"ورد ما قبل النوم", url}));
+    const verses = urls.map((url, i) => ({kind:"file", key:"sleep:2:" + (285 + i), title: i ? "سورة البقرة · الآية ٢٨٦" : "سورة البقرة · الآية ٢٨٥", sub, wr:r.id, eyebrow:"ورد ما قبل النوم", url}));
     q.splice(1, 0, ...verses);
     if (P.qi > 0) P.qi += verses.length;
   }).catch(() => {});
 };
+/* row 76: a timer chosen while the wird plays applies at once */
+$("#sleepTimer").addEventListener("change", () => { if (P.cur && String(P.cur.key).startsWith("sleep:") && P.want) setSleep(+$("#sleepTimer").value); });
 $("#adhReset").onclick = () => { store.del(adhKey()); renderAdhkar(); toast("تم تصفير العدّاد"); };
 
 $("#dockToggle").onclick = () => { const compact = $("#dock").classList.toggle("compact"); $("#dockToggle").setAttribute("aria-expanded", String(!compact)); $("#dockToggle").setAttribute("aria-label", compact ? "إظهار المشغل" : "تصغير المشغل"); };
@@ -4166,20 +4180,20 @@ window.sakinaApp = {
 { let toolsOn = false;
   const loadTools = () => { if (toolsOn) return; toolsOn = true;
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/sakina-tools.css?v=2c116ef8"; document.head.appendChild(l);
-    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=9aba028c"; t.async = true; document.head.appendChild(t); };
+    const t = document.createElement("script"); t.src = "/sakina-tools.js?v=d3276da1"; t.async = true; document.head.appendChild(t); };
   const onHome = !location.hash || location.hash === "#radio";
   if (!onHome) loadTools();
   else { (window.requestIdleCallback || (f => setTimeout(f, 2500)))(loadTools, { timeout: 4000 });
     addEventListener("hashchange", loadTools, { once: true });
     ["pointerdown", "keydown"].forEach(ev => addEventListener(ev, loadTools, { once: true, passive: true })); } }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=e2369073"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=7305bcc8"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=b19b0995"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */
 { const m = document.createElement("script"); m.src = "/home-polish.js?v=99a39de1"; m.async = true; document.head.appendChild(m); }
 /* Seasons: Rajab/Sha'ban/Ramadan card in the adhkar tab, home ring, Ramadan theme (season.js). */
-{ const s = document.createElement("script"); s.src = "/season.js?v=a6ac38d7"; s.async = true; document.head.appendChild(s); }
+{ const s = document.createElement("script"); s.src = "/season.js?v=18f25652"; s.async = true; document.head.appendChild(s); }
 
 /* boot */
 /* Don't force "#radio" into a clean URL: radio is the default view, so a
