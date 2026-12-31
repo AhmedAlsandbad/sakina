@@ -1286,6 +1286,16 @@ def with_reciter_photos(markup: str, path: str) -> str:
                     + image + '</span><b>' + name + '</b>')
         return re.sub(r'(<a class="card(?: directory-card)?" href="/(?:en/)?reciters/([a-z0-9-]+)/">)<b>([^<]+)</b>',
                       portrait, markup)
+    detail = re.fullmatch(r"(?:en/)?reciters/([a-z0-9-]+)/[a-z0-9-]+", path)
+    if detail and (photos / (detail[1] + ".webp")).is_file():
+        # Link back to the exact reciter, using the same approved portrait on both locales.
+        lang = "/en/" if path.startswith("en/") else "/"
+        slug = detail[1]
+        target = f'href="{lang}reciters/{slug}/">'
+        portrait = (f'<img src="/reciters/photos/{slug}.webp" width="44" height="44" alt="" '
+                    'style="vertical-align:middle;object-fit:cover;border-radius:50%;margin-inline-end:6px" '
+                    'decoding="async" onerror="this.remove()">')
+        return markup.replace(target, target + portrait, 1)
     hub = RECITER_HUB_RE.fullmatch(path)
     if hub and (photos / (hub[2] + ".webp")).is_file():
         # The adjacent heading already supplies the full reciter name.

@@ -2637,12 +2637,20 @@ audio.addEventListener("playing", rProgress);
 $("#rPlay").onclick = () => {
   /* Second tap pauses/resumes the running ruqyah queue; it used to rebuild
      and restart from Al-Fatiha, losing the listener's place. */
-  if (P.cur && P.cur.ctx) { toggle(); return; }
+  if (P.cur && P.cur.ctx && P.cur.sub === rRec.name) { toggle(); return; }
   const { q, loop } = buildRuqyah(); track("ruqyah_start", { reciter: rRec.name, repeat: $("#rTimes").value, items: q.length }); play(q[0], q, 0, { loop, onEnd: () => { $("#rProg").hidden = false; $("#rProg").textContent = "انتهت الرقية، تقبّل الله"; rLine(); } });
 };
 $("#rTracks").onclick = e => { const b = e.target.closest("[data-r]"); if (!b) return; const s = RUQYAH_SURAS[+b.dataset.r];
-  if (P.cur && P.cur.key === "r:" + s.n && !P.cur.ctx) { toggle(); return; } play(rItem(s)); };
-$("#rRec").onchange = e => { rRec = RUQYAH_RECITERS.find(r => r.id === e.target.value); track("ruqyah_reciter_select", { reciter: rRec.name }); store.set("rRec", rRec.id); renderRTracks(); rLine(); };
+  if (P.cur && P.cur.key === "r:" + s.n && P.cur.sub === rRec.name && !P.cur.ctx) { toggle(); return; } play(rItem(s)); };
+$("#rRec").onchange = e => { rRec = RUQYAH_RECITERS.find(r => r.id === e.target.value); track("ruqyah_reciter_select", { reciter: rRec.name }); store.set("rRec", rRec.id);
+  if (P.cur && P.cur.ctx && P.cur.sub !== rRec.name) {
+    const running = !audio.paused;
+    const { q, loop } = buildRuqyah();
+    const i = q.findIndex(x => x.key === P.cur.key && x.ctx.round === P.cur.ctx.round && x.ctx.k === P.cur.ctx.k);
+    if (running) play(q[Math.max(0, i)], q, Math.max(0, i), { loop, onEnd: P.onEnd });
+    else $("#rProg").hidden = true;
+  }
+  renderRTracks(); rLine(); };
 $("#rTimes").onchange = e => { store.set("rTimes", +e.target.value); rLine(); };
 $("#rTriple").onchange = e => { store.set("rTriple", e.target.checked); renderRTracks(); };
 $("#rBaqara").onchange = e => { store.set("rBaqara", e.target.checked); renderRTracks(); };
