@@ -910,13 +910,13 @@ def part_guide(pw, eng="webkit"):
         t = f"guide {u} {w} {th}"; n = f"{O}/site-gd-{eng}-{u.strip('/') or 'ar'}-{w}-{th}"
         try:
             p = page(b, th, m, w, h); p.goto(A + u, wait_until="load"); settle(p); base = p.evaluate(SC); p.context.close()
-            p = page(b, th, m, w, h); errs = []; p.on("pageerror", lambda e: errs.append(str(e))); p.context.add_init_script(NEW); p.goto(A + u, wait_until="load")
+            ios = w == 440 and th == "dark"; p = page(b, th, m, w, h, **({"user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1"} if ios else {})); errs = []; p.on("pageerror", lambda e: errs.append(str(e))); p.context.add_init_script(NEW); p.goto(A + u, wait_until="load")
             p.wait_for_selector(".gd.in", timeout=20000); p.wait_for_timeout(1500); ok(t + " scene as it was", p.evaluate(SC) == base, [base, p.evaluate(SC)])
             for k in range(4):
                 g = p.evaluate(G); print("info", eng, t, k + 1, g); ok(f"{t} step {k+1} shown", g is not None)
                 if g: ok(f"{t} step {k+1} clear", g["over"] == 0 and g["ring"][1] >= -8 and g["ring"][3] <= g["vh"] + 8 and g["card"][1] > 60 and g["wide"] <= 0, g)
-                p.screenshot(path=f"{n}-{k+1}.jpg", type="jpeg", quality=82); p.click(".gd-go"); p.wait_for_timeout(1500)
-            ok(t + " ends", p.evaluate("!document.querySelector('.gd,.gd-r')")); ok(t + " no errors", not errs, errs[:3])
+                p.screenshot(path=f"{n}-{k+1}.jpg", type="jpeg", quality=82); p.click(".gd-x" if ios and k == 3 else ".gd-go"); p.wait_for_timeout(1500)
+            ok(t + " ends", p.evaluate("!document.querySelector('.gd,.gd-r')")); ok(t + " no errors", not errs, errs[:3]); ios and ok(t + " add to the screen opens", p.evaluate("!!document.querySelector('.sakina-pwa-sheet')"))
             if w == 440 and th == "light": p.reload(wait_until="load"); p.wait_for_timeout(9000); ok(t + " once only", p.evaluate("!document.querySelector('.gd')")); p.goto(A + u + "?guide=1", wait_until="load"); p.wait_for_timeout(9000); ok(t + " opens again by link", p.evaluate("!!document.querySelector('.gd.in')")); p.evaluate("document.querySelector('.hub-search').click()"); p.wait_for_timeout(1200); ok(t + " search ends it", p.evaluate("!document.querySelector('.gd.in')"))
             p.context.close()
         except Exception as e: ok(t + " run", False, str(e)[:300])
