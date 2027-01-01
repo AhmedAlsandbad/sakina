@@ -3,7 +3,8 @@
   "source": "OpenDua dataset v0.0.5 (https://opendua.org), by Ihsan Labs at the Human Development Fund. Based on Hisn al-Muslim by Sa'id ibn Ali ibn Wahf al-Qahtani. OpenDua editorial text and dataset structure are licensed CC BY 4.0. OpenDua makes no ownership claim over the underlying religious texts.",
   "method": "Each English translation/transliteration matched to the Arabic text already on Sakina by normalized-text similarity >=0.80, or manually verified as the same Hisn al-Muslim chapter entry (istikhara, food, dreams). Unmatched fragments carry no translation rather than a guessed one. Quranic surahs 112-114 use Pickthall via Tanzil, as on the surah pages.",
   "fetched": "2026-12-17",
-  "expansion_2026_12_20": "English for the 12 new Hisn categories from OpenDua catalogue v0.0.5 (https://opendua.org/v0.0.5/catalogue.json, fetched 2026-12-20), matched by chapter+order; translation joins narration/instruction text with dua translations in step order; transliteration only for pure-recitation entries. dua-for-deceased text 6 has no OpenDua entry and carries no translation. Quranic categories use Pickthall verbatim from this repo, no transliteration."
+  "expansion_2026_12_20": "English for the 12 new Hisn categories from OpenDua catalogue v0.0.5 (https://opendua.org/v0.0.5/catalogue.json, fetched 2026-12-20), matched by chapter+order; translation joins narration/instruction text with dua translations in step order; transliteration only for pure-recitation entries. dua-for-deceased text 6 has no OpenDua entry and carries no translation. Quranic categories use Pickthall verbatim from this repo, no transliteration.",
+  "expansion_2026_12_31": "29 Hisn categories shown Dec 31 carry empty entries (no English translation yet); none guessed."
  },
  "categories": {
   "waking-up": [
@@ -1074,6 +1075,155 @@
     "title_en": "Dua of Surrender: Lift the Burden of Overthinking",
     "translation": "O Allah, I disown my own might and power and take refuge in Your might and power. O Allah, help me and do not help against me, grant me victory and do not grant victory against me, guide me and make guidance easy for me. O Allah, show me the truth as truth and grant me to follow it, and show me falsehood as falsehood and grant me to avoid it. O Allah, Guardian of my blessings and my refuge in my distress, make what I fear and dread coolness and peace upon me, as You made the fire coolness and peace upon Ibrahim. My Lord, inspire me to thank You for Your favour which You bestowed on me and on my parents, and to do righteous deeds that please You, and set right for me my offspring; I turn to You in repentance and I am of the Muslims. O Allah, lift from me the burden of overthinking and planning, and manage my affair for me, for I do not manage well."
    }
+  ],
+  "dua-in-ruku": [
+   {},
+   {},
+   {},
+   {},
+   {}
+  ],
+  "between-two-sujud": [
+   {},
+   {}
+  ],
+  "sujud-tilawa": [
+   {},
+   {}
+  ],
+  "tashahhud": [
+   {},
+   {},
+   {}
+  ],
+  "night-fear": [
+   {},
+   {}
+  ],
+  "fear-of-enemy": [
+   {},
+   {},
+   {},
+   {}
+  ],
+  "waswasa": [
+   {},
+   {},
+   {},
+   {},
+   {},
+   {}
+  ],
+  "after-sin": [
+   {}
+  ],
+  "sick-and-dying": [
+   {},
+   {},
+   {}
+  ],
+  "burial": [
+   {},
+   {}
+  ],
+  "clear-weather": [
+   {}
+  ],
+  "first-fruits": [
+   {}
+  ],
+  "fasting-manners": [
+   {},
+   {}
+  ],
+  "before-intimacy": [
+   {}
+  ],
+  "seeing-afflicted": [
+   {}
+  ],
+  "thanking-people": [
+   {},
+   {},
+   {},
+   {},
+   {}
+  ],
+  "greetings": [
+   {},
+   {},
+   {},
+   {},
+   {}
+  ],
+  "praise-and-insult": [
+   {},
+   {},
+   {}
+  ],
+  "dajjal": [
+   {},
+   {}
+  ],
+  "evil-eye": [
+   {}
+  ],
+  "travel-more": [
+   {},
+   {},
+   {},
+   {},
+   {},
+   {}
+  ],
+  "good-news": [
+   {},
+   {},
+   {}
+  ],
+  "hajj-takbir": [
+   {},
+   {}
+  ],
+  "slaughter": [
+   {}
+  ],
+  "prophet-tasbih": [
+   {}
+  ],
+  "after-prayer-more": [
+   {},
+   {},
+   {}
+  ],
+  "morning-more": [
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {}
+  ],
+  "evening-more": [
+   {},
+   {},
+   {},
+   {},
+   {},
+   {}
+  ],
+  "sleep-more": [
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {}
   ]
  }
 }

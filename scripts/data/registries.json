@@ -3472,6 +3472,122 @@
   {
    "slug": "dua-surrender-overthinking",
    "name": "دعاء التفويض ورفع حمل التفكير"
+  },
+  {
+   "slug": "dua-in-ruku",
+   "name": "دعاء الركوع والرفع منه"
+  },
+  {
+   "slug": "between-two-sujud",
+   "name": "دعاء الجلسة بين السجدتين"
+  },
+  {
+   "slug": "sujud-tilawa",
+   "name": "دعاء سجود التلاوة"
+  },
+  {
+   "slug": "tashahhud",
+   "name": "التشهد والصلاة على النبي ﷺ بعده"
+  },
+  {
+   "slug": "night-fear",
+   "name": "أدعية التقلّب ليلًا والفزع"
+  },
+  {
+   "slug": "fear-of-enemy",
+   "name": "أدعية لقاء العدو ومن خاف قومًا"
+  },
+  {
+   "slug": "waswasa",
+   "name": "أدعية الشك في الإيمان وطرد الشيطان"
+  },
+  {
+   "slug": "after-sin",
+   "name": "ما يقول ويفعل من أذنب ذنبًا"
+  },
+  {
+   "slug": "sick-and-dying",
+   "name": "فضل عيادة المريض ودعاء المريض"
+  },
+  {
+   "slug": "burial",
+   "name": "أدعية دفن الميت"
+  },
+  {
+   "slug": "clear-weather",
+   "name": "دعاء الاستصحاء"
+  },
+  {
+   "slug": "first-fruits",
+   "name": "الدعاء عند رؤية باكورة الثمر"
+  },
+  {
+   "slug": "fasting-manners",
+   "name": "ما يقول الصائم إذا حضر الطعام أو سابّه أحد"
+  },
+  {
+   "slug": "before-intimacy",
+   "name": "الدعاء قبل إتيان الزوجة"
+  },
+  {
+   "slug": "seeing-afflicted",
+   "name": "دعاء من رأى مبتلى"
+  },
+  {
+   "slug": "thanking-people",
+   "name": "الدعاء لمن أحسن إليك"
+  },
+  {
+   "slug": "greetings",
+   "name": "إفشاء السلام والرد على غير المسلم"
+  },
+  {
+   "slug": "praise-and-insult",
+   "name": "ما يقال عند المدح والتزكية ولمن سببته"
+  },
+  {
+   "slug": "dajjal",
+   "name": "ما يعصم الله به من الدجال"
+  },
+  {
+   "slug": "evil-eye",
+   "name": "دعاء من خشي أن يصيب شيئًا بعينه"
+  },
+  {
+   "slug": "travel-more",
+   "name": "أدعية الوداع والنزول ودخول البلدة في السفر"
+  },
+  {
+   "slug": "good-news",
+   "name": "ما يقول عند الأمر السار والتعجب"
+  },
+  {
+   "slug": "hajj-takbir",
+   "name": "التكبير عند الحجر الأسود ورمي الجمار"
+  },
+  {
+   "slug": "slaughter",
+   "name": "ما يقول عند الذبح"
+  },
+  {
+   "slug": "prophet-tasbih",
+   "name": "كيف كان النبي ﷺ يسبّح"
+  },
+  {
+   "slug": "after-prayer-more",
+   "name": "بقية الأذكار بعد السلام من الصلاة"
+  },
+  {
+   "slug": "morning-more",
+   "name": "بقية أذكار الصباح من حصن المسلم"
+  },
+  {
+   "slug": "evening-more",
+   "name": "بقية أذكار المساء من حصن المسلم"
+  },
+  {
+   "slug": "sleep-more",
+   "name": "بقية أذكار النوم من حصن المسلم"
   }
  ],
  "radio": [

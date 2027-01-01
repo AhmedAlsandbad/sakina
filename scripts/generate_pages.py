@@ -176,7 +176,8 @@ def load_content() -> dict:
     return {
         "surahs": {s["number"]: s for s in quran["surahs"]},
         "fadl": {e["slug"]: e for e in fadl["entries"]},
-        "adhkar": {c["slug"]: c for c in adhkar["categories"]},
+        # texts marked held stay out of every page until a scholar confirms them (Dec 31)
+        "adhkar": {c["slug"]: dict(c, texts=[t for t in c["texts"] if not t.get("held")]) for c in adhkar["categories"]},
         "surahs_reg": json.loads((DATA / "registries.json").read_text(encoding="utf-8"))["surahs"],
     }
 
@@ -268,8 +269,12 @@ def render_adhkar_texts(content: dict, slug: str) -> str:
                       f'<a href="{href}">سورة {esc(sr["name"])} • الآية {ar_num(n)}</a>')
         out.append(
             f'<section class="box" id="dhikr-{i}"><h2>{h2}</h2>' + (f'<p class="count">{count}</p>' if count else '') +
-            f'<p class="dhikr">{esc(t["text_ar"])}</p>'
-            f'<p class="muted">المصدر: {esc(t["reference_ar"].translate(AR_DIGITS))}</p></section>')
+            f'<p class="dhikr">{esc(t["text_ar"])}</p>' + (
+                # Row 149 (Dec 30/31): the reference sits behind a small «من حصن المسلم» tap, not a full line
+                f'<details class="dhikr-src"><summary>من حصن المسلم</summary><p class="muted">المصدر: '
+                f'{esc(t["reference_ar"].translate(AR_DIGITS))}</p></details></section>'
+                if cat.get("source_fold") else
+                f'<p class="muted">المصدر: {esc(t["reference_ar"].translate(AR_DIGITS))}</p></section>'))
     if cat.get("source_kind") == "quran":
         out.append(
             '<p class="muted">الآيات كاملة بالنص العثماني برواية حفص عن عاصم، مصدرها '
@@ -486,6 +491,76 @@ def add_related_reciters(main_html: str, path: str, en: bool) -> str:
         block = ('<section class="box related-reciters"><h2>قرّاء آخرون قد يعجبونك</h2>'
                  f'<div class="links">{links}</div>'
                  '<p><a href="/reciters/">كل قرّاء القرآن الكريم</a></p></section>')
+    at = main_html.rfind("</article>")
+    return main_html[:at] + block + main_html[at:] if at >= 0 else main_html + block
+
+
+# Phase 2 (Dec 31 audit): quotable answers + cross-cluster internal links +
+# English spelling variants in BODY copy only. No title/description changes
+# (measured until Jan 19 verdict). Ruqyah copy reuses existing sourced
+# content, makes no medical promises.
+SURAH_VARIANTS = {
+ "ya-sin": ("Yaseen", "Yasin", "Ya Sin"), "al-baqarah": ("Al-Baqara", "Baqarah"),
+ "al-mulk": ("Tabarak", "Al-Mulk"), "al-waqiah": ("Al-Waqi'ah", "Waqiah"),
+ "al-kahf": ("Al-Kahf", "Kahf"), "ar-rahman": ("Ar-Rahman", "Rahman"),
+ "al-fatihah": ("Al-Fatiha", "Fatihah"), "al-ikhlas": ("Al-Ikhlas", "Ikhlas"),
+}
+def add_phase2(main_html: str, path: str, en: bool) -> str:
+    if 'class="box phase2"' in main_html:
+        return main_html
+    path = path.strip("/")
+    block = ""
+    m = re.fullmatch(r"(en/)?surahs/([a-z0-9-]+)", path)
+    if m and m.group(2) in SURAH_VARIANTS:
+        slug = m.group(2); vars_ = ", ".join(SURAH_VARIANTS[slug])
+        if en:
+            block = ('<section class="box phase2"><h2>Read and listen</h2>'
+              f'<p>This surah is also searched as {vars_}. You can read the full Arabic text with '
+              'diacritics and English translation on this page, listen to it recited by the reciters '
+              'linked above, or open it in the <a href="/en/mushaf/">Madina mushaf</a>. '
+              'Continue with <a href="/en/adhkar/morning/">morning adhkar</a>, '
+              '<a href="/en/ruqyah/">ruqyah</a> and <a href="/en/prayer-times/">prayer times</a> — '
+              'free, with no ads and no account.</p></section>')
+        else:
+            block = ('<section class="box phase2"><h2>اقرأ واستمع</h2>'
+              '<p>نص السورة كاملًا بالتشكيل في هذه الصفحة، واستماعها بأصوات القرّاء في الروابط أعلاه، '
+              'أو افتحها في <a href="/mushaf/">المصحف المدني</a>. وأكمل يومك مع '
+              '<a href="/adhkar/morning/">أذكار الصباح</a> و<a href="/ruqyah/">الرقية الشرعية</a> '
+              'و<a href="/prayer-times/">مواقيت الصلاة</a> — مجانًا من غير إعلانات ومن غير حساب.</p></section>')
+    elif path in ("ruqyah", "en/ruqyah"):
+        if en:
+            block = ('<section class="box phase2"><h2>What is ruqyah?</h2>'
+              '<p>Ruqyah is reciting verses of the Quran and authentic supplications over oneself or '
+              'another person, seeking Allah\'s protection and healing. On Sakina Quran you can read '
+              'the ruqyah verses written in full above and listen to them with your choice of reciter '
+              'and repetition, or hear the <a href="/en/radio/ruqyah/">live ruqyah radio</a>. '
+              'See also <a href="/en/adhkar/morning/">morning adhkar</a>, '
+              '<a href="/en/adhkar/evening/">evening adhkar</a> and '
+              '<a href="/en/ayat-al-sakina/">the verses of Sakina (tranquility)</a>. '
+              'Ruqyah does not replace medical care when it is needed.</p></section>')
+        else:
+            block = ('<section class="box phase2"><h2>ما الرقية الشرعية؟</h2>'
+              '<p>الرقية الشرعية هي قراءة آيات من القرآن الكريم وأدعية مأثورة على النفس أو على الغير '
+              'طلبًا لحفظ الله وشفائه. في سكينة قرآن تقرأ آيات الرقية مكتوبة كاملة أعلاه وتستمع إليها '
+              'باختيار القارئ وعدد مرات التكرار، أو تسمع <a href="/radio/ruqyah/">إذاعة الرقية الشرعية '
+              'بث مباشر</a>. وانظر أيضًا <a href="/adhkar/morning/">أذكار الصباح</a> و'
+              '<a href="/adhkar/evening/">أذكار المساء</a> و<a href="/ayat-al-sakina/">آيات السكينة</a>. '
+              'والرقية لا تغني عن العلاج الطبي عند الحاجة إليه.</p></section>')
+    elif re.fullmatch(r"(en/)?adhkar/[a-z0-9-]+", path):
+        if en:
+            block = ('<section class="box phase2"><h2>Complete your day</h2><p>'
+              '<a href="/en/tasbih/">Digital tasbih counter</a> · '
+              '<a href="/en/prayer-times/">Prayer times and qibla</a> · '
+              '<a href="/en/ruqyah/">Ruqyah written and audio</a> · '
+              '<a href="/en/surahs/al-kahf/">Surah Al-Kahf</a></p></section>')
+        else:
+            block = ('<section class="box phase2"><h2>أكمل يومك</h2><p>'
+              '<a href="/tasbih/">سبحة إلكترونية بعدّاد</a> · '
+              '<a href="/prayer-times/">مواقيت الصلاة والقبلة</a> · '
+              '<a href="/ruqyah/">الرقية الشرعية مكتوبة ومسموعة</a> · '
+              '<a href="/surahs/al-kahf/">سورة الكهف</a></p></section>')
+    if not block:
+        return main_html
     at = main_html.rfind("</article>")
     return main_html[:at] + block + main_html[at:] if at >= 0 else main_html + block
 
@@ -943,6 +1018,13 @@ def slim_reciter_surah(main_html: str, page: dict, en: bool) -> str:
     # Audit Dec 25 (H1): pages for one surah by different reciters shared most of their text. Each
     # one now carries what is true of this reciter only: the sourced bio from the reciter's own page
     # (Wikipedia, CC BY-SA, with its credit line) and where this recording is hosted. Nothing generated.
+    if en:
+        rslug = page["path"].split("/")[2]
+        bios_en = json.loads((DATA / "reciter-bios-en.json").read_text(encoding="utf-8"))
+        if rslug in bios_en and 'class="box rec-about"' not in main_html:
+            name_en, bio_en = bios_en[rslug]
+            about = (f'<section class="box rec-about"><h2>About {esc(name_en)}</h2><p>{esc(bio_en)}</p></section>')
+            main_html = re.sub(r'(<section class="box" data-related=)', about + r'\1', main_html, count=1)
     if not en:
         rslug = page["path"].split("/")[1]
         bio = reciter_bio_ar(rslug)
@@ -1214,6 +1296,16 @@ def with_reciter_photos(markup: str, path: str) -> str:
                     + image + '</span><b>' + name + '</b>')
         return re.sub(r'(<a class="card(?: directory-card)?" href="/(?:en/)?reciters/([a-z0-9-]+)/">)<b>([^<]+)</b>',
                       portrait, markup)
+    detail = re.fullmatch(r"(?:en/)?reciters/([a-z0-9-]+)/[a-z0-9-]+", path)
+    if detail and (photos / (detail[1] + ".webp")).is_file():
+        # Link back to the exact reciter, using the same approved portrait on both locales.
+        lang = "/en/" if path.startswith("en/") else "/"
+        slug = detail[1]
+        target = f'href="{lang}reciters/{slug}/">'
+        portrait = (f'<img src="/reciters/photos/{slug}.webp" width="44" height="44" alt="" '
+                    'style="vertical-align:middle;object-fit:cover;border-radius:50%;margin-inline-end:6px" '
+                    'decoding="async" onerror="this.remove()">')
+        return markup.replace(target, target + portrait, 1)
     hub = RECITER_HUB_RE.fullmatch(path)
     if hub and (photos / (hub[2] + ".webp")).is_file():
         # The adjacent heading already supplies the full reciter name.
@@ -1370,6 +1462,7 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
         main_html = add_quran_find(main_html, page["path"], en)
         main_html = fix_reciter_count(main_html, en)
         main_html = add_related_reciters(main_html, page["path"], en)
+        main_html = add_phase2(main_html, page["path"], en)
         main_html = add_quiz_link(main_html, page["path"], en)
         main_html = add_surah_opening(main_html, page, en, _content())
         icon = (f'<button type="button" class="seo-share-ic" data-share aria-label="{"Share this page" if en else "مشاركة الصفحة"}">{SHARE_ICON}</button>')
@@ -1457,7 +1550,8 @@ def stamp_lastmod(data: dict, en: list, outputs: dict, write: bool) -> None:
 
 def render_sitemap(data: dict, en: list[dict] = ()) -> str:
     entries = [(data["home_sitemap"], SITE + "/")]
-    entries += [(p["sitemap"], SITE + "/" + p["path"] + "/") for p in list(data["pages"]) + list(en)]
+    # Pages held for a scholar's review (row 148) stay out until they are released.
+    entries += [(p["sitemap"], SITE + "/" + p["path"] + "/") for p in list(data["pages"]) + list(en) if not p.get("held")]
     # Arabic and English twins list each other (and x-default = Arabic), the
     # same pairs as the hreflang links in each page's head.
     pairs = {}
@@ -1615,6 +1709,13 @@ def validate(data: dict, registries: dict) -> list[str]:
     for a in registries["adhkar"]:
         if f"adhkar/{a['slug']}" not in pages:
             errors.append(f"adhkar {a['slug']}: page missing")
+    held = {a["slug"] for a in registries["adhkar"]}
+    for p in data["pages"]:
+        if p.get("held"):
+            if "noindex" not in p["robots"]:
+                errors.append(f"{p['path']}: held for review but indexable")
+            if p["path"].removeprefix("adhkar/") in held:
+                errors.append(f"{p['path']}: held for review but listed in the adhkar registry")
     for c in registries["prayer_cities"]:
         if f"prayer-times/{c['slug']}" not in pages:
             errors.append(f"prayer {c['slug']}: page missing")

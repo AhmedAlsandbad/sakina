@@ -25,7 +25,7 @@ KEYWORDS = {
 out = []
 for d in sorted((ROOT / "adhkar").iterdir()):
     f = d / "index.html"
-    if d.is_dir() and f.exists():
+    if d.is_dir() and f.exists() and 'name="robots" content="noindex' not in f.read_text(encoding="utf-8"):
         t = re.sub(r"\s*(مكتوبة كاملة|مكتوبة|كاملة)\s*$", "", h1(f)).split(":")[0].strip()
         if t: out.append({"t": t, "u": "/adhkar/%s/" % d.name, "k": "ذكر", "w": KEYWORDS.get(d.name, "")})
 for d in sorted((ROOT / "prayer-times").iterdir()):
