@@ -921,3 +921,26 @@ def part_guide(pw, eng="webkit"):
             p.context.close()
         except Exception as e: ok(t + " run", False, str(e)[:300])
     b.close()
+
+def part_type(pw, eng="chromium"):
+    """row 172: every text below 13px, every face in use, and which font really draws the Arabic digits"""
+    b = pw.chromium.launch(); ok = _ok("chromium"); import collections
+    J = """()=>{const out=[],seen=new Set();const P=e=>{const n=e.id?'#'+e.id:e.tagName.toLowerCase()+(typeof e.className==='string'&&e.className?'.'+e.className.trim().split(/\\s+/).slice(0,2).join('.'):'');return n};
+      let k=0;document.querySelectorAll('body *').forEach(e=>{if(e.closest('svg,script,style,noscript,.sr-only,#readingVerses,.mushaf-art'))return;const t=[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim();if(!t)return;const r=e.getBoundingClientRect(),c=getComputedStyle(e);if(r.width<2||r.height<2||c.visibility==='hidden'||c.display==='none')return;
+      const key=(e.parentElement?P(e.parentElement)+'>':'')+P(e),s=parseFloat(c.fontSize),f=c.fontFamily.split(',')[0].replace(/["']/g,''),d=/[\\u0660-\\u0669]/.test(t),q=key+'|'+s+'|'+f+'|'+d;if(seen.has(q))return;seen.add(q);if(d)e.setAttribute('data-tq',++k);out.push([key,s,f,c.fontWeight,d?k:0,t.slice(0,26),c.fontVariantNumeric])});return out}"""
+    small, faces, digits = collections.defaultdict(set), collections.Counter(), collections.defaultdict(set)
+    for u in ("/", "/?period=morning#adhkar", "/#quran", "/?quran=read#quran", "/#ruqyah", "/#prayer", "/reciters/", "/reciters/mishary-rashid-alafasy/", "/surahs/", "/surahs/al-kahf/", "/tasbih/", "/ramadan/", "/weekly-wird/", "/memorization-quiz/", "/progress/", "/prayer-times/cairo/", "/adhkar/", "/adhkar/morning/", "/radio/", "/about/", "/en/", "/en/prayer-times/"):
+        try:
+            p = page(b, "light", 600, 440, 900); p.goto(A + u, wait_until="load"); settle(p); rows = p.evaluate(J); cdp = p.context.new_cdp_session(p); cdp.send("DOM.enable"); cdp.send("CSS.enable"); root = cdp.send("DOM.getDocument", {"depth": 0})["root"]["nodeId"]
+            for key, s, f, w, k, t, vn in rows:
+                faces[f] += 1
+                if s < 12.95: small[(key, s)].add(u)
+                if k:
+                    n = cdp.send("DOM.querySelector", {"nodeId": root, "selector": f'[data-tq="{k}"]'})["nodeId"]; fs = [(x["familyName"], x["glyphCount"]) for x in cdp.send("CSS.getPlatformFontsForNode", {"nodeId": n})["fonts"]]
+                    digits[(f, w, " + ".join(sorted(x[0] for x in fs)))].add(f"{u} {key} [{t}] {s}")
+            p.context.close()
+        except Exception as e: ok("type " + u, False, str(e)[:300])
+    print("info faces", dict(faces))
+    for (k, s), us in sorted(small.items(), key=lambda x: -len(x[1])): print("small", s, k, len(us), sorted(us)[0])
+    for k, v in sorted(digits.items(), key=lambda x: -len(x[1])): print("digits", k, len(v)); [print("   ", x) for x in sorted(v)[:14]]
+    b.close()
