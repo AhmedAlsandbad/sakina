@@ -4420,14 +4420,13 @@ html body #v-radio .friday-card::before{content:none!important}
 html body .friday-card .friday-head{position:relative;display:flex;align-items:center;min-height:136px;margin:0 -20px 12px!important;padding:12px 20px 28px!important;background:linear-gradient(165deg,var(--a),var(--b));border:0!important}
 html body .friday-card .friday-head>div{position:relative;max-width:62%}
 html body .friday-card .friday-mark{display:none!important}
-html body .friday-card .friday-head .fsn-ring{color:#fff6df!important;background:rgba(255,240,210,.16)!important}
+html body .friday-card .friday-head .fsn-ring{font-size:var(--ts-cap)!important;color:#fff6df!important;background:rgba(255,240,210,.16)!important}
 html body .friday-card .friday-head .fsn-ring .t{stroke:rgba(255,240,210,.3)!important}
 html body .friday-card .friday-head .fsn-ring .v{stroke:var(--c)!important}
-html[lang="en"] body .friday-card .friday-head h2{font-family:var(--f-body)!important;font-weight:600!important}
+html[lang="en"] body .friday-card #fridayTitle{font-family:var(--f-body)!important;font-weight:600!important}
 html body .friday-card .friday-actions a{text-decoration:none}
 @media(max-width:379px){html body .dc :is(.dc-t,#sadaqaTitle){font-size:var(--ts-h2)!important}
-.friday-head .dc-art{opacity:.5}
-.friday-head .dc-art .dg0{opacity:1}
+.friday-head .dc-art :is(.d1,.d3,.df,.dl){opacity:.4}
 .friday-head .dc-wave{display:none}
 html body #v-adhkar #adhList .dh-share>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 html body .friday-card .friday-head .friday-label{color:color-mix(in srgb,var(--c) 76%,#fff)!important}
