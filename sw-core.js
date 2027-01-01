@@ -1,5 +1,5 @@
 // Sakina Quran service worker: app shell, Web Push and reminder checks.
-const V = "sakina-a59efca2";
+const V = "sakina-b157c58d";
 // Runtime and font caches keep their names across releases so a deploy does not wipe them.
 const RT = "sakina-rt";
 const RT_MAX = 150;
@@ -8,8 +8,6 @@ const FONTS_MAX = 40;
 // Mushaf page images: never precached (604 pages); runtime cache-first, capped.
 const MUSHAF = "sakina-mushaf";
 const MUSHAF_MAX = 60;
-// The meanings of the words, one small file per surah: kept as they are opened, or with a saved part of the mushaf.
-const WORDS = "sakina-words";
 const PREF_CACHE = "sakina-reminders-v1";
 const PREF_URL = "/__sakina/reminder-settings";
 const STATE_URL = "/__sakina/reminder-state";
@@ -17,17 +15,17 @@ const SHELL = [
   "/",
   "/offline.html",
   "/app.bundle.css?v=573d2cde",
-  "/seo.bundle.css?v=2d8c930a",
-  "/ui-part2.css?v=42931221",
-  "/seo-part2.css?v=18323175",
-  "/sakina-tools.js?v=7375e606", "/sakina-tools.css?v=2c116ef8",
+  "/seo.bundle.css?v=45a6c2cd",
+  "/ui-part2.css?v=4c92fd39",
+  "/seo-part2.css?v=2b449a00",
+  "/sakina-tools.js?v=c6e8cf19", "/sakina-tools.css?v=2c116ef8",
   "/data.js?v=bab79372",
-  "/app.js?v=2fbe9c31",
-  "/app-core.js?v=3df3a6d8",
-  "/app-loader.js?v=f445aff7",
-  "/seo.js?v=c8bcfe17",
-  "/seo-core.js?v=5563f816",
-  "/analytics.js?v=c130e3a7", "/appearance.js?v=c58c0abb",
+  "/app.js?v=8c078b30",
+  "/app-core.js?v=5243de0d",
+  "/app-loader.js?v=0ebeb56a",
+  "/seo.js?v=0f038dc4",
+  "/seo-core.js?v=965dd291",
+  "/analytics.js?v=c130e3a7", "/appearance.js?v=5f10eccf",
   "/pwa.js?v=9d835665",
   "/reminders.js?v=22ac6f36",
   "/push-config.js?v=15781e39",
@@ -94,7 +92,7 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(key => ![V, PREF_CACHE, RT, FONTS, MUSHAF, WORDS].includes(key)).map(key => caches.delete(key))))
+      .then(keys => Promise.all(keys.filter(key => ![V, PREF_CACHE, RT, FONTS, MUSHAF].includes(key)).map(key => caches.delete(key))))
       .then(dropStalePages)
       .then(() => self.clients.claim())
   );
@@ -172,10 +170,6 @@ self.addEventListener("fetch", event => {
     caches.match(request).then(cached => cached || fetch(request).then(response => {
       if (isMushafPage && response.ok && response.type === "basic") {
         keepAlive(putCapped(MUSHAF, MUSHAF_MAX, request, response.clone()));
-        return response;
-      }
-      if (url.pathname.startsWith("/word-meanings/")) {
-        if (response.ok && response.type === "basic") keepAlive(putCapped(WORDS, 120, request, response.clone()));
         return response;
       }
       if (isFont) {

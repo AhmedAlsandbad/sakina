@@ -317,7 +317,7 @@
     var air = document.createElement("div"); air.className = "on-air"; air.id = "onAir";
     air.innerHTML = '<span class="oa-art" aria-hidden="true"></span><div class="oa-copy"><span class="oa-kick"><i class="oa-dot" aria-hidden="true"></i><b class="oa-state">المحطة المختارة</b><span class="oa-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="oa-count" hidden></span></span><span class="oa-title"></span><small class="oa-sub"></small></div><button type="button" class="oa-go">استمع مباشرًا</button>';
     var head = document.getElementById("stationsHeading"); (head || dial).insertAdjacentElement(head ? "afterend" : "beforebegin", air);
-    var focusCard = null, lastFocus = null, userTuned = false; var heard = {};
+    var focusCard = null, lastFocus = null, userTuned = false, want = null; var heard = {};
     /* Dec 27 (row 70): while a station plays, its name and state showed three times on home. With the «على الهواء» card
        on screen the mini player steps aside; it comes back as soon as the card scrolls away or another tab opens. */
     if ("IntersectionObserver" in window) {
@@ -328,7 +328,7 @@
       new IntersectionObserver(function (es) { airSeen = es[0].isIntersecting; syncCap(); }, { threshold: .4 }).observe(air);
       setInterval(syncCap, 1500);
     }
-    row.addEventListener("pointerdown", function () { userTuned = true; }, { passive: true }); row.addEventListener("wheel", function () { userTuned = true; }, { passive: true });
+    row.addEventListener("pointerdown", function () { userTuned = true; want = null; }, { passive: true }); row.addEventListener("wheel", function () { userTuned = true; want = null; }, { passive: true });
     function nameOf(c) { var h = c && c.querySelector("h3"); return h ? h.textContent.trim() : ""; }
     function stOf(c) { var b = c && c.querySelector("[data-st]"); return b ? b.dataset.st : ""; }
     function playing() { var i = app.info(); var k = i.item && i.item.key || ""; return k.indexOf("st:") === 0 && i.playing ? k.slice(3) : ""; }
@@ -336,20 +336,31 @@
        (misrquran.gov.eg) and Riyadh (Saudi Radio+) publish one; Abu Dhabi's official page lists the whole day as one
        block, so it shows the station only. data/schedules.json is refreshed a few times a day by a job. The card
        then reads programme first, then the station. */
-    var SCHED = null;
+    var SCHED = null, SCHED_AT = 0;
     function loadSched() {
       fetch("/data/schedules.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (j) { if (j && j.stations) { SCHED = j.stations; ask(); } }).catch(function () {});
+        .then(function (j) { if (j && j.stations) { SCHED = j.stations; SCHED_AT = +j.updated || 0; ask(); } }).catch(function () {});
     }
     function nowProg(st) {
-      var l = SCHED && SCHED[st], t = Date.now() / 1000; if (!l) return null;
+      /* CX audit Dec 31 (14): a schedule not refreshed for 12 hours is not trusted; the card then shows the station only */
+      var l = SCHED && SCHED[st], t = Date.now() / 1000; if (!l || (SCHED_AT && t - SCHED_AT > 12 * 3600)) return null;
       /* technical slots in the Cairo list (wave links and switches, a minute or two) mean nothing to a listener:
          during those the card shows the station only; titles are never changed */
       for (var i = 0; i < l.length; i++) if (l[i].s <= t && t < l[i].e) return /^(ربط|انفصال الموجات|التقاء الموجات|الموجات)/.test(l[i].t) ? null : l[i];
       return null;
     }
+    /* the lock screen (ui-refresh.js) names the same programme as this card */
+    window.sakinaNowProg = function (st) { var p = nowProg(st); return p ? { t: p.t, e: p.e } : null; };
     function hm(sec) { try { return new Date(sec * 1000).toLocaleTimeString("ar-EG", { hour: "numeric", minute: "2-digit" }); } catch (e) { return ""; } }
     setTimeout(loadSched, 1200); setInterval(loadSched, 30 * 60000); setInterval(function () { if (SCHED) ask(); }, 60000);
+    function fitSep() {
+      var sep = air.querySelector(".oa-sep"), till = air.querySelector(".oa-till");
+      if (!sep || !till) return;
+      sep.hidden = false;
+      var a = sep.getClientRects()[0], b = till.getClientRects()[0];
+      if (a && b && b.top > a.top + a.height / 2) sep.hidden = true;
+    }
+    window.addEventListener("resize", fitSep);
     function paintAir() {
       var on = playing(), ci = app.info(), ck = ci.item && ci.item.key || "", cued = !on && ck.indexOf("st:") === 0 && !userTuned ? ck.slice(3) : "";
       /* a station opened from a link is shown here as ready, not the first station on the dial */
@@ -370,14 +381,24 @@
       air.dataset.state = state;
       air.querySelector(".oa-state").textContent = { live: "على الهواء الآن", loading: "جارٍ الاتصال…", error: "انقطع البث", paused: "متوقفة مؤقتًا", idle: cued ? "جاهزة للتشغيل" : "المحطة المختارة" }[state];
       oc.hidden = !txt || state !== "live";
-      air.querySelector(".oa-sub").textContent = { live: "تسمعها الآن بثًا مباشرًا", loading: "بنوصّل بالبث، لحظات", error: "تعذّر الوصول للبث، جرّب تاني", paused: "اضغط «كمّل» علشان ترجع للبث", idle: "اضغط «استمع» علشان تشغّلها" }[state];
+      /* Dec 31 review: while this card is on screen the mini player steps aside (row 70), so the slow-start lines of
+         row 68 («بيتحمّل» at 8 s, «جرّب إذاعة تانية» at 15 s) are said here too; before they only reached the hidden bar */
+      var slow = state === "loading" ? +(document.documentElement.dataset.slow || 0) : 0;
+      air.querySelector(".oa-sub").textContent = slow >= 3 ? "التحميل بطيء. لسه بنحاول، أو جرّب إذاعة تانية" : slow >= 2 ? "البث بيتحمّل، لحظات…" : { live: "تسمعها الآن بثًا مباشرًا", loading: "بنوصّل بالبث، لحظات", error: "تعذّر الوصول للبث، جرّب تاني", paused: "اضغط «كمّل» علشان ترجع للبث", idle: "اضغط «استمع» علشان تشغّلها" }[state];
       var pg = nowProg(stOf(card));
       air.classList.toggle("has-prog", !!pg);
-      if (pg) {
+      if (pg && slow < 2) {
         air.querySelector(".oa-title").textContent = pg.t;
         var sub = air.querySelector(".oa-sub"), till = document.createElement("span");
-        till.className = "oa-till"; till.textContent = "حتى " + hm(pg.e);
-        sub.textContent = (full || nameOf(card)) + " · "; sub.appendChild(till);
+        /* CX audit Dec 31 (14): the programme is what the station's own schedule says, and the card says so */
+        till.className = "oa-till"; till.textContent = "حتى " + hm(pg.e) + " حسب جدول الإذاعة";
+        if (SCHED_AT) till.title = "آخر تحديث للجدول " + hm(SCHED_AT);
+        sub.textContent = (full || nameOf(card)) + " "; sub.appendChild(till); /* the dot between them is drawn by CSS, only where both stand on one line */
+        /* Dec 31 (his photo: «من القاهرة ·» alone at a line end): the dot is tied to the name and hidden when the time
+           drops to the next line */
+        var sep = document.createElement("span"); sep.className = "oa-sep"; sep.textContent = "\u00a0·";
+        sub.textContent = full || nameOf(card); sub.appendChild(sep); sub.appendChild(document.createTextNode(" ")); sub.appendChild(till);
+        fitSep();
       }
       var go = air.querySelector(".oa-go"); go.textContent = live ? "إيقاف" : load ? "إلغاء" : err ? "إعادة المحاولة" : paused ? "كمّل" : "استمع مباشرًا"; go.setAttribute("aria-pressed", String(live || load));
     }
@@ -412,6 +433,13 @@
         var b = c.getBoundingClientRect(), d = Math.abs((rtl ? b.right : b.left) - edge);
         if (d < bd) { bd = d; best = c; }
       });
+      /* Dec 31 review: the last stations can't scroll up to the needle (the row ends first, on wide screens most of them),
+         so a station picked by the arrows, a card or the dial's own names stays under the needle once the row can go no
+         further, as long as its card is in view */
+      var room = row.scrollWidth - row.clientWidth;
+      if (want && want.parentElement === row && (room <= 1 || Math.abs(row.scrollLeft) >= room - 2)) {
+        var wb = want.getBoundingClientRect(); if (wb.left >= r.left - 2 && wb.right <= r.right + 2) best = want;
+      }
       Array.prototype.forEach.call(row.children, function (c) { c.classList.toggle("focus", c === best); });
       if (best) {
         focusCard = best;
@@ -442,10 +470,10 @@
        now drags the stations under the needle, a tap on a side name steps to it, and the arrow
        keys step one station. On release the nearest station settles under the needle. */
     function settle(card, smooth) {
-      if (!card) return;
+      if (!card) return; want = card;
       var r = row.getBoundingClientRect(), b = card.getBoundingClientRect(), rtl = getComputedStyle(row).direction === "rtl";
       var d = rtl ? (b.right - (r.right - 16)) : (b.left - (r.left + 16));
-      row.scrollTo({ left: row.scrollLeft + d, behavior: smooth && !(document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches) ? "smooth" : "auto" });
+      row.scrollTo({ left: row.scrollLeft + d, behavior: smooth && !(document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches) ? "smooth" : "auto" }); ask();
     }
     /* row 117 (Dec 29, his note: moving the dial did not change the station, no motion, no effects): the dial tunes for
        real. When it settles on another station while the radio plays, that station plays; the needle sweeps, the scale
@@ -469,7 +497,7 @@
     var drag = null;
     dial.addEventListener("pointerdown", function (e) {
       var tn = e.target.closest(".tn-prev,.tn-next");
-      drag = { x: e.clientX, sl: row.scrollLeft, moved: false, tn: tn, id: e.pointerId };
+      drag = { x: e.clientX, sl: row.scrollLeft, moved: false, tn: tn, id: e.pointerId }; want = null;
       try { dial.setPointerCapture(e.pointerId); } catch (er) {}
       dial.classList.add("grab"); row.style.scrollSnapType = "none";
     });
@@ -522,6 +550,20 @@
     addEventListener("resize", ask, { passive: true });
     new MutationObserver(ask).observe(row, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "aria-pressed", "hidden"], characterData: true });
     app.onChange(ask);
+    new MutationObserver(ask).observe(document.documentElement, { attributes: true, attributeFilter: ["data-slow"] });
+    /* Dec 31 review: the dial and the «على الهواء» picture follow the station that plays. A station started from the
+       arrows, a card, the lock screen or a link used to leave the needle on the old one (it read «القاهرة» while
+       Riyadh played). Only when the playing station changes, never while the dial is held, and nothing is started. */
+    var followed = "";
+    function follow() {
+      var on = playing(); if (!on) { followed = ""; return; } if (on === followed || drag) return;
+      if (!row.getClientRects().length) return; /* radio tab hidden: tried again when it shows */
+      followed = on; if (stOf(focusCard) === on) return;
+      var c = row.querySelector('[data-st="' + on + '"]'); while (c && c.parentElement !== row) c = c.parentElement;
+      if (c) settle(c, true);
+    }
+    app.onChange(follow);
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { if (es[0].isIntersecting) follow(); }).observe(row);
     document.addEventListener("sakina:sleepchange", ask);
     var sbtn = document.getElementById("sleepBtn"); if (sbtn) new MutationObserver(ask).observe(sbtn, { attributes: true, attributeFilter: ["class"] });
     mark();

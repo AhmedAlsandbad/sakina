@@ -74,7 +74,7 @@ with sync_playwright() as p:
             res["cls"][f"{path} {w}"] = {"median": statistics.median(vals), "runs": vals, "worst_sources": worst[1]}
     b.close()
 
-for rel in ("index.html", "ui-part2.css", "app-core.js", "app.bundle.css", "seo.bundle.css", "styles.css", "app-feel.css", "home-hub.js", "scene-alive.js", "ui-refresh.js", "seo-core.js", "data.js"):
+for rel in ("index.html", "ui-part2.min.css", "app-core.js", "app.bundle.css", "seo.bundle.css", "styles.css", "app-feel.css", "home-hub.js", "scene-alive.js", "ui-refresh.js", "seo-core.js", "data.js"):
     f = ROOT / rel
     if f.exists():
         raw = f.read_bytes(); res["bytes"][rel] = [len(raw), len(gzip.compress(raw, 9))]

@@ -75,6 +75,10 @@ HEAD_ASSETS = """<meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg?v={{v:/favicon.svg}}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v={{v:/apple-touch-icon.png}}">
 <link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="{app_title}">
 {preconnect}{preloads}{fonts}
 <link rel="stylesheet" href="/seo.bundle.css?v={{v:/seo.bundle.css}}" data-sakina-ui-refresh="1">
 {styles_extra}{ui_part2}
@@ -444,6 +448,111 @@ QURAN_FIND = {
 
 
 RECITER_COUNT_RE = re.compile(r"بصوت ([٠-٩0-9]+) من أشهر القرّاء، (?:ومعاها|ومعها) روابط لتلاواتها بصوت [٠-٩0-9]+ (?:قارئًا|قارئ|قرّاء) (?:تانيين|آخرين)")
+
+
+RECITER_HUB_RE = re.compile(r"^(en/)?reciters/([a-z0-9-]+)$")
+_REL_RECITERS = None
+
+def add_related_reciters(main_html: str, path: str, en: bool) -> str:
+    """Audit Dec 31: 8 Arabic reciter hubs had only 2 inbound internal links
+    (Al-Muaiqly 130 vs Mohamed Obada 2). Every reciter hub now links the next
+    eight reciters in registry order (wrapping), so each hub gains exactly
+    eight inbound links from sibling hubs in each language. Titles untouched."""
+    global _REL_RECITERS
+    m = RECITER_HUB_RE.fullmatch(path.strip("/"))
+    if not m or 'class="related-reciters"' in main_html:
+        return main_html
+    if _REL_RECITERS is None:
+        reg = json.loads((DATA / "registries.json").read_text(encoding="utf-8"))["reciters"]
+        en_names = json.loads((DATA / "en.json").read_text(encoding="utf-8"))["reciters"]
+        _REL_RECITERS = [(r["slug"], r["name"], en_names.get(r["slug"], r["name"])) for r in reg]
+    slugs = [s for s, _, _ in _REL_RECITERS]
+    if m.group(2) not in slugs:
+        return main_html
+    i = slugs.index(m.group(2))
+    picks = [_REL_RECITERS[(i + k) % len(slugs)] for k in range(1, 9)]
+    if en:
+        links = "".join(f'<a href="/en/reciters/{s}/">{html.escape(en_name)}</a>' for s, _, en_name in picks)
+        block = ('<section class="box related-reciters"><h2>More reciters you may like</h2>'
+                 f'<div class="links">{links}</div>'
+                 '<p><a href="/en/reciters/">All Quran reciters</a></p></section>')
+    else:
+        links = "".join(f'<a href="/reciters/{s}/">القرآن الكريم بصوت {html.escape(name)}</a>' for s, name, _ in picks)
+        block = ('<section class="box related-reciters"><h2>قرّاء آخرون قد يعجبونك</h2>'
+                 f'<div class="links">{links}</div>'
+                 '<p><a href="/reciters/">كل قرّاء القرآن الكريم</a></p></section>')
+    at = main_html.rfind("</article>")
+    return main_html[:at] + block + main_html[at:] if at >= 0 else main_html + block
+
+
+# Phase 2 (Dec 31 audit): quotable answers + cross-cluster internal links +
+# English spelling variants in BODY copy only. No title/description changes
+# (measured until Jan 19 verdict). Ruqyah copy reuses existing sourced
+# content, makes no medical promises.
+SURAH_VARIANTS = {
+ "ya-sin": ("Yaseen", "Yasin", "Ya Sin"), "al-baqarah": ("Al-Baqara", "Baqarah"),
+ "al-mulk": ("Tabarak", "Al-Mulk"), "al-waqiah": ("Al-Waqi'ah", "Waqiah"),
+ "al-kahf": ("Al-Kahf", "Kahf"), "ar-rahman": ("Ar-Rahman", "Rahman"),
+ "al-fatihah": ("Al-Fatiha", "Fatihah"), "al-ikhlas": ("Al-Ikhlas", "Ikhlas"),
+}
+def add_phase2(main_html: str, path: str, en: bool) -> str:
+    if 'class="box phase2"' in main_html:
+        return main_html
+    path = path.strip("/")
+    block = ""
+    m = re.fullmatch(r"(en/)?surahs/([a-z0-9-]+)", path)
+    if m and m.group(2) in SURAH_VARIANTS:
+        slug = m.group(2); vars_ = ", ".join(SURAH_VARIANTS[slug])
+        if en:
+            block = ('<section class="box phase2"><h2>Read and listen</h2>'
+              f'<p>This surah is also searched as {vars_}. You can read the full Arabic text with '
+              'diacritics and English translation on this page, listen to it recited by the reciters '
+              'linked above, or open it in the <a href="/en/mushaf/">Madina mushaf</a>. '
+              'Continue with <a href="/en/adhkar/morning/">morning adhkar</a>, '
+              '<a href="/en/ruqyah/">ruqyah</a> and <a href="/en/prayer-times/">prayer times</a> — '
+              'free, with no ads and no account.</p></section>')
+        else:
+            block = ('<section class="box phase2"><h2>اقرأ واستمع</h2>'
+              '<p>نص السورة كاملًا بالتشكيل في هذه الصفحة، واستماعها بأصوات القرّاء في الروابط أعلاه، '
+              'أو افتحها في <a href="/mushaf/">المصحف المدني</a>. وأكمل يومك مع '
+              '<a href="/adhkar/morning/">أذكار الصباح</a> و<a href="/ruqyah/">الرقية الشرعية</a> '
+              'و<a href="/prayer-times/">مواقيت الصلاة</a> — مجانًا من غير إعلانات ومن غير حساب.</p></section>')
+    elif path in ("ruqyah", "en/ruqyah"):
+        if en:
+            block = ('<section class="box phase2"><h2>What is ruqyah?</h2>'
+              '<p>Ruqyah is reciting verses of the Quran and authentic supplications over oneself or '
+              'another person, seeking Allah\'s protection and healing. On Sakina Quran you can read '
+              'the ruqyah verses written in full above and listen to them with your choice of reciter '
+              'and repetition, or hear the <a href="/en/radio/ruqyah/">live ruqyah radio</a>. '
+              'See also <a href="/en/adhkar/morning/">morning adhkar</a>, '
+              '<a href="/en/adhkar/evening/">evening adhkar</a> and '
+              '<a href="/en/ayat-al-sakina/">the verses of Sakina (tranquility)</a>. '
+              'Ruqyah does not replace medical care when it is needed.</p></section>')
+        else:
+            block = ('<section class="box phase2"><h2>ما الرقية الشرعية؟</h2>'
+              '<p>الرقية الشرعية هي قراءة آيات من القرآن الكريم وأدعية مأثورة على النفس أو على الغير '
+              'طلبًا لحفظ الله وشفائه. في سكينة قرآن تقرأ آيات الرقية مكتوبة كاملة أعلاه وتستمع إليها '
+              'باختيار القارئ وعدد مرات التكرار، أو تسمع <a href="/radio/ruqyah/">إذاعة الرقية الشرعية '
+              'بث مباشر</a>. وانظر أيضًا <a href="/adhkar/morning/">أذكار الصباح</a> و'
+              '<a href="/adhkar/evening/">أذكار المساء</a> و<a href="/ayat-al-sakina/">آيات السكينة</a>. '
+              'والرقية لا تغني عن العلاج الطبي عند الحاجة إليه.</p></section>')
+    elif re.fullmatch(r"(en/)?adhkar/[a-z0-9-]+", path):
+        if en:
+            block = ('<section class="box phase2"><h2>Complete your day</h2><p>'
+              '<a href="/en/tasbih/">Digital tasbih counter</a> · '
+              '<a href="/en/prayer-times/">Prayer times and qibla</a> · '
+              '<a href="/en/ruqyah/">Ruqyah written and audio</a> · '
+              '<a href="/en/surahs/al-kahf/">Surah Al-Kahf</a></p></section>')
+        else:
+            block = ('<section class="box phase2"><h2>أكمل يومك</h2><p>'
+              '<a href="/tasbih/">سبحة إلكترونية بعدّاد</a> · '
+              '<a href="/prayer-times/">مواقيت الصلاة والقبلة</a> · '
+              '<a href="/ruqyah/">الرقية الشرعية مكتوبة ومسموعة</a> · '
+              '<a href="/surahs/al-kahf/">سورة الكهف</a></p></section>')
+    if not block:
+        return main_html
+    at = main_html.rfind("</article>")
+    return main_html[:at] + block + main_html[at:] if at >= 0 else main_html + block
 
 
 def fix_reciter_count(main_html: str, en: bool) -> str:
@@ -899,6 +1008,13 @@ def slim_reciter_surah(main_html: str, page: dict, en: bool) -> str:
     # Audit Dec 25 (H1): pages for one surah by different reciters shared most of their text. Each
     # one now carries what is true of this reciter only: the sourced bio from the reciter's own page
     # (Wikipedia, CC BY-SA, with its credit line) and where this recording is hosted. Nothing generated.
+    if en:
+        rslug = page["path"].split("/")[2]
+        bios_en = json.loads((DATA / "reciter-bios-en.json").read_text(encoding="utf-8"))
+        if rslug in bios_en and 'class="box rec-about"' not in main_html:
+            name_en, bio_en = bios_en[rslug]
+            about = (f'<section class="box rec-about"><h2>About {esc(name_en)}</h2><p>{esc(bio_en)}</p></section>')
+            main_html = re.sub(r'(<section class="box" data-related=)', about + r'\1', main_html, count=1)
     if not en:
         rslug = page["path"].split("/")[1]
         bio = reciter_bio_ar(rslug)
@@ -1144,6 +1260,51 @@ def preloads_for(page: dict, en: bool) -> str:
     return "".join(link(f) for f in files)
 
 
+# Portraits are approved assets in reciters/photos. Match exact slugs in both
+# languages. The initials are decorative and must not change directory search.
+PORTRAIT_CSS = """<style>
+html body main .seo-content a.card:has(>.reader-face){position:relative;padding-inline-start:62px;min-height:68px}
+html body main .seo-content a.card:has(>.reader-face)::before{display:none}
+.reader-face{position:absolute;inset-inline-start:10px;top:50%;transform:translateY(-50%);width:42px;height:48px;border-radius:24px 24px 9px 9px;overflow:hidden;display:grid;place-items:center;background:var(--panel);color:var(--gold);box-shadow:0 0 0 1px var(--rule);font-size:19px;font-weight:700}
+.reader-face::before{content:attr(data-letter)}
+.reader-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%}
+@media(max-width:540px){html body main .seo-content a.directory-card:has(>.reader-face){padding-inline:47px 6px;gap:4px}
+.directory-card .reader-face{width:34px;height:41px;inset-inline-start:7px}}
+</style>"""
+
+
+def with_reciter_photos(markup: str, path: str) -> str:
+    photos = ROOT / "reciters" / "photos"
+    if path in ("reciters", "en/reciters"):
+        def portrait(m):
+            link, slug, name = m.groups()
+            image = (f'<img src="/reciters/photos/{slug}.webp" width="42" height="48" '
+                     'alt="" loading="lazy" decoding="async" onerror="this.remove()">'
+                     if (photos / (slug + ".webp")).is_file() else "")
+            initial = html.escape(html.unescape(name).strip()[:1])
+            return (link + f'<span class="reader-face" data-letter="{initial}" aria-hidden="true">'
+                    + image + '</span><b>' + name + '</b>')
+        return re.sub(r'(<a class="card(?: directory-card)?" href="/(?:en/)?reciters/([a-z0-9-]+)/">)<b>([^<]+)</b>',
+                      portrait, markup)
+    detail = re.fullmatch(r"(?:en/)?reciters/([a-z0-9-]+)/[a-z0-9-]+", path)
+    if detail and (photos / (detail[1] + ".webp")).is_file():
+        # Link back to the exact reciter, using the same approved portrait on both locales.
+        lang = "/en/" if path.startswith("en/") else "/"
+        slug = detail[1]
+        target = f'href="{lang}reciters/{slug}/">'
+        portrait = (f'<img src="/reciters/photos/{slug}.webp" width="44" height="44" alt="" '
+                    'style="vertical-align:middle;object-fit:cover;border-radius:50%;margin-inline-end:6px" '
+                    'decoding="async" onerror="this.remove()">')
+        return markup.replace(target, target + portrait, 1)
+    hub = RECITER_HUB_RE.fullmatch(path)
+    if hub and (photos / (hub[2] + ".webp")).is_file():
+        # The adjacent heading already supplies the full reciter name.
+        return re.sub(r'<span class="rec-hero-art rec-hero-mono" aria-hidden="true">[^<]*</span>',
+                      f'<span class="rec-hero-art"><img src="/reciters/photos/{hub[2]}.webp" '
+                      'width="320" height="400" alt="" decoding="async"></span>', markup, count=1)
+    return markup
+
+
 def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = frozenset()) -> str:
     og, tw = page["og"], page["twitter"]
     en = page.get("lang") == "en"
@@ -1225,14 +1386,14 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
     # polishes below-the-fold chrome there. Other pages keep it blocking.
     # Dec 29 (row 105): sub-pages load seo-part2.css, ui-part2.css pruned to what sub-pages can show (~27KB gz in
     # place of ~130KB, scripts/build_css.py); the English home carries the app's radio and keeps the whole file.
-    p2 = "/ui-part2.css" if page["path"] == "en" else "/seo-part2.css"
+    p2 = "/ui-part2.min.css" if page["path"] == "en" else "/seo-part2.css"
     if page["path"].startswith("adhkar"):
         ui_part2 = (f'<link rel="stylesheet" href="{p2}?v={{{{v:{p2}}}}}" '
                     'media="print" onload="this.media=\'all\'">\n'
                     f'<noscript><link rel="stylesheet" href="{p2}?v={{{{v:{p2}}}}}"></noscript>\n')
     else:
         ui_part2 = f'<link rel="stylesheet" href="{p2}?v={{{{v:{p2}}}}}">\n'
-    assets = fill(HEAD_ASSETS.replace("{preconnect}", preconnect).replace("{styles_extra}", styles_extra).replace("{ui_part2}", ui_part2).replace("{preloads}", preloads_for(page, en))).replace("{fonts}", fonts_inline()).replace("{lang_js}", LANG_JS)
+    assets = fill(HEAD_ASSETS.replace("{app_title}", "Sakina" if en else "سكينة").replace("{preconnect}", preconnect).replace("{styles_extra}", styles_extra).replace("{ui_part2}", ui_part2).replace("{preloads}", preloads_for(page, en))).replace("{fonts}", fonts_inline()).replace("{lang_js}", LANG_JS)
     extra = "".join(fill(line) + "\n" for line in page["head_extra"])
     if scenery_of(page["path"]):
         # the words are placed by scenery-page.css (only this page's rules, inlined); the picture's own styles and drawing come after the page has loaded
@@ -1288,6 +1449,8 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
         main_html = reciter_chips(main_html, en)
         main_html = add_quran_find(main_html, page["path"], en)
         main_html = fix_reciter_count(main_html, en)
+        main_html = add_related_reciters(main_html, page["path"], en)
+        main_html = add_phase2(main_html, page["path"], en)
         main_html = add_quiz_link(main_html, page["path"], en)
         main_html = add_surah_opening(main_html, page, en, _content())
         icon = (f'<button type="button" class="seo-share-ic" data-share aria-label="{"Share this page" if en else "مشاركة الصفحة"}">{SHARE_ICON}</button>')
@@ -1302,6 +1465,9 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
                 cut = main_html[:m.start(2)] + main_html[m.end(2):]
                 at = min([i for i in (cut.find('<section class="box faq-visible"'), cut.find('<div class="seo-share seo-share-after">'), cut.rfind("</article>")) if i >= 0] or [-1])
                 if at >= 0: main_html = cut[:at] + intro + cut[at:]
+    main_html = with_reciter_photos(main_html, page["path"])
+    if page["path"] in ("reciters", "en/reciters"):
+        extra += PORTRAIT_CSS
     return ("\n".join(head) + "\n" + assets + extra + "</head>\n"
             f'<body class="seo-page"{page.get("body_attrs", "")}>\n'
             + (f'<a class="skip-link" href="#main">{"Skip to content" if en else "تخطَّ إلى المحتوى"}</a>\n' if 'id="main"' in main_html and "skip-link" not in header else "")
@@ -1667,6 +1833,17 @@ def main() -> int:
                 errors.append(f"{rel}: audio address that plays another reciter: {bad_url}")
     for rel in ("index.html", "404.html"):
         outputs[rel] = sync_fonts(rel)
+
+    # Both players derive their media artwork URLs from the portrait slug.
+    for photo in (ROOT / "reciters/photos").glob("*.webp"):
+        for light in ("day", "night"):
+            cover = ROOT / "reciters/lock" / f"{photo.stem}-{light}.jpg"
+            if not cover.is_file() or not cover.stat().st_size:
+                errors.append(f"Missing artwork {cover.name}. Run scripts/build_lock_art.py")
+        for lang in ("", "en/"):
+            profile = f"{lang}reciters/{photo.stem}/index.html"
+            if profile in outputs and f'/reciters/photos/{photo.name}' not in outputs[profile]:
+                errors.append(f"{profile}: missing available portrait {photo.name}")
 
     changed = []
     for rel, text in sorted(outputs.items()):

@@ -85,8 +85,11 @@
       action("seekforward", null);
       action("seekbackward", null);
       action("seekto", null);
+      /* Dec 31 (his lock screen showed an empty --:-- bar for a station): an endless duration tells the system the
+         stream is live; where that is not taken, the bar is cleared as before */
       if (ms.setPositionState) {
-        try { ms.setPositionState(); } catch (e) {}
+        try { ms.setPositionState({ duration: Infinity, position: 0, playbackRate: 1 }); }
+        catch (e) { try { ms.setPositionState(); } catch (e2) {} }
       }
       return;
     }

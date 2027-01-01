@@ -953,7 +953,7 @@ def radio_device(ctx: Ctx) -> str:
 
 # English-only touches for the home: the clips sit after the day's ayah, as the Arabic home's order
 # has no place for them; the shortcut tiles take the English labels' width.
-EN_HOME_GUARD = '<script>/* Dec 27 regression guard: date + section tabs work before app-core loads.\n   A tap on الإذاعات before the app booted used to leave for the /radio/ SEO page,\n   and the date pill stood empty until home-hub ran. Both are settled here, first. */\n(function(){try{var el=document.getElementById("hubDate");if(el&&!el.textContent.replace(/\\u200b/g,"").trim()){var d=new Date(),tz=null;try{tz=JSON.parse(localStorage.getItem("sakina:cityTz")||"null")}catch(e){}\nvar out="",g="";try{out=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric",timeZone:tz||undefined}).format(d)}catch(e){try{out=new Intl.DateTimeFormat("en-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(d)}catch(e2){}}\ntry{g=new Intl.DateTimeFormat("en-GB",{weekday:"long",day:"numeric",month:"long",timeZone:tz||undefined}).format(d)}catch(e){}\nif(!out&&!g)g=d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear();\nel.textContent=[out,g].filter(Boolean).join(" · ");}}catch(e){}\nvar S={"/":"radio","/en/radio/":"radio","/en/quran/":"quran","/en/ruqyah/":"ruqyah","/en/adhkar/":"adhkar","/en/prayer-times/":"prayer"};\ndocument.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;\nvar a=e.target.closest&&e.target.closest("a");if(!a)return;var v=S[a.getAttribute("href")];if(!v||a.closest(".brand-intro"))return;\nif(window.__sakinaRouterReady)return; /* app-core handles it once booted; tabs open at top, body /radio/ links go to stations */\ne.preventDefault();if(v==="radio"&&!a.dataset.nav)window.sakinaToStations=function(){var t=document.getElementById("stationsHeading");if(t)t.scrollIntoView({block:"start"})};\nif(location.hash==="#"+v){if(v==="radio"&&window.sakinaToStations){window.sakinaToStations();window.sakinaToStations=null}else scrollTo(0,0)}else location.hash="#"+v;},true);})();</script>'
+EN_HOME_GUARD = '<script>/* Dec 27 regression guard: the date pill is filled before the page scripts run.\n   The date pill used to stand empty until home-hub ran. */\n(function(){try{var el=document.getElementById("hubDate");if(el&&!el.textContent.replace(/\\u200b/g,"").trim()){var d=new Date(),tz=null;try{tz=JSON.parse(localStorage.getItem("sakina:cityTz")||"null")}catch(e){}\nvar out="",g="";try{out=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric",timeZone:tz||undefined}).format(d)}catch(e){try{out=new Intl.DateTimeFormat("en-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(d)}catch(e2){}}\ntry{g=new Intl.DateTimeFormat("en-GB",{weekday:"long",day:"numeric",month:"long",timeZone:tz||undefined}).format(d)}catch(e){}\nif(!out&&!g)g=d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear();\nel.textContent=[out,g].filter(Boolean).join(" · ");}}catch(e){}\n/* Dec 31 (his report from Google): the English home loads no app router, so the tab-switch guard copied from the Arabic home held every tap on Radio, Quran, Ruqyah, Adhkar and Prayer and only changed the hash. The links now open their pages. */\n})();</script>'
 EN_HOME_CSS = ('<style id="enHomeCss">#v-radio>#hubClips{order:10}#v-radio>#ayahDay{order:9}'
                '#v-radio .discover-tools .discover-card b{font-size:.82rem;line-height:1.25}'
                'a.hub-search,a.hub-search *{text-decoration:none;color:inherit}a.hub-search small{color:var(--dim)}'
@@ -1780,7 +1780,8 @@ def build_misc(ctx: Ctx) -> list[dict]:
                 ("/en/memorization-quiz/", "Memorization quiz", "Test your hifz: complete the ayah, next ayah, which surah, mutashabihat."),
                 ("/en/weekly-wird/", "Weekly wird", "A weekly Quran reading plan with a daily portion and progress ring."),
                 ("/en/progress/", "My progress", "Wird, quiz review, adhkar counters and recent listening in one place."),
-                ("/en/ramadan/", "Ramadan", "Suhoor and iftar times and a Quran khatma plan.")]
+                ("/en/ramadan/", "Ramadan", "Suhoor and iftar times and a Quran khatma plan."),
+                ("/en/ayat-al-sakina/", "Ayat al-Sakina", "The six verses of tranquillity in the Quran.")]
     live = ctx.en["radio"]["cairo"]
     station_links = "".join(f'<a href="/en/radio/{slug}/">{esc(ctx.en["radio"][slug]["name"])}</a>'
                             for slug in RADIO_ORDER)
@@ -1815,7 +1816,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
         preconnect=[("https://stream.radiojar.com", False)],
         schema_extra=[
             {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/",
-             "name": "Sakina Quran", "alternateName": ["سكينة قرآن", "Sakina", "SakinaQuran"],
+             "name": "Sakina Quran", "alternateName": ["سكينة قرآن", "Sakina", "Sakinah Quran", "Sakina Al Quran", "SakinaQuran", "sakinaquran.net"],
              "inLanguage": ["ar", "en"],
              "description": "A free Quran website with no ads: live Quran radio, recitations, the Madinah Mushaf, ruqyah, adhkar and prayer times."},
             {"@type": "WebApplication", "@id": SITE + "/#app", "url": SITE + "/",
@@ -1860,6 +1861,65 @@ def build(data: dict, registries: dict) -> list[dict]:
     import en_info
     pages = (build_misc(ctx) + en_info.build_info(ctx) + build_surahs(ctx) + build_reciters(ctx)
              + build_radio(ctx) + build_adhkar(ctx) + build_prayer(ctx))
+    # Widgets for other sites (audit Dec 31: embeddable widgets, optional attribution)
+    def _snip(path, height, title):
+        code = (f'<iframe src="https://sakinaquran.net{path}" width="100%" height="{height}" '
+                f'style="border:0" loading="lazy" title="{title}"></iframe>')
+        return f'<pre dir="ltr" style="overflow:auto"><code>{esc(code)}</code></pre>'
+    wbody = (
+        '<section class="box"><h2>Ayah of the day widget</h2>'
+        '<p>A new Quranic verse every day with its surah name and ayah number, Hafs narration.</p>'
+        '<iframe src="/widgets/embed/ayah/?lang=en" width="100%" height="220" style="border:0" loading="lazy" title="Ayah of the day from Sakina Quran"></iframe>'
+        + _snip("/widgets/embed/ayah/?lang=en", 220, "Ayah of the day from Sakina Quran") + '</section>'
+        '<section class="box"><h2>Live Quran radio widget</h2>'
+        '<p>Holy Quran Radio from Cairo, live inside your site. Audio only starts when a visitor presses play.</p>'
+        '<iframe src="/widgets/embed/radio/?lang=en" width="100%" height="180" style="border:0" loading="lazy" title="Holy Quran Radio Cairo live"></iframe>'
+        + _snip("/widgets/embed/radio/?lang=en", 180, "Holy Quran Radio Cairo live") + '</section>'
+        '<section class="box"><h2>Prayer times widget</h2>'
+        '<p>Today\'s five prayer times and sunrise for your city — change city and country in the code.</p>'
+        '<iframe src="/widgets/embed/prayer/?city=Cairo&country=Egypt&lang=en" width="100%" height="260" style="border:0" loading="lazy" title="Prayer times today"></iframe>'
+        + _snip("/widgets/embed/prayer/?city=Cairo&country=Egypt&lang=en", 260, "Prayer times today") + '</section>'
+        '<section class="box"><h2>Customise</h2>'
+        '<p>Add theme=dark for dark mode, lang=ar for Arabic, and credit=0 to hide the small '
+        '“from Sakina Quran” line. Attribution is entirely optional; no link is required in exchange for using a widget.</p></section>')
+    pages.append(make_page(
+        ctx, path="en/widgets", alt="widgets",
+        title="Free Quran Widgets for Your Website | Sakina",
+        description="Free Quran widgets for your website: ayah of the day, live Quran radio and prayer times. One iframe snippet, no ads, no account, attribution optional.",
+        h1="Free Quran Widgets for Your Website",
+        intro="<p>Add a Sakina Quran widget to your site or blog with one iframe snippet: ayah of the day, live Quran radio from Cairo, or prayer times for your city. Lightweight, mobile-friendly, no ads and no account.</p>",
+        body=wbody, trail=[HOME_TRAIL, (None, "Widgets")],
+        cta=CTA.format(text="Listen to live Quran radio and daily adhkar on Sakina", href="/en/radio/cairo/"),
+        links=[("/en/", "Sakina Quran"), ("/en/radio/cairo/", "Quran Radio Cairo live"), ("/en/prayer-times/", "Prayer times"), ("/en/why-sakina/", "Why Sakina?")],
+        sitemap=ar_sitemap(ctx, "widgets")))
+
+    # Ayat as-Sakina (Dec 31 GEO: AI Overview disambiguation, six verses)
+    _refs=[(2,248,"al-baqarah"),(9,26,"at-tawba"),(9,40,"at-tawba"),(48,4,"al-fath"),(48,18,"al-fath"),(48,26,"al-fath")]
+    _secs=""
+    for _s,_a,_slug in _refs:
+        _ar=ctx.quran[_s]["ayahs"][_a-1]["text"]
+        _en=ctx.translation[_s]["ayahs"][_a-1]["text"]
+        _secs+=(f'<section class="box"><h2>Surah {esc(ctx.sname(_slug))} — verse {_a} ({_s}:{_a})</h2>'
+                f'<p class="quran" lang="ar" dir="rtl">{esc(_ar)} ﴿{_a}﴾</p><p>{esc(_en)}</p>'
+                f'<p><a href="/en/surahs/{_slug}/#ayah-{_a}">Read and listen to Surah {esc(ctx.sname(_slug))}</a></p></section>')
+    _body=('<section class="box"><h2>What are Ayat as-Sakina?</h2><p>Ayat as-Sakina are the six verses of the Quran that contain the word '
+           'as-sakina (tranquillity): Al-Baqarah 248, At-Tawba 26 and 40, and Al-Fath 4, 18 and 26. They are often read when seeking '
+           'calm and reassurance in times of anxiety or hardship.</p></section>'+_secs+
+           '<section class="box"><h2>Sakina Quran — the website</h2><p>Sakina Quran (سكينة قرآن) is also the name of this website, '
+           'sakinaquran.net: a free Quran website with no ads and no account — read and listen to the Quran, live Quran radio, the Madina '
+           'mushaf, adhkar, ruqyah and prayer times. Its official Facebook Page is «سكينة قرآن».</p></section>'
+           '<p class="muted">Arabic text: Uthmani script, Hafs narration, from the <a href="https://tanzil.net/" target="_blank" '
+           'rel="noopener noreferrer">Tanzil Project</a> (CC BY 3.0, unchanged). English meaning: Pickthall translation via Tanzil.</p>')
+    pages.append(make_page(
+        ctx, path="en/ayat-al-sakina", alt="ayat-al-sakina",
+        title="Ayat as-Sakina: The Six Verses of Tranquillity | Sakina",
+        description="Ayat as-Sakina — the six Quranic verses of tranquillity (2:248, 9:26, 9:40, 48:4, 48:18, 48:26) in Arabic with Pickthall translation, free on Sakina Quran.",
+        h1="Ayat as-Sakina: The Six Verses of Tranquillity",
+        intro="<p>The six verses of the Quran containing the word as-sakina (tranquillity), in full Arabic with English translation.</p>",
+        body=_body, trail=[HOME_TRAIL, (None, "Ayat as-Sakina")],
+        cta=CTA.format(text="Listen to live Quran radio on Sakina", href="/en/radio/cairo/"),
+        links=[("/en/", "Sakina Quran"), ("/en/surahs/al-baqarah/", "Surah Al-Baqarah"), ("/en/adhkar/", "Adhkar"), ("/en/why-sakina/", "Why Sakina?")],
+        sitemap=ar_sitemap(ctx, "ayat-al-sakina")))
     pages.append(en_info.sitemap_page(ctx, pages))
     for i, p in enumerate(pages):
         p["sitemap"]["order"] = 100000 + i

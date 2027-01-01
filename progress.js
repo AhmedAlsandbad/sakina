@@ -254,10 +254,10 @@
   /* Row 35 (Dec 31): move your progress to another device. A file with what Sakina keeps on this device (settings,
      wird, quiz, counters, favourites, history), without the caches it can fetch again; restoring it adds those
      entries back on the new device. Nothing leaves the device unless you send the file yourself. */
-  var B = EN ? { t: "Move your progress to another device", p: "Save a file with everything Sakina keeps on this device, then open it here on the other device. Nothing is uploaded; the file stays with you.",
-      save: "Save a backup file", load: "Restore from a file", ok: "Restored. The page will reload.", bad: "This file is not a Sakina backup.", ask: "Replace the progress on this device with the one in this file?" }
-    : { t: "انقل تقدّمك إلى جهاز آخر", p: "احفظ ملفًا فيه كل ما تحفظه سكينة على هذا الجهاز، ثم افتحه من هنا على الجهاز الآخر. لا يُرفع شيء إلى أي مكان، ويبقى الملف معك.",
-      save: "احفظ نسخة من تقدّمك", load: "استرجع نسخة من ملف", ok: "تمت الاستعادة، وستُحدَّث الصفحة الآن.", bad: "هذا الملف ليس نسخة من سكينة.", ask: "هل تستبدل تقدّم هذا الجهاز بما في الملف؟" };
+  var B = EN ? { t: "Move your progress to another device", p: "Save a file with everything Sakina keeps on this device, then open it here on the other device. Nothing is uploaded; the file stays with you. Surahs saved for offline listening stay on this device; save them again on the other one.",
+      save: "Save a backup file", load: "Restore from a file", ok: "Restored. The page will reload.", bad: "This file is not a Sakina backup.", ask: "Replace the progress on this device with the one in this file? What is on this device now will be replaced.", fail: "Could not restore: the device has no room to save it. Nothing on this device was changed. Free some space and try again." }
+    : { t: "انقل تقدّمك إلى جهاز آخر", p: "احفظ ملفًا فيه كل ما تحفظه سكينة على هذا الجهاز، ثم افتحه من هنا على الجهاز الآخر. لا يُرفع شيء إلى أي مكان، ويبقى الملف معك. السور المحفوظة للاستماع بدون نت تبقى على هذا الجهاز، فاحفظها من جديد على الجهاز الآخر.",
+      save: "احفظ نسخة من تقدّمك", load: "استرجع نسخة من ملف", ok: "تمت الاستعادة، وستُحدَّث الصفحة الآن.", bad: "هذا الملف ليس نسخة من سكينة.", ask: "هل تستبدل تقدّم هذا الجهاز بما في الملف؟ سيحل ما في الملف محل ما على الجهاز الآن.", fail: "تعذّر الاسترجاع لعدم توفر مساحة كافية، ولم يتغيّر شيء على الجهاز. أفرغ بعض المساحة ثم جرّب مرة أخرى." };
   html += card(B.t, "<p>" + esc(B.p) + '</p><p class="prog-backup"><button type="button" class="chip" id="progBackup">' + esc(B.save) +
     '</button> <button type="button" class="chip" id="progRestore">' + esc(B.load) + '</button><input type="file" id="progRestoreFile" accept="application/json,.json" hidden></p>' +
     '<p class="muted" id="progBackupMsg" role="status"></p>');
@@ -266,7 +266,10 @@
   root.innerHTML = html;
 
   (function backup() {
-    var skip = function (k) { return /^sakina:(c:|lru:)/.test(k); };
+    /* CX audit Dec 31: caches are left out, and so are entries that only describe this device (the list of surahs whose
+       audio files sit in this browser, install and notification prompts), since they mean nothing on another device. */
+    var skip = function (k) { return /^sakina:(c:|lru:|pt:|offlineSaved$|push-state$|pwa-install-at$|notify-offer-at$)/.test(k); };
+    var cache = function (k) { return /^sakina:(c:|lru:|pt:)/.test(k); };
     var mine = function (k) { return typeof k === "string" && /^sakina[:\-]/.test(k) && !skip(k); };
     var msg = document.getElementById("progBackupMsg"), file = document.getElementById("progRestoreFile");
     var save = document.getElementById("progBackup"), load = document.getElementById("progRestore");
@@ -288,7 +291,23 @@
         var keys = o && o.app === "sakina" && o.data && typeof o.data === "object" ? Object.keys(o.data).filter(function (k) { return mine(k) && typeof o.data[k] === "string"; }) : [];
         if (!keys.length) { msg.textContent = B.bad; return; }
         if (!confirm(B.ask)) return;
-        keys.forEach(function (k) { try { localStorage.setItem(k, o.data[k]); } catch (e) {} });
+        /* CX audit Dec 31 (01, 03): a real replace, checked before it says done. What this device had is kept aside first;
+           refetchable caches are cleared to make room; every entry is written and read back. If any write fails, the device
+           goes back to exactly what it had and the page does not reload. */
+        var before = {}, all = [];
+        try { for (var i = 0; i < localStorage.length; i++) all.push(localStorage.key(i)); } catch (e) {}
+        all.forEach(function (k) { if (mine(k)) before[k] = localStorage.getItem(k); });
+        var ok = true;
+        try {
+          all.forEach(function (k) { if (typeof k === "string" && cache(k)) localStorage.removeItem(k); });
+          Object.keys(before).forEach(function (k) { localStorage.removeItem(k); });
+          keys.forEach(function (k) { localStorage.setItem(k, o.data[k]); if (localStorage.getItem(k) !== o.data[k]) throw new Error("verify"); });
+        } catch (e) { ok = false; }
+        if (!ok) {
+          try { keys.forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
+          Object.keys(before).forEach(function (k) { try { localStorage.setItem(k, before[k]); } catch (e) {} });
+          msg.textContent = B.fail; return;
+        }
         msg.textContent = B.ok; setTimeout(function () { location.reload(); }, 900);
       };
       r.readAsText(f);

@@ -26,7 +26,7 @@ from pathlib import Path
 import prayer_render
 
 DATA = Path(__file__).resolve().parent / "data"
-CITIES = ("dubai", "cairo", "riyadh")
+CITIES = ("dubai", "abu-dhabi", "cairo", "riyadh")
 PLACEHOLDER = '<div id="rmCitiesStatic"></div>'
 RAMADAN_START = Date(2027, 2, 8)  # 1 Ramadan 1448, Umm al-Qura (see docstring)
 RAMADAN_END = Date(2027, 3, 9)    # 30 Ramadan 1448 at the latest, same calendar
@@ -91,7 +91,7 @@ def card(slug: str, entry: dict, meta: dict, en: bool) -> str:
                     f"are on Sakina:\n{share_url(slug, en)}")
         wa_label, full_label = "Share on WhatsApp", f"Full prayer times in {name}"
         full_href = f"/en/prayer-times/{slug}/"
-        method_line = f"Method: {method} · {meta['timezone']}"
+        method_line = f"Method: {method}, {name} time"  # Dec 31 sweep: no raw "Asia/Dubai" on the page
     else:
         name = meta["name_ar"]
         method = prayer_render.METHOD_AR[entry["method"]]
@@ -120,7 +120,7 @@ def card(slug: str, entry: dict, meta: dict, en: bool) -> str:
                     f"وإمساكية رمضان ١٤٤٨ وخطة الختمة في سكينة:\n{share_url(slug, en)}")
         wa_label, full_label = "شارك واتساب", f"مواقيت الصلاة كاملة في {name}"
         full_href = f"/prayer-times/{slug}/"
-        method_line = f"طريقة الحساب: {method} · {meta['timezone']}"
+        method_line = f"طريقة الحساب: {method}، بتوقيت {name}"
     wa = "https://wa.me/?text=" + urllib.parse.quote(text)
     return (f'<article class="rm-city-card" data-city="{slug}" data-date="{g.isoformat()}">'
             f'<h3>{html.escape(name)}</h3>'

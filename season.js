@@ -201,8 +201,8 @@
     el.id = "seasonCard"; el.className = "season-card"; el.setAttribute("aria-label", s ? s.title : "صيام الأيام دي");
     el.innerHTML = html;
     [].forEach.call(el.querySelectorAll("details"), function (d, i) { if (wasOpen[i]) d.open = true; });
-    /* Dec 30 (row 133, his note): the choice of the set comes first, then the season, then the duas */
-    var more = host.querySelector(".adh-disclosure>.adh-more");
+    /* Dec 30 (row 133) and Dec 31 (row 155, his notes): the choice of the set, then the season whole on the first screen, then the adhkar */
+    var more = host.querySelector(".adh-disclosure>#aStrip") || host.querySelector(".adh-disclosure>#adhContent") || host.querySelector(".adh-disclosure>.adh-more");
     if (more) more.parentNode.insertBefore(el, more); else host.insertBefore(el, host.firstElementChild);
     el.addEventListener("click", function (e) {
       if (e.target.closest("[data-sc-remind]")) { track("season_remind_open"); window.SakinaReminders.showSettings(); }

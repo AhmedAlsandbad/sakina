@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 # gzipped KB; set Dec 31 about 5% above the sizes then, so growth shows; lower them as files get lighter (row 79)
 BUDGET_GZ_KB = {
-    "index.html": 52, "app.bundle.css": 28, "ui-part2.css": 142, "ui-refresh.css": 4.5,
+    "index.html": 52, "app.bundle.css": 28, "ui-part2.min.css": 110, "ui-refresh.css": 4.5,
     "app-core.js": 119, "data.js": 7, "app.js": 1.5, "scene-alive.js": 30, "scenery.js": 22, "home-hub.js": 21,
     "ui-refresh.js": 24, "motion.js": 4.5, "sakina-tools.js": 34, "seo.js": 2, "seo-core.js": 35, "sw.js": 0.5,
 }

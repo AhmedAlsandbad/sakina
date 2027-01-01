@@ -85,6 +85,7 @@
   const to12 = v => {
     const [h, m] = String(v || "").replace(/\s*\(.+\)\s*$/, "").split(":").map(Number);
     if (!Number.isFinite(h)) return String(v || "");
+    try { if (localStorage.getItem("sakina:clock24") === "true") return `${ar(h)}:${ar(String(m).padStart(2, "0"))}`; } catch (e) {}
     return `${ar(((h + 11) % 12) + 1)}:${ar(String(m).padStart(2, "0"))} ${EN ? (h >= 12 ? "PM" : "AM") : (h >= 12 ? "م" : "ص")}`;
   };
 

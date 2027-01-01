@@ -406,14 +406,18 @@
         if (input && input.value.trim()) live();
       }).catch(function () {});
     }
-    function pages(nq) {
+    function pages(nq, rec) {
       if (!SITE || !nq || nq.length < 2) return [];
       var words = nq.split(" ").map(function (w) { return w.replace(/^ال(?=..)/, ""); }).filter(function (w) { return w.length > 1; });
       if (!words.length) return [];
       /* row 29 (his audit): «يس» matched «باريس»; a typed word now has to start a word of the title or keywords */
-      return SITE.filter(function (e) { var tk = e.tk || (e.tk = e.n.split(" ")); return words.every(function (w) { return tk.some(function (t) { return t.indexOf(w) === 0; }); }); }).slice(0, 5);
+      return SITE.filter(function (e) { if ((e.k === "قارئ") !== !!rec) return false; var tk = e.tk || (e.tk = e.n.split(" ")); return words.every(function (w) { return tk.some(function (t) { return t.indexOf(w) === 0; }); }); }).slice(0, 5);
     }
-    var normName = function (t) { return String(t || "").replace(/[\u064B-\u065F\u0670\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/^سوره\s+/, "").replace(/\s+/g, " ").trim(); };
+    /* Dec 31 brand audit: common misspellings people type (قرءان، سكنية، Koran, Azkar,
+       Roqya) fold to the canonical word, so internal search finds the right page.
+       Titles stay correctly spelled; only the query/index keys are folded. */
+    var SPELL = { "قرءان": "قران", "قراءن": "قران", "سكنيه": "سكينه", "koran": "quran", "quraan": "quran", "azkar": "adhkar", "athkar": "adhkar", "roqya": "ruqyah", "ruqya": "ruqyah", "sakinah": "sakina" };
+    var normName = function (t) { return String(t || "").toLowerCase().replace(/['\u2019]/g, "").replace(/[\u064B-\u065F\u0670\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/^سوره\s+/, "").replace(/\s+/g, " ").trim().split(" ").map(function (w) { return SPELL[w] || w; }).join(" "); };
     function live() {
       var q = input.value.trim(), view = $("#v-quran");
       view.classList.toggle("q-searching", !!q);
@@ -457,7 +461,7 @@
       box = html("section", "qs qs-top");
       box.id = "ayahSearch"; box.setAttribute("aria-label", "البحث في القرآن: سورة أو قارئ أو آية");
       box.innerHTML = '<div class="search">' + IC.search + '<input id="ayahQ" type="search" placeholder="ابحث عن سورة أو قارئ أو آية أو ذكر" autocomplete="off" enterkeyhint="search" aria-label="ابحث عن سورة أو قارئ أو آية أو ذكر أو مدينة" aria-describedby="ayahQStatus"></div><div class="qs-surahs" hidden></div>';
-      view.insertBefore(box, view.firstElementChild && view.firstElementChild.nextElementSibling);
+      var now = $("#qNow", view); view.insertBefore(box, now ? now.nextSibling : view.firstElementChild && view.firstElementChild.nextElementSibling);
       var hitsBox = html("section", "qs qs-hits");
       hitsBox.id = "ayahHits"; hitsBox.hidden = true; hitsBox.setAttribute("aria-label", "الآيات");
       hitsBox.innerHTML = '<div class="group-h">الآيات</div><p class="qs-status" id="ayahQStatus" aria-live="polite"></p><ol class="qs-list"></ol><button type="button" class="more qs-more" hidden>عرض المزيد</button>';
@@ -553,7 +557,7 @@
       if (b.dataset.act === "more") { var x = li.querySelector(".qs-extra"), open = x.hidden; x.hidden = !open; b.setAttribute("aria-expanded", String(open)); if (open) b.hidden = true; return; }
       ayahAction(b.dataset.act, s, a);
     }
-    return { mount: mount, normName: normName, alias: ALIAS, groups: GROUPS, playGroup: playGroup, groupHref: groupHref, loadSite: loadSite, pages: function (nq) { return pages(nq); } };
+    return { mount: mount, normName: normName, alias: ALIAS, groups: GROUPS, playGroup: playGroup, groupHref: groupHref, loadSite: loadSite, pages: function (nq) { return pages(nq); }, reciterPages: function (nq) { return pages(nq, true); } };
   })();
   function ayahAction(kind, s, a) {
     if (kind === "listen") listenAyah(s, a);
@@ -758,7 +762,7 @@
     var quranNames = null;
     quran().then(function (d) { quranNames = d.names; paint(); }).catch(function () {});
     function mount() {
-      var view = $("#v-quran"), entry = view && ($(".mushaf-entry", view) || $("#qOpenMushaf", view));
+      var view = $("#v-quran"), entry = view && ($(".mushaf-entry", view) || $("#ayahSearch", view) || $("#qNow", view) || $("#qOpenMushaf", view));
       if (!entry || $("#khatmaCard")) return;
       card = html("section", "st-card kh");
       card.id = "khatmaCard"; card.setAttribute("aria-label", "خطة الختمة والورد اليومي");
@@ -1002,7 +1006,7 @@
         '</g><g class="qb-needle"><path d="M100 30 L108 100 L100 92 L92 100 Z"/><rect x="92" y="18" width="16" height="16" rx="2"/></g><circle cx="100" cy="100" r="5" class="qb-hub"/>' +
         '<g class="qb-rose qb-letters"><text x="100" y="58" text-anchor="middle">ش</text><text x="100" y="152" text-anchor="middle">ج</text><text x="150" y="105" text-anchor="middle">ق</text><text x="50" y="105" text-anchor="middle">غ</text></g></svg></div>' +
         '<div class="qb-info"><p class="qb-main"></p><p class="qb-sub dim"></p><div class="qb-acts"><button type="button" class="chip primary" data-compass>تشغيل البوصلة</button><button type="button" class="chip" data-geo>استخدم موقعي</button></div><p class="qb-note dim" aria-live="polite"></p></div></div>';
-      times.parentNode.insertBefore(card, times.nextSibling);
+      var ps = $("#pStrip"); times.parentNode.insertBefore(card, (ps || times).nextSibling);
       $("[data-compass]", card).onclick = compass;
       $("[data-geo]", card).onclick = locate;
       paint();
@@ -1096,7 +1100,7 @@
     function loadCard() {
       if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
       return new Promise(function (res, rej) {
-        var sc = document.createElement("script"); sc.src = "/verse-card.js?v=a1940818"; sc.async = true;
+        var sc = document.createElement("script"); sc.src = "/verse-card.js?v=fb911774"; sc.async = true;
         sc.onload = function () { window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card")); }; sc.onerror = rej;
         document.head.appendChild(sc);
       });
@@ -1126,17 +1130,25 @@
   /* Dec 26: while a surah plays and the mushaf is open, the recited ayah is announced so the mushaf can light it
      and turn to its page (timings from mp3quran's ayah-timings, the same as the player's text view). */
   (function recited() {
-    var tm = null, key = "", lastA = 0;
+    var tm = null, key = "", lastA = 0, words = null, said = 0;
+    /* row 161: the same ayah, with its words, for the small player (living.js) */
+    var say = function (s, a) { if (!s && !said) return; said = s ? s + ":" + a : 0; try { document.dispatchEvent(new CustomEvent("sakina:nowayah", { detail: s ? { surah: s, ayah: a, text: words && words[a - 1] || "" } : {} })); } catch (e) {} };
     setInterval(function () {
-      var qr = $("#qReading"); if (!qr || qr.hidden || document.hidden) return;
-      var i = app.info(); if (!i || !i.item || i.item.kind !== "file" || !i.n || !i.playing) return;
+      if (document.hidden) return;
+      var i = app.info(); if (!i || !i.item || i.item.kind !== "file" || !i.n) { say(0); return; } if (!i.playing) return;
       var k = (i.item.key || "") + "|" + i.n;
-      if (k !== key) { key = k; tm = null; lastA = 0; timingsFor(i.n).then(function (r) { if (key === k) tm = r.timings || []; }).catch(function () { tm = []; }); return; }
+      if (k !== key) { key = k; tm = null; lastA = 0; words = null; say(0);
+        timingsFor(i.n).then(function (r) { if (key !== k) return; tm = r.item && r.item.key === i.item.key && r.timings || [];
+          if (tm.length) return textApi().then(function (api) { return api.fetchText(i.n); }).then(function (t) { if (key === k) words = t.ayahs; }); }).catch(function () { if (key === k && !tm) tm = []; }); return; }
       if (!tm || !tm.length) return;
       var au = document.getElementById("audio"); if (!au) return;
       var ms = au.currentTime * 1000, a = 0;
       for (var j = 0; j < tm.length; j++) { if (tm[j][1] <= ms && (tm[j][2] == null || ms < tm[j][2])) { a = tm[j][0]; break; } }
-      if (a && a !== lastA) { lastA = a; try { document.dispatchEvent(new CustomEvent("sakina:recitedayah", { detail: { surah: i.n, ayah: a } })); } catch (e) {} }
+      if (!a) return;
+      if (said !== i.n + ":" + a && words) say(i.n, a);
+      /* the mushaf is told only while it is open: it turns to the page of this ayah */
+      var qr = $("#qReading"); if (!qr || qr.hidden) { lastA = 0; return; }
+      if (a !== lastA) { lastA = a; try { document.dispatchEvent(new CustomEvent("sakina:recitedayah", { detail: { surah: i.n, ayah: a } })); } catch (e) {} }
     }, 700);
   })();
   /* Dec 30 (row 124): the Arabic meanings of an ayah's words, word for word from «الميسر في غريب القرآن الكريم»
@@ -1395,7 +1407,7 @@
         ref.parentNode.insertBefore(chip, ref.nextSibling);
         chip.onclick = function () { var it = cur(); if (!it) return; if (jobs[it.url] || isSaved(it.url)) remove(it.url); else save(it); };
       }
-      var view = $("#v-quran"), after = view && ($("#khatmaCard", view) || $(".mushaf-entry", view) || $("#qOpenMushaf", view));
+      var view = $("#v-quran"), after = view && ($("#radMore", view) || $("#khatmaCard", view) || $(".mushaf-entry", view) || $("#qOpenMushaf", view)); /* what was saved is sound, so it lives in the listening side, after the radios */
       if (after && !$("#offlineCard")) {
         card = html("section", "st-card off"); card.id = "offlineCard"; card.setAttribute("aria-label", "التلاوات المحفوظة للاستماع بدون إنترنت");
         after.parentNode.insertBefore(card, after.nextSibling);
@@ -1499,6 +1511,8 @@
       if (rq.length > 1) {
         var rr = recs.filter(function (r) { var rn = nn(r.name); if (r.aliases && r.aliases.toLowerCase().includes(nq.toLowerCase())) return true; return rn.split(" ").some(function (w) { return w.replace(/^ال/, "").indexOf(rq) === 0; }) || rn.indexOf(nq) === 0; }).slice(0, 5);
         o += group("القرّاء", rr.map(function (r) { return '<a class="hs-row" href="#quran" data-h="rec" data-id="' + r.id + '"><b>' + esc(r.name) + '</b><small>افتح القارئ</small></a>'; }).join(""));
+        /* CX audit Dec 31 (09): when the full reciters list could not load, the reciters with their own page still show */
+        if (!recs.length) o += group("القرّاء", Search.reciterPages(nq.replace(/(^| )ال/g, "$1")).map(function (e) { return '<a class="hs-row" data-h="page" href="' + esc(e.u) + '"><b>' + esc(e.t) + '</b><small>صفحة القارئ</small></a>'; }).join(""));
       }
       /* stations */
       var sts = (window.SAKINA && SAKINA.STATIONS) || [];
@@ -1519,7 +1533,8 @@
             + '<button type="button" class="chip" data-h="ayahListen" data-s="' + r.s + '" data-a="' + r.a + '">استمع</button></div>'; }).join("")
           + (hits.length > 4 ? '<button type="button" class="more hs-all" data-h="allAyat">كل الآيات (' + ard(hits.length) + ')</button>' : "");
       }
-      o += group("الآيات", ay);
+      /* CX audit Dec 31 (10): the heading says these are words found in the Quran's ayat, so a search for «أحاديث» does not read as hadith */
+      o += group("في آيات القرآن", ay);
       /* Dec 30 (his iPhone, a reciter not on the site yet): words that read like a name get the reciters list, a number the 2:255 hint */
       var looksName = !/[0-9٠-٩:]/.test(q) && q.replace(/\s+/g, "").length > 2;
       res.innerHTML = o || '<p class="hs-none">مفيش نتايج لـ«' + esc(q) + '».' + (looksName
