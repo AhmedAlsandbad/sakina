@@ -49,7 +49,7 @@
   function place() {
     frame = 0; if (done) return;
     var b = box(); if (!b) { ring.classList.remove("in"); return; }
-    var p = i === 2 ? 0 : 6, e = shown(STEPS[i][0])[0], rad = parseFloat(getComputedStyle(e).borderTopLeftRadius) || 0;
+    var p = [6, 6, 0, 3][i], e = shown(STEPS[i][0])[0], rad = parseFloat(getComputedStyle(e).borderTopLeftRadius) || 0;
     var x = Math.max(2, b.l - p), y = b.t - p, w = Math.min(innerWidth - 2, b.l + b.w + p) - x, h = b.h + 2 * p;
     ring.style.cssText = "width:" + w + "px;height:" + h + "px;border-radius:" + Math.min(h / 2, rad + p) + "px;transform:translate(" + x + "px," + y + "px)";
     ring.classList.add("in");
@@ -59,7 +59,7 @@
     var s = card.querySelector("svg").getBoundingClientRect(), a = under ? 0 : Math.atan2(mid - (s.left + s.width * .72), Math.max(40, s.top - b.t)) * 180 / Math.PI;
     card.querySelector(".gd-an").style.transform = "rotate(" + Math.max(-52, Math.min(40, a)).toFixed(1) + "deg)";
   }
-  function ask() { if (!frame) frame = requestAnimationFrame(place); }
+  function ask(e) { if (e) ring.classList.remove("go"); if (!frame) frame = requestAnimationFrame(place); }
   /* bring the part into the clear space between the top line and the card */
   function clear() {
     var b = box(); if (!b) return;
@@ -67,7 +67,7 @@
     if (e.closest(".tabs-bottom")) return;
     if (e.closest("header")) { if (b.t < 0) to = 0; }
     else if (b.t < top || b.t + b.h > low) to = Math.max(0, scrollY + b.t - Math.max(top, (top + low - b.h) / 2));
-    if (to !== null) scrollTo({ top: to, behavior: calm ? "instant" : "smooth" });
+    if (to !== null) { ring.classList.remove("go"); scrollTo({ top: to, behavior: calm ? "instant" : "smooth" }); }
   }
   function fill() {
     var s = STEPS[i], last = i === STEPS.length - 1;
@@ -114,7 +114,7 @@
     ["click", "input", "focusin"].forEach(function (ev) { document.addEventListener(ev, away, true); });
     document.addEventListener("playing", played, true); document.addEventListener("keydown", key, true);
     clear(); place(); requestAnimationFrame(function () { requestAnimationFrame(function () { card.classList.add("in"); }); });
-    setTimeout(ask, 480);
+    setTimeout(function () { if (!done) ask(); }, 480);
   }
   /* never over something already started: wait for a quiet moment on the home view, and give up after a minute */
   var last = 0, tries = 0, EV = ["pointerdown", "keydown", "input", "wheel", "touchmove"];
