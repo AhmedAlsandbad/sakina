@@ -944,3 +944,35 @@ def part_type(pw, eng="chromium"):
     for (k, s), us in sorted(small.items(), key=lambda x: -len(x[1])): print("small", s, k, len(us), sorted(us)[0])
     for k, v in sorted(digits.items(), key=lambda x: -len(x[1])): print("digits", k, len(v)); [print("   ", x) for x in sorted(v)[:14]]
     b.close()
+
+def part_cards(pw, eng="webkit"):
+    """rows 167-171: the three cards in both themes and languages, folded and open; the words as on main"""
+    b = getattr(pw, eng).launch(); ok = _ok(eng); B = serve(OLD); T = "()=>{const q=s=>[...document.querySelectorAll(s)].map(e=>e.textContent.trim().replace(/\\s+/g,' '));return [q('#ayahDayText'),q('#sadaqaTitle'),q('.dedication-names li,.dc-names li'),q('.dedication-prayer,.dc-prayer'),q('section :is(.dedication-details,.dc-dua) .dua'),q('.dedication-sub,.dc-sub'),q('.dedication-details .chip,.dc-dua .dc-acts .dc-btn'),q('.dedication-share-note,.dc-dua .dc-src')]}"
+    Q = "()=>{const o=[];document.querySelectorAll('.dc :is(p,b,small,a,button,summary,span,li,h2),.friday-card .friday-head :is(h2,p,span)').forEach(e=>{if(!e.getClientRects().length||e.classList.contains('sr-only'))return;if(e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).display!=='inline')o.push('wide '+(e.id||e.className)+' '+e.textContent.slice(0,20));if(parseFloat(getComputedStyle(e).fontSize)<12.9)o.push('small '+(e.id||e.className))});return [o,document.documentElement.scrollWidth-innerWidth]}"
+    for u in ("/", "/en/"):
+        for w, h, th, m in ((440, 900, "light", 600), (440, 900, "dark", 1290), (320, 700, "light", 1010), (1280, 900, "light", 600), (1280, 900, "dark", 1290)):
+            t = f"cards {u} {w} {th}"; n = f"{O}/site-cd-{eng}-{u.strip('/') or 'ar'}-{w}-{th}"
+            try:
+                p = page(b, th, m, w, h); errs = []; p.on("pageerror", lambda e: errs.append(str(e))); p.goto(A + u, wait_until="load"); settle(p); p.add_style_tag(content=".tabs-bottom,header.top,.dock{visibility:hidden!important}")
+                if w == 440 and th == "light":
+                    o = page(b, th, m, w, h); o.goto(B + u, wait_until="load"); settle(o); a, c = o.evaluate(T), p.evaluate(T); ok(t + " words as on main", a == c, [a, c]); o.context.close()
+                for s, k in (("#ayahDay", "ayah"), (".dc-sadaqa", "sadaqa"), (".friday-card", "friday")):
+                    p.evaluate("s=>document.querySelector(s).scrollIntoView({block:'start',behavior:'instant'})", s); p.wait_for_timeout(2600); p.locator(s).first.screenshot(path=f"{n}-{k}.png")
+                if w == 440:
+                    p.evaluate("()=>{const m=document.querySelector('#ayahDayMore');if(m){m.hidden=false;m.open=true;const t=document.querySelector('#ayahDayTafsir');t.hidden=false;if(!t.textContent)t.textContent='نص تجربة للتفسير هنا علشان نشوف المسافات والسطور لما يفتح.'}document.querySelector('.dc-dua').open=true}"); p.wait_for_timeout(700)
+                    for s, k in (("#ayahDay", "ayah-open"), (".dc-sadaqa", "sadaqa-open")): p.evaluate("s=>document.querySelector(s).scrollIntoView({block:'start',behavior:'instant'})", s); p.wait_for_timeout(600); p.locator(s).first.screenshot(path=f"{n}-{k}.png")
+                r = p.evaluate(Q); ok(t + " fits", not r[0] and r[1] <= 0, r); ok(t + " no errors", not errs, errs[:3]); print("info", eng, t, p.evaluate("()=>[...document.querySelectorAll('#v-radio>*')].filter(e=>e.offsetHeight>2).map(e=>{const r=e.getBoundingClientRect();return [e.id||e.className.split(' ').slice(0,2).join('.'),Math.round(r.top+scrollY),Math.round(r.bottom+scrollY)]}).sort((a,c)=>a[1]-c[1])")); p.context.close()
+            except Exception as e: ok(t + " run", False, str(e)[:300])
+    b.close()
+
+def part_stage(pw, eng="chromium"):
+    """the player's full screen in Paper, Night and Auto"""
+    b = getattr(pw, eng).launch(); ok = _ok(eng)
+    for th, saved, want in (("light", None, "paper"), ("dark", None, "night"), ("light", "amber", "paper"), ("dark", "sand", "paper"), ("light", "night", "night")):
+        try:
+            p = page(b, th, 600, 440, 900); errs = []; p.on("pageerror", lambda e: errs.append(str(e)))
+            if saved: p.context.add_init_script("localStorage.setItem('sakina:stage',JSON.stringify({theme:'%s'}))" % saved)
+            p.goto(A + "/", wait_until="load"); settle(p); p.evaluate("()=>{const go=()=>{const s=document.createElement('script');s.src='/player-stage.js';document.head.append(s)};if(!window.sakinaPlayerText){const l=document.createElement('script');l.src='/player-text.js';l.onload=go;document.head.append(l)}else go()}"); p.wait_for_timeout(2500)
+            print("info stage", p.evaluate("()=>[!!window.sakinaPlayerText,window.sakinaStage&&Object.keys(window.sakinaStage)]")); p.evaluate("()=>{const s=window.sakinaStage;s&&(s.open||s.show||s.toggle).call(s)}"); p.wait_for_timeout(1500); g = p.evaluate("()=>{const e=document.querySelector('.stg');return e&&[e.dataset.theme,e.hidden]}"); ok(f"stage {th} {saved}", g and g[0] == want, g); p.screenshot(path=f"{O}/site-stg-{th}-{saved}.jpg", type="jpeg", quality=80); ok(f"stage {th} {saved} errors", not errs, errs[:2]); p.context.close()
+        except Exception as e: ok(f"stage {th} {saved} run", False, str(e)[:300])
+    b.close()
