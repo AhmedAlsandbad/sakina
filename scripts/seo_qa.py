@@ -144,6 +144,7 @@ def main() -> int:
     hreflangs: dict[str, dict[str, str]] = {}
     indexable_urls: set[str] = set()
     linked_urls: set[str] = set()
+    inbound_sources: dict[str, set[str]] = {}
     analytics_pages = 0
 
     pages = []
@@ -295,6 +296,7 @@ def main() -> int:
             target_url = linked_page_url(href, path)
             if target_url and target_url != expected:
                 linked_urls.add(target_url)
+                inbound_sources.setdefault(target_url, set()).add(expected)
 
     sitemap_path = ROOT / "sitemap.xml"
     if not sitemap_path.exists():
@@ -409,6 +411,13 @@ def main() -> int:
     orphaned = sorted((indexable_urls - {"/"}) - linked_urls)
     for u in orphaned:
         errors.append(f"orphan indexable page: {u} has no inbound HTML link from another page")
+    # Weak-inbound guard (Jan 2 full crawl): a page linked only from its hub
+    # and language twin (2 sources) is effectively buried. New adhkar
+    # categories shipped that way twice; fail so the ring/related maps grow.
+    for u in sorted(indexable_urls - {"/"}):
+        n = len(inbound_sources.get(u, ()))
+        if 0 < n < 3:
+            errors.append(f"weak inbound links: {u} linked from only {n} page(s)")
 
     robots_path = ROOT / "robots.txt"
     if not robots_path.exists():

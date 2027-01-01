@@ -1179,6 +1179,15 @@ def build_adhkar(ctx: Ctx) -> list[dict]:
                    "calamity": ["condolence", "dua-for-deceased", "istighfar"],
                    "visiting-graves": ["dua-for-deceased", "condolence", "istighfar"]}
         others = [(f"/en/adhkar/{o}/", names[o]) for o in related.get(slug, ADHKAR_MAIN) if o != slug and o in names][:4]
+        # Ring-link next two registry categories (mirrors Arabic): Dec 30
+        # Hisn categories are in no curated map and sat at indegree 2.
+        order = list(names)
+        if slug in order:
+            i = order.index(slug)
+            for k in (1, 2):
+                o = order[(i + k) % len(order)]
+                if (f"/en/adhkar/{o}/", names[o]) not in others:
+                    others.append((f"/en/adhkar/{o}/", names[o]))
         n = len(cat["texts"])
         # Dec 29 audit: titles and intros promised a translation and transliteration
         # that some pages lack (e.g. Wearing Clothes), and composite duas were

@@ -559,6 +559,17 @@ def add_phase2(main_html: str, path: str, en: bool) -> str:
               '<a href="/prayer-times/">مواقيت الصلاة والقبلة</a> · '
               '<a href="/ruqyah/">الرقية الشرعية مكتوبة ومسموعة</a> · '
               '<a href="/surahs/al-kahf/">سورة الكهف</a></p></section>')
+    elif path in ("about", "why-sakina", "contact", "en/about", "en/why-sakina", "en/contact"):
+        # Widgets page sat at indegree 2 (Jan 2 crawl); link it where site
+        # owners reading about Sakina will actually see the offer.
+        if en:
+            block = ('<section class="box phase2"><h2>Free widgets for your website</h2><p>'
+              'Add the <a href="/en/widgets/">ayah of the day, live Quran radio and prayer times '
+              'widgets</a> to your site with one snippet — free, no ads, attribution optional.</p></section>')
+        else:
+            block = ('<section class="box phase2"><h2>ويدجت مجانية لموقعك</h2><p>'
+              'أضف <a href="/widgets/">ويدجت آية اليوم وإذاعة القرآن ومواقيت الصلاة</a> '
+              'إلى موقعك بسطر واحد — مجانًا من غير إعلانات، ونسبة المصدر اختيارية.</p></section>')
     if not block:
         return main_html
     at = main_html.rfind("</article>")
@@ -1157,6 +1168,17 @@ def add_cluster_content(main_html: str, page: dict, en: bool, content: dict) -> 
                  json.loads((DATA / "registries.json").read_text(encoding="utf-8"))["adhkar"]}
         links = [f'<a href="/adhkar/{o}/">{esc(names[o])}</a>'
                  for o in related.get(slug, []) if o in names and o != slug]
+        # Ring-link the next two registry categories: the 32 Hisn categories
+        # added Dec 30 are in no curated map, so they sat at indegree 2
+        # (hub + twin). The ring guarantees every category real inbound links.
+        order = list(names)
+        if slug in order:
+            i = order.index(slug)
+            for k in (1, 2):
+                o = order[(i + k) % len(order)]
+                link = f'<a href="/adhkar/{o}/">{esc(names[o])}</a>'
+                if link not in links:
+                    links.append(link)
         if slug in ("dua-for-pain", "visiting-sick"):  # row 89: pain and visiting the sick go with the ruqyah page
             links.append('<a href="/ruqyah/">الرقية الشرعية من القرآن والسنة</a>')
         links.append('<a href="/tasbih/">سبحة إلكترونية وعدّاد تسبيح</a>')
