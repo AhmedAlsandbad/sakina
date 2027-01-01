@@ -898,3 +898,26 @@ def part_heads(pw, eng="chromium"):
             if w in (844, 1280, 1440): p.screenshot(path=f"{O}/site-hd-{eng}-{w}-{u.strip('/').replace('/', '_') or 'home'}.jpg", type="jpeg", quality=80, clip={"x": 0, "y": 0, "width": w, "height": 120})
             p.context.close()
     b.close()
+
+def part_guide(pw, eng="webkit"):
+    """row 165: the first-visit guide, step by step: the ring on the real part, the card never over it, once only, the scene as it was"""
+    b = getattr(pw, eng).launch(); ok = _ok(eng)
+    NEW = "try{if(!sessionStorage.getItem('g0')){sessionStorage.setItem('g0','1');localStorage.removeItem('sakina:tipsSeen')}}catch(e){}"
+    SC = "()=>['#hubScene','#hubPrayers','.scene-title','.scene-acts','.hub-search'].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return [Math.round(r.left),Math.round(r.top+scrollY),Math.round(r.width),Math.round(r.height)]})"
+    G = "()=>{const c=document.querySelector('.gd.in'),r=document.querySelector('.gd-r.in');if(!c||!r)return null;const a=c.getBoundingClientRect(),b=r.getBoundingClientRect(),R=x=>[x.left,x.top,x.right,x.bottom].map(Math.round);return {card:R(a),ring:R(b),over:Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left))*Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)),t:c.querySelector('.gd-t').textContent,n:c.querySelector('.gd-n').textContent,b:[...c.querySelectorAll('button')].filter(x=>x.offsetWidth).map(x=>x.textContent+' '+Math.round(x.offsetHeight)),wide:document.documentElement.scrollWidth-innerWidth,vh:innerHeight}}"
+    runs = [("/", 440, 763, "light", 600), ("/", 440, 763, "dark", 1290), ("/en/", 440, 763, "light", 600), ("/", 320, 568, "light", 600), ("/", 1280, 800, "light", 600), ("/en/", 1280, 800, "dark", 1290)]
+    for u, w, h, th, m in runs:
+        t = f"guide {u} {w} {th}"; n = f"{O}/site-gd-{eng}-{u.strip('/') or 'ar'}-{w}-{th}"
+        try:
+            p = page(b, th, m, w, h); p.goto(A + u, wait_until="load"); settle(p); base = p.evaluate(SC); p.context.close()
+            p = page(b, th, m, w, h); errs = []; p.on("pageerror", lambda e: errs.append(str(e))); p.context.add_init_script(NEW); p.goto(A + u, wait_until="load")
+            p.wait_for_selector(".gd.in", timeout=20000); p.wait_for_timeout(1500); ok(t + " scene as it was", p.evaluate(SC) == base, [base, p.evaluate(SC)])
+            for k in range(4):
+                g = p.evaluate(G); print("info", eng, t, k + 1, g); ok(f"{t} step {k+1} shown", g is not None)
+                if g: ok(f"{t} step {k+1} clear", g["over"] == 0 and g["ring"][1] >= -8 and g["ring"][3] <= g["vh"] + 8 and g["card"][1] > 60 and g["wide"] <= 0, g)
+                p.screenshot(path=f"{n}-{k+1}.jpg", type="jpeg", quality=82); p.click(".gd-go"); p.wait_for_timeout(1500)
+            ok(t + " ends", p.evaluate("!document.querySelector('.gd,.gd-r')")); ok(t + " no errors", not errs, errs[:3])
+            if w == 440 and th == "light": p.reload(wait_until="load"); p.wait_for_timeout(9000); ok(t + " once only", p.evaluate("!document.querySelector('.gd')")); p.goto(A + u + "?guide=1", wait_until="load"); p.wait_for_timeout(9000); ok(t + " opens again by link", p.evaluate("!!document.querySelector('.gd.in')")); p.evaluate("document.querySelector('.hub-search').click()"); p.wait_for_timeout(1200); ok(t + " search ends it", p.evaluate("!document.querySelector('.gd.in')"))
+            p.context.close()
+        except Exception as e: ok(t + " run", False, str(e)[:300])
+    b.close()
