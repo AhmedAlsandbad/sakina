@@ -4247,7 +4247,6 @@ html body #v-radio .discover-tools{margin-top:0!important}
 html body #stations>.station-fav.focus .st{border-color:color-mix(in srgb,var(--gold) 72%,transparent)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 45%,transparent),0 14px 26px -18px rgba(0,0,0,.5)!important}
 .oa-till{white-space:nowrap}
 @media(max-width:759px){.oa-till{display:block}}
-@media(min-width:760px){.oa-till::before{content:"· "}}
 @media(prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) :is(.go-strip>*,.go-strip svg){transition:transform .22s cubic-bezier(.2,.8,.3,1),background-color .2s}
 html:not([data-motion="reduce"]) .go-strip>:active{background:color-mix(in srgb,var(--gold) 12%,transparent)}
 html:not([data-motion="reduce"]) .go-strip>:active svg{transform:translateY(-2px) scale(1.12)}
