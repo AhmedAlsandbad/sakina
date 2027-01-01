@@ -108,13 +108,21 @@
 <script>/* Full stylesheet (scripts/build_css.py bundle) is applied after the first paint; the inlined critical CSS above styles the first screen (the radio view). Deep links/saved views other than radio load it render-blocking as before. */(function(){var d=document,done=0;d.documentElement.setAttribute("data-sakina-css-bundle","1");var view=location.hash.slice(1);if(/^(quran|ruqyah|adhkar|prayer)$/.test(view)){done=1;d.write('<link rel="stylesheet" href="/app.bundle.css?v=573d2cde" data-sakina-player-ui="1" data-sakina-ui-refresh="1">');d.write('<link rel="stylesheet" href="/ui-part2.min.css?v=5dfeb318">');return}function run(){if(done)return;done=1;var l=d.createElement("link");l.rel="stylesheet";l.href="/app.bundle.css?v=573d2cde";l.setAttribute("data-sakina-player-ui","1");l.setAttribute("data-sakina-ui-refresh","1");d.head.appendChild(l);var l2=d.createElement("link");l2.rel="stylesheet";l2.href="/ui-part2.min.css?v=5dfeb318";d.head.appendChild(l2)}try{if(d.visibilityState==="hidden"||performance.getEntriesByName("first-contentful-paint").length)run();else new PerformanceObserver(function(x,o){if(x.getEntriesByName("first-contentful-paint").length){o.disconnect();run()}}).observe({type:"paint",buffered:true})}catch(e){run()}setTimeout(run,1500)})()</script>
 <noscript></noscript>
 <script src="/analytics.js?v=c130e3a7" defer></script>
-<script src="/appearance.js?v=c58c0abb" defer></script>
+<script src="/appearance.js?v=5f10eccf" defer></script>
 <!-- the scene script runs as soon as the page is parsed, so the sky, headline and buttons take their final look before they are seen (it no longer waits for the app) -->
 <script src="/scene-alive.js?v=646deb83" defer></script>
 <script>try{var t=localStorage.getItem("sakina:theme"),mr=localStorage.getItem("sakina:themeMode"),mode=mr?JSON.parse(mr):(t?"manual":"time");if(mode==="time"){var w=JSON.parse(localStorage.getItem("sakina:dayWindow")||"null")||{a:360,b:1065};if(w){var d=new Date(),n=d.getHours()*60+d.getMinutes();document.documentElement.dataset.theme=(n>=w.a&&n<w.b)?"light":"dark"}}else if(t)document.documentElement.dataset.theme=JSON.parse(t);if(JSON.parse(localStorage.getItem("sakina:reduceMotion")||"false"))document.documentElement.dataset.motion="reduce";var z=JSON.parse(localStorage.getItem("sakina:textSize")||"null");if(z==="lg"||z==="xl")document.documentElement.dataset.text=z;if(JSON.parse(localStorage.getItem("sakina:reduceMotion")||"false"))document.documentElement.dataset.motion="reduce"}catch(e){}</script>
 <script>try{(function(){var d=document,s=sessionStorage,h=d.documentElement.lang,L=localStorage.getItem("sakina:lang");if(s.getItem("sakina:langOnce")===h){s.removeItem("sakina:langOnce")}else if(L&&L!==h){var a=d.querySelector('link[rel="alternate"][hreflang="'+L+'"]'),u=a&&a.href,m={"#radio":"radio/","#quran":"quran/","#ruqyah":"ruqyah/","#adhkar":"adhkar/","#prayer":"prayer-times/"};if(u&&L==="en"&&/\/en\/$/.test(u)&&m[location.hash])u+=m[location.hash];if(u&&u!==location.href.split(/[?#]/)[0]&&!/(^|\.)(google|bing|duckduckgo|yahoo|yandex|baidu|ecosia|search\.brave)\./.test(d.referrer.split("/")[2]||""))location.replace(u+location.search+(u!==a.href?"":location.hash))}d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[hreflang],a[data-open-ar]");if(!a)return;if(a.hasAttribute("data-open-ar")){try{s.setItem("sakina:langOnce","ar")}catch(x){}return}try{if(a.classList.contains("lang-switch"))localStorage.setItem("sakina:lang",a.hreflang);else if(a.hreflang!==h)s.setItem("sakina:langOnce",a.hreflang)}catch(x){}})})()}catch(e){}</script>
 <script>try{var m=location.hash.match(/^#mushaf\/(\d{1,3})$/);if(m&&+m[1]>=1&&+m[1]<=604)location.replace("/mushaf/?page="+m[1])}catch(e){}</script>
 <script type="speculationrules">{"prefetch":[{"urls":["/radio/","/quran/","/reciters/","/surahs/","/ruqyah/","/adhkar/","/prayer-times/"],"eagerness":"moderate"}]}</script>
+<style id="portraitFix">
+/* The old absolute hit area extended over the photo and its radio sibling. */
+#v-quran .rec-cell .rec-acts .rec-open::after{content:none}
+/* The close-ups already fill a 4:5 arch. Keep the full forehead and chin. */
+html body #sheet.sk2 .sheet-art img.sk-photo:is([src$="/mishary-rashid-alafasy.webp"],[src$="/saad-al-ghamdi.webp"],[src$="/ragheb-ghalwash.webp"],[src$="/mahmoud-khalil-al-husary.webp"],[src$="/muhammad-siddiq-al-minshawi.webp"],[src$="/ahmad-naina.webp"],[src$="/maher-al-muaiqly.webp"]){transform:none}
+#sheet.sk2[data-photo] .sk-arch.is-live::before,#sheet.sk2[data-photo] .sk-arch.is-live::after{display:none}
+html body .portrait-fallback{display:grid;place-items:center;color:var(--ink);background:var(--paper)}
+</style>
 </head>
 <body>
 <script>try{if(!sessionStorage.getItem("sakina:played"))document.body.classList.add("player-idle")}catch(e){document.body.classList.add("player-idle")}</script>
@@ -495,6 +503,7 @@
     <a href="/radio/sharjah/">إذاعة الشارقة للقرآن الكريم</a>
     <a href="/radio/riyadh/">إذاعة القرآن الكريم السعودية</a>
     <a href="/ruqyah/">الرقية الشرعية</a>
+    <a href="/ayat-al-sakina/">آيات السكينة</a>
     <a href="/adhkar/">الأذكار اليومية</a>
     <a href="/tasbih/">السبحة الإلكترونية وعدّاد التسبيح</a>
     <a href="/prayer-times/">مواقيت الصلاة</a>
@@ -575,7 +584,7 @@
 <audio id="audio" preload="none" playsinline></audio>
 
 <script src="data.js?v=bab79372" defer></script>
-<script src="app.js?v=07803fbf" defer></script>
+<script src="app.js?v=e0bad543" defer></script>
 <script>/* Dec 27 regression guard: date + section tabs work before app-core loads.
    A tap on الإذاعات before the app booted used to leave for the /radio/ SEO page,
    and the date pill stood empty until home-hub ran. Both are settled here, first. */
