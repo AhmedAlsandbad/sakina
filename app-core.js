@@ -4577,7 +4577,7 @@ function recSurah(id, n) {
     addEventListener("hashchange", loadTools, { once: true });
     ["pointerdown", "keydown"].forEach(ev => addEventListener(ev, loadTools, { once: true, passive: true })); } }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=c3ad6aa6"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=572f15e8"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=cebaf6e5"; m.async = true; document.head.appendChild(m); }
 /* Row 161: «تلاوة اليوم», the recited ayah in the small player (living.js), once the browser is idle. */

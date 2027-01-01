@@ -584,7 +584,7 @@
       $("#ayahDayText").textContent = t + " ﴿" + ard(a) + "﴾";
       $("#ayahDayPlay").disabled = false;
       /* the verse lights up line by line the first time it is seen */
-      var tx = $("#ayahDayText"); if (!calm() && "IntersectionObserver" in window) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { tx.classList.add("lit"); o.disconnect(); } }, { threshold: .3 }).observe(tx);
+      var tx = $("#ayahDayText"); if ("IntersectionObserver" in window) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { tx.classList.add("lit"); o.disconnect(); } }, { threshold: .3 }).observe(tx);
     }).catch(function () { $("#ayahDayText").textContent = "تعذّر تحميل الآية الآن."; });
     getJSON("https://api.alquran.cloud/v1/ayah/" + s + ":" + a + "/ar.muyassar", "tf" + s + ":" + a, 720).then(function (d) {
       var t = d && d.data && d.data.text; if (!t) return;
