@@ -5855,3 +5855,55 @@ html body #v-radio>#hubYou{order:16}html body #v-radio>#ramadanHome{order:17!imp
 html body #v-radio>:is(#hubYou,#ramadanHome,.sakina-home-install,.discover,#ayahDay){margin-top:18px!important}
 /* the heading now stands on the meadow: deep green ink on it by day */
 html[data-theme="light"] body #v-radio>#stationsHeading :is(h2,p){color:#12281b!important;text-shadow:0 1px 0 rgba(255,255,255,.18)}html[data-theme="light"] body #v-radio>#stationsHeading #stTotal{color:#6b1408!important}html[data-theme="light"] body #v-radio>#stationsHeading #stTotal::before{background:#8f1d0e}
+/* ===== Dec 31 (row 160, his word): one identity. The radio page is the measure: headings in Kufi at two sizes, names in Kufi at one,
+   text no smaller than its labels, icons in the arched box of the stations with the stations' own colours, the same soft light and
+   shadow on every card, and a press that answers under the finger ===== */
+:root{--kit-h:1.25rem;--kit-t:1.0625rem;--kit-s:.78rem;--kit-hi:rgba(255,255,255,.72);--kit-sh:inset 0 1px 0 var(--kit-hi),0 1px 2px rgba(60,40,10,.06),0 10px 24px -16px rgba(60,40,10,.24)}
+html[data-theme="dark"]{--kit-hi:rgba(255,240,210,.07);--kit-sh:inset 0 1px 0 var(--kit-hi),0 1px 2px rgba(0,0,0,.25),0 12px 26px -16px rgba(0,0,0,.6)}
+/* section headings */
+html body :is(#v-quran #qPick .group-h:not(#recList .group-h),#v-quran #radioListHeading h2,#v-quran #hubClips h2,#v-adhkar .adh-more>h3,#v-prayer #qiblaCard>h3){font-family:var(--f-display2,"Reem Kufi")!important;font-weight:600!important;font-size:var(--kit-h)!important;line-height:1.5!important;color:var(--gold)!important}
+/* names of cards */
+html body :is(#v-quran .q-open-tx b,#v-quran .continue-btn b,#v-adhkar .dua-groups summary b,#v-adhkar #adhAudioTitle,#v-adhkar #tasbihCard b,#v-quran .surah-set b){font-family:var(--f-display2,"Reem Kufi")!important;font-weight:600!important;font-size:var(--kit-t)!important;line-height:1.5!important}
+/* nothing smaller than the labels of the stations */
+html body :is(#v-quran #recList .item small,#v-quran #recList .variant,#v-quran .rec-card small,#v-quran .rec-cell .link-chip,#v-quran .count,#v-adhkar .adh-audio p){font-size:var(--kit-s)!important}
+/* the icon box */
+html body :is(.q-go button>svg,#v-adhkar .dua-groups summary>svg){box-sizing:border-box;flex:none;width:42px;height:48px;padding:10px 9px 12px;border-radius:21px 21px 12px 12px!important;color:#fff8e8!important;background:var(--arch,#a66a1c)!important;box-shadow:inset 0 -6px 12px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.25),0 6px 14px -8px var(--arch,#a66a1c)}
+html body :is(.q-open-ic,#tasbihCard .st-launch-ic){width:44px!important;height:50px!important;border-radius:22px 22px 12px 12px!important}html body #tasbihCard .st-launch-ic{background:#5b5a2e!important;color:#fff8e8!important;border:0!important;box-shadow:inset 0 -6px 12px rgba(0,0,0,.18),0 6px 14px -8px #5b5a2e}
+html body #v-adhkar .adh-disclosure .seg button .period-ic{border-radius:50% 50% 11px 11px/16px 16px 11px 11px!important}
+.q-go button:nth-child(1),#duaGroups details:nth-child(6n+1){--arch:#a66a1c}.q-go button:nth-child(2),#duaGroups details:nth-child(6n+2){--arch:#2f7a52}.q-go button:nth-child(3),#duaGroups details:nth-child(6n+3){--arch:#3d6f8e}.q-go button:nth-child(4),#duaGroups details:nth-child(6n+4){--arch:#8a4a63}#duaGroups details:nth-child(6n+5){--arch:#5b5a2e}#duaGroups details:nth-child(6n){--arch:#3f6b67}
+html body .q-go button{min-height:96px;padding:12px 4px 10px;gap:8px}
+/* one light and one shadow */
+html body :is(.q-go button,#v-quran #khatmaCard,#v-quran .continue-btn,#v-adhkar .dua-groups details,#v-adhkar .adh-more-grid>a,#v-adhkar #adhContent>.progress-row,#v-adhkar .adh-audio,#v-adhkar #tasbihCard,#v-prayer #qiblaCard,#v-prayer #pTimes .time,.go-strip,#v-ruqyah .r-panel){box-shadow:var(--kit-sh)!important}
+/* the short row of pages inside each tab */
+.go-strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:0;border:1px solid var(--rule);border-radius:18px;background:var(--panel);overflow:hidden}
+.go-strip>*{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;padding:8px 2px;border:0;background:none;color:var(--ink);font:500 .8125rem/1.35 var(--f-body);text-align:center;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.go-strip>*+*::before{content:"";position:absolute;inset-inline-start:0;inset-block:14px;width:1px;background:color-mix(in srgb,var(--gold) 26%,var(--rule))}
+.go-strip svg{width:22px;height:22px;color:var(--gold)}.go-strip>:focus-visible{outline:2px solid var(--gold);outline-offset:-3px;border-radius:14px}
+html body #v-quran>#qStrip{order:2;margin:14px 0 0}html body #v-quran:is(.q-reading,.q-searching)>#qStrip,html body #v-quran:has(#qReciter:not([hidden]))>#qStrip{display:none}
+html body #v-adhkar #aStrip{margin:12px 0 0!important}html body #v-adhkar #seasonCard+#aStrip{margin-top:16px!important}html body #v-prayer #pStrip{margin:28px 0 0!important;position:relative}html body #v-prayer #pStrip+#qiblaCard{margin-top:28px!important}html body #v-ruqyah #rStrip{margin:28px 0 0!important;position:relative}
+/* six shortcuts on the home page, two quiet rows */
+html body #v-radio .discover-tools{gap:8px!important}html body #v-radio .discover-tools .discover-card{position:relative;box-shadow:var(--kit-sh)!important}
+
+/* ruqyah: the voices, the play and what will be heard are one panel standing by the water */
+html body #v-ruqyah #r-audio{position:relative;border:1px solid color-mix(in srgb,var(--gold) 34%,var(--rule));border-radius:36px 36px 24px 24px;background:linear-gradient(color-mix(in srgb,var(--panel) 97%,transparent),color-mix(in srgb,var(--panel) 92%,transparent));box-shadow:var(--kit-sh),0 24px 44px -30px rgba(10,30,30,.6);overflow:hidden}
+html body #v-ruqyah #r-audio::before{content:"";position:absolute;inset:6px;border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);border-radius:30px 30px 19px 19px;pointer-events:none}
+html body #v-ruqyah #r-audio>.r-panel{border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;margin:0!important;padding-top:22px!important}
+html body #v-ruqyah #rTracks{margin:0 12px!important;padding:14px 0 14px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;border-top:1px solid color-mix(in srgb,var(--gold) 26%,var(--rule))!important}html body #v-ruqyah #rTracks::before{inset-block:44px 44px}
+/* the stations: one height, one place for each line and for the play button; the chosen one is lit, not lifted */
+html body #stations>.station-fav,html body #stations>.station-fav.focus,html body #stations>.station-fav:not(.focus){transform:none!important;align-self:stretch;opacity:1!important}
+html body #stations .st{display:grid!important;grid-template:56px 28px 20px 20px 22px/minmax(0,1fr)!important;align-content:start;justify-items:start;align-items:center;height:100%;min-height:0!important;padding:14px 14px 12px!important;gap:3px!important}
+html body #stations .st>*{margin:0!important;max-width:100%}html body #stations .st .st-emblem{grid-area:1/1!important}html body #stations .st h3{grid-area:2/1!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html body #stations .st .flag{grid-area:3/1!important}html body #stations .st small{grid-area:4/1!important;max-width:calc(100% - 50px)!important;display:block!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}html body #stations .st .st-count{grid-area:5/1!important;min-height:0;max-width:calc(100% - 48px)}html body #stations .st .mini{grid-area:1/1/-1/-1!important;inset-block-end:10px!important}
+html body #stations{padding-bottom:10px!important;margin-bottom:-10px!important}html body #v-radio .discover-tools{margin-top:0!important}
+html body #stations>.station-fav.focus .st{border-color:color-mix(in srgb,var(--gold) 72%,transparent)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 45%,transparent),0 14px 26px -18px rgba(0,0,0,.5)!important}
+/* the time of the programme on its own line on a phone, beside the name where there is room */
+.oa-till{white-space:nowrap}@media(max-width:759px){.oa-till{display:block}}@media(min-width:760px){.oa-till::before{content:"· "}}
+@media(prefers-reduced-motion:no-preference){
+html:not([data-motion="reduce"]) :is(.go-strip>*,.go-strip svg){transition:transform .22s cubic-bezier(.2,.8,.3,1),background-color .2s}
+html:not([data-motion="reduce"]) .go-strip>:active{background:color-mix(in srgb,var(--gold) 12%,transparent)}html:not([data-motion="reduce"]) .go-strip>:active svg{transform:translateY(-2px) scale(1.12)}
+/* a card leans a little away from the finger, as a tile would */
+html:not([data-motion="reduce"]) body :is(.q-go button,#v-adhkar .adh-more-grid>a,#v-radio .discover-card,#v-prayer #pTimes .time,.q-open,.continue-btn){transition:transform .22s cubic-bezier(.2,.8,.3,1),box-shadow .22s}
+html:not([data-motion="reduce"]) body :is(.q-go button,#v-adhkar .adh-more-grid>a,#v-radio .discover-card,#v-prayer #pTimes .time,.q-open,.continue-btn):active{transform:perspective(520px) rotateX(7deg) scale(.975)!important}
+}
+html body #v-quran #hubClips .hub-head{flex-wrap:wrap;gap:10px 12px}html body #v-quran #hubClips .hub-head h2{flex:1 0 100%;white-space:nowrap}html body #v-quran #hubClips .hub-clip-voices{flex:1 1 100%;min-width:0}
+/* the smallest phones: the play button of the ruqyah stays above the tabs */
+@media(max-width:340px){html body #v-ruqyah #r-audio>.r-panel{padding-top:14px!important;gap:12px}}

@@ -1006,7 +1006,7 @@
         '</g><g class="qb-needle"><path d="M100 30 L108 100 L100 92 L92 100 Z"/><rect x="92" y="18" width="16" height="16" rx="2"/></g><circle cx="100" cy="100" r="5" class="qb-hub"/>' +
         '<g class="qb-rose qb-letters"><text x="100" y="58" text-anchor="middle">ش</text><text x="100" y="152" text-anchor="middle">ج</text><text x="150" y="105" text-anchor="middle">ق</text><text x="50" y="105" text-anchor="middle">غ</text></g></svg></div>' +
         '<div class="qb-info"><p class="qb-main"></p><p class="qb-sub dim"></p><div class="qb-acts"><button type="button" class="chip primary" data-compass>تشغيل البوصلة</button><button type="button" class="chip" data-geo>استخدم موقعي</button></div><p class="qb-note dim" aria-live="polite"></p></div></div>';
-      times.parentNode.insertBefore(card, times.nextSibling);
+      var ps = $("#pStrip"); times.parentNode.insertBefore(card, (ps || times).nextSibling);
       $("[data-compass]", card).onclick = compass;
       $("[data-geo]", card).onclick = locate;
       paint();

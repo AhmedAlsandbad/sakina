@@ -393,6 +393,7 @@
         /* CX audit Dec 31 (14): the programme is what the station's own schedule says, and the card says so */
         till.className = "oa-till"; till.textContent = "حتى " + hm(pg.e) + " حسب جدول الإذاعة";
         if (SCHED_AT) till.title = "آخر تحديث للجدول " + hm(SCHED_AT);
+        sub.textContent = (full || nameOf(card)) + " "; sub.appendChild(till); /* the dot between them is drawn by CSS, only where both stand on one line */
         /* Dec 31 (his photo: «من القاهرة ·» alone at a line end): the dot is tied to the name and hidden when the time
            drops to the next line */
         var sep = document.createElement("span"); sep.className = "oa-sep"; sep.textContent = "\u00a0·";

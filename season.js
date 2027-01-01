@@ -202,7 +202,7 @@
     el.innerHTML = html;
     [].forEach.call(el.querySelectorAll("details"), function (d, i) { if (wasOpen[i]) d.open = true; });
     /* Dec 30 (row 133) and Dec 31 (row 155, his notes): the choice of the set, then the season whole on the first screen, then the adhkar */
-    var more = host.querySelector(".adh-disclosure>#adhContent") || host.querySelector(".adh-disclosure>.adh-more");
+    var more = host.querySelector(".adh-disclosure>#aStrip") || host.querySelector(".adh-disclosure>#adhContent") || host.querySelector(".adh-disclosure>.adh-more");
     if (more) more.parentNode.insertBefore(el, more); else host.insertBefore(el, host.firstElementChild);
     el.addEventListener("click", function (e) {
       if (e.target.closest("[data-sc-remind]")) { track("season_remind_open"); window.SakinaReminders.showSettings(); }
