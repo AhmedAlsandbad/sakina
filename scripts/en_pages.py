@@ -1780,7 +1780,8 @@ def build_misc(ctx: Ctx) -> list[dict]:
                 ("/en/memorization-quiz/", "Memorization quiz", "Test your hifz: complete the ayah, next ayah, which surah, mutashabihat."),
                 ("/en/weekly-wird/", "Weekly wird", "A weekly Quran reading plan with a daily portion and progress ring."),
                 ("/en/progress/", "My progress", "Wird, quiz review, adhkar counters and recent listening in one place."),
-                ("/en/ramadan/", "Ramadan", "Suhoor and iftar times and a Quran khatma plan.")]
+                ("/en/ramadan/", "Ramadan", "Suhoor and iftar times and a Quran khatma plan."),
+                ("/en/ayat-al-sakina/", "Ayat al-Sakina", "The six verses of tranquillity in the Quran.")]
     live = ctx.en["radio"]["cairo"]
     station_links = "".join(f'<a href="/en/radio/{slug}/">{esc(ctx.en["radio"][slug]["name"])}</a>'
                             for slug in RADIO_ORDER)

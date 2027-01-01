@@ -44,7 +44,9 @@
     sheet.querySelector("[data-motion-sw]").setAttribute("aria-checked", String(!!get("reduceMotion", false)));
   }
   function look(k, label, sub) {
-    return '<button type="button" class="apx-look" role="radio" data-look="' + k + '"><span class="apx-sw apx-sw-' + k + '" aria-hidden="true"><i></i><i></i><i></i></span><b>' + label + "</b>" + (sub ? "<small>" + sub + "</small>" : "") + "</button>";
+    /* the class names are written out whole so the sub-page stylesheet keeps their colours (Dec 31: empty tiles on inner pages) */
+    var SW = { paper: "apx-sw-paper", night: "apx-sw-night", auto: "apx-sw-auto" };
+    return '<button type="button" class="apx-look" role="radio" data-look="' + k + '"><span class="apx-sw ' + SW[k] + '" aria-hidden="true"><i></i><i></i><i></i></span><b>' + label + "</b>" + (sub ? "<small>" + sub + "</small>" : "") + "</button>";
   }
   function build() {
     sheet = document.createElement("div");

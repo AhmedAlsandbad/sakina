@@ -315,19 +315,9 @@ function setMeta(it) {
   if (it.key && it.key.startsWith("rad:")) { it.title = (it.title || "").replace(/\*/g, "").replace(/\s+/g, " ").trim(); it.eyebrow = "الإذاعات والقرّاء"; }
   /* The bar shows only once something has played in this visit (his ask, Dec 24): restoring the last item at start-up keeps it hidden. */
   try { if (sessionStorage.getItem("sakina:played")) document.body.classList.remove("player-idle"); } catch (e) {}
-  /* Reciter photo for the sheet art and the lock-screen cover (ui-refresh.js). Set before
-     the titles change so their observers see the new photo. REC_PHOTOS is declared further
-     down; a deep link that plays during start-up must not trip on it. */
-  let photo = "";
-  try { const slug = it.rec != null && REC_PHOTOS[it.rec]; if (slug) photo = "/reciters/photos/" + slug + ".webp"; } catch (e) {}
-  /* Row 34 (Dec 26): items made without a reciter id (adhkar by العفاسي, the sleep wird, Friday's الكهف, a queue saved
-     before ids were kept) still get the reciter's photo, found by the reciter's name. */
-  if (!photo && it.sub) try {
-    const t = tight(it.sub), r = RECITERS.find(x => tight(x.name) === t);
-    if (!PHOTO_BY_NAME) PHOTO_BY_NAME = Object.fromEntries(PHOTO_BY_NAME_LIST.map(([n, f]) => [tight(n), f]));
-    const slug = (r && REC_PHOTOS[r.id]) || PHOTO_BY_NAME[t];
-    if (slug) photo = "/reciters/photos/" + slug + ".webp";
-  } catch (e) {}
+  // Resolve artwork before the title observers run, even on a cold start.
+  const portrait = trackPortrait(it);
+  const photo = portrait ? "/reciters/photos/" + portrait + ".webp" : "";
   const sh = $("#sheet"); if (photo) sh.dataset.photo = photo; else delete sh.dataset.photo;
   $("#capTitle").textContent = it.title;
   $("#capSub").textContent = spName(it.sub);
@@ -1908,6 +1898,10 @@ let calmIds = new Set();let RECITERS = [], SUWAR = Object.fromEntries(SURAH_NAME
    the «الأشهر» rail and the alphabetical list, while search and the
    favorites filter still find them there. */
 const REC_PHOTOS = {
+  // Also needed before the remote catalogue has populated the folder aliases.
+  5: "ahmad-al-ajmi", 9: "ahmad-naina", 30: "saad-al-ghamdi", 111: "muhammad-jibreel",
+  112: "muhammad-siddiq-al-minshawi", 118: "mahmoud-khalil-al-husary", 121: "mahmoud-ali-al-banna",
+  123: "mishary-rashid-alafasy", 125: "mostafa-ismail", 160: "adel-al-kalbani", 231: "hazza-al-balushi",
   55: "abdulaziz-al-ahmad",
   67: "abdulmuhsin-al-qasim",
   205: "ahmad-al-hudhaify",
@@ -1932,19 +1926,56 @@ const PHOTO_BY_FOLDER = { "mahmoud-husary": "mahmoud-khalil-al-husary", "muhamma
   "adel-kalbani": "adel-al-kalbani", "bna": "mahmoud-ali-al-banna", "muhammad-jibreel": "muhammad-jibreel" };
 /* Fallback by name, for a reciter whose audio sits in another folder than
    the one above (e.g. a second mp3quran id for the same voice). */
-const PHOTO_BY_NAME_LIST = [
-  ["عبد العزيز الأحمد", "abdulaziz-al-ahmad"],
-  ["عبد المحسن القاسم", "abdulmuhsin-al-qasim"],
-  ["أحمد الحذيفي", "ahmad-al-hudhaify"],
-  ["صلاح البدير", "salah-al-budair"],
-  ["أحمد الحواشي", "ahmad-al-hawashi"],
-  ["صالح آل طالب", "saleh-al-talib"],
-  ["شيرزاد عبد الرحمن طاهر", "sherzad-taher"],
-  ["بدر التركي", "badr-al-turki"],
-  ["الزين محمد أحمد", "al-zain-mohamed-ahmed"],
-  ["محمد عبادة", "mohamed-obada"], ["محمود علي البنا", "mahmoud-ali-al-banna"], ["محمود خليل الحصري", "mahmoud-khalil-al-husary"],
-  ["محمد صديق المنشاوي", "muhammad-siddiq-al-minshawi"], ["مصطفى إسماعيل", "mostafa-ismail"], ["أحمد نعينع", "ahmad-naina"]];
-let PHOTO_BY_NAME = null;
+// Exact names for tracks without a catalogue ID (ruqyah, radio and saved queues).
+const PHOTO_BY_NAME = new Map([
+  ["محمد عبادة", -125],
+  ["أبو العينين شعيشع", -111],
+  ["راغب مصطفى غلوش", -110],
+  ["كامل يوسف البهتيمي", -109],
+  ["حجاج الهنداوي", -105],
+  ["أحمد بن علي العجمي", 5],
+  ["أحمد الحواشي", 6],
+  ["أحمد نعينع", 9],
+  ["الزين محمد أحمد", 13],
+  ["سعد الغامدي", 30],
+  ["سعود الشريم", 31],
+  ["شيرزاد عبدالرحمن طاهر", 38],
+  ["صالح آل طالب", 41],
+  ["صلاح البدير", 43],
+  ["عبدالباسط عبدالصمد", 51],
+  ["عبدالرحمن السديس", 54],
+  ["عبدالعزيز الأحمد", 55],
+  ["عبدالله عواد الجهني", 62],
+  ["عبدالمحسن القاسم", 67],
+  ["علي بن عبدالرحمن الحذيفي", 74],
+  ["ناصر القطامي", 86],
+  ["ياسر الدوسري", 92],
+  ["ماهر المعيقلي", 102],
+  ["محمد جبريل", 111],
+  ["محمد صديق المنشاوي", 112],
+  ["محمود خليل الحصري", 118],
+  ["محمود علي البنا", 121],
+  ["مشاري العفاسي", 123],
+  ["مصطفى إسماعيل", 125],
+  ["عادل الكلباني", 160],
+  ["أحمد الحذيفي", 205],
+  ["بندر بليله", 217],
+  ["رعد محمد الكردي", 221],
+  ["هزاع البلوشي", 231],
+  ["محمد رفعت", 241],
+  ["إسلام صبحي", 253],
+  ["بدر التركي", 254],
+  ["أحمد العجمي", 5], ["عبد الله الجهني", 62], ["علي الحذيفي", 74], ["رعد الكردي", 221]
+].map(([name, id]) => [tight(name), REC_PHOTOS[id]]));
+function trackPortrait(it) {
+  if (it.rec != null && Object.prototype.hasOwnProperty.call(REC_PHOTOS, it.rec)) return REC_PHOTOS[it.rec];
+  const radio = it.kind === "live" && /^rad:/.test(it.key || "");
+  if (it.kind === "live" && !radio) return "";
+  const name = tight(radio ? String(it.title || "").replace(/^إذاعة\s+/, "") : it.sub);
+  if (!name) return "";
+  const rec = RECITERS.find(x => tight(x.name) === name);
+  return PHOTO_BY_NAME.get(name) || (rec && REC_PHOTOS[rec.id]) || "";
+}
 function photoFolder(server) {
   try { const seg = new URL(server).pathname.split("/").filter(Boolean); return seg[0] === "audio" ? seg[1] : seg[0]; } catch (e) { return ""; }
 }
@@ -1966,11 +1997,43 @@ function shortName(n) {
   if (w.length < 2) return w[0] || "";
   return /^(آل|بن|ابن|عبد|ضياء|أبو|ابو)$/.test(w[w.length - 2]) ? w.slice(-2).join(" ") : w[w.length - 1];
 }
+function nameArt(name) {
+  return `<span class="rec-art typo" aria-hidden="true"><span class="typo-arch"></span><span class="typo-mono is-name is-full${name.length > 12 ? " is-long" : ""}">${esc(spName(name))}</span><span class="typo-rule"></span></span>`;
+}
+// Image errors do not bubble. Cover both lazy and dynamically rendered portraits,
+// leaving unrelated images (including mushaf pages) alone.
+function portraitError(img) {
+  if (!(img instanceof HTMLImageElement) || !img.isConnected || !img.complete || img.naturalWidth) return;
+  const src = img.getAttribute("src");
+  if (!src || !src.startsWith("/reciters/photos/")) return;
+  const box = img.parentElement;
+  if (img.matches("#sheet .sk-photo")) {
+    // The existing artwork observers restore the mosque, mini and lock covers.
+    const sheet = $("#sheet");
+    if (sheet.dataset.photo === src) delete sheet.dataset.photo;
+  } else if (box.matches(".rec-art")) {
+    box.outerHTML = nameArt(box.parentElement.querySelector("b").textContent);
+  } else if (box.matches("#recAvatar")) {
+    box.classList.remove("has-photo");
+    box.textContent = monogram(img.alt.replace(/^صورة القارئ /, ""));
+  } else if (box.matches(".medal.av-photo")) {
+    box.remove();
+  } else if (box.matches(".hub-ring, .r-face, .av-photo")) {
+    const label = box.nextElementSibling?.textContent || "";
+    box.classList.remove("av-photo");
+    box.classList.add("av-name");
+    box.setAttribute("aria-hidden", "true");
+    box.classList.add("portrait-fallback");
+    box.textContent = monogram(label);
+  }
+}
+document.addEventListener("error", e => portraitError(e.target), true);
+document.querySelectorAll(".hub-ring img").forEach(portraitError);
 function recCard(r, sub) {
   const slug = REC_PHOTOS[r.id];
   const art = slug
     ? `<span class="rec-art" data-photo="${slug}"><img src="/reciters/photos/${slug}.webp" alt="صورة القارئ ${esc(spName(r.name))}" width="320" height="400" loading="lazy" decoding="async"></span>`
-    : `<span class="rec-art typo" aria-hidden="true"><span class="typo-arch"></span><span class="typo-mono is-name is-full${r.name.length > 12 ? " is-long" : ""}">${esc(spName(r.name))}</span><span class="typo-rule"></span></span>`;
+    : nameArt(r.name);
   /* Mo, Dec 21: the whole card plays (bigger target than the old small
      circle); a separate arrow opens the reciter's page. */
   return `<div class="rec-cell" role="listitem" style="--h:${avatarHue(r.id)}"><button class="rec-card" data-play-rec="${r.id}" aria-label="تشغيل ${esc(spName(r.name))}">${art}<span class="rec-play-badge" aria-hidden="true">${IC.play}</span><b>${esc(spName(r.name))}</b><small>${sub}</small></button><span class="rec-acts"><button class="rec-open" data-rec="${r.id}" aria-label="صفحة القارئ ${esc(spName(r.name))} وكل السور"><span class="rec-open-ic">${IC.arrow}</span><span class="rec-open-tx">السور</span></button>${RAD_BY_REC.has(r.id) ? `<button type="button" class="link-chip rec-radio" data-rec-radio="${RAD_BY_REC.get(r.id).id}" aria-label="تشغيل إذاعة ${esc(spName(r.name))}"><span class="live-dot" aria-hidden="true"></span>الإذاعة</button>` : ""}</span></div>`;
@@ -2195,9 +2258,8 @@ INIT.quran = async (retryCatalog = false) => {
       moshaf: x.moshaf.filter(isHafsMoshaf).map(m => ({ id: m.id, rewaya_id: m.rewaya_id, rw: rwKey(m.name), type: mType(m.name), server: m.server, list: surahList(m) })) }))
       .filter(x => x.moshaf.length).concat(CUSTOM_RECITERS.filter(x => x.moshaf.every(isHafsMoshaf)).map(x => ({ ...x, n: norm(x.name) })))
       .sort((a, b) => sortKey(a.name).localeCompare(sortKey(b.name), "ar"));
-    if (!PHOTO_BY_NAME) PHOTO_BY_NAME = Object.fromEntries(PHOTO_BY_NAME_LIST.map(([n, f]) => [tight(n), f]));
     RECITERS.forEach(r => { if (!REC_PHOTOS[r.id]) for (const m of r.moshaf) { const f = PHOTO_BY_FOLDER[photoFolder(m.server)]; if (f) { REC_PHOTOS[r.id] = f; break; } }
-      r.name = (NAME_FIX[r.name.replace(/\s+/g, " ").trim()] || r.name).replace(/\s+/g, " "); const t = tight(r.name); if (!REC_PHOTOS[r.id] && PHOTO_BY_NAME[t]) REC_PHOTOS[r.id] = PHOTO_BY_NAME[t]; r.fam = FAMOUS.findIndex(f => f.every(w => norm(r.name).split(" ").includes(norm(w)))); r.letter = sortKey(r.name)[0] || ""; });
+      r.name = (NAME_FIX[r.name.replace(/\s+/g, " ").trim()] || r.name).replace(/\s+/g, " "); const t = tight(r.name); if (!REC_PHOTOS[r.id] && PHOTO_BY_NAME.get(t)) REC_PHOTOS[r.id] = PHOTO_BY_NAME.get(t); r.fam = FAMOUS.findIndex(f => f.every(w => norm(r.name).split(" ").includes(norm(w)))); r.letter = sortKey(r.name)[0] || ""; });
     $("#recCount").textContent = ard(RECITERS.length) + " قارئ";
     /* row 67: the intro counts the library itself */
     { const qi = document.querySelector("#v-quran .q-intro"); if (qi && RECITERS.length) qi.innerHTML = qi.innerHTML.replace(/(?:أكثر من )?[٠-٩]+ قارئًا/, ard(RECITERS.length) + " قارئًا"); }
@@ -2577,12 +2639,20 @@ audio.addEventListener("playing", rProgress);
 $("#rPlay").onclick = () => {
   /* Second tap pauses/resumes the running ruqyah queue; it used to rebuild
      and restart from Al-Fatiha, losing the listener's place. */
-  if (P.cur && P.cur.ctx) { toggle(); return; }
+  if (P.cur && P.cur.ctx && P.cur.sub === rRec.name) { toggle(); return; }
   const { q, loop } = buildRuqyah(); track("ruqyah_start", { reciter: rRec.name, repeat: $("#rTimes").value, items: q.length }); play(q[0], q, 0, { loop, onEnd: () => { $("#rProg").hidden = false; $("#rProg").textContent = "انتهت الرقية، تقبّل الله"; rLine(); } });
 };
 $("#rTracks").onclick = e => { const b = e.target.closest("[data-r]"); if (!b) return; const s = RUQYAH_SURAS[+b.dataset.r];
-  if (P.cur && P.cur.key === "r:" + s.n && !P.cur.ctx) { toggle(); return; } play(rItem(s)); };
-$("#rRec").onchange = e => { rRec = RUQYAH_RECITERS.find(r => r.id === e.target.value); track("ruqyah_reciter_select", { reciter: rRec.name }); store.set("rRec", rRec.id); renderRTracks(); rLine(); };
+  if (P.cur && P.cur.key === "r:" + s.n && P.cur.sub === rRec.name && !P.cur.ctx) { toggle(); return; } play(rItem(s)); };
+$("#rRec").onchange = e => { rRec = RUQYAH_RECITERS.find(r => r.id === e.target.value); track("ruqyah_reciter_select", { reciter: rRec.name }); store.set("rRec", rRec.id);
+  if (P.cur && P.cur.ctx && P.cur.sub !== rRec.name) {
+    const running = !audio.paused;
+    const { q, loop } = buildRuqyah();
+    const i = q.findIndex(x => x.key === P.cur.key && x.ctx.round === P.cur.ctx.round && x.ctx.k === P.cur.ctx.k);
+    if (running) play(q[Math.max(0, i)], q, Math.max(0, i), { loop, onEnd: P.onEnd });
+    else $("#rProg").hidden = true;
+  }
+  renderRTracks(); rLine(); };
 $("#rTimes").onchange = e => { store.set("rTimes", +e.target.value); rLine(); };
 $("#rTriple").onchange = e => { store.set("rTriple", e.target.checked); renderRTracks(); };
 $("#rBaqara").onchange = e => { store.set("rBaqara", e.target.checked); renderRTracks(); };
@@ -4434,7 +4504,7 @@ window.sakinaApp = {
     addEventListener("hashchange", loadTools, { once: true });
     ["pointerdown", "keydown"].forEach(ev => addEventListener(ev, loadTools, { once: true, passive: true })); } }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=79875cc1"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=421c03c3"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
 { const m = document.createElement("script"); m.src = "/motion.js?v=4eaa03a0"; m.async = true; document.head.appendChild(m); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */
