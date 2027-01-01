@@ -170,5 +170,5 @@
 (function () {
   try { if (localStorage.getItem("sakina:tipsSeen") && !/[?&]guide=1\b/.test(location.search)) return; } catch (e) { return; }
   if (!document.getElementById("sceneListen")) return;
-  var s = document.createElement("script"); s.src = "/guide.js?v=c91d781b"; s.async = true; document.head.appendChild(s);
+  var s = document.createElement("script"); s.src = "/guide.js?v=e8357d0b"; s.async = true; document.head.appendChild(s);
 })();
