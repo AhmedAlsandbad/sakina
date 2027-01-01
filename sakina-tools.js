@@ -1130,17 +1130,25 @@
   /* Dec 26: while a surah plays and the mushaf is open, the recited ayah is announced so the mushaf can light it
      and turn to its page (timings from mp3quran's ayah-timings, the same as the player's text view). */
   (function recited() {
-    var tm = null, key = "", lastA = 0;
+    var tm = null, key = "", lastA = 0, words = null, said = 0;
+    /* row 161: the same ayah, with its words, for the small player (living.js) */
+    var say = function (s, a) { if (!s && !said) return; said = s ? s + ":" + a : 0; try { document.dispatchEvent(new CustomEvent("sakina:nowayah", { detail: s ? { surah: s, ayah: a, text: words && words[a - 1] || "" } : {} })); } catch (e) {} };
     setInterval(function () {
-      var qr = $("#qReading"); if (!qr || qr.hidden || document.hidden) return;
-      var i = app.info(); if (!i || !i.item || i.item.kind !== "file" || !i.n || !i.playing) return;
+      if (document.hidden) return;
+      var i = app.info(); if (!i || !i.item || i.item.kind !== "file" || !i.n) { say(0); return; } if (!i.playing) return;
       var k = (i.item.key || "") + "|" + i.n;
-      if (k !== key) { key = k; tm = null; lastA = 0; timingsFor(i.n).then(function (r) { if (key === k) tm = r.timings || []; }).catch(function () { tm = []; }); return; }
+      if (k !== key) { key = k; tm = null; lastA = 0; words = null; say(0);
+        timingsFor(i.n).then(function (r) { if (key !== k) return; tm = r.item && r.item.key === i.item.key && r.timings || [];
+          if (tm.length) return textApi().then(function (api) { return api.fetchText(i.n); }).then(function (t) { if (key === k) words = t.ayahs; }); }).catch(function () { if (key === k && !tm) tm = []; }); return; }
       if (!tm || !tm.length) return;
       var au = document.getElementById("audio"); if (!au) return;
       var ms = au.currentTime * 1000, a = 0;
       for (var j = 0; j < tm.length; j++) { if (tm[j][1] <= ms && (tm[j][2] == null || ms < tm[j][2])) { a = tm[j][0]; break; } }
-      if (a && a !== lastA) { lastA = a; try { document.dispatchEvent(new CustomEvent("sakina:recitedayah", { detail: { surah: i.n, ayah: a } })); } catch (e) {} }
+      if (!a) return;
+      if (said !== i.n + ":" + a && words) say(i.n, a);
+      /* the mushaf is told only while it is open: it turns to the page of this ayah */
+      var qr = $("#qReading"); if (!qr || qr.hidden) { lastA = 0; return; }
+      if (a !== lastA) { lastA = a; try { document.dispatchEvent(new CustomEvent("sakina:recitedayah", { detail: { surah: i.n, ayah: a } })); } catch (e) {} }
     }, 700);
   })();
   tools.wordsInto = function (panel, s, a) {
