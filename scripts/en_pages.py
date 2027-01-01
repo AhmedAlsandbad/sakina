@@ -146,8 +146,8 @@ class Ctx:
                 self.mushaf_page.setdefault(s, pg["p"])
         # The juz of the page holding a surah's first ayah counts even when the
         # page started in the previous surah: use first/last ayah ranges.
-        self.adhkar = {c["slug"]: c for c in json.loads(
-            (DATA / "adhkar-hisn.json").read_text(encoding="utf-8"))["categories"]}
+        self.adhkar = {c["slug"]: dict(c, texts=[t for t in c["texts"] if not t.get("held")]) for c in json.loads(
+            (DATA / "adhkar-hisn.json").read_text(encoding="utf-8"))["categories"]}  # held texts stay out (Dec 31)
         self.adhkar_en = json.loads(
             (DATA / "adhkar-en.json").read_text(encoding="utf-8"))["categories"]
 
