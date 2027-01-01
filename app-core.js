@@ -1238,12 +1238,12 @@ $("#shStageBtn").onclick = () => {
   if (!playerStageLoading) {
     if (!document.querySelector('link[data-sakina-player-stage]')) {
       const l = document.createElement("link");
-      l.rel = "stylesheet"; l.href = "/player-stage.css?v=9ca5d6e5"; l.dataset.sakinaPlayerStage = "1";
+      l.rel = "stylesheet"; l.href = "/player-stage.css?v=733fc41f"; l.dataset.sakinaPlayerStage = "1";
       document.head.appendChild(l);
     }
     playerStageLoading = loadPlayerText().then(() => new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/player-stage.js?v=3bdbb7d8"; s.dataset.sakinaPlayerStage = "1";
+      s.src = "/player-stage.js?v=5ef942e7"; s.dataset.sakinaPlayerStage = "1";
       s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     })).catch(() => { playerStageLoading = null; toast("تعذّر فتح وضع العرض"); });
@@ -4577,9 +4577,9 @@ function recSurah(id, n) {
     addEventListener("hashchange", loadTools, { once: true });
     ["pointerdown", "keydown"].forEach(ev => addEventListener(ev, loadTools, { once: true, passive: true })); } }
 /* Home hub: ayah of the day, short clips, listener counts (markup is in index.html). */
-if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=a8b4570c"; h.async = true; document.head.appendChild(h); }
+if (document.getElementById("hubClips")) { const h = document.createElement("script"); h.src = "/home-hub.js?v=c3ad6aa6"; h.async = true; document.head.appendChild(h); }
 /* Motion layer (Dec 24): rise-in on scroll, pointer light, player-bar life and swipe (motion.js). */
-{ const m = document.createElement("script"); m.src = "/motion.js?v=4eaa03a0"; m.async = true; document.head.appendChild(m); }
+{ const m = document.createElement("script"); m.src = "/motion.js?v=cebaf6e5"; m.async = true; document.head.appendChild(m); }
 /* Row 161: «تلاوة اليوم», the recited ayah in the small player (living.js), once the browser is idle. */
 { const go = () => { const m = document.createElement("script"); m.src = "/living.js?v=d03dcee2"; m.async = true; document.head.appendChild(m); }; (window.requestIdleCallback || (f => setTimeout(f, 1800)))(go, { timeout: 3500 }); }
 /* Home and player polish (Dec 24): player close, install card, Friday sunnahs, folded tafsir, first-paint scene (home-polish.js). */
@@ -4625,7 +4625,7 @@ document.addEventListener("click", e => {
   const de = document.documentElement;
   if (!("IntersectionObserver" in window)) return; /* every browser now, once per card (audit Dec 25, H2) */
   if (de.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const SEL = "#stations .station-fav, .hub-row, .hub-rail>.hub-rec, .discover-card, .sadaqa, .friday-card, .home-section, .seo-content .box, .seo-content .grid>a, .rec-card, .ayah-day, .season-card";
+  const SEL = "#stations .station-fav, .hub-row, .hub-rail>.hub-rec, .discover-card, .dc, .friday-card, .home-section, .seo-content .box, .seo-content .grid>a, .rec-card, .season-card";
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("rv-in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px 320px 0px", threshold: 0.01 });
   const seen = new WeakSet();
   const scan = () => {

@@ -359,7 +359,7 @@
   if (data && $("#ayahDay")) {
     const day = (function () { var tz = null; try { tz = JSON.parse(localStorage.getItem("sakina:cityTz") || "null"); } catch (e) {} try { var p = new Intl.DateTimeFormat("en-CA", { timeZone: tz || undefined, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()).split("-"); var d = Math.floor(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5); if (d > 0) return d; } catch (e) {} return Math.floor((Date.now() - new Date().getTimezoneOffset() * 60e3) / 864e5); })();
     const ay = data.ayat[day % data.ayat.length];
-    $("#ayahDayRef").textContent = "Surah " + ay.name + " · ayah " + ay.a;
+    $("#ayahDayRef").innerHTML = "<b><span class=\"sr-only\">Surah </span>" + ay.name + "</b> <small>Ayah " + ay.a + "</small>";
     $("#ayahDayText").textContent = ay.ar + " ﴿" + String(ay.a).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]) + "﴾";
     $("#ayahDayTafsir").textContent = ay.en;
     $("#ayahDayRead").href = "/en/surahs/" + ay.slug + "/#ayah-" + ay.a;

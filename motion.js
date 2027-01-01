@@ -16,7 +16,7 @@
   /* 1. Rise-in on scroll. Only what starts below the fold is held back, so the first screen
      paints as it always did; each element is shown once and then left alone. */
   var SEL = [".view > section", ".view > .box", ".view .box", ".shelf li", ".rec-card", "#stations > *",
-    ".rm-city-card", ".adh-card", ".ruq-card", ".pt-card", ".qs-surah", "#ayahDay", ".sadaqa", "#fridayCard", "#whySakina .why-item", "body > footer"].join(",");
+    ".rm-city-card", ".adh-card", ".ruq-card", ".pt-card", ".qs-surah", ".dc", "#fridayCard", "#whySakina .why-item", "body > footer"].join(",");
   var io = null, seen = new WeakSet();
   /* row 105 (Dec 29, slow first visit on his iPhone): every position is read first and every class written after,
      in two passes, so the page is laid out once per scan instead of once per card (it cost ~1 s on a phone). */

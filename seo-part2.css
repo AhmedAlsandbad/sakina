@@ -220,7 +220,7 @@ header.top .lang-switch{padding:0 10px!important;flex:none}}
 .rm-grid .rm-open{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
 #mrRestart{min-height:44px}
 html .discover-card,html .hub-block,html .qdays-card,html .ramadan-home,html .season-card{border-color:var(--rule)!important;box-shadow:none!important}
-:root{--t-xs:.7rem;--t-sm:.78rem;--t-body:.875rem;--t-md:1rem;--t-h3:1.125rem;--t-h2:1.35rem;--t-h1:1.65rem}
+:root{--t-xs:.8125rem;--t-sm:.8125rem;--f-ui:var(--f-body);--t-body:.875rem;--t-md:1rem;--t-h3:1.125rem;--t-h2:1.35rem;--t-h1:1.65rem}
 .seo-content h1{font-size:var(--t-h1)}
 .seo-content h2{font-size:var(--t-h2)}
 .seo-content h3,.seo-content .card h3{font-family:var(--f-display);font-size:var(--t-h3);font-weight:700}
@@ -351,7 +351,7 @@ html.tahajjud .surah-page{background:#15120c;box-shadow:none;border-color:color-
 html.tahajjud .surah-page .surah-text{color:#d9cdb6}
 html #surahGrid.grid{display:block}
 html .seo-content #surahGrid>a.card.ix::before,html .seo-content #surahGrid>a.card.ix::after{display:none!important;content:none!important}
-html .seo-content #surahGrid>a.card.ix{flex-direction:row;justify-content:flex-start;animation:none!important;opacity:1;transform:none;padding-inline:4px!important;display:flex;align-items:baseline;gap:10px;min-height:48px;padding:10px 4px;border:0;border-bottom:1px solid var(--rule);border-radius:0;background:none;box-shadow:none;font-family:"Amiri",var(--f-naskh,serif);font-size:1.08rem;color:var(--ink)}
+html .seo-content #surahGrid>a.card.ix{flex-direction:row;justify-content:flex-start;animation:none!important;opacity:1;transform:none;padding-inline:4px!important;display:flex;align-items:baseline;gap:10px;min-height:48px;padding:10px 4px;border:0;border-bottom:1px solid var(--rule);border-radius:0;background:none;box-shadow:none;font-size:1.08rem;color:var(--ink)}
 html .seo-content #surahGrid>a.card.ix[hidden]{display:none!important}
 #surahGrid .ix-meta{flex:1;display:flex;align-items:baseline;gap:8px;min-width:0;font-family:var(--f-ui,system-ui);font-size:.78rem}
 #surahGrid .ix-meta small{color:var(--dim);white-space:nowrap}
@@ -444,7 +444,6 @@ html .sakina-home-install{position:relative;padding-inline-end:var(--sp-6)!impor
 html .sakina-home-install .sakina-home-install-close{position:absolute!important;top:2px;inset-inline-end:2px;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;color:var(--dim)}
 html .sakina-home-install .sakina-home-install-close svg{width:16px;height:16px}
 html .friday-card::before{-webkit-mask:radial-gradient(120% 90% at 50% 45%,transparent 55%,#000 100%);mask:radial-gradient(120% 90% at 50% 45%,transparent 55%,#000 100%)}
-html .sadaqa::before{-webkit-mask:radial-gradient(120% 90% at 50% 45%,transparent 55%,#000 100%);mask:radial-gradient(120% 90% at 50% 45%,transparent 55%,#000 100%)}
 html #seasonCard .sc-fast>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:44px;cursor:pointer}
 html #seasonCard .sc-fast>summary::-webkit-details-marker{display:none}
 html #seasonCard .sc-fast>summary h4{margin:0}
@@ -468,7 +467,7 @@ html .mr-bar>button[data-short]::after{content:attr(data-short)}}
 html body:not(.mr-immersive) .mr-bar>button{width:auto;max-width:none;min-width:0;flex:none;margin:0}}
 @media (scripting:enabled){html:not(.mr-ready) .mr-head>*,html:not(.mr-ready) .mr-foot{visibility:hidden}}
 #mrImg:not([src]){color:transparent}
-@supports (animation-timeline:view()){html :is(.stations .station-fav,.discover-card,.sadaqa,.friday-card,.seo-content .box,.seo-content .grid>a){animation:none!important;animation-timeline:auto!important}}
+@supports (animation-timeline:view()){html :is(.stations .station-fav,.discover-card,.friday-card,.seo-content .box,.seo-content .grid>a){animation:none!important;animation-timeline:auto!important}}
 html.sk-bg *,html.sk-bg *::before,html.sk-bg *::after,.sk-off,.sk-off *,.sk-off *::before,.sk-off *::after{animation-play-state:paused!important}
 .seo-content a.card:is([href^="/quran/"],[href^="/en/quran/"])::before{--card-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cmask id='m'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23fff'/%3E%3Cpath d='M12 8.6c-1.2-1-2.9-1.5-5.2-1.5v8.4c2.3 0 4 .5 5.2 1.5 1.2-1 2.9-1.5 5.2-1.5V7.1c-2.3 0-4 .5-5.2 1.5zM12 8.6v8.4' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/mask%3E%3Crect width='24' height='24' mask='url%28%23m%29'/%3E%3C/svg%3E")}
 .seo-content a.card:is([href^="/surahs/"],[href^="/en/surahs/"])::before{--card-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cmask id='m'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23fff'/%3E%3Cpath d='M12 8.6c-1.2-1-2.9-1.5-5.2-1.5v8.4c2.3 0 4 .5 5.2 1.5 1.2-1 2.9-1.5 5.2-1.5V7.1c-2.3 0-4 .5-5.2 1.5zM12 8.6v8.4' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/mask%3E%3Crect width='24' height='24' mask='url%28%23m%29'/%3E%3C/svg%3E")}
@@ -748,7 +747,7 @@ html main.seo .box:has(a[href="/#ruqyah"])>ul>li::before{border:0;border-radius:
 html #stations .st,html[data-theme="light"] #stations .st,html #stations .st.on,
 .seo-content .station-card,html #radList .fav-row{background:var(--panel)!important;border:1px solid var(--rule)!important;box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 4%,transparent),0 8px 20px -16px rgba(0,0,0,.45)!important}
 html #stations .st.on,.seo-content .station-card:has(.station-play[aria-pressed="true"]),html #radList .fav-row:has(>.item.on){border-color:color-mix(in srgb,var(--gold) 70%,transparent)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 40%,transparent),0 12px 26px -18px rgba(0,0,0,.5)!important}
-html[data-theme="light"] :is(#hubYou,#v-radio>#ayahDay,.seo-content .card,.seo-content .station-card,#radList .fav-row,#stations .st,.rec-card,.hub-find .hub-search,.mushaf-entry,.wird-card,.friday-card){border-color:#d9c8a0!important;box-shadow:0 1px 2px rgba(92,68,24,.08),0 8px 18px -12px rgba(92,68,24,.22)!important}
+html[data-theme="light"] :is(#hubYou,.seo-content .card,.seo-content .station-card,#radList .fav-row,#stations .st,.rec-card,.hub-find .hub-search,.mushaf-entry,.wird-card,.friday-card){border-color:#d9c8a0!important;box-shadow:0 1px 2px rgba(92,68,24,.08),0 8px 18px -12px rgba(92,68,24,.22)!important}
 .mr-frame.mr-pending :is(#mrSurah,#mrJuz,#mrPageNo,#mrRange){visibility:hidden}
 html:not([data-player="playing"]) :is(.live-wave i,.continue-eq i,.mo-eq i){animation:none!important}
 @media (max-width:599px){html[lang="en"] header.top .hd>.chip.primary{display:none!important}}
@@ -945,7 +944,7 @@ html body #rmImsak .rm-imk-t td{padding-inline:2px;font-size:.8125rem}
 html body #rmImsak .rm-imk-t th:first-child{width:31%}
 html body #rmImsak .rm-imk-t tbody th{padding-inline-start:8px}}
 @media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) :is(.mx-top,.mx-bot){transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .25s ease}}
-html body :is(.why-card b,.off-top b,.st-card h3,.st-launch-copy b,.st-modal-head h2,.mo-bar b,.kh-top b,.kh-h,.mushaf-entry-copy b,.sleep-screen .ss-title,.seo-content h3,.seo-content .card h3,.fsh-head h3,.apx-head h2,.ens-g h3,#fridayTitle,.now-title,.st h3,.rec-head h3,.sheet-title,.sadaqa-summary-title,.dedication h2,#v-prayer #qiblaCard h3,.prayer-hero .ph-name){font-family:var(--f-display2)!important;font-weight:600!important}
+html body :is(.why-card b,.off-top b,.st-card h3,.st-launch-copy b,.st-modal-head h2,.mo-bar b,.kh-top b,.kh-h,.mushaf-entry-copy b,.sleep-screen .ss-title,.seo-content h3,.seo-content .card h3,.fsh-head h3,.apx-head h2,.ens-g h3,#fridayTitle,.now-title,.st h3,.rec-head h3,.sheet-title,#v-prayer #qiblaCard h3,.prayer-hero .ph-name){font-family:var(--f-display2)!important;font-weight:600!important}
 html body #seasonCard .sc-act.sc-cd{justify-content:flex-start;gap:10px;min-height:56px!important;padding:6px 14px 6px 10px!important;border-radius:16px!important;text-decoration:none;color:var(--ink);border-color:color-mix(in srgb,var(--gold) 50%,var(--rule))!important;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 16%,var(--panel)),var(--panel) 75%)!important}
 html body #seasonCard .sc-cd .cd-art{flex:none;width:40px;height:40px;color:var(--gold)}
 html body #seasonCard .sc-cd .cd-tx{display:flex;flex-direction:column;line-height:1.25;min-width:0;flex:1}
@@ -1108,3 +1107,16 @@ html[lang="en"] body header.top .tabs-top a{padding-inline:7px!important;font-si
 @media(min-width:840px) and (max-width:1023px){html body header.top .tabs-top a{padding-inline:6px!important;font-size:.8125rem!important}
 html[lang="en"] body header.top .tabs-top a{padding-inline:4px!important;font-size:.75rem!important}}
 html[lang="en"] body .prayer-hero .ph-name{font-family:"Readex Pro",system-ui,sans-serif!important;font-weight:600!important}
+.dc{--a:#0f4f4c;--b:#0a3836;--c:#e0a94a;--e:#187069;position:relative;width:min(720px,100%);margin-inline:auto;overflow:hidden;border:1px solid var(--rule);border-radius:14px;background:var(--panel)}
+html body .dc :is(.dc-t,.dc-t b,#sadaqaTitle){font:700 var(--ts-h1)/1.5 var(--f-display2)!important;color:#fff6df!important;text-shadow:0 2px 0 color-mix(in srgb,var(--c) 60%,#000)}
+html[lang="en"] body .dc :is(.dc-t,.dc-t b,#sadaqaTitle){font-family:var(--f-body)!important;font-weight:600!important;letter-spacing:-.01em}
+.dc :is(.dc-k,.dc-t)::before,.dc :is(.dc-k,.dc-t)::after{content:none!important}
+.dc summary::-webkit-details-marker{display:none}
+.dc summary .chev{transition:transform .2s cubic-bezier(.33,1,.68,1)}
+.dc details[open]>summary .chev{transform:rotate(180deg)}
+@media(prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .dc details[open]>:not(summary){animation:footIn .3s cubic-bezier(.33,1,.68,1) both}}
+@property --rv{syntax:'<percentage>';inherits:false;initial-value:120%}
+html body :is(.credit .by,.credit .by b,.tuner-names .tn,.st .flag,.st small,.fsn-hint,.fsn-grade,.fsn-ring b,.hub-clip-tx small,.hub-search-tx small,.sc-chip,.sc-date,.sc-src,.cd-tx small,.rh-tx small,.rec-open-tx,.surah-set-n,#pageLabel,.rq-chips button b,#rReps button b,#pLeft,.surah-meta,.oa-sub,.discover-card b,#shelfCredits a,.brand-intro .hint,.brand-intro .hint a,.rm-l,.rm-imk th,.rm-wd,.rm-dm,.rm-imk-legend span,.adhkar-progress .count,#kursi .count,.t-cur,.t-dur,.sp-state,.rec-n,.rec-all-note,.rec-bio-src,.rec-bio-src a,.surah-size span,.dz-toggle span,.variant){font-size:var(--ts-cap)!important}
+html body :is(.ring>span,.dk-at,#adhAt,#adhProg,.t-cur,.t-dur,.cd-n,.rh-n,.sakina-cd-big,.sakina-cd b,.rm-imk td,.fsn-ring b,.count,#pCount,#pClock,.surah-meta,.rec-n,.medal,.ix-meta,.quiz-score,.prog-n){font-variant-numeric:tabular-nums}
+html .seo-content #surahGrid>a.card.ix{font-family:var(--f-body)!important;font-weight:600}
+@font-face{font-family:'Reem Kufi';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/sakina-digits-700.woff2?v=c67a8f6c) format('woff2');unicode-range:U+0660-0669,U+066B-066C}

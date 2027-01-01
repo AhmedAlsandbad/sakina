@@ -50,12 +50,11 @@
     { id: "scheherazade", label: "شهرزاد", family: "Scheherazade New", css: '"Scheherazade New","Amiri Quran",serif', g: "Scheherazade+New:wght@400;700" },
     { id: "naskh", label: "نسخ", family: "Noto Naskh Arabic", css: '"Noto Naskh Arabic","Amiri Quran",serif', g: "Noto+Naskh+Arabic:wght@400;600" }
   ];
+  /* Jan 1 (row 171): the site's own three, as everywhere else; the older colour sets are gone */
   var THEMES = [
-    { id: "emerald", label: "زمرّدي وذهبي", sw: "linear-gradient(135deg,#0d3b2e 50%,#e2b866 50%)" },
-    { id: "night", label: "كحلي وذهبي", sw: "linear-gradient(135deg,#0d1a3a 50%,#e2c27a 50%)" },
-    { id: "dawn", label: "فجر", sw: "linear-gradient(135deg,#3a1c4a 50%,#f2b89a 50%)" },
-    { id: "amber", label: "عنبري", sw: "linear-gradient(135deg,#3a2212 50%,#efc27a 50%)" },
-    { id: "sand", label: "ورقي فاتح", sw: "linear-gradient(135deg,#f3ead6 50%,#9a6a2a 50%)" }
+    { id: "auto", label: "تلقائي", sw: "linear-gradient(135deg,#163d31 50%,#f3ead6 50%)" },
+    { id: "paper", label: "ورقي", sw: "linear-gradient(135deg,#f3ead6 50%,#865a0d 50%)" },
+    { id: "night", label: "ليلي", sw: "linear-gradient(135deg,#163d31 50%,#e2b866 50%)" }
   ];
   var BGS = [
     { id: "noor", label: "نور" },
@@ -78,10 +77,9 @@
     { id: "#23704a", label: "أخضر" },
     { id: "#9a6f12", label: "ذهبي" },
     { id: "#2b5ea8", label: "أزرق" },
-    { id: "#a3413a", label: "أحمر" },
-    { id: "#6b4aa0", label: "بنفسجي" }
+    { id: "#a3413a", label: "أحمر" }
   ];
-  var DEF = { mode: "verse", flow: "phrase", font: "amiri-quran", scale: 100, theme: "emerald", bg: "noor", ink: "auto", hl: "auto", bar: true, words: true };
+  var DEF = { mode: "verse", flow: "phrase", font: "amiri-quran", scale: 100, theme: "auto", bg: "noor", ink: "auto", hl: "auto", bar: true, words: true };
   var KEY = "sakina:stage";
   var cfg = (function () {
     var c = {};
@@ -89,6 +87,7 @@
     var out = {};
     Object.keys(DEF).forEach(function (k) { out[k] = c[k] === undefined ? DEF[k] : c[k]; });
     if (!FONTS.some(function (f) { return f.id === out.font; })) out.font = DEF.font;
+    if (out.theme === "sand") out.theme = "paper";
     if (!THEMES.some(function (t) { return t.id === out.theme; })) out.theme = DEF.theme;
     if (!BGS.some(function (t) { return t.id === out.bg; })) out.bg = DEF.bg;
     if (!INKS.some(function (t) { return t.id === out.ink; })) out.ink = DEF.ink;
@@ -346,7 +345,7 @@
     size.addEventListener("input", function () { cfg.scale = Number(size.value); save(); refit(); });
     inner.appendChild(prow("حجم الخط", size));
     inner.appendChild(prow("الخلفية", seg("الخلفية", BGS, cfg.bg, function (v) { cfg.bg = v; save(); applyLook(); })));
-    inner.appendChild(prow("الألوان", seg("الألوان", THEMES, cfg.theme, function (v) { cfg.theme = v; save(); applyLook(); }, true)));
+    inner.appendChild(prow("المظهر", seg("المظهر", THEMES, cfg.theme, function (v) { cfg.theme = v; save(); applyLook(); }, true)));
     inner.appendChild(prow("لون الآية", seg("لون الآية", INKS, cfg.ink, function (v) { cfg.ink = v; save(); applyLook(); }, true)));
     inner.appendChild(prow("تظليل الآية في المصحف", seg("تظليل الآية في المصحف", HLS, cfg.hl, function (v) { cfg.hl = v; save(); applyLook(); }, true)));
     var sw = el("label", "stg-switch");
@@ -377,7 +376,7 @@
   function applyLook() {
     var f = FONTS.filter(function (x) { return x.id === cfg.font; })[0] || FONTS[0];
     loadFont(f);
-    stage.dataset.theme = cfg.theme;
+    stage.dataset.theme = cfg.theme === "auto" ? (document.documentElement.dataset.theme === "light" ? "paper" : "night") : cfg.theme;
     stage.dataset.bg = cfg.bg;
     stage.dataset.mode = cfg.mode;
     stage.classList.toggle("stg-nobar", !cfg.bar);

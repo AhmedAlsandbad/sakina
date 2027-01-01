@@ -4,7 +4,7 @@
 #shStageBtn[hidden]{display:none}
 html.stg-open,html.stg-open body{overflow:hidden}
 /* Sakina's own look: an ornamental surah frame, the verse set large over a
-   living background (data-bg) in one of five colour sets (data-theme). All
+   living background (data-bg) in Paper or Night (data-theme). All
    drawn in CSS; ornaments are inline SVG masks filled with the theme colour. */
 .stg{position:fixed;inset:0;z-index:90;display:flex;justify-content:center;background:#000;color:var(--stg-ink);font-family:var(--f-body);
   --stg-qf:"Amiri Quran","Amiri",serif;
@@ -13,10 +13,7 @@ html.stg-open,html.stg-open body{overflow:hidden}
   --stg-sil:#010a07;--stg-star:#fff6dc;--stg-halo:rgba(0,0,0,.3);--stg-btn:rgba(255,255,255,.07);--stg-btnline:rgba(255,255,255,.14);--stg-track:rgba(255,255,255,.14);
   --stg-paper:#f8f3e7;--stg-paper-ink:#1d2a23;--stg-paper-dim:#6d7a70;--stg-paper-line:#ddd2b8;--stg-hl-auto:#23704a}
 .stg[hidden]{display:none}
-.stg[data-theme="night"]{--stg-bg1:#142652;--stg-bg2:#050a1d;--stg-acc:#e2c27a;--stg-acc2:#f7e2ad;--stg-acc-soft:rgba(226,194,122,.14);--stg-acc-line:rgba(226,194,122,.42);--stg-glow1:rgba(70,115,230,.42);--stg-glow2:rgba(226,194,122,.22);--stg-sil:#020614;--stg-hl-auto:#2b5ea8}
-.stg[data-theme="dawn"]{--stg-bg1:#4d2459;--stg-bg2:#170a21;--stg-ink:#fff5f0;--stg-dim:rgba(255,245,240,.62);--stg-acc:#f2b89a;--stg-acc2:#ffdac6;--stg-acc-ink:#2a120a;--stg-acc-soft:rgba(242,184,154,.15);--stg-acc-line:rgba(242,184,154,.44);--stg-glow1:rgba(232,104,150,.4);--stg-glow2:rgba(255,188,140,.32);--stg-sil:#10051a;--stg-hl-auto:#a3413a}
-.stg[data-theme="amber"]{--stg-bg1:#46290f;--stg-bg2:#140a04;--stg-acc:#efc27a;--stg-acc2:#ffe1a8;--stg-acc-soft:rgba(239,194,122,.14);--stg-acc-line:rgba(239,194,122,.42);--stg-glow1:rgba(222,128,48,.4);--stg-glow2:rgba(255,210,140,.24);--stg-sil:#0c0502;--stg-hl-auto:#9a6f12}
-.stg[data-theme="sand"]{--stg-card:rgba(255,255,255,.58);--stg-card-line:rgba(70,48,14,.16);--stg-bg1:#fcf7ec;--stg-bg2:#e9dbbd;--stg-ink:#2a2219;--stg-dim:rgba(42,34,25,.6);--stg-acc:#94631f;--stg-acc2:#7a4e14;--stg-acc-ink:#fffaf0;--stg-acc-soft:rgba(148,99,31,.1);--stg-acc-line:rgba(148,99,31,.38);
+.stg[data-theme="paper"]{--stg-card:rgba(255,255,255,.58);--stg-card-line:rgba(70,48,14,.16);--stg-bg1:#fcf7ec;--stg-bg2:#e9dbbd;--stg-ink:#2a2219;--stg-dim:rgba(42,34,25,.6);--stg-acc:#94631f;--stg-acc2:#7a4e14;--stg-acc-ink:#fffaf0;--stg-acc-soft:rgba(148,99,31,.1);--stg-acc-line:rgba(148,99,31,.38);
   --stg-glow1:rgba(46,150,105,.16);--stg-glow2:rgba(214,160,72,.28);--stg-sil:#d6c19a;--stg-star:#b48a45;--stg-halo:rgba(255,252,244,.55);--stg-btn:rgba(0,0,0,.04);--stg-btnline:rgba(0,0,0,.12);--stg-track:rgba(0,0,0,.1);--stg-paper:#fffbf2}
 .stg{--stg-v:var(--stg-vink,var(--stg-ink));--stg-h:var(--stg-hl,var(--stg-hl-auto));--stg-card:rgba(8,10,10,.38);--stg-card-line:rgba(255,255,255,.09)}
 
@@ -209,10 +206,7 @@ html[data-motion="reduce"] .stg-bg i,html[data-motion="reduce"] .stg-in,html[dat
 /* Dec 24 (his ask: good view, but too much empty space, too dark, should feel like a gathering of
    reciters): lighter, warmer colours with a lamp glow and an arch behind the verse; the header,
    verse and controls sit together in the middle instead of at the three edges. */
-.stg:not([data-theme]),.stg[data-theme="emerald"]{--stg-bg1:#2f6e58;--stg-bg2:#163d31;--stg-card:rgba(255,255,255,.09);--stg-card-line:rgba(255,255,255,.16)}
-.stg[data-theme="night"]{--stg-bg1:#2a4479;--stg-bg2:#14234a}
-.stg[data-theme="dawn"]{--stg-bg1:#6a3a78;--stg-bg2:#2e1640}
-.stg[data-theme="amber"]{--stg-bg1:#6a4320;--stg-bg2:#2e1c0c}
+.stg:not([data-theme="paper"]){--stg-bg1:#2f6e58;--stg-bg2:#163d31;--stg-card:rgba(255,255,255,.09);--stg-card-line:rgba(255,255,255,.16)}
 .stg-frame::after{content:"";position:absolute;inset:0 0 auto;height:46%;pointer-events:none;background:radial-gradient(60% 70% at 50% 0%,rgba(255,214,150,.22),transparent 70%)}
 .stg:not([data-mode="page"]) .stg-frame{justify-content:center;gap:18px}
 .stg:not([data-mode="page"]) .stg-body{flex:0 1 auto;padding:0}
