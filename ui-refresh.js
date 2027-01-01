@@ -940,7 +940,8 @@
     const row = document.querySelector("#v-adhkar .progress-row"); if (!row || !("IntersectionObserver" in window)) return;
     const sen = document.createElement("i"); sen.className = "stick-sen"; sen.setAttribute("aria-hidden", "true"); row.before(sen);
     const hh = () => ((document.querySelector("header.top") || {}).offsetHeight || 64) + 4;
-    new IntersectionObserver(es => es.forEach(en => row.classList.toggle("is-stuck", !en.isIntersecting && en.boundingClientRect.top < hh())), { rootMargin: "-" + hh() + "px 0px 0px 0px" }).observe(sen);
+    /* the far bottom margin: a jump from above the card to below it (small phones) still reports */
+    new IntersectionObserver(es => es.forEach(en => row.classList.toggle("is-stuck", !en.isIntersecting && en.boundingClientRect.top < hh())), { rootMargin: "-" + hh() + "px 0px 99999px 0px" }).observe(sen);
   }
 
   /* Dec 27 (design review finding 15): a scrolling row fades an edge only where there is more to see, so the first
