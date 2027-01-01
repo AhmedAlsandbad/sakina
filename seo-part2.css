@@ -1093,7 +1093,9 @@ html[lang="en"] body :is(.seo-content .card b,.seo-content .card strong,.directo
 @media(min-width:840px) and (max-width:1439px){html body header.top .tabs-top{gap:2px!important;flex-shrink:0}
 html body header.top .tabs-top a{padding-inline:9px!important}
 html body header.top .hd{gap:6px;flex-shrink:0}}
-@media(min-width:840px) and (max-width:1439px){html[lang="en"] body header.top .tabs-top a{padding-inline:7px!important;font-size:.8125rem!important}}
+@media(min-width:840px) and (max-width:1599px){html[lang="en"] body header.top .tabs-top{gap:2px!important;flex-shrink:0}
+html[lang="en"] body header.top .hd{gap:6px;flex-shrink:0}
+html[lang="en"] body header.top .tabs-top a{padding-inline:7px!important;font-size:.8125rem!important}}
 @media(min-width:840px) and (max-width:1259px){html body header.top .hd>a.chip{display:none!important}}
 @media(min-width:840px) and (max-width:1023px){html body header.top .tabs-top a{padding-inline:6px!important;font-size:.8125rem!important}
 html[lang="en"] body header.top .tabs-top a{padding-inline:4px!important;font-size:.75rem!important}}
