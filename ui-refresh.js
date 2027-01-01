@@ -353,10 +353,21 @@
     if (!titleEl || !subEl) return;
     const title = (titleEl.textContent || "").trim();
     if (!title || title === "لم يبدأ التشغيل") return;
-    const artist = (subEl.textContent || "سكينة قرآن").trim().replace(/^اضغط لل(?:متابعة|تشغيل)\s*·\s*/, "");
+    let artist = (subEl.textContent || "سكينة قرآن").trim().replace(/^اضغط لل(?:متابعة|تشغيل)\s*·\s*/, "");
     const eyebrow = ($("#shEyebrow")?.textContent || "").trim();
+    /* Dec 31 (his lock-screen photo: «منذ ١٩٦٤» under the station): for a live station the second line is what is on air
+       now, from the station's own schedule (home-hub.js), else «بث مباشر»; the album line is just «سكينة» */
+    let album = "";
+    try {
+      const it = window.sakinaApp && sakinaApp.info && sakinaApp.info().item;
+      if (it && it.kind === "live") {
+        const st = String(it.key || "").indexOf("st:") === 0 ? it.key.slice(3) : "";
+        const pg = st && window.sakinaNowProg ? window.sakinaNowProg(st) : null;
+        artist = pg && pg.t ? pg.t : "بث مباشر"; album = "سكينة";
+      }
+    } catch (_) {}
     const photo = ($("#sheet") && $("#sheet").dataset.photo) || "";
-    const sky = timeSky(), key = title + "|" + artist + "|" + eyebrow + "|" + photo + "|" + sky.ph;
+    const sky = timeSky(), key = title + "|" + artist + "|" + album + "|" + eyebrow + "|" + photo + "|" + sky.ph;
     if (key === lockArtKey) return;
     lockArtKey = key;
     const icons = [
@@ -373,7 +384,7 @@
     const art = { src: new URL("/reciters/lock/" + (slug ? slug + "-" + (sky.st > .5 ? "night" : "day") : "scene-" + sky.ph) + ".jpg", location.origin).href,
       sizes: "512x512", type: "image/jpeg" };
     try {
-      navigator.mediaSession.metadata = new MediaMetadata({ title, artist, album: lockAlbum(title, eyebrow), artwork: [art].concat(icons) });
+      navigator.mediaSession.metadata = new MediaMetadata({ title, artist, album: album || lockAlbum(title, eyebrow), artwork: [art].concat(icons) });
     } catch (_) {}
   }
 
@@ -406,6 +417,8 @@
       audio.addEventListener("loadedmetadata", scheduleLockscreenArtwork);
       /* the sky in the picture follows the hour while it plays */
       setInterval(() => { if (!audio.paused) scheduleLockscreenArtwork(); }, 300000);
+      /* a live station's programme changes on the hour or half hour: checked each minute, written only when it changed */
+      setInterval(() => { try { const i = sakinaApp.info(); if (!audio.paused && i.item && i.item.kind === "live") scheduleLockscreenArtwork(); } catch (_) {} }, 60000);
     }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleLockscreenArtwork).catch(() => {});
     scheduleLockscreenArtwork();

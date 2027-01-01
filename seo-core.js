@@ -8,14 +8,18 @@
   const SITE_NAME = L("سكينة قرآن", "Sakina Quran");
   /* rows 118 and 119 (Dec 30): the lock screen shows the home scene for this hour, never the bare logo. Same nine
      pictures as the app (scripts/build_lock_art.py); a page with a reciter photo shows that photo in the arch. */
+  // Restrict covers to verified portraits. A related card must never supply another voice's photo.
+  const portraits = new Set("abdulaziz-al-ahmad abdulbasit-abdulsamad abdullah-al-juhani abdulmuhsin-al-qasim abdulrahman-al-sudais abu-al-ainain-shuaisha adel-al-kalbani ahmad-al-ajmi ahmad-al-hawashi ahmad-al-hudhaify ahmad-naina al-zain-mohamed-ahmed ali-al-hudhaifi badr-al-turki bandar-balila hajjaj-al-hindawi hazza-al-balushi islam-sobhi kamel-yusuf-al-bahtimi maher-al-muaiqly mahmoud-ali-al-banna mahmoud-khalil-al-husary mishary-rashid-alafasy mohamed-obada mostafa-ismail muhammad-jibreel muhammad-refaat muhammad-siddiq-al-minshawi nasser-al-qatami raad-al-kurdi ragheb-ghalwash saad-al-ghamdi salah-al-budair saleh-al-talib saud-al-shuraim sherzad-taher yasser-al-dosari".split(" "));
+  const recPath = path => (path.match(/^\/(?:en\/)?reciters\/([a-z0-9-]+)\//) || [])[1] || "";
+  const profile = recPath(location.pathname);
   window.sakinaLockArt = withPhoto => {
     let a = 400, b = 1070;
     try { const w = JSON.parse(localStorage.getItem("sakina:dayWindow")); if (w && w.a > 0 && w.b > w.a) { a = w.a; b = w.b; } } catch (e) {}
     const d = new Date(), n = d.getHours() * 60 + d.getMinutes(), F = a - 80, I = b + 80;
     const keys = [[F - 15, "night"], [F + 20, "fajr"], [a, "rise"], [a + 75, "morn"], [(a + b) / 2, "noon"], [b - 150, "asr"], [b - 25, "gold"], [b, "magh"], [b + (I - b) / 2, "dusk"], [I, "night"], [F - 15 + 1440, "night"]];
     let ph = "night", best = 1e9; keys.forEach(k => { const dd = Math.abs(n - k[0]); if (dd < best) { best = dd; ph = k[1]; } });
-    const img = withPhoto ? document.querySelector('img[src*="/reciters/photos/"]') : null;
-    const slug = img && (img.getAttribute("src").match(/\/reciters\/photos\/([a-z0-9-]+)\./) || [])[1];
+    const requested = withPhoto === true ? profile : withPhoto;
+    const slug = portraits.has(requested) ? requested : "";
     const night = /night|dusk/.test(ph);
     return [{ src: location.origin + "/reciters/lock/" + (slug ? slug + "-" + (night ? "night" : "day") : "scene-" + ph) + ".jpg", sizes: "512x512", type: "image/jpeg" },
       { src: location.origin + "/icon-512.png", sizes: "512x512", type: "image/png" }];
@@ -46,8 +50,13 @@
     load: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke-dasharray="30 60"><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="1s" repeatCount="indefinite"/></circle></svg>'
   };
   const isLive = src => !/\.mp3(\?|$)/i.test(src);
+  function mediaInfo(title, artist, slug) {
+    if (!("mediaSession" in navigator)) return;
+    try { navigator.mediaSession.metadata = new MediaMetadata({ title, artist: artist || SITE_NAME, album: SITE_NAME,
+      artwork: window.sakinaLockArt(slug) }); } catch (_) {}
+  }
   const titleFor = a => {
-    const card = a.closest(".card"); if (card) { const b = card.querySelector("b, a"); if (b) return b.textContent.trim(); }
+    const card = a.closest(".card"); if (card) { const b = card.querySelector("b") || card.querySelector("a"); if (b) return b.textContent.trim(); }
     const box = a.closest(".box"); const h = box && box.querySelector("h2, h3"); if (h) return h.textContent.trim();
     const h1 = document.querySelector("h1"); return h1 ? h1.textContent.trim() : document.title;
   };
@@ -156,7 +165,17 @@
       }
       set("loading"); a.play().catch(() => retry());
       if (window.sakinaAudioAttempt) window.sakinaAudioAttempt(a, { content_type: live ? "radio" : "reciter_surah", item_name: title });
-      if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title, artist: SITE_NAME, artwork: window.sakinaLockArt(!live) }); } catch (e) {}
+      const link = card?.querySelector('a[href*="/reciters/"]');
+      const voice = link && recPath(link.pathname);
+      const crumb = document.querySelector('.crumbs [aria-current="page"]')?.textContent.trim();
+      const reader = document.querySelector('.crumbs a:last-of-type')?.textContent.trim();
+      if (!live && voice && document.querySelector(".surah-page"))
+        mediaInfo(crumb || document.querySelector("h1")?.textContent.split(":")[0] || title, link.textContent.trim(), voice);
+      else if (!live && profile && detailPage)
+        mediaInfo(a.dataset.nowTitle || crumb || title, a.dataset.nowArtist || reader, profile);
+      else if (!live && profile)
+        mediaInfo(title.split(/ بصوت | by /i)[0], document.querySelector(".rec-all")?.dataset.reciter || crumb, profile);
+      else mediaInfo(title, SITE_NAME, "");
     });
 
     /* On an individual reciter/surah page, use the provider's actual surah list.
@@ -219,7 +238,9 @@
           next.textContent = NEXT; retries = 0; want = true;
           if (current && current !== a) { if (current.__skStop) current.__skStop(); else current.pause(); } current = a;
           a.pause(); a.src = src; a.load(); update(); set("loading");
-          if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title, artist: reciterName, artwork: window.sakinaLockArt(true) }); } catch (e) {}
+          a.dataset.nowTitle = SURAH + (names[n] || ard(n));
+          a.dataset.nowArtist = reciterName || document.querySelector(".rec-all")?.dataset.reciter || "";
+          mediaInfo(a.dataset.nowTitle, a.dataset.nowArtist, profile);
           a.play().catch(() => retry());
         } finally { advancing = false; }
       }
@@ -890,7 +911,7 @@
     if (!/^https:\/\//.test(base)) return;
     const a = new Audio(); a.preload = "none";
     const now = box.querySelector(".rec-now"), btns = Array.from(box.querySelectorAll(".rec-surahs [data-n]"));
-    const playAll = box.querySelector(".rec-play-all"); let cur = 0, skips = 0;
+    const playAll = box.querySelector(".rec-play-all"); let cur = 0;
     const nm = n => btns[n - 1].textContent.replace(/^[\d\u0660-\u0669]+/, "");
     const mark = () => btns.forEach(b => { const on = +b.dataset.n === cur; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on && !a.paused)); });
     const paintNow = () => { if (!cur) { now.hidden = true; return; } now.hidden = false; now.textContent = (a.paused ? L("متوقف: سورة ", "Paused: Surah ") : L("يُتلى الآن: سورة ", "Now playing: Surah ")) + nm(cur) + " · " + who; playAll.lastElementChild.textContent = a.paused ? L("متابعة", "Resume") : L("إيقاف مؤقت", "Pause"); const ic = playAll.querySelector("svg"); if (ic) ic.innerHTML = a.paused ? '<path d="M7 5v14l11.5-7z"/>' : '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>'; };
@@ -898,22 +919,39 @@
        since the audio host answers a missing surah with another reciter's recording */
     const have = box.dataset.have ? new Set(box.dataset.have.split(",").map(Number)) : null;
     if (have) btns.forEach(b => { if (!have.has(+b.dataset.n)) { b.classList.add("na"); b.disabled = true; b.title = L("غير متاحة بصوت هذا القارئ", "Not recorded by this reciter"); } });
+    function resumeTrack() {
+      if (current && current !== a) {
+        if (current.__skStop) current.__skStop(); else current.pause();
+      }
+      current = a;
+      if (a.error) a.load();
+      a.play().catch(e => { if (e.name !== "AbortError") failure(); });
+    }
+    function failure() {
+      if (current !== a || !cur) return;
+      mark(); paintNow();
+      now.textContent = L("تعذّر التشغيل. اضغط على السورة لإعادة المحاولة.", "Playback failed. Select the surah to retry.");
+    }
+    a.addEventListener("playing", () => {
+      if (current !== a) { a.pause(); return; }
+      mediaInfo(L("سورة ", "Surah ") + nm(cur), who, profile);
+    });
     const start = n => {
       while (have && n <= 114 && !have.has(n)) n++;
       if (n > 114) { cur = 0; mark(); paintNow(); return; }
       cur = n; a.src = base + ("00" + n).slice(-3) + ".mp3";
-      document.querySelectorAll("audio").forEach(x => { if (x !== a && !x.paused) x.pause(); });
-      a.play().catch(() => {}); mark(); paintNow();
+      resumeTrack(); mark(); paintNow();
       btns[n - 1].scrollIntoView({ block: "nearest", behavior: "smooth" });
     };
     box.addEventListener("click", e => {
       const b = e.target.closest(".rec-surahs [data-n]");
       if (b && b.disabled) return;
-      if (b) { const n = +b.dataset.n; if (n === cur) { a.paused ? a.play().catch(() => {}) : a.pause(); } else { skips = 0; start(n); } return; }
-      if (e.target.closest(".rec-play-all")) { if (!cur) { skips = 0; start(1); } else a.paused ? a.play().catch(() => {}) : a.pause(); }
+      if (b) { const n = +b.dataset.n; if (n === cur) { a.paused || a.error ? resumeTrack() : a.pause(); } else start(n); return; }
+      if (e.target.closest(".rec-play-all")) { if (!cur) start(1); else a.paused || a.error ? resumeTrack() : a.pause(); }
     });
-    a.addEventListener("ended", () => { skips = 0; start(cur + 1); });
-    a.addEventListener("error", () => { if (!cur) return; const b = btns[cur - 1]; b.classList.add("na"); b.disabled = true; b.title = L("غير متاحة بصوت هذا القارئ", "Not recorded by this reciter"); if (++skips <= 6) start(cur + 1); else { cur = 0; mark(); paintNow(); } });
+    a.addEventListener("ended", () => { if (current === a && cur) start(cur + 1); });
+    // Only the catalogue decides availability. A transient failure must not disable or skip a surah.
+    a.addEventListener("error", failure);
     ["play", "pause"].forEach(ev => a.addEventListener(ev, () => { mark(); paintNow(); }));
   })();
 
@@ -1167,7 +1205,7 @@
   })();
 
   /* Listening inside the text + reading mode (Dec 24, his PDF). */
-  if (document.querySelector(".surah-page")) { const t = document.createElement("script"); t.src = "/surah-listen.js?v=bdc61d2b"; t.async = true; document.head.appendChild(t); }
+  if (document.querySelector(".surah-page")) { const t = document.createElement("script"); t.src = "/surah-listen.js?v=6bb3cce1"; t.async = true; document.head.appendChild(t); }
 
   /* Font size for the surah text: A− / A+ in five steps, remembered on the
      device (sakina:surahScale) for every surah page. */

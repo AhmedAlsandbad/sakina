@@ -24,8 +24,15 @@ SKIP_DIRS = {".git", ".github", "scripts"}
 # sitemap/orphan checks must not treat it as an indexable page.
 # /widgets/embed/* are iframe endpoints for other sites (Dec 31): noindex,
 # out of the sitemap, canonicalising to the /widgets/ landing page.
-NOINDEX_OK = {"/404.html", "/offline.html", "/sakina-v2.html",
+NOINDEX_OK = {"/404.html", "/offline.html",
               "/widgets/embed/ayah/index.html", "/widgets/embed/radio/index.html", "/widgets/embed/prayer/index.html"}
+# Adhkar pages held for a scholar's review (row 148, Dec 30): noindex, out of the
+# sitemap and the search index until released; same rules as the utility pages.
+try:
+    NOINDEX_OK |= {f"/{p['path']}/index.html" for p in json.loads(
+        (ROOT / "scripts" / "data" / "pages.json").read_text(encoding="utf-8"))["pages"] if p.get("held")}
+except (OSError, ValueError, KeyError):
+    pass
 HREFLANG_RE = re.compile(
     r'<link\s+[^>]*rel=["\']alternate["\'][^>]*hreflang=["\']([^"\']+)["\'][^>]*href=["\']([^"\']+)["\']'
     r'|<link\s+[^>]*href=["\']([^"\']+)["\'][^>]*hreflang=["\']([^"\']+)["\']', re.I | re.S)
@@ -309,6 +316,8 @@ def main() -> int:
     for u in extra:
         warnings.append(f"sitemap.xml contains URL without matching HTML page: {u}")
 
+    for u in sorted({x.removesuffix("index.html") for x in NOINDEX_OK} & sitemap_urls):
+        errors.append(f"sitemap.xml must not list a page held for review: {u}")
     for u in sorted(NOINDEX_OK & sitemap_urls):
         errors.append(f"sitemap.xml must not list noindex utility/preview page: {u}")
 

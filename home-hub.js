@@ -349,8 +349,18 @@
       for (var i = 0; i < l.length; i++) if (l[i].s <= t && t < l[i].e) return /^(ربط|انفصال الموجات|التقاء الموجات|الموجات)/.test(l[i].t) ? null : l[i];
       return null;
     }
+    /* the lock screen (ui-refresh.js) names the same programme as this card */
+    window.sakinaNowProg = function (st) { var p = nowProg(st); return p ? { t: p.t, e: p.e } : null; };
     function hm(sec) { try { return new Date(sec * 1000).toLocaleTimeString("ar-EG", { hour: "numeric", minute: "2-digit" }); } catch (e) { return ""; } }
     setTimeout(loadSched, 1200); setInterval(loadSched, 30 * 60000); setInterval(function () { if (SCHED) ask(); }, 60000);
+    function fitSep() {
+      var sep = air.querySelector(".oa-sep"), till = air.querySelector(".oa-till");
+      if (!sep || !till) return;
+      sep.hidden = false;
+      var a = sep.getClientRects()[0], b = till.getClientRects()[0];
+      if (a && b && b.top > a.top + a.height / 2) sep.hidden = true;
+    }
+    window.addEventListener("resize", fitSep);
     function paintAir() {
       var on = playing(), ci = app.info(), ck = ci.item && ci.item.key || "", cued = !on && ck.indexOf("st:") === 0 && !userTuned ? ck.slice(3) : "";
       /* a station opened from a link is shown here as ready, not the first station on the dial */
@@ -384,6 +394,11 @@
         till.className = "oa-till"; till.textContent = "حتى " + hm(pg.e) + " حسب جدول الإذاعة";
         if (SCHED_AT) till.title = "آخر تحديث للجدول " + hm(SCHED_AT);
         sub.textContent = (full || nameOf(card)) + " "; sub.appendChild(till); /* the dot between them is drawn by CSS, only where both stand on one line */
+        /* Dec 31 (his photo: «من القاهرة ·» alone at a line end): the dot is tied to the name and hidden when the time
+           drops to the next line */
+        var sep = document.createElement("span"); sep.className = "oa-sep"; sep.textContent = "\u00a0·";
+        sub.textContent = full || nameOf(card); sub.appendChild(sep); sub.appendChild(document.createTextNode(" ")); sub.appendChild(till);
+        fitSep();
       }
       var go = air.querySelector(".oa-go"); go.textContent = live ? "إيقاف" : load ? "إلغاء" : err ? "إعادة المحاولة" : paused ? "كمّل" : "استمع مباشرًا"; go.setAttribute("aria-pressed", String(live || load));
     }
