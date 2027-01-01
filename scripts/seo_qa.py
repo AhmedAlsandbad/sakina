@@ -277,6 +277,21 @@ def main() -> int:
         for href in HREF_RE.findall(html):
             if not internal_target_exists(href, path):
                 errors.append(f"{rel}: broken internal link -> {href}")
+            # Canonical-variant guard (GSC "alternate page with proper
+            # canonical", Jan 1): internal page links must use the canonical
+            # trailing-slash URL on the apex domain. Linking /index.html,
+            # www, or a slash-less variant manufactures duplicate URLs that
+            # Google then has to fold into the canonical.
+            _p = urlparse(href)
+            if _p.netloc == "www.sakinaquran.net":
+                errors.append(f"{rel}: internal link uses www variant -> {href}")
+            if _p.netloc in ("", "sakinaquran.net", "www.sakinaquran.net") and _p.path:
+                if _p.path.endswith("/index.html") or _p.path == "/index.html":
+                    errors.append(f"{rel}: internal link uses index.html variant -> {href}")
+                elif (not _p.path.endswith("/")
+                      and "." not in _p.path.rsplit("/", 1)[-1]
+                      and linked_page_url(href, path)):
+                    errors.append(f"{rel}: internal page link missing trailing slash -> {href}")
             target_url = linked_page_url(href, path)
             if target_url and target_url != expected:
                 linked_urls.add(target_url)
@@ -290,6 +305,11 @@ def main() -> int:
         try:
             tree = ET.parse(sitemap_path)
             ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+            for node in tree.findall(".//s:loc", ns):
+                loc = (node.text or "").strip()
+                if (not loc.startswith(DOMAIN + "/") or "?" in loc
+                        or loc.endswith("/index.html") or not loc.endswith("/")):
+                    errors.append(f"sitemap.xml: non-canonical loc {loc}")
             sitemap_urls = {
                 (node.text or "").strip().replace(DOMAIN, "", 1) or "/"
                 for node in tree.findall(".//s:loc", ns)
