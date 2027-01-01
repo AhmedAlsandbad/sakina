@@ -953,7 +953,7 @@
     if (sheetP) return sheetP;
     sheetP = new Promise(function (res) {
       var l = document.createElement("link"); l.rel = "stylesheet";
-      l.href = "/fonts.css?v=28ff4455";
+      l.href = "/fonts.css?v=e0ce6b97";
       l.onload = res; l.onerror = res; document.head.appendChild(l);
     });
     return sheetP;
