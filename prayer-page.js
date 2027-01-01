@@ -76,10 +76,13 @@
       .formatToParts(new Date()).reduce((o, x) => (o[x.type] = x.value, o), {});
     return `${p.day}-${p.month}-${p.year}`;
   };
+  /* 12 or 24 hours: one choice for the whole site, made here or on the prayer tab */
+  const clock24 = () => { try { return localStorage.getItem("sakina:clock24") === "true"; } catch (e) { return false; } };
   const to12 = value => {
     const clean = String(value || "").replace(/\s*\(.+\)\s*$/, "").trim();
     const [hh, mm] = clean.split(":").map(Number);
     if (!Number.isFinite(hh) || !Number.isFinite(mm)) return clean;
+    if (clock24()) return `${ard(hh)}:${ard(String(mm).padStart(2, "0"))}`;
     const period = EN ? (hh >= 12 ? "PM" : "AM") : (hh >= 12 ? "م" : "ص");
     const h = ((hh + 11) % 12) + 1;
     return `${ard(h)}:${ard(String(mm).padStart(2, "0"))} ${period}`;
@@ -202,6 +205,7 @@
       : "اتجاه القبلة من " + cfg.name + ": " + ard(qibla.bearing) + "° من الشمال · " + ard(qibla.km >= 10000 ? qibla.km.toLocaleString("en").replace(/,/g, "٬") : String(qibla.km)) + " كم إلى الكعبة") + "</span>" +
     '<button type="button" class="pt-btn" id="qiblaCompass">' + (EN ? "Use compass" : "استخدم البوصلة") + "</button>" +
     '<button type="button" class="pt-btn" id="shareTimes">' + (EN ? "Share times" : "مشاركة المواقيت") + "</button>" +
+    '<button type="button" class="pt-btn" id="clockKind"></button>' +
     '<span class="pt-info" id="ptNote" aria-live="polite"></span>';
   times.after(tools);
   const needle = tools.querySelector(".pt-needle");
@@ -299,6 +303,10 @@
     } catch (err) { ev(err && err.name === "AbortError" ? "share_cancelled" : "share_failed"); }
   });
 
+  function paintClock() {
+    times.querySelectorAll(".time[data-p]").forEach(el => { const v = el.dataset.t || (timings && timings[el.dataset.p]), s = el.querySelector("span"); if (v && s) s.textContent = to12(v); });
+  }
+
   function usePrerendered() {
     syncNoonName();
     const cards = [...times.querySelectorAll(".time[data-t]")]
@@ -311,6 +319,7 @@
       const lab = el.querySelector("b"), nm = (prayers.find(([k]) => k === el.dataset.p) || [])[1];
       if (lab && nm && lab.textContent !== nm) lab.textContent = nm;
     });
+    if (clock24()) paintClock();
     loadedDate = times.dataset.date; tomorrowFajr = null; tomorrowFor = ""; saveLast(loadedDate, timings);
     summaryFor = loadedDate;  // the prerendered summary was written for this same date
     markNext();
@@ -384,7 +393,7 @@
   // Already in the HTML for this month (data-month is MM-YYYY in the city's time zone).
   /* the table remembers which month it shows (MM-YYYY), so a page left open into a new month
      loads the new month when the section is opened or the page comes back (audit 184) */
-  let monthlyFor = monthlyBox && monthlyBox.dataset.month === cityDate().slice(3) ? monthlyBox.dataset.month : "";
+  let monthlyFor = monthlyBox && monthlyBox.dataset.month === cityDate().slice(3) && !clock24() ? monthlyBox.dataset.month : "";
   async function loadMonthly() {
     const want = cityDate().slice(3);
     if (!monthlyBox || monthlyFor === want) return;
@@ -417,5 +426,12 @@
   if (monthlyDetails) monthlyDetails.addEventListener("toggle", () => { if (monthlyDetails.open) loadMonthly(); });
   document.addEventListener("visibilitychange", () => { if (!document.hidden && monthlyDetails && monthlyDetails.open) loadMonthly(); });
 
+  const clockBtn = tools.querySelector("#clockKind"), clockName = () => { clockBtn.textContent = clock24() ? (EN ? "12-hour clock" : "نظام ١٢ ساعة") : (EN ? "24-hour clock" : "نظام ٢٤ ساعة"); };
+  clockBtn.onclick = () => {
+    try { localStorage.setItem("sakina:clock24", String(!clock24())); } catch (e) {}
+    clockName(); paintClock(); if (timings) markNext();
+    monthlyFor = ""; if (monthlyDetails && monthlyDetails.open) loadMonthly();
+  };
+  clockName();
   if (!usePrerendered()) load();
 })();

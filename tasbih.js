@@ -74,9 +74,9 @@
   root.innerHTML =
     '<section class="tb-card">' +
       '<div class="tb-stats" aria-live="polite">' +
-        "<div><strong data-st=\"today\">٠</strong><span>" + L("اليوم", "Today") + "</span></div>" +
-        "<div><strong data-st=\"life\">٠</strong><span>" + L("المجموع الكلي", "All time") + "</span></div>" +
-        "<div><strong data-st=\"streak\">٠</strong><span>" + L("أيام متتالية", "Day streak") + "</span></div>" +
+        "<div><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 3v2.500M12 18.500V21M3 12h2.500M18.500 12H21M5.600 5.600l1.800 1.800M16.600 16.600l1.800 1.800M18.400 5.600l-1.800 1.800M7.400 16.600l-1.800 1.800\"/></svg><strong data-st=\"today\">٠</strong><span>" + L("اليوم", "Today") + "</span></div>" +
+        "<div><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"5\" r=\"2\"/><circle cx=\"17.500\" cy=\"9\" r=\"2\"/><circle cx=\"16\" cy=\"15.500\" r=\"2\"/><circle cx=\"8\" cy=\"15.500\" r=\"2\"/><circle cx=\"6.500\" cy=\"9\" r=\"2\"/><path d=\"M12 17v4\"/></svg><strong data-st=\"life\">٠</strong><span>" + L("المجموع الكلي", "All time") + "</span></div>" +
+        "<div><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 21c-3.900 0-6.500-2.600-6.500-6 0-4 3.500-5.500 4-10 3 1.500 4.500 4 4.500 6.500 1-.5 1.500-1.500 1.500-2.500 2 1.500 3 3.700 3 6 0 3.400-2.600 6-6.500 6z\"/></svg><strong data-st=\"streak\">٠</strong><span>" + L("أيام متتالية", "Day streak") + "</span></div>" +
       "</div>" +
       '<p class="tb-label" id="tbDhikrLabel">' + L("اختر الذكر", "Choose the dhikr") + "</p>" +
       '<div class="tb-chips" role="group" aria-labelledby="tbDhikrLabel">' +
@@ -99,13 +99,13 @@
         TARGETS.map(t => '<button type="button" class="tb-chip" data-t="' + t + '">' + (t ? num(t) : L("بلا حد", "Open")) + "</button>").join("") +
       "</div>" +
       '<div class="tb-row">' +
-        '<button type="button" class="tb-chip" id="tbSeq">' + L("تسبيح ما بعد الصلاة ٣٣ ثم ٣٣ ثم ٣٣", "After-prayer tasbih 33·33·33") + "</button>" +
-        '<button type="button" class="tb-chip" id="tbUndo">' + L("تراجع", "Undo") + "</button>" +
-        '<button type="button" class="tb-chip" id="tbReset">' + L("تصفير", "Reset") + "</button>" +
-        '<button type="button" class="tb-chip" id="tbVib" aria-pressed="true">' + L("الاهتزاز", "Vibration") + "</button>" +
+        '<button type="button" class="tb-chip" id="tbSeq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11.500C7 8 10 6.600 12 4.200c2 2.400 5 3.800 5 7.300M5 11.500h14V20H5zM10 20v-3a2 2 0 0 1 4 0v3"/></svg><span>' + L("تسبيح ما بعد الصلاة ٣٣ ثم ٣٣ ثم ٣٣", "After-prayer tasbih 33·33·33") + "</span></button>" +
+        '<button type="button" class="tb-chip" id="tbUndo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8H4V3"/><path d="M4.500 8A8 8 0 1 1 4 13"/></svg><span>' + L("تراجع", "Undo") + "</span></button>" +
+        '<button type="button" class="tb-chip" id="tbReset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.200-5.100M5 4v4h4"/><path d="M12 9v3.500l2 1.500"/></svg><span>' + L("تصفير", "Reset") + "</span></button>" +
+        '<button type="button" class="tb-chip" id="tbVib" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4.500 9v6M19.500 9v6"/></svg><span>' + L("الاهتزاز", "Vibration") + "</span></button>" +
       "</div>" +
       '<div class="tb-row tb-share">' +
-        '<button type="button" class="tb-chip" id="tbShare">' + L("شارك السبحة صدقة جارية", "Share the tasbih as sadaqa") + "</button>" +
+        '<button type="button" class="tb-chip" id="tbShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 7.500 12 4l4 3.500M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg><span>' + L("شارك السبحة صدقة جارية", "Share the tasbih as sadaqa") + "</span></button>" +
         '<a class="tb-chip tb-wa" id="tbWa" target="_blank" rel="noopener noreferrer" href="#">' + L("مشاركة واتساب", "Share on WhatsApp") + "</a>" +
       "</div>" +
     "</section>";
@@ -123,11 +123,13 @@
     try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
   }
 
+  const stat = (e, v) => { const z = !EN && v === "٠"; e.textContent = z ? "لسه" : v; e.classList.toggle("zero", z); };
   function paint() {
     const c = cur();
     $(".tb-dhikr").textContent = labelOf(c.d);
     $(".tb-dhikr").classList.toggle("long", labelOf(c.d).length > 34);
-    $(".tb-n").textContent = num(S.count || 0);
+    /* an Arabic zero is only a dot: before the first tap the circle says what to do instead (row 162) */
+    { const n = $(".tb-n"), z = !(S.count || 0) && !EN; n.textContent = z ? "اضغط وابدأ" : num(S.count || 0); n.classList.toggle("zero", z); }
     $(".tb-goal").textContent = c.t ? L("من ", "of ") + num(c.t) : L("بلا حد", "open count");
     tapBtn.setAttribute("aria-label", labelOf(c.d) + L("، العدد ", ", count ") + (S.count || 0) + (c.t ? L(" من ", " of ") + c.t : ""));
     const frac = c.t ? Math.min(1, (S.count || 0) / c.t) : ((S.count || 0) % 33) / 33;
@@ -147,9 +149,9 @@
       const k = +li.dataset.s;
       li.className = S.seq == null ? "" : k < S.seq ? "done" : k === S.seq ? "cur" : "";
     });
-    root.querySelector('[data-st="today"]').textContent = num(S.total || 0);
-    root.querySelector('[data-st="life"]').textContent = num(S.lifetime || 0);
-    root.querySelector('[data-st="streak"]').textContent = num(S.streak || 0);
+    stat(root.querySelector('[data-st="today"]'), num(S.total || 0));
+    stat(root.querySelector('[data-st="life"]'), num(S.lifetime || 0));
+    stat(root.querySelector('[data-st="streak"]'), num(S.streak || 0));
     if (typeof paintShare === "function") paintShare();
   }
 

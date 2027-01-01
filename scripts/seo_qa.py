@@ -24,7 +24,7 @@ SKIP_DIRS = {".git", ".github", "scripts"}
 # sitemap/orphan checks must not treat it as an indexable page.
 # /widgets/embed/* are iframe endpoints for other sites (Dec 31): noindex,
 # out of the sitemap, canonicalising to the /widgets/ landing page.
-NOINDEX_OK = {"/404.html", "/offline.html", "/sakina-v2.html",
+NOINDEX_OK = {"/404.html", "/offline.html",
               "/widgets/embed/ayah/index.html", "/widgets/embed/radio/index.html", "/widgets/embed/prayer/index.html"}
 # Adhkar pages held for a scholar's review (row 148, Dec 30): noindex, out of the
 # sitemap and the search index until released; same rules as the utility pages.
