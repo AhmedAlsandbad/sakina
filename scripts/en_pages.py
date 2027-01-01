@@ -102,7 +102,7 @@ def en_footer(shell: dict) -> str:
 
 def en_dock(shell: dict) -> str:
     dock = shell["dock"]
-    for nav, href, ar, en in (("radio", "/en/radio/", "الإذاعات", "Radio"), ("quran", "/en/quran/", "اقرأ واستمع", "Quran"),
+    for nav, href, ar, en in (("radio", "/en/", "الإذاعات", "Radio"), ("quran", "/en/quran/", "اقرأ واستمع", "Quran"),
                               ("ruqyah", "/en/ruqyah/", "الرقية", "Ruqyah"), ("adhkar", "/en/adhkar/", "الأذكار", "Adhkar"),
                               ("prayer", "/en/prayer-times/", "الصلاة", "Prayer")):
         dock, n = re.subn(r'<a href="[^"]*"(?: aria-label="[^"]*")? data-nav="' + nav + r'">(<svg.*?</svg>)'
@@ -513,9 +513,7 @@ def build_reciters(ctx: Ctx) -> list[dict]:
         description="Listen to the Holy Quran by famous reciters such as Abdul Basit, Al-Husary, Al-Minshawi "
                     "and Mishary Alafasy. Free MP3 recitations in the Hafs narration.",
         h1="Quran Reciters",
-        intro="<p>Choose a reciter to listen to their recitations of the Holy Quran in the Hafs narration. "
-              "Each reciter has a page with well-known surahs, and the Sakina player has the full Quran by "
-              "more than 240 reciters.</p>",
+        intro="<p>Choose a reciter and listen to the Holy Quran in the Hafs narration.</p>",
         body='<div class="grid">' + cards + "</div>",
         trail=[HOME_TRAIL, (None, "Reciters")],
         cta=CTA.format(text="Every reciter and every surah, with continuous play and a sleep timer", href="/#quran"),
@@ -973,7 +971,7 @@ def build_radio(ctx: Ctx) -> list[dict]:
               "Muscat or Tunis, or open the Ruqyah Radio. The stream only connects when you press play.</p>",
         body=station_cards(ctx) + ALL_STATIONS, head_extra=[ENX_JS], trail=[HOME_TRAIL, (None, "Radio")],
         cta=CTA.format(text="All the stations in one place, with a sleep timer and lock-screen controls",
-                       href="/#radio"),
+                       href="/en/#hero"),
         links=[("/en/", "Sakina Quran"), ("/en/radio/cairo/", "Holy Quran Radio Cairo"),
                ("/en/ruqyah/", "Ruqyah")],
         sitemap=ar_sitemap(ctx, "radio"))]
@@ -1009,7 +1007,7 @@ def build_radio(ctx: Ctx) -> list[dict]:
             intro=f"<p>{esc(st['summary'])} The stream only starts loading when you press play.</p>",
             body=body, trail=[HOME_TRAIL, ("/en/radio/", "Radio"), (None, st["name"])],
             cta=CTA.format(text="All the stations in one place, with a sleep timer and lock-screen controls",
-                           href="/#radio"),
+                           href="/en/#hero"),
             links=[("/en/", "Sakina Quran"), ("/en/radio/", "Live Quran radio")] + others,
             preconnect=[(re.match(r"https://[^/]+", src).group(0), False)],
             sitemap=ar_sitemap(ctx, f"radio/{slug}")))
@@ -1077,10 +1075,8 @@ def build_adhkar(ctx: Ctx) -> list[dict]:
         title="Morning & Evening Adhkar with Counter | Sakina",
         description="Morning, evening, sleep and after-prayer adhkar in Arabic with English translation, a counter and favourites for each dhikr. Free, no ads.",
         h1="Daily Adhkar: Morning, Evening and Sleep",
-        intro="<p>Read the daily adhkar with a counter that helps you keep track of how many times you have "
-              "said each one, and saves your progress for today. Each dhikr is shown in its original Arabic; "
-              "the morning, evening, sleep and after-prayer adhkar have an English translation (and most a transliteration), "
-              "and each card below says whether its page has a translation yet.</p>",
+        intro="<p>The daily adhkar in Arabic, with a counter that keeps your place for today. Each card says whether "
+              "its page has an English translation yet.</p>",
         body=(f'<div class="grid">{main}<a class="card" href="/en/tasbih/"><b>Digital tasbih counter</b>'
               '<small>Count Subhan Allah and istighfar to a target, with vibration and today\'s total saved.</small></a>'
               '<a class="card" href="/en/quran-before-sleep/"><b>Quran before sleep</b>'
@@ -1302,7 +1298,7 @@ def build_prayer(ctx: Ctx) -> list[dict]:
     raw_cities = json.loads((DATA / "prayer-cities.json").read_text(encoding="utf-8"))
     city_cfg = {c["slug"]: c for group in ("existing", "proposed", "added_2026_12_20")
                 for c in raw_cities.get(group, [])}
-    cards = "".join(f'<a class="card" href="/en/prayer-times/{c["slug"]}/"><b>Prayer times in '
+    cards = "".join(f'<a class="card" href="/en/prayer-times/{c["slug"]}/"><b><span class="sr-only">Prayer times in </span>'
                     f'{esc(cities[c["slug"]]["name"])}</b><small>{esc(cities[c["slug"]]["country"])}</small></a>'
                     for c in ctx.reg["prayer_cities"])
     pages = [make_page(
@@ -1310,8 +1306,7 @@ def build_prayer(ctx: Ctx) -> list[dict]:
         title="Prayer Times Today, Sunrise & Qibla | Sakina",
         description="Today's prayer times and sunrise in Cairo, Dubai, Riyadh, Makkah and more cities, with a next-prayer countdown and qibla direction.",
         h1="Prayer Times Today by City",
-        intro="<p>Choose a city to see today's times for Fajr, Dhuhr, Asr, Maghrib and Isha on its own page. "
-              "The times are fetched fresh each time you open it.</p>",
+        intro="<p>Choose a city to see today's times for Fajr, Dhuhr, Asr, Maghrib and Isha.</p>",
         body=f'<section><h2>All cities</h2><div class="grid">{cards}</div></section>',
         trail=[HOME_TRAIL, (None, "Prayer times")],
         cta=CTA.format(text="Prayer times with adhan alerts in the Sakina app", href="/#prayer"),
@@ -1437,8 +1432,8 @@ def build_misc(ctx: Ctx) -> list[dict]:
                     "in the Hafs narration. Free, with no ads and no account.",
         h1="Read and Listen to the Holy Quran",
         intro=('<p>Read the Holy Quran in the electronic Mushaf, or choose a surah and a reciter to listen from the '
-               'pages below.</p><p class="quran-entries"><a class="chip primary" href="/?quran=read#quran">Open the '
-               'e-Mushaf</a> <a class="chip" href="/en/mushaf/">Madinah Mushaf, all 604 pages</a> <a class="chip" href="/en/memorization-quiz/">Memorization quiz</a> <a class="chip" href="/en/weekly-wird/">Weekly wird</a> <a class="chip" href="/en/progress/">My progress</a></p>'),
+               'pages below.</p><p class="quran-entries"><a class="chip primary" href="/en/mushaf/">Open the '
+               'Madinah Mushaf</a> <a class="chip" href="/en/memorization-quiz/">Memorization quiz</a> <a class="chip" href="/en/weekly-wird/">Weekly wird</a> <a class="chip" href="/en/progress/">My progress</a></p>'),
         body=(f'<section><h2>Well-known reciters</h2><div class="links">{rlinks}</div>'
               '<p><a href="/en/reciters/">All reciters →</a></p></section>'
               f'<section><h2>Popular surahs</h2><div class="links">{slinks}</div>'

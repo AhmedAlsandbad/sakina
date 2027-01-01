@@ -123,13 +123,13 @@
     try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
   }
 
-  const stat = (e, v) => { const z = !EN && v === "٠"; e.textContent = z ? "لسه" : v; e.classList.toggle("zero", z); };
+  const stat = (e, v) => { const z = v === num(0); e.textContent = z ? L("لسه", "None yet") : v; e.classList.toggle("zero", z); };
   function paint() {
     const c = cur();
     $(".tb-dhikr").textContent = labelOf(c.d);
     $(".tb-dhikr").classList.toggle("long", labelOf(c.d).length > 34);
     /* an Arabic zero is only a dot: before the first tap the circle says what to do instead (row 162) */
-    { const n = $(".tb-n"), z = !(S.count || 0) && !EN; n.textContent = z ? "اضغط وابدأ" : num(S.count || 0); n.classList.toggle("zero", z); }
+    { const n = $(".tb-n"), z = !(S.count || 0); n.textContent = z ? L("اضغط وابدأ", "Tap to start") : num(S.count || 0); n.classList.toggle("zero", z); }
     $(".tb-goal").textContent = c.t ? L("من ", "of ") + num(c.t) : L("بلا حد", "open count");
     tapBtn.setAttribute("aria-label", labelOf(c.d) + L("، العدد ", ", count ") + (S.count || 0) + (c.t ? L(" من ", " of ") + c.t : ""));
     const frac = c.t ? Math.min(1, (S.count || 0) / c.t) : ((S.count || 0) % 33) / 33;
