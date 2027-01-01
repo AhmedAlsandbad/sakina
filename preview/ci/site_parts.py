@@ -891,10 +891,10 @@ def part_eng(pw, eng="chromium"):
 def part_heads(pw, eng="chromium"):
     """the top line on wide screens: nothing pushed off, nothing over its neighbour"""
     b = getattr(pw, eng).launch(); ok = _ok(eng)
-    for w in (844, 900, 1024, 1100, 1200, 1280, 1366, 1440):
+    for w in (844, 900, 1024, 1100, 1200, 1280, 1366, 1440, 1536, 1600, 1920):
         for u in ("/", "/adhkar/", "/en/", "/en/adhkar/"):
             p = page(b, "light", 690, w, 800); p.goto(A + u, wait_until="load"); settle(p)
             r = p.evaluate("(()=>{const o=[...document.querySelectorAll('header.top .logo,header.top .tabs-top,header.top .hd>*')].filter(e=>e.offsetWidth).map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.left),Math.round(r.right),(e.id||e.className).slice(0,14)]}).sort((a,c)=>a[0]-c[0]);const bad=[];o.forEach((x,i)=>{if(x[0]<0||x[1]>innerWidth||(i&&x[0]<o[i-1][1]-1))bad.push(x)});return [bad,o.length,o[0][0],innerWidth-o[o.length-1][1]]})()"); ok(f"head {w} {u}", not r[0], r); print("info head", w, u, r)
-            if w in (844, 1280): p.screenshot(path=f"{O}/site-hd-{eng}-{w}-{u.strip('/').replace('/', '_') or 'home'}.jpg", type="jpeg", quality=80, clip={"x": 0, "y": 0, "width": w, "height": 120})
+            if w in (844, 1280, 1440): p.screenshot(path=f"{O}/site-hd-{eng}-{w}-{u.strip('/').replace('/', '_') or 'home'}.jpg", type="jpeg", quality=80, clip={"x": 0, "y": 0, "width": w, "height": 120})
             p.context.close()
     b.close()
