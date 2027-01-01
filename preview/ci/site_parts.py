@@ -976,3 +976,19 @@ def part_stage(pw, eng="chromium"):
             print("info stage", p.evaluate("()=>[!!window.sakinaPlayerText,window.sakinaStage&&Object.keys(window.sakinaStage)]")); p.evaluate("()=>{const s=window.sakinaStage;s&&(s.open||s.show||s.toggle).call(s)}"); p.wait_for_timeout(1500); g = p.evaluate("()=>{const e=document.querySelector('.stg');return e&&[e.dataset.theme,e.hidden]}"); ok(f"stage {th} {saved}", g and g[0] == want, g); p.screenshot(path=f"{O}/site-stg-{th}-{saved}.jpg", type="jpeg", quality=80); ok(f"stage {th} {saved} errors", not errs, errs[:2]); p.context.close()
         except Exception as e: ok(f"stage {th} {saved} run", False, str(e)[:300])
     b.close()
+
+def part_row173(pw, eng="webkit"):
+    """the dhikr card: a small counter and the actions in one row, the source one tap away"""
+    b = getattr(pw, eng).launch(); ok = _ok(eng)
+    for w, h, th, m in ((440, 900, "light", 600), (440, 900, "dark", 1290), (320, 640, "light", 600), (1280, 900, "light", 600)):
+        t = f"dhikr {w} {th}"
+        try:
+            p = page(b, th, m, w, h); errs = []; p.on("pageerror", lambda e: errs.append(str(e))); p.goto(A + "/?period=morning#adhkar", wait_until="load"); settle(p); p.evaluate("document.querySelector('#adhList .dhikr-cell:not([hidden])').scrollIntoView({block:'center',behavior:'instant'})"); p.wait_for_timeout(1200)
+            J = "()=>{const c=[...document.querySelectorAll('#adhList .dhikr-cell')].find(e=>e.getClientRects().length),R=e=>{const r=e.getBoundingClientRect();return [r.left,r.top,r.right,r.bottom].map(Math.round)};const a=c.querySelector('.dh-acts'),g=c.querySelector('.ring'),q=c.querySelector('.dhikr>p');return {cell:R(c),ring:R(g),acts:R(a),p:R(q),btn:[...a.children].map(x=>[Math.round(x.offsetWidth),Math.round(x.offsetHeight)]),src:!c.querySelector('.dh-src').hidden,num:g.textContent.trim(),wide:document.documentElement.scrollWidth-innerWidth}}"
+            g = p.evaluate(J); ok(t + " one row", g["ring"][1] >= g["p"][3] and abs((g["ring"][1] + g["ring"][3]) - (g["acts"][1] + g["acts"][3])) <= 4 and (g["acts"][0] >= g["ring"][2] or g["acts"][2] <= g["ring"][0]) and g["ring"][3] - g["ring"][1] >= 44 and all(x[0] >= 44 and x[1] >= 44 for x in g["btn"]) and g["wide"] <= 0, g)
+            p.screenshot(path=f"{O}/site-dh-{eng}-{w}-{th}.jpg", type="jpeg", quality=82)
+            p.evaluate("[...document.querySelectorAll('#adhList .dhikr-cell')].find(e=>e.getClientRects().length).querySelector('.dh-srcb').click()"); p.wait_for_timeout(500); g = p.evaluate(J); ok(t + " source in one tap", g["src"], g)
+            if w == 440: p.screenshot(path=f"{O}/site-dh-{eng}-{w}-{th}-src.jpg", type="jpeg", quality=82)
+            n = p.evaluate("()=>JSON.stringify(Object.keys(localStorage).filter(k=>/adh/i.test(k)).map(k=>localStorage.getItem(k)))"); p.evaluate("[...document.querySelectorAll('#adhList .dhikr-cell')].find(e=>e.getClientRects().length).querySelector('.ring').closest('button').click()"); p.wait_for_timeout(900); ok(t + " a tap counts", n != p.evaluate("()=>JSON.stringify(Object.keys(localStorage).filter(k=>/adh/i.test(k)).map(k=>localStorage.getItem(k)))")); ok(t + " no errors", not errs, errs[:3]); p.context.close()
+        except Exception as e: ok(t + " run", False, str(e)[:300])
+    b.close()
