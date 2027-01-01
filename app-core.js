@@ -4146,18 +4146,26 @@ function secondsUntil(tz, day, hm) {
   at = wall - tzOffset(tz, new Date(at));
   return Math.round((at - Date.now()) / 1000);
 }
-const addDay = day => { const [y,m,d] = day.split("-").map(Number); return new Date(Date.UTC(y,m-1,d+1)).toISOString().slice(0,10); };
+const addDay = (day, n = 1) => { const [y,m,d] = day.split("-").map(Number); return new Date(Date.UTC(y,m-1,d+n)).toISOString().slice(0,10); };
+const clock24 = () => store.get("clock24", false) === true;
 const apiDate = day => day.split("-").reverse().join("-");
 const validHM = hm => /^\d{1,2}:\d{2}/.test(String(hm || ""));
 const validTimings = t => !!t && ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"].every(k => validHM(t[k]));
-const to12 = hm => { if (!validHM(hm)) return "—"; let [h, m] = String(hm).split(":").map(Number); const s = h < 12 ? "ص" : "م"; h = h % 12 || 12; return ard(h + ":" + String(m).padStart(2, "0")) + " " + s; };
+const to12 = hm => { if (!validHM(hm)) return "—"; let [h, m] = String(hm).split(":").map(Number); if (clock24()) return ard(h + ":" + String(m).padStart(2, "0")); const s = h < 12 ? "ص" : "م"; h = h % 12 || 12; return ard(h + ":" + String(m).padStart(2, "0")) + " " + s; };
 const mins = hm => { if (!validHM(hm)) return 0; const [h, m] = String(hm).split(":").map(Number); return h * 60 + m; };
 function nowIn(tz) {
   const p = fmtFor(tz, "t").formatToParts(new Date());
   const g = t => +p.find(x => x.type === t).value; return (g("hour") % 24) * 3600 + g("minute") * 60 + g("second");
 }
+/* the place pill is as wide as the chosen name, not as the longest city in the list (his note, Dec 31) */
+function fitCity() {
+  const e = $("#pCity"), o = e && e.selectedOptions[0]; if (!o) return;
+  try { const c = fitCity.c || (fitCity.c = document.createElement("canvas").getContext("2d")), f = getComputedStyle(e); c.font = `${f.fontWeight} ${f.fontSize} ${f.fontFamily}`; e.style.setProperty("--w", Math.ceil(c.measureText(o.textContent).width) + 4 + "px"); } catch (x) {}
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCity).catch(() => {});
 INIT.prayer = () => {
   $("#pCity").innerHTML = (ensureCity().id === "geo" ? `<option value="geo" selected>موقعك الحالي</option>` : "") + CITIES.map(c => `<option value="${c.id}"${c.id === ensureCity().id ? " selected" : ""}>${c.name}</option>`).join("");
+  fitCity();
   renderPrayer();
 };
 $("#pGeo").onclick = () => {
@@ -4171,17 +4179,18 @@ $("#pGeo").onclick = () => {
     PT = null; INIT.prayer(); track("prayer_geolocation", {});
   }, err => toast(err && err.code === 1 ? "لم يُسمح بالوصول إلى موقعك. اختر مدينتك من القائمة." : "تعذّر تحديد موقعك الآن. اختر مدينتك من القائمة."), { timeout: 10000 });
 };
-$("#pCity").onchange = e => { city = e.target.value === "geo" ? geoCity(store.get("geo", {}) || {}) : CITIES.find(c => c.id === e.target.value); if (!city) return; track("prayer_city", { city: city.name }); store.set("city", city.id); PT = null; $("#nextChip").hidden = true; if ($("#prayerBarText")) $("#prayerBarText").textContent = "مواقيت الصلاة"; $("#pTimes").textContent = "جارٍ تحميل المواقيت…"; $("#pDate").textContent = city.name; $("#pNext").textContent = "جارٍ التحميل…"; $("#pCount").textContent = ""; $("#pAt").textContent = ""; loadPrayer(true); };
+$("#pCity").onchange = e => { fitCity(); city = e.target.value === "geo" ? geoCity(store.get("geo", {}) || {}) : CITIES.find(c => c.id === e.target.value); if (!city) return; track("prayer_city", { city: city.name }); store.set("city", city.id); PT = null; $("#nextChip").hidden = true; if ($("#prayerBarText")) $("#prayerBarText").textContent = "مواقيت الصلاة"; $("#pTimes").textContent = "جارٍ تحميل المواقيت…"; $("#pDate").textContent = city.name; $("#pNext").textContent = "جارٍ التحميل…"; $("#pCount").textContent = ""; $("#pAt").textContent = ""; loadPrayer(true); };
+/* Coordinates endpoint for every city (data.js carries real points): the
+   by-city endpoint's meta coordinates are placeholders, and its name
+   geocoding has returned a wrong time zone before. */
+const ptUrl = (c, date) => `https://api.aladhan.com/v1/timings/${apiDate(date)}?latitude=${c.lat}&longitude=${c.lng}&method=${c.method}&school=${c.school || 0}`;
+/* Rounded point + method in the key: moving (or a method change) must not
+   serve another place's cached day. */
+const ptKey = (c, date) => `pt:${c.id}:${date}:${(+c.lat).toFixed(2)},${(+c.lng).toFixed(2)}:m${c.method}:s${c.school || 0}`;
 async function loadPrayer(render) {
   dropPlaceholderCoord();
   const selected = ensureCity(), day = cityDate(selected), request = ++prayerRequest, tomorrow = addDay(day);
-  /* Coordinates endpoint for every city (data.js carries real points): the
-     by-city endpoint's meta coordinates are placeholders, and its name
-     geocoding has returned a wrong time zone before. */
-  const url = date => `https://api.aladhan.com/v1/timings/${apiDate(date)}?latitude=${selected.lat}&longitude=${selected.lng}&method=${selected.method}&school=${selected.school || 0}`;
-  /* Rounded point + method in the key: moving (or a method change) must not
-     serve another place's cached day. */
-  const cacheKey = date => `pt:${selected.id}:${date}:${(+selected.lat).toFixed(2)},${(+selected.lng).toFixed(2)}:m${selected.method}:s${selected.school || 0}`;
+  const url = date => ptUrl(selected, date), cacheKey = date => ptKey(selected, date);
   try {
     const [today, next] = await Promise.all([getJSON(url(day), cacheKey(day), 48), getJSON(url(tomorrow), cacheKey(tomorrow), 48).catch(() => null)]);
     /* Dec 27 (his screenshot): a partial timings payload left Maghrib/Isha as
@@ -4189,6 +4198,7 @@ async function loadPrayer(render) {
        any of the five; fall through to the cached-day fallback below. */
     if (!validTimings(today && today.data && today.data.timings)) throw new Error("partial timings");
     if (request !== prayerRequest || selected.id !== city.id) return;
+    if (!PT || PT.day !== day) todayAgain();
     PT = { t: today.data.timings, next: next?.data?.timings || null,
       tz: (selected.id === "geo" && selected.tz) || today.data.meta.timezone || cityTZ(selected),
       hijri: today.data.date.hijri, greg: today.data.date.readable, day };
@@ -4225,16 +4235,48 @@ async function loadPrayer(render) {
     if (render) { $("#pTimes").innerHTML = `<div class="empty">تعذّر تحميل المواقيت. <button class="link-btn" id="ptRetry">إعادة المحاولة</button></div>`; $("#ptRetry").onclick = () => loadPrayer(true); }
   }
 }
+/* Another day on the prayer tab: the list alone shows it; the picture, the countdown and the home strip stay on today. */
+const dayView = { off: 0, t: null, day: "", ask: 0 }, todayAgain = () => { dayView.off = 0; dayView.t = null; dayView.day = ""; dayView.ask++; };
+function paintDays() {
+  const b = $("#pDay"); if (!b || !PT) return;
+  const n = dayView.off, d = dayView.day || PT.day;
+  let date = ""; try { date = new Intl.DateTimeFormat("ar-EG", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(d + "T12:00:00Z")); } catch (e) {}
+  b.innerHTML = `<b>${n === 0 ? "النهارده" : n === 1 ? "بكرة" : n === -1 ? "امبارح" : n > 0 ? `بعد ${ard(n)} ${n < 11 ? "أيام" : "يوم"}`.replace("بعد ٢ أيام", "بعد يومين") : `من ${ard(-n)} ${-n < 11 ? "أيام" : "يوم"}`.replace("من ٢ أيام", "من يومين")}</b><span>${date}</span>`;
+  b.classList.toggle("away", n !== 0); b.setAttribute("aria-label", n ? date + "، ارجع للنهارده" : "النهارده، " + date);
+  $("#pPrev").disabled = n <= -30; $("#pFwd").disabled = n >= 30;
+  const c = $("#pClock"), on = clock24(); c.setAttribute("aria-pressed", String(on)); c.textContent = on ? "١٢ ساعة" : "٢٤ ساعة"; c.setAttribute("aria-label", on ? "اعرض الوقت بنظام ١٢ ساعة" : "اعرض الوقت بنظام ٢٤ ساعة");
+}
+async function showDay(off) {
+  if (!PT || Math.abs(off) > 30) return;
+  const from = dayView.off, ask = ++dayView.ask, c = ensureCity(), day = addDay(PT.day, off);
+  if (off === 0) { dayView.off = 0; dayView.t = null; dayView.day = ""; }
+  else {
+    let t = null;
+    try { const j = await getJSON(ptUrl(c, day), Math.abs(off) < 2 ? ptKey(c, day) : null, 48); t = j && j.data && j.data.timings; } catch (e) {}
+    if (ask !== dayView.ask) return;
+    if (!validTimings(t)) { toast("تعذّر تحميل مواقيت اليوم ده. جرّب تاني"); return; }
+    dayView.off = off; dayView.t = t; dayView.day = day;
+  }
+  renderPrayer();
+  if (!reducedMotion()) $$("#pTimes .time").forEach((e, i) => { if (e.animate) e.animate([{ opacity: 0, transform: `translateX(${off > from ? -18 : 18}px)` }, { opacity: 1, transform: "none" }], { duration: 300, delay: i * 28, easing: "cubic-bezier(.2,.8,.3,1)", fill: "backwards" }); });
+  track("prayer_day", { off });
+}
+$("#pPrev").onclick = () => showDay(dayView.off - 1);
+$("#pFwd").onclick = () => showDay(dayView.off + 1);
+$("#pDay").onclick = () => { if (dayView.off) showDay(0); };
+$("#pClock").onclick = () => { store.set("clock24", !clock24()); renderPrayer(); track("prayer_clock", { h: clock24() ? 24 : 12 }); };
 function renderPrayer() {
-  if (!PT) { loadPrayer(true); return; }
+  if (!PT) { todayAgain(); loadPrayer(true); return; }
+  const list = dayView.t || PT.t;
   const h = PT.hijri;
   /* Dec 26 design round: the city lives in the selector above the card only, so the pill carries the Hijri date alone. */
   $("#pDate").textContent = h ? `${ard(h.day)} ${h.month.ar} ${ard(h.year)} هـ` : city.name;
   const rp = window.SakinaReminders && window.SakinaReminders.getPreferences ? window.SakinaReminders.getPreferences() : null;
   const bellOn = k => !!(rp && rp.enabled && rp.prayers && rp.prayers[k] && "Notification" in window && Notification.permission === "granted");
-  const friNow = cityWeekday(PT.tz) === "Fri" || jumuahState(nowIn(PT.tz)) === "eve";
-  $("#pTimes").innerHTML = PRAYERS.map(p => `<div class="time${p.minor ? " minor" : ""}" data-p="${p.k}"><b>${pName(p, friNow)}</b><span>${to12(PT.t[p.k])}</span>${p.minor ? `<span class="p-bell p-sunmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 17h18M7.5 17a4.5 4.5 0 0 1 9 0M12 6.5v2.5M5.6 9.6l1.6 1.6M18.4 9.6l-1.6 1.6"/></svg></span>` : `<button type="button" class="p-bell" data-pbell="${p.k}" aria-pressed="${bellOn(p.k)}" aria-label="تنبيه صلاة ${p.n}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></button>`}</div>`).join("");
+  const friNow = dayView.off ? new Date(dayView.day + "T12:00:00Z").getUTCDay() === 5 : cityWeekday(PT.tz) === "Fri" || jumuahState(nowIn(PT.tz)) === "eve";
+  $("#pTimes").innerHTML = PRAYERS.map(p => `<div class="time${p.minor ? " minor" : ""}" data-p="${p.k}"><b>${pName(p, friNow)}</b><span>${to12(list[p.k])}</span>${p.minor ? `<span class="p-bell p-sunmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 17h18M7.5 17a4.5 4.5 0 0 1 9 0M12 6.5v2.5M5.6 9.6l1.6 1.6M18.4 9.6l-1.6 1.6"/></svg></span>` : `<button type="button" class="p-bell" data-pbell="${p.k}" aria-pressed="${bellOn(p.k)}" aria-label="تنبيه صلاة ${p.n}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></button>`}</div>`).join("");
   $("#pNote").textContent = `طريقة الحساب: ${{ 16: "دبي", 5: "الهيئة المصرية العامة للمساحة", 4: "أم القرى", 3: "رابطة العالم الإسلامي", 10: "قطر", 9: "الكويت", 23: "وزارة الأوقاف الأردنية", 21: "المغرب", 19: "الجزائر", 18: "تونس", 15: "لجنة رؤية الهلال العالمية", 2: "ISNA", 12: "فرنسا", 13: "ديانت تركيا", 17: "JAKIM ماليزيا" }[city.method] || ""}${city.school === 1 ? "، وتُحسب صلاة العصر بالمذهب الحنفي" : ""}. التاريخ الهجري بتقويم أم القرى. قد تختلف المواعيد دقيقة أو دقيقتين عن التقويم الرسمي.`;
+  paintDays();
   tickPrayer();
 }
 /* Dec 24 (his ask): Friday is different. From Thursday's Maghrib to Friday's Maghrib, in the
@@ -4276,7 +4318,7 @@ function tickPrayer() {
       const stops = [[F - 15, "fajr"], [R, "rise"], [R + 75, "morn"], [D, "noon"], [A, "asr"], [M - 25, "gold"], [M, "magh"], [M + (I - M) / 2, "dusk"], [I, "night"]];
       let sky = "night"; if (n >= F - 15 && n < I) for (const [t, k] of stops) if (n >= t) sky = k;
       if (ph && ph.dataset.sky !== sky) ph.dataset.sky = sky; }
-    $$("#pTimes .time").forEach(el => { const k = el.dataset.p; el.classList.toggle("next", k === nx.k && !tomorrow || (tomorrow && k === "Fajr"));
+    if (!dayView.off) $$("#pTimes .time").forEach(el => { const k = el.dataset.p; el.classList.toggle("next", k === nx.k && !tomorrow || (tomorrow && k === "Fajr"));
       el.classList.toggle("past", !tomorrow && mins(PT.t[k]) * 60 <= now); });
   }
   const bar = $("#prayerBarText");

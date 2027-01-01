@@ -418,7 +418,79 @@ SEO_PART2_DROP_IDS = ("sheet", "v-radio", "v-prayer", "v-adhkar", "v-quran", "v-
 
 
 def seo_part2_text() -> str:
-    return seo_bundle_text(["ui-part2.css"], SEO_PART2_JS, True, SEO_PART2_SKIP, SEO_PART2_DROP_IDS, loose=True)
+    return minify_css(drop_overridden(seo_bundle_text(["ui-part2.css"], SEO_PART2_JS, True, SEO_PART2_SKIP, SEO_PART2_DROP_IDS, loose=True)))
+
+
+# ---------------------------------------------------------------------------
+# ui-part2.min.css (row 79): what the home pages load. ui-part2.css stays the file people edit; this copy has no notes and
+# no declaration that a later rule with the very same selector, in the very same @media, always beats. No rule is
+# guessed to be unused, so the look cannot change: every selector is still here.
+HOME_PART2 = "ui-part2.min.css"
+_NEWER_VALUE = re.compile(r"color-mix\(|okl(?:ch|ab)\(|\bla[bB]\(|\blch\(|\d(?:dvh|svh|lvh|dvw|svw|lvw|cq\w+)\b|var\(|env\(|min\(|max\(|clamp\(|linear\(|round\(|image-set\(|-webkit-|-moz-|\b(?:clip|balance|pretty|plus-lighter|subgrid|fit-content|safe|unsafe)\b")
+
+
+def drop_overridden(css: str) -> str:
+    items: list[list] = []  # [context, selector, [declaration or None, ...]]
+
+    def walk(text: str, ctx: tuple) -> list:
+        out = []
+        for prelude, body in _parse_rules(text):
+            low = prelude.lower()
+            if body is None:
+                out.append(prelude)
+            elif low.startswith(("@media", "@supports", "@layer", "@container", "@scope")):
+                out.append((prelude, walk(body, ctx + (re.sub(r"\s+", " ", prelude),))))
+            elif low.startswith("@"):
+                out.append(prelude + "{" + body + "}")
+            else:
+                items.append([ctx, prelude, _split_decls(body)])
+                out.append(len(items) - 1)
+        return out
+
+    tree = walk(_strip_comments(css), ())
+    seen: dict[tuple, list[int]] = {}
+    for i, (ctx, sel, _) in enumerate(items):
+        seen.setdefault((ctx, re.sub(r"\s+", " ", sel)), []).append(i)
+    for same in seen.values():
+        if len(same) < 2:
+            continue
+        last: dict[str, tuple[int, str]] = {}  # property -> (rule, winning value); walked from the end
+        for i in reversed(same):
+            decls = items[i][2]
+            here: dict[str, tuple[int, str]] = {}
+            for k in range(len(decls) - 1, -1, -1):
+                if ":" not in decls[k]:
+                    continue
+                prop, val = (x.strip() for x in decls[k].split(":", 1))
+                win = last.get(prop)
+                if win and (("!important" in win[1]) or ("!important" not in val)) and not (_NEWER_VALUE.search(win[1]) and not _NEWER_VALUE.search(val)):
+                    decls[k] = None  # a later rule with this selector sets it again; two values inside one rule are a fallback and stay
+                elif prop not in here:
+                    here[prop] = (i, val)
+            for prop, win in here.items():
+                if prop not in last or ("!important" in win[1] and "!important" not in last[prop][1]):
+                    last[prop] = win
+
+    def render(nodes: list) -> str:
+        parts = []
+        for node in nodes:
+            if isinstance(node, str):
+                parts.append(node)
+            elif isinstance(node, tuple):
+                inner = render(node[1])
+                if inner:
+                    parts.append(node[0] + "{" + inner + "}")
+            else:
+                body = ";".join(d for d in items[node][2] if d)
+                if body:
+                    parts.append(items[node][1] + "{" + body + "}")
+        return "\n".join(parts)
+
+    return render(tree)
+
+
+def home_part2_text() -> str:
+    return minify_css(drop_overridden((ROOT / "ui-part2.css").read_text(encoding="utf-8")))
 
 
 # ---------------------------------------------------------------------------
@@ -899,12 +971,16 @@ def main() -> int:
     en_radio_want = en_radio_text()
     part2_path = ROOT / SEO_PART2
     part2_want = seo_part2_text()
+    home2_path = ROOT / HOME_PART2
+    home2_want = home_part2_text()
     scenery_path = ROOT / SCENERY_PAGE
     scenery_want = scenery_page_text()
     if "--check" in sys.argv:
         problems = []
         if scenery_want and (not scenery_path.exists() or scenery_path.read_text(encoding="utf-8") != scenery_want):
             problems.append(f"{SCENERY_PAGE} is out of date with scenery.css")
+        if not home2_path.exists() or home2_path.read_text(encoding="utf-8") != home2_want:
+            problems.append(f"{HOME_PART2} is out of date with ui-part2.css")
         if not part2_path.exists() or part2_path.read_text(encoding="utf-8") != part2_want:
             problems.append(f"{SEO_PART2} is out of date with ui-part2.css or the sub-page DOM corpus")
         if not en_radio_path.exists() or en_radio_path.read_text(encoding="utf-8") != en_radio_want:
@@ -940,6 +1016,9 @@ def main() -> int:
     if scenery_want and (not scenery_path.exists() or scenery_path.read_text(encoding="utf-8") != scenery_want):
         scenery_path.write_text(scenery_want, encoding="utf-8")
         print(f"{SCENERY_PAGE} rebuilt ({len(scenery_want.encode('utf-8'))} bytes).")
+    if not home2_path.exists() or home2_path.read_text(encoding="utf-8") != home2_want:
+        home2_path.write_text(home2_want, encoding="utf-8")
+        print(f"{HOME_PART2} rebuilt ({len(home2_want.encode('utf-8'))} bytes).")
     if not part2_path.exists() or part2_path.read_text(encoding="utf-8") != part2_want:
         part2_path.write_text(part2_want, encoding="utf-8")
         print(f"{SEO_PART2} rebuilt ({len(part2_want.encode('utf-8'))} bytes).")

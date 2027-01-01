@@ -78,7 +78,7 @@
     const addDay = d => { const [y, m, x] = d.split("-").map(Number); return new Date(Date.UTC(y, m - 1, x + 1)).toISOString().slice(0, 10); };
     const secIn = tz => { const p = new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).formatToParts(new Date()); const g = t => +p.find(x => x.type === t).value; return g("hour") * 3600 + g("minute") * 60 + g("second"); };
     const mins = hm => { const [h, m] = String(hm).split(":").map(Number); return h * 60 + m; };
-    const to12 = hm => { let [h, m] = String(hm).split(":").map(Number); const s = h < 12 ? "AM" : "PM"; h = h % 12 || 12; return h + ":" + String(m).padStart(2, "0") + " " + s; };
+    const to12 = hm => { let [h, m] = String(hm).split(":").map(Number); try { if (localStorage.getItem("sakina:clock24") === "true") return h + ":" + String(m).padStart(2, "0"); } catch (e) {} const s = h < 12 ? "AM" : "PM"; h = h % 12 || 12; return h + ":" + String(m).padStart(2, "0") + " " + s; };
     const ORDER = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
     const get = day => {
       const key = "enpt:" + (+city.lat).toFixed(2) + "," + (+city.lng).toFixed(2) + ":m" + city.method + ":s" + (city.school || 0) + ":" + day;

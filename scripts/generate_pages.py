@@ -1386,7 +1386,7 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
     # polishes below-the-fold chrome there. Other pages keep it blocking.
     # Dec 29 (row 105): sub-pages load seo-part2.css, ui-part2.css pruned to what sub-pages can show (~27KB gz in
     # place of ~130KB, scripts/build_css.py); the English home carries the app's radio and keeps the whole file.
-    p2 = "/ui-part2.css" if page["path"] == "en" else "/seo-part2.css"
+    p2 = "/ui-part2.min.css" if page["path"] == "en" else "/seo-part2.css"
     if page["path"].startswith("adhkar"):
         ui_part2 = (f'<link rel="stylesheet" href="{p2}?v={{{{v:{p2}}}}}" '
                     'media="print" onload="this.media=\'all\'">\n'
