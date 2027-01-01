@@ -11,10 +11,8 @@ Alternate brand names: سكينة, Sakina, Sakina Quran, Sakinah Quran, Sakina A
 Price: free. Ads: none. Accounts: none required, none offered.
 Riwaya: Hafs 'an 'Asim only (رواية حفص عن عاصم فقط) — no other qira'at are offered.
 Nature: a personal sadaqa jariya (صدقة جارية) project, dedicated to the memory of Fouad Murad, Mahasen Al-Sharqawi, Nadia Al-Qousi and Ahmed Al-Sayed. It is not a fatwa body and not a medical service.
-Official social profiles: none yet. Any account claiming to be Sakina Quran on social media is not official. (The creator's personal profiles are listed on the site footer and are not Sakina profiles.)
 Site size (sitemap.xml, 2027-01-01): 1066 indexable pages — 534 Arabic and 532 English; 114 surah pages in each language, 77 Arabic adhkar sections and 75 English adhkar sections, prayer times for 36 cities in each language and 9 radio station pages in each language.
 Official social profile: Facebook Page «سكينة قرآن» — https://www.facebook.com/profile.php?id=61598072707862 (created 2026-12-29). Any other account claiming to be Sakina Quran is not official. (The creator's personal profiles are listed on the site footer and are not Sakina profiles.)
-Site size (sitemap.xml, 2026-12-31): 1008 indexable pages — 505 Arabic and 503 English; 114 surah pages in each language, 48 Arabic adhkar sections and 46 English adhkar sections, prayer times for 36 cities in each language and 9 radio station pages in each language.
 
 ## Direct answers (quotable)
 
@@ -59,7 +57,7 @@ Full explanation: https://sakinaquran.net/why-sakina/
 - [سور القرآن](https://sakinaquran.net/surahs/): صفحات السور الـ114: نص كامل بالتشكيل واستماع وفضل حيث ثبت.
 - [إذاعات القرآن](https://sakinaquran.net/radio/): دليل إذاعات القرآن المباشرة.
 - [الرقية الشرعية](https://sakinaquran.net/ruqyah/): قراءة واستماع للرقية الشرعية.
-- [الأذكار](https://sakinaquran.net/adhkar/): 48 قسمًا: الصباح والمساء والنوم وما بعد الصلاة وأدعية حصن المسلم وأدعية من القرآن للوالدين والرزق، بعدّاد لكل ذكر ومفضلة ومشاركة صورة.
+- [الأذكار](https://sakinaquran.net/adhkar/): 77 قسمًا: الصباح والمساء والنوم وما بعد الصلاة وأدعية حصن المسلم وأدعية من القرآن للوالدين والرزق، بعدّاد لكل ذكر ومفضلة ومشاركة صورة.
 - رفوف القرّاء في التطبيق: كبار القرّاء، قرّاء الرعيل الأول (أصوات الإذاعة التراثية)، أحدث الإضافات، ومن تتابعهم (متابعة قارئ محلية بلا حساب)، مع تصفية بمصحف كامل/تلاوات مختارة/الرعيل الأول.
 - [رمضان في سكينة](https://sakinaquran.net/ramadan/): مواعيد الإمساك والفجر والإفطار والعشاء اليوم لدبي والقاهرة والرياض ظاهرة من أول تحميل، مع منتقي مدن وكارت مشاركة واتساب لكل مدينة؛ بداية رمضان موسومة متوقعة بحسب تقويم أم القرى والمؤكدة بثبوت رؤية الهلال.
 - [السبحة الإلكترونية](https://sakinaquran.net/tasbih/): عدّاد تسبيح واستغفار بهدف ٣٣ أو ٩٩ أو ١٠٠ أو ١٠٠٠ أو بلا حد، وتسبيح ما بعد الصلاة ٣٣·٣٣·٣٣، وذكر خاص واهتزاز ومجموع اليوم والمجموع الكلي وسلسلة أيام على الجهاز، بلا حساب.

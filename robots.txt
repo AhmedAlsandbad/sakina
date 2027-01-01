@@ -62,4 +62,10 @@ Allow: /
 User-agent: YouBot
 Allow: /
 
+User-agent: Bingbot
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
 Sitemap: https://sakinaquran.net/sitemap.xml
