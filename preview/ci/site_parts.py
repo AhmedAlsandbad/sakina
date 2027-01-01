@@ -974,14 +974,14 @@ def part_stage(pw, eng="chromium"):
             p = page(b, th, 600, 440, 900); errs = []; p.on("pageerror", lambda e: errs.append(str(e)))
             if saved: p.context.add_init_script("localStorage.setItem('sakina:stage',JSON.stringify({theme:'%s'}))" % saved)
             p.goto(A + "/", wait_until="load"); settle(p); p.evaluate("()=>{const go=()=>{const k=document.createElement('link');k.rel='stylesheet';k.href='/player-stage.css';document.head.append(k);const s=document.createElement('script');s.src='/player-stage.js';document.head.append(s)};if(!window.sakinaPlayerText){const l=document.createElement('script');l.src='/player-text.js';l.onload=go;document.head.append(l)}else go()}"); p.wait_for_timeout(2500)
-            print("info stage", p.evaluate("()=>[!!window.sakinaPlayerText,window.sakinaStage&&Object.keys(window.sakinaStage)]")); p.evaluate("()=>{const s=window.sakinaStage;s&&(s.open||s.show||s.toggle).call(s)}"); p.wait_for_timeout(1500); g = p.evaluate("()=>{const e=document.querySelector('.stg');return e&&[e.dataset.theme,e.hidden]}"); ok(f"stage {th} {saved}", g and g[0] == want, g); p.wait_for_timeout(900); p.screenshot(path=f"{O}/site-stg-{th}-{saved}.jpg", type="jpeg", quality=80); ok(f"stage {th} {saved} errors", not errs, errs[:2]); p.context.close()
+            print("info stage", p.evaluate("()=>[!!window.sakinaPlayerText,window.sakinaStage&&Object.keys(window.sakinaStage)]")); p.evaluate("()=>{const s=window.sakinaStage;s&&(s.open||s.show||s.toggle).call(s)}"); p.wait_for_timeout(1500); g = p.evaluate("()=>{const e=document.querySelector('.stg');const r=e&&e.getBoundingClientRect(),c=e&&getComputedStyle(e);return e&&[e.dataset.theme,e.hidden,c.position,c.zIndex,c.opacity,c.display,[r.left,r.top,r.width,r.height].map(Math.round),window.sakinaStage.isOpen(),document.documentElement.className]}"); print('info stg',g); ok(f"stage {th} {saved}", g and g[0] == want, g); p.wait_for_timeout(900); p.screenshot(path=f"{O}/site-stg-{th}-{saved}.jpg", type="jpeg", quality=80); ok(f"stage {th} {saved} errors", not errs, errs[:2]); p.context.close()
         except Exception as e: ok(f"stage {th} {saved} run", False, str(e)[:300])
     b.close()
 
 def part_row173(pw, eng="webkit"):
     """the dhikr card: a small counter and the actions in one row, the source one tap away"""
     b = getattr(pw, eng).launch(); ok = _ok(eng)
-    for w, h, th, m in ((440, 900, "light", 600), (440, 900, "dark", 1290), (320, 640, "light", 600), (1280, 900, "light", 600)):
+    for w, h, th, m in ((440, 900, "dark", 1290), (440, 900, "light", 600), (440, 900, "light", 620), (320, 640, "light", 600)):
         t = f"dhikr {w} {th}"
         try:
             p = page(b, th, m, w, h); errs = []; p.on("pageerror", lambda e: errs.append(str(e))); p.goto(A + "/?period=morning#adhkar", wait_until="load"); settle(p); p.evaluate("document.querySelector('#adhList .dhikr-cell:not([hidden])').scrollIntoView({block:'center',behavior:'instant'})")
