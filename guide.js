@@ -22,7 +22,7 @@
     [".tabs-bottom,.tabs-top", "كل الأقسام هنا", "المصحف والرقية والأذكار ومواقيت الصلاة."],
     ["#remindersBtn,#textSizeBtn,#themeBtn", "ظبّطها على راحتك", "تنبيهات الصلاة، وحجم الخط، والوضع الليلي."]
   ];
-  var CSS = ".gd{position:fixed;z-index:99980;inset-inline:16px;bottom:calc(var(--dock-h,96px) + 16px + env(safe-area-inset-bottom,0px));max-width:420px;margin:0 auto;padding:16px;border-radius:14px;background:var(--panel);border:1px solid var(--rule);color:var(--ink);font-family:var(--f-body);opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.33,1,.68,1),transform .6s cubic-bezier(.33,1,.68,1)}" +
+  var CSS = "html.gd-open :is(.sakina-pwa-sheet,#sakinaUpdatePrompt){display:none!important}.gd{position:fixed;z-index:99980;inset-inline:16px;bottom:calc(var(--dock-h,96px) + 16px + env(safe-area-inset-bottom,0px));max-width:420px;margin:0 auto;padding:16px;border-radius:14px;background:var(--panel);border:1px solid var(--rule);color:var(--ink);font-family:var(--f-body);opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.33,1,.68,1),transform .6s cubic-bezier(.33,1,.68,1)}" +
     ".gd.in{opacity:1;transform:none}.gd-top{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center}" +
     ".gd svg{display:block;width:72px;height:60px;overflow:visible;margin-top:-4px}.gd-tx{transition:opacity .16s ease}.gd-tx.off{opacity:0}.gd .gd-t{display:block;margin:0 0 4px;font:700 1.0625rem/1.5 var(--f-body);color:var(--ink)}.gd p{margin:0;font-size:.9375rem;line-height:1.7;color:var(--dim)}" +
     ".gd-b{display:flex;align-items:center;gap:8px;margin-top:16px}.gd-n{margin-inline-end:auto;font-size:.8125rem;color:var(--dim);white-space:nowrap}" +
@@ -85,7 +85,7 @@
     setTimeout(function () { if (done) return; fill(); tx.classList.remove("off"); clear(); place(); }, calm ? 0 : 160);
   }
   function end() {
-    if (done) return; done = true;
+    if (done) return; done = true; document.documentElement.classList.remove("gd-open");
     card.classList.remove("in", "first-tips"); ring.classList.remove("in");
     removeEventListener("scroll", ask); removeEventListener("resize", ask);
     ["click", "input", "focusin"].forEach(function (ev) { document.removeEventListener(ev, away, true); });
@@ -101,6 +101,7 @@
   function key(e) { if (e.key === "Escape") end(); }
   function open() {
     try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+    document.documentElement.classList.add("gd-open");
     var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
     ring = document.createElement("div"); ring.className = "gd-r"; ring.setAttribute("aria-hidden", "true");
     card = document.createElement("section"); card.className = "gd first-tips"; card.setAttribute("role", "dialog"); card.setAttribute("aria-label", EN ? "A quick guide to Sakina" : "دليل سريع لسكينة");
@@ -121,8 +122,11 @@
   function wait() {
     var a = document.activeElement, home = document.getElementById("sceneListen");
     if (seen() && !again) return;
-    if (document.hidden || !home || !home.getClientRects().length || Date.now() - last < 4000 ||
-      document.querySelector("#sheet.show,.dz.in,.sakina-pwa-sheet,#sakinaUpdatePrompt,.vc-ov") || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) { if (++tries < 30) setTimeout(wait, 2000); return; }
+    /* Jan 2 (his iPhone): asked for by /?guide=1, it no longer waits for a quiet minute or for the install, alert or
+       update cards (a returning visitor on a phone gets one of those within two seconds, so it used to give up); those
+       cards step aside while it shows and come back when it ends. A first visit still waits for a quiet moment. */
+    if (document.hidden || !home || !home.getClientRects().length || (!again && (Date.now() - last < 4000 ||
+      document.querySelector("#sheet.show,.dz.in,.sakina-pwa-sheet,#sakinaUpdatePrompt,.vc-ov"))) || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) { if (++tries < 30) setTimeout(wait, 2000); return; }
     EV.forEach(function (ev) { document.removeEventListener(ev, touched, true); });
     open();
   }
