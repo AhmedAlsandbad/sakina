@@ -189,6 +189,8 @@ def main() -> int:
             if direction != want_dir:
                 errors.append(f"{rel}: expected html dir=\"{want_dir}\", found {direction!r}")
 
+        if 'media="print" onload' in html:
+            errors.append(f"{rel}: deferred stylesheet (media=print onload) breaks first-paint design; CSS must block")
         if FOREIGN_HOST_RE.search(html):
             errors.append(f"{rel}: references github.io or plain-http sakinaquran.net (splits indexing signals)")
         if not title:
