@@ -1,0 +1,55 @@
+8.2 إضافة سكينة إلى الشاشة الرئيسية icon-btn
+12.4 إعدادات تنبيهات الصلاة والأذكار: متوقفة icon-btn sakina-reminder-head
+16.1 حجم النص: عادي. اضغط للتغيير icon-btn ts-btn
+19.9 المظهر: ورقي أو ليلي أو تلقائي icon-btn
+23.6 استماع للقرّاء 
+27.4 قراءة وتفسير 
+31.1 ابدأ خطة chip primary
+34.7 اسمع سورة يوسف بصوت محمود خليل الحصري td-play
+38.3 محمود خليل الحصري في المفضلة td-fav
+42.1 اسمع سورة السجدة بصوت عبدالباسط عبدالصمد td-play
+45.7 عبدالباسط عبدالصمد في المفضلة td-fav
+49.4 القرّاء 
+53.0 الإذاعات 
+56.7 الكل chip
+60.4 كبار القرّاء chip
+64.2 القرّاء المفضلون chip fav-filter
+67.8 مشاري العفاسي rail-item
+71.4 عبد الباسط عبد الصمد rail-item
+75.0 فتح مصحف إبراهيم الأخضر item
+78.7 تشغيل إذاعة إبراهيم الأخضر link-chip
+82.4 إضافة إبراهيم الأخضر إلى المفضلة fav-btn
+86.2 فتح مصحف إبراهيم الجبرين item
+89.8 إضافة إبراهيم الجبرين إلى المفضلة fav-btn
+93.6 تشغيل إذاعة إبراهيم الدوسري link-chip
+97.3 عرض المزيد more
+101.2 الكل ٣٥ chip
+104.9 القرّاء ١٥ chip
+108.5 المفضلة ٠ chip fav-filter
+112.2 عكس الترتيب الأبجدي icon-btn rad-sort
+115.8 تشغيل إذاعة آيات السكينة item
+119.5 تشغيل إذاعة أذكار الصباح item
+123.2 عرض المزيد more
+127.0 تشغيل عبد الباسط عبد الصمد rec-card mo-rise rv
+130.6 صفحة القارئ عبد الباسط عبد الصمد وكل السور rec-open
+134.4 تشغيل إذاعة عبد الباسط عبد الصمد link-chip rec-radio
+138.2 تشغيل محمد صديق المنشاوي rec-card mo-rise rv
+142.0 صفحة القارئ محمد صديق المنشاوي وكل السور rec-open
+145.7 تشغيل إذاعة محمد صديق المنشاوي link-chip rec-radio
+149.4 عرض الكل (٢٠) rail-showall
+153.1 عرض الكل (٢٤) rail-showall
+156.7 تشغيل رف قبل النوم surah-set
+160.5 تشغيل رف يوم الجمعة surah-set
+164.4 العفاسي chip
+168.0 الحصري chip
+171.8 آية الكرسي سورة البقرة · آية واحدة hub-clip
+175.4 خواتيم سورة البقرة سورة البقرة · آيتان hub-clip
+179.3 شارك سكينة صدقةً جارية chip
+183.1 المظهر والحركة 
+186.8 روابط الموقع 
+## UI click QA
+Pages: 1, buttons tried: 49
+Dead buttons: 0, errors: 1, failed same-origin requests: 0
+
+- ERROR /#quran [pageerror]  :: missing ) after argument list
+::notice title=UI click QA 1::## UI click QA%0APages: 1, buttons tried: 49%0ADead buttons: 0, errors: 1, failed same-origin requests: 0%0A%0A- ERROR /#quran [pageerror]  :: missing ) after argument list
