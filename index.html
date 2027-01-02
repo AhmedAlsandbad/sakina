@@ -119,9 +119,9 @@
 </style>
 <!-- Jan 2 2027: the full stylesheets are plain links, so a script error can never drop the design again (it did on Jan 2). They load as preloads so the first paint, which the inlined critical CSS styles, does not wait for them, and each applies itself when it arrives (same timing as before, with no script in the way). -->
 <link rel="preload" as="style" href="/app.bundle.css?v=573d2cde" data-sakina-player-ui="1" data-sakina-ui-refresh="1" onload="this.onload=null;this.rel='stylesheet'">
-<link rel="preload" as="style" href="/ui-part2.min.css?v=c0740e8d" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="/app.bundle.css?v=573d2cde"><link rel="stylesheet" href="/ui-part2.min.css?v=c0740e8d"></noscript>
-<script>/* deep links to another tab still get the full stylesheets before the first paint (the critical CSS only covers the radio view); if this ever fails, the links above still load them */document.documentElement.setAttribute("data-sakina-css-bundle","1");if(/^#(quran|ruqyah|adhkar|prayer)$/.test(location.hash)){document.write('<link rel="stylesheet" href="/app.bundle.css?v=573d2cde"><link rel="stylesheet" href="/ui-part2.min.css?v=c0740e8d">')}</script>
+<link rel="preload" as="style" href="/ui-part2.min.css?v=06a71bb6" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/app.bundle.css?v=573d2cde"><link rel="stylesheet" href="/ui-part2.min.css?v=06a71bb6"></noscript>
+<script>/* deep links to another tab still get the full stylesheets before the first paint (the critical CSS only covers the radio view); if this ever fails, the links above still load them */document.documentElement.setAttribute("data-sakina-css-bundle","1");if(/^#(quran|ruqyah|adhkar|prayer)$/.test(location.hash)){document.write('<link rel="stylesheet" href="/app.bundle.css?v=573d2cde"><link rel="stylesheet" href="/ui-part2.min.css?v=06a71bb6">')}</script>
 <noscript></noscript>
 <script src="/analytics.js?v=c130e3a7" defer></script>
 <script src="/appearance.js?v=bdaeab66" defer></script>
