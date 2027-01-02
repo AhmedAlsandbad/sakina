@@ -1469,7 +1469,7 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
     # Dec 29 (row 105): sub-pages load seo-part2.css, ui-part2.css pruned to what sub-pages can show (~27KB gz in
     # place of ~130KB, scripts/build_css.py); the English home carries the app's radio and keeps the whole file.
     p2 = "/ui-part2.min.css" if page["path"] == "en" else "/seo-part2.css"
-    if True:  # Jan 2 perf: part2 polish never blocks first paint
+    if False:  # Jan 2 REVERTED: deferred part2 broke the design (FOUC/unstyled sections); part2 must block first paint
         ui_part2 = (f'<link rel="stylesheet" href="{p2}?v={{{{v:{p2}}}}}" '
                     'media="print" onload="this.media=\'all\'">\n'
                     f'<noscript><link rel="stylesheet" href="{p2}?v={{{{v:{p2}}}}}"></noscript>\n')
