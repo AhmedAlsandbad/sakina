@@ -55,6 +55,7 @@ def facts():
         raise SystemExit("ERROR: no «أكثر من N قارئ» on /about/")
     return {"total": len(urls), "ar": len(ar), "en": len(en),
             "surah_ar": cnt(ar, "/surahs/"), "surah_en": cnt(en, "/en/surahs/"),
+            "profiles": cnt(ar, "/reciters/"), "tracks": cnt(ar, "/reciters/[a-z0-9-]+/"),
             "adh_ar": cnt(ar, "/adhkar/"), "adh_en": cnt(en, "/en/adhkar/"),
             "pt_ar": cnt(ar, "/prayer-times/"), "pt_en": cnt(en, "/en/prayer-times/"),
             "rad_ar": cnt(ar, "/radio/"), "rad_en": cnt(en, "/en/radio/"), "reciters": from_ar(m.group(1))}
@@ -87,6 +88,7 @@ def build(text: str) -> str:
             f"{f['total']} indexable pages — {f['ar']} Arabic and {f['en']} English; {f['surah_ar']} Arabic and {f['surah_en']} English surah pages")
     body += (f", {f['adh_ar']} Arabic adhkar sections and {f['adh_en']} English adhkar sections, prayer times for {f['pt_ar']} cities in each language"
              f" and {f['rad_ar']} radio station pages in each language.")
+    body += f" Reciter directory per language: {f['profiles']} profiles and {f['tracks']} individual reciter-surah pages."
     # keep the old date when nothing changed, so --check doesn't fail just because a day passed
     stamp = m0.group(1) if m0.group(2) == body else when
     # GEO guard: one Site size line, no stale "no official profiles" beside the official Page

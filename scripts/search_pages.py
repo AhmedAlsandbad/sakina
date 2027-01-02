@@ -3,6 +3,7 @@ import json
 from copy import deepcopy
 from html import escape
 import ramadan_render as rm
+import reader_pages
 
 SITE = "https://sakinaquran.net"
 
@@ -24,7 +25,7 @@ def apply(ar_pages, en_pages):
         brand = 'Sakina Quran' if english else 'سكينة قرآن'
         lookup = {p['path'].removeprefix(prefix): p for p in pages}
 
-        def add(path, title, desc, body, parent, label):
+        def add(path, title, desc, body, parent, label, attach=True):
             url = SITE + '/' + prefix + path + '/'
             root = '/' + prefix
             page = deepcopy(lookup['about'])
@@ -51,7 +52,8 @@ def apply(ar_pages, en_pages):
                 f'{body}</article></main>')
             pages.append(page)
             lookup[path] = page
-            link(lookup[parent], root + path + '/', title)
+            if attach:
+                link(lookup[parent], root + path + '/', title)
             return page
 
         hub = lookup['ramadan']
@@ -156,7 +158,7 @@ def apply(ar_pages, en_pages):
         for r in readers:
             name = escape(r[lang])
             other = escape(r[tr('en','ar')])
-            cards.append(f'<a class="card directory-card" href="/?reciter={r["id"]}#quran">'
+            cards.append(f'<a class="card directory-card" href="/{prefix}reciters/{r["slug"]}/">'
                          f'<b>{name}</b><small dir="auto">{other}</small></a>')
         directory['main_html'] = directory['main_html'][:end] + ''.join(cards) + directory['main_html'][end:]
         metadata('reciters', tr('قراء القرآن الكريم | ابحث بالاسم واستمع للتلاوات | سكينة', 'Quran Reciters by Name | Listen Online | Sakina Quran'),
@@ -224,3 +226,5 @@ def apply(ar_pages, en_pages):
                      'استمع إلى سورة الملك كاملة بصوت ماهر المعيقلي برواية حفص عن عاصم. شغّل التلاوة مباشرة بلا إعلانات وافتح نص السورة لمتابعة الآيات الثلاثين.')
             metadata('adhkar/morning','أذكار الصباح مكتوبة وبصوت العفاسي مع عدّاد | سكينة قرآن',
                      'اقرأ أذكار الصباح بالتشكيل مع عدّاد لكل ذكر أو استمع إلى التسجيل بصوت مشاري راشد العفاسي مجانًا وبدون إعلانات.')
+
+        reader_pages.build(readers, lookup, add, link, english)

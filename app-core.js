@@ -4473,6 +4473,8 @@ function takeHandoff() {
   if (window.sakinaAudioWatch) window.sakinaAudioWatch(audio, { content_type: h.live ? "radio" : "audio", item_name: it.title, handoff: true, from_page: h.from || "" });
 }
 function cueDeepLink(it, queue, qi) {
+  // A fresh session hides the player until an explicit selection. A shared track is already selected.
+  document.body.classList.remove("player-idle");
   P.cur = it; P.queue = queue || [it]; P.qi = qi || 0; P.want = false;
   try { document.dispatchEvent(new CustomEvent("sakina:trackchange")); } catch (e) {}
   store.set("lastItem", it);
