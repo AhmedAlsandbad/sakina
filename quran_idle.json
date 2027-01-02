@@ -1,0 +1,45 @@
+{
+ "pr360": {
+  "goto": [
+   [
+    3.0,
+    true
+   ],
+   [
+    2.1,
+    true
+   ],
+   [
+    2.8,
+    true
+   ]
+  ],
+  "requests_in_8s_after": 0,
+  "sample": [],
+  "errors": [
+   "Access to fetch at 'https://jwkqgjhvblgocgqisdsi.supabase.co/functions/v1/listeners' from origin 'http://127.0.0.1:8000' has been blocked by CORS policy: Response to preflight request doesn't pass acc",
+   "Failed to load resource: net::ERR_FAILED",
+   "Access to fetch at 'https://jwkqgjhvblgocgqisdsi.supabase.co/functions/v1/listeners' from origin 'http://127.0.0.1:8000' has been blocked by CORS policy: Response to preflight request doesn't pass acc",
+   "Failed to load resource: net::ERR_FAILED"
+  ]
+ },
+ "main": {
+  "goto": [
+   [
+    1.3,
+    true
+   ],
+   [
+    1.0,
+    true
+   ],
+   [
+    1.0,
+    true
+   ]
+  ],
+  "requests_in_8s_after": 0,
+  "sample": [],
+  "errors": []
+ }
+}
