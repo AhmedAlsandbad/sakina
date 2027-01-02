@@ -6024,6 +6024,11 @@ html body #v-radio>.dc{margin-inline:auto!important}
 .dc-head{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;height:184px;padding:0 20px 28px;background:linear-gradient(165deg,var(--a),var(--b))}
 .dc-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}html[lang="en"] .dc-art{transform:scaleX(-1)}
 .dc-art .d1{fill:color-mix(in srgb,var(--c) 30%,var(--a))}.dc-art .d2{fill:color-mix(in srgb,var(--e) 80%,var(--a))}.dc-art .d3{fill:color-mix(in srgb,var(--b) 70%,#000)}.dc-art .dl{fill:none;stroke:color-mix(in srgb,var(--c) 82%,#fff);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.dc-art .dm{fill:var(--c)}.dc-art .df{fill:#ffdf98}.dc-art .dg{fill:var(--c);opacity:.2}.dc-art .dt{fill:#6d4a2c}.dc-art .dd{fill:#c9973f}.dc-art .dw{fill:#fdf1d3}.dc-art .ds{fill:none;stroke:#a5772c;stroke-width:1.1;stroke-linecap:round;opacity:.75}.dc-art .dg0{fill:var(--panel)}
+/* Jan 2 (his note «مش رمضان ده كرت صدقه جاريه لناس ماتت»): the sadaqa card draws a tree that keeps giving and water that keeps running, still, no lanterns */
+.dc-art .dk{fill:color-mix(in srgb,var(--e) 62%,#6f9a63)}
+.dc-art .dk2{fill:color-mix(in srgb,var(--e) 35%,#9cc189);opacity:.85}
+.dc-art .dr{fill:color-mix(in srgb,#a9d6cf 55%,var(--a))}
+.dc-art .dr2{fill:none;stroke:color-mix(in srgb,#fdf1d3 70%,var(--a));stroke-width:1.4;stroke-linecap:round;opacity:.7}
 .dc-head>:not(svg){position:relative;max-width:56%;margin:0!important;padding:0!important}
 html body .dc .dc-k{font:600 var(--ts-cap)/1.6 var(--f-body)!important;color:color-mix(in srgb,var(--c) 76%,#fff)!important}
 html body .dc :is(.dc-t,.dc-t b,#sadaqaTitle){font:700 var(--ts-h1)/1.5 var(--f-display2)!important;color:#fff6df!important;text-shadow:0 2px 0 color-mix(in srgb,var(--c) 60%,#000)}html[lang="en"] body .dc :is(.dc-t,.dc-t b,#sadaqaTitle){font-family:var(--f-body)!important;font-weight:600!important;letter-spacing:-.01em}

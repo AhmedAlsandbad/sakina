@@ -4373,6 +4373,10 @@ html[lang="en"] .dc-art{transform:scaleX(-1)}
 .dc-art .dw{fill:#fdf1d3}
 .dc-art .ds{fill:none;stroke:#a5772c;stroke-width:1.1;stroke-linecap:round;opacity:.75}
 .dc-art .dg0{fill:var(--panel)}
+.dc-art .dk{fill:color-mix(in srgb,var(--e) 62%,#6f9a63)}
+.dc-art .dk2{fill:color-mix(in srgb,var(--e) 35%,#9cc189);opacity:.85}
+.dc-art .dr{fill:color-mix(in srgb,#a9d6cf 55%,var(--a))}
+.dc-art .dr2{fill:none;stroke:color-mix(in srgb,#fdf1d3 70%,var(--a));stroke-width:1.4;stroke-linecap:round;opacity:.7}
 .dc-head>:not(svg){position:relative;max-width:56%;margin:0!important;padding:0!important}
 html body .dc .dc-k{font:600 var(--ts-cap)/1.6 var(--f-body)!important;color:color-mix(in srgb,var(--c) 76%,#fff)!important}
 html body .dc :is(.dc-t,.dc-t b,#sadaqaTitle){font:700 var(--ts-h1)/1.5 var(--f-display2)!important;color:#fff6df!important;text-shadow:0 2px 0 color-mix(in srgb,var(--c) 60%,#000)}
