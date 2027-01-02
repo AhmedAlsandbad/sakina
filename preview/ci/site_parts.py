@@ -1008,3 +1008,16 @@ def part_fontdbg(pw, eng="chromium"):
                 print("   ", s, F(), p.evaluate("s=>{const e=document.querySelector(s),c=getComputedStyle(e);return [e.textContent.slice(0,40),c.fontFamily.slice(0,60),c.fontWeight,c.fontVariantNumeric,c.letterSpacing,c.fontStretch,c.fontVariationSettings]}", s)); p.evaluate("s=>{document.querySelector(s).textContent+=' ٤٥'}", s); p.wait_for_timeout(200); print("      again", F()); p.evaluate("s=>{document.querySelector(s).style.fontVariantNumeric='normal'}", s); p.wait_for_timeout(200); print("      normal", F())
         p.screenshot(path=f"{O}/site-fd-{'adh' if 'adh' in u else 'quran'}.jpg", type="jpeg", quality=85); p.context.close()
     b.close()
+
+def part_iosdigits(pw, eng="webkit"):
+    """the iPhone's font rules, played in WebKit: which hand draws the digits on the adhkar tab (fonts.css comes late there)"""
+    import re as _re
+    b = getattr(pw, eng).launch(); p = page(b, "light", 600, 440, 900)
+    def ios(route):
+        r = route.fetch(); t = r.text().replace("@supports not (-webkit-touch-callout:none)", "@supports not (display:block)").replace("@supports (-webkit-touch-callout:none)", "@supports (display:block)"); route.fulfill(response=r, body=t)
+    p.route(_re.compile(r"/(fonts|ui-part2[^/]*)\.css|/(\?.*)?$"), ios)
+    p.goto(A + "/?period=morning#adhkar", wait_until="load"); p.wait_for_timeout(6000)
+    print("info fontscss", p.evaluate("()=>[...document.styleSheets].map(s=>s.href).filter(Boolean)"))
+    print("info width", p.evaluate("""()=>{const W=(f,w)=>{const s=document.createElement('span');s.style.cssText='position:absolute;white-space:nowrap;font:'+w+' 100px '+f;s.textContent='٠١٢٣٤٥٦٧٨٩';document.body.append(s);const x=s.getBoundingClientRect().width;s.remove();return Math.round(x*10)/10};return [400,500,600,700].map(w=>[w,W("'Readex Pro'",w),W("'Reem Kufi'",w),W("system-ui",w)])}"""))
+    p.evaluate("()=>{const d=document.querySelector('#v-adhkar .dua-list');const s=[...document.querySelectorAll('#v-adhkar summary')].find(e=>/[\\u0660-\\u0669]/.test(e.textContent)&&e.getClientRects().length);(s||d).scrollIntoView({block:'center',behavior:'instant'})}"); p.wait_for_timeout(1800)
+    p.screenshot(path=f"{O}/site-iosdig.jpg", type="jpeg", quality=90); b.close()
