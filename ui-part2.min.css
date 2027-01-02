@@ -4377,6 +4377,9 @@ html[lang="en"] .dc-art{transform:scaleX(-1)}
 .dc-art .dk2{fill:color-mix(in srgb,var(--e) 35%,#9cc189);opacity:.85}
 .dc-art .dr{fill:color-mix(in srgb,#a9d6cf 55%,var(--a))}
 .dc-art .dr2{fill:none;stroke:color-mix(in srgb,#fdf1d3 70%,var(--a));stroke-width:1.4;stroke-linecap:round;opacity:.7}
+html body .dc-sadaqa .dc-names li::before{top:8px;width:14px;height:22px;opacity:.85;-webkit-mask:var(--leaf) 50%/contain no-repeat;mask:var(--leaf) 50%/contain no-repeat;--leaf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 30'%3E%3Cpath d='M10 2C16 8 17 17 10 26C3 17 4 8 10 2Z'/%3E%3Cpath d='M10 26V29' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+html body .dc-sadaqa .dc-names span{font:600 var(--ts-h3,1.125rem)/1.6 var(--f-display2)!important}
+html[lang="en"] body .dc-sadaqa .dc-names span{font-family:var(--f-body)!important}
 .dc-head>:not(svg){position:relative;max-width:56%;margin:0!important;padding:0!important}
 html body .dc .dc-k{font:600 var(--ts-cap)/1.6 var(--f-body)!important;color:color-mix(in srgb,var(--c) 76%,#fff)!important}
 html body .dc :is(.dc-t,.dc-t b,#sadaqaTitle){font:700 var(--ts-h1)/1.5 var(--f-display2)!important;color:#fff6df!important;text-shadow:0 2px 0 color-mix(in srgb,var(--c) 60%,#000)}
