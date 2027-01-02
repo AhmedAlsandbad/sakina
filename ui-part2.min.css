@@ -775,6 +775,8 @@ html body #sheet.sk2 .grab>svg,html body #sheet.sk2 .sk-share{width:48px;height:
 .hub-note{display:block;margin:8px 0 2px;padding:0 2px;color:var(--ink);text-decoration:none;font-size:1rem;line-height:1.75;opacity:.9}
 .hub-note .hub-note-by{display:inline-block;margin-inline-start:6px;color:var(--gold);font-family:var(--f-display,inherit);font-weight:700}
 .hub-note .hub-note-by::before{content:"— "}
+.dc-sadaqa .dc-sub .dc-by{display:inline-block;margin-inline-start:6px;color:var(--gold);font-family:var(--f-display,inherit);font-weight:700;white-space:nowrap}
+.dc-sadaqa .dc-sub .dc-by::before{content:"— "}
 #v-radio .hub-block[aria-labelledby="hubRecTitle"]{display:none}
 html #stations .station-fav{border-bottom:1px solid var(--rule)!important;background:none!important;box-shadow:none!important}
 html #stations .station-fav:last-child{border-bottom:0!important}
@@ -4164,14 +4166,18 @@ html body #v-ruqyah #r-audio>.r-panel{border:0!important;background:none!importa
 html body #v-ruqyah #rTracks{margin:0 12px!important;padding:14px 0 14px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;border-top:1px solid color-mix(in srgb,var(--gold) 26%,var(--rule))!important}
 html body #v-ruqyah #rTracks::before{inset-block:44px 44px}
 html body #stations>.station-fav,html body #stations>.station-fav.focus,html body #stations>.station-fav:not(.focus){transform:none!important;align-self:stretch;opacity:1!important}
-html body #stations .st{display:grid!important;grid-template:56px 28px 20px 20px 22px/minmax(0,1fr)!important;align-content:start;justify-items:start;align-items:center;height:100%;min-height:0!important;padding:14px 14px 12px!important;gap:3px!important}
+html body #stations .st{display:grid!important;align-content:start;justify-items:start;align-items:center;height:100%;min-height:0!important;padding:14px 14px 12px!important;gap:3px!important}
 html body #stations .st>*{margin:0!important;max-width:100%}
 html body #stations .st .st-emblem{grid-area:1/1!important}
 html body #stations .st h3{grid-area:2/1!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html body #stations .st .flag{grid-area:3/1!important}
-html body #stations .st small{grid-area:4/1!important;max-width:calc(100% - 50px)!important;display:block!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
-html body #stations .st .st-count{grid-area:5/1!important;min-height:0;max-width:calc(100% - 48px)}
-html body #stations .st .mini{grid-area:1/1/-1/-1!important;inset-block-end:10px!important}
+html body #stations .st small{grid-area:4/1!important;display:block!important;text-overflow:ellipsis}
+html body #stations .st .st-count{min-height:0}
+html body #stations .st .mini{inset-block-end:10px!important}
+html body #stations .st{grid-template:56px 28px 20px auto auto 46px/minmax(0,1fr)!important}
+html body #stations .st small{max-width:100%!important;white-space:normal!important;overflow:visible;text-overflow:clip;line-height:1.5;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+html body #stations .st .st-count{grid-area:5/1!important;max-width:100%;white-space:normal}
+html body #stations .st .mini{grid-area:6/1!important;position:static!important;inset:auto!important;justify-self:end;align-self:end;margin-top:6px!important;transform:none}
 html body #stations{padding-bottom:10px!important;margin-bottom:-10px!important}
 html body #v-radio .discover-tools{margin-top:0!important}
 html body #stations>.station-fav.focus .st{border-color:color-mix(in srgb,var(--gold) 72%,transparent)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 45%,transparent),0 14px 26px -18px rgba(0,0,0,.5)!important}
