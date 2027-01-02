@@ -1014,50 +1014,16 @@
     paint();
   }
 
-  /* First visit only: three short tips above the bottom bar, shown once. */
-  function setupFirstTips() {
-    if (lsGet("sakina:tipsSeen") || !document.querySelector(".tabs-bottom")) return;
-    const en = document.documentElement.lang === "en";
-    /* Never cover a task the visitor has already started (searching, typing,
-       navigating): wait for a genuinely idle moment, and give up quietly
-       after a minute rather than interrupting later. */
-    let lastTouch = Date.now(), attempts = 0;
-    const touched = () => { lastTouch = Date.now(); };
-    ["pointerdown", "keydown", "input", "focusin"].forEach(ev => document.addEventListener(ev, touched, true));
-    const attempt = () => {
-      const a = document.activeElement;
-      const busy = document.hidden || document.querySelector("#sheet.show, .dz.in, .sakina-pwa-sheet, #sakinaUpdatePrompt")
-        || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName));
-      if (lsGet("sakina:tipsSeen")) return;
-      if ((busy || Date.now() - lastTouch < 8000) && ++attempts < 15) { setTimeout(attempt, 4000); return; }
-      if (busy) return;
-      ["pointerdown", "keydown", "input", "focusin"].forEach(ev => document.removeEventListener(ev, touched, true));
-      const t = document.createElement("div");
-      t.className = "first-tips"; t.setAttribute("role", "dialog"); t.setAttribute("aria-label", en ? "Quick tips" : "نصايح سريعة");
-      const items = en
-        ? ["Press play for live Quran radio, any time.", "The bottom bar has the Quran, ruqyah, adhkar and prayer times.", "The text-size button at the top makes everything bigger."]
-        : ["اضغط تشغيل وتسمع إذاعة القرآن في أي وقت.", "الشريط اللي تحت فيه القرآن والرقية والأذكار ومواقيت الصلاة.", "زر حجم النص فوق بيكبّر الكلام كله."];
-      t.innerHTML = `<button type="button" class="ft-close" aria-label="${en ? "Close tips" : "إغلاق النصايح"}">✕</button><b>${en ? "Welcome to Sakina" : "أهلًا بيك في سكينة"}</b><ul>${items.map(x => `<li>${x}</li>`).join("")}</ul><button type="button">${en ? "Got it" : "تمام"}</button>`;
-      /* Seen is recorded on close, not on show, and navigating with the dock
-         dismisses it — it used to sit over the adhkar counter/search results
-         with no way out except the one button. */
-      const close = () => { lsSet("sakina:tipsSeen", String(Date.now())); t.classList.remove("in"); setTimeout(() => t.remove(), 260); document.removeEventListener("playing", close, true); document.removeEventListener("click", navClose, true); document.removeEventListener("focusin", navClose, true); document.removeEventListener("input", navClose, true); };
-      const navClose = e => { if (!t.contains(e.target) && (e.type !== "click" || e.target.closest(".tabs-bottom,.dock,header.top a,#hubSearch"))) close(); };
-      t.querySelectorAll("button").forEach(b => b.addEventListener("click", close));
-      document.addEventListener("playing", close, true);
-      document.addEventListener("click", navClose, true);
-      document.addEventListener("focusin", navClose, true);
-      document.addEventListener("input", navClose, true);
-      document.body.appendChild(t);
-      requestAnimationFrame(() => t.classList.add("in"));
-    };
-    setTimeout(attempt, 8500);
+  /* First visit only: the small radio that shows four parts of the page (guide.js, fetched only then; /?guide=1 opens it again). */
+  function setupGuide() {
+    if (lsGet("sakina:tipsSeen") && !/[?&]guide=1\b/.test(location.search)) return;
+    const g = document.createElement("script"); g.src = "/guide.js?v=e8357d0b"; g.async = true; document.head.appendChild(g);
   }
 
   function init() {
     modernizeDiscoverIcons();
     setupTextSize();
-    setupFirstTips();
+    setupGuide();
     syncFriday();
     installCard();
     if (!lsGet("sakina:firstPlay")) {

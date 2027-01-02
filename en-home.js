@@ -165,3 +165,10 @@
 
 /* Dec 24: the home scene, alive (headline by time, sun and moon by the clock, tilt, continue buttons, prayer ring). */
 (function () { if (!document.getElementById("hubScene")) return; var s = document.createElement("script"); s.src = "/scene-alive.js?v=e1df0101"; s.defer = true; document.head.appendChild(s); })();
+
+/* First visit only (row 165): the small radio that shows four parts of the page; /en/?guide=1 opens it again. */
+(function () {
+  try { if (localStorage.getItem("sakina:tipsSeen") && !/[?&]guide=1\b/.test(location.search)) return; } catch (e) { return; }
+  if (!document.getElementById("sceneListen")) return;
+  var s = document.createElement("script"); s.src = "/guide.js?v=e8357d0b"; s.async = true; document.head.appendChild(s);
+})();

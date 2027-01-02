@@ -45,6 +45,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import version_assets  # noqa: E402
 import en_pages  # noqa: E402
 import prayer_render  # noqa: E402
+import search_pages
 import ramadan_render  # noqa: E402
 
 
@@ -559,6 +560,17 @@ def add_phase2(main_html: str, path: str, en: bool) -> str:
               '<a href="/prayer-times/">مواقيت الصلاة والقبلة</a> · '
               '<a href="/ruqyah/">الرقية الشرعية مكتوبة ومسموعة</a> · '
               '<a href="/surahs/al-kahf/">سورة الكهف</a></p></section>')
+    elif path in ("about", "why-sakina", "contact", "en/about", "en/why-sakina", "en/contact"):
+        # Widgets page sat at indegree 2 (Jan 2 crawl); link it where site
+        # owners reading about Sakina will actually see the offer.
+        if en:
+            block = ('<section class="box phase2"><h2>Free widgets for your website</h2><p>'
+              'Add the <a href="/en/widgets/">ayah of the day, live Quran radio and prayer times '
+              'widgets</a> to your site with one snippet — free, no ads, attribution optional.</p></section>')
+        else:
+            block = ('<section class="box phase2"><h2>ويدجت مجانية لموقعك</h2><p>'
+              'أضف <a href="/widgets/">ويدجت آية اليوم وإذاعة القرآن ومواقيت الصلاة</a> '
+              'إلى موقعك بسطر واحد — مجانًا من غير إعلانات، ونسبة المصدر اختيارية.</p></section>')
     if not block:
         return main_html
     at = main_html.rfind("</article>")
@@ -1093,7 +1105,9 @@ def add_cluster_content(main_html: str, page: dict, en: bool, content: dict) -> 
         block = ('<section class="box faq-visible"><h2>أسئلة شائعة</h2>'
                  f'<h3>هل أذكار {when} مكتوبة كاملة بالتشكيل؟</h3>'
                  f'<p>نعم، أذكار {when} في هذه الصفحة مكتوبة كاملة بالتشكيل مع عدد مرات كل ذكر '
-                 'ومصدره، وبعدّاد يساعدك على إتمام التكرار دون إعلانات.</p>'
+                 'ومصدره، وبعدّاد يساعدك على إتمام التكرار دون إعلانات.</p>' +
+                 ('<h3>كلمات أذكار الصباح مشاري راشد العفاسي مكتوبة؟</h3>'
+                 '<p>نعم، كلمات أذكار الصباح مكتوبة كاملة بالتشكيل في هذه الصفحة، والتسجيل الصوتي بصوت مشاري راشد العفاسي.</p>' if when == "الصباح" else '') +
                  f'<h3>هل توجد أذكار {when} مسموعة؟</h3>'
                  '<p>نعم، يوجد تسجيل صوتي أعلى الصفحة لا يبدأ تحميله إلا عند الضغط على تشغيل.</p>'
                  '<div class="links"><a href="/prayer-times/">مواقيت الصلاة اليوم</a>'
@@ -1157,6 +1171,17 @@ def add_cluster_content(main_html: str, page: dict, en: bool, content: dict) -> 
                  json.loads((DATA / "registries.json").read_text(encoding="utf-8"))["adhkar"]}
         links = [f'<a href="/adhkar/{o}/">{esc(names[o])}</a>'
                  for o in related.get(slug, []) if o in names and o != slug]
+        # Ring-link the next two registry categories: the 32 Hisn categories
+        # added Dec 30 are in no curated map, so they sat at indegree 2
+        # (hub + twin). The ring guarantees every category real inbound links.
+        order = list(names)
+        if slug in order:
+            i = order.index(slug)
+            for k in (1, 2):
+                o = order[(i + k) % len(order)]
+                link = f'<a href="/adhkar/{o}/">{esc(names[o])}</a>'
+                if link not in links:
+                    links.append(link)
         if slug in ("dua-for-pain", "visiting-sick"):  # row 89: pain and visiting the sick go with the ruqyah page
             links.append('<a href="/ruqyah/">الرقية الشرعية من القرآن والسنة</a>')
         links.append('<a href="/tasbih/">سبحة إلكترونية وعدّاد تسبيح</a>')
@@ -1211,6 +1236,51 @@ def add_cluster_content(main_html: str, page: dict, en: bool, content: dict) -> 
     return main_html + block
 
 
+# Jan 2 GSC push: exact-anchor internal links to pages earning impressions
+# near page 1 (Bandar Baqarah 195 impr/0 clicks pos 9.9, Mulk Maher,
+# Maryam/Nur/Ya-Sin, adhkar sabah). Hazza Baqarah is withdrawn (wrong
+# audio) and deliberately not linked.
+GSC_PUSH = {
+    "surahs/al-baqarah": [("/reciters/bandar-balila/al-baqarah/", "بندر بليلة سورة البقرة كاملة بدون إعلانات"),
+                          ("/reciters/islam-sobhi/al-baqarah/", "سورة البقرة بصوت إسلام صبحي")],
+    "reciters/bandar-balila": [("/reciters/bandar-balila/al-baqarah/", "سورة البقرة بصوت بندر بليلة كاملة")],
+    "surahs/al-mulk": [("/reciters/maher-al-muaiqly/al-mulk/", "سورة الملك بصوت ماهر المعيقلي كاملة")],
+    "reciters/maher-al-muaiqly": [("/reciters/maher-al-muaiqly/al-mulk/", "ماهر المعيقلي سورة الملك كاملة")],
+    "adhkar": [("/adhkar/morning/", "أذكار الصباح مكتوبة كاملة بالتشكيل")],
+    "adhkar/evening": [("/adhkar/morning/", "أذكار الصباح مكتوبة")],
+    "surahs": [("/surahs/maryam/", "سورة مريم كاملة مكتوبة"), ("/surahs/an-nur/", "سورة النور كاملة مكتوبة"),
+               ("/surahs/ya-sin/", "سورة يس كاملة مكتوبة")],
+    "quran-before-sleep": [("/reciters/maher-al-muaiqly/al-mulk/", "سورة الملك بصوت ماهر المعيقلي قبل النوم")],
+    "reciters": [("/surahs/", "سور القرآن الكريم مكتوبة واستماع"), ("/mushaf/", "المصحف المدني قراءة"), ("/radio/", "إذاعة القرآن الكريم بث مباشر")],
+    "radio": [("/ruqyah/", "الرقية الشرعية مكتوبة ومسموعة"), ("/prayer-times/", "مواقيت الصلاة اليوم"), ("/adhkar/morning/", "أذكار الصباح مكتوبة")],
+    "prayer-times": [("/adhkar/after-prayer/", "أذكار بعد الصلاة مكتوبة"), ("/ramadan/", "إمساكية رمضان ومواقيت الإفطار")],
+    "ruqyah": [("/surahs/al-baqarah/", "سورة البقرة كاملة مكتوبة واستماع"), ("/adhkar/sleep/", "أذكار النوم مكتوبة")],
+    "ramadan": [("/weekly-wird/", "ختمة القرآن وورد يومي"), ("/prayer-times/", "مواقيت الصلاة اليوم"), ("/adhkar/", "أذكار وأدعية مكتوبة")],
+    "weekly-wird": [("/memorization-quiz/", "حفظ القرآن واختبار الحفظ"), ("/mushaf/", "المصحف المدني")],
+    "memorization-quiz": [("/weekly-wird/", "ورد ختمة القرآن اليومي"), ("/surahs/", "سور القرآن مكتوبة بالتشكيل")],
+    "en/reciters": [("/en/surahs/", "Quran surahs text and audio"), ("/en/radio/", "Quran radio live")],
+    "en/radio": [("/en/ruqyah/", "Ruqyah written and audio"), ("/en/prayer-times/", "Prayer times today")],
+    "en/adhkar": [("/en/adhkar/morning/", "Morning adhkar written with counter")],
+    "en/ramadan": [("/en/weekly-wird/", "Quran khatma daily wird"), ("/en/prayer-times/", "Prayer times today")],
+}
+
+def add_gsc_push(main_html: str, page: dict, en: bool) -> str:
+    links = GSC_PUSH.get(page["path"])
+    if not links:
+        return main_html
+    items = "".join(f'<a href="{u}">{t}</a>' for u, t in links)
+    if not items:
+        return main_html
+    head = 'Most listened and read' if en else 'الأكثر استماعًا وقراءة'
+    block = ('<section class="box cluster-links"><h2>' + head + '</h2>'
+             f'<div class="links">{items}</div></section>')
+    if 'class="daily-links"' in main_html:
+        return main_html.replace('<section class="box daily-links"', block + '<section class="box daily-links"', 1)
+    if 'class="related"' in main_html:
+        return main_html.replace('<nav class="related"', block + '<nav class="related"', 1)
+    return main_html + block
+
+
 def add_daily_links(main_html: str, page: dict, en: bool) -> str:
     """Contextual internal links from the high-impression listening pages
     (reciter/surah/radio) to the daily-intent pages (adhkar, tasbih,
@@ -1260,11 +1330,13 @@ def preloads_for(page: dict, en: bool) -> str:
                 'as="font" type="font/woff2" crossorigin>\n')
     if en:
         files = ["readex-pro-400-latin.woff2", "amiri-700-latin.woff2"]
-    elif page["path"] in ("memorization-quiz", "weekly-wird", "progress") or page["path"].startswith("adhkar"):
-        files = ["readex-pro-400-arabic.woff2", "reem-kufi-600-arabic.woff2"]
-    else:
+    elif page["path"].startswith(("surahs/", "mushaf")) or re.fullmatch(r"reciters/[a-z0-9-]+/[a-z0-9-]+", page["path"]):
+        # Jan 2 perf: the 87KB Amiri preload only where Quran text/headings
+        # are the first paint (surah, mushaf, reciter x surah).
         files = ["readex-pro-400-arabic.woff2", "reem-kufi-600-arabic.woff2",
                  "amiri-700-arabic.woff2"]
+    else:
+        files = ["readex-pro-400-arabic.woff2", "reem-kufi-600-arabic.woff2"]
     if not en and scenery_of(page["path"]) and "amiri-700-arabic.woff2" in files:
         files = ["aref-ruqaa-700-arabic-subset.woff2"] + files[:-1]  # the title over the picture is in Aref Ruqaa: half the size of the font it replaces
     return "".join(link(f) for f in files)
@@ -1288,7 +1360,7 @@ def with_reciter_photos(markup: str, path: str) -> str:
     if path in ("reciters", "en/reciters"):
         def portrait(m):
             link, slug, name = m.groups()
-            image = (f'<img src="/reciters/photos/{slug}.webp" width="42" height="48" '
+            image = (f'<img src="/reciters/photos/sm/{slug}.webp" width="42" height="48" '
                      'alt="" loading="lazy" decoding="async" onerror="this.remove()">'
                      if (photos / (slug + ".webp")).is_file() else "")
             initial = html.escape(html.unescape(name).strip()[:1])
@@ -1397,7 +1469,7 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
     # Dec 29 (row 105): sub-pages load seo-part2.css, ui-part2.css pruned to what sub-pages can show (~27KB gz in
     # place of ~130KB, scripts/build_css.py); the English home carries the app's radio and keeps the whole file.
     p2 = "/ui-part2.min.css" if page["path"] == "en" else "/seo-part2.css"
-    if page["path"].startswith("adhkar"):
+    if True:  # Jan 2 perf: part2 polish never blocks first paint
         ui_part2 = (f'<link rel="stylesheet" href="{p2}?v={{{{v:{p2}}}}}" '
                     'media="print" onload="this.media=\'all\'">\n'
                     f'<noscript><link rel="stylesheet" href="{p2}?v={{{{v:{p2}}}}}"></noscript>\n')
@@ -1424,7 +1496,7 @@ def render_page(page: dict, shell: dict, content: dict, en_twins: set[str] = fro
     if not RECITER_SURAH_RE.fullmatch(page["path"]):
         # Reciter×surah pages carry no FAQ at all (schema stripped above).
         main_html = add_visible_faq(main_html, page, en)
-    main_html = add_cluster_content(add_daily_links(main_html, page, en), page, en, content)
+    main_html = add_gsc_push(add_cluster_content(add_daily_links(main_html, page, en), page, en, content), page, en)
     if page["path"] in ("ramadan", "en/ramadan"):
         # Row 87 (Dec 27): season.js fills these two; printing them here, with their room kept, stops the page jumping
         main_html = main_html.replace('<section class="box rm-times">',
@@ -1771,6 +1843,7 @@ def main() -> int:
     content = load_content()
     en = en_pages.build(data, registries)
     errors += ramadan_render.apply(data, en)  # static Dubai/Cairo/Riyadh cards
+    search_pages.apply(data["pages"], en)
     shell["headers"]["en"] = en_pages.en_header(shell)
     shell["footers"]["en"] = en_pages.en_footer(shell)
     shell["dock_en"] = en_pages.en_dock(shell)
