@@ -79,7 +79,9 @@ def build(readers, lookup, add, link, english):
         desc = t(f'استمع إلى سورة {sn} بصوت {name} برواية حفص عن عاصم بدون إعلانات. افتح نص السورة لمتابعة الآيات أو اختر تلاوة أخرى للقارئ.',
                  f'Listen to Surah {sn} recited by {name} in Hafs without ads. Follow the Arabic text and English translation.')
         hub = root+'surahs/'+s['slug']+'/'
-        body = (f'<section class="box"><h2>{escape(title)}</h2><audio controls preload="none" src="{escape(url)}"></audio>'
+        facts = t(f'سورة {sn} سورة {s["revelation"]}، عدد آياتها {s["verses"]} آية، وهي السورة رقم {n} في المصحف. هذه الصفحة مخصصة لتلاوة {name} برواية حفص عن عاصم، ويمكنك متابعة النص بالتشكيل أثناء الاستماع ثم الانتقال إلى صفحة السورة لقراءة التفسير أو مقارنة تلاوات أخرى.',
+                  f'Surah {sn} is surah {n} of the Quran with {s["verses"]} verses. This page is dedicated to {name}’s Hafs recitation; follow the vocalised Arabic text while listening, then open the surah page for translation and other reciters.')
+        body = (f'<section class="box"><h2>{escape(title)}</h2><p>{escape(facts)}</p><audio controls preload="none" src="{escape(url)}"></audio>'
                 f'<p><a href="{hub}">'+t('قراءة سورة '+sn,'Read Surah '+sn)+'</a></p></section>'
                 '<section class="box" data-related="surah"><h2>'+t('المزيد من التلاوات','More recitations')+'</h2>'
                 f'<a href="{profile(slug)}">{escape(name)}</a></section>')

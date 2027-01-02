@@ -59,7 +59,7 @@ def apply(ar_pages, en_pages):
 
         hub = lookup['ramadan']
         if not english:
-            desc = 'إمساكية رمضان 2027 في دبي وأبوظبي والقاهرة والرياض بالتوقيت المحلي لكل مدينة، مع مواعيد الفجر والإفطار والعشاء وأذكار رمضان وخطة ختم القرآن.'
+            desc = 'إمساكية رمضان 2027 في 36 مدينة بالتوقيت المحلي لكل مدينة، مع مواعيد الإمساك والفجر والإفطار والعشاء وأذكار رمضان وخطة ختم القرآن.'
             for obj in (hub, hub['og'], hub['twitter'], hub['schema']['@graph'][0]):
                 obj['description'] = desc
             hub['main_html'] = hub['main_html'].replace('دبي والقاهرة والرياض', 'دبي وأبوظبي والقاهرة والرياض')
@@ -69,7 +69,7 @@ def apply(ar_pages, en_pages):
                         a = q['acceptedAnswer']
                         a['text'] = a['text'].replace('دبي والقاهرة والرياض', 'دبي وأبوظبي والقاهرة والرياض')
 
-        for slug in rm.CITIES:
+        for slug in sorted(month):
             meta = cities[slug]
             name = meta['city_en' if english else 'name_ar']
             days = month[slug]
@@ -119,11 +119,11 @@ def apply(ar_pages, en_pages):
             body += (f'<section class="box"><h2><a href="/{prefix}adhkar/{slug}/">{title if english else ar_title}</a></h2>'
                      f'{arabic}<p>{meaning if english else ar_meaning}</p>{citation}</section>')
         title = 'Hadith on Daily Remembrance and Dua' if english else 'أحاديث صحيحة في الذكر والدعاء'
-        desc = ('Explore five hadiths on Quran study, remembrance and supplication from Sahih al-Bukhari and Sahih Muslim with explanations and sources.'
-                if english else 'خمسة أحاديث من صحيح البخاري وصحيح مسلم عن السكينة عند تلاوة القرآن وفضل الذكر والتسبيح والدعاء عند الألم، مع شرح كل حديث ورقمه ومصدره.')
-        extra = ('<section class="box"><h2>How these reports were chosen</h2><p>Each report here is from Sahih al-Bukhari or Sahih Muslim, shown with its number and a link to the original source on Sunnah.com. The final two entries include Arabic text from the site\'s Hisn al-Muslim registry; the English is a summary of the meaning, not a word-for-word translation. No wording, count or virtue is added beyond what the report itself states.</p><p>Continue with <a href="/en/adhkar/morning/">morning adhkar</a>, <a href="/en/adhkar/evening/">evening adhkar</a> and <a href="/en/ayat-al-sakina/">the verses of sakinah</a>.</p></section>'
+        desc = ('Explore twelve hadiths on Quran study, remembrance and supplication from Sahih al-Bukhari and Sahih Muslim with explanations and sources.'
+                if english else 'اثنا عشر حديثًا من صحيح البخاري وصحيح مسلم عن السكينة عند تلاوة القرآن وفضل الذكر والتسبيح والدعاء عند الألم، مع شرح كل حديث ورقمه ومصدره.')
+        extra = ('<section class="box"><h2>How these reports were chosen</h2><p>Each report here is from Sahih al-Bukhari or Sahih Muslim, shown with its number and a link to the original source on Sunnah.com. Two entries include Arabic text from the site\'s Hisn al-Muslim registry; the English is a summary of the meaning, not a word-for-word translation. No wording, count or virtue is added beyond what the report itself states.</p><p>Continue with <a href="/en/adhkar/morning/">morning adhkar</a>, <a href="/en/adhkar/evening/">evening adhkar</a> and <a href="/en/ayat-al-sakina/">the verses of sakinah</a>.</p></section>'
                  if english else
-                 '<section class="box"><h2>منهج اختيار الأحاديث هنا</h2><p>كل حديث في هذه الصفحة من صحيح البخاري أو صحيح مسلم، مذكور برقمه مع رابط مصدره الأصلي على موقع Sunnah.com، وأوردنا النص العربي في المدخلين الأخيرين من سجل حصن المسلم في الموقع. لا نضيف لفظًا ولا عددًا ولا فضلًا لم يرد في الحديث نفسه، فما ورد فيه من ذكر أو دعاء يُقال كما ورد.</p><p>أكمل وردك مع <a href="/adhkar/morning/">أذكار الصباح مكتوبة</a> و<a href="/adhkar/evening/">أذكار المساء</a> و<a href="/ayat-al-sakina/">آيات السكينة مكتوبة مع التفسير والصوت</a> و<a href="/ramadan/">إمساكية رمضان ومواقيت الإفطار</a>.</p></section>')
+                 '<section class="box"><h2>منهج اختيار الأحاديث هنا</h2><p>كل حديث في هذه الصفحة من صحيح البخاري أو صحيح مسلم، مذكور برقمه مع رابط مصدره الأصلي على موقع Sunnah.com، وأوردنا النص العربي في مدخلين من سجل حصن المسلم في الموقع. لا نضيف لفظًا ولا عددًا ولا فضلًا لم يرد في الحديث نفسه، فما ورد فيه من ذكر أو دعاء يُقال كما ورد.</p><p>أكمل وردك مع <a href="/adhkar/morning/">أذكار الصباح مكتوبة</a> و<a href="/adhkar/evening/">أذكار المساء</a> و<a href="/ayat-al-sakina/">آيات السكينة مكتوبة مع التفسير والصوت</a> و<a href="/ramadan/">إمساكية رمضان ومواقيت الإفطار</a>.</p></section>')
         add('hadith', title, desc, body + extra, 'adhkar', 'Adhkar' if english else 'الأذكار')
         link(lookup['sources'], '/'+prefix+'hadith/', title)
 
@@ -242,5 +242,56 @@ def apply(ar_pages, en_pages):
                      'استمع إلى سورة الملك كاملة بصوت ماهر المعيقلي برواية حفص عن عاصم. شغّل التلاوة مباشرة بلا إعلانات وافتح نص السورة لمتابعة الآيات الثلاثين.')
             metadata('adhkar/morning','أذكار الصباح مكتوبة وبصوت العفاسي مع عدّاد | سكينة قرآن',
                      'اقرأ أذكار الصباح بالتشكيل مع عدّاد لكل ذكر أو استمع إلى التسجيل بصوت مشاري راشد العفاسي مجانًا وبدون إعلانات.')
+
+
+        # Qibla / Hijri / Ramadan-season landing pages (Jimmy SEO list 2027-01-02)
+        import math
+        def bearing(lat, lon):
+            la1, lo1, la2, lo2 = map(math.radians, [lat, lon, 21.4225, 39.8262])
+            x = math.sin(lo2-lo1)*math.cos(la2)
+            y = math.cos(la1)*math.sin(la2)-math.sin(la1)*math.cos(la2)*math.cos(lo2-lo1)
+            return round((math.degrees(math.atan2(x, y))+360) % 360)
+        rows = ''.join(f'<tr><td><a href="/{prefix}prayer-times/{c["slug"]}/">{escape(c["city_en" if english else "name_ar"])}</a></td><td>{bearing(c["latitude"], c["longitude"])}°</td></tr>' for c in sorted(cities.values(), key=lambda c: c['city_en']))
+        add('qibla', tr('اتجاه القبلة بالدرجات في 36 مدينة','Qibla Direction by City | Bearing in Degrees'),
+            tr('اعرف اتجاه القبلة بالدرجات من الشمال في مدينتك، مع مواقيت الصلاة اليومية لكل مدينة.','Find the qibla bearing in degrees from north for your city, with daily prayer times for each city.'),
+            f'<section class="box"><h2>{tr("القبلة بالدرجات","Qibla bearing")}</h2><p>{tr("الدرجة مقاسة باتجاه عقارب الساعة من الشمال الجغرافي نحو الكعبة في مكة المكرمة. استخدم بوصلة هاتفك بعيدًا عن المعادن، وتحقق من مسجد منطقتك عند الشك.","Degrees are measured clockwise from true north toward the Kaaba in Makkah. Use your phone compass away from metal and check with your local mosque if unsure.")}</p><table><thead><tr><th>{tr("المدينة","City")}</th><th>{tr("اتجاه القبلة","Qibla")}</th></tr></thead><tbody>{rows}</tbody></table></section>',
+            'prayer-times', tr('مواقيت الصلاة','Prayer times'))
+        months_ar = 'المحرم، صفر، ربيع الأول، ربيع الآخر، جمادى الأولى، جمادى الآخرة، رجب، شعبان، رمضان، شوال، ذو القعدة، ذو الحجة'
+        months_en = 'Muharram, Safar, Rabi al-Awwal, Rabi al-Thani, Jumada al-Ula, Jumada al-Akhirah, Rajab, Shaaban, Ramadan, Shawwal, Dhu al-Qadah, Dhu al-Hijjah'
+        add('hijri', tr('التاريخ الهجري اليوم وتحويل التاريخ','Hijri Date Today and Calendar'),
+            tr('اعرف التاريخ الهجري اليوم بتقويم أم القرى من صفحة مواقيت مدينتك، وتعرّف على شهور السنة الهجرية ومواعيد رمضان.','See today’s Hijri date by the Umm al-Qura calendar on your city prayer page, plus the Hijri months and Ramadan dates.'),
+            f'<section class="box"><h2>{tr("شهور السنة الهجرية","Hijri months")}</h2><p>{months_en if english else months_ar}</p><p>{tr("التاريخ الهجري المعروض في صفحات المواقيت محسوب بتقويم أم القرى، وقد يختلف يومًا عن الرؤية المحلية للهلال. رمضان 1448 متوقع الاثنين 8 فبراير 2027 بحسب أم القرى، والبداية المؤكدة بثبوت الهلال.","Hijri dates on the prayer pages use the Umm al-Qura calendar and may differ by a day from local moon sighting. Ramadan 1448 is expected Monday 8 February 2027 by Umm al-Qura, subject to sighting.")}</p></section>',
+            'prayer-times', tr('مواقيت الصلاة','Prayer times'))
+        add('laylat-al-qadr', tr('ليلة القدر: متى تكون ودعاؤها','Laylat al-Qadr: When It Is and Its Dua'),
+            tr('ليلة القدر خير من ألف شهر، تُتحرى في الليالي الوتر من العشر الأواخر من رمضان. اقرأ سورة القدر والدعاء المأثور ومواعيد الإفطار.','Laylat al-Qadr is better than a thousand months and is sought in the odd nights of Ramadan’s last ten. Read Surah Al-Qadr and the reported dua.'),
+            f'<section class="box"><h2>{tr("متى ليلة القدر؟","When is Laylat al-Qadr?")}</h2><p>{tr("قال الله تعالى في سورة القدر إنها خير من ألف شهر، وأرشد النبي ﷺ إلى تحريها في الليالي الوتر من العشر الأواخر من رمضان (صحيح البخاري 2017). لذلك لا يُجزم بليلة بعينها، ويُحيي المسلم العشر كلها بالصلاة والقرآن والدعاء.","Surah Al-Qadr calls it better than a thousand months, and the Prophet directed seeking it in the odd nights of the last ten of Ramadan (Sahih al-Bukhari 2017), so no single night is certain.")}</p><p>{tr("من الدعاء المأثور فيها: اللهم إنك عفو تحب العفو فاعف عني (الترمذي 3513).","A reported dua for it: O Allah, You are Pardoning and love pardon, so pardon me (Al-Tirmidhi 3513).")}</p></section>',
+            'ramadan', tr('رمضان','Ramadan'))
+        add('last-ten-nights', tr('العشر الأواخر من رمضان: خطة عبادة','Last Ten Nights of Ramadan: Worship Plan'),
+            tr('خطة عملية للعشر الأواخر: صلاة الليل وقراءة القرآن والدعاء وصدقة الفطر، مع إمساكية مدينتك ومواعيد الإفطار والسحور.','A practical plan for the last ten nights: night prayer, Quran, dua and zakat al-fitr, with your city timetable.'),
+            f'<section class="box"><h2>{tr("خطة كل ليلة","A nightly plan")}</h2><p>{tr("قسّم الليل بين صلاة وتلاوة ودعاء، واختم وردك من المصحف، وتحقق من زكاة الفطر قبل صلاة العيد. الليالي الوتر آكد في التحري، لكن إحياء العشر كلها هو الأكمل.","Split the night between prayer, recitation and dua, finish your Quran portion, and arrange zakat al-fitr before Eid prayer. Odd nights are emphasised, but reviving all ten is most complete.")}</p></section>',
+            'ramadan', tr('رمضان','Ramadan'))
+        add('zakat-al-fitr', tr('زكاة الفطر: مقدارها ووقت إخراجها','Zakat al-Fitr: Amount and Timing'),
+            tr('زكاة الفطر صاع من طعام عن كل مسلم، تُخرج قبل صلاة عيد الفطر. تعرّف على مقدارها بالكيلو تقريبًا ووقتها ومن تجب عليه.','Zakat al-fitr is one sa of food per Muslim, given before Eid prayer. Learn its approximate weight, timing and who must give it.'),
+            f'<section class="box"><h2>{tr("المقدار والوقت","Amount and timing")}</h2><p>{tr("فرض النبي ﷺ زكاة الفطر صاعًا من تمر أو شعير عن كل مسلم، وأمر أن تؤدى قبل خروج الناس إلى صلاة العيد (صحيح البخاري 1503). الصاع يقارب 2.5 إلى 3 كيلوجرامات من غالب قوت البلد بحسب تقدير الجهات المحلية، والقيمة النقدية مسألة خلافية فارجع لجهة الإفتاء في بلدك.","The Prophet prescribed one sa of dates or barley per Muslim, to be given before people go out to Eid prayer (Sahih al-Bukhari 1503). A sa is roughly 2.5–3 kg of the local staple food; cash payment is disputed, so follow your local authority.")}</p></section>',
+            'ramadan', tr('رمضان','Ramadan'))
+        for dst in ('laylat-al-qadr','last-ten-nights','zakat-al-fitr'):
+            related('ramadan', dst, lookup[dst]['title'].split('|')[0].strip(), lookup[dst]['title'].split('|')[0].strip())
+        related('prayer-times','qibla','اتجاه القبلة بالدرجات','Qibla direction in degrees')
+        related('prayer-times','hijri','التاريخ الهجري اليوم','Hijri date today')
+        for src in ('adhkar','about'):
+            for dst in ('qibla','hijri','laylat-al-qadr','last-ten-nights','zakat-al-fitr'):
+                related(src,dst,lookup[dst]['title'].split('|')[0].strip(),lookup[dst]['title'].split('|')[0].strip())
+        if english:
+            deep = {
+             'ramadan': ('Ramadan in 36 cities','Every city page lists imsak, Fajr, iftar and Isha for each day of Ramadan 1448 in local time, calculated with the same method as that city’s prayer page. Imsak here is a reminder ten minutes before Fajr, not a separate prayer. Dates follow the Umm al-Qura calendar and the confirmed start depends on moon sighting, so check your local authority before fasting. Pair the timetable with the khatma planner to finish the Quran during the month, and use the last-ten-nights plan as Eid approaches.'),
+             'adhkar': ('How to use these adhkar','Each chapter gives the Arabic text with diacritics, the repetition count and its source, so you can read with understanding rather than by habit alone. Morning and evening adhkar anchor the day; Hisn al-Muslim chapters cover occasions from waking to travel. Where a virtue is stated, it is quoted from its narration with the reference; nothing is added beyond the source.'),
+             'ruqyah': ('About ruqyah on Sakina','Ruqyah here means reciting Quran and authentic supplications seeking Allah’s protection and healing, without amulets or claims beyond the texts. Listen to the ruqyah radio or read the verses yourself; reciting with presence of heart is the practice reported from the Prophet. This page makes no medical promise and does not replace treatment.'),
+             'prayer-times': ('Prayer times and methods','Times are calculated per city with the method used locally, such as the Egyptian General Authority in Egypt or Umm al-Qura in Saudi Arabia, and shown in local time with the Hijri date. Each city page includes sunrise, the qibla bearing and a monthly table. Confirm with your mosque where local practice differs.'),
+             'reciters': ('Choosing a reciter','All recitations here follow Hafs from Asim. Search by Arabic or English name, open a reciter to see every available surah, or start from a surah page to compare voices. Featured recordings have their own pages with the audio and links to the surah text and translation.'),
+            }
+            for key,(h,txt) in deep.items():
+                if key in lookup:
+                    pg=lookup[key]; body,tail=pg['main_html'].rsplit('</article>',1)
+                    pg['main_html']=body+f'<section class="box"><h2>{h}</h2><p>{txt}</p></section></article>'+tail
 
         reader_pages.build(readers, lookup, add, link, english)
