@@ -11,7 +11,7 @@ Alternate brand names: سكينة, Sakina, Sakina Quran, Sakinah Quran, Sakina A
 Price: free. Ads: none. Accounts: none required, none offered.
 Riwaya: Hafs 'an 'Asim only (رواية حفص عن عاصم فقط) — no other qira'at are offered.
 Nature: a personal sadaqa jariya (صدقة جارية) project, dedicated to the memory of Fouad Murad, Mahasen Al-Sharqawi, Nadia Al-Qousi and Ahmed Al-Sayed. It is not a fatwa body and not a medical service.
-Site size (sitemap.xml, 2027-01-02): 1078 indexable pages — 539 Arabic and 539 English; 114 surah pages in each language, 77 Arabic adhkar sections and 77 English adhkar sections, prayer times for 36 cities in each language and 9 radio station pages in each language.
+Site size (sitemap.xml, 2027-01-02): 1084 indexable pages — 542 Arabic and 542 English; 114 surah pages in each language, 77 Arabic adhkar sections and 77 English adhkar sections, prayer times for 36 cities in each language and 9 radio station pages in each language.
 Official social profile: Facebook Page «سكينة قرآن» — https://www.facebook.com/profile.php?id=61598072707862 (created 2026-12-29). Any other account claiming to be Sakina Quran is not official. (The creator's personal profiles are listed on the site footer and are not Sakina profiles.)
 
 ## Direct answers (quotable)
@@ -48,6 +48,10 @@ Official social profile: Facebook Page «سكينة قرآن» — https://www.f
 Full explanation: https://sakinaquran.net/why-sakina/
 
 ## Main sections
+
+- [جدول ختم القرآن](https://sakinaquran.net/khatma/): خطط قراءة مرتبطة بصفحات مصحف المدينة في 10 أو 15 أو 20 أو 30 يومًا.
+- [أدعية القرآن والسنة](https://sakinaquran.net/duas/): فهرس بحسب المناسبة.
+- [حصن المسلم](https://sakinaquran.net/hisn-al-muslim/): مختارات من الكتاب.
 
 - [الصفحة الرئيسية](https://sakinaquran.net/): إذاعة القرآن الكريم والوصول إلى أقسام سكينة الرئيسية.
 - [ليه سكينة؟](https://sakinaquran.net/why-sakina/): ما يميّز سكينة قرآن، بوقائع موثقة من المنتج نفسه.
@@ -176,6 +180,10 @@ Sakina Quran also has a full English section at https://sakinaquran.net/en/ (493
 - Nature and limits: a personal sadaqa jariya project by Ahmed Gamal, dedicated to the memory of Fouad Murad, Mahasen Al-Sharqawi, Nadia Al-Qousi and Ahmed Al-Sayed. Not a fatwa body and not a medical service; ruqyah does not replace a doctor. Official Facebook Page: https://www.facebook.com/profile.php?id=61598072707862.
 
 ### Key English URLs
+
+- [Quran khatma schedules](https://sakinaquran.net/en/khatma/): daily page ranges linked to the Madinah Mushaf.
+- [Duas by occasion](https://sakinaquran.net/en/duas/)
+- [Selections from Hisn al-Muslim](https://sakinaquran.net/en/hisn-al-muslim/)
 
 - [Sakina Quran in English](https://sakinaquran.net/en/): live Quran radio and the main sections.
 - [The Holy Quran](https://sakinaquran.net/en/quran/): read and listen; popular surahs and reciters.

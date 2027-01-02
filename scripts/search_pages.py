@@ -118,3 +118,109 @@ def apply(ar_pages, en_pages):
                 if english else 'حديثان من صحيح البخاري وصحيح مسلم في الذكر والدعاء، مع رابط النص العربي ورقم كل حديث ومصدره.')
         add('hadith', title, desc, body, 'adhkar', 'Adhkar' if english else 'الأذكار')
         link(lookup['sources'], '/'+prefix+'hadith/', title)
+
+        def tr(ar, en):
+            return en if english else ar
+
+        def related(source, target, ar, en):
+            assert target in lookup
+            link(lookup[source], '/'+prefix+target+'/', tr(ar, en))
+
+        def metadata(key, title, desc):
+            p = lookup[key]
+            for obj in (p, p['og'], p['twitter']):
+                obj.update(title=title, description=desc)
+            for node in p['schema']['@graph']:
+                if 'WebPage' in node.get('@type', ''):
+                    node['description'] = desc
+
+        # The app merges MP3Quran rewaya_id=1 with local CUSTOM_RECITERS.
+        # These are the remaining player IDs after matching the dedicated profiles.
+        directory = lookup['reciters']
+        readers = json.loads((rm.DATA / 'player-recitation-names.json').read_text())
+        assert len({r['id'] for r in readers}) == len(readers)
+        if english:
+            readers.sort(key=lambda r: r['en'].casefold())
+            directory['head_extra'] = list(next(p['head_extra'] for p in ar_pages if p['path']=='reciters'))
+            directory['main_html'] = directory['main_html'].replace('<div class="grid">',
+                '<div class="directory-search" hidden><label for="directoryQuery">Search by Arabic or English name</label>'
+                '<input type="search" id="directoryQuery" aria-controls="directoryCards" autocomplete="off"></div>'
+                '<p id="directoryStatus" role="status" hidden></p><div class="grid" id="directoryCards">', 1)
+            import re
+            names = {r['slug']: r['name'] for r in json.loads((rm.DATA/'registries.json').read_text())['reciters']}
+            directory['main_html'] = re.sub(r'<a class="card" href="/en/reciters/([^/]+)/">',
+                lambda m: f'<a class="card directory-card" href="/en/reciters/{m[1]}/" data-name="{escape(names[m[1]])}">', directory['main_html'])
+        grid_start = directory['main_html'].index('id="directoryCards"')
+        end = directory['main_html'].index('</div>', grid_start)
+        cards = []
+        for r in readers:
+            name = escape(r[lang])
+            other = escape(r[tr('en','ar')])
+            cards.append(f'<a class="card directory-card" href="/?reciter={r["id"]}#quran">'
+                         f'<b>{name}</b><small dir="auto">{other}</small></a>')
+        directory['main_html'] = directory['main_html'][:end] + ''.join(cards) + directory['main_html'][end:]
+        metadata('reciters', tr('قراء القرآن الكريم | ابحث بالاسم واستمع للتلاوات | سكينة', 'Quran Reciters by Name | Listen Online | Sakina Quran'),
+                 tr('ابحث عن القارئ بالعربية أو الإنجليزية واستمع إلى تلاوات حفص عن عاصم بلا إعلانات. اختر من تلاوات المنشاوي والعفاسي والمعيقلي وغيرهم.',
+                    'Search Quran reciters by Arabic or English name. Listen to Hafs recitations by Al-Minshawi, Mishary Alafasy, Maher Al-Muaiqly and others without ads.'))
+
+        def selections(groups):
+            result = ''
+            for heading, keys in groups:
+                result += f'<section class="box"><h2>{heading}</h2><div class="grid">'
+                for key in keys.split():
+                    item = lookup['adhkar/'+key]
+                    title = escape(item['title'].split('|')[0].strip())
+                    result += f'<a class="card" href="/{prefix}adhkar/{key}/"><b>{title}</b></a>'
+                result += '</div></section>'
+            return result
+
+        adh = tr('الأذكار','Adhkar')
+        add('hisn-al-muslim', tr('حصن المسلم | أذكار مختارة حسب الموقف','Hisn al-Muslim | Selected Daily Adhkar'),
+            tr('مختارات من حصن المسلم لسعيد بن علي بن وهف القحطاني، مرتبة حسب وقت الذكر ومناسبته. افتح كل باب لقراءة النص والعدد والمصدر.',
+               'Selected chapters from Fortress of the Muslim by Sa’id ibn Ali al-Qahtani. Choose an occasion to see the Arabic text, repetitions and sources.'),
+            selections([(tr('من الاستيقاظ إلى الخروج','Starting the day'),'waking-up clothes wudu home'),
+                        (tr('الأذان والصلاة','At prayer time'),'adhan mosque opening-dua dua-in-ruku dua-in-sujud after-prayer-more'),
+                        (tr('خلال اليوم','During the day'),'food travel rain entering-market visiting-sick'),
+                        (tr('المزيد من أذكار اليوم والليلة','Additional morning, evening and sleep adhkar'),'morning-more evening-more sleep-more')]),
+            'adhkar', adh)
+        add('duas', tr('أدعية من القرآن والسنة حسب المناسبة','Duas from the Quran and Sunnah'),
+            tr('اختر الدعاء المناسب واقرأه مع مصدره. تضم القائمة أدعية قرآنية للوالدين والرزق وأدعية مأثورة للاستخارة والسفر والإفطار والكرب.',
+               'Find a dua by occasion, with references. Browse Quranic prayers for parents and provision or find supplications for travel, iftar and times of distress.'),
+            selections([(tr('أدعية قرآنية','From the Quran'),'dua-for-parents dua-for-rizq'),
+                        (tr('عند الحيرة والشدة','Decisions and hardship'),'istikhara distress anxiety-sorrow debt dua-when-difficult'),
+                        (tr('في الصلاة والصيام','Prayer and fasting'),'dua-after-tashahhud dua-in-sujud qunut-witr dua-breaking-fast'),
+                        (tr('في السفر والمناسبات','Travel and family occasions'),'travel dua-for-marriage dua-for-newborn-children')]), 'adhkar', adh)
+        plans = ''
+        for days in (30, 20, 15, 10):
+            title = tr(f'ختم القرآن في {days} يومًا',f'Complete the Quran in {days} days')
+            plans += f'<details class="box"{" open" if days==30 else ""}><summary>{title}</summary><ol>'
+            for day in range(days):
+                lo, hi = day*604//days+1, (day+1)*604//days
+                plans += f'<li><a href="/{prefix}mushaf/?page={lo}">{tr("الصفحات","Pages")} <bdi>{lo}–{hi}</bdi></a></li>'
+            plans += '</ol></details>'
+        add('khatma', tr('جدول ختم القرآن في 10 أو 15 أو 20 أو 30 يومًا','Quran Khatma Planner | 10, 15, 20 or 30 Days'),
+            tr('اختر مدة الختمة لعرض صفحات كل يوم حسب مصحف المدينة ذي 604 صفحات. اضغط على صفحات اليوم لبدء القراءة. في خطة الشهر اقرأ نحو أربع صفحات بعد كل صلاة.',
+               'Choose a reading schedule for the 604-page Madinah Mushaf. Select a day to open its first page. Split the daily portion across prayers.'),
+            plans, 'quran', tr('القرآن الكريم','Quran'))
+        for src in ('weekly-wird','ramadan','memorization-quiz'):
+            related(src,'khatma','جدول ختم القرآن بالصفحات','Daily khatma page schedule')
+        for dst, a, e in [('ramadan','إمساكية رمضان ومتابعة أجزاء الختمة','Ramadan timetable and juz tracker'),
+                          ('weekly-wird','تنظيم الورد الأسبوعي','Weekly Quran reading plan'),
+                          ('memorization-quiz','اختبر حفظك وأكمل الآية','Test your memorization')]:
+            related('khatma',dst,a,e)
+        related('khatma','mushaf','افتح مصحف المدينة','Open the Madinah Mushaf')
+        related('duas','hisn-al-muslim','أبواب حصن المسلم','Fortress of the Muslim')
+        related('hisn-al-muslim','duas','أدعية حسب المناسبة','Duas by occasion')
+        related('hadith','hisn-al-muslim','مختارات من حصن المسلم','Selected Hisn al-Muslim chapters')
+        related('ruqyah','duas','دعاء الهم والكرب وأدعية أخرى','Duas for worry and distress')
+        related('ramadan','adhkar/dua-breaking-fast','دعاء الإفطار','Dua for breaking the fast')
+        related('radio','radio/ruqyah','إذاعة الرقية الشرعية','Live ruqyah radio')
+        related('ruqyah','radio/ruqyah','استمع إلى إذاعة الرقية','Listen to live ruqyah radio')
+        related('prayer-times','ramadan','إمساكية رمضان ومواعيد الإفطار','Ramadan and iftar timetables')
+        related('reciters','memorization-quiz','اختبار الحفظ بعد التلاوة','Test your memory after listening')
+        related('adhkar','ramadan','أذكار رمضان وخطة الختمة','Ramadan adhkar and reading plan')
+        if not english:
+            metadata('reciters/maher-al-muaiqly/al-mulk','سورة الملك بصوت ماهر المعيقلي كاملة بدون إعلانات | سكينة',
+                     'استمع إلى سورة الملك كاملة بصوت ماهر المعيقلي برواية حفص عن عاصم. شغّل التلاوة مباشرة بلا إعلانات وافتح نص السورة لمتابعة الآيات الثلاثين.')
+            metadata('adhkar/morning','أذكار الصباح مكتوبة وبصوت العفاسي مع عدّاد | سكينة قرآن',
+                     'اقرأ أذكار الصباح بالتشكيل مع عدّاد لكل ذكر أو استمع إلى التسجيل بصوت مشاري راشد العفاسي مجانًا وبدون إعلانات.')
