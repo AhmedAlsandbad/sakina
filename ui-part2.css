@@ -6035,4 +6035,5 @@ html[lang="en"] body .prayer-hero .ph-name{font-family:"Readex Pro",system-ui,sa
   table.monthly th{font-size:.75rem;font-weight:600}
   table.monthly th:first-child,table.monthly td:first-child{width:2.1em}
   table.monthly th:nth-child(2),table.monthly td:nth-child(2){width:4.6em;font-size:.72rem;color:var(--dim)}
+  table.monthly td:nth-child(n+3){word-spacing:60px;font-variant-numeric:tabular-nums}
 }
