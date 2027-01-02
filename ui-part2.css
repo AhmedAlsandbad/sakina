@@ -6037,3 +6037,10 @@ html[lang="en"] body .prayer-hero .ph-name{font-family:"Readex Pro",system-ui,sa
   table.monthly th:nth-child(2),table.monthly td:nth-child(2){width:4.6em;font-size:.72rem;color:var(--dim)}
   table.monthly td:nth-child(n+3){word-spacing:60px;font-variant-numeric:tabular-nums}
 }
+
+/* Jan 2 (his note): 9 buttons and links on /quran/ were under 40px tall on a phone. Every tap target there is at least 44px (HIG). */
+@media (pointer:coarse){
+  html body .seo-content a.chip{min-height:44px;display:inline-flex;align-items:center}
+  html body .seo .crumbs a{min-height:44px;display:inline-flex;align-items:center}
+  html body .seo-content p>a:only-child{display:inline-flex;align-items:center;min-height:44px}
+}
