@@ -531,7 +531,7 @@ def mushaf(ctx: Ctx) -> dict:
         '<ul class="mr-marks" id="mrMarks"></ul></div>\n'
         '<div class="mr-frame" id="mrFrame">\n<div class="mr-ribbon" aria-hidden="true"></div>\n'
         f'<div class="mr-head"><b id="mrSurah">Surah {esc(first)}</b><span id="mrJuz">Juz 1 · Hizb 1</span>'
-        '<span class="mr-pageno" id="mrPageNo">1</span></div>\n'
+        '<span class="mr-pageno" id="mrPageNo">1</span><span class="mr-of">of 604</span></div>\n'
         '<div class="mr-stage" id="mrStage">\n'
         f'<img id="mrImg" width="900" height="1456" alt="Page 1 of the Madinah Mushaf: {esc(first)} 1–7" '
         'fetchpriority="high"><noscript><img src="/mushaf/pages/p001.webp" width="900" height="1456" '

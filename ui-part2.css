@@ -6080,3 +6080,27 @@ html body :is(.ring>span,.dk-at,#adhAt,#adhProg,.t-cur,.t-dur,.cd-n,.rh-n,.sakin
 html .seo-content #surahGrid>a.card.ix{font-family:var(--f-body)!important;font-weight:600}
 /* the same digits in the two heavier headings */
 @font-face{font-family:'Reem Kufi';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/sakina-digits-700.woff2?v=c67a8f6c) format('woff2');unicode-range:U+0660-0669,U+066B-066C}
+
+/* Jan 2 (his note): on a phone the month table of prayer times ran past the screen and Maghrib and Isha were cut off
+   with no sign of a scroll. Under 600px every column now fits: a time's ص/م drops under the numbers, the hijri date and
+   headers wrap, and the current day stays marked. */
+@media (max-width:600px){
+  table.monthly{table-layout:fixed;width:100%;font-size:.8125rem}
+  table.monthly th,table.monthly td{padding:.45rem .12rem;white-space:normal;line-height:1.35;word-break:keep-all;vertical-align:middle}
+  table.monthly th{font-size:.75rem;font-weight:600}
+  table.monthly th:first-child,table.monthly td:first-child{width:2.1em}
+  table.monthly th:nth-child(2),table.monthly td:nth-child(2){width:4.6em;font-size:.72rem;color:var(--dim)}
+  table.monthly td:nth-child(n+3){word-spacing:60px;font-variant-numeric:tabular-nums}
+}
+
+/* Jan 2 (his note): 9 buttons and links on /quran/ were under 40px tall on a phone. Every tap target there is at least 44px (HIG). */
+@media (max-width:600px),(pointer:coarse){
+  html body .seo-content a.chip{min-height:44px;display:inline-flex;align-items:center}
+  html body .seo .crumbs a{min-height:44px;display:inline-flex;align-items:center}
+  html body .seo-content p>a:only-child{display:inline-flex;align-items:center;min-height:44px}
+}
+
+/* Jan 2 (final review, 4.2): the prayer strip stands on the home art with no panel (3.05 where the sky is light). The strip is
+   his and stays as it is; only its words get a soft dark halo so they read over any part of the sky. */
+html .scene .hub-prayers .hp :is(b,span),html .scene #scNextTx{text-shadow:0 1px 2px rgba(8,12,18,.55),0 0 12px rgba(8,12,18,.35)}
+html .scene .hub-prayers .hp b{color:rgba(255,248,236,.9)!important}
