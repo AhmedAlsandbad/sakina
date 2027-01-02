@@ -100,7 +100,7 @@ html .rad-filters .chip small,html #recFavOnly small,.chip small{color:var(--dim
 .why-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .why-actions .chip{text-decoration:none;display:inline-flex;align-items:center}
 .shelf-story{color:var(--dim);font-size:.875rem;margin:2px 0 10px}
-.dedication-share-note{color:var(--dim);font-size:.875rem;margin:8px 0 0}
+
 @media(max-width:560px){.why-grid{grid-template-columns:1fr}}
 
 /* ======================================================================
@@ -1397,15 +1397,15 @@ html #radList .fav-row .item,html #recList .fav-row .item{background:none;border
 /* quieter frames: the gold edge stays for the radio and the dedication only */
 html .discover-card,html .hub-block,html .qdays-card,html .ramadan-home,html .season-card{border-color:var(--rule)!important;box-shadow:none!important}
 /* the dedication reads as a page of its own, not one more card */
-html .sadaqa.dedication{margin-top:26px}
-.dedication-more{margin:14px 0 0;text-align:center}
-.dedication-more a{color:var(--gold);font-weight:600}
+
+
+
 /* «مقاطع مختارة» now lives in the Quran tab */
 .hub-clips-quran{margin-top:22px}
 
 /* ===== Dec 23, his list: UX, icons, smoothness, friendly look, details, fonts, motion, station shapes ===== */
 /* Fonts: one family per job. Headings Amiri at three sizes, everything else Readex; the Quran text keeps its own. */
-:root{--t-xs:.7rem;--t-sm:.78rem;--t-body:.875rem;--t-md:1rem;--t-h3:1.125rem;--t-h2:1.35rem;--t-h1:1.65rem}
+:root{--t-xs:.8125rem;--t-sm:.8125rem;--f-ui:var(--f-body);--t-body:.875rem;--t-md:1rem;--t-h3:1.125rem;--t-h2:1.35rem;--t-h1:1.65rem}
 .seo-content h1{font-size:var(--t-h1)}
 .seo-content h2{font-size:var(--t-h2)}
 .seo-content h3,.seo-content .card h3{font-family:var(--f-display);font-size:var(--t-h3);font-weight:700}
@@ -1539,7 +1539,7 @@ html[data-theme="light"] #themeBtn svg.ph-sun{display:block!important}
 #v-radio>#stations{order:8}
 #v-radio>#hero{order:9;margin-top:18px}
 #v-radio>#ayahDay{order:10}
-#v-radio>.dedication{order:11}
+
 #v-radio>.friday-card{order:12}
 #v-radio>#radioListHeading{order:20}
 #v-radio>.discover-search{order:21}
@@ -2401,16 +2401,15 @@ html #v-prayer>.sh>h2{grid-column:1;margin:0}
 html #v-prayer>.sh>#pCity{grid-column:2;grid-row:1;min-height:44px}
 html #v-prayer>.sh>#pGeo{grid-column:1/-1;justify-self:start;min-height:44px}
 /* «آية اليوم»: the tafsir folds under a small toggle. */
-html .ayah-day-more{margin:var(--sp-2) 0 0;border-top:1px dashed color-mix(in srgb,var(--gold) 30%,var(--rule))}
-html .ayah-day-more>summary{list-style:none;display:inline-flex;align-items:center;gap:var(--sp-1);min-height:44px;padding:0 var(--sp-1);color:var(--gold);font-weight:600;cursor:pointer}
-html .ayah-day-more>summary::-webkit-details-marker{display:none}
-html .ayah-day-more>summary .chev{transition:transform var(--dur-ui) var(--ease-out)}
-html .ayah-day-more[open]>summary .chev{transform:rotate(180deg)}
-html .ayah-day-more .ayah-day-tafsir{margin:0 0 var(--sp-1)}
-html .ayah-day-more .ayah-day-src{margin:0}
-@media (prefers-reduced-motion:no-preference){html:not([data-motion="reduce"]) .ayah-day-more[open] .adm-body{animation:footIn .3s var(--ease-out) both}}
-html .ayah-day-acts{display:grid!important;grid-template-columns:1.2fr 1fr 1fr;gap:var(--sp-2)}
-html .ayah-day-acts>*{min-height:44px;justify-content:center;padding-inline:var(--sp-1)!important;font-size:.86rem;white-space:nowrap}
+
+
+
+
+
+
+
+
+
 /* Install card: its close sits in the card's corner, never on the button. */
 html .sakina-home-install{position:relative;padding-inline-end:var(--sp-6)!important}
 html .sakina-home-install .sakina-home-install-close{position:absolute!important;top:2px;inset-inline-end:2px;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;color:var(--dim)}
@@ -2419,13 +2418,12 @@ html .sakina-home-install .sakina-home-install-close svg{width:16px;height:16px}
 html .friday-card::before{-webkit-mask:radial-gradient(120% 90% at 50% 45%,transparent 55%,#000 100%);mask:radial-gradient(120% 90% at 50% 45%,transparent 55%,#000 100%)}
 html .friday-mark{width:48px;height:48px;border-radius:16px;color:#b5762a;background:color-mix(in srgb,#c98a3a 12%,var(--panel))}
 /* «صدقة جارية» and «ليه عملت سكينة»: pattern at the edges only, a balanced intro line, a quiet row link. */
-html .sadaqa::before{-webkit-mask:radial-gradient(120% 90% at 50% 45%,transparent 55%,#000 100%);mask:radial-gradient(120% 90% at 50% 45%,transparent 55%,#000 100%)}
-html .dedication-sub{text-wrap:balance;max-width:34ch;margin-inline:auto}
-html .dedication-more{margin:var(--sp-3) 0 0}
-html .dedication-more a{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:44px;padding:0 var(--sp-3);border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 30%,var(--rule));text-decoration:none;font-weight:600;font-size:.9rem;color:var(--gold)}
-html .dedication-more a::after{content:"‹";font-size:1.1rem;line-height:1}
-html .dedication-details[open]>:not(summary){animation:footIn .3s var(--ease-out) both}
-@media (prefers-reduced-motion:reduce){html .dedication-details[open]>:not(summary){animation:none}}
+
+
+
+
+
+
 /* Adhkar: the selected period is a pill inside the track; progress, restart and favourites in one row. */
 html body #v-adhkar .adh-disclosure .seg{border-radius:22px!important;padding:4px!important}
 html body #v-adhkar .adh-disclosure .seg button{border-radius:18px!important;padding:6px 2px!important;transition:background var(--dur-ui) var(--ease-out)}
@@ -2658,7 +2656,7 @@ html[data-motion="reduce"] .fsh-panel,html[data-motion="reduce"] .fsh-back{trans
    and left the bottom of each screen faded. It is switched off here; one IntersectionObserver reveal, once
    per card, now runs in every browser (app-core.js and seo-core.js). */
 @supports (animation-timeline:view()){
-  html :is(.stations .station-fav,.discover-card,.sadaqa,.friday-card,.seo-content .box,.seo-content .grid>a){animation:none!important;animation-timeline:auto!important}
+  html :is(.stations .station-fav,.discover-card,.friday-card,.seo-content .box,.seo-content .grid>a){animation:none!important;animation-timeline:auto!important}
 }
 
 /* Audit M4: ambient loops pause off-screen and in a hidden tab (app-core.js/seo-core.js set the classes). */
@@ -2698,12 +2696,12 @@ header.top .tabs-top a{white-space:nowrap}
 #v-radio>#ramadanHome{order:31}
 html #v-radio>.friday-card,html.jumuah #v-radio>.friday-card{order:32}
 #v-radio>.sk-rule.rd{order:40}
-#v-radio>.dedication{order:41}
+
 #v-radio>#radioListHeading{order:60}#v-radio>.discover-search{order:61}#v-radio>.chips{order:62}#v-radio>.list-tools{order:63}#v-radio>#radList{order:64}#v-radio>#radMore{order:65}
 .sk-rule{display:flex;align-items:center;gap:var(--s-1,8px);margin:var(--s-4,32px) 0 var(--s-2,16px);color:var(--gold)}
 .sk-rule::before,.sk-rule::after{content:"";flex:1;height:1px;background:color-mix(in srgb,var(--ink) 12%,transparent)}
 .sk-rule svg{flex:none;fill:currentColor;opacity:.85}
-#v-radio>:is(#stationsHeading,#ayahDay,#ramadanHome,.friday-card,.dedication){margin-top:0!important}
+#v-radio>:is(#stationsHeading,#ayahDay,#ramadanHome,.friday-card){margin-top:0!important}
 #v-radio>#ramadanHome:not([hidden]){margin-bottom:var(--s-2,16px)!important}
 #v-radio:not(:has(>#ramadanHome:not([hidden]),>.friday-card:not([hidden])))>.sk-rule.rc{display:none}
 #v-radio:not(:has(>#ayahDay:not([hidden])))>.sk-rule.rb{display:none}
@@ -2715,7 +2713,7 @@ html #v-radio>.friday-card,html.jumuah #v-radio>.friday-card{order:32}
 #v-radio>.hub-find{order:4;margin-top:var(--s-1,8px)}
 #v-radio>#qdaysCard{order:5}
 #v-radio>.hub-note-wrap{order:41;margin:0 0 var(--s-1,8px)}
-#v-radio>.dedication{order:42}
+
 #v-radio>#resumeRead:not([hidden]),#v-radio>#sakinaContinue{margin-top:var(--s-2,16px)!important}
 .hub-find{display:block}
 /* The floating dhikr no longer drops over the top of the page: on phones it rises from the
@@ -2981,13 +2979,11 @@ html body .resume-read,html body .hub-search,html body .qdays-card,html body .ra
 html body #v-radio svg[stroke="currentColor"],html body .scene svg[stroke="currentColor"],html body .resume-read svg[stroke],html body .hub-search svg[stroke]{stroke-width:1.75}
 /* Ayah of the day: the mushaf face on paper, no box. A fine rule with Sakina's 8-point star above
    and below the ayah takes the place of the frame. */
-html body .ayah-day-card{border:0!important;background:none!important;box-shadow:none!important;padding:8px 8px 16px!important}
-html body .ayah-day-text{position:relative;padding:28px 4px;font-size:1.5rem;line-height:2.15}
-html body .ayah-day-text::before,html body .ayah-day-text::after{content:"";position:absolute;inset-inline:12%;height:14px;
-  background:linear-gradient(var(--gold),var(--gold)) left 50%/calc(50% - 14px) 1px no-repeat,linear-gradient(var(--gold),var(--gold)) right 50%/calc(50% - 14px) 1px no-repeat,
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b8862b' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M12 .8L15.29 4.05L19.92 4.08L19.95 8.71L23.2 12L19.95 15.29L19.92 19.92L15.29 19.95L12 23.2L8.71 19.95L4.08 19.92L4.05 15.29L.8 12L4.05 8.71L4.08 4.08L8.71 4.05Z'/%3E%3C/svg%3E") center/14px 14px no-repeat;opacity:.7}
-html body .ayah-day-text::before{top:4px}html body .ayah-day-text::after{bottom:4px}
-html body .ayah-day-text:empty::before,html body .ayah-day-text:empty::after{display:none}
+
+
+
+
+
 /* Prayer note icons (dawn, sun, high sun, sunset, crescent) drawn in the same line. */
 html .hp-tip i{grid-column:1/-1;display:none}
 html .hp-tip svg{width:18px;height:18px;margin-inline-end:6px;vertical-align:-3px;stroke:#f6d79a;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -3565,7 +3561,7 @@ html #stations .st,html[data-theme="light"] #stations .st,html #stations .st.on,
 html #stations .st.on,.seo-content .station-card:has(.station-play[aria-pressed="true"]),html #radList .fav-row:has(>.item.on){border-color:color-mix(in srgb,var(--gold) 70%,transparent)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 40%,transparent),0 12px 26px -18px rgba(0,0,0,.5)!important}
 html #stations .station-fav.focus .st{box-shadow:0 14px 28px -18px rgba(0,0,0,.55)!important}
 /* Paper theme (audit part 1 §04): cards lift off the paper with a warm hairline and a soft shadow */
-html[data-theme="light"] :is(#hubYou,#v-radio>#ayahDay,.seo-content .card,.seo-content .station-card,#radList .fav-row,#stations .st,.rec-card,.hub-find .hub-search,.mushaf-entry,.wird-card,.friday-card){
+html[data-theme="light"] :is(#hubYou,.seo-content .card,.seo-content .station-card,#radList .fav-row,#stations .st,.rec-card,.hub-find .hub-search,.mushaf-entry,.wird-card,.friday-card){
   border-color:#d9c8a0!important;box-shadow:0 1px 2px rgba(92,68,24,.08),0 8px 18px -12px rgba(92,68,24,.22)!important}
 /* shelf titles read as section titles (they had shrunk to 12px-looking calligraphy) */
 html #v-quran .rec-shelf>.group-h,html #v-quran #calmShelf>.group-h{font-family:var(--f-display)!important;font-size:1.25rem!important;font-weight:600!important;line-height:1.4;color:var(--gold)!important;margin:32px 0 8px!important}
@@ -3606,11 +3602,8 @@ html body #capsule .cap-art b .sk-city.sk-name{display:block;font:700 .7rem/1.2 
 #sheet .sk-mono .sk-city.sk-name{margin-top:0}
 /* audit 211: at large text sizes the three ayah buttons wrap instead of squeezing: listen takes a full row,
    share and read share the next; the type size is never forced down */
-#ayahDay{container-type:inline-size;container-name:ayahday}
-@container ayahday (max-width: 360px){html .ayah-day-acts{grid-template-columns:1fr 1fr}html .ayah-day-acts>:first-child{grid-column:1/-1}}
-@container ayahday (max-width: 230px){html .ayah-day-acts{grid-template-columns:1fr}}
-html[data-text="xl"] .ayah-day-acts,html[data-text="lg"] .ayah-day-acts{grid-template-columns:1fr 1fr}html[data-text="xl"] .ayah-day-acts>:first-child,html[data-text="lg"] .ayah-day-acts>:first-child{grid-column:1/-1}
-html .ayah-day-acts>*{white-space:normal;line-height:1.3;height:auto}
+
+
 /* audit 212/213: long reciter names and Arabic marks in the player. Surah first, reciter second (both can take
    two lines), riwaya last and trimmed first; enough line height that marks above and below are never cut */
 html body #sheet .sheet-title #shTitle,html body #sheet #shTitle{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;line-height:1.55;padding-block:.08em}
@@ -3623,33 +3616,31 @@ html:not([data-player="playing"]) :is(.live-wave i,.continue-eq i,.mo-eq i){anim
 
 #radList.no-anim .fav-row{animation:none}
 /* 226: the ayah card's time-of-day button takes its own row above the ayah buttons */
-html .ayah-day-acts>.ayah-mode-go{grid-column:1/-1}
-html .ayah-day-acts>.ayah-mode-go[hidden]{display:none!important}
+
+
 /* Ayah of the day, outside look (Dec 26, his note «تصميم آية اليوم من برا شكله مش احسن حاجه»): the whole block is one
    card with a real surface; the title and the surah reference sit inside it on one margin, the ornament lines are gone
    (the card itself frames the ayah), the ayah is the focus, one main button on its own row and the others quieter.
    Works with 226 (the first button follows the time of day). Ayah text and font unchanged. */
-html body #ayahDay.ayah-day{background:var(--panel)!important;border:1px solid color-mix(in srgb,var(--gold) 30%,var(--rule))!important;border-radius:24px!important;
-  padding:20px 20px 16px!important;box-shadow:0 1px 2px rgba(60,40,10,.06),0 12px 28px -18px rgba(60,40,10,.28)!important;margin-inline:0!important}
-html[data-theme="dark"] body #ayahDay.ayah-day,html:not([data-theme]) body #ayahDay.ayah-day{box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 14px 30px -20px rgba(0,0,0,.6)!important}
-html body #ayahDay .hub-head{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:0 0 8px;padding:0}
-html body #ayahDay .hub-head>h2{font-size:1.05rem!important;line-height:1.5;color:var(--gold)!important;padding:0!important;display:flex;align-items:center;gap:8px}
-html body #ayahDay .hub-head>h2::after{display:none!important}
-html body #ayahDay .hub-head>h2::before{content:""!important;position:static!important;display:inline-block;width:7px;height:7px;background:var(--gold);transform:rotate(45deg)!important;flex:0 0 auto}
-html body #ayahDay .hub-head-note{font-size:.84rem;color:var(--dim)}
-html body #ayahDay .ayah-day-card{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;min-height:0!important}
-html body #ayahDay .ayah-day-text{padding:16px 0 20px!important}
-html body #ayahDay .ayah-day-text::before,html body #ayahDay .ayah-day-text::after{display:none!important}
-html body #ayahDay .ayah-day-more{margin:0 0 12px!important;border-top:1px solid color-mix(in srgb,var(--gold) 18%,var(--rule))!important}
-html body #ayahDay .ayah-day-more>summary{padding:0!important;font-size:.9rem}
-html body #ayahDay .ayah-day-tafsir{border-top:0;margin:0 0 8px;padding:0}
-html body #ayahDay .ayah-day-acts{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin-top:4px}
-html body #ayahDay .ayah-day-acts>*{grid-column:auto!important;min-height:44px;font-size:.86rem;border-radius:999px;justify-content:center}
-html body #ayahDay .ayah-day-acts>.primary{grid-column:1/-1!important;min-height:48px;font-size:.95rem}
-html body #ayahDay .ayah-day-acts>:not(.primary){background:transparent!important;border:1px solid color-mix(in srgb,var(--gold) 28%,var(--rule))!important;color:var(--ink)!important;box-shadow:none!important}
-html body #ayahDay .ayah-day-acts:has(>.ayah-mode-go:not([hidden])){grid-template-columns:repeat(3,1fr)!important}
-@container ayahday (max-width: 340px){html body #ayahDay .ayah-day-acts:has(>.ayah-mode-go:not([hidden])){grid-template-columns:1fr 1fr!important}}
-html[data-text="xl"] body #ayahDay .ayah-day-acts,html[data-text="lg"] body #ayahDay .ayah-day-acts{grid-template-columns:1fr 1fr!important}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* Prayer tab top (Dec 26 design round, his note «التصميم ده بردة مش احسن حاجه»).
    1) Location in one place: one rounded control holds the city list (pin, name, arrow with its own room) and the
       automatic-location button; the card no longer repeats the city.
@@ -3717,15 +3708,12 @@ html body #v-prayer #pTimes .time .p-sunmark{display:grid;place-items:center;col
 html body #v-prayer #pTimes .time .p-sunmark svg{width:20px;height:20px}
 /* ayah card: when the time-of-day button leads, the three quiet buttons share one row; on the narrowest phones the
    last one takes the full row instead of sitting alone in half of it */
-html body #ayahDay .ayah-day-acts:has(>.ayah-mode-go:not([hidden]))>:not(.primary){padding-inline:8px!important;font-size:.82rem;white-space:nowrap}
-@container ayahday (max-width: 340px){html body #ayahDay .ayah-day-acts:has(>.ayah-mode-go:not([hidden])){grid-template-columns:repeat(3,1fr)!important}}
-@container ayahday (max-width: 299px){html body #ayahDay .ayah-day-acts:has(>.ayah-mode-go:not([hidden])){grid-template-columns:1fr 1fr!important}html body #ayahDay .ayah-day-acts:has(>.ayah-mode-go:not([hidden]))>:last-child{grid-column:1/-1!important}}
-html[data-text="xl"] body #ayahDay .ayah-day-acts:has(>.ayah-mode-go:not([hidden])){grid-template-columns:1fr 1fr!important}
-html[data-text="xl"] body #ayahDay .ayah-day-acts:has(>.ayah-mode-go:not([hidden]))>:last-child{grid-column:1/-1!important}
+
+
+
 /* Dec 26 follow-up: the time-of-day line sits with the main button (the card's title stays «آية اليوم») */
-html body #ayahDay .ayah-day-acts>.ayah-mode-note{grid-column:1/-1!important;min-height:0!important;margin:0 0 -2px;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:0;
-  color:var(--gold)!important;font-size:.84rem;font-weight:600;line-height:1.5;text-align:center;white-space:normal}
-html body #ayahDay .ayah-day-acts>.ayah-mode-note[hidden]{display:none!important}
+
+
 /* Dec 26, his decision «شيله خالص»: the next-prayer pill at the top of every section is gone. The element stays
    hidden in the markup only because the home hero's next-prayer line copies its text; the hero line, the prayer
    card and the prayer alerts are unchanged. */
@@ -3950,20 +3938,19 @@ html body .ramadan-home .rh-n{font-size:1.75rem;font-weight:800;color:var(--gold
 html body .ramadan-home .rh-moon{display:none}
 /* صدقة جارية card (Dec 26): «ليه عملت سكينة» sits centred under the card (it fell into one grid column), and the space
    above «الدعاء لهم» matches the space under the names. Wording unchanged. */
-html body .dedication-more{grid-column:1/-1;justify-self:center;text-align:center;width:100%}
-html body #v-radio .dedication-prayer{margin:8px 0 0}
-html body #v-radio .dedication-details{margin-top:8px}
-html body #v-radio .dedication-details summary{margin-top:0}
+
+
+
+
 /* صدقة جارية box (Dec 26, his note): the line above it is centred like the box; «الدعاء لهم» and «ليه عملت سكينة»
    share one button shape and size, centred, on the 8px scale; names, dua and wording unchanged. */
 html body #v-radio>.hub-note-wrap{text-align:center!important}
 html body #v-radio>.hub-note-wrap .hub-note{display:inline-block;text-align:center;max-width:36ch}
-html body #v-radio .dedication-prayer{margin:16px auto 0!important;text-align:center}
-html body #v-radio .dedication-details{grid-column:1/-1;justify-self:center;margin:16px 0 0!important;text-align:center}
-html body .dedication-details>summary,html body .dedication-more a{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:184px;margin:0!important;padding:0 20px!important;
-  border-radius:999px!important;border:1px solid color-mix(in srgb,var(--gold) 34%,var(--rule))!important;background:var(--panel-2)!important;color:var(--gold)!important;font:600 .875rem/1.2 var(--f-body)!important;text-decoration:none!important;box-shadow:none!important}
-html body .dedication-more{margin:8px 0 0!important}
-html body .dedication-more a::after{content:"‹";font-size:1.05rem;line-height:1}
+
+
+
+
+
 @media (max-width:389px){html body .ramadan-home .rh-tx b{font-size:.9375rem}html body .ramadan-home .rh-n{font-size:1.5rem}}
 
 /* Dec 26 (his screenshot of the «كمّل» card): the listening and reading rows share one design: icon, title, one detail line, one button. */
@@ -4396,27 +4383,27 @@ html body .why-sakina .why-actions .chip{justify-content:center;min-height:44px;
 /* A2/B1 home leftovers: no star divider between sections that have their own heading ornament; one clear gap instead */
 html body #v-radio>.sk-rule{display:none!important}
 /* B1: ayah card, reference to ayah 16 */
-html body #ayahDay .ad-ref,html body #ayahDay .ayah-ref{margin-bottom:16px!important}
+
 /* B1: chips to footer 32, footer links to its line 24 */
 html body .brand-intro{margin-bottom:32px}
 /* B1 (measured): station cards to «آية اليوم» 32; ayah card to «عملت سكينة» 32; that line to the «صدقة جارية» card 16 */
 html body #v-radio>#ayahDay{margin-top:0!important}
 html body #v-radio>.hub-note-wrap{margin-top:20px!important}
-html body #v-radio>.sadaqa.dedication{margin-top:4px!important}
+
 html body #v-radio>.hub-note-wrap{margin-top:34px!important;margin-bottom:0!important;padding-bottom:0!important}
 /* A7 (Dec 26): share buttons fill one row at 360 and up, each 44 high */
 html body main.seo .seo-share{flex-wrap:nowrap!important;gap:6px!important;margin-block:12px!important}
 html body main.seo .seo-share .seo-share-btn{flex:1 1 0!important;min-width:0!important;min-height:44px!important;padding:0 8px!important;gap:5px!important;justify-content:center!important;font-size:.8125rem!important}
 @media (max-width:339px){html body main.seo .seo-share{flex-wrap:wrap!important}}
 @media (max-width:560px){html body main.seo .rec-hero .seo-share{justify-content:center!important}}
-html body #v-radio>.sadaqa.dedication{margin-top:-16px!important}
+
 /* B4 (Dec 26): while a reciter is open inside the app, the mushaf and plan cards above step aside so the reciter starts at the top */
 html body #v-quran:has(#qReciter:not([hidden])) :is(#qOpenMushaf,#qOpenSub,.mushaf-entry,#khatmaCard){display:none!important}
 /* B7: the ruqyah status line keeps its room, so pressing play no longer pushes the page down */
 /* measured without the scroll-in offset: final home rhythm */
 html body #v-radio>#ayahDay{margin-top:20px!important}
 html body #v-radio>.hub-note-wrap{margin-top:20px!important}
-html body #v-radio>.sadaqa.dedication{margin-top:4px!important}
+
 /* /radio/ cards (Dec 26 check): title and description start at the card's edge under the icon, full width, on every card */
 html body .seo-content .station-card,html body .seo-content .station-card>a{text-align:start!important}
 html body .seo-content .station-card>a{align-items:stretch!important;width:100%;justify-content:flex-end}
@@ -4752,7 +4739,7 @@ html body .capsule #capArt img{display:block;width:100%;height:100%;object-fit:c
 html body .capsule .cap-art:not(#capArt){display:none!important}
 /* Row 49, Dec 27: every remaining title in the old Naskh face moves to the one heading face (El Messiri 600). Quran,
    dhikr, dua and dedication text keep their own faces; reciter name cards keep their calligraphic face. */
-html body :is(.why-card b,.off-top b,.st-card h3,.st-launch-copy b,.st-modal-head h2,.mo-bar b,.kh-top b,.kh-h,.mushaf-entry-copy b,.sleep-screen .ss-title,.seo-content h3,.seo-content .card h3,.fsh-head h3,.apx-head h2,.ens-g h3,#fridayTitle,.now-title,.st h3,.rec-head h3,.sheet-title,.sadaqa-summary-title,.dedication h2,#v-prayer #qiblaCard h3,.prayer-hero .ph-name){font-family:var(--f-display2)!important;font-weight:600!important}
+html body :is(.why-card b,.off-top b,.st-card h3,.st-launch-copy b,.st-modal-head h2,.mo-bar b,.kh-top b,.kh-h,.mushaf-entry-copy b,.sleep-screen .ss-title,.seo-content h3,.seo-content .card h3,.fsh-head h3,.apx-head h2,.ens-g h3,#fridayTitle,.now-title,.st h3,.rec-head h3,.sheet-title,#v-prayer #qiblaCard h3,.prayer-hero .ph-name){font-family:var(--f-display2)!important;font-weight:600!important}
 /* five tools: one row of five; six: two rows of three; seven and eight: rows of four, a shorter last row centred */
 html body #sheet.sk2 .sk-actions[data-n="5"]>*{flex-basis:calc((100% - 32px) / 5)!important;max-width:calc((100% - 32px) / 5)!important}
 html body #sheet.sk2 .sk-actions[data-n="6"]>*{flex-basis:calc((100% - 16px) / 3)!important;max-width:calc((100% - 16px) / 3)!important}
@@ -5759,19 +5746,21 @@ html:not([data-motion="reduce"]) #v-adhkar .dua-groups details[open]>.dua-list>a
 html body #v-adhkar #adhContent>.adh-nav{order:4;margin-top:12px}html body #v-adhkar #adhContent>#adhAudio{order:5;margin-top:24px!important}html body #v-adhkar #adhContent>#sleepAudio{order:5;margin-top:24px!important}
 html body #v-adhkar #adhList.adh-one .dhikr-cell:not(.now){display:none!important}
 html body #v-adhkar #adhList .dhikr-cell{border:1px solid var(--rule);border-radius:24px;background:var(--panel);box-shadow:0 18px 40px -30px rgba(40,26,8,.5);overflow:hidden}
-html body #v-adhkar #adhList .dhikr{padding:20px 20px 8px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;text-align:center}
+html body #v-adhkar #adhList .dhikr{padding:20px 20px 16px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;text-align:center}
 html body #v-adhkar #adhList .dhikr.done{opacity:1}
 html body #v-adhkar #adhList .dhikr-heading{border:0!important;margin-bottom:8px;padding:0;font-size:.875rem}
 html body #v-adhkar #adhList.adh-one .dhikr-heading{justify-content:center}html body #v-adhkar #adhList.adh-one .dhikr-heading>span:first-child{display:none}
 html body #v-adhkar #adhList .dhikr .ttl{display:block;text-align:center;margin-bottom:8px}
 html body #v-adhkar #adhList .dhikr>p{text-align:center;text-wrap:pretty;margin:0}
-html body #v-adhkar #adhList .dhikr .dt{justify-content:center;min-height:0;margin:20px 0 8px}
-html body #v-adhkar #adhList .ring{width:84px;height:84px;font-size:1.625rem;font-weight:600}
-html body #v-adhkar #adhList .dh-acts{display:flex;align-items:center;justify-content:center;gap:8px;padding:4px 16px 16px}
-html body #v-adhkar #adhList .dh-acts>button{position:static!important;inset:auto!important;display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;min-width:44px;height:auto;min-height:44px;padding:0 14px;border:0!important;border-radius:999px;background:transparent;box-shadow:none!important;color:var(--dim);font:500 .875rem/1.4 var(--f-body);cursor:pointer}
+/* Jan 1 (row 173, his note: the 1 is big, and the source is no main action): the counter and the card's small actions share one
+   48px row; the whole card still counts on a tap, and the source opens under it from its own small mark */
+html body #v-adhkar #adhList .dhikr .dt{justify-content:flex-start;min-height:0;margin:12px 0 0}
+html body #v-adhkar #adhList .ring{width:48px;height:48px;font-size:var(--ts-body);font-weight:600}html body #v-adhkar #adhList .ring svg{width:20px;height:20px}
+html body #v-adhkar #adhList .dh-acts{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:0;width:max-content;height:48px;margin-block:-64px 16px;margin-inline:auto 8px;padding:0}
+html body #v-adhkar #adhList .dh-acts>button{position:static!important;inset:auto!important;display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;min-width:44px;height:auto;min-height:44px;padding:0 12px;border:0!important;border-radius:999px;background:transparent;box-shadow:none!important;color:var(--dim);font:500 .875rem/1.4 var(--f-body);cursor:pointer}
 html body #v-adhkar #adhList .dh-acts>.dh-fav[aria-pressed="true"]{color:var(--gold)}
 html body #v-adhkar #adhList .dh-acts>button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
-html body #v-adhkar #adhList .dh-srcb[aria-expanded="true"]{color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent)}
+html body #v-adhkar #adhList .dh-srcb svg{opacity:.75}html body #v-adhkar #adhList .dh-srcb[aria-expanded="true"]{color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent)}
 html body #v-adhkar #adhList .dh-src{margin:0;padding:0 20px 18px;text-align:center;color:var(--dim);font-size:.875rem;line-height:1.8}
 .adh-nav{display:grid;grid-template-columns:52px 1fr 52px;grid-template-areas:"p at n" "all all all";align-items:center;gap:4px 12px}
 .adh-nav[hidden]{display:none}.adh-nav .an-go[data-an="-1"]{grid-area:p}.adh-nav .an-go[data-an="1"]{grid-area:n}.adh-nav .an-at{grid-area:at;text-align:center;color:var(--ink);font-weight:600}
@@ -6025,3 +6014,61 @@ html[lang="en"] body :is(.seo-content .card b,.seo-content .card strong,.directo
 @media(min-width:840px) and (max-width:1259px){html body header.top .hd>a.chip{display:none!important}}
 @media(min-width:840px) and (max-width:1023px){html body header.top .tabs-top a{padding-inline:6px!important;font-size:.8125rem!important}html[lang="en"] body header.top .tabs-top a{padding-inline:4px!important;font-size:.75rem!important}}
 html[lang="en"] body .prayer-hero .ph-name{font-family:"Readex Pro",system-ui,sans-serif!important;font-weight:600!important}
+/* ===== Jan 1 (rows 167-171): the card of «تلاوة اليوم» he loves, for «آية اليوم», «صدقة جارية» and the Friday card =====
+   A drawn place on top in one of that card's three colours, and its ground is the card's own paper, so the words below
+   keep the site's ink and gold in Paper and in Night. Flat, one line around it, 14px, as the design brief says. */
+#v-radio>.dc-sadaqa{order:42}
+.dc{--a:#0f4f4c;--b:#0a3836;--c:#e0a94a;--e:#187069;position:relative;width:min(720px,100%);margin-inline:auto;overflow:hidden;border:1px solid var(--rule);border-radius:14px;background:var(--panel)}
+html body #v-radio>.dc{margin-inline:auto!important}
+.dc-ayah{--a:#7a3b2b;--b:#54251b;--c:#e9b45c;--e:#98543d}html[data-theme="dark"] .dc-ayah{--a:#2b4367;--b:#1a2b47;--c:#e6bd6e;--e:#3c5a86}
+.dc-head{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;height:184px;padding:0 20px 28px;background:linear-gradient(165deg,var(--a),var(--b))}
+.dc-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}html[lang="en"] .dc-art{transform:scaleX(-1)}
+.dc-art .d1{fill:color-mix(in srgb,var(--c) 30%,var(--a))}.dc-art .d2{fill:color-mix(in srgb,var(--e) 80%,var(--a))}.dc-art .d3{fill:color-mix(in srgb,var(--b) 70%,#000)}.dc-art .dl{fill:none;stroke:color-mix(in srgb,var(--c) 82%,#fff);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.dc-art .dm{fill:var(--c)}.dc-art .df{fill:#ffdf98}.dc-art .dg{fill:var(--c);opacity:.2}.dc-art .dt{fill:#6d4a2c}.dc-art .dd{fill:#c9973f}.dc-art .dw{fill:#fdf1d3}.dc-art .ds{fill:none;stroke:#a5772c;stroke-width:1.1;stroke-linecap:round;opacity:.75}.dc-art .dg0{fill:var(--panel)}
+/* Jan 2 (his note «مش رمضان ده كرت صدقه جاريه لناس ماتت»): the sadaqa card draws a tree that keeps giving and water that keeps running, still, no lanterns */
+.dc-art .dk{fill:color-mix(in srgb,var(--e) 62%,#6f9a63)}
+.dc-art .dk2{fill:color-mix(in srgb,var(--e) 35%,#9cc189);opacity:.85}
+.dc-art .dr{fill:color-mix(in srgb,#a9d6cf 55%,var(--a))}
+.dc-art .dr2{fill:none;stroke:color-mix(in srgb,#fdf1d3 70%,var(--a));stroke-width:1.4;stroke-linecap:round;opacity:.7}
+/* Jan 2: beside each name a small still leaf (a tree that keeps giving), never a lantern; names in the title face, equal weight */
+html body .dc-sadaqa .dc-names li::before{top:8px;width:14px;height:22px;opacity:.85;-webkit-mask:var(--leaf) 50%/contain no-repeat;mask:var(--leaf) 50%/contain no-repeat;--leaf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 30'%3E%3Cpath d='M10 2C16 8 17 17 10 26C3 17 4 8 10 2Z'/%3E%3Cpath d='M10 26V29' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+html body .dc-sadaqa .dc-names span{font:600 var(--ts-h3,1.125rem)/1.6 var(--f-display2)!important}
+html[lang="en"] body .dc-sadaqa .dc-names span{font-family:var(--f-body)!important}
+.dc-head>:not(svg){position:relative;max-width:56%;margin:0!important;padding:0!important}
+html body .dc .dc-k{font:600 var(--ts-cap)/1.6 var(--f-body)!important;color:color-mix(in srgb,var(--c) 76%,#fff)!important}
+html body .dc :is(.dc-t,.dc-t b,#sadaqaTitle){font:700 var(--ts-h1)/1.5 var(--f-display2)!important;color:#fff6df!important;text-shadow:0 2px 0 color-mix(in srgb,var(--c) 60%,#000)}html[lang="en"] body .dc :is(.dc-t,.dc-t b,#sadaqaTitle){font-family:var(--f-body)!important;font-weight:600!important;letter-spacing:-.01em}
+.dc .dc-t b{display:block}.dc .dc-t small{display:block;font:500 var(--ts-ui)/1.6 var(--f-body);color:rgba(253,243,220,.88);text-shadow:none}
+.dc :is(.dc-k,.dc-t)::before,.dc :is(.dc-k,.dc-t)::after{content:none!important}
+.dc-body{padding:8px 20px 20px}
+.dc .dc-verse{margin:0 0 16px;font-family:var(--f-quran);font-size:1.5rem;line-height:2.15;color:var(--ink);text-align:center}
+.dc-more{margin:0 0 16px;border-block:1px solid var(--rule)}.dc-more>summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;list-style:none;color:var(--gold);font:600 var(--ts-ui)/1.5 var(--f-body);cursor:pointer}.dc summary::-webkit-details-marker{display:none}.dc summary .chev{transition:transform .2s cubic-bezier(.33,1,.68,1)}.dc details[open]>summary .chev{transform:rotate(180deg)}
+.dc .dc-tafsir{margin:0 0 8px;font:400 var(--ts-body)/1.85 var(--f-body);color:var(--ink)}html[lang="en"] .dc .dc-tafsir{margin-bottom:16px;line-height:1.7}.dc .dc-src{margin:0 0 12px;font:400 var(--ts-cap)/1.7 var(--f-body);color:var(--dim)}.dc .dc-acts+.dc-src{margin:12px 0 0}
+.dc-acts{display:flex;flex-wrap:wrap;gap:8px}
+.dc .dc-btn{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 12px;border:1px solid color-mix(in srgb,var(--gold) 34%,var(--rule));border-radius:999px;background:none;color:var(--ink);font:500 var(--ts-ui)/1.4 var(--f-body);text-align:center;text-decoration:none;list-style:none;cursor:pointer;transition:transform .18s cubic-bezier(.33,1,.68,1),background-color .18s}
+.dc .dc-btn.dc-main{min-height:48px;border-color:transparent;background:var(--gold);color:var(--gold-ink);font-weight:600}#ayahDay .dc-main,#ayahDay .dc-note{flex-basis:100%}.dc .dc-btn[hidden],.dc .dc-note[hidden]{display:none}.dc .dc-btn:active{transform:scale(.97)}.dc .dc-btn:disabled{opacity:.6}.dc .dc-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.dc .dc-note{margin:0 0 -2px;font:500 var(--ts-cap)/1.6 var(--f-body);color:var(--dim);text-align:center}
+.dc .dc-sub{margin:0 0 16px;font:400 var(--ts-ui)/1.85 var(--f-body);color:var(--dim);max-width:44ch}
+.dc-names{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;margin:0 0 16px;padding:16px 0;border-block:1px solid var(--rule);list-style:none}.dc-names li{position:relative;padding-inline-start:28px;min-width:0}
+.dc-names li::before{content:"";position:absolute;inset-inline-start:0;top:6px;width:18px;height:30px;background:var(--gold);-webkit-mask:var(--lamp) 50%/contain no-repeat;mask:var(--lamp) 50%/contain no-repeat;--lamp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 0 20 34'%3E%3Cpath d='M-1 0H1V5H-1ZM-4 5H4L7 11H-7ZM-7 12.5H7L9.5 20 6 28H-6L-9.5 20ZM-5.5 29.5H5.5L3.5 34H-3.5Z'/%3E%3C/svg%3E")}
+.dc-names small{display:block;font:400 var(--ts-cap)/1.6 var(--f-body);color:var(--dim)}html body .dc-names span{display:block;font:600 var(--ts-body)/1.6 var(--f-body)!important;color:var(--ink)}
+.dc .dc-prayer{margin:0 0 16px;font:400 var(--ts-body)/1.9 var(--f-naskh);color:var(--ink);text-align:center;text-wrap:balance}html[lang="en"] .dc .dc-prayer{font-family:var(--f-body);font-size:var(--ts-ui);line-height:1.7}
+.dc-dua{flex:1 1 0;min-width:136px}.dc-dua>summary{width:100%}.dc-dua[open]{flex-basis:100%}.dc-acts>.dc-why{flex:1 1 0;min-width:136px;min-height:48px}.dc .dua{margin:16px 0;font:400 1.25rem/2 var(--f-naskh);color:var(--ink);text-align:center}.dc .dua-meaning{margin:0 0 16px;font:400 var(--ts-ui)/1.7 var(--f-body);color:var(--dim)}
+/* the Friday card (and «A dhikr break» in English) wears the same head; the sunnahs under it are as they were */
+html body #v-radio .friday-card{--a:#2b4367;--b:#1a2b47;--c:#e6bd6e;--e:#3c5a86;padding:0 20px 20px!important;border:1px solid var(--rule)!important;border-radius:14px!important;background:var(--panel)!important;box-shadow:none!important;overflow:hidden}html[data-theme="dark"] body #v-radio .friday-card{--a:#5f2d22;--b:#3a1a14;--c:#e9b45c;--e:#7d4332}html body #v-radio .friday-card::before{content:none!important}
+html body .friday-card .friday-head{position:relative;display:flex;align-items:center;min-height:136px;margin:0 -20px 12px!important;padding:12px 20px 28px!important;background:linear-gradient(165deg,var(--a),var(--b));border:0!important}html body .friday-card .friday-head>div{position:relative;max-width:62%}html body .friday-card .friday-mark{display:none!important}
+html body .friday-card .friday-head .fsn-ring{font-size:var(--ts-cap)!important;color:#fff6df!important;background:rgba(255,240,210,.16)!important}html body .friday-card .friday-head .fsn-ring .t{stroke:rgba(255,240,210,.3)!important}html body .friday-card .friday-head .fsn-ring .v{stroke:var(--c)!important}html[lang="en"] body .friday-card #fridayTitle{font-family:var(--f-body)!important;font-weight:600!important}html body .friday-card .friday-actions a{text-decoration:none}
+@media(max-width:379px){html body .dc :is(.dc-t,#sadaqaTitle){font-size:var(--ts-h2)!important}.friday-head .dc-art :is(.d1,.d3,.df,.dl){opacity:.4}.friday-head .dc-wave{display:none}html body #v-adhkar #adhList .dh-share>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+html body .friday-card .friday-head .friday-label{color:color-mix(in srgb,var(--c) 76%,#fff)!important}html body .friday-card .friday-head h2{color:#fff6df!important}html body .friday-card .friday-head p{color:rgba(253,243,220,.88)!important}
+@media(prefers-reduced-motion:no-preference){
+html:not([data-motion="reduce"]) .dc-art .dc-lamp{transform-origin:0 -2px;animation:dcSway 5s ease-in-out infinite;animation-delay:calc(var(--k)*-1.3s)}html:not([data-motion="reduce"]) .dc-art .dc-lamp .dg{animation:dcGlow 3.6s ease-in-out infinite;animation-delay:calc(var(--k)*-.9s)}
+html:not([data-motion="reduce"]) .dc-art .dc-ray{animation:dcGlow 4s ease-in-out infinite;--lo:.35;--hi:1}html:not([data-motion="reduce"]) .dc-art .dc-up circle{animation:dcUp 5s linear infinite}html:not([data-motion="reduce"]) .dc-art .dc-up circle:nth-child(2){animation-delay:-1.7s}html:not([data-motion="reduce"]) .dc-art .dc-up circle:nth-child(3){animation-delay:-3.3s}html:not([data-motion="reduce"]) .dc-art .dc-wave{animation:tdWave 5s ease-in-out infinite}
+html:not([data-motion="reduce"]) #ayahDayText.lit{-webkit-mask:linear-gradient(#000 var(--rv),transparent calc(var(--rv) + 25%));mask:linear-gradient(#000 var(--rv),transparent calc(var(--rv) + 25%));animation:dcLit 2.2s cubic-bezier(.33,1,.68,1) both}
+html:not([data-motion="reduce"]) .dc details[open]>:not(summary){animation:footIn .3s cubic-bezier(.33,1,.68,1) both}}
+@property --rv{syntax:'<percentage>';inherits:false;initial-value:120%}@keyframes dcLit{from{--rv:-25%}to{--rv:120%}}@keyframes dcSway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}@keyframes dcGlow{0%,100%{opacity:var(--lo,.12)}50%{opacity:var(--hi,.34)}}@keyframes dcUp{0%{transform:translateY(18px);opacity:0}25%{opacity:1}100%{transform:translateY(-34px);opacity:0}}
+/* ===== Jan 1 (row 172, his note «تظبيط الخطوط العربي والأرقام العربي»): nothing is set below 13px, and every number outside the
+   Quran is drawn by the same digits; numbers that count or tick keep one width. Left as they are: the home scene and
+   its prayer strip, the tab bar's own labels, and the marks inside Quran text. ===== */
+html body :is(.credit .by,.credit .by b),html body #main#main :is(.tuner-names .tn,.st .flag,.st small,.fsn-hint,.fsn-grade,.fsn-ring b,.hub-clip-tx small,.hub-search-tx small,.sc-chip,.sc-date,.sc-src,.cd-tx small,.rh-tx small,.rec-open-tx,.surah-set-n,#pageLabel,.rq-chips button b,#rReps button b,#pLeft,.surah-meta,.oa-sub,.discover-card b,#shelfCredits a,.brand-intro .hint,.brand-intro .hint a,.rm-l,.rm-imk th,.rm-wd,.rm-dm,.rm-imk-legend span,.adhkar-progress .count,#kursi .count,.t-cur,.t-dur,.sp-state,.rec-n,.rec-all-note,.rec-bio-src,.rec-bio-src a,.surah-size span,.dz-toggle span,.variant,.t>small,.link-chip,#radCount,.rec-card small,.surah-set small,.sc-more p,.sc-fast p,.q-hint,.adh-audio p,.adh-audio a,.adh-audio-details){font-size:var(--ts-cap)!important}
+html body :is(.ring>span,.dk-at,#adhAt,#adhProg,.t-cur,.t-dur,.cd-n,.rh-n,.sakina-cd-big,.sakina-cd b,.rm-imk td,.fsn-ring b,.count,#pCount,#pClock,.surah-meta,.rec-n,.medal,.ix-meta,.quiz-score,.prog-n){font-variant-numeric:tabular-nums}
+html .seo-content #surahGrid>a.card.ix{font-family:var(--f-body)!important;font-weight:600}
+/* the same digits in the two heavier headings */
+@font-face{font-family:'Reem Kufi';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/sakina-digits-700.woff2?v=c67a8f6c) format('woff2');unicode-range:U+0660-0669,U+066B-066C}

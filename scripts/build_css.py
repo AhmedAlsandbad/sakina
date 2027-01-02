@@ -542,8 +542,7 @@ EN_RADIO_EXTRA = """
 #v-radio a.discover-card{text-decoration:none}
 .daily-dhikr .dhikr-text{flex:1;min-width:0}
 .daily-dhikr .dhikr-meaning{margin:4px 0 0;color:var(--dim);font-size:var(--fs-sm);line-height:1.55}
-.dedication .dua-meaning{color:var(--dim);font-size:var(--fs-sm);line-height:1.6}
-.dedication-names span[lang="ar"],.daily-dhikr [lang="ar"]{font-family:var(--f-naskh)}
+.daily-dhikr [lang="ar"]{font-family:var(--f-naskh)}
 """
 
 

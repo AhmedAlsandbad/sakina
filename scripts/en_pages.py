@@ -709,6 +709,11 @@ CHEV_DOWN = ('<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentC
              'stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="m6 9 6 6 6-6"/></svg>')
 
 
+DC_LAMPS = '<svg class="dc-art" viewBox="0 0 200 184" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><circle class="d1" cx="72" cy="92" r="64"/><path class="d2" d="M0 142C50 126 120 130 210 142S480 160 1400 144V186H0Z"/><path class="dr" d="M80 140C70 146 98 150 80 156S36 162 0 163V172C40 172 100 166 108 158S90 146 98 140Z"/><path class="dr2" d="M58 161C72 159 82 158 92 155M20 166C34 165 44 164 54 163"/><g transform="translate(-12 -12) scale(1.16)"><path class="dt" d="M66 150V116C66 108 59 101 51 97L54 93C61 97 66 102 68 108C70 99 76 92 85 88L87 92C78 97 73 105 73 115V150Z"/><circle class="dk" cx="70" cy="66" r="30"/><circle class="dk" cx="45" cy="80" r="21"/><circle class="dk" cx="95" cy="80" r="21"/><circle class="dk2" cx="62" cy="58" r="15"/><circle class="dk2" cx="88" cy="70" r="10"/><circle class="dk2" cx="42" cy="76" r="9"/><circle class="dm" cx="54" cy="70" r="3"/><circle class="dm" cx="80" cy="56" r="3"/><circle class="dm" cx="98" cy="86" r="3"/><circle class="dm" cx="40" cy="90" r="3"/><circle class="dm" cx="70" cy="84" r="3"/></g><path class="dl" d="M118 156H140M152 153H186"/><path class="dg0" d="M0 170C60 160 140 162 210 170S520 182 1400 172V186H0Z"/></svg>'  # Jan 2 (his words): a drawn card for the departed: a tree that keeps giving and water that keeps running, no lanterns
+DC_BOOK = '<svg class="dc-art" viewBox="0 0 200 184" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><circle class="d1" cx="96" cy="92" r="66"/><path class="d2" d="M0 138C50 122 120 124 210 138S480 158 1400 140V186H0Z"/><path class="dl dc-ray" d="M96 62V40M70 66L58 47M122 66L134 47M48 78L31 65M144 78L161 65"/><path class="dt" d="M64 168L116 122H128L76 168ZM128 168L76 122H64L116 168Z"/><path class="dd" d="M96 128C82 114 58 110 34 114V120C58 116 82 120 96 134C110 120 134 116 158 120V114C134 110 110 114 96 128Z"/><path class="dw" d="M96 126C82 112 58 108 36 112V86C58 82 82 86 96 100C110 86 134 82 156 86V112C134 108 110 112 96 126Z"/><path class="ds" d="M96 100V126M46 92C60 90 74 93 86 99M46 99C60 97 74 100 86 106M46 106C60 104 74 107 86 113M146 92C132 90 118 93 106 99M146 99C132 97 118 100 106 106M146 106C132 104 118 107 106 113"/><g class="dc-up"><circle class="df" cx="78" cy="74" r="1.8"/><circle class="df" cx="112" cy="68" r="1.5"/><circle class="df" cx="98" cy="54" r="1.3"/></g><path class="dg0" d="M0 164C60 152 140 154 210 164S520 178 1400 166V186H0Z"/></svg>'
+DC_DUSK = '<svg class="dc-art" viewBox="0 0 200 120" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><circle class="d1" cx="104" cy="52" r="44"/><path class="d2" d="M0 98C40 86 100 84 200 94S440 112 1400 98V122H0Z"/><path class="d3" d="M66 106V74H71C71 54 86 47 95 34C104 47 119 54 119 74H124V106ZM36 106V38H33V33H36V22L41 12L46 22V33H49V38H46V106Z"/><path class="df" d="M88 106V88C88 82 95 79 95 74C95 79 102 82 102 88V106Z"/><path class="dl" d="M95 34V26M41 12V6"/><path class="dl dc-wave" d="M136 34q5-5 9 0q4-5 9 0M154 48q3-3 6 0q3-3 6 0"/><path class="dg0" d="M0 108C60 100 140 102 210 108S520 118 1400 110V122H0Z"/></svg>'
+
+
 def home_extras() -> str:
     """The Arabic home's ongoing-charity dedication and dhikr break, in English."""
     names = "".join(f'<li><small>{esc(t)}</small><span lang="ar">{esc(n)}</span></li>' for t, n in DEDICATION_NAMES)
@@ -717,23 +722,22 @@ def home_extras() -> str:
     star = ('<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2.5l2.2 4.4 4.6-1.6-1.6 4.6 '
             '4.3 2.1-4.3 2.1 1.6 4.6-4.6-1.6L12 21.5l-2.2-4.4-4.6 1.6 1.6-4.6-4.3-2.1 4.3-2.1-1.6-4.6 4.6 1.6z"/></svg>')
     return (
-        '<section class="sadaqa dedication" aria-labelledby="sadaqaTitle"><div class="dedication-frame">'
-        '<p class="dedication-eyebrow"><span aria-hidden="true"></span>This website is<span aria-hidden="true"></span></p>'
-        '<h2 id="sadaqaTitle">A sadaqah jariyah</h2><p class="dedication-sub">An ongoing charity for the souls of our loved ones</p>'
-        f'<div class="dedication-divider" aria-hidden="true"></div><ul class="dedication-names">{names}</ul>'
-        '<p class="dedication-prayer">O Allah, forgive them and all Muslims who have passed away, have mercy on them, '
+        f'<section class="dc dc-sadaqa" aria-labelledby="sadaqaTitle"><div class="dc-head">{DC_LAMPS}'
+        '<p class="dc-k">This website is</p><h2 class="dc-t" id="sadaqaTitle">A sadaqah jariyah</h2></div>'
+        f'<div class="dc-body"><p class="dc-sub">An ongoing charity for the souls of our loved ones</p><ul class="dc-names">{names}</ul>'
+        '<p class="dc-prayer">O Allah, forgive them and all Muslims who have passed away, have mercy on them, '
         'and make the Quran a light for them.</p>'
-        f'<details class="dedication-details"><summary>Make dua for them {CHEV_DOWN}</summary>'
+        f'<div class="dc-acts"><details class="dc-dua"><summary class="dc-btn dc-main">Make dua for them {CHEV_DOWN}</summary>'
         '<p class="dua" lang="ar" dir="rtl">اللَّهُمَّ اغْفِرْ لَهُمْ وَلِمَوْتَى الْمُسْلِمِينَ وَارْحَمْهُمْ، وَعَافِهِمْ وَاعْفُ عَنْهُمْ، '
         'وَأَكْرِمْ نُزُلَهُمْ، وَوَسِّعْ مُدْخَلَهُمْ، وَاجْعَلْ كُلَّ آيَةٍ تُسْمَعُ هُنَا فِي مِيزَانِ حَسَنَاتِهِمْ</p>'
         '<p class="dua-meaning">O Allah, forgive them and all Muslims who have passed away, have mercy on them, grant them '
         'wellbeing and pardon them, make their resting place honourable and their graves spacious, and count every '
         'verse heard here among their good deeds.</p>'
-        '<a class="chip primary" href="/en/surahs/al-fatiha/">Listen to Al-Fatiha</a> '
-        '<button class="chip" type="button" data-share-sadaqa>Share Sakina as sadaqah for them</button>'
-        '<p class="dedication-share-note">Each time someone hears a verse because you shared it, you and our loved ones '
-        'share in its reward, God willing.</p></details></div></section>\n'
-        '<section class="friday-card" aria-labelledby="fridayTitle"><div class="friday-head"><div>'
+        '<div class="dc-acts"><a class="dc-btn" href="/en/surahs/al-fatiha/">Listen to Al-Fatiha</a>'
+        '<button class="dc-btn" type="button" data-share-sadaqa>Share Sakina as sadaqah for them</button></div>'
+        '<p class="dc-src">Each time someone hears a verse because you shared it, you and our loved ones '
+        'share in its reward, God willing.</p></details></div></div></section>\n'
+        '<section class="friday-card" aria-labelledby="fridayTitle"><div class="friday-head">' + DC_DUSK + '<div>'
         '<span class="friday-label" id="fridayLabel">Remembrance and calm</span><h2 id="fridayTitle">A dhikr break</h2>'
         f'<p id="fridayHint">Moments to remember Allah</p></div><span class="friday-mark" aria-hidden="true">{star}</span></div>'
         '<div class="daily-dhikr"><div class="dhikr-text"><p id="dailyDhikr" lang="ar" dir="rtl">أستغفر الله وأتوب إليه</p>'
@@ -871,13 +875,13 @@ def hub_blocks(ctx: Ctx) -> str:
         '<section class="hub-block" aria-labelledby="hubRecTitle"><div class="hub-head"><h2 id="hubRecTitle">'
         'Featured reciters</h2><a href="/en/reciters/">All reciters <span aria-hidden="true">›</span></a></div>'
         f'<div class="hub-rail" role="list">{rail}</div></section>\n'
-        '<section class="hub-block ayah-day" id="ayahDay" aria-labelledby="ayahDayTitle"><div class="hub-head">'
-        '<h2 id="ayahDayTitle">Ayah of the day</h2><span class="hub-head-note" id="ayahDayRef"></span></div>'
-        '<div class="ayah-day-card"><p class="ayah-day-text" id="ayahDayText" lang="ar" dir="rtl">&#8203;</p>'
-        '<p class="ayah-day-tafsir" id="ayahDayTafsir"></p><div class="ayah-day-acts">'
-        '<button type="button" class="chip primary" id="ayahDayPlay" disabled>Listen to the ayah</button><button type="button" class="chip" id="ayahDayImg" disabled>Share as image</button>'
-        '<a class="chip" id="ayahDayRead" href="/en/surahs/">Read the surah</a></div>'
-        '<p class="ayah-day-src">Translation: Pickthall · Text: Madinah Mushaf (Tanzil)</p></div></section>\n'
+        '<section class="dc dc-ayah" id="ayahDay" aria-labelledby="ayahDayTitle"><div class="dc-head">' + DC_BOOK +
+        '<h2 class="dc-k" id="ayahDayTitle">Ayah of the day</h2><p class="dc-t" id="ayahDayRef"></p></div>'
+        '<div class="dc-body"><p class="dc-verse" id="ayahDayText" lang="ar" dir="rtl">&#8203;</p>'
+        '<p class="dc-tafsir" id="ayahDayTafsir"></p><div class="dc-acts">'
+        '<button type="button" class="dc-btn dc-main" id="ayahDayPlay" disabled>Listen to the ayah</button><button type="button" class="dc-btn" id="ayahDayImg" disabled>Share as image</button>'
+        '<a class="dc-btn" id="ayahDayRead" href="/en/surahs/">Read the surah</a></div>'
+        '<p class="dc-src">Translation: Pickthall · Text: Madinah Mushaf (Tanzil)</p></div></section>\n'
         '<section class="hub-block" id="hubClips" aria-labelledby="hubClipsTitle"><div class="hub-head">'
         '<h2 id="hubClipsTitle">Short clips</h2><div class="chips hub-clip-voices" role="group" '
         'aria-label="Choose the reciter for the clips" id="clipVoices"></div></div>'

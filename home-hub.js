@@ -576,13 +576,15 @@
     /* 103/225: the day follows the prayer city's clock, like the rest of the home; the ayah is read once when the page opens, so a card opened before midnight keeps its ayah. */
     var day = (function () { var tz = null; try { tz = JSON.parse(localStorage.getItem("sakina:cityTz") || "null"); } catch (e) {} try { var p = new Intl.DateTimeFormat("en-CA", { timeZone: tz || undefined, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()).split("-"); var d = Math.floor(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5); if (d > 0) return d; } catch (e) {} return Math.floor((Date.now() - new Date().getTimezoneOffset() * 60e3) / 864e5); })();
     var ref = AYAT[day % AYAT.length], s = ref[0], a = ref[1], name = NAMES[s - 1];
-    $("#ayahDayRef").textContent = "سورة " + name + " · الآية " + ard(a);
+    $("#ayahDayRef").innerHTML = "<b><span class=\"sr-only\">سورة </span>" + name + "</b> <small>الآية " + ard(a) + "</small>";
     var read = $("#ayahDayRead"); read.href = "/surahs/" + SLUGS[s - 1] + "/#ayah-" + a;
     getJSON("/quran-text/" + pad(s) + ".json", "qt" + s, 720).then(function (d) {
       var t = d.ayahs[a - 1] || "";
       if (a === 1 && s !== 1) t = t.replace(/^بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\s*/, "");
       $("#ayahDayText").textContent = t + " ﴿" + ard(a) + "﴾";
       $("#ayahDayPlay").disabled = false;
+      /* the verse lights up line by line the first time it is seen */
+      var tx = $("#ayahDayText"); if ("IntersectionObserver" in window) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { tx.classList.add("lit"); o.disconnect(); } }, { threshold: .3 }).observe(tx);
     }).catch(function () { $("#ayahDayText").textContent = "تعذّر تحميل الآية الآن."; });
     getJSON("https://api.alquran.cloud/v1/ayah/" + s + ":" + a + "/ar.muyassar", "tf" + s + ":" + a, 720).then(function (d) {
       var t = d && d.data && d.data.text; if (!t) return;
@@ -612,12 +614,12 @@
      wird only in Ramadan. */
   (function () {
     var card = $("#ayahDay"), hp = document.getElementById("hubPrayers"); if (!card || !hp) return;
-    var head = $("#ayahDayTitle"), acts = card.querySelector(".ayah-day-acts"), play = $("#ayahDayPlay");
+    var head = $("#ayahDayTitle"), acts = card.querySelector(".dc-acts"), play = $("#ayahDayPlay");
     if (!head || !acts || !play) return;
-    var go = document.createElement("a"); go.className = "chip primary ayah-mode-go"; go.hidden = true; acts.insertBefore(go, acts.firstChild);
+    var go = document.createElement("a"); go.className = "dc-btn dc-main"; go.hidden = true; acts.insertBefore(go, acts.firstChild);
     /* Dec 26: the card keeps «آية اليوم» as its title in every state, so the ayah never reads as one of the adhkar;
        the time of day is a small line that belongs to the main button. */
-    var note = document.createElement("p"); note.className = "ayah-mode-note"; note.hidden = true; acts.insertBefore(note, go);
+    var note = document.createElement("p"); note.className = "dc-note"; note.hidden = true; acts.insertBefore(note, go);
     var MODES = {
       morning: ["حان وقت أذكار الصباح", "أذكار الصباح", "/?period=morning#adhkar"],
       evening: ["حان وقت أذكار المساء", "أذكار المساء", "/?period=evening#adhkar"],
@@ -645,8 +647,8 @@
       head.textContent = "آية اليوم";
       note.textContent = md ? md[0] : ""; note.hidden = !md;
       card.dataset.mode = m || "ayah";
-      if (md) { go.textContent = md[1]; go.href = md[2]; go.hidden = false; play.classList.remove("primary"); }
-      else { go.hidden = true; play.classList.add("primary"); }
+      if (md) { go.textContent = md[1]; go.href = md[2]; go.hidden = false; play.classList.remove("dc-main"); }
+      else { go.hidden = true; play.classList.add("dc-main"); }
     }
     paint();
     new MutationObserver(paint).observe(hp, { subtree: true, attributes: true, attributeFilter: ["data-t", "data-now"] });

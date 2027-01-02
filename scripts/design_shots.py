@@ -37,9 +37,9 @@ PM = r"""() => {
   return out; }"""
 AM = r"""() => {
   const q = s => document.querySelector(s), R = e => { if (!e || e.hidden) return null; const r = e.getBoundingClientRect(); return r.width ? {t: Math.round(r.top), b: Math.round(r.bottom), l: Math.round(r.left), r: Math.round(r.right), w: Math.round(r.width)} : null; };
-  const card = q('#ayahDay'), acts = [...document.querySelectorAll('#ayahDay .ayah-day-acts > *')].filter(e => !e.hidden).map(e => ({ id: e.id || e.className, txt: e.textContent.trim(), box: R(e), fits: e.scrollWidth <= e.clientWidth + 1, primary: e.classList.contains('primary') }));
+  const card = q('#ayahDay'), acts = [...document.querySelectorAll('#ayahDay .dc-acts > *')].filter(e => !e.hidden).map(e => ({ id: e.id || e.className, txt: e.textContent.trim(), box: R(e), fits: e.scrollWidth <= e.clientWidth + 1, primary: e.classList.contains('primary') }));
   const cs = card && getComputedStyle(card);
-  return { note: (q('.ayah-mode-note') && !q('.ayah-mode-note').hidden) ? q('.ayah-mode-note').textContent : null, card: R(card), head: R(q('#ayahDay .hub-head')), title: q('#ayahDayTitle') && q('#ayahDayTitle').textContent, ref: q('#ayahDayRef') && q('#ayahDayRef').textContent, text: R(q('#ayahDayText')), acts, bg: cs && cs.backgroundColor, border: cs && cs.borderTopColor, mode: card && card.dataset.mode, vw: innerWidth, overflowX: document.documentElement.scrollWidth > innerWidth }; }"""
+  return { note: (q('.ayah-mode-note') && !q('.ayah-mode-note').hidden) ? q('.ayah-mode-note').textContent : null, card: R(card), head: R(q('#ayahDay .dc-head')), title: q('#ayahDayTitle') && q('#ayahDayTitle').textContent, ref: q('#ayahDayRef') && q('#ayahDayRef').textContent, text: R(q('#ayahDayText')), acts, bg: cs && cs.backgroundColor, border: cs && cs.borderTopColor, mode: card && card.dataset.mode, vw: innerWidth, overflowX: document.documentElement.scrollWidth > innerWidth }; }"""
 TIMES = {"night": "2026-12-27T03:00:00+04:00", "fajr": "2026-12-27T05:35:00+04:00", "rise": "2026-12-27T07:20:00+04:00", "morn": "2026-12-27T09:30:00+04:00",
   "noon": "2026-12-27T13:00:00+04:00", "asr": "2026-12-27T16:00:00+04:00", "gold": "2026-12-27T17:25:00+04:00", "magh": "2026-12-27T17:50:00+04:00",
   "dusk": "2026-12-27T18:20:00+04:00", "late": "2026-12-27T22:30:00+04:00"}

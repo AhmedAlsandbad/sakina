@@ -132,7 +132,7 @@
   function loadCard() {
     if (window.sakinaVerseCard) return Promise.resolve(window.sakinaVerseCard);
     return cardP || (cardP = new Promise(function (res, rej) {
-      var t = document.createElement("script"); t.src = "/verse-card.js?v=e2d351ef"; t.async = true;
+      var t = document.createElement("script"); t.src = "/verse-card.js?v=9b8c2861"; t.async = true;
       t.onload = function () { window.sakinaVerseCard ? res(window.sakinaVerseCard) : rej(new Error("card")); };
       t.onerror = function () { cardP = null; rej(new Error("card")); };
       document.head.appendChild(t);
@@ -421,7 +421,7 @@
     if (document.querySelector('link[data-sakina-quran-font]')) return;
     var l = document.createElement("link");
     l.rel = "stylesheet";
-    l.href = "/fonts.css?v=28ff4455";
+    l.href = "/fonts.css?v=e0ce6b97";
     l.dataset.sakinaQuranFont = "1";
     document.head.appendChild(l);
   }
