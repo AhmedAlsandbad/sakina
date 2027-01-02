@@ -1,0 +1,52 @@
+{
+ "mini-light": {
+  "off": false,
+  "r": {
+   "x": 12,
+   "y": 674,
+   "width": 64,
+   "height": 62,
+   "top": 674,
+   "right": 76,
+   "bottom": 736,
+   "left": 12
+  }
+ },
+ "mini-top-light": "tvm",
+ "search-light": "",
+ "errors-light": [
+  "mountInto is not defined",
+  "mountInto is not defined",
+  "mountInto is not defined",
+  "mountInto is not defined",
+  "mountInto is not defined",
+  "mountInto is not defined",
+  "mountInto is not defined",
+  "mountInto is not defined"
+ ],
+ "mini-dark": {
+  "off": false,
+  "r": {
+   "x": 12,
+   "y": 674,
+   "width": 64,
+   "height": 62,
+   "top": 674,
+   "right": 76,
+   "bottom": 736,
+   "left": 12
+  }
+ },
+ "mini-top-dark": "tvm",
+ "search-dark": "",
+ "errors-dark": [
+  "mountInto is not defined",
+  "mountInto is not defined",
+  "mountInto is not defined",
+  "mountInto is not defined",
+  "mountInto is not defined",
+  "mountInto is not defined",
+  "mountInto is not defined",
+  "mountInto is not defined"
+ ]
+}
