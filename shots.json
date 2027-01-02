@@ -1,0 +1,140 @@
+{
+ "surah-light": {
+  ".basmala": [
+   3.97,
+   "rgb(154, 116, 40)",
+   "251,246,234"
+  ],
+  ".hizb": null
+ },
+ "ram-light": {
+  "#rmImsak .rm-imk-seg button[aria-pressed=false]": [
+   2.96,
+   "rgb(95, 88, 73)",
+   "0.953961,0.926353,0.862196"
+  ],
+  "#rmImsak .rm-imk-seg button[aria-pressed=true]": [
+   11.86,
+   "rgb(30, 43, 37)",
+   "241,230,204"
+  ],
+  "#rmImsak .rm-dd": [
+   6.53,
+   "rgb(95, 88, 73)",
+   "251,246,233"
+  ],
+  "#rmImsak tr.fri .rm-dd": [
+   6.34,
+   "rgb(122, 83, 14)",
+   "251,246,233"
+  ],
+  "#rmImsak .rm-imk-range": [
+   6.53,
+   "rgb(95, 88, 73)",
+   "251,246,233"
+  ],
+  "#rmImsak .rm-imk-legend": [
+   6.53,
+   "rgb(95, 88, 73)",
+   "251,246,233"
+  ],
+  "#rmImsak .rm-imk-today": [
+   13.63,
+   "rgb(30, 43, 37)",
+   "251,246,233"
+  ],
+  "#rmImsak .rm-imk-t td": [
+   13.63,
+   "rgb(30, 43, 37)",
+   "251,246,233"
+  ],
+  "#rmImsak .rm-imk-t thead th small": [
+   2.96,
+   "rgb(95, 88, 73)",
+   "0.984314,0.964706,0.913725,0.92"
+  ]
+ },
+ "mushaf-light": {
+  "#mrLoading": [
+   2.44,
+   "rgb(92, 74, 30)",
+   "0.972549,0.94902,0.87451,0.55"
+  ],
+  "#mrPageNo": [
+   7.21,
+   "rgb(29, 90, 69)",
+   "248,242,223"
+  ]
+ },
+ "ram-seg-shot-light": {},
+ "errors-light": [],
+ "surah-dark": {
+  ".basmala": [
+   6.44,
+   "rgb(185, 154, 96)",
+   "28,27,24"
+  ],
+  ".hizb": null
+ },
+ "ram-dark": {
+  "#rmImsak .rm-imk-seg button[aria-pressed=false]": [
+   9.72,
+   "rgb(166, 180, 170)",
+   "0.104078,0.164,0.12651"
+  ],
+  "#rmImsak .rm-imk-seg button[aria-pressed=true]": [
+   11.89,
+   "rgb(242, 235, 217)",
+   "20,48,42"
+  ],
+  "#rmImsak .rm-dd": [
+   7.77,
+   "rgb(166, 180, 170)",
+   "14,33,28"
+  ],
+  "#rmImsak tr.fri .rm-dd": [
+   8.66,
+   "rgb(223, 180, 99)",
+   "14,33,28"
+  ],
+  "#rmImsak .rm-imk-range": [
+   7.77,
+   "rgb(166, 180, 170)",
+   "14,33,28"
+  ],
+  "#rmImsak .rm-imk-legend": [
+   7.77,
+   "rgb(166, 180, 170)",
+   "14,33,28"
+  ],
+  "#rmImsak .rm-imk-today": [
+   14.09,
+   "rgb(242, 235, 217)",
+   "14,33,28"
+  ],
+  "#rmImsak .rm-imk-t td": [
+   14.09,
+   "rgb(242, 235, 217)",
+   "14,33,28"
+  ],
+  "#rmImsak .rm-imk-t thead th small": [
+   9.72,
+   "rgb(166, 180, 170)",
+   "0.054902,0.129412,0.109804,0.92"
+  ]
+ },
+ "mushaf-dark": {
+  "#mrLoading": [
+   2.44,
+   "rgb(92, 74, 30)",
+   "0.972549,0.94902,0.87451,0.55"
+  ],
+  "#mrPageNo": [
+   7.21,
+   "rgb(29, 90, 69)",
+   "248,242,223"
+  ]
+ },
+ "ram-seg-shot-dark": {},
+ "errors-dark": []
+}
