@@ -1473,24 +1473,30 @@
         if (e.key === "Enter") { var f = res.querySelector("a,button"); if (f) f.click(); }
       });
       $(".hs-x", panel).onclick = close;
-      res.addEventListener("click", function (e) {
+      res.addEventListener("click", function (e) { pick(e, input.value.trim(), "home"); });
+    }
+    /* Jan 2 (the TV helper): the same results and the same taps also work inside the TV's screen (mountInto) */
+    function pick(e, qv, area, done) {
         var b = e.target.closest("[data-h]"); if (!b) return;
-        var k = b.dataset.h; track("search_result_click", { area: "home", kind: k });
+        var k = b.dataset.h; track("search_result_click", { area: area, kind: k });
+        if (done) done(k);
         if (k === "page" || k === "ref" || k === "read" || k === "ayah") return; /* plain links; /mushaf/ links open the overlay */
         e.preventDefault();
         if (k === "listen") app.playSurah(+b.dataset.s);
-        else if (k === "group") { var g = Search.groups[Search.normName(input.value.trim())]; if (g) Search.playGroup(g); }
+        else if (k === "group") { var g = Search.groups[Search.normName(qv)]; if (g) Search.playGroup(g); }
         else if (k === "ayahListen") listenAyah(+b.dataset.s, +b.dataset.a);
         else if (k === "rec" && app.openReciter) app.openReciter(+b.dataset.id);
         else if (k === "st") { var st = document.querySelector('#stations .st[data-st="' + b.dataset.st + '"]'); if (st) st.click(); }
-        else if (k === "allAyat") { var qq = input.value.trim(); location.hash = "#quran";
+        else if (k === "allAyat") { var qq = qv; location.hash = "#quran";
           var tries = 0; (function fill() { var i = $("#ayahQ"); if (i && $("#v-quran") && !$("#v-quran").hidden) { i.value = qq; i.dispatchEvent(new Event("input", { bubbles: true })); return; } if (++tries < 40) setTimeout(fill, 100); })(); }
-      });
     }
     function group(h, rows) { return rows ? '<div class="group-h">' + h + "</div>" + rows : ""; }
     function paint() {
       var q = input.value.trim(), key = q + (data ? "|d" : ""); if (key === q0 && res.innerHTML) return; q0 = key;
       if (!q) { res.innerHTML = ""; return; }
+      res.innerHTML = results(q, "home");
+    }
+    function results(q, area) {
       var nn = Search.normName, nq = nn(q), names = (app.suwar && app.suwar()) || {}, o = "";
       var ref = parseRef(q, Search.alias, data);
       if (ref) o += group("انتقل إلى", '<a class="hs-row hs-ref" data-h="ref" href="/mushaf/?' + esc(ref.q) + '"><b>' + esc(ref.label) + '</b><small>افتحها في المصحف</small></a>');
@@ -1537,14 +1543,24 @@
       o += group("في آيات القرآن", ay);
       /* Dec 30 (his iPhone, a reciter not on the site yet): words that read like a name get the reciters list, a number the 2:255 hint */
       var looksName = !/[0-9٠-٩:]/.test(q) && q.replace(/\s+/g, "").length > 2;
-      res.innerHTML = o || '<p class="hs-none">مفيش نتايج لـ«' + esc(q) + '».' + (looksName
+      var html0 = o || '<p class="hs-none">مفيش نتايج لـ«' + esc(q) + '».' + (looksName
         ? ' لو بتدوّر على قارئ:</p><a class="hs-row hs-ref" data-h="page" href="/reciters/?q=' + encodeURIComponent(q.slice(0, 60)) + '"><b>دوّر على «' + esc(q) + '» في كل القرّاء</b><small>قائمة القرّاء</small></a>'
         : ' جرّب كلمة أقصر، أو رقم سورة وآية زي ٢:٢٥٥.</p>');
-      track("search_quality", { area: "home", query_length: q.length, has_results: !!o });
+      track("search_quality", { area: area, query_length: q.length, has_results: !!o });
+      return html0;
     }
-    return { open: open };
+    function mountInto(inp, out, done) {
+      Search.loadSite(); quran().then(function (d) { data = d; if (inp.value.trim()) out.innerHTML = results(inp.value.trim(), "tv"); }).catch(function () {});
+      var t = 0;
+      inp.addEventListener("input", function () { clearTimeout(t); t = setTimeout(function () { var q = inp.value.trim(); out.innerHTML = q ? results(q, "tv") : ""; if (done && done.painted) done.painted(q); }, 160); });
+      inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); var f = out.querySelector("a,button"); if (f) f.click(); } });
+      out.addEventListener("click", function (e) { pick(e, inp.value.trim(), "tv", done); });
+      return { paint: function () { var q = inp.value.trim(); out.innerHTML = q ? results(q, "tv") : ""; } };
+    }
+    return { open: open, mountInto: mountInto };
   })();
   tools.homeSearch = HomeSearch.open;
+  tools.searchInto = HomeSearch.mountInto;
 
   function mountAll() { Search.mount(); Khatma.mount(); Memo.mountSheet(); Offline.mount(); Tasbih.mount(); Qibla.mount(); }
   /* home shortcut «القبلة»: open the prayer tab and bring the qibla card into view */
