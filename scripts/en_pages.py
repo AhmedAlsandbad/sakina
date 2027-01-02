@@ -87,6 +87,7 @@ def en_footer(shell: dict) -> str:
              ("/en/radio/", "Live Quran radio"), ("/en/radio/cairo/", "Holy Quran Radio Cairo"),
              ("/en/radio/sharjah/", "Sharjah Holy Quran Radio"), ("/en/radio/riyadh/", "Saudi Holy Quran Radio"),
              ("/en/ruqyah/", "Ruqyah"), ("/en/adhkar/", "Daily adhkar"),
+             ("/en/hisn-al-muslim/", "Hisn al-Muslim"), ("/en/hadith/", "Hadith on remembrance and dua"), ("/en/khatma/", "Quran khatma planner"),
              ("/en/tasbih/", "Digital tasbih counter"), ("/en/prayer-times/", "Prayer times"),
              ("/en/about/", "About Sakina")]
     links += [("/en/mushaf/", "Madinah Mushaf"), ("/en/privacy/", "Privacy policy"), ("/en/contact/", "Contact us"),

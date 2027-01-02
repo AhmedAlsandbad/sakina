@@ -244,3 +244,7 @@ html[data-motion="reduce"] *{animation-duration:.01ms!important;transition-durat
    tall phones do not open with a large empty band at the top. */
 body.mr-immersive .mr .mr-frame{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 body.mr-immersive .mr-stage img{object-position:50% 32%}
+
+/* Jan 2 (final review): «من ٦٠٤» beside the page medallion, quiet, so the reader knows where this page sits */
+html body .mr .mr-of{margin-inline-start:6px;font:600 .8125rem/1 var(--f-body,inherit);color:#5c4a1e;white-space:nowrap}
+html body .mr.mr-night .mr-of{color:#2a2010}

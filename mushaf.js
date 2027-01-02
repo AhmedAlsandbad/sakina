@@ -178,6 +178,8 @@
     $("#mrSurah").textContent = T("سورة ", "Surah ") + r[6].map(surahName).join(" · ");
     $("#mrJuz").textContent = T("الجزء ", "Juz ") + ar(r[4]) + T(" · الحزب ", " · Hizb ") + ar(r[5]);
     $("#mrPageNo").textContent = ar(cur);
+    /* Jan 2 (final review): the reader sees where this page sits in the whole mushaf, «صفحة ٥ من ٦٠٤» */
+    $("#mrPageNo").setAttribute("aria-label", T("صفحة ", "Page ") + ar(cur) + T(" من ٦٠٤", " of 604"));
     var dash = EN ? "–" : " – ";
     $("#mrRange").textContent = surahName(r[0]) + " " + ar(r[1]) + dash +
       (r[2] === r[0] ? ar(r[3]) : surahName(r[2]) + " " + ar(r[3]));
