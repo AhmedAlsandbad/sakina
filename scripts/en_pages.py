@@ -1853,6 +1853,8 @@ def search_index(data: dict, registries: dict, pages: list[dict]) -> str:
         slug = r["slug"]
         if f"en/reciters/{slug}" in have:
             out.append({"k": "r", "t": ctx.rname(slug), "a": (r["name"] + " " + r.get("aliases", "")).strip(), "u": f"/en/reciters/{slug}/"})
+    for r in json.loads((DATA / "player-recitation-names.json").read_text()):
+        out.append({"k":"r", "t":r["en"], "a":r["ar"], "u":"/en/reciters/"+r["slug"]+"/"})
     skip = re.compile(r"^en/(surahs|reciters)/|^en/(privacy|terms|sitemap|contact|editorial-policy|sources)$|^en$")
     for p in pages:
         if skip.search(p["path"]):
