@@ -1,0 +1,26 @@
+{
+ "dead": [],
+ "errors": [
+  {
+   "page": "/#radio",
+   "type": "click",
+   "button": "fatihaBtn",
+   "text": "timeout: element is not visible"
+  },
+  {
+   "page": "/#radio",
+   "type": "click",
+   "button": "chip",
+   "text": "timeout: element is not visible"
+  },
+  {
+   "page": "/#radio",
+   "type": "pageerror",
+   "text": "Failed to execute 'writeText' on 'Clipboard': Write permission denied."
+  }
+ ],
+ "failed_requests": [],
+ "pages": {
+  "/#radio": 19
+ }
+}

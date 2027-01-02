@@ -1,0 +1,15 @@
+{
+ "dead": [],
+ "errors": [
+  {
+   "page": "/#adhkar",
+   "type": "click",
+   "button": "SUMMARY",
+   "text": "covered by nav.tabs-bottom.has-ind > a > svg > path"
+  }
+ ],
+ "failed_requests": [],
+ "pages": {
+  "/#adhkar": 21
+ }
+}

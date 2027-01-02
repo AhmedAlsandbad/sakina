@@ -1,0 +1,239 @@
+[
+ {
+  "page": "/#radio",
+  "secs": 163,
+  "rc": 0,
+  "buttons": {
+   "/#radio": 19
+  },
+  "errors": [
+   {
+    "page": "/#radio",
+    "type": "click",
+    "button": "fatihaBtn",
+    "text": "timeout: element is not visible"
+   },
+   {
+    "page": "/#radio",
+    "type": "click",
+    "button": "chip",
+    "text": "timeout: element is not visible"
+   },
+   {
+    "page": "/#radio",
+    "type": "pageerror",
+    "text": "Failed to execute 'writeText' on 'Clipboard': Write permission denied."
+   }
+  ],
+  "dead": 0
+ },
+ {
+  "page": "/#quran",
+  "secs": 300,
+  "rc": "timeout",
+  "buttons": null,
+  "errors": [],
+  "dead": 0
+ },
+ {
+  "page": "/#adhkar",
+  "secs": 150,
+  "rc": 0,
+  "buttons": {
+   "/#adhkar": 21
+  },
+  "errors": [
+   {
+    "page": "/#adhkar",
+    "type": "click",
+    "button": "SUMMARY",
+    "text": "covered by nav.tabs-bottom.has-ind > a > svg > path"
+   }
+  ],
+  "dead": 0
+ },
+ {
+  "page": "/#ruqyah",
+  "secs": 60,
+  "rc": 0,
+  "buttons": {
+   "/#ruqyah": 12
+  },
+  "errors": [],
+  "dead": 0
+ },
+ {
+  "page": "/#prayer",
+  "secs": 57,
+  "rc": 0,
+  "buttons": {
+   "/#prayer": 12
+  },
+  "errors": [],
+  "dead": 0
+ },
+ {
+  "page": "/en/#radio",
+  "secs": 141,
+  "rc": 0,
+  "buttons": {
+   "/en/#radio": 21
+  },
+  "errors": [
+   {
+    "page": "/en/#radio",
+    "type": "click",
+    "button": "chip",
+    "text": "timeout: element is not visible"
+   }
+  ],
+  "dead": 0
+ },
+ {
+  "page": "/en/#quran",
+  "secs": 127,
+  "rc": 0,
+  "buttons": {
+   "/en/#quran": 21
+  },
+  "errors": [
+   {
+    "page": "/en/#quran",
+    "type": "click",
+    "button": "chip",
+    "text": "timeout: element is not visible"
+   }
+  ],
+  "dead": 0
+ },
+ {
+  "page": "/quran/",
+  "secs": 41,
+  "rc": 0,
+  "buttons": {
+   "/quran/": 9
+  },
+  "errors": [],
+  "dead": 0
+ },
+ {
+  "page": "/mushaf/",
+  "secs": 65,
+  "rc": 0,
+  "buttons": {
+   "/mushaf/": 16
+  },
+  "errors": [],
+  "dead": 0
+ },
+ {
+  "page": "/surahs/al-kahf/",
+  "secs": 65,
+  "rc": 0,
+  "buttons": {
+   "/surahs/al-kahf/": 15
+  },
+  "errors": [],
+  "dead": 0
+ },
+ {
+  "page": "/reciters/abdulbasit-abdulsamad/",
+  "secs": 56,
+  "rc": 0,
+  "buttons": {
+   "/reciters/abdulbasit-abdulsamad/": 14
+  },
+  "errors": [],
+  "dead": 0
+ },
+ {
+  "page": "/adhkar/morning/",
+  "secs": 74,
+  "rc": 0,
+  "buttons": {
+   "/adhkar/morning/": 19
+  },
+  "errors": [],
+  "dead": 0
+ },
+ {
+  "page": "/ramadan/",
+  "secs": 72,
+  "rc": 0,
+  "buttons": {
+   "/ramadan/": 18
+  },
+  "errors": [],
+  "dead": 0
+ },
+ {
+  "page": "/tasbih/",
+  "secs": 75,
+  "rc": 0,
+  "buttons": {
+   "/tasbih/": 20
+  },
+  "errors": [],
+  "dead": 0
+ },
+ {
+  "page": "/prayer-times/",
+  "secs": 33,
+  "rc": 0,
+  "buttons": {
+   "/prayer-times/": 8
+  },
+  "errors": [],
+  "dead": 0
+ },
+ {
+  "page": "/weekly-wird/",
+  "secs": 50,
+  "rc": 0,
+  "buttons": {
+   "/weekly-wird/": 13
+  },
+  "errors": [],
+  "dead": 0
+ },
+ {
+  "page": "/memorization-quiz/",
+  "secs": 46,
+  "rc": 0,
+  "buttons": {
+   "/memorization-quiz/": 12
+  },
+  "errors": [],
+  "dead": 0
+ },
+ {
+  "page": "/progress/",
+  "secs": 45,
+  "rc": 0,
+  "buttons": {
+   "/progress/": 12
+  },
+  "errors": [],
+  "dead": 0
+ },
+ {
+  "page": "/radio/",
+  "secs": 37,
+  "rc": 0,
+  "buttons": {
+   "/radio/": 10
+  },
+  "errors": [],
+  "dead": 0
+ },
+ {
+  "page": "/ruqyah/",
+  "secs": 34,
+  "rc": 0,
+  "buttons": {
+   "/ruqyah/": 9
+  },
+  "errors": [],
+  "dead": 0
+ }
+]
