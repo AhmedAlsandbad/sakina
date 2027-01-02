@@ -4,6 +4,7 @@ from copy import deepcopy
 from html import escape
 import ramadan_render as rm
 import reader_pages
+import sakina_content
 
 SITE = "https://sakinaquran.net"
 
@@ -104,7 +105,7 @@ def apply(ar_pages, en_pages):
              'Dua for pain in the body', 'الدعاء عند الشعور بالألم',
              'A supplication reported in Sahih Muslim. Place your hand where you feel pain and say the two phrases in order.',
              'Say “In the name of Allah” three times. Then seek refuge in Allah and His power from the harm of what you feel and fear seven times.')]
-        body = ''
+        body = sakina_content.hadith_body(english)
         for slug, ref, en_ref, ar_ref, title, ar_title, desc, meaning in entries:
             url = 'https://sunnah.com/' + ref
             citation = f'<a href="{url}">{en_ref if english else ar_ref}</a>'
@@ -113,16 +114,28 @@ def apply(ar_pages, en_pages):
             if english:
                 detail = add('adhkar/'+slug, title, desc, f'<section class="box">{arabic}<h2>Meaning and context</h2><p>{meaning}</p>{citation}</section>', 'adhkar', 'Adhkar')
                 link(detail, '/en/hadith/', 'Hadith on daily remembrance')
+            ar_meaning = ('عن أبي هريرة أن النبي ﷺ أرشد إلى سؤال الله من فضله عند سماع صياح الديكة لأنها رأت ملكًا، والاستعاذة بالله من الشيطان عند سماع نهيق الحمار لأنه رأى شيطانًا. ولم يحدد الحديث عددًا للتكرار.'
+                          if ref.startswith('bukhari') else 'شكا عثمان بن أبي العاص إلى النبي ﷺ ألمًا يجده في جسده، فأرشده إلى وضع يده على موضع الألم، ثم التسمية ثلاث مرات والاستعاذة سبع مرات. وفي الرواية بيان ما يقال وعدد مرات قوله.')
             body += (f'<section class="box"><h2><a href="/{prefix}adhkar/{slug}/">{title if english else ar_title}</a></h2>'
-                     f'<p>{desc if english else escape(source["name_ar"])}</p>{citation}</section>')
+                     f'{arabic}<p>{meaning if english else ar_meaning}</p>{citation}</section>')
         title = 'Hadith on Daily Remembrance and Dua' if english else 'أحاديث صحيحة في الذكر والدعاء'
-        desc = ('Explore two reports from Sahih al-Bukhari and Sahih Muslim with Arabic text, English summaries and links to the original sources.'
-                if english else 'حديثان من صحيح البخاري وصحيح مسلم في الذكر والدعاء، مع رابط النص العربي ورقم كل حديث ومصدره.')
-        extra = ('<section class="box"><h2>How these reports were chosen</h2><p>Each report here is from Sahih al-Bukhari or Sahih Muslim, shown with its number and a link to the original source on Sunnah.com. The Arabic wording comes from the site\'s Hisn al-Muslim registry; the English is a summary of the meaning, not a word-for-word translation. No wording, count or virtue is added beyond what the report itself states.</p><p>Continue with <a href="/en/adhkar/morning/">morning adhkar</a>, <a href="/en/adhkar/evening/">evening adhkar</a> and <a href="/en/ayat-al-sakina/">the verses of sakinah</a>.</p></section>'
+        desc = ('Explore five hadiths on Quran study, remembrance and supplication from Sahih al-Bukhari and Sahih Muslim with explanations and sources.'
+                if english else 'خمسة أحاديث من صحيح البخاري وصحيح مسلم عن السكينة عند تلاوة القرآن وفضل الذكر والتسبيح والدعاء عند الألم، مع شرح كل حديث ورقمه ومصدره.')
+        extra = ('<section class="box"><h2>How these reports were chosen</h2><p>Each report here is from Sahih al-Bukhari or Sahih Muslim, shown with its number and a link to the original source on Sunnah.com. The final two entries include Arabic text from the site\'s Hisn al-Muslim registry; the English is a summary of the meaning, not a word-for-word translation. No wording, count or virtue is added beyond what the report itself states.</p><p>Continue with <a href="/en/adhkar/morning/">morning adhkar</a>, <a href="/en/adhkar/evening/">evening adhkar</a> and <a href="/en/ayat-al-sakina/">the verses of sakinah</a>.</p></section>'
                  if english else
-                 '<section class="box"><h2>منهج اختيار الأحاديث هنا</h2><p>كل حديث في هذه الصفحة من صحيح البخاري أو صحيح مسلم، مذكور برقمه مع رابط مصدره الأصلي على موقع Sunnah.com، ونصه العربي من سجل حصن المسلم في الموقع. لا نضيف لفظًا ولا عددًا ولا فضلًا لم يرد في الحديث نفسه، فما ورد فيه من ذكر أو دعاء يُقال كما ورد.</p><p>أكمل وردك مع <a href="/adhkar/morning/">أذكار الصباح مكتوبة</a> و<a href="/adhkar/evening/">أذكار المساء</a> و<a href="/ayat-al-sakina/">آيات السكينة في القرآن الكريم</a> و<a href="/ramadan/">إمساكية رمضان ومواقيت الإفطار</a>.</p></section>')
+                 '<section class="box"><h2>منهج اختيار الأحاديث هنا</h2><p>كل حديث في هذه الصفحة من صحيح البخاري أو صحيح مسلم، مذكور برقمه مع رابط مصدره الأصلي على موقع Sunnah.com، وأوردنا النص العربي في المدخلين الأخيرين من سجل حصن المسلم في الموقع. لا نضيف لفظًا ولا عددًا ولا فضلًا لم يرد في الحديث نفسه، فما ورد فيه من ذكر أو دعاء يُقال كما ورد.</p><p>أكمل وردك مع <a href="/adhkar/morning/">أذكار الصباح مكتوبة</a> و<a href="/adhkar/evening/">أذكار المساء</a> و<a href="/ayat-al-sakina/">آيات السكينة مكتوبة مع التفسير والصوت</a> و<a href="/ramadan/">إمساكية رمضان ومواقيت الإفطار</a>.</p></section>')
         add('hadith', title, desc, body + extra, 'adhkar', 'Adhkar' if english else 'الأذكار')
         link(lookup['sources'], '/'+prefix+'hadith/', title)
+
+        sakina_content.enrich(lookup['ayat-al-sakina'], english)
+        target = '/' + prefix + 'ayat-al-sakina/'
+        label = 'Ayat al-Sakina with audio and tafsir' if english else 'آيات السكينة مكتوبة مع التفسير والصوت'
+        for slug in ('adhkar', 'ramadan', 'hadith'):
+            page = lookup[slug]
+            if f'href="{target}"' not in page['main_html']:
+                link(page, target, label)
+            else:
+                page['main_html'] = page['main_html'].replace('>آيات السكينة الست في القرآن الكريم</a>', '>'+label+'</a>')
 
         def tr(ar, en):
             return en if english else ar

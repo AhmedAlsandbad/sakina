@@ -1575,47 +1575,26 @@ LASTMOD_STORE = DATA / "lastmod.json"
 ASSET_V_RE = re.compile(r"\?v=[0-9a-f]{6,}")
 
 
-def content_fingerprint(text: str) -> str:
-    """The page's own content only: title, description and <main>, without asset ?v= hashes, so a change
-    to the shared header, footer, scripts or styles does not move every page's lastmod (audit 116)."""
-    import hashlib
-    t = ASSET_V_RE.sub("", text)
-    parts = [m.group(0) for m in re.finditer(r"<title>.*?</title>|<meta name=\"description\"[^>]*>", t, re.S)]
-    m = re.search(r"<main\b.*?</main>", t, re.S)
-    parts.append(m.group(0) if m else t)
-    return hashlib.sha1("\n".join(parts).encode("utf-8")).hexdigest()[:16]
+from content_dates import fingerprint as content_fingerprint
 
 
 def stamp_lastmod(data: dict, en: list, outputs: dict, write: bool) -> None:
-    """Sitemap lastmod follows each page's real content (Dec 24, his audit: 872
-    pages kept an old date after the whole site was rebuilt). A page's
-    fingerprint is its generated HTML without the asset ?v= hashes; when it
-    differs from the stored one, the page's lastmod becomes today (Dubai). An
-    unchanged page keeps its stored date, so a rebuild on a later day with no
-    change, or the --check run in CI, gives the same sitemap."""
-    import datetime, hashlib
-    try:
-        store = json.loads(LASTMOD_STORE.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        store = {}
-    today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=4)).date().isoformat()
+    """Keep dates across rebuilds and fail closed if the history is lost."""
+    import datetime
+    store = json.loads(LASTMOD_STORE.read_text(encoding="utf-8"))
+    if not isinstance(store, dict) or "/" not in store:
+        raise ValueError("Restore lastmod history before rebuilding")
+    today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=4))).date().isoformat()
     new = {}
-    for p in list(data["pages"]) + list(en):
-        text = outputs.get(f"{p['path']}/index.html")
-        if text is None:
-            continue
+    pages = [*data["pages"], *en, {"path": "/", "sitemap": data["home_sitemap"]}]
+    for p in pages:
+        key = p["path"]
+        text = (ROOT / "index.html").read_text(encoding="utf-8") if key == "/" else outputs[key + "/index.html"]
         h = content_fingerprint(text)
-        prev = store.get(p["path"])
-        d = prev["d"] if prev and prev.get("h") == h else today
-        d = max(d, p["sitemap"]["lastmod"])
+        prev = store.get(key)
+        d = prev["d"] if prev and prev["h"] == h else today
         p["sitemap"]["lastmod"] = d
-        new[p["path"]] = {"h": h, "d": d}
-    home = (ROOT / "index.html").read_text(encoding="utf-8")
-    h = hashlib.sha1(ASSET_V_RE.sub("", home).encode("utf-8")).hexdigest()[:16]
-    prev = store.get("/")
-    d = max(prev["d"] if prev and prev.get("h") == h else today, data["home_sitemap"]["lastmod"])
-    data["home_sitemap"]["lastmod"] = d
-    new["/"] = {"h": h, "d": d}
+        new[key] = {"h": h, "d": d}
     if write and new != store:
         LASTMOD_STORE.write_text(json.dumps(new, ensure_ascii=False, indent=0, sort_keys=True) + "\n", encoding="utf-8")
 
@@ -1853,8 +1832,6 @@ def main() -> int:
         errors.append("index.html: language-memory script differs from LANG_JS in generate_pages.py")
     outputs = {f"{p['path']}/index.html": render_page(p, shell, content, twins) for p in data["pages"]}
     outputs.update({f"{p['path']}/index.html": render_page(p, shell, content) for p in en})
-    stamp_lastmod(data, en, outputs, write=not check)
-    outputs["sitemap.xml"] = render_sitemap(data, en)
     outputs["en/search-index.json"] = en_pages.search_index(data, registries, en)
     # Slimming guard: reciter×surah pages must not regrow the generic FAQ,
     # the repeated fadl section, or lose the link to the surah hub.
@@ -1938,6 +1915,8 @@ def main() -> int:
             if profile in outputs and f'/reciters/photos/{photo.name}' not in outputs[profile]:
                 errors.append(f"{profile}: missing available portrait {photo.name}")
 
+    stamp_lastmod(data, en, outputs, write=not check and not errors)
+    outputs["sitemap.xml"] = render_sitemap(data, en)
     changed = []
     for rel, text in sorted(outputs.items()):
         target = ROOT / rel
