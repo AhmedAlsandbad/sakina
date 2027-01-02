@@ -6106,3 +6106,14 @@ html:not([data-theme="dark"]):not(.tahajjud) .surah-page :is(.basmala,.hizb){col
    his and stays as it is; only its words get a soft dark halo so they read over any part of the sky. */
 html .scene .hub-prayers .hp :is(b,span),html .scene #scNextTx{text-shadow:0 1px 2px rgba(8,12,18,.55),0 0 12px rgba(8,12,18,.35)}
 html .scene .hub-prayers .hp b{color:rgba(255,248,236,.9)!important}
+
+/* Jan 2 (his iPhone, «وضوح الكلام في اذاعه القرآن الكريم»): by day the heading sat as deep green ink on the darker band of the
+   meadow (about 2.7). The scene is untouched: the heading turns cream with a soft dark halo (5.8 on that band and still clear
+   where the hill is lighter), and the line under it keeps its dark ink with a light halo, since it stands on the lighter grass. */
+html[data-theme="light"] body #v-radio>#stationsHeading h2{color:#fff6df!important;text-shadow:0 1px 2px rgba(10,22,14,.6),0 0 16px rgba(10,22,14,.45)!important}
+html[data-theme="light"] body #v-radio>#stationsHeading p:not(#stTotal){color:#12281b!important;text-shadow:0 0 2px rgba(255,252,240,.9),0 0 12px rgba(255,252,240,.7)!important}
+
+/* Jan 2 (his iPhone, prayer page): «الوقت المتبقي للأذان» was faint on the sky and «الساعة ٥:٤٨ م» crossed a cloud and the
+   birds. The scene stays as it is: the words sit above it, fuller in colour, with a soft dark halo, in Paper and Night. */
+html body #v-prayer #pHero :is(.eyebrow,#pNext,.p-left,#pCount,#pAt){position:relative;z-index:3;text-shadow:0 1px 2px rgba(10,12,24,.55),0 0 14px rgba(10,12,24,.45)}
+html body #v-prayer #pHero :is(.p-left,#pAt){color:#fff8ec!important;font-weight:500}
