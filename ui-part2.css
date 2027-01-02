@@ -6096,6 +6096,7 @@ html .seo-content #surahGrid>a.card.ix{font-family:var(--f-body)!important;font-
 /* Jan 2 (his note): 9 buttons and links on /quran/ were under 40px tall on a phone. Every tap target there is at least 44px (HIG). */
 @media (max-width:600px),(pointer:coarse){
   html body main.seo :is(a.chip,.crumbs a,p>a:only-child){min-height:44px!important;display:inline-flex!important;align-items:center}
+  html body:has(main.seo) header.top a.logo{min-height:44px;display:inline-flex;align-items:center}
 }
 /* Jan 2 (final review, 4.2): the basmala and the hizb mark in a surah's text are Quran, not decoration; on Paper they read
    at 3.97 against the page. A deeper gold of the same family brings them to 5.2 (AA). Night and tahajjud were already 6.4 and 5.5. */
