@@ -7,7 +7,7 @@
   "use strict";
   if (window.sakinaGuide) return;
   window.sakinaGuide = true;
-  var EN = document.documentElement.lang === "en", KEY = "sakina:tipsSeen", again = /[?&]guide=1\b/.test(location.search);
+  var EN = document.documentElement.lang === "en", KEY = "sakina:tipsSeen", again = /[?&]guide=1\b/.test(location.search) || !!window.sakinaGuideAgain;
   var calm = window.matchMedia("(prefers-reduced-motion:reduce)").matches || document.documentElement.dataset.motion === "reduce";
   function seen() { try { return !!localStorage.getItem(KEY); } catch (e) { return true; } }
   function shown(s) { var e = [].slice.call(document.querySelectorAll(s)).filter(function (x) { return x.getClientRects().length; }); return e; }
@@ -130,6 +130,8 @@
     EV.forEach(function (ev) { document.removeEventListener(ev, touched, true); });
     open();
   }
+  /* Jan 2: the TV's «جولة على الصفحة» plays the tour again, as often as asked */
+  window.sakinaGuideReplay = function () { if (card && !done) return; done = false; i = 0; open(); };
   EV.forEach(function (ev) { document.addEventListener(ev, touched, { capture: true, passive: true }); });
   setTimeout(wait, 2500);
 })();
