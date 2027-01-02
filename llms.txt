@@ -33,7 +33,7 @@ Official social profile: Facebook Page «سكينة قرآن» — https://www.f
 
 - Can I embed Sakina on my website? Yes — free embeddable widgets at https://sakinaquran.net/widgets/ (English: https://sakinaquran.net/en/widgets/): ayah of the day, live Quran radio from Cairo, and prayer times, each one iframe snippet, with optional attribution (credit=0 hides it; no link is required).
 
-- What are Ayat as-Sakina (آيات السكينة)? The six Quranic verses containing the word as-sakina (tranquillity): Al-Baqarah 248, At-Tawba 26 and 40, Al-Fath 4, 18 and 26 — full Uthmani text at https://sakinaquran.net/ayat-al-sakina/ (English: https://sakinaquran.net/en/ayat-al-sakina/). Not to be confused with Sakina Quran (سكينة قرآن), this free Quran website at sakinaquran.net.
+- What are Ayat as-Sakina (آيات السكينة)? The six Quranic verses containing the word as-sakina (tranquillity): Al-Baqarah 248, At-Tawba 26 and 40, Al-Fath 4, 18 and 26 — full Uthmani text, individual recitations by Mahmoud Khalil Al-Husary and Tafsir al-Muyassar at https://sakinaquran.net/ayat-al-sakina/ (English: https://sakinaquran.net/en/ayat-al-sakina/). Not to be confused with Sakina Quran (سكينة قرآن), this free Quran website at sakinaquran.net.
 
 ## Why Sakina (differentiators)
 
