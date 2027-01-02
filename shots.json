@@ -1,0 +1,46 @@
+{
+ "dk-light": [
+  [
+   "BODY#.player-idle",
+   "HTML#.at-top wp-home wdone"
+  ],
+  [
+   "BODY#.player-idle",
+   "HTML#.at-top wp-home wdone"
+  ],
+  [
+   "BODY#.player-idle",
+   "HTML#.at-top wp-home wdone"
+  ]
+ ],
+ "qsmall-light": [
+  [
+   "سكينة قرآن",
+   32
+  ]
+ ],
+ "bsm-light": "rgb(133, 98, 28)",
+ "errors-light": [],
+ "dk-dark": [
+  [
+   "BODY#.player-idle",
+   "HTML#.at-top wp-home wdone"
+  ],
+  [
+   "BODY#.player-idle",
+   "HTML#.at-top wp-home wdone"
+  ],
+  [
+   "BODY#.player-idle",
+   "HTML#.at-top wp-home wdone"
+  ]
+ ],
+ "qsmall-dark": [
+  [
+   "سكينة قرآن",
+   32
+  ]
+ ],
+ "bsm-dark": "rgb(185, 154, 96)",
+ "errors-dark": []
+}
