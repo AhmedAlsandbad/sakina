@@ -183,7 +183,7 @@ async function getJSON(url, cacheKey, maxAgeH) {
 const monogram = name => (name.replace(/^(ال)/, "").trim()[0] || "");
 /* A real face when we have a verified photo, otherwise nothing: the single-letter circles read
    as a template (Dec 23, «مفيش فيه روح»). */
-const recFace = id => (id && REC_PHOTOS[id]) ? `<span class="medal av av-photo"><img src="/reciters/photos/${REC_PHOTOS[id]}.webp" alt="" loading="lazy" decoding="async" width="44" height="44"></span>` : "";
+const recFace = id => (id && REC_PHOTOS[id]) ? `<span class="medal av av-photo"><img src="/reciters/photos/sm/${REC_PHOTOS[id]}.webp" alt="" loading="lazy" decoding="async" width="44" height="44"></span>` : "";
 const avatarHue = id => [152, 168, 38, 196, 130, 24, 180, 46][Math.abs(+id || 0) % 8];
 const CHECK_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="اكتمل"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 const IC = {
@@ -2359,7 +2359,7 @@ function renderRecs() {
   // A full reciter name such as محمد عبادة is not a request for surah Muhammad.
   const combo = q && !list.some(r => tight(r.name) === tight(q)) ? comboHits(q) : [];
   if (combo.length) html = `<div class="group-h">السورة بصوت القارئ</div><div class="rows">` + combo.map(c => `<button class="item" data-combo="${c.r.id}:${c.m.id}:${c.n}" aria-label="تشغيل سورة ${esc(SUWAR[c.n])} بصوت ${esc(c.r.name)}"><span class="medal">${ard(c.n)}</span><span class="t"><b>سورة ${esc(SUWAR[c.n])}</b><small>بصوت ${esc(c.r.name)}</small></span>${IC.arrow}</button>`).join("") + `</div>` + html;
-  const tile = r => `<button class="rail-item" role="listitem" data-rec="${r.id}" style="--h:${avatarHue(r.id)}">${REC_PHOTOS[r.id] ? `<span class="av av-photo"><img src="/reciters/photos/${REC_PHOTOS[r.id]}.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span>` : `<span class="av av-name${shortName(r.name).length > 6 ? " is-long" : ""}" aria-hidden="true">${esc(shortName(r.name))}</span>`}<b>${esc(spName(r.name))}</b></button>`;
+  const tile = r => `<button class="rail-item" role="listitem" data-rec="${r.id}" style="--h:${avatarHue(r.id)}">${REC_PHOTOS[r.id] ? `<span class="av av-photo"><img src="/reciters/photos/sm/${REC_PHOTOS[r.id]}.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span>` : `<span class="av av-name${shortName(r.name).length > 6 ? " is-long" : ""}" aria-hidden="true">${esc(shortName(r.name))}</span>`}<b>${esc(spName(r.name))}</b></button>`;
   if (shelfTiles) html += `<div class="rec-tiles" role="list">${list.map(tile).join("")}</div>`;
   if (fam.length) html += `<div class="group-h">الأشهر</div><div class="rec-rail" role="list">` + fam.map(tile).join("") + `</div><div class="group-h">كل القرّاء أبجديًا</div>`;
   const groups = [];
@@ -2596,7 +2596,7 @@ const R_FACE = { husary: "mahmoud-khalil-al-husary", minshawi: "muhammad-siddiq-
 function rPicks() {
   const f = $("#rFaces"), t = $("#rReps");
   if (!f.children.length) {
-    f.innerHTML = RUQYAH_RECITERS.map(r => `<button type="button" data-rf="${r.id}"><span class="r-face"><img src="/reciters/photos/${R_FACE[r.id]}.webp" alt="" loading="lazy" decoding="async" width="64" height="64"></span><b>${esc(r.name)}</b></button>`).join("");
+    f.innerHTML = RUQYAH_RECITERS.map(r => `<button type="button" data-rf="${r.id}"><span class="r-face"><img src="/reciters/photos/sm/${R_FACE[r.id]}.webp" alt="" loading="lazy" decoding="async" width="64" height="64"></span><b>${esc(r.name)}</b></button>`).join("");
     t.innerHTML = [...$("#rTimes").options].map(o => `<button type="button" data-rt="${o.value}">${o.textContent}</button>`).join("");
     const pick = (el, v) => { if (el.value === v) return; el.value = v; el.dispatchEvent(new Event("change", { bubbles: true })); rPicks(); };
     f.onclick = e => { const b = e.target.closest("[data-rf]"); if (b) pick($("#rRec"), b.dataset.rf); }; t.onclick = e => { const b = e.target.closest("[data-rt]"); if (b) pick($("#rTimes"), b.dataset.rt); };
@@ -4473,6 +4473,8 @@ function takeHandoff() {
   if (window.sakinaAudioWatch) window.sakinaAudioWatch(audio, { content_type: h.live ? "radio" : "audio", item_name: it.title, handoff: true, from_page: h.from || "" });
 }
 function cueDeepLink(it, queue, qi) {
+  // A fresh session hides the player until an explicit selection. A shared track is already selected.
+  document.body.classList.remove("player-idle");
   P.cur = it; P.queue = queue || [it]; P.qi = qi || 0; P.want = false;
   try { document.dispatchEvent(new CustomEvent("sakina:trackchange")); } catch (e) {}
   store.set("lastItem", it);
