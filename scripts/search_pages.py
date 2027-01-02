@@ -118,7 +118,10 @@ def apply(ar_pages, en_pages):
         title = 'Hadith on Daily Remembrance and Dua' if english else 'أحاديث صحيحة في الذكر والدعاء'
         desc = ('Explore two reports from Sahih al-Bukhari and Sahih Muslim with Arabic text, English summaries and links to the original sources.'
                 if english else 'حديثان من صحيح البخاري وصحيح مسلم في الذكر والدعاء، مع رابط النص العربي ورقم كل حديث ومصدره.')
-        add('hadith', title, desc, body, 'adhkar', 'Adhkar' if english else 'الأذكار')
+        extra = ('<section class="box"><h2>How these reports were chosen</h2><p>Each report here is from Sahih al-Bukhari or Sahih Muslim, shown with its number and a link to the original source on Sunnah.com. The Arabic wording comes from the site\'s Hisn al-Muslim registry; the English is a summary of the meaning, not a word-for-word translation. No wording, count or virtue is added beyond what the report itself states.</p><p>Continue with <a href="/en/adhkar/morning/">morning adhkar</a>, <a href="/en/adhkar/evening/">evening adhkar</a> and <a href="/en/ayat-al-sakina/">the verses of sakinah</a>.</p></section>'
+                 if english else
+                 '<section class="box"><h2>منهج اختيار الأحاديث هنا</h2><p>كل حديث في هذه الصفحة من صحيح البخاري أو صحيح مسلم، مذكور برقمه مع رابط مصدره الأصلي على موقع Sunnah.com، ونصه العربي من سجل حصن المسلم في الموقع. لا نضيف لفظًا ولا عددًا ولا فضلًا لم يرد في الحديث نفسه، فما ورد فيه من ذكر أو دعاء يُقال كما ورد.</p><p>أكمل وردك مع <a href="/adhkar/morning/">أذكار الصباح مكتوبة</a> و<a href="/adhkar/evening/">أذكار المساء</a> و<a href="/ayat-al-sakina/">آيات السكينة في القرآن الكريم</a> و<a href="/ramadan/">إمساكية رمضان ومواقيت الإفطار</a>.</p></section>')
+        add('hadith', title, desc, body + extra, 'adhkar', 'Adhkar' if english else 'الأذكار')
         link(lookup['sources'], '/'+prefix+'hadith/', title)
 
         def tr(ar, en):
