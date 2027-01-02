@@ -167,20 +167,20 @@
     if (st && $('#stations .st[data-st="' + st.id + '"]')) cont.push(row('data-station="' + esc(st.id) + '"', tabIcon("radio"), "إذاعة " + (st.full || st.name), "آخر إذاعة سمعتها.", "شغّل"));
     if (cont.length) o += '<div class="tv-sec"><h3>كمّل من مكانك</h3><ul class="tv-list">' + cont.join("") + "</ul></div>";
     var POOL = [
-      ["ayah", "آية اليوم", "آية كل يوم مع تفسيرها.", 'data-scroll="ayahDay"'],
-      ["tasbih", "السبحة", "عدّاد للتسبيح، ٣٣ أو ١٠٠ أو من غير حد.", 'data-href="/tasbih/"'],
-      ["khatma", "خطة ختمة", "قسّم المصحف على الأيام اللي تختارها.", 'data-href="/khatma/"'],
-      ["ruqyah", "الرقية الشرعية", "تسمعها كاملة بالترتيب.", 'data-tab="ruqyah"'],
-      ["qibla", "اتجاه القبلة", "من مكانك، بالبوصلة.", 'data-qibla="1"'],
-      ["quiz", "اختبر حفظك", "أسئلة سريعة من السور اللي بتحفظها.", 'data-href="/memorization-quiz/"'],
-      ["wird", "ورد الأسبوع", "جزء صغير كل يوم.", 'data-href="/weekly-wird/"'],
-      ["days", "أيامك مع القرآن", "الأيام اللي قريت أو سمعت فيها.", 'data-href="/progress/"']
+      ["ayah", "آية اليوم", "آية كل يوم مع تفسيرها.", 'data-scroll="ayahDay"', "quran"],
+      ["tasbih", "السبحة", "عدّاد للتسبيح، ٣٣ أو ١٠٠ أو من غير حد.", 'data-href="/tasbih/"', "adhkar"],
+      ["khatma", "خطة ختمة", "قسّم المصحف على الأيام اللي تختارها.", 'data-href="/khatma/"', "quran"],
+      ["ruqyah", "الرقية الشرعية", "تسمعها كاملة بالترتيب.", 'data-tab="ruqyah"', "ruqyah"],
+      ["qibla", "اتجاه القبلة", "من مكانك، بالبوصلة.", 'data-qibla="1"', "prayer"],
+      ["quiz", "اختبر حفظك", "أسئلة سريعة من السور اللي بتحفظها.", 'data-href="/memorization-quiz/"', "quran"],
+      ["wird", "ورد الأسبوع", "جزء صغير كل يوم.", 'data-href="/weekly-wird/"', "quran"],
+      ["days", "أيامك مع القرآن", "الأيام اللي قريت أو سمعت فيها.", 'data-href="/progress/"', "quran"]
     ].filter(function (p) { return p[0] !== "ayah" || D.getElementById("ayahDay"); });
     var seen = get("tv:seen", []); if (!Array.isArray(seen)) seen = [];
     var fresh = POOL.filter(function (p) { return seen.indexOf(p[0]) < 0; }); if (fresh.length < 2) { seen = []; fresh = POOL.slice(); }
     var start = Math.floor(Math.random() * fresh.length), two = [fresh[start], fresh[(start + 1) % fresh.length]].filter(function (p, i, a) { return a.indexOf(p) === i; });
     put("tv:seen", seen.concat(two.map(function (p) { return p[0]; })).slice(-6));
-    o += '<div class="tv-sec"><h3>جرّب كمان</h3><ul class="tv-list">' + two.map(function (p) { return row(p[3], '<b>' + ard(POOL.indexOf(p) + 1) + "</b>", p[1], p[2], "افتح"); }).join("") + "</ul></div>";
+    o += '<div class="tv-sec"><h3>جرّب كمان</h3><ul class="tv-list">' + two.map(function (p) { return row(p[3], tabIcon(p[4]), p[1], p[2], "افتح"); }).join("") + "</ul></div>";
     var TILES = [["الإذاعة", 'data-act="radio"', "radio"], ["كمّل القراءة", rr && !rr.hidden ? 'data-click="#resumeRead"' : 'data-tab="quran"', "quran"], ["أذكار دلوقتي", lead.a.indexOf("adhkar") > 0 ? lead.a : 'data-tab="adhkar"', "adhkar"], ["الصلاة والقبلة", 'data-tab="prayer"', "prayer"], ["السبحة", 'data-href="/tasbih/"', "adhkar"], ["الختمة", 'data-href="/khatma/"', "quran"]];
     o += '<div class="tv-sec"><h3>اختصارات</h3><div class="tv-grid">' + TILES.map(function (t) { return '<button type="button" class="tv-tile" ' + t[1] + '><span class="tv-ic">' + tabIcon(t[2]) + "</span><b>" + t[0] + "</b></button>"; }).join("") + "</div></div>";
     o += '<button type="button" class="tv-btn" data-act="tour">جولة على الصفحة</button>';
@@ -366,7 +366,8 @@
     var hide = typing || R.classList.contains("gd-open") || R.classList.contains("kb-open");
     var sh = D.getElementById("sheet"); if (sh && !sh.hidden) hide = true;
     var mo = D.getElementById("mushafOverlay"); if (mo && !mo.hidden) hide = true;
-    if (!hide && home()) { var sc = D.getElementById("hubScene"); if (sc) { var r = sc.getBoundingClientRect(), top = innerHeight - 150; if (r.bottom > top && r.top < innerHeight) hide = true; } }
+    /* on home it waits until the whole welcome (sky, prayer strip, search and the grass under them) has scrolled above it */
+    if (!hide && home()) { var sc = $("#v-radio .hub") || D.getElementById("hubScene"); if (sc) { var r = sc.getBoundingClientRect(), top = mini.offsetTop - 8; if (r.bottom > top && r.top < innerHeight) hide = true; } }
     mini.classList.toggle("off", hide);
     if (hide && tag) tag.classList.remove("in");
   }

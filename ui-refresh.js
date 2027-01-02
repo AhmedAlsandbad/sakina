@@ -1018,7 +1018,7 @@
   /* Jan 2 (his ask, the old TV): a small TV in the corner of every tab opens the guide, the search, what suits this hour
      and what Sakina is (tv-helper.js), fetched once the page is idle. */
   (window.requestIdleCallback || function (f) { setTimeout(f, 2500); })(function () {
-    const t = document.createElement("script"); t.src = "/tv-helper.js?v=106e5bd4"; t.async = true; document.head.appendChild(t);
+    const t = document.createElement("script"); t.src = "/tv-helper.js?v=bb4e943d"; t.async = true; document.head.appendChild(t);
   }, { timeout: 5000 });
   /* First visit only: the small radio that shows four parts of the page (guide.js, fetched only then; /?guide=1 opens it again). */
   function setupGuide() {

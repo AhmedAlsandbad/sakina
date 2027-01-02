@@ -1121,7 +1121,7 @@
           track: function (n, p) { track(n.replace(/^ayah_image/, "ayah_image"), Object.assign({ surah: s, ayah: a }, p || {})); } });
       }).catch(function () { toast("تعذّر تجهيز الصورة الآن"); });
     }
-    return { open: open, mountInto: mountInto };
+    return { open: open };
   })();
   tools.ayahImage = AyahImage.open;
 
@@ -1557,7 +1557,7 @@
       out.addEventListener("click", function (e) { pick(e, inp.value.trim(), "tv", done); });
       return { paint: function () { var q = inp.value.trim(); out.innerHTML = q ? results(q, "tv") : ""; } };
     }
-    return { open: open };
+    return { open: open, mountInto: mountInto };
   })();
   tools.homeSearch = HomeSearch.open;
   tools.searchInto = HomeSearch.mountInto;
