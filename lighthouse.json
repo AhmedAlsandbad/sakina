@@ -1,0 +1,837 @@
+{
+ "d_adhkar_morning_.json": {
+  "performance": 98,
+  "accessibility": 96,
+  "best-practices": 100,
+  "seo": 100,
+  "LCP": "1.0\u00a0s",
+  "LCPms": 984,
+  "FCPms": 844,
+  "CLS": "0.018",
+  "TBT": "0\u00a0ms",
+  "error": "",
+  "failing": [
+   "color-contrast",
+   "label-content-name-mismatch",
+   "forced-reflow-insight",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<h1>",
+   ""
+  ],
+  "shifts": [
+   [
+    "<section class=\"box dk-b dk-now\" id=\"kursi\">",
+    0.009
+   ],
+   [
+    "<section class=\"box dk-b dk-now\" id=\"kursi\">",
+    0.006
+   ],
+   [
+    "<h1>",
+    0.004
+   ]
+  ],
+  "bootup": [
+   [
+    "http://127.0.0.1:8000/adhkar/morning/",
+    481
+   ],
+   [
+    "http://127.0.0.1:8000/scenery.js?v=fa8d4e56",
+    67
+   ],
+   [
+    "Unattributable",
+    63
+   ]
+  ],
+  "blocking": [
+   "http://127.0.0.1:8000/seo-part2.css?v=c6b6dc29",
+   "http://127.0.0.1:8000/seo.bundle.css?v=45a6c2cd"
+  ],
+  "a11y": {
+   "label-content-name-mismatch": [
+    "<button type=\"button\" class=\"sp-repeat\" aria-pressed=\"false\" aria-label=\"\u062a\u0643\u0631\u0627\u0631 \u0627\u0644\u0623\u0630\u0643\u0627\u0631\">"
+   ],
+   "color-contrast": [
+    "<a class=\"icon-btn lang-switch\" href=\"/en/adhkar/morning/\" hreflang=\"en\" lang=\"en\" aria-label=\"EN, English version\" styl"
+   ]
+  }
+ },
+ "d_radio_.json": {
+  "performance": 100,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 100,
+  "LCP": "0.7\u00a0s",
+  "LCPms": 722,
+  "FCPms": 642,
+  "CLS": "0.013",
+  "TBT": "0\u00a0ms",
+  "error": "",
+  "failing": [
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<p>",
+   ""
+  ],
+  "shifts": [
+   [
+    "<div class=\"grid\">",
+    0.013
+   ]
+  ],
+  "bootup": [
+   [
+    "http://127.0.0.1:8000/radio/",
+    130
+   ],
+   [
+    "Unattributable",
+    55
+   ]
+  ],
+  "blocking": [
+   "http://127.0.0.1:8000/seo-part2.css?v=c6b6dc29",
+   "http://127.0.0.1:8000/seo.bundle.css?v=45a6c2cd"
+  ],
+  "a11y": {}
+ },
+ "d_surahs_al_kahf_.json": {
+  "performance": 98,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 100,
+  "LCP": "0.9\u00a0s",
+  "LCPms": 943,
+  "FCPms": 763,
+  "CLS": "0.046",
+  "TBT": "0\u00a0ms",
+  "error": "",
+  "failing": [
+   "label-content-name-mismatch",
+   "forced-reflow-insight",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<p>",
+   ""
+  ],
+  "shifts": [
+   [
+    "<section class=\"box\" id=\"listen\">",
+    0.027
+   ],
+   [
+    "<div class=\"card\">",
+    0.019
+   ]
+  ],
+  "bootup": [
+   [
+    "http://127.0.0.1:8000/surahs/al-kahf/",
+    345
+   ],
+   [
+    "http://127.0.0.1:8000/surah-listen.js?v=6bb3cce1",
+    103
+   ],
+   [
+    "Unattributable",
+    64
+   ]
+  ],
+  "blocking": [
+   "http://127.0.0.1:8000/seo-part2.css?v=c6b6dc29",
+   "http://127.0.0.1:8000/seo.bundle.css?v=45a6c2cd"
+  ],
+  "a11y": {
+   "label-content-name-mismatch": [
+    "<button type=\"button\" data-size=\"-1\" aria-label=\"\u062a\u0635\u063a\u064a\u0631 \u0627\u0644\u062e\u0637\">",
+    "<button type=\"button\" data-size=\"1\" aria-label=\"\u062a\u0643\u0628\u064a\u0631 \u0627\u0644\u062e\u0637\">"
+   ]
+  }
+ },
+ "dhome.json": {
+  "performance": 71,
+  "accessibility": 100,
+  "best-practices": 96,
+  "seo": 100,
+  "LCP": "2.5\u00a0s",
+  "LCPms": 2505,
+  "FCPms": 723,
+  "CLS": "0.207",
+  "TBT": "0\u00a0ms",
+  "error": "",
+  "failing": [
+   "largest-contentful-paint",
+   "speed-index",
+   "cumulative-layout-shift",
+   "errors-in-console",
+   "interactive",
+   "cls-culprits-insight",
+   "forced-reflow-insight",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<h2 class=\"scene-title\">",
+   ""
+  ],
+  "shifts": [
+   [
+    "<div class=\"stations sk-off\" id=\"stations\">",
+    0.157
+   ],
+   [
+    "<div class=\"stations sk-off\" id=\"stations\">",
+    0.032
+   ],
+   [
+    "<html lang=\"ar\" dir=\"rtl\" data-sakina-css-bundle=\"1\" data-theme=\"light\" class=\"at-top wp-home wdone gd-open\" style=\"--qs: 1.7; --dock-h: 0px",
+    0.011
+   ],
+   [
+    "<div class=\"tuner tick nudge shine\" id=\"tuner\" tabindex=\"0\" role=\"slider\" aria-label=\"\u0627\u062e\u062a\u0627\u0631 \u0627\u0644\u0645\u062d\u0637\u0629\" aria-valuemin=\"1\" aria-valuemax=\"9\" data",
+    0.003
+   ],
+   [
+    "<div class=\"tuner tick nudge shine\" id=\"tuner\" tabindex=\"0\" role=\"slider\" aria-label=\"\u0627\u062e\u062a\u0627\u0631 \u0627\u0644\u0645\u062d\u0637\u0629\" aria-valuemin=\"1\" aria-valuemax=\"9\" data",
+    0.002
+   ],
+   [
+    "<div class=\"scene-cards\" id=\"sceneCards\">",
+    0.0
+   ]
+  ],
+  "bootup": [
+   [
+    "http://127.0.0.1:8000/",
+    1100
+   ],
+   [
+    "http://127.0.0.1:8000/app-core.js?v=a2c8d6f9",
+    187
+   ],
+   [
+    "http://127.0.0.1:8000/scene-alive.js?v=e1df0101",
+    180
+   ],
+   [
+    "http://127.0.0.1:8000/home-hub.js?v=572f15e8",
+    160
+   ],
+   [
+    "Unattributable",
+    144
+   ],
+   [
+    "http://127.0.0.1:8000/scenery.js?v=fa8d4e56",
+    129
+   ]
+  ],
+  "blocking": [],
+  "a11y": {}
+ },
+ "m_adhkar_morning_.json": {
+  "performance": 87,
+  "accessibility": 96,
+  "best-practices": 100,
+  "seo": 100,
+  "LCP": "3.4\u00a0s",
+  "LCPms": 3385,
+  "FCPms": 2785,
+  "CLS": "0.005",
+  "TBT": "70\u00a0ms",
+  "error": "",
+  "failing": [
+   "first-contentful-paint",
+   "largest-contentful-paint",
+   "interactive",
+   "color-contrast",
+   "forced-reflow-insight",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<p>",
+   ""
+  ],
+  "shifts": [
+   [
+    "<div pseudo=\"-internal-media-controls-segmented-track\" id=\"track\">",
+    0.005
+   ]
+  ],
+  "bootup": [
+   [
+    "http://127.0.0.1:8001/adhkar/morning/",
+    2211
+   ],
+   [
+    "Unattributable",
+    289
+   ],
+   [
+    "http://127.0.0.1:8001/scenery.js?v=fa8d4e56",
+    256
+   ],
+   [
+    "http://127.0.0.1:8001/appearance.js?v=bdaeab66",
+    234
+   ],
+   [
+    "http://127.0.0.1:8001/seo-core.js?v=22aa24e9",
+    160
+   ],
+   [
+    "http://127.0.0.1:8001/reminders.js?v=22ac6f36",
+    65
+   ]
+  ],
+  "blocking": [
+   "http://127.0.0.1:8001/seo-part2.css?v=c6b6dc29",
+   "http://127.0.0.1:8001/seo.bundle.css?v=45a6c2cd"
+  ],
+  "a11y": {
+   "color-contrast": [
+    "<a class=\"icon-btn lang-switch\" href=\"/en/adhkar/morning/\" hreflang=\"en\" lang=\"en\" aria-label=\"EN, English version\" styl"
+   ]
+  }
+ },
+ "m_radio_.json": {
+  "performance": 94,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 100,
+  "LCP": "2.7\u00a0s",
+  "LCPms": 2706,
+  "FCPms": 2106,
+  "CLS": "0",
+  "TBT": "0\u00a0ms",
+  "error": "",
+  "failing": [
+   "first-contentful-paint",
+   "largest-contentful-paint",
+   "forced-reflow-insight",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<p>",
+   ""
+  ],
+  "shifts": [],
+  "bootup": [
+   [
+    "http://127.0.0.1:8001/radio/",
+    321
+   ],
+   [
+    "Unattributable",
+    203
+   ],
+   [
+    "http://127.0.0.1:8001/appearance.js?v=bdaeab66",
+    177
+   ],
+   [
+    "http://127.0.0.1:8001/reminders.js?v=22ac6f36",
+    51
+   ]
+  ],
+  "blocking": [
+   "http://127.0.0.1:8001/seo-part2.css?v=c6b6dc29",
+   "http://127.0.0.1:8001/seo.bundle.css?v=45a6c2cd"
+  ],
+  "a11y": {}
+ },
+ "m_surahs_al_kahf_.json": {
+  "performance": 89,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 100,
+  "LCP": "3.0\u00a0s",
+  "LCPms": 3017,
+  "FCPms": 2109,
+  "CLS": "0.02",
+  "TBT": "190\u00a0ms",
+  "error": "",
+  "failing": [
+   "first-contentful-paint",
+   "largest-contentful-paint",
+   "max-potential-fid",
+   "interactive",
+   "label-content-name-mismatch",
+   "forced-reflow-insight",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<p>",
+   ""
+  ],
+  "shifts": [
+   [
+    "<div pseudo=\"-internal-media-controls-segmented-track\" id=\"track\">",
+    0.01
+   ],
+   [
+    "<div class=\"card\">",
+    0.009
+   ]
+  ],
+  "bootup": [
+   [
+    "http://127.0.0.1:8001/surahs/al-kahf/",
+    908
+   ],
+   [
+    "http://127.0.0.1:8001/surah-listen.js?v=6bb3cce1",
+    499
+   ],
+   [
+    "http://127.0.0.1:8001/appearance.js?v=bdaeab66",
+    354
+   ],
+   [
+    "Unattributable",
+    233
+   ],
+   [
+    "http://127.0.0.1:8001/seo-core.js?v=22aa24e9",
+    142
+   ]
+  ],
+  "blocking": [
+   "http://127.0.0.1:8001/seo.bundle.css?v=45a6c2cd",
+   "http://127.0.0.1:8001/seo-part2.css?v=c6b6dc29"
+  ],
+  "a11y": {
+   "label-content-name-mismatch": [
+    "<button type=\"button\" data-size=\"-1\" aria-label=\"\u062a\u0635\u063a\u064a\u0631 \u0627\u0644\u062e\u0637\">"
+   ]
+  }
+ },
+ "mhome.json": {
+  "performance": 73,
+  "accessibility": 100,
+  "best-practices": 96,
+  "seo": 100,
+  "LCP": "4.4\u00a0s",
+  "LCPms": 4370,
+  "FCPms": 2563,
+  "CLS": "0.006",
+  "TBT": "260\u00a0ms",
+  "error": "",
+  "failing": [
+   "first-contentful-paint",
+   "largest-contentful-paint",
+   "speed-index",
+   "total-blocking-time",
+   "max-potential-fid",
+   "errors-in-console",
+   "interactive",
+   "forced-reflow-insight",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<h2 class=\"scene-title\">",
+   ""
+  ],
+  "shifts": [
+   [
+    "<a class=\"hub-prayers lp-on\" id=\"hubPrayers\" href=\"#prayer\" data-now=\"856.52\" data-rise=\"07:05\" style=\"--lp-p: 0.4263; --lp-x: 57.366; --lp-",
+    0.003
+   ],
+   [
+    "<a class=\"hub-prayers lp-on\" id=\"hubPrayers\" href=\"#prayer\" data-now=\"856.52\" data-rise=\"07:05\" style=\"--lp-p: 0.4263; --lp-x: 57.366; --lp-",
+    0.002
+   ],
+   [
+    "<a class=\"hub-prayers lp-on\" id=\"hubPrayers\" href=\"#prayer\" data-now=\"856.52\" data-rise=\"07:05\" style=\"--lp-p: 0.4263; --lp-x: 57.366; --lp-",
+    0.0
+   ]
+  ],
+  "bootup": [
+   [
+    "http://127.0.0.1:8001/",
+    5695
+   ],
+   [
+    "http://127.0.0.1:8001/app-core.js?v=a2c8d6f9",
+    764
+   ],
+   [
+    "http://127.0.0.1:8001/scenery.js?v=fa8d4e56",
+    512
+   ],
+   [
+    "Unattributable",
+    458
+   ],
+   [
+    "http://127.0.0.1:8001/motion.js?v=cebaf6e5",
+    447
+   ],
+   [
+    "http://127.0.0.1:8001/scene-alive.js?v=e1df0101",
+    445
+   ]
+  ],
+  "blocking": [],
+  "a11y": {}
+ },
+ "mhome_dt1.json": {
+  "performance": 71,
+  "LCP": "1.5\u00a0s",
+  "LCPms": 1493,
+  "FCPms": 1057,
+  "CLS": "0.03",
+  "TBT": "2,660\u00a0ms",
+  "error": "",
+  "failing": [
+   "total-blocking-time",
+   "max-potential-fid",
+   "interactive",
+   "forced-reflow-insight",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<h2 class=\"scene-title\">",
+   ""
+  ],
+  "shifts": [
+   [
+    "<div class=\"scene arc-fit has-land ow-day tb-away sc-sunup fl-on\" id=\"hubScene\" data-sky=\"day\" data-hk=\"day\" data-alive=\"1\" style=\"--hd: 25p",
+    0.03
+   ],
+   [
+    "<em>",
+    0.004
+   ],
+   [
+    "<a class=\"hub-prayers lp-on\" id=\"hubPrayers\" href=\"#prayer\" data-now=\"858.88\" data-rise=\"07:05\" style=\"--lp-p: 0.4290; --lp-x: 57.104; --lp-",
+    0.002
+   ],
+   [
+    "<a class=\"hub-prayers lp-on\" id=\"hubPrayers\" href=\"#prayer\" data-now=\"858.88\" data-rise=\"07:05\" style=\"--lp-p: 0.4290; --lp-x: 57.104; --lp-",
+    0.0
+   ],
+   [
+    "",
+    0.0
+   ],
+   [
+    "<p class=\"radio-basmala\" aria-label=\"\u0628\u0633\u0645 \u0627\u0644\u0644\u0647 \u0627\u0644\u0631\u062d\u0645\u0646 \u0627\u0644\u0631\u062d\u064a\u0645\">",
+    0.0
+   ]
+  ],
+  "bootup": [
+   [
+    "http://127.0.0.1:8001/",
+    24051
+   ],
+   [
+    "Unattributable",
+    1004
+   ],
+   [
+    "http://127.0.0.1:8001/app-core.js?v=a2c8d6f9",
+    852
+   ],
+   [
+    "http://127.0.0.1:8001/scene-alive.js?v=e1df0101",
+    702
+   ],
+   [
+    "http://127.0.0.1:8001/scenery.js?v=fa8d4e56",
+    430
+   ],
+   [
+    "http://127.0.0.1:8001/ui-refresh.js?v=195bf6fc",
+    422
+   ]
+  ],
+  "blocking": [],
+  "a11y": {}
+ },
+ "mhome_dt2.json": {
+  "performance": 71,
+  "LCP": "1.5\u00a0s",
+  "LCPms": 1486,
+  "FCPms": 1050,
+  "CLS": "0.035",
+  "TBT": "2,590\u00a0ms",
+  "error": "",
+  "failing": [
+   "total-blocking-time",
+   "max-potential-fid",
+   "interactive",
+   "forced-reflow-insight",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<h2 class=\"scene-title\">",
+   ""
+  ],
+  "shifts": [
+   [
+    "<div class=\"scene arc-fit has-land ow-day tb-away sc-sunup fl-on\" id=\"hubScene\" data-sky=\"day\" data-hk=\"day\" data-alive=\"1\" style=\"--hd: 25p",
+    0.032
+   ],
+   [
+    "<em>",
+    0.004
+   ],
+   [
+    "<a class=\"hub-prayers lp-on\" id=\"hubPrayers\" href=\"#prayer\" data-now=\"859.20\" data-rise=\"07:05\" style=\"--lp-p: 0.4294; --lp-x: 57.059; --lp-",
+    0.003
+   ],
+   [
+    "<a class=\"hub-prayers lp-on\" id=\"hubPrayers\" href=\"#prayer\" data-now=\"859.20\" data-rise=\"07:05\" style=\"--lp-p: 0.4294; --lp-x: 57.059; --lp-",
+    0.002
+   ],
+   [
+    "<a class=\"hub-prayers lp-on\" id=\"hubPrayers\" href=\"#prayer\" data-now=\"859.20\" data-rise=\"07:05\" style=\"--lp-p: 0.4294; --lp-x: 57.059; --lp-",
+    0.0
+   ],
+   [
+    "",
+    0.0
+   ]
+  ],
+  "bootup": [
+   [
+    "http://127.0.0.1:8001/",
+    17645
+   ],
+   [
+    "http://127.0.0.1:8001/app-core.js?v=a2c8d6f9",
+    877
+   ],
+   [
+    "Unattributable",
+    818
+   ],
+   [
+    "http://127.0.0.1:8001/scene-alive.js?v=e1df0101",
+    716
+   ],
+   [
+    "http://127.0.0.1:8001/scenery.js?v=fa8d4e56",
+    397
+   ],
+   [
+    "http://127.0.0.1:8001/ui-refresh.js?v=195bf6fc",
+    377
+   ]
+  ],
+  "blocking": [],
+  "a11y": {}
+ },
+ "mhome_dt3.json": {
+  "performance": 71,
+  "LCP": "1.5\u00a0s",
+  "LCPms": 1506,
+  "FCPms": 1050,
+  "CLS": "0.035",
+  "TBT": "2,450\u00a0ms",
+  "error": "",
+  "failing": [
+   "total-blocking-time",
+   "max-potential-fid",
+   "interactive",
+   "forced-reflow-insight",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<h2 class=\"scene-title\">",
+   ""
+  ],
+  "shifts": [
+   [
+    "<div class=\"scene arc-fit has-land ow-day tb-away sc-sunup fl-on\" id=\"hubScene\" data-sky=\"day\" data-hk=\"day\" data-alive=\"1\" style=\"--hd: 25p",
+    0.032
+   ],
+   [
+    "<em>",
+    0.004
+   ],
+   [
+    "<a class=\"hub-prayers lp-on\" id=\"hubPrayers\" href=\"#prayer\" data-now=\"860.27\" data-rise=\"07:05\" style=\"--lp-p: 0.4306; --lp-x: 56.944; --lp-",
+    0.003
+   ],
+   [
+    "<a class=\"hub-prayers lp-on\" id=\"hubPrayers\" href=\"#prayer\" data-now=\"860.27\" data-rise=\"07:05\" style=\"--lp-p: 0.4306; --lp-x: 56.944; --lp-",
+    0.002
+   ],
+   [
+    "<a class=\"hub-prayers lp-on\" id=\"hubPrayers\" href=\"#prayer\" data-now=\"860.27\" data-rise=\"07:05\" style=\"--lp-p: 0.4306; --lp-x: 56.944; --lp-",
+    0.0
+   ],
+   [
+    "",
+    0.0
+   ]
+  ],
+  "bootup": [
+   [
+    "http://127.0.0.1:8001/",
+    25028
+   ],
+   [
+    "Unattributable",
+    989
+   ],
+   [
+    "http://127.0.0.1:8001/app-core.js?v=a2c8d6f9",
+    847
+   ],
+   [
+    "http://127.0.0.1:8001/scene-alive.js?v=e1df0101",
+    716
+   ],
+   [
+    "http://127.0.0.1:8001/scenery.js?v=fa8d4e56",
+    408
+   ],
+   [
+    "http://127.0.0.1:8001/home-hub.js?v=572f15e8",
+    348
+   ]
+  ],
+  "blocking": [],
+  "a11y": {}
+ },
+ "mhome_r2.json": {
+  "performance": 64,
+  "accessibility": 100,
+  "best-practices": 96,
+  "seo": 100,
+  "LCP": "5.8\u00a0s",
+  "LCPms": 5810,
+  "FCPms": 1810,
+  "CLS": "0.005",
+  "TBT": "420\u00a0ms",
+  "error": "",
+  "failing": [
+   "first-contentful-paint",
+   "largest-contentful-paint",
+   "speed-index",
+   "total-blocking-time",
+   "max-potential-fid",
+   "errors-in-console",
+   "interactive",
+   "forced-reflow-insight",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<h2 class=\"scene-title\">",
+   ""
+  ],
+  "shifts": [
+   [
+    "<a class=\"hub-prayers lp-on\" id=\"hubPrayers\" href=\"#prayer\" data-now=\"860.47\" data-rise=\"07:05\" style=\"--lp-p: 0.4309; --lp-x: 56.914; --lp-",
+    0.003
+   ],
+   [
+    "<a class=\"hub-prayers lp-on\" id=\"hubPrayers\" href=\"#prayer\" data-now=\"860.47\" data-rise=\"07:05\" style=\"--lp-p: 0.4309; --lp-x: 56.914; --lp-",
+    0.002
+   ]
+  ],
+  "bootup": [
+   [
+    "http://127.0.0.1:8001/",
+    6034
+   ],
+   [
+    "http://127.0.0.1:8001/app-core.js?v=a2c8d6f9",
+    885
+   ],
+   [
+    "http://127.0.0.1:8001/home-hub.js?v=572f15e8",
+    533
+   ],
+   [
+    "http://127.0.0.1:8001/scenery.js?v=fa8d4e56",
+    515
+   ],
+   [
+    "Unattributable",
+    513
+   ],
+   [
+    "http://127.0.0.1:8001/scene-alive.js?v=e1df0101",
+    461
+   ]
+  ],
+  "blocking": [],
+  "a11y": {}
+ },
+ "mhome_r3.json": {
+  "performance": 71,
+  "accessibility": 100,
+  "best-practices": 96,
+  "seo": 100,
+  "LCP": "4.4\u00a0s",
+  "LCPms": 4369,
+  "FCPms": 1813,
+  "CLS": "0.006",
+  "TBT": "400\u00a0ms",
+  "error": "",
+  "failing": [
+   "first-contentful-paint",
+   "largest-contentful-paint",
+   "speed-index",
+   "total-blocking-time",
+   "max-potential-fid",
+   "errors-in-console",
+   "interactive",
+   "forced-reflow-insight",
+   "network-dependency-tree-insight"
+  ],
+  "lcp_el": [
+   "<h2 class=\"scene-title\">",
+   ""
+  ],
+  "shifts": [
+   [
+    "<a class=\"hub-prayers lp-on\" id=\"hubPrayers\" href=\"#prayer\" data-now=\"860.77\" data-rise=\"07:05\" style=\"--lp-p: 0.4312; --lp-x: 56.880; --lp-",
+    0.003
+   ],
+   [
+    "<a class=\"hub-prayers lp-on\" id=\"hubPrayers\" href=\"#prayer\" data-now=\"860.77\" data-rise=\"07:05\" style=\"--lp-p: 0.4312; --lp-x: 56.880; --lp-",
+    0.002
+   ]
+  ],
+  "bootup": [
+   [
+    "http://127.0.0.1:8001/",
+    6341
+   ],
+   [
+    "http://127.0.0.1:8001/app-core.js?v=a2c8d6f9",
+    859
+   ],
+   [
+    "Unattributable",
+    573
+   ],
+   [
+    "http://127.0.0.1:8001/home-hub.js?v=572f15e8",
+    516
+   ],
+   [
+    "http://127.0.0.1:8001/scene-alive.js?v=e1df0101",
+    485
+   ],
+   [
+    "http://127.0.0.1:8001/scenery.js?v=fa8d4e56",
+    483
+   ]
+  ],
+  "blocking": [],
+  "a11y": {}
+ }
+}

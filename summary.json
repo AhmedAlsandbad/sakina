@@ -1,0 +1,372 @@
+{
+ "shots": 371,
+ "overflow": [],
+ "errors": [
+  "console: Access to fetch at 'https://jwkqgjhvblgocgqisdsi.supabase.co/functions/v1/listeners' from origin 'http://127.0.0.1:8000' has been blocked by CORS policy: Response to preflight request doesn't pass acc",
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Prefetch request denied: URL must be secure (HTTPS)"
+ ],
+ "cls_over_0.1": [
+  "w360-dark-quran.png 0.200",
+  "w360-light-quran.png 0.200",
+  "w375-dark-quran.png 0.212",
+  "w375-light-quran.png 0.261",
+  "w390-dark-quran.png 0.264",
+  "w390-light-quran.png 0.207",
+  "w430-dark-quran.png 0.267",
+  "w430-light-quran.png 0.205",
+  "w768-dark-prayer_times_cairo.png 0.200",
+  "w768-dark-mushaf.png 0.363",
+  "w768-light-quran.png 0.320",
+  "w768-light-prayer_times_cairo.png 0.198",
+  "w768-light-mushaf.png 0.363",
+  "w1024-dark-home.png 0.336",
+  "w1024-dark-quran.png 0.404",
+  "w1024-dark-prayer_times_cairo.png 0.108",
+  "w1024-dark-mushaf.png 0.260",
+  "w1024-light-home.png 0.331",
+  "w1024-light-quran.png 0.403",
+  "w1024-light-prayer_times_cairo.png 0.108",
+  "w1024-light-mushaf.png 0.260",
+  "w1366-dark-home.png 0.177",
+  "w1366-dark-quran.png 0.227",
+  "w1366-dark-mushaf.png 0.146",
+  "w1366-light-home.png 0.178",
+  "w1366-light-quran.png 0.226",
+  "w1366-light-mushaf.png 0.136",
+  "w1440-dark-home.png 0.290",
+  "w1440-dark-quran.png 0.226",
+  "w1440-dark-mushaf.png 0.143",
+  "w1440-light-home.png 0.290",
+  "w1440-light-mushaf.png 0.143",
+  "w1920-dark-home.png 0.168",
+  "w1920-dark-quran.png 0.140",
+  "w1920-light-home.png 0.248",
+  "w1920-light-quran.png 0.140",
+  "state-1440-dark-last-third.png 0.290",
+  "state-1440-dark-fajr.png 0.239",
+  "state-1440-dark-after-shurooq.png 0.290",
+  "state-1440-dark-noon.png 0.270",
+  "state-1440-dark-asr.png 0.237",
+  "state-1440-dark-maghrib.png 0.290",
+  "state-1440-dark-after-isha.png 0.205",
+  "state-1440-dark-ramadan.png 0.255",
+  "state-1440-light-last-third.png 0.287",
+  "state-1440-light-after-shurooq.png 0.211",
+  "state-1440-light-noon.png 0.211",
+  "state-1440-light-maghrib.png 0.152",
+  "state-1440-light-after-isha.png 0.290",
+  "state-1440-light-friday.png 0.350",
+  "state-1440-light-ramadan.png 0.261",
+  "zoom200-home.png 0.156"
+ ],
+ "failed_loads": [],
+ "broken_links": 0,
+ "player": [
+  {
+   "kind": "surah",
+   "theme": "dark",
+   "w": 390,
+   "open": true,
+   "title": "سورة الفاتحة",
+   "titleClipped": false,
+   "artH": 233,
+   "vh": 685,
+   "play": 72,
+   "overflowX": false
+  },
+  {
+   "kind": "radio",
+   "theme": "dark",
+   "w": 390,
+   "open": true,
+   "title": "إذاعة القرآن الكريم من القاهرة",
+   "titleClipped": false,
+   "artH": 233,
+   "vh": 685,
+   "play": 72,
+   "overflowX": false
+  },
+  {
+   "kind": "surah",
+   "theme": "dark",
+   "w": 1440,
+   "open": true,
+   "title": "سورة الفاتحة",
+   "titleClipped": false,
+   "artH": 275,
+   "vh": 900,
+   "play": 72,
+   "overflowX": false
+  },
+  {
+   "kind": "radio",
+   "theme": "dark",
+   "w": 1440,
+   "open": true,
+   "title": "إذاعة القرآن الكريم من القاهرة",
+   "titleClipped": false,
+   "artH": 275,
+   "vh": 900,
+   "play": 72,
+   "overflowX": false
+  },
+  {
+   "kind": "surah",
+   "theme": "light",
+   "w": 390,
+   "open": true,
+   "title": "سورة الفاتحة",
+   "titleClipped": false,
+   "artH": 233,
+   "vh": 685,
+   "play": 72,
+   "overflowX": false
+  },
+  {
+   "kind": "radio",
+   "theme": "light",
+   "w": 390,
+   "open": true,
+   "title": "إذاعة القرآن الكريم من القاهرة",
+   "titleClipped": false,
+   "artH": 233,
+   "vh": 685,
+   "play": 72,
+   "overflowX": false
+  },
+  {
+   "kind": "surah",
+   "theme": "light",
+   "w": 1440,
+   "open": true,
+   "title": "سورة الفاتحة",
+   "titleClipped": false,
+   "artH": 275,
+   "vh": 900,
+   "play": 72,
+   "overflowX": false
+  },
+  {
+   "kind": "radio",
+   "theme": "light",
+   "w": 1440,
+   "open": true,
+   "title": "إذاعة القرآن الكريم من القاهرة",
+   "titleClipped": false,
+   "artH": 275,
+   "vh": 900,
+   "play": 72,
+   "overflowX": false
+  }
+ ],
+ "persist": {
+  "favs": "[\"st:cairo\"]",
+  "theme": "light",
+  "sw": true
+ },
+ "scene": [
+  {
+   "w": 390,
+   "h": 685,
+   "track": [
+    [
+     137,
+     -0.0,
+     561,
+     "scene arc-fit has-land ow-day"
+    ],
+    [
+     139,
+     -0.0,
+     561,
+     "scene arc-fit has-land ow-day"
+    ],
+    [
+     464,
+     -0.0,
+     561,
+     "scene arc-fit has-land ow-day"
+    ],
+    [
+     1337,
+     -0.0,
+     561,
+     "scene arc-fit has-land ow-day tb-sleep is-night lit-win"
+    ],
+    [
+     2637,
+     -0.0,
+     561,
+     "scene arc-fit has-land ow-day tb-sleep is-night lit-win"
+    ],
+    [
+     4637,
+     -0.0,
+     561,
+     "scene arc-fit has-land ow-day tb-sleep is-night lit-win"
+    ]
+   ]
+  },
+  {
+   "w": 412,
+   "h": 823,
+   "track": [
+    [
+     144,
+     -0.0,
+     593,
+     "scene arc-fit has-land ow-day"
+    ],
+    [
+     145,
+     -0.0,
+     593,
+     "scene arc-fit has-land ow-day"
+    ],
+    [
+     496,
+     -0.0,
+     593,
+     "scene arc-fit has-land ow-day"
+    ],
+    [
+     1344,
+     -0.0,
+     593,
+     "scene arc-fit has-land ow-day tb-sleep is-night lit-win"
+    ],
+    [
+     2644,
+     -0.0,
+     593,
+     "scene arc-fit has-land ow-day tb-sleep is-night lit-win"
+    ],
+    [
+     4644,
+     -0.0,
+     593,
+     "scene arc-fit has-land ow-day tb-sleep is-night lit-win"
+    ]
+   ]
+  }
+ ],
+ "offline": [
+  {
+   "offline_title": "أذكار الصباح والمساء مكتوبة مع عدّاد | سكينة قرآن",
+   "error": null
+  }
+ ],
+ "one_voice": {
+  "tab1_playing_before": true,
+  "tab2_playing": true,
+  "tab1_playing_after": false
+ },
+ "ttfa": {
+  "stations": [
+   {
+    "label": "تشغيل قمصرالقاهرةمنذ ١٩٦٤",
+    "ok": false,
+    "ms": 20000,
+    "feedback_ms": 3,
+    "src": "stream.radiojar.com"
+   },
+   {
+    "label": "تشغيل رالسعوديةالرياضالإذاعة الرسمية",
+    "ok": false,
+    "ms": 20000,
+    "feedback_ms": null,
+    "src": "stream.radiojar.com"
+   },
+   {
+    "label": "تشغيل أالإماراتأبوظبيبث مباشر",
+    "ok": false,
+    "ms": 20000,
+    "feedback_ms": null,
+    "src": "admn-radio-cdn-lb.starzplayarabia.com"
+   },
+   {
+    "label": "تشغيل شالإماراتالشارقةبث مباشر",
+    "ok": true,
+    "ms": 935,
+    "feedback_ms": 935,
+    "src": "l3.itworkscdn.net"
+   },
+   {
+    "label": "تشغيل مالسعوديةمكة المكرمةبث مباشر",
+    "ok": false,
+    "ms": 20000,
+    "feedback_ms": 27,
+    "src": "stream.radiojar.com"
+   },
+   {
+    "label": "تشغيل تمتواصلةتلاواتتلاوات على مدار الساعة",
+    "ok": false,
+    "ms": 20000,
+    "feedback_ms": null,
+    "src": "edge.mixlr.com"
+   },
+   {
+    "label": "تشغيل معُمانمسقطبث مباشر",
+    "ok": true,
+    "ms": 1921,
+    "feedback_ms": 1921,
+    "src": "partwota.cdn.mgmlcdn.com"
+   },
+   {
+    "label": "تشغيل زتونسالزيتونةمن تونس",
+    "ok": false,
+    "ms": 20000,
+    "feedback_ms": 26,
+    "src": "radio.radiotunisienne.tn"
+   },
+   {
+    "label": "تشغيل رمتواصلةالرقيةرقية شرعية على مدار الساعة",
+    "ok": false,
+    "ms": 20000,
+    "feedback_ms": null,
+    "src": "qurango.net"
+   }
+  ],
+  "reciters": [
+   {
+    "label": "تشغيل عبد الباسط عبد الصمد",
+    "ok": true,
+    "ms": 1287,
+    "feedback_ms": 4,
+    "src": "cdn.mp3quran.net"
+   },
+   {
+    "label": "تشغيل محمد صديق المنشاوي",
+    "ok": true,
+    "ms": 4387,
+    "feedback_ms": 16,
+    "src": "cdn.mp3quran.net"
+   },
+   {
+    "label": "تشغيل محمود خليل الحصري",
+    "ok": true,
+    "ms": 4864,
+    "feedback_ms": 16,
+    "src": "cdn.mp3quran.net"
+   },
+   {
+    "label": "تشغيل محمد الطبلاوي",
+    "ok": true,
+    "ms": 4423,
+    "feedback_ms": 15,
+    "src": "cdn.mp3quran.net"
+   }
+  ],
+  "profile": "latency 150 ms, 1.6 Mbps down"
+ },
+ "prayer_share": {
+  "shared": [
+   "مواقيت الصلاة في دبي"
+  ],
+  "events": [],
+  "status": "",
+  "stale_times_sent": false,
+  "counted_as_share": false
+ }
+}
