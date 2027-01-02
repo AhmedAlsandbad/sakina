@@ -45,6 +45,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import version_assets  # noqa: E402
 import en_pages  # noqa: E402
 import prayer_render  # noqa: E402
+import search_pages
 import ramadan_render  # noqa: E402
 
 
@@ -1793,6 +1794,7 @@ def main() -> int:
     content = load_content()
     en = en_pages.build(data, registries)
     errors += ramadan_render.apply(data, en)  # static Dubai/Cairo/Riyadh cards
+    search_pages.apply(data["pages"], en)
     shell["headers"]["en"] = en_pages.en_header(shell)
     shell["footers"]["en"] = en_pages.en_footer(shell)
     shell["dock_en"] = en_pages.en_dock(shell)

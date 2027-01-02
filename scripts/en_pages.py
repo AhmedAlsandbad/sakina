@@ -1419,7 +1419,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
             'stream on <a href="/en/radio/ruqyah/">Ruqyah Radio</a>.</p></section>')
     pages.append(make_page(
         ctx, path="en/ruqyah", alt="ruqyah",
-        title="Ruqyah from the Quran: Read and Listen | Sakina",
+        title="Ruqyah Shariah | Read and Listen to Quranic Ruqyah",
         description="The ruqyah from the Holy Quran: Al-Fatiha, Ayat al-Kursi, the end of Al-Baqarah and the last "
                     "three surahs, in Arabic, with a player to listen and repeat.",
         h1="Ruqyah from the Quran: Read and Listen",
@@ -1680,8 +1680,7 @@ def build_misc(ctx: Ctx) -> list[dict]:
     pages.append(make_page(
         ctx, path="en/tasbih", alt="tasbih",
         title="Free Digital Tasbih Counter Online | Sakina",
-        description="Free digital tasbih counter, no account: Subhan Allah, istighfar and salawat with "
-                    "33/99/100/1000 targets, after-prayer sequence and vibration. Counts saved on your device.",
+        description="Count tasbih, istighfar and salawat online. Set a target or follow the after-prayer sequence. Your count stays on this device.",
         h1="Digital Tasbih Counter Online",
         intro="<p>A free dhikr counter that runs in your browser with no account and no ads: choose the "
               "dhikr and a target of 33, 99, 100, 1000 or an open count, then tap the circle or press "
@@ -1731,8 +1730,8 @@ def build_misc(ctx: Ctx) -> list[dict]:
         for i, pg in enumerate([1, 22, 42, 62, 82, 102, 121, 142, 162, 182, 201, 222, 242, 262, 282, 302, 322, 342, 362, 382, 402, 422, 442, 462, 482, 502, 522, 542, 562, 582]))
     pages.append(make_page(
         ctx, path="en/ramadan", alt="ramadan",
-        title="Ramadan 2027 Timetable (1448 AH) and Khatma Plan | Sakina",
-        description="Ramadan 2027 (1448 AH) timetable for Dubai, Cairo and Riyadh: imsak, fajr, iftar and isha for every day, with today's prayer times, Ramadan adhkar and a khatma plan.",
+        title="Ramadan 2027 Timetables and Khatma Plan | Sakina Quran",
+        description="Ramadan 2027 (1448 AH) timetables for Dubai, Abu Dhabi, Cairo and Riyadh. Check local suhoor and iftar times and plan your Quran reading.",
         h1="Ramadan on Sakina",
         intro="<p>Today's prayer times, the Ramadan timetable for your city, a simple plan to finish the Quran in the month "
               "that keeps your progress on your device with no account, and Ramadan adhkar and duas.</p>",
@@ -1808,10 +1807,9 @@ def build_misc(ctx: Ctx) -> list[dict]:
                  'Arabic for now.</p><p><a class="chip primary" data-open-ar="1" href="/#radio">Open the Sakina player</a></p></section>' + EN_HOME_GUARD)
     pages.append(make_page(
         ctx, path="en", alt="",
-        title="Sakina Quran: Listen to the Quran and Live Quran Radio",
-        description="Listen to the Quran free with no ads: live Quran radio from Cairo, Riyadh, Abu Dhabi and more, MP3 "
-                    "surahs by 240+ reciters, ruqyah, adhkar and prayer times.",
-        h1="Sakina Quran: Listen to the Holy Quran",
+        title="Sakina Quran | Read and Listen to the Quran Online Free",
+        description="Read the Holy Quran online and listen to 240+ reciters for free without ads. Explore live Quran radio, daily adhkar, ruqyah and prayer times.",
+        h1="Sakina Quran | Read and Listen to the Holy Quran",
         intro="<p>A free Quran website with no ads and no account, made as an ongoing charity. Listen to live Quran "
               "radio, recitations by well-known reciters in the Hafs narration, the ruqyah and the daily adhkar, "
               "and check today's prayer times.</p>",
