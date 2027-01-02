@@ -20,6 +20,39 @@ jobs:
         run: |
           python -m http.server 8000 > /tmp/http.log 2>&1 &
           sleep 2; mkdir -p out
+          case "$MSG" in *"[tv2q]"*) python scripts/shots_probe.py http://127.0.0.1:8000 out || true; exit 0;; esac
+          case "$MSG" in *"[phq]"*) python scripts/shots_probe.py http://127.0.0.1:8000 out || true; exit 0;; esac
+          case "$MSG" in *"[shq]"*) python scripts/shots_probe.py http://127.0.0.1:8000 out || true; exit 0;; esac
+          case "$MSG" in *"[dkq]"*) python scripts/shots_probe.py http://127.0.0.1:8000 out || true; exit 0;; esac
+          case "$MSG" in *"[qbq]"*) python scripts/shots_probe.py http://127.0.0.1:8000 out || true; exit 0;; esac
+          case "$MSG" in *"[crq]"*) python scripts/shots_probe.py http://127.0.0.1:8000 out || true; exit 0;; esac
+          case "$MSG" in *"[tvq3]"*) python scripts/shots_probe.py http://127.0.0.1:8000 out || true; exit 0;; esac
+          case "$MSG" in *"[tvq2]"*) python scripts/shots_probe.py http://127.0.0.1:8000 out || true; exit 0;; esac
+          case "$MSG" in *"[tvq]"*) python scripts/shots_probe.py http://127.0.0.1:8000 out || true; exit 0;; esac
+          case "$MSG" in *"[stq]"*) python scripts/shots_probe.py http://127.0.0.1:8000 out || true; exit 0;; esac
+          case "$MSG" in *"[mt]"*) python scripts/mt_probe.py http://127.0.0.1:8000 out || true; exit 0;; esac
+          case "$MSG" in *"[sdq]"*) python scripts/sadaqa_shot.py http://127.0.0.1:8000 out || true; exit 0;; esac
+          case "$MSG" in *"[ctime]"*) python scripts/click_time.py http://127.0.0.1:8000 out || true; exit 0;; *"[qbtn]"*) git fetch -q --depth=1 origin main && mkdir -p /tmp/m && git --work-tree=/tmp/m checkout FETCH_HEAD -- . && git checkout -q HEAD -- . && cp scripts/ui_click_timed.py /tmp/m/scripts/ && (cd /tmp/m && python -m http.server 8001 > /tmp/h1.log 2>&1 &) ; sleep 2; timeout 600 python scripts/ui_click_timed.py --base http://127.0.0.1:8000 --out out/pr.json --pages "/#quran" > out/pr360_btn.txt 2>&1 & P=$!; (cd /tmp/m && timeout 600 python scripts/ui_click_timed.py --base http://127.0.0.1:8001 --out /tmp/mm.json --pages "/#quran" > $GITHUB_WORKSPACE/out/main_btn.txt 2>&1); wait $P; exit 0;; *"[qidle]"*) git fetch -q --depth=1 origin main && mkdir -p /tmp/m && git --work-tree=/tmp/m checkout FETCH_HEAD -- . && git checkout -q HEAD -- . && (cd /tmp/m && python -m http.server 8001 > /tmp/h1.log 2>&1 &) ; sleep 2; python scripts/quran_idle.py out || true; exit 0;; esac
+          case "$MSG" in *"[radiolive]"*) python scripts/radio_live_qa.py https://sakinaquran.net out || true; exit 0;; esac
+          case "$MSG" in *"[regr]"*) bash scripts/regr_all.sh || true; exit 0;; esac
+          case "$MSG" in *"[r36s]"*) python scripts/r36s_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
+          case "$MSG" in *"[r35d]"*) python scripts/r35d_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
+          case "$MSG" in *"[r35c]"*) python scripts/r35c_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
+          case "$MSG" in *"[r35b]"*) python scripts/r35b_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
+          case "$MSG" in *"[dock]"*) python scripts/dock_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
+          case "$MSG" in *"[r28]"*) python scripts/r28_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
+          case "$MSG" in *"[cvbase]"*|*"[cvnew]"*) python scripts/cv_shots.py http://127.0.0.1:8000 out || true; python scripts/trace_home.py http://127.0.0.1:8000 out || true; exit 0;;
+          *"[cssblock]"*) python scripts/trace_home.py http://127.0.0.1:8000 out; BLOCK=ui-part2.css python scripts/trace_home.py http://127.0.0.1:8000 out; BLOCK=scene-alive.js python scripts/trace_home.py http://127.0.0.1:8000 out; BLOCK=ui-refresh.js python scripts/trace_home.py http://127.0.0.1:8000 out || true; exit 0;; esac
+          case "$MSG" in *"[trace]"*) python scripts/trace_home.py http://127.0.0.1:8000 out || true; exit 0;; esac
+          case "$MSG" in *"[r6711]"*) python scripts/f11_qa.py http://127.0.0.1:8000 out || true; python scripts/r67_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
+          case "$MSG" in *"[f11]"*) python scripts/f11_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
+          case "$MSG" in *"[r86]"*) python scripts/r86_qa.py http://127.0.0.1:8000 out || true; python scripts/scene_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
+          case "$MSG" in *"[s8]"*) python scripts/s8_qa.py http://127.0.0.1:8000 out || true; python scripts/r129_qa.py http://127.0.0.1:8000 out || true; python scripts/scene_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
+          case "$MSG" in *"[r7677]"*) python scripts/r77_qa.py http://127.0.0.1:8000 out || true; python scripts/r76_qa.py http://127.0.0.1:8000 out || true; python scripts/scene_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
+          case "$MSG" in *"[r77]"*) python scripts/r77_qa.py http://127.0.0.1:8000 out || true; python scripts/scene_qa.py http://127.0.0.1:8000 out || true; python scripts/r128_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
+          case "$MSG" in *"[r73]"*) python scripts/r73_qa.py http://127.0.0.1:8000 out || true; python scripts/r123_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
+          case "$MSG" in *"[r74]"*) python scripts/r74_qa.py http://127.0.0.1:8000 out || true; python scripts/scene_qa.py http://127.0.0.1:8000 out || true; python scripts/r130_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
+          case "$MSG" in *"[c304]"*|*"[c305]"*|*"[c302]"*) python scripts/scene_qa.py http://127.0.0.1:8000 out || true; python scripts/r128_qa.py http://127.0.0.1:8000 out || true; python scripts/r129_qa.py http://127.0.0.1:8000 out || true; python scripts/r130_qa.py http://127.0.0.1:8000 out || true; python scripts/fs_qa.py http://127.0.0.1:8000 out || true; python scripts/r123_qa.py http://127.0.0.1:8000 out || true; python scripts/part2_diff.py http://127.0.0.1:8000 out || true; exit 0;; esac
           case "$MSG" in *"[r130]"*) python scripts/r130_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
           case "$MSG" in *"[r129]"*) python scripts/r129_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
           case "$MSG" in *"[r128]"*) python scripts/r128_qa.py http://127.0.0.1:8000 out || true; exit 0;; esac
