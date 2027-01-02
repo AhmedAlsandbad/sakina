@@ -110,8 +110,6 @@
     "html[data-motion='reduce'] :is(.tvm .tvm-scan,.tvm .tvm-ant,.tv-pick){animation:none}" +
     "html.kb-open .tvm,html.gd-open .tvm,html.tv-tour .tvm{opacity:0;pointer-events:none}" +
     /* the sound switch on the cabinet */
-    ".tvs-snd{position:absolute;top:-22px;inset-inline-start:14px;width:44px;height:44px;padding:0;border:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 35% 30%,#f4dfae,#c99a4e 60%,#8a5a22);box-shadow:0 3px 0 #3d2210,0 5px 8px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.5);color:#4a2a10;display:grid;place-items:center}" +
-    ".tvs-snd svg{width:20px;height:20px}.tvs-snd[aria-pressed='true']{color:#8a1f12}.tvs-snd:focus-visible{outline:2px solid #f3d48f;outline-offset:3px}" +
     ".tvs-lamp{position:absolute;top:-6px;inset-inline-end:22px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffd7a0,#e0542f 60%,#8a1f12);box-shadow:0 0 8px rgba(255,120,60,.8)}" +
     /* the tour: the TV stands small at the foot of the screen and the page moves under it, each part lit in turn */
     ".tvt{position:fixed;z-index:99986;left:50%;translate:-50% 0;bottom:calc(var(--dock-h,80px) + 12px + env(safe-area-inset-bottom,0px));width:min(calc(100vw - 20px),460px);padding:10px 10px 10px;border-radius:22px;font-family:var(--f-body);" +
@@ -130,7 +128,39 @@
     ".tv-fix{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}.tv-fix b{font-size:.8125rem;color:var(--s-acc);font-weight:600}" +
     ".tv-det{margin:0 0 10px;border-radius:14px;background:var(--s-card);border:1px solid var(--s-line)}.tv-det>summary{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;cursor:pointer;list-style:none;font-weight:600}" +
     ".tv-det>summary::-webkit-details-marker{display:none}.tv-det>summary::after{content:'';margin-inline-start:auto;width:8px;height:8px;border-inline-end:2px solid var(--s-dim);border-bottom:2px solid var(--s-dim);transform:rotate(45deg);transition:transform .2s ease}.tv-det[open]>summary::after{transform:rotate(-135deg)}" +
-    ".tv-det ul{margin:0;padding:0 18px 14px 14px;padding-inline-start:30px;font-size:.9375rem;line-height:1.8}.tv-det li{margin:0 0 6px}.tv-det .tv-go{display:inline-block;margin:0 14px 14px}";
+    ".tv-det ul{margin:0;padding:0 18px 14px 14px;padding-inline-start:30px;font-size:.9375rem;line-height:1.8}.tv-det li{margin:0 0 6px}.tv-det .tv-go{display:inline-block;margin:0 14px 14px}" +
+    /* ===== v2 look (his note «كبير والتصميم حاسه مش جذاب»): a real set, not a panel. It stands between the header and the tabs,
+       about 88% of the width and at most 70% of the height, a walnut cabinet with a dark curved glass on the left and the classic
+       column on the right: the channel dial, the power knob, the speaker grille and the brand plate; push keys under the glass, short legs. */
+    ".tvo{top:var(--tv-t,0);bottom:var(--tv-b,0)}" +
+    ".tvs{top:50%;bottom:auto;height:min(640px,70vh,calc(100% - 56px));width:min(88vw,560px);translate:-50% -46%;display:flex;flex-direction:column;gap:10px;padding:14px 14px 14px;border-radius:26px;max-height:none}" +
+    "@media(min-height:960px){.tvs{top:50%;height:min(640px,70vh,calc(100% - 56px));translate:-50% -46%}}" +
+    ".tvs::before{border-radius:21px}" +
+    ".tvs-ant{top:-30px}.tvs-ant svg{display:block;transform-origin:50% 100%;animation:tvAnt 6s ease-in-out infinite}" +
+    ".tvs-face{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 60px;gap:12px;direction:ltr}" +
+    ".tvs-face>.tvs-scr{direction:rtl}" +
+    ".tvs-scr,html[data-theme='dark'] .tvs-scr{--s-bg:#22302b;--s-bg2:#070c0a;--s-ink:#f3e7ca;--s-dim:#b9b19b;--s-line:rgba(243,231,202,.13);--s-card:rgba(255,238,196,.055);--s-acc:#e8c57e;border-radius:30px/40px;text-shadow:0 0 7px rgba(255,214,140,.14)}" +
+    ".tvs-scr::after{animation:tvBreath 4.8s ease-in-out infinite alternate}@keyframes tvBreath{from{opacity:.82}to{opacity:1}}" +
+    ".tvs-side{display:flex;flex-direction:column;align-items:center;gap:12px;padding:10px 0 8px;border-radius:16px;background:linear-gradient(180deg,#6b3d1b,#4a270e);box-shadow:inset 0 2px 5px rgba(0,0,0,.45),inset 0 -1px 0 rgba(255,210,150,.15)}" +
+    ".tvs-side .tvs-dial{width:50px;height:50px}.tvs-side .tvs-knob{width:44px;height:44px}" +
+    ".tvs-grill{flex:1;width:38px;min-height:36px;border-radius:9px;background:repeating-linear-gradient(0deg,#2c1707 0 3px,#8f6739 3px 5px);box-shadow:inset 0 1px 3px rgba(0,0,0,.6),0 1px 0 rgba(255,220,170,.15)}" +
+    ".tvs-side .tvs-lamp{position:static;flex:none}" +
+    ".tvs-side .tvs-plate{position:static;translate:none;padding:1px 8px;font-size:.6875rem;line-height:1.5}" +
+    ".tvs-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:5px;border-radius:12px;background:rgba(40,20,6,.5);box-shadow:inset 0 2px 4px rgba(0,0,0,.5)}" +
+    ".tvs-key{min-height:44px;font-size:.75rem;line-height:1.2;border-radius:8px;box-shadow:0 3px 0 #9d7a45,0 4px 4px rgba(0,0,0,.3)}.tvs-key .n{font-size:.6875rem}" +
+    ".tvs-key[aria-selected='true']{translate:0 2px;box-shadow:0 1px 0 #9d7a45,inset 0 2px 3px rgba(80,50,10,.35)}" +
+    ".tvs-leg{position:absolute;bottom:-11px;left:16%;width:26px;height:12px;border-radius:0 0 6px 6px;background:linear-gradient(#4a2a10,#2e1808);box-shadow:0 3px 4px rgba(0,0,0,.35)}.tvs-leg2{left:auto;right:16%}" +
+    /* the picture: a smaller scale for the glass, tighter steps */
+    ".tvs-body{padding:20px 16px 24px}.tv-h{font-size:1.375rem;margin-bottom:2px}.tv-lead{font-size:.875rem;line-height:1.7;margin-bottom:16px}" +
+    ".tv-sec{margin-bottom:20px}.tv-sec>h3{font-size:.9375rem;margin-bottom:8px;color:var(--s-acc)}" +
+    ".tv-row{min-height:52px;padding:8px 10px;gap:10px;grid-template-columns:34px minmax(0,1fr) auto}.tv-ic{width:34px;height:34px;border-radius:10px}.tv-ic svg{width:19px;height:19px}" +
+    ".tv-row b.t{font-size:.9375rem}.tv-row small{font-size:.75rem}.tv-go{padding:4px 10px;font-size:.75rem}" +
+    ".tv-hero{padding:16px 14px;margin-bottom:20px;border-radius:16px}.tv-hero b{font-size:1.25rem}.tv-hero small{font-size:.875rem}" +
+    ".tv-p{font-size:.9375rem;line-height:1.8;margin-bottom:12px}" +
+    ".tv-grid{gap:8px}.tv-tile{min-height:0;flex-direction:row;align-items:center;gap:10px;padding:10px;min-height:52px}.tv-tile b{font-size:.875rem}" +
+    ".tv-det>summary{min-height:52px;padding:8px 12px;font-size:.9375rem}.tv-det ul{font-size:.875rem;line-height:1.75}" +
+    ".tvs-body.roll{animation:tvRoll .24s cubic-bezier(.33,1,.68,1)}@keyframes tvRoll{from{transform:translateY(-14px);opacity:.4}to{transform:none;opacity:1}}" +
+    "@media(prefers-reduced-motion:reduce){.tvs-ant svg,.tvs-scr::after,.tvs-body.roll{animation:none}}html[data-motion='reduce'] :is(.tvs-ant svg,.tvs-scr::after,.tvs-body.roll){animation:none}";
 
   var MINI = '<svg viewBox="0 0 64 62" aria-hidden="true"><defs>' +
     '<linearGradient id="tvW" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a8703f"/><stop offset="1" stop-color="#6e3f1d"/></linearGradient>' +
@@ -154,14 +184,28 @@
     '<circle cx="28" cy="28" r="13" fill="#f6e6bf" stroke="#8a5a22"/><g class="tvs-ptr"><path d="M28 28V16" stroke="#8a1f12" stroke-width="2.4" stroke-linecap="round"/><circle cx="28" cy="28" r="2.6" fill="#4a2a10"/></g></svg>';
   var KNOB = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="14" fill="#f6e6bf" stroke="#8a5a22"/><path d="M24 15v7" stroke="#8a1f12" stroke-width="2.4" stroke-linecap="round"/><path d="M18.5 19a8 8 0 1 0 11 0" fill="none" stroke="#4a2a10" stroke-width="1.8" stroke-linecap="round"/></svg>';
   var SEARCH_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
-  var SND_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
-  var SND_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="m17 9 5 6M22 9l-5 6"/></svg>';
 
-  var mini, tag, ov, set, scr, body, noise, onBar, keys = [], dial, pow, snd, ch = 0, open = false, busy = false, typing = false, last = null, mounted = null;
+  var mini, tag, ov, set, scr, body, noise, onBar, keys = [], dial, pow, ch = 0, open = false, busy = false, typing = false, last = null, mounted = null;
 
   /* ---------- the picture on each channel ---------- */
   function tabIcon(nav) { var s = $('.tabs-bottom a[data-nav="' + nav + '"] svg'); return s ? s.outerHTML : ""; }
   function btnIcon(id) { var b = D.getElementById(id), s = b && b.querySelector("svg"); return s ? s.outerHTML : ""; }
+  /* each page its own small line icon (one stroke family, 24 grid) */
+  var IC = {
+    reciters: '<path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/>',
+    mushaf: '<path d="M4 5.5C6.5 4 9.5 4 12 5.5 14.5 4 17.5 4 20 5.5V19c-2.5-1.5-5.5-1.5-8 0-2.5-1.5-5.5-1.5-8 0z"/><path d="M12 5.5V19"/>',
+    tasbih: '<circle cx="12" cy="4.5" r="1.6"/><circle cx="17.3" cy="6.7" r="1.6"/><circle cx="19.5" cy="12" r="1.6"/><circle cx="17.3" cy="17.3" r="1.6"/><circle cx="6.7" cy="6.7" r="1.6"/><circle cx="4.5" cy="12" r="1.6"/><circle cx="6.7" cy="17.3" r="1.6"/><path d="M12 19v3"/>',
+    khatma: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/>',
+    progress: '<path d="M5 20V12M10 20V8M15 20v-5M20 20V5"/>',
+    quiz: '<circle cx="12" cy="12" r="8.5"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+    ramadan: '<path d="M15.5 4.5a7.5 7.5 0 1 0 4 13.2A8.5 8.5 0 0 1 15.5 4.5z"/><path d="m18 6 .5 1.5L20 8l-1.5.5L18 10l-.5-1.5L16 8l1.5-.5z"/>',
+    hisn: '<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/>',
+    hadith: '<path d="M7 4h10a2 2 0 0 1 2 2v13l-3-2-3 2-3-2-3 2V6a2 2 0 0 1 2-2z"/><path d="M9 9h6M9 12.5h6"/>',
+    why: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    sources: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7L12 6.3"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'
+  };
+  function ico(k) { if (!IC[k]) return tabIcon(k); return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[k] + "</svg>"; }
+  function tile(attrs, ic, t) { return '<button type="button" class="tv-tile" ' + attrs + '><span class="tv-ic">' + ic + "</span><b>" + esc(t) + "</b></button>"; }
   function row(attrs, ic, t, s, go) {
     return "<li><button type=\"button\" class=\"tv-row\" " + attrs + '><span class="tv-ic">' + ic + '</span><span><b class="t">' + esc(t) + "</b>" + (s ? "<small>" + esc(s) + "</small>" : "") + "</span>" + (go ? '<span class="tv-go">' + esc(go) + "</span>" : "") + "</button></li>";
   }
@@ -194,10 +238,9 @@
       "الأسهم تعرض مواعيد يوم تاني، وزرار الموقع يحسبها لمكانك.",
       "القبلة بالبوصلة من مكانك، وتحت فيه مواقيت المدن وأذكار بعد الصلاة ورمضان."]]
   ];
-  var PAGES = [["/mushaf/", "المصحف المدني", "المصحف بصفحاته الـ٦٠٤، ورقم الصفحة من ٦٠٤."], ["/tasbih/", "السبحة", "عدّاد للتسبيح ٣٣ أو ١٠٠ أو من غير حد."],
-    ["/khatma/", "جدول الختمة", "قسّم المصحف على ١٠ أو ١٥ أو ٢٠ أو ٣٠ يوم."], ["/progress/", "تقدمي", "الأيام اللي قريت أو سمعت فيها."],
-    ["/memorization-quiz/", "اختبار الحفظ", "أسئلة سريعة من السور اللي بتحفظها."], ["/ramadan/", "رمضان", "الإمساكية وخطة الختمة في رمضان."],
-    ["/hisn-al-muslim/", "حصن المسلم", "أذكار مختارة حسب الموقف."], ["/hadith/", "أحاديث", "أحاديث صحيحة في الذكر والدعاء."]];
+  var PAGES = [["/mushaf/", "المصحف المدني", "mushaf"], ["/reciters/", "القرّاء", "reciters"], ["/tasbih/", "السبحة", "tasbih"], ["/khatma/", "جدول الختمة", "khatma"],
+    ["/progress/", "تقدمي", "progress"], ["/memorization-quiz/", "اختبار الحفظ", "quiz"], ["/ramadan/", "رمضان", "ramadan"], ["/hisn-al-muslim/", "حصن المسلم", "hisn"],
+    ["/hadith/", "أحاديث", "hadith"], ["/adhkar/", "الأذكار", "adhkar"]];
   function guide() {
     var o = '<p class="tv-k">القناة ١</p><h2 class="tv-h">دليل سكينة</h2><p class="tv-lead">جولة على الموقع كله، أو اقرأ كل قسم بيعمل إيه.</p>';
     o += '<button type="button" class="tv-hero tv-pick" data-act="tour"><span class="tv-k">جولة</span><b>خدني جولة على الموقع</b><small>الصفحة هتتحرك لكل جزء وينوّر، وأنا أشرحه. الرئيسية وكل التابات.</small><span class="tv-go">ابدأ الجولة</span></button>';
@@ -208,7 +251,7 @@
     var top = [["themeBtn", "الوضع", "ورقي بالنهار، وليلي بالليل، أو تلقائي يمشي مع المغرب والشروق."], ["textSizeBtn", "حجم الخط", "كبّر الكلام أو صغّره على راحتك."], ["remindersBtn", "التنبيهات", "تنبيه بمواعيد الصلاة على موبايلك."], ["installBtn", "ضيفها لشاشتك", "سكينة تبقى زي التطبيق على الشاشة الرئيسية."]];
     o += '<div class="tv-sec"><h3>الأزرار اللي فوق</h3><ul class="tv-list">' + top.filter(function (t) { return D.getElementById(t[0]); }).map(function (t) { return row('data-btn="' + t[0] + '"', btnIcon(t[0]), t[1], t[2], ""); }).join("") +
       row('data-href="/en/"', "<b>EN</b>", "English", "النسخة الإنجليزية من سكينة.", "") + "</ul></div>";
-    o += '<div class="tv-sec"><h3>صفحات مهمة</h3><ul class="tv-list">' + PAGES.map(function (p) { return row('data-href="' + p[0] + '"', tabIcon(/tasbih|hisn|hadith/.test(p[0]) ? "adhkar" : "quran"), p[1], p[2], "افتح"); }).join("") + "</ul></div>";
+    o += '<div class="tv-sec"><h3>صفحات مهمة</h3><div class="tv-grid">' + PAGES.map(function (p) { return tile('data-href="' + p[0] + '"', ico(p[2]), p[1]); }).join("") + "</div></div>";
     return o;
   }
   function search() {
@@ -236,22 +279,22 @@
     if (st && $('#stations .st[data-st="' + st.id + '"]')) cont.push(row('data-station="' + esc(st.id) + '"', tabIcon("radio"), "إذاعة " + (st.full || st.name), "آخر إذاعة سمعتها.", "شغّل"));
     if (cont.length) o += '<div class="tv-sec"><h3>كمّل من مكانك</h3><ul class="tv-list">' + cont.join("") + "</ul></div>";
     var POOL = [
-      ["ayah", "آية اليوم", "آية كل يوم مع تفسيرها.", 'data-scroll="ayahDay"', "quran"],
-      ["tasbih", "السبحة", "عدّاد للتسبيح، ٣٣ أو ١٠٠ أو من غير حد.", 'data-href="/tasbih/"', "adhkar"],
-      ["khatma", "خطة ختمة", "قسّم المصحف على الأيام اللي تختارها.", 'data-href="/khatma/"', "quran"],
+      ["ayah", "آية اليوم", "آية كل يوم مع تفسيرها.", 'data-scroll="ayahDay"', "mushaf"],
+      ["tasbih", "السبحة", "عدّاد للتسبيح، ٣٣ أو ١٠٠ أو من غير حد.", 'data-href="/tasbih/"', "tasbih"],
+      ["khatma", "خطة ختمة", "قسّم المصحف على الأيام اللي تختارها.", 'data-href="/khatma/"', "khatma"],
       ["ruqyah", "الرقية الشرعية", "تسمعها كاملة بالترتيب.", 'data-tab="ruqyah"', "ruqyah"],
       ["qibla", "اتجاه القبلة", "من مكانك، بالبوصلة.", 'data-qibla="1"', "prayer"],
-      ["quiz", "اختبر حفظك", "أسئلة سريعة من السور اللي بتحفظها.", 'data-href="/memorization-quiz/"', "quran"],
+      ["quiz", "اختبر حفظك", "أسئلة سريعة من السور اللي بتحفظها.", 'data-href="/memorization-quiz/"', "quiz"],
       ["wird", "ورد الأسبوع", "جزء صغير كل يوم.", 'data-href="/weekly-wird/"', "quran"],
-      ["days", "أيامك مع القرآن", "الأيام اللي قريت أو سمعت فيها.", 'data-href="/progress/"', "quran"]
+      ["days", "أيامك مع القرآن", "الأيام اللي قريت أو سمعت فيها.", 'data-href="/progress/"', "progress"]
     ].filter(function (p) { return p[0] !== "ayah" || D.getElementById("ayahDay"); });
     var seen = get("tv:seen", []); if (!Array.isArray(seen)) seen = [];
     var fresh = POOL.filter(function (p) { return seen.indexOf(p[0]) < 0; }); if (fresh.length < 2) { seen = []; fresh = POOL.slice(); }
     var start = Math.floor(Math.random() * fresh.length), two = [fresh[start], fresh[(start + 1) % fresh.length]].filter(function (p, i, a) { return a.indexOf(p) === i; });
     put("tv:seen", seen.concat(two.map(function (p) { return p[0]; })).slice(-6));
-    o += '<div class="tv-sec"><h3>جرّب كمان</h3><ul class="tv-list">' + two.map(function (p) { return row(p[3], tabIcon(p[4]), p[1], p[2], "افتح"); }).join("") + "</ul></div>";
-    var TILES = [["الإذاعة", 'data-act="radio"', "radio"], ["كمّل القراءة", rr && !rr.hidden ? 'data-click="#resumeRead"' : 'data-tab="quran"', "quran"], ["أذكار دلوقتي", lead.a.indexOf("adhkar") > 0 ? lead.a : 'data-tab="adhkar"', "adhkar"], ["الصلاة والقبلة", 'data-tab="prayer"', "prayer"], ["السبحة", 'data-href="/tasbih/"', "adhkar"], ["الختمة", 'data-href="/khatma/"', "quran"]];
-    o += '<div class="tv-sec"><h3>اختصارات</h3><div class="tv-grid">' + TILES.map(function (t) { return '<button type="button" class="tv-tile" ' + t[1] + '><span class="tv-ic">' + tabIcon(t[2]) + "</span><b>" + t[0] + "</b></button>"; }).join("") + "</div></div>";
+    o += '<div class="tv-sec"><h3>جرّب كمان</h3><ul class="tv-list">' + two.map(function (p) { return row(p[3], ico(p[4]), p[1], p[2], "افتح"); }).join("") + "</ul></div>";
+    var TILES = [["الإذاعة", 'data-act="radio"', "radio"], ["كمّل القراءة", rr && !rr.hidden ? 'data-click="#resumeRead"' : 'data-tab="quran"', "quran"], ["أذكار دلوقتي", lead.a.indexOf("adhkar") > 0 ? lead.a : 'data-tab="adhkar"', "adhkar"], ["الصلاة والقبلة", 'data-tab="prayer"', "prayer"], ["السبحة", 'data-href="/tasbih/"', "tasbih"], ["الختمة", 'data-href="/khatma/"', "khatma"]];
+    o += '<div class="tv-sec"><h3>اختصارات</h3><div class="tv-grid">' + TILES.map(function (t) { return tile(t[1], ico(t[2]), t[0]); }).join("") + "</div></div>";
     o += '<button type="button" class="tv-btn" data-act="tour">جولة على الموقع</button>';
     return o;
   }
@@ -261,10 +304,10 @@
     o += '<p class="tv-p">من غير إعلانات ومن غير حساب. اللي بتحفظه، زي مكانك في المصحف ومفضلتك والمدن، بيفضل على جهازك بس.</p>';
     o += '<p class="tv-p">بيشتغل على الموبايل والكمبيوتر، وتقدر تضيفه لشاشتك الرئيسية زي التطبيق، وفيه نسخة إنجليزية.</p>';
     o += '<p class="tv-p">والموقع كله صدقة جارية على أرواح ناس غاليين.</p>';
-    o += '<div class="tv-sec"><h3>صفحات الأقسام</h3><ul class="tv-list">' +
-      [["/radio/", "radio", "الإذاعات"], ["/quran/", "quran", "المصحف الإلكتروني"], ["/reciters/", "quran", "القرّاء"], ["/ruqyah/", "ruqyah", "الرقية الشرعية"], ["/adhkar/", "adhkar", "الأذكار"], ["/prayer-times/", "prayer", "مواقيت الصلاة"]]
-        .map(function (p) { return row('data-href="' + p[0] + '"', tabIcon(p[1]), p[2], "", "افتح"); }).join("") + "</ul></div>";
-    o += '<ul class="tv-list">' + row('data-href="/why-sakina/"', tabIcon("quran"), "ليه عملت سكينة", "الحكاية من الأول.", "اقرأ") + row('data-href="/sources/"', tabIcon("adhkar"), "المصادر", "منين النصوص والتلاوات والمواقيت.", "اقرأ") + "</ul>";
+    o += '<div class="tv-sec"><h3>صفحات الأقسام</h3><div class="tv-grid">' +
+      [["/radio/", "radio", "الإذاعات"], ["/quran/", "mushaf", "المصحف الإلكتروني"], ["/reciters/", "reciters", "القرّاء"], ["/ruqyah/", "ruqyah", "الرقية الشرعية"], ["/adhkar/", "adhkar", "الأذكار"], ["/prayer-times/", "prayer", "مواقيت الصلاة"]]
+        .map(function (p) { return tile('data-href="' + p[0] + '"', ico(p[1]), p[2]); }).join("") + "</div></div>";
+    o += '<ul class="tv-list">' + row('data-href="/why-sakina/"', ico("why"), "ليه عملت سكينة", "الحكاية من الأول.", "اقرأ") + row('data-href="/sources/"', ico("sources"), "المصادر", "منين النصوص والتلاوات والمواقيت.", "اقرأ") + "</ul>";
     return o;
   }
   var PAINT = { guide: guide, search: search, now: now, about: about };
@@ -321,23 +364,7 @@
     })();
   }
 
-  /* ---------- sound: a very soft short click, never over Quran, and a switch that keeps it quiet ---------- */
-  var ac = null;
-  function muted() { return !!get("tv:mute", false); }
-  function quiet() { if (muted()) return true; try { var i = app.info && app.info(); if (i && i.playing) return true; } catch (e) {} return [].some.call(D.querySelectorAll("audio,video"), function (m) { return !m.paused && !m.muted; }); }
-  function click(soft) {
-    if (quiet()) return;
-    try {
-      ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume();
-      var t = ac.currentTime, len = soft ? .07 : .12, n = Math.floor(ac.sampleRate * len), buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0);
-      for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
-      var src = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
-      f.type = "lowpass"; f.frequency.value = 1300; g.gain.value = soft ? .012 : .018;
-      src.buffer = buf; src.connect(f); f.connect(g); g.connect(ac.destination); src.start(t);
-      var o = ac.createOscillator(), og = ac.createGain(); o.type = "sine"; o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(70, t + .06);
-      og.gain.setValueAtTime(soft ? .012 : .02, t); og.gain.exponentialRampToValueAtTime(.0001, t + .08); o.connect(og); og.connect(ac.destination); o.start(t); o.stop(t + .09);
-    } catch (e) {}
-  }
+  /* Jan 2 («الغي صوت الوش خالص»): the TV makes no sound at all; the static is only seen */
   function snow(ms, done) {
     if (calm()) { if (done) done(); return; }
     var c = noise, x = c.getContext("2d"), w = c.width = 96, h = c.height = 128, img = x.createImageData(w, h), t0 = performance.now(), roll = 0;
@@ -350,7 +377,6 @@
       if (t - t0 < ms) requestAnimationFrame(f); else { c.classList.remove("on"); if (done) done(); }
     })(t0);
   }
-  function sndPaint() { if (!snd) return; var m = muted(); snd.innerHTML = m ? SND_OFF : SND_ON; snd.setAttribute("aria-pressed", m ? "true" : "false"); snd.setAttribute("aria-label", m ? "الصوت مقفول. دوس تفتحه" : "اقفل صوت التلفزيون"); }
 
   /* ---------- channels ---------- */
   function tune(n, how) {
@@ -362,7 +388,7 @@
     var paint = function () { body.innerHTML = PAINT[CH[n][0]](); body.scrollTop = 0; if (CH[n][0] === "search") wireSearch(); body.classList.remove("dark"); };
     put("tv:ch", CH[n][0]); track("tv_channel", { channel: CH[n][0], how: how || "" });
     if (how === "first") { paint(); return; }
-    body.classList.add("dark"); click(true); snow(200, paint); if (calm()) paint();
+    body.classList.add("dark"); snow(180, function () { paint(); if (!calm()) { body.classList.remove("roll"); void body.offsetWidth; body.classList.add("roll"); } }); if (calm()) paint();
   }
 
   /* what a tap inside the glass does */
@@ -454,7 +480,7 @@
     };
     toView(s[0], function () {
       if (tok !== ttoken || tdone) return;
-      if (!s[1]) { scrollTo({ top: 0, behavior: calm() ? "auto" : "smooth" }); fillText(); click(true); return; }
+      if (!s[1]) { scrollTo({ top: 0, behavior: calm() ? "auto" : "smooth" }); fillText(); return; }
       var tries = 0;
       (function find() {
         if (tok !== ttoken || tdone) return;
@@ -462,7 +488,7 @@
         if (!el) { if (++tries < 12) { setTimeout(find, 120); return; }
           /* this part is not on the page right now (like «كمّل» before anything was read): the tour steps past it */
           var nx = n + dir; if (nx >= 0 && nx < TOUR.length) { tStep(nx, dir); } else { fillText(); } return; }
-        fillText(); click(true);
+        fillText();
         var fixed = getComputedStyle(el).position === "fixed" || el.closest(".tabs-bottom,header.top");
         if (!fixed) {
           var r = el.getBoundingClientRect(), top = headH() + 12, low = tv.getBoundingClientRect().top - 16, room = low - top;
@@ -488,15 +514,14 @@
   /* ---------- on and off ---------- */
   function build() {
     ov = D.createElement("div"); ov.className = "tvo"; ov.hidden = true; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "تلفزيون سكينة");
-    ov.innerHTML = '<div class="tvo-bg"></div><div class="tvs"><span class="tvs-ant">' + ANT + '</span><span class="tvs-plate" aria-hidden="true">سكينة</span><i class="tvs-lamp" aria-hidden="true"></i><button type="button" class="tvs-snd"></button>' +
-      '<div class="tvs-scr"><div class="tvs-body" tabindex="-1" role="tabpanel"></div><canvas class="tvs-noise" aria-hidden="true"></canvas><i class="tvs-on" aria-hidden="true"></i></div>' +
-      '<div class="tvs-ctl"><button type="button" class="tvs-knob" aria-label="اقفل التلفزيون">' + KNOB + '</button>' +
+    ov.innerHTML = '<div class="tvo-bg"></div><div class="tvs"><span class="tvs-ant">' + ANT + '</span>' +
+      '<div class="tvs-face"><div class="tvs-scr"><div class="tvs-body" tabindex="-1" role="tabpanel"></div><canvas class="tvs-noise" aria-hidden="true"></canvas><i class="tvs-on" aria-hidden="true"></i></div>' +
+      '<div class="tvs-side"><button type="button" class="tvs-dial">' + DIAL + '</button><button type="button" class="tvs-knob" aria-label="اقفل التلفزيون">' + KNOB + '</button><i class="tvs-grill" aria-hidden="true"></i><i class="tvs-lamp" aria-hidden="true"></i><span class="tvs-plate" aria-hidden="true">سكينة</span></div></div>' +
       '<div class="tvs-keys" role="tablist" aria-label="القنوات">' + CH.map(function (c, i) { return '<button type="button" class="tvs-key" role="tab" aria-selected="false"><span class="n">' + ard(i + 1) + "</span>" + c[1] + "</button>"; }).join("") + "</div>" +
-      '<button type="button" class="tvs-dial">' + DIAL + "</button></div></div>";
+      '<i class="tvs-leg" aria-hidden="true"></i><i class="tvs-leg tvs-leg2" aria-hidden="true"></i></div>';
     D.body.appendChild(ov);
-    set = $(".tvs", ov); scr = $(".tvs-scr", ov); body = $(".tvs-body", ov); noise = $(".tvs-noise", ov); onBar = $(".tvs-on", ov); snd = $(".tvs-snd", ov);
+    set = $(".tvs", ov); scr = $(".tvs-scr", ov); body = $(".tvs-body", ov); noise = $(".tvs-noise", ov); onBar = $(".tvs-on", ov);
     keys = [].slice.call(ov.querySelectorAll(".tvs-key")); dial = $(".tvs-dial", ov); pow = $(".tvs-knob", ov);
-    sndPaint(); snd.addEventListener("click", function () { put("tv:mute", !muted()); sndPaint(); track("tv_sound", { on: muted() ? 0 : 1 }); });
     keys.forEach(function (k, i) { k.addEventListener("click", function () { tune(i, "key"); }); });
     $(".tvs-keys", ov).addEventListener("keydown", function (e) { var dir = e.key === "ArrowLeft" ? 1 : e.key === "ArrowRight" ? -1 : 0; if (!dir) return; e.preventDefault(); tune(ch + dir, "key"); keys[ch].focus(); });
     var sx = 0, moved = false, startCh = 0;
@@ -522,8 +547,8 @@
     var small = "translate(" + dx + "px," + dy + "px) scale(" + sx + "," + sy + ")";
     set.style.transition = "none"; set.style.transform = reverse ? "none" : small; set.style.opacity = reverse ? "1" : ".6";
     set.getBoundingClientRect();
-    set.style.transition = "transform .46s " + EASE + ",opacity .3s ease"; set.style.transform = reverse ? small : "none"; set.style.opacity = reverse ? "0" : "1";
-    setTimeout(done, 470);
+    set.style.transition = "transform " + (reverse ? ".34s cubic-bezier(.5,0,.75,0)" : ".44s cubic-bezier(.34,1.32,.64,1)") + ",opacity .26s ease"; set.style.transform = reverse ? small : "none"; set.style.opacity = reverse ? "0" : "1";
+    setTimeout(done, reverse ? 350 : 450);
   }
   function show() {
     if (open || busy || !tdone) return; busy = true; open = true; last = D.activeElement;
@@ -531,11 +556,12 @@
     var saved = get("tv:ch", ""), first = !get("tv:opened", 0), start = first ? 0 : Math.max(0, CH.map(function (c) { return c[0]; }).indexOf(saved || "now"));
     put("tv:opened", Date.now());
     var from = miniBox();
+    ov.style.setProperty("--tv-t", Math.round(headH()) + "px"); ov.style.setProperty("--tv-b", Math.round(dockH()) + "px");
     ov.hidden = false; R.classList.add("tv-open"); mini.classList.add("off"); if (tag) tag.classList.remove("in");
     body.classList.add("dark"); body.innerHTML = ""; ch = -1;
     requestAnimationFrame(function () { ov.classList.add("in"); });
     track("tv_open", { first: first ? 1 : 0 });
-    var on = function () { tune(start, "first"); body.classList.add("dark"); click(false);
+    var on = function () { tune(start, "first"); body.classList.add("dark");
       if (calm()) { body.classList.remove("dark"); busy = false; body.focus({ preventScroll: true }); return; }
       onBar.className = "tvs-on up"; setTimeout(function () { snow(220, function () { body.classList.remove("dark"); busy = false; try { body.focus({ preventScroll: true }); } catch (e) { body.focus(); } }); }, 170); };
     if (calm()) { set.style.transform = "none"; set.style.opacity = "1"; on(); return; }
@@ -566,23 +592,25 @@
     if (!anim) requestAnimationFrame(function () { mini.classList.remove("drag"); });
   }
   function wireDrag() {
-    var sx = 0, sy = 0, ox = 0, oy = 0, drag = false, down = false, pid = 0;
+    var sx = 0, sy = 0, ox = 0, oy = 0, drag = false, down = false, pid = 0, lx = 0, ly = 0, lt = 0, vx = 0, vy = 0;
     mini.addEventListener("pointerdown", function (e) { if (e.button > 0) return; down = true; drag = false; pid = e.pointerId; sx = e.clientX; sy = e.clientY; var r = mini.getBoundingClientRect(); ox = sx - r.left; oy = sy - r.top; });
     mini.addEventListener("pointermove", function (e) {
       if (!down || e.pointerId !== pid) return;
       if (!drag && Math.hypot(e.clientX - sx, e.clientY - sy) < 7) return;
       if (!drag) { drag = true; try { mini.setPointerCapture(pid); } catch (er) {} mini.classList.add("drag"); mini.classList.remove("tuck-l", "tuck-r", "peek"); if (tag) tag.classList.remove("in"); }
       mini.style.left = (e.clientX - ox) + "px"; mini.style.top = (e.clientY - oy) + "px";
+      var now = performance.now(), dt = Math.max(1, now - lt); if (lt) { vx = .8 * ((e.clientX - lx) / dt) + .2 * vx; vy = .8 * ((e.clientY - ly) / dt) + .2 * vy; } lx = e.clientX; ly = e.clientY; lt = now;
     });
     function up(e) {
       if (!down || e.pointerId !== pid) return; down = false;
       if (!drag) return;
       drag = false; mini.classList.remove("drag");
-      var cx = e.clientX, edge = 28;
+      /* a throw carries it on a little before it settles (momentum), then it snaps to its side */
+      var cx = e.clientX + Math.max(-220, Math.min(220, vx * 140)), cy = e.clientY + Math.max(-220, Math.min(220, vy * 140)), edge = 28; lt = 0; vx = vy = 0;
       pos.side = cx < innerWidth / 2 ? "l" : "r";
       /* pushed against the edge: it tucks away; dropped anywhere else: it stays out on the nearest side */
       pos.tuck = cx < edge || cx > innerWidth - edge;
-      pos.y = Math.max(0, Math.min(1, (e.clientY - oy) / innerHeight));
+      pos.y = Math.max(0, Math.min(1, (cy - oy) / innerHeight));
       put("tv:pos", pos); place(true); track("tv_move", { side: pos.side, tuck: pos.tuck ? 1 : 0 });
       mini._justDragged = Date.now();
     }
@@ -595,6 +623,8 @@
     var hide = typing || R.classList.contains("gd-open") || R.classList.contains("kb-open") || R.classList.contains("tv-tour");
     var sh = D.getElementById("sheet"); if (sh && !sh.hidden) hide = true;
     var mo = D.getElementById("mushafOverlay"); if (mo && !mo.hidden) hide = true;
+    /* any sheet or window of the site (the ayah image, share, install, reminders…) puts it away while it is open */
+    if (!hide && [].some.call(D.querySelectorAll('[aria-modal="true"],[role="dialog"],.dz.in,.sakina-pwa-sheet'), function (e) { return e !== mini && !(ov && ov.contains(e)) && !(tv && tv.contains(e)) && e !== tv && vis(e) && e.getBoundingClientRect().height > 40; })) hide = true;
     /* out on the page, it waits on home until the welcome (sky, strip, search, meadow) has scrolled above it */
     if (!hide && !pos.tuck && home()) { var sc = D.getElementById("stationsHeading") || D.getElementById("hubScene"); if (sc) { var r = sc.getBoundingClientRect(), top = mini.getBoundingClientRect().top - 8; if (r.bottom > top) hide = true; } }
     mini.classList.toggle("off", hide);
