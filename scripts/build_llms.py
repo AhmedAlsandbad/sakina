@@ -89,6 +89,13 @@ def build(text: str) -> str:
              f" and {f['rad_ar']} radio station pages in each language.")
     # keep the old date when nothing changed, so --check doesn't fail just because a day passed
     stamp = m0.group(1) if m0.group(2) == body else when
+    # GEO guard: one Site size line, no stale "no official profiles" beside the official Page
+    text = re.sub(r"^Official social profiles: none yet\..*\n", "", text, flags=re.M)
+    parts = re.split(r"(?m)^(Site size \(sitemap\.xml, .*)$", text)
+    if len(parts) > 3:
+        text = parts[0] + parts[1] + "".join(parts[2::2][1:]) + "".join(parts[3::2])
+        m0 = re.search(r"^Site size \(sitemap\.xml, (\d{4}-\d{2}-\d{2})\): (.*)$", text, re.M)
+    text = re.sub(r"(\[الأذكار\]\(https://sakinaquran\.net/adhkar/\): )\d+ قسمًا", rf"\g<1>{f['adh_ar']} قسمًا", text)
     text = text[:m0.start()] + f"Site size (sitemap.xml, {stamp}): {body}" + text[m0.end():]
     text = re.sub(r"adhkar in \d+ sections", f"adhkar in {f['adh_ar']} sections", text)
     text = re.sub(r"More than \d+ reciters", f"More than {f['reciters']} reciters", text)

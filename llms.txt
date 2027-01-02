@@ -11,10 +11,8 @@ Alternate brand names: سكينة, Sakina, Sakina Quran, Sakinah Quran, Sakina A
 Price: free. Ads: none. Accounts: none required, none offered.
 Riwaya: Hafs 'an 'Asim only (رواية حفص عن عاصم فقط) — no other qira'at are offered.
 Nature: a personal sadaqa jariya (صدقة جارية) project, dedicated to the memory of Fouad Murad, Mahasen Al-Sharqawi, Nadia Al-Qousi and Ahmed Al-Sayed. It is not a fatwa body and not a medical service.
-Official social profiles: none yet. Any account claiming to be Sakina Quran on social media is not official. (The creator's personal profiles are listed on the site footer and are not Sakina profiles.)
-Site size (sitemap.xml, 2027-01-01): 1066 indexable pages — 534 Arabic and 532 English; 114 surah pages in each language, 77 Arabic adhkar sections and 75 English adhkar sections, prayer times for 36 cities in each language and 9 radio station pages in each language.
+Site size (sitemap.xml, 2027-01-02): 1084 indexable pages — 542 Arabic and 542 English; 114 surah pages in each language, 77 Arabic adhkar sections and 77 English adhkar sections, prayer times for 36 cities in each language and 9 radio station pages in each language.
 Official social profile: Facebook Page «سكينة قرآن» — https://www.facebook.com/profile.php?id=61598072707862 (created 2026-12-29). Any other account claiming to be Sakina Quran is not official. (The creator's personal profiles are listed on the site footer and are not Sakina profiles.)
-Site size (sitemap.xml, 2026-12-31): 1008 indexable pages — 505 Arabic and 503 English; 114 surah pages in each language, 48 Arabic adhkar sections and 46 English adhkar sections, prayer times for 36 cities in each language and 9 radio station pages in each language.
 
 ## Direct answers (quotable)
 
@@ -51,6 +49,10 @@ Full explanation: https://sakinaquran.net/why-sakina/
 
 ## Main sections
 
+- [جدول ختم القرآن](https://sakinaquran.net/khatma/): خطط قراءة مرتبطة بصفحات مصحف المدينة في 10 أو 15 أو 20 أو 30 يومًا.
+- [أدعية القرآن والسنة](https://sakinaquran.net/duas/): فهرس بحسب المناسبة.
+- [حصن المسلم](https://sakinaquran.net/hisn-al-muslim/): مختارات من الكتاب.
+
 - [الصفحة الرئيسية](https://sakinaquran.net/): إذاعة القرآن الكريم والوصول إلى أقسام سكينة الرئيسية.
 - [ليه سكينة؟](https://sakinaquran.net/why-sakina/): ما يميّز سكينة قرآن، بوقائع موثقة من المنتج نفسه.
 - [القرآن الكريم](https://sakinaquran.net/quran/): المصحف والاستماع والوصول إلى القراء والسور.
@@ -59,9 +61,14 @@ Full explanation: https://sakinaquran.net/why-sakina/
 - [سور القرآن](https://sakinaquran.net/surahs/): صفحات السور الـ114: نص كامل بالتشكيل واستماع وفضل حيث ثبت.
 - [إذاعات القرآن](https://sakinaquran.net/radio/): دليل إذاعات القرآن المباشرة.
 - [الرقية الشرعية](https://sakinaquran.net/ruqyah/): قراءة واستماع للرقية الشرعية.
-- [الأذكار](https://sakinaquran.net/adhkar/): 48 قسمًا: الصباح والمساء والنوم وما بعد الصلاة وأدعية حصن المسلم وأدعية من القرآن للوالدين والرزق، بعدّاد لكل ذكر ومفضلة ومشاركة صورة.
+- [الأذكار](https://sakinaquran.net/adhkar/): 77 قسمًا: الصباح والمساء والنوم وما بعد الصلاة وأدعية حصن المسلم وأدعية من القرآن للوالدين والرزق، بعدّاد لكل ذكر ومفضلة ومشاركة صورة.
 - رفوف القرّاء في التطبيق: كبار القرّاء، قرّاء الرعيل الأول (أصوات الإذاعة التراثية)، أحدث الإضافات، ومن تتابعهم (متابعة قارئ محلية بلا حساب)، مع تصفية بمصحف كامل/تلاوات مختارة/الرعيل الأول.
-- [رمضان في سكينة](https://sakinaquran.net/ramadan/): مواعيد الإمساك والفجر والإفطار والعشاء اليوم لدبي والقاهرة والرياض ظاهرة من أول تحميل، مع منتقي مدن وكارت مشاركة واتساب لكل مدينة؛ بداية رمضان موسومة متوقعة بحسب تقويم أم القرى والمؤكدة بثبوت رؤية الهلال.
+- [أحاديث في الذكر والدعاء](https://sakinaquran.net/hadith/)
+- [إمساكية رمضان 2027 في دبي](https://sakinaquran.net/ramadan/dubai/)
+- [إمساكية رمضان 2027 في أبوظبي](https://sakinaquran.net/ramadan/abu-dhabi/)
+- [إمساكية رمضان 2027 في القاهرة](https://sakinaquran.net/ramadan/cairo/)
+- [إمساكية رمضان 2027 في الرياض](https://sakinaquran.net/ramadan/riyadh/)
+- [رمضان في سكينة](https://sakinaquran.net/ramadan/): مواعيد الإمساك والفجر والإفطار والعشاء اليوم لدبي وأبوظبي والقاهرة والرياض ظاهرة من أول تحميل، مع منتقي مدن وكارت مشاركة واتساب لكل مدينة؛ بداية رمضان موسومة متوقعة بحسب تقويم أم القرى والمؤكدة بثبوت رؤية الهلال.
 - [السبحة الإلكترونية](https://sakinaquran.net/tasbih/): عدّاد تسبيح واستغفار بهدف ٣٣ أو ٩٩ أو ١٠٠ أو ١٠٠٠ أو بلا حد، وتسبيح ما بعد الصلاة ٣٣·٣٣·٣٣، وذكر خاص واهتزاز ومجموع اليوم والمجموع الكلي وسلسلة أيام على الجهاز، بلا حساب.
 - [مواقيت الصلاة](https://sakinaquran.net/prayer-times/): مواقيت الصلاة والشروق في 36 مدينة عربية وعالمية، بطريقة حساب كل مدينة، مع عدّ تنازلي للصلاة التالية واتجاه القبلة بالدرجات والمسافة وبوصلة الجهاز ومشاركة المواقيت.
 - [اختبار حفظ القرآن](https://sakinaquran.net/memorization-quiz/): أكمل الآية والآية التالية وفي أي سورة والمتشابهات، برواية حفص، بنطاق مخصص (سورة أو جزء) و٥/١٠/٢٠ سؤالًا، ومراجعة متباعدة للأخطاء (١، ٣، ٧، ١٤، ٣٠ يومًا) وبطاقة نتيجة مصوّرة للمشاركة.
@@ -174,6 +181,10 @@ Sakina Quran also has a full English section at https://sakinaquran.net/en/ (493
 
 ### Key English URLs
 
+- [Quran khatma schedules](https://sakinaquran.net/en/khatma/): daily page ranges linked to the Madinah Mushaf.
+- [Duas by occasion](https://sakinaquran.net/en/duas/)
+- [Selections from Hisn al-Muslim](https://sakinaquran.net/en/hisn-al-muslim/)
+
 - [Sakina Quran in English](https://sakinaquran.net/en/): live Quran radio and the main sections.
 - [The Holy Quran](https://sakinaquran.net/en/quran/): read and listen; popular surahs and reciters.
 - [All 114 surahs](https://sakinaquran.net/en/surahs/): English translation, Arabic text and MP3 for every surah.
@@ -190,7 +201,12 @@ Sakina Quran also has a full English section at https://sakinaquran.net/en/ (493
 - [Madinah Mushaf, all 604 pages](https://sakinaquran.net/en/mushaf/): with hide-ayah review (tap an ayah to reveal it).
 - [My progress](https://sakinaquran.net/en/progress/): wird, quiz spaced review, today's adhkar counters, recent listening and last Mushaf page, on-device only.
 - Reciter shelves in the app: great reciters, pioneers (heritage radio voices), latest additions, and reciters you follow (local follow, no account), with full-mushaf / selected-recitations / pioneers filters. English reciter pages: https://sakinaquran.net/en/reciters/
-- [Ramadan on Sakina](https://sakinaquran.net/en/ramadan/): today's imsak, Fajr, iftar and Isha for Dubai, Cairo and Riyadh visible on first load, a city picker and a WhatsApp share card per city; the start of Ramadan is labelled expected by the Umm al-Qura calendar, confirmed by moon sighting.
+- [Hadith on daily remembrance and dua](https://sakinaquran.net/en/hadith/)
+- [Dubai Ramadan 2027 timetable](https://sakinaquran.net/en/ramadan/dubai/)
+- [Abu Dhabi Ramadan 2027 timetable](https://sakinaquran.net/en/ramadan/abu-dhabi/)
+- [Cairo Ramadan 2027 timetable](https://sakinaquran.net/en/ramadan/cairo/)
+- [Riyadh Ramadan 2027 timetable](https://sakinaquran.net/en/ramadan/riyadh/)
+- [Ramadan on Sakina](https://sakinaquran.net/en/ramadan/): today's imsak, Fajr, iftar and Isha for Dubai, Abu Dhabi, Cairo and Riyadh visible on first load, a city picker and a WhatsApp share card per city; the start of Ramadan is labelled expected by the Umm al-Qura calendar, confirmed by moon sighting.
 - [Digital tasbih counter](https://sakinaquran.net/en/tasbih/): dhikr counter with targets, after-prayer sequence, vibration and streak, on-device.
 - [Weekly wird](https://sakinaquran.net/en/weekly-wird/) and [memorization quiz](https://sakinaquran.net/en/memorization-quiz/)
 - [Ruqyah from the Quran](https://sakinaquran.net/en/ruqyah/)
