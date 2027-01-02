@@ -342,8 +342,8 @@
     requestAnimationFrame(function () { ov.classList.add("in"); });
     track("tv_open", { first: first ? 1 : 0 });
     var on = function () { tune(start, "first"); body.classList.add("dark"); hiss(320);
-      if (calm()) { body.classList.remove("dark"); busy = false; keys[ch].focus(); return; }
-      onBar.className = "tvs-on up"; setTimeout(function () { snow(260, function () { body.classList.remove("dark"); busy = false; try { keys[ch].focus({ preventScroll: true }); } catch (e) { keys[ch].focus(); } }); }, 170); };
+      if (calm()) { body.classList.remove("dark"); busy = false; body.focus({ preventScroll: true }); return; }
+      onBar.className = "tvs-on up"; setTimeout(function () { snow(260, function () { body.classList.remove("dark"); busy = false; try { body.focus({ preventScroll: true }); } catch (e) { body.focus(); } }); }, 170); };
     if (calm()) { set.style.transform = "none"; set.style.opacity = "1"; on(); return; }
     flip(miniBox(), false, on);
   }
@@ -367,7 +367,7 @@
     var sh = D.getElementById("sheet"); if (sh && !sh.hidden) hide = true;
     var mo = D.getElementById("mushafOverlay"); if (mo && !mo.hidden) hide = true;
     /* on home it waits until the whole welcome (sky, prayer strip, search and the grass under them) has scrolled above it */
-    if (!hide && home()) { var sc = $("#v-radio .hub") || D.getElementById("hubScene"); if (sc) { var r = sc.getBoundingClientRect(), top = mini.offsetTop - 8; if (r.bottom > top && r.top < innerHeight) hide = true; } }
+    if (!hide && home()) { var sc = D.getElementById("stationsHeading") || D.getElementById("hubScene"); if (sc) { var r = sc.getBoundingClientRect(), top = mini.getBoundingClientRect().top - 8; if (r.bottom > top) hide = true; } }
     mini.classList.toggle("off", hide);
     if (hide && tag) tag.classList.remove("in");
   }
