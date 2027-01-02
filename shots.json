@@ -1,0 +1,12 @@
+{
+ "top-light": "tvm off",
+ "y700-light": "tvm",
+ "y1300-light": "tvm",
+ "prayer-light": "tvm",
+ "errors-light": [],
+ "top-dark": "tvm off",
+ "y700-dark": "tvm",
+ "y1300-dark": "tvm",
+ "prayer-dark": "tvm",
+ "errors-dark": []
+}
