@@ -103,12 +103,27 @@
 })();
 
 /* Dec 30 (his iPhone): while a text field has the keyboard, the tab bar and the mini player step aside instead of
-   standing over the page above the keyboard; --vvh is the height left above the keyboard, for lists that scroll there. */
+   standing over the page above the keyboard; --vvh is the height left above the keyboard, for lists that scroll there.
+   Jan 1 (his iPhone, row 174): on iOS a field keeps focus after the keyboard is put away, so focus alone left the tab
+   bar hidden with search open. The bar now hides only while a field has focus AND the visible height is clearly
+   shorter than it was without the keyboard, and comes back as soon as the keyboard goes down, the field blurs or
+   search closes. */
 (function () {
-  var r = document.documentElement, t = 0;
+  var r = document.documentElement, t = 0, vv = window.visualViewport, base = 0, bw = 0;
   if (!window.matchMedia || !matchMedia("(pointer: coarse)").matches) return;
   var field = function (e) { return !!e && (e.tagName === "TEXTAREA" || e.isContentEditable || (e.tagName === "INPUT" && !/^(checkbox|radio|range|button|submit|reset|file|color|image|hidden)$/i.test(e.type || ""))); };
-  document.addEventListener("focusin", function (e) { if (field(e.target)) { clearTimeout(t); r.classList.add("kb-open"); } });
-  document.addEventListener("focusout", function (e) { if (field(e.target)) { clearTimeout(t); t = setTimeout(function () { if (!field(document.activeElement)) r.classList.remove("kb-open"); }, 150); } });
-  var vv = window.visualViewport; if (vv) { var f = function () { r.style.setProperty("--vvh", Math.round(vv.height) + "px"); }; vv.addEventListener("resize", f); f(); }
+  var seen = function () { return vv ? vv.height * (vv.scale || 1) : 0; };
+  function sync() {
+    var f = field(document.activeElement), h = seen();
+    if (vv) {
+      if (innerWidth !== bw) { bw = innerWidth; base = 0; }            /* rotation: measure again */
+      if (!f || h > base) base = Math.max(f ? base : 0, h);            /* the height with no keyboard */
+      r.style.setProperty("--vvh", Math.round(vv.height) + "px");
+    }
+    r.classList.toggle("kb-open", f && (!vv || base - h > 120));
+  }
+  document.addEventListener("focusin", function (e) { if (field(e.target)) { clearTimeout(t); sync(); t = setTimeout(sync, 400); } });
+  document.addEventListener("focusout", function (e) { if (field(e.target)) { clearTimeout(t); t = setTimeout(sync, 150); } });
+  if (vv) { vv.addEventListener("resize", sync); }
+  sync();
 })();

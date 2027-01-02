@@ -1018,7 +1018,7 @@
   /* First visit only: the small radio that shows four parts of the page (guide.js, fetched only then; /?guide=1 opens it again). */
   function setupGuide() {
     if (lsGet("sakina:tipsSeen") && !/[?&]guide=1\b/.test(location.search)) return;
-    const g = document.createElement("script"); g.src = "/guide.js?v=e8357d0b"; g.async = true; document.head.appendChild(g);
+    const g = document.createElement("script"); g.src = "/guide.js?v=0a3d81e1"; g.async = true; document.head.appendChild(g);
   }
 
   function init() {
